@@ -12,7 +12,7 @@ test('form fields follow the keys the pages carry, between title/description and
   const config = editorConfig(
     [
       { title: 'A', description: 'd', sidebar: { label: 'A' }, soc: 'rk3566', android: '11' },
-      { title: 'B', soc: 'px30', zigbee: true },
+      { title: 'B', verifiedAppVersion: '1.0.3', soc: 'px30', zigbee: true },
     ],
     settings,
   );
