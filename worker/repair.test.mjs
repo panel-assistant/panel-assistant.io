@@ -8,8 +8,8 @@ const topics = JSON.parse(readFileSync(new URL('./topics.json', import.meta.url)
 const origin = 'https://panel-assistant.io';
 
 test('every Repair opens its own documentation section, preserving version and language', () => {
-  assert.equal(Object.keys(topics.repair).length, 36);
-  assert.equal(new Set(Object.values(topics.repair)).size, 36);
+  assert.equal(Object.keys(topics.repair).length, 37);
+  assert.equal(new Set(Object.values(topics.repair)).size, 37);
   for (const [issue, destination] of Object.entries(topics.repair)) {
     const hit = resolve(`${origin}/go/repair?issue=${issue}&v=1.0.0-rc1&build=824&lang=de`, topics);
     const url = new URL(hit.location);
@@ -50,15 +50,15 @@ test('unknown, missing and invalid Repair keys open the index and record bounded
   }
 });
 
-test('a known Repair records no miss and consumes only its issue selector', async () => {
+test('Finish setting up opens its English section and preserves the requested language', async () => {
   const points = [];
   const response = await worker.fetch(
-    new Request(`${origin}/go/repair/?issue=panel_permissions&v=1&build=2`),
+    new Request(`${origin}/go/repair/?issue=device_setup_unfinished&v=1.0.4&build=1200&lang=de`),
     { GO_MISSES: { writeDataPoint: (point) => points.push(point) } },
   );
   assert.equal(
     response.headers.get('location'),
-    `${origin}/home-assistant/repairs/?v=1&build=2#panel-permissions`,
+    `${origin}/home-assistant/repairs/?v=1.0.4&build=1200&lang=de#finish-setting-up`,
   );
   assert.deepEqual(points, []);
 });

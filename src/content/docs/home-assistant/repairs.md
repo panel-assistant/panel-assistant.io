@@ -16,6 +16,7 @@ Use the existing Repair’s guarded **Try again** only after checking its report
 - [Panel still runs the old app](#old-app-needs-090)
 - [Mqtt panel needs 0.9.0](#mqtt-panel-needs-090)
 - [Panel permissions](#panel-permissions)
+- [Finish setting up](#finish-setting-up)
 - [Panel proximity setup](#panel-proximity-setup)
 - [Dashboard unfiltered](#dashboard-unfiltered)
 - [Voice microphone silent](#voice-microphone-silent)
@@ -90,6 +91,16 @@ Use the existing Repair’s guarded **Try again** only after checking its report
 **Why it happens:** An older installation or changed Android permission can leave a required grant missing. Camera permission matters while the camera is enabled; microphone permission matters while camera or voice is enabled. Unknown feature state keeps the warning until it can be checked.
 
 **How to fix it:** At the physical panel open Android Settings → Apps → Panel Assistant. Allow camera, microphone and notifications where listed. Under Special app access allow Modify system settings and Display over other apps, then enable Panel Assistant under Accessibility. If navigation is Swipe reveal or Always on and overlay permission is missing, swipe up from the dashboard bottom to open Display over other apps, allow it, return and swipe again. Return to the Repair and Submit. Home Assistant must freshly verify every relevant grant; a failed read or app update alone cannot close the Repair.
+
+## Finish setting up
+
+**What it means.** An install or update left the last setup step unfinished. That step lets Panel Assistant lock the screen as the device administrator, completes any request from the panel's setup to make Panel Assistant the home screen, and applies settings for the panel model.
+
+**Why it happens.** Panel Assistant needs a fresh response from the right panel, with the panel's own setup complete and a connection that allows it to finish the work. It clears the Repair after Android confirms device administrator access and the panel confirms its home-screen request is no longer pending. If the Repair shows **What the check found** after you submit, it names the check that stopped this attempt.
+
+**How to fix it.** Make sure the panel is on and connected, finish its setup wizard if needed, and wait for any install or update on that panel to finish. Open the Repair, choose **Finish the setup now** if offered, and select **Submit**. Approve Home Assistant on the panel if it asks. If the check still fails, address the reported reason before trying again.
+
+If the Repair offers **Stop asking**, choose it to clear the Repair and leave the panel as it is. The next install or update you start for that panel runs the setup step again. Panel Assistant 1.0.4 shows **Submit** directly and gives a general error if the panel is still unready.
 
 ## Panel proximity setup
 
