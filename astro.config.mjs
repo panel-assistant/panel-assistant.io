@@ -28,6 +28,7 @@ const label = (key) => ({
   ),
 });
 
+/** @typedef {{ label: string } & ({ slug: string, link?: never } | { link: string, slug?: never })} PanelSidebarLink */
 /** @type {Partial<Record<string, ReturnType<typeof label>>>} */
 const panelSidebarLabels = {
   'hardware/panels/shelly': label('sidebar.overview'),
@@ -197,10 +198,12 @@ export default defineConfig({
               // the panel pages' front matter (src/hardware/catalogue.mjs).
               items: panelsSidebar().map((group) => ({
                 ...group,
-                items: group.items.map((item) => ({
-                  ...item,
-                  ...panelSidebarLabels[item.slug ?? ''],
-                })),
+                items: group.items.map(
+                  /** @param {PanelSidebarLink} item */ (item) => ({
+                    ...item,
+                    ...panelSidebarLabels[item.slug ?? ''],
+                  }),
+                ),
               })),
             },
             {
