@@ -37,6 +37,8 @@ A roomy **10.1 in 1920×1200** rk3566 panel with a single front RGB LED, a monoc
 
 Tuya TPA10, TPA10, TPA10-M2 (M2A, M2E, M2U, M2X), TPA10 Control Panel MAX, Control Panel MAX, Panel MAX, T2E, MOES 10.1-Inch Smart Control Panel Max (CCP-TY10), rk3566 Tuya panel, SmartOS Xinch (vendor packages `com.smartos.xinch.setting`, `com.smartos.xinch.hardware`, `com.smartos.xinch.platform.ethernet`), `com.tuya.devicetest`.
 
+A supplier lists the TPA10-M2E and TPA10-M2U as compatible with building intercoms. An owner reports that their bundled video intercom stops working after a firmware change or reset. [Supplier listing](https://www.tuyaexpo.com/store/zh/product/Paiyao8dgfls2/1141007), [owner report](https://github.com/seaky/nspanel_pro_tools_apk/issues/123#issuecomment-3950120695).
+
 :::tip
 The most-needed facts: adb is **password-protected**, so use the USB diagnostics-app backdoor. The LED and the root-only sensors need the **`hapaneld-helper` root helper daemon**. The front LED's `custom_animation` write can **reboot the panel** (see the warning below). Update the **WebView first**; see [WebView: update this first](#webview-update-this-first).
 :::

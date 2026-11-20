@@ -21,6 +21,8 @@ The **86P** is the square variant of the [Sonoff NSPanel Pro](/hardware/panels/s
 
 ## Also sold as
 
+Sonoff lists the white 86P as **NSPanel86PW** and the dim gray 86P as **NSPanel86PB**. [Sonoff model list](https://sonoff.tech/en-us/pages/eu-data-act).
+
 NSPanel Pro 86, NSPanel Pro 86P, NSPanel120P (86P listings occasionally reuse this string), NSPanel Pro Gen1, px30_evb, SN-RKPX30-NSP-01, nspanel-pro. The [NSPanel Pro Gen2 86](/hardware/panels/sonoff/nspanel-pro-gen2-86/) has its own page; not to be confused with the Tuya S6E and T6E boards, which are separate hardware.
 
 |          |                                                                                                                                                                                                                                                                                             |
