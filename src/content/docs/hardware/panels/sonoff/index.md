@@ -84,7 +84,11 @@ Behaviour that changes across eWeLink firmware versions, oldest first. `ro.produ
 These are quirks of the original 86P and 120P. The [NSPanel Pro Gen2 86](/hardware/panels/sonoff/nspanel-pro-gen2-86/) (RK3326-**S**, dual relays, EFR32**MG24**) has its own page. Sonoff ships Gen1 and Gen2 on the same firmware version line (4.7.0 covers both), so do not infer a separate firmware line or assume every note about the original model carries over.
 :::
 
-Sibling Tuya-family boards, the **S6E** and **T6E** (relay variants; the S6E is a T6E with two relays), the [**Smatek S9E**](/hardware/panels/smatek/s9e/) and the [**Tuya TPA10**](/hardware/panels/tuya/tpa10/) (RK3566, Cortex-A55, Android 11), are separate targets and do not run NSPanel Pro firmware.
+An owner who suspected their panel used an **S6E** board reported the `px30_evb` shell prompt and `s6_android_1.0.2` product version after flashing a firmware image. Those values describe the flashed image. Seaky found equivalent SystemUI code, service code and SELinux settings when comparing a **T6E** on 3.3.5 with an NSPanel Pro 86P on 3.7.0. ([S6E report](https://github.com/seaky/nspanel_pro_tools_apk/issues/196#issuecomment-2614475852), [product version](https://github.com/seaky/nspanel_pro_tools_apk/issues/196#issuecomment-2614483736), [T6E comparison](https://github.com/seaky/nspanel_pro_tools_apk/issues/102#issuecomment-2654668918))
+
+An owner who identified their panel as an **S6** reported flashing the NSPanel Pro 3.0 OTA and seeing the same Zigbee radio firmware afterwards. Compatibility remains unverified on the S6E and T6E, and Seaky warns that a Sonoff update may fail to install or leave a different T6E variant unable to boot. Use firmware for the exact model. ([S6 flash report](https://github.com/seaky/nspanel_pro_roottool_apk/issues/3#issuecomment-2141513944), [T6E firmware discussion](https://github.com/seaky/nspanel_pro_tools_apk/discussions/92#discussioncomment-9375643))
+
+The [**Smatek S9E**](/hardware/panels/smatek/s9e/) and the [**Tuya TPA10**](/hardware/panels/tuya/tpa10/) (RK3566, Cortex-A55, Android 11) are separate hardware targets.
 
 :::danger
 Detection cannot rely on `ro.product.model`, because both variants report `px30_evb`. Use `ro.product.version`, display metrics or `ro.board.platform` to tell the 86P from the 120P. Proximity behaviour also differs between models and firmware, so guided proximity setup calibrates the current readings and saves the result instead of selecting a firmware-specific classifier.
