@@ -7,9 +7,9 @@ soc: Rockchip RK3566
 android: '11'
 screen: 10.1 in, 1920 × 1200
 support: Full
-root: su present; helper for LED, climate, 5th button
-webview_ships_with: 'Chromium 83'
-webview_can_reach: 'Chromium 156.0.8078.47 verified after the initial root swap and a same-signer update; no final ceiling established'
+root: 'Firmware-dependent. Full hardware control was verified with the root helper on 2.6.8-beta.33.'
+webview_ships_with: 'Chromium 83 on the tested 2.6.8-beta.33 build'
+webview_can_reach: 'Chromium 156.0.8078.47 verified on 2.6.8-beta.33 after a root swap and a same-signer update. No final ceiling established.'
 released: '2023-08 (est.)'
 sold_as:
   - brand: Tuya
@@ -29,9 +29,9 @@ sidebar:
   label: TPA10
 ---
 
-No vendor firmware release notes were found for this panel. The firmware facts on this page are observations from the inspected device.
+No vendor firmware release notes were found for this panel. The hardware and full Panel Assistant support were verified on a rooted Android 11 unit running `2.6.8-beta.33`. The newer firmware observations below come from owner reports.
 
-A roomy **10.1 in 1920×1200** rk3566 panel with a single front RGB LED, a monochrome button backlight, a rich sensor set (time-of-flight proximity, temperature and humidity, ambient light), a camera and five physical buttons. It has no Zigbee, NFC or IR. Reverse-engineered on a live unit (Android 11, rooted, `su` present).
+A roomy **10.1 in 1920×1200** rk3566 panel with a single front RGB LED, a monochrome button backlight, a rich sensor set (time-of-flight proximity, temperature and humidity, ambient light), a camera and five physical buttons. It has no Zigbee, NFC or IR.
 
 ## Also sold as
 
@@ -40,7 +40,7 @@ Tuya TPA10, TPA10, TPA10-M2 (M2A, M2E, M2U, M2X), TPA10 Control Panel MAX, Contr
 A supplier lists the TPA10-M2E and TPA10-M2U as compatible with building intercoms. An owner reports that their bundled video intercom stops working after a firmware change or reset. [Supplier listing](https://www.tuyaexpo.com/store/zh/product/Paiyao8dgfls2/1141007), [owner report](https://github.com/seaky/nspanel_pro_tools_apk/issues/123#issuecomment-3950120695).
 
 :::tip
-The most-needed facts: adb is **password-protected**, so use the USB diagnostics-app backdoor. The LED and the root-only sensors need the **`hapaneld-helper` root helper daemon**. The front LED's `custom_animation` write can **reboot the panel** (see the warning below). Update the **WebView first**; see [WebView: update this first](#webview-update-this-first).
+Check the firmware first. The USB diagnostics app enabled ADB access on the tested `userdebug` build. The LED and room temperature and humidity sensors need the **`hapaneld-helper` root helper daemon**. Writing the front LED's `custom_animation` can **reboot the panel**. The tested stock WebView is too old for a current Home Assistant dashboard. See [Firmware and root access](#firmware-and-root-access) and [WebView: update this first](#webview-update-this-first).
 :::
 
 |          |                                                                                                                                                                                                    |
@@ -50,16 +50,35 @@ The most-needed facts: adb is **password-protected**, so use the USB diagnostics
 | Android  | 11 (API 30)                                                                                                                                                                                        |
 | ABI      | armeabi-v7a (32-bit userspace)                                                                                                                                                                     |
 | Radios   | Wi-Fi, Bluetooth and BLE, plus a vendor `com.smartos.xinch.platform.ethernet` feature (wired, PoE). **No Zigbee, NFC, IR or cellular.**                                                            |
-| Root     | `su` available; the LED and sysfs sensors are `system:system`, so a **root helper daemon is required** (see below).                                                                                |
+| Root     | Depends on firmware. The `su` shell and root helper were verified on `2.6.8-beta.33`. See [Firmware and root access](#firmware-and-root-access).                                                   |
 | Released | About August 2023 (est.); FCC ID 2A789-TPA10, listed as "Control Panel MAX," was granted around 22 August 2023 ([FCC ID 2A789-TPA10 grant record](https://fccid.io/2A789-TPA10))                   |
 
 :::tip
 Changing firmware on a button-less panel? Read [Firmware backup and restore](/hardware/guides/firmware-backup-and-restore/) first. The TPA10 (rk3566, Android 11, 7.28 GB eMMC `mmcblk2`) has a verified software-entered Loader route through `adb reboot loader` and `rkdeveloptool`. The recessed [pin-hole button](#buttons) is not a Linux input, and its factory-reset or Maskrom behaviour has not been safely confirmed, so do not rely on it as a recovery route.
 :::
 
+## Firmware and root access
+
+| Firmware                                  | Root access and WebView                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| ----------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `2.6.8-beta.33`                           | Tested on Android 11. The `userdebug` build has shell `su`. Panel Assistant uses the root helper for privileged hardware access. The factory WebView is Chromium 83.                                                                                                                                                                                                                                                                                                                                                                                        |
+| `2.8.0beta9`                              | An owner reports running a rooted panel on this build. Another owner in the same thread describes TPA10 `userdebug` firmware that includes `su` but blocks apps from calling it through SELinux. [2.8.0beta9 report](https://github.com/seaky/nspanel_pro_tools_apk/discussions/205#discussioncomment-12430861), [userdebug and `su` report](https://github.com/seaky/nspanel_pro_tools_apk/discussions/205#discussioncomment-12431352)                                                                                                                     |
+| `2.9.604`                                 | An owner reports that the vendor OTA switched the panel to a production build, removed `su`, disabled `adb root` and restored the older stock WebView. Owners reported mixed results with Magisk, including root disappearing on the second boot. [OTA report](https://github.com/seaky/nspanel_pro_tools_apk/issues/123#issuecomment-2773067222), [root restored](https://github.com/seaky/nspanel_pro_tools_apk/issues/123#issuecomment-2899105346), [root lost again](https://github.com/seaky/nspanel_pro_tools_apk/issues/123#issuecomment-2899064250) |
+| `3.0.605` and other reported `3.x` builds | An owner of a TPA10-M3 reports a `3.0.605:user/release-keys` build with no `su`, rejected `adb disable-verity` and a WebView signature mismatch. A TPA10-M2A owner reports that the ADB password worked on their 3.x build but did not give them root. [M3 report](https://github.com/seaky/nspanel_pro_tools_apk/issues/123#issuecomment-3938109355), [M2A report](https://github.com/seaky/nspanel_pro_tools_apk/issues/123#issuecomment-3936701464)                                                                                                      |
+
+:::caution
+If your TPA10 is on `2.8.x` and you rely on root, the helper or a replacement WebView, skip the vendor OTA unless you can confirm that the target build preserves what you use. Check the exact build and hardware variant before updating. [2.9.604 OTA report](https://github.com/seaky/nspanel_pro_tools_apk/discussions/205#discussioncomment-12703540), [3.0.605 owner report](https://github.com/seaky/nspanel_pro_tools_apk/issues/123#issuecomment-3938109355)
+:::
+
+### Using Panel Assistant without root
+
+On firmware that allows APK installation, Panel Assistant can use Android's proximity and ambient light sensors, ordinary screen brightness with the **Modify system settings** grant, and the four side keys and Back action with Accessibility enabled. Camera and microphone access use Android permissions. The dashboard still needs a compatible WebView. These are the app's Android routes. Availability on the reported production builds depends on what that firmware exposes and which permissions it lets you grant.
+
+The TPA10 profile uses the root helper for the RGB LED, button backlight, room temperature and humidity readings, the orange switch's Home Assistant event and full backlight power-off. The orange switch still physically mutes the microphones. When the app has neither direct `su` nor a running helper, the Dashboard shows **Root (su)** as unavailable directly, **Helper daemon** as needed but stopped, and **Screen on/off** as **DIM ONLY**. Dimming still requires the Android permission shown separately under **Screen brightness**.
+
 ## Gaining adb and root access
 
-The TPA10 ships with adb **password-protected** and network adb off. The reliable route to first access is the USB diagnostics-app backdoor, with no password arithmetic. `su` is already present, so once adb is in you have root. Distilled from [seaky/nspanel_pro_tools_apk issue 123](https://github.com/seaky/nspanel_pro_tools_apk/issues/123).
+On the tested `2.6.8-beta.33` build, ADB is password-protected and network ADB starts off. The USB diagnostics app allowed local ADB access without the password, and `su` was available to the shell. The steps below were verified on that build. Verify `su` before using the root-only steps. [Owner thread](https://github.com/seaky/nspanel_pro_tools_apk/issues/123)
 
 **Initial route.** There is no verified way to enable network ADB on TCP port 5555 without a computer. Use USB first, following the diagnostics-app procedure below; the later root commands make network ADB persistent only after that first connection.
 
@@ -100,7 +119,7 @@ echo "adb persisted: adb_enabled=$(settings get global adb_enabled) tcp=$(getpro
 The panel must be on Wi-Fi for the network route. From then on, `adb connect <panel-ip>:5555` works from any pre-authorised machine, across reboots, with the vendor apps closed. Wiping `/data` or a factory reset clears `adb_keys` and `adb_enabled`, so run the script again afterwards.
 
 :::caution
-**The Developer options "Enable ADB" password is not a usable path, so do not try to compute it.** The community recipe in [issue 123](https://github.com/seaky/nspanel_pro_tools_apk/issues/123) does not reproduce. Decompiling `checkDevPassword` in `com.smartos.xinch.setting` confirms its _shape_: `base64(takeLast(ro.tuya.uuid,3) + takeLast(deviceId,3))` then `takeLast(6)`, case-insensitive (or `takeLast(ro.tuya.uuid,6)` when `deviceId` is empty). But the `deviceId` it uses could not be matched to any readable identifier: `ro.serialno`, `android_id` and `ro.tuya.key` were all rejected on a live unit. The app's logger is **not** logcat, so the expected value cannot be read on the device either. The worked example in that issue also has a typo (`11a` plus `xia` written as `11xia`; it must be `11axia`). Use the root method above, which makes the password irrelevant.
+**The community recipe for the Developer options "Enable ADB" password did not work on the tested `2.6.8-beta.33` unit.** The USB diagnostics route above worked on that build. An owner of a 3.x M2A reports working password-based ADB with no known root route. [Password discussion](https://github.com/seaky/nspanel_pro_tools_apk/issues/123), [3.x M2A report](https://github.com/seaky/nspanel_pro_tools_apk/issues/123#issuecomment-3936701464)
 :::
 
 :::danger
@@ -113,7 +132,9 @@ The vendor's on-device apps were _not_ a useful reverse-engineering source. `com
 
 ## WebView: update this first
 
-The stock WebView is **Chrome 83**, far too old for a current Home Assistant frontend, so the dashboard stays blank or broken until you replace it. The manual procedure below installs the known-working **LineageOS System WebView 150** (`armeabi-v7a`), a vanilla Chromium engine. A TPA10 has also been verified on **156.0.8078.47** after an ordinary same-signer update from 150; 150 is not its final ceiling. The previously tested Cromite 147 build blocked autoplay, stopping Home Assistant camera streams from starting without a tap; the tested LineageOS 150 and 156 builds let them start on their own.
+The stock WebView on the tested `2.6.8-beta.33` build is **Chrome 83**, too old for a current Home Assistant frontend. The manual procedure below needs root and installs **LineageOS System WebView 150** (`armeabi-v7a`), a standard Chromium engine. On that build, a same-signer update from 150 to **156.0.8078.47** also worked. The previously tested Cromite 147 build blocked autoplay, stopping Home Assistant camera streams from starting without a tap. The tested LineageOS 150 and 156 builds let them start on their own.
+
+On a production build without root, check the installed WebView first. The replacement procedure below requires shell `su` and a writable system partition. A rootless replacement has yet to be verified on the firmware builds above. [Owner report of the 3.0.605 signature mismatch](https://github.com/seaky/nspanel_pro_tools_apk/issues/123#issuecomment-3938109355)
 
 The TPA10 has limited video decoder headroom inside WebView. Several visible 720p WebRTC cards can drop frames or leave one stream waiting for its first frame even though a single stream is healthy. If that happens, use lower-resolution substreams, fewer simultaneous autoplay cards, or snapshots that switch to live video on tap.
 
@@ -125,14 +146,14 @@ https://github.com/panel-assistant/android/releases/download/webview-mirror/line
 
 ### Why a plain install does not work
 
-The WebView is packaged as `com.android.webview`, so it must **replace** the system provider, and both obvious routes fail on this Android 11 panel:
+On the tested build, the WebView is packaged as `com.android.webview`, so it must **replace** the system provider. Both of these routes failed on that build:
 
 - `adb install -r` is rejected with `INSTALL_FAILED_UPDATE_INCOMPATIBLE: signatures do not match`. Android only lets you update `com.android.webview` with an APK signed by the **same key** as the installed one, and each WebView vendor uses a different key. For the same reason, **a plain sideload cannot do this first swap**: it installs through `pm install`, which the panel blocks. The swap below is a **one-time** manual step. Once LineageOS is in place, later LineageOS versions can be sideloaded with `adb install -r`, because they share a signer.
 - The ROM's allowlist accepts only `com.android.webview`, not the `com.google.android.webview` variant, so a Google build installs but is never selected.
 
 ### Working method with root: replace the file and clear the signature lock
 
-The panel is signature-locked but rootable: the app cannot `su`, but a shell can (`adb shell su root <cmd>`). The method drops the new APK into the _system_ WebView slot and deletes its entry from the package database, so PackageManager registers it **fresh** on reboot, reading the new APK's own signature with no conflict.
+On the tested `2.6.8-beta.33` build, the shell can use `su` (`adb shell su root <cmd>`). The method drops the new APK into the _system_ WebView slot and deletes its entry from the package database, so PackageManager registers it **fresh** on reboot, reading the new APK's own signature with no conflict.
 
 ```bash
 IP=<panel-ip>:5555
