@@ -7,6 +7,8 @@ Adding a panel is done from Home Assistant, with no command line. There are two 
 
 Whichever you take, work through [Prepare the panel](/install/prepare-a-panel/) first.
 
+On a new Sonoff NSPanel Pro, open the built-in eWeLink app on the panel at least once before starting either installer.
+
 ## Over the network
 
 For a panel that is already on your network. Go to **Settings**, **Devices and services**, add **Panel Assistant**, and give it the panel's address. The integration checks what is on the panel, asks you to approve a debugging prompt on the panel's own screen if required, asks you to confirm the install, installs the panel app, starts it, and only then creates the device. If the panel is already running the app, it adopts it instead, which is quicker.
