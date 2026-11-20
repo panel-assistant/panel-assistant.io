@@ -157,5 +157,7 @@ The S9E profile therefore declares `sensors.proximity_gpio: 18` instead of using
 - Smatek S9E stock firmware shared by that reporter: 1.0.2 (20240712) and 1.1.0 (20251202), the two images analysed. The original Smatek download links (`docs.smatek.store:10001`) are no longer reachable.
 - [seaky/nspanel_pro_tools_apk issue 98, "Add Smatek S9E Support"](https://github.com/seaky/nspanel_pro_tools_apk/issues/98): the relay (`st_relay`), button (keycodes 131 to 134), button LED (GPIO 147 to 150) and proximity (GPIO 18) control paths.
 - [Home Assistant community: "Smatek S9E Touch Panel"](https://community.home-assistant.io/t/smatek-s9e-touch-panel/828244): WebView update, GPIO 18 proximity scripts, integration notes.
-- [Smatek S9E product page](https://smatek.com/product/10-1-inch-smart-control-panel-s9e/) and [S9PE-NZ PoE variant](https://smatek.com/product/10-1-inch-android-panel-s9e-nz/): SoC, RAM and storage, display, sensors, connectivity.
+- [Smatek S9E product page](https://smatek.com/product/10-1-inch-smart-control-panel-s9e/).
+- [Smatek S9E-NZ mains variant](https://smatek.com/product/10-1-inch-android-panel-s9e-nz/).
+- [Smatek S9PE-NZ PoE variant](https://smatek.com/product/10-inch-poe-android-smart-control-panel-s9pe-nz/).
 - [Smatek S9E specification sheet (PDF)](https://smatek.com/wp-content/uploads/2025/03/Smatek-S9E-10-Super-Smart-Control-Panelin-wall-SPEC.pdf): an image-only scan that cannot be text-extracted, but the source datasheet.
