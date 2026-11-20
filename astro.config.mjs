@@ -28,6 +28,13 @@ const label = (key) => ({
   ),
 });
 
+/** @type {Partial<Record<string, ReturnType<typeof label>>>} */
+const panelSidebarLabels = {
+  'hardware/panels/shelly': label('sidebar.overview'),
+  'hardware/panels/shelly/wall-display': label('sidebar.wall_display_original'),
+  'hardware/panels/sonoff': label('sidebar.overview'),
+};
+
 const locales = {
   root: { label: 'English', lang: 'en' },
   nl: { label: 'Nederlands', lang: 'nl' },
@@ -131,7 +138,7 @@ export default defineConfig({
                 { ...label('sidebar.prepare_panel'), slug: 'install/prepare-a-panel' },
                 { ...label('sidebar.add_panel'), slug: 'install/installing-ha-paneld' },
                 { ...label('sidebar.install_usb'), slug: 'install/install-over-usb' },
-                { label: 'How installs stay safe', slug: 'manage/install-safety' },
+                { ...label('sidebar.install_safety'), slug: 'manage/install-safety' },
                 { ...label('sidebar.release_notes'), slug: 'release-notes' },
               ],
             },
@@ -142,10 +149,10 @@ export default defineConfig({
                   ...label('sidebar.install_integration'),
                   slug: 'home-assistant/custom-integration',
                 },
-                { label: 'Panel Assistant is required', slug: 'home-assistant/migration' },
+                { ...label('sidebar.integration_required'), slug: 'home-assistant/migration' },
                 { ...label('sidebar.connect_panel'), slug: 'home-assistant/connect-a-panel' },
                 { ...label('sidebar.support_report'), slug: 'home-assistant/support-report' },
-                { label: 'Repairs', slug: 'home-assistant/repairs' },
+                { ...label('sidebar.repairs'), slug: 'home-assistant/repairs' },
                 { label: 'Startup cost', slug: 'home-assistant/startup-cost' },
                 { ...label('sidebar.move_from_mqtt'), slug: 'home-assistant/move-from-mqtt' },
               ],
@@ -153,15 +160,15 @@ export default defineConfig({
             {
               ...label('sidebar.features'),
               items: [
-                { label: 'Built-in renderer', slug: 'manage/built-in-renderer' },
-                { label: 'Adaptive brightness', slug: 'manage/adaptive-brightness' },
-                { label: 'Adaptive proximity', slug: 'manage/adaptive-proximity' },
+                { ...label('sidebar.built_in_renderer'), slug: 'manage/built-in-renderer' },
+                { ...label('sidebar.adaptive_brightness'), slug: 'manage/adaptive-brightness' },
+                { ...label('sidebar.adaptive_proximity'), slug: 'manage/adaptive-proximity' },
                 { ...label('sidebar.display_sizing'), slug: 'manage/display-sizing' },
                 { label: 'Notifications', slug: 'manage/notifications' },
-                { label: 'Text-to-speech', slug: 'manage/text-to-speech' },
-                { label: 'Voice assistant', slug: 'manage/voice-assistant' },
-                { label: 'Custom wake words', slug: 'manage/custom-wake-words' },
-                { label: 'Vendor packages', slug: 'manage/vendor-packages' },
+                { ...label('sidebar.text_to_speech'), slug: 'manage/text-to-speech' },
+                { ...label('sidebar.voice_assistant'), slug: 'manage/voice-assistant' },
+                { ...label('sidebar.custom_wake_words'), slug: 'manage/custom-wake-words' },
+                { ...label('sidebar.vendor_packages'), slug: 'manage/vendor-packages' },
                 { ...label('sidebar.panel_security'), slug: 'manage/panel-security' },
                 { ...label('sidebar.security_mode'), slug: 'manage/security-mode' },
               ],
@@ -170,12 +177,12 @@ export default defineConfig({
               ...label('sidebar.keep_running'),
               items: [
                 { ...label('sidebar.updates_recovery'), slug: 'manage/updates-and-recovery' },
-                { label: 'Upgrading to 1.0', slug: 'manage/upgrade-to-1-0' },
-                { label: 'Known issues in 1.0.0-rc1', slug: 'manage/known-issues' },
-                { label: 'Performance', slug: 'manage/performance' },
-                { label: 'The drag race', slug: 'manage/drag-race' },
+                { ...label('sidebar.upgrade_to_1_0'), slug: 'manage/upgrade-to-1-0' },
+                { ...label('sidebar.known_issues'), slug: 'manage/known-issues' },
+                { ...label('sidebar.performance'), slug: 'manage/performance' },
+                { ...label('sidebar.drag_race'), slug: 'manage/drag-race' },
                 { ...label('sidebar.troubleshooting'), slug: 'manage/troubleshooting' },
-                { label: 'Before you remove ha-paneld', slug: 'manage/removal-risks' },
+                { ...label('sidebar.removal_risks'), slug: 'manage/removal-risks' },
               ],
             },
           ],
@@ -188,12 +195,18 @@ export default defineConfig({
               label: 'Panels',
               // One group per manufacturer and per brand a board is also sold under, generated from
               // the panel pages' front matter (src/hardware/catalogue.mjs).
-              items: panelsSidebar(),
+              items: panelsSidebar().map((group) => ({
+                ...group,
+                items: group.items.map((item) => ({
+                  ...item,
+                  ...panelSidebarLabels[item.slug ?? ''],
+                })),
+              })),
             },
             {
               label: 'Firmware',
               items: [
-                { label: 'Overview', slug: 'hardware/firmware' },
+                { ...label('sidebar.firmware_overview'), slug: 'hardware/firmware' },
                 { label: 'Browse builds', slug: 'hardware/firmware/builds' },
                 { label: 'NSPanel Pro guide', slug: 'hardware/firmware/nspanel-pro' },
               ],
@@ -205,7 +218,7 @@ export default defineConfig({
         {
           ...label('sidebar.reference'),
           items: [
-            { label: 'Overview', slug: 'reference' },
+            { ...label('sidebar.overview'), slug: 'reference' },
             { label: 'API', slug: 'reference/api' },
             {
               label: 'Settings',
@@ -214,8 +227,8 @@ export default defineConfig({
             {
               label: 'Profiles',
               items: [
-                { label: 'Overview', slug: 'reference/profiles' },
-                { label: 'Format', slug: 'reference/profiles/format' },
+                { ...label('sidebar.profiles_overview'), slug: 'reference/profiles' },
+                { ...label('sidebar.profile_format'), slug: 'reference/profiles/format' },
                 { label: 'Testing', slug: 'reference/profiles/testing' },
                 { label: 'Sharing', slug: 'reference/profiles/sharing' },
                 { label: 'Architecture', slug: 'reference/profiles/architecture' },
@@ -225,9 +238,12 @@ export default defineConfig({
                 },
               ],
             },
-            { label: 'Security', slug: 'reference/security' },
+            { ...label('sidebar.security'), slug: 'reference/security' },
             { label: 'Brand assets', slug: 'brand' },
-            { label: 'Development environment', slug: 'reference/development-environment' },
+            {
+              ...label('sidebar.development_environment'),
+              slug: 'reference/development-environment',
+            },
             {
               label: 'Code tour on DeepWiki',
               link: 'https://deepwiki.com/panel-assistant/android',
