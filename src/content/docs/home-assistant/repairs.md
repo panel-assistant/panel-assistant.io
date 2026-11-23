@@ -48,6 +48,7 @@ Use the existing Repair’s guarded **Try again** only after checking its report
 - [Panel identity confirmation](#panel-identity-confirmation)
 - [Installer failure: ADB authorization](#installer-failure-adb-authorization)
 - [Adb update authorization](#adb-update-authorization)
+- [Home Assistant certificate](#home-assistant-certificate)
 - [Another Home Assistant](#another-home-assistant)
 
 ## Remove Panel Assistant from &lt;panel&gt;
@@ -353,6 +354,25 @@ Importing through the sidebar replaces the shared copy and can update other pane
 **Why it happens:** The update route requires explicit trust approval on the panel.
 
 **How to fix it:** Open the Repair and Submit, then on the named panel tick Always allow from this computer and tap Allow. Android may call Home Assistant a computer; the flow continues after approval.
+
+## Home Assistant certificate
+
+**What it means.** The panel is signed in, but it cannot verify the certificate at its Home Assistant address. Its dashboard and Home Assistant controls can be unavailable until it reconnects.
+
+**How recovery works.** When Home Assistant serves HTTPS itself, Panel Assistant can send its certificate using an already authorized Android Debug Bridge (ADB) connection. A panel that supports managed network ADB can reopen it after five minutes without a Panel Assistant connection while the certificate error persists. The panel closes managed network ADB again when it reconnects. In Hardened mode the panel never reopens ADB automatically.
+
+**How to fix it.** If the Repair says recovery is underway, give the panel time to reconnect. Otherwise, open the panel’s **Logs** page to check the failed connection. Confirm that the URL on the panel points to your Home Assistant and that the certificate is current and covers that address. If a reverse proxy presents the certificate, configure the proxy with a certificate the panel already trusts, or use a Home Assistant address with a trusted certificate. The Repair clears once the panel reconnects.
+
+### Local HTTPS for new panels
+
+If Home Assistant serves plain HTTP, you can opt in to a separate HTTPS address for panels. Add this to Home Assistant’s `configuration.yaml` (merge it into any existing `panel_assistant` block) and restart Home Assistant.
+
+```yaml
+panel_assistant:
+  local_https: true
+```
+
+Panel Assistant uses TCP port 8124 on Home Assistant’s detected private address. Home Assistant keeps its current HTTP port and existing clients and configured panels keep their URLs. A compatible new panel can receive the HTTPS address and certificate during setup. Complete sign-in on the panel so it can use the delivered certificate.
 
 ## Another Home Assistant
 

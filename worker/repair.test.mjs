@@ -7,9 +7,8 @@ import worker from './index.js';
 const topics = JSON.parse(readFileSync(new URL('./topics.json', import.meta.url), 'utf8'));
 const origin = 'https://panel-assistant.io';
 
-test('every Repair opens its own documentation section, preserving version and language', () => {
-  assert.equal(Object.keys(topics.repair).length, 37);
-  assert.equal(new Set(Object.values(topics.repair)).size, 37);
+test('every Repair opens its documented destination, preserving version and language', () => {
+  assert.equal(Object.keys(topics.repair).length, 39);
   for (const [issue, destination] of Object.entries(topics.repair)) {
     const hit = resolve(`${origin}/go/repair?issue=${issue}&v=1.0.0-rc1&build=824&lang=de`, topics);
     const url = new URL(hit.location);
@@ -61,6 +60,23 @@ test('Finish setting up opens its English section and preserves the requested la
     `${origin}/home-assistant/repairs/?v=1.0.4&build=1200&lang=de#finish-setting-up`,
   );
   assert.deepEqual(points, []);
+});
+
+test('both certificate Repairs open the same recovery guide without recording a miss', async () => {
+  for (const issue of ['ha_certificate_untrusted', 'ha_certificate_untrusted_owner']) {
+    const points = [];
+    const response = await worker.fetch(
+      new Request(`${origin}/go/repair?issue=${issue}&v=1.1.0&lang=de`),
+      { GO_MISSES: { writeDataPoint: (point) => points.push(point) } },
+    );
+    assert.equal(response.status, 302, issue);
+    assert.equal(
+      response.headers.get('location'),
+      `${origin}/home-assistant/repairs/?v=1.1.0&lang=de#home-assistant-certificate`,
+      issue,
+    );
+    assert.deepEqual(points, [], issue);
+  }
 });
 
 test('Repair forwarding keeps parameters on site and sends none to an off-site destination', () => {
