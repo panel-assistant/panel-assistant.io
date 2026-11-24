@@ -357,6 +357,8 @@ Importing through the sidebar replaces the shared copy and can update other pane
 
 ## Home Assistant certificate
 
+> Certificate recovery and local HTTPS are in development for Panel Assistant 1.1. The guidance below requires a panel app and Home Assistant integration that both support these features.
+
 **What it means.** The panel is signed in, but it cannot verify the certificate at its Home Assistant address. Its dashboard and Home Assistant controls can be unavailable until it reconnects.
 
 **How recovery works.** When Home Assistant serves HTTPS itself, Panel Assistant can send its certificate using an already authorized Android Debug Bridge (ADB) connection. A panel that supports managed network ADB can reopen it after five minutes without a Panel Assistant connection while the certificate error persists. The panel closes managed network ADB again when it reconnects. In Hardened mode the panel never reopens ADB automatically.
