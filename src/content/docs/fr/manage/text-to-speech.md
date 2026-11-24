@@ -26,5 +26,3 @@ data:
 Remplacez les deux identifiants d’entité par ceux de votre Home Assistant. Le moteur synthétise la phrase et Panel Assistant envoie la lecture au panneau via sa connexion native existante. Home Assistant et le panneau ont toujours besoin d’un chemin fonctionnel pour l’audio.
 
 Réglez au préalable le volume du lecteur multimédia du panneau si nécessaire. Pour diffuser la voix dans plusieurs pièces, fournissez une liste d’entités de lecteurs multimédias de panneaux dans `media_player_entity_id`.
-
-La synthèse vocale envoyée au lecteur multimédia du panneau par sa connexion native ne nécessite pas d’approbation sur le panneau en [mode renforcé](/fr/manage/security-mode/).

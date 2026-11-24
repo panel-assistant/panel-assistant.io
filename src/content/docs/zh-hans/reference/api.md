@@ -27,7 +27,7 @@ description: 用于自动化面板的 Home Assistant 实体与服务、面板自
 | `sensor.<panel>_proximity_level`                         | 归一化接近程度，从校准远距离基线的 `0` 到校准近距离参考值的 `100`。                                                                                                                                                                                                    |
 | `sensor.<panel>_zigbee_gateway_health`                   | 支持 Zigbee 的面板提供有范围限制的网关健康信息和已脱敏的诊断属性。                                                                                                                                                                                                     |
 | `sensor.<panel>_storage_health`                          | 存储和 SQLite 健康诊断，包括可用空间、数据库增长和有限的完整性属性。严重空间压力或数据库失败也会导致安装程序验证失败；ha-paneld 不会自动回收数据。                                                                                                                     |
-| `camera.<panel>_camera`                                  | 通过 RTSP 流提供面板摄像头实时画面和静态图像。默认关闭。在任何安全模式下，通过 Home Assistant 实体开启都需要在面板上批准；关闭不需要。还需要 Android 摄像头权限和可正常工作的摄像头使用指示器。                                                                        |
+| `camera.<panel>_camera`                                  | 通过 RTSP 流提供面板摄像头实时画面和静态图像。默认关闭。通过 Home Assistant 实体开启都需要在面板上批准；关闭不需要。还需要 Android 摄像头权限和可正常工作的摄像头使用指示器。                                                                                          |
 | `button.<panel>_reload`                                  | 在进程内重新加载内置渲染器，或重启所选外部渲染器。                                                                                                                                                                                                                     |
 | `button.<panel>_reboot`                                  | 通过可用的特权途径重启。                                                                                                                                                                                                                                               |
 | `media_player.<panel>_media_player`                      | 面板扬声器：播放 URL 或媒体源、在播放内容上播报、暂停、继续、停止，以及设置音量或静音。                                                                                                                                                                                |
@@ -87,7 +87,7 @@ data:
 
 设置页面可启动 Home Assistant 的正常浏览器登录。返回的链接可打开或复制到隐私浏览窗口，避免在面板输入凭据。Home Assistant 重定向到面板本地回调；ha-paneld 自行交换一次性代码，绝不向浏览器返回访问令牌或刷新令牌。回调与面板其他 HTTP 服务一样，只在通过可信局域网和 Host 检查后可用；它绑定到启动流程的面板地址，十分钟后过期，并发送 `no-store`/`no-referrer` 响应。
 
-此服务有意采用可信局域网模型，而非通用身份验证。路由前会拒绝非局域网对端、无效 Host 标头，以及 Origin 或 Referer 不匹配的浏览器请求。请将面板 HTTP 服务置于可信网络中，不要直接暴露到互联网。可选的[加固模式](/zh-hans/manage/security-mode/)要求对受保护的直接局域网请求现场接触面板；[安全参考](/zh-hans/reference/security/)说明了完整安全设计。
+此服务有意采用可信局域网模型，而非通用身份验证。路由前会拒绝非局域网对端、无效 Host 标头，以及 Origin 或 Referer 不匹配的浏览器请求。请将面板 HTTP 服务置于可信网络中，不要直接暴露到互联网。[安全参考](/zh-hans/reference/security/)说明了完整安全设计。
 
 ## REST API 已弃用
 

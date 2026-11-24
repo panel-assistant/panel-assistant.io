@@ -2,7 +2,7 @@
 spec: ['115926667786', '965840fbf836', '9ce330b761e2']
 help: 'Stop the vendor firmware dimming the backlight at the screen-off timeout.'
 related:
-  - /manage/security-mode/
+  - /reference/security/
 ---
 
 Some panel firmware turns the backlight right down when Android's screen-off timeout passes, even while the screen is meant to stay on, so the panel goes very dim some time after the last touch.

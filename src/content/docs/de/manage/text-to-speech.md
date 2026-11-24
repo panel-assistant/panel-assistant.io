@@ -26,5 +26,3 @@ data:
 Ersetze beide Entitäts-IDs durch die aus deinem Home Assistant. Die Engine wandelt den Satz in Sprache um und Panel Assistant sendet die Wiedergabe über die bestehende native Verbindung des Panels an das Panel. Home Assistant und das Panel benötigen weiterhin einen funktionierenden Übertragungsweg für die Audiodaten.
 
 Stelle bei Bedarf vorher die Lautstärke des Mediaplayers des Panels ein. Um in mehreren Räumen zu sprechen, gib in `media_player_entity_id` eine Liste von Mediaplayer-Entitäten der Panels an.
-
-Text-to-Speech, das über die native Verbindung an den Medienplayer des Panels gesendet wird, erfordert im [gehärteten Modus](/de/manage/security-mode/) keine Genehmigung auf dem Panel.

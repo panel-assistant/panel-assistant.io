@@ -1,7 +1,7 @@
 ---
 spec: 7feec62399e9
 related:
-  - /manage/security-mode/
+  - /reference/security/
   - /manage/panel-security/
 ---
 

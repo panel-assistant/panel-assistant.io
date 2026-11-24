@@ -2,7 +2,7 @@
 spec: 73b967b08b88
 related:
   - /home-assistant/connect-a-panel/
-  - /manage/security-mode/
+  - /reference/security/
 ---
 
 There are two ways to give the panel a Home Assistant credential:

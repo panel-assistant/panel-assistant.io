@@ -67,6 +67,9 @@ export default defineConfig({
         `${p}/install/installing-ha-paneld/`,
       ]),
     ),
+    ...Object.fromEntries(
+      localePrefixes.map((p) => [`${p}/manage/security-mode`, `${p}/reference/security/`]),
+    ),
   },
   markdown: {
     processor: satteri({ mdastPlugins: [assetUrls({ base: assetBase })] }),
@@ -171,7 +174,6 @@ export default defineConfig({
                 { ...label('sidebar.custom_wake_words'), slug: 'manage/custom-wake-words' },
                 { ...label('sidebar.vendor_packages'), slug: 'manage/vendor-packages' },
                 { ...label('sidebar.panel_security'), slug: 'manage/panel-security' },
-                { ...label('sidebar.security_mode'), slug: 'manage/security-mode' },
               ],
             },
             {

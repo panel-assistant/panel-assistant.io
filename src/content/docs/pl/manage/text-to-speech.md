@@ -26,5 +26,3 @@ data:
 Zastąp oba identyfikatory encji identyfikatorami z twojej instalacji Home Assistant. Silnik generuje wypowiedź, a Panel Assistant zleca jej odtworzenie na panelu przez swoje istniejące połączenie natywne. Home Assistant i panel nadal potrzebują działającej ścieżki przesyłania dźwięku.
 
 W razie potrzeby ustaw wcześniej głośność odtwarzacza multimedialnego panelu. Aby odtwarzać mowę w kilku pomieszczeniach, podaj listę encji odtwarzaczy multimedialnych paneli w `media_player_entity_id`.
-
-Mowa syntetyzowana z tekstu, wysyłana do odtwarzacza multimediów panelu przez jego natywne połączenie, nie wymaga zatwierdzenia na panelu w [trybie Hardened](/pl/manage/security-mode/).

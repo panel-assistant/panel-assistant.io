@@ -26,5 +26,3 @@ data:
 将这两个实体 ID 替换为您的 Home Assistant 中的实体 ID。引擎将短语合成为语音，Panel Assistant 则通过面板现有的原生连接将播放内容发送到面板。Home Assistant 与面板之间仍需有可用的音频传输路径。
 
 如有需要，请事先设置面板媒体播放器的音量。要在多个房间中朗读，请在 `media_player_entity_id` 中提供面板媒体播放器实体列表。
-
-在[强化模式](/zh-hans/manage/security-mode/)下，通过原生连接发送到面板媒体播放器的文本转语音无需在面板上批准。

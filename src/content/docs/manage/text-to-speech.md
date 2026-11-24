@@ -25,5 +25,3 @@ data:
 Replace both entity IDs with the ones in your Home Assistant. The engine renders the phrase and Panel Assistant sends playback to the panel over its existing native connection. Home Assistant and the panel still need a working route for the audio.
 
 Set the panel's media player volume beforehand if needed. To speak in several rooms, supply a list of panel media player entities in `media_player_entity_id`.
-
-Text-to-speech sent to the panel's media player over its native connection does not require on-panel approval in [Hardened mode](/manage/security-mode/).

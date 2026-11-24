@@ -73,7 +73,7 @@
     "provisioning-safety": "/manage/install-safety/",
     "releasing": "/reference/development-environment/",
     "roadmap": "/reference/development-environment/",
-    "security-mode": "/manage/security-mode/",
+    "security-mode": "/reference/security/",
     "tts": "/manage/text-to-speech/",
     "vendor-taming": "/manage/vendor-packages/"
   },
