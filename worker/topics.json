@@ -117,6 +117,7 @@
     "ha_certificate_untrusted": "/home-assistant/repairs/#home-assistant-certificate",
     "ha_certificate_untrusted_owner": "/home-assistant/repairs/#home-assistant-certificate",
     "another_home_assistant": "/home-assistant/repairs/#another-home-assistant",
-    "entity_filter_not_converged": "/home-assistant/repairs/#entity-filter-not-converged"
+    "entity_filter_not_converged": "/home-assistant/repairs/#entity-filter-not-converged",
+    "entity_filter_analysis_unavailable": "/home-assistant/repairs/#entity-filter-analysis-unavailable"
   }
 }

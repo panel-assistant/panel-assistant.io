@@ -391,3 +391,11 @@ Panel Assistant uses TCP port 8124 on Home Assistant’s detected private addres
 The panel has refused or failed the same entity-filter update for at least 30 minutes. Its dashboard keeps using the previous set of entities.
 
 Open **entity settings** from the Repair to review the panel’s filter and connection status. Follow any instructions shown there. The warning clears when the panel accepts the update or reports that the matching set is applied or pending.
+
+## Entity filter analysis unavailable
+
+> Server-managed entity filtering is in development for Panel Assistant 1.1.
+
+Panel Assistant could not read the dashboard named in the Repair or its saved filter data. Panels using that dashboard keep their current filter.
+
+Open the dashboard in Home Assistant and check that it loads. If the warning persists, open **Settings → System → Logs** and look for Panel Assistant errors. The warning clears when Panel Assistant can analyse the dashboard again.
