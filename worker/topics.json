@@ -116,6 +116,7 @@
     "adb_update_authorization": "/home-assistant/repairs/#adb-update-authorization",
     "ha_certificate_untrusted": "/home-assistant/repairs/#home-assistant-certificate",
     "ha_certificate_untrusted_owner": "/home-assistant/repairs/#home-assistant-certificate",
-    "another_home_assistant": "/home-assistant/repairs/#another-home-assistant"
+    "another_home_assistant": "/home-assistant/repairs/#another-home-assistant",
+    "entity_filter_not_converged": "/home-assistant/repairs/#entity-filter-not-converged"
   }
 }

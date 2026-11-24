@@ -383,3 +383,11 @@ Panel Assistant uses TCP port 8124 on Home Assistant’s detected private addres
 **Why it happens:** The panel’s saved Home Assistant address identifies a different server from this one.
 
 **How to fix it:** If you intend this panel to connect here, follow its Repair link to Configure, enter this Home Assistant address, save, then reconnect and sign in as the account you want the panel to use. If it belongs on the other server, leave its settings alone and ignore this Repair. If the sidebar cannot reach it, open Configure directly on the panel’s network.
+
+## Entity filter not converged
+
+> Server-managed entity filtering is in development for Panel Assistant 1.1.
+
+The panel has refused or failed the same entity-filter update for at least 30 minutes. Its dashboard keeps using the previous set of entities.
+
+Open **entity settings** from the Repair to review the panel’s filter and connection status. Follow any instructions shown there. The warning clears when the panel accepts the update or reports that the matching set is applied or pending.
