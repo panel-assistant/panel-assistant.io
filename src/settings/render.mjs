@@ -2,12 +2,14 @@
 // related page titles from disk, so the rules for what a page shows can be tested directly.
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
+import { compareVersions, parseVersion } from './extract.mjs';
 
 // Explanations written from the code and documents that delivered each setting, one file per
 // setting key. Each names the spec fingerprint it was written against; a version whose spec
 // differs shows the setting without it rather than an explanation that may no longer be true.
 // A spec list accepts known presentation-only revisions. Optional quoted help preserves full
 // English help removed from the app, shown only when the matching version has no help of its own.
+// A noteBefore records behavior that changed without changing the setting spec.
 export function readDepth(dir) {
   const depth = {};
   for (const file of existsSync(dir) ? readdirSync(dir) : []) {
@@ -23,12 +25,17 @@ export function readDepth(dir) {
       ![].concat(spec).every((hash) => /^[0-9a-f]{12}$/.test(hash))
     )
       throw new Error(`${file}: missing spec fingerprint`);
+    const historical = /^noteBefore: (.+)$/m.exec(m[1]);
+    const [, before, note] = /^(\S+) (.+)$/.exec(historical?.[1] ?? '') ?? [];
+    if (historical && !parseVersion(before))
+      throw new Error(`${file}: noteBefore requires a version followed by a note`);
     const help = /^help: (".*"|'.*')$/m.exec(m[1])?.[1];
     const related = [...m[1].matchAll(/^ {2}- (\/[^\s#]*\/(?:#[\w-]+)?)$/gm)].map((r) => r[1]);
     depth[file.slice(0, -3)] = {
       spec,
       related,
       body: m[2].trim(),
+      ...(note ? { historical: { before, note } } : {}),
       ...(help
         ? {
             help: help.startsWith("'") ? help.slice(1, -1).replaceAll("''", "'") : JSON.parse(help),
@@ -91,6 +98,8 @@ export function page(version, groups, latest, order, depth, titleOf) {
       const help = s.help || more?.help;
       if (help) lines.push('', escape(help));
       if (more?.body) lines.push('', more.body);
+      if (more?.historical && compareVersions(version, more.historical.before) < 0)
+        lines.push('', ':::note', more.historical.note, ':::');
       if (more?.related.length)
         lines.push(
           '',

@@ -38,7 +38,7 @@ Een camera vermelden die het bord niet beschikbaar stelt is veilig. Een lichte r
 
 Eén vereiste hoort bij de vlag. Cameragebruik wordt geweigerd tenzij het paneel in de kamer kan tonen dat de camera open is, en bij een uitgeschakeld scherm vereist dat een route buiten het scherm. Zorg voor een werkende ledindicatie voor opnamen terwijl het scherm uit is. Bij een ingeschakeld scherm kan de schermindicator zonder led aan de vereiste voldoen. Stel `hardware.camera_lens_offset_px` zo in dat die indicator onder de lens staat in plaats van ernaast.
 
-De vlag verandert niets anders aan de camera: deze blijft uit totdat je haar inschakelt, de schakelaar is nooit een voorgestelde standaardinstelling en inschakelen via de Home Assistant-camera-entiteit vraagt in elke beveiligingsmodus om goedkeuring op het eigen scherm van het paneel. De Camera-instelling in Configureren is een afzonderlijke configuratieroute voor de eigenaar.
+De vlag verandert niets anders aan de camera: deze blijft uit totdat je haar inschakelt, de schakelaar is nooit een voorgestelde standaardinstelling en inschakelen via de Home Assistant-camera-entiteit vraagt om goedkeuring op het eigen scherm van het paneel. De Camera-instelling in Configureren is een afzonderlijke configuratieroute voor de eigenaar.
 
 ## Catalogus
 

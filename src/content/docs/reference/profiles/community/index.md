@@ -37,7 +37,7 @@ Declaring a camera the board does not expose is safe rather than harmful. A ligh
 
 One requirement travels with the flag. Camera use fails closed unless the panel can show the room that it is open, and while the screen is off that means an off-display route. For capture while the screen is off, provide a working LED indication route. While the screen is lit, the on-screen indicator can satisfy the requirement without an LED. Set `hardware.camera_lens_offset_px` so that indicator sits under the lens rather than beside it.
 
-Everything else about the camera is unchanged by the flag: it stays off until enabled, the switch is never a suggested default, and turning it on through the Home Assistant camera entity asks for approval on the panel's own screen in every security mode. The Camera setting in Configure is a separate owner configuration path.
+Everything else about the camera is unchanged by the flag: it stays off until enabled, the switch is never a suggested default, and turning it on through the Home Assistant camera entity asks for approval on the panel's own screen. The Camera setting in Configure is a separate owner configuration path.
 
 ## Catalogue
 

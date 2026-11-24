@@ -38,7 +38,7 @@ Zadeklarowanie kamery nieudostępnianej przez płytę jest bezpieczne. Lekka kon
 
 Z flagą wiąże się jeden wymóg. Użycie kamery jest blokowane, jeśli panel nie może sygnalizować osobom w pomieszczeniu, że jest otwarta; przy wyłączonym ekranie wymaga to sygnalizacji poza ekranem. Do przechwytywania przy wyłączonym ekranie zapewnij działającą sygnalizację LED. Gdy ekran świeci, wskaźnik ekranowy może spełnić wymóg bez LED. Ustaw `hardware.camera_lens_offset_px`, aby wskaźnik znalazł się pod obiektywem zamiast obok niego.
 
-Flaga nie zmienia pozostałych zasad kamery: pozostaje wyłączona do włączenia, przełącznik nigdy nie jest sugerowanym ustawieniem domyślnym, a włączenie przez encję kamery Home Assistant wymaga zgody na ekranie samego panelu w każdym trybie bezpieczeństwa. Ustawienie Kamera w Konfiguracji jest osobną ścieżką konfiguracji właściciela.
+Flaga nie zmienia pozostałych zasad kamery: pozostaje wyłączona do włączenia, przełącznik nigdy nie jest sugerowanym ustawieniem domyślnym, a włączenie przez encję kamery Home Assistant wymaga zgody na ekranie samego panelu. Ustawienie Kamera w Konfiguracji jest osobną ścieżką konfiguracji właściciela.
 
 ## Katalog
 

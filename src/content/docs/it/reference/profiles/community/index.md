@@ -38,7 +38,7 @@ Dichiarare una fotocamera non esposta dalla scheda è sicuro e non dannoso. Un c
 
 Un requisito accompagna questa opzione. L'uso della fotocamera viene negato se il pannello non può mostrare alla stanza che è aperta, e mentre lo schermo è spento ciò richiede un percorso di indicazione indipendente dallo schermo. Per acquisire con lo schermo spento, fornisci un percorso funzionante di indicazione LED. Mentre lo schermo è acceso, l'indicatore sullo schermo può soddisfare il requisito senza LED. Imposta `hardware.camera_lens_offset_px` affinché quell'indicatore sia sotto l'obiettivo anziché accanto.
 
-Tutto il resto della fotocamera rimane invariato rispetto all'opzione: rimane spenta finché non viene abilitata, l'interruttore non è mai un valore predefinito suggerito e l'attivazione tramite l'entità fotocamera di Home Assistant chiede approvazione sullo schermo del pannello in ogni modalità di sicurezza. L'impostazione Videocamera in Configura è un percorso separato di configurazione del proprietario.
+Tutto il resto della fotocamera rimane invariato rispetto all'opzione: rimane spenta finché non viene abilitata, l'interruttore non è mai un valore predefinito suggerito e l'attivazione tramite l'entità fotocamera di Home Assistant chiede approvazione sullo schermo del pannello. L'impostazione Videocamera in Configura è un percorso separato di configurazione del proprietario.
 
 ## Catalogo
 

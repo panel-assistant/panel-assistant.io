@@ -6,6 +6,8 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { resolve } from '../../worker/resolve.js';
 import { markdownToHtml } from 'satteri';
+import { fileURLToPath } from 'node:url';
+import { page, readDepth } from './render.mjs';
 
 test('generated historical settings render help Markdown and omit retired allowed-app links', () => {
   const root = mkdtempSync(join(tmpdir(), 'settings-reference-'));
@@ -176,5 +178,33 @@ test('a registry key written as another class constant resolves from that class 
     assert.deepEqual(manifest.versions['1.0.1'].keys, ['presence_mode']);
   } finally {
     rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test('the keep-panel-responsive approval note is present only before 1.1', () => {
+  const depth = readDepth(fileURLToPath(new URL('./depth/', import.meta.url)));
+  const groups = [
+    {
+      name: 'Behaviour',
+      settings: [
+        {
+          key: 'keep_awake',
+          label: 'Keep panel responsive',
+          spec: 'fd3046640bd7', // Identical across the 1.0 and 1.1 release lines.
+          facts: ['Default on'],
+          advanced: true,
+        },
+      ],
+    },
+  ];
+  const render = (version) => page(version, groups, '1.1.0', 1, depth, () => 'Security posture');
+  const approval =
+    /In Hardened security mode, turning it off from the network needs approval at the panel\./;
+
+  assert.match(render('1.0.3'), approval);
+  for (const version of ['1.1.0-rc1', '1.1.0']) {
+    const markdown = render(version);
+    assert.match(markdown, /Panel Assistant holds two Android locks/);
+    assert.doesNotMatch(markdown, approval);
   }
 });

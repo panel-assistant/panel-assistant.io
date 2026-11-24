@@ -361,7 +361,7 @@ Importing through the sidebar replaces the shared copy and can update other pane
 
 **What it means.** The panel is signed in, but it cannot verify the certificate at its Home Assistant address. Its dashboard and Home Assistant controls can be unavailable until it reconnects.
 
-**How recovery works.** When Home Assistant serves HTTPS itself, Panel Assistant can send its certificate using an already authorized Android Debug Bridge (ADB) connection. A panel that supports managed network ADB can reopen it after five minutes without a Panel Assistant connection while the certificate error persists. The panel closes managed network ADB again when it reconnects. In Hardened mode the panel never reopens ADB automatically.
+**How recovery works.** When Home Assistant serves HTTPS itself, Panel Assistant can send its certificate using an already authorized Android Debug Bridge (ADB) connection. A panel that supports managed network ADB can reopen it after five minutes without a Panel Assistant connection while the certificate error persists. The panel closes managed network ADB again when it reconnects.
 
 **How to fix it.** If the Repair says recovery is underway, give the panel time to reconnect. Otherwise, open the panel’s **Logs** page to check the failed connection. Confirm that the URL on the panel points to your Home Assistant and that the certificate is current and covers that address. If a reverse proxy presents the certificate, configure the proxy with a certificate the panel already trusts, or use a Home Assistant address with a trusted certificate. The Repair clears once the panel reconnects.
 
