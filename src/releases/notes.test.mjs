@@ -55,6 +55,27 @@ test('releases are newest first and app notes sit inside their Panel Assistant r
   assert.equal(page.match(/<details open>/g).length, 2);
 });
 
+test('only Panel Assistant release-candidate notes link to the store for pre-release updates', () => {
+  const page = render(
+    readNotes(
+      fixture({
+        'panel-assistant/1.0.0.md': note('1.0.0', '2026-11-06'),
+        'panel-assistant/1.0.1-rc1.md': note('1.0.1-rc1', '2026-11-20', 'app: [1.0.1-rc1]\n'),
+        'panel-app/1.0.1-rc1.md': note('1.0.1-rc1', '2026-11-20'),
+        'panel-app/1.0.1-rc2.md': note('1.0.1-rc2', '2026-11-21'),
+      }),
+    ),
+  );
+  const store =
+    'https://my.home-assistant.io/redirect/hacs_repository/?owner=panel-assistant&repository=ha-integration';
+  const integrationNotes = page.match(
+    /id="panel-assistant-1-0-1-rc1"[\s\S]*?<div data-component="panel-assistant">([\s\S]*?)<\/div>/,
+  )?.[1];
+  assert.ok(integrationNotes?.includes(`[open Panel Assistant in Marketplace or HACS](${store})`));
+  assert.match(integrationNotes, /enable pre-releases for the repository/);
+  assert.equal(page.split(store).length - 1, 1);
+});
+
 test('a pairing with missing app notes, a misnamed file or a wrong prerelease flag fails the build', () => {
   assert.throws(
     () =>

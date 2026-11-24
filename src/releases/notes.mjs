@@ -13,6 +13,10 @@ export const COMPONENTS = {
   'panel-app': 'panel app',
 };
 
+const STORE_URL =
+  'https://my.home-assistant.io/redirect/hacs_repository/?owner=panel-assistant&repository=ha-integration';
+const PRERELEASE_OPT_IN = `To receive pre-release updates, [open Panel Assistant in Marketplace or HACS](${STORE_URL}) and enable pre-releases for the repository.`;
+
 // Stable releases keep their GitHub page; pre-releases are deleted there at the promote.
 const GITHUB = {
   'panel-assistant': (v) => `https://github.com/panel-assistant/ha-integration/releases/tag/${v}`,
@@ -129,10 +133,11 @@ export function render(notes) {
   ].sort((a, b) => b.date.localeCompare(a.date) || compareVersions(b.version, a.version));
 
   function paSection(p) {
+    const body = p.prerelease ? `${PRERELEASE_OPT_IN}\n\n${p.body}` : p.body;
     const inner = [
       `<div data-component="panel-assistant">`,
       '',
-      demote(p.body, 0),
+      demote(body, 0),
       '',
       `</div>`,
       ...p.app.map((v) => appBlock(notes['panel-app'].get(v))),
