@@ -295,3 +295,15 @@ test('routine install, update and repair guidance needs no command line outside 
     /Everything happens in Home Assistant[\s\S]*Nothing to install on your computer[\s\S]*switch on debugging in its own Settings[\s\S]*Sonoff NSPanel Pro[\s\S]*Tuya TPA10[\s\S]*The same result/,
   );
 });
+
+test('bookmarked security mode pages send readers to the security reference in their language', () => {
+  for (const prefix of ['', ...LOCALES.map((locale) => `/${locale}`)]) {
+    const oldPage = html(`${prefix}/manage/security-mode/`);
+    const target = `${prefix}/reference/security/`;
+    assert.ok(
+      oldPage.includes(`http-equiv="refresh" content="0;url=${target}"`),
+      `${prefix}/manage/security-mode/ must redirect to ${target}`,
+    );
+    assert.match(content(target), /<h1\b/);
+  }
+});

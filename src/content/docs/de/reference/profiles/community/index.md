@@ -38,7 +38,7 @@ Eine Kamera zu deklarieren, die die Platine nicht bereitstellt, ist sicher und s
 
 Eine Anforderung gehört zum Schalter. Die Kameranutzung wird sicher verweigert, wenn das Panel dem Raum nicht anzeigen kann, dass sie geöffnet ist. Bei ausgeschaltetem Bildschirm erfordert das einen Anzeigeweg außerhalb des Displays. Stelle für Aufnahmen bei ausgeschaltetem Bildschirm eine funktionierende LED-Anzeige bereit. Bei eingeschaltetem Bildschirm kann die Bildschirmanzeige die Anforderung ohne LED erfüllen. Setze `hardware.camera_lens_offset_px` so, dass diese Anzeige unter der Linse statt daneben sitzt.
 
-Alles andere an der Kamera bleibt durch das Flag unverändert: Sie bleibt aus, bis sie aktiviert wird, der Schalter ist nie als Standard vorgeschlagen, und das Einschalten über die Home Assistant-Kameraentität fordert in jedem Sicherheitsmodus eine Bestätigung auf dem Bildschirm des Panels an. Die Kameraeinstellung unter Konfiguration ist ein separater Konfigurationsweg für den Besitzer.
+Alles andere an der Kamera bleibt durch das Flag unverändert: Sie bleibt aus, bis sie aktiviert wird, der Schalter ist nie als Standard vorgeschlagen, und das Einschalten über die Home Assistant-Kameraentität fordert eine Bestätigung auf dem Bildschirm des Panels an. Die Kameraeinstellung unter Konfiguration ist ein separater Konfigurationsweg für den Besitzer.
 
 ## Katalog
 

@@ -38,7 +38,7 @@ Declarar una cámara que la placa no expone es seguro. Una comprobación ligera 
 
 La opción lleva consigo un requisito. La cámara no funciona si el panel no puede indicar a quienes están en la habitación que está abierta; con la pantalla apagada, eso requiere una vía de indicación fuera de la pantalla. Para capturar con la pantalla apagada, proporciona una vía funcional de indicación LED. Con la pantalla encendida, el indicador en pantalla puede cumplir el requisito sin LED. Establece `hardware.camera_lens_offset_px` para que el indicador quede bajo la lente en lugar de a su lado.
 
-El resto del comportamiento de la cámara no cambia: permanece apagada hasta que se habilite, el interruptor nunca se propone como opción predeterminada y encenderla mediante la entidad de cámara de Home Assistant requiere aprobación en la propia pantalla del panel en todos los modos de seguridad. El ajuste Cámara de Configurar es una vía independiente de configuración del propietario.
+El resto del comportamiento de la cámara no cambia: permanece apagada hasta que se habilite, el interruptor nunca se propone como opción predeterminada y encenderla mediante la entidad de cámara de Home Assistant requiere aprobación en la propia pantalla del panel. El ajuste Cámara de Configurar es una vía independiente de configuración del propietario.
 
 ## Catálogo
 

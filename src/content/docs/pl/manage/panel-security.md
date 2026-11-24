@@ -28,4 +28,4 @@ Panel Assistant może pobrać zweryfikowaną aktualizację aplikacji panelu na m
 
 Oddzielenie sieci ogranicza urządzenia, które mogą dotrzeć do interfejsu internetowego i API panelu. Nie ogranicza uprawnień konta Home Assistant już zalogowanego na panelu. Jeśli panel używa konta administratora, ta sesja pozostaje sesją administratora nawet w odizolowanej sieci VLAN. Wybierz konto i reguły zapory zgodnie z poziomem zaufania do urządzenia na ścianie i sieci lokalnej.
 
-Interfejs internetowy panelu i zwykłe sterowanie zakładają zaufaną sieć lokalną. Opcjonalny [tryb wzmocniony](/pl/manage/security-mode/) wymaga fizycznego dostępu dla wybranych bezpośrednich żądań LAN o dużych skutkach. Niektóre zwykłe działania administracyjne mogą być wykonywane przez uwierzytelniony pasek boczny Panel Assistant przez administratora Home Assistant; inne chronione operacje nadal wymagają zatwierdzenia na ekranie panelu. Nie zastępuje to oddzielenia sieci ani nie uwierzytelnia każdego żądania API.
+Interfejs internetowy panelu i zwykłe sterowanie zakładają zaufaną sieć lokalną. Model zaufania opisuje [dokumentacja bezpieczeństwa](/pl/reference/security/).

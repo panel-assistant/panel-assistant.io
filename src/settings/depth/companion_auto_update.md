@@ -2,7 +2,7 @@
 spec: ['d43d8611b5c1', '5ae4cfa2eefb', '3b53f0452cc2']
 help: 'Install/update the minimal HA Companion over root when missing or out of date.'
 related:
-  - /manage/security-mode/
+  - /reference/security/
 ---
 
 Panels have no Play Store, so a minimal Home Assistant Companion app installed on them never updates on its own. With this on, the daily update check (about 30 seconds after Panel Assistant starts, then every 24 hours) does the following, using the same signature-checked installer as Panel Assistant's own updates:

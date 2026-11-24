@@ -26,5 +26,3 @@ data:
 Sostituisci entrambi gli ID delle entità con quelli presenti nel tuo Home Assistant. Il motore sintetizza la frase e Panel Assistant invia la riproduzione al pannello tramite la sua connessione nativa esistente. Home Assistant e il pannello hanno comunque bisogno di un percorso funzionante per l'audio.
 
 Imposta prima il volume del lettore multimediale del pannello, se necessario. Per parlare in più stanze, fornisci un elenco di entità dei lettori multimediali dei pannelli in `media_player_entity_id`.
-
-La sintesi vocale inviata al lettore multimediale del pannello tramite la sua connessione nativa non richiede l'approvazione sul pannello in [modalità protetta](/it/manage/security-mode/).

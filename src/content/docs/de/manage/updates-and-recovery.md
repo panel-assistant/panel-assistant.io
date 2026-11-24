@@ -16,7 +16,7 @@ Ein unterstütztes gerootetes Panel kann Netzwerk-ADB ausgeschaltet lassen, wäh
 
 ### Panels, die ADB benötigen
 
-Wenn du ein Update aus Home Assistant installierst, verwendet Panel Assistant automatisch ADB für Panels, die das Update nicht selbst installieren können. Wenn das Panel die Verbindung ohne Antippen auf dem Bildschirm annimmt, umfasst deine ursprüngliche Zustimmung zur Installation von Panel Assistant auch das Erstellen und Speichern eines ADB-Schlüssels für zukünftige Updates. Wenn das Panel eine Bestätigung auf seinem Bildschirm verlangt, zeigt Home Assistant eine Reparatur an, die das Panel nennt und die Autorisierung startet. Folge der Reparatur, um die Aufforderung auf diesem Panel zu bestätigen. Ein Panel im [gehärteten Sicherheitsmodus](/de/manage/security-mode/) verweigert Netzwerk-ADB. Schalte es deshalb vor einem Update, das ADB benötigt, am Panel wieder in den entspannten Modus.
+Wenn du ein Update aus Home Assistant installierst, verwendet Panel Assistant automatisch ADB für Panels, die das Update nicht selbst installieren können. Wenn das Panel die Verbindung ohne Antippen auf dem Bildschirm annimmt, umfasst deine ursprüngliche Zustimmung zur Installation von Panel Assistant auch das Erstellen und Speichern eines ADB-Schlüssels für zukünftige Updates. Wenn das Panel eine Bestätigung auf seinem Bildschirm verlangt, zeigt Home Assistant eine Reparatur an, die das Panel nennt und die Autorisierung startet. Folge der Reparatur, um die Aufforderung auf diesem Panel zu bestätigen.
 
 ### Ein Panel, das sich nicht aktualisieren lässt
 

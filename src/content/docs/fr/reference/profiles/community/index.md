@@ -38,7 +38,7 @@ Déclarer une caméra que la carte n’expose pas est sans danger. Une sonde lé
 
 Une exigence accompagne ce drapeau. La caméra reste bloquée si le panneau ne peut pas indiquer à la pièce qu’elle est ouverte ; lorsque l’écran est éteint, cela nécessite une indication hors écran. Pour capturer avec l’écran éteint, fournissez une voie d’indication LED fonctionnelle. Lorsque l’écran est allumé, l’indicateur à l’écran peut satisfaire l’exigence sans LED. Définissez `hardware.camera_lens_offset_px` pour placer cet indicateur sous l’objectif plutôt qu’à côté.
 
-Tout le reste du fonctionnement de la caméra est inchangé : elle reste désactivée tant qu’elle n’a pas été activée, son interrupteur n’est jamais un réglage par défaut suggéré, et l’activer via l’entité caméra Home Assistant demande une approbation sur l’écran du panneau dans tous les modes de sécurité. Le réglage Caméra dans Configurer est une voie de configuration distincte pour le propriétaire.
+Tout le reste du fonctionnement de la caméra est inchangé : elle reste désactivée tant qu’elle n’a pas été activée, son interrupteur n’est jamais un réglage par défaut suggéré, et l’activer via l’entité caméra Home Assistant demande une approbation sur l’écran du panneau. Le réglage Caméra dans Configurer est une voie de configuration distincte pour le propriétaire.
 
 ## Catalogue
 

@@ -2,7 +2,7 @@
 spec: 7626530997d1
 related:
   - /manage/updates-and-recovery/
-  - /manage/security-mode/
+  - /reference/security/
 ---
 
 With this on, the panel checks for a newer release about 30 seconds after Panel Assistant starts and then once every 24 hours, and installs it when one is available on the [update channel](#update_channel). The install is signature-checked, and the app restarts itself onto the new version. The same daily check runs the other automatic updates first, because this one restarts the app:

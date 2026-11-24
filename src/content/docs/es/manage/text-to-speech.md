@@ -26,5 +26,3 @@ data:
 Sustituye ambos ID de entidad por los de tu Home Assistant. El motor sintetiza la frase y Panel Assistant envía la reproducción al panel a través de su conexión nativa existente. Home Assistant y el panel siguen necesitando una ruta funcional para el audio.
 
 Ajusta previamente el volumen del reproductor multimedia del panel si es necesario. Para hablar en varias habitaciones, proporciona una lista de entidades de reproductores multimedia de los paneles en `media_player_entity_id`.
-
-En el [modo reforzado](/es/manage/security-mode/), el texto a voz enviado al reproductor multimedia del panel a través de su conexión nativa no requiere aprobación en el panel.

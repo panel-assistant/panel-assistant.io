@@ -2,7 +2,7 @@
 spec: 9b681eb8e25c
 related:
   - /hardware/guides/update-the-webview/
-  - /manage/security-mode/
+  - /reference/security/
 ---
 
 Panel profiles can name a known-good System WebView build for the panel. This setting decides when Panel Assistant installs it:

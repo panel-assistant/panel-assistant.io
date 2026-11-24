@@ -26,5 +26,3 @@ data:
 Vervang beide entiteits-ID's door die in je Home Assistant. De engine zet de zin om in spraak en Panel Assistant stuurt de weergave naar het paneel via de bestaande native verbinding. Home Assistant en het paneel hebben nog steeds een werkende route voor de audio nodig.
 
 Stel zo nodig vooraf het volume van de mediaspeler van het paneel in. Om in meerdere ruimtes te spreken, geef je in `media_player_entity_id` een lijst met mediaspelerentiteiten van panelen op.
-
-Tekst-naar-spraak die via de eigen verbinding naar de mediaspeler van het paneel wordt gestuurd, vereist in de [Hardened-modus](/nl/manage/security-mode/) geen goedkeuring op het paneel.
