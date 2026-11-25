@@ -363,7 +363,7 @@ Importing through the sidebar replaces the shared copy and can update other pane
 
 ## Home Assistant certificate
 
-> Certificate recovery and local HTTPS are in development for Panel Assistant 1.1. The guidance below requires a panel app and Home Assistant integration that both support these features.
+> Certificate recovery and local HTTPS come with Panel Assistant 1.1. The guidance below requires a panel app and Home Assistant integration that both support these features.
 
 **What it means.** The panel is signed in, but it cannot verify the certificate at its Home Assistant address. Its dashboard and Home Assistant controls can be unavailable until it reconnects.
 
@@ -392,7 +392,7 @@ Panel Assistant uses TCP port 8124 on Home Assistant’s detected private addres
 
 ## Entity filter not converged
 
-> Server-managed entity filtering is in development for Panel Assistant 1.1.
+> Server-managed entity filtering comes with Panel Assistant 1.1.
 
 The panel has refused or failed the same entity-filter update for at least 30 minutes. Its dashboard keeps using the previous set of entities.
 
@@ -400,7 +400,7 @@ Open **entity settings** from the Repair to review the panel’s filter and conn
 
 ## Entity filter analysis unavailable
 
-> Server-managed entity filtering is in development for Panel Assistant 1.1.
+> Server-managed entity filtering comes with Panel Assistant 1.1.
 
 Panel Assistant could not read the dashboard named in the Repair or its saved filter data. Panels using that dashboard keep their current filter.
 
