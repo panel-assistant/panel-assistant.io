@@ -2,7 +2,7 @@
 // the panel pages actually carry, so a new key on one page becomes a column with no code change.
 // Near-duplicate spellings are reported so conventions converge instead of splitting a column.
 
-// Keys that Starlight itself defines for every page. They describe the page, not the panel.
+// Page metadata and catalogue fields already handled by the comparison table.
 const PAGE_KEYS = new Set([
   'title',
   'description',
@@ -20,6 +20,7 @@ const PAGE_KEYS = new Set([
   'badge',
   'pagefind',
   'draft',
+  'verifiedAppVersion',
   // A vendor family page (one manufacturer, several models) rather than one panel: excluded from
   // the comparison table and the editor's discovered fields the same way.
   'panelIndex',

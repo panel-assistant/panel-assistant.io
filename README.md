@@ -39,11 +39,13 @@ That serves the site at http://localhost:4321 with live reload. `npm run build` 
 ```sh
 npm run format:check   # Prettier
 npm run check          # Astro content and type check
-npm run build          # production build, which also validates internal links
+npm run build          # production build, which checks internal links and app-version stamps
 npm test               # the /go redirect table against the pages the build produced
 ```
 
 `npm run format` rewrites files in place. The same checks run in CI on every push and pull request. To exercise the redirect Worker itself, `npx wrangler dev --config worker/wrangler.jsonc` serves the built site with the router in front of it.
+
+Use optional `verifiedAppVersion: 1.0.3` front matter after checking a page's app behaviour against that stable Android release. The build counts newer stable releases in the Android release catalogue and fails when the stamp is more than three releases behind. Omit the field for hardware-only facts.
 
 ## Layout
 

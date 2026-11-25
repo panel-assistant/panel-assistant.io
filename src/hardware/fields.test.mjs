@@ -7,7 +7,7 @@ import { assetUrls, rewriteAssetUrl } from '../plugins/asset-urls.mjs';
 test('fields are the union of keys across pages, most used first, page keys excluded', () => {
   const fields = collectFields([
     { title: 'A', description: 'd', sidebar: {}, relays: 2, android: '11', soc: 'rk3566' },
-    { title: 'B', soc: 'px30', screen: '4 in' },
+    { title: 'B', verifiedAppVersion: '1.0.3', soc: 'px30', screen: '4 in' },
     { title: 'C', soc: 'rk3576', android: '12' },
   ]);
   assert.deepEqual(fields, ['soc', 'android', 'relays', 'screen']);

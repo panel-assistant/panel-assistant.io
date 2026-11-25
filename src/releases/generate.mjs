@@ -4,6 +4,7 @@ import { pathToFileURL } from 'node:url';
 
 const API = 'https://api.github.com/repos/panel-assistant/android/releases';
 const MAX_CATALOGUE = 1024 * 1024;
+const PAGE_SIZE = 30;
 // A release's short summary, shown in Home Assistant's update dialog for a panel. Bodies longer
 // than this are full notes from before summaries were short, so they are left out, and so is a
 // body without the link to the full notes.
@@ -75,8 +76,24 @@ function minimalRelease(value) {
   return result;
 }
 
+async function writeCatalogue(output, json) {
+  const target = output instanceof URL ? output : pathToFileURL(output);
+  await mkdir(new URL('.', target), { recursive: true });
+  const temporary = new URL(`${target.pathname}.tmp`, target);
+  await writeFile(temporary, json);
+  await rename(temporary, target);
+}
+
+function publishedStable(value) {
+  if (value?.draft !== false || value.prerelease !== false || typeof value.tag_name !== 'string') {
+    return null;
+  }
+  return { tag_name: value.tag_name, draft: false, prerelease: false };
+}
+
 export async function generate({
   fetchImpl = fetch,
+  verificationOutput,
   output = new URL('../../public/releases/v1.json', import.meta.url),
   summariesOutput = new URL('../../public/releases/summaries-v1.json', import.meta.url),
   token = process.env.GITHUB_TOKEN,
@@ -92,9 +109,10 @@ export async function generate({
   };
   const [latestValue, recent] = await Promise.all([
     request(`${API}/latest`, true),
-    request(`${API}?per_page=30`),
+    request(`${API}?per_page=${PAGE_SIZE}`),
   ]);
-  if (!Array.isArray(recent) || recent.length > 30) throw new Error('Malformed release list');
+  if (!Array.isArray(recent) || recent.length > PAGE_SIZE)
+    throw new Error('Malformed release list');
   const latest = latestValue === undefined ? null : minimalRelease(latestValue);
   if (latest?.prerelease) throw new Error('Latest stable release is a prerelease');
   const releases = recent.map(minimalRelease);
@@ -123,11 +141,25 @@ export async function generate({
   }
   const json = JSON.stringify({ schema: 1, latest, releases }) + '\n';
   if (Buffer.byteLength(json) > MAX_CATALOGUE) throw new Error('Release catalogue exceeds 1 MiB');
-  const target = output instanceof URL ? output : pathToFileURL(output);
-  await mkdir(new URL('.', target), { recursive: true });
-  const temporary = new URL(`${target.pathname}.tmp`, target);
-  await writeFile(temporary, json);
-  await rename(temporary, target);
+  if (verificationOutput) {
+    // The mixed client catalogue can contain a full page of prereleases. The content
+    // check needs stable versions from older pages, including backfilled releases.
+    const stable = new Map();
+    let page = recent;
+    for (let number = 1; ; number++) {
+      for (const value of page) {
+        const release = publishedStable(value);
+        if (release) stable.set(release.tag_name, release);
+      }
+      if (page.length < PAGE_SIZE) break;
+      page = await request(`${API}?per_page=${PAGE_SIZE}&page=${number + 1}`);
+      if (!Array.isArray(page) || page.length > PAGE_SIZE)
+        throw new Error('Malformed release list');
+    }
+    const history = { schema: 1, latest: publishedStable(latest), releases: [...stable.values()] };
+    await writeCatalogue(verificationOutput, JSON.stringify(history) + '\n');
+  }
+  await writeCatalogue(output, json);
   // Kept apart from the catalogue, which carries no prose: a client reads summaries only to show
   // them, never to choose or trust a build.
   const summariesTarget =
@@ -139,5 +171,7 @@ export async function generate({
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  await generate();
+  await generate({
+    verificationOutput: new URL('../../.astro/app-verification-releases.json', import.meta.url),
+  });
 }
