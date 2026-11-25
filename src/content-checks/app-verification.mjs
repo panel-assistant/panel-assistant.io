@@ -7,8 +7,8 @@ import { compareVersions } from '../settings/extract.mjs';
 
 export const APP_VERIFICATION_VERSION = /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/;
 const MAX_RELEASES_BEHIND = 3;
-// Match Starlight's docs glob and Astro's loader traversal options.
-const DOC_PAGES = '**/[^_]*.{markdown,mdown,mkdn,mkd,mdwn,md,mdx}';
+// Starlight's docs glob includes aliases that Astro skips without a registered entry type.
+const DOC_PAGES = '**/[^_]*.{md,mdx}';
 
 export function checkAppVerification(docsDir, catalogue) {
   if (catalogue.schema !== 1 || !Array.isArray(catalogue.releases)) {

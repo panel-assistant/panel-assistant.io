@@ -38,12 +38,32 @@ test('reports the page, releases and limit when four stable releases are newer',
   assert.throws(
     () => checkAppVerification(docsDir, catalogue([release('1.0.7')])),
     (error) => {
-      assert.match(error.message, /app\/setup\.markdown/);
+      assert.match(error.message, /app\/setup\.md/);
       assert.match(error.message, /\b1\.0\.3\b/);
       assert.match(error.message, /\b2\.0\.0\b/);
       assert.match(error.message, /\bmaximum 3\b/i);
       return true;
     },
+  );
+});
+
+test('ignores stale stamps in Markdown files that Astro does not load', (t) => {
+  const docsDir = mkdtempSync(join(tmpdir(), 'app-verification-'));
+  t.after(() => rmSync(docsDir, { recursive: true, force: true }));
+  for (const extension of ['markdown', 'mdown', 'mkdn', 'mkd', 'mdwn']) {
+    writeFileSync(
+      join(docsDir, `setup.${extension}`),
+      '---\ntitle: App setup draft\nverifiedAppVersion: 1.0.3\n---\n',
+    );
+  }
+
+  assert.doesNotThrow(() => checkAppVerification(docsDir, catalogue([release('1.0.7')])));
+});
+
+test('reports a stale stamp on an MDX page', () => {
+  assert.throws(
+    () => checkAppVerification(docsDir, catalogue([release('1.0.7')])),
+    /app\/settings\.mdx:.*1\.0\.3 is 4 stable releases behind/,
   );
 });
 

@@ -1,4 +1,3 @@
-
 +++
 title = "App setup"
 verifiedAppVersion = "1.0.3"

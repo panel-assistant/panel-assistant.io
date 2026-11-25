@@ -193,7 +193,7 @@ test('verification still counts stable releases when prereleases fill the mixed 
   assert.deepEqual(Object.keys(published), ['schema', 'latest', 'releases']);
   assert.ok(published.releases.every(({ prerelease }) => prerelease));
   const history = JSON.parse(await readFile(verificationOutput));
-  const docs = join(dir, 'setup.markdown');
+  const docs = join(dir, 'setup.md');
   const putStamp = (version) =>
     writeFile(docs, `---\ntitle: Original setup\nverifiedAppVersion: ${version}\n---\n`);
   await putStamp('1.0.2');
