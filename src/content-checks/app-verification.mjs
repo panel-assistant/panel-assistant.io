@@ -1,13 +1,14 @@
-import { readdirSync, readFileSync } from 'node:fs';
-import { join, relative } from 'node:path';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { parseFrontmatter } from 'astro/markdown';
+import { globSync } from 'tinyglobby';
 import { compareVersions } from '../settings/extract.mjs';
 
 export const APP_VERIFICATION_VERSION = /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/;
 const MAX_RELEASES_BEHIND = 3;
-// The same Markdown extensions and partial convention as the Starlight docs loader.
-const DOC_PAGE = /^[^_.].*\.(?:markdown|mdown|mkdn|mkd|mdwn|md|mdx)$/;
+// Match Starlight's docs glob and Astro's loader traversal options.
+const DOC_PAGES = '**/[^_]*.{markdown,mdown,mkdn,mkd,mdwn,md,mdx}';
 
 export function checkAppVerification(docsDir, catalogue) {
   if (catalogue.schema !== 1 || !Array.isArray(catalogue.releases)) {
@@ -21,11 +22,8 @@ export function checkAppVerification(docsDir, catalogue) {
   }
   const latest = [...releases].sort(compareVersions).at(-1);
   const failures = [];
-  for (const entry of readdirSync(docsDir, { recursive: true, withFileTypes: true })) {
-    if (!entry.isFile() || !DOC_PAGE.test(entry.name)) continue;
-    const file = join(entry.parentPath, entry.name);
-    const page = relative(docsDir, file);
-    const { frontmatter } = parseFrontmatter(readFileSync(file, 'utf8'));
+  for (const page of globSync(DOC_PAGES, { cwd: docsDir, expandDirectories: false })) {
+    const { frontmatter } = parseFrontmatter(readFileSync(join(docsDir, page), 'utf8'));
     if (!Object.hasOwn(frontmatter, 'verifiedAppVersion')) continue;
 
     const version = frontmatter.verifiedAppVersion;
@@ -53,7 +51,12 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   try {
     checkAppVerification(
       fileURLToPath(new URL('../content/docs/', import.meta.url)),
-      JSON.parse(readFileSync(new URL('../../public/releases/v1.json', import.meta.url), 'utf8')),
+      JSON.parse(
+        readFileSync(
+          new URL('../../.astro/app-verification-releases.json', import.meta.url),
+          'utf8',
+        ),
+      ),
     );
   } catch (error) {
     console.error(error.message);

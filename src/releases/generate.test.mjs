@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { mkdtemp, readFile, writeFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { checkAppVerification } from '../content-checks/app-verification.mjs';
 import { generate } from './generate.mjs';
 
 const tag = 'v1.0.0';
@@ -152,4 +153,56 @@ test('short release bodies are published as summaries apart from the catalogue; 
     },
   });
   assert.doesNotMatch(await readFile(output, 'utf8'), /Faster panels/);
+});
+
+test('verification still counts stable releases when prereleases fill the mixed catalogue', async (t) => {
+  const dir = await mkdtemp(join(tmpdir(), 'stable-release-history-'));
+  t.after(() => rm(dir, { recursive: true, force: true }));
+  const output = join(dir, 'v1.json');
+  const verificationOutput = join(dir, 'app-verification-releases.json');
+  const calls = [];
+  const latest = release('v1.0.3');
+  const candidates = Array.from({ length: 30 }, (_, i) => ({
+    ...release(`v1.1.0-rc${i + 1}`),
+    prerelease: true,
+  }));
+  const fetchImpl = async (url) => {
+    const endpoint = new URL(url);
+    const query = endpoint.search;
+    calls.push(query || endpoint.pathname.slice(-7));
+    if (endpoint.pathname.endsWith('/latest')) return Response.json(latest);
+    if (query === '?per_page=30') return Response.json(candidates);
+    assert.equal(query, '?per_page=30&page=2');
+    return Response.json([
+      latest,
+      release('v1.0.2'),
+      release('v1.0.1'),
+      release('v1.0.0'),
+      release('v0.9.11'),
+      { ...release('v2.0.0'), draft: true },
+    ]);
+  };
+  await generate({
+    fetchImpl,
+    output,
+    summariesOutput: join(dir, 'summaries-v1.json'),
+    verificationOutput,
+  });
+  assert.deepEqual(calls, ['/latest', '?per_page=30', '?per_page=30&page=2']);
+  const published = JSON.parse(await readFile(output));
+  assert.deepEqual(Object.keys(published), ['schema', 'latest', 'releases']);
+  assert.ok(published.releases.every(({ prerelease }) => prerelease));
+  const history = JSON.parse(await readFile(verificationOutput));
+  const docs = join(dir, 'setup.markdown');
+  const putStamp = (version) =>
+    writeFile(docs, `---\ntitle: Original setup\nverifiedAppVersion: ${version}\n---\n`);
+  await putStamp('1.0.2');
+  assert.doesNotThrow(() => checkAppVerification(dir, history));
+  await putStamp('1.0.0');
+  assert.doesNotThrow(() => checkAppVerification(dir, history));
+  await putStamp('0.9.11');
+  assert.throws(
+    () => checkAppVerification(dir, history),
+    /0\.9\.11 is 4 stable releases behind 1\.0\.3/,
+  );
 });

@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
@@ -45,6 +45,30 @@ test('reports the page, releases and limit when four stable releases are newer',
       return true;
     },
   );
+});
+
+test('ignores pages nested under hidden directories', (t) => {
+  const docsDir = mkdtempSync(join(tmpdir(), 'app-verification-'));
+  t.after(() => rmSync(docsDir, { recursive: true, force: true }));
+  mkdirSync(join(docsDir, '.drafts', 'app'), { recursive: true });
+  writeFileSync(
+    join(docsDir, '.drafts', 'app', 'setup.md'),
+    '---\ntitle: App setup draft\nverifiedAppVersion: 3.0.0\n---\n',
+  );
+
+  assert.doesNotThrow(() => checkAppVerification(docsDir, catalogue()));
+});
+
+test('checks a symlinked page under its published path', (t) => {
+  const root = mkdtempSync(join(tmpdir(), 'app-verification-'));
+  t.after(() => rmSync(root, { recursive: true, force: true }));
+  const docsDir = join(root, 'docs');
+  mkdirSync(join(docsDir, 'app'), { recursive: true });
+  const source = join(root, 'setup.md');
+  writeFileSync(source, '---\ntitle: App setup\nverifiedAppVersion: 3.0.0\n---\n');
+  symlinkSync(source, join(docsDir, 'app', 'setup.md'));
+
+  assert.throws(() => checkAppVerification(docsDir, catalogue()), /app\/setup\.md:.*3\.0\.0/);
 });
 
 for (const [description, stamp] of [
