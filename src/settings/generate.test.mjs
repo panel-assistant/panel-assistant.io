@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { execFileSync } from 'node:child_process';
+import { execFileSync, spawnSync } from 'node:child_process';
 import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -8,6 +8,14 @@ import { resolve } from '../../worker/resolve.js';
 import { markdownToHtml } from 'satteri';
 import { fileURLToPath } from 'node:url';
 import { page, readDepth } from './render.mjs';
+
+// The fixtures build throwaway repositories with git. An inherited GIT_DIR,
+// GIT_WORK_TREE or GIT_INDEX_FILE (a git hook, or a test run from one) would
+// point those commands at the caller's repository instead, so drop them.
+const GIT_REDIRECTS = ['GIT_DIR', 'GIT_WORK_TREE', 'GIT_INDEX_FILE'];
+const fixtureEnv = Object.fromEntries(
+  Object.entries(process.env).filter(([name]) => !GIT_REDIRECTS.includes(name)),
+);
 
 test('generated historical settings render help Markdown and omit retired allowed-app links', () => {
   const root = mkdtempSync(join(tmpdir(), 'settings-reference-'));
@@ -44,14 +52,15 @@ test('generated historical settings render help Markdown and omit retired allowe
         },
       }),
     );
-    const git = (...args) => execFileSync('git', args, { cwd: source, stdio: 'pipe' });
+    const git = (...args) =>
+      execFileSync('git', args, { cwd: source, env: fixtureEnv, stdio: 'pipe' });
     git('init', '--quiet');
     git('add', '.');
     git('-c', 'user.name=Test', '-c', 'user.email=test@example.com', 'commit', '-qm', 'fixture');
     git('tag', 'v0.9.8');
     execFileSync(process.execPath, ['src/settings/generate.mjs'], {
       cwd: site,
-      env: { ...process.env, SETTINGS_SOURCE: source },
+      env: { ...fixtureEnv, SETTINGS_SOURCE: source },
       stdio: 'pipe',
     });
     const page = readFileSync(join(site, 'src/content/docs/reference/settings/v0-9-8.md'), 'utf8');
@@ -91,7 +100,8 @@ test('each release is read from its own registry path across the package move', 
     mkdirSync(join(site, 'public'), { recursive: true });
     for (const file of ['generate.mjs', 'extract.mjs', 'render.mjs'])
       cpSync(new URL(file, import.meta.url), join(site, 'src/settings', file));
-    const git = (...args) => execFileSync('git', args, { cwd: source, stdio: 'pipe' });
+    const git = (...args) =>
+      execFileSync('git', args, { cwd: source, env: fixtureEnv, stdio: 'pipe' });
     const release = (pkg, key, tag) => {
       rmSync(join(source, 'app/src/main/kotlin'), { recursive: true, force: true });
       const dir = join(source, 'app/src/main/kotlin', pkg, 'config');
@@ -117,7 +127,7 @@ test('each release is read from its own registry path across the package move', 
     release('io/panelassistant/android', 'new_key', 'v0.9.10');
     execFileSync(process.execPath, ['src/settings/generate.mjs'], {
       cwd: site,
-      env: { ...process.env, SETTINGS_SOURCE: source },
+      env: { ...fixtureEnv, SETTINGS_SOURCE: source },
       stdio: 'pipe',
     });
     const manifest = JSON.parse(readFileSync(join(site, 'public/settings-versions.json'), 'utf8'));
@@ -164,14 +174,15 @@ test('a registry key written as another class constant resolves from that class 
       join(source, 'app/src/main/assets/i18n/en.json'),
       JSON.stringify({ strings: { 'settings.presence_mode.label': { text: 'Presence' } } }),
     );
-    const git = (...args) => execFileSync('git', args, { cwd: source, stdio: 'pipe' });
+    const git = (...args) =>
+      execFileSync('git', args, { cwd: source, env: fixtureEnv, stdio: 'pipe' });
     git('init', '--quiet');
     git('add', '-A');
     git('-c', 'user.name=Test', '-c', 'user.email=test@example.com', 'commit', '-qm', 'fixture');
     git('tag', 'v1.0.1');
     execFileSync(process.execPath, ['src/settings/generate.mjs'], {
       cwd: site,
-      env: { ...process.env, SETTINGS_SOURCE: source },
+      env: { ...fixtureEnv, SETTINGS_SOURCE: source },
       stdio: 'pipe',
     });
     const manifest = JSON.parse(readFileSync(join(site, 'public/settings-versions.json'), 'utf8'));
@@ -208,3 +219,48 @@ test('the keep-panel-responsive approval note is present only before 1.1', () =>
     assert.doesNotMatch(markdown, approval);
   }
 });
+
+test(
+  'the git fixtures leave the repository named by an inherited GIT_DIR untouched',
+  { skip: process.env.SETTINGS_FIXTURE_GIT_ENV_CHILD === '1' },
+  () => {
+    const root = mkdtempSync(join(tmpdir(), 'settings-git-env-'));
+    try {
+      const work = join(root, 'work');
+      mkdirSync(work);
+      const git = (...args) =>
+        execFileSync('git', args, { cwd: work, env: fixtureEnv, encoding: 'utf8' });
+      git('init', '--quiet');
+      writeFileSync(join(work, 'README'), 'scratch\n');
+      git('add', 'README');
+      git('-c', 'user.name=Test', '-c', 'user.email=test@example.com', 'commit', '-qm', 'scratch');
+      // An untracked file gives a misdirected `git add` something to stage.
+      writeFileSync(join(work, 'untracked'), 'not for the fixtures\n');
+      const gitDir = join(work, '.git');
+      const snapshot = () => ({
+        refs: git('for-each-ref', '--format=%(refname) %(objectname)'),
+        head: git('rev-parse', 'HEAD'),
+        index: readFileSync(join(gitDir, 'index')).toString('base64'),
+        objects: git('count-objects', '-v'),
+      });
+      const before = snapshot();
+      const run = spawnSync(process.execPath, ['--test', fileURLToPath(import.meta.url)], {
+        env: {
+          ...fixtureEnv,
+          // Without this the child takes the parent runner's protocol and runs nothing.
+          NODE_TEST_CONTEXT: undefined,
+          SETTINGS_FIXTURE_GIT_ENV_CHILD: '1',
+          GIT_DIR: gitDir,
+          GIT_WORK_TREE: work,
+          GIT_INDEX_FILE: join(gitDir, 'index'),
+        },
+        encoding: 'utf8',
+      });
+      assert.deepEqual(snapshot(), before);
+      assert.equal(run.status, 0, `${run.stdout}\n${run.stderr}`);
+      assert.match(run.stdout, /^# pass [1-9]/m, run.stdout);
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
+  },
+);
