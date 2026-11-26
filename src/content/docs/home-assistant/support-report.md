@@ -9,7 +9,7 @@ From Panel Assistant 1.0.6 the report sits in a text box: click inside it, use S
 
 ## Send it to the developer
 
-From Panel Assistant 1.0.6 the same Repair offers **Send to the developer**. It sends the full report, every event with all its fields, to the Panel Assistant developer over a private channel that only the developer can read, and shows a reference such as `PA-7K3M-9QX2`. Quote that reference, not the report, in a [new issue](https://panel-assistant.io/go/report-issue) or on Discord, together with what you were doing and what happened on the panel. Sending is optional, and a reference is only useful once you tell the developer about it.
+From Panel Assistant 1.0.6 the same Repair offers **Send to the developer**. It sends the full report, every event with all its fields, to the Panel Assistant developer over a private channel that only the developer can read, and shows a reference such as `PA-482913`. Quote that reference, not the report, in a [new issue](https://panel-assistant.io/go/report-issue) or on Discord, together with what you were doing and what happened on the panel. Sending is optional, and a reference is only useful once you tell the developer about it.
 
 For a failed [USB installation](/install/install-over-usb/), open the installer's support details instead.
 
