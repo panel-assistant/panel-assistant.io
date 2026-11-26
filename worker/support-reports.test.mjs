@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import worker, { MARKER, MAX_BYTES, reportId } from './support-reports.js';
 
 const URL_ = 'https://panel-assistant.io/api/support-report';
-const ID = /^PA-[0-9A-HJKMNP-TV-Z]{4}-[0-9A-HJKMNP-TV-Z]{4}$/;
+const ID = /^PA-[1-9][0-9]{5}$/;
 const REPORT = `${MARKER}\n\nPanel: kitchen\n`;
 
 // A rate limiter with the binding's shape: the first `limit` calls per key succeed.
@@ -99,8 +99,23 @@ test('absent version headers and country are omitted', async () => {
   assert.deepEqual(stored.customMetadata, { received: body.received });
 });
 
-test('the reference is PA- and eight Crockford base32 characters', () => {
+test('the reference is PA- and six digits', () => {
   for (let i = 0; i < 500; i++) assert.match(reportId(), ID);
+});
+
+test('a draw past the last whole span of numbers is drawn again', () => {
+  const real = crypto.getRandomValues.bind(crypto);
+  const draws = [0xffffffff, 5];
+  crypto.getRandomValues = (array) => {
+    array[0] = draws.shift();
+    return array;
+  };
+  try {
+    assert.equal(reportId(), 'PA-100005');
+    assert.equal(draws.length, 0);
+  } finally {
+    crypto.getRandomValues = real;
+  }
 });
 
 test('a taken id is retried with a new one', async () => {
@@ -125,7 +140,7 @@ test('a taken id is retried with a new one', async () => {
 test('a reference issued on an earlier day is never issued again', async () => {
   // The key carries the reference alone, so the conditional put covers every date.
   const e = env();
-  e.SUPPORT_REPORTS.objects.set('reports/PA-0000-0000.md', { body: 'from an earlier day' });
+  e.SUPPORT_REPORTS.objects.set('reports/PA-100000.md', { body: 'from an earlier day' });
   const realRandom = crypto.getRandomValues.bind(crypto);
   let first = true;
   crypto.getRandomValues = (array) => {
@@ -138,12 +153,9 @@ test('a reference issued on an earlier day is never issued again', async () => {
   try {
     const { status, body } = await call(post(), e);
     assert.equal(status, 201);
-    assert.notEqual(body.id, 'PA-0000-0000');
-    assert.deepEqual(e.SUPPORT_REPORTS.puts, ['reports/PA-0000-0000.md', `reports/${body.id}.md`]);
-    assert.equal(
-      e.SUPPORT_REPORTS.objects.get('reports/PA-0000-0000.md').body,
-      'from an earlier day',
-    );
+    assert.notEqual(body.id, 'PA-100000');
+    assert.deepEqual(e.SUPPORT_REPORTS.puts, ['reports/PA-100000.md', `reports/${body.id}.md`]);
+    assert.equal(e.SUPPORT_REPORTS.objects.get('reports/PA-100000.md').body, 'from an earlier day');
   } finally {
     crypto.getRandomValues = realRandom;
   }

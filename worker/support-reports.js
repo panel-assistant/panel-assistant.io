@@ -5,7 +5,6 @@
 
 export const MARKER = '# Panel Assistant support report';
 export const MAX_BYTES = 1024 * 1024;
-const ALPHABET = '0123456789ABCDEFGHJKMNPQRSTVWXYZ';
 const ATTEMPTS = 3;
 const VERSION_HEADERS = {
   panel_assistant_version: 'x-panel-assistant-version',
@@ -19,11 +18,18 @@ const json = (status, body) =>
     headers: { 'content-type': 'application/json', 'cache-control': 'no-store' },
   });
 
-// `PA-` plus eight Crockford base32 characters (40 random bits), grouped four and four.
+// `PA-` plus six random digits, easy to read out and type. Only uniqueness matters, since nothing
+// can be read by reference; the conditional put retries a number already used. Widen it to seven
+// digits if reports ever number in the tens of thousands.
+const SPAN = 900000;
+const LIMIT = Math.floor(2 ** 32 / SPAN) * SPAN;
+
 export function reportId() {
-  const bytes = crypto.getRandomValues(new Uint8Array(8));
-  const chars = [...bytes].map((b) => ALPHABET[b & 31]).join('');
-  return `PA-${chars.slice(0, 4)}-${chars.slice(4)}`;
+  for (;;) {
+    const [value] = crypto.getRandomValues(new Uint32Array(1));
+    // Values past the last whole span would favour low numbers, so draw again.
+    if (value < LIMIT) return `PA-${100000 + (value % SPAN)}`;
+  }
 }
 
 // Reads the body, counting bytes as they arrive so a missing or false Content-Length cannot get
