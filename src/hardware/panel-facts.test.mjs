@@ -6,7 +6,7 @@ import { join } from 'node:path';
 import { stringify } from 'yaml';
 import { editorConfig } from '../editor/config.mjs';
 import { panelsSidebar, readPages, supportedPanels } from './catalogue.mjs';
-import { checkPanelPage } from './panel-facts.mjs';
+import { checkPanelPage, panelFacts } from './panel-facts.mjs';
 
 const sound = {
   title: 'Big B',
@@ -28,6 +28,8 @@ test('a sound panel page and a family page pass', () => {
   // No evidence list means no evidence yet; a blank optional fact is the same as none.
   assert.deepEqual(checkPanelPage({ ...sound, evidence: undefined }), []);
   assert.deepEqual(checkPanelPage({ ...sound, evidence: [], android: '', screen: '' }), []);
+  // The model names the panel in search; the page's title and menu label name it everywhere else.
+  assert.deepEqual(checkPanelPage({ ...sound, model: undefined }), []);
   // Only `panelIndex: true` makes a family page; `false` is an ordinary panel.
   assert.deepEqual(checkPanelPage({ ...sound, panelIndex: false }), []);
   assert.deepEqual(checkPanelPage({ title: 'Big', vendor: 'Big', panelIndex: true }), []);
@@ -39,10 +41,10 @@ test('a malformed panel page is refused, naming the field', () => {
     [{ ...sound, android: 8.1 }, /^android: /],
     [{ ...sound, evidence: ['bench', 'benchh'] }, /^evidence\.1: /],
     [{ ...sound, evidence: ['bench', 'bench'] }, /^evidence: each kind of evidence is listed once/],
-    [{ ...sound, panelIndex: false, model: undefined }, /^model: /],
-    [{ ...sound, model: undefined }, /^model: /],
-    [{ ...sound, model: '  ' }, /^model: /],
+    [{ ...sound, model: 4 }, /^model: /],
     [{ ...sound, vendor: undefined }, /^vendor: /],
+    [{ ...sound, vendor: '' }, /^vendor: /],
+    [{ ...sound, panelIndex: false, vendor: undefined }, /^vendor: /],
     [{ ...sound, screen: 4 }, /^screen: /],
     [{ ...sound, sold_as: [{ brand: 'Relabel' }] }, /^sold_as\.0\.name: /],
     [{ ...sound, sold_as: [{ brand: 'Relabel', name: 'R1', nmae: 'x' }] }, /^sold_as\.0: /],
@@ -89,44 +91,73 @@ test('the catalogue refuses to build from a malformed page, naming the file and 
   }
 });
 
-test('a panel page the editor creates builds, and the editor asks for every fact the build needs', () => {
-  const settings = {
+// The editor's form, as Sveltia CMS judges it: an empty required field and a value outside a
+// field's pattern are refused; an optional field left empty is saved as an empty value.
+const formAccepts = (field, value) =>
+  value === ''
+    ? field.required === false
+    : !field.pattern || new RegExp(field.pattern[0]).test(value);
+
+test('the editor saves a panel or family page exactly when the build accepts it', () => {
+  const pages = readPages();
+  const { fields } = editorConfig(
+    pages.map((p) => p.data),
+    {
+      repo: 'o/r',
+      branch: 'main',
+      siteOrigin: 'https://example.org',
+      authBase: '/oauth',
+      scope: 'public_repo',
+      panelsFolder: 'src/content/docs/hardware/panels',
+    },
+  ).collections[0];
+  const facts = fields.filter((f) => Object.hasOwn(panelFacts, f.name));
+  assert.deepEqual(facts.map((f) => f.name).sort(), ['android', 'model', 'screen', 'vendor']);
+  // Every string the form could hold for a fact: blank, sound, and wrong in each way the build knows.
+  const values = ['', 'Big', '8.1', '14', '1.2.3', 'Not established', 'eight', 'Android 8.1', '8.'];
+  const family = pages.find((p) => p.data.panelIndex === true).data;
+  const panel = pages.find((p) => p.data.android === '8.1').data;
+  for (const base of [panel, family]) {
+    for (const field of facts) {
+      for (const value of values) {
+        const data = { ...base, [field.name]: value };
+        assert.equal(
+          checkPanelPage(data).length === 0,
+          formAccepts(field, value),
+          `${base.title}: ${field.name} = ${JSON.stringify(value)}`,
+        );
+      }
+    }
+  }
+});
+
+test('a page made in the editor with only its required fields filled builds', () => {
+  const { fields } = editorConfig([sound, { title: 'Big', vendor: 'Big', panelIndex: true }], {
     repo: 'o/r',
     branch: 'main',
     siteOrigin: 'https://example.org',
     authBase: '/oauth',
     scope: 'public_repo',
     panelsFolder: 'src/content/docs/hardware/panels',
-  };
-  const { fields } = editorConfig(
-    readPages().map((p) => p.data),
-    settings,
-  ).collections[0];
-  const required = fields.filter((f) => f.required !== false && f.name !== 'body');
-  // The form filled in only where it insists, every other field left blank as the editor saves it.
+  }).collections[0];
   const blank = { string: '', text: '', list: [], boolean: false, number: undefined };
+  // No evidence list: the editor offers none, and a panel without one has no evidence yet.
   const created = Object.fromEntries(
     fields
       .filter((f) => f.name !== 'body')
-      .map((f) => [f.name, required.includes(f) ? 'Filled' : blank[f.widget]]),
+      .map((f) => [f.name, f.required === false ? blank[f.widget] : 'Filled']),
+  );
+  assert.deepEqual(
+    Object.keys(created).filter((k) => created[k] === 'Filled'),
+    ['title', 'vendor'],
   );
   assert.deepEqual(checkPanelPage(created), []);
-  // Leaving out any field the form insists on is the only way it could produce a refused page.
-  for (const f of required) {
-    if (f.name === 'title') continue;
-    assert.notDeepEqual(checkPanelPage({ ...created, [f.name]: undefined }), [], f.name);
-  }
-  assert.deepEqual(
-    required.map((f) => f.name),
-    ['title', 'vendor', 'model'],
-  );
-
   const dir = mkdtempSync(join(tmpdir(), 'panels-'));
   try {
     mkdirSync(join(dir, 'filled'));
     writeFileSync(join(dir, 'filled', 'filled.md'), `---\n${stringify(created)}---\n\nBody.\n`);
-    const pages = readPages(dir);
-    assert.equal(supportedPanels(pages).shelves[0].cards[0].name, 'Filled');
+    const [card] = supportedPanels(readPages(dir)).shelves[0].cards;
+    assert.equal(card.name, 'Filled');
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }
