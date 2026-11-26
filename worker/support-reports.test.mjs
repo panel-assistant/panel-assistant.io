@@ -59,7 +59,7 @@ const call = async (request, e = env()) => {
   return { response, status: response.status, body: await response.json() };
 };
 
-test('a report is stored under its date with the version headers and country', async () => {
+test('a report is stored under its reference with the version headers and country', async () => {
   const e = env();
   const request = post(REPORT, {
     'x-panel-assistant-version': ' 1.0.5 ',
@@ -76,7 +76,7 @@ test('a report is stored under its date with the version headers and country', a
   assert.match(body.id, ID);
   assert.ok(!Number.isNaN(Date.parse(body.received)));
 
-  const key = `reports/${body.received.slice(0, 10)}/${body.id}.md`;
+  const key = `reports/${body.id}.md`;
   const stored = e.SUPPORT_REPORTS.objects.get(key);
   assert.ok(stored, `stored at ${key}`);
   assert.equal(stored.body, REPORT);
@@ -119,6 +119,33 @@ test('a taken id is retried with a new one', async () => {
   assert.ok(e.SUPPORT_REPORTS.puts[2].endsWith(`/${body.id}.md`));
   for (const key of e.SUPPORT_REPORTS.puts.slice(0, 2)) {
     assert.equal(e.SUPPORT_REPORTS.objects.get(key).body, 'earlier', 'an existing report is kept');
+  }
+});
+
+test('a reference issued on an earlier day is never issued again', async () => {
+  // The key carries the reference alone, so the conditional put covers every date.
+  const e = env();
+  e.SUPPORT_REPORTS.objects.set('reports/PA-0000-0000.md', { body: 'from an earlier day' });
+  const realRandom = crypto.getRandomValues.bind(crypto);
+  let first = true;
+  crypto.getRandomValues = (array) => {
+    if (first) {
+      first = false;
+      return array.fill(0);
+    }
+    return realRandom(array);
+  };
+  try {
+    const { status, body } = await call(post(), e);
+    assert.equal(status, 201);
+    assert.notEqual(body.id, 'PA-0000-0000');
+    assert.deepEqual(e.SUPPORT_REPORTS.puts, ['reports/PA-0000-0000.md', `reports/${body.id}.md`]);
+    assert.equal(
+      e.SUPPORT_REPORTS.objects.get('reports/PA-0000-0000.md').body,
+      'from an earlier day',
+    );
+  } finally {
+    crypto.getRandomValues = realRandom;
   }
 });
 
