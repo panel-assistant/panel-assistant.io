@@ -5,6 +5,12 @@ description: Read a Panel Assistant installation or update failure and share it 
 
 When a network installation or panel-app update fails, open its item under **Settings → Repairs** in Home Assistant and choose **Support report**. The report preserves the exact field names and values in a copyable text block. It starts with `panel_assistant.version` and `panel_assistant.build`, followed by `home_assistant.version` and the Repair ID in `repair.issue_id`. Saved events appear under `events[N]`, where `N` starts at 0.
 
+From Panel Assistant 1.0.6 the report sits in a text box: click inside it, use Select All, then Copy. That copy is shortened to fit in one GitHub issue. It keeps the newest event in full, shows each earlier event's time, kind and reason, and lists values every event shares once under `events[*]`.
+
+## Send it to the developer
+
+From Panel Assistant 1.0.6 the same Repair offers **Send to the developer**. It sends the full report, nothing shortened, to the Panel Assistant developer over a private channel that only the developer can read, and shows a reference such as `PA-7K3M-9QX2`. Quote that reference in a [new issue](https://panel-assistant.io/go/report-issue) or on Discord, together with what you were doing and what happened on the panel. Sending is optional: copying the report yourself still works, and a reference is only useful once you tell the developer about it.
+
 For a failed [USB installation](/install/install-over-usb/), open the installer's support details instead.
 
 Read the report before sharing it. It may include a panel address, device identifiers, release details, and an exception trace. Remove anything you do not want to put in a public issue. Keep the failure reason and the surrounding details if you can; they help explain what happened.
