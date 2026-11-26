@@ -92,8 +92,9 @@ export default {
       const id = reportId();
       let stored;
       try {
-        // Only if nothing is there yet: a null result means the id was already taken.
-        stored = await env.SUPPORT_REPORTS.put(`reports/${received.slice(0, 10)}/${id}.md`, bytes, {
+        // Keyed by the reference alone, so "only if nothing is there yet" holds across every date:
+        // a null result means the id was already taken.
+        stored = await env.SUPPORT_REPORTS.put(`reports/${id}.md`, bytes, {
           onlyIf: { etagDoesNotMatch: '*' },
           httpMetadata: { contentType: 'text/markdown; charset=utf-8' },
           customMetadata,
