@@ -1,0 +1,29 @@
+{
+  // Support report intake for Panel Assistant. A Worker of its own, deployed separately from the
+  // site (`wrangler deploy -c worker/wrangler.support-reports.jsonc`), so a site deploy never
+  // touches it. It takes only its path on the apex through a zone route; the site keeps every
+  // other request.
+  "$schema": "../tools/wrangler/node_modules/wrangler/config-schema.json",
+  "name": "panel-assistant-support-reports",
+  "main": "support-reports.js",
+  "compatibility_date": "2026-09-09",
+  "workers_dev": false,
+  "routes": [
+    {
+      "pattern": "panel-assistant.io/api/support-report*",
+      "zone_name": "panel-assistant.io",
+    },
+  ],
+  // Private bucket: reports are read by the developer only, never served.
+  "r2_buckets": [
+    { "binding": "SUPPORT_REPORTS", "bucket_name": "panel-assistant-support-reports" },
+  ],
+  // Per-address limit; a namespace of its own so it never shares a counter with site comments.
+  "ratelimits": [
+    {
+      "name": "SUPPORT_REPORT_RATE",
+      "namespace_id": "1002",
+      "simple": { "limit": 6, "period": 60 },
+    },
+  ],
+}
