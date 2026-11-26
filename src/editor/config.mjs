@@ -5,6 +5,7 @@
 // string, number, yes/no or list of strings, gets no field and stays as raw front matter, which the
 // editor keeps untouched when it saves.
 import { collectFields } from '../hardware/fields.mjs';
+import { REQUIRED_FACTS } from '../hardware/panel-facts.mjs';
 
 const kindOf = (value) => {
   if (typeof value === 'string') return 'string';
@@ -25,7 +26,8 @@ export function fieldFor(key, entries) {
   if (kinds.has('int') && kinds.has('float')) kinds.delete('int');
   if (kinds.size !== 1) return null;
   const [kind] = kinds;
-  const base = { name: key, required: false };
+  // The build refuses a panel page without these, so the form does not let one be saved.
+  const base = { name: key, required: REQUIRED_FACTS.includes(key) };
   switch (kind) {
     case 'string':
       return { ...base, widget: 'string' };
