@@ -11,6 +11,7 @@ import {
   OLD_PANEL_URLS,
   PANELS_DIR,
   panelRedirects,
+  readPages,
   soldAs,
   supportedPanels,
 } from './catalogue.mjs';
@@ -314,5 +315,64 @@ test('the hardware overview defines every support label its table shows', () => 
       terms.includes(`${label} (`),
       `${slug}: "${data.support}" is not defined on /hardware/`,
     );
+  }
+});
+
+// The published catalogue data and the supported-panels page come from the same pages; a reader of
+// either must find the same panels on the same shelves, in the same order, leading to the same pages.
+test('/hardware/panels.json lists exactly what the supported-panels page shows', () => {
+  const json = JSON.parse(readFileSync('dist/hardware/panels.json', 'utf8'));
+  assert.equal(json.schema, 1);
+  const decode = (s) =>
+    s
+      .replace(/<[^>]+>/g, '')
+      .replace(/&quot;/g, '"')
+      .replace(/&#39;/g, "'")
+      .replace(/&amp;/g, '&')
+      .replace(/\s+/g, ' ')
+      .trim();
+  const cards = (shelf) =>
+    shelf
+      .split('<li class="card')
+      .slice(1)
+      .map((card) => ({
+        id: card.match(/^[^>]*?\sid="([^"]+)"/)?.[1],
+        url: card.match(/<a class="name[ "][^>]*href="([^"]+)"/)?.[1],
+        name: decode(card.match(/<a class="name[ "][^>]*>([\s\S]*?)<\/a>/)?.[1] ?? ''),
+        facts: decode(card.match(/<span class="facts[ "][^>]*>([\s\S]*?)<\/span>/)?.[1] ?? ''),
+      }));
+  for (const prefix of prefixes) {
+    const html = page(`${prefix}/install/supported-panels/`);
+    const shown = panelList(html)
+      .split('<section class="shelf')
+      .slice(1)
+      .map((shelf) => ({ id: shelf.match(/<h3 id="([^"]+)"/)?.[1], cards: cards(shelf) }));
+    assert.deepEqual(
+      shown.map((s) => s.id),
+      json.supported.shelves.map((s) => s.id),
+      `${prefix || 'en'}: shelves differ`,
+    );
+    json.supported.shelves.forEach((shelf, i) => {
+      assert.deepEqual(
+        shown[i].cards.map((c) => [c.id, c.url]),
+        shelf.cards.map((c) => [c.id, prefix + c.url]),
+        `${prefix || 'en'} ${shelf.id}: cards differ`,
+      );
+      if (prefix) return;
+      assert.deepEqual(
+        shown[i].cards.map((c) => [c.name, c.facts]),
+        shelf.cards.map((c) => [c.name, c.facts.join(' · ')]),
+        `${shelf.id}: card text differs`,
+      );
+    });
+    if (!prefix) assert.match(panelList(html), new RegExp(`<strong[^>]*>${json.supported.names} `));
+  }
+  // Every panel page is in the data with the facts its front matter gives, and nothing else is.
+  const pages = readPages();
+  assert.deepEqual(Object.keys(json.panels).sort(), pages.map((p) => p.slug).sort());
+  for (const { slug, data } of pages) {
+    for (const key of ['vendor', 'model', 'android', 'screen', 'evidence', 'sold_as', 'covers']) {
+      assert.deepEqual(json.panels[slug][key], data[key], `${slug}: ${key}`);
+    }
   }
 });
