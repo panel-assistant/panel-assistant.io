@@ -49,7 +49,8 @@ export function soldAs(data) {
   ];
   if (extra.length === 0) return [];
   return [
-    { brand: own, name: data.sidebar?.label ?? data.model, note: data.sold_as_note },
+    // A page with neither a menu label nor a model (both optional) goes by its title, as in the menu.
+    { brand: own, name: data.sidebar?.label || data.model || data.title, note: data.sold_as_note },
     ...extra,
   ];
 }

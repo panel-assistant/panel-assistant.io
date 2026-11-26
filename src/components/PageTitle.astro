@@ -17,8 +17,8 @@ const identity = entry.data.panelIndex ? null : panelIdentity(entry.id);
 // Every brand and product name that leads to this page, with how each differs.
 const names = identity ? soldAs(entry.data) : [];
 const hasNameNotes = names.some((name: { note?: string }) => name.note?.trim());
-const evidence =
-  isPanel && Array.isArray(entry.data.evidence) ? confidence(entry.data).reasons : null;
+// Every panel shows its confidence, a panel with no evidence list yet included; a family page has none.
+const evidence = isPanel && !entry.data.panelIndex ? confidence(entry.data).reasons : null;
 const brands = new Set(names.map((n: { brand: string }) => n.brand)).size;
 ---
 

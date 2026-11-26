@@ -5,7 +5,14 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { stringify } from 'yaml';
 import { editorConfig } from '../editor/config.mjs';
-import { panelsSidebar, readPages, supportedPanels } from './catalogue.mjs';
+import {
+  confidence,
+  confidenceChecklist,
+  panelsSidebar,
+  readPages,
+  soldAs,
+  supportedPanels,
+} from './catalogue.mjs';
 import { checkPanelPage, panelFacts } from './panel-facts.mjs';
 
 const sound = {
@@ -161,4 +168,24 @@ test('a page made in the editor with only its required fields filled builds', ()
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }
+});
+
+test('a valid page with no model, menu label or evidence still names itself and scores', () => {
+  const page = {
+    title: 'Big B',
+    vendor: 'Big',
+    model: '',
+    sold_as: [{ brand: 'Relabel', name: 'R1' }],
+  };
+  assert.deepEqual(checkPanelPage(page), []);
+  // The page's own name leads its list of other names, as its title leads the menu.
+  assert.deepEqual(
+    soldAs(page).map((n) => n.name),
+    ['Big B', 'R1'],
+  );
+  assert.equal(soldAs({ ...page, model: undefined })[0].name, 'Big B');
+  assert.equal(soldAs({ ...page, model: 'B' })[0].name, 'B');
+  // No evidence yet: the research behind the page alone, and every kind of evidence marked missing.
+  assert.equal(confidence(page).score, 4);
+  assert.ok(confidenceChecklist(page).every((item) => item.state === 'miss'));
 });
