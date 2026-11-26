@@ -267,15 +267,16 @@ test('brands are shelved by confidence, small brands share the last shelf, and n
   );
 });
 
-test('every panel records its evidence, and its confidence bar shows on its page and in the guide', () => {
+test("every panel's evidence is known, and its confidence bar shows on its page and in the guide", () => {
   const guide = page('/install/supported-panels/');
   for (const { slug, data } of panels) {
     if (data.panelIndex) continue;
-    assert.ok(Array.isArray(data.evidence), `${slug} has no evidence list`);
-    for (const k of data.evidence) assert.ok(EVIDENCE[k], `${slug}: unknown evidence "${k}"`);
+    // No list means no evidence yet (panel-facts.mjs): the page editor offers none.
+    const evidence = data.evidence ?? [];
+    for (const k of evidence) assert.ok(EVIDENCE[k], `${slug}: unknown evidence "${k}"`);
     // An inspected panel scores 8 to 10 and always ranks above one that is not.
     const { score } = confidence(data);
-    if (data.evidence.includes('bench')) assert.ok(score >= 8 && score <= 10, `${slug}: ${score}`);
+    if (evidence.includes('bench')) assert.ok(score >= 8 && score <= 10, `${slug}: ${score}`);
     else assert.ok(score >= 0 && score <= 7, `${slug}: ${score}`);
     assert.match(
       page(slug),
