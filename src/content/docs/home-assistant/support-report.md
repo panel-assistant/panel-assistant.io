@@ -3,19 +3,19 @@ title: Understand a support report
 description: Read a Panel Assistant installation or update failure and share it when asking for help.
 ---
 
-When a network installation or panel-app update fails, open its item under **Settings → Repairs** in Home Assistant and choose **Support report**. The report preserves the exact field names and values in a copyable text block. It starts with `panel_assistant.version` and `panel_assistant.build`, followed by `home_assistant.version` and the Repair ID in `repair.issue_id`. Saved events appear under `events[N]`, where `N` starts at 0.
+When a network installation or panel-app update fails, open its item under **Settings → Repairs** in Home Assistant and choose **Support report**. The report is a copyable text block of exact field names and values. It starts with `panel_assistant.version` and `panel_assistant.build`, followed by `home_assistant.version` and the Repair ID in `repair.issue_id`. Saved events appear under `events[N]`, where `N` starts at 0.
 
-From Panel Assistant 1.0.6 the report sits in a text box: click inside it, use Select All, then Copy. That copy is shortened to fit in one GitHub issue. It keeps the newest event's details, shows each earlier event's time, kind and reason, and lists values every event shares once under `events[*]`. When the newest event alone is too long, its oldest panel log lines and the start of its trace are left out, and a `note:` line says how much.
+From Panel Assistant 1.0.6 the report sits in a text box: click inside it, use Select All, then Copy. The newest event keeps all its fields. Earlier events show only their time, kind and reason, values every event shares are listed once under `events[*]`, and `events.count` says how many events there are. Only if the whole copy is still too long for one GitHub issue are the newest event's oldest panel log lines and the start of its trace left out, and a `note:` line says how much.
 
 ## Send it to the developer
 
-From Panel Assistant 1.0.6 the same Repair offers **Send to the developer**. It sends the full report, nothing shortened, to the Panel Assistant developer over a private channel that only the developer can read, and shows a reference such as `PA-7K3M-9QX2`. Quote that reference in a [new issue](https://panel-assistant.io/go/report-issue) or on Discord, together with what you were doing and what happened on the panel. Sending is optional: copying the report yourself still works, and a reference is only useful once you tell the developer about it.
+From Panel Assistant 1.0.6 the same Repair offers **Send to the developer**. It sends the full report, every event with all its fields, to the Panel Assistant developer over a private channel that only the developer can read, and shows a reference such as `PA-7K3M-9QX2`. Quote that reference, not the report, in a [new issue](https://panel-assistant.io/go/report-issue) or on Discord, together with what you were doing and what happened on the panel. Sending is optional, and a reference is only useful once you tell the developer about it.
 
 For a failed [USB installation](/install/install-over-usb/), open the installer's support details instead.
 
-Read the report before sharing it. It may include a panel address, device identifiers, release details, and an exception trace. Remove anything you do not want to put in a public issue. Keep the failure reason and the surrounding details if you can; they help explain what happened.
+Read a copied report before you paste it anywhere public. It may include a panel address, device identifiers, release details, and an exception trace. Remove anything you do not want to put in a public issue. Keep the failure reason and the surrounding details if you can; they help explain what happened.
 
-For help with a failed installation or update, [open an issue for the Home Assistant integration](https://panel-assistant.io/go/report-issue) and paste the report into the issue body. Add what you were doing, what you expected, and what happened on the panel. If the panel is reachable, its [diagnostics download](/manage/troubleshooting/) can provide more context.
+If you would rather not send it, [open an issue for the Home Assistant integration](https://panel-assistant.io/go/report-issue) and paste the copied report into the issue body. Add what you were doing, what you expected, and what happened on the panel. If the panel is reachable, its [diagnostics download](/manage/troubleshooting/) can provide more context.
 
 ## How to read the fields
 
@@ -32,7 +32,7 @@ An installation result of `authorization_failed` means Home Assistant could not 
 Copy this prompt, then paste your reviewed report after it. An assistant can explain the evidence and suggest checks, but it cannot see the current panel state from the report alone.
 
 ```text
-I need help understanding a Panel Assistant support report from Home Assistant Repairs. Panel Assistant is a Home Assistant integration that installs or updates an app on an Android wall panel. The report is a copyable text block with exact dotted field names and values. It starts with panel_assistant.version and panel_assistant.build, followed by home_assistant.version and the Repair ID in repair.issue_id. Saved install, update, or retry-hold events appear under events[N], starting at events[0]. Each event preserves its original fields and installation receipt.
+I need help understanding a Panel Assistant support report from Home Assistant Repairs. Panel Assistant is a Home Assistant integration that installs or updates an app on an Android wall panel. The report is a text block with exact dotted field names and values. It starts with panel_assistant.version and panel_assistant.build, followed by home_assistant.version and the Repair ID in repair.issue_id. Saved install, update, or retry-hold events appear under events[N], starting at events[0]; events.count gives their number. In a copied report only the newest event keeps all its fields: earlier events show their time, kind and reason, and values shared by every event appear once under events[*].
 
 Explain in plain language what happened, in time order. Identify the failure reason, the installation step if receipt.failure_stage is present, and the strongest evidence in the report. Treat receipt.result_subcode as diagnostic detail, not as a guaranteed public error code. Distinguish observed facts from guesses. Suggest safe checks I can make in Home Assistant or on the panel. If the panel's installed state is uncertain, do not suggest reinstalling, clearing data, or retrying until that state is checked. Tell me what information is missing and what to include in a GitHub issue. Do not repeat private addresses or identifiers in your answer.
 
