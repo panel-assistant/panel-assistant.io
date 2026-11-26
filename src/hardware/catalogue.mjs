@@ -7,6 +7,9 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { parse } from 'yaml';
 import { dashboardReports } from './owner-reports.mjs';
+import { EVIDENCE, checkPanelPage, panelFacts } from './panel-facts.mjs';
+
+export { EVIDENCE };
 
 export const PANELS_DIR = 'src/content/docs/hardware/panels';
 
@@ -51,17 +54,26 @@ export function soldAs(data) {
   ];
 }
 
-function readPages(dir) {
+/**
+ * Every panel page under `dir` with its front matter. A page whose catalogue facts are missing or
+ * malformed stops the build here, before any page is rendered, with each problem named.
+ */
+export function readPages(dir = PANELS_DIR) {
   const pages = [];
+  const problems = [];
   for (const entry of readdirSync(dir, { withFileTypes: true, recursive: true })) {
     // A leading underscore marks a shared partial, not a page.
     if (!entry.isFile() || !/^[^_].*\.mdx?$/.test(entry.name)) continue;
     const file = join(entry.parentPath, entry.name);
     const data = parse(readFileSync(file, 'utf8').split(/^---$/m)[1]);
+    for (const problem of checkPanelPage(data)) problems.push(`${file}: ${problem}`);
     const path = relative(join(dir, '..', '..'), file)
       .replace(/\.mdx?$/, '')
       .replace(/(^|\/)index$/, '');
     pages.push({ slug: path, data });
+  }
+  if (problems.length > 0) {
+    throw new Error(`Hardware panel front matter is malformed:\n  ${problems.join('\n  ')}`);
   }
   return pages;
 }
@@ -118,24 +130,6 @@ export function panelsSidebar(dir = PANELS_DIR) {
   }));
 }
 
-/**
- * What raises confidence that a panel runs well. A panel we have inspected on a unit of our own
- * scores 8, and 9 or 10 as its maker's firmware is mostly or fully open to Panel Assistant
- * (maintainer, 2026-10-11). Any other panel scores from the rest of the evidence, up to 7, so an
- * inspected panel always ranks above one that is not. A panel we have not inspected starts at 4 for
- * the research behind its page. Reweight here; every bar follows.
- */
-export const EVIDENCE = {
-  bench: { points: 8, text: 'inspected on a unit we run' },
-  open: { points: 2, text: "the maker's firmware leaves the panel fully open" },
-  'mostly-open': { points: 1, text: "the maker's firmware leaves the panel mostly open" },
-  firmware: { points: 1, text: "the maker's firmware examined" },
-  documented: { points: 1, text: 'documented by the manufacturer or published specifications' },
-  // Where nothing shows a difference, a panel from the same release or platform as one we have
-  // inspected is trusted to behave like it (maintainer, 2026-10-11: err on the side of confidence).
-  platform: { points: 5, text: 'same platform as a panel we have inspected' },
-  owners: { points: 2, text: 'an owner reports it running Panel Assistant' },
-};
 const OPENNESS = ['open', 'mostly-open'];
 // Every panel with its own page has been actively researched to write it and its profile, which
 // counts for more than a passive report (maintainer, 2026-10-11).
@@ -325,5 +319,59 @@ export function supportedPanels(pages) {
     index: brands
       .map((b) => ({ brand: b.brand, id: anchorFor(b.brand) }))
       .sort((a, b) => a.brand.localeCompare(b.brand)),
+  };
+}
+
+/** A page's path on the site, from its slug and an optional anchor. */
+const pageUrl = (slug, anchor) => `/${slug}/${anchor ? `#${anchor}` : ''}`;
+
+/**
+ * The catalogue as data, published at /hardware/panels.json for the router and anything else that
+ * needs the panels without reading pages. `panels` is every panel page with the facts its front
+ * matter gives (panel-facts.mjs), keyed by slug; `supported` is the supported-panels page, the same
+ * shelves of cards in the same order, each card naming the panel page it leads to.
+ */
+export function catalogueJson(pages) {
+  const facts = Object.keys(panelFacts);
+  const panels = Object.fromEntries(
+    [...pages]
+      .sort((a, b) => a.slug.localeCompare(b.slug))
+      .map(({ slug, data }) => [
+        slug,
+        {
+          url: pageUrl(slug),
+          title: data.title,
+          maker: maker(data.vendor),
+          ...Object.fromEntries(
+            facts.filter((k) => data[k] !== undefined).map((k) => [k, data[k]]),
+          ),
+          ...(data.panelIndex ? {} : { confidence: confidence(data).score }),
+        },
+      ]),
+  );
+  const { names, shelves, index } = supportedPanels(pages);
+  return {
+    schema: 1,
+    panels,
+    supported: {
+      names,
+      brands: index,
+      shelves: shelves.map(({ brand, id, cards }) => ({
+        brand,
+        id,
+        cards: cards.map((c) => ({
+          ...(c.id ? { id: c.id } : {}),
+          brand: c.brand,
+          name: c.name,
+          panel: c.slug,
+          url: pageUrl(c.slug, c.anchor),
+          confidence: c.score,
+          facts: c.facts,
+          ...(c.sameAs ? { sameAs: c.sameAs } : {}),
+          also: c.also,
+          covers: c.covers,
+        })),
+      })),
+    },
   };
 }
