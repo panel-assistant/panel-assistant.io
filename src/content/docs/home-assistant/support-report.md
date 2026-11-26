@@ -5,7 +5,7 @@ description: Read a Panel Assistant installation or update failure and share it 
 
 When a network installation or panel-app update fails, open its item under **Settings → Repairs** in Home Assistant and choose **Support report**. The report preserves the exact field names and values in a copyable text block. It starts with `panel_assistant.version` and `panel_assistant.build`, followed by `home_assistant.version` and the Repair ID in `repair.issue_id`. Saved events appear under `events[N]`, where `N` starts at 0.
 
-From Panel Assistant 1.0.6 the report sits in a text box: click inside it, use Select All, then Copy. That copy is shortened to fit in one GitHub issue. It keeps the newest event in full, shows each earlier event's time, kind and reason, and lists values every event shares once under `events[*]`.
+From Panel Assistant 1.0.6 the report sits in a text box: click inside it, use Select All, then Copy. That copy is shortened to fit in one GitHub issue. It keeps the newest event's details, shows each earlier event's time, kind and reason, and lists values every event shares once under `events[*]`. When the newest event alone is too long, its oldest panel log lines and the start of its trace are left out, and a `note:` line says how much.
 
 ## Send it to the developer
 
