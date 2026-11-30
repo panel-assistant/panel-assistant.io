@@ -46,11 +46,11 @@ If two satellites on the same Home Assistant instance hear the same wake word ph
 
 ## The dashboard's own Assist button
 
-From app 1.1.0, Home Assistant's own Assist button, and any other dashboard card that records through the browser, works on a panel with a microphone with no setup. The panel lets Home Assistant's own pages use the microphone; a site a dashboard links to or embeds cannot. While a page records, the panel's wake word pauses, and it listens again as soon as the page stops, for example when you close the Assist dialog.
+From app 1.1.0, tapping Home Assistant's own Assist button can start the panel's voice assistant over HTTP or HTTPS when **Voice assistant** is on and the microphone is usable. If the panel does not offer native Assist, Home Assistant opens its own Assist dialog.
 
-Home Assistant only offers its microphone on a secure address. If the panel reaches Home Assistant over `https://` (Home Assistant Cloud or your own certificate), nothing more is needed. On a plain `http://` address the browser keeps the microphone from dashboard pages.
+Browser recording requires Home Assistant to load over HTTPS. Only pages from Home Assistant's own origin can use the microphone, so sites from other origins cannot record even when embedded in the dashboard. While a page records, the wake word pauses and resumes when recording ends.
 
-To stop dashboard pages recording, turn off **Dashboard microphone** under Configure → Dashboard. The panel's own voice assistant is a separate setting.
+To stop browser recording, turn off **Dashboard microphone** under Configure → Dashboard. This setting only controls browser recording.
 
 ## Settings
 
