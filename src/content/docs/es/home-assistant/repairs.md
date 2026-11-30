@@ -465,3 +465,13 @@ Panel Assistant usa el puerto TCP 8124 en la dirección privada detectada de Hom
 **Por qué ocurre:** La dirección de Home Assistant guardada en el panel identifica un servidor distinto a este.
 
 **Cómo resolverlo:** Si quieres que este panel se conecte aquí, sigue el enlace de su reparación a Configurar, introduce esta dirección de Home Assistant, guarda, vuelve a conectar e inicia sesión con la cuenta que quieres que use el panel. Si corresponde al otro servidor, deja sus ajustes como están e ignora esta reparación. Si la barra lateral no puede acceder a él, abre Configurar directamente en la red del panel.
+
+<a id="entity-filter-not-converged"></a>
+
+## El panel no ha aceptado su filtro de entidades
+
+> El filtrado de entidades gestionado por el servidor está disponible a partir de Panel Assistant 1.1.
+
+Desde hace al menos 30 minutos, el panel rechaza la misma actualización del filtro de entidades o no consigue aplicarla. Su panel de control sigue utilizando el conjunto de entidades anterior.
+
+Abre la **configuración de entidades** desde la reparación para revisar el filtro del panel y el estado de su conexión. Sigue las indicaciones que aparezcan. La advertencia desaparece cuando el panel acepta la actualización o informa de que el conjunto de entidades correspondiente ya se ha aplicado o está pendiente de aplicarse.

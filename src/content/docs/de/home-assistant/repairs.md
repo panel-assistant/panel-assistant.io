@@ -463,3 +463,13 @@ Panel Assistant verwendet den TCP-Port 8124 an der ermittelten privaten Adresse 
 **Ursache:** Die gespeicherte Home Assistant-Adresse des Panels bezeichnet einen anderen Server als diesen.
 
 **So behebst du es:** Soll sich dieses Panel hier verbinden, folge dem Reparaturlink zu Konfiguration, gib diese Home Assistant-Adresse ein, speichere, verbinde dich erneut und melde dich mit dem gewünschten Panelkonto an. Gehört es zum anderen Server, behalte seine Einstellungen und ignoriere diese Reparatur. Kann die Seitenleiste es nicht erreichen, öffne Konfiguration direkt im Netzwerk des Panels.
+
+<a id="entity-filter-not-converged"></a>
+
+## Das Panel hat seinen Entitätsfilter nicht angenommen
+
+> Die serverseitige Entitätsfilterung ist ab Panel Assistant 1.1 verfügbar.
+
+Das Panel lehnt dieselbe Aktualisierung des Entitätsfilters seit mindestens 30 Minuten ab oder kann sie nicht anwenden. Sein Dashboard verwendet weiterhin die bisherige Menge an Entitäten.
+
+Öffne über die Reparatur die **Entitätseinstellungen**, um den Filter und den Verbindungsstatus des Panels zu prüfen. Folge den dort angezeigten Hinweisen. Die Warnung verschwindet, sobald das Panel die Aktualisierung annimmt oder meldet, dass die passende Menge an Entitäten angewendet wurde oder zur Anwendung ansteht.
