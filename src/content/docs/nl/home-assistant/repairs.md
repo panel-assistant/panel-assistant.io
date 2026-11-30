@@ -47,6 +47,7 @@ Gebruik de beveiligde actie **Opnieuw proberen** van de bestaande reparatie pas 
 - [Paneelidentiteit bevestigen](#panel-identity-confirmation)
 - [Installatiefout: ADB-autorisatie](#installer-failure-adb-authorization)
 - [ADB-updateautorisatie](#adb-update-authorization)
+- [Home Assistant-certificaat](#home-assistant-certificate)
 - [Een andere Home Assistant](#another-home-assistant)
 
 ## Panel Assistant van &lt;panel&gt; halen
@@ -416,6 +417,29 @@ Importeren via de zijbalk vervangt de gedeelde kopie en kan andere panelen bijwe
 **Waarom dit gebeurt:** De updateroute vereist expliciete vertrouwensgoedkeuring op het paneel.
 
 **Hoe je dit oplost:** Open de reparatie en kies Verzenden. Vink daarna op het genoemde paneel Altijd toestaan vanaf deze computer aan en tik op Toestaan. Android kan Home Assistant een computer noemen; de procedure gaat verder na goedkeuring.
+
+<a id="home-assistant-certificate"></a>
+
+## Home Assistant-certificaat
+
+> Certificaatherstel en lokale HTTPS zijn beschikbaar vanaf Panel Assistant 1.1. Voor de onderstaande instructies moeten zowel de paneelapp als de Home Assistant-integratie deze functies ondersteunen.
+
+**Wat het betekent:** Het paneel is aangemeld, maar kan het certificaat op zijn Home Assistant-adres niet verifiëren. Het dashboard en de bediening van Home Assistant kunnen onbeschikbaar zijn totdat het paneel opnieuw verbinding maakt.
+
+**Hoe herstel werkt:** Als Home Assistant zelf HTTPS aanbiedt, kan Panel Assistant het certificaat via een al geautoriseerde Android Debug Bridge-verbinding (ADB) versturen. Een paneel dat beheerde netwerk-ADB ondersteunt, kan die opnieuw openen als het vijf minuten geen verbinding met Panel Assistant heeft gehad en de certificaatfout aanhoudt. Het paneel sluit beheerde netwerk-ADB weer zodra het opnieuw verbinding maakt.
+
+**Hoe je dit oplost:** Als de reparatie meldt dat herstel bezig is, geef het paneel dan tijd om opnieuw verbinding te maken. Open anders de pagina **Logs** van het paneel om de mislukte verbinding te controleren. Controleer of de URL op het paneel naar jouw Home Assistant verwijst en of het certificaat nog geldig is en voor dat adres geldt. Als een reverse proxy het certificaat aanbiedt, configureer die dan met een certificaat dat het paneel al vertrouwt of gebruik een Home Assistant-adres met een vertrouwd certificaat. De reparatie verdwijnt zodra het paneel opnieuw verbinding maakt.
+
+### Lokale HTTPS voor nieuwe panelen
+
+Als Home Assistant onbeveiligde HTTP aanbiedt, kun je een apart HTTPS-adres voor panelen inschakelen. Voeg het volgende toe aan `configuration.yaml` van Home Assistant (neem het op in het bestaande blok `panel_assistant` als dat er al is) en herstart Home Assistant.
+
+```yaml
+panel_assistant:
+  local_https: true
+```
+
+Panel Assistant gebruikt TCP-poort 8124 op het gedetecteerde privéadres van Home Assistant. Home Assistant behoudt zijn huidige HTTP-poort en bestaande clients en geconfigureerde panelen behouden hun URL's. Een compatibel nieuw paneel kan tijdens de installatie het HTTPS-adres en certificaat ontvangen. Rond de aanmelding op het paneel af zodat het het ontvangen certificaat kan gebruiken.
 
 <a id="another-home-assistant"></a>
 

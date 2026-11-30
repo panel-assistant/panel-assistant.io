@@ -47,6 +47,7 @@ Usa **Riprova**, con le sue verifiche di sicurezza, nella Riparazione esistente 
 - [Conferma dell'identità del pannello](#conferma-dellidentità-del-pannello)
 - [Installazione non riuscita: autorizzazione ADB](#installazione-non-riuscita-autorizzazione-adb)
 - [Autorizzazione aggiornamento ADB](#autorizzazione-aggiornamento-adb)
+- [Certificato di Home Assistant](#home-assistant-certificate)
 - [Un altro Home Assistant](#un-altro-home-assistant)
 
 ## Rimuovi Panel Assistant da &lt;pannello&gt;
@@ -416,6 +417,29 @@ L'importazione dalla barra laterale sostituisce la copia condivisa e può aggior
 **Perché accade:** Il percorso di aggiornamento richiede un'esplicita approvazione di attendibilità sul pannello.
 
 **Come risolvere:** Apri la Riparazione e premi Invia, poi sul pannello indicato seleziona Consenti sempre da questo computer e tocca Consenti. Android può chiamare Home Assistant un computer; il flusso continua dopo l'approvazione.
+
+<a id="home-assistant-certificate"></a>
+
+## Certificato di Home Assistant
+
+> Il ripristino del certificato e l’HTTPS locale sono disponibili a partire da Panel Assistant 1.1. Le istruzioni che seguono richiedono che sia l’app del pannello sia l’integrazione di Home Assistant supportino queste funzioni.
+
+**Cosa significa:** Il pannello ha effettuato l’accesso, ma non riesce a verificare il certificato all’indirizzo di Home Assistant che utilizza. La sua plancia e i comandi di Home Assistant potrebbero non essere disponibili finché non si riconnette.
+
+**Come funziona il ripristino.** Quando Home Assistant espone direttamente il servizio HTTPS, Panel Assistant può inviare il certificato di Home Assistant tramite una connessione Android Debug Bridge (ADB) già autorizzata. Un pannello che supporta l’ADB di rete gestito può riaprirlo dopo cinque minuti senza una connessione a Panel Assistant, se l’errore del certificato persiste. Il pannello chiude di nuovo l’ADB di rete gestito quando si riconnette.
+
+**Come risolvere:** Se la Riparazione indica che il ripristino è in corso, dai al pannello il tempo di riconnettersi. Altrimenti, apri la pagina **Registri** del pannello per esaminare la connessione non riuscita. Verifica che l’URL sul pannello punti alla tua istanza di Home Assistant e che il certificato sia valido e copra quell’indirizzo. Se il certificato è presentato da un proxy inverso, configura il proxy con un certificato di cui il pannello si fida già oppure usa un indirizzo di Home Assistant con un certificato attendibile. La Riparazione si chiude quando il pannello si riconnette.
+
+### HTTPS locale per i nuovi pannelli
+
+Se Home Assistant usa HTTP senza cifratura, puoi attivare un indirizzo HTTPS separato per i pannelli. Aggiungi quanto segue al file `configuration.yaml` di Home Assistant. Se esiste già un blocco `panel_assistant`, aggiungi l’impostazione a quel blocco. Poi riavvia Home Assistant.
+
+```yaml
+panel_assistant:
+  local_https: true
+```
+
+Panel Assistant usa la porta TCP 8124 all’indirizzo privato rilevato di Home Assistant. Home Assistant mantiene la porta HTTP attuale. I client esistenti e i pannelli già configurati mantengono i propri URL. Un nuovo pannello compatibile può ricevere l’indirizzo HTTPS e il certificato durante la configurazione. Completa l’accesso sul pannello affinché possa usare il certificato ricevuto.
 
 <a id="another-home-assistant"></a>
 
