@@ -221,7 +221,7 @@ export default defineConfig({
               ],
             },
             { label: 'Guides', items: [{ autogenerate: { directory: 'hardware/guides' } }] },
-            { label: 'Third-party tools', slug: 'hardware/tools' },
+            { ...label('sidebar.third_party_tools'), slug: 'hardware/tools' },
           ],
         },
         {
