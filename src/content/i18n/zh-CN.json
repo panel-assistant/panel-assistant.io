@@ -83,6 +83,7 @@
   "sidebar.panel_security": "面板账户与网络安全",
   "sidebar.security_mode": "安全模式",
   "sidebar.repairs": "修复",
+  "sidebar.startup_cost": "对启动耗时的影响",
   "sidebar.install_safety": "安装安全",
   "sidebar.built_in_renderer": "内置渲染器",
   "sidebar.adaptive_brightness": "自适应亮度",

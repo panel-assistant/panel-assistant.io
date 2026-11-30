@@ -163,7 +163,7 @@ export default defineConfig({
                 { ...label('sidebar.connect_panel'), slug: 'home-assistant/connect-a-panel' },
                 { ...label('sidebar.support_report'), slug: 'home-assistant/support-report' },
                 { ...label('sidebar.repairs'), slug: 'home-assistant/repairs' },
-                { label: 'Startup cost', slug: 'home-assistant/startup-cost' },
+                { ...label('sidebar.startup_cost'), slug: 'home-assistant/startup-cost' },
               ],
             },
             {
