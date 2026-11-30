@@ -107,6 +107,7 @@
   "sidebar.panel_security": "Безпека облікового запису панелі та мережі",
   "sidebar.security_mode": "Режим безпеки",
   "sidebar.repairs": "Виправлення",
+  "sidebar.startup_cost": "Вплив на час запуску",
   "sidebar.install_safety": "Безпека встановлення",
   "sidebar.built_in_renderer": "Вбудований рендерер",
   "sidebar.adaptive_brightness": "Адаптивна яскравість",
