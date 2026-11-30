@@ -9,19 +9,19 @@ import { LinkButton } from '@astrojs/starlight/components';
 Panel Assistant 是自定义集成。您需要 Home Assistant **2026.8.3 或更新版本**。在 **2026.11 或更新版本**中，请使用内置的 [Marketplace](https://www.home-assistant.io/integrations/marketplace/)。在 **2026.8.3 至 2026.10** 中，请使用 [HACS](https://hacs.xyz/)。
 
 <LinkButton
-  href="https://my.home-assistant.io/redirect/hacs_repository/?owner=panel-assistant&repository=ha-integration&category=integration"
+  href="https://my.home-assistant.io/redirect/marketplace_repository/?owner=panel-assistant&repository=ha-integration&category=integration"
   icon="external"
 >
-  在 Marketplace 或 HACS 中打开
+  在 Marketplace 中打开
 </LinkButton>
 
-此按钮会在 Home Assistant 2026.11 或更新版本的 Marketplace 中打开该仓库，或在受支持的较旧版本的 HACS 中打开。它打开的是下载页面；之后您仍需安装集成并添加 Panel Assistant。
+此按钮会在 Marketplace 中打开 Panel Assistant 的下载页面。之后您仍需安装集成并添加 Panel Assistant。
 
 ## Home Assistant 2026.11 或更新版本：Marketplace
 
-1. 以管理员身份登录，打开 **设置**、**Marketplace**。出现警告时，请确认接受。
-2. 选择 **通过链接添加**，输入 `https://github.com/panel-assistant/ha-integration`，然后选择 **添加**。如果 Marketplace 要求，请关联您的 GitHub 账号。
-3. 打开 **Panel Assistant**，选择 **安装**，检查版本，然后确认 **安装**。
+1. 以管理员身份登录，打开 **设置**、**Marketplace**。出现警告时，请确认接受。如果 Marketplace 要求，请关联您的 GitHub 账号。
+2. 搜索并打开 **Panel Assistant**，或使用上方的按钮。
+3. 选择 **安装**，检查版本，然后确认 **安装**。
 4. 安装后按照提示进行配置。如果 Marketplace 要求重启 Home Assistant，请先完成重启。您也可以打开 **设置**、**设备与服务**、**添加集成**，选择 **Panel Assistant**。
 
 如果您在将 Home Assistant 升级到 2026.11 之前使用 HACS，Marketplace 会保留已安装的仓库和自定义仓库。无需为此移除并重新安装 Panel Assistant。
@@ -29,7 +29,7 @@ Panel Assistant 是自定义集成。您需要 Home Assistant **2026.8.3 或更�
 ## Home Assistant 2026.8.3 至 2026.10：HACS
 
 1. 如果尚未安装，请先安装 [HACS](https://hacs.xyz/docs/use/)。
-2. 在 HACS 中将 `https://github.com/panel-assistant/ha-integration` 添加为自定义仓库，类别选择 **集成**。
+2. 在 HACS 中搜索并打开 **Panel Assistant**。
 3. 下载 **Panel Assistant**，然后重启 Home Assistant。
 4. 前往 **设置**、**设备与服务**、**添加集成**，选择 **Panel Assistant**。
 

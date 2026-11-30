@@ -8,7 +8,7 @@ Panel Assistant comporte deux parties. L’une se trouve dans Home Assistant et 
 
 ## Dans Home Assistant: l’intégration
 
-L’intégration est ce que vous installez via HACS. C’est là que vous ajoutez un panneau, que chaque panneau apparaît comme un appareil avec son propre état et ses diagnostics, et que les administrateurs peuvent choisir un panneau dans la barre latérale Panel Assistant et utiliser sa propre interface web au sein de Home Assistant.
+L’intégration est ce que vous installez via Marketplace. C’est là que vous ajoutez un panneau, que chaque panneau apparaît comme un appareil avec son propre état et ses diagnostics, et que les administrateurs peuvent choisir un panneau dans la barre latérale Panel Assistant et utiliser sa propre interface web au sein de Home Assistant.
 
 Elle sert aussi de programme d’installation. Indiquez-lui l’adresse d’un panneau neuf, ou branchez un panneau neuf à votre ordinateur portable, et elle vérifie ce qui est présent, installe l’application du panneau, la lance et crée l’appareil seulement ensuite. Si un panneau exécute déjà l’application, elle l’adopte à la place.
 

@@ -9,19 +9,19 @@ import { LinkButton } from '@astrojs/starlight/components';
 Panel Assistant to niestandardowa integracja. Potrzebujesz Home Assistant **2026.8.3 lub nowszego**. W wersji **2026.11 lub nowszej** użyj wbudowanego [Marketplace](https://www.home-assistant.io/integrations/marketplace/). W wersjach **od 2026.8.3 do 2026.10** użyj [HACS](https://hacs.xyz/).
 
 <LinkButton
-  href="https://my.home-assistant.io/redirect/hacs_repository/?owner=panel-assistant&repository=ha-integration&category=integration"
+  href="https://my.home-assistant.io/redirect/marketplace_repository/?owner=panel-assistant&repository=ha-integration&category=integration"
   icon="external"
 >
-  Otwórz w Marketplace lub HACS
+  Otwórz w Marketplace
 </LinkButton>
 
-Ten przycisk otwiera repozytorium w Marketplace w Home Assistant 2026.11 lub nowszym albo w HACS w obsługiwanych starszych wersjach. Otwiera stronę pobierania; potem musisz jeszcze zainstalować integrację i dodać Panel Assistant.
+Ten przycisk otwiera Panel Assistant w Marketplace. Otwiera stronę pobierania. Potem musisz jeszcze zainstalować integrację i dodać Panel Assistant.
 
 ## Home Assistant 2026.11 lub nowszy: Marketplace
 
-1. Zaloguj się jako administrator i otwórz **Ustawienia**, **Marketplace**. Zaakceptuj ostrzeżenie, gdy się pojawi.
-2. Wybierz **Dodaj z linku**, wpisz `https://github.com/panel-assistant/ha-integration` i wybierz **Dodaj**. Połącz konto GitHub, jeśli Marketplace o to poprosi.
-3. Otwórz **Panel Assistant**, wybierz **Zainstaluj**, sprawdź wersję i potwierdź przyciskiem **Zainstaluj**.
+1. Zaloguj się jako administrator i otwórz **Ustawienia**, **Marketplace**. Zaakceptuj ostrzeżenie, gdy się pojawi. Połącz konto GitHub, jeśli Marketplace o to poprosi.
+2. Wyszukaj **Panel Assistant** i otwórz go lub skorzystaj z przycisku powyżej.
+3. Wybierz **Zainstaluj**, sprawdź wersję i potwierdź przyciskiem **Zainstaluj**.
 4. Po instalacji postępuj zgodnie z monitem konfiguracji. Jeśli Marketplace poprosi o ponowne uruchomienie Home Assistant, najpierw je wykonaj. Możesz też otworzyć **Ustawienia**, **Urządzenia i usługi**, **Dodaj integrację** i wybrać **Panel Assistant**.
 
 Jeśli przed aktualizacją Home Assistant do 2026.11 używałeś HACS, Marketplace zachowa zainstalowane i niestandardowe repozytoria. Nie musisz z tego powodu usuwać i ponownie instalować Panel Assistant.
@@ -29,7 +29,7 @@ Jeśli przed aktualizacją Home Assistant do 2026.11 używałeś HACS, Marketpla
 ## Home Assistant od 2026.8.3 do 2026.10: HACS
 
 1. Zainstaluj [HACS](https://hacs.xyz/docs/use/), jeśli jeszcze go nie masz.
-2. W HACS dodaj `https://github.com/panel-assistant/ha-integration` jako niestandardowe repozytorium z kategorią **Integracja**.
+2. W HACS wyszukaj **Panel Assistant** i otwórz go.
 3. Pobierz **Panel Assistant**, a następnie uruchom ponownie Home Assistant.
 4. Przejdź do **Ustawienia**, **Urządzenia i usługi**, **Dodaj integrację** i wybierz **Panel Assistant**.
 
