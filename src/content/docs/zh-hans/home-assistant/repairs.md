@@ -47,6 +47,7 @@ description: Panel Assistant 各项修复提示的含义、出现原因以及解
 - [面板身份确认](#panel-identity-confirmation)
 - [安装程序失败：ADB 授权](#installer-failure-adb-authorization)
 - [ADB 更新授权](#adb-update-authorization)
+- [Home Assistant 证书](#home-assistant-certificate)
 - [另一个 Home Assistant](#another-home-assistant)
 
 ## 从 &lt;面板&gt; 移除 Panel Assistant
@@ -416,6 +417,29 @@ description: Panel Assistant 各项修复提示的含义、出现原因以及解
 **原因：**更新途径要求在面板上明确批准信任。
 
 **解决方法：**打开修复并提交，然后在指定面板上勾选始终允许使用这台计算机进行调试并点击允许。Android 可能将 Home Assistant 称为计算机；批准后流程会继续。
+
+<a id="home-assistant-certificate"></a>
+
+## Home Assistant 证书
+
+> Panel Assistant 1.1 新增证书恢复和本地 HTTPS。以下说明要求面板应用和 Home Assistant 集成都支持这些功能。
+
+**含义：**面板已登录，但无法验证其 Home Assistant 地址提供的证书。在面板重新连接之前，仪表盘和 Home Assistant 控件可能无法使用。
+
+**恢复原理：**如果 Home Assistant 自身提供 HTTPS，Panel Assistant 可以通过已获授权的 Android Debug Bridge (ADB) 连接发送 Home Assistant 的证书。支持受管理网络 ADB 的面板在五分钟内未连接到 Panel Assistant 且证书错误仍未消失时，可以重新开放受管理的网络 ADB。面板重新连接后会再次关闭受管理的网络 ADB。
+
+**解决方法：**如果修复提示显示正在恢复，请等待面板重新连接。否则，请打开面板的**日志**页面，查看失败的连接。确认面板上的 URL 指向你的 Home Assistant，且证书仍然有效并涵盖该地址。如果证书由反向代理提供，请为代理配置面板已信任的证书，或使用具有受信任证书的 Home Assistant 地址。面板重新连接后，修复提示会消失。
+
+### 为新面板启用本地 HTTPS
+
+如果 Home Assistant 提供普通 HTTP 服务，你可以为面板另行启用一个 HTTPS 地址。将以下设置添加到 Home Assistant 的 `configuration.yaml`（若已有 `panel_assistant` 配置块，则合并到该配置块中），然后重启 Home Assistant。
+
+```yaml
+panel_assistant:
+  local_https: true
+```
+
+Panel Assistant 会在检测到的 Home Assistant 私有地址上使用 TCP 端口 8124。Home Assistant 保留原有 HTTP 端口，现有客户端和已配置的面板也保留各自的 URL。兼容的新面板可以在设置期间收到 HTTPS 地址和证书。请在面板上完成登录，以便面板使用收到的证书。
 
 <a id="another-home-assistant"></a>
 

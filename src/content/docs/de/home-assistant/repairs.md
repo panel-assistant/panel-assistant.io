@@ -47,6 +47,7 @@ Verwende das abgesicherte **Erneut versuchen** der vorhandenen Reparatur erst, n
 - [Panelidentität bestätigen](#panel-identity-confirmation)
 - [Installationsfehler: ADB-Autorisierung](#installer-failure-adb-authorization)
 - [ADB-Update-Autorisierung](#adb-update-authorization)
+- [Home Assistant-Zertifikat](#home-assistant-certificate)
 - [Anderer Home Assistant](#another-home-assistant)
 
 ## Panel Assistant von &lt;panel&gt; entfernen
@@ -416,6 +417,29 @@ Der Import über die Seitenleiste ersetzt die gemeinsame Kopie und kann andere P
 **Ursache:** Der Update-Zugangsweg benötigt eine ausdrückliche Vertrauensfreigabe auf dem Panel.
 
 **So behebst du es:** Öffne die Reparatur und wähle Absenden, aktiviere dann auf dem genannten Panel Von diesem Computer immer zulassen und tippe auf Zulassen. Android kann Home Assistant als Computer bezeichnen; der Ablauf wird nach der Freigabe fortgesetzt.
+
+<a id="home-assistant-certificate"></a>
+
+## Home Assistant-Zertifikat
+
+> Die Zertifikatswiederherstellung und lokales HTTPS sind ab Panel Assistant 1.1 verfügbar. Die folgende Anleitung setzt voraus, dass sowohl die Panel-App als auch die Home Assistant-Integration diese Funktionen unterstützen.
+
+**Bedeutung:** Das Panel ist angemeldet, kann aber das Zertifikat an seiner Home Assistant-Adresse nicht überprüfen. Sein Dashboard und die Home Assistant-Steuerung können bis zur erneuten Verbindung nicht verfügbar sein.
+
+**So funktioniert die Wiederherstellung.** Wenn Home Assistant selbst HTTPS bereitstellt, kann Panel Assistant dessen Zertifikat über eine bereits autorisierte Verbindung per Android Debug Bridge (ADB) senden. Ein Panel, das verwaltetes Netzwerk-ADB unterstützt, kann es nach fünf Minuten ohne Verbindung zu Panel Assistant erneut öffnen, wenn der Zertifikatsfehler weiterhin besteht. Sobald sich das Panel wieder verbindet, schließt es das verwaltete Netzwerk-ADB wieder.
+
+**So behebst du es:** Wenn die Reparatur meldet, dass die Wiederherstellung läuft, gib dem Panel Zeit, sich erneut zu verbinden. Andernfalls öffne die Seite **Protokolle** des Panels und prüfe die fehlgeschlagene Verbindung. Vergewissere dich, dass die URL auf dem Panel auf deinen Home Assistant verweist und dass das Zertifikat gültig ist und diese Adresse abdeckt. Wenn ein Reverse-Proxy das Zertifikat bereitstellt, konfiguriere den Proxy mit einem Zertifikat, dem das Panel bereits vertraut, oder verwende eine Home Assistant-Adresse mit einem vertrauenswürdigen Zertifikat. Die Reparatur wird geschlossen, sobald sich das Panel wieder verbindet.
+
+### Lokales HTTPS für neue Panels
+
+Wenn Home Assistant unverschlüsseltes HTTP bereitstellt, kannst du eine separate HTTPS-Adresse für Panels aktivieren. Füge den folgenden Eintrag in die Datei `configuration.yaml` von Home Assistant ein. Falls bereits ein Block `panel_assistant` vorhanden ist, ergänze ihn dort. Starte danach Home Assistant neu.
+
+```yaml
+panel_assistant:
+  local_https: true
+```
+
+Panel Assistant verwendet den TCP-Port 8124 an der ermittelten privaten Adresse von Home Assistant. Home Assistant behält seinen bisherigen HTTP-Port. Bestehende Clients und bereits eingerichtete Panels behalten ihre URLs. Ein kompatibles neues Panel kann die HTTPS-Adresse und das Zertifikat während der Einrichtung erhalten. Schließe die Anmeldung auf dem Panel ab, damit es das übermittelte Zertifikat verwenden kann.
 
 <a id="another-home-assistant"></a>
 
