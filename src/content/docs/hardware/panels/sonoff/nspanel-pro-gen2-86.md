@@ -81,7 +81,7 @@ fxsml reported these facts from two Gen2 86 relay units, one on firmware `ns_rel
 | Proximity signal    | binary 0 or 1 through Android's sensor; a ranged raw value in `/sys/class/st_psensor/psensor_value`   |
 | System WebView      | 131.0.6778.200 installed; whether that is stock or updated is not established                         |
 
-The proximity baseline differs between the two units, as it does on the original panels, so only the change from rest matters.
+The proximity baseline differs between the two units, as it does on the original panels, so only the change from rest matters. On the 4.7.0 unit the raw value was about 5,780 with nobody in front, about 7,950 standing at operating distance, and 28,000 to 36,000 with a hand about 10 cm away.
 
 From the panel app update after 1.0.6, the Gen2 profile declares the microphone, so voice is on by default, and the light and proximity sensors. A panel moving to the Gen2 profile from the first-generation NSPanel Pro profile keeps its proximity calibration and touch learning.
 
