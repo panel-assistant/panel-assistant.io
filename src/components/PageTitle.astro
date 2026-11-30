@@ -91,7 +91,9 @@ const brands = new Set(names.map((n: { brand: string }) => n.brand)).size;
     <ConfidenceBar data={entry.data} wide open />
   </div>
 )}
-{isPanel && entry.data.ownerReports && <OwnerReports reports={entry.data.ownerReports} />}
+{(isPanel || identity !== null) && entry.data.ownerReports && (
+  <OwnerReports reports={entry.data.ownerReports} />
+)}
 {identity && (
   <div
     data-panel-images="gallery"
