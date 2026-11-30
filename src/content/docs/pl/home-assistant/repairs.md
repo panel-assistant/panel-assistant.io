@@ -16,6 +16,7 @@ Używaj zabezpieczonego działania **Spróbuj ponownie** w istniejącej naprawie
 - [Zbyt stara aplikacja panelu](#panel-app-too-old)
 - [Panel nadal używa starej aplikacji](#old-app-needs-090)
 - [Uprawnienia panelu](#panel-permissions)
+- [Dokończ konfigurację panelu](#finish-setting-up)
 - [Konfiguracja zbliżenia panelu](#panel-proximity-setup)
 - [Niefiltrowany pulpit](#dashboard-unfiltered)
 - [Cisza z mikrofonu głosowego](#voice-microphone-silent)
@@ -103,6 +104,18 @@ Używaj zabezpieczonego działania **Spróbuj ponownie** w istniejącej naprawie
 **Dlaczego:** Starsza instalacja lub zmiana uprawnień Androida może pozostawić brak wymaganej zgody. Uprawnienie kamery ma znaczenie przy włączonej kamerze; uprawnienie mikrofonu przy włączonej kamerze lub głosie. Nieznany stan funkcji utrzymuje ostrzeżenie do czasu sprawdzenia.
 
 **Jak naprawić:** Na fizycznym panelu otwórz Ustawienia Androida → Aplikacje → Panel Assistant. Zezwól na kamerę, mikrofon i powiadomienia tam, gdzie są wymienione. W specjalnym dostępie aplikacji zezwól na modyfikowanie ustawień systemowych i wyświetlanie nad innymi aplikacjami, a następnie włącz Panel Assistant w Ułatwieniach dostępu. Jeśli nawigacja jest ustawiona na odsłanianie gestem lub stale włączoną i brakuje uprawnienia nakładki, przesuń palcem w górę od dołu pulpitu, aby otworzyć wyświetlanie nad innymi aplikacjami, zezwól, wróć i przesuń ponownie. Wróć do naprawy i wybierz Wyślij. Home Assistant musi na nowo zweryfikować wszystkie istotne uprawnienia; sam nieudany odczyt lub aktualizacja aplikacji nie zamyka naprawy.
+
+<a id="finish-setting-up"></a>
+
+## Dokończ konfigurację panelu
+
+**Co to oznacza.** Podczas instalacji lub aktualizacji nie ukończono ostatniego kroku konfiguracji. Ten krok pozwala aplikacji Panel Assistant blokować ekran z uprawnieniami administratora urządzenia, ustawia ją jako ekran główny, jeśli zażądano tego podczas konfiguracji panelu, oraz stosuje ustawienia właściwe dla danego modelu.
+
+**Dlaczego.** Panel Assistant potrzebuje aktualnej odpowiedzi od właściwego panelu. Konfiguracja na samym panelu musi być ukończona, a połączenie musi umożliwiać dokończenie tego kroku. Naprawa znika, gdy Android potwierdzi uprawnienia administratora urządzenia, a panel potwierdzi, że żądanie ustawienia ekranu głównego nie oczekuje już na realizację. Jeśli po zatwierdzeniu naprawa wyświetli **Wynik kontroli**, znajdziesz tam informację, która kontrola przerwała tę próbę.
+
+**Jak naprawić.** Upewnij się, że panel jest włączony i połączony. W razie potrzeby dokończ konfigurację w kreatorze panelu i poczekaj na zakończenie trwającej na nim instalacji lub aktualizacji. Otwórz naprawę, wybierz **Dokończ konfigurację teraz**, jeśli ta opcja jest dostępna, i kliknij **Zatwierdź**. Jeśli na panelu pojawi się prośba o zatwierdzenie Home Assistant, potwierdź ją. Jeśli kontrola nadal kończy się niepowodzeniem, usuń zgłoszoną przyczynę przed ponowną próbą.
+
+Jeśli naprawa udostępnia opcję **Nie pytaj ponownie**, wybierz ją, aby usunąć naprawę i pozostawić panel w obecnym stanie. Przy następnej instalacji lub aktualizacji, którą rozpoczniesz dla tego panelu, krok konfiguracji zostanie wykonany ponownie. Panel Assistant 1.0.4 od razu wyświetla przycisk **Zatwierdź** i podaje ogólny komunikat o błędzie, jeśli panel nadal nie jest gotowy.
 
 <a id="panel-proximity-setup"></a>
 

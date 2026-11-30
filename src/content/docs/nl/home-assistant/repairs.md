@@ -16,6 +16,7 @@ Gebruik de beveiligde actie **Opnieuw proberen** van de bestaande reparatie pas 
 - [Paneelapp te oud](#panel-app-too-old)
 - [Een paneel draait nog de oude app](#old-app-needs-090)
 - [Paneelmachtigingen](#panel-permissions)
+- [Rond de configuratie van het paneel af](#finish-setting-up)
 - [Nabijheid van paneel instellen](#panel-proximity-setup)
 - [Dashboard ongefilterd](#dashboard-unfiltered)
 - [Spraakmicrofoon stil](#voice-microphone-silent)
@@ -103,6 +104,18 @@ Gebruik de beveiligde actie **Opnieuw proberen** van de bestaande reparatie pas 
 **Waarom dit gebeurt:** Door een oudere installatie of gewijzigde Android-machtiging kan een vereiste toestemming ontbreken. Cameratoestemming is relevant zolang de camera aan staat; microfoontoestemming zolang camera of spraak aan staat. Bij een onbekende functiestatus blijft de waarschuwing bestaan totdat die kan worden gecontroleerd.
 
 **Hoe je dit oplost:** Open op het fysieke paneel Android Instellingen → Apps → Panel Assistant. Sta camera, microfoon en meldingen toe waar die worden vermeld. Sta onder Speciale app-toegang Systeeminstellingen wijzigen en Weergeven over andere apps toe en schakel daarna Panel Assistant in onder Toegankelijkheid. Als de navigatie op Veeg om te tonen of Altijd aan staat en de overlaytoestemming ontbreekt, veeg je vanaf de onderkant van het dashboard omhoog om Weergeven over andere apps te openen. Sta dit toe, keer terug en veeg opnieuw. Ga terug naar de reparatie en kies Verzenden. Home Assistant moet elke relevante toestemming opnieuw verifiëren; alleen een mislukte uitlezing of app-update kan de reparatie niet sluiten.
+
+<a id="finish-setting-up"></a>
+
+## Rond de configuratie van het paneel af
+
+**Wat het betekent.** Bij een installatie of update is de laatste configuratiestap niet voltooid. Met die stap kan Panel Assistant als apparaatbeheerder het scherm vergrendelen. De stap stelt Panel Assistant ook in als startscherm als daar tijdens de configuratie van het paneel om is gevraagd, en past de instellingen voor het paneelmodel toe.
+
+**Waarom dit gebeurt.** Panel Assistant heeft een nieuwe reactie van het juiste paneel nodig. De eigen configuratie van het paneel moet klaar zijn en de verbinding moet het mogelijk maken om de stap af te ronden. Panel Assistant wist de reparatie zodra Android de toegang als apparaatbeheerder bevestigt en het paneel bevestigt dat er geen verzoek meer openstaat om het startscherm in te stellen. Als de reparatie na het verzenden **Resultaat van de controle** toont, staat daar welke controle deze poging heeft gestopt.
+
+**Hoe je dit oplost.** Zorg dat het paneel aan staat en verbonden is, doorloop zo nodig de installatiewizard op het paneel en wacht tot eventuele installaties of updates op dat paneel klaar zijn. Open de reparatie, kies **Configuratie nu afronden** als die optie beschikbaar is en selecteer **Verzenden**. Geef Home Assistant toestemming op het paneel als daarom wordt gevraagd. Als de controle nog steeds mislukt, verhelp dan eerst de gemelde oorzaak voordat je het opnieuw probeert.
+
+Als de reparatie **Niet meer vragen** aanbiedt, kies die optie om de reparatie te wissen en het paneel te laten zoals het is. Bij de volgende installatie of update die je voor dit paneel start, wordt de configuratiestap opnieuw uitgevoerd. Panel Assistant 1.0.4 toont meteen **Verzenden** en geeft een algemene foutmelding als het paneel nog niet klaar is.
 
 <a id="panel-proximity-setup"></a>
 
