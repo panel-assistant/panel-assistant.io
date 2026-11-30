@@ -22,6 +22,22 @@ Beide Installer können auf unterstützten Panels auch ein geprüftes, kompatibl
 
 Beide Wege prüfen das Panel, bevor sie etwas ändern. Der Netzwerkweg übernimmt eine vorhandene App, statt sie neu zu installieren. USB überschreibt keine andere vorhandene Installation. Ist genau der ausgewählte Build bereits installiert, schließt es dessen Einrichtung ab. Eine unterbrochene USB-Installation kann mit derselben Veröffentlichung erneut versucht werden. Dabei wird vor dem Fortfahren geprüft, was bereits abgeschlossen ist. Zu Sicherungen vor einem App-Update siehe [Updates und Wiederherstellung](/de/manage/updates-and-recovery/).
 
+## Was sich bei der Einrichtung ändert
+
+### Auf dem Panel
+
+- **Geräteadministrator.** Sobald du den eigenen Einrichtungsassistenten des Panels abgeschlossen hast, erhält die App Geräteadministratorrechte. Sie nutzt sie nur, um den Bildschirm zu sperren, wenn Android ihn nach Ablauf des Bildschirm-Timeouts nicht ausschaltet.
+- **Browser-Engine.** Bei Panels, die das benötigen, kann eine Installation oder ein Update wie oben beschrieben auch Androids WebView aktualisieren. Das ist die Browser-Engine, die dein Dashboard darstellt.
+
+### In deinem Netzwerk und online
+
+- **Panels, die andere Apps kennen.** Nur wenn du den Ablauf zum Hinzufügen eines Panels öffnest, sucht Panel Assistant nach Panels, die Fully Kiosk, Shelly, ESPHome oder die Companion-App bereits kennen. Dabei prüft die Integration kurz die Ports für Netzwerk-Debugging und die App.
+  - In **Panel Assistant 1.1** kannst du auch _Nach dem Start von Home Assistant danach suchen_ einschalten (in der Seitenleiste unter **Alle Panels**, **Einstellungen**, _Panels, die andere Apps kennen_). Die Einstellung ist standardmäßig aus. Panel Assistant führt dieselbe Prüfung dann einmal im Hintergrund aus.
+    - Frühestens 15 Minuten nach dem Start von Home Assistant und erst, wenn Home Assistant im Leerlauf ist. Bleibt Home Assistant nach diesen 15 Minuten noch eine Stunde beschäftigt, wird die Prüfung bis zum nächsten Start übersprungen.
+    - Vier Geräte gleichzeitig, höchstens sieben Sekunden pro Gerät.
+    - Bereits hinzugefügte Adressen werden nie kontaktiert.
+    - Jedes gefundene Panel erscheint unter **Entdeckt**. Die Prüfung endet, wenn Home Assistant stoppt oder du die Einstellung ausschaltest.
+
 ## Nach der Installation
 
 Das Panel erscheint als Gerät mit einem Statussensor und Diagnosedaten sowie auf der Panel Assistant-Seite in der Seitenleiste. Danach schließt du den eigenen Einrichtungsassistenten des Panels ab, in dem du dem Panel einen Namen gibst und sein Dashboard auswählst. Bis die Einrichtung abgeschlossen ist, zeigt der Bildschirm des Panels einen QR-Code und eine Schaltfläche **Einrichten**. Du kannst die Einrichtung also auch über ein Telefon oder direkt auf dem Panel abschließen. Um später das Dashboard zu ändern, öffne die Geräteseite des Panels in Home Assistant und wähle **Besuchen**. Wenn du die Adresse des Panels direkt öffnest, verwende seinen gemeldeten HTTP-Port. Der Standard ist 8888.
