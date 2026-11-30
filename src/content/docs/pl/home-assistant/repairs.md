@@ -463,3 +463,13 @@ Panel Assistant używa portu TCP 8124 pod wykrytym adresem prywatnym Home Assist
 **Dlaczego:** Zapisany na panelu adres Home Assistant wskazuje inny serwer niż ten.
 
 **Jak naprawić:** Jeśli chcesz, aby panel łączył się tutaj, użyj odnośnika naprawy do Konfiguracji, wpisz ten adres Home Assistant, zapisz, a następnie połącz ponownie i zaloguj się na konto, którego panel ma używać. Jeśli należy do innego serwera, pozostaw jego ustawienia i zignoruj naprawę. Jeśli pasek boczny nie może go osiągnąć, otwórz Konfigurację bezpośrednio w sieci panelu.
+
+<a id="entity-filter-not-converged"></a>
+
+## Panel nie zaakceptował swojego filtra encji
+
+> Filtrowanie encji zarządzane przez serwer jest dostępne od wersji Panel Assistant 1.1.
+
+Od co najmniej 30 minut panel odrzuca tę samą aktualizację filtra encji lub nie może jej zastosować. Jego pulpit nadal korzysta z poprzedniego zestawu encji.
+
+Otwórz **ustawienia encji** z poziomu naprawy, aby sprawdzić filtr panelu i stan jego połączenia. Postępuj zgodnie z wyświetlanymi instrukcjami. Ostrzeżenie znika, gdy panel zaakceptuje aktualizację lub zgłosi, że odpowiadający jej zestaw encji został już zastosowany albo oczekuje na zastosowanie.

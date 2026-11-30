@@ -463,3 +463,13 @@ Panel Assistant utilise le port TCP 8124 à l’adresse privée détectée de Ho
 **Cause :** L’adresse Home Assistant enregistrée identifie un autre serveur.
 
 **Solution :** Pour connecter ce panneau ici, suivez le lien de réparation vers Configurer, saisissez cette adresse Home Assistant, enregistrez, puis reconnectez-vous avec le compte voulu. S’il appartient à l’autre serveur, ne changez rien et ignorez cette réparation. Si la barre latérale ne l’atteint pas, ouvrez directement Configurer sur son réseau.
+
+<a id="entity-filter-not-converged"></a>
+
+## Le panneau n’a pas accepté son filtre d’entités
+
+> Le filtrage des entités géré par le serveur est disponible à partir de Panel Assistant 1.1.
+
+Depuis au moins 30 minutes, le panneau refuse la même mise à jour du filtre d’entités ou ne parvient pas à l’appliquer. Son tableau de bord continue d’utiliser l’ensemble d’entités précédent.
+
+Depuis la réparation, ouvrez les **paramètres des entités** pour vérifier le filtre du panneau et l’état de sa connexion. Suivez les instructions affichées. L’avertissement disparaît lorsque le panneau accepte la mise à jour ou indique que l’ensemble d’entités correspondant a été appliqué ou est en attente d’application.
