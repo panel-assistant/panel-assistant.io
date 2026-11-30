@@ -16,6 +16,7 @@ Usa **Riprova**, con le sue verifiche di sicurezza, nella Riparazione esistente 
 - [App del pannello troppo vecchia](#app-del-pannello-troppo-vecchia)
 - [Il pannello esegue ancora la vecchia app](#old-app-needs-090)
 - [Autorizzazioni del pannello](#autorizzazioni-del-pannello)
+- [Completa la configurazione del pannello](#finish-setting-up)
 - [Configurazione della prossimità del pannello](#configurazione-della-prossimità-del-pannello)
 - [Plancia non filtrata](#plancia-non-filtrata)
 - [Microfono vocale silenzioso](#microfono-vocale-silenzioso)
@@ -103,6 +104,18 @@ Usa **Riprova**, con le sue verifiche di sicurezza, nella Riparazione esistente 
 **Perché accade:** Un'installazione precedente o un'autorizzazione Android modificata possono lasciare mancante un'autorizzazione necessaria. L'autorizzazione alla fotocamera è rilevante quando la fotocamera è attiva; quella al microfono quando sono attivi la fotocamera o la voce. Se lo stato della funzione è sconosciuto, l'avviso rimane finché non può essere verificato.
 
 **Come risolvere:** Sul pannello fisico apri Impostazioni Android → App → Panel Assistant. Consenti fotocamera, microfono e notifiche dove elencati. In Accesso speciale alle app consenti Modifica impostazioni di sistema e Visualizzazione sopra altre app, poi abilita Panel Assistant in Accessibilità. Se la navigazione è Scorri per mostrarla o Sempre attiva e manca l'autorizzazione di sovrapposizione, scorri verso l'alto dal bordo inferiore della plancia per aprire Visualizzazione sopra altre app, concedila, torna indietro e scorri di nuovo. Torna alla Riparazione e premi Invia. Home Assistant deve verificare nuovamente ogni autorizzazione pertinente; una lettura non riuscita o il solo aggiornamento dell'app non possono chiudere la Riparazione.
+
+<a id="finish-setting-up"></a>
+
+## Completa la configurazione del pannello
+
+**Cosa significa.** L’ultimo passaggio della configurazione è rimasto incompleto dopo un’installazione o un aggiornamento. Questo passaggio consente a Panel Assistant di bloccare lo schermo come amministratore del dispositivo. Imposta inoltre Panel Assistant come schermata iniziale, se richiesto durante la configurazione sul pannello, e applica le impostazioni specifiche del modello.
+
+**Perché accade.** Panel Assistant deve ricevere una nuova risposta dal pannello corretto. La configurazione sul pannello deve essere completata e la connessione deve consentire di eseguire l’ultimo passaggio. Panel Assistant chiude la Riparazione quando Android conferma l’accesso come amministratore del dispositivo e il pannello conferma che la richiesta relativa alla schermata iniziale non è più in sospeso. Se la Riparazione mostra **Esito del controllo** dopo aver selezionato **Invia**, l’esito indica quale controllo ha interrotto il tentativo.
+
+**Come risolvere.** Assicurati che il pannello sia acceso e connesso. Completa la procedura guidata di configurazione sul pannello se necessario e attendi che terminino eventuali installazioni o aggiornamenti in corso sul pannello. Apri la Riparazione, scegli **Completa ora la configurazione** se l’opzione è disponibile e seleziona **Invia**. Autorizza Home Assistant sul pannello se te lo chiede. Se il controllo continua a fallire, risolvi il problema segnalato prima di riprovare.
+
+Se la Riparazione offre **Non chiedere più**, seleziona questa opzione per chiudere la Riparazione e lasciare il pannello com’è. La prossima installazione o il prossimo aggiornamento che avvierai per quel pannello eseguirà di nuovo il passaggio di configurazione. Panel Assistant 1.0.4 mostra direttamente **Invia** e restituisce un errore generico se il pannello non è ancora pronto.
 
 <a id="panel-proximity-setup"></a>
 
