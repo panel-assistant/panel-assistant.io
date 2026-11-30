@@ -159,7 +159,9 @@ Wall Display XL 的内置浏览器在 Home Assistant 前端 2025.12 和某个 20
 
 [下方发行说明表](#厂商发行说明)列出厂商自 2.4.0 起的已记录版本，包括 2.8.4。2.8.4 修复设置恢复、Shelly Cloud 服务器验证和本地 Web 界面的安全问题。[目录](https://panel-assistant.io/go/firmware?device=shelly)显示各 OTA 通道已索引软件包。厂商发行说明与此处所述开发测试是两回事。
 
-X2i 已在 Panel Assistant **1.0** 开发期间运行 **2.8.2 和 2.8.3** 进行测试。已检查设置恢复、通过 Panel Assistant 原位更新、启动亮度、API 关屏和软件注入唤醒；[X2i 页面](/zh-hans/hardware/panels/shelly/wall-display-x2i/#firmware-and-why-the-shipped-version-matters)记录其限制。**这是部分验证，不代表完整兼容性。** Panel Assistant 原位更新在 2.8.2 检查过，尚未在 2.8.3 检查。2.8.3 的实体触摸及配对接近/光照测量仍未验证。这些结果不能证明 X1i、XL 或其他 Shelly 型号的行为。
+在 Panel Assistant **1.0** 开发期间，X2i 已运行过 **2.8.2、2.8.3 和 2.8.4**。在 2.8.4 的测试中，Shelly 自带的更新功能完成了原位安装。更新完成后以及另行完整重启后，面板均自行返回其 Home Assistant 仪表板。Panel Assistant 的安装、设置、主屏幕角色及与 Home Assistant 的连接均得以保留。在 2.8.4 上还检查了通过 Panel Assistant 对面板应用进行的常规原位更新、设置恢复、通过 API 关屏、软件注入唤醒，以及设有 Shelly 密码时的备用方案。启动亮度在 2.8.2 和 2.8.3 上进行了检查。[X2i 页面](/zh-hans/hardware/panels/shelly/wall-display-x2i/#firmware-and-why-the-shipped-version-matters)记录了在 2.8.2 和 2.8.3 上实测的限制。
+
+**目前仅完成了部分兼容性验证。** 2.8.4 上的实体触摸及接近与光照的配对测量仍待验证。这些结果不能证明 X1i、XL 或其他 Shelly 型号的行为。
 
 报告问题时请记录型号和固件版本，尤其是厂商更新后开始的问题。更新前保存 Panel Assistant 备份，并另存 Shelly 配置备份。两种设置备份都不是完整 Android 固件镜像。
 
@@ -333,7 +335,7 @@ import releaseNotes from '../../../../../../../tools/firmware-index/shelly-relea
 
 | 版本  | 日期       | 相关变化                                                                                                |
 | ----- | ---------- | ------------------------------------------------------------------------------------------------------- |
-| 2.8.4 | 2026-10-19 | 厂商修复备份恢复、Cloud 服务器验证和本地 Web 访问安全问题；不声称经过硬件验证                           |
+| 2.8.4 | 2026-10-19 | 厂商修复备份恢复、Cloud 服务器验证和本地 Web 访问的安全问题。开发时对 X2i 做了部分测试，完整验证待完成  |
 | 2.8.3 | 2026-10-12 | 在 2026-10-12 检查时为稳定版；修复 Home Assistant 仪表盘和更新检测；X2i 部分测试，完整验证待完成        |
 | 2.8.2 | 2026-10-08 | 修复组控制和 Shelly Cloud 重连；X2i 部分开发测试，完整验证待完成                                        |
 | 2.8.1 | 2026-10-06 | 厂商摄像头对讲麦克风仅在按住按钮时录音                                                                  |
