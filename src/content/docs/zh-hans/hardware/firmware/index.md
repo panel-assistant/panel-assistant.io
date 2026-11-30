@@ -1,0 +1,36 @@
+---
+title: 固件
+description: 按型号和版本浏览已编入索引的 Sonoff 和 Shelly 固件构建版本，查看可用性历史和存档链接。
+sourceCommit: 94c471780f14d619cc7e2af3fcef19d53c3d048b
+sidebar:
+  label: 概览
+  order: 0
+---
+
+墙面板厂商几乎不公开固件信息。下载 URL 没有公开列表，可能在没有通知的情况下改变，并在新版发布后消失。发行说明也常常缺失。固件索引记录已发现的内容，方便定位和验证已知构建版本。已有存档的版本即使被厂商移除，也仍可从存档取回。
+
+## 索引记录的内容
+
+索引为每个固件文件记录型号、版本、下载 URL、大小、可用性检查结果，以及有记录的 Wayback 存档快照。[按型号和版本浏览所有已编入索引的构建版本](/zh-hans/hardware/firmware/builds/)。页面根据[源 `.dat` 文件](https://github.com/panel-assistant/panel-assistant.io/tree/main/tools/firmware-index)及监测工具的历史数据生成。
+
+:::note
+只有探测到相应构建版本后，索引中才会有记录。厂商 CDN 的内容无法列出，因此索引中缺少某个版本只表示尚未找到它。该版本仍可能存在。
+:::
+
+## 按厂商浏览固件
+
+- [Sonoff NSPanel Pro](/zh-hans/hardware/firmware/nspanel-pro/)页面介绍 CoolKit CDN 的 URL 规则、URL 的验证方法、更新路径，以及经实机验证的刷写流程。[86P 和 120P 的构建版本](/zh-hans/hardware/firmware/builds/)分开列出。
+- [Shelly Wall Display 系列页面](/zh-hans/hardware/panels/shelly/#固件-ota-机制)介绍 Shelly Wall Display 的 OTA 通道、更新端点和文件格式。[构建版本索引](/zh-hans/hardware/firmware/builds/)将共享的 OTA 通道对应到各个已记录的型号。
+- [Smatek S9E](/zh-hans/hardware/panels/smatek/s9e/#固件版本)页面介绍已分析的两个原厂固件镜像及其差异。
+
+更换任何面板的固件前，请先阅读[固件备份与恢复](/zh-hans/hardware/guides/firmware-backup-and-restore/)。
+
+<span id="firmware-updates-and-capabilities"></span>
+
+## 固件更新与功能
+
+Panel Assistant 在评估新的面板系列和厂商固件版本时，会同时考虑安全修复和对设备所有者有用的访问权限，包括可能的 [CVE-2026-43499 访问途径](https://panel-assistant.io/hardware/guides/root-access/#potential-routes-on-other-firmware)。索引中有下载记录并不表明该构建版本已经过评估。
+
+如果确认某次更新会关闭 Panel Assistant 某项实用功能所依赖的访问途径，该型号的指南应列出访问途径仍然有效和受影响的确切构建版本、失去的功能、保留较旧版本的安全后果，以及可用的恢复途径。如果在该配置下保留功能的收益足以抵偿安全风险，就可以建议暂缓这一次更新。这不代表建议保留所有存在漏洞的固件或给面板降级。
+
+做决定前，请根据指南核对你的确切型号和构建版本。上游 Linux 有修复不代表厂商已发布该修复。内核版本不变也不能证明缺少修复。在没有针对该构建版本的可靠验证证据时，应将功能能否保留和漏洞状态都视为未知。

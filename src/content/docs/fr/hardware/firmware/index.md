@@ -1,0 +1,36 @@
+---
+title: Micrologiciels
+description: Consultez les versions de micrologiciel Sonoff et Shelly indexées par modèle et par version, avec l’historique de disponibilité et les liens d’archive.
+sourceCommit: 94c471780f14d619cc7e2af3fcef19d53c3d048b
+sidebar:
+  label: Vue d’ensemble
+  order: 0
+---
+
+Les fabricants de panneaux muraux publient très peu d’informations sur leurs micrologiciels. Les URL de téléchargement ne sont pas répertoriées, changent sans préavis et disparaissent lorsqu’une nouvelle version sort. Les notes de version sont souvent absentes. L’index des micrologiciels recense les versions trouvées pour que vous puissiez retrouver et vérifier une version connue et, si elle a été archivée, la récupérer après son retrait par le fabricant.
+
+## Contenu de l’index
+
+Pour chaque fichier de micrologiciel, l’index indique le modèle, la version, l’URL de téléchargement, la taille, les résultats des vérifications de disponibilité et la capture Wayback, si elle est répertoriée. [Consulter toutes les versions indexées par modèle et par version](/fr/hardware/firmware/builds/). Les pages sont générées à partir des [fichiers source `.dat`](https://github.com/panel-assistant/panel-assistant.io/tree/main/tools/firmware-index) et des données historiques du moniteur.
+
+:::note
+Chaque entrée correspond à une version détectée lors d’une vérification. Comme il est impossible de lister le contenu des CDN des fabricants, une version absente de l’index reste à trouver. Elle peut exister.
+:::
+
+## Micrologiciels par fabricant
+
+- [Sonoff NSPanel Pro](/fr/hardware/firmware/nspanel-pro/) présente le schéma des URL du CDN CoolKit, la méthode de vérification d’une URL, la procédure de mise à jour et la procédure de flashage vérifiée sur le matériel. Les [versions pour les modèles 86P et 120P](/fr/hardware/firmware/builds/) sont répertoriées séparément.
+- La [page de la gamme Shelly Wall Display](/fr/hardware/panels/shelly/#firmware-ota-mechanism) décrit les canaux OTA, les points de terminaison de mise à jour et le format des fichiers. L’[index des versions](/fr/hardware/firmware/builds/) indique quels canaux OTA partagés correspondent à chacun des modèles documentés.
+- La page du [Smatek S9E](/fr/hardware/panels/smatek/s9e/#versions-du-micrologiciel) décrit les deux images de micrologiciel d’origine analysées et leurs différences.
+
+Avant de modifier le micrologiciel d’un panneau, consultez [Sauvegarde et restauration du firmware](/fr/hardware/guides/firmware-backup-and-restore/).
+
+<span id="firmware-updates-and-capabilities"></span>
+
+## Mises à jour du micrologiciel et fonctionnalités
+
+Lorsqu’il évalue de nouvelles familles de panneaux et des versions de micrologiciel publiées par les fabricants, Panel Assistant tient compte des correctifs de sécurité et des accès utiles aux propriétaires, notamment des [voies d’accès potentielles via CVE-2026-43499](/fr/hardware/guides/root-access/#voies-daccès-potentielles-sur-dautres-micrologiciels). La présence d’un téléchargement dans l’index ne suffit pas à établir que la version a été évaluée.
+
+Lorsqu’il est établi qu’une mise à jour ferme un accès qui permet d’utiliser des fonctionnalités utiles de Panel Assistant, la documentation du modèle doit préciser les versions exactes qui permettent cet accès et celles qui sont touchées, la fonctionnalité perdue, la conséquence du maintien de l’ancienne version sur la sécurité et la procédure de récupération disponible. Il est alors possible de recommander de différer cette mise à jour précise si l’intérêt de conserver la fonctionnalité justifie le compromis de sécurité pour cette installation. Cette recommandation se limite au report de cette mise à jour précise et exclut aussi bien la conservation systématique de tout micrologiciel vulnérable que le retour à une version antérieure sur un panneau.
+
+Avant de prendre une décision, vérifiez le modèle et la version exacts de votre panneau dans la documentation correspondante. Un fabricant peut publier une version sans y intégrer un correctif apporté au code source de Linux. Il peut aussi intégrer un correctif sans changer la version du noyau. En l’absence de preuves vérifiées pour la version concernée, considérez que la conservation des fonctionnalités et l’état de la vulnérabilité restent inconnus.

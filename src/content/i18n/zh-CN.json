@@ -101,6 +101,8 @@
   "sidebar.profile_format": "配置文件格式",
   "sidebar.overview": "概览",
   "sidebar.profiles_overview": "概述",
+  "sidebar.firmware_overview": "概览",
+  "sidebar.third_party_tools": "第三方工具",
   "sidebar.wall_display_original": "Wall Display（初代）",
   "sidebar.updates_recovery": "更新与恢复",
   "sidebar.troubleshooting": "故障排查",
