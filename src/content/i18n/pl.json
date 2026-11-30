@@ -106,6 +106,7 @@
   "sidebar.panel_security": "Bezpieczeństwo konta panelu i sieci",
   "sidebar.security_mode": "Tryb bezpieczeństwa",
   "sidebar.repairs": "Naprawy",
+  "sidebar.startup_cost": "Wpływ na czas uruchamiania",
   "sidebar.install_safety": "Bezpieczeństwo instalacji",
   "sidebar.built_in_renderer": "Wbudowany renderer",
   "sidebar.adaptive_brightness": "Jasność adaptacyjna",

@@ -83,6 +83,7 @@
   "sidebar.panel_security": "Cuenta del panel y seguridad de red",
   "sidebar.security_mode": "Modo de seguridad",
   "sidebar.repairs": "Reparaciones",
+  "sidebar.startup_cost": "Tiempo añadido al arranque",
   "sidebar.install_safety": "Seguridad de la instalación",
   "sidebar.built_in_renderer": "Renderizador integrado",
   "sidebar.adaptive_brightness": "Brillo adaptativo",
