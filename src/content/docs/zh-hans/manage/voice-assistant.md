@@ -45,6 +45,16 @@ description: 将面板麦克风变为 Home Assistant Assist 卫星设备，以�
 
 如果同一 Home Assistant 实例上的两个卫星在相隔两秒以内听到同一个唤醒短语，Home Assistant 会抑制重复响应，让其中一个回答。这适用于该 Home Assistant 实例上的所有卫星，不仅限于同一 Home Assistant 区域中的面板，因此也包括面板与您已有的其他卫星。如果希望在同一房间中指定哪个设备回答，请给它们设置不同的唤醒词。
 
+<a id="the-dashboards-own-assist-button"></a>
+
+## 仪表盘自带的 Assist 按钮
+
+从应用 1.1.0 版本起，如果已开启 **语音助手** 且面板可以使用麦克风，点按 Home Assistant 自带的 Assist 按钮可以通过 HTTP 或 HTTPS 启动面板上的语音助手。如果面板未提供原生 Assist，Home Assistant 会打开自己的 Assist 对话框。
+
+浏览器录音要求通过 HTTPS 加载 Home Assistant。只有与 Home Assistant 同源的页面才能使用麦克风，因此不同源的网站即使嵌入仪表盘也无法录音。页面录音时，面板会暂停检测唤醒词，并在录音结束后恢复检测。
+
+如需停用浏览器录音，请在设置 → 仪表盘中关闭 **仪表盘麦克风**。此设置仅控制浏览器录音。
+
 ## 设置
 
 除了唤醒词列表，语音卡片还提供几个调优选项：

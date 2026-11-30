@@ -45,6 +45,16 @@ Als de spraakassistent aan staat, spreekt `assist_satellite.announce` vanuit elk
 
 Horen twee satellieten op dezelfde Home Assistant-installatie dezelfde activeringszin binnen twee seconden van elkaar, dan onderdrukt Home Assistant het duplicaat zodat er maar één antwoordt. Dit geldt voor alle satellieten op die Home Assistant-installatie, niet alleen panelen in dezelfde Home Assistant-ruimte. Het geldt dus ook voor een paneel en elke andere satelliet die je al hebt. Wil je kiezen welk apparaat in een gedeelde kamer antwoordt, geef ze dan verschillende activeringswoorden.
 
+<a id="the-dashboards-own-assist-button"></a>
+
+## De eigen Assist-knop van het dashboard
+
+Vanaf appversie 1.1.0 kun je met de eigen Assist-knop van Home Assistant de spraakassistent van het paneel starten. Dat kan via HTTP of HTTPS als **Spraakassistent** aanstaat en de microfoon bruikbaar is. Als het paneel geen native Assist aanbiedt, opent Home Assistant zijn eigen Assist-dialoogvenster.
+
+Voor opnamen in de browser moet Home Assistant via HTTPS worden geladen. Alleen pagina's met dezelfde oorsprong (origin) als Home Assistant kunnen de microfoon gebruiken. Sites met een andere oorsprong kunnen geen opnamen maken, zelfs als ze in het dashboard zijn ingesloten. Zolang een pagina opneemt, wordt de detectie van het activeringswoord gepauzeerd. Na afloop van de opname wordt de detectie hervat.
+
+Wil je opnemen in de browser uitschakelen, zet dan **Dashboardmicrofoon** uit onder Configureren → Dashboard. Deze instelling geldt alleen voor opnamen in de browser.
+
 ## Instellingen
 
 De kaart Spraak heeft naast de woordenlijst enkele afstelopties:

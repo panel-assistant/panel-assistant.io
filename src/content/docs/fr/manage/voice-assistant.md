@@ -45,6 +45,16 @@ Une fois l’assistant vocal activé, `assist_satellite.announce` énonce un mes
 
 Si deux satellites d’une même instance Home Assistant entendent la même phrase de réveil à moins de deux secondes d’intervalle, Home Assistant supprime le doublon afin qu’un seul réponde. Cela s’applique à tous les satellites de cette instance Home Assistant, et non seulement aux panneaux d’une même zone Home Assistant : cela couvre donc aussi un panneau et tout autre satellite que vous possédez déjà. Pour choisir quel appareil répond dans une pièce partagée, attribuez-leur des mots de réveil différents.
 
+<a id="the-dashboards-own-assist-button"></a>
+
+## Le bouton Assist du tableau de bord
+
+À partir de la version 1.1.0 de l’application, un appui sur le bouton Assist de Home Assistant peut lancer l’assistant vocal du panneau via HTTP ou HTTPS si **Assistant vocal** est activé et que le microphone peut être utilisé. Si le panneau ne propose pas Assist en mode natif, Home Assistant ouvre sa propre boîte de dialogue Assist.
+
+Pour enregistrer dans le navigateur, Home Assistant doit être chargé via HTTPS. Seules les pages de la même origine que Home Assistant peuvent utiliser le microphone. Les sites d’une autre origine ne peuvent donc pas enregistrer, même s’ils sont intégrés au tableau de bord. Lorsqu’une page enregistre du son, la détection du mot de réveil est suspendue et reprend à la fin de l’enregistrement.
+
+Pour empêcher le navigateur d’enregistrer, désactivez **Micro du tableau de bord** dans Configurer → Tableau de bord. Ce réglage s’applique uniquement à l’enregistrement dans le navigateur.
+
 ## Réglages
 
 La carte Voix propose quelques options de réglage en plus de la liste des mots de réveil :

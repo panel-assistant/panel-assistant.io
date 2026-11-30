@@ -45,6 +45,16 @@ Wenn der Sprachassistent eingeschaltet ist, spricht `assist_satellite.announce` 
 
 Wenn zwei Satelliten derselben Home Assistant-Instanz dieselbe Aktivierungswort-Phrase innerhalb von zwei Sekunden hören, unterdrückt Home Assistant das Duplikat, sodass nur einer antwortet. Das gilt für alle Satelliten dieser Home Assistant-Instanz, nicht nur für Panels im selben Home Assistant-Bereich. Es schließt daher auch ein Panel und jeden anderen bereits vorhandenen Satelliten ein. Wenn du entscheiden möchtest, welches Gerät in einem gemeinsamen Raum antwortet, gib ihnen unterschiedliche Aktivierungswörter.
 
+<a id="the-dashboards-own-assist-button"></a>
+
+## Die Assist-Schaltfläche von Home Assistant im Dashboard
+
+Ab App-Version 1.1.0 kannst du über die Assist-Schaltfläche von Home Assistant den Sprachassistenten des Panels starten. Das funktioniert über HTTP oder HTTPS, wenn **Sprachassistent** eingeschaltet ist und das Mikrofon genutzt werden kann. Bietet das Panel kein natives Assist an, öffnet Home Assistant seinen eigenen Assist-Dialog.
+
+Für Aufnahmen im Browser muss Home Assistant über HTTPS geladen werden. Nur Seiten mit demselben Ursprung (Origin) wie Home Assistant können das Mikrofon nutzen. Seiten mit einem anderen Ursprung können auch dann nicht aufnehmen, wenn sie im Dashboard eingebettet sind. Während eine Seite aufnimmt, pausiert die Erkennung des Aktivierungsworts. Nach Ende der Aufnahme wird die Erkennung fortgesetzt.
+
+Wenn du Aufnahmen im Browser abschalten möchtest, schalte unter Konfiguration → Dashboard die Option **Dashboard-Mikrofon** aus. Diese Einstellung gilt nur für Aufnahmen im Browser.
+
 ## Einstellungen
 
 Die Karte „Sprachassistent“ bietet neben der Aktivierungswortliste einige weitere Einstellmöglichkeiten:
