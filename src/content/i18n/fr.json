@@ -83,6 +83,7 @@
   "sidebar.panel_security": "Compte du panneau et sécurité réseau",
   "sidebar.security_mode": "Mode de sécurité",
   "sidebar.repairs": "Réparations",
+  "sidebar.startup_cost": "Temps ajouté au démarrage",
   "sidebar.install_safety": "Sécurité de l’installation",
   "sidebar.built_in_renderer": "Moteur de rendu intégré",
   "sidebar.adaptive_brightness": "Luminosité adaptative",
