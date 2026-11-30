@@ -16,6 +16,7 @@ N’utilisez **Réessayer**, avec les contrôles de la réparation existante, qu
 - [Application du panneau trop ancienne](#panel-app-too-old)
 - [Le panneau exécute encore l’ancienne application](#old-app-needs-090)
 - [Autorisations du panneau](#panel-permissions)
+- [Terminer la configuration du panneau](#finish-setting-up)
 - [Configuration de proximité du panneau](#panel-proximity-setup)
 - [Tableau de bord non filtré](#dashboard-unfiltered)
 - [Microphone vocal silencieux](#voice-microphone-silent)
@@ -103,6 +104,18 @@ N’utilisez **Réessayer**, avec les contrôles de la réparation existante, qu
 **Cause :** Une ancienne installation ou une autorisation Android modifiée peut laisser une permission requise absente. La caméra en a besoin lorsqu’elle est activée ; le microphone lorsque caméra ou voix est activé. Un état de fonction inconnu conserve l’avertissement jusqu’à vérification.
 
 **Solution :** Sur le panneau physique, ouvrez les réglages Android → Applications → Panel Assistant. Autorisez caméra, microphone et notifications si listés. Dans les accès spéciaux, autorisez la modification des paramètres système et l’affichage par-dessus les autres applications, puis activez Panel Assistant dans Accessibilité. Si la navigation est par révélation au balayage ou toujours visible et que la permission de superposition manque, balayez vers le haut depuis le bas du tableau de bord pour ouvrir cet accès, autorisez-le, revenez et balayez à nouveau. Revenez à la réparation et validez. Home Assistant doit revérifier chaque autorisation pertinente ; une lecture échouée ou une mise à jour seule ne clôture pas la réparation.
+
+<a id="finish-setting-up"></a>
+
+## Terminer la configuration du panneau
+
+**Signification.** Une installation ou une mise à jour a laissé la dernière étape de la configuration inachevée. Cette étape donne à Panel Assistant le droit de verrouiller l’écran en tant qu’administrateur de l’appareil. Elle donne également suite à toute demande faite lors de la configuration sur le panneau pour définir Panel Assistant comme écran d’accueil et applique les réglages propres au modèle du panneau.
+
+**Cause.** Panel Assistant a besoin d’une nouvelle réponse du panneau concerné. La configuration sur le panneau doit être terminée et la connexion doit permettre d’exécuter la dernière étape. Panel Assistant clôt la réparation après qu’Android a confirmé l’accès en tant qu’administrateur de l’appareil et que le panneau a confirmé que sa demande concernant l’écran d’accueil n’est plus en attente. Si la réparation affiche **Résultat de la vérification** après votre validation, ce résultat indique quelle vérification a arrêté la tentative.
+
+**Solution.** Vérifiez que le panneau est allumé et connecté. Suivez jusqu’au bout l’assistant de configuration du panneau si nécessaire et attendez la fin de toute installation ou mise à jour en cours sur ce panneau. Ouvrez la réparation, choisissez **Terminer la configuration maintenant** si cette option est proposée, puis sélectionnez **Valider**. Autorisez Home Assistant sur le panneau si celui-ci vous le demande. Si la vérification échoue encore, corrigez le problème signalé avant de réessayer.
+
+Si la réparation propose **Ne plus demander**, choisissez cette option pour clore la réparation et laisser le panneau en l’état. L’étape de configuration s’exécutera de nouveau lors de la prochaine installation ou mise à jour que vous lancerez pour ce panneau. Panel Assistant 1.0.4 affiche directement **Valider** et renvoie une erreur générique si le panneau n’est toujours pas prêt.
 
 <a id="panel-proximity-setup"></a>
 
