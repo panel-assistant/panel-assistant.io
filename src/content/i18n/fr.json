@@ -101,6 +101,8 @@
   "sidebar.profile_format": "Format des profils",
   "sidebar.overview": "Vue d’ensemble",
   "sidebar.profiles_overview": "Vue d’ensemble",
+  "sidebar.firmware_overview": "Vue d’ensemble",
+  "sidebar.third_party_tools": "Outils tiers",
   "sidebar.wall_display_original": "Wall Display (original)",
   "sidebar.updates_recovery": "Mises à jour et récupération",
   "sidebar.troubleshooting": "Dépannage",
