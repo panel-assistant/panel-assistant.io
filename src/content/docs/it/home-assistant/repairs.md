@@ -463,3 +463,13 @@ Panel Assistant usa la porta TCP 8124 all’indirizzo privato rilevato di Home A
 **Perché accade:** L'indirizzo Home Assistant salvato sul pannello identifica un server diverso da questo.
 
 **Come risolvere:** Se vuoi che il pannello si connetta qui, segui il link della Riparazione a Configura, inserisci questo indirizzo Home Assistant, salva, poi riconnettiti e accedi con l'account che vuoi usare sul pannello. Se deve restare sull'altro server, non modificarne le impostazioni e ignora la Riparazione. Se la barra laterale non riesce a raggiungerlo, apri Configura direttamente sulla rete del pannello.
+
+<a id="entity-filter-not-converged"></a>
+
+## Il pannello non ha accettato il filtro delle entità
+
+> Il filtro delle entità gestito dal server è disponibile a partire da Panel Assistant 1.1.
+
+Da almeno 30 minuti, il pannello rifiuta lo stesso aggiornamento del filtro delle entità o non riesce ad applicarlo. La sua dashboard continua a usare l’insieme di entità precedente.
+
+Dalla Riparazione, apri le **impostazioni delle entità** per controllare il filtro del pannello e lo stato della connessione. Segui le eventuali istruzioni visualizzate. L’avviso scompare quando il pannello accetta l’aggiornamento o segnala che l’insieme di entità corrispondente è stato applicato o è in attesa di essere applicato.

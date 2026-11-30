@@ -463,3 +463,13 @@ Panel Assistant gebruikt TCP-poort 8124 op het gedetecteerde privéadres van Hom
 **Waarom dit gebeurt:** Het opgeslagen Home Assistant-adres van het paneel wijst naar een andere server dan deze.
 
 **Hoe je dit oplost:** Als je wilt dat dit paneel hier verbinding maakt, volg dan zijn reparatielink naar Configureren, voer dit Home Assistant-adres in, sla op, verbind opnieuw en meld je aan met het account dat het paneel moet gebruiken. Als het bij de andere server hoort, laat dan de instellingen staan en negeer deze reparatie. Als de zijbalk het niet kan bereiken, open Configureren dan rechtstreeks op het netwerk van het paneel.
+
+<a id="entity-filter-not-converged"></a>
+
+## Het paneel heeft zijn entiteitsfilter niet geaccepteerd
+
+> Entiteitsfiltering door de server is beschikbaar vanaf Panel Assistant 1.1.
+
+Het paneel weigert al minstens 30 minuten dezelfde update van het entiteitsfilter of slaagt er niet in die toe te passen. Het dashboard blijft de vorige set entiteiten gebruiken.
+
+Open vanuit de reparatie de **entiteitsinstellingen** om het filter en de verbindingsstatus van het paneel te controleren. Volg de aanwijzingen die daar worden getoond. De waarschuwing verdwijnt zodra het paneel de update accepteert of meldt dat de bijbehorende set entiteiten is toegepast of nog moet worden toegepast.
