@@ -8,7 +8,7 @@ Panel Assistant besteht aus zwei Teilen. Einer läuft in Home Assistant und ist 
 
 ## In Home Assistant: die Integration
 
-Die Integration installierst du über HACS. Dort werden Panels hinzugefügt, dort erscheint jedes Panel als Gerät mit eigenem Status und eigener Diagnose, und dort können Administratoren ein Panel in der Panel Assistant-Seitenleiste auswählen und dessen eigene Weboberfläche innerhalb von Home Assistant nutzen.
+Die Integration installierst du über Marketplace. Dort werden Panels hinzugefügt, dort erscheint jedes Panel als Gerät mit eigenem Status und eigener Diagnose, und dort können Administratoren ein Panel in der Panel Assistant-Seitenleiste auswählen und dessen eigene Weboberfläche innerhalb von Home Assistant nutzen.
 
 Sie ist auch das Installationsprogramm. Gib ihr die Adresse eines neuen Panels oder schließe ein neues Panel an deinen Laptop an. Sie prüft, was bereits vorhanden ist, installiert die Panel-App, startet sie und erstellt erst dann das Gerät. Wenn auf einem Panel die App bereits läuft, übernimmt sie es stattdessen.
 

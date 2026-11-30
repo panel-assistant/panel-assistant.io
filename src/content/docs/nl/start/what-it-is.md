@@ -8,7 +8,7 @@ Panel Assistant bestaat uit twee delen. Het ene deel woont in Home Assistant en 
 
 ## In Home Assistant: de integratie
 
-De integratie is wat je via HACS installeert. Hier voeg je een paneel toe, hier verschijnt elk paneel als apparaat met zijn eigen status en diagnostische gegevens, en hier kunnen beheerders in de Panel Assistant-zijbalk een paneel kiezen en de eigen webinterface ervan binnen Home Assistant gebruiken.
+De integratie is wat je via Marketplace installeert. Hier voeg je een paneel toe, hier verschijnt elk paneel als apparaat met zijn eigen status en diagnostische gegevens, en hier kunnen beheerders in de Panel Assistant-zijbalk een paneel kiezen en de eigen webinterface ervan binnen Home Assistant gebruiken.
 
 Het is ook het installatieprogramma. Geef het het adres van een nieuw paneel, of sluit een nieuw paneel aan op je laptop, en het controleert wat er op staat, installeert de paneel-app, start die, en maakt pas daarna het apparaat aan. Draait er op een paneel al de app, dan neemt het dat paneel in plaats daarvan over.
 

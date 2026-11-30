@@ -8,7 +8,7 @@ Panel Assistant składa się z dwóch części. Jedna działa w Home Assistant i
 
 ## W Home Assistant: integracja
 
-Integrację instalujesz przez HACS. To w niej dodaje się panele, w niej każdy panel pojawia się jako urządzenie z własnym stanem i diagnostyką, a administratorzy mogą wybrać panel na pasku bocznym Panel Assistant i korzystać z jego własnego interfejsu WWW wewnątrz Home Assistant.
+Integrację instalujesz przez Marketplace. To w niej dodaje się panele, w niej każdy panel pojawia się jako urządzenie z własnym stanem i diagnostyką, a administratorzy mogą wybrać panel na pasku bocznym Panel Assistant i korzystać z jego własnego interfejsu WWW wewnątrz Home Assistant.
 
 Jest to też instalator. Podaj jej adres nowego panelu albo podłącz nowy panel do laptopa, a integracja sprawdzi, co na nim jest, zainstaluje aplikację panelu, uruchomi ją i dopiero wtedy utworzy urządzenie. Jeśli na panelu aplikacja już działa, integracja zamiast tego go przejmie.
 
