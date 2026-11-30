@@ -31,6 +31,7 @@ const label = (key) => ({
 /** @typedef {{ label: string } & ({ slug: string, link?: never } | { link: string, slug?: never })} PanelSidebarLink */
 /** @type {Partial<Record<string, ReturnType<typeof label>>>} */
 const panelSidebarLabels = {
+  'hardware/panels/meta': label('sidebar.overview'),
   'hardware/panels/shelly': label('sidebar.overview'),
   'hardware/panels/shelly/wall-display': label('sidebar.wall_display_original'),
   'hardware/panels/sonoff': label('sidebar.overview'),
