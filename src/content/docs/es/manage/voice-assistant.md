@@ -45,6 +45,16 @@ Una vez activado el asistente de voz, `assist_satellite.announce` pronuncia un m
 
 Si dos satélites de la misma instancia de Home Assistant oyen la misma frase de activación con menos de dos segundos de diferencia, Home Assistant suprime el duplicado para que solo uno responda. Esto se aplica a todos los satélites de esa instancia, no solo a los paneles de una misma área de Home Assistant, por lo que también abarca un panel y cualquier otro satélite que ya tengas. Si quieres elegir qué dispositivo responde en una habitación compartida, asígnales palabras de activación diferentes.
 
+<a id="the-dashboards-own-assist-button"></a>
+
+## El botón Assist del panel de control
+
+A partir de la versión 1.1.0 de la app, al tocar el propio botón Assist de Home Assistant puedes iniciar el asistente de voz del panel tanto por HTTP como por HTTPS, si **Asistente de voz** está activado y se puede usar el micrófono. Si el panel no ofrece Assist de forma nativa, Home Assistant abre su propio cuadro de diálogo de Assist.
+
+Para grabar desde el navegador, Home Assistant debe cargarse mediante HTTPS. Solo las páginas del mismo origen que Home Assistant pueden usar el micrófono. Los sitios de otros orígenes no pueden grabar aunque estén incrustados en el panel de control. Mientras una página graba, se pausa la detección de la palabra de activación y se reanuda al terminar la grabación.
+
+Para impedir que el navegador grabe, desactiva **Micrófono del panel de control** en Configurar → Panel de control. Este ajuste solo controla la grabación desde el navegador.
+
 ## Ajustes
 
 La tarjeta Voz incluye algunas opciones de ajuste además de la lista de palabras:

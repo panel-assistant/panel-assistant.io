@@ -45,6 +45,16 @@ Gdy asystent głosowy jest włączony, `assist_satellite.announce` odczytuje na 
 
 Jeśli dwa satelity na tej samej instancji Home Assistant usłyszą to samo hasło w odstępie nie większym niż dwie sekundy, Home Assistant tłumi duplikat, aby odpowiedział tylko jeden. Dotyczy to każdego satelity tej instancji Home Assistant, nie tylko paneli w tym samym obszarze Home Assistant, więc obejmuje też panel i dowolny inny posiadany satelita. Jeśli chcesz wybrać urządzenie odpowiadające we wspólnym pomieszczeniu, nadaj im różne hasła.
 
+<a id="the-dashboards-own-assist-button"></a>
+
+## Przycisk Assist na pulpicie
+
+Od wersji 1.1.0 aplikacji dotknięcie przycisku Assist w Home Assistant może uruchomić asystenta głosowego panelu zarówno przez HTTP, jak i HTTPS, jeśli opcja **Asystent głosowy** jest włączona i można użyć mikrofonu. Jeśli panel nie oferuje natywnej obsługi Assist, Home Assistant otwiera własne okno dialogowe Assist.
+
+Nagrywanie w przeglądarce wymaga wczytania Home Assistant przez HTTPS. Z mikrofonu mogą korzystać tylko strony o tym samym pochodzeniu co Home Assistant. Witryny o innym pochodzeniu nie mogą nagrywać, nawet jeśli są osadzone na pulpicie. Na czas nagrywania panel wstrzymuje nasłuchiwanie hasła wybudzania i wznawia je po zakończeniu nagrywania.
+
+Aby wyłączyć nagrywanie w przeglądarce, wyłącz **Mikrofon pulpitu** w sekcji Konfiguracja → Pulpit. To ustawienie dotyczy wyłącznie nagrywania w przeglądarce.
+
 ## Ustawienia
 
 Karta Głos ma kilka opcji regulacji poza listą haseł:

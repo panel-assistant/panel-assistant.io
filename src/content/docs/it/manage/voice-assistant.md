@@ -45,6 +45,16 @@ Una volta attivo l'assistente vocale, `assist_satellite.announce` pronuncia un m
 
 Se due satelliti sulla stessa istanza Home Assistant sentono la stessa frase di attivazione entro due secondi l'uno dall'altro, Home Assistant sopprime il duplicato affinché risponda uno solo. Questo si applica a ogni satellite su quell'istanza Home Assistant, non solo ai pannelli nella stessa area Home Assistant: copre quindi anche un pannello e un qualsiasi altro satellite che possiedi già. Se vuoi scegliere quale dispositivo risponde in una stanza condivisa, assegna loro parole di attivazione diverse.
 
+<a id="the-dashboards-own-assist-button"></a>
+
+## Il pulsante Assist della dashboard
+
+Dalla versione 1.1.0 dell'app, toccando il pulsante Assist di Home Assistant puoi avviare l'assistente vocale del pannello via HTTP o HTTPS, se **Assistente vocale** è attivo e il microfono è utilizzabile. Se il pannello non offre Assist nativo, Home Assistant apre la propria finestra di dialogo di Assist.
+
+Per registrare dal browser, Home Assistant deve essere caricato via HTTPS. Solo le pagine che hanno la stessa origine di Home Assistant possono usare il microfono. I siti di altre origini non possono quindi registrare, nemmeno se incorporati nella dashboard. Quando una pagina registra l'audio, il rilevamento della parola di attivazione si sospende e riprende al termine della registrazione.
+
+Per impedire al browser di registrare, disattiva **Microfono della dashboard** in Configura → Dashboard. Questa impostazione riguarda solo la registrazione dal browser.
+
 ## Impostazioni
 
 La scheda Voce offre alcune opzioni di regolazione oltre all'elenco delle parole di attivazione:
