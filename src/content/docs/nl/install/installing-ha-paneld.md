@@ -22,6 +22,22 @@ Beide installatieprogramma’s kunnen ook een geverifieerde, compatibele update 
 
 Beide routes controleren het paneel voordat ze iets veranderen. De netwerkroute neemt een bestaande app over in plaats van die opnieuw te installeren. USB overschrijft geen andere bestaande installatie; als exact de geselecteerde build al is geïnstalleerd, rondt het de configuratie van die build af. Een onderbroken USB-installatie kun je met dezelfde release opnieuw proberen; het installatieprogramma controleert wat al is afgerond voordat het verdergaat. Zie [Updates en herstel](/nl/manage/updates-and-recovery/) voor back-ups vóór een app-update.
 
+## Wat er verandert bij het instellen
+
+### Op het paneel
+
+- **Apparaatbeheerder.** Zodra je de eigen installatiewizard van het paneel hebt afgerond, wordt de app apparaatbeheerder. Die rechten gebruikt de app alleen om het scherm te vergrendelen als Android het na de schermtime-out niet uitschakelt.
+- **Browser-engine.** Op panelen die het nodig hebben, kan een installatie of update ook Androids WebView bijwerken, zoals hierboven beschreven. WebView is de browser-engine die je dashboard weergeeft.
+
+### Op je netwerk en online
+
+- **Panelen die andere apps kennen.** Alleen als je de procedure voor het toevoegen van een paneel opent, zoekt Panel Assistant naar panelen die Fully Kiosk, Shelly, ESPHome of de Companion-app al kennen. Daarbij controleert de integratie kort hun poorten voor foutopsporing via het netwerk en voor de app.
+  - In **Panel Assistant 1.1** kun je ook _Zoek ze nadat Home Assistant is gestart_ aanzetten (in de zijbalk onder **Alle panelen**, **Instellingen**, _Panelen die andere apps kennen_). De instelling staat standaard uit. Panel Assistant voert dezelfde controle dan eenmalig op de achtergrond uit.
+    - Minstens 15 minuten nadat Home Assistant is gestart en pas als Home Assistant niet meer bezig is. Blijft Home Assistant na die 15 minuten nog een uur bezig, dan wordt de controle overgeslagen tot de volgende keer dat Home Assistant start.
+    - Vier apparaten tegelijk, maximaal zeven seconden per apparaat.
+    - Al toegevoegde adressen worden nooit benaderd.
+    - Elk gevonden paneel verschijnt bij **Ontdekt**. De controle stopt als Home Assistant stopt of als je de instelling uitzet.
+
 ## Na de installatie
 
 Het paneel verschijnt als apparaat met een statussensor en diagnostiek, en op de pagina Panel Assistant in de zijbalk. Daarna rond je de installatie af in de eigen installatiewizard van het paneel, waarin je het paneel een naam geeft en het dashboard kiest. Tot de configuratie klaar is, toont het scherm van het paneel zelf een QR-code en een knop **Instellen**, zodat je ook via een telefoon of op het paneel zelf kunt afronden. Wil je het dashboard later veranderen, open dan de apparaatpagina van het paneel in Home Assistant en kies **Bezoeken**. Open je het adres van het paneel rechtstreeks, gebruik dan de gerapporteerde HTTP-poort; de standaard is 8888.

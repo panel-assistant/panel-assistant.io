@@ -22,6 +22,22 @@ Ambos instaladores también pueden solicitar una actualización verificada y com
 
 Ambas vías comprueban el panel antes de cambiar nada. La vía de red adopta una aplicación existente en lugar de reinstalarla. USB no sobrescribe una instalación existente diferente; si ya está instalada exactamente la compilación seleccionada, termina la configuración de esa compilación. Una instalación USB interrumpida puede reintentarse con la misma versión, comprobando qué se completó antes de continuar. Para las copias de seguridad previas a una actualización de la aplicación, consulta [Actualizaciones y recuperación](/es/manage/updates-and-recovery/).
 
+## Qué cambia la configuración
+
+### En el panel
+
+- **Administrador del dispositivo.** Cuando completas el asistente de configuración propio del panel, la aplicación pasa a ser administradora del dispositivo. Solo usa ese permiso para bloquear la pantalla en los paneles donde Android no la apaga tras el tiempo de espera.
+- **Motor del navegador.** En los paneles que lo necesitan, una instalación o actualización puede actualizar WebView de Android, el motor que muestra tu panel de control, como se explica arriba.
+
+### En tu red y en internet
+
+- **Paneles conocidos por otras aplicaciones.** Los paneles que Fully Kiosk, Shelly, ESPHome o la aplicación Companion ya conocen solo se buscan al abrir el asistente para añadir un panel. El asistente comprueba brevemente sus puertos de depuración por red y de la aplicación.
+  - En **Panel Assistant 1.1** también puedes activar _Buscarlos después de que se inicie Home Assistant_. En la barra lateral, abre **Todos los paneles** y ve a **Ajustes**, en _Paneles conocidos por otras aplicaciones_. La opción viene desactivada. Si la activas, Panel Assistant hace la misma comprobación una sola vez en segundo plano.
+    - Espera al menos 15 minutos desde el inicio de Home Assistant y solo hace la comprobación cuando Home Assistant está inactivo. Si sigue ocupado durante la hora siguiente a esos 15 minutos, omite la comprobación hasta que Home Assistant vuelva a iniciarse.
+    - Comprueba cuatro dispositivos a la vez, con un máximo de siete segundos por dispositivo.
+    - Nunca contacta con una dirección que ya hayas añadido.
+    - Muestra cada panel que encuentra en **Descubiertos** y se detiene si Home Assistant se para o si desactivas la opción.
+
 ## Después de instalar
 
 El panel aparece como dispositivo con un sensor de estado y diagnósticos, y en la página de Panel Assistant de la barra lateral. Después terminas la configuración en el asistente del propio panel, donde le das un nombre y eliges su panel de control. Hasta terminar, la pantalla del panel muestra un código QR y un botón **Configurar**, para que también puedas hacerlo desde un teléfono o desde el propio panel. Para cambiar el panel de control más adelante, abre la página del dispositivo del panel en Home Assistant y selecciona **Visitar**. Si abres directamente la dirección del panel, utiliza el puerto HTTP que indique; el predeterminado es 8888.
