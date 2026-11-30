@@ -16,6 +16,7 @@ Verwende das abgesicherte **Erneut versuchen** der vorhandenen Reparatur erst, n
 - [Panel-App zu alt](#panel-app-too-old)
 - [Panel verwendet noch die alte App](#old-app-needs-090)
 - [Panelberechtigungen](#panel-permissions)
+- [Einrichtung des Panels abschließen](#finish-setting-up)
 - [Näherungseinrichtung des Panels](#panel-proximity-setup)
 - [Dashboard ungefiltert](#dashboard-unfiltered)
 - [Sprachmikrofon stumm](#voice-microphone-silent)
@@ -103,6 +104,18 @@ Verwende das abgesicherte **Erneut versuchen** der vorhandenen Reparatur erst, n
 **Ursache:** Eine ältere Installation oder geänderte Android-Berechtigung kann eine erforderliche Freigabe fehlen lassen. Die Kameraberechtigung ist relevant, solange die Kamera aktiviert ist; die Mikrofonberechtigung, solange Kamera oder Sprachassistent aktiviert sind. Ein unbekannter Funktionszustand hält die Warnung aufrecht, bis er geprüft werden kann.
 
 **So behebst du es:** Öffne am physischen Panel die Android-Einstellungen → Apps → Panel Assistant. Erlaube Kamera, Mikrofon und Benachrichtigungen, soweit aufgeführt. Erlaube unter Spezieller App-Zugriff das Ändern von Systemeinstellungen und das Einblenden über anderen Apps; aktiviere anschließend Panel Assistant unter Bedienungshilfen. Ist die Navigation auf Durch Wischen einblenden oder Immer sichtbar eingestellt und fehlt die Überlagerungsberechtigung, wische vom unteren Dashboardrand nach oben, um die Berechtigung zum Einblenden über anderen Apps zu öffnen. Erlaube sie, kehre zurück und wische erneut. Kehre zur Reparatur zurück und wähle Absenden. Home Assistant muss jede relevante Freigabe erneut prüfen; ein fehlgeschlagener Lesezugriff oder ein App-Update allein kann die Reparatur nicht schließen.
+
+<a id="finish-setting-up"></a>
+
+## Einrichtung des Panels abschließen
+
+**Bedeutung.** Bei einer Installation oder einem Update blieb der letzte Einrichtungsschritt offen. Damit erhält Panel Assistant als Geräteadministrator die Berechtigung, den Bildschirm zu sperren. Der Schritt legt Panel Assistant außerdem als Startbildschirm fest, wenn dies bei der Einrichtung am Panel angefordert wurde, und wendet die Einstellungen für das Panelmodell an.
+
+**Ursache.** Panel Assistant braucht eine aktuelle Antwort vom richtigen Panel. Die Einrichtung auf dem Panel muss abgeschlossen sein und die Verbindung muss den letzten Schritt zulassen. Panel Assistant schließt die Reparatur, sobald Android den Zugriff als Geräteadministrator bestätigt und das Panel bestätigt, dass seine Anfrage zum Festlegen des Startbildschirms nicht mehr aussteht. Wenn nach **OK** das **Ergebnis der Prüfung** erscheint, steht dort, welche Prüfung diesen Versuch gestoppt hat.
+
+**So behebst du es.** Stelle sicher, dass das Panel eingeschaltet und verbunden ist. Führe bei Bedarf den Einrichtungsassistenten auf dem Panel zu Ende und warte, bis eine laufende Installation oder ein laufendes Update auf diesem Panel beendet ist. Öffne die Reparatur, wähle **Einrichtung jetzt abschließen**, falls diese Option angeboten wird, und wähle **OK**. Erteile Home Assistant die Freigabe auf dem Panel, falls das Panel danach fragt. Schlägt die Prüfung erneut fehl, behebe die gemeldete Ursache vor dem nächsten Versuch.
+
+Wenn die Reparatur **Nicht mehr fragen** anbietet, kannst du sie mit dieser Option schließen und das Panel unverändert lassen. Bei der nächsten Installation oder Aktualisierung, die du für dieses Panel startest, wird der Einrichtungsschritt erneut ausgeführt. Panel Assistant 1.0.4 zeigt **OK** direkt an und gibt eine allgemeine Fehlermeldung aus, wenn das Panel noch nicht bereit ist.
 
 <a id="panel-proximity-setup"></a>
 

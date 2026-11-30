@@ -18,6 +18,7 @@ Usa **Reintentar** en la reparación existente, con sus comprobaciones de seguri
 - [App del panel demasiado antigua](#panel-app-too-old)
 - [El panel todavía ejecuta la aplicación antigua](#old-app-needs-090)
 - [Permisos del panel](#panel-permissions)
+- [Terminar de configurar el panel](#finish-setting-up)
 - [Configuración de proximidad del panel](#panel-proximity-setup)
 - [Panel de control sin filtrar](#dashboard-unfiltered)
 - [Micrófono de voz en silencio](#voice-microphone-silent)
@@ -105,6 +106,18 @@ Usa **Reintentar** en la reparación existente, con sus comprobaciones de seguri
 **Por qué ocurre:** Una instalación antigua o un permiso de Android modificado puede dejar sin conceder un permiso necesario. El permiso de cámara importa mientras la cámara está activada; el de micrófono, mientras la cámara o la voz están activadas. Si se desconoce el estado de una función, el aviso permanece hasta poder comprobarlo.
 
 **Cómo resolverlo:** En el panel físico, abre Ajustes de Android → Aplicaciones → Panel Assistant. Permite cámara, micrófono y notificaciones donde aparezcan. En Acceso especial de aplicaciones, permite Modificar ajustes del sistema y Mostrar sobre otras aplicaciones; después activa Panel Assistant en Accesibilidad. Si la navegación está en Mostrar al deslizar o Siempre activa y falta el permiso de superposición, desliza hacia arriba desde el borde inferior del panel de control para abrir Mostrar sobre otras aplicaciones, concédelo, vuelve y desliza de nuevo. Regresa a la reparación y pulsa Enviar. Home Assistant debe verificar de nuevo cada permiso pertinente; una lectura fallida o una actualización de la app por sí sola no puede cerrar la reparación.
+
+<a id="finish-setting-up"></a>
+
+## Terminar de configurar el panel
+
+**Qué significa.** Una instalación o actualización dejó sin completar el último paso de la configuración. Este paso permite a Panel Assistant bloquear la pantalla como administrador del dispositivo. También establece Panel Assistant como pantalla de inicio si se solicitó durante la configuración en el panel y aplica los ajustes específicos del modelo.
+
+**Por qué ocurre.** Panel Assistant necesita una respuesta nueva del panel correcto. La configuración en el propio panel debe estar completa y la conexión debe permitir terminar el trabajo. Panel Assistant cierra la reparación cuando Android confirma el acceso de administrador del dispositivo y el panel confirma que la solicitud sobre la pantalla de inicio ya no está pendiente. Si aparece **Resultado de la comprobación** tras pulsar **Enviar**, ahí se indica qué comprobación detuvo el intento.
+
+**Cómo resolverlo.** Asegúrate de que el panel esté encendido y conectado. Completa los pasos del asistente de configuración del panel si hace falta y espera a que finalice cualquier instalación o actualización en curso en ese panel. Abre la reparación, elige **Terminar la configuración ahora** si aparece esa opción y pulsa **Enviar**. Si el panel te pide que autorices a Home Assistant, hazlo en el propio panel. Si la comprobación sigue fallando, resuelve la causa indicada antes de volver a intentarlo.
+
+Si la reparación ofrece **No volver a preguntar**, elige esa opción para cerrar la reparación y dejar el panel como está. La próxima instalación o actualización que inicies para ese panel volverá a ejecutar el paso de configuración. Panel Assistant 1.0.4 muestra **Enviar** directamente y da un error genérico si el panel aún no está listo.
 
 <a id="panel-proximity-setup"></a>
 
