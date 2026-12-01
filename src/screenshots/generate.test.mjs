@@ -184,3 +184,44 @@ test('a missing source directory fails and leaves published screenshots alone', 
     await rm(temp, { recursive: true, force: true });
   }
 });
+
+test('file and directory swaps, inherited key names and maximum-length names match a clean build', async () => {
+  const temp = await mkdtemp(join(tmpdir(), 'screenshots-'));
+  try {
+    const source = join(temp, 'source');
+    const output = join(temp, 'public');
+    const longest = `${'a'.repeat(251)}.png`; // 255 bytes, the usual file name limit
+    await mkdir(join(source, 'was-dir.png'), { recursive: true });
+    await writeFile(join(source, 'was-dir.png', 'child.png'), await colour('red'));
+    await writeFile(join(source, 'was-file.png'), await colour('blue'));
+    await writeFile(join(source, longest), await colour('green'));
+    await generateScreenshots(source, output);
+
+    // was-file.png becomes a directory holding an image, was-dir.png becomes a file.
+    await rm(join(source, 'was-file.png'));
+    await mkdir(join(source, 'was-file.png'));
+    await writeFile(join(source, 'was-file.png', 'child.png'), await colour('white'));
+    await rm(join(source, 'was-dir.png'), { recursive: true });
+    await writeFile(join(source, 'was-dir.png'), await colour('gray'));
+    // Stray outputs named like inherited object properties are orphans too.
+    for (const name of ['__proto__', 'constructor', 'toString', 'hasOwnProperty'])
+      await writeFile(join(output, name), 'stray');
+
+    const result = await generateScreenshots(source, output);
+    assert.deepEqual(result.encoded.sort(), ['was-dir.png', 'was-file.png/child.png']);
+    const clean = join(temp, 'clean');
+    await generateScreenshots(source, clean);
+    assert.deepEqual(await tree(output), await tree(clean));
+    assert.ok(Object.hasOwn(await tree(output), longest));
+    assert.deepEqual((await generateScreenshots(source, output)).encoded, []);
+    assert.deepEqual(await readdir(temp), [
+      'clean',
+      'clean.manifest.json',
+      'public',
+      'public.manifest.json',
+      'source',
+    ]);
+  } finally {
+    await rm(temp, { recursive: true, force: true });
+  }
+});
