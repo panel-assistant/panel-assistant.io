@@ -3,6 +3,7 @@
 // the last run, and removes outputs whose source is gone, so the result matches a clean full build.
 import { createHash } from 'node:crypto';
 import {
+  lstat,
   mkdir,
   mkdtemp,
   readdir,
@@ -76,21 +77,38 @@ export async function generateScreenshots(
     sources.set(path, { size, mtimeMs });
   }
 
-  // Sweep first, deepest first: anything that is not the output of a current source goes, so a
+  // Sweep first: anything that is not the output of a current source goes, so a
   // file left where a directory of outputs now belongs (or the reverse) is cleared before writing.
+  // An output root that is not a real directory (a symbolic link, a file) is replaced, never
+  // followed, so cleanup stays inside the generated tree, as the full rebuild's rm did.
   const removed = [];
+  const root = await lstat(output).catch(() => null);
+  if (root && !root.isDirectory()) await rm(output, { force: true });
   await mkdir(output, { recursive: true });
-  for (const { path, directory } of (await list(output)).reverse()) {
-    if (directory) {
-      if ((await readdir(join(output, path))).length === 0) {
-        await rmdir(join(output, path));
-        removed.push(`${path}/`);
+  // Depth first, so emptied directories go after their contents. Symbolic links are entries, never
+  // followed.
+  async function sweep(relative) {
+    // A subdirectory another run removed fails here and is caught by the caller's entry.
+    for (const entry of await readdir(join(output, relative), { withFileTypes: true })) {
+      const path = join(relative, entry.name);
+      try {
+        if (entry.isDirectory()) {
+          await sweep(path);
+          if ((await readdir(join(output, path))).length === 0) {
+            await rmdir(join(output, path));
+            removed.push(`${path}/`);
+          }
+        } else if (!sources.has(path)) {
+          await rm(join(output, path), { force: true });
+          removed.push(path);
+        }
+      } catch (error) {
+        // Another run sharing the output removed this orphan first, which is what we wanted.
+        if (error.code !== 'ENOENT') throw error;
       }
-    } else if (!sources.has(path)) {
-      await rm(join(output, path), { force: true });
-      removed.push(path);
     }
   }
+  await sweep('');
 
   // Encode into this run's own scratch directory beside the manifest, under short names (sharp picks
   // the format from the extension), then rename into place: an interrupted run never leaves a
