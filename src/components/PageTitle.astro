@@ -188,6 +188,25 @@ const brands = new Set(names.map((n: { brand: string }) => n.brand)).size;
     return dialog;
   }
 
+  // A dark-background hero that cannot load gives way to the default hero.
+  function dropDarkHero(image: HTMLImageElement) {
+    const dark = image.closest('.photo-hero-dark');
+    if (!dark) return;
+    dark.parentElement?.querySelector('.photo-hero-light')?.classList.remove('photo-hero-light');
+    dark.remove();
+  }
+  document.addEventListener(
+    'error',
+    (event) => {
+      if (event.target instanceof HTMLImageElement) dropDarkHero(event.target);
+    },
+    true,
+  );
+  // One that failed before this script ran.
+  document
+    .querySelectorAll<HTMLImageElement>('.photo-hero-dark img')
+    .forEach((image) => image.complete && !image.naturalWidth && dropDarkHero(image));
+
   // Delegated, because the gallery arrives with the page rather than from this component.
   document.addEventListener('click', (event) => {
     if (!(event.target instanceof Element)) return;
