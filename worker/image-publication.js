@@ -21,6 +21,13 @@ const check = (condition, message, status) => {
 };
 
 // The UI hashes the saved model with the same JSON.stringify + UTF-8 + SHA-256 recipe.
+// heroImageId is the default hero (light backgrounds); heroDarkImageId is an optional hero for
+// dark backgrounds. Readers that know only heroImageId keep working.
+export const HERO_ROLES = ['heroImageId', 'heroDarkImageId'];
+export const heroRoles = (model) =>
+  Object.fromEntries(
+    HERO_ROLES.filter((role) => model[role] !== undefined).map((role) => [role, model[role]]),
+  );
 export const modelHash = (model) => digest(encoder.encode(JSON.stringify(model)));
 
 export async function publicationObject(store) {
@@ -300,11 +307,16 @@ function validateModel(model) {
     );
     sourcePage(image.source?.page);
   }
+  for (const role of HERO_ROLES)
+    check(
+      model[role] === undefined ||
+        model[role] === null ||
+        (typeof model[role] === 'string' && ids.has(model[role])),
+      'Hero image must belong to this model.',
+    );
   check(
-    model.heroImageId === undefined ||
-      model.heroImageId === null ||
-      (typeof model.heroImageId === 'string' && ids.has(model.heroImageId)),
-    'Hero image must belong to this model.',
+    model.heroDarkImageId == null || model.heroImageId != null,
+    'A dark-background hero needs a default hero.',
   );
 }
 
@@ -408,7 +420,7 @@ export async function publishModel(input, privateStore, publicStore) {
     title: model.title,
     draftRevision: library.revision,
     draftHash: await modelHash(model),
-    ...(model.heroImageId === undefined ? {} : { heroImageId: model.heroImageId }),
+    ...heroRoles(model),
     images: [],
   };
   // Sequential processing keeps memory bounded to one derivative (at most 5 MiB) plus metadata.

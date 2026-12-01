@@ -12,6 +12,14 @@
   cursor: zoom-in;
   line-height: 0;
 }
+/* A model with a dark-background hero: show it only on the dark theme. */
+.photo-hero-dark,
+:root[data-theme='dark'] .photo-hero-light {
+  display: none;
+}
+:root[data-theme='dark'] .photo-hero-dark {
+  display: block;
+}
 .photo-hero:focus-visible {
   outline: 2px solid var(--sl-color-gray-3);
   outline-offset: 4px;
