@@ -35,15 +35,8 @@ async function encode(from, to) {
 }
 
 async function list(root, relative = '') {
-  let entries;
-  try {
-    entries = await readdir(join(root, relative), { withFileTypes: true });
-  } catch (error) {
-    if (error.code === 'ENOENT') return [];
-    throw error;
-  }
   const found = [];
-  for (const entry of entries) {
+  for (const entry of await readdir(join(root, relative), { withFileTypes: true })) {
     const path = join(relative, entry.name);
     if (entry.isDirectory()) found.push({ path, directory: true }, ...(await list(root, path)));
     else found.push({ path, directory: false });
@@ -91,6 +84,8 @@ export async function generateScreenshots(
   // Anything in the output that is not the output of a current source goes, deepest first so
   // emptied directories can be removed after their contents.
   const removed = [];
+  // A missing source directory throws above; a missing output directory just has nothing to sweep.
+  await mkdir(output, { recursive: true });
   for (const { path, directory } of (await list(output)).reverse()) {
     if (directory) {
       if ((await readdir(join(output, path))).length === 0) {

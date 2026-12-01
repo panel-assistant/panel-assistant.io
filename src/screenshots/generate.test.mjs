@@ -167,3 +167,20 @@ test('a rebuild encodes only changed sources and matches a clean build', async (
     await rm(temp, { recursive: true, force: true });
   }
 });
+
+test('a missing source directory fails and leaves published screenshots alone', async () => {
+  const temp = await mkdtemp(join(tmpdir(), 'screenshots-'));
+  try {
+    const source = join(temp, 'source');
+    const output = join(temp, 'public');
+    await mkdir(source);
+    await writeFile(join(source, 'kept.png'), await colour('blue'));
+    await generateScreenshots(source, output);
+    const published = await tree(output);
+    await rm(source, { recursive: true });
+    await assert.rejects(generateScreenshots(source, output), { code: 'ENOENT' });
+    assert.deepEqual(await tree(output), published);
+  } finally {
+    await rm(temp, { recursive: true, force: true });
+  }
+});
