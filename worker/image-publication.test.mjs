@@ -394,6 +394,17 @@ test('a dark-background hero is published beside the hero and absent when unset'
   assert.equal((await again.json()).models[0].heroDarkImageId, null);
 });
 
+test('one image may be both the hero and the dark-background hero', async () => {
+  const f = fixture(),
+    library = await f.prepare();
+  library.models[0].heroDarkImageId = library.models[0].heroImageId;
+  const response = await f.publish(await f.save(library));
+  assert.equal(response.status, 200, await response.clone().text());
+  const model = (await response.json()).models[0];
+  assert.equal(model.heroImageId, 'front');
+  assert.equal(model.heroDarkImageId, 'front');
+});
+
 test('publishing a source-only product clears its public gallery while retaining all private masters', async () => {
   const f = fixture(),
     library = await f.prepare();
