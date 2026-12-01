@@ -41,6 +41,28 @@ test('hero opens the selected gallery position without changing image order or c
   assert.match(renderThumbnail(model, '/hardware/panels/example/panel/'), /rear-small.webp/);
 });
 
+test('a dark-background hero renders beside the default one, each opening its own position', () => {
+  const hero = renderHero({ images: [front, rear], heroImageId: 'front', heroDarkImageId: 'rear' });
+  assert.match(
+    hero,
+    /class="photo-hero photo-hero-light" data-open-photo="0".*front-large.webp".*fetchpriority="high"/,
+  );
+  assert.match(
+    hero,
+    /class="photo-hero photo-hero-dark" data-open-photo="1".*rear-large.webp" .*loading="lazy"/,
+  );
+  // Without its own dark hero, or with the same picture twice, the page keeps one hero.
+  for (const model of [
+    { images: [front, rear], heroImageId: 'front' },
+    { images: [front, rear], heroImageId: 'front', heroDarkImageId: 'front' },
+    { images: [front, rear], heroImageId: 'front', heroDarkImageId: 'absent' },
+  ]) {
+    const single = renderHero(model);
+    assert.equal(single.match(/<button/g).length, 1, JSON.stringify(model));
+    assert.doesNotMatch(single, /photo-hero-(light|dark)/);
+  }
+});
+
 test('empty and unselected galleries never invent a hero or broken image', () => {
   assert.equal(renderHero({ images: [front] }), '');
   assert.equal(renderHero({ images: [front], heroImageId: 'absent' }), '');

@@ -730,6 +730,44 @@ test('a model hero is explicit, survives save and reload, and can be cleared wit
   assert.equal(archived.models[0].heroImageId, rear.id);
 });
 
+test('a dark-background hero is saved beside the hero, needs one, and must belong to the gallery', async () => {
+  const env = environment(),
+    cookie = await session(env);
+  const front = await (await upload(env, cookie)).json();
+  const rear = await (
+    await upload(env, cookie, { metadata: { ...meta, id: 'sample-panel-rear', alt: 'Panel rear' } })
+  ).json();
+  const initial = await (
+    await save(env, cookie, { revision: null, models: modelWith([front, rear]) })
+  ).json();
+  assert.equal('heroDarkImageId' in initial.models[0], false, 'unset stays absent');
+  const alone = structuredClone(initial);
+  alone.models[0].heroDarkImageId = rear.id;
+  assert.equal((await save(env, cookie, alone)).status, 400, 'a dark hero needs a hero');
+  for (const heroDarkImageId of ['deleted-image', '', false, 0, [], {}]) {
+    const invalid = structuredClone(initial);
+    invalid.models[0].heroImageId = front.id;
+    invalid.models[0].heroDarkImageId = heroDarkImageId;
+    assert.equal((await save(env, cookie, invalid)).status, 400, JSON.stringify(heroDarkImageId));
+  }
+  const archived = structuredClone(initial);
+  archived.models[0].heroImageId = front.id;
+  archived.models[0].heroDarkImageId = rear.id;
+  archived.models[0].images[1].archiveOnly = true;
+  assert.equal((await save(env, cookie, archived)).status, 400, 'not a private source master');
+  const choice = structuredClone(initial);
+  choice.models[0].heroImageId = front.id;
+  choice.models[0].heroDarkImageId = rear.id;
+  assert.equal((await save(env, cookie, choice)).status, 200);
+  const reloaded = await (await send(env, '/admin/api/library', { cookie })).json();
+  assert.equal(reloaded.models[0].heroImageId, front.id);
+  assert.equal(reloaded.models[0].heroDarkImageId, rear.id);
+  reloaded.models[0].heroDarkImageId = null;
+  assert.equal((await save(env, cookie, reloaded)).status, 200);
+  const cleared = await (await send(env, '/admin/api/library', { cookie })).json();
+  assert.equal(cleared.models[0].heroDarkImageId, null);
+});
+
 test('a hero must reference an image still present in the same model', async () => {
   const env = environment(),
     cookie = await session(env);
