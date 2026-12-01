@@ -6,7 +6,7 @@ model: NSPanel Pro Gen2 86
 soc: Rockchip RK3326-S
 android: '11'
 screen: 3.95 in, 480 × 480
-support: Community-tested
+support: Untested
 root: Yes, userdebug build with su (owner report)
 webview_ships_with: '131.0.6778.200 on two owner units; whether that is stock is not established'
 webview_can_reach: 'Not established for this model'
@@ -33,8 +33,8 @@ ownerReports:
       revision: 1.0.1
     results:
       - behavior: dashboard
-        outcome: works
-        notes: Both units run Panel Assistant day to day; their proximity entities changed state 1,534 and 450 times in the five days before 1.0.6.
+        outcome: untested
+        notes: The report covers hardware and proximity; it does not describe the dashboard.
       - behavior: proximity
         outcome: fails
         notes: Worked as a binary Android sensor under the first-generation NSPanel Pro profile. After 1.0.6 moved both units to the Gen2 profile, the saved calibration no longer applied and guided setup could not be completed. The raw value in /sys/class/st_psensor/psensor_value responds to distance.
@@ -46,7 +46,7 @@ sidebar:
 ---
 
 :::note
-**Sold as a new product, built on the same platform.** The Gen2 86 is the dual-relay member of the [NSPanel Pro line](/hardware/panels/sonoff/). It runs the same firmware version line as the [86P](/hardware/panels/sonoff/nspanel-pro-86p/), but on Android 11 rather than 8.1. From panel app 1.0.5 it has its own NSPanel Pro Gen2 profile, which recognises the Gen2's `PX30_Android11` product and switches its two relays. An owner, fxsml, runs Panel Assistant on two Gen2 units and reported the facts below; thank you, fxsml. If you have a Gen2 that differs, a [bug report or support report](https://github.com/panel-assistant/android/issues/new/choose) helps.
+**Sold as a new product, built on the same platform.** The Gen2 86 is the dual-relay member of the [NSPanel Pro line](/hardware/panels/sonoff/). It runs the same firmware version line as the [86P](/hardware/panels/sonoff/nspanel-pro-86p/), but on Android 11 rather than 8.1. From panel app 1.0.5 it has its own NSPanel Pro Gen2 profile, which recognises the Gen2's `PX30_Android11` product and switches its two relays. An owner, fxsml, has Panel Assistant 1.0.6 installed on two Gen2 units and reported the facts below; thank you, fxsml. If you have a Gen2 that differs, a [bug report or support report](https://github.com/panel-assistant/android/issues/new/choose) helps.
 :::
 
 Sonoff markets the NSPanel Pro Gen2 86 as a new panel for the EU 86 mm wall box, in black (NSPanel86PB-Relay) and white (NSPanel86PW-Relay). What changes from the 86P is the hardware around the same platform: two relays, a newer Zigbee radio and the RK3326-S variant of the Rockchip chip. Everything documented once on the [family page](/hardware/panels/sonoff/), from root and WebView updates to the Zigbee gateway, is where to start; treat any difference you find on a Gen2 as worth reporting.
@@ -83,8 +83,8 @@ fxsml reported these facts from two Gen2 86 relay units, one on firmware `ns_rel
 
 The proximity baseline differs between the two units, as it does on the original panels, so only the change from rest matters. On the 4.7.0 unit the raw value was about 5,780 with nobody in front, about 7,950 standing at operating distance, and 28,000 to 36,000 with a hand about 10 cm away.
 
-From the panel app update after 1.0.6, the Gen2 profile declares the microphone, so voice is on by default, and the light and proximity sensors. A panel moving to the Gen2 profile from the first-generation NSPanel Pro profile keeps its proximity calibration and touch learning.
+On 1.0.6, guided proximity setup could not be completed on either unit after the panel moved from the first-generation NSPanel Pro profile to the Gen2 profile. A panel app fix is being prepared so that the Gen2 profile declares the microphone and the light and proximity sensors, and keeps an existing proximity calibration across that profile change; this page will say when it ships.
 
 ## What carries over from the 86P
 
-Sonoff ships the Gen2 and the original panels on one firmware version line: release 4.7.0 covers both. Installation, the dashboard, screen control and the shared NSPanel Pro behaviour work as on the 86P; the Android version, the sensor chip and the touch controller differ, as listed above.
+Sonoff ships the Gen2 and the original panels on one firmware version line: release 4.7.0 covers both. Installation, the dashboard, screen control and the shared NSPanel Pro behaviour are expected to work as on the 86P, but that has not been confirmed on a Gen2; the Android version, the sensor chip and the touch controller differ, as listed above.
