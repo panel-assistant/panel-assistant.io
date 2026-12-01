@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
-import { mkdtemp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
+import { mkdtemp, mkdir, readdir, readFile, rm, stat, utimes, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { join, relative } from 'node:path';
 import test from 'node:test';
 import sharp from 'sharp';
 import { generateScreenshots } from './generate.mjs';
@@ -47,6 +47,122 @@ test('published screenshots retain nested paths, pixels and animation while drop
     );
     await generateScreenshots(source, output);
     assert.deepEqual(await readFile(join(output, 'motion.gif')), motion);
+  } finally {
+    await rm(temp, { recursive: true, force: true });
+  }
+});
+
+// Every entry under root, directories marked with a trailing slash, files with their bytes.
+async function tree(root) {
+  const found = {};
+  for (const entry of await readdir(root, { withFileTypes: true, recursive: true })) {
+    const path = relative(root, join(entry.parentPath, entry.name));
+    found[entry.isDirectory() ? `${path}/` : path] = entry.isDirectory()
+      ? null
+      : await readFile(join(root, path));
+  }
+  return found;
+}
+
+async function stamps(root) {
+  const found = {};
+  for (const path of Object.keys(await tree(root)).filter((path) => !path.endsWith('/'))) {
+    const { mtimeMs, ino } = await stat(join(root, path));
+    found[path] = { mtimeMs, ino };
+  }
+  return found;
+}
+
+const colour = (background, width = 2) =>
+  sharp({ create: { width, height: 2, channels: 3, background } })
+    .png()
+    .toBuffer();
+
+test('a rebuild encodes only changed sources and matches a clean build', async () => {
+  const temp = await mkdtemp(join(tmpdir(), 'screenshots-'));
+  try {
+    const source = join(temp, 'source');
+    const output = join(temp, 'public');
+    await mkdir(join(source, 'de'), { recursive: true });
+    await mkdir(join(source, 'es'), { recursive: true });
+    await writeFile(join(source, 'de', 'screen.png'), await colour('red'));
+    await writeFile(join(source, 'es', 'only.png'), await colour('green'));
+    await writeFile(join(source, 'kept.png'), await colour('blue'));
+    await writeFile(join(source, 'replaced.png'), await colour('white'));
+    await writeFile(join(source, 'resized.png'), await colour('cyan'));
+    await writeFile(
+      join(source, 'motion.webp'),
+      await sharp({ create: { width: 2, height: 2, channels: 3, background: 'black' } })
+        .webp()
+        .toBuffer(),
+    );
+    const past = new Date(Date.now() - 86_400_000);
+    await utimes(join(source, 'replaced.png'), past, past);
+    await utimes(join(source, 'resized.png'), past, past);
+
+    const first = await generateScreenshots(source, output);
+    assert.deepEqual(first.encoded.sort(), [
+      'de/screen.png',
+      'es/only.png',
+      'kept.png',
+      'motion.webp',
+      'replaced.png',
+      'resized.png',
+    ]);
+
+    // Unchanged sources: nothing is encoded and no published file is rewritten.
+    const before = await stamps(output);
+    assert.deepEqual(await generateScreenshots(source, output), { encoded: [], removed: [] });
+    assert.deepEqual(await stamps(output), before);
+
+    // Change, add, remove, replace with an older file, add a non-image, and leave stray outputs.
+    const future = new Date(Date.now() + 86_400_000);
+    await writeFile(join(source, 'de', 'screen.png'), await colour('yellow', 3));
+    await utimes(join(source, 'de', 'screen.png'), future, future);
+    await mkdir(join(source, 'fr'));
+    await writeFile(join(source, 'fr', 'new.png'), await colour('purple'));
+    await rm(join(source, 'es', 'only.png'));
+    await rm(join(source, 'motion.webp'));
+    const older = new Date(past.getTime() - 86_400_000);
+    // Same byte size as the file it replaces, so only the mtime tells them apart.
+    const replacement = await colour('gray');
+    assert.equal(replacement.length, (await readFile(join(source, 'replaced.png'))).length);
+    await writeFile(join(source, 'replaced.png'), replacement);
+    await utimes(join(source, 'replaced.png'), older, older);
+    // Same mtime as before (a coarse-clock filesystem edit), so only the size tells them apart.
+    const resized = await colour('cyan', 40);
+    assert.notEqual(resized.length, (await readFile(join(source, 'resized.png'))).length);
+    await writeFile(join(source, 'resized.png'), resized);
+    await utimes(join(source, 'resized.png'), past, past);
+    await writeFile(join(source, 'notes.txt'), 'not an image');
+    await writeFile(join(output, 'stray.png'), 'stray');
+    await writeFile(join(output, '.partial-1-kept.png'), 'interrupted');
+
+    const third = await generateScreenshots(source, output);
+    assert.deepEqual(third.encoded.sort(), [
+      'de/screen.png',
+      'fr/new.png',
+      'replaced.png',
+      'resized.png',
+    ]);
+    const clean = join(temp, 'clean');
+    await generateScreenshots(source, clean);
+    assert.deepEqual(await tree(output), await tree(clean));
+    assert.equal((await stamps(output))['kept.png'].ino, before['kept.png'].ino);
+
+    // Changed encoder settings (a different manifest stamp) re-encode everything.
+    const manifestPath = `${output}.manifest.json`;
+    const manifest = JSON.parse(await readFile(manifestPath, 'utf8'));
+    await writeFile(manifestPath, JSON.stringify({ ...manifest, settings: 'older encoder' }));
+    const fourth = await generateScreenshots(source, output);
+    assert.deepEqual(fourth.encoded.sort(), [
+      'de/screen.png',
+      'fr/new.png',
+      'kept.png',
+      'replaced.png',
+      'resized.png',
+    ]);
+    assert.deepEqual(await tree(output), await tree(clean));
   } finally {
     await rm(temp, { recursive: true, force: true });
   }
