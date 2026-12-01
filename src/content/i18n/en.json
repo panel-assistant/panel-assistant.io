@@ -65,6 +65,8 @@
   "sidebar.documentation": "Documentation",
   "sidebar.start": "Start here",
   "sidebar.getting_started": "Getting started",
+  "sidebar.browse_builds": "Browse builds",
+  "sidebar.settings": "Settings",
   "sidebar.research_and_interoperability": "Research and interoperability",
   "sidebar.notifications": "Notifications",
   "sidebar.panels": "Panels",

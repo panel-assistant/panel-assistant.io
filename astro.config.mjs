@@ -217,7 +217,7 @@ export default defineConfig({
               ...label('sidebar.firmware'),
               items: [
                 { ...label('sidebar.firmware_overview'), slug: 'hardware/firmware' },
-                { label: 'Browse builds', slug: 'hardware/firmware/builds' },
+                { ...label('sidebar.browse_builds'), slug: 'hardware/firmware/builds' },
                 { label: 'NSPanel Pro guide', slug: 'hardware/firmware/nspanel-pro' },
               ],
             },
@@ -234,7 +234,7 @@ export default defineConfig({
             { ...label('sidebar.overview'), slug: 'reference' },
             { label: 'API', slug: 'reference/api' },
             {
-              label: 'Settings',
+              ...label('sidebar.settings'),
               items: [{ autogenerate: { directory: 'reference/settings' } }],
             },
             {

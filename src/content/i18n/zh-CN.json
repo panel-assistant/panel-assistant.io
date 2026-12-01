@@ -65,6 +65,8 @@
   "sidebar.documentation": "文档",
   "sidebar.start": "从这里开始",
   "sidebar.getting_started": "入门",
+  "sidebar.browse_builds": "浏览构建版本",
+  "sidebar.settings": "设置",
   "sidebar.research_and_interoperability": "研究与互操作性",
   "sidebar.notifications": "通知",
   "sidebar.panels": "面板",
