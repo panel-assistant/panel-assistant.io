@@ -26,9 +26,9 @@ function images(model) {
   });
 }
 
-function heroIndex(model, photos) {
-  return typeof model?.heroImageId === 'string'
-    ? photos.findIndex((photo) => photo.id === model.heroImageId)
+function heroIndex(model, photos, role = 'heroImageId') {
+  return typeof model?.[role] === 'string'
+    ? photos.findIndex((photo) => photo.id === model[role])
     : -1;
 }
 
@@ -45,8 +45,16 @@ export function renderHero(model) {
   const photos = images(model);
   const index = heroIndex(model, photos);
   if (index < 0) return '';
-  const photo = photos[index];
-  return `<figure class="product-hero not-content"><button type="button" class="photo-hero" data-open-photo="${index}" aria-label="${escape(`View larger: ${photo.alt ?? ''}`)}"><img src="${escape(photo.large)}" alt="${escape(photo.alt)}" width="960" height="720" loading="eager" fetchpriority="high" decoding="async"></button></figure>`;
+  // An optional second hero for the dark theme; the CSS shows one of the two buttons.
+  const dark = heroIndex(model, photos, 'heroDarkImageId');
+  const button = (at, theme) => {
+    const photo = photos[at];
+    const load = theme === 'dark' ? 'loading="lazy"' : 'loading="eager" fetchpriority="high"';
+    return `<button type="button" class="photo-hero${theme ? ` photo-hero-${theme}` : ''}" data-open-photo="${at}" aria-label="${escape(`View larger: ${photo.alt ?? ''}`)}"><img src="${escape(photo.large)}" alt="${escape(photo.alt)}" width="960" height="720" ${load} decoding="async"></button>`;
+  };
+  const buttons =
+    dark < 0 || dark === index ? button(index) : button(index, 'light') + button(dark, 'dark');
+  return `<figure class="product-hero not-content">${buttons}</figure>`;
 }
 
 export function renderGallery(model) {
