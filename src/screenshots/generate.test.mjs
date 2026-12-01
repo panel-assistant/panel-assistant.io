@@ -1,5 +1,16 @@
 import assert from 'node:assert/strict';
-import { mkdtemp, mkdir, readdir, readFile, rm, stat, utimes, writeFile } from 'node:fs/promises';
+import {
+  lstat,
+  mkdtemp,
+  mkdir,
+  readdir,
+  readFile,
+  rm,
+  stat,
+  symlink,
+  utimes,
+  writeFile,
+} from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join, relative } from 'node:path';
 import test from 'node:test';
@@ -221,6 +232,60 @@ test('file and directory swaps, inherited key names and maximum-length names mat
       'public.manifest.json',
       'source',
     ]);
+  } finally {
+    await rm(temp, { recursive: true, force: true });
+  }
+});
+
+test('cleanup never follows a symbolic link out of the generated tree', async () => {
+  const temp = await mkdtemp(join(tmpdir(), 'screenshots-'));
+  try {
+    const source = join(temp, 'source');
+    const output = join(temp, 'public');
+    const elsewhere = join(temp, 'elsewhere');
+    const nested = join(temp, 'nested');
+    await mkdir(source);
+    await mkdir(elsewhere);
+    await mkdir(nested);
+    await writeFile(join(source, 'kept.png'), await colour('blue'));
+    await writeFile(join(elsewhere, 'unrelated.txt'), 'keep me');
+    await writeFile(join(nested, 'unrelated.txt'), 'keep me too');
+    await symlink(elsewhere, output);
+    await generateScreenshots(source, output);
+    await symlink(nested, join(output, 'linked'));
+    await generateScreenshots(source, output);
+
+    assert.deepEqual(await readdir(elsewhere), ['unrelated.txt']);
+    assert.deepEqual(await readdir(nested), ['unrelated.txt']);
+    assert.ok((await lstat(output)).isDirectory());
+    const clean = join(temp, 'clean');
+    await generateScreenshots(source, clean);
+    assert.deepEqual(await tree(output), await tree(clean));
+  } finally {
+    await rm(temp, { recursive: true, force: true });
+  }
+});
+
+test('simultaneous runs sharing one output all succeed and match a clean build', async () => {
+  const temp = await mkdtemp(join(tmpdir(), 'screenshots-'));
+  try {
+    const source = join(temp, 'source');
+    const output = join(temp, 'public');
+    await mkdir(join(source, 'de'), { recursive: true });
+    await writeFile(join(source, 'kept.png'), await colour('blue'));
+    await writeFile(join(source, 'de', 'screen.png'), await colour('red'));
+    const clean = join(temp, 'clean');
+    await generateScreenshots(source, clean);
+    for (let round = 0; round < 10; round++) {
+      // Orphans of every kind, and one output missing, so each run both sweeps and encodes.
+      await mkdir(join(output, 'orphan', 'deeper'), { recursive: true });
+      await mkdir(join(output, 'empty'), { recursive: true });
+      await writeFile(join(output, 'orphan', 'deeper', 'old.png'), 'old');
+      await writeFile(join(output, 'stray.png'), 'stray');
+      await rm(join(output, 'de'), { recursive: true, force: true });
+      await Promise.all(Array.from({ length: 4 }, () => generateScreenshots(source, output)));
+      assert.deepEqual(await tree(output), await tree(clean));
+    }
   } finally {
     await rm(temp, { recursive: true, force: true });
   }
