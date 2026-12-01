@@ -137,7 +137,7 @@ export default defineConfig({
                 { ...label('sidebar.getting_started'), slug: 'start/getting-started' },
                 { ...label('sidebar.how_it_works'), slug: 'start/what-it-is' },
                 {
-                  label: 'Research and interoperability',
+                  ...label('sidebar.research_and_interoperability'),
                   slug: 'start/research-and-interoperability',
                 },
                 { ...label('sidebar.community'), slug: 'start/community' },
@@ -174,7 +174,7 @@ export default defineConfig({
                 { ...label('sidebar.adaptive_brightness'), slug: 'manage/adaptive-brightness' },
                 { ...label('sidebar.adaptive_proximity'), slug: 'manage/adaptive-proximity' },
                 { ...label('sidebar.display_sizing'), slug: 'manage/display-sizing' },
-                { label: 'Notifications', slug: 'manage/notifications' },
+                { ...label('sidebar.notifications'), slug: 'manage/notifications' },
                 { ...label('sidebar.text_to_speech'), slug: 'manage/text-to-speech' },
                 { ...label('sidebar.voice_assistant'), slug: 'manage/voice-assistant' },
                 { ...label('sidebar.custom_wake_words'), slug: 'manage/custom-wake-words' },
@@ -198,9 +198,9 @@ export default defineConfig({
         {
           ...label('sidebar.hardware'),
           items: [
-            { label: 'Overview', slug: 'hardware' },
+            { ...label('sidebar.overview'), slug: 'hardware' },
             {
-              label: 'Panels',
+              ...label('sidebar.panels'),
               // One group per manufacturer and per brand a board is also sold under, generated from
               // the panel pages' front matter (src/hardware/catalogue.mjs).
               items: panelsSidebar().map((group) => ({
@@ -214,14 +214,17 @@ export default defineConfig({
               })),
             },
             {
-              label: 'Firmware',
+              ...label('sidebar.firmware'),
               items: [
                 { ...label('sidebar.firmware_overview'), slug: 'hardware/firmware' },
                 { label: 'Browse builds', slug: 'hardware/firmware/builds' },
                 { label: 'NSPanel Pro guide', slug: 'hardware/firmware/nspanel-pro' },
               ],
             },
-            { label: 'Guides', items: [{ autogenerate: { directory: 'hardware/guides' } }] },
+            {
+              ...label('sidebar.guides'),
+              items: [{ autogenerate: { directory: 'hardware/guides' } }],
+            },
             { ...label('sidebar.third_party_tools'), slug: 'hardware/tools' },
           ],
         },
@@ -235,21 +238,21 @@ export default defineConfig({
               items: [{ autogenerate: { directory: 'reference/settings' } }],
             },
             {
-              label: 'Profiles',
+              ...label('sidebar.profiles'),
               items: [
                 { ...label('sidebar.profiles_overview'), slug: 'reference/profiles' },
                 { ...label('sidebar.profile_format'), slug: 'reference/profiles/format' },
                 { label: 'Testing', slug: 'reference/profiles/testing' },
-                { label: 'Sharing', slug: 'reference/profiles/sharing' },
+                { ...label('sidebar.profile_sharing'), slug: 'reference/profiles/sharing' },
                 { label: 'Architecture', slug: 'reference/profiles/architecture' },
                 {
-                  label: 'Community profiles',
+                  ...label('sidebar.community_profiles'),
                   items: [{ autogenerate: { directory: 'reference/profiles/community' } }],
                 },
               ],
             },
             { ...label('sidebar.security'), slug: 'reference/security' },
-            { label: 'Brand assets', slug: 'brand' },
+            { ...label('sidebar.brand_assets'), slug: 'brand' },
             {
               ...label('sidebar.development_environment'),
               slug: 'reference/development-environment',

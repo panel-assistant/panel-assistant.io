@@ -83,7 +83,11 @@ Cortex-A35 是能效核心，每时钟周期吞吐量明显低于 A55（TPA10）
 这些特殊行为适用于原版 86P 和 120P。NSPanel Pro **Gen2**（RK3326-**S**、双继电器、EFR32**MG24**）是不同硬件。Sonoff 对 Gen1 和 Gen2 使用相同固件版本线（4.7.0 同时覆盖两者），因此不要推断另有独立固件线，也不要假定原版的每项说明都适用。原版 NSPanel Pro 配置文件匹配报告 PX30 或 RK3326 主板名的所有面板，因此报告此名称的 Gen2 在拥有专用配置文件前也会被匹配；该配置文件尚未在 Gen2 上测试，也不提供 Gen2 的继电器。
 :::
 
-同系列 Tuya 主板 **S6E** 和 **T6E**（继电器版本；S6E 是带两个继电器的 T6E）、[**Smatek S9E**](/zh-hans/hardware/panels/smatek/s9e/) 和 [**Tuya TPA10**](/zh-hans/hardware/panels/tuya/tpa10/)（RK3566、Cortex-A55、Android 11）均是独立目标，不运行 NSPanel Pro 固件。
+一位用户推测其面板采用 **S6E** 主板，并报告称刷入固件镜像后看到了 shell 提示符 `px30_evb` 和产品版本 `s6_android_1.0.2`。这两个值反映的是刷入的固件镜像。Seaky 对比 **T6E**（运行 3.3.5）与 NSPanel Pro 86P（运行 3.7.0）时，发现两者的 SystemUI 代码、服务代码和 SELinux 设置等效。（[S6E 报告](https://github.com/seaky/nspanel_pro_tools_apk/issues/196#issuecomment-2614475852)、[产品版本](https://github.com/seaky/nspanel_pro_tools_apk/issues/196#issuecomment-2614483736)、[T6E 对比](https://github.com/seaky/nspanel_pro_tools_apk/issues/102#issuecomment-2654668918)）
+
+一位称其面板为 **S6** 的用户报告，刷入 NSPanel Pro 3.0 OTA 更新后，发现 Zigbee 无线模块的固件未变。Sonoff 固件在 S6E 和 T6E 上的兼容性均未验证。Seaky 提醒，Sonoff 更新可能无法安装，也可能导致另一种 T6E 变体无法启动。请使用与具体型号完全匹配的固件。（[S6 刷机报告](https://github.com/seaky/nspanel_pro_roottool_apk/issues/3#issuecomment-2141513944)、[T6E 固件讨论](https://github.com/seaky/nspanel_pro_tools_apk/discussions/92#discussioncomment-9375643)）
+
+[**Smatek S9E**](/zh-hans/hardware/panels/smatek/s9e/) 和 [**Tuya TPA10**](/zh-hans/hardware/panels/tuya/tpa10/)（RK3566、Cortex-A55、Android 11）是不同的硬件目标。
 
 :::danger
 检测不能依赖 `ro.product.model`，因为两款均报告 `px30_evb`。应使用 `ro.product.version`、显示参数或 `ro.board.platform` 区分 86P 和 120P。接近检测行为也因型号和固件而异，因此引导接近设置会校准当前读数并保存结果，而非选择固件专用分类器。
