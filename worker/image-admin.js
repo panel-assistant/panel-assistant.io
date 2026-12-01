@@ -1,6 +1,8 @@
 // Private drafts stay private; an explicit per-model action publishes verified web renditions.
 import {
+  HERO_ROLES,
   PublicationError,
+  heroRoles,
   publicationObject,
   publishModel,
   renditionDetails,
@@ -593,19 +595,25 @@ async function validateLibrary(input, old, store) {
         ...(candidate.archiveOnly === undefined ? {} : { archiveOnly: candidate.archiveOnly }),
       });
     }
-    const heroImageId = model.heroImageId;
+    for (const role of HERO_ROLES) {
+      const hero = model[role];
+      check(
+        hero === undefined ||
+          hero === null ||
+          (typeof hero === 'string' &&
+            images.some((image) => image.id === hero && !image.archiveOnly)),
+        'Hero image must belong to this model’s gallery; clear the hero before archiving or removing its image.',
+      );
+    }
     check(
-      heroImageId === undefined ||
-        heroImageId === null ||
-        (typeof heroImageId === 'string' &&
-          images.some((image) => image.id === heroImageId && !image.archiveOnly)),
-      'Hero image must belong to this model’s gallery; clear the hero before archiving or removing its image.',
+      model.heroDarkImageId == null || model.heroImageId != null,
+      'A dark-background hero needs a default hero; clear the dark hero first.',
     );
     models.push({
       id: model.id,
       title,
       images,
-      ...(heroImageId === undefined ? {} : { heroImageId }),
+      ...heroRoles(model),
     });
   }
   return models;

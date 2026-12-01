@@ -374,6 +374,26 @@ test('private canonical sources and their distinct renditions never cross the pu
   assert.equal(reloaded.models[0].images[1].archiveOnly, true);
 });
 
+test('a dark-background hero is published beside the hero and absent when unset', async () => {
+  const f = fixture(),
+    library = await f.prepare();
+  const plain = await (await f.publish(library)).json();
+  assert.equal('heroDarkImageId' in plain.models[0], false, 'older snapshots keep their shape');
+  library.models[0].heroDarkImageId = 'rear';
+  const saved = await f.save(library);
+  const response = await f.publish(saved, plain.revision);
+  assert.equal(response.status, 200, await response.clone().text());
+  const snapshot = await response.json();
+  assert.equal(snapshot.models[0].heroImageId, 'front');
+  assert.equal(snapshot.models[0].heroDarkImageId, 'rear');
+  // Publishing again over a snapshot that carries one works, and clearing it publishes.
+  const reloaded = await (await f.send('library')).json();
+  reloaded.models[0].heroDarkImageId = null;
+  const again = await f.publish(await f.save(reloaded), snapshot.revision);
+  assert.equal(again.status, 200, await again.clone().text());
+  assert.equal((await again.json()).models[0].heroDarkImageId, null);
+});
+
 test('publishing a source-only product clears its public gallery while retaining all private masters', async () => {
   const f = fixture(),
     library = await f.prepare();

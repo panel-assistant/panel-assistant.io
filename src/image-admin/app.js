@@ -93,6 +93,7 @@ function publicFields(entry, published = false) {
   return JSON.stringify({
     title: entry.title,
     hero: entry.heroImageId ?? null,
+    heroDark: entry.heroDarkImageId ?? null,
     images: entry.images
       .filter((image) => published || !image.archiveOnly)
       .map((image) => ({
@@ -204,9 +205,10 @@ function reviewPublication() {
   $('publish-model').textContent = entry.title;
   const images = entry.images.filter((image) => !image.archiveOnly);
   const hero = images.findIndex((image) => image.id === entry.heroImageId);
+  const dark = images.findIndex((image) => image.id === entry.heroDarkImageId);
   const sources = entry.images.length - images.length;
   $('publish-summary').textContent =
-    `${images.length} ${images.length === 1 ? 'image' : 'images'} in the order below. ${hero < 0 ? 'No hero image selected.' : `Image ${hero + 1} is the hero.`} ${sources} source ${sources === 1 ? 'master stays' : 'masters stay'} private and excluded.${images.length ? '' : ' Publishing this empty selection removes all public images for this panel.'}`;
+    `${images.length} ${images.length === 1 ? 'image' : 'images'} in the order below. ${hero < 0 ? 'No hero image selected.' : `Image ${hero + 1} is the hero${dark < 0 ? '' : `; image ${dark + 1} is the hero on dark backgrounds`}.`} ${sources} source ${sources === 1 ? 'master stays' : 'masters stay'} private and excluded.${images.length ? '' : ' Publishing this empty selection removes all public images for this panel.'}`;
   $('publish-images').replaceChildren(
     ...images.map((image, index) => {
       const card = element('li', 'publish-image');
@@ -216,7 +218,11 @@ function reviewPublication() {
       img.loading = 'lazy';
       const details = element('div');
       details.append(
-        element('h3', '', `Image ${index + 1}${index === hero ? ' · Hero image' : ''}`),
+        element(
+          'h3',
+          '',
+          `Image ${index + 1}${index === hero ? ' · Hero image' : index === dark ? ' · Dark-background hero' : ''}`,
+        ),
         element('p', '', image.alt || 'No caption recorded.'),
         element('p', '', `Credit: ${image.credit || 'Not recorded'}`),
         element(
@@ -568,7 +574,9 @@ function renderAllImages() {
         ? 'Source master'
         : image.id === entry.heroImageId
           ? 'Hero'
-          : 'Gallery';
+          : image.id === entry.heroDarkImageId
+            ? 'Dark hero'
+            : 'Gallery';
       const top = element('div', 'image-top');
       top.append(element('span', 'thumbnail-label', role));
       const preview = action('', `Preview ${image.alt || image.id} · ${entry.title}`, () =>
@@ -691,10 +699,11 @@ function renderPanel() {
   $('panel-subtitle').textContent =
     `${entry.id} · ${gallery.length} gallery images · ${sourceMasters.length} private source masters`;
   const heroIndex = gallery.findIndex((image) => image.id === entry.heroImageId);
+  const darkIndex = gallery.findIndex((image) => image.id === entry.heroDarkImageId);
   $('hero-status').textContent =
     heroIndex < 0
       ? 'No hero selected. Choose the image that best represents this product.'
-      : `Image ${heroIndex + 1} is the hero for this private draft. Gallery order is unchanged.`;
+      : `Image ${heroIndex + 1} is the hero for this private draft. ${darkIndex < 0 ? 'It is also used on dark backgrounds; choose a dark-background hero if another image stands out better there.' : `Image ${darkIndex + 1} replaces it on dark backgrounds.`} Gallery order is unchanged.`;
   $('empty').hidden = gallery.length !== 0;
   $('sources-empty').hidden = sourceMasters.length !== 0;
   $('gallery').replaceChildren();
@@ -712,8 +721,8 @@ function renderPanel() {
     top.append(
       element(
         'span',
-        image.id === entry.heroImageId ? 'thumbnail-label' : '',
-        `${String(position + 1).padStart(2, '0')} · ${image.archiveOnly ? 'Private source master' : image.id === entry.heroImageId ? 'Hero image' : 'Gallery image'}`,
+        [entry.heroImageId, entry.heroDarkImageId].includes(image.id) ? 'thumbnail-label' : '',
+        `${String(position + 1).padStart(2, '0')} · ${image.archiveOnly ? 'Private source master' : image.id === entry.heroImageId ? 'Hero image' : image.id === entry.heroDarkImageId ? 'Dark-background hero' : 'Gallery image'}`,
       ),
       element('span', '', 'Private draft'),
     );
@@ -829,6 +838,8 @@ function renderPanel() {
       isHero ? `Clear hero image ${index + 1}` : `Use image ${index + 1} as hero`,
       () => {
         entry.heroImageId = isHero ? null : image.id;
+        // A dark-background hero is an alternative to the hero, never a hero of its own.
+        if (isHero || entry.heroDarkImageId === image.id) delete entry.heroDarkImageId;
         dirty = true;
         renderPanel();
         controls();
@@ -836,6 +847,25 @@ function renderPanel() {
       },
     );
     hero.setAttribute('aria-pressed', String(isHero));
+    const isDark = image.id === entry.heroDarkImageId;
+    const darkHero = action(
+      isDark ? '☾ Dark hero · Clear' : '☽ Use on dark backgrounds',
+      isDark
+        ? `Clear dark-background hero image ${index + 1}`
+        : `Use image ${index + 1} as hero on dark backgrounds`,
+      () => {
+        if (isDark) delete entry.heroDarkImageId;
+        else entry.heroDarkImageId = image.id;
+        dirty = true;
+        renderPanel();
+        controls();
+        focusCard().querySelector('[data-dark-hero]').focus();
+      },
+    );
+    darkHero.dataset.darkHero = '';
+    darkHero.setAttribute('aria-pressed', String(isDark));
+    // Only once a hero is chosen, and never the hero itself (controls() disables boundaries).
+    darkHero.dataset.boundary = String(!entry.heroImageId || isHero);
     const move = (neighbor) => {
       const to = entry.images.indexOf(neighbor);
       entry.images.splice(index, 1);
@@ -893,7 +923,11 @@ function renderPanel() {
         : `Keep image ${index + 1} as a private source master`,
       () => {
         image.archiveOnly = !image.archiveOnly;
-        if (entry.heroImageId === image.id) entry.heroImageId = null;
+        if (entry.heroImageId === image.id) {
+          entry.heroImageId = null;
+          delete entry.heroDarkImageId;
+        }
+        if (entry.heroDarkImageId === image.id) delete entry.heroDarkImageId;
         dirty = true;
         renderModels();
         renderPanel();
@@ -907,7 +941,7 @@ function renderPanel() {
     );
     toggle.dataset.galleryToggle = '';
     if (image.archiveOnly) actions.append(toggle, up, down, remove);
-    else actions.append(hero, up, down, replaceLabel, toggle);
+    else actions.append(hero, darkHero, up, down, replaceLabel, toggle);
     card.append(top, preview, master, fields, actions);
     container.append(card);
   });
@@ -1057,6 +1091,7 @@ async function uploadFiles(files, entry, replacing, editedMaster = false, archiv
           previous.archiveOnly = true;
           entry.images.splice(replacing, 1, image, previous);
           if (entry.heroImageId === previous.id) entry.heroImageId = image.id;
+          if (entry.heroDarkImageId === previous.id) entry.heroDarkImageId = image.id;
         }
         $('upload-notice').textContent = editedMaster
           ? 'Edited version added to the gallery. Caption, credit and source details were kept. The previous master remains in Source masters for future edits. Save the private draft to keep both.'
