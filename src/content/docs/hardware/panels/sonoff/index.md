@@ -10,7 +10,7 @@ sidebar:
 
 The original NSPanel Pro line ships as two physically different panels, the **[86P](/hardware/panels/sonoff/nspanel-pro-86p/)** and the **[120P](/hardware/panels/sonoff/nspanel-pro-120p/)**, named for the EU 86 mm and 120 mm wall boxes. Both are built-in **Zigbee 3.0 coordinator** panels with no NFC or IR, and the lowest-power CPU of the fully supported panels. They share almost everything documented on this page (root process, WebView, LED, sensors, Zigbee gateway); each variant's own page carries only its own clean specification and the handful of facts that differ. This page was reverse-engineered primarily on a live **86P** (Android 8.1, rooted, toolbox `su`), with the 120P separately verified live where noted.
 
-The **[NSPanel Pro Gen2 86](/hardware/panels/sonoff/nspanel-pro-gen2-86/)** is the dual-relay model on the same platform and firmware line (RK3326-**S**, dual relays, EFR32**MG24**). The NSPanel Pro profile recognises it by its RK3326 board name; it does not expose the Gen2's relays yet, and no owner has reported running Panel Assistant on one yet.
+The **[NSPanel Pro Gen2 86](/hardware/panels/sonoff/nspanel-pro-gen2-86/)** is the dual-relay model on the same platform and firmware line (RK3326-**S**, dual relays, EFR32**MG24**). It runs Android 11 rather than 8.1, and from panel app 1.0.5 it has its own NSPanel Pro Gen2 profile, which switches its two relays. An owner, fxsml, reported its hardware from two units; thank you, fxsml.
 
 ## Also sold as
 
@@ -154,6 +154,8 @@ Unlike the TPA10, where temperature and humidity are root-only, the NSPanel Pro 
 | `2-003c`            | `tp`                          | touch panel                                                   |
 | `2-0046`            | `ls_stk3a5x` and `ps_stk3a5x` | Sensortek **STK3A5x** ambient light and proximity combination |
 | `2-0047`            | `ls_stk3x3x` and `ps_stk3x3x` | Sensortek **STK3x3x** light and proximity (alternative part)  |
+
+The [NSPanel Pro Gen2 86](/hardware/panels/sonoff/nspanel-pro-gen2-86/) differs, as reported by an owner from two units: light and proximity are `ls_stk3acx` and `ps_stk3acx` at `2-0048`, and touch is `chsc_cap_touch` at `1-002e`.
 
 ## Zigbee gateway
 
