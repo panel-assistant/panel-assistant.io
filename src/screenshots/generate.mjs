@@ -120,7 +120,7 @@ export async function generateScreenshots(
     for (const [path, { size, mtimeMs }] of sources) {
       const target = join(output, path);
       const known = previous.get(path);
-      const present = await stat(target).then(
+      const present = await lstat(target).then(
         (info) => info.isFile(),
         () => false,
       );
