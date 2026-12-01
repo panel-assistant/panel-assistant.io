@@ -208,7 +208,7 @@ function reviewPublication() {
   const dark = images.findIndex((image) => image.id === entry.heroDarkImageId);
   const sources = entry.images.length - images.length;
   $('publish-summary').textContent =
-    `${images.length} ${images.length === 1 ? 'image' : 'images'} in the order below. ${hero < 0 ? 'No hero image selected.' : `Image ${hero + 1} is the hero${dark < 0 ? '' : `; image ${dark + 1} is the hero on dark backgrounds`}.`} ${sources} source ${sources === 1 ? 'master stays' : 'masters stay'} private and excluded.${images.length ? '' : ' Publishing this empty selection removes all public images for this panel.'}`;
+    `${images.length} ${images.length === 1 ? 'image' : 'images'} in the order below. ${hero < 0 ? 'No hero image selected.' : `Image ${hero + 1} is the hero${dark < 0 ? '' : dark === hero ? ', chosen for dark backgrounds too' : `; image ${dark + 1} is the hero on dark backgrounds`}.`} ${sources} source ${sources === 1 ? 'master stays' : 'masters stay'} private and excluded.${images.length ? '' : ' Publishing this empty selection removes all public images for this panel.'}`;
   $('publish-images').replaceChildren(
     ...images.map((image, index) => {
       const card = element('li', 'publish-image');
@@ -221,7 +221,7 @@ function reviewPublication() {
         element(
           'h3',
           '',
-          `Image ${index + 1}${index === hero ? ' · Hero image' : index === dark ? ' · Dark-background hero' : ''}`,
+          `Image ${index + 1}${index === hero && index === dark ? ' · Hero image, light and dark' : index === hero ? ' · Hero image' : index === dark ? ' · Dark-background hero' : ''}`,
         ),
         element('p', '', image.alt || 'No caption recorded.'),
         element('p', '', `Credit: ${image.credit || 'Not recorded'}`),
@@ -573,7 +573,9 @@ function renderAllImages() {
       const role = image.archiveOnly
         ? 'Source master'
         : image.id === entry.heroImageId
-          ? 'Hero'
+          ? image.id === entry.heroDarkImageId
+            ? 'Hero, light and dark'
+            : 'Hero'
           : image.id === entry.heroDarkImageId
             ? 'Dark hero'
             : 'Gallery';
@@ -703,7 +705,7 @@ function renderPanel() {
   $('hero-status').textContent =
     heroIndex < 0
       ? 'No hero selected. Choose the image that best represents this product.'
-      : `Image ${heroIndex + 1} is the hero for this private draft. ${darkIndex < 0 ? 'It is also used on dark backgrounds; choose a dark-background hero if another image stands out better there.' : `Image ${darkIndex + 1} replaces it on dark backgrounds.`} Gallery order is unchanged.`;
+      : `Image ${heroIndex + 1} is the hero for this private draft. ${darkIndex < 0 ? 'It is also used on dark backgrounds; choose a dark-background hero if another image stands out better there.' : darkIndex === heroIndex ? 'It is chosen for dark backgrounds too.' : `Image ${darkIndex + 1} replaces it on dark backgrounds.`} Gallery order is unchanged.`;
   $('empty').hidden = gallery.length !== 0;
   $('sources-empty').hidden = sourceMasters.length !== 0;
   $('gallery').replaceChildren();
@@ -722,7 +724,7 @@ function renderPanel() {
       element(
         'span',
         [entry.heroImageId, entry.heroDarkImageId].includes(image.id) ? 'thumbnail-label' : '',
-        `${String(position + 1).padStart(2, '0')} · ${image.archiveOnly ? 'Private source master' : image.id === entry.heroImageId ? 'Hero image' : image.id === entry.heroDarkImageId ? 'Dark-background hero' : 'Gallery image'}`,
+        `${String(position + 1).padStart(2, '0')} · ${image.archiveOnly ? 'Private source master' : image.id === entry.heroImageId ? (image.id === entry.heroDarkImageId ? 'Hero image, light and dark' : 'Hero image') : image.id === entry.heroDarkImageId ? 'Dark-background hero' : 'Gallery image'}`,
       ),
       element('span', '', 'Private draft'),
     );
@@ -838,8 +840,8 @@ function renderPanel() {
       isHero ? `Clear hero image ${index + 1}` : `Use image ${index + 1} as hero`,
       () => {
         entry.heroImageId = isHero ? null : image.id;
-        // A dark-background hero is an alternative to the hero, never a hero of its own.
-        if (isHero || entry.heroDarkImageId === image.id) delete entry.heroDarkImageId;
+        // A dark-background hero needs a hero; one image may fill both roles.
+        if (isHero) delete entry.heroDarkImageId;
         dirty = true;
         renderPanel();
         controls();
@@ -864,8 +866,8 @@ function renderPanel() {
     );
     darkHero.dataset.darkHero = '';
     darkHero.setAttribute('aria-pressed', String(isDark));
-    // Only once a hero is chosen, and never the hero itself (controls() disables boundaries).
-    darkHero.dataset.boundary = String(!entry.heroImageId || isHero);
+    // Only once a hero is chosen; the hero itself may be chosen too (controls() disables boundaries).
+    darkHero.dataset.boundary = String(!entry.heroImageId);
     const move = (neighbor) => {
       const to = entry.images.indexOf(neighbor);
       entry.images.splice(index, 1);
