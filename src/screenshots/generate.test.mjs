@@ -253,10 +253,15 @@ test('cleanup never follows a symbolic link out of the generated tree', async ()
     await symlink(elsewhere, output);
     await generateScreenshots(source, output);
     await symlink(nested, join(output, 'linked'));
-    await generateScreenshots(source, output);
+    // A link standing at a current output's own path is replaced by the encoded image, not served.
+    await writeFile(join(nested, 'wrong.png'), await colour('red'));
+    await rm(join(output, 'kept.png'));
+    await symlink(join(nested, 'wrong.png'), join(output, 'kept.png'));
+    assert.deepEqual((await generateScreenshots(source, output)).encoded, ['kept.png']);
+    assert.ok((await lstat(join(output, 'kept.png'))).isFile());
 
     assert.deepEqual(await readdir(elsewhere), ['unrelated.txt']);
-    assert.deepEqual(await readdir(nested), ['unrelated.txt']);
+    assert.deepEqual((await readdir(nested)).sort(), ['unrelated.txt', 'wrong.png']);
     assert.ok((await lstat(output)).isDirectory());
     const clean = join(temp, 'clean');
     await generateScreenshots(source, clean);
