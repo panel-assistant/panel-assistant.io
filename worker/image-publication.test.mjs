@@ -386,6 +386,12 @@ test('a dark-background hero is published beside the hero and absent when unset'
   const snapshot = await response.json();
   assert.equal(snapshot.models[0].heroImageId, 'front');
   assert.equal(snapshot.models[0].heroDarkImageId, 'rear');
+  // Publishing again over a snapshot that carries one works, and clearing it publishes.
+  const reloaded = await (await f.send('library')).json();
+  reloaded.models[0].heroDarkImageId = null;
+  const again = await f.publish(await f.save(reloaded), snapshot.revision);
+  assert.equal(again.status, 200, await again.clone().text());
+  assert.equal((await again.json()).models[0].heroDarkImageId, null);
 });
 
 test('publishing a source-only product clears its public gallery while retaining all private masters', async () => {

@@ -864,8 +864,8 @@ function renderPanel() {
     );
     darkHero.dataset.darkHero = '';
     darkHero.setAttribute('aria-pressed', String(isDark));
-    // Only once a hero is chosen, and never the hero itself.
-    darkHero.disabled = !entry.heroImageId || isHero;
+    // Only once a hero is chosen, and never the hero itself (controls() disables boundaries).
+    darkHero.dataset.boundary = String(!entry.heroImageId || isHero);
     const move = (neighbor) => {
       const to = entry.images.indexOf(neighbor);
       entry.images.splice(index, 1);
