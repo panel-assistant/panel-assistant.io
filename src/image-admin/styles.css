@@ -442,6 +442,21 @@ main {
   font-size: 0.72rem;
   padding: 0.45rem 0.6rem;
 }
+.background-toggle {
+  display: inline-flex;
+}
+.card-actions .background-toggle button:first-child {
+  border-radius: 6px 0 0 6px;
+}
+.card-actions .background-toggle button:last-child {
+  border-radius: 0 6px 6px 0;
+  margin-left: -1px;
+}
+.card-actions .background-toggle button[aria-pressed='true'] {
+  border-color: var(--accent);
+  color: var(--surface);
+  background: var(--accent);
+}
 .card-actions .remove {
   margin-left: auto;
   color: var(--danger);
