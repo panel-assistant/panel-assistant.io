@@ -204,11 +204,13 @@ function reviewPublication() {
   };
   $('publish-model').textContent = entry.title;
   const images = entry.images.filter((image) => !image.archiveOnly);
-  const hero = images.findIndex((image) => image.id === entry.heroImageId);
-  const dark = images.findIndex((image) => image.id === entry.heroDarkImageId);
+  const hero = images.findIndex(
+    (image) => heroRole(entry, image) === 'only' || heroRole(entry, image) === 'light',
+  );
+  const dark = images.findIndex((image) => heroRole(entry, image) === 'dark');
   const sources = entry.images.length - images.length;
   $('publish-summary').textContent =
-    `${images.length} ${images.length === 1 ? 'image' : 'images'} in the order below. ${hero < 0 ? 'No hero image selected.' : `Image ${hero + 1} is the hero${dark < 0 ? '' : dark === hero ? ', chosen for dark backgrounds too' : `; image ${dark + 1} is the hero on dark backgrounds`}.`} ${sources} source ${sources === 1 ? 'master stays' : 'masters stay'} private and excluded.${images.length ? '' : ' Publishing this empty selection removes all public images for this panel.'}`;
+    `${images.length} ${images.length === 1 ? 'image' : 'images'} in the order below. ${hero < 0 ? 'No hero image selected.' : dark < 0 ? `Image ${hero + 1} is the hero.` : `Image ${hero + 1} is the hero on light backgrounds and image ${dark + 1} on dark backgrounds.`} ${sources} source ${sources === 1 ? 'master stays' : 'masters stay'} private and excluded.${images.length ? '' : ' Publishing this empty selection removes all public images for this panel.'}`;
   $('publish-images').replaceChildren(
     ...images.map((image, index) => {
       const card = element('li', 'publish-image');
@@ -221,7 +223,7 @@ function reviewPublication() {
         element(
           'h3',
           '',
-          `Image ${index + 1}${index === hero && index === dark ? ' · Hero image, light and dark' : index === hero ? ' · Hero image' : index === dark ? ' · Dark-background hero' : ''}`,
+          `Image ${index + 1}${heroRole(entry, image) ? ` · ${heroNames[heroRole(entry, image)]}` : ''}`,
         ),
         element('p', '', image.alt || 'No caption recorded.'),
         element('p', '', `Credit: ${image.credit || 'Not recorded'}`),
@@ -572,13 +574,8 @@ function renderAllImages() {
       card.dataset.modelId = entry.id;
       const role = image.archiveOnly
         ? 'Source master'
-        : image.id === entry.heroImageId
-          ? image.id === entry.heroDarkImageId
-            ? 'Hero, light and dark'
-            : 'Hero'
-          : image.id === entry.heroDarkImageId
-            ? 'Dark hero'
-            : 'Gallery';
+        : { only: 'Hero', light: 'Hero · light', dark: 'Hero · dark' }[heroRole(entry, image)] ||
+          'Gallery';
       const top = element('div', 'image-top');
       top.append(element('span', 'thumbnail-label', role));
       const preview = action('', `Preview ${image.alt || image.id} · ${entry.title}`, () =>
@@ -643,6 +640,22 @@ function action(text, label, callback) {
   return button;
 }
 
+// A model has no hero, one hero (shown on light and dark backgrounds) or two heroes, one for
+// light backgrounds (heroImageId) and one for dark (heroDarkImageId). A dark id equal to the hero
+// id, as older drafts may hold, is one hero.
+function heroRole(entry, image) {
+  const two = entry.heroDarkImageId != null && entry.heroDarkImageId !== entry.heroImageId;
+  if (image.id === entry.heroImageId) return two ? 'light' : 'only';
+  if (two && entry.heroImageId != null && image.id === entry.heroDarkImageId) return 'dark';
+  return null;
+}
+
+const heroNames = {
+  only: 'Hero image',
+  light: 'Hero · light backgrounds',
+  dark: 'Hero · dark backgrounds',
+};
+
 function sourceSelectionControls() {
   const sources = model()?.images.filter((image) => image.archiveOnly) ?? [];
   const ids = new Set(sources.map((image) => image.id));
@@ -700,12 +713,16 @@ function renderPanel() {
   const sourceMasters = entry.images.filter((image) => image.archiveOnly);
   $('panel-subtitle').textContent =
     `${entry.id} · ${gallery.length} gallery images · ${sourceMasters.length} private source masters`;
-  const heroIndex = gallery.findIndex((image) => image.id === entry.heroImageId);
-  const darkIndex = gallery.findIndex((image) => image.id === entry.heroDarkImageId);
+  const heroIndex = gallery.findIndex((image) =>
+    ['only', 'light'].includes(heroRole(entry, image)),
+  );
+  const darkIndex = gallery.findIndex((image) => heroRole(entry, image) === 'dark');
   $('hero-status').textContent =
     heroIndex < 0
       ? 'No hero selected. Choose the image that best represents this product.'
-      : `Image ${heroIndex + 1} is the hero for this private draft. ${darkIndex < 0 ? 'It is also used on dark backgrounds; choose a dark-background hero if another image stands out better there.' : darkIndex === heroIndex ? 'It is chosen for dark backgrounds too.' : `Image ${darkIndex + 1} replaces it on dark backgrounds.`} Gallery order is unchanged.`;
+      : darkIndex < 0
+        ? `Image ${heroIndex + 1} is the hero for this private draft, on light and dark backgrounds. Choose a second hero if another image stands out better on one of them. Gallery order is unchanged.`
+        : `Image ${heroIndex + 1} is the hero on light backgrounds and image ${darkIndex + 1} on dark backgrounds. Switch either between Light and Dark to swap them; clear one to choose another hero. Gallery order is unchanged.`;
   $('empty').hidden = gallery.length !== 0;
   $('sources-empty').hidden = sourceMasters.length !== 0;
   $('gallery').replaceChildren();
@@ -723,8 +740,8 @@ function renderPanel() {
     top.append(
       element(
         'span',
-        [entry.heroImageId, entry.heroDarkImageId].includes(image.id) ? 'thumbnail-label' : '',
-        `${String(position + 1).padStart(2, '0')} · ${image.archiveOnly ? 'Private source master' : image.id === entry.heroImageId ? (image.id === entry.heroDarkImageId ? 'Hero image, light and dark' : 'Hero image') : image.id === entry.heroDarkImageId ? 'Dark-background hero' : 'Gallery image'}`,
+        !image.archiveOnly && heroRole(entry, image) ? 'thumbnail-label' : '',
+        `${String(position + 1).padStart(2, '0')} · ${image.archiveOnly ? 'Private source master' : heroNames[heroRole(entry, image)] || 'Gallery image'}`,
       ),
       element('span', '', 'Private draft'),
     );
@@ -834,40 +851,48 @@ function renderPanel() {
     editLabel.append(edit);
     master.append(download, element('p', 'image-facts', masterFacts(image)), editLabel);
     const actions = element('div', 'card-actions');
-    const isHero = image.id === entry.heroImageId;
+    const role = heroRole(entry, image);
+    const two = entry.heroDarkImageId != null && entry.heroDarkImageId !== entry.heroImageId;
     const hero = action(
-      isHero ? '★ Hero · Clear' : '☆ Use as hero',
-      isHero ? `Clear hero image ${index + 1}` : `Use image ${index + 1} as hero`,
+      role ? '★ Hero · Clear' : '☆ Use as hero',
+      role ? `Clear hero image ${index + 1}` : `Use image ${index + 1} as hero`,
       () => {
-        entry.heroImageId = isHero ? null : image.id;
-        // A dark-background hero needs a hero; one image may fill both roles.
-        if (isHero) delete entry.heroDarkImageId;
+        if (role === 'light') entry.heroImageId = entry.heroDarkImageId;
+        if (role === 'only') entry.heroImageId = null;
+        if (role) delete entry.heroDarkImageId;
+        // A second hero starts on dark backgrounds; the first keeps light.
+        else if (entry.heroImageId && !two) entry.heroDarkImageId = image.id;
+        else entry.heroImageId = image.id;
         dirty = true;
         renderPanel();
         controls();
-        focusCard().querySelector('[aria-pressed]').focus();
+        focusCard().querySelector('[data-hero]').focus();
       },
     );
-    hero.setAttribute('aria-pressed', String(isHero));
-    const isDark = image.id === entry.heroDarkImageId;
-    const darkHero = action(
-      isDark ? '☾ Dark hero · Clear' : '☽ Use on dark backgrounds',
-      isDark
-        ? `Clear dark-background hero image ${index + 1}`
-        : `Use image ${index + 1} as hero on dark backgrounds`,
-      () => {
-        if (isDark) delete entry.heroDarkImageId;
-        else entry.heroDarkImageId = image.id;
+    hero.dataset.hero = '';
+    hero.setAttribute('aria-pressed', String(Boolean(role)));
+    // At most two heroes (controls() disables boundaries).
+    hero.dataset.boundary = String(!role && two);
+    // With two heroes, each says which background it is for; switching one swaps both.
+    const background = element('div', 'background-toggle');
+    background.setAttribute('role', 'group');
+    background.setAttribute('aria-label', `Background for hero image ${index + 1}`);
+    for (const [side, text] of [
+      ['light', '☀ Light'],
+      ['dark', '☾ Dark'],
+    ]) {
+      const button = action(text, `Use hero image ${index + 1} on ${side} backgrounds`, () => {
+        if (side === role) return;
+        [entry.heroImageId, entry.heroDarkImageId] = [entry.heroDarkImageId, entry.heroImageId];
         dirty = true;
         renderPanel();
         controls();
-        focusCard().querySelector('[data-dark-hero]').focus();
-      },
-    );
-    darkHero.dataset.darkHero = '';
-    darkHero.setAttribute('aria-pressed', String(isDark));
-    // Only once a hero is chosen; the hero itself may be chosen too (controls() disables boundaries).
-    darkHero.dataset.boundary = String(!entry.heroImageId);
+        focusCard().querySelector(`[data-background="${side}"]`).focus();
+      });
+      button.dataset.background = side;
+      button.setAttribute('aria-pressed', String(side === role));
+      background.append(button);
+    }
     const move = (neighbor) => {
       const to = entry.images.indexOf(neighbor);
       entry.images.splice(index, 1);
@@ -925,11 +950,10 @@ function renderPanel() {
         : `Keep image ${index + 1} as a private source master`,
       () => {
         image.archiveOnly = !image.archiveOnly;
-        if (entry.heroImageId === image.id) {
-          entry.heroImageId = null;
-          delete entry.heroDarkImageId;
-        }
-        if (entry.heroDarkImageId === image.id) delete entry.heroDarkImageId;
+        const role = heroRole(entry, image);
+        if (role === 'light') entry.heroImageId = entry.heroDarkImageId;
+        if (role === 'only') entry.heroImageId = null;
+        if (role) delete entry.heroDarkImageId;
         dirty = true;
         renderModels();
         renderPanel();
@@ -943,7 +967,11 @@ function renderPanel() {
     );
     toggle.dataset.galleryToggle = '';
     if (image.archiveOnly) actions.append(toggle, up, down, remove);
-    else actions.append(hero, darkHero, up, down, replaceLabel, toggle);
+    else {
+      actions.append(hero);
+      if (role === 'light' || role === 'dark') actions.append(background);
+      actions.append(up, down, replaceLabel, toggle);
+    }
     card.append(top, preview, master, fields, actions);
     container.append(card);
   });
