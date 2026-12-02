@@ -2,6 +2,14 @@
 // their saved order unless only one editor changed that order or membership.
 const equal = (left, right) => JSON.stringify(left) === JSON.stringify(right);
 const record = (value) => value !== null && typeof value === 'object' && !Array.isArray(value);
+// A model's heroes are one choice (none, one, or a light and a dark one), so they merge together:
+// merging the two ids separately could keep one tab's clear and drop the other's.
+const HEROES = ['heroImageId', 'heroDarkImageId'];
+const heroes = (model) => {
+  const hero = model?.heroImageId ?? null;
+  const dark = model?.heroDarkImageId ?? null;
+  return [hero, dark === hero ? null : dark];
+};
 
 export function reconcileDraft(base, local, saved) {
   const conflicts = [];
@@ -10,11 +18,19 @@ export function reconcileDraft(base, local, saved) {
     if (equal(theirs, before) || equal(ours, theirs)) return structuredClone(ours);
     if (record(before) && record(ours) && record(theirs)) {
       const result = {};
-      for (const key of new Set([
-        ...Object.keys(before),
-        ...Object.keys(ours),
-        ...Object.keys(theirs),
-      ])) {
+      const keys = new Set([...Object.keys(before), ...Object.keys(ours), ...Object.keys(theirs)]);
+      if (path.at(-2) === 'models' && HEROES.some((key) => keys.has(key))) {
+        const [beforeHeroes, ourHeroes, theirHeroes] = [before, ours, theirs].map(heroes);
+        let chosen;
+        if (equal(ourHeroes, beforeHeroes)) chosen = theirs;
+        else if (equal(theirHeroes, beforeHeroes) || equal(ourHeroes, theirHeroes)) chosen = ours;
+        else conflicts.push([...path, 'heroes'].join(' / '));
+        for (const key of HEROES) {
+          keys.delete(key);
+          if (chosen?.[key] !== undefined) result[key] = structuredClone(chosen[key]);
+        }
+      }
+      for (const key of keys) {
         const value = merge(before[key], ours[key], theirs[key], [...path, key]);
         if (value !== undefined) result[key] = value;
       }
