@@ -103,3 +103,53 @@ test('competing membership or order changes refuse instead of guessing order', (
   assert.equal(result.library, undefined);
   assert.match(result.conflicts[0], /order or membership/);
 });
+
+const twoHeroes = () => {
+  const base = draft();
+  base.models[0].heroDarkImageId = 'rear';
+  return base;
+};
+
+test('clearing a different hero in each of two tabs refuses instead of reporting a lost clear', () => {
+  const base = twoHeroes(),
+    local = structuredClone(base),
+    saved = structuredClone(base);
+  // The other tab cleared the light hero, leaving rear as the only hero.
+  saved.models[0].heroImageId = 'rear';
+  delete saved.models[0].heroDarkImageId;
+  // This tab cleared the dark hero.
+  delete local.models[0].heroDarkImageId;
+  const result = reconcileDraft(base, local, saved);
+  assert.equal(result.library, undefined);
+  assert.deepEqual(result.conflicts, ['models / vendor/panel / heroes']);
+});
+
+test('heroes chosen in one tab merge whole with other edits from another tab', () => {
+  const base = twoHeroes(),
+    local = structuredClone(base),
+    saved = structuredClone(base);
+  // This tab swapped light and dark; the other edited a caption and left the heroes alone.
+  local.models[0].heroImageId = 'rear';
+  local.models[0].heroDarkImageId = 'front';
+  image(saved).alt = 'New caption';
+  let result = reconcileDraft(base, local, saved);
+  assert.deepEqual(result.conflicts, []);
+  assert.equal(result.library.models[0].heroImageId, 'rear');
+  assert.equal(result.library.models[0].heroDarkImageId, 'front');
+  assert.equal(image(result.library).alt, 'New caption');
+  // The other way round: the saved clear survives a stale tab that only edited a caption.
+  const stale = structuredClone(base);
+  image(stale).alt = 'Stale caption';
+  const cleared = structuredClone(base);
+  delete cleared.models[0].heroDarkImageId;
+  result = reconcileDraft(base, stale, cleared);
+  assert.deepEqual(result.conflicts, []);
+  assert.equal('heroDarkImageId' in result.library.models[0], false);
+  assert.equal(result.library.models[0].heroImageId, 'front');
+  // Both tabs making the same choice converge, and an older same-id draft reads as one hero.
+  const legacy = structuredClone(base);
+  legacy.models[0].heroDarkImageId = 'front';
+  const single = structuredClone(base);
+  delete single.models[0].heroDarkImageId;
+  assert.deepEqual(reconcileDraft(base, legacy, single).conflicts, []);
+});
