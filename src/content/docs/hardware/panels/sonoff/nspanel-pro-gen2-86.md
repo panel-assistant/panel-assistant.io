@@ -6,7 +6,7 @@ model: NSPanel Pro Gen2 86
 soc: Rockchip RK3326-S
 android: '11'
 screen: 3.95 in, 480 × 480
-support: Untested
+support: Owner report only
 root: Yes, userdebug build with su (owner report)
 webview_ships_with: '131.0.6778.200 on two owner units; whether that is stock is not established'
 webview_can_reach: 'Not established for this model'
@@ -87,4 +87,4 @@ On 1.0.6, guided proximity setup could not be completed on either unit after the
 
 ## What carries over from the 86P
 
-Sonoff ships the Gen2 and the original panels on one firmware version line: release 4.7.0 covers both. Installation, the dashboard, screen control and the shared NSPanel Pro behaviour are expected to work as on the 86P, but that has not been confirmed on a Gen2; the Android version, the sensor chip and the touch controller differ, as listed above.
+Sonoff ships the Gen2 and the original panels on one firmware version line: release 4.7.0 covers both. Before panel app 1.0.5 the panel app's NSPanel Pro profile matched on the RK3326 board name, so installation, the dashboard, screen control and the shared NSPanel Pro behaviour work as on the 86P, and an owner has confirmed this on a Gen2. From 1.0.5 the Gen2 has its own profile, which adds the relays. The Android version, the sensor chip and the touch controller differ from the 86P, as listed above.
