@@ -1,8 +1,11 @@
 // Private drafts stay private; an explicit per-model action publishes verified web renditions.
 import {
   HERO_ROLES,
+  ICON_ROLES,
+  ICON_SIZE,
   PublicationError,
-  heroRoles,
+  iconKey,
+  pictureRoles,
   publicationObject,
   publishModel,
   renditionDetails,
@@ -464,6 +467,58 @@ async function upload(request, store) {
   return json(image, 201);
 }
 
+// A square icon for an image already uploaded, made in the browser from its large rendition when
+// the image first takes an icon role. Stored beside its other derivatives; the first one wins.
+async function uploadIcon(request, store) {
+  const contentType = request.headers.get('content-type') ?? '';
+  check(contentType.startsWith('multipart/form-data;'), 'Use multipart/form-data.', 415);
+  const body = await readBytes(request.body, 6 * MiB);
+  let form;
+  try {
+    form = await new Response(body, { headers: { 'content-type': contentType } }).formData();
+  } catch {
+    throw new Problem(400, 'Invalid multipart upload.');
+  }
+  const sha256 = form.get('sha256');
+  check(typeof sha256 === 'string' && hashPattern.test(sha256), 'Invalid original hash.');
+  let master = null;
+  for (const extension of ['jpg', 'png', 'webp', 'jxl'])
+    master ??= await store.head(`originals/${sha256}.${extension}`);
+  check(master?.customMetadata?.sha256 === sha256, 'Upload the original first.', 404);
+  const file = form.get('icon');
+  check(file && typeof file.arrayBuffer === 'function' && file.size > 0, 'Missing icon file.');
+  check(file.size <= 5 * MiB, 'icon file is too large.', 413);
+  const part = sanitizeRendition(new Uint8Array(await file.arrayBuffer()));
+  check(
+    ['webp', 'png'].includes(part.extension) &&
+      part.width === part.height &&
+      part.width <= ICON_SIZE,
+    `An icon must be a square WebP or PNG of at most ${ICON_SIZE} pixels.`,
+  );
+  const key = `derivatives/${sha256}/v1/icon.${part.extension}`;
+  const saved = await store.put(key, part.bytes, {
+    httpMetadata: { contentType: `image/${part.extension}` },
+    customMetadata: {
+      sha256: await digest(part.bytes),
+      width: String(part.width),
+      height: String(part.height),
+      extension: part.extension,
+    },
+    onlyIf: { etagDoesNotMatch: '*' },
+  });
+  if (!saved) {
+    const existing = await store.head(key);
+    check(validIcon(existing), 'Stored icon metadata is invalid.', 409);
+  }
+  return json({ icon: key }, 201);
+}
+const validIcon = (object) =>
+  object &&
+  ['webp', 'png'].includes(object.customMetadata?.extension) &&
+  Number(object.customMetadata.width) > 0 &&
+  Number(object.customMetadata.width) === Number(object.customMetadata.height) &&
+  Number(object.customMetadata.width) <= ICON_SIZE;
+
 const canonical = (value) =>
   JSON.stringify(value, (_, item) =>
     item && typeof item === 'object' && !Array.isArray(item)
@@ -526,7 +581,9 @@ async function validateLibrary(input, old, store) {
               (extension) =>
                 delivery[name] === `derivatives/${original.sha256}/v1/${name}.${extension}`,
             ),
-          ),
+          ) &&
+          Object.keys(delivery).every((name) => ['thumb', 'large', 'icon'].includes(name)) &&
+          (delivery.icon === undefined || iconKey(original.sha256).test(delivery.icon)),
         'Invalid derivative keys.',
       );
       const history = candidate.history ?? [];
@@ -535,11 +592,14 @@ async function validateLibrary(input, old, store) {
         'Invalid image history.',
       );
       const existing = previous.get(candidate.id);
+      // An existing image may gain a square icon; its other renditions never change.
+      const gainsIcon = delivery.icon !== undefined && existing?.image.delivery?.icon === undefined;
       if (existing) {
+        const { icon: _, ...renditions } = delivery;
         check(
           existing.model === model.id &&
             canonical(existing.image.original) === canonical(original) &&
-            canonical(existing.image.delivery) === canonical(delivery) &&
+            canonical(gainsIcon ? renditions : delivery) === canonical(existing.image.delivery) &&
             canonical(existing.image.history ?? []) === canonical(history),
           'Existing image originals and history are immutable; upload a replacement with a new ID.',
           409,
@@ -577,6 +637,8 @@ async function validateLibrary(input, old, store) {
           );
         }
       }
+      if (gainsIcon)
+        check(validIcon(await store.head(delivery.icon)), 'The square icon has not been uploaded.');
       check(
         ['pending', 'reviewed'].includes(candidate.review ?? 'pending'),
         'Invalid review status.',
@@ -595,25 +657,35 @@ async function validateLibrary(input, old, store) {
         ...(candidate.archiveOnly === undefined ? {} : { archiveOnly: candidate.archiveOnly }),
       });
     }
-    for (const role of HERO_ROLES) {
+    for (const role of [...HERO_ROLES, ...ICON_ROLES]) {
       const hero = model[role];
       check(
         hero === undefined ||
           hero === null ||
           (typeof hero === 'string' &&
             images.some((image) => image.id === hero && !image.archiveOnly)),
-        'Hero image must belong to this model’s gallery; clear the hero before archiving or removing its image.',
+        'Hero and icon images must belong to this model’s gallery; clear the role before archiving or removing its image.',
       );
     }
     check(
       model.heroDarkImageId == null || model.heroImageId != null,
       'A dark-background hero needs a default hero; clear the dark hero first.',
     );
+    for (const role of ICON_ROLES)
+      check(
+        model[role] == null ||
+          images.some((image) => image.id === model[role] && image.delivery.icon),
+        'An icon image has no square icon.',
+      );
+    check(
+      model.iconDarkImageId == null || model.iconImageId != null,
+      'A dark-background icon needs a default icon; clear the dark icon first.',
+    );
     models.push({
       id: model.id,
       title,
       images,
-      ...heroRoles(model),
+      ...pictureRoles(model),
     });
   }
   return models;
@@ -643,6 +715,8 @@ async function api(request, url, store, publicStore) {
   }
   if (url.pathname === '/admin/api/upload' && request.method === 'POST')
     return upload(request, store);
+  if (url.pathname === '/admin/api/icon' && request.method === 'POST')
+    return uploadIcon(request, store);
   if (url.pathname === '/admin/api/library' || url.pathname === '/admin/api/export') {
     const { object, library } = await libraryObject(store);
     if (request.method === 'GET')

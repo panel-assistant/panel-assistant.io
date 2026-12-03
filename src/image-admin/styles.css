@@ -445,6 +445,20 @@ main {
 .background-toggle {
   display: inline-flex;
 }
+.role-pair {
+  display: inline-flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 0.4rem;
+}
+.icon-preview {
+  width: 2rem;
+  height: 2rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: repeating-conic-gradient(var(--border) 0 25%, transparent 0 50%) 0 0 / 8px 8px;
+  object-fit: contain;
+}
 .card-actions .background-toggle button:first-child {
   border-radius: 6px 0 0 6px;
 }

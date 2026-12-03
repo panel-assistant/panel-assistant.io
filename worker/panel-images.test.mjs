@@ -183,3 +183,70 @@ test('every address that carries picture slots is routed to the Worker before th
       );
     }
 });
+
+test('a list picture is the published icon when the model has one', async () => {
+  const originalRewriter = globalThis.HTMLRewriter;
+  const asset = (letter) =>
+    `https://assets.panel-assistant.io/published-images/${letter.repeat(64)}.webp`;
+  const model = {
+    id: 'vendor/panel',
+    heroImageId: 'front',
+    iconImageId: 'front',
+    images: [
+      {
+        id: 'front',
+        alt: 'Front',
+        credit: '',
+        thumb: asset('a'),
+        large: asset('b'),
+        icon: asset('c'),
+      },
+    ],
+  };
+  const replacements = new Map();
+  globalThis.HTMLRewriter = class {
+    on(_selector, handler) {
+      this.handler = handler;
+      return this;
+    }
+    transform(response) {
+      for (const slot of ['tile', 'thumbnail']) {
+        const attributes = {
+          'data-panel-images': slot,
+          'data-panel-model': model.id,
+          'data-panel-href': '/hardware/panels/vendor/panel/',
+          'data-panel-alt': 'Panel',
+        };
+        this.handler.element({
+          getAttribute: (name) => attributes[name] ?? null,
+          setInnerContent: (html) => replacements.set(slot, html),
+        });
+      }
+      return response;
+    }
+  };
+  const serve = (published) =>
+    handlePanelImages(new Request('https://example.com/hardware/'), {
+      ASSETS: {
+        fetch: async () =>
+          new Response('<main>Empty slots</main>', { headers: { 'content-type': 'text/html' } }),
+      },
+      PUBLIC_IMAGES: {
+        get: async () => ({
+          text: async () => JSON.stringify({ revision: 'r1', models: [published] }),
+        }),
+      },
+    });
+  try {
+    await serve(model);
+    assert.ok(replacements.get('tile').includes(`src="${asset('c')}"`));
+    assert.ok(replacements.get('thumbnail').includes(`src="${asset('c')}"`));
+    // An icon off the asset host disqualifies the model, as a bad rendition does.
+    replacements.clear();
+    await serve({ ...model, images: [{ ...model.images[0], icon: 'https://example.com/x.webp' }] });
+    assert.equal(replacements.size, 0);
+  } finally {
+    if (originalRewriter === undefined) delete globalThis.HTMLRewriter;
+    else globalThis.HTMLRewriter = originalRewriter;
+  }
+});

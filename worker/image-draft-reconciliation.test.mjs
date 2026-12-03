@@ -153,3 +153,27 @@ test('heroes chosen in one tab merge whole with other edits from another tab', (
   delete single.models[0].heroDarkImageId;
   assert.deepEqual(reconcileDraft(base, legacy, single).conflicts, []);
 });
+
+test('icons merge as one choice, apart from the heroes', () => {
+  const base = draft();
+  base.models[0].iconImageId = 'front';
+  base.models[0].iconDarkImageId = 'rear';
+  const local = structuredClone(base),
+    saved = structuredClone(base);
+  saved.models[0].iconImageId = 'rear';
+  delete saved.models[0].iconDarkImageId;
+  delete local.models[0].iconDarkImageId;
+  const result = reconcileDraft(base, local, saved);
+  assert.equal(result.library, undefined);
+  assert.deepEqual(result.conflicts, ['models / vendor/panel / icons']);
+  // An icon swap in one tab and a hero choice in the other both survive.
+  const icons = structuredClone(base),
+    heroes = structuredClone(base);
+  [icons.models[0].iconImageId, icons.models[0].iconDarkImageId] = ['rear', 'front'];
+  heroes.models[0].heroDarkImageId = 'rear';
+  const merged = reconcileDraft(base, icons, heroes);
+  assert.deepEqual(merged.conflicts, []);
+  assert.equal(merged.library.models[0].iconImageId, 'rear');
+  assert.equal(merged.library.models[0].iconDarkImageId, 'front');
+  assert.equal(merged.library.models[0].heroDarkImageId, 'rear');
+});

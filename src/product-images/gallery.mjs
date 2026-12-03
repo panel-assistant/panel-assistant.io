@@ -22,7 +22,9 @@ function images(model) {
     if (!image || typeof image !== 'object') return [];
     const thumb = publicUrl(image.thumb);
     if (!thumb) return [];
-    return [{ ...image, thumb, large: publicUrl(image.large) || thumb }];
+    return [
+      { ...image, thumb, large: publicUrl(image.large) || thumb, icon: publicUrl(image.icon) },
+    ];
   });
 }
 
@@ -79,9 +81,19 @@ export function renderGallery(model) {
   return `<figure class="hardware-photos not-content"><ul>${thumbnails}</ul></figure><dialog class="photo-viewer"><button type="button" class="photo-viewer-close" data-close-photo aria-label="Close">✕</button>${navigation('prev', 'Previous photo', '‹')}<img class="photo-viewer-img" alt=""><p class="photo-viewer-caption"></p><div class="photo-viewer-credits">${credits}</div>${navigation('next', 'Next photo', '›')}</dialog>`;
 }
 
+// A small square picture: the model's icon for this background, else its hero, else its first
+// image. An icon is square (the image manager makes it at most 448 pixels).
+function smallPicture(model, photos, dark = false) {
+  const icon =
+    (dark && photos[heroIndex(model, photos, 'iconDarkImageId')]) ||
+    photos[heroIndex(model, photos, 'iconImageId')];
+  if (icon?.icon) return { ...icon, thumb: icon.icon, width: 448, height: 448 };
+  return photos[heroIndex(model, photos)] || photos[0];
+}
+
 export function renderThumbnail(model, href) {
   const photos = images(model);
-  const photo = photos[heroIndex(model, photos)] || photos[0];
+  const photo = smallPicture(model, photos);
   if (!photo || typeof href !== 'string') return '';
   let target;
   try {
@@ -91,17 +103,24 @@ export function renderThumbnail(model, href) {
   }
   if (!['https:', 'http:'].includes(target.protocol) || target.username || target.password)
     return '';
-  return `<a href="${escape(href)}" tabindex="-1" aria-hidden="true"><img src="${escape(photo.thumb)}" alt="" loading="lazy" width="48" height="48"></a>`;
+  // A dark-background icon shows only on the dark theme, as the dark hero does.
+  const dark = smallPicture(model, photos, true);
+  const image = (picture, theme = '') =>
+    `<img${theme ? ` class="panel-icon-${theme}"` : ''} src="${escape(picture.thumb)}" alt="" loading="lazy" width="48" height="48">`;
+  const pictures =
+    dark.thumb === photo.thumb ? image(photo) : image(photo, 'light') + image(dark, 'dark');
+  return `<a href="${escape(href)}" tabindex="-1" aria-hidden="true">${pictures}</a>`;
 }
 
 /**
- * One picture for a model in a list of panels: the chosen hero, else the first image. The caller
+ * One picture for a model in a list of panels: its icon, else the chosen hero, else the first
+ * image. The tile is light grey on both themes, so it takes the light-background icon. The caller
  * names the panel in `alt`, because a photo's own caption describes the shot, not the product.
  * Empty when the model has no image, so the slot's own placeholder shows.
  */
 export function renderTile(model, alt) {
   const photos = images(model);
-  const photo = photos[heroIndex(model, photos)] || photos[0];
+  const photo = smallPicture(model, photos);
   if (!photo) return '';
   const size = (value) => (Number.isInteger(value) && value > 0 ? value : 0);
   const [width, height] = [size(photo.width), size(photo.height)];

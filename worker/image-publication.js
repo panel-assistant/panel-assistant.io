@@ -24,10 +24,16 @@ const check = (condition, message, status) => {
 // heroImageId is the default hero (light backgrounds); heroDarkImageId is an optional hero for
 // dark backgrounds. Readers that know only heroImageId keep working.
 export const HERO_ROLES = ['heroImageId', 'heroDarkImageId'];
-export const heroRoles = (model) =>
+// The same pair for the square icon (iconImageId on light backgrounds, iconDarkImageId on dark).
+// An icon-role image carries an `icon` derivative: a square of at most ICON_SIZE pixels.
+export const ICON_ROLES = ['iconImageId', 'iconDarkImageId'];
+export const ICON_SIZE = 512;
+export const ROLES = [...HERO_ROLES, ...ICON_ROLES];
+export const pictureRoles = (model) =>
   Object.fromEntries(
-    HERO_ROLES.filter((role) => model[role] !== undefined).map((role) => [role, model[role]]),
+    ROLES.filter((role) => model[role] !== undefined).map((role) => [role, model[role]]),
   );
+export const iconKey = (sha256) => new RegExp(`^derivatives/${sha256}/v1/icon\\.(webp|png)$`);
 export const modelHash = (model) => digest(encoder.encode(JSON.stringify(model)));
 
 export async function publicationObject(store) {
@@ -305,18 +311,32 @@ function validateModel(model) {
         ),
       'Invalid saved image identity.',
     );
+    check(
+      image.delivery.icon === undefined || iconKey(image.original.sha256).test(image.delivery.icon),
+      'Invalid saved icon.',
+    );
     sourcePage(image.source?.page);
   }
-  for (const role of HERO_ROLES)
+  for (const role of ROLES)
     check(
       model[role] === undefined ||
         model[role] === null ||
         (typeof model[role] === 'string' && ids.has(model[role])),
-      'Hero image must belong to this model.',
+      'Hero and icon images must belong to this model.',
+    );
+  for (const role of ICON_ROLES)
+    check(
+      model[role] == null ||
+        model.images.some((image) => image.id === model[role] && image.delivery.icon),
+      'An icon image has no square icon.',
     );
   check(
     model.heroDarkImageId == null || model.heroImageId != null,
     'A dark-background hero needs a default hero.',
+  );
+  check(
+    model.iconDarkImageId == null || model.iconImageId != null,
+    'A dark-background icon needs a default icon.',
   );
 }
 
@@ -338,10 +358,12 @@ async function copyDerivative(privateStore, publicStore, image, name) {
       image.delivery[name].endsWith(`.${dimensions.extension}`) &&
       Number(object.customMetadata.width) === dimensions.width &&
       Number(object.customMetadata.height) === dimensions.height &&
-      Math.max(dimensions.width, dimensions.height) <= (name === 'thumb' ? 480 : 2400) &&
-      Math.max(dimensions.width, dimensions.height) <=
-        Math.max(image.original.width, image.original.height),
-    'A saved derivative does not match its verified metadata.',
+      (name === 'icon'
+        ? dimensions.width === dimensions.height && dimensions.width <= ICON_SIZE
+        : Math.max(dimensions.width, dimensions.height) <= (name === 'thumb' ? 480 : 2400) &&
+          Math.max(dimensions.width, dimensions.height) <=
+            Math.max(image.original.width, image.original.height)) &&
+      'A saved derivative does not match its verified metadata.',
   );
   const key = `published-images/${sha}.${dimensions.extension}`;
   const saved = await publicStore.put(key, bytes, {
@@ -420,14 +442,19 @@ export async function publishModel(input, privateStore, publicStore) {
     title: model.title,
     draftRevision: library.revision,
     draftHash: await modelHash(model),
-    ...heroRoles(model),
+    ...pictureRoles(model),
     images: [],
   };
+  // Only the (at most two) icon-role images publish their icon.
+  const icons = new Set(ICON_ROLES.map((role) => model[role]).filter(Boolean));
   // Sequential processing keeps memory bounded to one derivative (at most 5 MiB) plus metadata.
-  // At most 100 images use fewer than 610 R2 operations, including immutable-object collisions.
+  // At most 100 images and two icons use fewer than 620 R2 operations, including collisions.
   for (const image of gallery.images) {
     const thumb = await copyDerivative(privateStore, publicStore, image, 'thumb');
     const large = await copyDerivative(privateStore, publicStore, image, 'large');
+    const icon = icons.has(image.id)
+      ? await copyDerivative(privateStore, publicStore, image, 'icon')
+      : null;
     const source = sourcePage(image.source?.page);
     publishedModel.images.push({
       id: image.id,
@@ -436,6 +463,7 @@ export async function publishModel(input, privateStore, publicStore) {
       ...(source ? { source } : {}),
       thumb: thumb.url,
       large: large.url,
+      ...(icon ? { icon: icon.url } : {}),
       width: large.width,
       height: large.height,
     });

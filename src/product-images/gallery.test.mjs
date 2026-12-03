@@ -135,3 +135,33 @@ test('a list picture is the chosen hero, named by the caller, and nothing when t
     /^<img src="[^"]+" alt="&quot;&gt;&lt;script&gt;" loading="lazy" decoding="async">$/,
   );
 });
+
+test('small list pictures prefer the icon for their background, and fall back to the hero', () => {
+  const icon = (photo) => ({ ...photo, icon: `https://assets.example/${photo.id}-icon.webp` });
+  const model = {
+    images: [icon(front), icon(rear)],
+    heroImageId: 'front',
+    iconImageId: 'rear',
+    iconDarkImageId: 'front',
+  };
+  const tile = renderTile(model, 'Example panel');
+  assert.match(tile, /src="https:\/\/assets.example\/rear-icon.webp"/);
+  assert.match(tile, /width="448" height="448"/);
+  assert.doesNotMatch(tile, /front-icon/, 'the tile is light on both themes');
+  const thumbnail = renderThumbnail(model, '/hardware/panels/vendor/model/');
+  assert.match(
+    thumbnail,
+    /class="panel-icon-light" src="https:\/\/assets.example\/rear-icon.webp"/,
+  );
+  assert.match(
+    thumbnail,
+    /class="panel-icon-dark" src="https:\/\/assets.example\/front-icon.webp"/,
+  );
+  // One icon serves both themes; no icon falls back to the hero; an unsafe icon URL is ignored.
+  const single = renderThumbnail({ ...model, iconDarkImageId: undefined }, '/x/');
+  assert.doesNotMatch(single, /panel-icon/);
+  assert.match(single, /rear-icon/);
+  assert.match(renderTile({ ...model, iconImageId: undefined }, 'x'), /front-small.webp/);
+  const unsafe = { ...model, images: [front, { ...rear, icon: 'javascript:alert(1)' }] };
+  assert.match(renderTile(unsafe, 'x'), /front-small.webp/);
+});

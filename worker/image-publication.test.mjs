@@ -139,6 +139,21 @@ function fixture() {
     assert.equal(response.status, 201, await response.clone().text());
     return response.json();
   };
+  const uploadIcon = async (sha256, icon) => {
+    const form = new FormData();
+    form.set('sha256', sha256);
+    form.set('icon', new Blob([icon]), 'icon.webp');
+    const response = await worker.fetch(
+      new Request(`${ORIGIN}/images/api/icon`, {
+        method: 'POST',
+        headers: { cookie, origin: ORIGIN },
+        body: form,
+      }),
+      env,
+    );
+    assert.equal(response.status, 201, await response.clone().text());
+    return (await response.json()).icon;
+  };
   const save = async (library) => {
     const response = await send('library', library, { method: 'PUT' });
     assert.equal(response.status, 200, await response.clone().text());
@@ -158,7 +173,7 @@ function fixture() {
   };
   const publish = (library, publishedRevision = null, modelId = 'vendor/panel') =>
     send('publish', { modelId, draftRevision: library.revision, publishedRevision });
-  return { env, send, login, upload, save, prepare, publish };
+  return { env, send, login, upload, uploadIcon, save, prepare, publish };
 }
 
 test('selected publication preserves exact alpha renditions and exposes ordered credits without private masters or provenance', async () => {
@@ -403,6 +418,36 @@ test('one image may be both the hero and the dark-background hero', async () => 
   const model = (await response.json()).models[0];
   assert.equal(model.heroImageId, 'front');
   assert.equal(model.heroDarkImageId, 'front');
+});
+
+test('icon roles publish the square icon of their images only, and may share one image', async () => {
+  const f = fixture(),
+    library = await f.prepare();
+  const square = await sharp({
+    create: { width: 448, height: 448, channels: 4, background: '#0000' },
+  })
+    .webp()
+    .toBuffer();
+  const icon = await f.uploadIcon(library.models[0].images[1].original.sha256, square);
+  // Both test images share one original, so both may carry its icon; only role holders publish it.
+  library.models[0].images[0].delivery.icon = icon;
+  library.models[0].images[1].delivery.icon = icon;
+  library.models[0].iconImageId = 'front';
+  library.models[0].iconDarkImageId = 'front';
+  const response = await f.publish(await f.save(library));
+  assert.equal(response.status, 200, await response.clone().text());
+  const model = (await response.json()).models[0];
+  assert.equal(model.iconImageId, 'front');
+  assert.equal(model.iconDarkImageId, 'front');
+  const [rear, front] = model.images;
+  assert.equal(rear.icon, undefined, 'an image without an icon role publishes no icon');
+  assert.match(
+    front.icon,
+    /^https:\/\/assets\.panel-assistant\.io\/published-images\/[0-9a-f]{64}\.webp$/,
+  );
+  const key = new URL(front.icon).pathname.slice(1);
+  const published = await sharp(Buffer.from(f.env.PUBLIC_IMAGES.objects.get(key).bytes)).metadata();
+  assert.deepEqual([published.width, published.height], [448, 448]);
 });
 
 test('publishing a source-only product clears its public gallery while retaining all private masters', async () => {

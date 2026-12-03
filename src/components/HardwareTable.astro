@@ -102,6 +102,15 @@ const rows = panels.map((p) => {
     width: 3rem;
     padding-inline-end: 0;
   }
+  /* The picture keeps its square: a wide table otherwise squeezes it to a sliver. No display
+     rule here, so the light and dark icons can hide each other (gallery.css). */
+  .hardware-table .thumb-cell :global(img) {
+    width: 3rem;
+    max-width: none;
+    height: 3rem;
+    object-fit: contain;
+    vertical-align: middle;
+  }
   .sr-only {
     position: absolute;
     width: 1px;

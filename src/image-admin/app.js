@@ -94,6 +94,8 @@ function publicFields(entry, published = false) {
     title: entry.title,
     hero: entry.heroImageId ?? null,
     heroDark: entry.heroDarkImageId ?? null,
+    icon: entry.iconImageId ?? null,
+    iconDark: entry.iconDarkImageId ?? null,
     images: entry.images
       .filter((image) => published || !image.archiveOnly)
       .map((image) => ({
@@ -204,13 +206,9 @@ function reviewPublication() {
   };
   $('publish-model').textContent = entry.title;
   const images = entry.images.filter((image) => !image.archiveOnly);
-  const hero = images.findIndex(
-    (image) => heroRole(entry, image) === 'only' || heroRole(entry, image) === 'light',
-  );
-  const dark = images.findIndex((image) => heroRole(entry, image) === 'dark');
   const sources = entry.images.length - images.length;
   $('publish-summary').textContent =
-    `${images.length} ${images.length === 1 ? 'image' : 'images'} in the order below. ${hero < 0 ? 'No hero image selected.' : dark < 0 ? `Image ${hero + 1} is the hero.` : `Image ${hero + 1} is the hero on light backgrounds and image ${dark + 1} on dark backgrounds.`} ${sources} source ${sources === 1 ? 'master stays' : 'masters stay'} private and excluded.${images.length ? '' : ' Publishing this empty selection removes all public images for this panel.'}`;
+    `${images.length} ${images.length === 1 ? 'image' : 'images'} in the order below. ${roleSummary(entry, images, 'hero', 'No hero image selected.')} ${roleSummary(entry, images, 'icon', 'No icon selected; small tiles show the hero.')} ${sources} source ${sources === 1 ? 'master stays' : 'masters stay'} private and excluded.${images.length ? '' : ' Publishing this empty selection removes all public images for this panel.'}`;
   $('publish-images').replaceChildren(
     ...images.map((image, index) => {
       const card = element('li', 'publish-image');
@@ -223,7 +221,7 @@ function reviewPublication() {
         element(
           'h3',
           '',
-          `Image ${index + 1}${heroRole(entry, image) ? ` · ${heroNames[heroRole(entry, image)]}` : ''}`,
+          `Image ${index + 1}${roleLabel(entry, image) ? ` · ${roleLabel(entry, image)}` : ''}`,
         ),
         element('p', '', image.alt || 'No caption recorded.'),
         element('p', '', `Credit: ${image.credit || 'Not recorded'}`),
@@ -574,8 +572,10 @@ function renderAllImages() {
       card.dataset.modelId = entry.id;
       const role = image.archiveOnly
         ? 'Source master'
-        : { only: 'Hero', light: 'Hero · light', dark: 'Hero · dark' }[heroRole(entry, image)] ||
-          'Gallery';
+        : Object.keys(ROLES)
+            .map((kind) => shortRoleNames[kind][pictureRole(entry, image, kind)])
+            .filter(Boolean)
+            .join(' + ') || 'Gallery';
       const top = element('div', 'image-top');
       top.append(element('span', 'thumbnail-label', role));
       const preview = action('', `Preview ${image.alt || image.id} · ${entry.title}`, () =>
@@ -642,19 +642,129 @@ function action(text, label, callback) {
 
 // A model has no hero, one hero (shown on light and dark backgrounds) or two heroes, one for
 // light backgrounds (heroImageId) and one for dark (heroDarkImageId). A dark id equal to the hero
-// id, as older drafts may hold, is one hero.
-function heroRole(entry, image) {
-  const two = entry.heroDarkImageId != null && entry.heroDarkImageId !== entry.heroImageId;
-  if (image.id === entry.heroImageId) return two ? 'light' : 'only';
-  if (two && entry.heroImageId != null && image.id === entry.heroDarkImageId) return 'dark';
+// id, as older drafts may hold, is one hero. Icons, the square pictures for small tiles, follow
+// the same rule with iconImageId and iconDarkImageId; an icon image carries a square rendition.
+const ROLES = {
+  hero: { light: 'heroImageId', dark: 'heroDarkImageId' },
+  icon: { light: 'iconImageId', dark: 'iconDarkImageId' },
+};
+const twoOf = (entry, kind) =>
+  entry[ROLES[kind].dark] != null && entry[ROLES[kind].dark] !== entry[ROLES[kind].light];
+function pictureRole(entry, image, kind) {
+  const { light, dark } = ROLES[kind];
+  if (image.id === entry[light]) return twoOf(entry, kind) ? 'light' : 'only';
+  if (twoOf(entry, kind) && entry[light] != null && image.id === entry[dark]) return 'dark';
   return null;
 }
-
-const heroNames = {
-  only: 'Hero image',
-  light: 'Hero · light backgrounds',
-  dark: 'Hero · dark backgrounds',
+const heroRole = (entry, image) => pictureRole(entry, image, 'hero');
+// Clearing the light one leaves the dark one as the only one.
+function clearRole(entry, image, kind) {
+  const { light, dark } = ROLES[kind];
+  const role = pictureRole(entry, image, kind);
+  if (role === 'light') entry[light] = entry[dark];
+  if (role === 'only') entry[light] = null;
+  if (role) delete entry[dark];
+}
+// A second one starts on dark backgrounds; the first keeps light.
+function addRole(entry, image, kind) {
+  const { light, dark } = ROLES[kind];
+  if (entry[light] && !twoOf(entry, kind)) entry[dark] = image.id;
+  else entry[light] = image.id;
+}
+const roleNames = {
+  hero: { only: 'Hero image', light: 'Hero · light backgrounds', dark: 'Hero · dark backgrounds' },
+  icon: { only: 'Icon', light: 'Icon · light backgrounds', dark: 'Icon · dark backgrounds' },
 };
+const shortRoleNames = {
+  hero: { only: 'Hero', light: 'Hero · light', dark: 'Hero · dark' },
+  icon: { only: 'Icon', light: 'Icon · light', dark: 'Icon · dark' },
+};
+const roleLabel = (entry, image) =>
+  Object.keys(ROLES)
+    .map((kind) => roleNames[kind][pictureRole(entry, image, kind)])
+    .filter(Boolean)
+    .join(' + ');
+function roleSummary(entry, images, kind, none) {
+  const name = kind === 'hero' ? 'hero' : 'icon';
+  const first = images.findIndex((image) =>
+    ['only', 'light'].includes(pictureRole(entry, image, kind)),
+  );
+  const dark = images.findIndex((image) => pictureRole(entry, image, kind) === 'dark');
+  if (first < 0) return none;
+  return dark < 0
+    ? `Image ${first + 1} is the ${name}.`
+    : `Image ${first + 1} is the ${name} on light backgrounds and image ${dark + 1} on dark backgrounds.`;
+}
+
+// The icon is the whole product, centred on a transparent square: transparent edges are trimmed
+// and the longer side fills it. Made once per image from its large rendition, in this browser.
+const ICON_EDGE = 448;
+async function squareIcon(image) {
+  const response = await fetch(fileUrl(image.delivery.large), { credentials: 'same-origin' });
+  if (!response.ok) throw new Error('Could not read this picture to make its icon.');
+  const bitmap = await createImageBitmap(await response.blob());
+  const { width, height } = bitmap;
+  const scan = document.createElement('canvas');
+  scan.width = width;
+  scan.height = height;
+  const scanContext = scan.getContext('2d', { willReadFrequently: true });
+  scanContext.drawImage(bitmap, 0, 0);
+  const { data } = scanContext.getImageData(0, 0, width, height);
+  let [left, top, right, bottom] = [width, height, -1, -1];
+  for (let y = 0; y < height; y++)
+    for (let x = 0; x < width; x++)
+      if (data[(y * width + x) * 4 + 3] > 8) {
+        if (x < left) left = x;
+        if (x > right) right = x;
+        if (y < top) top = y;
+        if (y > bottom) bottom = y;
+      }
+  if (right < 0) [left, top, right, bottom] = [0, 0, width - 1, height - 1];
+  const [w, h] = [right - left + 1, bottom - top + 1];
+  const side = Math.max(w, h);
+  const edge = Math.min(ICON_EDGE, side);
+  const scale = edge / side;
+  const canvas = document.createElement('canvas');
+  canvas.width = canvas.height = edge;
+  canvas
+    .getContext('2d')
+    .drawImage(
+      bitmap,
+      left,
+      top,
+      w,
+      h,
+      (edge - w * scale) / 2,
+      (edge - h * scale) / 2,
+      w * scale,
+      h * scale,
+    );
+  bitmap.close();
+  const toBlob = (type) =>
+    new Promise((resolve) => {
+      try {
+        canvas.toBlob(resolve, type, 0.9);
+      } catch {
+        resolve(null);
+      }
+    });
+  let blob = await toBlob('image/webp');
+  if (!blob || blob.type !== 'image/webp' || blob.size === 0) blob = await toBlob('image/png');
+  if (!blob || (blob.type !== 'image/png' && blob.type !== 'image/webp'))
+    throw new Error('This browser could not prepare a WebP or PNG icon.');
+  return blob;
+}
+async function ensureIcon(image) {
+  if (image.delivery.icon) return;
+  const blob = await squareIcon(image);
+  const form = new FormData();
+  form.append('sha256', image.original.sha256);
+  form.append('icon', blob, `icon.${blob.type === 'image/png' ? 'png' : 'webp'}`);
+  const { icon } = await api('api/icon', { method: 'POST', body: form });
+  if (typeof icon !== 'string' || !icon.startsWith(`derivatives/${image.original.sha256}/`))
+    throw new Error('The icon response was incomplete. Reload before trying again.');
+  image.delivery.icon = icon;
+}
 
 function sourceSelectionControls() {
   const sources = model()?.images.filter((image) => image.archiveOnly) ?? [];
@@ -717,12 +827,23 @@ function renderPanel() {
     ['only', 'light'].includes(heroRole(entry, image)),
   );
   const darkIndex = gallery.findIndex((image) => heroRole(entry, image) === 'dark');
-  $('hero-status').textContent =
+  const iconIndex = gallery.findIndex((image) =>
+    ['only', 'light'].includes(pictureRole(entry, image, 'icon')),
+  );
+  const darkIconIndex = gallery.findIndex((image) => pictureRole(entry, image, 'icon') === 'dark');
+  $('hero-status').textContent = `${
     heroIndex < 0
       ? 'No hero selected. Choose the image that best represents this product.'
       : darkIndex < 0
-        ? `Image ${heroIndex + 1} is the hero for this private draft, on light and dark backgrounds. Choose a second hero if another image stands out better on one of them. Gallery order is unchanged.`
-        : `Image ${heroIndex + 1} is the hero on light backgrounds and image ${darkIndex + 1} on dark backgrounds. Switch either between Light and Dark to swap them; clear one to choose another hero. Gallery order is unchanged.`;
+        ? `Image ${heroIndex + 1} is the hero for this private draft, on light and dark backgrounds. Choose a second hero if another image stands out better on one of them.`
+        : `Image ${heroIndex + 1} is the hero on light backgrounds and image ${darkIndex + 1} on dark backgrounds. Switch either between Light and Dark to swap them; clear one to choose another hero.`
+  } ${
+    iconIndex < 0
+      ? 'No icon selected, so small square tiles show the hero.'
+      : darkIconIndex < 0
+        ? `Image ${iconIndex + 1} is the icon for small square tiles, on light and dark backgrounds.`
+        : `Image ${iconIndex + 1} is the icon on light backgrounds and image ${darkIconIndex + 1} on dark backgrounds.`
+  } Gallery order is unchanged.`;
   $('empty').hidden = gallery.length !== 0;
   $('sources-empty').hidden = sourceMasters.length !== 0;
   $('gallery').replaceChildren();
@@ -740,8 +861,8 @@ function renderPanel() {
     top.append(
       element(
         'span',
-        !image.archiveOnly && heroRole(entry, image) ? 'thumbnail-label' : '',
-        `${String(position + 1).padStart(2, '0')} · ${image.archiveOnly ? 'Private source master' : heroNames[heroRole(entry, image)] || 'Gallery image'}`,
+        !image.archiveOnly && roleLabel(entry, image) ? 'thumbnail-label' : '',
+        `${String(position + 1).padStart(2, '0')} · ${image.archiveOnly ? 'Private source master' : roleLabel(entry, image) || 'Gallery image'}`,
       ),
       element('span', '', 'Private draft'),
     );
@@ -851,48 +972,84 @@ function renderPanel() {
     editLabel.append(edit);
     master.append(download, element('p', 'image-facts', masterFacts(image)), editLabel);
     const actions = element('div', 'card-actions');
-    const role = heroRole(entry, image);
-    const two = entry.heroDarkImageId != null && entry.heroDarkImageId !== entry.heroImageId;
-    const hero = action(
-      role ? '★ Hero · Clear' : '☆ Use as hero',
-      role ? `Clear hero image ${index + 1}` : `Use image ${index + 1} as hero`,
-      () => {
-        if (role === 'light') entry.heroImageId = entry.heroDarkImageId;
-        if (role === 'only') entry.heroImageId = null;
-        if (role) delete entry.heroDarkImageId;
-        // A second hero starts on dark backgrounds; the first keeps light.
-        else if (entry.heroImageId && !two) entry.heroDarkImageId = image.id;
-        else entry.heroImageId = image.id;
-        dirty = true;
-        renderPanel();
-        controls();
-        focusCard().querySelector('[data-hero]').focus();
-      },
-    );
-    hero.dataset.hero = '';
-    hero.setAttribute('aria-pressed', String(Boolean(role)));
-    // At most two heroes (controls() disables boundaries).
-    hero.dataset.boundary = String(!role && two);
-    // With two heroes, each says which background it is for; switching one swaps both.
-    const background = element('div', 'background-toggle');
-    background.setAttribute('role', 'group');
-    background.setAttribute('aria-label', `Background for hero image ${index + 1}`);
-    for (const [side, text] of [
-      ['light', '☀ Light'],
-      ['dark', '☾ Dark'],
-    ]) {
-      const button = action(text, `Use hero image ${index + 1} on ${side} backgrounds`, () => {
-        if (side === role) return;
-        [entry.heroImageId, entry.heroDarkImageId] = [entry.heroDarkImageId, entry.heroImageId];
-        dirty = true;
-        renderPanel();
-        controls();
-        focusCard().querySelector(`[data-background="${side}"]`).focus();
-      });
-      button.dataset.background = side;
-      button.setAttribute('aria-pressed', String(side === role));
-      background.append(button);
-    }
+    // Hero and icon each: a button to take or clear the role and, with two, a Light/Dark switch.
+    const roleControls = (kind) => {
+      const role = pictureRole(entry, image, kind);
+      const two = twoOf(entry, kind);
+      const [on, off, name] =
+        kind === 'hero'
+          ? ['★ Hero · Clear', '☆ Use as hero', 'hero']
+          : ['◆ Icon · Clear', '◇ Use as icon', 'icon'];
+      const button = action(
+        role ? on : off,
+        role ? `Clear ${name} image ${index + 1}` : `Use image ${index + 1} as ${name}`,
+        async () => {
+          if (role) clearRole(entry, image, kind);
+          else {
+            if (kind === 'icon' && !image.delivery.icon) {
+              if (busy) return;
+              busy = true;
+              controls();
+              message();
+              $('save-status').textContent = `Making the square icon for image ${index + 1}…`;
+              try {
+                await ensureIcon(image);
+              } catch (error) {
+                message(error.message);
+                return;
+              } finally {
+                busy = false;
+                $('save-status').textContent = '';
+                controls();
+              }
+            }
+            addRole(entry, image, kind);
+          }
+          dirty = true;
+          renderPanel();
+          controls();
+          focusCard().querySelector(`[data-role="${kind}"]`).focus();
+        },
+      );
+      button.dataset.role = kind;
+      button.setAttribute('aria-pressed', String(Boolean(role)));
+      // At most two of each (controls() disables boundaries).
+      button.dataset.boundary = String(!role && two);
+      const group = element('span', 'role-pair');
+      if (kind === 'icon' && role && image.delivery.icon) {
+        const preview = element('img', 'icon-preview');
+        preview.src = fileUrl(image.delivery.icon);
+        preview.alt = '';
+        preview.title = 'Square icon made from this picture';
+        group.append(preview);
+      }
+      group.append(button);
+      if (role !== 'light' && role !== 'dark') return group;
+      // With two, each says which background it is for; switching one swaps both.
+      const { light, dark } = ROLES[kind];
+      const background = element('div', 'background-toggle');
+      background.dataset.kind = kind;
+      background.setAttribute('role', 'group');
+      background.setAttribute('aria-label', `Background for ${name} image ${index + 1}`);
+      for (const [side, text] of [
+        ['light', '☀ Light'],
+        ['dark', '☾ Dark'],
+      ]) {
+        const toggle = action(text, `Use ${name} image ${index + 1} on ${side} backgrounds`, () => {
+          if (side === role) return;
+          [entry[light], entry[dark]] = [entry[dark], entry[light]];
+          dirty = true;
+          renderPanel();
+          controls();
+          focusCard().querySelector(`[data-kind="${kind}"] [data-background="${side}"]`).focus();
+        });
+        toggle.dataset.background = side;
+        toggle.setAttribute('aria-pressed', String(side === role));
+        background.append(toggle);
+      }
+      group.append(background);
+      return group;
+    };
     const move = (neighbor) => {
       const to = entry.images.indexOf(neighbor);
       entry.images.splice(index, 1);
@@ -950,10 +1107,7 @@ function renderPanel() {
         : `Keep image ${index + 1} as a private source master`,
       () => {
         image.archiveOnly = !image.archiveOnly;
-        const role = heroRole(entry, image);
-        if (role === 'light') entry.heroImageId = entry.heroDarkImageId;
-        if (role === 'only') entry.heroImageId = null;
-        if (role) delete entry.heroDarkImageId;
+        for (const kind of Object.keys(ROLES)) clearRole(entry, image, kind);
         dirty = true;
         renderModels();
         renderPanel();
@@ -968,8 +1122,7 @@ function renderPanel() {
     toggle.dataset.galleryToggle = '';
     if (image.archiveOnly) actions.append(toggle, up, down, remove);
     else {
-      actions.append(hero);
-      if (role === 'light' || role === 'dark') actions.append(background);
+      actions.append(roleControls('hero'), roleControls('icon'));
       actions.append(up, down, replaceLabel, toggle);
     }
     card.append(top, preview, master, fields, actions);
@@ -1122,6 +1275,12 @@ async function uploadFiles(files, entry, replacing, editedMaster = false, archiv
           entry.images.splice(replacing, 1, image, previous);
           if (entry.heroImageId === previous.id) entry.heroImageId = image.id;
           if (entry.heroDarkImageId === previous.id) entry.heroDarkImageId = image.id;
+          // A replacement keeps the icon role with an icon made from its own picture.
+          if ([entry.iconImageId, entry.iconDarkImageId].includes(previous.id)) {
+            await ensureIcon(image);
+            if (entry.iconImageId === previous.id) entry.iconImageId = image.id;
+            if (entry.iconDarkImageId === previous.id) entry.iconDarkImageId = image.id;
+          }
         }
         $('upload-notice').textContent = editedMaster
           ? 'Edited version added to the gallery. Caption, credit and source details were kept. The previous master remains in Source masters for future edits. Save the private draft to keep both.'

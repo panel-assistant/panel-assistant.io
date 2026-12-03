@@ -43,7 +43,8 @@ function validModel(model) {
         typeof image.alt === 'string' &&
         typeof image.credit === 'string' &&
         asset.test(image.thumb) &&
-        asset.test(image.large),
+        asset.test(image.large) &&
+        (image.icon === undefined || asset.test(image.icon)),
     )
   );
 }

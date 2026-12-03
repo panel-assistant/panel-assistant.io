@@ -20,6 +20,11 @@
 :root[data-theme='dark'] .photo-hero-dark {
   display: block;
 }
+/* Small icons likewise; only hide, so each list keeps its own display rules. */
+:root:not([data-theme='dark']) .panel-icon-dark,
+:root[data-theme='dark'] .panel-icon-light {
+  display: none;
+}
 .photo-hero:focus-visible {
   outline: 2px solid var(--sl-color-gray-3);
   outline-offset: 4px;

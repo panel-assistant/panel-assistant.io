@@ -730,6 +730,85 @@ test('a model hero is explicit, survives save and reload, and can be cleared wit
   assert.equal(archived.models[0].heroImageId, rear.id);
 });
 
+const square = await sharp({
+  create: { width: 448, height: 448, channels: 4, background: '#0000' },
+})
+  .webp()
+  .toBuffer();
+async function uploadIcon(env, cookie, sha256, icon = square) {
+  const form = new FormData();
+  form.set('sha256', sha256);
+  form.set('icon', new Blob([icon], { type: 'image/webp' }), 'icon.webp');
+  return send(env, '/admin/api/icon', { method: 'POST', cookie, body: form });
+}
+
+test('an uploaded image gains a square icon, and icon roles follow the hero rules', async () => {
+  const env = environment(),
+    cookie = await session(env);
+  const front = await (await upload(env, cookie)).json();
+  const rear = await (
+    await upload(env, cookie, {
+      original: jpg,
+      metadata: { ...meta, id: 'sample-panel-rear', alt: 'Panel rear' },
+    })
+  ).json();
+  const initial = await (
+    await save(env, cookie, { revision: null, models: modelWith([front, rear]) })
+  ).json();
+  assert.equal((await uploadIcon(env, cookie, 'f'.repeat(64))).status, 404, 'no such original');
+  assert.equal(
+    (await uploadIcon(env, cookie, front.original.sha256, webp)).status,
+    400,
+    'a 120 by 80 rendition is not square',
+  );
+  const big = await sharp({ create: { width: 600, height: 600, channels: 3, background: '#fff' } })
+    .webp()
+    .toBuffer();
+  assert.equal((await uploadIcon(env, cookie, front.original.sha256, big)).status, 400, '> 512');
+  const response = await uploadIcon(env, cookie, front.original.sha256);
+  assert.equal(response.status, 201);
+  const { icon } = await response.json();
+  assert.equal(icon, `derivatives/${front.original.sha256}/v1/icon.webp`);
+  assert.equal((await uploadIcon(env, cookie, front.original.sha256)).status, 201, 'idempotent');
+
+  const noIcon = structuredClone(initial);
+  noIcon.models[0].iconImageId = front.id;
+  assert.equal((await save(env, cookie, noIcon)).status, 400, 'an icon role needs an icon');
+  const forged = structuredClone(initial);
+  forged.models[0].images[1].delivery.icon = `derivatives/${rear.original.sha256}/v1/icon.webp`;
+  assert.equal((await save(env, cookie, forged)).status, 400, 'an icon that was never uploaded');
+  const foreign = structuredClone(initial);
+  foreign.models[0].images[1].delivery.icon = icon;
+  assert.equal((await save(env, cookie, foreign)).status, 400, "another original's icon");
+  const changed = structuredClone(initial);
+  changed.models[0].images[0].delivery.thumb = initial.models[0].images[0].delivery.thumb.replace(
+    /webp$/,
+    'png',
+  );
+  changed.models[0].images[0].delivery.icon = icon;
+  assert.equal((await save(env, cookie, changed)).status, 409, 'other renditions stay immutable');
+
+  const gained = structuredClone(initial);
+  gained.models[0].images[0].delivery.icon = icon;
+  gained.models[0].iconImageId = front.id;
+  const darkAlone = structuredClone(gained);
+  delete darkAlone.models[0].iconImageId;
+  darkAlone.models[0].iconDarkImageId = front.id;
+  assert.equal((await save(env, cookie, darkAlone)).status, 400, 'a dark icon needs an icon');
+  const saved = await save(env, cookie, gained);
+  assert.equal(saved.status, 200);
+  const reloaded = await (await send(env, '/admin/api/library', { cookie })).json();
+  assert.equal(reloaded.models[0].iconImageId, front.id);
+  assert.equal(reloaded.models[0].images[0].delivery.icon, icon);
+  const removed = structuredClone(reloaded);
+  delete removed.models[0].images[0].delivery.icon;
+  removed.models[0].iconImageId = null;
+  assert.equal((await save(env, cookie, removed)).status, 409, 'an icon is never taken away');
+  const archived = structuredClone(reloaded);
+  archived.models[0].images[0].archiveOnly = true;
+  assert.equal((await save(env, cookie, archived)).status, 400, 'not a private source master');
+});
+
 test('a dark-background hero is saved beside the hero, needs one, and must belong to the gallery', async () => {
   const env = environment(),
     cookie = await session(env);
