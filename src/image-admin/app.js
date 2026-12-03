@@ -1266,6 +1266,16 @@ async function uploadFiles(files, entry, replacing, editedMaster = false, archiv
       const image = result.image ?? result;
       if (!image.id || !image.original?.key || !image.delivery?.thumb || !image.delivery?.large)
         throw new Error('The archive response was incomplete. Reload before trying again.');
+      // A replacement keeps the icon role with an icon made from its own picture, made before the
+      // draft changes so a failure leaves the draft as it was.
+      if (
+        previous &&
+        !(previous.archiveOnly && editedMaster) &&
+        [entry.iconImageId, entry.iconDarkImageId].includes(previous.id)
+      ) {
+        $('save-status').textContent = `Making the square icon for ${file.name}…`;
+        await ensureIcon(image);
+      }
       if (archiveOnly) image.archiveOnly = true;
       if (replacing === undefined) entry.images.push(image);
       else {
@@ -1275,12 +1285,8 @@ async function uploadFiles(files, entry, replacing, editedMaster = false, archiv
           entry.images.splice(replacing, 1, image, previous);
           if (entry.heroImageId === previous.id) entry.heroImageId = image.id;
           if (entry.heroDarkImageId === previous.id) entry.heroDarkImageId = image.id;
-          // A replacement keeps the icon role with an icon made from its own picture.
-          if ([entry.iconImageId, entry.iconDarkImageId].includes(previous.id)) {
-            await ensureIcon(image);
-            if (entry.iconImageId === previous.id) entry.iconImageId = image.id;
-            if (entry.iconDarkImageId === previous.id) entry.iconDarkImageId = image.id;
-          }
+          if (entry.iconImageId === previous.id) entry.iconImageId = image.id;
+          if (entry.iconDarkImageId === previous.id) entry.iconDarkImageId = image.id;
         }
         $('upload-notice').textContent = editedMaster
           ? 'Edited version added to the gallery. Caption, credit and source details were kept. The previous master remains in Source masters for future edits. Save the private draft to keep both.'
