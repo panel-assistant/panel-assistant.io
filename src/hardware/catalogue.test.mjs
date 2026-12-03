@@ -28,6 +28,16 @@ const prefixes = [
     .map((d) => `/${d.name}`),
 ];
 
+// Strips tags until the text stops changing, the form CodeQL asks for (js/incomplete-multi-character-sanitization). The text is compared, never rendered.
+const stripTags = (s) => {
+  let previous;
+  do {
+    previous = s;
+    s = s.replace(/<[^>]+>/g, '');
+  } while (s !== previous);
+  return s;
+};
+
 test('every old panel URL, in every language, redirects to a real page', () => {
   assert.ok(prefixes.length > 1, 'expected language prefixes in dist');
   const redirects = Object.entries(panelRedirects(prefixes));
@@ -325,8 +335,7 @@ test('/hardware/panels.json lists exactly what the supported-panels page shows',
   const json = JSON.parse(readFileSync('dist/hardware/panels.json', 'utf8'));
   assert.equal(json.schema, 1);
   const decode = (s) =>
-    s
-      .replace(/<[^>]+>/g, '')
+    stripTags(s)
       .replace(/&quot;/g, '"')
       .replace(/&#39;/g, "'")
       .replace(/&amp;/g, '&')
