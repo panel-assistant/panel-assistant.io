@@ -13,7 +13,7 @@ From Panel Assistant 1.0.6 the same Repair offers **Send to the developer**. It 
 
 From Panel Assistant 1.0.7 every Repair that reports a failure offers **Send to the developer**, not only installation and update failures. For a problem no Repair names, such as a sensor that reads unknown or a display that misbehaves, open Panel Assistant under **Settings → Devices & services** in Home Assistant, choose **Configure** on the panel's entry, then **Send a report about this panel**. That report also carries the panel's own diagnostics and its recent log lines.
 
-With Panel Assistant 1.0.7 the panel's own status page offers the same: use **Visit** on the panel's device page in Home Assistant, then on the **Capabilities** card press **Send to the developer**, then **Send**. The panel sends this report itself, so it needs internet access. If it cannot send, download the diagnostics from the same card and attach them to an issue instead.
+With Panel Assistant 1.0.7 the panel's own status page offers the same: use **Visit** on the panel's device page in Home Assistant, then on the **Capabilities** card press **Send to the developer**, then **Send**. Panel Assistant sends this report for the panel, so the panel needs no internet access of its own. If it cannot send, download the diagnostics from the same card and attach them to an issue instead.
 
 For a failed [USB installation](/install/install-over-usb/), open the installer's support details instead.
 
