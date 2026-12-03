@@ -80,7 +80,7 @@ Cortex-A35 是能效核心，每时钟周期吞吐量明显低于 A55（TPA10）
 | **4.8.0**（2026 年 8 月）      | **未找到发行公告或更新日志**；通过探测 CDN 找到。eWeLink 工作人员于 2026-07-16 在[路线图讨论](https://forum.ewelink.cc/t/nspanel-pro-roadmap-and-co-created-future/206240)中计划于 8 月发布，并确认一项功能：通过 eWeLink 应用自动更新面板的选项。CDN 检查在两款型号均找到来自 4.0.12、4.4.0、4.5.1、4.6.0、4.7.0 的差分，另仅 120P 有来自 4.5.3 的差分 | 其他内容未知，也未找到反馈讨论，因此没有任何稳定性报告。应视为尚未评估，而非已确认无问题。**若自动更新选项默认开启，面板可能在无人操作时更新固件**，因此依赖固定版本前请检查该设置。 |
 
 :::note
-这些特殊行为适用于原版 86P 和 120P。NSPanel Pro **Gen2**（RK3326-**S**、双继电器、EFR32**MG24**）是不同硬件。Sonoff 对 Gen1 和 Gen2 使用相同固件版本线（4.7.0 同时覆盖两者），因此不要推断另有独立固件线，也不要假定原版的每项说明都适用。原版 NSPanel Pro 配置文件匹配报告 PX30 或 RK3326 主板名的所有面板，因此报告此名称的 Gen2 在拥有专用配置文件前也会被匹配；该配置文件尚未在 Gen2 上测试，也不提供 Gen2 的继电器。
+这些特殊行为适用于原版 86P 和 120P。NSPanel Pro **Gen2**（RK3326-**S**、双继电器、EFR32**MG24**）是不同硬件。Sonoff 对 Gen1 和 Gen2 使用相同固件版本线（4.7.0 同时覆盖两者），因此不要推断另有独立固件线，也不要假定原版的每项说明都适用。
 :::
 
 一位用户推测其面板采用 **S6E** 主板，并报告称刷入固件镜像后看到了 shell 提示符 `px30_evb` 和产品版本 `s6_android_1.0.2`。这两个值反映的是刷入的固件镜像。Seaky 对比 **T6E**（运行 3.3.5）与 NSPanel Pro 86P（运行 3.7.0）时，发现两者的 SystemUI 代码、服务代码和 SELinux 设置等效。（[S6E 报告](https://github.com/seaky/nspanel_pro_tools_apk/issues/196#issuecomment-2614475852)、[产品版本](https://github.com/seaky/nspanel_pro_tools_apk/issues/196#issuecomment-2614483736)、[T6E 对比](https://github.com/seaky/nspanel_pro_tools_apk/issues/102#issuecomment-2654668918)）
