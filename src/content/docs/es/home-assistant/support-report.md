@@ -6,6 +6,10 @@ sourceCommit: 9d098839121f176fd5c9e1c6a182c752fd4cfba5
 
 Cuando falle una instalación por red o una actualización de la aplicación del panel, abre su elemento en **Configuración → Reparaciones** de Home Assistant y elige **Informe de soporte**. El informe conserva los nombres y valores exactos de los campos en un bloque de texto que puedes copiar. Empieza con `panel_assistant.version` y `panel_assistant.build`, seguidos de `home_assistant.version` y el identificador de reparación (Repair ID) en `repair.issue_id`. Los eventos guardados aparecen en `events[N]`, donde `N` empieza en 0.
 
+A partir de Panel Assistant 1.0.7, todas las reparaciones que indican un fallo ofrecen la opción **Enviar al desarrollador**, incluidas las que no son de instalación ni de actualización. Si el problema no aparece en Reparaciones, por ejemplo, si un sensor muestra un valor desconocido o la pantalla no funciona correctamente, abre Panel Assistant en **Configuración → Dispositivos y servicios** en Home Assistant. En la entrada del panel, elige **Configurar** y luego **Enviar un informe sobre este panel**. El informe también incluye los diagnósticos del propio panel y sus líneas de registro recientes.
+
+Con Panel Assistant 1.0.7 también puedes enviar un informe desde la página de estado del panel. Elige **Visitar** en la página del dispositivo del panel en Home Assistant. En la tarjeta **Capacidades**, pulsa **Enviar al desarrollador** y después **Enviar**. Panel Assistant envía el informe en nombre del panel, así que el panel no necesita acceso propio a Internet. Si el envío falla, descarga los diagnósticos desde esa misma tarjeta y adjúntalos a una incidencia.
+
 Si ha fallado una [instalación por USB](/es/install/install-over-usb/), abre en su lugar los detalles de soporte del instalador.
 
 Lee el informe antes de compartirlo. Puede incluir la dirección de un panel, identificadores de dispositivos, detalles de la versión publicada y una traza de excepción. Elimina cualquier dato que no quieras publicar en una incidencia pública. Si puedes, conserva el motivo del fallo y los detalles relacionados; ayudan a explicar lo que ocurrió.

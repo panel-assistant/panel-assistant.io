@@ -6,6 +6,10 @@ sourceCommit: 8eeaa5fae655155d6bdca33322869afe356ca542
 
 Wenn eine Netzwerkinstallation oder ein Update der Panel-App fehlschlägt, öffne den zugehörigen Eintrag unter **Einstellungen → Reparaturen** in Home Assistant und wähle **Supportbericht**. Der Bericht bewahrt die genauen Feldnamen und Werte in einem kopierbaren Textblock. Er beginnt mit `panel_assistant.version` und `panel_assistant.build`, gefolgt von `home_assistant.version` und der Repair ID in `repair.issue_id`. Gespeicherte Ereignisse stehen unter `events[N]`, wobei `N` bei 0 beginnt.
 
+Ab Panel Assistant 1.0.7 bietet jede Reparatur, die einen Fehler meldet, die Option **An den Entwickler senden**. Das gilt auch für andere Fehler als fehlgeschlagene Installationen oder Updates. Wenn für ein Problem keine Reparatur angezeigt wird, etwa weil ein Sensor einen unbekannten Wert meldet oder das Display nicht richtig funktioniert, öffne Panel Assistant in Home Assistant unter **Einstellungen → Geräte & Dienste**. Wähle beim Eintrag des Panels **Konfigurieren** und dann **Bericht zu diesem Panel senden**. Dieser Bericht enthält auch die Diagnose des Panels und seine neuesten Protokollzeilen.
+
+Mit Panel Assistant 1.0.7 kannst du auch auf der Statusseite des Panels einen Bericht senden. Wähle auf der Geräteseite des Panels in Home Assistant **Besuchen**. Klicke dann auf der Karte **Funktionen** auf **An Entwickler senden** und anschließend auf **Senden**. Panel Assistant übernimmt den Versand für das Panel, sodass das Panel selbst keinen Internetzugang braucht. Falls der Versand fehlschlägt, lade die Diagnose über dieselbe Karte herunter und hänge sie an ein Issue an.
+
 Wenn eine [USB-Installation](/de/install/install-over-usb/) fehlgeschlagen ist, öffne stattdessen die Supportdetails des Installationsprogramms.
 
 Lies den Bericht, bevor du ihn teilst. Er kann eine Panel-Adresse, Gerätekennungen, Details zur Veröffentlichung und eine Ausnahme-Trace enthalten. Entferne alles, was du nicht in einem öffentlichen Issue veröffentlichen möchtest. Behalte nach Möglichkeit den Fehlergrund und die zugehörigen Details bei; sie helfen zu erklären, was passiert ist.

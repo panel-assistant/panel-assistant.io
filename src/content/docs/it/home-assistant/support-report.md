@@ -6,6 +6,10 @@ sourceCommit: 9d098839121f176fd5c9e1c6a182c752fd4cfba5
 
 Quando un'installazione di rete o un aggiornamento dell'app del pannello non riesce, apri la relativa voce in **Impostazioni → Riparazioni** in Home Assistant e scegli **Rapporto di supporto**. Il rapporto conserva i nomi e i valori esatti dei campi in un blocco di testo copiabile. Inizia con `panel_assistant.version` e `panel_assistant.build`, seguiti da `home_assistant.version` e dal Repair ID in `repair.issue_id`. Gli eventi salvati appaiono sotto `events[N]`, dove `N` parte da 0.
 
+A partire da Panel Assistant 1.0.7, ogni riparazione che segnala un errore offre l’opzione **Invia allo sviluppatore**, anche quando l’errore non riguarda un’installazione o un aggiornamento. Se nessuna riparazione segnala il problema, per esempio se un sensore indica un valore sconosciuto o se lo schermo non funziona correttamente, apri Panel Assistant in **Impostazioni → Dispositivi e servizi** in Home Assistant. Scegli **Configura** nella voce del pannello, poi **Invia un rapporto su questo pannello**. Il rapporto include anche la diagnostica del pannello e le sue righe di registro recenti.
+
+Con Panel Assistant 1.0.7 puoi inviare un rapporto anche dalla pagina di stato del pannello. Scegli **Visita** nella pagina del dispositivo del pannello in Home Assistant. Nella scheda **Funzionalità**, premi **Invia allo sviluppatore** e poi **Invia**. Panel Assistant invia il rapporto per conto del pannello, che quindi non ha bisogno di un accesso a Internet. Se l’invio non riesce, scarica la diagnostica dalla stessa scheda e allegala a una segnalazione.
+
 Per un'[installazione USB](/it/install/install-over-usb/) non riuscita, apri invece i dettagli di supporto del programma di installazione.
 
 Leggi il rapporto prima di condividerlo. Può contenere l'indirizzo di un pannello, identificatori dei dispositivi, dettagli sulla versione rilasciata e una traccia dell'eccezione. Rimuovi tutto ciò che non vuoi pubblicare in una segnalazione pubblica. Se puoi, mantieni il motivo dell'errore e i dettagli correlati: aiutano a spiegare cosa è successo.

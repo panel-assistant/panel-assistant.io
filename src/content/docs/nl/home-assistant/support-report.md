@@ -6,6 +6,10 @@ sourceCommit: 8fecd1a461bf69f6e831d11b1f9f01993c603b1f
 
 Als een installatie via het netwerk of een update van de paneelapp mislukt, open dan het bijbehorende item onder **Instellingen → Reparaties** in Home Assistant en kies **Ondersteuningsrapport**. Het rapport bewaart de exacte veldnamen en waarden in een kopieerbaar tekstblok. Het begint met `panel_assistant.version` en `panel_assistant.build`, gevolgd door `home_assistant.version` en de Repair ID in `repair.issue_id`. Opgeslagen gebeurtenissen staan onder `events[N]`, waarbij `N` begint bij 0.
 
+Vanaf Panel Assistant 1.0.7 biedt elke reparatiemelding over een fout de optie **Naar de ontwikkelaar sturen**. Dat geldt ook voor fouten bij andere handelingen dan installaties en updates. Verschijnt er geen reparatiemelding voor een probleem, bijvoorbeeld als een sensor een onbekende waarde aangeeft of het scherm niet goed werkt, open dan Panel Assistant onder **Instellingen → Apparaten en diensten** in Home Assistant. Kies **Configureer** bij het paneel en vervolgens **Rapport over dit paneel versturen**. Het rapport bevat ook de diagnostiek en recente logregels van het paneel.
+
+Met Panel Assistant 1.0.7 kun je ook een rapport versturen vanaf de statuspagina van het paneel. Kies **Bezoeken** op de apparaatpagina van het paneel in Home Assistant. Klik op de kaart **Mogelijkheden** op **Naar ontwikkelaar sturen** en daarna op **Versturen**. Panel Assistant verstuurt het rapport namens het paneel, dus het paneel heeft zelf geen internettoegang nodig. Lukt het verzenden niet, download dan de diagnostiek via dezelfde kaart en voeg die toe aan een issue.
+
 Open bij een mislukte [USB-installatie](/nl/install/install-over-usb/) in plaats daarvan de ondersteuningsdetails van het installatieprogramma.
 
 Lees het rapport voordat je het deelt. Het kan een paneeladres, apparaatidentificatoren, releasegegevens en een trace van een uitzondering bevatten. Verwijder alles wat je niet in een openbaar issue wilt zetten. Behoud indien mogelijk de reden van de mislukking en de bijbehorende details; die helpen verklaren wat er is gebeurd.

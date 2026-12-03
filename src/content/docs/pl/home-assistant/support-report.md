@@ -6,6 +6,10 @@ sourceCommit: 8fecd1a461bf69f6e831d11b1f9f01993c603b1f
 
 Gdy instalacja przez sieć lub aktualizacja aplikacji panelu zakończy się niepowodzeniem, otwórz odpowiadającą jej pozycję w sekcji **Ustawienia → Problemy** w Home Assistant i wybierz **Raport dla pomocy technicznej**. Raport zachowuje dokładne nazwy i wartości pól w bloku tekstu, który można skopiować. Zaczyna się od `panel_assistant.version` i `panel_assistant.build`, po których następują `home_assistant.version` i Repair ID w `repair.issue_id`. Zapisane zdarzenia znajdują się pod `events[N]`, gdzie `N` zaczyna się od 0.
 
+Od wersji 1.0.7 Panel Assistant każdy wpis w sekcji Problemy, który informuje o błędzie, zawiera opcję **Wyślij do dewelopera**. Dotyczy to także błędów niezwiązanych z instalacją ani aktualizacją. Jeśli danego problemu nie ma w sekcji Problemy, na przykład gdy czujnik wskazuje nieznaną wartość lub ekran działa nieprawidłowo, otwórz Panel Assistant w Home Assistant w sekcji **Ustawienia → Urządzenia oraz usługi**. Wybierz **Konfiguruj** przy wpisie panelu, a następnie **Wyślij raport o tym panelu**. Raport zawiera również dane diagnostyczne samego panelu i jego ostatnie wpisy w dzienniku.
+
+W Panel Assistant 1.0.7 możesz też wysłać raport ze strony stanu panelu. Na stronie urządzenia panelu w Home Assistant wybierz **Odwiedź**. Na karcie **Możliwości** naciśnij **Wyślij do dewelopera**, a następnie **Wyślij**. Panel Assistant wysyła raport w imieniu panelu, więc sam panel nie potrzebuje dostępu do internetu. Jeśli wysłanie się nie powiedzie, pobierz dane diagnostyczne z tej samej karty i dołącz je do zgłoszenia.
+
 Jeśli nie powiodła się [instalacja przez USB](/pl/install/install-over-usb/), zamiast tego otwórz szczegóły pomocy technicznej w instalatorze.
 
 Przeczytaj raport przed jego udostępnieniem. Może zawierać adres panelu, identyfikatory urządzenia, szczegóły wydania i ślad wyjątku. Usuń wszystko, czego nie chcesz umieszczać w publicznym zgłoszeniu. Jeśli możesz, zachowaj przyczynę niepowodzenia i towarzyszące jej szczegóły — pomagają wyjaśnić, co się stało.
