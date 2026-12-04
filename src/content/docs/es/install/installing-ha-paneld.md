@@ -26,6 +26,7 @@ Ambas vías comprueban el panel antes de cambiar nada. La vía de red adopta una
 
 ### En el panel
 
+- **Depuración por red.** Panel Assistant actualiza la aplicación mediante la depuración por red (ADB en el puerto 5555). Una instalación por USB la activa y, en los paneles con acceso root, la instalación hace que siga activa tras los reinicios. A partir de la versión 1.0.5 de la aplicación del panel, un panel con acceso root deja la depuración por red en el estado definido por su firmware. Si activas el ajuste **Mantener ADB desactivado** en el propio panel (desactivado por defecto), el puerto se cierra en cuanto el panel se conecta a Home Assistant y permanece cerrado, porque Panel Assistant utiliza la conexión de la propia aplicación.
 - **Administrador del dispositivo.** Cuando completas el asistente de configuración propio del panel, la aplicación pasa a ser administradora del dispositivo. Solo usa ese permiso para bloquear la pantalla en los paneles donde Android no la apaga tras el tiempo de espera.
 - **Motor del navegador.** En los paneles que lo necesitan, una instalación o actualización puede actualizar WebView de Android, el motor que muestra tu panel de control, como se explica arriba.
 

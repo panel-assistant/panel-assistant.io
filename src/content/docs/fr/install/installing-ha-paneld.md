@@ -26,6 +26,7 @@ Les deux méthodes vérifient le panneau avant de modifier quoi que ce soit. La 
 
 ### Sur le panneau
 
+- **Débogage réseau.** Panel Assistant met à jour l’application via le débogage réseau (ADB sur le port 5555). Une installation par USB l’active et, sur les panneaux rootés, l’installation le maintient activé après les redémarrages. À partir de la version 1.0.5 de l’application du panneau, un panneau rooté laisse le débogage réseau dans l’état défini par son micrologiciel. Si vous activez le réglage **Laisser ADB désactivé** sur le panneau lui-même (désactivé par défaut), le port se ferme dès que le panneau se connecte à Home Assistant et reste fermé, car Panel Assistant utilise la connexion propre à l’application.
 - **Administrateur de l’appareil.** Une fois l’assistant de configuration propre au panneau terminé, l’application obtient le statut d’administrateur de l’appareil. Elle s’en sert uniquement pour verrouiller l’écran lorsque le délai de mise en veille d’Android ne l’éteint pas.
 - **Moteur du navigateur.** Sur les panneaux qui en ont besoin, l’installation ou la mise à jour peut aussi mettre à jour WebView, le moteur d’Android qui affiche votre tableau de bord, comme indiqué plus haut.
 

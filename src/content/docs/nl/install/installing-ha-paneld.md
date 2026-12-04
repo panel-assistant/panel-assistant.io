@@ -26,6 +26,7 @@ Beide routes controleren het paneel voordat ze iets veranderen. De netwerkroute 
 
 ### Op het paneel
 
+- **Foutopsporing via het netwerk.** Panel Assistant gebruikt foutopsporing via het netwerk (ADB op poort 5555) om de app bij te werken. Een USB-installatie zet deze functie aan. Op panelen met roottoegang zorgt de installatie ervoor dat de functie ook na herstarten aan blijft. Vanaf versie 1.0.5 van de paneel-app laat een paneel met roottoegang de instelling voor foutopsporing via het netwerk staan zoals de firmware die heeft ingesteld. Zet je op het paneel zelf **ADB uitgeschakeld houden** aan (staat standaard uit), dan gaat de poort dicht zodra het paneel verbinding maakt met Home Assistant. Die blijft dicht, omdat Panel Assistant de eigen verbinding van de app gebruikt.
 - **Apparaatbeheerder.** Zodra je de eigen installatiewizard van het paneel hebt afgerond, wordt de app apparaatbeheerder. Die rechten gebruikt de app alleen om het scherm te vergrendelen als Android het na de schermtime-out niet uitschakelt.
 - **Browser-engine.** Op panelen die het nodig hebben, kan een installatie of update ook Androids WebView bijwerken, zoals hierboven beschreven. WebView is de browser-engine die je dashboard weergeeft.
 

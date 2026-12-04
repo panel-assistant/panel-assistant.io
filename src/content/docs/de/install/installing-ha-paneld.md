@@ -26,6 +26,7 @@ Beide Wege prüfen das Panel, bevor sie etwas ändern. Der Netzwerkweg übernimm
 
 ### Auf dem Panel
 
+- **Netzwerk-Debugging.** Panel Assistant aktualisiert die App per Netzwerk-Debugging (ADB auf Port 5555). Eine USB-Installation schaltet es ein, und auf gerooteten Panels bleibt es nach der Installation auch über Neustarts hinweg eingeschaltet. Ab Version 1.0.5 der Panel-App belässt ein gerootetes Panel das Netzwerk-Debugging in dem Zustand, den die Firmware vorgibt. Wenn du die Einstellung **ADB ausgeschaltet lassen** auf dem Panel aktivierst (standardmäßig aus), schließt sich der Port, sobald sich das Panel mit Home Assistant verbindet. Der Port bleibt geschlossen, weil Panel Assistant die app-eigene Verbindung nutzt.
 - **Geräteadministrator.** Sobald du den eigenen Einrichtungsassistenten des Panels abgeschlossen hast, erhält die App Geräteadministratorrechte. Sie nutzt sie nur, um den Bildschirm zu sperren, wenn Android ihn nach Ablauf des Bildschirm-Timeouts nicht ausschaltet.
 - **Browser-Engine.** Bei Panels, die das benötigen, kann eine Installation oder ein Update wie oben beschrieben auch Androids WebView aktualisieren. Das ist die Browser-Engine, die dein Dashboard darstellt.
 

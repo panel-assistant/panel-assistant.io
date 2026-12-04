@@ -26,6 +26,7 @@ Obie ścieżki sprawdzają panel, zanim cokolwiek zmienią. Ścieżka sieciowa p
 
 ### Na panelu
 
+- **Debugowanie sieciowe.** Panel Assistant aktualizuje aplikację przez debugowanie sieciowe (ADB na porcie 5555). Instalacja przez USB je włącza, a na panelach z dostępem do roota instalacja sprawia, że pozostaje włączone po ponownym uruchomieniu. Od wersji 1.0.5 aplikacji panelu panel z dostępem do roota pozostawia debugowanie sieciowe w stanie określonym przez oprogramowanie układowe. Jeśli włączysz ustawienie **Pozostaw ADB wyłączone** na samym panelu (domyślnie jest wyłączone), port zamknie się, gdy tylko panel połączy się z Home Assistant, i pozostanie zamknięty, ponieważ Panel Assistant korzysta z połączenia samej aplikacji.
 - **Administrator urządzenia.** Po zakończeniu pracy w kreatorze konfiguracji panelu aplikacja zostaje administratorem urządzenia. Używa tego uprawnienia tylko do blokowania ekranu na panelach, na których Android nie wyłącza go po upływie ustawionego czasu.
 - **Silnik przeglądarki.** Na panelach, które tego potrzebują, instalacja lub aktualizacja może zaktualizować WebView w Androidzie, czyli silnik wyświetlający twój pulpit nawigacyjny, jak opisano wyżej.
 

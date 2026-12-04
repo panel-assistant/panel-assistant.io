@@ -26,6 +26,7 @@ Entrambi i percorsi controllano il pannello prima di modificare qualsiasi cosa. 
 
 ### Sul pannello
 
+- **Debug di rete.** Panel Assistant aggiorna l'app tramite il debug di rete (ADB sulla porta 5555). Un'installazione tramite USB lo attiva e, sui pannelli con accesso root, l'installazione lo mantiene attivo anche dopo i riavvii. Dalla versione 1.0.5 dell'app del pannello, un pannello con accesso root lascia il debug di rete nello stato impostato dal firmware. Se attivi l'impostazione **Mantieni ADB disattivato** sul pannello stesso (disattivata per impostazione predefinita), la porta si chiude quando il pannello si collega a Home Assistant e resta chiusa perché Panel Assistant usa la connessione dell'app stessa.
 - **Amministratore del dispositivo.** Al termine della procedura guidata di configurazione del pannello, l'app ottiene il ruolo di amministratore del dispositivo. Lo usa solo per bloccare lo schermo quando il timeout dello schermo di Android non lo spegne.
 - **Motore del browser.** Sui pannelli che ne hanno bisogno, l'installazione o l'aggiornamento può aggiornare anche WebView, il motore di Android che visualizza la tua plancia, come descritto sopra.
 
