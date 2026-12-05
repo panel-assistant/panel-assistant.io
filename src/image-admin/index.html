@@ -18,6 +18,10 @@
         <button id="pending-panels" type="button" aria-pressed="false" disabled>
           Awaiting publication (…)
         </button>
+        <button id="incomplete-panels" type="button" aria-pressed="false" disabled>
+          Missing images (…)
+        </button>
+        <button id="publish-selected" type="button" disabled>Review selected (0)</button>
         <p id="publication-summary" class="muted" role="status" aria-live="polite">
           Checking publication status for all panels…
         </p>
@@ -197,11 +201,7 @@
       <div class="dialog-top"><h2 id="publish-title">Review panel image publication</h2></div>
       <h3 id="publish-model"></h3>
       <p id="publish-summary"></p>
-      <p>
-        Review captions, credits, sources and permission evidence below. Publishing changes this
-        panel’s public hero, gallery and table thumbnail. Other panels stay unchanged. Original
-        masters remain private.
-      </p>
+      <p id="publish-scope"></p>
       <p class="muted">
         Publishing does not establish image reuse permission or vendor endorsement.
       </p>

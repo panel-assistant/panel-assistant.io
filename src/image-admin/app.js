@@ -1,5 +1,12 @@
 import { sessionInfo, signIn } from './auth.js';
 import { reconcileDraft } from './merge.js';
+import {
+  REQUIRED_ROLES,
+  missingRoles,
+  publicationState as stateOf,
+  publishPanels,
+  sourceUrl,
+} from './publication.js';
 
 const $ = (id) => document.getElementById(id);
 const adminBase = new URL('./', import.meta.url);
@@ -18,6 +25,9 @@ let previewIndex = 0;
 let previewModelId;
 let allImages = false;
 let pendingOnly = false;
+let incompleteOnly = false;
+// Panels ticked in the sidebar for a multi-panel review, by model ID.
+const chosen = new Set();
 let publication;
 let publicationError = '';
 let publicationLoading = false;
@@ -87,38 +97,14 @@ function publicModel() {
   return publication?.models.find((entry) => entry.id === selected);
 }
 
-// Asset identity is immutable for saved image IDs. Uploading a replacement creates
-// a new ID, so only gallery membership/order and these public fields can change.
-function publicFields(entry, published = false) {
-  return JSON.stringify({
-    title: entry.title,
-    hero: entry.heroImageId ?? null,
-    heroDark: entry.heroDarkImageId ?? null,
-    icon: entry.iconImageId ?? null,
-    iconDark: entry.iconDarkImageId ?? null,
-    images: entry.images
-      .filter((image) => published || !image.archiveOnly)
-      .map((image) => ({
-        id: image.id,
-        alt: image.alt,
-        credit: image.credit,
-        source: sourceUrl(published ? image.source : image.source?.page),
-      })),
-  });
-}
-
 function publicationState(id) {
   if (publicationLoading) return 'Checking…';
   const saved = savedLibrary?.models.find((entry) => entry.id === id);
   if (!publication || !saved) return 'Status unavailable';
-  const published = publication.models.find((entry) => entry.id === id);
-  if (!published)
-    return saved.images.some((image) => !image.archiveOnly)
-      ? 'Awaiting publication'
-      : 'Private sources only';
-  return publicFields(saved) === publicFields(published, true)
-    ? 'Published'
-    : 'Awaiting publication';
+  return stateOf(
+    saved,
+    publication.models.find((entry) => entry.id === id),
+  );
 }
 
 function hasUnsavedChanges(entry) {
@@ -146,14 +132,15 @@ function publicationControls() {
   $('publish-review').disabled = !publishable();
   $('publication-retry').disabled = busy || publicationLoading || !library;
   $('publication-retry').hidden = !publicationError;
-  $('publish-confirm').disabled = !publishReview || !publishable();
+  $('publish-confirm').disabled =
+    !publishReview || !(publishReview.ids ? multiPublishable() : publishable());
   const status = $('publication-status');
   if (publicationLoading) status.textContent = 'Checking published panel images…';
   else if (publicationError) status.textContent = publicationError;
   else if (!publication) status.textContent = 'Publication status is not available yet.';
   else if (allImages)
     status.textContent =
-      'Choose a panel to review its saved changes. Each panel is published separately.';
+      'Choose a panel to review its saved changes, or tick several panels awaiting publication and review them together.';
   else if (dirty || conflict)
     status.textContent =
       'Save and reconcile your private draft before publishing. The website is unchanged.';
@@ -206,48 +193,137 @@ function reviewPublication() {
   };
   $('publish-model').textContent = entry.title;
   const images = entry.images.filter((image) => !image.archiveOnly);
-  const sources = entry.images.length - images.length;
-  $('publish-summary').textContent =
-    `${images.length} ${images.length === 1 ? 'image' : 'images'} in the order below. ${roleSummary(entry, images, 'hero', 'No hero image selected.')} ${roleSummary(entry, images, 'icon', 'No icon selected; small tiles show the hero.')} ${sources} source ${sources === 1 ? 'master stays' : 'masters stay'} private and excluded.${images.length ? '' : ' Publishing this empty selection removes all public images for this panel.'}`;
-  $('publish-images').replaceChildren(
-    ...images.map((image, index) => {
-      const card = element('li', 'publish-image');
-      const img = element('img');
-      img.src = fileUrl(image.delivery.thumb);
-      img.alt = image.alt;
-      img.loading = 'lazy';
-      const details = element('div');
-      details.append(
-        element(
-          'h3',
-          '',
-          `Image ${index + 1}${roleLabel(entry, image) ? ` · ${roleLabel(entry, image)}` : ''}`,
-        ),
-        element('p', '', image.alt || 'No caption recorded.'),
-        element('p', '', `Credit: ${image.credit || 'Not recorded'}`),
-        element(
-          'p',
-          'muted',
-          `Licence / permission evidence: ${image.source?.licence || 'Unknown'}`,
-        ),
-      );
-      const source = sourceUrl(image.source?.page);
-      if (source) {
-        const link = element('a', '', 'Image source ↗');
-        link.href = source;
-        link.target = '_blank';
-        link.rel = 'noopener noreferrer';
-        details.append(link);
-      } else details.append(element('p', 'muted', 'Source page: not recorded'));
-      card.append(img, details);
-      return card;
-    }),
-  );
+  $('publish-summary').textContent = panelSummary(entry, images);
+  $('publish-images').replaceChildren(...imageCards(entry, images));
+  $('publish-scope').textContent =
+    'Review captions, credits, sources and permission evidence below. Publishing changes this panel’s public hero, gallery and table thumbnail. Other panels stay unchanged. Original masters remain private.';
+  $('publish-confirm').textContent = 'Publish panel images';
   controls();
   $('publish-dialog').showModal();
 }
 
+function imageCards(entry, images) {
+  return images.map((image, index) => {
+    const card = element('li', 'publish-image');
+    const img = element('img');
+    img.src = fileUrl(image.delivery.thumb);
+    img.alt = image.alt;
+    img.loading = 'lazy';
+    const details = element('div');
+    details.append(
+      element(
+        'h3',
+        '',
+        `Image ${index + 1}${roleLabel(entry, image) ? ` · ${roleLabel(entry, image)}` : ''}`,
+      ),
+      element('p', '', image.alt || 'No caption recorded.'),
+      element('p', '', `Credit: ${image.credit || 'Not recorded'}`),
+      element('p', 'muted', `Licence / permission evidence: ${image.source?.licence || 'Unknown'}`),
+    );
+    const source = sourceUrl(image.source?.page);
+    if (source) {
+      const link = element('a', '', 'Image source ↗');
+      link.href = source;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      details.append(link);
+    } else details.append(element('p', 'muted', 'Source page: not recorded'));
+    card.append(img, details);
+    return card;
+  });
+}
+
+function panelSummary(entry, images) {
+  const sources = entry.images.length - images.length;
+  return `${images.length} ${images.length === 1 ? 'image' : 'images'} in the order below. ${roleSummary(entry, images, 'hero', 'No hero image selected.')} ${roleSummary(entry, images, 'icon', 'No icon selected; small tiles show the hero.')} ${sources} source ${sources === 1 ? 'master stays' : 'masters stay'} private and excluded.${images.length ? '' : ' Publishing this empty selection removes all public images for this panel.'}`;
+}
+
+// Several panels in one review: each publishes through its own request and check, in order.
+function reviewSelected() {
+  if (!multiPublishable()) return;
+  const entries = savedLibrary.models.filter((entry) => chosen.has(entry.id));
+  publishReview = {
+    ids: entries.map((entry) => entry.id),
+    draftRevision: library.revision,
+    draftHashes: entries.map((entry) => savedModelHashes.get(entry.id)),
+    publishedRevision: publication.revision,
+  };
+  $('publish-model').textContent = `${entries.length} ${entries.length === 1 ? 'panel' : 'panels'}`;
+  $('publish-summary').textContent =
+    'Each panel is checked and published on its own, in the order below. If one cannot be published, the panels after it are left unpublished.';
+  $('publish-scope').textContent =
+    'Review captions, credits, sources and permission evidence below. Publishing changes the public hero, gallery and table thumbnail of each listed panel. Other panels stay unchanged. Original masters remain private.';
+  $('publish-images').replaceChildren(
+    ...entries.map((entry) => {
+      const images = entry.images.filter((image) => !image.archiveOnly);
+      const item = element('li', 'publish-panel');
+      const list = element('ol');
+      list.append(...imageCards(entry, images));
+      item.append(
+        element('h3', '', entry.title),
+        element('p', '', panelSummary(entry, images)),
+        list,
+      );
+      return item;
+    }),
+  );
+  $('publish-confirm').textContent =
+    `Publish ${entries.length} ${entries.length === 1 ? 'panel' : 'panels'}`;
+  controls();
+  $('publish-dialog').showModal();
+}
+
+async function publishSelected(review) {
+  if (
+    !multiPublishable() ||
+    review.draftRevision !== library.revision ||
+    review.publishedRevision !== publication.revision ||
+    review.ids.some((id, index) => savedModelHashes.get(id) !== review.draftHashes[index])
+  ) {
+    $('publish-dialog').close();
+    message('The draft or published images changed. Review the selected panels again.');
+    return;
+  }
+  busy = true;
+  message();
+  controls();
+  try {
+    const result = await publishPanels(savedLibrary, publication, review.ids, (body) =>
+      api('api/publish', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify(body),
+      }),
+    );
+    publication = result.snapshot;
+    publicationError = '';
+    for (const id of [...result.published, ...result.skipped]) chosen.delete(id);
+    $('publish-dialog').close();
+    if (result.failed) {
+      const title = (id) => savedLibrary.models.find((entry) => entry.id === id)?.title ?? id;
+      busy = false;
+      await refreshPublication();
+      message(
+        [
+          result.published.length ? `Published ${result.published.map(title).join(', ')}.` : '',
+          `${title(result.failed)} was not published: ${result.error.message}`,
+          result.remaining.length
+            ? `Not attempted: ${result.remaining.map(title).join(', ')}. They stay selected; review them again.`
+            : '',
+        ]
+          .filter(Boolean)
+          .join(' '),
+      );
+    }
+  } finally {
+    publishReview = undefined;
+    busy = false;
+    controls();
+  }
+}
+
 async function publishPanel() {
+  if (publishReview?.ids) return publishSelected(publishReview);
   if (!publishable() || !publishReview) return;
   const review = publishReview;
   if (
@@ -433,15 +509,38 @@ function masterFacts(image) {
   return `${original.width} × ${original.height} · ${original.extension.toUpperCase()} · ${(original.bytes / 1024 / 1024).toFixed(2)} MiB. The private master is unchanged and may contain location, software and Photoshop editing metadata. Public previews have nonvisual metadata removed by the server; colour profiles and transparency are kept.`;
 }
 
-function sourceUrl(value) {
-  try {
-    const url = new URL(value);
-    return ['https:', 'http:'].includes(url.protocol) && !url.username && !url.password
-      ? url.href
-      : null;
-  } catch {
-    return null;
-  }
+const shortMissing = {
+  heroImageId: 'hero',
+  heroDarkImageId: 'dark hero',
+  iconImageId: 'icon',
+  iconDarkImageId: 'dark icon',
+};
+// Required roles first ("Needs hero, icon"), then the preferred dark versions.
+function coverageNote(entry) {
+  const missing = missingRoles(entry);
+  if (!missing.length) return null;
+  const required = missing.filter((role) => REQUIRED_ROLES.includes(role));
+  const preferred = missing.filter((role) => !REQUIRED_ROLES.includes(role));
+  const names = (roles) => roles.map((role) => shortMissing[role]).join(', ');
+  return element(
+    'small',
+    required.length ? 'model-missing required' : 'model-missing',
+    [
+      required.length ? `Needs ${names(required)}` : '',
+      preferred.length ? `No ${names(preferred)}` : '',
+    ]
+      .filter(Boolean)
+      .join(' · '),
+  );
+}
+
+function selectionControls() {
+  $('publish-selected').disabled = !multiPublishable();
+  $('publish-selected').textContent = `Review selected (${chosen.size})`;
+}
+
+function multiPublishable() {
+  return Boolean(!busy && !dirty && !conflict && !publicationLoading && publication && chosen.size);
 }
 
 function renderModels() {
@@ -450,6 +549,13 @@ function renderModels() {
   const pending = ready
     ? library.models.filter((entry) => publicationState(entry.id) === 'Awaiting publication')
     : [];
+  // Only panels awaiting publication can be chosen; others drop out as their state changes.
+  if (ready)
+    for (const id of chosen) if (!pending.some((entry) => entry.id === id)) chosen.delete(id);
+  const incomplete = library.models.filter((entry) => missingRoles(entry).length);
+  const lacking = incomplete.filter((entry) =>
+    missingRoles(entry).some((role) => REQUIRED_ROLES.includes(role)),
+  ).length;
   const unsaved = library.models.filter(hasUnsavedChanges).length;
   const filtering = pendingOnly && ready;
   $('pending-panels').disabled = busy || !ready;
@@ -457,6 +563,10 @@ function renderModels() {
   $('pending-panels').textContent = ready
     ? `Awaiting publication (${pending.length})`
     : 'Awaiting publication (…)';
+  $('incomplete-panels').disabled = busy;
+  $('incomplete-panels').setAttribute('aria-pressed', String(incompleteOnly));
+  $('incomplete-panels').textContent = `Missing images (${incomplete.length})`;
+  selectionControls();
   $('publication-summary').textContent =
     (publicationLoading
       ? 'Checking publication status for all panels…'
@@ -465,20 +575,25 @@ function renderModels() {
         : `${pending.length} ${pending.length === 1 ? 'panel has' : 'panels have'} saved gallery changes awaiting publication.`) +
     (unsaved
       ? ` ${unsaved} ${unsaved === 1 ? 'panel has' : 'panels have'} unsaved edits; save to update this list.`
-      : '');
+      : '') +
+    ` ${lacking} ${lacking === 1 ? 'panel lacks' : 'panels lack'} a hero or icon; ${incomplete.length - lacking} more ${incomplete.length - lacking === 1 ? 'has' : 'have'} no dark version.`;
   const search = $('model-search').value.toLowerCase().trim();
   const entries = library.models.filter(
     (entry) =>
       `${entry.title} ${entry.id}`.toLowerCase().includes(search) &&
-      (!filtering || pending.includes(entry)),
+      (!filtering || pending.includes(entry)) &&
+      (!incompleteOnly || incomplete.includes(entry)),
   );
   $('model-count').textContent = `${entries.length} of ${library.models.length} models`;
   $('models-empty').hidden = entries.length > 0;
   $('models-empty').textContent = search
     ? 'No panels match this search. Clear the search to see more.'
-    : 'No panels are awaiting publication.';
+    : incompleteOnly
+      ? 'Every panel has a hero and an icon in light and dark versions.'
+      : 'No panels are awaiting publication.';
   $('models').replaceChildren(
     ...entries.map((entry) => {
+      const row = element('div', 'model-row');
       const button = element('button');
       button.type = 'button';
       button.disabled = busy;
@@ -493,6 +608,8 @@ function renderModels() {
           state,
         ),
       );
+      const note = coverageNote(entry);
+      if (note) label.append(note);
       if (hasUnsavedChanges(entry))
         label.append(element('small', 'model-unsaved', 'Unsaved edits'));
       button.append(
@@ -507,7 +624,21 @@ function renderModels() {
       button.addEventListener('click', () => {
         openPanel(entry);
       });
-      return button;
+      if (state === 'Awaiting publication') {
+        const pick = element('input', 'model-pick');
+        pick.type = 'checkbox';
+        pick.checked = chosen.has(entry.id);
+        pick.disabled = busy;
+        pick.setAttribute('aria-label', `Select ${entry.title} to publish with others`);
+        pick.addEventListener('change', () => {
+          if (pick.checked) chosen.add(entry.id);
+          else chosen.delete(entry.id);
+          selectionControls();
+        });
+        row.append(pick);
+      }
+      row.append(button);
+      return row;
     }),
   );
 }
@@ -1428,6 +1559,13 @@ $('pending-panels').addEventListener('click', () => {
   if (pendingOnly) $('model-search').value = '';
   renderModels();
 });
+$('incomplete-panels').addEventListener('click', () => {
+  if (busy || !library) return;
+  incompleteOnly = !incompleteOnly;
+  if (incompleteOnly) $('model-search').value = '';
+  renderModels();
+});
+$('publish-selected').addEventListener('click', reviewSelected);
 $('all-images-link').addEventListener('click', () => {
   if (busy || !library) return;
   allImages = true;

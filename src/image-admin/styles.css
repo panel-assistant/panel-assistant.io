@@ -179,6 +179,20 @@ small,
   flex-direction: column;
   gap: 0.3rem;
 }
+.model-row {
+  display: flex;
+  align-items: center;
+  gap: 0.2rem;
+}
+.model-row button {
+  flex: 1;
+  min-width: 0;
+}
+.model-pick {
+  width: auto;
+  margin-left: 0.4rem;
+  flex-shrink: 0;
+}
 #models button {
   display: flex;
   justify-content: space-between;
@@ -612,6 +626,7 @@ body.busy .button {
     overflow-x: auto;
     padding: 0.3rem 0 0.5rem;
   }
+  .model-row,
   #models button {
     white-space: nowrap;
     flex-shrink: 0;
@@ -712,11 +727,15 @@ body.busy .button {
 #publish-model {
   margin-top: 1.25rem;
 }
-#publish-images {
+#publish-images,
+.publish-panel ol {
   list-style: none;
   padding: 0;
   display: grid;
   gap: 1rem;
+}
+.publish-panel h3 {
+  margin: 0.5rem 0 0.25rem;
 }
 .publish-image {
   display: flex;
@@ -813,6 +832,7 @@ body.busy .button {
   margin-top: auto;
 }
 
+#incomplete-panels[aria-pressed='true'],
 #pending-panels[aria-pressed='true'] {
   border-color: var(--accent);
   color: var(--accent);
@@ -829,11 +849,13 @@ body.busy .button {
   gap: 0.25rem;
 }
 .model-publication,
+.model-missing,
 .model-unsaved {
   font-size: 0.7rem;
   font-weight: 400;
 }
 .model-publication.pending,
+.model-missing.required,
 .model-unsaved {
   color: var(--ink);
   font-weight: 700;

@@ -1241,3 +1241,43 @@ test('legacy Worker document navigation uses the canonical host without redirect
   assert.equal(mutation.status, 401);
   assert.equal(mutation.headers.get('location'), null);
 });
+
+test('coverage names the hero and icon roles each saved model lacks, a hero and an icon being required', async () => {
+  const { missingRoles, REQUIRED_ROLES } = await import('../src/image-admin/publication.js');
+  const env = environment(),
+    cookie = await session(env);
+  const full = ['heroImageId', 'heroDarkImageId', 'iconImageId', 'iconDarkImageId'];
+  // Each case clears the named roles; the Worker refuses a dark role without its default.
+  const cases = {
+    complete: [],
+    'no-hero': ['heroImageId', 'heroDarkImageId'],
+    'no-dark-hero': ['heroDarkImageId'],
+    'no-icon': ['iconImageId', 'iconDarkImageId'],
+    'no-dark-icon': ['iconDarkImageId'],
+    'sources-only': full,
+    empty: full,
+  };
+  const models = [];
+  for (const [name, cleared] of Object.entries(cases)) {
+    const image = await (
+      await upload(env, cookie, { metadata: { ...meta, id: `${name}-front` } })
+    ).json();
+    image.delivery.icon = (
+      await (await uploadIcon(env, cookie, image.original.sha256)).json()
+    ).icon;
+    const entry = { id: `vendor/${name}`, title: name, images: [image] };
+    for (const role of full) if (!cleared.includes(role)) entry[role] = image.id;
+    if (name === 'sources-only') image.archiveOnly = true;
+    if (name === 'empty') entry.images = [];
+    if (name === 'no-icon') entry.iconImageId = null; // saved explicitly cleared
+    models.push(entry);
+  }
+  const saved = await save(env, cookie, { revision: null, models });
+  assert.equal(saved.status, 200, await saved.clone().text());
+  const reloaded = await (await send(env, '/admin/api/library', { cookie })).json();
+  assert.deepEqual(REQUIRED_ROLES, ['heroImageId', 'iconImageId']);
+  assert.deepEqual(
+    Object.fromEntries(reloaded.models.map((entry) => [entry.title, missingRoles(entry)])),
+    cases,
+  );
+});

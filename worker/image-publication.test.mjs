@@ -698,3 +698,93 @@ test('corrupt or private-metadata derivatives never activate, including preexist
   );
   assert.deepEqual(f.env.PUBLIC_IMAGES.objects.get(CURRENT).bytes, before);
 });
+
+// The admin app posts through this, as its api() helper does.
+const poster = (f) => async (body) => {
+  const response = await f.send('publish', body);
+  const data = await response.json();
+  if (!response.ok) throw Object.assign(new Error(data.message ?? data.error), response);
+  return data;
+};
+
+test('several panels publish in one action, each by its own check, skipping one with nothing to publish', async () => {
+  const { publicationState, publishPanels } = await import('../src/image-admin/publication.js');
+  const f = fixture(),
+    library = await f.prepare();
+  const third = await f.upload('third');
+  library.models.push({
+    id: 'vendor/third',
+    title: 'Third panel',
+    images: [third],
+    heroImageId: 'third',
+  });
+  const saved = await f.save(library);
+  const first = await (await f.publish(saved)).json();
+  const untouched = first.models.find((entry) => entry.id === 'vendor/panel');
+  const states = (snapshot) =>
+    saved.models.map((entry) =>
+      publicationState(
+        entry,
+        snapshot.models.find((published) => published.id === entry.id),
+      ),
+    );
+  assert.deepEqual(states(first), ['Published', 'Private sources only', 'Awaiting publication']);
+
+  const result = await publishPanels(
+    saved,
+    first,
+    ['vendor/panel', 'vendor/other', 'vendor/third'],
+    poster(f),
+  );
+  assert.deepEqual(result.published, ['vendor/third']);
+  assert.deepEqual(result.skipped, ['vendor/panel', 'vendor/other']);
+  assert.equal(result.failed, undefined);
+  const current = JSON.parse(f.env.PUBLIC_IMAGES.objects.get(CURRENT).bytes.toString());
+  assert.deepEqual(result.snapshot, current);
+  assert.deepEqual(
+    current.models.find((entry) => entry.id === 'vendor/panel'),
+    untouched,
+    'a panel with nothing to publish is not republished',
+  );
+  assert.equal(
+    current.models.some((entry) => entry.id === 'vendor/other'),
+    false,
+  );
+  assert.deepEqual(states(current), ['Published', 'Private sources only', 'Published']);
+});
+
+test('a multi-panel publish stops at the first panel that fails its check and names the rest', async () => {
+  const { publicationState, publishPanels } = await import('../src/image-admin/publication.js');
+  const f = fixture(),
+    library = await f.prepare();
+  const broken = await f.upload('broken', canvasPng, canvasPng),
+    last = await f.upload('last');
+  library.models.push(
+    { id: 'vendor/broken', title: 'Broken panel', images: [broken] },
+    { id: 'vendor/last', title: 'Last panel', images: [last] },
+  );
+  const saved = await f.save(library);
+  f.env.IMAGE_STORE.objects.delete(broken.delivery.large);
+  const empty = { revision: null, models: [] };
+  const result = await publishPanels(
+    saved,
+    empty,
+    ['vendor/panel', 'vendor/broken', 'vendor/last'],
+    poster(f),
+  );
+  assert.deepEqual(result.published, ['vendor/panel']);
+  assert.equal(result.failed, 'vendor/broken');
+  assert.match(result.error.message, /derivative is missing/);
+  assert.deepEqual(result.remaining, ['vendor/last']);
+  const current = JSON.parse(f.env.PUBLIC_IMAGES.objects.get(CURRENT).bytes.toString());
+  assert.deepEqual(result.snapshot, current);
+  assert.deepEqual(
+    saved.models.map((entry) =>
+      publicationState(
+        entry,
+        current.models.find((published) => published.id === entry.id),
+      ),
+    ),
+    ['Published', 'Private sources only', 'Awaiting publication', 'Awaiting publication'],
+  );
+});
