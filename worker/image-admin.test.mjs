@@ -1280,4 +1280,12 @@ test('coverage names the hero and icon roles each saved model lacks, a hero and 
     Object.fromEntries(reloaded.models.map((entry) => [entry.title, missingRoles(entry)])),
     cases,
   );
+  // A published panel's website gaps count even when its saved draft is complete.
+  const complete = reloaded.models[0];
+  assert.deepEqual(missingRoles(complete, { heroImageId: complete.heroImageId }), [
+    'heroDarkImageId',
+    'iconImageId',
+    'iconDarkImageId',
+  ]);
+  assert.deepEqual(missingRoles(complete, { ...complete }), []);
 });

@@ -4,7 +4,9 @@ export const ROLES = ['heroImageId', 'heroDarkImageId', 'iconImageId', 'iconDark
 // A panel needs a hero and an icon; a dark-background version of each is preferred.
 export const REQUIRED_ROLES = ['heroImageId', 'iconImageId'];
 
-export const missingRoles = (entry) => ROLES.filter((role) => entry[role] == null);
+// A role is missing when the draft lacks it or, for a published panel, the website lacks it.
+export const missingRoles = (entry, published) =>
+  ROLES.filter((role) => entry[role] == null || (published && published[role] == null));
 
 export function sourceUrl(value) {
   try {

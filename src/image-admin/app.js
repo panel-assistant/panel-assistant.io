@@ -305,16 +305,17 @@ async function publishSelected(review) {
       await refreshPublication();
       const state = publicationState(result.failed);
       const { status, message: reason } = result.error;
+      const stillChosen = result.remaining.filter((id) => chosen.has(id));
       message(
         [
           result.published.length ? `Published ${result.published.map(title).join(', ')}.` : '',
-          state === 'Published'
-            ? `${title(result.failed)} is published; its confirmation was lost (${reason}).`
-            : status >= 400 && status < 500
-              ? `${title(result.failed)} was not published: ${reason}`
+          status >= 400 && status < 500
+            ? `${title(result.failed)} was not published: ${reason}`
+            : state === 'Published'
+              ? `${title(result.failed)} is published; its confirmation was lost (${reason}).`
               : `Could not confirm whether ${title(result.failed)} was published: ${reason} Check publication status before retrying.`,
           result.remaining.length
-            ? `Not attempted: ${result.remaining.map(title).join(', ')}. They stay selected; review them again.`
+            ? `Not attempted: ${result.remaining.map(title).join(', ')}.${stillChosen.length ? ` ${stillChosen.map(title).join(', ')} ${stillChosen.length === 1 ? 'stays' : 'stay'} selected; review again.` : ''}`
             : '',
         ]
           .filter(Boolean)
@@ -523,7 +524,7 @@ const shortMissing = {
 };
 // Required roles first ("Needs hero, icon"), then the preferred dark versions.
 function coverageNote(entry) {
-  const missing = missingRoles(entry);
+  const missing = gaps(entry);
   if (!missing.length) return null;
   const required = missing.filter((role) => REQUIRED_ROLES.includes(role));
   const preferred = missing.filter((role) => !REQUIRED_ROLES.includes(role));
@@ -545,6 +546,12 @@ function selectionControls() {
   $('publish-selected').textContent = `Review selected (${chosen.size})`;
 }
 
+const gaps = (entry) =>
+  missingRoles(
+    entry,
+    publication?.models.find((published) => published.id === entry.id),
+  );
+
 function multiPublishable() {
   return Boolean(!busy && !dirty && !conflict && !publicationLoading && publication && chosen.size);
 }
@@ -558,9 +565,9 @@ function renderModels() {
   // Only panels awaiting publication can be chosen; others drop out as their state changes.
   if (ready)
     for (const id of chosen) if (!pending.some((entry) => entry.id === id)) chosen.delete(id);
-  const incomplete = library.models.filter((entry) => missingRoles(entry).length);
+  const incomplete = library.models.filter((entry) => gaps(entry).length);
   const lacking = incomplete.filter((entry) =>
-    missingRoles(entry).some((role) => REQUIRED_ROLES.includes(role)),
+    gaps(entry).some((role) => REQUIRED_ROLES.includes(role)),
   ).length;
   const unsaved = library.models.filter(hasUnsavedChanges).length;
   const filtering = pendingOnly && ready;
@@ -594,9 +601,11 @@ function renderModels() {
   $('models-empty').hidden = entries.length > 0;
   $('models-empty').textContent = search
     ? 'No panels match this search. Clear the search to see more.'
-    : incompleteOnly
-      ? 'Every panel has a hero and an icon in light and dark versions.'
-      : 'No panels are awaiting publication.';
+    : incompleteOnly && filtering
+      ? 'No panel is both awaiting publication and missing images.'
+      : incompleteOnly
+        ? 'Every panel has a hero and an icon in light and dark versions.'
+        : 'No panels are awaiting publication.';
   $('models').replaceChildren(
     ...entries.map((entry) => {
       const row = element('div', 'model-row');
