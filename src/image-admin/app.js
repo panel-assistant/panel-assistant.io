@@ -301,12 +301,18 @@ async function publishSelected(review) {
     $('publish-dialog').close();
     if (result.failed) {
       const title = (id) => savedLibrary.models.find((entry) => entry.id === id)?.title ?? id;
-      busy = false;
+      // Stay busy until the refreshed status is known: a lost response may still have published.
       await refreshPublication();
+      const state = publicationState(result.failed);
+      const { status, message: reason } = result.error;
       message(
         [
           result.published.length ? `Published ${result.published.map(title).join(', ')}.` : '',
-          `${title(result.failed)} was not published: ${result.error.message}`,
+          state === 'Published'
+            ? `${title(result.failed)} is published; its confirmation was lost (${reason}).`
+            : status >= 400 && status < 500
+              ? `${title(result.failed)} was not published: ${reason}`
+              : `Could not confirm whether ${title(result.failed)} was published: ${reason} Check publication status before retrying.`,
           result.remaining.length
             ? `Not attempted: ${result.remaining.map(title).join(', ')}. They stay selected; review them again.`
             : '',
