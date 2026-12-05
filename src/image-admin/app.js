@@ -2,6 +2,7 @@ import { sessionInfo, signIn } from './auth.js';
 import { reconcileDraft } from './merge.js';
 import {
   REQUIRED_ROLES,
+  coveragePanels,
   missingRoles,
   publicationState as stateOf,
   publishPanels,
@@ -565,10 +566,14 @@ function renderModels() {
   // Only panels awaiting publication can be chosen; others drop out as their state changes.
   if (ready)
     for (const id of chosen) if (!pending.some((entry) => entry.id === id)) chosen.delete(id);
-  const incomplete = library.models.filter((entry) => gaps(entry).length);
-  const lacking = incomplete.filter((entry) =>
-    gaps(entry).some((role) => REQUIRED_ROLES.includes(role)),
+  // Published panels the draft no longer holds are listed too, read-only, for their website gaps.
+  const coverage = coveragePanels(library.models, publication);
+  const incomplete = coverage.filter(({ missing }) => missing.length);
+  const lacking = incomplete.filter(({ missing }) =>
+    missing.some((role) => REQUIRED_ROLES.includes(role)),
   ).length;
+  const incompleteIds = new Set(incomplete.map(({ entry }) => entry.id));
+  const websiteOnly = coverage.filter((panel) => panel.websiteOnly).map(({ entry }) => entry);
   const unsaved = library.models.filter(hasUnsavedChanges).length;
   const filtering = pendingOnly && ready;
   $('pending-panels').disabled = busy || !ready;
@@ -591,13 +596,14 @@ function renderModels() {
       : '') +
     ` ${lacking} ${lacking === 1 ? 'panel lacks' : 'panels lack'} a hero or icon; ${incomplete.length - lacking} more ${incomplete.length - lacking === 1 ? 'has' : 'have'} no dark version.`;
   const search = $('model-search').value.toLowerCase().trim();
-  const entries = library.models.filter(
+  const entries = [...library.models, ...websiteOnly].filter(
     (entry) =>
       `${entry.title} ${entry.id}`.toLowerCase().includes(search) &&
       (!filtering || pending.includes(entry)) &&
-      (!incompleteOnly || incomplete.includes(entry)),
+      (!incompleteOnly || incompleteIds.has(entry.id)),
   );
-  $('model-count').textContent = `${entries.length} of ${library.models.length} models`;
+  $('model-count').textContent =
+    `${entries.length} of ${library.models.length + websiteOnly.length} models`;
   $('models-empty').hidden = entries.length > 0;
   $('models-empty').textContent = search
     ? 'No panels match this search. Clear the search to see more.'
@@ -609,6 +615,17 @@ function renderModels() {
   $('models').replaceChildren(
     ...entries.map((entry) => {
       const row = element('div', 'model-row');
+      if (websiteOnly.includes(entry)) {
+        const label = element('div', 'model-label model-website-only');
+        label.append(
+          element('span', '', entry.title ?? entry.id),
+          element('small', 'model-publication', 'Published · not in the saved draft'),
+        );
+        const note = coverageNote(entry);
+        if (note) label.append(note);
+        row.append(label);
+        return row;
+      }
       const button = element('button');
       button.type = 'button';
       button.disabled = busy;

@@ -11,6 +11,25 @@ const lacks = (entry, role) => entry[role] == null || entry[role] === entry[LIGH
 export const missingRoles = (entry, published) =>
   ROLES.filter((role) => lacks(entry, role) || (published && lacks(published, role)));
 
+// Every saved panel, judged against its published entry, then every published panel the draft no
+// longer holds, so the website's gaps stay listed even after its draft entry is removed.
+export function coveragePanels(models, snapshot) {
+  const live = snapshot?.models ?? [];
+  return [
+    ...models.map((entry) => ({
+      entry,
+      missing: missingRoles(
+        entry,
+        live.find((published) => published.id === entry.id),
+      ),
+      websiteOnly: false,
+    })),
+    ...live
+      .filter((published) => !models.some((entry) => entry.id === published.id))
+      .map((entry) => ({ entry, missing: missingRoles(entry), websiteOnly: true })),
+  ];
+}
+
 export function sourceUrl(value) {
   try {
     const url = new URL(value);

@@ -788,3 +788,31 @@ test('a multi-panel publish stops at the first panel that fails its check and na
     ['Published', 'Private sources only', 'Awaiting publication', 'Awaiting publication'],
   );
 });
+
+test('coverage lists a published panel with missing roles after its draft entry is removed', async () => {
+  const { coveragePanels } = await import('../src/image-admin/publication.js');
+  const f = fixture(),
+    library = await f.prepare();
+  const published = await (await f.publish(library)).json();
+  // vendor/panel is live with a hero and no icon; the draft then drops it.
+  const saved = await f.save({ revision: library.revision, models: [library.models[1]] });
+  const snapshot = await (await f.send('publication')).json();
+  assert.deepEqual(snapshot, published);
+  const panels = coveragePanels(saved.models, snapshot);
+  assert.deepEqual(
+    panels.map(({ entry, missing, websiteOnly }) => [entry.id, missing, websiteOnly]),
+    [
+      ['vendor/other', ['heroImageId', 'heroDarkImageId', 'iconImageId', 'iconDarkImageId'], false],
+      ['vendor/panel', ['heroDarkImageId', 'iconImageId', 'iconDarkImageId'], true],
+    ],
+  );
+  // A draft entry is judged against its published entry too.
+  const both = coveragePanels(library.models, snapshot);
+  assert.deepEqual(
+    both.map(({ entry, websiteOnly }) => [entry.id, websiteOnly]),
+    [
+      ['vendor/panel', false],
+      ['vendor/other', false],
+    ],
+  );
+});

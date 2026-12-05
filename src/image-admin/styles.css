@@ -860,3 +860,8 @@ body.busy .button {
   color: var(--ink);
   font-weight: 700;
 }
+
+.model-website-only {
+  padding: 0.5rem 0.75rem;
+  opacity: 0.85;
+}
