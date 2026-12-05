@@ -1259,15 +1259,20 @@ test('coverage names the hero and icon roles each saved model lacks, a hero and 
   };
   const models = [];
   for (const [name, cleared] of Object.entries(cases)) {
-    const image = await (
-      await upload(env, cookie, { metadata: { ...meta, id: `${name}-front` } })
-    ).json();
-    image.delivery.icon = (
-      await (await uploadIcon(env, cookie, image.original.sha256)).json()
-    ).icon;
-    const entry = { id: `vendor/${name}`, title: name, images: [image] };
-    for (const role of full) if (!cleared.includes(role)) entry[role] = image.id;
-    if (name === 'sources-only') image.archiveOnly = true;
+    const images = [];
+    for (const variant of ['front', 'dark']) {
+      const added = await (
+        await upload(env, cookie, { metadata: { ...meta, id: `${name}-${variant}` } })
+      ).json();
+      added.delivery.icon = (
+        await (await uploadIcon(env, cookie, added.original.sha256)).json()
+      ).icon;
+      images.push(added);
+    }
+    const entry = { id: `vendor/${name}`, title: name, images };
+    for (const role of full)
+      if (!cleared.includes(role)) entry[role] = images[role.includes('Dark') ? 1 : 0].id;
+    if (name === 'sources-only') for (const image of images) image.archiveOnly = true;
     if (name === 'empty') entry.images = [];
     if (name === 'no-icon') entry.iconImageId = null; // saved explicitly cleared
     models.push(entry);
@@ -1288,4 +1293,12 @@ test('coverage names the hero and icon roles each saved model lacks, a hero and 
     'iconDarkImageId',
   ]);
   assert.deepEqual(missingRoles(complete, { ...complete }), []);
+  // A dark id equal to its light id is one image, in the draft or on the website.
+  const legacy = {
+    ...complete,
+    heroDarkImageId: complete.heroImageId,
+    iconDarkImageId: complete.iconImageId,
+  };
+  assert.deepEqual(missingRoles(legacy), ['heroDarkImageId', 'iconDarkImageId']);
+  assert.deepEqual(missingRoles(complete, legacy), ['heroDarkImageId', 'iconDarkImageId']);
 });
