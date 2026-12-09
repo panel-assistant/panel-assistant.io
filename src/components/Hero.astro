@@ -2,9 +2,29 @@
 // Artwork source: https://github.com/maxlyth/pickles/blob/main/pickles.svg
 // Refresh public/pickles.svg with: node src/pickles/sync.mjs <pickles checkout> <commit>
 // The homepage hero: the headline, what the product is, the ways in, and a wall panel showing a
-// Home Assistant dashboard drawn in Home Assistant's own colours for the current theme.
-const { data } = Astro.locals.starlightRoute.entry;
+// Home Assistant dashboard drawn in Home Assistant's own colours for the current theme. On the
+// English home page, when src/hero/variants.json lists candidates, it is one column instead: the
+// words centred, then a large animated stage (HeroStage.astro) whose top shows above the fold.
+import HeroStage from './home/HeroStage.astro';
+import variants from '../hero/variants.json';
+import { heroSetup, loadHeroMedia } from '../hero/setup.mjs';
+
+const route = Astro.locals.starlightRoute;
+const { data } = route.entry;
 const t = Astro.locals.t;
+// Starlight gives the root index page the id ''.
+const englishHome = route.locale === undefined && route.id === '' && !route.isFallback;
+const stage = englishHome
+  ? heroSetup({
+      variants,
+      media: loadHeroMedia(),
+      label: (id: string) => {
+        const key = `hero.stage.${id}` as Parameters<typeof t>[0];
+        const text = t(key);
+        return text && text !== key ? text : undefined;
+      },
+    })
+  : null;
 const { title = data.title, tagline, actions = [] } = data.hero || {};
 
 const heart =
@@ -75,7 +95,7 @@ const lastCards = [
     <a href={Astro.locals.starlightRoute.siteTitleHref}>{t('error.home')}</a>
   </section>
 ) : (
-  <div class="hero not-content">
+  <div class:list={['hero', 'not-content', { 'one-column': stage }]}>
     <div class="words">
       <p class="eyebrow">
         {eyebrow[0]}
@@ -125,85 +145,89 @@ const lastCards = [
       </div>
     </div>
 
-    <figure class="scene">
-      <div class="panel" role="img" aria-label={t('hero.panel')}>
-        <div class="ha">
-          <div class="ha-bar">
-            <span class="on">{t('hero.tab.home')}</span>
-            <span>{t('hero.tab.lights')}</span>
-            <span>{t('hero.tab.climate')}</span>
-            <span>{t('hero.tab.security')}</span>
-            <em>18:42</em>
-          </div>
-          <div class="ha-grid">
-            {cards.slice(0, 1).map((c) => (
-              <div class:list={['card', c.tone]}>
-                <div class="ico">
-                  <svg viewBox="0 0 24 24">
-                    <path d={c.icon} />
-                  </svg>
-                </div>
-                <div>
-                  <b>{c.name}</b>
-                  <small>{c.state}</small>
-                </div>
-              </div>
-            ))}
-            <div class="card tall">
-              <div class="dial">
-                <svg viewBox="0 0 100 100">
-                  <circle class="track" cx="50" cy="50" r="40" stroke-dasharray="188 64"></circle>
-                  <circle class="heat" cx="50" cy="50" r="40" stroke-dasharray="118 134"></circle>
-                </svg>
-                <strong>21.5°</strong>
-              </div>
-              <div>
-                <b>{t('hero.card.living_room')}</b>
-                <small>{t('hero.card.living_room.state')}</small>
-              </div>
+    {stage ? (
+      <HeroStage stage={stage} />
+    ) : (
+      <figure class="scene">
+        <div class="panel" role="img" aria-label={t('hero.panel')}>
+          <div class="ha">
+            <div class="ha-bar">
+              <span class="on">{t('hero.tab.home')}</span>
+              <span>{t('hero.tab.lights')}</span>
+              <span>{t('hero.tab.climate')}</span>
+              <span>{t('hero.tab.security')}</span>
+              <em>18:42</em>
             </div>
-            {cards.slice(1).map((c) => (
-              <div class:list={['card', c.tone]}>
+            <div class="ha-grid">
+              {cards.slice(0, 1).map((c) => (
+                <div class:list={['card', c.tone]}>
+                  <div class="ico">
+                    <svg viewBox="0 0 24 24">
+                      <path d={c.icon} />
+                    </svg>
+                  </div>
+                  <div>
+                    <b>{c.name}</b>
+                    <small>{c.state}</small>
+                  </div>
+                </div>
+              ))}
+              <div class="card tall">
+                <div class="dial">
+                  <svg viewBox="0 0 100 100">
+                    <circle class="track" cx="50" cy="50" r="40" stroke-dasharray="188 64"></circle>
+                    <circle class="heat" cx="50" cy="50" r="40" stroke-dasharray="118 134"></circle>
+                  </svg>
+                  <strong>21.5°</strong>
+                </div>
+                <div>
+                  <b>{t('hero.card.living_room')}</b>
+                  <small>{t('hero.card.living_room.state')}</small>
+                </div>
+              </div>
+              {cards.slice(1).map((c) => (
+                <div class:list={['card', c.tone]}>
+                  <div class="ico">
+                    <svg viewBox="0 0 24 24">
+                      <path d={c.icon} />
+                    </svg>
+                  </div>
+                  <div>
+                    <b>{c.name}</b>
+                    <small>{c.state}</small>
+                  </div>
+                </div>
+              ))}
+              <div class="card wide blue">
                 <div class="ico">
                   <svg viewBox="0 0 24 24">
-                    <path d={c.icon} />
+                    <path d="M7 19a5 5 0 0 1-.6-9.96A6.5 6.5 0 0 1 19 10.5 4.25 4.25 0 0 1 18 19z"></path>
                   </svg>
                 </div>
                 <div>
-                  <b>{c.name}</b>
-                  <small>{c.state}</small>
+                  <b>{t('hero.card.weather')}</b>
+                  <small>{t('hero.card.weather.state')}</small>
                 </div>
               </div>
-            ))}
-            <div class="card wide blue">
-              <div class="ico">
-                <svg viewBox="0 0 24 24">
-                  <path d="M7 19a5 5 0 0 1-.6-9.96A6.5 6.5 0 0 1 19 10.5 4.25 4.25 0 0 1 18 19z"></path>
-                </svg>
-              </div>
-              <div>
-                <b>{t('hero.card.weather')}</b>
-                <small>{t('hero.card.weather.state')}</small>
-              </div>
+              {lastCards.map((c) => (
+                <div class:list={['card', c.tone]}>
+                  <div class="ico">
+                    <svg viewBox="0 0 24 24">
+                      <path d={c.icon} />
+                    </svg>
+                  </div>
+                  <div>
+                    <b>{c.name}</b>
+                    <small>{c.state}</small>
+                  </div>
+                </div>
+              ))}
             </div>
-            {lastCards.map((c) => (
-              <div class:list={['card', c.tone]}>
-                <div class="ico">
-                  <svg viewBox="0 0 24 24">
-                    <path d={c.icon} />
-                  </svg>
-                </div>
-                <div>
-                  <b>{c.name}</b>
-                  <small>{c.state}</small>
-                </div>
-              </div>
-            ))}
           </div>
         </div>
-      </div>
-      <figcaption>{t('hero.caption')}</figcaption>
-    </figure>
+        <figcaption>{t('hero.caption')}</figcaption>
+      </figure>
+    )}
   </div>
 )}
 
@@ -578,6 +602,47 @@ const lastCards = [
     font-size: var(--sl-text-sm);
     color: var(--sl-color-gray-3);
     text-align: center;
+  }
+
+  /*
+   * One column: the words centred above a full-width stage. Sized so the headline keeps one line at
+   * 1280 px and the stage starts about 485 px down, so a third of it shows above the fold at
+   * 1280 x 720 and half at 1440 x 900.
+   */
+  .hero.one-column {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+    padding-block: 1.75rem 2rem;
+  }
+  .one-column .words {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+  .one-column h1 {
+    max-width: none;
+    font-size: clamp(2.25rem, 4.4vw, 3.4rem);
+    margin-top: 0.9rem;
+  }
+  .one-column .sub {
+    max-width: none;
+    margin-top: 0.9rem;
+  }
+  .one-column .lede {
+    max-width: 46em;
+    margin: 0.75rem 0 1.4rem;
+  }
+  .one-column .actions,
+  .one-column .facts-wrap {
+    align-self: stretch;
+  }
+  .one-column .facts-wrap {
+    margin-top: 1.25rem;
+  }
+  .one-column .actions-row,
+  .one-column .facts {
+    justify-content: center;
   }
 
   @media (max-width: 62rem) {

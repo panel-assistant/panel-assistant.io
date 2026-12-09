@@ -1,0 +1,69 @@
+---
+// The home page stage: one hero candidate, as a poster with a muted looping video over it, in a box
+// whose shape is fixed before anything loads. Which candidates exist and which are live is in
+// src/hero/variants.json; the media comes from tools/hero/import.mjs.
+import { chooseHero } from '../../hero/choose.mjs';
+import { pickHero } from '../../hero/pick.mjs';
+import { playHero } from '../../hero/play.mjs';
+import { inlineJson } from '../../hero/setup.mjs';
+
+interface Props {
+  stage: {
+    label: string;
+    usePhone: boolean;
+    css: string;
+    choose: unknown;
+    play: unknown;
+  };
+}
+const { stage } = Astro.props;
+const choose = `(${chooseHero})(window,${inlineJson(stage.choose)},${pickHero});`;
+const play = `(${playHero})(window,${inlineJson(stage.play)});`;
+---
+
+<script is:inline set:html={choose} />
+<style is:inline set:html={stage.css}></style>
+<figure
+  class="hero-stage"
+  role="img"
+  aria-label={stage.label}
+  data-phone={stage.usePhone || undefined}
+></figure>
+<script is:inline set:html={play} />
+<style>
+  .hero-stage {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    margin: 0;
+    overflow: hidden;
+    border-radius: 1.25rem;
+    box-shadow: 0 0 0 1px var(--pa-line);
+    background-color: var(--pa-wall);
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+  }
+  @media (max-width: 40rem) {
+    .hero-stage[data-phone] {
+      aspect-ratio: 4 / 5;
+    }
+  }
+  .hero-stage :global(.hero-video) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .hero-stage :global(.hero-video[data-playing]) {
+    opacity: 1;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hero-stage :global(.hero-video) {
+      display: none;
+    }
+  }
+</style>
