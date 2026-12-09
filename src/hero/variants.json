@@ -1,0 +1,10 @@
+{
+  "$comment": "live: the candidates shown on the English home page. Empty keeps the two-column hero; one id shows that candidate to everyone; two or more give each visitor one at random, kept in their browser. source: the file name stem the import script reads (tools/hero/import.mjs).",
+  "live": [],
+  "candidates": {
+    "a": { "source": "r2-a-reel" },
+    "b": { "source": "r2-b-setup" },
+    "c": { "source": "r2-c-duet" },
+    "d": { "source": "r2-d-every" }
+  }
+}
