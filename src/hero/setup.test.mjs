@@ -83,3 +83,11 @@ test('without phone cuts there is no phone rule', () => {
 test('inline configuration cannot close its script element', () => {
   assert.equal(inlineJson({ x: '</script>' }), '{"x":"\\u003c/script>"}');
 });
+
+test('counting is switched on only while two or more candidates are compared', () => {
+  assert.equal(heroSetup({ variants: variants(['a']), media, label }).count, null);
+  assert.deepEqual(heroSetup({ variants: variants(['a', 'b']), media, label }).count, {
+    endpoint: '/count/hero',
+    phoneQuery: '(max-width: 40rem)',
+  });
+});

@@ -23,7 +23,7 @@ npm run build
 
 These are the same three checks CI runs. `npm run format` fixes formatting in place. The build fails on a broken internal link, so a page that links to one that does not exist yet will not pass.
 
-The built site loads nothing from anywhere else and contains no analytics. Astro's build tooling reports anonymous usage data by default; CI turns that off with `ASTRO_TELEMETRY_DISABLED=1`, and `npx astro telemetry disable` turns it off for your own machine.
+The built site loads nothing from anywhere else. Its one measurement is a count of which home page hero a visitor was shown and whether they pressed one of its buttons, made only while two or more heroes are being compared (`src/hero/variants.json`): each count holds the hero, the event, phone or desktop and the theme, and no cookie, identifier, address or browser detail; browsers that send Global Privacy Control or Do Not Track are not counted. Astro's build tooling reports anonymous usage data by default; CI turns that off with `ASTRO_TELEMETRY_DISABLED=1`, and `npx astro telemetry disable` turns it off for your own machine.
 
 ## Writing for this site
 

@@ -5,6 +5,7 @@
 import { chooseHero } from '../../hero/choose.mjs';
 import { pickHero } from '../../hero/pick.mjs';
 import { playHero } from '../../hero/play.mjs';
+import { countHero } from '../../hero/count.mjs';
 import { inlineJson } from '../../hero/setup.mjs';
 
 interface Props {
@@ -14,11 +15,13 @@ interface Props {
     css: string;
     choose: unknown;
     play: unknown;
+    count: unknown;
   };
 }
 const { stage } = Astro.props;
 const choose = `(${chooseHero})(window,${inlineJson(stage.choose)},${pickHero});`;
 const play = `(${playHero})(window,${inlineJson(stage.play)});`;
+const count = stage.count && `(${countHero})(window,${inlineJson(stage.count)});`;
 ---
 
 <script is:inline set:html={choose} />
@@ -30,6 +33,7 @@ const play = `(${playHero})(window,${inlineJson(stage.play)});`;
   data-phone={stage.usePhone || undefined}
 ></figure>
 <script is:inline set:html={play} />
+{count && <script is:inline set:html={count} />}
 <style>
   .hero-stage {
     position: relative;
