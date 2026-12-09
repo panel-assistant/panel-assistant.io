@@ -11,6 +11,8 @@ sidebar:
 
 La gama NSPanel Pro original incluye dos paneles físicamente diferentes, el **[86P](/es/hardware/panels/sonoff/nspanel-pro-86p/)** y el **[120P](/es/hardware/panels/sonoff/nspanel-pro-120p/)**, denominados por las cajas de pared europeas de 86 mm y 120 mm. Ambos incorporan un **coordinador Zigbee 3.0**, carecen de NFC e IR y tienen la CPU menos potente de los paneles plenamente compatibles. Comparten casi todo lo documentado aquí (root, WebView, LED, sensores, pasarela Zigbee); la página de cada variante contiene solo sus especificaciones propias y los pocos datos diferentes. Esta página se investigó principalmente mediante ingeniería inversa en un **86P** real (Android 8.1, con root, `su` de toolbox), con verificación independiente en un 120P real donde se indica.
 
+El **[NSPanel Pro Gen2 86](/es/hardware/panels/sonoff/nspanel-pro-gen2-86/)** es el modelo con dos relés de la misma plataforma y línea de versiones de firmware (RK3326-**S**, dos relés, EFR32**MG24**). Funciona con Android 11, frente al Android 8.1 de los modelos originales. Desde la versión 1.0.5, la app del panel incluye un perfil propio para NSPanel Pro Gen2 con el que controla sus dos relés. El propietario fxsml proporcionó los datos del hardware de dos unidades. Gracias, fxsml.
+
 ## También se vende como
 
 Sonoff NSPanel Pro 86, NSPanel Pro 120, NSPanel Pro 86P, NSPanel Pro 120P, NSPanel120P, NSPanel Pro Gen1, px30_evb, SN_3326S, SN-RKPX30-NSP-01, nspanel-pro, nspanel-pro-ver120. No debe confundirse con NSPanel Pro Gen2 ni las placas Tuya S6E y T6E, que son hardware diferente.
