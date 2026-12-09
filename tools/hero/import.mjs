@@ -21,10 +21,10 @@ const variants = JSON.parse(readFileSync(join(root, 'src/hero/variants.json'), '
 const OUT = join(root, 'public/hero');
 const MANIFEST = join(root, 'src/hero/media.json');
 const THEMES = ['dark', 'light'];
-// Poster widths in pixels. The desktop stage is at most about 1400 CSS pixels wide and the phone
-// stage about 360, so each cut has a 1x and a 2x size.
+// Poster widths in pixels: a 1x size at least as wide as the stage is shown (the desktop stage is
+// up to about 1500 CSS pixels wide, the phone stage about 360) and a 2x size, capped at the source.
 const CUTS = {
-  desktop: { suffix: '', widths: [1200, 2400] },
+  desktop: { suffix: '', widths: [1600, 2400] },
   phone: { suffix: '-phone', widths: [540, 1080] },
 };
 const OWNED = /^[a-z0-9]+-(desktop|phone)-(dark|light)(-\d+)?\.(mp4|webp)$/;
