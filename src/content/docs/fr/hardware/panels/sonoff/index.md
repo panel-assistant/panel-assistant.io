@@ -11,6 +11,8 @@ sourceCommit: 3c2d618c24d3ddd2baf1868792ee3e46ad57f8de
 
 La gamme NSPanel Pro d’origine comprend deux panneaux physiquement différents, les **[86P](/fr/hardware/panels/sonoff/nspanel-pro-86p/)** et **[120P](/fr/hardware/panels/sonoff/nspanel-pro-120p/)**, nommés d’après les boîtes murales européennes de 86 mm et 120 mm. Les deux intègrent un **coordinateur Zigbee 3.0**, sans NFC ni IR, et le processeur le moins puissant des panneaux entièrement pris en charge. Ils partagent presque tout ce qui est documenté ici (root, WebView, LED, capteurs, passerelle Zigbee) ; la page de chaque variante ne contient que ses propres caractéristiques et les quelques différences. La rétro-ingénierie de cette page a été menée principalement sur un **86P** réel (Android 8.1, rooté, `su` toolbox), avec vérification séparée sur un 120P réel aux endroits indiqués.
 
+Le **[NSPanel Pro Gen2 86](/fr/hardware/panels/sonoff/nspanel-pro-gen2-86/)** est le modèle à deux relais de la même plateforme et suit la même série de versions du firmware (RK3326-**S**, deux relais, EFR32**MG24**). Il fonctionne sous Android 11, contre Android 8.1 pour les modèles d’origine. Depuis la version 1.0.5, l’application du panneau inclut un profil propre au NSPanel Pro Gen2 qui commande ses deux relais. Un propriétaire, fxsml, a communiqué les caractéristiques matérielles de deux exemplaires. Merci, fxsml.
+
 <a id="also-sold-as"></a>
 
 ## Autres noms commerciaux
