@@ -12,7 +12,7 @@ Ein Update beginnt, wenn Panel Assistant oder du es ausdrücklich anforderst. Di
 
 Ein über Home Assistant gestartetes Update der Panel-App kann auf unterstützten Panels auch eine geprüfte, kompatible System-WebView installieren. Wenn der Schritt für die Browser-Engine unvollständig bleibt, verwende **Erneut versuchen** in der Update-Reparatur. Dabei wird vorhandene Arbeit geprüft, bevor ein weiterer Versuch angefordert wird. Es gibt keine geplanten Wiederholungen. Andere Panels benötigen weiterhin den Play Store, die Herstellerfirmware oder den unter [System-WebView aktualisieren](/de/hardware/guides/update-the-webview/) beschriebenen manuellen Weg.
 
-Ein unterstütztes gerootetes Panel kann Netzwerk-ADB ausgeschaltet lassen, während Panel Assistant es über seine authentifizierte App-Verbindung verwaltet. App-Updates und unterstützte Wartungsarbeiten verwenden diese Verbindung und den privilegierten Installer des Panels. Der lokale Wiederherstellungsdienst kann Netzwerk-ADB wieder öffnen, wenn die App-Verbindung nicht mehr erneuert wird oder die Wiederherstellung es erfordert.
+Ab Version 1.0.5 der Panel-App belässt ein unterstütztes gerootetes Panel Netzwerk-ADB in dem Zustand, den seine Firmware vorgibt, und sein Besitzer kann auf der Einstellungsseite des Panels **Keep ADB off** aktivieren, damit Netzwerk-ADB ausgeschaltet bleibt, wobei Panel Assistant das Panel in beiden Fällen über die authentifizierte Verbindung der App verwaltet. App-Updates und unterstützte Wartungsarbeiten verwenden diese Verbindung und den privilegierten Installer des Panels. Der lokale Wiederherstellungsdienst kann Netzwerk-ADB wieder öffnen, wenn die App-Verbindung nicht mehr erneuert wird oder die Wiederherstellung es erfordert.
 
 ### Panels, die ADB benötigen
 

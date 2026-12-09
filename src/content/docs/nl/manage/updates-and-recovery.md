@@ -12,7 +12,7 @@ Een update begint wanneer Panel Assistant of jij er expliciet om vraagt. De pane
 
 Een vanuit Home Assistant gestarte paneel-app-update kan op ondersteunde panelen ook een geverifieerde, compatibele systeem-WebView installeren. Blijft de browser-enginefase onafgerond, gebruik dan **Opnieuw proberen** in de update-reparatie. Daarbij wordt bestaand werk gecontroleerd voordat een nieuwe poging wordt aangevraagd; er is geen geplande nieuwe poging. Andere panelen hebben nog de Play Store, firmware van de fabrikant of de handmatige route onder [De systeem-WebView bijwerken](/nl/hardware/guides/update-the-webview/) nodig.
 
-Een ondersteund geroot paneel kan netwerk-ADB uit laten terwijl Panel Assistant het via de geauthenticeerde app-verbinding beheert. App-updates en ondersteund onderhoud gebruiken die verbinding en het bevoorrechte installatieprogramma van het paneel. De lokale herstelservice kan netwerk-ADB weer openen als de app-verbinding niet meer wordt vernieuwd of herstel dat vereist.
+Vanaf versie 1.0.5 van de paneel-app laat een ondersteund geroot paneel de instelling voor netwerk-ADB van de firmware intact en de eigenaar kan op de instellingenpagina van het paneel zelf **Keep ADB off** inschakelen om netwerk-ADB uit te houden, terwijl Panel Assistant het paneel in beide gevallen via de geauthenticeerde app-verbinding beheert. App-updates en ondersteund onderhoud gebruiken die verbinding en het bevoorrechte installatieprogramma van het paneel. De lokale herstelservice kan netwerk-ADB weer openen als de app-verbinding niet meer wordt vernieuwd of herstel dat vereist.
 
 ### Panelen die ADB nodig hebben
 

@@ -12,7 +12,7 @@ Aktualizacja rozpoczyna się, gdy Panel Assistant lub ty jawnie jej zażądacie.
 
 Aktualizacja aplikacji panelu uruchomiona z Home Assistant może też zainstalować zweryfikowany, zgodny System WebView na obsługiwanych panelach. Jeśli etap silnika przeglądarki pozostaje niedokończony, użyj działania **Spróbuj ponownie** w naprawie aktualizacji. Przed zażądaniem kolejnej próby sprawdza ono dotychczasową pracę; nie ma zaplanowanego ponawiania. Pozostałe panele nadal wymagają Sklepu Play, firmware producenta lub ręcznej metody opisanej w [aktualizowaniu systemowego WebView](/pl/hardware/guides/update-the-webview/).
 
-Obsługiwany panel z rootem może utrzymywać sieciowe ADB wyłączone, podczas gdy Panel Assistant zarządza nim przez uwierzytelnione połączenie aplikacji. Aktualizacje aplikacji i obsługiwane czynności konserwacyjne używają tego połączenia i uprzywilejowanego instalatora panelu. Lokalna usługa odzyskiwania może ponownie otworzyć sieciowe ADB, jeśli połączenie aplikacji przestanie być odnawiane lub wymaga tego odzyskiwanie.
+Od wersji 1.0.5 aplikacji panelu obsługiwany panel z rootem pozostawia sieciowe ADB w stanie określonym przez firmware, a właściciel może włączyć **Keep ADB off** na stronie ustawień samego panelu, aby sieciowe ADB pozostało wyłączone, przy czym w obu przypadkach Panel Assistant zarządza panelem przez uwierzytelnione połączenie aplikacji. Aktualizacje aplikacji i obsługiwane czynności konserwacyjne używają tego połączenia i uprzywilejowanego instalatora panelu. Lokalna usługa odzyskiwania może ponownie otworzyć sieciowe ADB, jeśli połączenie aplikacji przestanie być odnawiane lub wymaga tego odzyskiwanie.
 
 ### Panele wymagające ADB
 
