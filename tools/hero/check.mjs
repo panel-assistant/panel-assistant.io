@@ -48,6 +48,9 @@ const candidates = Object.keys(variants.candidates).filter(
   (id) => media[id]?.desktop && (!only || only.includes(id)),
 );
 const live = variants.live;
+const strings = JSON.parse(readFileSync(join(root, 'src/content/i18n/en.json'), 'utf8'));
+// The phone cut is used only when every live candidate has one (src/hero/setup.mjs).
+const usePhone = live.length > 0 && live.every((id) => media[id]?.phone);
 const ALL_VIEWPORTS = { '1280x720': [1280, 720], '1440x900': [1440, 900], '390x844': [390, 844] };
 const VIEWPORTS = Object.fromEntries(
   arg('viewports', Object.keys(ALL_VIEWPORTS).join(','))
@@ -112,7 +115,7 @@ const launch = (engine) =>
   engine === 'chromium'
     ? chromium.launch({
         executablePath: process.env.CHROME ?? '/usr/bin/chromium',
-        args: ['--no-sandbox', '--autoplay-policy=no-user-gesture-required'],
+        args: ['--no-sandbox'],
       })
     : webkit.launch();
 
@@ -193,6 +196,9 @@ const videoState = (page) =>
           paused: v.paused,
           playing: v.hasAttribute('data-playing'),
           error: v.error?.code ?? null,
+          muted: v.muted,
+          loop: v.loop,
+          inline: v.playsInline,
         }
       : null;
   });
@@ -232,6 +238,15 @@ async function candidateRun(browser, engine, viewport, theme, id) {
   }
   r.video = state;
   r.plays = !!(state?.playing && state.time > 0.3 && !state.paused);
+  check(r.plays, `${key}: the video does not play: ${JSON.stringify(state)}`);
+  check(
+    state?.muted && state.loop && state.inline,
+    `${key}: the video is not muted, looping and inline: ${JSON.stringify(state)}`,
+  );
+  r.label = await page.evaluate(() =>
+    document.querySelector('.hero-stage')?.getAttribute('aria-label'),
+  );
+  check(r.label === strings[`hero.stage.${id}`], `${key}: the stage is labelled "${r.label}"`);
   const after = await page.evaluate(geometry);
   r.shift = moved(before, after);
   check(!r.shift.length, `${key}: moved while media loaded: ${r.shift.join(', ')}`);
@@ -243,6 +258,14 @@ async function candidateRun(browser, engine, viewport, theme, id) {
   r.visible = Math.max(0, Math.min(g.stage.height, g.vh - g.stage.top));
   r.share = +(r.visible / g.stage.height).toFixed(3);
   r.overflow = g.scrollWidth > g.vw;
+  const cut = viewport === '390x844' && usePhone && media[id].phone ? 'phone' : 'desktop';
+  r.cut = cut;
+  r.ratio = +(g.stage.width / g.stage.height).toFixed(3);
+  const ratio = viewport === '390x844' && usePhone ? 4 / 5 : 16 / 9;
+  check(
+    Math.abs(r.ratio - ratio) < 0.01,
+    `${key}: the stage is ${r.ratio}:1, not ${ratio.toFixed(3)}`,
+  );
   check(!r.overflow, `${key}: page is ${g.scrollWidth} wide in a ${g.vw} viewport`);
   if (viewport !== '390x844') check(r.h1Lines === 1, `${key}: headline has ${r.h1Lines} lines`);
   if (viewport === '1280x720') {
@@ -253,8 +276,7 @@ async function candidateRun(browser, engine, viewport, theme, id) {
   const videos = [...new Set(seen.filter((p) => p.endsWith('.mp4')))];
   r.posters = posters;
   r.videos = videos;
-  const cut = viewport === '390x844' ? 'phone' : 'desktop';
-  const own = new RegExp(`^/hero/${id}-(${cut}|desktop)-${theme}[-.]`);
+  const own = new RegExp(`^/hero/${id}-${cut}-${theme}[-.]`);
   check(posters.length === 1, `${key}: ${posters.length} posters fetched: ${posters.join(' ')}`);
   check(videos.length <= 1, `${key}: ${videos.length} videos fetched: ${videos.join(' ')}`);
   for (const p of [...posters, ...videos]) check(own.test(p), `${key}: fetched ${p}`);
@@ -391,7 +413,7 @@ for (const engine of engines) {
               `stage top ${r.stageTop} height ${r.stageHeight}, ${Math.round(r.share * 100)}% above the fold, ` +
               `shift ${r.shift.length ? r.shift.join('; ') : 'none'}, ` +
               `video ${r.plays ? `plays (t=${r.video.time.toFixed(2)})` : `does not play ${JSON.stringify(r.video)}`}, ` +
-              `fetched ${r.posters.length} poster ${r.videos.length} video${r.overflow ? ', OVERFLOW' : ''}` +
+              `fetched ${r.posters.length} poster ${r.videos.length} video (${r.cut} cut, ${r.ratio}:1)${r.overflow ? ', OVERFLOW' : ''}` +
               (r.themeFollow
                 ? `, theme toggle -> ${r.themeFollow}, paused off screen ${r.pausesOffScreen}`
                 : ''),
