@@ -18,9 +18,11 @@ const stage = englishHome
   ? heroSetup({
       variants,
       media: loadHeroMedia(),
+      // The key is built from the candidate id, so it is looked up as a plain string; a missing
+      // key comes back as itself.
       label: (id: string) => {
-        const key = `hero.stage.${id}` as Parameters<typeof t>[0];
-        const text = t(key);
+        const key = `hero.stage.${id}`;
+        const text = (t as unknown as (key: string) => string)(key);
         return text && text !== key ? text : undefined;
       },
     })
