@@ -22,6 +22,7 @@ const LOCALES = [
   'zh-hans',
   'zh-hant',
 ];
+const FIRST_USE_LOCALES = ['sv', 'da', 'pt-pt', 'nb', 'ro', 'hu', 'zh-hant', 'fi'];
 
 // Public label contract: this pinned English subset keeps removal guidance aligned with Panel Assistant.
 const removalStrings = JSON.parse(
@@ -337,26 +338,40 @@ test('bookmarked security mode pages send readers to the security reference in t
 
 test('English fallback links carry the locale into first-use and recovery routes and anchors', () => {
   const recovery = '/manage/updates-and-recovery/#a-panel-that-cannot-be-updated';
+  const webView = '/hardware/guides/update-the-webview/#manual-fallback';
   const paths = [
     ['/hardware/panels/meta/portal-10-gen2/', recovery],
     ['/home-assistant/repairs/', recovery],
     ['/hardware/panels/meta/portal-10-gen2/', '/install/install-over-usb/'],
     ['/hardware/panels/meta/portal-10-gen2/', '/install/installing-ha-paneld/'],
     ['/hardware/', '/hardware/panels/sonoff/#gaining-adb-and-root-access'],
-    [
-      '/hardware/guides/update-the-webview/',
-      '/hardware/panels/tuya/tpa10/#webview-update-this-first',
-    ],
+    ['/hardware/panels/sonoff/', webView],
   ];
   for (const [from, to] of paths) {
     assert.ok(content(from).includes(`href="${to}"`), from);
-    for (const locale of ['sv', 'da', 'pt-pt', 'nb', 'ro', 'hu', 'zh-hant', 'fi']) {
+    for (const locale of FIRST_USE_LOCALES) {
       const prefix = `/${locale}`;
       assert.match(content(prefix + from), /^ [^>]*\blang="en"/, prefix + from);
       assert.ok(content(prefix + from).includes(`href="${prefix + to}"`), prefix + from + to);
       const [pathname, fragment] = to.split('#');
       if (fragment) assert.ok(content(prefix + pathname).includes(`id="${fragment}"`), prefix + to);
     }
+  }
+});
+
+test('the localized WebView guide links to the TPA10 procedure in the same locale', () => {
+  const guide = '/hardware/guides/update-the-webview/';
+  const model = '/hardware/panels/tuya/tpa10/';
+  const anchor = 'webview-update-this-first';
+  assert.ok(content(guide).includes(`href="${model}#${anchor}"`), guide);
+  for (const locale of FIRST_USE_LOCALES) {
+    const prefix = `/${locale}`;
+    const path = prefix + guide;
+    const language = { 'pt-pt': 'pt-PT', 'zh-hant': 'zh-TW' }[locale] ?? locale;
+    const article = content(path);
+    assert.match(article, new RegExp(`^ [^>]*\\blang="${language}"`), path);
+    assert.ok(article.includes(`href="${prefix + model}#${anchor}"`), path);
+    assert.ok(content(prefix + model).includes(`id="${anchor}"`), prefix + model);
   }
 });
 
@@ -370,9 +385,14 @@ test('English passages in native first-use articles declare their spoken languag
     [['fi', 'zh-hant'], '/start/getting-started/', ['The hard part', 'If the panel is already']],
     [['sv', 'da', 'fi', 'zh-hant'], '/home-assistant/custom-integration/', ['The installer.']],
     [
-      ['sv', 'da', 'pt-pt', 'nb', 'ro', 'hu', 'zh-hant', 'fi'],
+      FIRST_USE_LOCALES,
       '/manage/updates-and-recovery/',
       ['If the Repair stays', 'Panel Assistant checks the panel before'],
+    ],
+    [
+      FIRST_USE_LOCALES,
+      '/hardware/guides/update-the-webview/',
+      ['Installation and panel-app updates', 'The plain sideload below'],
     ],
   ];
   for (const [locales, route, phrases] of cases) {
