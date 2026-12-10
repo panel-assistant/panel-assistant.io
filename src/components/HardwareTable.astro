@@ -2,6 +2,7 @@
 // The hardware catalogue table, generated from the front matter of every page under
 // hardware/panels/. Columns come from the pages, not from a list here.
 import { getCollection } from 'astro:content';
+import english from '../content/i18n/en.json';
 import { cellText, collectFields, fieldLabel, nearDuplicates } from '../hardware/fields.mjs';
 import { soldAs } from '../hardware/catalogue.mjs';
 import { panelIdentity } from '../product-images/gallery.mjs';
@@ -15,6 +16,14 @@ const panels = (
 ).sort((a, b) => a.data.title.localeCompare(b.data.title));
 const fields = collectFields(panels.map((p) => p.data));
 const locale = !Astro.currentLocale || Astro.currentLocale === 'root' ? 'en' : Astro.currentLocale;
+const t = Astro.locals.t;
+const { locale: routeLocale } = Astro.locals.starlightRoute;
+const prefix = routeLocale ? `/${routeLocale}` : '';
+const localFieldLabel = (field: string) => {
+  const key = `hardware.table.field.${field}` as keyof typeof english;
+  return Object.hasOwn(english, key) ? t(key) : fieldLabel(field);
+};
+
 for (const [a, b] of nearDuplicates(fields)) {
   console.warn(
     `[hardware table] front-matter keys "${a}" and "${b}" look like one field spelled two ways`,
@@ -24,7 +33,7 @@ const rows = panels.map((p) => {
   const data: Record<string, unknown> = p.data;
   return {
     modelId: panelIdentity(p.id)!.id,
-    href: `/${p.id}/`,
+    href: `${prefix}/${p.id}/`,
     title: p.data.title,
     soldAs: soldAs(data)
       .slice(1)
@@ -35,21 +44,16 @@ const rows = panels.map((p) => {
 });
 ---
 
-<div
-  class="hardware-table"
-  tabindex="0"
-  role="region"
-  aria-label="Panel hardware and owner reports"
->
+<div class="hardware-table" tabindex="0" role="region" aria-label={t('hardware.table.region')}>
   <table>
     <thead>
       <tr>
         <th scope="col">
-          <span class="sr-only">Photo</span>
+          <span class="sr-only">{t('hardware.table.photo')}</span>
         </th>
-        <th scope="col">Panel</th>
+        <th scope="col">{t('hardware.table.panel')}</th>
         {fields.map((f) => (
-          <th scope="col">{fieldLabel(f)}</th>
+          <th scope="col">{localFieldLabel(f)}</th>
         ))}
       </tr>
     </thead>
@@ -65,10 +69,14 @@ const rows = panels.map((p) => {
           />
           <th scope="row">
             <a href={r.href}>{r.title}</a>
-            {r.soldAs && <span class="sold-as">Also on this page: {r.soldAs}</span>}
+            {r.soldAs && (
+              <span class="sold-as">
+                {t('hardware.table.also_on_this_page').replace('{names}', () => r.soldAs)}
+              </span>
+            )}
           </th>
           {r.cells.map((c) => (
-            <td>{c}</td>
+            <td lang={routeLocale ? 'en' : undefined}>{c}</td>
           ))}
         </tr>
       ))}

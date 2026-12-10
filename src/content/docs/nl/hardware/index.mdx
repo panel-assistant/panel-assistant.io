@@ -1,0 +1,93 @@
+---
+title: Paneelhardware
+description: Hardwarespecificaties en eigenaarsrapporten voor Android-panelen, met per model de onderbouwing en installatiebeperkingen.
+sidebar:
+  label: Overzicht
+  order: 0
+---
+
+import HardwareTable from '../../../../components/HardwareTable.astro';
+
+Op deze pagina’s staat welke hardware elk wandpaneel bevat en hoe je die aanstuurt. Het gaat om de SoC, ledsturing, sensoren, knoppen, NFC, Zigbee en relais, en om hoe je toegang krijgt via adb en hoe je roottoegang krijgt. De apparaten worden met vrijwel geen openbare documentatie geleverd. De gegevens komen daarom van fysieke apparaten (met roottoegang, met een `userdebug`-build via `adb root` of zonder roottoegang via adb), uit diagnostische gegevens van melders en uit firmwareanalyse. Per paneel staat aangegeven waarop de gegevens zijn gebaseerd.
+
+Zodra een compatibel paneel is voorbereid, installeert Home Assistant de app en verzorgt het ook updates en reparaties. Sommige firmwareversies voor de [Sonoff NSPanel Pro](/nl/hardware/panels/sonoff/#gaining-adb-and-root-access) verbergen de schakelaar voor foutopsporing. Op de geteste firmwareversie `2.6.8-beta.33` voor de [Tuya TPA10](/nl/hardware/panels/tuya/tpa10/#webview-update-this-first) is de meegeleverde WebView te oud voor een actueel Home Assistant-dashboard en moet je deze handmatig bijwerken. Kijk op de pagina van elk paneel welke firmwarevereisten er gelden. Het [eigenaarsrapport over de Echo Show 5](/nl/hardware/panels/amazon/echo-show-5-gen2/) gaat over één apparaat waarop LineageOS al draaide en beschrijft geen installatieroute voor Fire OS.
+
+Staat je paneel er niet bij? Begin dan bij de [apparaatprofielen](/nl/reference/profiles/). Die beschrijven de hardware van een paneel zonder dat je iets hoeft te bouwen. Heeft je paneel een camera die de camerakaart niet aanbiedt? Bekijk dan de [communityprofielen](/nl/reference/profiles/community/) en blijf bij elk onbevestigd hardwaregegeven vermelden dat het nog niet is geverifieerd.
+
+## Panelen
+
+<HardwareTable />
+
+In de kolom Ondersteuning (`support`) betekent full dat het project een hardwareprofiel heeft geverifieerd op een apparaat dat het zelf gebruikt. Bij preliminary heeft het project een apparaat onderzocht dat het zelf gebruikt en is het profiel nog experimenteel. De status community-tested betekent dat eigenaars Panel Assistant op het model gebruiken. De status owner report only staat voor één rapport over de genoemde configuratie, zonder validatie door het project. Bij untested past een meegeleverd profiel bij het model of is dat naar verwachting zo, en moet het apparaat nog worden getest. De status research staat voor analyse van firmware en documentatie.
+
+:::tip
+Lees [Firmwareback-up en herstel](/nl/hardware/guides/firmware-backup-and-restore/) voordat je de firmware van een Tuya TPA10 of Electron WF1589T met roottoegang wijzigt. Op deze Rockchip-panelen gebruik je `adb reboot loader` en `rkdeveloptool` in plaats van de gebruikelijke Android-knoppencombinatie. De handleiding geldt alleen voor de beschreven modellen met roottoegang. De Shelly-familie en hardware die nog niet in kaart is gebracht, vallen erbuiten. De handleiding beschrijft nog geen Maskrom-herstelprocedure waarmee je naar het apparaat kunt schrijven.
+:::
+
+## Handleidingen en hulpmiddelen
+
+- [Toegang via adb en roottoegang krijgen](/nl/hardware/guides/root-access/) geeft een algemeen overzicht en verwijst naar de aanpak per model.
+- [De systeem-WebView bijwerken](/nl/hardware/guides/update-the-webview/) behandelt het meest voorkomende probleem bij de eerste ingebruikname van deze panelen, met per paneel de meegeleverde versie en vervangende versies waarvan bekend is dat ze werken.
+- [Firmwareback-up en herstel](/nl/hardware/guides/firmware-backup-and-restore/) beschrijft hoe je via het netwerk een back-up van partities maakt en deze in Loader-modus herstelt op Rockchip-panelen met roottoegang.
+- [Firmware](/nl/hardware/firmware/) bevat de firmware-index voor de Sonoff NSPanel Pro en de stappen om firmware te flashen.
+- [Hulpmiddelen van derden](/nl/hardware/tools/) geeft een overzicht van alle externe hulpmiddelen die deze pagina’s gebruiken en waar elk hulpmiddel voor dient.
+
+## Werkwijze
+
+- **Aanwezige chips.** Lees de gekoppelde I²C-apparaten uit via `/sys/bus/i2c/devices/*/name` in plaats van via `…/drivers/`. De board support packages van Rockchip bevatten honderden meegecompileerde optionele stuurprogramma’s. Daardoor geeft de lijst in `drivers/` veel meer apparaten aan dan er daadwerkelijk aanwezig zijn.
+- **Radio’s.** Gebruik `pm list features` (`nfc`, `consumerir`, `bluetooth`, `ethernet` enzovoort) en de apparaatbestanden onder `/dev`.
+- **Sensoren die Android beschikbaar stelt.** Gebruik `dumpsys sensorservice`.
+- **Bedieningsinterfaces.** Kijk in `/sys/class/leds` en `/dev` en bekijk de attributen van elk ledknooppunt. Sommige panelen geven zelf informatie over hun hardware, zoals de TPA10 via `avsux_info` en `avsux_firmware`.
+
+Correcties en aanvullingen voor andere panelen zijn welkom.
+
+De modus `Native` voor de navigatiebalk wordt per profiel ingeschakeld en is niet aan een fabrikant gebonden. Het meegeleverde WF1589T-profiel specificeert deze modus omdat de Android-navigatiebalk op die firmware is geverifieerd. Andere profielen kunnen dezelfde modus inschakelen zodra hun systeembalk is bevestigd.
+
+<a id="performance-comparison"></a>
+
+## Prestatievergelijking
+
+Drie van de volledig ondersteunde panelen vallen elk in een andere prestatieklasse. De **Sonoff NSPanel Pro (PX30)** is het instapmodel, de **Tuya TPA10 (rk3566)** zit in het middensegment en de **Electron WF1589T (rk3576)** is de krachtigste. Voor het ontwerp is de schermgeometrie de eerste randvoorwaarde. Bij de panelen met 2 GB is RAM de beperkende factor. De cijfers komen uit het prestatierapport van de paneelapp zelf en uit de apparaatspecificaties.
+
+### Specificaties per prestatieklasse
+
+<div lang="en">
+
+|         | NSPanel Pro (PX30)               | TPA10 (rk3566)                                               | WF1589T (rk3576)                                                                                                                                        |
+| ------- | -------------------------------- | ------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| CPU     | 4× Cortex-A35 at 1.5 GHz         | 4× Cortex-A55 at 1.8 GHz                                     | 4× A72 at 2.1 GHz plus 4× A53 at 1.9 GHz                                                                                                                |
+| RAM     | 2 GB                             | 2 GB                                                         | 4 GB                                                                                                                                                    |
+| GPU     | Mali-G31                         | Mali-G52 (2EE)                                               | Mali-G52 (MC3)                                                                                                                                          |
+| Display | 480×480 **square**, about 4 in   | 1920×1200 16:10, about 10.1 in, about 226 ppi                | 1920×1200 16:10, about 10.1 in, about 226 ppi                                                                                                           |
+| Refresh | 60 Hz                            | 56 Hz                                                        | 60 Hz                                                                                                                                                   |
+| Layout  | base logical 160 dpi, 480×480 dp | base logical 240 dpi; 212 recommended                        | base logical 160 dpi, 1920×1200 dp, so the UI is tiny until you [raise the density](/nl/hardware/panels/electron/wf1589t/#schermdichtheid-verhoog-deze) |
+| Camera  | none                             | GC05A2, `Facing: Back`; H.264 via `OMX.rk.video_encoder.avc` | GC05A2, `Facing: Front`; H.264 via `c2.rk.avc.encoder`                                                                                                  |
+| Class   | entry level                      | mid-range                                                    | high                                                                                                                                                    |
+
+</div>
+
+### Momentopname uit de praktijk
+
+Deze cijfers dienen ter illustratie. Elk paneel is gemeten onder zijn eigen normale belasting, zonder gecontroleerde benchmark.
+
+<div lang="en">
+
+|                | PX30 (mostly idle)        | WF1589T (active dashboard)   |
+| -------------- | ------------------------- | ---------------------------- |
+| CPU            | 9 %                       | 29 %                         |
+| Clock          | 408 MHz (of 1512)         | big cores 1608 MHz (of 2112) |
+| RAM used       | 508 / 1960 MB             | 2265 / 3897 MB               |
+| Temperature    | 49 °C                     | 63 °C                        |
+| Responsiveness | smooth, main thread 3.6 % | smooth, main thread 25.9 %   |
+
+</div>
+
+Qua CPU-prestaties zit de TPA10 tussen de twee in.
+
+## Advies voor gebruik
+
+- **De schermgeometrie is de eerste randvoorwaarde voor het ontwerp.** Het vierkante scherm van 480×480 van de NSPanel Pro 86P (480×480 dp bij fabrieksdichtheid) is geschikt voor één smalle kolom. De NSPanel Pro 120P heeft een staand scherm van 750×1334 en ondersteunt ook liggende weergave. Het scherm van de TPA10 (10.1 in, 1920×1200) biedt voldoende ruimte voor dashboards met meerdere kolommen. De WF1589T wordt geleverd met een lage logische basisdichtheid, waardoor de interface heel klein is tot je de dichtheid verhoogt. Stem het ontwerp van het dashboard af op de beschikbare ruimte in dp en de beeldverhouding van het paneel. Het aantal fysieke pixels is daarvoor niet bepalend. De logische basis-DPI van Android is een lay-outinstelling en staat los van de fysieke PPI.
+- **Op de panelen met 2 GB (PX30, TPA10) is RAM de beperkende factor.** De WebView van het dashboard, Android en eventuele achtergrondapps delen ongeveer 2 GB. Zware dashboards met veel kaarten, grote afbeeldingen, lange geschiedenisgrafieken of aangepaste kaarten die veel rekenkracht vragen, zorgen voor haperingen en laten de WebView opnieuw laden. De 4 GB van de WF1589T neemt die druk grotendeels weg.
+- **De NSPanel Pro heeft van de drie de traagste CPU** (Cortex-A35), waardoor overgangen en animaties zichtbaar trager zijn dan op apparaten met een A55 of A72. Houd dashboards voor dit paneel zo licht mogelijk.
+- **Gebruik je de ingebouwde renderer? Filter dan het abonnement op Home Assistant-entiteiten voordat je een dashboard vereenvoudigt of het paneel vervangt.** Door automatisch te leren welke entiteiten nodig zijn, bereiken niet-relevante statussen de WebView niet en blijft de normale verbinding van het paneel met Home Assistant intact. Zie [Prestaties afstemmen](/nl/manage/performance/).
+- **De paneelapp meet de resterende knelpunten.** De responstijd van het dashboard, onverwachte herlaadacties, CPU-kloksnelheid en -begrenzing, geheugendruk, de drukste processen en meetwaarden van de WebView-rendering helpen om te bepalen of de hardware de beperking vormt, het dashboard te zwaar is of er te veel gegevens binnenkomen.

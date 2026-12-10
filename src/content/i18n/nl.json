@@ -180,5 +180,19 @@
   "reports.behavior.speaker": "Luidspreker",
   "reports.behavior.microphone": "Microfoon",
   "reports.behavior.restart": "Herstel na herstart",
-  "sidebar.release_notes": "Releasenotities"
+  "sidebar.release_notes": "Releasenotities",
+  "hardware.table.region": "Paneelhardware en eigenaarsrapporten",
+  "hardware.table.photo": "Foto",
+  "hardware.table.panel": "Paneel",
+  "hardware.table.also_on_this_page": "Ook op deze pagina: {names}",
+  "hardware.table.field.vendor": "Merk",
+  "hardware.table.field.model": "Model",
+  "hardware.table.field.support": "Ondersteuning",
+  "hardware.table.field.screen": "Scherm",
+  "hardware.table.field.android": "Android",
+  "hardware.table.field.soc": "SOC",
+  "hardware.table.field.root": "Roottoegang",
+  "hardware.table.field.webview_ships_with": "WebView — Meegeleverd",
+  "hardware.table.field.webview_can_reach": "WebView — Haalbaar",
+  "hardware.table.field.released": "Uitgebracht"
 }
