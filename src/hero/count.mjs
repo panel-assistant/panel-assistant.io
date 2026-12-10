@@ -1,6 +1,7 @@
 // Runs inline after the stage, only while two or more candidates are compared: sends "shown" once
-// the stage is at least half visible (once per page load) and "pressed" when a hero button is
-// pressed, each with the candidate, the cut and the theme. Previews (?hero=) are not counted, nor
+// per page load, as the page is drawn, and "pressed" when a hero button is pressed, each with the
+// candidate, the cut and the theme. "Shown" does not wait for a scroll: the buttons sit above the
+// stage, so a visitor can press one with only its top in view, and every press needs its showing. Previews (?hero=) are not counted, nor
 // is a browser that sends Global Privacy Control or Do Not Track. No cookie, no identifier.
 // Serialised into the page, so it must stay self-contained.
 export function countHero(win, config) {
@@ -20,15 +21,7 @@ export function countHero(win, config) {
       // Counting never gets in the visitor's way.
     }
   };
-  const seen = new win.IntersectionObserver(
-    (entries) => {
-      if (!entries.some((e) => e.isIntersecting && e.intersectionRatio >= 0.5)) return;
-      seen.disconnect();
-      send('shown');
-    },
-    { threshold: 0.5 },
-  );
-  seen.observe(stage);
+  send('shown');
   doc.querySelector('.hero .actions-row')?.addEventListener('click', (event) => {
     if (event.target instanceof win.Element && event.target.closest('a')) send('pressed');
   });

@@ -1,5 +1,5 @@
 // Counts how each home page hero candidate does while two or more are compared: "shown" when
-// a visitor's stage became at least half visible, "pressed" when they pressed a hero button.
+// a visitor's page drew the candidate, "pressed" when they pressed a hero button.
 // A data point holds the candidate, the event, the cut (phone or desktop) and the theme, and
 // nothing else: no address, no browser, no identifier. Browsers that send Global Privacy Control
 // or Do Not Track are not counted. Read with `node worker/hero-report.mjs`.

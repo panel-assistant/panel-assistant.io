@@ -374,8 +374,8 @@ async function drawRun(browser, engine) {
   return { first, kept, again };
 }
 
-// While two or more candidates are compared: "shown" once the stage is half visible, once per
-// page load; "pressed" for a hero button; nothing for a preview or a browser that opts out.
+// While two or more candidates are compared: "shown" once per page load, as the page
+// is drawn; "pressed" for a hero button; nothing for a preview or a browser that opts out.
 async function countRun(browser, engine) {
   const key = `${engine} counting`;
   const run = async ({ url = '/', optOut = null, press = false }) => {
@@ -414,7 +414,7 @@ async function countRun(browser, engine) {
     return { id, atLoad, beacons };
   };
   const plain = await run({ press: true });
-  check(plain.atLoad === 0, `${key}: counted at load with a third of the stage showing`);
+  check(plain.atLoad === 1, `${key}: ${plain.atLoad} counts at load, before any scroll`);
   const shown = plain.beacons.filter((b) => b?.event === 'shown');
   const pressed = plain.beacons.filter((b) => b?.event === 'pressed');
   check(shown.length === 1, `${key}: ${shown.length} "shown" counts for one page load`);
