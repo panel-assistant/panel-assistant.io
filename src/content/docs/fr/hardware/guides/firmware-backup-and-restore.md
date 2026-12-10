@@ -19,7 +19,7 @@ Les commandes ci-dessous s’appliquent uniquement aux agencements des TPA10 et 
 
 ## Sauvegarder maintenant
 
-Lisez chaque partition directement depuis le panneau en fonctionnement, via le réseau. Ces commandes n’écrivent pas dans les partitions et ne changent pas le mode de démarrage ; vous avez seulement besoin de l’adresse du panneau et d’[adb](https://developer.android.com/tools/adb). adb est déjà inclus dans le module complémentaire SSH de Home Assistant, et les panneaux l’exposent sur le port TCP 5555 : la sauvegarde passe donc entièrement par le réseau, sans USB.
+Lisez chaque partition directement depuis le panneau en fonctionnement, via le réseau. Ces commandes n’écrivent pas dans les partitions et ne changent pas le mode de démarrage. Avant de commencer, vérifiez que vous disposez d’un accès root par la méthode `su 0` décrite dans ce guide et que vous pouvez vous connecter à l’adresse du panneau avec [adb](https://developer.android.com/tools/adb) sur le port TCP 5555. Le micrologiciel ou le réglage **Laisser ADB désactivé** (**Keep ADB off** en anglais) peut maintenir ADB réseau désactivé. Si ces conditions sont remplies, la sauvegarde ne nécessite pas de câble USB.
 
 ```bash
 IP=<panel-ip>           # your panel's IP address
@@ -61,14 +61,14 @@ L’application de mise à jour varie selon le panneau. Le **WF1589T** utilise `
 
 ## Si vous devez un jour effectuer une restauration
 
-La restauration écrit sur le panneau : contrairement à la sauvegarde, elle nécessite donc un **câble USB relié à un ordinateur** et le programme `rkdeveloptool`. Apportez un ordinateur portable près du panneau ; vous devrez peut-être décrocher le panneau du mur pour accéder au port USB. La configuration initiale, à effectuer une seule fois, est décrite dans [Configurer rkdeveloptool](#configurer-rkdeveloptool). Les opérations possibles dépendent du panneau et du fait qu’Android démarre encore ou non :
+La restauration écrit sur le panneau : contrairement à la sauvegarde, elle nécessite donc un **câble USB relié à un ordinateur** et le programme `rkdeveloptool`. Apportez un ordinateur portable près du panneau ; vous devrez peut-être décrocher le panneau du mur pour accéder au port USB. La configuration initiale, à effectuer une seule fois, est décrite dans [Configurer rkdeveloptool](#configurer-rkdeveloptool). Vérifiez le modèle du panneau et la sauvegarde. Vérifiez aussi si Android démarre encore et si vous pouvez vous connecter via ADB réseau.
 
 1. **Quel panneau ?** Pour un NSPanel Pro 86P ou 120P, utilisez les [outils propres au modèle](#notes-par-panneau) ; `rkdeveloptool` n’est pas la méthode à utiliser dans ce cas. Pour un TPA10 ou un WF1589T, continuez.
-2. **Disposez-vous d’une sauvegarde vérifiée**, avec la taille de chaque fichier comparée à la valeur de `blockdev --getsize64` ? Sinon, arrêtez-vous et effectuez-en une d’abord. La sauvegarde s’effectue en lecture seule et ne nécessite que le réseau.
-3. **Android démarre-t-il encore ?** Si oui, utilisez la procédure prise en charge en mode Loader ci-dessous : `adb reboot loader`, confirmez `Loader` avec `rkdeveloptool ld`, restaurez par nom de partition avec `wlx`, puis redémarrez avec `rd`.
+2. **Disposez-vous d’une sauvegarde vérifiée**, avec la taille de chaque fichier comparée à la valeur de `blockdev --getsize64` ? Sinon, arrêtez-vous et effectuez-en une d’abord. Suivez les étapes de sauvegarde en lecture seule ci-dessus.
+3. **Android démarre-t-il encore ?** Si oui et que vous pouvez vous connecter via ADB réseau, utilisez la procédure prise en charge en mode Loader ci-dessous : `adb reboot loader`, confirmez `Loader` avec `rkdeveloptool ld`, restaurez par nom de partition avec `wlx`, puis redémarrez avec `rd`.
 4. **Si Android ne démarre pas**, Maskrom permettra toujours d’énumérer l’appareil, mais l’écriture depuis Maskrom nécessite un MiniLoader vérifié, propre au modèle et à la mémoire. Aucun panneau documenté ici n’en possède. Limitez Maskrom à l’observation : exécutez `ld` pour confirmer le mode et n’exécutez pas `db`, `wl`, `wlx`, `gpt`, `ul` ou `ef`. Une procédure d’écriture depuis Maskrom sort du cadre de ce guide, même avec un chargeur validé sur un appareil de réserve.
 
-**Le panneau démarre encore.** Faites-le passer en mode de flashage via le réseau et réécrivez la partition :
+**Android démarre et vous pouvez vous connecter via ADB réseau.** Passez en mode Loader via cette connexion, puis réécrivez la partition via USB.
 
 ```bash
 adb -s $IP:5555 reboot loader       # software entry — no buttons
@@ -136,7 +136,7 @@ docker run --rm -it --privileged -v /dev/bus/usb:/dev/bus/usb rkdeveloptool ld
 Docker Desktop sous macOS et Windows ne peut pas accéder à l’USB, car il s’exécute dans une machine virtuelle ; la méthode par conteneur est donc réservée à Linux.
 
 :::note
-La sauvegarde et le passage en mode Loader utilisent adb via le réseau (port 5555), sans USB. L’USB n’est nécessaire que pour les étapes avec `rkdeveloptool`, qui constituent donc la seule partie nécessitant un ordinateur portable près du panneau.
+Avec une connexion ADB réseau opérationnelle sur le port TCP 5555, vous pouvez sauvegarder un panneau doté d’un accès root et passer en mode Loader sans USB. Les étapes avec `rkdeveloptool` nécessitent une connexion USB et un ordinateur portable près du panneau.
 :::
 
 ### Commandes de rkdeveloptool
@@ -168,11 +168,11 @@ Les TPA10 et WF1589T sont des SoC [Rockchip](https://en.wikipedia.org/wiki/Rockc
 
 Articulation des modes :
 
-- **Android en fonctionnement.** La sauvegarde fonctionne dans cet état, via le réseau, en lecture seule, sans changement de mode. `adb reboot loader` fait passer le panneau en mode Loader via le réseau.
+- **Android en fonctionnement.** Avec un accès root et une connexion ADB réseau opérationnelle, vous pouvez sauvegarder les partitions en lecture seule sans changer de mode. Via cette connexion, `adb reboot loader` fait passer le panneau en mode Loader.
 - **Mode Loader.** `rkdeveloptool ld` indique `Loader`. `wlx` restaure une partition nommée, et `rkdeveloptool rd` permet de revenir à Android.
 - **Mode Maskrom.** Accessible uniquement par voie matérielle : le trou du TPA10 n’est qu’une possibilité et le point de test du WF1589T n’a pas été localisé. `ld` indique le mode et n’écrit rien. Toute écriture (`db`, `wl`, `wlx`, `gpt`, `ul`, `ef`) nécessite un MiniLoader vérifié propre au modèle, qui n’a pas été obtenu ; elle n’est donc pas documentée ici.
 
-En pratique, **Loader est le seul mode depuis lequel ce guide permet une restauration**, et il n’est accessible que tant qu’Android démarre encore, précisément au moment où vous avez le moins l’impression d’en avoir besoin. Cette asymétrie justifie de faire une sauvegarde maintenant : la voie logicielle à partir d’un panneau fonctionnel existe, tandis que la voie de secours à partir d’un panneau hors service manque encore de son fichier de chargeur.
+**Loader est le seul mode depuis lequel ce guide permet une restauration.** Pour y accéder par la méthode logicielle décrite ici, Android doit démarrer et la connexion ADB réseau doit fonctionner. Effectuez une sauvegarde pendant que le panneau fonctionne et que vous y avez encore accès. La récupération en mode Maskrom nécessite toujours un fichier de chargeur vérifié qui fait défaut.
 
 <span id="per-panel-notes"></span>
 

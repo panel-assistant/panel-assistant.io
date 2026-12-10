@@ -18,7 +18,7 @@ The commands below are scoped to the rooted TPA10 and WF1589T layouts recorded i
 
 ## Back up now
 
-Read every partition straight off the running panel, over the network. These commands do not write partitions or change boot mode; you only need the panel's address and [adb](https://developer.android.com/tools/adb). adb is already included in the Home Assistant SSH add-on, and the panels expose it on TCP port 5555, so backup happens entirely over the network with no USB.
+Read every partition straight off the running panel, over the network. These commands do not write partitions or change boot mode. Before starting, verify root access through the documented `su 0` route and confirm that you can connect to the panel's address with [adb](https://developer.android.com/tools/adb) on TCP port 5555. The firmware or the panel's **Keep ADB off** setting can leave network ADB disabled. With these prerequisites met, the backup needs no USB.
 
 ```bash
 IP=<panel-ip>           # your panel's IP address
@@ -58,14 +58,14 @@ The updater app differs per panel. The **WF1589T** uses `com.elclcd.otaupdater`;
 
 ## If you ever need to restore
 
-Restoring writes to the panel, so unlike backup it needs a **USB cable to a computer** and the `rkdeveloptool` program. Bring a laptop to the panel; you may have to take the panel off the wall to reach the USB port. One-time setup is in [Setting up rkdeveloptool](#setting-up-rkdeveloptool). What you can do depends on the panel and on whether Android still boots:
+Restoring writes to the panel, so unlike backup it needs a **USB cable to a computer** and the `rkdeveloptool` program. Bring a laptop to the panel; you may have to take the panel off the wall to reach the USB port. One-time setup is in [Setting up rkdeveloptool](#setting-up-rkdeveloptool). Check the panel model, the backup and whether Android still boots with a working network ADB connection.
 
 1. **Which panel?** For an NSPanel Pro 86P or 120P, use the [model-specific tooling](#per-panel-notes); `rkdeveloptool` is not the route there. For a TPA10 or WF1589T, continue.
-2. **Do you have a verified backup**, with every file's size compared against `blockdev --getsize64`? If not, stop and take one first. Backup is read-only and needs only the network.
-3. **Does Android still boot?** If it does, use the supported Loader-mode path below: `adb reboot loader`, confirm `Loader` with `rkdeveloptool ld`, restore by partition name with `wlx`, then reboot with `rd`.
+2. **Do you have a verified backup**, with every file's size compared against `blockdev --getsize64`? If not, stop and take one first. Follow the read-only backup steps above.
+3. **Does Android still boot?** If it does and you can connect over network ADB, use the supported Loader-mode path below: `adb reboot loader`, confirm `Loader` with `rkdeveloptool ld`, restore by partition name with `wlx`, then reboot with `rd`.
 4. **If Android does not boot**, Maskrom will still enumerate the device, but writing from Maskrom needs a verified, model- and memory-specific MiniLoader. No panel documented here has one. Treat Maskrom as observation only: run `ld` to confirm the mode and do not run `db`, `wl`, `wlx`, `gpt`, `ul` or `ef`. A write path from Maskrom is outside what this guide documents, even with a loader proved on a spare.
 
-**The panel still boots.** Switch it to flashing mode over the network and write the partition back:
+**Android boots and you can connect over network ADB.** Switch to Loader mode over that connection, then write the partition back over USB.
 
 ```bash
 adb -s $IP:5555 reboot loader       # software entry — no buttons
@@ -133,7 +133,7 @@ docker run --rm -it --privileged -v /dev/bus/usb:/dev/bus/usb rkdeveloptool ld
 Docker Desktop on macOS and Windows cannot reach USB because it runs in a virtual machine, so the container route is Linux-only.
 
 :::note
-Backup and switching to Loader mode use adb over the network (port 5555), with no USB. USB is needed only for the `rkdeveloptool` steps, which is why they are the only part that needs a laptop at the panel.
+With a working network ADB connection on TCP port 5555, you can back up a rooted panel and switch to Loader mode without USB. The `rkdeveloptool` steps require USB and a laptop at the panel.
 :::
 
 ### rkdeveloptool commands
@@ -165,11 +165,11 @@ The TPA10 and WF1589T are [Rockchip](https://en.wikipedia.org/wiki/Rockchip) SoC
 
 How the modes relate:
 
-- **Android running.** Backup works here, over the network, read-only, with no mode change. `adb reboot loader` moves the panel to Loader mode over the network.
+- **Android running.** With root and a working network ADB connection, you can back up partitions read-only without changing mode. Over that connection, `adb reboot loader` moves the panel to Loader mode.
 - **Loader mode.** `rkdeveloptool ld` reports `Loader`. `wlx` restores one named partition, and `rkdeveloptool rd` returns to Android.
 - **Maskrom mode.** Entered through hardware only: the TPA10 pin-hole is only a candidate and the WF1589T test-point has not been located. `ld` reports the mode and writes nothing. Every write (`db`, `wl`, `wlx`, `gpt`, `ul`, `ef`) needs a verified model-specific MiniLoader, which has not been sourced, so it is not documented here.
 
-The practical consequence is that **Loader is the only mode this guide can restore from**, and it is reachable only while Android still boots, which is precisely when you least feel you need it. That asymmetry is the argument for taking a backup now: the software path out of a working panel exists, while the rescue path out of a dead one is still missing its loader file.
+**Loader is the only mode this guide can restore from.** The documented software entry requires Android to boot and a working network ADB connection. Take a backup while the panel is running and you still have access. Maskrom recovery still lacks a verified loader file.
 
 ### Per-panel notes
 
