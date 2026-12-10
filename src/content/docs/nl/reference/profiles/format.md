@@ -112,7 +112,7 @@ De schemaversie is van ha-paneld. Auteurs mogen die niet verhogen om hun eigen p
 | `match.any`                | Verplicht    | Lijst met maximaal 64 groepsobjecten. Een profiel dat geen terugvalprofiel is vereist minstens één groep; gebundeld Generiek mag een lege lijst gebruiken.                        |
 | `match.any[].priority`     | Verplicht    | Geheel getal van 0 tot 1000; takspecificiteit wordt vóór profielprioriteit gebruikt.                                                                                              |
 | `match.any[].all`          | Verplicht    | Lijst met 1 tot 8 predicaatobjecten.                                                                                                                                              |
-| `match.any[].all[].field`  | Verplicht    | `model`, `device` of `product_version`.                                                                                                                                           |
+| `match.any[].all[].field`  | Verplicht    | `model`, `device`, `product_version` of `build_display`.                                                                                                                          |
 | `match.any[].all[].op`     | Verplicht    | `equals`, `starts_with` of `contains`.                                                                                                                                            |
 | `match.any[].all[].values` | Verplicht    | Lijst met 1 tot 32 niet-lege tekenreeksen in kleine letters; elk maximaal 100 tekens en zonder C0- of DEL-besturingstekens. Waarden mogen niet uitsluitend uit witruimte bestaan. |
 
@@ -249,7 +249,7 @@ Maak vereisten niet preventief ruimer. Een ongebruikte driver met verhoogde rech
 
 ## Koppelingsregels
 
-Koppelingsregels werken alleen op de onveranderlijke gegevens `model`, `device` en `product_version` die ha-paneld aanbiedt. Een lijst `match.any` is OF; predicaten in de lijst `all` van één groep zijn EN. Predicaten ondersteunen `equals`, `starts_with` en `contains` met verwachte waarden in kleine letters, nooit reguliere expressies.
+Koppelingsregels werken alleen op de onveranderlijke gegevens `model`, `device`, `product_version` en `build_display` die ha-paneld aanbiedt. Een lijst `match.any` is OF; predicaten in de lijst `all` van één groep zijn EN. Predicaten ondersteunen `equals`, `starts_with` en `contains` met verwachte waarden in kleine letters, nooit reguliere expressies.
 
 Elke groep heeft een takprioriteit `priority` van 0 tot 1000. Het overeenkomende gebundelde profiel met de hoogste prioriteit van een overeenkomende groep wint; `match.priority` op profielniveau breekt een resterende gelijke stand, en bij een volledig gelijke stand wordt veilig teruggevallen op Generic. Gebruik hogere groepsprioriteiten voor exacte productidentiteiten en lagere voor brede compatibiliteitsterugvallen. Een regel die alleen overeenkomt met `px30`, `rk3326`, `rk3566`, `rk3576` of een vergelijkbaar hergebruikte referentienaam is onvoldoende bewijs voor hardwaregebonden bediening.
 

@@ -112,7 +112,7 @@ Wersja schematu należy do ha-paneld. Autorzy nie mogą jej zwiększać w celu w
 | `match.any`                | Wymagane | Lista najwyżej 64 obiektów grup. Profil niebędący awaryjnym wymaga co najmniej jednej grupy; dostarczony Generic może mieć pustą listę.                                     |
 | `match.any[].priority`     | Wymagane | Liczba całkowita od 0 do 1000; szczegółowość gałęzi używana przed priorytetem profilu.                                                                                      |
 | `match.any[].all`          | Wymagane | Lista od 1 do 8 obiektów predykatów.                                                                                                                                        |
-| `match.any[].all[].field`  | Wymagane | `model`, `device` lub `product_version`.                                                                                                                                    |
+| `match.any[].all[].field`  | Wymagane | `model`, `device`, `product_version` lub `build_display`.                                                                                                                   |
 | `match.any[].all[].op`     | Wymagane | `equals`, `starts_with` lub `contains`.                                                                                                                                     |
 | `match.any[].all[].values` | Wymagane | Lista od 1 do 32 ciągów zapisanych małymi literami, niepustych i niebędących samymi białymi znakami; każdy najwyżej 100 znaków, bez znaków sterujących C0 lub DEL.          |
 
@@ -249,7 +249,7 @@ Nie rozszerzaj wymagań na zapas. Wymaganie nieużywanego uprzywilejowanego ster
 
 ## Reguły dopasowania
 
-Reguły dopasowania działają tylko na niezmiennych danych `model`, `device` i `product_version` udostępnianych przez ha-paneld. Lista `match.any` używa OR; predykaty na liście `all` jednej grupy używają AND. Predykaty obsługują `equals`, `starts_with` i `contains` dla oczekiwanych wartości zapisanych małymi literami, nigdy wyrażeń regularnych.
+Reguły dopasowania działają tylko na niezmiennych danych `model`, `device`, `product_version` i `build_display` udostępnianych przez ha-paneld. Lista `match.any` używa OR; predykaty na liście `all` jednej grupy używają AND. Predykaty obsługują `equals`, `starts_with` i `contains` dla oczekiwanych wartości zapisanych małymi literami, nigdy wyrażeń regularnych.
 
 Każda grupa ma priorytet gałęzi `priority` od 0 do 1000. Wygrywa pasujący profil z pakietu o najwyższym priorytecie dopasowanej grupy; `match.priority` profilu rozstrzyga pozostały remis, a dokładny remis bezpiecznie przechodzi do Generic. Używaj wyższych priorytetów grup dla dokładnych tożsamości produktów, a niższych dla szerokich awaryjnych dopasowań zgodności. Reguła pasująca tylko do `px30`, `rk3326`, `rk3566`, `rk3576` lub podobnie wielokrotnie używanej nazwy referencyjnej nie jest wystarczającym dowodem dla sterowania konkretnym sprzętem.
 

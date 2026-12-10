@@ -111,7 +111,7 @@ The schema version belongs to ha-paneld. Authors must not increment it to versio
 | `match.any`                | Required | List of at most 64 group objects. A non-fallback profile requires at least one group; bundled Generic may use an empty list.  |
 | `match.any[].priority`     | Required | Integer 0 to 1000; branch specificity used before profile priority.                                                           |
 | `match.any[].all`          | Required | List of 1 to 8 predicate objects.                                                                                             |
-| `match.any[].all[].field`  | Required | `model`, `device` or `product_version`.                                                                                       |
+| `match.any[].all[].field`  | Required | `model`, `device`, `product_version` or `build_display`.                                                                      |
 | `match.any[].all[].op`     | Required | `equals`, `starts_with` or `contains`.                                                                                        |
 | `match.any[].all[].values` | Required | List of 1 to 32 non-blank lowercase strings; each is at most 100 characters and cannot contain C0 or DEL control characters.  |
 
@@ -248,7 +248,7 @@ Do not broaden requirements pre-emptively. Requiring an unused privileged driver
 
 ## Match rules
 
-Match rules operate only on the immutable `model`, `device` and `product_version` facts exposed by ha-paneld. A `match.any` list is OR; predicates in one group's `all` list are AND. Predicates support `equals`, `starts_with` and `contains` over lowercase expected values, never regular expressions.
+Match rules operate only on the immutable `model`, `device`, `product_version` and `build_display` facts exposed by ha-paneld. A `match.any` list is OR; predicates in one group's `all` list are AND. Predicates support `equals`, `starts_with` and `contains` over lowercase expected values, never regular expressions.
 
 Every group has a branch `priority` from 0 to 1000. The matching bundled profile with the highest matched group priority wins; profile-level `match.priority` breaks a remaining tie, and an exact tie fails closed to Generic. Use higher group priorities for exact product identities and lower priorities for broad compatibility fallbacks. A rule matching only `px30`, `rk3326`, `rk3566`, `rk3576` or a similarly reused reference name is not enough evidence for hardware-specific controls.
 

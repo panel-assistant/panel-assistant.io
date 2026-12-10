@@ -112,7 +112,7 @@ Die Schemaversion gehört ha-paneld. Autoren dürfen sie nicht erhöhen, um ihr 
 | `match.any`                | Erforderlich | Liste mit höchstens 64 Gruppenobjekten. Ein Nicht-Rückfallprofil benötigt mindestens eine Gruppe; das mitgelieferte Generic darf eine leere Liste verwenden.                           |
 | `match.any[].priority`     | Erforderlich | Ganzzahl 0 bis 1000; Zweigspezifität, die vor der Profilpriorität ausgewertet wird.                                                                                                    |
 | `match.any[].all`          | Erforderlich | Liste mit 1 bis 8 Prädikatobjekten.                                                                                                                                                    |
-| `match.any[].all[].field`  | Erforderlich | `model`, `device` oder `product_version`.                                                                                                                                              |
+| `match.any[].all[].field`  | Erforderlich | `model`, `device`, `product_version` oder `build_display`.                                                                                                                             |
 | `match.any[].all[].op`     | Erforderlich | `equals`, `starts_with` oder `contains`.                                                                                                                                               |
 | `match.any[].all[].values` | Erforderlich | Liste mit 1 bis 32 nicht leeren und nicht ausschließlich aus Leerraum bestehenden kleingeschriebenen Zeichenfolgen; jeweils höchstens 100 Zeichen und ohne C0- oder DEL-Steuerzeichen. |
 
@@ -249,7 +249,7 @@ Erweitere Anforderungen nicht vorsorglich. Ein ungenutzter privilegierter Pflich
 
 ## Abgleichregeln
 
-Abgleichregeln arbeiten nur auf den unveränderlichen, von ha-paneld bereitgestellten Fakten `model`, `device` und `product_version`. Eine `match.any`-Liste ist ODER; Prädikate in der `all`-Liste einer Gruppe sind UND. Prädikate unterstützen `equals`, `starts_with` und `contains` über kleingeschriebene Erwartungswerte, niemals reguläre Ausdrücke.
+Abgleichregeln arbeiten nur auf den unveränderlichen, von ha-paneld bereitgestellten Fakten `model`, `device`, `product_version` und `build_display`. Eine `match.any`-Liste ist ODER; Prädikate in der `all`-Liste einer Gruppe sind UND. Prädikate unterstützen `equals`, `starts_with` und `contains` über kleingeschriebene Erwartungswerte, niemals reguläre Ausdrücke.
 
 Jede Gruppe hat eine Zweig-`priority` von 0 bis 1000. Das passende mitgelieferte Profil mit der höchsten passenden Gruppenpriorität gewinnt; `match.priority` auf Profilebene löst verbleibende Gleichstände, bei exaktem Gleichstand wird sicher auf Generic zurückgefallen. Verwende höhere Gruppenprioritäten für genaue Produktidentitäten und niedrigere für breite Kompatibilitätsrückfälle. Eine Regel, die nur `px30`, `rk3326`, `rk3566`, `rk3576` oder einen ähnlich wiederverwendeten Referenznamen abgleicht, ist kein ausreichender Beleg für hardwarespezifische Steuerungen.
 

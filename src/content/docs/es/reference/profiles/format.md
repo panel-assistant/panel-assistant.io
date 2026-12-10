@@ -112,7 +112,7 @@ La versión del esquema pertenece a ha-paneld. Los autores no deben incrementarl
 | `match.any`                | Obligatorio | Lista de hasta 64 objetos de grupo. Un perfil que no sea de reserva necesita al menos un grupo; Generic incluido puede usar lista vacía.             |
 | `match.any[].priority`     | Obligatorio | Entero de 0 a 1000; especificidad de rama usada antes de la prioridad del perfil.                                                                    |
 | `match.any[].all`          | Obligatorio | Lista de 1 a 8 objetos de predicado.                                                                                                                 |
-| `match.any[].all[].field`  | Obligatorio | `model`, `device` o `product_version`.                                                                                                               |
+| `match.any[].all[].field`  | Obligatorio | `model`, `device`, `product_version` o `build_display`.                                                                                              |
 | `match.any[].all[].op`     | Obligatorio | `equals`, `starts_with` o `contains`.                                                                                                                |
 | `match.any[].all[].values` | Obligatorio | Lista de 1 a 32 cadenas no vacías ni compuestas solo por espacios en blanco en minúsculas; cada una de hasta 100 caracteres sin controles C0 ni DEL. |
 
@@ -249,7 +249,7 @@ No amplíes requisitos por adelantado. Exigir un controlador privilegiado no uti
 
 ## Reglas de coincidencia
 
-Las reglas solo operan sobre los datos inmutables `model`, `device` y `product_version` expuestos por ha-paneld. Una lista `match.any` aplica OR; los predicados de la lista `all` de un grupo aplican AND. Admiten `equals`, `starts_with` y `contains` sobre valores esperados en minúsculas, nunca expresiones regulares.
+Las reglas solo operan sobre los datos inmutables `model`, `device`, `product_version` y `build_display` expuestos por ha-paneld. Una lista `match.any` aplica OR; los predicados de la lista `all` de un grupo aplican AND. Admiten `equals`, `starts_with` y `contains` sobre valores esperados en minúsculas, nunca expresiones regulares.
 
 Cada grupo tiene una `priority` de rama de 0 a 1000. Gana el perfil incluido coincidente con la mayor prioridad de grupo coincidente; `match.priority` del perfil rompe un empate restante, y un empate exacto pasa de forma segura a Generic. Usa prioridades de grupo mayores para identidades exactas de producto y menores para alternativas amplias de compatibilidad. Coincidir solo con `px30`, `rk3326`, `rk3566`, `rk3576` o un nombre de referencia reutilizado similar no basta para justificar controles específicos de hardware.
 

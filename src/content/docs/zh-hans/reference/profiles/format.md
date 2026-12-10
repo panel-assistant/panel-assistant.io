@@ -112,7 +112,7 @@ sourceCommit: 1969c9acf0faa42c05410c5b96af34f9e6b10eb4
 | `match.any`                | 必填     | 最多 64 个组对象。非回退配置文件至少需要一组；内置通用配置可用空列表。                |
 | `match.any[].priority`     | 必填     | 0 至 1000 的整数；分支具体程度优先于配置文件优先级。                                  |
 | `match.any[].all`          | 必填     | 1 至 8 个谓词对象的列表。                                                             |
-| `match.any[].all[].field`  | 必填     | `model`、`device` 或 `product_version`。                                              |
+| `match.any[].all[].field`  | 必填     | `model`、`device`、`product_version` 或 `build_display`。                             |
 | `match.any[].all[].op`     | 必填     | `equals`、`starts_with` 或 `contains`。                                               |
 | `match.any[].all[].values` | 必填     | 1 至 32 个非空白小写字符串；各最多 100 个字符，不得含 C0 或 DEL 控制字符。            |
 
@@ -249,7 +249,7 @@ WebView 制品字段选择一个构建，其下载地址、校验和、软件包
 
 ## 匹配规则
 
-匹配规则仅作用于 ha-paneld 提供的不可变 `model`、`device` 和 `product_version` 事实。`match.any` 列表为 OR；同一组 `all` 列表中的谓词为 AND。谓词对小写预期值支持 `equals`、`starts_with` 和 `contains`，绝不支持正则表达式。
+匹配规则仅作用于 ha-paneld 提供的不可变 `model`、`device`、`product_version` 和 `build_display` 事实。`match.any` 列表为 OR；同一组 `all` 列表中的谓词为 AND。谓词对小写预期值支持 `equals`、`starts_with` 和 `contains`，绝不支持正则表达式。
 
 每组有 0 至 1000 的分支 `priority`。匹配组优先级最高的匹配内置配置文件胜出；若仍并列，以配置文件级 `match.priority` 决胜；完全并列时安全回退到通用配置。精确产品标识应使用较高组优先级，宽泛兼容回退使用较低优先级。仅匹配 `px30`、`rk3326`、`rk3566`、`rk3576` 或类似复用参考名，不足以证明可使用硬件专属控制。
 
