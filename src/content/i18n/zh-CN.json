@@ -109,6 +109,7 @@
   "sidebar.removal_risks": "移除 ha-paneld 之前",
   "sidebar.development_environment": "开发环境",
   "sidebar.security": "安全",
+  "sidebar.profile_testing": "测试",
   "sidebar.profile_format": "配置文件格式",
   "sidebar.overview": "概览",
   "sidebar.profiles_overview": "概述",
