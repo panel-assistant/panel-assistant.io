@@ -47,7 +47,7 @@
   "comments.name": "Nome",
   "comments.name_note": "(facoltativo, mostrato insieme al commento)",
   "comments.comment": "Commento",
-  "comments.post_note": "Il tuo commento viene pubblicato in forma pubblica nella discussione di questa pagina su GitHub. Non viene conservata nessun’altra informazione su di te.",
+  "comments.post_note": "Il tuo commento e l’eventuale nome che inserisci vengono pubblicati nella discussione pubblica di questa pagina su GitHub. Cloudflare usa il tuo indirizzo IP per limitare la frequenza con cui puoi pubblicare e per verificare la risposta al controllo Turnstile.",
   "comments.post": "Pubblica il commento",
   "comments.stop_autoload": "Interrompi il caricamento automatico dei commenti",
   "comments.stopped": "I commenti non verranno più caricati automaticamente nelle altre pagine.",

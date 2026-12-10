@@ -1,0 +1,12 @@
+---
+import Default from '@astrojs/starlight/components/MarkdownContent.astro';
+import { localizeFirstUseLinks } from './first-use-links';
+
+const { isFallback, locale } = Astro.locals.starlightRoute;
+const fallback =
+  isFallback && locale
+    ? await localizeFirstUseLinks(await Astro.slots.render('default'), locale, Astro.url)
+    : undefined;
+---
+
+<Default>{fallback === undefined ? <slot /> : <Fragment set:html={fallback} />}</Default>

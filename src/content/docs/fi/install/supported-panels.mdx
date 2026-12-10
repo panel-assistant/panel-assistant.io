@@ -1,0 +1,37 @@
+---
+title: Valitse paneeli
+description: Tarkista laitteistovaatimukset ja vertaile paneelien tukea projektin testaamista malleista yksittäisten omistajien raportteihin.
+---
+
+import SupportedPanels from '../../../../components/SupportedPanels.astro';
+
+**Panel Assistant toimii ARM-pohjaisissa Android-seinäpaneeleissa, joissa on Android 8.0 tai uudempi ja virheenkorjaus käytettävissä.** Mallisi ei tarvitse olla luettelossa. Kun asennat Panel Assistantin, Home Assistant -kojelauta, näytön kirkkaus ja sammutus, ääni sekä paneelin vakioanturit ovat heti käytettävissä Home Assistantissa.
+
+Jokaisella alla olevalla mallilla on oma [laitesivunsa](/fi/hardware/), josta voit tarkistaa tiedot ennen ostamista. Jos mallille tai malliperheelle on tarjolla profiili, se mahdollistaa paneelin erikoislaitteiden käytön. Näitä voivat olla LED-valot, painikkeet, releet, kamera, mikrofonit ja ilmastoanturit.
+
+## Paneelien tuki ja omistajien raportit
+
+<SupportedPanels />
+
+Palkki kertoo, kuinka varmaa tietoa paneelista on. Varmuuden kasvaessa palkki täyttyy ja muuttuu vihreäksi. Varminta tietoa saamme paneeleista, joita olemme tutkineet omalla laitteellamme, varsinkin jos valmistajan laiteohjelmisto tarjoaa Panel Assistantille avoimen pääsyn. Muiden paneelien kohdalla tietoa saadaan valmistajan laiteohjelmistoa tutkimalla, valmistajan dokumentaatiosta, samalla alustalla toimivasta tutkitusta paneelista ja omistajilta, jotka käyttävät paneelissa Panel Assistantia. Tutkimaton vanha Android-versio heikentää varmuutta. Vie osoitin paneelin kohdalle tai avaa sen tiedot nähdäksesi, mitkä näistä koskevat sitä.
+
+Moni luettelon paneeli on sama laite, jota myydään eri tuotemerkeillä. Kaikki nimet näkyvät luettelossa, ja ne vievät samalle laitesivulle.
+
+<a id="every-other-android-panel"></a>
+
+## Muut Android-paneelit
+
+**Myös luettelosta puuttuva paneeli on tuettu.** Panel Assistantin ei tarvitse tunnistaa laitteistoa toimiakseen. Alla olevat vaatimukset täyttävä paneeli aloittaa Generic-profiililla. Sillä saat kojelaudan näytölle sekä kirkkauden ja näytön sammutuksen, äänen, navigoinnin ja tavalliset Android-anturit, kuten valo- ja lähestymisanturin. Toiminnot näkyvät entiteetteinä paneelin omalla laitteella Home Assistantissa.
+
+Mallikohtainen profiili mahdollistaa juuri sen mallin erikoislaitteiden käytön. Monessa paneelissa niitä ei ole, ja moni omistaja pärjää ilman niitä. Generic tarjoaa näissä tapauksissa kaikki toiminnot.
+
+## Paneelin vaatimukset
+
+- **Android 8.0 tai uudempi ARM-laitteessa.** Julkaistut koonnit tukevat arkkitehtuureja `arm64-v8a` ja `armeabi-v7a`.
+- **Kehittäjäasetukset.** Asennusohjelma käyttää Androidin virheenkorjausrajapintaa, jonka voi ottaa käyttöön lähes kaikissa paneeleissa.
+- **Järjestelmän WebView, versiosta riippumatta.** Valmistajan selainmoottori on usein vanhentunut. Paneelisovellus tarkistaa sen. Ohje [Valmistele paneeli](/fi/install/prepare-a-panel/) kertoo, miten päivität sen paneelissasi.
+- **Juurioikeudet vain joihinkin lisätoimintoihin.** Jotkin toiminnot tarvitsevat tietyillä malleilla juurioikeudet. Kunkin mallin laitesivulta selviää, mitkä toiminnot niitä tarvitsevat ja miten ne saa.
+
+## Puuttuuko paneelisi luettelosta?
+
+Laitteistotuki määritellään tiedoilla. Paneelin lisäämiseen riittää profiilin kirjoittaminen, eikä sovelluksesta tarvita uutta versiota. Nopein tapa saada mallillesi oma profiili on kertoa meille paneelista. Ilmoita malli ja kerro, miten kävi [GitHubin Issues-osiossa](https://github.com/panel-assistant/android/issues). Jos haluat kirjoittaa profiilin, [profiilidokumentaatio](/fi/reference/profiles/) kertoo, mitä profiili sisältää. Jokainen raportti auttaa lisäämään uusia paneeleita tälle sivulle, onnistuipa kokeilu tai ei.

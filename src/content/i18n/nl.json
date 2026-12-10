@@ -47,7 +47,7 @@
   "comments.name": "Naam",
   "comments.name_note": "(optioneel, getoond bij de reactie)",
   "comments.comment": "Reactie",
-  "comments.post_note": "Je reactie wordt openbaar geplaatst in de discussie over deze pagina op GitHub. Er worden verder geen gegevens over jou bewaard.",
+  "comments.post_note": "Je reactie en de naam die je eventueel invult, worden openbaar geplaatst in de discussie over deze pagina op GitHub. Cloudflare gebruikt je IP-adres om te beperken hoe vaak je een reactie kunt plaatsen en om je antwoord op de Turnstile-uitdaging te controleren.",
   "comments.post": "Reactie plaatsen",
   "comments.stop_autoload": "Reacties niet meer automatisch laden",
   "comments.stopped": "Reacties worden niet meer automatisch geladen op andere pagina’s.",

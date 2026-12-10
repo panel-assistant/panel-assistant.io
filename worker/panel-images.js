@@ -7,7 +7,7 @@ import {
 
 // The hardware overview, every panel page, and the list of panels to choose from.
 const page =
-  /^\/(?:de\/|es\/|fr\/|it\/|nl\/|pl\/|uk\/|zh-hans\/)?(?:hardware(?:\/?$|\/panels\/)|install\/supported-panels\/?$)/;
+  /^\/(?:de\/|es\/|fr\/|it\/|nl\/|pl\/|uk\/|zh-hans\/|sv\/|da\/|pt-pt\/|nb\/|ro\/|hu\/|zh-hant\/|fi\/)?(?:hardware(?:\/?$|\/panels\/)|install\/supported-panels\/?$)/;
 const asset =
   /^https:\/\/assets\.panel-assistant\.io\/published-images\/[a-f0-9]{64}\.(?:webp|png)$/;
 

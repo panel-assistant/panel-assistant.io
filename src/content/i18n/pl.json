@@ -49,7 +49,7 @@
   "comments.name": "Imię",
   "comments.name_note": "(opcjonalnie, wyświetlane przy komentarzu)",
   "comments.comment": "Komentarz",
-  "comments.post_note": "Twój komentarz zostanie opublikowany publicznie w dyskusji tej strony na GitHubie. Nic więcej o tobie nie jest przechowywane.",
+  "comments.post_note": "Twój komentarz i imię, jeśli je podasz, zostaną opublikowane publicznie w dyskusji tej strony na GitHubie. Cloudflare używa Twojego adresu IP, aby ograniczyć częstotliwość publikowania komentarzy i zweryfikować wyzwanie Turnstile.",
   "comments.post": "Dodaj komentarz",
   "comments.stop_autoload": "Wyłącz automatyczne ładowanie komentarzy",
   "comments.stopped": "Komentarze nie będą już same ładować się na innych stronach.",

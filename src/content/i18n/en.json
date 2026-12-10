@@ -47,7 +47,7 @@
   "comments.name": "Name",
   "comments.name_note": "(optional, shown with the comment)",
   "comments.comment": "Comment",
-  "comments.post_note": "Your comment is posted publicly to this page's discussion on GitHub. Nothing else about you is kept.",
+  "comments.post_note": "Your comment and any name you enter are posted publicly to this page's discussion on GitHub. Cloudflare uses your IP address to limit how often you can post and to check the Turnstile challenge.",
   "comments.post": "Post comment",
   "comments.stop_autoload": "Stop loading comments automatically",
   "comments.stopped": "Comments will no longer load by themselves on other pages.",

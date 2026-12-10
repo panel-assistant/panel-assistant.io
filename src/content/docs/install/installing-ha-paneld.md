@@ -21,7 +21,7 @@ Either installer can also request a verified compatible browser-engine update on
 
 ## What the installer protects
 
-Both routes check the panel before changing anything. The network route adopts an existing app rather than reinstalling it. USB does not overwrite a different existing installation; if the exact selected build is already installed, it finishes that build's setup. An interrupted USB install can be retried with the same release, checking what completed before carrying on. For backups before an app update, see [Updates and recovery](/manage/updates-and-recovery/).
+Both routes check the panel before changing anything. The network route adopts an existing app rather than reinstalling it. USB does not overwrite a different existing installation; if the exact selected build is already installed, it finishes that build's setup. The USB installer can resume saved progress for the same panel and release if its checks pass. For backups before an app update, see [Updates and recovery](/manage/updates-and-recovery/).
 
 ## What setup changes
 
@@ -31,7 +31,7 @@ Panel Assistant makes these changes only during an install or update you start, 
 
 - **Home screen.** The app becomes the panel's home screen, and each install or update sets it again.
 - **Permissions.** The camera and microphone where the panel has them, notifications on Android 13 or later, and the rights to modify system settings, display over other apps, install its own updates and change secure settings. A permission you turned off is left off.
-- **Network debugging.** Panel Assistant updates the app over network debugging (ADB on port 5555). A USB install turns it on, and on rooted panels installing keeps it on across restarts. From panel app 1.0.5, a rooted panel leaves network debugging as its firmware has it. Turning on the panel's own **Keep ADB off** setting (off by default) closes the port once the panel connects to Home Assistant and keeps it closed, because Panel Assistant works over the app's own connection.
+- **Network debugging.** Panel Assistant updates the app over network debugging (ADB on port 5555). A fresh USB install tries to turn it on. Whether network debugging stays on after a restart depends on the panel’s firmware and how it was enabled. From panel app 1.0.5, a rooted panel leaves network debugging as its firmware has it. Turning on the panel's own **Keep ADB off** setting (off by default) closes the port once the panel connects to Home Assistant and keeps it closed, because Panel Assistant works over the app's own connection.
 - **Device administrator.** Once the panel's own setup is finished, the app becomes a device administrator, which it uses only to lock the screen where Android's screen timeout does not turn it off.
 - **Accessibility service.** Turned on, and turned back on each time the app starts. The app uses it to:
   - send hardware button presses to Home Assistant

@@ -42,9 +42,9 @@ Getting an Android panel going usually means developer tools on your laptop, a t
 
 **Install, update and repair, all in one place.** Add a panel from Settings, the way you add any other device. Install each update from the panel's update entity. When something needs your attention, Home Assistant raises a Repair that names the panel and tells you what to do.
 
-**Nothing to install on your computer.** No Android developer tools and no command line. A USB install runs from Home Assistant in Chrome or Edge, and a network install needs nothing more than the panel's address. The one thing you do on the panel itself is switch on debugging in its own Settings, and the [hardware page for your model](/hardware/) shows where that switch lives. A few panels make that first step harder: some [Sonoff NSPanel Pro](/hardware/panels/sonoff/#gaining-adb-and-root-access) firmware hides the switch, and a [Tuya TPA10](/hardware/panels/tuya/tpa10/#webview-update-this-first) needs its WebView replaced once by hand. Both can still call for a computer, and their pages show how.
+**Install from your browser.** A USB install runs from Home Assistant in Chrome or Edge, and a network install uses the panel's address. The [hardware page for your model](/hardware/) shows how to switch on debugging and what else you need to prepare. Some [Sonoff NSPanel Pro](/hardware/panels/sonoff/#gaining-adb-and-root-access) firmware hides the debugging switch. On the tested `2.6.8-beta.33` firmware for the [Tuya TPA10](/hardware/panels/tuya/tpa10/#webview-update-this-first), the stock WebView is too old for a current Home Assistant dashboard and needs a manual update. These preparations can require a computer.
 
-**The same result, every time.** An interrupted install is safe to run again: it checks what already happened on the panel before it changes anything, then carries on from there. Every update arrives the same way, through Panel Assistant, which backs up the panel's settings first and confirms the panel came back healthy.
+**Checks before installing and updating.** Panel Assistant checks for an existing app before installing. Before updating, it tries to back up the panel's settings, then checks whether the panel returns on the selected version.
 
 </Split>
 
@@ -63,7 +63,7 @@ Getting an Android panel going usually means developer tools on your laptop, a t
     {
       icon: 'shield',
       title: 'Safe to install',
-      text: 'Checked before anything changes, refuses to overwrite what it should not, and picks up where it left off if interrupted.',
+      text: 'Can adopt an app already running on a network panel, and checks the installed build before a USB install.',
     },
     {
       icon: 'chip',

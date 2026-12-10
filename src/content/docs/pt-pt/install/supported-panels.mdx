@@ -1,0 +1,37 @@
+---
+title: Escolher um painel
+description: Consulte os requisitos de hardware e compare o suporte dos painéis, desde os modelos testados pelo projeto aos relatos de proprietários.
+---
+
+import SupportedPanels from '../../../../components/SupportedPanels.astro';
+
+**O Panel Assistant funciona em painéis de parede ARM com Android 8.0 ou posterior e acesso à depuração.** Pode avançar com a instalação sem procurar primeiro o seu modelo numa lista. O painel de controlo do Home Assistant, o brilho, a função de desligar o ecrã, o áudio e os sensores de série do painel ficam logo disponíveis no Home Assistant.
+
+Cada modelo abaixo tem uma [página de hardware](/pt-pt/hardware/) própria, com os dados a verificar antes de comprar. Quando há um perfil para o modelo ou a família, este dá acesso às funções específicas do painel, como LED, botões, relés, câmara, microfones e sensores de climatização.
+
+## Suporte dos painéis e relatos de proprietários
+
+<SupportedPanels />
+
+Cada barra indica o grau de confiança num painel. À medida que a confiança aumenta, a barra enche e fica verde. A confiança é maior nos painéis que inspecionámos numa unidade nossa, sobretudo se o firmware do fabricante não limitar o acesso do Panel Assistant. Nos restantes painéis, contam a análise do firmware do fabricante, a documentação do fabricante, a utilização da mesma plataforma que um painel já inspecionado e os proprietários que usam o Panel Assistant no modelo. Uma versão mais antiga do Android que ainda não inspecionámos reduz a confiança. Passe o cursor sobre um painel ou abra-o para saber quais destes fatores se aplicam.
+
+Vários destes painéis usam o mesmo hardware, vendido sob marcas diferentes. O nome de cada marca aparece na lista e remete para a página desse hardware.
+
+<a id="every-other-android-panel"></a>
+
+## Os restantes painéis Android
+
+**Um painel que não aparece nesta lista continua a ser suportado.** O Panel Assistant funciona sem ter de reconhecer o hardware. Qualquer painel que cumpra os requisitos abaixo começa por usar o perfil Generic. Este apresenta o painel de controlo no ecrã e disponibiliza o brilho, a função de desligar o ecrã, o áudio, a navegação e os sensores Android de série, como os de luz e de proximidade, como entidades do próprio dispositivo no Home Assistant.
+
+O perfil próprio de um modelo acrescenta o acesso ao seu hardware específico. Muitos painéis não têm hardware específico e muitos proprietários nunca precisam dele. Para esses casos, o perfil Generic já inclui todas as funções necessárias.
+
+## Requisitos do painel
+
+- **Android 8.0 ou posterior em ARM.** As versões publicadas suportam `arm64-v8a` e `armeabi-v7a`.
+- **Opções de programador.** O instalador usa a interface de depuração do Android, que quase todos os painéis permitem ativar.
+- **Qualquer WebView do sistema.** Muitas vezes, o motor do navegador vem desatualizado de fábrica. A aplicação do painel verifica-o. Veja [Preparar o painel](/pt-pt/install/prepare-a-panel/) para saber como o atualizar no seu modelo.
+- **Root, só para algumas funções adicionais.** Algumas funções de certos modelos precisam de root. A página de hardware de cada painel indica quais e como obter esse acesso.
+
+## Ainda não está na lista?
+
+O suporte de hardware é definido por dados. Para acrescentar um painel, basta escrever um perfil, sem criar uma nova versão da aplicação. A forma mais rápida de o seu modelo ganhar um perfil próprio é contar-nos o que encontrou. Indique o modelo e o que aconteceu na [lista de problemas e pedidos](https://github.com/panel-assistant/android/issues). Se quiser criar um perfil, consulte a [documentação dos perfis](/pt-pt/reference/profiles/) para saber o que deve incluir. Cada relato, com ou sem êxito, ajuda-nos a acrescentar mais painéis a esta página.

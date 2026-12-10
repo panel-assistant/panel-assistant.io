@@ -14,10 +14,35 @@ import es from './src/content/i18n/es.json' with { type: 'json' };
 import fr from './src/content/i18n/fr.json' with { type: 'json' };
 import it from './src/content/i18n/it.json' with { type: 'json' };
 import zhHans from './src/content/i18n/zh-CN.json' with { type: 'json' };
+import sv from './src/content/i18n/sv.json' with { type: 'json' };
+import da from './src/content/i18n/da.json' with { type: 'json' };
+import ptPt from './src/content/i18n/pt-PT.json' with { type: 'json' };
+import nb from './src/content/i18n/nb.json' with { type: 'json' };
+import ro from './src/content/i18n/ro.json' with { type: 'json' };
+import hu from './src/content/i18n/hu.json' with { type: 'json' };
+import zhHant from './src/content/i18n/zh-TW.json' with { type: 'json' };
+import fi from './src/content/i18n/fi.json' with { type: 'json' };
 
 // A sidebar label and its translations, from the same files as the rest of the site's own text.
 /** @type {Record<string, Record<string, string>>} */
-const others = { nl, pl, uk, de, es, fr, it, 'zh-CN': zhHans };
+const others = {
+  nl,
+  pl,
+  uk,
+  de,
+  es,
+  fr,
+  it,
+  'zh-CN': zhHans,
+  sv,
+  da,
+  'pt-PT': ptPt,
+  nb,
+  ro,
+  hu,
+  'zh-TW': zhHant,
+  fi,
+};
 /** @param {keyof typeof en} key */
 const label = (key) => ({
   label: en[key],
@@ -47,6 +72,14 @@ const locales = {
   fr: { label: 'Français', lang: 'fr' },
   it: { label: 'Italiano', lang: 'it' },
   'zh-hans': { label: '简体中文', lang: 'zh-CN' },
+  sv: { label: 'Svenska', lang: 'sv' },
+  da: { label: 'Dansk', lang: 'da' },
+  'pt-pt': { label: 'Português (Portugal)', lang: 'pt-PT' },
+  nb: { label: 'Norsk bokmål', lang: 'nb' },
+  ro: { label: 'Română', lang: 'ro' },
+  hu: { label: 'Magyar', lang: 'hu' },
+  'zh-hant': { label: '繁體中文', lang: 'zh-TW' },
+  fi: { label: 'Suomi', lang: 'fi' },
 };
 
 const localePrefixes = Object.keys(locales).map((l) => (l === 'root' ? '' : `/${l}`));
@@ -114,6 +147,7 @@ export default defineConfig({
         Header: './src/components/Header.astro',
         Hero: './src/components/Hero.astro',
         PageTitle: './src/components/PageTitle.astro',
+        MarkdownContent: './src/components/MarkdownContent.astro',
         ThemeSelect: './src/components/ThemeSelect.astro',
         Footer: './src/components/Footer.astro',
         LastUpdated: './src/components/LastUpdated.astro',
