@@ -82,20 +82,15 @@ Si el panel ya está en la pared, Home Assistant solo necesita su dirección.
 <img class="light:sl-hidden" src="/screenshots/ha-authorize-dark.png" width="580" height="354" alt="Home Assistant espera a que marques Permitir siempre desde este ordenador y toques Permitir en el panel; continúa automáticamente">
 <img class="dark:sl-hidden" src="/screenshots/ha-authorize-light.png" width="580" height="354" alt="Home Assistant espera a que marques Permitir siempre desde este ordenador y toques Permitir en el panel; continúa automáticamente">
 </figure>
-<figure>
-<figcaption><span>5</span> Abre la página de configuración del panel</figcaption>
-<img class="light:sl-hidden" src="/screenshots/ha-done-dark.png" width="580" height="248" alt="Home Assistant ofrece la página de configuración del panel y pide que vuelvas y selecciones Listo al terminar">
-<img class="dark:sl-hidden" src="/screenshots/ha-done-light.png" width="580" height="248" alt="Home Assistant ofrece la página de configuración del panel y pide que vuelvas y selecciones Listo al terminar">
-</figure>
 </div>
 
 Si el panel te pregunta si quieres permitir la depuración, marca **Permitir siempre desde este ordenador** y toca **Permitir** en el panel; Home Assistant continúa por sí solo. Después confirma la instalación.
 
-En ambos casos, el asistente se encarga de la parte complicada. Comprueba qué hay ya en el panel, instala la versión actual de la app del panel, la inicia y confirma que funciona correctamente. Si un panel ya tiene la app en ejecución, lo adopta sin reinstalarla. El panel reconoce su propio modelo y carga el perfil de hardware correspondiente, de modo que su pantalla, botones, LED y sensores llegan a Home Assistant listos para usar. Consulta [Añadir un panel](/es/install/installing-ha-paneld/).
+Ambos instaladores comprueban qué hay ya en el panel. En una instalación nueva, el instalador instala la versión seleccionada, inicia la aplicación y comprueba que responde. El instalador por red puede conectar un panel que ya ejecuta la aplicación sin reinstalarla. Si la aplicación reconoce el modelo, puede cargar un perfil de hardware adecuado. Consulta [Añadir un panel](/es/install/installing-ha-paneld/).
 
 ## 4. Termina en el asistente del propio panel
 
-A continuación viene el asistente de configuración del propio panel. El panel lo sirve y se abre en el navegador de tu ordenador, no en la pantalla del panel. Después de una instalación por red, Home Assistant muestra **Terminar de configurar este panel**: abre la página de configuración del panel, completa sus pasos y luego vuelve a Home Assistant y selecciona **Listo**. Después de una instalación por USB, la ventana del instalador pasa directamente al asistente. Como lo sirve el panel, solo se carga en un navegador que esté en la misma red que el panel.
+Si todavía tienes que configurar el panel, completa la configuración en su pantalla o abre su página de configuración en un navegador conectado a la misma red. Tras una instalación por red, Home Assistant ofrece un enlace de configuración y normalmente continúa cuando el panel indica que ha terminado de configurarse. Si Home Assistant te pide que vuelvas a comprobarlo, selecciona allí **Enviar** después de terminar la configuración. Tras una instalación por USB, sigue las instrucciones de configuración de la ventana del instalador.
 
 El asistente pide un nombre para el panel, inicia su sesión en Home Assistant y pregunta qué panel de control mostrar y en qué área está el panel. El panel se conecta con la cuenta de Home Assistant con la que inicies sesión, así que, si tu navegador tiene iniciada tu sesión, el panel puede conectarse con tu cuenta; para que utilice su propia cuenta, inicia sesión con ella. Con el filtrado de entidades habilitado, el panel carga solo las entidades que utiliza ese panel de control, lo que lo mantiene ágil. Consulta [Conectar un panel](/es/home-assistant/connect-a-panel/).
 
@@ -104,8 +99,8 @@ La configuración puede terminar aunque el motor del navegador del panel sea dem
 <div class="pa-steps pa-steps--panel" role="region" aria-label="El asistente de configuración del panel, paso a paso" tabindex="0">
 <figure>
 <figcaption><span>1</span> Ponle nombre al panel</figcaption>
-<img class="light:sl-hidden" src="/screenshots/panel-setup-name-dark.png" width="524" height="702" alt="El asistente de configuración del panel pide un ID de panel y un nombre descriptivo, con una vista previa de los nombres de las entidades que usará Home Assistant">
-<img class="dark:sl-hidden" src="/screenshots/panel-setup-name-light.png" width="524" height="702" alt="El asistente de configuración del panel pide un ID de panel y un nombre descriptivo, con una vista previa de los nombres de las entidades que usará Home Assistant">
+<img class="light:sl-hidden" src="/screenshots/panel-setup-name-dark.png" width="524" height="702" alt="El paso Ponle un nombre a este panel, con los campos ID del panel y Nombre descriptivo y ejemplos de ID de entidades">
+<img class="dark:sl-hidden" src="/screenshots/panel-setup-name-light.png" width="524" height="702" alt="El paso Ponle un nombre a este panel, con los campos ID del panel y Nombre descriptivo y ejemplos de ID de entidades">
 </figure>
 <figure>
 <figcaption><span>2</span> Inicia sesión en Home Assistant</figcaption>

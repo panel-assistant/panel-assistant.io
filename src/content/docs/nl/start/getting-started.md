@@ -82,20 +82,15 @@ Als het paneel al aan de muur hangt, heeft Home Assistant alleen het adres nodig
 <img class="light:sl-hidden" src="/screenshots/ha-authorize-dark.png" width="580" height="354" alt="Home Assistant wacht totdat je Altijd toestaan vanaf deze computer aanvinkt en op Toestaan tikt op het paneel; daarna gaat het automatisch verder">
 <img class="dark:sl-hidden" src="/screenshots/ha-authorize-light.png" width="580" height="354" alt="Home Assistant wacht totdat je Altijd toestaan vanaf deze computer aanvinkt en op Toestaan tikt op het paneel; daarna gaat het automatisch verder">
 </figure>
-<figure>
-<figcaption><span>5</span> Open de installatiepagina van het paneel</figcaption>
-<img class="light:sl-hidden" src="/screenshots/ha-done-dark.png" width="580" height="248" alt="Home Assistant biedt de installatiepagina van het paneel aan en vraagt je terug te keren en Gereed te kiezen nadat je die hebt afgerond">
-<img class="dark:sl-hidden" src="/screenshots/ha-done-light.png" width="580" height="248" alt="Home Assistant biedt de installatiepagina van het paneel aan en vraagt je terug te keren en Gereed te kiezen nadat je die hebt afgerond">
-</figure>
 </div>
 
 Als het paneel vraagt of foutopsporing is toegestaan, vink dan **Altijd toestaan vanaf deze computer** aan en tik op **Toestaan** op het paneel; Home Assistant gaat vanzelf verder. Bevestig daarna de installatie.
 
-Hoe dan ook neemt de wizard het rommelige deel voor zijn rekening. Hij controleert wat er al op het paneel staat, installeert de huidige release van de paneel-app, start die en controleert of hij gezond is. Een paneel waarop de app al draait, wordt overgenomen, niet opnieuw geïnstalleerd. Het paneel herkent zijn eigen model en laadt het bijbehorende hardwareprofiel, zodat het scherm, de knoppen, de LED’s en de sensoren meteen klaar voor gebruik in Home Assistant verschijnen. Zie [Een paneel toevoegen](/nl/install/installing-ha-paneld/).
+Beide installatieprogramma's controleren wat er al op het paneel staat. Bij een nieuwe installatie installeert het installatieprogramma de gekozen versie, start het de app en controleert het of die reageert. Via het netwerk kun je een paneel waarop de app al draait verbinden zonder de app opnieuw te installeren. Als de app het model herkent, kan die het bijbehorende hardwareprofiel laden. Zie [Een paneel toevoegen](/nl/install/installing-ha-paneld/).
 
 ## 4. Rond af in de eigen wizard van het paneel
 
-Daarna volgt de eigen installatiewizard van het paneel. Die wordt door het paneel aangeboden en opent in je browser op de computer, niet op het scherm van het paneel. Na een netwerkinstallatie toont Home Assistant **Rond de installatie van dit paneel af**: open de installatiepagina van het paneel, doorloop daar de stappen, keer terug naar Home Assistant en kies **Gereed**. Na een USB-installatie gaat het installatievenster meteen verder met de wizard. Omdat het paneel de wizard aanbiedt, laadt die alleen in een browser op hetzelfde netwerk als het paneel.
+Als het paneel nog moet worden ingesteld, rond je de configuratie af op het scherm van het paneel of open je de configuratiepagina in een browser op hetzelfde netwerk als het paneel. Na een netwerkinstallatie biedt Home Assistant een link naar de configuratiepagina en gaat het meestal verder zodra het paneel meldt dat de configuratie is afgerond. Als Home Assistant je vraagt opnieuw te controleren, kies je na het instellen **Verzenden** of **Verzend**, afhankelijk van je Home Assistant-versie. Volg na een USB-installatie de aanwijzingen in het installatievenster om het paneel in te stellen.
 
 De wizard vraagt om een naam voor het paneel, meldt het paneel aan bij Home Assistant en vraagt welk dashboard het moet tonen en in welke ruimte het staat. Het paneel maakt verbinding met het Home Assistant-account waarmee je je aanmeldt. Als je browser als jou is aangemeld, kan het paneel dus als jou verbinden; wil je voor het paneel een eigen account gebruiken, meld je dan met dat account aan. Als entiteitsfiltering is ingeschakeld, laadt het paneel alleen de entiteiten die dat dashboard gebruikt, en daardoor blijft het snel. Zie [Een paneel verbinden](/nl/home-assistant/connect-a-panel/).
 
@@ -104,8 +99,8 @@ De configuratie kan worden afgerond, ook als de browser-engine van het paneel te
 <div class="pa-steps pa-steps--panel" role="region" aria-label="De installatiewizard voor het paneel, stap voor stap" tabindex="0">
 <figure>
 <figcaption><span>1</span> Geef het paneel een naam</figcaption>
-<img class="light:sl-hidden" src="/screenshots/panel-setup-name-dark.png" width="524" height="702" alt="De installatiewizard van het paneel vraagt om een paneel-ID en een weergavenaam, met een voorbeeld van de entiteitsnamen die Home Assistant zal gebruiken">
-<img class="dark:sl-hidden" src="/screenshots/panel-setup-name-light.png" width="524" height="702" alt="De installatiewizard van het paneel vraagt om een paneel-ID en een weergavenaam, met een voorbeeld van de entiteitsnamen die Home Assistant zal gebruiken">
+<img class="light:sl-hidden" src="/screenshots/panel-setup-name-dark.png" width="524" height="702" alt="De stap ‘Geef dit paneel een naam’, met velden voor paneel-ID en weergavenaam en voorbeelden van entiteits-ID’s">
+<img class="dark:sl-hidden" src="/screenshots/panel-setup-name-light.png" width="524" height="702" alt="De stap ‘Geef dit paneel een naam’, met velden voor paneel-ID en weergavenaam en voorbeelden van entiteits-ID’s">
 </figure>
 <figure>
 <figcaption><span>2</span> Meld je aan bij Home Assistant</figcaption>

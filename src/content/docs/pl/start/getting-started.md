@@ -82,20 +82,15 @@ Jeśli panel wisi już na ścianie, Home Assistant potrzebuje tylko jego adresu.
 <img class="light:sl-hidden" src="/screenshots/ha-authorize-dark.png" width="580" height="354" alt="Home Assistant czeka, aż zaznaczysz Zawsze zezwalaj z tego komputera i dotkniesz Zezwól na panelu; potem kontynuuje automatycznie">
 <img class="dark:sl-hidden" src="/screenshots/ha-authorize-light.png" width="580" height="354" alt="Home Assistant czeka, aż zaznaczysz Zawsze zezwalaj z tego komputera i dotkniesz Zezwól na panelu; potem kontynuuje automatycznie">
 </figure>
-<figure>
-<figcaption><span>5</span> Otwórz stronę konfiguracji panelu</figcaption>
-<img class="light:sl-hidden" src="/screenshots/ha-done-dark.png" width="580" height="248" alt="Home Assistant udostępnia stronę konfiguracji panelu i prosi o powrót oraz wybranie Gotowe po jej ukończeniu">
-<img class="dark:sl-hidden" src="/screenshots/ha-done-light.png" width="580" height="248" alt="Home Assistant udostępnia stronę konfiguracji panelu i prosi o powrót oraz wybranie Gotowe po jej ukończeniu">
-</figure>
 </div>
 
 Jeśli panel zapyta, czy zezwolić na debugowanie, zaznacz **Zawsze zezwalaj z tego komputera** i dotknij **Zezwól** na panelu; Home Assistant sam przejdzie dalej. Następnie potwierdź instalację.
 
-Tak czy inaczej, kreator zajmuje się najbardziej kłopotliwą częścią. Sprawdza, co już jest na panelu, instaluje bieżące wydanie aplikacji panelu, uruchamia ją i sprawdza, czy działa prawidłowo. Panel, na którym aplikacja już działa, zostaje przejęty, a nie instalowany od nowa. Panel rozpoznaje własny model i ładuje pasujący profil sprzętowy, więc jego ekran, przyciski, diody LED i czujniki trafiają do Home Assistant gotowe do użycia. Zobacz [Dodawanie panelu](/pl/install/installing-ha-paneld/).
+Oba instalatory sprawdzają, co już jest na panelu. Przy pierwszej instalacji instalator wgrywa wybrane wydanie, uruchamia aplikację i sprawdza, czy odpowiada. Instalator sieciowy może podłączyć panel, na którym aplikacja już działa, bez jej ponownej instalacji. Jeśli aplikacja rozpozna model, może wczytać pasujący profil sprzętowy. Zobacz [Dodawanie panelu](/pl/install/installing-ha-paneld/).
 
 ## 4. Dokończ w kreatorze na panelu
 
-Następnie przychodzi czas na kreator konfiguracji samego panelu. Udostępnia go panel, ale otwiera się on w przeglądarce na komputerze, a nie na ekranie panelu. Po instalacji sieciowej Home Assistant pokazuje **Dokończ konfigurację tego panelu**: otwórz stronę konfiguracji panelu, wykonaj tam wszystkie kroki, a potem wróć do Home Assistant i wybierz **Gotowe**. Po instalacji USB okno instalatora przechodzi prosto do kreatora. Ponieważ udostępnia go panel, ładuje się tylko w przeglądarce w tej samej sieci co panel.
+Jeśli panel nadal wymaga konfiguracji, dokończ ją na jego ekranie lub otwórz jego stronę konfiguracji w przeglądarce w tej samej sieci co panel. Po instalacji sieciowej Home Assistant wyświetla link do konfiguracji i zazwyczaj przechodzi dalej, gdy panel zgłosi jej zakończenie. Jeśli Home Assistant poprosi o ponowne sprawdzenie, po zakończeniu konfiguracji wybierz w nim **Zatwierdź**. Po instalacji przez USB postępuj zgodnie z instrukcjami konfiguracji wyświetlanymi w oknie instalatora.
 
 Kreator prosi o nazwę panelu, loguje go do Home Assistant i pyta, który pulpit nawigacyjny wyświetlać oraz w którym obszarze znajduje się panel. Panel łączy się jako konto Home Assistant, którym się zalogujesz, więc jeśli twoja przeglądarka jest zalogowana jako ty, panel może połączyć się jako ty; aby panel korzystał z własnego konta, zaloguj się zamiast tego na to konto. Przy włączonym filtrowaniu encji panel ładuje tylko encje używane przez ten pulpit, dzięki czemu działa szybko. Zobacz [Podłączanie panelu](/pl/home-assistant/connect-a-panel/).
 
@@ -104,8 +99,8 @@ Konfiguracja może się zakończyć nawet wtedy, gdy silnik przeglądarki panelu
 <div class="pa-steps pa-steps--panel" role="region" aria-label="Kreator konfiguracji panelu – krok po kroku" tabindex="0">
 <figure>
 <figcaption><span>1</span> Nazwij panel</figcaption>
-<img class="light:sl-hidden" src="/screenshots/panel-setup-name-dark.png" width="524" height="702" alt="Kreator konfiguracji panelu prosi o identyfikator panelu i przyjazną nazwę, z podglądem nazw encji, których użyje Home Assistant">
-<img class="dark:sl-hidden" src="/screenshots/panel-setup-name-light.png" width="524" height="702" alt="Kreator konfiguracji panelu prosi o identyfikator panelu i przyjazną nazwę, z podglądem nazw encji, których użyje Home Assistant">
+<img class="light:sl-hidden" src="/screenshots/panel-setup-name-dark.png" width="524" height="702" alt="Krok „Nazwij ten panel” z polami identyfikatora panelu i przyjaznej nazwy oraz przykładami identyfikatorów encji">
+<img class="dark:sl-hidden" src="/screenshots/panel-setup-name-light.png" width="524" height="702" alt="Krok „Nazwij ten panel” z polami identyfikatora panelu i przyjaznej nazwy oraz przykładami identyfikatorów encji">
 </figure>
 <figure>
 <figcaption><span>2</span> Zaloguj się do Home Assistant</figcaption>

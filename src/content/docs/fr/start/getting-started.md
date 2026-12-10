@@ -82,20 +82,15 @@ Si le panneau est déjà au mur, Home Assistant n’a besoin que de son adresse.
 <img class="light:sl-hidden" src="/screenshots/ha-authorize-dark.png" width="580" height="354" alt="Home Assistant attend que vous cochiez Toujours autoriser depuis cet ordinateur et appuyiez sur Autoriser sur le panneau ; il poursuit automatiquement">
 <img class="dark:sl-hidden" src="/screenshots/ha-authorize-light.png" width="580" height="354" alt="Home Assistant attend que vous cochiez Toujours autoriser depuis cet ordinateur et appuyiez sur Autoriser sur le panneau ; il poursuit automatiquement">
 </figure>
-<figure>
-<figcaption><span>5</span> Ouvrez la page de configuration du panneau</figcaption>
-<img class="light:sl-hidden" src="/screenshots/ha-done-dark.png" width="580" height="248" alt="Home Assistant propose la page de configuration du panneau et vous demande de revenir sélectionner Terminé après l’avoir complétée">
-<img class="dark:sl-hidden" src="/screenshots/ha-done-light.png" width="580" height="248" alt="Home Assistant propose la page de configuration du panneau et vous demande de revenir sélectionner Terminé après l’avoir complétée">
-</figure>
 </div>
 
 Si le panneau demande s’il faut autoriser le débogage, cochez **Toujours autoriser depuis cet ordinateur** et appuyez sur **Autoriser** sur le panneau ; Home Assistant poursuit tout seul. Confirmez ensuite l’installation.
 
-Dans les deux cas, l’assistant se charge de la partie compliquée. Il vérifie ce qui est déjà sur le panneau, installe la version actuelle de l’application du panneau, la démarre et confirme qu’elle fonctionne correctement. Un panneau sur lequel l’application fonctionne déjà est pris en charge sans réinstallation. Le panneau reconnaît son modèle et charge le profil matériel correspondant : son écran, ses boutons, ses LED et ses capteurs arrivent donc dans Home Assistant prêts à l’emploi. Voir [Ajouter un panneau](/fr/install/installing-ha-paneld/).
+Les deux installateurs vérifient ce qui est déjà présent sur le panneau. Lors d’une première installation, l’installateur installe la version sélectionnée, démarre l’application et vérifie qu’elle répond. L’installateur réseau peut connecter un panneau sur lequel l’application tourne déjà sans la réinstaller. Si l’application reconnaît le modèle, elle peut charger un profil matériel correspondant. Voir [Ajouter un panneau](/fr/install/installing-ha-paneld/).
 
 ## 4. Terminer dans l’assistant de configuration du panneau
 
-Vient ensuite l’assistant de configuration du panneau. Il est hébergé par le panneau et s’ouvre dans le navigateur de votre ordinateur, pas sur l’écran du panneau. Après une installation réseau, Home Assistant affiche **Terminer la configuration de ce panneau** : ouvrez la page de configuration du panneau, terminez les étapes, puis revenez dans Home Assistant et sélectionnez **Terminé**. Après une installation USB, la fenêtre de l’installateur passe directement à l’assistant. Comme le panneau l’héberge, il ne se charge que dans un navigateur sur le même réseau que le panneau.
+S’il reste à configurer le panneau, terminez la configuration sur son écran ou ouvrez sa page de configuration dans un navigateur connecté au même réseau. Après une installation réseau, Home Assistant propose un lien vers la configuration et poursuit généralement lorsque le panneau signale qu’elle est terminée. Si Home Assistant vous demande de vérifier à nouveau, sélectionnez **Valider** dans Home Assistant une fois la configuration terminée. Après une installation USB, suivez les instructions de configuration dans la fenêtre de l’installateur.
 
 L’assistant demande un nom pour le panneau, le connecte à Home Assistant et demande quel tableau de bord afficher et dans quelle pièce se trouve le panneau. Le panneau se connecte avec le compte Home Assistant utilisé pour cette connexion : si votre navigateur est connecté avec votre compte, le panneau peut donc utiliser le vôtre ; pour lui réserver un compte distinct, connectez-vous plutôt avec ce compte. Lorsque le filtrage des entités est activé, le panneau ne charge que les entités utilisées par ce tableau de bord, ce qui lui permet de rester rapide. Voir [Connecter un panneau](/fr/home-assistant/connect-a-panel/).
 
@@ -104,8 +99,8 @@ La configuration peut se terminer même si le moteur de navigateur du panneau es
 <div class="pa-steps pa-steps--panel" role="region" aria-label="L’assistant de configuration du panneau, étape par étape" tabindex="0">
 <figure>
 <figcaption><span>1</span> Nommez le panneau</figcaption>
-<img class="light:sl-hidden" src="/screenshots/panel-setup-name-dark.png" width="524" height="702" alt="L’assistant de configuration du panneau demande l’ID du panneau et son nom convivial, avec un aperçu des noms d’entités que Home Assistant utilisera">
-<img class="dark:sl-hidden" src="/screenshots/panel-setup-name-light.png" width="524" height="702" alt="L’assistant de configuration du panneau demande l’ID du panneau et son nom convivial, avec un aperçu des noms d’entités que Home Assistant utilisera">
+<img class="light:sl-hidden" src="/screenshots/panel-setup-name-dark.png" width="524" height="702" alt="L’étape Nommer ce panneau, avec les champs ID du panneau et Nom convivial et des exemples d’identifiants d’entité">
+<img class="dark:sl-hidden" src="/screenshots/panel-setup-name-light.png" width="524" height="702" alt="L’étape Nommer ce panneau, avec les champs ID du panneau et Nom convivial et des exemples d’identifiants d’entité">
 </figure>
 <figure>
 <figcaption><span>2</span> Connectez-vous à Home Assistant</figcaption>

@@ -43,9 +43,9 @@ Mettere in funzione un pannello Android di solito significa usare strumenti di s
 
 **Installazione, aggiornamenti e riparazioni, tutto nello stesso posto.** Aggiungi un pannello dalle Impostazioni, come qualsiasi altro dispositivo. Installa ogni aggiornamento dall’entità di aggiornamento del pannello. Quando qualcosa richiede la tua attenzione, Home Assistant crea una riparazione che identifica il pannello e ti dice cosa fare.
 
-**Nulla da installare sul computer.** Nessuno strumento di sviluppo Android e nessuna riga di comando. Un’installazione USB si esegue da Home Assistant in Chrome o Edge, mentre per un’installazione di rete basta l’indirizzo del pannello. Sul pannello devi soltanto attivare il debug nelle sue Impostazioni; la [pagina hardware del tuo modello](/it/hardware/) mostra dove si trova l’interruttore. Alcuni pannelli rendono più difficile questo primo passaggio: alcuni firmware del [Sonoff NSPanel Pro](/it/hardware/panels/sonoff/#ottenere-accesso-adb-e-root) nascondono l’interruttore, e un [Tuya TPA10](/it/hardware/panels/tuya/tpa10/#webview-aggiorna-prima-questo) richiede di sostituire la WebView manualmente una volta. Entrambi i casi possono ancora richiedere un computer; le rispettive pagine spiegano come fare.
+**Installa dal browser.** L’installazione tramite USB si esegue da Home Assistant in Chrome o Edge. L’installazione via rete usa l’indirizzo del pannello. La [pagina hardware del tuo modello](/it/hardware/) spiega come attivare il debug e quali altri preparativi servono. Alcuni firmware del [Sonoff NSPanel Pro](/it/hardware/panels/sonoff/#ottenere-accesso-adb-e-root) nascondono l’interruttore del debug. Con il firmware `2.6.8-beta.33` provato sul [Tuya TPA10](/it/hardware/panels/tuya/tpa10/#webview-aggiorna-prima-questo), la WebView di serie è troppo vecchia per una plancia Home Assistant attuale e va aggiornata manualmente. Per questi preparativi può servire un computer.
 
-**Lo stesso risultato, ogni volta.** Un’installazione interrotta può essere ripetuta in sicurezza: prima di modificare qualsiasi cosa controlla cosa è già avvenuto sul pannello, poi riprende da lì. Ogni aggiornamento arriva allo stesso modo, tramite Panel Assistant, che prima salva le impostazioni del pannello e poi conferma che sia tornato a funzionare correttamente.
+**Controlli prima dell’installazione e degli aggiornamenti.** Prima di installare, Panel Assistant controlla se è già presente un’app. Prima di un aggiornamento, prova a salvare una copia delle impostazioni del pannello. Poi controlla se il pannello torna raggiungibile con la versione selezionata.
 
 </Split>
 
@@ -64,7 +64,7 @@ Mettere in funzione un pannello Android di solito significa usare strumenti di s
     {
       icon: 'shield',
       title: 'Installazione sicura',
-      text: 'Controlla prima di cambiare qualsiasi cosa, rifiuta di sovrascrivere ciò che deve preservare e, se viene interrotto, riprende da dove si era fermato.',
+      text: 'Può adottare via rete un’app già in esecuzione sul pannello e controlla la build installata prima di un’installazione tramite USB.',
     },
     {
       icon: 'chip',

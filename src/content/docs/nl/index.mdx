@@ -43,9 +43,9 @@ Een Android-paneel werkend krijgen betekent meestal ontwikkeltools op je laptop,
 
 **Installeren, actualiseren en herstellen, alles op één plek.** Voeg een paneel toe via Instellingen, net zoals elk ander apparaat. Installeer elke update via de update-entiteit van het paneel. Als iets je aandacht nodig heeft, maakt Home Assistant een reparatiemelding aan die het paneel noemt en vertelt wat je moet doen.
 
-**Niets op je computer installeren.** Geen Android-ontwikkeltools en geen opdrachtregel. Een USB-installatie draait vanuit Home Assistant in Chrome of Edge. Voor een netwerkinstallatie heb je alleen het adres van het paneel nodig. Het enige wat je op het paneel zelf doet, is foutopsporing inschakelen in de eigen Instellingen. De [hardwarepagina voor jouw model](/nl/hardware/) laat zien waar die schakelaar staat. Een paar panelen maken die eerste stap lastiger: sommige firmware voor de [Sonoff NSPanel Pro](/nl/hardware/panels/sonoff/#adb--en-roottoegang-verkrijgen) verbergt de schakelaar, en bij een [Tuya TPA10](/nl/hardware/panels/tuya/tpa10/#webview-werk-deze-eerst-bij) moet je de WebView eenmalig handmatig vervangen. Voor beide kan nog steeds een computer nodig zijn; hun pagina's leggen uit hoe.
+**Installeren vanuit je browser.** Een USB-installatie start vanuit Home Assistant in Chrome of Edge. Voor een netwerkinstallatie gebruik je het adres van het paneel. De [hardwarepagina voor jouw model](/nl/hardware/) laat zien hoe je foutopsporing inschakelt en wat je verder moet voorbereiden. Sommige firmwareversies voor de [Sonoff NSPanel Pro](/nl/hardware/panels/sonoff/#adb--en-roottoegang-verkrijgen) verbergen de schakelaar voor foutopsporing. In de geteste firmwareversie `2.6.8-beta.33` voor de [Tuya TPA10](/nl/hardware/panels/tuya/tpa10/#webview-werk-deze-eerst-bij) is de ingebouwde WebView te oud voor een actueel Home Assistant-dashboard en moet je die handmatig bijwerken. Voor deze voorbereidingen kan een computer nodig zijn.
 
-**Elke keer hetzelfde resultaat.** Een onderbroken installatie kun je veilig opnieuw uitvoeren: het controleert wat er al op het paneel is gebeurd voordat het iets wijzigt, en gaat dan van daaruit verder. Elke update komt op dezelfde manier binnen, via Panel Assistant, dat eerst een back-up van de paneelinstellingen maakt en bevestigt dat het paneel weer gezond is opgestart.
+**Controles vóór installatie en updates.** Panel Assistant controleert vóór de installatie of er al een app op het paneel staat. Vóór een update probeert Panel Assistant een back-up van de paneelinstellingen te maken. Na de update controleert het of het paneel opnieuw verbinding maakt met de gekozen versie.
 
 </Split>
 
@@ -64,7 +64,7 @@ Een Android-paneel werkend krijgen betekent meestal ontwikkeltools op je laptop,
     {
       icon: 'shield',
       title: 'Veilig te installeren',
-      text: 'Alles wordt gecontroleerd voordat er iets verandert, het weigert te overschrijven wat niet overschreven mag worden, en gaat verder waar het gebleven was als het wordt onderbroken.',
+      text: 'Kan een app overnemen die al op een netwerkpaneel draait, en controleert vóór een USB-installatie welke build er al staat.',
     },
     {
       icon: 'chip',
