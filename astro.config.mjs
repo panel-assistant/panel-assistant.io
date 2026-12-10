@@ -242,7 +242,7 @@ export default defineConfig({
               items: [
                 { ...label('sidebar.profiles_overview'), slug: 'reference/profiles' },
                 { ...label('sidebar.profile_format'), slug: 'reference/profiles/format' },
-                { label: 'Testing', slug: 'reference/profiles/testing' },
+                { ...label('sidebar.profile_testing'), slug: 'reference/profiles/testing' },
                 { ...label('sidebar.profile_sharing'), slug: 'reference/profiles/sharing' },
                 { label: 'Architecture', slug: 'reference/profiles/architecture' },
                 {
