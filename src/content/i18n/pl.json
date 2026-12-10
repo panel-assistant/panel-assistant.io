@@ -180,5 +180,19 @@
   "reports.behavior.speaker": "Głośnik",
   "reports.behavior.microphone": "Mikrofon",
   "reports.behavior.restart": "Przywrócenie po restarcie",
-  "sidebar.release_notes": "Informacje o wydaniu"
+  "sidebar.release_notes": "Informacje o wydaniu",
+  "hardware.table.region": "Sprzęt paneli i raporty właścicieli",
+  "hardware.table.photo": "Zdjęcie",
+  "hardware.table.panel": "Panel",
+  "hardware.table.also_on_this_page": "Ta strona dotyczy też modeli: {names}",
+  "hardware.table.field.vendor": "Producent",
+  "hardware.table.field.model": "Model",
+  "hardware.table.field.support": "Poziom obsługi",
+  "hardware.table.field.screen": "Ekran",
+  "hardware.table.field.android": "Android",
+  "hardware.table.field.soc": "SOC",
+  "hardware.table.field.root": "Dostęp root",
+  "hardware.table.field.webview_ships_with": "WebView — wersja fabryczna",
+  "hardware.table.field.webview_can_reach": "WebView — osiągalna wersja",
+  "hardware.table.field.released": "Premiera"
 }

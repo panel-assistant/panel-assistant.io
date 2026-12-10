@@ -1,0 +1,93 @@
+---
+title: Panel-Hardware
+description: Hardware-Steckbriefe und Besitzerberichte zu Android-Panels mit Nachweisen und Installationsgrenzen für jedes Modell.
+sidebar:
+  label: Übersicht
+  order: 0
+---
+
+import HardwareTable from '../../../../components/HardwareTable.astro';
+
+Hier erfährst du, welche Hardware in den einzelnen Wandpanels steckt und wie sie sich ansteuern lässt. Dazu gehören SoC, LED-Steuerung, Sensoren, Tasten, NFC, Zigbee, Relais sowie der Zugang über adb und Root. Zu den Geräten gibt es kaum öffentliche Dokumentation. Die Angaben stammen daher aus Untersuchungen an realen Geräten mit Root, mit `userdebug`-Builds und `adb root` oder mit adb-Zugriff ohne Root, aus eingesandten Diagnosedaten und aus Firmwareanalysen. Auf jeder Panel-Seite steht, worauf die Angaben beruhen.
+
+Sobald ein kompatibles Panel vorbereitet ist, kann Home Assistant die App installieren, aktualisieren und reparieren. Manche Firmwareversionen des [Sonoff NSPanel Pro](/de/hardware/panels/sonoff/#gaining-adb-and-root-access) blenden den Debugging-Schalter aus. Bei der getesteten Firmware `2.6.8-beta.33` für das [Tuya TPA10](/de/hardware/panels/tuya/tpa10/#webview-update-this-first) ist das mitgelieferte WebView zu alt für ein aktuelles Home Assistant Dashboard und muss manuell aktualisiert werden. Die Firmwareanforderungen findest du auf der jeweiligen Hardware-Seite. Der [Besitzerbericht zum Echo Show 5](/de/hardware/panels/amazon/echo-show-5-gen2/) beschreibt ein einzelnes Gerät, auf dem bereits LineageOS läuft, und bietet keinen Installationsweg für Fire OS.
+
+Wenn dein Panel hier fehlt, fang bei den [Geräteprofilen](/de/reference/profiles/) an. Damit lässt sich die Hardware eines Panels beschreiben, ohne die App kompilieren zu müssen. Wenn dein Panel eine Kamera hat, die in der Kamerakarte nicht zur Auswahl steht, schau bei den [Community-Profilen](/de/reference/profiles/community/) nach. Kennzeichne unbestätigte Hardwareangaben weiterhin als solche.
+
+## Panels
+
+<HardwareTable />
+
+Die Spalte „Supportstatus“ (`support`) verwendet diese Kategorien: full (das Projekt hat ein Hardwareprofil auf einem selbst betriebenen Gerät verifiziert), preliminary (das Projekt hat ein selbst betriebenes Gerät untersucht, das Profil ist noch experimentell), community-tested (Besitzer betreiben Panel Assistant auf diesem Modell), owner report only (ein Bericht zur angegebenen Konfiguration ohne Prüfung durch das Projekt), untested (ein mitgeliefertes Profil passt oder dürfte passen, der Test auf einem Gerät steht noch aus) und research (Analyse von Firmware und Dokumentation).
+
+:::tip
+Lies vor Änderungen an der Firmware eines gerooteten Tuya TPA10 oder Electron WF1589T den Leitfaden [Firmware sichern und wiederherstellen](/de/hardware/guides/firmware-backup-and-restore/). Bei diesen Rockchip-Panels kommen `adb reboot loader` und `rkdeveloptool` anstelle der üblichen Android-Tastenkombination zum Einsatz. Der Leitfaden gilt weder für die Shelly-Familie noch für Panels ohne Root oder für Hardware, die noch nicht untersucht wurde. Ein Maskrom-Wiederherstellungsverfahren für Schreibvorgänge ist darin noch nicht dokumentiert.
+:::
+
+## Anleitungen und Werkzeuge
+
+- [adb- und Root-Zugriff erhalten](/de/hardware/guides/root-access/) gibt einen Überblick und verweist auf den jeweiligen Weg für jedes Modell.
+- [System-WebView aktualisieren](/de/hardware/guides/update-the-webview/) behandelt das häufigste Problem bei der ersten Inbetriebnahme dieser Panels. Die Anleitung nennt für jedes Panel die mitgelieferten Versionen und funktionierende Ersatzversionen.
+- [Firmware sichern und wiederherstellen](/de/hardware/guides/firmware-backup-and-restore/) beschreibt, wie du Partitionen über das Netzwerk sicherst und im Loader-Modus auf gerooteten Rockchip-Panels wiederherstellst.
+- Unter [Firmware](/de/hardware/firmware/) findest du die Firmware-Übersicht für das Sonoff NSPanel Pro und die Anleitung zum Flashen.
+- [Werkzeuge von Drittanbietern](/de/hardware/tools/) führt alle externen Tools auf, die diese Seiten verwenden, und erklärt, wozu sie dienen.
+
+## Vorgehensweise
+
+- **Tatsächlich verbaute Chips.** Für die gebundenen I²C-Geräte lesen wir `/sys/bus/i2c/devices/*/name` aus. Die Liste unter `…/drivers/` enthält Hunderte optionale Treiber, die in Rockchip-Board-Support-Paketen mitkompiliert werden. Deshalb führt `drivers/` viel zu viele Einträge auf.
+- **Funkschnittstellen und Netzwerk.** Wir prüfen `pm list features` (`nfc`, `consumerir`, `bluetooth`, `ethernet` usw.) und die Geräteknoten unter `/dev`.
+- **Von Android bereitgestellte Sensoren.** `dumpsys sensorservice`.
+- **Steuerschnittstellen.** Wir prüfen `/sys/class/leds`, `/dev` und die Attribute der einzelnen LED-Knoten. Manche Panels liefern selbst Hinweise, etwa über `avsux_info` und `avsux_firmware` beim TPA10.
+
+Korrekturen und Ergänzungen zu weiteren Panels sind willkommen.
+
+Der Navigationsleistenmodus `Native` wird pro Profil aktiviert und ist unabhängig vom Hersteller. Das mitgelieferte WF1589T-Profil verwendet ihn, weil die Android-Navigationsleiste dieser Firmware überprüft wurde. Andere Profile können denselben Modus aktivieren, sobald ihre Systemleiste überprüft wurde.
+
+<a id="performance-comparison"></a>
+
+## Leistungsvergleich
+
+Drei der vollständig unterstützten Panels decken unterschiedliche Leistungsklassen ab. Das **Sonoff NSPanel Pro (PX30)** ist das Einstiegsmodell, das **Tuya TPA10 (rk3566)** liegt in der Mittelklasse und das **Electron WF1589T (rk3576)** ist das leistungsfähigste der drei. Für den Dashboard-Entwurf ist zuerst die Displaygeometrie entscheidend. Bei den Panels mit 2 GB setzt der RAM die Leistungsgrenze. Die Zahlen stammen aus dem Leistungsbericht der Panel-App selbst und aus den Gerätespezifikationen.
+
+### Technische Daten im Vergleich
+
+<div lang="en">
+
+|         | NSPanel Pro (PX30)               | TPA10 (rk3566)                                               | WF1589T (rk3576)                                                                                                                                 |
+| ------- | -------------------------------- | ------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| CPU     | 4× Cortex-A35 at 1.5 GHz         | 4× Cortex-A55 at 1.8 GHz                                     | 4× A72 at 2.1 GHz plus 4× A53 at 1.9 GHz                                                                                                         |
+| RAM     | 2 GB                             | 2 GB                                                         | 4 GB                                                                                                                                             |
+| GPU     | Mali-G31                         | Mali-G52 (2EE)                                               | Mali-G52 (MC3)                                                                                                                                   |
+| Display | 480×480 **square**, about 4 in   | 1920×1200 16:10, about 10.1 in, about 226 ppi                | 1920×1200 16:10, about 10.1 in, about 226 ppi                                                                                                    |
+| Refresh | 60 Hz                            | 56 Hz                                                        | 60 Hz                                                                                                                                            |
+| Layout  | base logical 160 dpi, 480×480 dp | base logical 240 dpi; 212 recommended                        | base logical 160 dpi, 1920×1200 dp, so the UI is tiny until you [raise the density](/de/hardware/panels/electron/wf1589t/#anzeigedichte-erhöhen) |
+| Camera  | none                             | GC05A2, `Facing: Back`; H.264 via `OMX.rk.video_encoder.avc` | GC05A2, `Facing: Front`; H.264 via `c2.rk.avc.encoder`                                                                                           |
+| Class   | entry level                      | mid-range                                                    | high                                                                                                                                             |
+
+</div>
+
+### Momentaufnahme im laufenden Betrieb
+
+Die Momentaufnahme dient zur Veranschaulichung. Jedes Panel lief unter seiner eigenen realen Last. Daraus lässt sich kein kontrollierter Benchmark ableiten.
+
+<div lang="en">
+
+|                | PX30 (mostly idle)        | WF1589T (active dashboard)   |
+| -------------- | ------------------------- | ---------------------------- |
+| CPU            | 9 %                       | 29 %                         |
+| Clock          | 408 MHz (of 1512)         | big cores 1608 MHz (of 2112) |
+| RAM used       | 508 / 1960 MB             | 2265 / 3897 MB               |
+| Temperature    | 49 °C                     | 63 °C                        |
+| Responsiveness | smooth, main thread 3.6 % | smooth, main thread 25.9 %   |
+
+</div>
+
+Bei der CPU-Leistung liegt das TPA10 zwischen den beiden anderen Panels.
+
+## Einsatz in der Praxis
+
+- **Die Displaygeometrie bestimmt zuerst das Layout.** Das quadratische Display des NSPanel Pro 86P hat 480×480 Pixel (480×480 dp bei werkseitiger Dichte) und eignet sich für eine einzelne schmale Spalte. Das Display des NSPanel Pro 120P hat im Hochformat 750×1334 Pixel und unterstützt auch das Querformat. Das 10,1-Zoll-Display des TPA10 mit 1920×1200 Pixeln bietet genug Platz für mehrspaltige Dashboards. Beim WF1589T ist die logische Basisdichte ab Werk niedrig. Entsprechend klein bleibt die Oberfläche, bis du die Dichte erhöhst. Richte das Dashboard nach der verfügbaren Fläche in dp und dem Seitenverhältnis des Panels aus. Die reine Pixelzahl gibt das Layout nicht vor. Die logische Basisdichte in DPI ist unter Android eine Layout-Einstellung. PPI bezeichnet die physische Pixeldichte.
+- **Bei den Panels mit 2 GB (PX30, TPA10) ist der RAM der Engpass.** Das Dashboard-WebView, Android und Hintergrund-Apps teilen sich rund 2 GB. Aufwendige Dashboards mit vielen Karten, großen Bildern, langen Verlaufsdiagrammen oder rechenintensiven benutzerdefinierten Karten führen dazu, dass das WebView neu lädt und die Darstellung ruckelt. Die 4 GB des WF1589T entschärfen diesen Engpass weitgehend.
+- **Das NSPanel Pro hat von den drei Panels die langsamste CPU** (Cortex-A35). Übergänge und Animationen laufen dadurch sichtbar langsamer als auf Geräten mit A55 oder A72. Halte die Dashboards auf diesem Panel besonders schlank.
+- **Wenn du den integrierten Renderer nutzt, filtere zuerst das Entitätenabonnement von Home Assistant, bevor du das Dashboard vereinfachst oder das Panel austauschst.** Das automatische Lernen für Dashboard-Entitäten hält die Zustände nicht benötigter Entitäten vom WebView fern. Die normale Verbindung des Panels zu Home Assistant bleibt dabei unverändert. Mehr dazu unter [Leistung](/de/manage/performance/).
+- **Die Panel-App misst, wo noch Engpässe liegen.** Dashboard-Reaktionszeit, unerwartetes Neuladen, CPU-Takt und Drosselung, Speicherdruck, die Prozesse mit der höchsten Auslastung und Messwerte zum WebView-Rendering helfen dir, die Ursache einzugrenzen. So kannst du Hardwaregrenzen von einem aufwendigen Dashboard oder zu großen Datenmengen unterscheiden.

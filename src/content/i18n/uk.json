@@ -181,5 +181,19 @@
   "reports.behavior.speaker": "Динамік",
   "reports.behavior.microphone": "Мікрофон",
   "reports.behavior.restart": "Відновлення після перезапуску",
-  "sidebar.release_notes": "Примітки до випуску"
+  "sidebar.release_notes": "Примітки до випуску",
+  "hardware.table.region": "Обладнання панелей і звіти власників",
+  "hardware.table.photo": "Фото",
+  "hardware.table.panel": "Панель",
+  "hardware.table.also_on_this_page": "Ця сторінка також стосується моделей {names}",
+  "hardware.table.field.vendor": "Бренд",
+  "hardware.table.field.model": "Модель",
+  "hardware.table.field.support": "Підтримка",
+  "hardware.table.field.screen": "Екран",
+  "hardware.table.field.android": "Android",
+  "hardware.table.field.soc": "SOC",
+  "hardware.table.field.root": "Root-доступ",
+  "hardware.table.field.webview_ships_with": "WebView — штатна версія",
+  "hardware.table.field.webview_can_reach": "WebView — можлива версія після оновлення",
+  "hardware.table.field.released": "Випуск моделі"
 }

@@ -178,5 +178,19 @@
   "reports.behavior.speaker": "扬声器",
   "reports.behavior.microphone": "麦克风",
   "reports.behavior.restart": "重启恢复",
-  "sidebar.release_notes": "发行说明"
+  "sidebar.release_notes": "发行说明",
+  "hardware.table.region": "面板硬件与用户报告",
+  "hardware.table.photo": "照片",
+  "hardware.table.panel": "面板",
+  "hardware.table.also_on_this_page": "本页也适用于：{names}",
+  "hardware.table.field.vendor": "厂商",
+  "hardware.table.field.model": "型号",
+  "hardware.table.field.support": "支持情况",
+  "hardware.table.field.screen": "屏幕",
+  "hardware.table.field.android": "Android",
+  "hardware.table.field.soc": "SoC",
+  "hardware.table.field.root": "root 权限",
+  "hardware.table.field.webview_ships_with": "WebView 出厂版本",
+  "hardware.table.field.webview_can_reach": "WebView 可达到的版本",
+  "hardware.table.field.released": "发布时间"
 }

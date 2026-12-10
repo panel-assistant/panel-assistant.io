@@ -178,5 +178,19 @@
   "reports.behavior.speaker": "Altoparlante",
   "reports.behavior.microphone": "Microfono",
   "reports.behavior.restart": "Ripristino dopo riavvio",
-  "sidebar.release_notes": "Note di rilascio"
+  "sidebar.release_notes": "Note di rilascio",
+  "hardware.table.region": "Hardware dei pannelli e rapporti dei proprietari",
+  "hardware.table.photo": "Foto",
+  "hardware.table.panel": "Pannello",
+  "hardware.table.also_on_this_page": "Anche in questa pagina: {names}",
+  "hardware.table.field.vendor": "Marca",
+  "hardware.table.field.model": "Modello",
+  "hardware.table.field.support": "Supporto",
+  "hardware.table.field.screen": "Schermo",
+  "hardware.table.field.android": "Android",
+  "hardware.table.field.soc": "SoC",
+  "hardware.table.field.root": "Accesso root",
+  "hardware.table.field.webview_ships_with": "WebView di serie",
+  "hardware.table.field.webview_can_reach": "Versione WebView raggiungibile",
+  "hardware.table.field.released": "Uscita"
 }
