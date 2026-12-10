@@ -1,0 +1,48 @@
+---
+title: Actualizări și recuperare
+description: Cum actualizezi aplicația de pe panou și ce poți recupera când ceva nu funcționează.
+---
+
+## Actualizarea unui panou
+
+**Din Home Assistant.** Fiecare panou are o entitate de actualizare. Când se publică o versiune mai nouă, entitatea o oferă, iar pentru a o instala apeși un buton. Panel Assistant instalează actualizarea și confirmă că panoul funcționează din nou normal. Folosește această metodă. [Notele de versiune](/ro/release-notes/) arată ce s-a schimbat în fiecare versiune.
+
+O actualizare începe când Panel Assistant sau tu o soliciți explicit. Aplicația de pe panou nu instalează actualizări programate. Instalează actualizările aplicației de pe panou prin Home Assistant. În fila **Install** (Instalare) a panoului nu mai poți alege separat versiunea aplicației.
+
+Pe panourile compatibile, o actualizare a aplicației pornită din Home Assistant poate instala și o versiune verificată și compatibilă de System WebView. Dacă etapa de actualizare a motorului de browser nu s-a încheiat, folosește acțiunea **Try again** (Încearcă din nou) din remedierea de actualizare. Aceasta verifică ce s-a făcut deja înainte de a solicita o nouă încercare. Nu există reîncercări programate. Pentru celelalte panouri rămân necesare Play Store, firmware-ul producătorului sau metoda manuală descrisă în [actualizarea componentei WebView a sistemului](/ro/hardware/guides/update-the-webview/).
+
+Începând cu versiunea 1.0.5 a aplicației de pe panou, un panou compatibil cu acces root lasă ADB prin rețea în starea stabilită de firmware. Pentru a-l menține oprit, proprietarul poate activa **Keep ADB off** (Menține ADB oprit) în pagina de setări a panoului. În ambele cazuri, Panel Assistant gestionează panoul prin conexiunea autentificată a aplicației. Actualizările aplicației și operațiunile de întreținere compatibile folosesc această conexiune și programul de instalare cu privilegii al panoului. Serviciul local de recuperare poate redeschide ADB prin rețea dacă legătura cu aplicația nu mai este reînnoită sau dacă recuperarea o cere.
+
+### Panouri care au nevoie de ADB
+
+Când instalezi o actualizare din Home Assistant, Panel Assistant folosește automat ADB pentru panourile care nu pot instala singure actualizarea. Dacă panoul acceptă conexiunea fără să fie nevoie să apeși pe ecran, acordul inițial pentru instalarea Panel Assistant acoperă și crearea și stocarea unei chei ADB pentru actualizările viitoare. Dacă panoul cere aprobare pe ecran, Home Assistant afișează o remediere care identifică panoul și pornește autorizarea. Urmează instrucțiunile din remediere pentru a aproba solicitarea pe acel panou.
+
+<a id="a-panel-that-cannot-be-updated"></a>
+
+### Un panou care nu poate fi actualizat
+
+Unele panouri se pot actualiza doar prin ADB, pentru că nu pot instala singure aplicații. Pentru ele, ADB este singura cale de actualizare. Dacă ADB nu mai funcționează, panoul continuă să funcționeze normal și rămâne pe versiunea instalată, fără vreun avertisment pe panou. În acest caz, Home Assistant afișează o remediere care identifică panoul.
+
+Cauza obișnuită este o modificare făcută pe panou, nu în Home Assistant. O actualizare a firmware-ului producătorului, o revenire la setările din fabrică sau o opțiune a producătorului care restaurează software-ul livrat pot dezactiva din nou opțiunile pentru dezvoltatori din Android și, odată cu ele, ADB. În acel moment nu apare niciun avertisment, pentru că din perspectiva panoului totul funcționează normal.
+
+Pe majoritatea panourilor, reactivarea opțiunilor pentru dezvoltatori și a depanării USB restabilește posibilitatea de actualizare. Pașii sunt aceiași ca la pregătirea inițială a panoului. Vezi [pregătirea unui panou](/ro/install/prepare-a-panel/#1-developer-options-and-debugging-are-on). Accesul la aceste setări diferă de la un panou la altul, iar unii producători le ascund în spatele unei serii de atingeri pe ecranul cu informații despre dispozitiv.
+
+<span lang="en">If the Repair stays, or the panel switches network debugging off by itself, such as a Meta Portal after a restart or a Shelly Wall Display after a reset, plug the panel into your computer by USB and start the USB installer from Home Assistant, as in [install over USB](/ro/install/install-over-usb/#it-starts-inside-home-assistant). Nothing has to be removed first: on a panel that already has the app the installer installs nothing. If the panel asks, tick **Always allow from this computer** and tap **Allow**; the installer then turns network debugging back on and says Panel Assistant can reach the panel again. Home Assistant offers the panel's update from there, and the update keeps its settings and history.</span>
+
+Dacă Home Assistant afișează pentru panou și remedierea **Allow updates on …** (Permite actualizările pe …), panoul este accesibil, dar încă nu a autorizat această instanță Home Assistant. Deschide remedierea sau mergi la **Configurare** → **Dispozitive și servicii** → **Panel Assistant**, selectează **Configurare** pentru panou și alege **Allow updates** (Permite actualizările), apoi apasă **Allow** (Permite) pe panou când apare solicitarea.
+
+## Ce protejează o actualizare
+
+<span lang="en">Panel Assistant checks the panel before it changes anything and backs up the panel's settings before each update, keeping the last five backups for each panel.</span>
+
+Înaintea unei modificări de care nu ești sigur, fă o copie de rezervă. În interfața web a panoului, deschide fila **Install** (Instalare), apoi folosește **Download backup** (Descarcă o copie de rezervă) din secțiunea **Backup & restore** (Copiere de rezervă și restaurare). Păstrează fișierul `.hpb` descărcat.
+
+## Recuperare
+
+Dacă un tablou de bord nu se încarcă după o actualizare, cauza este de obicei componenta WebView a sistemului sau tabloul de bord în sine. În astfel de situații se aplică mecanismele proprii ale panoului de [pornire și recuperare](/ro/manage/built-in-renderer/#startup-and-recovery). Pagina de [depanare](/ro/manage/troubleshooting/) acoperă cauzele obișnuite.
+
+Recuperarea la un nivel mai jos decât cel al aplicației este o operațiune separată. Panel Assistant nu modifică niciodată firmware-ul panoului, dar pe unele panouri cu acces root poți copia și restaura manual partițiile de firmware. Pașii sunt descriși în [copierea de rezervă și restaurarea firmware-ului](/ro/hardware/guides/firmware-backup-and-restore/).
+
+:::danger
+Restaurarea firmware-ului este experimentală și nu a fost testată pe un dispozitiv devenit nefuncțional. Operațiunile la nivel de partiții pot face panoul inutilizabil. Citește în întregime documentul respectiv înainte de a începe.
+:::

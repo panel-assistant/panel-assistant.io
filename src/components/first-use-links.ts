@@ -18,6 +18,7 @@ const firstUse = new Set([
   'install/install-over-usb',
   'home-assistant/custom-integration',
   'home-assistant/connect-a-panel',
+  'manage/updates-and-recovery',
   'hardware',
   'hardware/guides/update-the-webview',
 ]);

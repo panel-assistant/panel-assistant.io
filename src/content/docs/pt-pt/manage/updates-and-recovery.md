@@ -1,0 +1,48 @@
+---
+title: Atualizações e recuperação
+description: Saiba como manter a aplicação do painel atualizada e o que pode recuperar se algo correr mal.
+---
+
+## Atualizar um painel
+
+**A partir do Home Assistant.** Cada painel tem uma entidade de atualização. Quando é publicada uma versão mais recente, a entidade disponibiliza-a. Basta carregar num botão para iniciar a instalação. O Panel Assistant instala a atualização e confirma que o painel voltou a funcionar corretamente. Use este método. Consulte as [notas de versão](/pt-pt/release-notes/) para saber o que mudou em cada versão.
+
+Uma atualização começa quando o Panel Assistant ou o utilizador a pede expressamente. A aplicação do painel não instala atualizações agendadas. Atualize a aplicação do painel através do Home Assistant. O separador **Install** do painel deixou de ter um seletor de versões para a aplicação.
+
+Uma atualização da aplicação do painel iniciada no Home Assistant também pode instalar um WebView do sistema compatível e verificado nos painéis que o suportam. Se a etapa do motor do navegador não terminar, use a ação **Try again** na Reparação da atualização. A ação verifica o que já foi feito antes de pedir uma nova tentativa. Não há novas tentativas agendadas. Os restantes painéis continuam a depender da Play Store, do firmware do fabricante ou do método manual descrito em [Atualizar o WebView do sistema](/pt-pt/hardware/guides/update-the-webview/).
+
+A partir da versão 1.0.5 da aplicação do painel, num painel compatível com acesso root, a aplicação deixa o ADB pela rede tal como vem configurado no firmware. O proprietário pode ativar **Keep ADB off** nas definições do próprio painel para o manter desligado. Em ambos os casos, o Panel Assistant gere o painel através da ligação autenticada da aplicação. As atualizações da aplicação e a manutenção suportada usam essa ligação e o instalador privilegiado do painel. O serviço local de recuperação pode voltar a abrir o ADB pela rede se a ligação da aplicação deixar de ser renovada ou se for necessário para a recuperação.
+
+### Painéis que precisam de ADB
+
+Ao instalar uma atualização a partir do Home Assistant, o Panel Assistant usa ADB automaticamente nos painéis que não conseguem instalar a atualização por si próprios. Se o painel aceitar a ligação sem ser preciso tocar no ecrã, a autorização inicial para instalar o Panel Assistant também abrange a criação e o armazenamento de uma chave ADB para futuras atualizações. Se o painel exigir aprovação no ecrã, o Home Assistant apresenta uma Reparação que identifica o painel e inicia a autorização. Siga as instruções da Reparação para aprovar o pedido nesse painel.
+
+<a id="a-panel-that-cannot-be-updated"></a>
+
+### Um painel que não pode ser atualizado
+
+Alguns painéis só podem ser atualizados por ADB porque não conseguem instalar aplicações por si próprios. Nesses painéis, o ADB é a única forma de atualizar. Se deixar de funcionar, o painel continua a funcionar normalmente com a versão que já tem. Nesse caso, o Home Assistant apresenta uma Reparação que identifica o painel.
+
+A causa mais comum é uma alteração no painel, não no Home Assistant. Uma atualização do firmware do fabricante, uma reposição de fábrica ou uma opção que restaure o software original podem voltar a desligar as opções de programador no Android. Isso também desliga o ADB. Não aparece nenhum aviso nessa altura, porque o painel não deteta qualquer problema.
+
+Na maioria dos painéis, voltar a ativar as opções de programador e a depuração USB restabelece a possibilidade de atualizar. Os passos são os mesmos da preparação inicial do painel. Consulte [Preparar o painel](/pt-pt/install/prepare-a-panel/#1-developer-options-and-debugging-are-on). Os passos para chegar a estas definições variam consoante o painel. Alguns fabricantes só as mostram depois de uma série de toques num ecrã de informações sobre o dispositivo.
+
+<span lang="en">If the Repair stays, or the panel switches network debugging off by itself, such as a Meta Portal after a restart or a Shelly Wall Display after a reset, plug the panel into your computer by USB and start the USB installer from Home Assistant, as in [install over USB](/pt-pt/install/install-over-usb/#it-starts-inside-home-assistant). Nothing has to be removed first: on a panel that already has the app the installer installs nothing. If the panel asks, tick **Always allow from this computer** and tap **Allow**; the installer then turns network debugging back on and says Panel Assistant can reach the panel again. Home Assistant offers the panel's update from there, and the update keeps its settings and history.</span>
+
+Se o Home Assistant também mostrar **Allow updates on …** para esse painel, consegue contactá-lo, mas o painel ainda não autorizou esta instância do Home Assistant. Abra a Reparação ou vá a **Configuração** → **Dispositivos & serviços** → **Panel Assistant**. Selecione **Configurar** no painel em causa e escolha **Allow updates**. Quando aparecer o pedido no painel, toque em **Allow**.
+
+## O que uma atualização protege
+
+<span lang="en">Panel Assistant checks the panel before it changes anything and backs up the panel's settings before each update, keeping the last five backups for each panel.</span>
+
+Antes de uma alteração sobre a qual tenha dúvidas, faça uma cópia de segurança. Na interface web do painel, abra **Install**. Escolha **Download backup** em **Backup & restore** e guarde o ficheiro `.hpb` transferido.
+
+## Recuperação
+
+Se um painel de controlo não carregar depois de uma atualização, a causa é geralmente o WebView do sistema ou o próprio painel de controlo. Para essa situação, o painel tem o seu próprio mecanismo de [arranque e recuperação](/pt-pt/manage/built-in-renderer/#startup-and-recovery). Consulte [Resolução de problemas](/pt-pt/manage/troubleshooting/) para conhecer as causas mais comuns.
+
+Recuperar o sistema abaixo do nível da aplicação é uma operação diferente. O Panel Assistant nunca altera o firmware do painel. Em alguns painéis com acesso root, pode criar cópias de segurança das partições do firmware e restaurá-las manualmente. Consulte [Cópia de segurança e restauro do firmware](/pt-pt/hardware/guides/firmware-backup-and-restore/).
+
+:::danger
+O restauro do firmware é experimental e não foi testado num dispositivo inutilizado. Trabalhar diretamente nas partições pode deixar o painel inutilizável. Leia todo o guia antes de começar.
+:::

@@ -335,8 +335,11 @@ test('bookmarked security mode pages send readers to the security reference in t
   }
 });
 
-test('English hardware fallback links carry the locale into first-use routes and anchors', () => {
+test('English fallback links carry the locale into first-use and recovery routes and anchors', () => {
+  const recovery = '/manage/updates-and-recovery/#a-panel-that-cannot-be-updated';
   const paths = [
+    ['/hardware/panels/meta/portal-10-gen2/', recovery],
+    ['/home-assistant/repairs/', recovery],
     ['/hardware/panels/meta/portal-10-gen2/', '/install/install-over-usb/'],
     ['/hardware/panels/meta/portal-10-gen2/', '/install/installing-ha-paneld/'],
     ['/hardware/', '/hardware/panels/sonoff/#gaining-adb-and-root-access'],
@@ -366,6 +369,11 @@ test('English passages in native first-use articles declare their spoken languag
     ],
     [['fi', 'zh-hant'], '/start/getting-started/', ['The hard part', 'If the panel is already']],
     [['sv', 'da', 'fi', 'zh-hant'], '/home-assistant/custom-integration/', ['The installer.']],
+    [
+      ['sv', 'da', 'pt-pt', 'nb', 'ro', 'hu', 'zh-hant', 'fi'],
+      '/manage/updates-and-recovery/',
+      ['If the Repair stays', 'Panel Assistant checks the panel before'],
+    ],
   ];
   for (const [locales, route, phrases] of cases) {
     for (const locale of locales) {
