@@ -5,7 +5,7 @@ description: 壁掛面板的常見問題，以及遇到問題時該從哪裡查�
 
 先開啟 Home Assistant 中的面板裝置頁面。這裡有狀態感應器，也可以下載診斷資料。在裝置頁面選擇 **造訪**（Visit），即可開啟面板自己的狀態頁面。面板的 `/diag` 報告可以解答下方大多數問題。
 
-若要即時查看面板的運作情況，請在面板的狀態頁面開啟 **Logs**（日誌）分頁。這裡會即時顯示面板應用程式自己的日誌，並遮蔽權杖和密碼。若要在同一份清單查看所有已連線面板的日誌，請從 Panel Assistant 側邊欄開啟 **所有面板**，再選擇 **日誌**分頁。你可以依面板、來源和最低日誌層級篩選。 <span lang="en">Those lines appear only once you choose a destination other than Off under **Settings** on the same page, and they are kept in memory only, so a Home Assistant restart clears them.</span>
+若要即時查看面板的運作情況，請在面板的狀態頁面開啟 **Logs**（日誌）分頁。這裡會即時顯示面板應用程式自己的日誌，並遮蔽權杖和密碼。在 Panel Assistant 1.1 中，若要在同一份清單查看所有已連線面板的日誌，請從 Panel Assistant 側邊欄開啟 **所有面板**，再選擇 **日誌**分頁。你可以依面板、來源（應用程式、系統或瀏覽器主控台）和最低日誌層級篩選。同一頁的 **設定**若將目的地設為「關閉」，只有在「日誌」分頁開啟期間才會即時顯示記錄。分頁只在記憶體中保留記錄，因此 Home Assistant 重新啟動後就會清除。你選擇的目的地可以保留自己的副本。
 
 ![面板網頁介面的日誌分頁即時顯示面板應用程式的日誌，並提供篩選欄位、跟隨最新日誌及暫停控制項。](/screenshots/ui-logs-dark.png)
 
