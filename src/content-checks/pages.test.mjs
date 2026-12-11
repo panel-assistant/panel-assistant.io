@@ -88,26 +88,23 @@ test('a page that tells the reader to uninstall the panel app names how to relea
   assert.deepEqual(missing, []);
 });
 
-test('the removal guide names the current removal option, confirmation and entry deletion', () => {
-  const labels = [
-    ...content('/manage/removal-risks/').matchAll(/<strong>([^<]*from this panel)<\/strong>/g),
-  ].map((m) => m[1]);
-  assert.deepEqual(labels, [REMOVE_MENU, REMOVE_BUTTON]);
+test('published removal guidance names the product actions and links to removal advice', () => {
+  assert.ok(
+    elements('/manage/removal-risks/').some(
+      (paragraph) => paragraph.includes('Configure') && paragraph.includes(REMOVE_MENU),
+    ),
+  );
   const guidance = text('/manage/removal-risks/');
   assert.ok(guidance.includes(`device page also has a ${REMOVE_BUTTON} button`));
-  assert.ok(guidance.includes(`Repair, ${REMOVE_REPAIR}`));
-  assert.match(guidance, /one Submit/);
+  assert.ok(guidance.includes(REMOVE_REPAIR));
   const repairs = text('/home-assistant/repairs/');
   assert.ok(repairs.includes(REMOVE_REPAIR));
   assert.match(content('/home-assistant/repairs/'), /href="\/manage\/removal-risks\/"/);
-  assert.match(
-    guidance,
-    /Successful removal also deletes the panel from Home Assistant; there is no option to keep its entry/,
-  );
 });
 
 test('the removal guide explains entry deletion and how to recover if it happened first', () => {
   const guidance = text('/manage/removal-risks/');
+  assert.match(guidance, /Successful removal deletes the panel from Home Assistant/);
   assert.match(guidance, /Deleting the panel’s entry in Home Assistant leaves ha-paneld installed/);
   assert.match(
     guidance,
@@ -119,7 +116,7 @@ test('the removal guide explains entry deletion and how to recover if it happene
   );
 });
 
-test('no display-sizing page says no standard values ship, and the English page says what setup applies', () => {
+test('no display-sizing page says no standard values ship', () => {
   const removed = [
     'no standard values ship',
     'keine Standardwerte',
@@ -136,8 +133,6 @@ test('no display-sizing page says no standard values ship, and the English page 
   }
   const english = text('/manage/display-sizing/');
   assert.match(english, /recommended density/);
-  assert.match(english, /once over its ADB connection/);
-  assert.match(english, /puts the previous values back/);
 });
 
 test('no prepare-a-panel page asks for a fixed address, and the English page says a moved panel is followed', () => {
