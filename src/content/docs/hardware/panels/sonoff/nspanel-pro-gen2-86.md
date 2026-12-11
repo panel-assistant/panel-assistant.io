@@ -83,7 +83,7 @@ fxsml reported these facts from two Gen2 86 relay units, one on firmware `ns_rel
 
 The proximity baseline differs between the two units, as it does on the original panels, so only the change from rest matters. On the 4.7.0 unit the raw value was about 5,780 with nobody in front, about 7,950 standing at operating distance, and 28,000 to 36,000 with a hand about 10 cm away.
 
-On 1.0.6, guided proximity setup could not be completed on either unit after the panel moved from the first-generation NSPanel Pro profile to the Gen2 profile. A panel app fix is being prepared so that the Gen2 profile declares the microphone and the light and proximity sensors, and keeps an existing proximity calibration across that profile change; this page will say when it ships.
+On 1.0.6, guided proximity setup could not be completed on either unit after the panel moved from the first-generation NSPanel Pro profile to the Gen2 profile. Panel app 1.0.7 ships Gen2 profile revision 1.0.2, which declares the microphone and the light and proximity sensors. The app can also reuse a compatible proximity calibration saved for the same sensor under the previous profile. The two-unit report predates these changes.
 
 ## What carries over from the 86P
 

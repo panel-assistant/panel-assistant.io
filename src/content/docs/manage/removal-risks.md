@@ -8,9 +8,9 @@ description: What removing ha-paneld from a panel does, which panels and firmwar
 <p id="removal-this-panel-verdict"></p>
 </div>
 
-Panel Assistant removes ha-paneld in one step, from the panel's **Remove from this panel** option, under **Configure** in Home Assistant (Panel Assistant 0.9 calls it Remove ha-paneld from this panel). On most panels that is all there is to it. On some, removal leaves the panel with no way back to Android Settings or to network debugging, and then nothing can install an app on it again, Panel Assistant included, until you take the vendor's own route back. On some firmware that route means signing in to a vendor account, or connecting a computer by USB.
+To remove ha-paneld, open the panel’s **Configure** menu in Home Assistant, choose **Remove from this panel** and read the warning before you submit the form. Panel Assistant 0.9 calls this option **Remove ha-paneld from this panel**. On some panels, removal leaves no way back to Android Settings or to network debugging from the panel’s home screen. You may need the vendor’s recovery route before you can reinstall Panel Assistant, such as signing in to a vendor account or connecting a computer by USB.
 
-Successful removal also deletes the panel from Home Assistant; there is no option to keep its entry. The panel’s device page also has a **Remove from this panel** button. Pressing it removes nothing: it opens a lasting Repair, **Remove Panel Assistant from &lt;panel&gt;**, under **Settings → System → Repairs**. Read its warning before confirming removal with one **Submit**. If you pressed the button by mistake, close the dialog without submitting and leave the Repair unconfirmed.
+Successful removal deletes the panel from Home Assistant. The panel’s device page also has a **Remove from this panel** button. Pressing it creates a pending removal request under **Settings → System → Repairs** and leaves the panel as it is. In Panel Assistant 1.0.7, the Repair is titled **Remove Panel Assistant from &lt;panel&gt;**. In the 1.1 prerelease, it is titled **Confirm removal of Panel Assistant from &lt;panel&gt;**. To withdraw the request, choose **Keep Panel Assistant** in the Repair menu. To proceed, choose **Remove Panel Assistant**, read the warning and select **Submit**. If the Repair asks you to allow Home Assistant on the panel, follow the prompts and confirm removal again when the confirmation form returns.
 
 Deleting the panel’s entry in Home Assistant leaves ha-paneld installed. Before deleting the entry, use the removal option described above to remove the app.
 
@@ -20,12 +20,12 @@ Read the section for your panel before you confirm.
 
 ## What removal does
 
-1. ha-paneld gives the home screen back to the panel's own launcher, and turns back on the vendor apps it switched off.
-2. Panel Assistant checks on the panel that another launcher really holds the home screen. If none does, it stops and removes nothing.
-3. Panel Assistant uninstalls ha-paneld using its management connection. ha-paneld's settings on the panel are deleted.
-4. Successful removal also deletes the panel's entry from Home Assistant.
+1. Panel Assistant tries to give the home screen back to the panel’s own launcher and re-enable the vendor apps it switched off.
+2. Before uninstalling, Panel Assistant checks that another launcher holds the home screen. If hand-back fails, Panel Assistant stops before uninstalling. Some vendor apps or settings may already have changed.
+3. Panel Assistant tries to restore the vendor and display settings it applied during installation. If it cannot restore those settings, it logs a warning and can still uninstall ha-paneld. Panel Assistant checks again that another launcher holds the home screen immediately before uninstalling. Uninstalling deletes ha-paneld’s settings from the panel.
+4. Successful removal also deletes the panel’s entry from Home Assistant.
 
-If removal stops part way, run it again: it picks up where it stopped.
+If removal stops partway through, follow the error’s instructions before trying again. Panel Assistant checks the panel’s current state on the next attempt.
 
 ## Reinstalling this panel
 
@@ -35,7 +35,7 @@ First get debugging back using the section for your panel below and [Prepare a p
 
 If Network ADB persistence is enabled and supported, ha-paneld can restore it after a restart. After removal that support is gone, and the vendor firmware may turn debugging off, including after a restart.
 
-That only matters if the panel's own home screen has no way into Android Settings, where debugging is switched back on. Several vendor home screens have none.
+If network debugging turns off, the way to restore it depends on your panel and firmware. Opening Android Settings can be part of that route. Some panels need a vendor app or a USB connection.
 
 ## Sonoff NSPanel Pro
 
@@ -70,7 +70,7 @@ Developer options open from the panel's Settings app (tap the version number sev
 
 <div class="removal-make" data-make="other">
 
-If the panel's own home screen can open Android Settings, removal leaves it as it was before ha-paneld. If it cannot, make sure you have another way to switch debugging on before you remove ha-paneld, such as a launcher that opens Settings.
+Before you remove ha-paneld, confirm how to turn debugging back on for your panel and firmware. If that route uses Android Settings, make sure you can still open Settings from the panel’s own home screen or from another launcher.
 
 </div>
 

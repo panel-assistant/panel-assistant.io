@@ -5,16 +5,17 @@ import type { z } from 'astro/zod';
 import type { ownerReportSchema } from '../hardware/owner-reports.mjs';
 type Report = z.infer<typeof ownerReportSchema>;
 const { reports } = Astro.props as { reports: Report[] };
+const { lang, entryMeta } = Astro.locals.starlightRoute;
 const t = (key: string) => Astro.locals.t(key as keyof typeof english);
 const fact = (value: string) => (value === 'unknown' ? t('reports.unknown') : value);
 ---
 
-<section id="owner-reports" aria-label={t('reports.title')}>
+<section id="owner-reports" lang={lang} aria-label={t('reports.title')}>
   <h2>{t('reports.title')}</h2>
   <p>{t('reports.scope')}</p>
   {reports.map((report) => (
     <article id={`report-${report.id}`}>
-      <h3 id={`report-${report.id}-title`}>
+      <h3 id={`report-${report.id}-title`} lang={entryMeta.lang}>
         {report.model.manufacturer} {report.model.name}
       </h3>
       <p>
@@ -24,7 +25,10 @@ const fact = (value: string) => (value === 'unknown' ? t('reports.unknown') : va
       <dl>
         <dt>{t('reports.firmware')}</dt>
         <dd>
-          {fact(report.firmware.build)} · Android {fact(report.firmware.android)}
+          <span lang={report.firmware.build === 'unknown' ? lang : entryMeta.lang}>
+            {fact(report.firmware.build)}
+          </span>{' '}
+          · Android {fact(report.firmware.android)}
         </dd>
         <dt>{t('reports.app')}</dt>
         <dd>
@@ -40,8 +44,14 @@ const fact = (value: string) => (value === 'unknown' ? t('reports.unknown') : va
           {fact(report.profile.revision)}
         </dd>
       </dl>
-      <div class="results" tabindex="0" role="region" aria-labelledby={`report-${report.id}-title`}>
-        <table>
+      <div
+        class="results"
+        lang={entryMeta.lang}
+        tabindex="0"
+        role="region"
+        aria-labelledby={`report-${report.id}-title`}
+      >
+        <table lang={lang}>
           <thead>
             <tr>
               <th scope="col">{t('reports.behavior')}</th>
@@ -56,7 +66,7 @@ const fact = (value: string) => (value === 'unknown' ? t('reports.unknown') : va
                 <tr>
                   <th scope="row">{t(`reports.behavior.${behavior}`)}</th>
                   <td>{t(`reports.outcome.${result?.outcome ?? 'untested'}`)}</td>
-                  <td>{result?.notes ?? ''}</td>
+                  <td lang={entryMeta.lang}>{result?.notes ?? ''}</td>
                 </tr>
               );
             })}
@@ -68,7 +78,7 @@ const fact = (value: string) => (value === 'unknown' ? t('reports.unknown') : va
           <h4>{t('reports.limitations')}</h4>
           <ul>
             {report.limitations.map((note) => (
-              <li>{note}</li>
+              <li lang={entryMeta.lang}>{note}</li>
             ))}
           </ul>
         </>

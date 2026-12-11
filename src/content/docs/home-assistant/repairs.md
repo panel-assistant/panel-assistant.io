@@ -52,11 +52,11 @@ Use the existing Repair’s guarded **Try again** only after checking its report
 
 ## Remove Panel Assistant from &lt;panel&gt;
 
-**What it means:** Someone pressed **Remove from this panel** on this panel’s device page. The button removes nothing; the Repair stays available until removal finishes.
+**What it means:** Someone pressed **Remove from this panel** on this panel’s device page. The button creates a pending request and leaves the panel as it is.
 
-**Why it happens:** Panel Assistant asks you to confirm before restoring the vendor home screen and apps, uninstalling ha-paneld and deleting the panel from Home Assistant.
+**Why it happens:** Panel Assistant asks you to confirm before it starts handing back the home screen and tries to uninstall ha-paneld. Successful removal also deletes the panel from Home Assistant.
 
-**How to fix it:** Read [what removal does and how to reinstall](/manage/removal-risks/) before selecting **Submit** once to confirm. If this was a mistake, close the dialog without submitting and leave the Repair unconfirmed.
+**How to fix it:** To withdraw the request, choose **Keep Panel Assistant** in the Repair menu. To proceed, choose **Remove Panel Assistant**, read [what removal does and how to reinstall](/manage/removal-risks/), then select **Submit**. If the Repair asks you to allow Home Assistant on the panel, follow the prompts and confirm removal again when the confirmation form returns.
 
 ## Panel app too old
 
@@ -402,6 +402,4 @@ Open **entity settings** from the Repair to review the panel’s filter and conn
 
 > Server-managed entity filtering comes with Panel Assistant 1.1.
 
-Panel Assistant could not read the dashboard named in the Repair or its saved filter data. Panels using that dashboard keep their current filter.
-
-Open the dashboard in Home Assistant and check that it loads. If the warning persists, open **Settings → System → Logs** and look for Panel Assistant errors. The warning clears when Panel Assistant can analyse the dashboard again.
+This is a dashboard analysis status. Panel Assistant can show it when it cannot read or analyse a dashboard. Check that the dashboard opens in Home Assistant. If the status persists, check **Settings → System → Logs** for Panel Assistant errors.
