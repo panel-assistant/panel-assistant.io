@@ -1,0 +1,57 @@
+---
+title: Installér integrationen
+description: Installér Panel Assistant via den indbyggede Marketplace i Home Assistant 2026.11 eller nyere, eller brug HACS på ældre understøttede versioner.
+---
+
+import { LinkButton } from '@astrojs/starlight/components';
+
+Panel Assistant er en brugerdefineret integration. Du skal have Home Assistant **2026.8.3 eller nyere**. Brug den indbyggede [Marketplace](https://www.home-assistant.io/integrations/marketplace/) fra og med **2026.11**. Brug [HACS](https://hacs.xyz/) fra **2026.8.3 til og med 2026.10**.
+
+<LinkButton
+  href="https://my.home-assistant.io/redirect/marketplace_repository/?owner=panel-assistant&repository=ha-integration&category=integration"
+  icon="external"
+>
+  Åbn i Marketplace
+</LinkButton>
+
+Knappen åbner downloadsiden for Panel Assistant i Marketplace. Derefter skal du installere integrationen og tilføje Panel Assistant.
+
+## Home Assistant 2026.11 eller nyere – Marketplace
+
+1. Log ind som administrator, og åbn **Indstillinger**, **Marketplace**. Acceptér advarslen, når den vises, og tilknyt din GitHub-konto, hvis Marketplace beder om det.
+2. Søg efter **Panel Assistant**, og åbn den, eller brug knappen ovenfor.
+3. Vælg **Installér**, tjek versionen, og bekræft med **Installér**.
+4. Følg vejledningen til konfiguration efter installationen. Hvis Marketplace beder dig om at genstarte Home Assistant, skal du gøre det først. Du kan også åbne **Indstillinger**, **Enheder & tjenester**, **Tilføj integration** og vælge **Panel Assistant**.
+
+Hvis du brugte HACS, før du opgraderede Home Assistant til 2026.11, beholder Marketplace de arkiver, du har installeret, og dem, du selv har tilføjet. Du behøver ikke fjerne og geninstallere Panel Assistant ved skiftet.
+
+## Home Assistant 2026.8.3 til og med 2026.10 – HACS
+
+1. Installér [HACS](https://hacs.xyz/docs/use/), hvis du ikke allerede har det.
+2. Søg efter **Panel Assistant** i HACS, og åbn den.
+3. Download **Panel Assistant**, og genstart derefter Home Assistant.
+4. Gå til **Indstillinger**, **Enheder & tjenester**, **Tilføj integration**, og vælg **Panel Assistant**.
+
+## Opdateringer
+
+Som standard tilbydes stabile udgivelser. I Home Assistant 2026.11 eller nyere finder du opdateringer til integrationen under **Indstillinger**, **Opdateringer**. Installér opdateringen, og følg derefter anvisningen under Reparationer om at genstarte Home Assistant, så den nye version indlæses. På ældre understøttede versioner henter du opdateringen i HACS og genstarter Home Assistant, når du bliver bedt om det. Du kan opdatere integrationen og [opdatere panelappen](/da/manage/updates-and-recovery/) hver for sig. Home Assistant viser et kort resumé af hver opdatering. Du finder alle ændringerne i [udgivelsesnoterne](/da/release-notes/).
+
+## Det får du
+
+- <div lang="en">
+    **The installer.** Adding a panel is a guided flow inside Home Assistant. It checks the panel,
+    installs the panel app over the network or [over USB](/da/install/install-over-usb/), starts it,
+    and only then creates the device. A panel already running the app is adopted rather than
+    reinstalled.
+  </div>
+- **En enhed for hvert panel.** Hvert panel vises under Enheder & tjenester med en statussensor og diagnostik, du kan downloade. Oplysninger er fjernet fra diagnostikken, så du kan dele den, når du beder om hjælp.
+- **Alle dine paneler samlet ét sted.** Administratorer kan vælge et panel på siden Panel Assistant i sidebjælken og bruge panelets egen webgrænseflade i Home Assistant. **Alle paneler** står først i vælgeren, adskilt fra de enkelte paneler, og vises, når du åbner sidebjælkevisningen.
+- **Indstillinger og logfiler for alle paneler.** I Panel Assistant 1.1 omfatter to faner under **Alle paneler** alle paneler på én gang, også paneler, der tilføjes senere.
+  - Under **Indstillinger** ligger kortet **Panellogfiler**. Du kan vælge én logdestination for alle paneler (Fra, Home Assistant-loggen, Syslog via UDP eller TCP eller HTTP), appens logniveau (som standard Advarsel) og systemets logniveau (som standard Fra). For Syslog skal du angive værten og porten. For HTTP skal du angive URL'en. Hvis URL'en indeholder en port, bruges den, ellers bruges porten i feltet **Port**. Du kan også kopiere loglinjerne til Home Assistant-loggen. Når logdestinationen er sat til Fra, viser fanen **Logfiler** nye loglinjer i realtid, men kun så længe den er åben. En destination, som en ældre appversion gemte på et panel, vises som valgmulighed, indtil der er angivet en destination.
+  - **Logfiler** viser linjer fra alle tilsluttede paneler med de nyeste først. Hver linje viser panelets navn, tidspunkt, kilde (App, System eller Browserkonsol), niveau og mærkat. Filtrér efter panel, kilde og laveste niveau. Listen opdateres løbende. Fanen opbevarer kun linjerne i hukommelsen, op til 500 pr. panel siden Home Assistant blev startet. En konfigureret logdestination kan gemme sin egen kopi.
+
+  Dette erstatter **Panellogfiler (alle paneler)** i det enkelte panels konfigurationsdialog.
+
+## Hjælp og feedback
+
+Panel Assistant er ny og udvikles hurtigt. Opdatér et allerede installeret panel via dets opdateringsentitet i Home Assistant som beskrevet under [Opdateringer og gendannelse](/da/manage/updates-and-recovery/). Du er velkommen til at give feedback i [sagerne](https://github.com/panel-assistant/ha-integration/issues) og på [Discord](https://panel-assistant.io/go/discord).

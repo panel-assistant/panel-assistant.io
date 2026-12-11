@@ -9,7 +9,7 @@ screen: 6.9 in, 1440 × 720
 support: Full
 root: 'No root needed; setup requires USB debugging, whose unlock depends on firmware'
 webview_ships_with: 'Chromium 131.0.6778.200 on firmware 2.5.4'
-webview_can_reach: 'Chromium 131 — vendor only; no newer Shelly-signed provider available. This major no longer receives Chromium security fixes'
+webview_can_reach: 'Chromium 131 — vendor only as measured before firmware 2.8.5; no newer Shelly-signed provider was available. 2.8.5 adds an owner-selectable WebView whose providers are unverified. This major no longer receives Chromium security fixes'
 released: '2025-12 (est.)'
 evidence: [bench, mostly-open, firmware, documented]
 sidebar:
@@ -18,7 +18,7 @@ sidebar:
 ---
 
 :::note
-**This is the one Shelly Wall Display that has been examined on real hardware.** Historical measurements come from a single retail unit on factory firmware 2.5.4 and then 2.7.4. Selected operations have since been checked on 2.8.2 during development of the 1.0 release; the [firmware section](#firmware-and-why-the-shipped-version-matters) records their limits. The specification table mixes those measurements with Shelly's own product data. What the X2i taught us about Shelly's firmware also shapes the [X1i](/hardware/panels/shelly/wall-display-x1i/) and [XL](/hardware/panels/shelly/wall-display-xl/) support, as the [family page](/hardware/panels/shelly/#what-the-x2i-means-for-the-rest-of-the-line) explains; the hardware details here belong to the X2i alone.
+**This is the one Shelly Wall Display that has been examined on real hardware.** Historical measurements come from a single retail unit on factory firmware 2.5.4 and then 2.7.4. Selected operations have since been checked on 2.8.2, 2.8.3, 2.8.4 and 2.8.5 during development of the 1.0 release; the [firmware section](#firmware-and-why-the-shipped-version-matters) records their limits. The specification table mixes those measurements with Shelly's own product data. What the X2i taught us about Shelly's firmware also shapes the [X1i](/hardware/panels/shelly/wall-display-x1i/) and [XL](/hardware/panels/shelly/wall-display-xl/) support, as the [family page](/hardware/panels/shelly/#what-the-x2i-means-for-the-rest-of-the-line) explains; the hardware details here belong to the X2i alone.
 :::
 
 The Wall Display X2i, firmware codename **Jenna**, is a 6.9 in 1440×720 panel on a Rockchip RK3326 (four Cortex-A35), Android 11, arm64-v8a. Shelly's specification names the RK3326-S variant; the chip itself reports only the RK3326 family, which is consistent with that. It is on the modern **WallDisplayV2** OTA track alongside the X1i, XL, Maverick and Dayna, and has access to the built-in AppStore.
@@ -34,7 +34,7 @@ Shelly Wall Display X2i, firmware codename Jenna.
 | SoC        | RK3326-S per Shelly's specification; the chip reports the RK3326 family, four Cortex-A35                                                                                                                                                                 |
 | Display    | **1440×720**, 6.9 in, 240 dpi                                                                                                                                                                                                                            |
 | Android    | 11 (API 30), arm64-v8a, `user` build                                                                                                                                                                                                                     |
-| WebView    | Chromium **131.0.6778.200** as shipped, above Panel Assistant's minimum; vendor only, with no newer Shelly-signed provider, and this major no longer receives Chromium security fixes                                                                    |
+| WebView    | Chromium **131.0.6778.200** as shipped, above Panel Assistant's minimum; vendor only before 2.8.5, with no newer Shelly-signed provider; 2.8.5's selectable WebView is unverified. This major no longer receives Chromium security fixes                 |
 | Sensors    | Proximity and ambient light, both ordinary Android sensors needing no permission; **no temperature or humidity sensor**                                                                                                                                  |
 | Microphone | Built in; the wake word and voice commands work close to the panel, and pickup across a room is weak                                                                                                                                                     |
 | Relay      | Interchangeable base: 1 output as standard, optional 2-output base. Confirmed switching without root; direct Panel Assistant control is available from panel app 1.0.1; see [Relays](#relays)                                                            |
@@ -122,11 +122,12 @@ The relay controls appear in Home Assistant when the panel's profile and running
 
 ## Firmware, and why the shipped version matters
 
-The unit examined here arrived factory-fresh on **2.5.4**, was later updated to **2.7.4**, and now runs **2.8.3**. The observed 2.7.4 update changed device ownership without interrupting Panel Assistant:
+The unit examined here arrived factory-fresh on **2.5.4** and was later updated to **2.7.4**, **2.8.2** and **2.8.3**; the checks below are from those versions. It was later checked on 2.8.4 and 2.8.5, recorded on the [family page](/hardware/panels/shelly/#firmware-versions-that-affect-third-party-apps). The observed 2.7.4 update changed device ownership without interrupting Panel Assistant:
 
 - On 2.5.4 there is **no device owner and no device administrator at all**.
-- **2.7.4 installs Shelly's launcher as the device owner.** On the unit examined here that took nothing from Panel Assistant: it stayed the home screen, kept running and stayed online in Home Assistant, and the device owner imposes no restrictions on other apps. Shelly's launcher cannot be disabled on either firmware.
+- **2.7.4 installs Shelly's launcher as the device owner.** On the unit examined here that took nothing from Panel Assistant: it stayed the home screen, kept running and stayed online in Home Assistant, and the device owner imposes no restrictions on other apps. From 2.7.4, Shelly's launcher is a protected package and cannot be disabled; factory 2.5.4 behaved differently, so do not rely on it.
 - **2.8.3 keeps the same device owner, still with no restrictions.** Its ownership files are unchanged from 2.7.4, and Shelly's launcher does not stop other apps from being installed, using adb or running an accessibility service. On **2026-10-15** a fresh install of a Panel Assistant 1.0 preview build through Home Assistant's network route completed on 2.8.3, and the panel went on to show its Home Assistant dashboard.
+- **The 2.8.5 security package**, a separate download from the standard 2.8.5 update, turned on adb key authorisation on the X2i tested: adb then asked for the key to be accepted on the screen. This does not describe the standard package, older firmware or other models.
 
 As checked on **2026-10-12**, both firmware tracks offer **stable 2.8.3**, build `20261012-141904/2.8.3-48174502c`, with no beta offered. On **2026-10-13**, one X2i running **2.8.3**, build `20261012-141904/2.8.3-48174502c`, was checked with a signed build during development of Panel Assistant **1.0**. The vendor firmware update preserved the app settings, home-screen selection and Home Assistant connection. The measured operations below were also checked on 2.8.2, build `20261008-101206/2.8.2-7bb488885`:
 

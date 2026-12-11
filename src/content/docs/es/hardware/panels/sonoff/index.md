@@ -11,6 +11,8 @@ sidebar:
 
 La gama NSPanel Pro original incluye dos paneles físicamente diferentes, el **[86P](/es/hardware/panels/sonoff/nspanel-pro-86p/)** y el **[120P](/es/hardware/panels/sonoff/nspanel-pro-120p/)**, denominados por las cajas de pared europeas de 86 mm y 120 mm. Ambos incorporan un **coordinador Zigbee 3.0**, carecen de NFC e IR y tienen la CPU menos potente de los paneles plenamente compatibles. Comparten casi todo lo documentado aquí (root, WebView, LED, sensores, pasarela Zigbee); la página de cada variante contiene solo sus especificaciones propias y los pocos datos diferentes. Esta página se investigó principalmente mediante ingeniería inversa en un **86P** real (Android 8.1, con root, `su` de toolbox), con verificación independiente en un 120P real donde se indica.
 
+El **[NSPanel Pro Gen2 86](/es/hardware/panels/sonoff/nspanel-pro-gen2-86/)** es el modelo con dos relés de la misma plataforma y línea de versiones de firmware (RK3326-**S**, dos relés, EFR32**MG24**). Funciona con Android 11, frente al Android 8.1 de los modelos originales. Desde la versión 1.0.5, la app del panel incluye un perfil propio para NSPanel Pro Gen2 con el que controla sus dos relés. El propietario fxsml proporcionó los datos del hardware de dos unidades. Gracias, fxsml.
+
 ## También se vende como
 
 Sonoff NSPanel Pro 86, NSPanel Pro 120, NSPanel Pro 86P, NSPanel Pro 120P, NSPanel120P, NSPanel Pro Gen1, px30_evb, SN_3326S, SN-RKPX30-NSP-01, nspanel-pro, nspanel-pro-ver120. No debe confundirse con NSPanel Pro Gen2 ni las placas Tuya S6E y T6E, que son hardware diferente.
@@ -199,7 +201,7 @@ Cuando se activa explícitamente el interruptor de router, la app permite 15 min
 
 Activar el router Zigbee solicita explícitamente modo Repeater incluso si la pasarela ya funciona; activarlo mientras tu coordinador ZHA o Zigbee2MQTT permite uniones es un nuevo intento de unión sin iniciar otro supervisor de pasarela.
 
-La pestaña Configurar muestra **Solicitar unión** justo debajo del interruptor de router Zigbee; el interruptor sigue siendo el único control de encendido y apagado. Permite uniones en ZHA o Zigbee2MQTT, solicita la unión y confirma que el permiso está abierto. La acción reafirma modo Repeater, inicia otros 15 minutos de gracia y sondea el estado; no reinicia el panel. El botón no está disponible si el router está desactivado, ya unido o esperando tras una solicitud reciente.
+La pestaña Configurar muestra **Solicitar unión** justo debajo del interruptor de router Zigbee; el interruptor sigue siendo el único control de encendido y apagado. Permite uniones en ZHA o Zigbee2MQTT, solicita la unión y confirma que el permiso está abierto. La acción reafirma modo Repeater, inicia otros 15 minutos de gracia y sondea el estado; no reinicia el panel. En Panel Assistant 1.1, con firmware 4.x, la acción también pide a la pasarela que busque tu red, algo que el interruptor de router no hace, por lo que debes usar **Solicitar unión** para unir un panel con firmware 4.x. El botón no está disponible si el router está desactivado, ya unido o esperando tras una solicitud reciente.
 
 Tras la gracia, una pasarela activada que sigue sin unirse genera un aviso persistente en el panel de control y la pestaña Instalar, enlazado a esa acción de Configurar. No la dejes así: los intentos repetidos pueden consumir mucha CPU. Une el panel como router o desactiva su interruptor de router Zigbee.
 

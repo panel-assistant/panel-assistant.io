@@ -82,20 +82,15 @@ Wenn das Panel schon an der Wand hängt, braucht Home Assistant nur seine Adress
 <img class="light:sl-hidden" src="/screenshots/ha-authorize-dark.png" width="580" height="354" alt="Home Assistant wartet, bis du auf dem Panel Von diesem Computer immer zulassen aktivierst und auf Zulassen tippst; danach fährt es automatisch fort">
 <img class="dark:sl-hidden" src="/screenshots/ha-authorize-light.png" width="580" height="354" alt="Home Assistant wartet, bis du auf dem Panel Von diesem Computer immer zulassen aktivierst und auf Zulassen tippst; danach fährt es automatisch fort">
 </figure>
-<figure>
-<figcaption><span>5</span> Öffne die Einrichtungsseite des Panels</figcaption>
-<img class="light:sl-hidden" src="/screenshots/ha-done-dark.png" width="580" height="248" alt="Home Assistant bietet die Einrichtungsseite des Panels an und fordert dich auf, nach deren Abschluss zurückzukehren und Fertig zu wählen">
-<img class="dark:sl-hidden" src="/screenshots/ha-done-light.png" width="580" height="248" alt="Home Assistant bietet die Einrichtungsseite des Panels an und fordert dich auf, nach deren Abschluss zurückzukehren und Fertig zu wählen">
-</figure>
 </div>
 
 Wenn das Panel fragt, ob Debugging erlaubt werden soll, aktiviere **Von diesem Computer immer zulassen** und tippe auf dem Panel auf **Zulassen**. Home Assistant fährt selbstständig fort. Bestätige dann die Installation.
 
-In beiden Fällen übernimmt der Assistent den komplizierten Teil. Er prüft, was bereits auf dem Panel vorhanden ist, installiert die aktuelle Version der Panel-App, startet sie und bestätigt, dass sie ordnungsgemäß läuft. Ein Panel, auf dem die App schon läuft, wird übernommen, ohne sie neu zu installieren. Das Panel erkennt sein Modell und lädt das passende Hardware-Profil. Bildschirm, Tasten, LEDs und Sensoren stehen dadurch in Home Assistant sofort bereit. Siehe [Ein Panel hinzufügen](/de/install/installing-ha-paneld/).
+Beide Installer prüfen, was bereits auf dem Panel vorhanden ist. Bei einer Neuinstallation installiert der Installer die ausgewählte Version, startet die App und prüft, ob sie antwortet. Der Installer für die Netzwerkinstallation kann ein Panel, auf dem die App bereits läuft, ohne Neuinstallation verbinden. Wenn die App das Modell erkennt, kann sie das passende Hardware-Profil laden. Siehe [Ein Panel hinzufügen](/de/install/installing-ha-paneld/).
 
 ## 4. Im Einrichtungsassistenten des Panels abschließen
 
-Als Nächstes folgt der eigene Einrichtungsassistent des Panels. Er wird vom Panel bereitgestellt und öffnet sich im Browser auf deinem Computer, nicht auf dem Bildschirm des Panels. Nach einer Netzwerkinstallation zeigt Home Assistant **Einrichtung dieses Panels abschließen**: Öffne die Einrichtungsseite des Panels, schließe dort die Schritte ab, kehre dann zu Home Assistant zurück und wähle **Fertig**. Nach einer USB-Installation wechselt das Installationsfenster direkt zum Assistenten. Weil das Panel ihn bereitstellt, lädt er nur in einem Browser im selben Netzwerk wie das Panel.
+Wenn das Panel noch eingerichtet werden muss, schließe die Einrichtung auf dem Bildschirm des Panels ab oder öffne die Einrichtungsseite in einem Browser im selben Netzwerk. Nach einer Netzwerkinstallation bietet Home Assistant einen Link zur Einrichtung an und fährt normalerweise fort, sobald das Panel die Einrichtung als abgeschlossen meldet. Wenn Home Assistant dich zu einer erneuten Prüfung auffordert, wähle dort nach Abschluss der Einrichtung **OK**. Folge nach einer USB-Installation den Einrichtungsanweisungen im Fenster des Installers.
 
 Der Assistent fragt nach einem Namen für das Panel, meldet es bei Home Assistant an und fragt, welches Dashboard angezeigt werden soll und in welchem Bereich sich das Panel befindet. Das Panel verbindet sich als das Home Assistant-Konto, mit dem du dich anmeldest. Wenn dein Browser als du angemeldet ist, verbindet sich das Panel daher möglicherweise als du. Damit das Panel sein eigenes Konto verwendet, melde dich stattdessen als dieses Konto an. Bei aktiviertem Entitätenfilter lädt das Panel nur die Entitäten, die dieses Dashboard verwendet. Dadurch bleibt es schnell. Siehe [Panel verbinden](/de/home-assistant/connect-a-panel/).
 
@@ -104,8 +99,8 @@ Die Einrichtung kann auch dann abgeschlossen werden, wenn die Browser-Engine des
 <div class="pa-steps pa-steps--panel" role="region" aria-label="Der Einrichtungsassistent des Panels, Schritt für Schritt" tabindex="0">
 <figure>
 <figcaption><span>1</span> Gib dem Panel einen Namen</figcaption>
-<img class="light:sl-hidden" src="/screenshots/panel-setup-name-dark.png" width="524" height="702" alt="Der Einrichtungsassistent des Panels fragt nach Panel-ID und Anzeigename und zeigt eine Vorschau der Entitätsnamen, die Home Assistant verwenden wird">
-<img class="dark:sl-hidden" src="/screenshots/panel-setup-name-light.png" width="524" height="702" alt="Der Einrichtungsassistent des Panels fragt nach Panel-ID und Anzeigename und zeigt eine Vorschau der Entitätsnamen, die Home Assistant verwenden wird">
+<img class="light:sl-hidden" src="/screenshots/panel-setup-name-dark.png" width="524" height="702" alt="Der Schritt Panel benennen mit den Feldern Panel-ID und Anzeigename sowie Beispielen für Entitäts-IDs">
+<img class="dark:sl-hidden" src="/screenshots/panel-setup-name-light.png" width="524" height="702" alt="Der Schritt Panel benennen mit den Feldern Panel-ID und Anzeigename sowie Beispielen für Entitäts-IDs">
 </figure>
 <figure>
 <figcaption><span>2</span> Melde dich bei Home Assistant an</figcaption>

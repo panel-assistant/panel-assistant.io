@@ -1,0 +1,223 @@
+---
+title: Panel Assistant
+description: Home Assistant seinällä niin kuin pitää. Panel Assistant tuo Home Assistant -kojelautasi Android-seinäpaneeleille nopeasti ja luotettavasti. Asennat paneelit ja hallitset niitä suoraan Home Assistantista.
+template: splash
+# Starlight renders "<page title> | <site title>", which on this page is the same
+# string twice. This sets the tag outright.
+head:
+  - tag: title
+    content: Panel Assistant
+hero:
+  title: Home Assistant seinällä <span>niin kuin pitää.</span>
+  tagline: Panel Assistant tekee Android-seinäpaneelistasi nopean ja luotettavan näytön Home Assistant -kojelautoja varten. Jos paneelissa on mikrofoni, se toimii myös puheavustajana. Asennat kaikki paneelit ja hallitset niitä suoraan Home Assistantista.
+  actions:
+    - text: Aloita
+      link: /fi/start/getting-started/
+    - text: Asenna palvelussa
+      link: https://my.home-assistant.io/redirect/marketplace_repository/?owner=panel-assistant&repository=ha-integration&category=integration
+      variant: secondary
+      attrs:
+        data-badge: my-home-assistant
+    - text: Onko paneelini tuettu?
+      link: /fi/install/supported-panels/
+      variant: secondary
+---
+
+import Features from '../../../components/home/Features.astro';
+import Split from '../../../components/home/Split.astro';
+import Spotlight from '../../../components/home/Spotlight.astro';
+import Tiles from '../../../components/home/Tiles.astro';
+
+<Split title="Toimiva laite, kehno ohjelmisto">
+
+Android-seinäpaneeleissa on hyvää laitteistoa ja kehnoa ohjelmistoa. Kojelauta takkuilee, kosketukset jäävät huomaamatta, valmistajan oma sovellus tunkee näytölle, ja jokaisella valmistajalla on oma sovelluksensa ja omat käyttöönottokiemuransa. Useimmat vain sietävät sitä, sillä napiton paneeli, jota ei voi nollata luotettavasti, tulee kalliiksi, jos sen saa toimintakyvyttömäksi.
+
+Panel Assistant on maksuton avoimen lähdekoodin ratkaisu. Sen tehtävä on näyttää Home Assistant -kojelautasi seinällä nopeasti ja vaivattomasti. Kaikki paneelit otetaan käyttöön ja niitä hallitaan samalla tavalla Home Assistantista. Niitä ei tarvitse ylläpitää, virittää tai hienosäätää käsin.
+
+</Split>
+
+<Split title="Kaikki hoituu Home Assistantissa">
+
+Android-paneelin käyttöönottoon tarvitaan yleensä tietokoneen kehittäjätyökaluja, pääteikkuna ja sivullinen keskustelupalstalta kopioituja komentoja. Panel Assistant ei tarvitse niistä mitään. Asennat, päivität ja korjaat kaikki paneelit siinä samassa selaimessa, jossa jo käytät Home Assistantia.
+
+**Asenna, päivitä ja korjaa samassa paikassa.** Lisää paneeli Asetuksissa kuten mikä tahansa muu laite. Asenna päivitykset paneelin päivitysentiteetistä. Kun jokin vaatii huomiotasi, Home Assistant näyttää Korjaukset-osiossa, mitä paneelia asia koskee ja mitä tehdä.
+
+**Asenna selaimessa.** USB-asennus käynnistetään Home Assistantista Chromessa tai Edgessä, ja verkkoasennuksessa käytetään paneelin osoitetta. [Mallisi laitesivulla](/fi/hardware/) kerrotaan, miten virheenkorjaus otetaan käyttöön ja mitä muuta pitää valmistella. Joissakin [Sonoff NSPanel Pro](/fi/hardware/panels/sonoff/#gaining-adb-and-root-access) -mallin laiteohjelmistoissa virheenkorjauksen kytkin on piilossa. Testatussa [Tuya TPA10](/fi/hardware/panels/tuya/tpa10/#webview-update-this-first) -mallin laiteohjelmistoversiossa `2.6.8-beta.33` esiasennettu WebView on liian vanha nykyiselle Home Assistant -kojelautaversiolle ja täytyy päivittää käsin. Näihin valmisteluihin saatetaan tarvita tietokone.
+
+**Tarkistukset ennen asennusta ja päivitystä.** Panel Assistant tarkistaa ennen asennusta, onko sovellus jo asennettu. Ennen päivitystä se yrittää varmuuskopioida paneelin asetukset ja tarkistaa sen jälkeen, palaako paneeli käyttöön valitulla versiolla.
+
+</Split>
+
+<Features
+  items={[
+    {
+      icon: 'gauge',
+      title: 'Nopeuseron huomaa käytössä',
+      text: 'Saat nykyisille kojelaudoillesi vain niiden käyttämät tiedot, joten paneeli reagoi heti kosketukseen.',
+    },
+    {
+      icon: 'screen',
+      title: 'Käyttöönotto Home Assistantista',
+      text: 'Lisää paneeli selaimessa Asetuksista kuten mikä tahansa muu laite. Komentoriviä ei tarvita.',
+    },
+    {
+      icon: 'shield',
+      title: 'Turvallinen asentaa',
+      text: 'Voi ottaa käyttöön verkkopaneelissa jo käynnissä olevan sovelluksen ja tarkistaa asennetun koontiversion ennen USB-asennusta.',
+    },
+    {
+      icon: 'chip',
+      title: 'Paneelin laitteisto Home Assistantissa',
+      text: 'Näyttö, LED-valot, painikkeet, releet sekä valo- ja lähestymisanturit näkyvät automaattisesti entiteetteinä. Niitä ohjataan suoraan ilman valmistajan kirjastoja.',
+    },
+    {
+      icon: 'wave',
+      title: 'Paneeli toimii kodin tahdissa',
+      text: 'Näyttö himmenee huoneen hämärtyessä ja herää, kun lähestyt. Jos paneelista puuttuu anturi, Home Assistant huolehtii näytön ohjauksesta.',
+    },
+    {
+      icon: 'grid',
+      title: 'Kaikki paneelit samassa järjestelmässä',
+      text: 'Eri valmistajien eri mallit näkyvät ja toimivat Home Assistantissa samalla tavalla. Uusi paneeli liittyy samaan järjestelmään ilman toista sovellusta.',
+    },
+    {
+      icon: 'wall',
+      title: 'Tehty seinälle',
+      text: 'Suunniteltu verkkovirralla toimiville kiinteille paneeleille, jotka toimivat osana kotia. Sinun ei tarvitse huolehtia tabletin lataamisesta ja ylläpidosta.',
+    },
+    {
+      icon: 'search',
+      title: 'Tiedä, mitä ostat',
+      text: 'Laitesivuilta selviää, mikä kullakin mallilla toimii, missä sen rajat tulevat vastaan ja mihin kannattaa varautua, ennen kuin käytät rahaa ja iltoja sen parissa.',
+    },
+  ]}
+/>
+
+<Spotlight
+  title="Vain kojelaudan käyttämät entiteetit"
+  figure="10–100×"
+  caption="vähemmän Home Assistantin tilaliikennettä paneelille. Mitattu oikeissa kodeissa."
+>
+
+Seinäpaneelin kojelauta vastaanottaa yleensä kodin kaikki tilamuutokset, vaikka kyseinen entiteetti ei näkyisi kojelaudalla. Laajassa järjestelmässä vähätehoinen paneeli käyttää aikaansa tuhansien sellaisten entiteettien tietojen käsittelyyn, joita se ei koskaan näytä. Tavallisesti viive johtuu juuri siitä.
+
+Panel Assistantin entiteettisuodatin tutkii kojelaudan määritykset ja seuraa sen toimintaa selvittääkseen, mitä entiteettejä kojelauta tarvitsee. Se pyytää Home Assistantia lähettämään vain näiden entiteettien tiedot. Home Assistant suodattaa tiedot ennen niiden lähettämistä, joten loput eivät koskaan päädy paneelille.
+
+Eron huomaa koskettaessa. Aiemmin takkuillut paneeli reagoi heti. [Katso, miten suodatus toimii ja miten otat sen käyttöön](/fi/manage/performance/).
+
+</Spotlight>
+
+<Split title="Paneelin käyttöönotto laiteohjelmistosta riippumatta">
+
+Useimpien ulkomaisilta verkkokauppapaikoilta tilattujen paneelien mukana tulee lyhyt ohjekirja, eikä mikään takaa, että laite tukee muita kuin valmistajan omaa sovellusta. Usein se selviää vasta, kun rahat ja monta iltaa on käytetty. Tarkista ennen ostamista [paneelioppaasta](/fi/install/supported-panels/), mitkä mallit voi asentaa testatulla tavalla ja mitä niiden laiteohjelmisto edellyttää.
+
+Paneelin vaikein vaihe on ensimmäinen tunti. Panel Assistant hoitaa sen puolestasi suoraan Home Assistantista. Jos paneeli on jo verkossasi, anna sen osoite integraatiolle, niin se hoitaa loput. Uuden paneelin voit liittää tietokoneeseen USB-kaapelilla ja asentaa ohjelmiston suoraan selaimesta ennen kuin kiinnität paneelin seinälle. Jos paneeli pyytää lupaa virheenkorjaukseen, hyväksy pyyntö paneelin näytöllä ja seuraa asennus loppuun.
+
+</Split>
+
+<Split title="Puuttuuko paneelisi luettelosta? Lisää sille kuvaus">
+
+Panel Assistant määrittelee laitteistotuen tietojen avulla. Jokaisella mallilla on profiili, joka kertoo, miten paneeli tunnistetaan, mitä laitteistoa siinä on ja millä tavoilla näyttöä, LED-valoja, releitä ja antureita voi ohjata turvallisesti. Profiilit ovat pelkkää tekstiä. Niitä muokataan ja niiden kelpoisuus tarkistetaan selaimessa ilman kehittäjätyökaluja tai uutta koontia. Myös paneeli, jota projekti ei ole aiemmin kohdannut, saa varovaisen Generic-profiilin perustoiminnot. Voit opettaa sille loput ja jakaa tuloksen.
+
+</Split>
+
+<Split title="Mitattavaa suorituskykyä">
+
+Edullisten paneelien hitaudelle on syynsä, ja Panel Assistant auttaa löytämään ne. Paneelin tilasivu mittaa kosketusviivettä, aikaa käyttövalmiuteen, pääsäikeen estymistä, odottamattomia uudelleenlatauksia ja tilapäivityksiä sekunnissa. Se näyttää kolme entiteettiä, joiden tilatietojen yhteenlaskettu määrä oli suurin edeltävän tunnin aikana, sekä suorittimen, muistin ja lämpötilan tiedot. Sivu arvioi mittauksista, mikä todennäköisimmin hidastaa paneelia.
+
+</Split>
+
+<Split title="Kerran paikalleen, aina valmiina">
+
+Seinäpaneelin pitäisi toimia kuin valokatkaisin. Se on aina paikallaan eikä kaipaa huomiota. Panel Assistant oppii huoneen tavallisen valoisuuden ja himmentää näyttöä sen mukaan. Kalibroidun lähestymistunnistuksen ansiosta valittu ele herättää näytön. Panel Assistant vapauttaa muistia yöllä näytön ollessa pois päältä ja avaa uudelleenkäynnistyksen jälkeen viimeisimmän toimineen kojelaudan automaattisesti.
+
+</Split>
+
+<Split title="Puhu paneelillesi">
+
+Jos paneelissa on mikrofoni, se voi toimia Home Assistantin Assist-satelliittina ilman erillistä laitetta. Ota toiminto käyttöön paneelin Määritä-sivulta. Paneeli tunnistaa itse herätesanat Okay Nabu, Hey Jarvis, Hey Mycroft ja Alexa. Se lähettää komentosi Home Assistantiin vasta tunnistettuaan herätesanan ja lukee vastauksen paneelin kaiuttimesta. Kullekin herätesanalle voi valita oman Assist-putken, voit opettaa oman herätesanasi ja kaikki Home Assistantin tekstistä puheeksi -äänet voivat toistaa ilmoituksia paneelin kaiuttimen kautta. [Ota puheavustaja käyttöön](/fi/manage/voice-assistant/).
+
+</Split>
+
+<Split title="Valmistajan ohjelmisto hallintaan">
+
+Panel Assistant ottaa aloitusnäytön hallintaansa ja lisää painikkeettomalle paneelille näytöllä käytettävät navigointitoiminnot. Se estää valmistajan ohjauswidgettiä piirtymästä kojelaudan päälle ja jättää tarkoituksella paneelin toiminnalle välttämättömät osat rauhaan.
+
+</Split>
+
+<Tiles
+  boxed
+  title="Uusi projekti kehittyy nopeasti"
+  links={[
+    {
+      title: 'Anna projektille tähti GitHubissa',
+      href: 'https://github.com/panel-assistant/ha-integration',
+      text: 'Helppo tapa kertoa projektista muille Home Assistant -käyttäjille.',
+    },
+    {
+      title: 'Kerro paneelistasi',
+      href: 'https://github.com/panel-assistant/android/issues',
+      text: 'Kerro mallin nimi ja mikä toimi, tai jaa paneelille opettamasi profiili.',
+    },
+    {
+      title: 'Keskustele Discordissa',
+      href: 'https://panel-assistant.io/go/discord',
+      text: 'Kysymyksiä, kokemuksia paneeleista ja ideoita jatkoon.',
+    },
+  ]}
+>
+
+Kolmella paneeliperheellä on tällä hetkellä täysi laitteistotuki, ja paneelien omistajat ovat vahvistaneet kolmen muun perheen toimivuuden. Yksi Shelly Wall Display X2i on testattu, ja Shelly Wall Display -perheen muut mallit on dokumentoitu. Jokaisen seinälle sopivan Android-paneelin lisääminen luetteloon vaatii oikeita laitteita oikeissa kodeissa. Siinä sinä voit auttaa.
+
+</Tiles>
+
+<Tiles
+  title="Lue lisää"
+  links={[
+    {
+      title: 'Aloitusopas',
+      href: '/fi/start/getting-started/',
+      text: 'Neljä vaihetta tyhjästä paneelista seinällä näkyvään kojelautaan.',
+    },
+    {
+      title: 'Toimintaperiaate',
+      href: '/fi/start/what-it-is/',
+      text: 'Mitä asennetaan paneeliin ja mikä jää Home Assistantiin.',
+    },
+    {
+      title: 'Laitteisto',
+      href: '/fi/hardware/',
+      text: 'Kaikki dokumentoidut paneelit, niiden laiteohjelmistot ja erityispiirteet.',
+    },
+    {
+      title: 'Asenna integraatio',
+      href: '/fi/home-assistant/custom-integration/',
+      text: 'Lisää Panel Assistant Marketplacesta.',
+    },
+    {
+      title: 'Asenna USB-yhteydellä',
+      href: '/fi/install/install-over-usb/',
+      text: 'Uusi paneeli, kaapeli ja selain.',
+    },
+    {
+      title: 'Vianmääritys',
+      href: '/fi/manage/troubleshooting/',
+      text: 'Yleisimmät ongelmat ja mistä kannattaa aloittaa.',
+    },
+  ]}
+/>
+
+<Split title="Maksuton, avoin ja omasi">
+
+Kaikki on maksutonta avoimen lähdekoodin ohjelmistoa sallivilla lisensseillä. Et tarvitse käyttäjätiliä, pilvipalvelua tai tilausta. Sen kehitti Home Assistant -käyttäjä, joka halusi seinäpaneeliensa toimivan laitteiston lupaamalla tavalla. Hän jakoi sen, jotta sinunkin paneelisi toimivat niin.
+
+Projekti kuuluu sitä käyttävälle ja kehittävälle yhteisölle. Muutokset yhdistetään tekijöidensä nimissä, ja ansio annetaan heille.
+
+</Split>
+
+<div class="not-content pa-legal">
+  Kuvakkeessa käytetty Home Assistant -tunnus on Home Assistant -projektin omaisuutta, eikä tämän
+  projektin lisenssi kata sitä. Panel Assistant on itsenäinen projekti. Se ei ole sidoksissa Home
+  Assistantiin eikä Open Home Foundationiin, eivätkä ne ole antaneet sille hyväksyntäänsä. Kaikki
+  tuotenimet, tavaramerkit ja rekisteröidyt tavaramerkit kuuluvat omistajilleen.
+</div>

@@ -1,0 +1,93 @@
+---
+title: 面板硬件
+description: Android 面板的硬件资料和用户报告，说明各型号的证据来源与安装限制。
+sidebar:
+  label: 概览
+  order: 0
+---
+
+import HardwareTable from '../../../../components/HardwareTable.astro';
+
+这些页面记录各款墙面面板搭载的硬件及其控制方式，包括 SoC、LED 控制、传感器、按钮、NFC、Zigbee、继电器，以及取得 adb 和 root 访问权限的途径。随设备提供的公开文档极少，因此这些资料来自实机（已取得 root 权限的设备、使用 `userdebug` 构建并可通过 `adb root` 访问的设备，或通过 adb 查看未取得 root 权限的设备）、报告者提供的诊断信息和固件分析。各面板页面会说明其资料依据哪些来源。
+
+兼容面板准备就绪后，Home Assistant 可安装、更新和修复面板应用。部分 [Sonoff NSPanel Pro](/zh-hans/hardware/panels/sonoff/#获取-adb-和-root-访问权限) 固件隐藏了调试开关。在 [Tuya TPA10](/zh-hans/hardware/panels/tuya/tpa10/#webview请先更新) 上实测的 `2.6.8-beta.33` 固件中，原厂 WebView 版本过旧，无法运行当前的 Home Assistant 仪表盘，需要手动更新。请查阅各型号页面，了解对应的固件要求。[Echo Show 5 用户报告](/zh-hans/hardware/panels/amazon/echo-show-5-gen2/) 仅涉及一台已运行 LineageOS 的设备，没有提供适用于 Fire OS 的安装途径。
+
+如果列表中没有你的面板，可先了解[设备配置文件](/zh-hans/reference/profiles/)。通过配置文件即可描述面板硬件，无需构建软件。如果面板带有摄像头，但摄像头卡片没有提供该摄像头，请参阅[社区配置文件](/zh-hans/reference/profiles/community/)，并明确标记所有未经验证的硬件信息。
+
+## 面板
+
+<HardwareTable />
+
+`support` 列中的 full 表示完整支持，项目已在自身运行的设备上验证硬件配置文件。preliminary 表示初步支持，项目已检查自身运行的设备，配置文件仍处于试验阶段。community-tested 表示经社区测试，有用户在该型号上运行 Panel Assistant。owner report only 表示仅有一份针对所述配置的用户报告，项目尚未验证。untested 表示尚未实机测试，内置配置文件已匹配或预计会匹配。research 表示已有固件和文档分析。
+
+:::tip
+修改已取得 root 权限的 Tuya TPA10 或 Electron WF1589T 的固件前，请阅读[固件备份与恢复](/zh-hans/hardware/guides/firmware-backup-and-restore/)。这些 Rockchip 面板使用 `adb reboot loader` 和 `rkdeveloptool`，无需使用常见的 Android 按键组合。本指南不适用于 Shelly 系列、未取得 root 权限的面板或尚未查明硬件特性的设备，目前也未记录可直接执行写入操作的 Maskrom 恢复流程。
+:::
+
+## 指南和工具
+
+- [获取 adb 和 root 访问权限](/zh-hans/hardware/guides/root-access/)概述了访问方式，并提供各型号的操作链接。
+- [更新系统 WebView](/zh-hans/hardware/guides/update-the-webview/)介绍这些面板首次运行时最常见的故障，并列出各型号的原厂版本和已验证可用的替代版本。
+- [固件备份与恢复](/zh-hans/hardware/guides/firmware-backup-and-restore/)说明如何通过网络备份分区，以及如何在 Loader 模式下恢复已取得 root 权限的 Rockchip 面板。
+- [固件](/zh-hans/hardware/firmware/)提供 Sonoff NSPanel Pro 固件索引和刷写流程。
+- [第三方工具](/zh-hans/hardware/tools/)列出这些页面所依赖的全部外部工具及各自用途。
+
+## 调查方法
+
+- **实际芯片。** 从 `/sys/bus/i2c/devices/*/name` 读取已绑定的 I²C 设备，避免把 `…/drivers/` 中的驱动当作实际设备。Rockchip 的板级支持包编译进了数百个可选驱动，因此 `drivers/` 列表会严重高估实际搭载的设备。
+- **通信接口。** 查看 `pm list features` 的结果（`nfc`、`consumerir`、`bluetooth`、`ethernet` 等）及 `/dev` 下的节点。
+- **Android 提供的传感器。** 查看 `dumpsys sensorservice` 的结果。
+- **控制接口。** 查看 `/sys/class/leds`、`/dev` 和各 LED 节点的属性。有些面板会提供自身信息，例如 TPA10 的 `avsux_info` 和 `avsux_firmware`。
+
+欢迎提供更正或补充其他面板的资料。
+
+`Native` 导航栏模式按配置文件启用，与厂商无关。内置的 WF1589T 配置文件声明了该模式，因为已经验证了该固件的 Android 导航栏。确认其他面板的系统导航栏后，也可在其配置文件中启用该模式。
+
+<a id="performance-comparison"></a>
+
+## 性能对比
+
+获得完整支持的面板中，有三款的性能层次分明。**Sonoff NSPanel Pro (PX30)** 属于入门级，**Tuya TPA10 (rk3566)** 属于中档，**Electron WF1589T (rk3576)** 性能最强。设计仪表盘时首先考虑屏幕尺寸和形状，而对于 2 GB 的面板，RAM 是主要瓶颈。各项数据来自面板应用自己的性能报告和设备规格。
+
+### 规格对比
+
+<div lang="en">
+
+|         | NSPanel Pro (PX30)               | TPA10 (rk3566)                                               | WF1589T (rk3576)                                                                                                                                 |
+| ------- | -------------------------------- | ------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| CPU     | 4× Cortex-A35 at 1.5 GHz         | 4× Cortex-A55 at 1.8 GHz                                     | 4× A72 at 2.1 GHz plus 4× A53 at 1.9 GHz                                                                                                         |
+| RAM     | 2 GB                             | 2 GB                                                         | 4 GB                                                                                                                                             |
+| GPU     | Mali-G31                         | Mali-G52 (2EE)                                               | Mali-G52 (MC3)                                                                                                                                   |
+| Display | 480×480 **square**, about 4 in   | 1920×1200 16:10, about 10.1 in, about 226 ppi                | 1920×1200 16:10, about 10.1 in, about 226 ppi                                                                                                    |
+| Refresh | 60 Hz                            | 56 Hz                                                        | 60 Hz                                                                                                                                            |
+| Layout  | base logical 160 dpi, 480×480 dp | base logical 240 dpi; 212 recommended                        | base logical 160 dpi, 1920×1200 dp, so the UI is tiny until you [raise the density](/zh-hans/hardware/panels/electron/wf1589t/#显示密度提高密度) |
+| Camera  | none                             | GC05A2, `Facing: Back`; H.264 via `OMX.rk.video_encoder.avc` | GC05A2, `Facing: Front`; H.264 via `c2.rk.avc.encoder`                                                                                           |
+| Class   | entry level                      | mid-range                                                    | high                                                                                                                                             |
+
+</div>
+
+### 实机运行快照
+
+以下数据仅供参考，记录了各面板在各自实际负载下的表现，未经受控基准测试。
+
+<div lang="en">
+
+|                | PX30 (mostly idle)        | WF1589T (active dashboard)   |
+| -------------- | ------------------------- | ---------------------------- |
+| CPU            | 9 %                       | 29 %                         |
+| Clock          | 408 MHz (of 1512)         | big cores 1608 MHz (of 2112) |
+| RAM used       | 508 / 1960 MB             | 2265 / 3897 MB               |
+| Temperature    | 49 °C                     | 63 °C                        |
+| Responsiveness | smooth, main thread 3.6 % | smooth, main thread 25.9 %   |
+
+</div>
+
+TPA10 的 CPU 表现介于两者之间。
+
+## 实际部署
+
+- **屏幕尺寸和形状是首要的设计约束。** NSPanel Pro 86P 的屏幕为 480×480 的正方形（出厂密度下为 480×480 dp），适合采用一个窄列的布局。NSPanel Pro 120P 配备 750×1334 的竖屏，也支持横屏。TPA10 的 10.1 英寸 1920×1200 屏幕有足够空间容纳多列仪表盘。WF1589T 的出厂基础逻辑密度偏低，调高前界面会显得很小。请根据面板以 dp 计的可用布局空间及宽高比设计仪表盘，避免只看物理像素数。Android 的基础逻辑 DPI 是布局设置，与物理 PPI 是不同的概念。
+- **在配备 2 GB 内存的面板（PX30、TPA10）上，RAM 是主要瓶颈。** 仪表盘所用的 WebView、Android 和后台应用共用约 2 GB 内存。卡片太多、图片过大、历史图表跨度太长，或自定义卡片开销太高，都会引发 WebView 重新加载和界面卡顿。WF1589T 的 4 GB 内存能大幅缓解这一压力。
+- **在这三款面板中，NSPanel Pro 的 CPU（Cortex-A35）最慢。** 与 A55 或 A72 设备相比，它的过渡效果和动画明显更慢。请为它选用尽可能精简的仪表盘。
+- **使用内置渲染器时，先筛选订阅的 Home Assistant 实体，再考虑简化仪表盘或更换面板。** 自动学习仪表盘所用的实体后，可阻止无关的状态传给 WebView，同时保持面板原有的 Home Assistant 连接。请参阅[性能调优](/zh-hans/manage/performance/)。
+- **面板应用会测量剩余的性能瓶颈。** 仪表盘响应时间、意外重新加载、CPU 频率和降频、内存压力、资源占用最高的进程以及 WebView 渲染指标，有助于区分硬件限制、仪表盘负载过重和数据量过大。

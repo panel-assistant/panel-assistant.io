@@ -82,20 +82,15 @@ sourceCommit: e919a9dd655eb7095993ae5e1e3b5dbe7af600c4
 <img class="light:sl-hidden" src="/screenshots/ha-authorize-dark.png" width="580" height="354" alt="Home Assistant 等待你在面板上勾选“始终允许使用这台计算机进行调试”并点按“允许”；随后会自动继续">
 <img class="dark:sl-hidden" src="/screenshots/ha-authorize-light.png" width="580" height="354" alt="Home Assistant 等待你在面板上勾选“始终允许使用这台计算机进行调试”并点按“允许”；随后会自动继续">
 </figure>
-<figure>
-<figcaption><span>5</span> 打开面板的设置页面</figcaption>
-<img class="light:sl-hidden" src="/screenshots/ha-done-dark.png" width="580" height="248" alt="Home Assistant 提供面板的设置页面，并要求完成设置后返回并选择“完成”">
-<img class="dark:sl-hidden" src="/screenshots/ha-done-light.png" width="580" height="248" alt="Home Assistant 提供面板的设置页面，并要求完成设置后返回并选择“完成”">
-</figure>
 </div>
 
 如果面板询问是否允许调试，请勾选**始终允许使用这台计算机进行调试**，并在面板上点按**允许**；Home Assistant 会自行继续。然后确认安装。
 
-无论采用哪种方式，向导都会处理复杂的部分。它会检查面板上已有的内容，安装面板应用的当前版本，启动应用并确认运行正常。如果面板已经运行此应用，就直接接入，而不会重新安装。面板会识别自身型号并加载匹配的硬件配置文件，让屏幕、按钮、LED 和传感器在 Home Assistant 中即刻可用。参见 [添加面板](/zh-hans/install/installing-ha-paneld/)。
+两种安装程序都会检查面板上已有的内容。全新安装时，安装程序会安装所选发布版本，启动应用并检查应用是否响应。网络安装程序可以接入已在运行应用的面板，无需重新安装应用。如果应用识别出面板型号，就可以加载匹配的硬件配置文件。参见 [添加面板](/zh-hans/install/installing-ha-paneld/)。
 
 ## 4. 在面板自身的向导中完成设置
 
-接下来是面板自身的设置向导。它由面板提供，在计算机的浏览器中打开，而不是显示在面板屏幕上。网络安装完成后，Home Assistant 会显示**完成此面板的设置**：打开面板的设置页面，完成其中的步骤，然后返回 Home Assistant 并选择**完成**。USB 安装完成后，安装程序窗口会直接进入向导。由于向导由面板提供，只有与面板位于同一网络的浏览器才能加载它。
+如果面板仍需设置，可以在面板屏幕上完成，也可以通过与面板处于同一网络的浏览器打开面板设置页面。网络安装后，Home Assistant 会提供设置链接，通常在面板报告设置完成后自动继续。如果 Home Assistant 要求再次检查，请在完成设置后回到 Home Assistant 选择**提交**。通过 USB 安装后，请按照安装程序窗口中的设置指引操作。
 
 向导会要求为面板命名，让面板登录 Home Assistant，并询问要显示哪个仪表盘以及面板所在的区域。面板会以你登录时使用的 Home Assistant 账户连接，因此，如果浏览器已以你的身份登录，面板也可能以你的身份连接；如果希望面板使用独立账户，请改用该账户登录。启用实体筛选后，面板只加载该仪表盘使用的实体，从而保持快速响应。请参阅 [连接面板](/zh-hans/home-assistant/connect-a-panel/)。
 
@@ -104,8 +99,8 @@ sourceCommit: e919a9dd655eb7095993ae5e1e3b5dbe7af600c4
 <div class="pa-steps pa-steps--panel" role="region" aria-label="面板设置向导的详细步骤" tabindex="0">
 <figure>
 <figcaption><span>1</span> 为面板命名</figcaption>
-<img class="light:sl-hidden" src="/screenshots/panel-setup-name-dark.png" width="524" height="702" alt="面板设置向导要求输入面板 ID 和友好名称，并预览 Home Assistant 将使用的实体名称">
-<img class="dark:sl-hidden" src="/screenshots/panel-setup-name-light.png" width="524" height="702" alt="面板设置向导要求输入面板 ID 和友好名称，并预览 Home Assistant 将使用的实体名称">
+<img class="light:sl-hidden" src="/screenshots/panel-setup-name-dark.png" width="524" height="702" alt="“为此面板命名”步骤，包含面板 ID 和友好名称字段以及实体 ID 示例">
+<img class="dark:sl-hidden" src="/screenshots/panel-setup-name-light.png" width="524" height="702" alt="“为此面板命名”步骤，包含面板 ID 和友好名称字段以及实体 ID 示例">
 </figure>
 <figure>
 <figcaption><span>2</span> 登录 Home Assistant</figcaption>

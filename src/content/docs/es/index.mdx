@@ -43,9 +43,9 @@ Poner en marcha un panel Android suele requerir herramientas de desarrollo en el
 
 **Instalar, actualizar y reparar, todo en un mismo sitio.** Añade un panel desde Ajustes, igual que cualquier otro dispositivo. Instala cada actualización desde la entidad de actualización del panel. Cuando algo necesita tu atención, Home Assistant crea una reparación que identifica el panel y te indica qué hacer.
 
-**Nada que instalar en tu ordenador.** Sin herramientas de desarrollo de Android ni línea de comandos. La instalación USB se ejecuta desde Home Assistant en Chrome o Edge, y para instalar por red solo necesitas la dirección del panel. Lo único que haces en el propio panel es activar la depuración en sus Ajustes; la [página de hardware de tu modelo](/es/hardware/) muestra dónde está ese interruptor. Algunos paneles complican ese primer paso: ciertos firmwares del [Sonoff NSPanel Pro](/es/hardware/panels/sonoff/#obtener-acceso-adb-y-root) ocultan el interruptor, y el [Tuya TPA10](/es/hardware/panels/tuya/tpa10/#webview-actualiza-esto-primero) necesita que sustituyas su WebView manualmente una vez. Ambos casos todavía pueden requerir un ordenador; sus páginas explican cómo hacerlo.
+**Instala desde el navegador.** La instalación por USB se ejecuta desde Home Assistant en Chrome o Edge. La instalación por red usa la dirección del panel. La [página de hardware de tu modelo](/es/hardware/) explica cómo activar la depuración y qué más debes preparar. Algunas versiones del firmware del [Sonoff NSPanel Pro](/es/hardware/panels/sonoff/#obtener-acceso-adb-y-root) ocultan el interruptor de depuración. Con el firmware `2.6.8-beta.33` que probamos en el [Tuya TPA10](/es/hardware/panels/tuya/tpa10/#webview-actualiza-esto-primero), el WebView de fábrica es demasiado antiguo para un panel de control actual de Home Assistant y hay que actualizarlo manualmente. Estos preparativos pueden requerir un ordenador.
 
-**El mismo resultado, siempre.** Es seguro repetir una instalación interrumpida: comprueba lo que ya ha ocurrido en el panel antes de cambiar nada y continúa desde ahí. Cada actualización llega de la misma forma, a través de Panel Assistant, que primero respalda los ajustes del panel y después confirma que vuelve a funcionar correctamente.
+**Comprobaciones antes de instalar y actualizar.** Panel Assistant comprueba si ya hay una aplicación instalada antes de instalar. Antes de actualizar, intenta hacer una copia de seguridad de los ajustes del panel. Después comprueba si el panel vuelve a estar disponible con la versión seleccionada.
 
 </Split>
 
@@ -64,7 +64,7 @@ Poner en marcha un panel Android suele requerir herramientas de desarrollo en el
     {
       icon: 'shield',
       title: 'Instalación segura',
-      text: 'Comprueba todo antes de cambiar nada, se niega a sobrescribir lo que no debe y, si se interrumpe, continúa donde lo dejó.',
+      text: 'Puede adoptar por red una aplicación que ya se está ejecutando en el panel y comprueba la compilación instalada antes de una instalación por USB.',
     },
     {
       icon: 'chip',

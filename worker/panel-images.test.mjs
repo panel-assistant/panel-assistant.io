@@ -167,21 +167,49 @@ test('hardware fallback HTML cannot retain a conditional static response or stal
   }
 });
 
-test('every address that carries picture slots is routed to the Worker before the static page', () => {
+test('every address with picture slots receives the live image HTTP response', async () => {
   const config = readFileSync(new URL('./wrangler.jsonc', import.meta.url), 'utf8');
   const routed = [...config.matchAll(/"(\/[^"]*)\*"/g)].map((match) => match[1]);
-  for (const locale of ['', '/de', '/es', '/fr', '/it', '/nl', '/pl', '/uk', '/zh-hans'])
-    for (const path of [
-      '/hardware/',
-      '/hardware/panels/meta/portal-go/',
-      '/install/supported-panels/',
-    ]) {
-      assert.equal(hasPanelImages(locale + path), true, locale + path);
+  const locales = [
+    '',
+    '/de',
+    '/es',
+    '/fr',
+    '/it',
+    '/nl',
+    '/pl',
+    '/uk',
+    '/zh-hans',
+    '/sv',
+    '/da',
+    '/pt-pt',
+    '/nb',
+    '/ro',
+    '/hu',
+    '/zh-hant',
+    '/fi',
+  ];
+  const pages = ['/hardware/', '/hardware/panels/meta/portal-go/', '/install/supported-panels/'];
+  const env = {
+    ASSETS: {
+      fetch: async () =>
+        new Response('<main>Built slots</main>', {
+          headers: { 'content-type': 'text/html' },
+        }),
+    },
+  };
+  for (const locale of locales) {
+    for (const path of pages) {
+      const address = locale + path;
+      const response = await handlePanelImages(new Request(`https://example.com${address}`), env);
+      assert.equal(response?.status, 200, address);
+      assert.equal(response.headers.get('cache-control'), 'no-store', address);
       assert.ok(
-        routed.some((prefix) => (locale + path).startsWith(prefix)),
-        `${locale + path} is served without its pictures`,
+        routed.some((prefix) => address.startsWith(prefix)),
+        `${address} is served without its pictures`,
       );
     }
+  }
 });
 
 test('a list picture is the published icon when the model has one', async () => {

@@ -11,6 +11,8 @@ sourceCommit: 3c2d618c24d3ddd2baf1868792ee3e46ad57f8de
 
 原版 NSPanel Pro 系列有两款外形不同的面板：**[86P](/zh-hans/hardware/panels/sonoff/nspanel-pro-86p/)** 和 **[120P](/zh-hans/hardware/panels/sonoff/nspanel-pro-120p/)**，分别以欧洲 86 mm 和 120 mm 墙盒命名。两者都内置 **Zigbee 3.0 协调器**，没有 NFC 或红外，是完整支持面板中 CPU 性能最低的产品。本页记录的内容（root 流程、WebView、LED、传感器、Zigbee 网关）几乎全部共用；各版本页面仅列出自身规格和少量差异。本页主要依据运行中的 **86P** 实机逆向分析（Android 8.1、已 root、工具箱 `su`），标注处另已在 120P 实机验证。
 
+**[NSPanel Pro Gen2 86](/zh-hans/hardware/panels/sonoff/nspanel-pro-gen2-86/)** 是采用相同平台和固件版本线的双继电器型号（RK3326-**S**、双继电器、EFR32**MG24**）。它运行 Android 11，原版型号运行 Android 8.1。从 1.0.5 版开始，面板应用提供专用的 NSPanel Pro Gen2 配置文件，可控制两个继电器。感谢机主 fxsml 提供两台设备的硬件信息。
+
 ## 其他销售名称
 
 Sonoff NSPanel Pro 86、NSPanel Pro 120、NSPanel Pro 86P、NSPanel Pro 120P、NSPanel120P、NSPanel Pro Gen1、px30_evb、SN_3326S、SN-RKPX30-NSP-01、nspanel-pro、nspanel-pro-ver120。不要与 NSPanel Pro Gen2 或 Tuya S6E、T6E 主板混淆，它们属于不同硬件。
@@ -191,7 +193,7 @@ NSPanel Pro 内置 **Silicon Labs EFR32 Zigbee 3.0 无线模块**，位于 UART 
 
 明确开启 Zigbee 路由器开关，即使厂商网关已运行，也会请求 Repeater 模式，因此在 ZHA 或 Zigbee2MQTT 协调器允许加入时开启它，相当于重新尝试加入，不会启动第二个网关监督进程。
 
-设置选项卡在 Zigbee 路由器开关正下方显示**请求加入**操作；开关仍是唯一的开启和关闭控件。在 ZHA 或 Zigbee2MQTT 中允许加入，然后请求加入并确认允许加入已开放。此操作重新声明 Repeater 模式，开始新的 15 分钟宽限期并轮询健康状态；不会重启面板。路由器停用、已加入或最近请求后正在冷却时，按钮不可用。
+设置选项卡在 Zigbee 路由器开关正下方显示**请求加入**操作；开关仍是唯一的开启和关闭控件。在 ZHA 或 Zigbee2MQTT 中允许加入，然后请求加入并确认允许加入已开放。此操作重新声明 Repeater 模式，开始新的 15 分钟宽限期并轮询健康状态；不会重启面板。在 Panel Assistant 1.1 中，此操作在 4.x 固件上还会请求网关搜索你的网络，而路由器开关不会触发此搜索，因此请使用**请求加入**让运行 4.x 固件的面板加入网络。路由器停用、已加入或最近请求后正在冷却时，按钮不可用。
 
 宽限期后，已启用但仍未加入的网关会在仪表盘和安装选项卡产生持续警告，链接至上述设置操作。不要让它保持此状态，因为重复加入尝试可能消耗大量 CPU。请让面板作为路由器加入，或关闭 Zigbee 路由器开关。
 

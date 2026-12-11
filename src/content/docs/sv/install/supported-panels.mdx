@@ -1,0 +1,48 @@
+---
+title: Välj en panel
+description: Kontrollera hårdvarukraven och jämför stödet för olika paneler, från modeller vi har testat till enskilda ägares rapporter.
+---
+
+import SupportedPanels from '../../../../components/SupportedPanels.astro';
+
+<div lang="en">
+  **Panel Assistant runs on ARM Android wall panels with Android 8.0 or newer and debugging
+  access.** You do not need to find your model on a list first: install it, and the Home Assistant
+  dashboard, screen brightness and screen-off, audio and the panel's standard sensors arrive in Home
+  Assistant straight away.
+</div>
+
+Var och en av modellerna nedan har en egen [hårdvarusida](/sv/hardware/) med sådant du bör kontrollera före köpet. Om det finns en profil för modellen eller familjen ger den åtkomst till panelens särskilda hårdvara, till exempel lysdioder, knappar, reläer, kamera, mikrofoner och klimatsensorer.
+
+## Panelstöd och ägarrapporter
+
+<SupportedPanels />
+
+Varje stapel visar hur säkra vi är på panelstödet. Stapeln fylls och blir grönare ju bättre underlag vi har. Vi är säkrast på paneler som vi har undersökt på ett eget exemplar, särskilt när tillverkarens firmware låter Panel Assistant komma åt panelen. För andra modeller bedömer vi stödet utifrån tillverkarens firmware och dokumentation, eventuell gemensam plattform med en panel vi har undersökt och rapporter från ägare som kör Panel Assistant. En äldre Android-version som vi inte har undersökt minskar tillförlitligheten. Håll pekaren över en panel eller öppna den för att se vad bedömningen bygger på.
+
+Flera paneler har samma hårdvara men säljs under olika varumärken. Alla märkesnamn visas och länkar till samma sida för hårdvaran.
+
+<a id="every-other-android-panel"></a>
+
+## Övriga Android-paneler
+
+<div lang="en">
+  **A panel that is not named here is still a supported panel.** Panel Assistant does not need to
+  recognise your hardware to run on it. Any panel that meets the requirements below starts on the
+  Generic profile, which gives you the dashboard on the screen, brightness and screen-off, audio,
+  navigation, and the standard Android sensors such as light and proximity, all as entities on the
+  panel's own device in Home Assistant.
+</div>
+
+En modellprofil lägger till den hårdvara som är särskild för modellen. Många paneler har ingen sådan hårdvara, och många ägare behöver den aldrig. För dem innehåller Generic alla funktioner.
+
+## Krav på panelen
+
+- **Android 8.0 eller senare på ARM.** Publicerade versioner stöder `arm64-v8a` och `armeabi-v7a`.
+- **Utvecklaralternativ.** Installationsprogrammet använder Androids felsökningsgränssnitt, som går att aktivera på nästan alla paneler.
+- **En WebView i systemet.** Tillverkarna levererar ofta en föråldrad webbläsarmotor. Panelappen kontrollerar den. Se [Förbered panelen](/sv/install/prepare-a-panel/) för hur du uppdaterar den på din panel.
+- **Root, bara för vissa extrafunktioner.** Vissa funktioner kräver root på vissa modeller. På respektive hårdvarusida står vilka de är och hur du får rootåtkomst.
+
+## Saknas modellen i listan?
+
+Hårdvarustödet bygger på data. För att lägga till en panel skriver du en profil utan att behöva bygga en ny appversion. Snabbaste sättet att få en profil för just din modell är att berätta om den. Ange modellen och vad som hände i [ärendelistan](https://github.com/panel-assistant/android/issues). Om du vill skriva en profil själv beskriver [profildokumentationen](/sv/reference/profiles/) vad den ska innehålla. Varje rapport hjälper oss att få fler paneler på sidan, oavsett om det fungerade eller inte.

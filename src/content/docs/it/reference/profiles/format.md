@@ -112,7 +112,7 @@ La versione dello schema appartiene a ha-paneld. Gli autori non devono increment
 | `match.any`                | Obbligatorio | Lista di massimo 64 oggetti gruppo. Un profilo non fallback richiede almeno un gruppo; Generic integrato può usare una lista vuota.       |
 | `match.any[].priority`     | Obbligatorio | Intero da 0 a 1000; specificità del ramo usata prima della priorità del profilo.                                                          |
 | `match.any[].all`          | Obbligatorio | Lista di 1–8 oggetti predicato.                                                                                                           |
-| `match.any[].all[].field`  | Obbligatorio | `model`, `device` o `product_version`.                                                                                                    |
+| `match.any[].all[].field`  | Obbligatorio | `model`, `device`, `product_version` o `build_display`.                                                                                   |
 | `match.any[].all[].op`     | Obbligatorio | `equals`, `starts_with` o `contains`.                                                                                                     |
 | `match.any[].all[].values` | Obbligatorio | Lista di 1–32 stringhe minuscole non vuote né di soli spazi; ciascuna massimo 100 caratteri e senza controlli C0 o DEL.                   |
 
@@ -249,7 +249,7 @@ Non ampliare preventivamente i requisiti. Richiedere un driver privilegiato inut
 
 ## Regole di corrispondenza
 
-Le regole operano solo sui dati immutabili `model`, `device` e `product_version` esposti da ha-paneld. Una lista `match.any` è OR; i predicati nella lista `all` di un gruppo sono AND. I predicati supportano `equals`, `starts_with` e `contains` su valori attesi minuscoli, mai espressioni regolari.
+Le regole operano solo sui dati immutabili `model`, `device`, `product_version` e `build_display` esposti da ha-paneld. Una lista `match.any` è OR; i predicati nella lista `all` di un gruppo sono AND. I predicati supportano `equals`, `starts_with` e `contains` su valori attesi minuscoli, mai espressioni regolari.
 
 Ogni gruppo ha una `priority` di ramo da 0 a 1000. Vince il profilo integrato corrispondente con la priorità più alta del gruppo corrispondente; `match.priority` a livello profilo risolve le parità residue, e una parità esatta ripiega in sicurezza su Generic. Usa priorità di gruppo più alte per identità prodotto esatte e più basse per fallback di compatibilità ampi. Una regola che corrisponde solo a `px30`, `rk3326`, `rk3566`, `rk3576` o a un nome di riferimento altrettanto riutilizzato non è una prova sufficiente per controlli hardware specifici.
 

@@ -81,20 +81,15 @@ If the panel is already on the wall, all Home Assistant needs is its address.
 <img class="light:sl-hidden" src="/screenshots/ha-authorize-dark.png" width="580" height="354" alt="Home Assistant waiting for you to tick Always allow from this computer and tap Allow on the panel; it carries on automatically">
 <img class="dark:sl-hidden" src="/screenshots/ha-authorize-light.png" width="580" height="354" alt="Home Assistant waiting for you to tick Always allow from this computer and tap Allow on the panel; it carries on automatically">
 </figure>
-<figure>
-<figcaption><span>5</span> Open the panel's setup page</figcaption>
-<img class="light:sl-hidden" src="/screenshots/ha-done-dark.png" width="580" height="248" alt="Home Assistant offering the panel’s setup page and asking you to return and select Done after finishing it">
-<img class="dark:sl-hidden" src="/screenshots/ha-done-light.png" width="580" height="248" alt="Home Assistant offering the panel’s setup page and asking you to return and select Done after finishing it">
-</figure>
 </div>
 
 If the panel asks whether to allow debugging, tick **Always allow from this computer** and tap **Allow** on the panel; Home Assistant carries on by itself. Then confirm the install.
 
-Either way, the wizard takes care of the messy part. It checks what is already on the panel, installs the current release of the panel app, starts it and confirms it is healthy. A panel that already runs the app is adopted, not reinstalled. The panel recognises its own model and loads the matching hardware profile, so its screen, buttons, LEDs and sensors arrive in Home Assistant ready to use. See [Add a panel](/install/installing-ha-paneld/).
+Both installers check what is already on the panel. On a fresh install, the installer installs the selected release, starts the app and checks that it responds. The network installer can connect a panel that already runs the app without reinstalling it. When the app recognises the model, it can load a matching hardware profile. See [Add a panel](/install/installing-ha-paneld/).
 
 ## 4. Finish in the panel's setup wizard
 
-Next comes the panel's own setup wizard. It is served by the panel and opens in your browser on the computer, not on the panel's screen. After a network install, Home Assistant shows **Finish setting up this panel**: open the panel’s setup page, finish the steps there, then return to Home Assistant and select **Done**. After a USB install, the installer window moves straight on to the wizard. Because the panel serves it, it only loads in a browser on the same network as the panel.
+If the panel still needs setup, finish it on the panel's screen or open its setup page in a browser on the same network as the panel. After a network install, Home Assistant offers a setup link and usually continues when the panel reports that setup is complete. If Home Assistant asks you to check again, select **Submit** there after you finish. After a USB install, follow the setup instructions in the installer window.
 
 The wizard asks for a name for the panel, signs the panel in to Home Assistant, and asks which dashboard to show and which area the panel is in. The panel connects as whichever Home Assistant account you sign in with, so if your browser is signed in as you, the panel may connect as you; to keep the panel on its own account, sign in as that account instead. With entity filtering on, the panel loads only the entities that dashboard uses, which is what keeps it fast. See [Connect a panel](/home-assistant/connect-a-panel/).
 
@@ -103,8 +98,8 @@ Setup can finish even when the panel's browser engine is too old to show a curre
 <div class="pa-steps pa-steps--panel" role="region" aria-label="The panel setup wizard, step by step" tabindex="0">
 <figure>
 <figcaption><span>1</span> Name the panel</figcaption>
-<img class="light:sl-hidden" src="/screenshots/panel-setup-name-dark.png" width="524" height="702" alt="The panel's setup wizard asking for a panel ID and friendly name, with a preview of the entity names Home Assistant will use">
-<img class="dark:sl-hidden" src="/screenshots/panel-setup-name-light.png" width="524" height="702" alt="The panel's setup wizard asking for a panel ID and friendly name, with a preview of the entity names Home Assistant will use">
+<img class="light:sl-hidden" src="/screenshots/panel-setup-name-dark.png" width="524" height="702" alt="The Name this panel step, with Panel ID and Friendly Name fields and example entity IDs">
+<img class="dark:sl-hidden" src="/screenshots/panel-setup-name-light.png" width="524" height="702" alt="The Name this panel step, with Panel ID and Friendly Name fields and example entity IDs">
 </figure>
 <figure>
 <figcaption><span>2</span> Sign in to Home Assistant</figcaption>

@@ -1,0 +1,396 @@
+---
+title: Shelly Wall Display
+description: Oplysninger om hardwareplatforme, firmwarekanaler, WebView, sensorer og adgang på Shelly Wall Display-serien med målinger på X2i og rapporter fra XL-ejere.
+vendor: Shelly
+panelIndex: true
+sourceCommit: 8c7d72f1542ef68fa4ee7ee5cb4e71d20153e850
+sidebar:
+  label: Oversigt
+  order: 0
+---
+
+:::note
+**[X2i](/da/hardware/panels/shelly/wall-display-x2i/) er undersøgt på en testbænk, og [XL-ejere har indsendt diagnostik og registrerede inputhændelser](/da/hardware/panels/shelly/wall-display-xl/#owner-reported-hardware).** På de enkelte modellers sider kan du se, hvilke oplysninger der er målt, og hvilke funktioner der endnu skal verificeres. Øvrige modeloplysninger stammer fra research. Specifikationer kommer fra Shellys aktuelle produkt- og vidensbasesider. Firmwareadfærd bygger på OTA-analyse, herunder gennemgang af enhedstræet i det nyere partitionsimage, og på den officielle [ændringslog for Wall Display](https://github.com/ShellyGroup/Wall-Display-Changelog). Fra Panel Assistant 1.0 deler X1i, XL og senere modeller på samme firmware en profil, der bygger på det, X2i har vist om Shellys firmware, som beskrevet [nedenfor](#what-the-x2i-means-for-the-rest-of-the-line). De enkelte modellers hardware kontrolleres stadig på selve panelet.
+:::
+
+Shelly sælger fem Wall Display-modeller fordelt på to forskellige hardwareplatforme. Den **oprindelige model** og **X2** bruger den ældre armeabi-v7a-kanal. **X1i**, **X2i** og **XL** bruger den nyere arm64-v8a-kanal. Inden for hver kanal er firmware, OTA-mekanisme, adgang og sikkerhed fælles, og de stemmer også overvejende overens på tværs af de to kanaler. De beskrives samlet her. På den enkelte models side finder du dens specifikationer, alternative navne og foto.
+
+- [Wall Display (oprindelig model)](/da/hardware/panels/shelly/wall-display/): 4 tommer, 480×480, Android 7
+- [Wall Display X2](/da/hardware/panels/shelly/wall-display-x2/): 6,9 tommer, 1440×720, Android 8.1
+- [Wall Display X1i](/da/hardware/panels/shelly/wall-display-x1i/): 4 tommer, 720×720, Android 11
+- [Wall Display X2i](/da/hardware/panels/shelly/wall-display-x2i/): 6,9 tommer, 1440×720, Android 11
+- [Wall Display XL](/da/hardware/panels/shelly/wall-display-xl/): 10,1 tommer, Android 11
+
+:::caution
+**Den oprindelige Wall Display leveres med Android 7.0**, som ligger under den laveste version, Panel Assistant understøtter. X2 kører Android 8.1. X1i, X2i og XL kører Android 11.
+:::
+
+<a id="also-sold-as"></a>
+
+## Sælges også som
+
+Shelly Wall Display, Shelly Wall Display X2, Shelly Wall Display X1i, Shelly Wall Display X2i, Shelly Wall Display XL, SAWD-0A1XX10EU1, SAWD-2A1XX10EU1, firmwarekodenavnene Stargate, Pegasus, Cally, Jenna, Blake, Maverick, Dayna og Atlantis, OTA-kanalerne WallDisplay og WallDisplayV2, enheds-id'erne k400_mt6580_32_n og e500_7731e_32u_o samt startappens pakkenavn cloud.shelly.stargate.
+
+<a id="product-family"></a>
+
+## Produktserie
+
+Firmwarens kodenavne er nyttige ved gennemgang af en OTA-opdatering. Brug salgsnavnet til at identificere modellen.
+
+| Firmwarekodenavn | Salgsnavn                                                                   | Skærm                | Platform                                                                                           | Relæhardware                                                                    |
+| ---------------- | --------------------------------------------------------------------------- | -------------------- | -------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
+| Stargate         | [Wall Display (oprindelig model)](/da/hardware/panels/shelly/wall-display/) | 4 tommer, 480×480    | MT6580, Android 7                                                                                  | 1 udgang                                                                        |
+| Pegasus          | [Wall Display X2](/da/hardware/panels/shelly/wall-display-x2/)              | 6,9 tommer, 1440×720 | SC7731E, Cortex-A7, Android 8.1                                                                    | 1 udgang                                                                        |
+| Cally            | [Wall Display X1i](/da/hardware/panels/shelly/wall-display-x1i/)            | 4 tommer, 720×720    | RK3326-S, Cortex-A35, Android 11                                                                   | Udskiftelig base med 1 udgang som standard. Base med 2 udgange fås som tilbehør |
+| Jenna            | [Wall Display X2i](/da/hardware/panels/shelly/wall-display-x2i/)            | 6,9 tommer, 1440×720 | RK3326-S ifølge Shellys specifikation. Chippen rapporterer RK3326-familien, Cortex-A35, Android 11 | Udskiftelig base med 1 udgang som standard. Base med 2 udgange fås som tilbehør |
+| Blake            | [Wall Display XL](/da/hardware/panels/shelly/wall-display-xl/)              | 10,1 tommer          | RK3566, Cortex-A55, Android 11                                                                     | 1 udgang                                                                        |
+
+:::note
+Shellys firmware nævner også **Maverick**, **Dayna** og **Atlantis**, som ikke svarer til noget produkt, Shelly sælger. Betragt dem som udokumenterede, indtil en af dem kan identificeres på en fysisk enhed.
+:::
+
+:::caution
+Et arkiveret partitionsimage registreret under et varenummer, der ligner XL's, identificerer sig som `Jenna` og beskriver en anden skærmplatform. Imaget dokumenterer sin egen opbygning, men giver ikke pålidelige oplysninger om de modeller, der sælges nu. Brug de officielle modelsider ovenfor som primær kilde. Brug de identifikatorer, enheden selv rapporterer, når du skal identificere et fysisk panel.
+:::
+
+<a id="hardware-platform"></a>
+
+## Hardwareplatform
+
+Wall Display er en **Android-enhed**. Shellys Gen1- og Gen2-kontakter er til sammenligning indlejrede ESP-produkter. Wall Display bruger en specialudviklet Android-startapp ved navn Stargate.
+
+Den oprindelige Wall Display bruger MT6580, X2 bruger SC7731E, X1i og X2i bruger RK3326-S, og XL bruger RK3566. Modellerne kan derfor ikke behandles som én udskiftelig hardwareklasse. De fælles OTA-kanaler viser, hvilke pakker der er kompatible, uden at sige noget om en fælles SoC. Det ældre image retter sig mod et `userdebug`-basisbuild. `adb root` kan derfor være mulig, _hvis_ man får en ADB-forbindelse, men der er ikke verificeret en fremgangsmåde, som brugeren kan benytte. Det nyere image har intet buildfingeraftryk i OTA-metadataene og viser ingen buildtype. En X2i med fabriksfirmware rapporterer et `user`-build, så producenten giver i hvert fald ingen vej til root på den enhed. Se [Adgang](#access-model).
+
+Shelly dokumenterer temperatur- og fugtmåling på den oprindelige model og X2 samt måling af omgivelseslys på den oprindelige model, X2, X1i, X2i og XL. Nærhedsmåling er dokumenteret på X2, X1i og X2i. XL har en bevægelsessensor. På X2i er lys og nærhed almindelige Android-sensorer med Sensortek STK3A5x-komponenter. <span lang="en">on every other model the components and access paths are still unestablished.</span> Antallet af relæer afhænger af model og base. En Android-grænseflade til relæerne, som appen kan bruge, er kun dokumenteret på X2i og fra panelappens version 1.0.7 også på X2.
+
+<a id="home-assistant-dashboards-on-the-vendor-firmware"></a>
+
+## Home Assistant-betjeningspaneler på producentens firmware
+
+<a id="two-modes-firmware-270-and-later"></a>
+
+### To muligheder fra firmware 2.7.0
+
+**Indbygget WebView-browser** (alle modeller). Åbn _Home Assistant_ under _Settings_ (på ældre firmware under _Settings → Network → Home Assistant_). Det åbner en WebView med den konfigurerede Home Assistant-adresse. Fra 2.7.0 er browseren igen fuldt understøttet, og indstillingen _Clear WebView cache_ er tilgængelig.
+
+**En app fra den indbyggede AppStore** (kun nyere enheder med AppStore: Blake, Jenna, Cally, Maverick og Dayna). Apps installeret på den måde bruger systemets WebView og har vist indhold korrekt i situationer, hvor den indbyggede browser havde problemer.
+
+<a id="built-in-browser-by-firmware"></a>
+
+### Den indbyggede browser på tværs af firmwareversioner
+
+| Firmware                | Status                                                         |
+| ----------------------- | -------------------------------------------------------------- |
+| Før 2.3.0               | Funktionen findes ikke                                         |
+| Forhåndsudgave af 2.3.0 | Tilføjet under Settings → Network → Home Assistant             |
+| 2.6.0                   | **Udfaset** på enheder med AppStore til fordel for apps derfra |
+| 2.7.0                   | **Understøttes igen** sideløbende med apps fra AppStore        |
+
+<a id="known-compatibility-issues"></a>
+
+### Kendte kompatibilitetsproblemer
+
+Den indbyggede browser på Wall Display XL havde visnings- og layoutproblemer med Home Assistants brugerflade i 2025.12 og en forhåndsudgave af 2026.1. Se [home-assistant/frontend#28755](https://github.com/home-assistant/frontend/issues/28755) og `#28746` samt [home-assistant/core#162665](https://github.com/home-assistant/core/issues/162665) om kompatibilitet med Core. En app, der brugte systemets WebView på samme enhed, viste indholdet korrekt. Problemet var dermed knyttet til den indbyggede browsers WebView.
+
+### WebView
+
+**Oprindelig Wall Display (`SAWD-0A1XX10EU1`, Android 7).** Fabriksversionen af systemets WebView medfølger ikke i standardpakken til OTA. Shelly udgiver en særskilt ZIP-fil, der installerer `com.google.android.webview` **119.0.6045.194**. En tilsvarende pakke er ikke fundet for de øvrige modeller.
+
+**WallDisplayV2-kanalen (arm64, Android 11).** Standardpakken til OTA indeholder ingen WebView-pakke. Fabriksversionen af WebView kan derfor ikke aflæses fra firmwaren. En X2i med fabriksfirmware 2.5.4 leveres med Chromium 131.0.6778.200, som ligger langt over Panel Assistants minimum og ikke behøver en opdatering. Det er uafklaret, om andre nyere modeller leveres med samme build.
+
+Se [Opdatér systemets WebView](/da/hardware/guides/update-the-webview/).
+
+<a id="access-model"></a>
+
+## Adgang
+
+:::caution
+**Shelly giver ingen root-adgang på Wall Display, men ADB har vist sig at være tilgængelig på tidligere firmware til X2i.** Ingen kendt model tilbyder `su` eller en root-metode til udviklere. Udviklerindstillinger og USB-fejlfinding blev bekræftet via Settings på [tidligere X2i-firmware](/da/hardware/panels/shelly/wall-display-x2i/#unlocking-developer-mode). Enheden accepterede derefter en ADB-forbindelse uden at bede om godkendelse. En ejer har rapporteret, at udviklerindstillingerne ikke kan åbnes på 2.8.4. Se afsnittet om firmware på den side. Når ADB er tilgængelig, kan Panel Assistant installeres og bruges til daglig. De ekstra funktioner nedenfor kræver stadig udvidede rettigheder. Det er ikke afprøvet, om de øvrige nyere modeller kan låses op på samme måde. Det ældre `userdebug`-basisbuild rejser et særskilt spørgsmål, som behandles nedenfor.
+:::
+
+Det meste af det følgende blev fastslået, før nogen Shelly-enhed kunne undersøges fysisk, og beskriver serien som lukket. Hvor X2i afviger, er dens egen side den autoritative kilde for netop X2i.
+
+**Et forbehold, der kun angår ældre hardware.** Den ældre OTA angiver sit målbuild i `META-INF/com/android/metadata`. Med firmware 2.7.3 er det stadig `alps/full_k400_mt6580_32_n/k400_mt6580_32_n:7.0/NRD90M/vXD100008:userdebug/test-keys`. På et `userdebug`-build virker `adb root`, så **hvis** en ADB-forbindelse kan oprettes, bliver root og hjælpetjenesten tilgængelige. Fingeraftrykket gælder enhedens **basisimage for operativsystemet** fra 2022-11-14. OTA-pakken opdaterer kun appen og ændrer ikke det image. Desuden er der ikke verificeret nogen ADB-metode på en fysisk enhed.
+
+**Det gælder ikke den nyere kanal.** WallDisplayV2-pakken angiver ingen buildtype. Den har intet fingeraftryk i `META-INF/com/android/metadata` og indeholder ingen af markørerne `userdebug`, `test-keys`, `release-keys` eller `ro.build.fingerprint` i filer uden for de medfølgende APK'er. Det blev kontrolleret på 2.7.3 uden at gennemgå indholdet af selve APK'erne. Opdateringsscriptet læser kun `ro.build.product` for at logge enheden. Det læser `ro.build.version.incremental` ind i `HW_VERSION` til et betinget trin. `Camera2.apk` installeres kun, hvis værdien begynder med `vBlake`, og der ikke allerede findes en kamerapakke. Ingen af værdierne valideres, <span lang="en">so one ZIP installs on every modern model</span>, og **OTA-pakken til nyere salgsmodeller** angiver ingen buildtype. Shellys egen [redegørelse for sikkerhedsmodellen](https://github.com/ShellyGroup/Wall-Display-Changelog/blob/main/SECURITY_POSTURE.md) er udgivet samme sted som den officielle ændringslog og gælder den nuværende hardwaregeneration. Den oplyser, at produktionsenheder leveres med Android-buildtypen `user`, hvor ADB, udviklerfunktioner og fejlfinding som standard er slået fra.
+
+Et arkiveret **partitionsimage** uden for begge OTA-kanaler til salgsmodellerne identificerer sig som Android 11 `userdebug`. Sammenkædningen af varenummer og kodenavn er upålidelig, og skærmplatformen strider mod de aktuelle produktspecifikationer. Imaget dokumenterer derfor kun sig selv. Betragt den nyere hardware som lukket, indtil en fysisk enhed viser andet.
+
+**Hvad den manglende root-adgang betyder for panelappen**
+
+- Hjælpetjenesten (`hapaneld-helper`) kræver adgang til `/system` med udvidede rettigheder. Uden en ADB-forbindelse med root mangler den adgang, så alle profiler angiver `platform.app_can_su: false`. Om det ældre `userdebug`-basisbuild ændrer det, er fortsat uafklaret.
+- Funktioner, der kræver root, er derfor utilgængelige. På X2i går lysstyrke via Androids egen indstilling, og sensorerne er almindelige Android-sensorer. Panelappen slukker skærmen helt via Shellys lokale API og bruger Androids skærmtimeout som reserve. Panel Assistant installerer, opdaterer og konfigurerer appen via ADB, bl.a. visnings- og tekststørrelse. De funktioner med udvidede rettigheder, som mangler, er genstart og skift tilbage til producentens startapp fra panelet. Android 11 eller nyere kan også levere skærmbilleder og udføre tryk via den aktiverede tilgængelighedstjeneste uden root. Tryk ved fjernstyring er stadig underlagt sikkerhedsindstillingerne.
+- Shelly kan distribuere godkendte apps gennem den nyere indbyggede AppStore. Panelappen er ikke tilgængelig der. På X2i installeres den manuelt, når USB-fejlfinding er gjort tilgængelig via den firmwareafhængige oplåsning ovenfor. Der er stadig ingen bekræftet installationsmetode for ældre enheder.
+- **Adfærden for enhedsejeren afhænger af firmwareversionen.** På X2i med fabriksfirmware 2.5.4 er der hverken en enhedsejer eller en enhedsadministrator. Efter opdatering til 2.7.4 bliver Shellys startapp enhedsejer. Det fjernede ingen funktioner fra Panel Assistant på den enhed. Panel Assistant kunne vælges som startapp uden root på begge firmwareversioner og forblev valgt. Enhedsejeren pålægger ingen begrænsninger for andre apps. På nyere firmware **2.7.4 og senere** er Shellys startapp en beskyttet pakke, og almindelige kommandoer til at deaktivere pakken afvises. Fabriksversion 2.5.4 opførte sig anderledes. Regn ikke med den gamle adfærd under opsætning. Fra 2.8.0 kan nyere modeller vende tilbage til den appversion, enheden blev leveret med. Læs [begrænsningerne ved gendannelse](#returning-to-the-shipped-version) før brug.
+
+<a id="connecting-a-panel-to-a-computer"></a>
+
+## Tilslut et panel til en computer
+
+:::caution
+**Et USB-kabel kan levere strøm til et Wall Display uden at overføre data.** Det skyldes kablet. Panelet lyser i begge tilfælde, så et kabel, der fungerer til data, kan se ud præcis som et, der ikke gør. Hvis panelet aldrig dukker op på computeren, er kablet langt mere sandsynligt som årsag end panelet, driverne eller browseren. Prøv først et andet kabel.
+:::
+
+[X2i](/da/hardware/panels/shelly/wall-display-x2i/) kræver desuden et USB-A-til-USB-C-kabel. Årsagen til, at USB-C til USB-C ikke virker, er beskrevet på modellens side. Om samme begrænsning gælder de øvrige modeller, er ikke afprøvet her.
+
+<a id="built-in-sensors-and-relay"></a>
+
+## Indbyggede sensorer og relæ
+
+Sensorer og relæer varierer efter model. Følgende bygger på firmware og produktsider.
+
+| Komponent                   | Oplysninger                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Temperatur og luftfugtighed | Dokumenteret på den oprindelige model og X2. X1i, X2i og XL har ingen indbygget temperatur- eller fugtsensor. Adgang via Androids API er uverificeret.                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| Omgivelseslys               | Dokumenteret på den oprindelige model, X2, X1i, X2i og XL. Målt på X2i. Diagnostik fra XL-ejere viser også en almindelig Android-lyssensor med aktive målinger. Ikke verificeret på andre modeller.                                                                                                                                                                                                                                                                                                                                                                       |
+| Bevægelse og nærhed         | Nærhed er dokumenteret på X2, X1i og X2i. XL har officielt en bevægelsessensor. Målt på X2i. XL-diagnostik viser en Android-nærhedssensor af typen wake-up. Det er endnu ikke verificeret, om bevægelse faktisk vækker panelet.                                                                                                                                                                                                                                                                                                                                           |
+| Relæ                        | Én udgang på den oprindelige model, X2 og XL. X1i og X2i leveres med en base med én udgang og understøtter en separat solgt base med to udgange. På X2i er der målt en sysfs-adgang uden root, som kan styres direkte fra panelappens version 1.0.1. Se [Relæer](/da/hardware/panels/shelly/wall-display-x2i/#relays). På X2 styrer panelappens version 1.0.7 relæet via `/sys/devices/platform/leds/red_enable`, når appen kan åbne noden til skrivning. Metoden er rapporteret af en ejer og er ikke målt af projektet. Der er ikke etableret adgang på andre modeller. |
+
+X2i kan styre relæer direkte fra panelappens version 1.0.1, når profil og firmware understøtter det. X2's enkelte relæ kan styres fra version 1.0.7. Andre modeller kan bruge Shelly-integrationen i Home Assistant. Diagnostik fra XL-ejere viser lys- og nærhedssensorer i Android. Den fysiske nærhedsadfærd er endnu ikke verificeret. De øvrige modeller skal stadig kontrolleres på selve enheden.
+
+<a id="what-the-x2i-means-for-the-rest-of-the-line"></a>
+
+## Hvad X2i viser om resten af serien
+
+Én [X2i](/da/hardware/panels/shelly/wall-display-x2i/) er undersøgt på en testbænk. X1i, XL, Maverick og Dayna kører samme Shelly-firmware på samme OTA-kanal, og X1i deler processorfamilie med X2i. <span lang="en">**From Panel Assistant 1.0 they share one Shelly profile that carries what the X2i showed to be true of the firmware itself**</span>, frem for egenskaber ved selve X2i-printkortet.
+
+- **Skærmen kan slukkes helt uden root.** Panelappen bruger Shellys lokale API til at slukke baggrundsbelysningen, mens Android forbliver aktivt. Med en Shelly-adgangskode bruger den nuværende implementering Androids skærmtimeout som reserve, fordi API'et kræver Digest-godkendelse. Det er kun testet på X2i.
+- **Kun Tilbage og Start.** Den nyere profil udelader Seneste apps på baggrund af firmwaremålinger på X2i, som danner grundlag for de øvrige nyere modeller. Kun X2i er kontrolleret på hardware.
+- **Panel Assistant som startskærm.** Shellys startapp forbliver installeret og <span lang="en">cannot be disabled</span>, men overtager ikke startskærmen igen.
+- **Betjeningspanel uden overlejring.** Panel Assistant slår den overlejring fra, som Shellys firmware tegner i hjørnet over alle apps. Shellys brugerflade kan stadig åbnes fra navigationslinjen.
+
+Panel Assistant kontrollerer de funktioner, som afhænger af hver models egen hardware, på panelet ved opstart. X2i-målingerne bruges ikke som grundlag for at antage, at hardwaren er ens.
+
+- **Opvågning ved en håndbevægelse** kræver en nærhedssensor. X1i har en ifølge dokumentationen og kan have samme komponent som X2i. Registreringer fra XL-ejere viser F5/F6-bevægelseshændelser via `gpio_keys`. Den antagne fortolkning som nær/fjern og leveringen til appen skal stadig afprøves på fysisk hardware.
+- **Opvågning ved berøring**, når skærmen er helt mørk, er kun målt på X2i.
+- **Relæerne** på X2i har en målt sysfs-adgang uden root. Direkte styring fra panelappens version 1.0.1 kræver den præcise profil og en bestået adgangskontrol under kørsel. Fra version 1.0.7 tilbyder den ældre serieprofil ét relæ via `/sys/devices/platform/leds/red_enable`, og kun når appen kan åbne noden til skrivning. En X2-ejer rapporterede metoden, og den oprindelige Wall Display er utestet. Den nyere serieprofil aktiverer ikke relæstyring. Relæstyring på XL er stadig uverificeret. Relæerne kræver netspænding via strømforsyningsbasen.
+
+**Rapporterne fra XL-ejere dokumenterer hardwareidentifikatorer og rå inputhændelser. Funktionerne er endnu ikke fuldt verificeret.** Hvis du har en X1i eller XL, der kører Panel Assistant, kan du hjælpe med at få modellen højere op på [listen over understøttede paneler](/da/install/supported-panels/) ved at fortælle, hvad der virker. Den skjulte oplåsning af udviklertilstand er bekræftet på tidligere X2i-firmware. En ejer rapporterer, at den ikke er tilgængelig på 2.8.4. [På X2i-siden finder du trinene og firmwareforbeholdet](/da/hardware/panels/shelly/wall-display-x2i/#unlocking-developer-mode). Kan udviklertilstanden ikke åbnes, så bed Shelly om den understøttede fremgangsmåde til netop din model og firmware, før du forsøger at installere appen.
+
+<a id="firmware-ota-mechanism"></a>
+
+## OTA-mekanismen til firmware
+
+<a id="choosing-and-installing-a-build"></a>
+
+### Vælg og installér en version
+
+Brug den version, der tilbydes til enhedens nøjagtige OTA-kanal, og læs den [officielle ændringslog for Wall Display](https://github.com/ShellyGroup/Wall-Display-Changelog), før du skifter. [Firmwarekataloget](https://panel-assistant.io/go/firmware?device=shelly) viser de fundne pakker, og om de er tilgængelige. En udgivelse i kataloget er ikke nødvendigvis egnet til alle modeller eller installationer. Pakker til `WallDisplay` og `WallDisplayV2` er indbyrdes inkompatible, også når versionsnumrene er ens. Identificér enhedens aktuelle opdateringskanal, før du anvender en ZIP-fil.
+
+Ved en almindelig opdatering uden computer åbner du Shelly-appen, vælger Wall Display og går til **Settings → Device Information → Firmware → Update**. Du kan også åbne den lokale webgrænseflade på `http://<device-ip>` og vælge **Settings → Firmware → Update**. Shelly ruller opdateringer ud gradvist, så en ny version vises muligvis ikke med det samme på alle enheder. Hvis du vil installere en bestemt version, skal du hente ZIP-filen til enhedens kanal i kataloget og bruge **Firmware → Custom firmware** i webgrænsefladen (`http://<device-ip>/#/settings/firmware` på WallDisplayV2-enheder).
+
+Shellys CDN-link til den aktuelle version kan ophøre med at virke, når en nyere version afløser den. Til en ældre version kan du bruge katalogets Wayback-link, **hvis en arkivkopi er registreret**. En udgivelse uden en registreret kopi kan være tabt.
+
+<a id="current-firmware-and-compatibility"></a>
+
+### Aktuel firmware og kompatibilitet
+
+[Tabellen med udgivelsesnoter nedenfor](#vendor-release-notes) viser producentens dokumenterede udgivelser fra 2.4.0, herunder 2.8.5. Version 2.8.4 rettede sikkerhedsproblemer i gendannelse af indstillinger, verificering af Shelly Cloud-servere og den lokale webgrænseflade. Version 2.8.5 tilføjer valg af WebView og sikkerhedsopdateringer, der installeres gennem Androids gendannelsestilstand. Se [tabellen nedenfor](#firmware-versions-that-affect-third-party-apps). [Kataloget](https://panel-assistant.io/go/firmware?device=shelly) viser indekserede pakker for hver OTA-kanal. Producentens udgivelsesnoter og udviklingstestene her er separate kilder.
+
+X2i har nu kørt **2.8.2, 2.8.3 og 2.8.4** under udviklingen af Panel Assistant **1.0**. På 2.8.4 blev Shellys egen opdatering installeret oven på den eksisterende udgave. Panelet vendte automatisk tilbage til sit Home Assistant-betjeningspanel både efter opdateringen og efter en særskilt fuld genstart. Panel Assistant forblev installeret med samme indstillinger, rolle som startskærm og forbindelse til Home Assistant. På 2.8.4 blev normale opdateringer af panelappen via Panel Assistant, gendannelse af indstillinger, slukning af skærmen via API, opvågning udløst af software og reserveproceduren med en Shelly-adgangskode også kontrolleret. Lysstyrke ved opstart blev kontrolleret på 2.8.2 og 2.8.3. [X2i-siden](/da/hardware/panels/shelly/wall-display-x2i/#firmware-and-why-the-shipped-version-matters) beskriver de målte begrænsninger på 2.8.2 og 2.8.3.
+
+**Kompatibilitet er kun delvist verificeret.** Fysisk berøring og samtidige målinger af nærhed og lys er endnu ikke verificeret på 2.8.4.
+
+På 2.8.5 genstartede Shellys opdatering Android én gang på den samme X2i. Panelet vendte automatisk tilbage til sit Home Assistant-betjeningspanel. Panel Assistant forblev installeret med samme indstillinger, rolle som startskærm og forbindelse til Home Assistant. Skærmslukning via API og opvågning udløst af software virkede fortsat. Den første sikkerhedspakke blev derefter installeret på samme X2i. Panelet genstartede gennem gendannelsestilstanden og vendte tilbage til betjeningspanelet med de samme indstillinger. Efterfølgende krævede ADB, at en nøgle blev godkendt på skærmen, før forbindelsen blev oprettet. Resultaterne er ikke verificeret på X1i, XL eller andre Shelly-modeller.
+
+Angiv model og firmwareversion, når du rapporterer et problem, især hvis det opstår efter en opdatering fra producenten. Gem både en sikkerhedskopi fra Panel Assistant og en særskilt sikkerhedskopi af Shelly-konfigurationen, før du opdaterer. Begge kopier omfatter indstillinger uden et fuldt Android-firmwareimage.
+
+<a id="returning-to-the-shipped-version"></a>
+
+### Gå tilbage til versionen fra fabrikken
+
+Fra **2.8.0** har nyere modeller valget **Settings → Reset device → Uninstall all updates**, som også findes som `Shelly.UninstallAllUpdates`. Shelly oplyser, at denne funktion gendanner **den ene version af producentens app, som enheden blev leveret med**. Versionen afhænger af produktionsdatoen. Funktionen tilbyder ikke frit valg blandt ældre katalogversioner.
+
+Shelly oplyser, at enheder, rum og indstillinger normalt bevares, men Android kan nulstille dem. En skærm, der blev leveret med firmware **ældre end 2.6.2, nulstilles til fabriksindstillingerne** som led i processen. Læs bekræftelsen, og gem begge sikkerhedskopier af indstillingerne først. Det er ikke verificeret, om installationen af Panel Assistant og dens indstillinger bevares.
+
+De signerede OTA-filer opdaterer producentens apps og tilhørende filer. De indeholder intet komplet image af Android-partitionerne. De separate sikkerhedsopdateringer fra 2.8.5 skriver til Android-partitionerne. Et arkiv af en OTA-pakke dokumenterer derfor hverken fuld gendannelse af firmwaren eller bevaring af enhedens egen kalibrering. [Shellys noter til opdatering og gendannelse](https://github.com/ShellyGroup/Wall-Display-Changelog#modern-devices-ota-updates) beskriver, hvordan du vender tilbage til versionen fra fabrikken. Fremgangsmåden er ikke testet her.
+
+<a id="what-the-firmware-is"></a>
+
+### Hvad firmwaren indeholder
+
+<div lang="en">
+
+Wall Display firmware is an **Android APK** (the Stargate launcher app) packaged as a signed Android OTA ZIP. It is nothing like Shelly Gen1 firmware (ESP8266 `.zip`) or Gen2 switch firmware (EFR32 `.gbl`): it is an Android application update applied by Shelly's in-app OTA downloader, not a partition-level flash.
+
+</div>
+
+### OTA-API
+
+Wall Display bruger **Shelly Gen2 RPC API** til at administrere opdateringer.
+
+```
+Shelly.CheckForUpdate  →  { "stable": {"version": "2.7.1", "build_id": "..."}, ... }
+Shelly.Update { "stage": "stable" }    // pull from the update manifest
+Shelly.Update { "url": "..." }         // install from a custom URL
+```
+
+Enheden søger automatisk efter opdateringer ved opstart og en gang i timen fra 2.6.0. Søgning og installation er to separate trin. Fra 2.7.0 kontrollerer OTA-funktionen inden installation, at den hentede opdatering er bygget til den rigtige hardware.
+
+<a id="update-manifest-endpoints-verified"></a>
+
+### Verificerede adresser til opdateringsmanifestet
+
+Der er **to firmwarekanaler**, opdelt efter pakkens ABI. Hver kanal kan dække flere hardwaregenerationer.
+
+<a id="track-1-walldisplay-armeabi-v7a-original-and-x2"></a>
+
+#### Kanal 1: WallDisplay (armeabi-v7a, oprindelig model og X2)
+
+```
+GET https://updates.shelly.cloud/update/WallDisplay
+```
+
+Dækker SAWD-0A1XX10EU1 (Stargate) og SAWD-2A1XX10EU1 (Pegasus). Før installation kontrollerer OTA-scriptet, at `ro.product.device` er `k400_mt6580_32_n` (Stargate) eller `e500_7731e_32u_o` (Pegasus).
+
+Eksempel på et registreret svar ved 2.7.1: `stable.version` er `2.7.1`, `build_id` er `20260609-205046/2.7.1-857d7175`, og CDN-adressen peger på en fil med dens SHA-256 som navn (se bemærkningen nedenfor). Brug indekset til at finde den aktuelle udgave.
+
+<a id="track-2-walldisplayv2-arm64-v8a-android-11-models"></a>
+
+#### Kanal 2: WallDisplayV2 (arm64-v8a, modeller med Android 11)
+
+```
+GET https://updates.shelly.cloud/update/WallDisplayV2
+```
+
+Dækker Blake, Jenna, Cally, Maverick og Dayna. OTA-scriptet læser kun `ro.build.product` til logning og kontrollerer ikke det enkelte produkt, <span lang="en">so one ZIP installs on all modern models.</span>
+
+Svaret indeholder samme versionsnummer og build-id som kanal 1 (`2.7.1` i eksemplet ovenfor) for en pakke kompileret til arm64-v8a. De to kanaler har fælles versionsnumre og build-id'er. De kompileres samtidigt fra samme kodebase til forskellige ABI'er.
+
+:::note
+**CDN-adressen er baseret på indholdet.** Filnavnet er en SHA-256-værdi, og stien indeholder intet versionsnummer. Adressen ændres ved hver udgivelse og kan ikke udledes for ældre versioner. Tidligere adresser kan give 404 efter en ny udgivelse, så det er vigtigt at gemme originalen, mens den er tilgængelig. Der **gøres derfor et forsøg** på at arkivere hver udgivelse i Wayback Machine, når den bliver fundet. Arkiveringen er først **bekræftet**, når der står et arkiveringstidspunkt ved udgivelsens CDN-adresse i [`tools/firmware-index/fw-shelly-walldisplay.dat`](https://github.com/panel-assistant/panel-assistant.io/blob/main/tools/firmware-index/fw-shelly-walldisplay.dat). Et tomt tidsstempel betyder, at arkiveringen afventer eller ikke er lykkedes. Brug indekset til at se, hvilke udgivelser der har en bekræftet arkivkopi. En udgivelse uden en bekræftet kopi kan være utilgængelig i kataloget.
+:::
+
+<a id="static-legacy-cdn-sawd-0a1xx10eu1-only"></a>
+
+#### Statisk CDN til ældre enheder (kun SAWD-0A1XX10EU1)
+
+```
+https://repo.shelly.cloud/firmware/SAWD-0A1XX10EU1/stable/SAWD-0A1XX10EU1.zip
+https://repo.shelly.cloud/firmware/SAWD-0A1XX10EU1/stable/SAWD-0A1XX10EU1-WebViewUpdate.zip
+```
+
+Fastlåst til version 1.2.1 (2023-08-15). ZIP-filen til WebView-opdatering (107,5 MB) indeholder APK'en til systemets WebView på den ældre Android 7-enhed. Forsøg på at liste mappens indhold giver 403.
+
+<a id="ota-file-format"></a>
+
+### OTA-filformat
+
+Verificeret for begge kanaler. Hver OTA-ZIP indeholder følgende.
+
+- `META-INF/com/google/android/updater-script`, et specialskrevet shellscript til at anvende OTA-opdateringen, uden Edify
+- `manifest.json`: `{"name":"WallDisplay[V2]","version":"X.Y.Z","build_id":"...","build_timestamp":"..."}`
+- `system/priv-app/Stargate/Stargate.apk`, Shellys startapp (31 MB til arm64, ca. 10 MB til armeabi-v7a)
+- `META-INF/MANIFEST.MF`, `CERT.SF` og `CERT.RSA`, signeret med SignApk
+
+Den ældre pakke tilføjer `scatter.txt` (partitionslayoutet til MediaTek MT6580) og `META-INF/com/android/metadata` (buildfingeraftryk `alps/full_k400_mt6580_32_n/...`, Android 7.0). Opdateringsscriptet kontrollerer enhedstypen, før det fortsætter.
+
+Den nyere pakke tilføjer `device_owner_2.xml`, `device_admins.xml` og opdateringer til `tzdata/`. Den indeholder ingen `scatter.txt`, da den ikke flasher partitioner.
+
+Stierne til de platformspecifikke biblioteker i Stargate-APK'en bekræfter ABI'en. De er `lib/armeabi-v7a/libstargate_input.so` (ældre) og `lib/arm64-v8a/libstargate_input.so` (nyere).
+
+<a id="known-firmware-files"></a>
+
+### Kendte firmwarefiler
+
+| Fil                                        | Kanal                       | Version               | ABI         | Størrelse |
+| ------------------------------------------ | --------------------------- | --------------------- | ----------- | --------- |
+| `WallDisplay-2.7.1-stable.bin`             | `WallDisplay`               | 2.7.1                 | armeabi-v7a | 28,6 MB   |
+| `WallDisplayV2-2.7.1-stable.bin`           | `WallDisplayV2`             | 2.7.1                 | arm64-v8a   | 38 MB     |
+| `SAWD-0A1XX10EU1-stable-firmware.zip`      | repo.shelly.cloud (statisk) | 1.2.1 (2023-08-15)    | armeabi-v7a | 12,5 MB   |
+| `SAWD-0A1XX10EU1-stable-WebViewUpdate.zip` | repo.shelly.cloud (statisk) | WebView til Android 7 | armeabi-v7a | 107,5 MB  |
+
+<a id="security"></a>
+
+## Sikkerhed
+
+Med firmware 2.6.0 offentliggjorde Shelly, at RPC via BLE havde været åben for alle BLE-forbindelser uden godkendelse. Problemet blev rapporteret af [Pen Test Partners](https://www.pentestpartners.com/) og rettet i to trin.
+
+- **2.6.0:** Brugeren skal godkende BLE-forbindelsen i en dialog, før en RPC-session åbnes.
+- **2.7.0:** GATT-serveren kan ikke modtage forbindelser, når _Enable Bluetooth RPC_ er slået fra. Sammenligningen af BLE-scanningsresultater er desuden skærpet for at reducere utilsigtede forbindelser.
+
+<a id="vendor-release-notes"></a>
+
+## Producentens udgivelsesnoter
+
+import ShellyReleaseNotes from '../../../../../../components/ShellyReleaseNotes.astro';
+
+De korte resuméer gengiver emnerne i Shellys noter med vores egne ord. Hvert kildelink peger på producentens fil, som den så ud ved registreringen, så senere redigeringer ikke ændrer kilden. »Archived copy« vises først, når Waybacks tilgængeligheds-API bekræfter en arkivkopi. Kildefilen gemmes også separat. Der kan være noter til versioner, hvor pakken endnu ikke er fundet. Noterne dokumenterer ikke kompatibilitet med en bestemt model.
+
+<div lang="en">
+  <ShellyReleaseNotes />
+</div>
+
+<a id="firmware-versions-that-affect-third-party-apps"></a>
+
+## Firmwareversioner, der påvirker tredjepartsapps
+
+Den stabile kanal med den nyeste udgivelse først. Fra 2.8.1 er datoerne producentens builddatoer. For 2.8.5 bruges datoen for pakken `WallDisplayV2`. Den fulde ændringslog findes på [ShellyGroup/Wall-Display-Changelog](https://github.com/ShellyGroup/Wall-Display-Changelog) og dækker 2.4.0 og senere. Tidligere udgivelser findes på `community.shelly.cloud`, som kræver login.
+
+| Version | Dato              | Relevant ændring                                                                                                                                                                                                                                                                                                                    |
+| ------- | ----------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 2.8.5   | 2026-11-08        | Ejeren kan vælge WebView på nyere modeller. Sikkerhedsopdateringer installeres via Androids gendannelsestilstand og kan ændre Android-partitioner. Den første sikkerhedspakke til X2i indeholder en indstilling, som slår godkendelse af ADB-nøgler til. Delvist testet på X2i under udvikling, herunder den første sikkerhedspakke |
+| 2.8.4   | 2026-10-19        | Producentens sikkerhedsrettelser til gendannelse fra sikkerhedskopi, verificering af Cloud-servere og lokal webadgang. Delvist testet på X2i under udvikling. Fuld verificering afventer                                                                                                                                            |
+| 2.8.3   | 2026-10-12        | Den stabile udgave ved kontrollen 2026-10-12. Rettelser til Home Assistant-betjeningspanelet og registrering af opdateringer. Delvist testet på X2i. Fuld verificering afventer                                                                                                                                                     |
+| 2.8.2   | 2026-10-08        | Rettelser til gruppestyring og genetablering af forbindelsen til Shelly Cloud. Delvist testet på X2i under udvikling. Fuld verificering afventer                                                                                                                                                                                    |
+| 2.8.1   | 2026-10-06        | Mikrofonen til samtale via producentens kamerafunktion optager kun, mens knappen holdes nede                                                                                                                                                                                                                                        |
+| 2.8.0   | Se ændringsloggen | Nyere modeller får Matter-funktioner og mulighed for at vende tilbage til den leverede appversion med begrænsninger ved fabriksnulstilling                                                                                                                                                                                          |
+| 2.7.3   | 2026-07-29        | Historisk analyse. Den ældre OTA angiver et `userdebug`-basisbuild                                                                                                                                                                                                                                                                  |
+| 2.7.2   | 2026-07-16        | Tredjepartsapps afinstalleres ved fabriksnulstilling                                                                                                                                                                                                                                                                                |
+| 2.7.0   | 2026-06-03        | Den indbyggede Home Assistant-browser understøttes igen med mulighed for at rydde cachen. OTA kontrollerer hardwarekompatibilitet. GATT kan ikke modtage forbindelser, når RPC over BLE er slået fra                                                                                                                                |
+| 2.6.0   | 2026-05-12        | AppStore (kun nyere modeller), søgning efter OTA-opdateringer hver time og BLE-godkendelsesdialog. Den indbyggede Home Assistant-browser udfases på AppStore-modeller                                                                                                                                                               |
+| 2.5.6   | 2026-02-04        | WebView sættes på pause i baggrunden ved krævende Home Assistant-betjeningspaneler for at undgå nedbrud. Det genindlæser også WebRTC-streams                                                                                                                                                                                        |
+| 2.5.3   | Ca. oktober 2025  | Kontrol af WebView-version på den gamle X1                                                                                                                                                                                                                                                                                          |
+| 2.5.1   | 2025-10-27        | Androids tilgængelighedsindstillinger gøres tilgængelige                                                                                                                                                                                                                                                                            |
+| 2.3.4   | 2025-02-23        | Hasterettelse til en fejl i OTA-opdateringskanalen, som efterlod enheder på gammel firmware                                                                                                                                                                                                                                         |
+| 1.2.1   | 2023-08-15        | Ældste udgave, der er bekræftet tilgængelig til download (statisk CDN)                                                                                                                                                                                                                                                              |
+
+<a id="device-profiles-known-and-unknown"></a>
+
+## Enhedsprofiler: Kendte og uafklarede oplysninger
+
+To serieprofiler følger OTA-kanalerne: [`shelly-wall-display.yaml`](https://github.com/panel-assistant/android/blob/main/app/src/main/assets/device-profiles/shelly-wall-display.yaml) og [`shelly-wall-display-v2.yaml`](https://github.com/panel-assistant/android/blob/main/app/src/main/assets/device-profiles/shelly-wall-display-v2.yaml). Derudover understøttes XL særskilt fra version 1.0.1 af panelappen, og der findes en [modelspecifik profil til X2i](https://github.com/panel-assistant/android/blob/main/app/src/main/assets/device-profiles/shelly-wall-display-x2i.yaml). En OTA-kanal er for bred til at dække de enkelte modellers SoC, skærm og relæer. Begge serieprofiler er derfor bevidst generiske, og deres felter er foreløbige. De beskrives i tabellen nedenfor. Se [X2i's egen side](/da/hardware/panels/shelly/wall-display-x2i/) for oplysninger, som den faktisk rapporterer.
+
+<a id="known-or-derivable-from-firmware"></a>
+
+### Kendt eller udledt af firmwaren
+
+| Felt                              | `shelly-wall-display` (ældre)                                                       | `shelly-wall-display-v2` (nyere)                | Kilde                                                                                                                                                                                                                           |
+| --------------------------------- | ----------------------------------------------------------------------------------- | ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `soc_class`                       | Modelafhængig. Den oprindelige model er MT6580, og X2 er SC7731E                    | Modelafhængig. X1i er RK3326-S, og XL er RK3566 | Officielle modelsider og OTA-fingeraftryk                                                                                                                                                                                       |
+| `platform.su_form` / `app_can_su` | `none` / `false`                                                                    | `none` / `false`                                | Ingen root-adgang for brugeren. Den ældre pakke retter sig mod et `userdebug`-basisbuild. Den nyere angiver ingen buildtype. Se [Adgang](#access-model)                                                                         |
+| `hardware.led.mechanism`          | `none`                                                                              | `none`                                          | Den nuværende profilindstilling. Ikke verificeret på alle modeller                                                                                                                                                              |
+| `hardware.screen_off`             | `brightness-zero`                                                                   | `vendor-rpc`                                    | Nyere Stargate-skærm-API. Androids skærmtimeout bruges som reserve, hvis API'et ikke er tilgængeligt eller kræver adgangskode                                                                                                   |
+| `platform.has_recents`            | `true`                                                                              | `false`                                         | Den nyere profils indstilling bygger på målt X2i-firmware. Andre modeller skal bekræftes på en fysisk enhed                                                                                                                     |
+| `hardware.relay_base`             | `/sys/devices/platform/leds`, ét relæ (`red_enable`), fra panelappens version 1.0.7 | Ikke angivet                                    | Rapport fra en X2-ejer. Appen tilbyder kun relæet, hvis noden kan åbnes til skrivning. Den nyere profil angiver ingen relæstyring, så de modeller bruger Shelly-integrationen i Home Assistant. Se den målte X2i-metode ovenfor |
+| `hardware.zigbee_gateway_dir`     | Ikke angivet                                                                        | Ikke angivet                                    | Ingen Zigbee- eller Thread-radio                                                                                                                                                                                                |
+| `sensors.proximity_technology`    | Ikke angivet                                                                        | Ikke angivet                                    | Kræver målinger på fysisk hardware for hver af de resterende modeller                                                                                                                                                           |
+| `sensors.light_technology`        | `Ambient light`                                                                     | `Ambient light`                                 | Officielle modelsider. <span lang="en">Android API exposure unverified outside the X2i</span>                                                                                                                                   |
+| Apppakke                          | `cloud.shelly.stargate` (startapp)                                                  | Samme                                           | Stargate-APK'ens manifest. Pakken til 2.7.3 installerer desuden politikfiler til enhedsejeren                                                                                                                                   |
+
+<a id="unknown-until-a-live-unit-is-examined"></a>
+
+### Kræver undersøgelse af en fysisk enhed
+
+- De nøjagtige identifikatorer, der rapporteres under kørsel, så X2 og X1i kan kendes fra hinanden uden forkerte profilvalg. X2i-diagnostik identificerer Jenna. Diagnostik fra XL-ejere identificerer Blake.
+- Om Androids `SensorManager` gør alle dokumenterede sensorer tilgængelige på X2 og X1i, og om XL's nærhedsmålinger og opvågning svarer til de angivne sensorer.
+- `platform.has_recents` på andre modeller end X2i. Den nyere profil udelader Seneste apps ud fra oplysninger om X2i-firmwaren. Den ældre profil angiver, at funktionen findes. På X2i har hverken knappen Seneste apps eller tilgængelighedshandlingen Seneste apps i Android nogen effekt, fordi firmwaren mangler mappen til de seneste opgaver.
+- Standardskærmtæthed og en passende `provisioning.display.density` for hver model.
+- Om det ældre `userdebug`-basisbuild har en ADB-adgang, og om `adb root` virker der, så hjælpetjenesten kan køre. Én X2i er leveret med et `user`-build. Producenten giver derfor ingen root-metode på den enhed. Det er ikke afprøvet på de øvrige nyere modeller.
+- Om panelappens HTTP-tjeneste kan nås fra lokalnettet på den port, appen rapporterer (som standard 8888). Det afhænger af enhedens firewall.
+
+<a id="sources"></a>
+
+## Kilder
+
+- [ShellyGroup/Wall-Display-Changelog](https://github.com/ShellyGroup/Wall-Display-Changelog). Den officielle ændringslog til firmwaren.
+- [SECURITY_POSTURE.md](https://github.com/ShellyGroup/Wall-Display-Changelog/blob/main/SECURITY_POSTURE.md). Shellys egen redegørelse for buildtype, ADB, manuel installation og signering af opdateringer på den nuværende hardwaregeneration.
+- [Vidensbase for Shelly Wall Display](https://kb.shelly.cloud/knowledge-base/shelly-wall-display). Den oprindelige model på 4 tommer.
+- [Vidensbase for Shelly Wall Display X2](https://kb.shelly.cloud/knowledge-base/shelly-wall-display-x2)
+- [Vidensbase for Shelly Wall Display X1i](https://kb.shelly.cloud/knowledge-base/shelly-wall-display-x1i)
+- [Vidensbase for Shelly Wall Display X2i](https://kb.shelly.cloud/knowledge-base/shelly-wall-display-x2i)
+- [Vidensbase for Shelly Wall Display XL](https://kb.shelly.cloud/knowledge-base/shelly-wall-display-xl)
+- [Shelly Gen2 RPC API](https://shelly-api-docs.shelly.cloud/gen2/ComponentsAndServices/Shelly/). `Shelly.CheckForUpdate` og `Shelly.Update`.
+- [home-assistant/frontend#28755](https://github.com/home-assistant/frontend/issues/28755). Visningsproblemet i XL's indbyggede browser.
+- [home-assistant/core#162665](https://github.com/home-assistant/core/issues/162665). Kompatibilitet med Home Assistant-integrationen.
+- [Pen Test Partners](https://www.pentestpartners.com/). Godkendelsesproblemet i RPC via BLE, rettet i 2.6.0 og 2.7.0.

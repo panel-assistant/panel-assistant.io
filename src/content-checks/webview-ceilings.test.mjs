@@ -26,6 +26,18 @@ test('Sonoff reader sees firmware-specific stock and the reachable Android 8/9 c
   assert.match(page, /Ships with[^]*107[^]*131[^]*4\.0\.12/);
   assert.match(page, /Can reach[^]*138[^]*Android 8\/9/);
 });
+test('X2i reader sees the Chromium 131 limit scoped to firmware before 2.8.5', () => {
+  for (const path of [
+    'hardware/panels/shelly/wall-display-x2i',
+    'hardware/guides/update-the-webview',
+  ]) {
+    assert.match(
+      text(path),
+      /before (firmware )?2\.8\.5[^]*2\.8\.5[^.]*selectable WebView[^.]*unverified/i,
+      path,
+    );
+  }
+});
 test('guide explains vendor eligibility independently of Android version', () => {
   const page = text('hardware/guides/update-the-webview');
   assert.match(page, /Android version alone does not establish/);

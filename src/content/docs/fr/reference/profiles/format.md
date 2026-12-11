@@ -122,7 +122,7 @@ La version du schéma appartient à ha-paneld. Les auteurs ne doivent pas l’in
 | `match.any`                | Obligatoire | Liste d’au plus 64 objets groupe. Un profil hors repli exige au moins un groupe ; le Generic intégré peut utiliser une liste vide.                |
 | `match.any[].priority`     | Obligatoire | Entier de 0 à 1000 ; spécificité de branche utilisée avant la priorité du profil.                                                                 |
 | `match.any[].all`          | Obligatoire | Liste de 1 à 8 objets prédicat.                                                                                                                   |
-| `match.any[].all[].field`  | Obligatoire | `model`, `device` ou `product_version`.                                                                                                           |
+| `match.any[].all[].field`  | Obligatoire | `model`, `device`, `product_version` ou `build_display`.                                                                                          |
 | `match.any[].all[].op`     | Obligatoire | `equals`, `starts_with` ou `contains`.                                                                                                            |
 | `match.any[].all[].values` | Obligatoire | Liste de 1 à 32 chaînes non blanches en minuscules ; chacune d’au plus 100 caractères, sans contrôles C0 ou DEL.                                  |
 
@@ -267,7 +267,7 @@ N’élargissez pas les prérequis par anticipation. Exiger un pilote privilégi
 
 ## Règles de correspondance
 
-Les règles ne portent que sur les faits immuables `model`, `device` et `product_version` exposés par ha-paneld. Une liste `match.any` est un OU ; les prédicats du `all` d’un groupe sont un ET. Les prédicats acceptent `equals`, `starts_with` et `contains` sur des valeurs attendues en minuscules, jamais d’expressions régulières.
+Les règles ne portent que sur les faits immuables `model`, `device`, `product_version` et `build_display` exposés par ha-paneld. Une liste `match.any` est un OU ; les prédicats du `all` d’un groupe sont un ET. Les prédicats acceptent `equals`, `starts_with` et `contains` sur des valeurs attendues en minuscules, jamais d’expressions régulières.
 
 Chaque groupe a une branche `priority` de 0 à 1000. Le profil intégré correspondant dont le groupe correspondant a la priorité la plus élevée gagne ; `match.priority` du profil départage une égalité restante, et une égalité exacte revient prudemment à Generic. Utilisez des priorités de groupe élevées pour les identités produit exactes et faibles pour les replis de compatibilité larges. Une règle correspondant seulement à `px30`, `rk3326`, `rk3566`, `rk3576` ou un nom de référence pareillement réutilisé ne suffit pas à justifier des commandes matérielles spécifiques.
 

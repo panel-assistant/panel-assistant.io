@@ -1,0 +1,223 @@
+---
+title: Panel Assistant
+description: Home Assistant på väggen, som det ska fungera. Panel Assistant gör väggpaneler med Android till ett snabbt och pålitligt sätt att visa dina kontrollpaneler i Home Assistant. Du installerar och hanterar panelerna direkt från Home Assistant.
+template: splash
+# Starlight renders "<page title> | <site title>", which on this page is the same
+# string twice. This sets the tag outright.
+head:
+  - tag: title
+    content: Panel Assistant
+hero:
+  title: Home Assistant på väggen, <span>som det ska fungera.</span>
+  tagline: Panel Assistant gör din väggpanel med Android till ett snabbt och pålitligt sätt att använda dina kontrollpaneler i Home Assistant. Har panelen en mikrofon kan den också fungera som röstassistent. Du installerar och hanterar alla paneler direkt från Home Assistant.
+  actions:
+    - text: Kom igång
+      link: /sv/start/getting-started/
+    - text: Installera i
+      link: https://my.home-assistant.io/redirect/marketplace_repository/?owner=panel-assistant&repository=ha-integration&category=integration
+      variant: secondary
+      attrs:
+        data-badge: my-home-assistant
+    - text: Stöds min panel?
+      link: /sv/install/supported-panels/
+      variant: secondary
+---
+
+import Features from '../../../components/home/Features.astro';
+import Split from '../../../components/home/Split.astro';
+import Spotlight from '../../../components/home/Spotlight.astro';
+import Tiles from '../../../components/home/Tiles.astro';
+
+<Split title="Bra hårdvara med dålig programvara">
+
+Väggpaneler med Android har riktigt bra hårdvara men riktigt dålig programvara. Kontrollpanelen är trög, tryck missas och tillverkarens egen app tränger sig på. Varje tillverkare kräver dessutom en egen app och en egen procedur för att komma igång. De flesta står ut, för det kan bli dyrt om något går sönder på en panel utan knappar och utan ett pålitligt sätt att återställa den.
+
+Panel Assistant är en kostnadsfri lösning med öppen källkod. Den gör en sak: visar dina kontrollpaneler i Home Assistant på väggen, snabbt och enkelt. Du konfigurerar och hanterar alla dina paneler på samma sätt i Home Assistant, utan att behöva passa dem eller finjustera något för hand.
+
+</Split>
+
+<Split title="Allt sker i Home Assistant">
+
+För att få igång en Android-panel behövs det vanligtvis utvecklarverktyg på datorn, ett terminalfönster och en lista med kommandon från ett forum. Panel Assistant kräver inget av det. Du installerar, uppdaterar och reparerar alla paneler i Home Assistant, i webbläsaren som du redan använder.
+
+**Installera, uppdatera och reparera på ett och samma ställe.** Lägg till en panel från Inställningar precis som när du lägger till andra enheter. Installera uppdateringar via panelens uppdateringsentitet. När något behöver åtgärdas visar Home Assistant en lagning som anger vilken panel det gäller och vad du behöver göra.
+
+**Installera från webbläsaren.** USB-installationen startar i Home Assistant i Chrome eller Edge. Vid nätverksinstallation används panelens adress. På [hårdvarusidan för din modell](/sv/hardware/) kan du läsa hur du aktiverar felsökning och vad du mer behöver förbereda. På [Sonoff NSPanel Pro](/sv/hardware/panels/sonoff/#gaining-adb-and-root-access) döljs felsökningsreglaget i vissa firmwareversioner. På den testade firmwareversionen `2.6.8-beta.33` för [Tuya TPA10](/sv/hardware/panels/tuya/tpa10/#webview-update-this-first) är den förinstallerade WebView-versionen för gammal för en aktuell kontrollpanel i Home Assistant och behöver uppdateras manuellt. Du kan behöva en dator för de här förberedelserna.
+
+**Kontroller före installation och uppdatering.** Panel Assistant kontrollerar om appen redan finns på panelen före installation. Före en uppdatering försöker Panel Assistant säkerhetskopiera panelens inställningar och kontrollerar sedan om panelen kommer tillbaka med den valda versionen.
+
+</Split>
+
+<Features
+  items={[
+    {
+      icon: 'gauge',
+      title: 'Prestanda som märks',
+      text: 'Dina befintliga kontrollpaneler får bara de data de faktiskt använder, så att panelen svarar direkt när du trycker.',
+    },
+    {
+      icon: 'screen',
+      title: 'Konfigurera i Home Assistant',
+      text: 'Lägg till en panel precis som andra enheter, via Inställningar i webbläsaren. Ingen kommandorad behövs.',
+    },
+    {
+      icon: 'shield',
+      title: 'Säker installation',
+      text: 'Kan ta över en app som redan körs på en nätverksansluten panel och kontrollerar det installerade bygget före en USB-installation.',
+    },
+    {
+      icon: 'chip',
+      title: 'Panelens hårdvara i Home Assistant',
+      text: 'Skärm, lysdioder, knappar, reläer, ljus- och närhetssensorer visas automatiskt som entiteter. De styrs direkt utan tillverkarens bibliotek.',
+    },
+    {
+      icon: 'wave',
+      title: 'Panelen samspelar med hemmet',
+      text: 'Skärmen anpassar ljusstyrkan efter rummet och tänds när du närmar dig. Om panelen saknar en sensor styr Home Assistant skärmen i stället.',
+    },
+    {
+      icon: 'grid',
+      title: 'Alla paneler i samma system',
+      text: 'Olika märken och modeller ser ut och fungerar på samma sätt i Home Assistant. Nya paneler läggs till i samma system, utan en extra app.',
+    },
+    {
+      icon: 'wall',
+      title: 'Gjord för väggen',
+      text: 'Byggd för fasta paneler med nätström som fungerar som en del av hemmet. Du slipper en surfplatta som behöver laddas och passas.',
+    },
+    {
+      icon: 'search',
+      title: 'Se vad som fungerar före köpet',
+      text: 'På hårdvarusidorna kan du se vad som fungerar på varje modell, vilka begränsningar som finns och vad du kan förvänta dig innan du lägger tid och pengar på en panel.',
+    },
+  ]}
+/>
+
+<Spotlight
+  title="Bara de entiteter som kontrollpanelen använder"
+  figure="10–100×"
+  caption="mindre tillståndstrafik från Home Assistant till panelen, uppmätt i riktiga hem"
+>
+
+En kontrollpanel på väggen får normalt alla tillståndsändringar i hemmet, oavsett vilka entiteter den visar. I en stor installation kan en panel med låg prestanda ägna sig åt att avkoda tusentals entiteter som den aldrig visar. Det är oftast därför den blir trög.
+
+Panel Assistants entitetsfilter läser kontrollpanelens konfiguration och ser vilka entiteter den använder medan den körs. Därefter ber filtret Home Assistant att bara skicka de entiteter som kontrollpanelen behöver. Home Assistant filtrerar innan något skickas, så resten når aldrig panelen.
+
+Det är skillnaden mellan en trög panel och en som svarar direkt när du trycker. [Se hur filtret fungerar och hur du aktiverar det](/sv/manage/performance/).
+
+</Spotlight>
+
+<Split title="Få igång panelen med den firmware den har">
+
+De flesta paneler kommer från en utländsk marknadsplats med en tunn handbok och utan något löfte om att andra appar än tillverkarens går att köra. Du får reda på om det fungerar först efter att ha lagt pengar och kvällar på det. Läs [panelguiden](/sv/install/supported-panels/) före köpet för att se vilka modeller som har ett testat installationssätt och vad deras firmware kräver.
+
+Den första timmen med en panel är den svåraste. Panel Assistant sköter det jobbet åt dig i Home Assistant. Om panelen redan finns på nätverket anger du dess adress i integrationen, så sköter den resten. Om panelen fortfarande ligger i kartongen ansluter du den till datorn med en USB-kabel och installerar direkt i webbläsaren innan panelen hamnar på väggen. Om panelen ber dig godkänna felsökning, godkänn det på panelens skärm och låt installationen slutföras.
+
+</Split>
+
+<Split title="Saknas panelen i listan? Beskriv den med en profil">
+
+Hårdvarustödet i Panel Assistant styrs med data. Varje modell beskrivs i en profil som anger hur panelen känns igen, vilken hårdvara den har och hur skärmen, lysdioderna, reläerna och sensorerna kan styras på ett säkert sätt. Profiler är ren text och kan redigeras och valideras i webbläsaren utan utvecklarverktyg eller ombyggnad. En panel som projektet aldrig har sett får grundfunktionerna från den försiktiga profilen Generic. Du kan lägga till det som saknas och dela resultatet.
+
+</Split>
+
+<Split title="Prestanda som går att mäta">
+
+Det finns skäl till att billiga paneler är långsamma, och Panel Assistant visar vilka de är. Panelens statussida mäter svarstid vid tryck, tid till dess att sidan går att använda, blockeringar av huvudtråden, oväntade omladdningar och tillståndsuppdateringar per sekund. Den visar också processorbelastning, minne och temperatur, och de tre entiteter som sammanlagt skickat mest tillståndsdata under den senaste timmen. På raden för trolig orsak ser du vad mätningarna pekar ut som flaskhals.
+
+</Split>
+
+<Split title="Montera den och låt den sköta sig själv">
+
+En väggpanel ska fungera som en strömbrytare: alltid till hands utan att du behöver tänka på den. Panel Assistant lär sig hur ljust det brukar vara i rummet och anpassar skärmen därefter. Med kalibrerad närhetsavkänning kan du väcka skärmen med den handgest du har valt. Appen frigör minne på natten när skärmen är släckt och öppnar automatiskt den senaste fungerande kontrollpanelen efter omstart.
+
+</Split>
+
+<Split title="Prata med panelen">
+
+En panel med mikrofon kan fungera som satellit för Assist i Home Assistant utan att du behöver lägga till en separat enhet. Aktivera funktionen på panelens sida Konfigurera. Panelen lyssnar själv efter Okay Nabu, Hey Jarvis, Hey Mycroft eller Alexa. Först när den hör ett väckningsord skickar den ditt kommando till Home Assistant och läser upp svaret i panelens högtalare. Varje väckningsord kan ha en egen Assist-pipeline, och du kan träna ett eget väckningsord. Alla text-till-tal-röster i Home Assistant kan göra utrop genom högtalaren. [Konfigurera röstassistenten](/sv/manage/voice-assistant/).
+
+</Split>
+
+<Split title="Kontroll över tillverkarens programvara">
+
+Panel Assistant tar över startskärmen och ger paneler utan knappar navigeringskontroller på skärmen. Den hindrar tillverkarens kontrollwidget från att lägga sig över kontrollpanelen, och är byggd för att låta allt som panelen behöver för att fungera vara i fred.
+
+</Split>
+
+<Tiles
+  boxed
+  title="Nytt och under snabb utveckling"
+  links={[
+    {
+      title: 'Ge projektet en stjärna på GitHub',
+      href: 'https://github.com/panel-assistant/ha-integration',
+      text: 'Det enklaste sättet att tipsa andra Home Assistant-användare om projektet.',
+    },
+    {
+      title: 'Berätta om din panel',
+      href: 'https://github.com/panel-assistant/android/issues',
+      text: 'Berätta vilken modell du har och vad som fungerade, eller dela profilen du tog fram.',
+    },
+    {
+      title: 'Chatta på Discord',
+      href: 'https://panel-assistant.io/go/discord',
+      text: 'Frågor, paneler som används i praktiken och vad vi ska bygga härnäst.',
+    },
+  ]}
+>
+
+Tre panelfamiljer har i dag fullt hårdvarustöd. Ägare har bekräftat stöd för ytterligare tre, en Shelly Wall Display X2i har testats och resten av familjen Shelly Wall Display är dokumenterad. För att få med alla väggpaneler med Android som är värda att montera behövs riktig hårdvara i riktiga hem. Där kan du hjälpa till.
+
+</Tiles>
+
+<Tiles
+  title="Läs vidare"
+  links={[
+    {
+      title: 'Kom igång',
+      href: '/sv/start/getting-started/',
+      text: 'Fyra steg från en tom panel till din kontrollpanel på väggen.',
+    },
+    {
+      title: 'Så fungerar det',
+      href: '/sv/start/what-it-is/',
+      text: 'Vad som hamnar på panelen och vad som ligger kvar i Home Assistant.',
+    },
+    {
+      title: 'Hårdvara',
+      href: '/sv/hardware/',
+      text: 'Alla dokumenterade paneler, deras firmware och sådant du behöver känna till.',
+    },
+    {
+      title: 'Installera integrationen',
+      href: '/sv/home-assistant/custom-integration/',
+      text: 'Lägg till Panel Assistant från Marketplace.',
+    },
+    {
+      title: 'Installera via USB',
+      href: '/sv/install/install-over-usb/',
+      text: 'En ny panel, en kabel och din webbläsare.',
+    },
+    {
+      title: 'Felsökning',
+      href: '/sv/manage/troubleshooting/',
+      text: 'Vanliga problem och var du börjar felsöka.',
+    },
+  ]}
+/>
+
+<Split title="Kostnadsfritt, öppet och ditt">
+
+Allt här är kostnadsfri programvara med öppen källkod och tillåtande licenser. Inget konto, ingen molntjänst och ingen prenumeration behövs. Projektet byggdes av en Home Assistant-användare som ville att väggpaneler skulle fungera så bra som hårdvaran lovade, och delas för att dina paneler ska kunna göra det också.
+
+Projektet ska tillhöra gemenskapen som använder och förbättrar det. Bidrag införlivas under upphovspersonernas namn och de får erkännande för sitt arbete.
+
+</Split>
+
+<div class="not-content pa-legal">
+  Ikonen innehåller Home Assistants varumärke, som tillhör Home Assistant-projektet och inte
+  omfattas av det här projektets licens. Panel Assistant är ett fristående projekt utan anknytning
+  till Home Assistant eller Open Home Foundation. Ingen av dem står bakom projektet. Alla
+  produktnamn, varumärken och registrerade varumärken tillhör respektive ägare.
+</div>

@@ -46,7 +46,7 @@ Profile selection is either automatic matching or an explicit pin to one immutab
 
 ## Matching
 
-Automatic matching is pure and limited to immutable build facts: Android build model, build device and the vendor product-version property. It does not probe sysfs or run privileged commands.
+Automatic matching is pure and limited to immutable build facts: Android build model, build device, the vendor product-version property, and the Android build display ID (`ro.build.display.id`, matched as `build_display` in profile YAML). It does not probe sysfs or run privileged commands.
 
 Exact bundled product identities are evaluated before bundled reference-platform fallbacks such as `px30`, `rk3326`, `rk3566` and `rk3576`, because unrelated vendors can ship the same SoC. The resolver compares the highest matched group priority, then the profile priority; an exact tie fails closed to the bundled Generic profile (or the capability-empty emergency contract if that asset is unavailable). This two-level order lets one profile carry both an exact identity and a lower-priority compatibility fallback without its broad branch defeating another product's exact rule. Local and community match rules are preview evidence only and never enter automatic selection. A local revision can override bundled detection only through explicit activation; once pinned, the panel keeps that exact revision rather than being reinterpreted by a later import.
 

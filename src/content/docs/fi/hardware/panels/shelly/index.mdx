@@ -1,0 +1,398 @@
+---
+title: Shelly Wall Display
+description: Shelly Wall Display -malliston laitealustat, laiteohjelmistohaarat, WebView, anturit ja käyttöoikeudet sekä X2i:n testipenkissä tehdyt mittaukset ja XL:n omistajien raportit.
+sourceCommit: 8c7d72f1542ef68fa4ee7ee5cb4e71d20153e850
+vendor: Shelly
+panelIndex: true
+sidebar:
+  label: Yleiskatsaus
+  order: 0
+---
+
+:::note
+**[X2i:tä](/fi/hardware/panels/shelly/wall-display-x2i/) on tutkittu testipenkissä, ja [XL:n omistajat ovat toimittaneet diagnostiikkaa ja syötetapahtumalokeja](/fi/hardware/panels/shelly/wall-display-xl/#owner-reported-hardware).** Mallikohtaisilla sivuilla eritellään laitteella mitatut ominaisuudet ja ohjaustoiminnot, jotka odottavat vielä varmennusta. Muiden mallien tiedot perustuvat selvitykseen. Tuotetiedot ovat Shellyn nykyisiltä tuote- ja tukisivuilta. Laiteohjelmiston toiminta on selvitetty tutkimalla OTA-paketteja ja uudemman osiolevykuvan laitepuuta sekä lukemalla [Wall Displayn virallista muutoslokia](https://github.com/ShellyGroup/Wall-Display-Changelog). Panel Assistantin versiosta 1.0 alkaen X1i, XL ja myöhemmät samaa laiteohjelmistoa käyttävät mallit jakavat X2i:llä selvitettyyn laiteohjelmiston toimintaan perustuvan profiilin. Katso [alla oleva osio](#what-the-x2i-means-for-the-rest-of-the-line). Mallikohtainen laitteisto tarkistetaan aina itse paneelilla.
+:::
+
+Shelly myy Wall Displayta viitenä mallina kahdella toisistaan poikkeavalla laitealustalla. **Alkuperäinen** malli ja **X2** käyttävät vanhempaa armeabi-v7a-haaraa, ja **X1i**, **X2i** ja **XL** uudempaa arm64-v8a-haaraa. Laiteohjelmisto, OTA-päivitystapa, käyttöoikeudet ja tietoturva ovat yhteisiä saman haaran malleille ja pääosin myös molemmille haaroille. Ne kuvataan tällä sivulla. Mallikohtaisilta sivuilta löytyvät tekniset tiedot, vaihtoehtoiset nimet ja valokuva.
+
+- [Wall Display (alkuperäinen)](/fi/hardware/panels/shelly/wall-display/): 4 tuumaa, 480×480, Android 7
+- [Wall Display X2](/fi/hardware/panels/shelly/wall-display-x2/): 6,9 tuumaa, 1440×720, Android 8.1
+- [Wall Display X1i](/fi/hardware/panels/shelly/wall-display-x1i/): 4 tuumaa, 720×720, Android 11
+- [Wall Display X2i](/fi/hardware/panels/shelly/wall-display-x2i/): 6,9 tuumaa, 1440×720, Android 11
+- [Wall Display XL](/fi/hardware/panels/shelly/wall-display-xl/): 10,1 tuumaa, Android 11
+
+:::caution
+**Alkuperäinen Wall Display toimitetaan Android 7.0:lla**, joka alittaa Panel Assistantin tukeman vähimmäisversion. X2 käyttää Android 8.1:tä ja X1i, X2i ja XL Android 11:tä.
+:::
+
+<a id="also-sold-as"></a>
+
+## Muita myyntinimiä
+
+Shelly Wall Display, Shelly Wall Display X2, Shelly Wall Display X1i, Shelly Wall Display X2i, Shelly Wall Display XL, SAWD-0A1XX10EU1, SAWD-2A1XX10EU1, laiteohjelmiston koodinimet Stargate, Pegasus, Cally, Jenna, Blake, Maverick, Dayna ja Atlantis, OTA-haarat WallDisplay ja WallDisplayV2, laitetunnisteet k400_mt6580_32_n ja e500_7731e_32u_o sekä käynnistyssovelluksen paketti cloud.shelly.stargate.
+
+<a id="product-family"></a>
+
+## Tuoteperhe
+
+Laiteohjelmiston koodinimistä on hyötyä OTA-pakettia tutkittaessa. Myytävä laite tunnistetaan mallinimellä.
+
+| Laiteohjelmiston koodinimi | Myyntinimi                                                              | Näyttö               | Alusta                                                                                         | Releet                                                                 |
+| -------------------------- | ----------------------------------------------------------------------- | -------------------- | ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------- |
+| Stargate                   | [Wall Display (alkuperäinen)](/fi/hardware/panels/shelly/wall-display/) | 4 tuumaa, 480×480    | MT6580, Android 7                                                                              | 1 lähtö                                                                |
+| Pegasus                    | [Wall Display X2](/fi/hardware/panels/shelly/wall-display-x2/)          | 6,9 tuumaa, 1440×720 | SC7731E, Cortex-A7, Android 8.1                                                                | 1 lähtö                                                                |
+| Cally                      | [Wall Display X1i](/fi/hardware/panels/shelly/wall-display-x1i/)        | 4 tuumaa, 720×720    | RK3326-S, Cortex-A35, Android 11                                                               | Vaihdettava pohja: vakiona 1 lähtö, lisävarusteena kahden lähdön pohja |
+| Jenna                      | [Wall Display X2i](/fi/hardware/panels/shelly/wall-display-x2i/)        | 6,9 tuumaa, 1440×720 | Shellyn mukaan RK3326-S. Piiri ilmoittaa kuuluvansa RK3326-perheeseen. Cortex-A35, Android 11. | Vaihdettava pohja: vakiona 1 lähtö, lisävarusteena kahden lähdön pohja |
+| Blake                      | [Wall Display XL](/fi/hardware/panels/shelly/wall-display-xl/)          | 10,1 tuumaa          | RK3566, Cortex-A55, Android 11                                                                 | 1 lähtö                                                                |
+
+:::note
+Shellyn laiteohjelmistossa esiintyvät myös nimet **Maverick**, **Dayna** ja **Atlantis**. Ne eivät vastaa mitään Shellyn myymää tuotetta. Niitä on pidettävä dokumentoimattomina, kunnes jokin niistä tunnistetaan toimivasta laitteesta.
+:::
+
+:::caution
+Arkistoitu osiolevykuva on luetteloitu XL:n tuotetunnusta muistuttavalla tunnuksella, mutta se ilmoittaa nimekseen `Jenna` ja kuvaa erilaista näyttöalustaa. Se kertoo kyseisen levykuvan sisällöstä. Nykyisten myytävien mallien tekniset tiedot on tarkistettava yllä linkitetyiltä virallisilta mallisivuilta. Käytä laitteen tunnistamiseen laitteen itsensä ilmoittamia tunnisteita.
+:::
+
+<a id="hardware-platform"></a>
+
+## Laitealusta
+
+Wall Display on **Android-laite**. Shellyn Gen1- ja Gen2-kytkimet ovat puolestaan ESP-pohjaisia sulautettuja laitteita. Wall Displayssa on mukautettu Android-käynnistyssovellus nimeltä Stargate.
+
+Alkuperäinen Wall Display käyttää MT6580:ta, X2 SC7731E:tä, X1i ja X2i RK3326-S:ää ja XL RK3566:ta. Mallien laitteistot eivät ole keskenään vaihdettavissa. Yhteiset OTA-kanavat kuvaavat pakettien yhteensopivuutta. Vanhemman haaran levykuvan kohteena on `userdebug`-peruskoontiversio, joten `adb root` saattaa toimia _jos_ adb-yhteyden saa muodostettua. Käyttäjän käytettävissä olevaa yhteystapaa ei ole varmennettu. Uudemman haaran levykuvassa ei ole OTA-metatietojen koontitunnistetta eikä ilmoitettua koontityyppiä. Tehdaslaiteohjelmistolla varustettu X2i ilmoittaa koontityypiksi `user`, joten ainakaan kyseisellä laitteella ei ole valmistajan tarjoamaa tapaa saada root-oikeuksia. Katso [Käyttöoikeudet](#access-model).
+
+Shelly dokumentoi lämpötilan ja kosteuden mittauksen alkuperäiselle mallille ja X2:lle sekä ympäristön valon mittauksen alkuperäiselle mallille, X2:lle, X1i:lle, X2i:lle ja XL:lle. X2:ssa, X1i:ssä ja X2i:ssä on dokumentoitu lähestymisanturi ja XL:ssä liikeanturi. X2i:ssä valo- ja lähestymisanturit näkyvät tavallisina Android-antureina ja osat ovat Sensortek STK3A5x -mallia. <span lang="en">on every other model the components and access paths are still unestablished.</span> Releiden määrä riippuu mallista ja pohjasta. Sovelluksen käytettävissä oleva Android-relerajapinta on osoitettu vain X2i:llä ja paneelisovelluksen versiosta 1.0.7 alkaen X2:lla.
+
+<a id="home-assistant-dashboards-on-the-vendor-firmware"></a>
+
+## Home Assistant -kojelaudat valmistajan laiteohjelmistolla
+
+<a id="two-modes-firmware-270-and-later"></a>
+
+### Kaksi käyttötapaa (laiteohjelmisto 2.7.0 ja uudemmat)
+
+**Sisäinen WebView-selain** (kaikki mallit). Valinta **Settings → Home Assistant** (vanhemmassa laiteohjelmistossa **Settings → Network → Home Assistant**) avaa määritetyn Home Assistant -osoitteen WebView’ssa. Versiosta 2.7.0 alkaen toiminto on jälleen täysin tuettu ja sisältää valinnan _Clear WebView cache_.
+
+**Sisäisen AppStoren sovellus** (vain uudemmat AppStore-laitteet Blake, Jenna, Cally, Maverick ja Dayna). Näin asennetut sovellukset käyttävät järjestelmän WebView’ta. Ne ovat näyttäneet kojelaudan oikein tapauksissa, joissa sisäisen selaimen kanssa oli ongelmia.
+
+<a id="built-in-browser-by-firmware"></a>
+
+### Sisäinen selain laiteohjelmistoversioittain
+
+| Laiteohjelmisto         | Tila                                                                          |
+| ----------------------- | ----------------------------------------------------------------------------- |
+| Ennen versiota 2.3.0    | Ominaisuutta ei ole.                                                          |
+| 2.3.0:n ennakkojulkaisu | Lisätty kohtaan **Settings → Network → Home Assistant**.                      |
+| 2.6.0                   | **Merkitty vanhentuneeksi** AppStore-laitteissa AppStore-sovellusten hyväksi. |
+| 2.7.0                   | **Jälleen tuettu** AppStore-sovellusten rinnalla.                             |
+
+<a id="known-compatibility-issues"></a>
+
+### Tunnetut yhteensopivuusongelmat
+
+Wall Display XL:n sisäisessä selaimessa oli piirto- ja asetteluongelmia Home Assistantin käyttöliittymäversiossa 2025.12 ja version 2026.1 ennakkojulkaisussa (seuranta [home-assistant/frontend#28755](https://github.com/home-assistant/frontend/issues/28755) ja `#28746`, Coren yhteensopivuus [home-assistant/core#162665](https://github.com/home-assistant/core/issues/162665)). Samassa laitteessa järjestelmän WebView’ta käyttävä sovellus piirsi näkymän oikein. Vika paikantui sisäisen selaimen WebView’hun.
+
+### WebView
+
+**Alkuperäinen Wall Display (`SAWD-0A1XX10EU1`, Android 7):** järjestelmän tehdas-WebView ei sisälly tavalliseen OTA-pakettiin. Shelly julkaisee erillisen päivitys-ZIPin, joka asentaa paketin `com.google.android.webview` version **119.0.6045.194**. Muille malleille ei ole löydetty vastaavaa pakettia.
+
+**WallDisplayV2-haara (arm64, Android 11):** tavallinen OTA ei sisällä WebView-pakettia, joten tehdas-WebView’n versiota ei voi lukea laiteohjelmistosta. Tehdaslaiteohjelmiston 2.5.4 mukana X2i:ssä on Chromium 131.0.6778.200. Se ylittää selvästi Panel Assistantin vähimmäisvaatimuksen eikä vaadi päivitystä. Muiden uudempien mallien tehdasversioita ei ole vahvistettu.
+
+Katso [Järjestelmän WebView’n päivittäminen](/fi/hardware/guides/update-the-webview/).
+
+<a id="access-model"></a>
+
+## Käyttöoikeudet
+
+:::caution
+**Shelly ei tarjoa root-oikeuksia missään Wall Displayssa, mutta adb:n käyttö on osoittautunut mahdolliseksi.** Minkään mallin ei tiedetä tarjoavan `su`-komentoa tai kehittäjille tarkoitettua tapaa saada root-oikeudet. Kehittäjäasetukset ja USB-virheenkorjaus vahvistettiin asetusten kautta [X2i:n aiemmalla laiteohjelmistolla](/fi/hardware/panels/shelly/wall-display-x2i/#unlocking-developer-mode). Laite hyväksyi tämän jälkeen adb-yhteyden ilman hyväksyntäpyyntöä. Omistajan mukaan kehittäjätilaa ei saa avattua versiossa 2.8.4. Katso mallisivun laiteohjelmistokohtainen huomautus. adb-yhteys riittää Panel Assistantin asennukseen ja päivittäiseen käyttöön. Alla luetellut korotettuja oikeuksia vaativat lisätoiminnot eivät ole käytettävissä. Samaa avaustapaa ei ole testattu muissa uudemmissa malleissa. Vanhemman haaran `userdebug`-peruskoontiversiota käsitellään erikseen alla.
+:::
+
+Suurin osa seuraavista tiedoista selvitettiin ennen kuin yhtäkään Shelly-laitetta pystyttiin tutkimaan. Ne kuvaavat suljettua mallistoa. X2i:n omalla sivulla kuvatut poikkeukset koskevat vain X2i:tä.
+
+**Mahdollisuus kannattaa tutkia vain vanhemmalla laitteistolla.** Vanhemman haaran OTA ilmoittaa kohdekoontiversionsa tiedostossa `META-INF/com/android/metadata`. Laiteohjelmistoversiossa 2.7.3 kohde on yhä `alps/full_k400_mt6580_32_n/k400_mt6580_32_n:7.0/NRD90M/vXD100008:userdebug/test-keys`. `userdebug`-koontiversiossa `adb root` toimii. Root-oikeudet ja aputaustapalvelu ovat siis käytettävissä, **jos** adb-yhteyden voi muodostaa. Havainnolla on kaksi rajausta. Koontitunniste kuvaa laitteen **käyttöjärjestelmän peruslevykuvaa**, jonka aikaleima on 2022-11-14 ja jota pelkkä sovelluksen OTA-päivitys ei muuta. Lisäksi adb-yhteystapaa ei ole varmennettu laitteella.
+
+**Tämä ei koske uudempaa haaraa.** WallDisplayV2-paketti ei ilmoita koontityyppiä. Siinä ei ole `META-INF/com/android/metadata`-koontitunnistetta eikä tunnisteita `userdebug`, `test-keys`, `release-keys` tai `ro.build.fingerprint` missään paketin APK-tiedostojen ulkopuolella (tarkistettu versiolla 2.7.3, itse APK-tiedostojen sisältöä ei tutkittu). Päivityskomentosarja lukee arvon `ro.build.product` vain lokitusta varten ja sijoittaa arvon `ro.build.version.incremental` muuttujaan `HW_VERSION`, joka ohjaa yhtä ehdollista vaihetta. `Camera2.apk` asennetaan vain, kun arvo alkaa merkkijonolla `vBlake` eikä kamerapakettia ole vielä asennettu. Kummallekaan arvolle ei tehdä pakollista vastaavuustarkistusta, <span lang="en">so one ZIP installs on every modern model</span>, eikä **myytävien uudempien mallien OTA** osoita koontityyppiä suuntaan eikä toiseen. Shellyn oma [tietoturvaa koskeva kuvaus](https://github.com/ShellyGroup/Wall-Display-Changelog/blob/main/SECURITY_POSTURE.md) on julkaistu virallisen muutoslokin yhteydessä. Sen mukaan nykyisen sukupolven tuotantolaitteissa on Androidin `user`-koontityyppi, jossa ADB sekä kehittäjä- ja virheenkorjaustoiminnot ovat oletuksena poissa käytöstä.
+
+Arkistoitu **osiolevykuva**, joka ei kuulu kumpaankaan myytävien laitteiden OTA-haaraan, ilmoittaa olevansa Android 11 `userdebug`. Sen tuotetunnuksen ja koodinimen vastaavuus on epäluotettava ja näyttöalusta poikkeaa nykyisistä tuotetiedoista. Havainto koskee kyseistä levykuvaa. Pidä uudempia laitteita suljettuina, kunnes toimiva laite osoittaa muuta.
+
+**Root-oikeuksien puuttumisen vaikutukset paneelisovellukseen**
+
+- Aputaustapalvelu (`hapaneld-helper`) tarvitsee korotetuin oikeuksin pääsyn hakemistoon `/system`. Siihen tarvitaan adb-yhteys, joka antaa root-oikeudet, joten kaikissa profiileissa on `platform.app_can_su: false`. Vielä ei tiedetä, muuttaako vanhemman haaran `userdebug`-peruskoontiversio tilannetta.
+- Root-oikeuksia edellyttävät toiminnot eivät ole käytettävissä. X2i:n päivittäiset toiminnot eivät kuulu niihin. Kirkkaus säädetään Androidin omalla asetuksella, anturit ovat tavallisia Android-antureita ja paneelisovellus sammuttaa näytön kokonaan Shellyn paikallisen rajapinnan kautta. Androidin näytön aikakatkaisu toimii varavaihtoehtona. Panel Assistant asentaa, päivittää ja määrittää sovelluksen adb:n kautta, myös näytön ja tekstin koon. Korotettuja oikeuksia edellyttävistä toiminnoista menetetään paneelin uudelleenkäynnistys ja paluu valmistajan käynnistyssovellukseen paneelista käsin. Android 11 ja uudemmat voivat ottaa näyttökuvia ja tehdä napautuksia käyttöön otetun esteettömyyspalvelun kautta ilman root-oikeuksia. Etänapautuksiin vaikuttavat edelleen tietoturva-asetukset.
+- Uudempien mallien sisäisessä AppStoressa Shelly voi jakaa hyväksymiään sovelluksia. Paneelisovellus ei kuulu valikoimaan. X2i:lle sovellus asennetaan manuaalisesti, kun USB-virheenkorjaus on otettu käyttöön yllä kuvatulla laiteohjelmistosta riippuvalla kehittäjätilan avaustavalla. Vanhemmille laitteille ei ole vahvistettua asennustapaa.
+- **Laitteen omistajan (Device Owner) toiminta riippuu laiteohjelmistosta.** X2i:n tehdasversiossa 2.5.4 ei ole laitteen omistajaa eikä laitteen järjestelmänvalvojaa. Päivitys versioon 2.7.4 tekee Shellyn käynnistyssovelluksesta laitteen omistajan. Testatussa laitteessa tämä ei poistanut Panel Assistantin toimintoja. Sen asettaminen aloitussovellukseksi onnistui ilman root-oikeuksia molemmissa versioissa ja valinta säilyi. Laitteen omistaja ei rajoita muita sovelluksia. Uudemmassa laiteohjelmistossa **2.7.4 ja sitä uudemmissa versioissa** Shellyn käynnistyssovellus on suojattu paketti, ja tavalliset paketin käytöstä poistavat komennot hylätään. Tehdasversio 2.5.4 toimi eri tavalla. Älä perusta käyttöönottoa vanhan version toimintaan. Laiteohjelmistoversiosta 2.8.0 alkaen uudemmat mallit voivat palata tehtaalla asennettuun sovellusversioon. Lue [palautuksen rajoitukset](#returning-to-the-shipped-version) ennen toiminnon käyttöä.
+
+<a id="connecting-a-panel-to-a-computer"></a>
+
+## Paneelin liittäminen tietokoneeseen
+
+:::caution
+**Wall Displaylle virtaa antava USB-kaapeli ei välttämättä siirrä tietoa.** Kyse on kaapelin ominaisuudesta. Paneeliin syttyy valo kummallakin kaapelilla, joten tiedonsiirtoon kelpaavaa kaapelia ei erota silmämääräisesti. Jos tietokone ei tunnista paneelia lainkaan, vika on paljon todennäköisemmin kaapelissa kuin paneelissa, ajureissa tai selaimessa. Kokeile ensin toista kaapelia.
+:::
+
+Käytä [X2i:ssä](/fi/hardware/panels/shelly/wall-display-x2i/) USB-A–USB-C-kaapelia USB-C–USB-C-kaapelin sijaan. Syy kerrotaan mallisivulla. Muita malleja ei ole testattu tämän rajoituksen osalta.
+
+<a id="built-in-sensors-and-relay"></a>
+
+## Sisäiset anturit ja rele
+
+Anturit ja releet vaihtelevat malleittain. Tiedot perustuvat laiteohjelmistoon ja tuotesivuihin.
+
+| Osa                   | Tiedot                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Lämpötila ja kosteus  | Dokumentoitu alkuperäiselle mallille ja X2:lle. X1i:ssä, X2i:ssä ja XL:ssä ei ole sisäistä lämpötila- eikä kosteusanturia. Näkyvyyttä Androidin rajapinnassa ei ole varmennettu.                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| Ympäristön valo       | Dokumentoitu alkuperäiselle mallille, X2:lle, X1i:lle, X2i:lle ja XL:lle. Mitattu X2i:llä. XL:n omistajan diagnostiikassa näkyy myös tavallinen Android-valoanturi ja sen lukemia. Muilla malleilla varmentamatta.                                                                                                                                                                                                                                                                                                                                                                                                                                |
+| Liike ja lähestyminen | Lähestymisanturi on dokumentoitu X2:lle, X1i:lle ja X2i:lle. XL:ssä on valmistajan mukaan liikeanturi. Mitattu X2i:llä. XL:n diagnostiikassa näkyy Androidin herättävä lähestymisanturi, jonka fyysistä herätystoimintoa ei ole varmennettu.                                                                                                                                                                                                                                                                                                                                                                                                      |
+| Rele                  | Alkuperäisessä mallissa, X2:ssa ja XL:ssä on yksi lähtö. X1i ja X2i toimitetaan yhden lähdön pohjalla ja tukevat erikseen myytävää kahden lähdön pohjaa. X2i:llä on mitattu ilman korotettuja oikeuksia käytettävä sysfs-ohjaustapa ja paneelisovellus voi ohjata relettä suoraan versiosta 1.0.1 alkaen. Katso [Releet](/fi/hardware/panels/shelly/wall-display-x2i/#relays). X2:ssa paneelisovellus 1.0.7 ohjaa relettä solmun `/sys/devices/platform/leds/red_enable` kautta, jos se voi avata solmun kirjoitettavaksi. Polku perustuu omistajan raporttiin, ja projekti ei ole mitannut sitä. Muilla malleilla ei ole osoitettua ohjaustapaa. |
+
+X2i:n releiden suora ohjaus on käytettävissä paneelisovelluksen versiosta 1.0.1 alkaen, kun profiili ja laiteohjelmisto tukevat sitä. X2:n yhden releen ohjaus on käytettävissä versiosta 1.0.7 alkaen. Muut mallit voivat käyttää Home Assistantin Shelly-integraatiota. XL:n omistajan diagnostiikassa näkyvät Androidin valo- ja lähestymisanturit. Lähestymisanturin fyysistä toimintaa ei ole varmennettu. Muut mallit edellyttävät vielä laitteella tehtäviä tarkistuksia.
+
+<a id="what-the-x2i-means-for-the-rest-of-the-line"></a>
+
+## Mitä X2i kertoo muista malleista
+
+Yhtä [X2i:tä](/fi/hardware/panels/shelly/wall-display-x2i/) on tutkittu testipenkissä. X1i, XL, Maverick ja Dayna käyttävät samaa Shellyn laiteohjelmistoa samassa OTA-haarassa. X1i käyttää myös saman perheen suoritinta. <span lang="en">**From Panel Assistant 1.0 they share one Shelly profile that carries what the X2i showed to be true of the firmware itself**</span>. Profiili perustuu laiteohjelmistosta tehtyihin havaintoihin, jotka eivät riipu X2i:n piirilevystä.
+
+- **Näytön täydellinen sammutus ilman root-oikeuksia.** Paneelisovellus sammuttaa taustavalon Shellyn paikallisella rajapinnalla Androidin pysyessä hereillä. Jos Shelly-salasana on käytössä, nykyinen toteutus käyttää Androidin näytön aikakatkaisua, koska rajapinta vaatii Digest-todennuksen. Tämä on testattu vain X2i:llä.
+- **Vain Takaisin ja Koti.** Uudemman haaran profiili ei tarjoa Viimeaikaiset sovellukset -toimintoa X2i:n laiteohjelmistosta tehtyjen havaintojen perusteella. Vain X2i on tarkistettu laitteella.
+- **Panel Assistant aloitusnäyttönä.** Shellyn käynnistyssovellus pysyy asennettuna ja <span lang="en">cannot be disabled</span>. Se ei ota aloitusnäyttöä takaisin itselleen.
+- **Kojelauta ilman kulmapeitettä.** Panel Assistant poistaa Shellyn laiteohjelmiston kaikkien sovellusten päälle piirtämän kulmapeitteen. Shellyn omaan käyttöliittymään pääsee edelleen navigointipalkista.
+
+Panel Assistant tarkistaa käynnistyessään mallikohtaiset ominaisuudet itse paneelilla. Ne eivät perustu oletuksiin X2i:n laitteistosta.
+
+- **Herätys käden heilautuksella** vaatii lähestymisanturin. X1i:ssä sellainen on dokumentoitu, ja osa voi olla sama kuin X2i:ssä. XL:n omistajan lokissa on F5/F6-liiketapahtumia `gpio_keys`-rajapinnan kautta. Oletettu lähellä/kaukana-tulkinta ja tapahtumien välittyminen sovellukselle on vielä varmennettava laitteella.
+- **Kosketusherätys** kokonaan pimeästä näytöstä on mitattu vain X2i:llä.
+- **X2i:n releille** on mitattu sysfs-ohjaustapa ilman korotettuja oikeuksia. Suora ohjaus toimii paneelisovelluksen versiosta 1.0.1 alkaen täsmälleen kyseisellä profiililla ja vain, kun käyttöoikeustarkistus onnistuu. Paneelisovelluksen versiosta 1.0.7 alkaen vanhemman haaran yhteinen profiili tarjoaa yhden releen solmun `/sys/devices/platform/leds/red_enable` kautta vain, jos sovellus voi avata solmun kirjoitettavaksi. Polun ilmoitti X2:n omistaja, ja alkuperäistä Wall Displayta ei ole testattu. Uudemman haaran yhteinen profiili ei ota releohjausta käyttöön. XL:n releohjausta ei ole varmennettu. Releet tarvitsevat verkkovirran virtapohjan kautta.
+
+**XL:n omistajien raporteista on vahvistettu laitetunnisteet ja raakatason syötetapahtumat.** Ohjaustoimintoja ei ole varmennettu kokonaan. Jos käytät Panel Assistantia X1i:ssä tai XL:ssä, nopein tapa edistää mallin tukea [tuettujen paneelien luettelossa](/fi/install/supported-panels/) on kertoa, mitkä toiminnot toimivat. Piilotetun kehittäjätilan avaaminen vahvistettiin X2i:n aiemmalla laiteohjelmistolla. Omistajan mukaan se ei onnistu versiossa 2.8.4. [X2i:n sivulla on tarkka vaihejärjestys ja laiteohjelmistokohtainen huomautus](/fi/hardware/panels/shelly/wall-display-x2i/#unlocking-developer-mode). Jos avaaminen ei onnistu, pyydä Shellyltä ohjeet täsmälleen omalle mallillesi ja laiteohjelmistollesi ennen asennusyritystä.
+
+<a id="firmware-ota-mechanism"></a>
+
+## Laiteohjelmiston OTA-päivitykset
+
+<a id="choosing-and-installing-a-build"></a>
+
+### Koontiversion valinta ja asennus
+
+Käytä nimenomaan laitteen OTA-haaralle tarjottua versiota ja tarkista [Wall Displayn virallinen muutosloki](https://github.com/ShellyGroup/Wall-Display-Changelog) ennen vaihtamista. [Laiteohjelmistoluettelo](https://panel-assistant.io/go/firmware?device=shelly) kertoo löydetyt paketit ja niiden saatavuuden. Julkaisun sopivuutta kaikille malleille tai asennuksille ei voi päätellä luettelosta. `WallDisplay`- ja `WallDisplayV2`-paketit eivät ole keskenään yhteensopivia, vaikka versionumerot täsmäisivät. Tunnista toimivan laitteen päivityshaara ennen ZIP-paketin asentamista.
+
+Tavalliseen päivitykseen ei tarvita tietokonetta. Avaa Shelly-sovellus, valitse Wall Display ja siirry kohtaan **Settings → Device Information → Firmware → Update**. Voit myös avata laitteen paikallisen verkkokäyttöliittymän osoitteessa `http://<device-ip>` ja valita **Settings → Firmware → Update**. Shelly jakaa päivitykset vaiheittain, joten juuri julkaistu versio ei välttämättä näy heti kaikilla laitteilla. Jos haluat asentaa tietyn version, lataa luettelosta laitteen haaralle tarkoitettu ZIP ja valitse verkkokäyttöliittymässä **Firmware → Custom firmware** (WallDisplayV2-laitteilla `http://<device-ip>/#/settings/firmware`).
+
+Shellyn nykyisen koontiversion CDN-linkki voi lakata toimimasta, kun uudempi versio korvaa sen. Käytä vanhempaan koontiversioon luettelon Wayback-linkkiä **vain, jos arkistointi on kirjattu**. Arkistoimatonta julkaisua ei ehkä saa enää ladattua.
+
+<a id="current-firmware-and-compatibility"></a>
+
+### Nykyinen laiteohjelmisto ja yhteensopivuus
+
+[Alla olevassa julkaisutietotaulukossa](#vendor-release-notes) luetellaan valmistajan dokumentoimat julkaisut versiosta 2.4.0 alkaen, myös 2.8.5. Versiossa 2.8.4 korjattiin tietoturvaongelmia asetusten palautuksessa, Shelly Cloud -palvelimen varmennuksessa ja paikallisessa verkkokäyttöliittymässä. 2.8.5 lisää WebView’n valinnan ja Androidin palautustilan kautta asennettavat tietoturvapäivitykset. Katso [alla oleva taulukko](#firmware-versions-that-affect-third-party-apps). [Luettelossa](https://panel-assistant.io/go/firmware?device=shelly) näkyvät kunkin OTA-haaran löydetyt paketit. Alla kuvatut kehitystestit ovat erillään valmistajan julkaisutiedoista.
+
+X2i:llä on käytetty versioita **2.8.2, 2.8.3 ja 2.8.4** Panel Assistantin version **1.0** kehitystyössä. Versiossa 2.8.4 Shellyn oma päivitys asentui entisen version päälle. Paneeli palasi Home Assistant -kojelaudalle itsestään sekä päivityksen että erillisen täyden uudelleenkäynnistyksen jälkeen. Panel Assistantin asennus, asetukset, aloitusnäytön rooli ja Home Assistant -yhteys säilyivät. Versiossa 2.8.4 tarkistettiin myös paneelisovelluksen tavalliset päivitykset Panel Assistantin kautta, asetusten palautus, näytön sammutus rajapinnan kautta, ohjelmallinen herätys ja varatapa Shelly-salasanan ollessa käytössä. Käynnistyskirkkaus tarkistettiin versioissa 2.8.2 ja 2.8.3. [X2i:n sivulla](/fi/hardware/panels/shelly/wall-display-x2i/#firmware-and-why-the-shipped-version-matters) kerrotaan versioilla 2.8.2 ja 2.8.3 mitatut rajoitukset.
+
+**Yhteensopivuus on varmennettu vain osittain.** Fyysistä kosketusta sekä rinnakkaisia lähestymis- ja valomittauksia ei ole varmennettu versiossa 2.8.4.
+
+Versio 2.8.5 tarkistettiin samalla X2i:llä. Shellyn päivitys käynnisti Androidin kerran uudelleen. Paneeli palasi Home Assistant -kojelaudalle itsestään. Panel Assistantin asennus, asetukset, aloitusnäytön rooli ja Home Assistant -yhteys säilyivät. Näytön sammutus rajapinnan kautta ja ohjelmallinen herätys toimivat edelleen. Samalle X2i:lle asennettiin sitten ensimmäinen tietoturvapaketti. Paneeli käynnistyi uudelleen palautustilan kautta ja palasi kojelaudalle samoilla asetuksilla. Tämän jälkeen adb-yhteys edellytti avaimen hyväksymistä paneelin näytöllä. Havainnot koskevat tätä X2i:tä. Niistä ei voi päätellä X1i:n, XL:n tai muiden Shelly-mallien toimintaa.
+
+Kun ilmoitat ongelmasta, kirjaa mallisi ja laiteohjelmistoversiosi, etenkin jos ongelma alkoi valmistajan päivityksen jälkeen. Tee ennen päivitystä Panel Assistantin varmuuskopio ja erillinen Shelly-asetusten varmuuskopio. Kumpikaan ei ole täydellinen Android-laiteohjelmiston levykuva.
+
+<a id="returning-to-the-shipped-version"></a>
+
+### Paluu tehtaalla asennettuun versioon
+
+Versiosta **2.8.0** alkaen uudemmissa malleissa on toiminto **Settings → Reset device → Uninstall all updates**, joka on myös käytettävissä kutsulla `Shelly.UninstallAllUpdates`. Shellyn mukaan toiminto palauttaa valmistajan sovelluksen **juuri siihen versioon, jolla kyseinen näyttö toimitettiin**. Versio vaihtelee valmistusajankohdan mukaan. Laiteohjelmistoluettelosta ei voi valita vapaasti vanhempaa versiota.
+
+Shellyn mukaan laitteet, huoneet ja asetukset säilyvät yleensä, mutta Android voi nollata ne. Jos näyttö toimitettiin **versiota 2.6.2 vanhemmalla laiteohjelmistolla, sen tehdasasetukset palautetaan** toimenpiteen yhteydessä. Lue vahvistus ja tallenna ensin molemmat asetusten varmuuskopiot. Panel Assistantin asennuksen ja asetusten säilymistä ei ole varmennettu tässä toimenpiteessä.
+
+Allekirjoitetut OTA-lataukset päivittävät valmistajan sovelluksia ja niihin liittyviä tiedostoja. Niissä ei ole täydellistä Android-osiolevykuvaa (versiosta 2.8.5 alkaen erilliset tietoturvapäivitykset kuitenkin kirjoittavat Android-osioita). OTA-paketin tallessa olo ei siis osoita, että koko laiteohjelmisto voidaan palauttaa tai laitekohtainen kalibrointi säilyttää. [Shellyn päivitys- ja palautusohjeissa](https://github.com/ShellyGroup/Wall-Display-Changelog#modern-devices-ota-updates) kuvataan paluu tehtaalla asennettuun versioon. Toimenpidettä ei ole testattu projektissa.
+
+<a id="what-the-firmware-is"></a>
+
+### Laiteohjelmiston sisältö
+
+<div lang="en">
+
+Wall Display firmware is an **Android APK** (the Stargate launcher app) packaged as a signed Android OTA ZIP. It is nothing like Shelly Gen1 firmware (ESP8266 `.zip`) or Gen2 switch firmware (EFR32 `.gbl`): it is an Android application update applied by Shelly's in-app OTA downloader, not a partition-level flash.
+
+</div>
+
+<a id="ota-api"></a>
+
+### OTA-rajapinta
+
+Wall Display -laitteet hallitsevat päivityksiä **Shelly Gen2 RPC API** -rajapinnan kautta.
+
+```
+Shelly.CheckForUpdate  →  { "stable": {"version": "2.7.1", "build_id": "..."}, ... }
+Shelly.Update { "stage": "stable" }    // pull from the update manifest
+Shelly.Update { "url": "..." }         // install from a custom URL
+```
+
+Päivityksiä tarkistetaan automaattisesti tunnin välein (versiosta 2.6.0 alkaen) ja käynnistyksen yhteydessä. Tarkistus ja asennus ovat erillisiä vaiheita. Versiosta 2.7.0 alkaen OTA-tarkistus varmistaa ennen asennusta, että ladattu päivitys on koottu oikealle laitteistolle.
+
+<a id="update-manifest-endpoints-verified"></a>
+
+### Päivitysluettelon varmennetut päätepisteet
+
+Laiteohjelmistolla on **kaksi haaraa**. Jako perustuu paketin ABIin, ja yksi haara voi kattaa eri laitesukupolvia.
+
+<a id="track-1-walldisplay-armeabi-v7a-original-and-x2"></a>
+
+#### Haara 1: WallDisplay (armeabi-v7a, alkuperäinen ja X2)
+
+```
+GET https://updates.shelly.cloud/update/WallDisplay
+```
+
+Kattaa mallit SAWD-0A1XX10EU1 (Stargate) ja SAWD-2A1XX10EU1 (Pegasus). Ennen asennusta OTA-päivityskomentosarja tarkistaa, että `ro.product.device` on `k400_mt6580_32_n` (Stargate) tai `e500_7731e_32u_o` (Pegasus).
+
+Versiolla 2.7.1 tallennetussa esimerkkivastauksessa `stable.version` on `2.7.1` ja `build_id` on `20260609-205046/2.7.1-857d7175`. CDN-osoite viittaa tiedostoon, joka on nimetty SHA-256-tiivisteensä mukaan (katso huomautus alla). Tarkista ajantasainen tieto luettelosta.
+
+<a id="track-2-walldisplayv2-arm64-v8a-android-11-models"></a>
+
+#### Haara 2: WallDisplayV2 (arm64-v8a, Android 11 -mallit)
+
+```
+GET https://updates.shelly.cloud/update/WallDisplayV2
+```
+
+Kattaa mallit Blake, Jenna, Cally, Maverick ja Dayna. OTA-päivityskomentosarja lukee arvon `ro.build.product` vain lokitusta varten ilman mallikohtaista vastaavuustarkistusta, <span lang="en">so one ZIP installs on all modern models.</span>
+
+Vastauksessa on sama versio ja koontitunniste kuin ensimmäisessä haarassa (`2.7.1` yllä olevassa esimerkissä), mutta paketti on käännetty arm64-v8a-arkkitehtuurille. Haaroilla on samat versiot ja koontitunnisteet. Ne kootaan samasta lähdekoodista yhdessä eri ABI-kohteille.
+
+:::note
+**CDN-osoite määräytyy tiedoston sisällön perusteella.** Tiedostonimi on SHA-256-tiiviste, eikä polussa ole versiota. Osoite vaihtuu jokaisessa julkaisussa, eikä vanhoja osoitteita voi päätellä. Aiemmat osoitteet voivat palauttaa virheen 404 uuden julkaisun jälkeen, joten alkuperäinen tiedosto kannattaa tallentaa, kun se on saatavilla. Jokainen julkaisu **yritetään** siksi arkistoida Wayback Machineen heti, kun se löydetään. Arkistointi **vahvistetaan** vasta, kun CDN-osoitteen viereen on kirjattu tallennuksen aikaleima tiedostossa [`tools/firmware-index/fw-shelly-walldisplay.dat`](https://github.com/panel-assistant/panel-assistant.io/blob/main/tools/firmware-index/fw-shelly-walldisplay.dat). Tyhjä aikaleima tarkoittaa, että arkistointi on vielä kesken tai epäonnistunut. Tarkista vahvistetut arkistoinnit itse luettelosta. Julkaisua, jonka arkistointia ei ole vahvistettu, ei välttämättä voi enää ladata luettelosta.
+:::
+
+<a id="static-legacy-cdn-sawd-0a1xx10eu1-only"></a>
+
+#### Vanhan haaran staattinen CDN (vain SAWD-0A1XX10EU1)
+
+```
+https://repo.shelly.cloud/firmware/SAWD-0A1XX10EU1/stable/SAWD-0A1XX10EU1.zip
+https://repo.shelly.cloud/firmware/SAWD-0A1XX10EU1/stable/SAWD-0A1XX10EU1-WebViewUpdate.zip
+```
+
+Sisältö on jäänyt versioon 1.2.1 (2023-08-15). WebView’n päivitys-ZIP (107,5 Mt) sisältää järjestelmän WebView’n APK:n vanhemmalle Android 7 -laitteelle. Hakemistolistaus palauttaa virheen 403.
+
+<a id="ota-file-format"></a>
+
+### OTA-tiedostomuoto
+
+Tarkistettu molemmista haaroista. Jokainen OTA-ZIP sisältää seuraavat tiedostot:
+
+- `META-INF/com/google/android/updater-script`, mukautettu komentotulkkipohjainen OTA-asennusskripti (ei Edify).
+- `manifest.json`: `{"name":"WallDisplay[V2]","version":"X.Y.Z","build_id":"...","build_timestamp":"..."}`.
+- `system/priv-app/Stargate/Stargate.apk`, Shellyn käynnistyssovellus (31 Mt arm64:lle, noin 10 Mt armeabi-v7a:lle).
+- `META-INF/MANIFEST.MF`, `CERT.SF` ja `CERT.RSA`, allekirjoitettu SignApk:lla.
+
+Vanhemman haaran paketissa on lisäksi `scatter.txt` (MediaTek MT6580:n osioasettelu) ja `META-INF/com/android/metadata` (koontitunniste `alps/full_k400_mt6580_32_n/...`, Android 7.0). Päivityskomentosarja varmistaa laitteen tuotetunnisteen ennen jatkamista.
+
+Uudemman haaran paketissa on lisäksi päivitykset tiedostoihin `device_owner_2.xml` ja `device_admins.xml` sekä hakemistoon `tzdata/`. Paketissa ei ole `scatter.txt`-tiedostoa, sillä kyseessä ei ole osiotasolla tehtävä uudelleenkirjoitus.
+
+Stargate-APK:n natiivikirjaston polku vahvistaa ABIn: `lib/armeabi-v7a/libstargate_input.so` (vanhempi) ja `lib/arm64-v8a/libstargate_input.so` (uudempi).
+
+<a id="known-firmware-files"></a>
+
+### Tunnetut laiteohjelmistotiedostot
+
+| Tiedosto                                   | Haara                          | Versio                | ABI         | Koko     |
+| ------------------------------------------ | ------------------------------ | --------------------- | ----------- | -------- |
+| `WallDisplay-2.7.1-stable.bin`             | `WallDisplay`                  | 2.7.1                 | armeabi-v7a | 28,6 Mt  |
+| `WallDisplayV2-2.7.1-stable.bin`           | `WallDisplayV2`                | 2.7.1                 | arm64-v8a   | 38 Mt    |
+| `SAWD-0A1XX10EU1-stable-firmware.zip`      | repo.shelly.cloud (staattinen) | 1.2.1 (2023-08-15)    | armeabi-v7a | 12,5 Mt  |
+| `SAWD-0A1XX10EU1-stable-WebViewUpdate.zip` | repo.shelly.cloud (staattinen) | WebView Android 7:lle | armeabi-v7a | 107,5 Mt |
+
+<a id="security"></a>
+
+## Tietoturva
+
+Laiteohjelmiston 2.6.0 julkaisutiedoissa kerrottiin, että RPC oli käytettävissä kaikilla BLE-yhteyksillä ilman todennusta (ilmoittaja [Pen Test Partners](https://www.pentestpartners.com/)). Ongelma korjattiin vaiheittain.
+
+- **2.6.0:** BLE-yhteyden vahvistusikkuna, jonka käyttäjän on hyväksyttävä ennen RPC-istunnon avaamista.
+- **2.7.0:** GATT-palvelin ei hyväksy yhteyksiä, kun _Enable Bluetooth RPC_ on poissa käytöstä. BLE-haun vastaavuusehtoja tiukennettiin tahattomien yhteyksien vähentämiseksi.
+
+<a id="vendor-release-notes"></a>
+
+## Valmistajan julkaisutiedot
+
+import ShellyReleaseNotes from '../../../../../../components/ShellyReleaseNotes.astro';
+
+Lyhyet yhteenvedot kuvaavat Shellyn julkaisutietojen aiheet omin sanoin. Jokainen lähdelinkki osoittaa valmistajan tiedoston tallennettuun versioon, joten myöhemmät muokkaukset eivät muuta linkitettyä sisältöä. ”Archived copy” näkyy vasta, kun Waybackin saatavuusrajapinta on vahvistanut arkistokopion. Lähdetiedosto on tallennettu myös erikseen. Julkaisutietoja voi olla versioista, joiden paketteja ei ole löydetty, eivätkä julkaisutiedot osoita yhteensopivuutta tietyn mallin kanssa.
+
+<div lang="en">
+  <ShellyReleaseNotes />
+</div>
+
+<a id="firmware-versions-that-affect-third-party-apps"></a>
+
+## Kolmannen osapuolen sovelluksiin vaikuttavat laiteohjelmistoversiot
+
+Vakaa haara, uusin ensin. Päivämäärät ovat versiosta 2.8.1 alkaen valmistajan pakettien koontipäiviä ja versiossa 2.8.5 `WallDisplayV2`-paketin päiväys. Tuotteen koko muutosloki on osoitteessa [ShellyGroup/Wall-Display-Changelog](https://github.com/ShellyGroup/Wall-Display-Changelog), joka kattaa version 2.4.0 ja sitä uudemmat. Aiemmat julkaisut ovat kirjautumista edellyttävällä sivustolla `community.shelly.cloud`.
+
+| Versio | Päivämäärä       | Olennainen muutos                                                                                                                                                                                                                                                                                                                        |
+| ------ | ---------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 2.8.5  | 2026-11-08       | Omistaja voi valita WebView’n uudemmissa malleissa. Androidin palautustilan kautta asennettavat tietoturvapäivitykset voivat muuttaa Android-osioita. Ensimmäisessä X2i:n tietoturvapaketissa on asetus, joka ottaa adb-avaimen hyväksynnän käyttöön. X2i:llä on tehty osittaiset kehitystestit, myös ensimmäisellä tietoturvapaketilla. |
+| 2.8.4  | 2026-10-19       | Valmistajan tietoturvakorjauksia varmuuskopion palautukseen, Cloud-palvelimen varmennukseen ja paikallisen verkkokäyttöliittymän käyttöön. X2i:llä on tehty osittaiset kehitystestit. Täysi varmennus on kesken.                                                                                                                         |
+| 2.8.3  | 2026-10-12       | Vakaa versio tarkistuksessa 2026-10-12. Korjauksia Home Assistant -kojelautaan ja päivitysten havaitsemiseen. Osittain testattu X2i:llä. Täysi varmennus on kesken.                                                                                                                                                                      |
+| 2.8.2  | 2026-10-08       | Korjauksia ryhmäohjaukseen ja Shelly Cloud -yhteyden muodostamiseen uudelleen. X2i:llä on tehty osittaiset kehitystestit. Täysi varmennus on kesken.                                                                                                                                                                                     |
+| 2.8.1  | 2026-10-06       | Valmistajan kameran puhetoiminnon mikrofoni tallentaa ääntä vain, kun painiketta pidetään painettuna.                                                                                                                                                                                                                                    |
+| 2.8.0  | Katso muutosloki | Uudempiin malleihin Matter-ominaisuuksia ja mahdollisuus palata tehtaalla asennettuun sovellusversioon. Tehdasasetusten palautukseen liittyy rajoituksia.                                                                                                                                                                                |
+| 2.7.3  | 2026-07-29       | Aiempi selvitys: vanhemman haaran OTA ilmoittaa `userdebug`-peruskoontiversion.                                                                                                                                                                                                                                                          |
+| 2.7.2  | 2026-07-16       | Tehdasasetusten palautus poistaa kolmannen osapuolen sovellukset.                                                                                                                                                                                                                                                                        |
+| 2.7.0  | 2026-06-03       | Sisäinen Home Assistant -selain on jälleen tuettu ja sisältää välimuistin tyhjennyksen. OTA tarkistaa laitteistoyhteensopivuuden. GATT ei hyväksy yhteyksiä, kun BLE:n kautta toimiva RPC on poissa käytöstä.                                                                                                                            |
+| 2.6.0  | 2026-05-12       | AppStore (vain uudemmat mallit), OTA-tarkistus tunnin välein ja BLE:n todennusikkuna. Sisäinen Home Assistant -selain on merkitty vanhentuneeksi AppStore-malleissa.                                                                                                                                                                     |
+| 2.5.6  | 2026-02-04       | WebView keskeytetään taustalla raskailla Home Assistant -kojelaudoilla kaatumisten estämiseksi. Tämä lataa myös WebRTC-virrat uudelleen.                                                                                                                                                                                                 |
+| 2.5.3  | Noin 2025-10     | WebView’n version tarkistus vanhassa X1:ssä.                                                                                                                                                                                                                                                                                             |
+| 2.5.1  | 2025-10-27       | Androidin esteettömyysasetukset tulivat näkyviin.                                                                                                                                                                                                                                                                                        |
+| 2.3.4  | 2025-02-23       | Kiireellinen korjaus OTA-päivityskanavan vikaan, jonka vuoksi laitteet jäivät vanhaan laiteohjelmistoon.                                                                                                                                                                                                                                 |
+| 1.2.1  | 2023-08-15       | Vanhin varmasti ladattavissa oleva versio (staattinen CDN).                                                                                                                                                                                                                                                                              |
+
+<a id="device-profiles-known-and-unknown"></a>
+
+## Laiteprofiileista tunnetut ja avoimet tiedot
+
+OTA-haaroja vastaavat kaksi yleistä mallistoprofiilia, [`shelly-wall-display.yaml`](https://github.com/panel-assistant/android/blob/main/app/src/main/assets/device-profiles/shelly-wall-display.yaml) ja [`shelly-wall-display-v2.yaml`](https://github.com/panel-assistant/android/blob/main/app/src/main/assets/device-profiles/shelly-wall-display-v2.yaml). Niiden lisäksi XL:llä on mallikohtainen tuki paneelisovelluksen versiosta 1.0.1 alkaen ja X2i:llä [oma laiteprofiilinsa](https://github.com/panel-assistant/android/blob/main/app/src/main/assets/device-profiles/shelly-wall-display-x2i.yaml). Yksi OTA-haara kattaa liian laajan laitejoukon kuvaamaan tarkasti mallikohtaisia SoC-, näyttö- ja reletietoja. Siksi molemmat mallistoprofiilit pysyvät tarkoituksella yleisluonteisina ja niiden kentät alustavina. Ne kuvataan alla olevassa taulukossa. X2i:n tosiasiassa ilmoittamat tiedot löytyvät [sen omalta sivulta](/fi/hardware/panels/shelly/wall-display-x2i/).
+
+<a id="known-or-derivable-from-firmware"></a>
+
+### Tunnetut tai laiteohjelmistosta pääteltävät tiedot
+
+| Kenttä                            | `shelly-wall-display` (vanhempi)                                                                  | `shelly-wall-display-v2` (uudempi)               | Lähde                                                                                                                                                                                                                                       |
+| --------------------------------- | ------------------------------------------------------------------------------------------------- | ------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `soc_class`                       | Mallikohtainen. Alkuperäisessä mallissa MT6580, X2:ssa SC7731E.                                   | Mallikohtainen. X1i:ssä RK3326-S, XL:ssä RK3566. | Viralliset mallisivut ja OTA-koontitunnisteet.                                                                                                                                                                                              |
+| `platform.su_form` / `app_can_su` | `none` / `false`                                                                                  | `none` / `false`                                 | Käyttäjille ei ole tarjolla root-oikeuksia. Vanhemman haaran kohde on `userdebug`-peruskoontiversio, uudempi ei ilmoita koontityyppiä. Katso [Käyttöoikeudet](#access-model).                                                               |
+| `hardware.led.mechanism`          | `none`                                                                                            | `none`                                           | Profiilin nykyinen määritys. Tarkistamatta osalla malleista.                                                                                                                                                                                |
+| `hardware.screen_off`             | `brightness-zero`                                                                                 | `vendor-rpc`                                     | Uudemman Stargaten näytön rajapinta. Jos se ei ole käytettävissä tai se on suojattu salasanalla, käytetään Androidin näytön aikakatkaisua.                                                                                                  |
+| `platform.has_recents`            | `true`                                                                                            | `false`                                          | Uudemman haaran määritys perustuu X2i:n laiteohjelmistolla mitattuun toimintaan. Muut mallit on vielä tarkistettava laitteella.                                                                                                             |
+| `hardware.relay_base`             | `/sys/devices/platform/leds`, yksi rele (`red_enable`), paneelisovelluksen versiosta 1.0.7 alkaen | Puuttuu                                          | X2:n omistajan raportti. Sovellus tarjoaa releen vain, jos solmun voi avata kirjoitettavaksi. Uudemman haaran profiili ei määritä releitä, joten sen mallit käyttävät Home Assistantin Shelly-integraatiota. Katso yllä X2i:n mitattu tapa. |
+| `hardware.zigbee_gateway_dir`     | Puuttuu                                                                                           | Puuttuu                                          | Ei Zigbee- tai Thread-radiota.                                                                                                                                                                                                              |
+| `sensors.proximity_technology`    | Puuttuu                                                                                           | Puuttuu                                          | Jäljellä olevat mallit on tarkistettava laitteella.                                                                                                                                                                                         |
+| `sensors.light_technology`        | `Ambient light`                                                                                   | `Ambient light`                                  | Viralliset mallisivut. <span lang="en">Android API exposure unverified outside the X2i</span>                                                                                                                                               |
+| Sovelluspaketti                   | `cloud.shelly.stargate` (aloitusnäytön käynnistyssovellus)                                        | Sama                                             | Stargate-APK:n luettelotiedosto. Version 2.7.3 paketti asentaa myös laitteen omistajan käytäntötiedostoja.                                                                                                                                  |
+
+<a id="unknown-until-a-live-unit-is-examined"></a>
+
+### Laitteella tarkistettavat avoimet tiedot
+
+- Tarkat laitteen ilmoittamat tunnisteet, joilla X2:n ja X1i:n voi erottaa ilman vääriä profiiliosumia. X2i:n diagnostiikka tunnistaa Jennan. XL:n omistajan diagnostiikka tunnistaa Blaken.
+- Näkyvätkö X2:n ja X1i:n kaikki dokumentoidut anturit Androidin `SensorManager`-rajapinnassa ja vastaavatko XL:n lähestymislukemat ja herätystoiminta sen anturimäärityksiä.
+- `platform.has_recents` muissa malleissa kuin X2i:ssä. Uudemman haaran profiilissa ei ole Viimeaikaiset sovellukset -toimintoa X2i:n laiteohjelmistosta tehtyjen havaintojen perusteella. Vanhemman haaran profiili ilmoittaa sen käytettävissä olevaksi. X2i:ssä kyseinen painike ja Androidin vastaava esteettömyystoiminto eivät tee mitään, koska laiteohjelmistossa ei ole viimeaikaisten tehtävien hakemistoa.
+- Näytön oletustiheys ja sopiva `provisioning.display.density` kullekin mallille.
+- Voiko vanhemman haaran `userdebug`-peruskoontiversiolla muodostaa adb-yhteyden ja käyttää `adb root` -komentoa, jolloin aputaustapalvelu olisi mahdollinen. Yhdessä X2i:ssä on tehtaalla asennettu `user`-koontiversio, joten siinä ei ole valmistajan tarjoamaa tapaa saada root-oikeuksia. Muiden uudempien mallien toimintaa ei ole testattu.
+- Voiko paneelisovelluksen HTTP-palveluun yhdistää lähiverkosta sen ilmoittamassa portissa (oletuksena 8888). Tämä riippuu laitteen palomuurista.
+
+<a id="sources"></a>
+
+## Lähteet
+
+- [ShellyGroup/Wall-Display-Changelog](https://github.com/ShellyGroup/Wall-Display-Changelog) on laiteohjelmiston virallinen muutosloki.
+- [SECURITY_POSTURE.md](https://github.com/ShellyGroup/Wall-Display-Changelog/blob/main/SECURITY_POSTURE.md) kertoo Shellyn omat tiedot nykyisen laitesukupolven koontityypistä, adb:stä, manuaalisesta sovellusten asennuksesta ja päivitysten allekirjoituksesta.
+- [Shelly Wall Displayn tukisivu](https://kb.shelly.cloud/knowledge-base/shelly-wall-display) käsittelee alkuperäistä 4 tuuman mallia.
+- [Shelly Wall Display X2:n tukisivu](https://kb.shelly.cloud/knowledge-base/shelly-wall-display-x2)
+- [Shelly Wall Display X1i:n tukisivu](https://kb.shelly.cloud/knowledge-base/shelly-wall-display-x1i)
+- [Shelly Wall Display X2i:n tukisivu](https://kb.shelly.cloud/knowledge-base/shelly-wall-display-x2i)
+- [Shelly Wall Display XL:n tukisivu](https://kb.shelly.cloud/knowledge-base/shelly-wall-display-xl)
+- [Shelly Gen2 RPC API](https://shelly-api-docs.shelly.cloud/gen2/ComponentsAndServices/Shelly/) dokumentoi kutsut `Shelly.CheckForUpdate` ja `Shelly.Update`.
+- [home-assistant/frontend#28755](https://github.com/home-assistant/frontend/issues/28755) käsittelee XL:n sisäisen selaimen piirto-ongelmaa.
+- [home-assistant/core#162665](https://github.com/home-assistant/core/issues/162665) käsittelee Home Assistant -integraation yhteensopivuutta.
+- [Pen Test Partners](https://www.pentestpartners.com/) ilmoitti BLE RPC:n todennusongelmasta, joka korjattiin versioissa 2.6.0 ja 2.7.0.

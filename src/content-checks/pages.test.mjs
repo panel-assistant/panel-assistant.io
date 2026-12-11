@@ -4,7 +4,25 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 
-const LOCALES = ['de', 'es', 'fr', 'it', 'nl', 'pl', 'uk', 'zh-hans'];
+const LOCALES = [
+  'da',
+  'de',
+  'es',
+  'fi',
+  'fr',
+  'hu',
+  'it',
+  'nb',
+  'nl',
+  'pl',
+  'pt-pt',
+  'ro',
+  'sv',
+  'uk',
+  'zh-hans',
+  'zh-hant',
+];
+const FIRST_USE_LOCALES = ['sv', 'da', 'pt-pt', 'nb', 'ro', 'hu', 'zh-hant', 'fi'];
 
 // Public label contract: this pinned English subset keeps removal guidance aligned with Panel Assistant.
 const removalStrings = JSON.parse(
@@ -16,11 +34,18 @@ const REMOVE_REPAIR = removalStrings.issues.remove_from_panel.title.replace('{pa
 // The broadcast that frees an ADB uninstall of the panel app, as Panel Assistant's own removal sends it.
 const RELEASE_RECEIVER = 'ReleaseDeviceAdminReceiver';
 
+// Strips tags until the text stops changing, the form CodeQL asks for (js/incomplete-multi-character-sanitization). The text is compared, never rendered.
+const stripTags = (s) => {
+  let previous;
+  do {
+    previous = s;
+    s = s.replace(/<[^>]+>/g, '');
+  } while (s !== previous);
+  return s;
+};
 const html = (path) => readFileSync(`dist${path}index.html`, 'utf8');
 const plain = (fragment) =>
-  fragment
-    .replace(/<(script|style)\b[\s\S]*?<\/\1>/g, '')
-    .replace(/<[^>]+>/g, '')
+  stripTags(fragment.replace(/<(script|style)\b[\s\S]*?<\/\1>/g, ''))
     .replace(/&nbsp;/g, ' ')
     .replace(/&lt;/g, '<')
     .replace(/&gt;/g, '>')
@@ -296,10 +321,14 @@ test('routine install, update and repair guidance needs no command line outside 
     return shell.test(body) || command.test(plain(body));
   });
   assert.deepEqual(offending, []);
+  const home = text('/');
   assert.match(
-    text('/'),
-    /Everything happens in Home Assistant[\s\S]*Nothing to install on your computer[\s\S]*switch on debugging in its own Settings[\s\S]*Sonoff NSPanel Pro[\s\S]*Tuya TPA10[\s\S]*The same result/,
+    home,
+    /Install from your browser.*USB install runs from Home Assistant in Chrome or Edge/,
   );
+  assert.match(home, /Sonoff NSPanel Pro.*tested\s+2\.6\.8-beta\.33.*Tuya TPA10.*manual update/);
+  assert.match(home, /tries to back up the panel’s settings.*returns on the selected version/);
+  assert.doesNotMatch(home, /interrupted install is safe to run again|picks up where it left off/);
 });
 
 test('bookmarked security mode pages send readers to the security reference in their language', () => {
@@ -311,5 +340,78 @@ test('bookmarked security mode pages send readers to the security reference in t
       `${prefix}/manage/security-mode/ must redirect to ${target}`,
     );
     assert.match(content(target), /<h1\b/);
+  }
+});
+
+test('first-use and recovery links preserve the locale and inherited anchors', () => {
+  const recovery = '/manage/updates-and-recovery/#a-panel-that-cannot-be-updated';
+  const webView = '/hardware/guides/update-the-webview/#manual-fallback';
+  const paths = [
+    ['/hardware/panels/meta/portal-10-gen2/', recovery],
+    ['/home-assistant/repairs/', recovery],
+    ['/hardware/panels/meta/portal-10-gen2/', '/install/install-over-usb/'],
+    ['/hardware/panels/meta/portal-10-gen2/', '/install/installing-ha-paneld/'],
+    ['/hardware/', '/hardware/panels/sonoff/#gaining-adb-and-root-access'],
+    ['/hardware/panels/sonoff/', webView],
+  ];
+  for (const [from, to] of paths) {
+    assert.ok(content(from).includes(`href="${to}"`), from);
+    for (const locale of FIRST_USE_LOCALES) {
+      const prefix = `/${locale}`;
+      assert.ok(content(prefix + from).includes(`href="${prefix + to}"`), prefix + from + to);
+      const [pathname, fragment] = to.split('#');
+      if (fragment) assert.ok(content(prefix + pathname).includes(`id="${fragment}"`), prefix + to);
+    }
+  }
+});
+
+test('the localized WebView guide links to the TPA10 procedure in the same locale', () => {
+  const guide = '/hardware/guides/update-the-webview/';
+  const model = '/hardware/panels/tuya/tpa10/';
+  const anchor = 'webview-update-this-first';
+  assert.ok(content(guide).includes(`href="${model}#${anchor}"`), guide);
+  for (const locale of FIRST_USE_LOCALES) {
+    const prefix = `/${locale}`;
+    const path = prefix + guide;
+    const language = { 'pt-pt': 'pt-PT', 'zh-hant': 'zh-TW' }[locale] ?? locale;
+    const article = content(path);
+    assert.match(article, new RegExp(`^ [^>]*\\blang="${language}"`), path);
+    assert.ok(article.includes(`href="${prefix + model}#${anchor}"`), path);
+    assert.ok(content(prefix + model).includes(`id="${anchor}"`), prefix + model);
+  }
+});
+
+test('English passages in native first-use articles declare their spoken language', () => {
+  const cases = [
+    [
+      ['sv', 'da'],
+      '/install/supported-panels/',
+      ['Panel Assistant runs', 'A panel that is not named'],
+    ],
+    [['fi', 'zh-hant'], '/start/getting-started/', ['The hard part', 'If the panel is already']],
+    [['sv', 'da', 'fi', 'zh-hant'], '/home-assistant/custom-integration/', ['The installer.']],
+    [
+      FIRST_USE_LOCALES,
+      '/manage/updates-and-recovery/',
+      ['If the Repair stays', 'Panel Assistant checks the panel before'],
+    ],
+    [
+      FIRST_USE_LOCALES,
+      '/hardware/guides/update-the-webview/',
+      ['Installation and panel-app updates', 'The plain sideload below'],
+    ],
+  ];
+  for (const [locales, route, phrases] of cases) {
+    for (const locale of locales) {
+      const path = `/${locale}${route}`;
+      const marked = [...content(path).matchAll(/<(span|div) lang="en">([\s\S]*?)<\/\1>/g)].map(
+        (m) => plain(m[2]),
+      );
+      for (const phrase of phrases)
+        assert.ok(
+          marked.some((line) => line.startsWith(phrase)),
+          path + phrase,
+        );
+    }
   }
 });

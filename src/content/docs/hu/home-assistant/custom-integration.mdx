@@ -1,0 +1,55 @@
+---
+title: Az integráció telepítése
+description: A Panel Assistant telepítése a beépített Közösségi tárból a Home Assistant 2026.11-es vagy újabb verzióján, illetve HACS-ból a támogatott régebbi verziókon.
+---
+
+import { LinkButton } from '@astrojs/starlight/components';
+
+A Panel Assistant egyéni integráció. A használatához a Home Assistant **2026.8.3-as vagy újabb verziója** szükséges. A **2026.11-es vagy újabb verziókon** használd a beépített [Közösségi tárat](https://www.home-assistant.io/integrations/marketplace/) (Marketplace). A **2026.8.3-tól 2026.10-ig** használd a [HACS-ot](https://hacs.xyz/).
+
+<LinkButton
+  href="https://my.home-assistant.io/redirect/marketplace_repository/?owner=panel-assistant&repository=ha-integration&category=integration"
+  icon="external"
+>
+  Megnyitás a Közösségi tárban
+</LinkButton>
+
+A gomb a Panel Assistant letöltési oldalát nyitja meg a Közösségi tárban. Ezután még telepítened kell az integrációt, majd hozzá kell adnod a Panel Assistantot.
+
+## Home Assistant 2026.11 vagy újabb – Közösségi tár
+
+1. Jelentkezz be rendszergazdaként, majd nyisd meg a **Beállítások** → **Közösségi tár** (**Marketplace**) oldalt. Ha megjelenik a figyelmeztetés, fogadd el, és ha a Közösségi tár kéri, csatlakoztasd a GitHub-fiókodat.
+2. Keresd meg és nyisd meg a **Panel Assistant** integrációt, vagy használd a fenti gombot.
+3. Kattints a **Telepítés** gombra, ellenőrizd a verziót, majd erősítsd meg a **Telepítés** gombbal.
+4. A telepítés után kövesd a beállítási útmutatást. Ha a Közösségi tár a Home Assistant újraindítását kéri, előbb indítsd újra. A **Beállítások** → **Eszközök és szolgáltatások** → **Integráció hozzáadása** lehetőségen keresztül is kiválaszthatod a **Panel Assistant** integrációt.
+
+Ha a Home Assistant 2026.11-re frissítése előtt HACS-ot használtál, a Közösségi tár megőrzi a telepített és az egyéni tárolóidat. Az átálláshoz nem kell eltávolítanod és újratelepítened a Panel Assistantot.
+
+## Home Assistant 2026.8.3-tól 2026.10-ig – HACS
+
+1. Telepítsd a [HACS-ot](https://hacs.xyz/docs/use/), ha még nincs telepítve.
+2. A HACS-ban keresd meg és nyisd meg a **Panel Assistant** integrációt.
+3. Töltsd le a **Panel Assistant** integrációt, majd indítsd újra a Home Assistantot.
+4. A **Beállítások** → **Eszközök és szolgáltatások** → **Integráció hozzáadása** útvonalon válaszd a **Panel Assistant** integrációt.
+
+<a id="updates-and-pre-releases"></a>
+<a id="updates"></a>
+
+## Frissítések
+
+Alapértelmezés szerint a stabil kiadások jelennek meg. A Home Assistant 2026.11-es vagy újabb verzióján az integráció frissítéseit a **Beállítások** → **Frissítések** alatt találod. Telepítsd a frissítést, majd a **Javítások** alatt megjelenő újraindítási utasítás szerint indítsd újra a Home Assistantot, hogy betöltse az új verziót. A támogatott régebbi verziókon a HACS-ban töltsd le a frissítést, és indítsd újra a Home Assistantot, amikor erre utasítást kapsz. Az integráció frissítése és a [panel alkalmazásának frissítése](/hu/manage/updates-and-recovery/) két külön művelet. A Home Assistant rövid összefoglalót ad az egyes frissítésekhez. Az összes változást a [kiadási megjegyzésekben](/hu/release-notes/) találod.
+
+## Mit biztosít az integráció?
+
+- **Telepítő.** A panel hozzáadásán a Home Assistant vezet végig. Ellenőrzi a panelt, a hálózaton vagy [USB-n](/hu/install/install-over-usb/) keresztül telepíti a panel alkalmazását, elindítja, és csak ezután hozza létre az eszközt. Ha az alkalmazás már fut a panelen, az integráció újratelepítés nélkül átveszi a panelt.
+- **Panelenként egy eszköz.** Minden panel megjelenik az **Eszközök és szolgáltatások** alatt egy állapotérzékelővel és letölthető diagnosztikával. A diagnosztikai adatokból eltávolítjuk az érzékeny részleteket, így segítségkéréskor megoszthatod őket.
+- **Minden paneled egy helyen.** A rendszergazdák a Home Assistant oldalsávjából megnyithatják a Panel Assistantot, kiválaszthatnak egy panelt, és a saját webes felületét a Home Assistanton belül használhatják. A választóban az **Összes panel** az első, elkülönítve az egyes panelektől. Az oldalsáv megnyitásakor ez jelenik meg.
+- **Beállítások és naplók az összes panelhez.** A Panel Assistant 1.1-ben az **Összes panel** alatt két lap fogja össze a beállításokat és naplókat minden panelhez, a később hozzáadottakhoz is.
+  - A **Beállítások** lapon találod a **Panelnaplók** kártyát. Itt adhatod meg az összes panel közös naplózási célját (Kikapcsolva, Home Assistant-napló, Syslog UDP-n vagy TCP-n, illetve HTTP), az alkalmazásnapló szintjét (alapból Figyelmeztetés) és a rendszernapló szintjét (alapból Kikapcsolva). Syslog esetén add meg a kiszolgálót és a portot. HTTP esetén add meg az URL-t. Ha az URL tartalmaz portot, a rendszer azt használja, egyébként a **Port** mezőben megadott értéket. A sorokat a Home Assistant naplójába is másolhatod. Ha a cél **Kikapcsolva**, a **Naplók** lap csak addig jeleníti meg élőben az érkező sorokat, amíg nyitva van. Ha egy korábbi alkalmazásverzió naplózási célt mentett egy panelen, választható lehetőségként jelenik meg, amíg be nem állítasz egy célt.
+  - A **Naplók** lap az összes csatlakoztatott panelről beérkezett sorokat mutatja, a legújabbakkal kezdve. Minden sornál látható a panel neve, az időpont, a forrás (Alkalmazás, Rendszer vagy Böngészőkonzol), a szint és a címke. A lista folyamatosan frissül, és panel, forrás, valamint minimális szint szerint szűrhető. A lap csak a memóriában tartja a sorokat, panelenként legfeljebb 500-at a Home Assistant indulása óta. A beállított cél elmentheti a saját másolatát.
+
+  Ez váltja fel a panelek konfigurációs ablakában korábban megjelenő **Panelnaplók (összes panel)** (**Panel logs (all panels)**) részt.
+
+## Segítség és visszajelzés
+
+A Panel Assistant új, és gyorsan fejlődik. A már telepített panelt a Home Assistantban a hozzá tartozó frissítési entitásról frissítheted. A lépéseket a [Frissítés és helyreállítás](/hu/manage/updates-and-recovery/) oldalon találod. Visszajelzéseket a [hibajegyeknél](https://github.com/panel-assistant/ha-integration/issues) és a [Discordon](https://panel-assistant.io/go/discord) várunk.

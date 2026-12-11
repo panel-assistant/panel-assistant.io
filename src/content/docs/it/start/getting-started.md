@@ -82,20 +82,15 @@ Se il pannello è già sulla parete, a Home Assistant basta il suo indirizzo.
 <img class="light:sl-hidden" src="/screenshots/ha-authorize-dark.png" width="580" height="354" alt="Home Assistant attende che tu selezioni Consenti sempre da questo computer e tocchi Consenti sul pannello; poi prosegue automaticamente">
 <img class="dark:sl-hidden" src="/screenshots/ha-authorize-light.png" width="580" height="354" alt="Home Assistant attende che tu selezioni Consenti sempre da questo computer e tocchi Consenti sul pannello; poi prosegue automaticamente">
 </figure>
-<figure>
-<figcaption><span>5</span> Apri la pagina di configurazione del pannello</figcaption>
-<img class="light:sl-hidden" src="/screenshots/ha-done-dark.png" width="580" height="248" alt="Home Assistant propone la pagina di configurazione del pannello e chiede di tornare e selezionare Fatto dopo averla completata">
-<img class="dark:sl-hidden" src="/screenshots/ha-done-light.png" width="580" height="248" alt="Home Assistant propone la pagina di configurazione del pannello e chiede di tornare e selezionare Fatto dopo averla completata">
-</figure>
 </div>
 
 Se il pannello chiede se consentire il debug, seleziona **Consenti sempre da questo computer** e tocca **Consenti** sul pannello; Home Assistant prosegue da solo. Poi conferma l’installazione.
 
-In entrambi i casi, la procedura guidata si occupa della parte complicata. Controlla cosa c’è già sul pannello, installa la versione corrente dell’app del pannello, la avvia e ne verifica il corretto funzionamento. Un pannello su cui l’app è già in esecuzione viene adottato, senza reinstallarla. Il pannello riconosce il proprio modello e carica il profilo hardware corrispondente, così schermo, pulsanti, LED e sensori arrivano in Home Assistant pronti all’uso. Vedi [Aggiungi un pannello](/it/install/installing-ha-paneld/).
+Entrambi i programmi di installazione controllano cosa c’è già sul pannello. Per una nuova installazione, il programma installa la versione selezionata, avvia l’app e verifica che risponda. Il programma di installazione via rete può collegare un pannello su cui l’app è già in esecuzione senza reinstallarla. Se l’app riconosce il modello, può caricare un profilo hardware adatto. Vedi [Aggiungi un pannello](/it/install/installing-ha-paneld/).
 
 ## 4. Completa la procedura guidata del pannello
 
-Poi si passa alla procedura guidata di configurazione del pannello. È fornita dal pannello e si apre nel browser sul computer, non sullo schermo del pannello. Dopo un’installazione via rete, Home Assistant mostra **Completa la configurazione di questo pannello**: apri la pagina di configurazione del pannello, completa i passaggi, poi torna a Home Assistant e seleziona **Fatto**. Dopo un’installazione USB, la finestra del programma di installazione passa direttamente alla procedura guidata. Essendo fornita dal pannello, si carica solo in un browser sulla sua stessa rete.
+Se il pannello deve ancora essere configurato, completa la configurazione sul suo schermo oppure apri la pagina di configurazione in un browser sulla stessa rete. Dopo un’installazione via rete, Home Assistant offre un link alla configurazione e di solito prosegue quando il pannello segnala che è completata. Se Home Assistant ti chiede di verificare di nuovo, seleziona lì **Invia** dopo aver completato la configurazione. Dopo un’installazione tramite USB, segui le istruzioni di configurazione nella finestra del programma di installazione.
 
 La procedura guidata chiede un nome per il pannello, lo fa accedere a Home Assistant e chiede quale plancia mostrare e in quale area si trovi il pannello. Il pannello si connette con l’account Home Assistant con cui accedi, quindi se il browser è connesso con il tuo account, anche il pannello potrebbe connettersi con quello; per usare un account dedicato al pannello, accedi invece con quell’account. Con il filtro delle entità abilitato, il pannello carica solo le entità usate da quella plancia, ed è questo che lo mantiene veloce. Vedi [Connetti un pannello](/it/home-assistant/connect-a-panel/).
 
@@ -104,8 +99,8 @@ La configurazione può essere completata anche quando il motore del browser del 
 <div class="pa-steps pa-steps--panel" role="region" aria-label="La procedura guidata di configurazione del pannello, passo dopo passo" tabindex="0">
 <figure>
 <figcaption><span>1</span> Dai un nome al pannello</figcaption>
-<img class="light:sl-hidden" src="/screenshots/panel-setup-name-dark.png" width="524" height="702" alt="La procedura guidata del pannello chiede un ID e un nome leggibile, con un’anteprima dei nomi delle entità che userà Home Assistant">
-<img class="dark:sl-hidden" src="/screenshots/panel-setup-name-light.png" width="524" height="702" alt="La procedura guidata del pannello chiede un ID e un nome leggibile, con un’anteprima dei nomi delle entità che userà Home Assistant">
+<img class="light:sl-hidden" src="/screenshots/panel-setup-name-dark.png" width="524" height="702" alt="Il passaggio Assegna un nome al pannello, con i campi ID pannello e Nome leggibile ed esempi di ID delle entità">
+<img class="dark:sl-hidden" src="/screenshots/panel-setup-name-light.png" width="524" height="702" alt="Il passaggio Assegna un nome al pannello, con i campi ID pannello e Nome leggibile ed esempi di ID delle entità">
 </figure>
 <figure>
 <figcaption><span>2</span> Accedi a Home Assistant</figcaption>
