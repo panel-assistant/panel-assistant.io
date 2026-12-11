@@ -18,12 +18,12 @@ run-name: Sonoff firmware discovery · ${{ github.event_name }}
 #
 # On a find it appends the entries to fw-120p.dat / fw-86p.dat, re-runs the
 # availability probe to validate every new URL and byte size against the CDN,
-# and opens a pull request. main requires a reviewed PR, so it cannot push
-# directly. Merging the .dat PR rebuilds the website catalogue.
+# opens a pull request, merges it and requests the site rebuild. Nobody
+# reviews the data PR by hand.
 #
 # Hardware-verification claims in site prose stay under human review.
 #
-# No secrets required — the PR is opened with the built-in GITHUB_TOKEN.
+# No secrets required — the PR is opened and merged with the built-in GITHUB_TOKEN.
 
 on:
   schedule:
@@ -80,7 +80,8 @@ jobs:
     timeout-minutes: 10
     permissions:
       contents: write # push the update branch
-      pull-requests: write # open/update the index PR (main requires PR review)
+      pull-requests: write # open, update and merge the index PR
+      actions: write # request the site rebuild after the merge
 
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -155,7 +156,17 @@ jobs:
               --title "$msg" \
               --body "Automated NSPanel Pro firmware discovery. Every appended URL was confirmed by ZIP magic and re-validated at its recorded byte size against the CDN.
 
-          Review the firmware data, vendor-note summaries and the site firmware guide before merging. Do not widen any hardware-verification claim from CDN evidence. Full ROMs are not discoverable automatically (their filenames embed a build date), so check for one by hand if this release needs a checkpoint."
+          It merges itself and the site rebuilds. Check the vendor-note summaries and the site firmware guide afterwards. Do not widen any hardware-verification claim from CDN evidence. Full ROMs are not discoverable automatically (their filenames embed a build date), so check for one by hand if this release needs a checkpoint."
+          fi
+
+          # The data PR merges itself: nobody reviews it by hand.
+          # A merge made with the built-in token starts no push run, so the site
+          # rebuild is requested explicitly; that build still checks the data and
+          # publishes nothing if it fails.
+          pr="$(gh pr list --repo "$GITHUB_REPOSITORY" --head "$branch" --base main --state open --json number --jq '.[0].number')"
+          if [ -n "$pr" ]; then
+            gh pr merge "$pr" --repo "$GITHUB_REPOSITORY" --squash
+            gh workflow run ci.yml --repo "$GITHUB_REPOSITORY" --ref main
           fi
 
       - name: Report release-note refresh failure
