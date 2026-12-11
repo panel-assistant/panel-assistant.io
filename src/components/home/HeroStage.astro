@@ -23,14 +23,60 @@ const play = `(${playHero})(window,${inlineJson(stage.play)});`;
 
 <script is:inline set:html={choose} />
 <style is:inline set:html={stage.css}></style>
-<figure
-  class="hero-stage"
-  role="img"
-  aria-label={stage.label}
-  data-phone={stage.usePhone || undefined}
-></figure>
-<script is:inline set:html={play} />
+<div class="hero-stage-frame">
+  <figure
+    class="hero-stage"
+    role="img"
+    aria-label={stage.label}
+    data-phone={stage.usePhone || undefined}
+  ></figure>
+  <script is:inline set:html={play} />
+</div>
 <style>
+  .hero-stage-frame {
+    position: relative;
+    width: 100%;
+  }
+  /* The pause and play button: 44 px square for a finger, a pause or play glyph drawn in CSS. */
+  .hero-stage-frame :global(.hero-toggle) {
+    position: absolute;
+    right: 0.75rem;
+    bottom: 0.75rem;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: rgb(0 0 0 / 0.55);
+    color: #fff;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+  }
+  .hero-stage-frame :global(.hero-toggle:hover) {
+    background: rgb(0 0 0 / 0.75);
+  }
+  .hero-stage-frame :global(.hero-toggle:focus-visible) {
+    outline: 2px solid #fff;
+    outline-offset: 2px;
+    box-shadow: 0 0 0 4px rgb(0 0 0 / 0.75);
+  }
+  .hero-stage-frame :global(.hero-toggle)::before {
+    content: '';
+    display: block;
+    width: 0.75rem;
+    height: 0.875rem;
+    border-inline: 0.25rem solid currentColor;
+    box-sizing: border-box;
+  }
+  .hero-stage-frame :global(.hero-toggle[data-state='stopped'])::before {
+    width: 0;
+    height: 0;
+    margin-left: 0.2rem;
+    border-block: 0.45rem solid transparent;
+    border-inline: 0.8rem solid currentColor;
+    border-inline-end-width: 0;
+  }
   .hero-stage {
     position: relative;
     width: 100%;

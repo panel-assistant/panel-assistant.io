@@ -81,7 +81,16 @@ export function heroSetup({ variants, media, label }) {
     label: labels[live[0]],
     css: posterCss({ live, available, media, usePhone }),
     choose: { live, available },
-    play: { videos, labels, usePhone, phoneQuery: PHONE_QUERY },
+    play: {
+      videos,
+      labels,
+      usePhone,
+      phoneQuery: PHONE_QUERY,
+      controls: {
+        pause: label('pause') ?? 'Pause the animation',
+        play: label('play') ?? 'Play the animation',
+      },
+    },
   };
 }
 
