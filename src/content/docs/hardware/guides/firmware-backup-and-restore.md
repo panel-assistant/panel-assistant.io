@@ -22,40 +22,50 @@ Read every partition straight off the running panel, over the network. These com
 
 ```bash
 IP=192.168.1.50         # replace with your panel's IP address
-mkdir -p backup && cd backup || exit 1
+DIR="backup-$(date +%Y%m%d-%H%M%S)"   # a new folder each run; earlier backups are never touched
+mkdir "$DIR" && cd "$DIR" || exit 1
 adb -s "$IP:5555" shell 'su 0 sh -c "for f in /dev/block/by-name/*; do echo \$(basename \$f) \$(readlink -f \$f); done"' > partitions.txt \
-  && [ -s partitions.txt ] || { echo "could not list partitions; stop"; exit 1; }
+  || { echo "could not list partitions; stop"; exit 1; }
+tr -d '\r' < partitions.txt > inventory.txt
+[ -s inventory.txt ] || { echo "the partition list is empty; stop"; exit 1; }
+while read -r name dev extra; do
+  case "$name" in ''|*[!A-Za-z0-9_.-]*) echo "bad partition name '$name'; stop"; exit 1 ;; esac
+  case "$dev" in /dev/block/by-name/*|'') echo "$name did not resolve to a block device; stop"; exit 1 ;; esac
+  case "$dev" in /dev/block/*) ;; *) echo "$name resolved to '$dev'; stop"; exit 1 ;; esac
+  [ -z "$extra" ] || { echo "unexpected line for $name; stop"; exit 1; }
+done < inventory.txt || exit 1
 while read -r name dev; do
-  [ -n "$dev" ] || continue
   echo "backing up $name ($dev)"
-  rm -f "./$name.img"
   size=$(adb -s "$IP:5555" shell "su 0 blockdev --getsize64 $dev" </dev/null | tr -d '\r')
   case "$size" in ''|*[!0-9]*) echo "could not read the size of $name; stop"; exit 1 ;; esac
   adb -s "$IP:5555" shell "su 0 sh -c 'rm -f /sdcard/$name.img && dd if=$dev of=/sdcard/$name.img bs=1M 2>/dev/null'" </dev/null \
     || { echo "reading $name failed; stop"; exit 1; }
-  adb -s "$IP:5555" pull "/sdcard/$name.img" "./$name.img" </dev/null \
-    || { echo "copying $name failed; the panel copy is kept; stop"; exit 1; }
-  [ "$(wc -c < "./$name.img" | tr -d ' ')" = "$size" ] \
-    || { rm -f "./$name.img"; echo "$name.img was not $size bytes and was deleted; the panel copy is kept; stop"; exit 1; }
-  adb -s "$IP:5555" shell "rm /sdcard/$name.img" </dev/null
-done < partitions.txt
-echo "every partition backed up and size-checked"
+  adb -s "$IP:5555" pull "/sdcard/$name.img" "./$name.img.part" </dev/null \
+    || { rm -f "./$name.img.part"; echo "copying $name failed; the panel copy is kept; stop"; exit 1; }
+  [ "$(wc -c < "./$name.img.part" | tr -d ' ')" = "$size" ] \
+    || { rm -f "./$name.img.part"; echo "$name was not $size bytes; the panel copy is kept; stop"; exit 1; }
+  mv "./$name.img.part" "./$name.img" || exit 1
+  adb -s "$IP:5555" shell "rm /sdcard/$name.img" </dev/null \
+    || echo "note: could not delete /sdcard/$name.img on the panel; $name.img here is complete"
+done < inventory.txt || exit 1
+echo "all $(wc -l < inventory.txt | tr -d ' ') partitions backed up and size-checked in $DIR"
 ```
 
 Keep the folder somewhere safe. Then capture the first 8 MiB of the eMMC as additional boot-layout evidence. This raw flash head is **not** a Rockchip MiniLoader file and must not be passed to `rkdeveloptool db`:
 
 ```bash
 DISK=/dev/block/mmcblk2   # mmcblk2 on TPA10; mmcblk1 on WF1589T
-rm -f ./idb_head.img
 adb -s "$IP:5555" shell "su 0 sh -c 'rm -f /sdcard/idb_head.img && dd if=$DISK of=/sdcard/idb_head.img bs=1M count=8 2>/dev/null'" \
-  && adb -s "$IP:5555" pull /sdcard/idb_head.img ./idb_head.img \
-  && [ "$(wc -c < ./idb_head.img | tr -d ' ')" = 8388608 ] \
-  && adb -s "$IP:5555" shell "rm /sdcard/idb_head.img" \
-  || { rm -f ./idb_head.img; echo "eMMC head capture failed; nothing local was kept, the panel copy, if any, is kept"; }
+  && adb -s "$IP:5555" pull /sdcard/idb_head.img ./idb_head.img.part \
+  && [ "$(wc -c < ./idb_head.img.part | tr -d ' ')" = 8388608 ] \
+  && mv ./idb_head.img.part ./idb_head.img \
+  || { rm -f ./idb_head.img.part; echo "eMMC head capture failed; the panel copy, if any, is kept"; false; } \
+  && { adb -s "$IP:5555" shell "rm /sdcard/idb_head.img" \
+       || echo "note: could not delete /sdcard/idb_head.img on the panel; idb_head.img here is complete"; }
 ```
 
 :::note
-**What you just saved.** Every named partition, each checked against the size `blockdev --getsize64` reports for it: the bootloader (`uboot`, `trust`, `security`), the system (`boot`, `recovery`, `super` and the rest) and your data (`userdata`, which can be very large). The script stops at the first partition it cannot list, read, copy or size-check, and keeps that partition's copy on the panel; delete it from `/sdcard` once you have dealt with the failure. A backup is complete only when the script prints its final line. These commands need the verified `su 0` route on the TPA10 or WF1589T; the SoC family alone does not imply root. The NSPanel Pro uses [model-specific tooling](#per-panel-notes).
+**What you just saved.** Every named partition, each checked against the size `blockdev --getsize64` reports for it: the bootloader (`uboot`, `trust`, `security`), the system (`boot`, `recovery`, `super` and the rest) and your data (`userdata`, which can be very large). Each run writes to a new dated folder and never changes an earlier backup. The script refuses an incomplete or unresolved partition list, and stops at the first partition it cannot read, copy or size-check; an image gets its final name only after its size matches, and the panel's copy is kept for a failed partition, so delete it from `/sdcard` once you have dealt with the failure. A backup is complete only when the script prints its final line. These commands need the verified `su 0` route on the TPA10 or WF1589T; the SoC family alone does not imply root. The NSPanel Pro uses [model-specific tooling](#per-panel-notes).
 :::
 
 ## Stop unwanted updates
@@ -83,9 +93,12 @@ Restoring writes to the panel, so unlike backup it needs a **USB cable to a comp
 
 ```bash
 adb -s "$IP:5555" reboot loader     # software entry — no buttons
-rkdeveloptool ld                     # expect exactly one device, shown as: <id>  Loader
-# Stop unless ld lists exactly one device, it is this panel, and the mode is Loader.
-# Confirm the partition name and that boot.img is this panel's own backup of that partition.
+rkdeveloptool ld                     # expect exactly one line: <id>  Loader
+```
+
+Stop here unless `ld` lists exactly one device, that device is this panel, and its mode is `Loader`. Also confirm the partition name and that the image is this panel's own verified backup of that partition. Only then write it and reboot:
+
+```bash
 rkdeveloptool wlx boot boot.img      # restore a partition by name
 rkdeveloptool rd                     # reboot
 ```
