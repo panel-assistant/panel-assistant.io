@@ -17,11 +17,13 @@ An install that stops part way can be run again. Over USB, the installer keeps i
 
 When Home Assistant cannot tell how far an install got, it stops rather than guess, and its message says so. [Troubleshooting](/manage/troubleshooting/#a-network-install-stopped-partway) explains each message and what to do next.
 
-## Backed up before every update
+<span id="backed-up-before-every-update"></span>
 
-Panel Assistant backs up the panel's settings before each update and keeps the last five backups for each panel. After the update it confirms that the panel came back healthy.
+## Backed up before app updates
 
-Before a change you are unsure about, and always before removing the app or clearing its data, make a full backup yourself: on the panel's web interface, open **Install**, then **Backup**, and check that the downloaded `.hpb` file is not empty. It carries settings, durable panel state, the profile catalogue and an eligible login held by a separate dashboard app. The learned entity catalogue and the proximity and ambient histories are learned again rather than restored. Restore it from **Install**, then **Restore**, on the same page.
+Before updating the panel app from Home Assistant, Panel Assistant verifies a backup of the panel's settings. In Panel Assistant 1.0.3, it keeps up to five backups per panel. In Panel Assistant 1.1, it keeps backups by age and also retains up to five of the most recent pre-update snapshots per panel. After the app update, it checks that the panel came back healthy.
+
+Before a change you are unsure about, and always before removing the app or clearing its data, make a full backup yourself: on the panel's web interface, open **Install**, then **Backup**, and check that the downloaded backup is not empty. A passphrase creates an encrypted `.hpb` file. If you explicitly choose an unencrypted backup, you get a `.zip` file. The backup carries settings, durable panel state and the profile catalogue. If **Include Home Assistant Companion login** is available and checked, it also includes that login. Both formats can contain credentials, so store the backup securely. The learned entity catalogue and the proximity and ambient histories are learned again rather than restored. Restore it from **Install**, then **Restore**, on the same page.
 
 ## What Panel Assistant leaves alone
 
