@@ -1,0 +1,398 @@
+---
+title: Shelly Wall Display
+description: A Shelly Wall Display család hardverplatformjai, firmware-ágai, WebView-ja, érzékelői és hozzáférési lehetőségei, az X2i próbapadi méréseivel és az XL tulajdonosi beszámolóival.
+vendor: Shelly
+panelIndex: true
+sidebar:
+  label: Áttekintés
+  order: 0
+sourceCommit: 8c7d72f1542ef68fa4ee7ee5cb4e71d20153e850
+---
+
+:::note
+**Az [X2i](/hu/hardware/panels/shelly/wall-display-x2i/) modellt próbapadon vizsgáltuk, az [XL tulajdonosai pedig diagnosztikai adatokat és bemeneti eseménynaplókat küldtek](/hu/hardware/panels/shelly/wall-display-xl/#owner-reported-hardware).** A modellek saját oldalán külön szerepelnek a méréssel igazolt hardveradatok és a még ellenőrzésre váró vezérlési lehetőségek. A többi modell adatai dokumentáció és elemzés alapján készültek. A termékspecifikációk a Shelly jelenlegi termékoldalairól és tudásbázisából származnak. A firmware működését az OTA-csomagok elemzése, köztük a modern partíciókép eszközfájának vizsgálata és a hivatalos [Wall Display-változásnapló](https://github.com/ShellyGroup/Wall-Display-Changelog) alapján ismertetjük. A Panel Assistant 1.0-tól az X1i, az XL és az ugyanazt a firmware-t használó későbbi modellek az X2i-n megismert Shelly-firmware alapján készült közös profilon osztoznak. Erről [lejjebb olvashatsz](#what-the-x2i-means-for-the-rest-of-the-line). A saját hardverüket az alkalmazás a panelen ellenőrzi.
+:::
+
+A Shelly öt külön Wall Display modellt forgalmaz, két eltérő hardverplatformon. Az **eredeti** és az **X2** a régebbi armeabi-v7a, az **X1i**, az **X2i** és az **XL** az újabb arm64-v8a ághoz tartozik. A firmware, az OTA-frissítés módja, a hozzáférés és a biztonság egy ágon belül közös, és nagyrészt a két ág között is megegyezik. Ezeket ezen az oldalon ismertetjük. A modellek saját oldalán a műszaki adatlapjukat, más elnevezéseiket és fényképüket találod.
+
+- [Wall Display (eredeti)](/hu/hardware/panels/shelly/wall-display/), 4 hüvelyk, 480×480, Android 7
+- [Wall Display X2](/hu/hardware/panels/shelly/wall-display-x2/), 6,9 hüvelyk, 1440×720, Android 8.1
+- [Wall Display X1i](/hu/hardware/panels/shelly/wall-display-x1i/), 4 hüvelyk, 720×720, Android 11
+- [Wall Display X2i](/hu/hardware/panels/shelly/wall-display-x2i/), 6,9 hüvelyk, 1440×720, Android 11
+- [Wall Display XL](/hu/hardware/panels/shelly/wall-display-xl/), 10,1 hüvelyk, Android 11
+
+:::caution
+Az **eredeti Wall Display Android 7.0-val érkezik**, amely régebbi a Panel Assistant által megkövetelt Android-verziónál. Az X2 Android 8.1-et, az X1i, X2i és XL Android 11-et futtat.
+:::
+
+<a id="also-sold-as"></a>
+
+## Más elnevezések
+
+Shelly Wall Display, Shelly Wall Display X2, Shelly Wall Display X1i, Shelly Wall Display X2i, Shelly Wall Display XL, SAWD-0A1XX10EU1, SAWD-2A1XX10EU1. Firmware-kódnevek: Stargate, Pegasus, Cally, Jenna, Blake, Maverick, Dayna és Atlantis. OTA-ágak: WallDisplay és WallDisplayV2. Eszközazonosítók: k400_mt6580_32_n és e500_7731e_32u_o. Az alkalmazásindító csomagja: cloud.shelly.stargate.
+
+<a id="product-family"></a>
+
+## Termékcsalád
+
+A firmware-kódnevek hasznosak az OTA-csomag vizsgálatánál. A készülék azonosításához a kereskedelmi modellnevet használd.
+
+| Firmware-kódnév | Kereskedelmi név                                                   | Kijelző               | Platform                                                                                    | Relé                                                                   |
+| --------------- | ------------------------------------------------------------------ | --------------------- | ------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------- |
+| Stargate        | [Wall Display (eredeti)](/hu/hardware/panels/shelly/wall-display/) | 4 hüvelyk, 480×480    | MT6580, Android 7                                                                           | 1 kimenet                                                              |
+| Pegasus         | [Wall Display X2](/hu/hardware/panels/shelly/wall-display-x2/)     | 6,9 hüvelyk, 1440×720 | SC7731E, Cortex-A7, Android 8.1                                                             | 1 kimenet                                                              |
+| Cally           | [Wall Display X1i](/hu/hardware/panels/shelly/wall-display-x1i/)   | 4 hüvelyk, 720×720    | RK3326-S, Cortex-A35, Android 11                                                            | Cserélhető talp, gyárilag 1 kimenettel, külön kapható 2 kimenetes talp |
+| Jenna           | [Wall Display X2i](/hu/hardware/panels/shelly/wall-display-x2i/)   | 6,9 hüvelyk, 1440×720 | A Shelly adatlapja szerint RK3326-S, a lapka RK3326-családot jelent, Cortex-A35, Android 11 | Cserélhető talp, gyárilag 1 kimenettel, külön kapható 2 kimenetes talp |
+| Blake           | [Wall Display XL](/hu/hardware/panels/shelly/wall-display-xl/)     | 10,1 hüvelyk          | RK3566, Cortex-A55, Android 11                                                              | 1 kimenet                                                              |
+
+:::note
+A Shelly firmware-ében a **Maverick**, a **Dayna** és az **Atlantis** név is szerepel. Egyik sem felel meg forgalmazott Shelly-terméknek. Amíg működő készüléken nem azonosíthatók, kezeld őket dokumentálatlan modellként.
+:::
+
+:::caution
+Egy XL-szerű cikkszám alatt archivált partíciókép `Jenna` néven azonosítja magát, és más kijelzőplatformot ír le. Az adott partícióképről ez hasznos információ, a jelenleg forgalmazott termékek műszaki adataihoz a fenti hivatalos modelloldalak az irányadók. Konkrét készülék azonosításához a futó rendszertől kapott azonosítókat használd.
+:::
+
+<a id="hardware-platform"></a>
+
+## Hardverplatform
+
+A Wall Display **Android-eszköz**. A Shelly Gen1 és Gen2 kapcsolóival ellentétben nem beágyazott ESP-platformra épül. A Stargate nevű egyedi Android-alkalmazásindítót futtatja.
+
+Az eredeti Wall Display, az X2, az X1i és X2i, illetve az XL négy külön hardverplatformot használ, sorrendben MT6580, SC7731E, RK3326-S és RK3566 lapkával. A közös OTA-csatornák a csomagok kompatibilitását jelzik. A régebbi lemezkép `userdebug` alapbuildet céloz, így az `adb root` működhet, _ha_ sikerül adb-kapcsolatot létesíteni. Felhasználó által elérhető megoldást még nem igazoltunk. Az újabb lemezkép OTA-metaadataiban nincs build-ujjlenyomat, és a build típusa sem látszik. Egy gyári firmware-t futtató X2i `user` buildet jelent, így legalább ezen a készüléken nincs gyártói út a rootjoghoz. Lásd a [hozzáférési lehetőségeket](#access-model).
+
+A Shelly az eredeti és az X2 modellen hőmérséklet- és páratartalom-mérést dokumentál, az eredeti, X2, X1i, X2i és XL modellen környezetifény-mérést. Az X2, az X1i és az X2i esetében közelségérzékelőt dokumentál, az XL-ben mozgásérzékelő van. Az X2i fény- és közelségérzékelője szabványos Android-érzékelőként jelenik meg, Sensortek STK3A5x alkatrésszel. <span lang="en">on every other model the components and access paths are still unestablished.</span> A relék száma a modelltől és a talptól függ. Alkalmazásból használható Android-relévezérlést csak az X2i-n, illetve a panelalkalmazás 1.0.7-es verziójától az X2-n ismerünk.
+
+<a id="home-assistant-dashboards-on-the-vendor-firmware"></a>
+
+## Home Assistant-irányítópultok a gyári firmware-en
+
+<a id="two-modes-firmware-270-and-later"></a>
+
+### Két üzemmód a 2.7.0-s és újabb firmware-en
+
+**Beépített WebView-böngésző** (minden modell). A Settings alatt a _Home Assistant_ menüpont (korábbi firmware-en Settings, Network, Home Assistant) a beállított Home Assistant URL-t nyitja meg WebView-ban. A 2.7.0-s verziótól ismét teljes támogatást kap, és a _Clear WebView cache_ menüponttal a WebView gyorsítótára is törölhető.
+
+**A beépített AppStore-ból telepített alkalmazás** (csak az újabb, AppStore-os modelleken: Blake, Jenna, Cally, Maverick, Dayna). Az innen telepített alkalmazások a rendszer-WebView-ban futnak, és ott is helyesen jelentek meg, ahol a beépített böngésző hibázott.
+
+<a id="built-in-browser-by-firmware"></a>
+
+### A beépített böngésző firmware-verziónként
+
+| Firmware              | Állapot                                                                            |
+| --------------------- | ---------------------------------------------------------------------------------- |
+| 2.3.0 előtt           | A funkció még nem létezett                                                         |
+| 2.3.0 előzetes kiadás | Megjelent a Settings, Network, Home Assistant menüpontban                          |
+| 2.6.0                 | Az AppStore-os eszközökön **elavultként jelölték** az AppStore-alkalmazások javára |
+| 2.7.0                 | Az AppStore-alkalmazások mellett **ismét támogatott**                              |
+
+<a id="known-compatibility-issues"></a>
+
+### Ismert kompatibilitási hibák
+
+A Wall Display XL beépített böngészőjében megjelenítési és elrendezési hibák voltak a Home Assistant 2025.12-es és egy 2026.1-es előzetes frontendjével (lásd [home-assistant/frontend#28755](https://github.com/home-assistant/frontend/issues/28755) és `#28746`, a Core-kompatibilitásról pedig [home-assistant/core#162665](https://github.com/home-assistant/core/issues/162665)). Ugyanazon a készüléken a rendszer-WebView-t használó alkalmazás helyesen jelenítette meg az irányítópultot, így a hiba a beépített böngésző WebView-jához köthető.
+
+### WebView
+
+**Eredeti Wall Display (`SAWD-0A1XX10EU1`, Android 7).** A szokásos OTA-csomagban nincs benne a gyári rendszer-WebView. A Shelly külön frissítő ZIP-et tesz közzé, amely a `com.google.android.webview` **119.0.6045.194** verzióját telepíti. Más modellekhez nem ismerünk megfelelő csomagot.
+
+**WallDisplayV2 ág (arm64, Android 11).** A szokásos OTA-csomag nem tartalmaz WebView-csomagot, így abból a gyári WebView verziója nem olvasható ki. A gyári 2.5.4 firmware-t futtató X2i Chromium 131.0.6778.200 verzióval érkezik. Ez jóval újabb a Panel Assistant minimumkövetelményénél, így nem kell frissíteni. Nem ellenőriztük, hogy a többi modern modell ugyanezzel a builddel érkezik-e.
+
+Lásd [A rendszer-WebView frissítése](/hu/hardware/guides/update-the-webview/) útmutatót.
+
+<a id="access-model"></a>
+
+## Hozzáférési lehetőségek
+
+:::caution
+**A Shelly egyik Wall Display modellen sem biztosít rootjogot, de az adb bizonyos esetekben elérhető.** Egyetlen modellnél sem ismert `su` vagy fejlesztők számára elérhető út a rootjoghoz. A [korábbi X2i firmware-en](/hu/hardware/panels/shelly/wall-display-x2i/#unlocking-developer-mode) a Settings menüből engedélyezhetők voltak a fejlesztői beállítások és az USB-hibakeresés. A panel ezután jóváhagyási kérés nélkül fogadta az adb-kapcsolatot. Egy tulajdonos szerint a feloldási mód 2.8.4-en nem érhető el. Az adott firmware-re vonatkozó feltételeket a modell oldalán találod. A hozzáférés elegendő a Panel Assistant telepítéséhez és mindennapi használatához. Az alább felsorolt emelt jogosultságú funkciók nem érhetők el. A többi modern modellen nem teszteltük ugyanezt a feloldási lehetőséget. A régebbi ág `userdebug` alapbuildjéről külön olvashatsz alább.
+:::
+
+Az alábbi megállapítások többsége akkor készült, amikor még nem volt vizsgálható Shelly készülékünk, ezért a termékcsaládot zárt rendszerként írják le. Ahol az X2i eltér, csak erre a modellre vonatkozóan a saját oldala a mérvadó.
+
+**A régebbi hardveren érdemes ellenőrizni egy lehetőséget.** A régebbi OTA-csomag a `META-INF/com/android/metadata` fájlban adja meg a célbuildet. A 2.7.3-as firmware-nél ez még mindig `alps/full_k400_mt6580_32_n/k400_mt6580_32_n:7.0/NRD90M/vXD100008:userdebug/test-keys`. A `userdebug` builden az `adb root` _sikeres_, vagyis **ha** létrehozható adb-kapcsolat, elérhetővé válik a rootjog és a segéddémon. Az ujjlenyomat azonban az eszköz **2022. november 14-i alap rendszerképét** írja le, amelyet a csak alkalmazást frissítő OTA-csomag nem módosít. Az adb elérési módját még nem igazoltuk működő eszközön.
+
+**Ez a lehetőség az újabb ágra nem igazolt.** A WallDisplayV2 csomag nem ad meg buildtípust. Nincs benne `META-INF/com/android/metadata` build-ujjlenyomat, és a csomagolt APK-kon kívüli fájlokban egyik jelölő sem szerepel: `userdebug`, `test-keys`, `release-keys`, `ro.build.fingerprint` (ellenőrizve a 2.7.3 verzión, az APK-k tartalmát nem vizsgáltuk). A frissítőszkript a `ro.build.product` értékét csak az eszköz naplózásához olvassa be. A `ro.build.version.incremental` értékét a `HW_VERSION` változóba tölti. Ez egyetlen feltételes lépést szabályoz: a `Camera2.apk` csak akkor települ, ha az érték `vBlake` előtaggal kezdődik, és még nincs kameracsomag a készüléken. A szkript egyik értékre sem ír elő kötelező egyezést, <span lang="en">so one ZIP installs on every modern model</span>, a **forgalmazott modern modellek OTA-csomagja** pedig így sem árulja el a build típusát. A Shelly saját, a hivatalos változásnapló tárhelyén közzétett, a jelenlegi generációs hardverre vonatkozó [biztonsági tájékoztatója](https://github.com/ShellyGroup/Wall-Display-Changelog/blob/main/SECURITY_POSTURE.md) szerint _„a sorozatgyártott készülékek Android `user` builddel érkeznek, amelyen az ADB, a fejlesztői lehetőségek és a hibakeresés alapértelmezés szerint ki vannak kapcsolva”_.
+
+Egyik kereskedelmi OTA-ághoz sem tartozik az az archivált **partíciókép**, amely Android 11-es `userdebug` buildként azonosítja magát. A cikkszám és a kódnév párosítása a nyilvántartásban nem megbízható, és a kijelzőplatformja eltér a jelenlegi termékspecifikációtól. Ezért az adott lemezképről szolgáltat bizonyítékot. Az újabb hardvert kezeld zárt rendszerként, amíg működő készüléken mást nem tapasztalsz.
+
+**Mit jelent a rootjog hiánya a panelalkalmazás számára?**
+
+- A segéddémonnak (`hapaneld-helper`) emelt jogosultságú hozzáférésre van szüksége a `/system` partícióhoz. Ehhez rootjogot biztosító adb-kapcsolat kell, amely nem áll rendelkezésre, így minden profilban `platform.app_can_su: false` szerepel. Még nem ismert, hogy a régebbi ág `userdebug` alapbuildje változtat-e ezen.
+- A rootjogot igénylő műveletek nem érhetők el. Az X2i-n a mindennapi műveletek működnek. A fényerőt az Android saját beállítása kezeli, az érzékelők szabványos Android-érzékelők, a panelalkalmazás pedig teljesen kikapcsolja a képernyőt a Shelly helyi API-ján keresztül. Tartalék megoldásként az Android képernyő-időtúllépését használja. A Panel Assistant adb-n keresztül telepíti, frissíti és állítja be az alkalmazást, ideértve a megjelenítési és szövegméretet. A panelről indított újraindítás és a gyártói alkalmazásindítóra való visszaváltás emelt jogot igényel, ezért nem érhető el. Android 11-től az engedélyezett kisegítő szolgáltatáson keresztül root nélkül is készíthetők képernyőképek és küldhetők koppintások. A távoli koppintásokat továbbra is a biztonsági beállítások szabályozzák.
+- Az újabb eszközök beépített AppStore-jával a Shelly jóváhagyott alkalmazásokat terjeszthet. A panelalkalmazás nincs az AppStore kínálatában. Az X2i-re kézzel telepíthető, ha az USB-hibakeresés a fent leírt, firmware-függő feloldással elérhető. A régebbi modelleken még nincs igazolt telepítési mód.
+- **Az eszköztulajdonosi szerep működése a firmware-től függ.** Az X2i gyári 2.5.4-es firmware-én nincs eszköztulajdonos (Device Owner) vagy eszközadminisztrátor. A 2.7.4-es frissítés a Shelly alkalmazásindítóját teszi meg eszköztulajdonosnak. A vizsgált készüléken ettől a Panel Assistant semmilyen lehetőséget nem veszített el. Mindkét firmware-en root nélkül, tartósan beállítható volt kezdőképernyőként, és az eszköztulajdonos nem korlátozza a többi alkalmazást. A modern ág **2.7.4-es és újabb** firmware-én a Shelly alkalmazásindítója védett csomag, ezért a rendszer elutasítja a szokásos csomagletiltó parancsokat. A gyári 2.5.4 másképp működött. Beállításkor ne hagyatkozz a régi viselkedésre. A 2.8.0-s firmware-től a modern modellek visszaállíthatók a kiszállításkori alkalmazásverzióra. A lehetőség használata előtt olvasd el a [helyreállítás korlátait](#returning-to-the-shipped-version).
+
+<a id="connecting-a-panel-to-a-computer"></a>
+
+## A panel csatlakoztatása számítógéphez
+
+:::caution
+**Egy USB-kábel akkor is adhat tápot a Wall Displaynek, ha adatot nem továbbít.** Ez a kábel sajátossága, a kijelző mindkét esetben világít. Így könnyű összetéveszteni egy működő adatkábelt olyannal, amely nem továbbít adatot. Ha a számítógép nem látja a panelt, valószínűbb, hogy a kábel az oka, mint a panel, az illesztőprogram vagy a böngésző. Először próbálj ki egy másik kábelt.
+:::
+
+Az [X2i](/hu/hardware/panels/shelly/wall-display-x2i/) ráadásul USB-A–USB-C kábelt igényel, USB-C–USB-C kábellel nem működik. Ennek okát a saját oldala ismerteti. Más modelleken ezt a megkötést nem ellenőriztük.
+
+<a id="built-in-sensors-and-relay"></a>
+
+## Beépített érzékelők és relé
+
+Az érzékelők és relék modelltől függnek. Az alábbi adatok a firmware-ből és a termékoldalakról származnak.
+
+| Alkatrész                   | Tudnivalók                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
+| --------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Hőmérséklet és páratartalom | Az eredeti modellen és az X2-n dokumentált. Az X1i, az X2i és az XL nem rendelkezik beépített hőmérséklet- vagy páratartalom-érzékelővel. Az Android API-n keresztüli elérhetőséget nem ellenőriztük.                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| Környezeti fény             | Az eredeti modellen, az X2-n, az X1i-n, az X2i-n és az XL-en dokumentált. Az X2i-n méréssel igazoltuk. Az XL tulajdonosi diagnosztikájában szabványos Android-fényérzékelő és aktív mérési értékek látszanak. A többi modellen nem ellenőriztük.                                                                                                                                                                                                                                                                                                                                                                                          |
+| Mozgás és közelség          | Az X2, az X1i és az X2i közelségérzékelője dokumentált. Az XL hivatalos adatlapján mozgásérzékelő szerepel. Az X2i-n méréssel igazoltuk. Az XL diagnosztikájában az Android ébresztő típusúnak jelöli a közelségérzékelőt. A tényleges ébresztési viselkedést még nem ellenőriztük.                                                                                                                                                                                                                                                                                                                                                       |
+| Relé                        | Az eredeti modell, az X2 és az XL egy kimenetes. Az X1i és az X2i gyárilag egykimenetes talppal érkezik, és a külön megvásárolható kétkimenetes talpat is támogatja. Az X2i-n méréssel igazoltuk a rootjog nélküli sysfs-vezérlést. A panelalkalmazás az 1.0.1-es verziótól közvetlenül vezérelheti, lásd [Relék](/hu/hardware/panels/shelly/wall-display-x2i/#relays). Az X2 reléjét a panelalkalmazás az 1.0.7-es verziótól a `/sys/devices/platform/leds/red_enable` csomóponton kapcsolja, ha meg tudja nyitni írásra. Erről az útvonalról tulajdonosi beszámolónk van, saját mérésünk nincs. A többi modellen nem ismert elérési út. |
+
+Az X2i reléinek közvetlen vezérlése a panelalkalmazás 1.0.1-es verziójától érhető el, ha a profil és a firmware támogatja. Az X2 egyetlen reléje az 1.0.7-es verziótól vezérelhető. Más modelleken a Home Assistant Shelly-integrációja használható. Az XL tulajdonosi diagnosztikája fény- és közelségérzékelőt mutat az Androidban. A tényleges közelségérzékelést még nem ellenőriztük. A többi modellt továbbra is készüléken kell ellenőrizni.
+
+<a id="what-the-x2i-means-for-the-rest-of-the-line"></a>
+
+## Mit tudtunk meg az X2i vizsgálatából a többi modellről?
+
+Egy [X2i](/hu/hardware/panels/shelly/wall-display-x2i/) készüléket vizsgáltunk próbapadon. Az X1i, az XL, a Maverick és a Dayna ugyanazt a Shelly-firmware-t futtatja ugyanazon az OTA-ágon, az X1i processzora pedig ugyanahhoz a családhoz tartozik. <span lang="en">**From Panel Assistant 1.0 they share one Shelly profile that carries what the X2i showed to be true of the firmware itself**</span>. Ez az X2i áramköri lapja helyett magának a firmware-nek a tulajdonságait veszi alapul.
+
+- **A kijelző teljes kikapcsolása root nélkül.** A panelalkalmazás a Shelly helyi API-jával kapcsolja ki a háttérvilágítást, miközben az Android ébren marad. Bekapcsolt Shelly-jelszó mellett a jelenlegi megvalósítás az Android képernyő-időtúllépésére vált, mert az API Digest-hitelesítést igényel. Ezt csak az X2i-n teszteltük.
+- **Csak a Vissza és a Kezdőképernyő művelet.** A modern profilban az X2i firmware-én tapasztaltak alapján a többi újabb modellen sem jelenik meg a Legutóbbi appok művelet. Fizikai készüléken csak az X2i-t ellenőriztük.
+- **Panel Assistant kezdőképernyőként.** A Shelly alkalmazásindítója telepítve marad (<span lang="en">cannot be disabled</span>), de nem veszi vissza a kezdőképernyő szerepét.
+- **Tiszta irányítópult.** A Panel Assistant kikapcsolja a Shelly firmware által minden alkalmazás sarkába rajzolt fedvényt. A Shelly saját felülete továbbra is elérhető a navigációs sávról.
+
+A modell saját hardverét a Panel Assistant induláskor a panelen ellenőrzi, így nem feltételezi, hogy az egyezik az X2i hardverével.
+
+- **A kézmozdulatra ébresztéshez** közelségérzékelő kell. Az X1i-ben dokumentáltan van ilyen, és lehet, hogy az X2i-vel azonos alkatrészt használja. Az XL tulajdonosaitól kapott eseménynaplók F5/F6 mozgáseseményeket mutatnak a `gpio_keys` útvonalon. A feltételezett közel/távol jelentést és azt, hogy az események eljutnak-e az alkalmazásig, még fizikai eszközön kell ellenőrizni.
+- **Az érintésre ébredést** teljesen sötét kijelzőről csak az X2i-n mértük.
+- **Az X2i reléihez** méréssel igazolt, rootjog nélküli sysfs-útvonal van. Közvetlenül a panelalkalmazás 1.0.1-es verziójától vezérelhetők, ha a pontos profil illeszkedik és a futás közbeni hozzáférés-ellenőrzés sikeres. Az 1.0.7-es verziótól a régebbi családprofil egy relét kínál a `/sys/devices/platform/leds/red_enable` útvonalon, kizárólag akkor, ha az alkalmazás írásra meg tudja nyitni a csomópontot. Az útvonalat egy X2-tulajdonos jelentette, az eredeti Wall Displayt nem teszteltük. A modern családprofil nem engedélyezi a relévezérlést. Az XL reléjének kapcsolását még nem ellenőriztük. A reléknek hálózati tápellátás kell a tápegységet tartalmazó talpon keresztül.
+
+**Az XL tulajdonosi beszámolói hardverazonosítókat és nyers bemeneti eseményeket igazolnak. A fenti vezérléseket még nem minősítettük teljes körűen.** Ha X1i vagy XL panelen futtatod a Panel Assistantot, a működő funkciókról szóló beszámolód segíthet pontosítani a modell besorolását a [támogatott panelek listáján](/hu/install/supported-panels/). A rejtett fejlesztői mód feloldását korábbi X2i firmware-en ellenőriztük. Egy tulajdonos szerint 2.8.4-en nem érhető el. [A pontos lépéseket és a firmware-re vonatkozó feltételeket az X2i oldalán találod](/hu/hardware/panels/shelly/wall-display-x2i/#unlocking-developer-mode). Ha a feloldás nem érhető el, telepítési kísérlet előtt kérdezd meg a Shellytől a pontos típusodhoz és firmware-edhez támogatott eljárást.
+
+<a id="firmware-ota-mechanism"></a>
+
+## OTA firmware-frissítés
+
+<a id="choosing-and-installing-a-build"></a>
+
+### Build kiválasztása és telepítése
+
+A készülék pontos OTA ágához kínált verziót használd. Verzióváltás előtt nézd meg a [Wall Display hivatalos változásnaplóját](https://github.com/ShellyGroup/Wall-Display-Changelog). A [firmverkatalógus](https://panel-assistant.io/go/firmware?device=shelly) a megtalált csomagokat és elérhetőségüket rögzíti. Egy kiadás alkalmasságát mindig az adott modell és telepítés alapján kell megítélni. A `WallDisplay` és a `WallDisplayV2` csomagjai azonos verziószámmal is inkompatibilisek. ZIP telepítése előtt azonosítsd a készülék tényleges frissítési ágát.
+
+Szokásos frissítéshez számítógép nélkül nyisd meg a Shelly alkalmazást, válaszd ki a Wall Displayt, majd lépj a **Settings → Device Information → Firmware → Update** menübe. A helyi webes felületen (`http://<device-ip>`) a **Settings → Firmware → Update** menüben is frissíthetsz. A Shelly fokozatosan teszi elérhetővé a frissítéseket, így egy új verzió nem feltétlenül jelenik meg rögtön minden készüléken. Egy adott verzióhoz töltsd le a készülék ágához tartozó ZIP-fájlt a katalógusból, majd a webes felületen válaszd a **Firmware → Custom firmware** menüpontot. WallDisplayV2 készüléken ennek címe `http://<device-ip>/#/settings/firmware`.
+
+A Shelly aktuális buildjének CDN-hivatkozása megszűnhet működni, ha újabb verzió váltja fel. Régebbi buildhez csak akkor használd a katalógus Wayback-hivatkozását, **ha rögzítettek hozzá archivált példányt**. Egy archiválatlan kiadás már nem feltétlenül szerezhető be.
+
+<a id="current-firmware-and-compatibility"></a>
+
+### Aktuális firmware és kompatibilitás
+
+[Az alábbi kiadási megjegyzések](#vendor-release-notes) a gyártó által dokumentált kiadásokat sorolják fel 2.4.0-tól, a 2.8.5-öt is beleértve. A 2.8.4 a beállítások visszaállítását, a Shelly Cloud kiszolgálójának ellenőrzését és a helyi webes felületet érintő biztonsági hibákat javított. A 2.8.5 WebView-választást és az Android helyreállítási környezetéből települő biztonsági frissítéseket hozott. A részletek [az alábbi táblázatban](#firmware-versions-that-affect-third-party-apps) olvashatók. A [katalógus](https://panel-assistant.io/go/firmware?device=shelly) OTA áganként mutatja az indexelt csomagokat. Az itt ismertetett fejlesztési tesztek külön kezelendők a gyártói kiadási megjegyzésektől.
+
+A Panel Assistant **1.0** fejlesztése során az X2i-n a **2.8.2, 2.8.3 és 2.8.4** verzió futott. A 2.8.4 esetében a Shelly saját frissítése a meglévő telepítésre került fel. A panel a frissítés után és egy külön teljes újraindítás után is magától visszatért a Home Assistant-irányítópultra. Megmaradt a Panel Assistant telepítése, minden beállítása, a kezdőképernyő szerepe és a Home Assistant-kapcsolat. A 2.8.4-en ellenőriztük a panelalkalmazás szokásos helyben frissítését a Panel Assistanton keresztül, egy beállítás-visszaállítást, a képernyő API-n keresztüli kikapcsolását, a szoftveresen kiváltott ébresztést és a tartalék működést beállított Shelly-jelszó mellett. Az indulási fényerőt 2.8.2-n és 2.8.3-on ellenőriztük. [Az X2i oldala](/hu/hardware/panels/shelly/wall-display-x2i/#firmware-and-why-the-shipped-version-matters) rögzíti a 2.8.2 és 2.8.3 méréseinek határait.
+
+**Az ellenőrzés részleges.** A fizikai érintést, valamint a közelség- és fénymérések együttes vizsgálatát 2.8.4-en még nem igazoltuk.
+
+Ugyanezen az X2i-n a Shelly 2.8.5-ös frissítése egyszer újraindította az Androidot, majd a panel magától visszatért a Home Assistant-irányítópultra. Megmaradt a Panel Assistant telepítése, a beállítások, a kezdőképernyő szerepe és a Home Assistant-kapcsolat. A képernyő API-n keresztüli kikapcsolása és a szoftveresen kiváltott ébresztés továbbra is működött. Ezután ugyanarra az X2i-re telepítettük a kiadás első biztonsági csomagját. A panel a helyreállítási környezeten keresztül indult újra, és azonos beállításokkal tért vissza az irányítópultra. Ezután az adb csak a képernyőn megjelenő kulcs elfogadását követően csatlakozott. Az X1i, az XL és más Shelly modellek viselkedését ez a vizsgálat nem igazolja.
+
+Hibajelentésben add meg a modellt és a firmware verzióját, különösen ha a hiba gyártói frissítés után jelentkezett. Frissítés előtt készíts Panel Assistant-mentést és külön Shelly-konfigurációs mentést. Egyik beállításmentés sem teljes Android-firmware-lemezkép.
+
+<a id="returning-to-the-shipped-version"></a>
+
+### Visszatérés a kiszállításkori verzióra
+
+A **2.8.0** verziótól az újabb modelleken a **Settings → Reset device → Uninstall all updates** menüpont érhető el. A műveletet a `Shelly.UninstallAllUpdates` is elindíthatja. A Shelly szerint ezzel a gyártói alkalmazás **arra az egy verzióra** tér vissza, amellyel a kijelzőt kiszállították. Ez a gyártási időponttól függ. A firmverkatalógus más korábbi verziói itt nem választhatók ki.
+
+A Shelly szerint az eszközök, a helyiségek és a beállítások általában megmaradnak, de az Android visszaállíthatja őket. Ha a kijelzőt **2.6.2-nél régebbi firmware-rel** szállították, a művelet **gyári visszaállítással jár**. Olvasd el a megerősítő üzenetet, és előbb készítsd el mindkét beállításmentést. A Panel Assistant telepítésének és beállításainak megőrzését e művelet során még nem ellenőriztük.
+
+Az aláírt OTA-letöltések a gyártói alkalmazásokat és a kapcsolódó fájlokat frissítik. Teljes Android-partícióképet nem tartalmaznak. A 2.8.5-től külön kiadott biztonsági frissítések Android-partíciókra is írnak. Egy OTA-csomag megőrzése önmagában nem igazolja, hogy a teljes firmware visszaállítható vagy az egyedi kalibráció megtartható. A kiszállításkori verzióra visszatérésről [a Shelly frissítési és helyreállítási jegyzeteiben](https://github.com/ShellyGroup/Wall-Display-Changelog#modern-devices-ota-updates) olvashatsz. Ezt a műveletet itt még nem teszteltük.
+
+<a id="what-the-firmware-is"></a>
+
+### A firmware tartalma
+
+<div lang="en">
+
+Wall Display firmware is an **Android APK** (the Stargate launcher app) packaged as a signed Android OTA ZIP. It is nothing like Shelly Gen1 firmware (ESP8266 `.zip`) or Gen2 switch firmware (EFR32 `.gbl`): it is an Android application update applied by Shelly's in-app OTA downloader, not a partition-level flash.
+
+</div>
+
+<a id="ota-api"></a>
+
+### Az OTA API-ja
+
+A Wall Display eszközök frissítéskezeléshez a **Shelly Gen2 RPC API-t** használják.
+
+```
+Shelly.CheckForUpdate  →  { "stable": {"version": "2.7.1", "build_id": "..."}, ... }
+Shelly.Update { "stage": "stable" }    // pull from the update manifest
+Shelly.Update { "url": "..." }         // install from a custom URL
+```
+
+A frissítések ellenőrzése induláskor automatikus, a 2.6.0 verziótól pedig óránként is lefut. Az ellenőrzés és a telepítés külön művelet. A 2.7.0 verziótól az OTA a telepítés előtt ellenőrzi, hogy a letöltött csomag a megfelelő hardverhez készült-e.
+
+<a id="update-manifest-endpoints-verified"></a>
+
+### Ellenőrzött frissítési végpontok
+
+A **két firmware-ágat** a csomag ABI-ja különíti el. Az egyes ágakon belül több hardvergeneráció is előfordul.
+
+<a id="track-1-walldisplay-armeabi-v7a-original-and-x2"></a>
+
+#### 1. ág, WallDisplay (armeabi-v7a, eredeti modell és X2)
+
+```
+GET https://updates.shelly.cloud/update/WallDisplay
+```
+
+Az SAWD-0A1XX10EU1 (Stargate) és az SAWD-2A1XX10EU1 (Pegasus) tartozik ide. Az OTA-frissítő szkript telepítés előtt ellenőrzi, hogy a `ro.product.device` értéke `k400_mt6580_32_n` (Stargate) vagy `e500_7731e_32u_o` (Pegasus).
+
+Példa a 2.7.1-nél rögzített válaszra. A `stable.version` értéke `2.7.1`, a `build_id` értéke `20260609-205046/2.7.1-857d7175`. A CDN URL egy SHA-256 alapján elnevezett objektumra mutat, lásd az alábbi megjegyzést. Az aktuális verziót az indexből állapítsd meg.
+
+<a id="track-2-walldisplayv2-arm64-v8a-android-11-models"></a>
+
+#### 2. ág, WallDisplayV2 (arm64-v8a, Android 11 modellek)
+
+```
+GET https://updates.shelly.cloud/update/WallDisplayV2
+```
+
+Ebbe az ágba tartozik a Blake, a Jenna, a Cally, a Maverick és a Dayna. Az OTA-frissítő szkript csak naplózáshoz olvassa be a `ro.build.product` értékét, és nem ellenőrzi, hogy az adott termékhez tartozik-e, <span lang="en">so one ZIP installs on all modern models.</span>
+
+A válaszban ugyanaz a verziószám és buildazonosító szerepel, mint az 1. ágon (a fenti példában `2.7.1`), de a csomagot arm64-v8a ABI-hoz fordították. A két ág verziószámai és buildazonosítói megegyeznek. A csomagok ugyanabból a forráskódból, egyszerre készülnek a két különböző ABI-hoz.
+
+:::note
+**A CDN URL tartalom alapján címzett.** A fájl neve egy SHA-256 érték, az útvonalban nincs verziószám. Minden kiadással változik, és a régebbi verziók címe nem vezethető le belőle. Új kiadás után a korábbi URL-ek 404-es hibát adhatnak, ezért számít, hogy az eredeti fájlt lementsük, amíg elérhető. Minden felfedezett kiadásnál **megkíséreljük** a Wayback Machine-archiválást. Ez csak akkor **igazolt**, ha a kiadás CDN URL-je mellett megjelenik a mentés időbélyege a [`tools/firmware-index/fw-shelly-walldisplay.dat`](https://github.com/panel-assistant/panel-assistant.io/blob/main/tools/firmware-index/fw-shelly-walldisplay.dat) fájlban. Az üres időbélyeg függőben lévő vagy sikertelen archiválást jelez, és a fájl elérhetősége ilyenkor bizonytalan. Az igazolt mentéseket maga az index mutatja. Igazolt mentés híján előfordulhat, hogy egy kiadás már nem tölthető le a katalógusból.
+:::
+
+<a id="static-legacy-cdn-sawd-0a1xx10eu1-only"></a>
+
+#### Statikus CDN a régi SAWD-0A1XX10EU1 modellhez
+
+```
+https://repo.shelly.cloud/firmware/SAWD-0A1XX10EU1/stable/SAWD-0A1XX10EU1.zip
+https://repo.shelly.cloud/firmware/SAWD-0A1XX10EU1/stable/SAWD-0A1XX10EU1-WebViewUpdate.zip
+```
+
+Az itt elérhető verzió 1.2.1 (2023-08-15), és már nem frissül. A WebView-frissítés ZIP-fájlja (107,5 MB) a rendszer WebView APK-ját tartalmazza a régi, Android 7-et futtató készülékhez. A könyvtárlistázás 403-as hibát ad.
+
+<a id="ota-file-format"></a>
+
+### Az OTA-fájl formátuma
+
+Mindkét ágon ellenőrizve. Minden OTA ZIP-fájl tartalmazza ezeket:
+
+- `META-INF/com/google/android/updater-script`: egyedi shellszkript az OTA telepítéséhez (Edify helyett)
+- `manifest.json`: `{"name":"WallDisplay[V2]","version":"X.Y.Z","build_id":"...","build_timestamp":"..."}`
+- `system/priv-app/Stargate/Stargate.apk`: a Shelly indítóalkalmazása (31 MB arm64, körülbelül 10 MB armeabi-v7a esetén)
+- `META-INF/MANIFEST.MF`, `CERT.SF` és `CERT.RSA`, SignApk-val aláírva
+
+A régebbi ág további fájljai a `scatter.txt` (a MediaTek MT6580 partíciókiosztása) és a `META-INF/com/android/metadata` (build-ujjlenyomat `alps/full_k400_mt6580_32_n/...`, Android 7.0). A frissítő szkript a folytatás előtt ellenőrzi a készülék termékazonosítóját.
+
+Az újabb ág további fájljai a `device_owner_2.xml`, a `device_admins.xml` és a `tzdata/` frissítései. `scatter.txt` nincs, mivel ez a frissítés nem ír partícióképet.
+
+A Stargate APK natív könyvtárának útvonala megerősíti az ABI-t. A régebbi ágon ez `lib/armeabi-v7a/libstargate_input.so`, az újabbon `lib/arm64-v8a/libstargate_input.so`.
+
+<a id="known-firmware-files"></a>
+
+### Ismert firmware-fájlok
+
+| Fájl                                       | Ág                           | Verzió                | ABI         | Méret    |
+| ------------------------------------------ | ---------------------------- | --------------------- | ----------- | -------- |
+| `WallDisplay-2.7.1-stable.bin`             | `WallDisplay`                | 2.7.1                 | armeabi-v7a | 28,6 MB  |
+| `WallDisplayV2-2.7.1-stable.bin`           | `WallDisplayV2`              | 2.7.1                 | arm64-v8a   | 38 MB    |
+| `SAWD-0A1XX10EU1-stable-firmware.zip`      | repo.shelly.cloud (statikus) | 1.2.1 (2023-08-15)    | armeabi-v7a | 12,5 MB  |
+| `SAWD-0A1XX10EU1-stable-WebViewUpdate.zip` | repo.shelly.cloud (statikus) | WebView Android 7-hez | armeabi-v7a | 107,5 MB |
+
+<a id="security"></a>
+
+## Biztonság
+
+A 2.6.0 firmware kiadásakor közölték, hogy a BLE-n keresztüli RPC hitelesítés nélkül elérhető volt bármely BLE-kapcsolaton át. A hibát a [Pen Test Partners](https://www.pentestpartners.com/) jelentette. A javítást több lépésben vezették be.
+
+- **2.6.0.** A BLE-kapcsolatot párbeszédablakban kell jóváhagyni, mielőtt az RPC-munkamenet megnyílik.
+- **2.7.0.** Kikapcsolt _Enable Bluetooth RPC_ esetén a GATT-kiszolgálóhoz nem lehet csatlakozni. A BLE-keresés szigorúbban egyezteti a találatokat, ami csökkenti a véletlen kapcsolódások esélyét.
+
+<a id="vendor-release-notes"></a>
+
+## Gyártói kiadási megjegyzések
+
+import ShellyReleaseNotes from '../../../../../../components/ShellyReleaseNotes.astro';
+
+Ezek a rövid összefoglalók saját szavainkkal ismertetik a Shelly megjegyzéseinek témáit. Minden forráshivatkozás a gyártói fájl rögzített változatára mutat, így a későbbi szerkesztések nem módosítják a hivatkozott tartalmat. Az „Archived copy” csak akkor jelenik meg, ha a Wayback elérhetőségi API-ja igazolja az archivált példányt. A forrásfájlt külön is megőrizzük. Olyan verzióhoz is lehetnek megjegyzések, amelyhez még nem találtunk csomagot. A megjegyzések önmagukban nem igazolják egy adott modell kompatibilitását.
+
+<div lang="en">
+  <ShellyReleaseNotes />
+</div>
+
+<a id="firmware-versions-that-affect-third-party-apps"></a>
+
+## Harmadik féltől származó alkalmazásokat érintő firmware-verziók
+
+A stabil ág verziói, a legújabbal kezdve. A 2.8.1 verziótól a dátumok a gyártói csomag builddátumai. A 2.8.5-nél a `WallDisplayV2` csomag dátuma szerepel. A [ShellyGroup/Wall-Display-Changelog](https://github.com/ShellyGroup/Wall-Display-Changelog) a 2.4.0 és újabb verziók teljes termékváltozásnaplóját tartalmazza. A korábbi kiadások a bejelentkezést kérő `community.shelly.cloud` oldalon találhatók.
+
+| Verzió | Dátum                 | Lényeges változás                                                                                                                                                                                                                                                                                                                               |
+| ------ | --------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 2.8.5  | 2026-11-08            | A tulajdonos kiválaszthatja a WebView-t az újabb modelleken. Az Android helyreállítási környezetéből települő biztonsági frissítések módosíthatnak Android-partíciókat. Az X2i első biztonsági csomagjának egyik beállítása bekapcsolja az adb-kulcsok jóváhagyását. Részleges fejlesztési teszt az X2i-n, az első biztonsági csomaggal együtt. |
+| 2.8.4  | 2026-10-19            | Gyártói biztonsági javítások a mentések visszaállításához, a Cloud-kiszolgáló ellenőrzéséhez és a helyi webes hozzáféréshez. Részleges fejlesztési teszt az X2i-n. A teljes ellenőrzés függőben.                                                                                                                                                |
+| 2.8.3  | 2026-10-12            | A 2026-10-12-i ellenőrzéskor stabil kiadás. Home Assistant-irányítópult és frissítésészlelési javítások. Részleges X2i-teszt. A teljes ellenőrzés függőben.                                                                                                                                                                                     |
+| 2.8.2  | 2026-10-08            | Csoportos vezérlési és Shelly Cloud-újracsatlakozási javítások. Részleges fejlesztési teszt az X2i-n. A teljes ellenőrzés függőben.                                                                                                                                                                                                             |
+| 2.8.1  | 2026-10-06            | A gyártói kamerás beszéd funkció mikrofonja csak a gomb nyomva tartásakor rögzít.                                                                                                                                                                                                                                                               |
+| 2.8.0  | Lásd a változásnaplót | Az újabb modelleken Matter-funkciók és visszatérés a kiszállításkori alkalmazásverzióhoz, a gyári visszaállításra vonatkozó korlátokkal.                                                                                                                                                                                                        |
+| 2.7.3  | 2026-07-29            | Korábbi elemzés szerint a régi ág OTA-csomagja `userdebug` alapbuildet jelöl.                                                                                                                                                                                                                                                                   |
+| 2.7.2  | 2026-07-16            | A gyári visszaállítás eltávolítja a külső fejlesztésű alkalmazásokat.                                                                                                                                                                                                                                                                           |
+| 2.7.0  | 2026-06-03            | A beépített Home Assistant-böngésző ismét támogatott, gyorsítótár-törlési lehetőséggel. Az OTA ellenőrzi a hardvert. A GATT-hoz nem lehet csatlakozni, ha a BLE-n keresztüli RPC ki van kapcsolva.                                                                                                                                              |
+| 2.6.0  | 2026-05-12            | AppStore csak az újabb modelleken. Óránkénti OTA-ellenőrzés és BLE-jóváhagyási párbeszédablak. Az AppStore-os modelleken a beépített Home Assistant-böngészőt kivezetésre jelölték.                                                                                                                                                             |
+| 2.5.6  | 2026-02-04            | A nagy erőforrásigényű Home Assistant-irányítópultoknál a WebView a háttérben szünetel az összeomlások megelőzésére. Ez a WebRTC-adatfolyamokat is újratölti.                                                                                                                                                                                   |
+| 2.5.3  | kb. 2025-10           | A WebView verziójának ellenőrzése a régi X1-en.                                                                                                                                                                                                                                                                                                 |
+| 2.5.1  | 2025-10-27            | Elérhetővé váltak az Android kisegítő lehetőségeinek beállításai.                                                                                                                                                                                                                                                                               |
+| 2.3.4  | 2025-02-23            | Sürgősségi javítás egy OTA-csatornahibához, amely miatt készülékek régi firmware-en maradtak.                                                                                                                                                                                                                                                   |
+| 1.2.1  | 2023-08-15            | A legrégebbi igazoltan letölthető verzió (statikus CDN).                                                                                                                                                                                                                                                                                        |
+
+<a id="device-profiles-known-and-unknown"></a>
+
+## Az eszközprofilok ismert és nyitott részletei
+
+A két OTA ágat két családprofil követi, az XL panelalkalmazás 1.0.1-től elérhető modellspecifikus támogatása és a pontos [X2i-profil](https://github.com/panel-assistant/android/blob/main/app/src/main/assets/device-profiles/shelly-wall-display-x2i.yaml) mellett. A két családprofil a [`shelly-wall-display.yaml`](https://github.com/panel-assistant/android/blob/main/app/src/main/assets/device-profiles/shelly-wall-display.yaml) és a [`shelly-wall-display-v2.yaml`](https://github.com/panel-assistant/android/blob/main/app/src/main/assets/device-profiles/shelly-wall-display-v2.yaml). Egy OTA ág többféle SoC-kal, kijelzővel és relével szerelt modellt fed le. Ezért a két profil szándékosan általános, a mezőik értéke pedig előzetes. A profilokat az alábbi táblázat ismerteti. Az X2i ténylegesen jelentett adatai [a saját oldalán](/hu/hardware/panels/shelly/wall-display-x2i/) olvashatók.
+
+<a id="known-or-derivable-from-firmware"></a>
+
+### Ismert vagy a firmware-ből levezethető adatok
+
+| Mező                              | `shelly-wall-display` (régebbi modellek)                                                    | `shelly-wall-display-v2` (újabb modellek)           | Forrás                                                                                                                                                                                                                                                 |
+| --------------------------------- | ------------------------------------------------------------------------------------------- | --------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `soc_class`                       | Modellfüggő. Az eredeti modellben MT6580, az X2-ben SC7731E.                                | Modellfüggő. Az X1i-ben RK3326-S, az XL-ben RK3566. | Hivatalos modelloldalak és az OTA build-ujjlenyomatai.                                                                                                                                                                                                 |
+| `platform.su_form` / `app_can_su` | `none` / `false`                                                                            | `none` / `false`                                    | A felhasználó számára nincs elérhető root. A régi ág `userdebug` alapbuildet céloz, az újabb nem közöl buildtípust. Lásd a [hozzáférési lehetőségeket](#access-model).                                                                                 |
+| `hardware.led.mechanism`          | `none`                                                                                      | `none`                                              | A profil jelenlegi értéke, még nem minden modellen ellenőrizve.                                                                                                                                                                                        |
+| `hardware.screen_off`             | `brightness-zero`                                                                           | `vendor-rpc`                                        | Újabb Stargate képernyő-API. Ha az API nem érhető el vagy jelszó védi, az Android képernyő-időtúllépése a tartalék út.                                                                                                                                 |
+| `platform.has_recents`            | `true`                                                                                      | `false`                                             | Az újabb profil értéke az X2i-n mért firmware-viselkedésből származik. A többi modellt élő készüléken kell ellenőrizni.                                                                                                                                |
+| `hardware.relay_base`             | `/sys/devices/platform/leds`, egy relé (`red_enable`), a panelalkalmazás 1.0.7 verziójától. | Nincs megadva.                                      | X2-tulajdonosi beszámoló. Az alkalmazás csak akkor kínálja fel a relét, ha írásra meg tudja nyitni a csomópontot. Az újabb profil nem feltételez relét, így ezek a modellek a Home Assistant Shelly-integrációját használják. Lásd a fenti X2i-mérést. |
+| `hardware.zigbee_gateway_dir`     | Nincs megadva.                                                                              | Nincs megadva.                                      | Nincs Zigbee- vagy Thread-rádió.                                                                                                                                                                                                                       |
+| `sensors.proximity_technology`    | Nincs megadva.                                                                              | Nincs megadva.                                      | A hátralévő modelleken tényleges készüléken kell ellenőrizni.                                                                                                                                                                                          |
+| `sensors.light_technology`        | `Ambient light`                                                                             | `Ambient light`                                     | Hivatalos modelloldalak. <span lang="en">Android API exposure unverified outside the X2i</span>                                                                                                                                                        |
+| Alkalmazáscsomag                  | `cloud.shelly.stargate` (kezdőképernyő-indító)                                              | Ugyanaz.                                            | A Stargate APK-manifesztje. A 2.7.3 csomag eszköztulajdonosi házirendfájlokat is telepít.                                                                                                                                                              |
+
+<a id="unknown-until-a-live-unit-is-examined"></a>
+
+### Élő készüléken ellenőrizendő kérdések
+
+- Melyik pontos futásidejű azonosító különbözteti meg az X2-t és az X1i-t téves profilillesztés nélkül. Az X2i diagnosztikája Jennát, egy XL-tulajdonos diagnosztikája Blake-et azonosít.
+- Az Android `SensorManager` elérhetővé teszi-e az X2 és az X1i összes dokumentált érzékelőjét, valamint az XL közelségértékei és ébresztési működése megfelelnek-e az érzékelők deklarációjának.
+- A `platform.has_recents` értéke az X2i-től eltérő modelleken. Az újabb profil az X2i firmware-e alapján elhagyja a Legutóbbi appokat, a régebbi profil elérhetőnek jelöli. Az X2i-n a Legutóbbi appok gombja és az Android kisegítő lehetőségeinek megfelelő művelete hatástalan, mert a firmware-ben nincs a legutóbbi feladatokhoz tartozó könyvtár.
+- A kijelző alapértelmezett sűrűsége és a megfelelő `provisioning.display.density` modell szerint.
+- Elérhető-e az adb-hozzáférés és az `adb root` a régi ág `userdebug` alapbuildjén. Ezek tennék lehetővé a segéddémon működését. Egy X2i `user` builddel érkezett, így azon nincs gyártói út a root elérésére. A többi újabb modell ebből a szempontból még nem tesztelt.
+- A panelalkalmazás HTTP-szolgáltatása elérhető-e a helyi hálózatról a jelentett portján (alapértelmezetten 8888). Ez az eszköz tűzfalától függ.
+
+<a id="sources"></a>
+
+## Források
+
+- A hivatalos firmware-változásnapló. [ShellyGroup/Wall-Display-Changelog](https://github.com/ShellyGroup/Wall-Display-Changelog)
+- A Shelly állásfoglalása a buildtípusról, az adb-ről, az alkalmazások kézi telepítéséről és a frissítések aláírásáról a jelenlegi generációs hardvereken. [SECURITY_POSTURE.md](https://github.com/ShellyGroup/Wall-Display-Changelog/blob/main/SECURITY_POSTURE.md)
+- Az eredeti 4 hüvelykes modell. [Shelly Wall Display tudásbázis](https://kb.shelly.cloud/knowledge-base/shelly-wall-display)
+- [Shelly Wall Display X2 tudásbázis](https://kb.shelly.cloud/knowledge-base/shelly-wall-display-x2)
+- [Shelly Wall Display X1i tudásbázis](https://kb.shelly.cloud/knowledge-base/shelly-wall-display-x1i)
+- [Shelly Wall Display X2i tudásbázis](https://kb.shelly.cloud/knowledge-base/shelly-wall-display-x2i)
+- [Shelly Wall Display XL tudásbázis](https://kb.shelly.cloud/knowledge-base/shelly-wall-display-xl)
+- A `Shelly.CheckForUpdate` és a `Shelly.Update` leírása. [Shelly Gen2 RPC API](https://shelly-api-docs.shelly.cloud/gen2/ComponentsAndServices/Shelly/)
+- Az XL beépített böngészőjének megjelenítési hibája. [home-assistant/frontend#28755](https://github.com/home-assistant/frontend/issues/28755)
+- A Home Assistant-integráció kompatibilitása. [home-assistant/core#162665](https://github.com/home-assistant/core/issues/162665)
+- A BLE RPC hitelesítési hibája, amelyet a 2.6.0 és a 2.7.0 verzió javított. [Pen Test Partners](https://www.pentestpartners.com/)
