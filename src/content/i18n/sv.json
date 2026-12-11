@@ -1,4 +1,7 @@
 {
+  "expressiveCode.copyButtonTooltip": "Kopiera till urklipp",
+  "expressiveCode.copyButtonCopied": "Kopierat!",
+  "expressiveCode.terminalWindowFallbackTitle": "Terminalfönster",
   "header.nav": "Webbplats",
   "header.documentation": "Dokumentation",
   "header.hardware": "Hårdvara",

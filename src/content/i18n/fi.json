@@ -1,4 +1,7 @@
 {
+  "expressiveCode.copyButtonTooltip": "Kopioi leikepöydälle",
+  "expressiveCode.copyButtonCopied": "Kopioitu!",
+  "expressiveCode.terminalWindowFallbackTitle": "Pääteikkuna",
   "header.nav": "Sivusto",
   "header.documentation": "Dokumentaatio",
   "header.hardware": "Laitteisto",

@@ -1,4 +1,7 @@
 {
+  "expressiveCode.copyButtonTooltip": "Copiază în clipboard",
+  "expressiveCode.copyButtonCopied": "Copiat!",
+  "expressiveCode.terminalWindowFallbackTitle": "Fereastră de terminal",
   "header.nav": "Site",
   "header.documentation": "Documentație",
   "header.hardware": "Hardware",

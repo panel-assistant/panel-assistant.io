@@ -1,4 +1,7 @@
 {
+  "expressiveCode.copyButtonTooltip": "Kopiëren naar klembord",
+  "expressiveCode.copyButtonCopied": "Gekopieerd!",
+  "expressiveCode.terminalWindowFallbackTitle": "Terminalvenster",
   "header.nav": "Site",
   "header.documentation": "Documentatie",
   "header.hardware": "Hardware",

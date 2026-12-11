@@ -1,0 +1,97 @@
+---
+title: Panelernes hardware
+description: Hardwarefakta og ejerrapporter om Android-paneler med kilderne til oplysningerne og installationsgrænserne for hver model.
+sidebar:
+  label: Oversigt
+  order: 0
+---
+
+import HardwareTable from '../../../../components/HardwareTable.astro';
+
+På disse sider kan du se, hvilken hardware de enkelte vægpaneler har, og hvordan du bruger den. Siderne dækker SoC, styring af LED'er, sensorer, knapper, NFC, Zigbee, relæer og adgang via adb og root. Der følger næsten ingen offentlig dokumentation med enhederne. Oplysningerne stammer derfor fra kørende enheder med root, fra builds af typen `userdebug` med `adb root`, fra enheder uden root med adgang via adb, fra indsendt diagnostik og fra firmwareanalyser. På hver panelside står der, hvilke kilder oplysningerne bygger på.
+
+Når et kompatibelt panel er klargjort, kan Home Assistant installere, opdatere og reparere appen. Nogle firmwareversioner til [Sonoff NSPanel Pro](/da/hardware/panels/sonoff/#gaining-adb-and-root-access) skjuler indstillingen til fejlfinding. På den testede firmware `2.6.8-beta.33` til [Tuya TPA10](/da/hardware/panels/tuya/tpa10/#webview-update-this-first) er den medfølgende WebView for gammel til et aktuelt betjeningspanel i Home Assistant og skal opdateres manuelt. Se firmwarekravene på hardwaresiden for dit panel. [Ejerrapporten om Echo Show 5](/da/hardware/panels/amazon/echo-show-5-gen2/) beskriver ét eksemplar, der allerede kører LineageOS. Rapporten viser ingen måde at installere på Fire OS.
+
+Hvis dit panel mangler på listen, så begynd med [enhedsprofilerne](/da/reference/profiles/). De beskriver panelets hardware, uden at du skal kompilere noget. Hvis dit panel har et kamera, som ikke vises som valgmulighed i kamerakortet, kan du se under [fællesskabets profiler](/da/reference/profiles/community/). Markér altid ikke-verificerede hardwareoplysninger som sådanne.
+
+<a id="panels"></a>
+
+## Paneler
+
+<HardwareTable />
+
+Kolonnen **Understøttelse** (`support`) bruger følgende værdier. Ved full har projektet verificeret en hardwareprofil på en enhed, som projektet selv bruger. Ved preliminary har projektet undersøgt en enhed, som det selv bruger, og profilen er stadig eksperimentel. Ved community-tested bruger ejere Panel Assistant på modellen. owner report only er én rapport om den angivne konfiguration, som projektet ikke har verificeret. Ved untested passer en medfølgende profil eller forventes at passe, men testen på enheden mangler endnu. research bygger på analyse af firmware og dokumentation.
+
+:::tip
+Læs [Sikkerhedskopiering og gendannelse af firmware](/da/hardware/guides/firmware-backup-and-restore/), før du ændrer firmwaren på et rootet Tuya TPA10 eller Electron WF1589T. Disse Rockchip-paneler bruger `adb reboot loader` og `rkdeveloptool` i stedet for den sædvanlige Android-tastekombination. Vejledningen gælder hverken Shelly-familien, paneler uden root eller hardware, der ikke er undersøgt. Den beskriver endnu ingen fremgangsmåde til gendannelse, hvor der kan skrives i Maskrom-tilstand.
+:::
+
+<a id="guides-and-tools"></a>
+
+## Vejledninger og værktøjer
+
+- [Få adgang via adb og root](/da/hardware/guides/root-access/) giver et overblik og henviser til fremgangsmåden for hver model.
+- [Opdatér systemets WebView](/da/hardware/guides/update-the-webview/) beskriver den hyppigste fejl ved første brug af panelerne og angiver de medfølgende versioner og kendte fungerende erstatninger for hvert panel.
+- [Sikkerhedskopiering og gendannelse af firmware](/da/hardware/guides/firmware-backup-and-restore/) beskriver sikkerhedskopiering af partitioner over netværket og gendannelse i Loader-tilstand på rootede Rockchip-paneler.
+- [Firmware](/da/hardware/firmware/) indeholder firmwareoversigten for Sonoff NSPanel Pro og fremgangsmåden til at flashe den.
+- [Tredjepartsværktøjer](/da/hardware/tools/) viser alle de eksterne værktøjer, siderne bygger på, og hvad hvert værktøj bruges til.
+
+<a id="method"></a>
+
+## Metode
+
+- **Fysiske komponenter.** I²C-enheder, som en driver er bundet til, aflæses fra `/sys/bus/i2c/devices/*/name`, ikke fra `…/drivers/`. Rockchips understøttelsespakker til printkortene har hundredvis af valgfrie drivere indbygget, så listen i `drivers/` giver et alt for højt antal.
+- **Radioer.** Oplysningerne kommer fra `pm list features` (`nfc`, `consumerir`, `bluetooth`, `ethernet` osv.) og enhedsfilerne under `/dev`.
+- **Sensorer, som Android stiller til rådighed.** Oplysningerne kommer fra `dumpsys sensorservice`.
+- **Styringsgrænseflader.** Oplysningerne kommer fra `/sys/class/leds`, `/dev` og de enkelte LED-enheders egne attributter. Nogle paneler har deres egne oplysninger, f.eks. `avsux_info` og `avsux_firmware` på TPA10.
+
+Rettelser og tilføjelser om andre paneler er velkomne.
+
+Den enkelte profil afgør, om navigationslinjens `Native`-tilstand kan vælges, uanset producenten. Den medfølgende profil til WF1589T angiver den, fordi Androids navigationslinje er verificeret på den pågældende firmware. Andre profiler kan aktivere samme tilstand, når systemets navigationslinje er bekræftet.
+
+<a id="performance-comparison"></a>
+
+## Sammenligning af ydeevne
+
+Tre af de fuldt understøttede paneler adskiller sig tydeligt i ydeevne. **Sonoff NSPanel Pro (PX30)** er basismodellen, **Tuya TPA10 (rk3566)** ligger i mellemklassen, og **Electron WF1589T (rk3576)** har flest ressourcer. Skærmens dimensioner er den første begrænsning for designet. På panelerne med 2 GB er RAM den afgørende begrænsning. Tallene stammer fra panelappens egen ydelsesrapport og enhedernes specifikationer.
+
+<a id="specification-ladder"></a>
+
+### Specifikationer efter ydeevne
+
+|                     | NSPanel Pro (PX30)                        | TPA10 (rk3566)                                               | WF1589T (rk3576)                                                                                                                                                           |
+| ------------------- | ----------------------------------------- | ------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| CPU                 | 4× Cortex-A35 ved 1,5 GHz                 | 4× Cortex-A55 ved 1,8 GHz                                    | 4× A72 ved 2,1 GHz plus 4× A53 ved 1,9 GHz                                                                                                                                 |
+| RAM                 | 2 GB                                      | 2 GB                                                         | 4 GB                                                                                                                                                                       |
+| GPU                 | Mali-G31                                  | Mali-G52 (2EE)                                               | Mali-G52 (MC3)                                                                                                                                                             |
+| Skærm               | 480×480, **kvadratisk**, ca. 4 tommer     | 1920×1200 i 16:10, ca. 10,1 tommer, ca. 226 ppi              | 1920×1200 i 16:10, ca. 10,1 tommer, ca. 226 ppi                                                                                                                            |
+| Opdateringsfrekvens | 60 Hz                                     | 56 Hz                                                        | 60 Hz                                                                                                                                                                      |
+| Layout              | logisk grundtæthed på 160 dpi, 480×480 dp | logisk grundtæthed på 240 dpi, 212 anbefales                 | logisk grundtæthed på 160 dpi, 1920×1200 dp. Brugerfladen er derfor meget lille, indtil du [øger tætheden](/da/hardware/panels/electron/wf1589t/#display-density-raise-it) |
+| Kamera              | intet                                     | GC05A2, `Facing: Back`, H.264 via `OMX.rk.video_encoder.avc` | GC05A2, `Facing: Front`, H.264 via `c2.rk.avc.encoder`                                                                                                                     |
+| Klasse              | basis                                     | mellemklasse                                                 | høj                                                                                                                                                                        |
+
+<a id="live-snapshot"></a>
+
+### Øjebliksbillede fra drift
+
+Tallene er eksempler fra panelernes egen daglige belastning. De kommer ikke fra en kontrolleret ydelsestest.
+
+|               | PX30 (for det meste inaktiv) | WF1589T (aktivt betjeningspanel)   |
+| ------------- | ---------------------------- | ---------------------------------- |
+| CPU           | 9 %                          | 29 %                               |
+| Klokfrekvens  | 408 MHz (af 1512)            | store kerner på 1608 MHz (af 2112) |
+| RAM i brug    | 508 / 1960 MB                | 2265 / 3897 MB                     |
+| Temperatur    | 49 °C                        | 63 °C                              |
+| Reaktionsevne | jævn, hovedtråd 3,6 %        | jævn, hovedtråd 25,9 %             |
+
+TPA10 ligger mellem de to i CPU-ydelse.
+
+<a id="practical-deployment"></a>
+
+## Praktisk brug
+
+- **Skærmens dimensioner er den første begrænsning for designet.** Den kvadratiske 480×480-skærm på NSPanel Pro 86P (480×480 dp ved fabrikstætheden) passer til én smal kolonne. NSPanel Pro 120P har en stående skærm på 750×1334 og understøtter også liggende format. TPA10 har en skærm på 10,1 tommer med 1920×1200 og har plads nok til betjeningspaneler med flere kolonner. WF1589T leveres med lav logisk grundtæthed, så brugerfladen er meget lille, indtil du øger tætheden. Tilpas betjeningspanelet til panelets visningsareal i dp og billedformat frem for det fysiske antal pixels. Androids logiske grundtæthed i dpi er en layoutindstilling og svarer ikke til den fysiske tæthed i ppi.
+- **På panelerne med 2 GB (PX30, TPA10) er RAM den afgørende begrænsning.** WebView til betjeningspanelet, Android og eventuelle baggrundsapps deler ca. 2 GB. Tunge betjeningspaneler med mange kort, store billeder, lange historikgrafer eller krævende brugerdefinerede kort får WebView til at genindlæse og brugerfladen til at hakke. De 4 GB på WF1589T fjerner stort set denne begrænsning.
+- **NSPanel Pro har den langsomste CPU af de tre** (Cortex-A35), så overgange og animationer er mærkbart langsommere end på enheder med A55 eller A72. Hold betjeningspanelerne på denne model så enkle som muligt.
+- **Med den indbyggede visningsmotor bør du filtrere abonnementet på Home Assistant-entiteter, før du forenkler betjeningspanelet eller udskifter panelet.** Automatisk indlæring af entiteter forhindrer irrelevante tilstande i at nå WebView, mens panelets normale forbindelse til Home Assistant fortsætter som før. Se [Optimering af ydeevnen](/da/manage/performance/).
+- **Panelappen måler de resterende flaskehalse.** Betjeningspanelets svartid, uventede genindlæsninger, CPU-frekvens og drosling, hukommelsestryk, de mest aktive processer og målinger af gengivelsen i WebView hjælper med at afgøre, om årsagen er hardwaren, et krævende betjeningspanel eller for mange data.
