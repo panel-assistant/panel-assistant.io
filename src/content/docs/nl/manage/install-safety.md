@@ -18,11 +18,17 @@ Een installatie die halverwege stopt, kun je opnieuw uitvoeren. Via USB bewaart 
 
 Als Home Assistant niet kan vaststellen hoe ver een installatie is gekomen, stopt het in plaats van te gokken, en vermeldt het bericht dat ook. [Probleemoplossing](/nl/manage/troubleshooting/#een-netwerkinstallatie-stopte-halverwege) legt elk bericht uit en beschrijft wat je vervolgens moet doen.
 
-## Een back-up vóór elke update
+<a id="een-back-up-vóór-elke-update"></a>
 
-Panel Assistant maakt vóór elke update een back-up van de paneelinstellingen en bewaart de laatste vijf back-ups per paneel. Na de update bevestigt het dat het paneel weer gezond is opgestart.
+<span id="backed-up-before-every-update"></span>
 
-Maak zelf een volledige back-up vóór een wijziging waarover je twijfelt, en altijd voordat je de app verwijdert of de appgegevens wist: open in de webinterface van het paneel **Installeren**, dan **Back-up**, en controleer of het gedownloade `.hpb`-bestand niet leeg is. Het bevat instellingen, blijvende paneelstatus, de profielcatalogus en een daarvoor geschikte aanmelding die een afzonderlijke dashboardapp bewaart. De geleerde entiteitencatalogus en de nabijheids- en omgevingslichthistorie worden opnieuw geleerd in plaats van hersteld. Herstel de back-up via **Installeren**, dan **Herstellen**, op dezelfde pagina.
+<a id="backed-up-before-app-updates"></a>
+
+## Een back-up vóór app-updates
+
+Voordat de paneelapp vanuit Home Assistant wordt bijgewerkt, verifieert Panel Assistant een back-up van de paneelinstellingen. Panel Assistant 1.0.3 bewaart maximaal vijf back-ups per paneel. Panel Assistant 1.1 bewaart back-ups op basis van hun ouderdom en houdt daarnaast per paneel maximaal vijf van de meest recente momentopnamen van vóór updates bij. Na de app-update controleert Panel Assistant of het paneel weer goed werkt.
+
+Maak zelf een volledige back-up vóór een wijziging waarover je twijfelt, en altijd voordat je de app verwijdert of de appgegevens wist. Open **Installeren** in de webinterface van het paneel, kies **Back-up downloaden** en controleer of het gedownloade bestand niet leeg is. Met een wachtwoordzin wordt een versleuteld `.hpb`-bestand gemaakt. Als je uitdrukkelijk voor een onversleutelde back-up kiest, krijg je een `.zip`-bestand. De back-up bevat instellingen, blijvende paneelstatus en de profielcatalogus. Als **Home Assistant Companion-login opnemen** beschikbaar en aangevinkt is, bevat de back-up ook die aanmelding. Beide formaten kunnen inloggegevens bevatten, dus bewaar de back-up op een veilige plek. Het paneel leert de entiteitencatalogus en de geschiedenis van nabijheid en omgevingslicht opnieuw. Zet de back-up op dezelfde pagina terug via **Installeren** en **Herstellen**.
 
 ## Wat Panel Assistant ongemoeid laat
 

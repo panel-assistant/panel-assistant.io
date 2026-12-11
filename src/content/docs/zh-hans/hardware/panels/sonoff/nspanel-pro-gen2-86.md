@@ -88,7 +88,7 @@ fxsml 在 [android #227](https://github.com/panel-assistant/android/issues/227) 
 
 与初代面板一样，两台设备的接近感应基线不同，因此只需关注相对于静止基线的变化。在运行 4.7.0 的设备上，无人站在面板前时原始值约为 5,780，有人站在正常操作距离时约为 7,950，手离面板约 10 cm 时为 28,000 至 36,000。
 
-在 1.0.6 版本中，两台设备从第一代 NSPanel Pro 配置文件切换至 Gen2 配置文件后，均无法完成接近感应的引导式设置。<span lang="en">A panel app fix is being prepared so that the Gen2 profile declares the microphone and the light and proximity sensors, and keeps an existing proximity calibration across that profile change; this page will say when it ships.</span>
+在 1.0.6 版本中，两台设备从第一代 NSPanel Pro 配置文件切换至 Gen2 配置文件后，均无法完成接近感应的引导式设置。面板应用 1.0.7 随附 Gen2 配置文件的 1.0.2 修订版，其中声明了麦克风、光传感器和接近传感器。应用还可以重用在旧配置文件下为同一传感器保存的兼容接近校准数据。这份关于两台设备的报告早于上述改动。
 
 <a id="what-carries-over-from-the-86p"></a>
 

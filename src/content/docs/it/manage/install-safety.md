@@ -18,11 +18,17 @@ Un’installazione che si ferma a metà può essere ripetuta. Via USB, il progra
 
 Quando Home Assistant non riesce a stabilire fin dove sia arrivata l’installazione, si ferma anziché tirare a indovinare e lo indica nel messaggio. La [risoluzione dei problemi](/it/manage/troubleshooting/#uninstallazione-di-rete-si-è-interrotta) spiega ogni messaggio e cosa fare dopo.
 
-## Backup prima di ogni aggiornamento
+<span id="backed-up-before-every-update"></span>
 
-Panel Assistant salva le impostazioni del pannello prima di ogni aggiornamento e conserva gli ultimi cinque backup per ciascun pannello. Dopo l’aggiornamento conferma che il pannello sia tornato a funzionare correttamente.
+<a id="backed-up-before-app-updates"></a>
 
-Prima di una modifica di cui non sei sicuro, e sempre prima di rimuovere l’app o cancellarne i dati, esegui tu stesso un backup completo: nell’interfaccia web del pannello apri **Installa**, poi **Backup**, e verifica che il file `.hpb` scaricato non sia vuoto. Contiene le impostazioni, lo stato persistente del pannello, il catalogo dei profili e un accesso idoneo conservato da un’app per le plance separata. Il catalogo delle entità apprese e le cronologie di prossimità e ambiente vengono appresi di nuovo anziché ripristinati. Ripristina il backup da **Installa**, poi **Ripristina**, nella stessa pagina.
+<a id="backup-prima-di-ogni-aggiornamento"></a>
+
+## Backup prima degli aggiornamenti dell’app
+
+Prima di aggiornare l’app del pannello da Home Assistant, Panel Assistant verifica una copia di backup delle impostazioni del pannello. Panel Assistant 1.0.3 conserva fino a cinque backup per pannello. Panel Assistant 1.1 conserva i backup in base a quanto sono recenti e mantiene anche fino a cinque delle istantanee più recenti acquisite prima degli aggiornamenti per ciascun pannello. Dopo aver aggiornato l’app, controlla che il pannello sia tornato a funzionare correttamente.
+
+Prima di una modifica di cui non sei sicuro, e sempre prima di rimuovere l’app o cancellarne i dati, esegui tu stesso un backup completo. Nell’interfaccia web del pannello, apri **Installa**, poi scegli **Scarica backup** in **Backup e ripristino**. Verifica che il file scaricato non sia vuoto. Con una passphrase viene creato un file `.hpb` cifrato. Se scegli esplicitamente un backup non cifrato, ottieni un file `.zip`. Il backup contiene le impostazioni, lo stato persistente del pannello e il catalogo dei profili. Se la casella **Con accesso a Home Assistant Companion** o **Credenziali Home Assistant Companion**, a seconda della versione, è disponibile e selezionata, il backup include anche quell’accesso. Entrambi i formati possono contenere credenziali. Conserva il backup in un luogo sicuro. Il pannello apprende di nuovo il catalogo delle entità e le cronologie di prossimità e ambientali, che non vengono ripristinati dal backup. Per ripristinare il backup, usa **Ripristino** sulla stessa pagina **Installa**.
 
 ## Cosa Panel Assistant lascia intatto
 

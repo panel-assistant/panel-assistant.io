@@ -9,9 +9,9 @@ sourceCommit: 8fecd1a461bf69f6e831d11b1f9f01993c603b1f
 <p id="removal-this-panel-verdict"></p>
 </div>
 
-Panel Assistant verwijdert ha-paneld in één stap, via de paneeloptie **Van dit paneel verwijderen** onder **Configureren** in Home Assistant (Panel Assistant 0.9 noemt dit ha-paneld van dit paneel verwijderen). Op de meeste panelen is dat alles. Op sommige blijft na verwijdering geen route naar Android-instellingen of netwerkfoutopsporing over. Dan kan niets er opnieuw een app op installeren, ook Panel Assistant niet, totdat je de eigen herstelroute van de fabrikant gebruikt. Bij sommige firmware vereist dat aanmelden bij een fabrieksaccount of een computer aansluiten via USB.
+Open in Home Assistant het menu **Configureer** (**Configureren** in Home Assistant 2026.8.3) van het paneel om ha-paneld te verwijderen. Kies **Van dit paneel verwijderen** en lees de waarschuwing voordat je het formulier verstuurt. In Panel Assistant 0.9 heet deze optie **ha-paneld van dit paneel halen**. Op sommige panelen kun je na het verwijderen via het startscherm niet meer bij de Android-instellingen of de foutopsporing via het netwerk. Mogelijk moet je de herstelprocedure van de fabrikant volgen voordat je Panel Assistant opnieuw kunt installeren, bijvoorbeeld door je aan te melden bij een account van de fabrikant of via USB een computer aan te sluiten.
 
-Bij een geslaagde verwijdering wordt het paneel ook uit Home Assistant verwijderd; er is geen optie om de vermelding te behouden. Op de apparaatpagina van het paneel staat ook een knop **Van dit paneel verwijderen**. Als je erop drukt, wordt er niets verwijderd: de knop opent een blijvende reparatie, **Panel Assistant van &lt;panel&gt; halen**, onder **Instellingen → Systeem → Reparaties**. Lees de waarschuwing voordat je de verwijdering bevestigt door eenmaal **Verzenden** te selecteren. Als je per ongeluk op de knop hebt gedrukt, sluit je het dialoogvenster zonder het formulier te verzenden en laat je de reparatie onbevestigd.
+Als het verwijderen slaagt, verdwijnt het paneel ook uit Home Assistant. Op de apparaatpagina van het paneel staat eveneens een knop **Van dit paneel verwijderen**. Die maakt onder **Instellingen → Systeem → Reparaties** een openstaand verwijderingsverzoek aan en laat het paneel zoals het is. In Panel Assistant 1.0.7 heet de reparatie **Panel Assistant van &lt;panel&gt; halen**. In de voorlopige versie 1.1 heet die **Bevestig het verwijderen van Panel Assistant van &lt;panel&gt;**. Kies in het reparatiemenu **Panel Assistant behouden** om het verzoek in te trekken. Wil je doorgaan, kies dan **Panel Assistant verwijderen**, lees de waarschuwing en kies **Verzend** (**Verzenden** in Home Assistant 2026.8.3). Als de reparatie je vraagt Home Assistant op het paneel toe te staan, volg dan de aanwijzingen en bevestig de verwijdering opnieuw wanneer het bevestigingsformulier terugkomt.
 
 Als je de vermelding van het paneel in Home Assistant verwijdert, blijft ha-paneld geïnstalleerd. Gebruik de hierboven beschreven verwijderoptie om de app te verwijderen voordat je de vermelding verwijdert.
 
@@ -21,12 +21,12 @@ Lees het gedeelte over jouw paneel voordat je bevestigt.
 
 ## Wat verwijderen doet
 
-1. ha-paneld geeft het startscherm terug aan de eigen launcher van het paneel en zet de door hem uitgeschakelde fabrieksapps weer aan.
-2. Panel Assistant controleert op het paneel of een andere launcher werkelijk het startscherm beheert. Zo niet, dan stopt het en verwijdert niets.
-3. Panel Assistant verwijdert ha-paneld via zijn beheerverbinding. De ha-paneld-instellingen op het paneel worden verwijderd.
+1. Panel Assistant probeert het startscherm terug te geven aan de eigen launcher van het paneel en de uitgeschakelde apps van de fabrikant weer in te schakelen.
+2. Vóór het verwijderen controleert Panel Assistant of een andere launcher het startscherm beheert. Als de overdracht mislukt, stopt Panel Assistant vóór het verwijderen van de app. Sommige apps of instellingen van de fabrikant kunnen dan al zijn gewijzigd.
+3. Panel Assistant probeert de instellingen van de fabrikant en de weergave-instellingen te herstellen die het bij de installatie heeft toegepast. Lukt het herstel niet, dan schrijft Panel Assistant een waarschuwing naar het logboek en kan het ha-paneld alsnog verwijderen. Direct vóór het verwijderen controleert Panel Assistant opnieuw of een andere launcher het startscherm beheert. Het verwijderen van ha-paneld wist de instellingen van de app op het paneel.
 4. Bij een geslaagde verwijdering wordt ook de vermelding van het paneel in Home Assistant verwijderd.
 
-Stopt de verwijdering halverwege, voer haar dan opnieuw uit: ze gaat verder waar ze stopte.
+Stopt de verwijdering halverwege, volg dan eerst de aanwijzingen in de foutmelding. Bij de volgende poging controleert Panel Assistant de huidige toestand van het paneel.
 
 ## Dit paneel opnieuw installeren
 
@@ -36,7 +36,7 @@ Zorg eerst dat foutopsporing weer beschikbaar is met behulp van het onderstaande
 
 Als blijvende netwerk-ADB is ingeschakeld en wordt ondersteund, kan ha-paneld die na een herstart herstellen. Na verwijdering ontbreekt die ondersteuning en kan de fabrieksfirmware foutopsporing uitschakelen, ook na een herstart.
 
-Dat is alleen van belang als het eigen startscherm geen route naar Android-instellingen heeft, waar foutopsporing weer wordt ingeschakeld. Meerdere fabrieksstartschermen hebben die niet.
+Als foutopsporing via het netwerk uitgaat, hangt de manier om die opnieuw in te schakelen af van het paneel en de firmware. Het openen van de Android-instellingen kan daar deel van uitmaken. Sommige panelen hebben een app van de fabrikant of een USB-verbinding nodig.
 
 ## Sonoff NSPanel Pro
 
@@ -71,7 +71,7 @@ Ontwikkelaarsopties openen vanuit de app Instellingen van het paneel (tik zevenm
 
 <div class="removal-make" data-make="other">
 
-Kan het eigen startscherm Android-instellingen openen, dan laat verwijdering het paneel achter zoals vóór ha-paneld. Kan dat niet, zorg dan vóór verwijdering voor een andere route om foutopsporing aan te zetten, zoals een launcher die Instellingen opent.
+Controleer vóór het verwijderen van ha-paneld hoe je foutopsporing weer inschakelt op je paneel met de firmware die je gebruikt. Als je daarvoor de Android-instellingen nodig hebt, zorg dan dat je die nog kunt openen vanaf het startscherm van het paneel of vanuit een andere launcher.
 
 </div>
 

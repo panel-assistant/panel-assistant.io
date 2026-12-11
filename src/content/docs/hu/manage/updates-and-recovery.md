@@ -33,9 +33,9 @@ Ha a Home Assistant a panelhez az **Allow updates on …** (Frissítések enged�
 
 ## Mit véd a frissítés?
 
-<span lang="en">Panel Assistant checks the panel before it changes anything and backs up the panel's settings before each update, keeping the last five backups for each panel.</span>
+A Panel Assistant ellenőrzi a panelt, mielőtt bármit módosítana. Mielőtt a Home Assistantból frissíti a panelalkalmazást, a Panel Assistant ellenőrzi a panel beállításairól készült biztonsági mentést. A Panel Assistant 1.0.3 panelenként legfeljebb öt biztonsági mentést tart meg. Az 1.1 a mentéseket a koruk alapján őrzi meg, és panelenként a frissítés előtt készült legutóbbi pillanatképekből is megtart legfeljebb ötöt.
 
-Ha nem vagy biztos egy módosítás hatásában, előbb készíts biztonsági mentést. A panel webes felületén nyisd meg az **Install** (Telepítés) lapot, majd a **Backup & restore** (Biztonsági mentés és visszaállítás) szakaszban válaszd a **Download backup** (Biztonsági mentés letöltése) lehetőséget. Őrizd meg a letöltött `.hpb` fájlt.
+Ha nem vagy biztos egy módosítás hatásában, készíts kézzel biztonsági mentést. A panel webes felületén nyisd meg az **Install** (Telepítés) lapot, a **Backup & restore** (Biztonsági mentés és visszaállítás) szakaszban válaszd a **Download backup** (Biztonsági mentés letöltése) lehetőséget, és őrizd meg a letöltött fájlt. Ha jelmondatot adsz meg, titkosított `.hpb` fájl készül. Ha kifejezetten titkosítatlan mentést választasz, `.zip` fájlt kapsz.
 
 ## Helyreállítás
 

@@ -33,9 +33,9 @@ Hvis Home Assistant også viser **Allow updates on …** for panelet, kan Home A
 
 ## Hva en oppdatering beskytter
 
-<span lang="en">Panel Assistant checks the panel before it changes anything and backs up the panel's settings before each update, keeping the last five backups for each panel.</span>
+Panel Assistant kontrollerer panelet før den endrer noe. Før Panel Assistant oppdaterer panelappen fra Home Assistant, kontrollerer den at sikkerhetskopien av panelinnstillingene er gyldig. Panel Assistant 1.0.3 beholder opptil fem sikkerhetskopier per panel. Panel Assistant 1.1 beholder sikkerhetskopier etter alder og beholder i tillegg opptil fem av de nyeste øyeblikksbildene fra før oppdateringer per panel.
 
-Ta en egen sikkerhetskopi før en endring du er usikker på. Åpne **Install** i panelets nettgrensesnitt. Velg **Download backup** under **Backup & restore**, og ta vare på `.hpb`-filen du laster ned.
+Ta en egen sikkerhetskopi før en endring du er usikker på. Åpne **Installer** (**Install**) i panelets nettgrensesnitt og velg **Last ned sikkerhetskopi** (**Download backup**) under **Sikkerhetskopi og gjenoppretting** (**Backup & restore**). Ta vare på filen du laster ned. Med en passfrase opprettes en kryptert `.hpb`-fil. Hvis du uttrykkelig velger en ukryptert sikkerhetskopi, får du en `.zip`-fil.
 
 ## Gjenoppretting
 

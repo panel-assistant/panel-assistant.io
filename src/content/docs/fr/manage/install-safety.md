@@ -18,11 +18,17 @@ Une installation arrêtée en cours de route peut être relancée. Par USB, l’
 
 Lorsque Home Assistant ne peut pas déterminer jusqu’où l’installation est allée, il s’arrête plutôt que de deviner, et son message le précise. Le [dépannage](/fr/manage/troubleshooting/#une-installation-réseau-sest-arrêtée-en-cours-de-route) explique chaque message et la marche à suivre.
 
-## Une sauvegarde avant chaque mise à jour
+<span id="backed-up-before-every-update"></span>
 
-Panel Assistant sauvegarde les paramètres du panneau avant chaque mise à jour et conserve les cinq dernières sauvegardes de chaque panneau. Après la mise à jour, il confirme que le panneau fonctionne de nouveau correctement.
+<a id="backed-up-before-app-updates"></a>
 
-Avant une modification dont vous n’êtes pas sûr, et toujours avant de supprimer l’application ou d’effacer ses données, faites vous-même une sauvegarde complète : dans l’interface web du panneau, ouvrez **Installer**, puis **Sauvegarde**, et vérifiez que le fichier `.hpb` téléchargé n’est pas vide. Il contient les paramètres, l’état persistant du panneau, le catalogue des profils et une connexion admissible conservée par une application de tableau de bord distincte. Le catalogue des entités apprises et les historiques de proximité et d’ambiance sont réappris plutôt que restaurés. Restaurez la sauvegarde via **Installer**, puis **Restaurer**, sur la même page.
+<a id="une-sauvegarde-avant-chaque-mise-à-jour"></a>
+
+## Une sauvegarde avant les mises à jour de l’application
+
+Avant de mettre à jour l’application du panneau depuis Home Assistant, Panel Assistant vérifie une sauvegarde des paramètres du panneau. Panel Assistant 1.0.3 conserve jusqu’à cinq sauvegardes par panneau. Panel Assistant 1.1 conserve les sauvegardes selon leur ancienneté et garde aussi jusqu’à cinq des instantanés les plus récents pris avant une mise à jour pour chaque panneau. Après la mise à jour de l’application, il vérifie que le panneau fonctionne de nouveau correctement.
+
+Avant une modification dont vous n’êtes pas sûr, et toujours avant de supprimer l’application ou d’effacer ses données, faites vous-même une sauvegarde complète. Dans l’interface web du panneau, ouvrez **Installer**, puis choisissez **Télécharger la sauvegarde** dans **Sauvegarde et restauration**. Vérifiez que le fichier téléchargé n’est pas vide. Une phrase secrète permet de créer un fichier `.hpb` chiffré. Si vous choisissez explicitement une sauvegarde non chiffrée, vous obtenez un fichier `.zip`. La sauvegarde contient les paramètres, l’état persistant du panneau et le catalogue des profils. Si la case **Inclure l’accès Home Assistant Companion** ou **Identifiants Home Assistant Companion**, selon la version, est disponible et cochée, la sauvegarde inclut aussi cette connexion. Les deux formats peuvent contenir des identifiants de connexion. Conservez la sauvegarde en lieu sûr. Le panneau réapprend le catalogue des entités et les historiques de proximité et d’ambiance, qui ne sont pas restaurés depuis la sauvegarde. Pour restaurer la sauvegarde, utilisez **Restaurer** sur la même page **Installer**.
 
 ## Ce que Panel Assistant laisse intact
 

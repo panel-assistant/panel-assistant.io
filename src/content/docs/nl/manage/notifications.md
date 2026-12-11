@@ -17,24 +17,24 @@ Stuur vanuit een Home Assistant-automatisering een melding naar een paneel. De m
 
 Open op de pagina **Configureren** van het paneel de geavanceerde instellingen en schakel **Paneelmeldingen** in onder **Systeem**. Het dashboard wordt één keer opnieuw geladen.
 
-Elk paneel heeft een eigen meldingsactie in Home Assistant. De naam begint met `notify.panel_assistant_`, gevolgd door de paneelnaam en een code. Open **Ontwikkelaarstools → Acties** en typ `panel_assistant` om de actie te vinden. In de voorbeelden hieronder staat `notify.panel_assistant_living_room_panel`. Gebruik in plaats daarvan de actie van jouw paneel.
+Elk paneel heeft een eigen meldingsactie in Home Assistant. De naam begint met `notify.panel_assistant_`, gevolgd door de paneelnaam en een code. Open **Hulpmiddelen → Acties** en typ `panel_assistant` om de actie te vinden. In de voorbeelden hieronder staat `notify.panel_assistant_living_room_panel`. Gebruik in plaats daarvan de actie van jouw paneel.
 
 <a id="how-a-message-appears"></a>
 
 ## Hoe een bericht verschijnt
 
-Elk bericht komt in de lijst **Meldingen** van Home Assistant. Daar kun je het later lezen of verwijderen. Alle dashboards delen deze lijst. Als je een bericht verwijdert, verdwijnt het van elk dashboard.
+Elk bericht komt in de lijst **Notificaties** van Home Assistant (in oudere versies **Meldingen**). Daar kun je het later lezen of verwijderen. Alle dashboards delen deze lijst. Als je een bericht verwijdert, verdwijnt het van elk dashboard.
 
 Net als op een telefoon bepaalt het urgentieniveau hoe opvallend het bericht verschijnt.
 
 | Niveau                   | Op het paneel                                                                              |
 | ------------------------ | ------------------------------------------------------------------------------------------ |
-| `passive` of geen niveau | Blijft stil in de lijst met meldingen                                                      |
+| `passive` of geen niveau | Zonder knoppen verschijnt het bericht alleen in de lijst met meldingen |
 | `active`                 | Een kleine melding gedurende 5 seconden, of een kaart als het bericht een afbeelding heeft |
 | `time-sensitive`         | Een kaart gedurende 10 seconden                                                            |
 | `critical`               | Een kaart met een rode rand gedurende 20 seconden                                          |
 
-<span lang="en">A message with buttons is always a card, and it stays on the panel until someone deals with it.</span> <span lang="en">Nothing on this page wakes the screen, plays a sound or lights an LED.</span>
+Een bericht met knoppen verschijnt altijd als kaart en blijft op het paneel staan totdat iemand het afhandelt. Meldingen zetten het scherm niet aan en laten geen led oplichten. Met versie 1.1 van zowel de paneelapp als de integratie kunnen panelen die meldingsgeluid ondersteunen een ingebouwde meldingstoon afspelen bij berichten met het niveau `time-sensitive` of `critical`. Met een geldige waarde voor `push.sound` kun je bij elk urgentieniveau dezelfde toon aanvragen. Daarbij gelden de audio-instellingen van het paneel.
 
 **Sluiten** verbergt de kaart en laat het bericht in de lijst met meldingen staan. **Verwijderen** haalt het bericht uit Home Assistant. **Meldingen bekijken** opent de lijst.
 

@@ -19,7 +19,7 @@ La voz está activada de forma predeterminada en una instalación nueva cuando e
 3. Marca cada palabra que quieras que escuche el panel en **Palabras de activación**.
 4. En **Flujos de palabra de activación**, elige qué flujo de Assist debe utilizar cada palabra marcada.
 
-Con el asistente de voz desactivado, se liberan sus reservas de micrófono y la entidad de satélite aparece como no disponible en Home Assistant. Otra función activada, como el audio ambiental de la cámara, puede seguir utilizando el micrófono.
+Con el asistente de voz desactivado, se liberan sus reservas de micrófono. Cuando un panel compatible y conectado informa de que la voz está desactivada, la integración Panel Assistant deshabilita su entidad de satélite Assist en Home Assistant. Otra función activada, como el audio ambiental de la cámara, puede seguir utilizando el micrófono.
 
 ## Palabras de activación y flujos
 
@@ -69,4 +69,4 @@ La tarjeta Voz incluye algunas opciones de ajuste además de la lista de palabra
 
 **Se activa, pero no entiende la orden.** Aumenta un poco la **Ganancia del micrófono (dB)** y vuelve a probar; esto solo afecta al audio enviado para transcripción, así que no hará que el panel se active con más facilidad. Si entrenas tu propia palabra, el registro del panel también muestra las detecciones cercanas al umbral con su puntuación, la forma más directa de saber si una palabra no detectada estuvo cerca de activarlo o muy lejos. Consulta [Palabras de activación personalizadas](/es/manage/custom-wake-words/#pruebas-y-ajustes).
 
-**La entidad del satélite aparece como no disponible.** El asistente de voz está desactivado o el panel no está conectado a Home Assistant mediante Panel Assistant. Actívalo desde la página Configurar del panel; no puede activarse desde Home Assistant.
+**La entidad del satélite no está disponible o está deshabilitada.** Comprueba que el panel esté conectado a Home Assistant y que **Asistente de voz** esté activado. Con la versión 1.0.0 o posterior tanto de la app del panel como de la integración, volver a habilitar la entidad del satélite Assist en Home Assistant puede activar la voz en un panel compatible y conectado. Esto funciona si la integración deshabilitó la entidad porque la voz estaba desactivada. También puedes activar **Asistente de voz** desde la página **Configurar** del panel si la opción está disponible.

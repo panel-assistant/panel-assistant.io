@@ -53,11 +53,11 @@ description: Panel Assistant 各项修复提示的含义、出现原因以及解
 
 ## 从 &lt;面板&gt; 移除 Panel Assistant
 
-**含义：** 有人在此面板的设备页面上按下了**从此面板移除**。此按钮不会移除任何内容；此修复会一直保持可用，直到移除完成。
+**含义：** 有人在此面板的设备页面上按下了**从此面板移除**。此按钮会创建一项待确认的请求，面板维持原状。
 
-**原因：**Panel Assistant 会在恢复厂商主屏幕和应用、卸载 ha-paneld 以及从 Home Assistant 中删除面板之前，请您确认。
+**原因：** Panel Assistant 会先请您确认，然后才开始交还主屏幕并尝试卸载 ha-paneld。移除成功后，Home Assistant 也会删除该面板。
 
-**解决方法：** 请先阅读[移除会执行哪些操作以及如何重新安装](/zh-hans/manage/removal-risks/)，再选择一次**提交**以确认。如果这是误操作，请关闭对话框而不提交，让此修复保持未确认状态。
+**解决方法：** 要撤回请求，请在修复项的菜单中选择**保留 Panel Assistant**。要继续，请选择**移除 Panel Assistant**，阅读[移除会执行哪些操作以及如何重新安装](/zh-hans/manage/removal-risks/)，然后选择**提交**。如果修复项要求您在面板上授权 Home Assistant，请按照提示操作，并在确认表单再次出现时重新确认移除。
 
 <a id="panel-app-too-old"></a>
 
@@ -473,3 +473,11 @@ Panel Assistant 会在检测到的 Home Assistant 私有地址上使用 TCP 端�
 至少 30 分钟以来，面板一直拒绝同一个实体筛选器更新，或无法应用该更新。面板的仪表盘仍使用之前的实体集合。
 
 从修复提示中打开**实体设置**，查看面板的筛选器和连接状态。请按照页面上显示的说明操作。面板接受更新，或报告对应的实体集合已应用或等待应用后，警告就会消失。
+
+<a id="entity-filter-analysis-unavailable"></a>
+
+## 无法分析实体筛选器
+
+> 从 Panel Assistant 1.1 开始支持由服务器管理的实体筛选。
+
+这是仪表盘的分析状态。Panel Assistant 无法读取或分析某个仪表盘时，可能会显示此状态。请确认该仪表盘可在 Home Assistant 中打开。如果此状态持续出现，请在**设置 → 系统 → 日志**中查看是否有 Panel Assistant 错误。

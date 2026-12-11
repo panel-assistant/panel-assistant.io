@@ -53,11 +53,11 @@ Używaj zabezpieczonego działania **Spróbuj ponownie** w istniejącej naprawie
 
 ## Usuń Panel Assistant z panelu &lt;panel&gt;
 
-**Co to oznacza:** Ktoś nacisnął **Usuń z tego panelu** na stronie urządzenia tego panelu. Przycisk niczego nie usuwa; problem pozostaje dostępny do czasu zakończenia usuwania.
+**Co to oznacza:** Ktoś nacisnął **Usuń z tego panelu** na stronie urządzenia tego panelu. Przycisk tworzy oczekujące żądanie i pozostawia panel w dotychczasowym stanie.
 
-**Dlaczego:** Panel Assistant prosi o potwierdzenie przed przywróceniem ekranu głównego i aplikacji producenta, odinstalowaniem ha-paneld i usunięciem panelu z Home Assistant.
+**Dlaczego:** Panel Assistant prosi o potwierdzenie, zanim rozpocznie przekazywanie ekranu głównego i spróbuje odinstalować ha-paneld. Po pomyślnym usunięciu panel znika także z Home Assistant.
 
-**Jak naprawić:** Przeczytaj [co robi usuwanie i jak ponownie zainstalować](/pl/manage/removal-risks/), zanim wybierzesz **Zatwierdź** jeden raz, aby potwierdzić. Jeśli to była pomyłka, zamknij okno dialogowe bez zatwierdzania i pozostaw problem niepotwierdzony.
+**Jak naprawić:** Aby wycofać żądanie, wybierz **Zachowaj Panel Assistant** w menu zgłoszenia. Aby kontynuować, wybierz **Usuń Panel Assistant**, przeczytaj [co robi usuwanie i jak ponownie zainstalować](/pl/manage/removal-risks/), a następnie wybierz **Zatwierdź**. Jeśli zgłoszenie poprosi, aby na panelu zezwolić Home Assistant na połączenie, postępuj zgodnie z instrukcjami i ponownie potwierdź usunięcie, gdy formularz potwierdzenia znów się pojawi.
 
 <a id="panel-app-too-old"></a>
 
@@ -473,3 +473,11 @@ Panel Assistant używa portu TCP 8124 pod wykrytym adresem prywatnym Home Assist
 Od co najmniej 30 minut panel odrzuca tę samą aktualizację filtra encji lub nie może jej zastosować. Jego pulpit nadal korzysta z poprzedniego zestawu encji.
 
 Otwórz **ustawienia encji** z poziomu naprawy, aby sprawdzić filtr panelu i stan jego połączenia. Postępuj zgodnie z wyświetlanymi instrukcjami. Ostrzeżenie znika, gdy panel zaakceptuje aktualizację lub zgłosi, że odpowiadający jej zestaw encji został już zastosowany albo oczekuje na zastosowanie.
+
+<a id="entity-filter-analysis-unavailable"></a>
+
+## Analiza filtra encji niedostępna
+
+> Filtrowanie encji zarządzane przez serwer jest dostępne od wersji Panel Assistant 1.1.
+
+To stan analizy pulpitu. Panel Assistant może go wyświetlić, gdy nie może odczytać lub przeanalizować pulpitu. Sprawdź, czy pulpit otwiera się w Home Assistant. Jeśli stan się utrzymuje, poszukaj błędów Panel Assistant w sekcji **Ustawienia → System → Logi**.

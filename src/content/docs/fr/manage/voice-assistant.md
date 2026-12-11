@@ -19,7 +19,7 @@ La voix est activée par défaut sur une nouvelle installation lorsque le profil
 3. Cochez chaque mot que le panneau doit écouter sous **Mots d’activation**.
 4. Sous **Pipelines des mots d’activation**, choisissez le pipeline Assist à utiliser pour chaque mot coché.
 
-Lorsque l’assistant vocal est désactivé, ses réservations du microphone sont libérées et l’entité satellite apparaît indisponible dans Home Assistant. Une autre fonction activée, comme l’audio de la pièce pour la caméra, peut toujours utiliser le microphone.
+Lorsque l’assistant vocal est désactivé, ses réservations du microphone sont libérées. Lorsqu’un panneau connecté et compatible signale que l’assistant vocal est désactivé, l’intégration Panel Assistant désactive l’entité satellite Assist de ce panneau dans Home Assistant. Une autre fonction activée, comme l’audio de la pièce pour la caméra, peut toujours utiliser le microphone.
 
 ## Mots de réveil et pipelines
 
@@ -69,4 +69,4 @@ La carte Voix propose quelques options de réglage en plus de la liste des mots 
 
 **Il se réveille mais ne comprend pas la commande.** Augmentez légèrement le **Gain du microphone (dB)** et réessayez ; cela n’affecte que l’audio envoyé pour transcription et ne facilite donc pas à lui seul le réveil du panneau. Si vous entraînez votre propre mot de réveil, le journal du panneau enregistre aussi les détections proches du seuil avec leur score : c’est le moyen le plus direct de savoir si un mot manqué était proche du seuil ou très loin. Voir [Mots de réveil personnalisés](/fr/manage/custom-wake-words/#tests-et-réglages).
 
-**L’entité satellite apparaît indisponible.** L’assistant vocal est désactivé, ou le panneau n’est pas connecté à Home Assistant via Panel Assistant. Activez l’assistant vocal depuis la page Configurer du panneau ; il ne peut pas être activé depuis Home Assistant.
+**L’entité satellite est indisponible ou désactivée.** Vérifiez que le panneau est connecté à Home Assistant et que **Assistant vocal** est activé. À partir de la version 1.0.0 de l’application du panneau et de l’intégration, réactiver l’entité satellite Assist dans Home Assistant peut réactiver l’assistant vocal sur un panneau connecté et compatible. Cela fonctionne lorsque l’intégration a désactivé l’entité parce que l’assistant vocal était désactivé. Vous pouvez aussi activer **Assistant vocal** depuis la page **Configurer** du panneau si l’option y est disponible.

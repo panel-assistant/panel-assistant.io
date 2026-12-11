@@ -17,7 +17,7 @@ Wyślij powiadomienie z automatyzacji Home Assistant na panel. Pojawi się nad p
 
 Na stronie **Konfiguracja** panelu otwórz ustawienia zaawansowane i w sekcji System włącz **Powiadomienia na panelu**. Pulpit przeładuje się raz.
 
-Każdy panel ma własną akcję powiadomień w Home Assistant. Jej nazwa zaczyna się od `notify.panel_assistant_`, po czym następują nazwa panelu i kod. Aby ją znaleźć, otwórz **Narzędzia deweloperskie → Akcje** i wpisz `panel_assistant`. W poniższych przykładach występuje `notify.panel_assistant_living_room_panel`. Wstaw w to miejsce akcję swojego panelu.
+Każdy panel ma własną akcję powiadomień w Home Assistant. Jej nazwa zaczyna się od `notify.panel_assistant_`, po czym następują nazwa panelu i kod. Aby ją znaleźć, otwórz **Narzędzia → Akcje** (w starszej wersji interfejsu karta nosi nazwę **Actions**) i wpisz `panel_assistant`. W poniższych przykładach występuje `notify.panel_assistant_living_room_panel`. Wstaw w to miejsce akcję swojego panelu.
 
 <a id="how-a-message-appears"></a>
 
@@ -29,12 +29,12 @@ Tak jak na telefonie, poziom przerwania decyduje o sposobie zwrócenia uwagi na 
 
 | Poziom                     | Na panelu                                                              |
 | -------------------------- | ---------------------------------------------------------------------- |
-| `passive` lub brak poziomu | Trafia na listę powiadomień bez komunikatu na ekranie                  |
+| `passive` lub brak poziomu | Bez przycisków pojawia się tylko na liście powiadomień                  |
 | `active`                   | Mały komunikat przez 5 sekund lub karta, jeśli wiadomość zawiera obraz |
 | `time-sensitive`           | Karta przez 10 sekund                                                  |
 | `critical`                 | Karta z czerwoną obwódką przez 20 sekund                               |
 
-<span lang="en">A message with buttons is always a card, and it stays on the panel until someone deals with it.</span> <span lang="en">Nothing on this page wakes the screen, plays a sound or lights an LED.</span>
+Wiadomość z przyciskami zawsze wyświetla się jako karta i pozostaje na panelu, dopóki ktoś na nią nie zareaguje. Powiadomienia nie wybudzają ekranu ani nie zapalają diody LED. Gdy zarówno aplikacja panelu, jak i integracja są w wersji 1.1, panele obsługujące dźwięk powiadomień mogą odtwarzać wbudowany sygnał dźwiękowy przy wiadomościach o poziomie `time-sensitive` lub `critical`. Prawidłowa wartość `push.sound` pozwala zażądać tego samego sygnału przy dowolnym poziomie przerwania, zgodnie z ustawieniami dźwięku panelu.
 
 **Zamknij** chowa kartę i pozostawia wiadomość na liście powiadomień. **Usuń** usuwa wiadomość z Home Assistant. **Pokaż powiadomienia** otwiera listę.
 

@@ -17,7 +17,7 @@ Wenn du aus einer Home-Assistant-Automatisierung eine Benachrichtigung an ein Pa
 
 Öffne auf der Seite **Konfiguration** des Panels die erweiterten Einstellungen und aktiviere im Abschnitt **System** die Option **Panel-Benachrichtigungen**. Das Dashboard wird einmal neu geladen.
 
-Jedes Panel hat in Home Assistant eine eigene Benachrichtigungsaktion. Ihr Name beginnt mit `notify.panel_assistant_`, gefolgt vom Panelnamen und einem Code. Öffne **Entwicklerwerkzeuge → Aktionen** und gib `panel_assistant` ein, um sie zu finden. Die Beispiele unten verwenden `notify.panel_assistant_living_room_panel`. Setze dort die Aktion deines Panels ein.
+Jedes Panel hat in Home Assistant eine eigene Benachrichtigungsaktion. Ihr Name beginnt mit `notify.panel_assistant_`, gefolgt vom Panelnamen und einem Code. Öffne **Werkzeuge → Aktionen** und gib `panel_assistant` ein, um sie zu finden. Die Beispiele unten verwenden `notify.panel_assistant_living_room_panel`. Setze dort die Aktion deines Panels ein.
 
 <a id="how-a-message-appears"></a>
 
@@ -29,12 +29,12 @@ Wie stark eine Nachricht unterbricht, hängt wie beim Smartphone von ihrer Dring
 
 | Stufe                      | Auf dem Panel                                           |
 | -------------------------- | ------------------------------------------------------- |
-| `passive` oder keine Stufe | Bleibt unauffällig in der Liste der Benachrichtigungen  |
+| `passive` oder keine Stufe | Nachrichten ohne Schaltflächen erscheinen nur in der Liste der Benachrichtigungen |
 | `active`                   | Ein kleiner Hinweis für 5 Sekunden, mit Bild eine Karte |
 | `time-sensitive`           | Eine Karte für 10 Sekunden                              |
 | `critical`                 | Eine Karte mit rotem Rand für 20 Sekunden               |
 
-<span lang="en">A message with buttons is always a card, and it stays on the panel until someone deals with it.</span> <span lang="en">Nothing on this page wakes the screen, plays a sound or lights an LED.</span>
+Eine Nachricht mit Schaltflächen wird immer als Karte angezeigt und bleibt auf dem Panel, bis jemand darauf reagiert. Benachrichtigungen schalten weder den Bildschirm ein noch lassen sie eine LED aufleuchten. Mit Version 1.1 der Panel-App und der Integration können Panels, die Benachrichtigungstöne unterstützen, bei Nachrichten der Stufen `time-sensitive` und `critical` ihren integrierten Signalton abspielen. Ein gültiger Wert für `push.sound` kann denselben Signalton bei jeder Unterbrechungsstufe anfordern. Dabei gelten die Audioeinstellungen des Panels.
 
 **Schließen** blendet die Karte aus und lässt die Nachricht in der Liste der Benachrichtigungen. **Entfernen** entfernt die Nachricht aus Home Assistant. **Benachrichtigungen anzeigen** öffnet die Liste.
 

@@ -20,7 +20,7 @@ Dafür ist ein genehmigter privilegierter Zugangsweg erforderlich: normalerweise
 
 Öffne zum Abstimmen dasselbe Dashboard zum Vergleich in einem Desktop-Browser. Senke die Dichte, bis das Layout übereinstimmt und mehr Karten Platz haben. Passe dann die Textgröße in kleinen Schritten an, bis auch der Text übereinstimmt. Gute Werte hängen sowohl vom Modell als auch von der Installation ab: von der Auflösung des Panels, dem Abstand der Personen und der Gestaltung des Dashboards.
 
-Einige unterstützte Modelle bringen eine empfohlene Dichte mit, die meisten davon auch eine Textgröße. Wenn Panel Assistant ein solches Panel ohne privilegierten Zugangsweg einrichtet, wendet es diese Werte einmal über seine ADB-Verbindung an. Beim Entfernen der App über Panel Assistant werden die vorherigen Werte wiederhergestellt.
+Einige unterstützte Modelle bringen eine empfohlene Dichte mit, die meisten davon auch eine Textgröße. Wenn ein Panel ohne privilegierten Zugangsweg bei der Einrichtung über ADB empfohlene Werte meldet, versucht Panel Assistant, sie über ADB anzuwenden. Vor der Änderung speichert es die bisherigen Werte und versucht, sie beim Entfernen wiederherzustellen. Schlägt die Wiederherstellung fehl, wird das protokolliert. Die Entfernung kann trotzdem abgeschlossen werden.
 
 ## Die beiden Regler
 

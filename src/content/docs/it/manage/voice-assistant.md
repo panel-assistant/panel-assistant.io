@@ -19,7 +19,7 @@ La voce è attiva per impostazione predefinita su una nuova installazione quando
 3. Seleziona ogni parola di attivazione che vuoi far ascoltare al pannello sotto **Parole di attivazione**.
 4. Sotto **Pipeline per parole di attivazione**, scegli quale pipeline Assist deve usare ogni parola selezionata.
 
-Con l'assistente vocale disattivato, le sue assegnazioni del microfono vengono rilasciate e l'entità satellite risulta non disponibile in Home Assistant. Un'altra funzione attiva, come l'audio ambientale della fotocamera, può ancora usare il microfono.
+Quando è disattivato, l'assistente vocale rilascia l'accesso al microfono. Quando un pannello connesso e compatibile segnala che l'assistente vocale è disattivato, l'integrazione Panel Assistant disabilita la relativa entità satellite Assist in Home Assistant. Un'altra funzione attiva, come l'audio ambientale della fotocamera, può ancora usare il microfono.
 
 ## Parole di attivazione e pipeline
 
@@ -69,4 +69,4 @@ La scheda Voce offre alcune opzioni di regolazione oltre all'elenco delle parole
 
 **Si attiva ma non capisce il comando.** Aumenta leggermente **Guadagno del microfono (dB)** e riprova; influisce solo sull'audio inviato per la trascrizione, quindi da solo non renderà più facile l'attivazione del pannello. Se stai addestrando la tua parola di attivazione, il registro del pannello registra anche i quasi rilevamenti con il punteggio raggiunto: è il modo più diretto per capire se una parola di attivazione mancata era vicina alla soglia oppure lontana. Vedi [Parole di attivazione personalizzate](/it/manage/custom-wake-words/#test-e-regolazione).
 
-**L'entità satellite risulta non disponibile.** L'assistente vocale è disattivato, oppure il pannello non è connesso a Home Assistant tramite Panel Assistant. Attiva l'assistente vocale dalla pagina Configura del pannello; non può essere attivato da Home Assistant.
+**L'entità satellite non è disponibile o è disabilitata.** Verifica che il pannello sia connesso a Home Assistant e che **Assistente vocale** sia attivo. Con la versione 1.0.0 o successiva sia dell'app del pannello sia dell'integrazione, riabilitare l'entità satellite Assist in Home Assistant può attivare l'assistente vocale su un pannello connesso e compatibile. Questo funziona quando l'integrazione ha disabilitato l'entità perché l'assistente vocale era disattivato. Puoi anche attivare **Assistente vocale** dalla pagina **Configura** del pannello, se l'opzione è disponibile.

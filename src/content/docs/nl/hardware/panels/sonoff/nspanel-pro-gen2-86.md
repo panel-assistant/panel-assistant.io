@@ -88,7 +88,7 @@ In [android #227](https://github.com/panel-assistant/android/issues/227) meldde 
 
 De basiswaarde van de nabijheidssensor verschilt tussen beide apparaten, net als bij de oorspronkelijke panelen. Daarom telt alleen de verandering ten opzichte van de rustwaarde. Op het apparaat met 4.7.0 was de ruwe waarde ongeveer 5.780 zonder iemand ervoor, ongeveer 7.950 met iemand op bedieningsafstand en 28.000 tot 36.000 met een hand op circa 10 cm afstand.
 
-Op 1.0.6 kon de begeleide instelling voor nabijheidsdetectie op geen van beide apparaten worden voltooid nadat het paneel van het NSPanel Pro-profiel van de eerste generatie op het Gen2-profiel was overgegaan. <span lang="en">A panel app fix is being prepared so that the Gen2 profile declares the microphone and the light and proximity sensors, and keeps an existing proximity calibration across that profile change; this page will say when it ships.</span>
+Op 1.0.6 kon de begeleide instelling voor nabijheidsdetectie op geen van beide apparaten worden voltooid nadat het paneel van het NSPanel Pro-profiel van de eerste generatie op het Gen2-profiel was overgegaan. Paneelapp 1.0.7 bevat revisie 1.0.2 van het Gen2-profiel, waarin de microfoon, de lichtsensor en de nabijheidssensor zijn opgegeven. De app kan ook een compatibele nabijheidskalibratie hergebruiken die onder het vorige profiel voor dezelfde sensor is opgeslagen. De melding over de twee apparaten dateert van vóór deze wijzigingen.
 
 <a id="what-carries-over-from-the-86p"></a>
 

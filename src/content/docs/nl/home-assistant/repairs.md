@@ -53,11 +53,11 @@ Gebruik de beveiligde actie **Opnieuw proberen** van de bestaande reparatie pas 
 
 ## Panel Assistant van &lt;panel&gt; halen
 
-**Wat het betekent:** Iemand heeft op de apparaatpagina van dit paneel op **Van dit paneel verwijderen** gedrukt. De knop verwijdert niets; de reparatie blijft beschikbaar totdat de verwijdering is voltooid.
+**Wat het betekent:** Iemand heeft op de apparaatpagina van dit paneel op **Van dit paneel verwijderen** gedrukt. De knop maakt een openstaand verzoek aan en laat het paneel zoals het is.
 
-**Waarom dit gebeurt:** Panel Assistant vraagt je om bevestiging voordat het het startscherm en de apps van de fabrikant herstelt, ha-paneld verwijdert en het paneel uit Home Assistant verwijdert.
+**Waarom dit gebeurt:** Panel Assistant vraagt je om bevestiging voordat het de overdracht van het startscherm in gang zet en probeert ha-paneld te verwijderen. Als de verwijdering slaagt, verdwijnt het paneel ook uit Home Assistant.
 
-**Hoe je dit oplost:** Lees [wat verwijderen doet en hoe je opnieuw installeert](/nl/manage/removal-risks/) voordat je **Verzenden** één keer selecteert om te bevestigen. Als dit een vergissing was, sluit je het dialoogvenster zonder te verzenden en laat je de reparatie onbevestigd.
+**Hoe je dit oplost:** Kies in het reparatiemenu **Panel Assistant behouden** om het verzoek in te trekken. Wil je doorgaan, kies dan **Panel Assistant verwijderen**, lees [wat verwijderen doet en hoe je opnieuw installeert](/nl/manage/removal-risks/) en kies **Verzend** (**Verzenden** in Home Assistant 2026.8.3). Als de reparatie vraagt Home Assistant op het paneel toe te staan, volg dan de aanwijzingen en bevestig de verwijdering opnieuw wanneer het bevestigingsformulier terugkomt.
 
 <a id="panel-app-too-old"></a>
 
@@ -473,3 +473,11 @@ Panel Assistant gebruikt TCP-poort 8124 op het gedetecteerde privéadres van Hom
 Het paneel weigert al minstens 30 minuten dezelfde update van het entiteitsfilter of slaagt er niet in die toe te passen. Het dashboard blijft de vorige set entiteiten gebruiken.
 
 Open vanuit de reparatie de **entiteitsinstellingen** om het filter en de verbindingsstatus van het paneel te controleren. Volg de aanwijzingen die daar worden getoond. De waarschuwing verdwijnt zodra het paneel de update accepteert of meldt dat de bijbehorende set entiteiten is toegepast of nog moet worden toegepast.
+
+<a id="entity-filter-analysis-unavailable"></a>
+
+## Analyse voor het entiteitsfilter niet beschikbaar
+
+> Entiteitsfiltering door de server is beschikbaar vanaf Panel Assistant 1.1.
+
+Dit is een status van de dashboardanalyse. Panel Assistant kan deze status tonen wanneer het een dashboard niet kan lezen of analyseren. Controleer of het dashboard in Home Assistant opent. Blijft de status staan, kijk dan in **Instellingen → Systeem → Logboeken** of er fouten van Panel Assistant staan.

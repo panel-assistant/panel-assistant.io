@@ -17,7 +17,7 @@ Envía una notificación desde una automatización de Home Assistant y aparecer�
 
 En la página **Configurar** del panel, abre los ajustes avanzados y activa **Notificaciones del panel** en la sección Sistema. El panel de control se recarga una vez.
 
-Cada panel tiene su propia acción de notificación en Home Assistant. Su nombre empieza por `notify.panel_assistant_`, seguido del nombre del panel y un código. Para encontrarla, abre **Herramientas para desarrolladores → Acciones** y escribe `panel_assistant`. Los ejemplos de abajo usan `notify.panel_assistant_living_room_panel`. Sustitúyela por la acción de tu panel.
+Cada panel tiene su propia acción de notificación en Home Assistant. Su nombre empieza por `notify.panel_assistant_`, seguido del nombre del panel y un código. Para encontrarla, abre **Herramientas → Acciones** y escribe `panel_assistant`. Los ejemplos de abajo usan `notify.panel_assistant_living_room_panel`. Sustitúyela por la acción de tu panel.
 
 <a id="how-a-message-appears"></a>
 
@@ -29,12 +29,12 @@ El nivel de interrupción determina cuánto destaca un mensaje, igual que en un 
 
 | Nivel                 | En el panel                                                              |
 | --------------------- | ------------------------------------------------------------------------ |
-| `passive` o sin nivel | Queda en la lista de notificaciones sin mostrar un aviso                 |
+| `passive` o sin nivel | Sin botones, solo aparece en la lista de notificaciones                 |
 | `active`              | Un aviso pequeño durante 5 segundos, o una tarjeta si incluye una imagen |
 | `time-sensitive`      | Una tarjeta durante 10 segundos                                          |
 | `critical`            | Una tarjeta con borde rojo durante 20 segundos                           |
 
-<span lang="en">A message with buttons is always a card, and it stays on the panel until someone deals with it.</span> <span lang="en">Nothing on this page wakes the screen, plays a sound or lights an LED.</span>
+Los mensajes con botones siempre se muestran como tarjetas y permanecen en el panel hasta que alguien los atiende. Las notificaciones no encienden la pantalla ni ningún LED. Con la versión 1.1 de la app del panel y de la integración, los paneles compatibles con el audio de notificaciones pueden reproducir un tono integrado para los mensajes de nivel `time-sensitive` y `critical`. Un valor válido de `push.sound` puede solicitar el mismo tono en cualquier nivel de interrupción, con los ajustes de audio del propio panel.
 
 **Cerrar** oculta la tarjeta y deja el mensaje en la lista de notificaciones. **Descartar** elimina el mensaje de Home Assistant. **Ver notificaciones** abre la lista.
 

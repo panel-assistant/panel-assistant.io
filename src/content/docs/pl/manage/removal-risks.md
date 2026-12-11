@@ -9,9 +9,9 @@ sourceCommit: 8fecd1a461bf69f6e831d11b1f9f01993c603b1f
 <p id="removal-this-panel-verdict"></p>
 </div>
 
-Panel Assistant usuwa ha-paneld w jednym kroku opcją panelu **Usuń z tego panelu**, w sekcji **Konfiguruj** w Home Assistant (Panel Assistant 0.9 nazywa ją Usuń ha-paneld z tego panelu). Na większości paneli to wszystko. Na niektórych usunięcie pozostawia panel bez drogi do Ustawień Androida lub debugowania sieciowego. Wtedy nic nie może ponownie zainstalować na nim aplikacji, także Panel Assistant, dopóki nie użyjesz własnej drogi powrotu producenta. W niektórych firmware wymaga ona zalogowania na konto producenta lub podłączenia komputera przez USB.
+Aby usunąć ha-paneld, otwórz menu **Konfiguruj** panelu w Home Assistant, wybierz **Usuń z tego panelu** i przeczytaj ostrzeżenie przed zatwierdzeniem formularza. W Panel Assistant 0.9 ta opcja nazywa się **Usuń ha-paneld z tego panelu**. Na niektórych panelach po usunięciu nie można wrócić z ekranu głównego panelu do Ustawień Androida ani do debugowania sieciowego. Przed ponowną instalacją Panel Assistant może być konieczne skorzystanie z metody odzyskiwania dostępu przewidzianej przez producenta, na przykład zalogowanie się na konto producenta lub podłączenie komputera przez USB.
 
-Pomyślne usunięcie usuwa panel również z Home Assistant; nie ma opcji zachowania jego wpisu. Na stronie urządzenia panelu znajduje się także przycisk **Usuń z tego panelu**. Naciśnięcie go niczego nie usuwa: otwiera trwałe zgłoszenie **Usuń Panel Assistant z panelu &lt;panel&gt;** w sekcji **Ustawienia → System → Problemy**. Przeczytaj jego ostrzeżenie, zanim potwierdzisz usunięcie jednym naciśnięciem **Zatwierdź**. Jeśli przycisk został naciśnięty przez pomyłkę, zamknij okno dialogowe bez zatwierdzania i pozostaw zgłoszenie niepotwierdzone.
+Po pomyślnym usunięciu panel znika także z Home Assistant. Na stronie urządzenia panelu znajduje się także przycisk **Usuń z tego panelu**. Jego naciśnięcie tworzy oczekujące żądanie usunięcia w sekcji **Ustawienia → System → Problemy** i pozostawia panel w dotychczasowym stanie. W Panel Assistant 1.0.7 zgłoszenie ma tytuł **Usuń Panel Assistant z panelu &lt;panel&gt;**. W wersji przedpremierowej 1.1 jego tytuł to **Potwierdź usunięcie Panel Assistant z panelu &lt;panel&gt;**. Aby wycofać żądanie, wybierz **Zachowaj Panel Assistant** w menu zgłoszenia. Aby kontynuować, wybierz **Usuń Panel Assistant**, przeczytaj ostrzeżenie i wybierz **Zatwierdź**. Jeśli zgłoszenie poprosi, aby na panelu zezwolić Home Assistant na połączenie, postępuj zgodnie z instrukcjami i ponownie potwierdź usunięcie, gdy formularz potwierdzenia znów się pojawi.
 
 Usunięcie wpisu panelu w Home Assistant pozostawia ha-paneld zainstalowane. Przed usunięciem wpisu użyj opisanej powyżej opcji usuwania, aby usunąć aplikację.
 
@@ -21,12 +21,12 @@ Przed potwierdzeniem przeczytaj sekcję dla swojego panelu.
 
 ## Co robi usuwanie
 
-1. ha-paneld oddaje ekran główny własnemu programowi uruchamiającemu panelu i ponownie włącza wyłączone przez siebie aplikacje producenta.
-2. Panel Assistant sprawdza na panelu, czy inny program uruchamiający rzeczywiście obsługuje ekran główny. Jeśli nie, zatrzymuje się i niczego nie usuwa.
-3. Panel Assistant odinstalowuje ha-paneld przez swoje połączenie zarządzania. Ustawienia ha-paneld na panelu są usuwane.
+1. Panel Assistant próbuje oddać ekran główny własnemu programowi uruchamiającemu panelu i ponownie włączyć aplikacje producenta, które wyłączył.
+2. Przed odinstalowaniem ha-paneld Panel Assistant sprawdza, czy ekran główny obsługuje inny program uruchamiający. Jeśli przekazanie ekranu się nie powiedzie, Panel Assistant zatrzymuje się przed odinstalowaniem. Niektóre aplikacje lub ustawienia producenta mogły już ulec zmianie.
+3. Panel Assistant próbuje przywrócić ustawienia producenta i ekranu, które zastosował podczas instalacji. Jeśli nie może ich przywrócić, zapisuje ostrzeżenie w logach i nadal może odinstalować ha-paneld. Bezpośrednio przed odinstalowaniem ponownie sprawdza, czy ekran główny obsługuje inny program uruchamiający. Odinstalowanie usuwa ustawienia ha-paneld z panelu.
 4. Pomyślne usunięcie usuwa również wpis panelu z Home Assistant.
 
-Jeśli usuwanie zatrzyma się w trakcie, uruchom je ponownie: podejmie pracę w miejscu zatrzymania.
+Jeśli usuwanie zatrzyma się w trakcie, przed ponowną próbą postępuj zgodnie z instrukcjami w komunikacie o błędzie. Przy następnej próbie Panel Assistant sprawdza bieżący stan panelu.
 
 ## Ponowna instalacja na tym panelu
 
@@ -36,7 +36,7 @@ Najpierw przywróć debugowanie, korzystając z poniższej sekcji dotyczącej tw
 
 Jeśli utrwalanie sieciowego ADB jest włączone i obsługiwane, ha-paneld może przywrócić je po restarcie. Po usunięciu ta pomoc znika, a firmware producenta może wyłączyć debugowanie, także po restarcie.
 
-Ma to znaczenie tylko wtedy, gdy własny ekran główny panelu nie pozwala wejść do Ustawień Androida, gdzie debugowanie włącza się ponownie. Kilka ekranów głównych producentów nie daje tej możliwości.
+Jeśli debugowanie sieciowe zostanie wyłączone, sposób jego przywrócenia zależy od panelu i oprogramowania układowego. Może to wymagać otwarcia Ustawień Androida. Niektóre panele wymagają aplikacji producenta lub połączenia USB.
 
 ## Sonoff NSPanel Pro
 
@@ -71,7 +71,7 @@ Opcje programisty otwierają się z aplikacji Ustawienia panelu (dotknij numeru 
 
 <div class="removal-make" data-make="other">
 
-Jeśli własny ekran główny panelu potrafi otworzyć Ustawienia Androida, usunięcie pozostawia go w stanie sprzed ha-paneld. Jeśli nie, przed usunięciem ha-paneld upewnij się, że masz inną drogę włączenia debugowania, na przykład program uruchamiający otwierający Ustawienia.
+Przed usunięciem ha-paneld sprawdź, jak ponownie włączyć debugowanie na swoim panelu z daną wersją oprogramowania układowego. Jeśli ta metoda wymaga Ustawień Androida, upewnij się, że nadal otworzysz je z własnego ekranu głównego panelu lub za pomocą innego programu uruchamiającego.
 
 </div>
 

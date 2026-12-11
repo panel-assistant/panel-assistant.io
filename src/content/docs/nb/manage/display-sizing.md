@@ -22,7 +22,7 @@ Dette krever godkjent tilgang med utvidede privilegier, vanligvis leverandørens
 
 Åpne det samme dashbordet i en nettleser på datamaskinen som referanse. Senk tettheten til oppsettet stemmer og det blir plass til flere kort. Juster deretter tekststørrelsen litt om gangen til teksten stemmer. Hvilke verdier som passer, avhenger av både modellen og hvor den er montert, særlig skjermoppløsningen, avstanden folk står i, og hvordan dashbordet er utformet.
 
-Enkelte støttede modeller har en anbefalt tetthet, og de fleste av disse har også en anbefalt tekststørrelse. Når Panel Assistant setter opp et slikt panel uten tilgang med utvidede privilegier, brukes de anbefalte verdiene én gang via ADB. Når du fjerner appen gjennom Panel Assistant, gjenopprettes de forrige verdiene.
+Enkelte støttede modeller har en anbefalt tetthet, og de fleste av disse har også en anbefalt tekststørrelse. Hvis et panel uten tilgang med utvidede privilegier rapporterer anbefalte verdier under ADB-oppsettet, prøver Panel Assistant å bruke dem via ADB. Den lagrer de forrige verdiene før den endrer dem og prøver å gjenopprette dem når appen fjernes. Hvis gjenopprettingen mislykkes, logges det, og fjerningen kan likevel fullføres.
 
 <a id="the-two-controls"></a>
 

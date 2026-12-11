@@ -20,7 +20,7 @@ Cela nécessite un moyen d’accès privilégié approuvé : normalement le `su`
 
 Pour régler l’affichage, ouvrez le même tableau de bord dans un navigateur d’ordinateur comme référence. Réduisez la densité jusqu’à ce que la disposition corresponde, avec davantage de cartes à l’écran, puis ajustez légèrement la taille du texte jusqu’à ce qu’il corresponde. Les bonnes valeurs dépendent de l’installation autant que du modèle : la résolution du panneau, la distance à laquelle les personnes se tiennent et la conception du tableau de bord.
 
-Certains modèles pris en charge fournissent une densité recommandée, et la plupart d’entre eux une taille de texte également. Lorsque Panel Assistant configure un tel panneau sans moyen d’accès privilégié, il les applique une fois par sa connexion ADB, et la suppression de l’application via Panel Assistant rétablit les valeurs précédentes.
+Certains modèles pris en charge fournissent une densité recommandée, et la plupart d’entre eux une taille de texte également. Lorsqu’un panneau dépourvu de moyen d’accès privilégié indique des valeurs recommandées pendant sa configuration via ADB, Panel Assistant tente de les appliquer via ADB. Il enregistre les valeurs précédentes avant de les modifier et tente de les rétablir lors de la suppression. Si le rétablissement échoue, l’échec est consigné dans le journal et la suppression peut tout de même aboutir.
 
 ## Les deux réglages
 
