@@ -1,0 +1,97 @@
+---
+title: A panelek hardvere
+description: Hardveradatlapok és tulajdonosi beszámolók Android-panelekhez, modellenként az adatok forrásával és a telepítés korlátaival.
+sidebar:
+  label: Áttekintés
+  order: 0
+---
+
+import HardwareTable from '../../../../components/HardwareTable.astro';
+
+Ezek az oldalak bemutatják, milyen hardver található az egyes fali panelekben, és hogyan vezérelhető. Szó van a rendszerchipről (SoC), a LED-ek vezérléséről, az érzékelőkről, a gombokról, az NFC-ről, a Zigbee-ről, a relékről, valamint az adb- és a root-hozzáférésről. A készülékekhez alig van nyilvános dokumentáció. Az adatok ezért működő készülékek vizsgálatából (rootolt készülékek, `adb root` parancsot támogató `userdebug` buildek, illetve adb-n elérhető, rootolatlan készülékek), a bejelentők diagnosztikai adataiból és a firmware elemzéséből származnak. Minden panel oldalán szerepel, milyen forrásokra épülnek az ottani adatok.
+
+A kompatibilis panel előkészítése után a Home Assistant telepíti, frissíti és javítja az alkalmazást. A [Sonoff NSPanel Pro](/hu/hardware/panels/sonoff/#gaining-adb-and-root-access) egyes firmware-verziói elrejtik a hibakeresési kapcsolót. A [Tuya TPA10](/hu/hardware/panels/tuya/tpa10/#webview-update-this-first) tesztelt `2.6.8-beta.33` firmware-ében a gyári WebView túl régi a jelenlegi Home Assistant-irányítópulthoz, ezért kézzel kell frissíteni. A firmware-követelményeket az egyes modellek oldalán találod. Az [Echo Show 5 tulajdonosi beszámolója](/hu/hardware/panels/amazon/echo-show-5-gen2/) egyetlen, már LineageOS-t futtató készüléket mutat be, és nem ad telepítési útmutatót Fire OS-hez.
+
+Ha a paneled nincs a listán, kezdd az [eszközprofilokkal](/hu/reference/profiles/). Ezekkel az alkalmazás lefordítása nélkül írható le a panel hardvere. Ha a panelnek van kamerája, de az nem jelenik meg a Kamera kártya lehetőségei között, nézd meg a [közösségi profilokat](/hu/reference/profiles/community/). A még ellenőrizetlen hardveradatokat továbbra is jelöld ellenőrizetlenként.
+
+<a id="panels"></a>
+
+## Panelek
+
+<HardwareTable />
+
+A Támogatási szint (`support`) oszlop értékei a következők. A full jelölésnél a projekt ellenőrizte a hardverprofilt egy általa üzemeltetett készüléken. A preliminary jelölésnél a projekt megvizsgált egy általa üzemeltetett készüléket, a profil pedig még kísérleti. A community-tested azt jelenti, hogy a tulajdonosok futtatják a Panel Assistantot ezen a modellen. Az owner report only egyetlen beszámolót jelöl a megadott konfigurációról, amelyet a projekt nem ellenőrzött. Az untested jelölésnél egy mellékelt profil illik vagy várhatóan illik a panelhez, de a készüléken végzett teszt még hátravan. A research a firmware és a dokumentáció elemzését jelöli.
+
+:::tip
+Mielőtt módosítanád egy rootolt Tuya TPA10 vagy Electron WF1589T firmware-ét, olvasd el [A firmware mentése és visszaállítása](/hu/hardware/guides/firmware-backup-and-restore/) útmutatót. Ezek a Rockchip-panelek a szokásos Android-gombkombináció helyett az `adb reboot loader` parancsot és a `rkdeveloptool` eszközt használják. Az útmutató az ismert, bevizsgált hardverre vonatkozik. A Shelly családhoz, rootolatlan panelhez vagy még nem vizsgált hardverhez nem használható. Egyelőre nincs benne olyan Maskrom módú helyreállítási eljárás, amellyel írni is lehetne.
+:::
+
+<a id="guides-and-tools"></a>
+
+## Útmutatók és eszközök
+
+- [Az adb- és root-hozzáférés megszerzése](/hu/hardware/guides/root-access/) áttekintést ad, és az egyes modellekhez tartozó eljárásokra mutat.
+- [A rendszer WebView frissítése](/hu/hardware/guides/update-the-webview/) az első indításkor leggyakrabban előforduló problémát tárgyalja. Panelenként felsorolja a gyári verziókat és a működő csereverziókat.
+- [A firmware mentése és visszaállítása](/hu/hardware/guides/firmware-backup-and-restore/) a partíciók hálózaton keresztüli mentését és Loader módban történő visszaállítását ismerteti rootolt Rockchip-paneleken.
+- A [Firmware](/hu/hardware/firmware/) oldalon találod a Sonoff NSPanel Pro firmware-einek jegyzékét és a firmware írásának menetét.
+- A [Külső eszközök](/hu/hardware/tools/) oldalon megtalálod az itt használt összes külső eszközt és a szerepüket.
+
+<a id="method"></a>
+
+## A vizsgálat módszere
+
+- **A ténylegesen beépített chipek.** Az illesztőprogramhoz rendelt I²C-eszközöket a `/sys/bus/i2c/devices/*/name` alapján azonosítjuk, a `…/drivers/` listáját kihagyva. A Rockchip kártyatámogatási csomagjaiba több száz választható illesztőprogramot fordítanak bele, ezért a `drivers/` lista jóval több eszközre utal, mint amennyi ténylegesen jelen van.
+- **Rádiós és hálózati csatolók.** A `pm list features` (`nfc`, `consumerir`, `bluetooth`, `ethernet` és így tovább) kimenetét és a `/dev` alatti eszközcsomópontokat vizsgáljuk.
+- **Az Android által elérhetővé tett érzékelők.** A `dumpsys sensorservice` parancsot használjuk.
+- **Vezérlőfelületek.** A `/sys/class/leds` és a `/dev` tartalmát, illetve minden LED-csomópont saját attribútumait vizsgáljuk. Egyes panelek maguk is közölnek adatokat, mint a TPA10 az `avsux_info` és az `avsux_firmware` segítségével.
+
+Más panelekhez is szívesen fogadunk javításokat és kiegészítéseket.
+
+A navigációs sáv **Rendszer szerinti** (`Native`) módja profilonként kapcsolható be, gyártótól függetlenül. A mellékelt WF1589T-profil ezt a módot deklarálja, mert a firmware Android-navigációs sávját ellenőrizték. Más profiloknál is bekapcsolható ugyanez a mód, miután ellenőrizték az adott rendszer navigációs sávját.
+
+<a id="performance-comparison"></a>
+
+## Teljesítmény-összehasonlítás
+
+A teljes támogatású panelek közül három jól elkülönülő teljesítményszintet képvisel. A **Sonoff NSPanel Pro (PX30)** belépőszintű, a **Tuya TPA10 (rk3566)** középkategóriás, az **Electron WF1589T (rk3576)** pedig a legerősebb. A tervezésnél a kijelző geometriája az első szempont, a 2 GB-os paneleken pedig a RAM szab határt. Az adatok a panelalkalmazás saját teljesítményjelentéséből és a készülékek műszaki adataiból származnak.
+
+<a id="specification-ladder"></a>
+
+### Műszaki adatok kategóriánként
+
+|              | NSPanel Pro (PX30)                                  | TPA10 (rk3566)                                                        | WF1589T (rk3576)                                                                                                                                                          |
+| ------------ | --------------------------------------------------- | --------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| CPU          | 4× Cortex-A35, 1,5 GHz                              | 4× Cortex-A55, 1,8 GHz                                                | 4× A72, 2,1 GHz és 4× A53, 1,9 GHz                                                                                                                                        |
+| RAM          | 2 GB                                                | 2 GB                                                                  | 4 GB                                                                                                                                                                      |
+| GPU          | Mali-G31                                            | Mali-G52 (2EE)                                                        | Mali-G52 (MC3)                                                                                                                                                            |
+| Kijelző      | 480×480, **négyzetes**, kb. 4 hüvelyk               | 1920×1200, 16:10, kb. 10,1 hüvelyk és 226 ppi                         | 1920×1200, 16:10, kb. 10,1 hüvelyk és 226 ppi                                                                                                                             |
+| Képfrissítés | 60 Hz                                               | 56 Hz                                                                 | 60 Hz                                                                                                                                                                     |
+| Elrendezés   | 160 dpi alapértelmezett logikai sűrűség, 480×480 dp | 240 dpi alapértelmezett logikai sűrűség, 212 dpi ajánlott             | 160 dpi alapértelmezett logikai sűrűség, 1920×1200 dp, így a felület apró, amíg [nem növeled a sűrűséget](/hu/hardware/panels/electron/wf1589t/#display-density-raise-it) |
+| Kamera       | nincs                                               | GC05A2, `Facing: Back`, H.264 az `OMX.rk.video_encoder.avc` kódolóval | GC05A2, `Facing: Front`, H.264 a `c2.rk.avc.encoder` kódolóval                                                                                                            |
+| Kategória    | belépőszintű                                        | középkategóriás                                                       | felső kategóriás                                                                                                                                                          |
+
+<a id="live-snapshot"></a>
+
+### Pillanatkép működés közben
+
+Az adatok tájékoztató jellegűek. Mindegyik panel a saját valós terhelése mellett futott, ellenőrzött teljesítményteszt nélkül.
+
+|                | PX30 (többnyire tétlen)               | WF1589T (aktív irányítópult)           |
+| -------------- | ------------------------------------- | -------------------------------------- |
+| CPU            | 9 %                                   | 29 %                                   |
+| Órajel         | 408 MHz (1512-ből)                    | nagy magok 1608 MHz-en (2112-ből)      |
+| Használt RAM   | 508 / 1960 MB                         | 2265 / 3897 MB                         |
+| Hőmérséklet    | 49 °C                                 | 63 °C                                  |
+| Reakciókészség | folyamatos megjelenítés, főszál 3,6 % | folyamatos megjelenítés, főszál 25,9 % |
+
+CPU-teljesítményben a TPA10 a két panel között helyezkedik el.
+
+<a id="practical-deployment"></a>
+
+## Gyakorlati tanácsok
+
+- **Az elrendezést elsősorban a kijelző geometriája határozza meg.** Az NSPanel Pro 86P 480×480 képpontos négyzetes kijelzője (gyári sűrűségen 480×480 dp) egy keskeny oszlophoz alkalmas. Az NSPanel Pro 120P álló kijelzője 750×1334 képpontos, és fekvő tájolásban is használható. A TPA10 10,1 hüvelykes, 1920×1200 képpontos kijelzőjén többoszlopos irányítópult is elfér. A WF1589T alapértelmezett logikai képpontsűrűsége alacsony, ezért a felület apró, amíg nem növeled a sűrűséget. Az irányítópultot a panel dp-ben megadott megjelenítési területéhez és képarányához igazítsd. A nyers képpontszám önmagában nem határozza meg az elrendezést. Az Android alapértelmezett logikai sűrűsége dpi-ben megadott elrendezési beállítás. A ppi a fizikai képpontsűrűséget jelöli.
+- **A 2 GB-os paneleken (PX30, TPA10) a RAM a szűk keresztmetszet.** Az irányítópult WebView-ja, az Android és a háttéralkalmazások nagyjából 2 GB-on osztoznak. A sok kártyát, nagy képeket, hosszú előzménygrafikonokat vagy erőforrás-igényes egyéni kártyákat tartalmazó irányítópultok miatt a WebView újratöltődhet, a megjelenítés pedig akadozhat. A WF1589T 4 GB memóriája nagyrészt enyhíti ezt a terhelést.
+- **A három készülék közül az NSPanel Pro processzora a leglassabb** (Cortex-A35), ezért az átmenetek és az animációk láthatóan lassabbak, mint az A55-ös vagy A72-es készülékeken. Ezen a panelen érdemes a lehető legegyszerűbb irányítópultot használni.
+- **Ha a beépített megjelenítőt használod, szűrd a Home Assistant-entitásokra való feliratkozást, mielőtt egyszerűsítenéd az irányítópultot vagy lecserélnéd a panelt.** Az automatikus entitástanulás megakadályozza, hogy a nem szükséges entitásállapotok eljussanak a WebView-hoz, miközben a panel szokásos Home Assistant-kapcsolata változatlanul működik. További részletek a [Teljesítményhangolás](/hu/manage/performance/) oldalon.
+- **A panelalkalmazás méri a többi szűk keresztmetszetet is.** Az irányítópult válaszideje, a váratlan újratöltések, a processzor órajele és visszafogása, a memória terheltsége, a leginkább terhelt folyamatok és a WebView megjelenítési mutatói segítenek megkülönböztetni a hardver korlátait a túl erőforrás-igényes irányítópulttól vagy a túl nagy adatmennyiségtől.

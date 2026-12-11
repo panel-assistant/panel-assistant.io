@@ -1,0 +1,97 @@
+---
+title: Hardware-ul panourilor
+description: Fișe tehnice și rapoarte ale proprietarilor de panouri Android, cu dovezile și limitele de instalare pentru fiecare model.
+sidebar:
+  label: Prezentare generală
+  order: 0
+---
+
+import HardwareTable from '../../../../components/HardwareTable.astro';
+
+Aceste pagini descriu componentele fiecărui panou de perete și modul de a le controla. Găsești aici informații despre SoC, controlul LED-urilor, senzori, butoane, NFC, Zigbee, relee și accesul prin adb și root. Producătorii publică foarte puțină documentație pentru aceste dispozitive. Informațiile provin din examinarea unor unități reale cu acces root, cu versiuni `userdebug` care permit `adb root` sau accesibile prin adb fără root, din datele de diagnostic trimise de utilizatori și din analiza firmware-ului. Pagina fiecărui panou precizează sursele pe care se bazează.
+
+După ce pregătești un panou compatibil, Home Assistant poate instala, actualiza și repara aplicația. Unele versiuni de firmware pentru [Sonoff NSPanel Pro](/ro/hardware/panels/sonoff/#gaining-adb-and-root-access) ascund comutatorul de depanare. În firmware-ul `2.6.8-beta.33` testat pe [Tuya TPA10](/ro/hardware/panels/tuya/tpa10/#webview-update-this-first), WebView-ul din fabrică este prea vechi pentru un tablou de bord Home Assistant actual și trebuie actualizat manual. Consultă pagina fiecărui model pentru cerințele de firmware. [Raportul proprietarului unui Echo Show 5](/ro/hardware/panels/amazon/echo-show-5-gen2/) descrie o singură unitate pe care rula deja LineageOS și nu oferă o metodă de instalare pe Fire OS.
+
+Dacă panoul tău nu este în listă, începe cu [profilurile dispozitivelor](/ro/reference/profiles/), care descriu hardware-ul panoului fără să fie nevoie să compilezi aplicația. Dacă panoul are o cameră pe care cardul Cameră nu o oferă ca opțiune, consultă [profilurile comunității](/ro/reference/profiles/community/) și marchează în continuare ca neverificate datele despre hardware care nu au fost confirmate.
+
+<a id="panels"></a>
+
+## Panouri
+
+<HardwareTable />
+
+Coloana Nivel de suport (`support`) folosește valorile full (proiectul a verificat profilul hardware pe un dispozitiv pe care îl folosește), preliminary (proiectul a examinat un dispozitiv pe care îl folosește, iar profilul este încă experimental), community-tested (proprietarii folosesc Panel Assistant pe acest model), owner report only (un singur raport pentru configurația descrisă, fără validare din partea proiectului), untested (un profil inclus corespunde sau se estimează că va corespunde, iar testarea pe dispozitiv este încă în așteptare) și research (analiză de firmware și documentație).
+
+:::tip
+Înainte de a modifica firmware-ul unui Tuya TPA10 sau Electron WF1589T cu acces root, citește [Copierea de rezervă și restaurarea firmware-ului](/ro/hardware/guides/firmware-backup-and-restore/). Aceste panouri Rockchip folosesc `adb reboot loader` și `rkdeveloptool` în locul combinației obișnuite de butoane Android. Ghidul se aplică doar hardware-ului analizat și exclude familia Shelly și panourile fără acces root. Ghidul nu documentează încă o procedură de recuperare în modul Maskrom care să permită scrierea.
+:::
+
+<a id="guides-and-tools"></a>
+
+## Ghiduri și instrumente
+
+- [Obținerea accesului adb și root](/ro/hardware/guides/root-access/) prezintă metodele generale și trimite la procedura pentru fiecare model.
+- [Actualizarea componentei WebView a sistemului](/ro/hardware/guides/update-the-webview/) tratează cea mai frecventă problemă la prima pornire a acestor panouri. Ghidul indică versiunile din fabrică și înlocuitorii care funcționează pe fiecare model.
+- [Copierea de rezervă și restaurarea firmware-ului](/ro/hardware/guides/firmware-backup-and-restore/) explică modul de salvare a partițiilor prin rețea și restaurarea lor în modul Loader pe panourile Rockchip cu acces root.
+- În [Firmware](/ro/hardware/firmware/) găsești indexul firmware-ului pentru Sonoff NSPanel Pro și procedura de scriere a firmware-ului.
+- [Instrumente de la terți](/ro/hardware/tools/) enumeră toate instrumentele externe folosite în aceste pagini și explică la ce servește fiecare.
+
+<a id="method"></a>
+
+## Metodă
+
+- **Cipurile instalate efectiv.** Dispozitivele I²C asociate unui driver sunt identificate din `/sys/bus/i2c/devices/*/name`, fără a folosi `…/drivers/`. Pachetele de suport pentru plăcile Rockchip includ sute de drivere opționale la compilare, așa că lista din `drivers/` supraestimează mult numărul dispozitivelor prezente.
+- **Interfețe radio și de rețea.** Folosim `pm list features` (`nfc`, `consumerir`, `bluetooth`, `ethernet` și altele), împreună cu nodurile din `/dev`.
+- **Senzori expuși de Android.** Folosim `dumpsys sensorservice`.
+- **Interfețe de control.** Verificăm `/sys/class/leds`, `/dev` și atributele fiecărui nod LED. Unele panouri oferă ele însele informații, cum sunt `avsux_info` și `avsux_firmware` pe TPA10.
+
+Sunt binevenite corecturile și completările pentru alte panouri.
+
+Modul **Nativă** (`Native`) pentru bara de navigare se activează pentru fiecare profil în parte, indiferent de producător. Profilul WF1589T inclus declară acest mod fiindcă bara de navigare Android a firmware-ului său a fost verificată. Alte profiluri pot activa același mod după ce bara lor de sistem a fost verificată.
+
+<a id="performance-comparison"></a>
+
+## Comparație de performanță
+
+Trei dintre panourile cu suport complet reprezintă niveluri diferite. **Sonoff NSPanel Pro (PX30)** este modelul de bază, **Tuya TPA10 (rk3566)** este de nivel mediu, iar **Electron WF1589T (rk3576)** este cel mai performant. Geometria ecranului este primul criteriu de proiectare, iar pe panourile cu 2 GB factorul limitativ este memoria RAM. Cifrele provin din raportul de performanță al aplicației de pe panou și din specificațiile dispozitivelor.
+
+<a id="specification-ladder"></a>
+
+### Specificații pe niveluri
+
+|                        | NSPanel Pro (PX30)                              | TPA10 (rk3566)                                                | WF1589T (rk3576)                                                                                                                                                                    |
+| ---------------------- | ----------------------------------------------- | ------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| CPU                    | 4× Cortex-A35 la 1,5 GHz                        | 4× Cortex-A55 la 1,8 GHz                                      | 4× A72 la 2,1 GHz plus 4× A53 la 1,9 GHz                                                                                                                                            |
+| RAM                    | 2 GB                                            | 2 GB                                                          | 4 GB                                                                                                                                                                                |
+| GPU                    | Mali-G31                                        | Mali-G52 (2EE)                                                | Mali-G52 (MC3)                                                                                                                                                                      |
+| Ecran                  | 480×480, **pătrat**, aproximativ 4 in           | 1920×1200, 16:10, aproximativ 10,1 in și 226 ppi              | 1920×1200, 16:10, aproximativ 10,1 in și 226 ppi                                                                                                                                    |
+| Rată de reîmprospătare | 60 Hz                                           | 56 Hz                                                         | 60 Hz                                                                                                                                                                               |
+| Aspect                 | densitate logică de bază de 160 dpi, 480×480 dp | densitate logică de bază de 240 dpi, se recomandă 212         | densitate logică de bază de 160 dpi, 1920×1200 dp, așa că interfața este foarte mică până când [mărești densitatea](/ro/hardware/panels/electron/wf1589t/#display-density-raise-it) |
+| Cameră                 | nu are                                          | GC05A2, `Facing: Back`, H.264 prin `OMX.rk.video_encoder.avc` | GC05A2, `Facing: Front`, H.264 prin `c2.rk.avc.encoder`                                                                                                                             |
+| Clasă                  | de bază                                         | medie                                                         | superioară                                                                                                                                                                          |
+
+<a id="live-snapshot"></a>
+
+### Măsurători în timpul utilizării
+
+Aceste cifre sunt orientative. Fiecare panou a fost măsurat cu propria sarcină reală, fără un test comparativ controlat.
+
+|               | PX30 (în mare parte inactiv) | WF1589T (tablou de bord activ)     |
+| ------------- | ---------------------------- | ---------------------------------- |
+| CPU           | 9 %                          | 29 %                               |
+| Frecvență     | 408 MHz (din 1512)           | nuclee mari la 1608 MHz (din 2112) |
+| RAM utilizată | 508 / 1960 MB                | 2265 / 3897 MB                     |
+| Temperatură   | 49 °C                        | 63 °C                              |
+| Fluiditate    | fluid, firul principal 3,6 % | fluid, firul principal 25,9 %      |
+
+În privința procesorului, TPA10 se situează între cele două.
+
+<a id="practical-deployment"></a>
+
+## Recomandări de utilizare
+
+- **Geometria ecranului este primul criteriu de proiectare.** Ecranul pătrat al NSPanel Pro 86P are 480×480 pixeli (480×480 dp la densitatea din fabrică) și este potrivit pentru o singură coloană îngustă. NSPanel Pro 120P are un ecran de 750×1334 în orientare verticală și acceptă și orientarea orizontală. Ecranul TPA10 de 10,1 in și 1920×1200 este suficient de mare pentru tablouri de bord cu mai multe coloane. WF1589T vine cu o densitate logică de bază scăzută, așa că interfața este foarte mică până când o mărești. Proiectează tabloul de bord în funcție de spațiul disponibil în dp și de raportul de aspect al panoului. Numărul brut de pixeli singur nu stabilește aspectul. Densitatea logică de bază din Android, exprimată în dpi, este o setare de aspect. Densitatea fizică se exprimă în ppi.
+- **Pe panourile cu 2 GB (PX30, TPA10), memoria RAM este factorul limitativ.** WebView-ul tabloului de bord, Android și aplicațiile din fundal împart aproximativ 2 GB. Tablourile de bord solicitante, cu multe carduri, imagini mari, grafice cu istoric lung sau carduri personalizate care consumă multe resurse, duc la reîncărcări ale WebView și la sacadări. Cei 4 GB ai WF1589T reduc în mare măsură această problemă.
+- **NSPanel Pro are cel mai lent procesor dintre cele trei** (Cortex-A35), astfel că tranzițiile și animațiile sunt vizibil mai lente decât pe dispozitivele cu A55 sau A72. Păstrează tablourile de bord pentru acest model cât mai simple.
+- **Dacă folosești motorul de randare integrat, filtrează abonarea la entitățile Home Assistant înainte să simplifici tabloul de bord sau să înlocuiești panoul.** Învățarea automată a entităților împiedică trimiterea stărilor fără legătură cu tabloul de bord către WebView, în timp ce conexiunea obișnuită a panoului la Home Assistant continuă să funcționeze la fel. Consultă [Optimizarea performanței](/ro/manage/performance/).
+- **Aplicația de pe panou măsoară blocajele rămase.** Timpul de răspuns al tabloului de bord, reîncărcările neașteptate, frecvența și limitarea procesorului, presiunea asupra memoriei, procesele cu cea mai mare sarcină și măsurătorile de randare din WebView te ajută să deosebești limitele hardware de un tablou de bord solicitant sau de un volum prea mare de date.

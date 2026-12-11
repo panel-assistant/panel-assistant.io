@@ -1,4 +1,7 @@
 {
+  "expressiveCode.copyButtonTooltip": "Kopiér til udklipsholderen",
+  "expressiveCode.copyButtonCopied": "Kopieret!",
+  "expressiveCode.terminalWindowFallbackTitle": "Terminalvindue",
   "header.nav": "Websted",
   "header.documentation": "Dokumentation",
   "header.hardware": "Hardware",

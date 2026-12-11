@@ -1,4 +1,7 @@
 {
+  "expressiveCode.copyButtonTooltip": "Kopier til utklippstavlen",
+  "expressiveCode.copyButtonCopied": "Kopiert!",
+  "expressiveCode.terminalWindowFallbackTitle": "Terminalvindu",
   "header.nav": "Nettsted",
   "header.documentation": "Dokumentasjon",
   "header.hardware": "Maskinvare",

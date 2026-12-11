@@ -1,4 +1,7 @@
 {
+  "expressiveCode.copyButtonTooltip": "Копіювати до буфера обміну",
+  "expressiveCode.copyButtonCopied": "Скопійовано!",
+  "expressiveCode.terminalWindowFallbackTitle": "Вікно термінала",
   "header.nav": "Сайт",
   "header.documentation": "Документація",
   "header.hardware": "Обладнання",
