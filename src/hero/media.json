@@ -1,0 +1,44 @@
+{
+  "a": {
+    "desktop": {
+      "width": 2400,
+      "height": 1350,
+      "dark": {
+        "video": "/hero/a-desktop-dark.mp4",
+        "bytes": 1834056,
+        "posters": [
+          { "src": "/hero/a-desktop-dark-1600.webp", "width": 1600 },
+          { "src": "/hero/a-desktop-dark-2400.webp", "width": 2400 }
+        ]
+      },
+      "light": {
+        "video": "/hero/a-desktop-light.mp4",
+        "bytes": 1946183,
+        "posters": [
+          { "src": "/hero/a-desktop-light-1600.webp", "width": 1600 },
+          { "src": "/hero/a-desktop-light-2400.webp", "width": 2400 }
+        ]
+      }
+    },
+    "phone": {
+      "width": 1440,
+      "height": 1800,
+      "dark": {
+        "video": "/hero/a-phone-dark.mp4",
+        "bytes": 2559094,
+        "posters": [
+          { "src": "/hero/a-phone-dark-540.webp", "width": 540 },
+          { "src": "/hero/a-phone-dark-1080.webp", "width": 1080 }
+        ]
+      },
+      "light": {
+        "video": "/hero/a-phone-light.mp4",
+        "bytes": 3085203,
+        "posters": [
+          { "src": "/hero/a-phone-light-540.webp", "width": 540 },
+          { "src": "/hero/a-phone-light-1080.webp", "width": 1080 }
+        ]
+      }
+    }
+  }
+}
