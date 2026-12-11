@@ -36,6 +36,8 @@
   "hero.card.blinds": "Blinds",
   "hero.card.blinds.state": "60% open",
   "hero.caption": "Your full Home Assistant dashboard on the wall, at speed, without compromise.",
+  "hero.stage.pause": "Pause the animation",
+  "hero.stage.play": "Play the animation",
   "hero.stage.a": "Six short scenes: quick dashboards, a voice assistant, notifications, a screen that dims and sleeps, updates from Home Assistant, and backups, entities and logs.",
   "hero.stage.b": "A panel is found on the network or installed over USB from the browser, then a setup wizard finishes the job.",
   "hero.stage.c": "A wall panel and the Home Assistant window that manages it, in step: added from Home Assistant, answering a touch, sleeping and waking, and answering a voice request.",

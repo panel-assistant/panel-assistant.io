@@ -292,6 +292,50 @@ async function candidateRun(browser, engine, viewport, theme, id) {
       new RegExp(`/hero/${id}-desktop-${other}\\.mp4$`).test(s?.src ?? ''),
       `${key}: after the theme toggle the video is ${s?.src}`,
     );
+    // The visitor can stop the motion from the keyboard, and their pause holds through a theme
+    // change and a trip off screen and back; a second press plays again.
+    const button = () =>
+      page.evaluate(() => {
+        const b = document.querySelector('.hero-toggle');
+        return b && { label: b.getAttribute('aria-label'), tag: b.tagName };
+      });
+    const before = await button();
+    check(
+      before?.tag === 'BUTTON' && before.label === strings['hero.stage.pause'],
+      `${key}: pause button is ${JSON.stringify(before)}`,
+    );
+    await page.focus('.hero-toggle');
+    await page.keyboard.press('Enter');
+    await page.waitForTimeout(300);
+    const held = await videoState(page);
+    check(held?.paused === true, `${key}: the pause button did not stop the video`);
+    check(
+      (await button())?.label === strings['hero.stage.play'],
+      `${key}: a stopped video's button is not labelled play`,
+    );
+    await page.click('[data-theme-toggle]');
+    await page.waitForTimeout(500);
+    const afterTheme = await videoState(page);
+    check(
+      afterTheme?.paused === true && new RegExp(`-${theme}\\.mp4$`).test(afterTheme.src ?? ''),
+      `${key}: a theme change restarted a paused video (${JSON.stringify(afterTheme)})`,
+    );
+    await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+    await page.waitForTimeout(400);
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await page.waitForTimeout(600);
+    check(
+      (await videoState(page))?.paused === true,
+      `${key}: scrolling back restarted a paused video`,
+    );
+    r.pauseHolds = true;
+    await page.focus('.hero-toggle');
+    await page.keyboard.press('Enter');
+    await page.waitForTimeout(800);
+    check(
+      (await videoState(page))?.paused === false,
+      `${key}: the play button did not restart the video`,
+    );
     // Off screen, the video pauses.
     await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
     await page.waitForTimeout(600);
@@ -322,10 +366,19 @@ async function reducedRun(browser, engine, viewport, theme, id) {
     `${key}: a video plays`,
   );
   check(r.videos.length === 0, `${key}: ${r.videos.length} video elements`);
+  check(!(await page.$('.hero-toggle')), `${key}: a pause button is shown with nothing to pause`);
   check(!seen.some((p) => p.endsWith('.mp4')), `${key}: a video was fetched`);
   check(
     new RegExp(`/hero/${id}-\\w+-${theme}-`).test(r.background),
     `${key}: poster ${r.background}`,
+  );
+  // Withdrawing the request brings the video and its button back without a reload.
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.waitForTimeout(1500);
+  const back = await videoState(page);
+  check(
+    back?.paused === false && !!(await page.$('.hero-toggle')),
+    `${key}: motion allowed again, video is ${JSON.stringify(back)}`,
   );
   await ctx.close();
   return r;

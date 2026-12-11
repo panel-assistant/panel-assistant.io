@@ -3,7 +3,9 @@
 // page, so it must stay self-contained.
 //
 // The video gets a source only once the stage is near the viewport, follows the theme and the
-// phone/desktop cut as they change, and pauses while the stage is off screen.
+// phone/desktop cut as they change, and pauses while the stage is off screen. A button beside it
+// lets the visitor stop the motion; their pause holds through all of those changes. Asking for
+// reduced motion takes the video and the button away, and withdrawing the request brings them back.
 export function playHero(win, config) {
   const doc = win.document;
   const root = doc.documentElement;
@@ -13,7 +15,6 @@ export function playHero(win, config) {
   stage.setAttribute('aria-label', config.labels[id]);
 
   const motion = win.matchMedia('(prefers-reduced-motion: reduce)');
-  if (motion.matches) return;
   const phone = win.matchMedia(config.phoneQuery);
   const cuts = config.videos[id];
 
@@ -24,12 +25,23 @@ export function playHero(win, config) {
   video.setAttribute('preload', 'auto');
   video.setAttribute('aria-hidden', 'true');
   video.addEventListener('playing', () => video.setAttribute('data-playing', ''));
-  stage.append(video);
+
+  // Outside the stage, which is one image to assistive technology, so the button stays reachable.
+  const button = doc.createElement('button');
+  button.type = 'button';
+  button.className = 'hero-toggle';
 
   let near = false;
+  let stopped = false;
   const want = () => {
     const cut = config.usePhone && phone.matches && cuts.phone ? cuts.phone : cuts.desktop;
     return root.dataset.theme === 'light' ? cut.light : cut.dark;
+  };
+  const label = () => {
+    const text = stopped ? config.controls.play : config.controls.pause;
+    button.setAttribute('aria-label', text);
+    button.title = text;
+    button.dataset.state = stopped ? 'stopped' : 'playing';
   };
   const sync = () => {
     if (!near || !video.isConnected) return;
@@ -38,8 +50,29 @@ export function playHero(win, config) {
       video.removeAttribute('data-playing');
       video.setAttribute('src', src);
     }
+    if (stopped) return;
     const playing = video.play();
     if (playing) playing.catch(() => video.removeAttribute('data-playing'));
+  };
+  button.addEventListener('click', () => {
+    stopped = !stopped;
+    label();
+    // A video marked autoplay starts by itself whenever it is given a new source.
+    video.toggleAttribute('autoplay', !stopped);
+    if (stopped) video.pause();
+    else sync();
+  });
+  const mount = () => {
+    if (motion.matches) {
+      video.pause();
+      video.remove();
+      button.remove();
+      return;
+    }
+    stage.append(video);
+    stage.after(button);
+    label();
+    sync();
   };
 
   new win.IntersectionObserver(
@@ -55,9 +88,6 @@ export function playHero(win, config) {
     attributeFilter: ['data-theme'],
   });
   phone.addEventListener('change', sync);
-  motion.addEventListener('change', () => {
-    if (!motion.matches) return;
-    video.pause();
-    video.remove();
-  });
+  motion.addEventListener('change', mount);
+  mount();
 }
