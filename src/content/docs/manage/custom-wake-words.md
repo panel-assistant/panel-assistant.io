@@ -1,30 +1,30 @@
 ---
 title: Custom wake words
-description: Training your own wake word with microWakeWord, importing it on a panel, deploying it to several panels, and tuning it.
+description: Training a microWakeWord model, importing it on a panel or through Panel Assistant, and tuning it.
 ---
 
-The four bundled wake words are [microWakeWord](https://github.com/kahrendt/microWakeWord) models, and a panel's [voice assistant](/manage/voice-assistant/) can import any model trained the same way. This page covers training one, its manifest format, importing it on the panel, and testing it once it is installed.
+The four bundled wake words are [microWakeWord](https://github.com/kahrendt/microWakeWord) models. A panel's [voice assistant](/manage/voice-assistant/) can also use compatible quantised, streaming microWakeWord models. This page covers training, the manifest, importing the files and testing the result.
 
 ## Training a model
 
 microWakeWord is a separate, Apache-2.0-licensed open-source project by Kevin Ahrendt; its [training notebook](https://github.com/kahrendt/microWakeWord/blob/main/notebooks/basic_training_notebook.ipynb) walks through the whole process and is the canonical reference. In outline:
 
-1. **Pick a phrase and generate synthetic samples.** You set the target phrase, and the notebook uses [piper-sample-generator](https://github.com/rhasspy/piper-sample-generator) to synthesize thousands of spoken examples of it in different voices.
-2. **Augment the samples.** The notebook layers effects onto the synthetic audio (equalization, distortion, pitch shifting, room-impulse convolution, and mixing in background noise and music from public audio datasets), so the model does not just learn to recognise one clean recording.
+1. **Pick a phrase and generate synthetic samples.** You set the target phrase, and the notebook uses [piper-sample-generator](https://github.com/rhasspy/piper-sample-generator) to synthesize up to 1,000 spoken examples of it in different voices.
+2. **Augment the samples.** The notebook layers effects onto the synthetic audio (equalization, distortion, pitch shifting, room-impulse convolution, and mixing in background noise and music from example audio datasets), so the model does not just learn to recognise one clean recording.
 3. **Train.** The model trains for a configurable number of steps, then converts from a non-streaming model into the streaming form the panel actually runs. The notebook itself says training in Google Colab is workable but noticeably slower than a local GPU.
 4. **Export.** The trained model is exported as a quantised, streaming TensorFlow Lite file. This is the `.tflite` file you will import.
 
-You do not need any of this if a ready-made model already covers your phrase: the [`esphome/micro-wake-word-models`](https://github.com/esphome/micro-wake-word-models) repository (also Apache-2.0) publishes trained models by filename under `models/v2/`, and one of those imports exactly the way a model you trained yourself would.
+If a ready-made model already covers your phrase, download its JSON manifest and matching model from a source you trust. The Apache-2.0 [ESPHome wake-word model repository](https://github.com/esphome/micro-wake-word-models) publishes pairs under `models/v2/`. A panel still checks whether its engine can run the model. The notebook describes models trained with its example datasets as suitable for personal, non-commercial use.
 
 ## Writing the manifest
 
-Each wake word needs a small JSON manifest alongside its `.tflite` file, in microWakeWord's version 2 format. It is the same format ESPHome's `micro_wake_word` component and the `esphome/micro-wake-word-models` repository use, so a manifest from either source works unchanged. Required fields:
+Each wake word needs a small JSON manifest alongside its `.tflite` file. Use ESPHome's microWakeWord version 2 format as your starting point. A manifest in that format still has to meet the panel's limits.
 
-- `"type"`: always `"micro"`.
-- `"model"`: the `.tflite` file's name (no slashes).
-- `"micro"`: an object with `probability_cutoff` (0 to 1), `feature_step_size` (a positive integer; current models use `10`) and `sliding_window_size` (a positive integer).
+- `"type"` is `"micro"`.
+- `"model"` is the `.tflite` filename, with no directory path.
+- `"micro"` contains `probability_cutoff` (0 to 1), `feature_step_size` (a positive integer in milliseconds) and `sliding_window_size` (a positive integer). The 1.1 panel app and integration limit these to 1 to 30 ms and 1 to 1,000 scores respectively. The bundled models use a 10 ms feature step.
 
-Optional fields: `wake_word` (the phrase shown in the UI; defaults to the wake word's id if omitted), `author`, `website`, `trained_languages`, `version` and `micro.tensor_arena_size`.
+Optional fields include `wake_word` (the label shown in the UI, which defaults to the wake word's ID), `author`, `website`, `trained_languages`, `version` and `micro.tensor_arena_size` (up to 1 MiB). `minimum_esphome_version` in the example is ESPHome metadata.
 
 This is the bundled Hey Jarvis manifest, as an example of the shape:
 
@@ -52,7 +52,7 @@ This is the bundled Hey Jarvis manifest, as an example of the shape:
 Both trade false wakes against missed wakes, and neither has one right value for every model:
 
 - **`probability_cutoff`** is the confidence threshold the model has to clear to report a detection. Raise it and the panel wakes less often on things that only sound similar to your phrase, but it also becomes more likely to miss a real, quieter or more casual utterance of it. Lower it for the opposite trade. The bundled models sit around `0.97`; the training notebook's own advice is to adjust the cutoff after looking at how your trained model actually performs, rather than assuming one number will suit it.
-- **`sliding_window_size`** controls how many consecutive detection windows are averaged before the panel commits to a wake. A smaller window reacts faster but is more exposed to a single noisy spike; a larger one smooths that out at the cost of a slightly slower wake.
+- **`sliding_window_size`** controls how many consecutive model scores are averaged before the panel commits to a wake. A smaller window reacts faster but is more exposed to a single noisy spike; a larger one smooths that out at the cost of a slightly slower wake.
 
 Start from the values your model's own documentation or notebook run suggests, import it, and tune from there using the panel's own near-miss log described in [Testing and tuning](#testing-and-tuning).
 
@@ -60,23 +60,22 @@ Start from the values your model's own documentation or notebook run suggests, i
 
 ### From the panel's Configure page
 
-On the **Voice** card, the wake words picker has an **import** control. Choose the model's `.json` manifest and its `.tflite` file, then press **Import**. The panel validates the model with its own wake word engine before accepting it; if it refuses a model, nothing is installed, and if a model of the same name was already imported, that earlier model is left in place. Manifests are limited to 16 KB and models to 2 MB.
+Use this route on a panel with a microphone whose wake words you manage on the panel. In **Configure**, find **Import trained wake word** on the **Voice** card. If the advanced settings are collapsed, expand them. If **Configure** shows **Change in All panels**, use **All panels → Settings** to import instead. Choose the `.json` manifest and the `.tflite` file together, then press **Import**. On the 1.0.7 panel app, a remote import opened directly on a panel in Hardened mode needs approval on that panel. The panel validates the model with its own engine. If validation fails, any earlier imported copy with the same ID stays in place. The file limits are 16 KiB for the manifest and 2 MiB for the model.
 
-The wake word's id is derived from the `.tflite` file's name, lower-cased and reduced to letters, digits and underscores (it must start with a letter). It cannot reuse the id of a bundled wake word, and importing a model under a name you have already used replaces that earlier model.
+This route derives the ID from the `.tflite` filename. It takes the lowercase stem, replaces groups of characters outside a–z and 0–9 with underscores, trims leading and trailing underscores, and uses up to 64 characters. The ID must start with a letter. An import cannot use a bundled ID. A successful import with the same ID replaces the earlier imported copy on that panel.
 
-Importing makes the wake word available; it does not activate it. To use it on a panel, tick it under **Wake words** and choose its pipeline under **Wake word pipelines**. It also appears in Home Assistant's own wake word selector for that panel from then on.
+A local import makes the wake word available for selection. To use it, tick it under **Wake words** and choose its pipeline under **Wake word pipelines**. When Home Assistant receives the panel's updated Assist satellite configuration, the model also appears in that satellite's wake word selector.
 
 ### On several panels
 
-Where you open Configure determines whether the import is shared:
+**With the 1.1 integration and compatible panel apps.** In the Panel Assistant sidebar, open **All panels → Settings** and find the **Voice assistant** card. Expand its advanced settings. Under **Add a wake word**, choose **Import a trained wake word…**, press **Add**, then select the `.json` and `.tflite` files together. This route derives the ID from the `.json` filename. Give the two files the same stem if you also use the panel-local route.
 
-- **Directly on the panel's own Configure page:** the imported model stays on that panel. It is not shared with other panels.
-- **Inside the Panel Assistant sidebar in Home Assistant:** once the selected panel has validated and installed the model, Panel Assistant keeps a shared copy and installs it on every other panel with a microphone, including panels that connect later.
+Panel Assistant checks the upload and stores the shared copy in Home Assistant. It sends the model to compatible microphone panels that follow the shared voice settings as they connect. Each panel checks the model with its own engine. It also selects the wake word centrally if there is room among the selected words. Check that it is selected under **Wake words** and choose its pipeline in the same card. If Panel Assistant already keeps different files under that ID, remove the shared wake word first or import a pair with a new ID.
 
-Importing a newer model with the same id through the sidebar replaces the shared copy and can update panels that hold a previously shared copy. A different model imported independently under that id on another panel is kept; Panel Assistant raises a [wake-word Repair](/home-assistant/repairs/#wake-word-kept) rather than overwriting it. A panel that refuses a shared model also gets a [Repair with the reason](/home-assistant/repairs/#wake-word-refused).
+**With the panel app and integration at 1.0.7.** An import made directly on a panel stays on that panel. To share one, select a panel in the Panel Assistant sidebar and use **Configure** there. After that panel validates the model, Panel Assistant keeps a shared copy and sends it to other compatible microphone panels. A newer sidebar import under the same ID can replace a previously shared copy. Select the wake word and pipeline separately on each panel to use it.
 
-Sharing makes the model selectable on each panel; choose its wake word and pipeline separately on each one to activate it.
+If Panel Assistant finds a different model under the shared ID and does not recognise it as an earlier shared copy, it leaves that model in place and raises [Wake word kept](/home-assistant/repairs/#wake-word-kept). If the panel rejects the model during installation, look for [Wake word refused](/home-assistant/repairs/#wake-word-refused) and read the reason. A missing connection or unsupported install command may only produce a warning.
 
 ## Testing and tuning
 
-Use **Visit** on the panel's device page in Home Assistant and open **Logs** (for example, `http://<panel>:8888/logs` with the default port), then say the wake word and watch the log. A wake word that was heard but did not quite trigger shows up there as a near miss, as a line such as `wake word my_wake_word heard at 0.86, short of its cutoff`, with the highest score that attempt reached. If those near-miss scores sit just under your `probability_cutoff`, lowering the cutoff slightly, or raising **Wake sensitivity** on the Voice card, is usually enough; if the phrase never shows up as a near miss at all, the model itself is not recognising it, and retraining with more or more varied samples is the more useful next step.
+Use **Visit** on the panel's device page in Home Assistant and open **Logs**. If you can reach the panel directly on the default port, use `http://<panel>:8888/logs`. In Panel Assistant 1.1 you can also use **All panels → Logs** and filter to the panel's **App** log. Make sure the log shows **Info** messages. Say a selected wake word while the voice assistant is listening. The app can log a near miss such as `wake word my_wake_word heard at 0.86, short of its cutoff`, showing the highest averaged score from that attempt. If scores repeatedly fall just short, try a slightly lower `probability_cutoff` in the manifest or raise **Wake sensitivity** on the panel's **Voice** card. If no near miss appears, check that the microphone is working and the wake word is selected. Scores below the diagnostic threshold do not produce a near-miss line. If recognition is still poor, try more varied training samples.

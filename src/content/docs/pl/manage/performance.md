@@ -7,23 +7,23 @@ sourceCommit: 396e908e6370b88a9fd555abcb67b0816c4cd6f4
 Niedrogi panel ścienny z Androidem może reagować ospale, zacinać się podczas przewijania, wyświetlać pusty ekran lub przestać aktualizować dane, choć ten sam pulpit działa dobrze na telefonie lub komputerze. Zacznij od pracy wysyłanej panelowi przez Home Assistant, następnie zmierz pozostałe ograniczenia pulpitu i sprzętu, zanim uznasz, że panel trzeba wymienić.
 
 :::tip
-Częstą przyczyną jest liczba stanów i aktualizacji encji Home Assistant docierających do pulpitu. [Wyścig](/pl/manage/drag-race/) pokazuje ich koszt na dwóch identycznych panelach filmowanych obok siebie. Duża instalacja może zmuszać słaby panel do przetwarzania tysięcy encji, których nigdy nie wyświetla. Przy [wbudowanym rendererze](/pl/manage/built-in-renderer/) pierwszą poprawką do wypróbowania jest filtrowanie encji.
+Częstą przyczyną jest liczba stanów i aktualizacji encji Home Assistant docierających do pulpitu. [Wyścig](/pl/manage/drag-race/) porównuje dwa identyczne panele, filmowane obok siebie, z różnymi rendererami, silnikami WebView i subskrypcjami encji. Duża instalacja może zmuszać słaby panel do przetwarzania tysięcy encji, których nigdy nie wyświetla. Przy [wbudowanym rendererze](/pl/manage/built-in-renderer/) pierwszą poprawką do wypróbowania jest filtrowanie encji.
 :::
 
 ## Zmierz przed wprowadzaniem zmian
 
-Użyj **Odwiedź** na stronie urządzenia panelu w Home Assistant, aby otworzyć jego interfejs internetowy (na przykład `http://<panel-ip>:8888/` przy domyślnym porcie). Zapisuj ten sam widok pulpitu przez podobny czas przed każdą zmianą i po niej, aby porównanie było miarodajne.
+Przycisk **Odwiedź** na stronie urządzenia panelu w Home Assistant zwykle otwiera panel na pasku bocznym Panel Assistant. Jeśli możesz połączyć się z panelem bezpośrednio, jego interfejs internetowy możesz też otworzyć pod skonfigurowanym adresem (na przykład `http://<panel-ip>:8888/` przy domyślnym porcie). Otwórz kartę **Pulpit** w aplikacji panelu i zapisuj ten sam widok przez podobny czas przed każdą zmianą i po niej, aby porównanie było miarodajne.
 
-- **Responsywność pulpitu**: rzeczywiste opóźnienie interakcji, najwolniejsza interakcja z podziałem na wejście, obsługę i prezentację, blokowanie głównego wątku, czas do interaktywności i nieoczekiwane przeładowania renderera.
-- **Strumień stanów Home Assistant**: aktualizacje stanów na sekundę, tempo nieskompresowanego JSON, początkowy rozmiar danych, czas do oddania sterowania przez główny wątek i trzy encje o największym udziale w ostatniej godzinie, według tempa aktualizacji i objętości danych.
-- **Wydajność** i **Najważniejsze procesy**: CPU, GPU, RAM, taktowanie, temperatura i najbardziej obciążające procesy.
+- **Responsywność pulpitu**: czas do gotowości na interakcję i nieoczekiwane przeładowania renderera. Gdy pomiary WebView są dostępne, karta pokazuje także zmierzone opóźnienie reakcji na dotyk, najwolniejszą zmierzoną interakcję z podziałem na wejście, obsługę i prezentację oraz blokowanie głównego wątku.
+- **Strumień stanów Home Assistant**: aktualizacje stanów na sekundę, tempo przesyłania nieskompresowanego JSON, liczba encji przy wczytaniu początkowym i oszacowanie opóźnienia głównego wątku na podstawie próbek. Gdy automatyczne uczenie encji zbierze dane o ruchu dla poszczególnych encji, karta pokazuje też maksymalnie trzy encje o największej łącznej zaobserwowanej objętości danych stanu z około ostatniej godziny, wraz z liczbą aktualizacji w tym samym okresie.
+- **Wydajność** i **Najważniejsze procesy**: CPU, RAM, GPU, taktowanie, temperatura i najbardziej obciążające procesy, zależnie od dostępności danych na panelu.
 - **Strumień z kamery**, na panelu z dostępną kamerą: subskrybenci utrzymujący sesję, używany koder, żądana i dostarczana liczba klatek oraz dostarczana przepływność obok limitu kodera. Tempo znacznie niższe od żądanego jest tak oznaczane bez przypisywania przyczyny: możliwe są odstępy przechwytywania w ciemnym pomieszczeniu, ścieżka kodowania i konkurencja o sprzęt wideo, a karta między nimi nie zgaduje. Żądanie nigdy nie jest po cichu zmniejszane; gdy sesja nie zapewnia strumieniowi żądanego tempa, karta pokazuje żądanie obok tempa przekazanego koderowi. Karta celowo nie podaje CPU, ponieważ kodowanie sprzętowe działa również w sprzęcie kodeka i kompozytorze, nie tylko w aplikacji, a żaden pojedynczy proces nie oddaje kosztu kamery. Całkowite obciążenie panelu odczytaj z Wydajności i Najważniejszych procesów.
-- **Strona Encje**: bieżąca subskrypcja renderera, wyniki automatycznego uczenia i reguły pulpitu wymagające decyzji.
+- **Strona Encje**, na panelach z lokalnymi ustawieniami filtra encji: bieżąca subskrypcja wbudowanego renderera, wyniki automatycznego uczenia i reguły pulpitu wymagające decyzji.
 - **Raport diagnostyczny** (`/diag`): raport do skopiowania do zgłoszenia błędu, gdy przyczyna nadal jest niejasna.
 
 Wbudowany renderer zbiera pomiary przeglądarki bezpośrednio i nie wymaga root ani debugowania WebView. Przy osobnej aplikacji pulpitu aplikacja panelu może pokazać CPU renderera i dane renderowania Androida, gdy dostępny jest root lub pomocnik, ale nie zmierzy rzeczywistego opóźnienia interakcji tamtej aplikacji.
 
-Pomiar głównego wątku dla zdarzeń stanu zaczyna się przy przekazaniu odpowiedniej wiadomości Home Assistant, a kończy, gdy przeglądarka oddaje sterowanie po wszystkich procedurach obsługi i mikrozadaniach. Obejmuje niewielki koszt obserwatora aplikacji panelu i inną pracę w tym samym zadaniu wiadomości, dlatego celowo nie jest nazywany czasem przetwarzania wyłącznie Home Assistant. Tempo danych oznacza nieskompresowany JSON obsługiwany przez frontend, a nie skompresowany ruch sieciowy.
+Wskaźnik głównego wątku dla zdarzeń stanu szacuje czas od wywołania procedury nasłuchującej odpowiedniej wiadomości Home Assistant do wywołania zaplanowanego w późniejszym zadaniu. Może uwzględniać pracę obserwatora aplikacji panelu, innych procedur obsługi i mikrozadań oraz czas oczekiwania na to wywołanie. Tempo danych mierzy nieskompresowany JSON w obserwowanych wiadomościach WebSocket.
 
 Szukaj korelacji na wyrównanym wykresie. Skoki interakcji pokrywające się z dużym ruchem stanów i zajętością zdarzeń stanów wskazują rozmiar strumienia. Długi czas obsługi przy spokojnym strumieniu wskazuje JavaScript pulpitu. Opóźnienie prezentacji i długie klatki wskazują układ, animację, kamerę lub multimedia. Powtarzane przeładowania wskazują pamięć lub niestabilność renderera. Czytaj pomiary razem; pojedynczy odczyt CPU sam nie ustali przyczyny.
 
@@ -51,7 +51,7 @@ Szukaj tego wzorca, gdy poza tym bezczynny fabryczny NSPanel Pro zgłasza okreso
 
 Restart jedynie na pewien czas zeruje narastające środowisko. Powiązane zgłoszenie zawiera obejście z root i ADB dostarczone przez zgłaszającego, którego projekt niezależnie nie zweryfikował. Nie stosuj go, jeśli dokładne rekurencyjne przypisanie nie występuje raz w skrypcie producenta. Każda naprawa musi najpierw zweryfikować niepustą kopię i zachować właściciela, uprawnienia oraz metadane SELinux. Przy nieoczekiwanym dopasowaniu zatrzymaj się przed zmianami; po zmianie wycofaj ją, jeśli restart lub weryfikacja się nie uda, przywróć `/vendor` do odczytu i sprawdź zarówno `zgateway`, jak i jego dostępność w Home Assistant. Aktualizacja firmware przepisująca `/vendor` usuwa lokalną poprawkę, a błąd wraca tylko wtedy, gdy nowe firmware nadal zawiera przypisanie. Społeczność nie znalazła go w firmware 4.0.12 i 4.6.0.
 
-To inny błąd niż stabilny `zgateway` kręcący się w pętli przy nieodpowiadającym radiu. Czujnik stanu Zigbee panelu rozdziela CPU nadzorcy i bramki, dowody dołączenia i historię restartów. Ostrzega o dokładnym rekurencyjnym przypisaniu, ale sam nie edytuje skryptów producenta. Skonfigurowana bramka, która jawnie nie dołączyła do sieci i przekracza 50% jednego rdzenia przez pięć jednominutowych próbek po 15-minutowym okresie ochronnym, jest automatycznie wyłączana i powstrzymywana; dołączony router z wysokim CPU wywołuje tylko ostrzeżenie.
+To inny błąd niż stabilny `zgateway` kręcący się w pętli przy nieodpowiadającym radiu. Czujnik stanu Zigbee panelu rozróżnia użycie CPU nadzorcy i bramki, dane o dołączeniu do sieci oraz historię restartów. Ostrzega o konkretnym rekurencyjnym przypisaniu bez zmieniania skryptów producenta. Po 15-minutowym okresie ochronnym aplikacja może podjąć próbę opanowania problemu, jeśli jest skonfigurowana do uruchamiania bramki, rozpoznaje jej strukturę i zna jej stan dołączenia. Jeśli bramka nie jest w sieci, próbę uruchamia pięć kolejnych próbek użycia CPU nadzorcy lub bramki powyżej 50% jednego rdzenia. Próbki są zwykle pobierane co minutę. Samo utrzymujące się wysokie użycie CPU dołączonego routera powoduje ostrzeżenie. Powtarzające się restarty bramki mogą uruchomić próbę opanowania problemu także wtedy, gdy bramka dołączyła do sieci. Czujnik informuje, czy próba się powiodła.
 
 ## Poprawki według wpływu
 
@@ -59,9 +59,9 @@ To inny błąd niż stabilny `zgateway` kręcący się w pętli przy nieodpowiad
 
 Frontend Home Assistant zwykle subskrybuje stan każdej encji widocznej zalogowanemu użytkownikowi. Panel musi odebrać i przetworzyć wszystkie te stany, nawet gdy pulpit używa tylko kilku. Wbudowany renderer może dodać wyuczony zbiór encji pulpitu do subskrypcji, aby Home Assistant filtrował strumień przed serializacją i wysłaniem. Panel zachowuje zwykłe uwierzytelnione połączenie z Home Assistant; bez proxy ani dodatkowego serwera.
 
-Filtr dotyczy tylko wbudowanego renderera. Konfiguracja z przewodnikiem pyta o jego włączenie przed pierwszym ładowaniem; na już skonfigurowanym panelu:
+Filtr dotyczy tylko wbudowanego renderera. Na panelach z lokalnym sterowaniem filtrem encji konfiguracja z przewodnikiem pyta o jego włączenie przed pierwszym załadowaniem pulpitu. Jeśli panel jest już skonfigurowany i nadal ma te ustawienia:
 
-1. Użyj **Odwiedź** na stronie urządzenia panelu w Home Assistant, otwórz **Konfiguracja**, następnie **Pulpit**, wybierz **Wbudowany renderer (ha-paneld)** i włącz **Filtrowanie encji**.
+1. Otwórz stronę **Konfiguracja** panelu i znajdź sekcję **Pulpit**. W polu **Aplikacja pulpitu** wybierz **Wbudowany renderer (Panel Assistant)** i włącz **Filtrowanie encji**.
 2. Otwórz kartę **Encje** i wybierz **Przeskanuj pulpit teraz**.
 3. Odwiedź każdą kartę pulpitu i użyj jej elementów sterujących, okien i treści warunkowych, aby można było zaobserwować zależności podczas działania.
 4. Przejrzyj bieżące, sugerowane i wykluczone encje. Przypnij wszystko, czego niestandardowa karta lub szablon potrzebuje pośrednio.
@@ -72,11 +72,13 @@ Automatyczne uczenie nie potwierdza każdej zależności niestandardowej karty l
 
 Jeśli stare wyuczone dane lub ręczne decyzje nie opisują już pulpitu, użyj **Zresetuj wyuczone dane** na stronie Encje. Po potwierdzeniu usuwa to wyuczony skład, przypięcia, wykluczenia i zignorowane decyzje bezpieczeństwa, zachowuje sprawdzony aktywny filtr i rozpoczyna nowy skan. Filtr pozostaje zabezpieczeniem podczas odbudowy proponowanego zbioru.
 
+W kompilacjach rozwojowych integracji Panel Assistant 1.1, które udostępniają **Wszystkie panele → Filtr encji**, użyj tej karty, aby przejrzeć wyniki analizy pulpitu i zapisać decyzje na serwerze. Zapisana tam decyzja nie jest stosowana do aktywnego filtra panelu.
+
 ### 2. Odciąż sam pulpit
 
 - Podziel gęsty pulpit na ukierunkowane widoki i unikaj ładowania niepotrzebnych kart.
 - Preferuj karty wbudowane, gdy niestandardowa karta stale animuje, buduje duże drzewo dokumentu lub często wykonuje JavaScript.
-- Obserwuj przetwarzanie interakcji, długie klatki animacji i przeładowania. Jeśli dominuje jeden widok, uprość go lub używaj `button.<panel>_reload` jako tymczasowego ratunku podczas szukania kosztownej karty.
+- Obserwuj przetwarzanie interakcji, długie klatki animacji i przeładowania renderera. Jeśli jeden widok odpowiada za większość tych problemów, uprość go lub użyj przycisku przeładowania panelu, aby tymczasowo przywrócić działanie, gdy szukasz obciążającej karty. Jeśli natywna encja przeładowania jest dostępna w Home Assistant, jej identyfikator może wyglądać tak: `button.<panel>_reload`.
 - Testuj karty kamer i wykresów osobno. Dekodowanie, zapytania historii i renderowanie mogą dominować nawet przy poprawnym filtrowaniu encji.
 
 ### 3. Ogranicz zbędne aktualizacje u źródła
@@ -91,8 +93,8 @@ Panele PX30 i RK3566 mogą dobrze obsługiwać skupiony pulpit, ale nadal mają 
 
 ## Lista kontrolna
 
-- [ ] Wbudowany renderer jest wybrany wszędzie, gdzie nie są potrzebne natywne powiadomienia
-- [ ] Automatyczny filtr encji jest włączony, przeskanowany, przejrzany i jawnie zastosowany
+- [ ] Renderer spełnia wymagania pulpitu, w tym dotyczące powiadomień push aplikacji Companion na Androidzie, jeśli są potrzebne
+- [ ] Na panelach z filtrowaniem lokalnym automatyczny filtr encji jest włączony, skanowanie zakończono, a wynik przejrzano i jawnie zastosowano
 - [ ] Podczas uczenia użyto każdej karty, okna i ścieżki warunkowej pulpitu
 - [ ] Zależności niestandardowych kart i szablonów przypięto lub uwzględniono inaczej
 - [ ] Problemy filtra rozwiązano świadomie, bez przypadkowego ignorowania
@@ -101,7 +103,7 @@ Panele PX30 i RK3566 mogą dobrze obsługiwać skupiony pulpit, ale nadal mają 
 - [ ] Ciężkie karty, strumienie kamer i wykresy przetestowano osobno
 - [ ] Potrzebne encje o wysokiej częstotliwości dostosowano u źródła, gdzie to właściwe
 - [ ] W fabrycznym stosie Zigbee NSPanel Pro sprawdzono `guard_process.sh`
-- [ ] Wypróbowano zarówno przeładowanie, jak i wyłączenie filtra jako drogi odzyskiwania
+- [ ] Wypróbowano przeładowanie, a na panelach z lokalnymi ustawieniami także wyłączenie filtra
 
 ## Informacje uzupełniające
 
