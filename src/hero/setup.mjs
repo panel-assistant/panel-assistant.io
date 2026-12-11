@@ -82,8 +82,6 @@ export function heroSetup({ variants, media, label }) {
     css: posterCss({ live, available, media, usePhone }),
     choose: { live, available },
     play: { videos, labels, usePhone, phoneQuery: PHONE_QUERY },
-    // Counting runs only while candidates are compared (worker/hero-counts.js).
-    count: live.length > 1 ? { endpoint: '/count/hero', phoneQuery: PHONE_QUERY } : null,
   };
 }
 

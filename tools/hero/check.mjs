@@ -9,8 +9,7 @@
 // with at least 30% showing at 1280 x 720; nothing scrolls sideways; nothing moves in the document
 // while the media loads; only the shown candidate's media is fetched; the video plays and follows
 // the theme; under reduced motion the poster shows and no video plays; without JavaScript the
-// first candidate's poster shows; other languages keep the two-column hero; a random draw is kept;
-// and, with two or more listed, "shown" and "pressed" are counted except for previews and opt-outs.
+// first candidate's poster shows; other languages keep the two-column hero; a random draw is kept.
 //
 // With an empty list it records the two-column hero's geometry, and with --baseline compares it to
 // one recorded from another build, so an empty list can be shown to leave the page unchanged.
@@ -374,74 +373,6 @@ async function drawRun(browser, engine) {
   return { first, kept, again };
 }
 
-// While two or more candidates are compared: "shown" once per page load, as the page
-// is drawn; "pressed" for a hero button; nothing for a preview or a browser that opts out.
-async function countRun(browser, engine) {
-  const key = `${engine} counting`;
-  const run = async ({ url = '/', optOut = null, press = false }) => {
-    const ctx = await context(browser, { viewport: '1280x720', theme: 'dark' });
-    if (optOut) {
-      await ctx.addInitScript((name) => {
-        if (name === 'gpc')
-          Object.defineProperty(navigator, 'globalPrivacyControl', { get: () => true });
-        else Object.defineProperty(navigator, 'doNotTrack', { get: () => '1' });
-      }, optOut);
-    }
-    const beacons = [];
-    await ctx.route('**/count/hero', async (route) => {
-      beacons.push(JSON.parse(route.request().postData() ?? 'null'));
-      await route.fulfill({ status: 204 });
-    });
-    const page = await ctx.newPage();
-    await page.goto(`${origin}${url}`, { waitUntil: 'load' });
-    await page.waitForTimeout(800);
-    const atLoad = beacons.length;
-    const id = await page.evaluate(() => document.documentElement.dataset.hero);
-    // Into view, away and back: one page load still counts "shown" once.
-    for (const where of ['center', 'away', 'center']) {
-      await page.evaluate((w) => {
-        if (w === 'away') window.scrollTo(0, document.body.scrollHeight);
-        else document.querySelector('.hero-stage').scrollIntoView({ block: w });
-      }, where);
-      await page.waitForTimeout(500);
-    }
-    if (press) {
-      await page.evaluate(() => window.scrollTo(0, 0));
-      await page.click('.hero .actions-row a');
-      await page.waitForTimeout(800);
-    }
-    await ctx.close();
-    return { id, atLoad, beacons };
-  };
-  const plain = await run({ press: true });
-  check(plain.atLoad === 1, `${key}: ${plain.atLoad} counts at load, before any scroll`);
-  const shown = plain.beacons.filter((b) => b?.event === 'shown');
-  const pressed = plain.beacons.filter((b) => b?.event === 'pressed');
-  check(shown.length === 1, `${key}: ${shown.length} "shown" counts for one page load`);
-  check(pressed.length === 1, `${key}: ${pressed.length} "pressed" counts for one press`);
-  for (const b of plain.beacons) {
-    check(
-      JSON.stringify(Object.keys(b).sort()) === '["cut","event","id","theme"]' &&
-        b.id === plain.id &&
-        b.cut === 'desktop' &&
-        b.theme === 'dark',
-      `${key}: sent ${JSON.stringify(b)} for ${plain.id}`,
-    );
-  }
-  const preview = await run({ url: `/?hero=${plain.id}` });
-  check(!preview.beacons.length, `${key}: a preview was counted`);
-  const gpc = await run({ optOut: 'gpc' });
-  check(!gpc.beacons.length, `${key}: counted despite Global Privacy Control`);
-  const dnt = await run({ optOut: 'dnt' });
-  check(!dnt.beacons.length, `${key}: counted despite Do Not Track`);
-  return {
-    plain: plain.beacons,
-    preview: preview.beacons.length,
-    gpc: gpc.beacons.length,
-    dnt: dnt.beacons.length,
-  };
-}
-
 async function localeRun(browser, engine) {
   const ctx = await context(browser, { viewport: '1280x720', theme: 'dark' });
   const page = await ctx.newPage();
@@ -503,10 +434,6 @@ for (const engine of engines) {
     console.log(`${engine} without JavaScript: ${ns.background.slice(0, 80)}`);
     const draw = await drawRun(browser, engine);
     console.log(`${engine} random draw: ${JSON.stringify(draw)}`);
-    if (live.length > 1) {
-      const counts = await countRun(browser, engine);
-      console.log(`${engine} counting: ${JSON.stringify(counts)}`);
-    }
     const locale = await localeRun(browser, engine);
     console.log(`${engine} /de/: ${JSON.stringify(locale)}`);
   } else {

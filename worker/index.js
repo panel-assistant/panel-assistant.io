@@ -1,6 +1,5 @@
 // Answers /go/<topic> with a redirect, takes anonymous comments at /comments, signs editors in
-// with GitHub at /oauth/, counts home page hero candidates at /count/hero, and hands everything
-// else to the static site.
+// with GitHub at /oauth/, and hands everything else to the static site.
 import { handleWebView } from './webviews.js';
 import topics from './topics.json' with { type: 'json' };
 import { resolve } from './resolve.js';
@@ -10,7 +9,6 @@ import commentConfig from './comments.json' with { type: 'json' };
 import { handleEditorAuth } from './editor-auth.js';
 import editorConfig from './editor.json' with { type: 'json' };
 import { handlePanelImages } from './panel-images.js';
-import { HERO_COUNT_PATH, handleHeroCount } from './hero-counts.js';
 // The build facts come from the published directory, which is what the deploy
 // job has in hand; the source copy is not part of a checkout.
 import build from '../dist/build.json' with { type: 'json' };
@@ -23,7 +21,6 @@ export default {
     if (pathname === '/comments/count') {
       return handleCommentCount(request, env, commentConfig);
     }
-    if (pathname === HERO_COUNT_PATH) return handleHeroCount(request, env);
     if (pathname === '/comments') {
       return handleComment(request, env, commentConfig);
     }
