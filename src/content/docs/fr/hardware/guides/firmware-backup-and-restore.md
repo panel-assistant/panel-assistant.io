@@ -22,27 +22,53 @@ Les commandes ci-dessous s’appliquent uniquement aux agencements des TPA10 et 
 Lisez chaque partition directement depuis le panneau en fonctionnement, via le réseau. Ces commandes n’écrivent pas dans les partitions et ne changent pas le mode de démarrage. Avant de commencer, vérifiez que vous disposez d’un accès root par la méthode `su 0` décrite dans ce guide et que vous pouvez vous connecter à l’adresse du panneau avec [adb](https://developer.android.com/tools/adb) sur le port TCP 5555. Le micrologiciel ou le réglage **Laisser ADB désactivé** (**Keep ADB off** en anglais) peut maintenir ADB réseau désactivé. Si ces conditions sont remplies, la sauvegarde ne nécessite pas de câble USB.
 
 ```bash
-IP=<panel-ip>           # your panel's IP address
-mkdir -p backup && cd backup
-adb -s $IP:5555 shell 'su 0 sh -c "for f in /dev/block/by-name/*; do echo \$(basename \$f) \$(readlink -f \$f); done"' \
-  | while read name dev; do
-      [ -z "$dev" ] && continue
-      echo "backing up $name ($dev)"
-      adb -s $IP:5555 shell "su 0 dd if=$dev of=/sdcard/$name.img bs=1M 2>/dev/null"
-      adb -s $IP:5555 pull /sdcard/$name.img "./$name.img"
-      adb -s $IP:5555 shell "rm /sdcard/$name.img"
-    done
+IP=192.168.1.50         # replace with your panel's IP address
+DIR="backup-$(date +%Y%m%d-%H%M%S)"   # a new folder each run; earlier backups are never touched
+mkdir "$DIR" && cd "$DIR" || exit 1
+adb -s "$IP:5555" shell 'su 0 sh -c "for f in /dev/block/by-name/*; do echo \$(basename \$f) \$(readlink -f \$f); done"' > partitions.txt \
+  || { echo "could not list partitions; stop"; exit 1; }
+tr -d '\r' < partitions.txt > inventory.txt
+[ -s inventory.txt ] || { echo "the partition list is empty; stop"; exit 1; }
+while read -r name dev extra; do
+  case "$name" in ''|*[!A-Za-z0-9_.-]*) echo "bad partition name '$name'; stop"; exit 1 ;; esac
+  case "$dev" in /dev/block/by-name/*|'') echo "$name did not resolve to a block device; stop"; exit 1 ;; esac
+  case "$dev" in /dev/block/*) ;; *) echo "$name resolved to '$dev'; stop"; exit 1 ;; esac
+  [ -z "$extra" ] || { echo "unexpected line for $name; stop"; exit 1; }
+done < inventory.txt || exit 1
+while read -r name dev; do
+  echo "backing up $name ($dev)"
+  size=$(adb -s "$IP:5555" shell "su 0 blockdev --getsize64 $dev" </dev/null) \
+    || { echo "could not read the size of $name; stop"; exit 1; }
+  size=$(printf '%s' "$size" | tr -d '\r\n')
+  case "$size" in ''|*[!0-9]*) echo "could not read the size of $name; stop"; exit 1 ;; esac
+  adb -s "$IP:5555" shell "su 0 sh -c 'rm -f /sdcard/$name.img && dd if=$dev of=/sdcard/$name.img bs=1M 2>/dev/null'" </dev/null \
+    || { echo "reading $name failed; stop"; exit 1; }
+  adb -s "$IP:5555" pull "/sdcard/$name.img" "./$name.img.part" </dev/null \
+    || { rm -f "./$name.img.part"; echo "copying $name failed; the panel copy is kept; stop"; exit 1; }
+  [ "$(wc -c < "./$name.img.part" | tr -d ' ')" = "$size" ] \
+    || { rm -f "./$name.img.part"; echo "$name was not $size bytes; the panel copy is kept; stop"; exit 1; }
+  mv "./$name.img.part" "./$name.img" || exit 1
+  adb -s "$IP:5555" shell "rm /sdcard/$name.img" </dev/null \
+    || echo "note: could not delete /sdcard/$name.img on the panel; $name.img here is complete"
+done < inventory.txt || exit 1
+echo "all $(wc -l < inventory.txt | tr -d ' ') partitions backed up and size-checked in $DIR"
 ```
 
-Conservez le dossier en lieu sûr. Capturez ensuite les 8 premiers MiB de l’eMMC, comme éléments de preuve supplémentaires sur l’agencement de démarrage. Ce début brut de la mémoire flash n’est **pas** un fichier MiniLoader Rockchip et ne doit pas être transmis à `rkdeveloptool db` :
+Conservez le dossier en lieu sûr. Capturez ensuite les 8 premiers MiB de l’eMMC pour compléter les informations sur l’agencement de démarrage. Le fichier local ne prend son nom définitif qu’après la vérification de sa taille. Si la suppression de la copie temporaire sur le panneau échoue après cette vérification, le fichier local reste complet. Ce début brut de la mémoire flash ne convient pas comme MiniLoader Rockchip. Ne le transmettez pas à `rkdeveloptool db`.
 
 ```bash
-adb -s $IP:5555 shell "su 0 dd if=/dev/block/mmcblk2 of=/sdcard/idb_head.img bs=1M count=8"   # mmcblk2 on TPA10; mmcblk1 on WF1589T
-adb -s $IP:5555 pull /sdcard/idb_head.img ./idb_head.img && adb -s $IP:5555 shell "rm /sdcard/idb_head.img"
+DISK=/dev/block/mmcblk2   # mmcblk2 on TPA10; mmcblk1 on WF1589T
+adb -s "$IP:5555" shell "su 0 sh -c 'rm -f /sdcard/idb_head.img && dd if=$DISK of=/sdcard/idb_head.img bs=1M count=8 2>/dev/null'" \
+  && adb -s "$IP:5555" pull /sdcard/idb_head.img ./idb_head.img.part \
+  && [ "$(wc -c < ./idb_head.img.part | tr -d ' ')" = 8388608 ] \
+  && mv ./idb_head.img.part ./idb_head.img \
+  || { rm -f ./idb_head.img.part; echo "eMMC head capture failed; the panel copy, if any, is kept"; false; } \
+  && { adb -s "$IP:5555" shell "rm /sdcard/idb_head.img" \
+       || echo "note: could not delete /sdcard/idb_head.img on the panel; idb_head.img here is complete"; }
 ```
 
 :::note
-**Ce que vous venez de sauvegarder.** Chaque partition nommée dont la sauvegarde s’est terminée avec succès : le chargeur de démarrage (`uboot`, `trust`, `security`), le système (`boot`, `recovery`, `super` et les autres) et vos données (`userdata`, qui peut être très volumineuse). Comparez la taille de chaque fichier récupéré à celle indiquée par `blockdev --getsize64` pour sa partition source avant de considérer la sauvegarde comme complète. Ces commandes nécessitent la méthode vérifiée `su 0` sur le TPA10 ou le WF1589T ; la famille du SoC ne suffit pas à impliquer un accès root. Le NSPanel Pro utilise des [outils propres au modèle](#notes-par-panneau).
+**Ce que vous venez de sauvegarder.** Chaque partition nommée est incluse, avec une taille vérifiée d’après la valeur indiquée par `blockdev --getsize64`. Cela comprend le chargeur de démarrage (`uboot`, `trust`, `security`), le système (`boot`, `recovery`, `super` et les autres partitions) et vos données (`userdata`, qui peut être très volumineuse). Le script crée un nouveau dossier horodaté à chaque exécution et laisse intactes les sauvegardes précédentes. Il refuse tout inventaire incomplet ou dont une entrée ne correspond à aucun périphérique bloc. Il s’arrête à la première partition qu’il ne peut pas lire, transférer ou vérifier par sa taille. Le fichier local en `.part` ne prend son nom définitif qu’une fois sa taille vérifiée. En cas d’échec sur une partition, la copie sur le panneau est conservée si elle existe. Supprimez-la de `/sdcard` après avoir résolu le problème. La sauvegarde des partitions est complète uniquement si le script affiche sa dernière ligne. Ces commandes nécessitent la méthode vérifiée `su 0` sur le TPA10 ou le WF1589T. La famille du SoC ne garantit pas à elle seule un accès root. Le NSPanel Pro utilise des [outils propres au modèle](#notes-par-panneau).
 :::
 
 <span id="stop-unwanted-updates"></span>
@@ -66,21 +92,30 @@ La restauration écrit sur le panneau : contrairement à la sauvegarde, elle né
 1. **Quel panneau ?** Pour un NSPanel Pro 86P ou 120P, utilisez les [outils propres au modèle](#notes-par-panneau) ; `rkdeveloptool` n’est pas la méthode à utiliser dans ce cas. Pour un TPA10 ou un WF1589T, continuez.
 2. **Disposez-vous d’une sauvegarde vérifiée**, avec la taille de chaque fichier comparée à la valeur de `blockdev --getsize64` ? Sinon, arrêtez-vous et effectuez-en une d’abord. Suivez les étapes de sauvegarde en lecture seule ci-dessus.
 3. **Android démarre-t-il encore ?** Si oui et que vous pouvez vous connecter via ADB réseau, utilisez la procédure prise en charge en mode Loader ci-dessous : `adb reboot loader`, confirmez `Loader` avec `rkdeveloptool ld`, restaurez par nom de partition avec `wlx`, puis redémarrez avec `rd`.
-4. **Si Android ne démarre pas**, Maskrom permettra toujours d’énumérer l’appareil, mais l’écriture depuis Maskrom nécessite un MiniLoader vérifié, propre au modèle et à la mémoire. Aucun panneau documenté ici n’en possède. Limitez Maskrom à l’observation : exécutez `ld` pour confirmer le mode et n’exécutez pas `db`, `wl`, `wlx`, `gpt`, `ul` ou `ef`. Une procédure d’écriture depuis Maskrom sort du cadre de ce guide, même avec un chargeur validé sur un appareil de réserve.
+4. **Si Android ne démarre pas**, arrêtez-vous. L’accès au mode Maskrom par le matériel reste à vérifier sur le TPA10 et le WF1589T. Ce guide ne donne donc aucune procédure pour activer ce mode. Un appareil déjà en mode Maskrom apparaît dans la liste de `rkdeveloptool ld`. Toute écriture depuis ce mode nécessite un MiniLoader vérifié pour le modèle et la mémoire de l’appareil. Aucun panneau documenté ici ne dispose d’un tel fichier. Limitez-vous à l’observation. Exécutez `ld` pour confirmer le mode et n’exécutez pas `db`, `wl`, `wlx`, `gpt`, `ul` ou `ef`. L’écriture en mode Maskrom sort du cadre de ce guide, même avec un chargeur validé sur un appareil de réserve.
 
 **Android démarre et vous pouvez vous connecter via ADB réseau.** Passez en mode Loader via cette connexion, puis réécrivez la partition via USB.
 
 ```bash
-adb -s $IP:5555 reboot loader       # software entry — no buttons
-rkdeveloptool ld                     # expect: <id>  Loader
-rkdeveloptool wlx boot boot.img      # restore a partition by name
-rkdeveloptool rd                     # reboot
+adb -s "$IP:5555" reboot loader     # software entry — no buttons
+rkdeveloptool ld                     # expect exactly one line: <id>  Loader
 ```
 
-**Le panneau ne démarre pas.** Arrêtez-vous ici. Le mode Maskrom de Rockchip permet toujours d’énumérer un appareil, mais l’écriture depuis Maskrom nécessite d’abord un MiniLoader valide, propre au modèle et à la mémoire, et ce fichier n’a pas encore été obtenu ni testé en restauration pour ces panneaux :
+Poursuivez uniquement si `ld` affiche un seul appareil, que cet appareil est bien ce panneau et qu’il est en mode `Loader`. Confirmez aussi le nom de la partition et vérifiez que l’image correspond à la sauvegarde vérifiée de cette partition sur ce même panneau. Redémarrez uniquement si l’écriture réussit. Si elle échoue, laissez le panneau en mode Loader et réessayez avec la même image.
 
 ```bash
-# after entering the model-specific hardware mode, observation only:
+if rkdeveloptool wlx boot boot.img; then   # restore a partition by name
+  rkdeveloptool rd                          # reboot only after a successful write
+else
+  echo "the write failed; the panel stays in Loader mode: do not reboot it, retry with the same image"
+  false
+fi
+```
+
+**Le panneau ne démarre pas.** Arrêtez-vous ici. La méthode d’entrée en mode Maskrom reste à vérifier sur le TPA10 et le WF1589T. Si un panneau est déjà dans ce mode, `rkdeveloptool ld` permet de le voir dans la liste. Toute écriture en mode Maskrom nécessite d’abord un MiniLoader valide pour le modèle et la mémoire de l’appareil. Pour ces panneaux, ce fichier reste à obtenir et à tester lors d’une restauration.
+
+```bash
+# only for a device already in Maskrom; observation only:
 rkdeveloptool ld                     # expect: <id>  Maskrom
 # Do not run `db`, `wl`, `wlx`, `gpt`, `ul` or `ef` without a verified MiniLoader and recovery plan.
 ```

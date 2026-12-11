@@ -5,7 +5,7 @@ description: Vanliga problem med väggpaneler och var du börjar felsöka.
 
 Börja på panelens enhetssida i Home Assistant. Där finns en statussensor och möjlighet att ladda ned diagnostik. Välj **Besök** på enhetssidan för att öppna panelens egen statussida. Rapporten på `/diag` ger svar på de flesta frågorna nedan.
 
-Om du vill se vad panelen gör i realtid kan du öppna fliken **Logs** på statussidan. Den visar panelappens egen logg direkt, med token och lösenord maskerade. Om du vill se loggrader från alla anslutna paneler i samma lista öppnar du **Alla paneler** i sidofältet för Panel Assistant och väljer fliken **Loggar**. Du kan filtrera listan efter panel, källa och lägsta loggnivå. <span lang="en">Those lines appear only once you choose a destination other than Off under **Settings** on the same page, and they are kept in memory only, so a Home Assistant restart clears them.</span>
+Om du vill se vad panelen gör i realtid kan du öppna fliken **Logs** på statussidan. Den visar panelappens egen logg direkt, med token och lösenord maskerade. I Panel Assistant 1.1 kan du se loggrader från alla anslutna paneler i samma lista genom att öppna **Alla paneler** i sidofältet för Panel Assistant och välja fliken **Loggar**. Du kan filtrera listan efter panel, källa (App, System eller Webbläsarens konsol) och lägsta loggnivå. När loggmålet under **Inställningar** på samma sida är Av visar fliken nya rader i realtid bara medan den är öppen. Fliken behåller raderna bara i minnet, så de försvinner när Home Assistant startas om. Ett loggmål som du väljer kan behålla en egen kopia.
 
 ![Loggfliken i panelens webbgränssnitt visar panelappens logg i realtid, med ett filterfält och knappar för att följa och pausa loggen](/screenshots/ui-logs-dark.png)
 

@@ -20,14 +20,56 @@ De onderstaande opdrachten gelden alleen voor de partitie-indelingen van de TPA1
 
 ## Nu een back-up maken
 
-Lees elke partitie rechtstreeks van het draaiende paneel via het netwerk. Deze stappen schrijven niets naar partities en veranderen de opstartmodus niet. Controleer vooraf of je roottoegang hebt via de gedocumenteerde route met `su 0` en of je met [adb](https://developer.android.com/tools/adb) verbinding kunt maken met het adres van het paneel op TCP-poort 5555. De firmware of de paneelinstelling **ADB uitgeschakeld houden** (**Keep ADB off**) kan netwerk-ADB uitschakelen. Als aan deze voorwaarden is voldaan, heb je voor de back-up geen USB nodig. Stel voor de ADB-opdrachten verderop `IP` in met het adres van je paneel. Vervang daarvoor `192.0.2.10` in `IP='192.0.2.10'` door dat adres. Gebruik daarna dezelfde shell.
+Lees elke partitie rechtstreeks van het draaiende paneel via het netwerk. Deze stappen schrijven niets naar partities en veranderen de opstartmodus niet. Controleer vooraf of je roottoegang hebt via de gedocumenteerde route met `su 0` en of je met [adb](https://developer.android.com/tools/adb) verbinding kunt maken met het adres van het paneel op TCP-poort 5555. De firmware of de paneelinstelling **ADB uitgeschakeld houden** (**Keep ADB off**) kan netwerk-ADB uitschakelen. Als aan deze voorwaarden is voldaan, heb je voor de back-up geen USB nodig. Gebruik voor de opdrachten hieronder dezelfde shell.
 
-Lees de lijst met benoemde partities op het paneel uit. Lees daarna telkens één partitie naar een tijdelijk bestand op de gedeelde opslag. Kopieer dat bestand naar de computer en vergelijk de bestandsgrootte met `blockdev --getsize64` voor de bronpartitie. Verwijder de tijdelijke kopie op het paneel pas nadat je de bestandsgrootte hebt gecontroleerd. Stop na elke mislukte lees- of kopieerstap. Bewaar de gecontroleerde bestanden op een veilige plek.
+```bash
+IP=192.168.1.50         # replace with your panel's IP address
+DIR="backup-$(date +%Y%m%d-%H%M%S)"   # a new folder each run; earlier backups are never touched
+mkdir "$DIR" && cd "$DIR" || exit 1
+adb -s "$IP:5555" shell 'su 0 sh -c "for f in /dev/block/by-name/*; do echo \$(basename \$f) \$(readlink -f \$f); done"' > partitions.txt \
+  || { echo "could not list partitions; stop"; exit 1; }
+tr -d '\r' < partitions.txt > inventory.txt
+[ -s inventory.txt ] || { echo "the partition list is empty; stop"; exit 1; }
+while read -r name dev extra; do
+  case "$name" in ''|*[!A-Za-z0-9_.-]*) echo "bad partition name '$name'; stop"; exit 1 ;; esac
+  case "$dev" in /dev/block/by-name/*|'') echo "$name did not resolve to a block device; stop"; exit 1 ;; esac
+  case "$dev" in /dev/block/*) ;; *) echo "$name resolved to '$dev'; stop"; exit 1 ;; esac
+  [ -z "$extra" ] || { echo "unexpected line for $name; stop"; exit 1; }
+done < inventory.txt || exit 1
+while read -r name dev; do
+  echo "backing up $name ($dev)"
+  size=$(adb -s "$IP:5555" shell "su 0 blockdev --getsize64 $dev" </dev/null) \
+    || { echo "could not read the size of $name; stop"; exit 1; }
+  size=$(printf '%s' "$size" | tr -d '\r\n')
+  case "$size" in ''|*[!0-9]*) echo "could not read the size of $name; stop"; exit 1 ;; esac
+  adb -s "$IP:5555" shell "su 0 sh -c 'rm -f /sdcard/$name.img && dd if=$dev of=/sdcard/$name.img bs=1M 2>/dev/null'" </dev/null \
+    || { echo "reading $name failed; stop"; exit 1; }
+  adb -s "$IP:5555" pull "/sdcard/$name.img" "./$name.img.part" </dev/null \
+    || { rm -f "./$name.img.part"; echo "copying $name failed; the panel copy is kept; stop"; exit 1; }
+  [ "$(wc -c < "./$name.img.part" | tr -d ' ')" = "$size" ] \
+    || { rm -f "./$name.img.part"; echo "$name was not $size bytes; the panel copy is kept; stop"; exit 1; }
+  mv "./$name.img.part" "./$name.img" || exit 1
+  adb -s "$IP:5555" shell "rm /sdcard/$name.img" </dev/null \
+    || echo "note: could not delete /sdcard/$name.img on the panel; $name.img here is complete"
+done < inventory.txt || exit 1
+echo "all $(wc -l < inventory.txt | tr -d ' ') partitions backed up and size-checked in $DIR"
+```
 
-Je kunt daarnaast de eerste 8 MiB van het eMMC-geheugen uitlezen voor informatie over de opstartindeling. Op de TPA10 is het bronapparaat `/dev/block/mmcblk2`, op de WF1589T `/dev/block/mmcblk1`. Het ruwe bestand `idb_head.img` kan geen Rockchip MiniLoader vervangen. Geef het niet door aan `rkdeveloptool db`.
+Bewaar de map op een veilige plek. Lees daarna de eerste 8 MiB van het eMMC-geheugen uit voor aanvullende informatie over de opstartindeling. Het lokale bestand krijgt zijn definitieve naam pas na de controle van de grootte. Lukt het daarna niet om de tijdelijke kopie op het paneel te verwijderen, dan blijft het lokale bestand volledig. Dit ruwe begin van het flashgeheugen is ongeschikt als Rockchip MiniLoader. Geef het niet door aan `rkdeveloptool db`.
+
+```bash
+DISK=/dev/block/mmcblk2   # mmcblk2 on TPA10; mmcblk1 on WF1589T
+adb -s "$IP:5555" shell "su 0 sh -c 'rm -f /sdcard/idb_head.img && dd if=$DISK of=/sdcard/idb_head.img bs=1M count=8 2>/dev/null'" \
+  && adb -s "$IP:5555" pull /sdcard/idb_head.img ./idb_head.img.part \
+  && [ "$(wc -c < ./idb_head.img.part | tr -d ' ')" = 8388608 ] \
+  && mv ./idb_head.img.part ./idb_head.img \
+  || { rm -f ./idb_head.img.part; echo "eMMC head capture failed; the panel copy, if any, is kept"; false; } \
+  && { adb -s "$IP:5555" shell "rm /sdcard/idb_head.img" \
+       || echo "note: could not delete /sdcard/idb_head.img on the panel; idb_head.img here is complete"; }
+```
 
 :::note
-**Wat je hebt opgeslagen.** Elke partitie op naam waarvan het kopiëren is gelukt, waaronder de bootloader (`uboot`, `trust`, `security`), het systeem (`boot`, `recovery`, `super` en de overige partities) en je gegevens (`userdata`, dat erg groot kan zijn). Vergelijk de grootte van elk opgehaald bestand met de grootte die `blockdev --getsize64` voor de bronpartitie aangeeft voordat je de back-up als volledig beschouwt. Deze stappen vereisen de geverifieerde route met `su 0` op de TPA10 of WF1589T. De SoC-familie op zich zegt niets over roottoegang. De NSPanel Pro gebruikt [modelspecifieke hulpprogramma’s](#per-panel-notes).
+**Wat je hebt opgeslagen.** Elke benoemde partitie, met een grootte die is gecontroleerd aan de hand van de waarde van `blockdev --getsize64`. Het gaat om de bootloader (`uboot`, `trust`, `security`), het systeem (`boot`, `recovery`, `super` en de overige partities) en je gegevens (`userdata`, dat erg groot kan zijn). Bij elke uitvoering maakt het script een nieuwe map met datum en tijd. Eerdere back-ups blijven intact. Het script weigert een onvolledige partitielijst of een vermelding die niet naar een blokapparaat verwijst. Het stopt bij de eerste partitie die het niet kan lezen, kopiëren of op grootte controleren. Het lokale bestand met de extensie `.part` krijgt zijn definitieve naam pas als de grootte overeenkomt. Mislukt een stap voor een partitie, dan blijft de kopie op het paneel staan als die er is. Verwijder die kopie uit `/sdcard` nadat je het probleem hebt opgelost. De partitieback-up is pas volledig als het script de laatste regel toont. Deze opdrachten vereisen de geverifieerde route met `su 0` op de TPA10 of WF1589T. De SoC-familie zegt op zichzelf niets over roottoegang. De NSPanel Pro gebruikt [modelspecifieke hulpprogramma’s](#per-panel-notes).
 :::
 
 <a id="stop-unwanted-updates"></a>
@@ -53,26 +95,30 @@ Bij herstel schrijf je naar het paneel. Daarvoor heb je een **USB-kabel naar een
 1. **Welk paneel heb je?** Gebruik voor een NSPanel Pro 86P of 120P de [modelspecifieke hulpprogramma’s](#per-panel-notes). `rkdeveloptool` is voor die modellen niet de juiste route. Ga verder voor een TPA10 of WF1589T.
 2. **Heb je een geverifieerde back-up?** De grootte van elk bestand moet zijn vergeleken met `blockdev --getsize64`. Zo niet, stop dan. Kun je Android nog starten en het paneel via ADB bereiken, maak dan eerst een back-up met de bovenstaande stappen.
 3. **Start Android nog op?** Als Android opstart en je via netwerk-ADB verbinding kunt maken, gebruik je de hieronder beschreven Loader-procedure. Voer `adb reboot loader` uit, bevestig de modus `Loader` met `rkdeveloptool ld`, herstel op partitienaam met `wlx` en start opnieuw op met `rd`.
-4. **Start Android niet op?** Stop met de herstelprocedure. Als het paneel in de modelspecifieke Maskrom-modus komt, kun je met `rkdeveloptool ld` controleren of de computer het ziet. Voor de TPA10 en WF1589T is nog niet bevestigd hoe je die modus via de hardware opent. Voor schrijven is een geverifieerde MiniLoader voor het exacte model en geheugentype nodig. Gebruik hier geen `db`, `wl`, `wlx`, `gpt`, `ul` of `ef`.
+4. **Start Android niet op?** Stop dan. Voor de TPA10 en WF1589T moet nog worden geverifieerd hoe je via de hardware in de Maskrom-modus komt. Daarom bevat deze handleiding geen procedure om die modus te openen. Een apparaat dat al in Maskrom staat, verschijnt in de lijst van `rkdeveloptool ld`. Voor schrijven vanuit Maskrom heb je een geverifieerde MiniLoader voor het exacte model en geheugentype nodig. Voor geen van de hier beschreven panelen is zo’n bestand beschikbaar. Gebruik Maskrom alleen om de modus te controleren met `ld` en voer geen `db`, `wl`, `wlx`, `gpt`, `ul` of `ef` uit. Schrijven vanuit Maskrom valt buiten deze handleiding, ook als een loader op een reservepaneel is gevalideerd.
 
 **Android start op en je kunt verbinding maken via netwerk-ADB.** Schakel via die verbinding over naar de Loader-modus en schrijf de partitie dan terug via USB.
 
 ```bash
-adb -s $IP:5555 reboot loader       # software entry — no buttons
-rkdeveloptool ld                     # expect: <id>  Loader
+adb -s "$IP:5555" reboot loader     # software entry — no buttons
+rkdeveloptool ld                     # expect exactly one line: <id>  Loader
 ```
 
-Controleer dat `rkdeveloptool ld` het juiste paneel in de modus `Loader` toont. Stop als het paneel ontbreekt, een andere modus toont of als je niet zeker bent welk paneel in de lijst staat. Controleer de partitienaam en de bijbehorende back-up voordat je schrijft. Dit voorbeeld herstelt de partitie `boot`.
+Ga alleen verder als `ld` precies één apparaat toont, dat apparaat dit paneel is en de modus `Loader` is. Controleer ook de partitienaam en ga na of het image de geverifieerde back-up van die partitie van ditzelfde paneel is. Start pas opnieuw op nadat het schrijven is gelukt. Als het schrijven mislukt, laat je het paneel in de Loader-modus en probeer je het opnieuw met hetzelfde image.
 
 ```bash
-rkdeveloptool wlx boot boot.img      # restore a partition by name
-rkdeveloptool rd                     # reboot
+if rkdeveloptool wlx boot boot.img; then   # restore a partition by name
+  rkdeveloptool rd                          # reboot only after a successful write
+else
+  echo "the write failed; the panel stays in Loader mode: do not reboot it, retry with the same image"
+  false
+fi
 ```
 
-**Het paneel start niet op.** Stop hier. Als het paneel daadwerkelijk in Maskrom staat, kun je met `rkdeveloptool ld` controleren of het via USB zichtbaar is. Schrijven vereist eerst een geldige MiniLoader voor het exacte model en geheugen. Voor deze panelen is zo’n bestand nog niet gevonden en getest bij herstel.
+**Het paneel start niet op.** Stop hier. Voor de TPA10 en WF1589T moet nog worden geverifieerd hoe je in de Maskrom-modus komt. Staat een paneel al in Maskrom, dan verschijnt het in de lijst van `rkdeveloptool ld`. Voor schrijven vanuit Maskrom heb je eerst een geldige MiniLoader voor het exacte model en geheugentype nodig. Voor deze panelen moet zo’n bestand nog worden gevonden en bij herstel worden getest.
 
 ```bash
-# after entering the model-specific hardware mode, observation only:
+# only for a device already in Maskrom; observation only:
 rkdeveloptool ld                     # expect: <id>  Maskrom
 # Do not run `db`, `wl`, `wlx`, `gpt`, `ul` or `ef` without a verified MiniLoader and recovery plan.
 ```
