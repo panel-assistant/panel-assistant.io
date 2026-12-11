@@ -21,27 +21,41 @@ The commands below are scoped to the rooted TPA10 and WF1589T layouts recorded i
 Read every partition straight off the running panel, over the network. These commands do not write partitions or change boot mode. Before starting, verify root access through the documented `su 0` route and confirm that you can connect to the panel's address with [adb](https://developer.android.com/tools/adb) on TCP port 5555. The firmware or the panel's **Keep ADB off** setting can leave network ADB disabled. With these prerequisites met, the backup needs no USB.
 
 ```bash
-IP=<panel-ip>           # your panel's IP address
-mkdir -p backup && cd backup
-adb -s $IP:5555 shell 'su 0 sh -c "for f in /dev/block/by-name/*; do echo \$(basename \$f) \$(readlink -f \$f); done"' \
-  | while read name dev; do
-      [ -z "$dev" ] && continue
-      echo "backing up $name ($dev)"
-      adb -s $IP:5555 shell "su 0 dd if=$dev of=/sdcard/$name.img bs=1M 2>/dev/null"
-      adb -s $IP:5555 pull /sdcard/$name.img "./$name.img"
-      adb -s $IP:5555 shell "rm /sdcard/$name.img"
-    done
+IP=192.168.1.50         # replace with your panel's IP address
+mkdir -p backup && cd backup || exit 1
+adb -s "$IP:5555" shell 'su 0 sh -c "for f in /dev/block/by-name/*; do echo \$(basename \$f) \$(readlink -f \$f); done"' > partitions.txt \
+  && [ -s partitions.txt ] || { echo "could not list partitions; stop"; exit 1; }
+while read -r name dev; do
+  [ -n "$dev" ] || continue
+  echo "backing up $name ($dev)"
+  rm -f "./$name.img"
+  size=$(adb -s "$IP:5555" shell "su 0 blockdev --getsize64 $dev" </dev/null | tr -d '\r')
+  case "$size" in ''|*[!0-9]*) echo "could not read the size of $name; stop"; exit 1 ;; esac
+  adb -s "$IP:5555" shell "su 0 sh -c 'rm -f /sdcard/$name.img && dd if=$dev of=/sdcard/$name.img bs=1M 2>/dev/null'" </dev/null \
+    || { echo "reading $name failed; stop"; exit 1; }
+  adb -s "$IP:5555" pull "/sdcard/$name.img" "./$name.img" </dev/null \
+    || { echo "copying $name failed; the panel copy is kept; stop"; exit 1; }
+  [ "$(wc -c < "./$name.img" | tr -d ' ')" = "$size" ] \
+    || { rm -f "./$name.img"; echo "$name.img was not $size bytes and was deleted; the panel copy is kept; stop"; exit 1; }
+  adb -s "$IP:5555" shell "rm /sdcard/$name.img" </dev/null
+done < partitions.txt
+echo "every partition backed up and size-checked"
 ```
 
 Keep the folder somewhere safe. Then capture the first 8 MiB of the eMMC as additional boot-layout evidence. This raw flash head is **not** a Rockchip MiniLoader file and must not be passed to `rkdeveloptool db`:
 
 ```bash
-adb -s $IP:5555 shell "su 0 dd if=/dev/block/mmcblk2 of=/sdcard/idb_head.img bs=1M count=8"   # mmcblk2 on TPA10; mmcblk1 on WF1589T
-adb -s $IP:5555 pull /sdcard/idb_head.img ./idb_head.img && adb -s $IP:5555 shell "rm /sdcard/idb_head.img"
+DISK=/dev/block/mmcblk2   # mmcblk2 on TPA10; mmcblk1 on WF1589T
+rm -f ./idb_head.img
+adb -s "$IP:5555" shell "su 0 sh -c 'rm -f /sdcard/idb_head.img && dd if=$DISK of=/sdcard/idb_head.img bs=1M count=8 2>/dev/null'" \
+  && adb -s "$IP:5555" pull /sdcard/idb_head.img ./idb_head.img \
+  && [ "$(wc -c < ./idb_head.img | tr -d ' ')" = 8388608 ] \
+  && adb -s "$IP:5555" shell "rm /sdcard/idb_head.img" \
+  || { rm -f ./idb_head.img; echo "eMMC head capture failed; nothing local was kept, the panel copy, if any, is kept"; }
 ```
 
 :::note
-**What you just saved.** Every named partition that completed successfully: the bootloader (`uboot`, `trust`, `security`), the system (`boot`, `recovery`, `super` and the rest) and your data (`userdata`, which can be very large). Compare every pulled file with `blockdev --getsize64` for its source partition before treating the backup as complete. These commands need the verified `su 0` route on the TPA10 or WF1589T; the SoC family alone does not imply root. The NSPanel Pro uses [model-specific tooling](#per-panel-notes).
+**What you just saved.** Every named partition, each checked against the size `blockdev --getsize64` reports for it: the bootloader (`uboot`, `trust`, `security`), the system (`boot`, `recovery`, `super` and the rest) and your data (`userdata`, which can be very large). The script stops at the first partition it cannot list, read, copy or size-check, and keeps that partition's copy on the panel; delete it from `/sdcard` once you have dealt with the failure. A backup is complete only when the script prints its final line. These commands need the verified `su 0` route on the TPA10 or WF1589T; the SoC family alone does not imply root. The NSPanel Pro uses [model-specific tooling](#per-panel-notes).
 :::
 
 ## Stop unwanted updates
@@ -63,21 +77,23 @@ Restoring writes to the panel, so unlike backup it needs a **USB cable to a comp
 1. **Which panel?** For an NSPanel Pro 86P or 120P, use the [model-specific tooling](#per-panel-notes); `rkdeveloptool` is not the route there. For a TPA10 or WF1589T, continue.
 2. **Do you have a verified backup**, with every file's size compared against `blockdev --getsize64`? If not, stop and take one first. Follow the read-only backup steps above.
 3. **Does Android still boot?** If it does and you can connect over network ADB, use the supported Loader-mode path below: `adb reboot loader`, confirm `Loader` with `rkdeveloptool ld`, restore by partition name with `wlx`, then reboot with `rd`.
-4. **If Android does not boot**, Maskrom will still enumerate the device, but writing from Maskrom needs a verified, model- and memory-specific MiniLoader. No panel documented here has one. Treat Maskrom as observation only: run `ld` to confirm the mode and do not run `db`, `wl`, `wlx`, `gpt`, `ul` or `ef`. A write path from Maskrom is outside what this guide documents, even with a loader proved on a spare.
+4. **If Android does not boot**, stop. Entering Maskrom by hardware has not been verified on the TPA10 or WF1589T, so this guide gives no entry procedure. A device that is already in Maskrom appears to `rkdeveloptool ld`, but writing from Maskrom needs a verified, model- and memory-specific MiniLoader. No panel documented here has one. Treat Maskrom as observation only: run `ld` to confirm the mode and do not run `db`, `wl`, `wlx`, `gpt`, `ul` or `ef`. A write path from Maskrom is outside what this guide documents, even with a loader proved on a spare.
 
 **Android boots and you can connect over network ADB.** Switch to Loader mode over that connection, then write the partition back over USB.
 
 ```bash
-adb -s $IP:5555 reboot loader       # software entry — no buttons
-rkdeveloptool ld                     # expect: <id>  Loader
+adb -s "$IP:5555" reboot loader     # software entry — no buttons
+rkdeveloptool ld                     # expect exactly one device, shown as: <id>  Loader
+# Stop unless ld lists exactly one device, it is this panel, and the mode is Loader.
+# Confirm the partition name and that boot.img is this panel's own backup of that partition.
 rkdeveloptool wlx boot boot.img      # restore a partition by name
 rkdeveloptool rd                     # reboot
 ```
 
-**The panel will not boot.** Stop here. Rockchip Maskrom can still enumerate a device, but writing from Maskrom first requires a valid model- and memory-specific MiniLoader, and that file has not yet been sourced and restore-tested for these panels:
+**The panel will not boot.** Stop here. How to put a TPA10 or WF1589T into Maskrom has not been verified. If a panel is already in Maskrom, `rkdeveloptool ld` lists it, but writing from Maskrom first requires a valid model- and memory-specific MiniLoader, and that file has not yet been sourced and restore-tested for these panels:
 
 ```bash
-# after entering the model-specific hardware mode, observation only:
+# only for a device already in Maskrom; observation only:
 rkdeveloptool ld                     # expect: <id>  Maskrom
 # Do not run `db`, `wl`, `wlx`, `gpt`, `ul` or `ef` without a verified MiniLoader and recovery plan.
 ```
