@@ -1,0 +1,174 @@
+---
+title: Shelly Wall Display X2i
+description: Hardwaredaten zum Shelly Wall Display X2i, einem 6,9-Zoll-Panel mit RK3326-S und Android 11, Codename Jenna, gemessen an einem realen Gerät.
+vendor: Shelly
+model: Wall Display X2i
+soc: RK3326-S
+android: '11'
+screen: 6,9 Zoll, 1440 × 720
+support: Vollständig
+root: Für die Einrichtung ist USB-Debugging erforderlich. Ob es sich freischalten lässt, hängt von der Firmware ab. Root ist dafür nicht nötig.
+webview_ships_with: 'Chromium 131.0.6778.200 mit Firmware 2.5.4'
+webview_can_reach: 'Firmware 2.8.5 führt auf modernen Wall Displays eine WebView-Auswahl ein. Welche neueren WebView-Builds auf dem X2i verfügbar sind, ist ungeprüft.'
+released: '2025-12 (geschätzt)'
+evidence: [bench, mostly-open, firmware, documented]
+sidebar:
+  label: Wall Display X2i
+  order: 4
+---
+
+:::note
+**Das X2i ist das einzige Shelly Wall Display, das hier an echter Hardware untersucht wurde.** Die früheren Messungen stammen von einem einzelnen Gerät aus dem Handel, erst mit Werksfirmware 2.5.4 und dann mit 2.7.4. Während der Entwicklung von Panel Assistant 1.0 wurden weitere Abläufe mit 2.8.2 und 2.8.3 geprüft. Welche das waren, steht im [Abschnitt zur Firmware](#firmware-and-why-the-shipped-version-matters). Die technischen Daten in der Tabelle stammen teils aus diesen Messungen und teils von Shelly. Die Erkenntnisse über Shellys Firmware fließen auch in die Unterstützung des [X1i](/de/hardware/panels/shelly/wall-display-x1i/) und des [XL](/de/hardware/panels/shelly/wall-display-xl/) ein. Das erklärt die [Seite zur Modellreihe](/de/hardware/panels/shelly/#what-the-x2i-means-for-the-rest-of-the-line). Die Hardwaredaten hier gelten ausschließlich für das X2i.
+:::
+
+Das Wall Display X2i mit dem Firmware-Codenamen **Jenna** ist ein 6,9-Zoll-Panel mit 1440×720 Pixeln, einem Rockchip RK3326 (vier Cortex-A35-Kerne), Android 11 und arm64-v8a. Shelly nennt in den technischen Daten die Variante RK3326-S. Der Chip selbst meldet die RK3326-Familie, was damit vereinbar ist. Das X2i gehört zusammen mit X1i, XL, Maverick und Dayna zum modernen OTA-Zweig **WallDisplayV2** und hat Zugriff auf den integrierten AppStore.
+
+Panel Assistant läuft darauf als gewöhnliche Android-App. **Die getestete Einrichtung und die Alltagsfunktionen kommen ohne Root aus.** Dazu zählen Installation, Erteilen der App-Berechtigungen, Sensoren, Helligkeit, die Auswahl als Start-App sowie das vollständige Ausschalten und Aufwecken des Bildschirms. Die [Entwicklungstests mit 2.8.2](#firmware-and-why-the-shipped-version-matters) decken nur die dort genannten Abläufe ab. Mit Root wären einige zusätzliche Funktionen verfügbar. Sie stehen unter [Was dieser Firmware fehlt](#what-this-firmware-does-not-have). Unter den hier dokumentierten Shelly Wall Displays hat das X2i damit die wenigsten Einschränkungen. Nur für dieses Modell ist ein Installationsweg bestätigt.
+
+<a id="also-sold-as"></a>
+
+## Auch bekannt als
+
+Shelly Wall Display X2i, Firmware-Codename Jenna.
+
+|            |                                                                                                                                                                                                                                                                                                                                      |
+| ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| SoC        | RK3326-S laut Shellys Spezifikation. Der Chip meldet die RK3326-Familie mit vier Cortex-A35-Kernen.                                                                                                                                                                                                                                  |
+| Display    | **1440×720**, 6,9 Zoll, 240 dpi                                                                                                                                                                                                                                                                                                      |
+| Android    | 11 (API 30), arm64-v8a, `user`-Build                                                                                                                                                                                                                                                                                                 |
+| WebView    | Werksfirmware 2.5.4 enthält Chromium **131.0.6778.200**. Das liegt über der Mindestanforderung von Panel Assistant. Diese Chromium-Hauptversion erhält keine Sicherheitskorrekturen mehr. Firmware 2.8.5 führt auf modernen Wall Displays eine WebView-Auswahl ein. Welche neueren Builds auf dem X2i verfügbar sind, ist ungeprüft. |
+| Sensoren   | Näherung und Umgebungslicht sind gewöhnliche Android-Sensoren und benötigen keine Berechtigung. **Kein Temperatur- oder Luftfeuchtigkeitssensor.**                                                                                                                                                                                   |
+| Mikrofon   | Integriert. In der Nähe funktionieren Aktivierungswort und Sprachbefehle, aus größerer Entfernung im selben Raum ist die Erfassung schwach.                                                                                                                                                                                          |
+| Relais     | Austauschbare Basis, standardmäßig ein Ausgang, optional zwei. Schalten ohne Root ist bestätigt. Direkte Steuerung durch Panel Assistant ab Panel-App 1.0.1. Siehe [Relais](#relays).                                                                                                                                                |
+| Root       | Nicht erforderlich. Die Einrichtung nutzt USB-Debugging. Siehe die firmwareabhängige [Freischaltung des Entwicklermodus](#unlocking-developer-mode).                                                                                                                                                                                 |
+| Marktstart | Etwa Dezember 2025 (geschätzt). Shelly brachte das X2i um den 22. Dezember 2025 in Europa ohne große Ankündigung auf den Markt. [Bericht zum Marktstart, Notebookcheck, Dezember 2025](https://www.notebookcheck.net/Shelly-quietly-launches-new-Wall-Display-XL-smart-home-hub.1190942.0.html)                                      |
+
+<a id="unlocking-developer-mode"></a>
+
+## Entwicklermodus freischalten
+
+Die folgende versteckte Freischaltung wurde auf einem X2i mit älterer Firmware, darunter 2.5.4, bestätigt. Ob sie verfügbar ist, hängt von der Firmware ab. Laut einem [Besitzerbericht zu 2.8.4](https://github.com/RapierXbox/ShellyElevate/issues/125) öffnet die Tippfolge unter „About Device“ den Entwicklermodus nicht mehr. Der Bericht belegt weder eine dauerhafte Entfernung noch dasselbe Verhalten auf allen Modellen. Falls die Freischaltung nicht verfügbar ist, frage Shelly vor einem Installationsversuch nach dem unterstützten Verfahren für dein genaues Modell und deine Firmware.
+
+Öffne mit einer Firmware, auf der das Verfahren bestätigt ist, **Settings → General → About Device** (Einstellungen → Allgemein → Geräteinformationen) und tippe in dieser Reihenfolge auf die beiden Bezeichnungen:
+
+> **FW Version:**, **Hardware Revision:**, **FW Version:**, **FW Version:**, **Hardware Revision:**, **FW Version:**, **Hardware Revision:**, **Hardware Revision:**
+
+![Geräteinformationen des X2i. Unter „Hardware Information“ stehen Seriennummer, Geräte-ID, numerische Geräte-ID und Hardwarerevision. Die ersten drei Werte sind im Bild unkenntlich gemacht. Darunter stehen unter „Software Information“ FW Version, FW Date, WebView und WebView Version. Die Bezeichnungen „Hardware Revision“ oben und „FW Version“ unten sind umrahmt. Unter den beiden Bereichen stehen der Schalter für Absturzberichte und die Schaltfläche zur Updatesuche.](../../../../../../assets/shelly-x2i-about-device.png)
+
+**Tippe auf die beiden umrahmten Bezeichnungen selbst.** Die Werte rechts daneben und die Überschriften „Hardware Information“ und „Software Information“ sind andere Felder. Auch mit den richtigen Tippzielen hängt die Freischaltung weiterhin von der Firmware ab.
+
+Der Bildschirm kehrt nach wenigen Sekunden ohne Eingabe zur Startansicht zurück. Tippe daher gleichmäßig weiter, ohne nach jedem Tipp zu warten.
+
+Auf der getesteten älteren Firmware erschienen anschließend die Entwickleroptionen und USB-Debugging in den Einstellungen. Über ein USB-A-auf-USB-C-Kabel konnte adb eine Verbindung zum Panel herstellen. **Auf dem Bildschirm musste keine Autorisierungsabfrage bestätigt werden.** Ob die Einrichtung mit neuerer Firmware genauso funktioniert, ist damit nicht belegt.
+
+Für das X2i ist kein Weg bekannt, Netzwerk-ADB ohne Computer einzuschalten. Erst wenn USB-Debugging verfügbar ist, verwende das [Browser-Installationsprogramm](/de/install/install-over-usb/) über USB.
+
+:::caution
+Ein USB-C-auf-USB-C-Kabel **versorgt das Panel nicht mit Strom. Der Computer erkennt darüber auch kein Gerät**. Der Anschluss ist für die Stromversorgung durch einen herkömmlichen USB-Host verdrahtet. Eine USB-C-Quelle schaltet ihre Versorgung daher nicht ein. Verwende ein USB-A-auf-USB-C-Kabel, wie von Shelly angegeben.
+
+**Auch ein Kabel des richtigen Typs kann nur Strom übertragen.** Der Bildschirm leuchtet auch mit einem Kabel ohne Datenleitungen. Beim Test waren fünf Kabel nötig, bis eines funktionierte. Siehe [Ein Panel mit einem Computer verbinden](/de/hardware/panels/shelly/#connecting-a-panel-to-a-computer) auf der Seite zur Modellreihe.
+
+**Bei USB-Stromversorgung bleiben die Relaisanschlüsse inaktiv.** Das Relaisverhalten lässt sich nur mit Netzspannung über die Basis prüfen.
+:::
+
+<a id="installing-panel-assistant"></a>
+
+## Panel Assistant installieren
+
+Das [Browser-Installationsprogramm](/de/install/install-over-usb/) installierte die App auf einem Gerät im Werkszustand über USB ohne Root. Es erteilte die nötigen Berechtigungen, darunter den Zugriff auf Bedienungshilfen, das Ändern der Systemeinstellungen und das Einblenden über anderen Apps. Panel Assistant 1.0 schließt anschließend die Einrichtung auf dem X2i ab:
+
+- **Es erteilt die zusätzliche Berechtigung zum vollständigen Ausschalten des Bildschirms.** Shellys Firmware hält den Bildschirm an, solange das Panel mit Strom versorgt wird. Mit der Berechtigung setzt die App diese Vorgabe bei ausgeschaltetem Bildschirm vorübergehend aus und stellt sie danach wieder her. Panel Assistant erteilt sie bei der Einrichtung und nach jedem Update.
+- **Es stellt Anzeigegröße und Schriftgröße passend zum Bildschirm ein.** So haben das Dashboard und die eigenen Seiten des Panels von Anfang an einen passenden Maßstab.
+- **Es blendet Shellys Bedienelement in der Bildschirmecke aus.** Shellys Firmware würde es sonst über jede App zeichnen. Shellys Oberfläche bleibt erreichbar. Die Launcher-Schaltfläche in der Navigationsleiste von Panel Assistant führt sie zusammen mit den anderen Apps auf.
+- **Es führt durch die Einrichtung des Näherungssensors.** Ein paar Handbewegungen vor dem Panel zeigen dem Sensor, welches Signal Nähe und welches freie Sicht bedeutet. Dadurch kann das Panel beim Winken vor dem Sensor aufwachen.
+
+Beachte vor der Einrichtung folgende Punkte:
+
+- **WLAN musst du selbst einrichten.** Ein fabrikneues Panel ist noch nicht verbunden. Die Einrichtung wird auf dem Bildschirm des Panels fortgesetzt und benötigt eine Verbindung. Verbinde das Panel vor oder nach der Installation in den Einstellungen mit deinem WLAN.
+- **Die Einrichtung versucht, Panel Assistant als Start-App auszuwählen, und überprüft das Ergebnis.** Folge bei Bedarf den verbleibenden Anweisungen in der App-Auswahl. Die Auswahl als Start-App funktioniert ohne Root und bleibt anschließend erhalten. Auch Shellys Überwachung, die normalerweise zur Start-App zurückkehrt, nimmt diese Auswahl nicht zurück.
+
+<a id="screen-off-and-waking"></a>
+
+## Bildschirm ausschalten und aufwecken
+
+Ab Panel Assistant **1.0** schaltet die Panel-App die Hintergrundbeleuchtung des X2i über Shellys lokale Stargate-API vollständig aus. Android bleibt dabei wach, und Root ist nicht erforderlich. Die erste Geste weckt nur das Panel und löst keine Aktion im Dashboard aus. Frühere Versionen konnten nur dimmen.
+
+**Wenn Shellys Passwortschutz aktiv ist**, verlangt die Bildschirm-API Digest-Authentifizierung. Die aktuelle Implementierung nutzt dann stattdessen Androids Bildschirmzeitlimit. Home Assistant kann den Bildschirm auch über diesen Ausweichweg wieder einschalten.
+
+Zum Aufwecken stehen folgende Möglichkeiten zur Verfügung:
+
+- **Berührung.** Eine einzelne Berührung reicht. Zweimaliges Tippen ist nicht nötig.
+- **Winken oder Annähern.** Panel Assistant überwacht den Näherungssensor und weckt das Panel, wenn sich jemand nähert. Dafür muss der Näherungssensor bei der Einrichtung kalibriert werden.
+- **Home Assistant.** Schalte den Bildschirm manuell oder über eine Automation ein.
+
+Bei kalibriertem Näherungssensor kann das Panel wach bleiben, solange jemand in der Nähe ist. Diese Möglichkeiten wurden bei früheren Messungen festgestellt. Die [Entwicklungstests mit 2.8.2](#firmware-and-why-the-shipped-version-matters) decken softwareseitig ausgelöstes Aufwecken und das Wiedereinschalten über Home Assistant ab. Tests mit echter Berührung und Annäherung stehen für diese Firmware noch aus. Das X2i hat weder eine physische Taste noch einen Sperrbildschirm, die nach dem Aufwecken einen weiteren Schritt erfordern.
+
+<a id="sensors"></a>
+
+## Sensoren
+
+Näherung und Umgebungslicht stehen über die normale Android-Sensor-API ohne zusätzliche Berechtigung zur Verfügung. Laut seiner Diagnose las Panel Assistant den Näherungssensor über den Sensortek-Rohdatenpfad `driver_raw16` statt über den Android-Sensor aus. Der Treiber liefert Messwerte auf einer Skala mit mehr als den beiden Zuständen „nah“ und „fern“. Beide Varianten lassen sich als gewöhnliche App ohne besondere Rechte auslesen. Der Näherungssensor ist als Aufwecksensor registriert und liefert auch bei vollständig ausgeschaltetem Bildschirm Werte. So kann eine Handbewegung das Panel aufwecken. Beide Sensoren sind Bauteile der Reihe Sensortek STK3A5x mit derselben I²C-Adresse.
+
+Das X2i hat **keine physischen Tasten**. Die Zuordnung F1–F4 für die Fronttasten des XL gilt bei diesem Modell nicht.
+
+Das X2i hat **keinen Temperatur- oder Luftfeuchtigkeitssensor**. Es liefert daher keine eigenen Raumklimawerte.
+
+<a id="relays"></a>
+
+## Relais
+
+Die Basis des X2i stellt `/sys/class/strelay/relay1` und `relay2` bereit. Beide Dateien sind für alle Benutzer les- und schreibbar. Schreibzugriffe ohne erhöhte Rechte schalteten am getesteten Gerät die Kontakte hörbar. **Direkte Relaissteuerung durch Panel Assistant ist ab Panel-App 1.0.1 verfügbar.** Dazu muss das ausgewählte Profil den Steuerpfad vorgeben, und die laufende App muss die Dateien als gewöhnliche App lesen und schreiben können. Für andere Shelly-Modelle ist die Relaissteuerung damit nicht generell belegt.
+
+Für diesen am X2i gemessenen Steuerpfad gelten zwei Bedingungen:
+
+- Bei Stromversorgung über USB bleiben die Relais inaktiv. Sie brauchen Netzspannung über die Basis.
+- Das Schreiben ohne erhöhte Rechte funktioniert, weil SELinux in dieser Firmware im Modus „permissive“ läuft. Würde eine künftige Firmware die SELinux-Regeln durchsetzen, wäre das Schreiben unabhängig von den Dateiberechtigungen gesperrt.
+
+Die Relaissteuerung erscheint in Home Assistant, wenn das Profil und die laufende Firmware des Panels sie unterstützen.
+
+<a id="what-this-firmware-does-not-have"></a>
+
+## Was dieser Firmware fehlt
+
+- **Keine Übersicht der letzten Apps.** Die Firmware ignoriert die entsprechende Android-Taste, und die Aktion der Bedienungshilfen zum Anzeigen der letzten Apps bleibt ebenfalls wirkungslos. Beide Aktionen wurden jeweils mit einer gewöhnlichen App und mit den Einstellungen im Vordergrund getestet. Das System meldet, dass das Verzeichnis für die zuletzt verwendeten Aufgaben fehlt. Daher lässt sich die App-Übersicht auf keinem dieser Wege öffnen. Panel Assistant bietet auf diesem Panel „Zurück“ und „Startbildschirm“ an.
+- **Keine Kamera.** Die Firmware deklariert Kamerafunktionen, obwohl keine Kamera verbaut ist. Android listet keine Kamera auf. Auch das Profil deklariert keine, deshalb zeigt Panel Assistant hier keine Kamera an.
+- **Kein Root.** Es gibt kein `su` und keinen Weg, über die Shell Root-Rechte zu erhalten. Panel Assistant kann die App trotzdem ohne Root installieren und aktualisieren. Auch Einrichtung und Alltagsbetrieb kommen ohne Root aus. Einige Funktionen bleiben unverfügbar, etwa der Neustart des Panels oder der Wechsel zurück zum Hersteller-Launcher vom Panel aus. Ab Android 11 kann der aktivierte Bedienungshilfedienst auch ohne Root Bildschirmfotos erstellen und Berührungen auslösen. Ferngesteuerte Berührungen bleiben von den Sicherheitseinstellungen abhängig. Für die integrierten Relais gelten die oben beschriebenen eigenen Bedingungen.
+
+<a id="firmware-and-why-the-shipped-version-matters"></a>
+
+## Firmware und Bedeutung der ausgelieferten Version
+
+Das untersuchte Gerät wurde mit Firmware **2.5.4** ausgeliefert und später auf **2.7.4** aktualisiert. Weitere Messungen fanden mit **2.8.2** und **2.8.3** statt. Das Update auf 2.7.4 änderte die Geräteverwaltung. Panel Assistant lief dabei weiter.
+
+- Auf 2.5.4 gibt es **weder einen Geräteinhaber noch einen Geräteadministrator**.
+- **2.7.4 richtet Shellys Launcher als Geräteinhaber ein.** Auf dem untersuchten Gerät blieb Panel Assistant als Start-App ausgewählt, lief weiter und blieb in Home Assistant online. Der Geräteinhaber schränkt andere Apps nicht ein. Ab Firmware 2.7.4 schützt Shelly den Launcher vor dem Deaktivieren mit den üblichen Android-Paketbefehlen.
+- **2.8.3 behält denselben Geräteinhaber ohne Einschränkungen bei.** Die Dateien zur Geräteverwaltung sind gegenüber 2.7.4 unverändert. Shellys Launcher verhindert weder die Installation anderer Apps noch adb oder die Nutzung eines Bedienungshilfedienstes. Am **2026-10-15** gelang mit 2.8.3 eine Neuinstallation einer Vorabversion von Panel Assistant 1.0 über den Netzwerk-Installationsweg in Home Assistant. Danach zeigte das Panel sein Home-Assistant-Dashboard an.
+
+Beim Abruf am **2026-10-12** boten beide Firmwarezweige die **stabile Version 2.8.3** mit Build `20261012-141904/2.8.3-48174502c` an. Eine Betaversion wurde nicht angeboten. Am **2026-10-13** wurde ein X2i mit **2.8.3**, Build `20261012-141904/2.8.3-48174502c`, mit einem signierten Build während der Entwicklung von Panel Assistant **1.0** geprüft. Das Firmwareupdate des Herstellers ließ die App-Einstellungen, die Auswahl der Start-App und die Verbindung zu Home Assistant intakt. Die folgenden Abläufe wurden auch mit 2.8.2, Build `20261008-101206/2.8.2-7bb488885`, geprüft:
+
+- **Einstellungen wiederherstellen.** 84 unterstützte Einstellungen wurden wiederhergestellt. Das Unterdrücken des Starttons und Netzwerk-ADB waren ausdrücklich unverfügbar und wurden übersprungen. Die Wiederherstellung meldete weder einen Fehler beim Einspielen noch beim Zurücksetzen. Nach dem Herstellerupdate wurde die Wiederherstellung auf 2.8.3 tatsächlich ausgeführt und geprüft.
+- **Aktualisierung über Panel Assistant, nur auf 2.8.2.** Ein normales Update der vorhandenen Installation über Home Assistant gelang nach Bestätigung der Android-Abfrage „Installieren“. Die App behielt ihre Einstellungen und blieb die Start-App. Home Assistant meldete danach einen fehlerfreien Zustand. Neustart, Zurücksetzen und Deinstallation waren dafür nicht erforderlich. Dieser Weg ist für 2.8.3 noch nicht geprüft.
+- **Helligkeit beim Starten und nach einem Neustart.** Die eingestellte Helligkeit blieb beim Start und beim Neustart erhalten. Nach Ausschalten per API und softwareseitig ausgelöstem Aufwecken stimmte die Helligkeit nach 5 und 30 Sekunden. Überschnitten sich Helligkeitsbefehle, galt der neueste. Die erste softwareseitig ausgelöste Geste wurde abgefangen und öffnete somit nicht das darunterliegende Dashboard-Menü.
+- **Bildschirmsteuerung.** Ohne Shelly-Authentifizierung ließ sich der Bildschirm per API ausschalten. Bei aktivem Passwortschutz diente der Android-Ruhezustand als Ausweichweg. Home Assistant schaltete den Bildschirm wieder ein, nachdem der Passwortschutz entfernt worden war. Ein softwareseitig ausgelöster Tipp weckte das schlafende Panel in diesem Test nicht. Das Aufwecken durch echte Berührung bei aktivem Passwortschutz ist noch ungeprüft.
+
+Diese Tests decken nur die genannten Abläufe ab. Die Korrekturen für die Bildschirmsteuerung wurden mit 1.0 veröffentlicht. Eine vollständige Kompatibilität mit einer der beiden Firmwareversionen ist damit nicht belegt. Tests mit tatsächlicher Fingerberührung sowie Messpaare für nah und fern und Messungen des Umgebungslichts stehen noch aus. Der Näherungssensortreiber funktionierte, der Sensor musste aber noch kalibriert werden. Gib bei einer Problemmeldung nach einem Update deine Firmwareversion an.
+
+Seit Version **2.8.0** bieten moderne Modelle **Uninstall all updates** (Alle Updates deinstallieren) an, um zur ausgelieferten Version der Hersteller-App zurückzukehren. Dieses Gerät wurde mit Version 2.5.4 ausgeliefert, also vor 2.6.2. Laut Shelly wird es bei diesem Vorgang daher auch auf die Werkseinstellungen zurückgesetzt. Sichere vorher die Einstellungen von Panel Assistant und Shelly getrennt. Keine dieser Sicherungen ist ein vollständiges Android-Wiederherstellungsabbild. Ob Panel Assistant den Vorgang unverändert übersteht, ist ungeprüft. Die [Wiederherstellungshinweise zur Modellreihe](/de/hardware/panels/shelly/#returning-to-the-shipped-version) erläutern die genauen Grenzen.
+
+Auf der [Seite zur Wall Display-Modellreihe](/de/hardware/panels/shelly/) stehen die OTA-Endpunkte für den Zweig `WallDisplayV2` und der Verlauf der Firmwareversionen.
+
+<a id="lower-level-access"></a>
+
+## Systemnaher Zugriff
+
+Die folgenden Zugriffswege dienen der technischen Einordnung. Panel Assistant benötigt sie nicht.
+
+- `adb reboot loader` versetzt das Panel in den Rockchip-Loader-Modus. Die Partitionstabelle lässt sich dort vollständig auslesen. **Auslesevorgänge jenseits der ersten 32 MiB liefern unbemerkt Fülldaten und melden trotzdem Erfolg.** Auf diesem Weg lassen sich daher keine verlässlichen vollständigen Partitionsabbilder erstellen. Prüfe die ausgelesenen Daten selbst und verlasse dich nicht auf den Exit-Status.
+- Der Maskrom-Modus weist einen unsignierten Loader ab. Das Boot-ROM erzwingt eine Signatur.
+- Der Bootloader meldet, dass er sicher und gesperrt ist, setzt Android Verified Boot aber nicht durch. Der Root-Ansatz aus der Community verwendet deshalb ein modifiziertes Boot-Image, ohne den Bootloader zu entsperren. Dabei wird die verwendete Boot-Partition überschrieben. Es gibt kein Herstellerabbild, mit dem sie wiederhergestellt werden könnte. Der Eingriff lässt sich daher nicht rückgängig machen.
+
+<a id="source"></a>
+
+## Quelle
+
+[Shelly-Wissensdatenbank zum Wall Display X2i](https://kb.shelly.cloud/knowledge-base/shelly-wall-display-x2i).
