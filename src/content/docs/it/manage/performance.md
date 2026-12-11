@@ -7,23 +7,23 @@ sourceCommit: 396e908e6370b88a9fd555abcb67b0816c4cd6f4
 Un pannello Android economico può sembrare lento, scattare durante lo scorrimento, diventare vuoto o smettere di aggiornarsi anche se la stessa plancia funziona bene su telefono o computer. Parti dal lavoro che Home Assistant invia al pannello, poi misura ciò che resta dei limiti della plancia e dell'hardware prima di presumere che il pannello debba essere sostituito.
 
 :::tip
-Una causa comune è il numero di stati e aggiornamenti delle entità Home Assistant che raggiungono la plancia. [La gara](/it/manage/drag-race/) ne mostra il costo su due pannelli identici, filmati affiancati. Un'installazione grande può costringere un pannello poco potente a elaborare migliaia di entità che non visualizza mai. Con il [renderer integrato](/it/manage/built-in-renderer/), il primo rimedio da provare è il filtro entità.
+Una causa comune è il numero di stati e aggiornamenti delle entità Home Assistant che raggiungono la plancia. [La gara](/it/manage/drag-race/) confronta due pannelli identici, filmati affiancati, con renderer, motori WebView e sottoscrizioni alle entità diversi. Un'installazione grande può costringere un pannello poco potente a elaborare migliaia di entità che non visualizza mai. Con il [renderer integrato](/it/manage/built-in-renderer/), il primo rimedio da provare è il filtro entità.
 :::
 
 ## Misura prima di modificare qualsiasi cosa
 
-Usa **Visita** nella pagina del dispositivo del pannello in Home Assistant per aprire l'interfaccia web (per esempio `http://<panel-ip>:8888/` con la porta predefinita). Registra la stessa vista della plancia per un periodo simile prima e dopo ogni modifica, così il confronto ha significato.
+**Visita** nella pagina del dispositivo in Home Assistant normalmente apre il pannello nella barra laterale di Panel Assistant. Se puoi raggiungere il pannello direttamente, puoi anche aprire l'interfaccia web al suo indirizzo configurato (per esempio `http://<panel-ip>:8888/` con la porta predefinita). Apri la scheda **Dashboard** dell'app del pannello e registra la stessa vista per un periodo simile prima e dopo ogni modifica.
 
-- **Reattività della plancia**: latenza reale delle interazioni, interazione più lenta suddivisa in tempo di input, gestore e presentazione, blocco del thread principale, tempo per diventare interattiva e ricaricamenti inattesi del renderer.
-- **Flusso degli stati di Home Assistant**: aggiornamenti di stato al secondo, velocità del payload JSON non compresso, dimensione dell'idratazione iniziale, tempo prima che il thread principale ceda il controllo e le tre entità con il maggior volume totale di payload nell'ultima ora; viene mostrata anche la loro frequenza di aggiornamento.
-- **Prestazioni** e **Processi principali**: CPU, GPU, RAM, frequenza, temperatura e processi più occupati.
+- **Reattività della plancia**: tempo prima che la plancia diventi interattiva e ricaricamenti inattesi del renderer. Quando sono disponibili le misurazioni della WebView, la scheda mostra anche la latenza misurata dei tocchi, l'interazione misurata più lenta suddivisa in tempo di input, gestione e presentazione, e i blocchi del thread principale.
+- **Flusso degli stati di Home Assistant**: aggiornamenti di stato al secondo, velocità del payload JSON non compresso, numero di stati caricati inizialmente e stima del ritardo del thread principale basata su un campione di misurazioni. Se l'apprendimento automatico ha raccolto il traffico per entità, la scheda mostra anche fino a tre entità con il maggior volume totale di dati di stato osservato nell'ultima ora circa, con il numero dei loro aggiornamenti nello stesso periodo.
+- **Prestazioni** e **Processi principali**: CPU, RAM, GPU, frequenza, temperatura e processi più occupati, secondo i dati disponibili sul pannello.
 - **Flusso fotocamera**, su un pannello che offre una fotocamera: sottoscrittori che mantengono aperta la sessione, codificatore usato, frequenza fotogrammi richiesta accanto a quella fornita e bitrate fornito accanto al limite del codificatore. Una frequenza molto inferiore alla richiesta viene riportata senza attribuirne la causa: ritmo di acquisizione in una stanza buia, percorso di codifica e contesa dell'hardware video sono tutti candidati e la scheda non sceglie arbitrariamente. La richiesta non viene mai ridotta in silenzio; quando la sessione non può fornire al flusso la frequenza richiesta, la scheda mostra la richiesta accanto alla frequenza assegnata al codificatore. La scheda non indica deliberatamente un valore CPU, perché una codifica hardware lavora nell'hardware codec e nel compositore oltre che nell'app e nessun singolo processo rappresenta il costo della fotocamera. Leggi il carico complessivo in Prestazioni e Processi principali.
-- **Pagina Entità**: ciò a cui il renderer integrato è attualmente sottoscritto, ciò che l'apprendimento automatico ha trovato e quali regole della plancia richiedono ancora una decisione.
+- Pagina **Entità**, sui pannelli con controlli locali del filtro: ciò a cui il renderer integrato è attualmente sottoscritto, ciò che l'apprendimento automatico ha trovato e quali regole della plancia richiedono ancora una decisione.
 - **Rapporto diagnostico** (`/diag`): rapporto da copiare in una segnalazione quando la causa rimane poco chiara.
 
 Il renderer integrato raccoglie direttamente queste misure del browser e non richiede root né debug WebView. Con un'app plancia separata, l'app del pannello può mostrare CPU del renderer e dati di rendering Android quando root o helper sono disponibili, ma non può misurare la latenza reale delle interazioni di quell'app.
 
-Il valore del thread principale per gli eventi di stato inizia quando viene distribuito un messaggio Home Assistant pertinente e termina quando il browser cede il controllo dopo tutti i gestori e microtask. Include il piccolo costo dell'osservatore dell'app e qualsiasi altro lavoro nello stesso task del messaggio: non viene quindi deliberatamente etichettato come tempo dedicato soltanto a Home Assistant. La velocità del payload è il JSON non compresso elaborato dal frontend, non il traffico di rete compresso.
+La misura del thread principale per gli eventi di stato stima il tempo che passa tra il listener di un messaggio Home Assistant pertinente e una callback pianificata per un'attività successiva. Può includere il lavoro dell'osservatore dell'app del pannello, di altri gestori e microtask, e l'attesa della callback. La velocità dei dati misura il JSON non compresso nei messaggi WebSocket osservati.
 
 Usa il grafico allineato per cercare correlazioni. Picchi delle interazioni coincidenti con molto traffico di stato e occupazione degli eventi di stato indicano la dimensione del flusso. Un gestore lento con flusso tranquillo indica JavaScript della plancia. Ritardo di presentazione e frame di rendering lunghi indicano layout, animazioni, fotocamera o lavoro multimediale. Ricaricamenti ripetuti indicano memoria o instabilità del renderer. Leggi insieme le misure: una singola istantanea CPU non può identificare da sola la causa.
 
@@ -51,7 +51,7 @@ Cerca questo schema quando il pannello segnala carico di sistema periodico su un
 
 Un riavvio reimposta soltanto per un po' l'ambiente che si accumula. La segnalazione collegata contiene una soluzione con root e ADB fornita dal segnalante, che il progetto non ha convalidato indipendentemente. Non applicarla salvo che l'assegnazione ricorsiva esatta compaia una volta nello script del produttore. Qualsiasi riparazione deve prima verificare un backup non vuoto e conservare proprietario, modalità e metadati SELinux. Fermati prima di modificare qualsiasi cosa in caso di corrispondenza inattesa; dopo la modifica annulla se riavvio o verifica falliscono, riporta `/vendor` in sola lettura e controlla sia `zgateway` sia la sua disponibilità in Home Assistant. Un aggiornamento firmware che riscrive `/vendor` rimuove la modifica locale; il difetto ritorna soltanto se il nuovo firmware contiene ancora l'assegnazione. L'ispezione della comunità dei firmware 4.0.12 e 4.6.0 non l'ha trovata.
 
-Questo difetto è distinto da un `zgateway` stabile impegnato in un ciclo su una radio che non risponde. Il sensore di stato Zigbee separa CPU di guard e gateway, evidenze di associazione e cronologia dei riavvii. Avvisa dell'assegnazione ricorsiva esatta ma non modifica direttamente gli script del produttore. Un gateway configurato che esplicitamente non si è associato a una rete e rimane sopra il 50% di un core per cinque campioni di un minuto dopo il periodo di grazia di 15 minuti viene spento e contenuto automaticamente; un router associato con CPU elevata genera soltanto un avviso.
+Il difetto è distinto da un processo `zgateway` stabile che continua a interrogare una radio che non risponde. Il sensore di stato Zigbee del pannello distingue la CPU usata dal watchdog e dal gateway, le evidenze di adesione alla rete e la cronologia dei riavvii. Segnala l'assegnazione ricorsiva specifica senza modificare gli script del produttore. Dopo un periodo di tolleranza di 15 minuti, l'app può tentare di contenere il problema se è configurata per eseguire il gateway, ne riconosce la struttura e sa se ha aderito alla rete. Se il gateway non ha aderito alla rete, cinque misurazioni consecutive oltre il 50% di un core per il watchdog o il gateway fanno partire il tentativo. Normalmente le misurazioni sono distanziate di un minuto. Per un router che ha aderito alla rete, un uso elevato e prolungato della CPU da solo genera soltanto un avviso. Riavvii ripetuti del gateway possono far partire un tentativo di contenimento anche se il gateway ha aderito alla rete. Il sensore indica se il tentativo è riuscito.
 
 ## Rimedi, in ordine di impatto
 
@@ -59,9 +59,9 @@ Questo difetto è distinto da un `zgateway` stabile impegnato in un ciclo su una
 
 Il frontend Home Assistant si sottoscrive normalmente allo stato di ogni entità visibile all'utente connesso. Il pannello deve ricevere ed elaborare tutti quegli stati anche quando la plancia ne usa soltanto pochi. Il renderer integrato può aggiungere l'insieme appreso della plancia alla sottoscrizione, così Home Assistant filtra il flusso prima di serializzarlo e inviarlo. Il pannello mantiene la normale connessione autenticata a Home Assistant; non sono coinvolti proxy o server aggiuntivi.
 
-Il filtro entità si applica soltanto al renderer integrato. La configurazione guidata chiede se attivarlo prima del primo caricamento; su un pannello già configurato:
+Il filtro delle entità si applica solo al renderer integrato. Sui pannelli con controlli locali del filtro, la configurazione guidata chiede se attivarlo prima del primo caricamento della plancia. Su un pannello già configurato che dispone ancora di quei controlli:
 
-1. Usa **Visita** nella pagina del dispositivo del pannello in Home Assistant, poi apri **Configura**, quindi **Dashboard**, seleziona **Renderer integrato (ha-paneld)** e attiva **Filtro entità**.
+1. Apri la pagina **Configura** del pannello e trova la sezione **Dashboard**. In **App della plancia**, seleziona **Renderer integrato (Panel Assistant)** e attiva **Filtro entità**.
 2. Apri la scheda **Entità** e seleziona **Esegui ora la scansione della plancia**.
 3. Visita ogni scheda della plancia e usa controlli, finestre a comparsa e contenuti condizionali, così le dipendenze durante l'esecuzione possono essere osservate.
 4. Controlla le entità attuali, suggerite ed escluse. Fissa tutto ciò che serve indirettamente a una scheda personalizzata o a un modello.
@@ -72,11 +72,13 @@ L'apprendimento automatico non può dimostrare ogni dipendenza di una scheda per
 
 Se vecchie evidenze apprese o scelte manuali non descrivono più la plancia, usa **Reimposta dati appresi** nella pagina Entità. Dopo la conferma cancella appartenenza appresa, elementi fissati, esclusioni e decisioni di sicurezza ignorate, conserva il filtro attivo noto come funzionante e avvia una nuova scansione. Il filtro rimane come alternativa mentre il candidato viene ricostruito.
 
+Nelle build di sviluppo dell'integrazione Panel Assistant 1.1 che offrono **Tutti i pannelli → Filtro delle entità**, usa questa opzione per esaminare i risultati dell'analisi della plancia e salvare le scelte sul server. Una scelta salvata qui non viene applicata al filtro attivo del pannello.
+
 ### 2. Alleggerire la plancia stessa
 
 - Dividi una plancia densa in viste mirate ed evita di caricare schede che il pannello non richiede mai.
 - Preferisci schede integrate quando una scheda personalizzata anima continuamente, costruisce un albero del documento grande o esegue spesso JavaScript.
-- Osserva elaborazione delle interazioni, frame di animazione lunghi e ricaricamenti del renderer. Se una vista li domina, semplificala oppure usa `button.<panel>_reload` come recupero temporaneo mentre trovi la scheda costosa.
+- Osserva l'elaborazione delle interazioni, i frame di animazione lunghi e i ricaricamenti del renderer. Se una vista è responsabile della maggior parte dei rallentamenti, semplificala o usa il pulsante di ricaricamento del pannello per ripristinare temporaneamente la plancia mentre cerchi la scheda che pesa sulle prestazioni. Se l'entità nativa di ricaricamento è disponibile in Home Assistant, il suo ID può essere simile a `button.<panel>_reload`.
 - Prova separatamente schede di telecamere e grafici. Decodifica, interrogazioni della cronologia e rendering possono dominare anche quando il filtro funziona correttamente.
 
 ### 3. Ridurre gli aggiornamenti inutili alla sorgente
@@ -91,8 +93,8 @@ I pannelli PX30 e RK3566 possono eseguire bene una plancia mirata, ma hanno pres
 
 ## Lista di controllo
 
-- [ ] Il renderer integrato è selezionato ovunque non servano notifiche native
-- [ ] Il filtro automatico è attivo, analizzato, esaminato e applicato esplicitamente
+- [ ] Il renderer risponde alle esigenze della plancia, comprese le notifiche push Android dell'app Companion se servono
+- [ ] Sui pannelli con filtro locale, il filtro automatico delle entità è attivo, la plancia è stata analizzata e il filtro è stato esaminato e applicato esplicitamente
 - [ ] Ogni scheda, finestra a comparsa e percorso condizionale è stato usato durante l'apprendimento
 - [ ] Le dipendenze di schede personalizzate e modelli sono fissate o altrimenti considerate
 - [ ] I controlli del filtro sono stati risolti deliberatamente, non ignorati per errore
@@ -101,7 +103,7 @@ I pannelli PX30 e RK3566 possono eseguire bene una plancia mirata, ma hanno pres
 - [ ] Schede pesanti, flussi video e grafici sono stati provati separatamente
 - [ ] Le entità necessarie ad alta frequenza sono state regolate alla sorgente dove appropriato
 - [ ] Su uno stack Zigbee NSPanel Pro originale è stato controllato `guard_process.sh`
-- [ ] Ricaricamento e disattivazione del filtro sono stati provati entrambi come percorsi di recupero
+- [ ] È stato provato il ricaricamento, insieme alla disattivazione del filtro dove sono disponibili i controlli locali
 
 ## Riferimento
 

@@ -7,38 +7,38 @@ A firmware update can leave a vendor app on the panel that relaunches itself on 
 
 ## What it does
 
-For each package you tame, the panel app applies three reversible, privileged actions, and repeats them on every boot:
+The panel app applies three privileged actions in the background. The app waits until first-time setup is complete before applying your selections. On startup, the app reapplies saved selections for eligible packages when root or the root helper is available.
 
 | Step                  | Mechanism                                   | Effect                                                                       |
 | --------------------- | ------------------------------------------- | ---------------------------------------------------------------------------- |
-| Force-stop            | `am force-stop <pkg>`                       | Stops the app now, so its widget disappears immediately.                     |
+| Force-stop            | `am force-stop <pkg>`                       | Stops the app and removes any floating widget it was showing.                |
 | Disable boot relaunch | `pm disable-user --user 0 <pkg>`            | Stops it starting again on the next boot. Reversible with `pm enable <pkg>`. |
 | Block overlays        | `appops set <pkg> SYSTEM_ALERT_WINDOW deny` | Removes its permission to draw a floating window over the dashboard.         |
 
-All three are privileged, so the feature needs **root or the [root helper](https://github.com/panel-assistant/android/blob/main/helper/README.md)**. That means it also works on panels that sandbox root, such as the [Tuya TPA10](/hardware/panels/tuya/tpa10/), where the actions go through the helper's `STOP`, `DISABLE` and `OVERLAY` commands.
+All three are privileged, so the feature needs **root or the [root helper](https://github.com/panel-assistant/android/blob/main/helper/README.md)**. On panels such as the [Tuya TPA10](/hardware/panels/tuya/tpa10/), where the app cannot access root directly, a working helper runs the `STOP`, `DISABLE` and `OVERLAY` commands.
 
 ## Using it
 
-This is managed **on the panel's own web interface**, in the **Install** tab, not from Home Assistant. It is something you do once when setting a panel up or after a firmware update, not something you switch day to day, so it does not belong on a dashboard.
+Manage vendor packages in the **Install** tab on the panel’s own web interface. You might need it when setting up a panel or after a firmware update.
 
-Use **Visit** on the panel's device page in Home Assistant, open **Install**, and find the **Vendor packages** card (for example, `http://<panel-ip>:8888/install` with the default port).
+Open the panel’s address directly, for example `http://<panel-ip>:8888/install` with the default port. **Visit** on the panel’s device page in Home Assistant may open the panel’s web interface or its page in the Panel Assistant sidebar. In the panel’s web interface, open **Install** and find the **Vendor packages** card.
 
 Press **Find a package…** to open a list of the apps on the panel you might want to control, grouped to make the choice easier:
 
-- **Recommended for this panel**: the intrusive firmware apps known for your hardware, which are the safe first choices. On a panel with a known hardware profile, such as the NSPanel Pro, `com.eWeLinkControlPanel` is listed here. Each entry carries **tags** (for example `vendor` for the panel maker's apps, `chipset` for the chip maker's factory and test apps, `overlay`, `boot`) and a short **note** from the profile's author saying what it is and why it is flagged, so you can tell a Sonoff overlay app from a harmless Rockchip test app left in the image.
+- **Recommended for this panel**: firmware apps flagged by the hardware profile. The NSPanel Pro profile includes `com.eWeLinkControlPanel`, which appears when installed and eligible. Each entry carries **tags** (for example `vendor` for the panel maker’s apps, `chipset` for the chip maker’s factory and test apps, `overlay`, or `boot`) and a short **note** from the profile explaining why it is listed.
 - **Other apps**: apps on the panel that are not part of core Android. On a panel without a known profile, this is where to look for vendor add-ons with a launcher entry or overlay permission. If a package is not listed, you can enter its name directly.
-- **Using the most CPU**: whatever is using the most CPU right now. Only tame one you recognise.
+- **Using the most CPU**: packages currently using the most CPU. Protected packages appear for context with no action button. Only tame a package you recognise.
 
-Each entry has a **Tame** button, and you can also type a package name straight into the box if you know it. **Tame** acts immediately, with no separate save, and is reapplied on every boot. A tamed or already disabled package shows **Re-enable** instead, which reverses it. The card itself lists the packages you have selected to tame, each with a Re-enable button.
+Choose **Tame** for an eligible package, or type the package name if you know it. If **Tame all recommended** appears, it selects the eligible recommendations installed on your panel. There’s no separate save. The card lists the selected packages, each with a **Re-enable** button. The picker also offers **Re-enable** for eligible packages that were already disabled.
 
-Nothing is tamed until you press a Tame button. Without root or the helper, the card stays visible but locked, with the missing access explained.
+A fresh setup starts with no packages selected. Without root or the helper, the card stays visible but locked, with the missing access explained. On panel app 1.0.7, if Hardened mode is on and you open the panel’s web address from another device, approve **Tame**, **Tame all recommended** or **Re-enable** on the panel itself.
 
 ## Safety
 
-- **Reversible.** Disabling is undone with **Re-enable** on the card, or by an update of that app or the firmware. Nothing here is destructive: no uninstall and no data wipe.
-- **Critical packages are refused.** The panel app will never stop or disable the system UI, Settings, telephony, the Android framework or itself, even if you name one. Both the app and the privileged helper enforce this, so a typo cannot brick the panel.
-- **Only installed packages you name are touched.** Removing a package the panel app owns from the desired list re-enables it and restores its saved overlay permission. **Re-enable** also reverses taming.
+- **Reversible.** Use **Re-enable** to undo the change. Taming leaves the package installed and its app data intact. App or firmware updates can change which packages are present. When the panel app keeps its settings, it also keeps your selections.
+- **Critical packages are refused.** The app protects the system UI, Settings, telephony, the Android framework and Panel Assistant itself. The root helper also refuses to stop or disable those packages.
+- **Restore keeps saved permissions.** When you re-enable a package the panel app tamed, the app attempts to restore the overlay permission it recorded before taming. It keeps the saved permission if restoration fails so it can try again. If a package was disabled outside the panel app and has no saved overlay permission, **Re-enable** only attempts to enable it.
 
 :::caution
-You are choosing packages to disable, so stick to vendor software you recognise. Disabling something the panel depends on, such as a vendor launcher you actually use or an input method, can leave the panel hard to navigate on its own screen. You can still re-enable it from the **Vendor packages** card, which you reach from Home Assistant with **Visit**, without touching the panel. When in doubt, leave it alone.
+You are choosing packages to disable, so stick to vendor software you recognise. Disabling a vendor launcher you use can leave the panel hard to navigate on its own screen. If you can still reach the panel’s web interface, use **Re-enable** in the **Vendor packages** card. When in doubt, leave the package alone.
 :::

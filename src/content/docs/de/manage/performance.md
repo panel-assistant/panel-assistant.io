@@ -7,23 +7,23 @@ sourceCommit: 396e908e6370b88a9fd555abcb67b0816c4cd6f4
 Ein günstiges Android-Wandpanel kann träge reagieren, beim Scrollen ruckeln, leer werden oder keine Aktualisierungen mehr zeigen, obwohl dasselbe Dashboard auf einem Telefon oder Desktop gut funktioniert. Beginne bei der Arbeit, die Home Assistant an das Panel sendet, und miss danach die verbleibenden Dashboard- und Hardwaregrenzen, bevor du von einem nötigen Austausch ausgehst.
 
 :::tip
-Eine häufige Ursache ist die Anzahl der Home Assistant-Entitätenzustände und Aktualisierungen, die das Dashboard erreichen. [Das Wettrennen](/de/manage/drag-race/) zeigt die Kosten auf zwei identischen, nebeneinander gefilmten Panels. Eine große Installation kann ein leistungsschwaches Panel Tausende Entitäten verarbeiten lassen, die es nie anzeigt. Mit dem [integrierten Renderer](/de/manage/built-in-renderer/) solltest du zuerst den Entitätenfilter versuchen.
+Eine häufige Ursache ist die Anzahl der Home Assistant-Entitätenzustände und Aktualisierungen, die das Dashboard erreichen. [Das Wettrennen](/de/manage/drag-race/) vergleicht zwei identische, nebeneinander gefilmte Panels mit unterschiedlichen Renderern, WebView-Engines und Entitätenabonnements. Eine große Installation kann ein leistungsschwaches Panel Tausende Entitäten verarbeiten lassen, die es nie anzeigt. Mit dem [integrierten Renderer](/de/manage/built-in-renderer/) solltest du zuerst den Entitätenfilter versuchen.
 :::
 
 ## Vor jeder Änderung messen
 
-Wähle auf der Geräteseite des Panels in Home Assistant **Besuchen**, um seine Weboberfläche zu öffnen (zum Beispiel `http://<panel-ip>:8888/` beim Standardport). Zeichne vor und nach jeder Änderung dieselbe Dashboardansicht über einen ähnlichen Zeitraum auf, damit der Vergleich aussagekräftig ist.
+**Besuchen** auf der Geräteseite des Panels in Home Assistant öffnet das Panel normalerweise in der Panel Assistant-Seitenleiste. Kannst du das Panel direkt erreichen, kannst du seine Weboberfläche auch unter der konfigurierten Adresse öffnen (zum Beispiel `http://<panel-ip>:8888/` beim Standardport). Öffne in der Panel-App den Tab **Dashboard** und zeichne vor und nach jeder Änderung dieselbe Dashboardansicht über einen ähnlich langen Zeitraum auf, damit der Vergleich aussagekräftig ist.
 
-- **Reaktionsfähigkeit des Dashboards**: tatsächliche Interaktionslatenz, die langsamste Interaktion aufgeteilt in Eingabe-, Handler- und Darstellungszeit, Blockierung des Hauptthreads, Zeit bis zur Interaktivität und unerwartetes Neuladen des Renderers.
-- **Home Assistant-Zustandsdatenstrom**: Zustandsaktualisierungen pro Sekunde, unkomprimierte JSON-Datenrate, Größe der anfänglichen Befüllung, Zeit bis zur Freigabe des Hauptthreads und die drei Entitäten mit dem größten gesamten Datenvolumen in der letzten Stunde; ihre Aktualisierungsrate wird ebenfalls angezeigt.
-- **Leistung** und **Top-Prozesse**: CPU, GPU, RAM, Taktfrequenz, Temperatur und die aktivsten Prozesse.
+- **Reaktionsfähigkeit des Dashboards**: Zeit bis zur Bedienbarkeit und unerwartete Renderer-Neuladungen. Sind WebView-Messwerte verfügbar, zeigt die Karte außerdem die gemessene Tipp-Latenz, die langsamste gemessene Interaktion aufgeschlüsselt nach Eingabe-, Handler- und Darstellungszeit sowie Blockierungen des Hauptthreads.
+- **Home Assistant-Zustandsdatenstrom**: Zustandsaktualisierungen pro Sekunde, unkomprimierte JSON-Datenrate, Anzahl der anfänglich geladenen Zustände und eine stichprobenbasierte Schätzung der Verzögerung im Hauptthread. Hat das automatische Entitätenlernen den Datenverkehr pro Entität erfasst, zeigt die Karte außerdem bis zu drei Entitäten mit der größten beobachteten Gesamtmenge an Zustandsdaten in etwa der letzten Stunde und die Anzahl ihrer Aktualisierungen im selben Zeitraum.
+- **Leistung** und **Top-Prozesse**: CPU, RAM, GPU, Taktfrequenz, Temperatur und die aktivsten Prozesse, soweit auf dem Panel verfügbar.
 - **Kamerastream**, auf einem Panel mit angebotener Kamera: die Abonnenten, die die Sitzung offenhalten, der verwendete Encoder, angeforderte neben gelieferter Bildrate und gelieferte Bitrate neben der Encodergrenze. Eine deutlich niedrigere Rate als angefordert wird so gemeldet, ohne Ursachenzuweisung: Aufnahmegeschwindigkeit bei wenig Licht, Kodierweg und Konkurrenz um Videohardware sind mögliche Ursachen. Die Karte rät nicht. Die Anforderung wird niemals still verringert. Kann die Sitzung einem Stream die angeforderte Rate nicht liefern, zeigt die Karte die Anforderung neben der an den Encoder gegebenen Rate. Sie nennt bewusst keinen CPU-Wert, denn Hardwarekodierung läuft sowohl in Codec-Hardware und Compositor als auch in der App. Kein einzelner Prozess entspricht den Kamerakosten. Lies die Gesamtlast unter „Leistung“ und „Top-Prozesse“ ab.
-- **Entitätenseite**: was der integrierte Renderer aktuell abonniert, was automatisches Lernen gefunden hat und welche Dashboardregeln noch eine Entscheidung benötigen.
+- Seite **Entitäten**, auf Panels mit lokaler Steuerung des Entitätenfilters: was der integrierte Renderer aktuell abonniert, was automatisches Lernen gefunden hat und welche Dashboardregeln noch eine Entscheidung benötigen.
 - **Diagnosebericht** (`/diag`): ein Bericht zum Einfügen in eine Fehlermeldung, wenn die Ursache unklar bleibt.
 
 Der integrierte Renderer erfasst diese Browsermesswerte direkt und benötigt weder Root noch WebView-Debugging. Bei einer separaten Dashboard-App kann die Panel-App mit Root oder Helper die Renderer-CPU und Android-Darstellungswerte anzeigen, aber nicht die tatsächliche Interaktionslatenz dieser App messen.
 
-Der Hauptthreadwert für Zustandsereignisse beginnt beim Zustellen einer relevanten Home Assistant-Nachricht und endet, wenn der Browser nach allen Handlern und Microtasks den Thread freigibt. Er umfasst die geringen Beobachtungskosten der Panel-App und alle anderen Arbeiten in derselben Nachrichtenaufgabe. Er wird daher bewusst nicht als reine Home Assistant-Verarbeitungszeit bezeichnet. Die Datenrate ist das vom Frontend verarbeitete unkomprimierte JSON, kein komprimierter Netzwerkverkehr.
+Der Hauptthreadwert für Zustandsereignisse schätzt die Zeit zwischen einem Listener für eine relevante Home Assistant-Nachricht und einem Callback, der als spätere Aufgabe eingeplant wurde. Darin können Zeit für den Beobachter der Panel-App, für weitere Handler und Microtasks sowie Wartezeit auf den Callback enthalten sein. Die Datenrate misst das unkomprimierte JSON in den beobachteten WebSocket-Nachrichten.
 
 Suche im zeitlich ausgerichteten Diagramm nach Zusammenhängen. Interaktionsspitzen bei starkem Zustandsverkehr und hoher Zustandsereignis-Belegung deuten auf die Größe des Zustandsstroms. Lange Handlerzeiten bei ruhigem Strom deuten auf Dashboard-JavaScript. Darstellungsverzögerung und lange Rendering-Frames deuten auf Layout, Animation, Kamera oder Medienarbeit. Wiederholtes Neuladen des Renderers deutet auf Speicher- oder Renderer-Instabilität. Lies die Werte gemeinsam. Eine einzelne CPU-Momentaufnahme kann die Ursache nicht bestimmen.
 
@@ -51,7 +51,7 @@ Achte auf dieses Muster, wenn ein sonst untätiges originales NSPanel Pro regelm
 
 Ein Neustart setzt die wachsende Umgebung nur vorübergehend zurück. Das verlinkte Issue enthält eine vom Meldenden bereitgestellte Umgehungslösung mit Root und ADB, die das Projekt nicht unabhängig geprüft hat. Wende sie nur an, wenn die genaue rekursive Zuweisung einmal im Herstellerskript vorkommt. Jede Reparatur muss zuerst eine nicht leere Sicherung prüfen und Eigentümer, Modus sowie SELinux-Metadaten erhalten. Stoppe bei unerwarteten Treffern vor jeder Änderung. Setze nach der Änderung zurück, wenn Neustart oder Prüfung scheitern, hänge `/vendor` wieder schreibgeschützt ein und prüfe sowohl `zgateway` als auch seine Verfügbarkeit in Home Assistant. Ein Firmware-Update, das `/vendor` neu schreibt, entfernt den lokalen Patch. Der Fehler kehrt nur zurück, wenn die neue Firmware die Zuweisung weiterhin enthält. Community-Prüfungen der Firmware 4.0.12 und 4.6.0 fanden sie nicht.
 
-Dieser Fehler unterscheidet sich von einem stabilen `zgateway`, das in einer Warteschleife auf ein nicht antwortendes Funkmodul läuft. Der Zigbee-Zustandssensor des Panels trennt CPU von Guard und Gateway, Beitrittsnachweise und Neustartverlauf. Er warnt vor der genauen rekursiven Zuweisung, bearbeitet Herstellerskripte aber nicht selbst. Ein konfiguriertes Gateway, das ausdrücklich keinem Netzwerk beigetreten ist und nach seiner 15-minütigen Schonfrist bei fünf Messungen im Minutenabstand über 50 % eines Kerns bleibt, wird automatisch ausgeschaltet und begrenzt. Ein beigetretener Router mit hoher CPU löst nur eine Warnung aus.
+Dieser Fehler unterscheidet sich von einem stabilen `zgateway`, das in einer Warteschleife auf ein nicht antwortendes Funkmodul läuft. Der Zigbee-Zustandssensor des Panels unterscheidet die CPU-Auslastung von Wächter und Gateway, die Nachweise des Netzwerkbeitritts und den Neustartverlauf. Er warnt vor der genauen rekursiven Zuweisung, ohne Herstellerskripte zu ändern. Nach einer Schonfrist von 15 Minuten kann die App versuchen einzugreifen, wenn sie für den Betrieb des Gateways konfiguriert ist, dessen Aufbau erkennt und seinen Beitrittsstatus kennt. Bei einem nicht beigetretenen Gateway lösen fünf aufeinanderfolgende Messwerte über 50 % eines CPU-Kerns beim Wächter oder Gateway den Versuch aus. Die Messungen liegen normalerweise eine Minute auseinander. Bei einem beigetretenen Router führt eine dauerhaft hohe CPU-Auslastung allein nur zu einer Warnung. Wiederholte Gateway-Neustarts können auch bei einem beigetretenen Gateway einen Eingriff auslösen. Der Sensor meldet, ob der Eingriff erfolgreich war.
 
 ## Maßnahmen nach Wirkung
 
@@ -59,9 +59,9 @@ Dieser Fehler unterscheidet sich von einem stabilen `zgateway`, das in einer War
 
 Das Home Assistant-Frontend abonniert normalerweise die Zustände jeder für den angemeldeten Benutzer sichtbaren Entität. Das Panel muss sie alle empfangen und verarbeiten, auch wenn sein Dashboard nur wenige nutzt. Der integrierte Renderer kann die gelernte Entitätenmenge des Dashboards zum Abonnement hinzufügen. Home Assistant filtert den Strom dann vor dem Serialisieren und Senden. Das Panel behält seine gewöhnliche authentifizierte Verbindung zu Home Assistant. Es sind weder Proxy noch zusätzlicher Server beteiligt.
 
-Der Entitätenfilter gilt nur für den integrierten Renderer. Die geführte Einrichtung fragt vor dem ersten Laden, ob er eingeschaltet werden soll. Auf einem bereits eingerichteten Panel:
+Der Entitätenfilter gilt nur für den integrierten Renderer. Auf Panels mit lokaler Steuerung des Entitätenfilters fragt die geführte Einrichtung vor dem ersten Laden des Dashboards, ob er eingeschaltet werden soll. Auf einem bereits eingerichteten Panel, das diese Steuerung weiterhin anbietet:
 
-1. Wähle auf der Geräteseite des Panels in Home Assistant **Besuchen**, öffne **Konfiguration**, dann **Dashboard**, wähle **Integrierter Renderer (ha-paneld)** und schalte **Entitätsfilterung** ein.
+1. Öffne auf dem Panel die Seite **Konfiguration** und suche den Abschnitt **Dashboard**. Wähle unter **Dashboard-App** die Option **Integrierter Renderer (Panel Assistant)** und schalte **Entitätsfilterung** ein.
 2. Öffne den Tab **Entitäten** und wähle **Dashboard jetzt scannen**.
 3. Besuche jeden Dashboard-Tab und verwende Steuerelemente, Pop-ups und bedingte Inhalte, damit Laufzeitabhängigkeiten beobachtet werden können.
 4. Prüfe aktuelle, vorgeschlagene und ausgeschlossene Entitäten. Fixiere alles, was benutzerdefinierte Karten oder Vorlagen indirekt benötigen.
@@ -72,11 +72,13 @@ Automatisches Lernen kann nicht jede Abhängigkeit einer benutzerdefinierten Kar
 
 Wenn alte gelernte Nachweise oder manuelle Entscheidungen das Dashboard nicht mehr beschreiben, verwende **Gelernte Daten zurücksetzen** auf der Entitätenseite. Nach deiner Bestätigung werden gelernte Zugehörigkeiten, Fixierungen, Ausschlüsse und ignorierte Sicherheitsentscheidungen gelöscht. Der bewährte aktive Filter bleibt erhalten und ein neuer Scan beginnt. Während der Kandidat neu aufgebaut wird, bleibt der Filter als Rückfalloption bestehen.
 
+In Entwicklungsbuilds der Panel Assistant-Integration 1.1 mit **Alle Panels → Entitätsfilter** kannst du die Dashboard-Ergebnisse prüfen und Entscheidungen auf dem Server speichern. Eine dort gespeicherte Entscheidung wird nicht auf den aktiven Filter eines Panels angewendet.
+
 ### 2. Das Dashboard selbst vereinfachen
 
 - Teile ein dichtes Dashboard in gezielte Ansichten auf und lade keine Karten, die das Panel nie benötigt.
 - Bevorzuge integrierte Karten, wenn eine benutzerdefinierte Karte ständig animiert, einen großen Dokumentbaum aufbaut oder häufig JavaScript ausführt.
-- Beobachte Interaktionsverarbeitung, lange Animationsframes und Renderer-Neuladungen. Dominiert eine Ansicht, vereinfache sie oder verwende `button.<panel>_reload` als vorübergehende Abhilfe, während du die aufwendige Karte suchst.
+- Beobachte Interaktionsverarbeitung, lange Animationsframes und Renderer-Neuladungen. Dominiert eine Ansicht, vereinfache sie oder verwende die Schaltfläche zum Neuladen am Panel als vorübergehende Abhilfe, bis du die aufwendige Karte gefunden hast. Ist die native Entität zum Neuladen in Home Assistant verfügbar, kann ihre ID wie `button.<panel>_reload` aussehen.
 - Teste Kamera- und Diagrammkarten einzeln. Ihre Dekodierung, Verlaufsabfragen und Darstellung können selbst bei korrekt funktionierender Entitätenfilterung dominieren.
 
 ### 3. Unnötige Aktualisierungen an der Quelle reduzieren
@@ -91,8 +93,8 @@ PX30- und RK3566-Panels können ein gezieltes Dashboard gut ausführen, haben ab
 
 ## Checkliste
 
-- [ ] Der integrierte Renderer ist überall ausgewählt, wo native Benachrichtigungen nicht benötigt werden
-- [ ] Automatische Entitätenfilterung ist eingeschaltet, gescannt, geprüft und ausdrücklich angewendet
+- [ ] Der Renderer erfüllt die Anforderungen des Dashboards, einschließlich Android-Push-Benachrichtigungen der Companion-App, falls erforderlich
+- [ ] Auf Panels mit lokalem Filter ist die automatische Entitätenfilterung eingeschaltet, das Dashboard wurde gescannt und der Filter wurde geprüft und ausdrücklich angewendet
 - [ ] Jeder Dashboard-Tab, jedes Pop-up und jeder bedingte Pfad wurde beim Lernen verwendet
 - [ ] Abhängigkeiten von benutzerdefinierten Karten und Vorlagen sind fixiert oder anderweitig berücksichtigt
 - [ ] Entitätenfilter-Prüfungen wurden bewusst geklärt und nicht versehentlich ignoriert
@@ -101,7 +103,7 @@ PX30- und RK3566-Panels können ein gezieltes Dashboard gut ausführen, haben ab
 - [ ] Aufwendige Karten, Kamerastreams und Diagramme wurden einzeln getestet
 - [ ] Benötigte hochfrequente Entitäten wurden gegebenenfalls an der Quelle angepasst
 - [ ] Bei einem originalen NSPanel Pro-Zigbee-Stack wurde `guard_process.sh` geprüft
-- [ ] Neuladen und Ausschalten des Filters wurden beide als Wiederherstellungswege getestet
+- [ ] Neuladen wurde ausprobiert, ebenso das Ausschalten des Filters, sofern eine lokale Steuerung verfügbar ist
 
 ## Referenz
 

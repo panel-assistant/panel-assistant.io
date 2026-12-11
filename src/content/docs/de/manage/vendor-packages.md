@@ -8,38 +8,38 @@ Ein Firmware-Update kann eine Hersteller-App auf dem Panel hinterlassen, die bei
 
 ## Was die Funktion tut
 
-Für jedes Paket, das du bändigst, führt die Panel-App drei rückgängig machbare, privilegierte Aktionen aus und wiederholt sie bei jedem Start:
+Die Panel-App führt drei privilegierte Aktionen im Hintergrund aus. Sie wendet deine Auswahl erst an, wenn die Ersteinrichtung abgeschlossen ist. Beim Start wendet die App gespeicherte Auswahlen für geeignete Pakete erneut an, wenn Root-Zugriff oder der Root-Helper verfügbar ist.
 
 | Schritt                                 | Mechanismus                                 | Wirkung                                                                                  |
 | --------------------------------------- | ------------------------------------------- | ---------------------------------------------------------------------------------------- |
-| Beenden erzwingen                       | `am force-stop <pkg>`                       | Stoppt die App sofort, sodass ihr Widget umgehend verschwindet.                          |
+| Beenden erzwingen                       | `am force-stop <pkg>`                       | Stoppt die App und entfernt ein gegebenenfalls angezeigtes schwebendes Widget.           |
 | Erneuten Start beim Booten deaktivieren | `pm disable-user --user 0 <pkg>`            | Verhindert ihren Start beim nächsten Booten. Mit `pm enable <pkg>` rückgängig zu machen. |
 | Überlagerungen blockieren               | `appops set <pkg> SYSTEM_ALERT_WINDOW deny` | Entzieht die Berechtigung, ein schwebendes Fenster über das Dashboard zu zeichnen.       |
 
-Alle drei Aktionen sind privilegiert. Die Funktion benötigt daher **Root oder den [Root-Helper](https://github.com/panel-assistant/android/blob/main/helper/README.md)**. Sie funktioniert damit auch auf Panels, die Root in einer Sandbox ausführen, etwa dem [Tuya TPA10](/de/hardware/panels/tuya/tpa10/). Dort erfolgen die Aktionen über die Helper-Befehle `STOP`, `DISABLE` und `OVERLAY`.
+Alle drei Aktionen sind privilegiert. Die Funktion benötigt daher **Root oder den [Root-Helper](https://github.com/panel-assistant/android/blob/main/helper/README.md)**. Auf Panels wie dem [Tuya TPA10](/de/hardware/panels/tuya/tpa10/), auf denen die App nicht direkt auf Root zugreifen kann, führt ein funktionsfähiger Helper die Befehle `STOP`, `DISABLE` und `OVERLAY` aus.
 
 ## Verwendung
 
-Die Verwaltung erfolgt **in der eigenen Weboberfläche des Panels**, im Tab **Installation**, nicht in Home Assistant. Das erledigst du einmal bei der Einrichtung eines Panels oder nach einem Firmware-Update, statt es täglich umzuschalten. Daher gehört es nicht auf ein Dashboard.
+Verwalte Herstellerpakete in der eigenen Weboberfläche des Panels im Tab **Installation**. Das kann beim Einrichten des Panels oder nach einem Firmware-Update nötig sein.
 
-Wähle auf der Geräteseite des Panels in Home Assistant **Besuchen**, öffne **Installation** und suche die Karte **Herstellerpakete** (zum Beispiel `http://<panel-ip>:8888/install` beim Standardport).
+Öffne die Adresse des Panels direkt, zum Beispiel `http://<panel-ip>:8888/install` beim Standardport. **Besuchen** auf der Geräteseite des Panels in Home Assistant kann die Weboberfläche des Panels oder seine Seite in der Panel Assistant-Seitenleiste öffnen. Öffne in der Weboberfläche des Panels **Installation** und suche die Karte **Herstellerpakete**.
 
 Drücke **Paket suchen…**, um eine Liste von Apps auf dem Panel zu öffnen, die du möglicherweise steuern möchtest. Sie ist zur leichteren Auswahl gruppiert:
 
-- **Für dieses Panel empfohlen**: die für deine Hardware bekannten aufdringlichen Firmware-Apps als sichere erste Wahl. Auf einem Panel mit bekanntem Hardwareprofil, etwa dem NSPanel Pro, steht hier `com.eWeLinkControlPanel`. Jeder Eintrag trägt **Tags** (zum Beispiel `vendor` für Apps des Panelherstellers, `chipset` für Werks- und Test-Apps des Chipherstellers, `overlay`, `boot`) und eine kurze **Anmerkung** des Profilautors dazu, was es ist und warum es markiert wurde. So kannst du eine Sonoff-Overlay-App von einer harmlosen Rockchip-Test-App im Firmware-Image unterscheiden.
+- **Für dieses Panel empfohlen**: Firmware-Apps, die im Hardwareprofil gekennzeichnet sind. Das NSPanel Pro-Profil enthält `com.eWeLinkControlPanel`. Das Paket erscheint, wenn es installiert ist und eingeschränkt werden kann. Jeder Eintrag hat **Tags** (zum Beispiel `vendor` für Apps des Panelherstellers, `chipset` für Werks- und Test-Apps des Chipherstellers, `overlay` oder `boot`) und einen kurzen **Hinweis** aus dem Profil, warum er aufgeführt ist.
 - **Andere Apps**: Apps auf dem Panel, die nicht zum Kern von Android gehören. Auf einem Panel ohne bekanntes Profil kannst du hier nach Herstellererweiterungen mit einem Launcher-Eintrag oder einer Overlay-Berechtigung suchen. Wenn ein Paket nicht aufgeführt ist, kannst du seinen Namen direkt eingeben.
-- **Höchste CPU-Auslastung**: die Apps, die gerade am meisten CPU verbrauchen. Bändige nur eine App, die du erkennst.
+- **Höchste CPU-Auslastung**: Pakete, die gerade am meisten CPU verbrauchen. Geschützte Pakete werden zur Einordnung angezeigt und haben keine Aktionsschaltfläche. Schränke nur ein Paket ein, das du erkennst.
 
-Jeder Eintrag hat eine Schaltfläche **Einschränken**. Wenn du den Paketnamen kennst, kannst du ihn auch direkt in das Feld eingeben. **Einschränken** wirkt sofort, ohne gesondertes Speichern, und wird bei jedem Start erneut angewendet. Ein gebändigtes oder bereits deaktiviertes Paket zeigt stattdessen **Wieder aktivieren** an, womit du es rückgängig machst. Die Karte selbst listet die Pakete auf, die du zum Einschränken ausgewählt hast, jeweils mit einer Schaltfläche **Wieder aktivieren**.
+Wähle für ein geeignetes Paket **Einschränken** oder gib den Paketnamen ein, wenn du ihn kennst. Wird **Alle empfohlenen einschränken** angezeigt, wählt die Schaltfläche die empfohlenen Pakete aus, die installiert sind und eingeschränkt werden können. Ein separates Speichern ist nicht nötig. Die Karte zeigt die ausgewählten Pakete jeweils mit **Wieder aktivieren**. In der Paketauswahl steht **Wieder aktivieren** auch für geeignete Pakete zur Verfügung, die bereits deaktiviert waren.
 
-Nichts wird gebändigt, bevor du eine Einschränken-Schaltfläche drückst. Ohne Root oder Helper bleibt die Karte sichtbar, aber gesperrt, mit einer Erklärung des fehlenden Zugriffs.
+Bei einer Neueinrichtung sind keine Pakete ausgewählt. Ohne Root-Zugriff oder Helper bleibt die Karte sichtbar, aber gesperrt. Sie erklärt, welcher Zugriff fehlt. Wenn bei Panel-App 1.0.7 der Modus **Hardened** aktiv ist und du die Webadresse des Panels von einem anderen Gerät öffnest, bestätige **Einschränken**, **Alle empfohlenen einschränken** oder **Wieder aktivieren** direkt am Panel.
 
 ## Sicherheit
 
-- **Rückgängig machbar.** Die Deaktivierung wird mit **Wieder aktivieren** auf der Karte oder durch ein Update dieser App oder der Firmware aufgehoben. Hier wird nichts zerstört: keine Deinstallation und keine Datenlöschung.
-- **Kritische Pakete werden abgelehnt.** Die Panel-App stoppt oder deaktiviert niemals die Systemoberfläche, Einstellungen, Telefonie, das Android-Framework oder sich selbst, auch wenn du eines davon angibst. Sowohl die App als auch der privilegierte Helper erzwingen dies, sodass ein Tippfehler das Panel nicht unbrauchbar machen kann.
-- **Nur installierte Pakete, die du angibst, werden berührt.** Wenn du ein von der Panel-App verwaltetes Paket aus der gewünschten Liste entfernst, wird es wieder aktiviert und seine gespeicherte Overlay-Berechtigung wiederhergestellt. Auch **Wieder aktivieren** hebt das Bändigen auf.
+- **Rückgängig machbar.** Verwende **Wieder aktivieren**, um die Änderung rückgängig zu machen. Das Paket bleibt installiert und seine App-Daten bleiben erhalten. App- oder Firmware-Updates können ändern, welche Pakete vorhanden sind. Behält die Panel-App ihre Einstellungen, bleiben auch deine Auswahlen erhalten.
+- **Kritische Pakete werden abgelehnt.** Die App schützt die Systemoberfläche, Einstellungen, Telefonie, das Android-Framework und Panel Assistant selbst. Der Root-Helper lehnt es ebenfalls ab, diese Pakete zu stoppen oder zu deaktivieren.
+- **Gespeicherte Berechtigungen bleiben erhalten.** Wenn du ein von der Panel-App eingeschränktes Paket wieder aktivierst, versucht die App, dessen vor der Einschränkung erfasste Überlagerungsberechtigung wiederherzustellen. Schlägt das fehl, behält sie die gespeicherte Berechtigung für einen weiteren Versuch. Wurde ein Paket außerhalb der Panel-App deaktiviert und ist keine gespeicherte Überlagerungsberechtigung vorhanden, versucht **Wieder aktivieren** nur, das Paket zu aktivieren.
 
 :::caution
-Du wählst Pakete zum Deaktivieren aus. Bleibe daher bei Herstellersoftware, die du erkennst. Wenn du etwas deaktivierst, von dem das Panel abhängt, etwa einen tatsächlich verwendeten Hersteller-Launcher oder eine Eingabemethode, kann die Navigation auf dem eigenen Bildschirm des Panels schwierig werden. Du kannst es weiterhin über die Karte **Herstellerpakete** wieder aktivieren, die du aus Home Assistant mit **Besuchen** erreichst, ohne das Panel zu berühren. Lass es im Zweifel unverändert.
+Du wählst Pakete zum Deaktivieren aus. Bleibe daher bei Herstellersoftware, die du erkennst. Wenn du einen verwendeten Hersteller-Launcher deaktivierst, kann es schwierig werden, das Panel über seinen eigenen Bildschirm zu bedienen. Ist die Weboberfläche des Panels noch erreichbar, verwende **Wieder aktivieren** auf der Karte **Herstellerpakete**. Lass das Paket im Zweifel unverändert.
 :::

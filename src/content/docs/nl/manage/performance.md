@@ -7,23 +7,23 @@ sourceCommit: 396e908e6370b88a9fd555abcb67b0816c4cd6f4
 Een goedkoop Android-wandpaneel kan traag aanvoelen, haperen bij scrollen, leeg worden of niet meer bijwerken, terwijl hetzelfde dashboard goed op een telefoon of computer werkt. Begin bij het werk dat Home Assistant naar het paneel stuurt en meet daarna de resterende dashboard- en hardwarebeperkingen, voordat je aanneemt dat het paneel vervangen moet worden.
 
 :::tip
-Een veelvoorkomende oorzaak is het aantal Home Assistant-entiteitstoestanden en -updates dat het dashboard bereikt. [De snelheidsrace](/nl/manage/drag-race/) toont de kosten daarvan op twee identieke panelen, naast elkaar gefilmd. Een grote installatie kan een zwak paneel duizenden entiteiten laten verwerken die het nooit toont. Met de [ingebouwde renderer](/nl/manage/built-in-renderer/) is entiteitsfiltering de eerste oplossing om te proberen.
+Een veelvoorkomende oorzaak is het aantal Home Assistant-entiteitstoestanden en -updates dat het dashboard bereikt. [De snelheidsrace](/nl/manage/drag-race/) vergelijkt twee identieke panelen die naast elkaar zijn gefilmd, met verschillende renderers, WebView-engines en entiteitsabonnementen. Een grote installatie kan een zwak paneel duizenden entiteiten laten verwerken die het nooit toont. Met de [ingebouwde renderer](/nl/manage/built-in-renderer/) is entiteitsfiltering de eerste oplossing om te proberen.
 :::
 
 ## Meten voordat je iets verandert
 
-Kies **Bezoeken** op de apparaatpagina in Home Assistant om de webinterface te openen (bijvoorbeeld `http://<panel-ip>:8888/` met de standaardpoort). Leg vóór en na elke wijziging dezelfde dashboardweergave gedurende een vergelijkbare periode vast, zodat de vergelijking betekenis heeft.
+Met **Bezoeken** op de apparaatpagina in Home Assistant open je het paneel doorgaans in de Panel Assistant-zijbalk. Kun je het paneel rechtstreeks bereiken, dan kun je de eigen webinterface ook openen op het ingestelde adres (bijvoorbeeld `http://<panel-ip>:8888/` met de standaardpoort). Open het tabblad **Dashboard** van de paneel-app en meet vóór en na elke wijziging gedurende een vergelijkbare periode dezelfde dashboardweergave.
 
-- **Reactiesnelheid dashboard**: werkelijke interactievertraging, de traagste interactie uitgesplitst naar invoer-, afhandelings- en presentatietijd, blokkering van de hoofdthread, tijd tot interactief en onverwachte rendererherladingen.
-- **Home Assistant-statusstream**: toestandsupdates per seconde, de ongecomprimeerde JSON-gegevenssnelheid, de initiële hydratiegrootte, de tijd totdat de hoofdthread ruimte vrijgeeft en de drie grootste bijdragers in het afgelopen uur, gerangschikt naar updatefrequentie en gegevensvolume.
-- **Prestaties** en **Topprocessen**: CPU, GPU, RAM, kloksnelheid, temperatuur en de drukste processen.
+- **Reactiesnelheid dashboard**: tijd tot het dashboard bedienbaar is en onverwachte rendererherladingen. Als er WebView-metingen zijn, toont de kaart ook de gemeten tikvertraging, de traagste gemeten interactie opgesplitst in invoer-, afhandelings- en weergavetijd, en blokkering van de hoofdthread.
+- **Home Assistant-statusstream**: toestandsupdates per seconde, de ongecomprimeerde JSON-gegevenssnelheid, het aantal aanvankelijk geladen toestanden en een schatting van de vertraging op de hoofdthread op basis van steekproeven. Heeft automatisch leren het verkeer per entiteit verzameld, dan toont de kaart ook maximaal drie entiteiten met het grootste waargenomen totale volume aan toestandsgegevens over ongeveer het afgelopen uur, met hun aantal updates in dezelfde periode.
+- **Prestaties** en **Topprocessen**: CPU, RAM, GPU, kloksnelheid, temperatuur en de drukste processen, voor zover beschikbaar op het paneel.
 - **Camerastream**, op een paneel waar een camera wordt aangeboden: abonnees die de sessie openhouden, de gebruikte encoder, de gevraagde naast de geleverde beeldsnelheid en de geleverde bitrate naast de encoderlimiet. Een duidelijk lagere snelheid dan gevraagd wordt als zodanig gemeld, zonder oorzaak: opnametempo in een donkere kamer, het encoderpad en concurrentie om videohardware zijn allemaal kandidaten en de kaart gokt niet. De aanvraag wordt nooit stilzwijgend verlaagd; kan een sessie de gevraagde snelheid niet leveren, dan toont de kaart de aanvraag naast de aan de encoder gegeven snelheid. De kaart noemt bewust geen CPU-cijfer, omdat hardwarecodering in de codec-hardware en compositor én de app draait, en geen enkel proces de camerakosten weergeeft. Lees de totale paneelbelasting bij Prestaties en Topprocessen.
-- **Pagina Entiteiten**: waarop de ingebouwde renderer nu is geabonneerd, wat automatisch leren vond en welke dashboardregels nog een besluit vereisen.
+- Pagina **Entiteiten**, op panelen met lokale bediening voor het entiteitsfilter: waarop de ingebouwde renderer nu is geabonneerd, wat automatisch leren vond en welke dashboardregels nog een besluit vereisen.
 - **Diagnoserapport** (`/diag`): een rapport om in een foutmelding te kopiëren als de oorzaak onduidelijk blijft.
 
 De ingebouwde renderer verzamelt deze browsermetingen rechtstreeks en vereist geen root of WebView-foutopsporing. Bij een afzonderlijke dashboardapp kan de paneel-app met root of helper renderer-CPU en Android-rendercijfers tonen, maar niet de werkelijke interactievertraging van die app meten.
 
-Het cijfer voor toestandsgebeurtenissen op de hoofdthread begint wanneer een relevant Home Assistant-bericht wordt afgehandeld en eindigt wanneer de browser na alle handlers en microtaken ruimte vrijgeeft. Het omvat de kleine waarnemingskosten van de paneel-app en ander werk in dezelfde berichttaak en wordt daarom bewust niet uitsluitend Home Assistant-verwerkingstijd genoemd. De gegevenssnelheid betreft ongecomprimeerde JSON die de frontend verwerkt, geen gecomprimeerd netwerkverkeer.
+De meting van de hoofdthread bij toestandsgebeurtenissen schat de tijd tussen een listener voor een relevant Home Assistant-bericht en een callback die voor een latere taak is ingepland. Die tijd kan bestaan uit werk van de observer van de paneel-app, andere handlers en microtaken, en wachten op de callback. De gegevenssnelheid meet ongecomprimeerde JSON in de waargenomen WebSocket-berichten.
 
 Gebruik de uitgelijnde grafiek om verbanden te zoeken. Interactiepieken tegelijk met zwaar toestandsverkeer en hoge bezetting door toestandsgebeurtenissen wijzen op de omvang van de toestandsstroom. Trage afhandeling bij een rustige stroom wijst op dashboard-JavaScript. Presentatievertraging en lange renderframes wijzen op lay-out, animatie, camera- of mediawerk. Herhaald herladen wijst op geheugen- of rendererinstabiliteit. Lees metingen samen; één CPU-momentopname kan de oorzaak niet alleen vaststellen.
 
@@ -51,7 +51,7 @@ Zoek dit patroon bij periodieke systeembelasting op een verder rustige NSPanel P
 
 Herstarten reset alleen tijdelijk de groeiende omgeving. Het gekoppelde issue bevat een door de melder aangeleverde root- en ADB-oplossing, die het project niet onafhankelijk heeft gevalideerd. Pas die niet toe tenzij de exacte recursieve toewijzing één keer in het fabrieksscript voorkomt. Elke reparatie moet eerst een niet-lege back-up verifiëren en eigenaar, modus en SELinux-metadata behouden. Stop vóór wijzigingen bij een onverwachte overeenkomst; draai terug als herstart of verificatie na de wijziging mislukt, zet `/vendor` weer alleen-lezen en controleer `zgateway` en beschikbaarheid in Home Assistant. Een firmware-update die `/vendor` herschrijft, verwijdert de lokale patch. Het defect keert alleen terug als de nieuwe firmware de toewijzing nog bevat. Gemeenschapsinspectie vond die niet in firmware 4.0.12 en 4.6.0.
 
-Dit defect verschilt van een stabiele `zgateway` die blijft rondlopen tegen een niet-antwoordende radio. De Zigbee-gezondheidssensor scheidt guard- en gateway-CPU, bewijs van netwerkdeelname en herstartgeschiedenis. Hij waarschuwt voor de exacte recursieve toewijzing maar bewerkt geen fabrieksscripts. Een geconfigureerde gateway die expliciet niet aan een netwerk deelneemt en na zijn respijtperiode van 15 minuten vijf monsters van één minuut boven 50% van één kern blijft, wordt automatisch uitgeschakeld en begrensd; een aangesloten router met hoge CPU geeft alleen een waarschuwing.
+Dit defect verschilt van een stabiele `zgateway` die in een lus blijft draaien terwijl de radio niet reageert. De Zigbee-statussensor van het paneel onderscheidt de CPU-belasting van bewaker en gateway, aanwijzingen dat de gateway lid is van het netwerk en de herstartgeschiedenis. De sensor waarschuwt voor de specifieke recursieve toewijzing zonder scripts van de fabrikant te wijzigen. Na de respijtperiode van 15 minuten kan de app ingrijpen als ze is ingesteld om de gateway te draaien, de indeling ervan herkent en weet of de gateway lid is van het netwerk. Bij een gateway die niet is toegetreden starten vijf opeenvolgende metingen boven 50% van één kern bij de bewaker of gateway een poging. De metingen liggen normaal één minuut uit elkaar. Bij een toegetreden router geeft langdurig hoog CPU-gebruik op zichzelf alleen een waarschuwing. Herhaalde herstarts kunnen ook bij een toegetreden gateway tot een poging leiden. De sensor meldt of die is geslaagd.
 
 ## Oplossingen op volgorde van effect
 
@@ -59,9 +59,9 @@ Dit defect verschilt van een stabiele `zgateway` die blijft rondlopen tegen een 
 
 De Home Assistant-frontend abonneert zich normaal op elke entiteit die de aangemelde gebruiker kan zien. Het paneel ontvangt en verwerkt al die toestanden, ook als het dashboard er maar enkele gebruikt. De ingebouwde renderer kan de geleerde dashboardset aan dat abonnement toevoegen, zodat Home Assistant vóór serialisatie en verzending filtert. Het paneel behoudt zijn gewone geauthenticeerde verbinding; er is geen proxy of extra server.
 
-Het entiteitsfilter geldt alleen voor de ingebouwde renderer. Begeleid instellen vraagt vóór de eerste dashboardlading of het aan moet. Op een al ingesteld paneel:
+Het entiteitsfilter geldt alleen voor de ingebouwde renderer. Op panelen met lokale bediening voor het filter vraagt de begeleide installatie vóór het eerste laden van het dashboard of je het wilt inschakelen. Op een al ingesteld paneel dat die bediening nog heeft:
 
-1. Kies **Bezoeken** op de apparaatpagina in Home Assistant, open **Configureren**, dan **Dashboard**, kies **Ingebouwde renderer (ha-paneld)** en zet **Entiteitsfiltering** aan.
+1. Open de pagina **Configureren** van het paneel en zoek de sectie **Dashboard**. Selecteer onder **Dashboard-app** de optie **Ingebouwde renderer (Panel Assistant)** en schakel **Entiteitsfiltering** in.
 2. Open **Entiteiten** en kies **Dashboard nu scannen**.
 3. Bezoek elk dashboardtabblad en gebruik bediening, pop-ups en voorwaardelijke inhoud, zodat runtime-afhankelijkheden kunnen worden waargenomen.
 4. Controleer huidige, voorgestelde en uitgesloten entiteiten. Zet alles vast wat een aangepaste kaart of template indirect nodig heeft.
@@ -72,11 +72,13 @@ Automatisch leren bewijst niet elke afhankelijkheid van een aangepaste kaart of 
 
 Beschrijven oude geleerde gegevens of handmatige keuzes het dashboard niet meer, gebruik dan **Geleerde gegevens resetten** op Entiteiten. Na bevestiging wist dit geleerde lidmaatschappen, vastzettingen, uitsluitingen en genegeerde veiligheidsbesluiten, behoudt het bekende goede actieve filter en start een nieuwe scan. Het filter blijft als terugvaloptie actief terwijl de kandidaat opnieuw wordt opgebouwd.
 
+Gebruik in ontwikkelversies van de Panel Assistant-integratie 1.1 die **Alle panelen → Entiteitsfilter** aanbieden die optie om dashboardbevindingen te bekijken en keuzes op de server op te slaan. Een daar opgeslagen keuze wordt niet toegepast op het actieve filter van een paneel.
+
 ### 2. Het dashboard zelf lichter maken
 
 - Splits een vol dashboard in gerichte weergaven en laad geen kaarten die het paneel nooit nodig heeft.
 - Geef ingebouwde kaarten de voorkeur wanneer een aangepaste kaart voortdurend animeert, een grote documentboom bouwt of vaak JavaScript uitvoert.
-- Volg interactieverwerking, lange animatieframes en herladingen. Overheerst één weergave, vereenvoudig die of gebruik `button.<panel>_reload` tijdelijk voor herstel terwijl je de dure kaart zoekt.
+- Houd de verwerking van interacties, lange animatieframes en rendererherladingen in de gaten. Veroorzaakt één weergave de meeste vertraging, vereenvoudig die dan of gebruik tijdelijk de herlaadknop van het paneel terwijl je de zware kaart opspoort. Is de ingebouwde entiteit voor herladen beschikbaar in Home Assistant, dan kan de ID eruitzien als `button.<panel>_reload`.
 - Test camera- en grafiekkaarten afzonderlijk. Decodering, geschiedenisvragen en tekenen kunnen overheersen, ook als filtering goed werkt.
 
 ### 3. Onnodige updates bij de bron verminderen
@@ -91,8 +93,8 @@ PX30- en RK3566-panelen kunnen een gericht dashboard goed draaien, maar hebben b
 
 ## Controlelijst
 
-- [ ] De ingebouwde renderer is gekozen waar native meldingen niet nodig zijn
-- [ ] Automatische entiteitsfiltering staat aan, is gescand, beoordeeld en expliciet toegepast
+- [ ] De renderer past bij wat het dashboard nodig heeft, inclusief Android-pushmeldingen van de Companion-app indien nodig
+- [ ] Op panelen met lokale filtering is automatische entiteitsfiltering ingeschakeld, is het dashboard gescand en is het filter gecontroleerd en uitdrukkelijk toegepast
 - [ ] Elk dashboardtabblad, elke pop-up en elk voorwaardelijk pad is tijdens leren gebruikt
 - [ ] Afhankelijkheden van aangepaste kaarten en templates zijn vastgezet of anders afgedekt
 - [ ] Entiteitsfiltercontroles zijn bewust opgelost, niet per ongeluk genegeerd
@@ -101,7 +103,7 @@ PX30- en RK3566-panelen kunnen een gericht dashboard goed draaien, maar hebben b
 - [ ] Zware kaarten, camerastreams en grafieken zijn afzonderlijk getest
 - [ ] Benodigde hoogfrequente entiteiten zijn waar passend bij de bron afgesteld
 - [ ] Bij de originele NSPanel Pro-Zigbeesoftware is `guard_process.sh` gecontroleerd
-- [ ] Herladen en het filter uitzetten zijn beide als herstelroute geprobeerd
+- [ ] Herladen is geprobeerd, evenals het uitschakelen van het filter waar lokale bediening beschikbaar is
 
 ## Referentie
 
