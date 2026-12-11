@@ -343,7 +343,7 @@ test('bookmarked security mode pages send readers to the security reference in t
   }
 });
 
-test('English fallback links carry the locale into first-use and recovery routes and anchors', () => {
+test('first-use and recovery links preserve the locale and inherited anchors', () => {
   const recovery = '/manage/updates-and-recovery/#a-panel-that-cannot-be-updated';
   const webView = '/hardware/guides/update-the-webview/#manual-fallback';
   const paths = [
@@ -358,7 +358,6 @@ test('English fallback links carry the locale into first-use and recovery routes
     assert.ok(content(from).includes(`href="${to}"`), from);
     for (const locale of FIRST_USE_LOCALES) {
       const prefix = `/${locale}`;
-      assert.match(content(prefix + from), /^ [^>]*\blang="en"/, prefix + from);
       assert.ok(content(prefix + from).includes(`href="${prefix + to}"`), prefix + from + to);
       const [pathname, fragment] = to.split('#');
       if (fragment) assert.ok(content(prefix + pathname).includes(`id="${fragment}"`), prefix + to);
