@@ -1,7 +1,7 @@
 ---
 sourceCommit: 1969c9acf0faa42c05410c5b96af34f9e6b10eb4
+title: 自定义唤醒词
 description: 训练 microWakeWord 模型，在面板上或通过 Panel Assistant 导入，并进行调优。
-description: 使用 microWakeWord 训练自己的唤醒词、导入面板、部署到多块面板，以及进行调优。
 ---
 
 四个随附唤醒词都是 [microWakeWord](https://github.com/kahrendt/microWakeWord) 模型。面板的[语音助手](/zh-hans/manage/voice-assistant/)也可以使用兼容的量化流式 microWakeWord 模型。本文介绍如何训练模型、准备清单、导入文件并测试结果。
