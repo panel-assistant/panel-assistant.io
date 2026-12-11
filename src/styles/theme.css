@@ -107,6 +107,11 @@ h1#_top {
   letter-spacing: -0.03em;
 }
 
+/* Long CTA labels must be breakable when the inline-flex link computes its width. */
+.sl-markdown-content .sl-link-button > p {
+  overflow-wrap: anywhere;
+}
+
 /* The homepage's trademark note opens the footer: full width, the footer's size and colour. */
 .pa-legal {
   margin-top: 2rem;

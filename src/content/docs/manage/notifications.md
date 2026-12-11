@@ -14,7 +14,7 @@ Send a notification from a Home Assistant automation to a panel and it appears o
 
 On the panel's **Configure** page, open the advanced settings and turn on **Panel notifications** in the System section. The dashboard reloads once.
 
-Each panel has its own notify action in Home Assistant: its name starts with `notify.panel_assistant_`, then the panel's name and a code. To find it, open **Developer tools → Actions** and type `panel_assistant`. The examples below use `notify.panel_assistant_living_room_panel`; use your panel's action in its place.
+Each panel has its own notify action in Home Assistant: its name starts with `notify.panel_assistant_`, then the panel's name and a code. To find it, open **Tools → Actions** and type `panel_assistant`. The examples below use `notify.panel_assistant_living_room_panel`; use your panel's action in its place.
 
 ## How a message appears
 
@@ -24,12 +24,12 @@ How much a message interrupts is set by its interruption level, as on a phone:
 
 | Level              | On the panel                                                |
 | ------------------ | ----------------------------------------------------------- |
-| `passive`, or none | Stays quiet in the Notifications list                       |
+| `passive`, or none | Without buttons, appears only in the Notifications list     |
 | `active`           | A small notice for 5 seconds, or a card if it has a picture |
 | `time-sensitive`   | A card for 10 seconds                                       |
 | `critical`         | A card for 20 seconds, edged in red                         |
 
-A message with buttons is always a card, and it stays on the panel until someone deals with it. Nothing on this page wakes the screen, plays a sound or lights an LED.
+A message with buttons is always a card, and it stays on the panel until someone deals with it. Notifications do not wake the screen or light an LED. With the 1.1 panel app and integration, panels that support notification audio can play a built-in chime for `time-sensitive` and `critical` messages. A valid `push.sound` value can request the same chime at any interruption level, using the panel’s own audio settings.
 
 **Close** puts the card away and leaves the message in the Notifications list. **Dismiss** removes the message from Home Assistant. **View notifications** opens the list.
 

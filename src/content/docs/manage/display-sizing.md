@@ -19,7 +19,7 @@ This needs an approved privileged route: normally the vendor's `su` or the [root
 
 To tune it, open the same dashboard in a desktop browser for reference. Lower the density until the layout matches (more cards fit), then nudge the text size until the text matches. Good values depend on the installation as well as the model: the panel's resolution, how far away people stand and how the dashboard is designed.
 
-Some supported models ship a recommended density, and most of those a text size too. When Panel Assistant sets up such a panel without a privileged route, it applies them once over its ADB connection, and removing the app through Panel Assistant puts the previous values back.
+Some supported models ship a recommended density, and most of those a text size too. When a panel without a privileged route reports recommended values during ADB setup, Panel Assistant tries to apply them over ADB. It records the previous values before changing them and tries to restore them during removal. A failed restore is logged, and removal can still finish.
 
 ## The two controls
 

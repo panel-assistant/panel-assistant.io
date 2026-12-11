@@ -18,7 +18,7 @@ Voice is on by default on a new installation when the panel's device profile dec
 3. Tick each wake word you want the panel to listen for under **Wake words**.
 4. Under **Wake word pipelines**, choose which Assist pipeline each ticked wake word should use.
 
-With the voice assistant off, its microphone leases are released and the satellite entity shows unavailable in Home Assistant. Another enabled feature, such as camera room audio, may still use the microphone.
+With the voice assistant off, its microphone leases are released. When a connected, compatible panel reports that voice is off, the Panel Assistant integration disables its Assist satellite entity in Home Assistant. Another enabled feature, such as camera room audio, may still use the microphone.
 
 ## Wake words and pipelines
 
@@ -66,4 +66,4 @@ The Voice card has a few tuning options beyond the wake word list:
 
 **It wakes but does not understand the command.** Raise **Microphone gain (dB)** a little and try again; this only affects the audio sent for transcription, so it will not make the panel wake more easily by itself. If you are training your own wake word, the panel's log also records near misses with the score they reached, which is the most direct way to see whether a missed wake word was close or nowhere near. See [custom wake words](/manage/custom-wake-words/#testing-and-tuning).
 
-**The satellite entity shows unavailable.** The voice assistant is off, or the panel is not connected to Home Assistant through Panel Assistant. Turn the voice assistant on from the panel's Configure page; it cannot be switched on from Home Assistant.
+**The satellite entity is unavailable or disabled.** Check that the panel is connected to Home Assistant and that **Voice assistant** is on. With version 1.0.0 or later of both the panel app and the integration, re-enabling the Assist satellite entity in Home Assistant can turn voice on at a connected, compatible panel. This works when the integration disabled the entity because voice was off. You can also turn on **Voice assistant** from the panel’s **Configure** page if the option is available there.
