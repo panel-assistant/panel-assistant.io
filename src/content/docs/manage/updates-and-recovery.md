@@ -31,9 +31,9 @@ If Home Assistant also shows **Allow updates on …** for the panel, it can be r
 
 ## What an update protects
 
-Panel Assistant checks the panel before it changes anything and backs up the panel's settings before each update, keeping the last five backups for each panel.
+Panel Assistant checks the panel before it changes anything. Before updating the panel app from Home Assistant, it verifies a backup of the panel's settings. In Panel Assistant 1.0.3, it keeps up to five backups per panel. In Panel Assistant 1.1, it keeps backups by age and also retains up to five of the most recent pre-update snapshots per panel.
 
-Before a change you are unsure about, make a backup yourself: on the panel's web interface, open **Install**, then **Backup**, and keep the downloaded `.hpb` file.
+Before a change you are unsure about, make a backup yourself: on the panel's web interface, open **Install**, then **Backup**, and keep the downloaded file. A passphrase creates an encrypted `.hpb` file. If you explicitly choose an unencrypted backup, you get a `.zip` file.
 
 ## Recovery
 
