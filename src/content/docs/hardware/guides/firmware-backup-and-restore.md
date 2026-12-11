@@ -36,7 +36,9 @@ while read -r name dev extra; do
 done < inventory.txt || exit 1
 while read -r name dev; do
   echo "backing up $name ($dev)"
-  size=$(adb -s "$IP:5555" shell "su 0 blockdev --getsize64 $dev" </dev/null | tr -d '\r')
+  size=$(adb -s "$IP:5555" shell "su 0 blockdev --getsize64 $dev" </dev/null) \
+    || { echo "could not read the size of $name; stop"; exit 1; }
+  size=$(printf '%s' "$size" | tr -d '\r\n')
   case "$size" in ''|*[!0-9]*) echo "could not read the size of $name; stop"; exit 1 ;; esac
   adb -s "$IP:5555" shell "su 0 sh -c 'rm -f /sdcard/$name.img && dd if=$dev of=/sdcard/$name.img bs=1M 2>/dev/null'" </dev/null \
     || { echo "reading $name failed; stop"; exit 1; }
@@ -99,8 +101,12 @@ rkdeveloptool ld                     # expect exactly one line: <id>  Loader
 Stop here unless `ld` lists exactly one device, that device is this panel, and its mode is `Loader`. Also confirm the partition name and that the image is this panel's own verified backup of that partition. Only then write it and reboot:
 
 ```bash
-rkdeveloptool wlx boot boot.img      # restore a partition by name
-rkdeveloptool rd                     # reboot
+if rkdeveloptool wlx boot boot.img; then   # restore a partition by name
+  rkdeveloptool rd                          # reboot only after a successful write
+else
+  echo "the write failed; the panel stays in Loader mode: do not reboot it, retry with the same image"
+  false
+fi
 ```
 
 **The panel will not boot.** Stop here. How to put a TPA10 or WF1589T into Maskrom has not been verified. If a panel is already in Maskrom, `rkdeveloptool ld` lists it, but writing from Maskrom first requires a valid model- and memory-specific MiniLoader, and that file has not yet been sourced and restore-tested for these panels:
