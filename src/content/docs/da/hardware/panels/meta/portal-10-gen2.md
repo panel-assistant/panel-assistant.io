@@ -158,8 +158,6 @@ Nulstillingen sletter alt, herunder panelappen og dens indstillinger. Gennemfør
 **Hvis et USB-kabel til en computer er tilsluttet, nulstiller samme knapkombination ikke Portal.** Den starter i stedet Qualcomms downloadtilstand til nødsituationer, som vises på computeren som en Qualcomm USB-enhed. Der ændres intet i den tilstand. Afbryd strømmen for at forlade den, fjern USB-kablet, og prøv igen.
 :::
 
-<a id="firmware"></a>
-
 ## Firmware
 
 I brugernes undersøgelser er denne model rapporteret som afprøvet for CVE-2026-43499 med enhedskodenavnet `omni`, firmware `3051355900018050` og kerne `4.9.227-perf+`. Se [seriens afsnit om sikkerhed og opsætning](/da/hardware/panels/meta/#cve-2026-43499-and-community-provisioning) for mulige fordele, begrænsninger og kilden. Panel Assistant har ikke selv testet, om sårbarheden kan udnyttes.

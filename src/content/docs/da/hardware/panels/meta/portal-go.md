@@ -47,8 +47,6 @@ Portal Go er den bærbare Portal fra 2021. Den har samme skærmstørrelse som 10
 
 Ved første opstart vælger panelappen en profil ud fra det, enheden rapporterer. Se [hvordan panelappen genkender en Portal](/da/hardware/panels/meta/#how-to-tell-which-model-you-have). Det mest nyttige, en ejer kan [indsende](https://github.com/panel-assistant/android/issues), er det enhedskodenavn, som modellen rapporterer.
 
-<a id="firmware"></a>
-
 ## Firmware
 
 I brugernes undersøgelser er Portal Go rapporteret som afprøvet for CVE-2026-43499 med enhedskodenavnet `terry`, firmware `5051355900018050` og kerne `4.9.227-perf+`. Se [seriens afsnit om sikkerhed og opsætning](/da/hardware/panels/meta/#cve-2026-43499-and-community-provisioning) for mulige fordele, begrænsninger og kilden. Panel Assistant har ikke selv testet, om sårbarheden kan udnyttes.
