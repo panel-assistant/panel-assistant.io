@@ -27,7 +27,7 @@ Diese Trennung dient der Sicherheit und Wartbarkeit. Ein importiertes Profil kan
 
 Der Vordergrunddienst ermittelt das Profil einmal beim Start. Er gibt dasselbe unveränderliche Ergebnis an Sensoren, Hardware-Controller, die HTTP-Oberfläche und die Entitäten von Panel Assistant weiter. Deshalb erfordert ein Profilwechsel einen Neustart des Dienstes. Änderten sich einzelne Felder im laufenden Betrieb, könnten langlebige Controller, evdev-Listener und Home-Assistant-Entitäten unterschiedliche Annahmen über das Panel treffen.
 
-Die Aktivierung läuft in dieser Reihenfolge ab.
+Die panelinterne Aktivierung, wie sie die eigenständige Seite **Profil** der veröffentlichten App 1.0 anbietet, läuft so ab:
 
 1. Nicht vertrauenswürdiges YAML einlesen und prüfen, ohne den Laufzeitzustand zu ändern.
 2. Den exakten Hash des Kandidaten, das Ergebnis der Kompatibilitätsprüfung und der Zuordnung, die Risiken und die Unterschiede zur aktiven Revision anzeigen.
@@ -39,7 +39,9 @@ Die Aktivierung läuft in dieser Reihenfolge ab.
 
 In Schritt 4 kommt die HTTP-Antwort _vor_ dem Neustart. So erfährt der Aufrufer das Ergebnis, bevor die Verbindung abbricht.
 
-Die lokale Oberfläche bleibt auch bei einem Profilfehler verfügbar, sodass sich ein fehlerhaftes Profil über HTTP beheben lässt. Wenn kein installiertes panelspezifisches Profil ausgeführt werden kann, greift ha-paneld normalerweise auf das mitgelieferte `generic.yaml` zurück. Fehlt auch dieses Profil oder ist es beschädigt, bleibt die lokale Wiederherstellungsoberfläche mit einer Ausweichkonfiguration ohne Hardwarefunktionen verfügbar.
+Die Panel-App hält die lokale Verwaltung auch bei einem Profilfehler verfügbar. Kann kein installiertes panelspezifisches Profil ausgeführt werden, greift ha-paneld normalerweise auf das mitgelieferte `generic.yaml` zurück. Fehlt auch dieses Profil oder ist es beschädigt, bleibt die lokale Verwaltung über einen Notfallmodus ohne Hardwarefähigkeiten zugänglich.
+
+Im kompatiblen Entwicklungsstand von Panel Assistant 1.1 liegt die verwaltete Profilbibliothek in Home Assistant. **Prüfen** prüft nicht gespeichertes YAML auf einem ausgewählten Panel. **Profil speichern** legt eine Bibliotheksrevision ab und kann die Revision der zugewiesenen Panels aktualisieren. Eine Zuweisung für ein einzelnes Panel hat Vorrang vor einem gemeinsamen Standard für den Gerätetyp. Bei der Übertragung prüft das Panel das Profil weiterhin selbst und aktiviert es mit einem Neustart. Die **Wiederherstellung** ist von der Bibliothek getrennt. Eine zentrale Zuweisung oder Standardregel kann eine Wiederherstellung übersteuern oder verhindern.
 
 <a id="sources-and-immutability"></a>
 
@@ -47,9 +49,9 @@ Die lokale Oberfläche bleibt auch bei einem Profilfehler verfügbar, sodass sic
 
 Mitgelieferte Revisionen liegen im APK und lassen sich weder bearbeiten noch löschen. Beim Bearbeiten entsteht eine vollständige lokale Abspaltung, sodass die lokale Datei nie von verborgenem, veränderlichem Zustand in der mitgelieferten Kopie abhängt. Die mitgelieferten Dateien stehen im ha-paneld-Repository unter [`app/src/main/assets/device-profiles`](https://github.com/panel-assistant/android/tree/main/app/src/main/assets/device-profiles).
 
-Importierte Revisionen werden anhand der stabilen Profil-ID und des kleingeschriebenen SHA-256-Hashes ihres exakten YAML-Inhalts gespeichert. Vorschau-Tokens binden den Import an die geprüften Bytes. Kataloggenerationen verhindern, dass ein Browser mit veraltetem Stand eine andere Revision überschreibt oder auswählt, nachdem ein anderer Administrator den Katalog geändert hat.
+Das Panel speichert importierte Revisionen anhand der stabilen Profil-ID und des kleingeschriebenen SHA-256-Hashes des exakten YAML-Inhalts. Vorschau-Token binden den panelinternen Import an die zuvor geprüften Bytes. Die Kataloggenerationen des Panels verhindern, dass eine veraltete Aktion nach einer Änderung durch einen anderen Administrator eine andere Revision auswählt.
 
-Die Profilauswahl erfolgt durch automatische Zuordnung oder durch ausdrückliches Fixieren auf eine unveränderliche Revision. Speichern und Importieren allein ändern die Auswahl nie.
+Das Panel verwendet entweder eine ausdrücklich fixierte Revision oder die automatische Profilauswahl. Das Speichern einer inaktiven Revision auf dem Panel ändert diese Auswahl nicht.
 
 <a id="matching"></a>
 
@@ -98,7 +100,7 @@ Der Entwurf enthält absichtlich unbekannte Werte und TODO-Einträge. Er gibt de
 
 ## Schema und Kompatibilität
 
-Die Beschreibung des Profilschemas und der Treiberkatalog sind typisierte Schnittstellenverträge der Laufzeit. Parser, Profiloberfläche und öffentliche Referenz nutzen sie. Unbekannte reguläre Felder führen zu einem Validierungsfehler. Erforderliche Treiber- und Rezept-IDs müssen im laufenden Kern vorhanden sein. Schema 2 ist das einzige akzeptierte Dokumentformat. Gespeicherte Revisionen mit Schema 1 lassen sich weiterhin erkennen, exportieren und löschen, aber weder aktivieren noch als Ziel für eine Rückkehr verwenden.
+Das laufende System stellt die typisierte Schemabeschreibung und den Treiberkatalog für die Validierung bereit. In der veröffentlichten App 1.0 findest du diese Informationen auf der eigenständigen Seite **Profil**. Im 1.1-Entwicklungseditor liefert das ausgewählte Panel sein Schema und prüft das YAML. Gewöhnliche unbekannte Felder führen zu einem Validierungsfehler. Erforderliche Treiber- und Rezept-IDs müssen im laufenden Kern verfügbar sein, und nur Schema 2 wird als Dokumentformat angenommen. Gespeicherte Schema-1-Revisionen auf dem Panel lassen sich weiterhin erkennen, exportieren und löschen, aber weder aktivieren noch zur Wiederherstellung auswählen.
 
 Die Inhaltsversion eines Profils ist vom Dokumentschema unabhängig. Installierte Profile werden nach einem App-Update erneut validiert. Eine inkompatible lokale Revision kann ein funktionsfähiges aktives Profil nicht ersetzen.
 

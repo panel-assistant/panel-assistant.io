@@ -41,11 +41,11 @@ Lenovo führt für ThinkSmart View-Konfigurationen Kamera- und Mikrofonhardware 
 
 Befolge das [Verfahren im Community-Katalog](/de/reference/profiles/community/), um [`community-lenovo-thinksmart-view-lineageos.yaml`](https://github.com/panel-assistant/android/blob/main/docs/profiles/unofficial/community-lenovo-thinksmart-view-lineageos.yaml) zu importieren, zu validieren und zu aktivieren, während jemand vor dem Panel steht. Nach dem Neustart:
 
-1. Bestätige, dass die Seite Profil `Unofficial Lenovo ThinkSmart View (LineageOS)` als aktiv anzeigt und nicht auf Generic zurückfällt.
+1. Prüfe, dass `Unofficial Lenovo ThinkSmart View (LineageOS)` aktiv ist und das Panel nicht auf Generic zurückgefallen ist.
 2. Schalte **Bildschirm** über Home Assistant aus und bestätige, dass Android vollständig in den Ruhezustand wechselt.
 3. Schalte **Bildschirm** über Home Assistant ein und bestätige, dass das Dashboard ohne Sperrbildschirm wieder erscheint. Falls dies fehlschlägt, verwende eine physische Lautstärketaste, um das Panel wieder aufzuwecken.
 4. Bestätige, dass Berührung allein das Panel nicht aufweckt, wie im ursprünglichen Hardwaretest.
 5. Prüfe, ob die Umgebungslicht- und Näherungswerte auf physische Veränderungen reagieren.
-6. Probiere **Rollback** aus, bevor du dich ohne Aufsicht auf das Profil verlässt.
+6. Teste den Wiederherstellungsweg aus der Community-Anleitung, solange noch jemand vor Ort am Panel ist, bevor du dich unbeaufsichtigt auf das Profil verlässt.
 
 Der Bericht des Mitwirkenden deckt die Schritte 2 und 3 auf der gemeldeten Firmware ab; genau das hält `tested_firmware` fest.

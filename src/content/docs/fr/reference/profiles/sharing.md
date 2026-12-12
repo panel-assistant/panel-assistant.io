@@ -57,9 +57,10 @@ Examinez un profil comme une configuration ayant des conséquences sur le matér
 - examinez chaque pilote et chaque exigence en matière de droits ;
 - examinez les chemins du système de fichiers/des périphériques, les recommandations de paquets et les identifiants des artefacts de mise à jour gérés par le cœur ;
 - vérifiez l’auteur/la source/la licence ainsi que l’empreinte du fichier obtenue auprès de l’éditeur ;
-- importez et validez sur le panneau cible avant d’enregistrer ;
-- comparez avec la révision active et n’activez que l’empreinte exacte examinée ;
-- conservez une révision au bon fonctionnement connu pour pouvoir revenir en arrière.
+- prévisualisez et validez le profil sur le panneau cible, puis comparez-le à la révision active avant de l’enregistrer ou de l’affecter ;
+- dans la page **Profil** de la version publiée 1.0, enregistrez localement et n’activez que la révision exacte examinée ;
+- avec les versions de développement compatibles de Panel Assistant 1.1, ouvrez **Tous les panneaux** → **Profils**, choisissez la cible sous **Vérifier sur**, puis sélectionnez **Vérifier**. **Enregistrer le profil** stocke le contenu dans la bibliothèque. Enregistrer une mise à jour d’un profil partagé peut mettre automatiquement à jour les panneaux affectés, y compris les panneaux hors ligne lorsqu’ils se reconnectent. Pour un premier essai sous surveillance sur place, utilisez un profil indépendant et affectez-le explicitement à un seul panneau ;
+- conservez une révision connue comme fonctionnelle pour revenir en arrière. Vérifiez qu’une affectation gérée ou un profil par défaut autorisera la récupération souhaitée.
 
 Une signature publiée séparément par l’auteur peut aider à établir l’origine, mais ha-paneld ne l’interprète pas comme une attribution de droits et elle ne permet de contourner ni la validation, ni les sondages des droits en temps réel, ni la confirmation d’activation. L’absence de signature ne signifie pas nécessairement un caractère malveillant, et la présence d’une signature ne signifie pas une adéquation à votre matériel exact.
 

@@ -9,20 +9,29 @@ sourceCommit: 1969c9acf0faa42c05410c5b96af34f9e6b10eb4
 
 Dit is een catalogus van profielen van de gemeenschap die niet met ha-paneld worden meegeleverd. Een vermelding hier betekent niet dat ha-paneld draait op de genoemde winkelhardware zoals die wordt verkocht. Elk profiel kan betrekking hebben op een specifieke herinstallatie van firmware, firmwarewijziging of één gemelde installatie in plaats van de standaardsoftware van de fabrikant.
 
-Profielen van de gemeenschap worden nooit automatisch geselecteerd. Download het afzonderlijke YAML-bestand, bekijk de bron, geteste firmware en beperkingen, en importeer het via de pagina **Profielen** van het paneel. Importeren en valideren tonen alleen een voorbeeld; ze slaan het profiel niet op en activeren het niet.
+Profielen van de gemeenschap doen niet mee aan de automatische selectie van meegeleverde profielen door de paneel-app. Download het afzonderlijke YAML-bestand en bekijk de bron, de geteste firmware en de beperkingen. Volg hieronder de stappen voor jouw versie.
 
-Controleer vóór het opslaan dat het voorbeeld meldt dat elk predicaat in één volledige matchgroep overeenkomt met de onveranderlijke apparaatgegevens van het paneel. Alleen een overeenkomende naam is onvoldoende. Activering controleert die identiteit strikt en weigert onveilige exclusieve touchscreenovername, maar controleert niet vooraf elke actieve route naar bevoegdheden. Na de gecontroleerde herstart onderzoeken de actieve drivers voor specifieke mogelijkheden hun interfaces en bevoegdheden wanneer ze worden geïnitialiseerd of gebruikt; niet-beschikbare mogelijkheden blijven niet beschikbaar en de opstartgezondheid bepaalt of het kandidaatprofiel actief blijft of wordt teruggedraaid. Beschouw een geslaagde import of activering nooit als bewijs dat elke opgegeven mogelijkheid werkt.
+Controleer vóór het opslaan dat de controle of voorvertoning meldt dat elke voorwaarde in één volledige matchgroep overeenkomt met de onveranderlijke apparaatgegevens van het paneel. Alleen een overeenkomende naam is onvoldoende. Bij activering controleert de paneel-app die identiteit strikt en weigert hij onveilige exclusieve toegang tot het aanraakscherm. Hij test vooraf niet elke route waarvoor bevoegdheden nodig zijn. Na de gecontroleerde herstart controleren de drivers van de afzonderlijke functies hun interfaces en bevoegdheden wanneer ze worden geïnitialiseerd of gebruikt. Niet-beschikbare functies blijven onbeschikbaar. Of het kandidaatprofiel actief blijft of wordt teruggedraaid, hangt af van het opstartresultaat. Een geslaagde controle, import of activering bewijst nooit dat elke gedeclareerde functie werkt.
 
 ## Een profiel van de gemeenschap veilig uitproberen
 
-1. Open de apparaatpagina van het paneel in Home Assistant, selecteer **Bezoeken** en open **Profielen**. Exporteer de actieve revisie en maak een actuele volledige paneelback-up. Gebruik bij rechtstreeks verbinden de gemelde HTTP-poort van het paneel (`http://<panel-ip>:8888/profiles` bij de standaardpoort).
-2. Download en bekijk de YAML. Controleer dat de precieze aannames over firmware en wijzigingen van toepassing zijn op het paneel voor je.
-3. Plak of upload de YAML op **Profielen** en valideer deze. Ga niet verder als de identiteitsmatch onvolledig is, een vereiste gecompileerde driver ontbreekt of een onveilige invoertoewijzing wordt gemeld. Validatie bewijst geen actieve hardwarebevoegdheden.
-4. Sla de gevalideerde inhoud op als een inactieve lokale revisie. Opslaan verandert het actieve profiel nog steeds niet.
-5. Test en activeer het alleen terwijl iemand het paneel kan zien en aanraken, volgens de [controlelijst voor profieltests](/nl/reference/profiles/testing/). Activering is gekoppeld aan de exacte profiel-ID, revisie en inhoudshash.
-6. Bekijk na de herstart de actuele resultaten per mogelijkheid en controleer de actieve revisie, verwachte bediening en Home Assistant-entiteiten. Een niet-beschikbare route moet niet beschikbaar blijven en mag niet als geslaagd worden behandeld. Probeer **Terugdraaien** voordat je zonder toezicht op het profiel vertrouwt; een mislukte opstartgezondheidscontrole hoort automatisch terug te keren naar de laatst bekende goede revisie.
+**Uitgebrachte paneel-app 1.0**
 
-Teruggaan naar **Automatisch gebruiken** selecteert alleen een meegeleverd profiel of de behoudende Generic-terugvaloptie. Dit activeert een revisie van de gemeenschap niet automatisch opnieuw.
+1. Open de apparaatpagina van het paneel in Home Assistant, selecteer **Bezoeken** en open **Profiel**. Exporteer de actieve revisie en maak een actuele volledige paneelback-up. Gebruik bij een rechtstreekse verbinding de gemelde HTTP-poort van het paneel (`http://<panel-ip>:8888/profiles` bij de standaardpoort).
+2. Download en bekijk de YAML. Controleer dat de precieze aannames over firmware en wijzigingen van toepassing zijn op het paneel voor je.
+3. Gebruik **Importeren** en **YAML valideren** op de pagina **Profiel**. Ga niet verder als de identiteit niet volledig overeenkomt, een vereiste gecompileerde driver ontbreekt of een onveilige invoertoewijzing wordt gemeld. Validatie bewijst niet dat tijdens gebruik de benodigde hardwarebevoegdheden beschikbaar zijn.
+4. Gebruik **Revisie opslaan** om een inactieve lokale revisie op te slaan. Opslaan verandert het draaiende profiel niet.
+5. Test het profiel en kies **Activeren** alleen als iemand het paneel kan zien en aanraken. Volg de [controlelijst voor profieltests](/nl/reference/profiles/testing/). Activering geldt voor de exacte profiel-ID, revisie en inhoudshash.
+6. Bekijk na de herstart de actuele resultaten per functie en controleer de actieve revisie, de verwachte bediening en de Home Assistant-entiteiten. Behandel een niet-beschikbare route nooit als geslaagd. Test **Terugdraaien** voordat je zonder toezicht op het profiel vertrouwt. Als het opstarten mislukt, kan het paneel automatisch terugkeren naar de laatst bekende werkende revisie.
+
+In de zelfstandige 1.0-procedure keert het paneel via **Automatische selectie gebruiken** terug naar een passend meegeleverd profiel of Generic.
+
+**Panel Assistant 1.1-ontwikkelversies met een compatibele paneel-app**
+
+1. Maak een actuele volledige paneelback-up en bewaar de exacte YAML van het actieve profiel en van de kandidaat. Open **Alle panelen** → **Profielen** in Home Assistant. Kies het doelpaneel onder **Controleren op**, plak de beoordeelde YAML in de editor en selecteer **Controleren**. Controleer vóór het opslaan opnieuw identiteit, compatibiliteit en invoer.
+2. Kies **Profiel opslaan** om een onafhankelijk profiel in de bibliotheek op te slaan. Als je een gedeeld profiel bewerkt, kunnen de toegewezen panelen bij het opslaan worden bijgewerkt.
+3. Zorg dat iemand bij het paneel is. Kies **Uitproberen op …**, met de naam van het testpaneel op de knop. Controleer de draaiende revisie, functies en entiteiten nadat de app weer bereikbaar is.
+4. Kies het paneel onder **Paneelhulpmiddelen** en open **Herstel**. Een centrale toewijzing of standaardinstelling kan herstel overschrijven of verhinderen. Controleer terwijl iemand nog bij het paneel is dat een herstelroute beschikbaar is en test die voordat je zonder toezicht op het profiel vertrouwt.
 
 ## De camera inschakelen op een paneel waarvan het profiel er geen vermeldt
 

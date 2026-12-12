@@ -1,10 +1,10 @@
 ---
 title: De snelheidsrace
-description: Twee identieke wandpanelen, hetzelfde dashboard en dezelfde aanrakingen op hetzelfde moment. Het ene draait de Home Assistant Companion-app zoals het paneel wordt geleverd; het andere draait Panel Assistant. Gemeten, gefilmd en waarom vertraging belangrijker is dan de stopwatch.
+description: Twee identieke wandpanelen, hetzelfde dashboard en dezelfde aanrakingen op hetzelfde moment. Het ene draait de Home Assistant Companion-app op de webengine van de paneelfirmware. Het andere draait Panel Assistant. Gemeten, gefilmd en waarom vertraging belangrijker is dan de stopwatch.
 sourceCommit: 1969c9acf0faa42c05410c5b96af34f9e6b10eb4
 ---
 
-Twee Sonoff NSPanel Pro 86-panelen naast elkaar op dezelfde Home Assistant, elk met een identieke kopie van hetzelfde dashboard. Een script raakt beide schermen op hetzelfde moment aan, pagina na pagina. Een klok onder elk paneel stopt wanneer dat scherm heeft gereageerd. Het linkerpaneel draait de Home Assistant Companion-app op de webengine die met de firmware wordt geleverd. Het rechterpaneel draait Panel Assistant op de webengine die het zelf installeert. Daarna wisselen de panelen van rol en begint de race opnieuw, zodat de eigen snelheid van geen van beide panelen het resultaat kan vertekenen.
+Op 25 oktober 2026 draaiden twee Sonoff NSPanel Pro 86-panelen naast elkaar op dezelfde Home Assistant, elk met een identieke kopie van hetzelfde dashboard. Een script raakt beide schermen op hetzelfde moment aan, pagina na pagina. Een klok onder elk paneel stopt wanneer dat scherm heeft gereageerd. Het linkerpaneel draait de Home Assistant Companion-app op de webengine die met de paneelfirmware wordt geleverd. Het rechterpaneel draait Panel Assistant op een compatibele Chromium 138-WebView. Daarna wisselen de panelen van rol en begint de race opnieuw, zodat de eigen snelheid van geen van beide panelen het resultaat kan vertekenen.
 
 ## Tekenen: ongeveer tweemaal zo snel
 
@@ -20,7 +20,7 @@ Zeven aanrakingen: drie paginawisselingen, terug naar de startpagina en drie tik
 | Beeldsnelheid van de dashboardpagina in rust | 5 beelden per seconde                    | 59 beelden per seconde           |
 | Entiteiten die de pagina volgt               | 4,118                                    | 54                               |
 
-De dashboardpagina onder Panel Assistant volgt alleen de entiteiten die ze toont. Onder de Companion-app ontvangt ze elke toestandswijziging in huis, duizenden entiteiten, en besteedt ze het grootste deel van haar tijd aan verwerking daarvan. Daarom tekent dezelfde pagina op het ene paneel met vijf beelden per seconde en op het andere met zestig, en gebruiken de tekenprocessen tweeënhalf keer zoveel processorkracht.
+Tijdens deze tests volgde de pagina onder Panel Assistant alleen de entiteiten die ze toonde. Onder de Companion-app ontving ze toestandswijzigingen voor duizenden entiteiten. In de vergelijking verschilden ook de renderer en de WebView-engine. Deze metingen tonen daarom het verschil tussen de twee opstellingen als geheel.
 
 ![Film B: de panelen gewisseld, het tweede met de Companion-app en het eerste met Panel Assistant](/screenshots/drag-race-film-b.gif)
 
@@ -39,13 +39,13 @@ Dezelfde twee panelen, dezelfde lichtkaart, het licht op beide uit. Een vinger t
 | Licht zichtbaar aan na de eerste tik | 15.2 s, na drie tikken                                       | 0.3 s, na één tik                |
 | De andere twee opnamen               | 7 s na één tik; pagina nog aan het laden, drie tikken, niets | 0.3 s na één tik, elke keer      |
 
-Vijftien seconden is geen traag paneel. Het is een paneel dat je hebt opgegeven en waarvan je bent weggelopen, waarna achter je het licht aangaat. De pagina onder de Companion-app was niet kapot: ze was op een vierkernpaneel bezig de toestandsstroom van het hele huis te verwerken en de aanraking wachtte achter dat werk op haar beurt. De pagina van Panel Assistant hoefde alleen haar eigen entiteiten bij te houden, dus werd de aanraking meteen afgehandeld.
+Vijftien seconden is geen traag paneel. Het is een paneel dat je hebt opgegeven en waarvan je bent weggelopen, waarna achter je het licht aangaat. In de gefilmde poging kwam de zichtbare reactie bij de opstelling met de Companion-app na de herhaalde tikken. Bij de opstelling met Panel Assistant gaf de eerste tik na 0,3 s een zichtbare reactie.
 
 ## Hoe het is gemeten
 
 - Twee Sonoff NSPanel Pro 86-panelen (vierkern Rockchip PX30, schermen van 480 bij 480) op één Home Assistant-productie-installatie met ongeveer 4,100 entiteiten en zo’n 20 toestandswijzigingen per seconde.
 - Twee kopieën van één dashboard, identiek op het licht achter één kaart na, zodat de panelen nooit om één entiteit strijden.
-- De Companion-app 2026.6.5 op de eigen webengine van de firmware, Chromium 107, wat de meeste geïnstalleerde panelen nog draaien. Panel Assistant op Chromium 138, de compatibele webengine die voor deze runs is gebruikt.
+- De Companion-app 2026.6.5 draaide op Chromium 107, de webengine in de firmware van de testpanelen. Panel Assistant draaide op Chromium 138, de compatibele webengine voor deze tests.
 - Aanrakingen op beide panelen op hetzelfde moment als ruwe schermgebeurtenissen ingevoerd. Elke stap door het paneel zelf vastgelegd; de klok loopt van de aanraking totdat het scherm niet meer verandert. Een stap die aan het einde van de clip nog verandert, maakt de run ongeldig.
 - Drie runs in elke richting, de middelste run gefilmd. Een muziekkaart die songteksten van internet ophaalde, is verwijderd, omdat geen paneel-app een externe dienst sneller kan maken. De livecamerapagina is weggelaten omdat die tijd voor het opzetten van de stream meet, in plaats van dashboardwerk.
 

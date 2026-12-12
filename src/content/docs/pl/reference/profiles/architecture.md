@@ -27,7 +27,7 @@ Ten podział ułatwia utrzymanie i wyznacza granicę bezpieczeństwa. Importowan
 
 Usługa pierwszoplanowa dobiera profil raz, podczas uruchamiania, po czym przekazuje ten sam niezmienny wynik czujnikom, kontrolerom sprzętu, interfejsowi HTTP i encjom Panel Assistant. Aktywacja profilu wymaga więc restartu usługi. Zmiana wybranych pól w trakcie działania spowodowałaby, że działające kontrolery, mechanizmy nasłuchiwania evdev i encje Home Assistant korzystałyby z różnych informacji o panelu.
 
-Aktywacja przebiega w następującej kolejności.
+Poniżej opisano transakcję aktywacji na panelu, dostępną na samodzielnej stronie **Profil** w wydanej aplikacji 1.0:
 
 1. Przeanalizuj i zweryfikuj niezaufany YAML bez zmiany stanu działającej usługi.
 2. Pokaż dokładny skrót wybranej wersji, wyniki sprawdzenia zgodności i dopasowania, ryzyka oraz różnice względem aktywnej rewizji.
@@ -39,7 +39,9 @@ Aktywacja przebiega w następującej kolejności.
 
 W kroku 4 odpowiedź HTTP wraca _przed_ restartem. Wywołujący otrzymuje wynik, zanim usługa zamknie połączenie.
 
-Lokalny interfejs pozostaje dostępny po awarii profilu, więc można ją usunąć przez HTTP. Gdy nie można użyć żadnego zainstalowanego profilu przeznaczonego dla konkretnego panelu, ha-paneld zwykle wybiera wbudowany profil awaryjny `generic.yaml`. Jeśli brakuje nawet tego pliku albo jest uszkodzony, awaryjny zestaw ustawień pozbawiony funkcji sprzętowych zachowuje lokalny dostęp do odzyskiwania bez przypisywania panelowi niepotwierdzonej obsługi sprzętu.
+Aplikacja panelu zachowuje dostęp do lokalnego zarządzania, gdy profil zawiedzie. Jeśli żaden zainstalowany profil właściwy dla panelu nie może działać, ha-paneld zwykle wybiera dołączony profil zastępczy `generic.yaml`. Jeśli tego profilu brakuje lub jest uszkodzony, awaryjny zestaw bez funkcji sprzętowych zachowuje dostęp do lokalnego zarządzania bez przypisywania panelowi niepotwierdzonej obsługi sprzętu.
+
+Przy zgodnych wersjach rozwojowych Panel Assistant 1.1 biblioteka zarządzanych profili znajduje się w Home Assistant. **Sprawdź** pokazuje podgląd niezapisanego YAML na wybranym panelu. **Zapisz profil** przechowuje rewizję w bibliotece i może uaktualnić rewizję używaną przez przypisane panele. Ustawienie dla konkretnego panelu ma pierwszeństwo przed wspólnym ustawieniem domyślnym dla typu. Dostarczenie profilu nadal obejmuje walidację na panelu oraz aktywację związaną z restartem. **Odzyskiwanie** jest oddzielone od biblioteki. Centralne przypisanie lub ustawienie domyślne może przesłonić lub uniemożliwić operację odzyskiwania.
 
 <a id="sources-and-immutability"></a>
 
@@ -47,9 +49,9 @@ Lokalny interfejs pozostaje dostępny po awarii profilu, więc można ją usuną
 
 Wbudowane rewizje znajdują się w APK i nie można ich edytować ani usuwać. Edycja tworzy pełną lokalną kopię, dzięki czemu lokalny plik nie zależy od ukrytego, zmiennego stanu kopii wbudowanej. Wbudowane pliki znajdują się w repozytorium ha-paneld w katalogu [`app/src/main/assets/device-profiles`](https://github.com/panel-assistant/android/tree/main/app/src/main/assets/device-profiles).
 
-Importowane rewizje są przechowywane według stałego identyfikatora profilu i skrótu SHA-256 dokładnej zawartości YAML, zapisanego małymi literami. Tokeny podglądu wiążą import z przejrzanymi bajtami. Generacje katalogu uniemożliwiają przeglądarce z nieaktualnym widokiem nadpisanie lub wybranie innej rewizji po zmianach wprowadzonych w katalogu przez innego administratora.
+Na panelu importowane rewizje są przechowywane pod stabilnym identyfikatorem profilu i zapisanym małymi literami skrótem SHA-256 dokładnej treści YAML. Tokeny podglądu wiążą import na panelu ze sprawdzonymi bajtami. Numery generacji lokalnego katalogu zapobiegają wybraniu innej rewizji przez nieaktualną operację po zmianie katalogu przez innego administratora.
 
-Wybór profilu odbywa się przez automatyczne dopasowanie lub jawne przypięcie jednej niezmiennej rewizji. Zapis ani import sam w sobie nie zmienia wyboru profilu.
+Panel używa jawnie przypiętej rewizji albo dopasowania automatycznego. Zapisanie nieaktywnej rewizji na panelu nie zmienia wyboru.
 
 <a id="matching"></a>
 
@@ -96,7 +98,7 @@ Szkic celowo zawiera wartości nieznane i oznaczenia TODO. Daje członkom społe
 
 ## Schemat i zgodność
 
-Opis schematu profilu i katalog sterowników to typowane kontrakty definiowane przez środowisko wykonawcze. Korzystają z nich parser, interfejs Profilów i publiczna dokumentacja referencyjna. Zwykłe nieznane pola powodują błąd walidacji. Wymagane identyfikatory sterowników i receptur muszą istnieć w działającej aplikacji. Jedynym akceptowanym formatem dokumentu jest schemat 2. Zapisane rewizje w schemacie 1 nadal można rozpoznać, wyeksportować i usunąć, lecz nie można ich aktywować ani do nich powrócić.
+Opis schematu profilu i katalog sterowników to typowane kontrakty środowiska wykonawczego używane do walidacji. Informacje te udostępnia samodzielna strona **Profil** aplikacji 1.0. W edytorze rozwojowym 1.1 wybrany panel udostępnia swój schemat i sprawdza YAML. Zwykłe nieznane pola nie przechodzą walidacji, wymagane identyfikatory sterowników i receptur muszą istnieć w działającym rdzeniu, a jedynym akceptowanym formatem dokumentu jest schemat 2. Zapisane na panelu rewizje ze schematem 1 nadal można zidentyfikować, wyeksportować i usunąć. Nie można ich aktywować ani używać jako celu wycofania.
 
 Wersja treści profilu jest niezależna od schematu dokumentu. Po aktualizacji aplikacja ponownie sprawdza zainstalowane profile. Niezgodna rewizja lokalna nie może zastąpić sprawnego aktywnego profilu.
 

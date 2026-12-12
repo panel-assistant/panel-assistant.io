@@ -30,7 +30,7 @@ description: 构建面板应用所需的工具链、Docker 和开发容器方式
 
 ## 开发容器
 
-[`.devcontainer/`](https://github.com/panel-assistant/android/tree/main/.devcontainer) 为 VS Code 固定了同一套 Android 工具链，因此 SDK 和 NDK 无需安装到您自己的机器上。在 VS Code 中打开仓库，选择 **在容器中重新打开**，然后运行上面的 Gradle 命令。开发容器中的 JDK 高于 JDK 17，因此 Java 版本行为应以 JDK 17 构建为准。
+[`.devcontainer/`](https://github.com/panel-assistant/android/tree/main/.devcontainer) 为 VS Code 固定了同一套 Android 工具链，因此 SDK 和 NDK 无需安装到您自己的机器上。在 VS Code 中打开仓库，选择 **在容器中重新打开**，然后运行上面的 Gradle 命令。已发布应用的 main 分支使用 JDK 23 开发容器。1.1 开发分支的开发容器和 CI 均使用 JDK 17。
 
 ## root 辅助程序
 

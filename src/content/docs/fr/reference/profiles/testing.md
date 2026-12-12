@@ -9,15 +9,15 @@ Un fichier YAML valide ne suffit pas à établir qu’un profil matériel foncti
 
 Si le profil candidat touche à l’alimentation de l’écran, à la capture des entrées, aux LEDs, aux relais, aux lanceurs, aux paquets ou à du matériel dont l’accès exige des privilèges, assurez-vous qu’une personne sur place peut voir et toucher le panneau. Ne redémarrez pas un panneau à distance, n’y désinstallez rien et n’y flashez rien dans le cadre des tests de profil. Ne redémarrez pas à distance un panneau verrouillé par un code PIN car le chiffrement Android basé sur les fichiers peut empêcher ha-paneld de démarrer avant le déverrouillage.
 
-Avant de préparer une modification, vérifiez que la révision active fonctionne correctement et que la page « Profil » indique la cible de récupération attendue. Exportez la révision active et le nouveau profil candidat. Avant de tester le comportement de l’écran, vérifiez que l’interface de gestion locale du panneau reste accessible et qu’un tableau de bord normal est configuré.
+Avant de préparer une modification, vérifiez que la révision active fonctionne correctement et confirmez la cible de récupération. Dans la version publiée 1.0 de l’application du panneau, utilisez la page autonome **Profil**. Avec les versions de développement compatibles de Panel Assistant 1.1, ouvrez **Tous les panneaux** → **Profils**, choisissez le panneau sous **Outils du panneau**, puis ouvrez **Récupération**. Exportez ou conservez le YAML exact de la révision active et de la nouvelle révision candidate. Avant de tester le comportement de l’écran, vérifiez que l’interface de gestion locale du panneau reste accessible et qu’un tableau de bord normal est configuré.
 
 ## Séquence de tests par étapes
 
 ### Étape 1 — Identité et correspondance uniquement
 
-Commencez par les métadonnées, les exigences et les règles de correspondance exactes. Laissez de côté le matériel facultatif. Importez, validez et comparez le profil sans l’activer. Vérifiez que l’empreinte visée correspond et que les empreintes voisines ne correspondent pas, notamment celles de panneaux partageant un modèle de référence Rockchip. Lorsqu’un profil prévoit aussi un repli large, attribuez à ce groupe une priorité de branche plus faible et testez un conflit entre profils où la règle exacte d’un autre produit doit l’emporter.
+Commencez par les métadonnées, les exigences et les règles de correspondance exactes. Laissez de côté le matériel facultatif. Sur la page **Profil** en version 1.0, importez et validez le profil sans l’activer. Dans l’éditeur de développement 1.1, choisissez la cible sous **Vérifier sur**, puis sélectionnez **Vérifier** pour valider et comparer le YAML non enregistré sur ce panneau. Vérifiez que l’empreinte visée correspond et que les empreintes voisines ne correspondent pas, notamment celles de panneaux partageant un modèle de référence Rockchip. Lorsqu’un profil prévoit aussi un repli large, attribuez à ce groupe une priorité de branche plus faible et testez un conflit entre profils où la règle exacte d’un autre produit doit l’emporter.
 
-Activez d’abord cette révision minimale. Vérifiez que le service redémarre, que la page « Profil » indique cette révision comme active, que les capacités sûres du profil Generic fonctionnent toujours et que le retour arrière rétablit la révision précédente.
+Activez d’abord cette révision minimale. En version 1.0, enregistrez une révision locale inactive avant de l’activer. Dans la procédure gérée des versions de développement 1.1, enregistrez un profil indépendant avant de l’affecter au panneau de test. Enregistrer des modifications d’un profil partagé peut mettre à jour les panneaux qui le suivent. Vérifiez que le service redémarre, que la révision attendue est bien active, que les capacités sûres du profil Generic fonctionnent toujours et que le retour arrière rétablit la révision précédente. Vérifiez l’affectation centrale ou le profil par défaut qui s’applique avant de compter sur le maintien de la révision rétablie sur un panneau géré.
 
 ### Étape 2 — Capacités Android standard
 
@@ -29,7 +29,7 @@ Ajoutez les chemins candidats ou les variantes de micrologiciel que les diagnost
 
 ### Étape 4 — Une seule commande matérielle observable à la fois
 
-Testez un seul mécanisme de LED, de bouton, de relais ou d’écran par révision. Assurez-vous de pouvoir observer le résultat physique et de disposer d’une voie de récupération indépendante de la nouvelle commande. Si le mécanisme candidat éteint l’écran, vérifiez d’abord sur place que le toucher réveille le panneau avant de compter sur Home Assistant ou sur la proximité. ha-paneld ne doit jamais laisser le panneau avec l’écran noir et sans réaction.
+Testez un seul mécanisme de LED, de bouton, de relais ou d’écran par révision. Assurez-vous de pouvoir observer le résultat physique et de disposer d’une voie de récupération indépendante de la nouvelle commande. Si le mécanisme candidat éteint l’écran, vérifiez sur place qu’une action locale, comme le toucher ou l’appui sur un bouton physique, réveille le panneau avant de compter sur Home Assistant ou sur la proximité. ha-paneld ne doit jamais laisser le panneau avec l’écran noir et sans réaction.
 
 Pour les périphériques d’entrée, vérifiez le nœud d’événements, le type, le code, le comportement à l’appui et au relâchement, et si la capture exclusive empêche une action Android essentielle. Ne capturez pas une entrée d’alimentation ou de navigation au seul motif que son numéro d’événement semble plausible.
 
@@ -45,7 +45,7 @@ Un pilote qui s’appuie sur root ou sur l’auxiliaire doit rester limité à l
 
 Redémarrez ha-paneld via la procédure d’activation du profil. Ne testez ensuite le redémarrage normal de l’appareil que sous surveillance sur place et si l’opération est par ailleurs sans danger. Vérifiez que la révision sélectionnée est de nouveau active, que toute perte de privilèges est signalée et que l’interface de gestion reste accessible en cas d’échec d’une sonde de pilote.
 
-Affichez l’aperçu d’un profil candidat délibérément invalide ou incompatible et vérifiez que l’interface habituelle ne permet ni de l’enregistrer ni de l’activer. Dans un environnement de développement prévu pour ce test, testez aussi le cas d’une révision déjà installée qui devient incompatible après une mise à niveau du cœur et vérifiez le retour automatique à la dernière révision connue comme fonctionnelle. Vérifiez qu’un changement de capacités supprime les entités obsolètes de ce panneau précédemment découvertes par Home Assistant et ajoute les nouvelles.
+Affichez l’aperçu d’un profil candidat délibérément invalide ou incompatible et vérifiez qu’il ne peut pas être activé via la procédure habituelle. En version 1.0, l’aperçu de validation du panneau doit réussir avant d’utiliser **Enregistrer la révision**. Dans l’éditeur de développement 1.1, utilisez **Vérifier** sur la cible avant d’enregistrer ou d’affecter le profil. Dans un environnement de développement prévu pour ce test, testez aussi le cas d’une révision déjà installée qui devient incompatible après une mise à niveau du cœur et vérifiez le retour automatique à la dernière révision connue comme fonctionnelle. Vérifiez qu’un changement de capacités supprime les entités obsolètes de ce panneau précédemment découvertes par Home Assistant et ajoute les nouvelles.
 
 ## Éléments à consigner
 
@@ -83,15 +83,15 @@ La validation confirme la déclaration et les paramètres. Vérifiez le résulta
 
 ### L’activation passe en attente et la page se déconnecte
 
-C’est normal pendant le redémarrage du service. La page « Profil » interroge régulièrement le service pour vérifier son état et consulter le catalogue. Reconnectez-vous au même panneau et vérifiez si le profil candidat est devenu actif, est resté brièvement en attente ou a fait l’objet d’un retour arrière automatique.
+Une déconnexion temporaire est normale pendant le redémarrage du service. La page **Profil** de la version publiée 1.0 interroge régulièrement le service pour vérifier son état et consulter le catalogue. Reconnectez-vous au même panneau et vérifiez si le profil candidat est devenu actif, est resté brièvement en attente ou a fait l’objet d’un retour arrière automatique. Dans l’éditeur de développement 1.1, vérifiez la révision que le panneau signale comme active après sa reconnexion. Le simple enregistrement d’une affectation ne confirme pas l’activation.
 
 ### Le profil candidat a fait l’objet d’un retour arrière automatique
 
-Conservez la dernière révision connue comme fonctionnelle en tant que révision active. Exportez le profil candidat dont l’activation a échoué et examinez les diagnostics d’activation avant de le modifier pour en faire une nouvelle révision. Ne réactivez pas à répétition le même contenu à l’octet près. Limitez la modification à une seule capacité, vérifiez les exigences et les privilèges disponibles, puis reprenez les tests.
+Conservez la dernière révision connue comme fonctionnelle en tant que révision active. Sur un panneau géré de façon centralisée, vérifiez si une affectation ou un profil partagé par défaut peut prendre le pas sur la récupération ou empêcher une action de récupération. Exportez ou conservez le profil candidat dont l’activation a échoué et examinez les diagnostics d’activation avant de le modifier pour en faire une nouvelle révision. Ne réactivez pas à répétition le même contenu à l’octet près. Limitez la modification à une seule capacité, vérifiez les exigences et les privilèges disponibles, puis reprenez les tests.
 
 ### L’aperçu d’enregistrement ou l’activation est obsolète
 
-Si l’interface signale un aperçu obsolète lors de l’enregistrement, validez de nouveau le YAML sans le modifier, puis cliquez de nouveau sur **Enregistrer la révision**. L’enregistrement utilise un jeton à usage unique qui expire rapidement et qui est lié aux octets exacts du YAML. Si l’activation signale une révision du catalogue obsolète, actualisez le catalogue, refaites la comparaison, puis retentez l’activation de la révision exacte que vous avez examinée.
+Sur la page **Profil** en version 1.0, si l’aperçu est obsolète, validez de nouveau le YAML sans le modifier, puis réessayez **Enregistrer la révision**. L’enregistrement sur le panneau utilise un jeton à usage unique qui expire rapidement et qui est lié aux octets exacts du YAML. Si l’activation signale une révision obsolète du catalogue, actualisez le catalogue, refaites la comparaison et retentez l’activation de la révision exacte examinée. Dans l’éditeur de développement 1.1, si quelqu’un d’autre a enregistré une nouvelle révision du profil partagé, rechargez-le et refaites la comparaison, ou utilisez **Modifier une copie** pour conserver votre brouillon indépendamment du profil partagé.
 
 ### Le catalogue de profils locaux est plein
 

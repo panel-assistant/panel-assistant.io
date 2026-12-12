@@ -57,9 +57,10 @@ Revisa un perfil como una configuración con consecuencias para el hardware:
 - inspecciona cada controlador y cada requisito de autoridad;
 - revisa las rutas del sistema de archivos/dispositivos, las recomendaciones de paquetes y los ID de los artefactos de actualización gestionados por el núcleo;
 - verifica el autor/la fuente/la licencia y el hash del archivo obtenido de quien lo publica;
-- importa y valida en el panel de destino antes de guardar;
-- compara con la revisión activa y activa únicamente el hash exacto inspeccionado;
-- conserva una revisión de reversión que sepas que funciona correctamente.
+- previsualiza, valida y compara con la revisión activa en el panel de destino antes de guardar o asignar;
+- en la página **Perfil** de la versión publicada 1.0, guarda localmente y activa solo la revisión exacta que inspeccionaste;
+- con las versiones compatibles de desarrollo de Panel Assistant 1.1, abre **Todos los paneles** → **Perfiles**, elige el destino en **Comprobar en** y selecciona **Comprobar**. **Guardar perfil** almacena el contenido en la biblioteca. Guardar una actualización de un perfil compartido puede actualizar automáticamente los paneles que lo tienen asignado, incluso los que estaban desconectados cuando vuelvan a conectarse. Usa un perfil independiente y asígnalo explícitamente a un solo panel para la primera prueba supervisada;
+- conserva una revisión que sepas que funciona correctamente para revertir y verifica que la asignación administrada o el ajuste predeterminado permita la recuperación que necesitas.
 
 Una firma publicada por separado por el autor puede ayudar a establecer el origen, pero ha-paneld no la interpreta como autoridad y no permite omitir la validación, los sondeos de autoridad en vivo ni la confirmación de activación. La ausencia de firma no implica necesariamente que sea malicioso, y la presencia de firma no implica que sea adecuado para tu hardware exacto.
 

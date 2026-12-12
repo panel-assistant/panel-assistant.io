@@ -27,7 +27,7 @@ La separazione definisce un confine di sicurezza e manutenzione. Un profilo impo
 
 Il servizio in primo piano risolve il profilo una sola volta all'avvio e fornisce lo stesso risultato immutabile ai sensori, ai controller hardware, all'interfaccia HTTP e alle entità di Panel Assistant. L'attivazione di un profilo richiede quindi un riavvio del servizio. Sostituire singoli campi a caldo farebbe sì che i controller già in esecuzione, i listener evdev e le entità di Home Assistant usino informazioni diverse sullo stesso pannello.
 
-L'attivazione procede così.
+La transazione di attivazione nativa del pannello, disponibile nella pagina autonoma **Profilo** della versione 1.0 rilasciata, procede così.
 
 1. Analizza e convalida lo YAML non attendibile senza modificare lo stato a runtime.
 2. Mostra l'hash esatto del candidato, l'esito delle verifiche di compatibilità e corrispondenza, i rischi e le differenze rispetto alla revisione attiva.
@@ -39,7 +39,9 @@ L'attivazione procede così.
 
 Al punto 4 la risposta HTTP viene restituita _prima_ del riavvio, così il chiamante riceve l'esito prima che si interrompa la connessione.
 
-L'interfaccia locale resta disponibile dopo un errore del profilo, quindi è possibile recuperare via HTTP. Se nessun profilo installato specifico per il pannello può funzionare, ha-paneld normalmente ripiega sul file `generic.yaml` incluso nell'app. Se anche quel file manca o è danneggiato, un contratto di emergenza privo di funzionalità hardware mantiene accessibile l'interfaccia locale di ripristino senza presumere il supporto dell'hardware.
+L'app del pannello mantiene disponibile la gestione locale in caso di errore del profilo. Se nessun profilo installato specifico per il pannello può funzionare, ha-paneld normalmente ripiega sul file `generic.yaml` incluso nell'app. Se anche quel file manca o è danneggiato, un contratto di emergenza privo di funzionalità hardware mantiene accessibile la gestione locale senza presumere il supporto dell'hardware.
+
+Nello stack compatibile di sviluppo di Panel Assistant 1.1, Home Assistant ospita la libreria dei profili gestiti. **Verifica** mostra l’anteprima dello YAML non salvato sul pannello selezionato. **Salva profilo** archivia una revisione nella libreria e può aggiornare la revisione seguita dai pannelli a cui è assegnata. Un’assegnazione specifica per un pannello prevale sul profilo predefinito condiviso per il suo tipo. L’invio passa comunque per la convalida sul pannello e l’attivazione al riavvio. **Ripristino** è separato dalla libreria. Un’assegnazione o una regola predefinita centrale può prevalere sul ripristino o impedirne l’esecuzione.
 
 <a id="sources-and-immutability"></a>
 
@@ -47,9 +49,9 @@ L'interfaccia locale resta disponibile dopo un errore del profilo, quindi è pos
 
 Le revisioni incluse nell'app sono nell'APK e non si possono modificare né eliminare. Modificandone una si crea una copia locale completa, così il file locale non dipende da uno stato nascosto e modificabile della copia inclusa nell'app. I file inclusi si trovano nel repository ha-paneld, in [`app/src/main/assets/device-profiles`](https://github.com/panel-assistant/android/tree/main/app/src/main/assets/device-profiles).
 
-Le revisioni importate vengono archiviate per ID stabile del profilo e hash SHA-256 in minuscolo del loro esatto contenuto YAML. I token di anteprima vincolano l'importazione ai byte esaminati. Le generazioni del catalogo impediscono a una sessione del browser con dati obsoleti di sovrascrivere o selezionare una revisione diversa dopo che un altro amministratore ha modificato il catalogo.
+Sul pannello, le revisioni importate vengono archiviate per ID stabile del profilo e hash SHA-256 in minuscolo del loro esatto contenuto YAML. I token di anteprima vincolano l’importazione nativa ai byte esaminati. Le generazioni del catalogo nativo impediscono a un’operazione basata su dati obsoleti di selezionare una revisione diversa dopo che un altro amministratore ha modificato il catalogo.
 
-Il profilo viene selezionato per corrispondenza automatica o fissato esplicitamente a una revisione immutabile. Il salvataggio o l'importazione da soli non cambiano la selezione.
+Il pannello usa una revisione fissata esplicitamente oppure una corrispondenza automatica. Salvare sul pannello una revisione inattiva non cambia la selezione.
 
 <a id="matching"></a>
 
@@ -96,7 +98,7 @@ La bozza contiene volutamente valori sconosciuti o da completare (TODO). Offre a
 
 ## Schema e compatibilità
 
-Il descrittore dello schema dei profili e il catalogo dei driver sono contratti tipizzati gestiti dal runtime e usati dal parser, dall'interfaccia Profili e dalla documentazione pubblica di riferimento. I normali campi sconosciuti causano un errore di convalida, gli ID di driver e ricette richiesti devono esistere nel core in esecuzione e lo schema 2 è l'unico formato di documento accettato. Le revisioni con schema 1 già archiviate possono ancora essere identificate, esportate ed eliminate, ma non possono essere attivate né usate come destinazione di un ripristino.
+Il descrittore dello schema dei profili e il catalogo dei driver sono contratti tipizzati gestiti dal runtime e usati per la convalida. La pagina autonoma **Profilo** della versione 1.0 mostra queste informazioni. Nell’editor di sviluppo 1.1 il pannello selezionato fornisce lo schema e convalida lo YAML. I normali campi sconosciuti causano un errore di convalida, gli ID di driver e ricette richiesti devono esistere nel core in esecuzione e lo schema 2 è l'unico formato di documento accettato. Le revisioni con schema 1 già archiviate sul pannello possono ancora essere identificate, esportate ed eliminate, ma non possono essere attivate né usate come destinazione di un ripristino.
 
 La versione del contenuto del profilo è indipendente dallo schema del documento. Dopo un aggiornamento dell'app i profili installati vengono convalidati di nuovo. Una revisione locale incompatibile non può sostituire un profilo attivo funzionante.
 

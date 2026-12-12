@@ -9,15 +9,15 @@ Eine gültige YAML-Datei reicht als Nachweis für ein Hardwareprofil noch nicht 
 
 Sorge dafür, dass jemand das Panel vor Ort sehen und berühren kann, wenn ein Kandidat den Ein/Aus-Zustand des Bildschirms, die Erfassung von Eingaben, LEDs, Relais, Launcher, Pakete oder privilegierte Hardware beeinflusst. Unterlasse bei Profiltests auf einem entfernten Panel Neustarts, das Deinstallieren der Panel-App und das Flashen des Geräts. Starte ein entferntes PIN-gesperrtes Panel nicht neu. Die dateibasierte Verschlüsselung von Android kann verhindern, dass ha-paneld vor dem Entsperren startet.
 
-Prüfe vor dem Vormerken einer Änderung, ob die aktive Revision fehlerfrei läuft und auf der Seite „Profil“ das erwartete Wiederherstellungsziel angezeigt wird. Exportiere sowohl die aktive Revision als auch den neuen Kandidaten. Stelle vor Tests des Bildschirmverhaltens sicher, dass das Panel über die lokale Verwaltungsoberfläche erreichbar bleibt und ein normales Dashboard eingerichtet ist.
+Prüfe, dass die aktive Revision einwandfrei läuft, und bestätige vor der Vorbereitung einer Änderung das Wiederherstellungsziel. Verwende in der veröffentlichten Panel-App 1.0 die eigenständige Seite **Profil**. Öffne im kompatiblen Entwicklungsstand von Panel Assistant 1.1 **Alle Panels** → **Profile**, wähle das Panel unter **Panel-Werkzeuge** und öffne **Wiederherstellung**. Exportiere oder behalte das exakte YAML der aktiven Revision und des neuen Kandidaten. Stelle vor dem Test des Bildschirmverhaltens sicher, dass das Panel über die lokale Verwaltung erreichbar bleibt und ein normales Dashboard eingerichtet ist.
 
 ## Schrittweiser Testablauf
 
 ### Stufe 1 – Nur Identität und Zuordnung
 
-Beginne mit Metadaten, Anforderungen und exakten Zuordnungsregeln. Lass optionale Hardware zunächst weg. Importiere und validiere den Kandidaten und vergleiche ihn, ohne ihn zu aktivieren. Prüfe, ob der vorgesehene Fingerabdruck passt und ähnliche Fingerabdrücke ausgeschlossen bleiben. Das gilt besonders für Panels mit demselben Rockchip-Referenzmodell. Hat ein Profil auch einen breit gefassten Fallback, gib dieser Gruppe eine niedrigere Zweigpriorität. Teste eine Kollision zwischen Profilen, bei der die exakte Regel für ein anderes Produkt Vorrang haben muss.
+Beginne mit Metadaten, Anforderungen und exakten Zuordnungsregeln. Lass optionale Hardware zunächst weg. Importiere und validiere in 1.0 auf **Profil**, ohne zu aktivieren. Im 1.1-Entwicklungseditor wählst du das Ziel unter **Prüfen auf** und dann **Prüfen**, um das nicht gespeicherte YAML auf diesem Panel zu validieren und zu vergleichen. Prüfe, dass der erwartete Fingerabdruck passt und ähnliche Geräte ausgeschlossen bleiben, besonders bei Panels mit demselben Rockchip-Referenzmodell. Wenn ein Profil auch eine weit gefasste Ausweichregel besitzt, vergib für diese Gruppe eine niedrigere Priorität und teste einen Konflikt, bei dem die exakte Regel eines anderen Profils Vorrang haben muss.
 
-Aktiviere zuerst diese minimale Revision. Prüfe, ob der Dienst wieder verfügbar ist, die Seite „Profil“ die Revision als aktiv meldet, die mit Generic sicher nutzbaren Funktionen weiterhin funktionieren und du durch Zurückrollen wieder zur vorherigen Revision gelangst.
+Aktiviere diese minimale Revision zuerst. Speichere in 1.0 vor dem Aktivieren eine inaktive lokale Revision. Speichere im verwalteten 1.1-Entwicklungsablauf ein eigenständiges Profil, bevor du es dem Testpanel zuweist. Änderungen an einem gemeinsamen Profil können die zugewiesenen Panels aktualisieren. Prüfe, dass der Dienst wieder erreichbar ist, die beabsichtigte Revision läuft, die auch unter Generic sicheren Funktionen weiterhin arbeiten und die Wiederherstellung zur vorherigen Revision zurückführt. Prüfe die wirksame zentrale Zuweisung oder Standardregel, bevor du dich darauf verlässt, dass ein verwaltetes Panel die wiederhergestellte Revision beibehält.
 
 ### Stufe 2 – Standardfunktionen von Android
 
@@ -29,7 +29,7 @@ Ergänze mögliche Pfade oder Firmwarevarianten, für die es Belege aus der pass
 
 ### Stufe 4 – Jeweils eine für Nutzer sichtbare Hardwaresteuerung
 
-Teste pro Revision nur eine LED, eine Taste, ein Relais oder einen Bildschirmmechanismus. Sorge dafür, dass das physische Ergebnis beobachtbar bleibt und es einen Wiederherstellungsweg gibt, der unabhängig von der neuen Steuerung funktioniert. Wenn der Kandidat den Bildschirm ausschaltet, weise zuerst nach, dass er sich durch Berührung am Panel wieder einschalten lässt. Verlasse dich erst danach auf Home Assistant oder den Näherungssensor. Das Panel darf durch ha-paneld nie in einem Zustand bleiben, in dem der Bildschirm dunkel bleibt und das Panel auf Eingaben nicht mehr reagiert.
+Teste pro Revision nur eine LED, eine Taste, ein Relais oder einen Bildschirmmechanismus. Sorge dafür, dass die physische Wirkung beobachtbar bleibt und eine von der neuen Funktion unabhängige Wiederherstellung möglich ist. Prüfe bei einer Revision, die den Bildschirm ausschaltet, zuerst, ob sich das Panel vor Ort etwa per Berührung oder physischer Taste aufwecken lässt. Verlasse dich erst danach auf Home Assistant oder den Näherungssensor. ha-paneld darf das Panel nie mit dunklem Bildschirm und ohne Reaktion zurücklassen.
 
 Prüfe bei Eingabegeräten den Ereignisknoten, Typ und Code, das Verhalten beim Drücken und Loslassen sowie die Frage, ob der exklusive Zugriff eine wichtige Android-Aktion unterdrückt. Greife nicht allein deshalb exklusiv auf die Ein/Aus- oder Navigationseingabe zu, weil ihre Ereignisnummer plausibel aussieht.
 
@@ -45,7 +45,7 @@ Ein über Root oder den Helper betriebener Treiber darf nur die einkompilierte O
 
 Starte ha-paneld über die Profilaktivierung neu. Teste danach einen gewöhnlichen Geräteneustart nur, wenn jemand am Gerät ist und der Neustart auch sonst sicher ist. Prüfe, ob die ausgewählte Revision wieder aktiv wird, ob ein Verlust von Berechtigungen als solcher gemeldet wird und ob die Verwaltungsoberfläche bei einer fehlgeschlagenen Treiberprüfung verfügbar bleibt.
 
-Zeige die Vorschau eines absichtlich ungültigen oder inkompatiblen Kandidaten an. Weise nach, dass er sich über die normale Oberfläche weder speichern noch aktivieren lässt. Prüfe in der Entwicklung zusätzlich den Fall, dass eine bereits installierte Revision nach einem Upgrade des Kerns inkompatibel wird. Bestätige dabei, dass ha-paneld automatisch zur zuletzt als fehlerfrei bekannten Revision zurückkehrt. Prüfe bei geänderten Fähigkeiten, ob Home Assistant neue Entitäten dieses Panels erkennt und veraltete, zuvor erkannte Entitäten dieses Panels entfernt.
+Prüfe einen absichtlich ungültigen oder inkompatiblen Kandidaten und bestätige, dass er sich im normalen Ablauf nicht aktivieren lässt. In der panelinternen 1.0-Oberfläche muss die Validierung erfolgreich sein, bevor du **Revision speichern** wählst. Nutze im 1.1-Entwicklungseditor **Prüfen** auf dem Zielpanel, bevor du speicherst oder zuweist. Simuliere in einer Entwicklungsumgebung auch, dass eine bereits installierte Revision nach einem Core-Upgrade inkompatibel wird, und bestätige die automatische Rückkehr zur letzten funktionierenden Revision. Prüfe, dass die geänderten Fähigkeiten bei der Home-Assistant-Erkennung nicht nur neue Entitäten hinzufügen, sondern auch veraltete entfernen.
 
 ## Was du festhalten solltest
 
@@ -83,15 +83,15 @@ Die Validierung prüft die Deklaration und ihre Parameter. Die tatsächliche Har
 
 ### Die Aktivierung meldet „ausstehend“ und die Verbindung zur Seite bricht ab
 
-Das ist während des Dienstneustarts zu erwarten. Die Seite „Profil“ fragt den Zustand des Dienstes und den Katalog regelmäßig ab. Verbinde dich erneut mit demselben Panel und prüfe, ob der Kandidat jetzt aktiv ist, kurz ausstehend blieb oder automatisch zurückgerollt wurde.
+Während des Dienstneustarts ist ein kurzer Verbindungsabbruch zu erwarten. Die Seite **Profil** der veröffentlichten App 1.0 fragt Dienstzustand und Katalog regelmäßig ab. Verbinde dich erneut mit demselben Panel und prüfe, ob der Kandidat aktiv wurde, kurz ausstehend blieb oder automatisch zurückgesetzt wurde. Prüfe im 1.1-Entwicklungseditor nach der Wiederverbindung die gemeldete laufende Version. Eine gespeicherte Zuweisung allein bestätigt keine Aktivierung.
 
 ### Der Kandidat wurde automatisch zurückgerollt
 
-Lass die zuletzt als fehlerfrei bekannte Revision aktiv. Exportiere den fehlgeschlagenen Kandidaten und prüfe die Diagnose zur Aktivierung, bevor du ihn bearbeitest und eine neue Revision daraus machst. Versuche nicht wiederholt, einen Kandidaten mit exakt denselben Bytes zu aktivieren. Beschränke die Änderung auf eine Fähigkeit, prüfe die Anforderungen und Berechtigungen und teste erneut.
+Lass die letzte funktionierende Revision aktiv. Prüfe bei einem zentral verwalteten Panel, ob eine Zuweisung oder gemeinsame Standardregel die Wiederherstellung übersteuern oder verhindern kann. Exportiere oder behalte den fehlgeschlagenen Kandidaten und prüfe seine Aktivierungsdiagnose, bevor du ihn zu einer neuen Revision bearbeitest. Aktiviere nicht wiederholt dieselben Bytes. Reduziere die Änderung auf eine Fähigkeit, prüfe die Anforderungen und Berechtigungen und teste erneut.
 
 ### Die Vorschau zum Speichern oder die Aktivierung ist veraltet
 
-Wenn beim Speichern eine veraltete Vorschau gemeldet wird, verwende für das unveränderte YAML erneut „YAML validieren“. Klicke danach erneut auf „Revision speichern“. Zum Speichern dient ein kurzlebiges Token, das genau an die Bytes des YAML gebunden ist und nur einmal verwendet werden kann. Wenn die Aktivierung eine veraltete Katalogrevision meldet, aktualisiere den Katalog, vergleiche erneut und versuche dann, genau die geprüfte Revision zu aktivieren.
+Validiere auf der Seite **Profil** in 1.0 bei einer veralteten Vorschau das unveränderte YAML erneut und wiederhole **Revision speichern**. Beim panelinternen Speichern ist das einmalig verwendbare, kurzlebige Token an die exakten YAML-Bytes gebunden. Meldet die Aktivierung eine veraltete Katalogrevision, lade den Katalog neu, vergleiche erneut und versuche die Aktivierung der exakten geprüften Revision noch einmal. Hat im 1.1-Entwicklungseditor jemand eine neuere gemeinsame Revision gespeichert, lade sie neu und vergleiche erneut oder behalte über **Kopie bearbeiten** deinen Entwurf unabhängig davon.
 
 ### Der lokale Profilkatalog ist voll
 

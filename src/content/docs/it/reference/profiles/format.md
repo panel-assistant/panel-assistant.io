@@ -4,7 +4,7 @@ description: Panoramica commentata dei profili pannello con schema 2, con le reg
 sourceCommit: 1969c9acf0faa42c05410c5b96af34f9e6b10eb4
 ---
 
-I profili pannello a runtime sono documenti YAML con uno schema chiuso e versionato. Un descrittore di creazione leggibile dalle macchine e un catalogo dei driver sono disponibili dalla pagina Profilo di un pannello che supporta i profili; questa pagina è una panoramica commentata. Per i campi completi e il vocabolario dei driver della build installata, usa la pagina Profilo. Spiega il modello del documento e le regole di compatibilità, ma non sostituisce la validazione da parte della versione ha-paneld di destinazione.
+I profili pannello a runtime sono documenti YAML con uno schema chiuso e versionato. Questa pagina è una panoramica commentata. Il descrittore leggibile da macchina per la scrittura dei profili e il catalogo dei driver sono gestiti dall’app in esecuzione sul pannello. Nell’app del pannello 1.0 rilasciata, usa la pagina autonoma **Profilo**. Con lo stack di sviluppo compatibile di Panel Assistant 1.1, scegli un pannello in **Verifica su** da **Tutti i pannelli** → **Profili**. L’editor usa lo schema di quel pannello e **Verifica** esegue la convalida sul pannello stesso.
 
 ## Modello del documento
 
@@ -31,7 +31,7 @@ I campi sconosciuti sono errori. Questo rileva refusi che altrimenti eliminerebb
 
 Chiavi YAML duplicate, alias e chiavi ricorsive sono errori. È consentito esattamente un documento YAML. I tag YAML non possono costruire oggetti dell'applicazione o Java e i profili non possono contenere predicati con espressioni regolari. Il caricatore accetta al massimo 20 livelli di annidamento, 20.000 eventi del parser, 512 elementi in una mappa o lista e 16.384 caratteri in una stringa. Mantieni i documenti semplici ed espliciti anche quando l'editor YAML supporta sintassi più elaborate.
 
-Ogni revisione YAML è limitata a 128 KiB. Anche il catalogo locale importato è limitato: 128 revisioni totali, 16 per ID profilo e 4 MiB di YAML. Esporta ed elimina revisioni obsolete inattive prima di salvarne altre; quelle attive, in attesa e ultime funzionanti restano protette. Questi limiti impediscono che lo scambio di profili esaurisca l'archiviazione o costringa ad analizzare un catalogo illimitato all'avvio.
+Ogni revisione YAML è limitata a 128 KiB. Il catalogo importato su ciascun pannello, separato dalla libreria di Home Assistant, è limitato a 128 revisioni totali, 16 revisioni per ID profilo e 4 MiB di YAML. Esporta ed elimina le revisioni locali obsolete e inattive prima di salvarne altre. Le revisioni attive, in attesa e ultime funzionanti restano protette. Questi limiti impediscono che lo scambio di profili esaurisca l’archiviazione del pannello o costringa ad analizzare un catalogo illimitato all’avvio.
 
 I campi obbligatori non possono essere null. Per quelli opzionali, il lettore attuale generalmente tratta null come assenza, ma gli autori dovrebbero omettere i valori sconosciuti per mantenere chiaro l'intento. Stringhe vuote, liste/mappe vuote, zeri e false sono valori reali e possono differire dall'omissione o da un valore predefinito documentato.
 
@@ -91,7 +91,7 @@ La versione dello schema appartiene a ha-paneld. Gli autori non devono increment
 
 ### `soc`
 
-`soc_class` resta l'etichetta generale obbligatoria della famiglia. Il blocco strutturato opzionale registra dati che Android generalmente non identifica in modo affidabile, per esempio se un pannello nominalmente quad-core usi core Cortex-A35 o Cortex-A55. Questi valori compaiono nella Dashboard e nella pagina Profili ma non nel rapporto pubblico sintetico `/diag`. Aggiungi solo dati sostenuti da una fonte pubblica o prove hardware; ometti i campi sconosciuti senza indovinare.
+`soc_class` resta l'etichetta generale obbligatoria della famiglia. Il blocco strutturato opzionale registra dati che Android generalmente non identifica in modo affidabile, per esempio se un pannello nominalmente quad-core usi core Cortex-A35 o Cortex-A55. La plancia del pannello e la pagina **Profilo** della versione 1.0 rilasciata possono mostrare questi valori. Il rapporto pubblico sintetico `/diag` li omette. Aggiungi solo dati sostenuti da una fonte pubblica o prove hardware; ometti i campi sconosciuti senza indovinare.
 
 | Campo                          | Presenza                             | Tipo e validazione                                                                                                                                             |
 | ------------------------------ | ------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -154,7 +154,7 @@ La versione dello schema appartiene a ha-paneld. Gli autori non devono increment
 | `identity.model`                | Opzionale; predefinito assente        | Stringa non vuota né di soli spazi, 1–100 caratteri, senza controlli C0 o DEL; l'assenza significa deduzione a runtime.                                                      |
 | `identity.model_label_strategy` | Opzionale; predefinito `display-name` | `display-name` o `nspanel-product-version`.                                                                                                                                  |
 
-Una revisione schema 2 salvata può contenere `proximity_near_below`, `proximity_near_raw`, `proximity_far_raw` o `proximity_graded_strategy`. Il caricatore accetta queste chiavi ritirate solo come segnaposto di compatibilità: vengono ignorate al caricamento e omesse quando un documento profilo viene serializzato. L'esportazione di una revisione salvata immutabile conserva i byte originali. Il runtime usa valori predefiniti calibrati del profilo sensore o la configurazione guidata salvata, e controlla la sorgente attiva prima di riportare valori normalizzati.
+Una revisione schema 2 salvata può contenere `proximity_near_below`, `proximity_near_raw`, `proximity_far_raw` o `proximity_graded_strategy`. Il caricatore accetta queste chiavi ritirate solo come segnaposto di compatibilità: vengono ignorate al caricamento e omesse quando un documento profilo viene serializzato. L'esportazione di una revisione salvata immutabile conserva i byte originali. Il campo separato `sensors.proximity_calibration` può fornire valori di calibrazione misurati come predefiniti per le sorgenti effettive idonee. Il runtime verifica la sorgente prima di restituire valori normalizzati e può usare la calibrazione salvata durante la configurazione guidata.
 
 ### `input`, `cpu` e `display`
 
@@ -176,7 +176,7 @@ Una revisione schema 2 salvata può contenere `proximity_near_below`, `proximity
 | `provisioning.access`                         | Opzionale; predefinito `{}`          | Mappa di raccomandazioni di accesso.                                                                                                                                                                   |
 | `provisioning.access.shizuku`                 | Campo di compatibilità ritirato      | I vecchi valori sono accettati e ignorati. Non forniscono alcun percorso di accesso a runtime.                                                                                                         |
 | `provisioning.software`                       | Opzionale; predefinito `{}`          | Mappa dei criteri software gestiti dal core.                                                                                                                                                           |
-| `provisioning.software.webview.artifact`      | Opzionale; predefinito assente       | ID gestito dal core `lineageos-138-arm`, `lineageos-150-arm` o `lineageos-150-arm64`. Un profilo non può fornire URL, versione o hash del firmatario.                                                  |
+| `provisioning.software.webview.artifact`      | Opzionale; predefinito assente       | Un ID gestito dal core tra quelli nella tabella qui sotto. Un profilo non può fornire URL, versione o hash del firmatario.                                                                             |
 | `provisioning.software.companion.max_version` | Opzionale; predefinito assente       | Versione di rilascio con punti con la stessa sintassi e limite di 64 caratteri di `requires.min_core_version`.                                                                                         |
 | `provisioning.display.density`                | Opzionale; predefinito assente       | Intero da 80 a 640 dpi, oppure strategia denominata `nspanel-variant`.                                                                                                                                 |
 | `provisioning.display.font_scale`             | Opzionale; predefinito assente       | Numero finito da 0.5 a 1.5.                                                                                                                                                                            |
@@ -189,13 +189,14 @@ Una revisione schema 2 salvata può contenere `proximity_near_below`, `proximity
 | `provisioning.recipes`                        | Opzionale; predefinito `[]`          | Lista di massimo 32 selezioni di ricette gestite dal core.                                                                                                                                             |
 | `provisioning.recipes[].id`                   | Obbligatorio per elemento            | ID registrato unico. Lo schema 2 conosce `nspanel-pro.watchdog-e2big-repair` e `tpa10.vendor-stack-minimize`. Le voci non possono contenere argomenti, comandi, URL o definizioni di flussi di lavoro. |
 
-I tre ID WebView corrispondono alle seguenti build e metadati di compatibilità gestiti dal core:
+Gli ID WebView qui sotto corrispondono alle seguenti build e ai relativi metadati di compatibilità gestiti dal core:
 
 | ID artefatto          | Build gestita dal core                                                                                  |
 | --------------------- | ------------------------------------------------------------------------------------------------------- |
 | `lineageos-138-arm`   | LineageOS System WebView `138.0.7204.63`; ABI ARM `armeabi-v7a` e `arm64-v8a`; Android 8–9.             |
 | `lineageos-150-arm`   | LineageOS System WebView `150.0.7871.63`; ABI ARM `armeabi-v7a`; Android 10 o successivo.               |
 | `lineageos-150-arm64` | LineageOS System WebView `150.0.7871.63`; ABI ARM `armeabi-v7a` e `arm64-v8a`; Android 10 o successivo. |
+| `lineageos-156-arm`   | LineageOS System WebView `156.0.8078.47`; ABI ARM `armeabi-v7a`; Android 10 o successivo.               |
 
 Il campo artefatto WebView seleziona una build il cui download, checksum, pacchetto, versione e firmatario sono compilati nel core. Un aggiornamento dell'app del pannello avviato da Home Assistant può anche installare un WebView compatibile. Se resta incompleto, usa la relativa Riparazione di aggiornamento per riprovare. Importare o attivare un profilo non avvia un aggiornamento. Vedi [Aggiornare WebView](/it/hardware/guides/update-the-webview/).
 
@@ -228,18 +229,18 @@ Ogni driver selezionato da campi valorizzati deve comparire in `requires.drivers
 
 ### Limiti di sintassi e archiviazione
 
-| Ambito                       | Limite                                                               |
-| ---------------------------- | -------------------------------------------------------------------- |
-| Una revisione YAML grezza    | 128 KiB di byte UTF-8.                                               |
-| Numero di documenti YAML     | Esattamente uno; input vuoto non valido.                             |
-| Alias YAML                   | Zero.                                                                |
-| Annidamento                  | Massimo 20 livelli di raccolte.                                      |
-| Lavoro del parser            | Massimo 20.000 eventi.                                               |
-| Una mappa o lista            | Massimo 512 elementi prima dei limiti più restrittivi dei campi.     |
-| Una stringa                  | Massimo 16.384 caratteri prima dei limiti più restrittivi dei campi. |
-| Catalogo importato           | Massimo 128 revisioni ammesse.                                       |
-| Un ID profilo importato      | Massimo 16 revisioni ammesse.                                        |
-| Archiviazione YAML importato | Massimo 4 MiB totali.                                                |
+| Ambito                                          | Limite                                                               |
+| ----------------------------------------------- | -------------------------------------------------------------------- |
+| Una revisione YAML grezza                       | 128 KiB di byte UTF-8.                                               |
+| Numero di documenti YAML                        | Esattamente uno; input vuoto non valido.                             |
+| Alias YAML                                      | Zero.                                                                |
+| Annidamento                                     | Massimo 20 livelli di raccolte.                                      |
+| Lavoro del parser                               | Massimo 20.000 eventi.                                               |
+| Una mappa o lista                               | Massimo 512 elementi prima dei limiti più restrittivi dei campi.     |
+| Una stringa                                     | Massimo 16.384 caratteri prima dei limiti più restrittivi dei campi. |
+| Catalogo importato sul pannello                 | Massimo 128 revisioni ammesse.                                       |
+| Un ID profilo importato sul pannello            | Massimo 16 revisioni ammesse.                                        |
+| Archiviazione dello YAML importato sul pannello | Massimo 4 MiB totali.                                                |
 
 ## Requisiti
 
@@ -296,7 +297,7 @@ ha-paneld tratta gli errori di compatibilità come problemi di profili inattivi,
 - Un'attivazione fallita torna all'ultima revisione funzionante.
 - Se nessun profilo specifico può funzionare, ha-paneld parte con il comportamento prudente di `generic.yaml` integrato. Se quel fallback manca o è corrotto, un contratto di emergenza senza funzionalità mantiene disponibile l'interfaccia di gestione locale senza dichiarare hardware del pannello.
 
-Gli hash dei contenuti e le eventuali firme pubblicate separatamente rispondono a domande diverse. L'hash di revisione ha-paneld lega salvataggio e attivazione ai byte esaminati. Una firma esterna può identificare un editore, ma non è un segnale di autorità interpretato dal caricatore. Nessuno dei due concede root o il permesso di aggirare validazione e conferma.
+Gli hash dei contenuti e le eventuali firme pubblicate separatamente rispondono a domande diverse. Nella transazione di attivazione nativa del pannello, l’hash della revisione identifica lo YAML esatto salvato e selezionato. Una firma esterna può identificare un editore, ma non è un segnale di autorità interpretato dal caricatore. Nessuno dei due concede root o il permesso di aggirare validazione e conferma.
 
 ## Precedenza delle corrispondenze
 

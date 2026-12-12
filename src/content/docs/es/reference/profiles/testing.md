@@ -9,15 +9,15 @@ Que un archivo YAML sea válido no basta para dar por verificado un perfil de ha
 
 Asegúrate de que haya alguien presente que pueda ver y tocar el panel siempre que un candidato afecte al encendido o apagado de la pantalla, la captura de entradas, los LEDs, los relés, los lanzadores, los paquetes o el hardware que requiere privilegios. Durante las pruebas de un perfil, no reinicies un panel remoto, no desinstales software de él ni lo flashees. No reinicies un panel remoto bloqueado con PIN. El cifrado basado en archivos de Android puede impedir que ha-paneld se inicie antes del desbloqueo.
 
-Antes de preparar un cambio, comprueba que la revisión activa actual funciona correctamente y que la página **Perfil** muestra el destino de recuperación esperado. Exporta tanto la revisión activa como el nuevo candidato. Antes de probar el comportamiento de la pantalla, asegúrate de que puedes seguir accediendo al panel desde la interfaz local de gestión y de que hay un dashboard normal configurado.
+Antes de preparar un cambio, comprueba que la revisión activa funciona bien y verifica la revisión de recuperación. En la versión publicada 1.0 de la app del panel, usa la página independiente **Perfil**. Con las versiones compatibles de desarrollo de Panel Assistant 1.1, abre **Todos los paneles** → **Perfiles**, elige el panel en **Herramientas del panel** y abre **Recuperación**. Exporta o conserva el YAML exacto de la revisión activa y de la candidata. Antes de probar el comportamiento de la pantalla, comprueba que la interfaz de administración local del panel siga disponible y que haya un panel de control normal configurado.
 
 ## Secuencia de pruebas por etapas
 
 ### Etapa 1. Solo identidad y coincidencia
 
-Empieza con los metadatos, los requisitos y las reglas de coincidencia exacta, sin declarar hardware opcional. Importa, valida y compara sin activar. Comprueba que la huella prevista coincide y que las huellas muy parecidas quedan excluidas, sobre todo en paneles que comparten un modelo de referencia de Rockchip. Si un perfil también tiene una alternativa de coincidencia amplia, asigna a ese grupo una prioridad de rama menor y prueba una colisión entre perfiles en la que deba prevalecer la regla exacta de otro producto.
+Empieza con los metadatos, los requisitos y las reglas de coincidencia exacta, sin declarar hardware opcional. En la página **Perfil** de la versión 1.0, importa y valida sin activar. En el editor de desarrollo 1.1, elige el panel en **Comprobar en** y selecciona **Comprobar** para validar y comparar allí el YAML sin guardar. Comprueba que la huella prevista coincida y que las variantes parecidas no coincidan, especialmente entre paneles que comparten un modelo de referencia Rockchip. Si un perfil también tiene una alternativa amplia, asigna a ese grupo una prioridad de rama menor y prueba un conflicto entre perfiles en el que deba prevalecer la regla exacta de otro producto.
 
-Activa primero esta revisión mínima. Comprueba que el servicio vuelve a estar disponible, que la revisión figura como activa en la página **Perfil**, que siguen funcionando las capacidades que Generic ofrece de forma segura y que puedes volver a la revisión anterior con **Revertir**.
+Activa primero esta revisión mínima. En la versión 1.0, guarda una revisión local inactiva antes de activarla. En el flujo administrado de desarrollo 1.1, guarda un perfil independiente antes de asignarlo al panel de prueba. Si guardas cambios en un perfil compartido, los paneles que lo siguen pueden actualizarse. Comprueba que el servicio vuelva a estar disponible, que se ejecute la revisión prevista, que sigan funcionando las capacidades seguras de Generic y que la reversión restablezca la revisión anterior. Comprueba qué asignación central o valor predeterminado se aplica antes de confiar en que un panel administrado mantenga la revisión recuperada.
 
 ### Etapa 2. Capacidades estándar de Android
 
@@ -29,7 +29,7 @@ Añade las rutas candidatas o variantes de firmware que cuenten con el respaldo 
 
 ### Etapa 4. Un control de hardware visible para el usuario cada vez
 
-Prueba un solo mecanismo de LED, botón, relé o pantalla por revisión. Asegúrate de que se pueda observar el resultado físico y de que haya una vía de recuperación que no dependa del nuevo control. Si pruebas un candidato para apagar la pantalla, comprueba que puedes reactivar el panel localmente al tocar la pantalla antes de depender de Home Assistant o de la detección de proximidad. ha-paneld nunca debe dejar el panel con la pantalla apagada y sin responder.
+Prueba un solo mecanismo de LED, botón, relé o pantalla por revisión. Asegúrate de que se pueda observar el resultado físico y de disponer de una vía de recuperación independiente del nuevo control. Para un candidato que apaga la pantalla, verifica una forma de reactivarla localmente, por ejemplo, al tocarla o pulsar un botón físico, antes de confiar en Home Assistant o en la proximidad. ha-paneld nunca debe dejar el panel con la pantalla en negro y sin responder.
 
 En los dispositivos de entrada, comprueba el nodo de eventos, el tipo, el código, qué ocurre al pulsar y soltar, y si la captura exclusiva impide alguna acción esencial de Android. No captures en exclusiva una entrada de encendido o navegación solo porque su número de evento parezca plausible.
 
@@ -45,7 +45,7 @@ Un controlador que use acceso root o un auxiliar debe limitarse a la operación 
 
 Reinicia ha-paneld mediante el proceso de activación del perfil. Después, prueba un reinicio normal del dispositivo solo si hay alguien presente y es seguro hacerlo. Comprueba que vuelve a cargarse la revisión seleccionada, que se informa si se pierden permisos de acceso en vez de dar por hecho que se mantienen y que la interfaz de gestión sigue funcionando si falla un sondeo del controlador.
 
-Abre la vista previa de un candidato deliberadamente no válido o incompatible y demuestra que no se puede guardar ni activar desde la interfaz habitual. En un punto de prueba del entorno de desarrollo, reproduce el caso de una revisión ya instalada que pasa a ser incompatible al actualizar el núcleo y confirma que se vuelve automáticamente a la última revisión que se sabe que funcionaba correctamente. Al cambiar las capacidades, comprueba que Home Assistant detecte las nuevas entidades del panel y que se eliminen las entidades obsoletas detectadas antes para ese mismo panel.
+Abre la vista previa de un candidato deliberadamente no válido o incompatible y confirma que no se pueda activar por el flujo normal. En la versión 1.0, la validación nativa de la vista previa debe completarse correctamente antes de usar **Guardar revisión**. En el editor de desarrollo 1.1, usa **Comprobar** sobre el panel de destino antes de guardar o asignar. En un entorno de pruebas de desarrollo, comprueba también el caso en que una revisión ya instalada se vuelve incompatible tras actualizar el núcleo y confirma que se revierte automáticamente a la última revisión que funcionaba. Verifica que los cambios de capacidades retiren las entidades obsoletas del descubrimiento de Home Assistant, además de añadir las nuevas.
 
 ## Qué registrar
 
@@ -83,15 +83,15 @@ La validación comprueba la declaración y sus parámetros. Para saber si la cap
 
 ### La activación queda pendiente y la página se desconecta
 
-Es normal mientras se reinicia el servicio. La página **Perfil** consulta periódicamente el estado del servicio y el catálogo. Vuelve a conectarte al mismo panel y comprueba si el candidato pasó a estar activo, permanece pendiente durante unos instantes o se revirtió automáticamente.
+Es normal que haya una desconexión temporal mientras se reinicia el servicio. La página **Perfil** de la versión publicada 1.0 consulta periódicamente el estado del servicio y el catálogo. Vuelve a conectarte al mismo panel y confirma si el candidato está activo, sigue pendiente un momento o se revirtió automáticamente. En el editor de desarrollo 1.1, comprueba qué revisión indica el panel que está ejecutando cuando vuelva a conectarse. Una asignación guardada por sí sola no confirma la activación.
 
 ### El candidato se revirtió automáticamente
 
-Mantén activa la última revisión que se sabe que funcionaba correctamente. Exporta el candidato que falló y revisa su diagnóstico de activación antes de editarlo para crear una nueva revisión. No intentes reactivar una y otra vez los mismos bytes. Reduce el cambio a una sola capacidad, comprueba los requisitos y los permisos de acceso, y vuelve a probar.
+Mantén activa la última revisión que se sabe que funcionaba correctamente. En un panel administrado de forma centralizada, verifica si una asignación o un valor predeterminado compartido puede prevalecer sobre la recuperación o impedir alguna de sus acciones. Exporta o conserva el candidato que falló y revisa sus diagnósticos de activación antes de modificarlo para crear una revisión nueva. No vuelvas a activar repetidamente los mismos bytes. Reduce el cambio a una capacidad, comprueba los requisitos y permisos, y vuelve a probar.
 
 ### La vista previa de guardado o la activación está desactualizada
 
-Si al guardar se indica que la vista previa está desactualizada, vuelve a validar el YAML sin modificarlo e intenta de nuevo **Guardar revisión**. Esta acción usa un token de un solo uso que caduca al poco tiempo y está vinculado a los bytes exactos del YAML. Si al activar se indica que la revisión del catálogo está desactualizada, actualiza el catálogo, vuelve a comparar e intenta activar de nuevo la revisión exacta que inspeccionaste.
+En la página **Perfil** de la versión 1.0, si la vista previa está desactualizada, vuelve a validar el YAML sin modificarlo y vuelve a intentar **Guardar revisión**. El guardado nativo usa un token de corta duración y de un solo uso vinculado a los bytes exactos del YAML. Si la activación indica una revisión de catálogo obsoleta, actualiza el catálogo, vuelve a comparar e intenta activar la revisión exacta que inspeccionaste. En el editor de desarrollo 1.1, si otra persona actualizó la revisión compartida, vuelve a cargarla y comparar, o usa **Editar una copia** para conservar tu borrador por separado.
 
 ### El catálogo local de perfiles está lleno
 

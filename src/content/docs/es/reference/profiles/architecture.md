@@ -27,7 +27,7 @@ Esta separación establece un límite de seguridad y mantenimiento. Un perfil im
 
 El servicio en primer plano resuelve un perfil al arrancar y proporciona el mismo resultado inmutable a los sensores, los controladores de hardware, la interfaz HTTP y las entidades de Panel Assistant. Por tanto, activar un perfil requiere reiniciar el servicio. Cambiar algunos campos en caliente haría que los controladores de larga duración, los escuchadores de evdev y las entidades de Home Assistant discreparan sobre el panel.
 
-La activación sigue este orden.
+La activación nativa en el panel, tal como se realiza desde la página independiente **Perfil** de la versión publicada 1.0, sigue este orden.
 
 1. Analizar y validar el YAML no confiable sin cambiar el estado en ejecución.
 2. Mostrar el hash exacto del candidato, los resultados de compatibilidad y coincidencia, los riesgos y las diferencias respecto a la revisión activa.
@@ -39,7 +39,9 @@ La activación sigue este orden.
 
 En el paso 4, la respuesta HTTP se devuelve _antes_ de reiniciar. Así, quien hizo la solicitud recibe el resultado antes de que se cierre la conexión.
 
-La interfaz local sigue disponible si falla un perfil, de modo que es posible recuperarse por HTTP. Si no se puede usar ningún perfil específico instalado para el panel, ha-paneld normalmente resuelve el perfil integrado de respaldo `generic.yaml`. Si ese perfil integrado falta o está dañado, un contrato de emergencia sin capacidades mantiene disponible la interfaz de recuperación local sin dar por supuesto que el hardware es compatible.
+La app del panel mantiene disponible la administración local si falla un perfil. Si no se puede usar ningún perfil específico instalado para el panel, ha-paneld normalmente resuelve el perfil integrado de respaldo `generic.yaml`. Si ese perfil integrado falta o está dañado, un contrato de emergencia sin capacidades mantiene disponible la administración local sin dar por supuesto que el hardware sea compatible.
+
+Con las versiones de desarrollo compatibles de Panel Assistant 1.1, Home Assistant aloja la biblioteca de perfiles administrados. **Comprobar** permite previsualizar el YAML sin guardar en el panel elegido. **Guardar perfil** almacena una revisión en la biblioteca y puede actualizar la revisión que siguen los paneles asignados. Una excepción para un panel tiene prioridad sobre el ajuste predeterminado compartido del tipo. La entrega sigue pasando por la validación del panel y la activación que requiere reiniciar. **Recuperación** es independiente de la biblioteca, y una asignación central o una política predeterminada puede prevalecer sobre una acción de recuperación o impedirla.
 
 <a id="sources-and-immutability"></a>
 
@@ -47,9 +49,9 @@ La interfaz local sigue disponible si falla un perfil, de modo que es posible re
 
 Las revisiones integradas se incluyen en el APK y no se pueden editar ni eliminar. Al editar una se crea una copia local completa, de modo que el archivo local no depende de ningún estado modificable oculto en la copia integrada. Los archivos integrados están en el repositorio de ha-paneld, en [`app/src/main/assets/device-profiles`](https://github.com/panel-assistant/android/tree/main/app/src/main/assets/device-profiles).
 
-Las revisiones importadas se guardan por ID de perfil estable y por el SHA-256 en minúsculas del YAML exacto. Los tokens de vista previa vinculan la importación a los bytes inspeccionados. Las generaciones del catálogo impiden que un navegador con datos obsoletos sobrescriba o seleccione otra revisión después de que otro administrador cambie el catálogo.
+En el panel, las revisiones importadas se guardan por ID de perfil estable y por el SHA-256 en minúsculas del YAML exacto. Los tokens de vista previa vinculan la importación nativa a los bytes inspeccionados. Las generaciones del catálogo nativo impiden que una operación desactualizada seleccione otra revisión después de que otro administrador cambie el catálogo.
 
-El perfil se selecciona por coincidencia automática o se fija explícitamente a una revisión inmutable. Guardar o importar por sí solo nunca cambia la selección.
+El panel resuelve una revisión fijada expresamente o una coincidencia automática. Guardar una revisión inactiva en el panel no cambia la selección.
 
 <a id="matching"></a>
 
@@ -96,7 +98,7 @@ El borrador contiene deliberadamente valores desconocidos o marcados como TODO. 
 
 ## Esquema y compatibilidad
 
-El descriptor del esquema de perfiles y el catálogo de controladores son contratos tipados que mantiene el sistema en ejecución y que usan el analizador, la interfaz de perfiles y la referencia pública. Los campos normales desconocidos no superan la validación, los ID de los controladores y las recetas requeridos deben existir en el núcleo en ejecución y el esquema 2 es el único formato de documento admitido. Las revisiones guardadas con el esquema 1 todavía se pueden identificar, exportar y eliminar, pero no se pueden activar ni usar para volver a una revisión anterior.
+El descriptor del esquema de perfiles y el catálogo de controladores son contratos tipados que mantiene el sistema en ejecución y que se usan para validar. La página independiente **Perfil** de la versión 1.0 ofrece esta información. En el editor de desarrollo 1.1, el panel seleccionado proporciona su esquema y valida el YAML. Los campos normales desconocidos no superan la validación, los ID de controladores y recetas requeridos deben existir en el núcleo en ejecución y el esquema 2 es el único formato de documento admitido. Las revisiones del esquema 1 ya guardadas en el panel aún se pueden identificar, exportar y eliminar, pero no se pueden activar ni usar para revertir.
 
 La versión de contenido del perfil es independiente del esquema del documento. Los perfiles instalados se vuelven a validar tras actualizar la aplicación. Una revisión local incompatible no puede sustituir a un perfil activo que funciona correctamente.
 

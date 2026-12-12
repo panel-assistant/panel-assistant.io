@@ -41,11 +41,11 @@ Lenovo wymienia kamerę i mikrofon w konfiguracjach ThinkSmart View, ale w tym s
 
 Postępuj zgodnie z [procedurą katalogu społecznościowego](/pl/reference/profiles/community/), aby zaimportować [`community-lenovo-thinksmart-view-lineageos.yaml`](https://github.com/panel-assistant/android/blob/main/docs/profiles/unofficial/community-lenovo-thinksmart-view-lineageos.yaml), zweryfikować go i aktywować, gdy ktoś znajduje się przed panelem. Po ponownym uruchomieniu:
 
-1. Potwierdź, że strona **Profil** pokazuje `Unofficial Lenovo ThinkSmart View (LineageOS)` jako aktywny profil i nie przywraca profilu Generic.
+1. Potwierdź, że aktywny profil to `Unofficial Lenovo ThinkSmart View (LineageOS)` i że panel nie wrócił do profilu Generic.
 2. Wyłącz **Ekran** z poziomu Home Assistant i potwierdź, że system Android w pełni się usypia.
 3. Włącz **Ekran** z poziomu Home Assistant i potwierdź, że pulpit powraca bez ekranu blokady. Jeśli to się nie powiedzie, użyj fizycznego przycisku głośności, aby przywrócić działanie.
 4. Potwierdź, że sam dotyk nie wybudza panelu, zgodnie z pierwotnym testem sprzętu.
 5. Sprawdź, czy wartości oświetlenia otoczenia i zbliżenia reagują na fizyczne zmiany.
-6. Przetestuj **Cofnij** przed poleganiem na profilu podczas pracy bez nadzoru.
+6. Gdy ktoś nadal znajduje się przy panelu, przetestuj ścieżkę odzyskiwania opisaną w procedurze katalogu społecznościowego, zanim pozostawisz profil bez nadzoru.
 
 Raport współtwórcy obejmuje kroki 2 i 3 na opisanym oprogramowaniu układowym — właśnie to odnotowuje `tested_firmware`.

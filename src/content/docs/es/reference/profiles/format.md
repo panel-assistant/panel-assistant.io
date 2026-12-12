@@ -4,7 +4,7 @@ description: Resumen anotado de los perfiles de panel del esquema 2, con las reg
 sourceCommit: 2ef99e6f646c9c16596e51ebee3c239cce4ec471
 ---
 
-Los perfiles de panel en ejecución son documentos YAML con un esquema cerrado y versionado. La página Perfil de un panel compatible ofrece un descriptor de autoría legible por máquinas y un catálogo de controladores; esta página es un resumen anotado. Para todos los campos y el vocabulario de controladores de tu compilación instalada, usa Perfil. Aquí se explican el modelo de documento y las reglas de compatibilidad, sin sustituir la validación de la versión ha-paneld de destino.
+Los perfiles de panel en ejecución son documentos YAML con un esquema cerrado y versionado. Esta página es un resumen anotado. La app del panel en ejecución define el descriptor de autoría legible por máquinas y el catálogo de controladores. En la versión publicada 1.0 de la app del panel, usa la página independiente **Perfil**. Con las versiones compatibles de desarrollo de Panel Assistant 1.1, elige un panel en **Comprobar en**, dentro de **Todos los paneles** → **Perfiles**. El editor usa el esquema de ese panel y **Comprobar** valida el YAML en ese mismo panel.
 
 ## Modelo de documento
 
@@ -31,7 +31,7 @@ Los campos desconocidos son errores. Esto detecta erratas que de otro modo elimi
 
 Las claves YAML duplicadas, alias y claves recursivas son errores. Solo se permite un documento YAML. Las etiquetas YAML no pueden construir objetos de aplicación ni Java, y los perfiles no pueden contener predicados de expresión regular. El cargador admite como máximo 20 niveles de anidación, 20,000 eventos del analizador, 512 entradas en cada mapa o lista y 16,384 caracteres en cada cadena. Mantén documentos simples y explícitos aunque el editor YAML permita sintaxis más elaborada.
 
-Cada revisión YAML está limitada a 128 KiB. El catálogo local importado también está limitado a 128 revisiones totales, 16 por ID de perfil y 4 MiB de YAML. Exporta y elimina revisiones inactivas obsoletas antes de guardar más; las activas, pendientes y últimas válidas siguen protegidas. Estos límites evitan agotar almacenamiento o analizar un catálogo ilimitado al arrancar al intercambiar perfiles.
+Cada revisión YAML está limitada a 128 KiB. El catálogo de perfiles importados en cada panel, separado de la biblioteca de Home Assistant, está limitado a 128 revisiones totales, 16 por ID de perfil y 4 MiB de YAML. Exporta y elimina revisiones locales inactivas obsoletas antes de guardar más; las activas, pendientes y últimas válidas siguen protegidas. Estos límites evitan agotar almacenamiento o analizar un catálogo ilimitado al arrancar al intercambiar perfiles.
 
 Los campos obligatorios no pueden ser null. En los opcionales, el lector actual suele tratar null como ausencia, pero los autores deben omitir valores desconocidos para dejar clara la intención. Cadenas, listas y mapas vacíos, ceros y false son valores reales y pueden diferir de la omisión o del valor predeterminado documentado.
 
@@ -91,7 +91,7 @@ La versión del esquema pertenece a ha-paneld. Los autores no deben incrementarl
 
 ### `soc`
 
-`soc_class` sigue siendo la etiqueta amplia obligatoria de familia. El bloque estructurado opcional registra datos que Android no suele identificar fiablemente, como si un panel supuestamente de cuatro núcleos usa Cortex-A35 o Cortex-A55. Aparecen en Panel de control y Perfiles, pero se omiten del informe público breve `/diag`. Añade solo datos respaldados por una fuente pública o pruebas de hardware; omite lo desconocido en vez de adivinar.
+`soc_class` sigue siendo la etiqueta amplia obligatoria de familia. El bloque estructurado opcional registra datos que Android no suele identificar fiablemente, como si un panel anunciado como de cuatro núcleos usa Cortex-A35 o Cortex-A55. El **Panel de control** del panel y la página **Perfil** de la versión publicada 1.0 pueden mostrar estos valores. El informe público breve `/diag` los omite. Añade solo datos respaldados por una fuente pública o pruebas de hardware; omite lo desconocido en vez de adivinar.
 
 | Campo                          | Presencia                              | Tipo y validación                                                                                                                                                            |
 | ------------------------------ | -------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -154,7 +154,7 @@ La versión del esquema pertenece a ha-paneld. Los autores no deben incrementarl
 | `identity.model`                | Opcional; predeterminado ausente        | Cadena no vacía ni compuesta solo por espacios en blanco, de 1 a 100 caracteres, sin controles C0 ni DEL; ausencia significa deducir en ejecución.                           |
 | `identity.model_label_strategy` | Opcional; predeterminado `display-name` | `display-name` o `nspanel-product-version`.                                                                                                                                  |
 
-Una revisión guardada del esquema 2 puede contener `proximity_near_below`, `proximity_near_raw`, `proximity_far_raw` o `proximity_graded_strategy`. El cargador solo acepta estas claves retiradas como marcas de compatibilidad: las ignora al cargar y las omite al serializar el documento. Exportar una revisión inmutable guardada conserva sus bytes originales. En ejecución se usan valores calibrados predeterminados del perfil de sensor o la configuración guiada guardada, y se comprueba la fuente activa antes de informar valores normalizados.
+Una revisión guardada del esquema 2 puede contener `proximity_near_below`, `proximity_near_raw`, `proximity_far_raw` o `proximity_graded_strategy`. El cargador solo acepta estas claves retiradas como marcas de compatibilidad: las ignora al cargar y las omite al serializar el documento. Exportar una revisión inmutable guardada conserva sus bytes originales. El campo separado `sensors.proximity_calibration` puede aportar valores predeterminados de calibración medidos para las fuentes activas aptas. El sistema comprueba la fuente en ejecución antes de informar valores normalizados y puede usar la calibración guardada mediante la configuración guiada.
 
 ### `input`, `cpu` y `display`
 
@@ -176,7 +176,7 @@ Una revisión guardada del esquema 2 puede contener `proximity_near_below`, `pro
 | `provisioning.access`                         | Opcional; predeterminado `{}`         | Mapa de recomendaciones de acceso.                                                                                                                                                                            |
 | `provisioning.access.shizuku`                 | Campo de compatibilidad retirado      | Se aceptan e ignoran valores antiguos. No aportan vía de acceso en ejecución.                                                                                                                                 |
 | `provisioning.software`                       | Opcional; predeterminado `{}`         | Mapa de política de software controlada por el núcleo.                                                                                                                                                        |
-| `provisioning.software.webview.artifact`      | Opcional; predeterminado ausente      | ID del núcleo `lineageos-138-arm`, `lineageos-150-arm` o `lineageos-150-arm64`. Un perfil no puede aportar URL, versión ni hash del firmante.                                                                 |
+| `provisioning.software.webview.artifact`      | Opcional; predeterminado ausente      | Un ID definido por el núcleo de la tabla siguiente. Un perfil no puede aportar URL, versión ni hash del firmante.                                                                                             |
 | `provisioning.software.companion.max_version` | Opcional; predeterminado ausente      | Versión con puntos con la misma sintaxis y límite de 64 caracteres que `requires.min_core_version`.                                                                                                           |
 | `provisioning.display.density`                | Opcional; predeterminado ausente      | Entero de 80 a 640 dpi o estrategia `nspanel-variant`.                                                                                                                                                        |
 | `provisioning.display.font_scale`             | Opcional; predeterminado ausente      | Número finito de 0.5 a 1.5.                                                                                                                                                                                   |
@@ -189,13 +189,14 @@ Una revisión guardada del esquema 2 puede contener `proximity_near_below`, `pro
 | `provisioning.recipes`                        | Opcional; predeterminado `[]`         | Lista de hasta 32 selecciones de recetas del núcleo.                                                                                                                                                          |
 | `provisioning.recipes[].id`                   | Obligatorio por elemento              | ID registrado único. El esquema 2 conoce `nspanel-pro.watchdog-e2big-repair` y `tpa10.vendor-stack-minimize`. Las entradas no pueden contener argumentos, comandos, URL ni definiciones de flujos de trabajo. |
 
-Los tres IDs WebView se resuelven a estas compilaciones y metadatos de compatibilidad controlados por el núcleo:
+Los siguientes ID de WebView corresponden a compilaciones y metadatos de compatibilidad definidos por el núcleo:
 
 | ID de artefacto       | Compilación del núcleo                                                                                  |
 | --------------------- | ------------------------------------------------------------------------------------------------------- |
 | `lineageos-138-arm`   | LineageOS System WebView `138.0.7204.63`; ARM ABIs `armeabi-v7a` y `arm64-v8a`; Android 8–9.            |
 | `lineageos-150-arm`   | LineageOS System WebView `150.0.7871.63`; ARM ABI `armeabi-v7a`; Android 10 o posterior.                |
 | `lineageos-150-arm64` | LineageOS System WebView `150.0.7871.63`; ARM ABIs `armeabi-v7a` y `arm64-v8a`; Android 10 o posterior. |
+| `lineageos-156-arm`   | LineageOS System WebView `156.0.8078.47`; ABI ARM `armeabi-v7a`; Android 10 o posterior.                |
 
 El campo de artefacto WebView elige una compilación cuya descarga, suma de comprobación, paquete, versión y firmante están compilados en el núcleo. Una actualización de la app iniciada desde Home Assistant también puede instalar un WebView compatible. Si queda incompleta, usa su reparación de actualización para reintentar. Importar o activar un perfil no inicia una actualización. Consulta [Actualizar WebView](/es/hardware/guides/update-the-webview/).
 
@@ -228,18 +229,18 @@ Cada controlador seleccionado por campos rellenados debe aparecer en `requires.d
 
 ### Cuotas de sintaxis y almacenamiento
 
-| Ámbito                         | Límite                                                            |
-| ------------------------------ | ----------------------------------------------------------------- |
-| Una revisión YAML sin procesar | 128 KiB de bytes UTF-8.                                           |
-| Cantidad de documentos YAML    | Exactamente uno; entrada vacía no válida.                         |
-| Alias YAML                     | Cero.                                                             |
-| Anidación                      | Máximo 20 niveles de colecciones.                                 |
-| Trabajo del analizador         | Máximo 20,000 eventos del analizador.                             |
-| Cada mapa o lista              | Máximo 512 entradas antes de límites de campo más estrechos.      |
-| Cada cadena                    | Máximo 16,384 caracteres antes de límites de campo más estrechos. |
-| Catálogo importado             | Máximo 128 revisiones admitidas.                                  |
-| Un ID de perfil importado      | Máximo 16 revisiones admitidas.                                   |
-| Almacenamiento YAML importado  | Máximo 4 MiB en total.                                            |
+| Ámbito                                       | Límite                                                            |
+| -------------------------------------------- | ----------------------------------------------------------------- |
+| Una revisión YAML sin procesar               | 128 KiB de bytes UTF-8.                                           |
+| Cantidad de documentos YAML                  | Exactamente uno; entrada vacía no válida.                         |
+| Alias YAML                                   | Cero.                                                             |
+| Anidación                                    | Máximo 20 niveles de colecciones.                                 |
+| Trabajo del analizador                       | Máximo 20,000 eventos del analizador.                             |
+| Cada mapa o lista                            | Máximo 512 entradas antes de límites de campo más estrechos.      |
+| Cada cadena                                  | Máximo 16,384 caracteres antes de límites de campo más estrechos. |
+| Catálogo importado del panel                 | Máximo 128 revisiones admitidas.                                  |
+| Un ID de perfil importado en el panel        | Máximo 16 revisiones admitidas.                                   |
+| Almacenamiento de YAML importado en el panel | Máximo 4 MiB en total.                                            |
 
 ## Requisitos
 
@@ -296,7 +297,7 @@ ha-paneld trata los fallos de compatibilidad como problemas de perfil inactivo, 
 - Un fallo de activación vuelve a la última revisión válida.
 - Si ningún perfil específico puede ejecutarse, ha-paneld arranca con el comportamiento conservador de `generic.yaml` incluido. Si falta o está corrupto, un contrato de emergencia sin capacidades mantiene disponible la gestión local sin afirmar hardware del panel.
 
-Los hashes de contenido y las firmas publicadas por separado responden a preguntas distintas. El hash de revisión vincula guardado y activación a los bytes inspeccionados. Una firma externa puede ayudar a identificar al publicador, pero el cargador no la interpreta como señal de autoridad. Ninguno concede root ni permiso para eludir validación y confirmación.
+Los hashes de contenido y las firmas publicadas por separado responden a preguntas distintas. En la activación nativa del panel, el hash de la revisión identifica el YAML exacto que se guarda y selecciona. Una firma externa puede ayudar a identificar al publicador, pero el cargador no la interpreta como señal de autoridad. Ninguno concede root ni permiso para eludir validación y confirmación.
 
 ## Prioridad de coincidencias
 

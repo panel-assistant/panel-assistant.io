@@ -9,15 +9,15 @@ La convalida di un file YAML verifica che la struttura del documento consenta a 
 
 Assicurati che qualcuno sia sul posto e possa vedere e toccare il pannello ogni volta che un candidato interviene sull'accensione o sullo spegnimento dello schermo, sull'acquisizione degli input, sui LED, sui relè, sui launcher, sui pacchetti o sull'hardware con accesso privilegiato. Per i test del profilo su un pannello remoto, non riavviare il pannello, non disinstallare l'app e non eseguire il flashing. Non riavviare un pannello remoto bloccato da PIN. La crittografia basata su file di Android può impedire l'avvio di ha-paneld prima dello sblocco.
 
-Prima di preparare una modifica, verifica che la revisione attiva funzioni correttamente e che la pagina «Profilo» mostri la revisione di ripristino prevista. Esporta sia la revisione attiva sia il nuovo candidato. Prima di provare il comportamento dello schermo, assicurati che il pannello resti raggiungibile dall'interfaccia di gestione locale e che sia configurata una plancia normale.
+Prima di preparare una modifica, verifica che la revisione attiva funzioni correttamente e controlla a quale revisione puoi tornare. Nell’app del pannello 1.0 rilasciata, usa la pagina autonoma **Profilo**. Con lo stack compatibile di sviluppo di Panel Assistant 1.1, apri **Tutti i pannelli** → **Profili**, scegli il pannello in **Strumenti del pannello** e apri **Ripristino**. Esporta o conserva lo YAML esatto sia della revisione attiva sia di quella candidata. Prima di provare il comportamento dello schermo, assicurati che il pannello resti raggiungibile dall’interfaccia di gestione locale e che sia configurata una plancia normale.
 
 ## Sequenza di test per fasi
 
 ### Fase 1. Solo identità e corrispondenza
 
-Inizia con i metadati, i requisiti e le regole di corrispondenza esatte, omettendo l'hardware opzionale. Importa, convalida e confronta il profilo senza attivarlo. Verifica che l'impronta prevista corrisponda e che quelle simili siano escluse, soprattutto per pannelli che condividono un modello di riferimento Rockchip. Se un profilo ha anche un fallback più ampio, assegna a quel gruppo una priorità di ramo più bassa e prova un caso di sovrapposizione tra profili in cui deve prevalere la regola esatta di un altro prodotto.
+Inizia con i metadati, i requisiti e le regole di corrispondenza esatte, omettendo l'hardware opzionale. Nella pagina **Profilo** della versione 1.0, importa e convalida senza attivare. Nell’editor di sviluppo 1.1, scegli il pannello di destinazione in **Verifica su** e seleziona **Verifica** per convalidare e confrontare lo YAML non salvato su quel pannello. Verifica che l'impronta prevista corrisponda e che quelle simili siano escluse, soprattutto per pannelli che condividono un modello di riferimento Rockchip. Se un profilo ha anche un fallback più ampio, assegna a quel gruppo una priorità di ramo più bassa e prova un caso di sovrapposizione tra profili in cui deve prevalere la regola esatta di un altro prodotto.
 
-Attiva per prima questa revisione minima. Verifica che il servizio torni disponibile, che la pagina «Profilo» mostri la revisione come attiva, che le funzionalità utilizzabili in sicurezza con Generic continuino a funzionare e che il ripristino riporti alla revisione precedente.
+Attiva per prima questa revisione minima. Nella versione 1.0, salva la revisione locale come inattiva prima di attivarla. Nella procedura gestita della versione di sviluppo 1.1, salva un profilo indipendente prima di assegnarlo al pannello di prova. Salvare modifiche a un profilo condiviso può aggiornare i pannelli che lo seguono. Verifica che il servizio torni disponibile, che la revisione desiderata sia in esecuzione, che le funzionalità utilizzabili in sicurezza con Generic continuino a funzionare e che il ripristino riporti alla revisione precedente. Controlla l’assegnazione o il profilo predefinito centrale effettivo prima di fare affidamento sul fatto che un pannello gestito mantenga la revisione ripristinata.
 
 ### Fase 2. Funzionalità standard di Android
 
@@ -29,7 +29,7 @@ Aggiungi i percorsi candidati o le varianti del firmware corroborati dalla diagn
 
 ### Fase 4. Un comando hardware visibile all'utente alla volta
 
-Prova un solo LED, pulsante, relè o meccanismo di controllo dello schermo per revisione. Assicurati di poter osservare l'effetto fisico e predisponi una via di ripristino indipendente dal nuovo comando. Se il candidato spegne lo schermo, verifica il risveglio toccando il pannello prima di fare affidamento su Home Assistant o sul sensore di prossimità. ha-paneld non deve mai lasciare il pannello con lo schermo nero e senza risposta.
+Prova un solo LED, pulsante, relè o meccanismo di controllo dello schermo per revisione. Assicurati di poter osservare l'effetto fisico e predisponi una via di ripristino indipendente dal nuovo comando. Se il candidato spegne lo schermo, verifica un’azione di risveglio locale, come il tocco o un pulsante fisico, prima di fare affidamento su Home Assistant o sul sensore di prossimità. ha-paneld non deve mai lasciare il pannello con lo schermo nero e senza risposta.
 
 Per i dispositivi di input, verifica il nodo degli eventi, il tipo, il codice, il comportamento alla pressione e al rilascio e se l'acquisizione esclusiva impedisce un'azione essenziale di Android. Non acquisire in esclusiva un input di accensione o di navigazione solo perché il suo numero di evento sembra plausibile.
 
@@ -45,7 +45,7 @@ Un driver che usa root o un helper deve limitarsi all'operazione implementata ne
 
 Riavvia ha-paneld tramite la procedura di attivazione del profilo. Poi prova un normale riavvio del dispositivo solo se qualcuno è sul posto e il riavvio è sicuro. Verifica che la revisione selezionata torni attiva, che un'eventuale perdita di autorizzazioni venga segnalata e che l'interfaccia di gestione resti disponibile se il controllo di un driver fallisce.
 
-Apri l'anteprima di un candidato volutamente non valido o incompatibile e verifica che l'interfaccia normale non consenta di salvarlo né di attivarlo. In un ambiente di test per lo sviluppo, prova anche il caso di una revisione già installata che diventa incompatibile dopo un aggiornamento del core. Verifica che venga ripristinata automaticamente l'ultima revisione funzionante nota. Quando cambiano le funzionalità, verifica che Home Assistant aggiunga le nuove entità del pannello e rimuova quelle obsolete dello stesso pannello rilevate in precedenza.
+Apri l'anteprima di un candidato volutamente non valido o incompatibile e verifica che la procedura normale non consenta di attivarlo. Nella versione 1.0, la convalida nell’anteprima nativa deve riuscire prima di usare **Salva revisione**. Nell’editor di sviluppo 1.1, usa **Verifica** sul pannello di destinazione prima di salvare o assegnare. In un ambiente di test per lo sviluppo, prova anche il caso di una revisione già installata che diventa incompatibile dopo un aggiornamento del core. Verifica che venga ripristinata automaticamente l'ultima revisione funzionante nota. Quando cambiano le funzionalità, verifica che Home Assistant aggiunga le nuove entità del pannello e rimuova quelle obsolete dello stesso pannello rilevate in precedenza.
 
 ## Cosa annotare
 
@@ -83,15 +83,15 @@ La convalida controlla quanto dichiarato nel profilo e i relativi parametri. Per
 
 ### L'attivazione risulta in sospeso e la pagina perde la connessione
 
-È normale durante il riavvio del servizio. La pagina «Profilo» consulta periodicamente lo stato del servizio e il catalogo. Riconnettiti allo stesso pannello e verifica se il candidato è diventato attivo, è rimasto in sospeso per un breve periodo oppure se l'attivazione è stata annullata con un ripristino automatico.
+Una disconnessione temporanea è normale mentre il servizio si riavvia. Nella versione 1.0 rilasciata, la pagina **Profilo** consulta periodicamente lo stato del servizio e il catalogo. Riconnettiti allo stesso pannello e verifica se il candidato è diventato attivo, è rimasto in sospeso per un breve periodo oppure se l’attivazione è stata annullata con un ripristino automatico. Nell’editor di sviluppo 1.1, controlla la versione del profilo indicata come in esecuzione dopo la riconnessione del pannello. Un’assegnazione salvata, da sola, non conferma l’attivazione.
 
 ### L'attivazione del candidato è stata annullata con un ripristino automatico
 
-Mantieni attiva l'ultima revisione funzionante nota. Esporta il candidato che ha dato problemi ed esamina la diagnostica di attivazione prima di modificarlo per creare una nuova revisione. Non tentare più volte di riattivare lo stesso contenuto byte per byte. Limita la modifica a una sola funzionalità, verifica i requisiti e le autorizzazioni effettive, poi riprova.
+Mantieni attiva l'ultima revisione funzionante nota. Se il pannello è gestito centralmente, controlla se un’assegnazione o un profilo predefinito condiviso possa prevalere sul ripristino o impedirne l’esecuzione. Esporta o conserva il candidato che ha dato problemi ed esamina la diagnostica di attivazione prima di modificarlo per creare una nuova revisione. Non tentare più volte di riattivare lo stesso contenuto byte per byte. Limita la modifica a una sola funzionalità, verifica i requisiti e le autorizzazioni effettive, poi riprova.
 
 ### Il salvataggio o l'attivazione segnala dati obsoleti
 
-Se al salvataggio viene segnalata un'anteprima obsoleta, convalida di nuovo lo stesso YAML senza modificarlo e riprova con **Salva revisione**. Il salvataggio usa un token monouso che scade dopo poco tempo ed è vincolato ai byte esatti dello YAML. Se l'attivazione segnala una revisione obsoleta del catalogo, aggiorna il catalogo, ripeti il confronto e riprova ad attivare esattamente la revisione che hai esaminato.
+Nella pagina **Profilo** della versione 1.0, se al salvataggio viene segnalata un'anteprima obsoleta, convalida di nuovo lo stesso YAML senza modificarlo e riprova con **Salva revisione**. Il salvataggio usa un token monouso che scade dopo poco tempo ed è vincolato ai byte esatti dello YAML. Se l'attivazione segnala una revisione obsoleta del catalogo, aggiorna il catalogo, ripeti il confronto e riprova ad attivare esattamente la revisione che hai esaminato. Nell’editor di sviluppo 1.1, se qualcun altro ha aggiornato la revisione condivisa, ricaricala e ripeti il confronto oppure usa **Modifica una copia** per conservare la tua bozza separatamente.
 
 ### Il catalogo locale dei profili è pieno
 

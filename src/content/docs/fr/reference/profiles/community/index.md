@@ -9,20 +9,29 @@ sourceCommit: 1969c9acf0faa42c05410c5b96af34f9e6b10eb4
 
 Ce catalogue regroupe des profils communautaires non intégrés à ha-paneld. La présence d’un profil ici ne signifie pas que ha-paneld fonctionne sur le matériel commercial nommé tel qu’il est vendu. Chaque profil peut décrire un reflashage particulier, une modification du micrologiciel ou une seule installation signalée plutôt que le logiciel d’origine du fabricant.
 
-Les profils communautaires ne sont jamais sélectionnés automatiquement. Téléchargez le fichier YAML individuel, examinez sa source, le micrologiciel testé et ses limites, puis importez-le depuis la page **Profils** du panneau. L’importation et la validation sont uniquement un aperçu : elles n’enregistrent ni n’activent le profil.
+Les profils communautaires ne participent pas à la sélection automatique des profils intégrés à l’application du panneau. Téléchargez le fichier YAML individuel, puis examinez sa source, les micrologiciels testés et ses limites. Suivez les étapes correspondant à votre version.
 
-Avant d’enregistrer, exigez que l’aperçu indique que chaque prédicat d’un groupe de correspondance complet concorde avec les caractéristiques immuables de l’appareil. Un nom correspondant ne suffit pas. L’activation vérifie strictement cette identité et rejette les captures dangereuses de l’écran tactile, mais ne vérifie pas préalablement chaque voie privilégiée en direct. Après le redémarrage contrôlé, les pilotes actifs propres aux capacités sondent leurs interfaces et leurs autorisations à l’initialisation ou à l’utilisation ; les capacités indisponibles restent indisponibles, et l’état de santé au démarrage détermine si le candidat reste actif ou fait l’objet d’un retour arrière. Ne considérez jamais une importation ou une activation réussie comme la preuve que toutes les capacités déclarées fonctionnent.
+Avant d’enregistrer, vérifiez que le contrôle ou l’aperçu indique que toutes les conditions d’un groupe de correspondance complet concordent avec les caractéristiques immuables du panneau. Un nom correspondant ne suffit pas. L’activation sur le panneau vérifie strictement cette identité et refuse les captures exclusives dangereuses de l’écran tactile, mais ne vérifie pas d’avance chaque voie d’accès privilégiée. Après le redémarrage contrôlé, les pilotes propres à chaque capacité sondent leurs interfaces et leurs droits à l’initialisation ou à l’utilisation. Les capacités indisponibles le restent. L’état de santé au démarrage détermine si la révision candidate reste active ou si le panneau revient à la précédente. La réussite de la vérification, de l’importation ou de l’activation ne prouve pas que toutes les capacités déclarées fonctionnent.
 
 ## Essayer un profil communautaire en sécurité
 
-1. Ouvrez la page de l’appareil du panneau dans Home Assistant, sélectionnez **Visiter**, puis ouvrez **Profils**. Exportez la révision active et créez une sauvegarde complète actuelle du panneau. En connexion directe, utilisez le port HTTP indiqué par le panneau (`http://<panel-ip>:8888/profiles` avec le port par défaut).
-2. Téléchargez et examinez le YAML. Confirmez que ses hypothèses exactes de micrologiciel et de modifications décrivent le panneau devant vous.
-3. Collez ou téléversez le YAML sur **Profils**, puis validez-le. Ne continuez pas si la correspondance d’identité est incomplète, si un pilote compilé requis manque ou si un mappage d’entrée dangereux est signalé. La validation ne prouve pas l’autorisation matérielle réelle.
-4. Enregistrez le contenu validé comme révision locale inactive. L’enregistrement ne modifie toujours pas le profil en cours d’exécution.
-5. Testez-le et activez-le uniquement lorsqu’une personne peut voir et toucher le panneau, en suivant la [liste de vérification des profils](/fr/reference/profiles/testing/). L’activation est liée à l’identifiant exact du profil, à sa révision et à son empreinte de contenu.
-6. Après le redémarrage, examinez les résultats réels des capacités et confirmez la révision active, les commandes attendues et les entités Home Assistant. Une voie indisponible doit le rester au lieu d’être considérée comme réussie. Essayez **Revenir en arrière** avant de compter sur le profil sans surveillance ; un échec de santé au démarrage doit rétablir automatiquement la dernière révision connue comme fonctionnelle.
+**Version publiée 1.0 de l’application du panneau**
 
-Revenir à **Passer en automatique** ne sélectionne qu’un profil intégré ou le profil de repli prudent Generic. Cela ne réactive pas automatiquement une révision communautaire.
+1. Ouvrez la page de l’appareil du panneau dans Home Assistant, sélectionnez **Visiter**, puis ouvrez **Profil**. Exportez la révision active et faites une sauvegarde complète à jour du panneau. En connexion directe, utilisez le port HTTP indiqué par le panneau (`http://<panel-ip>:8888/profiles` avec le port par défaut).
+2. Téléchargez et examinez le YAML. Vérifiez que le micrologiciel et les modifications indiqués correspondent exactement à ceux du panneau devant vous.
+3. Utilisez **Importer** et **Valider le YAML** sur la page **Profil**. Ne poursuivez pas si l’identité ne correspond que partiellement, si un pilote compilé requis est absent ou si une configuration d’entrée dangereuse est signalée. La validation ne prouve pas que les droits nécessaires sont disponibles sur le matériel.
+4. Utilisez **Enregistrer la révision** pour conserver une révision locale inactive. L’enregistrement laisse le profil en cours d’exécution inchangé.
+5. Testez le profil et utilisez **Activer** uniquement lorsqu’une personne peut voir et toucher le panneau, en suivant la [liste de vérification des profils](/fr/reference/profiles/testing/). L’activation est liée à l’identifiant, à la révision et à l’empreinte exacts du profil.
+6. Après le redémarrage, examinez les capacités effectives et confirmez la révision active, les commandes attendues et les entités Home Assistant. Une voie indisponible doit rester indiquée comme telle. Testez **Revenir en arrière** avant de vous fier au profil sans surveillance. Un échec des contrôles au démarrage peut rétablir automatiquement la dernière révision connue comme fonctionnelle.
+
+Dans la procédure autonome 1.0, **Passer en automatique** rétablit la sélection parmi les profils intégrés ou le profil Generic.
+
+**Versions de développement de Panel Assistant 1.1 avec une application du panneau compatible**
+
+1. Faites une sauvegarde complète à jour du panneau et conservez le YAML exact des révisions active et candidate. Dans Home Assistant, ouvrez **Tous les panneaux** → **Profils**. Sélectionnez le panneau cible sous **Vérifier sur**, collez le YAML examiné dans l’éditeur et sélectionnez **Vérifier**. Avant d’enregistrer, effectuez les mêmes contrôles d’identité, de compatibilité et de configuration des entrées.
+2. Sélectionnez **Enregistrer le profil** pour stocker un profil indépendant dans la bibliothèque. Si vous modifiez un profil partagé, l’enregistrement peut mettre à jour les panneaux qui l’utilisent.
+3. En présence de quelqu’un sur place, utilisez le bouton **Essayer sur …**, qui porte le nom du panneau de test. Vérifiez la révision active, les capacités et les entités lorsque l’application est de nouveau accessible.
+4. Sous **Outils du panneau**, choisissez le panneau, puis ouvrez **Récupération**. Une affectation centrale ou une politique par défaut peut prendre le pas sur la récupération ou l’empêcher. Pendant qu’une personne est encore devant le panneau, assurez-vous de disposer d’une voie de récupération et testez-la avant de vous fier au profil sans surveillance.
 
 ## Activer la caméra sur un panneau dont le profil n’en déclare pas
 

@@ -9,20 +9,29 @@ sourceCommit: 1969c9acf0faa42c05410c5b96af34f9e6b10eb4
 
 Este catálogo contiene perfiles aportados por la comunidad que no se incluyen en ha-paneld. Que un perfil aparezca aquí no significa que ha-paneld funcione en el hardware comercial indicado tal como se vende. Cada perfil puede describir un flasheo concreto, una modificación del firmware o una única instalación comunicada, en lugar del software original del fabricante.
 
-Los perfiles de la comunidad nunca se seleccionan automáticamente. Descarga el archivo YAML individual, revisa su procedencia, el firmware probado y sus limitaciones, y utiliza la página **Perfiles** del panel para importarlo. Importar y validar solo ofrecen una vista previa; no guardan ni activan el perfil.
+Los perfiles de la comunidad no participan en la selección automática de perfiles incluidos en la app del panel. Descarga el archivo YAML individual y revisa su procedencia, el firmware probado y sus limitaciones. Sigue los pasos de tu versión.
 
-Antes de guardar, exige que la vista previa indique que todos los predicados de un grupo completo de coincidencia concuerdan con los datos inmutables del dispositivo. Una coincidencia de nombre por sí sola no basta. La activación comprueba estrictamente esa identidad y rechaza capturas inseguras de la pantalla táctil, pero no comprueba de antemano todas las vías privilegiadas reales. Tras el reinicio controlado, los controladores de cada capacidad comprueban sus interfaces y permisos al inicializarse o utilizarse; las capacidades no disponibles siguen sin estarlo y el estado de salud del arranque determina si el candidato permanece activo o se revierte. Nunca consideres una importación o activación correcta como prueba de que todas las capacidades declaradas funcionan.
+Antes de guardar, verifica que el resultado de la comprobación o la vista previa indique que todos los predicados de un grupo completo de coincidencia concuerdan con los datos inmutables del dispositivo. Una coincidencia de nombre por sí sola no basta. La activación nativa comprueba estrictamente esa identidad y rechaza las tomas inseguras de control exclusivo de la entrada táctil, pero no comprueba de antemano todas las vías privilegiadas reales. Tras el reinicio controlado, los controladores de cada capacidad comprueban sus interfaces y permisos al inicializarse o utilizarse; las capacidades no disponibles siguen sin estarlo y el estado de salud del arranque determina si el candidato permanece activo o se revierte. Nunca consideres una comprobación, importación o activación correcta como prueba de que todas las capacidades declaradas funcionan.
 
 ## Probar un perfil de la comunidad con seguridad
 
-1. Abre la página del dispositivo del panel en Home Assistant, selecciona **Visitar** y abre **Perfiles**. Exporta la revisión activa y haz una copia de seguridad completa y actual del panel. Si te conectas directamente, utiliza el puerto HTTP que indique el panel (`http://<panel-ip>:8888/profiles` con el puerto predeterminado).
-2. Descarga y revisa el YAML. Confirma que sus supuestos sobre el firmware exacto y las modificaciones describen el panel que tienes delante.
-3. Pega o carga el YAML en **Perfiles** y valídalo. No continúes si la coincidencia de identidad es incompleta, falta un controlador compilado obligatorio o se informa de una asignación de entrada insegura. La validación no demuestra que existan los permisos reales sobre el hardware.
-4. Guarda el contenido validado como revisión local inactiva. Guardarlo sigue sin alterar el perfil en ejecución.
-5. Pruébalo y actívalo solo cuando alguien pueda ver y tocar el panel, siguiendo la [lista de comprobaciones de perfiles](/es/reference/profiles/testing/). La activación queda vinculada al identificador exacto del perfil, su revisión y el hash de contenido.
-6. Tras reiniciar, revisa los resultados reales de las capacidades y confirma la revisión activa, los controles esperados y las entidades de Home Assistant. Una vía no disponible debe seguir figurando así, sin tratarse como correcta. Prueba **Revertir** antes de confiar en el perfil sin supervisión; un fallo de salud del arranque debería devolver automáticamente a la última revisión válida.
+**Versión publicada 1.0 de la app del panel**
 
-Volver a **Usar selección automática** selecciona únicamente un perfil incluido o el perfil Genérico conservador. No reactivará automáticamente una revisión de la comunidad.
+1. Abre la página del dispositivo del panel en Home Assistant, selecciona **Visitar** y abre **Perfil**. Exporta la revisión activa y haz una copia de seguridad completa y actualizada del panel. Si te conectas directamente, usa el puerto HTTP que indica el panel (`http://<panel-ip>:8888/profiles` con el puerto predeterminado).
+2. Descarga y revisa el YAML. Confirma que sus supuestos sobre el firmware exacto y las modificaciones describen el panel que tienes delante.
+3. Usa **Importar** y **Validar YAML** en la página **Perfil**. No continúes si la coincidencia de identidad es incompleta, falta un controlador compilado necesario o se indica una asignación insegura de las entradas. La validación no demuestra que se disponga de los permisos necesarios en el hardware en ejecución.
+4. Usa **Guardar revisión** para almacenar una revisión local inactiva. Guardarla deja intacto el perfil en ejecución.
+5. Pruébala y usa **Activar** solo cuando alguien pueda ver y tocar el panel, siguiendo la [lista de comprobaciones de perfiles](/es/reference/profiles/testing/). La activación queda vinculada al ID, la revisión y el hash de contenido exactos del perfil.
+6. Tras reiniciar, revisa qué capacidades están disponibles y confirma la revisión activa, los controles esperados y las entidades de Home Assistant. Una vía no disponible debe seguir figurando como tal. Prueba **Revertir** antes de confiar en el perfil sin supervisión. Si fallan las comprobaciones de arranque, el panel puede volver automáticamente a la última revisión que funcionaba.
+
+En la página independiente de la versión 1.0, **Usar selección automática** devuelve el panel a la selección entre los perfiles incluidos o a Generic.
+
+**Compilaciones de desarrollo de Panel Assistant 1.1 con una app del panel compatible**
+
+1. Haz una copia de seguridad completa y actualizada del panel y conserva el YAML exacto de la revisión activa y de la candidata. En Home Assistant, abre **Todos los paneles** → **Perfiles**. Elige el panel de destino en **Comprobar en**, pega el YAML revisado en el editor y selecciona **Comprobar**. Antes de guardar, aplica las mismas comprobaciones de identidad, compatibilidad y entradas.
+2. Selecciona **Guardar perfil** para almacenar un perfil independiente en la biblioteca. Si editas un perfil compartido, guardarlo puede actualizar los paneles que lo tienen asignado.
+3. Con alguien presente físicamente, usa el botón **Probar en** que indica el nombre del panel de prueba. Cuando vuelva la app, confirma la revisión en ejecución, las capacidades y las entidades.
+4. En **Herramientas del panel**, elige el panel y abre **Recuperación**. Una asignación central o una política predeterminada puede prevalecer sobre la recuperación o impedirla. Con alguien aún junto al panel, confirma que dispones de una vía de recuperación y pruébala antes de confiar en el perfil sin supervisión.
 
 ## Habilitar la cámara en un panel cuyo perfil no la declara
 

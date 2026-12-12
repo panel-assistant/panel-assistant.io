@@ -27,7 +27,7 @@ Cette séparation fixe une limite de sécurité et de maintenance. Un profil imp
 
 Au démarrage, le service de premier plan résout un profil une seule fois, puis fournit le même résultat immuable aux capteurs, aux contrôleurs matériels, à l’interface HTTP et aux entités Panel Assistant. L’activation d’un profil exige donc un redémarrage du service. Modifier certains champs à chaud ferait diverger les contrôleurs de longue durée, les écouteurs evdev et les entités Home Assistant sur les caractéristiques du panneau.
 
-L’activation suit les étapes suivantes.
+Dans la version publiée 1.0, l’activation depuis la page autonome **Profil** du panneau suit les étapes suivantes.
 
 1. Analyser et valider le YAML non fiable sans modifier l’état d’exécution.
 2. Afficher l’empreinte exacte du candidat, les résultats de compatibilité et de correspondance, les risques et les différences avec la révision active.
@@ -39,7 +39,9 @@ L’activation suit les étapes suivantes.
 
 À l’étape 4, la réponse HTTP est renvoyée _avant_ le redémarrage. Le client reçoit ainsi le résultat avant la fermeture de la connexion.
 
-L’interface locale reste disponible après l’échec d’un profil, ce qui permet une récupération via HTTP. Lorsqu’aucun profil installé propre au panneau ne peut fonctionner, ha-paneld sélectionne normalement le profil de secours intégré `generic.yaml`. Si ce profil est lui-même absent ou corrompu, un contrat d’urgence dépourvu de capacités maintient l’interface locale de récupération disponible sans présumer de la prise en charge matérielle.
+L’application du panneau maintient l’interface de gestion locale accessible en cas d’échec d’un profil. Lorsqu’aucun profil installé propre au panneau ne peut fonctionner, ha-paneld sélectionne normalement le profil de secours intégré `generic.yaml`. Si ce profil est lui-même absent ou corrompu, un contrat d’urgence dépourvu de capacités maintient l’interface de gestion locale disponible sans présumer de la prise en charge matérielle.
+
+Avec les versions de développement compatibles de Panel Assistant 1.1, Home Assistant héberge la bibliothèque de profils gérés. **Vérifier** prévisualise le YAML non enregistré sur le panneau sélectionné. **Enregistrer le profil** crée une révision dans la bibliothèque et peut faire passer les panneaux affectés à cette nouvelle révision. Une exception propre au panneau prime sur le profil partagé par défaut de son type. Le panneau valide toujours le profil reçu et l’active au redémarrage de son application. **Récupération** est distincte de la bibliothèque. Une affectation centrale ou une politique par défaut peut prendre le pas sur une action de récupération ou l’empêcher.
 
 <a id="sources-and-immutability"></a>
 
@@ -47,9 +49,9 @@ L’interface locale reste disponible après l’échec d’un profil, ce qui pe
 
 Les révisions intégrées résident dans l’APK et ne peuvent être ni modifiées ni supprimées. Modifier une révision intégrée crée une copie locale complète. Le fichier local ne dépend donc d’aucun état modifiable caché dans la copie intégrée. Les fichiers intégrés se trouvent dans le dépôt ha-paneld, sous [`app/src/main/assets/device-profiles`](https://github.com/panel-assistant/android/tree/main/app/src/main/assets/device-profiles).
 
-Les révisions importées sont stockées par identifiant de profil stable et par empreinte SHA-256 en minuscules du YAML exact. Les jetons d’aperçu lient l’importation aux octets inspectés. Les générations du catalogue empêchent un navigateur dont les données sont obsolètes d’écraser ou de sélectionner une autre révision après qu’un autre administrateur a modifié le catalogue.
+Sur le panneau, les révisions importées sont stockées par identifiant de profil stable et par empreinte SHA-256 en minuscules du YAML exact. Les jetons d’aperçu lient l’importation locale aux octets inspectés. Les générations du catalogue local empêchent une opération obsolète de sélectionner une autre révision après qu’un autre administrateur a modifié le catalogue.
 
-Le profil est sélectionné par correspondance automatique ou par épinglage explicite à une révision immuable. L’enregistrement ou l’importation à eux seuls ne changent jamais la sélection.
+Le panneau résout une révision explicitement épinglée ou une correspondance automatique. Enregistrer une révision inactive sur le panneau ne change pas la sélection.
 
 <a id="matching"></a>
 
@@ -96,7 +98,7 @@ Le brouillon contient délibérément des valeurs inconnues ou marquées TODO. I
 
 ## Schéma et compatibilité
 
-Le descripteur du schéma des profils et le catalogue des pilotes sont des contrats typés gérés à l’exécution. L’analyseur, l’interface Profils et la référence publique s’en servent. Les champs ordinaires inconnus sont rejetés à la validation. Les identifiants de pilotes et de recettes requis doivent exister dans le cœur en cours d’exécution. Le schéma 2 est le seul format de document accepté. Les révisions stockées au schéma 1 peuvent encore être identifiées, exportées et supprimées, mais elles ne peuvent ni être activées ni servir de cible de retour arrière.
+Le descripteur du schéma et le catalogue des pilotes sont des contrats typés gérés à l’exécution et utilisés pour la validation. La page autonome **Profil** en version 1.0 affiche ces informations. Dans l’éditeur de développement 1.1, le panneau sélectionné fournit son schéma et valide le YAML. Les champs ordinaires inconnus sont rejetés à la validation, les identifiants de pilotes et de recettes requis doivent exister dans le cœur en cours d’exécution et le schéma 2 est le seul format accepté. Les révisions de schéma 1 stockées sur le panneau restent identifiables, exportables et supprimables, mais ne peuvent être activées ni servir de cibles de retour arrière.
 
 La version du contenu d’un profil est indépendante du schéma du document. Les profils installés sont validés à nouveau après une mise à jour de l’application. Une révision locale incompatible ne peut pas remplacer un profil actif qui fonctionne correctement.
 

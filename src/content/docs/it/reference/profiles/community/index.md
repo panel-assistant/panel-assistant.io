@@ -9,20 +9,29 @@ sourceCommit: 1969c9acf0faa42c05410c5b96af34f9e6b10eb4
 
 Questo è un catalogo di profili forniti dalla comunità che non sono inclusi in ha-paneld. Elencare qui un profilo non significa affermare che ha-paneld funzioni sull'hardware commerciale indicato così come viene venduto. Ogni profilo può descrivere uno specifico flashing, una modifica del firmware o una singola installazione segnalata anziché il software originale del produttore.
 
-I profili della comunità non vengono mai selezionati automaticamente. Scarica il singolo file YAML, esaminane la fonte, il firmware testato e i limiti, e usa la pagina **Profili** del pannello per importarlo. L'importazione e la convalida sono solo un'anteprima; non salvano né attivano il profilo.
+I profili della comunità non rientrano nella selezione automatica dei profili inclusi nell’app del pannello. Scarica il singolo file YAML ed esaminane la fonte, il firmware testato e i limiti. Segui i passaggi per la tua versione.
 
-Prima di salvare, esigi che l'anteprima riporti che ogni predicato in un gruppo completo di corrispondenza concordi con i dati immutabili del dispositivo. Un nome corrispondente da solo non basta. L'attivazione verifica rigorosamente quell'identità e rifiuta acquisizioni non sicure del touchscreen, ma non controlla preventivamente ogni percorso privilegiato dal vivo. Dopo il riavvio controllato, i driver in esecuzione specifici delle funzionalità verificano le proprie interfacce e autorizzazioni quando vengono inizializzati o usati; le funzionalità non disponibili rimangono tali, e la salute all'avvio determina se il candidato rimane attivo o viene annullato. Non considerare mai un'importazione o un'attivazione riuscita come prova che ogni funzionalità dichiarata funzioni.
+Prima di salvare, esigi che la verifica o l’anteprima mostri che ogni predicato in un gruppo completo di corrispondenza concordi con i dati immutabili del dispositivo. Un nome corrispondente da solo non basta. L’attivazione nativa verifica rigorosamente quell'identità e rifiuta acquisizioni non sicure del touchscreen, ma non controlla preventivamente ogni percorso privilegiato dal vivo. Dopo il riavvio controllato, i driver in esecuzione specifici delle funzionalità verificano le proprie interfacce e autorizzazioni quando vengono inizializzati o usati; le funzionalità non disponibili rimangono tali, e l'esito del controllo all'avvio determina se il candidato rimane attivo o viene annullato. Non considerare mai una verifica, un’importazione o un’attivazione riuscita come prova che ogni funzionalità dichiarata funzioni.
 
 ## Provare un profilo della comunità in sicurezza
 
-1. Apri la pagina del dispositivo del pannello in Home Assistant, seleziona **Visita**, poi apri **Profili**. Esporta la revisione attiva e crea un backup completo aggiornato del pannello. Se ti connetti direttamente, usa la porta HTTP indicata dal pannello (`http://<panel-ip>:8888/profiles` con la porta predefinita).
-2. Scarica ed esamina lo YAML. Conferma che il firmware esatto e le modifiche presupposte descrivano il pannello davanti a te.
-3. Incolla o carica lo YAML in **Profili**, poi convalidalo. Non proseguire se la corrispondenza di identità è incompleta, manca un driver compilato necessario o viene segnalata una mappatura di input non sicura. La convalida non prova le autorizzazioni hardware dal vivo.
-4. Salva il contenuto convalidato come revisione locale inattiva. Il salvataggio continua a non modificare il profilo in esecuzione.
-5. Provalo e attivalo solo mentre qualcuno può vedere e toccare il pannello, seguendo la [lista di controllo dei test dei profili](/it/reference/profiles/testing/). L'attivazione è legata all'ID del profilo, alla revisione e all'hash esatti del contenuto.
-6. Dopo il riavvio, esamina i risultati dal vivo delle funzionalità e conferma la revisione attiva, i controlli attesi e le entità Home Assistant. Un percorso non disponibile deve rimanere non disponibile anziché essere considerato riuscito. Prova **Ripristina** per tornare alla revisione precedente prima di affidarti al profilo senza supervisione; una salute all'avvio non valida dovrebbe riportare automaticamente all'ultima revisione funzionante nota.
+**App del pannello 1.0 rilasciata**
 
-Tornare a **Usa selezione automatica** seleziona solo un profilo incluso o il fallback prudente Generic. Non riattiverà automaticamente una revisione della comunità.
+1. Apri la pagina del dispositivo del pannello in Home Assistant, seleziona **Visita**, poi apri **Profilo**. Esporta la revisione attiva e crea un backup completo aggiornato del pannello. Se ti connetti direttamente, usa la porta HTTP indicata dal pannello (`http://<panel-ip>:8888/profiles` con la porta predefinita).
+2. Scarica ed esamina lo YAML. Conferma che il firmware esatto e le modifiche presupposte descrivano il pannello davanti a te.
+3. Usa **Importa** e **Convalida YAML** nella pagina **Profilo**. Non proseguire se la corrispondenza di identità è incompleta, manca un driver compilato necessario o viene segnalata una mappatura di input non sicura. La convalida non prova le autorizzazioni hardware dal vivo.
+4. Usa **Salva revisione** per archiviare il contenuto come revisione locale inattiva. Il salvataggio lascia invariato il profilo in esecuzione.
+5. Prova il profilo e usa **Attiva** solo mentre qualcuno può vedere e toccare il pannello, seguendo la [lista di controllo dei test dei profili](/it/reference/profiles/testing/). L'attivazione è legata all'ID del profilo, alla revisione e all'hash esatti del contenuto.
+6. Dopo il riavvio, esamina i risultati dal vivo delle funzionalità e conferma la revisione attiva, i controlli attesi e le entità Home Assistant. Un percorso non disponibile deve rimanere non disponibile anziché essere considerato riuscito. Prova **Ripristina** prima di affidarti al profilo senza supervisione. Se il controllo all’avvio non riesce, il pannello può tornare automaticamente all’ultima revisione funzionante nota.
+
+Nella procedura autonoma 1.0, **Usa selezione automatica** ripristina la selezione dei profili inclusi o il profilo Generic.
+
+**Build di sviluppo di Panel Assistant 1.1 con app del pannello compatibile**
+
+1. Crea un backup completo aggiornato del pannello e conserva lo YAML esatto sia della revisione attiva sia di quella candidata. In Home Assistant, apri **Tutti i pannelli** → **Profili**. Seleziona il pannello in **Verifica su**, incolla lo YAML che hai esaminato nell’editor e seleziona **Verifica**. Prima di salvare, esegui gli stessi controlli di identità, compatibilità e input.
+2. Seleziona **Salva profilo** per archiviare un profilo indipendente nella libreria. Se invece modifichi un profilo condiviso, salvandolo puoi aggiornare i pannelli a cui è assegnato.
+3. Con qualcuno fisicamente presente, usa il pulsante **Prova su** che riporta il nome del pannello di test. Quando l’app torna disponibile, verifica la revisione in esecuzione, le funzionalità e le entità.
+4. In **Strumenti del pannello**, seleziona il pannello e apri **Ripristino**. Un’assegnazione o una regola predefinita centrale può prevalere sul ripristino o impedirne l’esecuzione. Mentre qualcuno è ancora davanti al pannello, accertati che sia disponibile una procedura di ripristino e provala prima di affidarti al profilo senza supervisione.
 
 ## Abilitare la fotocamera su un pannello il cui profilo non la dichiara
 

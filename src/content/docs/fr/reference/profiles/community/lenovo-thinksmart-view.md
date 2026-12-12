@@ -41,11 +41,11 @@ Lenovo mentionne une caméra et un microphone pour les configurations ThinkSmart
 
 Suivez la [procédure du catalogue communautaire](/fr/reference/profiles/community/) pour importer [`community-lenovo-thinksmart-view-lineageos.yaml`](https://github.com/panel-assistant/android/blob/main/docs/profiles/unofficial/community-lenovo-thinksmart-view-lineageos.yaml), le valider et l’activer pendant qu’une personne se trouve devant le panneau. Après le redémarrage :
 
-1. Confirmez que la page Profil affiche `Unofficial Lenovo ThinkSmart View (LineageOS)` comme profil actif et ne revient pas au profil Generic.
+1. Vérifiez que le profil actif est `Unofficial Lenovo ThinkSmart View (LineageOS)` et que le panneau n’est pas revenu au profil Generic.
 2. Désactivez **Écran** depuis Home Assistant et confirmez qu’Android entre complètement en veille.
 3. Activez **Écran** depuis Home Assistant et confirmez que le tableau de bord réapparaît sans écran de verrouillage. En cas d’échec, utilisez un bouton physique de volume pour rétablir l’accès.
 4. Confirmez que le seul fait de toucher l’écran ne réveille pas le panneau, conformément au test matériel initial.
 5. Vérifiez que les valeurs de luminosité ambiante et de proximité réagissent aux changements physiques.
-6. Testez **Revenir en arrière** avant de vous fier au profil sans surveillance.
+6. Pendant qu’une personne est encore devant le panneau, testez la voie de récupération décrite dans la procédure communautaire avant de vous fier au profil sans surveillance.
 
 Le rapport du contributeur couvre les étapes 2 et 3 sur le micrologiciel signalé, ce que consigne `tested_firmware`.

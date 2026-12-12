@@ -9,15 +9,15 @@ Een geldig YAML-bestand is nog geen geverifieerd hardwareprofiel. Validatie toon
 
 Zorg dat iemand ter plaatse het paneel kan zien en aanraken zodra een kandidaatprofiel invloed heeft op het in- en uitschakelen van het scherm, het onderscheppen van invoer, LEDs, relais, launchers, pakketten of hardware waarvoor verhoogde bevoegdheden nodig zijn. Herstart een paneel op afstand niet voor een profieltest. Verwijder ook geen software en flash geen firmware op dat paneel tijdens de test. Herstart een paneel op afstand nooit als het met een PIN is vergrendeld. De bestandsversleuteling van Android kan verhinderen dat ha-paneld opstart voordat het paneel is ontgrendeld.
 
-Controleer vóór je een wijziging klaarmaakt voor activering of de actieve revisie goed werkt en de pagina ‘Profiel’ de verwachte herstelrevisie toont. Exporteer zowel de actieve revisie als de nieuwe kandidaat. Controleer vóór je het schermgedrag test of het paneel bereikbaar blijft via de lokale beheerinterface en of er een normaal dashboard is geconfigureerd.
+Controleer of de huidige actieve revisie goed werkt en verifieer naar welke revisie je kunt terugkeren voordat je een wijziging voorbereidt. Gebruik in de uitgebrachte paneel-app 1.0 de zelfstandige pagina **Profiel**. Open bij compatibele Panel Assistant 1.1-ontwikkelversies **Alle panelen** → **Profielen**, kies het paneel onder **Paneelhulpmiddelen** en open **Herstel**. Exporteer of bewaar de exacte YAML van zowel de actieve revisie als de nieuwe kandidaat. Zorg vóór tests met het scherm dat het paneel bereikbaar blijft via de lokale beheerinterface en dat een normaal dashboard is ingesteld.
 
 ## Stapsgewijs testen
 
 ### Fase 1 · Alleen identiteit en matching
 
-Begin met metadata, vereisten en exacte matchregels. Laat optionele hardware weg. Importeer, valideer en vergelijk het profiel zonder het te activeren. Controleer of de beoogde vingerafdruk overeenkomt en sterk gelijkende vingerafdrukken buiten de match vallen, vooral bij panelen met hetzelfde Rockchip-referentiemodel. Heeft een profiel ook een brede terugvaloptie, geef die groep dan een lagere takprioriteit. Test ook een conflict tussen twee profielen waarbij de exacte regel van een ander product voorrang moet krijgen.
+Begin met metadata, vereisten en exacte matchregels. Laat optionele hardware weg. Importeer en valideer in 1.0 op de pagina **Profiel** zonder te activeren. Kies in de 1.1-ontwikkelversie het doelpaneel onder **Controleren op** en selecteer **Controleren** om de niet-opgeslagen YAML op dat paneel te valideren en te vergelijken. Controleer dat de beoogde vingerafdruk wel overeenkomt en sterk gelijkende apparaten niet, vooral bij panelen met hetzelfde Rockchip-referentiemodel. Als een profiel ook een brede terugvalregel heeft, geef die groep dan een lagere takprioriteit. Test ook een botsing tussen profielen waarbij de exacte regel van een ander product moet winnen.
 
-Activeer eerst deze minimale revisie. Controleer of de service weer opstart, of de pagina ‘Profiel’ de revisie als actief toont, of de veilige mogelijkheden van Generic blijven werken en of terugdraaien de vorige revisie herstelt.
+Activeer eerst deze minimale revisie. Sla in 1.0 een inactieve lokale revisie op voordat je deze activeert. Sla bij beheerde 1.1-ontwikkelversies eerst een onafhankelijk profiel op en wijs het daarna toe aan het testpaneel. Wijzigingen in een gedeeld profiel opslaan kan de panelen bijwerken die dat profiel volgen. Controleer of de service terugkomt, de gewenste revisie draait, functies die ook met Generic veilig zijn blijven werken en terugdraaien de vorige revisie herstelt. Controleer de geldende centrale toewijzing of standaardinstelling vóór je erop vertrouwt dat een beheerd paneel op de herstelde revisie blijft.
 
 ### Fase 2 · Standaardmogelijkheden van Android
 
@@ -29,7 +29,7 @@ Voeg kandidaatpaden of firmwarevarianten toe waarvoor passieve diagnostiek aanwi
 
 ### Fase 4 · Eén zichtbare hardwarebediening tegelijk
 
-Test per revisie één LED, knop, relais of schermmechanisme. Zorg dat je het fysieke resultaat kunt waarnemen en dat de herstelroute onafhankelijk is van de nieuwe bediening. Test je een kandidaat die het scherm uitschakelt, toon dan eerst aan dat je het paneel ter plaatse met een aanraking kunt wekken voordat je vertrouwt op Home Assistant of nabijheidsdetectie. ha-paneld mag het paneel nooit met een zwart scherm achterlaten zonder dat het nog reageert.
+Test per revisie één led, knop, relais of schermmechanisme. Zorg dat je het fysieke resultaat kunt waarnemen en dat de herstelroute onafhankelijk is van de nieuwe bediening. Toon bij een kandidaat die het scherm uitschakelt eerst aan dat het paneel lokaal weer wakker wordt, bijvoorbeeld door aanraking of met een fysieke knop, voordat je op Home Assistant of nabijheidsdetectie vertrouwt. ha-paneld mag het paneel nooit met een zwart, onbedienbaar scherm achterlaten.
 
 Controleer bij invoerapparaten de eventnode, het type, de code en het gedrag bij indrukken en loslaten. Controleer ook of exclusief claimen van het invoerapparaat een essentiële Android-actie onderdrukt. Claim invoer voor de aan-uitknop of navigatie niet alleen omdat het eventnummer aannemelijk lijkt.
 
@@ -45,7 +45,7 @@ Een driver die via root of een helper werkt, moet beperkt blijven tot de gecompi
 
 Herstart ha-paneld via de profielactivering. Test daarna alleen een gewone herstart van het apparaat als er iemand bij de hardware is en herstarten verder veilig is. Controleer of de geselecteerde revisie na de herstart terugkomt, of verlies van bevoegdheden daadwerkelijk wordt gemeld en of de beheerinterface blijft werken als een drivercontrole mislukt.
 
-Bekijk de preview van een opzettelijk ongeldig of incompatibel kandidaatprofiel. Toon aan dat je het via de gewone interface niet kunt opslaan of activeren. Test tijdens de ontwikkeling via een daarvoor bestemde testvoorziening ook wat er gebeurt als een geïnstalleerde revisie na een upgrade van de kern incompatibel wordt. Controleer of de laatst bekende goede revisie dan automatisch wordt hersteld. Controleer bij gewijzigde mogelijkheden of Home Assistant-entiteiten die via automatische ontdekking zijn toegevoegd en niet langer worden ondersteund, verdwijnen en of nieuwe entiteiten verschijnen.
+Bekijk de preview van een opzettelijk ongeldige of incompatibele kandidaat en controleer dat deze via de normale werkwijze niet kan worden geactiveerd. In 1.0 moet de lokale validatiepreview slagen voordat je **Revisie opslaan** kiest. Gebruik in de 1.1-ontwikkelversie **Controleren** op het doelpaneel vóór je opslaat of toewijst. Test in een ontwikkelomgeving ook of het paneel automatisch terugkeert naar de laatst bekende werkende revisie wanneer een geïnstalleerde revisie na een kernupgrade incompatibel blijkt. Controleer dat een functiewijziging naast het toevoegen van nieuwe Home Assistant-entiteiten ook verouderde automatisch ontdekte entiteiten verwijdert.
 
 ## Wat je vastlegt
 
@@ -83,15 +83,15 @@ Validatie controleert de declaratie en de parameters. Controleer voor de fysieke
 
 ### De activering staat in afwachting en de verbinding valt weg
 
-Dit is normaal tijdens de herstart van de service. De pagina ‘Profiel’ controleert periodiek of de service goed werkt en haalt de catalogus op. Maak opnieuw verbinding met hetzelfde paneel en controleer of de kandidaat actief is geworden, kort in afwachting is gebleven of automatisch is teruggedraaid.
+Een tijdelijke onderbreking van de verbinding is normaal terwijl de service herstart. De pagina **Profiel** in de uitgebrachte 1.0-versie controleert periodiek de servicestatus en de catalogus. Maak opnieuw verbinding met hetzelfde paneel en controleer of de kandidaat actief is geworden, nog kort in afwachting is gebleven of automatisch is teruggedraaid. Controleer in de 1.1-ontwikkelversie welke versie volgens de editor daadwerkelijk draait nadat het paneel opnieuw is verbonden. Alleen een opgeslagen toewijzing bevestigt de activering niet.
 
 ### De activering van de kandidaat is automatisch teruggedraaid
 
-Laat de laatst bekende goede revisie actief. Exporteer de mislukte kandidaat en bekijk de diagnostiek van de activering voordat je de kandidaat bewerkt tot een nieuwe revisie. Probeer dezelfde bytes niet telkens opnieuw te activeren. Beperk de wijziging tot één mogelijkheid, controleer de vereisten en bevoegdheden en test opnieuw.
+Laat de laatst bekende werkende revisie actief. Bij een centraal beheerd paneel controleer je of een toewijzing of gedeelde standaardinstelling herstel kan overschrijven of een herstelactie kan verhinderen. Exporteer of bewaar de mislukte kandidaat en bekijk de activeringsdiagnostiek voordat je er een nieuwe revisie van maakt. Activeer niet steeds dezelfde bytes opnieuw. Beperk de wijziging tot één functie, controleer de vereisten en bevoegdheden en test opnieuw.
 
 ### De preview voor opslaan of de activering is verouderd
 
-Meldt het opslaan dat de preview verouderd is, valideer dan de ongewijzigde YAML opnieuw en kies nogmaals ‘Revisie opslaan’. Opslaan gebruikt een token dat snel verloopt, maar één keer bruikbaar is en aan de exacte YAML-bytes is gekoppeld. Meldt de activering dat de catalogusrevisie verouderd is, vernieuw dan de catalogus, vergelijk opnieuw en probeer precies de revisie die je hebt bekeken opnieuw te activeren.
+Valideer op de pagina **Profiel** in 1.0 de ongewijzigde YAML opnieuw als de preview is verlopen. Kies daarna opnieuw **Revisie opslaan**. Lokaal opslaan gebruikt een kort geldig token voor eenmalig gebruik dat aan de exacte YAML-bytes is gekoppeld. Meldt activering dat de catalogusrevisie verouderd is, vernieuw dan de catalogus, vergelijk opnieuw en activeer precies de gecontroleerde revisie. Heeft iemand anders in de 1.1-ontwikkelversie een nieuwere gedeelde revisie opgeslagen, laad die dan opnieuw en vergelijk opnieuw. Je kunt ook **Een kopie bewerken** kiezen om je concept onafhankelijk te bewaren.
 
 ### De lokale profielcatalogus is vol
 

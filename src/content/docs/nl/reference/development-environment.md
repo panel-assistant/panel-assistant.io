@@ -30,7 +30,7 @@ Voer je het script uit vanuit een container die met een buitenliggende Docker-da
 
 ## Devcontainer
 
-[`.devcontainer/`](https://github.com/panel-assistant/android/tree/main/.devcontainer) legt dezelfde Android-toolchain vast voor VS Code, zodat de SDK en NDK je eigen machine niet raken. Open de repository in VS Code, kies **Reopen in Container** en voer de bovenstaande Gradle-opdrachten uit. De JDK van de devcontainer is nieuwer dan JDK 17, dus beschouw een JDK 17-build als leidend voor gedrag dat van de Java-versie afhangt.
+[`.devcontainer/`](https://github.com/panel-assistant/android/tree/main/.devcontainer) legt dezelfde Android-toolchain vast voor VS Code, zodat de SDK en NDK je eigen machine niet raken. Open de repository in VS Code, kies **Reopen in Container** en voer de bovenstaande Gradle-opdrachten uit. De devcontainer op de main-branch van de gepubliceerde app gebruikt JDK 23. Op de 1.1-ontwikkelbranch gebruikt de devcontainer JDK 17, dezelfde versie als CI op die branch.
 
 ## De root-helper
 
