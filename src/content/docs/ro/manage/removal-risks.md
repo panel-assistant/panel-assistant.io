@@ -76,7 +76,11 @@ Poți activa opțiunile pentru dezvoltatori în aplicația de setări a panoului
 
 ## Alte panouri
 
+<div class="removal-make" data-make="other">
+
 Înainte de a elimina ha-paneld, află cum poți reactiva depanarea pentru panoul și versiunea ta de firmware. Dacă procedura folosește setările Android, asigură-te că le poți deschide în continuare de pe ecranul de pornire al panoului sau dintr-un alt lansator.
+
+</div>
 
 <a id="check-before-you-remove"></a>
 

@@ -82,7 +82,7 @@ ownerReports:
     limitations:
       - Den aktive profilen fra fellesskapet var versjon 0.1.1. Den nøyaktige revisjonshashen er ukjent.
       - Direkte bruk av su fungerte. Det var fortsatt uavklart om roothjelperen kunne beholdes.
-      - Dashbordkompatibilitet var tidligere rapportert på Generic og ble ikke bekreftet særskilt med denne profilen i oppfølgingsrapporten.
+      - Støtte for dashbordet var tidligere rapportert på Generic og ble ikke bekreftet særskilt med denne profilen i oppfølgingsrapporten.
 ---
 
 En eier rapporterer at de grunnleggende funksjonene i Home Assistant-dashbordet virker med profilen Generic. Resultatene for hver betjeningsfunksjon og sensor er oppgitt hver for seg. Resultatene bygger på eierens erfaringer, uten benktesting, og sier ikke hvordan panelet fungerer med andre fastvareversjoner.

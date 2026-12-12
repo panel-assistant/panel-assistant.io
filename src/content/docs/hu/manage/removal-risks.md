@@ -76,7 +76,11 @@ A fejlesztői beállításokat a panel Beállítások alkalmazásában érheted 
 
 ## Egyéb panelek
 
+<div class="removal-make" data-make="other">
+
 A ha-paneld eltávolítása előtt ellenőrizd, hogyan kapcsolható vissza a hibakeresés az adott panelen és firmware-verzióval. Ha ehhez az Android beállításai kellenek, győződj meg róla, hogy továbbra is meg tudod nyitni őket a panel saját kezdőképernyőjéről vagy egy másik indítóból.
+
+</div>
 
 <a id="check-before-you-remove"></a>
 
