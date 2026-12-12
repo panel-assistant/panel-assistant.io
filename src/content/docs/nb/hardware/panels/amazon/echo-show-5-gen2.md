@@ -3,23 +3,23 @@ title: Amazon Echo Show 5 (2. generasjon, kun eierrapport om LineageOS)
 description: Én eierrapport om LineageOS 18.1 på Echo Show 5 fra 2021. Panel Assistant har ikke bekreftet dette på en enhet, og Fire OS slik det leveres fra fabrikken, støttes ikke.
 vendor: Amazon
 model: Echo Show 5 (2nd generation)
-android: "11"
+android: '11'
 support: Kun eierrapport
 evidence: []
 ownerReports:
   - schemaVersion: 1
     id: android-28-generic
     source: https://github.com/panel-assistant/android/issues/28
-    observed: "2026-07-10"
+    observed: '2026-07-10'
     model:
       manufacturer: Amazon
       name: Echo Show 5 (2nd generation, cronos)
     firmware:
       build: lineage_cronos-userdebug 11 RQ3A.211001.001 eng.r0rt1z.20260624.021154 test-keys
-      android: "11"
+      android: '11'
     software:
       appVersion: 0.9.0
-      appBuild: "158"
+      appBuild: '158'
       integrationVersion: unknown
       integrationBuild: unknown
     profile:
@@ -35,16 +35,16 @@ ownerReports:
   - schemaVersion: 1
     id: android-28-profile
     source: https://github.com/panel-assistant/android/issues/28#issuecomment-4983311989
-    observed: "2026-07-15"
+    observed: '2026-07-15'
     model:
       manufacturer: Amazon
       name: Echo Show 5 (2nd generation, cronos)
     firmware:
       build: lineage_cronos-userdebug 11 RQ3A.211001.001 eng.r0rt1z.20260624.021154 test-keys
-      android: "11"
+      android: '11'
     software:
       appVersion: 0.9.2-rc1
-      appBuild: "200"
+      appBuild: '200'
       integrationVersion: unknown
       integrationBuild: unknown
     profile:

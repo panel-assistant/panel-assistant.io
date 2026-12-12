@@ -4,15 +4,15 @@ description: Maskinvareopplysninger om Electron SMT97T, et 9,7-tommers veggpanel
 vendor: Electron (ELC)
 model: SMT97T
 soc: Rockchip RK3566
-android: "13"
+android: '13'
 screen: 9,7 tommer
 support: Kun eierrapport
 root: Ikke fastslått
-webview_ships_with: "Ikke fastslått"
-webview_can_reach: "Ikke fastslått"
+webview_ships_with: 'Ikke fastslått'
+webview_can_reach: 'Ikke fastslått'
 sold_as:
   - brand: ELC
-    name: "SMT97T"
+    name: 'SMT97T'
 evidence: [owners]
 sidebar:
   label: SMT97T

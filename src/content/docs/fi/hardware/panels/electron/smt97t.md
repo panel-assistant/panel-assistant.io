@@ -4,15 +4,15 @@ description: Electron SMT97T:n laitetiedot. Tässä 9,7 tuuman Rockchip rk3566 -
 vendor: Electron (ELC)
 model: SMT97T
 soc: Rockchip RK3566
-android: "13"
+android: '13'
 screen: 9,7 tuumaa
 support: Vain omistajan raportti
 root: Ei varmistettu
-webview_ships_with: "Ei varmistettu"
-webview_can_reach: "Ei varmistettu"
+webview_ships_with: 'Ei varmistettu'
+webview_can_reach: 'Ei varmistettu'
 sold_as:
   - brand: ELC
-    name: "SMT97T"
+    name: 'SMT97T'
 evidence: [owners]
 sidebar:
   label: SMT97T
