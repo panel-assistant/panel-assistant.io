@@ -76,5 +76,5 @@ Ajonaikaisia profiilitiedostoja käsitellään epäluotettuna datana. Suljettu s
 5. **Median toisto käyttää tavallista HTTPS-varmennusta ja sallii selväkielisen HTTP:n** luotetun lähiverkon äänilähteille.
 
 :::note
-Katso [laiteprofiilien arkkitehtuurista](/fi/reference/profiles/architecture/) (englanniksi), miten laitekohtaiset su-kutsukohdat ja apupalvelun reitit on järjestetty eri alustoilla.
+Katso [laiteprofiilien arkkitehtuurista](/fi/reference/profiles/architecture/), miten laitekohtaiset su-kutsukohdat ja apupalvelun reitit on järjestetty eri alustoilla.
 :::

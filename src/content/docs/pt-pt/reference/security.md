@@ -76,5 +76,5 @@ Os ficheiros de perfil são tratados como dados não fiáveis. O esquema fechado
 5. **A reprodução mantém a verificação HTTPS normal e permite HTTP sem cifragem** para fontes de áudio na LAN, ao abrigo do modelo de confiança na rede local.
 
 :::note
-A página sobre a [arquitetura dos perfis de dispositivo](/pt-pt/reference/profiles/architecture/) (em inglês) descreve como se organizam, por plataforma, as chamadas a su de cada dispositivo e as vias através do processo auxiliar.
+A página sobre a [arquitetura dos perfis de dispositivo](/pt-pt/reference/profiles/architecture/) descreve como se organizam, por plataforma, as chamadas a su de cada dispositivo e as vias através do processo auxiliar.
 :::

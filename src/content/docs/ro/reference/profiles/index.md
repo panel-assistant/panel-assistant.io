@@ -9,7 +9,7 @@ sourceCommit: faf4749b709b6d8fed83947ab1c421315c48c77d
 
 Profilurile descriu particularitățile unui model de panou Android de perete: cum îl recunoaște ha-paneld, ce drivere hardware compilate poate folosi, caracteristicile cunoscute ale ecranului și senzorilor și variantele care depind de firmware. Profilurile sunt fișiere YAML ușor de citit. Le poți consulta, exporta, edita, importa și activa dintr-o instalare ha-paneld în funcțiune, fără a recompila aplicația Android.
 
-Această pagină este ghidul practic pentru crearea profilurilor. Consultă [formatul și compatibilitatea](/ro/reference/profiles/format/) (în engleză) pentru modelul documentului, [testarea și depanarea](/ro/reference/profiles/testing/) (în engleză) înainte de a activa comenzile hardware și [ghidul de distribuire și contribuție](/ro/reference/profiles/sharing/) (în engleză) înainte de a publica un profil. Există și un catalog separat de [profiluri ale comunității](/ro/reference/profiles/community/) (în engleză). Aceste fișiere se importă manual; aplicația nu le include în suportul oferit implicit.
+Această pagină este ghidul practic pentru crearea profilurilor. Consultă [formatul și compatibilitatea](/ro/reference/profiles/format/) pentru modelul documentului, [testarea și depanarea](/ro/reference/profiles/testing/) înainte de a activa comenzile hardware și [ghidul de distribuire și contribuție](/ro/reference/profiles/sharing/) înainte de a publica un profil. Există și un catalog separat de [profiluri ale comunității](/ro/reference/profiles/community/). Aceste fișiere se importă manual; aplicația nu le include în suportul oferit implicit.
 
 Profilurile incluse în aplicație se află în depozitul ha-paneld, la [`app/src/main/assets/device-profiles`](https://github.com/panel-assistant/android/tree/main/app/src/main/assets/device-profiles).
 
@@ -36,10 +36,10 @@ Ai nevoie de o instalare ha-paneld care acceptă profiluri și de un browser web
 1. Deschide pagina dispozitivului panoului în Home Assistant, selectează **Vizitează**, apoi deschide <span lang="en">**Profile**</span>. Dacă te conectezi direct, folosește portul HTTP raportat de panou (`http://<panel-ip>:8888/profiles` pentru portul implicit).
 2. Dacă ha-paneld recunoaște deja panoul, folosește <span lang="en">**Export**</span> (Exportă) pentru a păstra revizia activă exactă a profilului. Profilurile incluse în aplicație sunt imuabile. <span lang="en">**Fork**</span> (Creează o copie) creează o copie locală independentă pe care o poți edita.
 3. Dacă panoul folosește **Generic**, selectează <span lang="en">**Generate device draft**</span> (Generează o schiță pentru dispozitiv). Schița include amprenta panoului și valori marcate explicit ca necunoscute sau de completat (TODO). Nu face presupuneri despre hardware-ul care necesită privilegii și nu rulează verificări active.
-4. Atribuie profilului un ID stabil cu litere mici și o versiune, completează metadatele despre proveniență și compatibilitate și începe cu reguli de identificare exacte. Folosește [exemplul de mai jos](#examples) și [documentația formatului](/ro/reference/profiles/format/) (în engleză).
+4. Atribuie profilului un ID stabil cu litere mici și o versiune, completează metadatele despre proveniență și compatibilitate și începe cu reguli de identificare exacte. Folosește [exemplul de mai jos](#examples) și [documentația formatului](/ro/reference/profiles/format/).
 5. Folosește <span lang="en">**Import**</span> (Importă) și <span lang="en">**Validate YAML**</span> (Validează YAML) pentru a previzualiza profilul candidat. Verifică amprenta, căile driverelor și ale componentelor hardware, modificările entităților Home Assistant și privilegiile necesare.
 6. Selectează <span lang="en">**Save revision**</span> (Salvează revizia) pentru a stoca local o revizie imuabilă, inactivă.
-7. Urmează [lista de verificări pentru testare](/ro/reference/profiles/testing/) (în engleză). Asigură-te că cineva se află fizic lângă panou când modifici ecranul, intrările, LED-urile, releele, pachetele sau alte funcții privilegiate. <span lang="en">**Activate**</span> (Activează) cere confirmarea reviziei exacte și repornește aplicația panoului.
+7. Urmează [lista de verificări pentru testare](/ro/reference/profiles/testing/). Asigură-te că cineva se află fizic lângă panou când modifici ecranul, intrările, LED-urile, releele, pachetele sau alte funcții privilegiate. <span lang="en">**Activate**</span> (Activează) cere confirmarea reviziei exacte și repornește aplicația panoului.
 8. După repornire, confirmă revizia activă, funcțiile și entitățile Home Assistant așteptate, apoi testează <span lang="en">**Rollback**</span> (Revino la revizia anterioară). Dacă activarea eșuează, panoul poate reveni la ultima revizie cunoscută ca funcțională.
 
 **Versiunile de dezvoltare Panel Assistant 1.1 cu o aplicație de panou compatibilă:** deschide **Toate panourile** → **Profiluri** în Home Assistant. Aplicația compatibilă 1.1 a panoului afișează instrucțiuni pentru integrările mai vechi în pagina încorporată.
@@ -149,9 +149,9 @@ Tratează ca semnificativă pentru comportament orice modificare a identificări
 
 ## Pașii următori
 
-- [Formatul profilurilor și compatibilitatea](/ro/reference/profiles/format/) (în engleză)
-- [Testare și depanare](/ro/reference/profiles/testing/) (în engleză)
-- [Distribuirea profilurilor și contribuții](/ro/reference/profiles/sharing/) (în engleză)
-- [Arhitectura profilurilor de dispozitiv](/ro/reference/profiles/architecture/) (în engleză)
+- [Formatul profilurilor și compatibilitatea](/ro/reference/profiles/format/)
+- [Testare și depanare](/ro/reference/profiles/testing/)
+- [Distribuirea profilurilor și contribuții](/ro/reference/profiles/sharing/)
+- [Arhitectura profilurilor de dispozitiv](/ro/reference/profiles/architecture/)
 - [Modelul de securitate](/ro/reference/security/)
 - [Hardware-ul panourilor](/ro/hardware/)

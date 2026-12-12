@@ -6,7 +6,7 @@ description: Miért lehet lassú fali panelen a telefonon jól működő irány�
 Egy kedvező árú androidos fali panel akkor is reagálhat lassan, görgethet akadozva, mutathat üres képernyőt vagy hagyhatja abba a frissítést, ha ugyanaz az irányítópult telefonon vagy számítógépen jól működik. Mielőtt a panel cseréjére gondolnál, kezdd a Home Assistant által a panelre küldött munkával, majd mérd meg, mekkora terhelés és milyen hardverkorlát marad az irányítópulton.
 
 :::tip
-Gyakori ok az irányítópultra érkező Home Assistant-entitásállapotok és -frissítések mennyisége. [A gyorsulási verseny](/hu/manage/drag-race/) (angolul) két, egymás mellett videóra vett, azonos panelt hasonlít össze eltérő megjelenítőkkel, WebView-motorokkal és entitásfeliratkozásokkal. Egy nagy rendszerben egy szerény teljesítményű panel több ezer olyan entitást is feldolgozhat, amelyet sosem jelenít meg. Ha a [beépített megjelenítőt](/hu/manage/built-in-renderer/) használod, először az entitásszűrést próbáld ki.
+Gyakori ok az irányítópultra érkező Home Assistant-entitásállapotok és -frissítések mennyisége. [A gyorsulási verseny](/hu/manage/drag-race/) két, egymás mellett videóra vett, azonos panelt hasonlít össze eltérő megjelenítőkkel, WebView-motorokkal és entitásfeliratkozásokkal. Egy nagy rendszerben egy szerény teljesítményű panel több ezer olyan entitást is feldolgozhat, amelyet sosem jelenít meg. Ha a [beépített megjelenítőt](/hu/manage/built-in-renderer/) használod, először az entitásszűrést próbáld ki.
 :::
 
 <a id="measure-before-changing-anything"></a>
@@ -34,7 +34,7 @@ A **Valószínű ok** sor óvatosan alkalmazza ezeket a szabályokat és jelzi a
 
 ### Szűrt és szűretlen működés összehasonlítása a panelen kívülről
 
-Ha a szűretlen irányítópult túlterheli a saját WebView-ját, az oldalon megjelenő értékek leállhatnak. Ha közreműködőként a panelen kívülről mérve szeretnéd egymás mellett rögzíteni a két állapotot, használd a [fejlesztői környezet](/hu/reference/development-environment/#measuring-dashboard-performance-from-a-computer) (angolul) oldalán ismertetett adatgyűjtő szkriptet.
+Ha a szűretlen irányítópult túlterheli a saját WebView-ját, az oldalon megjelenő értékek leállhatnak. Ha közreműködőként a panelen kívülről mérve szeretnéd egymás mellett rögzíteni a két állapotot, használd a [fejlesztői környezet](/hu/reference/development-environment/#measuring-dashboard-performance-from-a-computer) oldalán ismertetett adatgyűjtő szkriptet.
 
 <a id="optional-remote-webview-debugging"></a>
 

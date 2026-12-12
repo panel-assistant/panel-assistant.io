@@ -76,5 +76,5 @@ Fișierele de profil folosite în timpul funcționării sunt tratate ca date fă
 5. **Redarea multimedia păstrează verificarea HTTPS standard și permite HTTP necriptat** pentru surse audio din rețeaua locală, conform modelului de încredere al acesteia.
 
 :::note
-Pentru organizarea apelurilor `su` și a căilor prin serviciul auxiliar în funcție de dispozitiv și platformă, consultă [arhitectura profilurilor de dispozitiv](/ro/reference/profiles/architecture/) (în engleză).
+Pentru organizarea apelurilor `su` și a căilor prin serviciul auxiliar în funcție de dispozitiv și platformă, consultă [arhitectura profilurilor de dispozitiv](/ro/reference/profiles/architecture/).
 :::

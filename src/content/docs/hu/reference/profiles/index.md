@@ -9,7 +9,7 @@ sourceCommit: faf4749b709b6d8fed83947ab1c421315c48c77d
 
 A panelprofil az Androidos falipanel adott modelljének sajátosságait írja le. Megadja, hogyan ismeri fel a ha-paneld a modellt, mely beépített hardverillesztőket használhatja, mit lehet tudni a kijelzőről és az érzékelőkről, valamint milyen eltérések függnek a firmware-től. A profilok ember által olvasható YAML-fájlok. A futó ha-paneld telepítésből az Android-alkalmazás újrafordítása nélkül tekintheted meg, exportálhatod, szerkesztheted, importálhatod és aktiválhatod őket.
 
-Ez az útmutató a profilkészítés gyakorlati lépéseit ismerteti. A dokumentum felépítését a [formátum és kompatibilitás leírásában](/hu/reference/profiles/format/) (angolul) találod. Hardvervezérlés aktiválása előtt olvasd el a [tesztelés és hibaelhárítás](/hu/reference/profiles/testing/) (angolul), közzététel előtt pedig a [profilok megosztása és beküldése](/hu/reference/profiles/sharing/) (angolul) útmutatót. A [közösségi profiloknak](/hu/reference/profiles/community/) (angolul) külön katalógusa van. Ezeket kézzel kell importálni, az alkalmazás nem biztosít hozzájuk beépített támogatást.
+Ez az útmutató a profilkészítés gyakorlati lépéseit ismerteti. A dokumentum felépítését a [formátum és kompatibilitás leírásában](/hu/reference/profiles/format/) találod. Hardvervezérlés aktiválása előtt olvasd el a [tesztelés és hibaelhárítás](/hu/reference/profiles/testing/), közzététel előtt pedig a [profilok megosztása és beküldése](/hu/reference/profiles/sharing/) útmutatót. A [közösségi profiloknak](/hu/reference/profiles/community/) külön katalógusa van. Ezeket kézzel kell importálni, az alkalmazás nem biztosít hozzájuk beépített támogatást.
 
 Az alkalmazással szállított profilok a ha-paneld tárolójában, az [`app/src/main/assets/device-profiles`](https://github.com/panel-assistant/android/tree/main/app/src/main/assets/device-profiles) könyvtárban találhatók.
 
@@ -36,10 +36,10 @@ A ha-paneld profilokat támogató telepítésére és webböngészőre van szük
 1. A Home Assistantban nyisd meg a panel eszközoldalát, válaszd az **Eszköz kezelőfelülete** (<span lang="en">**Visit**</span>) műveletet, majd nyisd meg a <span lang="en">**Profile**</span> lapot. Közvetlen kapcsolódásnál a panel által jelentett HTTP-portot használd. Az alapértelmezett porttal a cím `http://<panel-ip>:8888/profiles`.
 2. Ha a ha-paneld már felismeri a panelt, az <span lang="en">**Export**</span> (Exportálás) művelettel őrizd meg az aktív profil pontos verzióját. A beépített profilok nem módosíthatók. A <span lang="en">**Fork**</span> (Másolat készítése) önálló, helyi példányt hoz létre a szerkesztéshez.
 3. Ha a panel a **Generic** profilt használja, válaszd a <span lang="en">**Generate device draft**</span> (Eszközvázlat létrehozása) műveletet. A vázlat tartalmazza a panel azonosító adatait, és külön jelöli az ismeretlen vagy kitöltendő értékeket. Nem találgat az emelt jogosultságot igénylő hardverről, és nem futtat aktív vizsgálatot.
-4. Adj a profilnak állandó, kisbetűs azonosítót és verziót. Töltsd ki az eredet és a kompatibilitás adatait, és indulj pontos illesztési szabályokkal. Használd [az alábbi példát](#examples) és a [formátumleírást](/hu/reference/profiles/format/) (angolul).
+4. Adj a profilnak állandó, kisbetűs azonosítót és verziót. Töltsd ki az eredet és a kompatibilitás adatait, és indulj pontos illesztési szabályokkal. Használd [az alábbi példát](#examples) és a [formátumleírást](/hu/reference/profiles/format/).
 5. Az <span lang="en">**Import**</span> (Importálás) és a <span lang="en">**Validate YAML**</span> (YAML ellenőrzése) művelettel nézd meg a jelölt előnézetét. Tekintsd át az azonosító adatokat, az illesztőprogramokat, a hardver elérési útjait, a Home Assistant-entitások változásait és a szükséges jogosultságokat.
 6. A <span lang="en">**Save revision**</span> (Verzió mentése) művelettel ments egy változtathatatlan, inaktív helyi verziót.
-7. Kövesd a [tesztelési ellenőrzőlistát](/hu/reference/profiles/testing/) (angolul). A képernyő, a bemenetek, a LED-ek, a relék vagy a csomagok működésének, illetve más emelt jogosultságú funkciónak a módosításakor legyen valaki fizikailag a panelnél. Az <span lang="en">**Activate**</span> (Aktiválás) művelethez jóvá kell hagynod a pontos verziót. A művelet újraindítja a panelalkalmazást.
+7. Kövesd a [tesztelési ellenőrzőlistát](/hu/reference/profiles/testing/). A képernyő, a bemenetek, a LED-ek, a relék vagy a csomagok működésének, illetve más emelt jogosultságú funkciónak a módosításakor legyen valaki fizikailag a panelnél. Az <span lang="en">**Activate**</span> (Aktiválás) művelethez jóvá kell hagynod a pontos verziót. A művelet újraindítja a panelalkalmazást.
 8. Az újraindulás után ellenőrizd az aktív verziót, a képességeket és a Home Assistant-entitásokat, majd próbáld ki a <span lang="en">**Rollback**</span> (Visszagörgetés) műveletet. Sikertelen aktiválás esetén a panel visszatérhet az utolsó ismerten működő verzióra.
 
 **A Panel Assistant 1.1-es fejlesztői verziójában, kompatibilis panelalkalmazással** nyisd meg a Home Assistantban az **Összes panel** → **Profilok** menüpontot. Régebbi integrációval a kompatibilis 1.1-es panelalkalmazás a beágyazott oldalon útmutatást jelenít meg.
@@ -149,9 +149,9 @@ Az illesztés, az emelt jogosultságú illesztő, egy elérési út, firmware-v�
 
 ## További lépések
 
-- [Profilformátum és kompatibilitás](/hu/reference/profiles/format/) (angolul)
-- [Tesztelés és hibaelhárítás](/hu/reference/profiles/testing/) (angolul)
-- [Profilok megosztása és beküldése](/hu/reference/profiles/sharing/) (angolul)
-- [Az eszközprofilok felépítése](/hu/reference/profiles/architecture/) (angolul)
+- [Profilformátum és kompatibilitás](/hu/reference/profiles/format/)
+- [Tesztelés és hibaelhárítás](/hu/reference/profiles/testing/)
+- [Profilok megosztása és beküldése](/hu/reference/profiles/sharing/)
+- [Az eszközprofilok felépítése](/hu/reference/profiles/architecture/)
 - [Biztonsági modell](/hu/reference/security/)
 - [Panelhardver](/hu/hardware/)

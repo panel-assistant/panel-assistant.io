@@ -6,7 +6,7 @@ description: Hvorfor et veggpanel kan være tregt med et dashbord som fungerer f
 Et rimelig Android-veggpanel kan reagere tregt, hakke når du ruller, vise en blank side eller slutte å oppdatere, selv om det samme dashbordet fungerer fint på en telefon eller datamaskin. Begynn med arbeidsmengden Home Assistant sender til panelet. Mål deretter hvor mye dashbordinnholdet og maskinvaren har å si, før du antar at panelet må byttes ut.
 
 :::tip
-En vanlig årsak er mengden entitetstilstander og oppdateringer fra Home Assistant. [Sammenligningen på video](/nb/manage/drag-race/) (på engelsk) viser to like paneler side om side med ulike visningsmotorer, WebView-motorer og entitetsabonnementer. En stor installasjon kan få et svakt panel til å behandle tusenvis av entiteter det aldri viser. Med [innebygd visning](/nb/manage/built-in-renderer/) er entitetsfiltrering det første du bør prøve.
+En vanlig årsak er mengden entitetstilstander og oppdateringer fra Home Assistant. [Sammenligningen på video](/nb/manage/drag-race/) viser to like paneler side om side med ulike visningsmotorer, WebView-motorer og entitetsabonnementer. En stor installasjon kan få et svakt panel til å behandle tusenvis av entiteter det aldri viser. Med [innebygd visning](/nb/manage/built-in-renderer/) er entitetsfiltrering det første du bør prøve.
 :::
 
 <a id="measure-before-changing-anything"></a>
@@ -34,7 +34,7 @@ Raden **Sannsynlig årsak** bruker disse reglene forsiktig og viser hvor sikker 
 
 ### Sammenlign med og uten filter fra en annen enhet
 
-Hvis det ufiltrerte dashbordet overbelaster WebView, kan målingene på siden slutte å oppdatere. Bidragsytere som vil registrere og sammenligne begge kjøringene fra en annen enhet, kan bruke innsamlingsskriptet i veiledningen for [utviklingsmiljøet](/nb/reference/development-environment/#measuring-dashboard-performance-from-a-computer) (på engelsk).
+Hvis det ufiltrerte dashbordet overbelaster WebView, kan målingene på siden slutte å oppdatere. Bidragsytere som vil registrere og sammenligne begge kjøringene fra en annen enhet, kan bruke innsamlingsskriptet i veiledningen for [utviklingsmiljøet](/nb/reference/development-environment/#measuring-dashboard-performance-from-a-computer).
 
 <a id="optional-remote-webview-debugging"></a>
 

@@ -6,7 +6,7 @@ description: Hvorfor et vægpanel kan være langsomt med et betjeningspanel, der
 Et billigt Android-vægpanel kan reagere langsomt, hakke under rulning, vise en tom side eller holde op med at opdatere, selv om det samme betjeningspanel fungerer fint på en telefon eller computer. Undersøg først, hvor meget arbejde Home Assistant sender til panelet. Mål derefter, hvad betjeningspanelets indhold og hardwarens begrænsninger betyder, før du overvejer at udskifte panelet.
 
 :::tip
-En almindelig årsag er mængden af entitetstilstande og opdateringer fra Home Assistant. [Sammenligningen på video](/da/manage/drag-race/) (på engelsk) viser to ens paneler med forskellige visningsmotorer, WebView-motorer og entitetsabonnementer side om side. En stor installation kan få et langsomt panel til at behandle tusindvis af entiteter, det aldrig viser. Med [den indbyggede visningsmotor](/da/manage/built-in-renderer/) er entitetsfiltrering det første, du bør prøve.
+En almindelig årsag er mængden af entitetstilstande og opdateringer fra Home Assistant. [Sammenligningen på video](/da/manage/drag-race/) viser to ens paneler med forskellige visningsmotorer, WebView-motorer og entitetsabonnementer side om side. En stor installation kan få et langsomt panel til at behandle tusindvis af entiteter, det aldrig viser. Med [den indbyggede visningsmotor](/da/manage/built-in-renderer/) er entitetsfiltrering det første, du bør prøve.
 :::
 
 <a id="measure-before-changing-anything"></a>
@@ -34,7 +34,7 @@ Rækken **Sandsynlig årsag** bruger disse regler forsigtigt og viser, hvor sikk
 
 ### Sammenlign med og uden filter fra en anden enhed
 
-Hvis visningen uden filter overbelaster WebView, kan målingerne på siden holde op med at opdatere. Bidragydere, der vil registrere og sammenligne begge kørsler fra en anden enhed, kan bruge indsamlingsscriptet i afsnittet om [udviklingsmiljøet](/da/reference/development-environment/#measuring-dashboard-performance-from-a-computer) (på engelsk).
+Hvis visningen uden filter overbelaster WebView, kan målingerne på siden holde op med at opdatere. Bidragydere, der vil registrere og sammenligne begge kørsler fra en anden enhed, kan bruge indsamlingsscriptet i afsnittet om [udviklingsmiljøet](/da/reference/development-environment/#measuring-dashboard-performance-from-a-computer).
 
 <a id="optional-remote-webview-debugging"></a>
 

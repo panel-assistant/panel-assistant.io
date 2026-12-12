@@ -6,7 +6,7 @@ description: De ce un panou de perete se poate mișca greu cu un tablou de bord 
 Un panou Android de perete ieftin poate răspunde greu, derula sacadat, afișa un ecran gol sau înceta să se actualizeze, chiar dacă același tablou de bord merge bine pe telefon sau pe calculator. Înainte să te gândești la înlocuirea panoului, uită-te la volumul de lucru trimis de Home Assistant, apoi măsoară ce ține în continuare de tabloul de bord și de limitele hardware.
 
 :::tip
-O cauză frecventă este numărul de stări și actualizări ale entităților Home Assistant care ajung la tabloul de bord. [Cursa comparativă](/ro/manage/drag-race/) (în engleză) prezintă două panouri identice filmate unul lângă altul, cu motoare de afișare, motoare WebView și abonamente la entități diferite. Într-o instalație mare, un panou modest poate ajunge să proceseze mii de entități pe care nu le afișează niciodată. Cu [motorul de randare integrat](/ro/manage/built-in-renderer/), încearcă mai întâi filtrarea entităților.
+O cauză frecventă este numărul de stări și actualizări ale entităților Home Assistant care ajung la tabloul de bord. [Cursa comparativă](/ro/manage/drag-race/) prezintă două panouri identice filmate unul lângă altul, cu motoare de afișare, motoare WebView și abonamente la entități diferite. Într-o instalație mare, un panou modest poate ajunge să proceseze mii de entități pe care nu le afișează niciodată. Cu [motorul de randare integrat](/ro/manage/built-in-renderer/), încearcă mai întâi filtrarea entităților.
 :::
 
 <a id="measure-before-changing-anything"></a>
@@ -34,7 +34,7 @@ Rândul **Cauză probabilă** aplică prudent aceste reguli și indică nivelul 
 
 ### Compară din afara panoului funcționarea cu și fără filtru
 
-Dacă tabloul fără filtru suprasolicită propriul WebView, valorile din pagină pot înceta să se actualizeze. Colaboratorii care vor o comparație înregistrată a celor două stări, măsurate din afara panoului, pot folosi scriptul de colectare descris în [mediul de dezvoltare](/ro/reference/development-environment/#measuring-dashboard-performance-from-a-computer) (în engleză).
+Dacă tabloul fără filtru suprasolicită propriul WebView, valorile din pagină pot înceta să se actualizeze. Colaboratorii care vor o comparație înregistrată a celor două stări, măsurate din afara panoului, pot folosi scriptul de colectare descris în [mediul de dezvoltare](/ro/reference/development-environment/#measuring-dashboard-performance-from-a-computer).
 
 <a id="optional-remote-webview-debugging"></a>
 
