@@ -39,7 +39,7 @@ ownerReports:
         outcome: not-fitted
         notes: Ejeren rapporterede, at enheden ikke havde farvede LED'er.
     limitations:
-      - Rapporten gælder Generic. At der senere blev offentliggjort en fællesskabsprofil, bekræfter hverken aktivering eller hardwareunderstøttelse.
+      - Rapporten gælder Generic. At der senere blev offentliggjort en fællesskabsprofil, bekræfter hverken aktivering eller understøttelse af hardware.
       - Sælges som Sunworld YC-SM55P med et Portworld P76S01-printkort. Det rå modelnavn fra Android er rk3576s_u.
       - Ejeren bekræftede, at der ikke var monteret et kamera. Angivelser i firmwaren alene bekræfter ikke, at hardwaren findes.
 ---
