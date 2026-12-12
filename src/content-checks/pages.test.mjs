@@ -385,11 +385,7 @@ test('English passages in native first-use articles declare their spoken languag
     ],
     [['fi', 'zh-hant'], '/start/getting-started/', ['The hard part', 'If the panel is already']],
     [['sv', 'da', 'fi', 'zh-hant'], '/home-assistant/custom-integration/', ['The installer.']],
-    [
-      FIRST_USE_LOCALES,
-      '/manage/updates-and-recovery/',
-      ['If the Repair stays', 'Panel Assistant checks the panel before'],
-    ],
+    [FIRST_USE_LOCALES, '/manage/updates-and-recovery/', ['If the Repair stays']],
     [
       FIRST_USE_LOCALES,
       '/hardware/guides/update-the-webview/',

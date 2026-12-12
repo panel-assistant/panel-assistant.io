@@ -17,7 +17,7 @@ Envoyez une notification depuis une automatisation Home Assistant. Elle s’affi
 
 Sur la page **Configurer** du panneau, ouvrez les réglages avancés et activez **Notifications du panneau** dans la section Système. Le tableau de bord se recharge une fois.
 
-Chaque panneau a sa propre action de notification dans Home Assistant. Son nom commence par `notify.panel_assistant_`, suivi du nom du panneau et d’un code. Pour la trouver, ouvrez **Outils de développement → Actions** et saisissez `panel_assistant`. Les exemples ci-dessous utilisent `notify.panel_assistant_living_room_panel`. Remplacez-la par l’action de votre panneau.
+Chaque panneau a sa propre action de notification dans Home Assistant. Son nom commence par `notify.panel_assistant_`, suivi du nom du panneau et d’un code. Pour la trouver, ouvrez **Outils → Actions** et saisissez `panel_assistant`. Les exemples ci-dessous utilisent `notify.panel_assistant_living_room_panel`. Remplacez-la par l’action de votre panneau.
 
 <a id="how-a-message-appears"></a>
 
@@ -29,12 +29,12 @@ Comme sur un téléphone, le niveau d’interruption détermine la visibilité d
 
 | Niveau             | Sur le panneau                                                                  |
 | ------------------ | ------------------------------------------------------------------------------- |
-| `passive` ou aucun | Reste dans la liste des notifications sans afficher d’avis                      |
+| `passive` ou aucun | Sans boutons, le message apparaît uniquement dans la liste des notifications    |
 | `active`           | Un petit avis pendant 5 secondes, ou une carte si le message contient une image |
 | `time-sensitive`   | Une carte pendant 10 secondes                                                   |
 | `critical`         | Une carte bordée de rouge pendant 20 secondes                                   |
 
-<span lang="en">A message with buttons is always a card, and it stays on the panel until someone deals with it.</span> <span lang="en">Nothing on this page wakes the screen, plays a sound or lights an LED.</span>
+Un message avec des boutons s’affiche toujours sous forme de carte et reste sur le panneau jusqu’à ce que quelqu’un s’en occupe. Les notifications ne réveillent pas l’écran et n’allument aucune LED. Avec la version 1.1 de l’application du panneau et de l’intégration, les panneaux qui prennent en charge les sons de notification peuvent jouer un signal sonore intégré pour les messages `time-sensitive` et `critical`. Une valeur `push.sound` valide permet de demander le même signal à n’importe quel niveau d’interruption. La lecture suit les réglages audio du panneau.
 
 **Fermer** masque la carte et laisse le message dans la liste des notifications. **Supprimer** retire le message de Home Assistant. **Voir les notifications** ouvre la liste.
 

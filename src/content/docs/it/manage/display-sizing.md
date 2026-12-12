@@ -20,7 +20,7 @@ Questo richiede un metodo di accesso privilegiato approvato: normalmente il `su`
 
 Per regolarlo, apri la stessa plancia in un browser desktop come riferimento. Riduci la densità finché la disposizione corrisponde (entrano più schede), poi ritocca la dimensione del testo finché anche il testo corrisponde. I valori adatti dipendono dall’installazione oltre che dal modello: dalla risoluzione del pannello, dalla distanza a cui si trovano le persone e da come è progettata la plancia.
 
-Alcuni modelli supportati includono una densità consigliata e, nella maggior parte di questi casi, anche una dimensione del testo. Quando Panel Assistant configura un pannello di questo tipo senza un metodo di accesso privilegiato, applica questi valori una sola volta tramite la connessione ADB; rimuovendo l’app tramite Panel Assistant vengono ripristinati i valori precedenti.
+Alcuni modelli supportati includono una densità consigliata e, nella maggior parte di questi casi, anche una dimensione del testo. Quando un pannello privo di un metodo di accesso privilegiato comunica i valori consigliati durante la configurazione tramite ADB, Panel Assistant prova ad applicarli tramite ADB. Registra i valori precedenti prima di modificarli e prova a ripristinarli durante la rimozione. Se il ripristino non riesce, l’errore viene registrato e la rimozione può comunque concludersi.
 
 ## I due controlli
 

@@ -19,7 +19,7 @@ Spraak staat bij een nieuwe installatie standaard aan als het apparaatprofiel ee
 3. Vink onder **Activeringswoorden** elk woord aan waarnaar het paneel moet luisteren.
 4. Kies onder **Pipelines voor activeringswoorden** welke Assist-pipeline elk aangevinkt woord moet gebruiken.
 
-Als de spraakassistent uit staat, geeft hij zijn microfoontoegang vrij en toont de satellietentiteit in Home Assistant niet beschikbaar. Een andere ingeschakelde functie, zoals kamergeluid van de camera, kan de microfoon nog gebruiken.
+Als de spraakassistent uit staat, geeft hij zijn microfoontoegang vrij. Meldt een verbonden, compatibel paneel dat de spraakassistent uit staat, dan schakelt de Panel Assistant-integratie de Assist-satellietentiteit van dat paneel in Home Assistant uit. Een andere ingeschakelde functie, zoals kamergeluid van de camera, kan de microfoon nog gebruiken.
 
 ## Activeringswoorden en pipelines
 
@@ -69,4 +69,4 @@ De kaart Spraak heeft naast de woordenlijst enkele afstelopties:
 
 **Het reageert maar begrijpt de opdracht niet.** Verhoog **Microfoonversterking (dB)** een beetje en probeer opnieuw; dit beïnvloedt alleen de voor transcriptie verstuurde audio en laat het paneel op zichzelf niet gemakkelijker ontwaken. Train je een eigen activeringswoord, dan registreert het paneellogboek ook bijna-treffers met hun score. Daarmee zie je het duidelijkst of een gemist woord dichtbij kwam of helemaal niet. Zie [Eigen activeringswoorden](/nl/manage/custom-wake-words/#testen-en-afstellen).
 
-**De satellietentiteit is niet beschikbaar.** De spraakassistent staat uit of het paneel is niet via Panel Assistant met Home Assistant verbonden. Schakel de spraakassistent in op de pagina Configureren van het paneel; dat kan niet vanuit Home Assistant.
+**De satellietentiteit is niet beschikbaar of is uitgeschakeld.** Controleer of het paneel met Home Assistant verbonden is en of **Spraakassistent** aan staat. Als zowel de paneelapp als de integratie versie 1.0.0 of hoger hebben, kun je de spraakassistent op een verbonden, compatibel paneel mogelijk inschakelen door de Assist-satellietentiteit in Home Assistant weer in te schakelen. Dit werkt als de integratie de entiteit had uitgeschakeld omdat de spraakassistent uit stond. Je kunt **Spraakassistent** ook inschakelen op de pagina **Configureren** van het paneel als de optie daar beschikbaar is.

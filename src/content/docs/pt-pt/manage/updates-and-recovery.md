@@ -33,9 +33,9 @@ Se o Home Assistant também mostrar **Allow updates on …** para esse painel, c
 
 ## O que uma atualização protege
 
-<span lang="en">Panel Assistant checks the panel before it changes anything and backs up the panel's settings before each update, keeping the last five backups for each panel.</span>
+O Panel Assistant verifica o painel antes de fazer qualquer alteração. Antes de atualizar a aplicação do painel a partir do Home Assistant, o Panel Assistant verifica uma cópia de segurança das definições do painel. No Panel Assistant 1.0.3, são guardadas até cinco cópias de segurança por painel. No Panel Assistant 1.1, as cópias de segurança são conservadas consoante a sua antiguidade. Também são conservados até cinco dos instantâneos mais recentes criados antes de atualizar a aplicação, por painel.
 
-Antes de uma alteração sobre a qual tenha dúvidas, faça uma cópia de segurança. Na interface web do painel, abra **Install**. Escolha **Download backup** em **Backup & restore** e guarde o ficheiro `.hpb` transferido.
+Antes de uma alteração sobre a qual tenha dúvidas, faça uma cópia de segurança. Na interface web do painel, abra **Instalar** (**Install**). Em **Cópia de segurança e restauro** (**Backup & restore**), escolha **Descarregar cópia de segurança** (**Download backup**) e guarde o ficheiro transferido. Com uma frase-passe, é criado um ficheiro cifrado `.hpb`. Se escolher explicitamente uma cópia de segurança sem cifragem, é criado um ficheiro `.zip`.
 
 ## Recuperação
 

@@ -88,7 +88,7 @@ fxsml meldete in [android #227](https://github.com/panel-assistant/android/issue
 
 Wie bei den ursprünglichen Panels unterscheiden sich die Ruhewerte der Näherungserkennung zwischen den beiden Geräten. Entscheidend ist daher nur die Abweichung vom Ruhewert. Auf dem Gerät mit 4.7.0 lag der Rohwert bei etwa 5.780, wenn niemand davorstand, bei etwa 7.950 mit einer Person in Bedienentfernung und bei 28.000 bis 36.000 mit einer Hand in etwa 10 cm Abstand.
 
-Mit Version 1.0.6 ließ sich die geführte Einrichtung der Näherungserkennung auf keinem der beiden Geräte abschließen, nachdem das Panel vom NSPanel-Pro-Profil der ersten Generation zum Gen2-Profil gewechselt war. <span lang="en">A panel app fix is being prepared so that the Gen2 profile declares the microphone and the light and proximity sensors, and keeps an existing proximity calibration across that profile change; this page will say when it ships.</span>
+Mit Version 1.0.6 ließ sich die geführte Einrichtung der Näherungserkennung auf keinem der beiden Geräte abschließen, nachdem das Panel vom NSPanel-Pro-Profil der ersten Generation zum Gen2-Profil gewechselt war. Die Panel-App 1.0.7 enthält das Gen2-Profil in Revision 1.0.2, das das Mikrofon sowie den Licht- und den Näherungssensor deklariert. Die App kann außerdem eine kompatible Näherungskalibrierung wiederverwenden, die für denselben Sensor unter dem vorherigen Profil gespeichert wurde. Der Bericht über die beiden Geräte stammt aus der Zeit vor diesen Änderungen.
 
 <a id="what-carries-over-from-the-86p"></a>
 

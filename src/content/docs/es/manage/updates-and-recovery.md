@@ -32,9 +32,9 @@ Si Home Assistant también muestra **Permitir actualizaciones en …** para el p
 
 ## Qué protege una actualización
 
-Panel Assistant comprueba el panel antes de modificar nada y hace una copia de seguridad de su configuración antes de cada actualización, conservando las últimas cinco copias de cada panel.
+Panel Assistant comprueba el panel antes de modificar nada. Antes de actualizar la aplicación del panel desde Home Assistant, Panel Assistant verifica una copia de seguridad de los ajustes del panel. Panel Assistant 1.0.3 conserva hasta cinco copias de seguridad por panel. Panel Assistant 1.1 conserva las copias según su antigüedad y también guarda hasta cinco de las instantáneas más recientes tomadas antes de las actualizaciones de la aplicación de cada panel.
 
-Antes de un cambio del que no estés seguro, haz tú mismo una copia de seguridad: en la interfaz web del panel, abre **Instalar**, luego **Copia de seguridad**, y conserva el archivo `.hpb` descargado.
+Antes de un cambio del que no estés seguro, haz una copia de seguridad. En la interfaz web del panel, abre **Instalar** y elige **Descargar copia de seguridad** en **Copia de seguridad y restauración** y conserva el archivo descargado. Con una frase de contraseña se crea un archivo cifrado `.hpb`. Si eliges explícitamente una copia sin cifrar, se descarga un archivo `.zip`.
 
 ## Recuperación
 

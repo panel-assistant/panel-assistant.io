@@ -9,9 +9,9 @@ sourceCommit: 8fecd1a461bf69f6e831d11b1f9f01993c603b1f
 <p id="removal-this-panel-verdict"></p>
 </div>
 
-Panel Assistant elimina ha-paneld en un solo paso, desde la opción **Quitar de este panel**, en **Configurar** en Home Assistant (Panel Assistant 0.9 la llama Eliminar ha-paneld de este panel). En la mayoría de los paneles no hace falta nada más. En algunos, la eliminación deja el panel sin acceso a los Ajustes de Android o a la depuración por red; entonces nada puede volver a instalar una aplicación, incluido Panel Assistant, hasta que utilices la vía de recuperación del fabricante. En algunos firmwares, esa vía requiere iniciar sesión en una cuenta del fabricante o conectar un ordenador por USB.
+Para eliminar ha-paneld, abre el menú **Configurar** del panel en Home Assistant, selecciona **Quitar de este panel** y lee la advertencia antes de enviar el formulario. En Panel Assistant 0.9 esta opción se llama **Quitar ha-paneld de este panel**. En algunos paneles, tras la eliminación no es posible volver a los Ajustes de Android ni a la depuración por red desde la pantalla de inicio del panel. Puede que tengas que usar la vía de recuperación del fabricante antes de volver a instalar Panel Assistant, por ejemplo, iniciar sesión en una cuenta del fabricante o conectar un ordenador por USB.
 
-Si la eliminación se completa correctamente, también elimina el panel de Home Assistant; no hay opción para conservar su entrada. La página del dispositivo del panel también tiene un botón **Quitar de este panel**. Pulsarlo no elimina nada: abre una reparación persistente, **Quitar Panel Assistant de &lt;panel&gt;**, en **Configuración → Sistema → Reparaciones**. Lee su advertencia antes de confirmar la eliminación seleccionando **Enviar** una vez. Si pulsaste el botón por error, cierra el diálogo sin enviar el formulario y deja la reparación sin confirmar.
+Si la eliminación se completa correctamente, también se elimina el panel de Home Assistant. La página del dispositivo del panel también tiene un botón **Quitar de este panel**. Al pulsarlo se crea una solicitud de eliminación pendiente en **Configuración → Sistema → Reparaciones** y el panel queda tal como está. En Panel Assistant 1.0.7, la reparación se titula **Quitar Panel Assistant de &lt;panel&gt;**. En la versión preliminar 1.1, se titula **Confirma la eliminación de Panel Assistant de &lt;panel&gt;**. Para retirar la solicitud, selecciona **Conservar Panel Assistant** en el menú de la reparación. Para continuar, selecciona **Eliminar Panel Assistant**, lee la advertencia y pulsa **Enviar**. Si la reparación te pide que autorices a Home Assistant en el panel, sigue las indicaciones y vuelve a confirmar la eliminación cuando reaparezca el formulario de confirmación.
 
 Al eliminar la entrada del panel en Home Assistant, ha-paneld permanece instalado. Antes de eliminar la entrada, usa la opción de eliminación descrita arriba para eliminar la aplicación.
 
@@ -21,12 +21,12 @@ Lee la sección de tu panel antes de confirmar.
 
 ## Qué hace la eliminación
 
-1. ha-paneld devuelve la pantalla de inicio al lanzador original del panel y vuelve a activar las aplicaciones del fabricante que había desactivado.
-2. Panel Assistant comprueba en el panel que otro lanzador controle realmente la pantalla de inicio. Si no hay ninguno, se detiene y no elimina nada.
-3. Panel Assistant desinstala ha-paneld mediante su conexión de gestión. Se eliminan los ajustes de ha-paneld en el panel.
+1. Panel Assistant intenta devolver la pantalla de inicio al lanzador propio del panel y volver a activar las aplicaciones del fabricante que había desactivado.
+2. Antes de desinstalar ha-paneld, Panel Assistant comprueba que otro lanzador controle la pantalla de inicio. Si no logra devolver el control, se detiene antes de desinstalarlo. Es posible que ya hayan cambiado algunas aplicaciones o algunos ajustes del fabricante.
+3. Panel Assistant intenta restaurar los ajustes del fabricante y de pantalla que aplicó durante la instalación. Si no puede restaurarlos, registra una advertencia y aún puede desinstalar ha-paneld. Justo antes de desinstalarlo, vuelve a comprobar que otro lanzador controle la pantalla de inicio. La desinstalación borra del panel los ajustes de ha-paneld.
 4. Si la eliminación se completa correctamente, también elimina la entrada del panel de Home Assistant.
 
-Si la eliminación se detiene a medias, vuelve a ejecutarla: continúa donde se detuvo.
+Si la eliminación se detiene a medias, sigue las indicaciones del mensaje de error antes de volver a intentarlo. En el siguiente intento, Panel Assistant comprueba el estado actual del panel.
 
 ## Reinstalación de este panel
 
@@ -36,7 +36,7 @@ Primero vuelve a habilitar la depuración siguiendo la sección correspondiente 
 
 Si la persistencia de ADB por red está activada y es compatible, ha-paneld puede restablecerla tras un reinicio. Tras la eliminación, ese soporte desaparece y el firmware del fabricante puede desactivar la depuración, también después de un reinicio.
 
-Esto solo importa si la pantalla de inicio original del panel no permite acceder a los Ajustes de Android, donde se vuelve a activar la depuración. Varias pantallas de inicio de fabricantes no lo permiten.
+Si se desactiva la depuración por red, la forma de restaurarla depende del panel y del firmware. Puede que tengas que abrir los Ajustes de Android. Algunos paneles requieren una aplicación del fabricante o una conexión USB.
 
 ## Sonoff NSPanel Pro
 
@@ -71,7 +71,7 @@ Las opciones para desarrolladores se abren desde la aplicación Ajustes del pane
 
 <div class="removal-make" data-make="other">
 
-Si la pantalla de inicio original puede abrir los Ajustes de Android, la eliminación deja el panel como estaba antes de ha-paneld. Si no puede, asegúrate de disponer de otra forma de activar la depuración antes de eliminar ha-paneld, como un lanzador que abra Ajustes.
+Antes de eliminar ha-paneld, comprueba cómo volver a activar la depuración en tu panel y versión de firmware. Si para ello necesitas los Ajustes de Android, asegúrate de que podrás seguir abriéndolos desde la pantalla de inicio del propio panel o desde otro lanzador.
 
 </div>
 

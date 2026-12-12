@@ -19,7 +19,7 @@ Bei einer neuen Installation ist Sprachsteuerung standardmäßig eingeschaltet, 
 3. Aktiviere unter **Aktivierungswörter** jedes Wort, auf das das Panel lauschen soll.
 4. Wähle unter **Aktivierungswort-Pipelines**, welche Assist-Pipeline jedes aktivierte Aktivierungswort verwenden soll.
 
-Wenn der Sprachassistent aus ist, werden seine Mikrofonbelegungen freigegeben und die Satellitenentität erscheint in Home Assistant als nicht verfügbar. Eine andere aktivierte Funktion, etwa Raumton der Kamera, kann das Mikrofon weiterhin verwenden.
+Wenn der Sprachassistent aus ist, gibt er seinen Zugriff auf das Mikrofon frei. Meldet ein verbundenes, kompatibles Panel, dass der Sprachassistent ausgeschaltet ist, deaktiviert die Panel-Assistant-Integration die Assist-Satellitenentität des Panels in Home Assistant. Eine andere aktivierte Funktion, etwa Raumton der Kamera, kann das Mikrofon weiterhin verwenden.
 
 ## Aktivierungswörter und Pipelines
 
@@ -69,4 +69,4 @@ Die Karte „Sprachassistent“ bietet neben der Aktivierungswortliste einige we
 
 **Es reagiert, versteht aber den Befehl nicht.** Erhöhe **Mikrofonverstärkung (dB)** etwas und versuche es erneut. Das betrifft nur das zur Transkription gesendete Audio und sorgt nicht von sich aus für leichteres Aktivieren. Wenn du ein eigenes Aktivierungswort trainierst, protokolliert das Panel auch knapp verfehlte Erkennungen mit ihrer erreichten Bewertung. So erkennst du am direktesten, ob ein verpasstes Aktivierungswort knapp danebenlag oder deutlich verfehlt wurde. Siehe [Eigene Aktivierungswörter](/de/manage/custom-wake-words/#testen-und-abstimmen).
 
-**Die Satellitenentität wird als nicht verfügbar angezeigt.** Der Sprachassistent ist ausgeschaltet oder das Panel ist nicht über Panel Assistant mit Home Assistant verbunden. Schalte den Sprachassistenten auf der Seite „Konfiguration“ des Panels ein. Er kann nicht aus Home Assistant eingeschaltet werden.
+**Die Satellitenentität ist nicht verfügbar oder deaktiviert.** Prüfe, ob das Panel mit Home Assistant verbunden und **Sprachassistent** eingeschaltet ist. Wenn sowohl die Panel-App als auch die Integration mindestens Version 1.0.0 haben, kannst du den Sprachassistenten auf einem verbundenen, kompatiblen Panel unter Umständen einschalten, indem du die Assist-Satellitenentität in Home Assistant wieder aktivierst. Das funktioniert, wenn die Integration die Entität deaktiviert hat, weil der Sprachassistent ausgeschaltet war. Wenn die Option dort verfügbar ist, kannst du **Sprachassistent** auch auf der Seite **Konfiguration** des Panels einschalten.

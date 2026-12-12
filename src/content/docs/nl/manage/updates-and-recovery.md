@@ -28,13 +28,13 @@ Op de meeste panelen herstelt het opnieuw inschakelen van ontwikkelaarsopties en
 
 Blijft de reparatie staan of zet het paneel netwerkfoutopsporing zelf uit, zoals een Meta Portal na een herstart of een Shelly Wall Display na een reset, sluit het paneel dan via USB op je computer aan en start het USB-installatieprogramma vanuit Home Assistant, zoals bij [Installeren via USB](/nl/install/install-over-usb/#het-begint-in-home-assistant). Je hoeft eerst niets te verwijderen: op een paneel waarop de app al staat, installeert het installatieprogramma niets. Vink zo nodig **Altijd toestaan vanaf deze computer** aan en tik op **Toestaan**; het installatieprogramma zet netwerkfoutopsporing weer aan en meldt dat Panel Assistant het paneel weer kan bereiken. Home Assistant biedt daarna de paneelupdate aan, die instellingen en geschiedenis behoudt.
 
-Toont Home Assistant ook **Updates toestaan op …** voor het paneel, dan is het bereikbaar maar heeft het deze Home Assistant nog niet geaccepteerd. Open die reparatie, of ga naar **Instellingen**, **Apparaten en diensten**, **Panel Assistant**, kies **Configureren** voor het paneel en dan **Updates toestaan**, en tik op **Toestaan** op het paneel wanneer daarom wordt gevraagd.
+Toont Home Assistant ook **Updates toestaan op …** voor het paneel, dan is het bereikbaar maar heeft het deze Home Assistant nog niet geaccepteerd. Open die reparatie, of ga naar **Instellingen**, **Apparaten en diensten**, **Panel Assistant**, kies **Configureer** (**Configureren** in Home Assistant 2026.8.3) voor het paneel en dan **Updates toestaan**, en tik op **Toestaan** op het paneel wanneer daarom wordt gevraagd.
 
 ## Wat een update beschermt
 
-Panel Assistant controleert het paneel voordat het iets verandert en maakt vóór elke update een back-up van de paneelinstellingen. Het bewaart de laatste vijf back-ups per paneel.
+Panel Assistant controleert het paneel voordat het iets wijzigt. Voordat de paneelapp vanuit Home Assistant wordt bijgewerkt, verifieert Panel Assistant een back-up van de paneelinstellingen. Panel Assistant 1.0.3 bewaart maximaal vijf back-ups per paneel. Panel Assistant 1.1 bewaart back-ups op basis van hun ouderdom en houdt daarnaast per paneel maximaal vijf van de meest recente momentopnamen van vóór updates bij.
 
-Maak vóór een wijziging waarover je twijfelt zelf een back-up: open in de webinterface van het paneel **Installeren** en dan **Back-up**, en bewaar het gedownloade `.hpb`-bestand.
+Maak vóór een wijziging waarover je twijfelt zelf een back-up. Open **Installeren** in de webinterface van het paneel, kies **Back-up downloaden** en bewaar het gedownloade bestand. Met een wachtwoordzin wordt een versleuteld `.hpb`-bestand gemaakt. Als je uitdrukkelijk voor een onversleutelde back-up kiest, krijg je een `.zip`-bestand.
 
 ## Herstel
 

@@ -33,9 +33,9 @@ description: 讓面板應用程式維持最新版本，並了解發生問題時�
 
 ## 更新會保護哪些內容
 
-<span lang="en">Panel Assistant checks the panel before it changes anything and backs up the panel's settings before each update, keeping the last five backups for each panel.</span>
+Panel Assistant 會在進行任何變更前檢查面板。從 Home Assistant 更新面板應用程式前，Panel Assistant 會驗證面板設定的備份。Panel Assistant 1.0.3 為每部面板保留最多五份備份。Panel Assistant 1.1 依備份的存放時間決定保留哪些備份，並為每部面板額外保留最多五份最新的更新前快照。
 
-如果不確定變更會有什麼影響，請先自行備份。從面板的網頁介面依序開啟 **Install**（安裝）和 **Backup & restore**（備份與還原），選擇 **Download backup**（下載備份），並保留下載的 `.hpb` 檔案。
+如果不確定變更會有什麼影響，請先自行備份。在面板的網頁介面開啟 **安裝** (**Install**)，然後在 **備份與還原** (**Backup & restore**) 中選擇 **下載備份** (**Download backup**)，並保留下載的檔案。輸入密語會建立加密的 `.hpb` 檔案。如果明確選擇不加密的備份，就會取得 `.zip` 檔案。
 
 ## 復原
 

@@ -33,9 +33,9 @@ Dacă Home Assistant afișează pentru panou și remedierea **Allow updates on �
 
 ## Ce protejează o actualizare
 
-<span lang="en">Panel Assistant checks the panel before it changes anything and backs up the panel's settings before each update, keeping the last five backups for each panel.</span>
+Panel Assistant verifică panoul înainte de a face vreo modificare. Înainte de a actualiza aplicația panoului din Home Assistant, Panel Assistant verifică o copie de rezervă a setărilor panoului. În Panel Assistant 1.0.3 se păstrează până la cinci copii de rezervă pe panou. În Panel Assistant 1.1, copiile se păstrează în funcție de vechime, iar pentru fiecare panou se păstrează și până la cinci dintre cele mai recente instantanee făcute înainte de actualizare.
 
-Înaintea unei modificări de care nu ești sigur, fă o copie de rezervă. În interfața web a panoului, deschide fila **Install** (Instalare), apoi folosește **Download backup** (Descarcă o copie de rezervă) din secțiunea **Backup & restore** (Copiere de rezervă și restaurare). Păstrează fișierul `.hpb` descărcat.
+Înaintea unei modificări de care nu ești sigur, fă manual o copie de rezervă. În interfața web a panoului, deschide fila **Install** (Instalare), alege **Download backup** (Descarcă copia de rezervă) în secțiunea **Backup & restore** (Copii de rezervă și restaurare) și păstrează fișierul descărcat. Dacă folosești o frază de acces, se creează un fișier `.hpb` criptat. Dacă alegi explicit o copie necriptată, primești un fișier `.zip`.
 
 ## Recuperare
 

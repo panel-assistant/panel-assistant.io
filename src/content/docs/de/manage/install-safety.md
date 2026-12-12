@@ -18,11 +18,17 @@ Eine abgebrochene Installation kannst du erneut ausführen. Bei USB speichert da
 
 Kann Home Assistant nicht feststellen, wie weit die Installation gekommen ist, stoppt es, statt zu raten, und weist in seiner Meldung darauf hin. Die [Fehlerbehebung](/de/manage/troubleshooting/#eine-netzwerkinstallation-wurde-unterbrochen) erklärt die einzelnen Meldungen und die nächsten Schritte.
 
-## Sicherung vor jedem Update
+<a id="sicherung-vor-jedem-update"></a>
 
-Panel Assistant sichert die Einstellungen des Panels vor jedem Update und behält die letzten fünf Sicherungen je Panel. Nach dem Update bestätigt es, dass das Panel wieder fehlerfrei läuft.
+<span id="backed-up-before-every-update"></span>
 
-Erstelle vor einer Änderung, bei der du unsicher bist, und immer vor dem Entfernen der App oder dem Löschen ihrer Daten selbst eine vollständige Sicherung: Öffne in der Weboberfläche des Panels **Installation**, dann **Sicherung**, und prüfe, dass die heruntergeladene `.hpb`-Datei nicht leer ist. Sie enthält Einstellungen, dauerhaften Panel-Zustand, den Profilkatalog und eine unterstützte Anmeldung einer separaten Dashboard-App. Der erlernte Entitätenkatalog sowie Näherungs- und Umgebungsverläufe werden neu erlernt statt wiederhergestellt. Stelle die Sicherung auf derselben Seite über **Installation**, dann **Wiederherstellen**, wieder her.
+<a id="backed-up-before-app-updates"></a>
+
+## Sicherung vor App-Updates
+
+Vor einem Update der Panel-App aus Home Assistant prüft Panel Assistant eine Sicherung der Paneleinstellungen. In Panel Assistant 1.0.3 werden bis zu fünf Sicherungen pro Panel aufbewahrt. In Panel Assistant 1.1 werden Sicherungen nach ihrem Alter aufbewahrt. Zusätzlich bleiben pro Panel bis zu fünf der neuesten vor Updates erstellten Momentaufnahmen erhalten. Nach dem App-Update prüft Panel Assistant, ob das Panel wieder ordnungsgemäß läuft.
+
+Erstelle vor einer Änderung, bei der du unsicher bist, und immer vor dem Entfernen der App oder dem Löschen ihrer Daten selbst eine vollständige Sicherung. Öffne in der Weboberfläche des Panels **Installation**, wähle **Sicherung herunterladen** und prüfe, dass die heruntergeladene Datei nicht leer ist. Mit einer Passphrase wird eine verschlüsselte `.hpb`-Datei erstellt. Wenn du ausdrücklich eine unverschlüsselte Sicherung wählst, erhältst du eine `.zip`-Datei. Die Sicherung enthält Einstellungen, den dauerhaften Panelzustand und den Profilkatalog. Wenn **Mit Home Assistant Companion-Login** verfügbar und ausgewählt ist, enthält die Sicherung auch diese Anmeldung. Beide Formate können Zugangsdaten enthalten. Bewahre die Sicherung daher sicher auf. Das Panel erlernt den Entitätenkatalog sowie die Verläufe für Näherung und Umgebungslicht neu. Stelle die Sicherung auf derselben Seite über **Installation** und **Wiederherstellen** wieder her.
 
 ## Was Panel Assistant unberührt lässt
 

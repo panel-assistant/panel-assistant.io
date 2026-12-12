@@ -33,9 +33,9 @@ Jos Home Assistant näyttää paneelille myös merkinnän **Allow updates on …
 
 ## Mitä päivitys suojaa
 
-<span lang="en">Panel Assistant checks the panel before it changes anything and backs up the panel's settings before each update, keeping the last five backups for each panel.</span>
+Panel Assistant tarkistaa paneelin ennen muutosten tekemistä. Ennen kuin paneelisovellus päivitetään Home Assistantista, Panel Assistant varmentaa paneelin asetusten varmuuskopion. Panel Assistant 1.0.3 säilyttää enintään viisi varmuuskopiota paneelia kohti. Panel Assistant 1.1 säilyttää varmuuskopioita niiden iän perusteella ja lisäksi enintään viisi uusinta ennen päivitystä otettua tilannekuvaa paneelia kohti.
 
-Jos olet epävarma muutoksesta, tee ensin oma varmuuskopio. Avaa paneelin verkkokäyttöliittymästä **Install** (Asennus) → **Backup & restore** (Varmuuskopiointi ja palautus), valitse **Download backup** (Lataa varmuuskopio) ja säilytä ladattu `.hpb`-tiedosto.
+Jos olet epävarma muutoksesta, tee ensin oma varmuuskopio. Avaa paneelin verkkokäyttöliittymästä **Asenna** (**Install**), valitse **Lataa varmuuskopio** (**Download backup**) ja säilytä ladattu tiedosto. Salalauseella luodaan salattu `.hpb`-tiedosto. Jos valitset nimenomaisesti salaamattoman varmuuskopion, saat `.zip`-tiedoston.
 
 ## Palautus
 

@@ -32,9 +32,9 @@ Se Home Assistant mostra anche **Consenti aggiornamenti su …** per il pannello
 
 ## Cosa protegge un aggiornamento
 
-Panel Assistant controlla il pannello prima di modificare qualsiasi cosa ed esegue il backup delle sue impostazioni prima di ogni aggiornamento, conservando gli ultimi cinque backup per ciascun pannello.
+Panel Assistant controlla il pannello prima di apportare modifiche. Prima di aggiornare l’app del pannello da Home Assistant, Panel Assistant verifica una copia di backup delle impostazioni del pannello. Panel Assistant 1.0.3 conserva fino a cinque backup per pannello. Panel Assistant 1.1 conserva i backup in base a quanto sono recenti e mantiene anche fino a cinque delle istantanee più recenti acquisite prima degli aggiornamenti per ciascun pannello.
 
-Prima di una modifica di cui non sei sicuro, crea tu stesso un backup: nell'interfaccia web del pannello apri **Installa**, poi **Backup**, e conserva il file `.hpb` scaricato.
+Prima di una modifica di cui non sei sicuro, crea tu stesso un backup. Nell’interfaccia web del pannello, apri **Installa**, poi scegli **Scarica backup** in **Backup e ripristino**. Conserva il file scaricato. Con una passphrase viene creato un file `.hpb` cifrato. Se scegli esplicitamente un backup non cifrato, ottieni un file `.zip`.
 
 ## Ripristino
 

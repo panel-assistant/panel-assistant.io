@@ -20,7 +20,7 @@ Wymaga to zatwierdzonego sposobu uzyskania dostępu z podwyższonymi uprawnienia
 
 Aby dopasować ustawienia, otwórz ten sam pulpit w przeglądarce na komputerze jako punkt odniesienia. Zmniejszaj gęstość, aż układ będzie taki sam (zmieści się więcej kart), a następnie delikatnie dostosuj rozmiar tekstu, aż tekst też będzie pasował. Odpowiednie wartości zależą zarówno od instalacji, jak i od modelu: od rozdzielczości panelu, odległości, w jakiej stoją ludzie, oraz sposobu zaprojektowania pulpitu.
 
-Niektóre obsługiwane modele mają zalecaną gęstość, a większość z nich także zalecany rozmiar tekstu. Gdy Panel Assistant konfiguruje taki panel bez dostępu z podwyższonymi uprawnieniami, stosuje te wartości jednorazowo przez swoje połączenie ADB, a usunięcie aplikacji za pomocą Panel Assistant przywraca poprzednie wartości.
+Niektóre obsługiwane modele mają zalecaną gęstość, a większość z nich także zalecany rozmiar tekstu. Gdy panel bez dostępu z podwyższonymi uprawnieniami zgłosi zalecane wartości podczas konfiguracji przez ADB, Panel Assistant próbuje zastosować je przez ADB. Przed zmianą zapisuje poprzednie wartości i próbuje je przywrócić podczas usuwania aplikacji. Jeśli przywrócenie się nie powiedzie, błąd jest zapisywany w dzienniku, a usuwanie nadal może się zakończyć.
 
 ## Dwa ustawienia
 

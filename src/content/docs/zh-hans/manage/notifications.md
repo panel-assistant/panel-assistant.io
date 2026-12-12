@@ -17,7 +17,7 @@ Home Assistant 自动化向面板发送通知后，通知会以符合面板自�
 
 在面板的**设置**页面打开高级设置，然后在“系统”部分启用**面板通知**。仪表盘会重新加载一次。
 
-每台面板在 Home Assistant 中都有自己的通知操作。名称以 `notify.panel_assistant_` 开头，后接面板名称和一段代码。要查找此操作，请打开**开发者工具 → 操作**，然后输入 `panel_assistant`。以下示例使用 `notify.panel_assistant_living_room_panel`，请将其换成您自己面板的操作。
+每台面板在 Home Assistant 中都有自己的通知操作。名称以 `notify.panel_assistant_` 开头，后接面板名称和一段代码。要查找此操作，请打开**工具 → 动作**，然后输入 `panel_assistant`。以下示例使用 `notify.panel_assistant_living_room_panel`，请将其换成您自己面板的操作。
 
 <a id="how-a-message-appears"></a>
 
@@ -29,12 +29,12 @@ Home Assistant 自动化向面板发送通知后，通知会以符合面板自�
 
 | 级别               | 面板上的表现                        |
 | ------------------ | ----------------------------------- |
-| `passive` 或未指定 | 仅保留在通知列表中，不打扰用户      |
+| `passive` 或未指定 | 没有按钮时，仅显示在通知列表中      |
 | `active`           | 显示小提示 5 秒，有图片时显示为卡片 |
 | `time-sensitive`   | 显示卡片 10 秒                      |
 | `critical`         | 显示带红色边框的卡片 20 秒          |
 
-<span lang="en">A message with buttons is always a card, and it stays on the panel until someone deals with it.</span> <span lang="en">Nothing on this page wakes the screen, plays a sound or lights an LED.</span>
+带按钮的消息始终以卡片形式显示，并会留在面板上，直到有人处理它。通知不会唤醒屏幕或点亮 LED。面板应用和集成均使用 1.1 版本时，支持通知音频的面板可以为 `time-sensitive` 和 `critical` 消息播放内置提示音。在任何中断级别，有效的 `push.sound` 值都可以请求播放同一个提示音，播放时使用面板自身的音频设置。
 
 **关闭**会收起卡片，消息继续保留在通知列表中。**清除**会从 Home Assistant 删除消息。**查看通知**会打开列表。
 

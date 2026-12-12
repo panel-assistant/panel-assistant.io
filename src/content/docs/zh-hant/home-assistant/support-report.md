@@ -3,7 +3,7 @@ title: 解讀支援報告
 description: 查看 Panel Assistant 安裝或更新失敗的詳細資料，並在尋求協助時分享報告。
 ---
 
-如果網路安裝或面板應用程式更新失敗，請在 Home Assistant 前往 <span lang="en">**Settings → Repairs**</span>，開啟對應的項目，再選擇 **支援報告**。報告是一段可以複製的文字，原樣列出欄位名稱和值。開頭是 `panel_assistant.version` 和 `panel_assistant.build`，接著是 `home_assistant.version`，以及 `repair.issue_id` 中的修復項目 ID。已儲存的事件會列在 `events[N]` 下，`N` 從 0 開始。
+如果網路安裝或面板應用程式更新失敗，請在 Home Assistant 前往 **設定 → 系統 → 修復**（<span lang="en">**Settings → System → Repairs**</span>），開啟對應的項目，再選擇 **支援報告**（<span lang="en">**Support report**</span>）。報告是一段可以複製的文字，原樣列出欄位名稱和值。開頭是 `panel_assistant.version` 和 `panel_assistant.build`，接著是 `home_assistant.version`，以及 `repair.issue_id` 中的修復項目 ID。已儲存的事件會列在 `events[N]` 下，`N` 從 0 開始。Panel Assistant 1.0.7 的整合和面板應用程式會顯示括號中的英文標籤。使用 1.1 預發行版並選擇繁體中文時，會顯示繁體中文標籤。
 
 從 Panel Assistant 1.0.7 起，報告會顯示在文字方塊中。請在方塊內點一下，依序使用「全選」和「複製」。複製的內容會詳細列出最新事件，並摘要列出較早事件的時間、類型和原因（如果有記錄）。摘要也可能列出目標版本，以及與最新事件不同的例外追蹤的最後一行。多個事件共用的值可能只在 `events[*]` 下列出一次，`events.count` 則表示事件總數。如果複製的報告仍太長，無法貼到單一 GitHub 問題回報中，系統可能會先省略最新事件中時間最早的面板日誌，再視需要截去該事件的例外追蹤開頭。`note:` 開頭的那一行會說明刪減了多少內容。
 
@@ -13,9 +13,9 @@ description: 查看 Panel Assistant 安裝或更新失敗的詳細資料，並�
 
 同一個修復項目也提供 **傳送給開發者**。這項功能會透過僅 Panel Assistant 開發者能讀取的私人管道，送出包含每個事件及其所有欄位的完整報告，並顯示參考編號，例如 `PA-482913`。請在 [GitHub 新問題回報](https://panel-assistant.io/go/report-issue)或 Discord 中提供參考編號，並說明當時正在做什麼，以及面板上發生了什麼事。在公開留言中，請以參考編號代替報告內容。你可以自行決定是否傳送。開發者需要你提供參考編號，才能用它查找報告。
 
-<span lang="en">From Panel Assistant 1.0.7 every Repair that reports a failure offers **Send to the developer**, not only installation and update failures.</span> 如果問題沒有對應的修復項目，例如感應器讀值為「未知」，或螢幕顯示異常，請在 Home Assistant 前往 **設定 → 裝置與服務 → Panel Assistant**，在該面板的項目選擇 **設定**，再選擇 **傳送此面板的回報**。這份報告也會附上面板自己的診斷資料及近期的日誌。
+從 Panel Assistant 1.0.7 開始，針對安裝和更新以外的故障，部分修復項目也提供**傳送給開發者**（<span lang="en">**Send to the developer**</span>）選項。如果該修復項目沒有傳送選項，或沒有任何修復項目描述這個問題，請在 Home Assistant 前往 **設定 → 裝置與服務**，開啟 Panel Assistant，在該面板的項目選擇 **設定**，再選擇**傳送此面板的回報**（<span lang="en">**Send a report about this panel**</span>）。確認傳送後，Panel Assistant 會附上能取得的面板診斷資料與近期日誌。
 
-使用 Panel Assistant 1.0.7 時，面板自己的狀態頁面也能傳送報告。請在 Home Assistant 的面板裝置頁面選擇 **造訪**（Visit），在 **支援的功能**（Capabilities）卡片上選擇 **傳送給開發人員**（Send to the developer），再選擇 **傳送**（Send）。Panel Assistant 會代面板傳送報告，所以面板本身無須連上網際網路。如果無法傳送，請從同一張卡片下載診斷資料，並附在問題回報中。
+使用 Panel Assistant 1.0.7 時，面板自己的狀態頁面也能傳送報告。請在 Home Assistant 的面板裝置頁面選擇 **造訪**（<span lang="en">**Visit**</span>），在 **支援的功能**（<span lang="en">**Capabilities**</span>）卡片上選擇 **傳送給開發人員**（<span lang="en">**Send to the developer**</span>），再選擇 **傳送**（<span lang="en">**Send**</span>）。如果面板能把報告交給 Panel Assistant，報告就會由整合傳送，面板本身無須連上網際網路。否則，面板會嘗試直接傳送報告，因此需要連上網際網路。如果無法傳送，請從同一張卡片下載診斷資料，並附在問題回報中。
 
 如果 [USB 安裝](/zh-hant/install/install-over-usb/)失敗，請開啟 USB 安裝程式中的支援資訊。
 

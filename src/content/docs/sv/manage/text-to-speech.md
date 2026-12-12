@@ -2,7 +2,7 @@
 title: Talsyntes
 description: Spela upp tal från Home Assistants talsyntes och utrop från Assist i panelens högtalare.
 sourceCommit: e0363f58e1f5d1e1ef290e2bc3b240e3a89b015c
-verifiedAppVersion: 1.0.3
+verifiedAppVersion: 1.0.8
 ---
 
 Alla talsyntesröster i Home Assistant, till exempel Piper eller Home Assistant Cloud, kan tala genom panelens mediaspelare. Högtalaren kan användas utan mikrofon och med röstassistenten avstängd.

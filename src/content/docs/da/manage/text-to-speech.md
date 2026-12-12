@@ -1,7 +1,7 @@
 ---
 title: 'Tekst til tale'
 description: 'Afspil tekst til tale og Assist-meddelelser fra Home Assistant via panelets højttaler.'
-verifiedAppVersion: 1.0.3
+verifiedAppVersion: 1.0.8
 sourceCommit: e0363f58e1f5d1e1ef290e2bc3b240e3a89b015c
 ---
 

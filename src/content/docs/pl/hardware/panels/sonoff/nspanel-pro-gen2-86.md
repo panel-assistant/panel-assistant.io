@@ -88,7 +88,7 @@ W [zgłoszeniu android #227](https://github.com/panel-assistant/android/issues/2
 
 Wartość spoczynkowa czujnika zbliżenia różni się między egzemplarzami, tak jak w panelach pierwszej generacji, więc liczy się tylko zmiana względem spoczynku. Na egzemplarzu z wersją 4.7.0 surowa wartość wynosiła około 5780 bez nikogo przed panelem, około 7950 przy osobie stojącej w odległości pozwalającej obsługiwać panel oraz od 28 000 do 36 000 przy dłoni oddalonej o około 10 cm.
 
-W wersji 1.0.6 na żadnym z dwóch egzemplarzy nie można było ukończyć konfiguracji czujnika zbliżenia z przewodnikiem po zmianie profilu z NSPanel Pro pierwszej generacji na Gen2. <span lang="en">A panel app fix is being prepared so that the Gen2 profile declares the microphone and the light and proximity sensors, and keeps an existing proximity calibration across that profile change; this page will say when it ships.</span>
+W wersji 1.0.6 na żadnym z dwóch egzemplarzy nie można było ukończyć konfiguracji czujnika zbliżenia z przewodnikiem po zmianie profilu z NSPanel Pro pierwszej generacji na Gen2. Aplikacja panelu w wersji 1.0.7 zawiera profil Gen2 w rewizji 1.0.2, który deklaruje mikrofon oraz czujniki światła i zbliżenia. Aplikacja może też ponownie użyć zgodnej kalibracji zbliżenia zapisanej dla tego samego czujnika w poprzednim profilu. Zgłoszenie dotyczące obu egzemplarzy pochodzi sprzed tych zmian.
 
 <a id="what-carries-over-from-the-86p"></a>
 

@@ -9,9 +9,9 @@ sourceCommit: 8fecd1a461bf69f6e831d11b1f9f01993c603b1f
 <p id="removal-this-panel-verdict"></p>
 </div>
 
-Panel Assistant rimuove ha-paneld in un unico passaggio, dall'opzione **Rimuovi da questo pannello** del pannello, sotto **Configura** in Home Assistant (Panel Assistant 0.9 la chiama Rimuovi ha-paneld da questo pannello). Sulla maggior parte dei pannelli non serve altro. Su alcuni, la rimozione lascia il pannello senza un modo per tornare alle Impostazioni Android o al debug di rete: nulla può quindi installarvi nuovamente un'app, Panel Assistant incluso, finché non segui il percorso di ripristino del produttore. Su alcuni firmware quel percorso richiede l'accesso a un account del produttore o il collegamento di un computer tramite USB.
+Per rimuovere ha-paneld, apri il menu **Configura** del pannello in Home Assistant, scegli **Rimuovi da questo pannello** e leggi l’avviso prima di inviare il modulo. In Panel Assistant 0.9 l’opzione si chiama **Rimuovi ha-paneld da questo pannello**. Su alcuni pannelli, dopo la rimozione non puoi più accedere alle Impostazioni Android o al debug di rete dalla schermata iniziale. Per reinstallare Panel Assistant può servire la procedura di ripristino del produttore, per esempio accedendo con un account del produttore o collegando un computer via USB.
 
-Una rimozione riuscita elimina anche il pannello da Home Assistant; non esiste un'opzione per conservarne la voce. La pagina del dispositivo del pannello ha anche un pulsante **Rimuovi da questo pannello**. Premerlo non rimuove nulla: apre una riparazione persistente, **Rimuovi Panel Assistant da &lt;panel&gt;**, in **Impostazioni → Sistema → Riparazioni**. Leggi il relativo avviso prima di confermare la rimozione selezionando **Invia** una volta. Se hai premuto il pulsante per errore, chiudi la finestra di dialogo senza inviare il modulo e lascia la riparazione non confermata.
+Se la rimozione riesce, il pannello viene eliminato anche da Home Assistant. La pagina del dispositivo del pannello ha anche il pulsante **Rimuovi da questo pannello**. Il pulsante crea una richiesta di rimozione in sospeso in **Impostazioni → Sistema → Riparazioni** e lascia il pannello com’è. In Panel Assistant 1.0.7 la Riparazione si intitola **Rimuovi Panel Assistant da &lt;panel&gt;**. Nella versione preliminare 1.1 si intitola **Conferma la rimozione di Panel Assistant da &lt;panel&gt;**. Per annullare la richiesta, scegli **Mantieni Panel Assistant** dal menu della Riparazione. Per proseguire, scegli **Rimuovi Panel Assistant**, leggi l’avviso e seleziona **Invia**. Se la Riparazione ti chiede di autorizzare Home Assistant sul pannello, segui le indicazioni e conferma di nuovo la rimozione quando ricompare il modulo di conferma.
 
 Eliminare la voce del pannello in Home Assistant lascia ha-paneld installato. Prima di eliminare la voce, usa l'opzione di rimozione descritta sopra per rimuovere l'app.
 
@@ -21,12 +21,12 @@ Leggi la sezione relativa al tuo pannello prima di confermare.
 
 ## Cosa fa la rimozione
 
-1. ha-paneld restituisce la schermata iniziale al launcher del pannello e riattiva le app del produttore che aveva disattivato.
-2. Panel Assistant verifica sul pannello che un altro launcher gestisca effettivamente la schermata iniziale. Se nessuno lo fa, si ferma e non rimuove nulla.
-3. Panel Assistant disinstalla ha-paneld usando la propria connessione di gestione. Le impostazioni di ha-paneld sul pannello vengono eliminate.
+1. Panel Assistant prova a restituire la schermata iniziale al launcher del pannello e a riattivare le app del produttore che aveva disattivato.
+2. Prima della disinstallazione, Panel Assistant verifica che un altro launcher gestisca la schermata iniziale. Se la restituzione non riesce, Panel Assistant si ferma prima di disinstallare l’app. Alcune app o impostazioni del produttore potrebbero essere già cambiate.
+3. Panel Assistant prova a ripristinare le impostazioni del produttore e dello schermo che ha applicato durante l’installazione. Se non riesce a ripristinarle, registra un avviso e può comunque disinstallare ha-paneld. Subito prima della disinstallazione verifica di nuovo che un altro launcher gestisca la schermata iniziale. La disinstallazione elimina le impostazioni di ha-paneld dal pannello.
 4. Una rimozione riuscita elimina anche la voce del pannello da Home Assistant.
 
-Se la rimozione si ferma a metà, eseguila nuovamente: riprende da dove si era fermata.
+Se la rimozione si interrompe a metà, segui le indicazioni del messaggio di errore prima di riprovare. Al tentativo successivo Panel Assistant verifica lo stato attuale del pannello.
 
 ## Reinstallazione di questo pannello
 
@@ -36,7 +36,7 @@ Per prima cosa ripristina il debug seguendo la sezione dedicata al tuo pannello 
 
 Se la persistenza di ADB di rete è abilitata e supportata, ha-paneld può ripristinarla dopo un riavvio. Dopo la rimozione quel supporto non c'è più e il firmware del produttore potrebbe disattivare il debug, anche dopo un riavvio.
 
-Questo conta solo se la schermata iniziale del pannello non offre un modo per aprire le Impostazioni Android, dove si riattiva il debug. Diverse schermate iniziali dei produttori non lo offrono.
+Se il debug di rete si disattiva, il modo per riattivarlo dipende dal pannello e dal firmware. La procedura può prevedere l’apertura delle Impostazioni Android. Per alcuni pannelli serve un’app del produttore o una connessione USB.
 
 ## Sonoff NSPanel Pro
 
@@ -71,7 +71,7 @@ Le opzioni sviluppatore si aprono dall'app Impostazioni del pannello (tocca il n
 
 <div class="removal-make" data-make="other">
 
-Se la schermata iniziale del pannello può aprire le Impostazioni Android, la rimozione lo lascia com'era prima di ha-paneld. Se non può farlo, assicurati di avere un altro modo per attivare il debug prima di rimuovere ha-paneld, ad esempio un launcher che apra Impostazioni.
+Prima di rimuovere ha-paneld, verifica come riattivare il debug sul tuo pannello con la versione del firmware in uso. Se la procedura richiede le Impostazioni Android, assicurati di poterle ancora aprire dalla schermata iniziale del pannello o da un altro launcher.
 
 </div>
 

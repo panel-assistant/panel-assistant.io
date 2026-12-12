@@ -88,7 +88,7 @@ En [android #227](https://github.com/panel-assistant/android/issues/227), fxsml 
 
 El valor de referencia de proximidad difiere entre las dos unidades, igual que en los paneles originales, así que solo importa la variación respecto al valor en reposo. En la unidad con 4.7.0, el valor bruto fue de unos 5.780 sin nadie delante, de unos 7.950 con alguien de pie a la distancia habitual de uso y de entre 28.000 y 36.000 con una mano a unos 10 cm.
 
-Con la versión 1.0.6 no se pudo completar la configuración guiada de proximidad en ninguna de las dos unidades tras pasar del perfil NSPanel Pro de primera generación al perfil Gen2. <span lang="en">A panel app fix is being prepared so that the Gen2 profile declares the microphone and the light and proximity sensors, and keeps an existing proximity calibration across that profile change; this page will say when it ships.</span>
+Con la versión 1.0.6 no se pudo completar la configuración guiada de proximidad en ninguna de las dos unidades tras pasar del perfil NSPanel Pro de primera generación al perfil Gen2. La versión 1.0.7 de la app del panel incluye la revisión 1.0.2 del perfil Gen2, que declara el micrófono y los sensores de luz y proximidad. La app también puede reutilizar una calibración de proximidad compatible que se haya guardado para el mismo sensor con el perfil anterior. El informe sobre las dos unidades es anterior a estos cambios.
 
 <a id="what-carries-over-from-the-86p"></a>
 
