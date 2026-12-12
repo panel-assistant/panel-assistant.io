@@ -1,0 +1,104 @@
+---
+// A picture for a homepage section, placed in the section's "figure" slot. Each picture exists as
+// four files in src/assets/home/: a desktop cut and a phone cut, the phone one laid out again with
+// larger type instead of scaled down, each for the dark and the light theme. Text passed as
+// children becomes the caption.
+import { getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  name: 'filter' | 'race' | 'lineup';
+  alt: string;
+  /** Makes the picture a link. */
+  href?: string;
+}
+const { name, alt, href } = Astro.props;
+
+const files = import.meta.glob<{ default: ImageMetadata }>('../../assets/home/*.webp', {
+  eager: true,
+});
+const WIDTHS = { desktop: [1200, 1800, 2400], phone: [720, 1080, 1440] };
+async function cut(kind: keyof typeof WIDTHS, theme: string) {
+  const source = files[`../../assets/home/${name}-${kind}-${theme}.webp`]?.default;
+  if (!source) throw new Error(`No ${kind} ${theme} picture named ${name} in src/assets/home/`);
+  const image = await getImage({ src: source, widths: WIDTHS[kind], format: 'webp' });
+  return {
+    src: image.src,
+    srcset: image.srcSet.attribute,
+    width: source.width,
+    height: source.height,
+  };
+}
+const themes = await Promise.all(
+  [
+    { theme: 'dark', hide: 'light:sl-hidden' },
+    { theme: 'light', hide: 'dark:sl-hidden' },
+  ].map(async ({ theme, hide }) => ({
+    hide,
+    desktop: await cut('desktop', theme),
+    phone: await cut('phone', theme),
+  })),
+);
+const Frame = href ? 'a' : 'div';
+---
+
+<figure class="home-figure">
+  <Frame class="frame" href={href}>
+    {themes.map(({ hide, desktop, phone }) => (
+      <picture class={hide}>
+        <source
+          media="(max-width: 40rem)"
+          srcset={phone.srcset}
+          sizes="100vw"
+          width={phone.width}
+          height={phone.height}
+        />
+        <img
+          src={desktop.src}
+          srcset={desktop.srcset}
+          sizes="(min-width: 80rem) 72rem, 94vw"
+          width={desktop.width}
+          height={desktop.height}
+          alt={alt}
+          loading="lazy"
+          decoding="async"
+        />
+      </picture>
+    ))}
+  </Frame>
+  {Astro.slots.has('default') && (
+    <figcaption>
+      <slot />
+    </figcaption>
+  )}
+</figure>
+
+<style>
+  .home-figure {
+    margin: 0;
+  }
+  .frame {
+    display: block;
+    border-radius: 0.9rem;
+    overflow: hidden;
+    border: 1px solid var(--pa-line);
+  }
+  a.frame:focus-visible {
+    outline: 2px solid var(--sl-color-text-accent);
+    outline-offset: 3px;
+  }
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  figcaption {
+    margin-top: 0.75rem;
+    font-size: var(--sl-text-sm);
+    line-height: 1.5;
+    color: var(--sl-color-gray-2);
+  }
+  figcaption :global(a) {
+    color: var(--sl-color-text-accent);
+  }
+</style>

@@ -1,5 +1,6 @@
 ---
-// The one homepage section given a figure: a feature whose number is the point.
+// The one homepage section given a figure: a feature whose number is the point. An optional
+// picture (the "picture" slot) runs across the full width beneath the text.
 interface Props {
   title: string;
   figure: string;
@@ -19,6 +20,11 @@ const { title, figure, caption } = Astro.props;
   <div class="body">
     <slot />
   </div>
+  {Astro.slots.has('picture') && (
+    <div class="picture">
+      <slot name="picture" />
+    </div>
+  )}
 </section>
 
 <style>
@@ -69,6 +75,9 @@ const { title, figure, caption } = Astro.props;
   }
   .body :global(a) {
     color: var(--sl-color-text-accent);
+  }
+  .picture {
+    grid-column: 1 / -1;
   }
   @media (max-width: 62rem) {
     .spotlight {
