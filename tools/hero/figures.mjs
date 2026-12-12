@@ -2,7 +2,7 @@
 //
 // Usage: node tools/hero/figures.mjs [--dist <dir>] [--engines chromium,webkit] [--out <dir>]
 //
-// Opens the English home page at 1280 x 800 and 390 x 844 in both themes and checks, for every
+// Opens the English home page at five widths from 1280 down to 390 in both themes and checks, for every
 // picture: exactly one theme's picture is shown and it is the theme asked for; it has loaded; a
 // phone gets the phone cut and a laptop the desktop cut; its box is the same size before the file
 // arrives as after, so nothing moves while it loads; it stays inside the page; the page does not
@@ -34,7 +34,15 @@ const FIGURES = [
   { name: 'lineup', small: { desktop: 13 * 2, phone: 26 * 2 } },
   { name: 'race', small: { desktop: 15 * 2, phone: 27 * 2 }, href: '/manage/drag-race/' },
 ];
-const VIEWPORTS = { laptop: [1280, 800], phone: [390, 844] };
+// The stacked cut is shown below 76rem (1216 px), so the sizes either side of that are checked too.
+const VIEWPORTS = {
+  laptop: [1280, 800],
+  narrowLaptop: [1216, 800],
+  tablet: [900, 1100],
+  smallTablet: [700, 844],
+  phone: [390, 844],
+};
+const DESKTOP_CUT_FROM = 1216;
 const MIN_TYPE = 11;
 
 const TYPES = {
@@ -153,7 +161,7 @@ for (const engine of engines) {
         check(f.shown === 1, at, `${f.shown} pictures shown`);
         check(f.theme === theme, at, `shows the ${f.theme} picture`);
         check(f.loaded, at, 'did not load');
-        const wantCut = size === 'phone' ? 'phone' : 'desktop';
+        const wantCut = width < DESKTOP_CUT_FROM ? 'phone' : 'desktop';
         const tall = f.natural && f.natural[1] > f.natural[0];
         const cut = tall ? 'phone' : 'desktop';
         check(cut === wantCut, at, `got the ${cut} cut`);
