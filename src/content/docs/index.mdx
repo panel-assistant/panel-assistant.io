@@ -24,6 +24,7 @@ hero:
 ---
 
 import Features from '../../components/home/Features.astro';
+import Figure from '../../components/home/Figure.astro';
 import Split from '../../components/home/Split.astro';
 import Spotlight from '../../components/home/Spotlight.astro';
 import Tiles from '../../components/home/Tiles.astro';
@@ -105,6 +106,15 @@ Panel Assistant's entity filter learns which entities your dashboard really depe
 
 It is the difference between a panel that lags and one that answers the moment you touch it. [See how it works and how to turn it on](/manage/performance/).
 
+<Figure
+  slot="picture"
+  name="filter"
+  alt="Of the 4,118 entities changing state in one home, Panel Assistant lets through the 54 that this panel's dashboard uses."
+>
+  Measured on one Sonoff NSPanel Pro: a dashboard page fed everything draws 5 frames a second. Fed
+  what it uses, 59.
+</Figure>
+
 </Spotlight>
 
 <Split title="Getting a panel up, whatever shape its firmware is in">
@@ -119,11 +129,26 @@ The hard part of any panel is the first hour. Panel Assistant does that hour for
 
 Hardware support in Panel Assistant is data, not code. Every model is described by a profile: how to recognise the panel, what hardware it carries, and which routes are safe for driving its screen, LEDs, relays and sensors. Profiles are plain text, edited and validated in your browser, with no development tools and no rebuild. A panel the project has never seen still gets the essentials from the conservative Generic profile, and you can teach it the rest and share the result.
 
+<Figure
+  slot="figure"
+  name="lineup"
+  alt="The same Home Assistant dashboard on wall panels from several makers, among them a Tuya TPA10, a Sonoff NSPanel Pro 86P and a Shelly Wall Display X2i."
+/>
+
 </Split>
 
 <Split title="Performance you can measure">
 
 Cheap panels are slow for reasons, and Panel Assistant shows you the reasons. The panel's status page measures tap latency, time to interactive, main-thread blocking, unexpected reloads and state updates per second, and shows the three entities with the largest state payload totals over the past hour, alongside CPU, memory and temperature. A likely-cause row reads all of that and tells you what is holding the panel back.
+
+<Figure
+  slot="figure"
+  name="race"
+  href="/manage/drag-race/"
+  alt="The same tap on two panels of one model at the same instant: the Home Assistant Companion app's page is still blank while Panel Assistant's has drawn. Seven touches took 14.3 seconds against 6.1."
+>
+  Two panels of one model, tapped at the same moment. [Watch the drag race](/manage/drag-race/).
+</Figure>
 
 </Split>
 
