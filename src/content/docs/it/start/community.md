@@ -6,7 +6,7 @@ sourceCommit: f84c3d3fbf79006c96fdb0539ba346aaa9ff6435
 
 ## Commenti su queste pagine
 
-Ogni pagina ha una sezione commenti in fondo. Con un account GitHub puoi commentare e rispondere direttamente lì. Senza un account, apri **Commenta senza un account GitHub** sotto i commenti e pubblica dal modulo. In entrambi i casi il commento finisce nella stessa discussione nelle [GitHub Discussions del sito](https://github.com/panel-assistant/panel-assistant.io/discussions), così una correzione o un consiglio rimane accanto alla pagina a cui si riferisce.
+Le pagine della documentazione hanno una sezione commenti in fondo. Se i commenti sono nascosti e nella sezione **Commenti** compare un pulsante, usalo per caricarli prima di proseguire. Con un account GitHub puoi commentare e rispondere direttamente lì. Senza un account, apri **Commenta senza un account GitHub** sotto i commenti e pubblica dal modulo. In entrambi i casi il commento finisce nella stessa discussione nelle [GitHub Discussions del sito](https://github.com/panel-assistant/panel-assistant.io/discussions), così una correzione o un consiglio rimane accanto alla pagina a cui si riferisce.
 
 ## Problemi e bug
 

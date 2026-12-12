@@ -5,7 +5,7 @@ description: Where to ask questions, report problems and talk about Panel Assist
 
 ## Comments on these pages
 
-Every page has a comments section at the bottom. With a GitHub account you can comment and reply there directly. Without one, open **Comment without a GitHub account** under the comments and post from the form. Either way the comment lands in the same discussion in the [website's GitHub Discussions](https://github.com/panel-assistant/panel-assistant.io/discussions), so a correction or a tip stays next to the page it is about.
+Documentation pages have a comments section at the bottom. If the comments are hidden and the **Comments** section shows a button, use it to load them first. With a GitHub account you can comment and reply there directly. Without one, open **Comment without a GitHub account** under the comments and post from the form. Either way the comment lands in the same discussion in the [website's GitHub Discussions](https://github.com/panel-assistant/panel-assistant.io/discussions), so a correction or a tip stays next to the page it is about.
 
 ## Problems and bugs
 

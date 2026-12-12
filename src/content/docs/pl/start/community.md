@@ -6,7 +6,7 @@ sourceCommit: a6e17b469e044c9ae7e6bd6de31c8d0b08550738
 
 ## Komentarze na tych stronach
 
-Każda strona ma na dole sekcję komentarzy. Jeśli masz konto GitHub, możesz tam bezpośrednio komentować i odpowiadać. Jeśli go nie masz, otwórz **Skomentuj bez konta na GitHubie** pod komentarzami i wyślij wpis przez formularz. Tak czy inaczej komentarz trafia do tej samej dyskusji w [GitHub Discussions tej strony](https://github.com/panel-assistant/panel-assistant.io/discussions), więc poprawka czy wskazówka zostaje obok strony, której dotyczy.
+Strony dokumentacji mają na dole sekcję komentarzy. Jeśli komentarze są ukryte, a w sekcji **Komentarze** widać przycisk, użyj go, aby je najpierw załadować. Jeśli masz konto GitHub, możesz tam bezpośrednio komentować i odpowiadać. Jeśli go nie masz, otwórz **Skomentuj bez konta na GitHubie** pod komentarzami i wyślij wpis przez formularz. Tak czy inaczej komentarz trafia do tej samej dyskusji w [GitHub Discussions tej strony](https://github.com/panel-assistant/panel-assistant.io/discussions), więc poprawka czy wskazówka zostaje obok strony, której dotyczy.
 
 ## Problemy i błędy
 

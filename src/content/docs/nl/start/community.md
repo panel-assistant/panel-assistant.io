@@ -6,7 +6,7 @@ sourceCommit: a6e17b469e044c9ae7e6bd6de31c8d0b08550738
 
 ## Reacties op deze pagina’s
 
-Elke pagina heeft onderaan een reactiegedeelte. Met een GitHub-account kun je daar direct reageren en antwoorden. Zonder account open je **Reageer zonder GitHub-account** onder de reacties en plaats je je reactie via het formulier. Hoe dan ook komt de reactie in dezelfde discussie terecht in de [GitHub Discussions van de website](https://github.com/panel-assistant/panel-assistant.io/discussions), zodat een correctie of tip bij de pagina blijft waar die over gaat.
+Documentatiepagina’s hebben onderaan een reactiegedeelte. Als de reacties verborgen zijn en er in het gedeelte **Reacties** een knop staat, laad je de reacties eerst met die knop. Met een GitHub-account kun je daar direct reageren en antwoorden. Zonder account open je **Reageer zonder GitHub-account** onder de reacties en plaats je je reactie via het formulier. Hoe dan ook komt de reactie in dezelfde discussie terecht in de [GitHub Discussions van de website](https://github.com/panel-assistant/panel-assistant.io/discussions), zodat een correctie of tip bij de pagina blijft waar die over gaat.
 
 ## Problemen en bugs
 
