@@ -1,7 +1,7 @@
 ---
 title: Síntese de voz
 description: Como reproduzir vozes de síntese de voz do Home Assistant e anúncios do Assist no altifalante de um painel.
-verifiedAppVersion: 1.0.3
+verifiedAppVersion: 1.0.8
 sourceCommit: e0363f58e1f5d1e1ef290e2bc3b240e3a89b015c
 ---
 

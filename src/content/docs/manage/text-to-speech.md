@@ -1,7 +1,7 @@
 ---
 title: Text to speech
 description: Speaking Home Assistant text-to-speech voices and Assist announcements through a panel's speaker.
-verifiedAppVersion: 1.0.3
+verifiedAppVersion: 1.0.8
 ---
 
 Any Home Assistant text-to-speech voice, such as Piper or Home Assistant Cloud, can speak through the panel's media player. You do not need a microphone or the voice assistant enabled to use the speaker.
