@@ -6,23 +6,23 @@ description: Why a wall panel can feel slow with a dashboard that is fine on a p
 An inexpensive Android wall panel can feel sluggish, stutter while scrolling, go blank or stop updating even though the same dashboard works well on a phone or a desktop. Start with the work Home Assistant sends to the panel, then measure what is left of the dashboard and hardware limits, before assuming the panel has to be replaced.
 
 :::tip
-A common cause is the number of Home Assistant entity states and updates reaching the dashboard. [The drag race](/manage/drag-race/) shows what that costs on two identical panels, filmed side by side. A large installation can make a low-powered panel process thousands of entities it never displays. With the [built-in renderer](/manage/built-in-renderer/), the first fix to try is entity filtering.
+A common cause is the number of Home Assistant entity states and updates reaching the dashboard. [The drag race](/manage/drag-race/) compares two identical panels with different renderers, WebView engines and entity subscriptions, filmed side by side. A large installation can make a low-powered panel process thousands of entities it never displays. With the [built-in renderer](/manage/built-in-renderer/), the first fix to try is entity filtering.
 :::
 
 ## Measure before changing anything
 
-Use **Visit** on the panel's device page in Home Assistant to open its web interface (for example, `http://<panel-ip>:8888/` with the default port). Record the same dashboard view for a similar period before and after each change, so the comparison means something.
+**Visit** on the panel’s device page in Home Assistant normally opens the panel in the Panel Assistant sidebar. If you can reach the panel directly, you can also open its web interface at the configured address (for example, `http://<panel-ip>:8888/` with the default port). Open the panel app’s **Dashboard** tab and record the same dashboard view for a similar period before and after each change, so the comparison means something.
 
-- **Dashboard responsiveness**: real interaction latency, the slowest interaction broken down into input, handler and presentation time, main-thread blocking, time to interactive, and unexpected renderer reloads.
-- **Home Assistant state stream**: state updates per second, the uncompressed JSON payload rate, the initial hydration size, the time until the main thread yields, and the three entities with the largest state payload totals over the last hour, with each entity's update rate also shown.
-- **Performance** and **Top processes**: CPU, GPU, RAM, clock speed, temperature and the busiest processes.
+- **Dashboard responsiveness**: time to interactive and unexpected renderer reloads, plus measured tap latency, the slowest measured interaction broken down into input, handler and presentation time, and main-thread blocking where WebView measurements are available.
+- **Home Assistant state stream**: state updates per second, the uncompressed JSON payload rate, the initial hydration count, and a sampled estimate of main-thread delay. When automatic entity learning has collected per-entity traffic, the card also shows up to three entities with the largest observed state payload totals over roughly the last hour, with their update counts for the same period.
+- **Performance** and **Top processes**: CPU, RAM, GPU, clock speed, temperature and the busiest processes, as available on the panel.
 - **Camera stream**, on a panel with an offered camera: the subscribers holding the session open, the encoder in use, the requested frame rate beside the delivered one, and the delivered bitrate beside the encoder's cap. A rate well below the one requested is reported as such, with no cause attached: capture pacing in a dim room, the encode path and contention for the video hardware are all candidates, and the card does not guess between them. The request is never quietly reduced; when the session cannot give a stream the rate it asked for, the card shows the request beside the rate the encoder was given. The card deliberately quotes no CPU figure, because a hardware encode runs in the codec hardware and the compositor as well as in the app, and no single process is the camera's cost. Read the panel's whole load from Performance and Top processes.
-- **Entities page**: what the built-in renderer is currently subscribed to, what automatic learning found, and which dashboard rules still need a decision.
+- **Entities page**, on panels with local entity-filter controls: what the built-in renderer is currently subscribed to, what automatic learning found, and which dashboard rules still need a decision.
 - **Diagnostics report** (`/diag`): a report to copy into a bug report when the cause is still unclear.
 
 The built-in renderer collects these browser measurements directly and needs neither root nor WebView debugging. With a separate dashboard app, the panel app can show renderer CPU and Android rendering figures when root or the helper is available, but it cannot measure that app's real interaction latency.
 
-The state-event main-thread figure starts when a relevant Home Assistant message is dispatched and ends when the browser yields after all its handlers and microtasks. It includes the panel app's small observer cost and any other work in the same message task, so it is deliberately not labelled as time spent processing Home Assistant alone. The payload rate is the uncompressed JSON handled by the frontend, not compressed network traffic.
+The state-event main-thread figure estimates elapsed time from a relevant Home Assistant message listener to a callback scheduled for a later task. It can include the panel app’s observer, other handlers and microtasks, and time waiting for that callback. The payload rate measures uncompressed JSON in the observed WebSocket messages.
 
 Use the aligned chart to look for correlation. Interaction spikes that coincide with heavy state traffic and state-event occupancy point at the size of the state stream. Slow handler time with a quiet stream points at dashboard JavaScript. Presentation delay and long rendering frames point at layout, animation, camera or media work. Repeated renderer reloads point at memory or renderer instability. Read the measurements together; a single CPU snapshot cannot identify the cause on its own.
 
@@ -50,7 +50,7 @@ Look for this pattern when the panel reports periodic system load on an otherwis
 
 A reboot only resets the accumulating environment for a while. The linked issue contains a workaround using root and ADB supplied by the reporter, which the project has not independently validated. Do not apply it unless the exact recursive assignment appears once in the vendor's script. Any repair must first verify a non-empty backup and preserve ownership, mode and SELinux metadata. Stop before changing anything on an unexpected match; after the change, roll back if the restart or verification fails, return `/vendor` to read-only, and check both `zgateway` and its availability in Home Assistant. A firmware update that rewrites `/vendor` removes the local patch, and the defect returns only if the new firmware still contains the assignment. Community inspection of firmware 4.0.12 and 4.6.0 did not find it.
 
-This defect is distinct from a stable `zgateway` busy-looping against a radio that does not respond. The panel's Zigbee health sensor separates guard and gateway CPU, join evidence and restart history. It warns about the exact recursive assignment but does not edit vendor scripts itself. A configured gateway that has explicitly not joined a network and stays above 50% of one core for five one-minute samples after its 15-minute grace period is switched off automatically and contained; a joined router with high CPU only raises a warning.
+This defect is distinct from a stable `zgateway` busy-looping against a radio that does not respond. The panel’s Zigbee health sensor separates guard and gateway CPU, join evidence and restart history. It warns about the exact recursive assignment without editing vendor scripts. After the 15-minute grace period, the app can attempt containment if it is configured to run the gateway, recognises its layout and knows its join state. For an unjoined gateway, five consecutive samples above 50% of one core from the guard or gateway trigger the attempt. Samples are normally one minute apart. Sustained high CPU alone raises a warning for a joined router. Repeated gateway restarts can trigger containment even when the gateway is joined. The sensor reports whether containment succeeded.
 
 ## Fixes, in order of impact
 
@@ -58,9 +58,9 @@ This defect is distinct from a stable `zgateway` busy-looping against a radio th
 
 Home Assistant's frontend normally subscribes to the state of every entity the signed-in user can see. The panel has to receive and process all of those states even when its dashboard uses only a few. The built-in renderer can add the dashboard's learned entity set to that subscription, so Home Assistant filters the stream before it serialises and sends it. The panel keeps its ordinary authenticated connection to Home Assistant; no proxy or extra server is involved.
 
-The entity filter applies only to the built-in renderer. Guided setup asks whether to turn it on before the first dashboard load; on a panel that is already set up:
+The entity filter applies only to the built-in renderer. On panels with local entity-filter controls, guided setup asks whether to turn it on before the first dashboard load. On a panel that is already set up and still has those controls:
 
-1. Use **Visit** on the panel's device page in Home Assistant, then open **Configure**, then **Dashboard**, select **Built-in renderer (ha-paneld)**, and turn on **Entity filtering**.
+1. Open the panel’s **Configure** page and find the **Dashboard** section. Under **Dashboard app**, select **Built-in renderer (Panel Assistant)** and turn on **Entity filtering**.
 2. Open the **Entities** tab and select **Scan dashboard now**.
 3. Visit every dashboard tab and use its controls, pop-ups and conditional content, so dependencies at run time have a chance to be observed.
 4. Review the current, suggested and excluded entities. Pin anything a custom card or template needs indirectly.
@@ -71,11 +71,13 @@ Automatic learning cannot prove every dependency of a custom card or dynamic tem
 
 If old learned evidence or manual choices no longer describe the dashboard, use **Reset learned data** on the Entities page. After you confirm, it clears learned membership, pins, exclusions and ignored safety decisions, keeps the known-good active filter and starts a new scan. The filter stays in place as the fallback while the candidate is rebuilt.
 
+In Panel Assistant 1.1 integration development builds that offer **All panels → Entity filter**, use it to review dashboard findings and save choices on the server. Saving a choice there does not apply it to a panel’s active filter.
+
 ### 2. Lighten the dashboard itself
 
 - Split a dense dashboard into focused views, and avoid loading cards the panel never needs.
 - Prefer built-in cards when a custom card animates constantly, builds a large document tree or does frequent JavaScript work.
-- Watch interaction processing, long animation frames and renderer reloads. If one view dominates them, simplify it, or use `button.<panel>_reload` as a temporary recovery while you find the expensive card.
+- Watch interaction processing, long animation frames and renderer reloads. If one view dominates them, simplify it, or use the panel’s reload button as a temporary recovery while you find the expensive card. If the native reload entity is available in Home Assistant, its ID can look like `button.<panel>_reload`.
 - Test camera and graph cards on their own. Their decoding, history queries and rendering can dominate even when entity filtering is working properly.
 
 ### 3. Reduce unnecessary updates at the source
@@ -90,8 +92,8 @@ PX30 and RK3566 panels can run a focused dashboard well, but they still have lim
 
 ## Checklist
 
-- [ ] The built-in renderer is selected wherever native notifications are not needed
-- [ ] Automatic entity filtering is on, scanned, reviewed and explicitly applied
+- [ ] The renderer matches the dashboard’s needs, including Companion Android push if required
+- [ ] On panels with local filtering, automatic entity filtering is on, scanned, reviewed and explicitly applied
 - [ ] Every dashboard tab, pop-up and conditional path was used during learning
 - [ ] Custom-card and template dependencies are pinned or otherwise accounted for
 - [ ] Entity-filter checks were resolved deliberately, not ignored by accident
@@ -100,7 +102,7 @@ PX30 and RK3566 panels can run a focused dashboard well, but they still have lim
 - [ ] Heavy cards, camera streams and graphs were tested on their own
 - [ ] Required high-frequency entities were tuned at the source where appropriate
 - [ ] On a stock NSPanel Pro Zigbee stack, `guard_process.sh` has been checked
-- [ ] Reloading and turning the filter off have both been tried as recovery routes
+- [ ] Reloading has been tried, along with turning the filter off where local controls are available
 
 ## Reference
 

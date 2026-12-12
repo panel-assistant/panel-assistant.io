@@ -19,7 +19,7 @@ Przy nowej instalacji głos jest domyślnie włączony, gdy profil urządzenia p
 3. W **Słowa budzące** zaznacz każde hasło, którego panel ma nasłuchiwać.
 4. W **Potoki słów budzących** wybierz potok Assist dla każdego zaznaczonego hasła.
 
-Gdy asystent głosowy jest wyłączony, zwalnia swoje rezerwacje mikrofonu, a encja satelity jest niedostępna w Home Assistant. Inna włączona funkcja, na przykład dźwięk pomieszczenia kamery, może nadal używać mikrofonu.
+Gdy asystent głosowy jest wyłączony, zwalnia swoje rezerwacje mikrofonu. Gdy połączony, zgodny panel zgłosi, że funkcja głosowa jest wyłączona, integracja Panel Assistant wyłącza jego encję satelity Assist w Home Assistant. Inna włączona funkcja, na przykład dźwięk pomieszczenia kamery, może nadal używać mikrofonu.
 
 ## Hasła wybudzania i potoki
 
@@ -69,4 +69,4 @@ Karta Głos ma kilka opcji regulacji poza listą haseł:
 
 **Wybudza się, ale nie rozumie polecenia.** Nieco zwiększ **Wzmocnienie mikrofonu (dB)** i spróbuj ponownie; wpływa to tylko na dźwięk wysyłany do transkrypcji, więc samo w sobie nie ułatwi wybudzania. Jeśli trenujesz własne hasło, dziennik panelu zapisuje też prawie udane wykrycia wraz z osiągniętym wynikiem, co najprościej pokazuje, czy pominięte hasło było blisko progu, czy daleko od niego. Zobacz [własne hasła wybudzania](/pl/manage/custom-wake-words/#testowanie-i-dostrajanie).
 
-**Encja satelity jest niedostępna.** Asystent głosowy jest wyłączony lub panel nie jest połączony z Home Assistant przez Panel Assistant. Włącz asystenta głosowego na stronie Konfiguracja panelu; nie można go włączyć z Home Assistant.
+**Encja satelity jest niedostępna lub wyłączona.** Sprawdź, czy panel jest połączony z Home Assistant i czy opcja **Asystent głosowy** jest włączona. Jeśli zarówno aplikacja panelu, jak i integracja mają wersję 1.0.0 lub nowszą, ponowne włączenie encji satelity Assist w Home Assistant może włączyć funkcję głosową na połączonym, zgodnym panelu. Działa to wtedy, gdy integracja wyłączyła encję, ponieważ funkcja głosowa była wyłączona. Możesz też włączyć opcję **Asystent głosowy** na stronie **Konfiguracja** panelu, jeśli jest tam dostępna.

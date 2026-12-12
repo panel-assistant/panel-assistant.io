@@ -32,9 +32,9 @@ Jeśli Home Assistant pokazuje też **Zezwól na aktualizacje na …** dla panel
 
 ## Co chroni aktualizacja
 
-Panel Assistant sprawdza panel przed wprowadzeniem zmian i tworzy kopię zapasową jego ustawień przed każdą aktualizacją, zachowując ostatnich pięć kopii dla każdego panelu.
+Panel Assistant sprawdza panel przed wprowadzeniem jakichkolwiek zmian. Przed aktualizacją aplikacji panelu z Home Assistant Panel Assistant weryfikuje kopię zapasową ustawień panelu. W wersji 1.0.3 Panel Assistant przechowuje do pięciu kopii zapasowych na panel. W wersji 1.1 kopie zapasowe są przechowywane według wieku, a dla każdego panelu pozostaje też do pięciu najnowszych migawek zapisanych przed aktualizacją.
 
-Przed zmianą, której nie jesteś pewien, samodzielnie utwórz kopię zapasową: w interfejsie internetowym panelu otwórz **Instalacja**, następnie **Kopia zapasowa** i zachowaj pobrany plik `.hpb`.
+Przed zmianą, której nie jesteś pewien, samodzielnie utwórz kopię zapasową. W interfejsie internetowym panelu otwórz kartę **Instalacja**, wybierz **Pobierz kopię zapasową** w sekcji **Kopia zapasowa i przywracanie** i zachowaj pobrany plik. Podanie frazy hasłowej tworzy zaszyfrowany plik `.hpb`. Jeśli wyraźnie wybierzesz kopię bez szyfrowania, otrzymasz plik `.zip`.
 
 ## Odzyskiwanie
 

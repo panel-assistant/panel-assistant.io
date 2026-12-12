@@ -18,11 +18,17 @@ Instalację, która zatrzymała się w połowie, można uruchomić ponownie. Prz
 
 Gdy Home Assistant nie potrafi ustalić, jak daleko zaszła instalacja, zatrzymuje się zamiast zgadywać i informuje o tym w komunikacie. [Rozwiązywanie problemów](/pl/manage/troubleshooting/#instalacja-sieciowa-zatrzymała-się-w-trakcie) wyjaśnia poszczególne komunikaty i dalsze kroki.
 
-## Kopia zapasowa przed każdą aktualizacją
+<a id="backed-up-before-every-update"></a>
 
-Panel Assistant tworzy kopię ustawień panelu przed każdą aktualizacją i przechowuje pięć ostatnich kopii dla każdego panelu. Po aktualizacji potwierdza, że panel ponownie działa prawidłowo.
+<a id="backed-up-before-app-updates"></a>
 
-Przed zmianą, której nie jesteś pewien, a zawsze przed usunięciem aplikacji lub wyczyszczeniem jej danych, samodzielnie utwórz pełną kopię zapasową: w interfejsie internetowym panelu otwórz **Instalacja**, następnie **Kopia zapasowa**, i sprawdź, czy pobrany plik `.hpb` nie jest pusty. Zawiera ustawienia, trwały stan panelu, katalog profili oraz kwalifikujące się dane logowania przechowywane przez osobną aplikację pulpitu. Wyuczony katalog encji oraz historie zbliżenia i oświetlenia otoczenia są tworzone ponownie przez uczenie, zamiast być przywracane. Przywróć kopię przez **Instalacja**, a następnie **Przywracanie**, na tej samej stronie.
+<a id="kopia-zapasowa-przed-każdą-aktualizacją"></a>
+
+## Kopia zapasowa przed aktualizacjami aplikacji
+
+Przed aktualizacją aplikacji panelu z Home Assistant Panel Assistant weryfikuje kopię zapasową ustawień panelu. W wersji 1.0.3 Panel Assistant przechowuje do pięciu kopii zapasowych na panel. W wersji 1.1 kopie zapasowe są przechowywane według wieku, a dla każdego panelu pozostaje też do pięciu najnowszych migawek zapisanych przed aktualizacją. Po aktualizacji aplikacji sprawdza, czy panel znów działa prawidłowo.
+
+Przed zmianą, której nie jesteś pewien, a także zawsze przed usunięciem aplikacji lub wyczyszczeniem jej danych, samodzielnie utwórz pełną kopię zapasową. W interfejsie internetowym panelu otwórz kartę **Instalacja**, wybierz **Pobierz kopię zapasową** w sekcji **Kopia zapasowa i przywracanie** i sprawdź, czy pobrany plik nie jest pusty. Podanie frazy hasłowej tworzy zaszyfrowany plik `.hpb`. Jeśli wyraźnie wybierzesz kopię bez szyfrowania, otrzymasz plik `.zip`. Kopia zawiera ustawienia, trwały stan panelu i katalog profili. Jeśli opcja **Z logowaniem Home Assistant Companion** jest dostępna i zaznaczona, kopia obejmuje też te dane logowania. Oba formaty mogą zawierać dane uwierzytelniające, więc przechowuj kopię w bezpiecznym miejscu. Wyuczony katalog encji i historia pomiarów zbliżenia oraz oświetlenia otoczenia powstają ponownie w miarę uczenia się panelu i nie są odtwarzane z kopii. Aby odtworzyć kopię, na tej samej stronie na karcie **Instalacja** wybierz **Przywróć**.
 
 ## Czego Panel Assistant nie zmienia
 

@@ -22,7 +22,7 @@ Toiminto vaatii hyväksytyn tavan käyttää korotettuja oikeuksia, tavallisesti
 
 Avaa vertailuksi sama kojelauta tietokoneen selaimessa. Pienennä tiheyttä, kunnes asettelu vastaa vertailunäkymää ja näyttöön mahtuu enemmän kortteja. Hienosäädä sen jälkeen tekstikokoa, kunnes teksti on samankokoista. Sopivat arvot riippuvat mallin lisäksi asennuksesta, kuten paneelin tarkkuudesta, katseluetäisyydestä ja kojelaudan rakenteesta.
 
-Joillekin tuetuille malleille toimitetaan suositeltu tiheys ja useimmille näistä myös suositeltu tekstikoko. Jos Panel Assistant ottaa tällaisen paneelin käyttöön ilman korotettuja oikeuksia tarjoavaa yhteystapaa, se asettaa arvot kerran ADB-yhteyden kautta. Kun poistat sovelluksen Panel Assistantin kautta, aiemmat arvot palautuvat.
+Joillekin tuetuille malleille toimitetaan suositeltu tiheys ja useimmille näistä myös suositeltu tekstikoko. Jos paneeli ilmoittaa suositellut arvot ADB-käyttöönoton aikana eikä käytössä ole korotettuja oikeuksia tarjoavaa yhteystapaa, Panel Assistant yrittää asettaa arvot ADB:n kautta. Se tallentaa aiemmat arvot ennen niiden muuttamista ja yrittää palauttaa ne sovelluksen poiston yhteydessä. Palautuksen epäonnistuminen kirjataan lokiin, ja poisto voi silti valmistua.
 
 <a id="the-two-controls"></a>
 

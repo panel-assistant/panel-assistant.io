@@ -22,7 +22,7 @@ Det kræver en godkendt metode med udvidede rettigheder, normalt producentens `s
 
 Åbn det samme betjeningspanel i en browser på en computer som reference. Sænk tætheden, indtil layoutet passer, så der bliver plads til flere kort. Finjustér derefter tekststørrelsen, indtil teksten passer. De rette værdier afhænger både af panelets model og af, hvordan det bruges. Opløsningen, afstanden til skærmen og betjeningspanelets design spiller alle en rolle.
 
-Nogle understøttede modeller har en anbefalet tæthed, og de fleste af dem har også en anbefalet tekststørrelse. Når Panel Assistant klargør sådan et panel uden adgang med udvidede rettigheder, anvender den værdierne én gang via sin ADB-forbindelse. Fjernes appen via Panel Assistant, gendannes de tidligere værdier.
+Nogle understøttede modeller har en anbefalet tæthed, og de fleste af dem har også en anbefalet tekststørrelse. Hvis et panel uden adgang med udvidede rettigheder rapporterer anbefalede værdier under ADB-klargøringen, forsøger Panel Assistant at anvende dem via ADB. Den gemmer de tidligere værdier, før den ændrer dem, og forsøger at gendanne dem, når appen fjernes. Hvis gendannelsen mislykkes, logges det, og fjernelsen kan stadig gennemføres.
 
 <a id="the-two-controls"></a>
 

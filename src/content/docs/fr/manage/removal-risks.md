@@ -9,9 +9,9 @@ sourceCommit: 8fecd1a461bf69f6e831d11b1f9f01993c603b1f
 <p id="removal-this-panel-verdict"></p>
 </div>
 
-Panel Assistant retire ha-paneld en une seule étape, depuis l’option **Retirer de ce panneau**, sous **Configurer** dans Home Assistant (Panel Assistant 0.9 l’appelle Retirer ha-paneld de ce panneau). Sur la plupart des panneaux, cela suffit. Sur certains, le retrait ne laisse aucun moyen de revenir aux paramètres Android ou au débogage réseau ; plus rien ne peut alors y installer d’application, Panel Assistant compris, tant que vous n’utilisez pas la méthode de récupération du fabricant. Sur certains micrologiciels, cela implique de se connecter à un compte du fabricant ou de brancher un ordinateur par USB.
+Pour retirer ha-paneld, ouvrez le menu **Configurer** du panneau dans Home Assistant, choisissez **Retirer de ce panneau** et lisez l’avertissement avant de valider le formulaire. Dans Panel Assistant 0.9, cette option s’appelle **Retirer ha-paneld de ce panneau**. Sur certains panneaux, le retrait peut faire perdre l’accès aux paramètres Android ou au débogage réseau depuis l’écran d’accueil. Pour réinstaller Panel Assistant, vous devrez peut-être suivre la procédure de récupération du fabricant, par exemple en vous connectant à un compte du fabricant ou en branchant un ordinateur par USB.
 
-Un retrait réussi supprime également le panneau de Home Assistant ; aucune option ne permet de conserver son entrée. La page de l’appareil correspondant au panneau comporte aussi un bouton **Retirer de ce panneau**. Appuyer dessus ne retire rien : cela ouvre une correction persistante, **Retirer Panel Assistant de &lt;panel&gt;**, dans **Paramètres → Système → Corrections**. Lisez son avertissement avant de confirmer le retrait en sélectionnant une fois **Valider**. Si vous avez appuyé sur le bouton par erreur, fermez la boîte de dialogue sans valider et laissez la correction non confirmée.
+Une fois le retrait terminé, le panneau disparaît aussi de Home Assistant. La page de l’appareil correspondant au panneau comporte également un bouton **Retirer de ce panneau**. Il crée une demande de retrait en attente dans **Paramètres → Système → Corrections** et laisse le panneau en l’état. Dans Panel Assistant 1.0.7, la réparation s’intitule **Retirer Panel Assistant de &lt;panel&gt;**. Dans la version préliminaire 1.1, elle s’intitule **Confirmer la suppression de Panel Assistant de &lt;panel&gt;**. Pour annuler la demande, choisissez **Conserver Panel Assistant** dans le menu de la réparation. Pour continuer, choisissez **Retirer Panel Assistant**, lisez l’avertissement puis sélectionnez **Valider**. Si la réparation vous demande d’autoriser Home Assistant sur le panneau, suivez les indications et confirmez de nouveau le retrait lorsque le formulaire de confirmation réapparaît.
 
 La suppression de l’entrée du panneau dans Home Assistant laisse ha-paneld installé. Avant de supprimer cette entrée, utilisez l’option de retrait décrite ci-dessus pour désinstaller l’application.
 
@@ -21,12 +21,12 @@ Lisez la section de votre panneau avant de confirmer.
 
 ## Ce que fait le retrait
 
-1. ha-paneld rend l’écran d’accueil au lanceur du panneau et réactive les applications du fabricant qu’il avait désactivées.
-2. Panel Assistant vérifie sur le panneau qu’un autre lanceur détient réellement l’écran d’accueil. Si aucun ne le détient, il s’arrête sans rien retirer.
-3. Panel Assistant désinstalle ha-paneld avec sa connexion de gestion. Les réglages de ha-paneld sur le panneau sont supprimés.
+1. Panel Assistant tente de rendre l’écran d’accueil au lanceur du panneau et de réactiver les applications du fabricant qu’il avait désactivées.
+2. Avant la désinstallation, Panel Assistant vérifie qu’un autre lanceur gère l’écran d’accueil. Si la restitution échoue, Panel Assistant s’arrête avant de désinstaller l’application. Certaines applications ou certains réglages du fabricant peuvent déjà avoir changé.
+3. Panel Assistant tente de rétablir les réglages du fabricant et les paramètres d’affichage qu’il a modifiés lors de l’installation. S’il ne peut pas les rétablir, il consigne un avertissement et peut tout de même désinstaller ha-paneld. Juste avant la désinstallation, Panel Assistant vérifie de nouveau qu’un autre lanceur gère l’écran d’accueil. La désinstallation supprime les réglages de ha-paneld sur le panneau.
 4. Un retrait réussi supprime également l’entrée du panneau de Home Assistant.
 
-Si le retrait s’interrompt, relancez-le : il reprend là où il s’est arrêté.
+Si le retrait s’interrompt en cours de route, suivez les indications du message d’erreur avant de réessayer. Panel Assistant vérifie l’état actuel du panneau lors de la tentative suivante.
 
 ## Réinstallation de ce panneau
 
@@ -36,7 +36,7 @@ Rétablissez d’abord le débogage en vous aidant de la section consacrée à v
 
 Si la persistance d’ADB réseau est activée et prise en charge, ha-paneld peut la rétablir après un redémarrage. Après son retrait, cette aide disparaît, et le micrologiciel du fabricant peut désactiver le débogage, notamment après un redémarrage.
 
-Cela ne pose problème que si l’écran d’accueil du panneau ne permet pas d’ouvrir les paramètres Android pour réactiver le débogage. Plusieurs écrans d’accueil de fabricants ne le permettent pas.
+Si le débogage réseau est désactivé, la façon de le rétablir dépend du panneau et de son micrologiciel. L’ouverture des paramètres Android peut faire partie de la procédure. Certains panneaux nécessitent une application du fabricant ou une connexion USB.
 
 ## Sonoff NSPanel Pro
 
@@ -71,7 +71,7 @@ Les options pour les développeurs s’ouvrent depuis l’application Paramètre
 
 <div class="removal-make" data-make="other">
 
-Si l’écran d’accueil du panneau peut ouvrir les paramètres Android, le retrait le remet dans son état antérieur à ha-paneld. Sinon, assurez-vous d’avoir un autre moyen d’activer le débogage avant de retirer ha-paneld, comme un lanceur qui ouvre les paramètres.
+Avant de retirer ha-paneld, vérifiez comment réactiver le débogage sur votre panneau avec son micrologiciel. Si la procédure passe par les paramètres Android, vérifiez que vous pouvez encore les ouvrir depuis l’écran d’accueil du panneau ou depuis un autre lanceur.
 
 </div>
 

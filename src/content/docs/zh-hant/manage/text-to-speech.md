@@ -1,7 +1,7 @@
 ---
 title: 文字轉語音
 description: 透過面板喇叭播放 Home Assistant 的文字轉語音和 Assist 廣播。
-verifiedAppVersion: 1.0.3
+verifiedAppVersion: 1.0.8
 sourceCommit: e0363f58e1f5d1e1ef290e2bc3b240e3a89b015c
 ---
 

@@ -20,7 +20,7 @@ Hiervoor is een goedgekeurde toegangsmethode met verhoogde rechten nodig: doorga
 
 Open hetzelfde dashboard ter vergelijking in een desktopbrowser om de instellingen af te stemmen. Verlaag de dichtheid totdat de indeling overeenkomt (er passen meer kaarten op het scherm) en pas daarna de tekstgrootte in kleine stappen aan totdat de tekst overeenkomt. Goede waarden hangen zowel van de installatie als van het model af: de resolutie van het paneel, hoe ver mensen ervan af staan en hoe het dashboard is ontworpen.
 
-Voor sommige ondersteunde modellen wordt een aanbevolen dichtheid meegeleverd, en voor de meeste daarvan ook een tekstgrootte. Wanneer Panel Assistant zo'n paneel instelt zonder toegangsmethode met verhoogde rechten, past het deze waarden eenmalig toe via zijn ADB-verbinding. Als je de app via Panel Assistant verwijdert, worden de vorige waarden hersteld.
+Voor sommige ondersteunde modellen wordt een aanbevolen dichtheid meegeleverd, en voor de meeste daarvan ook een tekstgrootte. Als een paneel zonder toegangsmethode met verhoogde rechten bij het instellen via ADB aanbevolen waarden meldt, probeert Panel Assistant die via ADB toe te passen. Het slaat de vorige waarden op voordat het ze wijzigt en probeert ze bij het verwijderen te herstellen. Mislukt het herstel, dan wordt dat gelogd en kan het verwijderen toch worden voltooid.
 
 ## De twee instellingen
 

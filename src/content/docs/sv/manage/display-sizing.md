@@ -22,7 +22,7 @@ Funktionen kräver en godkänd väg med förhöjd behörighet, normalt tillverka
 
 Öppna samma kontrollpanel i datorns webbläsare som referens. Sänk densiteten tills layouten stämmer överens och fler kort får plats. Finjustera sedan textstorleken tills även texten stämmer. Lämpliga värden beror både på modellen och installationen, bland annat på panelens upplösning, hur långt ifrån den man brukar stå och hur kontrollpanelen har utformats.
 
-Vissa modeller som stöds levereras med en rekommenderad densitet. De flesta av dem har också en rekommenderad textstorlek. När Panel Assistant konfigurerar en sådan panel utan en väg med förhöjd behörighet tillämpar den värdena en gång via ADB-anslutningen. Om du tar bort appen via Panel Assistant återställs de tidigare värdena.
+Vissa modeller som stöds levereras med en rekommenderad densitet. De flesta av dem har också en rekommenderad textstorlek. Om en panel utan en väg med förhöjd behörighet rapporterar rekommenderade värden under ADB-konfigurationen försöker Panel Assistant tillämpa dem via ADB. Den sparar de tidigare värdena innan den ändrar dem och försöker återställa dem när appen tas bort. Om återställningen misslyckas loggas det, och borttagningen kan ändå slutföras.
 
 <a id="the-two-controls"></a>
 

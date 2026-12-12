@@ -55,11 +55,11 @@ Usa **Reintentar** en la reparación existente, con sus comprobaciones de seguri
 
 ## Quitar Panel Assistant de &lt;panel&gt;
 
-**Qué significa:** Alguien pulsó **Quitar de este panel** en la página del dispositivo de este panel. El botón no elimina nada; la reparación sigue disponible hasta que finalice la eliminación.
+**Qué significa:** Alguien pulsó **Quitar de este panel** en la página del dispositivo de este panel. El botón crea una solicitud pendiente y el panel queda tal como está.
 
-**Por qué ocurre:** Panel Assistant te pide confirmación antes de restaurar la pantalla de inicio y las aplicaciones del fabricante, desinstalar ha-paneld y eliminar el panel de Home Assistant.
+**Por qué ocurre:** Panel Assistant pide confirmación antes de empezar a devolver el control de la pantalla de inicio e intentar desinstalar ha-paneld. Si la eliminación se completa correctamente, también se elimina el panel de Home Assistant.
 
-**Cómo resolverlo:** Lee [qué hace la eliminación y cómo reinstalar](/es/manage/removal-risks/) antes de seleccionar **Enviar** una vez para confirmar. Si fue un error, cierra el diálogo sin enviar y deja la reparación sin confirmar.
+**Cómo resolverlo:** Para retirar la solicitud, selecciona **Conservar Panel Assistant** en el menú de la reparación. Para continuar, selecciona **Eliminar Panel Assistant**, lee [qué hace la eliminación y cómo reinstalar](/es/manage/removal-risks/) y pulsa **Enviar**. Si la reparación te pide que autorices a Home Assistant en el panel, sigue las indicaciones y vuelve a confirmar la eliminación cuando reaparezca el formulario de confirmación.
 
 <a id="panel-app-too-old"></a>
 
@@ -475,3 +475,11 @@ Panel Assistant usa el puerto TCP 8124 en la dirección privada detectada de Hom
 Desde hace al menos 30 minutos, el panel rechaza la misma actualización del filtro de entidades o no consigue aplicarla. Su panel de control sigue utilizando el conjunto de entidades anterior.
 
 Abre la **configuración de entidades** desde la reparación para revisar el filtro del panel y el estado de su conexión. Sigue las indicaciones que aparezcan. La advertencia desaparece cuando el panel acepta la actualización o informa de que el conjunto de entidades correspondiente ya se ha aplicado o está pendiente de aplicarse.
+
+<a id="entity-filter-analysis-unavailable"></a>
+
+## Análisis del filtro de entidades no disponible
+
+> El filtrado de entidades gestionado por el servidor está disponible a partir de Panel Assistant 1.1.
+
+Este es un estado del análisis del panel de control. Panel Assistant puede mostrarlo cuando no consigue leer o analizar un panel de control. Comprueba que el panel de control se abre en Home Assistant. Si el estado persiste, comprueba si hay errores de Panel Assistant en **Configuración → Sistema → Registros**.

@@ -32,9 +32,9 @@ Wenn Home Assistant für das Panel außerdem **Updates auf … erlauben** anzeig
 
 ## Was ein Update schützt
 
-Panel Assistant prüft das Panel, bevor es etwas ändert, und sichert vor jedem Update die Einstellungen des Panels. Die letzten fünf Sicherungen pro Panel werden aufbewahrt.
+Panel Assistant prüft das Panel, bevor es etwas ändert. Vor einem Update der Panel-App aus Home Assistant prüft Panel Assistant eine Sicherung der Paneleinstellungen. In Panel Assistant 1.0.3 werden bis zu fünf Sicherungen pro Panel aufbewahrt. In Panel Assistant 1.1 werden Sicherungen nach ihrem Alter aufbewahrt. Zusätzlich bleiben pro Panel bis zu fünf der neuesten vor Updates erstellten Momentaufnahmen erhalten.
 
-Erstelle vor einer Änderung, bei der du unsicher bist, selbst eine Sicherung: Öffne in der Weboberfläche des Panels **Installation**, dann **Sicherung**, und bewahre die heruntergeladene `.hpb`-Datei auf.
+Erstelle vor einer Änderung, bei der du unsicher bist, selbst eine Sicherung. Öffne in der Weboberfläche des Panels **Installation**, wähle **Sicherung herunterladen** und bewahre die heruntergeladene Datei auf. Mit einer Passphrase wird eine verschlüsselte `.hpb`-Datei erstellt. Wenn du ausdrücklich eine unverschlüsselte Sicherung wählst, erhältst du eine `.zip`-Datei.
 
 ## Wiederherstellung
 

@@ -22,7 +22,7 @@ Ehhez jóváhagyott, emelt jogosultságú hozzáférés kell, általában a gyá
 
 A finomhangoláshoz nyisd meg ugyanazt az irányítópultot egy asztali böngészőben. Csökkentsd a képpontsűrűséget, amíg az elrendezés egyezik és több kártya elfér, majd igazítsd a szövegméretet. A megfelelő értékek a modellen kívül a telepítés körülményeitől is függenek, például a felbontástól, a nézési távolságtól és az irányítópult felépítésétől.
 
-Egyes támogatott modellekhez ajánlott képpontsűrűség tartozik, többségükhöz pedig ajánlott szövegméret is. Ha a Panel Assistant emelt jogosultságú hozzáférés nélkül állít be ilyen panelt, egyszer alkalmazza ezeket az értékeket az ADB-kapcsolatán keresztül. Ha a Panel Assistanttal távolítod el az alkalmazást, visszaállítja az előző értékeket.
+Egyes támogatott modellekhez ajánlott képpontsűrűség tartozik, többségükhöz pedig ajánlott szövegméret is. Ha az emelt jogosultságú hozzáférés nélküli panel az ADB-s beállítás során ajánlott értékeket jelez, a Panel Assistant megpróbálja alkalmazni őket ADB-n keresztül. Módosítás előtt elmenti a korábbi értékeket, és az alkalmazás eltávolításakor megpróbálja visszaállítani őket. Ha a visszaállítás nem sikerül, a hiba bekerül a naplóba, az eltávolítás pedig így is befejeződhet.
 
 <a id="the-two-controls"></a>
 

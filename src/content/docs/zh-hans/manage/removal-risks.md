@@ -9,9 +9,9 @@ description: 从面板移除 ha-paneld 会发生什么、哪些面板和固件�
 <p id="removal-this-panel-verdict"></p>
 </div>
 
-Panel Assistant 可以通过 Home Assistant 的 **配置** 下，面板的 **从此面板移除** 选项一步移除 ha-paneld（Panel Assistant 0.9 中称为“从此面板移除 ha-paneld”）。大多数面板只需如此操作。但某些面板移除后将失去进入 Android 设置或网络调试的途径；在按照厂商自身的方式恢复之前，任何工具（包括 Panel Assistant）都无法再次安装应用。在某些固件上，这意味着登录厂商账号，或通过 USB 连接计算机。
+要移除 ha-paneld，请在 Home Assistant 中打开面板的**配置**菜单，选择**从此面板移除**，并在提交表单前阅读警告。此选项在 Panel Assistant 0.9 中名为**从此面板移除 ha-paneld**。某些面板在移除后，无法再从面板的主屏幕进入 Android 设置或恢复网络调试。重新安装 Panel Assistant 前，您可能需要使用厂商提供的恢复方式，例如登录厂商账号，或通过 USB 连接计算机。
 
-移除成功后还会从 Home Assistant 中删除该面板；没有保留其条目的选项。面板的设备页面上也有一个**从此面板移除**按钮。按下它不会移除任何内容：它会在**设置 → 系统 → 修复**下打开一个持续保留的修复项，名为**从 &lt;panel&gt; 移除 Panel Assistant**。请先阅读其中的警告，再选择一次**提交**以确认移除。如果您误按了此按钮，请关闭对话框，不要提交，并让修复项保持未确认状态。
+移除成功后，Home Assistant 也会删除该面板。面板的设备页面上也有一个**从此面板移除**按钮。点击后，**设置 → 系统 → 修复**中会出现一项待确认的移除请求，面板维持原状。在 Panel Assistant 1.0.7 中，此修复项名为**从 &lt;面板&gt; 移除 Panel Assistant**；在 1.1 预发行版中，名为**确认从 &lt;面板&gt; 移除 Panel Assistant**。要撤回请求，请在修复项的菜单中选择**保留 Panel Assistant**。要继续，请选择**移除 Panel Assistant**，阅读警告后再选择**提交**。如果修复项要求您在面板上授权 Home Assistant，请按照提示操作，并在确认表单再次出现时重新确认移除。
 
 删除 Home Assistant 中的面板条目后，ha-paneld 仍会保持安装状态。删除条目之前，请先使用上述移除选项移除该应用。
 
@@ -21,12 +21,12 @@ Panel Assistant 可以通过 Home Assistant 的 **配置** 下，面板的 **从
 
 ## 移除过程
 
-1. ha-paneld 将主屏幕交回面板自身的启动器，并重新启用此前关闭的厂商应用。
-2. Panel Assistant 在面板上检查，确认另一个启动器确实已接管主屏幕。如果没有，则停止操作，不移除任何内容。
-3. Panel Assistant 使用其管理连接卸载 ha-paneld。面板上的 ha-paneld 设置会被删除。
+1. Panel Assistant 尝试将主屏幕交还给面板自带的启动器，并重新启用此前关闭的厂商应用。
+2. 卸载前，Panel Assistant 会检查是否已有其他启动器接管主屏幕。如果交接失败，Panel Assistant 会在卸载前停止。部分厂商应用或设置可能已发生变化。
+3. Panel Assistant 会尝试还原安装时应用的厂商设置和显示设置。如果无法还原这些设置，Panel Assistant 会在日志中记录警告，但仍可能卸载 ha-paneld。Panel Assistant 会在卸载前立即再次检查是否已有其他启动器接管主屏幕。卸载会删除面板上的 ha-paneld 设置。
 4. 成功移除后，还会从 Home Assistant 中删除面板条目。
 
-如果移除中途停止，请再次运行：它会从停止的位置继续。
+如果移除中途停止，请按照错误消息中的说明操作后再试。下次尝试时，Panel Assistant 会检查面板的当前状态。
 
 ## 在此面板上重新安装
 
@@ -36,7 +36,7 @@ Panel Assistant 可以通过 Home Assistant 的 **配置** 下，面板的 **从
 
 如果启用且支持网络 ADB 持久化，ha-paneld 可以在重启后恢复它。移除后将失去此支持，厂商固件可能关闭调试，包括在重启后关闭。
 
-只有当面板自身的主屏幕没有进入 Android 设置的方式时，这才会成为问题，因为需要在 Android 设置中重新开启调试。有些厂商主屏幕确实没有此入口。
+如果网络调试被关闭，恢复方式取决于面板和固件。部分恢复方式需要打开 Android 设置。某些面板需要使用厂商应用或通过 USB 连接。
 
 ## Sonoff NSPanel Pro
 
@@ -71,7 +71,7 @@ Shelly 主屏幕没有进入 Android 设置的入口。在 X2i 上，可以从 S
 
 <div class="removal-make" data-make="other">
 
-如果面板自身的主屏幕可以打开 Android 设置，移除后会恢复安装 ha-paneld 之前的状态。如果不能，请在移除 ha-paneld 之前确保有其他开启调试的途径，例如可以打开设置的启动器。
+移除 ha-paneld 前，请确认如何在您的面板及其当前固件上重新开启调试。如果需要使用 Android 设置，请确保仍可通过面板自带的主屏幕或其他启动器打开设置。
 
 </div>
 

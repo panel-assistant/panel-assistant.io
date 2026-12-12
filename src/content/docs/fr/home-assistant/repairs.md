@@ -53,11 +53,11 @@ N’utilisez **Réessayer**, avec les contrôles de la réparation existante, qu
 
 ## Retirer Panel Assistant de &lt;panneau&gt;
 
-**Signification :** Quelqu’un a appuyé sur **Retirer de ce panneau** sur la page de l’appareil de ce panneau. Le bouton ne supprime rien ; la réparation reste disponible jusqu’à la fin du retrait.
+**Signification :** Quelqu’un a appuyé sur **Retirer de ce panneau** sur la page de l’appareil correspondant à ce panneau. Le bouton crée une demande en attente et laisse le panneau en l’état.
 
-**Cause :** Panel Assistant vous demande de confirmer avant de restaurer l’écran d’accueil et les applications du fabricant, de désinstaller ha-paneld et de supprimer le panneau de Home Assistant.
+**Cause :** Panel Assistant vous demande de confirmer avant de commencer à rendre le contrôle de l’écran d’accueil au lanceur du panneau et de tenter de désinstaller ha-paneld. Si le retrait réussit, le panneau est aussi supprimé de Home Assistant.
 
-**Solution :** Lisez [ce que fait le retrait et comment réinstaller](/fr/manage/removal-risks/) avant de sélectionner **Valider** une fois pour confirmer. S’il s’agissait d’une erreur, fermez la boîte de dialogue sans valider et laissez la réparation non confirmée.
+**Solution :** Pour annuler la demande, choisissez **Conserver Panel Assistant** dans le menu de la réparation. Pour continuer, choisissez **Retirer Panel Assistant**, lisez [ce que fait le retrait et comment réinstaller](/fr/manage/removal-risks/), puis sélectionnez **Valider**. Si la réparation vous demande d’autoriser Home Assistant sur le panneau, suivez les indications et confirmez de nouveau le retrait lorsque le formulaire de confirmation réapparaît.
 
 <a id="panel-app-too-old"></a>
 
@@ -473,3 +473,11 @@ Panel Assistant utilise le port TCP 8124 à l’adresse privée détectée de Ho
 Depuis au moins 30 minutes, le panneau refuse la même mise à jour du filtre d’entités ou ne parvient pas à l’appliquer. Son tableau de bord continue d’utiliser l’ensemble d’entités précédent.
 
 Depuis la réparation, ouvrez les **paramètres des entités** pour vérifier le filtre du panneau et l’état de sa connexion. Suivez les instructions affichées. L’avertissement disparaît lorsque le panneau accepte la mise à jour ou indique que l’ensemble d’entités correspondant a été appliqué ou est en attente d’application.
+
+<a id="entity-filter-analysis-unavailable"></a>
+
+## Analyse du filtre d’entités indisponible
+
+> Le filtrage des entités géré par le serveur est disponible à partir de Panel Assistant 1.1.
+
+Il s’agit d’un état de l’analyse du tableau de bord. Panel Assistant peut l’afficher quand il ne parvient pas à lire ou à analyser un tableau de bord. Vérifiez que le tableau de bord s’ouvre dans Home Assistant. Si cet état persiste, recherchez des erreurs de Panel Assistant dans **Paramètres → Système → Journaux**.

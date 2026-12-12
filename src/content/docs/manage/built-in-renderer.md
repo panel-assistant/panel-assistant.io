@@ -7,21 +7,21 @@ The panel app draws your Home Assistant dashboard in its own WebView instead of 
 
 Once the dashboard is running, the panel app can detect a stalled connection, release accumulated WebView memory and contain renderer crashes. The built-in connection is also what makes dashboard entity filtering possible. The panel stays a single-app appliance, with one app to install and update.
 
-The built-in renderer is by far the preferred way to show your dashboard, and the one guided setup chooses. A separate dashboard app is still supported as an option, for example when a panel needs more than one Home Assistant server or native notifications (see [Limits](#limits)). Assist voice control does not depend on either dashboard app: on a panel with a microphone, the panel's own [voice assistant](/manage/voice-assistant/) provides it regardless of which one is running.
+The built-in renderer is by far the preferred way to show your dashboard, and the one guided setup chooses. A separate dashboard app is still supported as an option, for example when a panel needs more than one Home Assistant server or the Companion app’s Android push notifications (see [Limits](#limits)). Assist voice control does not depend on either dashboard app: on a panel with a microphone, the panel's own [voice assistant](/manage/voice-assistant/) provides it regardless of which one is running.
 
 ## Startup and recovery
 
 The renderer uses Home Assistant's documented `?external_auth=1` interface, so the panel app can tell when the dashboard has connected rather than treating the page as a black box. It:
 
-- Reopens the last verified dashboard after an app restart while it refreshes Home Assistant's dashboard list in the background. A short compatibility check still runs first. The remembered dashboard is tied to the Home Assistant server, account and configured dashboard, and a dashboard or dashboard tab you have set explicitly always wins.
-- Freezes the page while the screen is off and resumes it on wake, saving roughly 70% of renderer CPU overnight.
+- Reopens the last verified dashboard after an app restart while it refreshes Home Assistant's dashboard list in the background. A short compatibility check still runs first. The remembered dashboard is tied to the Home Assistant server, account and configured dashboard, and the panel uses an explicitly selected dashboard or tab when it is available.
+- Pauses the dashboard while the screen is off and resumes it on wake. If the page is still loading when the screen turns off, it runs briefly before pausing.
 - Reloads a dashboard that opened but never connected. Retries slow down after repeated failures, and the panel shows a clear **Reconnecting to Home Assistant…** screen instead of a browser error page.
 - Retries recoverable checks with increasing delays. A login that is permanently rejected stops the retries and shows instructions for Browser sign-in. An unsupported Home Assistant version or an incompatible WebView names the update that is needed and waits for it.
 - Releases accumulated memory with invisible reloads while the screen is off.
 - Contains and rate-limits renderer crashes. A page that keeps crashing falls back to the admin launcher instead of restarting all night.
 - When Home Assistant announces that it is stopping, or goes offline, shows a native notice on the panel and clears it only once Home Assistant is demonstrably back.
 
-Pull down from the very top edge of the screen to refresh, or pull twice for a full reload. The renderer also supports an optional idle return to the home dashboard, autoplay of camera streams, and HTTPS with a private certificate authority installed by the user. **Hide Android system bars** gives an edge-to-edge dashboard; swipe from a screen edge to show the bars again. On panels using the app's software navigation bar, **Dashboard** brings the renderer to the front without reloading it, and **Reload** is a separate recovery action.
+With the default gesture, pull down from the very top edge of the screen to refresh, or pull twice in quick succession for a full reload. The renderer also supports an optional idle return to the home dashboard, autoplay of camera streams, and HTTPS with a private certificate authority installed by the user. **Hide Android system bars** gives an edge-to-edge dashboard; swipe from a screen edge to show the bars again. On panels using the app's software navigation bar, **Dashboard** brings the renderer to the front without reloading it, and **Reload** is a separate recovery action.
 
 **Zoom (%)** adjusts the size the renderer draws the dashboard at, with 100% as the default. The renderer adds an **App settings** entry to the Home Assistant sidebar that opens the panel's configuration page. On first run it hides the docked sidebar and keeps the connection alive while idle; you can open the sidebar or change these defaults later. The separate **Hide Home Assistant navigation (native)** option asks the frontend to remove its navigation while native kiosk mode is active. If the dashboard is simply the wrong size, see [display sizing](/manage/display-sizing/).
 
@@ -30,33 +30,35 @@ Pull down from the very top edge of the screen to refresh, or pull twice for a f
 The built-in renderer needs both:
 
 - **Home Assistant 2026.4.2 or newer**; and
-- an Android System WebView that supports the secure WebMessage listener used by Home Assistant's native host interface.
+- an Android System WebView with WebMessage listener and document-start script support for Home Assistant’s native host interface.
 
-Most people only need a current Android System WebView. The panel app checks for the WebView capability and verifies that Home Assistant is compatible before it loads the dashboard.
+Most people only need an up-to-date Android System WebView. The panel app checks those WebView capabilities and probes the Home Assistant version before loading the dashboard. If Home Assistant is temporarily unreachable, the app can reuse a compatible version it previously verified at the same Home Assistant address.
 
 If the panel shows **Home Assistant upgrade required**, upgrade Home Assistant and select **Retry**. Nothing on the panel can substitute for that.
 
-If it shows **This panel's web viewer is too old**, follow [updating the WebView](/hardware/guides/update-the-webview/). A panel-app update started from Home Assistant can also install a verified compatible WebView when the panel permits it. Other panels need the method described in the guide. After updating WebView, select **Retry**.
+If it shows **This panel’s web viewer is too old**, follow [updating the WebView](/hardware/guides/update-the-webview/). A panel-app update started from Home Assistant can also install a verified compatible WebView when the panel permits it. Other panels need the method described in the guide. After updating WebView, select **Retry**.
 
-The built-in renderer never falls back to a less isolated bridge. Another renderer may help when Home Assistant itself cannot be upgraded, but any dashboard app on the panel uses the same system WebView, so none can get around an obsolete one.
+The built-in renderer keeps the same isolated bridge when a compatibility check fails. Another dashboard app may help when Home Assistant itself cannot be upgraded. Apps that use the same system WebView still depend on that WebView’s capabilities.
 
 ## Setting it up
 
-On a new or reset panel, select **Set up** on the panel itself, or open its setup page from a laptop or phone (for example, `http://<panel>:8888/setup` with the default port). The guided setup chooses the renderer, signs in to Home Assistant, selects the account default, a dashboard or a specific dashboard tab, and asks about the entity filter before the first dashboard loads. Authorisation happens in the administrator's browser, so no credentials are typed on the panel.
+On a new or reset panel, select **Set up** on the panel itself, or open its setup page from a laptop or phone (for example, `http://<panel>:8888/setup` with the default port). The guided setup chooses the renderer, signs in to Home Assistant, selects the account default, a dashboard or a specific dashboard tab. On panels with local entity filtering controls, setup also asks about filtering before the first dashboard loads. Authorisation happens in the administrator's browser, so no credentials are typed on the panel.
 
-On a panel that is already set up, use **Visit** on the panel's device page in Home Assistant, then open **Configure**. Under **Home Assistant connection**, enter the Home Assistant URL and choose **Browser sign-in**, then select **Built-in renderer** as the Dashboard app.
+On a panel that is already set up, use **Visit** on the panel's device page in Home Assistant, then open **Configure**. Under **Home Assistant connection**, enter the Home Assistant URL and choose **Browser sign-in**, then select **Built-in renderer (Panel Assistant)** under **Dashboard app**.
 
 ## Dashboard appearance and the Android lock
 
 Advanced settings on the Configure page include three independent controls, each affecting a different layer:
 
-| Configure option                                              | What it changes                                                                                                                                                                                                               | What it does **not** change                                                                                                                                                       |
-| ------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Hide Home Assistant navigation (native)** (off by default)  | Once Home Assistant connects, asks its frontend to hide its navigation. Built-in renderer only.                                                                                                                               | Does not lock Android, hide Android's system bars, or inject or change dashboard CSS. If Home Assistant rejects or does not support the request, the dashboard is left unchanged. |
-| **Hide Android system bars** (on by default)                  | Hides Android's status and navigation bars for an edge-to-edge dashboard. Swipe from an edge to show them. Built-in renderer only.                                                                                            | Does not stop someone leaving the app, and does not hide Home Assistant's own menus and navigation.                                                                               |
-| **Lock Android to dashboard (experimental)** (off by default) | With root, hides Android's system bars and returns to the selected dashboard within about three seconds when another app or Recents opens. This deters casual use; it is not a security boundary against a determined person. | Does not change how the dashboard looks. Has no effect without root. After a reboot there is a 60-second unlocked window for recovery, then the saved lock applies again.         |
+| Configure option                                              | What it changes                                                                                                                                                                                                                                                   | What it does **not** change                                                                                                                                                       |
+| ------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Hide Home Assistant navigation (native)** (off by default)  | Once Home Assistant connects, asks its frontend to hide its navigation. Built-in renderer only.                                                                                                                                                                   | Does not lock Android, hide Android's system bars, or inject or change dashboard CSS. If Home Assistant rejects or does not support the request, the dashboard is left unchanged. |
+| **Hide Android system bars** (on by default)                  | Hides Android's status and navigation bars for an edge-to-edge dashboard. Swipe from an edge to show them. Built-in renderer only.                                                                                                                                | Does not stop someone leaving the app, and does not hide Home Assistant's own menus and navigation.                                                                               |
+| **Lock Android to dashboard (experimental)** (off by default) | When root and network debugging are available, hides Android's system bars and returns to the selected dashboard within about three seconds when another app or Recents opens. This deters casual use; it is not a security boundary against a determined person. | Does not change how the dashboard looks. Has no effect without root. After a reboot there is a 60-second unlocked window for recovery, then the saved lock applies again.         |
 
 For a cleaner dashboard, turn on **Hide Home Assistant navigation (native)** once nobody needs Home Assistant's navigation on the panel; **Hide Android system bars** is already on. Turn on **Lock Android to dashboard** only when you need to discourage casual escape from the app, and only after testing the ways out: the Configure page, the Home Assistant switch, `adb`, seven rapid taps in the top-left corner, or the unlocked window after a reboot.
+
+With the 1.1 panel app and integration, **All panels → Settings → Built-in renderer** in Panel Assistant sets shared values for dashboard theme, idle return, Android system bars and Home Assistant navigation. A panel can keep its own value for any of these settings and can reset it to the shared value.
 
 ## Entity filter
 
@@ -68,7 +70,9 @@ The filter applies only to the built-in renderer. It changes the frontend's subs
 
 ### Automatic workflow
 
-1. Use **Visit** on the panel's device page in Home Assistant, then open **Configure**, then **Dashboard**, select **Built-in renderer**, and turn on **Entity filtering**.
+On panels that manage entity filtering locally, use these steps.
+
+1. Use **Visit** on the panel's device page in Home Assistant, then open **Configure**, then **Dashboard**, select **Built-in renderer (Panel Assistant)**, and turn on **Entity filtering**.
 2. Open the **Entities** tab and select **Scan dashboard now**.
 3. Visit every dashboard tab and use its controls, pop-ups and conditional content, so the panel can observe what they depend on while running.
 4. Review the current, suggested and excluded lists. Pin entities that custom cards or templates use indirectly, and resolve any entity-filter checks shown above the tables.
@@ -80,21 +84,21 @@ The Entities page explains why each entity was found, records your manual pins a
 
 ### When the panel holds the dashboard
 
-With automatic filtering on, the built-in renderer never opens Home Assistant unfiltered. Until a scan has produced a set it can vouch for, the panel shows a native hold screen instead of the dashboard, for one of three reasons. While the first scan is running or has failed, the panel retries it on a widening schedule, because the usual cause is that Home Assistant is not up yet. If Home Assistant rejects the panel's credential, the hold screen names the sign-in. If the scan finished but found a rule it cannot bound, such as a dashboard generated by a strategy or an unbounded selector, the hold screen asks for a decision: ignore the flagged rules and continue, turn the filter off, or review them on the Entities page. That decision can be made at the panel or from any device on the network: use **Visit** on the panel's device page in Home Assistant, then open **Entities** (for example, `http://<panel>:8888/entities` with the default port). The hold screen also shows the address.
+When automatic filtering is on and the filter is not ready, the built-in renderer can show a native hold screen before opening the dashboard. If the hold is still active after about 90 seconds, the renderer can open the dashboard unfiltered while checking for the filter in the background. Home Assistant sign-in and compatibility requirements still apply. On panels with local entity filtering, a first scan that has not finished or that failed is retried with increasing delays. If Home Assistant rejects the panel’s credentials, the panel shows sign-in instructions. If a scan finds a rule it cannot bound, such as a dashboard generated by a strategy or an unbounded selector, the panel can ask you to ignore eligible rules and continue, turn filtering off, or review the rules on the Entities page. You can make that decision on the panel or from any device on the network. Use **Visit** on the panel’s device page in Home Assistant, then open **Entities** (for example, `http://<panel>:8888/entities` with the default port). The hold screen also shows the address.
 
-A hold that is waiting on a decision is settled, so the panel does not rescan the catalogue while it waits. It asks Home Assistant whether the dashboard has changed five minutes after the hold settles and then at most hourly, and rescans only when the dashboard's configuration or the account default has actually changed, when the decision is made, or when the panel's Home Assistant settings change.
+While the entity scan is waiting on a decision, the panel avoids repeatedly scanning the catalogue. It first checks whether the dashboard has changed after five minutes, then increases the interval up to one hour. It can rescan when the dashboard’s configuration or the account default changes, when you make the decision, or when the panel’s Home Assistant settings change.
 
-An update of the panel app can make the panel re-check a dashboard it was already filtering. If that re-check flags a rule on a dashboard the panel was already running a filter on, the panel records the rule as ignored, restores the entity set it was running, and opens the dashboard rather than holding it; the rule stays visible on the Entities page and can be re-enabled there. This applies only to a re-check caused by an update, only when a previously accepted filter exists, and only when the restored set is not empty. Rules the panel can never ignore, such as a dashboard too large to analyse, still hold the renderer.
+A panel-app update can require a fresh scan of a dashboard already using a filter. If that scan finds rules that can be ignored, the panel can record them as ignored and resume filtered rendering if it can retain every entity in the previously accepted set and no blocking rule remains. The ignored rules stay visible on the Entities page and can be re-enabled there. This recovery applies only to a scan required by the update. Rules that cannot be ignored, such as a dashboard too large to analyse, can still trigger the hold described above.
 
 ### Templates and manual pins
 
-The panel app does not run dashboard templates, so it cannot know which entities a template returns, and it does not guess. It treats the two kinds of entity a template touches differently.
+The panel app does not run Home Assistant’s server-rendered dashboard templates, so it cannot know which entities a template returns, and it does not guess. It treats the two kinds of entity a template touches differently.
 
 Entities a template only **reads**, such as a state tested in a condition, need nothing. Home Assistant renders the template itself and sends the panel the result over a separate subscription the filter does not touch. Those entities are meant to be absent from the lists on the Entities page, and adding them would only make the subscription larger for no benefit.
 
 Entities a template **returns** are different. They become cards on the dashboard, which read their state through the filtered subscription, so they do have to be in it. The panel cannot discover them without running the template, and choosing to continue past an entity-discovery check does not add them either; that choice only lets automatic updates carry on without them.
 
-To add one, type any part of its name or ID into the search box at the top of the Entities page. The search covers the complete Home Assistant catalogue, not only the entities already found, and shows how many matches each table holds. Set every entity you need to **Pinned**. A manual pin stays until you remove it, including across dashboard changes and rescans.
+To add one, type any part of its name or ID into the search box at the top of the Entities page. The search covers the Home Assistant catalogue synced to the panel, not only the entities already found, and shows how many matches each table holds. Set every entity you need to **Pinned**. A manual pin stays until you remove it, including across dashboard changes and rescans.
 
 ### Reset learned data
 
@@ -106,21 +110,21 @@ Use **Reset learned data** on the Entities page when old dashboard evidence or e
 
 - **Follow Home Assistant** (the default) leaves the choice to Home Assistant. The panel supplies only a starting point: on Android 13 and newer that tracks the system setting live, on Android 10 to 12 it follows the system setting when the dashboard loads, and on Android 9 and older the **Dark mode** toggle (Configure, then Display) sets it. A theme picked inside Home Assistant wins over that starting point.
 - **Ambient** chooses light or dark from the room model used by Auto-brightness. Auto-brightness must be enabled; before usable readings arrive it follows Home Assistant. A change needs a full minute of sustained light or darkness.
-- **Dark** and **Light** make the panel choose. This is for a kiosk dashboard with the sidebar hidden, where the Home Assistant profile page cannot be reached from the panel at all.
+- **Dark** and **Light** make the panel choose. This is useful when you want a fixed appearance on a wall panel.
 
-Forcing a theme changes only the light or dark part of the choice. A named theme and its colours stay exactly as they are, and switching back to Follow Home Assistant returns the light or dark part to what it was before, or to Auto if nothing was set. The panel never changes the theme stored against your Home Assistant account, so a panel set to Dark cannot darken your phone.
+Forcing a theme changes the light or dark mode while keeping the selected theme name and custom colour settings. Switching back to **Follow Home Assistant** restores the previous mode, or Auto if no mode was set. The panel’s forced mode is never saved to the Home Assistant account.
 
-There is one case it cannot override. If this Home Assistant user has explicitly chosen Light or Dark rather than Auto, that choice still wins, because overriding it would mean changing a setting shared with every other device the user signs in on. Set the user's theme to Auto, or give the panel its own Home Assistant user, and the panel's choice applies. When this happens the panel says so: the **Runtime diagnostics** card in the panel's web interface notes that Home Assistant's theme is overriding Dashboard theme, and the `/diag` report's `[renderer]` line carries `theme_overridden=true`.
+A named Home Assistant theme that only defines one mode can still choose the appearance. If Home Assistant overrides the panel’s requested mode, the **Runtime diagnostics** card in the panel’s web interface reports the override, and the `/diag` report’s `[renderer]` line carries `theme_overridden=true`.
 
 The panel's web interface is separate from all of this and always follows the browser you are viewing it in.
 
 ## Using a separate dashboard app instead
 
-If a panel needs one of the capabilities listed under [Limits](#limits), open the Configure page and select the other installed dashboard app under **Dashboard app**. The switch takes effect immediately. Do not choose **Auto** for this, because Auto uses the built-in renderer whenever it is ready.
+If a panel needs one of the capabilities listed under [Limits](#limits), open the Configure page and select the other installed dashboard app under **Dashboard app**. Save the change to switch dashboard apps. Do not choose **Auto** for this, because Auto uses the built-in renderer whenever it is ready.
 
 ## Limits
 
-- **No support for more than one Home Assistant server or native notifications.** Keep a separate dashboard app on the panel where those matter. Assist voice control is not on this list: it comes from the panel's own [voice assistant](/manage/voice-assistant/) on a panel with a microphone, whichever dashboard app is active.
-- **No full-screen media extras**, such as a file chooser or casting-style playback. These are out of scope.
-- A **current system WebView** is still needed to render the Home Assistant frontend. An obsolete WebView raises a health warning in the web interface; update it using the [method for your panel](/hardware/guides/update-the-webview/).
+- **One Home Assistant server per dashboard.** The built-in renderer does not receive the Companion app’s Android push notifications. With the 1.1 panel app and integration, it supports [panel notification cards](/manage/notifications/), with a local chime on supported panels. For multiple servers or Companion push notifications, use a separate dashboard app that supports them. Assist voice control comes from the panel’s own [voice assistant](/manage/voice-assistant/) on a panel with a microphone, whichever dashboard app is active.
+- **No file chooser or casting-style playback.** The built-in renderer supports full-screen dashboard video.
+- A **compatible system WebView** is still needed to render the Home Assistant frontend. An obsolete WebView raises a health warning in the web interface; update it using the [method for your panel](/hardware/guides/update-the-webview/).
 - Browser sign-in and the advanced non-interactive install both work without root.

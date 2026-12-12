@@ -53,11 +53,11 @@ Usa **Riprova**, con le sue verifiche di sicurezza, nella Riparazione esistente 
 
 ## Rimuovi Panel Assistant da &lt;pannello&gt;
 
-**Cosa significa:** Qualcuno ha premuto **Rimuovi da questo pannello** nella pagina del dispositivo di questo pannello. Il pulsante non rimuove nulla; la Riparazione resta disponibile fino al completamento della rimozione.
+**Cosa significa:** Qualcuno ha premuto **Rimuovi da questo pannello** nella pagina del dispositivo di questo pannello. Il pulsante crea una richiesta in sospeso e lascia il pannello com’è.
 
-**Perché accade:** Panel Assistant ti chiede conferma prima di ripristinare la schermata iniziale e le app del produttore, disinstallare ha-paneld ed eliminare il pannello da Home Assistant.
+**Perché accade:** Panel Assistant ti chiede conferma prima di iniziare a restituire il controllo della schermata iniziale e provare a disinstallare ha-paneld. Se la rimozione riesce, il pannello viene anche eliminato da Home Assistant.
 
-**Come risolvere:** Leggi [cosa comporta la rimozione e come reinstallare](/it/manage/removal-risks/) prima di selezionare **Invia** una volta per confermare. Se è stato un errore, chiudi la finestra di dialogo senza inviare e lascia la Riparazione non confermata.
+**Come risolvere:** Per annullare la richiesta, scegli **Mantieni Panel Assistant** dal menu della Riparazione. Per proseguire, scegli **Rimuovi Panel Assistant**, leggi [cosa comporta la rimozione e come reinstallare](/it/manage/removal-risks/) e seleziona **Invia**. Se la Riparazione ti chiede di autorizzare Home Assistant sul pannello, segui le indicazioni e conferma di nuovo la rimozione quando ricompare il modulo di conferma.
 
 <a id="panel-app-too-old"></a>
 
@@ -473,3 +473,11 @@ Panel Assistant usa la porta TCP 8124 all’indirizzo privato rilevato di Home A
 Da almeno 30 minuti, il pannello rifiuta lo stesso aggiornamento del filtro delle entità o non riesce ad applicarlo. La sua dashboard continua a usare l’insieme di entità precedente.
 
 Dalla Riparazione, apri le **impostazioni delle entità** per controllare il filtro del pannello e lo stato della connessione. Segui le eventuali istruzioni visualizzate. L’avviso scompare quando il pannello accetta l’aggiornamento o segnala che l’insieme di entità corrispondente è stato applicato o è in attesa di essere applicato.
+
+<a id="entity-filter-analysis-unavailable"></a>
+
+## Analisi del filtro delle entità non disponibile
+
+> Il filtro delle entità gestito dal server è disponibile a partire da Panel Assistant 1.1.
+
+Questo è uno stato dell’analisi della plancia. Panel Assistant può mostrarlo quando non riesce a leggere o ad analizzare una plancia. Controlla che la plancia si apra in Home Assistant. Se lo stato persiste, cerca gli errori di Panel Assistant in **Impostazioni → Sistema → Registri**.

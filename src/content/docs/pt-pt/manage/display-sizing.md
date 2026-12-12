@@ -22,7 +22,7 @@ O cartão **Dimensionamento do ecrã**, no separador **Instalar** do painel, per
 
 Para fazer o ajuste, abra o mesmo painel de controlo num navegador de computador, como referência. Reduza a densidade até obter uma disposição semelhante, com espaço para mais cartões, e depois ajuste ligeiramente o tamanho do texto até corresponder ao do computador. Os valores adequados dependem da instalação e do modelo, incluindo a resolução do painel, a distância a que costuma ser visto e a disposição do painel de controlo.
 
-Alguns modelos suportados têm uma densidade recomendada e a maioria desses modelos tem também um tamanho de texto recomendado. Se o Panel Assistant configurar um desses painéis sem uma via privilegiada, aplica esses valores uma vez pela ligação ADB. Ao remover a aplicação através do Panel Assistant, os valores anteriores são repostos.
+Alguns modelos suportados têm uma densidade recomendada e a maioria desses modelos tem também um tamanho de texto recomendado. Se um painel sem uma via privilegiada comunicar valores recomendados durante a configuração por ADB, o Panel Assistant tenta aplicá-los através de ADB. Regista os valores anteriores antes de os alterar e tenta repô-los ao remover a aplicação. Se a reposição falhar, a falha é registada e a remoção ainda pode ser concluída.
 
 <a id="the-two-controls"></a>
 

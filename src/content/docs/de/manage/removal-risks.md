@@ -9,9 +9,9 @@ sourceCommit: 8fecd1a461bf69f6e831d11b1f9f01993c603b1f
 <p id="removal-this-panel-verdict"></p>
 </div>
 
-Panel Assistant entfernt ha-paneld in einem Schritt über die Option **Von diesem Panel entfernen** unter **Konfigurieren** in Home Assistant (Panel Assistant 0.9 nennt sie „ha-paneld von diesem Panel entfernen“). Auf den meisten Panels ist damit alles erledigt. Auf manchen gibt es nach dem Entfernen keinen Weg zurück zu den Android-Einstellungen oder zum Netzwerk-Debugging. Dann kann nichts mehr eine App darauf installieren, auch Panel Assistant nicht, bis du den Rückweg des Herstellers verwendest. Bei manchen Firmwares bedeutet das die Anmeldung bei einem Herstellerkonto oder den Anschluss eines Computers über USB.
+Öffne zum Entfernen von ha-paneld in Home Assistant das Menü **Konfigurieren** des Panels, wähle **Von diesem Panel entfernen** und lies die Warnung, bevor du das Formular absendest. In Panel Assistant 0.9 heißt die Option **ha-paneld von diesem Panel entfernen**. Bei manchen Panels geht beim Entfernen der Zugriff auf die Android-Einstellungen oder das Netzwerk-Debugging über den Startbildschirm des Panels verloren. Für die Neuinstallation von Panel Assistant brauchst du dann möglicherweise den Wiederherstellungsweg des Herstellers, etwa die Anmeldung bei einem Herstellerkonto oder einen per USB angeschlossenen Computer.
 
-Eine erfolgreiche Entfernung löscht das Panel auch aus Home Assistant; es gibt keine Option, seinen Eintrag beizubehalten. Auf der Geräteseite des Panels gibt es außerdem die Schaltfläche **Von diesem Panel entfernen**. Wenn du sie drückst, wird nichts entfernt: Sie öffnet unter **Einstellungen → System → Reparaturen** eine dauerhaft verfügbare Reparatur mit dem Titel **Panel Assistant von &lt;panel&gt; entfernen**. Lies die Warnung, bevor du die Entfernung durch einmaliges Auswählen von **OK** bestätigst. Falls du die Schaltfläche versehentlich gedrückt hast, schließe den Dialog, ohne das Formular abzusenden, und lass die Reparatur unbestätigt.
+Nach erfolgreicher Entfernung verschwindet das Panel auch aus Home Assistant. Auf der Geräteseite des Panels gibt es ebenfalls eine Schaltfläche **Von diesem Panel entfernen**. Sie legt unter **Einstellungen → System → Reparaturen** eine offene Entfernungsanfrage an und lässt das Panel unverändert. In Panel Assistant 1.0.7 heißt die Reparatur **Panel Assistant von &lt;panel&gt; entfernen**, in der Vorabversion 1.1 **Entfernen von Panel Assistant von &lt;panel&gt; bestätigen**. Um die Anfrage zurückzuziehen, wähle im Reparaturmenü **Panel Assistant behalten**. Wenn du fortfahren möchtest, wähle **Panel Assistant entfernen**, lies die Warnung und wähle **OK**. Falls die Reparatur dich auffordert, Home Assistant auf dem Panel zuzulassen, folge den Hinweisen und bestätige die Entfernung erneut, wenn das Bestätigungsformular wieder erscheint.
 
 Wenn du den Eintrag des Panels in Home Assistant löschst, bleibt ha-paneld installiert. Nutze vor dem Löschen des Eintrags die oben beschriebene Entfernungsoption, um die App zu entfernen.
 
@@ -21,12 +21,12 @@ Lies den Abschnitt für dein Panel, bevor du bestätigst.
 
 ## Was beim Entfernen passiert
 
-1. ha-paneld gibt den Startbildschirm an den eigenen Launcher des Panels zurück und schaltet die von ihm ausgeschalteten Hersteller-Apps wieder ein.
-2. Panel Assistant prüft auf dem Panel, ob tatsächlich ein anderer Launcher den Startbildschirm übernommen hat. Falls nicht, stoppt es und entfernt nichts.
-3. Panel Assistant deinstalliert ha-paneld über seine Verwaltungsverbindung. Die Einstellungen von ha-paneld auf dem Panel werden gelöscht.
+1. Panel Assistant versucht, den Startbildschirm an den eigenen Launcher des Panels zurückzugeben und die von ihm deaktivierten Hersteller-Apps wieder einzuschalten.
+2. Vor der Deinstallation prüft Panel Assistant, ob ein anderer Launcher den Startbildschirm übernommen hat. Schlägt die Übergabe fehl, bricht Panel Assistant vor der Deinstallation ab. Einige Hersteller-Apps oder Einstellungen können sich bereits geändert haben.
+3. Panel Assistant versucht, die Hersteller- und Anzeigeeinstellungen wiederherzustellen, die Panel Assistant bei der Installation angewendet hat. Gelingt das nicht, protokolliert Panel Assistant eine Warnung und kann ha-paneld trotzdem deinstallieren. Unmittelbar vor der Deinstallation prüft Panel Assistant erneut, ob ein anderer Launcher den Startbildschirm übernommen hat. Die Deinstallation löscht die Einstellungen von ha-paneld auf dem Panel.
 4. Eine erfolgreiche Entfernung löscht auch den Eintrag des Panels aus Home Assistant.
 
-Wenn die Entfernung unterbrochen wird, führe sie erneut aus: Sie setzt dort fort, wo sie angehalten hat.
+Wenn die Entfernung nicht abgeschlossen wird, folge zuerst den Hinweisen in der Fehlermeldung. Beim nächsten Versuch prüft Panel Assistant den aktuellen Zustand des Panels.
 
 ## Dieses Panel neu installieren
 
@@ -36,7 +36,7 @@ Aktiviere zunächst das Debugging wieder mithilfe des unten stehenden Abschnitts
 
 Wenn die dauerhafte Aktivierung von Netzwerk-ADB eingeschaltet und unterstützt ist, kann ha-paneld es nach einem Neustart wiederherstellen. Nach dem Entfernen entfällt diese Unterstützung. Die Herstellerfirmware kann Debugging dann ausschalten, auch nach einem Neustart.
 
-Das ist nur relevant, wenn der eigene Startbildschirm des Panels keinen Zugang zu den Android-Einstellungen bietet, wo Debugging wieder eingeschaltet wird. Mehrere Hersteller-Startbildschirme bieten keinen.
+Wird das Netzwerk-Debugging ausgeschaltet, hängt der Weg zur Wiederherstellung vom Panel und seiner Firmware ab. Dazu kann es nötig sein, die Android-Einstellungen zu öffnen. Manche Panels benötigen eine Hersteller-App oder eine USB-Verbindung.
 
 ## Sonoff NSPanel Pro
 
@@ -71,7 +71,7 @@ Die Entwickleroptionen öffnen sich über die Einstellungen-App des Panels (tipp
 
 <div class="removal-make" data-make="other">
 
-Wenn der eigene Startbildschirm des Panels die Android-Einstellungen öffnen kann, hinterlässt das Entfernen es im Zustand vor ha-paneld. Falls nicht, stelle vor dem Entfernen von ha-paneld sicher, dass du einen anderen Weg zum Einschalten von Debugging hast, etwa einen Launcher, der die Einstellungen öffnet.
+Prüfe vor dem Entfernen von ha-paneld, wie du Debugging für dein Panel und seine Firmware wieder einschaltest. Wenn du dafür die Android-Einstellungen brauchst, stelle sicher, dass du sie weiterhin über den Startbildschirm des Panels oder einen anderen Launcher öffnen kannst.
 
 </div>
 

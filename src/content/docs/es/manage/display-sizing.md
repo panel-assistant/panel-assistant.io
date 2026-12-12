@@ -20,7 +20,7 @@ Esto requiere una vía con privilegios aprobada: normalmente el `su` del fabrica
 
 Para ajustarlo, abre el mismo panel de control en un navegador de escritorio como referencia. Reduce la densidad hasta que el diseño coincida (cabrán más tarjetas) y luego ajusta ligeramente el tamaño del texto hasta que coincida. Los valores adecuados dependen de la instalación además del modelo: la resolución del panel, la distancia a la que se sitúan las personas y cómo está diseñado el panel de control.
 
-Algunos modelos compatibles incluyen una densidad recomendada y, en la mayoría de esos casos, también un tamaño del texto. Cuando Panel Assistant configura uno de esos paneles sin una vía con privilegios, aplica esos valores una vez a través de su conexión ADB, y al quitar la aplicación mediante Panel Assistant se restauran los valores anteriores.
+Algunos modelos compatibles incluyen una densidad recomendada y, en la mayoría de esos casos, también un tamaño del texto. Cuando un panel sin una vía con privilegios indica sus valores recomendados durante la configuración por ADB, Panel Assistant intenta aplicarlos por ADB. Registra los valores anteriores antes de cambiarlos e intenta restaurarlos al quitar la aplicación. Si no se pueden restaurar, el fallo queda registrado y la retirada puede completarse.
 
 ## Los dos controles
 

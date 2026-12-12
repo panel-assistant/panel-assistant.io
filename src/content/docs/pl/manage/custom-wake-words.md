@@ -1,31 +1,31 @@
 ---
 title: Własne hasła wybudzania
-description: Trenowanie własnego hasła w microWakeWord, importowanie na panelu, wdrażanie na kilku panelach i dostrajanie.
+description: Trenowanie modelu microWakeWord, importowanie go na panelu lub przez Panel Assistant i dostrajanie.
 sourceCommit: 1969c9acf0faa42c05410c5b96af34f9e6b10eb4
 ---
 
-Cztery dołączone hasła wybudzania są modelami [microWakeWord](https://github.com/kahrendt/microWakeWord), a [asystent głosowy](/pl/manage/voice-assistant/) panelu może importować dowolny model trenowany w ten sam sposób. Ta strona opisuje trenowanie modelu, format manifestu, importowanie na panel i testowanie po instalacji.
+Cztery dołączone hasła wybudzania są modelami [microWakeWord](https://github.com/kahrendt/microWakeWord). [Asystent głosowy](/pl/manage/voice-assistant/) panelu może też używać zgodnych, skwantowanych modeli strumieniowych microWakeWord. Ta strona opisuje trenowanie modelu, manifest, import plików i testowanie wyniku.
 
 ## Trenowanie modelu
 
 microWakeWord to osobny projekt open source Kevina Ahrendta na licencji Apache-2.0; jego [notatnik treningowy](https://github.com/kahrendt/microWakeWord/blob/main/notebooks/basic_training_notebook.ipynb) prowadzi przez cały proces i jest dokumentacją rozstrzygającą. W zarysie:
 
-1. **Wybierz frazę i wygeneruj syntetyczne próbki.** Ustawiasz docelową frazę, a notatnik używa [piper-sample-generator](https://github.com/rhasspy/piper-sample-generator) do syntezy tysięcy wypowiedzianych przykładów różnymi głosami.
-2. **Wzbogać próbki.** Notatnik nakłada efekty na syntetyczny dźwięk (korekcję częstotliwości, zniekształcenia, zmianę wysokości, splot z odpowiedzią impulsową pomieszczenia i domieszanie szumu tła oraz muzyki z publicznych zbiorów dźwięku), aby model nie nauczył się rozpoznawać tylko jednego czystego nagrania.
+1. **Wybierz frazę i wygeneruj syntetyczne próbki.** Ustaw docelową frazę, a notatnik użyje [piper-sample-generator](https://github.com/rhasspy/piper-sample-generator) do syntezy maksymalnie 1000 przykładów wypowiadanych różnymi głosami.
+2. **Wzbogać próbki.** Notatnik nakłada na syntetyczny dźwięk korekcję częstotliwości, zniekształcenia, zmianę wysokości i splot z odpowiedzią impulsową pomieszczenia. Domiesza też szum tła i muzykę z przykładowych zbiorów nagrań, aby model rozpoznawał frazę także w nagraniach z zakłóceniami.
 3. **Trenuj.** Model trenuje się przez konfigurowalną liczbę kroków, a następnie jest przekształcany z modelu niestrumieniowego do postaci strumieniowej rzeczywiście uruchamianej na panelu. Sam notatnik podaje, że trening w Google Colab jest możliwy, ale zauważalnie wolniejszy niż na lokalnym GPU.
 4. **Eksportuj.** Wytrenowany model jest eksportowany jako skwantowany, strumieniowy plik TensorFlow Lite. To plik `.tflite`, który zaimportujesz.
 
-Nie potrzebujesz tego, jeśli gotowy model już obejmuje twoją frazę: repozytorium [`esphome/micro-wake-word-models`](https://github.com/esphome/micro-wake-word-models) (także Apache-2.0) publikuje wytrenowane modele według nazw plików w `models/v2/`, a każdy z nich importuje się dokładnie tak jak model trenowany samodzielnie.
+Jeśli gotowy model już obejmuje Twoją frazę, pobierz jego manifest JSON i odpowiadający mu plik modelu z zaufanego źródła. [Repozytorium modeli haseł wybudzania ESPHome](https://github.com/esphome/micro-wake-word-models) na licencji Apache-2.0 publikuje pary plików w `models/v2/`. Panel sprawdza, czy jego silnik uruchomi model. Według notatnika modele uczone na przykładowych zbiorach danych nadają się do użytku osobistego i niekomercyjnego.
 
 ## Pisanie manifestu
 
-Każde hasło wymaga małego manifestu JSON obok pliku `.tflite`, w formacie wersji 2 microWakeWord. Tego samego formatu używają komponent ESPHome `micro_wake_word` i repozytorium `esphome/micro-wake-word-models`, więc manifest z dowolnego z tych źródeł działa bez zmian. Wymagane pola:
+Każde hasło wybudzania wymaga małego manifestu JSON obok pliku `.tflite`. Za punkt wyjścia przyjmij format microWakeWord w wersji 2 używany przez ESPHome. Manifest musi też spełniać ograniczenia panelu.
 
-- `"type"`: zawsze `"micro"`.
-- `"model"`: nazwa pliku `.tflite` (bez ukośników).
-- `"micro"`: obiekt z `probability_cutoff` (od 0 do 1), `feature_step_size` (dodatnia liczba całkowita; obecne modele używają `10`) i `sliding_window_size` (dodatnia liczba całkowita).
+- `"type"` ma wartość `"micro"`.
+- `"model"` to nazwa pliku `.tflite` bez ścieżki do katalogu.
+- `"micro"` zawiera `probability_cutoff` (od 0 do 1), `feature_step_size` (dodatnia liczba całkowita w milisekundach) i `sliding_window_size` (dodatnia liczba całkowita). W wersji 1.1 zarówno aplikacja panelu, jak i integracja ograniczają dwa ostatnie pola odpowiednio do 1–30 ms i 1–1000 wyników. Dołączone modele używają kroku 10 ms.
 
-Pola opcjonalne: `wake_word` (fraza wyświetlana w interfejsie; przy pominięciu domyślnie identyfikator hasła), `author`, `website`, `trained_languages`, `version` i `micro.tensor_arena_size`.
+Pola opcjonalne obejmują `wake_word` (etykietę w interfejsie, domyślnie identyfikator hasła), `author`, `website`, `trained_languages`, `version` i `micro.tensor_arena_size` (do 1 MiB). W przykładzie `minimum_esphome_version` to metadane ESPHome.
 
 Oto dołączony manifest Hey Jarvis jako przykład struktury:
 
@@ -53,7 +53,7 @@ Oto dołączony manifest Hey Jarvis jako przykład struktury:
 Oba ustawienia stanowią kompromis między fałszywymi a pominiętymi wybudzeniami i żadne nie ma jednej właściwej wartości dla każdego modelu:
 
 - **`probability_cutoff`** to próg pewności, który model musi przekroczyć, aby zgłosić wykrycie. Podniesienie go zmniejsza liczbę wybudzeń po dźwiękach tylko podobnych do frazy, ale zwiększa ryzyko pominięcia rzeczywistego, cichszego lub swobodniejszego wypowiedzenia. Obniżenie daje odwrotny kompromis. Dołączone modele mają wartości około `0.97`; sam notatnik treningowy zaleca dostosowanie progu po sprawdzeniu rzeczywistego działania modelu zamiast zakładania, że jedna liczba będzie pasować.
-- **`sliding_window_size`** określa, ile kolejnych okien wykrywania jest uśrednianych, zanim panel zdecyduje o wybudzeniu. Mniejsze okno reaguje szybciej, ale jest bardziej podatne na pojedynczy skok szumu; większe wygładza go kosztem nieco wolniejszego wybudzenia.
+- **`sliding_window_size`** określa, ile kolejnych wyników modelu jest uśrednianych przed decyzją o wybudzeniu. Mniejsze okno reaguje szybciej, ale jest bardziej podatne na pojedynczy skok szumu. Większe wygładza takie skoki kosztem nieco wolniejszego wybudzenia.
 
 Zacznij od wartości sugerowanych przez dokumentację modelu lub przebieg notatnika, zaimportuj go i dostrajaj na podstawie dziennika prawie udanych wykryć panelu opisanego w [Testowaniu i dostrajaniu](#testowanie-i-dostrajanie).
 
@@ -61,23 +61,22 @@ Zacznij od wartości sugerowanych przez dokumentację modelu lub przebieg notatn
 
 ### Ze strony Konfiguracja panelu
 
-Na karcie **Głos** selektor haseł wybudzania ma kontrolkę **importu**. Wybierz manifest `.json` modelu i jego plik `.tflite`, a następnie naciśnij **Importuj**. Panel sprawdza model własnym silnikiem haseł przed zaakceptowaniem; jeśli go odrzuci, nic nie jest instalowane, a wcześniej zaimportowany model o tej samej nazwie pozostaje na miejscu. Limit manifestu to 16 KB, a modelu 2 MB.
+Użyj tej metody na panelu z mikrofonem, którego hasłami zarządzasz lokalnie. Na stronie **Konfiguracja** znajdź **Importuj wyuczone słowo aktywujące** na karcie **Głos**. Rozwiń ustawienia zaawansowane, jeśli są zwinięte. Jeśli widzisz **Zmień w sekcji All panels**, przejdź do **Wszystkie panele → Ustawienia**. Wybierz razem manifest `.json` i plik `.tflite`, a następnie naciśnij **Importuj**. W aplikacji panelu 1.0.7 zdalny import bezpośrednio przez interfejs panelu w trybie Hardened wymaga zatwierdzenia na tym panelu. Panel sprawdza model własnym silnikiem. Jeśli odrzuci model, zachowuje wcześniej zaimportowaną kopię o tym samym identyfikatorze. Limit to 16 KiB dla manifestu i 2 MiB dla modelu.
 
-Identyfikator hasła pochodzi od nazwy pliku `.tflite`, zamienionej na małe litery i ograniczonej do liter, cyfr i podkreśleń (musi zaczynać się literą). Nie może ponownie używać identyfikatora dołączonego hasła, a import modelu pod używaną już nazwą zastępuje wcześniejszy model.
+W tej metodzie identyfikator powstaje z nazwy pliku `.tflite`. Panel zmienia nazwę bez rozszerzenia na małe litery, zastępuje grupy znaków spoza zakresów a–z i 0–9 podkreśleniami, usuwa podkreślenia z początku i końca oraz używa maksymalnie 64 znaków. Identyfikator musi zaczynać się literą. Nie można użyć identyfikatora dołączonego hasła. Pomyślny import pod tym samym identyfikatorem zastępuje wcześniejszą kopię zaimportowaną na ten panel.
 
-Import udostępnia hasło, ale go nie aktywuje. Aby używać go na panelu, zaznacz je w **Słowa budzące** i wybierz potok w **Potoki słów budzących**. Od tej chwili pojawia się też we własnym selektorze haseł Home Assistant dla tego panelu.
+Po lokalnym imporcie hasło można wybrać. Aby go używać, zaznacz je w **Słowa budzące** i wybierz potok w **Potoki słów budzących**. Gdy Home Assistant odbierze zaktualizowaną konfigurację satelity Assist panelu, model pojawi się też w selektorze haseł wybudzania tego satelity.
 
 ### Na kilku panelach
 
-Miejsce otwarcia Konfiguracja określa, czy import jest współdzielony:
+**Z integracją 1.1 i zgodnymi aplikacjami paneli.** Na pasku bocznym Panel Assistant otwórz **Wszystkie panele → Ustawienia** i znajdź kartę **Asystent głosowy**. Rozwiń ustawienia zaawansowane. W sekcji **Dodaj słowo budzące** wybierz **Importuj wytrenowane słowo budzące…**, naciśnij **Dodaj** i wybierz razem pliki `.json` i `.tflite`. Ta metoda tworzy identyfikator z nazwy pliku `.json`. Jeśli korzystasz też z importu lokalnego, nadaj obu plikom tę samą nazwę bez rozszerzenia.
 
-- **Bezpośrednio na stronie Konfiguracja samego panelu:** zaimportowany model pozostaje na tym panelu. Nie jest udostępniany innym panelom.
-- **W pasku bocznym Panel Assistant w Home Assistant:** po zweryfikowaniu i zainstalowaniu modelu przez wybrany panel Panel Assistant zachowuje wspólną kopię i instaluje ją na każdym innym panelu z mikrofonem, w tym na panelach łączących się później.
+Panel Assistant sprawdza przesłane pliki i przechowuje wspólną kopię w Home Assistant. W miarę łączenia się zgodnych paneli z mikrofonem korzystających ze wspólnych ustawień głosu wysyła im model. Każdy panel sprawdza model własnym silnikiem. Panel Assistant również zaznacza hasło centralnie, jeśli jest miejsce wśród wybranych haseł. Sprawdź zaznaczenie w **Słowa budzące** i wybierz potok na tej samej karcie. Jeśli Panel Assistant przechowuje już inne pliki pod tym identyfikatorem, najpierw usuń wspólne hasło lub zaimportuj parę z nowym identyfikatorem.
 
-Import nowszego modelu z tym samym identyfikatorem przez pasek boczny zastępuje wspólną kopię i może zaktualizować panele mające poprzednio współdzieloną kopię. Inny model zaimportowany niezależnie pod tym identyfikatorem na innym panelu zostaje zachowany; Panel Assistant zgłasza [naprawę hasła wybudzania](/pl/home-assistant/repairs/#wake-word-kept) zamiast go nadpisywać. Panel odrzucający współdzielony model także otrzymuje [naprawę z przyczyną](/pl/home-assistant/repairs/#wake-word-refused).
+**Z aplikacją panelu i integracją 1.0.7.** Import bezpośrednio na panel pozostaje na tym panelu. Aby go udostępnić, wybierz panel na pasku bocznym Panel Assistant i otwórz tam **Konfiguracja**. Gdy panel zweryfikuje model, Panel Assistant zachowuje wspólną kopię i wysyła ją do innych zgodnych paneli z mikrofonem. Kolejny import z paska bocznego pod tym samym identyfikatorem może zastąpić poprzednią wspólną kopię. Wybierz hasło i potok osobno na każdym panelu, na którym chcesz go używać.
 
-Udostępnianie umożliwia wybranie modelu na każdym panelu; aby go aktywować, wybierz hasło i potok osobno na każdym z nich.
+Jeśli Panel Assistant znajdzie inny model pod wspólnym identyfikatorem i nie rozpozna go jako wcześniej udostępnionej kopii, zachowa ten model i zgłosi naprawę [Zachowane słowo budzące](/pl/home-assistant/repairs/#wake-word-kept). Gdy panel odrzuci model podczas instalacji, sprawdź naprawę [Odrzucone słowo budzące](/pl/home-assistant/repairs/#wake-word-refused) i przeczytaj przyczynę. Brak połączenia lub nieobsługiwane polecenie instalacji może skutkować samym ostrzeżeniem.
 
 ## Testowanie i dostrajanie
 
-Użyj **Odwiedź** na stronie urządzenia panelu w Home Assistant i otwórz **Logi** (na przykład `http://<panel>:8888/logs` przy domyślnym porcie), następnie wypowiedz hasło i obserwuj dziennik. Hasło usłyszane, ale niewystarczające do wyzwolenia, pojawia się tam jako prawie udane wykrycie, w wierszu takim jak `wake word my_wake_word heard at 0.86, short of its cutoff`, z najwyższym wynikiem osiągniętym w danej próbie. Jeśli wyniki te leżą tuż poniżej `probability_cutoff`, zwykle wystarczy nieco obniżyć próg lub zwiększyć **Czułość budzenia** na karcie Głos; jeśli fraza w ogóle nie pojawia się jako prawie udane wykrycie, sam model jej nie rozpoznaje i bardziej przydatnym następnym krokiem jest ponowny trening z większą liczbą lub bardziej zróżnicowanymi próbkami.
+Użyj **Odwiedź** na stronie urządzenia panelu w Home Assistant i otwórz **Logi**. Jeśli masz bezpośredni dostęp do panelu przez domyślny port, użyj `http://<panel>:8888/logs`. W Panel Assistant 1.1 możesz też otworzyć **Wszystkie panele → Dzienniki** i wybrać źródło **Aplikacja** dla tego panelu. Upewnij się, że widzisz wpisy na poziomie **Informacje**. Wypowiedz wybrane hasło, gdy asystent głosowy nasłuchuje. Aplikacja może zapisać próbę tuż poniżej progu, np. `wake word my_wake_word heard at 0.86, short of its cutoff`, z najwyższym uśrednionym wynikiem tej próby. Jeśli wyniki regularnie wypadają tuż pod progiem, spróbuj trochę zmniejszyć `probability_cutoff` w manifeście lub zwiększyć **Czułość budzenia** na karcie **Głos** panelu. Jeśli nie widzisz takich wpisów, sprawdź mikrofon i zaznaczenie hasła. Wyniki poniżej progu diagnostycznego nie tworzą wpisów. Jeśli rozpoznawanie nadal działa słabo, wypróbuj bardziej zróżnicowane próbki treningowe.

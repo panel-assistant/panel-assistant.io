@@ -18,11 +18,15 @@ Puedes repetir una instalación que se detiene a medias. Por USB, el instalador 
 
 Cuando Home Assistant no puede determinar hasta dónde llegó la instalación, se detiene en lugar de adivinar y lo indica en su mensaje. La [resolución de problemas](/es/manage/troubleshooting/#una-instalación-por-red-se-detuvo-a-mitad-del-proceso) explica cada mensaje y qué hacer después.
 
-## Copia de seguridad antes de cada actualización
+<span id="backed-up-before-every-update"></span>
+<span id="copia-de-seguridad-antes-de-cada-actualización"></span>
+<a id="backed-up-before-app-updates"></a>
 
-Panel Assistant hace una copia de seguridad de los ajustes del panel antes de cada actualización y conserva las últimas cinco copias de cada panel. Después de actualizar, confirma que el panel vuelve a funcionar correctamente.
+## Copia de seguridad antes de actualizar la aplicación
 
-Antes de un cambio que te genere dudas, y siempre antes de eliminar la aplicación o borrar sus datos, haz tú mismo una copia de seguridad completa: en la interfaz web del panel, abre **Instalar**, después **Copia de seguridad**, y comprueba que el archivo `.hpb` descargado no esté vacío. Incluye los ajustes, el estado persistente del panel, el catálogo de perfiles y un inicio de sesión compatible guardado por una aplicación de panel de control independiente. El catálogo de entidades aprendido y los historiales de proximidad y ambiente vuelven a aprenderse en lugar de restaurarse. Restaura la copia desde **Instalar**, después **Restaurar**, en la misma página.
+Antes de actualizar la aplicación del panel desde Home Assistant, Panel Assistant verifica una copia de seguridad de los ajustes del panel. Panel Assistant 1.0.3 conserva hasta cinco copias de seguridad por panel. Panel Assistant 1.1 conserva las copias según su antigüedad y también guarda hasta cinco de las instantáneas más recientes tomadas antes de las actualizaciones de la aplicación de cada panel. Después de actualizar la aplicación, comprueba que el panel vuelve a funcionar correctamente.
+
+Antes de un cambio que te genere dudas, y siempre antes de eliminar la aplicación o borrar sus datos, haz una copia de seguridad completa. En la interfaz web del panel, abre **Instalar** y elige **Descargar copia de seguridad** en **Copia de seguridad y restauración**. Comprueba que el archivo descargado no esté vacío. Con una frase de contraseña se crea un archivo cifrado `.hpb`. Si eliges explícitamente una copia sin cifrar, se descarga un archivo `.zip`. La copia incluye los ajustes, el estado persistente del panel y el catálogo de perfiles. Si la opción **Con sesión de Home Assistant Companion** está disponible y marcada, también incluye esa sesión. Ambos formatos pueden contener credenciales, así que guarda la copia en un lugar seguro. El panel vuelve a aprender el catálogo de entidades y a recopilar los historiales de proximidad y luz ambiental, que no se restauran desde la copia. Para recuperar la copia, usa **Restaurar** en la misma página de **Instalar**.
 
 ## Lo que Panel Assistant deja intacto
 

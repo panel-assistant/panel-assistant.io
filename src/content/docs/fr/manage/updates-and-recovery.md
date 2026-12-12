@@ -32,9 +32,9 @@ Si Home Assistant affiche également **Autoriser les mises à jour sur …** pou
 
 ## Ce qu’une mise à jour protège
 
-Panel Assistant vérifie le panneau avant de modifier quoi que ce soit et sauvegarde ses paramètres avant chaque mise à jour, en conservant les cinq dernières sauvegardes de chaque panneau.
+Panel Assistant vérifie le panneau avant toute modification. Avant de mettre à jour l’application du panneau depuis Home Assistant, Panel Assistant vérifie une sauvegarde des paramètres du panneau. Panel Assistant 1.0.3 conserve jusqu’à cinq sauvegardes par panneau. Panel Assistant 1.1 conserve les sauvegardes selon leur ancienneté et garde aussi jusqu’à cinq des instantanés les plus récents pris avant une mise à jour pour chaque panneau.
 
-Avant une modification dont vous n’êtes pas sûr, faites vous-même une sauvegarde : dans l’interface web du panneau, ouvrez **Installer**, puis **Sauvegarde**, et conservez le fichier `.hpb` téléchargé.
+Avant une modification dont vous n’êtes pas sûr, faites vous-même une sauvegarde. Dans l’interface web du panneau, ouvrez **Installer**, puis choisissez **Télécharger la sauvegarde** dans **Sauvegarde et restauration**. Conservez le fichier téléchargé. Une phrase secrète permet de créer un fichier `.hpb` chiffré. Si vous choisissez explicitement une sauvegarde non chiffrée, vous obtenez un fichier `.zip`.
 
 ## Récupération
 

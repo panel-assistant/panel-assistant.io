@@ -22,7 +22,7 @@ Ai nevoie de o metodă aprobată de acces privilegiat, de obicei comanda `su` a 
 
 Pentru reglaj, deschide același tablou de bord într-un browser pe computer, ca reper. Redu densitatea până când aspectul se potrivește și încap mai multe carduri, apoi ajustează dimensiunea textului. Valorile potrivite depind de model și de locul în care este montat panoul, inclusiv de rezoluție, de distanța de la care este privit și de aspectul tabloului de bord.
 
-Unele modele compatibile au o valoare recomandată pentru densitate, iar majoritatea acestora au și o dimensiune recomandată pentru text. Când configurează un astfel de panou fără o metodă de acces privilegiat, Panel Assistant aplică valorile o singură dată prin conexiunea sa ADB. Dacă elimini aplicația prin Panel Assistant, se restaurează valorile anterioare.
+Unele modele compatibile au o valoare recomandată pentru densitate, iar majoritatea acestora au și o dimensiune recomandată pentru text. Dacă un panou fără o metodă de acces privilegiat raportează valori recomandate în timpul configurării prin ADB, Panel Assistant încearcă să le aplice prin ADB. Salvează valorile anterioare înainte de a le modifica și încearcă să le restaureze când elimini aplicația. Dacă restaurarea eșuează, eroarea este înregistrată în jurnal, iar eliminarea se poate totuși încheia.
 
 <a id="the-two-controls"></a>
 

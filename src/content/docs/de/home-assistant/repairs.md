@@ -53,11 +53,11 @@ Verwende das abgesicherte **Erneut versuchen** der vorhandenen Reparatur erst, n
 
 ## Panel Assistant von &lt;panel&gt; entfernen
 
-**Bedeutung:** Jemand hat auf der Geräteseite dieses Panels **Von diesem Panel entfernen** gedrückt. Die Schaltfläche entfernt nichts; die Reparatur bleibt verfügbar, bis die Entfernung abgeschlossen ist.
+**Bedeutung:** Jemand hat auf der Geräteseite dieses Panels **Von diesem Panel entfernen** gedrückt. Die Schaltfläche legt eine offene Anfrage an und lässt das Panel unverändert.
 
-**Ursache:** Panel Assistant bittet dich um Bestätigung, bevor es den Startbildschirm und die Apps des Herstellers wiederherstellt, ha-paneld deinstalliert und das Panel aus Home Assistant löscht.
+**Ursache:** Panel Assistant bittet um Bestätigung, bevor es die Übergabe des Startbildschirms einleitet und versucht, ha-paneld zu deinstallieren. Eine erfolgreiche Entfernung löscht das Panel auch aus Home Assistant.
 
-**So behebst du es:** Lies [was das Entfernen bewirkt und wie die Neuinstallation funktioniert](/de/manage/removal-risks/), bevor du zur Bestätigung einmal **OK** auswählst. Falls das ein Versehen war, schließe den Dialog, ohne abzusenden, und lass die Reparatur unbestätigt.
+**So behebst du es:** Um die Anfrage zurückzuziehen, wähle im Reparaturmenü **Panel Assistant behalten**. Wenn du fortfahren möchtest, wähle **Panel Assistant entfernen**, lies [was das Entfernen bewirkt und wie die Neuinstallation funktioniert](/de/manage/removal-risks/) und wähle dann **OK**. Falls die Reparatur dich auffordert, Home Assistant auf dem Panel zuzulassen, folge den Hinweisen und bestätige die Entfernung erneut, wenn das Bestätigungsformular wieder erscheint.
 
 <a id="panel-app-too-old"></a>
 
@@ -473,3 +473,11 @@ Panel Assistant verwendet den TCP-Port 8124 an der ermittelten privaten Adresse 
 Das Panel lehnt dieselbe Aktualisierung des Entitätsfilters seit mindestens 30 Minuten ab oder kann sie nicht anwenden. Sein Dashboard verwendet weiterhin die bisherige Menge an Entitäten.
 
 Öffne über die Reparatur die **Entitätseinstellungen**, um den Filter und den Verbindungsstatus des Panels zu prüfen. Folge den dort angezeigten Hinweisen. Die Warnung verschwindet, sobald das Panel die Aktualisierung annimmt oder meldet, dass die passende Menge an Entitäten angewendet wurde oder zur Anwendung ansteht.
+
+<a id="entity-filter-analysis-unavailable"></a>
+
+## Analyse für den Entitätsfilter nicht verfügbar
+
+> Die serverseitige Entitätsfilterung ist ab Panel Assistant 1.1 verfügbar.
+
+Dies ist eine Statusmeldung zur Dashboard-Analyse. Panel Assistant kann sie anzeigen, wenn es ein Dashboard nicht lesen oder analysieren kann. Prüfe, ob sich das Dashboard in Home Assistant öffnen lässt. Wenn der Status weiterhin angezeigt wird, prüfe unter **Einstellungen → System → Protokolle**, ob Fehler von Panel Assistant protokolliert sind.

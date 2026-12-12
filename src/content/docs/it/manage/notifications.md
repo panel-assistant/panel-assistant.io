@@ -17,7 +17,7 @@ Quando un'automazione di Home Assistant invia una notifica al pannello, la notif
 
 Nella pagina **Configura** del pannello, apri le impostazioni avanzate e attiva **Notifiche del pannello** nella sezione Sistema. La plancia si ricarica una volta.
 
-Ogni pannello ha una propria azione di notifica in Home Assistant. Il nome inizia con `notify.panel_assistant_`, seguito dal nome del pannello e da un codice. Per trovarla, apri **Strumenti per sviluppatori → Azioni** e digita `panel_assistant`. Gli esempi qui sotto usano `notify.panel_assistant_living_room_panel`. Sostituiscila con l'azione del tuo pannello.
+Ogni pannello ha una propria azione di notifica in Home Assistant. Il nome inizia con `notify.panel_assistant_`, seguito dal nome del pannello e da un codice. Per trovarla, apri **Strumenti → Azioni** e digita `panel_assistant`. Gli esempi qui sotto usano `notify.panel_assistant_living_room_panel`. Sostituiscila con l'azione del tuo pannello.
 
 <a id="how-a-message-appears"></a>
 
@@ -29,12 +29,12 @@ Il livello di interruzione determina quanto il messaggio richiama l'attenzione, 
 
 | Livello                    | Sul pannello                                                          |
 | -------------------------- | --------------------------------------------------------------------- |
-| `passive` o nessun livello | Resta nell'elenco Notifiche senza richiamare l'attenzione             |
+| `passive` o nessun livello | Senza pulsanti, il messaggio appare solo nell'elenco Notifiche        |
 | `active`                   | Un piccolo avviso per 5 secondi, o una scheda se contiene un'immagine |
 | `time-sensitive`           | Una scheda per 10 secondi                                             |
 | `critical`                 | Una scheda con bordo rosso per 20 secondi                             |
 
-<span lang="en">A message with buttons is always a card, and it stays on the panel until someone deals with it.</span> <span lang="en">Nothing on this page wakes the screen, plays a sound or lights an LED.</span>
+Un messaggio con pulsanti viene sempre mostrato come scheda e rimane sul pannello finché qualcuno non se ne occupa. Le notifiche non accendono lo schermo e non fanno accendere alcun LED. Con la versione 1.1 sia dell'app del pannello sia dell'integrazione, i pannelli che supportano i suoni di notifica possono riprodurre un suono integrato per i messaggi `time-sensitive` e `critical`. Un valore valido per `push.sound` consente di richiedere lo stesso suono a qualsiasi livello di interruzione. La riproduzione segue le impostazioni audio del pannello.
 
 **Chiudi** nasconde la scheda e lascia il messaggio nell'elenco Notifiche. **Elimina** rimuove il messaggio da Home Assistant. **Mostra notifiche** apre l'elenco.
 
