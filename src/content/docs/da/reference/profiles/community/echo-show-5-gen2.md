@@ -20,8 +20,6 @@ Den rapporterede bagbelysningsnode og de rapporterede værdier dokumenterer hver
 
 Hvis enheden stadig kører fabriksudgaven af Fire OS, kan du bruge den som Echo eller vælge et andet panel til Home Assistant. Projektet understøtter ingen fremgangsmåde til at skifte fra fabriksudgaven af Fire OS til LineageOS. Vedligeholdelse af fællesskabets ROM'er og gendannelse af enheden ligger uden for projektets support.
 
-<a id="amazons-platform"></a>
-
 ## Amazons platform
 
 <a id="verified-facts"></a>

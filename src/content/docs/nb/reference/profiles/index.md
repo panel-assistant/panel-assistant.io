@@ -121,8 +121,6 @@ Bruk et navngitt strategifelt som ha-paneld-kjernen forvalter, for en støttet f
 
 Profiler beskriver mulige mekanismer. Kontroller mens appen kjører, avgjør om panelet faktisk kan bruke dem.
 
-<a id="standard-android"></a>
-
 ### Standard Android
 
 Begynn her. Visning av dashbord, sammenkobling med Panel Assistant, vanlige Android-sensorer, lysstyrke, lyd, navigasjon og det lokale webgrensesnittet krever ikke root. En ny profil bør bekrefte identiteten og oppførselen under standard Android før en privilegert driver legges til.
