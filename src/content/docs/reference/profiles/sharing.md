@@ -56,9 +56,10 @@ Review a profile as configuration with hardware consequences:
 - inspect every driver and authority requirement;
 - review filesystem/device paths, package recommendations and core-owned update artifact IDs;
 - verify author/source/licence and the file hash obtained from the publisher;
-- import and validate on the target panel before saving;
-- compare with the active revision and activate only the exact inspected hash;
-- keep a known-good rollback revision.
+- preview, validate and compare with the active revision on the target panel before saving or assigning;
+- in the released 1.0 **Profile** page, save locally and activate only the exact inspected revision;
+- in the compatible Panel Assistant 1.1 development stack, use **All panels** → **Profiles**, choose the target under **Check on**, then select **Check**. **Save profile** stores library content. Saving an update to a shared profile can update its assigned panels automatically, including offline panels when they reconnect. Use an independent profile and an explicit one-panel assignment for an attended first test;
+- keep a known-good rollback revision and make sure a managed assignment or default will allow the desired recovery.
 
 A signature published separately by the author can help establish origin, but ha-paneld does not interpret it as authority and it does not bypass validation, live authority probes or activation confirmation. Unsigned does not necessarily mean malicious, and signed does not mean suitable for your exact hardware.
 

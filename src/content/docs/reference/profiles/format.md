@@ -3,7 +3,7 @@ title: Profile format and compatibility
 description: An annotated overview of schema-2 panel profiles, with the validation, matching and compatibility rules the panel app enforces.
 ---
 
-Runtime panel profiles are YAML documents with a closed, versioned schema. A machine-readable authoring descriptor and driver catalogue are available from the Profile page on a profile-capable panel; this page is an annotated overview. For the complete fields and driver vocabulary of your installed build, use the Profile page. It explains the document model and compatibility rules but does not replace validation by the target ha-paneld version.
+Runtime panel profiles are YAML documents with a closed, versioned schema. This page is an annotated overview. The running panel app owns the machine-readable authoring descriptor and driver catalogue. On released panel app 1.0, use the standalone **Profile** page. With the compatible Panel Assistant 1.1 development stack, choose a panel under **Check on** in **All panels** → **Profiles**. The editor uses that panel’s schema and **Check** validates on that panel.
 
 ## Document model
 
@@ -30,7 +30,7 @@ Unknown fields are errors. This catches misspellings that would otherwise silent
 
 Duplicate YAML keys, aliases and recursive keys are errors. Exactly one YAML document is allowed. YAML tags cannot construct application or Java objects, and profiles cannot contain regular-expression predicates. The loader accepts at most 20 nesting levels, 20,000 parser events, 512 entries in any one map or list, and 16,384 characters in any one string. Keep documents simple and explicit even when a YAML editor supports more elaborate syntax.
 
-Each YAML revision is limited to 128 KiB. The local imported catalogue is also bounded to 128 revisions total, 16 revisions for one profile ID and 4 MiB of YAML. Export and delete obsolete inactive revisions before saving more; active, pending and last-known-good revisions remain protected. These limits keep an exchanged-profile workflow from exhausting panel storage or making startup parse an unbounded catalogue.
+Each YAML revision is limited to 128 KiB. The imported catalogue on each panel (separate from the Home Assistant library) is bounded to 128 revisions total, 16 revisions for one profile ID and 4 MiB of YAML. Export and delete obsolete inactive local revisions before saving more. Active, pending and last-known-good revisions remain protected. These limits keep an exchanged-profile workflow from exhausting panel storage or making startup parse an unbounded catalogue.
 
 Required fields cannot be null. For optional fields, the current reader generally treats null as absent, but authors should omit unknown values to keep intent clear. Empty strings, empty lists/maps, zeroes and false are real values and can differ from omission or a documented default.
 
@@ -90,7 +90,7 @@ The schema version belongs to ha-paneld. Authors must not increment it to versio
 
 ### `soc`
 
-`soc_class` remains the required broad family label. The optional structured block records facts that Android generally cannot identify reliably, such as whether a nominally quad-core panel uses Cortex-A35 or Cortex-A55 cores. These values appear on the Dashboard and Profiles page but are omitted from the terse public `/diag` report. Add only facts supported by a public source or hardware evidence; omit unknown fields rather than guessing.
+`soc_class` remains the required broad family label. The optional structured block records facts that Android generally cannot identify reliably, such as whether a nominally quad-core panel uses Cortex-A35 or Cortex-A55 cores. The panel Dashboard and released 1.0 **Profile** page can show these values. The terse public `/diag` report omits them. Add only facts supported by a public source or hardware evidence; omit unknown fields rather than guessing.
 
 | Field                          | Presence                       | Type and validation                                                                                                                                    |
 | ------------------------------ | ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -153,7 +153,7 @@ The schema version belongs to ha-paneld. Authors must not increment it to versio
 | `identity.model`                | Optional; default absent         | Non-blank string, 1 to 100 characters, without C0 or DEL controls; absence means infer at runtime.                                           |
 | `identity.model_label_strategy` | Optional; default `display-name` | `display-name` or `nspanel-product-version`.                                                                                                 |
 
-A stored schema-2 revision may contain `proximity_near_below`, `proximity_near_raw`, `proximity_far_raw` or `proximity_graded_strategy`. The loader accepts these retired keys only as compatibility tombstones: they are ignored when loading and omitted when a profile document is serialised. Exporting an immutable stored revision preserves its original bytes. The runtime uses calibrated sensor-profile defaults or saved guided setup, and checks the live source before reporting normalised values.
+A stored schema-2 revision may contain `proximity_near_below`, `proximity_near_raw`, `proximity_far_raw` or `proximity_graded_strategy`. The loader accepts these retired keys only as compatibility tombstones: they are ignored when loading and omitted when a profile document is serialised. Exporting an immutable stored revision preserves its original bytes. The separate `sensors.proximity_calibration` field can supply measured calibration defaults for eligible live sources. The runtime checks the source before reporting normalised values and can use calibration saved through guided setup.
 
 ### `input`, `cpu` and `display`
 
@@ -175,7 +175,7 @@ A stored schema-2 revision may contain `proximity_near_below`, `proximity_near_r
 | `provisioning.access`                         | Optional; default `{}`         | Access recommendation mapping.                                                                                                                                                               |
 | `provisioning.access.shizuku`                 | Retired compatibility field    | Old values are accepted and ignored. They provide no runtime access route.                                                                                                                   |
 | `provisioning.software`                       | Optional; default `{}`         | Core-owned software policy mapping.                                                                                                                                                          |
-| `provisioning.software.webview.artifact`      | Optional; default absent       | Core-owned ID `lineageos-138-arm`, `lineageos-150-arm` or `lineageos-150-arm64`. A profile cannot provide the URL, version or signer hash.                                                   |
+| `provisioning.software.webview.artifact`      | Optional; default absent       | A core-owned ID from the table below. A profile cannot provide the URL, version or signer hash.                                                                                              |
 | `provisioning.software.companion.max_version` | Optional; default absent       | Dotted release version using the same syntax and 64-character bound as `requires.min_core_version`.                                                                                          |
 | `provisioning.display.density`                | Optional; default absent       | Integer 80 to 640 dpi, or the named strategy `nspanel-variant`.                                                                                                                              |
 | `provisioning.display.font_scale`             | Optional; default absent       | Finite number from 0.5 through 1.5.                                                                                                                                                          |
@@ -188,13 +188,14 @@ A stored schema-2 revision may contain `proximity_near_below`, `proximity_near_r
 | `provisioning.recipes`                        | Optional; default `[]`         | List of at most 32 core-owned recipe selections.                                                                                                                                             |
 | `provisioning.recipes[].id`                   | Required per item              | Unique registered ID. Schema 2 knows `nspanel-pro.watchdog-e2big-repair` and `tpa10.vendor-stack-minimize`. Recipe entries cannot contain arguments, commands, URLs or workflow definitions. |
 
-The three WebView IDs resolve to the following core-owned builds and compatibility metadata:
+The WebView IDs below resolve to the following core-owned builds and compatibility metadata:
 
 | Artifact ID           | Core-owned build                                                                                       |
 | --------------------- | ------------------------------------------------------------------------------------------------------ |
 | `lineageos-138-arm`   | LineageOS System WebView `138.0.7204.63`; ARM ABIs `armeabi-v7a` and `arm64-v8a`; Android 8–9.         |
 | `lineageos-150-arm`   | LineageOS System WebView `150.0.7871.63`; ARM ABI `armeabi-v7a`; Android 10 or newer.                  |
 | `lineageos-150-arm64` | LineageOS System WebView `150.0.7871.63`; ARM ABIs `armeabi-v7a` and `arm64-v8a`; Android 10 or newer. |
+| `lineageos-156-arm`   | LineageOS System WebView `156.0.8078.47`; ARM ABI `armeabi-v7a`; Android 10 or newer.                  |
 
 The WebView artifact field selects a build whose download, checksum, package, version and signer are compiled into the core. A panel-app update started from Home Assistant can also install a compatible WebView. If that update remains unfinished, use its update Repair to try again. Importing or activating a profile does not start an update. See [Update the WebView](/hardware/guides/update-the-webview/).
 
@@ -227,18 +228,18 @@ Every driver selected by populated fields must appear in `requires.drivers`. The
 
 ### Syntax and storage quotas
 
-| Scope                   | Limit                                                   |
-| ----------------------- | ------------------------------------------------------- |
-| One raw YAML revision   | 128 KiB of UTF-8 bytes.                                 |
-| YAML document count     | Exactly one; empty input is invalid.                    |
-| YAML aliases            | Zero.                                                   |
-| Nesting                 | At most 20 collection levels.                           |
-| Parser work             | At most 20,000 parser events.                           |
-| Any one map or list     | At most 512 entries before narrower field limits.       |
-| Any one string          | At most 16,384 characters before narrower field limits. |
-| Imported catalogue      | At most 128 revisions admitted.                         |
-| One imported profile ID | At most 16 revisions admitted.                          |
-| Imported YAML storage   | At most 4 MiB total.                                    |
+| Scope                              | Limit                                                   |
+| ---------------------------------- | ------------------------------------------------------- |
+| One raw YAML revision              | 128 KiB of UTF-8 bytes.                                 |
+| YAML document count                | Exactly one; empty input is invalid.                    |
+| YAML aliases                       | Zero.                                                   |
+| Nesting                            | At most 20 collection levels.                           |
+| Parser work                        | At most 20,000 parser events.                           |
+| Any one map or list                | At most 512 entries before narrower field limits.       |
+| Any one string                     | At most 16,384 characters before narrower field limits. |
+| Panel imported catalogue           | At most 128 revisions admitted.                         |
+| One imported profile ID on a panel | At most 16 revisions admitted.                          |
+| Imported YAML storage on a panel   | At most 4 MiB total.                                    |
 
 ## Requirements
 
@@ -295,7 +296,7 @@ ha-paneld treats compatibility failures as inactive profile problems, not panel-
 - An activation failure returns to the last-known-good revision.
 - If no panel-specific profile can run, ha-paneld starts with the conservative bundled `generic.yaml` behaviour. If that bundled fallback is missing or corrupt, a capability-empty emergency contract keeps the local management UI available without asserting panel hardware.
 
-Content hashes and any separately published signatures answer different questions. ha-paneld's revision hash ties save and activation to the bytes that were inspected. An external signature may help identify a publisher, but it is not an authority signal interpreted by the profile loader. Neither grants root or permission to bypass validation and confirmation.
+Content hashes and any separately published signatures answer different questions. In the panel’s native activation transaction, the revision hash identifies the exact YAML saved and selected. An external signature may help identify a publisher, but it is not an authority signal interpreted by the profile loader. Neither grants root or permission to bypass validation and confirmation.
 
 ## Matching precedence
 

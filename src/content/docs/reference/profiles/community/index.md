@@ -8,20 +8,29 @@ sidebar:
 
 This is a catalogue of community-supplied profiles that are not bundled with ha-paneld. Listing a profile here is not a claim that ha-paneld runs on the named retail hardware as sold. Each profile may describe a particular reflash, firmware modification or single reported installation rather than the manufacturer's stock software.
 
-Community profiles are never selected automatically. Download the individual YAML file, inspect its source, tested firmware and limitations, and use the panel's **Profiles** page to import it. Importing and validating are preview-only; they neither save nor activate the profile.
+Community profiles do not enter the panel app’s automatic bundled matching. Download the individual YAML file and inspect its source, tested firmware and limitations. Use the steps below for your version.
 
-Before saving, require the preview to report that every predicate in one complete match group agrees with the panel's immutable device facts. A matching name alone is insufficient. Activation hard-checks that identity and rejects unsafe touchscreen grabs, but it does not preflight every live privilege route. After the controlled restart, the running capability-specific drivers probe their interfaces and authority when initialised or used; unavailable capabilities stay unavailable, and startup health determines whether the candidate remains active or rolls back. Never treat a successful import or activation as proof that every declared capability works.
+Before saving, require the check or preview to report that every predicate in one complete match group agrees with the panel's immutable device facts. A matching name alone is insufficient. Native activation hard-checks that identity and rejects unsafe touchscreen grabs, but it does not preflight every live privilege route. After the controlled restart, the running capability-specific drivers probe their interfaces and authority when initialised or used; unavailable capabilities stay unavailable, and startup health determines whether the candidate remains active or rolls back. Never treat a successful check, import or activation as proof that every declared capability works.
 
 ## Trying a community profile safely
 
-1. Open the panel's device page in Home Assistant, select **Visit**, then open **Profiles**. Export the active revision and make a current full panel backup. If you connect directly, use the panel's reported HTTP port (`http://<panel-ip>:8888/profiles` with the default port).
-2. Download and inspect the YAML. Confirm that its exact firmware and modification assumptions describe the panel in front of you.
-3. Paste or upload the YAML on **Profiles**, then validate it. Do not continue if the identity match is incomplete, a required compiled driver is missing or an unsafe input mapping is reported. Validation does not prove live hardware authority.
-4. Save the validated content as an inactive local revision. Saving still does not alter the running profile.
-5. Test and activate it only while somebody can see and touch the panel, following the [profile testing checklist](/reference/profiles/testing/). Activation is tied to the exact profile ID, revision and content hash.
-6. After restart, inspect the live capability results and confirm the active revision, expected controls and Home Assistant entities. An unavailable route must remain unavailable rather than being treated as successful. Exercise **Roll back** before relying on the profile unattended; failed startup health should return to the last-known-good revision automatically.
+**Released panel app 1.0**
 
-Returning to **Use automatic** selects only a bundled profile or the conservative Generic fallback. It will not automatically reactivate a community revision.
+1. Open the panel's device page in Home Assistant, select **Visit**, then open **Profile**. Export the active revision and make a current full panel backup. If you connect directly, use the panel's reported HTTP port (`http://<panel-ip>:8888/profiles` with the default port).
+2. Download and inspect the YAML. Confirm that its exact firmware and modification assumptions describe the panel in front of you.
+3. Use **Import** and **Validate YAML** on the **Profile** page. Do not continue if the identity match is incomplete, a required compiled driver is missing or an unsafe input mapping is reported. Validation does not prove live hardware authority.
+4. Use **Save revision** to store an inactive local revision. Saving leaves the running profile unchanged.
+5. Test and use **Activate** only while somebody can see and touch the panel, following the [profile testing checklist](/reference/profiles/testing/). Activation is tied to the exact profile ID, revision and content hash.
+6. After restart, inspect the live capability results and confirm the active revision, expected controls and Home Assistant entities. An unavailable route must remain unavailable rather than being treated as successful. Exercise **Rollback** before relying on the profile unattended. Failed startup health can return the panel to the last-known-good revision automatically.
+
+In the standalone 1.0 workflow, **Use automatic** returns the panel to bundled matching or Generic.
+
+**Panel Assistant 1.1 development builds with a compatible panel app**
+
+1. Make a current full panel backup and retain the exact active and candidate YAML. In Home Assistant, open **All panels** → **Profiles**. Choose the target under **Check on**, paste the inspected YAML into the editor and select **Check**. Apply the same identity, compatibility and input checks before saving.
+2. Select **Save profile** to store an independent profile in the library. If you edit a shared profile instead, saving can update the panels assigned to it.
+3. With someone physically present, use the **Try on** button that names the test panel. Confirm the running revision, capabilities and entities after the app returns.
+4. Under **Panel tools**, choose the panel, then open **Recovery**. A central assignment or default policy can override or prevent recovery. With someone still at the panel, verify that a recovery path is available and test it before relying on the profile unattended.
 
 ## Enabling the camera on a panel whose profile does not declare one
 

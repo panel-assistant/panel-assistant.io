@@ -22,7 +22,7 @@ The split is a security and maintenance boundary. An imported profile can select
 
 The foreground service resolves a profile once during startup, then supplies the same immutable result to sensors, hardware controllers, the HTTP UI and Panel Assistant entities. Profile activation is therefore restart-bound: hot-swapping selected fields would leave long-lived controllers, evdev listeners and Home Assistant entities disagreeing about the panel.
 
-The activation transaction is:
+The native panel activation transaction, as exposed by the released 1.0 standalone **Profile** page, is:
 
 1. Parse and validate untrusted YAML without changing runtime state.
 2. Show the exact candidate hash, compatibility result, match result, risks and diff from the active revision.
@@ -34,15 +34,17 @@ The activation transaction is:
 
 Note the ordering in step 4: the HTTP response is returned _before_ the restart, so the caller learns the outcome rather than losing the connection to it.
 
-The local UI remains available after profile failure, so a bad profile is recoverable over HTTP. When no installed panel-specific profile can run, ha-paneld normally resolves the bundled `generic.yaml` fallback. If that bundled fallback is itself missing or corrupt, a capability-empty emergency contract keeps the local recovery surface available without inventing hardware support.
+The panel app keeps local management available during profile failure. When no installed panel-specific profile can run, ha-paneld normally resolves the bundled `generic.yaml` fallback. If that bundled fallback is itself missing or corrupt, a capability-empty emergency contract keeps local management available without inventing hardware support.
+
+In the compatible Panel Assistant 1.1 development stack, Home Assistant holds the managed profile library. **Check** previews unsaved YAML on a selected panel. **Save profile** stores a library revision and can advance the revision followed by assigned panels. A panel override takes precedence over a shared type default. Delivery still goes through the panel's validation and restart-bound activation. **Recovery** is separate from the library, and a central assignment or default policy can override or prevent a recovery action.
 
 ## Sources and immutability
 
 Bundled revisions live in the APK and cannot be edited or deleted. Editing one creates a complete local fork, so a local file never depends on hidden mutable state in the bundled copy. The bundled files are in the ha-paneld repository under [`app/src/main/assets/device-profiles`](https://github.com/panel-assistant/android/tree/main/app/src/main/assets/device-profiles).
 
-Imported revisions are stored by stable profile ID and the lowercase SHA-256 of their exact YAML. Preview tokens bind import to the bytes that were inspected. Catalogue generations prevent a stale browser from overwriting or selecting a different revision after another administrator changes the catalogue.
+On the panel, imported revisions are stored by stable profile ID and the lowercase SHA-256 of their exact YAML. Preview tokens bind native import to the bytes that were inspected. Native catalogue generations prevent a stale operation from selecting a different revision after another administrator changes the catalogue.
 
-Profile selection is either automatic matching or an explicit pin to one immutable revision. Saving or importing never changes selection by itself.
+The panel resolves either an explicitly pinned revision or an automatic match. Saving an inactive revision to the panel does not change selection.
 
 ## Matching
 
@@ -83,7 +85,7 @@ The draft deliberately contains unknown/TODO values. Its purpose is to give a co
 
 ## Schema and compatibility
 
-The profile schema descriptor and driver catalogue are runtime-owned, typed contracts used by the parser, Profiles UI and public reference. Normal unknown fields fail validation, required driver and recipe IDs must exist in the running core, and schema 2 is the sole accepted document format. Stored schema-1 revisions can still be identified, exported and deleted, but cannot activate or serve as rollback targets.
+The profile schema descriptor and driver catalogue are runtime-owned, typed contracts used for validation. The standalone 1.0 **Profile** page exposes this information. In the 1.1 development editor, the selected panel supplies its schema and validates the YAML. Normal unknown fields fail validation, required driver and recipe IDs must exist in the running core, and schema 2 is the sole accepted document format. Stored schema-1 panel revisions can still be identified, exported and deleted, but cannot activate or serve as rollback targets.
 
 The profile's own content version is independent of the document schema. Installed profiles are revalidated after an app update, and an incompatible local revision cannot replace a healthy active profile.
 
