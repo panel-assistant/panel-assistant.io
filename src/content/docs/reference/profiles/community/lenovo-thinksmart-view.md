@@ -40,11 +40,11 @@ Lenovo lists camera and microphone hardware for ThinkSmart View configurations, 
 
 Follow the [community catalogue procedure](/reference/profiles/community/) to import [`community-lenovo-thinksmart-view-lineageos.yaml`](https://github.com/panel-assistant/android/blob/main/docs/profiles/unofficial/community-lenovo-thinksmart-view-lineageos.yaml), validate it and activate it while somebody is in front of the panel. After restart:
 
-1. Confirm that the Profiles page shows `Unofficial Lenovo ThinkSmart View (LineageOS)` as active and does not roll back to Generic.
+1. Confirm that the active profile is `Unofficial Lenovo ThinkSmart View (LineageOS)` and that the panel did not fall back to Generic.
 2. Turn **Screen** off from Home Assistant and confirm that Android sleeps fully.
 3. Turn **Screen** on from Home Assistant and confirm that the dashboard returns without a lock screen. If this fails, use a physical volume button to recover.
 4. Confirm that touch alone does not wake the panel, matching the original hardware test.
 5. Check that ambient-light and proximity values respond to physical changes.
-6. Exercise **Roll back** before relying on the profile unattended.
+6. With someone still at the panel, test the recovery path in the community procedure before relying on the profile unattended.
 
 The contributor's report covers steps 2 and 3 on the reported firmware, which is what `tested_firmware` records.

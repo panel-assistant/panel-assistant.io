@@ -1,6 +1,6 @@
 ---
 title: Runtime panel profiles
-description: How panel profiles describe a model of Android wall panel, and how to write, test and activate one from the panel's own web interface.
+description: How panel profiles describe a model of Android wall panel, and how to write, test and activate one.
 sidebar:
   label: Overview
   order: 0
@@ -12,7 +12,7 @@ This page is the practical authoring guide. See the [format and compatibility re
 
 The profiles bundled with the app live in the ha-paneld repository under [`app/src/main/assets/device-profiles`](https://github.com/panel-assistant/android/tree/main/app/src/main/assets/device-profiles).
 
-![The panel's Profile page showing a bundled revision's YAML in the editor, with review badges for package-disable recommendations, root paths and WebView artifact metadata, and the observed device facts below](/screenshots/ui-profile-dark.png)
+![The panel's Profile page in 1.0 showing a bundled revision's YAML in the editor, with review badges for package-disable recommendations, root paths and WebView artifact metadata, and the observed device facts below](/screenshots/ui-profile-dark.png)
 
 ## What a profile can do
 
@@ -24,32 +24,38 @@ Profiles also do not grant authority. A privileged driver remains unavailable un
 
 ## Quick start without a development environment
 
-You need only a profile-capable ha-paneld installation and a web browser. The Profiles page includes a YAML editor with validation feedback; exporting to a separate text editor is optional. You do not need Android Studio, Gradle, the Android SDK or a repository checkout.
+You need a profile-capable ha-paneld installation and a web browser. You do not need Android Studio, Gradle, the Android SDK or a repository checkout.
 
-1. Open the panel's device page in Home Assistant, select **Visit**, then open **Profiles**. If you connect directly, use the panel's reported HTTP port (`http://<panel-ip>:8888/profiles` with the default port).
-2. If ha-paneld already recognises the panel, export the exact active profile revision and use it as a reference. Bundled profiles are immutable, so the first edit creates a self-contained local fork rather than modifying the copy shipped with the app.
-3. If the panel uses **Generic**, download its passive device draft. The draft includes the panel fingerprint and explicit unknown/TODO values; it does not guess privileged hardware or run an active probe.
+**Released panel app 1.0:** use the panel’s standalone **Profile** page.
+
+1. Open the panel's device page in Home Assistant, select **Visit**, then open **Profile**. If you connect directly, use the panel's reported HTTP port (`http://<panel-ip>:8888/profiles` with the default port).
+2. If ha-paneld already recognises the panel, use **Export** to keep the exact active profile revision. Bundled profiles are immutable. **Fork** creates a self-contained local copy for editing.
+3. If the panel uses **Generic**, select **Generate device draft**. The draft includes the panel fingerprint and explicit unknown/TODO values. It does not guess privileged hardware or run an active probe.
 4. Give the profile a stable lowercase ID and version, complete its provenance and compatibility metadata, and begin with exact matching rules. Use the [example below](#examples) and the [format reference](/reference/profiles/format/).
-5. Import the YAML on the Profiles page. Import and validation are preview-only: they do not save or activate anything.
-6. Read every validation message and compare the candidate with the active profile. Pay particular attention to fingerprint matching, drivers, hardware paths, new or removed Home Assistant entities, and authority requirements.
-7. Save the validated candidate. Saving creates an immutable, inactive local revision. It still does not change the running panel.
-8. Test it in stages using the [testing checklist](/reference/profiles/testing/). Activate only while somebody can see and touch the panel if the profile changes screen, input, LED, relay, package or other privileged behaviour.
-9. Activation requires an explicit confirmation tied to the exact profile ID, revision and content hash. ha-paneld restarts its service so every controller receives the same resolved profile.
-10. After the restart, confirm that the Profiles page reports the expected revision as **active**, inspect capabilities and Home Assistant entities, and test rollback. If startup validation fails, ha-paneld returns to the **last-known-good** revision and reports the failed candidate as **auto-rolled-back**.
+5. Use **Import** and **Validate YAML** to preview the candidate. Review the fingerprint, driver and hardware paths, Home Assistant entity changes, and authority requirements.
+6. Select **Save revision** to store an immutable, inactive local revision.
+7. Follow the [testing checklist](/reference/profiles/testing/). Keep someone physically present for changes to screen, input, LED, relay, package or other privileged behaviour. **Activate** requires confirmation of the exact revision and restarts the panel app.
+8. After restart, confirm the expected active revision, capabilities and Home Assistant entities, and test **Rollback**. A failed activation can return the panel to its last-known-good revision.
 
-Keep the exported YAML as the exchangeable source. A screenshot of a green Profiles page is useful evidence, but it is not a substitute for the file, its provenance or the staged hardware results.
+**Panel Assistant 1.1 development builds with a compatible panel app:** open **All panels** → **Profiles** in Home Assistant. The compatible 1.1 panel app directs older integrations to guidance in the embedded page.
+
+1. Paste the YAML into the editor. Under **Check on**, choose the target panel, then select **Check**. Review the panel's validation and comparison before saving. This check leaves both the library and the running panel unchanged.
+2. Select **Save profile** to store the revision in Home Assistant. A new independent profile needs an assignment before a panel uses it. Saving an update to a shared profile can update its assigned panels automatically, including offline panels when they reconnect.
+3. With someone physically present, use the **Try on** button that names the selected panel to test an independent profile. Check the running revision and capabilities after the app returns. Choose the panel under **Panel tools**, then open **Recovery** to review the available actions. A central assignment or default policy can override or prevent a recovery action.
+
+Keep the exported YAML as the exchangeable source, along with its provenance and staged hardware results.
 
 ## Examples
 
-The [`minimal-community.yaml`](https://github.com/panel-assistant/android/blob/main/docs/profiles/examples/minimal-community.yaml) example uses the public schema accepted by the Profiles page. It is teaching material, not a claim that the fictional hardware exists. It is a conservative, standard-Android starting point that enables no vendor protocol, root/helper path, relay, evdev input, update artifact, package desired state or provisioning recipe.
+The [`minimal-community.yaml`](https://github.com/panel-assistant/android/blob/main/docs/profiles/examples/minimal-community.yaml) example uses the public profile schema. It is teaching material, not a claim that the fictional hardware exists. It is a conservative, standard-Android starting point that enables no vendor protocol, root/helper path, relay, evdev input, update artifact, package desired state or provisioning recipe.
 
-Import the example through **Profiles**, review the validation preview and save it only as an inactive local revision. Change the ID, provenance, exact fingerprint, tested firmware and limitations before using it as the basis for a real panel. An imported match is preview evidence only; local and community profiles are never selected automatically.
+Change the ID, provenance, exact fingerprint, tested firmware and limitations before checking it on a real panel. For testing, save as an inactive revision in the 1.0 **Profile** page or an independent profile in the 1.1 development **Profiles** editor. A match alone does not assign a community profile.
 
 For complete production examples, export one of the immutable bundled profiles from a running panel, or read the [bundled YAML files](https://github.com/panel-assistant/android/tree/main/app/src/main/assets/device-profiles). Those profiles exercise the same schema but may select privileged compiled drivers and core-owned artifacts that should not be copied without hardware evidence.
 
 ## The profile lifecycle
 
-ha-paneld treats profile content as immutable revisions rather than an editable live settings object. This makes comparisons reproducible and prevents a changed upload from being activated under an earlier preview.
+ha-paneld treats profile content as immutable revisions rather than an editable live settings object. The lifecycle below describes the panel’s native catalogue and startup state, including the released 1.0 standalone workflow.
 
 - **Bundled**: shipped with ha-paneld and immutable. A bundled profile can be exported or forked.
 - **Local inactive revision**: imported or created on this panel, validated and saved, but not used by running controllers.
@@ -70,7 +76,7 @@ Deleting an inactive local revision does not change the active panel. An active 
 
 That makes Generic the right place to begin community profiling:
 
-1. Download the **device draft** from the Profiles page. It captures the exact build model, build device and product-version evidence available to ha-paneld and selected passive observations. Review the separate bounded, sanitised passive report on the Profiles page before sharing your evidence.
+1. In the released 1.0 **Profile** page, use **Generate device draft** to capture the exact build model, build device and product-version evidence available to ha-paneld and selected passive observations. Review the separate bounded, sanitised passive report before sharing your evidence.
 2. Redact and review before sharing. The generated report is designed for support, but the author remains responsible for removing panel names, addresses, Home Assistant details, credentials and dashboard content.
 3. Add identity and provenance first. Use a stable lowercase ID with an author/organisation prefix, such as `org.example.wallpanel-x1`, plus an initial profile version, author/source/licence information, a maturity level, the tested firmware range and known limitations.
 4. Add narrow, exact fingerprint rules. A vendor model or product-version prefix is usually safer than a broad SoC alias such as `px30`, `rk3326`, `rk3566` or `rk3576`, which unrelated panels may share.
@@ -92,9 +98,9 @@ Prefer exact product identity in this order:
 
 Assign each exact group a higher branch priority than its broad fallback. ha-paneld compares the matched group priority first, then the profile-level priority; an exact bundled tie fails closed to Generic. Priorities reproduce deliberate branch order, but they are not a substitute for a narrow fingerprint.
 
-Community and imported revisions never participate in automatic selection, even when their match is exact. Matching is preview evidence that helps the administrator decide whether the file describes this panel. A local revision can override bundled detection only through an explicit activation, after which the panel pins its exact profile ID, revision and hash. A later import therefore cannot change the running result implicitly.
+Community and imported revisions never participate in the panel’s native automatic matching, even when their match is exact. A match helps the administrator assess the file. In the standalone workflow only explicit activation pins the exact local revision and hash. A managed panel instead follows its assigned library profile or the applicable shared default.
 
-Use a named core-owned strategy field for a supported difference within one hardware family, such as a product label or density rule. The format does not contain a general expression language or arbitrary variant patching. Proximity scale, polarity and binary/ranged behaviour are deliberately not profile strategies: the runtime learns them from live evidence. Use separate profiles when the available named strategies cannot describe a genuine acquisition, driver, privilege-boundary or recovery difference.
+Use a named core-owned strategy field for a supported difference within one hardware family, such as a product label or density rule. The format does not contain a general expression language or arbitrary variant patching. Proximity scale, polarity and binary/ranged behaviour are deliberately not profile strategies. A profile can carry measured calibration in `sensors.proximity_calibration`, subject to the runtime’s live-source checks. Use separate profiles when the available named strategies cannot describe a genuine acquisition, driver, privilege-boundary or recovery difference.
 
 ## Authority: standard Android and privileged routes
 
@@ -114,7 +120,7 @@ Do not recommend rooting a device that was supplied unrooted merely to satisfy a
 
 Profile content versions and document schema versions solve different problems. Increment the profile version when the hardware knowledge or behaviour changes. The schema version changes only when ha-paneld changes the document language.
 
-Before saving an update, compare it with the active revision and read the compatibility report. A ha-paneld update also revalidates installed profiles before use. A file that requires a newer core, an unavailable driver or an unsupported future schema remains installed but cannot become active; the current last-known-good profile continues to run.
+Before saving an update, compare it with the active revision and read the compatibility report. For a shared profile in the 1.1 development editor, check the change before saving because assigned panels can follow the new revision automatically. A ha-paneld update revalidates installed profiles before use. A file that requires a newer core, an unavailable driver or an unsupported future schema cannot become active.
 
 Treat a change to matching, a privileged driver, a path, firmware variant, package desired state, recipe selection or core-owned update artifact as behaviourally significant even when the YAML diff is small. Repeat the relevant testing stages and bump the profile version.
 
