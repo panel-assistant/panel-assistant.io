@@ -39,7 +39,7 @@ ownerReports:
         outcome: fails
         notes: Fungerte som en binær Android-sensor med profilen for første generasjon av NSPanel Pro. Etter at 1.0.6 flyttet begge enhetene til Gen2-profilen, kunne den lagrede kalibreringen ikke lenger brukes, og det veiledede oppsettet lot seg ikke fullføre. Råverdien i /sys/class/st_psensor/psensor_value endrer seg med avstanden.
     limitations:
-      - Sonoffs egen panelapp fjernet tilgjengelighetstjenesten til Panel Assistant da den startet. Eieren lar derfor Sonoff-appen være deaktivert.
+      - Da Sonoffs egen panelapp startet, fjernet den tjenesten Panel Assistant bruker for tilgjengelighet. Eieren lar derfor Sonoff-appen være deaktivert.
 sidebar:
   label: NSPanel Pro Gen2 86
   order: 3
