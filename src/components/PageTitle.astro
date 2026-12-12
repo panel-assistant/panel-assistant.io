@@ -11,7 +11,7 @@ import OwnerReports from './OwnerReports.astro';
 import { panelIdentity } from '../product-images/gallery.mjs';
 import '../product-images/gallery.css';
 
-const { entry } = Astro.locals.starlightRoute;
+const { entry, lang } = Astro.locals.starlightRoute;
 const identity = entry.data.panelIndex ? null : panelIdentity(entry.id);
 const isPanel = identity !== null || entry.id.startsWith('hardware/panels/');
 // Every brand and product name that leads to this page, with how each differs.
@@ -87,7 +87,9 @@ const brands = new Set(names.map((n: { brand: string }) => n.brand)).size;
 )}
 {evidence && (
   <div class="confidence-line">
-    <span class="confidence-heading">Confidence</span>
+    <span class="confidence-heading" lang={lang}>
+      {Astro.locals.t('confidence.title')}
+    </span>
     <ConfidenceBar data={entry.data} wide open />
   </div>
 )}
