@@ -4,7 +4,7 @@ description: Kommentierter Überblick über Schema-2-Panelprofile mit den Validi
 sourceCommit: 1969c9acf0faa42c05410c5b96af34f9e6b10eb4
 ---
 
-Panelprofile zur Laufzeit sind YAML-Dokumente mit einem geschlossenen, versionierten Schema. Eine maschinenlesbare Bearbeitungsbeschreibung und ein Treiberkatalog sind auf der Profilseite eines profilfähigen Panels verfügbar; diese Seite ist ein kommentierter Überblick. Verwende für sämtliche Felder und Treiberbegriffe deines installierten Builds die Profilseite. Sie erklärt Dokumentmodell und Kompatibilitätsregeln, ersetzt aber nicht die Validierung durch die Zielversion von ha-paneld.
+Panelprofile zur Laufzeit sind YAML-Dokumente mit einem geschlossenen, versionierten Schema. Diese Seite bietet einen kommentierten Überblick. Die laufende Panel-App stellt die maschinenlesbare Schemabeschreibung für den Editor und den Treiberkatalog bereit. Verwende in der veröffentlichten Panel-App 1.0 die eigenständige Seite **Profil**. Wähle im kompatiblen Entwicklungsstand von Panel Assistant 1.1 unter **Alle Panels** → **Profile** bei **Prüfen auf** ein Panel. Der Editor verwendet das Schema dieses Panels, und **Prüfen** validiert das YAML auf diesem Panel.
 
 ## Dokumentmodell
 
@@ -31,7 +31,7 @@ Unbekannte Felder sind Fehler. Das fängt Tippfehler ab, die sonst unbemerkt ein
 
 Doppelte YAML-Schlüssel, Aliase und rekursive Schlüssel sind Fehler. Genau ein YAML-Dokument ist erlaubt. YAML-Tags können keine Anwendungs- oder Java-Objekte konstruieren, und Profile dürfen keine Prädikate mit regulären Ausdrücken enthalten. Der Loader akzeptiert höchstens 20 Verschachtelungsebenen, 20.000 Parserereignisse, 512 Einträge in einer einzelnen Zuordnung oder Liste und 16.384 Zeichen in einer einzelnen Zeichenfolge. Halte Dokumente einfach und explizit, auch wenn ein YAML-Editor aufwendigere Syntax unterstützt.
 
-Jede YAML-Revision ist auf 128 KiB begrenzt. Der lokal importierte Katalog ist außerdem auf insgesamt 128 Revisionen, 16 Revisionen pro Profil-ID und 4 MiB YAML begrenzt. Exportiere und lösche veraltete inaktive Revisionen, bevor du weitere speicherst; aktive, ausstehende und zuletzt funktionierende Revisionen bleiben geschützt. Diese Grenzen verhindern, dass der Austausch von Profilen den Panelspeicher erschöpft oder beim Start einen unbegrenzten Katalog parsen lässt.
+Jede YAML-Revision ist auf 128 KiB begrenzt. Der importierte Katalog jedes einzelnen Panels ist von der Home-Assistant-Bibliothek getrennt und auf insgesamt 128 Revisionen, 16 Revisionen pro Profil-ID und 4 MiB YAML begrenzt. Exportiere und lösche veraltete inaktive lokale Revisionen, bevor du weitere speicherst. Aktive, ausstehende und zuletzt funktionierende Revisionen bleiben geschützt. Diese Grenzen verhindern, dass der Austausch von Profilen den Panelspeicher erschöpft oder beim Start einen unbegrenzten Katalog parsen lässt.
 
 Erforderliche Felder dürfen nicht null sein. Bei optionalen Feldern behandelt der aktuelle Leser null im Allgemeinen wie Fehlen; Autoren sollten unbekannte Werte aber auslassen, um die Absicht klarzuhalten. Leere Zeichenfolgen, Listen/Zuordnungen, Nullen und false sind echte Werte und können sich vom Auslassen oder einem dokumentierten Standard unterscheiden.
 
@@ -91,7 +91,7 @@ Die Schemaversion gehört ha-paneld. Autoren dürfen sie nicht erhöhen, um ihr 
 
 ### `soc`
 
-`soc_class` bleibt die erforderliche grobe Familienbezeichnung. Der optionale strukturierte Block hält Fakten fest, die Android im Allgemeinen nicht zuverlässig erkennen kann, etwa ob ein nominelles Vierkernpanel Cortex-A35- oder Cortex-A55-Kerne verwendet. Diese Werte erscheinen auf Dashboard und Profilseite, fehlen aber im knappen öffentlichen `/diag`-Bericht. Ergänze nur durch öffentliche Quellen oder Hardwarebelege gestützte Fakten; lasse Unbekanntes aus, statt zu raten.
+`soc_class` bleibt die erforderliche grobe Familienbezeichnung. Der optionale strukturierte Block hält Fakten fest, die Android im Allgemeinen nicht zuverlässig erkennen kann, etwa ob ein nominelles Vierkernpanel Cortex-A35- oder Cortex-A55-Kerne verwendet. Das Dashboard des Panels und die Seite **Profil** der veröffentlichten App 1.0 können diese Werte anzeigen. Sie fehlen im knappen öffentlichen `/diag`-Bericht. Ergänze nur durch öffentliche Quellen oder Hardwarebelege gestützte Fakten; lasse Unbekanntes aus, statt zu raten.
 
 | Feld                           | Vorkommen                               | Typ und Validierung                                                                                                                                                                               |
 | ------------------------------ | --------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -154,7 +154,7 @@ Die Schemaversion gehört ha-paneld. Autoren dürfen sie nicht erhöhen, um ihr 
 | `identity.model`                | Optional; standardmäßig nicht vorhanden | Nicht leere und nicht ausschließlich aus Leerraum bestehende Zeichenfolge, 1 bis 100 Zeichen, ohne C0- oder DEL-Steuerzeichen; bei Fehlen zur Laufzeit abgeleitet.                                         |
 | `identity.model_label_strategy` | Optional; Standardwert `display-name`   | `display-name` oder `nspanel-product-version`.                                                                                                                                                             |
 
-Eine gespeicherte Schema-2-Revision darf `proximity_near_below`, `proximity_near_raw`, `proximity_far_raw` oder `proximity_graded_strategy` enthalten. Der Loader akzeptiert diese stillgelegten Schlüssel nur als Kompatibilitätsreste: Beim Laden werden sie ignoriert, beim Serialisieren eines Profildokuments ausgelassen. Der Export einer unveränderlichen gespeicherten Revision bewahrt ihre ursprünglichen Bytes. Die Laufzeit verwendet kalibrierte Sensorprofil-Standardwerte oder die gespeicherte geführte Einrichtung und prüft die aktive Quelle vor der Meldung normalisierter Werte.
+Eine gespeicherte Schema-2-Revision darf `proximity_near_below`, `proximity_near_raw`, `proximity_far_raw` oder `proximity_graded_strategy` enthalten. Der Loader akzeptiert diese stillgelegten Schlüssel nur als Kompatibilitätsreste: Beim Laden werden sie ignoriert, beim Serialisieren eines Profildokuments ausgelassen. Der Export einer unveränderlichen gespeicherten Revision bewahrt ihre ursprünglichen Bytes. Das separate Feld `sensors.proximity_calibration` kann gemessene Kalibrierungswerte als Standard für geeignete aktive Sensorquellen vorgeben. Die Laufzeit prüft die Quelle, bevor sie normalisierte Werte meldet, und kann die in der geführten Einrichtung gespeicherte Kalibrierung verwenden.
 
 ### `input`, `cpu` und `display`
 
@@ -176,7 +176,7 @@ Eine gespeicherte Schema-2-Revision darf `proximity_near_below`, `proximity_near
 | `provisioning.access`                         | Optional; Standardwert `{}`                | Zuordnung von Zugriffsempfehlungen.                                                                                                                                                                       |
 | `provisioning.access.shizuku`                 | Stillgelegtes Kompatibilitätsfeld          | Alte Werte werden akzeptiert und ignoriert. Sie stellen keinen Laufzeit-Zugangsweg bereit.                                                                                                                |
 | `provisioning.software`                       | Optional; Standardwert `{}`                | Zuordnung einer vom Core verwalteten Softwarerichtlinie.                                                                                                                                                  |
-| `provisioning.software.webview.artifact`      | Optional; standardmäßig nicht vorhanden    | Vom Core verwaltete ID `lineageos-138-arm`, `lineageos-150-arm` oder `lineageos-150-arm64`. Ein Profil kann weder URL noch Version oder Signierer-Hash bereitstellen.                                     |
+| `provisioning.software.webview.artifact`      | Optional; standardmäßig nicht vorhanden    | Vom Core verwaltete ID aus der folgenden Tabelle. Ein Profil kann weder URL noch Version oder Signierer-Hash bereitstellen.                                                                               |
 | `provisioning.software.companion.max_version` | Optional; standardmäßig nicht vorhanden    | Punktgetrennte Veröffentlichungsversion mit derselben Syntax und 64-Zeichen-Grenze wie `requires.min_core_version`.                                                                                       |
 | `provisioning.display.density`                | Optional; standardmäßig nicht vorhanden    | Ganzzahl 80 bis 640 dpi oder die benannte Strategie `nspanel-variant`.                                                                                                                                    |
 | `provisioning.display.font_scale`             | Optional; standardmäßig nicht vorhanden    | Endliche Zahl von 0.5 bis 1.5.                                                                                                                                                                            |
@@ -189,13 +189,14 @@ Eine gespeicherte Schema-2-Revision darf `proximity_near_below`, `proximity_near
 | `provisioning.recipes`                        | Optional; Standardwert `[]`                | Liste mit höchstens 32 vom Core verwalteten Rezeptauswahlen.                                                                                                                                              |
 | `provisioning.recipes[].id`                   | Pro Eintrag erforderlich                   | Eindeutige registrierte ID. Schema 2 kennt `nspanel-pro.watchdog-e2big-repair` und `tpa10.vendor-stack-minimize`. Rezepteinträge dürfen keine Argumente, Befehle, URLs oder Ablaufdefinitionen enthalten. |
 
-Die drei WebView-IDs verweisen auf folgende vom Core verwaltete Builds und Kompatibilitätsmetadaten:
+Die folgenden WebView-IDs verweisen auf folgende vom Core verwaltete Builds und Kompatibilitätsmetadaten:
 
 | Artefakt-ID           | Vom Core verwalteter Build                                                                               |
 | --------------------- | -------------------------------------------------------------------------------------------------------- |
 | `lineageos-138-arm`   | LineageOS System WebView `138.0.7204.63`; ARM ABIs `armeabi-v7a` und `arm64-v8a`; Android 8–9.           |
 | `lineageos-150-arm`   | LineageOS System WebView `150.0.7871.63`; ARM ABI `armeabi-v7a`; Android 10 oder neuer.                  |
 | `lineageos-150-arm64` | LineageOS System WebView `150.0.7871.63`; ARM ABIs `armeabi-v7a` und `arm64-v8a`; Android 10 oder neuer. |
+| `lineageos-156-arm`   | LineageOS System WebView `156.0.8078.47`; ARM ABI `armeabi-v7a`; Android 10 oder neuer.                  |
 
 Das WebView-Artefaktfeld wählt einen Build, dessen Download, Prüfsumme, Paket, Version und Signierer in den Core einkompiliert sind. Ein aus Home Assistant gestartetes Panel-App-Update kann auch ein kompatibles WebView installieren. Bleibt dieses Update unvollständig, verwende seine Update-Reparatur für einen erneuten Versuch. Das Importieren oder Aktivieren eines Profils startet kein Update. Siehe [WebView aktualisieren](/de/hardware/guides/update-the-webview/).
 
@@ -228,18 +229,18 @@ Jeder durch ausgefüllte Felder ausgewählte Treiber muss in `requires.drivers` 
 
 ### Syntax- und Speichergrenzen
 
-| Bereich                       | Grenze                                            |
-| ----------------------------- | ------------------------------------------------- |
-| Eine rohe YAML-Revision       | 128 KiB UTF-8-Bytes.                              |
-| YAML-Dokumentanzahl           | Genau eines; leere Eingabe ist ungültig.          |
-| YAML-Aliase                   | Null.                                             |
-| Verschachtelung               | Höchstens 20 Sammlungsebenen.                     |
-| Parserarbeit                  | Höchstens 20.000 Parserereignisse.                |
-| Einzelne Zuordnung oder Liste | Höchstens 512 Einträge vor engeren Feldgrenzen.   |
-| Einzelne Zeichenfolge         | Höchstens 16.384 Zeichen vor engeren Feldgrenzen. |
-| Importierter Katalog          | Höchstens 128 zugelassene Revisionen.             |
-| Eine importierte Profil-ID    | Höchstens 16 zugelassene Revisionen.              |
-| Importierter YAML-Speicher    | Insgesamt höchstens 4 MiB.                        |
+| Bereich                                    | Grenze                                            |
+| ------------------------------------------ | ------------------------------------------------- |
+| Eine rohe YAML-Revision                    | 128 KiB UTF-8-Bytes.                              |
+| YAML-Dokumentanzahl                        | Genau eines; leere Eingabe ist ungültig.          |
+| YAML-Aliase                                | Null.                                             |
+| Verschachtelung                            | Höchstens 20 Sammlungsebenen.                     |
+| Parserarbeit                               | Höchstens 20.000 Parserereignisse.                |
+| Einzelne Zuordnung oder Liste              | Höchstens 512 Einträge vor engeren Feldgrenzen.   |
+| Einzelne Zeichenfolge                      | Höchstens 16.384 Zeichen vor engeren Feldgrenzen. |
+| Importierter Katalog des Panels            | Höchstens 128 zugelassene Revisionen.             |
+| Eine importierte Profil-ID auf einem Panel | Höchstens 16 zugelassene Revisionen.              |
+| Importierter YAML-Speicher eines Panels    | Insgesamt höchstens 4 MiB.                        |
 
 ## Anforderungen
 
@@ -296,7 +297,7 @@ ha-paneld behandelt Kompatibilitätsfehler als Probleme inaktiver Profile, nicht
 - Ein Aktivierungsfehler kehrt zur zuletzt funktionierenden Revision zurück.
 - Kann kein panelspezifisches Profil ausgeführt werden, startet ha-paneld mit dem konservativen Verhalten des mitgelieferten `generic.yaml`. Fehlt auch dieser Rückfall oder ist er beschädigt, hält ein Notfallvertrag ohne Fähigkeiten die lokale Verwaltungsoberfläche verfügbar, ohne Panelhardware zu behaupten.
 
-Inhaltshashes und separat veröffentlichte Signaturen beantworten verschiedene Fragen. Der Revisionshash von ha-paneld bindet Speichern und Aktivieren an die geprüften Bytes. Eine externe Signatur kann den Herausgeber identifizieren helfen, ist aber kein vom Profillader interpretiertes Berechtigungssignal. Keines von beiden gewährt Root oder die Erlaubnis, Validierung und Bestätigung zu umgehen.
+Inhaltshashes und separat veröffentlichte Signaturen beantworten verschiedene Fragen. Bei der panelinternen Aktivierung identifiziert der Revisionshash genau das YAML, das gespeichert und ausgewählt wurde. Eine externe Signatur kann den Herausgeber identifizieren helfen, ist aber kein vom Profillader interpretiertes Berechtigungssignal. Keines von beiden gewährt Root oder die Erlaubnis, Validierung und Bestätigung zu umgehen.
 
 ## Vorrang beim Abgleich
 

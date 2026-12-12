@@ -30,7 +30,7 @@ Si ejecutas el script desde un contenedor que se comunica con un servicio Docker
 
 ## Devcontainer
 
-[`.devcontainer/`](https://github.com/panel-assistant/android/tree/main/.devcontainer) fija las mismas herramientas Android para VS Code, así que el SDK y el NDK nunca se instalan en tu equipo. Abre el repositorio en VS Code, elige **Reabrir en contenedor** y ejecuta los comandos Gradle anteriores. El JDK del devcontainer es posterior a JDK 17, así que considera la compilación con JDK 17 como referencia para el comportamiento relacionado con la versión de Java.
+[`.devcontainer/`](https://github.com/panel-assistant/android/tree/main/.devcontainer) fija las mismas herramientas Android para VS Code, así que el SDK y el NDK nunca se instalan en tu equipo. Abre el repositorio en VS Code, elige **Reopen in Container** (Reabrir en contenedor) y ejecuta los comandos Gradle anteriores. El devcontainer de la rama main de la app publicada usa JDK 23. En la rama de desarrollo 1.1, el devcontainer usa JDK 17, la misma versión que usa su integración continua.
 
 ## El auxiliar root
 

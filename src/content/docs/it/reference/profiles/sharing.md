@@ -57,9 +57,10 @@ Esamina un profilo come una configurazione con conseguenze sull'hardware:
 - esamina ogni driver e ogni requisito di autorizzazione;
 - esamina i percorsi del filesystem/dei dispositivi, le raccomandazioni sui pacchetti e gli ID degli artefatti di aggiornamento gestiti dal core;
 - verifica autore/sorgente/licenza e l'hash del file ottenuto da chi lo pubblica;
-- importa e convalida sul pannello di destinazione prima di salvare;
-- confronta con la revisione attiva e attiva solo l'esatto hash esaminato;
-- conserva una revisione dal funzionamento accertato a cui poter tornare.
+- visualizza l’anteprima sul pannello di destinazione, convalida il profilo e confrontalo con la revisione attiva prima di salvare o assegnare;
+- nella pagina **Profilo** della versione 1.0 rilasciata, salva in locale e attiva soltanto la revisione esatta che hai esaminato;
+- nello stack compatibile di sviluppo di Panel Assistant 1.1, apri **Tutti i pannelli** → **Profili**, scegli il pannello di destinazione in **Verifica su** e seleziona **Verifica**. **Salva profilo** archivia il contenuto nella libreria. Salvare un aggiornamento a un profilo condiviso può aggiornare automaticamente i pannelli a cui è assegnato, compresi quelli offline quando si riconnettono. Per la prima prova con qualcuno fisicamente presente, usa un profilo indipendente e assegnalo esplicitamente a un solo pannello;
+- conserva una revisione dal funzionamento accertato a cui poter tornare e assicurati che l’assegnazione o il profilo predefinito di un pannello gestito consentano il ripristino desiderato.
 
 Una firma pubblicata separatamente dall'autore può aiutare a stabilire l'origine, ma ha-paneld non la interpreta come fonte di autorizzazione e questa non aggira la convalida, le verifiche delle autorizzazioni in tempo reale o la conferma di attivazione. L'assenza di firma non significa necessariamente che un profilo sia dannoso e la presenza di una firma non significa che sia adatto al tuo hardware specifico.
 

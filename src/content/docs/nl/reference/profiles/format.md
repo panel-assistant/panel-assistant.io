@@ -4,7 +4,7 @@ description: Een toegelicht overzicht van schema-2-paneelprofielen, met de valid
 sourceCommit: 1969c9acf0faa42c05410c5b96af34f9e6b10eb4
 ---
 
-Runtime-paneelprofielen zijn YAML-documenten met een gesloten schema met versienummer. Op de pagina Profielen van een paneel dat profielen ondersteunt zijn een machineleesbare auteursdescriptor en drivercatalogus beschikbaar; deze pagina biedt een toegelicht overzicht. Gebruik de pagina Profielen voor de volledige velden en drivervocabulaire van de geïnstalleerde build. Deze pagina beschrijft het documentmodel en de compatibiliteitsregels, maar vervangt validatie door de beoogde ha-paneld-versie niet.
+Runtime-paneelprofielen zijn YAML-documenten met een gesloten schema met versienummer. Op deze pagina vind je een toegelicht overzicht. De draaiende paneel-app beheert de machineleesbare beschrijving van het schema en de drivercatalogus. Gebruik met de uitgebrachte paneel-app 1.0 de zelfstandige pagina **Profiel**. Kies met de compatibele Panel Assistant 1.1-ontwikkelversies een paneel onder **Controleren op** in **Alle panelen** → **Profielen**. De editor gebruikt het schema van dat paneel en met **Controleren** valideer je de YAML op dat paneel.
 
 ## Documentmodel
 
@@ -31,7 +31,7 @@ Onbekende velden zijn fouten. Zo worden spelfouten gevonden die anders ongemerkt
 
 Dubbele YAML-sleutels, aliassen en recursieve sleutels zijn fouten. Er is precies één YAML-document toegestaan. YAML-tags kunnen geen applicatie- of Java-objecten aanmaken en profielen kunnen geen predicaten met reguliere expressies bevatten. De lader accepteert maximaal 20 nestniveaus, 20.000 parsergebeurtenissen, 512 vermeldingen in één map of lijst en 16.384 tekens in één tekenreeks. Houd documenten eenvoudig en expliciet, ook als een YAML-editor uitgebreidere syntaxis ondersteunt.
 
-Elke YAML-revisie is beperkt tot 128 KiB. De lokaal geïmporteerde catalogus is ook begrensd: 128 revisies in totaal, 16 revisies voor één profiel-ID en 4 MiB aan YAML. Exporteer en verwijder verouderde inactieve revisies voordat je meer opslaat; actieve, wachtende en laatst werkende revisies blijven beschermd. Deze grenzen voorkomen dat het uitwisselen van profielen de paneelopslag uitput of bij het opstarten een onbegrensde catalogus moet worden geparseerd.
+Elke YAML-revisie is beperkt tot 128 KiB. De geïmporteerde catalogus op elk paneel is gescheiden van de Home Assistant-bibliotheek en is beperkt tot 128 revisies in totaal, 16 revisies per profiel-ID en 4 MiB aan YAML. Exporteer en verwijder verouderde inactieve lokale revisies voordat je meer opslaat. Actieve, wachtende en laatst bekende werkende revisies blijven beschermd. Deze grenzen voorkomen dat uitgewisselde profielen de opslag van het paneel uitputten of dat bij het opstarten een catalogus zonder bovengrens wordt verwerkt.
 
 Verplichte velden mogen niet null zijn. Bij optionele velden behandelt de huidige lezer null doorgaans als afwezig, maar auteurs moeten onbekende waarden weglaten om hun bedoeling duidelijk te houden. Lege tekenreeksen, lege lijsten/maps, nullen en false zijn echte waarden en kunnen verschillen van weglaten of een gedocumenteerde standaardwaarde.
 
@@ -91,7 +91,7 @@ De schemaversie is van ha-paneld. Auteurs mogen die niet verhogen om hun eigen p
 
 ### `soc`
 
-`soc_class` blijft het verplichte brede familielabel. Het optionele gestructureerde blok legt feiten vast die Android doorgaans niet betrouwbaar kan bepalen, zoals of een nominaal quad-corepaneel Cortex-A35- of Cortex-A55-kernen gebruikt. Deze waarden verschijnen op het Dashboard en de pagina Profielen, maar worden weggelaten uit het beknopte openbare `/diag`-rapport. Voeg alleen feiten toe die worden ondersteund door een openbare bron of hardwarebewijs; laat onbekende velden weg in plaats van te gokken.
+`soc_class` blijft het verplichte brede familielabel. Het optionele gestructureerde blok legt feiten vast die Android doorgaans niet betrouwbaar kan achterhalen, bijvoorbeeld of een nominaal vierkernpaneel Cortex-A35- of Cortex-A55-kernen heeft. Het Dashboard van het paneel en de pagina **Profiel** in de uitgebrachte paneel-app 1.0 kunnen deze gegevens tonen. Het beknopte openbare `/diag`-rapport laat ze weg. Voeg alleen feiten toe die door een openbare bron of hardwarebewijs worden onderbouwd. Laat onbekende velden weg.
 
 | Veld                           | Aanwezigheid                    | Type en validatie                                                                                                                                                                  |
 | ------------------------------ | ------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -154,7 +154,7 @@ De schemaversie is van ha-paneld. Auteurs mogen die niet verhogen om hun eigen p
 | `identity.model`                | Optioneel; standaard afwezig        | Niet-lege tekenreeks, 1 tot 100 tekens, zonder C0- of DEL-besturingstekens; afwezig betekent afleiden tijdens uitvoering. Waarden mogen niet uitsluitend uit witruimte bestaan.                                 |
 | `identity.model_label_strategy` | Optioneel; standaard `display-name` | `display-name` of `nspanel-product-version`.                                                                                                                                                                    |
 
-Een opgeslagen schema-2-revisie kan `proximity_near_below`, `proximity_near_raw`, `proximity_far_raw` of `proximity_graded_strategy` bevatten. De lader accepteert deze vervallen sleutels alleen als compatibiliteitsmarkeringen: ze worden bij het laden genegeerd en bij serialisatie van een profieldocument weggelaten. Bij export van een onveranderlijke opgeslagen revisie blijven de oorspronkelijke bytes behouden. De runtime gebruikt gekalibreerde sensorprofielstandaarden of opgeslagen begeleide instellingen en controleert de werkelijke bron voordat genormaliseerde waarden worden gerapporteerd.
+Een opgeslagen schema-2-revisie kan `proximity_near_below`, `proximity_near_raw`, `proximity_far_raw` of `proximity_graded_strategy` bevatten. Deze vervallen sleutels worden voor compatibiliteit nog geaccepteerd, maar de app negeert ze bij het laden en laat ze weg bij het serialiseren van een profieldocument. Bij het exporteren van een onveranderlijke opgeslagen revisie blijven de oorspronkelijke bytes behouden. Het afzonderlijke veld `sensors.proximity_calibration` kan gemeten standaardwaarden voor de kalibratie leveren voor geschikte actieve bronnen. De runtime controleert de bron vóór hij genormaliseerde waarden rapporteert en kan de kalibratie uit de begeleide configuratie gebruiken.
 
 ### `input`, `cpu` en `display`
 
@@ -176,7 +176,7 @@ Een opgeslagen schema-2-revisie kan `proximity_near_below`, `proximity_near_raw`
 | `provisioning.access`                         | Optioneel; standaard `{}`            | Mapping voor toegangsaanbevelingen.                                                                                                                                                                      |
 | `provisioning.access.shizuku`                 | Afgeschaft compatibiliteitsveld      | Oude waarden worden geaccepteerd en genegeerd. Ze bieden geen toegangsroute tijdens uitvoering.                                                                                                          |
 | `provisioning.software`                       | Optioneel; standaard `{}`            | Mapping voor softwarebeleid van de kern.                                                                                                                                                                 |
-| `provisioning.software.webview.artifact`      | Optioneel; standaard afwezig         | ID van de kern `lineageos-138-arm`, `lineageos-150-arm` of `lineageos-150-arm64`. Een profiel kan de URL, versie of ondertekenaarhash niet opgeven.                                                      |
+| `provisioning.software.webview.artifact`      | Optioneel; standaard afwezig         | Een door de kern beheerd ID uit de tabel hieronder. Een profiel kan de URL, versie of ondertekenaarhash niet opgeven.                                                                                    |
 | `provisioning.software.companion.max_version` | Optioneel; standaard afwezig         | Releaseversie met punten met dezelfde syntaxis en limiet van 64 tekens als `requires.min_core_version`.                                                                                                  |
 | `provisioning.display.density`                | Optioneel; standaard afwezig         | Geheel getal van 80 tot 640 dpi, of de benoemde strategie `nspanel-variant`.                                                                                                                             |
 | `provisioning.display.font_scale`             | Optioneel; standaard afwezig         | Eindig getal van 0.5 tot en met 1.5.                                                                                                                                                                     |
@@ -189,13 +189,14 @@ Een opgeslagen schema-2-revisie kan `proximity_near_below`, `proximity_near_raw`
 | `provisioning.recipes`                        | Optioneel; standaard `[]`            | Lijst met maximaal 32 geselecteerde recepten van de kern.                                                                                                                                                |
 | `provisioning.recipes[].id`                   | Verplicht per item                   | Uniek geregistreerd ID. Schema 2 kent `nspanel-pro.watchdog-e2big-repair` en `tpa10.vendor-stack-minimize`. Receptvermeldingen kunnen geen argumenten, opdrachten, URL’s of workflowdefinities bevatten. |
 
-De drie WebView-ID's verwijzen naar de volgende door de kern beheerde builds en compatibiliteitsmetadata:
+De onderstaande WebView-ID’s verwijzen naar builds en compatibiliteitsgegevens die de kern beheert:
 
 | Artefact-ID           | Build van de kern                                                                                       |
 | --------------------- | ------------------------------------------------------------------------------------------------------- |
 | `lineageos-138-arm`   | LineageOS System WebView `138.0.7204.63`; ARM ABIs `armeabi-v7a` en `arm64-v8a`; Android 8–9.           |
 | `lineageos-150-arm`   | LineageOS System WebView `150.0.7871.63`; ARM ABI `armeabi-v7a`; Android 10 of nieuwer.                 |
 | `lineageos-150-arm64` | LineageOS System WebView `150.0.7871.63`; ARM ABIs `armeabi-v7a` en `arm64-v8a`; Android 10 of nieuwer. |
+| `lineageos-156-arm`   | LineageOS System WebView `156.0.8078.47`; ARM-ABI `armeabi-v7a`; Android 10 of nieuwer.                 |
 
 Het WebView-artefactveld selecteert een build waarvan download, controlesom, pakket, versie en ondertekenaar in de kern zijn ingebouwd. Een vanuit Home Assistant gestarte update van de paneel-app kan ook een compatibele WebView installeren. Blijft die update onvoltooid, gebruik dan de bijbehorende update-Repair om opnieuw te proberen. Importeren of activeren van een profiel start geen update. Zie [De WebView bijwerken](/nl/hardware/guides/update-the-webview/).
 
@@ -228,18 +229,18 @@ Elke driver die door ingevulde velden wordt geselecteerd moet in `requires.drive
 
 ### Syntaxis- en opslagquota
 
-| Reikwijdte                      | Limiet                                                 |
-| ------------------------------- | ------------------------------------------------------ |
-| Eén ruwe YAML-revisie           | 128 KiB aan UTF-8-bytes.                               |
-| Aantal YAML-documenten          | Exact één; lege invoer is ongeldig.                    |
-| YAML-aliassen                   | Nul.                                                   |
-| Nesting                         | Maximaal 20 collectieniveaus.                          |
-| Parserwerk                      | Maximaal 20.000 parsergebeurtenissen.                  |
-| Elke afzonderlijke map of lijst | Maximaal 512 vermeldingen vóór strengere veldlimieten. |
-| Elke afzonderlijke tekenreeks   | Maximaal 16.384 tekens vóór strengere veldlimieten.    |
-| Geïmporteerde catalogus         | Maximaal 128 toegelaten revisies.                      |
-| Eén geïmporteerd profiel-ID     | Maximaal 16 toegelaten revisies.                       |
-| Opslag voor geïmporteerde YAML  | Maximaal 4 MiB totaal.                                 |
+| Reikwijdte                                   | Limiet                                                 |
+| -------------------------------------------- | ------------------------------------------------------ |
+| Eén ruwe YAML-revisie                        | 128 KiB aan UTF-8-bytes.                               |
+| Aantal YAML-documenten                       | Exact één; lege invoer is ongeldig.                    |
+| YAML-aliassen                                | Nul.                                                   |
+| Nesting                                      | Maximaal 20 collectieniveaus.                          |
+| Parserwerk                                   | Maximaal 20.000 parsergebeurtenissen.                  |
+| Elke afzonderlijke map of lijst              | Maximaal 512 vermeldingen vóór strengere veldlimieten. |
+| Elke afzonderlijke tekenreeks                | Maximaal 16.384 tekens vóór strengere veldlimieten.    |
+| Geïmporteerde catalogus op het paneel        | Maximaal 128 toegelaten revisies.                      |
+| Eén geïmporteerd profiel-ID op het paneel    | Maximaal 16 toegelaten revisies.                       |
+| Opslag voor geïmporteerde YAML op het paneel | Maximaal 4 MiB totaal.                                 |
 
 ## Vereisten
 
@@ -296,7 +297,7 @@ ha-paneld behandelt compatibiliteitsfouten als problemen van inactieve profielen
 - Bij een activeringsfout wordt teruggekeerd naar de laatst werkende revisie.
 - Als geen paneelgebonden profiel kan draaien, start ha-paneld met het voorzichtige gedrag van het gebundelde `generic.yaml`. Ontbreekt die gebundelde terugval of is die beschadigd, dan houdt een noodcontract zonder functies de lokale beheerinterface beschikbaar zonder paneelhardware te veronderstellen.
 
-Inhoudshashes en afzonderlijk gepubliceerde handtekeningen beantwoorden verschillende vragen. De revisiehash van ha-paneld koppelt opslaan en activeren aan de onderzochte bytes. Een externe handtekening kan helpen een uitgever te identificeren, maar is geen bevoegdheidssignaal dat de profiellader interpreteert. Geen van beide geeft root of toestemming om validatie en bevestiging te omzeilen.
+Inhoudshashes en afzonderlijk gepubliceerde handtekeningen beantwoorden verschillende vragen. Bij lokale activering op het paneel identificeert de revisiehash de exacte YAML die is opgeslagen en geselecteerd. Een externe handtekening kan helpen de uitgever te identificeren. De profiellader ontleent er geen bevoegdheden aan. Geen van beide verleent roottoegang of toestemming om validatie en bevestiging over te slaan.
 
 ## Koppelingsvolgorde
 

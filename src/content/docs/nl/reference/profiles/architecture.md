@@ -27,7 +27,7 @@ Deze scheiding is een grens voor beveiliging en onderhoud. Een geïmporteerd pro
 
 De voorgrondservice bepaalt het profiel eenmaal bij het opstarten en geeft hetzelfde onveranderlijke resultaat door aan sensoren, hardwarecontrollers, de HTTP-interface en de entiteiten van Panel Assistant. Een profiel activeren vereist daarom een herstart van de service. Als afzonderlijke velden tijdens het draaien zouden veranderen, kunnen controllers, evdev-listeners en Home Assistant-entiteiten die actief blijven een verschillend beeld van het paneel krijgen.
 
-Activering verloopt in deze volgorde.
+Dit is de volgorde van de lokale activering op het paneel, zoals beschikbaar via de zelfstandige pagina **Profiel** in de uitgebrachte paneel-app 1.0.
 
 1. Verwerk en valideer niet-vertrouwde YAML zonder de runtime-status te wijzigen.
 2. Toon de exacte hash van de kandidaat, de resultaten van de compatibiliteitscontrole en matching, de risico’s en het verschil met de actieve revisie.
@@ -39,7 +39,9 @@ Activering verloopt in deze volgorde.
 
 In stap 4 wordt het HTTP-antwoord _vóór_ de herstart teruggegeven. Zo krijgt de aanroeper de uitkomst voordat de verbinding wegvalt.
 
-De lokale interface blijft na een profielfout beschikbaar, zodat herstel via HTTP mogelijk is. Als geen geïnstalleerd paneelspecifiek profiel kan draaien, valt ha-paneld normaal terug op het meegeleverde `generic.yaml`. Ontbreekt dit bestand zelf of is het beschadigd, dan houdt een noodconfiguratie zonder hardwarefuncties de lokale herstelinterface toegankelijk.
+De paneel-app houdt lokaal beheer beschikbaar bij een profielfout. Als geen geïnstalleerd paneelspecifiek profiel kan draaien, valt ha-paneld normaal terug op het meegeleverde `generic.yaml`. Ontbreekt dat bestand of is het beschadigd, dan houdt een noodconfiguratie zonder hardwarefuncties het lokale beheer beschikbaar zonder hardwareondersteuning te veronderstellen.
+
+Bij compatibele Panel Assistant 1.1-ontwikkelversies staat de beheerde profielbibliotheek in Home Assistant. **Controleren** toont een voorbeeld van de niet-opgeslagen YAML op het gekozen paneel. **Profiel opslaan** bewaart een revisie in de bibliotheek en kan de revisie bijwerken die toegewezen panelen volgen. Een toewijzing specifiek voor een paneel krijgt voorrang op de gedeelde standaard voor het type. De paneel-app valideert het aangeleverde profiel en activeert het bij de herstart. **Herstel** staat los van de bibliotheek. Een centrale toewijzing of standaardinstelling kan een herstelactie overschrijven of verhinderen.
 
 <a id="sources-and-immutability"></a>
 
@@ -47,9 +49,9 @@ De lokale interface blijft na een profielfout beschikbaar, zodat herstel via HTT
 
 Meegeleverde revisies staan in de APK en kunnen niet worden bewerkt of verwijderd. Bewerken maakt een volledige lokale afsplitsing, zodat een lokaal bestand nooit afhangt van verborgen, veranderlijke gegevens in de meegeleverde kopie. De meegeleverde bestanden staan in de ha-paneld-repository onder [`app/src/main/assets/device-profiles`](https://github.com/panel-assistant/android/tree/main/app/src/main/assets/device-profiles).
 
-Geïmporteerde revisies worden opgeslagen op basis van een stabiele profiel-ID en de SHA-256-hash in kleine letters van hun exacte YAML-inhoud. Voorbeeldtokens koppelen een import aan de bytes die zijn bekeken. Catalogusgeneraties voorkomen dat een browser met een verouderde catalogus een andere revisie overschrijft of selecteert nadat een andere beheerder de catalogus heeft gewijzigd.
+Op het paneel worden geïmporteerde revisies opgeslagen op basis van een stabiele profiel-ID en de SHA-256-hash in kleine letters van de exacte YAML. Previewtokens koppelen de lokale import aan de gecontroleerde bytes. De generatie van de lokale catalogus voorkomt dat een verouderde handeling een andere revisie kiest nadat een andere beheerder de catalogus heeft gewijzigd.
 
-De profielselectie berust op automatische matching of op het expliciet vastzetten van één onveranderlijke revisie. Alleen opslaan of importeren verandert de selectie nooit.
+Het paneel kiest een expliciet vastgezette revisie of een automatische match. Een inactieve revisie op het paneel opslaan verandert de selectie niet.
 
 <a id="matching"></a>
 
@@ -98,7 +100,7 @@ Het concept bevat bewust onbekende waarden en TODO’s. Het biedt de community e
 
 ## Schema en compatibiliteit
 
-De beschrijving van het profielschema en de drivercatalogus zijn getypeerde contracten die de runtime beheert. De parser, de profielinterface en de openbare referentie gebruiken ze. Gewone onbekende velden leiden tot een validatiefout. Vereiste driver- en recept-ID’s moeten in de draaiende kern bestaan. Schema 2 is het enige geaccepteerde documentformaat. Opgeslagen revisies met schema 1 kunnen nog worden herkend, geëxporteerd en verwijderd, maar kunnen niet worden geactiveerd of als doel voor terugdraaien dienen.
+De beschrijving van het profielschema en de drivercatalogus zijn getypeerde contracten die de runtime beheert en voor validatie gebruikt. Je vindt deze informatie op de zelfstandige pagina **Profiel** in 1.0. In de 1.1-ontwikkelversie levert het geselecteerde paneel het schema aan en valideert het de YAML. Onbekende velden leiden normaal tot een validatiefout, vereiste driver- en recept-ID’s moeten in de draaiende kern bestaan, en alleen schema 2 wordt geaccepteerd. Opgeslagen paneelrevisies met schema 1 kun je nog herkennen, exporteren en verwijderen, maar niet activeren of gebruiken als doel voor terugdraaien.
 
 De inhoudsversie van het profiel staat los van het documentschema. Geïnstalleerde profielen worden na een app-update opnieuw gevalideerd. Een incompatibele lokale revisie kan een goed werkend actief profiel niet vervangen.
 

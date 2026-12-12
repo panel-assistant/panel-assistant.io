@@ -9,20 +9,29 @@ sourceCommit: 2ef99e6f646c9c16596e51ebee3c239cce4ec471
 
 To katalog profili dostarczonych przez społeczność, które nie są dołączone do ha-paneld. Obecność profilu nie oznacza, że ha-paneld działa na wymienionym sprzęcie sklepowym w stanie fabrycznym. Każdy profil może opisywać konkretne ponowne wgranie systemu, modyfikację firmware lub pojedynczą zgłoszoną instalację zamiast fabrycznego oprogramowania producenta.
 
-Profile społecznościowe nigdy nie są wybierane automatycznie. Pobierz pojedynczy plik YAML, sprawdź jego źródło, przetestowany firmware i ograniczenia, a następnie zaimportuj go na stronie **Profile** panelu. Import i walidacja są tylko podglądem; nie zapisują ani nie aktywują profilu.
+Profile społecznościowe nie uczestniczą w automatycznym dopasowywaniu profili dostarczonych z aplikacją panelu. Pobierz osobny plik YAML i sprawdź jego źródło, przetestowane oprogramowanie układowe i ograniczenia. Wykonaj poniższe kroki dla swojej wersji.
 
-Przed zapisem wymagaj, aby podgląd potwierdził zgodność każdego warunku w jednej pełnej grupie dopasowania z niezmiennymi danymi urządzenia panelu. Sama zgodna nazwa nie wystarcza. Aktywacja ściśle sprawdza tę tożsamość i odrzuca niebezpieczne przechwytywanie ekranu dotykowego, ale nie sprawdza z wyprzedzeniem każdej działającej ścieżki uprawnień. Po kontrolowanym restarcie sterowniki poszczególnych funkcji sprawdzają interfejsy i uprawnienia podczas inicjalizacji lub użycia; niedostępne funkcje pozostają niedostępne, a stan przy uruchomieniu określa, czy proponowany profil pozostanie aktywny, czy nastąpi powrót do poprzedniego. Nigdy nie uznawaj udanego importu lub aktywacji za dowód działania wszystkich zadeklarowanych funkcji.
+Przed zapisem upewnij się, że kontrola lub podgląd potwierdza zgodność każdego warunku w jednej pełnej grupie dopasowania z niezmiennymi danymi panelu. Sama zgodna nazwa nie wystarcza. Aktywacja na panelu ściśle sprawdza tożsamość urządzenia i odrzuca niebezpieczne przechwytywanie ekranu dotykowego, ale nie testuje z wyprzedzeniem wszystkich ścieżek dostępu wymagających uprawnień. Po kontrolowanym restarcie sterowniki poszczególnych funkcji sprawdzają interfejsy i uprawnienia podczas inicjalizacji lub użycia. Niedostępne funkcje pozostają niedostępne, a wynik kontroli przy uruchomieniu decyduje, czy proponowana rewizja pozostanie aktywna, czy nastąpi powrót do poprzedniej. Udana kontrola, import lub aktywacja nie dowodzi działania wszystkich zadeklarowanych funkcji.
 
 ## Bezpieczne wypróbowanie profilu społecznościowego
 
-1. Otwórz stronę urządzenia panelu w Home Assistant, wybierz **Odwiedź**, następnie **Profile**. Wyeksportuj aktywną rewizję i utwórz aktualną pełną kopię panelu. Przy połączeniu bezpośrednim użyj portu HTTP zgłoszonego przez panel (`http://<panel-ip>:8888/profiles` przy domyślnym porcie).
-2. Pobierz i sprawdź YAML. Potwierdź, że dokładne założenia dotyczące firmware i modyfikacji opisują posiadany panel.
-3. Wklej lub prześlij YAML na stronie **Profile** i zweryfikuj go. Nie kontynuuj przy niepełnym dopasowaniu tożsamości, braku wymaganego skompilowanego sterownika lub zgłoszonym niebezpiecznym mapowaniu wejść. Walidacja nie potwierdza rzeczywistych uprawnień do sprzętu.
-4. Zapisz zweryfikowaną treść jako nieaktywną lokalną rewizję. Zapis nadal nie zmienia działającego profilu.
-5. Testuj i aktywuj tylko wtedy, gdy ktoś widzi panel i może go dotknąć, zgodnie z [listą kontrolną testowania profilu](/pl/reference/profiles/testing/). Aktywacja jest powiązana z dokładnym identyfikatorem profilu, rewizją i skrótem treści.
-6. Po restarcie sprawdź rzeczywiste wyniki funkcji i potwierdź aktywną rewizję, oczekiwane elementy sterujące i encje Home Assistant. Niedostępna ścieżka musi pozostać niedostępna zamiast być uznana za udaną. Sprawdź **Cofnij** przed pozostawieniem profilu bez nadzoru; nieudana kontrola stanu przy uruchomieniu powinna automatycznie przywrócić ostatnią sprawną rewizję.
+**Wydana aplikacja panelu 1.0**
 
-Powrót do **Tryb automatyczny** wybiera tylko profil dołączony do aplikacji lub zachowawczy profil zastępczy Generic. Nie aktywuje automatycznie ponownie rewizji społecznościowej.
+1. Otwórz stronę urządzenia panelu w Home Assistant, wybierz **Odwiedź**, następnie **Profil**. Wyeksportuj aktywną rewizję i utwórz aktualną pełną kopię panelu. Przy połączeniu bezpośrednim użyj portu HTTP zgłoszonego przez panel (`http://<panel-ip>:8888/profiles` przy domyślnym porcie).
+2. Pobierz i sprawdź YAML. Potwierdź, że dokładne założenia dotyczące firmware i modyfikacji opisują posiadany panel.
+3. Na stronie **Profil** użyj opcji **Importuj** i **Sprawdź poprawność YAML**. Nie kontynuuj, jeśli dopasowanie tożsamości jest niepełne, brakuje wymaganego skompilowanego sterownika lub kontrola zgłosi niebezpieczne mapowanie wejść. Walidacja nie potwierdza rzeczywistych uprawnień do obsługi sprzętu.
+4. Wybierz **Zapisz wersję**, aby zapisać nieaktywną rewizję lokalną. Zapis pozostawia działający profil bez zmian.
+5. Testuj i użyj opcji **Aktywuj** tylko wtedy, gdy ktoś może zobaczyć i dotknąć panelu, zgodnie z [listą kontrolną testowania profilu](/pl/reference/profiles/testing/). Aktywacja jest powiązana z dokładnym identyfikatorem profilu, rewizją i skrótem treści.
+6. Po restarcie sprawdź zgłoszoną dostępność funkcji, aktywną rewizję, oczekiwane elementy sterujące i encje Home Assistant. Niedostępnej ścieżki nie uznawaj za działającą. Przetestuj **Cofnij**, zanim pozostawisz profil bez nadzoru. Negatywny wynik kontroli przy uruchomieniu może automatycznie przywrócić ostatnią sprawną rewizję.
+
+W samodzielnym trybie aplikacji 1.0 opcja **Włącz tryb automatyczny** przywraca dopasowywanie profili dostarczonych z aplikacją lub wybiera Generic.
+
+**Kompilacje rozwojowe Panel Assistant 1.1 ze zgodną aplikacją panelu**
+
+1. Utwórz aktualną pełną kopię panelu i zachowaj dokładny YAML aktywnej oraz proponowanej rewizji. W Home Assistant otwórz **Wszystkie panele** → **Profile**. W polu **Sprawdź na** wybierz panel docelowy, wklej sprawdzony YAML do edytora i wybierz **Sprawdź**. Przed zapisem przeprowadź te same kontrole tożsamości, zgodności i wejść.
+2. Użyj **Zapisz profil**, aby zapisać w bibliotece niezależny profil. Jeśli zamiast tego edytujesz wspólny profil, jego zapis może zaktualizować przypisane do niego panele.
+3. Gdy ktoś znajduje się przy panelu, użyj przycisku **Wypróbuj na panelu…**, na którym widnieje nazwa panelu testowego. Po ponownym uruchomieniu aplikacji potwierdź aktywną rewizję, funkcje i encje.
+4. W sekcji **Narzędzia panelu** wybierz panel, a następnie otwórz **Odzyskiwanie**. Centralne przypisanie lub ustawienie domyślne może przesłonić lub uniemożliwić odzyskiwanie. Gdy ktoś nadal znajduje się przy panelu, sprawdź dostępność ścieżki odzyskiwania i przetestuj ją przed poleganiem na profilu bez nadzoru.
 
 ## Włączanie kamery na panelu, którego profil jej nie deklaruje
 

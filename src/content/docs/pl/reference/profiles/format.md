@@ -4,7 +4,7 @@ description: Omówienie profili paneli w schemacie 2 wraz z regułami walidacji,
 sourceCommit: 2ef99e6f646c9c16596e51ebee3c239cce4ec471
 ---
 
-Profile paneli używane podczas działania są dokumentami YAML z zamkniętym, wersjonowanym schematem. Na stronie Profil panelu obsługującego profile dostępne są maszynowy deskryptor tworzenia profili i katalog sterowników; ta strona zawiera omówienie. Pełny zestaw pól i słownik sterowników zainstalowanej kompilacji znajdziesz na stronie Profil. Opisuje ona model dokumentu i reguły zgodności, ale nie zastępuje walidacji przez docelową wersję ha-paneld.
+Profile paneli używane podczas działania są dokumentami YAML z zamkniętym, wersjonowanym schematem. Ta strona przedstawia jego najważniejsze elementy z objaśnieniami. Działająca aplikacja panelu udostępnia opis schematu i katalog sterowników w postaci czytelnej maszynowo. W wydanej aplikacji panelu 1.0 użyj samodzielnej strony **Profil**. Przy zgodnych wersjach rozwojowych Panel Assistant 1.1 otwórz **Wszystkie panele** → **Profile** i wybierz panel w polu **Sprawdź na**. Edytor korzysta ze schematu tego panelu, a **Sprawdź** przeprowadza na nim walidację.
 
 ## Model dokumentu
 
@@ -31,7 +31,7 @@ Nieznane pola są błędami. Pozwala to wykryć literówki, które mogłyby bez 
 
 Powtórzone klucze YAML, aliasy i klucze rekurencyjne są błędami. Dozwolony jest dokładnie jeden dokument YAML. Tagi YAML nie mogą tworzyć obiektów aplikacji ani Javy, a profile nie mogą zawierać predykatów z wyrażeniami regularnymi. Moduł wczytujący przyjmuje najwyżej 20 poziomów zagnieżdżenia, 20 000 zdarzeń parsera, 512 wpisów w jednej mapie lub liście oraz 16 384 znaki w jednym ciągu. Zachowuj proste, jawne dokumenty, nawet gdy edytor YAML obsługuje bardziej złożoną składnię.
 
-Każda rewizja YAML ma limit 128 KiB. Lokalny katalog importów jest ograniczony do łącznie 128 rewizji, 16 rewizji jednego identyfikatora profilu i 4 MiB YAML. Przed zapisaniem kolejnych wyeksportuj i usuń zbędne nieaktywne rewizje; aktywne, oczekujące i ostatnie znane działające pozostają chronione. Limity zapobiegają wyczerpaniu pamięci masowej panelu przez wymianę profili i parsowaniu nieograniczonego katalogu przy starcie.
+Każda rewizja YAML ma limit 128 KiB. Katalog importów na każdym panelu, odrębny od biblioteki Home Assistant, mieści łącznie najwyżej 128 rewizji, 16 rewizji na identyfikator profilu i 4 MiB danych YAML. Przed kolejnym zapisem wyeksportuj i usuń zbędne nieaktywne rewizje lokalne. Rewizje aktywne, oczekujące i ostatnia sprawna pozostają chronione. Limity zapobiegają zapełnieniu pamięci panelu przez wymieniane profile i analizowaniu przy starcie katalogu o nieograniczonym rozmiarze.
 
 Pola wymagane nie mogą mieć wartości null. Dla pól opcjonalnych obecny czytnik zwykle traktuje null jako brak, ale autorzy powinni pomijać nieznane wartości, aby jasno wyrażać zamiar. Puste ciągi, puste listy/mapy, zera i false są rzeczywistymi wartościami i mogą różnić się od pominięcia lub udokumentowanej wartości domyślnej.
 
@@ -91,7 +91,7 @@ Wersja schematu należy do ha-paneld. Autorzy nie mogą jej zwiększać w celu w
 
 ### `soc`
 
-`soc_class` pozostaje wymaganą ogólną etykietą rodziny. Opcjonalny blok strukturalny zapisuje fakty, których Android zwykle nie potrafi wiarygodnie rozpoznać, np. czy nominalnie czterordzeniowy panel używa rdzeni Cortex-A35 czy Cortex-A55. Wartości pojawiają się na stronach Pulpit i Profile, ale są pomijane w zwięzłym publicznym raporcie `/diag`. Dodawaj wyłącznie fakty poparte publicznym źródłem lub dowodami sprzętowymi; pomijaj nieznane pola, zamiast zgadywać.
+`soc_class` pozostaje wymaganą ogólną etykietą rodziny. Opcjonalny blok danych opisuje fakty, których Android zwykle nie potrafi wiarygodnie ustalić, takie jak to, czy panel opisywany jako czterordzeniowy używa rdzeni Cortex-A35 czy Cortex-A55. Pulpit panelu i strona **Profil** w wydanej wersji 1.0 mogą pokazywać te wartości. Skrócony publiczny raport `/diag` je pomija. Dodawaj tylko informacje potwierdzone publicznym źródłem lub dowodami sprzętowymi. Pomijaj nieznane pola.
 
 | Pole                           | Obecność                      | Typ i walidacja                                                                                                                                                                 |
 | ------------------------------ | ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -154,7 +154,7 @@ Wersja schematu należy do ha-paneld. Autorzy nie mogą jej zwiększać w celu w
 | `identity.model`                | Opcjonalne; domyślnie brak           | Ciąg od 1 do 100 znaków, niepusty i niebędący samymi białymi znakami, bez znaków sterujących C0 lub DEL; brak oznacza wnioskowanie podczas działania.                             |
 | `identity.model_label_strategy` | Opcjonalne; domyślnie `display-name` | `display-name` lub `nspanel-product-version`.                                                                                                                                     |
 
-Zapisana rewizja schematu 2 może zawierać `proximity_near_below`, `proximity_near_raw`, `proximity_far_raw` lub `proximity_graded_strategy`. Moduł wczytujący przyjmuje te wycofane klucze wyłącznie jako pozostałości dla zgodności: są ignorowane przy wczytywaniu i pomijane przy serializacji dokumentu profilu. Eksport niezmiennej zapisanej rewizji zachowuje jej oryginalne bajty. Podczas działania używane są skalibrowane wartości domyślne profilu czujnika lub zapisana konfiguracja z przewodnikiem, a źródło na żywo jest sprawdzane przed zgłoszeniem znormalizowanych wartości.
+Zapisana rewizja schematu 2 może zawierać `proximity_near_below`, `proximity_near_raw`, `proximity_far_raw` lub `proximity_graded_strategy`. Moduł wczytujący akceptuje te wycofane klucze wyłącznie dla zgodności: pomija je przy wczytywaniu i zapisie dokumentu profilu. Eksport niezmiennej zapisanej rewizji zachowuje jej oryginalne bajty. Odrębne pole `sensors.proximity_calibration` może dostarczyć zmierzone domyślne wartości kalibracji dla obsługiwanych źródeł działających na panelu. Środowisko wykonawcze sprawdza źródło przed zgłoszeniem znormalizowanych wartości i może korzystać z kalibracji zapisanej podczas konfiguracji z przewodnikiem.
 
 ### `input`, `cpu` i `display`
 
@@ -176,7 +176,7 @@ Zapisana rewizja schematu 2 może zawierać `proximity_near_below`, `proximity_n
 | `provisioning.access`                         | Opcjonalne; domyślnie `{}`       | Mapa zaleceń dostępu.                                                                                                                                                                                                       |
 | `provisioning.access.shizuku`                 | Wycofane pole zgodności          | Stare wartości są akceptowane i ignorowane. Nie zapewniają drogi dostępu podczas działania.                                                                                                                                 |
 | `provisioning.software`                       | Opcjonalne; domyślnie `{}`       | Mapa polityki oprogramowania należącej do rdzenia.                                                                                                                                                                          |
-| `provisioning.software.webview.artifact`      | Opcjonalne; domyślnie brak       | Identyfikator rdzenia `lineageos-138-arm`, `lineageos-150-arm` lub `lineageos-150-arm64`. Profil nie może podawać adresu URL, wersji ani skrótu podpisującego.                                                              |
+| `provisioning.software.webview.artifact`      | Opcjonalne; domyślnie brak       | Identyfikator z poniższej tabeli, zdefiniowany w rdzeniu. Profil nie może podawać adresu URL, wersji ani skrótu certyfikatu podpisującego.                                                                                  |
 | `provisioning.software.companion.max_version` | Opcjonalne; domyślnie brak       | Wersja wydania z kropkami, z tą samą składnią i limitem 64 znaków co `requires.min_core_version`.                                                                                                                           |
 | `provisioning.display.density`                | Opcjonalne; domyślnie brak       | Liczba całkowita od 80 do 640 dpi lub nazwana strategia `nspanel-variant`.                                                                                                                                                  |
 | `provisioning.display.font_scale`             | Opcjonalne; domyślnie brak       | Skończona liczba od 0.5 do 1.5.                                                                                                                                                                                             |
@@ -189,13 +189,14 @@ Zapisana rewizja schematu 2 może zawierać `proximity_near_below`, `proximity_n
 | `provisioning.recipes`                        | Opcjonalne; domyślnie `[]`       | Lista najwyżej 32 wyborów procedur należących do rdzenia.                                                                                                                                                                   |
 | `provisioning.recipes[].id`                   | Wymagane dla każdego elementu    | Unikalny zarejestrowany identyfikator. Schemat 2 zna `nspanel-pro.watchdog-e2big-repair` i `tpa10.vendor-stack-minimize`. Wpisy procedur nie mogą zawierać argumentów, poleceń, adresów URL ani definicji przepływów pracy. |
 
-Trzy identyfikatory WebView wskazują następujące kompilacje i metadane zgodności należące do rdzenia:
+Poniższe identyfikatory WebView wskazują kompilacje zdefiniowane w rdzeniu i ich metadane zgodności:
 
 | Identyfikator artefaktu | Kompilacja rdzenia                                                                                    |
 | ----------------------- | ----------------------------------------------------------------------------------------------------- |
 | `lineageos-138-arm`     | LineageOS System WebView `138.0.7204.63`; ABI ARM `armeabi-v7a` i `arm64-v8a`; Android 8–9.           |
 | `lineageos-150-arm`     | LineageOS System WebView `150.0.7871.63`; ABI ARM `armeabi-v7a`; Android 10 lub nowszy.               |
 | `lineageos-150-arm64`   | LineageOS System WebView `150.0.7871.63`; ABI ARM `armeabi-v7a` i `arm64-v8a`; Android 10 lub nowszy. |
+| `lineageos-156-arm`     | LineageOS System WebView `156.0.8078.47`; ABI ARM `armeabi-v7a`; Android 10 lub nowszy.               |
 
 Pole artefaktu WebView wybiera kompilację, której pobieranie, suma kontrolna, pakiet, wersja i podpisujący są wkompilowane w rdzeń. Aktualizacja aplikacji panelu rozpoczęta z Home Assistant może również zainstalować zgodny WebView. Jeśli aktualizacja pozostaje niedokończona, spróbuj ponownie przez jej Naprawę aktualizacji. Import lub aktywacja profilu nie rozpoczyna aktualizacji. Zobacz [Aktualizacja WebView](/pl/hardware/guides/update-the-webview/).
 
@@ -228,18 +229,18 @@ Każdy sterownik wybrany przez wypełnione pola musi występować w `requires.dr
 
 ### Limity składni i przechowywania
 
-| Zakres                                    | Limit                                              |
-| ----------------------------------------- | -------------------------------------------------- |
-| Jedna surowa rewizja YAML                 | 128 KiB bajtów UTF-8.                              |
-| Liczba dokumentów YAML                    | Dokładnie jeden; puste dane są nieprawidłowe.      |
-| Aliasy YAML                               | Zero.                                              |
-| Zagnieżdżenie                             | Najwyżej 20 poziomów kolekcji.                     |
-| Praca parsera                             | Najwyżej 20 000 zdarzeń parsera.                   |
-| Jedna mapa lub lista                      | Najwyżej 512 wpisów przed węższymi limitami pól.   |
-| Jeden ciąg                                | Najwyżej 16 384 znaki przed węższymi limitami pól. |
-| Katalog importów                          | Najwyżej 128 przyjętych rewizji.                   |
-| Jeden identyfikator importowanego profilu | Najwyżej 16 przyjętych rewizji.                    |
-| Pamięć importowanego YAML                 | Łącznie najwyżej 4 MiB.                            |
+| Zakres                                              | Limit                                              |
+| --------------------------------------------------- | -------------------------------------------------- |
+| Jedna surowa rewizja YAML                           | 128 KiB bajtów UTF-8.                              |
+| Liczba dokumentów YAML                              | Dokładnie jeden; puste dane są nieprawidłowe.      |
+| Aliasy YAML                                         | Zero.                                              |
+| Zagnieżdżenie                                       | Najwyżej 20 poziomów kolekcji.                     |
+| Praca parsera                                       | Najwyżej 20 000 zdarzeń parsera.                   |
+| Jedna mapa lub lista                                | Najwyżej 512 wpisów przed węższymi limitami pól.   |
+| Jeden ciąg                                          | Najwyżej 16 384 znaki przed węższymi limitami pól. |
+| Katalog importów na panelu                          | Najwyżej 128 przyjętych rewizji.                   |
+| Jeden identyfikator importowanego profilu na panelu | Najwyżej 16 przyjętych rewizji.                    |
+| Miejsce na importowany YAML na panelu               | Łącznie najwyżej 4 MiB.                            |
 
 ## Wymagania
 
@@ -296,7 +297,7 @@ ha-paneld traktuje błędy zgodności jako problemy nieaktywnego profilu, a nie 
 - Niepowodzenie aktywacji przywraca ostatnią znaną działającą rewizję.
 - Jeśli żaden profil konkretnego panelu nie może działać, ha-paneld uruchamia zachowawcze zachowanie dostarczonego `generic.yaml`. Jeśli ten profil awaryjny jest nieobecny lub uszkodzony, awaryjny kontrakt bez funkcji sprzętowych utrzymuje dostępność lokalnego interfejsu zarządzania bez deklarowania sprzętu panelu.
 
-Skróty zawartości i ewentualne osobno publikowane podpisy odpowiadają na różne pytania. Skrót rewizji ha-paneld wiąże zapis i aktywację z bajtami, które sprawdzono. Zewnętrzny podpis może pomóc rozpoznać wydawcę, ale nie jest sygnałem uprawnień interpretowanym przez moduł wczytujący profile. Żaden z nich nie daje roota ani pozwolenia na pominięcie walidacji i potwierdzeń.
+Skróty zawartości i ewentualne osobno publikowane podpisy służą różnym celom. W transakcji aktywacji na panelu skrót rewizji identyfikuje dokładny YAML, który zapisano i wybrano. Zewnętrzny podpis może pomóc zidentyfikować wydawcę, ale moduł wczytujący profil nie interpretuje go jako dowodu uprawnień. Ani skrót, ani podpis nie nadaje roota ani nie pozwala pominąć walidacji i potwierdzenia.
 
 ## Kolejność dopasowania
 

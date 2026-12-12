@@ -4,7 +4,7 @@ description: Présentation annotée des profils de panneau de schéma 2 et des r
 sourceCommit: 1969c9acf0faa42c05410c5b96af34f9e6b10eb4
 ---
 
-Les profils de panneau utilisés à l’exécution sont des documents YAML à schéma fermé et versionné. Un descripteur de rédaction lisible par machine et un catalogue de pilotes sont disponibles depuis la page Profil d’un panneau compatible ; cette page en est une présentation annotée. Pour tous les champs et le vocabulaire des pilotes de votre version installée, utilisez la page Profil. Cette présentation explique le modèle documentaire et les règles de compatibilité, sans remplacer la validation par la version ha-paneld cible.
+Les profils de panneau utilisés à l’exécution sont des documents YAML à schéma fermé et versionné. Cette page en est une présentation annotée. Le descripteur d’édition lisible par machine et le catalogue des pilotes sont fournis par l’application du panneau en cours d’exécution. Dans la version publiée 1.0, utilisez la page autonome **Profil**. Avec des versions de développement compatibles de Panel Assistant 1.1, ouvrez **Tous les panneaux** → **Profils** et choisissez un panneau sous **Vérifier sur**. L’éditeur utilise le schéma de ce panneau et **Vérifier** y valide le YAML.
 
 <a id="document-model"></a>
 
@@ -35,7 +35,7 @@ Les champs inconnus sont des erreurs. Cela détecte les fautes qui supprimeraien
 
 Les clés YAML en double, alias et clés récursives sont des erreurs. Un seul document YAML exactement est autorisé. Les balises YAML ne peuvent construire d’objets applicatifs ou Java, et les profils ne peuvent contenir de prédicats à expressions régulières. Le chargeur accepte au plus 20 niveaux d’imbrication, 20 000 événements d’analyse, 512 entrées dans un même dictionnaire ou une même liste, et 16 384 caractères dans une chaîne. Gardez les documents simples et explicites, même si l’éditeur YAML permet des syntaxes plus complexes.
 
-Chaque révision YAML est limitée à 128 KiB. Le catalogue local importé est aussi borné à 128 révisions au total, 16 pour un identifiant de profil et 4 MiB de YAML. Exportez et supprimez les révisions inactives obsolètes avant d’en enregistrer davantage ; les révisions actives, en attente et dernières valides restent protégées. Ces limites empêchent l’échange de profils d’épuiser le stockage du panneau ou d’imposer l’analyse d’un catalogue illimité au démarrage.
+Chaque révision YAML est limitée à 128 KiB. Le catalogue importé sur chaque panneau, distinct de la bibliothèque Home Assistant, est limité à 128 révisions au total, à 16 révisions pour un même identifiant de profil et à 4 MiB de YAML. Exportez et supprimez les anciennes révisions locales inactives avant d’en enregistrer davantage. Les révisions actives, en attente ou connues comme les dernières fonctionnelles restent protégées. Ces limites évitent de saturer l’espace de stockage du panneau ou d’avoir à analyser un catalogue de taille illimitée au démarrage.
 
 Les champs obligatoires ne peuvent être null. Pour les champs facultatifs, le lecteur actuel traite généralement null comme une absence, mais les auteurs devraient omettre les valeurs inconnues pour clarifier l’intention. Chaînes vides, listes/dictionnaires vides, zéros et false sont des valeurs réelles, pouvant différer d’une omission ou d’une valeur par défaut documentée.
 
@@ -101,7 +101,7 @@ La version du schéma appartient à ha-paneld. Les auteurs ne doivent pas l’in
 
 ### `soc`
 
-`soc_class` reste le libellé obligatoire de famille générale. Le bloc structuré facultatif enregistre les faits qu’Android identifie généralement mal, par exemple si un panneau annoncé à quatre cœurs utilise des Cortex-A35 ou Cortex-A55. Ces valeurs apparaissent dans Tableau de bord et Profils mais pas dans le bref rapport public `/diag`. N’ajoutez que des faits étayés par une source publique ou des preuves matérielles ; omettez les inconnus plutôt que de deviner.
+`soc_class` reste le libellé obligatoire de famille générale. Le bloc structuré facultatif enregistre des faits qu’Android ne sait généralement pas identifier de façon fiable, comme le type de cœurs Cortex-A35 ou Cortex-A55 d’un panneau annoncé à quatre cœurs. Le tableau de bord du panneau et la page **Profil** de la version publiée 1.0 peuvent afficher ces valeurs. Le rapport public abrégé `/diag` ne les inclut pas. N’ajoutez que des faits étayés par une source publique ou des observations matérielles. Laissez de côté les champs inconnus.
 
 | Champ                          | Présence                         | Type et validation                                                                                                                                      |
 | ------------------------------ | -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -164,7 +164,7 @@ La version du schéma appartient à ha-paneld. Les auteurs ne doivent pas l’in
 | `identity.model`                | Facultatif ; défaut absent         | Chaîne non blanche de 1 à 100 caractères, sans contrôles C0 ou DEL ; absence : déduction à l’exécution.                                             |
 | `identity.model_label_strategy` | Facultatif ; défaut `display-name` | `display-name` ou `nspanel-product-version`.                                                                                                        |
 
-Une révision stockée de schéma 2 peut contenir `proximity_near_below`, `proximity_near_raw`, `proximity_far_raw` ou `proximity_graded_strategy`. Le chargeur n’accepte ces clés retirées que comme vestiges de compatibilité : ignorées au chargement et omises lors de la sérialisation d’un document de profil. L’export d’une révision stockée immuable conserve ses octets originaux. À l’exécution, les valeurs par défaut étalonnées du profil de capteur ou la configuration guidée enregistrée sont utilisées, et la source réelle est vérifiée avant de rapporter des valeurs normalisées.
+Une révision stockée de schéma 2 peut contenir `proximity_near_below`, `proximity_near_raw`, `proximity_far_raw` ou `proximity_graded_strategy`. Le chargeur n’accepte ces clés retirées que par souci de compatibilité. Il les ignore au chargement et les omet à la sérialisation du document. L’exportation d’une révision immuable stockée conserve les octets d’origine. Le champ distinct `sensors.proximity_calibration` peut fournir des valeurs d’étalonnage par défaut issues de mesures pour les sources compatibles. L’application vérifie la source en cours d’exécution avant de produire des valeurs normalisées et peut utiliser l’étalonnage enregistré lors de la configuration guidée.
 
 ### `input`, `cpu` et `display`
 
@@ -186,7 +186,7 @@ Une révision stockée de schéma 2 peut contenir `proximity_near_below`, `proxi
 | `provisioning.access`                         | Facultatif ; défaut `{}`        | Dictionnaire de recommandations d’accès.                                                                                                                                                                                         |
 | `provisioning.access.shizuku`                 | Champ de compatibilité retiré   | Anciennes valeurs acceptées et ignorées. Elles ne fournissent aucune voie d’accès à l’exécution.                                                                                                                                 |
 | `provisioning.software`                       | Facultatif ; défaut `{}`        | Dictionnaire de politique logicielle appartenant au cœur.                                                                                                                                                                        |
-| `provisioning.software.webview.artifact`      | Facultatif ; défaut absent      | Identifiant du cœur `lineageos-138-arm`, `lineageos-150-arm` ou `lineageos-150-arm64`. Un profil ne peut fournir URL, version ni empreinte du signataire.                                                                        |
+| `provisioning.software.webview.artifact`      | Facultatif ; défaut absent      | Identifiant géré par le cœur, tiré du tableau ci-dessous. Un profil ne peut fournir ni l’URL, ni la version, ni l’empreinte du signataire.                                                                                       |
 | `provisioning.software.companion.max_version` | Facultatif ; défaut absent      | Version de publication à points suivant la syntaxe et la limite de 64 caractères de `requires.min_core_version`.                                                                                                                 |
 | `provisioning.display.density`                | Facultatif ; défaut absent      | Entier de 80 à 640 dpi, ou stratégie nommée `nspanel-variant`.                                                                                                                                                                   |
 | `provisioning.display.font_scale`             | Facultatif ; défaut absent      | Nombre fini de 0.5 à 1.5.                                                                                                                                                                                                        |
@@ -199,13 +199,14 @@ Une révision stockée de schéma 2 peut contenir `proximity_near_below`, `proxi
 | `provisioning.recipes`                        | Facultatif ; défaut `[]`        | Liste d’au plus 32 sélections de recettes du cœur.                                                                                                                                                                               |
 | `provisioning.recipes[].id`                   | Obligatoire par élément         | Identifiant enregistré unique. Le schéma 2 connaît `nspanel-pro.watchdog-e2big-repair` et `tpa10.vendor-stack-minimize`. Les entrées de recette ne peuvent contenir arguments, commandes, URL ni définitions de flux de travail. |
 
-Les trois identifiants WebView désignent les builds et métadonnées de compatibilité du cœur suivantes :
+Les identifiants WebView suivants désignent les versions et métadonnées de compatibilité gérées par le cœur.
 
 | Identifiant d’artefact | Build du cœur                                                                                              |
 | ---------------------- | ---------------------------------------------------------------------------------------------------------- |
 | `lineageos-138-arm`    | LineageOS System WebView `138.0.7204.63` ; ABI ARM `armeabi-v7a` et `arm64-v8a` ; Android 8–9.             |
 | `lineageos-150-arm`    | LineageOS System WebView `150.0.7871.63` ; ABI ARM `armeabi-v7a` ; Android 10 ou ultérieur.                |
 | `lineageos-150-arm64`  | LineageOS System WebView `150.0.7871.63` ; ABI ARM `armeabi-v7a` et `arm64-v8a` ; Android 10 ou ultérieur. |
+| `lineageos-156-arm`    | LineageOS System WebView `156.0.8078.47` ; ABI ARM `armeabi-v7a` ; Android 10 ou ultérieur.                |
 
 Le champ d’artefact WebView sélectionne une build dont téléchargement, somme de contrôle, paquet, version et signataire sont compilés dans le cœur. Une mise à jour de l’application du panneau lancée depuis Home Assistant peut aussi installer un WebView compatible. Si elle reste inachevée, utilisez sa réparation de mise à jour pour réessayer. Importer ou activer un profil ne lance pas de mise à jour. Voir [Mettre à jour le WebView](/fr/hardware/guides/update-the-webview/).
 
@@ -242,18 +243,18 @@ Chaque pilote sélectionné par les champs renseignés doit figurer dans `requir
 
 ### Quotas de syntaxe et de stockage
 
-| Périmètre                        | Limite                                                              |
-| -------------------------------- | ------------------------------------------------------------------- |
-| Une révision YAML brute          | 128 KiB d’octets UTF-8.                                             |
-| Nombre de documents YAML         | Exactement un ; entrée vide invalide.                               |
-| Alias YAML                       | Zéro.                                                               |
-| Imbrication                      | Au plus 20 niveaux de collections.                                  |
-| Travail d’analyse                | Au plus 20 000 événements d’analyse.                                |
-| Un dictionnaire ou une liste     | Au plus 512 entrées avant les limites de champ plus étroites.       |
-| Une chaîne                       | Au plus 16 384 caractères avant les limites de champ plus étroites. |
-| Catalogue importé                | Au plus 128 révisions admises.                                      |
-| Un identifiant de profil importé | Au plus 16 révisions admises.                                       |
-| Stockage YAML importé            | Au plus 4 MiB au total.                                             |
+| Périmètre                                       | Limite                                                              |
+| ----------------------------------------------- | ------------------------------------------------------------------- |
+| Une révision YAML brute                         | 128 KiB d’octets UTF-8.                                             |
+| Nombre de documents YAML                        | Exactement un ; entrée vide invalide.                               |
+| Alias YAML                                      | Zéro.                                                               |
+| Imbrication                                     | Au plus 20 niveaux de collections.                                  |
+| Travail d’analyse                               | Au plus 20 000 événements d’analyse.                                |
+| Un dictionnaire ou une liste                    | Au plus 512 entrées avant les limites de champ plus étroites.       |
+| Une chaîne                                      | Au plus 16 384 caractères avant les limites de champ plus étroites. |
+| Catalogue importé sur le panneau                | Au plus 128 révisions admises.                                      |
+| Un identifiant de profil importé sur le panneau | Au plus 16 révisions admises.                                       |
+| Stockage YAML importé sur le panneau            | Au plus 4 MiB au total.                                             |
 
 <a id="requirements"></a>
 
@@ -320,7 +321,7 @@ ha-paneld traite les incompatibilités comme des problèmes de profil inactif, p
 - Un échec d’activation revient à la dernière révision valide.
 - Si aucun profil spécifique ne peut fonctionner, ha-paneld démarre avec le comportement prudent du `generic.yaml` intégré. Si ce repli manque ou est corrompu, un contrat d’urgence sans capacité maintient l’interface locale de gestion sans affirmer de matériel du panneau.
 
-Les empreintes de contenu et les éventuelles signatures publiées séparément répondent à des questions différentes. L’empreinte de révision ha-paneld lie enregistrement et activation aux octets examinés. Une signature externe peut aider à identifier un éditeur, mais n’est pas un signal d’autorité interprété par le chargeur. Aucune ne donne root ni la permission de contourner validation et confirmation.
+Les empreintes de contenu et les signatures éventuellement publiées séparément répondent à des questions différentes. Lors de l’activation native sur le panneau, l’empreinte de la révision identifie le YAML exact qui a été enregistré et sélectionné. Une signature externe peut aider à identifier un éditeur. Le chargeur de profils ne s’en sert pas comme preuve de droits. Ni l’empreinte ni la signature ne donnent accès à root ou ne permettent de contourner la validation et la confirmation.
 
 <a id="matching-precedence"></a>
 

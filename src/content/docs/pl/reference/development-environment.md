@@ -30,7 +30,7 @@ Jeśli uruchamiasz skrypt wewnątrz kontenera komunikującego się z zewnętrzny
 
 ## Devcontainer
 
-[`.devcontainer/`](https://github.com/panel-assistant/android/tree/main/.devcontainer) ustala ten sam zestaw narzędzi Android dla VS Code, więc SDK i NDK nie trafiają na twój komputer. Otwórz repozytorium w VS Code, wybierz **Otwórz ponownie w kontenerze**, a następnie uruchom powyższe polecenia Gradle. JDK devcontainera jest nowsze niż JDK 17, więc za rozstrzygającą dla zachowania wersji Java uznawaj kompilację z JDK 17.
+[`.devcontainer/`](https://github.com/panel-assistant/android/tree/main/.devcontainer) ustala ten sam zestaw narzędzi Androida dla VS Code, więc SDK i NDK nie trafiają bezpośrednio na komputer. Otwórz repozytorium w VS Code, wybierz **Reopen in Container**, a następnie uruchom powyższe polecenia Gradle. Devcontainer w publicznej głównej gałęzi aplikacji używa JDK 23. W gałęzi rozwojowej 1.1 devcontainer używa JDK 17, tej samej wersji co tamtejsze CI.
 
 ## Pomocnik roota
 

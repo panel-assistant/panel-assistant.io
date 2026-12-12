@@ -30,7 +30,7 @@ sourceCommit: 396e908e6370b88a9fd555abcb67b0816c4cd6f4
 
 ## Devcontainer
 
-[`.devcontainer/`](https://github.com/panel-assistant/android/tree/main/.devcontainer) фіксує ті самі інструменти Android для VS Code, тому SDK і NDK не потрапляють на вашу машину. Відкрийте репозиторій у VS Code, виберіть **Reopen in Container**, а потім виконайте наведені вище команди Gradle. JDK у devcontainer новіший за JDK 17, тому щодо поведінки версії Java вважайте збірку на JDK 17 авторитетною.
+[`.devcontainer/`](https://github.com/panel-assistant/android/tree/main/.devcontainer) фіксує ті самі інструменти Android для VS Code, тому SDK і NDK не встановлюються на ваш комп’ютер. Відкрийте репозиторій у VS Code, виберіть **Reopen in Container** (повторно відкрити в контейнері) й виконайте наведені вище команди Gradle. Devcontainer в основній гілці опублікованого застосунку використовує JDK 23. У розробницькій гілці 1.1 він використовує JDK 17, ту саму версію, що й CI цієї гілки.
 
 ## Root-помічник
 

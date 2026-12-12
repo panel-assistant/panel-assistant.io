@@ -9,20 +9,29 @@ sourceCommit: 1969c9acf0faa42c05410c5b96af34f9e6b10eb4
 
 Dies ist ein Katalog von Profilen aus der Community, die nicht mit ha-paneld ausgeliefert werden. Die Aufnahme eines Profils ist keine Aussage darüber, dass ha-paneld auf der genannten Handelshardware im Auslieferungszustand läuft. Jedes Profil kann sich auf eine bestimmte neu aufgespielte Firmware, Firmwareänderung oder einzelne gemeldete Installation beziehen, statt auf die Originalsoftware des Herstellers.
 
-Community-Profile werden niemals automatisch ausgewählt. Lade die einzelne YAML-Datei herunter, prüfe ihre Quelle, getestete Firmware und Einschränkungen und importiere sie über die Seite **Profile** des Panels. Import und Validierung dienen nur der Vorschau; sie speichern oder aktivieren das Profil nicht.
+Community-Profile nehmen nicht an der automatischen Auswahl mitgelieferter Profile durch die Panel-App teil. Lade die einzelne YAML-Datei herunter und prüfe ihre Herkunft, die getestete Firmware und die Einschränkungen. Folge dann der Anleitung für deine Version.
 
-Verlange vor dem Speichern, dass die Vorschau bestätigt, dass jedes Prädikat einer vollständigen Übereinstimmungsgruppe mit den unveränderlichen Gerätedaten des Panels übereinstimmt. Ein passender Name allein reicht nicht. Die Aktivierung prüft diese Identität zwingend und lehnt unsichere exklusive Touchscreen-Zugriffe ab, prüft jedoch nicht jeden tatsächlichen Berechtigungsweg vorab. Nach dem kontrollierten Neustart prüfen die laufenden Treiber der jeweiligen Funktion ihre Schnittstellen und Berechtigungen bei der Initialisierung oder Nutzung; nicht verfügbare Funktionen bleiben nicht verfügbar. Die Startzustandsprüfung entscheidet, ob der Kandidat aktiv bleibt oder zurückgerollt wird. Behandle einen erfolgreichen Import oder eine erfolgreiche Aktivierung niemals als Beweis dafür, dass jede deklarierte Funktion arbeitet.
+Vor dem Speichern muss die Prüfung oder Vorschau bestätigen, dass sämtliche Bedingungen in mindestens einer vollständigen Match-Gruppe mit den unveränderlichen Gerätefakten übereinstimmen. Ein passender Name reicht nicht aus. Die panelinterne Aktivierung erzwingt die Identitätsprüfung und weist unsichere exklusive Touchscreen-Zugriffe ab. Sie prüft aber nicht vorab jeden tatsächlich verfügbaren Zugriffsweg. Nach dem kontrollierten Neustart prüfen die Treiber ihre Schnittstellen und Berechtigungen beim Start oder bei der ersten Nutzung. Nicht verfügbare Fähigkeiten bleiben nicht verfügbar. Die Zustandsprüfung beim Start entscheidet, ob das Profil aktiv bleibt oder das Panel zur vorherigen Revision zurückkehrt. Eine erfolgreiche Prüfung, ein Import oder eine Aktivierung belegt nicht, dass alle deklarierten Fähigkeiten funktionieren.
 
 ## Ein Community-Profil sicher ausprobieren
 
-1. Öffne die Geräteseite des Panels in Home Assistant, wähle **Besuchen** und öffne dann **Profile**. Exportiere die aktive Revision und erstelle eine aktuelle vollständige Panelsicherung. Verwende bei einer direkten Verbindung den vom Panel gemeldeten HTTP-Port (`http://<panel-ip>:8888/profiles` beim Standardport).
-2. Lade das YAML herunter und prüfe es. Bestätige, dass seine genauen Annahmen zu Firmware und Änderungen das Panel vor dir beschreiben.
-3. Füge das YAML unter **Profile** ein oder lade es hoch und validiere es. Fahre nicht fort, wenn die Identitätsübereinstimmung unvollständig ist, ein erforderlicher kompilierter Treiber fehlt oder eine unsichere Eingabezuordnung gemeldet wird. Die Validierung beweist keine tatsächliche Hardwareberechtigung.
-4. Speichere den validierten Inhalt als inaktive lokale Revision. Auch das Speichern ändert das laufende Profil nicht.
-5. Teste und aktiviere es nur, während jemand das Panel sehen und berühren kann. Folge der [Checkliste für Profiltests](/de/reference/profiles/testing/). Die Aktivierung ist an die genaue Profil-ID, Revision und den Inhaltshash gebunden.
-6. Prüfe nach dem Neustart die tatsächlichen Funktionsergebnisse und bestätige die aktive Revision, erwarteten Bedienelemente und Home Assistant-Entitäten. Ein nicht verfügbarer Weg muss nicht verfügbar bleiben, statt als erfolgreich zu gelten. Probiere **Rollback** aus, bevor du dich unbeaufsichtigt auf das Profil verlässt; eine fehlgeschlagene Startzustandsprüfung sollte automatisch zur letzten funktionierenden Revision zurückkehren.
+**Veröffentlichte Panel-App 1.0**
 
-Die Rückkehr zu **Automatik verwenden** wählt nur ein mitgeliefertes Profil oder den vorsichtigen Generic-Fallback aus. Eine Community-Revision wird nicht automatisch erneut aktiviert.
+1. Öffne die Geräteseite des Panels in Home Assistant, wähle **Besuchen** und öffne **Profil**. Exportiere die aktive Revision und erstelle eine aktuelle vollständige Panelsicherung. Bei einer direkten Verbindung verwende den angezeigten HTTP-Port des Panels (`http://<panel-ip>:8888/profiles` mit dem Standardport).
+2. Lade das YAML herunter und prüfe es. Bestätige, dass seine genauen Annahmen zu Firmware und Änderungen das Panel vor dir beschreiben.
+3. Wähle **Importieren** und **YAML validieren** auf der Seite **Profil**. Fahre nicht fort, wenn die Geräteidentität nicht vollständig passt, ein erforderlicher einkompilierter Treiber fehlt oder eine unsichere Eingabebelegung gemeldet wird. Die Validierung belegt keine Berechtigung zum tatsächlichen Hardwarezugriff.
+4. Wähle **Revision speichern**, um eine inaktive lokale Revision anzulegen. Das laufende Profil bleibt dabei unverändert.
+5. Teste das Profil und wähle **Aktivieren** nur, wenn jemand das Panel sehen und bedienen kann. Folge der [Checkliste für Profiltests](/de/reference/profiles/testing/). Die Aktivierung ist an Profil-ID, Revision und Inhaltshash gebunden.
+6. Prüfe nach dem Neustart die tatsächlich verfügbaren Fähigkeiten und bestätige die aktive Revision, die erwarteten Bedienelemente und die Home-Assistant-Entitäten. Behandle einen nicht verfügbaren Zugriffsweg weiterhin als nicht verfügbar. Teste <span lang="en">**Rollback**</span>, bevor du dich unbeaufsichtigt auf das Profil verlässt. Schlägt die Zustandsprüfung beim Start fehl, kann das Panel automatisch zur letzten funktionierenden Revision zurückkehren.
+
+Im eigenständigen 1.0-Ablauf führt **Automatik verwenden** zur Auswahl eines mitgelieferten Profils oder von Generic zurück.
+
+**Entwicklungsbuilds von Panel Assistant 1.1 mit kompatibler Panel-App**
+
+1. Erstelle eine aktuelle vollständige Panelsicherung und behalte das exakte YAML der aktiven Revision und des Kandidaten. Öffne in Home Assistant **Alle Panels** → **Profile**. Wähle das Ziel unter **Prüfen auf**, füge das geprüfte YAML in den Editor ein und wähle **Prüfen**. Kontrolliere Identität, Kompatibilität und Eingaben wie oben beschrieben, bevor du speicherst.
+2. Wähle **Profil speichern**, um ein eigenständiges Profil in der Bibliothek abzulegen. Wenn du stattdessen ein gemeinsames Profil bearbeitest, kann das Speichern die zugewiesenen Panels aktualisieren.
+3. Wähle **Auf … ausprobieren** mit dem Namen des Testpanels nur, wenn jemand vor Ort ist. Prüfe die laufende Revision, die Fähigkeiten und die Entitäten, sobald die App wieder erreichbar ist.
+4. Wähle das Panel unter **Panel-Werkzeuge** und öffne **Wiederherstellung**. Eine zentrale Zuweisung oder Standardregel kann die Wiederherstellung übersteuern oder verhindern. Prüfe mit jemandem vor Ort, ob ein Wiederherstellungsweg verfügbar ist, und teste ihn, bevor du dich unbeaufsichtigt auf das Profil verlässt.
 
 ## Die Kamera eines Panels aktivieren, dessen Profil keine deklariert
 

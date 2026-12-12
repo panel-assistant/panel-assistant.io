@@ -9,15 +9,15 @@ Poprawny plik YAML to jeszcze nie zweryfikowany profil sprzętowy. Walidacja pot
 
 Jeśli testowany profil wpływa na zasilanie ekranu, przechwytywanie wejścia, diody LED, przekaźniki, aplikacje uruchamiające, pakiety lub sprzęt wymagający podwyższonych uprawnień, przy panelu musi być ktoś, kto go widzi i może go dotknąć. W ramach testów profilu nie uruchamiaj ponownie panelu obsługiwanego zdalnie, nie odinstalowuj aplikacji panelu ani nie wgrywaj na niego oprogramowania układowego. Nie uruchamiaj ponownie zdalnie obsługiwanego panelu zablokowanego kodem PIN. W systemie Android szyfrowanie plikowe może uniemożliwić uruchomienie aplikacji ha-paneld przed odblokowaniem.
 
-Zanim przygotujesz zmianę do aktywacji, sprawdź, czy obecna aktywna rewizja działa prawidłowo i czy strona „Profil” wskazuje oczekiwaną rewizję do odzyskiwania. Wyeksportuj zarówno aktywną rewizję, jak i nową propozycję. Przed testowaniem działania ekranu upewnij się, że nadal masz dostęp do panelu przez lokalny interfejs zarządzania i że skonfigurowano zwykły pulpit.
+Zanim przygotujesz zmianę, sprawdź, czy obecna aktywna rewizja działa prawidłowo, i zweryfikuj, jaką rewizję będziesz mógł przywrócić. W wydanej aplikacji panelu 1.0 użyj samodzielnej strony **Profil**. Przy zgodnych wersjach rozwojowych Panel Assistant 1.1 otwórz **Wszystkie panele** → **Profile**, wybierz panel w sekcji **Narzędzia panelu**, a potem otwórz **Odzyskiwanie**. Wyeksportuj lub zachowaj dokładny YAML aktywnej oraz proponowanej rewizji. Przed testowaniem działania ekranu upewnij się, że masz dostęp do lokalnego interfejsu zarządzania i że na panelu skonfigurowano zwykły pulpit.
 
 ## Kolejność testów
 
 ### Etap 1. Tylko identyfikacja i dopasowanie
 
-Zacznij od metadanych, wymagań i dokładnych reguł dopasowania. Pomiń opcjonalny sprzęt. Zaimportuj profil, sprawdź jego poprawność i porównaj go bez aktywowania. Upewnij się, że docelowy zestaw cech identyfikacyjnych pasuje, a podobne urządzenia, które nie spełniają reguły, są odrzucane. Zwróć na to szczególną uwagę w przypadku paneli opartych na tym samym modelu referencyjnym Rockchip. Jeśli profil zawiera też szeroką regułę zastępczą, nadaj tej grupie niższy priorytet gałęzi. Sprawdź przypadek, w którym do panelu pasują różne profile, a rozstrzygnąć musi dokładna reguła innego produktu.
+Zacznij od metadanych, wymagań i dokładnych reguł dopasowania. Pomiń opcjonalny sprzęt. Na stronie **Profil** aplikacji 1.0 zaimportuj i sprawdź profil bez aktywacji. W edytorze wersji rozwojowej 1.1 wybierz panel docelowy w polu **Sprawdź na**, a potem użyj **Sprawdź**, aby na tym panelu zweryfikować i porównać niezapisany YAML. Upewnij się, że właściwe dane identyfikacyjne pasują, a podobne nie, zwłaszcza w panelach o tym samym modelu referencyjnym Rockchip. Jeśli profil ma też szeroką regułę zastępczą, nadaj jej niższy priorytet gałęzi i przetestuj konflikt z innym profilem, w którym musi wygrać dokładna reguła dla innego produktu.
 
-Najpierw aktywuj tę minimalną rewizję. Sprawdź, czy usługa wznawia działanie, strona „Profil” oznacza rewizję jako aktywną, funkcje bezpieczne w profilu Generic nadal działają, a wycofanie przywraca poprzednią rewizję.
+Najpierw aktywuj tę minimalną rewizję. W aplikacji 1.0 przed aktywacją zapisz nieaktywną rewizję lokalną. W zarządzanym trybie wersji rozwojowej 1.1 zapisz niezależny profil przed przypisaniem go do panelu testowego. Zapisanie zmian we wspólnym profilu może zaktualizować korzystające z niego panele. Potwierdź, że usługa wznowiła działanie, działa właściwa rewizja, podstawowe funkcje dostępne w Generic nadal działają, a wycofanie przywraca poprzednią rewizję. Zanim założysz, że zarządzany panel pozostanie na przywróconej rewizji, sprawdź obowiązujące centralne przypisanie lub ustawienie domyślne.
 
 ### Etap 2. Standardowe funkcje systemu Android
 
@@ -29,7 +29,7 @@ Dodaj proponowane ścieżki lub warianty oprogramowania układowego, które maj�
 
 ### Etap 4. Po jednej funkcji sterowania sprzętem widocznej dla użytkownika
 
-W każdej rewizji przetestuj tylko jedną diodę LED, jeden przycisk, jeden przekaźnik albo jeden mechanizm sterowania ekranem. Zadbaj o to, by dało się zaobserwować skutek na sprzęcie i odzyskać sprawność panelu bez używania nowej funkcji. Jeśli testujesz wyłączanie ekranu, najpierw sprawdź, czy ekran można wybudzić dotykiem na panelu. Dopiero potem polegaj na Home Assistant lub czujniku zbliżenia. Aplikacja ha-paneld nigdy nie może pozostawić panelu z ciemnym ekranem, który nie reaguje.
+W każdej rewizji przetestuj tylko jedną diodę LED, jeden przycisk, jeden przekaźnik albo jeden mechanizm sterowania ekranem. Zadbaj o możliwość zaobserwowania fizycznego wyniku i o ścieżkę odzyskiwania niezależną od nowego mechanizmu. Jeśli rewizja wyłącza ekran, potwierdź lokalny sposób wybudzenia, na przykład dotykiem lub fizycznym przyciskiem, zanim zaczniesz polegać na Home Assistant albo czujniku zbliżenia. ha-paneld nie może pozostawić panelu z ciemnym ekranem i bez reakcji.
 
 W przypadku urządzeń wejściowych sprawdź węzeł zdarzeń, typ i kod zdarzenia, zachowanie przy naciśnięciu i zwolnieniu oraz to, czy wyłączne przejęcie wejścia blokuje istotną akcję systemu Android. Nie przejmuj na wyłączność wejścia obsługującego przycisk zasilania ani wejścia nawigacyjnego tylko dlatego, że numer zdarzenia wydaje się pasować.
 
@@ -45,7 +45,7 @@ Sterownik korzystający z uprawnień root lub z pomocnika musi pozostać ogranic
 
 Uruchom ponownie usługę ha-paneld przez procedurę aktywacji profilu. Następnie sprawdź zwykły restart urządzenia tylko na sprzęcie, który jest pod nadzorem na miejscu i dla którego taki restart jest bezpieczny. Upewnij się, że po restarcie wraca wybrana rewizja, utrata uprawnień jest zgłaszana wprost, a interfejs zarządzania nadal działa, gdy próba wykrycia sprzętu przez sterownik się nie powiedzie.
 
-Wyświetl podgląd celowo niepoprawnego lub niezgodnego profilu i potwierdź, że nie można go zapisać ani aktywować przez zwykły interfejs. W środowisku deweloperskim sprawdź też za pomocą mechanizmu testowego, co się stanie, gdy już zainstalowana rewizja stanie się niezgodna po aktualizacji rdzenia aplikacji. Potwierdź automatyczny powrót do ostatniej znanej poprawnej rewizji. Sprawdź, czy zmiana dostępnych funkcji zarówno dodaje nowe encje przez mechanizm wykrywania Home Assistant, jak i usuwa z niego nieaktualne encje.
+Wyświetl podgląd celowo niepoprawnego lub niezgodnego profilu i potwierdź, że nie można go aktywować zwykłą procedurą. W aplikacji 1.0 walidacja podglądu na panelu musi się powieść przed użyciem opcji **Zapisz wersję**. W edytorze wersji rozwojowej 1.1 użyj **Sprawdź** na panelu docelowym przed zapisem lub przypisaniem. W środowisku testowym sprawdź też przypadek, w którym zainstalowana rewizja traci zgodność po aktualizacji rdzenia, i potwierdź automatyczny powrót do ostatniej sprawnej rewizji. Sprawdź, czy zmiana funkcji usuwa nieaktualne encje wykrywania Home Assistant i dodaje nowe.
 
 ## Co dokumentować
 
@@ -83,15 +83,15 @@ Walidacja potwierdza poprawność deklaracji i parametrów, a nie obecność fiz
 
 ### Aktywacja ma stan oczekujący i strona traci połączenie
 
-To normalne podczas ponownego uruchamiania usługi. Strona „Profil” regularnie sprawdza stan usługi i katalog. Połącz się ponownie z tym samym panelem i sprawdź, czy testowana rewizja jest już aktywna, nadal przez chwilę oczekuje na aktywację, czy została automatycznie wycofana.
+Krótkie rozłączenie podczas ponownego uruchamiania usługi jest spodziewane. Strona **Profil** w wydanej aplikacji 1.0 regularnie sprawdza stan usługi i katalog. Połącz się z tym samym panelem i ustal, czy proponowana rewizja została aktywowana, przez chwilę oczekiwała na aktywację, czy została automatycznie wycofana. W edytorze wersji rozwojowej 1.1 sprawdź zgłoszoną działającą wersję po ponownym połączeniu panelu. Sam zapis przypisania nie potwierdza aktywacji.
 
 ### Testowana rewizja została automatycznie wycofana
 
-Pozostaw aktywną ostatnią znaną poprawną rewizję. Wyeksportuj wersję, której nie udało się aktywować, i przejrzyj diagnostykę aktywacji, zanim zmienisz ją w nową rewizję. Nie ponawiaj aktywacji danych o identycznej zawartości bajtowej. Ogranicz zmianę do jednej funkcji, sprawdź wymagania i uprawnienia, a następnie ponów test.
+Pozostaw aktywną ostatnią sprawną rewizję. Na centralnie zarządzanym panelu sprawdź, czy przypisanie lub wspólne ustawienie domyślne może przesłonić odzyskiwanie lub uniemożliwić określone działanie. Wyeksportuj lub zachowaj rewizję, której aktywacja się nie powiodła, i przejrzyj jej diagnostykę aktywacji przed utworzeniem poprawionej rewizji. Nie aktywuj wielokrotnie tej samej treści. Ogranicz poprawkę do jednej funkcji, potwierdź wymagania i uprawnienia, a potem ponów test.
 
 ### Podgląd zapisu lub stan katalogu przy aktywacji jest nieaktualny
 
-Jeśli przy zapisie pojawi się komunikat o nieaktualnym podglądzie, jeszcze raz sprawdź poprawność tego samego YAML bez wprowadzania zmian, a następnie ponownie wybierz „Zapisz wersję”. Zapis używa krótkotrwałego, jednorazowego tokenu powiązanego z dokładną zawartością bajtową YAML. Jeśli przy aktywacji pojawi się komunikat o nieaktualnej wersji katalogu, odśwież katalog, ponownie porównaj rewizje i spróbuj jeszcze raz aktywować dokładnie tę rewizję, którą sprawdzono.
+Jeśli podgląd na stronie **Profil** aplikacji 1.0 stracił ważność, ponownie sprawdź niezmieniony YAML i wybierz **Zapisz wersję**. Lokalny zapis wykorzystuje krótkotrwały, jednorazowy token związany z dokładnymi bajtami YAML. Jeśli aktywacja zgłosi nieaktualny stan katalogu, odśwież katalog, ponów porównanie i aktywuj dokładnie tę rewizję, którą sprawdzono. Jeśli w edytorze wersji rozwojowej 1.1 ktoś inny zmienił wspólną rewizję, wczytaj ją ponownie i porównaj lub wybierz **Edytuj kopię**, aby zachować własny szkic oddzielnie.
 
 ### Lokalny katalog profili jest pełny
 

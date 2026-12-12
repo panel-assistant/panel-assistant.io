@@ -41,11 +41,11 @@ Lenovo 为 ThinkSmart View 的配置列出了摄像头和麦克风硬件，但�
 
 按照[社区目录流程](/zh-hans/reference/profiles/community/)导入 [`community-lenovo-thinksmart-view-lineageos.yaml`](https://github.com/panel-assistant/android/blob/main/docs/profiles/unofficial/community-lenovo-thinksmart-view-lineageos.yaml)，进行验证，并在有人位于面板前时激活。重启后：
 
-1. 确认配置文件页面显示 `Unofficial Lenovo ThinkSmart View (LineageOS)` 处于激活状态，且未回滚到 Generic。
+1. 确认当前激活的配置文件为 `Unofficial Lenovo ThinkSmart View (LineageOS)`，且面板没有回退到 Generic。
 2. 从 Home Assistant 关闭**屏幕**，并确认 Android 完全进入休眠。
 3. 从 Home Assistant 打开**屏幕**，并确认直接返回仪表盘而不出现锁屏界面。如果失败，请使用实体音量按钮恢复。
 4. 确认仅触摸不会唤醒面板，与原始硬件测试一致。
 5. 检查环境光和接近传感器的数值是否会随物理变化而响应。
-6. 在依赖此配置文件进行无人值守运行之前，先试用**回滚**功能。
+6. 请在面板现场仍有人时，按照社区目录流程测试恢复途径，再让配置文件无人值守运行。
 
 贡献者的报告涵盖了在所报告固件上执行的步骤 2 和 3，这正是 `tested_firmware` 所记录的内容。

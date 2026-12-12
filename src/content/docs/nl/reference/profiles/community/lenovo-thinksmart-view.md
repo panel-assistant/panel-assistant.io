@@ -41,11 +41,11 @@ Lenovo vermeldt camera- en microfoonhardware voor ThinkSmart View-configuraties,
 
 Volg de [procedure voor de communitycatalogus](/nl/reference/profiles/community/) om [`community-lenovo-thinksmart-view-lineageos.yaml`](https://github.com/panel-assistant/android/blob/main/docs/profiles/unofficial/community-lenovo-thinksmart-view-lineageos.yaml) te importeren, te valideren en te activeren terwijl er iemand voor het paneel staat. Na het opnieuw opstarten:
 
-1. Controleer of de pagina **Profiel** `Unofficial Lenovo ThinkSmart View (LineageOS)` als actief weergeeft en niet terugvalt op Generic.
+1. Controleer of het actieve profiel `Unofficial Lenovo ThinkSmart View (LineageOS)` is en of het paneel niet is teruggevallen op Generic.
 2. Schakel **Scherm** uit vanuit Home Assistant en controleer of Android volledig in de slaapstand gaat.
 3. Schakel **Scherm** in vanuit Home Assistant en controleer of het dashboard zonder vergrendelscherm terugkomt. Als dit mislukt, gebruik dan een fysieke volumeknop om het paneel weer uit de slaapstand te halen.
 4. Controleer of alleen aanraken het paneel niet uit de slaapstand haalt, overeenkomstig de oorspronkelijke hardwaretest.
 5. Controleer of de waarden voor omgevingslicht en nabijheid op fysieke veranderingen reageren.
-6. Probeer **Terugdraaien** uit voordat je zonder toezicht op het profiel vertrouwt.
+6. Test de herstelroute uit de communityprocedure terwijl er nog iemand bij het paneel is, voordat je zonder toezicht op het profiel vertrouwt.
 
 Het rapport van de bijdrager behandelt stappen 2 en 3 op de gemelde firmware; dat is wat `tested_firmware` vastlegt.

@@ -1,10 +1,10 @@
 ---
 title: La gara di velocità
-description: Due pannelli a parete identici, la stessa plancia, gli stessi tocchi nello stesso istante. Uno esegue l'app Home Assistant Companion come fornita sul pannello; l'altro esegue Panel Assistant. Misure, filmati e perché la latenza conta più del cronometro.
+description: Due pannelli a parete identici, la stessa plancia, gli stessi tocchi nello stesso istante. Uno esegue l'app Home Assistant Companion sul motore web del firmware dei pannelli. L'altro esegue Panel Assistant. Misure, filmati e perché la latenza conta più del cronometro.
 sourceCommit: 1969c9acf0faa42c05410c5b96af34f9e6b10eb4
 ---
 
-Due pannelli Sonoff NSPanel Pro 86 affiancati sulla stessa istanza Home Assistant, ognuno con una copia identica della stessa plancia. Uno script tocca entrambi gli schermi nello stesso istante, pagina dopo pagina, e un orologio sotto ogni pannello si ferma quando quello schermo ha risposto. Il pannello a sinistra esegue l'app Home Assistant Companion sul motore web fornito dal firmware del pannello. Quello a destra esegue Panel Assistant sul motore web che installa autonomamente. Poi i pannelli si scambiano i ruoli e la gara viene ripetuta, così la velocità propria di nessun pannello può influenzare il risultato.
+Il 25 ottobre 2026, due pannelli Sonoff NSPanel Pro 86 hanno funzionato fianco a fianco sulla stessa istanza di Home Assistant, ognuno con una copia identica della stessa plancia. Uno script tocca entrambi gli schermi nello stesso istante, pagina dopo pagina, e un orologio sotto ogni pannello si ferma quando quello schermo ha risposto. Il pannello a sinistra esegue l'app Home Assistant Companion sul motore web fornito dal firmware del pannello. Quello a destra esegue Panel Assistant su una WebView compatibile basata su Chromium 138. Poi i pannelli si scambiano i ruoli e la gara viene ripetuta, così la velocità propria di nessun pannello può influenzare il risultato.
 
 ## Rendering: circa il doppio della velocità
 
@@ -20,7 +20,7 @@ Sette tocchi: tre cambi di pagina, un ritorno alla pagina iniziale e tre tocchi 
 | Frequenza dei fotogrammi della pagina della plancia a riposo | 5 fotogrammi al secondo                | 59 fotogrammi al secondo               |
 | Entità monitorate dalla pagina                               | 4,118                                  | 54                                     |
 
-La pagina della plancia con Panel Assistant monitora solo le entità che mostra. Con l'app Companion riceve ogni cambiamento di stato della casa, migliaia di entità, e passa la maggior parte del tempo a elaborarli. Ecco perché la stessa pagina viene disegnata a cinque fotogrammi al secondo su un pannello e sessanta sull'altro, e perché i processi di disegno consumano due volte e mezzo il processore.
+In queste prove, la pagina della plancia con Panel Assistant monitorava solo le entità che mostrava. Con l’app Companion riceveva le variazioni di stato di migliaia di entità. Nel confronto cambiavano anche il renderer e il motore WebView, quindi le misure mostrano la differenza complessiva tra le due configurazioni.
 
 ![Filmato B: i pannelli scambiati, il secondo con l'app Companion, il primo con Panel Assistant](/screenshots/drag-race-film-b.gif)
 
@@ -39,13 +39,13 @@ Gli stessi due pannelli, la stessa scheda luce, la luce spenta su entrambi. Un d
 | Luce visibilmente accesa dopo il primo tocco | 15.2 s, dopo tre tocchi                                                       | 0.3 s, dopo un tocco                   |
 | Le altre due riprese                         | 7 s dopo un tocco; pagina ancora in caricamento, tre tocchi, nessun risultato | 0.3 s dopo un tocco, ogni volta        |
 
-Quindici secondi non sono un pannello lento. Sono un pannello a cui hai rinunciato e da cui ti sei allontanato, e la luce si accende alle tue spalle. La pagina con l'app Companion non era guasta: era impegnata a elaborare il flusso di stati di tutta la casa su un pannello a quattro core, e il tocco aspettava il proprio turno dietro quel lavoro. La pagina di Panel Assistant doveva occuparsi solo delle proprie entità, quindi il tocco è stato gestito subito.
+Quindici secondi non sono un pannello lento. Sono un pannello a cui hai rinunciato e da cui ti sei allontanato, e la luce si accende alle tue spalle. Nella prova filmata, nella configurazione con l’app Companion la risposta visibile è arrivata dopo i tocchi ripetuti. Nella configurazione con Panel Assistant il primo tocco ha prodotto una risposta visibile in 0,3 s.
 
 ## Come sono state effettuate le misure
 
 - Due pannelli Sonoff NSPanel Pro 86 (Rockchip PX30 a quattro core, schermi 480 per 480) su un'unica istanza Home Assistant di produzione con circa 4,100 entità e circa 20 cambiamenti di stato al secondo.
 - Due copie di una plancia, identiche tranne per la luce associata a una scheda, così che i due pannelli non si contendano mai una singola entità.
-- L'app Companion 2026.6.5 sul motore web del firmware, Chromium 107, che è ciò che esegue ancora la maggior parte dei pannelli installati. Panel Assistant su Chromium 138, il motore web compatibile usato per queste prove.
+- L'app Companion 2026.6.5 sul motore web del firmware dei pannelli usati per le prove, Chromium 107. Panel Assistant su Chromium 138, il motore web compatibile usato per queste prove.
 - Tocchi iniettati come eventi grezzi dello schermo nello stesso istante su entrambi i pannelli. Ogni passaggio registrato dal pannello stesso; il cronometro parte dal tocco e si ferma quando lo schermo smette di cambiare. Un passaggio che sta ancora cambiando quando termina il suo filmato invalida la prova.
 - Tre prove per ciascuna disposizione, con la prova mediana filmata. Una scheda musicale che scaricava testi da internet è stata rimossa dalla gara, poiché nessuna app del pannello può velocizzare un servizio esterno, e la pagina della fotocamera dal vivo è stata esclusa perché il suo tempo riguarda l'avvio dello streaming invece del lavoro sulla plancia.
 

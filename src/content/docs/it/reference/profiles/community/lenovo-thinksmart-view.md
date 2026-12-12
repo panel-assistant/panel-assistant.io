@@ -41,11 +41,11 @@ Lenovo elenca fotocamera e microfono tra i componenti hardware delle configurazi
 
 Segui la [procedura del catalogo della community](/it/reference/profiles/community/) per importare [`community-lenovo-thinksmart-view-lineageos.yaml`](https://github.com/panel-assistant/android/blob/main/docs/profiles/unofficial/community-lenovo-thinksmart-view-lineageos.yaml), convalidarlo e attivarlo mentre qualcuno si trova davanti al pannello. Dopo il riavvio:
 
-1. Conferma che la pagina Profilo mostri `Unofficial Lenovo ThinkSmart View (LineageOS)` come attivo e che non venga ripristinato Generic.
+1. Conferma che il profilo attivo sia `Unofficial Lenovo ThinkSmart View (LineageOS)` e che il pannello non sia tornato a Generic.
 2. Disattiva **Schermo** da Home Assistant e conferma che Android entri completamente in sospensione.
 3. Attiva **Schermo** da Home Assistant e conferma che la plancia ricompaia senza una schermata di blocco. Se ciò non avviene, usa un pulsante fisico del volume per ripristinare il funzionamento.
 4. Conferma che il solo tocco non risvegli il pannello, in accordo con il test hardware originale.
 5. Verifica che i valori di luce ambientale e prossimità rispondano a cambiamenti fisici.
-6. Prova **Ripristina** prima di affidarti al profilo senza supervisione.
+6. Mentre qualcuno è ancora davanti al pannello, prova la procedura di ripristino descritta nella guida della community prima di affidarti al profilo senza supervisione.
 
 Il rapporto del collaboratore copre i passaggi 2 e 3 sul firmware segnalato, ed è questo che `tested_firmware` registra.
