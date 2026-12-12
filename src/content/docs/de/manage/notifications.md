@@ -27,12 +27,12 @@ Jede Nachricht landet in der Liste **Benachrichtigungen** von Home Assistant. Do
 
 Wie stark eine Nachricht unterbricht, hängt wie beim Smartphone von ihrer Dringlichkeitsstufe ab.
 
-| Stufe                      | Auf dem Panel                                           |
-| -------------------------- | ------------------------------------------------------- |
+| Stufe                      | Auf dem Panel                                                                     |
+| -------------------------- | --------------------------------------------------------------------------------- |
 | `passive` oder keine Stufe | Nachrichten ohne Schaltflächen erscheinen nur in der Liste der Benachrichtigungen |
-| `active`                   | Ein kleiner Hinweis für 5 Sekunden, mit Bild eine Karte |
-| `time-sensitive`           | Eine Karte für 10 Sekunden                              |
-| `critical`                 | Eine Karte mit rotem Rand für 20 Sekunden               |
+| `active`                   | Ein kleiner Hinweis für 5 Sekunden, mit Bild eine Karte                           |
+| `time-sensitive`           | Eine Karte für 10 Sekunden                                                        |
+| `critical`                 | Eine Karte mit rotem Rand für 20 Sekunden                                         |
 
 Eine Nachricht mit Schaltflächen wird immer als Karte angezeigt und bleibt auf dem Panel, bis jemand darauf reagiert. Benachrichtigungen schalten weder den Bildschirm ein noch lassen sie eine LED aufleuchten. Mit Version 1.1 der Panel-App und der Integration können Panels, die Benachrichtigungstöne unterstützen, bei Nachrichten der Stufen `time-sensitive` und `critical` ihren integrierten Signalton abspielen. Ein gültiger Wert für `push.sound` kann denselben Signalton bei jeder Unterbrechungsstufe anfordern. Dabei gelten die Audioeinstellungen des Panels.
 

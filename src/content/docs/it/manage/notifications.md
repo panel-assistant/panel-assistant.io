@@ -29,7 +29,7 @@ Il livello di interruzione determina quanto il messaggio richiama l'attenzione, 
 
 | Livello                    | Sul pannello                                                          |
 | -------------------------- | --------------------------------------------------------------------- |
-| `passive` o nessun livello | Senza pulsanti, il messaggio appare solo nell'elenco Notifiche |
+| `passive` o nessun livello | Senza pulsanti, il messaggio appare solo nell'elenco Notifiche        |
 | `active`                   | Un piccolo avviso per 5 secondi, o una scheda se contiene un'immagine |
 | `time-sensitive`           | Una scheda per 10 secondi                                             |
 | `critical`                 | Una scheda con bordo rosso per 20 secondi                             |

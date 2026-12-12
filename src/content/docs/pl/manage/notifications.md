@@ -29,7 +29,7 @@ Tak jak na telefonie, poziom przerwania decyduje o sposobie zwrócenia uwagi na 
 
 | Poziom                     | Na panelu                                                              |
 | -------------------------- | ---------------------------------------------------------------------- |
-| `passive` lub brak poziomu | Bez przycisków pojawia się tylko na liście powiadomień                  |
+| `passive` lub brak poziomu | Bez przycisków pojawia się tylko na liście powiadomień                 |
 | `active`                   | Mały komunikat przez 5 sekund lub karta, jeśli wiadomość zawiera obraz |
 | `time-sensitive`           | Karta przez 10 sekund                                                  |
 | `critical`                 | Karta z czerwoną obwódką przez 20 sekund                               |

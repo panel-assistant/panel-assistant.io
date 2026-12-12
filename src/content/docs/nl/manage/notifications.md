@@ -29,7 +29,7 @@ Net als op een telefoon bepaalt het urgentieniveau hoe opvallend het bericht ver
 
 | Niveau                   | Op het paneel                                                                              |
 | ------------------------ | ------------------------------------------------------------------------------------------ |
-| `passive` of geen niveau | Zonder knoppen verschijnt het bericht alleen in de lijst met meldingen |
+| `passive` of geen niveau | Zonder knoppen verschijnt het bericht alleen in de lijst met meldingen                     |
 | `active`                 | Een kleine melding gedurende 5 seconden, of een kaart als het bericht een afbeelding heeft |
 | `time-sensitive`         | Een kaart gedurende 10 seconden                                                            |
 | `critical`               | Een kaart met een rode rand gedurende 20 seconden                                          |

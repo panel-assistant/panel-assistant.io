@@ -29,7 +29,7 @@ El nivel de interrupción determina cuánto destaca un mensaje, igual que en un 
 
 | Nivel                 | En el panel                                                              |
 | --------------------- | ------------------------------------------------------------------------ |
-| `passive` o sin nivel | Sin botones, solo aparece en la lista de notificaciones                 |
+| `passive` o sin nivel | Sin botones, solo aparece en la lista de notificaciones                  |
 | `active`              | Un aviso pequeño durante 5 segundos, o una tarjeta si incluye una imagen |
 | `time-sensitive`      | Una tarjeta durante 10 segundos                                          |
 | `critical`            | Una tarjeta con borde rojo durante 20 segundos                           |

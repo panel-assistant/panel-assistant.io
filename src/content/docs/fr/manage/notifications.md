@@ -29,7 +29,7 @@ Comme sur un téléphone, le niveau d’interruption détermine la visibilité d
 
 | Niveau             | Sur le panneau                                                                  |
 | ------------------ | ------------------------------------------------------------------------------- |
-| `passive` ou aucun | Sans boutons, le message apparaît uniquement dans la liste des notifications |
+| `passive` ou aucun | Sans boutons, le message apparaît uniquement dans la liste des notifications    |
 | `active`           | Un petit avis pendant 5 secondes, ou une carte si le message contient une image |
 | `time-sensitive`   | Une carte pendant 10 secondes                                                   |
 | `critical`         | Une carte bordée de rouge pendant 20 secondes                                   |
