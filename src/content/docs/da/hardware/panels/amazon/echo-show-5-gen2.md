@@ -69,7 +69,7 @@ ownerReports:
         notes: Der blev ikke rapporteret nogen relæer.
     limitations:
       - Ejerens diagnoserapport fra 12. juli viste, at panelet matchede den foreløbige profil, mens den fulgte med appen. Siden v0.9.5 har profiludkastet kunnet importeres manuelt. Rapporten stammer fra før dette udkast.
-      - Begge rapporter kom fra samme ejer og gjaldt samme andengenerationsenhed fra 2021 med samme LineageOS-systemimage.
+      - Begge rapporter kom fra samme ejer og gjaldt samme enhed af anden generation fra 2021 med samme LineageOS-systemimage.
 ---
 
 En ejer rapporterede, at ha-paneld kørte på en Echo Show 5 (2. generation, 2021, `cronos`) med LineageOS 18.1. Projektet har endnu ikke bekræftet det på en enhed. Fabriksudgaven af Fire OS understøttes ikke, og rapporten bekræfter ingen understøttelse af Kids-udgaven eller andre Echo Show-modeller.
