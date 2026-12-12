@@ -76,5 +76,5 @@ Profilfiler behandles som data fra en ikke-klarert kilde. De lastes ikke som pro
 5. **Medieavspilling bruker standard HTTPS-verifisering og tillater ukryptert HTTP** for lydkilder på lokalnettet, i tråd med tillitsmodellen for lokalnettet.
 
 :::note
-Se [arkitekturen for maskinvareprofiler](/nb/reference/profiles/architecture/) (på engelsk) for hvordan enhetsspesifikke su-kall og tilgang via hjelpeprosessen er organisert per plattform.
+Se [arkitekturen for maskinvareprofiler](/nb/reference/profiles/architecture/) for hvordan enhetsspesifikke su-kall og tilgang via hjelpeprosessen er organisert per plattform.
 :::

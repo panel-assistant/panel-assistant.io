@@ -9,7 +9,7 @@ sourceCommit: faf4749b709b6d8fed83947ab1c421315c48c77d
 
 Os perfis descrevem as características próprias de um modelo de painel de parede Android: como o ha-paneld o reconhece, que controladores de hardware compilados pode usar, as características conhecidas do ecrã e dos sensores e as variantes que dependem do firmware. Os perfis são ficheiros YAML legíveis. Pode consultá-los, exportá-los, editá-los, importá-los e ativá-los numa instalação em execução, sem recompilar a aplicação Android.
 
-Este é o guia prático para criar perfis. Consulte a [referência de formato e compatibilidade](/pt-pt/reference/profiles/format/) para conhecer o modelo do documento, o [guia de testes e resolução de problemas](/pt-pt/reference/profiles/testing/) antes de ativar controlos de hardware e o [guia de partilha e contribuição](/pt-pt/reference/profiles/sharing/) antes de publicar um perfil. Existe também um catálogo separado de [perfis da comunidade](/pt-pt/reference/profiles/community/) para importação manual. Estes guias e o catálogo estão em inglês. Os perfis da comunidade não fazem parte do suporte incluído na aplicação.
+Este é o guia prático para criar perfis. Consulte a [referência de formato e compatibilidade](/pt-pt/reference/profiles/format/) para conhecer o modelo do documento, o [guia de testes e resolução de problemas](/pt-pt/reference/profiles/testing/) antes de ativar controlos de hardware e o [guia de partilha e contribuição](/pt-pt/reference/profiles/sharing/) antes de publicar um perfil. Existe também um catálogo separado de [perfis da comunidade](/pt-pt/reference/profiles/community/) para importação manual. Os perfis da comunidade não fazem parte do suporte incluído na aplicação.
 
 Os perfis incluídos na aplicação encontram-se no repositório do ha-paneld, em [`app/src/main/assets/device-profiles`](https://github.com/panel-assistant/android/tree/main/app/src/main/assets/device-profiles).
 
@@ -36,10 +36,10 @@ Precisa de uma instalação do ha-paneld com suporte para perfis e de um navegad
 1. Abra a página do dispositivo do painel no Home Assistant, escolha **Aceder** e abra <span lang="en">**Profile**</span>. Para uma ligação direta, use a porta HTTP indicada pelo painel (`http://<panel-ip>:8888/profiles` com a porta predefinida).
 2. Se o ha-paneld já reconhecer o painel, use <span lang="en">**Export**</span> para guardar a revisão ativa exata. Os perfis incluídos na aplicação são imutáveis. <span lang="en">**Fork**</span> cria uma cópia local independente para editar.
 3. Se o painel usar **Generic**, selecione <span lang="en">**Generate device draft**</span> para gerar um rascunho. O rascunho inclui os dados de identificação do painel e identifica expressamente os valores desconhecidos e as tarefas por concluir. Não presume características de hardware que exijam privilégios nem faz uma sondagem ativa.
-4. Atribua ao perfil um ID estável em minúsculas e uma versão, preencha os metadados de proveniência e compatibilidade e comece por regras de correspondência exatas. Use o [exemplo abaixo](#examples) e a [referência de formato](/pt-pt/reference/profiles/format/) (em inglês).
+4. Atribua ao perfil um ID estável em minúsculas e uma versão, preencha os metadados de proveniência e compatibilidade e comece por regras de correspondência exatas. Use o [exemplo abaixo](#examples) e a [referência de formato](/pt-pt/reference/profiles/format/).
 5. Use <span lang="en">**Import**</span> e <span lang="en">**Validate YAML**</span> para pré-visualizar o perfil candidato. Reveja os dados de identificação, os controladores e as vias de hardware, as alterações às entidades do Home Assistant e as permissões exigidas.
 6. Escolha <span lang="en">**Save revision**</span> para guardar uma revisão local imutável e inativa.
-7. Siga a [lista de verificação de testes](/pt-pt/reference/profiles/testing/) (em inglês). Tenha alguém junto ao painel sempre que alterar o ecrã, as entradas, os LEDs, os relés, os pacotes ou outro comportamento privilegiado. <span lang="en">**Activate**</span> exige a confirmação da revisão exata e reinicia a aplicação do painel.
+7. Siga a [lista de verificação de testes](/pt-pt/reference/profiles/testing/). Tenha alguém junto ao painel sempre que alterar o ecrã, as entradas, os LEDs, os relés, os pacotes ou outro comportamento privilegiado. <span lang="en">**Activate**</span> exige a confirmação da revisão exata e reinicia a aplicação do painel.
 8. Após o reinício, confirme a revisão ativa esperada, as funções e as entidades do Home Assistant. Teste <span lang="en">**Rollback**</span>. Uma ativação mal sucedida pode repor a última revisão conhecida como funcional.
 
 **Versões de desenvolvimento do Panel Assistant 1.1 com uma aplicação do painel compatível:** abra **Todos os painéis** → **Perfis** no Home Assistant. Quando a aplicação do painel 1.1 compatível é usada com integrações mais antigas, a página incorporada mostra instruções.
@@ -149,9 +149,9 @@ Trate uma alteração às regras de correspondência, a um controlador privilegi
 
 ## Próximos passos
 
-- [Formato e compatibilidade de perfis](/pt-pt/reference/profiles/format/) (em inglês)
-- [Testes e resolução de problemas](/pt-pt/reference/profiles/testing/) (em inglês)
-- [Partilha e contribuição de perfis](/pt-pt/reference/profiles/sharing/) (em inglês)
-- [Arquitetura dos perfis de dispositivo](/pt-pt/reference/profiles/architecture/) (em inglês)
+- [Formato e compatibilidade de perfis](/pt-pt/reference/profiles/format/)
+- [Testes e resolução de problemas](/pt-pt/reference/profiles/testing/)
+- [Partilha e contribuição de perfis](/pt-pt/reference/profiles/sharing/)
+- [Arquitetura dos perfis de dispositivo](/pt-pt/reference/profiles/architecture/)
 - [Modelo de segurança](/pt-pt/reference/security/)
 - [Hardware dos painéis](/pt-pt/hardware/)

@@ -9,7 +9,7 @@ sourceCommit: faf4749b709b6d8fed83947ab1c421315c48c77d
 
 Paneeliprofiili kuvaa Android-seinäpaneelimallin erityispiirteet: miten ha-paneld tunnistaa mallin, mitä sovellukseen käännettyjä laiteajureita se voi käyttää, mitä näytöstä ja antureista tiedetään ja miten eri laiteohjelmistoversiot poikkeavat toisistaan. Profiilit ovat ihmisen luettavia YAML-tiedostoja. Käynnissä olevassa ha-paneld-asennuksessa niitä voi tarkastaa, viedä, muokata, tuoda ja ottaa käyttöön tarvitsematta kääntää Android-sovellusta uudelleen.
 
-Tämä sivu opastaa profiilin kirjoittamisessa. Dokumentin rakenne on kuvattu [muoto- ja yhteensopivuusviitteessä](/fi/reference/profiles/format/) (englanniksi). Katso [testaus ja vianmääritys](/fi/reference/profiles/testing/) (englanniksi) ennen laiteohjainten käyttöönottoa ja [jakamis- ja osallistumisohje](/fi/reference/profiles/sharing/) (englanniksi) ennen profiilin julkaisemista. Erillisessä [yhteisöprofiilien luettelossa](/fi/reference/profiles/community/) (englanniksi) olevat tiedostot tuodaan käsin. Sovelluksen mukana toimitettava tuki ei kata niitä.
+Tämä sivu opastaa profiilin kirjoittamisessa. Dokumentin rakenne on kuvattu [muoto- ja yhteensopivuusviitteessä](/fi/reference/profiles/format/). Katso [testaus ja vianmääritys](/fi/reference/profiles/testing/) ennen laiteohjainten käyttöönottoa ja [jakamis- ja osallistumisohje](/fi/reference/profiles/sharing/) ennen profiilin julkaisemista. Erillisessä [yhteisöprofiilien luettelossa](/fi/reference/profiles/community/) olevat tiedostot tuodaan käsin. Sovelluksen mukana toimitettava tuki ei kata niitä.
 
 Sovelluksen mukana toimitettavat profiilit ovat ha-paneldin repositoriossa hakemistossa [`app/src/main/assets/device-profiles`](https://github.com/panel-assistant/android/tree/main/app/src/main/assets/device-profiles).
 
@@ -36,10 +36,10 @@ Tarvitset profiileja tukevan ha-paneld-asennuksen ja verkkoselaimen. Android Stu
 1. Avaa paneelin laitesivu Home Assistantissa, valitse **Vieraile** ja avaa sitten <span lang="en">**Profile**</span>. Jos muodostat suoran yhteyden, käytä paneelin ilmoittamaa HTTP-porttia (oletusportilla `http://<panel-ip>:8888/profiles`).
 2. Jos ha-paneld tunnistaa jo paneelin, vie tarkka käytössä oleva profiiliversio valitsemalla <span lang="en">**Export**</span>. Mukana toimitettuja profiileja ei voi muuttaa. <span lang="en">**Fork**</span> luo itsenäisen paikallisen kopion muokkausta varten.
 3. Jos paneeli käyttää <span lang="en">**Generic**</span>-profiilia, valitse <span lang="en">**Generate device draft**</span>. Luonnos sisältää paneelin tunnistetiedot ja erikseen merkityt tuntemattomat tai keskeneräiset arvot. Se ei arvaa korotettuja oikeuksia tarvitsevaa laitteistoa eikä tee aktiivista laitteistotarkistusta.
-4. Anna profiilille pysyvä pienikirjaiminen tunnus ja versio, täydennä alkuperä- ja yhteensopivuustiedot ja aloita tarkoilla tunnistussäännöillä. Katso [alla oleva esimerkki](#examples) ja [muotoviite](/fi/reference/profiles/format/) (englanniksi).
+4. Anna profiilille pysyvä pienikirjaiminen tunnus ja versio, täydennä alkuperä- ja yhteensopivuustiedot ja aloita tarkoilla tunnistussäännöillä. Katso [alla oleva esimerkki](#examples) ja [muotoviite](/fi/reference/profiles/format/).
 5. Esikatsele ehdokasta valitsemalla <span lang="en">**Import**</span> ja <span lang="en">**Validate YAML**</span>. Tarkista tunnistetiedot, ajuri- ja laitereitit, Home Assistant -entiteettien muutokset ja vaadittavat käyttöoikeudet.
 6. Tallenna muuttumaton paikallinen versio valitsemalla <span lang="en">**Save revision**</span>. Versio ei vielä tule käyttöön.
-7. Noudata [testauksen tarkistuslistaa](/fi/reference/profiles/testing/) (englanniksi). Varmista, että joku on paneelin luona, kun muutat näytön, syötteiden, ledien, releiden, pakettien tai muiden korotettuja oikeuksia edellyttävien toimintojen asetuksia. <span lang="en">**Activate**</span> edellyttää tarkan version vahvistamista ja käynnistää paneelisovelluksen uudelleen.
+7. Noudata [testauksen tarkistuslistaa](/fi/reference/profiles/testing/). Varmista, että joku on paneelin luona, kun muutat näytön, syötteiden, ledien, releiden, pakettien tai muiden korotettuja oikeuksia edellyttävien toimintojen asetuksia. <span lang="en">**Activate**</span> edellyttää tarkan version vahvistamista ja käynnistää paneelisovelluksen uudelleen.
 8. Varmista uudelleenkäynnistyksen jälkeen käytössä oleva versio, ominaisuudet ja Home Assistant -entiteetit. Testaa myös <span lang="en">**Rollback**</span>. Jos käyttöönotto epäonnistuu, paneeli voi palata viimeksi toimivaksi todettuun versioon.
 
 **Panel Assistantin 1.1-kehitysversio ja yhteensopiva paneelisovellus:** avaa Home Assistantissa **Kaikki paneelit** → **Profiilit**. Yhteensopiva 1.1-paneelisovellus näyttää vanhemmille integraatioille ohjeen upotetulla sivulla.
@@ -149,9 +149,9 @@ Tunnistuksen, korotettuja oikeuksia vaativan ajurin, reitin, laiteohjelmistovari
 
 ## Seuraavat vaiheet
 
-- [Profiilien muoto ja yhteensopivuus](/fi/reference/profiles/format/) (englanniksi)
-- [Testaus ja vianmääritys](/fi/reference/profiles/testing/) (englanniksi)
-- [Profiilien jakaminen ja osallistuminen](/fi/reference/profiles/sharing/) (englanniksi)
-- [Laiteprofiilien arkkitehtuuri](/fi/reference/profiles/architecture/) (englanniksi)
+- [Profiilien muoto ja yhteensopivuus](/fi/reference/profiles/format/)
+- [Testaus ja vianmääritys](/fi/reference/profiles/testing/)
+- [Profiilien jakaminen ja osallistuminen](/fi/reference/profiles/sharing/)
+- [Laiteprofiilien arkkitehtuuri](/fi/reference/profiles/architecture/)
 - [Suojaus](/fi/reference/security/)
 - [Paneelien laitteisto](/fi/hardware/)

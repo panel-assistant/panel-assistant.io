@@ -9,7 +9,7 @@ sourceCommit: faf4749b709b6d8fed83947ab1c421315c48c77d
 
 Panelprofiler beskriver det som er spesielt for en bestemt modell av Android-veggpanel: hvordan ha-paneld gjenkjenner modellen, hvilke kompilerte maskinvaredrivere den kan bruke, kjente skjerm- og sensoregenskaper og eventuelle fastvareavhengige varianter. Profiler er YAML-filer som kan leses av mennesker. Du kan se gjennom, eksportere, redigere, importere og aktivere dem fra en kjørende ha-paneld-installasjon uten å bygge Android-appen på nytt.
 
-Denne siden viser hvordan du lager en profil. Se [referansen for format og kompatibilitet](/nb/reference/profiles/format/) (på engelsk) for dokumentmodellen, [testing og feilsøking](/nb/reference/profiles/testing/) (på engelsk) før du aktiverer maskinvarekontroller, og [veiledningen for deling og bidrag](/nb/reference/profiles/sharing/) (på engelsk) før du publiserer en profil. Det finnes også en egen katalog med [fellesskapsprofiler](/nb/reference/profiles/community/) (på engelsk). Du importerer disse filene manuelt, og de er ikke en del av den innebygde støtten.
+Denne siden viser hvordan du lager en profil. Se [referansen for format og kompatibilitet](/nb/reference/profiles/format/) for dokumentmodellen, [testing og feilsøking](/nb/reference/profiles/testing/) før du aktiverer maskinvarekontroller, og [veiledningen for deling og bidrag](/nb/reference/profiles/sharing/) før du publiserer en profil. Det finnes også en egen katalog med [fellesskapsprofiler](/nb/reference/profiles/community/). Du importerer disse filene manuelt, og de er ikke en del av den innebygde støtten.
 
 Profilene som følger med appen, ligger i ha-paneld-repositoriet under [`app/src/main/assets/device-profiles`](https://github.com/panel-assistant/android/tree/main/app/src/main/assets/device-profiles).
 
@@ -36,10 +36,10 @@ Du trenger en ha-paneld-installasjon med profilstøtte og en nettleser. Android 
 1. Åpne panelets enhetsside i Home Assistant, velg **Besøk** (<span lang="en">**Visit**</span> på engelsk), og åpne deretter <span lang="en">**Profile**</span>. Hvis du kobler til direkte, bruker du HTTP-porten som panelet rapporterer (`http://<panel-ip>:8888/profiles` med standardporten).
 2. Hvis ha-paneld allerede gjenkjenner panelet, bruker du <span lang="en">**Export**</span> til å ta vare på den nøyaktige aktive profilrevisjonen. Medfølgende profiler kan ikke endres. <span lang="en">**Fork**</span> lager en selvstendig lokal kopi for redigering.
 3. Hvis panelet bruker **Generic**, velger du <span lang="en">**Generate device draft**</span>. Utkastet inneholder panelets fingeravtrykk og eksplisitte verdier for det som er ukjent eller gjenstår å gjøre. Det gjetter ikke hvilken maskinvare som trenger privilegier, og kjører ingen aktiv sondering.
-4. Gi profilen en stabil ID med små bokstaver og en versjon, fyll ut opphavs- og kompatibilitetsmetadataene, og begynn med presise samsvarsregler. Bruk [eksemplet nedenfor](#examples) og [formatreferansen](/nb/reference/profiles/format/) (på engelsk).
+4. Gi profilen en stabil ID med små bokstaver og en versjon, fyll ut opphavs- og kompatibilitetsmetadataene, og begynn med presise samsvarsregler. Bruk [eksemplet nedenfor](#examples) og [formatreferansen](/nb/reference/profiles/format/).
 5. Bruk <span lang="en">**Import**</span> og <span lang="en">**Validate YAML**</span> til å forhåndsvise kandidaten. Gå gjennom fingeravtrykket, driverne og maskinvarebanene, endringene i Home Assistant-entiteter og rettighetskravene.
 6. Velg <span lang="en">**Save revision**</span> for å lagre en uforanderlig, inaktiv lokal revisjon.
-7. Følg [sjekklisten for testing](/nb/reference/profiles/testing/) (på engelsk). Sørg for at noen er fysisk til stede ved endringer i skjerm, inndata, LED, reléer, pakker eller annen privilegert funksjonalitet. <span lang="en">**Activate**</span> krever at du bekrefter den nøyaktige revisjonen, og starter panelappen på nytt.
+7. Følg [sjekklisten for testing](/nb/reference/profiles/testing/). Sørg for at noen er fysisk til stede ved endringer i skjerm, inndata, LED, reléer, pakker eller annen privilegert funksjonalitet. <span lang="en">**Activate**</span> krever at du bekrefter den nøyaktige revisjonen, og starter panelappen på nytt.
 8. Etter omstart kontrollerer du at forventet revisjon, funksjoner og Home Assistant-entiteter er aktive, og tester <span lang="en">**Rollback**</span>. Hvis en aktivering mislykkes, kan panelet gå tilbake til den siste fungerende revisjonen.
 
 **Utviklingsversjoner av Panel Assistant 1.1 med en kompatibel panelapp:** Åpne **Alle paneler** → **Profiler** i Home Assistant. Ved bruk av eldre integrasjoner viser den kompatible 1.1-panelappen til veiledning på den innebygde siden.
@@ -147,9 +147,9 @@ Regn endringer i samsvarsregler, privilegert driver, bane, fastvarevariant, øns
 
 ## Neste steg
 
-- [Profilformat og kompatibilitet](/nb/reference/profiles/format/) (på engelsk)
-- [Testing og feilsøking](/nb/reference/profiles/testing/) (på engelsk)
-- [Deling og bidrag av profiler](/nb/reference/profiles/sharing/) (på engelsk)
-- [Arkitektur for enhetsprofiler](/nb/reference/profiles/architecture/) (på engelsk)
+- [Profilformat og kompatibilitet](/nb/reference/profiles/format/)
+- [Testing og feilsøking](/nb/reference/profiles/testing/)
+- [Deling og bidrag av profiler](/nb/reference/profiles/sharing/)
+- [Arkitektur for enhetsprofiler](/nb/reference/profiles/architecture/)
 - [Sikkerhetsmodell](/nb/reference/security/)
 - [Panelmaskinvare](/nb/hardware/)

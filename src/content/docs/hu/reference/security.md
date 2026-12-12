@@ -76,5 +76,5 @@ A rendszer a futásidejű profilfájlokat nem megbízható adatként kezeli, nem
 5. **A médialejátszás megőrzi a szabványos HTTPS-ellenőrzést**, és a megbízható LAN modelljében a helyi hangforrásokhoz titkosítatlan HTTP-t is enged.
 
 :::note
-Az eszközfüggő su-hívások és a segédszolgáltatás útvonalainak platformonkénti felépítését [az eszközprofilok felépítése](/hu/reference/profiles/architecture/) (angolul) ismerteti.
+Az eszközfüggő su-hívások és a segédszolgáltatás útvonalainak platformonkénti felépítését [az eszközprofilok felépítése](/hu/reference/profiles/architecture/) ismerteti.
 :::
