@@ -56,5 +56,8 @@
     "satteri": "^0.11.7",
     "starlight-links-validator": "^0.27.0",
     "typescript": "^5.9.3"
+  },
+  "overrides": {
+    "css-what": "^8.1.0"
   }
 }
