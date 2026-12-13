@@ -1,0 +1,10 @@
+---
+import Default from '@astrojs/starlight/components/MobileTableOfContents.astro';
+import TocLangTransform from './TocLangTransform.astro';
+
+const items = Astro.locals.starlightRoute.toc?.items ?? [];
+---
+
+<TocLangTransform items={items}>
+  <Default />
+</TocLangTransform>

@@ -26,11 +26,16 @@ export const onRequest = defineRouteMiddleware(async (context) => {
     children: [],
   }));
   if (catalogue.ownerPrepared.cards.length > 0) {
-    route.toc.items.splice(sectionIndex + 1, 0, {
+    const headingLang = Object.hasOwn(context.locals.t.all(), 'panels.owner_prepared_heading')
+      ? route.lang
+      : 'en';
+    const item = {
       depth: LIST_HEADING,
       slug: 'owner-prepared-panels',
       text: context.locals.t('panels.owner_prepared_heading'),
       children: [],
-    });
+    };
+    if (headingLang !== route.lang) Object.assign(item, { lang: headingLang });
+    route.toc.items.splice(sectionIndex + 1, 0, item);
   }
 });

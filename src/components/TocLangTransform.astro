@@ -1,0 +1,8 @@
+---
+import { applyTocLangs } from '../hardware/toc-lang.mjs';
+
+const { items } = Astro.props as { items: unknown[] };
+const html = applyTocLangs(await Astro.slots.render('default'), items);
+---
+
+<Fragment set:html={html} />

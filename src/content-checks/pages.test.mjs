@@ -442,6 +442,22 @@ test('owner-prepared panels are separated on Choose a panel and Aqara Panel Hub 
     'localized confidence heading on /de/ must keep lang="de"',
   );
 
+  for (const locale of LOCALES) {
+    const localizedHtml = html(`/${locale}/install/supported-panels/`);
+    const desktopToc = localizedHtml.match(/<starlight-toc[\s\S]*?<\/starlight-toc>/)?.[0] ?? '';
+    const mobileToc =
+      localizedHtml.match(/<mobile-starlight-toc[\s\S]*?<\/mobile-starlight-toc>/)?.[0] ?? '';
+    assert.match(
+      desktopToc,
+      /<a\b[^>]*href="#owner-prepared-panels"[^>]*\blang="en"/,
+      `/${locale}/install/supported-panels/ desktop TOC must label fallback link lang="en"`,
+    );
+    assert.match(
+      mobileToc,
+      /<a\b[^>]*href="#owner-prepared-panels"[^>]*\blang="en"/,
+      `/${locale}/install/supported-panels/ mobile TOC must label fallback link lang="en"`,
+    );
+  }
   for (const locale of ['de', 'zh-hant']) {
     const localizedSupported = content(`/${locale}/install/supported-panels/`);
     assert.match(
