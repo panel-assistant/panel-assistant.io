@@ -24,3 +24,16 @@ export function applyTocLangs(html, items) {
     return `<a${attrs} lang="${lang}">`;
   });
 }
+
+/**
+ * Mirror the active mobile TOC link's `lang` override onto `.display-current`, and clear it when
+ * the active link inherits the page's own language.
+ */
+export function syncMobileTocCurrentLang(toc) {
+  const display = toc?.querySelector?.('.display-current');
+  if (!display) return;
+  const active = toc.querySelector('a[aria-current="true"]');
+  const lang = active?.getAttribute('lang');
+  if (lang) display.setAttribute('lang', lang);
+  else display.removeAttribute('lang');
+}

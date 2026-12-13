@@ -8,3 +8,24 @@ const items = Astro.locals.starlightRoute.toc?.items ?? [];
 <TocLangTransform items={items}>
   <Default />
 </TocLangTransform>
+
+<script>
+  import { syncMobileTocCurrentLang } from '../hardware/toc-lang.mjs';
+
+  for (const toc of document.querySelectorAll('mobile-starlight-toc')) {
+    const display = toc.querySelector<HTMLElement>('.display-current');
+    if (!display) continue;
+    const syncLang = () => syncMobileTocCurrentLang(toc);
+    syncLang();
+    new MutationObserver(syncLang).observe(display, {
+      childList: true,
+      characterData: true,
+      subtree: true,
+    });
+    new MutationObserver(syncLang).observe(toc, {
+      attributes: true,
+      attributeFilter: ['aria-current'],
+      subtree: true,
+    });
+  }
+</script>
