@@ -9,8 +9,10 @@ import { panelIdentity } from '../product-images/gallery.mjs';
 import ConfidenceBar from './ConfidenceBar.astro';
 
 const t = Astro.locals.t;
-const { locale } = Astro.locals.starlightRoute;
+const { locale, lang } = Astro.locals.starlightRoute;
 const prefix = locale ? `/${locale}` : '';
+const localeStrings = t.all();
+const keyLang = (key: string) => (Object.hasOwn(localeStrings, key) ? lang : 'en');
 
 const pages = (await getCollection('docs', (e) => e.id.startsWith('hardware/panels/'))).map(
   (e) => ({ slug: e.id, data: e.data as Record<string, unknown> }),
@@ -108,8 +110,12 @@ const {
   </div>
   {ownerPrepared.cards.length > 0 && (
     <section class="owner-prepared" data-owner-prepared>
-      <h2 id="owner-prepared-panels">{t('panels.owner_prepared_heading')}</h2>
-      <p class="owner-prepared-note">{t('panels.owner_prepared_note')}</p>
+      <h2 id="owner-prepared-panels" lang={keyLang('panels.owner_prepared_heading')}>
+        {t('panels.owner_prepared_heading')}
+      </h2>
+      <p class="owner-prepared-note" lang={keyLang('panels.owner_prepared_note')}>
+        {t('panels.owner_prepared_note')}
+      </p>
       <ul role="list">
         {ownerPrepared.cards.map((c) => (
           <li class="card" id={c.id} data-search={c.search}>

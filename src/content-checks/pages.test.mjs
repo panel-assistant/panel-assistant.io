@@ -426,9 +426,34 @@ test('owner-prepared panels are separated on Choose a panel and Aqara Panel Hub 
   for (const path of [
     '/hardware/panels/amazon/echo-show-5-gen2/',
     '/de/hardware/panels/amazon/echo-show-5-gen2/',
+    '/zh-hant/hardware/panels/amazon/echo-show-5-gen2/',
     '/hardware/panels/lenovo/thinksmart-view/',
   ]) {
-    assert.match(content(path), /class="custom-os-banner/, `${path} must show custom-OS banner`);
+    const pageHtml = content(path);
+    assert.match(
+      pageHtml,
+      /<aside class="custom-os-banner[^"]*" role="note" lang="en"/,
+      `${path} must label untranslated English custom-OS banner text lang="en"`,
+    );
+  }
+  assert.match(
+    content('/de/hardware/panels/amazon/echo-show-5-gen2/'),
+    /class="confidence-heading[^"]*" lang="de"/,
+    'localized confidence heading on /de/ must keep lang="de"',
+  );
+
+  for (const locale of ['de', 'zh-hant']) {
+    const localizedSupported = content(`/${locale}/install/supported-panels/`);
+    assert.match(
+      localizedSupported,
+      /<h2 id="owner-prepared-panels" lang="en"/,
+      `/${locale}/install/supported-panels/ must mark fallback heading lang="en"`,
+    );
+    assert.match(
+      localizedSupported,
+      /<p class="owner-prepared-note[^"]*" lang="en"/,
+      `/${locale}/install/supported-panels/ must mark fallback caution note lang="en"`,
+    );
   }
 
   const hardwareSection = content('/hardware/')

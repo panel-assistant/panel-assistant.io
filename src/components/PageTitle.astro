@@ -23,6 +23,10 @@ const canonical =
 const requiresCustomOs = Boolean(
   entry.data.requires_custom_os || canonical?.data.requires_custom_os,
 );
+const localeStrings = requiresCustomOs ? t.all() : null;
+const keyLang = (key: string) => (Object.hasOwn(localeStrings ?? {}, key) ? lang : 'en');
+const bannerTitleLang = requiresCustomOs ? keyLang('panels.owner_prepared_banner_title') : lang;
+const bannerBodyLang = requiresCustomOs ? keyLang('panels.owner_prepared_banner_body') : lang;
 // Every brand and product name that leads to this page, with how each differs.
 const names = identity ? soldAs(entry.data) : [];
 const hasNameNotes = names.some((name: { note?: string }) => name.note?.trim());
@@ -34,9 +38,23 @@ const brands = new Set(names.map((n: { brand: string }) => n.brand)).size;
 <Default />
 <TranslationNote />
 {requiresCustomOs && (
-  <aside class="custom-os-banner" role="note" lang={lang}>
-    <p class="custom-os-banner-title">{t('panels.owner_prepared_banner_title')}</p>
-    <p class="custom-os-banner-body">{t('panels.owner_prepared_banner_body')}</p>
+  <aside
+    class="custom-os-banner"
+    role="note"
+    lang={bannerTitleLang === bannerBodyLang ? bannerTitleLang : undefined}
+  >
+    <p
+      class="custom-os-banner-title"
+      lang={bannerTitleLang === bannerBodyLang ? undefined : bannerTitleLang}
+    >
+      {t('panels.owner_prepared_banner_title')}
+    </p>
+    <p
+      class="custom-os-banner-body"
+      lang={bannerTitleLang === bannerBodyLang ? undefined : bannerBodyLang}
+    >
+      {t('panels.owner_prepared_banner_body')}
+    </p>
   </aside>
 )}
 {names.length > 0 && (

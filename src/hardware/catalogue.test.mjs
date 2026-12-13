@@ -168,7 +168,7 @@ test('the supported-panels page lists every brand and model that runs Panel Assi
   for (const { slug, data } of panels) {
     const href = `href="${slug}`;
     if (data.panelIndex) continue;
-    if (parseFloat(String(data.android)) < 8) {
+    if (parseFloat(String(data.android)) < 8 && !data.requires_custom_os) {
       assert.ok(!listed.includes(`${href}"`), `${slug} is below Android 8 but listed`);
       continue;
     }
@@ -254,6 +254,7 @@ test('brands are shelved by confidence, small brands share the last shelf, and n
     sample('Big', 'C', ['documented'], { sidebar: { label: 'C', order: 2 } }),
     sample('Old', 'Seven', ['documented'], { android: '7.0' }),
     sample('Locked', 'Custom', ['firmware'], { requires_custom_os: true }),
+    sample('Legacy', 'Flash', ['firmware'], { android: '7.1', requires_custom_os: true }),
     { slug: 'hardware/panels/big', data: { vendor: 'Big', title: 'Big', panelIndex: true } },
   ]);
   assert.deepEqual(
@@ -286,11 +287,12 @@ test('brands are shelved by confidence, small brands share the last shelf, and n
     index.map((i) => i.brand),
     ['Big', 'Relabel', 'Tuya', 'Zed'],
   );
-  // Owner-prepared panels are kept out of the stock shelves and placed in ownerPrepared.
-  assert.equal(ownerPrepared.names, 1);
+  // Owner-prepared panels are kept out of the stock shelves and placed in ownerPrepared, even
+  // when their stock firmware shipped an Android version below 8.
+  assert.equal(ownerPrepared.names, 2);
   assert.deepEqual(
     ownerPrepared.cards.map((c) => `${c.brand} ${c.name}`),
-    ['Locked Custom'],
+    ['Locked Custom', 'Legacy Flash'],
   );
 });
 
@@ -310,7 +312,7 @@ test("every panel's evidence is known, and its confidence bar shows on its page 
       /class="confidence[^"]*"[^>]*aria-label="Confidence: /,
       `${slug} shows no bar`,
     );
-    if (parseFloat(String(data.android)) >= 8) {
+    if (parseFloat(String(data.android)) >= 8 || data.requires_custom_os) {
       assert.match(
         guide,
         new RegExp(`href="${slug}"[\\s\\S]{0,1200}?aria-label="Confidence: `),

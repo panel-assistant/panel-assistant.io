@@ -318,7 +318,9 @@ export function supportedPanels(pages) {
   const ownerPreparedCards = groups
     .flatMap(({ brand, entries }) =>
       entries
-        .filter((e) => runsPanelAssistant(e.data) && Boolean(e.data.requires_custom_os))
+        // Owner-prepared panels do not run Panel Assistant on their stock OS, so the stock
+        // Android >= 8 gate does not hide them when stock shipped an older Android version.
+        .filter((e) => !e.data.panelIndex && Boolean(e.data.requires_custom_os))
         .filter((e) => !e.anchor || maker(e.data.vendor) !== brand)
         .map((e) => makeCard(brand, e)),
     )
