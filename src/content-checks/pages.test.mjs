@@ -406,3 +406,33 @@ test('English passages in native first-use articles declare their spoken languag
     }
   }
 });
+
+test('locked stock panel note records Aqara Panel Hub S1 Plus facts without bypass advice or supported-panel listing', () => {
+  const hardwareHtml = content('/hardware/');
+  const section = hardwareHtml
+    .split('<h2 id="known-locked--unsupported-stock-panels">')[1]
+    ?.split('<h2 ')[0];
+  assert.ok(section, '/hardware/ must contain the Known locked / unsupported stock panels section');
+  const note = plain(section);
+  assert.match(note, /Aqara Panel Hub S1 Plus/);
+  assert.match(note, /lumi\.switch\.agl003/);
+  assert.match(note, /locked bootloader/i);
+  assert.match(note, /no user-facing Developer Options or ADB toggle/i);
+  assert.match(note, /armeabi-v7a/);
+  assert.match(note, /\/dev\/ttyS5/);
+  assert.match(note, /\/dev\/ttyS3/);
+  assert.match(note, /4-channel digital microphone array/i);
+  assert.match(note, /radar/i);
+  assert.doesNotMatch(note, /\b(fel|jailbreak|exploit|magisk|unleashed|glassworks)\b/i);
+
+  const supportedHtml = content('/install/supported-panels/');
+  assert.match(supportedHtml, /href="\/hardware\/#known-locked--unsupported-stock-panels"/);
+  assert.doesNotMatch(plain(supportedHtml), /Aqara Panel Hub S1 Plus/);
+
+  const catalogue = JSON.parse(readFileSync('dist/hardware/panels.json', 'utf8'));
+  const slugs = Object.keys(catalogue.panels ?? {});
+  assert.ok(
+    !slugs.some((slug) => slug.includes('aqara')),
+    'Aqara Panel Hub S1 Plus must not appear as a supported panel in panels.json',
+  );
+});
