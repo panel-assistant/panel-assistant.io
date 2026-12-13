@@ -24,6 +24,9 @@ const PAGE_KEYS = new Set([
   // A vendor family page (one manufacturer, several models) rather than one panel: excluded from
   // the comparison table and the editor's discovered fields the same way.
   'panelIndex',
+  // Separates panels that require owner-prepared Android (no stock firmware install route) into
+  // their own section on Choose a panel and displays an up-front notice on their panel page.
+  'requires_custom_os',
   // Brand and model lists that build the manufacturer sidebar (catalogue.mjs); the table shows the
   // brands under the panel's name instead of as a column.
   'sold_as',

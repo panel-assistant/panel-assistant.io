@@ -32,10 +32,12 @@ const {
   names,
   shelves,
   index,
+  ownerPrepared,
 }: {
   names: number;
   shelves: { brand: string | null; id: string; span: number; cards: Card[] }[];
   index: unknown[];
+  ownerPrepared: { names: number; cards: Card[] };
 } = supportedPanels(pages);
 ---
 
@@ -59,7 +61,7 @@ const {
     </strong>{' '}
     {t('panels.coverage')}
   </p>
-  <div class="panels">
+  <div class="panels" data-stock-panels>
     {shelves.map((s) => (
       <section class="shelf" data-span={s.span}>
         <h3 id={s.id}>{s.brand ?? t('panels.more_brands')}</h3>
@@ -103,10 +105,54 @@ const {
         </ul>
       </section>
     ))}
-    <p class="none" role="status" hidden>
-      {t('panels.none')}
-    </p>
   </div>
+  {ownerPrepared.cards.length > 0 && (
+    <section class="owner-prepared" data-owner-prepared>
+      <h2 id="owner-prepared-panels">{t('panels.owner_prepared_heading')}</h2>
+      <p class="owner-prepared-note">{t('panels.owner_prepared_note')}</p>
+      <ul role="list">
+        {ownerPrepared.cards.map((c) => (
+          <li class="card" id={c.id} data-search={c.search}>
+            <span
+              class="picture"
+              data-panel-images="tile"
+              data-panel-model={panelIdentity(c.slug)?.id}
+              data-panel-alt={`${c.brand} ${c.name}`}
+            />
+            <span class="text">
+              <span class="brand">{c.brand}</span>
+              <a class="name" href={`${prefix}/${c.slug}/${c.anchor ? `#${c.anchor}` : ''}`}>
+                {c.name}
+              </a>
+              {c.facts.length > 0 && <span class="facts">{c.facts.join(' · ')}</span>}
+              {c.sameAs && (
+                <span class="also">
+                  {t('panels.same_as')} {c.sameAs}
+                </span>
+              )}
+              {c.covers.length > 0 && (
+                <span class="also">
+                  {t('panels.covers')} {c.covers.join(', ')}
+                </span>
+              )}
+              {c.also.length > 0 && (
+                <span class="also">
+                  {t('panels.also')} {c.also.join(', ')}
+                </span>
+              )}
+            </span>
+            <span class="evidence">
+              <span class="evidence-label">{t('confidence.title')}</span>
+              <ConfidenceBar data={c.data} />
+            </span>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
+  <p class="none" role="status" hidden>
+    {t('panels.none')}
+  </p>
 </div>
 
 <script>
@@ -120,6 +166,8 @@ const {
     const find = list.querySelector<HTMLElement>('.find');
     const input = list.querySelector<HTMLInputElement>('input');
     const none = list.querySelector<HTMLElement>('.none');
+    const stock = list.querySelector<HTMLElement>('[data-stock-panels]');
+    const ownerPrepared = list.querySelector<HTMLElement>('[data-owner-prepared]');
     if (!find || !input || !none) continue;
     const cards = [...list.querySelectorAll<HTMLElement>('.card')].map((card) => ({
       card,
@@ -135,6 +183,8 @@ const {
       }
       for (const shelf of list.querySelectorAll<HTMLElement>('.shelf'))
         shelf.hidden = !shelf.querySelector('.card:not([hidden])');
+      if (stock) stock.hidden = !stock.querySelector('.shelf:not([hidden])');
+      if (ownerPrepared) ownerPrepared.hidden = !ownerPrepared.querySelector('.card:not([hidden])');
       none.hidden = shown > 0;
     };
     input.addEventListener('input', apply);
@@ -384,8 +434,33 @@ const {
   /* What the find field filters out is gone, whatever layout its class gives it. */
   .card[hidden],
   .shelf[hidden],
+  .panels[hidden],
+  .owner-prepared[hidden],
   .find[hidden] {
     display: none;
+  }
+  .owner-prepared {
+    display: grid;
+    gap: 0.875rem;
+    margin-top: 0.75rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--sl-color-hairline);
+  }
+  .owner-prepared h2 {
+    margin: 0;
+    font-size: var(--sl-text-h2);
+    line-height: var(--sl-line-height-headings);
+    color: var(--sl-color-white);
+  }
+  .owner-prepared-note {
+    margin: 0;
+    padding: 0.75rem 1rem;
+    border-inline-start: 0.25rem solid var(--sl-color-orange);
+    border-radius: 0.375rem;
+    background: var(--sl-color-orange-low);
+    font-size: var(--sl-text-sm);
+    line-height: 1.55;
+    color: var(--sl-color-white);
   }
   .none {
     margin: 0;

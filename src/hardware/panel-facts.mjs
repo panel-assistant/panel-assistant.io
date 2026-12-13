@@ -48,6 +48,7 @@ export const panelFacts = {
     .array(z.enum(Object.keys(EVIDENCE)))
     .refine(unique, 'each kind of evidence is listed once'),
   panelIndex: z.boolean(),
+  requires_custom_os: z.boolean(),
   sold_as: z.array(z.strictObject({ brand: text, name: text, note: text.optional() })),
   covers: z.array(z.strictObject({ name: text, note: text.optional() })),
   sold_as_note: optionalText,

@@ -6,6 +6,7 @@ model: Echo Show 5 (2nd generation)
 android: '11'
 support: Owner report only
 evidence: []
+requires_custom_os: true
 ownerReports:
   - schemaVersion: 1
     id: android-28-generic

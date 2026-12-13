@@ -407,32 +407,72 @@ test('English passages in native first-use articles declare their spoken languag
   }
 });
 
-test('locked stock panel note records Aqara Panel Hub S1 Plus facts without bypass advice or supported-panel listing', () => {
-  const hardwareHtml = content('/hardware/');
-  const section = hardwareHtml
+test('owner-prepared panels are separated on Choose a panel and Aqara Panel Hub S1 Plus records facts without bypass advice', () => {
+  const aqaraHtml = content('/hardware/panels/aqara/panel-hub-s1-plus/');
+  assert.match(aqaraHtml, /class="custom-os-banner/);
+  const aqara = plain(aqaraHtml);
+  assert.match(aqara, /Requires owner-prepared Android/);
+  assert.match(aqara, /Aqara Panel Hub S1 Plus/);
+  assert.match(aqara, /lumi\.switch\.agl003/);
+  assert.match(aqara, /locked bootloader/i);
+  assert.match(aqara, /no user-facing Developer Options or ADB toggle/i);
+  assert.match(aqara, /armeabi-v7a/);
+  assert.match(aqara, /\/dev\/ttyS5/);
+  assert.match(aqara, /\/dev\/ttyS3/);
+  assert.match(aqara, /4-channel digital microphone array/i);
+  assert.match(aqara, /radar/i);
+  assert.doesNotMatch(aqara, /\b(fel|exploit|magisk|unleashed|glassworks)\b/i);
+
+  for (const path of [
+    '/hardware/panels/amazon/echo-show-5-gen2/',
+    '/de/hardware/panels/amazon/echo-show-5-gen2/',
+    '/hardware/panels/lenovo/thinksmart-view/',
+  ]) {
+    assert.match(content(path), /class="custom-os-banner/, `${path} must show custom-OS banner`);
+  }
+
+  const hardwareSection = content('/hardware/')
     .split('<h2 id="known-locked--unsupported-stock-panels">')[1]
     ?.split('<h2 ')[0];
-  assert.ok(section, '/hardware/ must contain the Known locked / unsupported stock panels section');
-  const note = plain(section);
-  assert.match(note, /Aqara Panel Hub S1 Plus/);
-  assert.match(note, /lumi\.switch\.agl003/);
-  assert.match(note, /locked bootloader/i);
-  assert.match(note, /no user-facing Developer Options or ADB toggle/i);
-  assert.match(note, /armeabi-v7a/);
-  assert.match(note, /\/dev\/ttyS5/);
-  assert.match(note, /\/dev\/ttyS3/);
-  assert.match(note, /4-channel digital microphone array/i);
-  assert.match(note, /radar/i);
-  assert.doesNotMatch(note, /\b(fel|jailbreak|exploit|magisk|unleashed|glassworks)\b/i);
+  assert.ok(
+    hardwareSection,
+    '/hardware/ must keep the Known locked / unsupported stock panels section',
+  );
+  assert.match(hardwareSection, /href="\/hardware\/panels\/aqara\/panel-hub-s1-plus\/"/);
 
   const supportedHtml = content('/install/supported-panels/');
-  assert.match(supportedHtml, /href="\/hardware\/#known-locked--unsupported-stock-panels"/);
-  assert.doesNotMatch(plain(supportedHtml), /Aqara Panel Hub S1 Plus/);
+  const [stockSection, ownerPreparedSection = ''] = supportedHtml.split(
+    '<section class="owner-prepared',
+  );
+  assert.ok(
+    ownerPreparedSection,
+    '/install/supported-panels/ must render the owner-prepared section',
+  );
+  for (const slug of [
+    '/hardware/panels/aqara/panel-hub-s1-plus/',
+    '/hardware/panels/amazon/echo-show-5-gen2/',
+    '/hardware/panels/lenovo/thinksmart-view/',
+  ]) {
+    assert.ok(!stockSection.includes(`href="${slug}"`), `${slug} must not appear in stock shelves`);
+    assert.ok(
+      ownerPreparedSection.includes(`href="${slug}"`),
+      `${slug} must appear in the owner-prepared section`,
+    );
+  }
 
   const catalogue = JSON.parse(readFileSync('dist/hardware/panels.json', 'utf8'));
-  const slugs = Object.keys(catalogue.panels ?? {});
-  assert.ok(
-    !slugs.some((slug) => slug.includes('aqara')),
-    'Aqara Panel Hub S1 Plus must not appear as a supported panel in panels.json',
+  assert.equal(
+    catalogue.panels['hardware/panels/aqara/panel-hub-s1-plus']?.requires_custom_os,
+    true,
   );
+  const stockPanels = catalogue.supported.shelves.flatMap((s) => s.cards.map((c) => c.panel));
+  const ownerPanels = catalogue.ownerPrepared.cards.map((c) => c.panel);
+  for (const panel of [
+    'hardware/panels/aqara/panel-hub-s1-plus',
+    'hardware/panels/amazon/echo-show-5-gen2',
+    'hardware/panels/lenovo/thinksmart-view',
+  ]) {
+    assert.ok(!stockPanels.includes(panel), `${panel} must not be in supported.shelves`);
+    assert.ok(ownerPanels.includes(panel), `${panel} must be in ownerPrepared.cards`);
+  }
 });

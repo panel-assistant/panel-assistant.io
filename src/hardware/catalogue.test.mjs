@@ -214,6 +214,16 @@ test('the page menu lists every brand alphabetically, each reaching its shelf or
         2,
         `${prefix}: #${id} is not on the page once`,
       );
+    assert.match(
+      menu,
+      /href="#owner-prepared-panels"/,
+      `${prefix}: missing owner-prepared TOC item`,
+    );
+    assert.equal(
+      html.split(' id="owner-prepared-panels"').length,
+      2,
+      `${prefix}: #owner-prepared-panels is not on the page once`,
+    );
   }
 });
 
@@ -230,7 +240,7 @@ const sample = (vendor, label, evidence, extra = {}) => ({
 });
 
 test('brands are shelved by confidence, small brands share the last shelf, and nothing is lost', () => {
-  const { names, shelves, index } = supportedPanels([
+  const { names, shelves, index, ownerPrepared } = supportedPanels([
     sample('Zed', 'One', ['documented']),
     sample('Tuya', 'Solo', ['documented']),
     sample('Big', 'M', ['documented'], { sidebar: { label: 'M', order: 1 } }),
@@ -243,6 +253,7 @@ test('brands are shelved by confidence, small brands share the last shelf, and n
     }),
     sample('Big', 'C', ['documented'], { sidebar: { label: 'C', order: 2 } }),
     sample('Old', 'Seven', ['documented'], { android: '7.0' }),
+    sample('Locked', 'Custom', ['firmware'], { requires_custom_os: true }),
     { slug: 'hardware/panels/big', data: { vendor: 'Big', title: 'Big', panelIndex: true } },
   ]);
   assert.deepEqual(
@@ -269,11 +280,17 @@ test('brands are shelved by confidence, small brands share the last shelf, and n
   );
   assert.equal(zed.id, 'brand-zed');
   assert.match(best.search, /Big B .*B Plus B Mini/);
-  // Seven names: six cards and the model one of them also covers.
+  // Seven stock-installable names: six cards and the model one of them also covers.
   assert.equal(names, 7);
   assert.deepEqual(
     index.map((i) => i.brand),
     ['Big', 'Relabel', 'Tuya', 'Zed'],
+  );
+  // Owner-prepared panels are kept out of the stock shelves and placed in ownerPrepared.
+  assert.equal(ownerPrepared.names, 1);
+  assert.deepEqual(
+    ownerPrepared.cards.map((c) => `${c.brand} ${c.name}`),
+    ['Locked Custom'],
   );
 });
 
@@ -353,7 +370,9 @@ test('/hardware/panels.json lists exactly what the supported-panels page shows',
       }));
   for (const prefix of prefixes) {
     const html = page(`${prefix}/install/supported-panels/`);
-    const shown = panelList(html)
+    const list = panelList(html);
+    const [stockPart, ownerPart = ''] = list.split('<section class="owner-prepared');
+    const shown = stockPart
       .split('<section class="shelf')
       .slice(1)
       .map((shelf) => ({ id: shelf.match(/<h3 id="([^"]+)"/)?.[1], cards: cards(shelf) }));
@@ -375,13 +394,35 @@ test('/hardware/panels.json lists exactly what the supported-panels page shows',
         `${shelf.id}: card text differs`,
       );
     });
-    if (!prefix) assert.match(panelList(html), new RegExp(`<strong[^>]*>${json.supported.names} `));
+    const shownOwner = cards(ownerPart);
+    assert.deepEqual(
+      shownOwner.map((c) => [c.id, c.url]),
+      json.ownerPrepared.cards.map((c) => [c.id, prefix + c.url]),
+      `${prefix || 'en'}: ownerPrepared cards differ`,
+    );
+    if (!prefix) {
+      assert.deepEqual(
+        shownOwner.map((c) => [c.name, c.facts]),
+        json.ownerPrepared.cards.map((c) => [c.name, c.facts.join(' · ')]),
+        'ownerPrepared: card text differs',
+      );
+      assert.match(list, new RegExp(`<strong[^>]*>${json.supported.names} `));
+    }
   }
   // Every panel page is in the data with the facts its front matter gives, and nothing else is.
   const pages = readPages();
   assert.deepEqual(Object.keys(json.panels).sort(), pages.map((p) => p.slug).sort());
   for (const { slug, data } of pages) {
-    for (const key of ['vendor', 'model', 'android', 'screen', 'evidence', 'sold_as', 'covers']) {
+    for (const key of [
+      'vendor',
+      'model',
+      'android',
+      'screen',
+      'evidence',
+      'requires_custom_os',
+      'sold_as',
+      'covers',
+    ]) {
       assert.deepEqual(json.panels[slug][key], data[key], `${slug}: ${key}`);
     }
   }

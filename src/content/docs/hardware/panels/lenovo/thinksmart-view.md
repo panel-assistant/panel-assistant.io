@@ -11,6 +11,7 @@ sold_as:
   - brand: Lenovo
     name: 'ThinkSmart View for Microsoft Teams'
 evidence: []
+requires_custom_os: true
 ownerReports:
   - schemaVersion: 1
     id: android-130-generic

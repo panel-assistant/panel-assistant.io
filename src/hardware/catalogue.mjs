@@ -234,53 +234,54 @@ const anchorFor = (brand) =>
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-|-$/g, '')}`;
 
+const makeCard = (brand, e) => {
+  const own = maker(e.data.vendor);
+  const strip = (label, from) =>
+    label.startsWith(`${from} `) ? label.slice(from.length + 1) : label;
+  const name = strip(e.label, brand);
+  const android = parseFloat(String(e.data.android));
+  const alias = own !== brand;
+  const also = alias
+    ? []
+    : (e.data.sold_as ?? []).filter((n) => n.brand === brand).map((n) => n.name);
+  const covers = alias ? [] : (e.data.covers ?? []).map((n) => n.name);
+  return {
+    brand,
+    name,
+    slug: e.slug,
+    anchor: e.anchor,
+    data: e.data,
+    score: confidence(e.data).score,
+    facts: [
+      e.data.screen ? String(e.data.screen).split(',')[0] : '',
+      Number.isFinite(android) ? `Android ${e.data.android}` : '',
+    ].filter(Boolean),
+    also,
+    covers,
+    // The maker's own name for hardware listed here under another brand.
+    sameAs: alias ? `${own} ${strip(e.data.sidebar?.label ?? e.data.title, own)}` : undefined,
+    search: [brand, name, e.data.model, ...also, ...covers].filter(Boolean).join(' '),
+  };
+};
+
 /**
- * The supported-panels page: every name a panel that runs Panel Assistant is sold under, as one
- * card each, on a shelf per brand. Brands come in order of confidence (each brand's best panel,
- * then the confidence across its range), so the page opens on its strongest evidence. A brand with
- * fewer than three names has no shelf of its own, unless it is one visitors look for by name: its
+ * The supported-panels page: stock-installable panels on shelves by brand (ordered by confidence),
+ * plus a separate `ownerPrepared` list for panels whose stock firmware is locked and requires
+ * owner-prepared / custom Android (`requires_custom_os: true`). A brand with fewer than three
+ * stock-installable names has no shelf of its own, unless it is one visitors look for by name: its
  * cards go on the last shelf, `brand: null`, still side by side. `span` is how many cards wide a
- * shelf is. `index` is every brand, alphabetical, with the anchor that reaches it.
+ * shelf is. `index` is every stock-installable brand, alphabetical, with the anchor that reaches it.
  */
 export function supportedPanels(pages) {
-  const brands = catalogueGroups(pages)
+  const groups = catalogueGroups(pages);
+  const brands = groups
     .map(({ brand, entries }) => ({
       brand,
       cards: entries
-        .filter((e) => runsPanelAssistant(e.data))
+        .filter((e) => runsPanelAssistant(e.data) && !e.data.requires_custom_os)
         // Another model the same page covers is named on that page's card, under the same picture.
         .filter((e) => !e.anchor || maker(e.data.vendor) !== brand)
-        .map((e) => {
-          const own = maker(e.data.vendor);
-          const strip = (label, from) =>
-            label.startsWith(`${from} `) ? label.slice(from.length + 1) : label;
-          const name = strip(e.label, brand);
-          const android = parseFloat(String(e.data.android));
-          const alias = own !== brand;
-          const also = alias
-            ? []
-            : (e.data.sold_as ?? []).filter((n) => n.brand === brand).map((n) => n.name);
-          const covers = alias ? [] : (e.data.covers ?? []).map((n) => n.name);
-          return {
-            brand,
-            name,
-            slug: e.slug,
-            anchor: e.anchor,
-            data: e.data,
-            score: confidence(e.data).score,
-            facts: [
-              e.data.screen ? String(e.data.screen).split(',')[0] : '',
-              Number.isFinite(android) ? `Android ${e.data.android}` : '',
-            ].filter(Boolean),
-            also,
-            covers,
-            // The maker's own name for hardware listed here under another brand.
-            sameAs: alias
-              ? `${own} ${strip(e.data.sidebar?.label ?? e.data.title, own)}`
-              : undefined,
-            search: [brand, name, e.data.model, ...also, ...covers].filter(Boolean).join(' '),
-          };
-        })
+        .map((e) => makeCard(brand, e))
         // Equal confidence keeps the order the brand's menu lists its panels in.
         .sort((a, b) => b.score - a.score),
     }))
@@ -314,23 +315,52 @@ export function supportedPanels(pages) {
       ),
     });
   }
+  const ownerPreparedCards = groups
+    .flatMap(({ brand, entries }) =>
+      entries
+        .filter((e) => runsPanelAssistant(e.data) && Boolean(e.data.requires_custom_os))
+        .filter((e) => !e.anchor || maker(e.data.vendor) !== brand)
+        .map((e) => makeCard(brand, e)),
+    )
+    .sort(
+      (a, b) => b.score - a.score || a.brand.localeCompare(b.brand) || a.name.localeCompare(b.name),
+    );
+  const countNames = (cards) => cards.reduce((m, c) => m + 1 + c.covers.length, 0);
   return {
-    names: brands.reduce((n, b) => n + b.cards.reduce((m, c) => m + 1 + c.covers.length, 0), 0),
+    names: brands.reduce((n, b) => n + countNames(b.cards), 0),
     shelves,
     index: brands
       .map((b) => ({ brand: b.brand, id: anchorFor(b.brand) }))
       .sort((a, b) => a.brand.localeCompare(b.brand)),
+    ownerPrepared: {
+      names: countNames(ownerPreparedCards),
+      cards: ownerPreparedCards,
+    },
   };
 }
 
 /** A page's path on the site, from its slug and an optional anchor. */
 const pageUrl = (slug, anchor) => `/${slug}/${anchor ? `#${anchor}` : ''}`;
 
+const serializeCard = (c) => ({
+  ...(c.id ? { id: c.id } : {}),
+  brand: c.brand,
+  name: c.name,
+  panel: c.slug,
+  url: pageUrl(c.slug, c.anchor),
+  confidence: c.score,
+  facts: c.facts,
+  ...(c.sameAs ? { sameAs: c.sameAs } : {}),
+  also: c.also,
+  covers: c.covers,
+});
+
 /**
  * The catalogue as data, published at /hardware/panels.json for the router and anything else that
  * needs the panels without reading pages. `panels` is every panel page with the facts its front
- * matter gives (panel-facts.mjs), keyed by slug; `supported` is the supported-panels page, the same
- * shelves of cards in the same order, each card naming the panel page it leads to.
+ * matter gives (panel-facts.mjs), keyed by slug; `supported` is the stock-installable shelves on
+ * the supported-panels page; `ownerPrepared` is the separate section for panels requiring
+ * owner-prepared Android (no stock firmware install route).
  */
 export function catalogueJson(pages) {
   const facts = Object.keys(panelFacts);
@@ -350,7 +380,7 @@ export function catalogueJson(pages) {
         },
       ]),
   );
-  const { names, shelves, index } = supportedPanels(pages);
+  const { names, shelves, index, ownerPrepared } = supportedPanels(pages);
   return {
     schema: 1,
     panels,
@@ -360,19 +390,12 @@ export function catalogueJson(pages) {
       shelves: shelves.map(({ brand, id, cards }) => ({
         brand,
         id,
-        cards: cards.map((c) => ({
-          ...(c.id ? { id: c.id } : {}),
-          brand: c.brand,
-          name: c.name,
-          panel: c.slug,
-          url: pageUrl(c.slug, c.anchor),
-          confidence: c.score,
-          facts: c.facts,
-          ...(c.sameAs ? { sameAs: c.sameAs } : {}),
-          also: c.also,
-          covers: c.covers,
-        })),
+        cards: cards.map(serializeCard),
       })),
+    },
+    ownerPrepared: {
+      names: ownerPrepared.names,
+      cards: ownerPrepared.cards.map(serializeCard),
     },
   };
 }

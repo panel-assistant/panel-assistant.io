@@ -39,6 +39,8 @@ test('a sound panel page and a family page pass', () => {
   assert.deepEqual(checkPanelPage({ ...sound, model: undefined }), []);
   // Only `panelIndex: true` makes a family page; `false` is an ordinary panel.
   assert.deepEqual(checkPanelPage({ ...sound, panelIndex: false }), []);
+  assert.deepEqual(checkPanelPage({ ...sound, requires_custom_os: true }), []);
+  assert.deepEqual(checkPanelPage({ ...sound, requires_custom_os: false }), []);
   assert.deepEqual(checkPanelPage({ title: 'Big', vendor: 'Big', panelIndex: true }), []);
 });
 
@@ -52,6 +54,11 @@ test('a malformed panel page is refused, naming the field', () => {
     [{ ...sound, vendor: undefined }, /^vendor: /],
     [{ ...sound, vendor: '' }, /^vendor: /],
     [{ ...sound, panelIndex: false, vendor: undefined }, /^vendor: /],
+    [{ ...sound, requires_custom_os: 'yes' }, /^requires_custom_os: /],
+    [
+      { ...sound, requiresCustomOs: true },
+      /^requiresCustomOs: unknown key; the catalogue reads "requires_custom_os"/,
+    ],
     [{ ...sound, screen: 4 }, /^screen: /],
     [{ ...sound, sold_as: [{ brand: 'Relabel' }] }, /^sold_as\.0\.name: /],
     [{ ...sound, sold_as: [{ brand: 'Relabel', name: 'R1', nmae: 'x' }] }, /^sold_as\.0: /],
