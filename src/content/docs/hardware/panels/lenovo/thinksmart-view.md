@@ -7,7 +7,7 @@ soc: Qualcomm Snapdragon 624 / APQ8053
 screen: 8.0-inch 1280×800
 android: '8.1'
 support: Community-tested
-root: None on stock Teams firmware; owner-installed LineageOS 15.1 userdebug provides root and network ADB
+root: None on stock Lenovo firmware (Teams or Zoom edition); owner-installed LineageOS 15.1 userdebug provides root and network ADB
 webview_ships_with: 'Outdated AOSP System WebView on LineageOS 15.1 (Android 8.1)'
 webview_can_reach: 'Chromium 138 ceiling on Android 8.1 (com.android.webview, 32-bit armeabi-v7a only)'
 sold_as:
@@ -90,7 +90,7 @@ The ThinkSmart View was sold in Microsoft Teams and Zoom editions; they are the 
 
 ## Stock firmware limits
 
-Stock Lenovo ThinkSmart View firmware is locked to Microsoft Teams and exposes no normal Android installation path. Stock firmware is unsupported. Panel Assistant does not provide bootloader-unlocking, flashing or custom operating-system installation instructions. In 1.1.0+, the import-only community profile adds the `ro.lineage.device=starfire` guard so stock Lenovo firmware never matches it (the earlier 1.0 draft on `main` matches model and device without that LineageOS guard).
+Stock Lenovo ThinkSmart View firmware ships locked to its dedicated meeting client (Microsoft Teams on the Teams edition, or Zoom on the Zoom edition) and exposes no normal Android installation path. Stock firmware is unsupported on both editions. Panel Assistant does not provide bootloader-unlocking, flashing or custom operating-system installation instructions. Profile revision `0.4.0` (for panel app 1.1.0+) adds the `ro.lineage.device=starfire` guard so stock Lenovo firmware never matches it (the linked `0.3.0` draft on `main` matches model and device without that LineageOS guard).
 
 ## Models and board identity
 

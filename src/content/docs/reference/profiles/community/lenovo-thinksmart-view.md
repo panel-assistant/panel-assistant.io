@@ -9,22 +9,22 @@ This is an import-only community profile based on one contributor's diagnostic r
 
 The reported panel is a Lenovo ThinkSmart View with Android identity `lenovo starview` / `starfire`, running a community LineageOS 15.1 (Android 8.1) image with root. The Generic profile can dim it after **Modify system settings** is granted, but Android brightness zero remains visibly lit because this firmware exposes no Linux backlight-class device. An attended test confirmed that `KEYCODE_SLEEP` puts Android fully to sleep.
 
-|                     |                                                                                                                                                              |
-| ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Profile fingerprint | model `lenovo starview` and device `starfire` on the linked 1.0 draft; 1.1.0+ also requires `ro.lineage.device=starfire` so stock Lenovo Teams never matches |
-| SoC                 | Qualcomm Snapdragon 624 / MSM8953, eight Cortex-A53 cores (32-bit `armeabi-v7a` userspace only)                                                              |
-| Android             | LineageOS 15.1 (Android 8.1, API 27), userdebug, permissive SELinux                                                                                          |
-| Reported firmware   | `lineage_starfire-userdebug 8.1.0 OPM7.181205.001 d41d2fdda0 test-keys`                                                                                      |
-| Display             | 1280×800, 8.0 inches (`ro.sf.lcd_density=260`), approximately 189 ppi                                                                                        |
-| RAM / storage       | 1.8 GB / 7.8 GB on the reported panel                                                                                                                        |
-| Root                | App-accessible Android-style `su` and the ha-paneld root helper were active in the report                                                                    |
-| Sensors             | Android ambient-light and proximity sensors appear in the exported profile draft; Lenovo lists both for this product                                         |
-| LED                 | No supported panel RGB LED. The Linux LED entries in the diagnostic report are not declared as a user-facing light                                           |
-| Screen off          | `keyevent`; `KEYCODE_SLEEP` was proved to enter real Android sleep                                                                                           |
+|                     |                                                                                                                                                                                                              |
+| ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Profile fingerprint | model `lenovo starview` and device `starfire` on the linked `0.3.0` draft; profile revision `0.4.0` (for panel app 1.1.0+) also requires `ro.lineage.device=starfire` so stock Lenovo firmware never matches |
+| SoC                 | Qualcomm Snapdragon 624 / MSM8953, eight Cortex-A53 cores (32-bit `armeabi-v7a` userspace only)                                                                                                              |
+| Android             | LineageOS 15.1 (Android 8.1, API 27), userdebug, permissive SELinux                                                                                                                                          |
+| Reported firmware   | `lineage_starfire-userdebug 8.1.0 OPM7.181205.001 d41d2fdda0 test-keys`                                                                                                                                      |
+| Display             | 1280×800, 8.0 inches (`ro.sf.lcd_density=260`), approximately 189 ppi                                                                                                                                        |
+| RAM / storage       | 1.8 GB / 7.8 GB on the reported panel                                                                                                                                                                        |
+| Root                | App-accessible Android-style `su` and the ha-paneld root helper were active in the report                                                                                                                    |
+| Sensors             | Android ambient-light and proximity sensors appear in the exported profile draft; Lenovo lists both for this product                                                                                         |
+| LED                 | No supported panel RGB LED. The Linux LED entries in the diagnostic report are not declared as a user-facing light                                                                                           |
+| Screen off          | `keyevent`; `KEYCODE_SLEEP` was proved to enter real Android sleep                                                                                                                                           |
 
 ## Screen and wake behaviour
 
-The [`community-lenovo-thinksmart-view-lineageos.yaml`](https://github.com/panel-assistant/android/blob/main/docs/profiles/unofficial/community-lenovo-thinksmart-view-lineageos.yaml) profile changes screen off from `brightness-zero` to `keyevent`. This makes the Home Assistant **Screen** control request Android sleep instead of moving brightness to the firmware's visible minimum. The linked 1.0 draft matches `lenovo starview` / `starfire` without a LineageOS property guard; the 1.1.0+ revision adds `ro.lineage.device=starfire` so stock Lenovo Teams firmware never matches.
+The [`community-lenovo-thinksmart-view-lineageos.yaml`](https://github.com/panel-assistant/android/blob/main/docs/profiles/unofficial/community-lenovo-thinksmart-view-lineageos.yaml) profile changes screen off from `brightness-zero` to `keyevent`. This makes the Home Assistant **Screen** control request Android sleep instead of moving brightness to the firmware's visible minimum. The linked `0.3.0` draft matches `lenovo starview` / `starfire` without a LineageOS property guard; profile revision `0.4.0` (for panel app 1.1.0+) adds `ro.lineage.device=starfire` so stock Lenovo firmware never matches.
 
 The hardware test established the local behaviour: touch does not wake the sleeping panel, while either physical volume button does. With the profile in use, the contributor then confirmed that Home Assistant can dim the panel, turn it fully off and wake it again ([#130](https://github.com/panel-assistant/android/issues/130#issuecomment-5606586655)). A direct `KEYCODE_WAKEUP` command did not wake this firmware, but ha-paneld's keyevent wake path does not rely on that command alone; it also takes an unprivileged wakelock pulse.
 
@@ -38,7 +38,7 @@ Lenovo lists camera and microphone hardware for ThinkSmart View configurations, 
 
 ## First activation
 
-Follow the [community catalogue procedure](/reference/profiles/community/) to import [`community-lenovo-thinksmart-view-lineageos.yaml`](https://github.com/panel-assistant/android/blob/main/docs/profiles/unofficial/community-lenovo-thinksmart-view-lineageos.yaml) (the linked 1.0 draft lacks the 1.1.0+ `ro.lineage.device=starfire` guard), validate it and activate it while somebody is in front of the panel. After restart:
+Follow the [community catalogue procedure](/reference/profiles/community/) to import [`community-lenovo-thinksmart-view-lineageos.yaml`](https://github.com/panel-assistant/android/blob/main/docs/profiles/unofficial/community-lenovo-thinksmart-view-lineageos.yaml) (the linked `0.3.0` draft lacks the `ro.lineage.device=starfire` guard added in profile revision `0.4.0` for panel app 1.1.0+), validate it and activate it while somebody is in front of the panel. After restart:
 
 1. Confirm that the active profile is `Unofficial Lenovo ThinkSmart View (LineageOS)` and that the panel did not fall back to Generic.
 2. Turn **Screen** off from Home Assistant and confirm that Android sleeps fully.

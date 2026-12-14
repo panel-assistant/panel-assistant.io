@@ -493,7 +493,18 @@ test('owner-prepared panels are separated on Choose a panel and Aqara Panel Hub 
   const thinkSmartHtml = html('/hardware/panels/lenovo/thinksmart-view/');
   const thinkSmartPlain = plain(content('/hardware/panels/lenovo/thinksmart-view/'));
   assert.match(thinkSmartPlain, /CD-18781Y/);
-  assert.match(thinkSmartPlain, /1\.1\.0\+[\s\S]{0,120}ro\.lineage\.device=starfire/);
+  assert.match(
+    thinkSmartPlain,
+    /Profile revision 0\.4\.0 \(for panel app 1\.1\.0\+\)[\s\S]{0,80}ro\.lineage\.device=starfire/,
+  );
+  assert.match(thinkSmartPlain, /linked 0\.3\.0 draft/);
+  assert.doesNotMatch(thinkSmartPlain, /earlier 1\.0 draft/i);
+  assert.match(
+    thinkSmartPlain,
+    /Microsoft Teams on the Teams edition, or Zoom on the Zoom edition/,
+  );
+  assert.match(thinkSmartPlain, /Stock firmware is unsupported on both editions/);
+  assert.doesNotMatch(thinkSmartPlain, /firmware is locked to Microsoft Teams/i);
   assert.match(thinkSmartPlain, /armeabi-v7a/);
   assert.match(thinkSmartPlain, /com\.android\.webview/);
   assert.match(thinkSmartPlain, /KEYCODE_SLEEP/);
@@ -518,7 +529,7 @@ test('owner-prepared panels are separated on Choose a panel and Aqara Panel Hub 
   assert.match(communityIndex, /1\.1\.0\+[\s\S]{0,120}ro\.product\.system\.device/);
   assert.match(
     communityIndex,
-    /linked 1\.0 draft matches lenovo starview[\s\S]{0,200}1\.1\.0\+[\s\S]{0,80}ro\.lineage\.device=starfire/i,
+    /linked 0\.3\.0 draft matches lenovo starview[\s\S]{0,200}profile revision 0\.4\.0 \(for panel app 1\.1\.0\+\)[\s\S]{0,80}ro\.lineage\.device=starfire/i,
   );
 
   const echoGuide = plain(content('/reference/profiles/community/echo-show-5-gen2/'));
@@ -534,8 +545,9 @@ test('owner-prepared panels are separated on Choose a panel and Aqara Panel Hub 
   assert.doesNotMatch(thinkSmartGuideHtml, /LineageOS 8\.1/i);
   assert.match(
     thinkSmartGuide,
-    /linked 1\.0 draft matches lenovo starview[\s\S]{0,160}1\.1\.0\+[\s\S]{0,80}ro\.lineage\.device=starfire/i,
+    /linked 0\.3\.0 draft matches lenovo starview[\s\S]{0,160}profile revision 0\.4\.0 \(for panel app 1\.1\.0\+\)[\s\S]{0,80}ro\.lineage\.device=starfire/i,
   );
+  assert.doesNotMatch(thinkSmartGuide, /linked 1\.0 draft|1\.1\.0\+ revision/i);
 
   const supportedHtml = content('/install/supported-panels/');
   const [stockSection, ownerPreparedSection = ''] = supportedHtml.split(
