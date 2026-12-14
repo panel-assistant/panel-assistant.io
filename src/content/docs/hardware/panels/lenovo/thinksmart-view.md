@@ -1,6 +1,6 @@
 ---
 title: Lenovo ThinkSmart View
-description: Owner-reported dashboard compatibility and scoped test evidence for the Lenovo ThinkSmart View running LineageOS 8.1.
+description: Owner-reported dashboard compatibility and scoped test evidence for the Lenovo ThinkSmart View running LineageOS 15.1 (Android 8.1).
 vendor: Lenovo
 model: ThinkSmart View
 soc: Qualcomm Snapdragon 624 / APQ8053
@@ -48,7 +48,7 @@ ownerReports:
         outcome: fails
         notes: On Generic, brightness zero left the dashboard visibly lit; this firmware has no backlight control to switch the display off.
     limitations:
-      - Runs a community LineageOS 8.1 image with root, not Lenovo's own firmware. Unlocking and reflashing are not covered by Panel Assistant.
+      - Runs a community LineageOS 15.1 (Android 8.1) image with root, not Lenovo's own firmware. Unlocking and reflashing are not covered by Panel Assistant.
   - schemaVersion: 1
     id: android-130-community-profile
     source: https://github.com/panel-assistant/android/issues/130#issuecomment-5606586655
@@ -90,7 +90,7 @@ The ThinkSmart View was sold in Microsoft Teams and Zoom editions; they are the 
 
 ## Stock firmware limits
 
-Stock Lenovo ThinkSmart View firmware is locked to Microsoft Teams and exposes no normal Android installation path. Stock firmware is unsupported. Panel Assistant does not provide bootloader-unlocking, flashing or custom operating-system installation instructions. The import-only community profile matches only owner-installed LineageOS builds (`ro.lineage.device=starfire`), so stock Lenovo firmware never matches it.
+Stock Lenovo ThinkSmart View firmware is locked to Microsoft Teams and exposes no normal Android installation path. Stock firmware is unsupported. Panel Assistant does not provide bootloader-unlocking, flashing or custom operating-system installation instructions. In 1.1.0+, the import-only community profile adds the `ro.lineage.device=starfire` guard so stock Lenovo firmware never matches it (the earlier 1.0 draft on `main` matches model and device without that LineageOS guard).
 
 ## Models and board identity
 

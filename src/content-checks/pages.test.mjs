@@ -490,24 +490,52 @@ test('owner-prepared panels are separated on Choose a panel and Aqara Panel Hub 
     );
   }
 
+  const thinkSmartHtml = html('/hardware/panels/lenovo/thinksmart-view/');
   const thinkSmartPlain = plain(content('/hardware/panels/lenovo/thinksmart-view/'));
   assert.match(thinkSmartPlain, /CD-18781Y/);
-  assert.match(thinkSmartPlain, /ro\.lineage\.device=starfire/);
+  assert.match(thinkSmartPlain, /1\.1\.0\+[\s\S]{0,120}ro\.lineage\.device=starfire/);
   assert.match(thinkSmartPlain, /armeabi-v7a/);
   assert.match(thinkSmartPlain, /com\.android\.webview/);
   assert.match(thinkSmartPlain, /KEYCODE_SLEEP/);
+  assert.match(thinkSmartHtml, /LineageOS 15\.1 \(Android 8\.1\)/);
+  assert.doesNotMatch(thinkSmartHtml, /LineageOS 8\.1/i);
   assert.doesNotMatch(thinkSmartPlain, /\b(edl|fel|exploit|magisk|sideload)\b/i);
 
   const echoPlain = plain(content('/hardware/panels/amazon/echo-show-5-gen2/'));
   for (const codename of ['checkers', 'cronos', 'crown', 'rook']) {
     assert.match(echoPlain, new RegExp(`\\b${codename}\\b`));
   }
-  assert.match(echoPlain, /ro\.product\.system\.device/);
+  assert.match(echoPlain, /1\.1\.0\+[\s\S]{0,140}ro\.product\.system\.device/);
+  assert.match(echoPlain, /1\.0 cronos draft[\s\S]{0,80}brightness-zero/);
   assert.match(echoPlain, /Echo Spot/);
   assert.match(echoPlain, /armeabi-v7a/);
   assert.match(echoPlain, /KEYCODE_SLEEP/);
   assert.match(echoPlain, /read-only/i);
   assert.doesNotMatch(echoPlain, /\b(edl|fel|exploit|magisk|sideload)\b/i);
+
+  const communityIndex = plain(content('/reference/profiles/community/'));
+  assert.match(communityIndex, /linked 1\.0 cronos draft uses brightness-zero/i);
+  assert.match(communityIndex, /1\.1\.0\+[\s\S]{0,120}ro\.product\.system\.device/);
+  assert.match(
+    communityIndex,
+    /linked 1\.0 draft matches lenovo starview[\s\S]{0,200}1\.1\.0\+[\s\S]{0,80}ro\.lineage\.device=starfire/i,
+  );
+
+  const echoGuide = plain(content('/reference/profiles/community/echo-show-5-gen2/'));
+  assert.match(echoGuide, /linked 1\.0 cronos draft still uses brightness-zero/i);
+  assert.match(
+    echoGuide,
+    /1\.1\.0\+[\s\S]{0,260}ro\.product\.system\.device[\s\S]{0,220}KEYCODE_SLEEP/,
+  );
+
+  const thinkSmartGuideHtml = html('/reference/profiles/community/lenovo-thinksmart-view/');
+  const thinkSmartGuide = plain(content('/reference/profiles/community/lenovo-thinksmart-view/'));
+  assert.match(thinkSmartGuideHtml, /LineageOS 15\.1 \(Android 8\.1\)/);
+  assert.doesNotMatch(thinkSmartGuideHtml, /LineageOS 8\.1/i);
+  assert.match(
+    thinkSmartGuide,
+    /linked 1\.0 draft matches lenovo starview[\s\S]{0,160}1\.1\.0\+[\s\S]{0,80}ro\.lineage\.device=starfire/i,
+  );
 
   const supportedHtml = content('/install/supported-panels/');
   const [stockSection, ownerPreparedSection = ''] = supportedHtml.split(
