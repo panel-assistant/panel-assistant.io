@@ -5,10 +5,6 @@ description: Matching the size of a Home Assistant dashboard on a panel to how i
 
 A Home Assistant dashboard designed in a desktop browser often renders at the wrong size on an Android wall panel: cards too large with clipped edges, or too small. A phone usually stays broadly in step with the desktop, but panels frequently do not, because their makers ship a system density and font scale that are poorly matched to the physical display. The panel app gives you two controls, **Logical density (dpi)** and **Text size**, in **Install**, then **Display sizing**, to bring the layout and the text back in line. You usually need both.
 
-:::caution[Experimental]
-The controls work, but the right values for each panel are not settled. Treat density and text size as something to experiment with rather than a finished feature. Feedback on values that work well for a given panel is welcome.
-:::
-
 ## Using it
 
 The **Display sizing** card on the panel's **Install** tab sets a custom logical density and text size, applies them live, or resets to Android's factory base density. Both survive a reboot, because they are Android system settings.
