@@ -18,9 +18,41 @@ A smart display from a household name is the opposite bet. The hardware is well 
 | Browser engine   | Often old when it arrives. On many models [it can be updated](/hardware/guides/update-the-webview/).                                                                                         | Whatever the maker allows. On the Portal 10" (2nd gen) that is Chromium 131, which no longer receives security fixes.                                                                                                                                                   |
 | Where you buy it | New, from marketplace sellers.                                                                                                                                                               | Often second-hand only. Meta stopped selling the Portal in 2022.                                                                                                                                                                                                        |
 
-<!-- Planned sections, written in later passes:
 ## Where you live
+
+Panels are made for markets, and three things change with yours.
+
+- **The wall box.** Wall panels are sized for a wall box, and box sizes differ between countries. The [Sonoff NSPanel Pro](/hardware/panels/sonoff/) is sold as the 86P and the 120P, named for the 86 mm and 120 mm boxes, and the [NSPanel Pro Gen2 86](/hardware/panels/sonoff/nspanel-pro-gen2-86/) is made for the EU 86 mm box. Check that the panel's back fits the box you have.
+- **Power and relays.** One model can come in mains, Power over Ethernet and low-voltage versions: the [Smatek S9E](/hardware/panels/smatek/s9e/) is sold for AC 100–240 V, and as the S9PE-NZ for PoE or DC 9–24 V. Where a panel has relays, check their rating against what you will switch: the NSPanel Pro Gen2 86 advertises 5 A per relay and 10 A in total. Relays need the panel on its mains power; on the [Shelly Wall Display X2i](/hardware/panels/shelly/wall-display-x2i/) they do nothing while it runs from USB.
+- **The name on the listing.** The same panel is sold under different names in different markets. The [Aqara Panel Hub S1 Plus](/hardware/panels/aqara/panel-hub-s1-plus/) has one model ID for Europe, the US, Australia and Korea and another for China, and the [Tuya T6E](/hardware/panels/tuya/t6e/) is also sold by Smatek, Zemismart, Avatto and MOES. [Choose a panel](/install/supported-panels/) lists every name we know, and each leads to the one page for that hardware.
+
 ## The fears, honestly
+
+Most of the stories about buying a wall panel are about a few problems. Some are real, and some are already solved.
+
+### Real, so check before you buy
+
+- **Some panels are locked.** A few ship with debugging switched off and no setting to turn it on. They are grouped under [Requires owner-prepared Android](/install/supported-panels/) on Choose a panel; on the firmware they ship with, Panel Assistant cannot install. Devices built for another job, such as the meeting-room [Lenovo ThinkSmart View](/hardware/panels/lenovo/thinksmart-view/), are the likeliest to be locked.
+- **Firmware decides access.** On some panels whether the debugging switch is reachable depends on the firmware version: [some Sonoff NSPanel Pro firmware](/hardware/panels/sonoff/) hides it, and on the Shelly Wall Display X2i the [unlock depends on firmware](/hardware/panels/shelly/wall-display-x2i/#unlocking-developer-mode). Each hardware page records the firmware it was checked on.
+- **The maker can change things later.** A maker's update can change what the panel allows. The NSPanel Pro hardware page keeps [a record of what changed between firmware versions](/hardware/panels/sonoff/#firmware-quirks-by-version), and Meta publishes no way back from a Portal update, so [its page](/hardware/panels/meta/portal-10-gen2/#before-you-buy) suggests declining the download during setup.
+- **Some browser engines cannot be updated.** On the Portal 10" (2nd gen) the engine stays at Chromium 131, which no longer receives security fixes, and Android 8 and 9 panels stop at Chromium 138. A newer Android version leaves more room.
+- **Memory is the limit on small panels.** On 2 GB panels RAM is what limits a heavy dashboard; the [performance comparison](/hardware/#performance-comparison) shows an entry-level, a mid-range and a high-end panel side by side.
+
+### Mostly solved
+
+- **"The dashboard is blank" or "browser not supported".** Usually an old system WebView, the most common first-run failure. Panel Assistant can install a verified WebView on supported panels during setup, and [Updating the system WebView](/hardware/guides/update-the-webview/) covers the rest.
+- **"My model is not on any list."** A panel that is not named still runs Panel Assistant. The Generic profile gives you the dashboard, brightness and screen-off, audio and the standard sensors; a model's own profile only adds its special hardware.
+- **"Nobody documents these panels."** That is what the [hardware pages](/hardware/) are for: what is inside each panel, where the facts came from, and every name it is sold under.
+- **"I will have to root it."** Installing needs only Android's debugging switch. Root matters only for a few extras on some models, and each hardware page says which.
+- **"It needs a fixed address on my network."** It does not. Panel Assistant follows a panel whose address changes.
+
 ## Check before you buy
-## Panels that install from stock firmware
--->
+
+1. **Android 8.0 or newer, on ARM.** The listing usually says which Android version it has.
+2. **Look it up on [Choose a panel](/install/supported-panels/)** under any of its names. If it is there, read its hardware page, including the firmware it was checked on. If it is in the owner-prepared group, it will not install on its stock firmware.
+3. **If it is not listed,** ask the seller whether Developer options can be turned on in Settings. That is all the installer needs.
+4. **Check the fit and the power:** the wall-box size, mains, PoE or DC, and the relay rating if you will switch a load.
+5. **Choose for your dashboard.** A small square screen suits a few controls; a 10 in screen with more RAM suits a full dashboard.
+6. **Buying a big-name display second-hand?** Read its hardware page for the maker's conditions first. A Meta Portal, for example, needs a Meta account that stays signed in.
+
+When it arrives, [Prepare the panel](/install/prepare-a-panel/) takes you through the two things to check before you add it.
