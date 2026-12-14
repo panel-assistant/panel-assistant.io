@@ -146,6 +146,7 @@ export default defineConfig({
             {
               ...label('sidebar.install'),
               items: [
+                { ...label('sidebar.find_panel'), slug: 'install/find-a-good-panel' },
                 { ...label('sidebar.choose_panel'), slug: 'install/supported-panels' },
                 { ...label('sidebar.prepare_panel'), slug: 'install/prepare-a-panel' },
                 { ...label('sidebar.add_panel'), slug: 'install/installing-ha-paneld' },
