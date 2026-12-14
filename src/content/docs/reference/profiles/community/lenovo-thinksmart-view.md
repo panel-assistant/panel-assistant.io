@@ -9,18 +9,18 @@ This is an import-only community profile based on one contributor's diagnostic r
 
 The reported panel is a Lenovo ThinkSmart View with Android identity `lenovo starview` / `starfire`, running a community LineageOS 8.1 image with root. The Generic profile can dim it after **Modify system settings** is granted, but Android brightness zero remains visibly lit because this firmware exposes no Linux backlight-class device. An attended test confirmed that `KEYCODE_SLEEP` puts Android fully to sleep.
 
-|                     |                                                                                                                      |
-| ------------------- | -------------------------------------------------------------------------------------------------------------------- |
-| Profile fingerprint | model `lenovo starview` plus device `starfire`                                                                       |
-| SoC                 | Qualcomm Snapdragon 624 / MSM8953, eight Cortex-A53 cores                                                            |
-| Android             | LineageOS 8.1 (API 27), userdebug                                                                                    |
-| Reported firmware   | `lineage_starfire-userdebug 8.1.0 OPM7.181205.001 d41d2fdda0 test-keys`                                              |
-| Display             | 800×1280, 8 inches, approximately 189 ppi                                                                            |
-| RAM / storage       | 1.8 GB / 7.8 GB on the reported panel                                                                                |
-| Root                | App-accessible Android-style `su` and the ha-paneld root helper were active in the report                            |
-| Sensors             | Android ambient-light and proximity sensors appear in the exported profile draft; Lenovo lists both for this product |
-| LED                 | No supported panel RGB LED. The Linux LED entries in the diagnostic report are not declared as a user-facing light   |
-| Screen off          | `keyevent`; `KEYCODE_SLEEP` was proved to enter real Android sleep                                                   |
+|                     |                                                                                                                              |
+| ------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| Profile fingerprint | model `lenovo starview`, device `starfire` and `ro.lineage.device=starfire` (1.1.0+ guard; never matches stock Lenovo Teams) |
+| SoC                 | Qualcomm Snapdragon 624 / MSM8953, eight Cortex-A53 cores (32-bit `armeabi-v7a` userspace only)                              |
+| Android             | LineageOS 15.1 / Android 8.1 (API 27), userdebug, permissive SELinux                                                         |
+| Reported firmware   | `lineage_starfire-userdebug 8.1.0 OPM7.181205.001 d41d2fdda0 test-keys`                                                      |
+| Display             | 1280×800, 8.0 inches (`ro.sf.lcd_density=260`), approximately 189 ppi                                                        |
+| RAM / storage       | 1.8 GB / 7.8 GB on the reported panel                                                                                        |
+| Root                | App-accessible Android-style `su` and the ha-paneld root helper were active in the report                                    |
+| Sensors             | Android ambient-light and proximity sensors appear in the exported profile draft; Lenovo lists both for this product         |
+| LED                 | No supported panel RGB LED. The Linux LED entries in the diagnostic report are not declared as a user-facing light           |
+| Screen off          | `keyevent`; `KEYCODE_SLEEP` was proved to enter real Android sleep                                                           |
 
 ## Screen and wake behaviour
 

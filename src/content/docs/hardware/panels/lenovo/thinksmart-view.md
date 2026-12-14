@@ -3,8 +3,13 @@ title: Lenovo ThinkSmart View
 description: Owner-reported dashboard compatibility and scoped test evidence for the Lenovo ThinkSmart View running LineageOS 8.1.
 vendor: Lenovo
 model: ThinkSmart View
+soc: Qualcomm Snapdragon 624 / APQ8053
+screen: 8.0-inch 1280×800
 android: '8.1'
 support: Community-tested
+root: None on stock Teams firmware; owner-installed LineageOS 15.1 userdebug provides root and network ADB
+webview_ships_with: 'Outdated AOSP System WebView on LineageOS 15.1 (Android 8.1)'
+webview_can_reach: 'Chromium 138 ceiling on Android 8.1 (com.android.webview, 32-bit armeabi-v7a only)'
 sold_as:
   - brand: Lenovo
     name: 'ThinkSmart View for Zoom'
@@ -81,4 +86,26 @@ ownerReports:
       - Do not set a PIN, pattern or password on the panel; the screen-off route dims a secured panel instead of sleeping it.
 ---
 
-The ThinkSmart View was sold in Microsoft Teams and Zoom editions; they are the same hardware with different meeting software, so this page covers both. Basic dashboard compatibility is reported by one owner on a ThinkSmart View reflashed with LineageOS 8.1. Screen off and wake need the import-only [community profile](/reference/profiles/community/lenovo-thinksmart-view/); its page has the activation steps and the full evidence. Individual controls and sensors have separate results in the owner reports; this is not a bench inspection or a claim about Lenovo's own firmware.
+The ThinkSmart View was sold in Microsoft Teams and Zoom editions; they are the same hardware with different meeting software, so this page covers both. Basic dashboard compatibility is reported by one owner on a ThinkSmart View running LineageOS 15.1 (Android 8.1). Screen off and wake need the import-only [community profile](/reference/profiles/community/lenovo-thinksmart-view/); its page has the activation steps and the full evidence. Individual controls and sensors have separate results in the owner reports; this is not a bench inspection or a claim about Lenovo's own firmware.
+
+## Stock firmware limits
+
+Stock Lenovo ThinkSmart View firmware is locked to Microsoft Teams and exposes no normal Android installation path. Stock firmware is unsupported. Panel Assistant does not provide bootloader-unlocking, flashing or custom operating-system installation instructions. The import-only community profile matches only owner-installed LineageOS builds (`ro.lineage.device=starfire`), so stock Lenovo firmware never matches it.
+
+## Models and board identity
+
+- **Marketing names and model ID:** Lenovo ThinkSmart View (`CD-18781Y`, sold in Microsoft Teams and Zoom editions).
+- **LineageOS board identity:** `ro.product.model=Lenovo StarView`, `ro.product.device=starfire`, `ro.lineage.device=starfire`.
+- **Community firmware analysed:** `lenovo-thinksmart-view-lineage-15.1-20240531` (`OPM7.181205.001`, `lineage_starfire-userdebug`).
+
+## Owner-provisioned-tier hardware reference
+
+The hardware details below come from static analysis of the community LineageOS 15.1 image alongside the single owner report above; items not marked as working in the owner reports have not been verified on live hardware.
+
+- **SoC and ABI:** Qualcomm Snapdragon 624 / APQ8053 (`msm8953`), Android 8.1.0 (API 27, permissive SELinux), **32-bit `armeabi-v7a` userspace only** (`ro.product.cpu.abilist=armeabi-v7a`; `abilist64` is empty). 64-bit (`arm64-v8a`) binaries cannot run.
+- **WebView runtime ceiling:** Android 8.1 framework configuration permits `com.android.webview` only (`com.google.android.webview` is rejected by the system whitelist), with a Chromium 138 ceiling on API 27.
+- **Display, backlight and screen-off:** 8.0-inch 1280×800 (`ro.sf.lcd_density=260`) Goodix (`gt9xx-i2c@14`) capacitive touchscreen. Brightness uses standard `Settings.System.screen_brightness` (`0`–`255`) with **Modify system settings**. Because Android brightness zero remains visibly lit, true screen-off uses `KEYCODE_SLEEP` through the community profile's `keyevent` route; touch does not wake it locally, while a physical volume button does. Do not set a lock-screen PIN, pattern or password.
+- **Sensors:** Ambient light, proximity and IMU sensors are exposed through Android `SensorManager` (`sensors.qcom` and `/sys/devices/iio:device*`), though live readings have not been characterised in owner reports.
+- **Buttons, camera and audio:** Physical buttons map through standard keylayouts (`VOLUME_UP`, `HOMEPAGE`, `POWER`, `VOLUME_DOWN`); 5 MP front camera with a physical sliding shutter via Android `Camera2`; dual-microphone array with a hardware mute switch and 10 W speaker via standard Android audio APIs (camera and microphone capture remain unverified on the community build).
+- **Thermal and debugging:** Standard Linux thermal zones at `/sys/class/thermal/thermal_zone*/temp` (millidegrees C); LineageOS 15.1 includes network ADB (`service.adb.tcp.port=5555`) when enabled by the owner in Developer Options.
+- **Not available:** Stock-OS installation, 64-bit (`arm64-v8a`) execution, on-board relays, and Zigbee or Thread radio hardware.

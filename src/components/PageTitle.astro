@@ -28,7 +28,14 @@ const keyLang = (key: string) => (Object.hasOwn(localeStrings ?? {}, key) ? lang
 const bannerTitleLang = requiresCustomOs ? keyLang('panels.owner_prepared_banner_title') : lang;
 const bannerBodyLang = requiresCustomOs ? keyLang('panels.owner_prepared_banner_body') : lang;
 // Every brand and product name that leads to this page, with how each differs.
-const names = identity ? soldAs(entry.data) : [];
+// Fall back to the canonical English list when a translation does not carry `covers`/`sold_as` yet,
+// so sidebar `#sold-as` links land on the comparison table across every locale.
+const hasCovers = (data: Record<string, unknown> | undefined) =>
+  Array.isArray(data?.covers) && data.covers.length > 0;
+const missingCanonicalCovers = hasCovers(canonical?.data) && !hasCovers(entry.data);
+const ownNames = identity && !missingCanonicalCovers ? soldAs(entry.data) : [];
+const names = ownNames.length > 0 ? ownNames : canonical ? soldAs(canonical.data) : [];
+const soldAsFallback = ownNames.length === 0 && names.length > 0;
 const hasNameNotes = names.some((name: { note?: string }) => name.note?.trim());
 // Every panel shows its confidence, a panel with no evidence list yet included; a family page has none.
 const evidence = isPanel && !entry.data.panelIndex ? confidence(entry.data).reasons : null;
@@ -58,7 +65,7 @@ const brands = new Set(names.map((n: { brand: string }) => n.brand)).size;
   </aside>
 )}
 {names.length > 0 && (
-  <div id="sold-as" class="sold-as">
+  <div id="sold-as" class="sold-as" lang={soldAsFallback ? 'en' : undefined}>
     <p>
       {brands > 1
         ? 'This hardware is sold by several brands. This page covers every name below.'

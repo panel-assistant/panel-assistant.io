@@ -479,7 +479,35 @@ test('owner-prepared panels are separated on Choose a panel and Aqara Panel Hub 
     hardwareSection,
     '/hardware/ must keep the Known locked / unsupported stock panels section',
   );
-  assert.match(hardwareSection, /href="\/hardware\/panels\/aqara\/panel-hub-s1-plus\/"/);
+  for (const slug of [
+    '/hardware/panels/aqara/panel-hub-s1-plus/',
+    '/hardware/panels/amazon/echo-show-5-gen2/',
+    '/hardware/panels/lenovo/thinksmart-view/',
+  ]) {
+    assert.ok(
+      hardwareSection.includes(`href="${slug}"`),
+      `/hardware/ locked section must link ${slug}`,
+    );
+  }
+
+  const thinkSmartPlain = plain(content('/hardware/panels/lenovo/thinksmart-view/'));
+  assert.match(thinkSmartPlain, /CD-18781Y/);
+  assert.match(thinkSmartPlain, /ro\.lineage\.device=starfire/);
+  assert.match(thinkSmartPlain, /armeabi-v7a/);
+  assert.match(thinkSmartPlain, /com\.android\.webview/);
+  assert.match(thinkSmartPlain, /KEYCODE_SLEEP/);
+  assert.doesNotMatch(thinkSmartPlain, /\b(edl|fel|exploit|magisk|sideload)\b/i);
+
+  const echoPlain = plain(content('/hardware/panels/amazon/echo-show-5-gen2/'));
+  for (const codename of ['checkers', 'cronos', 'crown', 'rook']) {
+    assert.match(echoPlain, new RegExp(`\\b${codename}\\b`));
+  }
+  assert.match(echoPlain, /ro\.product\.system\.device/);
+  assert.match(echoPlain, /Echo Spot/);
+  assert.match(echoPlain, /armeabi-v7a/);
+  assert.match(echoPlain, /KEYCODE_SLEEP/);
+  assert.match(echoPlain, /read-only/i);
+  assert.doesNotMatch(echoPlain, /\b(edl|fel|exploit|magisk|sideload)\b/i);
 
   const supportedHtml = content('/install/supported-panels/');
   const [stockSection, ownerPreparedSection = ''] = supportedHtml.split(
@@ -516,4 +544,12 @@ test('owner-prepared panels are separated on Choose a panel and Aqara Panel Hub 
     assert.ok(!stockPanels.includes(panel), `${panel} must not be in supported.shelves`);
     assert.ok(ownerPanels.includes(panel), `${panel} must be in ownerPrepared.cards`);
   }
+  const echoCard = catalogue.ownerPrepared.cards.find(
+    (c) => c.panel === 'hardware/panels/amazon/echo-show-5-gen2',
+  );
+  assert.deepEqual(echoCard?.covers, [
+    'Echo Show 5 (1st generation)',
+    'Echo Show 8 (1st generation)',
+    'Echo Spot (1st generation)',
+  ]);
 });

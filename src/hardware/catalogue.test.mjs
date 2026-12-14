@@ -122,10 +122,20 @@ test('alias links land before product images with compact names or explicit diff
       const localData = existsSync(localizedPath)
         ? parse(readFileSync(localizedPath, 'utf8').split(/^---$/m)[1])
         : data;
-      const names = soldAs(localData);
+      const missingCanonicalCovers = Boolean(data.covers?.length && !localData.covers?.length);
+      const ownNames = missingCanonicalCovers ? [] : soldAs(localData);
+      const names = ownNames.length ? ownNames : soldAs(data);
+      const isFallback = Boolean(prefix) && ownNames.length === 0 && names.length > 0;
       const html = page(prefix + slug);
       const section = soldAsSection(html);
       assert.ok(section, `${prefix}${slug}: missing alias section`);
+      if (isFallback) {
+        assert.match(
+          html,
+          /<div id="sold-as" class="sold-as"[^>]*\blang="en"/,
+          `${prefix}${slug}: English fallback alias section must declare lang="en"`,
+        );
+      }
       assert.ok(
         html.indexOf('id="sold-as"') < html.indexOf('data-panel-images="hero"'),
         `${prefix}${slug}: aliases skip past product hero`,
