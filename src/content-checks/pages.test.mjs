@@ -16,18 +16,18 @@ const REMOVE_REPAIR = removalStrings.issues.remove_from_panel.title.replace('{pa
 // The broadcast that frees an ADB uninstall of the panel app, as Panel Assistant's own removal sends it.
 const RELEASE_RECEIVER = 'ReleaseDeviceAdminReceiver';
 
-// Strips tags until the text stops changing, the form CodeQL asks for (js/incomplete-multi-character-sanitization). The text is compared, never rendered.
+// Strips script and style blocks, then tags, until the text stops changing, the form CodeQL asks for (js/incomplete-multi-character-sanitization). The text is compared, never rendered.
 const stripTags = (s) => {
   let previous;
   do {
     previous = s;
-    s = s.replace(/<[^>]+>/g, '');
+    s = s.replace(/<(script|style)\b[\s\S]*?<\/\1>/g, '').replace(/<[^>]+>/g, '');
   } while (s !== previous);
   return s;
 };
 const html = (path) => readFileSync(`dist${path}index.html`, 'utf8');
 const plain = (fragment) =>
-  stripTags(fragment.replace(/<(script|style)\b[\s\S]*?<\/\1>/g, ''))
+  stripTags(fragment)
     .replace(/&nbsp;/g, ' ')
     .replace(/&lt;/g, '<')
     .replace(/&gt;/g, '>')
