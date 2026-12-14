@@ -3,7 +3,7 @@ title: Find a good panel
 description: A buyer's guide for people with no wall panel yet. Why a panel from a little-known maker is often the better buy than a big-name smart display, which fears are real, and what to check before you pay.
 ---
 
-**The panel that is easiest to live with is often one from a maker you have never heard of.** A wall panel from a little-known manufacturer, bought from a marketplace seller, is an uncertain purchase: the listing is thin, the same panel is sold under several brand names, and there is usually no documentation at all. But these panels are built to go on a wall, and many of them run an ordinary Android whose debugging switch is left open, which is all Panel Assistant needs to install.
+**The panel that is easiest to live with is often one from a maker you have never heard of.** A wall panel from a little-known manufacturer, bought from a marketplace seller, is an uncertain purchase: the listing is thin, the same panel is sold under several brand names, and there is usually no documentation at all. But these panels are built to go on a wall, and many of them run an ordinary Android whose debugging access is left open, which is what Panel Assistant needs to install.
 
 A smart display from a household name is the opposite bet. The hardware is well made and well known, but the software is built to keep the device the maker's own. Some open up with conditions attached, and some cannot run Panel Assistant at all on the firmware they ship with.
 
@@ -23,7 +23,7 @@ A smart display from a household name is the opposite bet. The hardware is well 
 Panels are made for markets, and three things change with yours.
 
 - **The wall box.** Wall panels are sized for a wall box, and box sizes differ between countries. The [Sonoff NSPanel Pro](/hardware/panels/sonoff/) is sold as the 86P and the 120P, named for the 86 mm and 120 mm boxes, and the [NSPanel Pro Gen2 86](/hardware/panels/sonoff/nspanel-pro-gen2-86/) is made for the EU 86 mm box. Check that the panel's back fits the box you have.
-- **Power and relays.** One model can come in mains, Power over Ethernet and low-voltage versions: the [Smatek S9E](/hardware/panels/smatek/s9e/) is sold for AC 100–240 V, and as the S9PE-NZ for PoE or DC 9–24 V. Where a panel has relays, check their rating against what you will switch: the NSPanel Pro Gen2 86 advertises 5 A per relay and 10 A in total. Relays need the panel on its mains power; on the [Shelly Wall Display X2i](/hardware/panels/shelly/wall-display-x2i/) they do nothing while it runs from USB.
+- **Power and relays.** One model can come in mains, Power over Ethernet and low-voltage versions: the [Smatek S9E](/hardware/panels/smatek/s9e/) is sold for AC 100–240 V, and as the S9PE-NZ for PoE or DC 9–24 V. Where a panel has relays, check their rating against what you will switch: the NSPanel Pro Gen2 86 advertises 5 A per relay and 10 A in total, for resistive loads; other kinds of load can need a lower figure. Relays need the panel on its mains power; on the [Shelly Wall Display X2i](/hardware/panels/shelly/wall-display-x2i/) they do nothing while it runs from USB.
 - **The name on the listing.** The same panel is sold under different names in different markets. The [Aqara Panel Hub S1 Plus](/hardware/panels/aqara/panel-hub-s1-plus/) has one model ID for Europe, the US, Australia and Korea and another for China, and the [Tuya T6E](/hardware/panels/tuya/t6e/) is also sold by Smatek, Zemismart, Avatto and MOES. [Choose a panel](/install/supported-panels/) lists every name we know, and each leads to the one page for that hardware.
 
 ## The fears, honestly
@@ -41,16 +41,16 @@ Most of the stories about buying a wall panel are about a few problems. Some are
 ### Mostly solved
 
 - **"The dashboard is blank" or "browser not supported".** Usually an old system WebView, the most common first-run failure. Panel Assistant can install a verified WebView on supported panels during setup, and [Updating the system WebView](/hardware/guides/update-the-webview/) covers the rest.
-- **"My model is not on any list."** A panel that is not named still runs Panel Assistant. The Generic profile gives you the dashboard, brightness and screen-off, audio and the standard sensors; a model's own profile only adds its special hardware.
+- **"My model is not on any list."** A panel that is not named still runs Panel Assistant if it meets [the requirements](/install/supported-panels/#what-a-panel-needs): Android 8.0 or newer on ARM, with debugging access. The Generic profile gives you the dashboard, brightness and screen-off, audio and the standard sensors; a model's own profile only adds its special hardware.
 - **"Nobody documents these panels."** That is what the [hardware pages](/hardware/) are for: what is inside each panel, where the facts came from, and every name it is sold under.
-- **"I will have to root it."** Installing needs only Android's debugging switch. Root matters only for a few extras on some models, and each hardware page says which.
+- **"I will have to root it."** Installing needs Android's debugging access over USB or the network, not root. Root matters only for a few extras on some models, and each hardware page says which.
 - **"It needs a fixed address on my network."** It does not. Panel Assistant follows a panel whose address changes.
 
 ## Check before you buy
 
 1. **Android 8.0 or newer, on ARM.** The listing usually says which Android version it has.
 2. **Look it up on [Choose a panel](/install/supported-panels/)** under any of its names. If it is there, read its hardware page, including the firmware it was checked on. If it is in the owner-prepared group, it will not install on its stock firmware.
-3. **If it is not listed,** ask the seller whether Developer options can be turned on in Settings. That is all the installer needs.
+3. **If it is not listed,** ask the seller whether USB debugging or network debugging (ADB) can be turned on, on the firmware the panel ships with. Seeing Developer options in Settings is not enough on its own, because vendors can restrict the debugging connection the installer uses.
 4. **Check the fit and the power:** the wall-box size, mains, PoE or DC, and the relay rating if you will switch a load.
 5. **Choose for your dashboard.** A small square screen suits a few controls; a 10 in screen with more RAM suits a full dashboard.
 6. **Buying a big-name display second-hand?** Read its hardware page for the maker's conditions first. A Meta Portal, for example, needs a Meta account that stays signed in.
