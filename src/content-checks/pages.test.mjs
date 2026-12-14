@@ -16,11 +16,28 @@ const REMOVE_REPAIR = removalStrings.issues.remove_from_panel.title.replace('{pa
 // The broadcast that frees an ADB uninstall of the panel app, as Panel Assistant's own removal sends it.
 const RELEASE_RECEIVER = 'ReleaseDeviceAdminReceiver';
 
+// Strips tags until the text stops changing, the form CodeQL asks for (js/incomplete-multi-character-sanitization). The text is compared, never rendered.
+const stripTags = (s) => {
+  let previous;
+  do {
+    previous = s;
+    s = s.replace(/<[^>]+>/g, '');
+  } while (s !== previous);
+  return s;
+};
+// Cuts every block of one element out by position, so no opening tag can survive; an unclosed block is cut to the end.
+const dropBlocks = (s, tag) => {
+  const open = new RegExp(`<${tag}\\b`);
+  for (;;) {
+    const start = s.search(open);
+    if (start < 0) return s;
+    const end = s.indexOf(`</${tag}>`, start);
+    s = s.slice(0, start) + (end < 0 ? '' : s.slice(end + tag.length + 3));
+  }
+};
 const html = (path) => readFileSync(`dist${path}index.html`, 'utf8');
 const plain = (fragment) =>
-  fragment
-    .replace(/<(script|style)\b[\s\S]*?<\/\1>/g, '')
-    .replace(/<[^>]+>/g, '')
+  stripTags(dropBlocks(dropBlocks(fragment, 'script'), 'style'))
     .replace(/&nbsp;/g, ' ')
     .replace(/&lt;/g, '<')
     .replace(/&gt;/g, '>')
