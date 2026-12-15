@@ -3,7 +3,7 @@ title: Find a good panel
 description: A buyer's guide for people with no wall panel yet. Why a panel from a little-known maker is often the better buy than a big-name smart display, which fears are real, and what to check before you pay.
 ---
 
-**The panel that is easiest to live with is often one from a maker you have never heard of.** Its listing is thin, it is sold under several brand names and it comes with no documentation. But it is built for the wall, and it often runs an ordinary Android with debugging left open, which is what Panel Assistant needs to install.
+**The panel that is easiest to live with is often one from a maker you have never heard of.** Its listing is thin, it is sold under several brand names and it usually comes with no documentation. But it is built for the wall, and it often runs an ordinary Android with debugging left open, which is what Panel Assistant needs to install.
 
 A smart display from a household name is the opposite bet: well-made hardware, with software built to keep it the maker's own. Some open up with conditions attached; some cannot run Panel Assistant at all on the firmware they ship with.
 
@@ -56,7 +56,7 @@ Three things depend on where you live.
 
 ## What about a tablet?
 
-We still advise against putting a tablet on the wall. Its power cable has to run to it, and is hard to hide. Its battery sits on charge around the clock, which is a fire risk. An old tablet looks cheap, but it has often stopped getting security updates and struggles with a modern dashboard. A wall panel fits a wall box, takes its power from the wall with no battery to charge, and looks clean and sleek.
+We still advise against putting a tablet on the wall. Its power cable has to run to it, and is hard to hide. Its battery stays plugged in for years, and a lithium battery is a potential fire hazard. An old tablet looks cheap, but it has often stopped getting security updates and struggles with a modern dashboard. A wall panel fits a wall box, takes its power from the wall with no battery to charge, and looks clean and sleek.
 
 ## The fears, honestly
 
