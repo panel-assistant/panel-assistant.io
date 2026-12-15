@@ -1,5 +1,5 @@
 ---
-sourceCommit: 1969c9acf0faa42c05410c5b96af34f9e6b10eb4
+sourceCommit: 34b88776010eed59748deb0e3401eff345549535
 title: 社区面板配置文件
 description: 社区为应用未内置支持的面板提供的配置文件、安全导入方法，以及如何启用配置文件未声明的相机。
 sidebar:
@@ -51,8 +51,8 @@ sidebar:
 
 ## 目录
 
-- [`community-cronos-lineageos18.yaml`](https://github.com/panel-assistant/android/blob/main/docs/profiles/unofficial/community-cronos-lineageos18.yaml)：为一位贡献者刷入 LineageOS 18.1 的 Amazon Echo Show 5 Gen 2 编写的草稿。ha-paneld 不支持原装 Fire OS；不支持解锁、刷机和恢复，项目也未在硬件上验证该配置文件。参阅[此配置文件的证据说明](/zh-hans/reference/profiles/community/echo-show-5-gen2/)。
-- [`community-lenovo-thinksmart-view-lineageos.yaml`](https://github.com/panel-assistant/android/blob/main/docs/profiles/unofficial/community-lenovo-thinksmart-view-lineageos.yaml)：为一位贡献者刷入 LineageOS 8.1 的 Lenovo ThinkSmart View 编写的草稿。由于亮度为零时仍明显发光，它选择 Android 休眠，记录触摸无法唤醒面板，并注明贡献者已确认 Home Assistant 可以调暗、完全关闭并再次唤醒。参阅[此配置文件的证据说明](/zh-hans/reference/profiles/community/lenovo-thinksmart-view/)。
+- [`community-cronos-lineageos18.yaml`](https://github.com/panel-assistant/android/blob/main/docs/profiles/unofficial/community-cronos-lineageos18.yaml) （以及 1.1.0+ 上适用于 `checkers`、`cronos`、`crown` 和 `rook` 的 `community-amazon-echo-show-lineageos18.yaml`）：适用于机主已安装 LineageOS 18.1 的 MT8163 Echo Show 5 / 8 和 Echo Spot 的草稿。不支持原厂 Fire OS。链接指向的 1.0 `cronos` 草稿使用 `brightness-zero` 关屏，早于 1.1.0 的 LineageOS 检查条件；1.1.0+ 中的两个草稿均要求 `ro.product.system.device` 加 LineageOS 构建标识（因此原厂 Fire OS 永远不会匹配），由于 MediaTek LED 类背光没有 `bl_power` 而改用 `KEYCODE_SLEEP` 关屏，并保持摄像头隐私遮挡开关只读。解锁、刷机和 ROM 维护均不在项目范围内。请参阅[配置文件的专属证据说明](/zh-hans/reference/profiles/community/echo-show-5-gen2/)。
+- [`community-lenovo-thinksmart-view-lineageos.yaml`](https://github.com/panel-assistant/android/blob/main/docs/profiles/unofficial/community-lenovo-thinksmart-view-lineageos.yaml)：适用于机主已在 Lenovo ThinkSmart View 上安装 LineageOS 15.1（Android 8.1）的草稿。链接指向的 `0.3.0` 草稿匹配 `lenovo starview` / `starfire`，由于亮度为零时屏幕仍明显亮着，选择通过 `KEYCODE_SLEEP` 使 Android 休眠；配置文件修订版 `0.4.0`（适用于面板应用 1.1.0+）增加了 `ro.lineage.device=starfire` 检查条件，因此 Lenovo 原厂固件永远不会匹配。草稿记录了触摸不能唤醒面板、音量键可以唤醒，以及贡献者确认 Home Assistant 能调暗、完全关闭并再次唤醒面板。请参阅[配置文件的专属证据说明](/zh-hans/reference/profiles/community/lenovo-thinksmart-view/)。
 - [`community-sunworld-yc-sm55p-p76s01.yaml`](https://github.com/panel-assistant/android/blob/main/docs/profiles/unofficial/community-sunworld-yc-sm55p-p76s01.yaml)：为一位贡献者使用 Portworld P76S01 主板的 5.5 英寸 Sunworld YC-SM55P 编写的草稿。配置文件记录了由固件佐证的 RK3576S 身份和保守的 Android 控制途径，但在实物测试之前保持可选传感器和相机硬件禁用。其通用 Rockchip 构建身份不足以安全地用于自动选择。参阅[此配置文件的证据说明](/zh-hans/reference/profiles/community/sunworld-yc-sm55p/)。
 
 配置文件格式、信任边界和贡献要求请参阅[运行时配置文件指南](/zh-hans/reference/profiles/)、[格式参考](/zh-hans/reference/profiles/format/)、[测试清单](/zh-hans/reference/profiles/testing/)和[分享指南](/zh-hans/reference/profiles/sharing/)。

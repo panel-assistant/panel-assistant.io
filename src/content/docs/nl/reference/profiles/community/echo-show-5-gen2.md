@@ -1,7 +1,7 @@
 ---
 title: Echo Show 5 Gen 2 (eigenaarsrapport over LineageOS)
 description: Wat één eigenaar meldde over een Echo Show 5 uit 2021 met LineageOS 18.1, wat nog niet is geverifieerd en welke panelen je voor Home Assistant kunt overwegen.
-sourceCommit: faf4749b709b6d8fed83947ab1c421315c48c77d
+sourceCommit: 34b88776010eed59748deb0e3401eff345549535
 ---
 
 :::caution
@@ -14,7 +14,7 @@ Het rapport gaat over één exemplaar waarop LineageOS 18.1 (Android 11) al draa
 
 <a id="reikwijdte-van-het-profiel"></a>
 
-Als LineageOS 18.1 al op je paneel draait, kun je de [concept-YAML](https://github.com/panel-assistant/android/blob/main/docs/profiles/unofficial/community-cronos-lineageos18.yaml) uitproberen via de [handmatige importprocedure](/nl/reference/profiles/community/). Het concept vereist zowel de apparaatcodenaam `cronos` als de modelaanduiding `Amzn Echo Show 5 (2nd Generation)`. Het declareert uitschakeling van het scherm via Android-helderheidsregeling, omgevingslichtmeting via Android en een route voor roottoegang via `su` in Android-stijl. Controleer na herstart het actieve profiel, de verbinding met Home Assistant en elke schermfunctie die je nodig hebt voordat je op het paneel vertrouwt zonder toezicht. De app controleert roottoegang op de draaiende firmware.
+Als LineageOS 18.1 al op je paneel draait, kun je de [concept-YAML](https://github.com/panel-assistant/android/blob/main/docs/profiles/unofficial/community-cronos-lineageos18.yaml) voor `cronos` uitproberen via de [handmatige importprocedure](/nl/reference/profiles/community/). Dat gekoppelde `cronos`-concept voor 1.0 gebruikt nog `brightness-zero` voor schermuitschakeling en dateert van vóór de LineageOS-identiteitsvoorwaarden van 1.1.0. Op 1.1.0+ (zowel het bijgewerkte `cronos`-concept als `community-amazon-echo-show-lineageos18.yaml`, voor de vier MT8163-codenamen `checkers`, `cronos`, `crown` en `rook`) vereist herkenning `ro.product.system.device` in combinatie met een overeenkomende LineageOS-buildidentiteit (`ro.build.display.id` of `ro.lineage.device`), zodat standaard-Fire OS nooit overeenkomt. Schermuitschakeling gebruikt dan `KEYCODE_SLEEP` via de `keyevent`-route met benoemde toets, omdat de MediaTek LED-achtergrondverlichting geen `bl_power`-knooppunt heeft (stel geen pincode, patroon of wachtwoord voor schermvergrendeling in). De fysieke camera-afdekkingsschakelaar blijft strikt alleen-lezen. Codenaam `rook` omvat de 1e generatie Echo Spot (rond scherm van 2,5 inch, geen camera-afdekkingsservice), niet de Echo Show 8 (2e generatie). Controleer na herstart het actieve profiel, de verbinding met Home Assistant en elke schermfunctie die je nodig hebt voordat je op het paneel vertrouwt zonder toezicht. De app controleert roottoegang op de draaiende firmware.
 
 <a id="beperkingen"></a>
 

@@ -1,14 +1,25 @@
 ---
-title: 'Amazon Echo Show 5（第 2 代）'
-description: '所有者报告了刷入 LineageOS 18.1 的 2021 年款 Echo Show 5 的仪表板兼容性，并提供了有限范围内的测试结果。'
+title: Amazon Echo Show 5（第 2 代，仅有 LineageOS 机主报告）
+description: 一份关于 2021 年款 Echo Show 5 运行 LineageOS 18.1 的机主报告。Panel Assistant 尚未在设备上验证，不支持原厂 Fire OS。
 vendor: Amazon
 model: Echo Show 5 (2nd generation)
+soc: MediaTek MT8163
+screen: 5.5 英寸 960×480
 android: '11'
-support: Community-tested
-sold_as:
-  - brand: Amazon
-    name: 'Echo Show 5 Kids (2nd generation)'
+support: 仅有机主报告
+root: 原厂 Fire OS 无 root；机主安装的 LineageOS 18.1 userdebug 提供 root 调试
+webview_ships_with: 'LineageOS 18.1 (Android 11) 上的 AOSP System WebView'
+webview_can_reach: '当前的 Android 11 System WebView (com.android.webview 或 com.google.android.webview，仅限 32 位 armeabi-v7a)'
 evidence: []
+requires_custom_os: true
+sold_as_note: 'Echo Show 5（第 2 代，cronos），5.5 英寸 960×480，一份 LineageOS 18.1 机主报告'
+covers:
+  - name: Echo Show 5 （第 1 代）
+    note: 代号 checkers，5.5 英寸 960×480 显示屏，MT8163，仅有 LineageOS 18.1 固件分析（未经实机测试）
+  - name: Echo Show 8 （第 1 代）
+    note: 代号 crown，8.0 英寸 1280×800 显示屏，MT8163，仅有 LineageOS 18.1 固件分析（未经实机测试）
+  - name: Echo Spot （第 1 代）
+    note: 代号 rook，2.5 英寸 480×480 圆形显示屏，无摄像头遮挡开关服务，MT8163，仅有 LineageOS 18.1 固件分析（未经实机测试）
 ownerReports:
   - schemaVersion: 1
     id: android-28-generic
@@ -31,10 +42,10 @@ ownerReports:
       revision: unknown
     results:
       - behavior: dashboard
-        outcome: works
-        notes: '所有者报告应用在 Generic 配置文件下运行良好。触控操作尚未单独确认。'
+        outcome: untested
+        notes: 机主报告应用在 Generic 下运行良好。报告未描述仪表盘、触摸操作或 Home Assistant 连接测试。
     limitations:
-      - '设备运行社区提供的 LineageOS 18.1 镜像，替代了亚马逊的 Fire OS。原厂 Fire OS 无法运行面板应用。解锁和刷机不在 Panel Assistant 的支持范围内。'
+      - 该报告仅涵盖一个社区 LineageOS 18.1 镜像。Panel Assistant 没有受支持的原厂 Fire OS 安装途径。
   - schemaVersion: 1
     id: android-28-profile
     source: https://github.com/panel-assistant/android/issues/28#issuecomment-4983311989
@@ -51,8 +62,8 @@ ownerReports:
       integrationVersion: unknown
       integrationBuild: unknown
     profile:
-      level: community
-      id: community.cronos-lineageos18
+      level: built-in
+      id: echo-show-5-gen2
       revision: unknown
     results:
       - behavior: brightness
@@ -62,18 +73,42 @@ ownerReports:
         outcome: untested
         notes: 'Android 报告有环境光输入。尚未确认它是否响应实际光线变化。'
       - behavior: proximity
-        outcome: not-fitted
+        outcome: untested
         notes: '报告中未提及接近传感器。'
       - behavior: leds
-        outcome: not-fitted
+        outcome: untested
         notes: '报告中未提及任何 LED。'
       - behavior: relays
-        outcome: not-fitted
+        outcome: untested
         notes: '报告中未提及任何继电器。'
     limitations:
-      - '此配置文件仍内置于应用时，曾在这台面板上匹配。后来它被移入只能手动导入配置文件的社区目录。应用不会自动选用此配置文件。'
-      - '仅涵盖 2021 年款的第 2 代设备（代号 cronos）。这些信息不涉及第 1 代或第 3 代 Echo Show 5，也不涉及任何 Echo Show 8。'
-sourceCommit: fd47cd5eb667148a4d630406ec45f4449846015c
+      - 机主 7 月 12 日的诊断显示，当初步配置文件仍随应用提供时，它识别了该设备。自 v0.9.5 起，草稿可供手动导入。该报告早于这份草稿。
+      - 两份报告均来自同一位机主、同一台 2021 年款第 2 代设备以及同一个 LineageOS 镜像。
+sourceCommit: 34b88776010eed59748deb0e3401eff345549535
 ---
 
-Echo Show 5 Kids（第 2 代）是同一款 2021 年设备，随附儿童保护套和订阅服务，因此本页也涵盖该版本。一位所有者报告，刷入 LineageOS 18.1 的 2021 年款 Echo Show 5 具备基本的仪表板兼容性。此结果不适用于其他 Echo Show 型号或亚马逊自有的 Fire OS。只能手动导入的[社区配置文件](/zh-hans/reference/profiles/community/echo-show-5-gen2/)页面列有完整证据。各项控制功能和传感器的结果分别列在所有者报告中。这些结果并非来自项目方的台架检查。
+一位机主报告在 Echo Show 5（第 2 代，2021 年款，`cronos`）上使用 LineageOS 18.1 运行 ha-paneld。项目尚未在设备上确认这一点。不支持原厂 Fire OS。对社区 LineageOS 18.1 镜像的静态分析也记录了同系列的 MediaTek MT8163 型号（上面列出的 `checkers`、`crown` 和 `rook`），这些型号仍未经实机测试；不涵盖 Kids 版及更新的代际（例如 Echo Show 8 Gen 2 或 Echo Show 5 Gen 3）。
+
+我们建议选择其他面板来显示 Home Assistant 仪表盘。如果你已拥有运行 LineageOS 18.1 的这些 MT8163 Echo 型号之一，请参阅[社区配置文件与选购指南](/zh-hans/reference/profiles/community/echo-show-5-gen2/)，了解机主报告、配置文件草稿的限制，以及支持更完善的选择。
+
+## 原厂固件的限制
+
+Echo Show 和 Echo Spot 设备上的原厂 Amazon Fire OS 不提供可用的开发者模式或常规第三方 Android 应用安装途径，因此不支持原厂固件。Panel Assistant 不提供解锁引导加载程序、刷机或安装自定义操作系统的说明。在 1.1.0+ 中，仅供导入的社区配置文件要求机主已安装 LineageOS 18.1（`ro.product.system.device` 为 `checkers`、`cronos`、`crown` 或 `rook`，且同时具有 LineageOS 构建标识），因此原厂 Fire OS 永远不会匹配（`main` 上较早的 1.0 `cronos` 草稿早于这些 LineageOS 检查条件）。
+
+## 型号与主板标识
+
+- **Echo Show 5（第 1 代）：** `ro.product.system.device=checkers`、`ro.product.system.model=Echo Show 5`，5.5 英寸 960×480 横屏（`amazon-checkers-lineage-18.1-checkers-v0.9`）。
+- **Echo Show 5（第 2 代）：** `ro.product.system.device=cronos`、`ro.product.system.model=Echo Show 5 (2nd Generation)`，5.5 英寸 960×480 横屏（`amazon-cronos-lineage-18.1-cronos-v0.6`）。
+- **Echo Show 8（第 1 代）：** `ro.product.system.device=crown`、`ro.product.system.model=Echo Show 8`，8.0 英寸 1280×800 横屏（`amazon-crown-lineage-18.1-crown-v0.7`）。
+- **Echo Spot（第 1 代）：** `ro.product.system.device=rook`、`ro.product.system.model=Echo Spot`，2.5 英寸 480×480 圆形显示屏（`amazon-rook-lineage-18.1-rook-v0.3`）。代号 `rook` 是第 1 代 Echo Spot，不涵盖 Echo Show 8（第 2 代）。
+
+## 由机主自行准备 Android 环境的硬件参考
+
+以下硬件信息来自对四个社区 LineageOS 18.1 镜像的静态分析，尚未在台架实机上验证。
+
+- **SoC 与 ABI：** MediaTek MT8163，Android 11（API 30、`RQ3A.211001.001`、`userdebug`、SELinux 为 permissive 模式），**用户空间仅支持 32 位 `armeabi-v7a`**（`ro.product.cpu.abilist=armeabi-v7a,armeabi`；`abilist64` 为空）。无法运行 64 位（`arm64-v8a`）二进制文件。Android 11 框架配置的允许列表同时包含 `com.android.webview` 和 `com.google.android.webview`（`armeabi-v7a`）。
+- **显示屏背光与关屏：** 亮度通过 `mediatek,lcd-backlight` 使用标准 `Settings.System.screen_brightness`（`0`–`255`）。由于 `mediatek,lcd-backlight` 使用 MediaTek LED 类，而非 Linux 背光 `bl_power` 节点，1.1.0+ 社区配置文件通过支持按键名称的 `keyevent` 关屏路径使用 `KEYCODE_SLEEP`，而不使用 `bl_power`（`main` 上较早的 1.0 `cronos` 草稿仍使用 `brightness-zero`）。请勿设置锁屏 PIN、图案或密码，否则 keyevent 路径会拒绝休眠，只将亮度降至仍可见的最低值。
+- **摄像头隐私遮挡开关（只读）：** 在 `checkers`、`cronos` 和 `crown` 上，`EchoParts` 管理硬件开关 `9`（`SW_CAMERA_LENS_COVER`）。Panel Assistant 严格将物理遮挡开关视为只读，绝不独占或写入该开关。Echo Spot（`rook`）没有 `EchoParts` 摄像头遮挡开关服务。
+- **传感器：** 环境光和接近传感器通过 Android `SensorManager`（`mediatek,als_ps`，I2C `0x44`）暴露；实际读数的特性尚未确定。
+- **按键、音频与温度：** 音量键和物理麦克风静音键通过 `gpio-keys` / `mute-gpio`；标准 Android `AudioRecord` / `AudioTrack`（`amazon_wrapper`，`cronos` 上使用 TI TAS5805M 扬声器放大器）；标准 MediaTek 温度区域 `/sys/class/thermal/thermal_zone*/temp`（千分之一摄氏度）；机主在开发者选项中启用后，可使用 LineageOS 18.1 的标准 root 调试（`/system/bin/adb_root`）。
+- **不具备：** 在原厂 Fire OS 上安装、运行 64 位（`arm64-v8a`）程序，以及板载继电器、以太网/PoE 或 Zigbee/Thread 无线硬件。

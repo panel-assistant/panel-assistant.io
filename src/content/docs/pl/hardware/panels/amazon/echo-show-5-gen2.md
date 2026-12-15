@@ -1,13 +1,24 @@
 ---
-title: 'Amazon Echo Show 5 (2. generacja)'
-description: 'Zgłoszona przez właściciela zgodność pulpitu i wyniki testów o ograniczonym zakresie dla Echo Show 5 z 2021 roku po wgraniu LineageOS 18.1.'
+title: Amazon Echo Show 5 (2. generacja, tylko raport z LineageOS)
+description: Jeden raport właściciela o LineageOS 18.1 na Echo Show 5 z 2021 roku. Panel Assistant nie zweryfikował działania na urządzeniu, a fabryczny Fire OS nie jest obsługiwany.
 vendor: Amazon
 model: Echo Show 5 (2nd generation)
+soc: MediaTek MT8163
+screen: 5,5 cala 960×480
+root: Brak na fabrycznym Fire OS; LineageOS 18.1 userdebug zainstalowany przez właściciela zapewnia debugowanie z rootem
+webview_ships_with: 'AOSP System WebView w LineageOS 18.1 (Android 11)'
+webview_can_reach: 'Aktualny System WebView dla Android 11 (com.android.webview lub com.google.android.webview, wyłącznie 32-bitowy armeabi-v7a)'
+requires_custom_os: true
+sold_as_note: 'Echo Show 5 (2. generacja, cronos), 5,5 cala 960×480, jeden raport właściciela z LineageOS 18.1'
+covers:
+  - name: Echo Show 5 (1. generacja)
+    note: Nazwa kodowa checkers, ekran 5,5 cala 960×480, MT8163, tylko analiza firmware LineageOS 18.1 (bez testów na działającym sprzęcie)
+  - name: Echo Show 8 (1. generacja)
+    note: Nazwa kodowa crown, ekran 8,0 cali 1280×800, MT8163, tylko analiza firmware LineageOS 18.1 (bez testów na działającym sprzęcie)
+  - name: Echo Spot (1. generacja)
+    note: Nazwa kodowa rook, okrągły ekran 2,5 cala 480×480, brak usługi osłony kamery, MT8163, tylko analiza firmware LineageOS 18.1 (bez testów na działającym sprzęcie)
 android: '11'
-support: Community-tested
-sold_as:
-  - brand: Amazon
-    name: 'Echo Show 5 Kids (2nd generation)'
+support: Tylko raport właściciela
 evidence: []
 ownerReports:
   - schemaVersion: 1
@@ -31,10 +42,10 @@ ownerReports:
       revision: unknown
     results:
       - behavior: dashboard
-        outcome: works
-        notes: 'Właściciel zgłosił, że aplikacja działała dobrze z profilem Generic. Działania obsługi dotykowej nie potwierdzono osobno.'
+        outcome: untested
+        notes: Właściciel zgłosił, że aplikacja działała dobrze z profilem Generic. Raport nie opisuje testu pulpitu, dotyku ani połączenia z Home Assistant.
     limitations:
-      - 'Urządzenie działa na społecznościowym obrazie LineageOS 18.1 zamiast systemu Fire OS firmy Amazon. Fabryczny Fire OS nie może uruchomić aplikacji panelu. Panel Assistant nie obejmuje odblokowywania urządzenia ani wgrywania innego systemu.'
+      - Raport obejmuje jeden społecznościowy obraz LineageOS 18.1. Panel Assistant nie ma obsługiwanej metody instalacji na fabrycznym Fire OS.
   - schemaVersion: 1
     id: android-28-profile
     source: https://github.com/panel-assistant/android/issues/28#issuecomment-4983311989
@@ -51,8 +62,8 @@ ownerReports:
       integrationVersion: unknown
       integrationBuild: unknown
     profile:
-      level: community
-      id: community.cronos-lineageos18
+      level: built-in
+      id: echo-show-5-gen2
       revision: unknown
     results:
       - behavior: brightness
@@ -62,18 +73,48 @@ ownerReports:
         outcome: untested
         notes: 'Android zgłasza wejście danych o oświetleniu otoczenia. Nie ustalono, czy reaguje ono na rzeczywiste zmiany oświetlenia.'
       - behavior: proximity
-        outcome: not-fitted
+        outcome: untested
         notes: 'Nie zgłoszono czujnika zbliżeniowego.'
       - behavior: leds
-        outcome: not-fitted
+        outcome: untested
         notes: 'Nie zgłoszono żadnych diod LED.'
       - behavior: relays
-        outcome: not-fitted
+        outcome: untested
         notes: 'Nie zgłoszono żadnych przekaźników.'
     limitations:
-      - 'Panel został dopasowany do profilu, gdy profil był jeszcze wbudowany w aplikację, przed przeniesieniem go do katalogu profili społecznościowych dostępnych wyłącznie przez ręczny import. Profil nie jest wybierany automatycznie.'
-      - 'Informacje dotyczą wyłącznie drugiej generacji z 2021 roku (nazwa kodowa cronos). Nie mówią nic o Echo Show 5 pierwszej ani trzeciej generacji ani o żadnym Echo Show 8.'
+      - Diagnostyka właściciela z 12 lipca wykazała dopasowanie wstępnego profilu, gdy był on dołączony do aplikacji. Od v0.9.5 szkic jest dostępny do ręcznego importu. Ten raport powstał przed tym szkicem.
+      - Oba raporty pochodzą od tego samego właściciela, z tego samego urządzenia 2. generacji z 2021 roku i obrazu LineageOS.
 sourceCommit: fd47cd5eb667148a4d630406ec45f4449846015c
 ---
 
-Echo Show 5 Kids (2. generacja) to to samo urządzenie z 2021 roku sprzedawane z etui dla dzieci i subskrypcją. Ta strona obejmuje również tę wersję. Jeden właściciel zgłosił podstawową zgodność pulpitu na Echo Show 5 z 2021 roku po wgraniu LineageOS 18.1. Wynik nie dotyczy innych modeli Echo Show ani systemu Fire OS firmy Amazon. Pełny zestaw danych i obserwacji znajduje się na stronie [profilu społecznościowego](/pl/reference/profiles/community/echo-show-5-gen2/), który wymaga ręcznego importu. Raporty właścicieli zawierają osobne wyniki dla poszczególnych funkcji sterowania i czujników. Nie jest to inspekcja sprzętu na stanowisku testowym.
+Jeden właściciel zgłosił uruchomienie ha-paneld na Echo Show 5 (2. generacja, 2021, `cronos`) z LineageOS 18.1. Projekt nie potwierdził jeszcze działania na urządzeniu. Fabryczny Fire OS nie jest obsługiwany. Analiza statyczna społecznościowych obrazów LineageOS 18.1 dokumentuje także pokrewne modele MediaTek MT8163 (`checkers`, `crown` i `rook`, wymienione powyżej), których nie przetestowano na działającym sprzęcie; edycje Kids i nowsze generacje (takie jak Echo Show 8 Gen 2 lub Echo Show 5 Gen 3) nie są objęte tym opisem.
+
+Zalecamy wybranie innego panelu na pulpit Home Assistant. Jeśli masz już jeden z tych modeli Echo MT8163 z LineageOS 18.1, zobacz [profil społecznościowy i poradnik zakupu](/pl/reference/profiles/community/echo-show-5-gen2/), aby poznać raport właściciela, ograniczenia szkiców profili i lepiej obsługiwane opcje.
+
+<a id="stock-firmware-limits"></a>
+
+## Ograniczenia fabrycznego oprogramowania
+
+Fabryczny Amazon Fire OS na urządzeniach Echo Show i Echo Spot nie udostępnia użytecznego trybu programisty ani zwykłej metody instalowania aplikacji Android innych firm, dlatego nie jest obsługiwany. Panel Assistant nie udostępnia instrukcji odblokowywania programu rozruchowego, flashowania ani instalowania niestandardowego systemu operacyjnego. W wersji 1.1.0+ profile społecznościowe dostępne wyłącznie do importu wymagają obrazów LineageOS 18.1 zainstalowanych przez właściciela (`ro.product.system.device` o wartości `checkers`, `cronos`, `crown` lub `rook`, wraz z identyfikatorem kompilacji LineageOS), więc fabryczny Fire OS nigdy do nich nie pasuje (wcześniejszy szkic `cronos` dla 1.0 w `main` powstał przed dodaniem tych warunków LineageOS).
+
+<a id="models-and-board-identity"></a>
+
+## Modele i identyfikacja płyty
+
+- **Echo Show 5 (1. generacja):** `ro.product.system.device=checkers`, `ro.product.system.model=Echo Show 5`, 5,5 cala, 960×480, poziomo (`amazon-checkers-lineage-18.1-checkers-v0.9`).
+- **Echo Show 5 (2. generacja):** `ro.product.system.device=cronos`, `ro.product.system.model=Echo Show 5 (2nd Generation)`, 5,5 cala, 960×480, poziomo (`amazon-cronos-lineage-18.1-cronos-v0.6`).
+- **Echo Show 8 (1. generacja):** `ro.product.system.device=crown`, `ro.product.system.model=Echo Show 8`, 8,0 cali, 1280×800, poziomo (`amazon-crown-lineage-18.1-crown-v0.7`).
+- **Echo Spot (1. generacja):** `ro.product.system.device=rook`, `ro.product.system.model=Echo Spot`, okrągły ekran 2,5 cala, 480×480 (`amazon-rook-lineage-18.1-rook-v0.3`). Nazwa kodowa `rook` oznacza Echo Spot 1. generacji i nie obejmuje Echo Show 8 (2. generacja).
+
+<a id="owner-provisioned-tier-hardware-reference"></a>
+
+## Informacje o sprzęcie dla urządzeń przygotowanych przez właściciela
+
+Poniższe szczegóły sprzętowe pochodzą z analizy statycznej czterech społecznościowych obrazów LineageOS 18.1 i nie zostały zweryfikowane na działającym urządzeniu testowym.
+
+- **SoC i ABI:** MediaTek MT8163, Android 11 (API 30, `RQ3A.211001.001`, `userdebug`, SELinux w trybie permissive), **wyłącznie 32-bitowa przestrzeń użytkownika `armeabi-v7a`** (`ro.product.cpu.abilist=armeabi-v7a,armeabi`; `abilist64` jest puste). Pliki binarne 64-bitowe (`arm64-v8a`) nie mogą działać. Konfiguracja platformy Android 11 dopuszcza zarówno `com.android.webview`, jak i `com.google.android.webview` (`armeabi-v7a`).
+- **Podświetlenie i wyłączanie ekranu:** Jasność używa standardowego `Settings.System.screen_brightness` (`0`–`255`) poprzez `mediatek,lcd-backlight`. Ponieważ `mediatek,lcd-backlight` używa klasy LED MediaTek zamiast linuksowego węzła backlight `bl_power`, profile społecznościowe 1.1.0+ używają `KEYCODE_SLEEP` poprzez metodę `keyevent` z nazwą klawisza zamiast `bl_power` (wcześniejszy szkic `cronos` dla 1.0 w `main` nadal używa `brightness-zero`). Nie ustawiaj kodu PIN, wzoru ani hasła blokady ekranu: metoda keyevent odmówi uśpienia i przyciemni ekran do widocznego minimum.
+- **Osłona prywatności kamery (tylko do odczytu):** Na `checkers`, `cronos` i `crown` usługa `EchoParts` zarządza przełącznikiem sprzętowym `9` (`SW_CAMERA_LENS_COVER`). Panel Assistant traktuje fizyczny przełącznik osłony wyłącznie jako źródło odczytu i nigdy nie przejmuje go na wyłączność ani do niego nie zapisuje. Echo Spot (`rook`) nie ma usługi osłony kamery `EchoParts`.
+- **Czujniki:** Czujniki oświetlenia otoczenia i zbliżeniowy są udostępniane przez Android `SensorManager` (`mediatek,als_ps`, I2C `0x44`); odczyty na działającym urządzeniu nie zostały scharakteryzowane.
+- **Przyciski, dźwięk i temperatura:** Klawisze głośności i fizyczny przycisk wyciszenia mikrofonu przez `gpio-keys` / `mute-gpio`; standardowe Android `AudioRecord` / `AudioTrack` (`amazon_wrapper`, ze wzmacniaczem głośnika TI TAS5805M na `cronos`); standardowe strefy termiczne MediaTek w `/sys/class/thermal/thermal_zone*/temp` (tysięczne stopnia C); standardowe debugowanie LineageOS 18.1 z rootem (`/system/bin/adb_root`), gdy właściciel włączy je w opcjach programisty.
+- **Niedostępne:** Instalacja na fabrycznym Fire OS, wykonywanie plików 64-bitowych (`arm64-v8a`), wbudowane przekaźniki, Ethernet/PoE i sprzęt radiowy Zigbee/Thread.

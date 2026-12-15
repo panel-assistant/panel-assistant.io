@@ -4,7 +4,7 @@ description: 查閱面板應用程式未隨附的社群設定檔，瞭解如何�
 sidebar:
   label: 概覽
   order: 0
-sourceCommit: faf4749b709b6d8fed83947ab1c421315c48c77d
+sourceCommit: 34b88776010eed59748deb0e3401eff345549535
 ---
 
 這裡列出由社群提供、未隨 ha-paneld 發佈的設定檔。列入目錄不表示 ha-paneld 能在所列機型的零售原廠狀態下運作。設定檔可能限定某個刷機版本、修改過的韌體或單一回報案例，而非廠商原廠軟體。
@@ -57,8 +57,8 @@ sourceCommit: faf4749b709b6d8fed83947ab1c421315c48c77d
 
 ## 目錄
 
-- [`community-cronos-lineageos18.yaml`](https://github.com/panel-assistant/android/blob/main/docs/profiles/unofficial/community-cronos-lineageos18.yaml)：針對一位貢獻者刷入 LineageOS 18.1 的 Amazon Echo Show 5 Gen 2 所建的草稿。不支援原廠 Fire OS。專案從未在實機上驗證此設定檔。解鎖、刷機和復原不在專案範圍內。請參閱[該設定檔的證據說明](/zh-hant/reference/profiles/community/echo-show-5-gen2/)。
-- [`community-lenovo-thinksmart-view-lineageos.yaml`](https://github.com/panel-assistant/android/blob/main/docs/profiles/unofficial/community-lenovo-thinksmart-view-lineageos.yaml)：針對一位貢獻者刷入 LineageOS 8.1 的 Lenovo ThinkSmart View 所建的草稿。由於亮度設為零時螢幕仍明顯發光，設定檔選用 Android 休眠，並記錄觸碰不會喚醒面板。貢獻者確認 Home Assistant 能調暗、完全關閉並再次喚醒螢幕。請參閱[該設定檔的證據說明](/zh-hant/reference/profiles/community/lenovo-thinksmart-view/)。
+- [`community-cronos-lineageos18.yaml`](https://github.com/panel-assistant/android/blob/main/docs/profiles/unofficial/community-cronos-lineageos18.yaml) （以及 1.1.0+ 上適用於 `checkers`、`cronos`、`crown` 和 `rook` 的 `community-amazon-echo-show-lineageos18.yaml`）：適用於持有者已安裝 LineageOS 18.1 的 MT8163 Echo Show 5 / 8 和 Echo Spot 的草案。不支援原廠 Fire OS。連結指向的 1.0 `cronos` 草案使用 `brightness-zero` 關閉螢幕，早於 1.1.0 的 LineageOS 檢查條件；1.1.0+ 中的兩份草案均要求 `ro.product.system.device` 加 LineageOS 建置識別（因此原廠 Fire OS 永遠不會符合），由於 MediaTek LED 類別背光沒有 `bl_power` 而改用 `KEYCODE_SLEEP` 關閉螢幕，並保持攝影機隱私遮罩開關唯讀。解鎖、刷機和 ROM 維護均不在專案範圍內。請參閱[該設定檔的證據說明](/zh-hant/reference/profiles/community/echo-show-5-gen2/)。
+- [`community-lenovo-thinksmart-view-lineageos.yaml`](https://github.com/panel-assistant/android/blob/main/docs/profiles/unofficial/community-lenovo-thinksmart-view-lineageos.yaml)：適用於持有者已在 Lenovo ThinkSmart View 上安裝 LineageOS 15.1（Android 8.1）的草案。連結指向的 `0.3.0` 草案比對 `lenovo starview` / `starfire`，由於亮度為零時螢幕仍明顯亮著，選用透過 `KEYCODE_SLEEP` 使 Android 休眠；設定檔修訂版 `0.4.0`（適用於面板應用程式 1.1.0+）加入 `ro.lineage.device=starfire` 檢查條件，因此 Lenovo 原廠韌體永遠不會符合。草案記錄了觸碰不會喚醒面板、音量按鈕可以喚醒，以及貢獻者確認 Home Assistant 能調暗、完全關閉並再次喚醒面板。請參閱[該設定檔的證據說明](/zh-hant/reference/profiles/community/lenovo-thinksmart-view/)。
 - [`community-sunworld-yc-sm55p-p76s01.yaml`](https://github.com/panel-assistant/android/blob/main/docs/profiles/unofficial/community-sunworld-yc-sm55p-p76s01.yaml)：針對一位貢獻者使用 Portworld P76S01 主板的 5.5 吋 Sunworld YC-SM55P 所建的草稿。設定檔記載有韌體資料支持的 RK3576S 識別與保守的 Android 控制路徑；選用感測器和攝影機硬體在實機測試前維持停用。通用的 Rockchip 建置識別不能安全用於自動選擇。請參閱[該設定檔的證據說明](/zh-hant/reference/profiles/community/sunworld-yc-sm55p/)。
 
 如需瞭解設定檔格式、信任邊界與貢獻要求，請參閱[執行階段面板設定檔指南](/zh-hant/reference/profiles/)、[格式參考](/zh-hant/reference/profiles/format/)、[測試檢查清單](/zh-hant/reference/profiles/testing/)和[分享指南](/zh-hant/reference/profiles/sharing/)。

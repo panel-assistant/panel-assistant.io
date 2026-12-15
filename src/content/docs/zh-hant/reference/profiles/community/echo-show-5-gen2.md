@@ -1,7 +1,7 @@
 ---
 title: Echo Show 5 第 2 代（LineageOS 使用回報）
 description: 一位持有者回報 2021 年款 Echo Show 5 搭配 LineageOS 18.1 的使用情況。本頁列出尚未驗證的項目，以及可考慮用於 Home Assistant 的面板。
-sourceCommit: faf4749b709b6d8fed83947ab1c421315c48c77d
+sourceCommit: 34b88776010eed59748deb0e3401eff345549535
 ---
 
 :::caution
@@ -14,7 +14,7 @@ sourceCommit: faf4749b709b6d8fed83947ab1c421315c48c77d
 
 這份回報只涵蓋一台已執行 LineageOS 18.1（Android 11）的裝置。2026 年 7 月的回報顯示，ha-paneld 能以 Generic 設定檔執行，後來隨附的初版設定檔也成功辨識了這台裝置。Home Assistant 連線、儀表板與觸控、調光、休眠與喚醒、環境光讀值，以及目前的設定檔草案都尚未驗證。其他 Echo Show 型號及兒童版（Kids 版）也未獲確認。[首次回報](https://github.com/panel-assistant/android/issues/28)、[後續診斷資料](https://github.com/panel-assistant/android/issues/28#issuecomment-4953127919)、[原始觀察資料](https://github.com/panel-assistant/android/issues/28#issuecomment-4983311989)。
 
-若面板已在執行 LineageOS 18.1，可以試用 [YAML 草案](https://github.com/panel-assistant/android/blob/main/docs/profiles/unofficial/community-cronos-lineageos18.yaml)，方法請參閱[手動匯入步驟](/zh-hant/reference/profiles/community/)。草案要求裝置代號為 `cronos`，且型號字串為 `Amzn Echo Show 5 (2nd Generation)`。草案宣告以 Android 亮度控制關閉螢幕、使用 Android 環境光感測，並採用 Android 形式的 `su`。重新啟動後，請檢查使用中的設定檔、Home Assistant 連線及所有需要的顯示功能，再決定是否能在無人看管時使用。應用程式會在目前執行的韌體上探測 root 權限。
+若面板已執行 LineageOS 18.1，可以依[手動匯入程序](/zh-hant/reference/profiles/community/)嘗試適用於 `cronos` 的 [YAML 草案](https://github.com/panel-assistant/android/blob/main/docs/profiles/unofficial/community-cronos-lineageos18.yaml)。連結指向的 1.0 `cronos` 草案仍使用 `brightness-zero` 關閉螢幕，早於 1.1.0 的 LineageOS 身分檢查條件。在 1.1.0+ 中（更新後的 `cronos` 草案，以及涵蓋四個 MT8163 代號 `checkers`、`cronos`、`crown` 和 `rook` 的 `community-amazon-echo-show-lineageos18.yaml`），比對要求 `ro.product.system.device` 與對應的 LineageOS 建置識別（`ro.build.display.id` 或 `ro.lineage.device`）同時符合，因此原廠 Fire OS 永遠不會符合；由於 MediaTek LED 類別背光沒有 `bl_power` 節點，關閉螢幕改為透過支援按鍵名稱的 `keyevent` 路徑使用 `KEYCODE_SLEEP`（請勿設定鎖定畫面的 PIN、解鎖圖形或密碼）；攝影機隱私遮罩的實體開關始終嚴格唯讀。代號 `rook` 涵蓋第 1 代 Echo Spot（2.5 吋圓形顯示器，沒有攝影機遮罩服務），不涵蓋 Echo Show 8（第 2 代）。重新啟動後，請檢查使用中的設定檔、Home Assistant 連線及所需的每項顯示功能，再依賴其無人值守運作。應用程式會探測目前韌體的 root 存取能力。
 
 回報中的背光節點與數值無法證明有受支援的亮度驅動程式，也無法確定硬體的安全範圍。
 

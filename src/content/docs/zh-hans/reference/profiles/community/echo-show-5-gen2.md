@@ -1,7 +1,7 @@
 ---
 title: Echo Show 5 Gen 2（LineageOS 用户报告）
 description: 一位用户在运行 LineageOS 18.1 的 2021 年款 Echo Show 5 上观察到了什么、哪些功能仍未经验证，以及用于 Home Assistant 时可考虑哪些面板。
-sourceCommit: faf4749b709b6d8fed83947ab1c421315c48c77d
+sourceCommit: 34b88776010eed59748deb0e3401eff345549535
 ---
 
 :::caution
@@ -18,7 +18,7 @@ sourceCommit: faf4749b709b6d8fed83947ab1c421315c48c77d
 
 报告涉及一台已运行 LineageOS 18.1（Android 11）的设备。2026 年 7 月的报告显示，ha-paneld 曾使用 Generic 配置文件运行，后来一份初步的内置配置文件也识别出了该设备。报告没有验证 Home Assistant 连接、仪表盘和触控表现、调暗、休眠与唤醒、环境光读数或当前的配置文件草稿。其他 Echo Show 型号和儿童版也尚未确认。[首次报告](https://github.com/panel-assistant/android/issues/28)、[后续诊断](https://github.com/panel-assistant/android/issues/28#issuecomment-4953127919)、[原始观察记录](https://github.com/panel-assistant/android/issues/28#issuecomment-4983311989)。
 
-如果面板已运行 LineageOS 18.1，您可以按照[手动导入流程](/zh-hans/reference/profiles/community/)试用 [YAML 草稿](https://github.com/panel-assistant/android/blob/main/docs/profiles/unofficial/community-cronos-lineageos18.yaml)。该草稿要求设备代号 `cronos` 和型号字符串 `Amzn Echo Show 5 (2nd Generation)` 同时匹配。它声明使用通过调整 Android 亮度关屏、Android 环境光感应和 Android 风格的 `su` 途径。重启后，请检查已激活的配置文件、Home Assistant 连接和所需的各项显示功能，再考虑无人值守使用。应用会在当前运行的固件上探测 root 访问。
+如果面板已经运行 LineageOS 18.1，可以按[手动导入流程](/zh-hans/reference/profiles/community/)尝试适用于 `cronos` 的 [YAML 草稿](https://github.com/panel-assistant/android/blob/main/docs/profiles/unofficial/community-cronos-lineageos18.yaml)。链接指向的 1.0 `cronos` 草稿仍使用 `brightness-zero` 关屏，早于 1.1.0 的 LineageOS 身份检查条件。在 1.1.0+ 中（更新后的 `cronos` 草稿，以及覆盖四个 MT8163 代号 `checkers`、`cronos`、`crown` 和 `rook` 的 `community-amazon-echo-show-lineageos18.yaml`），匹配要求 `ro.product.system.device` 与对应的 LineageOS 构建标识（`ro.build.display.id` 或 `ro.lineage.device`）同时满足，因此原厂 Fire OS 永远不会匹配；由于 MediaTek LED 类背光没有 `bl_power` 节点，关屏改为通过支持按键名称的 `keyevent` 路径使用 `KEYCODE_SLEEP`（请勿设置锁屏 PIN、图案或密码）；摄像头隐私遮挡的物理开关始终严格只读。代号 `rook` 涵盖第 1 代 Echo Spot（2.5 英寸圆形显示屏，无摄像头遮挡开关服务），不涵盖 Echo Show 8（第 2 代）。重启后，请检查当前配置文件、Home Assistant 连接以及需要的每项显示功能，再依赖其无人值守运行。应用会检测当前固件的 root 访问能力。
 
 报告中的背光节点和数值不足以确定受支持的亮度驱动，也不足以确定安全的硬件限值。
 

@@ -1,13 +1,24 @@
 ---
-title: 'Amazon Echo Show 5 (2e generatie)'
-description: 'Door een eigenaar gemelde dashboardcompatibiliteit en resultaten van beperkte tests voor de Echo Show 5 uit 2021 waarop LineageOS 18.1 is geflasht.'
+title: Amazon Echo Show 5 (2e generatie, alleen eigenaarsrapport over LineageOS)
+description: Eén eigenaarsrapport over LineageOS 18.1 op de Echo Show 5 uit 2021. Panel Assistant heeft dit niet op een apparaat geverifieerd en de standaardversie van Fire OS wordt niet ondersteund.
 vendor: Amazon
 model: Echo Show 5 (2nd generation)
+soc: MediaTek MT8163
+screen: 5,5 inch 960×480
 android: '11'
-support: Community-tested
-sold_as:
-  - brand: Amazon
-    name: 'Echo Show 5 Kids (2nd generation)'
+support: Alleen eigenaarsrapport
+root: Geen op standaard-Fire OS; door de eigenaar geïnstalleerde LineageOS 18.1 userdebug biedt foutopsporing met root
+webview_ships_with: AOSP System WebView op LineageOS 18.1 (Android 11)
+webview_can_reach: Huidige Android 11 System WebView (com.android.webview of com.google.android.webview, alleen 32-bits armeabi-v7a)
+requires_custom_os: true
+sold_as_note: Echo Show 5 (2e generatie, cronos), 5,5 inch 960×480, één eigenaarsrapport over LineageOS 18.1
+covers:
+  - name: Echo Show 5 (1e generatie)
+    note: Codenaam checkers, scherm van 5,5 inch 960×480, MT8163, alleen firmwareanalyse van LineageOS 18.1 (niet op echte hardware getest)
+  - name: Echo Show 8 (1e generatie)
+    note: Codenaam crown, scherm van 8,0 inch 1280×800, MT8163, alleen firmwareanalyse van LineageOS 18.1 (niet op echte hardware getest)
+  - name: Echo Spot (1e generatie)
+    note: Codenaam rook, rond scherm van 2,5 inch 480×480, geen camera-afdekkingsservice, MT8163, alleen firmwareanalyse van LineageOS 18.1 (niet op echte hardware getest)
 evidence: []
 ownerReports:
   - schemaVersion: 1
@@ -31,10 +42,10 @@ ownerReports:
       revision: unknown
     results:
       - behavior: dashboard
-        outcome: works
-        notes: 'De eigenaar meldde dat de app goed werkte met het profiel Generic. De aanraakbediening is niet afzonderlijk vastgesteld.'
+        outcome: untested
+        notes: 'De eigenaar meldde dat de app goed werkte met Generic. Het rapport beschrijft geen test van het dashboard, aanraking of de verbinding met Home Assistant.'
     limitations:
-      - 'Het apparaat draait een community-image van LineageOS 18.1 in plaats van Amazons Fire OS. De paneelapp kan niet draaien onder het meegeleverde Fire OS. Ontgrendelen en opnieuw flashen vallen buiten de reikwijdte van Panel Assistant.'
+      - 'Het rapport betreft één LineageOS 18.1-image van de community. Panel Assistant biedt geen ondersteunde installatieroute voor standaard-Fire OS.'
   - schemaVersion: 1
     id: android-28-profile
     source: https://github.com/panel-assistant/android/issues/28#issuecomment-4983311989
@@ -51,8 +62,8 @@ ownerReports:
       integrationVersion: unknown
       integrationBuild: unknown
     profile:
-      level: community
-      id: community.cronos-lineageos18
+      level: built-in
+      id: echo-show-5-gen2
       revision: unknown
     results:
       - behavior: brightness
@@ -62,18 +73,42 @@ ownerReports:
         outcome: untested
         notes: 'Android meldt een ingang voor omgevingslicht. Er is niet vastgesteld of deze op werkelijke veranderingen in het licht reageert.'
       - behavior: proximity
-        outcome: not-fitted
+        outcome: untested
         notes: 'Er is geen nabijheidssensor gemeld.'
       - behavior: leds
-        outcome: not-fitted
+        outcome: untested
         notes: 'Er zijn geen leds gemeld.'
       - behavior: relays
-        outcome: not-fitted
+        outcome: untested
         notes: 'Er zijn geen relais gemeld.'
     limitations:
-      - 'Dit paneel kwam overeen met het profiel toen dat nog was ingebouwd. Daarna is het profiel verplaatst naar de communitycatalogus, waar het alleen handmatig kan worden geïmporteerd. Het wordt niet automatisch geselecteerd.'
-      - 'Dit geldt alleen voor de tweede generatie uit 2021, met codenaam cronos. Het zegt niets over de eerste of derde generatie van de Echo Show 5 of over welke Echo Show 8 dan ook.'
-sourceCommit: fd47cd5eb667148a4d630406ec45f4449846015c
+      - 'De diagnostiek van de eigenaar van 12 juli liet zien dat het voorlopige profiel overeenkwam toen het nog werd meegeleverd. Sinds v0.9.5 is het concept beschikbaar voor handmatige import. Dit rapport dateert van vóór dat concept.'
+      - 'Beide rapporten kwamen van dezelfde eigenaar, hetzelfde exemplaar van de tweede generatie uit 2021 en dezelfde LineageOS-image.'
+sourceCommit: 34b88776010eed59748deb0e3401eff345549535
 ---
 
-De Echo Show 5 Kids (2e generatie) is hetzelfde apparaat uit 2021, verkocht met een hoes voor kinderen en een abonnement. Deze pagina geldt daarom ook voor die uitvoering. Eén eigenaar meldde dat het dashboard in de basis werkte op een Echo Show 5 uit 2021 waarop LineageOS 18.1 was geflasht. Dat geldt niet voor andere Echo Show-modellen of voor Fire OS van Amazon. Op de pagina over het [communityprofiel](/nl/reference/profiles/community/echo-show-5-gen2/), dat alleen handmatig kan worden geïmporteerd, staan alle bevindingen. De eigenaarsrapporten vermelden afzonderlijke resultaten voor de bedieningselementen en sensoren. Dit is geen inspectie op een testbank.
+Eén eigenaar meldde dat ha-paneld draaide op een Echo Show 5 (2e generatie, 2021, `cronos`) met LineageOS 18.1. Het project heeft dit nog niet op een apparaat bevestigd. De standaardversie van Fire OS wordt niet ondersteund. Statische analyse van de LineageOS 18.1-images van de community documenteert ook de verwante MediaTek MT8163-modellen (`checkers`, `crown` en `rook`, hierboven vermeld), die nog niet op echte hardware zijn getest. Kids-uitvoeringen en nieuwere generaties (zoals Echo Show 8 Gen 2 of Echo Show 5 Gen 3) vallen hier niet onder.
+
+We raden aan een ander paneel te kiezen voor een Home Assistant-dashboard. Als je al een van deze MT8163 Echo-modellen met LineageOS 18.1 bezit, zie dan het [communityprofiel en de aankoopgids](/nl/reference/profiles/community/echo-show-5-gen2/) voor de eigenaarsbevindingen, de beperkingen van de conceptprofielen en beter ondersteunde opties.
+
+## Beperkingen van de standaardfirmware
+
+De standaardversie van Amazon Fire OS op Echo Show- en Echo Spot-apparaten biedt geen bruikbare ontwikkelaarsmodus of normale installatieroute voor Android-apps van derden. Daarom wordt de standaardfirmware niet ondersteund. Panel Assistant biedt geen instructies voor het ontgrendelen van de bootloader, flashen of installeren van een aangepast besturingssysteem. In 1.1.0+ vereisen de communityprofielen die alleen via import beschikbaar zijn een door de eigenaar geïnstalleerde LineageOS 18.1-build (`ro.product.system.device` in `checkers`, `cronos`, `crown` of `rook`, gecombineerd met een LineageOS-buildidentiteit), zodat standaard-Fire OS nooit overeenkomt (het eerdere `cronos`-concept voor 1.0 op `main` dateert van vóór die LineageOS-voorwaarden).
+
+## Modellen en bordidentiteit
+
+- **Echo Show 5 (1e generatie):** `ro.product.system.device=checkers`, `ro.product.system.model=Echo Show 5`, 5,5 inch 960×480 liggend (`amazon-checkers-lineage-18.1-checkers-v0.9`).
+- **Echo Show 5 (2e generatie):** `ro.product.system.device=cronos`, `ro.product.system.model=Echo Show 5 (2nd Generation)`, 5,5 inch 960×480 liggend (`amazon-cronos-lineage-18.1-cronos-v0.6`).
+- **Echo Show 8 (1e generatie):** `ro.product.system.device=crown`, `ro.product.system.model=Echo Show 8`, 8,0 inch 1280×800 liggend (`amazon-crown-lineage-18.1-crown-v0.7`).
+- **Echo Spot (1e generatie):** `ro.product.system.device=rook`, `ro.product.system.model=Echo Spot`, rond scherm van 2,5 inch 480×480 (`amazon-rook-lineage-18.1-rook-v0.3`). Codenaam `rook` is de 1e generatie Echo Spot en omvat niet de Echo Show 8 (2e generatie).
+
+## Hardwarereferentie voor door de eigenaar ingerichte apparaten
+
+De onderstaande hardwaregegevens komen uit statische analyse van de vier LineageOS 18.1-images van de community en zijn niet op een echt testexemplaar geverifieerd.
+
+- **SoC en ABI:** MediaTek MT8163, Android 11 (API 30, `RQ3A.211001.001`, `userdebug`, permissieve SELinux-modus), **uitsluitend 32-bits `armeabi-v7a`-gebruikersomgeving** (`ro.product.cpu.abilist=armeabi-v7a,armeabi`; `abilist64` is leeg). 64-bits uitvoerbare bestanden (`arm64-v8a`) kunnen niet draaien. De frameworkconfiguratie van Android 11 staat zowel `com.android.webview` als `com.google.android.webview` toe (`armeabi-v7a`).
+- **Achtergrondverlichting en scherm uit:** Helderheid gebruikt de standaardinstelling `Settings.System.screen_brightness` (`0`–`255`) via `mediatek,lcd-backlight`. Omdat `mediatek,lcd-backlight` de MediaTek LED-klasse gebruikt in plaats van een Linux-backlight-knooppunt `bl_power`, gebruiken de communityprofielen voor 1.1.0+ `KEYCODE_SLEEP` via de `keyevent`-route met benoemde toets in plaats van `bl_power` (het eerdere `cronos`-concept voor 1.0 op `main` gebruikt nog `brightness-zero`). Stel geen pincode, patroon of wachtwoord voor schermvergrendeling in; anders weigert de keyevent-route slaapstand en dimt het scherm tot een zichtbaar minimum.
+- **Camera-afdekkingsschakelaar (alleen lezen):** Op `checkers`, `cronos` en `crown` beheert `EchoParts` hardwareschakelaar `9` (`SW_CAMERA_LENS_COVER`). Panel Assistant behandelt de fysieke afdekkingsschakelaar strikt als alleen-lezen en neemt deze nooit exclusief over of schrijft ernaar. De Echo Spot (`rook`) heeft geen `EchoParts`-camera-afdekkingsservice.
+- **Sensoren:** Omgevingslicht- en nabijheidssensoren zijn beschikbaar via Android `SensorManager` (`mediatek,als_ps`, I2C `0x44`); metingen in gebruik zijn nog niet gekarakteriseerd.
+- **Knoppen, audio en temperatuur:** Volumetoetsen en fysieke microfoondempknop via `gpio-keys` / `mute-gpio`; standaard-Android `AudioRecord` / `AudioTrack` (`amazon_wrapper`, met TI TAS5805M-luidsprekerversterker op `cronos`); standaard-MediaTek-temperatuurzones op `/sys/class/thermal/thermal_zone*/temp` (milligraden Celsius); standaard-LineageOS 18.1-foutopsporing met root (`/system/bin/adb_root`) wanneer de eigenaar dit inschakelt in Ontwikkelaarsopties.
+- **Niet beschikbaar:** Installatie op standaard-Fire OS, 64-bits uitvoering (`arm64-v8a`) en ingebouwde relais, Ethernet/PoE of Zigbee-/Thread-radiohardware.
