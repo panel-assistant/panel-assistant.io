@@ -427,11 +427,25 @@ test('owner-prepared panels are separated on Choose a panel and Aqara Panel Hub 
   assert.match(aqara, /locked bootloader/i);
   assert.match(aqara, /no user-facing Developer Options or ADB toggle/i);
   assert.match(aqara, /armeabi-v7a/);
-  assert.match(aqara, /\/dev\/ttyS5/);
-  assert.match(aqara, /\/dev\/ttyS3/);
+  assert.match(aqara, /74\.0\.3729\.186/);
+  assert.match(
+    aqara,
+    /ISRG Root X1[\s\S]{0,60}omits ISRG Root X2[\s\S]{0,80}anchor in ISRG Root X1/,
+  );
+  assert.match(aqara, /\/dev\/ttyS3[\s\S]{0,220}bracket_cli[\s\S]{0,140}4\.1\.85/);
+  assert.match(aqara, /0\.12\.85[\s\S]{0,60}0\.13\.85[\s\S]{0,80}8\.0\.2014/);
+  assert.match(aqara, /\/dev\/spidev2\.0[\s\S]{0,120}PH19[\s\S]{0,60}PB8[\s\S]{0,60}PB7/);
+  assert.match(aqara, /VI5300[\s\S]{0,160}inverted binary[\s\S]{0,60}1\.0 = near, 0\.0 = far/);
+  assert.match(aqara, /\/dev\/vi5300[\s\S]{0,60}0x8010700c[\s\S]{0,80}0x4004700f/);
+  assert.match(aqara, /MK6212/);
+  assert.match(aqara, /com\.lumi\.systemmanager[\s\S]{0,120}sys\.gateway\.config 3/);
+  assert.match(
+    aqara,
+    /Static firmware analysis identifies[\s\S]{0,180}com\.lumi\.ota[\s\S]{0,80}com\.aqara\.inhome\.launcher/,
+  );
   assert.match(aqara, /4-channel digital microphone array/i);
-  assert.match(aqara, /radar/i);
-  assert.doesNotMatch(aqara, /\b(fel|exploit|magisk|unleashed|glassworks)\b/i);
+  assert.doesNotMatch(aqara, /\b(lichun|event6|ahold|bhold|pwm1|radar)\b/i);
+  assert.doesNotMatch(aqara, /\b(edl|fel|exploit|magisk|sideload|unleashed|glassworks)\b/i);
 
   for (const path of [
     '/hardware/panels/amazon/echo-show-5-gen2/',
