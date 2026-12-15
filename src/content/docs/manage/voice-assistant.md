@@ -1,9 +1,9 @@
 ---
 title: Voice assistant
-description: Turning a panel's microphone into a Home Assistant Assist satellite, wake words, pipelines, announcements and troubleshooting.
+description: Turning a panel's microphone into a voice assistant for Home Assistant Assist, wake words, pipelines, announcements and troubleshooting.
 ---
 
-A panel with a microphone can act as a Home Assistant [Assist satellite](https://www.home-assistant.io/voice_control/). It listens for a wake word, streams your command to Home Assistant, and speaks the answer back through the panel's speaker. There is no separate device to add: the satellite is an `assist_satellite.<panel>` entity on the panel's existing Home Assistant device, and the audio travels over the same connection the panel already uses.
+A panel with a microphone can act as a voice assistant for Home Assistant [Assist](https://www.home-assistant.io/voice_control/). It listens for a wake word, streams your command to Home Assistant, and speaks the answer back through the panel's speaker. There is no separate device to add: it is an `assist_satellite.<panel>` entity on the panel's existing Home Assistant device, and the audio travels over the same connection the panel already uses.
 
 :::note
 The Voice card is offered when the device profile declares a microphone, or when Android reports a built-in microphone on a panel whose profile leaves it unspecified. An unverified microphone must pass the panel's capture check before listening starts. A profile that explicitly declares no microphone does not offer Voice.
@@ -18,13 +18,13 @@ Voice is on by default on a new installation when the panel's device profile dec
 3. Tick each wake word you want the panel to listen for under **Wake words**.
 4. Under **Wake word pipelines**, choose which Assist pipeline each ticked wake word should use.
 
-With the voice assistant off, its microphone leases are released. When a connected, compatible panel reports that voice is off, the Panel Assistant integration disables its Assist satellite entity in Home Assistant. Another enabled feature, such as camera room audio, may still use the microphone.
+With the voice assistant off, its microphone leases are released. When a connected, compatible panel reports that voice is off, the Panel Assistant integration disables its Assist entity in Home Assistant. Another enabled feature, such as camera room audio, may still use the microphone.
 
 ## Wake words and pipelines
 
 The panel ships with four wake words: **Okay Nabu**, **Hey Jarvis**, **Hey Mycroft** and **Alexa**. You can have several active at once, and each one can point at a different Assist pipeline, so one wake word can answer in a different language, or hand off to a different conversation agent, than another. Leaving a wake word on its default uses whatever pipeline Home Assistant currently treats as preferred. If a pipeline you assigned is later deleted, that wake word falls back to the preferred pipeline as well.
 
-You can also change the active wake words from Home Assistant itself: the satellite's own settings, under **Settings > Voice assistants** or on the panel's device page, show the same list and write changes back to the panel. Which pipeline each wake word uses is set on the panel's Configure page.
+You can also change the active wake words from Home Assistant itself: the Assist entity's own settings, under **Settings > Voice assistants** or on the panel's device page, show the same list and write changes back to the panel. Which pipeline each wake word uses is set on the panel's Configure page.
 
 Wake word detection itself runs on the panel, not in the cloud or on your Home Assistant server. The panel only starts sending audio to Home Assistant once it hears a wake word, and only for as long as speech-to-text is still receiving your command; it stops sending as soon as Home Assistant reports the command has ended.
 
@@ -42,7 +42,7 @@ Once the voice assistant is on, `assist_satellite.announce` speaks a message on 
 
 ## Several assistants in one room
 
-If two satellites on the same Home Assistant instance hear the same wake word phrase within two seconds of each other, Home Assistant suppresses the duplicate so only one of them answers. This applies across every satellite on that Home Assistant instance, not just panels in the same Home Assistant area, so it also covers a panel and any other satellite you already have. If you want to choose which device answers in a shared room, give them different wake words.
+If two voice devices on the same Home Assistant instance hear the same wake word phrase within two seconds of each other, Home Assistant suppresses the duplicate so only one of them answers. This applies across every voice device on that Home Assistant instance, not just panels in the same Home Assistant area, so it also covers a panel and any other voice device you already have. If you want to choose which device answers in a shared room, give them different wake words.
 
 ## The dashboard's own Assist button
 
@@ -66,4 +66,4 @@ The Voice card has a few tuning options beyond the wake word list:
 
 **It wakes but does not understand the command.** Raise **Microphone gain (dB)** a little and try again; this only affects the audio sent for transcription, so it will not make the panel wake more easily by itself. If you are training your own wake word, the panel's log also records near misses with the score they reached, which is the most direct way to see whether a missed wake word was close or nowhere near. See [custom wake words](/manage/custom-wake-words/#testing-and-tuning).
 
-**The satellite entity is unavailable or disabled.** Check that the panel is connected to Home Assistant and that **Voice assistant** is on. With version 1.0.0 or later of both the panel app and the integration, re-enabling the Assist satellite entity in Home Assistant can turn voice on at a connected, compatible panel. This works when the integration disabled the entity because voice was off. You can also turn on **Voice assistant** from the panel’s **Configure** page if the option is available there.
+**The Assist entity is unavailable or disabled.** Check that the panel is connected to Home Assistant and that **Voice assistant** is on. With version 1.0.0 or later of both the panel app and the integration, re-enabling the Assist entity in Home Assistant can turn voice on at a connected, compatible panel. This works when the integration disabled the entity because voice was off. You can also turn on **Voice assistant** from the panel’s **Configure** page if the option is available there.
