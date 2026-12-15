@@ -6,10 +6,6 @@ sourceCommit: e0363f58e1f5d1e1ef290e2bc3b240e3a89b015c
 
 Um painel de controlo do Home Assistant concebido num navegador de computador aparece muitas vezes com dimensões erradas num painel de parede Android. Os cartões podem ser demasiado grandes, com as extremidades cortadas, ou demasiado pequenos. Os telemóveis costumam mostrar dimensões semelhantes às do computador, mas nos painéis isso falha com frequência, porque a densidade do sistema e a escala do texto definidas pelo fabricante nem sempre se adequam ao ecrã físico. Na aplicação do painel, abra **Instalar** e depois **Dimensionamento do ecrã** para ajustar a **Densidade lógica (dpi)** e o **Tamanho do texto**. Normalmente, é preciso ajustar ambos.
 
-:::caution[Experimental]
-Os controlos funcionam, mas os valores adequados para cada painel ainda estão por determinar. Experimente ajustar a densidade e o tamanho do texto. A funcionalidade ainda está em desenvolvimento. São bem-vindas indicações de valores que funcionem bem num painel específico.
-:::
-
 <a id="using-it"></a>
 
 ## Utilização

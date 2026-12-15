@@ -24,6 +24,16 @@ Kolumna `support` zawiera sześć poziomów obsługi. Wartość „full” oznac
 Zanim zmienisz firmware panelu Tuya TPA10 lub Electron WF1589T z rootem, przeczytaj przewodnik [Kopia zapasowa i przywracanie firmware](/pl/hardware/guides/firmware-backup-and-restore/). Na tych panelach z układami Rockchip procedura wykorzystuje `adb reboot loader` i `rkdeveloptool` zamiast typowej dla Androida kombinacji przycisków. Przewodnik nie obejmuje rodziny Shelly, paneli bez roota ani sprzętu o nierozpoznanej konfiguracji. Nie opisuje też jeszcze gotowej procedury odzyskiwania z zapisem w trybie Maskrom.
 :::
 
+<a id="known-locked--unsupported-stock-panels"></a>
+
+## Znane panele z blokadą / nieobsługiwane z fabrycznym firmware
+
+Niektóre panele ścienne i inteligentne wyświetlacze z Androidem są sprzedawane z zablokowanym fabrycznym firmware, które wyłącza Opcje programisty i ADB. Do instalacji Panel Assistant potrzebny jest standardowy dostęp do debugowania Androida, dlatego projekt nie obsługuje tych urządzeń z fabrycznym firmware i nie udostępnia instrukcji odblokowania bootloadera, flashowania ani uzyskiwania podwyższonych uprawnień. Na stronie [Wybierz panel](/pl/install/supported-panels/) panele wymagające Androida przygotowanego przez właściciela znajdują się w osobnej sekcji, oddzielnie od paneli umożliwiających instalację z fabrycznym firmware.
+
+- **[Aqara Panel Hub S1 Plus](/pl/hardware/panels/aqara/panel-hub-s1-plus/)** (`lumi.switch.agl003` / `lumi.switch.acn034`): zablokowany bootloader i produkcyjna kompilacja Androida 10 typu `user` (`4.5.80_0016.0017`, `ro.secure=1`, `ro.adb.secure=1`, `ro.debuggable=0`, `persist.sys.usb.config=none`), bez dostępnych dla użytkownika Opcji programisty ani przełącznika ADB w `LumiSettings`; wyłącznie 32-bitowe `armeabi-v7a`. Dane sprzętowe dla poziomu z przygotowaniem przez właściciela podano na stronie modelu.
+- **[Amazon Echo Show 5 / 8 & Echo Spot (MT8163)](/pl/hardware/panels/amazon/echo-show-5-gen2/)** (`checkers`, `cronos`, `crown`, `rook`): fabryczny Fire OS nie jest obsługiwany; wyłącznie 32-bitowe `armeabi-v7a`. Społecznościowe profile LineageOS 18.1 dla 1.1.0+, dostępne wyłącznie do importu, dodają `ro.product.system.device`, warunki sprawdzające tożsamość kompilacji LineageOS oraz `KEYCODE_SLEEP` do wyłączania ekranu (bez `bl_power`), z obsługą przesłony kamery tylko do odczytu. Wcześniejszy szkic `cronos` dla 1.0 używa `brightness-zero` i pochodzi sprzed dodania tych warunków.
+- **[Lenovo ThinkSmart View](/pl/hardware/panels/lenovo/thinksmart-view/)** (`CD-18781Y` / `starfire`): fabryczne firmware Lenovo (wersja Microsoft Teams lub Zoom) jest zablokowane i nieobsługiwane; wyłącznie 32-bitowe `armeabi-v7a` (`com.android.webview` najwyżej Chromium 138 na Androidzie 8.1). Dostępny jest społecznościowy profil LineageOS 15.1 (Android 8.1), wyłącznie do importu: rewizja profilu `0.4.0` dla aplikacji panelu 1.1.0+ dodaje warunek `ro.lineage.device=starfire`; podlinkowany szkic `0.3.0` pochodzi sprzed jego dodania. Dane sprzętowe dla poziomu z przygotowaniem przez właściciela podano na stronie modelu.
+
 ## Przewodniki i narzędzia
 
 - [Uzyskiwanie dostępu adb i root](/pl/hardware/guides/root-access/) przedstawia ogólne zasady i podaje odnośniki do procedur dla poszczególnych modeli.

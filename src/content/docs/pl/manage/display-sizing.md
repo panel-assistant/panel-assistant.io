@@ -6,10 +6,6 @@ sourceCommit: 33ce23572aefb327319703efb255e5129b71ecbf
 
 Pulpit Home Assistant zaprojektowany w przeglądarce na komputerze często wyświetla się w niewłaściwym rozmiarze na panelu ściennym z systemem Android: karty są za duże i mają przycięte krawędzie albo są za małe. Na telefonie wygląd zwykle pozostaje w przybliżeniu zgodny z tym na komputerze, ale na panelach często tak nie jest, ponieważ producenci dostarczają je z gęstością systemową i skalą czcionki słabo dopasowanymi do fizycznego wyświetlacza. Aplikacja panelu udostępnia ci dwa ustawienia, **Gęstość logiczna (dpi)** i **Rozmiar tekstu**, dostępne po przejściu do zakładki **Instalacja**, a następnie do karty **Rozmiar wyświetlacza**, aby ponownie dopasować układ i tekst do wyglądu na komputerze. Zwykle potrzebujesz obu.
 
-:::caution[Funkcja eksperymentalna]
-Te ustawienia działają, ale odpowiednie wartości dla poszczególnych paneli nie zostały jeszcze ustalone. Traktuj gęstość i rozmiar tekstu jako coś, z czym możesz eksperymentować, a nie jako gotową funkcję. Chętnie przyjmiemy informacje o wartościach, które dobrze sprawdzają się na danym panelu.
-:::
-
 ## Jak korzystać
 
 Karta **Rozmiar wyświetlacza** na zakładce **Instalacja** panelu ustawia niestandardową gęstość logiczną i rozmiar tekstu, stosuje je na bieżąco lub przywraca fabryczną gęstość bazową systemu Android. Oba ustawienia są zachowywane po ponownym uruchomieniu, ponieważ są ustawieniami systemu Android.

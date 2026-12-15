@@ -26,6 +26,16 @@ I kolumnen **Stöd** (`support`) betyder **full** att projektet har verifierat e
 Innan du ändrar firmware på en rootad Tuya TPA10 eller Electron WF1589T, läs [Säkerhetskopiera och återställ firmware](/sv/hardware/guides/firmware-backup-and-restore/). De här Rockchip-panelerna använder `adb reboot loader` och `rkdeveloptool` i stället för Androids vanliga knappkombination. Guiden gäller inte Shelly-familjen, paneler utan rootåtkomst eller hårdvara som ännu inte har undersökts. Guiden beskriver ännu ingen återställningsmetod som kan användas för att skriva till panelen i Maskrom-läge.
 :::
 
+<a id="known-locked--unsupported-stock-panels"></a>
+
+## Kända paneler med låst eller ej stödd fabriksfirmware
+
+Vissa Android-baserade väggpaneler och smartskärmar levereras med låst fabriksfirmware som inaktiverar utvecklaralternativ och ADB. Panel Assistant kräver vanlig åtkomst till Androids felsökning för att kunna installeras. Dessa enheter stöds därför inte med sin fabriksfirmware, och projektet tillhandahåller inga anvisningar för att låsa upp starthanteraren, skriva firmware eller skaffa utökade behörigheter. På [Välj en panel](/sv/install/supported-panels/) listas paneler som kräver Android förberett av ägaren i en egen sektion, skild från paneler där installation är möjlig med fabriksfirmware.
+
+- **[Aqara Panel Hub S1 Plus](/sv/hardware/panels/aqara/panel-hub-s1-plus/)** (`lumi.switch.agl003` / `lumi.switch.acn034`): låst starthanterare och en produktionsversion av Android 10 av typen `user` (`4.5.80_0016.0017`, `ro.secure=1`, `ro.adb.secure=1`, `ro.debuggable=0`, `persist.sys.usb.config=none`) utan utvecklaralternativ eller ADB-reglage tillgängliga för användaren i `LumiSettings`; endast 32-bitars `armeabi-v7a`. Sidan redovisar hårdvarufakta på stödnivån för enheter som ägaren har förberett.
+- **[Amazon Echo Show 5 / 8 & Echo Spot (MT8163)](/sv/hardware/panels/amazon/echo-show-5-gen2/)** (`checkers`, `cronos`, `crown`, `rook`): fabriksinstallerat Fire OS stöds inte; endast 32-bitars `armeabi-v7a`. Gemenskapsprofilerna för LineageOS 18.1 till 1.1.0+, som endast kan importeras, lägger till `ro.product.system.device` och kontroller av LineageOS-versionens identitet samt använder `KEYCODE_SLEEP` för att släcka skärmen (ingen `bl_power`), med skrivskyddad hantering av kameraskyddet (det tidigare `cronos`-utkastet för 1.0 använder `brightness-zero` och är äldre än dessa kontroller).
+- **[Lenovo ThinkSmart View](/sv/hardware/panels/lenovo/thinksmart-view/)** (`CD-18781Y` / `starfire`): Lenovos fabriksfirmware (Microsoft Teams- eller Zoom-utgåvan) är låst och stöds inte; endast 32-bitars `armeabi-v7a` (`com.android.webview` stöder högst Chromium 138 på Android 8.1). Det finns en gemenskapsprofil för LineageOS 15.1 (Android 8.1) som endast kan importeras (profilrevision `0.4.0` för panelappen 1.1.0+ lägger till kontrollen `ro.lineage.device=starfire`; det länkade `0.3.0`-utkastet är äldre än den). Sidan redovisar hårdvarufakta på stödnivån för enheter som ägaren har förberett.
+
 <a id="guides-and-tools"></a>
 
 ## Guider och verktyg

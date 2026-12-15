@@ -6,10 +6,6 @@ sourceCommit: 33ce23572aefb327319703efb255e5129b71ecbf
 
 Ein Home Assistant-Dashboard, das in einem Desktop-Browser entworfen wurde, wird auf einem Android-Wandpanel oft in der falschen Größe dargestellt: Die Karten sind zu groß und ihre Ränder abgeschnitten, oder sie sind zu klein. Auf einem Smartphone entspricht die Darstellung meist weitgehend der auf dem Desktop, auf Panels dagegen häufig nicht, weil deren Hersteller eine Systemdichte und eine Schriftskalierung voreinstellen, die schlecht zum physischen Display passen. Die Panel-App bietet dir unter **Installation** und dort unter **Anzeigegröße** zwei Regler, **Logische Dichte (dpi)** und **Textgröße**, um Layout und Text wieder an die Darstellung auf dem Desktop anzugleichen. Meist brauchst du beide.
 
-:::caution[Experimentell]
-Die Regler funktionieren, aber die passenden Werte für jedes Panel stehen noch nicht fest. Betrachte Dichte und Textgröße als etwas zum Ausprobieren, nicht als fertige Funktion. Rückmeldungen zu Werten, die bei einem bestimmten Panel gut funktionieren, sind willkommen.
-:::
-
 ## Verwendung
 
 Die Karte **Anzeigegröße** auf dem Tab **Installation** des Panels legt eine benutzerdefinierte logische Dichte und Textgröße fest, wendet beide unmittelbar an oder setzt die Dichte auf die werkseitige Basisdichte von Android zurück. Beide Einstellungen bleiben nach einem Neustart erhalten, da sie Android-Systemeinstellungen sind.

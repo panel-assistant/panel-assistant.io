@@ -6,10 +6,6 @@ sourceCommit: 33ce23572aefb327319703efb255e5129b71ecbf
 
 Un panel de control de Home Assistant diseñado en un navegador de escritorio suele mostrarse con un tamaño incorrecto en un panel mural con Android: las tarjetas son demasiado grandes y tienen los bordes recortados, o son demasiado pequeñas. En un teléfono, la representación suele mantenerse bastante acorde con la del escritorio, pero en los paneles a menudo no ocurre así, porque sus fabricantes los entregan con una densidad del sistema y una escala de fuente que se ajustan mal a la pantalla física. La aplicación del panel te ofrece dos controles, **Densidad lógica (dpi)** y **Tamaño del texto**, en **Instalar** y después en **Ajuste de tamaño de pantalla**, para volver a ajustar el diseño y el texto a la representación del escritorio. Normalmente necesitas ambos.
 
-:::caution[Experimental]
-Los controles funcionan, pero aún no se han establecido los valores adecuados para cada panel. Considera la densidad y el tamaño del texto como algo con lo que experimentar, más que como una función terminada. Se agradecen comentarios sobre valores que funcionen bien en un panel concreto.
-:::
-
 ## Cómo utilizarlo
 
 La tarjeta **Ajuste de tamaño de pantalla** de la pestaña **Instalar** del panel establece una densidad lógica y un tamaño de texto personalizados, los aplica en tiempo real o restablece la densidad base de fábrica de Android. Ambos ajustes se conservan tras un reinicio, porque son ajustes del sistema Android.

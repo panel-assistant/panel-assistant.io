@@ -6,10 +6,6 @@ sourceCommit: e0363f58e1f5d1e1ef290e2bc3b240e3a89b015c
 
 Egy asztali böngészőben megtervezett Home Assistant-irányítópult mérete gyakran eltér egy androidos falipanelen. A kártyák túl nagyok lehetnek, ezért a szélük levágódik, vagy túl kicsik maradnak. Telefonon a méretezés általában hasonló az asztali böngészőéhez. A falipanelek gyártói viszont gyakran a fizikai kijelzőhöz rosszul illeszkedő rendszersűrűséget és betűméretezést állítanak be. A panelalkalmazás **Telepítés** lapján a **Megjelenítési méretezés** kártya két beállítást ad az elrendezés és a szöveg igazításához, a **Logikai sűrűség (dpi)** és a **Szövegméret** lehetőséget. Általában mindkettőt érdemes beállítani.
 
-:::caution[Kísérleti funkció]
-A beállítások működnek, de az egyes panelekhez megfelelő értékek még nincsenek véglegesítve. Próbálj ki különböző képpontsűrűségeket és szövegméreteket. Szívesen fogadunk visszajelzést arról, hogy az egyes paneleken mely értékek váltak be.
-:::
-
 <a id="using-it"></a>
 
 ## Használat

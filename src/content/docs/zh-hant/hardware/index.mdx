@@ -26,6 +26,16 @@ import HardwareTable from '../../../../components/HardwareTable.astro';
 修改已取得 root 權限的 Tuya TPA10 或 Electron WF1589T 韌體前，請閱讀[韌體備份與還原](/zh-hant/hardware/guides/firmware-backup-and-restore/)。這些 Rockchip 面板使用 `adb reboot loader` 和 `rkdeveloptool`，有別於 Android 常用的按鈕組合。該指南不適用於 Shelly 系列、未取得 root 權限的面板，或硬體特性尚未查明的裝置，也尚未記載可直接寫入的 Maskrom 復原程序。
 :::
 
+<a id="known-locked--unsupported-stock-panels"></a>
+
+## 已知原廠系統鎖定或不受支援的面板
+
+部分採用 Android 的壁掛面板和智慧顯示器搭載鎖定的原廠韌體，停用了開發人員選項和 ADB。Panel Assistant 需要標準 Android 偵錯存取權才能安裝，因此不支援這些裝置的原廠韌體，也不提供解鎖開機載入程式、刷寫韌體或取得更高權限的操作說明。[選擇面板](/zh-hant/install/supported-panels/)將需要由擁有者預先準備 Android 的面板列在獨立區段，與可直接在原廠韌體上安裝的面板分開。
+
+- **[Aqara Panel Hub S1 Plus](/zh-hant/hardware/panels/aqara/panel-hub-s1-plus/)** (`lumi.switch.agl003` / `lumi.switch.acn034`): 開機載入程式已鎖定，搭載正式生產用 Android 10 `user` 組建 (`4.5.80_0016.0017`, `ro.secure=1`, `ro.adb.secure=1`, `ro.debuggable=0`, `persist.sys.usb.config=none`) `LumiSettings` 中沒有供使用者操作的開發人員選項或 ADB 開關；僅支援 32 位元 `armeabi-v7a`。頁面記錄了屬於擁有者自行準備裝置這一支援層級的硬體資料。
+- **[Amazon Echo Show 5 / 8 & Echo Spot (MT8163)](/zh-hant/hardware/panels/amazon/echo-show-5-gen2/)** (`checkers`, `cronos`, `crown`, `rook`): 不支援原廠 Fire OS；僅支援 32 位元 `armeabi-v7a`。適用於 1.1.0+、只能透過匯入使用的 LineageOS 18.1 社群設定檔，加入 `ro.product.system.device` 和 LineageOS 組建識別檢查，並以 `KEYCODE_SLEEP` 關閉螢幕（不使用 `bl_power`），僅讀取攝影機遮罩狀態而不修改（較早的 1.0 `cronos` 草案使用 `brightness-zero`，尚無上述檢查）。
+- **[Lenovo ThinkSmart View](/zh-hant/hardware/panels/lenovo/thinksmart-view/)** (`CD-18781Y` / `starfire`): Lenovo 原廠韌體（Microsoft Teams 或 Zoom 版本）已鎖定且不受支援；僅支援 32 位元 `armeabi-v7a`（Android 8.1 上的 `com.android.webview` 最高支援 Chromium 138）。提供只能透過匯入使用的 LineageOS 15.1（Android 8.1）社群設定檔（適用於面板應用程式 1.1.0+ 的設定檔修訂版 `0.4.0` 加入 `ro.lineage.device=starfire` 檢查；連結的 `0.3.0` 草案尚無此檢查）。頁面記錄了屬於擁有者自行準備裝置這一支援層級的硬體資料。
+
 <a id="guides-and-tools"></a>
 
 ## 指南與工具

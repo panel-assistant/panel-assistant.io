@@ -9,6 +9,10 @@ import SupportedPanels from '../../../../components/SupportedPanels.astro';
 
 Jokaisella alla olevalla mallilla on oma [laitesivunsa](/fi/hardware/), josta voit tarkistaa tiedot ennen ostamista. Jos mallille tai malliperheelle on tarjolla profiili, se mahdollistaa paneelin erikoislaitteiden käytön. Näitä voivat olla LED-valot, painikkeet, releet, kamera, mikrofonit ja ilmastoanturit.
 
+## Minulla ei ole vielä paneelia – auta valitsemaan
+
+Aloita sivulta [Löydä hyvä paneeli](/fi/install/find-a-good-panel/). Siinä kerrotaan, miksi vähän tunnetun valmistajan paneeli on usein parempi ostos kuin suuren tuotemerkin älynäyttö, mitkä lukemistasi kertomuksista pitävät paikkansa ja mitä kannattaa tarkistaa ennen maksamista.
+
 ## Paneelien tuki ja omistajien raportit
 
 <SupportedPanels />
@@ -28,7 +32,7 @@ Mallikohtainen profiili mahdollistaa juuri sen mallin erikoislaitteiden käytön
 ## Paneelin vaatimukset
 
 - **Android 8.0 tai uudempi ARM-laitteessa.** Julkaistut koonnit tukevat arkkitehtuureja `arm64-v8a` ja `armeabi-v7a`.
-- **Kehittäjäasetukset.** Asennusohjelma käyttää Androidin virheenkorjausrajapintaa, jonka voi ottaa käyttöön lähes kaikissa paneeleissa.
+- **Kehittäjäasetukset.** Asennusohjelma käyttää Androidin virheenkorjausrajapintaa, jonka voi ottaa käyttöön lähes kaikissa paneeleissa. Paneelit, joiden vakio-ohjelmisto estää tämän, on erotettu yllä osioon **<span lang="en">Requires owner-prepared Android</span>** ja koottu kohtaan [Tunnetut lukitut paneelit, joiden vakio-ohjelmistoa ei tueta](/fi/hardware/#known-locked--unsupported-stock-panels).
 - **Järjestelmän WebView, versiosta riippumatta.** Valmistajan selainmoottori on usein vanhentunut. Paneelisovellus tarkistaa sen. Ohje [Valmistele paneeli](/fi/install/prepare-a-panel/) kertoo, miten päivität sen paneelissasi.
 - **Juurioikeudet vain joihinkin lisätoimintoihin.** Jotkin toiminnot tarvitsevat tietyillä malleilla juurioikeudet. Kunkin mallin laitesivulta selviää, mitkä toiminnot niitä tarvitsevat ja miten ne saa.
 

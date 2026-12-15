@@ -6,10 +6,6 @@ sourceCommit: 33ce23572aefb327319703efb255e5129b71ecbf
 
 Un tableau de bord Home Assistant conçu dans un navigateur d’ordinateur s’affiche souvent à la mauvaise taille sur un panneau mural Android : les cartes sont trop grandes et leurs bords sont coupés, ou elles sont trop petites. Un téléphone reste généralement assez proche de l’affichage sur ordinateur, mais les panneaux s’en écartent souvent, car leurs fabricants définissent une densité système et une échelle de police mal adaptées à l’écran physique. L’application du panneau vous propose deux réglages, **Densité logique (dpi)** et **Taille du texte**, sous **Installer**, puis **Dimensionnement de l’affichage**, pour rétablir les proportions de la disposition et du texte. Vous avez généralement besoin des deux.
 
-:::caution[Expérimental]
-Les réglages fonctionnent, mais les valeurs appropriées pour chaque panneau ne sont pas encore établies. Considérez la densité et la taille du texte comme des réglages à expérimenter plutôt que comme une fonction finalisée. Les retours sur les valeurs qui conviennent bien à un panneau donné sont les bienvenus.
-:::
-
 ## Utilisation
 
 La carte **Dimensionnement de l’affichage** de l’onglet **Installer** du panneau définit une densité logique et une taille de texte personnalisées, les applique immédiatement ou rétablit la densité de base d’usine d’Android. Les deux réglages sont conservés après un redémarrage, car il s’agit de paramètres du système Android.

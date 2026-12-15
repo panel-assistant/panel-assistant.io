@@ -6,10 +6,6 @@ sourceCommit: e0363f58e1f5d1e1ef290e2bc3b240e3a89b015c
 
 En Home Assistant-kontrollpanel som utformats i en webbläsare på datorn visas ofta i fel storlek på en Android-väggpanel. Korten kan bli för stora och kapas i kanterna eller bli för små. På en telefon liknar vyn oftast den på datorn, men på många väggpaneler har tillverkaren valt systemvärden för densitet och teckensnittsskala som passar den fysiska skärmen dåligt. I panelappen finns två reglage under **Installera** och **Visningsstorlek**, **Logisk täthet (dpi)** och **Textstorlek**. Du behöver oftast justera båda.
 
-:::caution[Experimentell funktion]
-Reglagen fungerar, men det är ännu inte fastställt vilka värden som passar varje panel. Prova dig fram med densitet och textstorlek. Berätta gärna vilka värden som fungerar för din modell.
-:::
-
 <a id="using-it"></a>
 
 ## Använd reglagen

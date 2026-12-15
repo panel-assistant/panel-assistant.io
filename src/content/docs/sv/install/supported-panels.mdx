@@ -14,6 +14,10 @@ import SupportedPanels from '../../../../components/SupportedPanels.astro';
 
 Var och en av modellerna nedan har en egen [hårdvarusida](/sv/hardware/) med sådant du bör kontrollera före köpet. Om det finns en profil för modellen eller familjen ger den åtkomst till panelens särskilda hårdvara, till exempel lysdioder, knappar, reläer, kamera, mikrofoner och klimatsensorer.
 
+## Jag har ingen panel än, hjälp mig att välja
+
+Börja med [Hitta en bra panel](/sv/install/find-a-good-panel/). Där förklaras varför en panel från en mindre känd tillverkare ofta är ett bättre köp än en smartskärm från ett stort varumärke, vilka berättelser du kan ha läst som stämmer och vad du bör kontrollera innan du betalar.
+
 ## Panelstöd och ägarrapporter
 
 <SupportedPanels />
@@ -39,7 +43,7 @@ En modellprofil lägger till den hårdvara som är särskild för modellen. Mån
 ## Krav på panelen
 
 - **Android 8.0 eller senare på ARM.** Publicerade versioner stöder `arm64-v8a` och `armeabi-v7a`.
-- **Utvecklaralternativ.** Installationsprogrammet använder Androids felsökningsgränssnitt, som går att aktivera på nästan alla paneler.
+- **Utvecklaralternativ.** Installationsprogrammet använder Androids felsökningsgränssnitt, som går att aktivera på nästan alla paneler. Paneler vars fabriksfirmware blockerar detta är separerade under **<span lang="en">Requires owner-prepared Android</span>** ovan och sammanfattas under [Kända paneler med låst eller ej stödd fabriksfirmware](/sv/hardware/#known-locked--unsupported-stock-panels).
 - **En WebView i systemet.** Tillverkarna levererar ofta en föråldrad webbläsarmotor. Panelappen kontrollerar den. Se [Förbered panelen](/sv/install/prepare-a-panel/) för hur du uppdaterar den på din panel.
 - **Root, bara för vissa extrafunktioner.** Vissa funktioner kräver root på vissa modeller. På respektive hårdvarusida står vilka de är och hur du får rootåtkomst.
 

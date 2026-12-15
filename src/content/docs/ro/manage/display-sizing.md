@@ -6,10 +6,6 @@ sourceCommit: e0363f58e1f5d1e1ef290e2bc3b240e3a89b015c
 
 Un tablou de bord Home Assistant proiectat într-un browser pe computer se afișează adesea la altă scară pe un panou de perete cu Android. Cardurile pot fi prea mari, cu margini tăiate, sau prea mici. Pe telefon, aspectul este de obicei apropiat de cel de pe computer. Pe panouri apar mai des diferențe, deoarece densitatea și scara textului stabilite de producător nu se potrivesc mereu cu ecranul fizic. În aplicația panoului, deschide **Instalare**, apoi **Dimensiuni de afișare**, unde poți regla **Densitate logică (dpi)** și **Dimensiunea textului**. De obicei trebuie să le reglezi pe amândouă.
 
-:::caution[Funcție experimentală]
-Comenzile funcționează, dar valorile potrivite pentru fiecare panou nu au fost încă stabilite. Încearcă diferite valori pentru densitate și dimensiunea textului. Ne poți spune ce valori funcționează bine pe modelul tău.
-:::
-
 <a id="using-it"></a>
 
 ## Cum folosești comenzile

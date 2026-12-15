@@ -6,10 +6,6 @@ sourceCommit: 33ce23572aefb327319703efb255e5129b71ecbf
 
 Una plancia di Home Assistant progettata in un browser desktop viene spesso visualizzata con dimensioni errate su un pannello a parete con Android: le schede sono troppo grandi e hanno i bordi tagliati, oppure sono troppo piccole. Su un telefono la visualizzazione rimane di solito sostanzialmente in linea con quella desktop, ma sui pannelli spesso non è così, perché i produttori li forniscono con una densità di sistema e un fattore di scala dei caratteri poco adatti allo schermo fisico. L'app del pannello ti offre due controlli, **Densità logica (dpi)** e **Dimensioni del testo**, in **Installa** e poi in **Dimensioni dello schermo**, per riportare in linea la disposizione e il testo. Di solito servono entrambi.
 
-:::caution[Sperimentale]
-I controlli funzionano, ma i valori corretti per ciascun pannello non sono ancora definiti. Considera densità e dimensione del testo come qualcosa con cui sperimentare, anziché una funzionalità definitiva. Sono gradite segnalazioni sui valori che funzionano bene per un determinato pannello.
-:::
-
 ## Come usarlo
 
 Il riquadro **Dimensioni dello schermo** nella scheda **Installa** del pannello imposta una densità logica e dimensioni del testo personalizzate, le applica in tempo reale oppure ripristina la densità di base di fabbrica di Android. Entrambe le impostazioni vengono mantenute dopo un riavvio, perché sono impostazioni di sistema di Android.

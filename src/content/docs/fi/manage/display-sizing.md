@@ -6,10 +6,6 @@ sourceCommit: e0363f58e1f5d1e1ef290e2bc3b240e3a89b015c
 
 Tietokoneen selaimessa suunniteltu Home Assistant -kojelauta näkyy Android-seinäpaneelissa usein väärän kokoisena. Kortit voivat olla liian suuria ja leikkautua reunoilta tai jäädä liian pieniksi. Puhelimessa näkymä vastaa yleensä melko hyvin tietokoneen näkymää. Paneeleissa valmistajan asettamat järjestelmän tiheys ja fontin skaalaus sopivat usein huonosti fyysiseen näyttöön. Paneelisovelluksen **Asenna**-välilehden **Näytön mitoitus** -kortin **Looginen tiheys (dpi)** ja **Tekstikoko** sovittavat asettelun ja tekstin kohdalleen. Yleensä tarvitaan molempia.
 
-:::caution[Kokeellinen]
-Säätimet toimivat, mutta eri paneeleille sopivia arvoja ei vielä ole määritetty. Kokeile tiheyttä ja tekstikokoa omassa asennuksessasi. Voit ilmoittaa, mitkä arvot toimivat hyvin paneelissasi.
-:::
-
 <a id="using-it"></a>
 
 ## Käyttö

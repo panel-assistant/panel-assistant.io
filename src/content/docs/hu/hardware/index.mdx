@@ -26,6 +26,16 @@ A Támogatási szint (`support`) oszlop értékei a következők. A full jelöl�
 Mielőtt módosítanád egy rootolt Tuya TPA10 vagy Electron WF1589T firmware-ét, olvasd el [A firmware mentése és visszaállítása](/hu/hardware/guides/firmware-backup-and-restore/) útmutatót. Ezek a Rockchip-panelek a szokásos Android-gombkombináció helyett az `adb reboot loader` parancsot és a `rkdeveloptool` eszközt használják. Az útmutató az ismert, bevizsgált hardverre vonatkozik. A Shelly családhoz, rootolatlan panelhez vagy még nem vizsgált hardverhez nem használható. Egyelőre nincs benne olyan Maskrom módú helyreállítási eljárás, amellyel írni is lehetne.
 :::
 
+<a id="known-locked--unsupported-stock-panels"></a>
+
+## Ismert, zárolt vagy gyári rendszerrel nem támogatott panelek
+
+Egyes Android-alapú falipanelek és okoskijelzők zárolt gyári rendszerrel érkeznek, amely letiltja a Fejlesztői beállításokat és az ADB-t. A Panel Assistant telepítéséhez szabványos Android-hibakeresési hozzáférés szükséges, ezért ezeket az eszközöket a gyári rendszerükkel nem támogatja, és nem ad útmutatást a rendszerbetöltő feloldásához, rendszerképek írásához vagy emelt szintű hozzáférés megszerzéséhez. A [Panel kiválasztása](/hu/install/supported-panels/) oldalon a tulajdonos által előkészített Androidot igénylő panelek külön szakaszban szerepelnek azoktól, amelyekre a gyári rendszerrel is lehet telepíteni.
+
+- **[Aqara Panel Hub S1 Plus](/hu/hardware/panels/aqara/panel-hub-s1-plus/)** (`lumi.switch.agl003` / `lumi.switch.acn034`): zárolt rendszerbetöltő és éles Android 10 `user` build (`4.5.80_0016.0017`, `ro.secure=1`, `ro.adb.secure=1`, `ro.debuggable=0`, `persist.sys.usb.config=none`) a `LumiSettings` alkalmazásban nincs felhasználó által elérhető Fejlesztői beállítások menü vagy ADB-kapcsoló; csak 32 bites `armeabi-v7a`. Az oldal a tulajdonos által előkészített eszközök kategóriájában rögzíti a hardveradatokat.
+- **[Amazon Echo Show 5 / 8 & Echo Spot (MT8163)](/hu/hardware/panels/amazon/echo-show-5-gen2/)** (`checkers`, `cronos`, `crown`, `rook`): a gyári Fire OS nem támogatott; csak 32 bites `armeabi-v7a`. Az 1.1.0+ verzióhoz tartozó, kizárólag importálható LineageOS 18.1 közösségi profilok hozzáadják a `ro.product.system.device` feltételt és a LineageOS-build azonosítójának ellenőrzéseit, a képernyőt pedig `KEYCODE_SLEEP` segítségével kapcsolják ki (`bl_power` nélkül), a kamera takaróját csak olvassák (a korábbi, 1.0-s `cronos`-tervezet `brightness-zero` módszert használ, és még nem tartalmazza ezeket az ellenőrzéseket).
+- **[Lenovo ThinkSmart View](/hu/hardware/panels/lenovo/thinksmart-view/)** (`CD-18781Y` / `starfire`): a gyári Lenovo rendszer (Microsoft Teams- vagy Zoom-kiadás) zárolt és nem támogatott; csak 32 bites `armeabi-v7a` (Android 8.1-en a `com.android.webview` felső határa Chromium 138). Kizárólag importálható LineageOS 15.1 (Android 8.1) közösségi profil áll rendelkezésre (az 1.1.0+ panelalkalmazáshoz készült `0.4.0` profilverzió hozzáadja a `ro.lineage.device=starfire` ellenőrzést; a hivatkozott `0.3.0`-tervezet ezt megelőzi). Az oldal a tulajdonos által előkészített eszközök kategóriájában rögzíti a hardveradatokat.
+
 <a id="guides-and-tools"></a>
 
 ## Útmutatók és eszközök

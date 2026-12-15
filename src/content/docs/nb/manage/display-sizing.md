@@ -6,10 +6,6 @@ sourceCommit: e0363f58e1f5d1e1ef290e2bc3b240e3a89b015c
 
 Et Home Assistant-dashbord som er laget i en nettleser på datamaskinen, vises ofte i feil størrelse på et Android-veggpanel. Kort kan bli for store og kuttes av i kantene, eller de kan bli for små. En telefon ligger som regel omtrent på linje med datamaskinen, mens produsenter av veggpaneler ofte leverer dem med systemtetthet og skriftskalering som passer dårlig til den fysiske skjermen. I panelappen kan du bruke **Logisk tetthet (dpi)** (Logical density (dpi)) og **Tekststørrelse** (Text size) under **Installer** (Install) → **Skjerm- og tekststørrelse** (Display sizing) for å få oppsettet og teksten til å stemme. Som regel trenger du begge kontrollene.
 
-:::caution[Eksperimentelt]
-Kontrollene fungerer, men hvilke verdier som passer til hvert panel, er fortsatt uavklart. Prøv deg fram med tetthet og tekststørrelse mens funksjonen er under utvikling. Fortell oss gjerne hvilke verdier som fungerer på panelet ditt.
-:::
-
 <a id="using-it"></a>
 
 ## Slik bruker du kontrollene

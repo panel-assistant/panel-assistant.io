@@ -6,10 +6,6 @@ sourceCommit: 33ce23572aefb327319703efb255e5129b71ecbf
 
 Een Home Assistant-dashboard dat in een desktopbrowser is ontworpen, wordt op een Android-wandpaneel vaak op de verkeerde grootte weergegeven: kaarten zijn te groot met afgesneden randen, of te klein. Op een telefoon komt de weergave meestal redelijk overeen met die op de desktop, maar op panelen vaak niet, omdat hun fabrikanten ze leveren met een systeemdichtheid en lettertypeschaal die slecht bij het fysieke scherm passen. De paneelapp biedt je twee instellingen, **Logische dichtheid (dpi)** en **Tekstgrootte**, onder **Installeren** en vervolgens **Weergavegrootte**, om de indeling en de tekst weer in lijn te brengen. Meestal heb je ze allebei nodig.
 
-:::caution[Experimenteel]
-De instellingen werken, maar de juiste waarden voor elk paneel staan nog niet vast. Beschouw dichtheid en tekstgrootte als iets om mee te experimenteren, niet als een afgeronde functie. Feedback over waarden die goed werken voor een bepaald paneel is welkom.
-:::
-
 ## Gebruik
 
 Met de kaart **Weergavegrootte** op het tabblad **Installeren** van het paneel stel je een aangepaste logische dichtheid en tekstgrootte in, pas je ze direct toe of herstel je de fabrieksbasisdichtheid van Android. Beide blijven na een herstart behouden, omdat het systeeminstellingen van Android zijn.

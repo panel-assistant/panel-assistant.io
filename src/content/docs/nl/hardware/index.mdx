@@ -24,6 +24,16 @@ In de kolom Ondersteuning (`support`) betekent full dat het project een hardware
 Lees [Firmwareback-up en herstel](/nl/hardware/guides/firmware-backup-and-restore/) voordat je de firmware van een Tuya TPA10 of Electron WF1589T met roottoegang wijzigt. Op deze Rockchip-panelen gebruik je `adb reboot loader` en `rkdeveloptool` in plaats van de gebruikelijke Android-knoppencombinatie. De handleiding geldt alleen voor de beschreven modellen met roottoegang. De Shelly-familie en hardware die nog niet in kaart is gebracht, vallen erbuiten. De handleiding beschrijft nog geen Maskrom-herstelprocedure waarmee je naar het apparaat kunt schrijven.
 :::
 
+<a id="known-locked--unsupported-stock-panels"></a>
+
+## Bekende vergrendelde / met fabrieksfirmware niet ondersteunde panelen
+
+Sommige Android-wandpanelen en slimme schermen worden geleverd met vergrendelde fabrieksfirmware die Ontwikkelaarsopties en ADB uitschakelt. Panel Assistant heeft de standaard Android-foutopsporingstoegang nodig om te installeren. Het ondersteunt deze apparaten daarom niet met hun fabrieksfirmware en geeft geen instructies voor het ontgrendelen van de bootloader, flashen of het verkrijgen van verhoogde toegangsrechten. Op [Kies een paneel](/nl/install/supported-panels/) staan panelen die door de eigenaar voorbereid Android vereisen in een eigen sectie, los van panelen waarop je met de fabrieksfirmware kunt installeren.
+
+- **[Aqara Panel Hub S1 Plus](/nl/hardware/panels/aqara/panel-hub-s1-plus/)** (`lumi.switch.agl003` / `lumi.switch.acn034`): vergrendelde bootloader en Android 10-productiebuild van het type `user` (`4.5.80_0016.0017`, `ro.secure=1`, `ro.adb.secure=1`, `ro.debuggable=0`, `persist.sys.usb.config=none`), zonder voor de gebruiker toegankelijke Ontwikkelaarsopties of ADB-schakelaar in `LumiSettings`; alleen 32-bits `armeabi-v7a`. De hardwaregegevens voor het niveau met voorbereiding door de eigenaar staan op de eigen pagina.
+- **[Amazon Echo Show 5 / 8 & Echo Spot (MT8163)](/nl/hardware/panels/amazon/echo-show-5-gen2/)** (`checkers`, `cronos`, `crown`, `rook`): Fire OS uit de fabriek wordt niet ondersteund; alleen 32-bits `armeabi-v7a`. De LineageOS 18.1-communityprofielen voor 1.1.0+, die je alleen kunt importeren, voegen `ro.product.system.device`, controles op de buildidentiteit van LineageOS en `KEYCODE_SLEEP` voor schermuitschakeling toe (geen `bl_power`), met alleen-lezen verwerking van de camerasluiter. Het eerdere `cronos`-concept voor 1.0 gebruikt `brightness-zero` en is ouder dan die controles.
+- **[Lenovo ThinkSmart View](/nl/hardware/panels/lenovo/thinksmart-view/)** (`CD-18781Y` / `starfire`): de Lenovo-fabrieksfirmware (Microsoft Teams- of Zoom-editie) is vergrendeld en wordt niet ondersteund; alleen 32-bits `armeabi-v7a` (`com.android.webview` tot maximaal Chromium 138 op Android 8.1). Er is een LineageOS 15.1-communityprofiel (Android 8.1) dat je alleen kunt importeren: profielrevisie `0.4.0` voor paneel-app 1.1.0+ voegt de controle `ro.lineage.device=starfire` toe; het gelinkte concept `0.3.0` is ouder dan die controle. De hardwaregegevens voor het niveau met voorbereiding door de eigenaar staan op de eigen pagina.
+
 ## Handleidingen en hulpmiddelen
 
 - [Toegang via adb en roottoegang krijgen](/nl/hardware/guides/root-access/) geeft een algemeen overzicht en verwijst naar de aanpak per model.
