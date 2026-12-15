@@ -17,6 +17,8 @@ Der normale Weg im Loader-Modus verwendet das quelloffene, plattformübergreifen
 Die folgenden Befehle gelten ausschließlich für die unter [Hinweise zu einzelnen Panels](#hinweise-zu-einzelnen-panels) dokumentierten Partitionslayouts der gerooteten TPA10 und WF1589T. Verwende sie nicht auf einem ZHICAI SMT1019 oder ZX-SMT156 ohne Root, einem Shelly Wall Display oder einem noch nicht untersuchten Generic-Profil. Die Wiederherstellungsschritte wurden nicht an einem absichtlich unbrauchbar gemachten Gerät getestet. Die Maskrom-Wiederherstellung ist nicht dokumentiert, weil noch keine verifizierte modellspezifische Loader-Datei vorliegt.
 :::
 
+<span id="back-up-now"></span>
+
 ## Jetzt sichern
 
 Lies jede Partition direkt über das Netzwerk vom laufenden Panel. Diese Befehle schreiben keine Partitionen und ändern den Startmodus nicht. Prüfe vor dem Start den Root-Zugriff über den dokumentierten Weg mit `su 0` und bestätige, dass du die Adresse des Panels mit [adb](https://developer.android.com/tools/adb) auf TCP-Port 5555 erreichen kannst. Die Firmware oder die Panel-Einstellung **<span lang="en">Keep ADB off</span>** kann Netzwerk-ADB deaktiviert halten. Sind diese Voraussetzungen erfüllt, benötigt die Sicherung kein USB.
@@ -71,6 +73,8 @@ adb -s "$IP:5555" shell "su 0 sh -c 'rm -f /sdcard/idb_head.img && dd if=$DISK o
 **Was du gerade gesichert hast.** Jede benannte Partition, jeweils gegen die von `blockdev --getsize64` gemeldete Größe geprüft: den Bootloader (`uboot`, `trust`, `security`), das System (`boot`, `recovery`, `super` und die übrigen Partitionen) und deine Daten (`userdata`, möglicherweise sehr groß). Jeder Durchlauf schreibt in einen neuen datierten Ordner und verändert nie eine frühere Sicherung. Das Skript lehnt eine unvollständige oder nicht aufgelöste Partitionsliste ab und stoppt bei der ersten Partition, die es nicht lesen, kopieren oder auf die richtige Größe prüfen kann. Ein Abbild erhält seinen endgültigen Namen erst, wenn die Größe stimmt. Bei einer fehlgeschlagenen Partition bleibt die Kopie auf dem Panel erhalten; lösche sie daher nach Behebung des Fehlers aus `/sdcard`. Eine Sicherung ist erst vollständig, wenn das Skript seine letzte Zeile ausgibt. Diese Befehle benötigen den verifizierten Weg mit `su 0` auf dem TPA10 oder WF1589T; allein aus der SoC-Familie folgt kein Root-Zugriff. Das NSPanel Pro verwendet [modellspezifische Werkzeuge](#hinweise-zu-einzelnen-panels).
 :::
 
+<span id="stop-unwanted-updates"></span>
+
 ## Unerwünschte Updates stoppen
 
 Entscheide anhand der [Hinweise zu Firmware-Sicherheit und Funktionsumfang](/de/hardware/firmware/#firmware-updates-and-capabilities), ob du ein Herstellerupdate aufschieben möchtest. Eine Sicherung allein beweist nicht, dass ein Downgrade möglich ist oder sich der Zugriff wiederherstellen lässt. Wenn du automatische Updates auf einem **WF1589T** pausieren möchtest, deaktiviert dies dessen Updater; `pm enable` aktiviert ihn wieder:
@@ -82,6 +86,8 @@ adb -s $IP:5555 shell 'pm disable-user --user 0 com.elclcd.otaupdater'   # WF158
 :::note
 Die Updater-App unterscheidet sich je nach Panel. Das **WF1589T** verwendet `com.elclcd.otaupdater`; das **TPA10** hat keinen eigenen Updater, achte daher auf Tuya-Updates. Siehe [Hinweise zu einzelnen Panels](#hinweise-zu-einzelnen-panels).
 :::
+
+<span id="if-you-ever-need-to-restore"></span>
 
 ## Falls du wiederherstellen musst
 
@@ -122,9 +128,13 @@ rkdeveloptool ld                     # expect: <id>  Maskrom
 Das bei der Sicherung erfasste rohe `idb_head.img` ist kein Ersatz für einen Rockchip MiniLoader. Benenne es nicht in `loader.bin` um und übergib es nicht an `rkdeveloptool db`. Solange kein Loader extrahiert oder beschafft, seine Echtheit geprüft und er an einem Ersatzgerät erprobt wurde, ist nur der oben beschriebene Wiederherstellungsweg im per Software aufgerufenen Loader-Modus dokumentiert.
 :::
 
+<span id="reference"></span>
+
 ## Referenz
 
 Alles Folgende dient als Hintergrund und zum Nachschlagen; für eine Sicherung benötigst du es nicht.
+
+<span id="setting-up-rkdeveloptool"></span>
 
 ### rkdeveloptool einrichten
 
@@ -145,6 +155,8 @@ autoreconf -i && ./configure && make
 sudo cp rkdeveloptool /usr/local/bin/
 sudo cp 99-rk-rockusb.rules /etc/udev/rules.d/ && sudo udevadm control --reload   # Linux/WSL2 only
 ```
+
+<span id="docker-on-a-linux-host"></span>
 
 #### Docker auf einem Linux-Host
 
@@ -172,6 +184,8 @@ Docker Desktop unter macOS und Windows hat keinen USB-Zugriff, weil es in einer 
 Mit einer funktionierenden Netzwerk-ADB-Verbindung auf TCP-Port 5555 kannst du ein gerootetes Panel ohne USB sichern und in den Loader-Modus versetzen. Die Schritte mit `rkdeveloptool` benötigen USB und einen Laptop am Panel.
 :::
 
+<span id="rkdeveloptool-commands"></span>
+
 ### rkdeveloptool-Befehle
 
 Aus der Hilfe des Werkzeugs selbst; führe `rkdeveloptool -h` aus, um deine Version zu prüfen:
@@ -190,6 +204,8 @@ Aus der Hilfe des Werkzeugs selbst; führe `rkdeveloptool -h` aus, um deine Vers
 | `ef`                               | Flash-Speicher löschen                                                                                            |
 | `rd [subcode]`                     | Gerät zurücksetzen (neu starten)                                                                                  |
 
+<span id="why-these-panels-need-special-steps"></span>
+
 ### Warum diese Panels besondere Schritte benötigen
 
 TPA10 und WF1589T verwenden [Rockchip](https://en.wikipedia.org/wiki/Rockchip)-SoCs (rk3566 und rk3576) und starten von [eMMC](https://en.wikipedia.org/wiki/MultiMediaCard#eMMC). Das gilt nicht für jedes unterstützte Panel. Bei diesen beiden Modellen scheitern die üblichen Android-Ratschläge aus folgenden Gründen:
@@ -206,6 +222,8 @@ So hängen die Modi zusammen:
 - **Maskrom-Modus.** Nur per Hardware aufrufbar: Die Öffnung am TPA10 ist lediglich ein möglicher Zugang, und der Testpunkt des WF1589T wurde noch nicht gefunden. `ld` meldet den Modus und schreibt nichts. Jeder Schreibvorgang (`db`, `wl`, `wlx`, `gpt`, `ul`, `ef`) benötigt einen verifizierten modellspezifischen MiniLoader, der noch nicht beschafft wurde; deshalb ist er hier nicht dokumentiert.
 
 **Loader ist der einzige Modus, aus dem dieser Leitfaden wiederherstellen kann.** Der dokumentierte Einstieg per Software setzt voraus, dass Android startet und eine Netzwerk-ADB-Verbindung funktioniert. Erstelle eine Sicherung, solange das Panel läuft und du noch Zugriff hast. Für die Maskrom-Wiederherstellung fehlt weiterhin eine verifizierte Loader-Datei.
+
+<span id="per-panel-notes"></span>
 
 ### Hinweise zu einzelnen Panels
 
@@ -226,12 +244,16 @@ Die Partitionstabellen wurden von laufenden Geräten gelesen.
 - **Wiederherstellungsschleife auf einem NSPanel Pro 86 PW.** Ein Besitzer berichtete von einer Schleife nach einem offenbar automatischen Update. Das Panel wurde über USB in `adb devices -l` als `recovery` angezeigt. Laut seinem Bericht ließ sich die Schleife durch `adb reboot sideload` und anschließend `adb sideload nspanel-pro-tools-2.1.0-release.apk` beenden. Ob die Wiederherstellung das APK installierte, ist unklar. ([Wiederherstellungsbericht des Besitzers](https://github.com/seaky/nspanel_pro_tools_apk/issues/87#issuecomment-2049107356))
 - **Verwende Firmware für das exakte Modell.** Ein Besitzer berichtete, dass ein 120P-Update die Prüfung auf seinem NSPanel Pro bestand, bei dem es sich offenbar um ein 86P handelte. Die Wiederherstellung machte das Update während der Installation rückgängig. Seaky warnt außerdem, dass ein Sonoff-Update möglicherweise nicht installiert wird oder eine andere T6E-Variante danach nicht mehr startet. ([Bericht zum Rückgängigmachen des 120P-Updates](https://github.com/seaky/nspanel_pro_roottool_apk/issues/1#issuecomment-3049855048), [T6E-Firmware-Diskussion](https://github.com/seaky/nspanel_pro_tools_apk/discussions/92#discussioncomment-9375643))
 
+<span id="safety-notes"></span>
+
 ### Sicherheitshinweise
 
 - Stelle nach Partitions**namen** (`wlx`) statt nach rohen Sektoren wieder her, um manuelle Offset-Fehler zu vermeiden. Bestätige vor dem Schreiben den exakten Partitionsnamen, das Abbild und das Panel-Modell.
 - Vermeide rohe Schreibvorgänge auf den gesamten Datenträger (`wl` bei Sektor 0). Dabei greift eine rockusb-Besonderheit mit einem Offset von `0x2000` Sektoren; bleibe bei partitionsweisem `wlx` und `rl`.
 - Schreibe weder `uboot`, `trust`, einen Loader noch eine Partitionstabelle ohne eine verifizierte Sicherung, einen auf Echtheit geprüften modellspezifischen MiniLoader und einen bereits an einem Ersatzgerät erprobten Wiederherstellungsplan.
 - Probe nach Möglichkeit eine Wiederherstellung an einem Ersatzgerät, bevor du sie an einem in der Wand eingebauten Panel durchführst.
+
+<span id="open-gaps"></span>
 
 ### Offene Punkte
 

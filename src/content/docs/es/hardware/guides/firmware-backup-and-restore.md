@@ -17,6 +17,8 @@ La vía normal en modo Loader utiliza `rkdeveloptool`, una herramienta de códig
 Los comandos siguientes se limitan a los esquemas de particiones del TPA10 y el WF1589T con root registrados en [Notas por panel](#notas-por-panel). No los utilices en un ZHICAI SMT1019 o ZX-SMT156 sin root, en un Shelly Wall Display ni en un perfil Generic cuyo hardware no se haya caracterizado. Los pasos de restauración no se han probado dejando deliberadamente un dispositivo inutilizable, y no se documenta la recuperación en Maskrom porque no se ha establecido un archivo loader verificado y específico del modelo.
 :::
 
+<span id="back-up-now"></span>
+
 ## Hacer la copia ahora
 
 Lee cada partición directamente del panel en funcionamiento, por la red. Estos comandos no escriben particiones ni cambian el modo de arranque. Antes de empezar, verifica el acceso root mediante la vía documentada `su 0` y confirma que puedes conectarte a la dirección del panel con [adb](https://developer.android.com/tools/adb) en el puerto TCP 5555. El firmware o el ajuste **<span lang="en">Keep ADB off</span>** del panel pueden dejar ADB de red desactivado. Si se cumplen estos requisitos, la copia no necesita USB.
@@ -71,6 +73,8 @@ adb -s "$IP:5555" shell "su 0 sh -c 'rm -f /sdcard/idb_head.img && dd if=$DISK o
 **Lo que acabas de guardar.** Todas las particiones con nombre, cada una comprobada frente al tamaño que indica `blockdev --getsize64`: el gestor de arranque (`uboot`, `trust`, `security`), el sistema (`boot`, `recovery`, `super` y las demás) y tus datos (`userdata`, que puede ser muy grande). Cada ejecución escribe en una carpeta nueva con fecha y nunca modifica una copia anterior. El script rechaza una lista de particiones incompleta o sin resolver y se detiene en la primera partición que no puede leer, copiar o comprobar por tamaño; una imagen recibe su nombre definitivo solo cuando su tamaño coincide, y la copia del panel se conserva para una partición fallida, así que elimínala de `/sdcard` una vez resuelto el fallo. La copia de seguridad solo está completa cuando el script muestra su última línea. Estos comandos necesitan la vía `su 0` verificada en el TPA10 o el WF1589T; la familia del SoC por sí sola no implica acceso root. El NSPanel Pro utiliza [herramientas específicas del modelo](#notas-por-panel).
 :::
 
+<span id="stop-unwanted-updates"></span>
+
 ## Detener actualizaciones no deseadas
 
 Decide si quieres aplazar una actualización del fabricante con ayuda de las [indicaciones sobre seguridad y funciones del firmware](/es/hardware/firmware/#firmware-updates-and-capabilities). Una copia de seguridad por sí sola no demuestra que puedas volver a una versión anterior o recuperar el acceso. Si decides pausar las actualizaciones automáticas en un **WF1589T**, esto desactiva su actualizador; `pm enable` vuelve a activarlo:
@@ -82,6 +86,8 @@ adb -s $IP:5555 shell 'pm disable-user --user 0 com.elclcd.otaupdater'   # WF158
 :::note
 La aplicación de actualización cambia según el panel. El **WF1589T** utiliza `com.elclcd.otaupdater`; el **TPA10** no tiene un actualizador dedicado, así que vigila las actualizaciones enviadas por Tuya. Consulta [Notas por panel](#notas-por-panel).
 :::
+
+<span id="if-you-ever-need-to-restore"></span>
 
 ## Si alguna vez necesitas restaurar
 
@@ -122,9 +128,13 @@ rkdeveloptool ld                     # expect: <id>  Maskrom
 El archivo sin procesar `idb_head.img` capturado durante la copia no sustituye a un MiniLoader de Rockchip. No lo renombres a `loader.bin` ni lo pases a `rkdeveloptool db`. Hasta que se extraiga u obtenga un loader, se autentique y se pruebe en una unidad de repuesto, solo se documenta la vía de restauración anterior en modo Loader, al que se entra por software.
 :::
 
+<span id="reference"></span>
+
 ## Referencia
 
 Todo lo que sigue es información de contexto y consulta; no lo necesitas para hacer una copia.
+
+<span id="setting-up-rkdeveloptool"></span>
 
 ### Configurar rkdeveloptool
 
@@ -145,6 +155,8 @@ autoreconf -i && ./configure && make
 sudo cp rkdeveloptool /usr/local/bin/
 sudo cp 99-rk-rockusb.rules /etc/udev/rules.d/ && sudo udevadm control --reload   # Linux/WSL2 only
 ```
+
+<span id="docker-on-a-linux-host"></span>
 
 #### Docker en un host Linux
 
@@ -172,6 +184,8 @@ Docker Desktop en macOS y Windows no puede acceder a USB porque funciona en una 
 Con una conexión ADB de red que funcione en el puerto TCP 5555, puedes hacer una copia de un panel con root y cambiar a modo Loader sin USB. Los pasos de `rkdeveloptool` requieren USB y un portátil junto al panel.
 :::
 
+<span id="rkdeveloptool-commands"></span>
+
 ### Comandos de rkdeveloptool
 
 De la ayuda de la propia herramienta; ejecuta `rkdeveloptool -h` para comprobar tu compilación:
@@ -190,6 +204,8 @@ De la ayuda de la propia herramienta; ejecuta `rkdeveloptool -h` para comprobar 
 | `ef`                               | Borrar la memoria flash                                                                                                   |
 | `rd [subcode]`                     | Restablecer (reiniciar) el dispositivo                                                                                    |
 
+<span id="why-these-panels-need-special-steps"></span>
+
 ### Por qué estos paneles necesitan pasos especiales
 
 El TPA10 y el WF1589T utilizan SoC de [Rockchip](https://en.wikipedia.org/wiki/Rockchip) (rk3566 y rk3576) y arrancan desde [eMMC](https://en.wikipedia.org/wiki/MultiMediaCard#eMMC). Esto no describe todos los paneles compatibles. En estos dos modelos los consejos habituales para Android no sirven porque:
@@ -206,6 +222,8 @@ Relación entre los modos:
 - **Modo Maskrom.** Solo se entra mediante hardware: el orificio del TPA10 es únicamente un candidato y el punto de prueba del WF1589T no se ha localizado. `ld` indica el modo y no escribe nada. Toda escritura (`db`, `wl`, `wlx`, `gpt`, `ul`, `ef`) necesita un MiniLoader verificado y específico del modelo, que no se ha obtenido, por lo que no se documenta aquí.
 
 **Loader es el único modo desde el que esta guía puede restaurar.** La entrada por software documentada requiere que Android arranque y una conexión ADB de red que funcione. Haz una copia mientras el panel funcione y todavía tengas acceso. La recuperación en Maskrom sigue sin un archivo loader verificado.
+
+<span id="per-panel-notes"></span>
 
 ### Notas por panel
 
@@ -226,12 +244,16 @@ Las tablas de particiones se leyeron de unidades en funcionamiento.
 - **Bucle de recuperación en un NSPanel Pro 86 PW.** Un propietario informó de un bucle después de una actualización aparentemente automática. Con el panel visible como `recovery` en `adb devices -l` por USB, indicó que consiguió sacarlo del bucle ejecutando `adb reboot sideload` seguido de `adb sideload nspanel-pro-tools-2.1.0-release.apk`. No está claro si la recuperación instaló el APK. ([informe de recuperación del propietario](https://github.com/seaky/nspanel_pro_tools_apk/issues/87#issuecomment-2049107356))
 - **Usa firmware para el modelo exacto.** Un propietario informó de que una actualización del 120P pasó la verificación en su NSPanel Pro, que parece haber sido un 86P. La recuperación revirtió la actualización durante la instalación. Seaky también advierte de que una actualización de Sonoff puede no instalarse o dejar una variante T6E diferente sin poder arrancar. ([informe de reversión de la actualización del 120P](https://github.com/seaky/nspanel_pro_roottool_apk/issues/1#issuecomment-3049855048), [debate sobre el firmware T6E](https://github.com/seaky/nspanel_pro_tools_apk/discussions/92#discussioncomment-9375643))
 
+<span id="safety-notes"></span>
+
 ### Notas de seguridad
 
 - Restaura por **nombre** de partición (`wlx`), no por sector sin procesar, para evitar errores manuales de desplazamiento. Confirma el nombre exacto de la partición, la imagen y el modelo del panel antes de escribir.
 - Evita las escrituras sin procesar del disco completo (`wl` en el sector 0). Se ven afectadas por una peculiaridad de rockusb con un desplazamiento de `0x2000` sectores; utiliza `wlx` y `rl` por partición.
 - No escribas `uboot`, `trust`, un loader ni una tabla de particiones sin una copia verificada, un MiniLoader autenticado y específico del modelo y un plan de restauración ya probado en una unidad de repuesto.
 - Si puedes, ensaya una restauración en una unidad de repuesto antes de hacerla en un panel instalado en una pared.
+
+<span id="open-gaps"></span>
 
 ### Aspectos pendientes
 
