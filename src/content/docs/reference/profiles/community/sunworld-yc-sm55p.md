@@ -31,18 +31,18 @@ The profile deliberately does not declare a physical display density. The retail
 
 ## Hardware still to confirm
 
-The vendor image contains device-tree entries for AHT20 temperature and humidity, EM3071x light and proximity, and a GC2145 camera. Matching entries also appear on the running I2C buses, but a device-tree node does not prove that a component is fitted, exposed to Android or usable by ha-paneld. The reporter says the finished product has no camera or proximity sensor, so the first profile leaves all of these optional devices disabled.
+The vendor image contains device-tree entries for AHT20 temperature and humidity, EM3071x light and proximity, and a GC2145 camera. Matching entries also appear on the running I2C buses, but a device-tree node does not prove that a component is fitted, exposed to Android or usable by ha-paneld. The reporter says the finished product has no camera or proximity sensor, so this draft declares none of those optional devices.
 
 The firmware also includes Portworld boot-start and human-sensor utilities. They are not disabled by this revision because their purpose and effect on this exact product have not yet been checked.
 
 ## First activation
 
-Follow the [community catalogue procedure](/reference/profiles/community/) to import [`community-sunworld-yc-sm55p-p76s01.yaml`](https://github.com/panel-assistant/android/blob/main/docs/profiles/unofficial/community-sunworld-yc-sm55p-p76s01.yaml), validate it and activate it while somebody can see and touch the panel. After restart:
+Follow the [community catalogue procedure](/reference/profiles/community/) for your installed version to check and try [`community-sunworld-yc-sm55p-p76s01.yaml`](https://github.com/panel-assistant/android/blob/main/docs/profiles/unofficial/community-sunworld-yc-sm55p-p76s01.yaml). Have someone at the panel who can see and touch it. When the panel app returns:
 
-1. Confirm that the Profiles page shows `Unofficial Sunworld YC-SM55P (P76S01)` as active and does not roll back to Generic.
+1. Confirm that the running profile is `Unofficial Sunworld YC-SM55P (P76S01)` at the revision you tried. Verify that the app has not restored the previous profile.
 2. Check brightness, screen off and touch wake from both the panel UI and Home Assistant.
 3. Check the volume keys, audio playback and microphone if the retail unit includes one.
-4. Record whether ambient light, proximity, temperature, humidity or camera data is physically available; do not infer it from the I2C list alone.
-5. Exercise **Roll back** before relying on the profile unattended.
+4. Record whether ambient light, proximity, temperature, humidity or camera data is physically available. A device entry on the I2C bus does not establish that it is fitted.
+5. While someone is still at the panel, verify and test recovery before relying on the profile unattended. In the released panel app 1.0, use **Rollback** on the **Profile** tab when available. In Panel Assistant 1.1 development builds with a compatible panel app, choose the test panel under **Panel tools** and check **Recovery**. A central assignment or default profile policy can override or prevent recovery.
 
-The first activation result can move confirmed firmware into `tested_firmware` and replace these conservative omissions with hardware declarations supported by a live test.
+Add a firmware build to `tested_firmware` only after testing the exact revision on that build and recording the outcome. Declare an optional device only when a live test confirms that it is fitted and usable.

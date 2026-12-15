@@ -1,6 +1,6 @@
 ---
 title: Firmware
-description: Browse indexed Sonoff and Shelly firmware builds by model and version, with availability history and archive links.
+description: Browse indexed Sonoff, Shelly and Meta Portal firmware builds by model and version, with recorded availability and archive links.
 sidebar:
   label: Overview
   order: 0
@@ -10,16 +10,17 @@ Wall panel vendors publish almost nothing about their firmware. Download URLs ar
 
 ## What the index records
 
-For each firmware object the index records the model, version, download URL, size, availability checks and Wayback capture where one is recorded. [Browse all indexed builds by model and version](/hardware/firmware/builds/). The pages are generated from the [source `.dat` files](https://github.com/panel-assistant/panel-assistant.io/tree/main/tools/firmware-index) and the monitor's data history.
+The index records each firmware object’s model, version, download URL and size, with availability checks and Wayback captures where recorded. [Browse all indexed builds by model and version](/hardware/firmware/builds/). The [source data files](https://github.com/panel-assistant/panel-assistant.io/tree/main/tools/firmware-index) combine Sonoff and Shelly catalogue data with manually checked Meta Portal package metadata. The daily URL monitor supplies availability history for Sonoff and Shelly.
 
 :::note
-An entry exists only because a probe found it. Vendor CDNs cannot be listed, so a build missing from the index has not been found, which is not proof that it does not exist.
+The index lists only builds that have been found. A missing entry does not establish whether the vendor released that build.
 :::
 
 ## Firmware by vendor
 
 - [Sonoff NSPanel Pro](/hardware/firmware/nspanel-pro/): the CoolKit CDN URL scheme, how to verify a URL, the update path and the hardware-verified flashing procedure. Its [86P and 120P builds](/hardware/firmware/builds/) are listed separately.
 - Shelly Wall Display: the OTA tracks, update endpoints and file format are on the [Shelly Wall Display family page](/hardware/panels/shelly/#firmware-ota-mechanism). The [build index](/hardware/firmware/builds/) maps shared OTA tracks to each documented model.
+- [Meta Portal](/hardware/panels/meta/): the [build index](/hardware/firmware/builds/) lists manually checked package metadata and links to archived vendor downloads.
 - Smatek S9E: the two analysed stock images and their differences are on the [Smatek S9E](/hardware/panels/smatek/s9e/#firmware-versions) page.
 
 Before changing firmware on any panel, read [Firmware backup and restore](/hardware/guides/firmware-backup-and-restore/).

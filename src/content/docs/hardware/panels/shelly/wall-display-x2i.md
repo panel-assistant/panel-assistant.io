@@ -9,7 +9,7 @@ screen: 6.9 in, 1440 × 720
 support: Full
 root: 'No root needed; setup requires USB debugging, whose unlock depends on firmware'
 webview_ships_with: 'Chromium 131.0.6778.200 on firmware 2.5.4'
-webview_can_reach: 'Chromium 131 — vendor only as measured before firmware 2.8.5; no newer Shelly-signed provider was available. 2.8.5 adds an owner-selectable WebView whose providers are unverified. This major no longer receives Chromium security fixes'
+webview_can_reach: 'Chromium 131 — vendor only as measured before firmware 2.8.5; no newer Shelly-signed provider was available. 2.8.5 adds an owner-selectable WebView; its providers have not been verified on this X2i. Chromium 131 no longer receives upstream Chromium security fixes'
 released: '2025-12 (est.)'
 evidence: [bench, mostly-open, firmware, documented]
 sidebar:
@@ -29,17 +29,17 @@ Panel Assistant runs on it as an ordinary Android app. **The measured setup and 
 
 Shelly Wall Display X2i, firmware codename Jenna.
 
-|            |                                                                                                                                                                                                                                                          |
-| ---------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| SoC        | RK3326-S per Shelly's specification; the chip reports the RK3326 family, four Cortex-A35                                                                                                                                                                 |
-| Display    | **1440×720**, 6.9 in, 240 dpi                                                                                                                                                                                                                            |
-| Android    | 11 (API 30), arm64-v8a, `user` build                                                                                                                                                                                                                     |
-| WebView    | Chromium **131.0.6778.200** as shipped, above Panel Assistant's minimum; vendor only before 2.8.5, with no newer Shelly-signed provider; 2.8.5's selectable WebView is unverified. This major no longer receives Chromium security fixes                 |
-| Sensors    | Proximity and ambient light, both ordinary Android sensors needing no permission; **no temperature or humidity sensor**                                                                                                                                  |
-| Microphone | Built in; the wake word and voice commands work close to the panel, and pickup across a room is weak                                                                                                                                                     |
-| Relay      | Interchangeable base: 1 output as standard, optional 2-output base. Confirmed switching without root; direct Panel Assistant control is available from panel app 1.0.1; see [Relays](#relays)                                                            |
-| Root       | None needed. Setup uses USB debugging; see the firmware-dependent [developer-mode unlock](#unlocking-developer-mode)                                                                                                                                     |
-| Released   | About December 2025 (est.); Shelly quietly released the X2i in Europe around 22 December 2025 ([launch coverage, Notebookcheck, December 2025](https://www.notebookcheck.net/Shelly-quietly-launches-new-Wall-Display-XL-smart-home-hub.1190942.0.html)) |
+|            |                                                                                                                                                                                                                                                                                                                 |
+| ---------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| SoC        | RK3326-S per Shelly's specification; the chip reports the RK3326 family, four Cortex-A35                                                                                                                                                                                                                        |
+| Display    | **1440×720**, 6.9 in, 240 dpi                                                                                                                                                                                                                                                                                   |
+| Android    | 11 (API 30), arm64-v8a, `user` build                                                                                                                                                                                                                                                                            |
+| WebView    | Chromium **131.0.6778.200** as shipped, above Panel Assistant's minimum; vendor only before 2.8.5, with no newer Shelly-signed provider; the selectable WebView implementations Shelly introduced in 2.8.5 have not been verified on this X2i. Chromium 131 no longer receives upstream Chromium security fixes |
+| Sensors    | Proximity and ambient light, both ordinary Android sensors needing no permission; **no temperature or humidity sensor**                                                                                                                                                                                         |
+| Microphone | Built in; the wake word and voice commands work close to the panel, and pickup across a room is weak                                                                                                                                                                                                            |
+| Relay      | Interchangeable base: 1 output as standard, optional 2-output base. Confirmed switching without root; direct Panel Assistant control is available from panel app 1.0.1; see [Relays](#relays)                                                                                                                   |
+| Root       | None needed. Setup uses USB debugging; see the firmware-dependent [developer-mode unlock](#unlocking-developer-mode)                                                                                                                                                                                            |
+| Released   | About December 2025 (est.); Shelly quietly released the X2i in Europe around 22 December 2025 ([launch coverage, Notebookcheck, December 2025](https://www.notebookcheck.net/Shelly-quietly-launches-new-Wall-Display-XL-smart-home-hub.1190942.0.html))                                                        |
 
 ## Unlocking developer mode
 
@@ -73,7 +73,7 @@ The [browser installer](/install/install-over-usb/) completed against a factory 
 
 - **It grants the one extra permission full screen-off needs.** Shelly's firmware keeps the screen on while the panel is powered, and the app needs permission to lift that while the screen is off and restore it afterwards. Panel Assistant grants it at setup and again after every update.
 - **It sets the display size and text size** that suit this screen, so the dashboard and the panel's own pages are the right scale from the first boot.
-- **It switches off Shelly's corner overlay**, the small Shelly control that the firmware otherwise draws over every app, so the dashboard is clean. Shelly's own interface stays reachable: the launcher button on Panel Assistant's navigation bar lists it with the panel's other apps.
+- **It switches off Shelly's corner overlay**, the small Shelly control that the firmware otherwise draws over every app, so the dashboard is clean. With the navigation bar shown and its launcher set to **Auto**, open **Launcher** and select Shelly's app if it appears in the app drawer, as it did on the measured X2i.
 - **It walks you through proximity setup.** A few hand movements in front of the panel teach it what near and clear look like, which is what lets a wave wake the screen.
 
 Two setup details are worth knowing before you start:
@@ -85,7 +85,7 @@ Two setup details are worth knowing before you start:
 
 From Panel Assistant **1.0**, the panel app switches the X2i's backlight fully off through Shelly's local Stargate API without root, while Android stays awake. The first wake gesture is consumed so it does not also operate the dashboard. Earlier releases could only dim the screen.
 
-**If Shelly's password protection is enabled**, its screen API requires Digest authentication. The current implementation falls back to Android's own screen timeout. Home Assistant can turn the screen on again through that fallback.
+**If Shelly’s password protection is enabled**, its screen API requires Digest authentication. If the local API cannot switch the screen off, the panel app tries Android’s screen timeout, then device-admin screen lock if available. If neither works, it can dim the screen instead. Home Assistant can request screen-on after Android sleep. In the [firmware check](#firmware-and-why-the-shipped-version-matters), the screen came back after Shelly’s password protection was removed.
 
 The wake controls are:
 
@@ -110,7 +110,7 @@ The X2i's power base exposes `/sys/class/strelay/relay1` and `relay2`, with worl
 Two conditions apply to this measured route:
 
 - Relays are inert while the panel is powered over USB. They need mains through the power base.
-- The unprivileged write succeeds only because this firmware ships with SELinux in permissive mode. A future firmware that enforces policy would block it regardless of file permissions.
+- The measured firmware is permissive. A firmware update that enforces a policy denying access can block the app even if the file permissions look unchanged.
 
 The relay controls appear in Home Assistant when the panel's profile and running firmware support them.
 
@@ -118,7 +118,7 @@ The relay controls appear in Home Assistant when the panel's profile and running
 
 - **No Recents at all.** The firmware ignores the Recents key, and Android's accessibility Recents action does nothing either, each tested with an ordinary app and with Settings in front. The reason is below both of them: the system logs that the recents task directory does not exist, so no route can produce a task switcher. Panel Assistant offers Back and Home on this panel, and no Recents control.
 - **No camera.** The firmware declares camera features that no hardware backs, and Android enumerates no camera. Nothing declares a camera in the profile either, so Panel Assistant correctly offers none here.
-- **No root.** There is no `su` and no way to become root from the shell. Setting the panel up and using it day to day does not need it, and Panel Assistant installs and updates the app on this panel without it. A few features do stay unavailable: rebooting or switching back to the vendor launcher from the panel. Android 11 or newer can also provide screenshots and taps through the enabled Accessibility service without root; remote taps remain subject to security settings. The onboard relays are a separate matter, covered above.
+- **No root.** There is no `su` or supported way to become root from the stock shell. Setting the panel up and using it day to day does not need root, and Panel Assistant installs and updates the app on this panel without it. Rebooting from the panel app still needs root. The navigation bar can open Shelly’s interface on the measured firmware as described under [Installing Panel Assistant](#installing-panel-assistant). Android 11 or newer can also provide screenshots and taps through the enabled Accessibility service without root. Remote taps remain subject to security settings. The onboard relays are covered above.
 
 ## Firmware, and why the shipped version matters
 
@@ -148,7 +148,7 @@ For completeness, and not because Panel Assistant needs any of it:
 
 - `adb reboot loader` puts the panel into Rockchip loader mode, where the partition table reads out cleanly. **Reads past the first 32 MiB silently return filler while still reporting success**, so this route cannot produce trustworthy full-partition images. Check what you read rather than trusting an exit status.
 - Maskrom mode refuses an unsigned loader: the boot ROM enforces a signature.
-- The bootloader reports itself as secure and locked, yet Android Verified Boot is not enforced, which is why the community's root route is writing a patched boot image rather than unlocking anything. That route overwrites the running boot partition and no vendor image exists to restore it, so it is not reversible.
+- The bootloader reports itself as secure and locked. The community root approach changes the running boot partition, and there is no verified recovery image for restoring that partition on the unit examined here. Panel Assistant uses no such modification.
 
 ## Source
 

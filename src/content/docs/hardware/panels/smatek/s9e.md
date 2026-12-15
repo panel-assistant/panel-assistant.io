@@ -24,10 +24,10 @@ sidebar:
   label: S9E
 ---
 
-No vendor firmware release notes were found for the versions documented here. The version comparison below comes from inspecting the supplied images, rather than a vendor changelog.
+No vendor firmware release notes were found for the two versions documented here. Their comparison is based on those images.
 
 :::note
-Unlike the fully supported panels, the S9E has **not** been reverse-engineered on a unit in hand. Specifications come from Smatek's listing, and control paths come from [seaky/nspanel_pro_tools_apk issue 98](https://github.com/seaky/nspanel_pro_tools_apk/issues/98), the Home Assistant community thread and reporters. An owner has switched the relays and button LEDs from Home Assistant on 1.1.0 firmware ([issue 93](https://github.com/panel-assistant/android/issues/93)); treat other control-path details as unconfirmed until validated.
+Specifications come from Smatek's listing. Control paths come from [seaky/nspanel_pro_tools_apk issue 98](https://github.com/seaky/nspanel_pro_tools_apk/issues/98), the Home Assistant community thread and owner reports. An owner has switched the relays and button LEDs from Home Assistant on firmware 1.1.0 ([issue 93](https://github.com/panel-assistant/android/issues/93)). The bundled S9E profile is experimental. The firmware images and owner reports confirm individual paths on the firmware noted below; they do not establish full support for all S9E units.
 :::
 
 A 10.1 in **1920×1200** RK3566 in-wall panel, the same SoC family as the TPA10, with **two on-board mains relays**, four LED-backlit buttons, a radar proximity sensor, and **Zigbee, Ethernet and RS485**.
@@ -45,7 +45,7 @@ Root checks require an already working ADB connection. Root access and initial d
 Smatek S9E, Smatek S9, S9E-NZ (without the Zigbee gateway), S9PE, S9PE-NZ (PoE variant), `Build.MODEL` S9, `Build.DEVICE` rk3566_r, `ro.product.version` S9_Android_1.0.2 and S9_Android_1.1.0.
 
 :::tip
-The most-needed facts: it shares the TPA10's **RK3566** platform, so app-side features probably work without S9E-specific code. The **relays switch mains loads** (root sysfs, reported working by an owner on 1.1.0). The buttons emit **`F1` to `F4`** KeyEvents (app-direct, no root). Check the WebView first: the 2024-07 firmware ships **Chromium 83**.
+The **relays switch mains loads** (root sysfs, reported working by an owner on firmware 1.1.0). The bundled [S9E profile](#buttons-f1-to-f4-keyevents-app-direct) captures the four **F1 to F4** buttons through the root helper. Check the WebView first: the 2024-07 firmware ships **Chromium 83**.
 :::
 
 |                 |                                                                                                                                                                                                                                                                                                       |
@@ -58,7 +58,7 @@ The most-needed facts: it shares the TPA10's **RK3566** platform, so app-side fe
 | Sensors         | proximity **radar**, ambient **light**, **temperature and humidity**                                                                                                                                                                                                                                  |
 | Inputs          | **4 physical buttons** with individual LEDs                                                                                                                                                                                                                                                           |
 | Relays          | **2 on-board mains relays**                                                                                                                                                                                                                                                                           |
-| Root            | the vendor app uses `execRootCmd`, so root is available; some units ship with developer mode unlocked. An owner's report shows `su` reachable from a normal app sandbox on 1.1.0; that decides whether the panel app drives the sysfs nodes directly or needs the root helper daemon.                 |
+| Root            | the vendor app contains a root-command path (`execRootCmd`). An owner reports that `su` worked from the app sandbox on firmware 1.1.0. App-side root access and the helper route are unverified on other firmware.                                                                                    |
 | Released        | Not confidently dated; the RK3566 SoC family did not reach the market until around 2021, the best lower bound found for this panel ([RK3566 datasheet coverage, CNX Software, December 2020](https://www.cnx-software.com/2020/12/16/rockchip-rk3566-and-rk3568-datasheets-and-features-comparison/)) |
 
 :::danger
@@ -66,7 +66,7 @@ The control surfaces below are **root sysfs** writes, and the relays switch **ma
 :::
 
 :::tip
-Because the S9E shares the TPA10's **RK3566** platform, the panel app's existing app-side features probably work without S9E-specific code, and temperature, humidity and light may surface through `SensorManager`. On the older firmware the shipped **WebView is very old (Chromium 83)**, so a newer engine would help. No replacement route has been verified on this model; root and a userdebug build alone do not prove compatibility. The 2025-12 firmware ships Chromium 131, which no longer receives Chromium security fixes. See [Updating the system WebView](/hardware/guides/update-the-webview/).
+The older firmware ships **Chromium 83**. The 2025-12 firmware ships Chromium 131. No WebView replacement has been verified on this model. Root and a userdebug build alone do not prove replacement compatibility. See [Updating the system WebView](/hardware/guides/update-the-webview/).
 :::
 
 :::tip
@@ -83,34 +83,36 @@ Two stock images have been analysed. They are block-based OTA `.zip` files in AO
 | `S9_1920x1200_20251202_Android_US` | `S9_Android_1.1.0`   | `eng.xiaolp.20251202.160404` | `/sys/class/strelay`  |
 
 :::caution
-**The relay sysfs class was renamed between firmware versions.** Only the **initial** image (1.0.2) uses `/sys/class/st_relay`; **all newer** images (1.1.0 and later) use `/sys/class/strelay`, confirmed by [a reporter](https://github.com/panel-assistant/android/issues/3) and matched by the firmware diff. The panel app probes both class names and uses whichever the panel exposes; see [Relays](#relays-strelay-or-st_relay-class-root).
+**The relay sysfs class changed between the two documented firmware images.** The 1.0.2 image uses `/sys/class/st_relay`, and the 1.1.0 image uses `/sys/class/strelay`. The latter also appears in [an owner report](https://github.com/panel-assistant/android/issues/3). The panel app probes both class names and uses whichever the panel exposes. See [Relays](#relays-strelay-or-st_relay-class-root).
 :::
 
 Both images were shared by the reporter from Smatek: `S9_1920x1200_20240712_Android_US` (**1.0.2**) and `S9_1920x1200_20251202_Android_US` (**1.1.0**). The original Smatek download links at `docs.smatek.store:10001` are no longer reachable; contact Smatek support or the reporter for a copy.
 
-Diffing the two images shows that **only `ro.product.version` and the relay class differ.** Every other control path documented below (button keycodes, button LED GPIOs, proximity GPIO, sensor wiring) is identical across both, so detection keyed on `ro.product.version` starting with `S9` covers the whole line.
+Both images have an S9-prefixed product version. The bundled profile uses that prefix as one of its match rules. A matching profile does not verify the hardware paths on another firmware.
 
 ## Relays: `strelay` or `st_relay` class (root)
 
 The panel app exposes the two mains relays as `switch.<panel>_relay1` and `switch.<panel>_relay2`, only on a panel that has the relay sysfs class.
 
 :::note
-**The class name depends on firmware** (see [Firmware versions](#firmware-versions)): `st_relay` on the initial 1.0.2 image, `strelay` on 1.1.0 and later. The panel app probes **both** names and uses whichever the panel exposes.
+**The class name depends on firmware** (see [Firmware versions](#firmware-versions)): `st_relay` in the documented 1.0.2 image and `strelay` in the documented 1.1.0 image. The panel app probes **both** names. Live operation of the 1.0.2 path remains unverified.
 :::
 
 ```bash
-# firmware 1.1.0+ (most panels in the field)
+# firmware 1.1.0 (owner-reported)
 echo 1 > /sys/class/strelay/relay1    # on
 echo 0 > /sys/class/strelay/relay1    # off
 echo 1 > /sys/class/strelay/relay2
 
-# firmware 1.0.2 (initial release)
+# firmware 1.0.2 (documented image; relay path unverified on live hardware)
 echo 1 > /sys/class/st_relay/relay1
 ```
 
-## Buttons: `F1` to `F4` KeyEvents (app-direct)
+<a id="buttons-f1-to-f4-keyevents-app-direct"></a>
 
-The four buttons emit standard Android key codes **131 to 134**, `KEYCODE_F1` to `KEYCODE_F4`. The panel app's accessibility capture reports them to `event.<panel>_button` (event types `KEYCODE_F1` to `KEYCODE_F4`); bind dashboard actions to them in Home Assistant. The events need no root.
+## Buttons: `F1` to `F4` through the root helper
+
+With the bundled experimental S9E profile in panel app 1.0.8 and the 1.1 development app, the root helper reads the four keys through evdev. Home Assistant receives `KEYCODE_F1` to `KEYCODE_F4` on `event.<panel>_button`, with a corresponding `_RELEASED` event when each key is released. The profile grabs the keys to avoid reporting each press twice through Android accessibility.
 
 ## LED: per-button GPIO backlight
 
@@ -132,24 +134,26 @@ The firmware also carries an **RGB status LED** (`led_r`, `led_g`, `led_b`), a *
 ## Sensors: proximity comes from GPIO 18, not `SensorManager`
 
 :::caution
-A proximity sensor is _registered_ in `SensorManager`, advertising `Proximity=yes · Binary · 0/1 cm`, but on the S9E it **never delivers events**. A reporter's live readings, in [a follow-up report](https://github.com/panel-assistant/android/issues/5), established that the Android path stays silent. The light sensor on the same panel works (about 46 lx), so the problem is specific to proximity; the real signal is read from `gpio18`.
+A proximity sensor is registered in `SensorManager` with `Proximity=yes · Binary · 0/1 cm`. On the reporter's S9E it delivered no events, while the light sensor worked (about 46 lx). The reporter confirmed proximity through `gpio18`. [Follow-up report](https://github.com/panel-assistant/android/issues/5).
 :::
 
-The real signal is a **root GPIO read at GPIO 18**. The kernel registers a phantom Android sensor that never fires, so the value has to be read from sysfs:
+The app's S9E profile reads proximity from GPIO 18 through the root helper.
 
 ```bash
 cat /sys/class/gpio/gpio18/value   # 1 = near, 0 = far  (no export needed — reporter-confirmed)
 ```
 
-The S9E profile therefore declares `sensors.proximity_gpio: 18` instead of using the dead `SensorManager` source. The root helper holds the value descriptor open and streams changes immediately where the kernel supports GPIO edges; otherwise it rechecks the same descriptor twice a second. Losing the descriptor is reported explicitly, so Home Assistant shows the sensor as unavailable until the recovered helper stream supplies its current value. The signal uses the same guided setup and saved calibration as Android sensors; calibrated presence and gesture output become available after setup succeeds. A reporter confirmed that gpio18 reads **0 far, 1 near**, and guided setup measures the endpoints rather than relying on a guessed polarity. Ambient light, temperature and humidity surface through `SensorManager` as expected.
+The S9E profile declares `sensors.proximity_gpio: 18`. The root helper holds the value descriptor open and streams changes immediately where the kernel supports GPIO edges. Otherwise, it rechecks the same descriptor twice a second. Losing the descriptor is reported explicitly, so Home Assistant shows the sensor as unavailable until the recovered helper stream supplies its current value. The signal uses the same guided setup and saved calibration as Android sensors. Calibrated presence and gesture output become available after setup succeeds. A reporter confirmed that GPIO 18 reads **0 far, 1 near**, and guided setup measures the endpoints. Ambient light uses `SensorManager`. In the bundled profile, room temperature and humidity use the root helper's direct I²C sensor path.
 
 ## Access model summary
 
 - **Relays:** `switch.<panel>_relay1` and `switch.<panel>_relay2` through the relay sysfs class (root); both `strelay` and `st_relay` are probed.
-- **Buttons:** `event.<panel>_button` (`KEYCODE_F1` to `KEYCODE_F4`), app-direct through accessibility.
+- **Buttons:** `event.<panel>_button` with `KEYCODE_F1` to `KEYCODE_F4` and corresponding `_RELEASED` events through the root helper.
 - **Button LEDs:** `light.<panel>_button_led1` to `light.<panel>_button_led4` through `su` (GPIO 147 to 150, exported on demand).
-- **Proximity:** a calibrated `binary_sensor.<panel>_proximity` and a normalised `sensor.<panel>_proximity_level` from the root helper's held `gpio18` event stream. The `SensorManager` proximity sensor registers but never fires, so it is bypassed.
-- **Light:** `sensor.<panel>_illuminance` through `SensorManager`, which **works**.
+- **Proximity:** a calibrated `binary_sensor.<panel>_proximity` and a normalised `sensor.<panel>_proximity_level` from the root helper's held `gpio18` event stream.
+- **Light:** `sensor.<panel>_illuminance` through `SensorManager`, as reported working.
+- **Room temperature and humidity:** read by the root helper through the profiled direct I²C path.
+- **Screen off:** the bundled profile selects `su-blpower` to turn off the backlight while leaving Android interactive. The app tries the root helper first and can use app-side `su` if the helper does not answer.
 
 ## Sources
 
