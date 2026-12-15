@@ -4,6 +4,10 @@ run-name: Dependency review · ${{ github.event.pull_request.number }}
 on:
   pull_request:
     branches: [main]
+    # The monitors' data pull requests change no dependency; see the same filter in ci.yml.
+    paths-ignore:
+      - tools/firmware-index/*.dat
+      - tools/firmware-index/*-release-notes.json
 
 # A push supersedes the run before it, so group by ref and let the newer run
 # cancel the older one. Keying a push on its own run id gave every push a group
