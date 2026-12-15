@@ -193,5 +193,13 @@
   "hardware.table.field.root": "Accès root",
   "hardware.table.field.webview_ships_with": "WebView — Version d’origine",
   "hardware.table.field.webview_can_reach": "WebView — Version atteignable",
-  "hardware.table.field.released": "Date de sortie"
+  "hardware.table.field.released": "Date de sortie",
+  "hardware.sold_as.intro_multiple_brands": "Ce matériel est vendu sous plusieurs marques. Cette page couvre tous les noms ci-dessous.",
+  "hardware.sold_as.intro": "Cette page couvre tous les noms ci-dessous.",
+  "hardware.sold_as.region_label": "Noms sous lesquels ce matériel est vendu",
+  "hardware.sold_as.brand": "Marque",
+  "hardware.sold_as.name": "Nom",
+  "hardware.sold_as.difference": "Différences",
+  "hardware.sold_as.main_name": "Nom principal",
+  "hardware.sold_as.same_hardware": "Même matériel"
 }

@@ -1,7 +1,7 @@
 ---
 title: Firmware
-description: Durchsuche indexierte Firmware-Builds von Sonoff und Shelly nach Modell und Version, mit Verfügbarkeitsverlauf und Archivlinks.
-sourceCommit: f49bf12954ed3e89e5e32d635b4bbcb06095cf9b
+description: Durchsuche indexierte Firmware-Builds von Sonoff, Shelly und Meta Portal nach Modell und Version, mit aufgezeichneter Verfügbarkeit und Archivlinks.
+sourceCommit: 0e4a4f53bbbf411d2d2bf33d4075cdfe59fa633e
 sidebar:
   label: Übersicht
   order: 0
@@ -11,10 +11,10 @@ Hersteller von Wandpanels veröffentlichen fast nichts über ihre Firmware. Down
 
 ## Was der Index erfasst
 
-Für jedes Firmware-Objekt erfasst der Index das Modell, die Version, die Download-URL, die Größe, die Verfügbarkeitsprüfungen und eine Wayback-Aufnahme, sofern eine verzeichnet ist. [Durchsuche alle indexierten Builds nach Modell und Version](/de/hardware/firmware/builds/). Die Seiten werden aus den [zugrunde liegenden `.dat`-Dateien](https://github.com/panel-assistant/panel-assistant.io/tree/main/tools/firmware-index) und dem Datenverlauf des Monitors generiert.
+Für jedes Firmware-Objekt erfasst der Index das Modell, die Version, die Download-URL und die Größe sowie Verfügbarkeitsprüfungen und Wayback-Aufnahmen, sofern sie verzeichnet sind. [Durchsuche alle indexierten Builds nach Modell und Version](/de/hardware/firmware/builds/). Die [Quelldateien](https://github.com/panel-assistant/panel-assistant.io/tree/main/tools/firmware-index) kombinieren Katalogdaten von Sonoff und Shelly mit manuell geprüften Paketmetadaten von Meta Portal. Die tägliche URL-Überwachung liefert den Verfügbarkeitsverlauf für Sonoff und Shelly.
 
 :::note
-Ein Eintrag existiert nur, weil eine Prüfabfrage den betreffenden Build gefunden hat. Die Inhalte der Hersteller-CDNs lassen sich nicht auflisten. Ein Build, der im Index fehlt, wurde daher nicht gefunden – das ist kein Beweis dafür, dass er nicht existiert.
+Der Index führt nur Builds auf, die gefunden wurden. Ein fehlender Eintrag lässt nicht erkennen, ob der Hersteller diesen Build veröffentlicht hat.
 :::
 
 ## Firmware nach Hersteller
@@ -22,6 +22,7 @@ Ein Eintrag existiert nur, weil eine Prüfabfrage den betreffenden Build gefunde
 - [Sonoff NSPanel Pro](/de/hardware/firmware/nspanel-pro/): das URL-Schema des CoolKit-CDN, die Überprüfung einer URL, der Update-Pfad und das an der Hardware verifizierte Flash-Verfahren. Seine [Builds für 86P und 120P](/de/hardware/firmware/builds/) sind separat aufgeführt.
 - Shelly Wall Display: Die OTA-Zweige, Update-Endpunkte und das Dateiformat sind auf der [Seite zur Shelly Wall Display-Produktfamilie](/de/hardware/panels/shelly/#firmware-ota-mechanismus) beschrieben. Der [Build-Index](/de/hardware/firmware/builds/) ordnet die gemeinsam genutzten OTA-Zweige den jeweiligen dokumentierten Modellen zu.
 - Smatek S9E: Die beiden analysierten Original-Firmware-Images und ihre Unterschiede sind auf der Seite [Smatek S9E](/de/hardware/panels/smatek/s9e/#firmwareversionen) beschrieben.
+- [Meta Portal](/de/hardware/panels/meta/): Der [Build-Index](/de/hardware/firmware/builds/) enthält manuell geprüfte Paketmetadaten und Links zu archivierten Herstellerdownloads.
 
 Bevor du die Firmware auf einem Panel änderst, lies [Firmware sichern und wiederherstellen](/de/hardware/guides/firmware-backup-and-restore/).
 

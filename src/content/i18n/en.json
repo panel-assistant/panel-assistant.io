@@ -204,5 +204,13 @@
   "hardware.table.field.root": "Root",
   "hardware.table.field.webview_ships_with": "WebView — Ships with",
   "hardware.table.field.webview_can_reach": "WebView — Can reach",
-  "hardware.table.field.released": "Released"
+  "hardware.table.field.released": "Released",
+  "hardware.sold_as.intro_multiple_brands": "This hardware is sold by several brands. This page covers every name below.",
+  "hardware.sold_as.intro": "This page covers every name below.",
+  "hardware.sold_as.region_label": "Names this hardware is sold under",
+  "hardware.sold_as.brand": "Brand",
+  "hardware.sold_as.name": "Name",
+  "hardware.sold_as.difference": "How it differs",
+  "hardware.sold_as.main_name": "Main name",
+  "hardware.sold_as.same_hardware": "Same hardware"
 }

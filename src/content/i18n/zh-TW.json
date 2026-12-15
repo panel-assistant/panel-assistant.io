@@ -194,5 +194,13 @@
   "hardware.table.field.webview_ships_with": "原廠 WebView 版本",
   "hardware.table.field.webview_can_reach": "WebView 可達到的版本",
   "hardware.table.field.released": "上市時間",
-  "heading.anchorLabel": "標題為「{{title}}」的章節"
+  "heading.anchorLabel": "標題為「{{title}}」的章節",
+  "hardware.sold_as.intro_multiple_brands": "此硬體以多個品牌銷售。本頁涵蓋下方列出的所有名稱。",
+  "hardware.sold_as.intro": "本頁涵蓋下方列出的所有名稱。",
+  "hardware.sold_as.region_label": "此硬體的銷售名稱",
+  "hardware.sold_as.brand": "品牌",
+  "hardware.sold_as.name": "名稱",
+  "hardware.sold_as.difference": "差異",
+  "hardware.sold_as.main_name": "主要名稱",
+  "hardware.sold_as.same_hardware": "相同硬體"
 }

@@ -199,5 +199,13 @@
   "hardware.table.field.root": "Root-доступ",
   "hardware.table.field.webview_ships_with": "WebView — штатна версія",
   "hardware.table.field.webview_can_reach": "WebView — можлива версія після оновлення",
-  "hardware.table.field.released": "Випуск моделі"
+  "hardware.table.field.released": "Випуск моделі",
+  "hardware.sold_as.intro_multiple_brands": "Це обладнання продається під кількома брендами. Ця сторінка охоплює всі наведені нижче назви.",
+  "hardware.sold_as.intro": "Ця сторінка охоплює всі наведені нижче назви.",
+  "hardware.sold_as.region_label": "Назви, під якими продається це обладнання",
+  "hardware.sold_as.brand": "Бренд",
+  "hardware.sold_as.name": "Назва",
+  "hardware.sold_as.difference": "Чим відрізняється",
+  "hardware.sold_as.main_name": "Основна назва",
+  "hardware.sold_as.same_hardware": "Те саме обладнання"
 }

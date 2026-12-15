@@ -1,7 +1,7 @@
 ---
 title: Sunworld YC-SM55P
 description: Hinweise zur Beleglage des Community-Profils für das 5,5-Zoll-Sunworld YC-SM55P eines Mitwirkenden mit der Portworld P76S01-Platine.
-sourceCommit: cb91a53b7fe4ae129274b56dae846d3dcc4a9eff
+sourceCommit: 0e4a4f53bbbf411d2d2bf33d4075cdfe59fa633e
 ---
 
 :::caution
@@ -32,18 +32,18 @@ Das Profil deklariert bewusst keine physische Pixeldichte des Displays. Das Verk
 
 ## Noch zu bestätigende Hardware
 
-Das Hersteller-Image enthält Device-Tree-Einträge für AHT20 zur Temperatur- und Luftfeuchtigkeitsmessung, EM3071x zur Licht- und Näherungserfassung sowie eine GC2145-Kamera. Entsprechende Einträge erscheinen auch auf den I2C-Bussen des laufenden Systems, aber ein Device-Tree-Knoten beweist nicht, dass eine Komponente verbaut, für Android zugänglich oder durch ha-paneld nutzbar ist. Laut dem Verfasser des Berichts hat das fertige Produkt weder eine Kamera noch einen Näherungssensor. Daher lässt das erste Profil alle diese optionalen Geräte deaktiviert.
+Das Hersteller-Image enthält Device-Tree-Einträge für AHT20 zur Temperatur- und Luftfeuchtigkeitsmessung, EM3071x zur Licht- und Näherungserfassung sowie eine GC2145-Kamera. Entsprechende Einträge erscheinen auch auf den I2C-Bussen des laufenden Systems, aber ein Device-Tree-Knoten beweist nicht, dass eine Komponente verbaut, für Android zugänglich oder durch ha-paneld nutzbar ist. Laut dem Verfasser des Berichts hat das fertige Produkt weder eine Kamera noch einen Näherungssensor. Daher deklariert dieser Entwurf keines dieser optionalen Geräte.
 
 Die Firmware enthält außerdem Dienstprogramme von Portworld für den Start beim Booten und für Personensensoren. Sie werden durch diese Revision nicht deaktiviert, weil ihr Zweck und ihre Auswirkungen auf genau dieses Produkt noch nicht geprüft wurden.
 
 ## Erste Aktivierung
 
-Befolge das [Verfahren im Community-Katalog](/de/reference/profiles/community/), um [`community-sunworld-yc-sm55p-p76s01.yaml`](https://github.com/panel-assistant/android/blob/main/docs/profiles/unofficial/community-sunworld-yc-sm55p-p76s01.yaml) zu importieren, zu validieren und zu aktivieren, während jemand das Panel sehen und berühren kann. Nach dem Neustart:
+Befolge das [Verfahren im Community-Katalog](/de/reference/profiles/community/) für deine installierte Version, um [`community-sunworld-yc-sm55p-p76s01.yaml`](https://github.com/panel-assistant/android/blob/main/docs/profiles/unofficial/community-sunworld-yc-sm55p-p76s01.yaml) zu prüfen und auszuprobieren. Sorge dafür, dass jemand am Panel ist, der es sehen und berühren kann. Wenn die Panel-App zurückkehrt:
 
-1. Bestätige, dass die Seite „Profil“ `Unofficial Sunworld YC-SM55P (P76S01)` als aktiv anzeigt und nicht zu Generic zurückkehrt.
+1. Bestätige, dass `Unofficial Sunworld YC-SM55P (P76S01)` in der ausprobierten Revision das laufende Profil ist. Prüfe, dass die App nicht das vorherige Profil wiederhergestellt hat.
 2. Prüfe Helligkeit, Bildschirmausschaltung und Aufwecken durch Berührung sowohl über die Bedienoberfläche des Panels als auch über Home Assistant.
 3. Prüfe die Lautstärketasten, die Audiowiedergabe und das Mikrofon, sofern das verkaufte Gerät eines enthält.
-4. Halte fest, ob Daten zu Umgebungslicht, Nähe, Temperatur, Luftfeuchtigkeit oder von der Kamera physisch verfügbar sind; leite dies nicht allein aus der I2C-Liste ab.
-5. Teste **Rollback**, bevor du dich im unbeaufsichtigten Betrieb auf das Profil verlässt.
+4. Halte fest, ob Daten zu Umgebungslicht, Näherung, Temperatur, Luftfeuchtigkeit oder von der Kamera physisch verfügbar sind. Ein Geräteeintrag am I2C-Bus belegt nicht, dass es verbaut ist.
+5. Prüfe und teste die Wiederherstellung, solange noch jemand am Panel ist, bevor du dich im unbeaufsichtigten Betrieb auf das Profil verlässt. Verwende in der veröffentlichten Panel-App 1.0 **<span lang="en">Rollback</span>** auf dem Tab **<span lang="en">Profile</span>**, sofern verfügbar. Wähle in Entwicklungsversionen von Panel Assistant 1.1 mit kompatibler Panel-App das Testpanel unter **<span lang="en">Panel tools</span>** und prüfe **<span lang="en">Recovery</span>**. Eine zentrale Zuweisung oder Richtlinie für das Standardprofil kann die Wiederherstellung außer Kraft setzen oder verhindern.
 
-Das Ergebnis der ersten Aktivierung kann dazu führen, dass bestätigte Firmware in `tested_firmware` aufgenommen wird und diese vorsichtigen Auslassungen durch Hardware-Deklarationen ersetzt werden, die durch einen Test am laufenden Gerät belegt sind.
+Nimm einen Firmwarebuild erst in `tested_firmware` auf, nachdem genau diese Revision auf diesem Build getestet und das Ergebnis festgehalten wurde. Deklariere ein optionales Gerät nur, wenn ein Test am laufenden Gerät bestätigt, dass es verbaut und nutzbar ist.

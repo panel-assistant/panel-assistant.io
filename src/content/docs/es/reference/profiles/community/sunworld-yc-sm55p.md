@@ -1,7 +1,7 @@
 ---
 title: Sunworld YC-SM55P
 description: Notas sobre las evidencias del perfil de la comunidad para el Sunworld YC-SM55P de 5,5 pulgadas de un colaborador, con placa Portworld P76S01.
-sourceCommit: cb91a53b7fe4ae129274b56dae846d3dcc4a9eff
+sourceCommit: 0e4a4f53bbbf411d2d2bf33d4075cdfe59fa633e
 ---
 
 :::caution
@@ -32,18 +32,18 @@ El perfil no declara una densidad física de pantalla de forma deliberada. La fi
 
 ## Hardware pendiente de confirmar
 
-La imagen del fabricante contiene entradas en el árbol de dispositivos para un AHT20 de temperatura y humedad, un EM3071x de luz y proximidad, y una cámara GC2145. También aparecen entradas coincidentes en los buses I2C en funcionamiento, pero un nodo del árbol de dispositivos no demuestra que un componente esté instalado, sea accesible desde Android o pueda utilizarse con ha-paneld. La persona que aportó el informe afirma que el producto terminado no tiene cámara ni sensor de proximidad, por lo que el primer perfil deja deshabilitados todos estos dispositivos opcionales.
+La imagen del fabricante contiene entradas en el árbol de dispositivos para un AHT20 de temperatura y humedad, un EM3071x de luz y proximidad y una cámara GC2145. También aparecen entradas coincidentes en los buses I2C en funcionamiento, pero un nodo del árbol de dispositivos no demuestra que un componente esté instalado, sea accesible desde Android o pueda utilizarse con ha-paneld. La persona que aportó el informe afirma que el producto terminado no tiene cámara ni sensor de proximidad, por lo que este borrador no declara ninguno de esos dispositivos opcionales.
 
 El firmware también incluye utilidades de Portworld para el inicio durante el arranque y el sensor de presencia humana. Esta revisión no las deshabilita porque aún no se han comprobado su finalidad y su efecto en este producto concreto.
 
 ## Primera activación
 
-Sigue el [procedimiento del catálogo de la comunidad](/es/reference/profiles/community/) para importar [`community-sunworld-yc-sm55p-p76s01.yaml`](https://github.com/panel-assistant/android/blob/main/docs/profiles/unofficial/community-sunworld-yc-sm55p-p76s01.yaml), validarlo y activarlo mientras alguien pueda ver y tocar el panel. Después del reinicio:
+Sigue el [procedimiento del catálogo de la comunidad](/es/reference/profiles/community/) correspondiente a tu versión instalada para comprobar y probar [`community-sunworld-yc-sm55p-p76s01.yaml`](https://github.com/panel-assistant/android/blob/main/docs/profiles/unofficial/community-sunworld-yc-sm55p-p76s01.yaml). Debe haber alguien junto al panel que pueda verlo y tocarlo. Cuando vuelva la app del panel:
 
-1. Confirma que la página Perfil muestre `Unofficial Sunworld YC-SM55P (P76S01)` como activo y que no vuelva a Generic.
+1. Confirma que el perfil en ejecución sea `Unofficial Sunworld YC-SM55P (P76S01)` en la revisión que has probado. Verifica que la app no haya restaurado el perfil anterior.
 2. Comprueba el brillo, el apagado de pantalla y la activación al tocar tanto desde la interfaz del panel como desde Home Assistant.
 3. Comprueba las teclas de volumen, la reproducción de audio y el micrófono si la unidad comercial incluye uno.
-4. Registra si hay datos físicamente disponibles de luz ambiental, proximidad, temperatura, humedad o cámara; no lo deduzcas únicamente de la lista I2C.
-5. Prueba **Revertir** antes de confiar en el perfil para un funcionamiento sin supervisión.
+4. Registra si hay datos físicamente disponibles de luz ambiental, proximidad, temperatura, humedad o cámara. Una entrada de dispositivo en el bus I2C no demuestra que esté instalado.
+5. Mientras todavía haya alguien junto al panel, verifica y prueba la recuperación antes de confiar en el perfil sin supervisión. En la app del panel 1.0 publicada, utiliza **<span lang="en">Rollback</span>** en la pestaña **<span lang="en">Profile</span>** cuando esté disponible. En las compilaciones de desarrollo de Panel Assistant 1.1 con una app del panel compatible, elige el panel de prueba en **<span lang="en">Panel tools</span>** y comprueba **<span lang="en">Recovery</span>**. Una asignación central o una política de perfil predeterminado puede anular o impedir la recuperación.
 
-El resultado de la primera activación puede permitir trasladar el firmware confirmado a `tested_firmware` y sustituir estas omisiones por precaución por declaraciones de hardware respaldadas por una prueba en el dispositivo real.
+Añade una compilación de firmware a `tested_firmware` solo después de probar la revisión exacta en esa compilación y registrar el resultado. Declara un dispositivo opcional únicamente cuando una prueba en vivo confirme que está instalado y es utilizable.

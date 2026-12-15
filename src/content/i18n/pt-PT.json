@@ -206,5 +206,13 @@
   "pagefind.zero_results": "Nenhum resultado encontrado para [SEARCH_TERM]",
   "pagefind.many_results": "[COUNT] resultados encontrados para [SEARCH_TERM]",
   "pagefind.one_result": "[COUNT] resultado encontrado para [SEARCH_TERM]",
-  "pagefind.searching": "A pesquisar por [SEARCH_TERM]..."
+  "pagefind.searching": "A pesquisar por [SEARCH_TERM]...",
+  "hardware.sold_as.intro_multiple_brands": "Este hardware é vendido sob várias marcas. Esta página abrange todos os nomes abaixo.",
+  "hardware.sold_as.intro": "Esta página abrange todos os nomes abaixo.",
+  "hardware.sold_as.region_label": "Nomes sob os quais este hardware é vendido",
+  "hardware.sold_as.brand": "Marca",
+  "hardware.sold_as.name": "Nome",
+  "hardware.sold_as.difference": "Diferenças",
+  "hardware.sold_as.main_name": "Nome principal",
+  "hardware.sold_as.same_hardware": "Mesmo hardware"
 }

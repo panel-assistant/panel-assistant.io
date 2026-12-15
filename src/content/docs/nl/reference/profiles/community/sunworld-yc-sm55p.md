@@ -1,7 +1,7 @@
 ---
 title: Sunworld YC-SM55P
 description: Notities over de onderbouwing van het communityprofiel voor de 5,5-inch Sunworld YC-SM55P van één bijdrager met de Portworld P76S01-printplaat.
-sourceCommit: cb91a53b7fe4ae129274b56dae846d3dcc4a9eff
+sourceCommit: 0e4a4f53bbbf411d2d2bf33d4075cdfe59fa633e
 ---
 
 :::caution
@@ -32,18 +32,18 @@ Het profiel declareert bewust geen fysieke pixeldichtheid van het scherm. De ver
 
 ## Nog te bevestigen hardware
 
-Het image van de leverancier bevat vermeldingen in de device tree voor AHT20-temperatuur en -luchtvochtigheid, EM3071x-licht en -nabijheid en een GC2145-camera. Overeenkomstige vermeldingen verschijnen ook op de actieve I2C-bussen, maar een node in de device tree bewijst niet dat een onderdeel is ingebouwd, beschikbaar is voor Android of bruikbaar is door ha-paneld. De melder zegt dat het afgewerkte product geen camera of nabijheidssensor heeft, dus het eerste profiel laat al deze optionele apparaten uitgeschakeld.
+Het image van de leverancier bevat vermeldingen in de device tree voor AHT20-temperatuur en -luchtvochtigheid, EM3071x-licht en -nabijheid en een GC2145-camera. Overeenkomstige vermeldingen verschijnen ook op de actieve I2C-bussen, maar een node in de device tree bewijst niet dat een onderdeel is ingebouwd, beschikbaar is voor Android of bruikbaar is door ha-paneld. De melder zegt dat het afgewerkte product geen camera of nabijheidssensor heeft, dus dit concept declareert geen van deze optionele apparaten.
 
 De firmware bevat ook boot-start- en human-sensor-hulpprogramma's van Portworld. Deze worden door deze revisie niet uitgeschakeld, omdat hun doel en effect op dit specifieke product nog niet zijn gecontroleerd.
 
 ## Eerste activering
 
-Volg de [procedure voor de communitycatalogus](/nl/reference/profiles/community/) om [`community-sunworld-yc-sm55p-p76s01.yaml`](https://github.com/panel-assistant/android/blob/main/docs/profiles/unofficial/community-sunworld-yc-sm55p-p76s01.yaml) te importeren, te valideren en te activeren terwijl iemand het paneel kan zien en aanraken. Na het herstarten:
+Volg de [procedure voor de communitycatalogus](/nl/reference/profiles/community/) voor je geïnstalleerde versie om [`community-sunworld-yc-sm55p-p76s01.yaml`](https://github.com/panel-assistant/android/blob/main/docs/profiles/unofficial/community-sunworld-yc-sm55p-p76s01.yaml) te controleren en te proberen. Zorg dat iemand bij het paneel is die het kan zien en aanraken. Wanneer de paneelapp terugkeert:
 
-1. Bevestig dat de pagina **Profiel** `Unofficial Sunworld YC-SM55P (P76S01)` als actief toont en niet terugvalt op Generic.
+1. Bevestig dat het actieve profiel `Unofficial Sunworld YC-SM55P (P76S01)` is, met de revisie die je hebt geprobeerd. Controleer dat de app het vorige profiel niet heeft hersteld.
 2. Controleer de helderheid, het uitschakelen van het scherm en het wekken door aanraking vanuit zowel de paneelinterface als Home Assistant.
 3. Controleer de volumetoetsen, de audioweergave en de microfoon als het verkochte apparaat die heeft.
-4. Leg vast of gegevens over omgevingslicht, nabijheid, temperatuur, luchtvochtigheid of camerabeelden fysiek beschikbaar zijn; leid dit niet alleen af uit de I2C-lijst.
-5. Test **Terugdraaien** voordat je zonder toezicht op het profiel vertrouwt.
+4. Leg vast of gegevens over omgevingslicht, nabijheid, temperatuur, luchtvochtigheid of camerabeelden fysiek beschikbaar zijn. Een apparaatvermelding op de I2C-bus bewijst niet dat het onderdeel is ingebouwd.
+5. Controleer en test herstel terwijl er nog iemand bij het paneel staat, voordat je zonder toezicht op het profiel vertrouwt. Gebruik in de uitgebrachte paneelapp 1.0 <span lang="en">**Rollback**</span> op het tabblad <span lang="en">**Profile**</span> als die optie beschikbaar is. Kies in ontwikkelbuilds van Panel Assistant 1.1 met een compatibele paneelapp het testpaneel onder <span lang="en">**Panel tools**</span> en controleer <span lang="en">**Recovery**</span>. Een centrale toewijzing of standaardprofielbeleid kan herstel overrulen of verhinderen.
 
-Het resultaat van de eerste activering kan ertoe leiden dat bevestigde firmware in `tested_firmware` wordt opgenomen en dat deze uit voorzorg weggelaten gegevens worden vervangen door hardwaredeclaraties die door een test op het werkelijke apparaat worden onderbouwd.
+Voeg een firmwarebuild pas toe aan `tested_firmware` nadat de exacte revisie op die build is getest en het resultaat is vastgelegd. Declareer een optioneel apparaat alleen als een test op het werkelijke apparaat bevestigt dat het is ingebouwd en bruikbaar is.

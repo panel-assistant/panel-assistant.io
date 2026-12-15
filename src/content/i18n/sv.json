@@ -198,5 +198,13 @@
   "hardware.table.field.webview_can_reach": "WebView — Version som kan nås",
   "hardware.table.field.released": "Lanserad",
   "heading.anchorLabel": "Avsnitt med rubriken ”{{title}}”",
-  "pagefind.search_label": "Sök på webbplatsen"
+  "pagefind.search_label": "Sök på webbplatsen",
+  "hardware.sold_as.intro_multiple_brands": "Den här hårdvaran säljs under flera varumärken. Den här sidan omfattar alla namn nedan.",
+  "hardware.sold_as.intro": "Den här sidan omfattar alla namn nedan.",
+  "hardware.sold_as.region_label": "Namn som den här hårdvaran säljs under",
+  "hardware.sold_as.brand": "Varumärke",
+  "hardware.sold_as.name": "Namn",
+  "hardware.sold_as.difference": "Skillnader",
+  "hardware.sold_as.main_name": "Huvudnamn",
+  "hardware.sold_as.same_hardware": "Samma hårdvara"
 }

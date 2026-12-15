@@ -1,7 +1,7 @@
 ---
 title: Firmware
-description: Consulta las compilaciones de firmware de Sonoff y Shelly indexadas por modelo y versión, con el historial de disponibilidad y enlaces a las copias archivadas.
-sourceCommit: 94c471780f14d619cc7e2af3fcef19d53c3d048b
+description: Consulta las compilaciones de firmware de Sonoff, Shelly y Meta Portal indexadas por modelo y versión, con la disponibilidad registrada y enlaces a copias archivadas.
+sourceCommit: 0e4a4f53bbbf411d2d2bf33d4075cdfe59fa633e
 sidebar:
   label: Resumen
   order: 0
@@ -11,10 +11,10 @@ Los fabricantes de paneles de pared apenas publican información sobre su firmwa
 
 ## Qué registra el índice
 
-Para cada archivo de firmware, el índice registra el modelo, la versión, la URL de descarga, el tamaño, las comprobaciones de disponibilidad y la captura de Wayback, cuando hay constancia de ella. [Consulta todas las compilaciones indexadas por modelo y versión](/es/hardware/firmware/builds/). Las páginas se generan a partir de los [archivos fuente `.dat`](https://github.com/panel-assistant/panel-assistant.io/tree/main/tools/firmware-index) y del historial de datos del monitor.
+El índice registra el modelo, la versión, la URL de descarga y el tamaño de cada archivo de firmware, junto con las comprobaciones de disponibilidad y las capturas de Wayback cuando están registradas. [Consulta todas las compilaciones indexadas por modelo y versión](/es/hardware/firmware/builds/). Los [archivos de datos fuente](https://github.com/panel-assistant/panel-assistant.io/tree/main/tools/firmware-index) combinan los datos de catálogo de Sonoff y Shelly con metadatos de paquetes Meta Portal comprobados manualmente. El monitor diario de URL proporciona el historial de disponibilidad de Sonoff y Shelly.
 
 :::note
-Cada entrada corresponde a una compilación encontrada en una comprobación. Como no se puede listar el contenido de las CDN de los fabricantes, una compilación ausente del índice sigue sin localizarse. Puede existir.
+El índice solo enumera las compilaciones que se han encontrado. La ausencia de una entrada no permite determinar si el fabricante publicó esa compilación.
 :::
 
 ## Firmware por fabricante
@@ -22,6 +22,7 @@ Cada entrada corresponde a una compilación encontrada en una comprobación. Com
 - [Sonoff NSPanel Pro](/es/hardware/firmware/nspanel-pro/) explica el esquema de URL de la CDN de CoolKit, cómo verificar una URL, la vía de actualización y el procedimiento de flasheo verificado en el hardware. Las [compilaciones para 86P y 120P](/es/hardware/firmware/builds/) se enumeran por separado.
 - La [página de la familia Shelly Wall Display](/es/hardware/panels/shelly/#mecanismo-ota-del-firmware) describe los canales OTA, los puntos de conexión para las actualizaciones y el formato de archivo. El [índice de compilaciones](/es/hardware/firmware/builds/) indica qué canales OTA compartidos utiliza cada modelo documentado.
 - La página de [Smatek S9E](/es/hardware/panels/smatek/s9e/#versiones-de-firmware) describe las dos imágenes de firmware original analizadas y sus diferencias.
+- [Meta Portal](/es/hardware/panels/meta/): el [índice de compilaciones](/es/hardware/firmware/builds/) enumera metadatos de paquetes comprobados manualmente y enlaces a descargas archivadas del fabricante.
 
 Antes de cambiar el firmware de cualquier panel, lee [Copia de seguridad y restauración del firmware](/es/hardware/guides/firmware-backup-and-restore/).
 

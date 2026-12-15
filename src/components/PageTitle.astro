@@ -65,25 +65,21 @@ const brands = new Set(names.map((n: { brand: string }) => n.brand)).size;
   </aside>
 )}
 {names.length > 0 && (
-  <div id="sold-as" class="sold-as" lang={soldAsFallback ? 'en' : undefined}>
-    <p>
-      {brands > 1
-        ? 'This hardware is sold by several brands. This page covers every name below.'
-        : 'This page covers every name below.'}
-    </p>
+  <div id="sold-as" class="sold-as">
+    <p>{brands > 1 ? t('hardware.sold_as.intro_multiple_brands') : t('hardware.sold_as.intro')}</p>
     {hasNameNotes ? (
       <div
         class="sold-as-table"
         tabindex="0"
         role="region"
-        aria-label="Names this hardware is sold under"
+        aria-label={t('hardware.sold_as.region_label')}
       >
         <table>
           <thead>
             <tr>
-              <th scope="col">Brand</th>
-              <th scope="col">Name</th>
-              <th scope="col">How it differs</th>
+              <th scope="col">{t('hardware.sold_as.brand')}</th>
+              <th scope="col">{t('hardware.sold_as.name')}</th>
+              <th scope="col">{t('hardware.sold_as.difference')}</th>
             </tr>
           </thead>
           <tbody>
@@ -91,7 +87,12 @@ const brands = new Set(names.map((n: { brand: string }) => n.brand)).size;
               <tr>
                 <td>{n.brand}</td>
                 <td class="name">{n.name}</td>
-                <td>{n.note ?? (i === 0 ? 'Main name' : 'Same hardware')}</td>
+                <td lang={soldAsFallback && n.note ? 'en' : undefined}>
+                  {n.note ??
+                    (i === 0
+                      ? t('hardware.sold_as.main_name')
+                      : t('hardware.sold_as.same_hardware'))}
+                </td>
               </tr>
             ))}
           </tbody>
@@ -118,10 +119,12 @@ const brands = new Set(names.map((n: { brand: string }) => n.brand)).size;
 {isPanel && entry.data.webview_can_reach && (
   <div class="webview-facts">
     <p>
-      <strong>WebView — Ships with:</strong> {String(entry.data.webview_ships_with)}
+      <strong>{t('hardware.table.field.webview_ships_with')}</strong>{' '}
+      {String(entry.data.webview_ships_with)}
     </p>
     <p>
-      <strong>Can reach:</strong> {String(entry.data.webview_can_reach)}
+      <strong>{t('hardware.table.field.webview_can_reach')}</strong>{' '}
+      {String(entry.data.webview_can_reach)}
     </p>
   </div>
 )}

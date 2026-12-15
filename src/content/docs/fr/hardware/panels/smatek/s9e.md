@@ -21,13 +21,15 @@ sold_as:
 evidence: [firmware, documented, platform, owners]
 sidebar:
   label: S9E
-sourceCommit: 2ef99e6f646c9c16596e51ebee3c239cce4ec471
+sourceCommit: 0e4a4f53bbbf411d2d2bf33d4075cdfe59fa633e
+webview_ships_with: 'Chromium 83 avec le firmware de 2024-07 ; 131 avec celui de 2025-12'
+webview_can_reach: 'Non établi : root et userdebug ne suffisent pas à confirmer un remplacement'
 ---
 
-Aucune note de version du fabricant n’a été trouvée pour les versions documentées ici. Le comparatif ci-dessous provient de l’examen des images fournies, et non d’un journal des modifications du fabricant.
+Aucune note de version du fabricant n’a été trouvée pour les deux versions documentées ici. Leur comparaison repose sur ces images.
 
 :::note
-Contrairement aux panneaux entièrement pris en charge, le S9E n’a **pas** été rétroconçu sur un exemplaire disponible. Les caractéristiques proviennent de l’annonce Smatek, et les chemins de commande de [seaky/nspanel_pro_tools_apk, ticket 98](https://github.com/seaky/nspanel_pro_tools_apk/issues/98), du fil communautaire Home Assistant et de rapports d’utilisateurs. Un propriétaire a actionné les relais et les LED des boutons depuis Home Assistant sous le micrologiciel 1.1.0 ([ticket 93](https://github.com/panel-assistant/android/issues/93)) ; considérez les autres détails des chemins de commande comme non confirmés avant validation.
+Les caractéristiques proviennent de l’annonce Smatek. Les voies de commande proviennent de [seaky/nspanel_pro_tools_apk, ticket 98](https://github.com/seaky/nspanel_pro_tools_apk/issues/98), du fil de la communauté Home Assistant et de témoignages de propriétaires. Un propriétaire a commuté les relais et les LED des boutons depuis Home Assistant avec le micrologiciel 1.1.0 ([ticket 93](https://github.com/panel-assistant/android/issues/93)). Le profil S9E intégré est expérimental. Les images de micrologiciel et les témoignages confirment des voies individuelles sur les versions indiquées ci-dessous ; ils n’établissent pas une prise en charge complète de tous les S9E.
 :::
 
 Un panneau encastrable RK3566 de 10.1 pouces **1920×1200**, de la même famille de SoC que le TPA10, avec **deux relais secteur intégrés**, quatre boutons rétroéclairés par LED, un capteur de proximité radar, et **Zigbee, Ethernet et RS485**.
@@ -45,28 +47,28 @@ Les vérifications root nécessitent une connexion ADB déjà fonctionnelle. L�
 Smatek S9E, Smatek S9, S9E-NZ (sans passerelle Zigbee), S9PE, S9PE-NZ (variante PoE), `Build.MODEL` S9, `Build.DEVICE` rk3566_r, `ro.product.version` S9_Android_1.0.2 et S9_Android_1.1.0.
 
 :::tip
-Les faits essentiels : il partage la plateforme **RK3566** du TPA10, donc les fonctions applicatives fonctionnent probablement sans code propre au S9E. Les **relais commutent des charges secteur** (sysfs root, fonctionnement signalé par un propriétaire en 1.1.0). Les boutons émettent les KeyEvents **`F1` à `F4`** (directement accessibles à l’application, sans root). Vérifiez d’abord le WebView : le micrologiciel 2024-07 fournit **Chromium 83**.
+Les **relais commutent des charges secteur** (sysfs root, fonctionnement signalé par un propriétaire sur le micrologiciel 1.1.0). Le [profil S9E](#buttons-f1-to-f4-keyevents-app-direct) intégré capture les quatre boutons **F1 à F4** via l’auxiliaire root. Vérifiez d’abord WebView : le micrologiciel de 2024-07 fournit **Chromium 83**.
 :::
 
-|                 |                                                                                                                                                                                                                                                                                                                                                                         |
-| --------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| SoC             | Rockchip **RK3566** (quatre Cortex-A55), même famille de SoC que le TPA10                                                                                                                                                                                                                                                                                               |
-| RAM et stockage | **2 GB** de RAM, **16 GB** eMMC                                                                                                                                                                                                                                                                                                                                         |
-| Écran           | **10.1 pouces**, **1920×1200** multipoint                                                                                                                                                                                                                                                                                                                               |
-| Android         | 11                                                                                                                                                                                                                                                                                                                                                                      |
-| Connectivité    | Wi-Fi, Bluetooth, **Zigbee**, **Ethernet RJ45**, **RS485** (une variante PoE, le **S9PE**, existe aussi)                                                                                                                                                                                                                                                                |
-| Capteurs        | **radar** de proximité, **lumière** ambiante, **température et humidité**                                                                                                                                                                                                                                                                                               |
-| Entrées         | **4 boutons physiques** avec LED individuelles                                                                                                                                                                                                                                                                                                                          |
-| Relais          | **2 relais secteur intégrés**                                                                                                                                                                                                                                                                                                                                           |
-| Root            | l’application du fabricant utilise `execRootCmd`, donc root est disponible ; certains exemplaires sont livrés avec le mode développeur déverrouillé. Le rapport d’un propriétaire montre `su` accessible depuis une application normalement isolée en 1.1.0 ; cela détermine si l’application pilote directement les nœuds sysfs ou nécessite le démon auxiliaire root. |
-| Sortie          | Date incertaine ; la famille de SoC RK3566 n’est arrivée sur le marché que vers 2021, meilleure borne inférieure trouvée pour ce panneau ([article sur la fiche RK3566, CNX Software, décembre 2020](https://www.cnx-software.com/2020/12/16/rockchip-rk3566-and-rk3568-datasheets-and-features-comparison/))                                                           |
+|                 |                                                                                                                                                                                                                                                                                                               |
+| --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| SoC             | Rockchip **RK3566** (quatre Cortex-A55), même famille de SoC que le TPA10                                                                                                                                                                                                                                     |
+| RAM et stockage | **2 GB** de RAM, **16 GB** eMMC                                                                                                                                                                                                                                                                               |
+| Écran           | **10.1 pouces**, **1920×1200** multipoint                                                                                                                                                                                                                                                                     |
+| Android         | 11                                                                                                                                                                                                                                                                                                            |
+| Connectivité    | Wi-Fi, Bluetooth, **Zigbee**, **Ethernet RJ45**, **RS485** (une variante PoE, le **S9PE**, existe aussi)                                                                                                                                                                                                      |
+| Capteurs        | **radar** de proximité, **lumière** ambiante, **température et humidité**                                                                                                                                                                                                                                     |
+| Entrées         | **4 boutons physiques** avec LED individuelles                                                                                                                                                                                                                                                                |
+| Relais          | **2 relais secteur intégrés**                                                                                                                                                                                                                                                                                 |
+| Root            | l’application du fabricant contient une voie de commande root (`execRootCmd`). Un propriétaire indique que `su` fonctionnait depuis le bac à sable de l’application sur le micrologiciel 1.1.0. L’accès root applicatif et la voie par l’auxiliaire restent non vérifiés sur les autres micrologiciels.       |
+| Sortie          | Date incertaine ; la famille de SoC RK3566 n’est arrivée sur le marché que vers 2021, meilleure borne inférieure trouvée pour ce panneau ([article sur la fiche RK3566, CNX Software, décembre 2020](https://www.cnx-software.com/2020/12/16/rockchip-rk3566-and-rk3568-datasheets-and-features-comparison/)) |
 
 :::danger
 Les commandes ci-dessous sont des écritures **sysfs root**, et les relais commutent des **charges secteur**. La prise en charge est implémentée à partir des chemins signalés ; un propriétaire signale les relais et les LED des boutons fonctionnels en 1.1.0. Le chemin `st_relay` en 1.0.2 est **non confirmé** : validez-le sur votre S9E avant de vous y fier.
 :::
 
 :::tip
-Comme le S9E partage la plateforme **RK3566** du TPA10, les fonctions applicatives existantes fonctionnent probablement sans code propre au S9E ; température, humidité et lumière peuvent apparaître via `SensorManager`. Sur l’ancien micrologiciel, le **WebView fourni est très ancien (Chromium 83)** : mettez-le donc à jour d’abord avec Magisk OpenWebView, le micrologiciel 2025-03-24 ou un SystemWebView installé manuellement. Celui de 2025-12 fournit déjà Chromium 131. Voir [Mettre à jour le WebView système](/fr/hardware/guides/update-the-webview/).
+Le micrologiciel ancien fournit **Chromium 83**. Celui de 2025-12 fournit Chromium 131. Aucun remplacement de WebView n’a été vérifié sur ce modèle. Root et une version userdebug ne suffisent pas à prouver la compatibilité d’un remplacement. Voir [Mettre à jour le WebView système](/fr/hardware/guides/update-the-webview/).
 :::
 
 :::tip
@@ -83,34 +85,38 @@ Deux images d’origine ont été analysées. Ce sont des fichiers OTA `.zip` pa
 | `S9_1920x1200_20251202_Android_US` | `S9_Android_1.1.0`   | `eng.xiaolp.20251202.160404` | `/sys/class/strelay`  |
 
 :::caution
-**La classe sysfs des relais a changé de nom entre les versions.** Seule l’image **initiale** (1.0.2) utilise `/sys/class/st_relay` ; **toutes les images plus récentes** (1.1.0 et suivantes) utilisent `/sys/class/strelay`, confirmé par [un utilisateur](https://github.com/panel-assistant/android/issues/3) et par la comparaison des micrologiciels. L’application sonde les deux noms et utilise celui exposé par le panneau ; voir [Relais](#relais--classe-strelay-ou-st_relay-root).
+**La classe sysfs des relais a changé entre les deux images de micrologiciel documentées.** L’image 1.0.2 utilise `/sys/class/st_relay`, et l’image 1.1.0 utilise `/sys/class/strelay`. Cette dernière apparaît aussi dans [un témoignage de propriétaire](https://github.com/panel-assistant/android/issues/3). L’application sonde les deux noms de classe et utilise celui exposé par le panneau. Voir [Relais](#relais--classe-strelay-ou-st_relay-root).
 :::
 
 Les deux images ont été partagées par l’utilisateur depuis Smatek : `S9_1920x1200_20240712_Android_US` (**1.0.2**) et `S9_1920x1200_20251202_Android_US` (**1.1.0**). Les liens de téléchargement Smatek d’origine sur `docs.smatek.store:10001` ne sont plus accessibles ; contactez l’assistance Smatek ou l’auteur du rapport pour en obtenir une copie.
 
-La comparaison des deux images montre que **seuls `ro.product.version` et la classe relais diffèrent.** Tous les autres chemins de commande documentés ci-dessous (codes des boutons, GPIO des LED, GPIO de proximité, câblage des capteurs) sont identiques. Une détection fondée sur `ro.product.version` commençant par `S9` couvre donc toute la gamme.
+Les deux images ont une version de produit commençant par S9. Le profil intégré utilise ce préfixe comme l’une de ses règles de correspondance. Une correspondance de profil ne valide pas les voies matérielles d’un autre micrologiciel.
 
 ## Relais : classe `strelay` ou `st_relay` (root)
 
 L’application expose les deux relais secteur comme `switch.<panel>_relay1` et `switch.<panel>_relay2`, uniquement sur un panneau possédant la classe sysfs relais.
 
 :::note
-**Le nom de classe dépend du micrologiciel** (voir [Versions du micrologiciel](#versions-du-micrologiciel)) : `st_relay` sur l’image initiale 1.0.2, `strelay` en 1.1.0 et suivantes. L’application sonde **les deux** et utilise celui exposé par le panneau.
+**Le nom de classe dépend du micrologiciel** (voir [Versions du micrologiciel](#versions-du-micrologiciel)) : `st_relay` dans l’image 1.0.2 documentée et `strelay` dans l’image 1.1.0 documentée. L’application sonde **les deux** noms. Le fonctionnement de la voie 1.0.2 sur un appareil reste non vérifié.
 :::
 
 ```bash
-# firmware 1.1.0+ (most panels in the field)
+# firmware 1.1.0 (owner-reported)
 echo 1 > /sys/class/strelay/relay1    # on
 echo 0 > /sys/class/strelay/relay1    # off
 echo 1 > /sys/class/strelay/relay2
 
-# firmware 1.0.2 (initial release)
+# firmware 1.0.2 (documented image; relay path unverified on live hardware)
 echo 1 > /sys/class/st_relay/relay1
 ```
 
-## Boutons : KeyEvents `F1` à `F4` (accès applicatif direct)
+<a id="boutons--keyevents-f1-à-f4-accès-applicatif-direct"></a>
 
-Les quatre boutons émettent les codes de touche Android standard **131 à 134**, `KEYCODE_F1` à `KEYCODE_F4`. La capture d’accessibilité de l’application les rapporte dans `event.<panel>_button` (types d’événement `KEYCODE_F1` à `KEYCODE_F4`) ; associez-leur des actions de tableau de bord dans Home Assistant. Ces événements ne nécessitent pas root.
+<a id="buttons-f1-to-f4-keyevents-app-direct"></a>
+
+## Boutons : `F1` à `F4` via l’auxiliaire root
+
+Avec le profil S9E expérimental intégré à l’application du panneau 1.0.8 et à l’application de développement 1.1, l’auxiliaire root lit les quatre touches via evdev. Home Assistant reçoit `KEYCODE_F1` à `KEYCODE_F4` sur `event.<panel>_button`, avec un événement `_RELEASED` correspondant au relâchement de chaque touche. Le profil capture les touches de façon exclusive pour éviter de signaler chaque appui une seconde fois via l’accessibilité Android.
 
 ## LED : rétroéclairage GPIO par bouton
 
@@ -132,24 +138,26 @@ Le micrologiciel comprend aussi une **LED d’état RGB** (`led_r`, `led_g`, `le
 ## Capteurs : proximité par GPIO 18, sans `SensorManager`
 
 :::caution
-Un capteur de proximité est _enregistré_ dans `SensorManager`, annonçant `Proximity=yes · Binary · 0/1 cm`, mais sur le S9E il **ne délivre jamais d’événements**. Les relevés en direct d’un utilisateur, dans [un rapport complémentaire](https://github.com/panel-assistant/android/issues/5), ont établi le silence de cette voie Android. Le capteur de lumière du même panneau fonctionne (environ 46 lx) ; le problème est donc propre à la proximité. Le véritable signal se lit sur `gpio18`.
+Un capteur de proximité est enregistré dans `SensorManager` avec `Proximity=yes · Binary · 0/1 cm`. Sur le S9E de l’auteur du rapport, il ne produisait aucun événement, tandis que le capteur de lumière fonctionnait (environ 46 lx). L’auteur a confirmé la proximité via `gpio18`. [Rapport complémentaire](https://github.com/panel-assistant/android/issues/5).
 :::
 
-Le véritable signal est une **lecture GPIO root sur GPIO 18**. Le noyau enregistre un capteur Android fantôme qui ne se déclenche jamais ; il faut donc lire la valeur dans sysfs :
+Le profil S9E de l’application lit la proximité sur GPIO 18 via l’auxiliaire root.
 
 ```bash
 cat /sys/class/gpio/gpio18/value   # 1 = near, 0 = far  (no export needed — reporter-confirmed)
 ```
 
-Le profil S9E déclare donc `sensors.proximity_gpio: 18` au lieu d’utiliser la source `SensorManager` inactive. L’auxiliaire root garde le descripteur de valeur ouvert et transmet immédiatement les changements si le noyau prend en charge les fronts GPIO ; sinon, il relit le même descripteur deux fois par seconde. La perte du descripteur est signalée explicitement : Home Assistant affiche alors le capteur indisponible jusqu’à ce que le flux rétabli fournisse sa valeur actuelle. Le signal utilise la même configuration guidée et le même étalonnage enregistré que les capteurs Android ; la présence étalonnée et les gestes deviennent disponibles après une configuration réussie. Un utilisateur a confirmé que gpio18 vaut **0 loin, 1 proche** ; la configuration guidée mesure les extrémités plutôt que de supposer une polarité. Lumière ambiante, température et humidité apparaissent via `SensorManager` comme prévu.
+Le profil S9E déclare `sensors.proximity_gpio: 18`. L’auxiliaire root garde le descripteur de valeur ouvert et transmet immédiatement les changements si le noyau prend en charge les fronts GPIO. Sinon, il relit le même descripteur deux fois par seconde. La perte du descripteur est signalée explicitement : Home Assistant affiche alors le capteur indisponible jusqu’à ce que le flux rétabli fournisse sa valeur actuelle. Le signal utilise la même configuration guidée et le même étalonnage enregistré que les capteurs Android. La présence étalonnée et les gestes deviennent disponibles après une configuration réussie. Un utilisateur a confirmé que GPIO 18 vaut **0 loin, 1 proche**, et la configuration guidée mesure les extrémités. La lumière ambiante utilise `SensorManager`. Dans le profil intégré, la température et l’humidité de la pièce utilisent la voie directe du capteur I²C de l’auxiliaire root.
 
 ## Résumé du modèle d’accès
 
 - **Relais :** `switch.<panel>_relay1` et `switch.<panel>_relay2` via la classe sysfs relais (root) ; `strelay` et `st_relay` sont tous deux sondés.
-- **Boutons :** `event.<panel>_button` (`KEYCODE_F1` à `KEYCODE_F4`), accès applicatif direct via l’accessibilité.
+- **Boutons :** `event.<panel>_button` avec `KEYCODE_F1` à `KEYCODE_F4` et les événements `_RELEASED` correspondants via l’auxiliaire root.
 - **LED des boutons :** `light.<panel>_button_led1` à `light.<panel>_button_led4` via `su` (GPIO 147 à 150, exportés à la demande).
-- **Proximité :** `binary_sensor.<panel>_proximity` étalonné et `sensor.<panel>_proximity_level` normalisé à partir du flux d’événements `gpio18` maintenu par l’auxiliaire root. Le capteur de proximité `SensorManager` s’enregistre mais ne se déclenche jamais ; il est donc contourné.
-- **Lumière :** `sensor.<panel>_illuminance` via `SensorManager`, qui **fonctionne**.
+- **Proximité :** `binary_sensor.<panel>_proximity` étalonné et `sensor.<panel>_proximity_level` normalisé à partir du flux d’événements `gpio18` maintenu par l’auxiliaire root.
+- **Lumière :** `sensor.<panel>_illuminance` via `SensorManager`, dont le fonctionnement a été signalé.
+- **Température et humidité de la pièce :** lues par l’auxiliaire root via la voie I²C directe du profil.
+- **Extinction de l’écran :** le profil intégré sélectionne `su-blpower` pour éteindre le rétroéclairage tout en laissant Android interactif. L’application essaie d’abord l’auxiliaire root et peut utiliser le `su` applicatif si l’auxiliaire ne répond pas.
 
 ## Sources
 
