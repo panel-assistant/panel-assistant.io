@@ -76,7 +76,7 @@ microWakeWord 是 Kevin Ahrendt 開發的獨立開放原始碼專案，採用 Ap
 
 這個方法會從 `.tflite` 檔名產生 ID。面板會去掉副檔名並轉成小寫，把每一組不屬於 a–z 或 0–9 的字元換成底線，去除開頭與結尾的底線，使用最多 64 個字元。ID 必須以字母開頭，且不能使用隨附模型的 ID。成功匯入同一 ID 的模型會取代該面板上先前匯入的副本。
 
-在面板本機匯入後，即可選用該喚醒詞。請在**喚醒詞**（<span lang="en">**Wake words**</span>）勾選它，並在**喚醒詞管線**（<span lang="en">**Wake word pipelines**</span>）選擇管線。Home Assistant 收到面板更新後的 Assist 衛星設定時，該模型也會出現在該衛星的喚醒詞選單中。
+在面板本機匯入後，即可選用該喚醒詞。請在**喚醒詞**（<span lang="en">**Wake words**</span>）勾選它，並在**喚醒詞管線**（<span lang="en">**Wake word pipelines**</span>）選擇管線。Home Assistant 收到面板更新後的語音設定時，也會在該面板 Assist 實體的喚醒詞選單中顯示此模型。
 
 <a id="on-several-panels"></a>
 

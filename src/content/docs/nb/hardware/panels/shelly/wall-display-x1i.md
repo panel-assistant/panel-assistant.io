@@ -15,8 +15,12 @@ evidence: [firmware, documented, platform]
 sidebar:
   label: Wall Display X1i
   order: 3
-sourceCommit: e0363f58e1f5d1e1ef290e2bc3b240e3a89b015c
+sourceCommit: d065bdd77558dea8c6c28cb09dddd98e83118cf7
 ---
+
+:::danger[Behold fastvare 2.8.5 eller eldre]
+**Ikke oppgrader din Shelly Wall Display X1i til fastvare 2.8.6 eller 2.8.7 før kompatibiliteten er verifisert.** I fastvare 2.8.6 og 2.8.7 er kontrollen som kunne unnta enkelte modeller fra enhetseierens låsing av startappen, fjernet. I stedet er det lagt til overvåking av `ACTION_PREFERRED_ACTIVITY_CHANGED`. Hver gang Stargates hovedaktivitet kjører eller HOME-appen endres, setter overvåkingen uten vilkår Shellys Stargate tilbake som vedvarende foretrukket HOME-app. Fastvare 2.8.6 fjerner også **Uninstall all updates**. Se [fastvareadvarselen for modellserien](/nb/hardware/panels/shelly/#current-firmware-and-compatibility).
+:::
 
 :::note
 **Ingen enheter av denne modellen er testet.** På [seriesiden for Wall Display](/nb/hardware/panels/shelly/) finner du kilder, OTA-mekanismen for fastvare, tilgangsmåten og sikkerhetsmerknadene som gjelder hele serien.

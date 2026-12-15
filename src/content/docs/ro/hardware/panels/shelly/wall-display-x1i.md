@@ -15,8 +15,12 @@ evidence: [firmware, documented, platform]
 sidebar:
   label: Wall Display X1i
   order: 3
-sourceCommit: e0363f58e1f5d1e1ef290e2bc3b240e3a89b015c
+sourceCommit: d065bdd77558dea8c6c28cb09dddd98e83118cf7
 ---
+
+:::danger[Păstrează firmware-ul 2.8.5 sau o versiune anterioară]
+**Nu actualiza panoul Shelly Wall Display X1i la firmware-ul 2.8.6 ori 2.8.7 până la confirmarea compatibilității acestor versiuni.** Firmware-ul 2.8.6 elimină excepția în funcție de model de la blocarea impusă prin rolul Device Owner și adaugă un mecanism de supraveghere pentru `ACTION_PREFERRED_ACTIVITY_CHANGED`. Ori de câte ori rulează activitatea principală Stargate sau se schimbă aplicația HOME, mecanismul impune din nou, necondiționat, lansatorul Stargate al Shelly ca aplicație HOME preferată permanent. Firmware-ul 2.8.7 păstrează această blocare. Firmware-ul 2.8.6 elimină și opțiunea **Uninstall all updates**. Vezi [avertismentul privind firmware-ul familiei](/ro/hardware/panels/shelly/#current-firmware-and-compatibility).
+:::
 
 :::note
 **Nu a fost testat niciun exemplar al acestui model.** Vezi [pagina familiei Wall Display](/ro/hardware/panels/shelly/) pentru surse, mecanismul de actualizare OTA a firmware-ului, modul de acces și observațiile despre securitate comune întregii game.

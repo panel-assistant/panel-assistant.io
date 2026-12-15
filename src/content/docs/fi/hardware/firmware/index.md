@@ -4,7 +4,7 @@ description: Selaa luetteloituja Sonoffin, Shellyn ja Meta Portalin laiteohjelmi
 sidebar:
   label: Yleiskatsaus
   order: 0
-sourceCommit: 0e4a4f53bbbf411d2d2bf33d4075cdfe59fa633e
+sourceCommit: d065bdd77558dea8c6c28cb09dddd98e83118cf7
 ---
 
 Seinäpaneelien valmistajat julkaisevat laiteohjelmistoistaan hyvin vähän tietoa. Latausosoitteita ei luetella julkisesti, ne muuttuvat ilman ilmoitusta ja katoavat uuden version ilmestyessä, ja julkaisutiedot puuttuvat usein. Laiteohjelmistoluettelo kirjaa löydetyt tiedot, jotta tunnettu koontiversio voidaan yhä paikantaa, varmentaa ja arkistoiduissa tapauksissa palauttaa senkin jälkeen, kun valmistaja poistaa sen.
@@ -22,6 +22,10 @@ Luettelossa ovat vain löydetyt koontiversiot. Puuttuva merkintä ei osoita, jul
 <a id="firmware-by-vendor"></a>
 
 ## Laiteohjelmistot valmistajittain
+
+:::danger[Shelly Wall Display – pysy laiteohjelmistoversiossa 2.8.5 tai sitä vanhemmassa]
+**Älä päivitä uudempia Shelly Wall Display -malleja (X2i, XL, X1i, U1 tai D1) laiteohjelmistoversioon 2.8.6 tai 2.8.7 ennen kuin yhteensopivuus on varmennettu.** Laiteohjelmistoversio 2.8.6 poistaa tarkistuksen, jolla tietyt mallit voitiin ohittaa, kun laitteen omistaja lukitsi aloitussovelluksen. Se myös lisää `ACTION_PREFERRED_ACTIVITY_CHANGED`-tapahtuman valvonnan. Aina kun Stargaten pääaktiviteetti suoritetaan tai HOME-sovellus vaihtuu, valvonta asettaa Shellyn Stargaten ehdoitta uudelleen pysyvästi ensisijaiseksi HOME-sovellukseksi kaikissa malleissa. Laiteohjelmistoversio 2.8.6 poistaa myös toiminnon **Uninstall all updates**. Sama lukitus säilyy laiteohjelmistoversiossa 2.8.7. Katso [Shelly Wall Displayn laiteohjelmistovaroitus](/fi/hardware/panels/shelly/#current-firmware-and-compatibility).
+:::
 
 - [Sonoff NSPanel Pro](/fi/hardware/firmware/nspanel-pro/): CoolKit-CDN:n osoiterakenne, osoitteen varmentaminen, päivityspolku ja laitteistolla vahvistettu asennusmenettely. Sen [86P- ja 120P-koontiversiot](/fi/hardware/firmware/builds/) luetellaan erikseen.
 - Shelly Wall Display: OTA-haarat, päivitysrajapinnat ja tiedostomuoto on kuvattu [Shelly Wall Display -tuoteperheen sivulla](/fi/hardware/panels/shelly/#firmware-ota-mechanism). [Koontiversioluettelo](/fi/hardware/firmware/builds/) yhdistää yhteiset OTA-haarat kuhunkin dokumentoituun malliin.

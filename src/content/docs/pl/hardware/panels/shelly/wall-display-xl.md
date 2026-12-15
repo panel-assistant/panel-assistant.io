@@ -17,6 +17,10 @@ sidebar:
 sourceCommit: 2ef99e6f646c9c16596e51ebee3c239cce4ec471
 ---
 
+:::danger[Pozostań przy firmware 2.8.5 lub starszym]
+**Nie aktualizuj panelu Shelly Wall Display XL do firmware 2.8.6 ani 2.8.7, dopóki zgodność tych wersji nie zostanie potwierdzona.** Firmware 2.8.6 usuwa wyjątek zależny od modelu w blokadzie nakładanej przez właściciela urządzenia i dodaje mechanizm nadzorujący `ACTION_PREFERRED_ACTIVITY_CHANGED`. Za każdym razem, gdy uruchamia się główna aktywność Stargate lub zmienia się aplikacja HOME, mechanizm bezwarunkowo ustawia launcher Stargate firmy Shelly ponownie jako trwale preferowaną aplikację HOME. Firmware 2.8.7 zachowuje tę blokadę. Firmware 2.8.6 usuwa też opcję **Odinstaluj wszystkie aktualizacje**. Zobacz [ostrzeżenie dotyczące firmware tej rodziny](/pl/hardware/panels/shelly/#current-firmware-and-compatibility).
+:::
+
 :::note
 **Nie przetestowano żadnego egzemplarza tego modelu.** [Strona rodziny Wall Display](/pl/hardware/panels/shelly/) opisuje źródła informacji, mechanizm OTA firmware, model dostępu i uwagi dotyczące bezpieczeństwa wspólne dla całej rodziny.
 :::

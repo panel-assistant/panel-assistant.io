@@ -15,8 +15,12 @@ evidence: [bench, mostly-open, firmware, documented]
 sidebar:
   label: Wall Display X2i
   order: 4
-sourceCommit: 0e4a4f53bbbf411d2d2bf33d4075cdfe59fa633e
+sourceCommit: d065bdd77558dea8c6c28cb09dddd98e83118cf7
 ---
+
+:::danger[请停留在固件 2.8.5 或更早版本]
+**在兼容性验证完成前，请勿将 Shelly Wall Display X2i 升级至固件 2.8.6 或 2.8.7。** 固件 2.8.6 和 2.8.7 移除了允许特定型号跳过设备所有者锁定的检查，并新增 `ACTION_PREFERRED_ACTIVITY_CHANGED` 监视机制。每当 Stargate 的主 Activity 运行或 HOME 应用发生变更，该机制都会以设备所有者权限，无条件将 Shelly 的 Stargate 启动器重新设为持久首选 HOME 应用。固件 2.8.6 还移除了 **Uninstall all updates**（卸载所有更新）选项，因此升级后无法通过设置回退。请参阅[系列固件公告](/zh-hans/hardware/panels/shelly/#当前固件与兼容性)。
+:::
 
 :::note
 **这是唯一经过实机检查的 Shelly Wall Display。** 早期测量来自一台零售设备，先后运行出厂固件 2.5.4 和 2.7.4。在 1.0 版本开发期间，又在 2.8.2、2.8.3、2.8.4 和 2.8.5 上检查了部分操作；[固件部分](#firmware-and-why-the-shipped-version-matters)说明了验证范围。规格表综合了这些测量和 Shelly 的产品资料。从 X2i 了解到的 Shelly 固件行为也用于支持 [X1i](/zh-hans/hardware/panels/shelly/wall-display-x1i/) 和 [XL](/zh-hans/hardware/panels/shelly/wall-display-xl/)，详见[系列页面](/zh-hans/hardware/panels/shelly/#x2i-对系列其他型号的意义)；本页的硬件细节仅属于 X2i。
@@ -155,7 +159,7 @@ X2i 电源底座提供 `/sys/class/strelay/relay1` 和 `relay2`，权限为所�
 
 这些测试仅覆盖所列操作；屏幕控制修复已随 1.0 发布。它们不能证明与任一固件完全兼容。实际手指触摸，以及成对的远近接近感应和环境光测量仍待验证。接近感应驱动运行正常，但仍需校准。更新后报告问题时，请提供固件版本。
 
-从 **2.8.0** 起，新型号提供 <span lang="en">**Uninstall all updates**</span>（卸载所有更新），可回到出厂的厂商应用版本。此设备出厂为 2.5.4，早于 2.6.2，因此 Shelly 表示该操作还会恢复出厂默认值。请先分别备份 Panel Assistant 和 Shelly 设置；两者都不是完整 Android 恢复镜像。该操作是否会保留 Panel Assistant 尚未验证。准确限制见[系列恢复说明](/zh-hans/hardware/panels/shelly/#恢复出厂时的版本)。
+在 **2.8.0** 至 **2.8.5** 中，新型号提供 <span lang="en">**Uninstall all updates**</span>（卸载所有更新），可回到出厂的厂商应用版本。**固件 2.8.6 移除了此选项**，并在所有型号上加入设备所有者对 HOME 的无条件锁定，2.8.7 沿用这一机制。在 2.8.6 及更高版本完成兼容性验证前，请将 X2i 保留在 **2.8.5 或更早版本**。此设备出厂为 2.5.4，早于 2.6.2，因此 Shelly 表示该操作还会恢复出厂默认值。请先分别备份 Panel Assistant 和 Shelly 设置；两者都不是完整 Android 恢复镜像。该操作是否会保留 Panel Assistant 尚未验证。准确限制见[系列恢复说明](/zh-hans/hardware/panels/shelly/#恢复出厂时的版本)。
 
 OTA 端点和固件版本历史见 [Wall Display 系列页面](/zh-hans/hardware/panels/shelly/)，更新分支为 `WallDisplayV2`。
 

@@ -1,7 +1,7 @@
 ---
 title: Shelly Wall Display XL
 description: Hårdvarufakta om Shelly Wall Display XL, en panel på 10,1 tum med RK3566 och Android 11, med kodnamnet Blake.
-sourceCommit: e0363f58e1f5d1e1ef290e2bc3b240e3a89b015c
+sourceCommit: d065bdd77558dea8c6c28cb09dddd98e83118cf7
 vendor: Shelly
 model: Wall Display XL
 soc: RK3566
@@ -17,6 +17,10 @@ sidebar:
   label: Wall Display XL
   order: 5
 ---
+
+:::danger[Behåll firmware 2.8.5 eller äldre]
+**Uppgradera inte din Shelly Wall Display XL till firmware 2.8.6 eller 2.8.7 förrän kompatibiliteten har verifierats.** I firmware 2.8.6 och 2.8.7 finns inte längre kontrollen som gjorde det möjligt att undanta enskilda modeller från enhetsägarens låsning av startappen. I stället finns en bevakare för `ACTION_PREFERRED_ACTIVITY_CHANGED`. Varje gång Stargates huvudaktivitet körs eller HOME-appen ändras återställer bevakaren ovillkorligen Shellys Stargate som beständig föredragen HOME-app. Firmware 2.8.6 tar också bort **Uninstall all updates**. Se [modellfamiljens firmwarevarning](/sv/hardware/panels/shelly/#current-firmware-and-compatibility).
+:::
 
 :::note
 **Ägare har lämnat diagnostik och rådata för inmatningshändelser i [supportärendet för XL](https://github.com/panel-assistant/android/issues/165).** Uppgifterna fastställer hårdvarans identifierare och händelsekoderna nedan. Panel Assistants knapphantering, väckning vid närhet och relästyrning behöver fortfarande verifieras på en XL. På [seriesidan för Wall Display](/sv/hardware/panels/shelly/) finns källor och gemensamma uppgifter om OTA-uppdateringar, åtkomst och säkerhet.

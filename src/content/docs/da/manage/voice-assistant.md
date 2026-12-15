@@ -1,9 +1,9 @@
 ---
 title: Stemmeassistent
-description: Brug panelets mikrofon som Assist-satellit i Home Assistant. Vælg aktiveringsord og Assist-pipelines, afspil meddelelser, og løs problemer.
+description: Brug panelets mikrofon som stemmeassistent for Assist i Home Assistant. Vælg aktiveringsord og Assist-pipelines, afspil meddelelser, og løs problemer.
 ---
 
-Et panel med mikrofon kan fungere som [Assist-satellit](https://www.home-assistant.io/voice_control/) for Home Assistant. Panelet lytter efter et aktiveringsord, sender din kommando til Home Assistant og afspiller svaret i panelets højttaler. Du skal ikke tilføje en separat enhed. Satellitten er entiteten `assist_satellite.<panel>` på panelets eksisterende enhed i Home Assistant, og lyden sendes via den forbindelse, panelet allerede bruger.
+Et panel med mikrofon kan fungere som stemmeassistent for [Assist](https://www.home-assistant.io/voice_control/) i Home Assistant. Panelet lytter efter et aktiveringsord, sender din kommando til Home Assistant og afspiller svaret i panelets højttaler. Du skal ikke tilføje en separat enhed. Stemmeassistenten er entiteten `assist_satellite.<panel>` på panelets eksisterende enhed i Home Assistant, og lyden sendes via den forbindelse, panelet allerede bruger.
 
 :::note
 Kortet **Stemme** vises, når enhedsprofilen angiver, at der er en mikrofon, eller når Android melder om en indbygget mikrofon på et panel, hvor profilen ikke angiver det. En mikrofon, der endnu ikke er verificeret, skal bestå panelets optagekontrol, før panelet begynder at lytte. Hvis profilen udtrykkeligt angiver, at der ikke er nogen mikrofon, vises kortet ikke.
@@ -22,7 +22,7 @@ På en ny installation er stemmeassistenten slået til som standard, når panele
 
 I panelapp 1.0.7 vises de engelske navne <span lang="en">**Configure**, **Voice**, **Voice assistant**, **Wake words**, **Wake word pipelines**</span>.
 
-Når stemmeassistenten er slået fra, frigiver den sin adgang til mikrofonen. Når et tilsluttet, kompatibelt panel melder, at stemmeassistenten er slået fra, deaktiverer Panel Assistant-integrationen panelets Assist-satellitentitet i Home Assistant. Andre aktive funktioner kan stadig bruge mikrofonen, f.eks. kameraets rumlyd.
+Når stemmeassistenten er slået fra, frigiver den sin adgang til mikrofonen. Når et tilsluttet, kompatibelt panel melder, at stemmeassistenten er slået fra, deaktiverer Panel Assistant-integrationen panelets Assist-entitet i Home Assistant. Andre aktive funktioner kan stadig bruge mikrofonen, f.eks. kameraets rumlyd.
 
 <a id="wake-words-and-pipelines"></a>
 
@@ -30,7 +30,7 @@ Når stemmeassistenten er slået fra, frigiver den sin adgang til mikrofonen. N�
 
 Panelet leveres med fire aktiveringsord, **Okay Nabu**, **Hey Jarvis**, **Hey Mycroft** og **Alexa**. Flere ord kan være aktive samtidig, og hvert ord kan bruge sin egen Assist-pipeline. Det gør det muligt at svare på forskellige sprog eller bruge forskellige samtaleagenter. Hvis du lader et ord stå på standardvalget, bruger det den pipeline, Home Assistant til enhver tid foretrækker. Sletter du en tildelt pipeline, bruger ordet også den foretrukne pipeline.
 
-Du kan også ændre de aktive aktiveringsord i Home Assistant. Satellittens egne indstillinger under **Indstillinger → Stemmeassistenter** eller på panelets enhedsside viser den samme liste og gemmer ændringerne på panelet. På panelets side **Konfigurér** vælger du, hvilken pipeline hvert ord bruger.
+Du kan også ændre de aktive aktiveringsord i Home Assistant. Assist-entitetens egne indstillinger under **Indstillinger → Stemmeassistenter** eller på panelets enhedsside viser den samme liste og gemmer ændringerne på panelet. På panelets side **Konfigurér** vælger du, hvilken pipeline hvert ord bruger.
 
 Panelet genkender selv aktiveringsordene lokalt. Det sender først lyd til Home Assistant, når det har hørt et aktiveringsord, og kun mens tale-til-tekst stadig modtager din kommando. Overførslen stopper, så snart Home Assistant melder, at kommandoen er afsluttet.
 
@@ -54,7 +54,7 @@ Når stemmeassistenten er slået til, kan en automatisering eller et script brug
 
 ## Flere assistenter i samme rum
 
-Hvis to satellitter på samme Home Assistant-instans hører det samme aktiveringsord med højst to sekunders mellemrum, undertrykker Home Assistant det ene svar, så kun én satellit svarer. Det gælder alle satellitter på instansen, også i forskellige områder i Home Assistant. Det gælder derfor også et panel og en anden satellit, du allerede har. Giv dem forskellige aktiveringsord, hvis du vil vælge, hvilken enhed der svarer i et fælles rum.
+Hvis to enheder rapporterer det samme aktiveringsord til Assist på samme Home Assistant-instans med højst to sekunders mellemrum, ignorerer Assist den anden rapport. Det gælder også, hvis enhederne er i forskellige områder. Giv dem forskellige aktiveringsord for at vælge, hvilken enhed der svarer.
 
 <a id="the-dashboards-own-assist-button"></a>
 
@@ -86,4 +86,4 @@ I panelapp 1.0.7 hedder indstillingerne <span lang="en">**Wake sensitivity**, **
 
 **Panelet reagerer, men forstår ikke kommandoen.** Skru lidt op for **Mikrofonforstærkning (dB)**, og prøv igen. Det påvirker kun den lyd, der sendes til transskription, og gør derfor ikke i sig selv panelet mere følsomt over for aktiveringsordet. Hvis du træner dit eget aktiveringsord, kan du se resultatet for næsten-træffere i panelets log. Scoren viser, hvor tæt genkendelsen var på tærsklen. Se [egne aktiveringsord](/da/manage/custom-wake-words/#testing-and-tuning).
 
-**Satellitentiteten er utilgængelig eller deaktiveret.** Kontrollér, at panelet er tilsluttet Home Assistant, og at **Stemmeassistent** er slået til. Når både panelappen og integrationen er på version 1.0.0 eller nyere, kan du genaktivere Assist-satellitentiteten i Home Assistant og dermed slå stemmeassistenten til på et tilsluttet, kompatibelt panel. Det virker, hvis integrationen deaktiverede entiteten, fordi stemmeassistenten var slået fra. Du kan også slå **Stemmeassistent** til på panelets side **Konfigurér**, hvis indstillingen vises.
+**Assist-entiteten er utilgængelig eller deaktiveret.** Kontrollér, at panelet er tilsluttet Home Assistant, og at **Stemmeassistent** er slået til. Når både panelappen og integrationen er på version 1.0.0 eller nyere, kan du genaktivere Assist-entiteten i Home Assistant og dermed slå stemmeassistenten til på et tilsluttet, kompatibelt panel. Det virker, hvis integrationen deaktiverede entiteten, fordi stemmeassistenten var slået fra. Du kan også slå **Stemmeassistent** til på panelets side **Konfigurér**, hvis indstillingen vises.

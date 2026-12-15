@@ -4,7 +4,7 @@ description: Răsfoiți versiunile de firmware Sonoff, Shelly și Meta Portal in
 sidebar:
   label: Prezentare generală
   order: 0
-sourceCommit: 0e4a4f53bbbf411d2d2bf33d4075cdfe59fa633e
+sourceCommit: d065bdd77558dea8c6c28cb09dddd98e83118cf7
 ---
 
 Producătorii de panouri de perete publică foarte puține informații despre firmware. Adresele de descărcare nu sunt listate public, se schimbă fără notificare și dispar când apare o versiune nouă, iar notele de lansare lipsesc adesea. Indexul firmware consemnează ce s-a găsit, astfel încât o versiune cunoscută să poată fi în continuare localizată, verificată și, dacă a fost arhivată, recuperată după ce producătorul o elimină.
@@ -22,6 +22,10 @@ Indexul enumeră numai versiunile care au fost găsite. Absența unei intrări n
 <span id="firmware-by-vendor"></span>
 
 ## Firmware după producător
+
+:::danger[Shelly Wall Display: păstrează firmware-ul 2.8.5 sau o versiune anterioară]
+**Nu actualiza modelele moderne Shelly Wall Display (X2i, XL, X1i, U1 sau D1) la firmware-ul 2.8.6 ori 2.8.7 până la confirmarea compatibilității acestor versiuni.** Firmware-ul 2.8.6 elimină excepția în funcție de model de la blocarea impusă prin rolul Device Owner și adaugă un mecanism de supraveghere pentru `ACTION_PREFERRED_ACTIVITY_CHANGED`. Ori de câte ori rulează activitatea principală Stargate sau se schimbă aplicația HOME, mecanismul impune din nou, necondiționat, lansatorul Stargate al Shelly ca aplicație HOME preferată permanent pe toate modelele. Firmware-ul 2.8.6 elimină și opțiunea **Uninstall all updates**. Firmware-ul 2.8.7 păstrează această blocare. Vezi [avertismentul privind firmware-ul Shelly Wall Display](/ro/hardware/panels/shelly/#current-firmware-and-compatibility).
+:::
 
 - [Sonoff NSPanel Pro](/ro/hardware/firmware/nspanel-pro/): structura adreselor CDN CoolKit, verificarea unei adrese, calea de actualizare și procedura de rescriere verificată pe hardware. Versiunile pentru [86P și 120P](/ro/hardware/firmware/builds/) sunt enumerate separat.
 - Shelly Wall Display: canalele OTA, punctele de acces pentru actualizări și formatul fișierelor sunt descrise pe [pagina familiei Shelly Wall Display](/ro/hardware/panels/shelly/#firmware-ota-mechanism). [Indexul versiunilor](/ro/hardware/firmware/builds/) asociază canalele OTA comune fiecărui model documentat.

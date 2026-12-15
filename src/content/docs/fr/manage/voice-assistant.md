@@ -1,10 +1,10 @@
 ---
 title: Assistant vocal
-description: Utiliser le microphone d’un panneau comme satellite Home Assistant Assist, avec mots de réveil, pipelines, annonces et dépannage.
+description: Utiliser le microphone d’un panneau comme assistant vocal pour Assist dans Home Assistant, avec mots de réveil, pipelines, annonces et dépannage.
 sourceCommit: 1969c9acf0faa42c05410c5b96af34f9e6b10eb4
 ---
 
-Un panneau doté d’un microphone peut servir de [satellite Assist](https://www.home-assistant.io/voice_control/) Home Assistant. Il écoute un mot de réveil, transmet votre commande à Home Assistant et énonce la réponse par le haut-parleur du panneau. Aucun appareil distinct n’est à ajouter : le satellite est une entité `assist_satellite.<panel>` sur l’appareil Home Assistant existant du panneau, et l’audio emprunte la connexion déjà utilisée par le panneau.
+Un panneau doté d’un microphone peut servir d’assistant vocal pour [Assist](https://www.home-assistant.io/voice_control/) dans Home Assistant. Il écoute un mot de réveil, transmet votre commande à Home Assistant et énonce la réponse par le haut-parleur du panneau. Aucun appareil distinct n’est à ajouter : l’assistant vocal est une entité `assist_satellite.<panel>` sur l’appareil Home Assistant existant du panneau, et l’audio emprunte la connexion déjà utilisée par le panneau.
 
 :::note
 La carte Voix est proposée lorsque le profil de l’appareil déclare un microphone, ou lorsqu’Android signale un microphone intégré sur un panneau dont le profil ne le précise pas. Un microphone non vérifié doit réussir le contrôle de capture du panneau avant le début de l’écoute. Un profil déclarant explicitement l’absence de microphone ne propose pas Voix.
@@ -19,13 +19,13 @@ La voix est activée par défaut sur une nouvelle installation lorsque le profil
 3. Cochez chaque mot que le panneau doit écouter sous **Mots d’activation**.
 4. Sous **Pipelines des mots d’activation**, choisissez le pipeline Assist à utiliser pour chaque mot coché.
 
-Lorsque l’assistant vocal est désactivé, ses réservations du microphone sont libérées. Lorsqu’un panneau connecté et compatible signale que l’assistant vocal est désactivé, l’intégration Panel Assistant désactive l’entité satellite Assist de ce panneau dans Home Assistant. Une autre fonction activée, comme l’audio de la pièce pour la caméra, peut toujours utiliser le microphone.
+Lorsque l’assistant vocal est désactivé, ses réservations du microphone sont libérées. Lorsqu’un panneau connecté et compatible signale que l’assistant vocal est désactivé, l’intégration Panel Assistant désactive l’entité Assist de ce panneau dans Home Assistant. Une autre fonction activée, comme l’audio de la pièce pour la caméra, peut toujours utiliser le microphone.
 
 ## Mots de réveil et pipelines
 
 Le panneau intègre quatre mots de réveil : **Okay Nabu**, **Hey Jarvis**, **Hey Mycroft** et **Alexa**. Plusieurs peuvent être actifs simultanément, chacun associé à un pipeline Assist différent : un mot peut ainsi répondre dans une autre langue ou transmettre la commande à un autre agent de conversation. Laisser le réglage par défaut d’un mot utilise le pipeline actuellement préféré par Home Assistant. Si un pipeline affecté est supprimé ultérieurement, le mot de réveil revient aussi au pipeline préféré.
 
-Vous pouvez également changer les mots de réveil actifs depuis Home Assistant : les réglages du satellite, sous **Paramètres > Assistants vocaux** ou sur la page de l’appareil du panneau, affichent la même liste et transmettent les modifications au panneau. Le pipeline de chaque mot de réveil se règle sur la page Configurer du panneau.
+Vous pouvez également changer les mots de réveil actifs depuis Home Assistant : les réglages de l’entité Assist, sous **Paramètres > Assistants vocaux** ou sur la page de l’appareil du panneau, affichent la même liste et transmettent les modifications au panneau. Le pipeline de chaque mot de réveil se règle sur la page Configurer du panneau.
 
 La détection du mot de réveil s’exécute sur le panneau, et non dans le cloud ou sur votre serveur Home Assistant. Le panneau commence à envoyer de l’audio à Home Assistant uniquement après avoir entendu un mot de réveil, et seulement tant que la reconnaissance vocale reçoit encore votre commande ; l’envoi cesse dès que Home Assistant signale la fin de la commande.
 
@@ -43,7 +43,7 @@ Une fois l’assistant vocal activé, `assist_satellite.announce` énonce un mes
 
 ## Plusieurs assistants dans une même pièce
 
-Si deux satellites d’une même instance Home Assistant entendent la même phrase de réveil à moins de deux secondes d’intervalle, Home Assistant supprime le doublon afin qu’un seul réponde. Cela s’applique à tous les satellites de cette instance Home Assistant, et non seulement aux panneaux d’une même zone Home Assistant : cela couvre donc aussi un panneau et tout autre satellite que vous possédez déjà. Pour choisir quel appareil répond dans une pièce partagée, attribuez-leur des mots de réveil différents.
+Si deux appareils signalent le même mot de réveil à Assist sur la même instance Home Assistant dans un intervalle de deux secondes, Assist ignore le second signalement. Cela vaut même si les appareils se trouvent dans des zones différentes. Attribuez-leur des mots de réveil différents pour choisir à la voix lequel répond.
 
 <a id="the-dashboards-own-assist-button"></a>
 
@@ -69,4 +69,4 @@ La carte Voix propose quelques options de réglage en plus de la liste des mots 
 
 **Il se réveille mais ne comprend pas la commande.** Augmentez légèrement le **Gain du microphone (dB)** et réessayez ; cela n’affecte que l’audio envoyé pour transcription et ne facilite donc pas à lui seul le réveil du panneau. Si vous entraînez votre propre mot de réveil, le journal du panneau enregistre aussi les détections proches du seuil avec leur score : c’est le moyen le plus direct de savoir si un mot manqué était proche du seuil ou très loin. Voir [Mots de réveil personnalisés](/fr/manage/custom-wake-words/#tests-et-réglages).
 
-**L’entité satellite est indisponible ou désactivée.** Vérifiez que le panneau est connecté à Home Assistant et que **Assistant vocal** est activé. À partir de la version 1.0.0 de l’application du panneau et de l’intégration, réactiver l’entité satellite Assist dans Home Assistant peut réactiver l’assistant vocal sur un panneau connecté et compatible. Cela fonctionne lorsque l’intégration a désactivé l’entité parce que l’assistant vocal était désactivé. Vous pouvez aussi activer **Assistant vocal** depuis la page **Configurer** du panneau si l’option y est disponible.
+**L’entité Assist est indisponible ou désactivée.** Vérifiez que le panneau est connecté à Home Assistant et que **Assistant vocal** est activé. À partir de la version 1.0.0 de l’application du panneau et de l’intégration, réactiver l’entité Assist dans Home Assistant peut réactiver l’assistant vocal sur un panneau connecté et compatible. Cela fonctionne lorsque l’intégration a désactivé l’entité parce que l’assistant vocal était désactivé. Vous pouvez aussi activer **Assistant vocal** depuis la page **Configurer** du panneau si l’option y est disponible.

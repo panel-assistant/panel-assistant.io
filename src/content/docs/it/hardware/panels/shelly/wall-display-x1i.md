@@ -17,6 +17,10 @@ sidebar:
 sourceCommit: 2ef99e6f646c9c16596e51ebee3c239cce4ec471
 ---
 
+:::danger[Mantieni il firmware alla versione 2.8.5 o precedente]
+**Non aggiornare il tuo Shelly Wall Display X1i al firmware 2.8.6 o 2.8.7 finché non ne sarà verificata la compatibilità.** Il firmware 2.8.6 elimina l’eccezione per modello al blocco imposto dal proprietario del dispositivo e aggiunge un watchdog per `ACTION_PREFERRED_ACTIVITY_CHANGED`. Ogni volta che viene eseguita l’attività principale di Stargate o cambia l’app HOME, il watchdog imposta di nuovo incondizionatamente il launcher Stargate di Shelly come app HOME preferita permanente. Lo stesso vale per il firmware 2.8.7. Viene rimossa anche l’opzione **Disinstalla tutti gli aggiornamenti**. Vedi [avviso sul firmware della gamma Shelly Wall Display](/it/hardware/panels/shelly/#firmware-attuale-e-compatibilità).
+:::
+
 :::note
 **Nessuna unità di questo modello è stata testata.** Vedi la [pagina della famiglia Wall Display](/it/hardware/panels/shelly/) per le fonti, il meccanismo OTA del firmware, il modello di accesso e le note di sicurezza condivise da tutta la gamma.
 :::

@@ -1,7 +1,7 @@
 ---
 title: Firmware
 description: Consulta le build firmware di Sonoff, Shelly e Meta Portal indicizzate per modello e versione, con la disponibilità registrata e i collegamenti agli archivi.
-sourceCommit: 0e4a4f53bbbf411d2d2bf33d4075cdfe59fa633e
+sourceCommit: d065bdd77558dea8c6c28cb09dddd98e83118cf7
 sidebar:
   label: Panoramica
   order: 0
@@ -18,6 +18,10 @@ L’indice elenca solo le build che sono state trovate. Una voce mancante non pe
 :::
 
 ## Firmware per produttore
+
+:::danger[Shelly Wall Display: mantieni il firmware alla versione 2.8.5 o precedente]
+**Non aggiornare i modelli Shelly Wall Display moderni (X2i, XL, X1i, U1 o D1) al firmware 2.8.6 o 2.8.7 finché non ne sarà verificata la compatibilità.** Il firmware 2.8.6 elimina l’eccezione per modello al blocco imposto dal proprietario del dispositivo e aggiunge un watchdog per `ACTION_PREFERRED_ACTIVITY_CHANGED`. Su tutti i modelli, il watchdog imposta di nuovo incondizionatamente il launcher Stargate di Shelly come app HOME preferita permanente ogni volta che viene eseguita l’attività principale di Stargate o cambia l’app HOME. Viene rimossa anche l’opzione **Disinstalla tutti gli aggiornamenti**. Il firmware 2.8.7 mantiene lo stesso blocco. Vedi [avviso sul firmware della gamma Shelly Wall Display](/it/hardware/panels/shelly/#firmware-attuale-e-compatibilità).
+:::
 
 - [Sonoff NSPanel Pro](/it/hardware/firmware/nspanel-pro/) descrive lo schema degli URL della CDN di CoolKit, come verificare un URL, la procedura di aggiornamento e quella di flash verificata sull'hardware. Le [build per 86P e 120P](/it/hardware/firmware/builds/) sono elencate separatamente.
 - La [pagina della famiglia Shelly Wall Display](/it/hardware/panels/shelly/#meccanismo-ota-del-firmware) descrive i canali OTA, gli endpoint di aggiornamento e il formato dei file. L'[indice delle build](/it/hardware/firmware/builds/) indica quali canali OTA condivisi corrispondono a ciascun modello documentato.

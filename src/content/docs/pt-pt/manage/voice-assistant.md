@@ -1,9 +1,9 @@
 ---
 title: Assistente de voz
-description: Use o microfone do painel como satélite Assist do Home Assistant. Aprenda a configurar palavras de ativação e fluxos, fazer anúncios e resolver problemas.
+description: Use o microfone do painel para configurar um assistente de voz para o Assist do Home Assistant. Aprenda a configurar palavras de ativação e fluxos, fazer anúncios e resolver problemas.
 ---
 
-Um painel com microfone pode funcionar como [satélite Assist](https://www.home-assistant.io/voice_control/) do Home Assistant. O painel fica à escuta de uma palavra de ativação, transmite o áudio do pedido em tempo real ao Home Assistant e reproduz a resposta pelo altifalante. O satélite aparece como entidade `assist_satellite.<panel>` no dispositivo que já corresponde ao painel no Home Assistant. O áudio é transmitido pela ligação existente.
+Um painel com microfone pode funcionar como assistente de voz para o [Assist](https://www.home-assistant.io/voice_control/) do Home Assistant. O painel fica à escuta de uma palavra de ativação, transmite o áudio do pedido em tempo real ao Home Assistant e reproduz a resposta pelo altifalante. Não é preciso adicionar um dispositivo separado. O assistente de voz aparece como entidade `assist_satellite.<panel>` no dispositivo que já corresponde ao painel no Home Assistant. O áudio é transmitido pela ligação existente.
 
 :::note
 O cartão Voz aparece quando o perfil do dispositivo declara um microfone ou quando o Android deteta um microfone integrado num painel cujo perfil não indica se tem microfone. Se o microfone ainda não tiver sido verificado, tem de passar o teste de captação do painel antes de começar a escutar. Se o perfil indicar expressamente que não há microfone, o cartão Voz não aparece.
@@ -22,7 +22,7 @@ Numa instalação nova, o assistente de voz fica ativo por predefinição se o p
 
 A aplicação do painel 1.0.x não inclui português europeu. Se usar a interface em inglês, procure os nomes entre parênteses. Os nomes em português europeu correspondem à versão preliminar 1.1.
 
-Ao desligar o assistente de voz, este liberta o acesso ao microfone. Se um painel compatível e ligado comunicar que o assistente está desligado, a integração Panel Assistant desativa a respetiva entidade de satélite Assist no Home Assistant. Outra função ativa, como o áudio ambiente da câmara, pode continuar a usar o microfone.
+Ao desligar o assistente de voz, este liberta o acesso ao microfone. Se um painel compatível e ligado comunicar que o assistente está desligado, a integração Panel Assistant desativa a respetiva entidade do Assist no Home Assistant. Outra função ativa, como o áudio ambiente da câmara, pode continuar a usar o microfone.
 
 <a id="wake-words-and-pipelines"></a>
 
@@ -30,7 +30,7 @@ Ao desligar o assistente de voz, este liberta o acesso ao microfone. Se um paine
 
 O painel inclui quatro palavras de ativação: **Okay Nabu**, **Hey Jarvis**, **Hey Mycroft** e **Alexa**. Pode ativar várias ao mesmo tempo e associar cada uma a um fluxo Assist diferente. Assim, pode obter respostas noutra língua ou usar agentes de conversação diferentes consoante a palavra que disser. Se deixar uma palavra de ativação com a opção predefinida, ela usa o fluxo que o Home Assistant prefere nesse momento. Se apagar o fluxo que lhe atribuiu, a palavra de ativação volta a usar o fluxo preferido.
 
-Também pode mudar as palavras de ativação no próprio Home Assistant. As definições do satélite, em **Configuração → Assistentes de voz** (**Settings → Voice assistants**) ou na página do dispositivo, mostram a mesma lista e enviam as alterações para o painel. O fluxo usado por cada palavra é definido na página **Configurar** do painel.
+Também pode mudar as palavras de ativação no próprio Home Assistant. As definições da entidade do Assist, em **Configuração → Assistentes de voz** (**Settings → Voice assistants**) ou na página do dispositivo, mostram a mesma lista e enviam as alterações para o painel. O fluxo usado por cada palavra é definido na página **Configurar** do painel.
 
 O painel deteta a palavra de ativação localmente, sem recorrer à nuvem nem ao servidor Home Assistant. Só começa a enviar áudio quando ouve a palavra e enquanto a transcrição de voz estiver a receber o pedido. Assim que o Home Assistant indica que o pedido terminou, o painel deixa de enviar áudio.
 
@@ -54,7 +54,7 @@ Com o assistente de voz ativo, `assist_satellite.announce` lê uma mensagem no p
 
 ## Vários assistentes na mesma divisão
 
-Se dois satélites da mesma instância do Home Assistant ouvirem a mesma palavra de ativação com uma diferença de até dois segundos, o Home Assistant suprime a duplicação para que só um responda. Isto aplica-se a todos os satélites da instância, mesmo que pertençam a áreas diferentes do Home Assistant ou que um deles não seja um painel. Para escolher qual responde numa divisão partilhada, atribua-lhes palavras de ativação diferentes.
+Se dois dispositivos comunicarem a mesma palavra de ativação ao Assist na mesma instância do Home Assistant com uma diferença de até dois segundos, o Assist ignora a segunda comunicação. Isto aplica-se mesmo que os dispositivos estejam em áreas diferentes. Para escolher por voz qual responde, atribua-lhes palavras de ativação diferentes.
 
 <a id="the-dashboards-own-assist-button"></a>
 
@@ -84,4 +84,4 @@ Para além da lista de palavras de ativação, o cartão Voz inclui as seguintes
 
 **O painel reage mas não entende o pedido.** Aumente ligeiramente o **Ganho do microfone (dB)** e volte a tentar. O ganho afeta apenas o áudio enviado para transcrição e por si só não torna a ativação mais fácil. Se estiver a treinar uma palavra de ativação, o registo do painel também inclui as tentativas que ficaram abaixo do limiar e a pontuação de cada uma. É a forma mais direta de perceber se a tentativa falhada esteve perto de ativar o assistente. Consulte [palavras de ativação personalizadas](/pt-pt/manage/custom-wake-words/#testing-and-tuning).
 
-**A entidade do satélite está indisponível ou desativada.** Confirme que o painel está ligado ao Home Assistant e que **Assistente de voz** está ativo. Se tanto a aplicação do painel como a integração estiverem na versão 1.0.0 ou posterior, reativar a entidade do satélite Assist no Home Assistant pode ligar o assistente num painel compatível e ligado. Isto funciona se a integração tiver desativado a entidade porque o assistente estava desligado. Também pode ativar **Assistente de voz** na página **Configurar** do painel, se a opção estiver disponível.
+**A entidade do Assist está indisponível ou desativada.** Confirme que o painel está ligado ao Home Assistant e que **Assistente de voz** está ativo. Se tanto a aplicação do painel como a integração estiverem na versão 1.0.0 ou posterior, reativar a entidade do Assist no Home Assistant pode ligar o assistente num painel compatível e ligado. Isto funciona se a integração tiver desativado a entidade porque o assistente estava desligado. Também pode ativar **Assistente de voz** na página **Configurar** do painel, se a opção estiver disponível.

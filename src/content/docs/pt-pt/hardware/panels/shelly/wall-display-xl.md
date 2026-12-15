@@ -15,8 +15,12 @@ evidence: [owners, firmware, documented, platform]
 sidebar:
   label: Wall Display XL
   order: 5
-sourceCommit: e0363f58e1f5d1e1ef290e2bc3b240e3a89b015c
+sourceCommit: d065bdd77558dea8c6c28cb09dddd98e83118cf7
 ---
+
+:::danger[Mantenha o firmware na versão 2.8.5 ou anterior]
+**Não atualize o Shelly Wall Display XL para o firmware 2.8.6 ou 2.8.7 até que a compatibilidade dessas versões seja validada.** As versões 2.8.6 e 2.8.7 eliminam a verificação que permitia dispensar o bloqueio imposto pelo proprietário do dispositivo conforme o modelo. Acrescentam um mecanismo de vigilância `ACTION_PREFERRED_ACTIVITY_CHANGED` que volta a fixar incondicionalmente o iniciador Stargate da Shelly como aplicação HOME preferencial persistente sempre que a atividade principal do Stargate é executada ou a aplicação HOME muda. Também eliminam a opção **Uninstall all updates** (Desinstalar todas as atualizações). Consulte o [aviso de firmware da família](/pt-pt/hardware/panels/shelly/#current-firmware-and-compatibility).
+:::
 
 :::note
 **Os proprietários forneceram diagnósticos e registos de eventos de entrada brutos no [relatório de suporte ao XL](https://github.com/panel-assistant/android/issues/165).** Esses dados confirmam os identificadores de hardware e os códigos de entrada abaixo. Ainda é preciso validar num XL o tratamento dos botões, a ativação por proximidade e a comutação do relé pelo Panel Assistant. Consulte a [página da família Wall Display](/pt-pt/hardware/panels/shelly/) para ver as fontes, o mecanismo de atualização OTA do firmware, o modelo de acesso e as notas de segurança comuns à gama.

@@ -1,9 +1,9 @@
 ---
 title: Taleassistent
-description: Bruk panelets mikrofon som Assist-satellitt i Home Assistant. Velg aktiveringsord og Assist-kjeder, spill av kunngjøringer og løs problemer.
+description: Bruk panelets mikrofon som taleassistent for Assist i Home Assistant. Velg aktiveringsord og Assist-kjeder, spill av kunngjøringer og løs problemer.
 ---
 
-Et panel med mikrofon kan fungere som [Assist-satellitt](https://www.home-assistant.io/voice_control/) for Home Assistant. Det lytter etter et aktiveringsord, sender kommandoen til Home Assistant og spiller av svaret i panelets høyttaler. Du trenger ingen egen enhet. Satellitten er entiteten `assist_satellite.<panel>` på panelets eksisterende enhet i Home Assistant, og lyden går over tilkoblingen panelet allerede bruker.
+Et panel med mikrofon kan fungere som taleassistent for [Assist](https://www.home-assistant.io/voice_control/) i Home Assistant. Det lytter etter et aktiveringsord, sender kommandoen til Home Assistant og spiller av svaret i panelets høyttaler. Du trenger ingen egen enhet. Taleassistenten er entiteten `assist_satellite.<panel>` på panelets eksisterende enhet i Home Assistant, og lyden går over tilkoblingen panelet allerede bruker.
 
 :::note
 Kortet **Stemme** vises når enhetsprofilen angir at panelet har mikrofon, eller når Android melder at panelet har innebygd mikrofon og profilen ikke angir noe. En uverifisert mikrofon må bestå panelets opptakskontroll før panelet begynner å lytte. Hvis profilen uttrykkelig angir at panelet mangler mikrofon, vises ikke kortet.
@@ -22,7 +22,7 @@ På en ny installasjon er taleassistenten på som standard når panelets enhetsp
 
 I panelapp 1.0.7 heter disse valgene <span lang="en">**Configure**, **Voice**, **Voice assistant**, **Wake words**, **Wake word pipelines**</span>.
 
-Når taleassistenten slås av, gir den fra seg tilgangen til mikrofonen. Når et tilkoblet, kompatibelt panel melder at taleassistenten er av, deaktiverer Panel Assistant-integrasjonen panelets Assist-satellittentitet i Home Assistant. Andre aktive funksjoner, for eksempel kameraets romlyd, kan fremdeles bruke mikrofonen.
+Når taleassistenten slås av, gir den fra seg tilgangen til mikrofonen. Når et tilkoblet, kompatibelt panel melder at taleassistenten er av, deaktiverer Panel Assistant-integrasjonen panelets Assist-entitet i Home Assistant. Andre aktive funksjoner, for eksempel kameraets romlyd, kan fremdeles bruke mikrofonen.
 
 <a id="wake-words-and-pipelines"></a>
 
@@ -30,7 +30,7 @@ Når taleassistenten slås av, gir den fra seg tilgangen til mikrofonen. Når et
 
 Panelet leveres med fire aktiveringsord, **Okay Nabu**, **Hey Jarvis**, **Hey Mycroft** og **Alexa**. Du kan ha flere aktive samtidig og velge en egen Assist-kjede for hvert ord. Dermed kan ordene gi svar på ulike språk eller bruke ulike samtaleagenter. Med standardvalget bruker ordet kjeden Home Assistant til enhver tid foretrekker. Hvis du sletter en kjede du har tilordnet et ord, går ordet også tilbake til den foretrukne kjeden.
 
-Du kan også endre aktive aktiveringsord i Home Assistant. Satellittens egne innstillinger under **Innstillinger → Taleassistenter** eller på panelets enhetsside viser den samme listen og lagrer endringene på panelet. Du velger hvilken kjede hvert ord skal bruke på panelets side **Konfigurer**.
+Du kan også endre aktive aktiveringsord i Home Assistant. Assist-entitetens egne innstillinger under **Innstillinger → Taleassistenter** eller på panelets enhetsside viser den samme listen og lagrer endringene på panelet. Du velger hvilken kjede hvert ord skal bruke på panelets side **Konfigurer**.
 
 Panelet gjenkjenner aktiveringsordene lokalt. Det begynner først å sende lyd til Home Assistant når det hører et aktiveringsord, og sender bare mens tale-til-tekst mottar kommandoen din. Overføringen stopper så snart Home Assistant melder at kommandoen er ferdig.
 
@@ -54,7 +54,7 @@ Når taleassistenten er på, kan en automasjon eller et skript bruke `assist_sat
 
 ## Flere assistenter i samme rom
 
-Hvis to satellitter på samme Home Assistant-instans hører det samme aktiveringsordet med høyst to sekunders mellomrom, sørger Home Assistant for at bare én av dem svarer. Dette gjelder alle satellitter på instansen, også på tvers av områder i Home Assistant. Det gjelder dermed også et panel og en annen satellitt du allerede har. Gi enhetene forskjellige aktiveringsord hvis du vil velge hvilken som svarer i et felles rom.
+Hvis to enheter melder det samme aktiveringsordet til Assist på samme Home Assistant-instans med høyst to sekunders mellomrom, ignorerer Assist den andre meldingen. Det gjelder også hvis enhetene er i forskjellige områder. Gi dem ulike aktiveringsord for å velge hvilken enhet som svarer.
 
 <a id="the-dashboards-own-assist-button"></a>
 
@@ -86,4 +86,4 @@ I panelapp 1.0.7 heter innstillingene <span lang="en">**Wake sensitivity**, **Mi
 
 **Panelet reagerer, men forstår ikke kommandoen.** Øk **Mikrofonforsterkning (dB)** litt og prøv igjen. Dette påvirker bare lyden som sendes til transkribering, så det gjør ikke panelet mer følsomt for aktiveringsordet. Hvis du trener ditt eget aktiveringsord, viser panelets logg også poengsummen for nesten-treff. Det viser hvor nær gjenkjenningen var terskelen. Se [egendefinerte aktiveringsord](/nb/manage/custom-wake-words/#testing-and-tuning).
 
-**Satellittentiteten er utilgjengelig eller deaktivert.** Sjekk at panelet er koblet til Home Assistant og at **Taleassistent** er på. Når både panelappen og integrasjonen er på versjon 1.0.0 eller nyere, kan det å aktivere Assist-satellittentiteten på nytt i Home Assistant slå på taleassistenten på et tilkoblet, kompatibelt panel. Dette virker når integrasjonen deaktiverte entiteten fordi taleassistenten var av. Du kan også slå på **Taleassistent** fra panelets side **Konfigurer** hvis valget vises.
+**Assist-entiteten er utilgjengelig eller deaktivert.** Sjekk at panelet er koblet til Home Assistant og at **Taleassistent** er på. Når både panelappen og integrasjonen er på versjon 1.0.0 eller nyere, kan det å aktivere Assist-entiteten på nytt i Home Assistant slå på taleassistenten på et tilkoblet, kompatibelt panel. Dette virker når integrasjonen deaktiverte entiteten fordi taleassistenten var av. Du kan også slå på **Taleassistent** fra panelets side **Konfigurer** hvis valget vises.

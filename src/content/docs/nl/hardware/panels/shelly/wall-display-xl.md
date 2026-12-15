@@ -17,6 +17,10 @@ sidebar:
   order: 5
 ---
 
+:::danger[Blijf op firmware 2.8.5 of eerder]
+**Werk je Shelly Wall Display XL pas bij naar firmware 2.8.6 of 2.8.7 als die versies zijn gekwalificeerd.** Firmware 2.8.6 verwijdert de uitzondering per model op de vergrendeling door de apparaateigenaar en voegt een `ACTION_PREFERRED_ACTIVITY_CHANGED`-watchdog toe. Telkens wanneer de hoofdactiviteit van Stargate wordt uitgevoerd of de HOME-app verandert, stelt de watchdog Shelly’s Stargate-launcher onvoorwaardelijk opnieuw in als permanente voorkeursapp voor HOME. Firmware 2.8.7 handhaaft deze vergrendeling. Firmware 2.8.6 verwijdert ook **Alle updates verwijderen**. Zie de [firmwarewaarschuwing voor deze productfamilie](/nl/hardware/panels/shelly/#huidige-firmware-en-compatibiliteit).
+:::
+
 :::note
 **Geen exemplaar van dit model is getest.** Zie de [Wall Display-familiepagina](/nl/hardware/panels/shelly/) voor broninformatie, het OTA-firmwaremechanisme, het toegangsmodel en beveiligingsnotities voor de hele reeks.
 :::

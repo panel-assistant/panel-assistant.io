@@ -9,6 +9,10 @@ sidebar:
 sourceCommit: 3c2d618c24d3ddd2baf1868792ee3e46ad57f8de
 ---
 
+:::danger[请停留在固件 2.8.5 或更早版本]
+**在兼容性验证完成前，请勿将 Shelly Wall Display X2i、XL、X1i、U1 或 D1 面板升级至固件 2.8.6 或 2.8.7。** 固件 2.8.6 移除了允许特定型号跳过设备所有者锁定的检查，并新增 `ACTION_PREFERRED_ACTIVITY_CHANGED` 监视机制。每当 Stargate 的主 Activity 运行或 HOME 应用发生变更，该机制都会在所有型号上无条件调用 `DevicePolicyManager.addPersistentPreferredActivity`，将 Shelly 的 Stargate 启动器重新设为 HOME 应用。固件 2.8.7 保留了这一锁定机制。固件 2.8.6 还移除了 **Uninstall all updates**（卸载所有更新）选项及其 `Shelly.UninstallAllUpdates` 调用。现代型号不允许通过 OTA 降级，因此升级后无法通过 Shelly 的设置菜单回退。请参阅[当前固件与兼容性](#当前固件与兼容性)。
+:::
+
 :::note
 **已有一款型号完成硬件检查：[X2i](/zh-hans/hardware/panels/shelly/wall-display-x2i/)。** 其实测结果见独立页面。本页其他内容均属研究：产品规格来自 Shelly 当前产品和知识库页面，固件行为来自 OTA 分析（包括现代平台分区镜像的设备树解析）及官方 [Wall Display 更新日志](https://github.com/ShellyGroup/Wall-Display-Changelog)。从 Panel Assistant 1.0 起，X1i、XL 和使用同一固件的后续型号共用一个配置文件，其依据是 X2i 揭示的 Shelly 固件行为，详见[下文](#x2i-对系列其他型号的意义)；各自硬件仍需在面板上检查，而非假定相同。
 :::
@@ -105,7 +109,7 @@ Wall Display XL 的内置浏览器在 Home Assistant 前端 2025.12 和某个 20
 - 辅助守护进程（`hapaneld-helper`）需要通往 `/system` 的特权途径，没有带 root 的 adb 立足点就无法获得，因此每个配置文件声明 `platform.app_can_su: false`。旧平台 `userdebug` 基础构建是否改变这一点，列在下方未知项中。
 - 真正需要 root 的操作因此不可用。X2i 的日常操作不在其中：亮度使用 Android 自身设置，传感器是普通 Android 传感器，面板应用通过 Shelly 本地 API 完全关闭屏幕，并以 Android 超时作为备用；Panel Assistant 通过 adb 安装、更新和配置应用，包括显示大小和文字大小。失去的是少量特权功能：从面板重启或切回厂商启动器。Android 11 或更新版本还可通过已启用的无障碍服务提供无 root 截图和点击；远程点击仍受安全设置约束。
 - 现代内置 AppStore 表明 Shelly 可分发获批应用，但面板应用不在其中。安装需旁加载；X2i 需先按上述步骤解锁开发者模式。旧设备仍无已确认安装途径。
-- **设备所有者行为取决于固件。** X2i 原厂 2.5.4 没有设备所有者，甚至没有设备管理员。更新到 2.7.4 后，Shelly 启动器成为设备所有者，但该设备上 Panel Assistant 未因此失去功能：两版固件均可无 root 将它设为主屏幕应用并保持，设备所有者也不限制其他应用。两版固件均无法停用 Shelly 启动器。从 2.8.0 起，现代型号可恢复出厂时的应用版本；使用前须了解下方[恢复限制](#恢复出厂时的版本)。
+- **设备所有者行为取决于固件。** X2i 原厂 2.5.4 没有设备所有者，甚至没有设备管理员。更新到 2.7.4 后，Shelly 启动器成为设备所有者，但该设备上 Panel Assistant 未因此失去功能：两版固件均可无 root 将它设为主屏幕应用并保持，在实测固件上，设备所有者也不限制其他应用。在 **2.7.4 及更高版本**的现代固件上，Shelly 启动器是受保护的软件包，系统会拒绝常规的软件包停用命令。出厂固件 2.5.4 的行为不同，请勿在设置时依赖旧版行为。在 **2.8.0** 至 **2.8.5** 固件上，现代型号可恢复出厂时的应用版本；使用前须了解下方[恢复限制](#恢复出厂时的版本)。
 
 ## 将面板连接到电脑
 
@@ -157,6 +161,10 @@ Wall Display XL 的内置浏览器在 Home Assistant 前端 2025.12 和某个 20
 
 ### 当前固件与兼容性
 
+:::danger[暂勿升级至 2.8.6 或 2.8.7]
+**兼容性验证完成前，请将新款 WallDisplayV2 面板（X2i、XL、X1i、U1 和 D1）保留在固件 2.8.5 或更早版本。** Shelly 在 **2.8.6** 中移除了允许特定型号跳过设备所有者启动器锁定的检查，并新增 `ACTION_PREFERRED_ACTIVITY_CHANGED` 监视机制。**2.8.7** 保留了这项改动。每当 Stargate 的主 Activity 运行或 HOME 应用发生变更，Stargate 现在都会在所有型号上无条件调用 `DevicePolicyManager.addPersistentPreferredActivity`，将自己重新设为持久首选 HOME 启动器，覆盖系统默认主屏幕应用的选择。固件 2.8.6 还移除了 **Uninstall all updates**（卸载所有更新）选项及其 `Shelly.UninstallAllUpdates` 调用，以及旧版 `GET /settings` 和 `GET /status` 路由。
+:::
+
 [下方发行说明表](#厂商发行说明)列出厂商自 2.4.0 起的已记录版本，包括 2.8.4。2.8.4 修复设置恢复、Shelly Cloud 服务器验证和本地 Web 界面的安全问题。[目录](https://panel-assistant.io/go/firmware?device=shelly)显示各 OTA 通道已索引软件包。厂商发行说明与此处所述开发测试是两回事。
 
 在 Panel Assistant **1.0** 开发期间，X2i 已运行过 **2.8.2、2.8.3 和 2.8.4**。在 2.8.4 的测试中，Shelly 自带的更新功能完成了原位安装。更新完成后以及另行完整重启后，面板均自行返回其 Home Assistant 仪表板。Panel Assistant 的安装、设置、主屏幕角色及与 Home Assistant 的连接均得以保留。在 2.8.4 上还检查了通过 Panel Assistant 对面板应用进行的常规原位更新、设置恢复、通过 API 关屏、软件注入唤醒，以及设有 Shelly 密码时的备用方案。启动亮度在 2.8.2 和 2.8.3 上进行了检查。[X2i 页面](/zh-hans/hardware/panels/shelly/wall-display-x2i/#firmware-and-why-the-shipped-version-matters)记录了在 2.8.2 和 2.8.3 上实测的限制。
@@ -167,7 +175,7 @@ Wall Display XL 的内置浏览器在 Home Assistant 前端 2025.12 和某个 20
 
 ### 恢复出厂时的版本
 
-从 **2.8.0** 起，现代型号提供 **设置 → 重置设备 → 卸载所有更新**（Settings → Reset device → Uninstall all updates），也可通过 `Shelly.UninstallAllUpdates` 调用。Shelly 称此操作将厂商应用恢复为**显示屏出厂时的那一个版本**，具体取决于生产日期。它不允许从固件目录任意选择旧版本。
+在 **2.8.0** 至 **2.8.5** 中，现代型号提供 **设置 → 重置设备 → 卸载所有更新**（Settings → Reset device → Uninstall all updates），也可通过 `Shelly.UninstallAllUpdates` 调用。**固件 2.8.6 移除了此选项及其 RPC**，而现代型号不允许通过 OTA 降级。Shelly 称，在固件 2.8.0 至 2.8.5 上，此操作将厂商应用恢复为**显示屏出厂时的那一个版本**，具体取决于生产日期。它不允许从固件目录任意选择旧版本。
 
 Shelly 称通常会保留设备、房间和设置，但 Android 可能重置它们。出厂固件**早于 2.6.2 的显示屏会在此操作中恢复出厂设置**。请先阅读确认信息并保存两种设置备份。Panel Assistant 尚未验证其安装和设置能否在此操作后保留。
 
@@ -333,22 +341,24 @@ import releaseNotes from '../../../../../../../tools/firmware-index/shelly-relea
 
 稳定通道，最新在前。2.8.1、2.8.2、2.8.3 的日期是厂商软件包构建日期。完整产品更新日志位于 [ShellyGroup/Wall-Display-Changelog](https://github.com/ShellyGroup/Wall-Display-Changelog)，覆盖 2.4.0 及以后；更早版本在需要登录的 `community.shelly.cloud`。
 
-| 版本  | 日期       | 相关变化                                                                                                |
-| ----- | ---------- | ------------------------------------------------------------------------------------------------------- |
-| 2.8.4 | 2026-10-19 | 厂商修复备份恢复、Cloud 服务器验证和本地 Web 访问的安全问题。开发时对 X2i 做了部分测试，完整验证待完成  |
-| 2.8.3 | 2026-10-12 | 在 2026-10-12 检查时为稳定版；修复 Home Assistant 仪表盘和更新检测；X2i 部分测试，完整验证待完成        |
-| 2.8.2 | 2026-10-08 | 修复组控制和 Shelly Cloud 重连；X2i 部分开发测试，完整验证待完成                                        |
-| 2.8.1 | 2026-10-06 | 厂商摄像头对讲麦克风仅在按住按钮时录音                                                                  |
-| 2.8.0 | 见更新日志 | 现代型号获得 Matter 功能和恢复出厂应用版本功能，存在恢复出厂设置限制                                    |
-| 2.7.3 | 2026-07-29 | 历史分析：旧平台 OTA 声明 `userdebug` 基础构建                                                          |
-| 2.7.2 | 2026-07-16 | 恢复出厂设置时卸载第三方应用                                                                            |
-| 2.7.0 | 2026-06-03 | 恢复支持内置 Home Assistant 浏览器，并加入清缓存选项；OTA 硬件合理性检查；关闭 BLE RPC 时 GATT 不可连接 |
-| 2.6.0 | 2026-05-12 | AppStore（仅现代型号）；每小时 OTA 检查；BLE 认证对话框；AppStore 型号弃用内置 Home Assistant 浏览器    |
-| 2.5.6 | 2026-02-04 | 重型 Home Assistant 仪表盘在后台暂停 WebView 以免崩溃，也会重新加载 WebRTC 流                           |
-| 2.5.3 | 约 2025-10 | 旧 X1 的 WebView 版本检查                                                                               |
-| 2.5.1 | 2025-10-27 | 开放 Android 无障碍设置                                                                                 |
-| 2.3.4 | 2025-02-23 | 紧急修复使设备停留在旧固件的 OTA 更新通道故障                                                           |
-| 1.2.1 | 2023-08-15 | 最早确认可下载版本（静态 CDN）                                                                          |
+| 版本  | 日期       | 相关变化                                                                                                                                                                                                                      |
+| ----- | ---------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 2.8.7 | 2026-12-15 | **暂勿升级：**在所有型号上保留 2.8.6 的设备所有者无条件 HOME 锁定和 `ACTION_PREFERRED_ACTIVITY_CHANGED` 监视机制                                                                                                              |
+| 2.8.6 | 2026-12-08 | **暂勿升级：**移除了允许特定型号跳过设备所有者锁定的检查，在所有型号上新增用于锁定 HOME 的 `ACTION_PREFERRED_ACTIVITY_CHANGED` 监视机制，并移除了 `Shelly.UninstallAllUpdates` 以及旧版 `GET /settings` 和 `GET /status` 路由 |
+| 2.8.4 | 2026-10-19 | 厂商修复备份恢复、Cloud 服务器验证和本地 Web 访问的安全问题。开发时对 X2i 做了部分测试，完整验证待完成                                                                                                                        |
+| 2.8.3 | 2026-10-12 | 在 2026-10-12 检查时为稳定版；修复 Home Assistant 仪表盘和更新检测；X2i 部分测试，完整验证待完成                                                                                                                              |
+| 2.8.2 | 2026-10-08 | 修复组控制和 Shelly Cloud 重连；X2i 部分开发测试，完整验证待完成                                                                                                                                                              |
+| 2.8.1 | 2026-10-06 | 厂商摄像头对讲麦克风仅在按住按钮时录音                                                                                                                                                                                        |
+| 2.8.0 | 见更新日志 | 现代型号获得 Matter 功能和恢复出厂应用版本功能，存在恢复出厂设置限制                                                                                                                                                          |
+| 2.7.3 | 2026-07-29 | 历史分析：旧平台 OTA 声明 `userdebug` 基础构建                                                                                                                                                                                |
+| 2.7.2 | 2026-07-16 | 恢复出厂设置时卸载第三方应用                                                                                                                                                                                                  |
+| 2.7.0 | 2026-06-03 | 恢复支持内置 Home Assistant 浏览器，并加入清缓存选项；OTA 硬件合理性检查；关闭 BLE RPC 时 GATT 不可连接                                                                                                                       |
+| 2.6.0 | 2026-05-12 | AppStore（仅现代型号）；每小时 OTA 检查；BLE 认证对话框；AppStore 型号弃用内置 Home Assistant 浏览器                                                                                                                          |
+| 2.5.6 | 2026-02-04 | 重型 Home Assistant 仪表盘在后台暂停 WebView 以免崩溃，也会重新加载 WebRTC 流                                                                                                                                                 |
+| 2.5.3 | 约 2025-10 | 旧 X1 的 WebView 版本检查                                                                                                                                                                                                     |
+| 2.5.1 | 2025-10-27 | 开放 Android 无障碍设置                                                                                                                                                                                                       |
+| 2.3.4 | 2025-02-23 | 紧急修复使设备停留在旧固件的 OTA 更新通道故障                                                                                                                                                                                 |
+| 1.2.1 | 2023-08-15 | 最早确认可下载版本（静态 CDN）                                                                                                                                                                                                |
 
 ## 设备配置文件：已知与未知
 

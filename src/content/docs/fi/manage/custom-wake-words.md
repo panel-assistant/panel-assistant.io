@@ -74,7 +74,7 @@ Käytä tätä tapaa, jos paneelissa on mikrofoni ja hallitset herätesanoja pan
 
 Tässä tuontitavassa tunnus johdetaan `.tflite`-tiedoston nimestä. Paneeli käyttää nimeä ilman tiedostopäätettä, muuntaa kirjaimet pieniksi, korvaa jokaisen a–z- ja 0–9-merkkialueiden ulkopuolisten merkkien jonon yhdellä alaviivalla, poistaa alun ja lopun alaviivat ja käyttää enintään 64 merkkiä. Tunnuksen on alettava kirjaimella. Tuonnissa ei voi käyttää mukana toimitetun mallin tunnusta. Onnistunut tuonti samalla tunnuksella korvaa paneeliin aiemmin tuodun mallin.
 
-Paikallisesti tuodun herätesanan voi valita käyttöön. Merkitse se kohdassa **Herätesanat** ja valitse sen putki kohdassa **Herätesanojen putket**. Paneelisovelluksen versiossa 1.0.7 kentät ovat **<span lang="en">Wake words</span>** ja **<span lang="en">Wake word pipelines</span>**. Kun Home Assistant saa paneelin päivitetyt Assist-satelliitin asetukset, malli näkyy myös kyseisen satelliitin herätesanavalitsimessa.
+Paikallisesti tuodun herätesanan voi valita käyttöön. Merkitse se kohdassa **Herätesanat** ja valitse sen putki kohdassa **Herätesanojen putket**. Paneelisovelluksen versiossa 1.0.7 kentät ovat **<span lang="en">Wake words</span>** ja **<span lang="en">Wake word pipelines</span>**. Kun Home Assistant saa paneelin päivitetyt puheasetukset, malli näkyy myös paneelin Assist-entiteetin herätesanavalitsimessa.
 
 <a id="on-several-panels"></a>
 

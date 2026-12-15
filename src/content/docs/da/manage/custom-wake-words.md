@@ -76,7 +76,7 @@ I panelapp 1.0.7 vises de engelske navne <span lang="en">**Configure**, **Voice*
 
 Denne metode danner id'et ud fra `.tflite`-filens navn. Den tager filnavnet uden endelsen, ændrer det til små bogstaver, erstatter grupper af tegn uden for a–z og 0–9 med understregninger, fjerner understregninger først og sidst og bruger højst 64 tegn. Id'et skal begynde med et bogstav. En import må ikke bruge id'et for et medfølgende aktiveringsord. En vellykket import med samme id erstatter den tidligere importerede kopi på panelet.
 
-Efter en lokal import kan du vælge ordet. Markér det under **Aktiveringsord**, og vælg en pipeline til det under **Pipelines til aktiveringsord**. Når Home Assistant modtager den opdaterede konfiguration for panelets Assist-satellit, vises modellen også i satellittens valg af aktiveringsord.
+Efter en lokal import kan du vælge ordet. Markér det under **Aktiveringsord**, og vælg en pipeline til det under **Pipelines til aktiveringsord**. Når Home Assistant modtager panelets opdaterede stemmeindstillinger, vises modellen også blandt aktiveringsordene i panelets Assist-entitet.
 
 <a id="on-several-panels"></a>
 

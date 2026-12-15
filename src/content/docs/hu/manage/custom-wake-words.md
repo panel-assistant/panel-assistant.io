@@ -76,7 +76,7 @@ Ebben az eljárásban az azonosító a `.tflite` fájl nevéből származik. A p
 
 Az 1.0.7-es alkalmazás angol felületén a **Configure → Voice → Import trained wake word** útvonalat és az **Import** gombot használja. A kiválasztáshoz a **Wake words** és a **Wake word pipelines** beállításokat keresse.
 
-A helyben importált ébresztőszó választhatóvá válik. A használatához jelölje be az **Ébresztőszavak** alatt, és válassza ki a hozzá tartozó folyamatot az **Ébresztőszóhoz rendelt folyamatok** alatt. Amikor a Home Assistant megkapja a panel Assist-szatellitjének frissített konfigurációját, a modell a szatellit ébresztőszó-választójában is megjelenik.
+A helyben importált ébresztőszó választhatóvá válik. A használatához jelölje be az **Ébresztőszavak** alatt, és válassza ki a hozzá tartozó folyamatot az **Ébresztőszóhoz rendelt folyamatok** alatt. Amikor a Home Assistant megkapja a panel frissített hangbeállításait, a modell a panel Assist-entitásának ébresztőszó-listájában is megjelenik.
 
 <a id="on-several-panels"></a>
 

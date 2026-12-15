@@ -1,9 +1,9 @@
 ---
 title: Röstassistent
-description: Använd panelens mikrofon som en Assist-satellit i Home Assistant. Väckningsord, röstflöden, utrop och felsökning.
+description: Använd panelens mikrofon som röstassistent för Assist i Home Assistant. Väckningsord, röstflöden, utrop och felsökning.
 ---
 
-En panel med mikrofon kan fungera som en [Assist-satellit](https://www.home-assistant.io/voice_control/) för Home Assistant. Den lyssnar efter ett väckningsord, strömmar ditt kommando till Home Assistant och läser upp svaret i panelens högtalare. Du behöver inte lägga till en separat enhet. Satelliten är en `assist_satellite.<panel>`-entitet på panelens befintliga enhet i Home Assistant och använder samma anslutning för ljudet.
+En panel med mikrofon kan fungera som röstassistent för [Assist](https://www.home-assistant.io/voice_control/) i Home Assistant. Den lyssnar efter ett väckningsord, strömmar ditt kommando till Home Assistant och läser upp svaret i panelens högtalare. Du behöver inte lägga till en separat enhet. Röstassistenten är en `assist_satellite.<panel>`-entitet på panelens befintliga enhet i Home Assistant och använder samma anslutning för ljudet.
 
 :::note
 Kortet **Röst** visas om enhetsprofilen anger att det finns en mikrofon. Det visas också om Android rapporterar en inbyggd mikrofon och profilen inte anger något om den. En mikrofon som inte har verifierats måste klara panelens inspelningstest innan den börjar lyssna. Om profilen uttryckligen anger att mikrofon saknas visas inte kortet.
@@ -20,7 +20,7 @@ Röstassistenten är på som standard vid en ny installation om enhetsprofilen a
 3. Markera de väckningsord som panelen ska lyssna efter under **Väckningsord**.
 4. Välj vilket Assist-flöde varje markerat väckningsord ska använda under **Röstflöden per väckningsord**.
 
-När röstassistenten är av släpper den sina reservationer av mikrofonen. När en ansluten, kompatibel panel rapporterar att röstassistenten är av inaktiverar Panel Assistant-integrationen panelens Assist-satellitentitet i Home Assistant. En annan aktiv funktion, till exempel rumsljudet från en kamera, kan fortfarande använda mikrofonen.
+När röstassistenten är av släpper den sina reservationer av mikrofonen. När en ansluten, kompatibel panel rapporterar att röstassistenten är av inaktiverar Panel Assistant-integrationen panelens Assist-entitet i Home Assistant. En annan aktiv funktion, till exempel rumsljudet från en kamera, kan fortfarande använda mikrofonen.
 
 <a id="wake-words-and-pipelines"></a>
 
@@ -28,7 +28,7 @@ När röstassistenten är av släpper den sina reservationer av mikrofonen. När
 
 Panelen har fyra väckningsord från början: **Okay Nabu**, **Hey Jarvis**, **Hey Mycroft** och **Alexa**. Flera kan vara aktiva samtidigt. Du kan koppla dem till olika Assist-flöden, så att panelen till exempel svarar på olika språk eller använder olika konversationsagenter beroende på ordet. Med standardvalet används det flöde som Home Assistant för närvarande föredrar. Om ett valt flöde senare tas bort återgår ordet också till det föredragna flödet.
 
-Du kan även ändra aktiva väckningsord i Home Assistant. Satellitens egna inställningar, under **Inställningar → Röstassistenter** eller på panelens enhetssida, visar samma lista och sparar ändringar på panelen. Välj vilket flöde varje väckningsord ska använda på panelens konfigurationssida.
+Du kan även ändra aktiva väckningsord i Home Assistant. Assist-entitetens egna inställningar, under **Inställningar → Röstassistenter** eller på panelens enhetssida, visar samma lista och sparar ändringar på panelen. Välj vilket flöde varje väckningsord ska använda på panelens konfigurationssida.
 
 Panelen känner själv igen väckningsorden, utan hjälp från molnet eller Home Assistant-servern. Den börjar skicka ljud till Home Assistant först när den hör ett väckningsord och fortsätter bara medan taligenkänningen tar emot ditt kommando. Överföringen upphör så snart Home Assistant meddelar att kommandot är slut.
 
@@ -52,7 +52,7 @@ När röstassistenten är på läser `assist_satellite.announce` upp ett meddela
 
 ## Flera assistenter i samma rum
 
-Om två satelliter på samma Home Assistant-instans hör samma väckningsfras inom två sekunder filtrerar Home Assistant bort dubbletten så att bara en svarar. Det gäller alla satelliter på instansen och oavsett vilket område de tillhör, även en panel och en annan typ av satellit som du redan har. Ge enheterna olika väckningsord om du vill välja vilken som svarar i ett delat rum.
+Om två enheter rapporterar samma väckningsord till Assist på samma Home Assistant-instans inom två sekunder ignorerar Assist den andra rapporten. Det gäller även om enheterna tillhör olika områden. Ge dem olika väckningsord för att välja vilken enhet som svarar.
 
 <a id="the-dashboards-own-assist-button"></a>
 
@@ -82,4 +82,4 @@ Kortet **Röst** har fler inställningar än listan med väckningsord.
 
 **Panelen vaknar men förstår inte kommandot.** Höj **Mikrofonförstärkning (dB)** lite och försök igen. Det påverkar bara ljudet som skickas för transkribering och gör inte i sig att panelen vaknar lättare. När du tränar ett eget väckningsord kan du också se nära träffar och deras poäng i panelloggen. På så sätt ser du hur nära ett missat väckningsord var att utlösa panelen. Se [egna väckningsord](/sv/manage/custom-wake-words/#testing-and-tuning).
 
-**Satellitentiteten är otillgänglig eller inaktiverad.** Kontrollera att panelen är ansluten till Home Assistant och att **Röstassistent** är på. Från och med version 1.0.0 av både panelappen och integrationen kan du slå på röstassistenten på en ansluten, kompatibel panel genom att aktivera Assist-satellitentiteten igen i Home Assistant. Det fungerar när integrationen inaktiverade entiteten för att röstassistenten var av. Du kan också slå på **Röstassistent** på panelens sida **Konfigurera** om alternativet finns där.
+**Assist-entiteten är otillgänglig eller inaktiverad.** Kontrollera att panelen är ansluten till Home Assistant och att **Röstassistent** är på. Från och med version 1.0.0 av både panelappen och integrationen kan du slå på röstassistenten på en ansluten, kompatibel panel genom att aktivera Assist-entiteten igen i Home Assistant. Det fungerar när integrationen inaktiverade entiteten för att röstassistenten var av. Du kan också slå på **Röstassistent** på panelens sida **Konfigurera** om alternativet finns där.

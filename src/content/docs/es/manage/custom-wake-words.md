@@ -65,7 +65,7 @@ Usa este método en un panel con micrófono cuyas palabras de activación gestio
 
 Este método toma el ID del nombre del archivo `.tflite`. Convierte el nombre sin extensión a minúsculas, sustituye los grupos de caracteres ajenos a a–z y 0–9 por guiones bajos, elimina los guiones bajos iniciales y finales y usa hasta 64 caracteres. El ID debe empezar por una letra. No se puede usar un ID incluido de fábrica. Una importación correcta con el mismo ID sustituye la copia importada anteriormente en ese panel.
 
-La importación local deja la palabra disponible para seleccionarla. Para usarla, márcala en **Palabras de activación** y elige su flujo en **Flujos de palabra de activación**. Cuando Home Assistant recibe la configuración actualizada del satélite Assist del panel, el modelo también aparece en el selector de palabras de activación de ese satélite.
+La importación local deja la palabra disponible para seleccionarla. Para usarla, márcala en **Palabras de activación** y elige su flujo en **Flujos de palabra de activación**. Cuando Home Assistant recibe la configuración de voz actualizada del panel, el modelo también aparece en el selector de palabras de activación de la entidad Assist del panel.
 
 ### En varios paneles
 

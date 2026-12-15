@@ -76,7 +76,7 @@ Această metodă stabilește ID-ul după numele fișierului `.tflite`. Transform
 
 În aplicația 1.0.7, dacă interfața este în engleză, caută **Configure → Voice → Import trained wake word**, apasă **Import** și folosește **Wake words** și **Wake word pipelines** pentru selecție.
 
-După importul local, poți selecta cuvântul de activare. Bifează-l în **Cuvinte de activare** și alege-i fluxul în **Fluxuri pentru activarea vocală**. Când Home Assistant primește configurația actualizată a satelitului Assist al panoului, modelul apare și în selectorul de cuvinte de activare al satelitului.
+După importul local, poți selecta cuvântul de activare. Bifează-l în **Cuvinte de activare** și alege-i fluxul în **Fluxuri pentru activarea vocală**. Când Home Assistant primește configurația vocală actualizată a panoului, modelul apare și în lista de cuvinte de activare a entității Assist a panoului.
 
 <a id="on-several-panels"></a>
 

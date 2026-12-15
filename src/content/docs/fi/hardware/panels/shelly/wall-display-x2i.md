@@ -15,8 +15,12 @@ evidence: [bench, mostly-open, firmware, documented]
 sidebar:
   label: Wall Display X2i
   order: 4
-sourceCommit: 0e4a4f53bbbf411d2d2bf33d4075cdfe59fa633e
+sourceCommit: d065bdd77558dea8c6c28cb09dddd98e83118cf7
 ---
+
+:::danger[Pysy laiteohjelmistoversiossa 2.8.5 tai sitä vanhemmassa]
+**Älä päivitä Shelly Wall Display X2i -paneelia laiteohjelmistoversioon 2.8.6 tai 2.8.7 ennen kuin yhteensopivuus on varmennettu.** Laiteohjelmistoversioissa 2.8.6 ja 2.8.7 on poistettu tarkistus, jolla tietyt mallit voitiin ohittaa, kun laitteen omistaja lukitsi aloitussovelluksen. Tilalle on lisätty `ACTION_PREFERRED_ACTIVITY_CHANGED`-tapahtuman valvonta. Aina kun Stargaten pääaktiviteetti suoritetaan tai HOME-sovellus vaihtuu, valvonta asettaa Shellyn Stargaten laitteen omistajan oikeuksilla ehdoitta uudelleen pysyvästi ensisijaiseksi HOME-sovellukseksi. Laiteohjelmistoversio 2.8.6 poistaa myös toiminnon **Uninstall all updates**, joten aiempaan versioon ei voi palata asetuksista. Katso [malliston laiteohjelmistovaroitus](/fi/hardware/panels/shelly/#current-firmware-and-compatibility).
+:::
 
 :::note
 **Tämä on ainoa oikealla laitteistolla tutkittu Shelly Wall Display.** Historialliset mittaukset ovat yhdestä myyntilaitteesta tehdasohjelmistolla 2.5.4 ja sitten versiolla 2.7.4. Valittuja toimintoja on sittemmin tarkistettu versioilla 2.8.2, 2.8.3, 2.8.4 ja 2.8.5 julkaisun 1.0 kehityksen aikana; [laiteohjelmisto-osio](#firmware-and-why-the-shipped-version-matters) kirjaa niiden rajat. Teknisten tietojen taulukko yhdistää nämä mittaukset Shellyn omiin tuotetietoihin. X2i:n kautta opittu tieto Shellyn laiteohjelmistosta muovaa myös [X1i:n](/fi/hardware/panels/shelly/wall-display-x1i/) ja [XL:n](/fi/hardware/panels/shelly/wall-display-xl/) tukea [tuoteperheen sivun](/fi/hardware/panels/shelly/#what-the-x2i-means-for-the-rest-of-the-line) mukaisesti; tämän sivun laitteistotiedot koskevat vain X2i:tä.
@@ -155,7 +159,7 @@ Tutkittu laite saapui tehtaalta versiona **2.5.4** ja päivitettiin myöhemmin v
 
 Nämä testit kattavat vain nämä toiminnot; näytönohjauskorjaukset julkaistiin versiossa 1.0. Ne eivät osoita täyttä yhteensopivuutta kummankaan laiteohjelmiston kanssa. Oikean sormen kosketus sekä pareittaiset lähellä/kaukana-läheisyysmittaukset ja ympäristön valomittaukset ovat vielä varmentamatta. Läheisyysajuri oli terve mutta vaati edelleen kalibroinnin. Ilmoita laiteohjelmistoversio raportoidessasi päivityksen jälkeisestä ongelmasta.
 
-Versiosta **2.8.0** lähtien uudet mallit tarjoavat <span lang="en">**Uninstall all updates**</span> -toiminnon valmistajan sovelluksen toimitusversioon palaamiseksi. Tämän laitteen toimitusversio 2.5.4 on vanhempi kuin 2.6.2, joten Shellyn mukaan toiminto palauttaa myös tehdasasetukset. Ota ensin erilliset Panel Assistant- ja Shelly-asetusten varmuuskopiot; kumpikaan ei ole täydellinen Android-palautuskuva. Panel Assistantin säilymistä toiminnon läpi ei ole varmennettu. Tarkat rajat ovat [tuoteperheen palautusmuistiinpanoissa](/fi/hardware/panels/shelly/#returning-to-the-shipped-version).
+Uudemmissa malleissa oli versioissa **2.8.0**–**2.8.5** <span lang="en">**Uninstall all updates**</span> -toiminto, jolla voitiin palata valmistajan sovelluksen toimitusversioon. **Laiteohjelmistoversio 2.8.6 poistaa tämän toiminnon** ja lukitsee HOME-sovelluksen laitteen omistajan oikeuksilla ehdoitta kaikissa malleissa. Lukitus säilyy versiossa 2.8.7. Pidä X2i versiossa **2.8.5 tai sitä vanhemmassa**, kunnes version 2.8.6 ja sitä uudempien versioiden yhteensopivuus on varmennettu. Tämän laitteen toimitusversio 2.5.4 on vanhempi kuin 2.6.2, joten Shellyn mukaan toiminto palauttaa myös tehdasasetukset. Ota ensin erilliset Panel Assistant- ja Shelly-asetusten varmuuskopiot; kumpikaan ei ole täydellinen Android-palautuskuva. Panel Assistantin säilymistä toiminnon läpi ei ole varmennettu. Tarkat rajat ovat [tuoteperheen palautusmuistiinpanoissa](/fi/hardware/panels/shelly/#returning-to-the-shipped-version).
 
 Katso `WallDisplayV2`-haaran OTA-rajapinnat ja laiteohjelmistojen versiohistoria [Wall Display -tuoteperheen sivulta](/fi/hardware/panels/shelly/).
 

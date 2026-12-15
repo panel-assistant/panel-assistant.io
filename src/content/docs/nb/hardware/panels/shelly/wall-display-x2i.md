@@ -15,8 +15,12 @@ evidence: [bench, mostly-open, firmware, documented]
 sidebar:
   label: Wall Display X2i
   order: 4
-sourceCommit: 0e4a4f53bbbf411d2d2bf33d4075cdfe59fa633e
+sourceCommit: d065bdd77558dea8c6c28cb09dddd98e83118cf7
 ---
+
+:::danger[Behold fastvare 2.8.5 eller eldre]
+**Ikke oppgrader din Shelly Wall Display X2i til fastvare 2.8.6 eller 2.8.7 før kompatibiliteten er verifisert.** I fastvare 2.8.6 og 2.8.7 er kontrollen som kunne unnta enkelte modeller fra enhetseierens låsing av startappen, fjernet. I stedet er det lagt til overvåking av `ACTION_PREFERRED_ACTIVITY_CHANGED`. Hver gang Stargates hovedaktivitet kjører eller HOME-appen endres, bruker overvåkingen enhetseierens rettigheter til å sette Shellys Stargate tilbake som vedvarende foretrukket HOME-app uten vilkår. Fastvare 2.8.6 fjerner også **Uninstall all updates**, så oppgraderingen kan ikke rulles tilbake fra innstillingene. Se [fastvareadvarselen for modellserien](/nb/hardware/panels/shelly/#current-firmware-and-compatibility).
+:::
 
 :::note
 **Dette er den ene Shelly Wall Display-modellen som er undersøkt på ekte maskinvare.** Historiske målinger kommer fra én butikkenhet med fabrikkfastvare 2.5.4 og deretter 2.7.4. Utvalgte operasjoner er senere kontrollert på 2.8.2, 2.8.3, 2.8.4 og 2.8.5 under utviklingen av 1.0-utgaven; [fastvaredelen](#firmware-and-why-the-shipped-version-matters) angir begrensningene. Spesifikasjonstabellen blander disse målingene med Shellys egne produktdata. Det X2i lærte oss om Shellys fastvare, påvirker også støtten for [X1i](/nb/hardware/panels/shelly/wall-display-x1i/) og [XL](/nb/hardware/panels/shelly/wall-display-xl/), som [familiesiden](/nb/hardware/panels/shelly/#what-the-x2i-means-for-the-rest-of-the-line) forklarer; maskinvaredetaljene her gjelder bare X2i.
@@ -155,7 +159,7 @@ Som kontrollert **2026-10-12** tilbyr begge fastvarespor **stabil 2.8.3**, bygg 
 
 Testene dekker bare disse operasjonene; skjermkontrollrettelsene kom i 1.0. De fastslår ikke full kompatibilitet med noen av fastvarene. Ekte fingerberøring og sammenkoblede nær/fjern-målinger av nærhet og omgivelseslys gjenstår å kvalifisere. Nærhetsdriveren var frisk, men trengte fortsatt kalibrering. Oppgi fastvareversjonen når du rapporterer problemer etter en oppdatering.
 
-Siden **2.8.0** tilbyr moderne modeller **Avinstaller alle oppdateringer** (<span lang="en">**Uninstall all updates**</span>) for å gå tilbake til produsentappversjonen de ble levert med. Denne enhetens medfølgende 2.5.4 er eldre enn 2.6.2, så Shelly sier at operasjonen også tilbakestiller fabrikkinnstillinger. Ta separate sikkerhetskopier av Panel Assistant- og Shelly-innstillinger først; ingen av dem er et komplett Android-gjenopprettingsbilde. Det er ikke bekreftet at Panel Assistant bevares gjennom operasjonen. Se [familiens gjenopprettingsmerknader](/nb/hardware/panels/shelly/#returning-to-the-shipped-version) for de nøyaktige begrensningene.
+Fra **2.8.0** til og med **2.8.5** tilbød nyere modeller **Avinstaller alle oppdateringer** (<span lang="en">**Uninstall all updates**</span>) for å gå tilbake til produsentappversjonen de ble levert med. **Fastvare 2.8.6 fjerner dette valget** og innfører en ubetinget låsing av HOME-appen via enhetseieren på alle modeller. Låsingen er også med i 2.8.7. Behold **2.8.5 eller eldre** på X2i til kompatibiliteten med 2.8.6 og nyere er verifisert. Denne enhetens medfølgende 2.5.4 er eldre enn 2.6.2, så Shelly sier at operasjonen også tilbakestiller fabrikkinnstillinger. Ta separate sikkerhetskopier av Panel Assistant- og Shelly-innstillinger først; ingen av dem er et komplett Android-gjenopprettingsbilde. Det er ikke bekreftet at Panel Assistant bevares gjennom operasjonen. Se [familiens gjenopprettingsmerknader](/nb/hardware/panels/shelly/#returning-to-the-shipped-version) for de nøyaktige begrensningene.
 
 Se [Wall Display-familiesiden](/nb/hardware/panels/shelly/) for OTA-endepunktene på `WallDisplayV2`-sporet og fastvarehistorikken.
 

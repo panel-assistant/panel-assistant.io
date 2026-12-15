@@ -17,6 +17,10 @@ sidebar:
 sourceCommit: 2ef99e6f646c9c16596e51ebee3c239cce4ec471
 ---
 
+:::danger[Rester sur la version 2.8.5 ou antérieure]
+**Ne mettez pas à jour votre Shelly Wall Display X1i vers le micrologiciel 2.8.6 ou 2.8.7 tant que sa compatibilité n’a pas été vérifiée.** Le micrologiciel 2.8.6 supprime l’exception par modèle au verrouillage imposé par le propriétaire de l’appareil et ajoute un mécanisme de surveillance de `ACTION_PREFERRED_ACTIVITY_CHANGED`. Dès que l’activité principale de Stargate s’exécute ou que l’application HOME change, ce mécanisme rétablit systématiquement le lanceur Stargate de Shelly comme application HOME préférée persistante. Il en va de même dans la version 2.8.7. L’option **Désinstaller toutes les mises à jour** disparaît également. Voir [avertissement sur le micrologiciel de la gamme Shelly Wall Display](/fr/hardware/panels/shelly/#current-firmware-and-compatibility).
+:::
+
 :::note
 **Aucun exemplaire de ce modèle n’a été testé.** Consultez la [page de la famille Wall Display](/fr/hardware/panels/shelly/) pour les sources, le mécanisme OTA du micrologiciel, le modèle d’accès et les notes de sécurité communs à toute la gamme.
 :::

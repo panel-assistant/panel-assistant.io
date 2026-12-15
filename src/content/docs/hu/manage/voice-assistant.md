@@ -1,9 +1,9 @@
 ---
 title: Hangasszisztens
-description: A panel mikrofonja Home Assistant Assist-műholdként. Ébresztőszavak, folyamatok, közlemények és hibaelhárítás.
+description: A panel mikrofonja a Home Assistant Assist hangasszisztenseként. Ébresztőszavak, folyamatok, közlemények és hibaelhárítás.
 ---
 
-A mikrofonnal felszerelt panel Home Assistant [Assist-műholdként](https://www.home-assistant.io/voice_control/) is működhet. Figyeli az ébresztőszót, továbbítja a parancsodat a Home Assistantnak, majd a panel hangszóróján mondja el a választ. Külön eszközt nem kell hozzáadni. A műhold `assist_satellite.<panel>` entitásként jelenik meg a panel meglévő Home Assistant-eszközén, és a hang a panel meglévő kapcsolatán halad.
+A mikrofonnal felszerelt panel a Home Assistant [Assist](https://www.home-assistant.io/voice_control/) hangasszisztenseként is működhet. Figyeli az ébresztőszót, továbbítja a parancsodat a Home Assistantnak, majd a panel hangszóróján mondja el a választ. Külön eszközt nem kell hozzáadni. A hangasszisztens `assist_satellite.<panel>` entitásként jelenik meg a panel meglévő Home Assistant-eszközén, és a hang a panel meglévő kapcsolatán halad.
 
 :::note
 A **Hangvezérlés** kártya akkor érhető el, ha a készülékprofil mikrofont ad meg, vagy ha a profil nem nyilatkozik róla, de az Android beépített mikrofont jelez. A még nem ellenőrzött mikrofonnak át kell mennie a panel hangrögzítési próbáján a figyelés megkezdése előtt. Ha a profil kifejezetten kizárja a mikrofont, a **Hangvezérlés** kártya nem érhető el.
@@ -20,7 +20,7 @@ A **Hangvezérlés** kártya akkor érhető el, ha a készülékprofil mikrofont
 3. Az **Ébresztőszavak** (**Wake words**) alatt jelöld be, mely szavakra figyeljen a panel.
 4. Az **Ébresztőszóhoz rendelt folyamatok** (**Wake word pipelines**) alatt válassz Assist-folyamatot minden bejelölt ébresztőszóhoz.
 
-A hangasszisztens kikapcsolásakor felszabadulnak a mikrofonfoglalásai. Ha egy csatlakoztatott, kompatibilis panel jelzi, hogy a hangasszisztens ki van kapcsolva, a Panel Assistant-integráció letiltja a hozzá tartozó Assist-műholdentitást a Home Assistantban. Más bekapcsolt funkció, például a kamera szobahangja, továbbra is használhatja a mikrofont.
+A hangasszisztens kikapcsolásakor felszabadulnak a mikrofonfoglalásai. Ha egy csatlakoztatott, kompatibilis panel jelzi, hogy a hangasszisztens ki van kapcsolva, a Panel Assistant-integráció letiltja a hozzá tartozó Assist-entitást a Home Assistantban. Más bekapcsolt funkció, például a kamera szobahangja, továbbra is használhatja a mikrofont.
 
 <a id="wake-words-and-pipelines"></a>
 
@@ -28,7 +28,7 @@ A hangasszisztens kikapcsolásakor felszabadulnak a mikrofonfoglalásai. Ha egy 
 
 A panelen négy ébresztőszó érhető el: **Okay Nabu**, **Hey Jarvis**, **Hey Mycroft** és **Alexa**. Egyszerre többet is bekapcsolhatsz, és mindegyikhez más Assist-folyamatot rendelhetsz. Így az egyik más nyelven válaszolhat, vagy más beszélgetési ügynöknek adhatja át a parancsot, mint a másik. Ha az ébresztőszónál az alapértelmezést hagyod meg, a Home Assistant mindenkori előnyben részesített folyamatát használja. Akkor is ehhez tér vissza, ha később törlöd a hozzárendelt folyamatot.
 
-A bekapcsolt ébresztőszavakat közvetlenül a Home Assistantban is módosíthatod. A műhold saját beállításai a **Beállítások → Asszisztensek** alatt vagy a panel eszközoldalán ugyanazt a listát mutatják, és a módosításokat visszaírják a panelre. Az ébresztőszavakhoz tartozó folyamatokat a panel **Beállítás** oldalán választhatod ki.
+A bekapcsolt ébresztőszavakat közvetlenül a Home Assistantban is módosíthatod. Az Assist-entitás beállításai a **Beállítások → Asszisztensek** alatt vagy a panel eszközoldalán ugyanazt a listát mutatják, és a módosításokat visszaírják a panelre. Az ébresztőszavakhoz tartozó folyamatokat a panel **Beállítás** oldalán választhatod ki.
 
 Az ébresztőszavakat maga a panel ismeri fel, a felhő és a Home Assistant-kiszolgáló nélkül. A panel csak akkor kezd hangot küldeni a Home Assistantnak, amikor meghallja az ébresztőszót, és csak addig küldi, amíg a beszédfelismerő fogadja a parancsot. A továbbítás leáll, amint a Home Assistant jelzi, hogy a parancs véget ért.
 
@@ -52,7 +52,7 @@ Bekapcsolt hangasszisztensnél az `assist_satellite.announce` bármely automatiz
 
 ## Több hangasszisztens egy helyiségben
 
-Ha ugyanazon a Home Assistant-példányon két műhold két másodpercen belül ugyanazt az ébresztőszót hallja, a Home Assistant kiszűri az ismétlődést, és csak az egyik válaszol. A szabály a példány minden műholdjára érvényes, a Home Assistant-területtől függetlenül. Egy panel és egy másik, már használt műhold párosára is vonatkozik. Ha meg szeretnéd választani, melyik eszköz válaszoljon egy közös helyiségben, rendelj hozzájuk különböző ébresztőszavakat.
+Ha két eszköz két másodpercen belül ugyanazt az ébresztőszót jelenti ugyanannak a Home Assistant-példánynak az Assist funkciójához, az Assist figyelmen kívül hagyja a második jelzést. Ez akkor is érvényes, ha az eszközök különböző területekhez tartoznak. Adj nekik különböző ébresztőszavakat, hogy hanggal választhasd ki, melyik eszköz válaszoljon.
 
 <a id="the-dashboards-own-assist-button"></a>
 
@@ -82,4 +82,4 @@ A **Hangvezérlés** kártyán az ébresztőszavak listáján kívül néhány f
 
 **Felébred, de nem érti a parancsot.** Növeld kissé a **Mikrofonerősítés (dB)** értékét, és próbáld újra. Ez csak az átírásra küldött hangra hat, így önmagában nem könnyíti meg az ébresztést. Ha saját ébresztőszót tanítasz be, a panel naplója a küszöbértéket megközelítő próbálkozásokat és pontszámukat is rögzíti. Ebből látszik a legközvetlenebbül, mennyin múlt egy fel nem ismert ébresztőszó. Lásd az [egyéni ébresztőszavakat](/hu/manage/custom-wake-words/#testing-and-tuning).
 
-**A műholdentitás nem érhető el, vagy le van tiltva.** Ellenőrizd, hogy a panel kapcsolódik-e a Home Assistanthoz, és a **Hangasszisztens** be van-e kapcsolva. Ha a panelalkalmazás és az integráció is legalább 1.0.0-s verziójú, az Assist-műholdentitás újbóli engedélyezése a Home Assistantban bekapcsolhatja a hangasszisztenst egy csatlakoztatott, kompatibilis panelen. Ez akkor működik, ha az integráció azért tiltotta le az entitást, mert a hangasszisztens ki volt kapcsolva. Ha a panel **Beállítás** oldalán elérhető a **Hangasszisztens** lehetőség, ott is bekapcsolhatod.
+**Az Assist-entitás nem érhető el, vagy le van tiltva.** Ellenőrizd, hogy a panel kapcsolódik-e a Home Assistanthoz, és a **Hangasszisztens** be van-e kapcsolva. Ha a panelalkalmazás és az integráció is legalább 1.0.0-s verziójú, az Assist-entitás újbóli engedélyezése a Home Assistantban bekapcsolhatja a hangasszisztenst egy csatlakoztatott, kompatibilis panelen. Ez akkor működik, ha az integráció azért tiltotta le az entitást, mert a hangasszisztens ki volt kapcsolva. Ha a panel **Beállítás** oldalán elérhető a **Hangasszisztens** lehetőség, ott is bekapcsolhatod.
