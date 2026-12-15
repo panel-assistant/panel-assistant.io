@@ -64,7 +64,7 @@ Use this route on a panel with a microphone whose wake words you manage on the p
 
 This route derives the ID from the `.tflite` filename. It takes the lowercase stem, replaces groups of characters outside a–z and 0–9 with underscores, trims leading and trailing underscores, and uses up to 64 characters. The ID must start with a letter. An import cannot use a bundled ID. A successful import with the same ID replaces the earlier imported copy on that panel.
 
-A local import makes the wake word available for selection. To use it, tick it under **Wake words** and choose its pipeline under **Wake word pipelines**. When Home Assistant receives the panel's updated Assist satellite configuration, the model also appears in that satellite's wake word selector.
+A local import makes the wake word available for selection. To use it, tick it under **Wake words** and choose its pipeline under **Wake word pipelines**. When Home Assistant receives the panel's updated voice configuration, the model also appears in the wake word selector of the panel's Assist entity.
 
 ### On several panels
 
