@@ -197,5 +197,13 @@
   "hardware.table.field.webview_ships_with": "WebView — Følger med",
   "hardware.table.field.webview_can_reach": "WebView — Oppnåelig versjon",
   "hardware.table.field.released": "Lansert",
-  "heading.anchorLabel": "Avsnittet «{{title}}»"
+  "heading.anchorLabel": "Avsnittet «{{title}}»",
+  "hardware.sold_as.intro_multiple_brands": "Denne maskinvaren selges under flere merker. Denne siden dekker alle navnene nedenfor.",
+  "hardware.sold_as.intro": "Denne siden dekker alle navnene nedenfor.",
+  "hardware.sold_as.region_label": "Navn som denne maskinvaren selges under",
+  "hardware.sold_as.brand": "Merke",
+  "hardware.sold_as.name": "Navn",
+  "hardware.sold_as.difference": "Forskjeller",
+  "hardware.sold_as.main_name": "Hovednavn",
+  "hardware.sold_as.same_hardware": "Samme maskinvare"
 }

@@ -1,7 +1,7 @@
 ---
 title: 固件
-description: 按型号和版本浏览已编入索引的 Sonoff 和 Shelly 固件构建版本，查看可用性历史和存档链接。
-sourceCommit: 94c471780f14d619cc7e2af3fcef19d53c3d048b
+description: 按型号和版本浏览已编入索引的 Sonoff、Shelly 和 Meta Portal 固件构建版本，查看记录的可用性和存档链接。
+sourceCommit: 0e4a4f53bbbf411d2d2bf33d4075cdfe59fa633e
 sidebar:
   label: 概览
   order: 0
@@ -11,10 +11,10 @@ sidebar:
 
 ## 索引记录的内容
 
-索引为每个固件文件记录型号、版本、下载 URL、大小、可用性检查结果，以及有记录的 Wayback 存档快照。[按型号和版本浏览所有已编入索引的构建版本](/zh-hans/hardware/firmware/builds/)。页面根据[源 `.dat` 文件](https://github.com/panel-assistant/panel-assistant.io/tree/main/tools/firmware-index)及监测工具的历史数据生成。
+索引为每个固件对象记录型号、版本、下载 URL 和大小，并在有记录时提供可用性检查结果和 Wayback 存档快照。[按型号和版本浏览所有已编入索引的构建版本](/zh-hans/hardware/firmware/builds/)。[源数据文件](https://github.com/panel-assistant/panel-assistant.io/tree/main/tools/firmware-index)结合了 Sonoff 和 Shelly 的目录数据，以及人工核对的 Meta Portal 软件包元数据。每日 URL 监测工具提供 Sonoff 和 Shelly 的可用性历史。
 
 :::note
-只有探测到相应构建版本后，索引中才会有记录。厂商 CDN 的内容无法列出，因此索引中缺少某个版本只表示尚未找到它。该版本仍可能存在。
+索引仅列出已找到的构建版本。缺少某条记录并不能确定厂商是否发布过该构建版本。
 :::
 
 ## 按厂商浏览固件
@@ -22,6 +22,7 @@ sidebar:
 - [Sonoff NSPanel Pro](/zh-hans/hardware/firmware/nspanel-pro/)页面介绍 CoolKit CDN 的 URL 规则、URL 的验证方法、更新路径，以及经实机验证的刷写流程。[86P 和 120P 的构建版本](/zh-hans/hardware/firmware/builds/)分开列出。
 - [Shelly Wall Display 系列页面](/zh-hans/hardware/panels/shelly/#固件-ota-机制)介绍 Shelly Wall Display 的 OTA 通道、更新端点和文件格式。[构建版本索引](/zh-hans/hardware/firmware/builds/)将共享的 OTA 通道对应到各个已记录的型号。
 - [Smatek S9E](/zh-hans/hardware/panels/smatek/s9e/#固件版本)页面介绍已分析的两个原厂固件镜像及其差异。
+- [Meta Portal](/zh-hans/hardware/panels/meta/)：[构建版本索引](/zh-hans/hardware/firmware/builds/)列出人工核对的软件包元数据和厂商下载文件的存档链接。
 
 更换任何面板的固件前，请先阅读[固件备份与恢复](/zh-hans/hardware/guides/firmware-backup-and-restore/)。
 

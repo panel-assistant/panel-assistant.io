@@ -1,7 +1,7 @@
 ---
 title: Sunworld YC-SM55P
 description: Notes factuelles sur le profil communautaire du Sunworld YC-SM55P de 5,5 pouces d’un contributeur, équipé de la carte Portworld P76S01.
-sourceCommit: cb91a53b7fe4ae129274b56dae846d3dcc4a9eff
+sourceCommit: 0e4a4f53bbbf411d2d2bf33d4075cdfe59fa633e
 ---
 
 :::caution
@@ -32,18 +32,18 @@ Le profil ne déclare délibérément aucune densité physique de l’écran. La
 
 ## Matériel restant à confirmer
 
-L’image du fabricant contient des entrées de l’arbre des périphériques pour un AHT20 de mesure de température et d’humidité, un EM3071x de mesure de luminosité et de proximité, et une caméra GC2145. Des entrées correspondantes apparaissent également sur les bus I2C en cours de fonctionnement, mais un nœud de l’arbre des périphériques ne prouve pas qu’un composant est installé, accessible à Android ou utilisable par ha-paneld. L’auteur du rapport indique que le produit fini ne possède ni caméra ni capteur de proximité ; le profil initial laisse donc tous ces périphériques facultatifs désactivés.
+L’image du fabricant contient des entrées de l’arbre des périphériques pour un AHT20 de mesure de température et d’humidité, un EM3071x de mesure de luminosité et de proximité, et une caméra GC2145. Des entrées correspondantes apparaissent également sur les bus I2C en cours de fonctionnement, mais un nœud de l’arbre des périphériques ne prouve pas qu’un composant est installé, accessible à Android ou utilisable par ha-paneld. L’auteur du rapport indique que le produit fini ne possède ni caméra ni capteur de proximité ; ce brouillon ne déclare donc aucun de ces périphériques facultatifs.
 
 Le micrologiciel comprend également les utilitaires Portworld boot-start et human-sensor. Cette révision ne les désactive pas, car leur rôle et leur effet sur ce produit précis n’ont pas encore été vérifiés.
 
 ## Première activation
 
-Suivez la [procédure du catalogue communautaire](/fr/reference/profiles/community/) pour importer [`community-sunworld-yc-sm55p-p76s01.yaml`](https://github.com/panel-assistant/android/blob/main/docs/profiles/unofficial/community-sunworld-yc-sm55p-p76s01.yaml), le valider et l’activer pendant qu’une personne peut voir et toucher le panneau. Après le redémarrage :
+Suivez la [procédure du catalogue communautaire](/fr/reference/profiles/community/) correspondant à votre version installée pour vérifier et essayer [`community-sunworld-yc-sm55p-p76s01.yaml`](https://github.com/panel-assistant/android/blob/main/docs/profiles/unofficial/community-sunworld-yc-sm55p-p76s01.yaml). Une personne doit être devant le panneau et pouvoir le voir et le toucher. Lorsque l’application du panneau revient :
 
-1. Confirmez que la page Profil affiche `Unofficial Sunworld YC-SM55P (P76S01)` comme profil actif et ne revient pas à Generic.
+1. Confirmez que le profil en cours d’exécution est `Unofficial Sunworld YC-SM55P (P76S01)` à la révision que vous avez essayée. Vérifiez que l’application n’a pas rétabli le profil précédent.
 2. Vérifiez la luminosité, l’extinction de l’écran et le réveil tactile depuis l’interface du panneau et depuis Home Assistant.
 3. Vérifiez les touches de volume, la lecture audio et le microphone si l’appareil commercialisé en possède un.
-4. Consignez si des données de luminosité ambiante, de proximité, de température, d’humidité ou de caméra sont physiquement disponibles ; ne le déduisez pas de la seule liste I2C.
-5. Testez **Revenir en arrière** avant de vous fier au profil sans surveillance.
+4. Consignez si des données de luminosité ambiante, de proximité, de température, d’humidité ou de caméra sont physiquement disponibles. Une entrée de périphérique sur le bus I2C ne prouve pas que le composant est installé.
+5. Pendant qu’une personne est encore devant le panneau, vérifiez et testez la récupération avant de vous fier au profil sans surveillance. Dans la version 1.0 publiée de l’application du panneau, utilisez <span lang="en">**Rollback**</span> dans l’onglet <span lang="en">**Profile**</span> lorsque cette commande est disponible. Dans les versions de développement de Panel Assistant 1.1 avec une application du panneau compatible, choisissez le panneau de test sous <span lang="en">**Panel tools**</span> et vérifiez <span lang="en">**Recovery**</span>. Une affectation centralisée ou une politique de profil par défaut peut prendre le pas sur la récupération ou l’empêcher.
 
-Le résultat de la première activation peut permettre d’ajouter le micrologiciel confirmé à `tested_firmware` et de remplacer ces omissions prudentes par des déclarations matérielles étayées par un test sur l’appareil en fonctionnement.
+N’ajoutez une version de micrologiciel à `tested_firmware` qu’après avoir testé la révision exacte sur cette version et consigné le résultat. Ne déclarez un périphérique facultatif que lorsqu’un test sur l’appareil en fonctionnement confirme qu’il est installé et utilisable.

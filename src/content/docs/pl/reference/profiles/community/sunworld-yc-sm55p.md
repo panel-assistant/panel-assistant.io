@@ -1,7 +1,7 @@
 ---
 title: Sunworld YC-SM55P
 description: Notatki z ustaleń dotyczących profilu społecznościowego dla 5,5-calowego panelu Sunworld YC-SM55P jednego ze współtwórców z płytą Portworld P76S01.
-sourceCommit: cb91a53b7fe4ae129274b56dae846d3dcc4a9eff
+sourceCommit: 0e4a4f53bbbf411d2d2bf33d4075cdfe59fa633e
 ---
 
 :::caution
@@ -32,18 +32,18 @@ Profil celowo nie deklaruje fizycznej gęstości pikseli wyświetlacza. Oferta d
 
 ## Sprzęt wymagający jeszcze potwierdzenia
 
-Obraz oprogramowania dostawcy zawiera wpisy drzewa urządzeń dla czujnika temperatury i wilgotności AHT20, czujnika światła i zbliżenia EM3071x oraz kamery GC2145. Odpowiadające im wpisy pojawiają się również na działających magistralach I2C, ale węzeł drzewa urządzeń nie dowodzi, że dany komponent jest zamontowany, udostępniony systemowi Android lub możliwy do wykorzystania przez ha-paneld. Zgłaszający twierdzi, że gotowy produkt nie ma kamery ani czujnika zbliżenia, dlatego pierwsza wersja profilu pozostawia wszystkie te opcjonalne urządzenia wyłączone.
+Obraz oprogramowania dostawcy zawiera wpisy drzewa urządzeń dla czujnika temperatury i wilgotności AHT20, czujnika światła i zbliżenia EM3071x oraz kamery GC2145. Odpowiadające im wpisy pojawiają się również na działających magistralach I2C, ale węzeł drzewa urządzeń nie dowodzi, że dany komponent jest zamontowany, udostępniony systemowi Android lub możliwy do wykorzystania przez ha-paneld. Zgłaszający twierdzi, że gotowy produkt nie ma kamery ani czujnika zbliżenia, dlatego ten szkic nie deklaruje żadnego z tych opcjonalnych urządzeń.
 
 Oprogramowanie układowe zawiera również narzędzia Portworld boot-start i human-sensor. Ta wersja profilu ich nie wyłącza, ponieważ nie sprawdzono jeszcze ich przeznaczenia ani wpływu na ten konkretny produkt.
 
 ## Pierwsza aktywacja
 
-Postępuj zgodnie z [procedurą katalogu społecznościowego](/pl/reference/profiles/community/), aby zaimportować [`community-sunworld-yc-sm55p-p76s01.yaml`](https://github.com/panel-assistant/android/blob/main/docs/profiles/unofficial/community-sunworld-yc-sm55p-p76s01.yaml), zweryfikować profil i aktywować go, gdy ktoś może widzieć panel i go dotykać. Po ponownym uruchomieniu:
+Postępuj zgodnie z [procedurą katalogu społecznościowego](/pl/reference/profiles/community/) dla zainstalowanej wersji, aby sprawdzić i wypróbować [`community-sunworld-yc-sm55p-p76s01.yaml`](https://github.com/panel-assistant/android/blob/main/docs/profiles/unofficial/community-sunworld-yc-sm55p-p76s01.yaml). Przy panelu musi być ktoś, kto może go widzieć i dotykać. Po powrocie aplikacji panelu:
 
-1. Potwierdź, że strona **Profil** pokazuje `Unofficial Sunworld YC-SM55P (P76S01)` jako aktywny profil i nie wraca do profilu Generic.
+1. Potwierdź, że uruchomiony profil to `Unofficial Sunworld YC-SM55P (P76S01)` w wypróbowanej rewizji. Sprawdź, czy aplikacja nie przywróciła poprzedniego profilu.
 2. Sprawdź jasność, wyłączanie ekranu i wybudzanie dotykiem zarówno z interfejsu panelu, jak i z Home Assistant.
 3. Sprawdź przyciski głośności, odtwarzanie dźwięku i mikrofon, jeśli egzemplarz detaliczny jest w niego wyposażony.
-4. Zapisz, czy dane o oświetleniu otoczenia, zbliżeniu, temperaturze, wilgotności lub dane z kamery są fizycznie dostępne; nie wnioskuj o tym wyłącznie na podstawie listy I2C.
-5. Przetestuj działanie opcji **Cofnij**, zanim zaczniesz polegać na profilu podczas pracy bez nadzoru.
+4. Zapisz, czy dane o oświetleniu otoczenia, zbliżeniu, temperaturze, wilgotności lub dane z kamery są fizycznie dostępne. Wpis urządzenia na magistrali I2C nie dowodzi, że jest ono zamontowane.
+5. Gdy ktoś nadal jest przy panelu, sprawdź i przetestuj odzyskiwanie, zanim zaczniesz polegać na profilu bez nadzoru. W wydanej aplikacji panelu 1.0 użyj **<span lang="en">Rollback</span>** na karcie **<span lang="en">Profile</span>**, gdy ta opcja jest dostępna. W kompilacjach rozwojowych Panel Assistant 1.1 ze zgodną aplikacją panelu wybierz panel testowy w **<span lang="en">Panel tools</span>** i sprawdź **<span lang="en">Recovery</span>**. Centralne przypisanie lub zasada profilu domyślnego może nadpisać odzyskiwanie lub je uniemożliwić.
 
-Wynik pierwszej aktywacji może pozwolić na przeniesienie potwierdzonego oprogramowania układowego do `tested_firmware` i zastąpienie tych zachowawczych pominięć deklaracjami sprzętu popartymi testem na działającym urządzeniu.
+Dodaj kompilację firmware do `tested_firmware` dopiero po przetestowaniu dokładnej rewizji na tej kompilacji i zapisaniu wyniku. Deklaruj opcjonalne urządzenie tylko wtedy, gdy test na żywo potwierdzi, że jest zamontowane i użyteczne.

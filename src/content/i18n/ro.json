@@ -196,5 +196,13 @@
   "hardware.table.field.root": "Acces root",
   "hardware.table.field.webview_ships_with": "WebView preinstalat",
   "hardware.table.field.webview_can_reach": "WebView — Versiune care poate fi obținută",
-  "hardware.table.field.released": "Lansare"
+  "hardware.table.field.released": "Lansare",
+  "hardware.sold_as.intro_multiple_brands": "Acest hardware este vândut sub mai multe mărci. Această pagină acoperă toate denumirile de mai jos.",
+  "hardware.sold_as.intro": "Această pagină acoperă toate denumirile de mai jos.",
+  "hardware.sold_as.region_label": "Denumiri sub care este vândut acest hardware",
+  "hardware.sold_as.brand": "Marcă",
+  "hardware.sold_as.name": "Denumire",
+  "hardware.sold_as.difference": "Diferențe",
+  "hardware.sold_as.main_name": "Denumire principală",
+  "hardware.sold_as.same_hardware": "Același hardware"
 }

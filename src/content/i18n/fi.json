@@ -196,5 +196,13 @@
   "hardware.table.field.root": "Root-oikeudet",
   "hardware.table.field.webview_ships_with": "WebView — Mukana toimitettaessa",
   "hardware.table.field.webview_can_reach": "WebView — Saavutettavissa oleva versio",
-  "hardware.table.field.released": "Julkaistu"
+  "hardware.table.field.released": "Julkaistu",
+  "hardware.sold_as.intro_multiple_brands": "Tätä laitteistoa myydään useilla tuotemerkeillä. Tämä sivu kattaa kaikki alla luetellut nimet.",
+  "hardware.sold_as.intro": "Tämä sivu kattaa kaikki alla luetellut nimet.",
+  "hardware.sold_as.region_label": "Nimet, joilla tätä laitteistoa myydään",
+  "hardware.sold_as.brand": "Tuotemerkki",
+  "hardware.sold_as.name": "Nimi",
+  "hardware.sold_as.difference": "Erot",
+  "hardware.sold_as.main_name": "Ensisijainen nimi",
+  "hardware.sold_as.same_hardware": "Sama laitteisto"
 }

@@ -1,7 +1,7 @@
 ---
 title: Micrologiciels
-description: Consultez les versions de micrologiciel Sonoff et Shelly indexées par modèle et par version, avec l’historique de disponibilité et les liens d’archive.
-sourceCommit: 94c471780f14d619cc7e2af3fcef19d53c3d048b
+description: Consultez les versions de micrologiciel Sonoff, Shelly et Meta Portal indexées par modèle et par version, avec les disponibilités enregistrées et les liens d’archive.
+sourceCommit: 0e4a4f53bbbf411d2d2bf33d4075cdfe59fa633e
 sidebar:
   label: Vue d’ensemble
   order: 0
@@ -11,16 +11,17 @@ Les fabricants de panneaux muraux publient très peu d’informations sur leurs 
 
 ## Contenu de l’index
 
-Pour chaque fichier de micrologiciel, l’index indique le modèle, la version, l’URL de téléchargement, la taille, les résultats des vérifications de disponibilité et la capture Wayback, si elle est répertoriée. [Consulter toutes les versions indexées par modèle et par version](/fr/hardware/firmware/builds/). Les pages sont générées à partir des [fichiers source `.dat`](https://github.com/panel-assistant/panel-assistant.io/tree/main/tools/firmware-index) et des données historiques du moniteur.
+Pour chaque fichier de micrologiciel, l’index indique le modèle, la version, l’URL de téléchargement et la taille, avec les vérifications de disponibilité et les captures Wayback lorsqu’elles sont enregistrées. [Consulter toutes les versions indexées par modèle et par version](/fr/hardware/firmware/builds/). Les [fichiers de données source](https://github.com/panel-assistant/panel-assistant.io/tree/main/tools/firmware-index) combinent les données des catalogues Sonoff et Shelly avec des métadonnées de paquets Meta Portal vérifiées manuellement. Le moniteur quotidien des URL fournit l’historique de disponibilité pour Sonoff et Shelly.
 
 :::note
-Chaque entrée correspond à une version détectée lors d’une vérification. Comme il est impossible de lister le contenu des CDN des fabricants, une version absente de l’index reste à trouver. Elle peut exister.
+L’index ne répertorie que les versions qui ont été trouvées. L’absence d’une entrée ne permet pas de savoir si le fabricant a publié cette version.
 :::
 
 ## Micrologiciels par fabricant
 
 - [Sonoff NSPanel Pro](/fr/hardware/firmware/nspanel-pro/) présente le schéma des URL du CDN CoolKit, la méthode de vérification d’une URL, la procédure de mise à jour et la procédure de flashage vérifiée sur le matériel. Les [versions pour les modèles 86P et 120P](/fr/hardware/firmware/builds/) sont répertoriées séparément.
 - La [page de la gamme Shelly Wall Display](/fr/hardware/panels/shelly/#firmware-ota-mechanism) décrit les canaux OTA, les points de terminaison de mise à jour et le format des fichiers. L’[index des versions](/fr/hardware/firmware/builds/) indique quels canaux OTA partagés correspondent à chacun des modèles documentés.
+- [Meta Portal](/fr/hardware/panels/meta/) : l’[index des versions](/fr/hardware/firmware/builds/) répertorie les métadonnées de paquets vérifiées manuellement et renvoie aux téléchargements du fabricant archivés.
 - La page du [Smatek S9E](/fr/hardware/panels/smatek/s9e/#versions-du-micrologiciel) décrit les deux images de micrologiciel d’origine analysées et leurs différences.
 
 Avant de modifier le micrologiciel d’un panneau, consultez [Sauvegarde et restauration du firmware](/fr/hardware/guides/firmware-backup-and-restore/).

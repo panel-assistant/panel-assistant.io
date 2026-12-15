@@ -21,13 +21,15 @@ sold_as:
 evidence: [firmware, documented, platform, owners]
 sidebar:
   label: S9E
-sourceCommit: 2ef99e6f646c9c16596e51ebee3c239cce4ec471
+sourceCommit: 0e4a4f53bbbf411d2d2bf33d4075cdfe59fa633e
+webview_ships_with: '2024-07 固件上的 Chromium 83；2025-12 固件上的 131'
+webview_can_reach: '尚未确认；仅有 root 和 userdebug 并不能证明替换方案可用'
 ---
 
-尚未找到此处所述版本的厂商固件发行说明。下方版本比较来自对提供的镜像的检查，而非厂商更新日志。
+未找到此处记录的两个版本的厂商固件发行说明。对比依据是这两个镜像。
 
 :::note
-与完整支持的面板不同，S9E **尚未**在手边实机上进行逆向分析。规格来自 Smatek 产品信息，控制途径来自 [seaky/nspanel_pro_tools_apk issue 98](https://github.com/seaky/nspanel_pro_tools_apk/issues/98)、Home Assistant 社区讨论和报告者。一位用户已在 1.1.0 固件上从 Home Assistant 切换继电器和按键 LED（[issue 93](https://github.com/panel-assistant/android/issues/93)）；其他控制途径细节在验证前应视为未确认。
+规格来自 Smatek 的商品信息。控制途径来自 [seaky/nspanel_pro_tools_apk 问题 98](https://github.com/seaky/nspanel_pro_tools_apk/issues/98)、Home Assistant 社区讨论和机主报告。一位机主已在固件 1.1.0 上从 Home Assistant 切换继电器和按键 LED（[问题 93](https://github.com/panel-assistant/android/issues/93)）。内置 S9E 配置文件为实验性。固件镜像和机主报告确认了下列固件上的个别途径；这并不代表对所有 S9E 设备的完整支持。
 :::
 
 10.1 英寸 **1920×1200** RK3566 嵌墙面板，与 TPA10 属于同一 SoC 系列，带**两个板载市电继电器**、四个 LED 背光按键、雷达接近传感器，以及 **Zigbee、以太网和 RS485**。
@@ -45,7 +47,7 @@ sourceCommit: 2ef99e6f646c9c16596e51ebee3c239cce4ec471
 Smatek S9E、Smatek S9、S9E-NZ（不带 Zigbee 网关）、S9PE、S9PE-NZ（PoE 版本）、`Build.MODEL` S9、`Build.DEVICE` rk3566_r、`ro.product.version` S9_Android_1.0.2 和 S9_Android_1.1.0。
 
 :::tip
-关键事实：它使用与 TPA10 相同的 **RK3566** 平台，因此应用侧功能很可能无需 S9E 专用代码即可工作。**继电器切换市电负载**（通过 root sysfs；一位用户报告在 1.1.0 上正常工作）。按键发出 **`F1` 至 `F4`** KeyEvent（应用直接访问，无需 root）。请先检查 WebView：2024-07 固件自带 **Chromium 83**。
+**继电器切换市电负载**（root sysfs，一位机主报告在固件 1.1.0 上可用）。内置 [S9E 配置文件](#buttons-f1-to-f4-keyevents-app-direct)通过 root 辅助进程捕获四个 **F1 至 F4** 按键。请先检查 WebView：2024-07 固件自带 **Chromium 83**。
 :::
 
 | 项目       | 详情                                                                                                                                                                                                                                          |
@@ -58,7 +60,7 @@ Smatek S9E、Smatek S9、S9E-NZ（不带 Zigbee 网关）、S9PE、S9PE-NZ（PoE
 | 传感器     | 接近**雷达**、环境**光**、**温度和湿度**                                                                                                                                                                                                      |
 | 输入       | **4 个实体按键**，各自带 LED                                                                                                                                                                                                                  |
 | 继电器     | **2 个板载市电继电器**                                                                                                                                                                                                                        |
-| Root       | 厂商应用使用 `execRootCmd`，因此具备 root；部分设备出厂已解锁开发者模式。一位用户报告 1.1.0 上普通应用沙箱能够调用 `su`；这决定面板应用可直接驱动 sysfs 节点，还是需要 root 辅助守护进程。                                                    |
+| Root       | 厂商应用包含 root 命令途径（`execRootCmd`）。一位机主报告，在固件 1.1.0 上可以从应用沙箱使用 `su`。其他固件上的应用侧 root 访问和辅助进程途径未经验证。                                                                                       |
 | 上市时间   | 无法可靠确定；RK3566 SoC 系列约在 2021 年才上市，这是目前找到的最早可能时间依据（[CNX Software 2020 年 12 月的 RK3566 数据手册报道](https://www.cnx-software.com/2020/12/16/rockchip-rk3566-and-rk3568-datasheets-and-features-comparison/)） |
 
 :::danger
@@ -66,7 +68,7 @@ Smatek S9E、Smatek S9、S9E-NZ（不带 Zigbee 网关）、S9PE、S9PE-NZ（PoE
 :::
 
 :::tip
-由于 S9E 与 TPA10 共用 **RK3566** 平台，面板应用现有的应用侧功能很可能无需 S9E 专用代码即可工作，温度、湿度和光照也可能通过 `SensorManager` 提供。旧固件自带的 **WebView 很旧（Chromium 83）**，请先更新：可使用 Magisk OpenWebView、2025-03-24 固件或旁加载 SystemWebView。2025-12 固件已自带 Chromium 131。参见[更新系统 WebView](/zh-hans/hardware/guides/update-the-webview/)。
+旧固件自带 **Chromium 83**。2025-12 固件自带 Chromium 131。此型号尚无经过验证的 WebView 替换方案。仅有 root 和 userdebug 构建并不能证明替换兼容性。参见[更新系统 WebView](/zh-hans/hardware/guides/update-the-webview/)。
 :::
 
 :::tip
@@ -83,34 +85,38 @@ S9E 正面有四个功能按键，但没有已记录的电源键加音量键恢�
 | `S9_1920x1200_20251202_Android_US` | `S9_Android_1.1.0`   | `eng.xiaolp.20251202.160404` | `/sys/class/strelay`  |
 
 :::caution
-**不同固件版本之间重命名了继电器 sysfs 类。** 只有**初始**镜像（1.0.2）使用 `/sys/class/st_relay`；**所有更新**镜像（1.1.0 及以后）使用 `/sys/class/strelay`，已由[报告者](https://github.com/panel-assistant/android/issues/3)确认，且与固件差异一致。面板应用探测两个类名，并使用面板提供的类；参见[继电器](#继电器strelay-或-st_relay-类root)。
+**两个已记录的固件镜像之间，继电器 sysfs 类发生了变化。** 1.0.2 镜像使用 `/sys/class/st_relay`，1.1.0 镜像使用 `/sys/class/strelay`。后者也出现在[机主报告](https://github.com/panel-assistant/android/issues/3)中。面板应用探测两个类名，并使用面板提供的类。参见[继电器](#继电器strelay-或-st_relay-类root)。
 :::
 
 两个镜像均由报告者从 Smatek 获取并分享：`S9_1920x1200_20240712_Android_US`（**1.0.2**）和 `S9_1920x1200_20251202_Android_US`（**1.1.0**）。位于 `docs.smatek.store:10001` 的原 Smatek 下载链接已无法访问；请联系 Smatek 支持或报告者获取副本。
 
-两个镜像的差异表明，**只有 `ro.product.version` 和继电器类不同。** 下文记录的其他控制路径（按键键码、按键 LED GPIO、接近 GPIO、传感器接线）在两者中完全相同，因此依据以 `S9` 开头的 `ro.product.version` 检测可覆盖整个系列。
+两个镜像的产品版本都以 S9 为前缀。内置配置文件将此前缀作为匹配规则之一。匹配到配置文件并不能验证其他固件上的硬件途径。
 
 ## 继电器：`strelay` 或 `st_relay` 类（root）
 
 仅在具有继电器 sysfs 类的面板上，面板应用将两个市电继电器提供为 `switch.<panel>_relay1` 和 `switch.<panel>_relay2`。
 
 :::note
-**类名取决于固件**（参见[固件版本](#固件版本)）：初始 1.0.2 镜像使用 `st_relay`，1.1.0 及以后使用 `strelay`。面板应用探测**两个**名称，并使用面板提供的类。
+**类名取决于固件**（参见[固件版本](#固件版本)）：已记录的 1.0.2 镜像使用 `st_relay`，已记录的 1.1.0 镜像使用 `strelay`。面板应用探测**两个**名称。1.0.2 途径在实机上的操作仍未经验证。
 :::
 
 ```bash
-# firmware 1.1.0+ (most panels in the field)
+# firmware 1.1.0 (owner-reported)
 echo 1 > /sys/class/strelay/relay1    # on
 echo 0 > /sys/class/strelay/relay1    # off
 echo 1 > /sys/class/strelay/relay2
 
-# firmware 1.0.2 (initial release)
+# firmware 1.0.2 (documented image; relay path unverified on live hardware)
 echo 1 > /sys/class/st_relay/relay1
 ```
 
-## 按键：`F1` 至 `F4` KeyEvent（应用直接访问）
+<a id="buttons-f1-to-f4-keyevents-app-direct"></a>
 
-四个按键发出标准 Android 键码 **131 至 134**，即 `KEYCODE_F1` 至 `KEYCODE_F4`。面板应用的无障碍捕获功能将其报告至 `event.<panel>_button`（事件类型 `KEYCODE_F1` 至 `KEYCODE_F4`）；可在 Home Assistant 中为其绑定仪表盘操作。这些事件无需 root。
+<a id="按键f1-至-f4-keyevent应用直接访问"></a>
+
+## 按键：通过 root 辅助进程读取 `F1` 至 `F4`
+
+在面板应用 1.0.8 和 1.1 开发版应用中，内置的实验性 S9E 配置文件通过 root 辅助进程经 evdev 读取四个按键。Home Assistant 在 `event.<panel>_button` 上接收 `KEYCODE_F1` 至 `KEYCODE_F4`，松开各按键时还会收到对应的 `_RELEASED` 事件。配置文件独占这些按键，避免每次按下又通过 Android 无障碍功能重复报告。
 
 ## LED：各按键的 GPIO 背光
 
@@ -132,24 +138,26 @@ echo 1 > /sys/class/gpio/gpio147/value   # button F1 LED on
 ## 传感器：接近信号来自 GPIO 18，而非 `SensorManager`
 
 :::caution
-`SensorManager` 中注册了一个接近传感器，声明为 `Proximity=yes · Binary · 0/1 cm`，但在 S9E 上它**从不发出事件**。报告者在[后续报告](https://github.com/panel-assistant/android/issues/5)中的实时读数确认 Android 途径始终无信号。同一面板的光照传感器正常工作（约 46 lx），所以问题仅影响接近检测；真实信号从 `gpio18` 读取。
+`SensorManager` 中注册了一个接近传感器，声明为 `Proximity=yes · Binary · 0/1 cm`。在报告者的 S9E 上，该传感器没有发出事件，而光照传感器正常工作（约 46 lx）。报告者确认了通过 `gpio18` 检测接近。[后续报告](https://github.com/panel-assistant/android/issues/5)。
 :::
 
-真实信号是**通过 root 读取 GPIO 18**。内核注册了一个从不触发的虚假 Android 传感器，因此必须从 sysfs 读取：
+应用的 S9E 配置文件通过 root 辅助进程从 GPIO 18 读取接近信号。
 
 ```bash
 cat /sys/class/gpio/gpio18/value   # 1 = near, 0 = far  (no export needed — reporter-confirmed)
 ```
 
-因此 S9E 配置文件声明 `sensors.proximity_gpio: 18`，而不使用无效的 `SensorManager` 来源。root 辅助程序保持数值描述符打开，在内核支持 GPIO 边沿时立即推送变化；否则每秒通过同一描述符检查两次。描述符丢失会明确报告，因此 Home Assistant 会将传感器显示为不可用，直到恢复后的辅助程序流提供当前值。此信号与 Android 传感器使用相同的引导设置和已保存校准；设置成功后可使用校准后的存在检测和手势输出。报告者确认 gpio18 读数为**远离时 0，靠近时 1**；引导设置会测量端点，而不是依赖猜测的极性。环境光、温度和湿度按预期通过 `SensorManager` 提供。
+S9E 配置文件声明 `sensors.proximity_gpio: 18`。root 辅助进程保持数值描述符打开，在内核支持 GPIO 边沿时立即推送变化。否则，每秒通过同一描述符检查两次。描述符丢失会明确报告，因此 Home Assistant 会将传感器显示为不可用，直到恢复后的辅助进程流提供当前值。此信号与 Android 传感器使用相同的引导设置和已保存校准。设置成功后可使用校准后的存在检测和手势输出。报告者确认 GPIO 18 读数为**远离时 0，靠近时 1**；引导设置会测量端点。环境光使用 `SensorManager`。在内置配置文件中，室温和湿度使用 root 辅助进程的直接 I²C 传感器途径。
 
 ## 访问模型概览
 
 - **继电器：**通过继电器 sysfs 类（root）提供 `switch.<panel>_relay1` 和 `switch.<panel>_relay2`；同时探测 `strelay` 和 `st_relay`。
-- **按键：**`event.<panel>_button`（`KEYCODE_F1` 至 `KEYCODE_F4`），通过无障碍功能由应用直接访问。
+- **按键：**通过 root 辅助进程在 `event.<panel>_button` 上提供 `KEYCODE_F1` 至 `KEYCODE_F4` 及对应的 `_RELEASED` 事件。
 - **按键 LED：**通过 `su` 提供 `light.<panel>_button_led1` 至 `light.<panel>_button_led4`（GPIO 147 至 150，按需导出）。
-- **接近检测：**通过 root 辅助程序保持打开的 `gpio18` 事件流，提供已校准的 `binary_sensor.<panel>_proximity` 和归一化的 `sensor.<panel>_proximity_level`。`SensorManager` 接近传感器虽已注册但从不触发，因此被绕过。
-- **光照：**通过 `SensorManager` 提供 `sensor.<panel>_illuminance`，**正常工作**。
+- **接近检测：**通过 root 辅助进程保持打开的 `gpio18` 事件流，提供已校准的 `binary_sensor.<panel>_proximity` 和归一化的 `sensor.<panel>_proximity_level`。
+- **光照：**通过 `SensorManager` 提供 `sensor.<panel>_illuminance`，据报告可用。
+- **室温和湿度：**由 root 辅助进程通过配置文件定义的直接 I²C 途径读取。
+- **息屏：**内置配置文件选择 `su-blpower`，以关闭背光并让 Android 保持交互状态。应用先尝试 root 辅助进程，如果没有回应，可以使用应用侧 `su`。
 
 ## 来源
 

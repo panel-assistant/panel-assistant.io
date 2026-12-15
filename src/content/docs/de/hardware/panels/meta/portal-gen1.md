@@ -7,7 +7,7 @@ soc: Nicht veröffentlicht
 android: '9'
 screen: 10,1 Zoll, 1280 × 800; Portal+ 15,6 Zoll, 1920 × 1080
 support: Nicht getestet
-root: Kein Root nötig, Metas ADB-Schalter sollte ausreichen
+root: Kein Root dokumentiert; Meta dokumentiert einen ADB-Schalter, die Installation ist ungeprüft
 webview_ships_with: 'Für dieses Modell nicht festgestellt'
 webview_can_reach: 'Für dieses Modell nicht festgestellt. Die Beschränkung auf Metas WebView im Werkszustand wurde beim Portal 10" (2. Generation) bestätigt.'
 released: '2018'
@@ -19,14 +19,14 @@ evidence: [documented]
 sidebar:
   label: Portal (1. Generation)
   order: 5
-sourceCommit: e0363f58e1f5d1e1ef290e2bc3b240e3a89b015c
+sourceCommit: 0e4a4f53bbbf411d2d2bf33d4075cdfe59fa633e
 ---
 
 :::note
-**Nicht getestet.** Panel Assistant wurde noch auf keinem Portal der ersten Generation erprobt. Laut Besitzern melden sich beide Modelle als Metas Android-9-Plattform `aloha`, weshalb ihnen die Panel-App das Familienprofil für Meta Portal zuweist. <span lang="en">Nothing measured on the [Portal 10" (2nd gen)](/de/hardware/panels/meta/portal-10-gen2/) can be assumed here: it is a different, older platform.</span>
+**Nicht getestet.** Panel Assistant wurde noch auf keinem Portal der ersten Generation erprobt. Laut Besitzern melden sich beide Modelle als `aloha`, Metas Android-9-Plattform. Meldet ein Panel diesen Geräte-Codenamen, kann das mitgelieferte Familienprofil für Meta Portal passen. Installation und Hardwaresteuerung müssen auf diesen Modellen noch getestet werden. Das [Portal 10" (2. Generation)](/de/hardware/panels/meta/portal-10-gen2/) verwendet eine andere Plattform.
 :::
 
-Facebook brachte Portal und Portal+ im Oktober 2018 gemeinsam als seine ersten Smart-Displays für Videoanrufe auf den Markt, zunächst in den USA für 199 bzw. 349 US-Dollar. Beide haben dieselbe Kamera, dieselben Mikrofone und dieselben Bedienelemente für den Datenschutz. Sie verwenden dieselbe Android-basierte Software von Meta und unterscheiden sich bei Bildschirm und Ton. Verkäufer führen Geräte aller Generationen oft schlicht als „Portal“. Prüfe daher vor dem Kauf das Erscheinungsjahr und den Bildschirm.
+Facebook kündigte Portal und Portal+ im Oktober 2018 gemeinsam als seine ersten Smart-Displays für Videoanrufe an. Im November kamen sie in den USA für 199 bzw. 349 US-Dollar in den Verkauf. Beide haben dieselbe Kamera, dieselben Mikrofone und dieselben Bedienelemente für den Datenschutz und verwenden dieselbe Android-basierte Software von Meta. Ihre Bildschirme und ihr Ton unterscheiden sich. Verkäufer führen Geräte aller Generationen oft schlicht als „Portal“. Prüfe daher vor dem Kauf das Erscheinungsjahr und den Bildschirm.
 
 <a id="how-the-two-differ"></a>
 
@@ -34,7 +34,7 @@ Facebook brachte Portal und Portal+ im Oktober 2018 gemeinsam als seine ersten S
 
 |                  | Portal (1. Generation)                                                               | Portal+ (1. Generation)                                             |
 | ---------------- | ------------------------------------------------------------------------------------ | ------------------------------------------------------------------- |
-| Bildschirm       | 10,1 Zoll, 1280×800 (720p), Querformat                                               | 15,6 Zoll, 1920×1080 (1080p), zwischen Quer- und Hochformat drehbar |
+| Bildschirm       | 10,1 Zoll, 1280×800, Querformat                                                      | 15,6 Zoll, 1920×1080 (1080p), zwischen Quer- und Hochformat drehbar |
 | Lautsprecher     | Zwei Breitbandlautsprecher, 10 W                                                     | Zwei Hochtöner und ein 4-Zoll-Tieftöner                             |
 | Kamera           | 12 MP, 140° Sichtfeld, automatische Wahl des Bildausschnitts und automatischer Zoom  | Gleich                                                              |
 | Mikrofone        | Vier                                                                                 | Gleich                                                              |
@@ -48,11 +48,11 @@ Facebook brachte Portal und Portal+ im Oktober 2018 gemeinsam als seine ersten S
 
 ## Was das für den Einsatz als Panel bedeutet
 
-- **ADB.** Metas Entwicklerdokumentation führt die Modelle der ersten Generation neben den neueren Modellen für den Schalter **Settings › Debug › ADB Enabled** auf. Panel Assistant benötigt ihn zur Installation der Panel-App. Die an einem Gerät der zweiten Generation nachvollzogenen Schritte findest du unter [ADB aktivieren](/de/hardware/panels/meta/portal-10-gen2/#enabling-adb).
+- **ADB.** Metas Entwicklerdokumentation führt die Modelle der ersten Generation neben den neueren Modellen für den Schalter **<span lang="en">Settings › Debug › ADB Enabled</span>** auf. Der Schalter ist für diese Modelle dokumentiert; die Installation der Panel-App auf ihnen bleibt ungeprüft. Die an einem Gerät der zweiten Generation nachvollzogenen Schritte findest du unter [ADB aktivieren](/de/hardware/panels/meta/portal-10-gen2/#enabling-adb).
 - **Android 9** liegt über Android 8.0, der Mindestanforderung von Panel Assistant.
 - **Sensoren.** Besitzer berichten von einem Umgebungslichtsensor und keinem Bewegungssensor. Anders als bei Metas Software auf Geräten der zweiten Generation ist daher kein Aufwecken durch Bewegung zu erwarten.
 - **Standfuß des Portal+.** Der Bildschirm des Portal+ lässt sich auf einem festen Sockel drehen und ist so für die Aufstellung auf Schreibtisch oder Regal statt für die Wandmontage gedacht.
-- **Das Meta-Konto, ADB nach einem Neustart und das Zurücksetzen auf Werkseinstellungen** hängen von Metas gemeinsamer Software ab. Das Verhalten wurde am Portal 10" (2. Generation) geprüft und wird hier ebenfalls erwartet, ist aber noch nicht bestätigt. Lies [Vor dem Kauf](/de/hardware/panels/meta/portal-10-gen2/#before-you-buy).
+- **Meta-Konto, ADB nach einem Neustart und Werksreset.** Die Beobachtungen unter [Vor dem Kauf](/de/hardware/panels/meta/portal-10-gen2/#before-you-buy) stammen vom 10-Zoll-Gerät der zweiten Generation. Prüfe diese Verhaltensweisen auf einem Gerät der ersten Generation separat.
 
 Wenn du eines dieser Geräte besitzt, sind der in der Diagnose der Panel-App gemeldete Gerätecodename und die Android-Version die nützlichsten Angaben für eine [Meldung](https://github.com/panel-assistant/android/issues).
 

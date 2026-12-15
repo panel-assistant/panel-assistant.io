@@ -1,0 +1,185 @@
+---
+title: Smatek S9E
+description: Smatek S9E 的硬體資料：10.1 吋 Rockchip RK3566 嵌牆面板，具備兩個市電繼電器、四個 LED 背光按鍵、雷達接近感測、Zigbee、Ethernet 與 RS485。
+vendor: Smatek
+model: S9E
+soc: Rockchip RK3566
+android: '11'
+screen: 10.1 吋，1920 × 1200
+support: 社群已測試
+root: 繼電器、按鍵 LED、接近感測（回報應用程式 su 可用）
+webview_ships_with: '2024-07 韌體為 Chromium 83；2025-12 韌體為 131'
+webview_can_reach: '尚未確定：只有 root 與 userdebug 並不能驗證替換版本可用'
+released: '不早於 2021 年（依 RK3566 SoC 推估）'
+sold_as_note: 'Zigbee（Tuya）版本，具備兩個市電繼電器，AC 100-240 V'
+sold_as:
+  - brand: Smatek
+    name: 'S9E-NZ'
+    note: '不含 Zigbee 閘道器的 Android 版本：RS485、四個按鍵、AC 100-240 V'
+  - brand: Smatek
+    name: 'S9PE-NZ'
+    note: '與 S9E-NZ 相同，但以 Ethernet 供電（PoE）或 DC 9-24 V 取代市電'
+evidence: [firmware, documented, platform, owners]
+sidebar:
+  label: S9E
+sourceCommit: 0e4a4f53bbbf411d2d2bf33d4075cdfe59fa633e
+---
+
+未找到此處兩個版本的廠商韌體版本說明。比較結果以這兩個映像檔為依據。
+
+:::note
+規格來自 Smatek 商品頁。控制途徑來自 [seaky/nspanel_pro_tools_apk 議題 98](https://github.com/seaky/nspanel_pro_tools_apk/issues/98)、Home Assistant 社群討論串及擁有者回報。一位擁有者已在韌體 1.1.0 上，從 Home Assistant 切換繼電器與按鍵 LED（[議題 93](https://github.com/panel-assistant/android/issues/93)）。內建 S9E 設定檔屬實驗性。韌體映像檔與擁有者回報，確認了下列特定韌體上的個別途徑；並不代表所有 S9E 裝置皆獲完整支援。
+:::
+
+10.1 吋 **1920×1200** RK3566 嵌牆面板，與 TPA10 使用同系列 SoC，具備**兩個板載市電繼電器**、四個 LED 背光按鍵、雷達接近感測器，以及 **Zigbee、Ethernet 與 RS485**。
+
+<span id="initial-debugging-access"></span>
+
+## 初次啟用偵錯存取
+
+**不透過電腦在 TCP 連接埠 5555 啟用網路 ADB 的方法：尚未確立。** 已經執行 Panel Assistant 的面板，或提供 root 的韌體組建，並不能說明新面板首次啟用偵錯的方式。
+
+**初次啟用 USB 偵錯的程序也尚未確立。** 請向供應商索取適用於確切韌體版本的偵錯指引，並確認是否有 USB 資料連接埠。若支援 USB 偵錯，請使用 [USB 安裝程式](/zh-hant/install/install-over-usb/)；不要假設充電連接埠提供 ADB。此處沒有經驗證的原廠選單操作順序。
+
+檢查 root 必須先有可正常運作的 ADB 連線。root 存取與初次啟用偵錯存取，是兩個不同的問題。
+
+<span id="also-sold-as"></span>
+
+## 其他銷售名稱
+
+Smatek S9E、Smatek S9、S9E-NZ（無 Zigbee 閘道器）、S9PE、S9PE-NZ（PoE 變種）、`Build.MODEL` S9、`Build.DEVICE` rk3566_r、`ro.product.version` S9_Android_1.0.2 與 S9_Android_1.1.0。
+
+:::tip
+**繼電器會切換市電負載**（root sysfs，一位擁有者回報韌體 1.1.0 可用）。內建 [S9E 設定檔](#buttons-f1-to-f4-keyevents-app-direct)透過 root 輔助程式擷取四個 **F1 至 F4** 按鍵。請先檢查 WebView：2024-07 韌體內建 **Chromium 83**。
+:::
+
+| 項目           | 資料                                                                                                                                                                                                                                                           |
+| -------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| SoC            | Rockchip **RK3566**（四核心 Cortex-A55），與 TPA10 同系列 SoC                                                                                                                                                                                                  |
+| RAM 與儲存空間 | **2 GB** RAM、**16 GB** eMMC                                                                                                                                                                                                                                   |
+| 螢幕           | **10.1 吋**、**1920×1200** 多點觸控                                                                                                                                                                                                                            |
+| 連線           | Wi-Fi、Bluetooth、**Zigbee**、**RJ45 Ethernet**、**RS485**（另有 PoE 變種 **S9PE**）                                                                                                                                                                           |
+| 感測器         | 接近感測**雷達**、環境**光線**、**溫度與濕度**                                                                                                                                                                                                                 |
+| 輸入           | **4 個實體按鍵**，各有獨立 LED                                                                                                                                                                                                                                 |
+| 繼電器         | **2 個板載市電繼電器**                                                                                                                                                                                                                                         |
+| Root           | 廠商應用程式含 root 指令途徑（`execRootCmd`）。一位擁有者回報，在韌體 1.1.0 上可從應用程式沙箱使用 `su`。其他韌體的應用程式端 root 存取與輔助程式途徑，尚未驗證。                                                                                              |
+| 推出時間       | 無法有把握地確定日期；RK3566 SoC 系列約在 2021 年才上市，這是目前找到此面板最可靠的最早時間界線（[CNX Software 於 2020 年 12 月的 RK3566 資料表報導](https://www.cnx-software.com/2020/12/16/rockchip-rk3566-and-rk3568-datasheets-and-features-comparison/)） |
+
+:::danger
+下列控制介面會執行 **root sysfs** 寫入，而繼電器會切換**市電負載**。支援功能依回報途徑實作，且有擁有者回報 1.1.0 上的繼電器與按鍵 LED 可用；1.0.2 的 `st_relay` 途徑**尚未確認**，因此依賴此功能前，請先在自己的 S9E 上驗證。
+:::
+
+:::tip
+舊韌體內建 **Chromium 83**。2025-12 韌體內建 Chromium 131。此型號尚無經驗證的 WebView 替換方式。只有 root 與 userdebug 組建，不能證明替換相容性。請參閱[更新系統 WebView](/zh-hant/hardware/guides/update-the-webview/)。
+:::
+
+:::tip
+S9E 有四個正面功能按鍵，但沒有已記錄的電源與音量鍵復原組合。其分割區表、root 途徑與復原程序尚未在實機上擷取，因此不要將 TPA10 和 WF1589T 的[韌體備份指引](/zh-hant/hardware/guides/firmware-backup-and-restore/)原封不動地套用到它。
+:::
+
+<span id="firmware-versions"></span>
+
+## 韌體版本
+
+已分析兩個原廠映像檔。它們是採 AOSP 動態分割區格式、以區塊為基礎的 OTA `.zip` 檔：使用 `brotli -d` 解壓縮 `.new.dat.br`，以 `lpunpack` 解開 super 映像檔，再用 `strings` 搜尋 `build.prop` 與 init `.rc` 檔案。兩者均回報 `Build.MODEL` 為 **`S9`**、`Build.DEVICE` 為 **`rk3566_r`**，Android 11；廠商組建代碼位於 **`ro.product.version`**：
+
+| 映像檔                             | `ro.product.version` | 組建                         | 繼電器類別            |
+| ---------------------------------- | -------------------- | ---------------------------- | --------------------- |
+| `S9_1920x1200_20240712_Android_US` | `S9_Android_1.0.2`   | `eng.*.20240712`             | `/sys/class/st_relay` |
+| `S9_1920x1200_20251202_Android_US` | `S9_Android_1.1.0`   | `eng.xiaolp.20251202.160404` | `/sys/class/strelay`  |
+
+:::caution
+**兩個已記錄的韌體映像檔，繼電器 sysfs 類別不同。** 1.0.2 映像檔使用 `/sys/class/st_relay`，1.1.0 映像檔使用 `/sys/class/strelay`。後者也出現在[擁有者回報](https://github.com/panel-assistant/android/issues/3)中。面板應用程式探查兩個類別名稱，使用面板實際提供的那一個。請參閱[繼電器](#relays-strelay-or-st_relay-class-root)。
+:::
+
+兩個映像檔均由回報者從 Smatek 取得並分享：`S9_1920x1200_20240712_Android_US`（**1.0.2**）及 `S9_1920x1200_20251202_Android_US`（**1.1.0**）。原本位於 `docs.smatek.store:10001` 的 Smatek 下載連結已無法連線；請聯絡 Smatek 支援或回報者索取副本。
+
+兩個映像檔的產品版本皆以 S9 開頭。內建設定檔將此前綴作為其中一項比對規則。設定檔相符，並不能驗證其他韌體的硬體途徑。
+
+<span id="relays-strelay-or-st_relay-class-root"></span>
+
+## 繼電器：`strelay` 或 `st_relay` 類別（root）
+
+面板應用程式僅在具有繼電器 sysfs 類別的面板上，將兩個市電繼電器提供為 `switch.<panel>_relay1` 與 `switch.<panel>_relay2`。
+
+:::note
+**類別名稱取決於韌體**（見[韌體版本](#firmware-versions)）：已記錄的 1.0.2 映像檔為 `st_relay`，1.1.0 映像檔為 `strelay`。面板應用程式會探查**兩者**。1.0.2 途徑的實機運作仍未驗證。
+:::
+
+```bash
+# firmware 1.1.0 (owner-reported)
+echo 1 > /sys/class/strelay/relay1    # on
+echo 0 > /sys/class/strelay/relay1    # off
+echo 1 > /sys/class/strelay/relay2
+
+# firmware 1.0.2 (documented image; relay path unverified on live hardware)
+echo 1 > /sys/class/st_relay/relay1
+```
+
+<a id="buttons-f1-to-f4-keyevents-app-direct"></a>
+
+<span id="buttons-f1-to-f4-through-the-root-helper"></span>
+
+## 按鍵：透過 root 輔助程式讀取 `F1` 至 `F4`
+
+在面板應用程式 1.0.8 與 1.1 開發版應用程式的內建實驗性 S9E 設定檔中，root 輔助程式透過 evdev 讀取四個按鍵。Home Assistant 會在 `event.<panel>_button` 收到 `KEYCODE_F1` 至 `KEYCODE_F4`，並在每個按鍵放開時收到相應的 `_RELEASED` 事件。設定檔會獨占按鍵，避免透過 Android 無障礙服務重複回報每次按下事件。
+
+<span id="led-per-button-gpio-backlight"></span>
+
+## LED：各按鍵的 GPIO 背光
+
+每個按鍵的 LED 位於 `/sys/class/gpio/gpio<16+keycode>/value`，對 F1 至 F4 而言是 GPIO **147 至 150**。每個都是單色開關燈。面板應用程式將其提供為 `light.<panel>_button_led1` 至 `light.<panel>_button_led4`（透過 `su` 切換），從設定檔的 `hardware.button_led_gpio_base` 起算。這些 LED **不在** `/sys/class/leds` 下；S9E 該處只有 `mmc2::` SD 卡 LED。它們是原始 GPIO。
+
+:::note
+**韌體分析：**init 指令碼**只匯出 `gpio113`**。按鍵 LED 腳位 **gpio147 至 gpio150 不會在開機時匯出**，因此匯出前不存在 `/sys/class/gpio/gpioNNN/value` 節點。面板應用程式會在首次寫入前，依需要匯出各腳位，並設為輸出；這就是即使開機未匯出，LED 仍可運作的原因。
+:::
+
+```bash
+echo 147 > /sys/class/gpio/export        # one-time, if the node is absent
+echo 1 > /sys/class/gpio/gpio147/value   # button F1 LED on
+```
+
+:::tip
+韌體另有 **RGB 狀態 LED**（`led_r`、`led_g`、`led_b`）、**震動馬達**與 **Ethernet 活動 LED**。面板應用程式均未提供。
+:::
+
+<span id="sensors-proximity-comes-from-gpio-18-not-sensormanager"></span>
+
+## 感測器：接近感測來自 GPIO 18，而非 `SensorManager`
+
+:::caution
+`SensorManager` 註冊了一個接近感測器，資料為 `Proximity=yes · Binary · 0/1 cm`。回報者的 S9E 上，此感測器沒有傳送事件，但光感測器可用（約 46 lx）。回報者透過 `gpio18` 確認了接近感測。[後續回報](https://github.com/panel-assistant/android/issues/5)。
+:::
+
+應用程式的 S9E 設定檔，透過 root 輔助程式從 GPIO 18 讀取接近感測。
+
+```bash
+cat /sys/class/gpio/gpio18/value   # 1 = near, 0 = far  (no export needed — reporter-confirmed)
+```
+
+S9E 設定檔宣告 `sensors.proximity_gpio: 18`。root 輔助程式持續開啟數值描述元，在核心支援 GPIO 邊緣事件時立即串流變化；否則，每秒重新檢查同一描述元兩次。描述元遺失時會明確回報，因此 Home Assistant 將感測器顯示為無法使用，直到復原後的輔助程式串流提供目前數值。此訊號採用與 Android 感測器相同的引導設定與已儲存校準。設定成功後，即可提供經校準的存在感測與手勢輸出。回報者確認 GPIO 18 為 **0 遠、1 近**，引導設定則會量測兩端點。環境光使用 `SensorManager`。內建設定檔中的室內溫度與濕度，使用 root 輔助程式的直接 I²C 感測器途徑。
+
+<span id="access-model-summary"></span>
+
+## 存取模式摘要
+
+- **繼電器：**透過繼電器 sysfs 類別（root）提供 `switch.<panel>_relay1` 與 `switch.<panel>_relay2`；同時探查 `strelay` 與 `st_relay`。
+- **按鍵：**透過 root 輔助程式，在 `event.<panel>_button` 提供 `KEYCODE_F1` 至 `KEYCODE_F4` 及對應 `_RELEASED` 事件。
+- **按鍵 LED：**透過 `su` 提供 `light.<panel>_button_led1` 至 `light.<panel>_button_led4`（GPIO 147 至 150，依需要匯出）。
+- **接近感測：**由 root 輔助程式持續開啟的 `gpio18` 事件串流，提供經校準的 `binary_sensor.<panel>_proximity` 與正規化的 `sensor.<panel>_proximity_level`。
+- **光線：**透過 `SensorManager` 提供 `sensor.<panel>_illuminance`，已有可用回報。
+- **室內溫度與濕度：**由 root 輔助程式透過設定檔指定的直接 I²C 途徑讀取。
+- **關閉螢幕：**內建設定檔選擇 `su-blpower`，在保持 Android 可互動的情況下關閉背光。應用程式先嘗試 root 輔助程式，若無回應，可使用應用程式端 `su`。
+
+<span id="sources"></span>
+
+## 資料來源
+
+- [GitHub 上的 Smatek S9E 回報](https://github.com/panel-assistant/android/issues/3)：回報者的 `/diag`（偵測字串、`SensorManager` 接近感測）、繼電器類別從 `st_relay` 改名為 `strelay`，以及兩個韌體映像檔。
+- 該回報者分享的 Smatek S9E 原廠韌體：1.0.2（20240712）與 1.1.0（20251202），即分析的兩個映像檔。原始 Smatek 下載連結（`docs.smatek.store:10001`）已無法連線。
+- [seaky/nspanel_pro_tools_apk 議題 98，「新增 Smatek S9E 支援」](https://github.com/seaky/nspanel_pro_tools_apk/issues/98)：繼電器（`st_relay`）、按鍵（鍵碼 131 至 134）、按鍵 LED（GPIO 147 至 150）及接近感測（GPIO 18）控制途徑。
+- [Home Assistant 社群：「Smatek S9E 觸控面板」](https://community.home-assistant.io/t/smatek-s9e-touch-panel/828244)：WebView 更新、GPIO 18 接近感測指令碼、整合說明。
+- [Smatek S9E 產品頁面](https://smatek.com/product/10-1-inch-smart-control-panel-s9e/)。
+- [Smatek S9E-NZ 市電變種](https://smatek.com/product/10-1-inch-android-panel-s9e-nz/)。
+- [Smatek S9PE-NZ PoE 變種](https://smatek.com/product/10-inch-poe-android-smart-control-panel-s9pe-nz/)。
+- [Smatek S9E 規格表（PDF）](https://smatek.com/wp-content/uploads/2025/03/Smatek-S9E-10-Super-Smart-Control-Panelin-wall-SPEC.pdf)：僅含影像的掃描檔，無法擷取文字，但為原始資料表。

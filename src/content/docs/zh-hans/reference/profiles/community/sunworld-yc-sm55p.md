@@ -1,7 +1,7 @@
 ---
 title: Sunworld YC-SM55P
 description: 社区配置文件的证据说明，涵盖一位贡献者使用的、搭载 Portworld P76S01 主板的 5.5 英寸 Sunworld YC-SM55P。
-sourceCommit: cb91a53b7fe4ae129274b56dae846d3dcc4a9eff
+sourceCommit: 0e4a4f53bbbf411d2d2bf33d4075cdfe59fa633e
 ---
 
 :::caution
@@ -32,18 +32,18 @@ sourceCommit: cb91a53b7fe4ae129274b56dae846d3dcc4a9eff
 
 ## 仍待确认的硬件
 
-厂商镜像包含 AHT20 温湿度传感器、EM3071x 光线和接近传感器，以及 GC2145 摄像头的设备树条目。运行中的 I2C 总线上也出现了相应条目，但设备树节点并不能证明某个组件已实际安装、已向 Android 提供接口或可供 ha-paneld 使用。报告者表示成品没有摄像头或接近传感器，因此初版配置文件将所有这些可选设备保持为禁用状态。
+厂商镜像包含 AHT20 温湿度传感器、EM3071x 光线和接近传感器，以及 GC2145 摄像头的设备树条目。运行中的 I2C 总线上也出现了相应条目，但设备树节点并不能证明某个组件已实际安装、已向 Android 提供接口或可供 ha-paneld 使用。报告者表示成品没有摄像头或接近传感器，因此本草案不声明这些可选设备中的任何一个。
 
 固件还包含 Portworld 的开机启动和人体感应工具。此修订版未禁用它们，因为尚未检查它们在这款具体产品上的用途和影响。
 
 ## 首次激活
 
-在有人能够看到并触摸面板的情况下，按照[社区目录操作流程](/zh-hans/reference/profiles/community/)导入 [`community-sunworld-yc-sm55p-p76s01.yaml`](https://github.com/panel-assistant/android/blob/main/docs/profiles/unofficial/community-sunworld-yc-sm55p-p76s01.yaml)，验证并激活它。重启后：
+按照适用于已安装版本的[社区目录操作流程](/zh-hans/reference/profiles/community/)，检查并试用 [`community-sunworld-yc-sm55p-p76s01.yaml`](https://github.com/panel-assistant/android/blob/main/docs/profiles/unofficial/community-sunworld-yc-sm55p-p76s01.yaml)。请安排一位能看到并触摸面板的人在现场。面板应用恢复运行后：
 
-1. 确认配置文件页面将 `Unofficial Sunworld YC-SM55P (P76S01)` 显示为当前激活的配置文件，且未回滚到 Generic。
+1. 确认正在运行的配置文件为 `Unofficial Sunworld YC-SM55P (P76S01)`，且修订版正是你试用的版本。确认应用没有恢复之前的配置文件。
 2. 分别通过面板界面和 Home Assistant 检查亮度、息屏和触摸唤醒。
 3. 检查音量键和音频播放；如果零售设备配有麦克风，也检查麦克风。
-4. 记录是否实际可获取环境光、接近、温度、湿度或摄像头数据；不要仅凭 I2C 列表作出推断。
-5. 在依赖此配置文件进行无人值守运行之前，先实际操作一次**回滚**。
+4. 记录是否实际可获取环境光、接近、温度、湿度或摄像头数据。I2C 总线上的设备条目并不能证明该组件实际已安装。
+5. 在现场人员仍在面板旁时，先检查并测试恢复，再依赖此配置文件进行无人值守运行。在已发布的面板应用 1.0 中，如果**配置文件**（<span lang="en">**Profile**</span>）选项卡提供**回滚**（<span lang="en">**Rollback**</span>），请使用它。在 Panel Assistant 1.1 开发构建中，配合兼容的面板应用，在**面板工具**（<span lang="en">**Panel tools**</span>）下选择测试面板，并检查**恢复**（<span lang="en">**Recovery**</span>）。中央分配或默认配置文件策略可能覆盖或阻止恢复。
 
-首次激活的结果可用于将已确认的固件移入 `tested_firmware`，并以经过实机测试支持的硬件声明补上这些出于谨慎而省略的内容。
+只有在该固件构建上测试了确切修订版并记录结果后，才能将该构建加入 `tested_firmware`。只有实机测试确认某个可选设备已安装且可用时，才声明该设备。

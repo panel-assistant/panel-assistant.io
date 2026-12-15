@@ -7,7 +7,7 @@ soc: Brak danych producenta
 android: '9'
 screen: '10,1 cala, 1280 × 800; Portal+ 15,6 cala, 1920 × 1080'
 support: Nieprzetestowane
-root: 'Bez roota; przełącznik ADB Meta powinien wystarczyć'
+root: Nie udokumentowano roota; Meta dokumentuje przełącznik ADB, a instalacja nie jest przetestowana
 webview_ships_with: 'Brak potwierdzonych danych dla tego modelu'
 webview_can_reach: 'Brak potwierdzonych danych dla tego modelu. Ograniczenie fabrycznego WebView do wersji Meta potwierdzono na Portal 10 cali (2. generacja).'
 released: '2018'
@@ -19,14 +19,14 @@ evidence: [documented]
 sidebar:
   label: Portal (1. generacja)
   order: 5
-sourceCommit: e0363f58e1f5d1e1ef290e2bc3b240e3a89b015c
+sourceCommit: 0e4a4f53bbbf411d2d2bf33d4075cdfe59fa633e
 ---
 
 :::note
-**Nieprzetestowane.** Dotąd nie uruchomiono Panel Assistant na żadnym urządzeniu Portal pierwszej generacji. Według właścicieli oba modele zgłaszają identyfikator `aloha`, platformy Meta z Androidem 9, dlatego aplikacja panelu przypisuje im profil rodziny Meta Portal. <span lang="en">Nothing measured on the [Portal 10" (2nd gen)](/pl/hardware/panels/meta/portal-10-gen2/) can be assumed here: it is a different, older platform.</span>
+**Nieprzetestowane.** Dotąd nie uruchomiono Panel Assistant na żadnym urządzeniu Portal pierwszej generacji. Według właścicieli oba modele zgłaszają identyfikator `aloha`, platformy Meta z Androidem 9. Gdy panel zgłasza ten kryptonim urządzenia, dołączony profil rodziny Meta Portal może do niego pasować. Instalacja i sterowanie sprzętem nadal wymagają testów na tych modelach. [Portal 10" (2. generacja)](/pl/hardware/panels/meta/portal-10-gen2/) korzysta z innej platformy.
 :::
 
-Facebook wprowadził Portal i Portal+ razem w październiku 2018 roku jako swoje pierwsze inteligentne wyświetlacze do rozmów wideo. Początkowo sprzedawano je w Stanach Zjednoczonych za 199 i 349 USD. Mają tę samą kamerę, mikrofony, funkcje ochrony prywatności i oprogramowanie Meta oparte na Androidzie. Różnią się ekranem i dźwiękiem. Sprzedawcy często opisują wszystkie generacje po prostu jako „Portal”, więc przed zakupem sprawdź rok premiery i ekran.
+Facebook zapowiedział Portal i Portal+ razem w październiku 2018 roku jako swoje pierwsze inteligentne wyświetlacze do rozmów wideo. Trafiły do sprzedaży w Stanach Zjednoczonych w listopadzie za 199 i 349 USD. Mają tę samą kamerę, mikrofony, funkcje ochrony prywatności i oprogramowanie Meta oparte na Androidzie. Różnią się ekranem i dźwiękiem. Sprzedawcy często opisują wszystkie generacje po prostu jako „Portal”, więc przed zakupem sprawdź rok premiery i ekran.
 
 <a id="how-the-two-differ"></a>
 
@@ -34,7 +34,7 @@ Facebook wprowadził Portal i Portal+ razem w październiku 2018 roku jako swoje
 
 |                      | Portal (1. generacja)                                                   | Portal+ (1. generacja)                                        |
 | -------------------- | ----------------------------------------------------------------------- | ------------------------------------------------------------- |
-| Ekran                | 10,1 cala, 1280×800 (720p), poziomy                                     | 15,6 cala, 1920×1080 (1080p), obracany do położenia pionowego |
+| Ekran                | 10,1 cala, 1280×800, poziomy                                            | 15,6 cala, 1920×1080 (1080p), obracany do położenia pionowego |
 | Głośniki             | Dwa pełnopasmowe, 10 W                                                  | Dwa wysokotonowe i 4-calowy niskotonowy                       |
 | Kamera               | 12 MP, pole widzenia 140°, automatyczne kadrowanie i przybliżanie       | Tak samo                                                      |
 | Mikrofony            | Cztery                                                                  | Tak samo                                                      |
@@ -48,11 +48,11 @@ Facebook wprowadził Portal i Portal+ razem w październiku 2018 roku jako swoje
 
 ## Korzystanie z urządzenia jako panelu
 
-- **ADB.** Dokumentacja dla deweloperów Meta wymienia modele pierwszej generacji obok nowszych w opisie przełącznika **Settings › Debug › ADB Enabled**, którego Panel Assistant potrzebuje do zainstalowania aplikacji panelu. Zobacz [włączanie ADB](/pl/hardware/panels/meta/portal-10-gen2/#włączanie-adb), aby poznać kroki sprawdzone na egzemplarzu drugiej generacji.
+- **ADB.** Dokumentacja dla deweloperów Meta wymienia modele pierwszej generacji obok nowszych w opisie przełącznika **<span lang="en">Settings › Debug › ADB Enabled</span>**. Przełącznik jest udokumentowany dla tych modeli, a instalacja aplikacji panelu pozostaje nieprzetestowana. Zobacz [włączanie ADB](/pl/hardware/panels/meta/portal-10-gen2/#włączanie-adb), aby poznać kroki zmierzone na egzemplarzu drugiej generacji.
 - **Android 9** jest nowszy niż Android 8.0, którego wymaga Panel Assistant.
 - **Czujniki.** Według właścicieli urządzenia mają czujnik światła otoczenia, ale nie mają czujnika ruchu. Nie należy więc oczekiwać wybudzania po wykryciu ruchu, które oprogramowanie Meta zapewnia w drugiej generacji.
 - **Podstawa Portal+.** Ekran Portal+ obraca się na nieruchomej podstawie, dlatego urządzenie nadaje się na biurko lub półkę, a nie na ścianę.
-- **Konto Meta, działanie ADB po restarcie i przywracanie ustawień fabrycznych** zależą od wspólnego oprogramowania Meta. Sprawdzono je na Portal 10" (2. generacja). Podobnego zachowania oczekuje się również tutaj, ale go nie potwierdzono. Zobacz [informacje przed zakupem](/pl/hardware/panels/meta/portal-10-gen2/#przed-zakupem).
+- **Konto Meta, działanie ADB po restarcie i przywracanie ustawień fabrycznych.** Obserwacje w [informacjach przed zakupem](/pl/hardware/panels/meta/portal-10-gen2/#przed-zakupem) pochodzą z modelu 10" (2. generacja). Sprawdź te zachowania osobno na egzemplarzu pierwszej generacji.
 
 Jeśli masz jeden z tych modeli, najbardziej przydatne będą nazwa kodowa urządzenia i wersja Androida odczytane z diagnostyki aplikacji panelu. Możesz je [przesłać w zgłoszeniu](https://github.com/panel-assistant/android/issues).
 

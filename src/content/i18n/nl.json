@@ -197,5 +197,13 @@
   "hardware.table.field.root": "Roottoegang",
   "hardware.table.field.webview_ships_with": "WebView — Meegeleverd",
   "hardware.table.field.webview_can_reach": "WebView — Haalbaar",
-  "hardware.table.field.released": "Uitgebracht"
+  "hardware.table.field.released": "Uitgebracht",
+  "hardware.sold_as.intro_multiple_brands": "Deze hardware wordt onder verschillende merken verkocht. Deze pagina behandelt alle onderstaande namen.",
+  "hardware.sold_as.intro": "Deze pagina behandelt alle onderstaande namen.",
+  "hardware.sold_as.region_label": "Namen waaronder deze hardware wordt verkocht",
+  "hardware.sold_as.brand": "Merk",
+  "hardware.sold_as.name": "Naam",
+  "hardware.sold_as.difference": "Verschillen",
+  "hardware.sold_as.main_name": "Hoofdnaam",
+  "hardware.sold_as.same_hardware": "Dezelfde hardware"
 }
