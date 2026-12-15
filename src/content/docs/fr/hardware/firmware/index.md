@@ -1,7 +1,7 @@
 ---
 title: Micrologiciels
 description: Consultez les versions de micrologiciel Sonoff, Shelly et Meta Portal indexées par modèle et par version, avec les disponibilités enregistrées et les liens d’archive.
-sourceCommit: 0e4a4f53bbbf411d2d2bf33d4075cdfe59fa633e
+sourceCommit: d065bdd77558dea8c6c28cb09dddd98e83118cf7
 sidebar:
   label: Vue d’ensemble
   order: 0
@@ -18,6 +18,10 @@ L’index ne répertorie que les versions qui ont été trouvées. L’absence d
 :::
 
 ## Micrologiciels par fabricant
+
+:::danger[Shelly Wall Display : rester sur la version 2.8.5 ou antérieure]
+**Ne mettez pas à jour les modèles Shelly Wall Display modernes (X2i, XL, X1i, U1 ou D1) vers le micrologiciel 2.8.6 ou 2.8.7 tant que leur compatibilité n’a pas été vérifiée.** Le micrologiciel 2.8.6 supprime l’exception par modèle au verrouillage imposé par le propriétaire de l’appareil et ajoute un mécanisme de surveillance de `ACTION_PREFERRED_ACTIVITY_CHANGED`. Sur tous les modèles, celui-ci rétablit systématiquement le lanceur Stargate de Shelly comme application HOME préférée persistante dès que l’activité principale de Stargate s’exécute ou que l’application HOME change. L’option **Désinstaller toutes les mises à jour** disparaît également. Le micrologiciel 2.8.7 conserve ce verrouillage. Voir [avertissement sur le micrologiciel de la gamme Shelly Wall Display](/fr/hardware/panels/shelly/#current-firmware-and-compatibility).
+:::
 
 - [Sonoff NSPanel Pro](/fr/hardware/firmware/nspanel-pro/) présente le schéma des URL du CDN CoolKit, la méthode de vérification d’une URL, la procédure de mise à jour et la procédure de flashage vérifiée sur le matériel. Les [versions pour les modèles 86P et 120P](/fr/hardware/firmware/builds/) sont répertoriées séparément.
 - La [page de la gamme Shelly Wall Display](/fr/hardware/panels/shelly/#firmware-ota-mechanism) décrit les canaux OTA, les points de terminaison de mise à jour et le format des fichiers. L’[index des versions](/fr/hardware/firmware/builds/) indique quels canaux OTA partagés correspondent à chacun des modèles documentés.

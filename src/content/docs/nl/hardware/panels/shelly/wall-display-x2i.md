@@ -15,8 +15,12 @@ evidence: [bench, mostly-open, firmware, documented]
 sidebar:
   label: Wall Display X2i
   order: 4
-sourceCommit: 0e4a4f53bbbf411d2d2bf33d4075cdfe59fa633e
+sourceCommit: d065bdd77558dea8c6c28cb09dddd98e83118cf7
 ---
+
+:::danger[Blijf op firmware 2.8.5 of eerder]
+**Werk je Shelly Wall Display X2i pas bij naar firmware 2.8.6 of 2.8.7 als die versies zijn gekwalificeerd.** Firmware 2.8.6 verwijdert de uitzondering per model op de vergrendeling door de apparaateigenaar en voegt een `ACTION_PREFERRED_ACTIVITY_CHANGED`-watchdog toe. Telkens wanneer de hoofdactiviteit van Stargate wordt uitgevoerd of de HOME-app verandert, stelt de watchdog namens de apparaateigenaar Shelly’s Stargate-launcher onvoorwaardelijk opnieuw in als permanente voorkeursapp voor HOME. Firmware 2.8.7 handhaaft deze vergrendeling. Firmware 2.8.6 verwijdert ook **Alle updates verwijderen**. Een update terugdraaien via Instellingen is daardoor niet mogelijk. Zie de [firmwarewaarschuwing voor deze productfamilie](/nl/hardware/panels/shelly/#huidige-firmware-en-compatibiliteit).
+:::
 
 :::note
 **Dit is de enige Shelly Wall Display die op echte hardware is onderzocht.** De historische metingen komen van één winkelexemplaar op fabrieksfirmware 2.5.4 en daarna 2.7.4. Sindsdien zijn geselecteerde handelingen gecontroleerd op 2.8.2, 2.8.3, 2.8.4 en 2.8.5 tijdens de ontwikkeling van versie 1.0; de [firmwaresectie](#firmware-and-why-the-shipped-version-matters) legt de beperkingen vast. De specificatietabel combineert die metingen met Shelly's productgegevens. De lessen van de X2i over Shelly's firmware bepalen ook de ondersteuning van de [X1i](/nl/hardware/panels/shelly/wall-display-x1i/) en [XL](/nl/hardware/panels/shelly/wall-display-xl/), zoals de [familiepagina](/nl/hardware/panels/shelly/#what-the-x2i-means-for-the-rest-of-the-line) uitlegt; de hardwaregegevens hier gelden alleen voor de X2i.
@@ -155,7 +159,7 @@ Zoals gecontroleerd op **2026-10-12**, boden beide firmwarekanalen **stabiele 2.
 
 Deze tests dekken alleen die handelingen; de schermbedieningsfixes zijn uitgebracht in 1.0. Ze bewijzen geen volledige compatibiliteit met een van beide firmwareversies. Aanraken met een echte vinger en gepaarde dichtbij/veraf-metingen van nabijheid en omgevingslicht moeten nog worden gekwalificeerd. De nabijheidsdriver was gezond, maar vereiste nog kalibratie. Vermeld je firmwareversie als je na een update een probleem meldt.
 
-Sinds **2.8.0** bieden moderne modellen <span lang="en">**Uninstall all updates**</span> om terug te keren naar de oorspronkelijk geleverde versie van de leveranciersapp. De geleverde 2.5.4 van dit exemplaar is ouder dan 2.6.2, dus volgens Shelly herstelt die handeling ook de fabrieksinstellingen. Maak eerst aparte back-ups van de instellingen van Panel Assistant en Shelly; geen van beide is een volledige Android-herstelimage. Het is niet geverifieerd dat Panel Assistant bij die handeling behouden blijft. Zie de [herstelnotities voor de familie](/nl/hardware/panels/shelly/#returning-to-the-shipped-version) voor de exacte beperkingen.
+Van firmware **2.8.0** tot en met **2.8.5** boden moderne modellen <span lang="en">**Uninstall all updates**</span> om terug te keren naar de meegeleverde versie van de fabrikantapp. **Firmware 2.8.6 verwijdert deze optie** en vergrendelt op alle modellen onvoorwaardelijk de HOME-app via de apparaateigenaar. Die vergrendeling blijft in 2.8.7 van kracht. Houd je X2i op **2.8.5 of eerder** totdat 2.8.6 en latere versies zijn gekwalificeerd. De geleverde 2.5.4 van dit exemplaar is ouder dan 2.6.2, dus volgens Shelly herstelt die handeling ook de fabrieksinstellingen. Maak eerst aparte back-ups van de instellingen van Panel Assistant en Shelly; geen van beide is een volledige Android-herstelimage. Het is niet geverifieerd dat Panel Assistant bij die handeling behouden blijft. Zie de [herstelnotities voor de familie](/nl/hardware/panels/shelly/#returning-to-the-shipped-version) voor de exacte beperkingen.
 
 Zie de [Wall Display-familiepagina](/nl/hardware/panels/shelly/) voor de OTA-eindpunten van het `WallDisplayV2`-kanaal en de firmwareversiegeschiedenis.
 

@@ -1,9 +1,9 @@
 ---
 title: Asistent vocal
-description: Folosește microfonul panoului ca satelit Assist pentru Home Assistant. Cuvinte de activare, fluxuri, anunțuri și depanare.
+description: Folosește microfonul panoului ca asistent vocal pentru Assist din Home Assistant. Cuvinte de activare, fluxuri, anunțuri și depanare.
 ---
 
-Un panou cu microfon poate funcționa ca [satelit Assist](https://www.home-assistant.io/voice_control/) pentru Home Assistant. Ascultă după un cuvânt de activare, transmite comanda către Home Assistant și redă răspunsul prin difuzorul panoului. Satelitul este o entitate `assist_satellite.<panel>` pe dispozitivul deja înregistrat în Home Assistant, așa că nu trebuie să adaugi un dispozitiv separat. Sunetul trece prin conexiunea pe care panoul o folosește deja.
+Un panou cu microfon poate funcționa ca asistent vocal pentru [Assist](https://www.home-assistant.io/voice_control/) din Home Assistant. Ascultă după un cuvânt de activare, transmite comanda către Home Assistant și redă răspunsul prin difuzorul panoului. Asistentul vocal este disponibil ca entitate `assist_satellite.<panel>` pe dispozitivul deja înregistrat în Home Assistant, așa că nu trebuie să adaugi un dispozitiv separat. Sunetul trece prin conexiunea pe care panoul o folosește deja.
 
 :::note
 Cardul **Voce** este disponibil când profilul dispozitivului declară un microfon sau când profilul nu specifică nimic, dar Android raportează un microfon încorporat. Un microfon neverificat trebuie să treacă testul de captură al panoului înainte de a începe ascultarea. Dacă profilul declară explicit că nu există microfon, cardul **Voce** nu apare.
@@ -20,7 +20,7 @@ La o instalare nouă, asistentul vocal pornește implicit dacă profilul panoulu
 3. La **Cuvinte de activare** (**Wake words**), bifează fiecare cuvânt la care vrei să răspundă panoul.
 4. La **Fluxuri pentru activarea vocală** (**Wake word pipelines**), alege fluxul Assist pentru fiecare cuvânt bifat.
 
-Când asistentul vocal este oprit, acesta eliberează accesul rezervat la microfon. Când un panou compatibil și conectat raportează că asistentul vocal este oprit, integrarea Panel Assistant dezactivează în Home Assistant entitatea satelit Assist a panoului. O altă funcție activă poate folosi în continuare microfonul, de exemplu sunetul ambiental al camerei video.
+Când asistentul vocal este oprit, acesta eliberează accesul rezervat la microfon. Când un panou compatibil și conectat raportează că asistentul vocal este oprit, integrarea Panel Assistant dezactivează în Home Assistant entitatea Assist a panoului. O altă funcție activă poate folosi în continuare microfonul, de exemplu sunetul ambiental al camerei video.
 
 <a id="wake-words-and-pipelines"></a>
 
@@ -28,7 +28,7 @@ Când asistentul vocal este oprit, acesta eliberează accesul rezervat la microf
 
 Panoul include patru cuvinte de activare: **Okay Nabu**, **Hey Jarvis**, **Hey Mycroft** și **Alexa**. Poți activa mai multe simultan și poți asocia fiecăruia un flux Assist diferit. Astfel, asistentul poate răspunde într-o altă limbă sau poate apela alt agent conversațional, în funcție de cuvântul rostit. Dacă păstrezi setarea implicită pentru un cuvânt, se folosește fluxul preferat în acel moment în Home Assistant. Dacă ștergi ulterior un flux asociat, cuvântul respectiv revine la fluxul preferat.
 
-Poți modifica lista de cuvinte active și din Home Assistant. Setările satelitului, din **Configurare → Asistenți vocali** sau de pe pagina dispozitivului, afișează aceeași listă și trimit modificările către panou. Fluxul fiecărui cuvânt se alege din pagina **Configurare** a panoului.
+Poți modifica lista de cuvinte active și din Home Assistant. Setările entității Assist, din **Configurare → Asistenți vocali** sau de pe pagina dispozitivului, afișează aceeași listă și trimit modificările către panou. Fluxul fiecărui cuvânt se alege din pagina **Configurare** a panoului.
 
 Panoul detectează el însuși cuvintele de activare, fără să trimită sunetul în cloud sau la serverul Home Assistant pentru detectare. Panoul începe să transmită sunet către Home Assistant doar după ce aude un cuvânt de activare și doar cât timp serviciul de transcriere primește comanda. Transmisia se oprește imediat ce Home Assistant semnalează că s-a încheiat comanda.
 
@@ -52,7 +52,7 @@ După activarea asistentului vocal, `assist_satellite.announce` redă un mesaj p
 
 ## Mai mulți asistenți în aceeași cameră
 
-Dacă doi sateliți ai aceleiași instanțe Home Assistant aud același cuvânt de activare la cel mult două secunde distanță, Home Assistant suprimă dublura și răspunde un singur satelit. Regula se aplică tuturor sateliților din instanță, indiferent de zona Home Assistant, inclusiv unui panou și unui satelit pe care îl folosești deja. Atribuie-le cuvinte de activare diferite dacă vrei să alegi dispozitivul care răspunde într-o cameră comună.
+Dacă două dispozitive raportează același cuvânt de activare către Assist din aceeași instanță Home Assistant la cel mult două secunde distanță, Assist ignoră a doua raportare. Regula se aplică și când dispozitivele se află în zone diferite. Atribuie-le cuvinte de activare diferite ca să alegi prin voce care dispozitiv răspunde.
 
 <a id="the-dashboards-own-assist-button"></a>
 
@@ -82,4 +82,4 @@ Pe lângă lista de cuvinte de activare, cardul **Voce** include câteva opțiun
 
 **Panoul se activează, dar nu înțelege comanda.** Mărește puțin **Câștig microfon (dB)** și încearcă din nou. Câștigul afectează doar sunetul trimis pentru transcriere. Dacă antrenezi propriul cuvânt de activare, jurnalul panoului înregistrează și încercările care s-au apropiat de prag, cu scorul obținut. Așa poți vedea cât de aproape a fost detectarea unei rostiri nerecunoscute. Consultă ghidul despre [cuvinte de activare personalizate](/ro/manage/custom-wake-words/#testing-and-tuning).
 
-**Entitatea satelit este indisponibilă sau dezactivată.** Verifică dacă panoul este conectat la Home Assistant și dacă **Asistent vocal** este activat. Dacă atât aplicația panoului, cât și integrarea au versiunea 1.0.0 sau mai recentă, reactivarea entității satelit Assist din Home Assistant poate porni asistentul vocal pe un panou conectat și compatibil. Această cale funcționează dacă integrarea a dezactivat entitatea pentru că asistentul vocal era oprit. Poți activa **Asistent vocal** și din pagina **Configurare** a panoului, dacă opțiunea apare acolo.
+**Entitatea Assist este indisponibilă sau dezactivată.** Verifică dacă panoul este conectat la Home Assistant și dacă **Asistent vocal** este activat. Dacă atât aplicația panoului, cât și integrarea au versiunea 1.0.0 sau mai recentă, reactivarea entității Assist din Home Assistant poate porni asistentul vocal pe un panou conectat și compatibil. Această cale funcționează dacă integrarea a dezactivat entitatea pentru că asistentul vocal era oprit. Poți activa **Asistent vocal** și din pagina **Configurare** a panoului, dacă opțiunea apare acolo.

@@ -65,7 +65,7 @@ Utilisez cette méthode sur un panneau équipé d’un microphone dont vous gér
 
 Cette méthode tire l’identifiant du nom du fichier `.tflite`. Elle prend le nom de base en minuscules et remplace les groupes de caractères autres que a–z et 0–9 par des traits de soulignement. Elle retire les traits de soulignement initiaux et finaux et utilise jusqu’à 64 caractères. L’identifiant doit commencer par une lettre. Il ne peut pas reprendre un identifiant intégré. Une importation réussie avec le même identifiant remplace la copie précédemment importée sur le panneau.
 
-Une importation locale ajoute le mot de réveil à la sélection. Cochez-le dans **Mots d’activation** et choisissez son pipeline dans **Pipelines des mots d’activation**. Lorsque Home Assistant reçoit la configuration mise à jour du satellite Assist du panneau, le modèle apparaît aussi dans le sélecteur de mots de réveil de ce satellite.
+Une importation locale ajoute le mot de réveil à la sélection. Cochez-le dans **Mots d’activation** et choisissez son pipeline dans **Pipelines des mots d’activation**. Lorsque Home Assistant reçoit la configuration vocale mise à jour du panneau, le modèle apparaît aussi dans le sélecteur de mots de réveil de l’entité Assist du panneau.
 
 ### Sur plusieurs panneaux
 

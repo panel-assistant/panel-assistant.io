@@ -4,7 +4,7 @@ description: Bläddra bland indexerade versioner av fast programvara för Sonoff
 sidebar:
   label: Översikt
   order: 0
-sourceCommit: 0e4a4f53bbbf411d2d2bf33d4075cdfe59fa633e
+sourceCommit: d065bdd77558dea8c6c28cb09dddd98e83118cf7
 ---
 
 Tillverkare av väggpaneler publicerar nästan ingen information om sin fasta programvara. Nedladdningsadresser listas inte offentligt, ändras utan förvarning och försvinner när en nyare version släpps. Versionsanteckningar saknas ofta. Indexet över fast programvara registrerar det som har hittats, så att en känd version fortfarande kan hittas, verifieras och, om den har arkiverats, hämtas efter att tillverkaren har tagit bort den.
@@ -22,6 +22,10 @@ Indexet listar bara versioner som har hittats. Att en post saknas avgör inte om
 <a id="firmware-by-vendor"></a>
 
 ## Fast programvara per tillverkare
+
+:::danger[Shelly Wall Display – behåll firmware 2.8.5 eller äldre]
+**Uppgradera inte moderna Shelly Wall Display-modeller (X2i, XL, X1i, U1 eller D1) till firmware 2.8.6 eller 2.8.7 förrän kompatibiliteten har verifierats.** Firmware 2.8.6 tar bort kontrollen som gjorde det möjligt att undanta enskilda modeller från enhetsägarens låsning av startappen och lägger till en bevakare för `ACTION_PREFERRED_ACTIVITY_CHANGED`. Varje gång Stargates huvudaktivitet körs eller HOME-appen ändras återställer bevakaren ovillkorligen Shellys Stargate som beständig föredragen HOME-app på alla modeller. Firmware 2.8.6 tar också bort **Uninstall all updates**. Firmware 2.8.7 behåller samma låsning. Se [firmwarevarningen för Shelly Wall Display](/sv/hardware/panels/shelly/#current-firmware-and-compatibility).
+:::
 
 - [Sonoff NSPanel Pro](/sv/hardware/firmware/nspanel-pro/): URL-mönstret för CoolKit CDN, hur en adress verifieras, uppdateringsvägen och den flashningsprocedur som har verifierats på hårdvaran. Dess [86P- och 120P-versioner](/sv/hardware/firmware/builds/) listas separat.
 - Shelly Wall Display: OTA-spåren, uppdateringsadresserna och filformatet beskrivs på [sidan för Shelly Wall Display-familjen](/sv/hardware/panels/shelly/#firmware-ota-mechanism). [Versionsindexet](/sv/hardware/firmware/builds/) kopplar gemensamma OTA-spår till varje dokumenterad modell.

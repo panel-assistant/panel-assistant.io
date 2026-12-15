@@ -15,8 +15,12 @@ evidence: [bench, mostly-open, firmware, documented]
 sidebar:
   label: Wall Display X2i
   order: 4
-sourceCommit: 0e4a4f53bbbf411d2d2bf33d4075cdfe59fa633e
+sourceCommit: d065bdd77558dea8c6c28cb09dddd98e83118cf7
 ---
+
+:::danger[Pozostań przy firmware 2.8.5 lub starszym]
+**Nie aktualizuj panelu Shelly Wall Display X2i do firmware 2.8.6 ani 2.8.7, dopóki zgodność tych wersji nie zostanie potwierdzona.** Firmware 2.8.6 usuwa wyjątek zależny od modelu w blokadzie nakładanej przez właściciela urządzenia i dodaje mechanizm nadzorujący `ACTION_PREFERRED_ACTIVITY_CHANGED`. Za każdym razem, gdy uruchamia się główna aktywność Stargate lub zmienia się aplikacja HOME, mechanizm w ramach uprawnień właściciela urządzenia bezwarunkowo ustawia launcher Stargate firmy Shelly ponownie jako trwale preferowaną aplikację HOME. Firmware 2.8.7 zachowuje tę blokadę. Firmware 2.8.6 usuwa też opcję **Odinstaluj wszystkie aktualizacje**. Nie można więc cofnąć aktualizacji z poziomu ustawień. Zobacz [ostrzeżenie dotyczące firmware tej rodziny](/pl/hardware/panels/shelly/#current-firmware-and-compatibility).
+:::
 
 :::note
 **To jedyny Shelly Wall Display zbadany na prawdziwym sprzęcie.** Historyczne pomiary pochodzą z jednego egzemplarza detalicznego z fabrycznym firmware 2.5.4, a następnie 2.7.4. Wybrane operacje sprawdzono później na 2.8.2, 2.8.3, 2.8.4 i 2.8.5 podczas rozwoju wydania 1.0; [sekcja firmware](#firmware-and-why-the-shipped-version-matters) opisuje ich ograniczenia. Tabela specyfikacji łączy te pomiary z danymi produktu od Shelly. Wiedza o firmware Shelly uzyskana z X2i kształtuje również obsługę [X1i](/pl/hardware/panels/shelly/wall-display-x1i/) i [XL](/pl/hardware/panels/shelly/wall-display-xl/), jak wyjaśnia [strona rodziny](/pl/hardware/panels/shelly/#what-the-x2i-means-for-the-rest-of-the-line); opisane tutaj szczegóły sprzętowe dotyczą wyłącznie X2i.
@@ -155,7 +159,7 @@ Według sprawdzenia z **2026-10-12** obie gałęzie firmware oferowały **stabil
 
 Te testy obejmują tylko wskazane operacje; poprawki sterowania ekranem wydano w 1.0. Nie dowodzą pełnej zgodności z żadnym z tych firmware. Dotyk prawdziwym palcem oraz sparowane pomiary zbliżenia blisko/daleko i światła otoczenia wciąż wymagają kwalifikacji. Sterownik zbliżenia działał prawidłowo, ale nadal wymagał kalibracji. Podawaj wersję firmware, zgłaszając problem po aktualizacji.
 
-Od **2.8.0** nowoczesne modele oferują **<span lang="en">Uninstall all updates</span>**, aby wrócić do fabrycznej wersji aplikacji producenta. Fabryczna 2.5.4 tego egzemplarza jest starsza niż 2.6.2, więc według Shelly ta operacja przywraca także ustawienia fabryczne. Najpierw zachowaj osobne kopie ustawień Panel Assistant i Shelly; żadna nie jest pełnym obrazem przywracania Androida. Zachowania Panel Assistant podczas tej operacji nie zweryfikowano. Dokładne ograniczenia opisują [uwagi o odzyskiwaniu rodziny](/pl/hardware/panels/shelly/#returning-to-the-shipped-version).
+W wersjach od **2.8.0** do **2.8.5** nowoczesne modele oferowały opcję **<span lang="en">Uninstall all updates</span>**, aby wrócić do fabrycznej wersji aplikacji producenta. **Firmware 2.8.6 usuwa tę opcję** i wprowadza bezwarunkową blokadę aplikacji HOME nakładaną przez właściciela urządzenia we wszystkich modelach. Blokada pozostaje w 2.8.7. Pozostań na X2i przy **2.8.5 lub starszym firmware** do czasu potwierdzenia zgodności wersji 2.8.6 i nowszych. Fabryczna 2.5.4 tego egzemplarza jest starsza niż 2.6.2, więc według Shelly ta operacja przywraca także ustawienia fabryczne. Najpierw zachowaj osobne kopie ustawień Panel Assistant i Shelly; żadna nie jest pełnym obrazem przywracania Androida. Zachowania Panel Assistant podczas tej operacji nie zweryfikowano. Dokładne ograniczenia opisują [uwagi o odzyskiwaniu rodziny](/pl/hardware/panels/shelly/#returning-to-the-shipped-version).
 
 Zobacz [stronę rodziny Wall Display](/pl/hardware/panels/shelly/), aby poznać punkty końcowe OTA gałęzi `WallDisplayV2` i historię wersji firmware.
 

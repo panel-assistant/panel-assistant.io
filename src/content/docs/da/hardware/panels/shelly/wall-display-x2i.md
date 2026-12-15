@@ -15,8 +15,12 @@ evidence: [bench, mostly-open, firmware, documented]
 sidebar:
   label: Wall Display X2i
   order: 4
-sourceCommit: 0e4a4f53bbbf411d2d2bf33d4075cdfe59fa633e
+sourceCommit: d065bdd77558dea8c6c28cb09dddd98e83118cf7
 ---
+
+:::danger[Behold firmware 2.8.5 eller ældre]
+**Opgrader ikke din Shelly Wall Display X2i til firmware 2.8.6 eller 2.8.7, før kompatibiliteten er verificeret.** I firmware 2.8.6 og 2.8.7 er den kontrol, der kunne undtage enkelte modeller fra enhedsejerens låsning af startappen, fjernet. I stedet er der tilføjet overvågning af `ACTION_PREFERRED_ACTIVITY_CHANGED`. Hver gang Stargates hovedaktivitet kører, eller HOME-appen skifter, bruger overvågningen enhedsejerens rettigheder til ubetinget at sætte Shellys Stargate tilbage som vedvarende foretrukken HOME-app. Firmware 2.8.6 fjerner også **Uninstall all updates**, så opgraderingen kan ikke rulles tilbage fra indstillingerne. Se [firmwareadvarslen for modelserien](/da/hardware/panels/shelly/#current-firmware-and-compatibility).
+:::
 
 :::note
 **Dette er den ene Shelly Wall Display, som er undersøgt på fysisk hardware.** Historiske målinger kommer fra en enkelt detailenhed med fabriksfirmware 2.5.4 og derefter 2.7.4. Udvalgte funktioner er siden kontrolleret på 2.8.2, 2.8.3, 2.8.4 og 2.8.5 under udviklingen af udgave 1.0; [firmwareafsnittet](#firmware-and-why-the-shipped-version-matters) angiver begrænsningerne. Specifikationstabellen blander disse målinger med Shellys egne produktdata. Det, X2i lærte os om Shellys firmware, former også understøttelsen af [X1i](/da/hardware/panels/shelly/wall-display-x1i/) og [XL](/da/hardware/panels/shelly/wall-display-xl/), som [familiesiden](/da/hardware/panels/shelly/#what-the-x2i-means-for-the-rest-of-the-line) forklarer; hardwareoplysningerne her tilhører kun X2i.
@@ -155,7 +159,7 @@ Ved kontrollen den **2026-10-12** tilbød begge firmwarespor **stabil 2.8.3**, b
 
 Disse test dækker kun disse funktioner; rettelserne til skærmstyring udkom i 1.0. De fastslår ikke fuld kompatibilitet med nogen af firmwareversionerne. Berøring med en rigtig finger og parrede nær/fjern-målinger af nærhed og omgivelseslys mangler stadig kvalificering. Nærhedsdriveren var sund, men krævede stadig kalibrering. Angiv din firmwareversion, når du rapporterer et problem efter en opdatering.
 
-Siden **2.8.0** tilbyder moderne modeller <span lang="en">**Uninstall all updates**</span> for at vende tilbage til den leverede version af producentappen. Denne enheds leverede 2.5.4 er ældre end 2.6.2, så ifølge Shelly nulstiller handlingen også til fabriksindstillinger. Tag først separate sikkerhedskopier af Panel Assistant- og Shelly-indstillinger; ingen af dem er et komplet Android-gendannelsesbillede. Det er ikke verificeret, at Panel Assistant bevares gennem handlingen. Se [familiens gendannelsesnoter](/da/hardware/panels/shelly/#returning-to-the-shipped-version) for de præcise begrænsninger.
+Fra **2.8.0** til og med **2.8.5** tilbød nyere modeller <span lang="en">**Uninstall all updates**</span> for at vende tilbage til den leverede version af producentappen. **Firmware 2.8.6 fjerner denne mulighed** og indfører en ubetinget låsning af HOME-appen via enhedsejeren på alle modeller. Låsningen er også med i 2.8.7. Behold **2.8.5 eller ældre** på din X2i, indtil kompatibiliteten med 2.8.6 og nyere er verificeret. Denne enheds leverede 2.5.4 er ældre end 2.6.2, så ifølge Shelly nulstiller handlingen også til fabriksindstillinger. Tag først separate sikkerhedskopier af Panel Assistant- og Shelly-indstillinger; ingen af dem er et komplet Android-gendannelsesbillede. Det er ikke verificeret, at Panel Assistant bevares gennem handlingen. Se [familiens gendannelsesnoter](/da/hardware/panels/shelly/#returning-to-the-shipped-version) for de præcise begrænsninger.
 
 Se [Wall Display-familiesiden](/da/hardware/panels/shelly/) for OTA-endepunkterne på `WallDisplayV2`-sporet og firmwareversionshistorikken.
 

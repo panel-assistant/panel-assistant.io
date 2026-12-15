@@ -1,10 +1,10 @@
 ---
 title: Asystent głosowy
-description: Mikrofon panelu jako satelita Home Assistant Assist, hasła wybudzania, potoki, komunikaty i rozwiązywanie problemów.
+description: Mikrofon panelu jako asystent głosowy dla Assist w Home Assistant. Hasła wybudzania, potoki, komunikaty i rozwiązywanie problemów.
 sourceCommit: 1969c9acf0faa42c05410c5b96af34f9e6b10eb4
 ---
 
-Panel z mikrofonem może działać jako [satelita Assist](https://www.home-assistant.io/voice_control/) Home Assistant. Nasłuchuje hasła wybudzania, przesyła polecenie do Home Assistant i odczytuje odpowiedź przez głośnik panelu. Nie trzeba dodawać osobnego urządzenia: satelita jest encją `assist_satellite.<panel>` na istniejącym urządzeniu panelu w Home Assistant, a dźwięk płynie przez to samo połączenie, którego panel już używa.
+Panel z mikrofonem może działać jako asystent głosowy dla funkcji [Assist](https://www.home-assistant.io/voice_control/) w Home Assistant. Nasłuchuje hasła wybudzania, przesyła polecenie do Home Assistant i odczytuje odpowiedź przez głośnik panelu. Nie trzeba dodawać osobnego urządzenia. Asystent głosowy jest dostępny jako encja `assist_satellite.<panel>` na istniejącym urządzeniu panelu w Home Assistant, a dźwięk płynie przez to samo połączenie, którego panel już używa.
 
 :::note
 Karta Głos jest dostępna, gdy profil urządzenia deklaruje mikrofon lub Android zgłasza wbudowany mikrofon na panelu, którego profil tego nie określa. Niezweryfikowany mikrofon musi przejść kontrolę przechwytywania dźwięku panelu przed rozpoczęciem nasłuchiwania. Profil jawnie deklarujący brak mikrofonu nie udostępnia Głosu.
@@ -19,13 +19,13 @@ Przy nowej instalacji głos jest domyślnie włączony, gdy profil urządzenia p
 3. W **Słowa budzące** zaznacz każde hasło, którego panel ma nasłuchiwać.
 4. W **Potoki słów budzących** wybierz potok Assist dla każdego zaznaczonego hasła.
 
-Gdy asystent głosowy jest wyłączony, zwalnia swoje rezerwacje mikrofonu. Gdy połączony, zgodny panel zgłosi, że funkcja głosowa jest wyłączona, integracja Panel Assistant wyłącza jego encję satelity Assist w Home Assistant. Inna włączona funkcja, na przykład dźwięk pomieszczenia kamery, może nadal używać mikrofonu.
+Gdy asystent głosowy jest wyłączony, zwalnia swoje rezerwacje mikrofonu. Gdy połączony, zgodny panel zgłosi, że funkcja głosowa jest wyłączona, integracja Panel Assistant wyłącza jego encję Assist w Home Assistant. Inna włączona funkcja, na przykład dźwięk pomieszczenia kamery, może nadal używać mikrofonu.
 
 ## Hasła wybudzania i potoki
 
 Panel zawiera cztery hasła wybudzania: **Okay Nabu**, **Hey Jarvis**, **Hey Mycroft** i **Alexa**. Kilka może być aktywnych naraz, a każde może wskazywać inny potok Assist, więc jedno hasło może odpowiadać w innym języku lub przekazywać rozmowę innemu agentowi niż drugie. Pozostawienie domyślnego ustawienia hasła używa potoku aktualnie uznawanego przez Home Assistant za preferowany. Jeśli przypisany potok zostanie później usunięty, hasło również wraca do preferowanego potoku.
 
-Aktywne hasła wybudzania możesz zmieniać także w samym Home Assistant: ustawienia satelity w **Ustawienia > Asystenci głosowi** lub na stronie urządzenia panelu pokazują tę samą listę i zapisują zmiany na panelu. Potok dla każdego hasła ustawia się na stronie Konfiguracja panelu.
+Aktywne hasła wybudzania możesz zmieniać także w samym Home Assistant: ustawienia encji Assist w **Ustawienia > Asystenci głosowi** lub na stronie urządzenia panelu pokazują tę samą listę i zapisują zmiany na panelu. Potok dla każdego hasła ustawia się na stronie Konfiguracja panelu.
 
 Samo wykrywanie hasła działa na panelu, nie w chmurze ani na serwerze Home Assistant. Panel rozpoczyna wysyłanie dźwięku do Home Assistant dopiero po usłyszeniu hasła i tylko tak długo, jak rozpoznawanie mowy nadal odbiera polecenie; kończy wysyłanie, gdy Home Assistant zgłosi zakończenie polecenia.
 
@@ -43,7 +43,7 @@ Gdy asystent głosowy jest włączony, `assist_satellite.announce` odczytuje na 
 
 ## Kilku asystentów w jednym pomieszczeniu
 
-Jeśli dwa satelity na tej samej instancji Home Assistant usłyszą to samo hasło w odstępie nie większym niż dwie sekundy, Home Assistant tłumi duplikat, aby odpowiedział tylko jeden. Dotyczy to każdego satelity tej instancji Home Assistant, nie tylko paneli w tym samym obszarze Home Assistant, więc obejmuje też panel i dowolny inny posiadany satelita. Jeśli chcesz wybrać urządzenie odpowiadające we wspólnym pomieszczeniu, nadaj im różne hasła.
+Jeśli dwa urządzenia zgłoszą to samo hasło wybudzania do Assist w tej samej instancji Home Assistant w odstępie do dwóch sekund, Assist zignoruje drugie zgłoszenie. Dotyczy to również urządzeń w różnych obszarach. Ustaw różne hasła wybudzania, aby głosowo wybrać urządzenie, które ma odpowiedzieć.
 
 <a id="the-dashboards-own-assist-button"></a>
 
@@ -69,4 +69,4 @@ Karta Głos ma kilka opcji regulacji poza listą haseł:
 
 **Wybudza się, ale nie rozumie polecenia.** Nieco zwiększ **Wzmocnienie mikrofonu (dB)** i spróbuj ponownie; wpływa to tylko na dźwięk wysyłany do transkrypcji, więc samo w sobie nie ułatwi wybudzania. Jeśli trenujesz własne hasło, dziennik panelu zapisuje też prawie udane wykrycia wraz z osiągniętym wynikiem, co najprościej pokazuje, czy pominięte hasło było blisko progu, czy daleko od niego. Zobacz [własne hasła wybudzania](/pl/manage/custom-wake-words/#testowanie-i-dostrajanie).
 
-**Encja satelity jest niedostępna lub wyłączona.** Sprawdź, czy panel jest połączony z Home Assistant i czy opcja **Asystent głosowy** jest włączona. Jeśli zarówno aplikacja panelu, jak i integracja mają wersję 1.0.0 lub nowszą, ponowne włączenie encji satelity Assist w Home Assistant może włączyć funkcję głosową na połączonym, zgodnym panelu. Działa to wtedy, gdy integracja wyłączyła encję, ponieważ funkcja głosowa była wyłączona. Możesz też włączyć opcję **Asystent głosowy** na stronie **Konfiguracja** panelu, jeśli jest tam dostępna.
+**Encja Assist jest niedostępna lub wyłączona.** Sprawdź, czy panel jest połączony z Home Assistant i czy opcja **Asystent głosowy** jest włączona. Jeśli zarówno aplikacja panelu, jak i integracja mają wersję 1.0.0 lub nowszą, ponowne włączenie encji Assist w Home Assistant może włączyć funkcję głosową na połączonym, zgodnym panelu. Działa to wtedy, gdy integracja wyłączyła encję, ponieważ funkcja głosowa była wyłączona. Możesz też włączyć opcję **Asystent głosowy** na stronie **Konfiguracja** panelu, jeśli jest tam dostępna.

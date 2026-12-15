@@ -4,7 +4,7 @@ description: Böngéssz a nyilvántartott Sonoff-, Shelly- és Meta Portal-firmw
 sidebar:
   label: Áttekintés
   order: 0
-sourceCommit: 0e4a4f53bbbf411d2d2bf33d4075cdfe59fa633e
+sourceCommit: d065bdd77558dea8c6c28cb09dddd98e83118cf7
 ---
 
 A falipanelek gyártói alig tesznek közzé információt a firmware-eikről. A letöltési URL-ek nincsenek felsorolva, előzetes jelzés nélkül változnak, és egy újabb kiadás megjelenésekor eltűnnek; gyakran kiadási megjegyzések sincsenek. A firmware-nyilvántartás rögzíti a megtalált buildeket, hogy egy ismert build a gyártói eltávolítás után is megkereshető, ellenőrizhető és – ha archiválták – visszaszerezhető legyen.
@@ -22,6 +22,10 @@ A nyilvántartás csak a megtalált buildeket sorolja fel. Egy hiányzó bejegyz
 <span id="firmware-by-vendor"></span>
 
 ## Firmware gyártónként
+
+:::danger[Shelly Wall Display: maradj a 2.8.5-ös vagy korábbi firmware-nél]
+**Ne frissítsd az újabb Shelly Wall Display modelleket (X2i, XL, X1i, U1 vagy D1) a 2.8.6-os vagy 2.8.7-es firmware-re, amíg a kompatibilitásukat nem igazolták.** A 2.8.6-os firmware megszünteti az eszköztulajdonosi zárolás modellfüggő kivételét, és az `ACTION_PREFERRED_ACTIVITY_CHANGED` eseményt figyelő mechanizmust vezet be. Valahányszor fut a Stargate fő tevékenysége vagy megváltozik a HOME alkalmazás, a figyelő mechanizmus feltétel nélkül visszaállítja a Shelly Stargate alkalmazásindítóját tartósan előnyben részesített HOME alkalmazásként minden modellen. A 2.8.6-os firmware eltávolítja az **Összes frissítés eltávolítása** menüpontot is. A 2.8.7-es firmware megtartja ezt a zárolást. Lásd a [Shelly Wall Display firmware-figyelmeztetését](/hu/hardware/panels/shelly/#current-firmware-and-compatibility).
+:::
 
 - [Sonoff NSPanel Pro](/hu/hardware/firmware/nspanel-pro/): a CoolKit CDN URL-sémája, az URL ellenőrzése, a frissítési útvonal és a hardveren ellenőrzött firmware-írási eljárás. A [86P és 120P buildjei](/hu/hardware/firmware/builds/) külön szerepelnek.
 - Shelly Wall Display: az OTA-ágakat, frissítési végpontokat és fájlformátumot a [Shelly Wall Display termékcsalád oldala](/hu/hardware/panels/shelly/#firmware-ota-mechanism) ismerteti. A [buildnyilvántartás](/hu/hardware/firmware/builds/) minden dokumentált modellhez hozzárendeli a közös OTA-ágakat.

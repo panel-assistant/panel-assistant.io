@@ -15,8 +15,12 @@ evidence: [firmware, documented, platform]
 sidebar:
   label: Wall Display X1i
   order: 3
-sourceCommit: e0363f58e1f5d1e1ef290e2bc3b240e3a89b015c
+sourceCommit: d065bdd77558dea8c6c28cb09dddd98e83118cf7
 ---
+
+:::danger[請維持韌體 2.8.5 或更早版本]
+**在相容性驗證完成前，請勿將 Shelly Wall Display X1i 升級至韌體 2.8.6 或 2.8.7。** 韌體 2.8.6 和 2.8.7 移除了允許個別型號略過裝置擁有者鎖定的檢查，並加入 `ACTION_PREFERRED_ACTIVITY_CHANGED` 監控機制。每當 Stargate 的主要 Activity 執行或 HOME 應用程式變更時，這個機制都會無條件將 Shelly 的 Stargate 啟動器重新設為永久偏好的 HOME 應用程式。韌體也移除了 **Uninstall all updates**（解除安裝所有更新）選項。請參閱[系列韌體公告](/zh-hant/hardware/panels/shelly/#current-firmware-and-compatibility)。
+:::
 
 :::note
 **未測試過此型號的實機。** 請參閱 [Wall Display 系列頁面](/zh-hant/hardware/panels/shelly/)，了解整個系列共通的資料來源、韌體 OTA 機制、存取方式和安全性注意事項。

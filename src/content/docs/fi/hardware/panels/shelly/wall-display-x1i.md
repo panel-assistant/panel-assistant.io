@@ -15,8 +15,12 @@ evidence: [firmware, documented, platform]
 sidebar:
   label: Wall Display X1i
   order: 3
-sourceCommit: e0363f58e1f5d1e1ef290e2bc3b240e3a89b015c
+sourceCommit: d065bdd77558dea8c6c28cb09dddd98e83118cf7
 ---
+
+:::danger[Pysy laiteohjelmistoversiossa 2.8.5 tai sitä vanhemmassa]
+**Älä päivitä Shelly Wall Display X1i -paneelia laiteohjelmistoversioon 2.8.6 tai 2.8.7 ennen kuin yhteensopivuus on varmennettu.** Laiteohjelmistoversioissa 2.8.6 ja 2.8.7 on poistettu tarkistus, jolla tietyt mallit voitiin ohittaa, kun laitteen omistaja lukitsi aloitussovelluksen. Tilalle on lisätty `ACTION_PREFERRED_ACTIVITY_CHANGED`-tapahtuman valvonta. Aina kun Stargaten pääaktiviteetti suoritetaan tai HOME-sovellus vaihtuu, valvonta asettaa Shellyn Stargaten ehdoitta uudelleen pysyvästi ensisijaiseksi HOME-sovellukseksi. Laiteohjelmistoversio 2.8.6 poistaa myös toiminnon **Uninstall all updates**. Katso [malliston laiteohjelmistovaroitus](/fi/hardware/panels/shelly/#current-firmware-and-compatibility).
+:::
 
 :::note
 **Yhtään tämän mallin laitetta ei ole testattu.** Katso [Wall Display -malliston sivulta](/fi/hardware/panels/shelly/) tietolähteet, laiteohjelmiston OTA-päivitystapa, käyttöoikeudet ja koko mallistoa koskevat tietoturvahuomiot.

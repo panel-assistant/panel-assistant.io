@@ -15,8 +15,12 @@ evidence: [bench, mostly-open, firmware, documented]
 sidebar:
   label: Wall Display X2i
   order: 4
-sourceCommit: 0e4a4f53bbbf411d2d2bf33d4075cdfe59fa633e
+sourceCommit: d065bdd77558dea8c6c28cb09dddd98e83118cf7
 ---
+
+:::danger[請維持韌體 2.8.5 或更早版本]
+**在相容性驗證完成前，請勿將 Shelly Wall Display X2i 升級至韌體 2.8.6 或 2.8.7。** 韌體 2.8.6 和 2.8.7 移除了允許個別型號略過裝置擁有者鎖定的檢查，並加入 `ACTION_PREFERRED_ACTIVITY_CHANGED` 監控機制。每當 Stargate 的主要 Activity 執行或 HOME 應用程式變更時，這個機制都會以裝置擁有者權限，無條件將 Shelly 的 Stargate 啟動器重新設為永久偏好的 HOME 應用程式。韌體 2.8.6 還移除了 **Uninstall all updates**（解除安裝所有更新）選項，因此升級後無法透過設定還原版本。請參閱[系列韌體公告](/zh-hant/hardware/panels/shelly/#current-firmware-and-compatibility)。
+:::
 
 :::note
 **這是唯一已在實機上檢查的 Shelly Wall Display。** 歷史量測來自單一零售裝置，先使用出廠韌體 2.5.4，再使用 2.7.4。之後在 1.0 版本開發期間，已於 2.8.2、2.8.3、2.8.4 與 2.8.5 檢查部分操作；[韌體章節](#firmware-and-why-the-shipped-version-matters)記錄其限制。規格表結合這些量測與 Shelly 本身的產品資料。對 X2i 韌體的了解也影響 [X1i](/zh-hant/hardware/panels/shelly/wall-display-x1i/) 與 [XL](/zh-hant/hardware/panels/shelly/wall-display-xl/) 的支援，如[系列頁面](/zh-hant/hardware/panels/shelly/#what-the-x2i-means-for-the-rest-of-the-line)所述；本頁的硬體細節僅屬於 X2i。
@@ -155,7 +159,7 @@ X2i 電源底座提供 `/sys/class/strelay/relay1` 與 `relay2`，所有使用�
 
 這些測試僅涵蓋上述操作；螢幕控制修正已於 1.0 推出。它們不能證明任一韌體完全相容。真實手指觸控、成對近／遠接近感測與環境光量測仍待驗證。接近感測驅動程式狀態正常，但仍需校準。回報更新後問題時，請附上韌體版本。
 
-自 **2.8.0** 起，現代型號提供 **<span lang="en">Uninstall all updates</span>**，可返回出廠廠商應用程式版本。此實機的出廠 2.5.4 早於 2.6.2，因此 Shelly 表示，該操作也會重設為原廠預設值。請先分別備份 Panel Assistant 與 Shelly 設定；兩者都不是完整 Android 還原映像檔。尚未驗證此操作會保留 Panel Assistant。確切限制見[系列復原說明](/zh-hant/hardware/panels/shelly/#returning-to-the-shipped-version)。
+在 **2.8.0** 至 **2.8.5** 之間，新版型號提供 **<span lang="en">Uninstall all updates</span>**，可返回出廠廠商應用程式版本。**韌體 2.8.6 移除了這個選項**，並由裝置擁有者在所有型號上無條件鎖定 HOME 應用程式。2.8.7 沿用此機制。在 2.8.6 及更新版本完成相容性驗證前，請讓 X2i 維持在 **2.8.5 或更早版本**。此實機的出廠 2.5.4 早於 2.6.2，因此 Shelly 表示，該操作也會重設為原廠預設值。請先分別備份 Panel Assistant 與 Shelly 設定；兩者都不是完整 Android 還原映像檔。尚未驗證此操作會保留 Panel Assistant。確切限制見[系列復原說明](/zh-hant/hardware/panels/shelly/#returning-to-the-shipped-version)。
 
 `WallDisplayV2` 分支的 OTA 端點與韌體版本歷史，請參閱 [Wall Display 系列頁面](/zh-hant/hardware/panels/shelly/)。
 

@@ -74,7 +74,7 @@ Använd den här vägen om panelen har mikrofon och du hanterar väckningsorden 
 
 Här hämtas ID:t från filnamnet på `.tflite`-filen. Panelen använder filnamnet utan filändelse, gör bokstäverna gemena, ersätter varje följd av tecken utanför a–z och 0–9 med ett understreck, tar bort inledande och avslutande understreck och använder högst 64 tecken. ID:t måste börja med en bokstav. Ett medföljande ID får inte användas vid import. En lyckad import med samma ID ersätter den tidigare importerade kopian på panelen.
 
-Efter en lokal import är väckningsordet valbart. Markera det under **Väckningsord** och välj röstflöde under **Röstflöden per väckningsord**. I version 1.0.7 heter de **<span lang="en">Wake words</span>** och **<span lang="en">Wake word pipelines</span>**. När Home Assistant får panelens uppdaterade konfiguration för Assist-satelliten visas modellen även i den satellitens väljare för väckningsord.
+Efter en lokal import är väckningsordet valbart. Markera det under **Väckningsord** och välj röstflöde under **Röstflöden per väckningsord**. I version 1.0.7 heter de **<span lang="en">Wake words</span>** och **<span lang="en">Wake word pipelines</span>**. När Home Assistant får panelens uppdaterade röstinställningar visas modellen även bland väckningsorden i panelens Assist-entitet.
 
 <a id="on-several-panels"></a>
 

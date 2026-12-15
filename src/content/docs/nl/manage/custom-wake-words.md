@@ -65,7 +65,7 @@ Gebruik deze methode op een paneel met een microfoon waarvan je de activeringswo
 
 Deze methode leidt de ID af van de naam van het `.tflite`-bestand. Het paneel maakt de bestandsnaam zonder extensie klein, vervangt reeksen tekens buiten a–z en 0–9 door underscores, verwijdert underscores aan het begin en einde en gebruikt maximaal 64 tekens. De ID moet met een letter beginnen. De ID van een meegeleverd activeringswoord hergebruiken kan niet. Een geslaagde import met dezelfde ID vervangt de eerder geïmporteerde kopie op dat paneel.
 
-Na een lokale import kun je het activeringswoord kiezen. Vink het aan onder **Activeringswoorden** en kies de pipeline onder **Pipelines voor activeringswoorden**. Als Home Assistant de bijgewerkte configuratie van de Assist-satelliet van het paneel ontvangt, verschijnt het model ook in de activeringswoordkiezer van die satelliet.
+Na een lokale import kun je het activeringswoord kiezen. Vink het aan onder **Activeringswoorden** en kies de pipeline onder **Pipelines voor activeringswoorden**. Als Home Assistant de bijgewerkte spraakconfiguratie van het paneel ontvangt, verschijnt het model ook in de lijst met activeringswoorden van de Assist-entiteit van het paneel.
 
 ### Op meerdere panelen
 

@@ -1,10 +1,10 @@
 ---
 title: Sprachassistent
-description: Das Mikrofon eines Panels als Home Assistant Assist-Satellit verwenden – Aktivierungswörter, Pipelines, Durchsagen und Fehlerbehebung.
+description: Das Mikrofon eines Panels als Sprachassistenten für Assist in Home Assistant verwenden – Aktivierungswörter, Pipelines, Durchsagen und Fehlerbehebung.
 sourceCommit: 1969c9acf0faa42c05410c5b96af34f9e6b10eb4
 ---
 
-Ein Panel mit Mikrofon kann als Home Assistant [Assist-Satellit](https://www.home-assistant.io/voice_control/) dienen. Es lauscht auf ein Aktivierungswort, überträgt deinen Befehl an Home Assistant und gibt die Antwort über seinen Lautsprecher aus. Du musst kein separates Gerät hinzufügen: Der Satellit ist eine Entität `assist_satellite.<panel>` am vorhandenen Home Assistant-Gerät des Panels. Audio wird über dieselbe Verbindung übertragen, die das Panel bereits verwendet.
+Ein Panel mit Mikrofon kann als Sprachassistent für [Assist](https://www.home-assistant.io/voice_control/) in Home Assistant dienen. Es lauscht auf ein Aktivierungswort, überträgt deinen Befehl an Home Assistant und gibt die Antwort über seinen Lautsprecher aus. Du musst kein separates Gerät hinzufügen: Der Sprachassistent ist eine Entität `assist_satellite.<panel>` am vorhandenen Home Assistant-Gerät des Panels. Audio wird über dieselbe Verbindung übertragen, die das Panel bereits verwendet.
 
 :::note
 Die Karte „Sprachassistent“ wird angeboten, wenn das Geräteprofil ein Mikrofon angibt oder Android ein integriertes Mikrofon auf einem Panel meldet, dessen Profil dazu keine Angabe macht. Ein ungeprüftes Mikrofon muss die Aufnahmeprüfung des Panels bestehen, bevor das Lauschen beginnt. Wenn ein Profil ausdrücklich kein Mikrofon angibt, wird „Sprachassistent“ nicht angeboten.
@@ -19,13 +19,13 @@ Bei einer neuen Installation ist Sprachsteuerung standardmäßig eingeschaltet, 
 3. Aktiviere unter **Aktivierungswörter** jedes Wort, auf das das Panel lauschen soll.
 4. Wähle unter **Aktivierungswort-Pipelines**, welche Assist-Pipeline jedes aktivierte Aktivierungswort verwenden soll.
 
-Wenn der Sprachassistent aus ist, gibt er seinen Zugriff auf das Mikrofon frei. Meldet ein verbundenes, kompatibles Panel, dass der Sprachassistent ausgeschaltet ist, deaktiviert die Panel-Assistant-Integration die Assist-Satellitenentität des Panels in Home Assistant. Eine andere aktivierte Funktion, etwa Raumton der Kamera, kann das Mikrofon weiterhin verwenden.
+Wenn der Sprachassistent aus ist, gibt er seinen Zugriff auf das Mikrofon frei. Meldet ein verbundenes, kompatibles Panel, dass der Sprachassistent ausgeschaltet ist, deaktiviert die Panel-Assistant-Integration die Assist-Entität des Panels in Home Assistant. Eine andere aktivierte Funktion, etwa Raumton der Kamera, kann das Mikrofon weiterhin verwenden.
 
 ## Aktivierungswörter und Pipelines
 
 Das Panel enthält vier Aktivierungswörter: **Okay Nabu**, **Hey Jarvis**, **Hey Mycroft** und **Alexa**. Mehrere können gleichzeitig aktiv sein und auf unterschiedliche Assist-Pipelines verweisen. So kann ein Aktivierungswort in einer anderen Sprache antworten oder einen anderen Konversationsagenten verwenden als ein anderes. Bleibt die Pipeline eines Aktivierungsworts auf dem Standardwert, verwendet es die von Home Assistant aktuell bevorzugte Pipeline. Wenn eine zugewiesene Pipeline später gelöscht wird, fällt dieses Aktivierungswort ebenfalls auf die bevorzugte Pipeline zurück.
 
-Du kannst die aktiven Aktivierungswörter auch direkt in Home Assistant ändern: Die eigenen Einstellungen des Satelliten unter **Einstellungen > Sprachassistenten** oder auf der Geräteseite des Panels zeigen dieselbe Liste und schreiben Änderungen auf das Panel zurück. Welche Pipeline jedes Aktivierungswort verwendet, legst du auf der Seite „Konfiguration“ des Panels fest.
+Du kannst die aktiven Aktivierungswörter auch direkt in Home Assistant ändern: Die Einstellungen der Assist-Entität unter **Einstellungen > Sprachassistenten** oder auf der Geräteseite des Panels zeigen dieselbe Liste und schreiben Änderungen auf das Panel zurück. Welche Pipeline jedes Aktivierungswort verwendet, legst du auf der Seite „Konfiguration“ des Panels fest.
 
 Die Erkennung des Aktivierungsworts läuft auf dem Panel selbst, weder in der Cloud noch auf deinem Home Assistant-Server. Das Panel sendet erst Audio an Home Assistant, wenn es ein Aktivierungswort hört, und nur so lange, wie die Spracherkennung deinen Befehl noch empfängt. Es hört mit der Übertragung auf, sobald Home Assistant das Ende des Befehls meldet.
 
@@ -43,7 +43,7 @@ Wenn der Sprachassistent eingeschaltet ist, spricht `assist_satellite.announce` 
 
 ## Mehrere Assistenten in einem Raum
 
-Wenn zwei Satelliten derselben Home Assistant-Instanz dieselbe Aktivierungswort-Phrase innerhalb von zwei Sekunden hören, unterdrückt Home Assistant das Duplikat, sodass nur einer antwortet. Das gilt für alle Satelliten dieser Home Assistant-Instanz, nicht nur für Panels im selben Home Assistant-Bereich. Es schließt daher auch ein Panel und jeden anderen bereits vorhandenen Satelliten ein. Wenn du entscheiden möchtest, welches Gerät in einem gemeinsamen Raum antwortet, gib ihnen unterschiedliche Aktivierungswörter.
+Wenn zwei Geräte innerhalb von zwei Sekunden dasselbe Aktivierungswort an Assist in derselben Home Assistant-Instanz melden, ignoriert Assist die zweite Meldung. Das gilt auch für Geräte in verschiedenen Bereichen. Gib den Geräten unterschiedliche Aktivierungswörter, um per Sprache auszuwählen, welches antwortet.
 
 <a id="the-dashboards-own-assist-button"></a>
 
@@ -69,4 +69,4 @@ Die Karte „Sprachassistent“ bietet neben der Aktivierungswortliste einige we
 
 **Es reagiert, versteht aber den Befehl nicht.** Erhöhe **Mikrofonverstärkung (dB)** etwas und versuche es erneut. Das betrifft nur das zur Transkription gesendete Audio und sorgt nicht von sich aus für leichteres Aktivieren. Wenn du ein eigenes Aktivierungswort trainierst, protokolliert das Panel auch knapp verfehlte Erkennungen mit ihrer erreichten Bewertung. So erkennst du am direktesten, ob ein verpasstes Aktivierungswort knapp danebenlag oder deutlich verfehlt wurde. Siehe [Eigene Aktivierungswörter](/de/manage/custom-wake-words/#testen-und-abstimmen).
 
-**Die Satellitenentität ist nicht verfügbar oder deaktiviert.** Prüfe, ob das Panel mit Home Assistant verbunden und **Sprachassistent** eingeschaltet ist. Wenn sowohl die Panel-App als auch die Integration mindestens Version 1.0.0 haben, kannst du den Sprachassistenten auf einem verbundenen, kompatiblen Panel unter Umständen einschalten, indem du die Assist-Satellitenentität in Home Assistant wieder aktivierst. Das funktioniert, wenn die Integration die Entität deaktiviert hat, weil der Sprachassistent ausgeschaltet war. Wenn die Option dort verfügbar ist, kannst du **Sprachassistent** auch auf der Seite **Konfiguration** des Panels einschalten.
+**Die Assist-Entität ist nicht verfügbar oder deaktiviert.** Prüfe, ob das Panel mit Home Assistant verbunden und **Sprachassistent** eingeschaltet ist. Wenn sowohl die Panel-App als auch die Integration mindestens Version 1.0.0 haben, kannst du den Sprachassistenten auf einem verbundenen, kompatiblen Panel unter Umständen einschalten, indem du die Assist-Entität in Home Assistant wieder aktivierst. Das funktioniert, wenn die Integration die Entität deaktiviert hat, weil der Sprachassistent ausgeschaltet war. Wenn die Option dort verfügbar ist, kannst du **Sprachassistent** auch auf der Seite **Konfiguration** des Panels einschalten.

@@ -15,8 +15,12 @@ evidence: [bench, mostly-open, firmware, documented]
 sidebar:
   label: Wall Display X2i
   order: 4
-sourceCommit: 0e4a4f53bbbf411d2d2bf33d4075cdfe59fa633e
+sourceCommit: d065bdd77558dea8c6c28cb09dddd98e83118cf7
 ---
+
+:::danger[Bei Firmware 2.8.5 oder älter bleiben]
+**Aktualisiere dein Shelly Wall Display X2i bis zur Qualifizierung nicht auf Firmware 2.8.6 oder 2.8.7.** Firmware 2.8.6 entfernt die modellspezifische Ausnahmeregel der Gerätebesitzer-Sperre und fügt einen Watchdog für `ACTION_PREFERRED_ACTIVITY_CHANGED` hinzu. Sobald die Hauptaktivität von Stargate ausgeführt wird oder die HOME-App wechselt, erzwingt der Watchdog erneut Shellys Stargate-Launcher als dauerhaft bevorzugte HOME-App über den Gerätebesitzer. Das gilt auch für Firmware 2.8.7. In 2.8.6 entfällt außerdem **Alle Updates deinstallieren**, sodass du ein Update in den Einstellungen nicht rückgängig machen kannst. Siehe [Firmwarehinweis zur Shelly Wall Display-Familie](/de/hardware/panels/shelly/#current-firmware-and-compatibility).
+:::
 
 :::note
 **Das X2i ist das einzige Shelly Wall Display, das hier an echter Hardware untersucht wurde.** Die früheren Messungen stammen von einem einzelnen Gerät aus dem Handel, erst mit Werksfirmware 2.5.4 und dann mit 2.7.4. Während der Entwicklung von Panel Assistant 1.0 wurden ausgewählte Abläufe mit 2.8.2, 2.8.3, 2.8.4 und 2.8.5 geprüft. Was diese Prüfungen abdecken, steht im [Abschnitt zur Firmware](#firmware-and-why-the-shipped-version-matters). Die technischen Daten in der Tabelle stammen teils aus diesen Messungen und teils von Shelly. Die Erkenntnisse über Shellys Firmware fließen auch in die Unterstützung des [X1i](/de/hardware/panels/shelly/wall-display-x1i/) und des [XL](/de/hardware/panels/shelly/wall-display-xl/) ein. Das erklärt die [Seite zur Modellreihe](/de/hardware/panels/shelly/#what-the-x2i-means-for-the-rest-of-the-line). Die Hardwaredaten hier gelten ausschließlich für das X2i.
@@ -155,7 +159,7 @@ Beim Abruf am **2026-10-12** boten beide Firmwarezweige die **stabile Version 2.
 
 Diese Tests decken nur die genannten Abläufe ab. Die Korrekturen für die Bildschirmsteuerung wurden mit 1.0 veröffentlicht. Eine vollständige Kompatibilität mit einer der beiden Firmwareversionen ist damit nicht belegt. Tests mit tatsächlicher Fingerberührung sowie Messpaare für nah und fern und Messungen des Umgebungslichts stehen noch aus. Der Näherungssensortreiber funktionierte, der Sensor musste aber noch kalibriert werden. Gib bei einer Problemmeldung nach einem Update deine Firmwareversion an.
 
-Seit Version **2.8.0** bieten moderne Modelle **Uninstall all updates** (Alle Updates deinstallieren) an, um zur ausgelieferten Version der Hersteller-App zurückzukehren. Dieses Gerät wurde mit Version 2.5.4 ausgeliefert, also vor 2.6.2. Laut Shelly wird es bei diesem Vorgang daher auch auf die Werkseinstellungen zurückgesetzt. Sichere vorher die Einstellungen von Panel Assistant und Shelly getrennt. Keine dieser Sicherungen ist ein vollständiges Android-Wiederherstellungsabbild. Ob Panel Assistant den Vorgang unverändert übersteht, ist ungeprüft. Die [Wiederherstellungshinweise zur Modellreihe](/de/hardware/panels/shelly/#returning-to-the-shipped-version) erläutern die genauen Grenzen.
+Von **2.8.0** bis einschließlich **2.8.5** boten moderne Modelle **Uninstall all updates** (Alle Updates deinstallieren) an, um zur ausgelieferten Version der Hersteller-App zurückzukehren. **Firmware 2.8.6 entfernt diese Option** und führt auf allen Modellen eine bedingungslose HOME-Sperre durch den Gerätebesitzer ein, die auch in 2.8.7 gilt. Belasse dein X2i auf **2.8.5 oder älter**, bis die Qualifizierung für 2.8.6 und spätere Versionen abgeschlossen ist. Dieses Gerät wurde mit Version 2.5.4 ausgeliefert, also vor 2.6.2. Laut Shelly wird es bei diesem Vorgang daher auch auf die Werkseinstellungen zurückgesetzt. Sichere vorher die Einstellungen von Panel Assistant und Shelly getrennt. Keine dieser Sicherungen ist ein vollständiges Android-Wiederherstellungsabbild. Ob Panel Assistant den Vorgang unverändert übersteht, ist ungeprüft. Die [Wiederherstellungshinweise zur Modellreihe](/de/hardware/panels/shelly/#returning-to-the-shipped-version) erläutern die genauen Grenzen.
 
 Auf der [Seite zur Wall Display-Modellreihe](/de/hardware/panels/shelly/) stehen die OTA-Endpunkte für den Zweig `WallDisplayV2` und der Verlauf der Firmwareversionen.
 

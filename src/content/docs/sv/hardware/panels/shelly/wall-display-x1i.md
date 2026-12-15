@@ -1,7 +1,7 @@
 ---
 title: Shelly Wall Display X1i
 description: Hårdvarufakta om Shelly Wall Display X1i, en panel på 4 tum med RK3326-S och Android 11, med kodnamnet Cally.
-sourceCommit: e0363f58e1f5d1e1ef290e2bc3b240e3a89b015c
+sourceCommit: d065bdd77558dea8c6c28cb09dddd98e83118cf7
 vendor: Shelly
 model: Wall Display X1i
 soc: RK3326-S
@@ -17,6 +17,10 @@ sidebar:
   label: Wall Display X1i
   order: 3
 ---
+
+:::danger[Behåll firmware 2.8.5 eller äldre]
+**Uppgradera inte din Shelly Wall Display X1i till firmware 2.8.6 eller 2.8.7 förrän kompatibiliteten har verifierats.** I firmware 2.8.6 och 2.8.7 finns inte längre kontrollen som gjorde det möjligt att undanta enskilda modeller från enhetsägarens låsning av startappen. I stället finns en bevakare för `ACTION_PREFERRED_ACTIVITY_CHANGED`. Varje gång Stargates huvudaktivitet körs eller HOME-appen ändras återställer bevakaren ovillkorligen Shellys Stargate som beständig föredragen HOME-app. Firmware 2.8.6 tar också bort **Uninstall all updates**. Se [modellfamiljens firmwarevarning](/sv/hardware/panels/shelly/#current-firmware-and-compatibility).
+:::
 
 :::note
 **Inget exemplar av modellen har testats.** På [seriesidan för Wall Display](/sv/hardware/panels/shelly/) finns källor och gemensamma uppgifter om OTA-uppdateringar, åtkomst och säkerhet.

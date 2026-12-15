@@ -4,7 +4,7 @@ description: Consulte compilações de firmware Sonoff, Shelly e Meta Portal ind
 sidebar:
   label: Visão geral
   order: 0
-sourceCommit: 0e4a4f53bbbf411d2d2bf33d4075cdfe59fa633e
+sourceCommit: d065bdd77558dea8c6c28cb09dddd98e83118cf7
 ---
 
 Os fabricantes de painéis de parede publicam muito pouca informação sobre o firmware. Os URLs de transferência não são anunciados, mudam sem aviso e desaparecem quando é lançada uma versão mais recente, e muitas vezes não há notas de lançamento. O índice de firmware regista o que foi encontrado para que uma compilação conhecida possa continuar a ser localizada, verificada e, quando tenha sido arquivada, recuperada depois de o fabricante a remover.
@@ -22,6 +22,10 @@ O índice lista apenas as compilações encontradas. A ausência de uma entrada 
 <span id="firmware-by-vendor"></span>
 
 ## Firmware por fabricante
+
+:::danger[Shelly Wall Display — mantenha o firmware na versão 2.8.5 ou anterior]
+**Não atualize os modelos modernos Shelly Wall Display (X2i, XL, X1i, U1 ou D1) para o firmware 2.8.6 ou 2.8.7 até que a compatibilidade dessas versões seja validada.** A versão 2.8.6 elimina a verificação que permitia dispensar o bloqueio imposto pelo proprietário do dispositivo conforme o modelo. Acrescenta um mecanismo de vigilância `ACTION_PREFERRED_ACTIVITY_CHANGED` que, em todos os modelos, volta a fixar incondicionalmente o iniciador Stargate da Shelly como aplicação HOME preferencial persistente sempre que a atividade principal do Stargate é executada ou a aplicação HOME muda. A versão 2.8.6 também elimina a opção **Uninstall all updates** (Desinstalar todas as atualizações). A versão 2.8.7 mantém o mesmo bloqueio. Consulte o [aviso de firmware do Shelly Wall Display](/pt-pt/hardware/panels/shelly/#current-firmware-and-compatibility).
+:::
 
 - [Sonoff NSPanel Pro](/pt-pt/hardware/firmware/nspanel-pro/): o esquema de URLs da CDN CoolKit, como verificar um URL, o método de atualização e o procedimento de instalação de firmware verificado em hardware. As suas [compilações 86P e 120P](/pt-pt/hardware/firmware/builds/) estão listadas separadamente.
 - Shelly Wall Display: os canais OTA, os endpoints de atualização e o formato de ficheiro são descritos na [página da família Shelly Wall Display](/pt-pt/hardware/panels/shelly/#firmware-ota-mechanism). O [índice de compilações](/pt-pt/hardware/firmware/builds/) associa os canais OTA partilhados a cada modelo documentado.
