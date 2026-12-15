@@ -18,7 +18,7 @@ for (const path of [
     const page = text(path);
     assert.match(page, /Can reach/i);
     assert.match(page, /131[^.]*[\s\S]*vendor only/i);
-    assert.match(page, /no longer receives Chromium security fixes/i);
+    assert.match(page, /no longer receives (?:upstream )?Chromium security fixes/i);
   });
 }
 test('Sonoff reader sees firmware-specific stock and the reachable Android 8/9 ceiling', () => {
@@ -33,7 +33,7 @@ test('X2i reader sees the Chromium 131 limit scoped to firmware before 2.8.5', (
   ]) {
     assert.match(
       text(path),
-      /before (firmware )?2\.8\.5[^]*2\.8\.5[^.]*selectable WebView[^.]*unverified/i,
+      /before (firmware )?2\.8\.5[^]*2\.8\.5[^.]*selectable WebView[^.]*(?:unverified|not been verified)/i,
       path,
     );
   }
