@@ -42,7 +42,7 @@ Once the voice assistant is on, `assist_satellite.announce` speaks a message on 
 
 ## Several assistants in one room
 
-If two voice devices on the same Home Assistant instance hear the same wake word phrase within two seconds of each other, Home Assistant suppresses the duplicate so only one of them answers. This applies across every voice device on that Home Assistant instance, not just panels in the same Home Assistant area, so it also covers a panel and any other voice device you already have. If you want to choose which device answers in a shared room, give them different wake words.
+If two devices report the same wake word to Assist on the same Home Assistant instance within two seconds of each other, Assist ignores the second report. This applies even if the devices are in different areas. To choose which device answers, give them different wake words.
 
 ## The dashboard's own Assist button
 
