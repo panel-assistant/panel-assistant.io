@@ -17,12 +17,6 @@ Stemme er som standard slået til, når panelets enhedsprofil angiver en mikrofo
 
 På paneler, der slukker skærmen via Androids skærmtimeout eller enhedsadministration, skal du muligvis indtaste den indstillede PIN-kode til skærmlåsen, når skærmen vågner. Fjern PIN-koden, hvis panelet skal vise sit betjeningspanel med det samme, når det vågner.
 
-<a id="two-entities-are-gone"></a>
-
-## To entiteter er fjernet
-
-Den særskilte billedentitet til øjebliksbilleder fra kameraet er fjernet. Brug panelets kameraentitet. På paneler med en højttaler er den særskilte talentitet til lydstyrke fjernet. Brug medieafspillerens lydstyrke med `media_player.volume_set`. Hvis automatiseringer eller scripts stadig bruger talentiteten til lydstyrke, viser en reparation, hvilke det drejer sig om. Der findes ingen tilsvarende reparation for den fjernede billedentitet, så undersøg selv, hvor den bruges.
-
 <a id="restoring-a-backup-onto-a-panel-without-root-can-skip-settings"></a>
 
 ## Gendannelse på et panel uden root kan springe indstillinger over

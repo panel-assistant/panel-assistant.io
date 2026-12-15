@@ -106,7 +106,7 @@
   "sidebar.voice_assistant": "Röstassistent",
   "sidebar.custom_wake_words": "Egna aktiveringsord",
   "sidebar.vendor_packages": "Tillverkarens paket",
-  "sidebar.known_issues": "Kända problem i 1.0.2",
+  "sidebar.known_issues": "Kända problem",
   "sidebar.performance": "Prestanda",
   "sidebar.drag_race": "Dragracet",
   "sidebar.removal_risks": "Innan du tar bort ha-paneld",

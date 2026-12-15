@@ -17,12 +17,6 @@ Stemme er på som standard når panelets enhetsprofil angir en mikrofon, med min
 
 På paneler som slår av skjermen via Androids tidsavbrudd eller enhetsadministrasjon, kan du bli bedt om PIN-koden for skjermlåsen når skjermen våkner, hvis du har satt en slik kode. Fjern PIN-koden hvis panelet skal vise dashbordet med én gang skjermen våkner.
 
-<a id="two-entities-are-gone"></a>
-
-## To entiteter er fjernet
-
-Den separate bildeentiteten for øyeblikksbilder fra kameraet er fjernet. Bruk panelets kameraentitet. På paneler med høyttaler er den separate tallentiteten for lydstyrke fjernet. Bruk mediespillerens lydstyrke med `media_player.volume_set`. Hvis automasjoner eller skript fortsatt bruker tallentiteten for lydstyrke, viser en reparasjon hvilke det gjelder. Det finnes ingen tilsvarende reparasjon for den fjernede bildeentiteten, så undersøk selv hvor den brukes.
-
 <a id="restoring-a-backup-onto-a-panel-without-root-can-skip-settings"></a>
 
 ## Gjenoppretting på et panel uten root kan hoppe over innstillinger

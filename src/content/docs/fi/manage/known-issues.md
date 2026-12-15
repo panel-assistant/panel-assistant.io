@@ -17,12 +17,6 @@ Puhetoiminnot ovat oletusarvoisesti käytössä, kun paneelin laiteprofiili mä�
 
 Jos paneeli sammuttaa näytön Androidin näytön aikakatkaisun tai laitteen ylläpitäjän oikeuksien avulla, näyttölukolle määritettyä PIN-koodia saatetaan pyytää, kun näyttö herää. Poista PIN-koodi, jos haluat paneelin näyttävän kojelaudan heti näytön herätessä.
 
-<a id="two-entities-are-gone"></a>
-
-## Kaksi entiteettiä on poistettu
-
-Kameran tilannekuvien erillinen kuvaentiteetti on poistettu. Käytä paneelin kameraentiteettiä. Kaiuttimellisesta paneelista on poistettu erillinen äänenvoimakkuuden numeroentiteetti. Säädä mediasoittimen äänenvoimakkuutta toiminnolla `media_player.volume_set`. Jos automaatiot tai skriptit käyttävät yhä äänenvoimakkuuden numeroentiteettiä, Home Assistant näyttää niistä korjausilmoituksen **Korjaukset**-osiossa. Ilmoitus nimeää kyseiset automaatiot ja skriptit. Poistetulle tilannekuvien kuvaentiteetille ei ole vastaavaa ilmoitusta, joten tarkista itse, mitkä kohteet käyttävät sitä.
-
 <a id="restoring-a-backup-onto-a-panel-without-root-can-skip-settings"></a>
 
 ## Palautus paneeliin ilman root-oikeuksia voi ohittaa asetuksia

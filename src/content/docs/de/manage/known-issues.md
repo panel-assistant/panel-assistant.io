@@ -14,10 +14,6 @@ Sprachsteuerung ist standardmäßig eingeschaltet, wenn das Geräteprofil des Pa
 
 Auf Panels, deren Weg zum Ausschalten des Bildschirms das Android-Bildschirmzeitlimit oder die Geräteadministration nutzt, kann beim Aufwecken eine eingerichtete Bildschirmsperr-PIN erforderlich sein. Entferne die PIN, wenn das Panel direkt mit seinem Dashboard aufwachen soll.
 
-## Zwei Entitäten entfallen
-
-Die separate Bildentität für Kamera-Schnappschüsse wurde entfernt. Verwende die Kameraentität des Panels. Auf einem Panel mit Lautsprecher entfällt die separate Lautstärke-Zahlenentität. Verwende die Lautstärke des Mediaplayers mit `media_player.volume_set`. Eine Reparatur nennt die Automatisierungen und Skripte, die noch die Lautstärke-Zahlenentität verwenden. Für das entfernte Schnappschussbild gibt es keine entsprechende Reparatur. Prüfe dessen Nutzer daher selbst.
-
 ## Beim Wiederherstellen einer Sicherung auf einem Panel ohne Root können Einstellungen übersprungen werden
 
 Eine Einstellungssicherung von einem gerooteten Panel kann Einstellungen enthalten, die ein Panel ohne Root nicht anwenden kann. Die Wiederherstellung listet übersprungene, nicht verfügbare Einstellungen auf und wendet die unterstützten Einstellungen an. Prüfe das Ergebnis auf übersprungene Einstellungen oder Fehler.

@@ -110,7 +110,7 @@
   "sidebar.voice_assistant": "Voice assistant",
   "sidebar.custom_wake_words": "Custom wake words",
   "sidebar.vendor_packages": "Vendor packages",
-  "sidebar.known_issues": "Known issues in 1.0.2",
+  "sidebar.known_issues": "Known issues",
   "sidebar.performance": "Performance",
   "sidebar.drag_race": "The drag race",
   "sidebar.removal_risks": "Before you remove ha-paneld",

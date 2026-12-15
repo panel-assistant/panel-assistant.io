@@ -17,12 +17,6 @@ Ha a panel eszközprofilja mikrofont ad meg, a hangvezérlés alapértelmezés s
 
 Ha a panel az Android képernyő-időtúllépését vagy az eszközadminisztrációt használja a kijelző kikapcsolásához, ébresztéskor kérheti a beállított képernyőzár PIN-kódját. Ha azt szeretnéd, hogy a panel ébredéskor rögtön az irányítópultot mutassa, távolítsd el a PIN-kódot.
 
-<a id="two-entities-are-gone"></a>
-
-## Két entitás megszűnt
-
-A kamera pillanatképeihez tartozó külön képentitás megszűnt. Használd a panel kameraentitását. A hangszórós paneleken a hangerő külön számentitása is megszűnt. A médialejátszó hangerejét állítsd a `media_player.volume_set` művelettel. Ha még használják a hangerő számentitását automatizálások vagy szkriptek, egy javítás felsorolja ezeket. A megszűnt pillanatkép-entitáshoz nem tartozik ilyen javítás, ezért ellenőrizd, mi használja.
-
 <a id="restoring-a-backup-onto-a-panel-without-root-can-skip-settings"></a>
 
 ## Rootolatlan panelen a visszaállítás kihagyhat egyes beállításokat

@@ -14,10 +14,6 @@ La voix est activée par défaut lorsque le profil de l’appareil du panneau d�
 
 Sur les panneaux dont la méthode d’extinction de l’écran utilise le délai de mise en veille d’Android ou l’administration de l’appareil, un code PIN de verrouillage configuré peut être demandé au réveil de l’écran. Supprimez le code PIN si le panneau doit afficher directement son tableau de bord au réveil.
 
-## Deux entités ont disparu
-
-L’entité image distincte pour les instantanés de la caméra est supprimée ; utilisez l’entité caméra du panneau. Sur un panneau équipé d’un haut-parleur, le nombre distinct de volume est supprimé ; utilisez le volume du lecteur multimédia, avec `media_player.volume_set`. Une Réparation nomme les automatisations et scripts qui utilisent encore le nombre de volume. Il n’existe pas de Réparation équivalente pour l’image d’instantané supprimée : vérifiez vous-même les éléments qui l’utilisent.
-
 ## Restaurer une sauvegarde sur un panneau sans root peut ignorer certains réglages
 
 Une sauvegarde de réglages créée sur un panneau rooté peut contenir des réglages qu’un panneau sans root ne peut pas appliquer. La restauration répertorie les réglages indisponibles qu’elle ignore et applique ceux qui sont pris en charge. Vérifiez le résultat de la restauration pour repérer les réglages ignorés ou les échecs.

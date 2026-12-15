@@ -17,12 +17,6 @@ Röst är aktiverat som standard om panelens enhetsprofil anger en mikrofon och 
 
 På paneler som släcker skärmen via Androids tidsgräns för skärmen eller via enhetsadministration kan du behöva ange en PIN-kod som du har ställt in för skärmlåset när skärmen väcks. Ta bort PIN-koden om du vill att panelen ska visa kontrollpanelen direkt när skärmen väcks.
 
-<a id="two-entities-are-gone"></a>
-
-## Två entiteter har tagits bort
-
-Den separata bildentiteten för stillbilder från kameran har tagits bort. Använd panelens kameraentitet. På en panel med högtalare har den separata nummerentiteten för volym tagits bort. Använd mediaspelarens volym med `media_player.volume_set`. Om automationer eller skript fortfarande använder nummerentiteten för volym visas en lagning under **Lagningar** i Home Assistant. Den anger vilka automationer och skript det gäller. Det finns ingen motsvarande lagning för den borttagna bildentiteten, så kontrollera själv vad som använder den.
-
 <a id="restoring-a-backup-onto-a-panel-without-root-can-skip-settings"></a>
 
 ## Vid återställning till en panel utan rootåtkomst kan inställningar hoppas över

@@ -103,7 +103,7 @@
   "sidebar.voice_assistant": "语音助手",
   "sidebar.custom_wake_words": "自定义唤醒词",
   "sidebar.vendor_packages": "厂商软件包",
-  "sidebar.known_issues": "1.0.2 已知问题",
+  "sidebar.known_issues": "已知问题",
   "sidebar.performance": "性能",
   "sidebar.drag_race": "面板速度对决",
   "sidebar.removal_risks": "移除 ha-paneld 之前",

@@ -17,12 +17,6 @@ Funcția vocală este activată implicit când profilul dispozitivului declară 
 
 Pe panourile care sting ecranul prin temporizatorul de ecran Android sau prin administrarea dispozitivului, PIN-ul de deblocare configurat poate fi necesar la reaprinderea ecranului. Elimină PIN-ul dacă vrei ca panoul să afișeze direct tabloul de bord la reaprinderea ecranului.
 
-<a id="two-entities-are-gone"></a>
-
-## Două entități au fost eliminate
-
-Entitatea separată de imagine pentru instantanee a fost eliminată. Folosește entitatea camerei de pe panou. Pe panourile cu difuzor, entitatea numerică separată pentru volum a fost eliminată. Folosește volumul playerului media prin `media_player.volume_set`. Dacă automatizările sau scripturile mai folosesc entitatea numerică pentru volum, o remediere îți arată care sunt acestea. Pentru entitatea de instantanee eliminată nu există o remediere echivalentă, așa că verifică tu ce o folosește.
-
 <a id="restoring-a-backup-onto-a-panel-without-root-can-skip-settings"></a>
 
 ## Restaurarea unei copii de rezervă pe un panou fără root poate omite setări
