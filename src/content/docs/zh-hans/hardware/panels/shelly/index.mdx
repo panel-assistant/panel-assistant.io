@@ -165,11 +165,13 @@ Wall Display XL 的内置浏览器在 Home Assistant 前端 2025.12 和某个 20
 **兼容性验证完成前，请将新款 WallDisplayV2 面板（X2i、XL、X1i、U1 和 D1）保留在固件 2.8.5 或更早版本。** Shelly 在 **2.8.6** 中移除了允许特定型号跳过设备所有者启动器锁定的检查，并新增 `ACTION_PREFERRED_ACTIVITY_CHANGED` 监视机制。**2.8.7** 保留了这项改动。每当 Stargate 的主 Activity 运行或 HOME 应用发生变更，Stargate 现在都会在所有型号上无条件调用 `DevicePolicyManager.addPersistentPreferredActivity`，将自己重新设为持久首选 HOME 启动器，覆盖系统默认主屏幕应用的选择。固件 2.8.6 还移除了 **Uninstall all updates**（卸载所有更新）选项及其 `Shelly.UninstallAllUpdates` 调用，以及旧版 `GET /settings` 和 `GET /status` 路由。
 :::
 
-[下方发行说明表](#厂商发行说明)列出厂商自 2.4.0 起的已记录版本，包括 2.8.4。2.8.4 修复设置恢复、Shelly Cloud 服务器验证和本地 Web 界面的安全问题。[目录](https://panel-assistant.io/go/firmware?device=shelly)显示各 OTA 通道已索引软件包。厂商发行说明与此处所述开发测试是两回事。
+[下方发行说明表](#厂商发行说明)列出厂商自 2.4.0 起的已记录版本，包括 2.8.4。2.8.4 修复了设置恢复、Shelly Cloud 服务器验证和本地 Web 界面的安全问题。2.8.5 新增了 WebView 选择功能，以及通过 Android 恢复模式安装的安全更新。详见[下表](#影响第三方应用的固件版本)。[目录](https://panel-assistant.io/go/firmware?device=shelly)显示各 OTA 通道已索引软件包。厂商发行说明与此处所述开发测试是两回事。
 
 在 Panel Assistant **1.0** 开发期间，X2i 已运行过 **2.8.2、2.8.3 和 2.8.4**。在 2.8.4 的测试中，Shelly 自带的更新功能完成了原位安装。更新完成后以及另行完整重启后，面板均自行返回其 Home Assistant 仪表板。Panel Assistant 的安装、设置、主屏幕角色及与 Home Assistant 的连接均得以保留。在 2.8.4 上还检查了通过 Panel Assistant 对面板应用进行的常规原位更新、设置恢复、通过 API 关屏、软件注入唤醒，以及设有 Shelly 密码时的备用方案。启动亮度在 2.8.2 和 2.8.3 上进行了检查。[X2i 页面](/zh-hans/hardware/panels/shelly/wall-display-x2i/#firmware-and-why-the-shipped-version-matters)记录了在 2.8.2 和 2.8.3 上实测的限制。
 
-**目前仅完成了部分兼容性验证。** 2.8.4 上的实体触摸及接近与光照的配对测量仍待验证。这些结果不能证明 X1i、XL 或其他 Shelly 型号的行为。
+**目前仅完成了部分兼容性验证。** 2.8.4 上的实体触摸及接近与光照的配对测量仍待验证。
+
+我们在同一台 X2i 上检查了 2.8.5。Shelly 的更新使 Android 重启了一次，面板随后自行返回 Home Assistant 仪表板。Panel Assistant 的安装、设置、主屏幕角色及与 Home Assistant 的连接均得到保留。通过 API 关屏和由软件注入事件唤醒也仍然有效。随后在同一台 X2i 上安装了首个安全更新包。面板经恢复模式重启，返回仪表板时保留了原有设置。此后，adb 只有在屏幕上确认密钥授权后才能连接。这些结果不能证明 X1i、XL 或其他 Shelly 型号的行为。
 
 报告问题时请记录型号和固件版本，尤其是厂商更新后开始的问题。更新前保存 Panel Assistant 备份，并另存 Shelly 配置备份。两种设置备份都不是完整 Android 固件镜像。
 
@@ -179,7 +181,7 @@ Wall Display XL 的内置浏览器在 Home Assistant 前端 2025.12 和某个 20
 
 Shelly 称通常会保留设备、房间和设置，但 Android 可能重置它们。出厂固件**早于 2.6.2 的显示屏会在此操作中恢复出厂设置**。请先阅读确认信息并保存两种设置备份。Panel Assistant 尚未验证其安装和设置能否在此操作后保留。
 
-签名 OTA 下载更新厂商应用及相关文件，不含完整 Android 分区镜像，因此保存 OTA 与证明完整固件恢复、保留设备专用校准是不同事情。[Shelly 更新和恢复说明](https://github.com/ShellyGroup/Wall-Display-Changelog#modern-devices-ota-updates)描述了恢复出厂版本选项；此处尚未测试该操作。
+签名 OTA 下载更新厂商应用及相关文件，不含完整 Android 分区镜像（从 2.8.5 起，单独的安全更新会写入 Android 分区），因此保存 OTA 与证明完整固件恢复、保留设备专用校准是不同事情。[Shelly 更新和恢复说明](https://github.com/ShellyGroup/Wall-Display-Changelog#modern-devices-ota-updates)描述了恢复出厂版本选项；此处尚未测试该操作。
 
 ### 固件是什么
 
@@ -339,12 +341,13 @@ import releaseNotes from '../../../../../../../tools/firmware-index/shelly-relea
 
 ## 影响第三方应用的固件版本
 
-稳定通道，最新在前。2.8.1、2.8.2、2.8.3 的日期是厂商软件包构建日期。完整产品更新日志位于 [ShellyGroup/Wall-Display-Changelog](https://github.com/ShellyGroup/Wall-Display-Changelog)，覆盖 2.4.0 及以后；更早版本在需要登录的 `community.shelly.cloud`。
+稳定通道，最新在前。从 2.8.1 起，表中列的是厂商软件包的构建日期。2.8.5 使用 `WallDisplayV2` 软件包的构建日期。完整产品更新日志位于 [ShellyGroup/Wall-Display-Changelog](https://github.com/ShellyGroup/Wall-Display-Changelog)，覆盖 2.4.0 及以后；更早版本在需要登录的 `community.shelly.cloud`。
 
 | 版本  | 日期       | 相关变化                                                                                                                                                                                                                      |
 | ----- | ---------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | 2.8.7 | 2026-12-15 | **暂勿升级：**在所有型号上保留 2.8.6 的设备所有者无条件 HOME 锁定和 `ACTION_PREFERRED_ACTIVITY_CHANGED` 监视机制                                                                                                              |
 | 2.8.6 | 2026-12-08 | **暂勿升级：**移除了允许特定型号跳过设备所有者锁定的检查，在所有型号上新增用于锁定 HOME 的 `ACTION_PREFERRED_ACTIVITY_CHANGED` 监视机制，并移除了 `Shelly.UninstallAllUpdates` 以及旧版 `GET /settings` 和 `GET /status` 路由 |
+| 2.8.5 | 2026-11-08 | 现代型号的用户可选择 WebView。新增通过 Android 恢复模式安装的安全更新，可能更改 Android 分区。X2i 的首个安全更新包包含用于启用 adb 密钥授权的设置。开发期间在 X2i 上做了部分测试，包括测试首个安全更新包。                    |
 | 2.8.4 | 2026-10-19 | 厂商修复备份恢复、Cloud 服务器验证和本地 Web 访问的安全问题。开发时对 X2i 做了部分测试，完整验证待完成                                                                                                                        |
 | 2.8.3 | 2026-10-12 | 在 2026-10-12 检查时为稳定版；修复 Home Assistant 仪表盘和更新检测；X2i 部分测试，完整验证待完成                                                                                                                              |
 | 2.8.2 | 2026-10-08 | 修复组控制和 Shelly Cloud 重连；X2i 部分开发测试，完整验证待完成                                                                                                                                                              |
