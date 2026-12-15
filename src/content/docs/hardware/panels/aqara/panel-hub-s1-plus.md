@@ -7,8 +7,8 @@ soc: Allwinner R818 / A133
 android: '10'
 support: Research
 root: None on stock firmware; locked bootloader and production user build
-webview_ships_with: 'AOSP System WebView on product partition (firmware 4.5.80_0016.0017)'
-webview_can_reach: 'Not established; requires 32-bit armeabi-v7a WebView on owner-prepared Android'
+webview_ships_with: 'AOSP System WebView Chromium 74.0.3729.186 (armeabi-v7a, firmware 4.5.80_0016.0017)'
+webview_can_reach: 'Requires modern 32-bit armeabi-v7a WebView upgrade on owner-prepared Android'
 evidence: [firmware]
 requires_custom_os: true
 sold_as:
@@ -29,18 +29,19 @@ Firmware analysis of stock build `4.5.80_0016.0017` confirms that the Aqara Pane
 
 ## Models and board identity
 
-- **Marketing names and model IDs:** Aqara Panel Hub S1 Plus / MagicPad S1 Plus (`lumi.switch.agl003` global EU/US/AU/KR; `lumi.switch.acn034` CN).
-- **Board identity:** `Allwinner/peony_evb2/peony-perf1` (`QUAD-CORE R818 EVB2`).
+- **Marketing names and model IDs:** Aqara Panel Hub S1 Plus / MagicPad S1 Plus (`lumi.switch.agl003` global EU/US/AU/KR; `lumi.switch.acn034` CN; vendor product codes `JYMKP01LM` Wi-Fi and `JYMKP02LM` with USB Ethernet `eth0`).
+- **Board and vendor identity:** `Allwinner/peony_evb2/peony-perf1` (`QUAD-CORE R818 EVB2`, `ro.board.platform=peony`), paired with `/vendor/etc/build.prop` properties `ro.sys.name=Aqara-Panel`, `ro.sys.model=lumi.switch.acn034`, and `ro.sys.manufacturer=Aqara`.
 - **Firmware examined:** `4.5.80_0016.0017`.
 
 ## Owner-provisioned-tier hardware reference
 
 The interfaces below come from static firmware analysis of `4.5.80_0016.0017` and have not been verified on a live device.
 
-- **SoC and ABI:** Allwinner R818 / A133 (`sun50iw10p1`, `peony`), Android 10 (API 29), **32-bit `armeabi-v7a` userspace only** (`ro.product.cpu.abilist=armeabi-v7a,armeabi`; `abilist64` is empty). Any APK or System WebView (`product/app/webview`) installed on an owner-provisioned unit requires `armeabi-v7a` binaries; 64-bit (`arm64-v8a`) APKs cannot run.
-- **Wall-base relays (`switch_ch`):** Managed by the detachable base-plate MCU (`lichun`) over UART `/dev/ttyS5` (`system:system`), handling physical relay channels and power metering over serial rather than direct GPIO or `/sys/class/strelay` sysfs nodes.
-- **Zigbee / Thread radio:** Silicon Labs EFR32 NCP on UART `/dev/ttyS3` (`0777`, `system:system`), paired on stock firmware with `cpcd` and `zigbeed` / `Z3Gateway` (PTY `/dev/ttyZigbeeNCP`); direct serial access contends with those daemons while running.
-- **Microphones and audio:** 4-channel digital microphone array (`SUNXI-DMIC`) via Android `AudioRecord` (ALSA mixer card `1`, controls `0..3` via `tinymix`) plus speaker (`SUNXI-CODEC`).
-- **Proximity / mmWave radar:** Exposed via Android `SensorManager` (`TYPE_PROXIMITY`), with radar hold-threshold sysfs nodes under `/sys/class/input/event6/device/{ahold,bhold}`.
-- **Display, touch and thermal:** Backlight via `Settings.System.screen_brightness` (`0`–`255`) or PWM sysfs `/sys/class/pwm/pwmchip0/pwm1/{enable,period,duty_cycle}` (`/sys/class/leds/lcd-backlight/brightness` is `system:system`-only); `ro.sf.lcd_density=240`; Goodix capacitive touch controller (`/sys/class/ctp/tp_version`); SoC temperature at `/sys/class/thermal/thermal_zone0/temp` (millidegrees C).
-- **Not available:** User-facing stock Developer Options or ADB toggle, 64-bit (`arm64-v8a`) execution, physical camera hardware (despite lazy camera HAL stubs in `/vendor/etc/init`), and direct GPIO sysfs relay nodes.
+- **SoC, ABI, WebView and TLS:** Allwinner R818 / A133 (`sun50iw10p1`, `peony`), Android 10 (API 29), **32-bit `armeabi-v7a` userspace only** (`ro.product.cpu.abilist=armeabi-v7a,armeabi`; `abilist64` is empty). Any APK or System WebView (`product/app/webview`) installed on an owner-provisioned unit requires `armeabi-v7a` binaries; 64-bit (`arm64-v8a`) APKs cannot run. Stock WebView is Chromium `74.0.3729.186` (`armeabi-v7a`), which is too old for modern Home Assistant dashboards and requires upgrading to a modern `armeabi-v7a` WebView (or Built-in Renderer). `/system/etc/security/cacerts/` (138 root CAs) includes Let's Encrypt `ISRG Root X1` (`6187b673.0`) but omits `ISRG Root X2` (`8794b4e3.0`), so Let's Encrypt HTTPS chains require the X1 cross-sign.
+- **Wall-base relays and power metering:** Managed by the detachable wall-base MCU (Huada HC32 / `UniverBase`) over UART `/dev/ttyS3` (`115200 8N1`, `0777`, `system:system`) rather than direct GPIO or `/sys/class/strelay` sysfs nodes. `/vendor/bin/bracket_cli /dev/ttyS3 115200 0 <res_id> [val]` addresses relay channels `4.1.85`–`4.3.85` (CH1–CH3), active load power `0.12.85` (W), cumulative energy `0.13.85`, protection state `8.0.2014` (`0` normal, `1` overheat `85 °C`, `2` overload `2200 W`), and base MCU firmware version `8.0.2022`. Stop vendor `ha_*` daemons (`sys.svc.gateway=100`) before direct `/dev/ttyS3` access to avoid serial contention with `ha_master`.
+- **Zigbee / Thread radio:** Silicon Labs EFR32MG Multi-PAN Zigbee/Thread RCP on SPI `/dev/spidev2.0` (`4 MHz` runtime, `2 MHz` OTA; IRQ `PH19` / `gpio243`, wake `PB8` / `gpio40`, reset `PB7` / `gpio39`), paired on stock firmware with `cpcd` and `zigbeed` / `Z3Gateway` / `ha_matter` (PTY `/dev/ttyZigbeeNCP`). Stop vendor `zigbee_*` daemons (`sys.zigbee.ota=21`) before taking direct SPI ownership.
+- **Proximity and ambient light sensors:** VisionICs `VI5300` Time-of-Flight (ToF) proximity sensor (`twi1` `0x6c`, `"vi5300 Proximity Sensor"`) exposed via Android `SensorManager` (`TYPE_PROXIMITY`) with **inverted binary** polarity (`1.0` = near, `0.0` = far), plus raw millimeter distance and trigger threshold via `/dev/vi5300` (`ioctl` `0x8010700c` reads the 16-byte range struct; `0x4004700f` sets the trigger threshold in mm). Ambient light uses `MK6212` (`twi1` `0x43`, `"mk6212 Ambient Light Sensor"`, `TYPE_LIGHT`). `VI5300` stays idle after reboot until `/system/bin/vi5300 -s` runs (`setprop sys.gateway.config 3`).
+- **Vendor software and boot-init guidance:** On owner-provisioned units replacing the Aqara UI, `com.lumi.systemmanager` (`SystemManager.apk`) triggers `setprop sys.gateway.config 3` at boot to start `VI5300` ranging; do not disable `com.lumi.systemmanager` without preserving that boot trigger or `TYPE_PROXIMITY` remains permanently inactive. Keep `com.lumi.settings` (`LumiSettings.apk`), as stock AOSP `Settings.apk` is absent. Apps safe to disable when replacing the Aqara UI: `com.aqara.inhome.launcher`, `com.aqara.inhome.manager`, `com.aqara.inhome.vassistant`, `com.aqara.inhome.embedded_chat`, `com.aqara.music`, `com.lumi.siri`, `com.lumi.dream`, `com.lumi.ota`, `com.lumi.aging`, `com.goodix.rawdata`, `com.lumi.factory`, and `com.android.gallery3d`.
+- **Microphones and audio:** 4-channel digital microphone array (`SUNXI-DMIC`) via Android `AudioRecord` (ALSA mixer card `1`, controls `0..3` via `tinymix`) plus speaker (`SUNXI-CODEC`, PA enable `PF2`).
+- **Display, touch, RTC and thermal:** 4-lane MIPI DSI `gc9702_lcd` (`720x1440` portrait / `1440x720` landscape, `ro.sf.lcd_density=240`); backlight via `Settings.System.screen_brightness` (`0`–`255`) or `/sys/class/leds/lcd-backlight/brightness` (`system:system`-only, hardware `pwm3` at `50 kHz`); Goodix capacitive touch controller (`twi0` `0x5d`, `/sys/class/ctp/tp_version`); `sd2059` hardware RTC (`twi1` `0x32`); SoC temperature at `/sys/class/thermal/thermal_zone0/temp` (millidegrees C).
+- **Not available:** User-facing stock Developer Options or ADB toggle, 64-bit (`arm64-v8a`) execution, Let's Encrypt `ISRG Root X2` (`8794b4e3.0`) in the stock system CA store (`ISRG Root X1` is present), physical camera hardware (despite inactive camera HAL stubs in `/vendor/etc/init`), accelerometer/gyroscope/magnetometer/temperature/humidity sensors, direct GPIO sysfs relay nodes, and `/dev/ttyS2`, `/dev/ttyS4`, `/dev/ttyS5` (disabled in DTS).
