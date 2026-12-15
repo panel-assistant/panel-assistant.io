@@ -7,9 +7,8 @@ run-name: Shelly firmware monitor · ${{ github.event_name }}
 #
 # On a scheduled run or a manual `update` run: appends the entry to
 # fw-shelly-walldisplay.dat, submits the firmware URL to Save Page Now, confirms
-# the capture, and opens (or updates) a pull request with the updated .dat —
-# main requires a reviewed PR, so this can't push directly. The site rebuilds
-# after the .dat PR merges. Manual runs default to read-only verification.
+# the capture, opens (or updates) a pull request with the updated .dat, merges
+# it and requests the site rebuild. Nobody reviews the data PR by hand. Manual runs default to read-only verification.
 #
 # Daily cadence is sufficient: Shelly rolls firmware out to the fleet over days
 # rather than pushing a rapid patch cycle, so a daily poll gives ample time to
@@ -71,7 +70,8 @@ jobs:
     timeout-minutes: 30
     permissions:
       contents: write # push the update branch
-      pull-requests: write # open/update the .dat PR (main requires PR review)
+      pull-requests: write # open, update and merge the .dat PR
+      actions: write # request the site rebuild after the merge
     outputs:
       has_new: ${{ steps.probe.outputs.has_new }}
       has_pending: ${{ steps.probe.outputs.has_pending }}
@@ -181,5 +181,15 @@ jobs:
           if [ -z "$(gh pr list --repo "$GITHUB_REPOSITORY" --head "$branch" --base main --state open --json number --jq '.[0].number')" ]; then
             gh pr create --repo "$GITHUB_REPOSITORY" --base main --head "$branch" \
               --title "$msg" \
-              --body "Automated Shelly Wall Display firmware index update from the scheduled monitor. Review the firmware data and release-note summaries, then merge."
+              --body "Automated Shelly Wall Display firmware index update from the scheduled monitor. It merges itself and the site rebuilds."
+          fi
+
+          # The data PR merges itself: nobody reviews it by hand.
+          # A merge made with the built-in token starts no push run, so the site
+          # rebuild is requested explicitly; that build still checks the data and
+          # publishes nothing if it fails.
+          pr="$(gh pr list --repo "$GITHUB_REPOSITORY" --head "$branch" --base main --state open --json number --jq '.[0].number')"
+          if [ -n "$pr" ]; then
+            gh pr merge "$pr" --repo "$GITHUB_REPOSITORY" --squash
+            gh workflow run ci.yml --repo "$GITHUB_REPOSITORY" --ref main
           fi
