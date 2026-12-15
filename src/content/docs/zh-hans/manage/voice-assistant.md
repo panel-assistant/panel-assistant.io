@@ -1,10 +1,10 @@
 ---
 sourceCommit: 1969c9acf0faa42c05410c5b96af34f9e6b10eb4
 title: 语音助手
-description: 将面板麦克风变为 Home Assistant Assist 卫星设备，以及唤醒词、管线、播报和故障排查。
+description: 将配有麦克风的面板用作 Home Assistant Assist 的语音助手，并了解唤醒词、管线、播报和故障排查。
 ---
 
-带麦克风的面板可以充当 Home Assistant [Assist 卫星设备](https://www.home-assistant.io/voice_control/)。它监听唤醒词，将您的命令以音频流发送给 Home Assistant，再通过面板扬声器朗读回答。无需添加单独设备：卫星是面板现有 Home Assistant 设备上的 `assist_satellite.<panel>` 实体，音频通过面板已经使用的同一连接传输。
+带麦克风的面板可以用作 Home Assistant [Assist](https://www.home-assistant.io/voice_control/) 的语音助手。它监听唤醒词，将您的命令以音频流发送给 Home Assistant，再通过面板扬声器朗读回答。无需添加单独设备：语音助手对应面板现有 Home Assistant 设备上的 `assist_satellite.<panel>` 实体，音频通过面板已经使用的同一连接传输。
 
 :::note
 当设备配置文件声明有麦克风，或配置文件未指定而 Android 报告面板有内置麦克风时，会提供语音卡片。未经验证的麦克风必须通过面板的采集检查才能开始监听。如果配置文件明确声明没有麦克风，则不会提供语音功能。
@@ -19,13 +19,13 @@ description: 将面板麦克风变为 Home Assistant Assist 卫星设备，以�
 3. 在 **唤醒词** 下勾选希望面板监听的各个唤醒词。
 4. 在 **唤醒词流水线** 下，为每个勾选的唤醒词选择要使用的 Assist 管线。
 
-关闭语音助手后，会释放其麦克风使用权。已连接的兼容面板报告语音功能已关闭时，Panel Assistant 集成会在 Home Assistant 中停用该面板的 Assist 卫星实体。其他已启用的功能（例如相机房间音频）仍可能使用麦克风。
+关闭语音助手后，会释放其麦克风使用权。已连接的兼容面板报告语音功能已关闭时，Panel Assistant 集成会在 Home Assistant 中停用该面板的 Assist 实体。其他已启用的功能（例如相机房间音频）仍可能使用麦克风。
 
 ## 唤醒词和管线
 
 面板内置四个唤醒词：**Okay Nabu**、**Hey Jarvis**、**Hey Mycroft** 和 **Alexa**。可以同时激活多个，每个都可以指向不同的 Assist 管线，因此不同唤醒词可以使用不同语言回答，或交给不同的对话代理。将唤醒词保持为默认设置时，会使用 Home Assistant 当前首选的管线。如果后来删除了为唤醒词分配的管线，该唤醒词也会回退到首选管线。
 
-也可以直接从 Home Assistant 更改启用的唤醒词：在 **设置 > 语音助手** 或面板设备页面中，卫星自身的设置会显示同一列表，并将更改写回面板。每个唤醒词使用哪条管线，则在面板的设置页面上设置。
+也可以直接从 Home Assistant 更改启用的唤醒词：在 **设置 > 语音助手** 或面板设备页面中，Assist 实体的设置会显示同一列表，并将更改写回面板。每个唤醒词使用哪条管线，则在面板的设置页面上设置。
 
 唤醒词检测在面板本地运行，不在云端或 Home Assistant 服务器上运行。面板只有在听到唤醒词后才开始向 Home Assistant 发送音频，而且仅在语音转文字仍接收命令期间发送；Home Assistant 报告命令结束后，立即停止发送。
 
@@ -43,7 +43,7 @@ description: 将面板麦克风变为 Home Assistant Assist 卫星设备，以�
 
 ## 同一房间内的多个助手
 
-如果同一 Home Assistant 实例上的两个卫星在相隔两秒以内听到同一个唤醒短语，Home Assistant 会抑制重复响应，让其中一个回答。这适用于该 Home Assistant 实例上的所有卫星，不仅限于同一 Home Assistant 区域中的面板，因此也包括面板与您已有的其他卫星。如果希望在同一房间中指定哪个设备回答，请给它们设置不同的唤醒词。
+如果两台设备在两秒内向同一个 Home Assistant 实例的 Assist 报告了同一个唤醒词，Assist 会忽略第二次报告。即使设备位于不同的区域，也是如此。要用语音选择由哪台设备回答，请为它们设置不同的唤醒词。
 
 <a id="the-dashboards-own-assist-button"></a>
 
@@ -69,4 +69,4 @@ description: 将面板麦克风变为 Home Assistant Assist 卫星设备，以�
 
 **能唤醒但无法理解命令。** 稍微提高 **麦克风增益（dB）** 后重试；这仅影响送去转录的音频，不会让面板本身更容易唤醒。如果您正在训练自己的唤醒词，面板日志还会记录近阈值事件及其分数，这是判断漏掉的唤醒词是差一点触发还是相差很远的最直接方式。参阅[自定义唤醒词](/zh-hans/manage/custom-wake-words/#测试与调优)。
 
-**卫星实体不可用或已停用。** 请检查面板是否已连接到 Home Assistant，以及 **语音助手** 是否已开启。当面板应用和集成都为 1.0.0 或更高版本时，在 Home Assistant 中重新启用 Assist 卫星实体，可以为已连接的兼容面板开启语音功能。此方式适用于集成因语音功能关闭而停用了该实体的情况。如果面板的 **设置** 页面上有 **语音助手** 选项，也可以在那里开启。
+**Assist 实体不可用或已停用。** 请检查面板是否已连接到 Home Assistant，以及 **语音助手** 是否已开启。当面板应用和集成都为 1.0.0 或更高版本时，在 Home Assistant 中重新启用 Assist 实体，可以为已连接的兼容面板开启语音功能。此方式适用于集成因语音功能关闭而停用了该实体的情况。如果面板的 **设置** 页面上有 **语音助手** 选项，也可以在那里开启。

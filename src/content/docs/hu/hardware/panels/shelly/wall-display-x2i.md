@@ -15,8 +15,12 @@ evidence: [bench, mostly-open, firmware, documented]
 sidebar:
   label: Wall Display X2i
   order: 4
-sourceCommit: 0e4a4f53bbbf411d2d2bf33d4075cdfe59fa633e
+sourceCommit: d065bdd77558dea8c6c28cb09dddd98e83118cf7
 ---
+
+:::danger[Maradj a 2.8.5-ös vagy korábbi firmware-nél]
+**Ne frissítsd a Shelly Wall Display X2i panelt a 2.8.6-os vagy 2.8.7-es firmware-re, amíg a kompatibilitásukat nem igazolták.** A 2.8.6-os firmware megszünteti az eszköztulajdonosi zárolás modellfüggő kivételét, és az `ACTION_PREFERRED_ACTIVITY_CHANGED` eseményt figyelő mechanizmust vezet be. Valahányszor fut a Stargate fő tevékenysége vagy megváltozik a HOME alkalmazás, a figyelő mechanizmus eszköztulajdonosi jogosultsággal, feltétel nélkül visszaállítja a Shelly Stargate alkalmazásindítóját tartósan előnyben részesített HOME alkalmazásként. A 2.8.7-es firmware megtartja ezt a zárolást. A 2.8.6-os firmware eltávolítja az **Összes frissítés eltávolítása** menüpontot is. A frissítést ezért a beállításokból nem lehet visszavonni. Lásd a [termékcsalád firmware-figyelmeztetését](/hu/hardware/panels/shelly/#current-firmware-and-compatibility).
+:::
 
 :::note
 **Ez az egyetlen Shelly Wall Display, amelyet valódi hardveren megvizsgáltunk.** A korábbi mérések egyetlen kereskedelmi készülékről származnak, gyári 2.5.4, majd 2.7.4 firmware-rel. Az 1.0 kiadás fejlesztése során azóta egyes műveleteket 2.8.2, 2.8.3, 2.8.4 és 2.8.5 verzión is ellenőriztünk; korlátaikat a [firmware-rész](#firmware-and-why-the-shipped-version-matters) rögzíti. A specifikációs táblázat e méréseket a Shelly saját termékadataival vegyíti. Az X2i-n megismert Shelly-firmware-viselkedés az [X1i](/hu/hardware/panels/shelly/wall-display-x1i/) és [XL](/hu/hardware/panels/shelly/wall-display-xl/) támogatását is alakítja, amint azt a [termékcsalád oldala](/hu/hardware/panels/shelly/#what-the-x2i-means-for-the-rest-of-the-line) ismerteti; az itt szereplő hardveradatok kizárólag az X2i-re vonatkoznak.
@@ -155,7 +159,7 @@ A **2026-10-12** napi ellenőrzés szerint mindkét firmware-ágon a **stabil 2.
 
 Ezek a tesztek kizárólag e műveletekre terjednek ki; a képernyővezérlési javítások az 1.0-ban jelentek meg. Nem igazolják a teljes kompatibilitást egyik firmware-rel sem. A valódi ujjal történő érintést, a párosított közeli/távoli közelségi és környezetifény-méréseket még minősíteni kell. A közelségillesztő egészséges volt, de továbbra is kalibrációt igényelt. Frissítés utáni hibajelentéskor add meg a firmware-verziódat.
 
-A **2.8.0** óta a modern modellek az **Összes frissítés eltávolítása** lehetőséget kínálják a gyárilag mellékelt gyártói alkalmazásverzióhoz visszatéréshez. E készülék gyári 2.5.4 verziója régebbi a 2.6.2-nél, ezért a Shelly szerint ez a művelet a gyári alapértékeket is visszaállítja. Előtte külön mentsd a Panel Assistant és a Shelly beállításait; egyik mentés sem teljes Android-visszaállítási rendszerkép. A Panel Assistant megmaradását e művelet során nem ellenőrizték. A pontos korlátokat a [termékcsalád helyreállítási megjegyzései](/hu/hardware/panels/shelly/#returning-to-the-shipped-version) ismertetik.
+A **2.8.0-s** verziótól a **2.8.5-ösig** az újabb modelleken az **Összes frissítés eltávolítása** lehetőséggel vissza lehetett térni a gyártói alkalmazás kiszállításkori verziójára. **A 2.8.6-os firmware eltávolítja ezt a lehetőséget**, és minden modellen feltétel nélkül zárolja a HOME alkalmazást az eszköztulajdonosi szerepkörrel. A zárolás a 2.8.7-ben is megmarad. Az X2i-n maradj a **2.8.5-ös vagy korábbi firmware-nél**, amíg a 2.8.6-os és újabb verziók kompatibilitását nem igazolták. E készülék gyári 2.5.4 verziója régebbi a 2.6.2-nél, ezért a Shelly szerint ez a művelet a gyári alapértékeket is visszaállítja. Előtte külön mentsd a Panel Assistant és a Shelly beállításait; egyik mentés sem teljes Android-visszaállítási rendszerkép. A Panel Assistant megmaradását e művelet során nem ellenőrizték. A pontos korlátokat a [termékcsalád helyreállítási megjegyzései](/hu/hardware/panels/shelly/#returning-to-the-shipped-version) ismertetik.
 
 A `WallDisplayV2` ág OTA-végpontjait és a firmware-verziók előzményeit a [Wall Display termékcsalád oldala](/hu/hardware/panels/shelly/) mutatja be.
 

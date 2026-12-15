@@ -65,7 +65,7 @@ Verwende diesen Weg auf einem Panel mit Mikrofon, auf dem du Aktivierungswörter
 
 Auf diesem Weg wird die ID aus dem Namen der `.tflite`-Datei abgeleitet. Das Panel verwendet den Dateinamen ohne Endung in Kleinbuchstaben, ersetzt Gruppen von Zeichen außerhalb von a–z und 0–9 durch Unterstriche, entfernt führende und abschließende Unterstriche und verwendet bis zu 64 Zeichen. Die ID muss mit einem Buchstaben beginnen. Die ID eines mitgelieferten Aktivierungsworts ist nicht zulässig. Ein erfolgreicher Import mit derselben ID ersetzt die zuvor importierte Kopie auf diesem Panel.
 
-Ein lokaler Import stellt das Aktivierungswort zur Auswahl. Aktiviere es unter **Aktivierungswörter** und wähle unter **Aktivierungswort-Pipelines** seine Pipeline. Sobald Home Assistant die aktualisierte Assist-Satellitenkonfiguration des Panels erhält, erscheint das Modell auch in der Aktivierungswortauswahl dieses Satelliten.
+Ein lokaler Import stellt das Aktivierungswort zur Auswahl. Aktiviere es unter **Aktivierungswörter** und wähle unter **Aktivierungswort-Pipelines** seine Pipeline. Sobald Home Assistant die aktualisierte Sprachkonfiguration des Panels erhält, erscheint das Modell auch in der Aktivierungswortauswahl der Assist-Entität des Panels.
 
 ### Auf mehreren Panels
 

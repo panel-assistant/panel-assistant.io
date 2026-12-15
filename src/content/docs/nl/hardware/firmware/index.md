@@ -1,7 +1,7 @@
 ---
 title: Firmware
 description: Bekijk geïndexeerde firmwarebuilds van Sonoff, Shelly en Meta Portal per model en versie, met vastgelegde beschikbaarheid en archieflinks.
-sourceCommit: 0e4a4f53bbbf411d2d2bf33d4075cdfe59fa633e
+sourceCommit: d065bdd77558dea8c6c28cb09dddd98e83118cf7
 sidebar:
   label: Overzicht
   order: 0
@@ -18,6 +18,10 @@ De index bevat alleen builds die zijn gevonden. Een ontbrekende vermelding zegt 
 :::
 
 ## Firmware per fabrikant
+
+:::danger[Shelly Wall Display: blijf op firmware 2.8.5 of eerder]
+**Werk moderne Shelly Wall Display-modellen (X2i, XL, X1i, U1 en D1) pas bij naar firmware 2.8.6 of 2.8.7 als die versies zijn gekwalificeerd.** Firmware 2.8.6 verwijdert de uitzondering per model op de vergrendeling door de apparaateigenaar en voegt een `ACTION_PREFERRED_ACTIVITY_CHANGED`-watchdog toe. Telkens wanneer de hoofdactiviteit van Stargate wordt uitgevoerd of de HOME-app verandert, stelt de watchdog Shelly’s Stargate-launcher onvoorwaardelijk opnieuw in als permanente voorkeursapp voor HOME op alle modellen. Firmware 2.8.6 verwijdert ook **Alle updates verwijderen**. Firmware 2.8.7 handhaaft deze vergrendeling. Zie de [firmwarewaarschuwing voor Shelly Wall Display](/nl/hardware/panels/shelly/#huidige-firmware-en-compatibiliteit).
+:::
 
 - [Sonoff NSPanel Pro](/nl/hardware/firmware/nspanel-pro/) beschrijft het URL-schema van het CoolKit-CDN, hoe je een URL verifieert, het updatepad en de flashprocedure die op de hardware is geverifieerd. De [builds voor 86P en 120P](/nl/hardware/firmware/builds/) staan apart in de index.
 - Voor de Shelly Wall Display staan de OTA-kanalen, update-eindpunten en het bestandsformaat op de [pagina over de Shelly Wall Display-reeks](/nl/hardware/panels/shelly/#ota-mechanisme-van-de-firmware). De [buildindex](/nl/hardware/firmware/builds/) koppelt gedeelde OTA-kanalen aan elk gedocumenteerd model.

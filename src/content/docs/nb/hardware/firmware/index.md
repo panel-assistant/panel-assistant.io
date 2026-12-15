@@ -4,7 +4,7 @@ description: Bla gjennom indekserte fastvareversjoner for Sonoff, Shelly og Meta
 sidebar:
   label: Oversikt
   order: 0
-sourceCommit: 0e4a4f53bbbf411d2d2bf33d4075cdfe59fa633e
+sourceCommit: d065bdd77558dea8c6c28cb09dddd98e83118cf7
 ---
 
 Produsenter av veggpaneler publiserer nesten ingen informasjon om fastvaren sin. Nedlastingsadresser er ikke offentlig oppført, endres uten varsel og forsvinner når en nyere versjon kommer, og versjonsmerknader mangler ofte. Fastvareindeksen registrerer det som er funnet, slik at en kjent versjon fortsatt kan finnes, verifiseres og, dersom den er arkivert, hentes etter at produsenten har fjernet den.
@@ -22,6 +22,10 @@ Indeksen viser bare versjoner som er funnet. En manglende oppføring fastslår i
 <a id="firmware-by-vendor"></a>
 
 ## Fastvare etter produsent
+
+:::danger[Shelly Wall Display – behold fastvare 2.8.5 eller eldre]
+**Ikke oppgrader nyere Shelly Wall Display-modeller (X2i, XL, X1i, U1 eller D1) til fastvare 2.8.6 eller 2.8.7 før kompatibiliteten er verifisert.** Fastvare 2.8.6 fjerner kontrollen som kunne unnta enkelte modeller fra enhetseierens låsing av startappen, og legger til overvåking av `ACTION_PREFERRED_ACTIVITY_CHANGED`. Hver gang Stargates hovedaktivitet kjører eller HOME-appen endres, setter overvåkingen uten vilkår Shellys Stargate tilbake som vedvarende foretrukket HOME-app på alle modeller. Fastvare 2.8.6 fjerner også **Uninstall all updates**. Fastvare 2.8.7 beholder den samme låsingen. Se [fastvareadvarselen for Shelly Wall Display](/nb/hardware/panels/shelly/#current-firmware-and-compatibility).
+:::
 
 - [Sonoff NSPanel Pro](/nb/hardware/firmware/nspanel-pro/): URL-mønsteret for CoolKit CDN, hvordan en adresse verifiseres, oppdateringsveien og fremgangsmåten for flashing som er verifisert på maskinvaren. [86P- og 120P-utgaver](/nb/hardware/firmware/builds/) er oppført hver for seg.
 - Shelly Wall Display: OTA-sporene, oppdateringsadressene og filformatet beskrives på [siden for Shelly Wall Display-familien](/nb/hardware/panels/shelly/#firmware-ota-mechanism). [Versjonsindeksen](/nb/hardware/firmware/builds/) knytter delte OTA-spor til hver dokumenterte modell.

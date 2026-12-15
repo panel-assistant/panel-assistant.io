@@ -4,7 +4,7 @@ description: Gennemse indekserede firmwarebuilds til Sonoff, Shelly og Meta Port
 sidebar:
   label: Oversigt
   order: 0
-sourceCommit: 0e4a4f53bbbf411d2d2bf33d4075cdfe59fa633e
+sourceCommit: d065bdd77558dea8c6c28cb09dddd98e83118cf7
 ---
 
 Producenter af vægpaneler offentliggør næsten intet om deres firmware. Downloadadresser er ikke offentligt oplistet, ændres uden varsel og forsvinder, når en nyere udgave kommer, og udgivelsesnoter mangler ofte. Firmwareindekset registrerer det, der er fundet, så et kendt build stadig kan findes, verificeres og, hvor det er arkiveret, gendannes, efter at producenten har fjernet det.
@@ -22,6 +22,10 @@ Indekset viser kun builds, der er fundet. En manglende post fastslår ikke, om p
 <a id="firmware-by-vendor"></a>
 
 ## Firmware efter producent
+
+:::danger[Shelly Wall Display – behold firmware 2.8.5 eller ældre]
+**Opgrader ikke nyere Shelly Wall Display-modeller (X2i, XL, X1i, U1 eller D1) til firmware 2.8.6 eller 2.8.7, før kompatibiliteten er verificeret.** Firmware 2.8.6 fjerner den kontrol, der kunne undtage enkelte modeller fra enhedsejerens låsning af startappen, og tilføjer overvågning af `ACTION_PREFERRED_ACTIVITY_CHANGED`. Hver gang Stargates hovedaktivitet kører, eller HOME-appen skifter, sætter overvågningen ubetinget Shellys Stargate tilbage som vedvarende foretrukken HOME-app på alle modeller. Firmware 2.8.6 fjerner også **Uninstall all updates**. Firmware 2.8.7 beholder den samme låsning. Se [firmwareadvarslen for Shelly Wall Display](/da/hardware/panels/shelly/#current-firmware-and-compatibility).
+:::
 
 - [Sonoff NSPanel Pro](/da/hardware/firmware/nspanel-pro/): CoolKit-CDN'ets URL-mønster, verificering af en adresse, opdateringsforløbet og den hardwareverificerede flashprocedure. Dets [86P- og 120P-builds](/da/hardware/firmware/builds/) er opført hver for sig.
 - Shelly Wall Display: OTA-spor, opdateringsendepunkter og filformat er beskrevet på [siden om Shelly Wall Display-familien](/da/hardware/panels/shelly/#firmware-ota-mechanism). [Buildindekset](/da/hardware/firmware/builds/) knytter fælles OTA-spor til hver dokumenteret model.

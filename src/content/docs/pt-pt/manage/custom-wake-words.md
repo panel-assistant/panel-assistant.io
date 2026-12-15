@@ -76,7 +76,7 @@ Use este método num painel com microfone em que gere as palavras de ativação 
 
 Neste método, o ID é derivado do nome do ficheiro `.tflite`. O painel retira a extensão, passa o nome para minúsculas, substitui os grupos de caracteres fora de a–z e 0–9 por caracteres de sublinhado, remove os sublinhados iniciais e finais e usa até 64 caracteres. O ID tem de começar por uma letra e não pode ser o de um modelo incluído. Uma importação bem-sucedida com o mesmo ID substitui a cópia anteriormente importada nesse painel.
 
-Uma importação local disponibiliza a palavra de ativação para seleção. Para a usar, assinale-a em **Palavras de ativação** (<span lang="en">**Wake words**</span>) e escolha o fluxo em **Fluxos das palavras de ativação** (<span lang="en">**Wake word pipelines**</span>). Quando o Home Assistant receber a configuração atualizada do satélite Assist do painel, o modelo também aparece no seletor de palavras de ativação do satélite.
+Uma importação local disponibiliza a palavra de ativação para seleção. Para a usar, assinale-a em **Palavras de ativação** (<span lang="en">**Wake words**</span>) e escolha o fluxo em **Fluxos das palavras de ativação** (<span lang="en">**Wake word pipelines**</span>). Quando o Home Assistant receber a configuração de voz atualizada do painel, o modelo também aparece no seletor de palavras de ativação da entidade do Assist do painel.
 
 <a id="on-several-panels"></a>
 

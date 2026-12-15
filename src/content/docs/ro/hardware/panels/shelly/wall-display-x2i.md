@@ -15,8 +15,12 @@ evidence: [bench, mostly-open, firmware, documented]
 sidebar:
   label: Wall Display X2i
   order: 4
-sourceCommit: 0e4a4f53bbbf411d2d2bf33d4075cdfe59fa633e
+sourceCommit: d065bdd77558dea8c6c28cb09dddd98e83118cf7
 ---
+
+:::danger[Păstrează firmware-ul 2.8.5 sau o versiune anterioară]
+**Nu actualiza panoul Shelly Wall Display X2i la firmware-ul 2.8.6 ori 2.8.7 până la confirmarea compatibilității acestor versiuni.** Firmware-ul 2.8.6 elimină excepția în funcție de model de la blocarea impusă prin rolul Device Owner și adaugă un mecanism de supraveghere pentru `ACTION_PREFERRED_ACTIVITY_CHANGED`. Ori de câte ori rulează activitatea principală Stargate sau se schimbă aplicația HOME, mecanismul folosește rolul Device Owner ca să impună din nou, necondiționat, lansatorul Stargate al Shelly ca aplicație HOME preferată permanent. Firmware-ul 2.8.7 păstrează această blocare. Firmware-ul 2.8.6 elimină și opțiunea **Uninstall all updates**. Prin urmare, actualizarea nu poate fi anulată din setări. Vezi [avertismentul privind firmware-ul familiei](/ro/hardware/panels/shelly/#current-firmware-and-compatibility).
+:::
 
 :::note
 **Acesta este singurul Shelly Wall Display examinat pe hardware real.** Măsurătorile istorice provin de la un singur dispozitiv comercial cu firmware din fabrică 2.5.4, apoi 2.7.4. Ulterior au fost verificate anumite operații pe 2.8.2, 2.8.3, 2.8.4 și 2.8.5 în timpul dezvoltării versiunii 1.0; [secțiunea firmware](#firmware-and-why-the-shipped-version-matters) consemnează limitele lor. Tabelul de specificații combină acele măsurători cu datele de produs Shelly. Ce am aflat de la X2i despre firmware-ul Shelly influențează și suportul [X1i](/ro/hardware/panels/shelly/wall-display-x1i/) și [XL](/ro/hardware/panels/shelly/wall-display-xl/), după cum explică [pagina familiei](/ro/hardware/panels/shelly/#what-the-x2i-means-for-the-rest-of-the-line); datele hardware de aici aparțin numai X2i.
@@ -155,7 +159,7 @@ Conform verificării din **2026-10-12**, ambele canale firmware oferă **versiun
 
 Aceste teste acoperă numai acele operații; corecțiile comenzilor ecranului au fost publicate în 1.0. Nu stabilesc compatibilitatea completă cu niciunul dintre firmware-uri. Atingerea cu degetul și măsurătorile pereche aproape/departe ale proximității și luminii ambientale rămân de calificat. Driverul de proximitate era sănătos, dar încă necesita calibrare. Includeți versiunea firmware când raportați o problemă după actualizare.
 
-Din **2.8.0**, modelele moderne oferă <span lang="en">**Uninstall all updates**</span> (Dezinstalarea tuturor actualizărilor), pentru a reveni la versiunea aplicației producătorului din fabrică. Versiunea 2.5.4 cu care a sosit acest dispozitiv este mai veche de 2.6.2, astfel că Shelly spune că operația restabilește și valorile din fabrică. Păstrați înainte copii de rezervă separate pentru setările Panel Assistant și Shelly; niciuna nu este o imagine completă de restaurare Android. Păstrarea Panel Assistant în urma operației nu a fost verificată. Consultați [notele de recuperare ale familiei](/ro/hardware/panels/shelly/#returning-to-the-shipped-version) pentru limitele exacte.
+Între versiunile **2.8.0** și **2.8.5**, inclusiv, modelele moderne ofereau opțiunea <span lang="en">**Uninstall all updates**</span> (Dezinstalarea tuturor actualizărilor) pentru a reveni la versiunea aplicației producătorului din fabrică. **Firmware-ul 2.8.6 elimină această opțiune** și impune necondiționat aplicația HOME prin rolul Device Owner pe toate modelele. Blocarea se păstrează în 2.8.7. Păstrează pe X2i firmware-ul **2.8.5 sau o versiune anterioară** până la confirmarea compatibilității versiunii 2.8.6 și a celor ulterioare. Versiunea 2.5.4 cu care a sosit acest dispozitiv este mai veche de 2.6.2, astfel că Shelly spune că operația restabilește și valorile din fabrică. Păstrați înainte copii de rezervă separate pentru setările Panel Assistant și Shelly; niciuna nu este o imagine completă de restaurare Android. Păstrarea Panel Assistant în urma operației nu a fost verificată. Consultați [notele de recuperare ale familiei](/ro/hardware/panels/shelly/#returning-to-the-shipped-version) pentru limitele exacte.
 
 Consultați [pagina familiei Wall Display](/ro/hardware/panels/shelly/) pentru punctele de acces OTA pe canalul `WallDisplayV2` și istoricul versiunilor firmware.
 

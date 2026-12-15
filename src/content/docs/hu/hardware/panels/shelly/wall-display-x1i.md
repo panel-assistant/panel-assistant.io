@@ -15,8 +15,12 @@ evidence: [firmware, documented, platform]
 sidebar:
   label: Wall Display X1i
   order: 3
-sourceCommit: e0363f58e1f5d1e1ef290e2bc3b240e3a89b015c
+sourceCommit: d065bdd77558dea8c6c28cb09dddd98e83118cf7
 ---
+
+:::danger[Maradj a 2.8.5-ös vagy korábbi firmware-nél]
+**Ne frissítsd a Shelly Wall Display X1i panelt a 2.8.6-os vagy 2.8.7-es firmware-re, amíg a kompatibilitásukat nem igazolták.** A 2.8.6-os firmware megszünteti az eszköztulajdonosi zárolás modellfüggő kivételét, és az `ACTION_PREFERRED_ACTIVITY_CHANGED` eseményt figyelő mechanizmust vezet be. Valahányszor fut a Stargate fő tevékenysége vagy megváltozik a HOME alkalmazás, a figyelő mechanizmus feltétel nélkül visszaállítja a Shelly Stargate alkalmazásindítóját tartósan előnyben részesített HOME alkalmazásként. A 2.8.7-es firmware megtartja ezt a zárolást. A 2.8.6-os firmware eltávolítja az **Összes frissítés eltávolítása** menüpontot is. Lásd a [termékcsalád firmware-figyelmeztetését](/hu/hardware/panels/shelly/#current-firmware-and-compatibility).
+:::
 
 :::note
 **Ebből a modellből még nem teszteltünk készüléket.** Lásd a [Wall Display család áttekintő oldalát](/hu/hardware/panels/shelly/) a forrásokért és a teljes sorozatra érvényes OTA-frissítési eljárásért, a hozzáférési lehetőségekért és a biztonsági tudnivalókért.

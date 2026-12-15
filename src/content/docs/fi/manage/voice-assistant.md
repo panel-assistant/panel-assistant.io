@@ -1,9 +1,9 @@
 ---
 title: Puheavustaja
-description: Käytä paneelin mikrofonia Home Assistantin Assist-satelliittina. Herätesanat, puheputket, kuulutukset ja vianmääritys.
+description: Käytä paneelin mikrofonia Home Assistantin Assistin puheavustajana. Herätesanat, puheputket, kuulutukset ja vianmääritys.
 ---
 
-Mikrofonilla varustettu paneeli voi toimia Home Assistantin [Assist-satelliittina](https://www.home-assistant.io/voice_control/). Se kuuntelee herätesanaa, välittää komentosi Home Assistantiin ja lukee vastauksen paneelin kaiuttimesta. Erillistä laitetta ei tarvitse lisätä. Satelliitti on paneelin nykyisen Home Assistant -laitteen `assist_satellite.<panel>`-entiteetti, ja ääni kulkee paneelin nykyisen yhteyden kautta.
+Mikrofonilla varustettu paneeli voi toimia Home Assistantin [Assistin](https://www.home-assistant.io/voice_control/) puheavustajana. Se kuuntelee herätesanaa, välittää komentosi Home Assistantiin ja lukee vastauksen paneelin kaiuttimesta. Erillistä laitetta ei tarvitse lisätä. Puheavustaja on paneelin nykyisen Home Assistant -laitteen `assist_satellite.<panel>`-entiteetti, ja ääni kulkee paneelin nykyisen yhteyden kautta.
 
 :::note
 **Puhe**-kortti näkyy, jos laiteprofiili ilmoittaa paneelissa olevan mikrofonin. Kortti näkyy myös, jos Android ilmoittaa sisäisestä mikrofonista eikä profiili määritä sitä. Varmistamattoman mikrofonin on läpäistävä paneelin tallennustesti ennen kuuntelun aloittamista. Jos profiilissa on erikseen määritetty, ettei mikrofonia ole, korttia ei näytetä.
@@ -20,7 +20,7 @@ Puheavustaja on oletuksena käytössä uudessa asennuksessa, jos paneelin laitep
 3. Merkitse kohdassa **Herätesanat** sanat, joita paneelin tulee kuunnella.
 4. Valitse kohdassa **Herätesanojen putket**, mitä Assist-putkea kukin merkitty herätesana käyttää.
 
-Kun puheavustaja on pois käytöstä, se vapauttaa omat mikrofonivarauksensa. Kun yhdistetty ja yhteensopiva paneeli ilmoittaa, että puheavustaja on pois käytöstä, Panel Assistant -integraatio poistaa paneelin Assist-satelliittientiteetin käytöstä Home Assistantissa. Jokin muu käytössä oleva toiminto, kuten kameran huoneääni, voi yhä käyttää mikrofonia.
+Kun puheavustaja on pois käytöstä, se vapauttaa omat mikrofonivarauksensa. Kun yhdistetty ja yhteensopiva paneeli ilmoittaa, että puheavustaja on pois käytöstä, Panel Assistant -integraatio poistaa paneelin Assist-entiteetin käytöstä Home Assistantissa. Jokin muu käytössä oleva toiminto, kuten kameran huoneääni, voi yhä käyttää mikrofonia.
 
 <a id="wake-words-and-pipelines"></a>
 
@@ -28,7 +28,7 @@ Kun puheavustaja on pois käytöstä, se vapauttaa omat mikrofonivarauksensa. Ku
 
 Paneelissa on valmiiksi neljä herätesanaa: **Okay Nabu**, **Hey Jarvis**, **Hey Mycroft** ja **Alexa**. Useita herätesanoja voi käyttää samanaikaisesti, ja ne voi liittää eri Assist-putkiin. Paneeli voi siten vastata eri kielellä tai käyttää eri keskusteluagenttia sen mukaan, minkä sanan sanot. Oletusvalinta käyttää Home Assistantin kulloinkin ensisijaista putkea. Jos valitsemasi putki poistetaan myöhemmin, herätesana palaa käyttämään ensisijaista putkea.
 
-Voit vaihtaa käytössä olevia herätesanoja myös Home Assistantissa. Satelliitin omat asetukset kohdassa **Asetukset → Ääniavustajat** tai paneelin laitesivulla näyttävät saman luettelon ja tallentavat muutokset paneeliin. Valitse kunkin herätesanan käyttämä putki paneelin määrityssivulla.
+Voit vaihtaa käytössä olevia herätesanoja myös Home Assistantissa. Assist-entiteetin omat asetukset kohdassa **Asetukset → Ääniavustajat** tai paneelin laitesivulla näyttävät saman luettelon ja tallentavat muutokset paneeliin. Valitse kunkin herätesanan käyttämä putki paneelin määrityssivulla.
 
 Paneeli tunnistaa herätesanat itse ilman pilvipalvelua tai Home Assistant -palvelinta. Se alkaa lähettää ääntä Home Assistantiin vasta kuultuaan herätesanan ja jatkaa vain niin kauan kuin puheentunnistus vastaanottaa komentoa. Lähetys päättyy heti, kun Home Assistant ilmoittaa komennon päättyneen.
 
@@ -52,7 +52,7 @@ Kun puheavustaja on käytössä, `assist_satellite.announce` lukee paneelissa au
 
 ## Useita avustajia samassa huoneessa
 
-Jos saman Home Assistant -instanssin kaksi satelliittia kuulee saman heräteilmauksen kahden sekunnin sisällä, Home Assistant suodattaa toiston niin, että vain toinen vastaa. Tämä koskee instanssin kaikkia satelliitteja Home Assistantin alueesta riippumatta, myös paneelia ja ennestään käytössä olevaa muunlaista satelliittia. Jos haluat valita yhteisessä huoneessa vastaavan laitteen, anna laitteille eri herätesanat.
+Jos kaksi laitetta ilmoittaa saman herätesanan saman Home Assistant -instanssin Assistille enintään kahden sekunnin välein, Assist jättää toisen ilmoituksen huomiotta. Tämä pätee myös silloin, kun laitteet ovat eri alueilla. Määritä laitteille eri herätesanat, jotta voit valita, kumpi vastaa.
 
 <a id="the-dashboards-own-assist-button"></a>
 
@@ -82,4 +82,4 @@ Jos haluat estää selaintallennuksen, poista **Kojelaudan mikrofoni** käytöst
 
 **Paneeli herää, mutta ei ymmärrä komentoa.** Suurenna hieman arvoa **Mikrofonin vahvistus (dB)** ja yritä uudelleen. Tämä vaikuttaa vain puheentunnistukseen välitettävään ääneen eikä itsessään helpota heräämistä. Kun opetat omaa herätesanaa, näet paneelin lokista myös läheltä piti -havainnot ja niiden pisteet. Niistä näet, kuinka lähellä sana oli laukaista herätyksen. Katso [omat herätesanat](/fi/manage/custom-wake-words/#testing-and-tuning).
 
-**Satelliittientiteetti ei ole saatavilla tai on poistettu käytöstä.** Tarkista, että paneeli on yhdistetty Home Assistantiin ja **Puheavustaja** on käytössä. Kun sekä paneelisovelluksen että integraation versio on vähintään 1.0.0, voit ottaa puheavustajan käyttöön yhdistetyssä, yhteensopivassa paneelissa ottamalla Assist-satelliittientiteetin uudelleen käyttöön Home Assistantissa. Tämä toimii, kun integraatio poisti entiteetin käytöstä puheavustajan ollessa pois päältä. Voit myös ottaa **Puheavustaja**-asetuksen käyttöön paneelin **Määritä**-sivulla, jos asetus näkyy siellä.
+**Assist-entiteetti ei ole saatavilla tai on poistettu käytöstä.** Tarkista, että paneeli on yhdistetty Home Assistantiin ja **Puheavustaja** on käytössä. Kun sekä paneelisovelluksen että integraation versio on vähintään 1.0.0, voit ottaa puheavustajan käyttöön yhdistetyssä, yhteensopivassa paneelissa ottamalla Assist-entiteetin uudelleen käyttöön Home Assistantissa. Tämä toimii, kun integraatio poisti entiteetin käytöstä puheavustajan ollessa pois päältä. Voit myös ottaa **Puheavustaja**-asetuksen käyttöön paneelin **Määritä**-sivulla, jos asetus näkyy siellä.

@@ -15,8 +15,12 @@ evidence: [owners, firmware, documented, platform]
 sidebar:
   label: Wall Display XL
   order: 5
-sourceCommit: e0363f58e1f5d1e1ef290e2bc3b240e3a89b015c
+sourceCommit: d065bdd77558dea8c6c28cb09dddd98e83118cf7
 ---
+
+:::danger[Behold firmware 2.8.5 eller ældre]
+**Opgrader ikke din Shelly Wall Display XL til firmware 2.8.6 eller 2.8.7, før kompatibiliteten er verificeret.** I firmware 2.8.6 og 2.8.7 er den kontrol, der kunne undtage enkelte modeller fra enhedsejerens låsning af startappen, fjernet. I stedet er der tilføjet overvågning af `ACTION_PREFERRED_ACTIVITY_CHANGED`. Hver gang Stargates hovedaktivitet kører, eller HOME-appen skifter, sætter overvågningen ubetinget Shellys Stargate tilbage som vedvarende foretrukken HOME-app. Firmware 2.8.6 fjerner også **Uninstall all updates**. Se [firmwareadvarslen for modelserien](/da/hardware/panels/shelly/#current-firmware-and-compatibility).
+:::
 
 :::note
 **Ejere har indsendt diagnostik og rå inputregistreringer i [supporthenvendelsen om XL](https://github.com/panel-assistant/android/issues/165).** De dokumenterer hardware-id’erne og inputkoderne nedenfor. Panel Assistants håndtering af knapper, vækning via nærhed og styring af relæet skal stadig verificeres på en XL. [Siden om Wall Display-serien](/da/hardware/panels/shelly/) beskriver, hvor panelerne fås, hvordan OTA-opdateringerne fungerer, hvordan du får adgang, og hvilke sikkerhedsforhold der gælder for serien.

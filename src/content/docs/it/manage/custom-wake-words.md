@@ -65,7 +65,7 @@ Usa questa procedura su un pannello con microfono di cui gestisci localmente le 
 
 Questa procedura ricava l'ID dal nome del file `.tflite`. Prende il nome senza estensione in minuscolo, sostituisce con trattini bassi i gruppi di caratteri diversi da a–z e 0–9, rimuove i trattini bassi iniziali e finali e usa fino a 64 caratteri. L'ID deve iniziare con una lettera. Non può riutilizzare un ID incluso. Se l'importazione con lo stesso ID riesce, sostituisce la copia importata in precedenza sul pannello.
 
-L'importazione locale rende la parola di attivazione selezionabile. Per usarla, selezionala in **Parole di attivazione** e scegli la sua pipeline in **Pipeline per parole di attivazione**. Quando Home Assistant riceve la configurazione aggiornata del satellite Assist del pannello, il modello compare anche nel selettore delle parole di attivazione di quel satellite.
+L'importazione locale rende la parola di attivazione selezionabile. Per usarla, selezionala in **Parole di attivazione** e scegli la sua pipeline in **Pipeline per parole di attivazione**. Quando Home Assistant riceve la configurazione vocale aggiornata del pannello, il modello compare anche nel selettore delle parole di attivazione dell’entità Assist del pannello.
 
 ### Su più pannelli
 

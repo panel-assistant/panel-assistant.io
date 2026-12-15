@@ -17,6 +17,10 @@ sidebar:
   order: 3
 ---
 
+:::danger[请停留在固件 2.8.5 或更早版本]
+**在兼容性验证完成前，请勿将 Shelly Wall Display X1i 升级至固件 2.8.6 或 2.8.7。** 固件 2.8.6 和 2.8.7 移除了允许特定型号跳过设备所有者锁定的检查，并新增 `ACTION_PREFERRED_ACTIVITY_CHANGED` 监视机制。每当 Stargate 的主 Activity 运行或 HOME 应用发生变更，该机制都会无条件将 Shelly 的 Stargate 启动器重新设为持久首选 HOME 应用。固件也移除了 **Uninstall all updates**（卸载所有更新）选项。请参阅[系列固件公告](/zh-hans/hardware/panels/shelly/#当前固件与兼容性)。
+:::
+
 :::note
 **尚未测试过此型号的实机。** 关于整个系列共用的资料来源、固件 OTA 机制、访问方式和安全说明，请参阅 [Wall Display 系列页面](/zh-hans/hardware/panels/shelly/)。
 :::

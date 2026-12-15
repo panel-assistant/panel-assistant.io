@@ -15,8 +15,12 @@ evidence: [bench, mostly-open, firmware, documented]
 sidebar:
   label: Wall Display X2i
   order: 4
-sourceCommit: 0e4a4f53bbbf411d2d2bf33d4075cdfe59fa633e
+sourceCommit: d065bdd77558dea8c6c28cb09dddd98e83118cf7
 ---
+
+:::danger[Rester sur la version 2.8.5 ou antérieure]
+**Ne mettez pas à jour votre Shelly Wall Display X2i vers le micrologiciel 2.8.6 ou 2.8.7 tant que sa compatibilité n’a pas été vérifiée.** Le micrologiciel 2.8.6 supprime l’exception par modèle au verrouillage imposé par le propriétaire de l’appareil et ajoute un mécanisme de surveillance de `ACTION_PREFERRED_ACTIVITY_CHANGED`. Dès que l’activité principale de Stargate s’exécute ou que l’application HOME change, ce mécanisme rétablit systématiquement le lanceur Stargate de Shelly comme application HOME préférée persistante via le propriétaire de l’appareil. Il en va de même dans la version 2.8.7. Le micrologiciel 2.8.6 supprime également l’option **Désinstaller toutes les mises à jour**, ce qui empêche d’annuler une mise à jour depuis les Paramètres. Voir [avertissement sur le micrologiciel de la gamme Shelly Wall Display](/fr/hardware/panels/shelly/#current-firmware-and-compatibility).
+:::
 
 :::note
 **C’est le seul Shelly Wall Display examiné sur du matériel réel.** Les mesures historiques proviennent d’un seul appareil du commerce, sous le micrologiciel d’usine 2.5.4 puis 2.7.4. Certaines opérations ont depuis été vérifiées sous 2.8.2, 2.8.3, 2.8.4 et 2.8.5 pendant le développement de la version 1.0 ; la [section sur le micrologiciel](#firmware-and-why-the-shipped-version-matters) en précise les limites. Le tableau des caractéristiques combine ces mesures et les données produit de Shelly. Les enseignements du X2i sur le micrologiciel Shelly orientent aussi la prise en charge des [X1i](/fr/hardware/panels/shelly/wall-display-x1i/) et [XL](/fr/hardware/panels/shelly/wall-display-xl/), comme l’explique la [page de la gamme](/fr/hardware/panels/shelly/#what-the-x2i-means-for-the-rest-of-the-line) ; les détails matériels de cette page concernent uniquement le X2i.
@@ -155,7 +159,7 @@ Lors de la vérification du **2026-10-12**, les deux canaux de micrologiciel pro
 
 Ces essais couvrent uniquement ces opérations ; les correctifs de commande d’écran ont été publiés en 1.0. Ils n’établissent pas une compatibilité complète avec l’un ou l’autre micrologiciel. Le toucher réel au doigt et les mesures appariées proche/loin de proximité et de lumière ambiante restent à qualifier. Le pilote de proximité était sain, mais nécessitait encore un étalonnage. Indiquez votre version de micrologiciel si vous signalez un problème après mise à jour.
 
-Depuis **2.8.0**, les modèles modernes proposent <span lang="en">**Uninstall all updates**</span> pour revenir à la version des applications du fabricant livrée à l’origine. La version 2.5.4 livrée avec cet appareil est antérieure à 2.6.2 : selon Shelly, cette opération rétablit aussi les paramètres d’usine. Conservez d’abord des sauvegardes distinctes des paramètres de Panel Assistant et de Shelly ; aucune n’est une image complète de restauration Android. Le maintien de Panel Assistant lors de cette opération n’a pas été vérifié. Voir les [notes de récupération de la gamme](/fr/hardware/panels/shelly/#returning-to-the-shipped-version) pour les limites exactes.
+De la version **2.8.0** à la version **2.8.5** incluse, les modèles modernes proposaient <span lang="en">**Uninstall all updates**</span> pour revenir à la version de l’application du fabricant livrée à l’origine. **Le micrologiciel 2.8.6 supprime cette option** et ajoute sur tous les modèles un verrouillage systématique de HOME par le propriétaire de l’appareil, maintenu en 2.8.7. Gardez votre X2i sur la version **2.8.5 ou antérieure** en attendant la validation de la compatibilité des versions 2.8.6 et ultérieures. La version 2.5.4 livrée avec cet appareil est antérieure à 2.6.2 : selon Shelly, cette opération rétablit aussi les paramètres d’usine. Conservez d’abord des sauvegardes distinctes des paramètres de Panel Assistant et de Shelly ; aucune n’est une image complète de restauration Android. Le maintien de Panel Assistant lors de cette opération n’a pas été vérifié. Voir les [notes de récupération de la gamme](/fr/hardware/panels/shelly/#returning-to-the-shipped-version) pour les limites exactes.
 
 Voir la [page de la gamme Wall Display](/fr/hardware/panels/shelly/) pour les points de terminaison OTA du canal `WallDisplayV2` et l’historique des versions.
 

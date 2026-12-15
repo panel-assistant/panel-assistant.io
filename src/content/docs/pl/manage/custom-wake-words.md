@@ -65,7 +65,7 @@ Użyj tej metody na panelu z mikrofonem, którego hasłami zarządzasz lokalnie.
 
 W tej metodzie identyfikator powstaje z nazwy pliku `.tflite`. Panel zmienia nazwę bez rozszerzenia na małe litery, zastępuje grupy znaków spoza zakresów a–z i 0–9 podkreśleniami, usuwa podkreślenia z początku i końca oraz używa maksymalnie 64 znaków. Identyfikator musi zaczynać się literą. Nie można użyć identyfikatora dołączonego hasła. Pomyślny import pod tym samym identyfikatorem zastępuje wcześniejszą kopię zaimportowaną na ten panel.
 
-Po lokalnym imporcie hasło można wybrać. Aby go używać, zaznacz je w **Słowa budzące** i wybierz potok w **Potoki słów budzących**. Gdy Home Assistant odbierze zaktualizowaną konfigurację satelity Assist panelu, model pojawi się też w selektorze haseł wybudzania tego satelity.
+Po lokalnym imporcie hasło można wybrać. Aby go używać, zaznacz je w **Słowa budzące** i wybierz potok w **Potoki słów budzących**. Gdy Home Assistant odbierze zaktualizowaną konfigurację głosową panelu, model pojawi się też na liście haseł wybudzania w encji Assist panelu.
 
 ### Na kilku panelach
 

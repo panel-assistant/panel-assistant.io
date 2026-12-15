@@ -1,9 +1,9 @@
 ---
 title: 語音助理
-description: 將有麥克風的面板用作 Home Assistant Assist 衛星裝置，並設定喚醒詞、管線和廣播，以及排解問題。
+description: 將有麥克風的面板用作 Home Assistant Assist 的語音助理，並設定喚醒詞、管線和廣播，以及排解問題。
 ---
 
-有麥克風的面板可以充當 Home Assistant 的 [Assist 衛星裝置](https://www.home-assistant.io/voice_control/)。面板會偵測喚醒詞，把你的指令串流傳送到 Home Assistant，再透過面板喇叭朗讀回覆。衛星裝置會以 `assist_satellite.<panel>` 實體出現在 Home Assistant 既有的面板裝置下，音訊也沿用面板原有的連線。
+有麥克風的面板可以用作 Home Assistant [Assist](https://www.home-assistant.io/voice_control/) 的語音助理。面板會偵測喚醒詞，把你的指令串流傳送到 Home Assistant，再透過面板喇叭朗讀回覆。無須另外新增裝置。語音助理會以 `assist_satellite.<panel>` 實體出現在 Home Assistant 既有的面板裝置下，音訊也沿用面板原有的連線。
 
 :::note
 裝置設定檔若宣告有麥克風，「語音」卡片便會出現。如果設定檔沒有指定，Android 偵測到內建麥克風時也會提供這張卡片。未經驗證的麥克風須先通過面板的收音檢查，才能開始聆聽。若設定檔明確宣告沒有麥克風，便不會有這張卡片。
@@ -22,7 +22,7 @@ description: 將有麥克風的面板用作 Home Assistant Assist 衛星裝置�
 
 面板應用程式 1.0.x 未提供繁體中文介面。如果使用英文介面，請找括號內的名稱。繁體中文的面板介面標籤對應 1.1 預覽版。
 
-關閉語音助理後，它會釋放麥克風的使用權。如果相容且已連線的面板回報語音助理已關閉，Panel Assistant 整合就會在 Home Assistant 停用該面板的 Assist 衛星裝置實體。其他已啟用的功能，例如攝影機收錄室內聲音，仍可使用麥克風。
+關閉語音助理後，它會釋放麥克風的使用權。如果相容且已連線的面板回報語音助理已關閉，Panel Assistant 整合就會在 Home Assistant 停用該面板的 Assist 實體。其他已啟用的功能，例如攝影機收錄室內聲音，仍可使用麥克風。
 
 <a id="wake-words-and-pipelines"></a>
 
@@ -30,7 +30,7 @@ description: 將有麥克風的面板用作 Home Assistant Assist 衛星裝置�
 
 面板隨附四個喚醒詞，分別是 **Okay Nabu**、**Hey Jarvis**、**Hey Mycroft** 和 **Alexa**。你可以同時啟用多個，並為每個喚醒詞選用不同的 Assist 管線。這樣就能讓不同喚醒詞使用不同語言回答，或交給不同的對話代理程式處理。若保留預設設定，喚醒詞會使用 Home Assistant 目前的偏好管線。指定的管線日後若遭刪除，也會改用偏好管線。
 
-你也可以直接在 Home Assistant 更改啟用的喚醒詞。前往**設定 → 語音助理**（**Settings → Voice assistants**）或面板的裝置頁面，衛星裝置的設定會顯示相同的清單，並將變更寫回面板。各喚醒詞使用的管線則在面板的**設定**頁面選擇。
+你也可以直接在 Home Assistant 更改啟用的喚醒詞。前往**設定 → 語音助理**（**Settings → Voice assistants**）或面板的裝置頁面，Assist 實體的設定會顯示相同的清單，並將變更寫回面板。各喚醒詞使用的管線則在面板的**設定**頁面選擇。
 
 喚醒詞辨識在面板上執行，無須使用雲端或 Home Assistant 伺服器。面板聽到喚醒詞後才開始傳送音訊，而且只在語音轉文字功能仍在接收指令時傳送。Home Assistant 一回報指令已結束，面板就會停止傳送。
 
@@ -54,7 +54,7 @@ description: 將有麥克風的面板用作 Home Assistant Assist 衛星裝置�
 
 ## 同一房間有多個助理
 
-同一個 Home Assistant 執行個體若有兩部衛星裝置在兩秒內聽到相同的喚醒詞，Home Assistant 會抑制重複的觸發，只讓其中一部回答。這適用於該執行個體下的所有衛星裝置，即使裝置分屬不同的 Home Assistant 區域，或者只有一部是面板也一樣。如果你想在同一房間指定由哪部裝置回答，可以為它們設定不同的喚醒詞。
+如果兩部裝置在兩秒內向同一個 Home Assistant 執行個體的 Assist 回報相同的喚醒詞，Assist 會忽略第二次回報。即使兩部裝置分屬不同區域，規則也一樣。若要用語音指定哪部裝置回答，請為它們設定不同的喚醒詞。
 
 <a id="the-dashboards-own-assist-button"></a>
 
@@ -84,4 +84,4 @@ description: 將有麥克風的面板用作 Home Assistant Assist 衛星裝置�
 
 **面板會喚醒，卻聽不懂指令。** 稍微提高**麥克風增益（dB）**後再試一次。增益只影響傳送去轉錄的音訊，本身不會讓面板更容易喚醒。如果正在訓練自己的喚醒詞，面板記錄也會列出未達門檻的嘗試及其分數。這是判斷漏聽時是否曾接近喚醒門檻最直接的方法。請參閱[自訂喚醒詞](/zh-hant/manage/custom-wake-words/#testing-and-tuning)。
 
-**衛星裝置實體無法使用或已停用。** 確認面板已連上 Home Assistant，而且已開啟**語音助理**。面板應用程式與整合兩者皆為 1.0.0 或更新版本時，如果面板相容且仍連線，在 Home Assistant 重新啟用 Assist 衛星裝置實體可以開啟面板的語音助理。只有原先因語音助理關閉而由整合停用的實體適用。如果面板的**設定**頁面有**語音助理**選項，也可以從那裡開啟。
+**Assist 實體無法使用或已停用。** 確認面板已連上 Home Assistant，而且已開啟**語音助理**。面板應用程式與整合兩者皆為 1.0.0 或更新版本時，如果面板相容且仍連線，在 Home Assistant 重新啟用 Assist 實體可以開啟面板的語音助理。只有原先因語音助理關閉而由整合停用的實體適用。如果面板的**設定**頁面有**語音助理**選項，也可以從那裡開啟。
