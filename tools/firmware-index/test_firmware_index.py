@@ -504,7 +504,12 @@ class ConcurrentSearchTest(unittest.TestCase):
     def test_parallel_and_serial_searches_agree(self):
         devices = firmware_index.load_devices()
         hits = {}
-        for d, (idx, ver) in zip(devices, ((2, "5.0.0"), (1, "4.11.0"))):
+        for d, idx in zip(devices, (2, 1)):
+            known = {v for v, _i, _s in d["apks"]} | {to for to, _f, _i, _s in d["diffs"]}
+            newest = max(known, key=firmware_index.vkey)
+            versions = [v for v in firmware_index.candidate_versions(newest, 2)
+                        if v not in known and v.endswith(".0")]
+            ver = versions[-1] if idx == 2 else versions[0]
             apk_idx = max(int(i) for _v, i, _s in d["apks"]) + idx
             diff_idx = max(int(i) for _t, _f, i, _s in d["diffs"]) + 1
             hits[firmware_index.apk_url(d, apk_idx, ver)] = 1000 + idx
