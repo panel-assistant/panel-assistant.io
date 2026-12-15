@@ -17,6 +17,10 @@ sidebar:
   order: 3
 ---
 
+:::danger[Hold firmware at 2.8.5 or earlier]
+**Do not upgrade your Shelly Wall Display X1i to firmware 2.8.6 or 2.8.7 until qualified.** Firmware 2.8.6 (and 2.8.7) removes the per-model device-owner skip guard and adds an `ACTION_PREFERRED_ACTIVITY_CHANGED` watchdog that unconditionally re-pins Shelly's Stargate launcher as persistent preferred HOME whenever Stargate's main activity runs or the HOME app changes, and removes **Uninstall all updates**. See the [family firmware advisory](/hardware/panels/shelly/#current-firmware-and-compatibility).
+:::
+
 :::note
 **No unit of this model has been tested.** See the [Wall Display family page](/hardware/panels/shelly/) for sourcing, the firmware OTA mechanism, access model and security notes shared across the whole line.
 :::

@@ -17,6 +17,10 @@ sidebar:
   order: 5
 ---
 
+:::danger[Hold firmware at 2.8.5 or earlier]
+**Do not upgrade your Shelly Wall Display XL to firmware 2.8.6 or 2.8.7 until qualified.** Firmware 2.8.6 (and 2.8.7) removes the per-model device-owner skip guard and adds an `ACTION_PREFERRED_ACTIVITY_CHANGED` watchdog that unconditionally re-pins Shelly's Stargate launcher as persistent preferred HOME whenever Stargate's main activity runs or the HOME app changes, and removes **Uninstall all updates**. See the [family firmware advisory](/hardware/panels/shelly/#current-firmware-and-compatibility).
+:::
+
 :::note
 **Owners have supplied diagnostics and raw input traces in [the XL support report](https://github.com/panel-assistant/android/issues/165).** These establish the hardware identifiers and input codes below; Panel Assistant button handling, proximity wake and relay switching still need validation on an XL. See the [Wall Display family page](/hardware/panels/shelly/) for sourcing, the firmware OTA mechanism, access model and security notes shared across the whole line.
 :::

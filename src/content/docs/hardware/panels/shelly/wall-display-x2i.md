@@ -17,6 +17,10 @@ sidebar:
   order: 4
 ---
 
+:::danger[Hold firmware at 2.8.5 or earlier]
+**Do not upgrade your Shelly Wall Display X2i to firmware 2.8.6 or 2.8.7 until qualified.** Firmware 2.8.6 (and 2.8.7) removes the per-model device-owner skip guard and adds an `ACTION_PREFERRED_ACTIVITY_CHANGED` watchdog that unconditionally re-pins Shelly's Stargate launcher as Device Owner persistent preferred HOME whenever Stargate's main activity runs or the HOME app changes. Firmware 2.8.6 also removes **Uninstall all updates**, so an upgrade cannot be rolled back from Settings. See the [family firmware advisory](/hardware/panels/shelly/#current-firmware-and-compatibility).
+:::
+
 :::note
 **This is the one Shelly Wall Display that has been examined on real hardware.** Historical measurements come from a single retail unit on factory firmware 2.5.4 and then 2.7.4. Selected operations have since been checked on 2.8.2, 2.8.3, 2.8.4 and 2.8.5 during development of the 1.0 release; the [firmware section](#firmware-and-why-the-shipped-version-matters) records their limits. The specification table mixes those measurements with Shelly's own product data. What the X2i taught us about Shelly's firmware also shapes the [X1i](/hardware/panels/shelly/wall-display-x1i/) and [XL](/hardware/panels/shelly/wall-display-xl/) support, as the [family page](/hardware/panels/shelly/#what-the-x2i-means-for-the-rest-of-the-line) explains; the hardware details here belong to the X2i alone.
 :::
@@ -138,7 +142,7 @@ As checked on **2026-10-12**, both firmware tracks offer **stable 2.8.3**, build
 
 These tests cover those operations only; the screen-control fixes shipped in 1.0. They do not establish full compatibility with either firmware. Real-finger touch and paired near/far proximity and ambient-light measurements remain to be qualified. The proximity driver was healthy, but still required calibration. Include your firmware version when reporting a problem after an update.
 
-Since **2.8.0**, modern models offer **Uninstall all updates** to return to their shipped vendor-app version. This unit's shipped 2.5.4 is older than 2.6.2, so Shelly says that operation also resets factory defaults. Keep separate Panel Assistant and Shelly settings backups first; neither is a complete Android restore image. Preservation of Panel Assistant through the operation has not been verified. See the [family recovery notes](/hardware/panels/shelly/#returning-to-the-shipped-version) for the exact limits.
+Between **2.8.0** and **2.8.5**, modern models offered **Uninstall all updates** to return to their shipped vendor-app version; **firmware 2.8.6 removes this option** and adds an unconditional Device Owner HOME lockdown across all models (retained in 2.8.7). Hold your X2i at **2.8.5 or earlier** until 2.8.6+ is qualified. This unit's shipped 2.5.4 is older than 2.6.2, so Shelly says that operation also resets factory defaults. Keep separate Panel Assistant and Shelly settings backups first; neither is a complete Android restore image. Preservation of Panel Assistant through the operation has not been verified. See the [family recovery notes](/hardware/panels/shelly/#returning-to-the-shipped-version) for the exact limits.
 
 See the [Wall Display family page](/hardware/panels/shelly/) for the OTA endpoints on the `WallDisplayV2` track and the firmware version history.
 
