@@ -107,7 +107,7 @@ The service intentionally uses a trusted-LAN model rather than general authentic
 
 The REST API under `/api/v1` is deprecated, and its OpenAPI reference is no longer published. After the request guards pass, retired paths return `410` with a JSON `error` of `gone`. On the 1.0.8 panel app, this response also covers routes closed when the integration negotiates legacy route retirement.
 
-With the 1.1 panel app, once Panel Assistant 1.1 manages the panel, **REST API** is off by default. This limits direct remote access, and HTTP requests refused by that setting return `403` with a JSON `error` of `rest_api_off`. Panel-local loopback and the built-in pages, health and diagnostics remain available subject to their own checks. Panel Assistant can still make allowed reads from its recorded addresses or use authenticated recovery reads. Use Home Assistant for automations and monitoring.
+With the 1.1 panel app, once Panel Assistant 1.1 manages the panel, **REST API** is off by default. This limits direct remote access, and HTTP requests refused by that setting return `403` with a JSON `error` of `rest_api_off`. Panel-local loopback and the built-in pages, health and diagnostics remain available subject to their own checks. Panel Assistant can still make allowed reads from its recorded addresses or use authenticated recovery reads. A backup restore that does not complete turns **REST API** on, and a restore that completes leaves it as it was; see [what an update protects](/manage/updates-and-recovery/#what-an-update-protects). Use Home Assistant for automations and monitoring.
 
 ## Pairing and discovery
 

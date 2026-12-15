@@ -35,6 +35,8 @@ Panel Assistant checks the panel before it changes anything. Before updating the
 
 Before a change you are unsure about, make a backup yourself: on the panel's web interface, open **Install**, then **Backup**, and keep the downloaded file. A passphrase creates an encrypted `.hpb` file. If you explicitly choose an unencrypted backup, you get a `.zip` file.
 
+In Panel Assistant 1.1, a restore that does not complete turns the panel's **REST API** setting on, so the panel stays reachable over your network while you check the restore result and try again. This covers a restore that fails, one that applies only part of the backup, and one that is interrupted, where the panel app turns the setting on when it next starts. To turn it off again, open the panel's settings page and use **REST API** under **Configure**, **System**. A restore that completes keeps your current REST API setting. If the panel cannot save the change, the restore result says so and the panel app tries again when it next starts.
+
 ## Recovery
 
 A dashboard that will not load after an update is usually the system WebView or the dashboard itself, and the panel has its own [startup and recovery](/manage/built-in-renderer/#startup-and-recovery) behaviour for that. [Troubleshooting](/manage/troubleshooting/) covers the usual causes.
