@@ -3,9 +3,9 @@ title: Find a good panel
 description: A buyer's guide for people with no wall panel yet. Why a panel from a little-known maker is often the better buy than a big-name smart display, which fears are real, and what to check before you pay.
 ---
 
-**The panel that is easiest to live with is often one from a maker you have never heard of.** A wall panel from a little-known manufacturer, bought from a marketplace seller, is an uncertain purchase: the listing is thin, the same panel is sold under several brand names, and there is usually no documentation at all. But these panels are built to go on a wall, and many of them run an ordinary Android whose debugging access is left open, which is what Panel Assistant needs to install.
+**The panel that is easiest to live with is often one from a maker you have never heard of.** Its listing is thin, it is sold under several brand names and it comes with no documentation. But it is built for the wall, and it often runs an ordinary Android with debugging left open, which is what Panel Assistant needs to install.
 
-A smart display from a household name is the opposite bet. The hardware is well made and well known, but the software is built to keep the device the maker's own. Some open up with conditions attached, and some cannot run Panel Assistant at all on the firmware they ship with.
+A smart display from a household name is the opposite bet: well-made hardware, with software built to keep it the maker's own. Some open up with conditions attached; some cannot run Panel Assistant at all on the firmware they ship with.
 
 ## Two kinds of panel
 
@@ -20,11 +20,9 @@ A smart display from a household name is the opposite bet. The hardware is well 
 
 ## Panels that run on their own firmware
 
-Panel Assistant has run on each of these panels on the firmware its maker ships, without owner-prepared Android. They differ in how much is known about the first step, turning debugging on, so they are in two groups. The support level is the one used across the [hardware pages](/hardware/#panels), and the last column is the first thing to check before you buy.
+Panel Assistant has run on each of these on its maker's own firmware. They are split by whether their hardware page records the first step, turning debugging on. The support level is the one used on the [hardware pages](/hardware/#panels).
 
 ### Set up from the maker's firmware, with the steps recorded
-
-The hardware page records how debugging was turned on and how Panel Assistant was installed on a unit with the maker's firmware.
 
 | Panel                                                                                                                    | Support     | Check first                                                                                                                                                                             |
 | ------------------------------------------------------------------------------------------------------------------------ | ----------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -35,11 +33,11 @@ The hardware page records how debugging was turned on and how Panel Assistant wa
 
 ### Running, but the first step is not yet recorded
 
-Panel Assistant runs on these, but their pages do not yet record how debugging is first turned on for a new panel. Ask the seller how to turn on USB debugging for the firmware the panel ships with, and check that its USB port carries data.
+Ask the seller how to turn on USB debugging for the firmware the panel ships with, and check that its USB port carries data.
 
 | Panel                                                                                                             | Support           | Check first                                                                                                   |
 | ----------------------------------------------------------------------------------------------------------------- | ----------------- | ------------------------------------------------------------------------------------------------------------- |
-| [Electron WF1589T](/hardware/panels/electron/wf1589t/)                                                            | Full              | The project's unit is inspected; only the first debugging step is not recorded.                               |
+| [Electron WF1589T](/hardware/panels/electron/wf1589t/)                                                            | Full              | The debugging step; everything after it is recorded.                                                          |
 | [Electron WF2489T](/hardware/panels/electron/wf2489t/), also sold as the Apolosign WF2489T and the ZHICAI SMT1019 | Community-tested  | The debugging step.                                                                                           |
 | [Electron SMT156](/hardware/panels/electron/smt156/)                                                              | Community-tested  | The debugging step.                                                                                           |
 | [Smatek S9E](/hardware/panels/smatek/s9e/)                                                                        | Community-tested  | The debugging step, and which power version you are buying.                                                   |
@@ -50,29 +48,34 @@ Panel Assistant runs on these, but their pages do not yet record how debugging i
 
 ## Where you live
 
-Panels are made for markets, and three things change with yours.
+Three things depend on where you live.
 
-- **The wall box.** Wall panels are sized for a wall box, and box sizes differ between countries. The [Sonoff NSPanel Pro](/hardware/panels/sonoff/) is sold as the 86P and the 120P, named for the 86 mm and 120 mm boxes, and the [NSPanel Pro Gen2 86](/hardware/panels/sonoff/nspanel-pro-gen2-86/) is made for the EU 86 mm box. Check that the panel's back fits the box you have.
-- **Power and relays.** One model can come in mains, Power over Ethernet and low-voltage versions: the [Smatek S9E](/hardware/panels/smatek/s9e/) is sold for AC 100–240 V, and as the S9PE-NZ for PoE or DC 9–24 V. Where a panel has relays, check their rating against what you will switch: the NSPanel Pro Gen2 86 advertises 5 A per relay and 10 A in total, for resistive loads; other kinds of load can need a lower figure. Relays need the panel on its mains power; on the [Shelly Wall Display X2i](/hardware/panels/shelly/wall-display-x2i/) they do nothing while it runs from USB.
-- **The name on the listing.** The same panel is sold under different names in different markets. The [Aqara Panel Hub S1 Plus](/hardware/panels/aqara/panel-hub-s1-plus/) has one model ID for Europe, the US, Australia and Korea and another for China, and the [Tuya T6E](/hardware/panels/tuya/t6e/) is also sold by Smatek, Zemismart, Avatto and MOES. [Choose a panel](/install/supported-panels/) lists every name we know, and each leads to the one page for that hardware.
+- **The wall box.** Box sizes differ between countries. The [Sonoff NSPanel Pro](/hardware/panels/sonoff/) is sold as the 86P and the 120P, named for the 86 mm and 120 mm boxes, and the [NSPanel Pro Gen2 86](/hardware/panels/sonoff/nspanel-pro-gen2-86/) is made for the EU 86 mm box. Check the panel's back fits your box.
+- **Power and relays.** One model can come in mains, Power over Ethernet and low-voltage versions: the [Smatek S9E](/hardware/panels/smatek/s9e/) is sold for AC 100–240 V, and as the S9PE-NZ for PoE or DC 9–24 V. Check relay ratings against what you will switch: the NSPanel Pro Gen2 86 advertises 5 A per relay and 10 A in total, for resistive loads; other kinds of load can need a lower figure. Relays need the panel on its mains power; on the [Shelly Wall Display X2i](/hardware/panels/shelly/wall-display-x2i/) they do nothing while it runs from USB.
+- **The name on the listing.** The [Aqara Panel Hub S1 Plus](/hardware/panels/aqara/panel-hub-s1-plus/) has one model ID for Europe, the US, Australia and Korea and another for China, and the [Tuya T6E](/hardware/panels/tuya/t6e/) is also sold by Smatek, Zemismart, Avatto and MOES. [Choose a panel](/install/supported-panels/) lists every name we know, and each leads to the one page for that hardware.
+
+## What about a tablet?
+
+We still advise against putting a tablet on the wall. Its power cable has to run to it, and is hard to hide. Its battery sits on charge around the clock, which is a fire risk. An old tablet looks cheap, but it has often stopped getting security updates and struggles with a modern dashboard. A wall panel fits a wall box, takes its power from the wall with no battery to charge, and looks clean and sleek.
 
 ## The fears, honestly
 
-Most of the stories about buying a wall panel are about a few problems. Some are real, and some are already solved.
+Most horror stories come down to a few problems. Some are real; most are already solved.
 
 ### Real, so check before you buy
 
+- **Point-of-sale terminals look the part, but are the worst bet.** A checkout or ordering terminal (EPOS) can look like a sleek wall panel, but these are almost certainly the most locked-down Android devices you can buy, and the least likely to run Panel Assistant.
 - **Some panels are locked.** A few ship with debugging switched off and no setting to turn it on. They are grouped under [Requires owner-prepared Android](/install/supported-panels/) on Choose a panel; on the firmware they ship with, Panel Assistant cannot install. Devices built for another job, such as the meeting-room [Lenovo ThinkSmart View](/hardware/panels/lenovo/thinksmart-view/), are the likeliest to be locked.
-- **Firmware decides access.** On some panels whether the debugging switch is reachable depends on the firmware version: [some Sonoff NSPanel Pro firmware](/hardware/panels/sonoff/) hides it, and on the Shelly Wall Display X2i the [unlock depends on firmware](/hardware/panels/shelly/wall-display-x2i/#unlocking-developer-mode). Each hardware page records the firmware it was checked on.
-- **The maker can change things later.** A maker's update can change what the panel allows. The NSPanel Pro hardware page keeps [a record of what changed between firmware versions](/hardware/panels/sonoff/#firmware-quirks-by-version), and Meta publishes no way back from a Portal update, so [its page](/hardware/panels/meta/portal-10-gen2/#before-you-buy) suggests declining the download during setup.
+- **Firmware decides access.** [Some Sonoff NSPanel Pro firmware](/hardware/panels/sonoff/) hides the debugging switch, and on the Shelly Wall Display X2i the [unlock depends on firmware](/hardware/panels/shelly/wall-display-x2i/#unlocking-developer-mode). Each hardware page records the firmware it was checked on.
+- **The maker can change things later.** An update can change what the panel allows. The NSPanel Pro page keeps [a record of each firmware version](/hardware/panels/sonoff/#firmware-quirks-by-version), and Meta publishes no way back from a Portal update, so [its page](/hardware/panels/meta/portal-10-gen2/#before-you-buy) suggests declining the download during setup.
 - **Some browser engines cannot be updated.** On the Portal 10" (2nd gen) the engine stays at Chromium 131, which no longer receives security fixes, and Android 8 and 9 panels stop at Chromium 138. A newer Android version leaves more room.
-- **Memory is the limit on small panels.** On 2 GB panels RAM is what limits a heavy dashboard; the [performance comparison](/hardware/#performance-comparison) shows an entry-level, a mid-range and a high-end panel side by side.
+- **Memory is the limit on small panels.** 2 GB of RAM limits a heavy dashboard; the [performance comparison](/hardware/#performance-comparison) shows an entry-level, a mid-range and a high-end panel side by side.
 
 ### Mostly solved
 
-- **"The dashboard is blank" or "browser not supported".** Usually an old system WebView, the most common first-run failure. Panel Assistant can install a verified WebView on supported panels during setup, and [Updating the system WebView](/hardware/guides/update-the-webview/) covers the rest.
-- **"My model is not on any list."** A panel that is not named still runs Panel Assistant if it meets [the requirements](/install/supported-panels/#what-a-panel-needs): Android 8.0 or newer on ARM, with debugging access. The Generic profile gives you the dashboard, brightness and screen-off, audio and the standard sensors; a model's own profile only adds its special hardware.
-- **"Nobody documents these panels."** That is what the [hardware pages](/hardware/) are for: what is inside each panel, where the facts came from, and every name it is sold under.
+- **"The dashboard is blank" or "browser not supported".** Usually an old system WebView. Panel Assistant can install a verified WebView on supported panels during setup, and [Updating the system WebView](/hardware/guides/update-the-webview/) covers the rest.
+- **"My model is not on any list."** A panel that is not named still runs Panel Assistant if it meets [the requirements](/install/supported-panels/#what-a-panel-needs): Android 8.0 or newer on ARM, with debugging access. The Generic profile covers the dashboard, brightness, screen-off, audio and the standard sensors.
+- **"Nobody documents these panels."** The [hardware pages](/hardware/) do: what is inside each panel, where the facts came from, and every name it is sold under.
 - **"I will have to root it."** Installing needs Android's debugging access over USB or the network, not root. Root matters only for a few extras on some models, and each hardware page says which.
 - **"It needs a fixed address on my network."** It does not. Panel Assistant follows a panel whose address changes.
 
