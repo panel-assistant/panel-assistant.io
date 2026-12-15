@@ -14,10 +14,6 @@ La voz se activa de forma predeterminada si el perfil del dispositivo del panel 
 
 En los paneles cuya vía de apagado de pantalla utiliza el tiempo de espera de Android o la administración del dispositivo, puede ser necesario introducir el PIN de bloqueo configurado al encenderse la pantalla. Elimina el PIN si quieres que el panel muestre directamente el panel de control al activarse.
 
-## Se han eliminado dos entidades
-
-Se ha eliminado la entidad de imagen independiente para las instantáneas de la cámara; utiliza la entidad de cámara del panel. En los paneles con altavoz se ha eliminado el número de volumen independiente; utiliza el volumen del reproductor multimedia con `media_player.volume_set`. Una reparación identifica las automatizaciones y los scripts que todavía utilizan el número de volumen. No hay una reparación equivalente para la imagen de instantánea eliminada, así que comprueba tú mismo qué la utiliza.
-
 ## Restaurar una copia de seguridad en un panel sin root puede omitir ajustes
 
 Una copia de ajustes tomada en un panel con root puede contener ajustes que un panel sin root no puede aplicar. La restauración enumera los ajustes no disponibles que omite y aplica los compatibles. Comprueba el resultado de la restauración para detectar ajustes omitidos o fallos.

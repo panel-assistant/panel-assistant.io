@@ -14,10 +14,6 @@ Głos jest domyślnie włączony, gdy profil urządzenia panelu deklaruje mikrof
 
 Na panelach, których metoda wyłączania ekranu używa limitu czasu ekranu Androida lub administracji urządzeniem, skonfigurowany kod PIN blokady ekranu może być wymagany po wybudzeniu. Usuń kod PIN, jeśli panel ma wybudzać się bezpośrednio do pulpitu nawigacyjnego.
 
-## Usunięto dwie encje
-
-Usunięto osobną encję obrazu migawki kamery; używaj encji kamery panelu. Na panelu z głośnikiem usunięto osobną encję liczbową głośności; używaj głośności odtwarzacza multimediów z `media_player.volume_set`. Naprawa wskazuje automatyzacje i skrypty, które nadal używają encji liczbowej głośności. Dla usuniętego obrazu migawki nie ma odpowiedniej naprawy, więc samodzielnie sprawdź miejsca, które go używają.
-
 ## Przywracanie kopii zapasowej na panelu bez roota może pomijać ustawienia
 
 Kopia zapasowa ustawień utworzona na panelu z rootem może zawierać ustawienia, których panel bez roota nie może zastosować. Przywracanie wyświetla pomijane, niedostępne ustawienia i stosuje obsługiwane. Sprawdź wynik przywracania pod kątem pominiętych ustawień i błędów.

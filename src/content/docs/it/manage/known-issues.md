@@ -14,10 +14,6 @@ La voce è attiva per impostazione predefinita quando il profilo del dispositivo
 
 Sui pannelli il cui percorso di spegnimento dello schermo usa il timeout dello schermo di Android o l'amministrazione del dispositivo, un PIN di blocco schermo configurato potrebbe essere richiesto al risveglio dello schermo. Rimuovi il PIN se il pannello deve tornare direttamente alla propria plancia.
 
-## Due entità sono state rimosse
-
-L'entità immagine separata per le istantanee della fotocamera è stata rimossa; usa l'entità fotocamera del pannello. Su un pannello con altoparlante, il numero separato del volume è stato rimosso; usa il volume del lettore multimediale con `media_player.volume_set`. Una Riparazione elenca le automazioni e gli script che usano ancora il numero del volume. Non esiste una Riparazione corrispondente per l'immagine istantanea rimossa: controllane quindi autonomamente gli utilizzi.
-
 ## Ripristinare un backup su un pannello senza root può saltare alcune impostazioni
 
 Un backup delle impostazioni creato su un pannello con root può contenere impostazioni che un pannello senza root non può applicare. Il ripristino elenca le impostazioni non disponibili che salta e applica quelle supportate. Controlla il risultato del ripristino per individuare impostazioni saltate o errori.

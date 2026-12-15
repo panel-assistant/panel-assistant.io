@@ -127,7 +127,7 @@
   "sidebar.voice_assistant": "Голосовий асистент",
   "sidebar.custom_wake_words": "Власні слова активації",
   "sidebar.vendor_packages": "Пакети виробника",
-  "sidebar.known_issues": "Відомі проблеми у 1.0.2",
+  "sidebar.known_issues": "Відомі проблеми",
   "sidebar.performance": "Продуктивність",
   "sidebar.drag_race": "Перегони панелей",
   "sidebar.removal_risks": "Перш ніж видаляти ha-paneld",
