@@ -120,6 +120,13 @@ jobs:
         run: |
           python tools/firmware-index/firmware_index.py probe --history /tmp/discovery-history.json
 
+      # The data PR merges itself, and the pull-request checks of a PR opened with
+      # the built-in token wait for an approval nobody gives. So the checks the
+      # site build runs on this data run here, before the PR exists.
+      - name: Test the updated index
+        if: steps.discover.outputs.found == 'true'
+        run: python -m unittest discover -s tools/firmware-index -p 'test_*.py'
+
       # Notes can arrive after the binary. Maintain them on every scheduled run.
       - name: Update vendor release notes and archives
         id: notes
