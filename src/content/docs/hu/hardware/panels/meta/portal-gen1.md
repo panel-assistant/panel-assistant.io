@@ -56,8 +56,6 @@ A Facebook 2018 októberében együtt jelentette be a Portalt és a Portal+-t el
 
 Ha van ilyen készüléked, a panelalkalmazás diagnosztikájából az általa jelentett eszközkódnév és Android-verzió a leghasznosabb [beküldhető adat](https://github.com/panel-assistant/android/issues).
 
-<span id="firmware"></span>
-
 ## Firmware
 
 A közösségi kutatás mindkét első generációs modellt az `aloha` platformon, `1041515800015050` firmware-rel és `4.4.153+` kernellel a CVE-2026-43499 tesztelt célpontjai között említi. A lehetséges előnyöket, korlátokat és a forrást a [termékcsalád biztonsági és előkészítési megjegyzése](/hu/hardware/panels/meta/#cve-2026-43499-and-community-provisioning) ismerteti; a Panel Assistant ezt a sérülékenység-kihasználást nem tesztelte függetlenül.

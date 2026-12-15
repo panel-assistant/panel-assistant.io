@@ -169,8 +169,6 @@ Pour être complet, et non parce que Panel Assistant en aurait besoin :
 - Le mode Maskrom refuse un chargeur non signé : la ROM de démarrage impose une signature.
 - Le chargeur de démarrage se déclare sécurisé et verrouillé. L’approche root communautaire modifie la partition de démarrage en cours d’utilisation ; aucune image de récupération vérifiée ne permet de restaurer cette partition sur l’appareil examiné. Panel Assistant n’utilise pas cette modification.
 
-<a id="source"></a>
-
 ## Source
 
 [Base de connaissances Shelly Wall Display X2i](https://kb.shelly.cloud/knowledge-base/shelly-wall-display-x2i).

@@ -56,8 +56,6 @@ Facebook annoncerede Portal og Portal+ sammen i oktober 2018 som sine første sm
 
 Hvis du ejer en, er det enhedskodenavn og den Android-version, den rapporterer i panelappens diagnostik, de mest nyttige oplysninger at [indsende](https://github.com/panel-assistant/android/issues).
 
-<a id="firmware"></a>
-
 ## Firmware
 
 Fællesskabets undersøgelser rapporterer begge modeller af første generation på `aloha`, firmware `1041515800015050`, kerne `4.4.153+`, som testede mål for CVE-2026-43499. Se [familiens note om sikkerhed og klargøring](/da/hardware/panels/meta/#cve-2026-43499-and-community-provisioning) for mulige fordele, begrænsninger og kilden; Panel Assistant har ikke testet denne exploit uafhængigt.
