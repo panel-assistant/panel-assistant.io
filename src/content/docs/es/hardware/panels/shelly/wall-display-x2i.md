@@ -67,7 +67,7 @@ No se conoce ninguna forma de activar ADB de red en el X2i sin ordenador, así q
 :::caution
 Un cable USB-C a USB-C **no** alimenta el panel ni permite que el ordenador lo detecte. El puerto USB está cableado para la alimentación de un host tradicional, así que una fuente USB-C nunca activa el suministro. Usa un cable USB-A a USB-C, como especifica la propia documentación de Shelly.
 
-**El tipo de cable no lo es todo, y esto puede hacerte perder una tarde.** Un cable que alimenta perfectamente este panel puede no transmitir datos, y la pantalla se enciende de cualquier manera. Aquí hicieron falta cinco cables. Consulta [Conectar un panel a un ordenador](/es/hardware/panels/shelly/#connecting-a-panel-to-a-computer) en la página de la familia.
+**El tipo de cable no lo es todo, y esto puede hacerte perder una tarde.** Un cable que alimenta perfectamente este panel puede no transmitir datos, y la pantalla se enciende de cualquier manera. Aquí hicieron falta cinco cables. Consulta [Conectar un panel a un ordenador](/es/hardware/panels/shelly/#conectar-un-panel-a-un-ordenador) en la página de la familia.
 
 Ten en cuenta también que **los terminales de relé están inactivos mientras el panel funciona con alimentación USB**. El comportamiento de los relés solo puede comprobarse con el panel conectado a la red eléctrica mediante su base de alimentación.
 :::
@@ -139,7 +139,7 @@ Los controles de relé aparecen en Home Assistant cuando el perfil del panel y e
 
 ## Firmware y por qué importa la versión de fábrica
 
-La unidad examinada llegó de fábrica con **2.5.4** y después se actualizó a **2.7.4**, **2.8.2** y **2.8.3**; las comprobaciones siguientes corresponden a esas versiones. Más tarde se comprobó con 2.8.4 y 2.8.5, según se registra en la [página de la familia](/es/hardware/panels/shelly/#firmware-versions-that-affect-third-party-apps). La actualización observada a 2.7.4 cambió la propiedad del dispositivo sin interrumpir Panel Assistant:
+La unidad examinada llegó de fábrica con **2.5.4** y después se actualizó a **2.7.4**, **2.8.2** y **2.8.3**; las comprobaciones siguientes corresponden a esas versiones. Más tarde se comprobó con 2.8.4 y 2.8.5, según se registra en la [página de la familia](/es/hardware/panels/shelly/#versiones-de-firmware-que-afectan-a-apps-de-terceros). La actualización observada a 2.7.4 cambió la propiedad del dispositivo sin interrumpir Panel Assistant:
 
 - En 2.5.4 **no hay propietario ni administrador del dispositivo**.
 - **2.7.4 instala el lanzador de Shelly como propietario del dispositivo.** En la unidad examinada esto no quitó nada a Panel Assistant: siguió siendo la pantalla de inicio, siguió ejecutándose y permaneció en línea en Home Assistant, y el propietario del dispositivo no impone restricciones a las demás apps. A partir de 2.7.4, el lanzador de Shelly es un paquete protegido y no se puede desactivar; la versión de fábrica 2.5.4 se comportaba de otra manera, así que no cuentes con ese comportamiento.

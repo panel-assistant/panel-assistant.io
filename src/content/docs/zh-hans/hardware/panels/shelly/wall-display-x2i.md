@@ -19,7 +19,7 @@ sourceCommit: 0e4a4f53bbbf411d2d2bf33d4075cdfe59fa633e
 ---
 
 :::note
-**这是唯一经过实机检查的 Shelly Wall Display。** 早期测量来自一台零售设备，先后运行出厂固件 2.5.4 和 2.7.4。在 1.0 版本开发期间，又在 2.8.2、2.8.3、2.8.4 和 2.8.5 上检查了部分操作；[固件部分](#firmware-and-why-the-shipped-version-matters)说明了验证范围。规格表综合了这些测量和 Shelly 的产品资料。从 X2i 了解到的 Shelly 固件行为也用于支持 [X1i](/zh-hans/hardware/panels/shelly/wall-display-x1i/) 和 [XL](/zh-hans/hardware/panels/shelly/wall-display-xl/)，详见[系列页面](/zh-hans/hardware/panels/shelly/#what-the-x2i-means-for-the-rest-of-the-line)；本页的硬件细节仅属于 X2i。
+**这是唯一经过实机检查的 Shelly Wall Display。** 早期测量来自一台零售设备，先后运行出厂固件 2.5.4 和 2.7.4。在 1.0 版本开发期间，又在 2.8.2、2.8.3、2.8.4 和 2.8.5 上检查了部分操作；[固件部分](#firmware-and-why-the-shipped-version-matters)说明了验证范围。规格表综合了这些测量和 Shelly 的产品资料。从 X2i 了解到的 Shelly 固件行为也用于支持 [X1i](/zh-hans/hardware/panels/shelly/wall-display-x1i/) 和 [XL](/zh-hans/hardware/panels/shelly/wall-display-xl/)，详见[系列页面](/zh-hans/hardware/panels/shelly/#x2i-对系列其他型号的意义)；本页的硬件细节仅属于 X2i。
 :::
 
 Wall Display X2i 的固件代号为 **Jenna**，配备 6.9 英寸 1440×720 屏幕，搭载 Rockchip RK3326（四核 Cortex-A35），运行 Android 11，架构为 arm64-v8a。Shelly 的规格标注 RK3326-S 型号；芯片本身只报告 RK3326 系列，与此一致。它与 X1i、XL、Maverick 和 Dayna 一样，使用新款 **WallDisplayV2** OTA 更新分支，并可访问内置 AppStore。
@@ -67,7 +67,7 @@ Shelly Wall Display X2i，固件代号 Jenna。
 :::caution
 USB-C 转 USB-C 数据线**无法为面板供电，也无法使其被识别**。该 USB 接口按旧式主机供电方式接线，因此 USB-C 电源不会启用供电。请按 Shelly 自己的文档使用 USB-A 转 USB-C 数据线。
 
-**数据线类型并不是全部问题，也最容易让人白费半天。** 能正常给面板供电的数据线未必能传输数据，而两种情况下屏幕都会亮。实测时换了五条线才成功。详见系列页面的[将面板连接到电脑](/zh-hans/hardware/panels/shelly/#connecting-a-panel-to-a-computer)。
+**数据线类型并不是全部问题，也最容易让人白费半天。** 能正常给面板供电的数据线未必能传输数据，而两种情况下屏幕都会亮。实测时换了五条线才成功。详见系列页面的[将面板连接到电脑](/zh-hans/hardware/panels/shelly/#将面板连接到电脑)。
 
 还请注意，**面板通过 USB 供电时继电器端子不工作**。只有通过电源底座接上市电，才能检查继电器行为。
 :::
@@ -139,7 +139,7 @@ X2i 电源底座提供 `/sys/class/strelay/relay1` 和 `relay2`，权限为所�
 
 ## 固件，以及出厂版本为何重要
 
-实测设备出厂时为 **2.5.4**，后来先后升级到 **2.7.4**、**2.8.2** 和 **2.8.3**；以下检查来自这些版本。之后又检查了 2.8.4 和 2.8.5，记录在[系列页面](/zh-hans/hardware/panels/shelly/#firmware-versions-that-affect-third-party-apps)。观察到的 2.7.4 更新改变了设备所有权，但没有中断 Panel Assistant：
+实测设备出厂时为 **2.5.4**，后来先后升级到 **2.7.4**、**2.8.2** 和 **2.8.3**；以下检查来自这些版本。之后又检查了 2.8.4 和 2.8.5，记录在[系列页面](/zh-hans/hardware/panels/shelly/#影响第三方应用的固件版本)。观察到的 2.7.4 更新改变了设备所有权，但没有中断 Panel Assistant：
 
 - 2.5.4 上**完全没有设备所有者，也没有设备管理员**。
 - **2.7.4 将 Shelly 启动器设为设备所有者。** 在实测设备上，这没有削弱 Panel Assistant：它仍为主屏幕、持续运行，并在 Home Assistant 中保持在线；设备所有者没有对其他应用施加限制。从 2.7.4 起，Shelly 启动器为受保护的软件包，不能禁用；出厂 2.5.4 的行为不同，因此请勿依赖旧行为。
@@ -155,7 +155,7 @@ X2i 电源底座提供 `/sys/class/strelay/relay1` 和 `relay2`，权限为所�
 
 这些测试仅覆盖所列操作；屏幕控制修复已随 1.0 发布。它们不能证明与任一固件完全兼容。实际手指触摸，以及成对的远近接近感应和环境光测量仍待验证。接近感应驱动运行正常，但仍需校准。更新后报告问题时，请提供固件版本。
 
-从 **2.8.0** 起，新型号提供 <span lang="en">**Uninstall all updates**</span>（卸载所有更新），可回到出厂的厂商应用版本。此设备出厂为 2.5.4，早于 2.6.2，因此 Shelly 表示该操作还会恢复出厂默认值。请先分别备份 Panel Assistant 和 Shelly 设置；两者都不是完整 Android 恢复镜像。该操作是否会保留 Panel Assistant 尚未验证。准确限制见[系列恢复说明](/zh-hans/hardware/panels/shelly/#returning-to-the-shipped-version)。
+从 **2.8.0** 起，新型号提供 <span lang="en">**Uninstall all updates**</span>（卸载所有更新），可回到出厂的厂商应用版本。此设备出厂为 2.5.4，早于 2.6.2，因此 Shelly 表示该操作还会恢复出厂默认值。请先分别备份 Panel Assistant 和 Shelly 设置；两者都不是完整 Android 恢复镜像。该操作是否会保留 Panel Assistant 尚未验证。准确限制见[系列恢复说明](/zh-hans/hardware/panels/shelly/#恢复出厂时的版本)。
 
 OTA 端点和固件版本历史见 [Wall Display 系列页面](/zh-hans/hardware/panels/shelly/)，更新分支为 `WallDisplayV2`。
 
