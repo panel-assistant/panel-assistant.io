@@ -12,8 +12,9 @@ import OwnerReports from './OwnerReports.astro';
 import { panelIdentity } from '../product-images/gallery.mjs';
 import '../product-images/gallery.css';
 
-const { entry, lang } = Astro.locals.starlightRoute;
+const { entry, entryMeta, lang } = Astro.locals.starlightRoute;
 const t = Astro.locals.t;
+const contentLanguage = { lng: entryMeta.lang };
 const identity = entry.data.panelIndex ? null : panelIdentity(entry.id);
 const isPanel = identity !== null || entry.id.startsWith('hardware/panels/');
 const canonical =
@@ -66,20 +67,24 @@ const brands = new Set(names.map((n: { brand: string }) => n.brand)).size;
 )}
 {names.length > 0 && (
   <div id="sold-as" class="sold-as">
-    <p>{brands > 1 ? t('hardware.sold_as.intro_multiple_brands') : t('hardware.sold_as.intro')}</p>
+    <p>
+      {brands > 1
+        ? t('hardware.sold_as.intro_multiple_brands', contentLanguage)
+        : t('hardware.sold_as.intro', contentLanguage)}
+    </p>
     {hasNameNotes ? (
       <div
         class="sold-as-table"
         tabindex="0"
         role="region"
-        aria-label={t('hardware.sold_as.region_label')}
+        aria-label={t('hardware.sold_as.region_label', contentLanguage)}
       >
         <table>
           <thead>
             <tr>
-              <th scope="col">{t('hardware.sold_as.brand')}</th>
-              <th scope="col">{t('hardware.sold_as.name')}</th>
-              <th scope="col">{t('hardware.sold_as.difference')}</th>
+              <th scope="col">{t('hardware.sold_as.brand', contentLanguage)}</th>
+              <th scope="col">{t('hardware.sold_as.name', contentLanguage)}</th>
+              <th scope="col">{t('hardware.sold_as.difference', contentLanguage)}</th>
             </tr>
           </thead>
           <tbody>
@@ -90,8 +95,8 @@ const brands = new Set(names.map((n: { brand: string }) => n.brand)).size;
                 <td lang={soldAsFallback && n.note ? 'en' : undefined}>
                   {n.note ??
                     (i === 0
-                      ? t('hardware.sold_as.main_name')
-                      : t('hardware.sold_as.same_hardware'))}
+                      ? t('hardware.sold_as.main_name', contentLanguage)
+                      : t('hardware.sold_as.same_hardware', contentLanguage))}
                 </td>
               </tr>
             ))}
@@ -119,11 +124,11 @@ const brands = new Set(names.map((n: { brand: string }) => n.brand)).size;
 {isPanel && entry.data.webview_can_reach && (
   <div class="webview-facts">
     <p>
-      <strong>{t('hardware.table.field.webview_ships_with')}</strong>{' '}
+      <strong>{t('hardware.table.field.webview_ships_with', contentLanguage)}</strong>{' '}
       {String(entry.data.webview_ships_with)}
     </p>
     <p>
-      <strong>{t('hardware.table.field.webview_can_reach')}</strong>{' '}
+      <strong>{t('hardware.table.field.webview_can_reach', contentLanguage)}</strong>{' '}
       {String(entry.data.webview_can_reach)}
     </p>
   </div>
