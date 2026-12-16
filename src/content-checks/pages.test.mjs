@@ -421,7 +421,10 @@ test('owner-prepared panels are separated on Choose a panel and Aqara Panel Hub 
   const aqaraHtml = content('/hardware/panels/aqara/panel-hub-s1-plus/');
   assert.match(aqaraHtml, /class="custom-os-banner/);
   const aqara = plain(aqaraHtml);
-  assert.match(aqara, /Requires owner-prepared Android/);
+  assert.match(
+    aqaraHtml,
+    /class="custom-os-banner-title"[^>]*>\s*Supported once you&#39;ve prepared Android yourself/,
+  );
   assert.match(aqara, /Aqara Panel Hub S1 Plus/);
   assert.match(aqara, /lumi\.switch\.agl003/);
   assert.match(aqara, /locked bootloader/i);
