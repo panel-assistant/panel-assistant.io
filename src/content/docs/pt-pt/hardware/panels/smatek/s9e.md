@@ -37,13 +37,9 @@ Um painel de encastrar RK3566 de 10,1 polegadas **1920×1200**, da mesma famíli
 
 ## Acesso inicial à depuração
 
-**ADB em rede na porta TCP 5555 sem computador: não determinado.** Os painéis que já executam o Panel Assistant, ou uma compilação de firmware que disponibilize root, não demonstram como se ativa a depuração pela primeira vez num painel novo.
+As duas compilações de firmware de origem examinadas (`S9_Android_1.0.2` / `20240712` e `S9_Android_1.1.0` / `20251202`) incluem Android 11 de origem (`Launcher3QuickStep` e a aplicação Definições normal, sem bloqueio num modo quiosque do fabricante) e ativam **automaticamente o ADB pela rede na porta TCP 5555 em cada arranque**. Ligue o painel à rede por Wi-Fi ou Ethernet, consulte o endereço IP nas Definições do Android e introduza `<ip>:5555` no Panel Assistant.
 
-**O procedimento inicial de depuração USB também não está determinado.** Peça ao fornecedor instruções de depuração para o seu firmware exato e a confirmação de uma porta USB de dados. Se disponibilizar depuração USB, use o [instalador USB](/pt-pt/install/install-over-usb/); não pressuponha que uma porta de carregamento disponibiliza ADB. Não está disponível aqui nenhuma sequência de menu de fábrica verificada.
-
-As verificações de root exigem uma ligação ADB já funcional. O acesso root e o acesso inicial à depuração são questões distintas.
-
-<span id="also-sold-as"></span>
+Se preferir USB, também pode seguir o procedimento normal do Android 11. Abra **Definições → Acerca do tablet**, toque sete vezes em **Número de compilação** e aceda a **Sistema → Opções de programador → Depuração por USB**. Use um cabo USB que transfira dados e o [instalador por USB](/pt-pt/install/install-over-usb/). O acesso root e o acesso inicial à depuração são questões distintas. Se o painel bloquear, consulte [Recuperar um painel bloqueado](/pt-pt/hardware/guides/rescue-a-stuck-panel/).
 
 ## Também vendido como
 

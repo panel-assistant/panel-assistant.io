@@ -36,11 +36,9 @@ webview_can_reach: '尚未确认；仅有 root 和 userdebug 并不能证明替�
 
 ## 首次调试访问
 
-**无需电脑、通过 TCP 端口 5555 使用网络 ADB 的方法：尚未确认。** 设备已运行 Panel Assistant，或固件提供 root，都不能证明新面板如何开启调试。
+经检查的两个原厂固件构建（`S9_Android_1.0.2` / `20240712` 和 `S9_Android_1.1.0` / `20251202`）都使用原版 Android 11（含 `Launcher3QuickStep` 和原版设置，没有厂商的专用终端锁定限制），并且**每次开机都会自动在 TCP 5555 端口开启网络 ADB**。将面板连接到 Wi-Fi 或以太网，在 Android 设置中查看面板的 IP 地址，并让 Panel Assistant 连接 `<ip>:5555`。
 
-**首次开启 USB 调试的方法也尚未确认。** 请向供应商索取适用于确切固件版本的调试说明，并确认 USB 端口支持数据传输。如果提供 USB 调试，可使用 [USB 安装器](/zh-hans/install/install-over-usb/)；不要假定充电端口支持 ADB。此处没有经过验证的出厂菜单操作步骤。
-
-检查 root 需要已建立可用的 ADB 连接。root 权限与首次调试访问是两个独立问题。
+如果想用 USB，请打开 Android 11 的**设置 → 关于平板电脑 → 版本号**，点按七次，再前往**系统 → 开发者选项 → USB 调试**，连接支持数据传输的 USB 线后使用 [USB 安装程序](/zh-hans/install/install-over-usb/)。root 权限和首次启用调试是两个独立的问题。面板卡住时，请参阅[恢复卡住的面板](/zh-hans/hardware/guides/rescue-a-stuck-panel/)。
 
 ## 其他销售名称
 

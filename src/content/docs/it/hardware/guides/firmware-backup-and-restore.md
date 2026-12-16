@@ -7,7 +7,7 @@ sidebar:
 sourceCommit: a604a8cfdca999d594084f39aedb89b953bb8edf
 ---
 
-Tuya TPA10 ed Electron WF1589T non offrono la consueta combinazione dei tasti volume e accensione per il ripristino Android. Le guide standard che iniziano con «tieni premuti Volume giù e Accensione» quindi non si applicano: questi pannelli usano invece il protocollo Loader di Rockchip.
+Tuya TPA10 ed Electron WF1589T non offrono la consueta combinazione dei tasti volume e accensione per il ripristino Android. Le guide standard che iniziano con «tieni premuti Volume giù e Accensione» quindi non si applicano: questi pannelli usano invece il protocollo Loader di Rockchip. Se il pannello è bloccato su uno schermo nero, un’app che non risponde o un ciclo di riavvii, consulta [Recuperare un pannello bloccato](/it/hardware/guides/rescue-a-stuck-panel/) prima di intervenire sulle partizioni.
 
 Il backup delle partizioni è in sola lettura, ma può essere voluminoso. Si esegue via rete senza cambiare modalità, richiede root e salva temporaneamente ogni immagine nella memoria condivisa del pannello ([Esegui subito il backup](#back-up-now)). Prima di iniziare, verifica che il pannello abbia spazio libero sufficiente per la sua partizione più grande. Il ripristino è più complesso, richiede un cavo USB e un portatile e resta sperimentale finché non sarà stato dimostrato un recupero completo su un dispositivo di riserva.
 

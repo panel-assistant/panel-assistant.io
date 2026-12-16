@@ -36,11 +36,9 @@ Un panneau encastrable RK3566 de 10.1 pouces **1920×1200**, de la même famille
 
 ## Accès initial au débogage
 
-**ADB réseau sur le port TCP 5555 sans ordinateur : non établi.** Le fait qu’un propriétaire utilise Panel Assistant ou qu’un micrologiciel propose root n’établit pas comment activer le débogage sur un panneau neuf.
+Les deux versions du micrologiciel d’origine examinées (`S9_Android_1.0.2` / `20240712` et `S9_Android_1.1.0` / `20251202`) fournissent Android 11 d’origine (`Launcher3QuickStep` et les paramètres standard, sans verrouillage en mode kiosque par le fabricant) et activent automatiquement **ADB réseau sur le port TCP 5555 à chaque démarrage**. Connectez le panneau au Wi-Fi ou à Ethernet, relevez son adresse IP dans les paramètres Android, puis indiquez `<ip>:5555` à Panel Assistant.
 
-**La procédure initiale de débogage USB n’est pas établie non plus.** Demandez au fournisseur les instructions de débogage correspondant à votre micrologiciel exact et la confirmation d’un port USB de données. S’il propose le débogage USB, utilisez l’[installateur USB](/fr/install/install-over-usb/) ; ne supposez pas qu’un port de charge fournit ADB. Aucune séquence de menu d’usine vérifiée n’est disponible ici.
-
-Les vérifications root nécessitent une connexion ADB déjà fonctionnelle. L’accès root et l’accès initial au débogage sont deux questions distinctes.
+Si vous préférez l’USB, ouvrez **Paramètres → À propos de la tablette → Numéro de build**, appuyez sept fois sur ce numéro, puis ouvrez **Système → Options pour les développeurs → Débogage USB**. Cette procédure standard d’Android 11 fonctionne aussi avec un câble de données et l’[installateur USB](/fr/install/install-over-usb/). L’accès root et l’activation initiale du débogage sont deux questions distinctes. Si le panneau se bloque, consultez [Récupérer un panneau bloqué](/fr/hardware/guides/rescue-a-stuck-panel/).
 
 ## Également vendu sous les noms
 

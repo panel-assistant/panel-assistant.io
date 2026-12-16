@@ -46,6 +46,12 @@ sourceCommit: d4bc441d28602654b5d4238abf58e5892392d3e6
 
 Właściciel zgłosił podstawową zgodność pulpitu w profilu Generic. Osobne wyniki dla poszczególnych elementów sterowania i czujników podano poniżej. Wyniki pochodzą z testów właściciela, bez niezależnych oględzin sprzętu, i dotyczą zgłoszonej wersji oprogramowania układowego.
 
+## Początkowy dostęp do debugowania
+
+Sprawdzona kompilacja (`P76S01-A14-55P-MIPI-720x1280-20260722-V0.02`) zawiera standardowego Androida 14 (`Launcher3QuickStep` i standardowe ustawienia, bez trybu kiosku narzuconego przez producenta). Od razu są aktywne **debugowanie USB i sieciowe ADB na porcie TCP 5555**. Podłącz panel do Wi-Fi lub Ethernetu, odczytaj jego adres IP w ustawieniach i podaj `<ip>:5555` w Panel Assistant albo podłącz przewód USB obsługujący przesyłanie danych i użyj [instalatora USB](/pl/install/install-over-usb/). Dostępna jest też standardowa ścieżka Androida 14 **Ustawienia → Informacje o tablecie → Numer kompilacji** (dotknij siedem razy) → **System → Opcje programisty**.
+
+Sprzedawcy oferują też warianty z Androidem 11 lub 13, których nie zweryfikowano na podstawie firmware. Przed zamówieniem sprawdź, którą wersję Androida kupujesz. Jeśli panel się zawiesi, zobacz [Odzyskiwanie dostępu do zawieszonego panelu](/pl/hardware/guides/rescue-a-stuck-panel/).
+
 ## Opublikowane dane techniczne
 
 Oferta na AliExpress podająca Sunworld jako markę opisuje ekran IPS o przekątnej 5,5 cala i rozdzielczości 1280 × 720, dwa mikrofony, głośnik o mocy 1 W, brak kamery oraz złącze RJ45. Zasilanie to 12 V DC lub przez Ethernet. Tytuł oferty wymienia też RS485. Sprzedawcy oferują panel z Androidem 11 lub 13, a powyższy raport właściciela dotyczy egzemplarza z Androidem 14. Dane z tej [oferty](https://www.aliexpress.com/item/1005012430488902.html) odczytano w listopadzie 2026 roku. Pochodzą od sprzedawcy i nie zostały zmierzone.

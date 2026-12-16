@@ -36,11 +36,9 @@ Panel empotrado RK3566 de 10,1 pulgadas y **1920×1200**, misma familia SoC que 
 
 ## Acceso inicial de depuración
 
-**ADB por red en TCP 5555 sin ordenador: no establecido.** Que un propietario use Panel Assistant o firmware con root no demuestra cómo activa la depuración un panel nuevo.
+Las dos compilaciones de fábrica examinadas (`S9_Android_1.0.2` / `20240712` y `S9_Android_1.1.0` / `20251202`) traen Android 11 estándar (`Launcher3QuickStep` y Ajustes de serie, sin bloqueo en un modo quiosco del fabricante) y activan **ADB por red en el puerto TCP 5555 automáticamente en cada arranque**. Conecta el panel por Wi-Fi o Ethernet, consulta su dirección IP en los Ajustes de Android e introduce `<ip>:5555` en Panel Assistant.
 
-**Tampoco se ha establecido la depuración USB inicial.** Pide al proveedor instrucciones para tu firmware exacto y confirmación de un puerto USB de datos. Si ofrece depuración USB, usa el [instalador USB](/es/install/install-over-usb/); no supongas que un puerto de carga ofrece ADB. No hay aquí una secuencia verificada del menú de fábrica.
-
-Las comprobaciones root necesitan ADB ya operativo. Root y depuración inicial son cuestiones distintas.
+Si prefieres usar USB, también funciona el procedimiento estándar de Android 11. Ve a **Ajustes → Información de la tablet → Número de compilación**, toca siete veces el número de compilación y ve a **Sistema → Opciones para desarrolladores → Depuración por USB**. Usa un cable USB de datos y el [instalador por USB](/es/install/install-over-usb/). El acceso root y la activación inicial de la depuración son cuestiones distintas. Si el panel se bloquea, consulta [Recuperar un panel bloqueado](/es/hardware/guides/rescue-a-stuck-panel/).
 
 ## También se vende como
 

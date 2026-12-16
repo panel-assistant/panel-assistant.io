@@ -52,6 +52,12 @@ sourceCommit: e0363f58e1f5d1e1ef290e2bc3b240e3a89b015c
 
 Sonoff commercialise le NSPanel Pro Gen2 86 comme un nouveau panneau pour les boîtes d’encastrement européennes de 86 mm, en noir (NSPanel86PB-Relay) et en blanc (NSPanel86PW-Relay). Par rapport au 86P, la plateforme reste la même et les composants changent : deux relais, une radio Zigbee plus récente et la variante RK3326-S de la puce Rockchip. Commencez par consulter la [page de la gamme](/fr/hardware/panels/sonoff/), qui couvre l’accès root, les mises à jour du WebView et la passerelle Zigbee. Signalez toute différence constatée sur un Gen2.
 
+## Accès initial au débogage
+
+Les versions examinées du micrologiciel international (`4.8.0` à `4.9.6`) utilisent la même procédure d’activation du mode développeur eWeLink que les [86P et 120P d’origine sous 4.x](/fr/hardware/panels/sonoff/#gaining-adb-and-root-access). Le mode développeur active **ADB réseau sur le port TCP 5555** et le débogage USB. Le micrologiciel enregistre ce réglage dans la partition Rockchip `vendor_storage` et le réapplique à chaque redémarrage.
+
+Les seules vérifications sur du matériel en fonctionnement restent les retours d’un propriétaire sous `4.6.0` et `4.7.0`. Pour les versions `4.8.0` à `4.9.6`, le fonctionnement a été vérifié par examen du micrologiciel, sans essai sur banc. Si le panneau se bloque, consultez [Récupérer un panneau bloqué](/fr/hardware/guides/rescue-a-stuck-panel/).
+
 <a id="also-sold-as"></a>
 
 ## Également vendu sous les noms

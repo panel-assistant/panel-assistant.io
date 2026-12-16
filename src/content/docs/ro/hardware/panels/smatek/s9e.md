@@ -37,11 +37,9 @@ Un panou încastrat în perete de 10,1 inchi, **1920×1200**, cu RK3566, aceeaș
 
 ## Accesul inițial pentru depanare
 
-**ADB prin rețea pe portul TCP 5555 fără computer: nestabilit.** Panourile pe care rulează deja Panel Assistant sau un firmware care oferă root nu arată cum se activează pentru prima dată depanarea pe un panou nou.
+Ambele versiuni de firmware din fabrică examinate (`S9_Android_1.0.2` / `20240712` și `S9_Android_1.1.0` / `20251202`) includ Android 11 standard (`Launcher3QuickStep` și aplicația Setări standard, fără blocarea în modul chioșc de către producător) și **activează automat ADB prin rețea pe portul TCP 5555 la fiecare pornire**. Conectează panoul la Wi-Fi sau Ethernet, află adresa IP din Setările Android și indică adresa `<ip>:5555` în Panel Assistant.
 
-**Nici procedura inițială pentru depanarea USB nu este stabilită.** Cereți furnizorului instrucțiunile de depanare pentru firmware-ul exact și confirmarea existenței unui port USB de date. Dacă acesta oferă depanare USB, utilizați [programul de instalare USB](/ro/install/install-over-usb/); nu presupuneți că un port de încărcare oferă ADB. Aici nu este disponibilă nicio secvență verificată pentru meniul din fabrică.
-
-Verificările root necesită o conexiune ADB deja funcțională. Accesul root și accesul inițial pentru depanare sunt aspecte distincte.
+Dacă preferi USB, folosește calea standard din Android 11 **Setări → Despre tabletă → Numărul versiunii** (apasă de șapte ori) → **Sistem → Opțiuni pentru dezvoltatori → Depanare USB**, cu un cablu care poate transfera date și cu [programul de instalare USB](/ro/install/install-over-usb/). Accesul root și accesul inițial pentru depanare sunt aspecte distincte. Dacă panoul se blochează, vezi [Recuperarea unui panou blocat](/ro/hardware/guides/rescue-a-stuck-panel/).
 
 <span id="also-sold-as"></span>
 

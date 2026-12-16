@@ -46,6 +46,12 @@ sourceCommit: d4bc441d28602654b5d4238abf58e5892392d3e6
 
 Un propriétaire a signalé que les fonctions de base du tableau de bord étaient compatibles avec Generic. Les résultats concernant les différentes commandes et les capteurs sont indiqués séparément ci-dessous. Ces données ne proviennent pas d’un examen sur banc d’essai et ne permettent pas de conclure pour toutes les versions du micrologiciel.
 
+## Accès initial au débogage
+
+Dans la version examinée (`P76S01-A14-55P-MIPI-720x1280-20260722-V0.02`), le panneau est livré avec Android 14 d’origine (`Launcher3QuickStep` et les paramètres standard, sans verrouillage en mode kiosque par le fabricant). **Le débogage USB et ADB réseau sur le port TCP 5555 sont tous deux activés dès la sortie d’usine.** Connectez le panneau au Wi-Fi ou à Ethernet, relevez son adresse IP dans les paramètres et indiquez `<ip>:5555` à Panel Assistant, ou branchez un câble USB de données et utilisez l’[installateur USB](/fr/install/install-over-usb/). La procédure standard d’Android 14 est également disponible. Ouvrez **Paramètres → À propos de la tablette → Numéro de build**, appuyez sept fois sur le numéro, puis ouvrez **Système → Options pour les développeurs**.
+
+Les vendeurs proposent aussi des variantes sous Android 11 ou 13 dont le micrologiciel n’a pas été vérifié. Confirmez la version d’Android avant de commander. Si le panneau se bloque, consultez [Récupérer un panneau bloqué](/fr/hardware/guides/rescue-a-stuck-panel/).
+
 ## Caractéristiques publiées
 
 Une annonce sur AliExpress qui indique Sunworld comme marque décrit un écran IPS de 5.5 pouces en 1280 × 720, deux microphones, un haut-parleur de 1 W et l’absence de caméra. Elle indique une connexion RJ45 et une alimentation en 12 V DC ou par Ethernet. Le titre mentionne aussi RS485. Les vendeurs proposent le panneau sous Android 11 ou 13. Le rapport du propriétaire ci-dessus concerne un appareil sous Android 14. Les informations de cette [annonce](https://www.aliexpress.com/item/1005012430488902.html), consultée en novembre 2026, proviennent du vendeur. Aucune mesure n’est fournie ici pour ces caractéristiques.

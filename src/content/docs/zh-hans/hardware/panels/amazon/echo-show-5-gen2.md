@@ -93,7 +93,7 @@ sourceCommit: ead1bdbb4717afd2d2256102c0163658d84a6bd9
 
 ## 原厂固件的限制
 
-Echo Show 和 Echo Spot 设备上的原厂 Amazon Fire OS 不提供可用的开发者模式或常规第三方 Android 应用安装途径，因此不支持原厂固件。Panel Assistant 不提供解锁引导加载程序、刷机或安装自定义操作系统的说明。在 1.1.0+ 中，仅供导入的社区配置文件要求机主已安装 LineageOS 18.1（`ro.product.system.device` 为 `checkers`、`cronos`、`crown` 或 `rook`，且同时具有 LineageOS 构建标识），因此原厂 Fire OS 永远不会匹配（`main` 上较早的 1.0 `cronos` 草稿早于这些 LineageOS 检查条件）。
+Echo Show 和 Echo Spot 设备上的原厂 Amazon Fire OS 不提供可用的开发者模式或常规第三方 Android 应用安装途径，因此不支持原厂固件。Panel Assistant 不提供解锁引导加载程序、刷机或安装自定义操作系统的说明。在 Panel Assistant 1.1 中，仅供导入的社区配置文件要求机主已安装 LineageOS 18.1（`ro.product.system.device` 为 `checkers`、`cronos`、`crown` 或 `rook`，且同时具有 LineageOS 构建标识），因此原厂 Fire OS 永远不会匹配（`main` 上较早的 1.0 `cronos` 草稿早于这些 LineageOS 检查条件）。
 
 ## 型号与主板标识
 
@@ -107,8 +107,8 @@ Echo Show 和 Echo Spot 设备上的原厂 Amazon Fire OS 不提供可用的开�
 以下硬件信息来自对四个社区 LineageOS 18.1 镜像的静态分析，尚未在台架实机上验证。
 
 - **SoC 与 ABI：** MediaTek MT8163，Android 11（API 30、`RQ3A.211001.001`、`userdebug`、SELinux 为 permissive 模式），**用户空间仅支持 32 位 `armeabi-v7a`**（`ro.product.cpu.abilist=armeabi-v7a,armeabi`；`abilist64` 为空）。无法运行 64 位（`arm64-v8a`）二进制文件。Android 11 框架配置的允许列表同时包含 `com.android.webview` 和 `com.google.android.webview`（`armeabi-v7a`）。
-- **显示屏背光与关屏：** 亮度通过 `mediatek,lcd-backlight` 使用标准 `Settings.System.screen_brightness`（`0`–`255`）。背光采用 MediaTek LED 类，没有 Linux 背光 `bl_power` 节点。在已确认使用 Goodix 触摸控制器的型号（`checkers`、`cronos`、`rook`）上，镜像中的 `goodix-ts.idc` 未声明 `touch.wake = 1`。静态分析尚未确认 `crown` 的触摸控制器。在台架实测确认 Android 11 的 `accessibility-lock`（`GLOBAL_ACTION_LOCK_SCREEN`）能通过触摸唤醒还是必须按实体音量键之前，社区配置文件默认使用 `brightness-zero` 息屏，无需 root，旨在保留触摸唤醒。
-- **无 root 运行：** 原版 LineageOS 18.1 的 `/system/bin/adb_root` 仅供 ADB 调试，应用无法调用 `su`。面向 1.1.0 及以上版本的社区配置文件按无 root 模式运行（`platform.su_form: none`、`platform.app_can_su: false`）。在面板启用 Android `AccessibilityService` 后，无需应用层 `su` 即可远程点击、截图和控制导航栏。
+- **显示屏背光与关屏：** 亮度通过 `mediatek,lcd-backlight` 使用标准 `Settings.System.screen_brightness`（`0`–`255`）。背光采用 MediaTek LED 类，没有 Linux 背光 `bl_power` 节点。在已确认使用 Goodix 触摸控制器的型号（`checkers`、`cronos`、`rook`）上，镜像中的 `goodix-ts.idc` 未声明 `touch.wake = 1`。静态分析尚未确认 `crown` 的触摸控制器。在台架实测确认 Android 11 的 `accessibility-lock`（`GLOBAL_ACTION_LOCK_SCREEN`）能通过触摸唤醒还是必须按实体音量键之前，Panel Assistant 1.1 中的社区配置文件默认使用 `brightness-zero` 息屏，无需 root，旨在保留触摸唤醒。
+- **无 root 运行：** 原版 LineageOS 18.1 的 `/system/bin/adb_root` 仅供 ADB 调试，应用无法调用 `su`。在 Panel Assistant 1.1 中，社区配置文件按无 root 模式运行（`platform.su_form: none`、`platform.app_can_su: false`）。在面板启用 Android `AccessibilityService` 后，无需应用层 `su` 即可远程点击、截图和控制导航栏。
 - **默认缩放：** `community-cronos-lineageos18.yaml` 为横向较宽、纵向较短的 5.5 英寸 960×480 显示区域设定 `setting_defaults.dashboard_zoom: 85`。Echo Show 8（`1280×800`）在 100% 缩放下可显示标准仪表盘。Echo Spot（`480×480` 圆形屏）需要专门设计便览卡片或时钟卡片布局。
 - **摄像头隐私遮挡开关（只读）：** 在 `checkers`、`cronos` 和 `crown` 上，`EchoParts` 管理硬件开关 `9`（`SW_CAMERA_LENS_COVER`）。Panel Assistant 严格将物理遮挡开关视为只读，绝不独占或写入该开关。Echo Spot（`rook`）没有 `EchoParts` 摄像头遮挡开关服务。
 - **传感器：** Echo Show 5/8（`checkers`、`cronos`、`crown`）通过 Android `SensorManager` 提供环境光和接近传感器（Solteam `JSA1214`、I2C `0x44`）。Echo Spot（`rook`）主板仅搭载 TI `OPT3001` 环境光传感器（I2C `0x44`），没有光学接近传感器，因此专用配置文件不探测接近传感器。实机读数特性尚未确认。

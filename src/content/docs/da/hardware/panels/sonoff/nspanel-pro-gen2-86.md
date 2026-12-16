@@ -51,6 +51,14 @@ sidebar:
 
 Sonoff sælger NSPanel Pro Gen2 86 som et nyt panel til EU-vægdåser på 86 mm i sort (NSPanel86PB-Relay) og hvid (NSPanel86PW-Relay). Sammenlignet med 86P er platformen den samme, mens hardwaren har to relæer, en nyere Zigbee-radio og RK3326-S-varianten af Rockchip-chippen. Start på [seriesiden](/da/hardware/panels/sonoff/) for oplysninger om alt fra root-adgang og WebView-opdateringer til Zigbee-gatewayen. Meld gerne forskelle, du finder på Gen2.
 
+<a id="initial-debugging-access"></a>
+
+## Første adgang til fejlfinding
+
+De undersøgte internationale firmwareversioner (`4.8.0` til `4.9.6`) bruger samme fremgangsmåde med eWeLink Developer Mode som [de oprindelige 86P og 120P på 4.x](/da/hardware/panels/sonoff/#gaining-adb-and-root-access). Når Developer Mode slås til, aktiveres **netværks-ADB på TCP-port 5555** og USB-fejlfinding. Indstillingen gemmes i Rockchips `vendor_storage` og anvendes igen ved hver genstart.
+
+Oplysningerne om fysisk hardware stammer stadig fra ejerrapporter for `4.6.0` og `4.7.0`. Adfærden på `4.8.0` til `4.9.6` er bekræftet ved gennemgang af firmwaren, uden test på fysisk hardware. Hvis panelet låser sig, så se [Få et fastlåst panel i gang igen](/da/hardware/guides/rescue-a-stuck-panel/).
+
 <a id="also-sold-as"></a>
 
 ## Sælges også som

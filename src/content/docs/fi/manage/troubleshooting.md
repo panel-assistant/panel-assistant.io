@@ -21,7 +21,7 @@ Jos WebView on ajan tasalla, kohdassa [Käynnistys ja palautus](/fi/manage/built
 
 ## HTTPS- ja Let's Encrypt -varmennevirheet
 
-Jos Home Assistant avautuu tietokoneen selaimessa HTTPS-yhteydellä mutta seinäpaneeli ei luota varmenteeseen, vertaa käänteisen välityspalvelimen lähettämää Let's Encrypt -varmenneketjua paneelin `/diag`-raportin riviin `[tls-trust]`.
+Jos Home Assistant avautuu tietokoneen selaimessa HTTPS-yhteydellä mutta seinäpaneeli ei luota varmenteeseen, tarkista, mihin Let's Encryptin juurivarmenteeseen käänteisen välityspalvelimen lähettämä varmenneketju päättyy, ja vertaa ketjua alla oleviin juurivarmenteisiin. Panel Assistant 1.1:ssä paneelin `/diag`-raportin `[tls-trust]`-rivi näyttää, mihin niistä paneeli luottaa.
 
 - **ISRG Root X1 (`6187b673.0`).** Sisältyy Androidin juurivarmennevarastoon kaikissa seinäpaneeleissa, joiden koko ROM on arkistoitu. Tavalliset Let's Encryptin RSA-ketjut ja X1-juureen päättyvät ECDSA-oletusvarmenteet toimivat näissä paneeleissa sellaisenaan.
 - **ISRG Root X2 (`8794b4e3.0`).** Niistä seinäpaneeleista, joiden koko ROM on arkistoitu, tämä on vain Android 14 -paneelien (esimerkiksi Sunworld P76S01 ja ZHICAI SMT1019) ja Shelly Wall Displayn laiteohjelmiston 2.8.5 ja uudempien versioiden juurivarmennevarastossa. Se puuttuu kaikista muista arkistoiduista Android 8.1-, 9-, 10- ja 11-paneeleista.
@@ -71,6 +71,12 @@ Ilmoituksessa saatetaan kertoa, että asennusohjelma ”pysähtyi tunnistamattom
 ## Paneelin laitteisto puuttuu Home Assistantista
 
 Jos vain osa entiteeteistä näkyy, se johtuu yleensä paneelin mallikohtaisesta laitteistoprofiilista. [Laitteistosivuilla](/fi/hardware/) kerrotaan, mitä entiteettejä kukin paneeli tarjoaa.
+
+<a id="the-panel-is-stuck-on-a-black-screen-or-frozen-app"></a>
+
+## Paneelin näyttö on musta tai sovellus on jumissa
+
+Useimmissa seinäpaneeleissa ei ole fyysisiä äänenvoimakkuus- tai virtapainikkeita, joten tavalliset Androidin palautusohjeet eivät päde. [Jumittuneen paneelin palauttaminen](/fi/hardware/guides/rescue-a-stuck-panel/) alkaa sähköturvallisuudesta ja tiedot säilyttävistä korjauksista ja kertoo sen jälkeen paneelikohtaiset valmistajan palautusmenetelmät.
 
 <a id="something-else"></a>
 

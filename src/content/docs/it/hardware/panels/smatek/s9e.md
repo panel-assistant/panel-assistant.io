@@ -36,11 +36,9 @@ Un pannello da incasso RK3566 **1920×1200** da 10,1 pollici, della stessa famig
 
 ## Accesso iniziale al debug
 
-**ADB di rete sulla porta TCP 5555 senza computer: non stabilito.** Un proprietario che esegue Panel Assistant o una build firmware che offre root non dimostra come un pannello nuovo attivi il debug.
+Le due versioni esaminate del firmware di serie (`S9_Android_1.0.2` / `20240712` e `S9_Android_1.1.0` / `20251202`) includono Android 11 di serie (`Launcher3QuickStep` e Impostazioni standard, senza vincoli di modalità kiosk imposti dal produttore) e attivano automaticamente **ADB di rete sulla porta TCP 5555 a ogni avvio**. Collega il pannello al Wi-Fi o a Ethernet, leggi il suo indirizzo IP nelle Impostazioni Android e indica `<ip>:5555` a Panel Assistant.
 
-**Nemmeno la procedura iniziale di debug USB è stabilita.** Chiedi al fornitore le istruzioni di debug per il firmware esatto e la conferma di una porta USB dati. Se offre debug USB, usa il [programma di installazione USB](/it/install/install-over-usb/); non presumere che una porta di ricarica fornisca ADB. Qui non è disponibile una sequenza verificata del menu di fabbrica.
-
-I controlli root richiedono una connessione ADB già funzionante. Accesso root e accesso iniziale al debug sono questioni separate.
+Se preferisci usare USB, apri **Impostazioni → Informazioni sul tablet → Numero build**, tocca sette volte il numero di build e apri **Sistema → Opzioni sviluppatore → Debug USB**. Questa procedura standard di Android 11 funziona anche con un cavo dati e il [programma di installazione USB](/it/install/install-over-usb/). L’accesso root e l’attivazione iniziale del debug sono due aspetti distinti. Se il pannello si blocca, consulta [Recuperare un pannello bloccato](/it/hardware/guides/rescue-a-stuck-panel/).
 
 ## Venduto anche come
 

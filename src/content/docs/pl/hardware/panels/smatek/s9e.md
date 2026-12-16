@@ -36,11 +36,9 @@ Podtynkowy panel 10,1 cala **1920×1200** z RK3566, tej samej rodziny SoC co TPA
 
 ## Początkowy dostęp do debugowania
 
-**Sieciowe ADB na porcie TCP 5555 bez komputera: nieustalone.** Właściciel korzystający z Panel Assistant lub kompilacja firmware oferująca root nie dowodzą, jak nowy panel włącza debugowanie.
+Obie sprawdzone fabryczne kompilacje firmware (`S9_Android_1.0.2` / `20240712` i `S9_Android_1.1.0` / `20251202`) zawierają standardowego Androida 11 (`Launcher3QuickStep` i standardowe ustawienia, bez trybu kiosku narzuconego przez producenta) i **automatycznie uruchamiają sieciowe ADB na porcie TCP 5555 przy każdym rozruchu**. Podłącz panel do Wi-Fi lub Ethernetu, odczytaj jego adres IP w ustawieniach Androida i podaj `<ip>:5555` w Panel Assistant.
 
-**Procedura początkowego debugowania USB również nie jest ustalona.** Poproś dostawcę o instrukcje debugowania dla dokładnego firmware i potwierdzenie portu USB do danych. Jeśli udostępnia debugowanie USB, użyj [instalatora USB](/pl/install/install-over-usb/); nie zakładaj, że port ładowania zapewnia ADB. Nie ma tu zweryfikowanej sekwencji menu fabrycznego.
-
-Sprawdzanie root wymaga już działającego połączenia ADB. Dostęp root i początkowy dostęp do debugowania to osobne kwestie.
+Jeśli wolisz połączenie USB, w standardowych ustawieniach Androida 11 przejdź do **Ustawienia → Informacje o tablecie → Numer kompilacji** (dotknij siedem razy), a następnie **System → Opcje programisty → Debugowanie USB**. Użyj przewodu obsługującego przesyłanie danych i [instalatora USB](/pl/install/install-over-usb/). Dostęp root i początkowy dostęp do debugowania to osobne kwestie. Jeśli panel się zawiesi, zobacz [Odzyskiwanie dostępu do zawieszonego panelu](/pl/hardware/guides/rescue-a-stuck-panel/).
 
 ## Sprzedawany również jako
 

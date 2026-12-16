@@ -20,9 +20,9 @@ Wenn die WebView aktuell ist, beschreibt der Abschnitt [Start und Wiederherstell
 
 ## HTTPS- und Let's-Encrypt-Zertifikatsfehler
 
-Wenn Home Assistant im Desktop-Browser über HTTPS lädt, ein Wandpanel dem Zertifikat aber nicht vertraut, prüfe die von deinem Reverse-Proxy ausgelieferte Let's-Encrypt-Zertifikatskette und vergleiche sie mit der Zeile `[tls-trust]` im `/diag`-Bericht des Panels.
+Wenn Home Assistant im Desktop-Browser über HTTPS lädt, ein Wandpanel dem Zertifikat aber nicht vertraut, prüfe, zu welchem Stammzertifikat die von deinem Reverse-Proxy ausgelieferte Let's-Encrypt-Zertifikatskette führt, und vergleiche es mit den unten aufgeführten Stammzertifikaten. In Panel Assistant 1.1 zeigt die Zeile `[tls-trust]` im `/diag`-Bericht des Panels, welchen davon das Panel vertraut.
 
-- **ISRG Root X1 (`6187b673.0`):** In allen archivierten vollständigen ROMs für Wandpanels im CA-Speicher des Android-Systems vorhanden. Übliche RSA-Zertifikatsketten von Let's Encrypt und ECDSA-Zertifikate mit der Standardkette bis X1 werden auf allen diesen Geräten ohne weitere Einrichtung als gültig erkannt.
+- **ISRG Root X1 (`6187b673.0`):** In allen archivierten vollständigen ROMs für Wandpanels im CA-Speicher des Android-Systems vorhanden. Übliche RSA-Zertifikatsketten von Let's Encrypt und ECDSA-Zertifikate mit der Standardkette bis X1 werden auf diesen Panels ohne weitere Einrichtung als gültig erkannt.
 - **ISRG Root X2 (`8794b4e3.0`):** In den archivierten vollständigen ROMs für Wandpanels nur bei Panels mit Android 14 (etwa Sunworld P76S01 und ZHICAI SMT1019) und bei Shelly Wall Display ab Firmware 2.8.5 im Systemspeicher vorhanden. In allen anderen archivierten Panels mit Android 8.1, 9, 10 oder 11 fehlt dieses Stammzertifikat.
 
 Wenn die TLS-Prüfung auf einem Panel ohne `ISRG Root X2` fehlschlägt, während Desktop-Browser das Zertifikat des Let's-Encrypt-Reverse-Proxys akzeptieren, prüfe, ob der Proxy eine reine ECDSA-Kette über `ISRG Root X2` ohne Quersignatur von `ISRG Root X1` ausliefert. Stelle den Reverse-Proxy oder ACME-Client auf die Standard-Zertifikatskette bis `ISRG Root X1` um. Dann kann jedes Panel die Kette prüfen, ohne die TLS-Prüfung abzuschwächen.
@@ -56,6 +56,10 @@ Wenn die Meldung sagt, dass das Installationsprogramm „mit einem unbekannten E
 ## Die Hardware des Panels fehlt in Home Assistant
 
 Wenn manche Entitäten erscheinen und andere nicht, liegt das meist am Hardwareprofil des Modells und nicht an einem Verbindungsproblem. Die [Hardwareseiten](/de/hardware/) beschreiben, was jedes Panel bereitstellt.
+
+## Das Panel zeigt einen schwarzen Bildschirm oder eine festhängende App
+
+Die meisten Wandpanels haben keine physischen Lautstärke- oder Ein/Aus-Tasten. Die üblichen Android-Wiederherstellungsanleitungen greifen deshalb nicht. [Ein festhängendes Panel wiederherstellen](/de/hardware/guides/rescue-a-stuck-panel/) beginnt mit elektrischer Sicherheit und Maßnahmen ohne Datenverlust und beschreibt anschließend die Wiederherstellungswege der Hersteller für die einzelnen Panels.
 
 ## Etwas anderes
 

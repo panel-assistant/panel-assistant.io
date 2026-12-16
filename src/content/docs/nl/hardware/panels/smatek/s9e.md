@@ -36,11 +36,9 @@ Een 10,1-inch **1920×1200** RK3566-inbouwpaneel, dezelfde SoC-familie als de TP
 
 ## Eerste toegang voor foutopsporing
 
-**Netwerk-ADB op TCP-poort 5555 zonder computer: niet vastgesteld.** Een eigenaar die Panel Assistant draait of een firmwarebuild die root biedt, bewijst niet hoe een nieuw paneel foutopsporing inschakelt.
+Beide onderzochte fabrieksbuilds (`S9_Android_1.0.2` / `20240712` en `S9_Android_1.1.0` / `20251202`) leveren standaard-Android 11 (`Launcher3QuickStep` en de standaardinstellingen, zonder kioskvergrendeling van de fabrikant) en schakelen **bij elke start automatisch netwerk-ADB op TCP-poort 5555 in**. Verbind het paneel met wifi of ethernet, lees het IP-adres af in de Android-instellingen en voer `<ip>:5555` in bij Panel Assistant.
 
-**Ook de eerste USB-foutopsporingsprocedure is niet vastgesteld.** Vraag de leverancier om foutopsporingsinstructies voor jouw exacte firmware en bevestiging van een USB-datapoort. Als deze USB-foutopsporing biedt, gebruik dan het [USB-installatieprogramma](/nl/install/install-over-usb/); neem niet aan dat een laadpoort ADB biedt. Hier is geen geverifieerde fabrieksmenureeks beschikbaar.
-
-Rootcontroles vereisen een al werkende ADB-verbinding. Roottoegang en eerste toegang voor foutopsporing zijn afzonderlijke vragen.
+Gebruik je liever USB, dan werkt ook de standaardroute van Android 11. Open **Instellingen → Over tablet → Buildnummer**, tik zeven keer op het buildnummer en zet **USB-foutopsporing** aan onder **Systeem → Ontwikkelaarsopties**. Gebruik een USB-datakabel en het [USB-installatieprogramma](/nl/install/install-over-usb/). Roottoegang staat los van de eerste toegang voor foutopsporing. Loopt het paneel vast, zie dan [Een vastgelopen paneel herstellen](/nl/hardware/guides/rescue-a-stuck-panel/).
 
 ## Ook verkocht als
 

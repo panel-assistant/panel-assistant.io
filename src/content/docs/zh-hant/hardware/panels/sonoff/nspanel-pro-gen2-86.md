@@ -51,6 +51,12 @@ sidebar:
 
 Sonoff 將 NSPanel Pro Gen2 86 定位為適用於歐規 86 mm 壁盒的新面板，有黑色（NSPanel86PB-Relay）和白色（NSPanel86PW-Relay）。相較 86P，Gen2 仍在同一平台上運作，硬體改用了兩個繼電器、較新的 Zigbee 無線電和 Rockchip 的 RK3326-S 晶片款式。從取得 root、更新 WebView 到使用 Zigbee 閘道器，可以先查閱[系列頁面](/zh-hant/hardware/panels/sonoff/)的共通說明。如果發現 Gen2 有不一樣的表現，歡迎回報。
 
+## 初次啟用偵錯存取
+
+經檢查的國際版韌體（`4.8.0` 至 `4.9.6`）採用與[執行 4.x 韌體的第一代 86P 和 120P](/zh-hant/hardware/panels/sonoff/#gaining-adb-and-root-access)相同的 eWeLink 開發人員模式啟用流程。開啟開發人員模式時，面板會啟用 **TCP 5555 連接埠上的網路 ADB** 和 USB 偵錯，將開關狀態儲存到 Rockchip 的 `vendor_storage`，並在每次重新啟動後重新套用。
+
+實機驗證仍來自使用 `4.6.0` 和 `4.7.0` 的擁有者回報。`4.8.0` 至 `4.9.6` 的行為已透過檢查韌體確認，尚未在測試台上以實機驗證。面板卡住時，請參閱[復原卡住的面板](/zh-hant/hardware/guides/rescue-a-stuck-panel/)。
+
 <a id="also-sold-as"></a>
 
 ## 其他名稱

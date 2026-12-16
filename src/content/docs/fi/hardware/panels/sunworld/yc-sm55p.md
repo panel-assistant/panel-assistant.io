@@ -46,6 +46,14 @@ sourceCommit: f48cae37b1569e09b02fb20336a54a662dfcbac6
 
 Omistaja raportoi kojelaudan perustason yhteensopivuudesta Generic-profiililla. Yksittäisten ohjainten ja anturien tulokset on eritelty alla. Kyseessä ei ole laitteiston penkkitesti eikä väite kaikkien laiteohjelmistoversioiden toiminnasta.
 
+<a id="initial-debugging-access"></a>
+
+## Virheenkorjausyhteyden ensimmäinen käyttöönotto
+
+Tutkitussa Android 14 -koontiversiossa (`P76S01-A14-55P-MIPI-720x1280-20260722-V0.02`) paneelissa on vakio-Android 14 (`Launcher3QuickStep` ja Androidin oma Asetukset-sovellus ilman valmistajan kioskilukitusta). **Sekä USB-virheenkorjaus että verkko-ADB TCP-portissa 5555 ovat heti käytössä.** Yhdistä paneeli Wi-Fi- tai Ethernet-verkkoon, katso sen IP-osoite asetuksista ja anna Panel Assistantille osoite `<ip>:5555`. Voit myös kytkeä tiedonsiirtoa tukevan USB-kaapelin ja käyttää [USB-asennusohjelmaa](/fi/install/install-over-usb/). Käytettävissä on myös Android 14:n tavallinen valikkopolku **Asetukset → Tietoja tabletista → Koontiversion numero** (napauta seitsemän kertaa) → **Järjestelmä → Kehittäjäasetukset**.
+
+Myynti-ilmoituksissa tarjotaan myös Android 11- ja 13-versioita, joiden laiteohjelmistoa ei ole varmennettu. Tarkista ennen tilaamista, minkä Android-version ostat. Jos paneeli jumittuu, katso [Jumittuneen paneelin palauttaminen](/fi/hardware/guides/rescue-a-stuck-panel/).
+
 <a id="published-specifications"></a>
 
 ## Julkaistut tekniset tiedot

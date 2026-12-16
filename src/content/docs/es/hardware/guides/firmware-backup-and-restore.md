@@ -7,7 +7,7 @@ sidebar:
   order: 3
 ---
 
-El Tuya TPA10 y el Electron WF1589T no ofrecen la combinación habitual de botones de volumen y encendido para la recuperación de Android. Por tanto, las guías estándar que empiezan por «mantén pulsados Bajar volumen y Encendido» no se aplican: estos paneles utilizan el protocolo Loader de Rockchip.
+El Tuya TPA10 y el Electron WF1589T no ofrecen la combinación habitual de botones de volumen y encendido para la recuperación de Android. Por tanto, las guías estándar que empiezan por «mantén pulsados Bajar volumen y Encendido» no se aplican: estos paneles utilizan el protocolo Loader de Rockchip. Si el panel se queda con la pantalla en negro, una aplicación bloqueada o en un bucle de arranque, consulta primero [Recuperar un panel bloqueado](/es/hardware/guides/rescue-a-stuck-panel/) antes de trabajar con las particiones.
 
 La copia de una partición es de solo lectura, pero puede ser grande. Se realiza por la red sin cambiar de modo, necesita root y guarda temporalmente cada imagen en el almacenamiento compartido del panel ([Hacer la copia ahora](#hacer-la-copia-ahora)). Antes de empezar, confirma que el panel tiene espacio libre suficiente para su partición más grande. La restauración es más compleja, necesita un cable USB y un portátil, y sigue siendo experimental hasta que se haya demostrado una recuperación de principio a fin en una unidad de repuesto.
 

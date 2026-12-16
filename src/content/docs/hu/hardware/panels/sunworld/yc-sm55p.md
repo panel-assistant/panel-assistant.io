@@ -45,6 +45,14 @@ ownerReports:
 
 Egy tulajdonos az irányítópult alapvető működéséről számolt be a Generic profillal. Az egyes vezérlők és érzékelők eredményei külön szerepelnek alább. A beszámoló egyetlen eszközről készült, műszeres vizsgálat nélkül, és nem terjed ki minden firmware-verzióra.
 
+<a id="initial-debugging-access"></a>
+
+## Kezdeti hibakeresési hozzáférés
+
+A vizsgált Android 14-es builden (`P76S01-A14-55P-MIPI-720x1280-20260722-V0.02`) gyári Android 14 fut (`Launcher3QuickStep` és a gyári Beállítások alkalmazás, gyártói kioszkkorlátozás nélkül). **Az USB-hibakeresés és a hálózati ADB az 5555-ös TCP-porton már gyárilag be van kapcsolva.** Csatlakoztasd a panelt Wi-Fi- vagy Ethernet-hálózathoz, nézd meg az IP-címét a beállításokban, és add meg a Panel Assistantnak a `<ip>:5555` címet. Adatátvitelre alkalmas USB-kábelt is csatlakoztathatsz az [USB-telepítő](/hu/install/install-over-usb/) használatához. Az Android 14 szabványos **Beállítások → A táblagépről → Buildszám** (koppints hétszer) → **Rendszer → Fejlesztői beállítások** útvonala is elérhető.
+
+Az eladók Android 11-es vagy 13-as változatokat is hirdetnek. Ezeket firmware alapján nem ellenőriztük, ezért rendelés előtt ellenőrizd, melyik Android-verziót vásárolod. Ha elakad a panel, lásd az [Elakadt panel helyreállítása](/hu/hardware/guides/rescue-a-stuck-panel/) útmutatót.
+
 <a id="published-specifications"></a>
 
 ## Közzétett műszaki adatok

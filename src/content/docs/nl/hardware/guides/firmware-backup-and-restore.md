@@ -6,7 +6,7 @@ sidebar:
   order: 3
 ---
 
-De Tuya TPA10 en Electron WF1589T hebben niet de gebruikelijke Android-toetscombinatie voor herstel met de volume- en aan-uitknop. Instructies die beginnen met ‘houd Volume omlaag en de aan-uitknop ingedrukt’ zijn hier daarom niet bruikbaar. Deze panelen gebruiken het Loader-protocol van Rockchip.
+De Tuya TPA10 en Electron WF1589T hebben niet de gebruikelijke Android-toetscombinatie voor herstel met de volume- en aan-uitknop. Instructies die beginnen met ‘houd Volume omlaag en de aan-uitknop ingedrukt’ zijn hier daarom niet bruikbaar. Deze panelen gebruiken het Loader-protocol van Rockchip. Als je paneel een zwart scherm toont, in een vastgelopen app blijft hangen of steeds opnieuw opstart, volg dan eerst [Een vastgelopen paneel herstellen](/nl/hardware/guides/rescue-a-stuck-panel/) voordat je met afzonderlijke partities werkt.
 
 Een partitieback-up leest alleen gegevens en kan groot zijn. Je maakt de back-up via het netwerk zonder van modus te wisselen. Daarvoor heb je roottoegang nodig. Elk image komt tijdelijk op de gedeelde opslag van het paneel te staan. Zie [Nu een back-up maken](#back-up-now). Controleer vooraf of er op het paneel genoeg vrije ruimte is voor de grootste partitie. Herstellen vraagt meer stappen en vereist een USB-kabel en een laptop. Het blijft experimenteel totdat een volledig herstel op een reservepaneel is aangetoond.
 

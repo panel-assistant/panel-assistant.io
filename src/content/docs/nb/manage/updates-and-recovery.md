@@ -41,6 +41,8 @@ Ta en egen sikkerhetskopi før en endring du er usikker på. Åpne **Installer**
 
 Hvis et dashbord ikke lastes inn etter en oppdatering, skyldes det som regel systemets WebView eller selve dashbordet. Panelet har sin egen fremgangsmåte for [oppstart og gjenoppretting](/nb/manage/built-in-renderer/#startup-and-recovery) i en slik situasjon. Se [Feilsøking](/nb/manage/troubleshooting/) for vanlige årsaker.
 
+Hvis et veggpanel uten knapper har stoppet på en svart skjerm, i en startapp som har låst seg eller i en oppstartssløyfe, begynn med [Få i gang et panel som har låst seg](/nb/hardware/guides/rescue-a-stuck-panel/). Der finner du sikkerhetssjekker, gjenoppretting uten sletting av data og produsentens gjenopprettingsmetode for hvert panel.
+
 Gjenoppretting av systemet under appen er en annen sak. Panel Assistant endrer aldri fastvaren på panelet. På noen rootede paneler kan du sikkerhetskopiere og gjenopprette fastvarepartisjonene manuelt. Se [Sikkerhetskopiering og gjenoppretting av fastvare](/nb/hardware/guides/firmware-backup-and-restore/).
 
 :::danger

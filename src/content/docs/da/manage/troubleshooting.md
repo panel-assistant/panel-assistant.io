@@ -21,7 +21,7 @@ Hvis WebView er opdateret, beskriver afsnittet om [opstart og gendannelse](/da/m
 
 ## HTTPS og certifikatfejl med Let's Encrypt
 
-Hvis Home Assistant kan indlæses over HTTPS i browseren på din computer, men vægpanelet ikke stoler på certifikatet, skal du sammenligne den Let's Encrypt-certifikatkæde, din reverse proxy sender, med linjen `[tls-trust]` i panelets `/diag`-rapport.
+Hvis Home Assistant kan indlæses over HTTPS i browseren på din computer, men vægpanelet ikke stoler på certifikatet, så tjek, hvilken Let's Encrypt-kæde til et rodcertifikat din reverse proxy sender, og sammenlign den med rodcertifikaterne nedenfor. I Panel Assistant 1.1 viser linjen `[tls-trust]` i panelets `/diag`-rapport, hvilke af dem panelet stoler på.
 
 - **ISRG Root X1 (`6187b673.0`).** Findes i Androids rodcertifikatlager på alle de vægpaneler, der er arkiveret komplette ROM'er for. Almindelige Let's Encrypt RSA-kæder og standard-ECDSA-certifikater med kæde til X1 valideres på panelerne uden ændringer.
 - **ISRG Root X2 (`8794b4e3.0`).** Blandt vægpanelerne med arkiverede komplette ROM'er findes det kun i rodcertifikatlageret på Android 14-paneler (fx Sunworld P76S01 og ZHICAI SMT1019) og i Shelly Wall Display-firmware 2.8.5 og nyere. Det mangler på alle andre arkiverede Android 8.1-, 9-, 10- og 11-paneler.
@@ -71,6 +71,12 @@ Hvis meddelelsen siger, at installationsprogrammet »stoppede med et ukendt resu
 ## Panelets hardware vises ikke i Home Assistant
 
 Hvis nogle entiteter vises, mens andre mangler, skyldes det som regel modellens hardwareprofil. Se på [hardwaresiderne](/da/hardware/), hvilke funktioner de enkelte paneler stiller til rådighed.
+
+<a id="the-panel-is-stuck-on-a-black-screen-or-frozen-app"></a>
+
+## Panelet sidder fast med sort skærm eller en frosset app
+
+De fleste vægpaneler har ingen fysiske lydstyrke- eller tænd/sluk-knapper. De sædvanlige råd om Android-gendannelse gælder derfor ikke. [Få et fastlåst panel i gang igen](/da/hardware/guides/rescue-a-stuck-panel/) gennemgår først elsikkerhed og løsninger, der bevarer data, og viser derefter producentens gendannelsesmetode for hvert panel.
 
 <a id="something-else"></a>
 

@@ -41,6 +41,8 @@ Ha nem vagy biztos egy módosítás hatásában, készíts kézzel biztonsági m
 
 Ha egy irányítópult a frissítés után nem töltődik be, a hiba oka általában a rendszer WebView-ja vagy maga az irányítópult. A panel ilyenkor a saját [indítási és helyreállítási eljárását](/hu/manage/built-in-renderer/#startup-and-recovery) követi. A gyakoribb okokat a [Hibaelhárítás](/hu/manage/troubleshooting/) oldalon találod.
 
+Ha egy gomb nélküli falipanel képernyője elsötétült, lefagyott az indítóalkalmazása vagy a panel újraindítási ciklusba került, kezdd az [Elakadt panel helyreállítása](/hu/hardware/guides/rescue-a-stuck-panel/) útmutatóval. Ez ismerteti a biztonsági ellenőrzéseket, az adatvesztés nélküli helyreállítást és az egyes panelek gyártói eljárását.
+
 Az alkalmazásnál mélyebb szintű helyreállítás külön művelet. A Panel Assistant soha nem módosítja a panel firmware-ét, de egyes rootolt paneleken kézzel menthetők és visszaállíthatók a firmware-partíciók. A lépéseket a [firmware mentésének és visszaállításának útmutatója](/hu/hardware/guides/firmware-backup-and-restore/) ismerteti.
 
 :::danger

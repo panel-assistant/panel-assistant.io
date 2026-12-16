@@ -21,7 +21,7 @@ description: 壁掛面板的常見問題，以及遇到問題時該從哪裡查�
 
 ## HTTPS 與 Let's Encrypt 憑證錯誤
 
-如果桌面瀏覽器能透過 HTTPS 加載 Home Assistant，壁掛面板卻報告憑證不受信任，請檢查反向代理提供的 Let's Encrypt 根憑證鏈，並與面板 `/diag` 報告中的 `[tls-trust]` 一行比較：
+如果桌面瀏覽器能透過 HTTPS 載入 Home Assistant，壁掛面板卻顯示憑證不受信任，請檢查反向代理提供的 Let's Encrypt 根憑證鏈，並與下列根憑證比對。在 Panel Assistant 1.1 中，面板 `/diag` 報告的 `[tls-trust]` 一行會顯示面板信任其中哪些根憑證。
 
 - **ISRG Root X1（`6187b673.0`）：** 所有已歸檔完整 ROM 的壁掛面板均在 Android 系統 CA 信任庫中包含此根憑證。標準的 Let's Encrypt RSA 憑證鏈和預設連結至 X1 的 ECDSA 憑證在這些面板上開箱即可透過驗證。
 - **ISRG Root X2（`8794b4e3.0`）：** 在已歸檔完整 ROM 的壁掛面板中，只有 Android 14 面板（如 Sunworld P76S01 和 ZHICAI SMT1019）以及使用 2.8.5 或更新韌體的 Shelly Wall Display 的系統信任庫包含此根憑證。其他已歸檔的 Android 8.1、9、10 和 11 面板均不包含它。
@@ -71,6 +71,10 @@ Home Assistant 停止網路安裝時，訊息會說明安裝進行到哪個步�
 ## Home Assistant 缺少面板的硬體實體
 
 如果有些實體看得到、有些看不到，通常和該機型的硬體設定檔有關。[硬體頁面](/zh-hant/hardware/)列出各面板會提供哪些實體。
+
+## 面板卡在黑畫面或無回應的應用程式
+
+多數壁掛面板沒有實體音量鍵或電源鍵，因此一般 Android 復原建議並不適用。[復原卡住的面板](/zh-hant/hardware/guides/rescue-a-stuck-panel/)先說明用電安全和不清除資料的修復方式，再列出各面板的原廠復原方式。
 
 <a id="something-else"></a>
 

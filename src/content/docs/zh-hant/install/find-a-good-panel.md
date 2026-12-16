@@ -31,12 +31,16 @@ sourceCommit: 4c4363fb17bb354237170a8254b0b35ef2cf5a01
 
 ### 可用原廠韌體完成設定，且已有操作步驟
 
-| 面板                                                                                                                                    | 支援程度 | 購買前先確認                                                                                                                                 |
-| --------------------------------------------------------------------------------------------------------------------------------------- | -------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
-| [Sonoff NSPanel Pro 86P](/zh-hant/hardware/panels/sonoff/nspanel-pro-86p/) 和 [120P](/zh-hant/hardware/panels/sonoff/nspanel-pro-120p/) | 完整支援 | 1.4 版起，韌體已從設定中移除開發人員模式。[版本對照表](/zh-hant/hardware/panels/sonoff/#firmware-quirks-by-version)說明各版本允許的操作。    |
-| [Tuya TPA10](/zh-hant/hardware/panels/tuya/tpa10/)                                                                                      | 完整支援 | 偵錯存取和瀏覽器引擎都取決於韌體版本。硬體頁面列出擁有者回報的版本。                                                                         |
-| [Shelly Wall Display X2i](/zh-hant/hardware/panels/shelly/wall-display-x2i/)                                                            | 完整支援 | 能否解鎖開發人員模式[取決於韌體](/zh-hant/hardware/panels/shelly/wall-display-x2i/#unlocking-developer-mode)。                               |
-| [Meta Portal 10 吋（第 2 代）](/zh-hant/hardware/panels/meta/portal-10-gen2/)                                                           | 初步支援 | 必須保持登入 Meta 帳號，且每次重新啟動後都得再次開啟偵錯。請閱讀[購買前須知](/zh-hant/hardware/panels/meta/portal-10-gen2/#before-you-buy)。 |
+| 面板                                                                                                                                    | 支援程度       | 購買前先確認                                                                                                                                       |
+| --------------------------------------------------------------------------------------------------------------------------------------- | -------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [Sonoff NSPanel Pro 86P](/zh-hant/hardware/panels/sonoff/nspanel-pro-86p/) 和 [120P](/zh-hant/hardware/panels/sonoff/nspanel-pro-120p/) | 完整支援       | 1.4 版起，韌體已從設定中移除開發人員模式。[版本對照表](/zh-hant/hardware/panels/sonoff/#firmware-quirks-by-version)說明各版本允許的操作。          |
+| [Tuya TPA10](/zh-hant/hardware/panels/tuya/tpa10/)                                                                                      | 完整支援       | 偵錯存取和瀏覽器引擎都取決於韌體版本。硬體頁面列出擁有者回報的版本。                                                                               |
+| [Shelly Wall Display X2i](/zh-hant/hardware/panels/shelly/wall-display-x2i/)                                                            | 完整支援       | 能否解鎖開發人員模式[取決於韌體](/zh-hant/hardware/panels/shelly/wall-display-x2i/#unlocking-developer-mode)。                                     |
+| [Meta Portal 10 吋（第 2 代）](/zh-hant/hardware/panels/meta/portal-10-gen2/)                                                           | 初步支援       | 必須保持登入 Meta 帳號，且每次重新啟動後都得再次開啟偵錯。請閱讀[購買前須知](/zh-hant/hardware/panels/meta/portal-10-gen2/#before-you-buy)。       |
+| [Smatek S9E](/zh-hant/hardware/panels/smatek/s9e/)                                                                                      | 經社群測試     | 檢查過的兩個組建都會在開機時啟用 5555 連接埠上的網路偵錯。請確認要買哪種供電版本（市電或 PoE/DC）。                                                |
+| [Electron WF2489T](/zh-hant/hardware/panels/electron/wf2489t/)，也以 Apolosign WF2489T 和 ZHICAI SMT1019 販售                           | 經社群測試     | 原廠 V1.0A 可使用 Android 14 的標準開發人員選項，供應商 V2.0 則在開機時啟用 USB 偵錯和 5555 連接埠上的網路偵錯。原廠與供應商組建的 root 權限不同。 |
+| [Sunworld YC-SM55P](/zh-hant/hardware/panels/sunworld/yc-sm55p/)                                                                        | 經社群測試     | 經檢查的 Android 14 組建在開機時就啟用 USB 偵錯和 5555 連接埠上的網路偵錯，但商品頁也提供 Android 11 或 13。購買前請確認版本。                     |
+| [Sonoff NSPanel Pro Gen2 86](/zh-hant/hardware/panels/sonoff/nspanel-pro-gen2-86/)                                                      | 僅有擁有者回報 | 檢查過的 4.8.0 至 4.9.6 韌體使用相同的 eWeLink 開發人員模式啟用流程。實機回報仍只來自兩台裝置，韌體分別為 4.6.0 和 4.7.0。                         |
 
 <a id="running-but-the-first-step-is-not-yet-recorded"></a>
 
@@ -44,16 +48,12 @@ sourceCommit: 4c4363fb17bb354237170a8254b0b35ef2cf5a01
 
 請詢問賣家如何在面板隨附的韌體上開啟 USB 偵錯，並確認 USB 連接埠可以傳輸資料。
 
-| 面板                                                                                                          | 支援程度       | 購買前先確認                                                                                |
-| ------------------------------------------------------------------------------------------------------------- | -------------- | ------------------------------------------------------------------------------------------- |
-| [Electron WF1589T](/zh-hant/hardware/panels/electron/wf1589t/)                                                | 完整支援       | 如何開啟偵錯。後續步驟都有記錄。                                                            |
-| [Electron WF2489T](/zh-hant/hardware/panels/electron/wf2489t/)，也以 Apolosign WF2489T 和 ZHICAI SMT1019 販售 | 經社群測試     | 如何開啟偵錯。                                                                              |
-| [Electron SMT156](/zh-hant/hardware/panels/electron/smt156/)                                                  | 經社群測試     | 如何開啟偵錯。                                                                              |
-| [Smatek S9E](/zh-hant/hardware/panels/smatek/s9e/)                                                            | 經社群測試     | 如何開啟偵錯，以及你買的是哪種供電版本。                                                    |
-| [Portworld YC-SM10P](/zh-hant/hardware/panels/portworld/yc-sm10p/)，也以 Sunworld YC-SM10P 販售               | 經社群測試     | 同名產品有兩個版本。回報的是採用 RK3566 並執行 Android 11 的版本。                          |
-| [Sunworld YC-SM55P](/zh-hant/hardware/panels/sunworld/yc-sm55p/)                                              | 經社群測試     | 回報來自一台執行 Android 14 的裝置，但商品頁提供 Android 11 或 13。購買前先確認是哪個版本。 |
-| [Sonoff NSPanel Pro Gen2 86](/zh-hant/hardware/panels/sonoff/nspanel-pro-gen2-86/)                            | 僅有擁有者回報 | 一位擁有者回報了兩台裝置，韌體分別為 4.6.0 和 4.7.0。                                       |
-| [Electron SMT97T](/zh-hant/hardware/panels/electron/smt97t/)                                                  | 僅有擁有者回報 | 一位擁有者的回報。                                                                          |
+| 面板                                                                                            | 支援程度       | 購買前先確認                                                       |
+| ----------------------------------------------------------------------------------------------- | -------------- | ------------------------------------------------------------------ |
+| [Electron WF1589T](/zh-hant/hardware/panels/electron/wf1589t/)                                  | 完整支援       | 如何開啟偵錯。後續步驟都有記錄。                                   |
+| [Electron SMT156](/zh-hant/hardware/panels/electron/smt156/)                                    | 經社群測試     | 如何開啟偵錯。                                                     |
+| [Portworld YC-SM10P](/zh-hant/hardware/panels/portworld/yc-sm10p/)，也以 Sunworld YC-SM10P 販售 | 經社群測試     | 同名產品有兩個版本。回報的是採用 RK3566 並執行 Android 11 的版本。 |
+| [Electron SMT97T](/zh-hant/hardware/panels/electron/smt97t/)                                    | 僅有擁有者回報 | 一位擁有者的回報。                                                 |
 
 <a id="where-you-live"></a>
 

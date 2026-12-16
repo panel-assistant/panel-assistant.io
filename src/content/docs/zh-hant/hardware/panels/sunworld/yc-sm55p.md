@@ -45,6 +45,12 @@ ownerReports:
 
 一位擁有者回報，在使用 Generic 設定檔時具備基本的儀表板相容性。各項控制及感測器的結果分列於下方。這些結果來自擁有者回報，未經實機檢測，也不代表所有韌體版本。
 
+## 初次啟用偵錯存取
+
+經檢查的 Android 14 組建（`P76S01-A14-55P-MIPI-720x1280-20260722-V0.02`）採用原版 Android 14（包括 `Launcher3QuickStep` 和原版設定，沒有廠商的專用終端鎖定限制），**USB 偵錯和 TCP 5555 連接埠上的網路 ADB 預設啟用**。將面板連上 Wi-Fi 或乙太網路，在設定中查看 IP 位址，並讓 Panel Assistant 連線至 `<ip>:5555`。也可接上可傳輸資料的 USB 線，再使用 [USB 安裝程式](/zh-hant/install/install-over-usb/)。若要用 Android 14 的標準方式進入開發人員選項，請在**設定 → 關於平板電腦 → 版本號碼**連點七次，再前往**系統 → 開發人員選項**。
+
+賣家也列出 Android 11 與 13 機型，這些版本尚未經韌體檢查驗證。下單前請先確認要購買哪個 Android 版本。面板卡住時，請參閱[復原卡住的面板](/zh-hant/hardware/guides/rescue-a-stuck-panel/)。
+
 <a id="published-specifications"></a>
 
 ## 公開規格

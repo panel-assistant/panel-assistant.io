@@ -54,6 +54,12 @@ Sonoff comercializa el NSPanel Pro Gen2 86 como un nuevo panel para la caja de p
 
 <a id="also-sold-as"></a>
 
+## Acceso inicial de depuración
+
+El firmware internacional examinado (de `4.8.0` a `4.9.6`) usa el mismo procedimiento de eWeLink para activar el modo desarrollador que los [86P y 120P originales con firmware 4.x](/es/hardware/panels/sonoff/#gaining-adb-and-root-access). Al activar el modo desarrollador, se habilitan **ADB por red en el puerto TCP 5555** y la depuración por USB. El ajuste se guarda en `vendor_storage` de Rockchip y vuelve a aplicarse en cada reinicio.
+
+La verificación en hardware real sigue limitada a los informes de propietarios sobre las versiones `4.6.0` y `4.7.0`. El comportamiento de las versiones de `4.8.0` a `4.9.6` se ha comprobado mediante el análisis del firmware, sin pruebas en un dispositivo. Si el panel se bloquea, consulta [Recuperar un panel bloqueado](/es/hardware/guides/rescue-a-stuck-panel/).
+
 ## También se vende como
 
 NSPanel Pro Gen2, NSPanel86PB-Relay, NSPanel86PW-Relay, NSPanel Pro Gen2 dual-channel relay smart home control panel, 86 type.

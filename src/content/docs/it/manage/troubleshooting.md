@@ -24,9 +24,9 @@ In parte dipende dal pannello e in parte dalla plancia. [Prestazioni](/it/manage
 
 ## Errori dei certificati HTTPS e Let’s Encrypt
 
-Se Home Assistant si apre tramite HTTPS in un browser per computer ma un pannello a parete segnala un certificato non attendibile, controlla quale catena di Let’s Encrypt serve il reverse proxy e confrontala con la riga `[tls-trust]` del rapporto `/diag` del pannello:
+Se Home Assistant si apre tramite HTTPS in un browser per computer ma un pannello a parete segnala un certificato non attendibile, controlla quale catena di Let’s Encrypt serve il reverse proxy e confrontala con le radici qui sotto. In Panel Assistant 1.1, la riga `[tls-trust]` del rapporto `/diag` mostra quali di queste radici sono attendibili per il pannello.
 
-- **ISRG Root X1 (`6187b673.0`):** è presente nell’archivio CA di sistema Android di tutti i pannelli a parete con ROM completa archiviata. Le catene RSA standard di Let’s Encrypt e i certificati ECDSA predefiniti con catena X1 si convalidano senza configurazione su tutti i pannelli.
+- **ISRG Root X1 (`6187b673.0`):** è presente nell’archivio CA di sistema Android di tutti i pannelli a parete con ROM completa archiviata. Le catene RSA standard di Let’s Encrypt e i certificati ECDSA predefiniti con catena X1 si convalidano senza configurazione su questi pannelli.
 - **ISRG Root X2 (`8794b4e3.0`):** tra i pannelli a parete con ROM completa archiviata, è presente nell’archivio di sistema solo sui pannelli Android 14 (come Sunworld P76S01 e ZHICAI SMT1019) e sugli Shelly Wall Display con firmware 2.8.5 e successivi. È assente su tutti gli altri pannelli archiviati con Android 8.1, 9, 10 e 11.
 
 Se un pannello privo di `ISRG Root X2` non riesce a convalidare via TLS un reverse proxy con Let’s Encrypt, mentre i browser per computer ci riescono, verifica se il proxy serve una catena solo ECDSA di `ISRG Root X2` senza la firma incrociata di `ISRG Root X1`. Configura il reverse proxy o il client ACME perché serva il certificato predefinito con catena `ISRG Root X1`, così tutti i pannelli potranno convalidare la catena senza indebolire la verifica TLS.
@@ -56,6 +56,10 @@ Se il messaggio dice che l’installatore si è "interrotto con un risultato non
 ## L'hardware del pannello non appare in Home Assistant
 
 Se alcune entità appaiono e altre no, di solito la causa è il profilo hardware del modello, anziché un problema di connessione. Le [pagine hardware](/it/hardware/) indicano cosa espone ciascun pannello.
+
+## Il pannello è bloccato su uno schermo nero o un’app che non risponde
+
+La maggior parte dei pannelli da parete è priva di tasti fisici di volume o accensione, quindi le procedure standard per il ripristino di Android non si applicano. [Recuperare un pannello bloccato](/it/hardware/guides/rescue-a-stuck-panel/) parte dalla sicurezza elettrica e dai rimedi che preservano i dati, poi elenca le procedure di ripristino del produttore per ciascun pannello.
 
 ## Un altro problema
 

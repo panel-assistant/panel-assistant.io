@@ -46,6 +46,12 @@ sourceCommit: d4bc441d28602654b5d4238abf58e5892392d3e6
 
 Ein Besitzer meldete grundlegende Dashboard-Kompatibilität unter Generic. Die Ergebnisse zu einzelnen Bedienelementen und Sensoren stehen unten getrennt. Die Angaben stammen aus einem Besitzerbericht. Sie ersetzen keine Prüfung am Prüfstand und erlauben keine Aussage über alle Firmwareversionen.
 
+## Erster Debugging-Zugang
+
+Der untersuchte Build (`P76S01-A14-55P-MIPI-720x1280-20260722-V0.02`) enthält unverändertes Android 14 (`Launcher3QuickStep` und Android-Standardeinstellungen ohne Kiosksperre des Herstellers). **USB-Debugging und Netzwerk-ADB auf TCP-Port 5555 sind ab Werk aktiviert.** Verbinde das Panel mit WLAN oder Ethernet, lies seine IP-Adresse in den Einstellungen ab und gib in Panel Assistant `<ip>:5555` ein. Alternativ kannst du ein USB-Datenkabel anschließen und den [USB-Installer](/de/install/install-over-usb/) verwenden. Auch der Standardweg für Android 14 ist verfügbar. Öffne **Einstellungen → Über das Tablet → Build-Nummer**, tippe siebenmal darauf und öffne dann **System → Entwickleroptionen**.
+
+Händler bieten auch Varianten mit Android 11 oder 13 an, deren Firmware nicht geprüft wurde. Kläre daher vor der Bestellung, welche Android-Version du bekommst. Wenn das Panel festhängt, siehe [Ein festhängendes Panel wiederherstellen](/de/hardware/guides/rescue-a-stuck-panel/).
+
 ## Veröffentlichte technische Daten
 
 Ein AliExpress-Angebot mit Sunworld im Markenfeld beschreibt einen 5.5-Zoll-IPS-Bildschirm mit 1280 × 720, zwei Mikrofone, einen Lautsprecher mit 1 W Leistung, RJ45 und eine Stromversorgung mit 12 V DC oder über Ethernet. Laut Angebot hat das Panel keine Kamera. Im Titel steht außerdem RS485. Verkäufer bieten das Panel mit Android 11 oder 13 an. Der obige Besitzerbericht bezieht sich auf ein Gerät mit Android 14. Die technischen Daten stammen aus Verkäuferangaben im [Angebot](https://www.aliexpress.com/item/1005012430488902.html), das im November 2026 gelesen wurde. Für diese Daten liegen hier keine Messungen vor.

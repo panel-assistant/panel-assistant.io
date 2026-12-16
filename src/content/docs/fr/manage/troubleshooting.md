@@ -20,7 +20,7 @@ Si le WebView est à jour, la section [démarrage et récupération](/fr/manage/
 
 ## HTTPS et erreurs de certificat Let's Encrypt
 
-Si Home Assistant se charge en HTTPS sur un navigateur de bureau et que le panneau mural signale un certificat non approuvé, vérifiez quelle chaîne racine Let's Encrypt votre proxy inverse présente et comparez-la à la ligne `[tls-trust]` dans le rapport `/diag` du panneau.
+Si Home Assistant se charge en HTTPS sur un navigateur de bureau et que le panneau mural signale un certificat non approuvé, vérifiez quelle chaîne racine Let's Encrypt votre proxy inverse présente et comparez-la aux racines ci-dessous. Dans Panel Assistant 1.1, la ligne `[tls-trust]` du rapport `/diag` du panneau indique quelles racines le panneau approuve.
 
 - **ISRG Root X1 (`6187b673.0`).** Ce certificat est présent dans le magasin de certificats d’autorité Android de tous les panneaux muraux dont la ROM complète est archivée. Les chaînes RSA standard de Let's Encrypt et les certificats ECDSA par défaut dont la chaîne remonte à X1 sont validés d’emblée sur ces appareils.
 - **ISRG Root X2 (`8794b4e3.0`).** Parmi les panneaux muraux dont la ROM complète est archivée, ce certificat est présent dans le magasin du système uniquement sur les modèles Android 14 (comme Sunworld P76S01 et ZHICAI SMT1019) et sur le micrologiciel Shelly Wall Display à partir de la version 2.8.5. Il est absent de toutes les autres ROM archivées sous Android 8.1, 9, 10 et 11.
@@ -56,6 +56,10 @@ Si le message indique que l’installateur « s’est arrêté avec un résultat
 ## Le matériel du panneau n’apparaît pas dans Home Assistant
 
 Si certaines entités apparaissent et d’autres non, cela tient généralement au profil matériel du modèle plutôt qu’à un problème de connexion. Les [pages consacrées au matériel](/fr/hardware/) indiquent ce que chaque panneau expose.
+
+## Le panneau reste bloqué sur un écran noir ou une application figée
+
+La plupart des panneaux muraux sont dépourvus de boutons physiques de volume ou d’alimentation, ce qui rend les conseils de récupération Android standard inapplicables. Le guide [Récupérer un panneau bloqué](/fr/hardware/guides/rescue-a-stuck-panel/) commence par les précautions électriques et les solutions qui préservent les données, puis indique la procédure de récupération du fabricant pour chaque panneau.
 
 ## Autre problème
 

@@ -41,6 +41,8 @@ Jos olet epävarma muutoksesta, tee ensin oma varmuuskopio. Avaa paneelin verkko
 
 Jos kojelauta ei lataudu päivityksen jälkeen, syynä on yleensä järjestelmän WebView tai itse kojelauta. Paneelilla on näitä tilanteita varten oma [käynnistys- ja palautustoimintonsa](/fi/manage/built-in-renderer/#startup-and-recovery). [Vianmääritysohjeessa](/fi/manage/troubleshooting/) käydään läpi yleisimmät syyt.
 
+Jos painikkeettoman seinäpaneelin näyttö on musta, käynnistyssovellus jumittuu tai paneeli jää käynnistyssilmukkaan, aloita oppaasta [Jumittuneen paneelin palauttaminen](/fi/hardware/guides/rescue-a-stuck-panel/). Siinä käsitellään turvallisuustarkistukset, tiedot säilyttävä palautus ja paneelikohtaiset valmistajan palautusmenetelmät.
+
 Sovelluksen alapuolisten järjestelmäosien palautus on eri asia. Panel Assistant ei muuta paneelin laiteohjelmistoa. Joissakin rootatuissa paneeleissa laiteohjelmiston osiot voi varmuuskopioida ja palauttaa käsin. Katso [laiteohjelmiston varmuuskopiointi ja palautus](/fi/hardware/guides/firmware-backup-and-restore/).
 
 :::danger

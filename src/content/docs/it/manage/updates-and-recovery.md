@@ -40,6 +40,8 @@ Prima di una modifica di cui non sei sicuro, crea tu stesso un backup. Nell’in
 
 Una plancia che non si carica dopo un aggiornamento dipende solitamente dalla WebView di sistema o dalla plancia stessa e il pannello ha un proprio comportamento di [avvio e ripristino](/it/manage/built-in-renderer/#avvio-e-recupero) per questo caso. [Risoluzione dei problemi](/it/manage/troubleshooting/) descrive le cause abituali.
 
+Se un pannello da parete senza pulsanti è bloccato su uno schermo nero, un launcher che non risponde o un ciclo di riavvii, parti da [Recuperare un pannello bloccato](/it/hardware/guides/rescue-a-stuck-panel/), che descrive i controlli di sicurezza, i rimedi che preservano i dati e le procedure di ripristino del produttore per ciascun pannello.
+
 Il ripristino a un livello inferiore all'app è un'altra questione. Panel Assistant non interviene mai sul firmware di un pannello, ma su alcuni pannelli con root è possibile eseguire manualmente il backup e il ripristino delle partizioni del firmware, come descritto in [backup e ripristino del firmware](/it/hardware/guides/firmware-backup-and-restore/).
 
 :::danger

@@ -31,12 +31,16 @@ Panel Assistant 已在以下每款面板的原厂固件上运行过。这里按�
 
 ### 可用原厂固件设置，且已有步骤记录
 
-| 面板                                                                                                                                    | 支持级别 | 先核实什么                                                                                                                               |
-| --------------------------------------------------------------------------------------------------------------------------------------- | -------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
-| [Sonoff NSPanel Pro 86P](/zh-hans/hardware/panels/sonoff/nspanel-pro-86p/) 和 [120P](/zh-hans/hardware/panels/sonoff/nspanel-pro-120p/) | 完整支持 | 从固件 1.4 起，设置中移除了开发者模式。[固件版本表](/zh-hans/hardware/panels/sonoff/#各固件版本的特殊行为)列出了各版本允许进行哪些操作。 |
-| [Tuya TPA10](/zh-hans/hardware/panels/tuya/tpa10/)                                                                                      | 完整支持 | 调试访问和浏览器引擎都取决于固件版本。硬件页面列出了机主报告的版本。                                                                     |
-| [Shelly Wall Display X2i](/zh-hans/hardware/panels/shelly/wall-display-x2i/)                                                            | 完整支持 | 能否解锁开发者模式[取决于固件](/zh-hans/hardware/panels/shelly/wall-display-x2i/#unlocking-developer-mode)。                             |
-| [Meta Portal 10 英寸（第二代）](/zh-hans/hardware/panels/meta/portal-10-gen2/)                                                          | 初步支持 | 必须保持 Meta 账户登录，每次重启后还要重新开启调试。请参阅[购买前](/zh-hans/hardware/panels/meta/portal-10-gen2/#购买前)。               |
+| 面板                                                                                                                                    | 支持级别     | 先核实什么                                                                                                                                             |
+| --------------------------------------------------------------------------------------------------------------------------------------- | ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| [Sonoff NSPanel Pro 86P](/zh-hans/hardware/panels/sonoff/nspanel-pro-86p/) 和 [120P](/zh-hans/hardware/panels/sonoff/nspanel-pro-120p/) | 完整支持     | 从固件 1.4 起，设置中移除了开发者模式。[固件版本表](/zh-hans/hardware/panels/sonoff/#各固件版本的特殊行为)列出了各版本允许进行哪些操作。               |
+| [Tuya TPA10](/zh-hans/hardware/panels/tuya/tpa10/)                                                                                      | 完整支持     | 调试访问和浏览器引擎都取决于固件版本。硬件页面列出了机主报告的版本。                                                                                   |
+| [Shelly Wall Display X2i](/zh-hans/hardware/panels/shelly/wall-display-x2i/)                                                            | 完整支持     | 能否解锁开发者模式[取决于固件](/zh-hans/hardware/panels/shelly/wall-display-x2i/#unlocking-developer-mode)。                                           |
+| [Meta Portal 10 英寸（第二代）](/zh-hans/hardware/panels/meta/portal-10-gen2/)                                                          | 初步支持     | 必须保持 Meta 账户登录，每次重启后还要重新开启调试。请参阅[购买前](/zh-hans/hardware/panels/meta/portal-10-gen2/#购买前)。                             |
+| [Smatek S9E](/zh-hans/hardware/panels/smatek/s9e/)                                                                                      | 经社区测试   | 经检查的两个构建都在开机时开启 5555 端口上的网络调试。请确认要购买哪种供电版本（市电或 PoE/DC）。                                                      |
+| [Electron WF2489T](/zh-hans/hardware/panels/electron/wf2489t/)，也以 Apolosign WF2489T 和 ZHICAI SMT1019 的名称销售                     | 经社区测试   | 原厂 V1.0A 可使用 Android 14 的标准开发者选项，供应商 V2.0 则在开机时启用 USB 调试和 5555 端口上的网络调试。原厂和供应商的构建在 root 权限方面有差异。 |
+| [Sunworld YC-SM55P](/zh-hans/hardware/panels/sunworld/yc-sm55p/)                                                                        | 经社区测试   | 经检查的 Android 14 构建在开机时开启 USB 调试和 5555 端口上的网络调试，但商品页面也提供 Android 11 或 13。请确认所购版本。                             |
+| [Sonoff NSPanel Pro Gen2 86](/zh-hans/hardware/panels/sonoff/nspanel-pro-gen2-86/)                                                      | 仅有机主报告 | 经检查的 4.8.0 至 4.9.6 固件采用相同的 eWeLink 开发者模式启用流程。实机报告仍只涉及两台机主设备，固件分别为 4.6.0 和 4.7.0。                           |
 
 <a id="running-but-the-first-step-is-not-yet-recorded"></a>
 
@@ -44,16 +48,12 @@ Panel Assistant 已在以下每款面板的原厂固件上运行过。这里按�
 
 请向卖家确认如何在面板的原厂固件上开启 USB 调试，并确认 USB 接口支持数据传输。
 
-| 面板                                                                                                                | 支持级别     | 先核实什么                                                                                      |
-| ------------------------------------------------------------------------------------------------------------------- | ------------ | ----------------------------------------------------------------------------------------------- |
-| [Electron WF1589T](/zh-hans/hardware/panels/electron/wf1589t/)                                                      | 完整支持     | 如何开启调试。其余步骤均有记录。                                                                |
-| [Electron WF2489T](/zh-hans/hardware/panels/electron/wf2489t/)，也以 Apolosign WF2489T 和 ZHICAI SMT1019 的名称销售 | 经社区测试   | 如何开启调试。                                                                                  |
-| [Electron SMT156](/zh-hans/hardware/panels/electron/smt156/)                                                        | 经社区测试   | 如何开启调试。                                                                                  |
-| [Smatek S9E](/zh-hans/hardware/panels/smatek/s9e/)                                                                  | 经社区测试   | 如何开启调试，以及你买的是哪种供电版本。                                                        |
-| [Portworld YC-SM10P](/zh-hans/hardware/panels/portworld/yc-sm10p/)，也以 Sunworld YC-SM10P 的名称销售               | 经社区测试   | 同名产品有两个版本，机主报告针对搭载 RK3566 和 Android 11 的版本。                              |
-| [Sunworld YC-SM55P](/zh-hans/hardware/panels/sunworld/yc-sm55p/)                                                    | 经社区测试   | 报告来自一台运行 Android 14 的设备，但商品页面提供的是 Android 11 或 13。请确认实际购买的版本。 |
-| [Sonoff NSPanel Pro Gen2 86](/zh-hans/hardware/panels/sonoff/nspanel-pro-gen2-86/)                                  | 仅有机主报告 | 来自一位机主的报告，涉及两台设备，固件分别为 4.6.0 和 4.7.0。                                   |
-| [Electron SMT97T](/zh-hans/hardware/panels/electron/smt97t/)                                                        | 仅有机主报告 | 来自一位机主的报告。                                                                            |
+| 面板                                                                                                  | 支持级别     | 先核实什么                                                         |
+| ----------------------------------------------------------------------------------------------------- | ------------ | ------------------------------------------------------------------ |
+| [Electron WF1589T](/zh-hans/hardware/panels/electron/wf1589t/)                                        | 完整支持     | 如何开启调试。其余步骤均有记录。                                   |
+| [Electron SMT156](/zh-hans/hardware/panels/electron/smt156/)                                          | 经社区测试   | 如何开启调试。                                                     |
+| [Portworld YC-SM10P](/zh-hans/hardware/panels/portworld/yc-sm10p/)，也以 Sunworld YC-SM10P 的名称销售 | 经社区测试   | 同名产品有两个版本，机主报告针对搭载 RK3566 和 Android 11 的版本。 |
+| [Electron SMT97T](/zh-hans/hardware/panels/electron/smt97t/)                                          | 仅有机主报告 | 来自一位机主的报告。                                               |
 
 <a id="where-you-live"></a>
 

@@ -40,6 +40,8 @@ Erstelle vor einer Änderung, bei der du unsicher bist, selbst eine Sicherung. �
 
 Wenn ein Dashboard nach einem Update nicht lädt, liegt das meist an der System-WebView oder am Dashboard selbst. Das Panel hat dafür sein eigenes Verhalten für [Start und Wiederherstellung](/de/manage/built-in-renderer/#start-und-wiederherstellung). [Fehlerbehebung](/de/manage/troubleshooting/) beschreibt die üblichen Ursachen.
 
+Wenn ein Wandpanel ohne Tasten einen schwarzen Bildschirm zeigt, der Launcher festhängt oder das Panel in einer Startschleife steckt, beginne mit [Ein festhängendes Panel wiederherstellen](/de/hardware/guides/rescue-a-stuck-panel/). Dort findest du Sicherheitsprüfungen, Wiederherstellungsschritte ohne Datenverlust und das Verfahren des Herstellers für dein Panel.
+
 Die Wiederherstellung unterhalb der App-Ebene ist eine andere Sache. Panel Assistant rührt die Firmware eines Panels niemals an. Bei manchen gerooteten Panels lassen sich jedoch die Firmwarepartitionen von Hand sichern und wiederherstellen. Das ist unter [Firmware sichern und wiederherstellen](/de/hardware/guides/firmware-backup-and-restore/) dokumentiert.
 
 :::danger

@@ -51,6 +51,14 @@ sidebar:
 
 A Sonoff az európai 86 mm-es fali szerelődobozba szánt új panelként forgalmazza az NSPanel Pro Gen2 86-ot, fekete (NSPanel86PB-Relay) és fehér (NSPanel86PW-Relay) kivitelben. A 86P platformja megmaradt, de a köré épített hardver változott. Két relét, újabb Zigbee rádiót és a Rockchip lapka RK3326-S változatát kapta. Kiindulásként használd a [termékcsalád oldalát](/hu/hardware/panels/sonoff/), amely a közös tudnivalókat ismerteti a root hozzáféréstől és a WebView frissítésétől a Zigbee átjáróig. A Gen2-n tapasztalt eltéréseket érdemes jelezni.
 
+<a id="initial-debugging-access"></a>
+
+## Kezdeti hibakeresési hozzáférés
+
+A vizsgált nemzetközi firmware-verziókon (`4.8.0`–`4.9.6`) ugyanúgy kapcsolható be az eWeLink fejlesztői módja, mint az [eredeti 86P és 120P paneleken, 4.x firmware-rel](/hu/hardware/panels/sonoff/#gaining-adb-and-root-access). A fejlesztői mód bekapcsolása engedélyezi a **hálózati ADB-t az 5555-ös TCP-porton** és az USB-hibakeresést. A beállítás a Rockchip `vendor_storage` partíciójára kerül, és minden újraindításkor újra érvénybe lép.
+
+A működő készülékekről továbbra is tulajdonosi beszámolók igazolják a `4.6.0` és `4.7.0` verzió viselkedését. A `4.8.0`–`4.9.6` verziókon firmware-vizsgálat igazolta a működést, fizikai készüléken végzett teszt még nem. Ha elakad a panel, lásd az [Elakadt panel helyreállítása](/hu/hardware/guides/rescue-a-stuck-panel/) útmutatót.
+
 <a id="also-sold-as"></a>
 
 ## Ezeken a neveken is kapható

@@ -40,6 +40,8 @@ Antes de un cambio del que no estés seguro, haz una copia de seguridad. En la i
 
 Si un panel de control no se carga después de una actualización, el problema suele estar en el WebView del sistema o en el propio panel de control, y el panel tiene su propio comportamiento de [Inicio y recuperación](/es/manage/built-in-renderer/#inicio-y-recuperación) para esos casos. [Solución de problemas](/es/manage/troubleshooting/) explica las causas habituales.
 
+Si un panel de pared sin botones se queda con la pantalla en negro, el lanzador bloqueado o en un bucle de arranque, empieza por [Recuperar un panel bloqueado](/es/hardware/guides/rescue-a-stuck-panel/). La guía incluye comprobaciones de seguridad, métodos de recuperación que conservan los datos y el método de recuperación del fabricante para cada panel.
+
 La recuperación por debajo de la aplicación es otra cuestión. Panel Assistant nunca toca el firmware de un panel, pero en algunos paneles con acceso root se pueden hacer copias de seguridad de las particiones del firmware y restaurarlas manualmente; esto se documenta en [Copia de seguridad y restauración del firmware](/es/hardware/guides/firmware-backup-and-restore/).
 
 :::danger

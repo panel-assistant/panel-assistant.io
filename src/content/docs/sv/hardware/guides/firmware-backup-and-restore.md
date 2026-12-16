@@ -7,7 +7,7 @@ sidebar:
 sourceCommit: a604a8cfdca999d594084f39aedb89b953bb8edf
 ---
 
-Tuya TPA10 och Electron WF1589T saknar den vanliga kombinationen av volymknapp och strömknapp för återställning i Android. Vanliga guider som börjar med att hålla ned volymsänkning och ström gäller därför inte. Panelerna använder i stället Rockchips Loader-protokoll.
+Tuya TPA10 och Electron WF1589T saknar den vanliga kombinationen av volymknapp och strömknapp för återställning i Android. Vanliga guider som börjar med att hålla ned volymsänkning och ström gäller därför inte. Panelerna använder i stället Rockchips Loader-protokoll. Om panelen har fastnat på en svart skärm, i en låst app eller i en omstartsslinga, prova först [Få igång en panel som har fastnat](/sv/hardware/guides/rescue-a-stuck-panel/) innan du arbetar med partitionerna.
 
 När du säkerhetskopierar läses partitionerna utan att ändras, men kopian kan bli stor. Kopieringen går över nätverket utan lägesbyte, kräver root och mellanlagrar varje avbildning på panelens delade lagring. Se [Säkerhetskopiera nu](#back-up-now). Kontrollera att panelen har tillräckligt med ledigt utrymme för sin största partition innan du börjar. Återställning kräver fler steg, en USB-kabel och en bärbar dator. Metoden är fortfarande experimentell tills hela återställningen har bevisats på en reservenhet.
 

@@ -48,6 +48,12 @@ Um proprietário relata compatibilidade básica com o painel de controlo atravé
 
 <a id="published-specifications"></a>
 
+## Acesso inicial à depuração
+
+Na compilação de Android 14 examinada (`P76S01-A14-55P-MIPI-720x1280-20260722-V0.02`), o painel inclui Android 14 de origem (`Launcher3QuickStep` e a aplicação Definições normal, sem bloqueio num modo quiosque do fabricante), com **a depuração por USB e o ADB pela rede na porta TCP 5555 ativos de fábrica**. Ligue o painel à rede por Wi-Fi ou Ethernet, consulte o endereço IP nas Definições e introduza `<ip>:5555` no Panel Assistant. Também pode ligar um cabo USB que transfira dados e usar o [instalador por USB](/pt-pt/install/install-over-usb/). O procedimento normal do Android 14 também está disponível. Abra **Definições → Acerca do tablet**, toque sete vezes em **Número de compilação** e aceda a **Sistema → Opções de programador**.
+
+Os vendedores também anunciam variantes com Android 11 ou 13 cujo firmware ainda não foi verificado. Confirme a versão do Android antes de encomendar. Se o painel bloquear, consulte [Recuperar um painel bloqueado](/pt-pt/hardware/guides/rescue-a-stuck-panel/).
+
 ## Especificações publicadas
 
 Um anúncio no AliExpress que indica Sunworld como marca descreve um ecrã IPS de 5,5 polegadas com resolução de 1280 × 720, dois microfones, um altifalante de 1 W, sem câmara, com RJ45 e alimentação a 12 V CC ou por Ethernet. O título também menciona RS485. Os vendedores anunciam o painel com Android 11 ou 13. A unidade do relato acima tinha Android 14. Estes dados vêm do [anúncio](https://www.aliexpress.com/item/1005012430488902.html), consultado em novembro de 2026, e não de medições.

@@ -27,7 +27,7 @@ Både panelet og dashbordet kan ha betydning. [Ytelse](/nb/manage/performance/) 
 
 ## HTTPS- og Let's Encrypt-sertifikatfeil
 
-Hvis Home Assistant åpnes over HTTPS i en nettleser på datamaskinen, men veggpanelet melder at det ikke stoler på sertifikatet, kan du se hvilken Let's Encrypt-rotkjede den omvendte proxyen sender, og sammenligne den med linjen `[tls-trust]` i panelets `/diag`-rapport.
+Hvis Home Assistant åpnes over HTTPS i en nettleser på datamaskinen, men veggpanelet melder at det ikke stoler på sertifikatet, sjekk hvilken Let's Encrypt-rotkjede den omvendte proxyen sender, og sammenlign den med rotsertifikatene nedenfor. I Panel Assistant 1.1 viser linjen `[tls-trust]` i panelets `/diag`-rapport hvilke av dem panelet stoler på.
 
 - **ISRG Root X1 (`6187b673.0`)** finnes i Androids systemlager for betrodde CA-er på alle veggpaneler vi har arkivert komplette ROM-er for. Vanlige Let's Encrypt RSA-kjeder og standard ECDSA-sertifikater med kjede til X1 valideres uten ekstra oppsett på alle disse panelene.
 - **ISRG Root X2 (`8794b4e3.0`)** finnes blant de arkiverte komplette ROM-ene bare i systemlageret på Android 14-paneler (for eksempel Sunworld P76S01 og ZHICAI SMT1019) og Shelly Wall Display med fastvare 2.8.5 eller nyere. Det mangler på alle øvrige arkiverte paneler med Android 8.1, 9, 10 og 11.
@@ -71,6 +71,12 @@ Hvis meldingen sier at installasjonsprogrammet «stoppet med et ukjent resultat�
 ## Panelets maskinvare vises ikke i Home Assistant
 
 Hvis noen entiteter vises og andre mangler, skyldes det vanligvis maskinvareprofilen for modellen. På [maskinvaresidene](/nb/hardware/) kan du se hva hvert panel gjør tilgjengelig.
+
+<a id="the-panel-is-stuck-on-a-black-screen-or-frozen-app"></a>
+
+## Panelet har stoppet på en svart skjerm eller i en app som har låst seg
+
+De fleste veggpaneler har ingen fysiske volum- eller av/på-knapper. Vanlige råd for Android-gjenoppretting gjelder derfor ikke. [Få i gang et panel som har låst seg](/nb/hardware/guides/rescue-a-stuck-panel/) begynner med elsikkerhet og tiltak som bevarer data, og viser deretter produsentens gjenopprettingsmetode for hvert panel.
 
 <a id="something-else"></a>
 

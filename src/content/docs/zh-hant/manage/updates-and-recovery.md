@@ -41,6 +41,8 @@ Panel Assistant 會在進行任何變更前檢查面板。從 Home Assistant 更
 
 如果更新後儀表板無法載入，通常是系統 WebView 或儀表板本身的問題。面板有自己的[啟動與復原](/zh-hant/manage/built-in-renderer/#startup-and-recovery)機制。[疑難排解](/zh-hant/manage/troubleshooting/)說明常見原因。
 
+如果沒有復原組合鍵的壁掛面板出現黑畫面、啟動器卡住或不斷重新開機，請先參閱[復原卡住的面板](/zh-hant/hardware/guides/rescue-a-stuck-panel/)，其中說明安全檢查、不清除資料的復原方式，以及各面板的原廠復原方式。
+
 底層系統的復原和應用程式復原是不同的作業。Panel Assistant 不會變更面板韌體。部分已取得 Root 權限的面板可以手動備份和還原韌體分割區，詳見[韌體備份與還原](/zh-hant/hardware/guides/firmware-backup-and-restore/)。
 
 :::danger

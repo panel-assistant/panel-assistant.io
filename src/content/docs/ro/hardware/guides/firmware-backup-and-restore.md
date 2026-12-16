@@ -6,7 +6,7 @@ sidebar:
   order: 3
 ---
 
-Tuya TPA10 și Electron WF1589T nu au combinația obișnuită de butoane Android pentru recuperare. Instrucțiunile care încep cu „ține apăsate butoanele de reducere a volumului și de pornire” nu se aplică. Aceste panouri folosesc protocolul Loader de la Rockchip.
+Tuya TPA10 și Electron WF1589T nu au combinația obișnuită de butoane Android pentru recuperare. Instrucțiunile care încep cu „ține apăsate butoanele de reducere a volumului și de pornire” nu se aplică. Aceste panouri folosesc protocolul Loader de la Rockchip. Dacă panoul a rămas cu ecranul negru, cu o aplicație blocată sau într-o buclă de pornire, încearcă pașii din [Recuperarea unui panou blocat](/ro/hardware/guides/rescue-a-stuck-panel/) înainte de a lucra la nivel de partiții.
 
 Copierea de siguranță nu scrie în partiții, dar imaginile pot fi mari. Operațiunea se face prin rețea, fără schimbarea modului de pornire, necesită acces root și stochează temporar fiecare imagine în spațiul de stocare partajat al panoului. Vezi [Copierea de siguranță a partițiilor](#back-up-now). Înainte de a începe, verifică dacă panoul are suficient spațiu liber pentru cea mai mare partiție. Restaurarea este mai complicată, necesită un cablu USB și un laptop și rămâne experimentală până când recuperarea integrală este verificată pe un exemplar de rezervă.
 

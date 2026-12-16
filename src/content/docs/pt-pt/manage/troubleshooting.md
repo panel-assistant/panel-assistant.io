@@ -21,7 +21,7 @@ Se o WebView estiver atualizado, a secção sobre [arranque e recuperação](/pt
 
 ## Erros de certificados HTTPS e da Let's Encrypt
 
-Se o Home Assistant carregar por HTTPS num navegador de computador, mas o painel de parede indicar que o certificado não é de confiança, verifique que cadeia da Let's Encrypt o proxy inverso apresenta. Compare-a com a linha `[tls-trust]` do relatório `/diag` do painel.
+Se o Home Assistant carregar por HTTPS num navegador de computador, mas o painel de parede indicar que o certificado não é de confiança, verifique que cadeia de confiança da Let's Encrypt o proxy inverso apresenta e compare-a com as raízes abaixo. No Panel Assistant 1.1, a linha `[tls-trust]` do relatório `/diag` do painel mostra em quais dessas raízes o painel confia.
 
 - **ISRG Root X1 (`6187b673.0`):** consta do repositório de autoridades de certificação do Android em todos os painéis de parede com ROM integral arquivada. As cadeias RSA normais da Let's Encrypt e os certificados ECDSA predefinidos, com cadeia ancorada na X1, são validados sem alterações em todos estes painéis.
 - **ISRG Root X2 (`8794b4e3.0`):** nos painéis de parede com ROM integral arquivada, só consta do repositório do sistema em painéis com Android 14, como o Sunworld P76S01 e o ZHICAI SMT1019, e em Shelly Wall Display com firmware 2.8.5 ou posterior. Está ausente de todos os outros painéis arquivados com Android 8.1, 9, 10 ou 11.
@@ -73,6 +73,10 @@ A mensagem pode dizer que o instalador parou com um resultado desconhecido, que 
 Quando aparecem algumas entidades e faltam outras, a causa costuma ser o perfil de hardware do modelo. As [páginas de hardware](/pt-pt/hardware/) indicam o que cada painel disponibiliza.
 
 <a id="something-else"></a>
+
+## O painel fica com o ecrã preto ou com uma aplicação bloqueada
+
+A maioria dos painéis de parede não tem botões físicos de volume ou de ligar, pelo que as indicações habituais de recuperação do Android não se aplicam. [Recuperar um painel bloqueado](/pt-pt/hardware/guides/rescue-a-stuck-panel/) começa pela segurança elétrica e pelas soluções que preservam os dados e indica depois o método de recuperação do fabricante para cada painel.
 
 ## Outros problemas
 

@@ -40,6 +40,8 @@ Avant une modification dont vous n’êtes pas sûr, faites vous-même une sauve
 
 Lorsqu’un tableau de bord ne se charge plus après une mise à jour, la cause est généralement le WebView système ou le tableau de bord lui-même, et le panneau possède son propre comportement de [démarrage et récupération](/fr/manage/built-in-renderer/#démarrage-et-récupération) pour y faire face. [Dépannage](/fr/manage/troubleshooting/) présente les causes habituelles.
 
+Si un panneau mural sans boutons reste bloqué sur un écran noir, un lanceur figé ou une boucle de démarrage, commencez par [Récupérer un panneau bloqué](/fr/hardware/guides/rescue-a-stuck-panel/). Ce guide présente les vérifications de sécurité, les solutions qui préservent les données et la procédure de récupération du fabricant pour chaque panneau.
+
 La récupération à un niveau inférieur à celui de l’application est une autre affaire. Panel Assistant ne touche jamais au micrologiciel d’un panneau, mais les partitions du micrologiciel de certains panneaux disposant d’un accès root peuvent être sauvegardées et restaurées manuellement, comme décrit dans [sauvegarde et restauration du micrologiciel](/fr/hardware/guides/firmware-backup-and-restore/).
 
 :::danger

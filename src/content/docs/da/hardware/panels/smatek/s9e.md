@@ -37,11 +37,9 @@ Et indbygget 10,1 tommer **1920×1200** RK3566-panel i samme SoC-familie som TPA
 
 ## Første adgang til fejlfinding
 
-**Netværks-ADB på TCP-port 5555 uden en computer: ikke fastslået.** Paneler, der allerede kører Panel Assistant, eller firmwarebuilds med rootadgang viser ikke, hvordan fejlfinding først aktiveres på et nyt panel.
+Begge undersøgte fabriksbuilds (`S9_Android_1.0.2` / `20240712` og `S9_Android_1.1.0` / `20251202`) leveres med standard-Android 11 (`Launcher3QuickStep` og standardindstillingerne, uden producentens kiosklås) og starter **automatisk netværks-ADB på TCP-port 5555 ved hver opstart**. Slut panelet til Wi-Fi eller Ethernet, find IP-adressen i Androids indstillinger, og angiv `<ip>:5555` i Panel Assistant.
 
-**Fremgangsmåden til at aktivere USB-fejlfinding første gang er heller ikke fastslået.** Bed leverandøren om fejlfindingsvejledningen til netop din firmware og en bekræftelse af en USB-dataport. Hvis den giver USB-fejlfinding, skal du bruge [USB-installationsprogrammet](/da/install/install-over-usb/). Antag ikke, at en opladningsport giver ADB. Her findes ingen bekræftet sekvens i fabriksmenuen.
-
-Rootkontroller kræver en allerede fungerende ADB-forbindelse. Rootadgang og den første adgang til fejlfinding er to forskellige spørgsmål.
+Hvis du foretrækker USB, kan du også følge standardtrinnene på Android 11. Gå til **Indstillinger → Om tablet → Buildnummer** (tryk syv gange) og derefter **System → Udviklerindstillinger → USB-fejlfinding**. Brug et USB-kabel med dataoverførsel og [USB-installationsprogrammet](/da/install/install-over-usb/). Rootadgang og den første adgang til fejlfinding er to forskellige ting. Hvis panelet låser sig, så se [Få et fastlåst panel i gang igen](/da/hardware/guides/rescue-a-stuck-panel/).
 
 <a id="also-sold-as"></a>
 

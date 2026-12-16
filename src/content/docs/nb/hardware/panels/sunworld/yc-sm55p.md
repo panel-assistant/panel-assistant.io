@@ -45,6 +45,14 @@ ownerReports:
 
 En eier rapporterer grunnleggende dashbordkompatibilitet med Generic. Resultatene for de enkelte kontrollene og sensorene står nedenfor. Dette er en eierrapport. Panelet er ikke undersøkt på en testbenk, og rapporten sier ikke noe om støtte på tvers av fastvareversjoner.
 
+<a id="initial-debugging-access"></a>
+
+## Første tilgang til feilsøking
+
+I det undersøkte Android 14-bygget (`P76S01-A14-55P-MIPI-720x1280-20260722-V0.02`) leveres panelet med standard Android 14 (`Launcher3QuickStep` og de vanlige innstillingene, uten produsentens kiosklås). **Både USB-feilsøking og nettverks-ADB på TCP-port 5555 er slått på fra fabrikken.** Koble panelet til Wi-Fi eller Ethernet, finn IP-adressen i Innstillinger og angi `<ip>:5555` i Panel Assistant, eller koble til en USB-kabel som støtter dataoverføring og bruk [USB-installasjonsprogrammet](/nb/install/install-over-usb/). Du kan også følge standardtrinnene i Android 14. Åpne **Innstillinger → Om nettbrettet → Buildnummer** (trykk sju ganger), og gå deretter til **System → Utvikleralternativer**.
+
+Selgerne annonserer også varianter med Android 11 eller 13 som ikke er verifisert gjennom undersøkelser av fastvaren. Sjekk hvilken Android-versjon du kjøper før du bestiller. Hvis panelet låser seg, se [Få i gang et panel som har låst seg](/nb/hardware/guides/rescue-a-stuck-panel/).
+
 <a id="published-specifications"></a>
 
 ## Publiserte spesifikasjoner

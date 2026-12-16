@@ -37,11 +37,9 @@ Seinään asennettava 10,1 tuuman **1920×1200** RK3566-paneeli samasta järjest
 
 ## Virheenkorjausyhteyden ensimmäinen käyttöönotto
 
-**Verkko-ADB TCP-portissa 5555 ilman tietokonetta: ei selvitetty.** Paneelit, joissa Panel Assistant on jo käynnissä, tai root-oikeudet tarjoava laiteohjelmisto eivät osoita, miten virheenkorjaus otetaan ensimmäisen kerran käyttöön uudessa paneelissa.
+Molemmissa tutkituissa alkuperäisissä laiteohjelmistoversioissa (`S9_Android_1.0.2` / `20240712` ja `S9_Android_1.1.0` / `20251202`) on vakio-Android 11 (`Launcher3QuickStep` ja Androidin oma Asetukset-sovellus ilman valmistajan kioskilukitusta). Ne käynnistävät **verkko-ADB:n TCP-portissa 5555 automaattisesti joka käynnistyksellä**. Yhdistä paneeli Wi-Fi- tai Ethernet-verkkoon, katso sen IP-osoite Androidin asetuksista ja anna Panel Assistantille osoite `<ip>:5555`.
 
-**Myöskään USB-virheenkorjauksen ensimmäistä käyttöönottomenettelyä ei ole selvitetty.** Pyydä toimittajalta juuri oman laiteohjelmistosi virheenkorjausohjeet ja vahvistus USB-dataliitännästä. Jos USB-virheenkorjaus on käytettävissä, käytä [USB-asennusohjelmaa](/fi/install/install-over-usb/). Älä oleta latausliitännän tarjoavan ADB-yhteyttä. Vahvistettua tehdasvalikon toimenpidesarjaa ei ole saatavilla täällä.
-
-Root-tarkistukset vaativat jo toimivan ADB-yhteyden. Root-oikeudet ja virheenkorjausyhteyden ensimmäinen käyttöönotto ovat erillisiä kysymyksiä.
+Jos käytät mieluummin USB:tä, avaa Android 11:n tavallinen valikkopolku **Asetukset → Tietoja tabletista → Koontiversion numero** (napauta seitsemän kertaa) → **Järjestelmä → Kehittäjäasetukset → USB-virheenkorjaus**. Käytä tiedonsiirtoa tukevaa kaapelia ja [USB-asennusohjelmaa](/fi/install/install-over-usb/). Root-oikeudet ja virheenkorjausyhteyden ensimmäinen käyttöönotto ovat eri asioita. Jos paneeli jumittuu, katso [Jumittuneen paneelin palauttaminen](/fi/hardware/guides/rescue-a-stuck-panel/).
 
 <a id="also-sold-as"></a>
 

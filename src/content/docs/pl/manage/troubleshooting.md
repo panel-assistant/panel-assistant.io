@@ -20,9 +20,9 @@ Jeśli WebView jest aktualny, sekcja [uruchamiania i odzyskiwania](/pl/manage/bu
 
 ## HTTPS i błędy certyfikatów Let's Encrypt
 
-Jeśli Home Assistant wczytuje się przez HTTPS w przeglądarce na komputerze, ale panel ścienny zgłasza błąd niezaufanego certyfikatu, sprawdź, jaki łańcuch certyfikatów Let's Encrypt udostępnia serwer odwrotnego proxy, i porównaj go z wierszem `[tls-trust]` w raporcie `/diag` panelu:
+Jeśli Home Assistant wczytuje się przez HTTPS w przeglądarce na komputerze, ale panel ścienny zgłasza błąd niezaufanego certyfikatu, sprawdź, jaki łańcuch certyfikatów Let's Encrypt udostępnia serwer odwrotnego proxy, i porównaj jego certyfikat główny z poniższymi. W Panel Assistant 1.1 wiersz `[tls-trust]` w raporcie `/diag` panelu pokazuje, którym z nich panel ufa.
 
-- **ISRG Root X1 (`6187b673.0`):** obecny w systemowym magazynie zaufanych CA Androida we wszystkich zarchiwizowanych pełnych obrazach ROM paneli ściennych. Standardowe łańcuchy Let's Encrypt RSA i domyślne certyfikaty ECDSA z łańcuchem do X1 są domyślnie akceptowane na wszystkich tych panelach.
+- **ISRG Root X1 (`6187b673.0`):** obecny w systemowym magazynie zaufanych CA Androida we wszystkich zarchiwizowanych pełnych obrazach ROM paneli ściennych. Standardowe łańcuchy Let's Encrypt RSA i domyślne certyfikaty ECDSA z łańcuchem do X1 są domyślnie akceptowane na tych panelach.
 - **ISRG Root X2 (`8794b4e3.0`):** wśród zarchiwizowanych pełnych obrazów ROM paneli ściennych obecny w systemowym magazynie zaufania tylko na panelach z Androidem 14 (takich jak Sunworld P76S01 i ZHICAI SMT1019) oraz w firmware Shelly Wall Display 2.8.5 i nowszym. Nie ma go w pozostałych zarchiwizowanych obrazach paneli z Androidem 8.1, 9, 10 i 11.
 
 Jeśli panel bez `ISRG Root X2` odrzuca połączenie TLS z odwrotnym proxy używającym Let's Encrypt, choć przeglądarka na komputerze je akceptuje, sprawdź, czy proxy udostępnia łańcuch ECDSA prowadzący wyłącznie do `ISRG Root X2` bez podpisu krzyżowego `ISRG Root X1`. Skonfiguruj odwrotne proxy lub klienta ACME, aby udostępniał domyślny certyfikat z łańcuchem prowadzącym do `ISRG Root X1`. Dzięki temu każdy panel będzie mógł zweryfikować łańcuch bez osłabiania weryfikacji TLS.
@@ -56,6 +56,10 @@ Jeśli komunikat mówi, że instalator „zatrzymał się z nierozpoznanym wynik
 ## Sprzętu panelu brakuje w Home Assistant
 
 Jeśli część encji się pojawia, a inne nie, zwykle odpowiada za to profil sprzętowy modelu, a nie problem połączenia. [Strony sprzętu](/pl/hardware/) opisują, co udostępnia każdy panel.
+
+## Panel ma czarny ekran lub zawieszoną aplikację
+
+Większość paneli ściennych nie ma fizycznych przycisków głośności ani zasilania, więc typowe instrukcje odzyskiwania Androida się nie sprawdzą. Poradnik [Odzyskiwanie dostępu do zawieszonego panelu](/pl/hardware/guides/rescue-a-stuck-panel/) zaczyna się od zasad bezpieczeństwa elektrycznego i metod bez kasowania danych, a potem opisuje metody odzyskiwania udostępniane przez producentów poszczególnych paneli.
 
 ## Coś innego
 

@@ -12,7 +12,7 @@ Det rapporterede panel sælges som en 5,5 tommer Sunworld YC-SM55P og bruger Por
 
 |                                    |                                                                                                                                                                                   |
 | ---------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Profilfingeraftryk                 | model `rk3576s_u`, enhed `rk3576s_u` og produktversion `1.0.0` (den medfølgende `sunworld-p76s01` matcher `P76S01-*`)                                                             |
+| Profilfingeraftryk                 | model `rk3576s_u`, enhed `rk3576s_u` og produktversion `1.0.0` (i Panel Assistant 1.1 matcher den medfølgende profil `sunworld-p76s01` mønstret `P76S01-*`)                       |
 | Varianter                          | 5,5-tommers `YC-SM55P` (`P76S01-…-55P-…`) og 8-tommers `YC-SM08P` (`P76S01-…-SM08P-…`)                                                                                            |
 | SoC                                | Rockchip RK3576S, fire Cortex-A72- og fire Cortex-A53-kerner                                                                                                                      |
 | Android                            | Android 14 (API 34), userdebug                                                                                                                                                    |
@@ -40,7 +40,7 @@ Profilen angiver bevidst ingen fysisk skærmtæthed. Salgsopslaget angiver en di
 
 Producentbilledet indeholder device-tree-poster for AHT20-temperatur og -luftfugtighed, EM3071x-lys og -nærhed samt et GC2145-kamera. Tilsvarende poster findes også på de kørende I2C-busser, men en device-tree-node beviser ikke, at en komponent er monteret, udstilles til Android eller kan bruges af ha-paneld. Rapportøren siger, at det færdige produkt ikke har kamera eller nærhedssensor, så dette udkast angiver ingen af disse valgfrie enheder.
 
-Firmwaren indeholder også Portworld-værktøjet `com.portworld.humansensor` (`BodyInductionService`). Det læser `/sys/ex_ctl/human` hvert andet sekund. Når `persist.sys.humansensor.switch=true`, sætter det skærmen i dvale 30 sekunder efter, at bevægelsen ophører. Test på en fysisk `YC-SM08P` bekræfter, at `/sys/ex_ctl/human` returnerer aktivt lav `"0\n\0"` (bevægelse registreret) eller `"1\n\0"` (ingen bevægelse) med en afsluttende NUL-byte (`0x00`), som Panel Assistant fjerner sammen med ASCII-blanktegn. Behold `persist.sys.humansensor.switch=false`, eller deaktivér `com.portworld.humansensor`, når Panel Assistant styrer skærmens opvågning og dvale.
+Firmwaren indeholder også Portworld-værktøjet `com.portworld.humansensor` (`BodyInductionService`). Det læser `/sys/ex_ctl/human` hvert andet sekund. Når `persist.sys.humansensor.switch=true`, sætter det skærmen i dvale 30 sekunder efter, at bevægelsen ophører. Test på en fysisk `YC-SM08P` bekræfter, at `/sys/ex_ctl/human` returnerer aktivt lav `"0\n\0"` (bevægelse registreret) eller `"1\n\0"` (ingen bevægelse) med en afsluttende NUL-byte (`0x00`). I Panel Assistant 1.1 fjerner panelappen denne byte sammen med ASCII-blanktegn. Behold `persist.sys.humansensor.switch=false`, eller deaktivér `com.portworld.humansensor`, når Panel Assistant styrer skærmens opvågning og dvale.
 
 <a id="first-activation"></a>
 

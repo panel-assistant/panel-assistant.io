@@ -41,6 +41,8 @@ Panel Assistant verifică panoul înainte de a face vreo modificare. Înainte de
 
 Dacă un tablou de bord nu se încarcă după o actualizare, cauza este de obicei componenta WebView a sistemului sau tabloul de bord în sine. În astfel de situații se aplică mecanismele proprii ale panoului de [pornire și recuperare](/ro/manage/built-in-renderer/#startup-and-recovery). Pagina de [depanare](/ro/manage/troubleshooting/) acoperă cauzele obișnuite.
 
+Dacă un panou de perete fără butoane a rămas cu ecranul negru, cu lansatorul blocat sau într-o buclă de pornire, începe cu ghidul [Recuperarea unui panou blocat](/ro/hardware/guides/rescue-a-stuck-panel/). Acesta include verificările de siguranță, pașii de recuperare care păstrează datele și procedurile producătorilor pentru fiecare panou.
+
 Recuperarea la un nivel mai jos decât cel al aplicației este o operațiune separată. Panel Assistant nu modifică niciodată firmware-ul panoului, dar pe unele panouri cu acces root poți copia și restaura manual partițiile de firmware. Pașii sunt descriși în [copierea de rezervă și restaurarea firmware-ului](/ro/hardware/guides/firmware-backup-and-restore/).
 
 :::danger

@@ -40,6 +40,8 @@ Maak vóór een wijziging waarover je twijfelt zelf een back-up. Open **Installe
 
 Een dashboard dat na een update niet laadt, heeft meestal een probleem met de systeem-WebView of het dashboard zelf. Het paneel heeft daarvoor eigen gedrag bij [opstarten en herstel](/nl/manage/built-in-renderer/#opstarten-en-herstel). [Problemen oplossen](/nl/manage/troubleshooting/) behandelt de gebruikelijke oorzaken.
 
+Als een wandpaneel zonder knoppen een zwart scherm toont, de launcher vastloopt of het paneel steeds opnieuw opstart, begin dan met [Een vastgelopen paneel herstellen](/nl/hardware/guides/rescue-a-stuck-panel/). Daar vind je veiligheidscontroles, herstel zonder gegevensverlies en de herstelprocedure van de fabrikant voor je paneel.
+
 Herstel onder de app is een ander verhaal. Panel Assistant raakt nooit de firmware van een paneel aan, maar op sommige gerote panelen kun je handmatig een back-up van de firmwarepartities maken en die herstellen. Dat staat beschreven in [Firmwareback-up en herstel](/nl/hardware/guides/firmware-backup-and-restore/).
 
 :::danger

@@ -51,6 +51,12 @@ sidebar:
 
 Sonoff comercializează NSPanel Pro Gen2 86 ca panou nou pentru doza de perete europeană de 86 mm, în negru (NSPanel86PB-Relay) și alb (NSPanel86PW-Relay). Față de 86P, se schimbă componentele din jurul aceleiași platforme: două relee, un modul radio Zigbee mai nou și varianta RK3326-S a cipului Rockchip. Începe cu [pagina gamei](/ro/hardware/panels/sonoff/), unde găsești informațiile comune despre accesul root, actualizările WebView și gateway-ul Zigbee. Merită să raportezi orice diferență observată la Gen2.
 
+## Accesul inițial pentru depanare
+
+Versiunile internaționale de firmware examinate (de la `4.8.0` la `4.9.6`) folosesc aceeași procedură eWeLink pentru modul dezvoltator ca [modelele originale 86P și 120P cu versiunea 4.x](/ro/hardware/panels/sonoff/#gaining-adb-and-root-access). Activarea modului dezvoltator pornește **ADB prin rețea pe portul TCP 5555** și depanarea USB, salvează această setare în `vendor_storage` de la Rockchip și o reaplică la fiecare repornire.
+
+Datele de pe dispozitive funcționale provin în continuare din rapoartele proprietarului pe `4.6.0` și `4.7.0`. Comportamentul versiunilor de la `4.8.0` la `4.9.6` a fost verificat prin examinarea firmware-ului, fără testare pe banc. Dacă panoul se blochează, vezi [Recuperarea unui panou blocat](/ro/hardware/guides/rescue-a-stuck-panel/).
+
 <a id="also-sold-as"></a>
 
 ## Se mai vinde și sub denumirile

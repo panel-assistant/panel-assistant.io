@@ -46,6 +46,14 @@ sourceCommit: f48cae37b1569e09b02fb20336a54a662dfcbac6
 
 En ägare rapporterar att grundläggande visning av kontrollpanelen fungerar med Generic. Resultat för enskilda reglage och sensorer visas separat nedan. Det här är ingen undersökning på testbänk och säger inget om kompatibilitet för alla versioner av den fasta programvaran.
 
+<a id="initial-debugging-access"></a>
+
+## Första åtkomsten för felsökning
+
+I den undersökta Android 14-versionen (`P76S01-A14-55P-MIPI-720x1280-20260722-V0.02`) levereras panelen med standard-Android 14 (`Launcher3QuickStep` och Androids vanliga inställningar, utan tillverkarens kiosklåsning). **Både USB-felsökning och nätverks-ADB på TCP-port 5555 är aktiverade från fabrik.** Anslut panelen till wifi eller Ethernet, läs av dess IP-adress i inställningarna och ange `<ip>:5555` i Panel Assistant, eller anslut en USB-kabel som kan överföra data och använd [USB-installationsprogrammet](/sv/install/install-over-usb/). Du kan även använda standardvägen i Android 14. Öppna **Inställningar → Om surfplattan → Versionsnummer** (tryck sju gånger) och sedan **System → Utvecklaralternativ**.
+
+Säljarna annonserar också varianter med Android 11 eller 13 som inte har verifierats genom granskning av den fasta programvaran. Kontrollera därför vilken Android-version du köper innan du beställer. Om panelen har fastnat, se [Få igång en panel som har fastnat](/sv/hardware/guides/rescue-a-stuck-panel/).
+
 <a id="published-specifications"></a>
 
 ## Publicerade specifikationer

@@ -41,6 +41,8 @@ Gör en egen säkerhetskopia före en ändring som du känner dig osäker på. �
 
 Om kontrollpanelen inte läses in efter en uppdatering ligger orsaken oftast i systemets WebView eller i själva kontrollpanelen. Panelen har ett eget [start- och återställningsförlopp](/sv/manage/built-in-renderer/#startup-and-recovery) för den situationen. I [Felsökning](/sv/manage/troubleshooting/) beskrivs de vanligaste orsakerna.
 
+Om en väggpanel utan knappar har fastnat på en svart skärm, i en låst startapp eller i en omstartsslinga, börja med [Få igång en panel som har fastnat](/sv/hardware/guides/rescue-a-stuck-panel/). Där finns säkerhetskontroller, återställning utan att radera data och tillverkarens återställningsmetod för varje panel.
+
 Återställning av systemet under appnivån är en annan sak. Panel Assistant ändrar aldrig panelens firmware. På vissa rootade paneler går det att manuellt säkerhetskopiera och återställa firmwarepartitionerna. Se [Säkerhetskopiera och återställ firmware](/sv/hardware/guides/firmware-backup-and-restore/).
 
 :::danger

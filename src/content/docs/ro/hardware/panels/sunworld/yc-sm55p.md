@@ -45,6 +45,12 @@ ownerReports:
 
 Un proprietar raportează compatibilitatea de bază a tabloului de bord cu profilul Generic. Comenzile și senzorii au rezultate separate, prezentate mai jos. Raportul nu se bazează pe o inspecție pe banc și nu stabilește compatibilitatea pentru toate versiunile de firmware.
 
+## Accesul inițial pentru depanare
+
+Versiunea Android 14 examinată (`P76S01-A14-55P-MIPI-720x1280-20260722-V0.02`) include Android 14 standard (`Launcher3QuickStep` și aplicația Setări standard, fără blocarea în modul chioșc de către producător), cu **depanarea prin USB și ADB prin rețea pe portul TCP 5555 active din fabrică**. Conectează panoul la Wi-Fi sau Ethernet, află adresa IP din Setări și indică adresa `<ip>:5555` în Panel Assistant sau conectează un cablu USB de date și folosește [programul de instalare USB](/ro/install/install-over-usb/). Este disponibilă și calea standard din Android 14 **Setări → Despre tabletă → Numărul versiunii** (apasă de șapte ori) → **Sistem → Opțiuni pentru dezvoltatori**.
+
+Vânzătorii listează și variante cu Android 11 sau 13, care nu au fost verificate prin examinarea firmware-ului. Verifică ce versiune de Android cumperi înainte de a comanda. Dacă panoul se blochează, vezi [Recuperarea unui panou blocat](/ro/hardware/guides/rescue-a-stuck-panel/).
+
 <a id="published-specifications"></a>
 
 ## Specificații publicate

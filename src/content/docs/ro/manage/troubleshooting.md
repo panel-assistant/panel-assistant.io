@@ -27,9 +27,9 @@ Viteza depinde atât de panou, cât și de tabloul de bord. Pagina despre [perfo
 
 ## Erori de certificat HTTPS și Let's Encrypt
 
-Dacă Home Assistant se încarcă prin HTTPS în browserul de pe computer, dar un panou de perete raportează că nu are încredere în certificat, verifică lanțul de certificate Let's Encrypt trimis de proxy-ul invers și compară-l cu linia `[tls-trust]` din raportul `/diag` al panoului.
+Dacă Home Assistant se încarcă prin HTTPS în browserul de pe computer, dar un panou de perete raportează că nu are încredere în certificat, verifică lanțul de certificate Let's Encrypt trimis de proxy-ul invers și compară certificatul său rădăcină cu cele de mai jos. În Panel Assistant 1.1, linia `[tls-trust]` din raportul `/diag` al panoului arată în care dintre ele are încredere panoul.
 
-- **ISRG Root X1 (`6187b673.0`):** prezent în depozitul Android de certificate de încredere al tuturor panourilor de perete cu ROM complet arhivat. Lanțurile RSA standard Let's Encrypt și certificatele ECDSA implicite cu lanț ancorat în X1 se validează fără configurare suplimentară în întreaga flotă.
+- **ISRG Root X1 (`6187b673.0`):** prezent în depozitul Android de certificate de încredere al tuturor panourilor de perete cu ROM complet arhivat. Lanțurile RSA standard Let's Encrypt și certificatele ECDSA implicite cu lanț ancorat în X1 se validează fără configurare suplimentară pe aceste panouri.
 - **ISRG Root X2 (`8794b4e3.0`):** dintre panourile de perete cu ROM complet arhivat, este prezent în depozitul de certificate al sistemului numai pe panourile Android 14 (precum Sunworld P76S01 și ZHICAI SMT1019) și pe Shelly Wall Display cu firmware 2.8.5 sau mai nou. Lipsește de pe toate celelalte panouri arhivate cu Android 8.1, 9, 10 și 11.
 
 Dacă un panou fără `ISRG Root X2` nu validează TLS printr-un proxy invers cu Let's Encrypt, dar browserele de pe computer reușesc, verifică dacă proxy-ul servește un lanț ECDSA ancorat doar în `ISRG Root X2`, fără semnătura încrucișată `ISRG Root X1`. Configurează proxy-ul invers sau clientul ACME să servească certificatul implicit cu lanț ancorat în `ISRG Root X1`, astfel încât fiecare panou să valideze lanțul fără să slăbească verificarea TLS.
@@ -71,6 +71,10 @@ Mesajul poate spune că programul de instalare s-a oprit cu un rezultat nerecuno
 ## Componentele panoului nu apar în Home Assistant
 
 Dacă unele entități apar, iar altele lipsesc, cauza este de obicei profilul hardware al modelului. [Paginile despre hardware](/ro/hardware/) arată ce componente pune la dispoziție fiecare panou.
+
+## Panoul a rămas cu ecranul negru sau cu o aplicație blocată
+
+Majoritatea panourilor de perete nu au butoane fizice de volum sau de pornire, așa că instrucțiunile obișnuite de recuperare pentru Android nu se aplică. Ghidul [Recuperarea unui panou blocat](/ro/hardware/guides/rescue-a-stuck-panel/) începe cu măsurile de siguranță electrică și remediile care păstrează datele, apoi prezintă procedura producătorului pentru fiecare panou.
 
 <a id="something-else"></a>
 

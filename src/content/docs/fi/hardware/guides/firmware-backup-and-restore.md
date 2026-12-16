@@ -7,7 +7,7 @@ sidebar:
 sourceCommit: a604a8cfdca999d594084f39aedb89b953bb8edf
 ---
 
-Tuya TPA10- ja Electron WF1589T -paneeleissa ei ole Androidin palautukseen tavallisesti käytettävää äänenvoimakkuus- ja virtapainikkeiden yhdistelmää. Tavallinen ohje pitää äänenvoimakkuuden vähennys- ja virtapainikkeita painettuina ei siis päde. Nämä paneelit käyttävät Rockchipin Loader-protokollaa.
+Tuya TPA10- ja Electron WF1589T -paneeleissa ei ole Androidin palautukseen tavallisesti käytettävää äänenvoimakkuus- ja virtapainikkeiden yhdistelmää. Tavallinen ohje pitää äänenvoimakkuuden vähennys- ja virtapainikkeita painettuina ei siis päde. Nämä paneelit käyttävät Rockchipin Loader-protokollaa. Jos paneelin näyttö on musta, sovellus on jumissa tai paneeli jää käynnistyssilmukkaan, kokeile ensin oppaan [Jumittuneen paneelin palauttaminen](/fi/hardware/guides/rescue-a-stuck-panel/) ohjeita ennen osioiden käsittelyä.
 
 Osioiden varmuuskopiointi vain lukee osioita, mutta kuvat voivat olla suuria. Varmuuskopiointi tehdään verkon kautta vaihtamatta paneelin tilaa. Se vaatii root-oikeudet ja tallentaa kunkin levykuvan tilapäisesti paneelin jaettuun tallennustilaan (katso [Varmuuskopioi nyt](#back-up-now)). Varmista ennen aloittamista, että paneelissa on vapaata tilaa vähintään suurimman osion verran. Palautus on työläämpi, vaatii USB-kaapelin ja kannettavan tietokoneen ja on kokeellinen, kunnes koko palautus on onnistunut varalaitteella.
 

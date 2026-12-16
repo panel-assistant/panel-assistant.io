@@ -40,6 +40,8 @@ Przed zmianą, której nie jesteś pewien, samodzielnie utwórz kopię zapasową
 
 Pulpit, który nie ładuje się po aktualizacji, zwykle wskazuje na systemowy WebView lub sam pulpit. Panel ma własne zachowanie [uruchamiania i odzyskiwania](/pl/manage/built-in-renderer/#uruchamianie-i-odzyskiwanie) dla takiej sytuacji. [Rozwiązywanie problemów](/pl/manage/troubleshooting/) opisuje typowe przyczyny.
 
+Jeśli panel ścienny bez przycisków ma czarny ekran, zawieszony launcher lub zapętla się przy rozruchu, zacznij od poradnika [Odzyskiwanie dostępu do zawieszonego panelu](/pl/hardware/guides/rescue-a-stuck-panel/). Opisuje on zasady bezpieczeństwa, metody bez kasowania danych i sposoby odzyskiwania przewidziane przez producentów poszczególnych paneli.
+
 Odzyskiwanie poniżej poziomu aplikacji to inna sprawa. Panel Assistant nigdy nie zmienia firmware panelu, ale na niektórych panelach z rootem można ręcznie tworzyć i przywracać kopie partycji firmware. Opisuje to [kopia zapasowa i przywracanie firmware](/pl/hardware/guides/firmware-backup-and-restore/).
 
 :::danger

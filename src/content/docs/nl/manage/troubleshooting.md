@@ -20,9 +20,9 @@ Is de WebView actueel, dan beschrijft [Opstarten en herstel](/nl/manage/built-in
 
 ## HTTPS- en Let's Encrypt-certificaatfouten
 
-Als Home Assistant via HTTPS in een desktopbrowser laadt maar een wandpaneel meldt dat het certificaat niet wordt vertrouwd, controleer dan welke Let's Encrypt-certificaatketen je reverse proxy aanbiedt. Vergelijk die met de regel `[tls-trust]` in het `/diag`-rapport van het paneel.
+Als Home Assistant via HTTPS in een desktopbrowser laadt maar een wandpaneel meldt dat het certificaat niet wordt vertrouwd, controleer dan naar welk basiscertificaat de Let's Encrypt-keten van je reverse proxy leidt en vergelijk het met de basiscertificaten hieronder. In Panel Assistant 1.1 toont de regel `[tls-trust]` in het `/diag`-rapport van het paneel welke daarvan het paneel vertrouwt.
 
-- **ISRG Root X1 (`6187b673.0`):** aanwezig in de Android-systeemopslag voor vertrouwde CA’s van alle wandpanelen waarvoor een volledige ROM is gearchiveerd. De standaard RSA-ketens van Let's Encrypt en de standaard ECDSA-certificaten met een keten naar X1 worden op alle onderzochte panelen direct geaccepteerd.
+- **ISRG Root X1 (`6187b673.0`):** aanwezig in de Android-systeemopslag voor vertrouwde CA’s van alle wandpanelen waarvoor een volledige ROM is gearchiveerd. De standaard RSA-ketens van Let's Encrypt en de standaard ECDSA-certificaten met een keten naar X1 worden op deze panelen direct geaccepteerd.
 - **ISRG Root X2 (`8794b4e3.0`):** bij de wandpanelen met een gearchiveerde volledige ROM alleen aanwezig in de systeemopslag van Android 14-panelen (zoals Sunworld P76S01 en ZHICAI SMT1019) en Shelly Wall Display met firmware 2.8.5 of nieuwer. Het ontbreekt op alle overige gearchiveerde panelen met Android 8.1, 9, 10 en 11.
 
 Als een paneel zonder `ISRG Root X2` een TLS-validatiefout geeft bij een reverse proxy met Let's Encrypt terwijl desktopbrowsers wel werken, controleer dan of de proxy een uitsluitend op ECDSA gebaseerde `ISRG Root X2`-keten aanbiedt zonder de kruishandtekening van `ISRG Root X1`. Stel de reverse proxy of ACME-client in op het standaardcertificaat met een keten naar `ISRG Root X1`. Zo kan elk paneel de certificaatketen valideren zonder de TLS-controle te verzwakken.
@@ -56,6 +56,10 @@ Zegt de melding dat het installatieprogramma “is gestopt met een onbekend resu
 ## De hardware van het paneel ontbreekt in Home Assistant
 
 Verschijnen sommige entiteiten wel en andere niet, dan ligt dit meestal aan het hardwareprofiel voor het model en niet aan een verbindingsprobleem. De [hardwarepagina’s](/nl/hardware/) vermelden wat elk paneel beschikbaar stelt.
+
+## Het paneel blijft hangen op een zwart scherm of in een vastgelopen app
+
+De meeste wandpanelen hebben geen fysieke volume- of aan-uitknoppen. De gebruikelijke Android-herstelstappen werken daardoor niet. [Een vastgelopen paneel herstellen](/nl/hardware/guides/rescue-a-stuck-panel/) begint met elektrische veiligheid en oplossingen zonder gegevensverlies en beschrijft daarna per paneel de herstelprocedure van de fabrikant.
 
 ## Iets anders
 

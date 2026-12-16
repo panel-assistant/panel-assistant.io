@@ -36,11 +36,9 @@ Ein 10,1-Zoll-RK3566-Unterputzpanel mit **1920×1200**, derselben SoC-Familie wi
 
 ## Erster Debugging-Zugang
 
-**ADB über das Netzwerk auf TCP-Port 5555 ohne Computer: nicht nachgewiesen.** Weder Panels, auf denen Panel Assistant bereits läuft, noch ein Firmware-Build, der Root bietet, zeigen, wie das Debugging auf einem neuen Panel erstmals aktiviert wird.
+Beide untersuchten Original-Firmwarebuilds (`S9_Android_1.0.2` / `20240712` und `S9_Android_1.1.0` / `20251202`) enthalten unverändertes Android 11 (`Launcher3QuickStep` und Android-Standardeinstellungen ohne Kiosksperre des Herstellers) und aktivieren **Netzwerk-ADB auf TCP-Port 5555 automatisch bei jedem Start**. Verbinde das Panel mit WLAN oder Ethernet, lies seine IP-Adresse in den Android-Einstellungen ab und gib in Panel Assistant `<ip>:5555` ein.
 
-**Auch das Verfahren für den ersten USB-Debugging-Zugang ist nicht nachgewiesen.** Frage den Lieferanten nach Debugging-Anweisungen für deine genaue Firmware und einer Bestätigung eines USB-Datenanschlusses. Bietet sie USB-Debugging, verwende den [USB-Installer](/de/install/install-over-usb/); gehe nicht davon aus, dass ein Ladeanschluss ADB bereitstellt. Hier liegt keine überprüfte Tastensequenz für ein Werksmenü vor.
-
-Root-Prüfungen benötigen eine bereits funktionierende ADB-Verbindung. Root-Zugriff und der erste Debugging-Zugang sind getrennte Fragen.
+Wenn du lieber USB verwendest, funktioniert auch der Standardweg unter Android 11. Öffne **Einstellungen → Über das Tablet → Build-Nummer** und tippe siebenmal darauf. Aktiviere dann unter **System → Entwickleroptionen → USB-Debugging** das Debugging. Verwende ein USB-Datenkabel und den [USB-Installer](/de/install/install-over-usb/). Root-Zugriff und der erste Debugging-Zugang sind getrennte Fragen. Wenn das Panel festhängt, siehe [Ein festhängendes Panel wiederherstellen](/de/hardware/guides/rescue-a-stuck-panel/).
 
 ## Auch verkauft als
 

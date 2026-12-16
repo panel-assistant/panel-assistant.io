@@ -10,21 +10,21 @@ sourceCommit: 9ed23605515042202889b6c00a0373444df17a42
 
 报告中的面板以 5.5 英寸 Sunworld YC-SM55P 的名称销售，使用 Portworld YC-P76S01 主板。它搭载 Rockchip RK3576S，运行 Android 14，其所有者已使用 Magisk 获取 root 权限。提交的厂商镜像确认了主板、显示屏、触摸和按键硬件，而非仅依赖正在运行的 Android 系统。 同一 P76S01 主板系列也用于 8 英寸 **YC-SM08P**（`P76S01-…-SM08P-…`，也以 Wiren Board “Wall panel 8 inches Portworld”、ALLNET “Touch Display Tablet 8 Zoll”及 herry-24 “Android Panel 8 Zoll POR-Serie”销售）。它们采用相同的 `rk3576s_u` 构建标识、纯 64 位 `arm64-v8a` 用户空间、只允许 `com.google.android.webview` 的 WebView 白名单，以及低电平有效的 `/sys/ex_ctl/human` 人体移动输入。
 
-|                  |                                                                                                                              |
-| ---------------- | ---------------------------------------------------------------------------------------------------------------------------- |
-| 配置文件指纹     | 型号 `rk3576s_u`、设备 `rk3576s_u` 和产品版本 `1.0.0`（内置的 `sunworld-p76s01` 匹配 `P76S01-*`）                            |
-| 型号             | 5.5 英寸 `YC-SM55P`（`P76S01-…-55P-…`）和 8 英寸 `YC-SM08P`（`P76S01-…-SM08P-…`）                                            |
-| SoC              | Rockchip RK3576S，四个 Cortex-A72 核心加四个 Cortex-A53 核心                                                                 |
-| Android          | Android 14 (API 34)，userdebug                                                                                               |
-| 报告中的固件     | `P76S01-A14-SM55P-JD9365-720x1280-20260612-V0.01`                                                                            |
-| 已检查的厂商镜像 | `P76S01-A14-55P-MIPI-720x1280-20260722-V0.02`                                                                                |
-| 显示屏           | 720×1280，5.5 英寸；报告中面板的逻辑密度为 240 dpi                                                                           |
-| RAM / 存储       | 报告中的面板为 3.8 GB / 62.5 GB                                                                                              |
-| Root 权限        | 所有者自行安装了 Magisk；报告显示，应用可访问的 Android 风格 `su` 和 ha-paneld root 辅助程序均处于活动状态                   |
-| 触摸 / 按键      | CHSC 电容式触摸和标准 Android 音量键                                                                                         |
-| 人体移动输入     | `/sys/ex_ctl/human`（低电平有效：`"0"` = 检测到移动，`"1"` = 无移动；原始输出含末尾的 `\n\0`，须移除 NUL 字节和 ASCII 空白） |
-| LED              | 没有面板 RGB LED。固件中的 eMMC 活动指示 LED 并非面向用户的面板灯，因此保持原样，不作改动                                    |
-| 息屏             | `brightness-zero`；已确认使用 PWM 背光，但真正的面板电源控制路径尚未经过测试                                                 |
+|                  |                                                                                                                                      |
+| ---------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| 配置文件指纹     | 型号 `rk3576s_u`、设备 `rk3576s_u` 和产品版本 `1.0.0`（在 Panel Assistant 1.1 中，内置的 `sunworld-p76s01` 配置文件匹配 `P76S01-*`） |
+| 型号             | 5.5 英寸 `YC-SM55P`（`P76S01-…-55P-…`）和 8 英寸 `YC-SM08P`（`P76S01-…-SM08P-…`）                                                    |
+| SoC              | Rockchip RK3576S，四个 Cortex-A72 核心加四个 Cortex-A53 核心                                                                         |
+| Android          | Android 14 (API 34)，userdebug                                                                                                       |
+| 报告中的固件     | `P76S01-A14-SM55P-JD9365-720x1280-20260612-V0.01`                                                                                    |
+| 已检查的厂商镜像 | `P76S01-A14-55P-MIPI-720x1280-20260722-V0.02`                                                                                        |
+| 显示屏           | 720×1280，5.5 英寸；报告中面板的逻辑密度为 240 dpi                                                                                   |
+| RAM / 存储       | 报告中的面板为 3.8 GB / 62.5 GB                                                                                                      |
+| Root 权限        | 所有者自行安装了 Magisk；报告显示，应用可访问的 Android 风格 `su` 和 ha-paneld root 辅助程序均处于活动状态                           |
+| 触摸 / 按键      | CHSC 电容式触摸和标准 Android 音量键                                                                                                 |
+| 人体移动输入     | `/sys/ex_ctl/human`（低电平有效：`"0"` = 检测到移动，`"1"` = 无移动；原始输出含末尾的 `\n\0`，须移除 NUL 字节和 ASCII 空白）         |
+| LED              | 没有面板 RGB LED。固件中的 eMMC 活动指示 LED 并非面向用户的面板灯，因此保持原样，不作改动                                            |
+| 息屏             | `brightness-zero`；已确认使用 PWM 背光，但真正的面板电源控制路径尚未经过测试                                                         |
 
 ## 为什么仅供导入
 
@@ -36,7 +36,7 @@ sourceCommit: 9ed23605515042202889b6c00a0373444df17a42
 
 厂商镜像包含 AHT20 温湿度传感器、EM3071x 光线和接近传感器，以及 GC2145 摄像头的设备树条目。运行中的 I2C 总线上也出现了相应条目，但设备树节点并不能证明某个组件已实际安装、已向 Android 提供接口或可供 ha-paneld 使用。报告者表示成品没有摄像头或接近传感器，因此本草案不声明这些可选设备中的任何一个。
 
-固件也包含 Portworld 的 `com.portworld.humansensor`（`BodyInductionService`）工具。它每 2 秒轮询 `/sys/ex_ctl/human`；当 `persist.sys.humansensor.switch=true` 时，会在探测不到移动 30 秒后使屏幕休眠。已在 `YC-SM08P` 实机上确认，`/sys/ex_ctl/human` 返回低电平有效的 `"0\n\0"`（检测到移动）或 `"1\n\0"`（无移动），末尾包含 NUL 字节（`0x00`），Panel Assistant 会一并移除末尾的 ASCII 空白和 NUL 字节。由 Panel Assistant 管理屏幕休眠和唤醒时，请保持 `persist.sys.humansensor.switch=false` 或停用 `com.portworld.humansensor`。
+固件也包含 Portworld 的 `com.portworld.humansensor`（`BodyInductionService`）工具。它每 2 秒轮询 `/sys/ex_ctl/human`；当 `persist.sys.humansensor.switch=true` 时，会在探测不到移动 30 秒后使屏幕休眠。已在 `YC-SM08P` 实机上确认，`/sys/ex_ctl/human` 返回低电平有效的 `"0\n\0"`（检测到移动）或 `"1\n\0"`（无移动），末尾包含 NUL 字节（`0x00`）。在 Panel Assistant 1.1 中，面板应用会将此字节与末尾的 ASCII 空白一并移除。由 Panel Assistant 管理屏幕休眠和唤醒时，请保持 `persist.sys.humansensor.switch=false` 或停用 `com.portworld.humansensor`。
 
 ## 首次激活
 

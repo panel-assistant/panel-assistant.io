@@ -7,7 +7,7 @@ sidebar:
 sourceCommit: a604a8cfdca999d594084f39aedb89b953bb8edf
 ---
 
-Tuya TPA10 i Electron WF1589T nie udostępniają typowej dla Androida kombinacji przycisków głośności i zasilania do uruchamiania trybu odzyskiwania. Standardowe poradniki zaczynające się od „przytrzymaj przyciski zmniejszania głośności i zasilania” nie mają więc zastosowania: te panele korzystają z protokołu Loader firmy Rockchip.
+Tuya TPA10 i Electron WF1589T nie udostępniają typowej dla Androida kombinacji przycisków głośności i zasilania do uruchamiania trybu odzyskiwania. Standardowe poradniki zaczynające się od „przytrzymaj przyciski zmniejszania głośności i zasilania” nie mają więc zastosowania: te panele korzystają z protokołu Loader firmy Rockchip. Jeśli panel ma czarny ekran, zawieszoną aplikację lub zapętla się przy rozruchu, przed pracą na partycjach skorzystaj z poradnika [Odzyskiwanie dostępu do zawieszonego panelu](/pl/hardware/guides/rescue-a-stuck-panel/).
 
 Tworzenie kopii partycji jest operacją tylko do odczytu, ale kopia może być duża. Proces działa przez sieć bez zmiany trybu, wymaga dostępu root i tymczasowo zapisuje każdy obraz w pamięci współdzielonej panelu ([Utwórz kopię teraz](#back-up-now)). Przed rozpoczęciem sprawdź, czy panel ma dość wolnego miejsca na swoją największą partycję. Przywracanie jest bardziej złożone, wymaga kabla USB i laptopa oraz pozostaje eksperymentalne, dopóki pełne odzyskanie nie zostanie potwierdzone na zapasowym urządzeniu.
 

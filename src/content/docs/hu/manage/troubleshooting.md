@@ -27,9 +27,9 @@ A sebességet a panel és maga az irányítópult is befolyásolja. A [Teljesít
 
 ## HTTPS- és Let's Encrypt-tanúsítványhibák
 
-Ha a Home Assistant asztali böngészőben betöltődik HTTPS-en, a falipanel viszont nem megbízható tanúsítványt jelez, ellenőrizd, melyik Let's Encrypt-gyökértanúsítványra vezeti vissza a tanúsítványláncot a fordított proxy. Vesd össze a panel `/diag` jelentésének `[tls-trust]` sorával:
+Ha a Home Assistant asztali böngészőben betöltődik HTTPS-en, a falipanel viszont nem megbízható tanúsítványt jelez, ellenőrizd, melyik Let's Encrypt-gyökértanúsítványra vezeti vissza a tanúsítványláncot a fordított proxy. Vesd össze az alábbi gyökértanúsítványokkal. A Panel Assistant 1.1-ben a panel `/diag` jelentésének `[tls-trust]` sora mutatja, hogy ezek közül melyekben bízik meg a panel.
 
-- **ISRG Root X1 (`6187b673.0`):** minden archivált teljes falipanel-ROM Android-rendszerszintű tanúsítványtára tartalmazza. A szokásos Let's Encrypt RSA-láncokat és az alapértelmezett, X1-re visszavezethető ECDSA-tanúsítványokat a teljes eszközállomány külön beállítás nélkül elfogadja.
+- **ISRG Root X1 (`6187b673.0`):** minden archivált teljes falipanel-ROM Android-rendszerszintű tanúsítványtára tartalmazza. A szokásos Let's Encrypt RSA-láncokat és az alapértelmezett, X1-re visszavezethető ECDSA-tanúsítványokat ezek a panelek külön beállítás nélkül elfogadják.
 - **ISRG Root X2 (`8794b4e3.0`):** az archivált teljes falipanel-ROM-ok közül csak az Android 14-es panelek (például a Sunworld P76S01 és a ZHICAI SMT1019) és a Shelly Wall Display 2.8.5-ös vagy újabb firmware-ének rendszerszintű tanúsítványtára tartalmazza. A többi archivált Android 8.1-es, 9-es, 10-es és 11-es panelen nincs jelen.
 
 Ha az asztali böngésző elfogadja a Let's Encrypt-tanúsítványt, de az `ISRG Root X2` nélküli panel TLS-ellenőrzése sikertelen, nézd meg, hogy a proxy kizárólag ECDSA-alapú `ISRG Root X2` láncot küld-e az `ISRG Root X1` keresztaláírása nélkül. Állítsd be a fordított proxyt vagy az ACME-klienst az alapértelmezett, `ISRG Root X1`-re visszavezethető tanúsítvány használatára. Így minden panel ellenőrizheti a teljes láncot a TLS-ellenőrzés gyengítése nélkül.
@@ -71,6 +71,12 @@ Ha az üzenet szerint a telepítő ismeretlen eredménnyel állt le, a telepít�
 ## A panel hardvere nem jelenik meg a Home Assistantban
 
 Ha egyes entitások megjelennek, mások pedig hiányoznak, azt általában a modell hardverprofilja magyarázza. A [hardveroldalak](/hu/hardware/) felsorolják, hogy az egyes panelek mit tesznek elérhetővé.
+
+<a id="the-panel-is-stuck-on-a-black-screen-or-frozen-app"></a>
+
+## A panel képernyője elsötétült vagy lefagyott egy alkalmazás
+
+A legtöbb falipanelen nincs fizikai hangerő- vagy bekapcsológomb, így a szokásos androidos helyreállítási tanácsok nem használhatók. Az [Elakadt panel helyreállítása](/hu/hardware/guides/rescue-a-stuck-panel/) az elektromos biztonsággal és az adatvesztés nélküli javítással kezdődik, majd panelenként ismerteti a gyártói helyreállítást.
 
 <a id="something-else"></a>
 

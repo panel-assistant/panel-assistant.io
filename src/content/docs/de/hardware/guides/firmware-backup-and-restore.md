@@ -7,7 +7,7 @@ sidebar:
   order: 3
 ---
 
-Tuya TPA10 und Electron WF1589T bieten nicht die übliche Kombination aus Lautstärke- und Ein/Aus-Tasten für die Android-Wiederherstellung. Standardanleitungen, die mit „Lautstärke leiser und Ein/Aus gedrückt halten“ beginnen, gelten daher nicht: Diese Panels verwenden stattdessen das Loader-Protokoll von Rockchip.
+Tuya TPA10 und Electron WF1589T bieten nicht die übliche Kombination aus Lautstärke- und Ein/Aus-Tasten für die Android-Wiederherstellung. Standardanleitungen, die mit „Lautstärke leiser und Ein/Aus gedrückt halten“ beginnen, gelten daher nicht: Diese Panels verwenden stattdessen das Loader-Protokoll von Rockchip. Wenn dein Panel einen schwarzen Bildschirm zeigt, eine App festhängt oder das Gerät in einer Startschleife steckt, lies zuerst [Ein festhängendes Panel wiederherstellen](/de/hardware/guides/rescue-a-stuck-panel/), bevor du an einzelnen Partitionen arbeitest.
 
 Eine Partitionssicherung liest nur Daten, kann aber groß sein. Sie läuft ohne Moduswechsel über das Netzwerk, benötigt Root und legt jedes Abbild vorübergehend im gemeinsamen Speicher des Panels ab ([Jetzt sichern](#jetzt-sichern)). Prüfe vor dem Start, ob das Panel genug freien Speicher für seine größte Partition hat. Die Wiederherstellung ist aufwendiger, benötigt ein USB-Kabel und einen Laptop und bleibt experimentell, bis eine vollständige Wiederherstellung an einem Ersatzgerät nachgewiesen wurde.
 

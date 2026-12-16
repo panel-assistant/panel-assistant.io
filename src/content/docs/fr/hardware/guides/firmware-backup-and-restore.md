@@ -7,7 +7,7 @@ sidebar:
   order: 3
 ---
 
-Le Tuya TPA10 et l’Electron WF1589T ne proposent pas la combinaison habituelle des boutons de volume et d’alimentation pour accéder au mode de récupération Android. Les guides standard qui commencent par « maintenez Volume bas et Alimentation enfoncés » ne s’appliquent donc pas : ces panneaux utilisent à la place le protocole Loader de Rockchip.
+Le Tuya TPA10 et l’Electron WF1589T ne proposent pas la combinaison habituelle des boutons de volume et d’alimentation pour accéder au mode de récupération Android. Les guides standard qui commencent par « maintenez Volume bas et Alimentation enfoncés » ne s’appliquent donc pas : ces panneaux utilisent à la place le protocole Loader de Rockchip. Si votre panneau reste bloqué sur un écran noir, une application figée ou une boucle de démarrage, consultez d’abord [Récupérer un panneau bloqué](/fr/hardware/guides/rescue-a-stuck-panel/) avant d’intervenir sur les partitions.
 
 La sauvegarde d’une partition s’effectue en lecture seule, mais peut être volumineuse. Elle passe par le réseau sans changement de mode, nécessite un accès root et stocke temporairement chaque image sur le stockage partagé du panneau ([Sauvegarder maintenant](#sauvegarder-maintenant)). Avant de commencer, vérifiez que le panneau dispose d’assez d’espace libre pour sa plus grande partition. La restauration est plus complexe, nécessite un câble USB et un ordinateur portable, et reste expérimentale tant qu’une récupération de bout en bout n’a pas été validée sur un appareil de réserve.
 

@@ -41,6 +41,8 @@ Lav selv en sikkerhedskopi inden en ændring, du er usikker på. Åbn **Install�
 
 Hvis et dashboard ikke kan indlæses efter en opdatering, skyldes det som regel systemets WebView eller selve dashboardet. Panelet har sin egen procedure for [opstart og gendannelse](/da/manage/built-in-renderer/#startup-and-recovery) i den situation. De almindelige årsager er beskrevet i [Fejlfinding](/da/manage/troubleshooting/).
 
+Hvis et vægpanel uden knapper sidder fast med sort skærm, en frosset startapp eller gentagne genstarter, så begynd med [Få et fastlåst panel i gang igen](/da/hardware/guides/rescue-a-stuck-panel/). Her finder du sikkerhedskontrol, gendannelse uden at slette data og producentens gendannelsesmetode for hvert panel.
+
 Gendannelse af systemet under appen er noget andet. Panel Assistant ændrer aldrig panelets firmware. På nogle rootede paneler kan du manuelt sikkerhedskopiere og gendanne firmwarepartitioner. Se [Sikkerhedskopiering og gendannelse af firmware](/da/hardware/guides/firmware-backup-and-restore/).
 
 :::danger

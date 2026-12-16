@@ -37,11 +37,9 @@ A specifikációk a Smatek termékoldaláról származnak. A vezérlési módok 
 
 ## Kezdeti hibakeresési hozzáférés
 
-**Hálózati ADB az 5555-ös TCP-porton számítógép nélkül: nem igazolt.** A már Panel Assistantot futtató panelek vagy a rootjogot kínáló firmware-buildek nem mutatják meg, hogyan lehet egy új panelen először bekapcsolni a hibakeresést.
+Mindkét vizsgált gyári firmware-build (`S9_Android_1.0.2` / `20240712` és `S9_Android_1.1.0` / `20251202`) gyári Android 11-et futtat (`Launcher3QuickStep` és a gyári Beállítások alkalmazás, gyártói kioszkkorlátozás nélkül), és **minden indításkor automatikusan bekapcsolja a hálózati ADB-t az 5555-ös TCP-porton**. Csatlakoztasd a panelt Wi-Fi- vagy Ethernet-hálózathoz, nézd meg az IP-címét az Android beállításaiban, és add meg a Panel Assistantnak a `<ip>:5555` címet.
 
-**A kezdeti USB-hibakeresési eljárás sem ismert.** Kérd el a forgalmazótól a pontos firmware-edhez tartozó hibakeresési útmutatót, és erősíttesd meg, hogy van USB-adatport. Ha USB-hibakeresést biztosít, használd az [USB-telepítőt](/hu/install/install-over-usb/); ne feltételezd, hogy egy töltőport ADB-t is biztosít. Itt nem áll rendelkezésre ellenőrzött gyári menülépéssor.
-
-A rootjog ellenőrzéséhez már működő ADB-kapcsolat szükséges. A roothozzáférés és a kezdeti hibakeresési hozzáférés két külön kérdés.
+Ha az USB-t választod, az Android 11 szabványos **Beállítások → A táblagépről → Buildszám** (koppints hétszer) → **Rendszer → Fejlesztői beállítások → USB-hibakeresés** útvonala is működik adatátvitelre alkalmas kábellel és az [USB-telepítővel](/hu/install/install-over-usb/). A rootjog és a kezdeti hibakeresési hozzáférés két külön kérdés. Ha elakad a panel, lásd az [Elakadt panel helyreállítása](/hu/hardware/guides/rescue-a-stuck-panel/) útmutatót.
 
 <span id="also-sold-as"></span>
 

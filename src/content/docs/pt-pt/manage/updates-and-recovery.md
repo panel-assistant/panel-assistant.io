@@ -41,6 +41,8 @@ Antes de uma alteração sobre a qual tenha dúvidas, faça uma cópia de segura
 
 Se um painel de controlo não carregar depois de uma atualização, a causa é geralmente o WebView do sistema ou o próprio painel de controlo. Para essa situação, o painel tem o seu próprio mecanismo de [arranque e recuperação](/pt-pt/manage/built-in-renderer/#startup-and-recovery). Consulte [Resolução de problemas](/pt-pt/manage/troubleshooting/) para conhecer as causas mais comuns.
 
+Se um painel de parede sem botões ficar com o ecrã preto, com o iniciador bloqueado ou num ciclo de arranque, comece por [Recuperar um painel bloqueado](/pt-pt/hardware/guides/rescue-a-stuck-panel/). O guia inclui verificações de segurança, a recuperação sem perda de dados e o método de recuperação do fabricante para cada painel.
+
 Recuperar o sistema abaixo do nível da aplicação é uma operação diferente. O Panel Assistant nunca altera o firmware do painel. Em alguns painéis com acesso root, pode criar cópias de segurança das partições do firmware e restaurá-las manualmente. Consulte [Cópia de segurança e restauro do firmware](/pt-pt/hardware/guides/firmware-backup-and-restore/).
 
 :::danger

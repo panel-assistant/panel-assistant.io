@@ -6,7 +6,7 @@ sidebar:
   order: 3
 ---
 
-A Tuya TPA10 és az Electron WF1589T nem támogatja a helyreállításhoz szokásos androidos hangerő- és bekapcsológomb-kombinációt. Ezért az olyan útmutatók, amelyek a hangerőcsökkentő és a bekapcsológomb nyomva tartásával kezdődnek, itt nem alkalmazhatók. Ezek a panelek a Rockchip Loader protokollját használják.
+A Tuya TPA10 és az Electron WF1589T nem támogatja a helyreállításhoz szokásos androidos hangerő- és bekapcsológomb-kombinációt. Ezért az olyan útmutatók, amelyek a hangerőcsökkentő és a bekapcsológomb nyomva tartásával kezdődnek, itt nem alkalmazhatók. Ezek a panelek a Rockchip Loader protokollját használják. Ha a panel képernyője elsötétült, lefagyott egy alkalmazás vagy a panel újraindítási ciklusba került, a partíciókkal végzett műveletek előtt próbáld ki az [Elakadt panel helyreállítása](/hu/hardware/guides/rescue-a-stuck-panel/) lépéseit.
 
 A mentés csak olvassa a partíciókat, de sok helyet igényelhet. Hálózaton fut, módváltás nélkül, root hozzáféréssel. Minden lemezképet ideiglenesen a panel megosztott tárhelyére tesz ([Mentés most](#back-up-now)). Mielőtt belekezdesz, ellenőrizd, hogy a panelen van-e elég szabad hely a legnagyobb partíció lemezképéhez. A visszaállítás összetettebb, USB-kábel és laptop kell hozzá, és kísérleti marad, amíg a teljes helyreállítást tartalék eszközön nem igazolták.
 

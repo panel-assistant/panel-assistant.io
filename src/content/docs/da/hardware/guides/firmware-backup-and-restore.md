@@ -7,7 +7,7 @@ sidebar:
   order: 3
 ---
 
-Tuya TPA10 og Electron WF1589T har ikke den sædvanlige kombination af lydstyrke- og tænd/sluk-knapper til Androids gendannelsestilstand. Standardvejledninger, der starter med at holde lydstyrke ned og tænd/sluk inde, gælder derfor ikke. Panelerne bruger i stedet Rockchips Loader-protokol.
+Tuya TPA10 og Electron WF1589T har ikke den sædvanlige kombination af lydstyrke- og tænd/sluk-knapper til Androids gendannelsestilstand. Standardvejledninger, der starter med at holde lydstyrke ned og tænd/sluk inde, gælder derfor ikke. Panelerne bruger i stedet Rockchips Loader-protokol. Hvis dit panel sidder fast med sort skærm, en frosset app eller gentagne genstarter, så prøv først [Få et fastlåst panel i gang igen](/da/hardware/guides/rescue-a-stuck-panel/), før du arbejder med partitionerne.
 
 En sikkerhedskopi af partitionerne ændrer ikke partitionerne, men kan fylde meget. Kopieringen foregår via netværket uden at skifte tilstand, kræver rootadgang og lægger hvert image midlertidigt i panelets delte lager ([Tag en sikkerhedskopi nu](#back-up-now)). Kontrollér inden start, at panelet har plads nok til den største partition. Gendannelse er mere omfattende, kræver et USB-kabel og en bærbar computer og er stadig eksperimentel, indtil det er påvist, at en fuld gendannelse virker på en reserveenhed.
 

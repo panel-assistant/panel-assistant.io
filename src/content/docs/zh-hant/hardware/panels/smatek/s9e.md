@@ -37,11 +37,9 @@ sourceCommit: db41accf6e7b61442c2e01e028d7caf4ddc77cef
 
 ## 初次啟用偵錯存取
 
-**不透過電腦在 TCP 連接埠 5555 啟用網路 ADB 的方法：尚未確立。** 已經執行 Panel Assistant 的面板，或提供 root 的韌體組建，並不能說明新面板首次啟用偵錯的方式。
+經檢查的兩個原廠韌體組建（`S9_Android_1.0.2` / `20240712` 和 `S9_Android_1.1.0` / `20251202`）都使用原版 Android 11（包括 `Launcher3QuickStep` 和原版設定，沒有廠商的專用終端鎖定限制），並且**每次開機都會自動啟用 TCP 5555 連接埠上的網路 ADB**。將面板連上 Wi-Fi 或乙太網路，在 Android 設定中查看面板的 IP 位址，並讓 Panel Assistant 連線至 `<ip>:5555`。
 
-**初次啟用 USB 偵錯的程序也尚未確立。** 請向供應商索取適用於確切韌體版本的偵錯指引，並確認是否有 USB 資料連接埠。若支援 USB 偵錯，請使用 [USB 安裝程式](/zh-hant/install/install-over-usb/)；不要假設充電連接埠提供 ADB。此處沒有經驗證的原廠選單操作順序。
-
-檢查 root 必須先有可正常運作的 ADB 連線。root 存取與初次啟用偵錯存取，是兩個不同的問題。
+若要透過 USB 連線，請透過標準 Android 11 的**設定 → 關於平板電腦 → 版本號碼**連點七次，再前往**系統 → 開發人員選項 → USB 偵錯**，接上可傳輸資料的 USB 線後使用 [USB 安裝程式](/zh-hant/install/install-over-usb/)。取得 root 權限與初次開啟偵錯是兩回事。面板卡住時，請參閱[復原卡住的面板](/zh-hant/hardware/guides/rescue-a-stuck-panel/)。
 
 <span id="also-sold-as"></span>
 

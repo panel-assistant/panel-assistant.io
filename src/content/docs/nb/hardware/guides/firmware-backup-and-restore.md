@@ -6,7 +6,7 @@ sidebar:
   order: 3
 ---
 
-Tuya TPA10 og Electron WF1589T har ikke Androids vanlige kombinasjon av volum- og av/på-knapper for gjenoppretting. Standardveiledninger som begynner med «hold inne volum ned og av/på», gjelder derfor ikke her. Disse panelene bruker Rockchips Loader-protokoll.
+Tuya TPA10 og Electron WF1589T har ikke Androids vanlige kombinasjon av volum- og av/på-knapper for gjenoppretting. Standardveiledninger som begynner med «hold inne volum ned og av/på», gjelder derfor ikke her. Disse panelene bruker Rockchips Loader-protokoll. Hvis panelet har stoppet på en svart skjerm, i en app som har låst seg eller i en oppstartssløyfe, prøv [Få i gang et panel som har låst seg](/nb/hardware/guides/rescue-a-stuck-panel/) før du arbeider med partisjonene.
 
 Sikkerhetskopiering leser bare fra partisjonene, men bildefilene kan bli store. Kopieringen går over nettverket uten modusbytte, krever root-tilgang og lagrer hvert bilde midlertidig på panelets delte lagringsområde ([Sikkerhetskopier nå](#back-up-now)). Sjekk at panelet har nok ledig plass til den største partisjonen før du begynner. Gjenoppretting er mer omfattende og krever en USB-kabel og en bærbar PC. Den er fortsatt eksperimentell inntil det er bekreftet at hele gjenopprettingen fungerer på en reserveenhet.
 

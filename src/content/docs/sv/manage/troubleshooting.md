@@ -27,7 +27,7 @@ Det kan bero både på panelen och på kontrollpanelen. I [Prestanda](/sv/manage
 
 ## Certifikatfel med HTTPS och Let's Encrypt
 
-Om Home Assistant öppnas via HTTPS i datorns webbläsare men väggpanelen rapporterar att certifikatet inte är betrott, kontrollera vilken Let's Encrypt-rotkedja den omvända proxyn skickar och jämför med raden `[tls-trust]` i panelens `/diag`-rapport.
+Om Home Assistant öppnas via HTTPS i datorns webbläsare men väggpanelen rapporterar att certifikatet inte är betrott, kontrollera vilken Let's Encrypt-rotkedja den omvända proxyn skickar och jämför med rotcertifikaten nedan. I Panel Assistant 1.1 visar raden `[tls-trust]` i panelens `/diag`-rapport vilka av dem panelen litar på.
 
 - **ISRG Root X1 (`6187b673.0`)** finns i Androids systemlager för betrodda certifikatutfärdare på alla väggpaneler som vi har arkiverat fullständiga ROM-avbildningar för. Vanliga Let's Encrypt RSA-kedjor och standardcertifikat för ECDSA med kedja till X1 valideras på alla dessa paneler utan extra inställningar.
 - **ISRG Root X2 (`8794b4e3.0`)** finns bland de arkiverade fullständiga ROM-avbildningarna bara i systemlagret på paneler med Android 14 (till exempel Sunworld P76S01 och ZHICAI SMT1019) och Shelly Wall Display med firmware 2.8.5 eller senare. Det saknas på alla övriga arkiverade paneler med Android 8.1, 9, 10 och 11.
@@ -71,6 +71,12 @@ Om det står att installationsprogrammet ”stannade med ett okänt resultat”,
 ## Panelens hårdvara visas inte i Home Assistant
 
 Om vissa entiteter visas men andra saknas beror det oftast på modellens hårdvaruprofil. På [hårdvarusidorna](/sv/hardware/) ser du vilka funktioner varje panel gör tillgängliga.
+
+<a id="the-panel-is-stuck-on-a-black-screen-or-frozen-app"></a>
+
+## Panelen har fastnat på en svart skärm eller i en låst app
+
+De flesta väggpaneler har inga fysiska volymknappar eller strömknappar. Vanliga råd om Android-återställning gäller därför inte. [Få igång en panel som har fastnat](/sv/hardware/guides/rescue-a-stuck-panel/) börjar med elsäkerhet och åtgärder som bevarar data och visar sedan tillverkarens återställningsmetod för varje panel.
 
 <a id="something-else"></a>
 

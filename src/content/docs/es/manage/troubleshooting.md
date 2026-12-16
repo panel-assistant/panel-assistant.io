@@ -24,9 +24,9 @@ Parte del problema está en el panel y parte en el panel de control. [Rendimient
 
 ## Errores de certificados HTTPS y Let’s Encrypt
 
-Si Home Assistant carga por HTTPS en un navegador de escritorio pero un panel de pared indica que el certificado no es de confianza, comprueba qué cadena de Let’s Encrypt sirve el proxy inverso y compárala con la línea `[tls-trust]` del informe `/diag` del panel:
+Si Home Assistant carga por HTTPS en un navegador de escritorio pero un panel de pared indica que el certificado no es de confianza, comprueba qué cadena de confianza de Let’s Encrypt sirve el proxy inverso y compárala con las raíces indicadas abajo. En Panel Assistant 1.1, la línea `[tls-trust]` del informe `/diag` del panel muestra en cuáles de esas raíces confía el panel.
 
-- **ISRG Root X1 (`6187b673.0`):** está en el almacén de CA de Android de todos los paneles de pared con ROM completa archivada. Las cadenas RSA estándar y los certificados ECDSA predeterminados de Let’s Encrypt encadenados a X1 se validan sin ajustes en todo el conjunto de paneles.
+- **ISRG Root X1 (`6187b673.0`):** está en el almacén de CA de Android de todos los paneles de pared con ROM completa archivada. Las cadenas RSA estándar y los certificados ECDSA predeterminados de Let’s Encrypt encadenados a X1 se validan sin ajustes en estos paneles.
 - **ISRG Root X2 (`8794b4e3.0`):** de los paneles con ROM completa archivada, solo está en el almacén del sistema de los paneles Android 14 (como Sunworld P76S01 y ZHICAI SMT1019) y de los Shelly Wall Display con firmware 2.8.5 o posterior. Falta en los demás paneles archivados con Android 8.1, 9, 10 y 11.
 
 Si un panel sin `ISRG Root X2` no puede validar por TLS un proxy inverso con Let’s Encrypt y los navegadores de escritorio sí pueden, comprueba si el proxy sirve una cadena exclusivamente ECDSA de `ISRG Root X2` sin la firma cruzada de `ISRG Root X1`. Configura el proxy inverso o el cliente ACME para que sirva el certificado predeterminado encadenado a `ISRG Root X1`. Así todos los paneles podrán validar la cadena sin debilitar la verificación de TLS.
@@ -56,6 +56,10 @@ Si el mensaje dice que el instalador «se detuvo con un resultado no reconocido�
 ## El hardware del panel no aparece en Home Assistant
 
 Si aparecen algunas entidades y otras no, normalmente se debe al perfil de hardware del modelo, más que a un problema de conexión. Las [páginas de hardware](/es/hardware/) indican qué expone cada panel.
+
+## El panel se queda con la pantalla en negro o con una aplicación bloqueada
+
+La mayoría de los paneles de pared carecen de botones físicos de volumen o encendido, por lo que los consejos habituales de recuperación de Android no se aplican. [Recuperar un panel bloqueado](/es/hardware/guides/rescue-a-stuck-panel/) empieza por la seguridad eléctrica y las soluciones que conservan los datos, y a continuación indica el método de recuperación del fabricante para cada panel.
 
 ## Otro problema
 

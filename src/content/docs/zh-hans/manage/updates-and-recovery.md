@@ -40,6 +40,8 @@ Panel Assistant 在做出任何改动前都会检查面板。从 Home Assistant 
 
 更新后仪表盘无法加载，通常是系统 WebView 或仪表盘自身的问题。面板为此提供了自身的 [启动与恢复](/zh-hans/manage/built-in-renderer/#启动与恢复)机制。[故障排查](/zh-hans/manage/troubleshooting/)介绍了常见原因。
 
+如果没有恢复组合键的壁挂面板出现黑屏、启动器卡死或反复重启，请先参阅[恢复卡住的面板](/zh-hans/hardware/guides/rescue-a-stuck-panel/)，其中介绍了安全检查、不清除数据的恢复方法以及各面板的厂商恢复方式。
+
 应用以下层级的恢复是另一回事。Panel Assistant 从不改动面板固件，但部分已取得 root 权限的面板可以手动备份和恢复固件分区，相关步骤见 [固件备份与恢复](/zh-hans/hardware/guides/firmware-backup-and-restore/)。
 
 :::danger
