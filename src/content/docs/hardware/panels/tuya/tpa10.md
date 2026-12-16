@@ -54,7 +54,7 @@ Check the firmware first. The USB diagnostics app enabled ADB access on the test
 | Released | About August 2023 (est.); FCC ID 2A789-TPA10, listed as "Control Panel MAX," was granted around 22 August 2023 ([FCC ID 2A789-TPA10 grant record](https://fccid.io/2A789-TPA10))                   |
 
 :::tip
-Changing firmware on a button-less panel? Read [Firmware backup and restore](/hardware/guides/firmware-backup-and-restore/) first. The TPA10 (rk3566, Android 11, 7.28 GB eMMC `mmcblk2`) has a verified software-entered Loader route through `adb reboot loader` and `rkdeveloptool`. The recessed [pin-hole button](#buttons) is not a Linux input, and its factory-reset or Maskrom behaviour has not been safely confirmed, so do not rely on it as a recovery route.
+Changing firmware on a button-less panel? Read [Firmware backup and restore](/hardware/guides/firmware-backup-and-restore/) first. The TPA10 (rk3566, Android 11, 7.28 GB eMMC `mmcblk2`) supports software Loader entry via `adb reboot loader`, hardware Loader entry by holding the **bottom-right physical button** while connecting **USB-C power only** (detached from the wall backplate; an under-powered USB port can drop into Maskrom with a blank screen), and Android Recovery by holding that same **bottom-right physical button** while powering on from the **wall backplate**. Do not rely on the recessed [pin-hole button](#buttons), never erase `vendor_storage` (stores `tuya.uuid`, `tuya.key`, `tuya.fwkey` and `tuya.cmiit`), and never cross-flash mismatched `boot`/`dtbo`/`vbmeta` sets across hardware revisions.
 :::
 
 ## Firmware and root access
