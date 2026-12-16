@@ -10,6 +10,7 @@ on:
     paths-ignore:
       - tools/firmware-index/*.dat
       - tools/firmware-index/*-release-notes.json
+      - tools/ha-frontend/frontend-floor.json
   workflow_dispatch:
     inputs:
       release_tag:
@@ -60,6 +61,9 @@ jobs:
 
       - name: Test firmware monitors
         run: python -m unittest discover -s tools/firmware-index -p 'test_*.py'
+
+      - name: Test the frontend floor monitor
+        run: python -m unittest discover -s tools/ha-frontend -p 'test_*.py'
 
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
