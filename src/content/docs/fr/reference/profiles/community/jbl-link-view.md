@@ -48,7 +48,7 @@ L’espace utilisateur est exclusivement en `armeabi-v7a` 32 bits et `config_web
 
 ## Première activation
 
-Suivez la [procédure du catalogue communautaire](/fr/reference/profiles/community/) pour importer `docs/profiles/unofficial/community-jbl-link-view.yaml` (dans Panel Assistant 1.1), le valider et l’activer pendant qu’une personne peut voir et toucher l’écran. Après le redémarrage :
+Suivez la [procédure du catalogue communautaire](/fr/reference/profiles/community/) pour importer `docs/profiles/unofficial/community-jbl-link-view.yaml` (dans Panel Assistant 1.1), le valider et l’activer pendant qu’une personne peut voir et toucher l’écran. Après le redémarrage :
 
 1. Vérifiez que la page des profils indique `Unofficial JBL Link View (opal)` comme profil actif et que le système ne revient pas au profil générique.
 2. Vérifiez la baisse de luminosité, l’extinction de l’écran via `brightness-zero` et le réveil par appui depuis l’interface du panneau et depuis Home Assistant.
