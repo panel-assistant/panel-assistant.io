@@ -542,7 +542,11 @@ test('owner-prepared panels are separated on Choose a panel and Aqara Panel Hub 
   }
   assert.match(echoPlain, /1\.1\.0\+[\s\S]{0,140}ro\.product\.system\.device/);
   assert.match(echoPlain, /zero-root posture[\s\S]{0,140}AccessibilityService/i);
-  assert.match(echoPlain, /default to brightness-zero/i);
+  assert.match(
+    echoPlain,
+    /default to brightness-zero[\s\S]{0,120}intended to keep touch-wake available pending live bench evidence/i,
+  );
+  assert.match(echoPlain, /goodix-ts\.idc[\s\S]{0,120}checkers, cronos and rook/i);
   assert.match(echoPlain, /dashboard_zoom: 85/);
   assert.match(echoPlain, /OPT3001[\s\S]{0,80}no optical proximity sensor/i);
   assert.match(echoPlain, /Echo Spot/);
