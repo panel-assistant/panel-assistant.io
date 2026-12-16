@@ -1,0 +1,89 @@
+---
+// Home Assistant's modern frontend floor, from tools/ha-frontend/frontend-floor.json. That file is
+// written by the frontend floor monitor (.github/workflows/ha-frontend-floor.yml); no number here
+// is typed by hand. `current` renders the one-line current floor, otherwise the history table.
+import data from '../../tools/ha-frontend/frontend-floor.json';
+
+interface Props {
+  current?: boolean;
+}
+type Floor = Record<string, number | string | null>;
+type Frontend = { modern: Floor; requires: string[] };
+
+const engines = [
+  ['chromium', 'Chromium and Android WebView'],
+  ['firefox', 'Firefox and GeckoView'],
+  ['safari', 'Safari on a Mac'],
+  ['ios', 'iPhone and iPad'],
+  ['samsung', 'Samsung Internet'],
+] as const;
+const frontends = data.frontends as Record<string, Frontend>;
+const releases = [...data.core].reverse();
+if (!releases.length) throw new Error('frontend-floor.json lists no Home Assistant release');
+for (const { core, frontend } of releases) {
+  if (!frontends[frontend]?.modern?.chromium)
+    throw new Error(`frontend-floor.json: Home Assistant ${core} has no Chromium floor`);
+}
+const value = (v: number | string | null | undefined) => (v == null ? '—' : String(v));
+const key = (f: Frontend) =>
+  JSON.stringify([...engines.map(([e]) => f.modern[e] ?? null), f.requires]);
+
+// One row per change of the floor, oldest first while grouping, shown newest first.
+const groups: { first: string; last: string; frontend: Frontend }[] = [];
+for (const { core, frontend } of releases) {
+  const f = frontends[frontend];
+  const previous = groups.at(-1);
+  if (previous && key(previous.frontend) === key(f)) previous.last = core;
+  else groups.push({ first: core, last: core, frontend: f });
+}
+groups.reverse();
+const newest = data.core[0];
+const now = frontends[newest.frontend];
+const { current } = Astro.props;
+---
+
+{current ? (
+  <p>
+    <strong>
+      Home Assistant {newest.core} gives the modern build to Chromium and Android WebView{' '}
+      {now.modern.chromium} or newer, Firefox and GeckoView {now.modern.firefox} or newer, and
+      Safari {value(now.modern.safari)} or newer
+    </strong>
+    {now.requires.length
+      ? ` (the engine must also support JavaScript's ${now.requires.join(', ')})`
+      : ''}
+    . Anything older gets the legacy build.
+  </p>
+) : (
+  <div class="frontend-floor" tabindex="0" role="region" aria-label="Modern frontend floor history">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Home Assistant</th>
+          {engines.map(([, label]) => (
+            <th scope="col">{label}</th>
+          ))}
+        </tr>
+      </thead>
+      <tbody>
+        {groups.map(({ first, last, frontend }) => (
+          <tr>
+            <th scope="row">{first === last ? first : `${first} to ${last}`}</th>
+            {engines.map(([engine]) => (
+              <td>{value(frontend.modern[engine])}</td>
+            ))}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+)}
+
+<style>
+  .frontend-floor {
+    overflow-x: auto;
+  }
+  .frontend-floor th[scope='row'] {
+    white-space: nowrap;
+  }
+</style>

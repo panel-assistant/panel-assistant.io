@@ -1,0 +1,38 @@
+---
+title: Home Assistant's modern frontend floor
+description: Home Assistant serves a modern and a legacy build of its dashboard, and the panel's browser engine decides which one it gets. The current floor, how it has moved, and what falling below it costs.
+sidebar:
+  label: Modern frontend floor
+  order: 2.5
+---
+
+import FrontendFloor from '../../../../components/FrontendFloor.astro';
+
+Home Assistant ships its dashboard in two builds. Each time a panel opens Home Assistant, the page checks the browser engine: an engine at or above the **modern floor** gets the modern build, and anything older gets the legacy build, converted to older JavaScript with extra compatibility code.
+
+<FrontendFloor current />
+
+On most panels the engine is Android's system WebView, so the number to compare is its Chromium version. [Updating the system WebView](/hardware/guides/update-the-webview/) explains how to find and raise it.
+
+## What the legacy build costs
+
+A panel below the floor still shows a dashboard, so the difference is easy to miss. It costs:
+
+- **Speed.** The legacy build is larger and does more work in the browser, which a panel's slow processor feels most when the dashboard first loads.
+- **Testing.** Home Assistant's developers and most of its users run the modern build, so problems that only appear in the legacy build are found later.
+- **Custom cards.** Cards and panels installed from HACS bring their own code, written for current browsers. Home Assistant does not convert it for the legacy build, so on an old engine some of them do not load.
+- **Security fixes.** Chromium's security fixes go only to its current versions, which are above Home Assistant's floor, so an engine below the floor no longer receives them.
+
+## The floor moves
+
+Home Assistant sets the floor from the browser versions in use when each release's frontend is built, so it changes with most releases. For Chromium it was 109 through most of 2025 and 2026, until Home Assistant 2026.9 raised it to 129, and it has risen by about one version a month since. A WebView that clears the floor today can fall below it later unless it is updated.
+
+Keeping every panel above the floor is one of Panel Assistant's main aims.
+
+## Floor history
+
+The lowest version of each engine that gets the modern build, for each Home Assistant release since 2025.1.
+
+<FrontendFloor />
+
+This table is generated from the `isModern` test in each release's frontend (`hass_frontend/index.html` in the `home-assistant-frontend` package that Home Assistant pins), and it is updated automatically when Home Assistant publishes a release.
