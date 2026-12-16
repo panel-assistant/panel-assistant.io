@@ -346,16 +346,34 @@ test('buttonless rescue guide leads with safety, non-destructive fixes, and vend
 
   const src = readFileSync('src/content/docs/hardware/guides/rescue-a-stuck-panel.md', 'utf8');
   const bashBlocks = [...src.matchAll(/```bash\n([\s\S]*?)```/g)].map((m) => m[1]);
-  assert.ok(bashBlocks.length >= 3, 'expected at least 3 bash blocks');
-  assert.match(bashBlocks[0], /TARGET=YOUR_USB_SERIAL/);
+  assert.ok(
+    bashBlocks.length >= 4,
+    'expected separate network and USB bash setup blocks plus rescue blocks',
+  );
+  assert.match(bashBlocks[0], /TARGET="\$PANEL_IP:5555"/);
+  assert.doesNotMatch(bashBlocks[0], /YOUR_USB_SERIAL/);
+  assert.match(bashBlocks[1], /TARGET=YOUR_USB_SERIAL/);
+  assert.doesNotMatch(bashBlocks[1], /PANEL_IP/);
   for (const [i, block] of bashBlocks.entries()) {
     const check = spawnSync('bash', ['-n'], { input: block, encoding: 'utf8' });
     assert.equal(check.status, 0, `bash -n failed on block ${i + 1}: ${check.stderr}`);
+    assert.ok(
+      [...block.matchAll(/^TARGET=/gm)].length <= 1,
+      `bash block ${i + 1} assigns TARGET more than once`,
+    );
   }
   const psBlocks = [...src.matchAll(/```powershell\n([\s\S]*?)```/g)].map((m) => m[1]);
-  assert.ok(psBlocks.length >= 1, 'expected a Windows PowerShell setup block');
-  assert.match(psBlocks[0], /\$TARGET = "YOUR_USB_SERIAL"/);
+  assert.ok(psBlocks.length >= 2, 'expected separate network and USB PowerShell setup blocks');
   assert.match(psBlocks[0], /\.\\adb\.exe connect \$TARGET/);
+  assert.doesNotMatch(psBlocks[0], /YOUR_USB_SERIAL/);
+  assert.match(psBlocks[1], /\$TARGET = "YOUR_USB_SERIAL"/);
+  assert.doesNotMatch(psBlocks[1], /PANEL_IP/);
+  for (const [i, block] of psBlocks.entries()) {
+    assert.ok(
+      [...block.matchAll(/^\$TARGET\s*=/gm)].length <= 1,
+      `powershell block ${i + 1} assigns $TARGET more than once`,
+    );
+  }
 });
 
 test('the active old-app Repair contains the manual route in every locale', () => {

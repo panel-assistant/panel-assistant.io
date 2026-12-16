@@ -47,31 +47,36 @@ Install Google's free Android Platform Tools (`adb`) on your computer:
 - **macOS**: run `brew install --cask android-platform-tools` in Terminal.
 - **Linux (Debian/Ubuntu)**: run `sudo apt install adb fastboot`.
 
-Next, connect to the panel and save its exact target ID in `TARGET` (or `$TARGET` in PowerShell) so every command reaches only that panel even if another Android device is connected.
+Next, connect to the panel and save its exact target ID in `TARGET` (or `$TARGET` in PowerShell) so every command reaches only that panel even if another Android device is connected. Use **either** the network block **or** the USB-OTG block for your computer.
 
-**macOS and Linux (Terminal):**
+**macOS and Linux (Terminal), over the network** (network ADB is already on at boot on Smatek S9E, Sunworld YC-SM55P on Android 14 V0.02, ZHICAI SMT1019 V2.0, and Sonoff NSPanel Pro with Developer Mode enabled):
 
 ```bash
-# Network ADB (already on at boot on Smatek S9E, Sunworld YC-SM55P on Android 14 V0.02,
-# ZHICAI SMT1019 V2.0, and Sonoff NSPanel Pro with Developer Mode enabled)
 PANEL_IP=192.168.1.50        # replace with your panel's IP address
 TARGET="$PANEL_IP:5555"
 adb connect "$TARGET"
+adb devices
+```
 
-# Or over USB-OTG: list connected devices, then set TARGET to the panel's USB serial
+**macOS and Linux (Terminal), over USB-OTG** (run `adb devices` first to read the panel's USB serial, then set `TARGET`):
+
+```bash
 adb devices
 TARGET=YOUR_USB_SERIAL       # replace with the serial printed by adb devices
 ```
 
-**Windows (PowerShell, inside `C:\platform-tools`):**
+**Windows (PowerShell, inside `C:\platform-tools`), over the network:**
 
 ```powershell
-# Network ADB
 $PANEL_IP = "192.168.1.50"   # replace with your panel's IP address
 $TARGET = "${PANEL_IP}:5555"
 .\adb.exe connect $TARGET
+.\adb.exe devices
+```
 
-# Or over USB-OTG: list connected devices, then set $TARGET to the panel's USB serial
+**Windows (PowerShell, inside `C:\platform-tools`), over USB-OTG** (run `.\adb.exe devices` first to read the panel's USB serial, then set `$TARGET`):
+
+```powershell
 .\adb.exe devices
 $TARGET = "YOUR_USB_SERIAL"  # replace with the serial printed by adb devices
 ```
