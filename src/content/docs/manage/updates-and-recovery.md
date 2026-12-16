@@ -39,6 +39,8 @@ Before a change you are unsure about, make a backup yourself: on the panel's web
 
 A dashboard that will not load after an update is usually the system WebView or the dashboard itself, and the panel has its own [startup and recovery](/manage/built-in-renderer/#startup-and-recovery) behaviour for that. [Troubleshooting](/manage/troubleshooting/) covers the usual causes.
 
+If a buttonless wall panel is stuck on a black screen, a frozen launcher or a boot loop, start with [Rescue a stuck panel](/hardware/guides/rescue-a-stuck-panel/), which covers safety checks, non-destructive recovery and each panel's vendor recovery route.
+
 Recovery below the app is a different matter. Panel Assistant never touches a panel's firmware, but some rooted panels can have their firmware partitions backed up and restored by hand, and that is documented in [firmware backup and restore](/hardware/guides/firmware-backup-and-restore/).
 
 :::danger

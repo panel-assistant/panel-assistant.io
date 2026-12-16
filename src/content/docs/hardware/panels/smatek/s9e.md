@@ -34,11 +34,9 @@ A 10.1 in **1920×1200** RK3566 in-wall panel, the same SoC family as the TPA10,
 
 ## Initial debugging access
 
-**Network ADB on TCP port 5555 without a computer: not established.** Panels already running Panel Assistant, or a firmware build that offers root, do not show how debugging is first turned on for a new panel.
+Both examined stock firmware builds (`S9_Android_1.0.2` / `20240712` and `S9_Android_1.1.0` / `20251202`) ship stock Android 11 (`Launcher3QuickStep` and stock Settings, with no vendor kiosk lock-in) and start **network ADB on TCP port 5555 automatically at every boot**. Connect the panel to Wi-Fi or Ethernet, read its IP address in Android Settings, and point Panel Assistant at `<ip>:5555`.
 
-**The initial USB debugging procedure is not established either.** Ask the supplier for the debugging instructions for your exact firmware and confirmation of a USB data port. If it provides USB debugging, use the [USB installer](/install/install-over-usb/); do not assume a charging port provides ADB. No verified factory-menu sequence is available here.
-
-Root checks require an already working ADB connection. Root access and initial debugging access are separate questions.
+If you prefer USB, standard Android 11 **Settings → About tablet → Build number** (tap seven times) → **System → Developer options → USB debugging** also works with a data-capable cable and the [USB installer](/install/install-over-usb/). Root access and initial debugging access are separate questions. If a panel becomes stuck, see [Rescue a stuck panel](/hardware/guides/rescue-a-stuck-panel/).
 
 ## Also sold as
 

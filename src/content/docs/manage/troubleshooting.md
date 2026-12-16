@@ -54,6 +54,10 @@ If the message says the installer "stopped with an unrecognised result", that th
 
 If some entities appear and others do not, that is usually the hardware profile for the model rather than a connection problem. The [hardware pages](/hardware/) say what each panel exposes.
 
+## The panel is stuck on a black screen or frozen app
+
+Most wall panels have no physical Volume or Power buttons, so standard Android recovery advice does not apply. [Rescue a stuck panel](/hardware/guides/rescue-a-stuck-panel/) starts with electrical safety and non-destructive fixes before listing each panel's vendor recovery route.
+
 ## Something else
 
 If the answer is not on this site or in the reference documentation it links to, ask in the [integration issues](https://github.com/panel-assistant/ha-integration/issues) or, for anything about the panel app itself, the [ha-paneld issues](https://github.com/panel-assistant/android/issues). Include the panel model, the version from the panel's device page and the diagnostics download, because those three are what any answer will start from. The diagnostics are already redacted, but read them through before you post them in public and remove anything left that identifies your panel, your network or your Home Assistant setup.

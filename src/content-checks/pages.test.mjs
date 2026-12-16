@@ -266,19 +266,29 @@ test('no instruction for a Configure page setting asks the reader to save', () =
 
 // Reader contract: inspect built page content, including the routes offered to new owners.
 test('panel access guidance distinguishes initial debugging from root and unknown routes', () => {
-  for (const model of [
-    'electron/wf1589t',
-    'electron/wf2489t',
-    'electron/smt156',
-    'electron/smt97t',
-    'smatek/s9e',
-  ]) {
+  for (const model of ['electron/wf1589t', 'electron/smt156', 'electron/smt97t']) {
     const t = text(`/hardware/panels/${model}/`);
     assert.match(t, /Initial debugging access/);
     assert.match(t, /TCP port 5555[^.]*not established/);
     assert.match(t, /initial USB debugging[^.]*not established/i);
     assert.match(t, /root[^.]*already working ADB connection/i);
   }
+  assert.match(
+    text('/hardware/panels/smatek/s9e/'),
+    /Initial debugging access[\s\S]*network ADB on TCP port 5555 automatically at every boot/i,
+  );
+  assert.match(
+    text('/hardware/panels/electron/wf2489t/'),
+    /Initial debugging access[\s\S]*Stock V1\.0A[\s\S]*USB debugging[\s\S]*Supplier V2\.0[\s\S]*TCP port 5555/i,
+  );
+  assert.match(
+    text('/hardware/panels/sunworld/yc-sm55p/'),
+    /Initial debugging access[\s\S]*TCP port 5555 enabled out of the box[\s\S]*Android 11 or 13/i,
+  );
+  assert.match(
+    text('/hardware/panels/sonoff/nspanel-pro-gen2-86/'),
+    /Initial debugging access[\s\S]*eWeLink Developer Mode[\s\S]*TCP port 5555[\s\S]*4\.6\.0 and 4\.7\.0/i,
+  );
   for (const model of ['wall-display', 'wall-display-x2', 'wall-display-x1i', 'wall-display-xl']) {
     assert.match(
       text(`/hardware/panels/shelly/${model}/`),
@@ -286,6 +296,38 @@ test('panel access guidance distinguishes initial debugging from root and unknow
     );
   }
   assert.match(text('/install/prepare-a-panel/'), /USB access is also unverified/);
+});
+
+test('find-a-good-panel lists the four verified panels under recorded setup steps', () => {
+  const body = content('/install/find-a-good-panel/');
+  const recorded = body
+    .split('<h3 id="set-up-from-the-makers-firmware-with-the-steps-recorded"')[1]
+    .split('<h3 id="running-but-the-first-step-is-not-yet-recorded"')[0];
+  for (const href of [
+    '/hardware/panels/smatek/s9e/',
+    '/hardware/panels/electron/wf2489t/',
+    '/hardware/panels/sunworld/yc-sm55p/',
+    '/hardware/panels/sonoff/nspanel-pro-gen2-86/',
+  ]) {
+    assert.ok(recorded.includes(`href="${href}"`), `missing ${href} in recorded steps table`);
+  }
+});
+
+test('buttonless rescue guide leads with safety, non-destructive fixes, and vendor recovery routes', () => {
+  const t = text('/hardware/guides/rescue-a-stuck-panel/');
+  const safety = t.indexOf('Safety and cables first');
+  const stage1 = t.indexOf('Stage 1: rescue without wiping');
+  const stage2 = t.indexOf('Stage 2: vendor recovery routes');
+  assert.ok(
+    safety >= 0 && stage1 > safety && stage2 > stage1,
+    'expected safety -> stage 1 -> stage 2 order',
+  );
+  assert.match(t, /Switch off the mains breaker/);
+  assert.match(t, /Win \+ I/);
+  assert.match(t, /5 interrupted power cycles/);
+  assert.match(t, /Never wipe or format the updatekey partition/);
+  assert.match(t, /Do not factory reset a working Meta Portal/);
+  assert.doesNotMatch(t, /\badb root\b|\bsu 0\b|magisk/i);
 });
 
 test('the active old-app Repair contains the manual route in every locale', () => {

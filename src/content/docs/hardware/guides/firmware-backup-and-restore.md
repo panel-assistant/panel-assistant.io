@@ -6,7 +6,7 @@ sidebar:
   order: 3
 ---
 
-The Tuya TPA10 and Electron WF1589T do not provide the usual Android volume-and-power recovery combination. Standard guides that start with "hold Volume-Down and Power" therefore do not apply: these panels use Rockchip's Loader protocol instead.
+The Tuya TPA10 and Electron WF1589T do not provide the usual Android volume-and-power recovery combination. Standard guides that start with "hold Volume-Down and Power" therefore do not apply: these panels use Rockchip's Loader protocol instead. If your panel is stuck on a black screen, frozen app or boot loop, try [Rescue a stuck panel](/hardware/guides/rescue-a-stuck-panel/) first before doing partition-level work.
 
 A partition backup is read-only but can be large. It runs over the network with no mode change, needs root, and stages each image temporarily on the panel's shared storage ([Back up now](#back-up-now)). Confirm that the panel has enough free space for its largest partition before starting. Restoring is more involved, needs a USB cable and a laptop, and remains experimental until an end-to-end recovery has been proved on a spare unit.
 
