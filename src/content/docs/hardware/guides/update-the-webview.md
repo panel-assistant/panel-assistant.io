@@ -18,8 +18,13 @@ Before replacing a panel's system WebView, check which `config_webview_packages.
 
 1. **Locked signature-pinned vendor provider (Meta Portal Gen 1, Gen 2, Go, and Plus Gen 2):** `framework-res.apk` accepts only Meta's signature-pinned `com.facebook.portal.webview`. Standalone AOSP `com.android.webview` sideloading is rejected and no newer vendor WebView is available (see [Vendor-locked panels](#vendor-locked-panels)).
 2. **`com.google.android.webview`-only (Sunworld YC-SM55P / P76S01):** Android's `WebViewUpdateService` ignores AOSP `com.android.webview`. Update `com.google.android.webview` (`arm64-v8a`) through Google Play; never sideload `com.android.webview`.
-3. **`com.android.webview`-only without a vendor signature pin (Sonoff NSPanel Pro 86P/120P, Smatek S9E, Smatek T6E/S6E and Sznaner 86M, Tuya TPA10, Aqara Panel Hub S1 Plus, Lenovo ThinkSmart View on LineageOS 15.1):** install an AOSP/LineageOS `com.android.webview` build matching the panel's ABI and Android API level (API 27 panels cap at Chromium 138; the signature-locked Tuya TPA10 requires its [one-time root swap](/hardware/panels/tuya/tpa10/#webview-update-this-first) before same-signer updates). The original Android 7.0 Shelly Wall Display uses Shelly's official `com.google.android.webview` update ZIP, capped at Chromium 119.
-4. **Multi-provider (ZHICAI SMT1019 / WF2489T, Shelly Wall Display V2 on firmware 2.8.5+, Amazon Echo Show 5/8 Gen 1 & 2 on LineageOS 18.1):** supports both `com.android.webview` and `com.google.android.webview` (or an owner-selected provider via WebView settings).
+3. **`com.android.webview`-only firmware (Sonoff NSPanel Pro 86P/120P, Smatek T6E/S6E and Sznaner 86M, Smatek S9E, Tuya TPA10, Aqara Panel Hub S1 Plus, Lenovo ThinkSmart View on LineageOS 15.1):** Android's provider allowlist accepts `com.android.webview`, but the install route depends on each panel's signer lock and verification state:
+   - **Direct `com.android.webview` sideload:** Sonoff NSPanel Pro 86P/120P, Smatek T6E/S6E and Sznaner 86M, and Lenovo ThinkSmart View (API 27 panels cap at Chromium 138), plus owner-provisioned Aqara Panel Hub S1 Plus (`armeabi-v7a`).
+   - **Signature-locked root swap required:** Tuya TPA10 rejects plain sideloads and requires its [one-time root swap](/hardware/panels/tuya/tpa10/#webview-update-this-first) before same-signer updates.
+   - **No established replacement yet:** Smatek S9E's firmware allowlist names `com.android.webview`, but neither firmware has a verified replacement route yet (see the table below).
+4. **Multi-provider firmware (ZHICAI SMT1019 / WF2489T, Shelly Wall Display V2 on firmware 2.8.5+, Amazon Echo Show 5/8 Gen 1 & 2 on LineageOS 18.1):** `config_webview_packages.xml` lists multiple providers, but follow each panel's verified route rather than sideloading blindly. On **ZHICAI SMT1019 / WF2489T**, update _Android System WebView_ from Google Play (do not sideload `com.android.webview`, as its product overlay may ignore a sideloaded provider); on **Amazon Echo Show LineageOS 18.1**, sideload `armeabi-v7a` `com.android.webview`; on **Shelly Wall Display V2 2.8.5+**, use the firmware's WebView settings.
+
+Separately, the **original Android 7.0 Shelly Wall Display** uses Shelly's official `com.google.android.webview` update ZIP (capped at Chromium 119; see [the Shelly Wall Display family page](/hardware/panels/shelly/#webview)) rather than an AOSP `com.android.webview` sideload.
 
 ## Manual fallback
 
@@ -69,7 +74,7 @@ The **Shelly X2i** is limited to Chromium **131** on the firmware verified befor
 
 ## Sideload and verify
 
-Applies only to panels whose firmware accepts `com.android.webview` (the `com.android.webview`-only and multi-provider regimes above). Do not use this procedure on Meta Portal (`com.facebook.portal.webview`-only) or Sunworld P76S01 (`com.google.android.webview`-only).
+Applies only to panels with a verified direct `com.android.webview` sideload route in the table above. Do not use this procedure on Meta Portal (`com.facebook.portal.webview`-only), Sunworld P76S01 (`com.google.android.webview`-only), ZHICAI SMT1019 (update via Google Play), Tuya TPA10 (requires the root swap first), original Shelly Wall Display (uses Shelly's official ZIP), or panels whose replacement route is not established.
 
 1. Download a current **Android System WebView** APK with the package name **`com.android.webview`**. **LineageOS** System WebView is the recommended build across Android versions: 138 is the last major for Android 8/9, and the mirrored 150 builds require Android 10 or later and a verified installation route. It is vanilla Chromium, so it does not carry Cromite's autoplay block that stops Home Assistant camera streams. It is freely redistributable. A matching package name alone does not establish provider eligibility or signer compatibility. Match your panel’s ABI and use only an established route for its firmware.
 
