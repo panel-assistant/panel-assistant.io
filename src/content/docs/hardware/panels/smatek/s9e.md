@@ -62,7 +62,7 @@ The **relays switch mains loads** (root sysfs, reported working by an owner on f
 | Released        | Not confidently dated; the RK3566 SoC family did not reach the market until around 2021, the best lower bound found for this panel ([RK3566 datasheet coverage, CNX Software, December 2020](https://www.cnx-software.com/2020/12/16/rockchip-rk3566-and-rk3568-datasheets-and-features-comparison/)) |
 
 :::danger
-The control surfaces below are **root sysfs** writes, and the relays switch **mains loads**. The support is implemented from the reported paths, and an owner reports the relays and button LEDs working on 1.1.0; the 1.0.2 `st_relay` path is **unconfirmed**, so validate it on your S9E before relying on it.
+The control surfaces below are **root sysfs** writes, and the relays switch **mains loads**. An owner reports the relays and button LEDs working on 1.1.0; factory `boot.img` inspection confirms 1.0.2 and 1.1.0 share the identical Linux 4.19.232 `st_relay`/`st-relay-timer` driver and U-Boot `ralaysave` power-on restore, while live 1.0.2 hardware remains unverified, so validate on your S9E before relying on it.
 :::
 
 :::tip
@@ -70,7 +70,7 @@ The older firmware ships **Chromium 83**. The 2025-12 firmware ships Chromium 13
 :::
 
 :::tip
-The S9E has four front function buttons but no documented power-and-volume recovery combination. Its partition table, root route and recovery procedure have not been captured on live hardware, so do not apply the TPA10 and WF1589T [firmware backup guide](/hardware/guides/firmware-backup-and-restore/) to it unchanged.
+The S9E has four front function buttons and no documented power-and-volume recovery combination. Network ADB on TCP port 5555 is enabled at boot on both 1.0.2 and 1.1.0. Note that **1.1.0 U-Boot removes the 5-interrupted-boot `smatekrepair`/`user_reboot_count` recovery trigger** (present in 1.0.2 U-Boot), and 1.1.0 adds `storage_detection.sh`, which triggers a recovery `/data` wipe if `/data` free space falls below 100 MB and boot does not complete within 180 s. See [Firmware backup and restore](/hardware/guides/firmware-backup-and-restore/#per-panel-notes) before attempting partition-level work.
 :::
 
 ## Firmware versions
@@ -95,7 +95,7 @@ Both images have an S9-prefixed product version. The bundled profile uses that p
 The panel app exposes the two mains relays as `switch.<panel>_relay1` and `switch.<panel>_relay2`, only on a panel that has the relay sysfs class.
 
 :::note
-**The class name depends on firmware** (see [Firmware versions](#firmware-versions)): `st_relay` in the documented 1.0.2 image and `strelay` in the documented 1.1.0 image. The panel app probes **both** names. Live operation of the 1.0.2 path remains unverified.
+**The class name depends on firmware** (see [Firmware versions](#firmware-versions)): `st_relay` in the documented 1.0.2 image and `strelay` in the documented 1.1.0 image. Factory `boot.img` inspection confirms both versions share the identical Linux 4.19.232 `st_relay`/`st-relay-timer` driver and U-Boot `ralaysave` power-on restore, and the panel app probes **both** names. Live operation on 1.0.2 hardware remains unverified.
 :::
 
 ```bash

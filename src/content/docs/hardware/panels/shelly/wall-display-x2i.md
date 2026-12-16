@@ -150,7 +150,7 @@ See the [Wall Display family page](/hardware/panels/shelly/) for the OTA endpoin
 
 For completeness, and not because Panel Assistant needs any of it:
 
-- `adb reboot loader` puts the panel into Rockchip loader mode, where the partition table reads out cleanly. **Reads past the first 32 MiB silently return filler while still reporting success**, so this route cannot produce trustworthy full-partition images. Check what you read rather than trusting an exit status.
+- `adb reboot loader` puts the panel into Rockchip loader mode, where the partition table reads out cleanly. **32 MiB readback trap:** reads at or beyond absolute LBA `65536` (`32.0 MiB`) silently return `0xCC` filler while still reporting exit 0 — truncating `boot` after 7 MiB and corrupting `recovery`, `super`, `stback` and `userdata` dumps — so this route cannot produce trustworthy full-partition images. Check magic bytes rather than trusting an exit status, and never write `security` or `trust` across units.
 - Maskrom mode refuses an unsigned loader: the boot ROM enforces a signature.
 - The bootloader reports itself as secure and locked. The community root approach changes the running boot partition, and there is no verified recovery image for restoring that partition on the unit examined here. Panel Assistant uses no such modification.
 
