@@ -19,6 +19,15 @@ If the WebView is current, the [startup and recovery](/manage/built-in-renderer/
 
 Some of this is the panel and some of it is the dashboard. [Performance](/manage/performance/) covers what the panel's status page can measure and what tends to help, and the [hardware reference](/hardware/) ranks the supported panels so you can tell whether you are asking too much of the hardware.
 
+## HTTPS and Let's Encrypt certificate errors
+
+If Home Assistant loads over HTTPS in a desktop browser but a wall panel reports an untrusted certificate error, check which Let's Encrypt root chain your reverse proxy serves and compare it with the `[tls-trust]` line in the panel's `/diag` report:
+
+- **ISRG Root X1 (`6187b673.0`):** present in Android's system CA trust store across all archived full-ROM wall panels. Standard Let's Encrypt RSA chains and default X1-chained ECDSA certificates validate out of the box across the fleet.
+- **ISRG Root X2 (`8794b4e3.0`):** across the archived full-ROM wall panels, present in the OS trust store only on Android 14 panels (such as Sunworld P76S01 and ZHICAI SMT1019) and Shelly Wall Display firmware 2.8.5 and newer; absent on all other archived Android 8.1, 9, 10, and 11 panels.
+
+When a panel without `ISRG Root X2` fails TLS validation against a Let's Encrypt reverse proxy while desktop browsers succeed, check whether the proxy is serving an ECDSA-only `ISRG Root X2` chain without the `ISRG Root X1` cross-sign. Configure the reverse proxy or ACME client to serve the default `ISRG Root X1`-chained certificate so every panel validates the certificate chain cleanly without weakening TLS verification.
+
 ## The installer cannot reach the panel
 
 Over the network: confirm the panel's address and that network debugging (network ADB on TCP port 5555) is still switched on in the panel's own Settings, because some panels turn it off again after a reboot. If the panel raises an authorisation prompt, accept it on the panel's screen. Over USB: make sure you are using a Chromium-based browser, that the cable goes to the computer running the browser, and that USB debugging is on. How to reach developer options and turn debugging on differs per model and is covered in [Prepare the panel](/install/prepare-a-panel/) and the [hardware pages](/hardware/). If the panel simply will not accept a network connection, [install over USB](/install/install-over-usb/) instead: the panel does not need network ADB, while your browser stays connected to Home Assistant for the verified release.
