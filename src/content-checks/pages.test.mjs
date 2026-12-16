@@ -541,27 +541,38 @@ test('owner-prepared panels are separated on Choose a panel and Aqara Panel Hub 
     assert.match(echoPlain, new RegExp(`\\b${codename}\\b`));
   }
   assert.match(echoPlain, /1\.1\.0\+[\s\S]{0,140}ro\.product\.system\.device/);
-  assert.match(echoPlain, /1\.0 cronos draft[\s\S]{0,80}brightness-zero/);
+  assert.match(echoPlain, /zero-root posture[\s\S]{0,140}AccessibilityService/i);
+  assert.match(
+    echoPlain,
+    /default to brightness-zero[\s\S]{0,120}intended to keep touch-wake available pending live bench evidence/i,
+  );
+  assert.match(echoPlain, /goodix-ts\.idc[\s\S]{0,120}checkers, cronos and rook/i);
+  assert.match(echoPlain, /dashboard_zoom: 85/);
+  assert.match(echoPlain, /OPT3001[\s\S]{0,80}no optical proximity sensor/i);
   assert.match(echoPlain, /Echo Spot/);
   assert.match(echoPlain, /armeabi-v7a/);
-  assert.match(echoPlain, /KEYCODE_SLEEP/);
   assert.match(echoPlain, /read-only/i);
   assert.doesNotMatch(echoPlain, /\b(edl|fel|exploit|magisk|sideload)\b/i);
 
   const communityIndex = plain(content('/reference/profiles/community/'));
+  assert.match(communityIndex, /community-amazon-echo-spot-lineageos18\.yaml/);
   assert.match(communityIndex, /linked 1\.0 cronos draft uses brightness-zero/i);
-  assert.match(communityIndex, /1\.1\.0\+[\s\S]{0,120}ro\.product\.system\.device/);
+  assert.match(communityIndex, /1\.1\.0\+[\s\S]{0,140}ro\.product\.system\.device/);
+  assert.match(communityIndex, /zero-root posture[\s\S]{0,160}brightness-zero/i);
   assert.match(
     communityIndex,
     /linked 0\.3\.0 draft matches lenovo starview[\s\S]{0,200}profile revision 0\.4\.0 \(for panel app 1\.1\.0\+\)[\s\S]{0,80}ro\.lineage\.device=starfire/i,
   );
 
   const echoGuide = plain(content('/reference/profiles/community/echo-show-5-gen2/'));
-  assert.match(echoGuide, /linked 1\.0 cronos draft still uses brightness-zero/i);
+  assert.match(echoGuide, /linked 1\.0 cronos draft already uses brightness-zero/i);
+  assert.match(echoGuide, /community-amazon-echo-spot-lineageos18\.yaml/);
+  assert.match(echoGuide, /dashboard_zoom: 85/);
   assert.match(
     echoGuide,
-    /1\.1\.0\+[\s\S]{0,260}ro\.product\.system\.device[\s\S]{0,220}KEYCODE_SLEEP/,
+    /ro\.product\.system\.device[\s\S]{0,260}zero-root posture[\s\S]{0,220}brightness-zero/i,
   );
+  assert.doesNotMatch(echoGuide, /\b(edl|fel|exploit|magisk|sideload)\b/i);
 
   const thinkSmartGuideHtml = html('/reference/profiles/community/lenovo-thinksmart-view/');
   const thinkSmartGuide = plain(content('/reference/profiles/community/lenovo-thinksmart-view/'));
