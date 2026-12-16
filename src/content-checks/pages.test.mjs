@@ -421,9 +421,10 @@ test('owner-prepared panels are separated on Choose a panel and Aqara Panel Hub 
   const aqaraHtml = content('/hardware/panels/aqara/panel-hub-s1-plus/');
   assert.match(aqaraHtml, /class="custom-os-banner/);
   const aqara = plain(aqaraHtml);
-  assert.match(
-    aqaraHtml,
-    /class="custom-os-banner-title"[^>]*>\s*Supported once you&#39;ve prepared Android yourself/,
+  const aqaraBannerTitle = aqaraHtml.match(/class="custom-os-banner-title"[^>]*>([^<]*)/);
+  assert.equal(
+    aqaraBannerTitle?.[1].trim().replace(/&#(?:39|x27);|&apos;/gi, "'"),
+    "Supported once you've prepared Android yourself",
   );
   assert.match(aqara, /Aqara Panel Hub S1 Plus/);
   assert.match(aqara, /lumi\.switch\.agl003/);
@@ -450,18 +451,14 @@ test('owner-prepared panels are separated on Choose a panel and Aqara Panel Hub 
   assert.doesNotMatch(aqara, /\b(lichun|event6|ahold|bhold|pwm1|radar)\b/i);
   assert.doesNotMatch(aqara, /\b(edl|fel|exploit|magisk|sideload|unleashed|glassworks)\b/i);
 
-  for (const path of [
-    '/hardware/panels/amazon/echo-show-5-gen2/',
-    '/de/hardware/panels/amazon/echo-show-5-gen2/',
-    '/zh-hant/hardware/panels/amazon/echo-show-5-gen2/',
-    '/hardware/panels/lenovo/thinksmart-view/',
+  for (const [path, lang] of [
+    ['/hardware/panels/amazon/echo-show-5-gen2/', 'en'],
+    ['/de/hardware/panels/amazon/echo-show-5-gen2/', 'de'],
+    ['/zh-hant/hardware/panels/amazon/echo-show-5-gen2/', 'zh-TW'],
+    ['/hardware/panels/lenovo/thinksmart-view/', 'en'],
   ]) {
-    const pageHtml = content(path);
-    assert.match(
-      pageHtml,
-      /<aside class="custom-os-banner[^"]*" role="note" lang="en"/,
-      `${path} must label untranslated English custom-OS banner text lang="en"`,
-    );
+    const banner = content(path).match(/<aside class="custom-os-banner[^"]*" role="note"[^>]*>/);
+    assert.equal(banner?.[0].match(/\blang="([^"]*)"/)?.[1], lang, path + ' banner language');
   }
   assert.match(
     content('/de/hardware/panels/amazon/echo-show-5-gen2/'),
@@ -469,34 +466,30 @@ test('owner-prepared panels are separated on Choose a panel and Aqara Panel Hub 
     'localized confidence heading on /de/ must keep lang="de"',
   );
 
-  for (const locale of LOCALES) {
-    const localizedHtml = html(`/${locale}/install/supported-panels/`);
-    const desktopToc = localizedHtml.match(/<starlight-toc[\s\S]*?<\/starlight-toc>/)?.[0] ?? '';
-    const mobileToc =
-      localizedHtml.match(/<mobile-starlight-toc[\s\S]*?<\/mobile-starlight-toc>/)?.[0] ?? '';
-    assert.match(
-      desktopToc,
-      /<a\b[^>]*href="#owner-prepared-panels"[^>]*\blang="en"/,
-      `/${locale}/install/supported-panels/ desktop TOC must label fallback link lang="en"`,
+  for (const locale of ['', ...LOCALES]) {
+    const path = (locale ? `/${locale}` : '') + '/install/supported-panels/';
+    const lang =
+      { 'pt-pt': 'pt-PT', 'zh-hans': 'zh-CN', 'zh-hant': 'zh-TW' }[locale] ?? (locale || 'en');
+    const page = html(path);
+    const pageLang = page.match(/<html\b[^>]*\blang="([^"]*)"/)?.[1];
+    assert.equal(pageLang, lang, path + ' page language');
+
+    const desktopToc = page.match(/<starlight-toc[\s\S]*?<\/starlight-toc>/)?.[0];
+    const mobileToc = page.match(/<mobile-starlight-toc[\s\S]*?<\/mobile-starlight-toc>/)?.[0];
+    for (const toc of [desktopToc, mobileToc]) {
+      const link = toc?.match(/<a\b[^>]*href="#owner-prepared-panels"[^>]*>/);
+      assert.ok(link, path + ' TOC links to the owner-prepared section');
+      const linkLang = link[0].match(/\blang="([^"]*)"/)?.[1] ?? pageLang;
+      assert.equal(linkLang, lang, path + ' TOC link language');
+    }
+    const heading = page.match(/<h2 id="owner-prepared-panels"[^>]*>/);
+    const note = page.match(/<p class="owner-prepared-note[^"]*"[^>]*>/);
+    assert.equal(
+      heading?.[0].match(/\blang="([^"]*)"/)?.[1],
+      lang,
+      path + ' section heading language',
     );
-    assert.match(
-      mobileToc,
-      /<a\b[^>]*href="#owner-prepared-panels"[^>]*\blang="en"/,
-      `/${locale}/install/supported-panels/ mobile TOC must label fallback link lang="en"`,
-    );
-  }
-  for (const locale of ['de', 'zh-hant']) {
-    const localizedSupported = content(`/${locale}/install/supported-panels/`);
-    assert.match(
-      localizedSupported,
-      /<h2 id="owner-prepared-panels" lang="en"/,
-      `/${locale}/install/supported-panels/ must mark fallback heading lang="en"`,
-    );
-    assert.match(
-      localizedSupported,
-      /<p class="owner-prepared-note[^"]*" lang="en"/,
-      `/${locale}/install/supported-panels/ must mark fallback caution note lang="en"`,
-    );
+    assert.equal(note?.[0].match(/\blang="([^"]*)"/)?.[1], lang, path + ' section note language');
   }
 
   const hardwareSection = content('/hardware/')
