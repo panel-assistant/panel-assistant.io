@@ -317,19 +317,25 @@ test('find-a-good-panel lists the four verified panels under recorded setup step
 test('buttonless rescue guide leads with safety, non-destructive fixes, and vendor recovery routes', () => {
   const html = content('/hardware/guides/rescue-a-stuck-panel/');
   const t = text('/hardware/guides/rescue-a-stuck-panel/');
-  const safety = t.indexOf('Safety and cables first');
-  const stage1 = t.indexOf('Stage 1: rescue without wiping');
-  const destructive = t.indexOf(
-    'Removing a broken app or standalone WebView update (deletes that app',
+
+  const h2s = [...html.matchAll(/<h2\b[^>]*>([\s\S]*?)<\/h2>/g)].map((m) => plain(m[1]));
+  const safetyH2 = h2s.indexOf('Safety and cables first');
+  const stage1H2 = h2s.indexOf('Stage 1: rescue without wiping');
+  const removalH2 = h2s.findIndex((h) =>
+    h.startsWith('Removing a broken app or standalone WebView update'),
   );
-  const stage2 = t.indexOf('Stage 2: vendor recovery routes');
+  const stage2H2 = h2s.indexOf('Stage 2: vendor recovery routes');
   assert.ok(
-    safety >= 0 && stage1 > safety && destructive > stage1 && stage2 > destructive,
-    'expected safety -> stage 1 -> isolated destructive removal -> stage 2 order',
+    safetyH2 >= 0 && stage1H2 > safetyH2 && removalH2 > stage1H2 && stage2H2 > removalH2,
+    `expected top-level H2 order safety -> stage 1 -> removal -> stage 2; got ${JSON.stringify(h2s)}`,
   );
-  const nonDestructive = t.slice(stage1, destructive);
-  assert.doesNotMatch(nonDestructive, /\badb\b[^\n]*\buninstall\b/i);
-  assert.match(nonDestructive, /pm disable-user/);
+
+  const stage1Html = html
+    .split(/<h2\b[^>]*>Stage 1: rescue without wiping<\/h2>/)[1]
+    .split(/<h2\b/)[0];
+  assert.doesNotMatch(plain(stage1Html), /\badb\b[^\n]*\buninstall\b/i);
+  assert.match(plain(stage1Html), /pm disable-user/);
+
   assert.match(t, /Switch off the mains breaker/);
   assert.match(t, /Win \+ I/);
   assert.match(t, /5 interrupted power cycles/);
@@ -339,12 +345,17 @@ test('buttonless rescue guide leads with safety, non-destructive fixes, and vend
   assert.ok(html.includes('adb -s &quot;$TARGET&quot;') || t.includes('adb -s "$TARGET"'));
 
   const src = readFileSync('src/content/docs/hardware/guides/rescue-a-stuck-panel.md', 'utf8');
-  const blocks = [...src.matchAll(/```bash\n([\s\S]*?)```/g)].map((m) => m[1]);
-  assert.ok(blocks.length >= 3, 'expected at least 3 bash blocks');
-  for (const [i, block] of blocks.entries()) {
+  const bashBlocks = [...src.matchAll(/```bash\n([\s\S]*?)```/g)].map((m) => m[1]);
+  assert.ok(bashBlocks.length >= 3, 'expected at least 3 bash blocks');
+  assert.match(bashBlocks[0], /TARGET=YOUR_USB_SERIAL/);
+  for (const [i, block] of bashBlocks.entries()) {
     const check = spawnSync('bash', ['-n'], { input: block, encoding: 'utf8' });
     assert.equal(check.status, 0, `bash -n failed on block ${i + 1}: ${check.stderr}`);
   }
+  const psBlocks = [...src.matchAll(/```powershell\n([\s\S]*?)```/g)].map((m) => m[1]);
+  assert.ok(psBlocks.length >= 1, 'expected a Windows PowerShell setup block');
+  assert.match(psBlocks[0], /\$TARGET = "YOUR_USB_SERIAL"/);
+  assert.match(psBlocks[0], /\.\\adb\.exe connect \$TARGET/);
 });
 
 test('the active old-app Repair contains the manual route in every locale', () => {

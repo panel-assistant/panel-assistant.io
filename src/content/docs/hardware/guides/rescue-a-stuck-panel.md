@@ -43,11 +43,13 @@ If the touchscreen is frozen or ADB is turned off, plug any standard USB keyboar
 
 Install Google's free Android Platform Tools (`adb`) on your computer:
 
-- **Windows**: download the official [Android SDK Platform Tools ZIP](https://developer.android.com/tools/releases/platform-tools), extract it to a simple folder such as `C:\platform-tools`, and open PowerShell or Command Prompt in that folder.
+- **Windows**: download the official [Android SDK Platform Tools ZIP](https://developer.android.com/tools/releases/platform-tools), extract it to a simple folder such as `C:\platform-tools`, and open **PowerShell** in that folder.
 - **macOS**: run `brew install --cask android-platform-tools` in Terminal.
 - **Linux (Debian/Ubuntu)**: run `sudo apt install adb fastboot`.
 
-Next, connect to the panel and save its exact target ID in `TARGET` so every command reaches only that panel even if another Android device is connected:
+Next, connect to the panel and save its exact target ID in `TARGET` (or `$TARGET` in PowerShell) so every command reaches only that panel even if another Android device is connected.
+
+**macOS and Linux (Terminal):**
 
 ```bash
 # Network ADB (already on at boot on Smatek S9E, Sunworld YC-SM55P on Android 14 V0.02,
@@ -56,13 +58,27 @@ PANEL_IP=192.168.1.50        # replace with your panel's IP address
 TARGET="$PANEL_IP:5555"
 adb connect "$TARGET"
 
-# List connected devices (for USB-OTG, set TARGET to the USB serial shown here)
+# Or over USB-OTG: list connected devices, then set TARGET to the panel's USB serial
 adb devices
+TARGET=YOUR_USB_SERIAL       # replace with the serial printed by adb devices
+```
+
+**Windows (PowerShell, inside `C:\platform-tools`):**
+
+```powershell
+# Network ADB
+$PANEL_IP = "192.168.1.50"   # replace with your panel's IP address
+$TARGET = "${PANEL_IP}:5555"
+.\adb.exe connect $TARGET
+
+# Or over USB-OTG: list connected devices, then set $TARGET to the panel's USB serial
+.\adb.exe devices
+$TARGET = "YOUR_USB_SERIAL"  # replace with the serial printed by adb devices
 ```
 
 Look for your target listed as `device` (not `unauthorized`). If it says `unauthorized`, look at the panel's screen and tap **Allow**. If the list is empty, recheck your cable and OTG port.
 
-Once the panel answers, run only the reversible command that matches your symptom. None of these commands erase app data:
+Once the panel answers, run only the reversible command that matches your symptom. On Windows PowerShell, use `.\adb.exe -s $TARGET` and `$VAR = "value"` in place of `adb -s "$TARGET"` and `VAR=value`. None of these commands erase app data:
 
 ```bash
 # Wake a stuck black screen and raise brightness
@@ -89,7 +105,7 @@ adb -s "$TARGET" shell cmd package set-home-activity "$HOME_ACTIVITY"
 adb -s "$TARGET" shell pm enable com.android.webview
 ```
 
-### Removing a broken app or standalone WebView update (deletes that app's data)
+## Removing a broken app or standalone WebView update (deletes that app's data)
 
 :::caution
 `adb uninstall` **permanently deletes that app's local settings and data**. Try `pm disable-user` above first. Use uninstall only for a broken third-party app or standalone WebView update whose data you do not need to keep. To remove Panel Assistant itself, use **Remove from this panel** in Home Assistant instead (see [Before you remove ha-paneld](/manage/removal-risks/)).
