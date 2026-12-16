@@ -82,7 +82,7 @@ sourceCommit: 4c4363fb17bb354237170a8254b0b35ef2cf5a01
 ### 確實存在的問題，購買前先確認
 
 - **銷售點終端看起來很合適，卻是最不看好的選擇。** 電子收銀或接單終端（EPOS）看起來可能像漂亮的壁掛面板，但在買得到的 Android 裝置中，它們幾乎肯定是限制最多的，也是最不可能執行 Panel Assistant 的。
-- **有些面板出廠時就已鎖定。** 少數面板出廠時停用偵錯，也沒有開啟偵錯的設定。這些面板列在「選擇面板」的 [Requires owner-prepared Android](/zh-hant/install/supported-panels/) 區段，需要擁有者自行準備 Android。Panel Assistant 無法裝在隨附的韌體上。為其他用途設計的裝置最有可能已鎖定，例如會議室用的 [Lenovo ThinkSmart View](/zh-hant/hardware/panels/lenovo/thinksmart-view/)。
+- **有些面板出廠時就已鎖定。** 少數面板出廠時停用偵錯，也沒有開啟偵錯的設定。這些面板列在「選擇面板」的 [需由擁有者自行準備 Android](/zh-hant/install/supported-panels/) 區段，需要擁有者自行準備 Android。Panel Assistant 無法裝在隨附的韌體上。為其他用途設計的裝置最有可能已鎖定，例如會議室用的 [Lenovo ThinkSmart View](/zh-hant/hardware/panels/lenovo/thinksmart-view/)。
 - **能否存取取決於韌體。** [部分 Sonoff NSPanel Pro 韌體](/zh-hant/hardware/panels/sonoff/)會隱藏偵錯開關。Shelly Wall Display X2i 也要看[韌體是否允許解鎖](/zh-hant/hardware/panels/shelly/wall-display-x2i/#unlocking-developer-mode)。各硬體頁面都會記錄實際查驗的韌體。
 - **原廠之後可能改變限制。** 更新可能改變面板允許的操作。NSPanel Pro 頁面保留[各韌體版本的記錄](/zh-hant/hardware/panels/sonoff/#firmware-quirks-by-version)。Meta 未公布 Portal 更新後降版的方法，因此 [Portal 的硬體頁面](/zh-hant/hardware/panels/meta/portal-10-gen2/#before-you-buy)建議在設定時拒絕下載更新。
 - **有些瀏覽器引擎無法更新。** Portal 10 吋（第 2 代）的引擎停在 Chromium 131，已不再收到安全性修正。Android 8 和 9 的面板最多只到 Chromium 138。較新的 Android 版本有較多升級空間。

@@ -82,7 +82,7 @@ Panel Assistant 已在以下每款面板的原厂固件上运行过。这里按�
 ### 确实存在的问题，购买前要确认
 
 - **收银终端看起来合适，却最不值得赌。** 一台收银或点单终端（EPOS）看起来可能和外观简洁的壁挂面板差不多，但这类设备几乎可以肯定是市面上限制最严的 Android 设备，能运行 Panel Assistant 的可能性也最低。
-- **有些面板处于锁定状态。** 少数面板出厂时已关闭调试，也没有可以开启调试的设置。在选择面板页面中，它们归在 [Requires owner-prepared Android](/zh-hans/install/supported-panels/) 一组。这些面板在原厂固件上无法安装 Panel Assistant。为其他用途设计的设备最容易遇到这类锁定，例如会议室用的 [Lenovo ThinkSmart View](/zh-hans/hardware/panels/lenovo/thinksmart-view/)。
+- **有些面板处于锁定状态。** 少数面板出厂时已关闭调试，也没有可以开启调试的设置。在选择面板页面中，它们归在 [需由机主自行准备 Android](/zh-hans/install/supported-panels/) 一组。这些面板在原厂固件上无法安装 Panel Assistant。为其他用途设计的设备最容易遇到这类锁定，例如会议室用的 [Lenovo ThinkSmart View](/zh-hans/hardware/panels/lenovo/thinksmart-view/)。
 - **能否访问由固件决定。** [Sonoff NSPanel Pro 的部分固件](/zh-hans/hardware/panels/sonoff/)隐藏了调试开关，而 Shelly Wall Display X2i [能否解锁取决于固件](/zh-hans/hardware/panels/shelly/wall-display-x2i/#unlocking-developer-mode)。各硬件页面都记录了验证时所用的固件。
 - **厂商日后可能改变限制。** 一次更新就可能改变面板允许进行的操作。NSPanel Pro 页面保留了[各固件版本的记录](/zh-hans/hardware/panels/sonoff/#各固件版本的特殊行为)。Meta 没有公布 Portal 更新后的回退方法，因此 [Portal 的页面](/zh-hans/hardware/panels/meta/portal-10-gen2/#购买前)建议在设置时拒绝下载更新。
 - **有些浏览器引擎无法更新。** Portal 10 英寸（第二代）的引擎停留在 Chromium 131，已不再收到安全修复。搭载 Android 8 或 9 的面板最高只能用到 Chromium 138。更新的 Android 版本有更多余地。
