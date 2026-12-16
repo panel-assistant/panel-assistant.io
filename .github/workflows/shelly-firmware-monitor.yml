@@ -191,5 +191,9 @@ jobs:
           pr="$(gh pr list --repo "$GITHUB_REPOSITORY" --head "$branch" --base main --state open --json number --jq '.[0].number')"
           if [ -n "$pr" ]; then
             gh pr merge "$pr" --repo "$GITHUB_REPOSITORY" --squash
+            # A merge made with the built-in token leaves the branch behind. The
+            # next run would take it for a pending PR and build on merged history,
+            # which cannot merge again.
+            git push -q "$repo_url" --delete "$branch"
             gh workflow run ci.yml --repo "$GITHUB_REPOSITORY" --ref main
           fi
