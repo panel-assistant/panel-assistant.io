@@ -1,7 +1,7 @@
 ---
 title: Довідник
 description: Технічний довідник застосунку панелі — сутності Home Assistant, профілі пристроїв, підхід до безпеки та збирання.
-sourceCommit: 1969c9acf0faa42c05410c5b96af34f9e6b10eb4
+sourceCommit: 814368add00a54ab63d18dfcf97df8e22c2680d7
 sidebar:
   label: Огляд
   order: 0
@@ -23,6 +23,9 @@ sidebar:
 - [Архітектура профілів пристроїв](/uk/reference/profiles/architecture/): як застосунок визначає, зіставляє та активує профілі.
 - [Профілі панелей від спільноти](/uk/reference/profiles/community/): профілі панелей, які не постачаються із застосунком.
   - [Echo Show 5 Gen 2 (LineageOS)](/uk/reference/profiles/community/echo-show-5-gen2/)
+  - [JBL Link View (opal)](/uk/reference/profiles/community/jbl-link-view/)
+  - [Lenovo Smart Clock 2 (CD-24502F)](/uk/reference/profiles/community/lenovo-smart-clock-2/)
+  - [Lenovo Smart Display 7, 8 і 10](/uk/reference/profiles/community/lenovo-smart-display/)
   - [Lenovo ThinkSmart View (LineageOS)](/uk/reference/profiles/community/lenovo-thinksmart-view/)
   - [Sunworld YC-SM55P](/uk/reference/profiles/community/sunworld-yc-sm55p/)
 

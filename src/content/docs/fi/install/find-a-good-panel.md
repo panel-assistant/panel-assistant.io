@@ -1,7 +1,7 @@
 ---
 title: Löydä hyvä paneeli
 description: Osto-opas sinulle, jolla ei vielä ole seinäpaneelia. Lue, miksi vähemmän tunnetun valmistajan paneeli on usein parempi ostos kuin tunnetun merkin älynäyttö, mitkä huolet ovat aiheellisia ja mitä kannattaa tarkistaa ennen maksamista.
-sourceCommit: d80aeac524c884989842709e8733ccf6c30da32e
+sourceCommit: 4c4363fb17bb354237170a8254b0b35ef2cf5a01
 ---
 
 **Arjessa helpoin paneeli on usein valmistajalta, josta et ole kuullutkaan.** Myynti-ilmoituksessa on vähän tietoa, laitetta myydään monella tuotemerkillä eikä mukana yleensä tule dokumentaatiota. Paneeli on kuitenkin tehty seinälle, ja siinä on usein tavallinen Android, jossa virheenkorjaus on jätetty käytettäväksi. Panel Assistant tarvitsee sitä asennukseen.
@@ -81,6 +81,7 @@ Useimmat kauhutarinat palautuvat muutamaan ongelmaan. Osa ongelmista on todellis
 
 ### Todelliset ongelmat, jotka kannattaa tarkistaa ennen ostamista
 
+- **Osa 4 tuuman Tuya-paneeleista näyttää Android-malleilta mutta käyttää Linuxia.** Myyntipaikkojen ilmoituksissa nimellä ”4-inch Tuya Smart Control Panel” myydään sekä Rockchip PX30 -malleja, joissa on Android 8.1 (esimerkiksi [Tuya T6E](/fi/hardware/panels/tuya/t6e/), [Smatek S6E](/fi/hardware/panels/smatek/s6e/) sekä Sznaner 86M, FX ja F7, joissa on 1–2 Gt RAM-muistia ja 8 Gt eMMC-tallennustilaa), että samannäköisiä `TPP01-Z`- ja Smatek `P6EL` -malleja, joissa on Rockchip RK3308 (256 Mt RAM-muistia, 256 Mt SPI NAND -tallennustilaa, Linux 5.10). Vain PX30-paneelit, joissa on Android 8.1, voivat ajaa Panel Assistantia. RK3308-pohjainen Linuxia käyttävä `TPP01-Z` ei aja Android-sovelluksia. Tarkista ilmoituksesta ennen tilaamista, että paneelissa on Android 8.1, PX30, vähintään 1 Gt RAM-muistia ja 8 Gt tallennustilaa.
 - **Kassapäätteet näyttävät sopivilta, mutta ne ovat huonoin valinta.** Sähköinen kassa- tai tilauspääte (EPOS) voi näyttää tyylikkäältä seinäpaneelilta, mutta ne ovat lähes varmasti tiukimmin lukittuja ostettavissa olevia Android-laitteita, ja niillä Panel Assistantin toiminta on epätodennäköisintä.
 - **Osa paneeleista on lukittuja.** Joissakin paneeleissa virheenkorjaus on toimitettaessa pois päältä eikä sitä voi ottaa asetuksista käyttöön. Ne on koottu Valitse paneeli -sivun kohtaan [Requires owner-prepared Android](/fi/install/supported-panels/), koska omistajan on valmisteltava Android itse. Panel Assistantia ei voi asentaa niiden vakio-ohjelmistolle. Muuhun tarkoitukseen tehdyt laitteet ovat todennäköisimmin lukittuja. Esimerkki on kokoushuoneisiin tarkoitettu [Lenovo ThinkSmart View](/fi/hardware/panels/lenovo/thinksmart-view/).
 - **Laiteohjelmisto ratkaisee, mitä pääset tekemään.** [Osa Sonoff NSPanel Pron laiteohjelmistoversioista](/fi/hardware/panels/sonoff/) piilottaa virheenkorjauksen kytkimen, ja Shelly Wall Display X2i:ssä [lukituksen avaaminen riippuu laiteohjelmistosta](/fi/hardware/panels/shelly/wall-display-x2i/#unlocking-developer-mode). Jokaisella laitteistosivulla kerrotaan, millä laiteohjelmistolla paneeli tarkistettiin.
@@ -102,7 +103,7 @@ Useimmat kauhutarinat palautuvat muutamaan ongelmaan. Osa ongelmista on todellis
 
 ## Tarkista ennen ostamista
 
-1. **Android 8.0 tai uudempi ja ARM-suoritin.** Android-versio kerrotaan yleensä myynti-ilmoituksessa.
+1. **Android 8.0 tai uudempi ja ARM-suoritin.** Android-versio kerrotaan yleensä myynti-ilmoituksessa. Tarkista 4 tuuman Tuya-paneeleista (`T6E`, `S6E`, `86M`) lisäksi PX30, 1–2 Gt RAM-muistia ja 8 Gt tallennustilaa, jotta et osta samannäköistä RK3308-pohjaista Linuxin `TPP01-Z`-mallia.
 2. **Etsi paneelia [Valitse paneeli](/fi/install/supported-panels/) -sivulta** millä tahansa sen myyntinimellä. Jos se löytyy, lue laitteistosivu ja tarkista, millä laiteohjelmistolla paneeli on tarkistettu. Jos paneeli kuuluu ryhmään, jossa omistajan on valmisteltava Android, asennus ei onnistu vakio-ohjelmistolla.
 3. **Jos paneeli ei ole luettelossa,** kysy myyjältä, voiko toimitettavassa laiteohjelmistossa ottaa käyttöön USB-virheenkorjauksen tai verkon kautta käytettävän virheenkorjauksen (ADB). Kehittäjäasetusten näkyminen asetuksissa ei yksin riitä, koska valmistaja voi rajoittaa asennusohjelman käyttämää virheenkorjausyhteyttä.
 4. **Tarkista mitat ja virransyöttö.** Tarkista kojerasian koko, tarvitseeko paneeli verkkovirtaa, PoE:n vai tasavirtaa, sekä releen nimellisarvo, jos aiot kytkeä kuorman.

@@ -1,7 +1,7 @@
 ---
 title: Hitta en bra panel
 description: En köpguide för dig som ännu inte har en väggpanel. Varför en panel från en mindre känd tillverkare ofta är ett bättre köp än en smartskärm från ett stort varumärke, vilka farhågor som är befogade och vad du bör kontrollera innan du betalar.
-sourceCommit: d80aeac524c884989842709e8733ccf6c30da32e
+sourceCommit: 4c4363fb17bb354237170a8254b0b35ef2cf5a01
 ---
 
 **Den panel som är enklast att leva med kommer ofta från en tillverkare du aldrig har hört talas om.** Annonsen säger inte mycket, panelen säljs under flera varumärken och dokumentation saknas oftast. Men den är gjord för väggen och kör ofta en vanlig version av Android med öppen åtkomst till felsökning. Den åtkomsten behövs för att installera Panel Assistant.
@@ -81,6 +81,7 @@ De flesta skräckhistorier handlar om ett fåtal problem. Vissa finns kvar, men 
 
 ### Verkliga problem att kontrollera före köpet
 
+- **Vissa 4-tums Tuya-paneler ser ut som Android-paneler men kör Linux.** Annonser med rubriken ”4-inch Tuya Smart Control Panel” blandar Rockchip PX30-paneler med Android 8.1 (till exempel [Tuya T6E](/sv/hardware/panels/tuya/t6e/), [Smatek S6E](/sv/hardware/panels/smatek/s6e/) och Sznaner 86M, FX och F7, med 1–2 GB RAM och 8 GB eMMC) med likadana `TPP01-Z`- och Smatek `P6EL`-partier med Linux och Rockchip RK3308 (256 MB RAM, 256 MB SPI NAND, Linux 5.10). Endast PX30-paneler som kör Android 8.1 kan köra Panel Assistant. `TPP01-Z` med RK3308 och Linux kan inte köra Android-appar. Kontrollera att varianten du beställer har Android 8.1, PX30, minst 1 GB RAM och 8 GB lagringsutrymme.
 - **Kassaterminaler ser rätt ut men är det sämsta valet.** En kassa- eller beställningsterminal (EPOS) kan se ut som en stilren väggpanel, men sådana terminaler hör nästan säkert till de mest låsta Android-enheter som går att köpa. Det är också på dem som Panel Assistant har minst chans att fungera.
 - **Vissa paneler är låsta.** Några levereras med felsökning avstängd och saknar en inställning för att aktivera den. De är samlade under [<span lang="en">Requires owner-prepared Android</span>](/sv/install/supported-panels/) på Välj en panel. Panel Assistant går inte att installera med den firmware de levereras med. Enheter som är gjorda för andra uppgifter, som mötesrumsskärmen [Lenovo ThinkSmart View](/sv/hardware/panels/lenovo/thinksmart-view/), löper störst risk att vara låsta.
 - **Firmware avgör vilken åtkomst du har.** [Vissa firmwareversioner för Sonoff NSPanel Pro](/sv/hardware/panels/sonoff/) döljer reglaget för felsökning. På Shelly Wall Display X2i [beror upplåsningen på firmwareversionen](/sv/hardware/panels/shelly/wall-display-x2i/#unlocking-developer-mode). På varje hårdvarusida står vilken firmware panelen kontrollerades med.
@@ -102,7 +103,7 @@ De flesta skräckhistorier handlar om ett fåtal problem. Vissa finns kvar, men 
 
 ## Kontrollera före köpet
 
-1. **Android 8.0 eller senare på ARM.** Android-versionen står oftast i annonsen.
+1. **Android 8.0 eller senare på ARM.** Android-versionen står oftast i annonsen. Kontrollera också att 4-tums Tuya-paneler (`T6E`, `S6E`, `86M`) har PX30, 1–2 GB RAM och 8 GB lagring så att du inte får en likadan `TPP01-Z`-panel med RK3308 och Linux.
 2. **Leta upp modellen på [Välj en panel](/sv/install/supported-panels/)** under något av namnen den säljs under. Om den finns där, läs hårdvarusidan och kontrollera vilken firmware den har kontrollerats med. Om ägaren måste förbereda Android går Panel Assistant inte att installera med fabriksfirmware.
 3. **Om modellen saknas i listan,** fråga säljaren om USB-felsökning eller felsökning via nätverket (ADB) kan aktiveras med den firmware som panelen levereras med. Det räcker inte att Utvecklaralternativ finns i Inställningar, eftersom tillverkaren kan begränsa den felsökningsanslutning installationsprogrammet använder.
 4. **Kontrollera mått och strömförsörjning.** Kolla väggdosans storlek, om panelen drivs med nätspänning, PoE eller DC och vilken märkström reläerna har om du ska styra en last.

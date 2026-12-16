@@ -1,7 +1,7 @@
 ---
 title: Jak znaleźć dobry panel
 description: Poradnik zakupowy dla osób, które nie mają jeszcze panelu ściennego. Sprawdź, dlaczego panel mało znanego producenta często jest lepszym zakupem niż inteligentny wyświetlacz znanej marki, które obawy są uzasadnione i co sprawdzić przed zapłatą.
-sourceCommit: d80aeac524c884989842709e8733ccf6c30da32e
+sourceCommit: 4c4363fb17bb354237170a8254b0b35ef2cf5a01
 ---
 
 **Panel, który sprawia najmniej kłopotu na co dzień, często pochodzi od producenta, o którym nigdy nie było ci dane słyszeć.** Opis w ofercie jest skąpy, panel sprzedaje się pod kilkoma markami i zwykle nie ma do niego dokumentacji. Jest jednak przeznaczony do montażu na ścianie i często działa na zwykłym Androidzie z dostępnym debugowaniem, którego instalator Panel Assistant potrzebuje do pracy.
@@ -81,6 +81,7 @@ Większość niepokojących historii sprowadza się do kilku problemów. Niektó
 
 ### Rzeczywiste problemy do sprawdzenia przed zakupem
 
+- **Niektóre 4-calowe panele Tuya tylko wyglądają jak wersje z Androidem, ale działają pod Linuksem.** Oferty „4-inch Tuya Smart Control Panel” mieszają panele z Androidem 8.1 i Rockchip PX30 (takie jak [Tuya T6E](/pl/hardware/panels/tuya/t6e/), [Smatek S6E](/pl/hardware/panels/smatek/s6e/) oraz Sznaner 86M, FX i F7, z 1–2 GB RAM i 8 GB eMMC) z identycznie wyglądającymi seriami `TPP01-Z` i Smatek `P6EL` z Linuksem na Rockchip RK3308 (256 MB RAM, 256 MB SPI NAND, Linux 5.10). Panel Assistant działa tylko na panelach PX30 z Androidem 8.1. Urządzenia `TPP01-Z` z RK3308 i Linuksem nie obsługują aplikacji Android. Przed zamówieniem potwierdź w konkretnej ofercie Androida 8.1, PX30 oraz co najmniej 1 GB RAM i 8 GB pamięci.
 - **Terminale sprzedażowe wyglądają jak dobry wybór, ale rokują najgorzej.** Terminal kasowy lub do składania zamówień (EPOS) może przypominać elegancki panel ścienny. To jednak niemal na pewno najbardziej zablokowane urządzenia z Androidem dostępne w sprzedaży i najmniej prawdopodobne jest, że uruchomią Panel Assistant.
 - **Część paneli ma blokadę.** Niektóre trafiają do sprzedaży z wyłączonym debugowaniem i bez opcji jego włączenia. Na stronie Wybór panelu znajdziesz je w sekcji [Requires owner-prepared Android](/pl/install/supported-panels/). Na ich fabrycznym firmware nie można zainstalować Panel Assistant. Najłatwiej trafić na blokadę w urządzeniach przeznaczonych do innych zadań, takich jak [Lenovo ThinkSmart View](/pl/hardware/panels/lenovo/thinksmart-view/) do sal konferencyjnych.
 - **Dostęp zależy od firmware.** [Niektóre wersje firmware Sonoff NSPanel Pro](/pl/hardware/panels/sonoff/) ukrywają przełącznik debugowania, a w Shelly Wall Display X2i [możliwość odblokowania zależy od firmware](/pl/hardware/panels/shelly/wall-display-x2i/#unlocking-developer-mode). Na każdej stronie sprzętu podano, na jakim firmware sprawdzono panel.
@@ -102,7 +103,7 @@ Większość niepokojących historii sprowadza się do kilku problemów. Niektó
 
 ## Co sprawdzić przed zakupem
 
-1. **Android 8.0 lub nowszy na ARM.** Wersja Androida jest zwykle podana w ofercie.
+1. **Android 8.0 lub nowszy na ARM.** Wersja Androida jest zwykle podana w ofercie. W przypadku 4-calowych paneli Tuya (`T6E`, `S6E`, `86M`) sprawdź także PX30, 1–2 GB RAM i 8 GB pamięci, żeby nie otrzymać identycznie wyglądającego `TPP01-Z` z RK3308 i Linuksem.
 2. **Poszukaj dowolnej nazwy modelu na stronie [Wybór panelu](/pl/install/supported-panels/).** Jeśli go znajdziesz, przeczytaj stronę sprzętu i sprawdź, z jakim firmware go testowano. Jeśli należy do grupy wymagającej Androida przygotowanego przez właściciela, Panel Assistant nie zainstaluje się z fabrycznym firmware.
 3. **Jeśli nie ma go na liście**, zapytaj sprzedawcę, czy na dostarczanym z panelem firmware można włączyć debugowanie USB lub debugowanie sieciowe (ADB). Sama obecność opcji programisty w ustawieniach nie wystarczy. Producent może ograniczyć połączenie do debugowania używane przez instalator.
 4. **Sprawdź wymiary i zasilanie.** Zwróć uwagę na rozmiar puszki instalacyjnej, rodzaj zasilania (sieć, PoE lub DC) oraz dopuszczalne obciążenie przekaźnika, jeśli ma on czymś sterować.

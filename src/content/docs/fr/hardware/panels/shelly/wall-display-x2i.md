@@ -15,7 +15,7 @@ evidence: [bench, mostly-open, firmware, documented]
 sidebar:
   label: Wall Display X2i
   order: 4
-sourceCommit: d065bdd77558dea8c6c28cb09dddd98e83118cf7
+sourceCommit: a604a8cfdca999d594084f39aedb89b953bb8edf
 ---
 
 :::danger[Rester sur la version 2.8.5 ou antérieure]
@@ -169,7 +169,7 @@ Voir la [page de la gamme Wall Display](/fr/hardware/panels/shelly/) pour les po
 
 Pour être complet, et non parce que Panel Assistant en aurait besoin :
 
-- `adb reboot loader` place le panneau en mode Loader Rockchip, où la table de partitions se lit correctement. **Les lectures au-delà des premiers 32 MiB renvoient silencieusement des données de remplissage tout en indiquant une réussite** : cette voie ne produit donc pas d’images fiables de partitions entières. Vérifiez les données lues au lieu de vous fier au code de sortie.
+- `adb reboot loader` place le panneau en mode Loader Rockchip, où la table de partitions se lit correctement. **Piège de la lecture à partir de 32 MiB.** À partir de l’adresse LBA absolue `65536` (`32.0 MiB`), la lecture renvoie silencieusement des octets de remplissage `0xCC` tout en signalant un code de sortie 0. Elle tronque ainsi `boot` après 7 MiB et corrompt les copies de `recovery`, `super`, `stback` et `userdata`. Cette méthode ne permet pas d’obtenir des images fiables de partitions entières. Vérifiez les signatures binaires des images même si la commande signale une réussite et n’écrivez jamais `security` ou `trust` d’un appareil sur un autre.
 - Le mode Maskrom refuse un chargeur non signé : la ROM de démarrage impose une signature.
 - Le chargeur de démarrage se déclare sécurisé et verrouillé. L’approche root communautaire modifie la partition de démarrage en cours d’utilisation ; aucune image de récupération vérifiée ne permet de restaurer cette partition sur l’appareil examiné. Panel Assistant n’utilise pas cette modification.
 

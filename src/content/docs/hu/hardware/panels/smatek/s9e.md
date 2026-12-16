@@ -22,7 +22,7 @@ sold_as:
 evidence: [firmware, documented, platform, owners]
 sidebar:
   label: S9E
-sourceCommit: 0e4a4f53bbbf411d2d2bf33d4075cdfe59fa633e
+sourceCommit: db41accf6e7b61442c2e01e028d7caf4ddc77cef
 ---
 
 Az itt dokumentált két verzióhoz nem találtunk gyártói firmware-kiadási megjegyzéseket. Összehasonlításuk e rendszerképeken alapul.
@@ -67,7 +67,7 @@ A **relék hálózati terhelést kapcsolnak** (root sysfs; egy tulajdonos az 1.1
 | Megjelenés     | Nem állapítható meg biztosan; az RK3566 SoC-család körülbelül 2021-ben került piacra, ez a panelhez talált legjobb alsó időhatár ([RK3566-adatlapról szóló beszámoló, CNX Software, 2020. december](https://www.cnx-software.com/2020/12/16/rockchip-rk3566-and-rk3568-datasheets-and-features-comparison/)). |
 
 :::danger
-Az alábbi vezérlések **rootjogú sysfs-írások**, a relék pedig **hálózati terhelést** kapcsolnak. A támogatás a jelentett hozzáférési módok alapján készült, és egy tulajdonos 1.1.0-n működő relékről és gomb-LED-ekről számolt be. Az 1.0.2 `st_relay` eljárása **nem igazolt**, ezért ellenőrizd a saját S9E készülékeden, mielőtt támaszkodnál rá.
+Az alábbi műveletek **rootjogú sysfs-írások**, a relék pedig **hálózati feszültségű terhelést** kapcsolnak. Egy tulajdonos szerint az 1.1.0-n működnek a relék és a gombok LED-jei. A gyári rendszerképek vizsgálata igazolja, hogy az 1.0.2 és az 1.1.0 `boot.img` fájljában ugyanaz a Linux 4.19.232 `st_relay`/`st-relay-timer` illesztőprogram van, és az `uboot.img` mindkét verzióban visszaállítja a bekapcsoláskori reléállapotot az U-Boot `vendor_storage`-ban tárolt `ralaysave` alapján. Az 1.0.2 működését még nem ellenőrizték fizikai készüléken. Mielőtt erre támaszkodnál, teszteld a saját S9E panelt.
 :::
 
 :::tip
@@ -75,7 +75,7 @@ A régebbi firmware **Chromium 83** verzióval érkezik. A 2025-12 firmware Chro
 :::
 
 :::tip
-Az S9E-nek négy előlapi funkciógombja van, de nincs dokumentált bekapcsoló- és hangerőgombos helyreállítási kombinációja. Partíciós tábláját, rooteljárását és helyreállítási folyamatát működő hardveren még nem rögzítették, ezért a TPA10 és WF1589T [firmware-mentési útmutatóját](/hu/hardware/guides/firmware-backup-and-restore/) ne alkalmazd rá változtatás nélkül.
+Az S9E-nek négy előlapi funkciógombja van, de nincs dokumentált bekapcsoló- és hangerőgombos helyreállítási kombinációja. Az 1.0.2 és az 1.1.0 egyaránt engedélyezi a hálózati ADB-t az 5555-ös TCP-porton indításkor. **Az 1.1.0 U-Boot verziójából eltávolították az öt megszakított indítás utáni `smatekrepair`/`user_reboot_count` helyreállítást**, amely az 1.0.2 U-Boot verziójában még megvan. Az 1.1.0 a `storage_detection.sh` szkriptet is hozzáadja. Ha a `/data` szabad helye 100 MB alá esik, és az indítás 180 másodpercen belül nem fejeződik be, a szkript helyreállítási módban törölteti a `/data` tartalmát. Mielőtt a partíciókhoz nyúlnál, olvasd el a [Firmware mentése és visszaállítása](/hu/hardware/guides/firmware-backup-and-restore/#per-panel-notes) útmutatót.
 :::
 
 <span id="firmware-versions"></span>
@@ -104,7 +104,7 @@ Mindkét rendszerkép termékverziója S9 előtagú. A mellékelt profil az elő
 A panelalkalmazás `switch.<panel>_relay1` és `switch.<panel>_relay2` néven teszi elérhetővé a két hálózati relét, kizárólag olyan panelen, amely rendelkezik a relé sysfs-osztályával.
 
 :::note
-**Az osztálynév firmware-függő** (lásd [Firmware-verziók](#firmware-versions)): a dokumentált 1.0.2 rendszerképben `st_relay`, az 1.1.0-ban `strelay`. A panelalkalmazás **mindkét** nevet vizsgálja. Az 1.0.2 elérési út működése működő hardveren továbbra sem ellenőrzött.
+**Az osztálynév firmware-függő** (lásd [Firmware-verziók](#firmware-versions)): a dokumentált 1.0.2 rendszerképben `st_relay`, az 1.1.0-ban `strelay`. A gyári képek vizsgálata szerint mindkét verzió ugyanazt a Linux 4.19.232 `st_relay`/`st-relay-timer` illesztőprogramot tartalmazza a `boot.img` fájlban, és az `uboot.img` mindkét verzióban visszaállítja a reléállapotot bekapcsoláskor az U-Boot `vendor_storage`-ban tárolt `ralaysave` alapján. A panelalkalmazás **mindkét** nevet vizsgálja. Az 1.0.2 működését fizikai készüléken még nem ellenőrizték.
 :::
 
 ```bash

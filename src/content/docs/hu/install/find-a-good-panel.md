@@ -1,7 +1,7 @@
 ---
 title: Jó panel keresése
 description: Vásárlási útmutató azoknak, akiknek még nincs fali paneljük. Tudja meg, miért éri meg gyakran inkább egy kevésbé ismert gyártó paneljét választani egy nagy márka okoskijelzője helyett, mely aggályok jogosak, és mit érdemes ellenőrizni fizetés előtt.
-sourceCommit: d80aeac524c884989842709e8733ccf6c30da32e
+sourceCommit: 4c4363fb17bb354237170a8254b0b35ef2cf5a01
 ---
 
 **A mindennapokban gyakran egy olyan gyártó paneljét a legegyszerűbb használni, amelynek még a nevét sem hallotta.** A hirdetés szűkszavú, ugyanazt a készüléket több márkanéven árulják, és rendszerint dokumentáció sem jár hozzá. Viszont falra készült, és gyakran hagyományos Android fut rajta, amelyen gyárilag elérhető a Panel Assistant telepítéséhez szükséges hibakeresés.
@@ -81,6 +81,7 @@ A legtöbb rossz tapasztalat néhány problémára vezethető vissza. Néhány m
 
 ### Valós kockázatok, amelyeket vásárlás előtt ellenőrizzen
 
+- **Egyes 4 hüvelykes Tuya panelek ugyanúgy néznek ki, de Linuxot futtatnak.** A „4-inch Tuya Smart Control Panel” hirdetésekben keverednek az Android 8.1-es Rockchip PX30-as panelek (például [Tuya T6E](/hu/hardware/panels/tuya/t6e/), [Smatek S6E](/hu/hardware/panels/smatek/s6e/), illetve Sznaner 86M, FX és F7, 1–2 GB RAM-mal és 8 GB eMMC-vel) az azonos külsejű Rockchip RK3308-as `TPP01-Z` és Smatek `P6EL` Linux-változatokkal (256 MB RAM, 256 MB SPI NAND, Linux 5.10). A Panel Assistant csak az Android 8.1-es PX30-as paneleken fut. Az RK3308-as linuxos `TPP01-Z` készülékek nem futtatnak Android-alkalmazásokat. Megrendelés előtt a konkrét hirdetésben ellenőrizd az Android 8.1-et, a PX30-at és a legalább 1 GB RAM / 8 GB tárhely meglétét.
 - **A pénztári terminálok jónak tűnnek, de ezekkel a legkisebb az esély.** Egy pénztári vagy rendelésfelvevő terminál (EPOS) úgy nézhet ki, mint egy mutatós fali panel. Ezek azonban szinte biztosan a legszigorúbban zárolt megvásárolható Android-eszközök, és ezeken valószínű a legkevésbé, hogy futni fog a Panel Assistant.
 - **Egyes panelek zárolva érkeznek.** Néhányon gyárilag ki van kapcsolva a hibakeresés, és nincs beállítás, amellyel bekapcsolható. Ezek a Panel kiválasztása oldalon a [Requires owner-prepared Android](/hu/install/supported-panels/) csoportban szerepelnek, mert az Androidot a tulajdonosnak kell előkészítenie. A gyári firmware-re nem telepíthető a Panel Assistant. A más célra készült eszközöknél a legvalószínűbb, hogy zárolva vannak. Ilyen például a tárgyalókba szánt [Lenovo ThinkSmart View](/hu/hardware/panels/lenovo/thinksmart-view/).
 - **A hozzáférés a firmware-től függ.** A [Sonoff NSPanel Pro egyes firmware-verziói](/hu/hardware/panels/sonoff/) elrejtik a hibakeresési kapcsolót, a Shelly Wall Display X2i-n pedig [a firmware-től függ a feloldás](/hu/hardware/panels/shelly/wall-display-x2i/#unlocking-developer-mode). Minden hardveroldal megadja, melyik firmware-rel végezték az ellenőrzést.
@@ -102,7 +103,7 @@ A legtöbb rossz tapasztalat néhány problémára vezethető vissza. Néhány m
 
 ## Mit ellenőrizzen vásárlás előtt?
 
-1. **Android 8.0 vagy újabb, ARM-on.** A hirdetés rendszerint megadja az Android verzióját.
+1. **Android 8.0 vagy újabb, ARM-on.** A hirdetés rendszerint megadja az Android verzióját. A 4 hüvelykes Tuya paneleknél (`T6E`, `S6E`, `86M`) a PX30-at és az 1–2 GB RAM / 8 GB tárhely adatait is ellenőrizd, nehogy egy azonos külsejű, RK3308-as linuxos `TPP01-Z` készüléket kapj.
 2. **Keresse meg a [Panel kiválasztása](/hu/install/supported-panels/) oldalon** bármelyik forgalmazott nevén. Ha szerepel a listán, olvassa el a hardveroldalát, és nézze meg, melyik firmware-rel ellenőrizték. Ha a tulajdonos által előkészített Androidot igénylő csoportban van, a gyári firmware-rel nem telepíthető a Panel Assistant.
 3. **Ha nincs a listán,** kérdezze meg az eladótól, hogy a panel gyári firmware-én bekapcsolható-e az USB-s vagy a hálózati hibakeresés (ADB). A Fejlesztői beállítások megjelenése a Beállításokban önmagában kevés, mert a gyártó korlátozhatja a telepítő által használt hibakeresési kapcsolatot.
 4. **Ellenőrizze a méretet és a tápellátást.** Nézze meg a szerelődoboz méretét, a tápellátás típusát (hálózati, PoE vagy egyenfeszültség), valamint a relék névleges terhelhetőségét, ha terhelést szeretne kapcsolni.

@@ -22,7 +22,7 @@ sold_as:
 evidence: [firmware, documented, platform, owners]
 sidebar:
   label: S9E
-sourceCommit: 0e4a4f53bbbf411d2d2bf33d4075cdfe59fa633e
+sourceCommit: db41accf6e7b61442c2e01e028d7caf4ddc77cef
 ---
 
 未找到此處兩個版本的廠商韌體版本說明。比較結果以這兩個映像檔為依據。
@@ -66,7 +66,7 @@ Smatek S9E、Smatek S9、S9E-NZ（無 Zigbee 閘道器）、S9PE、S9PE-NZ（PoE
 | 推出時間       | 無法有把握地確定日期；RK3566 SoC 系列約在 2021 年才上市，這是目前找到此面板最可靠的最早時間界線（[CNX Software 於 2020 年 12 月的 RK3566 資料表報導](https://www.cnx-software.com/2020/12/16/rockchip-rk3566-and-rk3568-datasheets-and-features-comparison/)） |
 
 :::danger
-下列控制介面會執行 **root sysfs** 寫入，而繼電器會切換**市電負載**。支援功能依回報途徑實作，且有擁有者回報 1.1.0 上的繼電器與按鍵 LED 可用；1.0.2 的 `st_relay` 途徑**尚未確認**，因此依賴此功能前，請先在自己的 S9E 上驗證。
+下列控制介面透過 **root 寫入 sysfs**，繼電器切換的是**市電負載**。一位使用者報告繼電器和按鍵 LED 在 1.1.0 上可用。檢查出廠映像檔確認，1.0.2 與 1.1.0 使用相同的 `boot.img` Linux 4.19.232 `st_relay` / `st-relay-timer` 驅動，也都透過 `uboot.img` 中的 U-Boot 從 `vendor_storage` 的 `ralaysave` 恢復通電時的繼電器狀態。1.0.2 尚未經實機驗證，請在依賴此功能前先在自己的 S9E 上驗證。
 :::
 
 :::tip
@@ -74,7 +74,7 @@ Smatek S9E、Smatek S9、S9E-NZ（無 Zigbee 閘道器）、S9PE、S9PE-NZ（PoE
 :::
 
 :::tip
-S9E 有四個正面功能按鍵，但沒有已記錄的電源與音量鍵復原組合。其分割區表、root 途徑與復原程序尚未在實機上擷取，因此不要將 TPA10 和 WF1589T 的[韌體備份指引](/zh-hant/hardware/guides/firmware-backup-and-restore/)原封不動地套用到它。
+S9E 正面有四個功能鍵，沒有記錄可透過電源鍵和音量鍵的組合進入復原模式。1.0.2 和 1.1.0 均在啟動時啟用 TCP 5555 連接埠上的網路 ADB。**1.1.0 的 U-Boot 移除了連續中斷 5 次啟動後進入恢復的 `smatekrepair` / `user_reboot_count` 機制**（1.0.2 的 U-Boot 保留此機制）。1.1.0 還新增 `storage_detection.sh`，如果 `/data` 可用空間低於 100 MB，且啟動未能在 180 秒內完成，就會觸發復原模式擦除 `/data`。在操作分割區之前，請參閱[韌體備份與恢復](/zh-hant/hardware/guides/firmware-backup-and-restore/#per-panel-notes)。
 :::
 
 <span id="firmware-versions"></span>
@@ -103,7 +103,7 @@ S9E 有四個正面功能按鍵，但沒有已記錄的電源與音量鍵復原�
 面板應用程式僅在具有繼電器 sysfs 類別的面板上，將兩個市電繼電器提供為 `switch.<panel>_relay1` 與 `switch.<panel>_relay2`。
 
 :::note
-**類別名稱取決於韌體**（見[韌體版本](#firmware-versions)）：已記錄的 1.0.2 映像檔為 `st_relay`，1.1.0 映像檔為 `strelay`。面板應用程式會探查**兩者**。1.0.2 途徑的實機運作仍未驗證。
+**類名取決於韌體**（參閱[韌體版本](#firmware-versions)）：已記錄的 1.0.2 映像檔使用 `st_relay`，1.1.0 映像檔使用 `strelay`。檢查出廠映像檔確認，兩版韌體共用 `boot.img` 中的 Linux 4.19.232 `st_relay` / `st-relay-timer` 驅動，且 `uboot.img` 中的 U-Boot 均會在通電時從 `vendor_storage` 的 `ralaysave` 恢復繼電器狀態。面板應用程式探測**兩個**名字。1.0.2 尚未經實機驗證。
 :::
 
 ```bash

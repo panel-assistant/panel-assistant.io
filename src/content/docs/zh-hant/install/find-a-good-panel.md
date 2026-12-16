@@ -1,7 +1,7 @@
 ---
 title: 尋找合適的面板
 description: 還沒有壁掛面板？這份選購指南說明為什麼較不知名的廠牌所推出的面板往往比知名品牌的智慧顯示器更值得買、哪些疑慮確有其事，以及付款前該確認什麼。
-sourceCommit: d80aeac524c884989842709e8733ccf6c30da32e
+sourceCommit: 4c4363fb17bb354237170a8254b0b35ef2cf5a01
 ---
 
 **日常用起來最省心的面板，往往出自你沒聽過的廠牌。** 商品頁的資訊不多，同一款面板會以好幾個品牌販售，通常也沒有附文件。不過，這類面板是為壁掛設計的，往往執行一般版本的 Android，並保留偵錯存取權限，讓 Panel Assistant 得以安裝。
@@ -88,6 +88,8 @@ sourceCommit: d80aeac524c884989842709e8733ccf6c30da32e
 - **有些瀏覽器引擎無法更新。** Portal 10 吋（第 2 代）的引擎停在 Chromium 131，已不再收到安全性修正。Android 8 和 9 的面板最多只到 Chromium 138。較新的 Android 版本有較多升級空間。
 - **小型面板受限於記憶體。** 只有 2 GB 的 RAM，會限制高負載儀表板的使用。[效能比較](/zh-hant/hardware/#performance-comparison)並列入門、中階和高階面板各一款。
 
+- **有些外觀相同的 4 英吋 Tuya 面板執行的是 Linux，並非 Android。** 電商平台上的「4 英吋 Tuya 智慧控制面板」既有 Android 8.1 Rockchip PX30 型號（如 [Tuya T6E](/zh-hant/hardware/panels/tuya/t6e/)、[Smatek S6E](/zh-hant/hardware/panels/smatek/s6e/) 和 Sznaner 86M、FX、F7，配有 1–2 GB 記憶體和 8 GB eMMC），也有外觀完全相同的 `TPP01-Z` 和 Smatek `P6EL` Linux 批次，採用 Rockchip RK3308、256 MB 記憶體、256 MB SPI NAND 和 Linux 5.10。只有 Android 8.1 PX30 面板能執行 Panel Assistant。RK3308 Linux `TPP01-Z` 無法執行 Android 應用。下單前，請核對所選商品確實使用 Android 8.1 和 PX30，且至少配有 1 GB 記憶體和 8 GB 儲存空間。
+
 <a id="mostly-solved"></a>
 
 ### 大致已有解法
@@ -102,7 +104,7 @@ sourceCommit: d80aeac524c884989842709e8733ccf6c30da32e
 
 ## 購買前的檢查清單
 
-1. **ARM 架構，Android 8.0 或更新版本。** 商品頁通常會標明 Android 版本。
+1. **ARM 架構，Android 8.0 或更新版本。** 商品頁通常會標明 Android 版本。 對於 4 英吋 Tuya 面板（`T6E`、`S6E`、`86M`），還要確認有 PX30、1–2 GB 記憶體和 8 GB 儲存空間，以免買到外觀相同的非 Android RK3308 Linux `TPP01-Z`。
 2. **用面板的任一名稱到[選擇面板](/zh-hant/install/supported-panels/)查找。** 找到後請閱讀硬體頁面，確認驗證時使用的韌體。如果面板列在需要擁有者自行準備 Android 的分組，就無法在原廠韌體上安裝 Panel Assistant。
 3. **如果機型沒有列出，** 請詢問賣家能否在隨附韌體上開啟 USB 偵錯或網路偵錯（ADB）。光是在「設定」中看得到「開發人員選項」還不夠，因為廠商可能限制安裝程式使用的偵錯連線。
 4. **確認安裝尺寸和供電方式。** 檢查底盒尺寸，以及使用市電、PoE 還是直流電。若會切換負載，也要確認繼電器的額定值。

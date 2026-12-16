@@ -1,7 +1,7 @@
 ---
 title: Shelly Wall Display
 description: Hårdvaruplattformar, firmwaregrenar, WebView, sensorer och åtkomst för Shelly Wall Display-familjen, med bänkmätningar av X2i och ägarrapporter om XL.
-sourceCommit: d089cd827bd909b9b04aa94315d4d950af920e0a
+sourceCommit: 9ed23605515042202889b6c00a0373444df17a42
 vendor: Shelly
 panelIndex: true
 sidebar:
@@ -98,7 +98,7 @@ Den inbyggda webbläsaren på Wall Display XL hade återgivnings- och layoutprob
 
 ### WebView
 
-**Ursprungliga Wall Display (`SAWD-0A1XX10EU1`, Android 7).** Systemets förinstallerade WebView ingår inte i standardpaketet för OTA. Shelly publicerar en separat uppdaterings-ZIP som installerar `com.google.android.webview` **119.0.6045.194**. Inga motsvarande paket har kunnat fastställas för övriga modeller.
+**Den ursprungliga Wall Display (`SAWD-0A1XX10EU1`, Android 7).** Fabrikens System WebView ingår inte i standardpaketet för OTA-uppdatering. Shelly publicerar en separat zipuppdatering som installerar `com.google.android.webview` **119.0.6045.194** (`armeabi-v7a`, högsta version för API 24) och ändrar `framework-res.apk` så att `com.android.webview`, `com.google.android.webview` och `org.bromite.webview` tillåts. Installera `SAWD-0A1XX10EU1-WebViewUpdate.zip` **före** `WallDisplay` `2.8.x`, eller installera om `2.8.x` efteråt. Zipuppdateringen tömmer `/system/etc/security/cacerts` och installerar 135 rotcertifikat utan Let's Encrypts `ISRG Root X2` (`8794b4e3.0`). `2.8.x` installerar 186 rotcertifikat, inklusive `ISRG Root X2`. Något motsvarande WebView-uppdateringspaket har inte hittats för de övriga modellerna.
 
 **WallDisplayV2-grenen (arm64, Android 11).** Standardpaketet för OTA innehåller inget WebView-paket, så den förinstallerade WebView-versionen går inte att läsa ut ur firmwaren. En X2i med fabriksfirmware 2.5.4 levereras med Chromium 131.0.6778.200, långt över Panel Assistants minimikrav, och behöver ingen uppdatering. Det är obekräftat om de andra moderna modellerna levereras med samma bygge.
 

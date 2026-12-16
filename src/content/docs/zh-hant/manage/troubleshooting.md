@@ -17,6 +17,17 @@ description: 壁掛面板的常見問題，以及遇到問題時該從哪裡查�
 
 如果 WebView 已更新，請參閱[啟動與復原](/zh-hant/manage/built-in-renderer/#startup-and-recovery)，瞭解儀表板載入失敗時面板會怎麼處理，以及如何找出原因。
 
+<a id="https-and-lets-encrypt-certificate-errors"></a>
+
+## HTTPS 與 Let's Encrypt 憑證錯誤
+
+如果桌面瀏覽器能透過 HTTPS 加載 Home Assistant，壁掛面板卻報告憑證不受信任，請檢查反向代理提供的 Let's Encrypt 根憑證鏈，並與面板 `/diag` 報告中的 `[tls-trust]` 一行比較：
+
+- **ISRG Root X1（`6187b673.0`）：** 所有已歸檔完整 ROM 的壁掛面板均在 Android 系統 CA 信任庫中包含此根憑證。標準的 Let's Encrypt RSA 憑證鏈和預設連結至 X1 的 ECDSA 憑證在這些面板上開箱即可透過驗證。
+- **ISRG Root X2（`8794b4e3.0`）：** 在已歸檔完整 ROM 的壁掛面板中，只有 Android 14 面板（如 Sunworld P76S01 和 ZHICAI SMT1019）以及使用 2.8.5 或更新韌體的 Shelly Wall Display 的系統信任庫包含此根憑證。其他已歸檔的 Android 8.1、9、10 和 11 面板均不包含它。
+
+若缺少 `ISRG Root X2` 的面板無法驗證使用 Let's Encrypt 憑證的反向代理，而桌面瀏覽器可以，請檢查代理是否只提供連結至 `ISRG Root X2` 的 ECDSA 憑證鏈，且缺少 `ISRG Root X1` 的交叉簽章。請將反向代理或 ACME 客戶端設定為提供預設連結至 `ISRG Root X1` 的憑證，這樣所有面板都能驗證憑證鏈，無須降低 TLS 驗證要求。
+
 <a id="the-dashboard-is-slow"></a>
 
 ## 儀表板反應緩慢

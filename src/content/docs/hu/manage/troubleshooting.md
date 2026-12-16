@@ -23,6 +23,17 @@ Ha a WebView naprakész, az [indítás és helyreállítás](/hu/manage/built-in
 
 A sebességet a panel és maga az irányítópult is befolyásolja. A [Teljesítmény](/hu/manage/performance/) leírja, mit mérhetsz a panel állapotoldalán, és mi szokott segíteni. A [hardverleírás](/hu/hardware/) teljesítmény szerint rangsorolja a támogatott paneleket, így felmérheted, hogy elbír-e a paneled az irányítópulttal.
 
+<a id="https-and-lets-encrypt-certificate-errors"></a>
+
+## HTTPS- és Let's Encrypt-tanúsítványhibák
+
+Ha a Home Assistant asztali böngészőben betöltődik HTTPS-en, a falipanel viszont nem megbízható tanúsítványt jelez, ellenőrizd, melyik Let's Encrypt-gyökértanúsítványra vezeti vissza a tanúsítványláncot a fordított proxy. Vesd össze a panel `/diag` jelentésének `[tls-trust]` sorával:
+
+- **ISRG Root X1 (`6187b673.0`):** minden archivált teljes falipanel-ROM Android-rendszerszintű tanúsítványtára tartalmazza. A szokásos Let's Encrypt RSA-láncokat és az alapértelmezett, X1-re visszavezethető ECDSA-tanúsítványokat a teljes eszközállomány külön beállítás nélkül elfogadja.
+- **ISRG Root X2 (`8794b4e3.0`):** az archivált teljes falipanel-ROM-ok közül csak az Android 14-es panelek (például a Sunworld P76S01 és a ZHICAI SMT1019) és a Shelly Wall Display 2.8.5-ös vagy újabb firmware-ének rendszerszintű tanúsítványtára tartalmazza. A többi archivált Android 8.1-es, 9-es, 10-es és 11-es panelen nincs jelen.
+
+Ha az asztali böngésző elfogadja a Let's Encrypt-tanúsítványt, de az `ISRG Root X2` nélküli panel TLS-ellenőrzése sikertelen, nézd meg, hogy a proxy kizárólag ECDSA-alapú `ISRG Root X2` láncot küld-e az `ISRG Root X1` keresztaláírása nélkül. Állítsd be a fordított proxyt vagy az ACME-klienst az alapértelmezett, `ISRG Root X1`-re visszavezethető tanúsítvány használatára. Így minden panel ellenőrizheti a teljes láncot a TLS-ellenőrzés gyengítése nélkül.
+
 <a id="the-installer-cannot-reach-the-panel"></a>
 
 ## A telepítő nem éri el a panelt

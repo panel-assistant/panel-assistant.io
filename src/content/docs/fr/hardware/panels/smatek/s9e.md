@@ -21,7 +21,7 @@ sold_as:
 evidence: [firmware, documented, platform, owners]
 sidebar:
   label: S9E
-sourceCommit: 0e4a4f53bbbf411d2d2bf33d4075cdfe59fa633e
+sourceCommit: db41accf6e7b61442c2e01e028d7caf4ddc77cef
 webview_ships_with: 'Chromium 83 avec le firmware de 2024-07 ; 131 avec celui de 2025-12'
 webview_can_reach: 'Non établi : root et userdebug ne suffisent pas à confirmer un remplacement'
 ---
@@ -64,7 +64,7 @@ Les **relais commutent des charges secteur** (sysfs root, fonctionnement signal�
 | Sortie          | Date incertaine ; la famille de SoC RK3566 n’est arrivée sur le marché que vers 2021, meilleure borne inférieure trouvée pour ce panneau ([article sur la fiche RK3566, CNX Software, décembre 2020](https://www.cnx-software.com/2020/12/16/rockchip-rk3566-and-rk3568-datasheets-and-features-comparison/)) |
 
 :::danger
-Les commandes ci-dessous sont des écritures **sysfs root**, et les relais commutent des **charges secteur**. La prise en charge est implémentée à partir des chemins signalés ; un propriétaire signale les relais et les LED des boutons fonctionnels en 1.1.0. Le chemin `st_relay` en 1.0.2 est **non confirmé** : validez-le sur votre S9E avant de vous y fier.
+Les commandes ci-dessous sont des écritures **sysfs root**, et les relais commutent des **charges secteur**. Un propriétaire signale que les relais et les LED des boutons fonctionnent sous 1.1.0. L’analyse des images d’usine confirme qu’en 1.0.2 et en 1.1.0, `boot.img` contient le même pilote Linux 4.19.232 `st_relay`/`st-relay-timer` et `uboot.img` restaure l’état à la mise sous tension par U-Boot à l’aide de `ralaysave` dans `vendor_storage`. Le fonctionnement sous 1.0.2 reste à vérifier sur un appareil réel. Validez ces commandes sur votre S9E avant de vous y fier.
 :::
 
 :::tip
@@ -72,7 +72,7 @@ Le micrologiciel ancien fournit **Chromium 83**. Celui de 2025-12 fournit Chromi
 :::
 
 :::tip
-Le S9E a quatre boutons de fonction en façade, mais aucune combinaison alimentation-volume de récupération documentée. Sa table de partitions, sa voie root et sa procédure de récupération n’ont pas été relevées sur du matériel en fonctionnement : n’appliquez donc pas tel quel le [guide de sauvegarde du micrologiciel](/fr/hardware/guides/firmware-backup-and-restore/) des TPA10 et WF1589T.
+Le S9E a quatre boutons de fonction en façade, mais aucune combinaison alimentation-volume de récupération documentée. ADB réseau sur le port TCP 5555 est activé au démarrage sous 1.0.2 et 1.1.0. **U-Boot 1.1.0 supprime le déclencheur de récupération après cinq démarrages interrompus `smatekrepair`/`user_reboot_count`**, présent dans U-Boot 1.0.2. La version 1.1.0 ajoute `storage_detection.sh`, qui déclenche en mode de récupération un effacement de `/data` si l’espace libre sur `/data` passe sous 100 MB et que le démarrage n’aboutit pas dans un délai de 180 s. Consultez [Sauvegarde et restauration du micrologiciel](/fr/hardware/guides/firmware-backup-and-restore/#per-panel-notes) avant toute opération sur les partitions.
 :::
 
 ## Versions du micrologiciel
@@ -97,7 +97,7 @@ Les deux images ont une version de produit commençant par S9. Le profil intégr
 L’application expose les deux relais secteur comme `switch.<panel>_relay1` et `switch.<panel>_relay2`, uniquement sur un panneau possédant la classe sysfs relais.
 
 :::note
-**Le nom de classe dépend du micrologiciel** (voir [Versions du micrologiciel](#versions-du-micrologiciel)) : `st_relay` dans l’image 1.0.2 documentée et `strelay` dans l’image 1.1.0 documentée. L’application sonde **les deux** noms. Le fonctionnement de la voie 1.0.2 sur un appareil reste non vérifié.
+**Le nom de classe dépend du micrologiciel** (voir [Versions du micrologiciel](#versions-du-micrologiciel)). L’image 1.0.2 documentée utilise `st_relay`, et l’image 1.1.0 documentée utilise `strelay`. L’analyse des images d’usine confirme que les deux versions contiennent le même pilote Linux 4.19.232 `st_relay`/`st-relay-timer` dans `boot.img` et le même mécanisme U-Boot dans `uboot.img` pour restaurer l’état à la mise sous tension à partir de `ralaysave` dans `vendor_storage`. L’application du panneau recherche **les deux** noms de classe. Le fonctionnement sous 1.0.2 reste à vérifier sur un appareil réel.
 :::
 
 ```bash

@@ -15,7 +15,7 @@ evidence: [bench, mostly-open, firmware, documented]
 sidebar:
   label: Wall Display X2i
   order: 4
-sourceCommit: d065bdd77558dea8c6c28cb09dddd98e83118cf7
+sourceCommit: a604a8cfdca999d594084f39aedb89b953bb8edf
 ---
 
 :::danger[Pysy laiteohjelmistoversiossa 2.8.5 tai sitä vanhemmassa]
@@ -169,7 +169,7 @@ Katso `WallDisplayV2`-haaran OTA-rajapinnat ja laiteohjelmistojen versiohistoria
 
 Täydellisyyden vuoksi, vaikka Panel Assistant ei tarvitse näistä mitään:
 
-- `adb reboot loader` siirtää paneelin Rockchip-loader-tilaan, jossa osiotaulu luetaan virheettömästi. **Ensimmäisten 32 MiB:n jälkeiset luvut palauttavat huomaamatta täytedataa mutta ilmoittavat silti onnistumisesta**, joten reitillä ei saa luotettavia kokonaisia osiokuvia. Tarkista luettu sisältö äläkä luota pelkkään paluutilaan.
+- `adb reboot loader` siirtää paneelin Rockchip Loader -tilaan, jossa osiotaulukon voi lukea oikein. **Lukuvirhe 32 MiB:n kohdalla:** Kaikki sektorit absoluuttisesta LBA-osoitteesta `65536` (`32.0 MiB`) alkaen palautuvat hiljaisesti `0xCC`-täytteenä, vaikka komento päättyy tilakoodiin 0. Tämän vuoksi `boot` katkeaa 7 MiB:n jälkeen ja osioiden `recovery`, `super`, `stback` ja `userdata` luenta tuottaa vioittunutta dataa. Menetelmällä ei saa luotettavia kokonaisia osiolevykuvia. Tarkista datan tunnistetavut (magic bytes), sillä poistumistila yksin ei osoita onnistumista. Älä koskaan kirjoita yhden laitteen `security`- tai `trust`-osiota toiseen laitteeseen.
 - Maskrom-tila hylkää allekirjoittamattoman lataajan: käynnistys-ROM vaatii allekirjoituksen.
 - Käynnistyslataaja ilmoittaa olevansa suojattu ja lukittu. Yhteisön root-menetelmä muuttaa käytössä olevaa käynnistysosiota, eikä tutkitulle laitteelle ole varmennettua palautuskuvaa kyseisen osion palauttamiseksi. Panel Assistant ei käytä tällaista muutosta.
 

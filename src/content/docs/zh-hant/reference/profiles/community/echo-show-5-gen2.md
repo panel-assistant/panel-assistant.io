@@ -1,7 +1,7 @@
 ---
 title: Echo Show 5 第 2 代（LineageOS 使用回報）
 description: 一位持有者回報 2021 年款 Echo Show 5 搭配 LineageOS 18.1 的使用情況。本頁列出尚未驗證的項目，以及可考慮用於 Home Assistant 的面板。
-sourceCommit: 34b88776010eed59748deb0e3401eff345549535
+sourceCommit: 2da74a1bb558f8bdc5bec7b83197ad54ac99a143
 ---
 
 :::caution
@@ -14,7 +14,7 @@ sourceCommit: 34b88776010eed59748deb0e3401eff345549535
 
 這份回報只涵蓋一台已執行 LineageOS 18.1（Android 11）的裝置。2026 年 7 月的回報顯示，ha-paneld 能以 Generic 設定檔執行，後來隨附的初版設定檔也成功辨識了這台裝置。Home Assistant 連線、儀表板與觸控、調光、休眠與喚醒、環境光讀值，以及目前的設定檔草案都尚未驗證。其他 Echo Show 型號及兒童版（Kids 版）也未獲確認。[首次回報](https://github.com/panel-assistant/android/issues/28)、[後續診斷資料](https://github.com/panel-assistant/android/issues/28#issuecomment-4953127919)、[原始觀察資料](https://github.com/panel-assistant/android/issues/28#issuecomment-4983311989)。
 
-若面板已執行 LineageOS 18.1，可以依[手動匯入程序](/zh-hant/reference/profiles/community/)嘗試適用於 `cronos` 的 [YAML 草案](https://github.com/panel-assistant/android/blob/main/docs/profiles/unofficial/community-cronos-lineageos18.yaml)。連結指向的 1.0 `cronos` 草案仍使用 `brightness-zero` 關閉螢幕，早於 1.1.0 的 LineageOS 身分檢查條件。在 1.1.0+ 中（更新後的 `cronos` 草案，以及涵蓋四個 MT8163 代號 `checkers`、`cronos`、`crown` 和 `rook` 的 `community-amazon-echo-show-lineageos18.yaml`），比對要求 `ro.product.system.device` 與對應的 LineageOS 建置識別（`ro.build.display.id` 或 `ro.lineage.device`）同時符合，因此原廠 Fire OS 永遠不會符合；由於 MediaTek LED 類別背光沒有 `bl_power` 節點，關閉螢幕改為透過支援按鍵名稱的 `keyevent` 路徑使用 `KEYCODE_SLEEP`（請勿設定鎖定畫面的 PIN、解鎖圖形或密碼）；攝影機隱私遮罩的實體開關始終嚴格唯讀。代號 `rook` 涵蓋第 1 代 Echo Spot（2.5 吋圓形顯示器，沒有攝影機遮罩服務），不涵蓋 Echo Show 8（第 2 代）。重新啟動後，請檢查使用中的設定檔、Home Assistant 連線及所需的每項顯示功能，再依賴其無人值守運作。應用程式會探測目前韌體的 root 存取能力。
+如果面板已執行 LineageOS 18.1，可以按[手動匯入流程](/zh-hant/reference/profiles/community/)試用適用於 `cronos` 的 [YAML 草稿](https://github.com/panel-assistant/android/blob/main/docs/profiles/unofficial/community-cronos-lineageos18.yaml)。連結指向的 1.0 `cronos` 草稿已使用 `brightness-zero` 關閉螢幕，當時尚未引入 1.1.0 的 LineageOS 識別資訊驗證和無 root 執行方式。適用於 1.1.0 及更新版本的三份設定檔草稿僅供匯入，涵蓋 MT8163 系列：`community-cronos-lineageos18.yaml`（設定檔修訂版 `1.2.0`，為 `cronos` 的 960×480 顯示區域新增 `setting_defaults.dashboard_zoom: 85`）、`community-amazon-echo-show-lineageos18.yaml`（修訂版 `1.1.0`，適用於使用 Solteam `JSA1214` 的 Echo Show 5/8 `checkers`、`cronos` 和 `crown`），以及 `community-amazon-echo-spot-lineageos18.yaml`（修訂版 `1.0.0`，適用於初代 Echo Spot `rook`，配有 2.5 英吋 480×480 圓形顯示器，無攝影機遮蓋開關服務，搭載僅感測環境光的 TI `OPT3001`，設為 `sensors.proximity: false`）。三個設定檔均須同時匹配 `ro.product.system.device` 和 LineageOS 建置識別資訊（`ro.build.display.id` 或 `ro.lineage.device`），因此不會匹配原廠 Fire OS。這三份設定檔都以無 root 方式執行（`platform.su_form: none`、`platform.app_can_su: false`），透過 Android `AccessibilityService` 提供遠端點擊、截圖和導覽列控制，無須應用級 `su`。預設用 `brightness-zero` 關閉螢幕，直到在測試台上實測確認 `accessibility-lock` 能透過觸控喚醒還是必須按實體音量按鍵。Show 5/8 的實體攝影機隱私遮蓋開關嚴格唯讀。代號 `rook` 指初代 Echo Spot，並非第 2 代 Echo Show 8。重新啟動後，請檢查目前使用中的設定檔、Home Assistant 連線以及需要的每項顯示功能，再依賴它無人在場執行。
 
 回報中的背光節點與數值無法證明有受支援的亮度驅動程式，也無法確定硬體的安全範圍。
 

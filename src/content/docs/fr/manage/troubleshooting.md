@@ -16,6 +16,17 @@ Vérifiez d’abord le WebView système. C’est de loin la cause la plus fréqu
 
 Si le WebView est à jour, la section [démarrage et récupération](/fr/manage/built-in-renderer/#startup-and-recovery) explique ce que fait le panneau lorsqu’un tableau de bord ne se charge pas et comment en connaître la raison.
 
+<a id="https-and-lets-encrypt-certificate-errors"></a>
+
+## HTTPS et erreurs de certificat Let's Encrypt
+
+Si Home Assistant se charge en HTTPS sur un navigateur de bureau et que le panneau mural signale un certificat non approuvé, vérifiez quelle chaîne racine Let's Encrypt votre proxy inverse présente et comparez-la à la ligne `[tls-trust]` dans le rapport `/diag` du panneau.
+
+- **ISRG Root X1 (`6187b673.0`).** Ce certificat est présent dans le magasin de certificats d’autorité Android de tous les panneaux muraux dont la ROM complète est archivée. Les chaînes RSA standard de Let's Encrypt et les certificats ECDSA par défaut dont la chaîne remonte à X1 sont validés d’emblée sur ces appareils.
+- **ISRG Root X2 (`8794b4e3.0`).** Parmi les panneaux muraux dont la ROM complète est archivée, ce certificat est présent dans le magasin du système uniquement sur les modèles Android 14 (comme Sunworld P76S01 et ZHICAI SMT1019) et sur le micrologiciel Shelly Wall Display à partir de la version 2.8.5. Il est absent de toutes les autres ROM archivées sous Android 8.1, 9, 10 et 11.
+
+Si un panneau dépourvu de `ISRG Root X2` échoue à valider TLS auprès d’un proxy inverse Let's Encrypt et que les navigateurs de bureau acceptent le certificat, vérifiez si le proxy présente une chaîne exclusivement ECDSA vers `ISRG Root X2` sans signature croisée de `ISRG Root X1`. Configurez le proxy inverse ou le client ACME pour qu’il présente le certificat par défaut dont la chaîne remonte à `ISRG Root X1`. Tous les panneaux peuvent ainsi valider la chaîne sans affaiblir la vérification TLS.
+
 ## Le tableau de bord est lent
 
 Cela tient en partie au panneau et en partie au tableau de bord. [Performances](/fr/manage/performance/) explique ce que la page d’état du panneau peut mesurer et ce qui aide généralement, et la [référence du matériel](/fr/hardware/) classe les panneaux pris en charge pour vous aider à savoir si vous en demandez trop au matériel.

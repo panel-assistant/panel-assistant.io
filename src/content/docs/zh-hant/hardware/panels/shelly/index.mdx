@@ -6,7 +6,7 @@ panelIndex: true
 sidebar:
   label: 概覽
   order: 0
-sourceCommit: d089cd827bd909b9b04aa94315d4d950af920e0a
+sourceCommit: 9ed23605515042202889b6c00a0373444df17a42
 ---
 
 :::danger[請維持韌體 2.8.5 或更早版本]
@@ -98,7 +98,7 @@ Wall Display XL 的內建瀏覽器在 Home Assistant 前端 2025.12 與 2026.1 �
 
 ### WebView
 
-**初代 Wall Display（`SAWD-0A1XX10EU1`，Android 7）：** 標準 OTA 套件不含原廠系統 WebView。Shelly 另外發布可安裝 `com.google.android.webview` **119.0.6045.194** 的更新 ZIP。目前未確認其他型號有同類套件。
+**初代 Wall Display（`SAWD-0A1XX10EU1`，Android 7）：** 標準 OTA 包不含原廠系統 WebView。Shelly 單獨提供更新 ZIP，安裝 `com.google.android.webview` **119.0.6045.194**（`armeabi-v7a`，API 24 的版本上限），並為 `framework-res.apk` 打補丁，允許使用 `com.android.webview`、`com.google.android.webview` 和 `org.bromite.webview`。請**先**應用 `SAWD-0A1XX10EU1-WebViewUpdate.zip`，再刷入 `WallDisplay` `2.8.x`（或者在應用 ZIP 後重新刷入 `2.8.x`）。WebView 更新 ZIP 會清空 `/system/etc/security/cacerts` 並安裝 135 個根憑證，其中不含 Let’s Encrypt `ISRG Root X2`（`8794b4e3.0`）。`2.8.x` 會安裝 186 個根憑證，其中包含 `ISRG Root X2`。其他型號尚未確認有同類 WebView 更新包。
 
 **WallDisplayV2 管道（arm64、Android 11）：** 標準 OTA 不含 WebView 套件，因此無法從韌體套件讀出出廠 WebView 版本。一台搭載出廠韌體 2.5.4 的 X2i 隨附 Chromium 131.0.6778.200，遠高於 Panel Assistant 的最低要求，無需更新。其他新版型號是否隨附相同建置版本，仍未確認。
 

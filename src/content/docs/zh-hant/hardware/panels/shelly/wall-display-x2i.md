@@ -15,7 +15,7 @@ evidence: [bench, mostly-open, firmware, documented]
 sidebar:
   label: Wall Display X2i
   order: 4
-sourceCommit: d065bdd77558dea8c6c28cb09dddd98e83118cf7
+sourceCommit: a604a8cfdca999d594084f39aedb89b953bb8edf
 ---
 
 :::danger[請維持韌體 2.8.5 或更早版本]
@@ -169,7 +169,7 @@ X2i 電源底座提供 `/sys/class/strelay/relay1` 與 `relay2`，所有使用�
 
 為完整起見列出，Panel Assistant 並不需要以下任何一項：
 
-- `adb reboot loader` 讓面板進入 Rockchip loader 模式，可正常讀出分割區表。**超過前 32 MiB 的讀取會悄悄傳回填充資料，卻仍回報成功**，因此此途徑無法產生可信的完整分割區映像檔。請檢查讀取內容，不要只相信結束狀態。
+- `adb reboot loader` 會將面板重新啟動至 Rockchip Loader 模式，此時可正常讀取分割區表。**32 MiB 讀回陷阱：** 讀取絕對 LBA `65536`（`32.0 MiB`）及其之後的扇區時，工具會靜默返回填充位元組 `0xCC`，卻仍返回結束代碼 0。這會使 `boot` 映像檔在 7 MiB 處截斷，並損壞 `recovery`、`super`、`stback` 和 `userdata` 的轉儲，因而無法透過此途徑獲取可信的完整分割區映像檔。請驗證魔術位元組，勿僅憑結束代碼判斷成功，並且絕不能在裝置之間交叉寫入 `security` 或 `trust`。
 - Maskrom 模式拒絕未簽署的 loader：開機 ROM 強制驗證簽章。
 - 開機載入程式回報自身為安全且已鎖定。社群 root 方式會修改目前啟動用的 boot 分割區，而此受檢實機沒有經驗證、可還原該分割區的復原映像檔。Panel Assistant 不使用這類修改。
 

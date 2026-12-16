@@ -15,7 +15,7 @@ evidence: [bench, mostly-open, firmware, documented]
 sidebar:
   label: Wall Display X2i
   order: 4
-sourceCommit: d065bdd77558dea8c6c28cb09dddd98e83118cf7
+sourceCommit: a604a8cfdca999d594084f39aedb89b953bb8edf
 ---
 
 :::danger[Bei Firmware 2.8.5 oder älter bleiben]
@@ -169,7 +169,7 @@ Auf der [Seite zur Wall Display-Modellreihe](/de/hardware/panels/shelly/) stehen
 
 Die folgenden Zugriffswege dienen der technischen Einordnung. Panel Assistant benötigt sie nicht.
 
-- `adb reboot loader` versetzt das Panel in den Rockchip-Loader-Modus. Die Partitionstabelle lässt sich dort vollständig auslesen. **Auslesevorgänge jenseits der ersten 32 MiB liefern unbemerkt Fülldaten und melden trotzdem Erfolg.** Auf diesem Weg lassen sich daher keine verlässlichen vollständigen Partitionsabbilder erstellen. Prüfe die ausgelesenen Daten selbst und verlasse dich nicht auf den Exit-Status.
+- `adb reboot loader` versetzt das Panel in den Rockchip-Loader-Modus. Die Partitionstabelle lässt sich dort vollständig auslesen. **Fehler beim Auslesen ab 32 MiB:** Ab der absoluten LBA `65536` (`32.0 MiB`) liefert der Loader unbemerkt `0xCC`-Fülldaten und meldet dennoch den Exit-Code 0. Dadurch bricht das Abbild von `boot` nach 7 MiB ab und die Abbilder von `recovery`, `super`, `stback` und `userdata` sind beschädigt. Auf diesem Weg lassen sich keine verlässlichen vollständigen Partitionsabbilder erstellen. Prüfe die Formatkennungen (Magic Bytes), statt dich auf den Exit-Status zu verlassen. Übertrage niemals `security` oder `trust` von einem Gerät auf ein anderes.
 - Der Maskrom-Modus weist einen unsignierten Loader ab. Das Boot-ROM erzwingt eine Signatur.
 - Der Bootloader meldet, dass er sicher und gesperrt ist. Der Root-Ansatz aus der Community verändert die laufende Boot-Partition; für die Wiederherstellung dieser Partition auf dem hier untersuchten Gerät liegt kein verifiziertes Wiederherstellungsabbild vor. Panel Assistant verwendet keine solche Änderung.
 

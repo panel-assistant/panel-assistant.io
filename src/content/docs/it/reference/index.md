@@ -4,7 +4,7 @@ description: Riferimenti tecnici per l'app del pannello, con le sue entità Home
 sidebar:
   label: Panoramica
   order: 0
-sourceCommit: 1969c9acf0faa42c05410c5b96af34f9e6b10eb4
+sourceCommit: 814368add00a54ab63d18dfcf97df8e22c2680d7
 ---
 
 Queste pagine documentano il funzionamento interno dell'app del pannello: le interfacce che espone, il formato dei profili che descrive ogni modello di pannello e le decisioni di sicurezza alla base di entrambi. Non sono necessarie per installare o usare Panel Assistant.
@@ -23,6 +23,9 @@ Queste pagine documentano il funzionamento interno dell'app del pannello: le int
 - [Architettura dei profili dei dispositivi](/it/reference/profiles/architecture/): come l'app risolve, abbina e attiva i profili.
 - [Profili della comunità](/it/reference/profiles/community/): profili per pannelli che l'app non include.
   - [Echo Show 5 Gen 2 (LineageOS)](/it/reference/profiles/community/echo-show-5-gen2/)
+  - [JBL Link View (opal)](/it/reference/profiles/community/jbl-link-view/)
+  - [Lenovo Smart Clock 2 (CD-24502F)](/it/reference/profiles/community/lenovo-smart-clock-2/)
+  - [Lenovo Smart Display 7, 8 e 10](/it/reference/profiles/community/lenovo-smart-display/)
   - [Lenovo ThinkSmart View (LineageOS)](/it/reference/profiles/community/lenovo-thinksmart-view/)
   - [Sunworld YC-SM55P](/it/reference/profiles/community/sunworld-yc-sm55p/)
 

@@ -1,7 +1,7 @@
 ---
 title: Trouver un bon panneau
 description: Un guide d’achat si vous n’avez pas encore de panneau mural. Pourquoi un panneau d’un fabricant peu connu est souvent un meilleur achat qu’un écran connecté de grande marque, quelles inquiétudes sont fondées et quoi vérifier avant de payer.
-sourceCommit: d80aeac524c884989842709e8733ccf6c30da32e
+sourceCommit: 4c4363fb17bb354237170a8254b0b35ef2cf5a01
 ---
 
 **Au quotidien, le panneau le plus simple à utiliser vient souvent d’un fabricant dont vous n’avez jamais entendu parler.** L’annonce donne peu de détails, le panneau est vendu sous plusieurs marques et il est généralement livré sans documentation. Mais il est conçu pour être fixé au mur et tourne souvent sous un Android standard qui laisse l’accès au débogage ouvert. C’est ce dont Panel Assistant a besoin pour s’installer.
@@ -83,6 +83,7 @@ La plupart des mauvaises expériences se résument à quelques problèmes. Certa
 
 - **Les terminaux de point de vente font illusion, mais c’est le choix le plus risqué.** Un terminal de caisse ou de commande (EPOS) peut ressembler à un panneau mural élégant. Il s’agit presque certainement des appareils Android les plus verrouillés que vous puissiez acheter et de ceux qui ont le moins de chances de faire fonctionner Panel Assistant.
 - **Certains panneaux sont verrouillés.** Quelques panneaux sont livrés avec le débogage désactivé et sans réglage pour l’activer. Ils figurent sous [Requires owner-prepared Android](/fr/install/supported-panels/) dans « Choisir un panneau ». Panel Assistant ne peut pas s’y installer avec le micrologiciel d’origine. Les appareils conçus pour un autre usage, comme le [Lenovo ThinkSmart View](/fr/hardware/panels/lenovo/thinksmart-view/) destiné aux salles de réunion, sont les plus susceptibles d’être verrouillés.
+- **Certains panneaux Tuya de 4 pouces sont des modèles Linux visuellement identiques.** Les annonces « 4-inch Tuya Smart Control Panel » mélangent les modèles Rockchip PX30 sous Android 8.1 (dont les [Tuya T6E](/fr/hardware/panels/tuya/t6e/), [Smatek S6E](/fr/hardware/panels/smatek/s6e/) et Sznaner 86M, FX et F7, avec 1 à 2 Go de RAM et 8 Go d’eMMC) et les séries `TPP01-Z` et Smatek `P6EL` Linux sur Rockchip RK3308 (256 MB de RAM, 256 MB de NAND SPI, Linux 5.10). Seuls les panneaux PX30 sous Android 8.1 exécutent Panel Assistant. Les `TPP01-Z` sous Linux sur RK3308 ne peuvent pas exécuter les applications Android. Avant de commander, vérifiez sur l’annonce exacte la présence d’Android 8.1, du PX30, d’au moins 1 Go de RAM et de 8 Go de stockage.
 - **L’accès dépend du micrologiciel.** [Certaines versions du micrologiciel du Sonoff NSPanel Pro](/fr/hardware/panels/sonoff/) masquent le réglage de débogage. Sur le Shelly Wall Display X2i, le [déverrouillage dépend du micrologiciel](/fr/hardware/panels/shelly/wall-display-x2i/#unlocking-developer-mode). Chaque fiche indique avec quel micrologiciel le panneau a été vérifié.
 - **Le fabricant peut changer la donne plus tard.** Une mise à jour peut changer ce que le panneau autorise. La page du NSPanel Pro documente [chaque version du micrologiciel](/fr/hardware/panels/sonoff/#firmware-quirks-by-version). Meta ne publie aucune méthode pour revenir à une version précédente après une mise à jour du Portal. C’est pour cela que [sa fiche](/fr/hardware/panels/meta/portal-10-gen2/#avant-lachat) suggère de refuser le téléchargement pendant la configuration.
 - **Certains moteurs de navigateur ne peuvent pas être mis à jour.** Sur le Portal 10" (2e génération), le moteur reste à Chromium 131, qui ne reçoit plus de correctifs de sécurité. Les panneaux sous Android 8 et 9 s’arrêtent à Chromium 138. Une version plus récente d’Android laisse davantage de marge.
@@ -102,7 +103,7 @@ La plupart des mauvaises expériences se résument à quelques problèmes. Certa
 
 ## À vérifier avant l’achat
 
-1. **Android 8.0 ou une version ultérieure sur ARM.** L’annonce précise généralement la version d’Android.
+1. **Android 8.0 ou une version ultérieure sur ARM.** L’annonce précise généralement la version d’Android. Pour les panneaux Tuya de 4 pouces (`T6E`, `S6E`, `86M`), vérifiez aussi qu’ils sont équipés d’un PX30, de 1 à 2 Go de RAM et de 8 Go de stockage afin d’éviter un `TPP01-Z` visuellement identique sous Linux sur RK3308.
 2. **Cherchez-le sur [Choisir un panneau](/fr/install/supported-panels/)** sous l’un de ses noms. S’il y figure, lisez sa fiche en vérifiant avec quel micrologiciel il a été testé. S’il appartient au groupe des appareils que le propriétaire doit préparer, Panel Assistant ne s’installera pas avec le micrologiciel d’origine.
 3. **S’il n’est pas répertorié,** demandez au vendeur si le micrologiciel livré permet d’activer le débogage USB ou réseau (ADB). La présence des Options pour les développeurs dans les Paramètres ne suffit pas. Le fabricant peut restreindre la connexion de débogage dont se sert le programme d’installation.
 4. **Vérifiez le montage et l’alimentation.** Contrôlez les dimensions de la boîte d’encastrement, le type d’alimentation (secteur, PoE ou courant continu) et les caractéristiques nominales du relais si vous comptez commuter une charge.

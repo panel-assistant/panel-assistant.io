@@ -1,7 +1,7 @@
 ---
 title: Een goed paneel vinden
 description: Een koopgids voor wie nog geen wandpaneel heeft. Lees waarom een paneel van een weinig bekende fabrikant vaak een betere koop is dan een slim scherm van een groot merk, welke zorgen terecht zijn en wat je vóór aankoop moet controleren.
-sourceCommit: d80aeac524c884989842709e8733ccf6c30da32e
+sourceCommit: 4c4363fb17bb354237170a8254b0b35ef2cf5a01
 ---
 
 **In het dagelijks gebruik heb je vaak het meeste gemak van een paneel van een fabrikant waar je nog nooit van hebt gehoord.** De advertentie geeft weinig informatie, het paneel wordt onder verschillende merknamen verkocht en meestal zit er geen documentatie bij. Maar het is gemaakt voor aan de muur en draait vaak op een gewone versie van Android waarop de fabrikant toegang tot foutopsporing openlaat. Die toegang is nodig om Panel Assistant te installeren.
@@ -83,6 +83,7 @@ De meeste schrikverhalen komen neer op een paar problemen. Sommige zijn reëel, 
 
 - **Kassaterminals zien er geschikt uit, maar zijn de slechtste keuze.** Een betaal- of bestelterminal (EPOS) kan op een strak wandpaneel lijken, maar zulke terminals behoren vrijwel zeker tot de sterkst vergrendelde Android-apparaten die te koop zijn. De kans dat Panel Assistant erop draait is het kleinst.
 - **Sommige panelen zijn vergrendeld.** Bij een aantal staat foutopsporing bij levering uit en is er geen instelling om die aan te zetten. Op Een paneel kiezen staan ze onder [Requires owner-prepared Android](/nl/install/supported-panels/). Met hun fabrieksfirmware kun je Panel Assistant niet installeren. Apparaten die voor iets anders zijn gebouwd, zoals de [Lenovo ThinkSmart View](/nl/hardware/panels/lenovo/thinksmart-view/) voor vergaderruimtes, zijn het vaakst vergrendeld.
+- **Sommige 4-inch Tuya-panelen zien eruit als de Android-versie, maar draaien Linux.** Verkopers gebruiken de naam “4-inch Tuya Smart Control Panel” voor zowel Android 8.1-panelen met Rockchip PX30 (zoals de [Tuya T6E](/nl/hardware/panels/tuya/t6e/), [Smatek S6E](/nl/hardware/panels/smatek/s6e/) en Sznaner 86M, FX en F7, met 1–2 GB RAM en 8 GB eMMC) als uiterlijk identieke `TPP01-Z`- en Smatek `P6EL`-series met Rockchip RK3308 (256 MB RAM, 256 MB SPI NAND, Linux 5.10). Panel Assistant draait alleen op de varianten met Android 8.1 en PX30. Op `TPP01-Z` met RK3308 en Linux werken Android-apps niet. Controleer vóór het bestellen of de specifieke aanbieding Android 8.1, PX30 en minstens 1 GB RAM en 8 GB opslag vermeldt.
 - **De firmware bepaalt de toegang.** In [sommige firmwareversies van de Sonoff NSPanel Pro](/nl/hardware/panels/sonoff/) is de schakelaar voor foutopsporing verborgen. Op de Shelly Wall Display X2i [hangt het ontgrendelen af van de firmware](/nl/hardware/panels/shelly/wall-display-x2i/#unlocking-developer-mode). Op elke hardwarepagina staat met welke firmware het paneel is gecontroleerd.
 - **De fabrikant kan later dingen veranderen.** Een update kan veranderen wat het paneel toestaat. Op de NSPanel Pro-pagina staat [wat elke firmwareversie toestaat](/nl/hardware/panels/sonoff/#firmware-quirks-by-version). Meta publiceert geen manier om een Portal-update terug te draaien. Daarom stelt [de hardwarepagina](/nl/hardware/panels/meta/portal-10-gen2/#vóór-je-aankoop) voor om de download tijdens de eerste installatie te weigeren.
 - **Sommige browser-engines kun je niet bijwerken.** De Portal 10" (2e generatie) blijft op Chromium 131, dat geen beveiligingsupdates meer krijgt, en voor panelen met Android 8 en 9 is Chromium 138 de laatste versie. Een nieuwere Android-versie biedt meer mogelijkheden.
@@ -102,7 +103,7 @@ De meeste schrikverhalen komen neer op een paar problemen. Sommige zijn reëel, 
 
 ## Controleer dit vóór aankoop
 
-1. **Android 8.0 of nieuwer op ARM.** De advertentie vermeldt meestal welke Android-versie erop staat.
+1. **Android 8.0 of nieuwer op ARM.** De advertentie vermeldt meestal welke Android-versie erop staat. Controleer bij 4-inch Tuya-panelen (`T6E`, `S6E`, `86M`) ook of ze een PX30, 1–2 GB RAM en 8 GB opslag hebben. Zo voorkom je dat je een uiterlijk identieke `TPP01-Z` met RK3308 en Linux zonder Android krijgt.
 2. **Zoek een van de namen op bij [Een paneel kiezen](/nl/install/supported-panels/).** Staat het paneel op de lijst, lees dan de hardwarepagina en kijk ook met welke firmware het is gecontroleerd. Staat het in de groep waarvoor de eigenaar Android moet voorbereiden, dan kun je Panel Assistant niet installeren met de fabrieksfirmware.
 3. **Staat het paneel niet op de lijst?** Vraag de verkoper dan of USB-foutopsporing of foutopsporing via het netwerk (ADB) kan worden ingeschakeld op de meegeleverde firmware. Alleen de aanwezigheid van Ontwikkelaarsopties in Instellingen is niet genoeg. Fabrikanten kunnen de foutopsporingsverbinding die het installatieprogramma gebruikt beperken.
 4. **Controleer de maat en voeding.** Kijk naar de maat van de inbouwdoos, voeding via netspanning, PoE of DC, en de toegestane relaisbelasting als je iets wilt schakelen.

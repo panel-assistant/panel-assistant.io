@@ -23,6 +23,17 @@ Dacă ai o versiune actuală de WebView, secțiunea despre [pornire și recupera
 
 Viteza depinde atât de panou, cât și de tabloul de bord. Pagina despre [performanță](/ro/manage/performance/) explică ce poți măsura pe pagina de stare a panoului și ce măsuri ajută de obicei. [Referința hardware](/ro/hardware/) prezintă panourile compatibile în ordinea performanței, ca să poți vedea dacă tabloul de bord solicită prea mult panoul.
 
+<a id="https-and-lets-encrypt-certificate-errors"></a>
+
+## Erori de certificat HTTPS și Let's Encrypt
+
+Dacă Home Assistant se încarcă prin HTTPS în browserul de pe computer, dar un panou de perete raportează că nu are încredere în certificat, verifică lanțul de certificate Let's Encrypt trimis de proxy-ul invers și compară-l cu linia `[tls-trust]` din raportul `/diag` al panoului.
+
+- **ISRG Root X1 (`6187b673.0`):** prezent în depozitul Android de certificate de încredere al tuturor panourilor de perete cu ROM complet arhivat. Lanțurile RSA standard Let's Encrypt și certificatele ECDSA implicite cu lanț ancorat în X1 se validează fără configurare suplimentară în întreaga flotă.
+- **ISRG Root X2 (`8794b4e3.0`):** dintre panourile de perete cu ROM complet arhivat, este prezent în depozitul de certificate al sistemului numai pe panourile Android 14 (precum Sunworld P76S01 și ZHICAI SMT1019) și pe Shelly Wall Display cu firmware 2.8.5 sau mai nou. Lipsește de pe toate celelalte panouri arhivate cu Android 8.1, 9, 10 și 11.
+
+Dacă un panou fără `ISRG Root X2` nu validează TLS printr-un proxy invers cu Let's Encrypt, dar browserele de pe computer reușesc, verifică dacă proxy-ul servește un lanț ECDSA ancorat doar în `ISRG Root X2`, fără semnătura încrucișată `ISRG Root X1`. Configurează proxy-ul invers sau clientul ACME să servească certificatul implicit cu lanț ancorat în `ISRG Root X1`, astfel încât fiecare panou să valideze lanțul fără să slăbească verificarea TLS.
+
 <a id="the-installer-cannot-reach-the-panel"></a>
 
 ## Programul de instalare nu se poate conecta la panou

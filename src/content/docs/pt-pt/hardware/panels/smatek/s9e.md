@@ -22,7 +22,7 @@ sold_as:
 evidence: [firmware, documented, platform, owners]
 sidebar:
   label: S9E
-sourceCommit: 0e4a4f53bbbf411d2d2bf33d4075cdfe59fa633e
+sourceCommit: db41accf6e7b61442c2e01e028d7caf4ddc77cef
 ---
 
 Não foram encontradas notas de lançamento de firmware do fabricante para as duas versões aqui documentadas. A comparação baseia-se nessas imagens.
@@ -67,7 +67,7 @@ Os **relés comutam cargas de rede elétrica** (sysfs com root, funcionamento re
 | Lançamento          | Sem data determinada com confiança; a família SoC RK3566 só chegou ao mercado por volta de 2021, o melhor limite inferior encontrado para este painel ([notícia sobre a ficha técnica RK3566, CNX Software, dezembro de 2020](https://www.cnx-software.com/2020/12/16/rockchip-rk3566-and-rk3568-datasheets-and-features-comparison/)) |
 
 :::danger
-Os controlos abaixo são escritas em **sysfs com root**, e os relés comutam **cargas de rede elétrica**. O suporte está implementado a partir dos métodos relatados, e um proprietário relata que os relés e os LEDs dos botões funcionam na versão 1.1.0; o método `st_relay` da versão 1.0.2 está **por confirmar**, pelo que deve validá-lo no seu S9E antes de depender dele.
+Os controlos abaixo escrevem em **sysfs com root** e os relés comutam **cargas de rede elétrica**. Um proprietário relata que os relés e os LEDs dos botões funcionam na versão 1.1.0. A análise das imagens de fábrica confirma que 1.0.2 e 1.1.0 partilham o mesmo controlador `st_relay`/`st-relay-timer` do Linux 4.19.232 em `boot.img` e o mesmo restauro do estado ao ligar pelo U-Boot em `uboot.img`, com `ralaysave` em `vendor_storage`. O funcionamento da versão 1.0.2 continua por verificar num dispositivo real. Confirme-o no seu S9E antes de depender dele.
 :::
 
 :::tip
@@ -75,7 +75,7 @@ O firmware mais antigo inclui **Chromium 83**. O firmware 2025-12 inclui Chromiu
 :::
 
 :::tip
-O S9E tem quatro botões de função frontais, mas não há nenhuma combinação de alimentação e volume documentada para recuperação. A tabela de partições, o método de root e o procedimento de recuperação não foram recolhidos em hardware real, pelo que não deve aplicar-lhe sem alterações o [guia de cópia de segurança de firmware](/pt-pt/hardware/guides/firmware-backup-and-restore/) do TPA10 e WF1589T.
+O S9E tem quatro botões de função frontais, mas não há nenhuma combinação de alimentação e volume documentada para recuperação. O ADB pela rede na porta TCP 5555 fica ativo no arranque em 1.0.2 e 1.1.0. O U-Boot da versão **1.1.0 eliminou `smatekrepair`/`user_reboot_count`**, o mecanismo presente no U-Boot da 1.0.2 que aciona a recuperação após cinco arranques interrompidos. A versão 1.1.0 acrescenta `storage_detection.sh`, que manda o modo Recovery apagar `/data` se o espaço livre em `/data` ficar abaixo dos 100 MB e o arranque não terminar em 180 s. Consulte [Cópia de segurança e restauro do firmware](/pt-pt/hardware/guides/firmware-backup-and-restore/#per-panel-notes) antes de intervir nas partições.
 :::
 
 <span id="firmware-versions"></span>
@@ -104,7 +104,7 @@ Ambas as imagens têm uma versão de produto com prefixo S9. O perfil incluído 
 A aplicação disponibiliza os dois relés de rede elétrica como `switch.<panel>_relay1` e `switch.<panel>_relay2`, apenas num painel que tenha a classe sysfs dos relés.
 
 :::note
-**O nome da classe depende do firmware** (consulte [Versões de firmware](#firmware-versions)): `st_relay` na imagem 1.0.2 documentada e `strelay` na imagem 1.1.0 documentada. A aplicação procura **ambos** os nomes. O funcionamento real do método 1.0.2 continua sem verificação.
+**O nome da classe depende do firmware** (consulte [Versões de firmware](#firmware-versions)): `st_relay` na imagem 1.0.2 documentada e `strelay` na imagem 1.1.0 documentada. A análise das imagens de fábrica confirma o mesmo controlador `st_relay`/`st-relay-timer` do Linux 4.19.232 em `boot.img` nas duas versões. Em `uboot.img`, o U-Boot de ambas restaura o estado ao ligar através de `ralaysave` em `vendor_storage`. A aplicação procura **ambos** os nomes. O funcionamento da versão 1.0.2 continua por verificar em hardware real.
 :::
 
 ```bash

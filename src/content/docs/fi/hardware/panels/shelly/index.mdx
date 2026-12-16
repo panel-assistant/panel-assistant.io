@@ -1,7 +1,7 @@
 ---
 title: Shelly Wall Display
 description: Shelly Wall Display -malliston laitealustat, laiteohjelmistohaarat, WebView, anturit ja käyttöoikeudet sekä X2i:n testipenkissä tehdyt mittaukset ja XL:n omistajien raportit.
-sourceCommit: d089cd827bd909b9b04aa94315d4d950af920e0a
+sourceCommit: 9ed23605515042202889b6c00a0373444df17a42
 vendor: Shelly
 panelIndex: true
 sidebar:
@@ -98,7 +98,7 @@ Wall Display XL:n sisäisessä selaimessa oli piirto- ja asetteluongelmia Home A
 
 ### WebView
 
-**Alkuperäinen Wall Display (`SAWD-0A1XX10EU1`, Android 7):** järjestelmän tehdas-WebView ei sisälly tavalliseen OTA-pakettiin. Shelly julkaisee erillisen päivitys-ZIPin, joka asentaa paketin `com.google.android.webview` version **119.0.6045.194**. Muille malleille ei ole löydetty vastaavaa pakettia.
+**Alkuperäinen Wall Display (`SAWD-0A1XX10EU1`, Android 7).** Tehdasohjelmiston System WebView ei sisälly tavalliseen OTA-pakettiin. Shellyn erillinen päivitys-ZIP asentaa `com.google.android.webview`-version **119.0.6045.194** (`armeabi-v7a`, uusin API 24:lle) ja muuttaa `framework-res.apk`-pakettia niin, että se sallii palveluntarjoajat `com.android.webview`, `com.google.android.webview` ja `org.bromite.webview`. Asenna `SAWD-0A1XX10EU1-WebViewUpdate.zip` **ennen** `WallDisplay`-laiteohjelmiston versiota `2.8.x` tai asenna `2.8.x` uudelleen sen jälkeen. WebView-päivitys tyhjentää hakemiston `/system/etc/security/cacerts` ja asentaa 135 juurivarmennetta ilman Let's Encryptin `ISRG Root X2` -varmennetta (`8794b4e3.0`). Versio `2.8.x` asentaa 186 juurivarmennetta ja sisältää `ISRG Root X2` -varmenteen. Muille malleille ei ole löydetty vastaavaa WebView-päivityspakettia.
 
 **WallDisplayV2-haara (arm64, Android 11):** tavallinen OTA ei sisällä WebView-pakettia, joten tehdas-WebView’n versiota ei voi lukea laiteohjelmistosta. Tehdaslaiteohjelmiston 2.5.4 mukana X2i:ssä on Chromium 131.0.6778.200. Se ylittää selvästi Panel Assistantin vähimmäisvaatimuksen eikä vaadi päivitystä. Muiden uudempien mallien tehdasversioita ei ole vahvistettu.
 

@@ -16,7 +16,7 @@ sold_as:
     name: S6PE-NZ
     note: Android 11 ja virransyöttö Ethernetin kautta
 evidence: [documented]
-sourceCommit: f48cae37b1569e09b02fb20336a54a662dfcbac6
+sourceCommit: 1ddd2df0491776360f321a6752a9b1bf87393b88
 ---
 
 Smatekin mukaan S6E on 4 tuuman Android 8.1 -paneeli, jossa on 2 Gt RAM-muistia, 8 Gt tallennustilaa, Tuya Zigbee -yhdyskäytävä ja kaksi langallista relettä. [Smatek S6E:n tuotesivu](https://smatek.com/product/4-inch-smart-control-panel-s6e/).
@@ -33,4 +33,4 @@ Smatek ilmoittaa Android 11 -pohjaisen S6PE-NZ:n soveltuvan asennuksiin, joissa 
 
 ## Omistajien raportit
 
-Yksi omistaja arveli paneelinsa käyttävän S6E-piirilevyä ja raportoi Android-tunnisteet `px30_evb` ja `s6_android_1.0.2` laiteohjelmiston levykuvan asentamisen jälkeen. Toinen S6E:n omistaja raportoi kaksi relelinjaa, `gpio114` ja `gpio115`. Releiden ohjausta ja asennusta Panel Assistantilla ei ole varmennettu. Katso [T6E-tuoteperheen sivulta](/fi/hardware/panels/tuya/t6e/#panel-assistant-profile), miten nämä Android-tunnisteet voivat johtaa Sonoff-profiilin valintaan. [Raportti laiteohjelmiston levykuvan asennuksesta](https://github.com/seaky/nspanel_pro_tools_apk/issues/196#issuecomment-2614483736), [releraportti](https://github.com/seaky/nspanel_pro_tools_apk/issues/95).
+Yksi omistaja arveli paneelinsa käyttävän S6E-piirilevyä ja raportoi Android-tunnisteet `px30_evb` ja `s6_android_1.0.2` laiteohjelmiston levykuvan asentamisen jälkeen. Toinen S6E:n omistaja raportoi kaksi relelinjaa, `gpio114` ja `gpio115`. Releiden ohjausta ja asennusta Panel Assistantilla ei ole varmennettu. Katso [T6E-tuoteperheen sivulta](/fi/hardware/panels/tuya/t6e/#panel-assistant-profile), miten yhteinen Android-tunniste, kuten `px30_evb`, voi johtaa Sonoff-profiilin valintaan nykyisissä julkaisuissa. Sivulla kuvataan myös Panel Assistant 1.1:een suunniteltu `smatek-t6e-s6e`-profiili ja varoitetaan RK3308-pohjaisista `TPP01-Z`-paneeleista, jotka muistuttavat Android-malleja mutta käyttävät Linuxia. [Raportti laiteohjelmiston levykuvan asennuksesta](https://github.com/seaky/nspanel_pro_tools_apk/issues/196#issuecomment-2614483736), [releraportti](https://github.com/seaky/nspanel_pro_tools_apk/issues/95).

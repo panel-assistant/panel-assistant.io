@@ -15,7 +15,7 @@ evidence: [bench, mostly-open, firmware, documented]
 sidebar:
   label: Wall Display X2i
   order: 4
-sourceCommit: d065bdd77558dea8c6c28cb09dddd98e83118cf7
+sourceCommit: a604a8cfdca999d594084f39aedb89b953bb8edf
 ---
 
 :::danger[Mantén el firmware en la versión 2.8.5 o anterior]
@@ -169,7 +169,7 @@ Consulta la [página de la familia Wall Display](/es/hardware/panels/shelly/) pa
 
 Por completar la información, y no porque Panel Assistant necesite nada de esto:
 
-- `adb reboot loader` pone el panel en modo Loader de Rockchip, donde la tabla de particiones se lee correctamente. **Las lecturas más allá de los primeros 32 MiB devuelven silenciosamente datos de relleno y siguen indicando éxito**, por lo que esta vía no puede producir imágenes completas de particiones fiables. Comprueba lo leído en vez de confiar en el código de salida.
+- `adb reboot loader` pone el panel en modo Loader de Rockchip, donde la tabla de particiones se lee correctamente. **Fallo de lectura a partir de 32 MiB:** desde el LBA absoluto `65536` inclusive (`32.0 MiB`), las lecturas devuelven relleno `0xCC` sin avisar y aun así terminan con código 0. Esto trunca `boot` tras 7 MiB y corrompe los volcados de `recovery`, `super`, `stback` y `userdata`, por lo que esta vía no permite obtener imágenes fiables de particiones completas. Comprueba los bytes de identificación sin fiarte del código de salida y no escribas nunca `security` ni `trust` de una unidad en otra.
 - El modo Maskrom rechaza un loader sin firmar: la ROM de arranque exige una firma.
 - El gestor de arranque se declara seguro y bloqueado. El método de root de la comunidad modifica la partición de arranque en uso y no hay ninguna imagen de recuperación verificada para restaurar esa partición en la unidad examinada aquí. Panel Assistant no utiliza esa modificación.
 

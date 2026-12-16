@@ -15,7 +15,7 @@ evidence: [bench, mostly-open, firmware, documented]
 sidebar:
   label: Wall Display X2i
   order: 4
-sourceCommit: d065bdd77558dea8c6c28cb09dddd98e83118cf7
+sourceCommit: a604a8cfdca999d594084f39aedb89b953bb8edf
 ---
 
 :::danger[Maradj a 2.8.5-ös vagy korábbi firmware-nél]
@@ -169,7 +169,7 @@ A `WallDisplayV2` ág OTA-végpontjait és a firmware-verziók előzményeit a [
 
 A teljesség kedvéért, nem azért, mert a Panel Assistantnak ezek bármelyikére szüksége volna:
 
-- Az `adb reboot loader` Rockchip betöltőmódba kapcsolja a panelt, ahol a partíciós tábla rendesen kiolvasható. **Az első 32 MiB utáni olvasások csendben kitöltőadatot adnak vissza, miközben sikert jeleznek**, ezért ez az eljárás nem készíthet megbízható teljes partícióképeket. Ellenőrizd, mit olvastál ki, ne a kilépési állapotban bízz.
+- Az `adb reboot loader` Rockchip Loader módba kapcsolja a panelt, ahol a partíciós tábla rendesen kiolvasható. **32 MiB-os visszaolvasási hiba:** az abszolút `65536` LBA-tól (`32.0 MiB`) kezdve az olvasás `0xCC` kitöltést ad vissza, mégis 0 kilépési kóddal zárul. Emiatt a `boot` mentése 7 MiB után csonkolódik, a `recovery`, `super`, `stback` és `userdata` mentése megsérül. Ezzel az eljárással nem készíthetők megbízható teljes partícióképek. Ellenőrizd a formátumazonosító bájtokat. A `security` és `trust` partíciókat soha ne írd át másik készülékről.
 - A Maskrom mód elutasítja az aláíratlan betöltőt: a boot ROM aláírást kényszerít ki.
 - A rendszerbetöltő biztonságosnak és zároltnak jelenti magát. A közösségi rooteljárás módosítja a futó rendszerindítási partíciót, és a vizsgált készüléken nincs ellenőrzött helyreállítási kép ennek visszaállításához. A Panel Assistant nem alkalmaz ilyen módosítást.
 

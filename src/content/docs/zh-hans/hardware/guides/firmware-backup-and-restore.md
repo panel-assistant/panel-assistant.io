@@ -1,7 +1,7 @@
 ---
 title: 固件备份与恢复
 description: 通过网络备份已获取 root 权限的 Rockchip 壁挂面板的每个分区，并使用 rkdeveloptool 在 Loader 模式下恢复分区。
-sourceCommit: 34b88776010eed59748deb0e3401eff345549535
+sourceCommit: a604a8cfdca999d594084f39aedb89b953bb8edf
 sidebar:
   label: 固件备份与恢复
   order: 3
@@ -229,13 +229,18 @@ TPA10 和 WF1589T 使用 [Rockchip](https://en.wikipedia.org/wiki/Rockchip) SoC�
 
 分区表读取自实际运行的设备。
 
-**Tuya TPA10**（rk3566、Android 11、7.28 GB eMMC `mmcblk2`）。通过 `su 0` 获取 root。Maskrom 入口：USB-C 端口旁的针孔是候选位置，但在依赖它之前，应先确认它是复位还是 Maskrom。USB-C 端口。分区：`security uboot trust misc dtbo vbmeta boot recovery backup cache metadata logo frp upgrade super userdata`。
+**Tuya TPA10**（rk3566、Android 11、7.28 GB eMMC `mmcblk2`）。通过 `su 0` 获取 root。USB-C 端口。分区：`security uboot trust misc dtbo vbmeta boot recovery backup cache metadata logo frp upgrade super userdata`。ADB 不可用时，将面板从墙上底板取下，按住**右下角实体按键**，**仅通过 USB-C 供电**，即可进入供 `rkdeveloptool` 使用的 Rockchip Loader 模式。如果 USB 端口供电不足，设备可能进入黑屏的 Maskrom 模式。请勿依赖内凹针孔。在通过**墙上底板**上电时按住**右下角实体按键**，即可进入 Android Recovery，再用 `adb reboot fastboot` 进入 fastboot。绝不能擦除 `vendor_storage`，其中保存 `tuya.uuid`、`tuya.key`、`tuya.fwkey` 和 `tuya.cmiit`。切勿跨 TPA10 硬件修订版（如 M2E 和 M3）刷入不匹配的 `boot`、`dtbo` 和 `vbmeta` 组合。
+
+**Smatek S9E**（rk3566、Android 11）。`S9_Android_1.0.2` 和 `S9_Android_1.1.0` 均在启动时启用 TCP 5555 端口上的网络 ADB，请先试用 `adb connect <ip>:5555`，再考虑通过 USB 恢复。`1.0.2` 的 U-Boot 保留了由 `smatekrepair`/`user_reboot_count` 实现的连续中断 5 次启动后进入恢复的机制，**`1.1.0` 的 U-Boot 已移除 `smatekrepair`**。在 `1.1.0` 上，如果 `/data` 的可用空间一直低于 100 MB，且未能在 180 秒内完成启动，`/system/bin/storage_detection.sh` 会将 `--wipe_data` 写入 `/cache/recovery/command` 后重启进入恢复模式，请留足可用空间。连接 USB-OTG 前请断开市电，切勿擦除 `vendor_storage`（其中的 `ralaysave` 保存继电器状态）、`security`、`trust` 或 `baseparameter`。
+
+**Shelly Wall Display V2**（`Jenna` X2i、`Cally` X1i、`Blake` XL、`Maverick`、`Dayna`；Rockchip PX30/RK3326-S/RK3566，Android 11）。Shelly 未发布官方完整 Rockchip 恢复镜像。X2i/V2 的 U-Boot 没有反复断电 5 次触发 `smatekrepair` 的恢复机制。**Loader 回读陷阱（32 MiB）：**通过 USB 在 Rockchip Loader 模式回读时，X2i（`Jenna`）对于从绝对 LBA `65536`（`32.0 MiB`）开始的所有扇区，都会悄悄返回填充字节 `0xCC`，却仍返回退出码 0。这会使从 LBA `51200` 开始的 `boot` 镜像只有前 7 MiB 有效，并破坏 `recovery`、`super`、`stback` 和 `userdata` 的转储。请始终检查魔数和结构，且切勿在设备之间交叉写入 `security` 或 `trust`。
 
 **Electron WF1589T**（rk3576、Android 14、58.24 GB eMMC `mmcblk1`）。通过 `su 0` 获取 root。更新程序为 `com.elclcd.otaupdater`。Maskrom 测试点尚未找到。分区：`security uboot trust misc dtbo vbmeta boot recovery backup cache metadata frp baseparameter updatekey super userdata`。
 
-**Sonoff NSPanel Pro 86P**（PX30）和 **120P**（rk3326-S）。请使用 seaky 已确立的工具，而不是 `rkdeveloptool`：[nspanel_pro_roottool_apk](https://github.com/seaky/nspanel_pro_roottool_apk) 和 [nspanel_pro_tools_apk](https://github.com/seaky/nspanel_pro_tools_apk)，后者包含固件恢复功能。从 seaky 的问题讨论中整理的要点如下（属于转述，未经硬件验证）：
+**Sonoff NSPanel Pro 86P**（PX30）、**120P**（rk3326-S）和 **Gen2 86**（RK3326-S、Android 11）。请使用 seaky 已有的工具：[nspanel_pro_roottool_apk](https://github.com/seaky/nspanel_pro_roottool_apk) 和包含固件恢复功能的 [nspanel_pro_tools_apk](https://github.com/seaky/nspanel_pro_tools_apk)。请避免使用 `rkdeveloptool`。以下要点来自固件检查和 seaky 的问题讨论：
 
-- **绝不要改动 Rockchip 厂商存储**（`/dev/vendor_storage`）。槽位 **7** 保存许可证字符串（条目 4 和 5 是两个 MAC 地址），槽位 **8** 保存产品 ID（`SN-RKPX30-NSP-01`）。擦除此处会让面板启动到中文出厂二维码界面。（[roottool 问题 1](https://github.com/seaky/nspanel_pro_roottool_apk/issues/1)）
+- **切勿擦除身份标识或校准分区：**请保留 `STSN`、`keypart`、`smatek`、`security`、`trust`、`misc` 及 Rockchip `vendor_storage`（`/dev/vendor_storage`）。`vendor_storage` 的槽位 **7** 存放许可证字符串（条目 4 和 5 为两个 MAC 地址），槽位 **8** 存放产品 ID（`SN-RKPX30-NSP-01`），槽位 **11** 存放第二代的继电器上电恢复状态，槽位 **15** 存放 `smatekrepair` 的 5 次启动计数器。擦除后面板会启动到中文出厂二维码界面。切勿通过 `adb shell dd` 的标准输出转储分区。PTY 将 `\n` 转换为 `\r\n` 会损坏镜像，请始终用 `dd` 写入文件，再用 `adb pull` 取回。切勿将第一代 EFR32MG21 的 `.gbl` 文件刷入第二代 EFR32MG24 无线芯片。［[roottool 问题 1](https://github.com/seaky/nspanel_pro_roottool_apk/issues/1)］
+- **使用 `uncrypt` 在墙上经局域网执行 OTA 更新：**由于 `/data` 未加密，已获取 root 的面板无需连接 USB，即可通过网络 ADB 安装原厂 OTA ZIP。执行 `uncrypt /data/local/tmp/update.zip /cache/recovery/block.map`，将 `--update_package=@/cache/recovery/block.map` 写入 `/cache/recovery/command`，再执行 `reboot recovery`。从 `3.x` 经 `4.0.12` 升至 `4.9.x` 可保留 `/data`、ADB 和 Panel Assistant。参阅 [NSPanel Pro 固件指南](/zh-hans/hardware/firmware/nspanel-pro/#flashing-a-panel-hardware-verified-through-440)。
 - **无需重新刷写即可从二维码界面恢复：**通过 adb 侧载一个启动器，连接 Wi-Fi，重新打开 eWeLink 面板应用，并点击几次 **激活**（<span lang="en">**Activate**</span>）。许可证会在线重新配置，面板随后恢复。（[roottool 问题 9](https://github.com/seaky/nspanel_pro_roottool_apk/issues/9)）
 - **五次断电重启**（在 Sonoff 启动标志出现时断电，重复五次）会将面板恢复出厂设置，并使用其 _恢复分区_ 中的固件，通常是出厂时的版本。例如，2.3 的设备会恢复到 1.7，因为 OTA 更新不会写入恢复分区。（[roottool 问题 1](https://github.com/seaky/nspanel_pro_roottool_apk/issues/1) 和 [8](https://github.com/seaky/nspanel_pro_roottool_apk/issues/8)）
 - **不能降级**（Android OTA 的限制）。**开发者模式和 root 权限是永久的**，恢复出厂设置后仍会保留；已注册到 eWeLink 的 root 设备也会永久失去部分云端功能。（[roottool 问题 1](https://github.com/seaky/nspanel_pro_roottool_apk/issues/1)）

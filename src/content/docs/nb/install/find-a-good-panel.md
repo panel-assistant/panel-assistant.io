@@ -1,7 +1,7 @@
 ---
 title: Finn et godt panel
 description: En kjøpeguide for deg som ikke har et veggpanel ennå. Les hvorfor et panel fra en lite kjent produsent ofte er et bedre kjøp enn en smartskjerm fra et stort merke, hvilke bekymringer som er reelle, og hva du bør sjekke før du betaler.
-sourceCommit: d80aeac524c884989842709e8733ccf6c30da32e
+sourceCommit: 4c4363fb17bb354237170a8254b0b35ef2cf5a01
 ---
 
 **Panelet som er enklest å leve med, kommer ofte fra en produsent du aldri har hørt om.** Annonsen sier lite, panelet selges under flere merkenavn, og det følger som regel ingen dokumentasjon med. Men det er laget for veggen og kjører ofte en vanlig utgave av Android med åpen tilgang til feilsøking. Det er den tilgangen du trenger for å installere Panel Assistant.
@@ -87,6 +87,7 @@ De fleste skrekkhistoriene handler om noen få problemer. Noen er reelle, men de
 - **Produsenten kan endre vilkårene senere.** En oppdatering kan endre hva panelet tillater. På NSPanel Pro-siden finnes [en oversikt over hver fastvareversjon](/nb/hardware/panels/sonoff/#firmware-quirks-by-version). Meta har ikke publisert noen måte å gå tilbake etter en Portal-oppdatering. Derfor foreslår [maskinvaresiden](/nb/hardware/panels/meta/portal-10-gen2/#before-you-buy) å avvise nedlastingen under oppsettet.
 - **Noen nettlesermotorer kan ikke oppdateres.** På Portal 10" (2. generasjon) blir motoren værende på Chromium 131, som ikke lenger får sikkerhetsrettelser. Paneler med Android 8 eller 9 stopper på Chromium 138. En nyere Android-versjon gir bedre rom for oppdateringer.
 - **Minnet setter grensen for små paneler.** Med 2 GB RAM er det begrenset hvor krevende dashbord panelet kan kjøre. [Ytelsessammenligningen](/nb/hardware/#performance-comparison) viser en innstegsmodell, en modell i mellomklassen og en toppmodell side om side.
+- **Noen 4-tommers Tuya-paneler ser ut som Android-paneler, men kjører Linux.** Oppføringer med tittelen «4-inch Tuya Smart Control Panel» blander Rockchip PX30-paneler med Android 8.1 (som [Tuya T6E](/nb/hardware/panels/tuya/t6e/), [Smatek S6E](/nb/hardware/panels/smatek/s6e/) og Sznaner 86M, FX og F7, med 1–2 GB RAM og 8 GB eMMC) med identiske `TPP01-Z`- og Smatek `P6EL`-partier med Linux og Rockchip RK3308 (256 MB RAM, 256 MB SPI NAND, Linux 5.10). Bare PX30-panelene med Android 8.1 kan kjøre Panel Assistant. `TPP01-Z` med RK3308 og Linux kan ikke kjøre Android-apper. Sjekk at oppføringen for modellen du bestiller, bekrefter Android 8.1, PX30, minst 1 GB RAM og 8 GB lagringsplass.
 
 <a id="mostly-solved"></a>
 
@@ -102,7 +103,7 @@ De fleste skrekkhistoriene handler om noen få problemer. Noen er reelle, men de
 
 ## Sjekk før du kjøper
 
-1. **Android 8.0 eller nyere på ARM.** Annonsen oppgir som regel Android-versjonen.
+1. **Android 8.0 eller nyere på ARM.** Annonsen oppgir som regel Android-versjonen. Sjekk også at 4-tommers Tuya-paneler (`T6E`, `S6E`, `86M`) har PX30, 1–2 GB RAM og 8 GB lagringsplass, så du ikke får et identisk `TPP01-Z`-panel med RK3308 og Linux.
 2. **Slå opp modellen på [Velg et panel](/nb/install/supported-panels/)** under ett av navnene den selges under. Hvis du finner den, les maskinvaresiden, også opplysningene om fastvaren den ble sjekket med. Hvis panelet krever at eieren klargjør Android selv, kan Panel Assistant ikke installeres med fabrikkfastvaren.
 3. **Hvis modellen ikke står på listen,** spør selgeren om USB-feilsøking eller feilsøking over nettverket (ADB) kan slås på med fastvaren panelet leveres med. Det holder ikke at Utvikleralternativer vises i Innstillinger. Produsenten kan begrense tilgangen til feilsøkingstilkoblingen installasjonsprogrammet bruker.
 4. **Sjekk mål og strømforsyning.** Sjekk størrelsen på veggboksen, om panelet bruker nettspenning, PoE eller DC, og releenes merkestrøm hvis du skal koble en last inn og ut.

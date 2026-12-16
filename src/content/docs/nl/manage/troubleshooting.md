@@ -16,6 +16,17 @@ Controleer eerst de systeem-WebView. Dit is verreweg de meest voorkomende fout b
 
 Is de WebView actueel, dan beschrijft [Opstarten en herstel](/nl/manage/built-in-renderer/#opstarten-en-herstel) wat het paneel doet wanneer een dashboard niet laadt en hoe je de oorzaak kunt zien.
 
+<a id="https-and-lets-encrypt-certificate-errors"></a>
+
+## HTTPS- en Let's Encrypt-certificaatfouten
+
+Als Home Assistant via HTTPS in een desktopbrowser laadt maar een wandpaneel meldt dat het certificaat niet wordt vertrouwd, controleer dan welke Let's Encrypt-certificaatketen je reverse proxy aanbiedt. Vergelijk die met de regel `[tls-trust]` in het `/diag`-rapport van het paneel.
+
+- **ISRG Root X1 (`6187b673.0`):** aanwezig in de Android-systeemopslag voor vertrouwde CA’s van alle wandpanelen waarvoor een volledige ROM is gearchiveerd. De standaard RSA-ketens van Let's Encrypt en de standaard ECDSA-certificaten met een keten naar X1 worden op alle onderzochte panelen direct geaccepteerd.
+- **ISRG Root X2 (`8794b4e3.0`):** bij de wandpanelen met een gearchiveerde volledige ROM alleen aanwezig in de systeemopslag van Android 14-panelen (zoals Sunworld P76S01 en ZHICAI SMT1019) en Shelly Wall Display met firmware 2.8.5 of nieuwer. Het ontbreekt op alle overige gearchiveerde panelen met Android 8.1, 9, 10 en 11.
+
+Als een paneel zonder `ISRG Root X2` een TLS-validatiefout geeft bij een reverse proxy met Let's Encrypt terwijl desktopbrowsers wel werken, controleer dan of de proxy een uitsluitend op ECDSA gebaseerde `ISRG Root X2`-keten aanbiedt zonder de kruishandtekening van `ISRG Root X1`. Stel de reverse proxy of ACME-client in op het standaardcertificaat met een keten naar `ISRG Root X1`. Zo kan elk paneel de certificaatketen valideren zonder de TLS-controle te verzwakken.
+
 ## Het dashboard is traag
 
 Dit ligt deels aan het paneel en deels aan het dashboard. [Prestaties](/nl/manage/performance/) beschrijft wat de statuspagina van het paneel kan meten en wat meestal helpt, en de [hardwarereferentie](/nl/hardware/) rangschikt ondersteunde panelen, zodat je kunt beoordelen of je te veel van de hardware vraagt.

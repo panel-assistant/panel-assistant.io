@@ -98,7 +98,7 @@ Der integrierte Browser des Wall Display XL hatte Darstellungs- und Layoutproble
 
 ### WebView
 
-**Ursprüngliches Wall Display (`SAWD-0A1XX10EU1`, Android 7):** Das ursprüngliche System-WebView ist nicht im Standard-OTA-Paket enthalten. Shelly veröffentlicht eine separate Update-ZIP, die `com.google.android.webview` **119.0.6045.194** installiert. Für andere Modelle wurde kein entsprechendes Paket nachgewiesen.
+**Ursprüngliches Wall Display (`SAWD-0A1XX10EU1`, Android 7):** Das ursprüngliche System-WebView ist nicht im Standard-OTA-Paket enthalten. Shelly veröffentlicht eine separate Update-ZIP, die `com.google.android.webview` **119.0.6045.194** installiert (`armeabi-v7a`, Obergrenze bei API 24) und `framework-res.apk` so ändert, dass `com.android.webview`, `com.google.android.webview` und `org.bromite.webview` zugelassen sind. Spiele `SAWD-0A1XX10EU1-WebViewUpdate.zip` **vor** `WallDisplay` `2.8.x` ein oder spiele `2.8.x` danach erneut ein. Die WebView-Update-ZIP leert `/system/etc/security/cacerts` und installiert 135 Stammzertifikate ohne Let's Encrypt `ISRG Root X2` (`8794b4e3.0`). `2.8.x` installiert dagegen 186 Stammzertifikate einschließlich `ISRG Root X2`. Für andere Modelle wurde kein entsprechendes WebView-Updatepaket nachgewiesen.
 
 **WallDisplayV2-Zweig (arm64, Android 11):** Das Standard-OTA enthält kein WebView-Paket, daher lässt sich die ursprüngliche WebView-Version nicht aus der Firmware lesen. Ein X2i mit Werksfirmware 2.5.4 enthält Chromium 131.0.6778.200, deutlich über dem Minimum von Panel Assistant und ohne Updatebedarf. Ob andere moderne Modelle denselben Build enthalten, ist unbestätigt.
 

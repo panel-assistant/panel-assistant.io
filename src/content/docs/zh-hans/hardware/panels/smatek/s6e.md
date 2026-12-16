@@ -16,7 +16,7 @@ sold_as:
     name: S6PE-NZ
     note: 'Android 11，支持以太网供电'
 evidence: [documented]
-sourceCommit: 1eade83613e2dddb8cd4b94f16689f0b8a18b9be
+sourceCommit: 1ddd2df0491776360f321a6752a9b1bf87393b88
 ---
 
 Smatek 的资料显示，S6E 是一款 4 英寸 Android 8.1 面板，配备 2 GB 内存、8 GB 存储、Tuya Zigbee 网关及两个有线继电器。[Smatek S6E 产品页面](https://smatek.com/product/4-inch-smart-control-panel-s6e/)。
@@ -29,4 +29,4 @@ Smatek 的产品资料显示，运行 Android 11 的 S6PE-NZ 适用于以太网�
 
 ## 用户报告
 
-一位用户推测其面板采用 S6E 主板，并报告在刷入固件镜像后看到了 Android 标识符 `px30_evb` 和 `s6_android_1.0.2`。另一位 S6E 用户报告两路继电器线路分别位于 `gpio114` 和 `gpio115`。继电器控制和 Panel Assistant 安装仍未验证。这些 Android 标识符可能使 Panel Assistant 选用 Sonoff 配置文件，具体机制参见 [T6E 系列页面](/zh-hans/hardware/panels/tuya/t6e/#panel-assistant-%E9%85%8D%E7%BD%AE%E6%96%87%E4%BB%B6)。[刷入镜像的报告](https://github.com/seaky/nspanel_pro_tools_apk/issues/196#issuecomment-2614483736)、[继电器报告](https://github.com/seaky/nspanel_pro_tools_apk/issues/95)。
+一位用户推测其面板采用 S6E 主板，并报告在刷入固件镜像后看到了 Android 标识符 `px30_evb` 和 `s6_android_1.0.2`。另一位 S6E 用户报告两路继电器线路分别位于 `gpio114` 和 `gpio115`。继电器控制和 Panel Assistant 安装仍未验证。参阅 [T6E 系列页面](/zh-hans/hardware/panels/tuya/t6e/#panel-assistant-%E9%85%8D%E7%BD%AE%E6%96%87%E4%BB%B6)，了解当前版本如何因共用 `px30_evb` 标识符而选用 Sonoff 配置文件、Panel Assistant 1.1 计划提供的 `smatek-t6e-s6e` 配置文件，以及关于外观相同的非 Android RK3308 Linux `TPP01-Z` 型号的提醒。[刷入镜像的报告](https://github.com/seaky/nspanel_pro_tools_apk/issues/196#issuecomment-2614483736)、[继电器报告](https://github.com/seaky/nspanel_pro_tools_apk/issues/95)。

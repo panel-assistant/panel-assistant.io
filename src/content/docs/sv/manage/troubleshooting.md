@@ -23,6 +23,17 @@ Om WebView är uppdaterad beskriver avsnittet om [start och återställning](/sv
 
 Det kan bero både på panelen och på kontrollpanelen. I [Prestanda](/sv/manage/performance/) beskrivs vad panelens statussida kan mäta och vad som brukar hjälpa. [Hårdvarureferensen](/sv/hardware/) rangordnar de paneler som stöds så att du kan avgöra om kontrollpanelen kräver mer än hårdvaran klarar.
 
+<a id="https-and-lets-encrypt-certificate-errors"></a>
+
+## Certifikatfel med HTTPS och Let's Encrypt
+
+Om Home Assistant öppnas via HTTPS i datorns webbläsare men väggpanelen rapporterar att certifikatet inte är betrott, kontrollera vilken Let's Encrypt-rotkedja den omvända proxyn skickar och jämför med raden `[tls-trust]` i panelens `/diag`-rapport.
+
+- **ISRG Root X1 (`6187b673.0`)** finns i Androids systemlager för betrodda certifikatutfärdare på alla väggpaneler som vi har arkiverat fullständiga ROM-avbildningar för. Vanliga Let's Encrypt RSA-kedjor och standardcertifikat för ECDSA med kedja till X1 valideras på alla dessa paneler utan extra inställningar.
+- **ISRG Root X2 (`8794b4e3.0`)** finns bland de arkiverade fullständiga ROM-avbildningarna bara i systemlagret på paneler med Android 14 (till exempel Sunworld P76S01 och ZHICAI SMT1019) och Shelly Wall Display med firmware 2.8.5 eller senare. Det saknas på alla övriga arkiverade paneler med Android 8.1, 9, 10 och 11.
+
+Om en panel som saknar `ISRG Root X2` inte kan validera TLS mot en omvänd proxy med Let's Encrypt-certifikat medan datorns webbläsare lyckas, kontrollera om proxyn skickar en ren ECDSA-kedja till `ISRG Root X2` utan korssignaturen från `ISRG Root X1`. Ställ in den omvända proxyn eller ACME-klienten så att den levererar standardcertifikatet med kedja till `ISRG Root X1`. Då kan alla paneler validera kedjan med bibehållen TLS-verifiering.
+
 <a id="the-installer-cannot-reach-the-panel"></a>
 
 ## Installationsprogrammet kan inte nå panelen

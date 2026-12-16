@@ -3,7 +3,7 @@ title: Shelly Wall Display
 description: Informații despre familia Shelly Wall Display, platformele modelelor, canalele de firmware, WebView, senzori și metodele de acces, cu măsurători pe banc pentru X2i și relatări ale proprietarilor de XL.
 vendor: Shelly
 panelIndex: true
-sourceCommit: d089cd827bd909b9b04aa94315d4d950af920e0a
+sourceCommit: 9ed23605515042202889b6c00a0373444df17a42
 sidebar:
   label: Prezentare generală
   order: 0
@@ -98,7 +98,7 @@ Browserul integrat de pe Wall Display XL a avut probleme de afișare și de aran
 
 ### WebView
 
-**Wall Display original (`SAWD-0A1XX10EU1`, Android 7).** Pachetul OTA standard nu conține WebView de sistem din fabrică. Shelly publică un ZIP de actualizare separat care instalează `com.google.android.webview` **119.0.6045.194**. Nu am identificat un pachet echivalent pentru celelalte modele.
+**Wall Display original (`SAWD-0A1XX10EU1`, Android 7).** Pachetul OTA standard nu include WebView de sistem din fabrică. Shelly publică un ZIP separat care instalează `com.google.android.webview` **119.0.6045.194** (`armeabi-v7a`, plafon pentru API 24) și modifică `framework-res.apk` pentru a permite `com.android.webview`, `com.google.android.webview` și `org.bromite.webview`. Aplică `SAWD-0A1XX10EU1-WebViewUpdate.zip` **înainte de** `WallDisplay` `2.8.x` sau reaplică ulterior `2.8.x`. Arhiva ZIP șterge conținutul `/system/etc/security/cacerts` și instalează 135 de certificate rădăcină, fără Let's Encrypt `ISRG Root X2` (`8794b4e3.0`). Versiunea `2.8.x` instalează 186 de certificate, inclusiv `ISRG Root X2`. Nu am identificat un ZIP WebView echivalent pentru celelalte modele.
 
 **Canalul WallDisplayV2 (arm64, Android 11).** Pachetul OTA standard nu include un pachet WebView, așa că versiunea WebView din fabrică nu se poate afla din acel firmware. Un X2i cu firmware 2.5.4 din fabrică are Chromium 131.0.6778.200, mult peste minimul Panel Assistant, și nu are nevoie de actualizare. Nu am confirmat dacă și celelalte modele moderne sunt livrate cu aceeași versiune.
 

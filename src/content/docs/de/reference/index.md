@@ -4,7 +4,7 @@ description: Technische Referenz zur Panel-App mit ihren Home Assistant-Entität
 sidebar:
   label: Übersicht
   order: 0
-sourceCommit: 1969c9acf0faa42c05410c5b96af34f9e6b10eb4
+sourceCommit: 814368add00a54ab63d18dfcf97df8e22c2680d7
 ---
 
 Diese Seiten dokumentieren die Technik hinter der Panel-App: die bereitgestellten Schnittstellen, das Profilformat zur Beschreibung der einzelnen Panelmodelle und die Sicherheitsentscheidungen hinter beidem. Für die Installation oder Nutzung von Panel Assistant benötigst du keine davon.
@@ -23,6 +23,9 @@ Diese Seiten dokumentieren die Technik hinter der Panel-App: die bereitgestellte
 - [Geräteprofil-Architektur](/de/reference/profiles/architecture/): wie die App Profile auflöst, zuordnet und aktiviert.
 - [Panelprofile der Community](/de/reference/profiles/community/): Profile für Panels, die die App nicht mitliefert.
   - [Echo Show 5 Gen 2 (LineageOS)](/de/reference/profiles/community/echo-show-5-gen2/)
+  - [JBL Link View (opal)](/de/reference/profiles/community/jbl-link-view/)
+  - [Lenovo Smart Clock 2 (CD-24502F)](/de/reference/profiles/community/lenovo-smart-clock-2/)
+  - [Lenovo Smart Display 7, 8 und 10](/de/reference/profiles/community/lenovo-smart-display/)
   - [Lenovo ThinkSmart View (LineageOS)](/de/reference/profiles/community/lenovo-thinksmart-view/)
   - [Sunworld YC-SM55P](/de/reference/profiles/community/sunworld-yc-sm55p/)
 

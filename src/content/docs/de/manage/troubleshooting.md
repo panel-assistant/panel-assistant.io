@@ -16,6 +16,17 @@ Prüfe zuerst die System-WebView. Mit Abstand am häufigsten scheitert der erste
 
 Wenn die WebView aktuell ist, beschreibt der Abschnitt [Start und Wiederherstellung](/de/manage/built-in-renderer/#startup-and-recovery), was das Panel tut, wenn ein Dashboard nicht geladen werden kann, und wie du den Grund dafür herausfindest.
 
+<a id="https-and-lets-encrypt-certificate-errors"></a>
+
+## HTTPS- und Let's-Encrypt-Zertifikatsfehler
+
+Wenn Home Assistant im Desktop-Browser über HTTPS lädt, ein Wandpanel dem Zertifikat aber nicht vertraut, prüfe die von deinem Reverse-Proxy ausgelieferte Let's-Encrypt-Zertifikatskette und vergleiche sie mit der Zeile `[tls-trust]` im `/diag`-Bericht des Panels.
+
+- **ISRG Root X1 (`6187b673.0`):** In allen archivierten vollständigen ROMs für Wandpanels im CA-Speicher des Android-Systems vorhanden. Übliche RSA-Zertifikatsketten von Let's Encrypt und ECDSA-Zertifikate mit der Standardkette bis X1 werden auf allen diesen Geräten ohne weitere Einrichtung als gültig erkannt.
+- **ISRG Root X2 (`8794b4e3.0`):** In den archivierten vollständigen ROMs für Wandpanels nur bei Panels mit Android 14 (etwa Sunworld P76S01 und ZHICAI SMT1019) und bei Shelly Wall Display ab Firmware 2.8.5 im Systemspeicher vorhanden. In allen anderen archivierten Panels mit Android 8.1, 9, 10 oder 11 fehlt dieses Stammzertifikat.
+
+Wenn die TLS-Prüfung auf einem Panel ohne `ISRG Root X2` fehlschlägt, während Desktop-Browser das Zertifikat des Let's-Encrypt-Reverse-Proxys akzeptieren, prüfe, ob der Proxy eine reine ECDSA-Kette über `ISRG Root X2` ohne Quersignatur von `ISRG Root X1` ausliefert. Stelle den Reverse-Proxy oder ACME-Client auf die Standard-Zertifikatskette bis `ISRG Root X1` um. Dann kann jedes Panel die Kette prüfen, ohne die TLS-Prüfung abzuschwächen.
+
 ## Das Dashboard ist langsam
 
 Ein Teil davon liegt am Panel, ein Teil am Dashboard. [Leistung](/de/manage/performance/) beschreibt, was die Statusseite des Panels messen kann und was meist hilft. Die [Hardwareübersicht](/de/hardware/) ordnet die unterstützten Panels nach Leistung ein, damit du erkennen kannst, ob du der Hardware zu viel abverlangst.

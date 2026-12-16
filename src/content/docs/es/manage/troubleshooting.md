@@ -20,6 +20,17 @@ Si el WebView está actualizado, la sección [Inicio y recuperación](/es/manage
 
 Parte del problema está en el panel y parte en el panel de control. [Rendimiento](/es/manage/performance/) explica qué puede medir la página de estado del panel y qué suele ayudar, y la [referencia de hardware](/es/hardware/) clasifica los paneles compatibles para que puedas saber si estás pidiendo demasiado al hardware.
 
+<a id="https-and-lets-encrypt-certificate-errors"></a>
+
+## Errores de certificados HTTPS y Let’s Encrypt
+
+Si Home Assistant carga por HTTPS en un navegador de escritorio pero un panel de pared indica que el certificado no es de confianza, comprueba qué cadena de Let’s Encrypt sirve el proxy inverso y compárala con la línea `[tls-trust]` del informe `/diag` del panel:
+
+- **ISRG Root X1 (`6187b673.0`):** está en el almacén de CA de Android de todos los paneles de pared con ROM completa archivada. Las cadenas RSA estándar y los certificados ECDSA predeterminados de Let’s Encrypt encadenados a X1 se validan sin ajustes en todo el conjunto de paneles.
+- **ISRG Root X2 (`8794b4e3.0`):** de los paneles con ROM completa archivada, solo está en el almacén del sistema de los paneles Android 14 (como Sunworld P76S01 y ZHICAI SMT1019) y de los Shelly Wall Display con firmware 2.8.5 o posterior. Falta en los demás paneles archivados con Android 8.1, 9, 10 y 11.
+
+Si un panel sin `ISRG Root X2` no puede validar por TLS un proxy inverso con Let’s Encrypt y los navegadores de escritorio sí pueden, comprueba si el proxy sirve una cadena exclusivamente ECDSA de `ISRG Root X2` sin la firma cruzada de `ISRG Root X1`. Configura el proxy inverso o el cliente ACME para que sirva el certificado predeterminado encadenado a `ISRG Root X1`. Así todos los paneles podrán validar la cadena sin debilitar la verificación de TLS.
+
 ## El instalador no puede acceder al panel
 
 Por red: confirma la dirección del panel y que la depuración por red (ADB por red en el puerto TCP 5555) siga activada en los Ajustes del propio panel, porque algunos paneles vuelven a deshabilitarlo tras un reinicio. Si el panel muestra una solicitud de autorización, acéptala en su pantalla. Por USB: asegúrate de utilizar un navegador basado en Chromium, de que el cable esté conectado al ordenador que ejecuta el navegador y de que la depuración USB esté habilitada. La forma de acceder a las opciones para desarrolladores y habilitar la depuración varía según el modelo y se explica en [Preparar el panel](/es/install/prepare-a-panel/) y en las [páginas de hardware](/es/hardware/). Si el panel simplemente no acepta una conexión por red, [instala por USB](/es/install/install-over-usb/): el panel no necesita ADB por red, mientras que tu navegador permanece conectado a Home Assistant para obtener la versión verificada.

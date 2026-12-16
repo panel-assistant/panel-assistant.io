@@ -16,6 +16,17 @@ Najpierw sprawdź systemowy WebView. To zdecydowanie najczęstszy problem przy p
 
 Jeśli WebView jest aktualny, sekcja [uruchamiania i odzyskiwania](/pl/manage/built-in-renderer/#uruchamianie-i-odzyskiwanie) opisuje, co panel robi, gdy pulpit się nie ładuje, i jak ustalić przyczynę.
 
+<a id="https-and-lets-encrypt-certificate-errors"></a>
+
+## HTTPS i błędy certyfikatów Let's Encrypt
+
+Jeśli Home Assistant wczytuje się przez HTTPS w przeglądarce na komputerze, ale panel ścienny zgłasza błąd niezaufanego certyfikatu, sprawdź, jaki łańcuch certyfikatów Let's Encrypt udostępnia serwer odwrotnego proxy, i porównaj go z wierszem `[tls-trust]` w raporcie `/diag` panelu:
+
+- **ISRG Root X1 (`6187b673.0`):** obecny w systemowym magazynie zaufanych CA Androida we wszystkich zarchiwizowanych pełnych obrazach ROM paneli ściennych. Standardowe łańcuchy Let's Encrypt RSA i domyślne certyfikaty ECDSA z łańcuchem do X1 są domyślnie akceptowane na wszystkich tych panelach.
+- **ISRG Root X2 (`8794b4e3.0`):** wśród zarchiwizowanych pełnych obrazów ROM paneli ściennych obecny w systemowym magazynie zaufania tylko na panelach z Androidem 14 (takich jak Sunworld P76S01 i ZHICAI SMT1019) oraz w firmware Shelly Wall Display 2.8.5 i nowszym. Nie ma go w pozostałych zarchiwizowanych obrazach paneli z Androidem 8.1, 9, 10 i 11.
+
+Jeśli panel bez `ISRG Root X2` odrzuca połączenie TLS z odwrotnym proxy używającym Let's Encrypt, choć przeglądarka na komputerze je akceptuje, sprawdź, czy proxy udostępnia łańcuch ECDSA prowadzący wyłącznie do `ISRG Root X2` bez podpisu krzyżowego `ISRG Root X1`. Skonfiguruj odwrotne proxy lub klienta ACME, aby udostępniał domyślny certyfikat z łańcuchem prowadzącym do `ISRG Root X1`. Dzięki temu każdy panel będzie mógł zweryfikować łańcuch bez osłabiania weryfikacji TLS.
+
 ## Pulpit działa wolno
 
 Częściowo odpowiada za to panel, a częściowo pulpit. [Wydajność](/pl/manage/performance/) opisuje pomiary dostępne na stronie stanu panelu i działania, które zwykle pomagają, a [dokumentacja sprzętu](/pl/hardware/) szereguje obsługiwane panele, aby można było ocenić, czy nie wymagasz zbyt wiele od sprzętu.

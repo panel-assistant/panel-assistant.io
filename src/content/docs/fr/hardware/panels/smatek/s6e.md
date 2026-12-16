@@ -16,7 +16,7 @@ sold_as:
     name: S6PE-NZ
     note: 'Android 11 et alimentation par Ethernet'
 evidence: [documented]
-sourceCommit: 1eade83613e2dddb8cd4b94f16689f0b8a18b9be
+sourceCommit: 1ddd2df0491776360f321a6752a9b1bf87393b88
 ---
 
 Smatek présente le S6E comme un panneau de 4 pouces sous Android 8.1 avec 2 Go de RAM, 8 Go de stockage, une passerelle Zigbee Tuya et deux relais câblés. [Page produit du Smatek S6E](https://smatek.com/product/4-inch-smart-control-panel-s6e/).
@@ -29,4 +29,4 @@ Smatek présente le S6PE-NZ sous Android 11 comme un modèle destiné aux instal
 
 ## Retours de propriétaires
 
-Un propriétaire soupçonnait que son panneau utilisait une carte S6E et a relevé les identifiants Android `px30_evb` et `s6_android_1.0.2` après avoir flashé une image de micrologiciel. Un autre propriétaire de S6E signale deux lignes de commande de relais, sur `gpio114` et `gpio115`. L’installation de Panel Assistant et le pilotage des relais restent à vérifier. La [page de la famille T6E](/fr/hardware/panels/tuya/t6e/#profil-panel-assistant) explique comment ces identifiants Android peuvent entraîner la sélection du profil Sonoff. [Retour après flashage de l’image](https://github.com/seaky/nspanel_pro_tools_apk/issues/196#issuecomment-2614483736), [retour sur les relais](https://github.com/seaky/nspanel_pro_tools_apk/issues/95).
+Un propriétaire soupçonnait que son panneau utilisait une carte S6E et a relevé les identifiants Android `px30_evb` et `s6_android_1.0.2` après avoir flashé une image de micrologiciel. Un autre propriétaire de S6E signale deux lignes de commande de relais, sur `gpio114` et `gpio115`. L’installation de Panel Assistant et le pilotage des relais restent à vérifier. La [page de la famille T6E](/fr/hardware/panels/tuya/t6e/#profil-panel-assistant) explique comment les identifiants Android communs `px30_evb` peuvent entraîner la sélection du profil Sonoff dans les versions actuelles. Elle présente aussi le profil `smatek-t6e-s6e` prévu pour Panel Assistant 1.1 et met en garde contre les panneaux visuellement identiques `TPP01-Z` sous Linux sur RK3308. [Retour après flashage de l’image](https://github.com/seaky/nspanel_pro_tools_apk/issues/196#issuecomment-2614483736), [retour sur les relais](https://github.com/seaky/nspanel_pro_tools_apk/issues/95).
