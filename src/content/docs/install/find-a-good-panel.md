@@ -64,6 +64,7 @@ Most horror stories come down to a few problems. Some are real; most are already
 
 ### Real, so check before you buy
 
+- **Some 4-inch Tuya panels are Linux lookalikes, not Android.** Marketplace listings for "4-inch Tuya Smart Control Panel" mix Android 8.1 Rockchip PX30 panels (such as the [Tuya T6E](/hardware/panels/tuya/t6e/), [Smatek S6E](/hardware/panels/smatek/s6e/), and Sznaner 86M, FX and F7, with 1–2 GB RAM and 8 GB eMMC) with visually identical `TPP01-Z` and Smatek `P6EL` Linux batches built on Rockchip RK3308 (256 MB RAM, 256 MB SPI NAND, Linux 5.10). Only the Android 8.1 PX30 panels run Panel Assistant; RK3308 Linux `TPP01-Z` units cannot run Android apps. Confirm Android 8.1, PX30 and at least 1 GB RAM / 8 GB storage on the exact listing before ordering.
 - **Point-of-sale terminals look the part, but are the worst bet.** A checkout or ordering terminal (EPOS) can look like a sleek wall panel, but these are almost certainly the most locked-down Android devices you can buy, and the least likely to run Panel Assistant.
 - **Some panels are locked.** A few ship with debugging switched off and no setting to turn it on. They are grouped under [Requires owner-prepared Android](/install/supported-panels/) on Choose a panel; on the firmware they ship with, Panel Assistant cannot install. Devices built for another job, such as the meeting-room [Lenovo ThinkSmart View](/hardware/panels/lenovo/thinksmart-view/), are the likeliest to be locked.
 - **Firmware decides access.** [Some Sonoff NSPanel Pro firmware](/hardware/panels/sonoff/) hides the debugging switch, and on the Shelly Wall Display X2i the [unlock depends on firmware](/hardware/panels/shelly/wall-display-x2i/#unlocking-developer-mode). Each hardware page records the firmware it was checked on.
@@ -81,7 +82,7 @@ Most horror stories come down to a few problems. Some are real; most are already
 
 ## Check before you buy
 
-1. **Android 8.0 or newer, on ARM.** The listing usually says which Android version it has.
+1. **Android 8.0 or newer, on ARM.** The listing usually says which Android version it has. On 4-inch Tuya panels (`T6E`, `S6E`, `86M`), also verify PX30 and 1–2 GB RAM / 8 GB storage so you do not receive a non-Android RK3308 Linux `TPP01-Z` lookalike.
 2. **Look it up on [Choose a panel](/install/supported-panels/)** under any of its names. If it is there, read its hardware page, including the firmware it was checked on. If it is in the owner-prepared group, it will not install on its stock firmware.
 3. **If it is not listed,** ask the seller whether USB debugging or network debugging (ADB) can be turned on, on the firmware the panel ships with. Seeing Developer options in Settings is not enough on its own, because vendors can restrict the debugging connection the installer uses.
 4. **Check the fit and the power:** the wall-box size, mains, PoE or DC, and the relay rating if you will switch a load.
