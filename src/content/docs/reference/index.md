@@ -22,6 +22,7 @@ These pages document how the panel app works underneath: the interfaces it expos
 - [Device-profile architecture](/reference/profiles/architecture/): how the app resolves, matches and activates profiles.
 - [Community panel profiles](/reference/profiles/community/): profiles for panels the app does not bundle.
   - [Echo Show 5 Gen 2 (LineageOS)](/reference/profiles/community/echo-show-5-gen2/)
+  - [Lenovo Smart Display 7, 8 and 10](/reference/profiles/community/lenovo-smart-display/)
   - [Lenovo ThinkSmart View (LineageOS)](/reference/profiles/community/lenovo-thinksmart-view/)
   - [Sunworld YC-SM55P](/reference/profiles/community/sunworld-yc-sm55p/)
 
