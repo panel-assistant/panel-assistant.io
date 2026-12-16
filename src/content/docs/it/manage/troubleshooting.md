@@ -20,6 +20,17 @@ Se la WebView è aggiornata, la sezione [avvio e ripristino](/it/manage/built-in
 
 In parte dipende dal pannello e in parte dalla plancia. [Prestazioni](/it/manage/performance/) spiega cosa può misurare la pagina di stato del pannello e cosa tende ad aiutare, mentre il [riferimento hardware](/it/hardware/) classifica i pannelli supportati per capire se stai chiedendo troppo all'hardware.
 
+<a id="https-and-lets-encrypt-certificate-errors"></a>
+
+## Errori dei certificati HTTPS e Let’s Encrypt
+
+Se Home Assistant si apre tramite HTTPS in un browser per computer ma un pannello a parete segnala un certificato non attendibile, controlla quale catena di Let’s Encrypt serve il reverse proxy e confrontala con la riga `[tls-trust]` del rapporto `/diag` del pannello:
+
+- **ISRG Root X1 (`6187b673.0`):** è presente nell’archivio CA di sistema Android di tutti i pannelli a parete con ROM completa archiviata. Le catene RSA standard di Let’s Encrypt e i certificati ECDSA predefiniti con catena X1 si convalidano senza configurazione su tutti i pannelli.
+- **ISRG Root X2 (`8794b4e3.0`):** tra i pannelli a parete con ROM completa archiviata, è presente nell’archivio di sistema solo sui pannelli Android 14 (come Sunworld P76S01 e ZHICAI SMT1019) e sugli Shelly Wall Display con firmware 2.8.5 e successivi. È assente su tutti gli altri pannelli archiviati con Android 8.1, 9, 10 e 11.
+
+Se un pannello privo di `ISRG Root X2` non riesce a convalidare via TLS un reverse proxy con Let’s Encrypt, mentre i browser per computer ci riescono, verifica se il proxy serve una catena solo ECDSA di `ISRG Root X2` senza la firma incrociata di `ISRG Root X1`. Configura il reverse proxy o il client ACME perché serva il certificato predefinito con catena `ISRG Root X1`, così tutti i pannelli potranno convalidare la catena senza indebolire la verifica TLS.
+
 ## Il programma di installazione non riesce a raggiungere il pannello
 
 Via rete: conferma l'indirizzo del pannello e che il debug di rete (ADB di rete sulla porta TCP 5555) sia ancora attivo nelle Impostazioni del pannello stesso, perché alcuni pannelli lo disattivano dopo un riavvio. Se il pannello mostra una richiesta di autorizzazione, accettala sul suo schermo. Via USB: assicurati di usare un browser basato su Chromium, che il cavo sia collegato al computer su cui è in esecuzione il browser e che il debug USB sia attivo. Il modo per raggiungere le opzioni sviluppatore e attivare il debug varia a seconda del modello ed è descritto in [Prepara il pannello](/it/install/prepare-a-panel/) e nelle [pagine hardware](/it/hardware/). Se il pannello non accetta proprio una connessione di rete, [installa via USB](/it/install/install-over-usb/): il pannello non necessita di ADB di rete, mentre il browser rimane connesso a Home Assistant per ottenere la versione verificata.

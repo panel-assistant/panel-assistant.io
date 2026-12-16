@@ -16,7 +16,7 @@ sold_as:
     name: S6PE-NZ
     note: 'Android 11 y alimentación por Ethernet'
 evidence: [documented]
-sourceCommit: 1eade83613e2dddb8cd4b94f16689f0b8a18b9be
+sourceCommit: 1ddd2df0491776360f321a6752a9b1bf87393b88
 ---
 
 Smatek presenta el S6E como un panel de 4 pulgadas con Android 8.1, 2 GB de RAM, 8 GB de almacenamiento, un gateway Zigbee de Tuya y dos relés cableados. [Ficha del Smatek S6E](https://smatek.com/product/4-inch-smart-control-panel-s6e/).
@@ -29,4 +29,4 @@ Smatek ofrece el S6PE-NZ con Android 11 para instalaciones con alimentación por
 
 ## Informes de propietarios
 
-Un propietario sospechaba que su panel usaba una placa S6E e informó de los identificadores de Android `px30_evb` y `s6_android_1.0.2` después de flashear una imagen de firmware. Otro propietario de un S6E indica que las dos líneas de relé son `gpio114` y `gpio115`. El control de los relés y la instalación con Panel Assistant siguen sin verificarse. Consulta la [página de la familia T6E](/es/hardware/panels/tuya/t6e/#perfil-de-panel-assistant) para ver cómo esos identificadores de Android pueden hacer que se seleccione el perfil de Sonoff. [Informe sobre la imagen flasheada](https://github.com/seaky/nspanel_pro_tools_apk/issues/196#issuecomment-2614483736), [informe sobre los relés](https://github.com/seaky/nspanel_pro_tools_apk/issues/95).
+Un propietario sospechaba que su panel usaba una placa S6E e informó de los identificadores de Android `px30_evb` y `s6_android_1.0.2` después de flashear una imagen de firmware. Otro propietario de un S6E indica que las dos líneas de relé son `gpio114` y `gpio115`. El control de los relés y la instalación con Panel Assistant siguen sin verificarse. Consulta la [página de la familia T6E](/es/hardware/panels/tuya/t6e/#perfil-de-panel-assistant) para ver cómo el identificador compartido de Android `px30_evb` puede seleccionar el perfil de Sonoff en las versiones actuales, qué perfil `smatek-t6e-s6e` está previsto para Panel Assistant 1.1 y cómo evitar los modelos `TPP01-Z` de aspecto idéntico con RK3308 y Linux sin Android. [Informe sobre la imagen flasheada](https://github.com/seaky/nspanel_pro_tools_apk/issues/196#issuecomment-2614483736), [informe sobre los relés](https://github.com/seaky/nspanel_pro_tools_apk/issues/95).

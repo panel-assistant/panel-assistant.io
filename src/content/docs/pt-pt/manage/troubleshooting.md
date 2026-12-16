@@ -17,6 +17,17 @@ Verifique primeiro o WebView do sistema. É de longe a causa mais comum de falha
 
 Se o WebView estiver atualizado, a secção sobre [arranque e recuperação](/pt-pt/manage/built-in-renderer/#startup-and-recovery) explica o que o painel faz quando não consegue carregar um painel de controlo e como descobrir a causa da falha.
 
+<a id="https-and-lets-encrypt-certificate-errors"></a>
+
+## Erros de certificados HTTPS e da Let's Encrypt
+
+Se o Home Assistant carregar por HTTPS num navegador de computador, mas o painel de parede indicar que o certificado não é de confiança, verifique que cadeia da Let's Encrypt o proxy inverso apresenta. Compare-a com a linha `[tls-trust]` do relatório `/diag` do painel.
+
+- **ISRG Root X1 (`6187b673.0`):** consta do repositório de autoridades de certificação do Android em todos os painéis de parede com ROM integral arquivada. As cadeias RSA normais da Let's Encrypt e os certificados ECDSA predefinidos, com cadeia ancorada na X1, são validados sem alterações em todos estes painéis.
+- **ISRG Root X2 (`8794b4e3.0`):** nos painéis de parede com ROM integral arquivada, só consta do repositório do sistema em painéis com Android 14, como o Sunworld P76S01 e o ZHICAI SMT1019, e em Shelly Wall Display com firmware 2.8.5 ou posterior. Está ausente de todos os outros painéis arquivados com Android 8.1, 9, 10 ou 11.
+
+Se um painel sem `ISRG Root X2` não validar o TLS através de um proxy inverso com certificado da Let's Encrypt, mas os navegadores de computador o fizerem, confirme se o proxy apresenta uma cadeia exclusivamente ECDSA com `ISRG Root X2`, sem assinatura cruzada pela `ISRG Root X1`. Configure o proxy inverso ou o cliente ACME para apresentar o certificado predefinido com cadeia ancorada na `ISRG Root X1`. Assim, todos os painéis podem validar a cadeia de certificados sem enfraquecer a verificação TLS.
+
 <a id="the-dashboard-is-slow"></a>
 
 ## O painel de controlo está lento

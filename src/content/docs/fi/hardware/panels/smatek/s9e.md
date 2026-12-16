@@ -22,7 +22,7 @@ sold_as:
 evidence: [firmware, documented, platform, owners]
 sidebar:
   label: S9E
-sourceCommit: 0e4a4f53bbbf411d2d2bf33d4075cdfe59fa633e
+sourceCommit: db41accf6e7b61442c2e01e028d7caf4ddc77cef
 ---
 
 Tässä dokumentoiduille kahdelle versiolle ei löytynyt valmistajan julkaisutietoja. Vertailu perustuu näihin laiteohjelmistokuviin.
@@ -66,7 +66,7 @@ Smatek S9E, Smatek S9, S9E-NZ (ilman Zigbee-yhdyskäytävää), S9PE, S9PE-NZ (P
 | Julkaistu            | Ajankohtaa ei ole luotettavasti määritetty; RK3566-perhe tuli markkinoille vasta noin vuonna 2021, mikä on paras löydetty aikaisin mahdollinen ajankohta tälle paneelille ([RK3566-datalehteä käsittelevä artikkeli, CNX Software, joulukuu 2020](https://www.cnx-software.com/2020/12/16/rockchip-rk3566-and-rk3568-datasheets-and-features-comparison/)) |
 
 :::danger
-Alla olevat ohjaukset ovat **root-oikeuksilla tehtäviä sysfs-kirjoituksia**, ja releet kytkevät **verkkovirtakuormia**. Tuki on toteutettu raportoitujen polkujen perusteella, ja omistajan mukaan releet ja painikkeiden LEDit toimivat versiossa 1.1.0. Version 1.0.2 `st_relay`-polku on **vahvistamatta**, joten varmista sen toiminta omalla S9E:lläsi ennen siihen luottamista.
+Alla olevat ohjaukset ovat **root-oikeuksilla tehtäviä sysfs-kirjoituksia**, ja releet kytkevät **verkkovirtakuormia**. Omistajan mukaan releet ja painikkeiden LEDit toimivat versiossa 1.1.0. Tehdaslevykuvien analyysi vahvistaa, että 1.0.2:ssa ja 1.1.0:ssa on sama Linux 4.19.232:n `st_relay`/`st-relay-timer`-ajuri tiedostossa `boot.img` ja U-Boot palauttaa releiden tilan käynnistyksessä samasta `vendor_storage`-alueen `ralaysave`-arvosta (`uboot.img`). Version 1.0.2 toimintaa ei ole silti varmennettu oikealla laitteella. Varmista se omalla S9E:lläsi ennen käyttöä.
 :::
 
 :::tip
@@ -74,7 +74,7 @@ Vanhempi laiteohjelmisto sisältää **Chromium 83:n**. Laiteohjelmisto 2025-12 
 :::
 
 :::tip
-S9E:ssä on neljä etupaneelin toimintopainiketta, mutta dokumentoitua virta- ja äänenvoimakkuuspainikkeiden palautusyhdistelmää ei ole. Sen osiotaulua, root-reittiä ja palautusmenettelyä ei ole kerätty käynnissä olevasta laitteesta, joten älä sovella TPA10:n ja WF1589T:n [laiteohjelmiston varmuuskopiointiopasta](/fi/hardware/guides/firmware-backup-and-restore/) siihen sellaisenaan.
+S9E:ssä on neljä etupaneelin toimintopainiketta, mutta dokumentoitua virta- ja äänenvoimakkuuspainikkeiden palautusyhdistelmää ei ole. Verkko-ADB otetaan käynnistyksessä käyttöön TCP-portissa 5555 sekä 1.0.2:ssa että 1.1.0:ssa. **Version 1.1.0 U-Bootista on poistettu `smatekrepair`/`user_reboot_count`-palautuksen käynnistin.** Version 1.0.2 U-Boot käynnistää palautuksen viiden keskeytetyn käynnistyksen jälkeen. Versio 1.1.0 tuo myös `storage_detection.sh`-komentosarjan, joka käynnistää `/data`-osion tyhjennyksen palautustilassa, jos osion vapaa tila laskee alle 100 MB:n eikä käynnistys valmistu 180 sekunnissa. Katso [Laiteohjelmiston varmuuskopiointi ja palautus](/fi/hardware/guides/firmware-backup-and-restore/#per-panel-notes) ennen osioiden käsittelyä.
 :::
 
 <a id="firmware-versions"></a>
@@ -103,7 +103,7 @@ Molempien kuvien tuoteversio alkaa merkkijonolla S9. Mukana tuleva profiili käy
 Paneelisovellus tarjoaa kaksi verkkovirtarelettä entiteetteinä `switch.<panel>_relay1` ja `switch.<panel>_relay2` vain paneelissa, jossa on releen sysfs-luokka.
 
 :::note
-**Luokkanimi riippuu laiteohjelmistosta** (katso [Laiteohjelmistoversiot](#firmware-versions)): `st_relay` dokumentoidussa 1.0.2-kuvassa ja `strelay` dokumentoidussa 1.1.0-kuvassa. Paneelisovellus kokeilee **molempia** nimiä. Version 1.0.2 polun toimintaa oikealla laitteella ei ole varmennettu.
+**Luokkanimi riippuu laiteohjelmistosta** (katso [Laiteohjelmistoversiot](#firmware-versions)): `st_relay` dokumentoidussa 1.0.2-levykuvassa ja `strelay` dokumentoidussa 1.1.0-levykuvassa. Tehdaslevykuvien analyysi vahvistaa, että 1.0.2:ssa ja 1.1.0:ssa on sama Linux 4.19.232:n `st_relay`/`st-relay-timer`-ajuri tiedostossa `boot.img` ja U-Boot palauttaa releiden tilan käynnistyksessä samasta `vendor_storage`-alueen `ralaysave`-arvosta (`uboot.img`). Paneelisovellus kokeilee **molempia** nimiä. Version 1.0.2 toimintaa ei ole vielä varmennettu oikealla laitteella.
 :::
 
 ```bash

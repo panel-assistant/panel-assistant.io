@@ -15,7 +15,7 @@ evidence: [bench, mostly-open, firmware, documented]
 sidebar:
   label: Wall Display X2i
   order: 4
-sourceCommit: d065bdd77558dea8c6c28cb09dddd98e83118cf7
+sourceCommit: a604a8cfdca999d594084f39aedb89b953bb8edf
 ---
 
 :::danger[Pozostań przy firmware 2.8.5 lub starszym]
@@ -169,7 +169,7 @@ Zobacz [stronę rodziny Wall Display](/pl/hardware/panels/shelly/), aby poznać 
 
 Dla pełnego obrazu, nie dlatego, że Panel Assistant czegoś z tego potrzebuje:
 
-- `adb reboot loader` przełącza panel w tryb loadera Rockchip, w którym tablica partycji jest odczytywana poprawnie. **Odczyty poza pierwszymi 32 MiB bez ostrzeżenia zwracają dane wypełniające, nadal zgłaszając sukces**, więc ta ścieżka nie pozwala uzyskać wiarygodnych obrazów całych partycji. Sprawdzaj odczytane dane zamiast ufać kodowi zakończenia.
+- `adb reboot loader` przełącza panel w tryb Rockchip Loader, w którym można poprawnie odczytać tablicę partycji. **Pułapka odczytu przy 32 MiB:** od bezwzględnego LBA `65536` (`32.0 MiB`) odczyt zwraca wypełnienie `0xCC` mimo kodu wyjścia 0. Obraz `boot` zostaje ucięty po 7 MiB, a kopie `recovery`, `super`, `stback` i `userdata` są uszkodzone. Tą metodą nie można więc uzyskać wiarygodnych obrazów całych partycji. Weryfikuj sygnatury bajtowe i nigdy nie zapisuj `security` ani `trust` z innego egzemplarza.
 - Tryb Maskrom odrzuca niepodpisany loader: ROM rozruchowy wymusza podpis.
 - Bootloader zgłasza się jako bezpieczny i zablokowany. Społecznościowa metoda roota zmienia działającą partycję rozruchową, a na zbadanym tutaj egzemplarzu nie ma zweryfikowanego obrazu odzyskiwania do przywrócenia tej partycji. Panel Assistant nie stosuje takiej modyfikacji.
 

@@ -3,7 +3,7 @@ title: Shelly Wall Display
 description: Família Shelly Wall Display, com as plataformas dos modelos, canais de firmware, WebView, sensores e modelo de acesso. Inclui medições em bancada no X2i e relatos de proprietários do XL.
 vendor: Shelly
 panelIndex: true
-sourceCommit: d089cd827bd909b9b04aa94315d4d950af920e0a
+sourceCommit: 9ed23605515042202889b6c00a0373444df17a42
 sidebar:
   label: Visão geral
   order: 0
@@ -98,7 +98,7 @@ O navegador integrado do Wall Display XL teve problemas de apresentação e disp
 
 ### WebView
 
-**Wall Display original (`SAWD-0A1XX10EU1`, Android 7).** O pacote OTA normal não inclui o WebView de fábrica. A Shelly publica um ZIP de atualização separado que instala `com.google.android.webview` **119.0.6045.194**. Não está confirmado um pacote equivalente para os restantes modelos.
+**Wall Display original (`SAWD-0A1XX10EU1`, Android 7):** o pacote OTA normal não inclui o WebView de origem. A Shelly publica um ZIP de atualização separado que instala `com.google.android.webview` **119.0.6045.194** (`armeabi-v7a`, limite da API 24) e modifica `framework-res.apk` para aceitar `com.android.webview`, `com.google.android.webview` e `org.bromite.webview`. Aplique `SAWD-0A1XX10EU1-WebViewUpdate.zip` **antes** de gravar `WallDisplay` `2.8.x` ou volte a aplicar a versão `2.8.x` depois do ZIP. O ZIP de atualização do WebView apaga `/system/etc/security/cacerts` e instala 135 certificados de raiz que não incluem `ISRG Root X2` (`8794b4e3.0`) da Let's Encrypt. A versão `2.8.x` instala 186 certificados de raiz, incluindo `ISRG Root X2`. Não se confirmou um pacote equivalente para os restantes modelos.
 
 **Canal WallDisplayV2 (arm64, Android 11).** O pacote OTA normal não inclui um pacote WebView, pelo que não permite determinar a versão de fábrica. Um X2i com firmware de fábrica 2.5.4 vem com Chromium 131.0.6778.200, bem acima da versão mínima do Panel Assistant, pelo que dispensa uma atualização. Falta confirmar se os restantes modelos modernos vêm com a mesma compilação.
 

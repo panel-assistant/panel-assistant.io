@@ -26,6 +26,9 @@ Aceste pagini descriu funcționarea internă a aplicației de pe panou, interfe�
 - [Arhitectura profilurilor de dispozitiv](/ro/reference/profiles/architecture/) arată cum găsește aplicația profilurile, cum le asociază cu dispozitivele și cum le activează.
 - [Profiluri de panou din comunitate](/ro/reference/profiles/community/) sunt disponibile pentru panourile ale căror profiluri nu sunt incluse în aplicație.
   - [Echo Show 5 Gen 2 (LineageOS)](/ro/reference/profiles/community/echo-show-5-gen2/)
+  - [JBL Link View (opal)](/ro/reference/profiles/community/jbl-link-view/)
+  - [Lenovo Smart Clock 2 (CD-24502F)](/ro/reference/profiles/community/lenovo-smart-clock-2/)
+  - [Lenovo Smart Display 7, 8 și 10](/ro/reference/profiles/community/lenovo-smart-display/)
   - [Lenovo ThinkSmart View (LineageOS)](/ro/reference/profiles/community/lenovo-thinksmart-view/)
   - [Sunworld YC-SM55P](/ro/reference/profiles/community/sunworld-yc-sm55p/)
 

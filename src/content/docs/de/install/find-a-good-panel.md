@@ -1,7 +1,7 @@
 ---
 title: Ein gutes Panel finden
 description: Ein Kaufratgeber für alle, die noch kein Wandpanel haben. Warum sich ein Panel eines wenig bekannten Herstellers oft eher lohnt als ein Smart-Display einer großen Marke, welche Bedenken berechtigt sind und was du vor dem Bezahlen prüfen solltest.
-sourceCommit: d80aeac524c884989842709e8733ccf6c30da32e
+sourceCommit: 4c4363fb17bb354237170a8254b0b35ef2cf5a01
 ---
 
 **Im Alltag macht oft ein Panel von einem Hersteller, dessen Namen du noch nie gehört hast, am wenigsten Aufwand.** Im Angebot steht wenig, das Gerät wird unter mehreren Markennamen verkauft und eine Dokumentation fehlt meist. Dafür ist es für die Wand gebaut und läuft oft mit einem gewöhnlichen Android, das Debugging zulässt. Genau diesen Zugriff braucht Panel Assistant zur Installation.
@@ -83,6 +83,7 @@ Die meisten Schauergeschichten gehen auf ein paar Probleme zurück. Einige sind 
 
 - **Kassenterminals sehen passend aus, sind aber die schlechteste Wahl.** Ein Kassen- oder Bestellterminal (EPOS) kann wie ein schickes Wandpanel aussehen. Diese Geräte sind unter den erhältlichen Android-Geräten aber mit ziemlicher Sicherheit am stärksten gesperrt. Auf ihnen läuft Panel Assistant am unwahrscheinlichsten.
 - **Manche Panels sind gesperrt.** Bei einigen ist das Debugging ab Werk ausgeschaltet und lässt sich in den Einstellungen nicht einschalten. Auf der Seite „Wähle ein Panel“ stehen sie unter [Requires owner-prepared Android](/de/install/supported-panels/). Mit der ausgelieferten Firmware lässt sich Panel Assistant darauf nicht installieren. Am ehesten sind Geräte gesperrt, die für einen anderen Zweck gedacht sind, etwa das [Lenovo ThinkSmart View](/de/hardware/panels/lenovo/thinksmart-view/) für Besprechungsräume.
+- **Einige 4-Zoll-Tuya-Panels sehen gleich aus, laufen aber mit Linux ohne Android.** Marktplatzangebote für „4-inch Tuya Smart Control Panel“ mischen Modelle mit Rockchip PX30 und Android 8.1 (etwa [Tuya T6E](/de/hardware/panels/tuya/t6e/), [Smatek S6E](/de/hardware/panels/smatek/s6e/) sowie Sznaner 86M, FX und F7 mit 1–2 GB RAM und 8 GB eMMC) mit äußerlich gleichen Linux-Serien namens `TPP01-Z` oder Smatek `P6EL` auf Basis des Rockchip RK3308 (256 MB RAM, 256 MB SPI-NAND, Linux 5.10). Panel Assistant läuft nur auf den PX30-Panels mit Android 8.1. Auf `TPP01-Z` mit RK3308 und Linux laufen keine Android-Apps. Prüfe vor der Bestellung im konkreten Angebot, ob Android 8.1, PX30 und mindestens 1 GB RAM sowie 8 GB Speicher angegeben sind.
 - **Die Firmware bestimmt den Zugriff.** [Manche Firmwareversionen des Sonoff NSPanel Pro](/de/hardware/panels/sonoff/) verbergen die Debugging-Option. Beim Shelly Wall Display X2i [hängt die Freischaltung von der Firmware ab](/de/hardware/panels/shelly/wall-display-x2i/#unlocking-developer-mode). Jede Hardware-Seite nennt die Firmware, mit der das Panel geprüft wurde.
 - **Der Hersteller kann später etwas ändern.** Ein Update kann ändern, was das Panel zulässt. Die Seite zum NSPanel Pro dokumentiert [jede Firmwareversion](/de/hardware/panels/sonoff/#firmware-quirks-by-version). Meta veröffentlicht keinen Weg zurück nach einem Portal-Update. Daher empfiehlt [die Hardware-Seite](/de/hardware/panels/meta/portal-10-gen2/#before-you-buy), den Download bei der Einrichtung abzulehnen.
 - **Manche Browser-Engines lassen sich nicht aktualisieren.** Beim Portal 10" (2. Generation) bleibt die Engine auf Chromium 131, das keine Sicherheitsupdates mehr erhält. Bei Panels mit Android 8 und 9 ist bei Chromium 138 Schluss. Eine neuere Android-Version lässt mehr Spielraum.
@@ -102,7 +103,7 @@ Die meisten Schauergeschichten gehen auf ein paar Probleme zurück. Einige sind 
 
 ## Vor dem Kauf prüfen
 
-1. **Android 8.0 oder neuer auf ARM.** Die Android-Version steht meist im Angebot.
+1. **Android 8.0 oder neuer auf ARM.** Die Android-Version steht meist im Angebot. Prüfe bei 4-Zoll-Tuya-Panels (`T6E`, `S6E`, `86M`) außerdem, ob sie PX30, 1–2 GB RAM und 8 GB Speicher haben. So erhältst du kein äußerlich gleiches `TPP01-Z` mit RK3308 und Linux ohne Android.
 2. **Suche unter [Wähle ein Panel](/de/install/supported-panels/)** nach einem der Namen des Panels. Wenn du es findest, lies die Hardware-Seite und achte auf die Firmware, mit der es geprüft wurde. Steht es in der Gruppe für vom Besitzer vorbereitetes Android, lässt sich Panel Assistant mit der Originalfirmware nicht installieren.
 3. **Steht es nicht auf der Liste,** frag den Händler, ob sich USB-Debugging oder Netzwerk-Debugging (ADB) mit der ausgelieferten Firmware einschalten lässt. Die Entwickleroptionen in den Einstellungen allein reichen als Nachweis nicht aus. Hersteller können die Debugging-Verbindung einschränken, die das Installationsprogramm nutzt.
 4. **Prüfe Einbau und Stromversorgung.** Achte auf die Größe der Unterputzdose und darauf, ob das Panel Netzspannung, PoE oder Gleichspannung braucht. Wenn du eine Last schalten willst, prüfe auch die Belastbarkeit der Relais.

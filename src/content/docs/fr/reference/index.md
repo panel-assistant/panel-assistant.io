@@ -4,7 +4,7 @@ description: Référence technique de l’application du panneau, couvrant ses e
 sidebar:
   label: Vue d’ensemble
   order: 0
-sourceCommit: 1969c9acf0faa42c05410c5b96af34f9e6b10eb4
+sourceCommit: 814368add00a54ab63d18dfcf97df8e22c2680d7
 ---
 
 Ces pages décrivent le fonctionnement interne de l’application du panneau : les interfaces qu’elle expose, le format des profils qui décrivent chaque modèle de panneau et les choix de sécurité associés. Vous n’en avez pas besoin pour installer ou utiliser Panel Assistant.
@@ -23,6 +23,9 @@ Ces pages décrivent le fonctionnement interne de l’application du panneau : l
 - [Architecture des profils d’appareil](/fr/reference/profiles/architecture/) : comment l’application résout, fait correspondre et active les profils.
 - [Profils de panneau communautaires](/fr/reference/profiles/community/) : des profils de panneaux que l’application n’intègre pas.
   - [Echo Show 5 Gen 2 (LineageOS)](/fr/reference/profiles/community/echo-show-5-gen2/)
+  - [JBL Link View (opal)](/fr/reference/profiles/community/jbl-link-view/)
+  - [Lenovo Smart Clock 2 (CD-24502F)](/fr/reference/profiles/community/lenovo-smart-clock-2/)
+  - [Lenovo Smart Display 7, 8 et 10](/fr/reference/profiles/community/lenovo-smart-display/)
   - [Lenovo ThinkSmart View (LineageOS)](/fr/reference/profiles/community/lenovo-thinksmart-view/)
   - [Sunworld YC-SM55P](/fr/reference/profiles/community/sunworld-yc-sm55p/)
 

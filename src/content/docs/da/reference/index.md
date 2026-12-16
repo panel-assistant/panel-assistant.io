@@ -27,6 +27,9 @@ Disse sider beskriver, hvordan panelappen fungerer bag kulisserne. De gennemgår
 - [Fællesskabets panelprofiler](/da/reference/profiles/community/): profiler til paneler, som appen ikke leverer en profil til.
   - [Echo Show 5 Gen 2 (LineageOS)](/da/reference/profiles/community/echo-show-5-gen2/)
   - [Lenovo ThinkSmart View (LineageOS)](/da/reference/profiles/community/lenovo-thinksmart-view/)
+  - [JBL Link View (opal)](/da/reference/profiles/community/jbl-link-view/)
+  - [Lenovo Smart Clock 2 (CD-24502F)](/da/reference/profiles/community/lenovo-smart-clock-2/)
+  - [Lenovo Smart Display 7, 8 og 10](/da/reference/profiles/community/lenovo-smart-display/)
   - [Sunworld YC-SM55P](/da/reference/profiles/community/sunworld-yc-sm55p/)
 
 <a id="the-code"></a>

@@ -15,7 +15,7 @@ evidence: [bench, mostly-open, firmware, documented]
 sidebar:
   label: Wall Display X2i
   order: 4
-sourceCommit: d065bdd77558dea8c6c28cb09dddd98e83118cf7
+sourceCommit: a604a8cfdca999d594084f39aedb89b953bb8edf
 ---
 
 :::danger[Păstrează firmware-ul 2.8.5 sau o versiune anterioară]
@@ -169,7 +169,7 @@ Consultați [pagina familiei Wall Display](/ro/hardware/panels/shelly/) pentru p
 
 Pentru completitudine, nu fiindcă Panel Assistant ar avea nevoie de vreuna dintre acestea:
 
-- `adb reboot loader` pune panoul în modul loader Rockchip, în care tabelul de partiții se citește corect. **Citirile după primii 32 MiB returnează în tăcere date de umplutură, raportând totuși succes**, deci această cale nu poate produce imagini fiabile ale partițiilor complete. Verificați ce citiți, fără a vă baza pe codul de ieșire.
+- `adb reboot loader` pune panoul în modul Loader Rockchip, în care tabelul de partiții se citește corect. **Citire eronată de la 32 MiB:** de la LBA absolut `65536` (`32.0 MiB`), citirea returnează fără avertisment octeți de umplutură `0xCC`, deși raportează codul de ieșire `0`. Copia partiției `boot` se trunchiază după 7 MiB, iar copiile `recovery`, `super`, `stback` și `userdata` sunt corupte. Această metodă nu produce imagini fiabile ale partițiilor complete. Verificați octeții de identificare ai formatului. Codul de ieșire `0` nu confirmă integritatea copiei. Nu scrieți niciodată partițiile `security` sau `trust` de pe o unitate pe alta.
 - Modul Maskrom refuză un loader nesemnat: ROM-ul de pornire impune o semnătură.
 - Bootloaderul se raportează ca securizat și blocat. Metoda root a comunității modifică partiția de pornire activă și nu există o imagine de recuperare verificată pentru restaurarea acelei partiții pe dispozitivul examinat aici. Panel Assistant nu folosește o astfel de modificare.
 

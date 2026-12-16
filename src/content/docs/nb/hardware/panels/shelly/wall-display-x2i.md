@@ -15,7 +15,7 @@ evidence: [bench, mostly-open, firmware, documented]
 sidebar:
   label: Wall Display X2i
   order: 4
-sourceCommit: d065bdd77558dea8c6c28cb09dddd98e83118cf7
+sourceCommit: a604a8cfdca999d594084f39aedb89b953bb8edf
 ---
 
 :::danger[Behold fastvare 2.8.5 eller eldre]
@@ -169,7 +169,7 @@ Se [Wall Display-familiesiden](/nb/hardware/panels/shelly/) for OTA-endepunktene
 
 For fullstendighetens skyld, ikke fordi Panel Assistant trenger noe av dette:
 
-- `adb reboot loader` setter panelet i Rockchip Loader-modus, der partisjonstabellen kan leses rent. **Lesing etter de første 32 MiB returnerer stille utfyllingsdata, men rapporterer fortsatt suksess**, så denne veien kan ikke gi pålitelige bilder av hele partisjoner. Kontroller det du leser fremfor å stole på avslutningsstatusen.
+- `adb reboot loader` setter panelet i Rockchip Loader-modus, der partisjonstabellen kan leses riktig. **Tilbakelesing stopper ved 32 MiB.** Fra og med absolutt LBA `65536` (`32,0 MiB`) returnerer lesingen stille fyllbyte `0xCC`, selv om kommandoen melder avslutningskode 0. Det kutter `boot` etter 7 MiB og ødelegger avbildningene av `recovery`, `super`, `stback` og `userdata`. Metoden kan derfor ikke gi pålitelige avbildninger av hele partisjoner. Kontroller filsignaturene, også når avslutningskoden melder suksess. Skriv aldri `security` eller `trust` fra én enhet til en annen.
 - Maskrom-modus avviser en usignert loader: oppstarts-ROM-en håndhever en signatur.
 - Oppstartslasteren rapporterer seg selv som sikker og låst. Fellesskapets root-metode endrer den kjørende oppstartspartisjonen, og det finnes ikke noe verifisert gjenopprettingsbilde for å gjenopprette den partisjonen på den undersøkte enheten. Panel Assistant bruker ingen slik endring.
 

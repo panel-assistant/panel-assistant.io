@@ -1,7 +1,7 @@
 ---
 title: Găsește un panou bun
 description: Un ghid de cumpărare dacă nu ai încă un panou de perete. Află de ce un panou de la un producător mai puțin cunoscut este adesea o alegere mai bună decât un ecran inteligent de marcă, ce probleme sunt reale și ce să verifici înainte să plătești.
-sourceCommit: d80aeac524c884989842709e8733ccf6c30da32e
+sourceCommit: 4c4363fb17bb354237170a8254b0b35ef2cf5a01
 ---
 
 **Panoul cel mai simplu de folosit zi de zi vine adesea de la un producător de care n-ai auzit.** Anunțul oferă puține detalii, același panou se vinde sub mai multe mărci și, de obicei, nu vine cu documentație. Dar e construit pentru montarea pe perete și rulează adesea o versiune obișnuită de Android cu depanarea lăsată accesibilă, de care Panel Assistant are nevoie pentru instalare.
@@ -81,6 +81,7 @@ Cele mai multe povești despre experiențe dezastruoase cu astfel de panouri se 
 
 ### Probleme de verificat înainte de cumpărare
 
+- **Unele panouri Tuya de 4 inchi arată identic, dar rulează Linux.** În anunțurile „4-inch Tuya Smart Control Panel” apar atât panouri Android 8.1 cu Rockchip PX30, cum ar fi [Tuya T6E](/ro/hardware/panels/tuya/t6e/), [Smatek S6E](/ro/hardware/panels/smatek/s6e/) și Sznaner 86M, FX și F7, cu 1–2 GB RAM și 8 GB eMMC, cât și variantele identice la exterior `TPP01-Z` și Smatek `P6EL` cu Rockchip RK3308 (256 MB RAM, 256 MB SPI NAND, Linux 5.10). Panel Assistant rulează doar pe panourile cu Android 8.1 și PX30. Unitățile `TPP01-Z` cu Linux și RK3308 nu rulează aplicații Android. Înainte de a comanda, verifică în anunțul concret că produsul are Android 8.1, PX30 și cel puțin 1 GB RAM / 8 GB de stocare.
 - **Terminalele de vânzare arată potrivit, dar sunt alegerea cu cele mai mici șanse.** Un terminal electronic de casă sau de comenzi (EPOS) poate arăta ca un panou de perete elegant. Aproape sigur, acestea sunt dispozitivele Android cele mai restrictive pe care le poți cumpăra și cele mai puțin susceptibile să ruleze Panel Assistant.
 - **Unele panouri vin blocate.** Câteva sunt livrate cu depanarea dezactivată, fără o setare pentru a o activa. În pagina Alege un panou, acestea sunt grupate la [Requires owner-prepared Android](/ro/install/supported-panels/), pentru dispozitivele care au nevoie de Android pregătit de proprietar. Panel Assistant nu se poate instala pe firmware-ul cu care vin. Dispozitivele construite pentru alt scop, cum ar fi [Lenovo ThinkSmart View](/ro/hardware/panels/lenovo/thinksmart-view/) pentru săli de ședință, sunt cel mai probabil blocate.
 - **Accesul depinde de firmware.** [Unele versiuni de firmware pentru Sonoff NSPanel Pro](/ro/hardware/panels/sonoff/) ascund opțiunea de depanare. La Shelly Wall Display X2i, [deblocarea depinde de firmware](/ro/hardware/panels/shelly/wall-display-x2i/#unlocking-developer-mode). Fiecare pagină hardware consemnează firmware-ul pe care s-au făcut verificările.
@@ -102,7 +103,7 @@ Cele mai multe povești despre experiențe dezastruoase cu astfel de panouri se 
 
 ## Ce să verifici înainte să cumperi
 
-1. **Android 8.0 sau mai nou pe ARM.** Anunțul precizează de obicei versiunea Android.
+1. **Android 8.0 sau mai nou pe ARM.** Anunțul precizează de obicei versiunea Android. La panourile Tuya de 4 inchi (`T6E`, `S6E`, `86M`), verifică și existența cipului PX30 și a celor 1–2 GB RAM / 8 GB de stocare, ca să eviți un `TPP01-Z` asemănător cu Linux pe RK3308.
 2. **Caută panoul în [Alege un panou](/ro/install/supported-panels/)** sub oricare dintre denumirile lui. Dacă îl găsești, citește pagina hardware și verifică pe ce firmware a fost testat. Dacă se află în grupul care necesită Android pregătit de proprietar, Panel Assistant nu se poate instala pe firmware-ul din fabrică.
 3. **Dacă nu apare în listă,** întreabă vânzătorul dacă depanarea prin USB sau prin rețea (ADB) se poate activa pe firmware-ul cu care vine panoul. Faptul că în Setări apar Opțiuni pentru dezvoltatori nu e suficient, fiindcă producătorii pot restricționa conexiunea de depanare folosită de programul de instalare.
 4. **Verifică montajul și alimentarea.** Uită-te la dimensiunea dozei, la tipul de alimentare (rețea, PoE sau curent continuu) și la valorile nominale ale releului dacă vei comuta o sarcină.

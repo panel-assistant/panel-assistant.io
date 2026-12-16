@@ -21,7 +21,7 @@ sold_as:
 evidence: [firmware, documented, platform, owners]
 sidebar:
   label: S9E
-sourceCommit: 0e4a4f53bbbf411d2d2bf33d4075cdfe59fa633e
+sourceCommit: db41accf6e7b61442c2e01e028d7caf4ddc77cef
 webview_ships_with: 'Chromium 83 sul firmware 2024-07; 131 sul firmware 2025-12'
 webview_can_reach: 'Non accertato: root e userdebug da soli non verificano un sostituto'
 ---
@@ -64,7 +64,7 @@ I **relè commutano carichi di rete** (sysfs root, segnalati funzionanti da un p
 | Uscita        | Data non certa; la famiglia SoC RK3566 è arrivata sul mercato soltanto intorno al 2021, il miglior limite inferiore trovato per questo pannello ([copertura delle schede tecniche RK3566, CNX Software, dicembre 2020](https://www.cnx-software.com/2020/12/16/rockchip-rk3566-and-rk3568-datasheets-and-features-comparison/)) |
 
 :::danger
-Le superfici di controllo sotto sono scritture **sysfs root** e i relè commutano **carichi di rete elettrica**. Il supporto è implementato dai percorsi segnalati e un proprietario riporta relè e LED dei pulsanti funzionanti su 1.1.0; il percorso `st_relay` di 1.0.2 è **non confermato**, quindi convalidalo sul tuo S9E prima di farvi affidamento.
+I comandi qui sotto scrivono in **sysfs come root** e i relè commutano **carichi di rete elettrica**. Un proprietario segnala che i relè e i LED dei pulsanti funzionano su 1.1.0. L’analisi delle immagini di fabbrica conferma che le versioni 1.0.2 e 1.1.0 condividono lo stesso driver Linux 4.19.232 `st_relay`/`st-relay-timer` in `boot.img` e lo stesso ripristino all’accensione U-Boot dello stato `ralaysave` di `vendor_storage` in `uboot.img`. Il funzionamento su hardware reale con 1.0.2 resta da verificare, quindi controllalo sul tuo S9E prima di farvi affidamento.
 :::
 
 :::tip
@@ -72,7 +72,7 @@ Il firmware più vecchio include **Chromium 83**. Il firmware 2025-12 include Ch
 :::
 
 :::tip
-L'S9E ha quattro pulsanti funzione frontali ma nessuna combinazione documentata di accensione e volume per il recupero. Tabella delle partizioni, percorso root e procedura di recupero non sono stati acquisiti sull'hardware reale: non applicare quindi senza modifiche la [guida di backup del firmware](/it/hardware/guides/firmware-backup-and-restore/) per TPA10 e WF1589T.
+L’S9E ha quattro pulsanti funzione frontali e nessuna combinazione documentata di accensione e volume per il recupero. ADB di rete sulla porta TCP 5555 è attivo all’avvio sia in 1.0.2 sia in 1.1.0. **U-Boot 1.1.0 rimuove il meccanismo di recupero `smatekrepair`/`user_reboot_count` dopo 5 avvii interrotti** (presente in U-Boot 1.0.2). Inoltre, 1.1.0 aggiunge `storage_detection.sh`, che fa cancellare `/data` dalla recovery se lo spazio libero su `/data` scende sotto 100 MB e l’avvio non si conclude entro 180 s. Vedi [Backup e ripristino del firmware](/it/hardware/guides/firmware-backup-and-restore/#per-panel-notes) prima di intervenire sulle partizioni.
 :::
 
 ## Versioni firmware
@@ -97,7 +97,7 @@ Entrambe le immagini hanno una versione prodotto con prefisso S9. Il profilo inc
 L'app espone i due relè di rete come `switch.<panel>_relay1` e `switch.<panel>_relay2`, soltanto su un pannello che possiede la classe sysfs dei relè.
 
 :::note
-**Il nome della classe dipende dal firmware** (vedi [Versioni firmware](#versioni-firmware)): `st_relay` nell’immagine 1.0.2 documentata e `strelay` nell’immagine 1.1.0 documentata. L’app verifica **entrambi** i nomi. Il funzionamento dal vivo del percorso 1.0.2 rimane non verificato.
+**Il nome della classe dipende dal firmware** (vedi [Versioni firmware](#versioni-firmware)): `st_relay` nell’immagine 1.0.2 documentata e `strelay` nell’immagine 1.1.0 documentata. L’analisi delle immagini di fabbrica conferma che entrambe le versioni condividono lo stesso driver Linux 4.19.232 `st_relay`/`st-relay-timer` in `boot.img` e lo stesso ripristino all’accensione U-Boot dello stato `ralaysave` di `vendor_storage` in `uboot.img`. L’app verifica **entrambi** i nomi. Il funzionamento su hardware reale con 1.0.2 rimane non verificato.
 :::
 
 ```bash

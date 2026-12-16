@@ -22,7 +22,7 @@ sold_as:
 evidence: [firmware, documented, platform, owners]
 sidebar:
   label: S9E
-sourceCommit: 0e4a4f53bbbf411d2d2bf33d4075cdfe59fa633e
+sourceCommit: db41accf6e7b61442c2e01e028d7caf4ddc77cef
 ---
 
 Inga versionsanteckningar från tillverkaren hittades för de två versionerna som dokumenteras här. Jämförelsen bygger på dessa avbildningar.
@@ -67,7 +67,7 @@ Smatek S9E, Smatek S9, S9E-NZ (utan Zigbee-gateway), S9PE, S9PE-NZ (PoE-variant)
 | Lansering       | Inte säkert daterad; SoC-familjen RK3566 nådde marknaden först omkring 2021, den bästa nedre tidsgräns som hittats för panelen ([artikel om RK3566-datablad, CNX Software, december 2020](https://www.cnx-software.com/2020/12/16/rockchip-rk3566-and-rk3568-datasheets-and-features-comparison/)) |
 
 :::danger
-Styrvägarna nedan är **root-skrivningar till sysfs**, och reläerna kopplar **nätspänningslaster**. Stödet är implementerat utifrån rapporterade vägar, och en ägare rapporterar att reläer och knapplysdioder fungerar på 1.1.0; vägen via `st_relay` på 1.0.2 är **obekräftad**, så validera den på din S9E innan du förlitar dig på den.
+Kontrollerna nedan **skriver till sysfs med rootbehörighet**, och reläerna kopplar **laster med nätspänning**. En ägare rapporterar att reläerna och knapparnas lysdioder fungerar på 1.1.0. Granskning av fabriksavbildningarna visar att 1.0.2 och 1.1.0 har samma Linux 4.19.232-drivrutin, `st_relay`/`st-relay-timer`, i `boot.img` och samma återställning av relätillstånd vid uppstart via `ralaysave` i `vendor_storage` i U-Boot i `uboot.img`. Driften med 1.0.2 har ännu inte bekräftats på fysisk hårdvara. Kontrollera därför funktionerna på din S9E innan du förlitar dig på dem.
 :::
 
 :::tip
@@ -75,7 +75,7 @@ Den äldre fasta programvaran levereras med **Chromium 83**. Versionen från 202
 :::
 
 :::tip
-S9E har fyra främre funktionsknappar, men ingen dokumenterad kombination av ström- och volymknappar för återställning. Partitionstabellen, root-vägen och återställningsproceduren har inte samlats in på körande hårdvara, så tillämpa inte TPA10:s och WF1589T:s [guide för säkerhetskopiering av fast programvara](/sv/hardware/guides/firmware-backup-and-restore/) på den oförändrad.
+S9E har fyra funktionsknappar på framsidan och ingen dokumenterad kombination av ström- och volymknappar för återställning. Nätverks-ADB på TCP-port 5555 aktiveras vid uppstart på både 1.0.2 och 1.1.0. **U-Boot i 1.1.0 tar bort `smatekrepair`/`user_reboot_count`**, som utlöser återställning efter fem avbrutna uppstarter i U-Boot i 1.0.2. 1.1.0 lägger till `storage_detection.sh`, som utlöser radering av `/data` i återställningsläge om det lediga utrymmet på `/data` sjunker under 100 MB och uppstarten inte slutförs inom 180 s. Se [Säkerhetskopiering och återställning av fast programvara](/sv/hardware/guides/firmware-backup-and-restore/#per-panel-notes) innan du arbetar med partitionerna.
 :::
 
 <a id="firmware-versions"></a>
@@ -104,7 +104,7 @@ Båda avbildningarna har en produktversion med prefixet S9. Den medföljande pro
 Panelappen exponerar de två nätspänningsreläerna som `switch.<panel>_relay1` och `switch.<panel>_relay2`, endast på en panel som har reläernas sysfs-klass.
 
 :::note
-**Klassnamnet beror på den fasta programvaran** (se [Versioner av fast programvara](#firmware-versions)): `st_relay` i den dokumenterade 1.0.2-avbildningen och `strelay` i den dokumenterade 1.1.0-avbildningen. Panelappen provar **båda** namnen. Funktionen i drift för 1.0.2-vägen är fortfarande inte verifierad.
+**Klassnamnet beror på den fasta programvaran** (se [Firmwareversioner](#firmware-versions)): `st_relay` i den dokumenterade 1.0.2-avbildningen och `strelay` i den dokumenterade 1.1.0-avbildningen. Granskning av fabriksavbildningarna bekräftar att båda har samma Linux 4.19.232-drivrutin, `st_relay`/`st-relay-timer`, i `boot.img` och samma återställning av relätillstånd vid uppstart via `ralaysave` i `vendor_storage` i U-Boot i `uboot.img`. Panelappen söker efter **båda** namnen. Driften med 1.0.2 har ännu inte bekräftats på fysisk hårdvara.
 :::
 
 ```bash

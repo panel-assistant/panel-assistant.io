@@ -22,7 +22,7 @@ sold_as:
 evidence: [firmware, documented, platform, owners]
 sidebar:
   label: S9E
-sourceCommit: 0e4a4f53bbbf411d2d2bf33d4075cdfe59fa633e
+sourceCommit: db41accf6e7b61442c2e01e028d7caf4ddc77cef
 ---
 
 Nu au fost găsite note de lansare ale producătorului pentru cele două versiuni de firmware documentate aici. Comparația lor se bazează pe imaginile respective.
@@ -67,7 +67,7 @@ Smatek S9E, Smatek S9, S9E-NZ (fără gateway Zigbee), S9PE, S9PE-NZ (variantă 
 | Lansare        | Data nu este stabilită cu certitudine; familia SoC RK3566 a ajuns pe piață abia în jurul anului 2021, cea mai bună limită inferioară găsită pentru acest panou ([prezentarea fișelor tehnice RK3566, CNX Software, decembrie 2020](https://www.cnx-software.com/2020/12/16/rockchip-rk3566-and-rk3568-datasheets-and-features-comparison/)) |
 
 :::danger
-Interfețele de control de mai jos folosesc scrieri **sysfs cu root**, iar releele comută **sarcini la tensiunea rețelei**. Suportul este implementat pe baza căilor raportate, iar un proprietar raportează că releele și LED-urile butoanelor funcționează pe 1.1.0; calea `st_relay` din 1.0.2 este **neconfirmată**, așadar validați-o pe propriul S9E înainte de a vă baza pe ea.
+Interfețele de control de mai jos folosesc scrieri **sysfs cu root**, iar releele comută **sarcini la tensiunea rețelei**. Un proprietar raportează că releele și LED-urile butoanelor funcționează pe 1.1.0. Analiza imaginilor din fabrică confirmă că atât 1.0.2, cât și 1.1.0 includ același driver Linux 4.19.232 `st_relay`/`st-relay-timer` în `boot.img` și că `uboot.img` restaurează la pornire starea releelor din `ralaysave`, în `vendor_storage` din U-Boot, în ambele versiuni. Funcționarea versiunii 1.0.2 pe hardware real rămâne neverificată, așa că validați-o pe propriul S9E înainte de a vă baza pe ea.
 :::
 
 :::tip
@@ -75,7 +75,7 @@ Firmware-ul mai vechi include **Chromium 83**. Firmware-ul din 2025-12 include C
 :::
 
 :::tip
-S9E are patru butoane de funcții frontale, dar nu are o combinație documentată de alimentare și volum pentru recuperare. Tabela de partiții, calea root și procedura de recuperare nu au fost înregistrate pe hardware funcțional, așadar nu aplicați fără modificări [ghidul de copiere de rezervă a firmware-ului](/ro/hardware/guides/firmware-backup-and-restore/) pentru TPA10 și WF1589T.
+S9E are patru butoane de funcții frontale, fără o combinație documentată de alimentare și volum pentru recuperare. Ambele versiuni, 1.0.2 și 1.1.0, activează ADB prin rețea pe portul TCP 5555 la pornire. **U-Boot din 1.1.0 elimină recuperarea `smatekrepair`/`user_reboot_count` după cinci porniri întrerupte**, disponibilă încă în U-Boot din 1.0.2. Versiunea 1.1.0 adaugă `storage_detection.sh`, care declanșează ștergerea `/data` din modul de recuperare dacă spațiul liber din `/data` scade sub 100 MB și pornirea nu se termină în 180 de secunde. Vezi [ghidul de copiere de rezervă și restaurare a firmware-ului](/ro/hardware/guides/firmware-backup-and-restore/#per-panel-notes) înainte de a modifica partițiile.
 :::
 
 <span id="firmware-versions"></span>
@@ -104,7 +104,7 @@ Ambele imagini au o versiune de produs cu prefixul S9. Profilul inclus foloseșt
 Aplicația panoului expune cele două relee pentru tensiunea de rețea ca `switch.<panel>_relay1` și `switch.<panel>_relay2`, numai pe un panou care are clasa sysfs a releelor.
 
 :::note
-**Numele clasei depinde de firmware** (consultați [Versiuni de firmware](#firmware-versions)): `st_relay` în imaginea 1.0.2 documentată și `strelay` în imaginea 1.1.0 documentată. Aplicația panoului verifică **ambele** nume. Funcționarea căii din 1.0.2 pe hardware rămâne neverificată.
+**Numele clasei depinde de firmware** (consultați [Versiuni de firmware](#firmware-versions)): `st_relay` în imaginea 1.0.2 documentată și `strelay` în imaginea 1.1.0 documentată. Conform analizei imaginilor din fabrică, ambele includ același driver Linux 4.19.232 `st_relay`/`st-relay-timer` în `boot.img`, iar `uboot.img` restaurează în ambele versiuni starea releelor la pornire din `ralaysave`, în `vendor_storage` din U-Boot. Aplicația panoului verifică **ambele** nume. Funcționarea versiunii 1.0.2 pe hardware real rămâne neverificată.
 :::
 
 ```bash

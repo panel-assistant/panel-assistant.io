@@ -16,6 +16,17 @@ sourceCommit: 03a4ef94d2f13624feee19f2a8df41935d3bc2ac
 
 如果 WebView 已是最新版本，[启动与恢复](/zh-hans/manage/built-in-renderer/#启动与恢复)一节说明了仪表盘加载失败时面板会如何处理，以及如何查看原因。
 
+<a id="https-and-lets-encrypt-certificate-errors"></a>
+
+## HTTPS 与 Let's Encrypt 证书错误
+
+如果桌面浏览器能通过 HTTPS 加载 Home Assistant，壁挂面板却报告证书不受信任，请检查反向代理提供的 Let's Encrypt 根证书链，并与面板 `/diag` 报告中的 `[tls-trust]` 一行比较：
+
+- **ISRG Root X1（`6187b673.0`）：** 所有已归档完整 ROM 的壁挂面板均在 Android 系统 CA 信任库中包含此根证书。标准的 Let's Encrypt RSA 证书链和默认链接至 X1 的 ECDSA 证书在这些面板上开箱即可通过验证。
+- **ISRG Root X2（`8794b4e3.0`）：** 在已归档完整 ROM 的壁挂面板中，只有 Android 14 面板（如 Sunworld P76S01 和 ZHICAI SMT1019）以及使用 2.8.5 或更新固件的 Shelly Wall Display 的系统信任库包含此根证书。其他已归档的 Android 8.1、9、10 和 11 面板均不包含它。
+
+若缺少 `ISRG Root X2` 的面板无法验证使用 Let's Encrypt 证书的反向代理，而桌面浏览器可以，请检查代理是否只提供链接至 `ISRG Root X2` 的 ECDSA 证书链，且缺少 `ISRG Root X1` 的交叉签名。请将反向代理或 ACME 客户端配置为提供默认链接至 `ISRG Root X1` 的证书，这样所有面板都能验证证书链，无需降低 TLS 验证要求。
+
 ## 仪表盘响应缓慢
 
 原因可能来自面板，也可能来自仪表盘。[性能](/zh-hans/manage/performance/)说明了面板状态页面可以测量什么，以及通常哪些措施有帮助；[硬件参考](/zh-hans/hardware/)对受支持面板进行了性能排序，帮助你判断是否超出了硬件能力。

@@ -4,7 +4,7 @@ description: Technische referentie voor de paneel-app, met Home Assistant-entite
 sidebar:
   label: Overzicht
   order: 0
-sourceCommit: 1969c9acf0faa42c05410c5b96af34f9e6b10eb4
+sourceCommit: 814368add00a54ab63d18dfcf97df8e22c2680d7
 ---
 
 Deze pagina’s documenteren hoe de paneel-app onder de motorkap werkt: de interfaces die hij beschikbaar stelt, het profielformaat dat elk paneelmodel beschrijft en de beveiligingskeuzes achter beide. Je hebt ze niet nodig om Panel Assistant te installeren of te gebruiken.
@@ -23,6 +23,9 @@ Deze pagina’s documenteren hoe de paneel-app onder de motorkap werkt: de inter
 - [Architectuur van apparaatprofielen](/nl/reference/profiles/architecture/): hoe de app profielen vindt, vergelijkt en activeert.
 - [Paneelprofielen van de gemeenschap](/nl/reference/profiles/community/): profielen voor panelen die de app niet meelevert.
   - [Echo Show 5 Gen 2 (LineageOS)](/nl/reference/profiles/community/echo-show-5-gen2/)
+  - [JBL Link View (opal)](/nl/reference/profiles/community/jbl-link-view/)
+  - [Lenovo Smart Clock 2 (CD-24502F)](/nl/reference/profiles/community/lenovo-smart-clock-2/)
+  - [Lenovo Smart Display 7, 8 en 10](/nl/reference/profiles/community/lenovo-smart-display/)
   - [Lenovo ThinkSmart View (LineageOS)](/nl/reference/profiles/community/lenovo-thinksmart-view/)
   - [Sunworld YC-SM55P](/nl/reference/profiles/community/sunworld-yc-sm55p/)
 

@@ -1,7 +1,7 @@
 ---
 title: Find et godt panel
 description: En købsguide til dig, der endnu ikke har et vægpanel. Læs, hvorfor et panel fra en mindre kendt producent ofte er et bedre køb end en smartskærm fra et stort mærke, hvilke bekymringer der er berettigede, og hvad du skal tjekke, før du betaler.
-sourceCommit: d80aeac524c884989842709e8733ccf6c30da32e
+sourceCommit: 4c4363fb17bb354237170a8254b0b35ef2cf5a01
 ---
 
 **Det panel, der er lettest at leve med, kommer ofte fra en producent, du aldrig har hørt om.** Annoncen siger ikke meget, panelet sælges under flere mærker, og der følger som regel ingen dokumentation med. Men det er bygget til væggen og kører ofte en almindelig udgave af Android med åben adgang til fejlfinding. Den adgang er nødvendig for at installere Panel Assistant.
@@ -81,6 +81,7 @@ De fleste skrækhistorier handler om nogle få problemer. Nogle findes stadig, m
 
 ### Reelle problemer, du bør tjekke før købet
 
+- **Nogle 4-tommers Tuya-paneler ligner Android-modellerne, men kører Linux.** På markedspladser blander opslag for "4-inch Tuya Smart Control Panel" Rockchip PX30-paneler med Android 8.1 (fx [Tuya T6E](/da/hardware/panels/tuya/t6e/), [Smatek S6E](/da/hardware/panels/smatek/s6e/) samt Sznaner 86M, FX og F7 med 1–2 GB RAM og 8 GB eMMC) med udseendemæssigt identiske `TPP01-Z`- og Smatek `P6EL`-paneler med Rockchip RK3308 (256 MB RAM, 256 MB SPI NAND, Linux 5.10). Kun PX30-panelerne med Android 8.1 kan køre Panel Assistant. `TPP01-Z` med RK3308 og Linux kan ikke køre Android-apps. Kontrollér Android 8.1, PX30 og mindst 1 GB RAM / 8 GB lagerplads i det konkrete opslag, før du bestiller.
 - **Kasseterminaler ligner det rigtige, men er det dårligste valg.** En kasse- eller bestillingsterminal (EPOS) kan ligne et stilrent vægpanel, men den slags terminaler er næsten med sikkerhed blandt de mest låste Android-enheder, du kan købe. Det er også her, sandsynligheden for at kunne køre Panel Assistant er lavest.
 - **Nogle paneler er låst.** Nogle få leveres med fejlfinding slået fra og uden en indstilling til at slå den til. De er samlet under [<span lang="en">Requires owner-prepared Android</span>](/da/install/supported-panels/) på Vælg et panel. Panel Assistant kan ikke installeres med den firmware, de leveres med. Enheder, der er bygget til andre formål, som møderumsskærmen [Lenovo ThinkSmart View](/da/hardware/panels/lenovo/thinksmart-view/), er mest tilbøjelige til at være låst.
 - **Firmwaren afgør, hvilken adgang du får.** [Visse firmwareversioner til Sonoff NSPanel Pro](/da/hardware/panels/sonoff/) skjuler indstillingen til fejlfinding. På Shelly Wall Display X2i [afhænger oplåsningen af firmwaren](/da/hardware/panels/shelly/wall-display-x2i/#unlocking-developer-mode). På hver hardwareside står der, hvilken firmware panelet blev kontrolleret med.
@@ -102,7 +103,7 @@ De fleste skrækhistorier handler om nogle få problemer. Nogle findes stadig, m
 
 ## Tjek, før du køber
 
-1. **Android 8.0 eller nyere på ARM.** Android-versionen står som regel i annoncen.
+1. **Android 8.0 eller nyere på ARM.** Android-versionen står som regel i annoncen. For 4-tommers Tuya-paneler (`T6E`, `S6E`, `86M`) skal du også kontrollere PX30 og 1–2 GB RAM / 8 GB lagerplads, så du undgår en `TPP01-Z` med RK3308 og Linux, der ligner Android-modellen.
 2. **Slå modellen op på [Vælg et panel](/da/install/supported-panels/)** under et af de navne, den sælges under. Hvis den står der, så læs hardwaresiden, også oplysningerne om den firmware, den blev kontrolleret med. Hvis ejeren selv skal klargøre Android, kan Panel Assistant ikke installeres med fabriksfirmwaren.
 3. **Hvis modellen ikke står på listen,** så spørg sælgeren, om USB-fejlfinding eller fejlfinding via netværket (ADB) kan slås til med den firmware, panelet leveres med. At Udviklerindstillinger findes i Indstillinger, er ikke nok i sig selv. Producenten kan begrænse adgangen til den fejlfindingsforbindelse, installationsprogrammet bruger.
 4. **Tjek mål og strømforsyning.** Se efter vægdåsens størrelse, om panelet bruger netspænding, PoE eller DC, og hvad relæernes mærkestrøm er, hvis du vil styre en belastning.

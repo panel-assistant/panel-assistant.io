@@ -28,6 +28,9 @@ De här sidorna beskriver hur panelappen fungerar under ytan, vilka gränssnitt 
   - [Echo Show 5 Gen 2 (LineageOS)](/sv/reference/profiles/community/echo-show-5-gen2/)
   - [Lenovo ThinkSmart View (LineageOS)](/sv/reference/profiles/community/lenovo-thinksmart-view/)
   - [Sunworld YC-SM55P](/sv/reference/profiles/community/sunworld-yc-sm55p/)
+  - [JBL Link View (opal)](/sv/reference/profiles/community/jbl-link-view/)
+  - [Lenovo Smart Clock 2 (CD-24502F)](/sv/reference/profiles/community/lenovo-smart-clock-2/)
+  - [Lenovo Smart Display 7, 8 och 10](/sv/reference/profiles/community/lenovo-smart-display/)
 
 <a id="the-code"></a>
 

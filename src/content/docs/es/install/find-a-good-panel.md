@@ -1,7 +1,7 @@
 ---
 title: Encontrar un buen panel
 description: Una guía de compra para quienes aún no tienen un panel de pared. Por qué un panel de un fabricante poco conocido suele ser mejor compra que una pantalla inteligente de una gran marca, qué riesgos son reales y qué conviene comprobar antes de pagar.
-sourceCommit: d80aeac524c884989842709e8733ccf6c30da32e
+sourceCommit: 4c4363fb17bb354237170a8254b0b35ef2cf5a01
 ---
 
 **El panel que menos complicaciones da en el día a día suele ser de un fabricante del que nunca has oído hablar.** El anuncio apenas da detalles, el panel se vende con varias marcas y normalmente viene sin documentación. Pero está hecho para la pared y a menudo lleva una versión normal de Android con acceso a la depuración, que es lo que necesita Panel Assistant para instalarse.
@@ -82,6 +82,7 @@ La mayoría de las historias alarmantes se reducen a unos pocos problemas. Algun
 ### Problemas reales que conviene comprobar antes de comprar
 
 - **Los terminales de punto de venta dan el pego, pero son la peor apuesta.** Un terminal de caja o de pedidos (EPOS) puede parecer un panel de pared elegante, pero casi con toda seguridad son los dispositivos Android más restringidos que puedes comprar y los que menos probabilidades tienen de ejecutar Panel Assistant.
+- **Algunos paneles Tuya de 4 pulgadas son modelos Linux de aspecto idéntico.** Los anuncios de «4-inch Tuya Smart Control Panel» mezclan paneles Rockchip PX30 con Android 8.1 (como [Tuya T6E](/es/hardware/panels/tuya/t6e/), [Smatek S6E](/es/hardware/panels/smatek/s6e/) y Sznaner 86M, FX y F7, con 1–2 GB de RAM y 8 GB de eMMC) con lotes `TPP01-Z` y Smatek `P6EL` con Linux y el mismo aspecto, basados en Rockchip RK3308 (256 MB de RAM, 256 MB de NAND SPI, Linux 5.10). Solo los paneles PX30 con Android 8.1 ejecutan Panel Assistant. Las unidades `TPP01-Z` con RK3308 y Linux no pueden ejecutar aplicaciones Android. Antes de comprar, comprueba que el anuncio concreto especifique Android 8.1, PX30 y al menos 1 GB de RAM y 8 GB de almacenamiento.
 - **Algunos paneles vienen bloqueados.** Unos pocos se venden con la depuración desactivada y sin un ajuste para activarla. Aparecen en [Requires owner-prepared Android](/es/install/supported-panels/) en «Elige un panel». Panel Assistant no se puede instalar en ellos con el firmware de fábrica. Los dispositivos diseñados para otra función, como el [Lenovo ThinkSmart View](/es/hardware/panels/lenovo/thinksmart-view/) para salas de reuniones, son los que más probablemente vengan bloqueados.
 - **El acceso depende del firmware.** [Algunas versiones del firmware del Sonoff NSPanel Pro](/es/hardware/panels/sonoff/) ocultan el ajuste de depuración. En el Shelly Wall Display X2i, el [desbloqueo depende del firmware](/es/hardware/panels/shelly/wall-display-x2i/#unlocking-developer-mode). Cada página de hardware indica con qué firmware se comprobó el panel.
 - **El fabricante puede cambiar las condiciones más adelante.** Una actualización puede cambiar lo que permite el panel. La página del NSPanel Pro documenta [cada versión del firmware](/es/hardware/panels/sonoff/#firmware-quirks-by-version). Meta no publica cómo volver a una versión anterior después de actualizar un Portal, por lo que [su página](/es/hardware/panels/meta/portal-10-gen2/#antes-de-comprar) sugiere rechazar la descarga durante la configuración.
@@ -102,7 +103,7 @@ La mayoría de las historias alarmantes se reducen a unos pocos problemas. Algun
 
 ## Qué comprobar antes de comprar
 
-1. **Android 8.0 o posterior en ARM.** En el anuncio suele constar la versión de Android.
+1. **Android 8.0 o posterior en ARM.** En el anuncio suele constar la versión de Android. En los Tuya de 4 pulgadas (`T6E`, `S6E`, `86M`), comprueba también que tengan PX30, 1–2 GB de RAM y 8 GB de almacenamiento para evitar recibir un `TPP01-Z` de aspecto idéntico con RK3308 y Linux sin Android.
 2. **Búscalo en [Elige un panel](/es/install/supported-panels/)** por cualquiera de sus nombres. Si aparece, lee su página de hardware y fíjate en el firmware con el que se comprobó. Si está en el grupo de modelos que requieren preparación por parte del propietario, Panel Assistant no se instalará con el firmware de fábrica.
 3. **Si no está en la lista,** pregunta al vendedor si se puede activar la depuración por USB o por red (ADB) con el firmware de fábrica. Ver las Opciones de desarrollador en Ajustes no basta, porque el fabricante puede restringir la conexión de depuración que utiliza el instalador.
 4. **Comprueba el montaje y la alimentación.** Revisa el tamaño de la caja empotrada, si necesita conexión a la red eléctrica, PoE o CC, y la capacidad del relé si vas a controlar una carga.

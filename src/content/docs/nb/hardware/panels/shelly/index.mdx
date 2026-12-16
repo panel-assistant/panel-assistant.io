@@ -3,7 +3,7 @@ title: Shelly Wall Display
 description: Oversikt over Shelly Wall Display-serien, modellplattformene, fastvaresporene, WebView, sensorene og tilgangsmulighetene, med målinger på X2i og rapporter fra XL-eiere.
 vendor: Shelly
 panelIndex: true
-sourceCommit: d089cd827bd909b9b04aa94315d4d950af920e0a
+sourceCommit: 9ed23605515042202889b6c00a0373444df17a42
 sidebar:
   label: Oversikt
   order: 0
@@ -98,7 +98,7 @@ Den innebygde nettleseren på Wall Display XL hadde problemer med visning og opp
 
 ### WebView
 
-**Opprinnelig Wall Display (`SAWD-0A1XX10EU1`, Android 7).** Systemets fabrikk-WebView følger ikke med standard OTA-pakke. Shelly publiserer en egen ZIP-oppdatering som installerer `com.google.android.webview` **119.0.6045.194**. Det er ikke påvist noen tilsvarende pakke for de andre modellene.
+**Opprinnelig Wall Display (`SAWD-0A1XX10EU1`, Android 7).** Systemets fabrikk-WebView følger ikke med standard OTA-pakke. Shelly publiserer en egen ZIP-oppdatering som installerer `com.google.android.webview` **119.0.6045.194** (`armeabi-v7a`, øvre grense på API 24) og endrer `framework-res.apk` slik at den tillater `com.android.webview`, `com.google.android.webview` og `org.bromite.webview`. Installer `SAWD-0A1XX10EU1-WebViewUpdate.zip` **før** du flasher `WallDisplay` `2.8.x`, eller installer `2.8.x` på nytt etterpå. ZIP-oppdateringen tømmer `/system/etc/security/cacerts` og installerer 135 rotsertifikater uten Let's Encrypts `ISRG Root X2` (`8794b4e3.0`). `2.8.x` installerer 186 rotsertifikater, inkludert `ISRG Root X2`. Det er ikke påvist noen tilsvarende WebView-oppdateringspakke for de andre modellene.
 
 **WallDisplayV2-sporet (arm64, Android 11).** Standard OTA inkluderer ingen WebView-pakke, så WebView-versjonen som følger med enheten, kan ikke leses ut av fastvaren. En X2i med fabrikkfastvare 2.5.4 leveres med Chromium 131.0.6778.200, som ligger godt over minstekravet til Panel Assistant og ikke trenger en oppdatering. Vi har ikke bekreftet om de andre nyere modellene leveres med samme bygg.
 

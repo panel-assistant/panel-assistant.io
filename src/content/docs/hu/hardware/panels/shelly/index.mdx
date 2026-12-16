@@ -6,7 +6,7 @@ panelIndex: true
 sidebar:
   label: Áttekintés
   order: 0
-sourceCommit: d089cd827bd909b9b04aa94315d4d950af920e0a
+sourceCommit: 9ed23605515042202889b6c00a0373444df17a42
 ---
 
 :::danger[Maradj a 2.8.5-ös vagy korábbi firmware-nél]
@@ -98,7 +98,7 @@ A Wall Display XL beépített böngészőjében megjelenítési és elrendezési
 
 ### WebView
 
-**Eredeti Wall Display (`SAWD-0A1XX10EU1`, Android 7).** A szokásos OTA-csomagban nincs benne a gyári rendszer-WebView. A Shelly külön frissítő ZIP-et tesz közzé, amely a `com.google.android.webview` **119.0.6045.194** verzióját telepíti. Más modellekhez nem ismerünk megfelelő csomagot.
+**Eredeti Wall Display (`SAWD-0A1XX10EU1`, Android 7).** A szokásos OTA-csomagban nincs benne a gyári rendszer-WebView. A Shelly külön frissítő ZIP-et tesz közzé, amely a `com.google.android.webview` **119.0.6045.194** verzióját telepíti (`armeabi-v7a`, API 24-es felső határ), és a `framework-res.apk` módosításával engedélyezi a `com.android.webview`, a `com.google.android.webview` és az `org.bromite.webview` csomagot. A `SAWD-0A1XX10EU1-WebViewUpdate.zip` fájlt a `WallDisplay` `2.8.x` **előtt** telepítsd, vagy utána telepítsd újra a `2.8.x` verziót. A WebView-frissítő ZIP törli a `/system/etc/security/cacerts` tartalmát, és 135 gyökértanúsítványt telepít a Let's Encrypt `ISRG Root X2` (`8794b4e3.0`) nélkül. A `2.8.x` 186 tanúsítványt telepít, köztük az `ISRG Root X2`-t. A többi modellhez nem ismerünk hasonló WebView-frissítő csomagot.
 
 **WallDisplayV2 ág (arm64, Android 11).** A szokásos OTA-csomag nem tartalmaz WebView-csomagot, így abból a gyári WebView verziója nem olvasható ki. A gyári 2.5.4 firmware-t futtató X2i Chromium 131.0.6778.200 verzióval érkezik. Ez jóval újabb a Panel Assistant minimumkövetelményénél, így nem kell frissíteni. Nem ellenőriztük, hogy a többi modern modell ugyanezzel a builddel érkezik-e.
 

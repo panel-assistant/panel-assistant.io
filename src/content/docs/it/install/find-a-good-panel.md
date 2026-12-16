@@ -1,7 +1,7 @@
 ---
 title: Trovare un buon pannello
 description: Una guida all’acquisto per chi non ha ancora un pannello a parete. Perché un pannello di un produttore poco conosciuto è spesso un acquisto migliore di uno smart display di un grande marchio, quali timori sono fondati e cosa controllare prima di pagare.
-sourceCommit: d80aeac524c884989842709e8733ccf6c30da32e
+sourceCommit: 4c4363fb17bb354237170a8254b0b35ef2cf5a01
 ---
 
 **Il pannello che dà meno pensieri nell’uso quotidiano è spesso di un produttore di cui non hai mai sentito parlare.** L’annuncio dice poco, il pannello è venduto con più marchi e di solito arriva senza documentazione. È però fatto per stare a parete e spesso usa una versione standard di Android con il debug accessibile. È proprio ciò che serve per installare Panel Assistant.
@@ -82,6 +82,7 @@ La maggior parte delle storie allarmanti si riconduce a pochi problemi. Alcuni s
 ### Problemi reali da verificare prima dell’acquisto
 
 - **I terminali per punti vendita sembrano adatti, ma sono la scelta peggiore.** Un terminale per la cassa o per gli ordini (EPOS) può avere l’aspetto di un elegante pannello a parete. Questi sono però quasi certamente i dispositivi Android più limitati che puoi comprare e quelli su cui è meno probabile che Panel Assistant funzioni.
+- **Alcuni pannelli Tuya da 4 pollici sono modelli Linux di aspetto identico.** Le inserzioni «4-inch Tuya Smart Control Panel» mescolano pannelli Rockchip PX30 con Android 8.1 (come [Tuya T6E](/it/hardware/panels/tuya/t6e/), [Smatek S6E](/it/hardware/panels/smatek/s6e/) e Sznaner 86M, FX e F7, con 1–2 GB di RAM e 8 GB di eMMC) e lotti Linux `TPP01-Z` e Smatek `P6EL` di aspetto identico, basati su Rockchip RK3308 (256 MB di RAM, 256 MB di NAND SPI, Linux 5.10). Panel Assistant funziona solo sui pannelli PX30 con Android 8.1. Le unità `TPP01-Z` con RK3308 e Linux non possono eseguire app Android. Prima di ordinare, verifica che quella precisa inserzione riporti Android 8.1, PX30, almeno 1 GB di RAM e 8 GB di spazio di archiviazione.
 - **Alcuni pannelli sono bloccati.** Alcuni sono venduti con il debug disattivato e senza un’opzione per attivarlo. Sono raggruppati sotto [Requires owner-prepared Android](/it/install/supported-panels/) in «Scegli un pannello». Con il firmware di serie, Panel Assistant non può essere installato su questi pannelli. I dispositivi progettati per altri scopi, come il [Lenovo ThinkSmart View](/it/hardware/panels/lenovo/thinksmart-view/) per le sale riunioni, sono quelli che più probabilmente sono bloccati.
 - **L’accesso dipende dal firmware.** [Alcune versioni del firmware del Sonoff NSPanel Pro](/it/hardware/panels/sonoff/) nascondono l’opzione di debug. Sullo Shelly Wall Display X2i, lo [sblocco dipende dal firmware](/it/hardware/panels/shelly/wall-display-x2i/#unlocking-developer-mode). Ogni scheda hardware indica con quale firmware è stato verificato il pannello.
 - **Il produttore può cambiare le cose in seguito.** Un aggiornamento può cambiare ciò che il pannello consente di fare. La scheda dell’NSPanel Pro documenta [ogni versione del firmware](/it/hardware/panels/sonoff/#particolarità-del-firmware-per-versione). Meta non pubblica un modo per tornare a una versione precedente dopo un aggiornamento del Portal, quindi [la sua scheda](/it/hardware/panels/meta/portal-10-gen2/#prima-dellacquisto) suggerisce di rifiutare il download durante la configurazione.
@@ -102,7 +103,7 @@ La maggior parte delle storie allarmanti si riconduce a pochi problemi. Alcuni s
 
 ## Cosa controllare prima dell’acquisto
 
-1. **Android 8.0 o versioni successive su ARM.** L’annuncio di solito indica la versione di Android.
+1. **Android 8.0 o versioni successive su ARM.** L’annuncio di solito indica la versione di Android. Per i pannelli Tuya da 4 pollici (`T6E`, `S6E`, `86M`), verifica anche il PX30, 1–2 GB di RAM e 8 GB di spazio di archiviazione, così eviti di ricevere un `TPP01-Z` di aspetto identico con RK3308 e Linux senza Android.
 2. **Cercalo in [Scegli un pannello](/it/install/supported-panels/)** con uno dei nomi con cui è venduto. Se c’è, leggi la sua scheda hardware e verifica con quale firmware è stato controllato. Se rientra nel gruppo dei dispositivi che richiedono Android preparato dal proprietario, Panel Assistant non si installa con il firmware di serie.
 3. **Se non è nell’elenco,** chiedi al venditore se con il firmware di serie si può attivare il debug USB o via rete (ADB). Vedere le Opzioni sviluppatore nelle Impostazioni non basta, perché i produttori possono limitare la connessione di debug usata dal programma di installazione.
 4. **Controlla il montaggio e l’alimentazione.** Verifica le dimensioni della scatola da incasso, se serve la rete elettrica, il PoE o la corrente continua e il valore nominale del relè se devi comandare un carico.

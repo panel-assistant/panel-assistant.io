@@ -21,7 +21,7 @@ sold_as:
 evidence: [firmware, documented, platform, owners]
 sidebar:
   label: S9E
-sourceCommit: 0e4a4f53bbbf411d2d2bf33d4075cdfe59fa633e
+sourceCommit: db41accf6e7b61442c2e01e028d7caf4ddc77cef
 webview_ships_with: 'Chromium 83 op firmware 2024-07; 131 op firmware 2025-12'
 webview_can_reach: 'Niet vastgesteld — root en userdebug alleen bewijzen niet dat een vervanging werkt'
 ---
@@ -64,7 +64,7 @@ De **relais schakelen netspanningsbelastingen** (root-sysfs, werkend gemeld door
 | Uitgebracht   | Niet met zekerheid gedateerd; de RK3566-SoC-familie kwam pas rond 2021 op de markt, de beste gevonden ondergrens voor dit paneel ([verslag over RK3566-datasheet, CNX Software, december 2020](https://www.cnx-software.com/2020/12/16/rockchip-rk3566-and-rk3568-datasheets-and-features-comparison/)) |
 
 :::danger
-De onderstaande bediening schrijft **als root naar sysfs** en de relais schakelen **netspanningsbelastingen**. De ondersteuning is geïmplementeerd vanuit de gemelde paden en een eigenaar meldt werkende relais en knopleds op 1.1.0; het `st_relay`-pad van 1.0.2 is **niet bevestigd**, dus valideer dit op je S9E voordat je erop vertrouwt.
+De onderstaande bediening schrijft **als root naar sysfs** en de relais schakelen **netspanningsbelastingen**. Een eigenaar meldt werkende relais en knopleds op 1.1.0. Onderzoek van de fabrieksimages bevestigt dat 1.0.2 en 1.1.0 hetzelfde Linux 4.19.232-stuurprogramma `st_relay`/`st-relay-timer` in `boot.img` hebben en dat U-Boot bij inschakelen de relaisstatus `ralaysave` uit `vendor_storage` herstelt (`uboot.img`). Dat is nog niet op echte hardware met 1.0.2 geverifieerd. Controleer de werking op je eigen S9E voor je erop vertrouwt.
 :::
 
 :::tip
@@ -72,7 +72,7 @@ De oudere firmware bevat **Chromium 83**. De firmware van 2025-12 bevat Chromium
 :::
 
 :::tip
-De S9E heeft vier functieknoppen aan de voorkant maar geen gedocumenteerde herstelcombinatie van aan-uit- en volumeknoppen. De partitietabel, rootroute en herstelprocedure zijn niet op werkende hardware vastgelegd, dus pas de [firmwareback-upgids](/nl/hardware/guides/firmware-backup-and-restore/) voor TPA10 en WF1589T niet ongewijzigd toe.
+De S9E heeft vier functieknoppen aan de voorkant en geen gedocumenteerde herstelcombinatie van aan-uit- en volumeknoppen. Netwerk-ADB op TCP-poort 5555 wordt bij het opstarten ingeschakeld op zowel 1.0.2 als 1.1.0. **U-Boot van 1.1.0 verwijdert de `smatekrepair`/`user_reboot_count`-hersteltrigger na vijf onderbroken starts** die in U-Boot van 1.0.2 zat. 1.1.0 voegt `storage_detection.sh` toe, dat `/data` via de herstelmodus wist als de vrije ruimte op `/data` onder 100 MB komt en het opstarten niet binnen 180 s is voltooid. Zie [Firmware back-uppen en herstellen](/nl/hardware/guides/firmware-backup-and-restore/#per-panel-notes) voordat je partities rechtstreeks bewerkt.
 :::
 
 ## Firmwareversies
@@ -97,7 +97,7 @@ Beide images hebben een productversie die met S9 begint. Het meegeleverde profie
 De paneel-app biedt de twee netspanningsrelais aan als `switch.<panel>_relay1` en `switch.<panel>_relay2`, alleen op een paneel dat de sysfs-relaisklasse heeft.
 
 :::note
-**De klassenaam hangt af van de firmware** (zie [Firmwareversies](#firmwareversies)): `st_relay` in het gedocumenteerde 1.0.2-image en `strelay` in het gedocumenteerde 1.1.0-image. De paneel-app controleert **beide** namen. Werking van het 1.0.2-pad op echte hardware is nog niet geverifieerd.
+**De klassenaam hangt af van de firmware** (zie [Firmwareversies](#firmwareversies)): `st_relay` in het gedocumenteerde 1.0.2-image en `strelay` in het gedocumenteerde 1.1.0-image. Onderzoek van de fabrieksimages bevestigt dat beide versies hetzelfde Linux 4.19.232-stuurprogramma `st_relay`/`st-relay-timer` in `boot.img` hebben en dat U-Boot bij inschakelen `ralaysave` uit `vendor_storage` herstelt (`uboot.img`). De paneel-app controleert **beide** namen. Werking van het 1.0.2-pad op echte hardware is nog niet geverifieerd.
 :::
 
 ```bash

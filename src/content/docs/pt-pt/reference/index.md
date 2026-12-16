@@ -24,6 +24,9 @@ Estas páginas explicam o funcionamento interno da aplicação do painel, as int
 - [Arquitetura dos perfis de dispositivo](/pt-pt/reference/profiles/architecture/). Como a aplicação resolve, compara e ativa os perfis.
 - [Perfis de painel comunitários](/pt-pt/reference/profiles/community/). Perfis para painéis que não têm um perfil incluído na aplicação.
   - [Echo Show 5 Gen 2 (LineageOS)](/pt-pt/reference/profiles/community/echo-show-5-gen2/)
+  - [JBL Link View (opal)](/pt-pt/reference/profiles/community/jbl-link-view/)
+  - [Lenovo Smart Clock 2 (CD-24502F)](/pt-pt/reference/profiles/community/lenovo-smart-clock-2/)
+  - [Lenovo Smart Display 7, 8 e 10](/pt-pt/reference/profiles/community/lenovo-smart-display/)
   - [Lenovo ThinkSmart View (LineageOS)](/pt-pt/reference/profiles/community/lenovo-thinksmart-view/)
   - [Sunworld YC-SM55P](/pt-pt/reference/profiles/community/sunworld-yc-sm55p/)
 

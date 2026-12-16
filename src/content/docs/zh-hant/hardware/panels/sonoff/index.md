@@ -6,7 +6,7 @@ panelIndex: true
 sidebar:
   label: 概覽
   order: 0
-sourceCommit: 8c7d72f1542ef68fa4ee7ee5cb4e71d20153e850
+sourceCommit: a604a8cfdca999d594084f39aedb89b953bb8edf
 ---
 
 初代 NSPanel Pro 有兩款硬體不同的面板，分別是 **[86P](/zh-hant/hardware/panels/sonoff/nspanel-pro-86p/)** 和 **[120P](/zh-hant/hardware/panels/sonoff/nspanel-pro-120p/)**，名稱來自歐規 86 mm 與 120 mm 壁盒。兩款面板皆內建 **Zigbee 3.0 協調器**，沒有 NFC 或紅外線，CPU 在完整支援的面板中功耗最低。本頁的資訊大多同時適用於兩款面板，包括取得 root 的流程、WebView、LED、感測器與 Zigbee 閘道器。各型號頁面收錄各自的規格與少數差異。本頁主要根據一台 **86P** 實機的逆向分析撰寫（Android 8.1，已取得 root，使用 toolbox `su`），另有以 120P 實機驗證之處會個別註明。
@@ -86,6 +86,7 @@ Cortex-A35 是能效核心，每個時脈週期的處理能力明顯低於 A55�
 | **4.6.0**（2026 年 6 月）                  | **本機網頁入口**（`nspanelpro.local`，支援區域網路設定、透過 MQTT Discovery 匯出到 Home Assistant，以及 Matter 橋接器）。在 CDN 找到從 4.0.12、4.4.0 和 4.5.1 升級的差異套件                                                                                                                                                                                                     | Sonoff 的公開變更記錄有收錄。**4.6.2** 收錄為僅更新應用程式的版本，兩個管道都沒有 ROM 差異套件。尚未找到 4.6.1。                                                                                     |
 | **4.7.0**（2026 年 7 月）                  | eWeLink 使用者意見討論串有提及，**Sonoff 的公開變更記錄未收錄**。涵蓋 Gen1 與 Gen2 面板。使用者回報新增第五代 Basic 繼電器（BASIC-1GS）支援。在 CDN 找到兩款型號從 4.0.12、4.4.0、4.5.1 和 4.6.0 升級的差異套件，另有僅供 120P 從 4.5.3 升級的套件                                                                                                                               | 社群回報子裝置連線問題，部分在重新啟動後恢復，另有回報表示問題持續，均未經驗證。擴大部署前請先在一台面板上驗證。                                                                                     |
 | **4.8.0**（2026 年 8 月）                  | **未找到發行公告或變更記錄**，是在探查 CDN 時發現的版本。eWeLink 工作人員於 2026-07-16 在[開發路線圖討論串](https://forum.ewelink.cc/t/nspanel-pro-roadmap-and-co-created-future/206240)中排定 8 月推出，並確認有一項功能：可透過 eWeLink 應用程式設定自動更新面板。在 CDN 找到兩款型號從 4.0.12、4.4.0、4.5.1、4.6.0 和 4.7.0 升級的差異套件，另有僅供 120P 從 4.5.3 升級的套件 | 其餘變更未知，也未找到意見討論串，因此沒有穩定性方面的回報。請將此版本視為尚未評估。**如果這個版本推出時已預設開啟自動更新，面板可能會在無人操作時更新韌體**，因此在依賴鎖定版本前，請先確認此設定。 |
+| **4.9.x**（`4.9.0` / `4.9.5` / `4.9.6`）   | `com.eWeLinkControlPanel` 新增原生 **BTHome BLE 閘道器**（`BTHomeService` / `BTHomeBleHandler`，使用 Android `BluetoothLeScanner`，經 `127.0.0.1:1884` 橋接），並有 Matter 控制器（`ChipDeviceController`）和升級後的 Termux Zigbee2MQTT（`ember` 適配器，EmberZNet `8.0.2.0` / EZSP v14）                                                                                       | **BLE 共存：** 如果在面板上執行藍牙代理或其他 BLE 掃描器，請停用 `com.eWeLinkControlPanel`，避免其中的 BTHome BLE 掃描器、Matter 控制器和 60 秒週期的 Termux Zigbee 看門狗爭搶 BLE 掃描時隙。        |
 
 :::note
 以上是初代 86P 與 120P 的特性。[NSPanel Pro Gen2 86](/zh-hant/hardware/panels/sonoff/nspanel-pro-gen2-86/)（RK3326-**S**、雙繼電器、EFR32**MG24**）有自己的頁面。Sonoff 對 Gen1 與 Gen2 採用同一套韌體版本編號（4.7.0 涵蓋兩代）。請勿推論兩代的韌體版本分開發行，或認定所有初代的說明都適用於 Gen2。

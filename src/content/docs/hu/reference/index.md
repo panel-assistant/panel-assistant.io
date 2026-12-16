@@ -26,6 +26,9 @@ Ezek az oldalak a panelalkalmazás belső működését mutatják be. Ismertetik
 - [Az eszközprofilok felépítése](/hu/reference/profiles/architecture/) – hogyan keresi ki és egyezteti az alkalmazás a profilokat, majd hogyan aktiválja a kiválasztott profilt.
 - [Közösségi panelprofilok](/hu/reference/profiles/community/) – olyan panelekhez, amelyekhez az alkalmazás nem mellékel profilt.
   - [Echo Show 5 Gen 2 (LineageOS)](/hu/reference/profiles/community/echo-show-5-gen2/)
+  - [JBL Link View (opal)](/hu/reference/profiles/community/jbl-link-view/)
+  - [Lenovo Smart Clock 2 (CD-24502F)](/hu/reference/profiles/community/lenovo-smart-clock-2/)
+  - [Lenovo Smart Display 7, 8 és 10](/hu/reference/profiles/community/lenovo-smart-display/)
   - [Lenovo ThinkSmart View (LineageOS)](/hu/reference/profiles/community/lenovo-thinksmart-view/)
   - [Sunworld YC-SM55P](/hu/reference/profiles/community/sunworld-yc-sm55p/)
 

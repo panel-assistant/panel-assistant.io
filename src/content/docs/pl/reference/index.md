@@ -4,7 +4,7 @@ description: Dokumentacja techniczna aplikacji panelu obejmująca encje Home Ass
 sidebar:
   label: Przegląd
   order: 0
-sourceCommit: 1969c9acf0faa42c05410c5b96af34f9e6b10eb4
+sourceCommit: 814368add00a54ab63d18dfcf97df8e22c2680d7
 ---
 
 Te strony opisują wewnętrzne działanie aplikacji panelu: udostępniane interfejsy, format profilu opisującego każdy model panelu oraz decyzje dotyczące bezpieczeństwa obu tych elementów. Nie potrzebujesz ich do instalacji ani używania Panel Assistant.
@@ -23,6 +23,9 @@ Te strony opisują wewnętrzne działanie aplikacji panelu: udostępniane interf
 - [Architektura profili urządzeń](/pl/reference/profiles/architecture/): jak aplikacja rozpoznaje, dopasowuje i aktywuje profile.
 - [Społecznościowe profile paneli](/pl/reference/profiles/community/): profile paneli, których aplikacja nie zawiera.
   - [Echo Show 5 Gen 2 (LineageOS)](/pl/reference/profiles/community/echo-show-5-gen2/)
+  - [JBL Link View (opal)](/pl/reference/profiles/community/jbl-link-view/)
+  - [Lenovo Smart Clock 2 (CD-24502F)](/pl/reference/profiles/community/lenovo-smart-clock-2/)
+  - [Lenovo Smart Display 7, 8 i 10](/pl/reference/profiles/community/lenovo-smart-display/)
   - [Lenovo ThinkSmart View (LineageOS)](/pl/reference/profiles/community/lenovo-thinksmart-view/)
   - [Sunworld YC-SM55P](/pl/reference/profiles/community/sunworld-yc-sm55p/)
 

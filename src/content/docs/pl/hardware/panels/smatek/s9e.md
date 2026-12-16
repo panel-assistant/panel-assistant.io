@@ -21,7 +21,7 @@ sold_as:
 evidence: [firmware, documented, platform, owners]
 sidebar:
   label: S9E
-sourceCommit: 0e4a4f53bbbf411d2d2bf33d4075cdfe59fa633e
+sourceCommit: db41accf6e7b61442c2e01e028d7caf4ddc77cef
 webview_ships_with: 'Chromium 83 w oprogramowaniu 2024-07; 131 w oprogramowaniu 2025-12'
 webview_can_reach: 'Nie ustalono — sam root i userdebug nie potwierdzają działającego zamiennika'
 ---
@@ -64,7 +64,7 @@ Smatek S9E, Smatek S9, S9E-NZ (bez bramki Zigbee), S9PE, S9PE-NZ (wariant PoE), 
 | Premiera     | Brak pewnej daty; rodzina SoC RK3566 trafiła na rynek dopiero około 2021, co jest najlepszą znalezioną dolną granicą dla panelu ([opis dokumentacji RK3566, CNX Software, grudzień 2020](https://www.cnx-software.com/2020/12/16/rockchip-rk3566-and-rk3568-datasheets-and-features-comparison/)) |
 
 :::danger
-Poniższe operacje sterowania to zapisy **sysfs z root**, a przekaźniki przełączają **obciążenia sieciowe**. Obsługę wdrożono na podstawie zgłoszonych ścieżek, a właściciel zgłosił działanie przekaźników i LED na 1.1.0; ścieżka `st_relay` z 1.0.2 jest **niepotwierdzona**, więc sprawdź ją na swoim S9E, zanim na niej polegniesz.
+Poniższe operacje sterowania to zapisy do **sysfs z uprawnieniami root**, a przekaźniki przełączają **obciążenia zasilane z sieci**. Właściciel zgłosił działanie przekaźników i diod przycisków na 1.1.0. Analiza fabrycznych obrazów potwierdza, że w 1.0.2 i 1.1.0 plik `boot.img` zawiera ten sam sterownik Linux 4.19.232 `st_relay`/`st-relay-timer`, a U-Boot przy włączeniu przywraca stan przekaźników `ralaysave` z `vendor_storage` (`uboot.img`). Działanie na sprzęcie z 1.0.2 pozostaje niezweryfikowane. Sprawdź działanie na swoim S9E, zanim zaczniesz na nim polegać.
 :::
 
 :::tip
@@ -72,7 +72,7 @@ Starszy firmware zawiera **Chromium 83**. Firmware 2025-12 zawiera Chromium 131.
 :::
 
 :::tip
-S9E ma cztery przednie przyciski funkcyjne, ale nie ma udokumentowanej kombinacji zasilania i głośności do odzyskiwania. Nie zarejestrowano na działającym sprzęcie jego tablicy partycji, dostępu root ani odzyskiwania, dlatego nie stosuj do niego bez zmian [przewodnika kopii firmware](/pl/hardware/guides/firmware-backup-and-restore/) dla TPA10 i WF1589T.
+S9E ma cztery przednie przyciski funkcyjne i nie ma udokumentowanej kombinacji zasilania i głośności do przywracania. Zarówno 1.0.2, jak i 1.1.0 włączają sieciowe ADB na porcie TCP 5555 podczas rozruchu. **U-Boot w 1.1.0 usuwa mechanizm odzyskiwania `smatekrepair`/`user_reboot_count` po pięciu przerwanych rozruchach**, obecny w U-Boot w 1.0.2. W 1.1.0 dodano `storage_detection.sh`, który czyści `/data` w trybie odzyskiwania, jeżeli wolne miejsce w `/data` spadnie poniżej 100 MB, a rozruch nie zakończy się w ciągu 180 s. Przed bezpośrednią zmianą partycji przeczytaj [Kopia zapasowa i przywracanie firmware](/pl/hardware/guides/firmware-backup-and-restore/#per-panel-notes).
 :::
 
 ## Wersje firmware
@@ -97,7 +97,7 @@ Oba obrazy mają wersję produktu z prefiksem S9. Dołączony profil używa tego
 Aplikacja udostępnia dwa przekaźniki sieciowe jako `switch.<panel>_relay1` i `switch.<panel>_relay2`, tylko na panelu z klasą sysfs przekaźników.
 
 :::note
-**Nazwa klasy zależy od firmware** (zobacz [Wersje firmware](#wersje-firmware)): `st_relay` w udokumentowanym obrazie 1.0.2 i `strelay` w udokumentowanym obrazie 1.1.0. Aplikacja panelu sprawdza **obie** nazwy. Działanie ścieżki 1.0.2 na żywym sprzęcie pozostaje niezweryfikowane.
+**Nazwa klasy zależy od firmware** (zobacz [Wersje firmware](#wersje-firmware)): `st_relay` w udokumentowanym obrazie 1.0.2 i `strelay` w udokumentowanym obrazie 1.1.0. Analiza fabrycznych obrazów potwierdza, że obie wersje mają ten sam sterownik Linux 4.19.232 `st_relay`/`st-relay-timer` w `boot.img` i że U-Boot przy włączeniu przywraca `ralaysave` z `vendor_storage` (`uboot.img`). Aplikacja panelu sprawdza **obie** nazwy. Działanie ścieżki 1.0.2 na żywym sprzęcie pozostaje niezweryfikowane.
 :::
 
 ```bash

@@ -21,7 +21,7 @@ sold_as:
 evidence: [firmware, documented, platform, owners]
 sidebar:
   label: S9E
-sourceCommit: 0e4a4f53bbbf411d2d2bf33d4075cdfe59fa633e
+sourceCommit: db41accf6e7b61442c2e01e028d7caf4ddc77cef
 webview_ships_with: 'Chromium 83 mit Firmware 2024-07; 131 mit Firmware 2025-12'
 webview_can_reach: 'Nicht festgestellt — Root und userdebug allein belegen keinen funktionierenden Ersatz'
 ---
@@ -64,7 +64,7 @@ Die **Relais schalten Netzspannungslasten** (Root-sysfs, von einem Besitzer unte
 | Veröffentlichung | Nicht sicher datiert; die RK3566-SoC-Familie kam erst ungefähr 2021 auf den Markt, die beste gefundene zeitliche Untergrenze für dieses Panel ([Bericht zum RK3566-Datenblatt, CNX Software, Dezember 2020](https://www.cnx-software.com/2020/12/16/rockchip-rk3566-and-rk3568-datasheets-and-features-comparison/)) |
 
 :::danger
-Die folgenden Steuerungsschnittstellen sind **Root-sysfs**-Schreibzugriffe, und die Relais schalten **Netzspannungslasten**. Die Unterstützung wurde anhand der gemeldeten Pfade implementiert; ein Besitzer meldet funktionierende Relais und Tasten-LEDs unter 1.1.0. Der `st_relay`-Pfad von 1.0.2 ist **unbestätigt**; validiere ihn auf deinem S9E, bevor du dich darauf verlässt.
+Die folgenden Steuerungsschnittstellen schreiben mit **Root-Rechten in sysfs**. Die Relais schalten **Netzspannungslasten**. Ein Besitzer meldet funktionierende Relais und Tasten-LEDs unter 1.1.0. Die Analyse der Werksimages bestätigt, dass 1.0.2 und 1.1.0 denselben Linux-4.19.232-Treiber `st_relay`/`st-relay-timer` in `boot.img` nutzen und U-Boot beim Einschalten den Relaiszustand aus `ralaysave` im `vendor_storage` wiederherstellt (`uboot.img`). Der Betrieb unter 1.0.2 ist am Gerät noch nicht verifiziert. Prüfe ihn auf deinem S9E, bevor du dich darauf verlässt.
 :::
 
 :::tip
@@ -72,7 +72,7 @@ Die ältere Firmware enthält **Chromium 83**. Die Firmware von 2025-12 enthält
 :::
 
 :::tip
-Das S9E hat vier Funktionstasten an der Vorderseite, aber keine dokumentierte Wiederherstellungskombination aus Ein/Aus- und Lautstärketasten. Partitionstabelle, Root-Zugangsweg und Wiederherstellungsverfahren wurden noch nicht an echter Hardware erfasst. Übertrage daher die [Firmware-Sicherungsanleitung](/de/hardware/guides/firmware-backup-and-restore/) für TPA10 und WF1589T nicht unverändert darauf.
+Das S9E hat vier Funktionstasten an der Vorderseite. Eine Kombination aus Ein/Aus- und Lautstärketasten für die Wiederherstellung ist nicht dokumentiert. ADB über das Netzwerk auf TCP-Port 5555 ist unter 1.0.2 und 1.1.0 beim Start aktiv. **U-Boot 1.1.0 entfernt den Wiederherstellungsauslöser `smatekrepair`/`user_reboot_count` nach fünf unterbrochenen Startvorgängen**, der in U-Boot 1.0.2 noch vorhanden ist. In 1.1.0 kommt `storage_detection.sh` hinzu. Das Skript löst im Wiederherstellungsmodus das Löschen von `/data` aus, wenn der freie Speicher auf `/data` unter 100 MB fällt und der Start nicht innerhalb von 180 s abgeschlossen wird. Lies vor Arbeiten an Partitionen [Firmware sichern und wiederherstellen](/de/hardware/guides/firmware-backup-and-restore/#per-panel-notes).
 :::
 
 ## Firmwareversionen
@@ -99,7 +99,7 @@ Beide Images haben eine Produktversion mit dem Präfix S9. Das mitgelieferte Pro
 Die Panel-App stellt die beiden Netzspannungsrelais als `switch.<panel>_relay1` und `switch.<panel>_relay2` bereit, nur auf Panels mit der Relais-sysfs-Klasse.
 
 :::note
-**Der Klassenname hängt von der Firmware ab** (siehe [Firmwareversionen](#firmwareversionen)): `st_relay` im dokumentierten Image 1.0.2 und `strelay` im dokumentierten Image 1.1.0. Die Panel-App prüft **beide** Namen. Der Betrieb des 1.0.2-Wegs auf laufender Hardware bleibt ungeprüft.
+**Der Klassenname hängt von der Firmware ab** (siehe [Firmwareversionen](#firmwareversionen)): `st_relay` im dokumentierten Image 1.0.2 und `strelay` im dokumentierten Image 1.1.0. Die Analyse der Werksimages bestätigt denselben Linux-4.19.232-Treiber `st_relay`/`st-relay-timer` in `boot.img` für beide Versionen. In beiden stellt U-Boot beim Einschalten den Relaiszustand aus `ralaysave` im `vendor_storage` wieder her (`uboot.img`). Die Panel-App prüft **beide** Namen. Der Betrieb unter 1.0.2 ist am Gerät noch nicht verifiziert.
 :::
 
 ```bash

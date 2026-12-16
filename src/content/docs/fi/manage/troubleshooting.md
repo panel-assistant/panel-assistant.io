@@ -17,6 +17,17 @@ Tarkista ensin järjestelmän WebView. Vanhentunut WebView on selvästi yleisin 
 
 Jos WebView on ajan tasalla, kohdassa [Käynnistys ja palautus](/fi/manage/built-in-renderer/#startup-and-recovery) kerrotaan, mitä paneeli tekee, kun kojelauta ei lataudu, ja mistä näet syyn.
 
+<a id="https-and-lets-encrypt-certificate-errors"></a>
+
+## HTTPS- ja Let's Encrypt -varmennevirheet
+
+Jos Home Assistant avautuu tietokoneen selaimessa HTTPS-yhteydellä mutta seinäpaneeli ei luota varmenteeseen, vertaa käänteisen välityspalvelimen lähettämää Let's Encrypt -varmenneketjua paneelin `/diag`-raportin riviin `[tls-trust]`.
+
+- **ISRG Root X1 (`6187b673.0`).** Sisältyy Androidin juurivarmennevarastoon kaikissa seinäpaneeleissa, joiden koko ROM on arkistoitu. Tavalliset Let's Encryptin RSA-ketjut ja X1-juureen päättyvät ECDSA-oletusvarmenteet toimivat näissä paneeleissa sellaisenaan.
+- **ISRG Root X2 (`8794b4e3.0`).** Niistä seinäpaneeleista, joiden koko ROM on arkistoitu, tämä on vain Android 14 -paneelien (esimerkiksi Sunworld P76S01 ja ZHICAI SMT1019) ja Shelly Wall Displayn laiteohjelmiston 2.8.5 ja uudempien versioiden juurivarmennevarastossa. Se puuttuu kaikista muista arkistoiduista Android 8.1-, 9-, 10- ja 11-paneeleista.
+
+Jos Let's Encrypt -varmenteen TLS-tarkistus epäonnistuu paneelissa, josta puuttuu `ISRG Root X2`, vaikka yhteys toimii tietokoneen selaimessa, tarkista lähettääkö käänteinen välityspalvelin pelkän `ISRG Root X2` -juureen päättyvän ECDSA-ketjun ilman `ISRG Root X1` -varmenteen ristiinallekirjoitusta. Määritä käänteinen välityspalvelin tai ACME-asiakas lähettämään oletusvarmenne, jonka ketju päättyy `ISRG Root X1` -juureen. Silloin kaikki paneelit voivat vahvistaa ketjun TLS-tarkistusta heikentämättä.
+
 <a id="the-dashboard-is-slow"></a>
 
 ## Kojelauta on hidas

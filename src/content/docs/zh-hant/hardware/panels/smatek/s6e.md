@@ -32,4 +32,4 @@ Smatek 將搭載 Android 11 的 S6PE-NZ 列為適用於透過乙太網路供電�
 
 ## 擁有者回報
 
-一位擁有者懷疑自己的面板採用 S6E 電路板，並回報在刷入韌體映像檔後，Android 識別字串為 `px30_evb` 和 `s6_android_1.0.2`。另一位 S6E 擁有者回報兩個繼電器接在 `gpio114` 和 `gpio115`。是否能安裝 Panel Assistant，以及能否用它控制繼電器，都尚未驗證。關於這些 Android 識別字串如何可能匹配到 Sonoff 設定檔，請參閱 [T6E 系列頁面](/zh-hant/hardware/panels/tuya/t6e/#panel-assistant-profile)。[刷入映像檔的回報](https://github.com/seaky/nspanel_pro_tools_apk/issues/196#issuecomment-2614483736)、[繼電器回報](https://github.com/seaky/nspanel_pro_tools_apk/issues/95)。
+一位使用者推測其面板採用 S6E 主機板，並報告在刷入韌體映像檔後看到了 Android 識別碼 `px30_evb` 和 `s6_android_1.0.2`。另一位 S6E 使用者報告兩路繼電器線路分別位於 `gpio114` 和 `gpio115`。繼電器控制和 Panel Assistant 安裝仍未驗證。參閱 [T6E 系列頁面](/zh-hant/hardware/panels/tuya/t6e/#panel-assistant-profile)，瞭解目前版本如何因共用 `px30_evb` 識別碼而選用 Sonoff 設定檔、Panel Assistant 1.1 計畫提供的 `smatek-t6e-s6e` 設定檔，以及關於外觀相同的非 Android RK3308 Linux `TPP01-Z` 型號的提醒。[刷入映像檔的報告](https://github.com/seaky/nspanel_pro_tools_apk/issues/196#issuecomment-2614483736)、[繼電器報告](https://github.com/seaky/nspanel_pro_tools_apk/issues/95)。

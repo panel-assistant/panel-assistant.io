@@ -27,6 +27,9 @@ sidebar:
 - [社群面板設定檔](/zh-hant/reference/profiles/community/)：應用程式未隨附的面板設定檔。
   - [Echo Show 5 第 2 代（LineageOS）](/zh-hant/reference/profiles/community/echo-show-5-gen2/)
   - [Lenovo ThinkSmart View（LineageOS）](/zh-hant/reference/profiles/community/lenovo-thinksmart-view/)
+  - [JBL Link View（opal）](/zh-hant/reference/profiles/community/jbl-link-view/)
+  - [Lenovo Smart Clock 2（CD-24502F）](/zh-hant/reference/profiles/community/lenovo-smart-clock-2/)
+  - [Lenovo Smart Display 7、8 和 10](/zh-hant/reference/profiles/community/lenovo-smart-display/)
   - [Sunworld YC-SM55P](/zh-hant/reference/profiles/community/sunworld-yc-sm55p/)
 
 <a id="the-code"></a>

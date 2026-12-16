@@ -15,7 +15,7 @@ evidence: [bench, mostly-open, firmware, documented]
 sidebar:
   label: Wall Display X2i
   order: 4
-sourceCommit: d065bdd77558dea8c6c28cb09dddd98e83118cf7
+sourceCommit: a604a8cfdca999d594084f39aedb89b953bb8edf
 ---
 
 :::danger[Blijf op firmware 2.8.5 of eerder]
@@ -169,7 +169,7 @@ Zie de [Wall Display-familiepagina](/nl/hardware/panels/shelly/) voor de OTA-ein
 
 Ter volledigheid, niet omdat Panel Assistant dit nodig heeft:
 
-- `adb reboot loader` brengt het paneel in Rockchip-loader-modus, waarin de partitietabel goed uitleesbaar is. **Lezingen voorbij de eerste 32 MiB geven stilzwijgend opvuldata terug en melden toch succes**, dus deze route kan geen betrouwbare images van volledige partities maken. Controleer wat je leest in plaats van alleen op een exitstatus te vertrouwen.
+- `adb reboot loader` brengt het paneel in Rockchip Loader-modus, waarin de partitietabel goed uitleesbaar is. **Leesval bij 32 MiB:** vanaf absolute LBA `65536` (`32.0 MiB`) krijg je stilzwijgend `0xCC`-opvulling terug, terwijl de exitcode 0 is. Daardoor wordt `boot` na 7 MiB afgekapt en raken kopieën van `recovery`, `super`, `stback` en `userdata` beschadigd. Deze route kan dus geen betrouwbare images van volledige partities opleveren. Controleer de kenmerkende bytes en schrijf `security` of `trust` nooit van het ene exemplaar naar het andere.
 - Maskrom-modus weigert een niet-ondertekende loader: de boot-ROM dwingt een handtekening af.
 - De bootloader meldt zichzelf als beveiligd en vergrendeld. De community-rootaanpak verandert de actieve bootpartitie en er is geen geverifieerde herstelimage om die partitie op het hier onderzochte exemplaar te herstellen. Panel Assistant gebruikt zo'n wijziging niet.
 

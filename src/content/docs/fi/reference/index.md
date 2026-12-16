@@ -27,6 +27,9 @@ Näillä sivuilla kuvataan paneelisovelluksen toimintaa. Löydät tiedot sen raj
 - [Yhteisön paneeliprofiilit](/fi/reference/profiles/community/) ovat profiileja, joita ei toimiteta sovelluksen mukana.
   - [Echo Show 5 Gen 2 (LineageOS)](/fi/reference/profiles/community/echo-show-5-gen2/)
   - [Lenovo ThinkSmart View (LineageOS)](/fi/reference/profiles/community/lenovo-thinksmart-view/)
+  - [JBL Link View (opal)](/fi/reference/profiles/community/jbl-link-view/)
+  - [Lenovo Smart Clock 2 (CD-24502F)](/fi/reference/profiles/community/lenovo-smart-clock-2/)
+  - [Lenovo Smart Display 7, 8 ja 10](/fi/reference/profiles/community/lenovo-smart-display/)
   - [Sunworld YC-SM55P](/fi/reference/profiles/community/sunworld-yc-sm55p/)
 
 <a id="the-code"></a>

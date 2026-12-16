@@ -21,7 +21,7 @@ sold_as:
 evidence: [firmware, documented, platform, owners]
 sidebar:
   label: S9E
-sourceCommit: 0e4a4f53bbbf411d2d2bf33d4075cdfe59fa633e
+sourceCommit: db41accf6e7b61442c2e01e028d7caf4ddc77cef
 webview_ships_with: 'Chromium 83 en el firmware de 2024-07; 131 en el de 2025-12'
 webview_can_reach: 'No se ha determinado; root y userdebug por sí solos no verifican un sustituto'
 ---
@@ -64,7 +64,7 @@ Los **relés conmutan cargas de red eléctrica** (sysfs root, funcionamiento com
 | Lanzamiento          | Sin fecha segura; RK3566 llegó al mercado hacia 2021, mejor límite inferior encontrado ([datos RK3566, CNX Software, diciembre de 2020](https://www.cnx-software.com/2020/12/16/rockchip-rk3566-and-rk3568-datasheets-and-features-comparison/))                |
 
 :::danger
-Los controles siguientes escriben en **sysfs como root** y los relés conmutan **cargas de red eléctrica**. Se implementaron desde rutas comunicadas y un propietario informa de relés y LED operativos en 1.1.0; `st_relay` de 1.0.2 está **sin confirmar**: valídalo en tu S9E antes de depender de él.
+Los controles siguientes escriben en **sysfs como root** y los relés conmutan **cargas de red eléctrica**. Un propietario informa de que los relés y los LED de los botones funcionan en 1.1.0. La inspección de las imágenes de fábrica confirma que 1.0.2 y 1.1.0 comparten el mismo controlador `st_relay`/`st-relay-timer` de Linux 4.19.232 en `boot.img` y que U-Boot restaura al encender el estado `ralaysave` de `vendor_storage` en `uboot.img`. El funcionamiento de 1.0.2 en hardware real sigue sin verificarse, así que compruébalo en tu S9E antes de depender de él.
 :::
 
 :::tip
@@ -72,7 +72,7 @@ El firmware antiguo incluye **Chromium 83**. El firmware de 2025-12 incluye Chro
 :::
 
 :::tip
-Tiene cuatro botones frontales pero ninguna combinación de recuperación de encendido y volumen documentada. No se han capturado en hardware real particiones, vía root ni recuperación: no apliques sin cambios la [guía de copia de firmware](/es/hardware/guides/firmware-backup-and-restore/) de TPA10 y WF1589T.
+El S9E tiene cuatro botones de función frontales y ninguna combinación documentada de encendido y volumen para la recuperación. ADB por red en el puerto TCP 5555 se activa al arrancar tanto en 1.0.2 como en 1.1.0. **U-Boot en 1.1.0 elimina el mecanismo de recuperación `smatekrepair`/`user_reboot_count` de 5 arranques interrumpidos** (presente en U-Boot de 1.0.2). Además, 1.1.0 añade `storage_detection.sh`, que activa un borrado de `/data` en recuperación si quedan menos de 100 MB libres en `/data` y el arranque no termina en 180 s. Consulta [Copia y restauración del firmware](/es/hardware/guides/firmware-backup-and-restore/#per-panel-notes) antes de trabajar con particiones.
 :::
 
 ## Versiones de firmware
@@ -97,7 +97,7 @@ Ambas imágenes tienen una versión de producto con prefijo S9. El perfil inclui
 La app expone `switch.<panel>_relay1` y `switch.<panel>_relay2` solo si existe la clase sysfs del relé.
 
 :::note
-**El nombre de la clase depende del firmware** ([Versiones de firmware](#versiones-de-firmware)): `st_relay` en la imagen 1.0.2 documentada y `strelay` en la imagen 1.1.0 documentada. La app prueba **ambos** nombres. El funcionamiento de la vía 1.0.2 en hardware real sigue sin verificarse.
+**El nombre de la clase depende del firmware** ([Versiones de firmware](#versiones-de-firmware)): `st_relay` en la imagen 1.0.2 documentada y `strelay` en la imagen 1.1.0 documentada. La inspección de las imágenes de fábrica confirma que ambas versiones comparten el mismo controlador `st_relay`/`st-relay-timer` de Linux 4.19.232 en `boot.img` y que U-Boot restaura al encender el estado `ralaysave` de `vendor_storage` en `uboot.img`. La app prueba **ambos** nombres. El funcionamiento de 1.0.2 en hardware real sigue sin verificarse.
 :::
 
 ```bash

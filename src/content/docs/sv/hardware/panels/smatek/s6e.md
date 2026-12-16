@@ -16,7 +16,7 @@ sold_as:
     name: S6PE-NZ
     note: Android 11 och strömförsörjning via Ethernet
 evidence: [documented]
-sourceCommit: f48cae37b1569e09b02fb20336a54a662dfcbac6
+sourceCommit: 1ddd2df0491776360f321a6752a9b1bf87393b88
 ---
 
 Smatek anger att S6E är en 4-tumspanel med Android 8.1, 2 GB RAM, 8 GB lagringsutrymme, en Tuya Zigbee-gateway och två trådbundna reläer. [Produktsida för Smatek S6E](https://smatek.com/product/4-inch-smart-control-panel-s6e/).
@@ -33,4 +33,4 @@ Smatek anger att S6PE-NZ med Android 11 är avsedd för installationer med strö
 
 ## Ägarrapporter
 
-En ägare misstänkte att panelen använde ett S6E-kort och rapporterade Android-identifierarna `px30_evb` och `s6_android_1.0.2` efter att ha installerat en avbildning av fast programvara. En annan S6E-ägare rapporterar två reläledningar vid `gpio114` och `gpio115`. Varken relästyrning eller installation med Panel Assistant har verifierats. Se [sidan om T6E-familjen](/sv/hardware/panels/tuya/t6e/#panel-assistant-profile) för hur dessa Android-identifierare kan leda till att Sonoff-profilen väljs. [Rapport om installerad avbildning](https://github.com/seaky/nspanel_pro_tools_apk/issues/196#issuecomment-2614483736), [relärapport](https://github.com/seaky/nspanel_pro_tools_apk/issues/95).
+En ägare misstänkte att panelen använde ett S6E-kort och rapporterade Android-identifierarna `px30_evb` och `s6_android_1.0.2` efter att ha installerat en avbildning av fast programvara. En annan S6E-ägare rapporterar två reläledningar vid `gpio114` och `gpio115`. Varken relästyrning eller installation med Panel Assistant har verifierats. Se [sidan om T6E-serien](/sv/hardware/panels/tuya/t6e/#panel-assistant-profile) för att läsa om hur delade Android-identifierare som `px30_evb` kan välja Sonoff-profilen i aktuella utgåvor, om den planerade profilen `smatek-t6e-s6e` i Panel Assistant 1.1 och om till utseendet identiska RK3308-paneler som kör Linux (`TPP01-Z`). [Rapport om installerad avbildning](https://github.com/seaky/nspanel_pro_tools_apk/issues/196#issuecomment-2614483736), [relärapport](https://github.com/seaky/nspanel_pro_tools_apk/issues/95).

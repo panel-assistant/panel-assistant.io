@@ -1,5 +1,5 @@
 ---
-sourceCommit: 1969c9acf0faa42c05410c5b96af34f9e6b10eb4
+sourceCommit: 814368add00a54ab63d18dfcf97df8e22c2680d7
 title: 参考
 description: 面板应用的技术参考，涵盖 Home Assistant 实体、设备配置文件、安全状况及构建方式。
 sidebar:
@@ -24,6 +24,9 @@ sidebar:
 - [社区面板配置文件](/zh-hans/reference/profiles/community/)：应用未内置的面板配置文件。
   - [Echo Show 5 Gen 2 (LineageOS)](/zh-hans/reference/profiles/community/echo-show-5-gen2/)
   - [Lenovo ThinkSmart View (LineageOS)](/zh-hans/reference/profiles/community/lenovo-thinksmart-view/)
+  - [JBL Link View（opal）](/zh-hans/reference/profiles/community/jbl-link-view/)
+  - [Lenovo Smart Clock 2（CD-24502F）](/zh-hans/reference/profiles/community/lenovo-smart-clock-2/)
+  - [Lenovo Smart Display 7、8 和 10](/zh-hans/reference/profiles/community/lenovo-smart-display/)
   - [Sunworld YC-SM55P](/zh-hans/reference/profiles/community/sunworld-yc-sm55p/)
 
 ## 代码

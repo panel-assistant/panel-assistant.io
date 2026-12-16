@@ -16,7 +16,7 @@ sold_as:
     name: S6PE-NZ
     note: 'Android 11 e alimentazione via Ethernet'
 evidence: [documented]
-sourceCommit: 1eade83613e2dddb8cd4b94f16689f0b8a18b9be
+sourceCommit: 1ddd2df0491776360f321a6752a9b1bf87393b88
 ---
 
 Smatek presenta il modello S6E come un pannello da 4 pollici con Android 8.1, 2 GB di RAM, 8 GB di spazio di archiviazione interno, un gateway Zigbee Tuya e due relè cablati. [Scheda dello Smatek S6E](https://smatek.com/product/4-inch-smart-control-panel-s6e/).
@@ -29,4 +29,4 @@ Smatek propone il modello S6PE-NZ con Android 11 per installazioni alimentate vi
 
 ## Segnalazioni dei proprietari
 
-Un proprietario sospettava che il suo pannello usasse una scheda S6E e ha segnalato gli identificatori Android `px30_evb` e `s6_android_1.0.2` dopo aver installato un'immagine del firmware. Un altro proprietario di un S6E indica che le due linee dei relè sono `gpio114` e `gpio115`. Il controllo dei relè e l'installazione con Panel Assistant restano da verificare. La [pagina della famiglia T6E](/it/hardware/panels/tuya/t6e/#profilo-di-panel-assistant) spiega come questi identificatori Android possano far selezionare il profilo Sonoff. [Segnalazione sull'immagine installata](https://github.com/seaky/nspanel_pro_tools_apk/issues/196#issuecomment-2614483736), [segnalazione sui relè](https://github.com/seaky/nspanel_pro_tools_apk/issues/95).
+Un proprietario sospettava che il suo pannello usasse una scheda S6E e ha segnalato gli identificatori Android `px30_evb` e `s6_android_1.0.2` dopo aver installato un'immagine del firmware. Un altro proprietario di un S6E indica che le due linee dei relè sono `gpio114` e `gpio115`. Il controllo dei relè e l'installazione con Panel Assistant restano da verificare. La [pagina della famiglia T6E](/it/hardware/panels/tuya/t6e/#profilo-di-panel-assistant) spiega come l’identificatore Android condiviso `px30_evb` possa far selezionare il profilo Sonoff nelle versioni attuali, quale profilo `smatek-t6e-s6e` è previsto per Panel Assistant 1.1 e come riconoscere i modelli `TPP01-Z` simili nell’aspetto che usano Linux su RK3308 senza Android. [Segnalazione sull'immagine installata](https://github.com/seaky/nspanel_pro_tools_apk/issues/196#issuecomment-2614483736), [segnalazione sui relè](https://github.com/seaky/nspanel_pro_tools_apk/issues/95).

@@ -15,7 +15,7 @@ evidence: [bench, mostly-open, firmware, documented]
 sidebar:
   label: Wall Display X2i
   order: 4
-sourceCommit: d065bdd77558dea8c6c28cb09dddd98e83118cf7
+sourceCommit: a604a8cfdca999d594084f39aedb89b953bb8edf
 ---
 
 :::danger[请停留在固件 2.8.5 或更早版本]
@@ -169,7 +169,7 @@ OTA 端点和固件版本历史见 [Wall Display 系列页面](/zh-hans/hardware
 
 以下内容用于补充说明，Panel Assistant 并不需要这些操作：
 
-- `adb reboot loader` 会让面板进入 Rockchip Loader 模式，在该模式下可正常读取分区表。**读取超过前 32 MiB 的部分会静默返回填充数据，却仍报告成功**，因此无法用此路径获得可信的完整分区镜像。请检查读取内容，不要只相信退出状态。
+- `adb reboot loader` 会将面板重启至 Rockchip Loader 模式，此时可正常读取分区表。**32 MiB 回读陷阱：** 读取绝对 LBA `65536`（`32.0 MiB`）及其之后的扇区时，工具会静默返回填充字节 `0xCC`，却仍返回退出码 0。这会使 `boot` 镜像在 7 MiB 处截断，并损坏 `recovery`、`super`、`stback` 和 `userdata` 的转储，因而无法通过此途径获取可信的完整分区镜像。请验证魔数，勿仅凭退出码判断成功，并且绝不能在设备之间交叉写入 `security` 或 `trust`。
 - Maskrom 模式拒绝未签名的引导程序：引导 ROM 会强制检查签名。
 - 引导程序报告自身安全且已锁定。社区 root 方法会修改正在使用的启动分区，而在实测设备上，没有经过验证、可用于还原该分区的恢复镜像。Panel Assistant 不使用此类修改。
 

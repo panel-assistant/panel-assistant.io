@@ -1,7 +1,7 @@
 ---
 title: Smatek S6E
 description: Hardwareoplysninger om Smatek S6E og varianterne S6EPro-NZ og S6PE-NZ.
-sourceCommit: f48cae37b1569e09b02fb20336a54a662dfcbac6
+sourceCommit: 1ddd2df0491776360f321a6752a9b1bf87393b88
 vendor: Smatek
 model: S6E
 soc: Rockchip PX30
@@ -33,4 +33,4 @@ Smatek angiver, at S6PE-NZ med Android 11 er beregnet til installationer med str
 
 ## Ejernes rapporter
 
-En ejer formodede, at panelet brugte et S6E-printkort, og rapporterede Android-identifikatorerne `px30_evb` og `s6_android_1.0.2` efter at have installeret et firmwareimage. En anden S6E-ejer rapporterer to relælinjer på `gpio114` og `gpio115`. Relæstyring og installation med Panel Assistant er ikke bekræftet. Se [siden om T6E-familien](/da/hardware/panels/tuya/t6e/#panel-assistant-profile) for at læse, hvordan disse Android-identifikatorer kan få Sonoff-profilen valgt. [Rapport efter installation af firmwareimage](https://github.com/seaky/nspanel_pro_tools_apk/issues/196#issuecomment-2614483736), [relærapport](https://github.com/seaky/nspanel_pro_tools_apk/issues/95).
+En ejer formodede, at panelet brugte et S6E-printkort, og rapporterede Android-identifikatorerne `px30_evb` og `s6_android_1.0.2` efter at have installeret et firmwareimage. En anden S6E-ejer rapporterer to relælinjer på `gpio114` og `gpio115`. Relæstyring og installation med Panel Assistant er ikke bekræftet. Se [siden om T6E-familien](/da/hardware/panels/tuya/t6e/#panel-assistant-profile) for at læse, hvordan fælles Android-identifikatorer som `px30_evb` kan få Sonoff-profilen valgt i de aktuelle udgivelser. Siden beskriver også den planlagte `smatek-t6e-s6e`-profil til Panel Assistant 1.1 og advarer om RK3308-baserede `TPP01-Z`-paneler, der ligner Android-modellerne, men kører Linux. [Rapport efter installation af firmwareimage](https://github.com/seaky/nspanel_pro_tools_apk/issues/196#issuecomment-2614483736), [relærapport](https://github.com/seaky/nspanel_pro_tools_apk/issues/95).

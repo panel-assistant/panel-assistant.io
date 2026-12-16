@@ -16,7 +16,7 @@ sold_as:
     name: S6PE-NZ
     note: 'Android 11 і живлення через Ethernet'
 evidence: [documented]
-sourceCommit: 1eade83613e2dddb8cd4b94f16689f0b8a18b9be
+sourceCommit: 1ddd2df0491776360f321a6752a9b1bf87393b88
 ---
 
 Smatek описує S6E як 4-дюймову панель з Android 8.1, 2 ГБ оперативної пам’яті, 8 ГБ сховища, шлюзом Tuya Zigbee і двома дротовими реле. [Сторінка Smatek S6E](https://smatek.com/product/4-inch-smart-control-panel-s6e/).
@@ -29,4 +29,4 @@ S6EPro-NZ — панель на PX30 з Android 11, живленням від е
 
 ## Повідомлення власників
 
-Один із власників припустив, що в його панелі встановлено плату S6E, і повідомив про ідентифікатори Android `px30_evb` та `s6_android_1.0.2` після запису образу прошивки. Інший власник S6E повідомляє про дві лінії керування реле на `gpio114` і `gpio115`. Керування реле й встановлення Panel Assistant залишаються неперевіреними. На [сторінці сімейства T6E](/uk/hardware/panels/tuya/t6e/#%D0%BF%D1%80%D0%BE%D1%84%D1%96%D0%BB%D1%8C-panel-assistant) описано, як ці ідентифікатори Android можуть призвести до вибору профілю Sonoff. [Повідомлення про запис образу](https://github.com/seaky/nspanel_pro_tools_apk/issues/196#issuecomment-2614483736), [повідомлення про реле](https://github.com/seaky/nspanel_pro_tools_apk/issues/95).
+Один із власників припустив, що в його панелі встановлено плату S6E, і повідомив про ідентифікатори Android `px30_evb` та `s6_android_1.0.2` після запису образу прошивки. Інший власник S6E повідомляє про дві лінії керування реле на `gpio114` і `gpio115`. Керування реле й встановлення Panel Assistant залишаються неперевіреними. На [сторінці сімейства T6E](/uk/hardware/panels/tuya/t6e/#%D0%BF%D1%80%D0%BE%D1%84%D1%96%D0%BB%D1%8C-panel-assistant) описано, як спільні ідентифікатори Android `px30_evb` можуть призвести до вибору профілю Sonoff у поточних випусках. Там також наведено відомості про запланований для Panel Assistant 1.1 профіль `smatek-t6e-s6e` і застереження щодо зовні ідентичних панелей `TPP01-Z` з RK3308 і Linux замість Android. [Повідомлення про запис образу](https://github.com/seaky/nspanel_pro_tools_apk/issues/196#issuecomment-2614483736), [повідомлення про реле](https://github.com/seaky/nspanel_pro_tools_apk/issues/95).
