@@ -7,25 +7,27 @@ description: Evidence notes for the community profile covering one contributor's
 This is an import-only community profile based on one contributor's diagnostic report and a vendor firmware image supplied through GitHub [#129](https://github.com/panel-assistant/android/issues/129). It is not bundled, automatically selected or validated by the project.
 :::
 
-The reported panel is sold as a 5.5-inch Sunworld YC-SM55P and uses the Portworld YC-P76S01 board. It runs Android 14 on a Rockchip RK3576S and was rooted by its owner with Magisk. The submitted vendor image confirms the board, display, touch and key hardware without relying only on the running Android system.
+The reported panel is sold as a 5.5-inch Sunworld YC-SM55P and uses the Portworld YC-P76S01 board. It runs Android 14 on a Rockchip RK3576S and was rooted by its owner with Magisk. The submitted vendor image confirms the board, display, touch and key hardware without relying only on the running Android system. The same P76S01 board family also ships in the 8-inch **YC-SM08P** (`P76S01-…-SM08P-…`, also rebranded as Wiren Board "Wall panel 8 inches Portworld", ALLNET "Touch Display Tablet 8 Zoll" and herry-24 "Android Panel 8 Zoll POR-Serie"), which shares the `rk3576s_u` build identity, pure 64-bit `arm64-v8a` userspace, `com.google.android.webview`-only WebView allowlist, and active-low `/sys/ex_ctl/human` motion input.
 
-|                        |                                                                                                                   |
-| ---------------------- | ----------------------------------------------------------------------------------------------------------------- |
-| Profile fingerprint    | model `rk3576s_u`, device `rk3576s_u` and product version `1.0.0`                                                 |
-| SoC                    | Rockchip RK3576S, four Cortex-A72 plus four Cortex-A53 cores                                                      |
-| Android                | Android 14 (API 34), userdebug                                                                                    |
-| Reported firmware      | `P76S01-A14-SM55P-JD9365-720x1280-20260612-V0.01`                                                                 |
-| Inspected vendor image | `P76S01-A14-55P-MIPI-720x1280-20260722-V0.02`                                                                     |
-| Display                | 720×1280, 5.5 inches; logical 240 dpi on the reported panel                                                       |
-| RAM / storage          | 3.8 GB / 62.5 GB on the reported panel                                                                            |
-| Root                   | Owner-installed Magisk; app-accessible Android-style `su` and the ha-paneld root helper were active in the report |
-| Touch / keys           | CHSC capacitive touch and standard Android volume keys                                                            |
-| LED                    | No panel RGB LED. The firmware's eMMC activity LED is not a user-facing panel light and is left alone             |
-| Screen off             | `brightness-zero`; the PWM backlight is confirmed, but a true panel-power route has not been tested               |
+|                        |                                                                                                                                                                       |
+| ---------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Profile fingerprint    | model `rk3576s_u`, device `rk3576s_u` and product version `1.0.0` (bundled `sunworld-p76s01` matches `P76S01-*`)                                                      |
+| Variants               | 5.5-inch `YC-SM55P` (`P76S01-…-55P-…`) and 8-inch `YC-SM08P` (`P76S01-…-SM08P-…`)                                                                                     |
+| SoC                    | Rockchip RK3576S, four Cortex-A72 plus four Cortex-A53 cores                                                                                                          |
+| Android                | Android 14 (API 34), userdebug                                                                                                                                        |
+| Reported firmware      | `P76S01-A14-SM55P-JD9365-720x1280-20260612-V0.01`                                                                                                                     |
+| Inspected vendor image | `P76S01-A14-55P-MIPI-720x1280-20260722-V0.02`                                                                                                                         |
+| Display                | 720×1280, 5.5 inches; logical 240 dpi on the reported panel                                                                                                           |
+| RAM / storage          | 3.8 GB / 62.5 GB on the reported panel                                                                                                                                |
+| Root                   | Owner-installed Magisk; app-accessible Android-style `su` and the ha-paneld root helper were active in the report                                                     |
+| Touch / keys           | CHSC capacitive touch and standard Android volume keys                                                                                                                |
+| Human motion input     | `/sys/ex_ctl/human` (active-low: `"0"` = motion detected, `"1"` = clear; raw reads include trailing `\n\0` NUL bytes that must be trimmed alongside ASCII whitespace) |
+| LED                    | No panel RGB LED. The firmware's eMMC activity LED is not a user-facing panel light and is left alone                                                                 |
+| Screen off             | `brightness-zero`; the PWM backlight is confirmed, but a true panel-power route has not been tested                                                                   |
 
 ## Why it is import-only
 
-The firmware identifies itself as `rk3576s_u` with product version `1.0.0`. Those are generic Rockchip build values rather than a unique retail-product fingerprint, so bundling this profile would risk selecting it on a different P76S01 panel. Manual import keeps that choice with an owner who can confirm the product in front of them.
+The firmware identifies itself as `rk3576s_u` with product version `1.0.0`. Those are generic Rockchip build values rather than a unique retail-product fingerprint, so bundling this profile would risk selecting it on a different P76S01 panel. Manual import keeps that choice with an owner who can confirm the product in front of them. In Panel Assistant 1.1, the bundled `sunworld-p76s01` profile matches the board-specific `P76S01-` build display prefix across both `YC-SM55P` and `YC-SM08P`.
 
 The profile deliberately does not declare a physical display density. The retail listing gives a 5.5-inch diagonal, but the firmware's panel dimensions appear to be generic board data rather than a reliable measurement of the finished product.
 
@@ -33,7 +35,7 @@ The profile deliberately does not declare a physical display density. The retail
 
 The vendor image contains device-tree entries for AHT20 temperature and humidity, EM3071x light and proximity, and a GC2145 camera. Matching entries also appear on the running I2C buses, but a device-tree node does not prove that a component is fitted, exposed to Android or usable by ha-paneld. The reporter says the finished product has no camera or proximity sensor, so this draft declares none of those optional devices.
 
-The firmware also includes Portworld boot-start and human-sensor utilities. They are not disabled by this revision because their purpose and effect on this exact product have not yet been checked.
+The firmware also includes Portworld's `com.portworld.humansensor` (`BodyInductionService`) utility, which polls `/sys/ex_ctl/human` every 2 seconds and puts the screen to sleep 30 seconds after motion clears when `persist.sys.humansensor.switch=true`. Live hardware on `YC-SM08P` confirms `/sys/ex_ctl/human` returns active-low `"0\n\0"` (motion detected) or `"1\n\0"` (clear) with a trailing NUL byte (`0x00`), which Panel Assistant trims alongside ASCII whitespace. Keep `persist.sys.humansensor.switch=false` or disable `com.portworld.humansensor` when Panel Assistant owns screen wake and sleep.
 
 ## First activation
 
