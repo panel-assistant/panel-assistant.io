@@ -536,7 +536,7 @@ test('owner-prepared panels are separated on Choose a panel and Aqara Panel Hub 
   for (const codename of ['checkers', 'cronos', 'crown', 'rook']) {
     assert.match(echoPlain, new RegExp(`\\b${codename}\\b`));
   }
-  assert.match(echoPlain, /1\.1\.0\+[\s\S]{0,140}ro\.product\.system\.device/);
+  assert.match(echoPlain, /Panel Assistant 1\.1[\s\S]{0,140}ro\.product\.system\.device/);
   assert.match(echoPlain, /zero-root posture[\s\S]{0,140}AccessibilityService/i);
   assert.match(
     echoPlain,
@@ -553,7 +553,7 @@ test('owner-prepared panels are separated on Choose a panel and Aqara Panel Hub 
   const communityIndex = plain(content('/reference/profiles/community/'));
   assert.match(communityIndex, /community-amazon-echo-spot-lineageos18\.yaml/);
   assert.match(communityIndex, /linked 1\.0 cronos draft uses brightness-zero/i);
-  assert.match(communityIndex, /1\.1\.0\+[\s\S]{0,140}ro\.product\.system\.device/);
+  assert.match(communityIndex, /Panel Assistant 1\.1[\s\S]{0,140}ro\.product\.system\.device/);
   assert.match(communityIndex, /zero-root posture[\s\S]{0,160}brightness-zero/i);
   assert.match(
     communityIndex,

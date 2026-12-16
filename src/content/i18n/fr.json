@@ -188,7 +188,7 @@
   "hardware.table.region": "Matériel des panneaux et rapports de propriétaires",
   "hardware.table.photo": "Photo",
   "hardware.table.panel": "Panneau",
-  "hardware.table.also_on_this_page": "Également sur cette page : {names}",
+  "hardware.table.also_on_this_page": "Également sur cette page : {names}",
   "hardware.table.field.vendor": "Marque",
   "hardware.table.field.model": "Modèle",
   "hardware.table.field.support": "Prise en charge",

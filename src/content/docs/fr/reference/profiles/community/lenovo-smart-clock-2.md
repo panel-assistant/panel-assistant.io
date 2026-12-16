@@ -36,7 +36,7 @@ Tous les APK, les paquets du moteur de rendu intégré et les utilitaires natifs
 
 ## Paquets du fabricant
 
-Si le propriétaire a choisi Panel Assistant comme lanceur, les paquets d’origine suivants peuvent être désactivés ou bridés sans risque :
+Si le propriétaire a choisi Panel Assistant comme lanceur, les paquets d’origine suivants peuvent être désactivés ou bridés sans risque :
 
 - `com.google.assistant.launcher`
 - `com.google.android.apps.mediashell` (récepteur Cast)
@@ -51,7 +51,7 @@ Conservez `com.google.oem` activé, sauf si vous avez vérifié qu’il est inut
 
 ## Première activation
 
-Suivez la [procédure du catalogue communautaire](/fr/reference/profiles/community/) pour importer `docs/profiles/unofficial/community-lenovo-smart-clock-2.yaml` (dans Panel Assistant 1.1), le valider et l’activer pendant qu’une personne peut voir et toucher le réveil. Après le redémarrage :
+Suivez la [procédure du catalogue communautaire](/fr/reference/profiles/community/) pour importer `docs/profiles/unofficial/community-lenovo-smart-clock-2.yaml` (dans Panel Assistant 1.1), le valider et l’activer pendant qu’une personne peut voir et toucher le réveil. Après le redémarrage :
 
 1. Vérifiez que la page des profils indique `Unofficial Lenovo Smart Clock 2 (CD-24502F)` comme profil actif et que le système ne revient pas au profil générique.
 2. Vérifiez la baisse de luminosité, l’extinction et le réveil depuis l’interface du panneau et depuis Home Assistant.

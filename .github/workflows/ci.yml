@@ -4,6 +4,12 @@ on:
   push:
     branches: [main]
   pull_request:
+    # A pull request that changes only the firmware index or its release notes starts no
+    # run: the monitors open those, merge them at once and request the build of main
+    # themselves, and a run started for a branch that is already merged can only fail.
+    paths-ignore:
+      - tools/firmware-index/*.dat
+      - tools/firmware-index/*-release-notes.json
   workflow_dispatch:
     inputs:
       release_tag:

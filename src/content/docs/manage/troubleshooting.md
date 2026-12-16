@@ -21,9 +21,9 @@ Some of this is the panel and some of it is the dashboard. [Performance](/manage
 
 ## HTTPS and Let's Encrypt certificate errors
 
-If Home Assistant loads over HTTPS in a desktop browser but a wall panel reports an untrusted certificate error, check which Let's Encrypt root chain your reverse proxy serves and compare it with the `[tls-trust]` line in the panel's `/diag` report:
+If Home Assistant loads over HTTPS in a desktop browser but a wall panel reports an untrusted certificate error, check which Let's Encrypt root chain your reverse proxy serves and compare it with the roots below. In Panel Assistant 1.1, the `[tls-trust]` line in the panel's `/diag` report shows which of them the panel trusts.
 
-- **ISRG Root X1 (`6187b673.0`):** present in Android's system CA trust store across all archived full-ROM wall panels. Standard Let's Encrypt RSA chains and default X1-chained ECDSA certificates validate out of the box across the fleet.
+- **ISRG Root X1 (`6187b673.0`):** present in Android's system CA trust store across all archived full-ROM wall panels. Standard Let's Encrypt RSA chains and default X1-chained ECDSA certificates validate out of the box on these panels.
 - **ISRG Root X2 (`8794b4e3.0`):** across the archived full-ROM wall panels, present in the OS trust store only on Android 14 panels (such as Sunworld P76S01 and ZHICAI SMT1019) and Shelly Wall Display firmware 2.8.5 and newer; absent on all other archived Android 8.1, 9, 10, and 11 panels.
 
 When a panel without `ISRG Root X2` fails TLS validation against a Let's Encrypt reverse proxy while desktop browsers succeed, check whether the proxy is serving an ECDSA-only `ISRG Root X2` chain without the `ISRG Root X1` cross-sign. Configure the reverse proxy or ACME client to serve the default `ISRG Root X1`-chained certificate so every panel validates the certificate chain cleanly without weakening TLS verification.

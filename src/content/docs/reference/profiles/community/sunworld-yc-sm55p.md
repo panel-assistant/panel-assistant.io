@@ -11,7 +11,7 @@ The reported panel is sold as a 5.5-inch Sunworld YC-SM55P and uses the Portworl
 
 |                        |                                                                                                                                                                       |
 | ---------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Profile fingerprint    | model `rk3576s_u`, device `rk3576s_u` and product version `1.0.0` (bundled `sunworld-p76s01` matches `P76S01-*`)                                                      |
+| Profile fingerprint    | model `rk3576s_u`, device `rk3576s_u` and product version `1.0.0` (in Panel Assistant 1.1, the bundled `sunworld-p76s01` profile matches `P76S01-*`)                  |
 | Variants               | 5.5-inch `YC-SM55P` (`P76S01-…-55P-…`) and 8-inch `YC-SM08P` (`P76S01-…-SM08P-…`)                                                                                     |
 | SoC                    | Rockchip RK3576S, four Cortex-A72 plus four Cortex-A53 cores                                                                                                          |
 | Android                | Android 14 (API 34), userdebug                                                                                                                                        |
@@ -35,7 +35,7 @@ The profile deliberately does not declare a physical display density. The retail
 
 The vendor image contains device-tree entries for AHT20 temperature and humidity, EM3071x light and proximity, and a GC2145 camera. Matching entries also appear on the running I2C buses, but a device-tree node does not prove that a component is fitted, exposed to Android or usable by ha-paneld. The reporter says the finished product has no camera or proximity sensor, so this draft declares none of those optional devices.
 
-The firmware also includes Portworld's `com.portworld.humansensor` (`BodyInductionService`) utility, which polls `/sys/ex_ctl/human` every 2 seconds and puts the screen to sleep 30 seconds after motion clears when `persist.sys.humansensor.switch=true`. Live hardware on `YC-SM08P` confirms `/sys/ex_ctl/human` returns active-low `"0\n\0"` (motion detected) or `"1\n\0"` (clear) with a trailing NUL byte (`0x00`), which Panel Assistant trims alongside ASCII whitespace. Keep `persist.sys.humansensor.switch=false` or disable `com.portworld.humansensor` when Panel Assistant owns screen wake and sleep.
+The firmware also includes Portworld's `com.portworld.humansensor` (`BodyInductionService`) utility, which polls `/sys/ex_ctl/human` every 2 seconds and puts the screen to sleep 30 seconds after motion clears when `persist.sys.humansensor.switch=true`. Live hardware on `YC-SM08P` confirms `/sys/ex_ctl/human` returns active-low `"0\n\0"` (motion detected) or `"1\n\0"` (clear) with a trailing NUL byte (`0x00`). In Panel Assistant 1.1, the panel app trims that byte alongside ASCII whitespace. Keep `persist.sys.humansensor.switch=false` or disable `com.portworld.humansensor` when Panel Assistant owns screen wake and sleep.
 
 ## First activation
 
