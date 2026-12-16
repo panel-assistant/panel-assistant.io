@@ -1,6 +1,7 @@
 // Checks the built site against what Panel Assistant and the panel app do: run after `npm run build`.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 
@@ -314,20 +315,36 @@ test('find-a-good-panel lists the four verified panels under recorded setup step
 });
 
 test('buttonless rescue guide leads with safety, non-destructive fixes, and vendor recovery routes', () => {
+  const html = content('/hardware/guides/rescue-a-stuck-panel/');
   const t = text('/hardware/guides/rescue-a-stuck-panel/');
   const safety = t.indexOf('Safety and cables first');
   const stage1 = t.indexOf('Stage 1: rescue without wiping');
+  const destructive = t.indexOf(
+    'Removing a broken app or standalone WebView update (deletes that app',
+  );
   const stage2 = t.indexOf('Stage 2: vendor recovery routes');
   assert.ok(
-    safety >= 0 && stage1 > safety && stage2 > stage1,
-    'expected safety -> stage 1 -> stage 2 order',
+    safety >= 0 && stage1 > safety && destructive > stage1 && stage2 > destructive,
+    'expected safety -> stage 1 -> isolated destructive removal -> stage 2 order',
   );
+  const nonDestructive = t.slice(stage1, destructive);
+  assert.doesNotMatch(nonDestructive, /\badb\b[^\n]*\buninstall\b/i);
+  assert.match(nonDestructive, /pm disable-user/);
   assert.match(t, /Switch off the mains breaker/);
   assert.match(t, /Win \+ I/);
   assert.match(t, /5 interrupted power cycles/);
   assert.match(t, /Never wipe or format the updatekey partition/);
   assert.match(t, /Do not factory reset a working Meta Portal/);
   assert.doesNotMatch(t, /\badb root\b|\bsu 0\b|magisk/i);
+  assert.ok(html.includes('adb -s &quot;$TARGET&quot;') || t.includes('adb -s "$TARGET"'));
+
+  const src = readFileSync('src/content/docs/hardware/guides/rescue-a-stuck-panel.md', 'utf8');
+  const blocks = [...src.matchAll(/```bash\n([\s\S]*?)```/g)].map((m) => m[1]);
+  assert.ok(blocks.length >= 3, 'expected at least 3 bash blocks');
+  for (const [i, block] of blocks.entries()) {
+    const check = spawnSync('bash', ['-n'], { input: block, encoding: 'utf8' });
+    assert.equal(check.status, 0, `bash -n failed on block ${i + 1}: ${check.stderr}`);
+  }
 });
 
 test('the active old-app Repair contains the manual route in every locale', () => {
