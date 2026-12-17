@@ -1,0 +1,84 @@
+name: Frontend floor monitor
+run-name: Frontend floor monitor · ${{ github.event_name }}
+
+# Record the browser floor of Home Assistant's modern frontend for each new Core release.
+#
+# Each Core stable release pins one home-assistant-frontend release, whose
+# hass_frontend/index.html decides with its `isModern` test which engines get the
+# modern build. tools/ha-frontend/frontend_floor.py reads that test from the wheel
+# on PyPI (range requests, not the whole wheel) and appends the result to
+# tools/ha-frontend/frontend-floor.json, which the "Modern frontend floor" page
+# renders. It exits red when the newest release yields no floor, so a format change
+# upstream fails here instead of reporting nothing new.
+#
+# On a new release it opens a pull request with the data, merges it and requests
+# the site rebuild, as the firmware discovery jobs do. Nobody reviews the data PR by
+# hand; page prose stays under human review.
+#
+# No secrets required: the PR is opened and merged with the built-in GITHUB_TOKEN.
+
+on:
+  schedule:
+    - cron: '41 12 * * *' # daily, after the firmware jobs
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ha-frontend-floor
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10 # a new release is one manifest and four range requests; a full backfill took under 2 minutes
+    permissions:
+      contents: write # push the update branch
+      pull-requests: write # open and merge the data PR
+      actions: write # request the site rebuild after the merge
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+
+      - name: Read the floor of new Home Assistant releases
+        id: floor
+        run: python tools/ha-frontend/frontend_floor.py update --data tools/ha-frontend/frontend-floor.json --github-output "$GITHUB_OUTPUT"
+
+      # The data PR merges itself, and the pull-request checks of a PR opened with the
+      # built-in token wait for an approval nobody gives. So the checks the site build
+      # runs on this data run here, before the PR exists.
+      - name: Test the updated data
+        if: steps.floor.outputs.found == 'true'
+        run: python -m unittest discover -s tools/ha-frontend -p 'test_*.py'
+
+      - name: Open and merge the data pull request
+        if: steps.floor.outputs.found == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NEW_VERSIONS: ${{ steps.floor.outputs.versions }}
+        run: |
+          # One branch per run: a run that failed before its merge leaves its own branch and
+          # pull request for a person to close, and never collides with the next run.
+          branch="automation/ha-frontend-floor-${GITHUB_RUN_ID}"
+          repo_url="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          msg="data: Home Assistant $NEW_VERSIONS frontend floor"
+          git checkout -q -b "$branch"
+          git add tools/ha-frontend/frontend-floor.json
+          git commit -q -m "$msg"
+          git push -q "$repo_url" "HEAD:$branch"
+          gh pr create --repo "$GITHUB_REPOSITORY" --base main --head "$branch" --title "$msg" \
+            --body "Automated: the browser floor of the frontend that each new Home Assistant Core release pins, read from its isModern test. It merges itself and the site rebuilds."
+          pr="$(gh pr list --repo "$GITHUB_REPOSITORY" --head "$branch" --base main --state open --json number --jq '.[0].number')"
+          gh pr merge "$pr" --repo "$GITHUB_REPOSITORY" --squash
+          git push -q "$repo_url" --delete "$branch"
+          # A merge made with the built-in token starts no push run.
+          gh workflow run ci.yml --repo "$GITHUB_REPOSITORY" --ref main
