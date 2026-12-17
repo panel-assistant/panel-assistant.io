@@ -89,4 +89,9 @@ test('floor page shows the current floor from the monitor data, and the guide li
     readFileSync('dist/hardware/guides/update-the-webview/index.html', 'utf8'),
     /href="\/hardware\/guides\/home-assistant-frontend-floor\/"/,
   );
+  // Panel Assistant's below-floor Repair opens a section that exists on the built page.
+  const topics = JSON.parse(readFileSync('worker/topics.json', 'utf8'));
+  const [path, section] = topics.repair.renderer_below_floor.split('#');
+  assert.equal(path, '/hardware/guides/home-assistant-frontend-floor/');
+  assert.match(readFileSync(`dist${path}index.html`, 'utf8'), new RegExp(`id="${section}"`));
 });
