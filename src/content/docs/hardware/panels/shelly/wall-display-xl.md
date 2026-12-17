@@ -66,7 +66,7 @@ Raw Linux input events do not prove that Android delivers the same keys to Panel
 
 The Android sensor service lists ordinary light and wake-up proximity sensors needing no permission. The owner capture shows active light readings, but does not establish calibrated proximity readings or wake behaviour. The X2i's `/sys/class/st_psensor/psensor_value` raw-sensor file was absent on this XL.
 
-The diagnostic export also lists `/sys/class/strelay/relay1`. Its presence does not establish that an ordinary app can write it or that it switches the XL's relay. The working unprivileged relay route measured on the X2i is specific to that hardware and firmware.
+The diagnostic export also lists `/sys/class/strelay/relay1`. In Panel Assistant 1.1 the XL's profile offers its one relay through that file, with inverted polarity (writing `0` switches it on). The relay appears only when the panel app can read and write the file without root. The relay terminals do nothing while the panel runs on USB power. Nobody has yet confirmed on an XL that the file switches the relay; the unprivileged relay route measured on the X2i is specific to that hardware and firmware.
 
 The original high-CPU report was resolved by the owner: the dashboard was displaying four cameras. A blank dashboard restored about **360% idle out of 400%** across the four cores. That report does not establish a Panel Assistant CPU defect.
 

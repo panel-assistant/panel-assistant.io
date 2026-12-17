@@ -22,7 +22,7 @@ sidebar:
 ---
 
 :::note
-**Untested.** No 1st-generation Portal has been run with Panel Assistant yet. Owners report that both models identify as `aloha`, Meta's Android 9 platform. When a panel reports that device codename, the bundled Meta Portal family profile can match it. Installation and hardware controls still need testing on these models. The [Portal 10" (2nd gen)](/hardware/panels/meta/portal-10-gen2/) uses a different platform.
+**Untested.** No 1st-generation Portal has been run with Panel Assistant yet. Owners report that both models identify as `aloha`, Meta's Android 9 platform. In Panel Assistant 1.1 each model has its own profile, not yet confirmed on a unit: the panel app picks the Portal (1st gen) profile when Android reports hardware `ohana`, and the Portal+ (1st gen) profile when it reports device and hardware `aloha`. A 1st-gen Portal that matches neither gets the Meta Portal family profile. Installation and hardware controls still need testing on these models. The [Portal 10" (2nd gen)](/hardware/panels/meta/portal-10-gen2/) uses a different platform.
 :::
 
 Facebook announced the Portal and the Portal+ together in October 2018 as its first video-calling smart displays. They went on sale in the United States in November at $199 and $349. They share a camera, microphones and privacy controls, and run the same Meta software built on Android. Their screens and sound differ. Sellers often list every generation simply as "Portal", so check the release year and screen before buying.
