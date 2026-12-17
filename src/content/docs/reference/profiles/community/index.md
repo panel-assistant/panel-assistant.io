@@ -25,7 +25,7 @@ Before saving, require the check or preview to report that every predicate in on
 
 In the standalone 1.0 workflow, **Use automatic** returns the panel to bundled matching or Generic.
 
-**Panel Assistant 1.1 development builds with a compatible panel app**
+**Panel Assistant 1.1 with the 1.1 panel app**
 
 1. Make a current full panel backup and retain the exact active and candidate YAML. In Home Assistant, open **All panels** → **Profiles**. Choose the target under **Check on**, paste the inspected YAML into the editor and select **Check**. Apply the same identity, compatibility and input checks before saving.
 2. Select **Save profile** to store an independent profile in the library. If you edit a shared profile instead, saving can update the panels assigned to it.

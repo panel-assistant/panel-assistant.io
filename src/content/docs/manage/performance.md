@@ -71,7 +71,7 @@ Automatic learning cannot prove every dependency of a custom card or dynamic tem
 
 If old learned evidence or manual choices no longer describe the dashboard, use **Reset learned data** on the Entities page. After you confirm, it clears learned membership, pins, exclusions and ignored safety decisions, keeps the known-good active filter and starts a new scan. The filter stays in place as the fallback while the candidate is rebuilt.
 
-In Panel Assistant 1.1 integration development builds that offer **All panels → Entity filter**, use it to review dashboard findings and save choices on the server. Saving a choice there does not apply it to a panel’s active filter.
+In Panel Assistant 1.1, use **All panels → Entity filter** to review dashboard findings and save choices on the server. Saving a choice there does not apply it to a panel’s active filter.
 
 ### 2. Lighten the dashboard itself
 

@@ -36,7 +36,7 @@ Note the ordering in step 4: the HTTP response is returned _before_ the restart,
 
 The panel app keeps local management available during profile failure. When no installed panel-specific profile can run, ha-paneld normally resolves the bundled `generic.yaml` fallback. If that bundled fallback is itself missing or corrupt, a capability-empty emergency contract keeps local management available without inventing hardware support.
 
-In the compatible Panel Assistant 1.1 development stack, Home Assistant holds the managed profile library. **Check** previews unsaved YAML on a selected panel. **Save profile** stores a library revision and can advance the revision followed by assigned panels. A panel override takes precedence over a shared type default. Delivery still goes through the panel's validation and restart-bound activation. **Recovery** is separate from the library, and a central assignment or default policy can override or prevent a recovery action.
+In Panel Assistant 1.1, with the 1.1 panel app, Home Assistant holds the managed profile library. **Check** previews unsaved YAML on a selected panel. **Save profile** stores a library revision and can advance the revision followed by assigned panels. A panel override takes precedence over a shared type default. Delivery still goes through the panel's validation and restart-bound activation. **Recovery** is separate from the library, and a central assignment or default policy can override or prevent a recovery action.
 
 ## Sources and immutability
 
@@ -85,7 +85,7 @@ The draft deliberately contains unknown/TODO values. Its purpose is to give a co
 
 ## Schema and compatibility
 
-The profile schema descriptor and driver catalogue are runtime-owned, typed contracts used for validation. The standalone 1.0 **Profile** page exposes this information. In the 1.1 development editor, the selected panel supplies its schema and validates the YAML. Normal unknown fields fail validation, required driver and recipe IDs must exist in the running core, and schema 2 is the sole accepted document format. Stored schema-1 panel revisions can still be identified, exported and deleted, but cannot activate or serve as rollback targets.
+The profile schema descriptor and driver catalogue are runtime-owned, typed contracts used for validation. The standalone 1.0 **Profile** page exposes this information. In the Panel Assistant 1.1 editor, the selected panel supplies its schema and validates the YAML. Normal unknown fields fail validation, required driver and recipe IDs must exist in the running core, and schema 2 is the sole accepted document format. Stored schema-1 panel revisions can still be identified, exported and deleted, but cannot activate or serve as rollback targets.
 
 The profile's own content version is independent of the document schema. Installed profiles are revalidated after an app update, and an incompatible local revision cannot replace a healthy active profile.
 

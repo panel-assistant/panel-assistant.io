@@ -110,7 +110,7 @@ echo 1 > /sys/class/st_relay/relay1
 
 ## Buttons: `F1` to `F4` through the root helper
 
-With the bundled experimental S9E profile in panel app 1.0.8 and the 1.1 development app, the root helper reads the four keys through evdev. Home Assistant receives `KEYCODE_F1` to `KEYCODE_F4` on `event.<panel>_button`, with a corresponding `_RELEASED` event when each key is released. The profile grabs the keys to avoid reporting each press twice through Android accessibility.
+From panel app 1.0.8, with the bundled experimental S9E profile, the root helper reads the four keys through evdev. Home Assistant receives `KEYCODE_F1` to `KEYCODE_F4` on `event.<panel>_button`, with a corresponding `_RELEASED` event when each key is released. The profile grabs the keys to avoid reporting each press twice through Android accessibility.
 
 ## LED: per-button GPIO backlight
 

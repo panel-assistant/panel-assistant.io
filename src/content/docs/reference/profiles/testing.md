@@ -9,15 +9,15 @@ A valid YAML file is not yet a verified hardware profile. Validation proves the 
 
 Keep someone physically able to see and touch the panel whenever a candidate affects screen power, input capture, LEDs, relays, launchers, packages or privileged hardware. Do not reboot, uninstall or flash a remote panel as part of profile testing. Do not reboot a remote PIN-locked panel: Android file-based encryption may prevent ha-paneld from starting before unlock.
 
-Confirm that the current active revision is healthy and verify the recovery target before staging a change. In the released panel app 1.0, use the standalone **Profile** page. With the compatible Panel Assistant 1.1 development stack, open **All panels** → **Profiles**, choose the panel under **Panel tools**, then open **Recovery**. Export or retain exact YAML for both the active revision and the new candidate. Make sure the panel remains reachable through the local management UI and that a normal dashboard is configured before testing screen behaviour.
+Confirm that the current active revision is healthy and verify the recovery target before staging a change. In the released panel app 1.0, use the standalone **Profile** page. In Panel Assistant 1.1, with the 1.1 panel app, open **All panels** → **Profiles**, choose the panel under **Panel tools**, then open **Recovery**. Export or retain exact YAML for both the active revision and the new candidate. Make sure the panel remains reachable through the local management UI and that a normal dashboard is configured before testing screen behaviour.
 
 ## Staged test sequence
 
 ### Stage 1: identity and matching only
 
-Start with metadata, requirements and exact match rules, leaving optional hardware absent. In the 1.0 **Profile** page, import and validate without activating. In the 1.1 development editor, choose the target under **Check on** and select **Check** to validate and compare the unsaved YAML on that panel. Check that the intended fingerprint matches and close near-misses do not, especially panels sharing a Rockchip reference model. When one profile also has a broad fallback, give that group a lower branch priority and test a cross-profile collision where another product's exact rule must win.
+Start with metadata, requirements and exact match rules, leaving optional hardware absent. In the 1.0 **Profile** page, import and validate without activating. In the Panel Assistant 1.1 editor, choose the target under **Check on** and select **Check** to validate and compare the unsaved YAML on that panel. Check that the intended fingerprint matches and close near-misses do not, especially panels sharing a Rockchip reference model. When one profile also has a broad fallback, give that group a lower branch priority and test a cross-profile collision where another product's exact rule must win.
 
-Activate this minimal revision first. In 1.0, save an inactive local revision before activating it. In the managed 1.1 development workflow, save an independent profile before assigning it to the test panel. Saving changes to a shared profile can update its followers. Confirm that the service returns, the intended revision is running, Generic-safe capabilities still work, and rollback returns to the prior revision. Check the effective central assignment or default before relying on a managed panel staying on its recovered revision.
+Activate this minimal revision first. In 1.0, save an inactive local revision before activating it. In the managed Panel Assistant 1.1 workflow, save an independent profile before assigning it to the test panel. Saving changes to a shared profile can update its followers. Confirm that the service returns, the intended revision is running, Generic-safe capabilities still work, and rollback returns to the prior revision. Check the effective central assignment or default before relying on a managed panel staying on its recovered revision.
 
 ### Stage 2: standard Android capabilities
 
@@ -45,7 +45,7 @@ A root/helper-backed driver must remain bounded to its compiled operation and va
 
 Restart ha-paneld through the profile activation flow, then test an ordinary device reboot only on attended hardware where reboot is otherwise safe. Confirm that the selected revision returns, authority loss is reported rather than guessed away, and the management UI survives a failed driver probe.
 
-Preview a deliberately invalid or incompatible candidate and confirm that it cannot activate through the normal workflow. A 1.0 native validation preview must succeed before **Save revision**. In the 1.1 development editor, use **Check** on the target before saving or assigning. In a development test seam, also exercise an already-installed revision becoming incompatible after a core upgrade and confirm automatic rollback to last-known-good. Verify that changing capabilities removes stale Home Assistant discovery entities as well as adding new ones.
+Preview a deliberately invalid or incompatible candidate and confirm that it cannot activate through the normal workflow. A 1.0 native validation preview must succeed before **Save revision**. In the Panel Assistant 1.1 editor, use **Check** on the target before saving or assigning. In a development test seam, also exercise an already-installed revision becoming incompatible after a core upgrade and confirm automatic rollback to last-known-good. Verify that changing capabilities removes stale Home Assistant discovery entities as well as adding new ones.
 
 ## What to record
 
@@ -83,7 +83,7 @@ Validation confirms the declaration and parameters, not the physical hardware. C
 
 ### Activation returns pending and the page disconnects
 
-A temporary disconnect is expected while the service restarts. The released 1.0 **Profile** page polls health and the catalogue. Reconnect to the same panel and confirm whether the candidate became active, remained pending briefly, or was auto-rolled-back. In the 1.1 development editor, check the reported running version after the panel reconnects. A saved assignment alone does not confirm activation.
+A temporary disconnect is expected while the service restarts. The released 1.0 **Profile** page polls health and the catalogue. Reconnect to the same panel and confirm whether the candidate became active, remained pending briefly, or was auto-rolled-back. In the Panel Assistant 1.1 editor, check the reported running version after the panel reconnects. A saved assignment alone does not confirm activation.
 
 ### The candidate auto-rolled-back
 
@@ -91,7 +91,7 @@ Keep the last-known-good revision active. On a centrally managed panel, check wh
 
 ### A save preview or activation is stale
 
-In the 1.0 **Profile** page, validate the unchanged YAML again if the preview is stale, then retry **Save revision**. The native save uses a short-lived, one-use token bound to the exact YAML bytes. If activation reports a stale catalogue revision, refresh the catalogue, compare again and retry activation of the exact revision you inspected. In the 1.1 development editor, if someone else advanced the shared revision, reload it and compare again, or use **Edit a copy** to keep your draft independently.
+In the 1.0 **Profile** page, validate the unchanged YAML again if the preview is stale, then retry **Save revision**. The native save uses a short-lived, one-use token bound to the exact YAML bytes. If activation reports a stale catalogue revision, refresh the catalogue, compare again and retry activation of the exact revision you inspected. In the Panel Assistant 1.1 editor, if someone else advanced the shared revision, reload it and compare again, or use **Edit a copy** to keep your draft independently.
 
 ### The local profile catalogue is full
 

@@ -3,7 +3,7 @@ title: Profile format and compatibility
 description: An annotated overview of schema-2 panel profiles, with the validation, matching and compatibility rules the panel app enforces.
 ---
 
-Runtime panel profiles are YAML documents with a closed, versioned schema. This page is an annotated overview. The running panel app owns the machine-readable authoring descriptor and driver catalogue. On released panel app 1.0, use the standalone **Profile** page. With the compatible Panel Assistant 1.1 development stack, choose a panel under **Check on** in **All panels** → **Profiles**. The editor uses that panel’s schema and **Check** validates on that panel.
+Runtime panel profiles are YAML documents with a closed, versioned schema. This page is an annotated overview. The running panel app owns the machine-readable authoring descriptor and driver catalogue. On released panel app 1.0, use the standalone **Profile** page. In Panel Assistant 1.1, with the 1.1 panel app, choose a panel under **Check on** in **All panels** → **Profiles**. The editor uses that panel’s schema and **Check** validates on that panel.
 
 ## Document model
 

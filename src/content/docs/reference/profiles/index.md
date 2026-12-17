@@ -37,7 +37,7 @@ You need a profile-capable ha-paneld installation and a web browser. You do not 
 7. Follow the [testing checklist](/reference/profiles/testing/). Keep someone physically present for changes to screen, input, LED, relay, package or other privileged behaviour. **Activate** requires confirmation of the exact revision and restarts the panel app.
 8. After restart, confirm the expected active revision, capabilities and Home Assistant entities, and test **Rollback**. A failed activation can return the panel to its last-known-good revision.
 
-**Panel Assistant 1.1 development builds with a compatible panel app:** open **All panels** → **Profiles** in Home Assistant. The compatible 1.1 panel app directs older integrations to guidance in the embedded page.
+**Panel Assistant 1.1 with the 1.1 panel app:** open **All panels** → **Profiles** in Home Assistant. The compatible 1.1 panel app directs older integrations to guidance in the embedded page.
 
 1. Paste the YAML into the editor. Under **Check on**, choose the target panel, then select **Check**. Review the panel's validation and comparison before saving. This check leaves both the library and the running panel unchanged.
 2. Select **Save profile** to store the revision in Home Assistant. A new independent profile needs an assignment before a panel uses it. Saving an update to a shared profile can update its assigned panels automatically, including offline panels when they reconnect.
@@ -49,7 +49,7 @@ Keep the exported YAML as the exchangeable source, along with its provenance and
 
 The [`minimal-community.yaml`](https://github.com/panel-assistant/android/blob/main/docs/profiles/examples/minimal-community.yaml) example uses the public profile schema. It is teaching material, not a claim that the fictional hardware exists. It is a conservative, standard-Android starting point that enables no vendor protocol, root/helper path, relay, evdev input, update artifact, package desired state or provisioning recipe.
 
-Change the ID, provenance, exact fingerprint, tested firmware and limitations before checking it on a real panel. For testing, save as an inactive revision in the 1.0 **Profile** page or an independent profile in the 1.1 development **Profiles** editor. A match alone does not assign a community profile.
+Change the ID, provenance, exact fingerprint, tested firmware and limitations before checking it on a real panel. For testing, save as an inactive revision in the 1.0 **Profile** page or an independent profile in the Panel Assistant 1.1 **Profiles** editor. A match alone does not assign a community profile.
 
 For complete production examples, export one of the immutable bundled profiles from a running panel, or read the [bundled YAML files](https://github.com/panel-assistant/android/tree/main/app/src/main/assets/device-profiles). Those profiles exercise the same schema but may select privileged compiled drivers and core-owned artifacts that should not be copied without hardware evidence.
 
@@ -120,7 +120,7 @@ Do not recommend rooting a device that was supplied unrooted merely to satisfy a
 
 Profile content versions and document schema versions solve different problems. Increment the profile version when the hardware knowledge or behaviour changes. The schema version changes only when ha-paneld changes the document language.
 
-Before saving an update, compare it with the active revision and read the compatibility report. For a shared profile in the 1.1 development editor, check the change before saving because assigned panels can follow the new revision automatically. A ha-paneld update revalidates installed profiles before use. A file that requires a newer core, an unavailable driver or an unsupported future schema cannot become active.
+Before saving an update, compare it with the active revision and read the compatibility report. For a shared profile in the Panel Assistant 1.1 editor, check the change before saving because assigned panels can follow the new revision automatically. A ha-paneld update revalidates installed profiles before use. A file that requires a newer core, an unavailable driver or an unsupported future schema cannot become active.
 
 Treat a change to matching, a privileged driver, a path, firmware variant, package desired state, recipe selection or core-owned update artifact as behaviourally significant even when the YAML diff is small. Repeat the relevant testing stages and bump the profile version.
 

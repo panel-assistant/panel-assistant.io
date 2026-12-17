@@ -45,6 +45,6 @@ Follow the [community catalogue procedure](/reference/profiles/community/) for y
 2. Check brightness, screen off and touch wake from both the panel UI and Home Assistant.
 3. Check the volume keys, audio playback and microphone if the retail unit includes one.
 4. Record whether ambient light, proximity, temperature, humidity or camera data is physically available. A device entry on the I2C bus does not establish that it is fitted.
-5. While someone is still at the panel, verify and test recovery before relying on the profile unattended. In the released panel app 1.0, use **Rollback** on the **Profile** tab when available. In Panel Assistant 1.1 development builds with a compatible panel app, choose the test panel under **Panel tools** and check **Recovery**. A central assignment or default profile policy can override or prevent recovery.
+5. While someone is still at the panel, verify and test recovery before relying on the profile unattended. In the released panel app 1.0, use **Rollback** on the **Profile** tab when available. In Panel Assistant 1.1 with the 1.1 panel app, choose the test panel under **Panel tools** and check **Recovery**. A central assignment or default profile policy can override or prevent recovery.
 
 Add a firmware build to `tested_firmware` only after testing the exact revision on that build and recording the outcome. Declare an optional device only when a live test confirms that it is fitted and usable.
