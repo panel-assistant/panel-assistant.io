@@ -14,6 +14,7 @@ const engines = [
   ['chromium', 'Chromium and Android WebView'],
   ['edge', 'Edge'],
   ['opera', 'Opera'],
+  ['samsung', 'Samsung Internet'],
   ['firefox', 'Firefox and GeckoView'],
   ['safari', 'Safari on a Mac, iPad desktop websites'],
   ['ios', 'iPhone, iPad mobile websites'],
@@ -21,6 +22,12 @@ const engines = [
 const frontends = data.frontends as Record<string, Frontend>;
 const releases = [...data.core].reverse();
 if (!releases.length) throw new Error('frontend-floor.json lists no Home Assistant release');
+// Every engine the monitor measures is shown, so no floor change can hide inside a row.
+for (const [name, frontend] of Object.entries(frontends)) {
+  const missing = Object.keys(frontend.modern).filter((e) => !engines.some(([k]) => k === e));
+  if (missing.length)
+    throw new Error(`frontend-floor.json: frontend ${name} measures ${missing} with no column`);
+}
 for (const { core, frontend } of releases) {
   if (!frontends[frontend]?.modern?.chromium)
     throw new Error(`frontend-floor.json: Home Assistant ${core} has no Chromium floor`);
