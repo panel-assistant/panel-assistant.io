@@ -46,6 +46,12 @@ class ParseFloor(unittest.TestCase):
         with self.assertRaises(ff.FloorError):
             ff.parse_floor(html)
 
+    def test_an_extra_condition_it_cannot_read_is_refused(self):
+        html = fixture("20261125.5").replace('"findLast"in Array.prototype', '"findLast"in Array.prototype&&false')
+        self.assertIn("&&false", html)
+        with self.assertRaises(ff.FloorError):
+            ff.parse_floor(html)
+
     def test_a_test_with_a_gap_above_the_floor_is_refused(self):
         html = (
             "<script>isModern=/Chrom(ium|e)\\/(12\\d|14\\d)\\.|Firefox\\/(13\\d)\\./"

@@ -113,6 +113,8 @@ def parse_floor(html):
         if found is None and engine in REQUIRED_ENGINES:
             raise FloorError(f"the isModern test admits no {engine} version")
         floor[engine] = f"{found[0]}.{found[1]}" if isinstance(found, tuple) else found
+    if re.sub(r"&&", "", FEATURE.sub("", tail)).strip():
+        raise FloorError(f"the isModern test has a condition this tool cannot read: {tail}")
     return {"modern": floor, "requires": FEATURE.findall(tail), "expression": expression}
 
 
