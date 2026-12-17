@@ -71,9 +71,13 @@ test('floor page shows the current floor from the monitor data, and the guide li
       `Home Assistant ${core.replaceAll('.', '\\.')} gives the modern build to Chromium and Android WebView ${chromium} or newer, Firefox and GeckoView ${firefox} or newer`,
     ),
   );
-  assert.match(page, /2026\.9\.0 129 130 /); // the history row where the 2026.9 jump began
+  assert.match(page, /2026\.9\.0 129 129 114 130 /); // the history row where the 2026.9 jump began
+  // Edge 131 kept the modern build in 2026.11.2 and lost it in 2026.11.3, under one Chromium floor.
+  assert.match(page, /2026\.11\.2 132 131 115 /);
+  assert.match(page, /2026\.11\.3( to [\d.]+)? 132 132 115 /);
   // Their own version tokens alone would mislead: their Chrome token also qualifies them.
-  assert.match(page, /Edge, Opera and Samsung Internet[^.]*Chromium column[^.]*own version/);
+  assert.match(page, /Edge and Opera[^.]*own version reaches their column[^.]*Chromium column/);
+  assert.match(page, /Samsung Internet[^.]*Chromium column/);
   assert.match(page, /iPad desktop websites/);
   assert.match(
     readFileSync('dist/hardware/guides/update-the-webview/index.html', 'utf8'),
