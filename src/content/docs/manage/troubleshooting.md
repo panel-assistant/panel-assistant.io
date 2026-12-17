@@ -58,6 +58,10 @@ If some entities appear and others do not, that is usually the hardware profile 
 
 Most wall panels have no physical Volume or Power buttons, so standard Android recovery advice does not apply. [Rescue a stuck panel](/hardware/guides/rescue-a-stuck-panel/) starts with electrical safety and non-destructive fixes before listing each panel's vendor recovery route.
 
+## The panel's clock or timezone is wrong
+
+In Panel Assistant 1.1, with the 1.1 panel app, **Use Home Assistant time and timezone** is on by default. Every five minutes the panel checks Home Assistant's time over its existing connection and applies time and timezone changes where the panel allows it. A large clock error or a timezone mismatch that it cannot fix shows a warning. Android's automatic time settings and any NTP server you set are kept. Turn the setting off to leave timekeeping to Android. A clock that is so far out that the panel cannot make a secure connection may need correcting by hand.
+
 ## Something else
 
 If the answer is not on this site or in the reference documentation it links to, ask in the [integration issues](https://github.com/panel-assistant/ha-integration/issues) or, for anything about the panel app itself, the [ha-paneld issues](https://github.com/panel-assistant/android/issues). Include the panel model, the version from the panel's device page and the diagnostics download, because those three are what any answer will start from. The diagnostics are already redacted, but read them through before you post them in public and remove anything left that identifies your panel, your network or your Home Assistant setup.

@@ -27,3 +27,9 @@ Both entities stay unavailable while there is not enough evidence or the sensor 
 **Wake on wave** uses the hand approach or wave pattern validated by the sensor profile or guided setup. A single-hand pattern triggers as the hand approaches; a double-wave pattern checks the paired movements before waking. Setup and short idle jitter do not generate wake requests.
 
 It needs a live proximity source and a learned model that is ready. The source can be an ordinary Android sensor or a route chosen by the hardware profile. The panel's web interface and diagnostics show the route actually in use and whether it is ready; a profile declaring a sensor does not by itself make one available.
+
+## Screen sleep
+
+With **Auto-sleep** on, the panel turns its screen off when nobody is around. **Presence** chooses how it tells: **Automatic** learns the proximity sensor from your touches, **Home Assistant device** uses presence devices in the panel's area, **Manual** uses the readings from guided setup, and **Hybrid** starts from those readings and keeps learning. Touching the screen always counts as someone being there. When Presence is **Off**, or **Home Assistant device** has no usable device, the screen goes off after **Touch inactivity delay** (30 seconds by default) without a touch.
+
+In Panel Assistant 1.1, with the 1.1 panel app, **Room lights count as presence** (off by default) treats a counted light that is on as someone being there, in every Presence mode. Counted lights are the lights in the panel's area, or the lights you choose. A counted light turning on wakes the screen. When every counted light is off and nothing else sees anyone, the screen goes off, but not within the touch delay of the last touch. It has no effect while Auto-sleep is off. In Panel Assistant 1.1 the touch delay is also a Touch inactivity delay number entity on the panel's device in Home Assistant, created disabled.

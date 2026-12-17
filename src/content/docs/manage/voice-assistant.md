@@ -26,7 +26,7 @@ The panel ships with four wake words: **Okay Nabu**, **Hey Jarvis**, **Hey Mycro
 
 You can also change the active wake words from Home Assistant itself: the Assist entity's own settings, under **Settings > Voice assistants** or on the panel's device page, show the same list and write changes back to the panel. Which pipeline each wake word uses is set on the panel's Configure page.
 
-Wake word detection itself runs on the panel, not in the cloud or on your Home Assistant server. The panel only starts sending audio to Home Assistant once it hears a wake word, and only for as long as speech-to-text is still receiving your command; it stops sending as soon as Home Assistant reports the command has ended.
+Wake word detection itself runs on the panel, not in the cloud or on your Home Assistant server. The panel only starts sending audio to Home Assistant once it hears a wake word, and only for as long as speech-to-text is still receiving your command; it stops sending as soon as Home Assistant reports the command has ended. The one exception is **Keep wake clips**: while it is on, the panel also sends the 3 seconds of sound before each wake that starts a conversation, so you can hear what set it off (see [Wake clips](#wake-clips)).
 
 Want a wake word that is not in this list? See [custom wake words](/manage/custom-wake-words/).
 
@@ -36,9 +36,15 @@ A short chime and a ripple mark the moment the panel hears a wake word. While it
 
 If the pipeline's conversation agent asks a follow-up question, the panel starts listening again on its own, without needing the wake word repeated.
 
+In Panel Assistant 1.1, when Home Assistant streams the spoken reply, the panel can start speaking as soon as the first audio arrives instead of waiting for the whole reply. If the agent asks a follow-up question, the panel listens again once the reply has finished.
+
 ## Announcements and starting a conversation
 
-Once the voice assistant is on, `assist_satellite.announce` speaks a message on the panel from any automation or script, optionally preceded by a short chime. `assist_satellite.start_conversation` speaks a prompt and then listens for the reply; Home Assistant only allows this with a conversation agent that supports starting a conversation itself, which the built-in Home Assistant agent does not. Both services need the voice assistant turned on; see [Text-to-speech](/manage/text-to-speech/#play-an-announcement-with-the-voice-assistant-on) for the simpler REST alternative on panels without a microphone.
+Once the voice assistant is on, `assist_satellite.announce` speaks a message on the panel from any automation or script, optionally preceded by a short chime. `assist_satellite.start_conversation` speaks a prompt and then listens for the reply; Home Assistant only allows this with a conversation agent that supports starting a conversation itself, which the built-in Home Assistant agent does not. Both services need the voice assistant turned on; on a panel without a microphone, or with the voice assistant off, use the panel's media player with any text-to-speech voice; see [Text-to-speech](/manage/text-to-speech/#use-a-text-to-speech-voice).
+
+## Other players in the room
+
+In Panel Assistant 1.1, the panel's options in Home Assistant have a **Voice** step with **Lower other players in this area while the panel listens**, which is on by default. Media players from any integration that are playing in the panel's area are turned down or muted for the conversation, then put back. Only the panel that won the wake word turns the room down.
 
 ## Several assistants in one room
 
@@ -46,7 +52,7 @@ If two devices report the same wake word to Assist on the same Home Assistant in
 
 ## The dashboard's own Assist button
 
-From app 1.1.0, tapping Home Assistant's own Assist button can start the panel's voice assistant over HTTP or HTTPS when **Voice assistant** is on and the microphone is usable. If the panel does not offer native Assist, Home Assistant opens its own Assist dialog.
+From panel app 1.1, tapping Home Assistant's own Assist button can start the panel's voice assistant over HTTP or HTTPS when **Voice assistant** is on and the microphone is usable. If the panel does not offer native Assist, Home Assistant opens its own Assist dialog.
 
 Browser recording requires Home Assistant to load over HTTPS. Only pages from Home Assistant's own origin can use the microphone, so sites from other origins cannot record even when embedded in the dashboard. While a page records, the wake word pauses and resumes when recording ends.
 
@@ -59,6 +65,18 @@ The Voice card has a few tuning options beyond the wake word list:
 - **Wake sensitivity:** Low, Normal or High. High lowers the wake word model's threshold, so the panel wakes more readily but is also more likely to wake on a false match; Low asks for a clearer match before waking.
 - **Microphone gain (dB):** amplifies only the audio sent to Home Assistant for transcription, never the audio the wake word listener itself analyses. Raise it if the wake word reliably triggers but commands spoken from across the room are missed or misheard.
 - **Audio source:** the Android audio source used to capture the microphone. Leave this at its default (`voice_recognition`) unless you have been told otherwise.
+
+Panel Assistant 1.1 and the 1.1 panel app add these settings to the Voice card:
+
+- **Microphone mute:** stops all listening on the panel: the wake word, Assist, the camera's room audio and dashboard pages. A call on a dashboard, such as an intercom card, stays connected but sends only silence, so Android may still show the microphone in use. It is also a switch on the panel's device in Home Assistant, so an automation can mute a panel. Android's own microphone mute, where a panel has one, is separate.
+- **Room noise sensor** (off by default): reports how loud the room is to Home Assistant as a Room noise level sensor, in decibels above the panel's own quiet level. Only the number leaves the panel; no sound is recorded or sent. When the voice assistant is off, turning this on opens the microphone for the measurement alone.
+- **Adaptive voice volume** (off by default): uses the room noise reading to speak replies and announcements more softly in a quiet room, rising to the panel volume in a noisy one. It needs the room noise sensor on. Music and other media stay at the panel volume. **Adaptive volume in a quiet room (%)** sets how soft, 40% of the panel volume by default.
+
+## Wake clips
+
+**Keep wake clips** saves the 3 seconds of sound before each wake that starts a conversation and sends it to Home Assistant, so you can hear what set the panel off, for example when it wakes by mistake or when you are [training a wake word](/manage/custom-wake-words/#testing-and-tuning). It needs Panel Assistant 1.1 and the 1.1 panel app, and is offered only while the panel is connected to Panel Assistant.
+
+It is not a switch but an end time: on the Voice card choose to keep clips for 1 hour, 1 day or 7 days, and collection stops by itself. Home Assistant deletes each clip 30 days after it was recorded, and clips are not part of Home Assistant backups. On the panel's Configure page in Panel Assistant you can play or delete each clip, or download or delete them all; each clip shows the wake word, its score and whether a command followed. Only the panel's owner can turn wake clips on: Panel Assistant, profiles and imported settings cannot.
 
 ## Troubleshooting
 
