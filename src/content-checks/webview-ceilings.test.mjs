@@ -73,7 +73,8 @@ test('floor page shows the current floor from the monitor data, and the guide li
   );
   assert.match(page, /2026\.9\.0 129 130 /); // the history row where the 2026.9 jump began
   // Their own version tokens alone would mislead: their Chrome token also qualifies them.
-  assert.match(page, /Edge, Opera and Samsung Internet[^.]*Chromium column/);
+  assert.match(page, /Edge, Opera and Samsung Internet[^.]*Chromium column[^.]*own version/);
+  assert.match(page, /iPad desktop websites/);
   assert.match(
     readFileSync('dist/hardware/guides/update-the-webview/index.html', 'utf8'),
     /href="\/hardware\/guides\/home-assistant-frontend-floor\/"/,
