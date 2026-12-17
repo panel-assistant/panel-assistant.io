@@ -13,8 +13,8 @@ type Frontend = { modern: Floor; requires: string[] };
 const engines = [
   ['chromium', 'Chromium and Android WebView'],
   ['firefox', 'Firefox and GeckoView'],
-  ['safari', 'Safari on a Mac'],
-  ['ios', 'iPhone and iPad'],
+  ['safari', 'Safari on a Mac, iPad desktop websites'],
+  ['ios', 'iPhone, iPad mobile websites'],
 ] as const;
 const frontends = data.frontends as Record<string, Frontend>;
 const releases = [...data.core].reverse();
