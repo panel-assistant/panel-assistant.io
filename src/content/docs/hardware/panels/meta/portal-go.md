@@ -18,7 +18,7 @@ sidebar:
 ---
 
 :::note
-**Untested.** No Portal Go has been run with Panel Assistant yet, and the Android codename it reports has not been seen by the project. In Panel Assistant 1.1 the Portal Go has its own profile, which the panel app picks when the Portal reports `terry`, the codename community research reports for this model. The profile has not yet been confirmed on a unit, and it keeps the camera and microphone off until they are checked on this model. Because the profile declares the battery, the panel gives Home Assistant battery level, status, temperature and health sensors and an External power connected sensor.
+**Untested.** No Portal Go has been run with Panel Assistant yet, and the Android codename it reports has not been seen by the project. In Panel Assistant 1.1 the Portal Go has its own profile, which the panel app picks when the Portal reports `terry`, the codename community research reports for this model. The profile has not yet been confirmed on a unit, and it keeps the camera and microphone off until they are checked on this model. Because the profile declares the battery, the panel gives Home Assistant battery level, status, temperature and health sensors and an External power connected binary sensor.
 :::
 
 The Portal Go is the portable 2021 Portal: the same 10.1 in, 1280×800 screen size as the 10" (2nd gen), with a 44 Wh battery and a charging cradle. As a wall panel it would normally sit on its cradle; the battery mainly matters because a panel that is always on keeps it fully charged. Meta's ADB documentation covers it, with its USB-C port behind a rubber cover.
