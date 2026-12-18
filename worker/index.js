@@ -9,6 +9,7 @@ import commentConfig from './comments.json' with { type: 'json' };
 import { handleEditorAuth } from './editor-auth.js';
 import editorConfig from './editor.json' with { type: 'json' };
 import { handlePanelImages } from './panel-images.js';
+import { SOCIAL_CARD } from '../src/hero/social-card.mjs';
 // The build facts come from the published directory, which is what the deploy
 // job has in hand; the source copy is not part of a checkout.
 import build from '../dist/build.json' with { type: 'json' };
@@ -18,6 +19,14 @@ export default {
   async fetch(request, env) {
     const { pathname } = new URL(request.url);
     if (pathname.startsWith('/downloads/webview/')) return handleWebView(request, env);
+    if (pathname === SOCIAL_CARD.src) {
+      // One address, several wordings: each fetch of the link-preview picture gets one at random.
+      const pick = SOCIAL_CARD.variants[Math.floor(Math.random() * SOCIAL_CARD.variants.length)];
+      const asset = await env.ASSETS.fetch(new Request(new URL(pick, request.url), request));
+      const headers = new Headers(asset.headers);
+      headers.set('cache-control', 'no-store');
+      return new Response(asset.body, { status: asset.status, headers });
+    }
     if (pathname === '/comments/count') {
       return handleCommentCount(request, env, commentConfig);
     }
