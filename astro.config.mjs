@@ -255,6 +255,7 @@ export default defineConfig({
               items: [
                 { ...label('sidebar.firmware_overview'), slug: 'hardware/firmware' },
                 { ...label('sidebar.browse_builds'), slug: 'hardware/firmware/builds' },
+                { ...label('sidebar.submit_firmware'), slug: 'hardware/firmware/submit' },
                 { label: 'NSPanel Pro guide', slug: 'hardware/firmware/nspanel-pro' },
               ],
             },

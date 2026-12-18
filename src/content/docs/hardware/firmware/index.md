@@ -29,6 +29,8 @@ The index lists only builds that have been found. A missing entry does not estab
 
 Before changing firmware on any panel, read [Firmware backup and restore](/hardware/guides/firmware-backup-and-restore/).
 
+To help add support for a panel that is not covered yet, follow [Submit a firmware dump](/hardware/firmware/submit/) to collect and share a read-only, privacy-scrubbed ADB dump.
+
 ## Firmware updates and capabilities
 
 Panel Assistant's assessments of new panel families and vendor firmware releases consider both security fixes and useful owner access, including potential [CVE-2026-43499 routes](/hardware/guides/root-access/#potential-routes-on-other-firmware). An indexed download is not evidence that a build has been assessed.

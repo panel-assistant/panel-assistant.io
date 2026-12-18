@@ -1,0 +1,40 @@
+{
+  // Firmware dump presign Worker for Panel Assistant. Deployed separately from the site
+  // (`wrangler deploy -c worker/wrangler.firmware-upload.jsonc`) so a site deploy never touches
+  // it. It validates developer-issued submission keys stored in `keys/<KEY>.json` of the private
+  // staging bucket and mints 1-hour direct R2 S3 SigV4 presigned PUT URLs so multi-GiB dumps
+  // stream straight from `curl -T` to R2 without passing through the Worker.
+  //
+  // Worker secrets (set with `wrangler secret put -c worker/wrangler.firmware-upload.jsonc`):
+  //   R2_ACCESS_KEY_ID
+  //   R2_SECRET_ACCESS_KEY
+  "$schema": "../tools/wrangler/node_modules/wrangler/config-schema.json",
+  "name": "panel-assistant-firmware-upload",
+  "main": "firmware-upload.js",
+  "compatibility_date": "2026-09-09",
+  "workers_dev": false,
+  "routes": [
+    {
+      "pattern": "upload.panel-assistant.io",
+      "custom_domain": true,
+    },
+  ],
+  "vars": {
+    "R2_ACCOUNT_ID": "09e0b799b3ea201b62f44269216a382b",
+    "R2_BUCKET": "panel-assistant-firmware-staging",
+    "PRESIGN_EXPIRES_SECONDS": "3600",
+  },
+  // Private bucket: holds `keys/<KEY>.json` key records and `staging/<KEY>/<filename>` dumps.
+  // A 60-day lifecycle rule expires objects under `staging/` automatically.
+  "r2_buckets": [
+    { "binding": "FIRMWARE_STAGING", "bucket_name": "panel-assistant-firmware-staging" },
+  ],
+  // Per-address limit; namespace of its own so it never shares a counter with site comments or support reports.
+  "ratelimits": [
+    {
+      "name": "FIRMWARE_UPLOAD_RATE",
+      "namespace_id": "1003",
+      "simple": { "limit": 20, "period": 60 },
+    },
+  ],
+}
