@@ -10,7 +10,7 @@ screen: 10,1 tum, 1280 × 800
 support: Preliminärt
 root: Ingen rootåtkomst. Metas ADB-reglage räcker för konfigurationen.
 webview_ships_with: 'Metas WebView, Chromium 131.0.6778.39 med firmware 3051355900018050'
-webview_can_reach: 'Chromium 131. Den verifierade originalfirmwaren godtar bara tillverkarens WebView. Ingen nyare leverantör har verifierats. Huvudversionen får inte längre säkerhetsfixar från Chromium.'
+webview_can_reach: 'Chromium 138. Endast Meta kan uppdatera WebView. I november 2026 höjde Meta WebView-versionen till 16.0.1. Andra WebView-implementationer godtas inte. Huvudversionen får inte längre säkerhetsfixar från Chromium.'
 released: '2019'
 evidence: [bench, firmware, documented]
 sidebar:
@@ -36,23 +36,23 @@ Det är en bra panel med vissa ovanliga villkor, främst från Meta. Läs om dem
 
 Meta Portal, Facebook Portal, Portal (2nd gen), Portal 10", modell WD50JM. Android rapporterar `Portal` som modell, `omni` som enhet och kort, `omni_prod` som produkt, `Facebook` som tillverkare och varumärke samt `atlas` som hårdvaruplattform.
 
-|              |                                                                                                                                                                                                        |
-| ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| SoC          | Qualcomm **QCS605**, 8 kärnor                                                                                                                                                                          |
-| RAM          | Cirka **3 GB** (Android rapporterar 2,85 GB)                                                                                                                                                           |
-| Lagring      | 6,7 GB för appar och data, cirka 3,9 GB ledigt efter konfiguration. Ingen plats för minneskort.                                                                                                        |
-| Skärm        | **1280 × 800** liggande, 10,1 tum, **cirka 149 ppi**, med Androids grunddensitet på 160 dpi. FocalTech-styrenhet för pekskärmen med dubbeltryck för väckning.                                          |
-| Android      | 10 (API 29), produktionsbygge av typen `user`, SELinux i läget enforcing, arm64-v8a                                                                                                                    |
-| WebView      | Metas egen Chromium **131**. Den verifierade originalfirmwaren godtar bara tillverkarens WebView. Ingen nyare leverantör har verifierats. Huvudversionen får inte längre säkerhetsfixar från Chromium. |
-| Sensorer     | **Accelerometer** och lutning, **omgivningsljus inklusive färg**. **Ingen närhetssensor**.                                                                                                             |
-| Kamera       | **13 MP**-sensor längst upp till vänster i ramen, med en **grön kameraindikator** bredvid. Appar som panelappen erbjuds 1280 × 720.                                                                    |
-| Ljud         | **Två mikrofoner**, en högtalare                                                                                                                                                                       |
-| Integritet   | **Skjutreglage med tre lägen**: kamera och mikrofoner på, kamera täckt, kamera täckt och mikrofoner av                                                                                                 |
-| Knappar      | Höj och sänk volymen. Ingen strömknapp.                                                                                                                                                                |
-| Trådlöst     | Wifi och Bluetooth med **Bluetooth Low Energy**                                                                                                                                                        |
-| Anslutningar | **USB-C** för ADB                                                                                                                                                                                      |
-| Root         | Ingen rootåtkomst. Inget `su` och ingen känd upplåsning av starthanteraren. ADB nås via Metas egen inställning Debug.                                                                                  |
-| Lansering    | 2019 (presenterades i september, började säljas i oktober)                                                                                                                                             |
+|              |                                                                                                                                                                                                    |
+| ------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| SoC          | Qualcomm **QCS605**, 8 kärnor                                                                                                                                                                      |
+| RAM          | Cirka **3 GB** (Android rapporterar 2,85 GB)                                                                                                                                                       |
+| Lagring      | 6,7 GB för appar och data, cirka 3,9 GB ledigt efter konfiguration. Ingen plats för minneskort.                                                                                                    |
+| Skärm        | **1280 × 800** liggande, 10,1 tum, **cirka 149 ppi**, med Androids grunddensitet på 160 dpi. FocalTech-styrenhet för pekskärmen med dubbeltryck för väckning.                                      |
+| Android      | 10 (API 29), produktionsbygge av typen `user`, SELinux i läget enforcing, arm64-v8a                                                                                                                |
+| WebView      | Metas egen WebView med Chromium **131** från fabrik och **138** efter Metas uppdatering i november 2026. Endast Metas WebView godtas. Huvudversionen får inte längre säkerhetsfixar från Chromium. |
+| Sensorer     | **Accelerometer** och lutning, **omgivningsljus inklusive färg**. **Ingen närhetssensor**.                                                                                                         |
+| Kamera       | **13 MP**-sensor längst upp till vänster i ramen, med en **grön kameraindikator** bredvid. Appar som panelappen erbjuds 1280 × 720.                                                                |
+| Ljud         | **Två mikrofoner**, en högtalare                                                                                                                                                                   |
+| Integritet   | **Skjutreglage med tre lägen**: kamera och mikrofoner på, kamera täckt, kamera täckt och mikrofoner av                                                                                             |
+| Knappar      | Höj och sänk volymen. Ingen strömknapp.                                                                                                                                                            |
+| Trådlöst     | Wifi och Bluetooth med **Bluetooth Low Energy**                                                                                                                                                    |
+| Anslutningar | **USB-C** för ADB                                                                                                                                                                                  |
+| Root         | Ingen rootåtkomst. Inget `su` och ingen känd upplåsning av starthanteraren. ADB nås via Metas egen inställning Debug.                                                                              |
+| Lansering    | 2019 (presenterades i september, började säljas i oktober)                                                                                                                                         |
 
 <a id="before-you-buy"></a>
 
@@ -100,7 +100,7 @@ Du kan själv välja **zoom för kontrollpanelen**. Med Portals ursprungliga sk�
 
 ## Det här fungerar
 
-- **Kontrollpanelen** visas utan hack i Metas egen Chromium 131 WebView.
+- **Kontrollpanelen** visas utan hack i Metas egen WebView (Chromium 131 och 138 sedan Metas uppdatering i november 2026).
 - **Kamera.** Den är avstängd som standard, precis som på övriga paneler, och aktiveras på kortet **Kamera** under Konfigurera. När den är på levererar den en videoström på 1280 × 720 och stillbilder till Home Assistant. Portals gröna kameraindikator lyser när kameran används.
 - **Mikrofoner, väckningsord och upplästa svar.** Väckningsordet kändes igen och Home Assistants röstpipeline svarade via Portals högtalare. Se [röstassistenten](/sv/manage/voice-assistant/).
 - **Omgivningsljus**, inklusive färg, kan läsas via en vanlig Android-sensor för adaptiv ljusstyrka och Home Assistant.

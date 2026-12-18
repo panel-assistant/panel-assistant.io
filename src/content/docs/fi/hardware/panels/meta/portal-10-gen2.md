@@ -9,7 +9,7 @@ screen: 10,1 tuumaa, 1280 × 800
 support: Alustava
 root: Ei root-oikeuksia. Metan ADB-kytkin riittää käyttöönottoon.
 webview_ships_with: 'Metan WebView, Chromium 131.0.6778.39 laiteohjelmistoversiolla 3051355900018050'
-webview_can_reach: 'Chromium 131. Varmennetulla tehdaslaiteohjelmistolla voi käyttää vain Metan omaa WebView’ta. Uudempaa varmennettua toteutusta ei ole. Tämä pääversio ei enää saa Chromiumin tietoturvakorjauksia.'
+webview_can_reach: 'Chromium 138 — vain valmistajan WebView: Meta päivitti sen versioon 16.0.1 marraskuussa 2026. Muita toteutuksia ei hyväksytä. Tämä pääversio ei enää saa Chromiumin tietoturvakorjauksia.'
 released: '2019'
 evidence: [bench, firmware, documented]
 sidebar:
@@ -36,23 +36,23 @@ Portal on hyvä paneeli, mutta sen käyttöön liittyy poikkeuksellisia ehtoja, 
 
 Meta Portal, Facebook Portal, Portal (2. sukupolvi), Portal 10", malli WD50JM. Android ilmoittaa malliksi `Portal`, laitteen ja piirilevyn tunnukseksi `omni`, tuotteeksi `omni_prod`, valmistajaksi ja merkiksi `Facebook` ja laitealustaksi `atlas`.
 
-|                  |                                                                                                                                                                                                                       |
-| ---------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Järjestelmäpiiri | Qualcomm **QCS605**, 8 ydintä                                                                                                                                                                                         |
-| RAM              | Noin **3 Gt** (Android ilmoittaa 2,85 Gt)                                                                                                                                                                             |
-| Tallennustila    | 6,7 Gt sovelluksille ja tiedoille, noin 3,9 Gt vapaana käyttöönoton jälkeen. Ei muistikorttipaikkaa.                                                                                                                  |
-| Näyttö           | **1280×800** vaakasuunnassa, 10,1 tuumaa, **noin 149 ppi**, Androidin perustiheys 160 dpi. FocalTech-kosketusohjain, herätys kaksoisnapautuksella.                                                                    |
-| Android          | 10 (API 29), tuotantokoontiversio `user`, SELinux pakottavassa tilassa, arm64-v8a                                                                                                                                     |
-| WebView          | Metan oma Chromium **131**. Varmennetulla tehdaslaiteohjelmistolla voi käyttää vain valmistajan omaa toteutusta. Uudempaa varmennettua toteutusta ei ole. Tämä pääversio ei enää saa Chromiumin tietoturvakorjauksia. |
-| Anturit          | **Kiihtyvyysanturi** ja kallistuksen tunnistus, **ympäristön valo ja väri**. **Ei lähestymisanturia.**                                                                                                                |
-| Kamera           | **13 MP:n** kenno näytön kehyksen vasemmassa yläkulmassa, vieressä **vihreä kameran merkkivalo**. Sovelluksille, kuten paneelisovellukselle, tarjotaan 1280×720.                                                      |
-| Ääni             | **Kaksi mikrofonia**, yksi kaiutin                                                                                                                                                                                    |
-| Yksityisyys      | **Kolmiasentoinen liukukytkin**. Kamera ja mikrofonit käytössä, kamera peitettynä tai kamera peitettynä ja mikrofonit pois päältä.                                                                                    |
-| Painikkeet       | Äänenvoimakkuuden lisäys ja vähennys. Ei virtapainiketta.                                                                                                                                                             |
-| Radiot           | Wi-Fi ja Bluetooth, myös **Bluetooth Low Energy**                                                                                                                                                                     |
-| Liitännät        | **USB-C**, käytetään ADB:hen                                                                                                                                                                                          |
-| Root-oikeudet    | Ei root-oikeuksia. Ei `su`-komentoa eikä tunnettua tapaa avata käynnistyslataimen lukitusta. ADB otetaan käyttöön Metan omasta Debug-asetuksesta.                                                                     |
-| Julkaistu        | 2019 (julkistus syyskuussa, myyntiin lokakuussa)                                                                                                                                                                      |
+|                  |                                                                                                                                                                                                                         |
+| ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Järjestelmäpiiri | Qualcomm **QCS605**, 8 ydintä                                                                                                                                                                                           |
+| RAM              | Noin **3 Gt** (Android ilmoittaa 2,85 Gt)                                                                                                                                                                               |
+| Tallennustila    | 6,7 Gt sovelluksille ja tiedoille, noin 3,9 Gt vapaana käyttöönoton jälkeen. Ei muistikorttipaikkaa.                                                                                                                    |
+| Näyttö           | **1280×800** vaakasuunnassa, 10,1 tuumaa, **noin 149 ppi**, Androidin perustiheys 160 dpi. FocalTech-kosketusohjain, herätys kaksoisnapautuksella.                                                                      |
+| Android          | 10 (API 29), tuotantokoontiversio `user`, SELinux pakottavassa tilassa, arm64-v8a                                                                                                                                       |
+| WebView          | Metan oma WebView. Tehdasversio oli Chromium **131** ja Metan marraskuun 2026 päivityksen jälkeen versio on **138**. Vain valmistajan toteutus hyväksytään. Tämä pääversio ei enää saa Chromiumin tietoturvakorjauksia. |
+| Anturit          | **Kiihtyvyysanturi** ja kallistuksen tunnistus, **ympäristön valo ja väri**. **Ei lähestymisanturia.**                                                                                                                  |
+| Kamera           | **13 MP:n** kenno näytön kehyksen vasemmassa yläkulmassa, vieressä **vihreä kameran merkkivalo**. Sovelluksille, kuten paneelisovellukselle, tarjotaan 1280×720.                                                        |
+| Ääni             | **Kaksi mikrofonia**, yksi kaiutin                                                                                                                                                                                      |
+| Yksityisyys      | **Kolmiasentoinen liukukytkin**. Kamera ja mikrofonit käytössä, kamera peitettynä tai kamera peitettynä ja mikrofonit pois päältä.                                                                                      |
+| Painikkeet       | Äänenvoimakkuuden lisäys ja vähennys. Ei virtapainiketta.                                                                                                                                                               |
+| Radiot           | Wi-Fi ja Bluetooth, myös **Bluetooth Low Energy**                                                                                                                                                                       |
+| Liitännät        | **USB-C**, käytetään ADB:hen                                                                                                                                                                                            |
+| Root-oikeudet    | Ei root-oikeuksia. Ei `su`-komentoa eikä tunnettua tapaa avata käynnistyslataimen lukitusta. ADB otetaan käyttöön Metan omasta Debug-asetuksesta.                                                                       |
+| Julkaistu        | 2019 (julkistus syyskuussa, myyntiin lokakuussa)                                                                                                                                                                        |
 
 <a id="before-you-buy"></a>
 
@@ -100,7 +100,7 @@ Voit valita **kojelaudan zoomauksen**. Portalin omalla tiheysasetuksella kojelau
 
 ## Toimivat ominaisuudet
 
-- **Kojelauta** toimii sujuvasti Metan omassa Chromium 131 -WebView’ssa.
+- **Kojelauta** toimii sujuvasti Metan omassa WebView’ssa (Chromium 131 ja Metan marraskuun 2026 päivityksestä lähtien Chromium 138).
 - **Kamera** on oletuksena pois käytöstä, kuten kaikissa paneeleissa. Ota se käyttöön Määritä-välilehden **Kamera**-kortista. Kamera lähettää Home Assistantille 1280×720-videokuvaa ja valokuvia. Portalin vihreä kameran merkkivalo palaa käytön aikana.
 - **Mikrofonit, herätyssana ja puhutut vastaukset.** Herätyssana tunnistettiin ja Home Assistantin puheputki vastasi Portalin kaiuttimesta. Katso [puheavustaja](/fi/manage/voice-assistant/).
 - **Ympäristön valo**, myös väritieto, saadaan tavalliselta Android-anturilta mukautuvaa kirkkautta ja Home Assistantia varten.

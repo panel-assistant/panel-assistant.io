@@ -1,7 +1,8 @@
 // Reader contracts against rendered English pages, including the buying comparisons.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
+import { parseFragment } from 'parse5';
 const text = (path) =>
   readFileSync(`dist/${path}/index.html`, 'utf8')
     .split('<main')[1]
@@ -94,4 +95,47 @@ test('floor page shows the current floor from the monitor data, and the guide li
   const [path, section] = topics.repair.renderer_below_floor.split('#');
   assert.equal(path, '/hardware/guides/home-assistant-frontend-floor/');
   assert.match(readFileSync(`dist${path}index.html`, 'utf8'), new RegExp(`id="${section}"`));
+});
+
+test('localized floor pages render native dynamic copy and preserve the Repair anchor', () => {
+  const translations = 'src/content/i18n';
+  const chinesePaths = { 'zh-CN.json': 'zh-hans', 'zh-TW.json': 'zh-hant' };
+  const topics = JSON.parse(readFileSync('worker/topics.json', 'utf8'));
+  const [path, section] = topics.repair.renderer_below_floor.split('#');
+  const data = JSON.parse(readFileSync('tools/ha-frontend/frontend-floor.json', 'utf8'));
+  const { core, frontend } = data.core[0];
+  const { chromium, firefox, safari } = data.frontends[frontend].modern;
+
+  for (const file of readdirSync(translations).filter(
+    (name) => name.endsWith('.json') && name !== 'en.json',
+  )) {
+    const locale = chinesePaths[file] ?? file.slice(0, -5).toLowerCase();
+    const dictionary = JSON.parse(readFileSync(`${translations}/${file}`, 'utf8'));
+    const page = readFileSync(`dist/${locale}${path}index.html`, 'utf8').split('<main')[1];
+    const elements = [parseFragment(`<main${page}`)];
+    for (const node of elements) elements.push(...(node.childNodes ?? []));
+    const current = dictionary['floor.current']
+      .replace('{core}', core)
+      .replace('{chromium}', chromium)
+      .replace('{firefox}', firefox)
+      .replace('{safari}', safari);
+    assert.ok(
+      elements.some(
+        (node) =>
+          node.tagName === 'strong' &&
+          node.childNodes.length === 1 &&
+          node.childNodes[0].value === current,
+      ),
+      locale,
+    );
+    assert.ok(page.includes(`id="${section}"`), locale);
+    assert.ok(page.includes(`href="/${locale}/hardware/guides/update-the-webview/"`), locale);
+    assert.ok(page.includes(dictionary['floor.chromium']), locale);
+    assert.doesNotMatch(page, /\{(?:core|chromium|firefox|safari|features|first|last)\}/, locale);
+    const guide = readFileSync(
+      `dist/${locale}/hardware/guides/update-the-webview/index.html`,
+      'utf8',
+    );
+    assert.ok(guide.split('<main')[1].includes(`href="/${locale}${path}"`), locale);
+  }
 });
