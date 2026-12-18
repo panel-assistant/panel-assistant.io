@@ -76,7 +76,7 @@ WebView 能显示仪表盘还不够。若引擎低于 [现代前端的最低版�
 
 ### 厂商锁定的面板
 
-在低于 2.8.5 且已验证的固件版本上，**Shelly X2i** 最高只能使用 Chromium **131**：Android 仅接受带有 Shelly 签名的更新，并会拒绝侧载的 Google 提供程序。固件 2.8.5 允许设备所有者选择 WebView；X2i 上有哪些提供程序可供选择尚未验证。<strong>Meta Portal 10 英寸（第 2 代）</strong>只接受 Meta 提供的 WebView，因此只有 Meta 能提高版本。它出厂时搭载 Chromium **131**。2026 年 11 月，Meta 自带的更新程序在一台实测设备上安装了 WebView 16.0.1（Chromium **138**）。[社区 Portal 配置研究](/zh-hans/hardware/panels/meta/#cve-2026-43499-and-community-provisioning)尚未证实有其他 WebView 升级途径。Chromium 138 已不再获得 Chromium 安全修复。其他 Portal 型号尚未验证，请勿假定它们与实测型号的版本或可升级上限相同。**Amazon Fire HD 10（第 11 代，`KFTRWI`）** 在 `config_webview_packages.xml` 中仅将 `com.amazon.webview.chromium` 列入白名单，并在 Fire OS 7.3.3.1（`PS7331.4494N`）上搭载 Chromium **120**；Google Play 和 AOSP `com.android.webview` 均会被忽略，因此只能通过 Amazon OTA 或 Amazon Appstore 获取更新（参阅 [Fire HD 10 设置](/hardware/panels/amazon/fire-hd-10-gen11/)）。
+在低于 2.8.5 且已验证的固件版本上，**Shelly X2i** 最高只能使用 Chromium **131**：Android 仅接受带有 Shelly 签名的更新，并会拒绝侧载的 Google 提供程序。固件 2.8.5 允许设备所有者选择 WebView；X2i 上有哪些提供程序可供选择尚未验证。<strong>Meta Portal 10 英寸（第 2 代）</strong>只接受 Meta 提供的 WebView，因此只有 Meta 能提高版本。它出厂时搭载 Chromium **131**。2026 年 11 月，Meta 自带的更新程序在一台实测设备上安装了 WebView 16.0.1（Chromium **138**）。[社区 Portal 配置研究](/zh-hans/hardware/panels/meta/#cve-2026-43499-and-community-provisioning)尚未证实有其他 WebView 升级途径。Chromium 138 已不再获得 Chromium 安全修复。其他 Portal 型号尚未验证，请勿假定它们与实测型号的版本或可升级上限相同。**Amazon Fire HD 10（第 11 代，`KFTRWI`）** 在 `config_webview_packages.xml` 中仅将 `com.amazon.webview.chromium` 列入白名单，并在 Fire OS 7.3.3.1（`PS7331.4494N`）上搭载 Chromium **120**；Google Play 和 AOSP `com.android.webview` 均会被忽略，因此只能通过 Amazon OTA 或 Amazon Appstore 获取更新（参阅 [Fire HD 10 设置](/zh-hans/hardware/panels/amazon/fire-hd-10-gen11/)）。
 
 ## 侧载与验证
 
