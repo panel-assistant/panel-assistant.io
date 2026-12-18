@@ -5,16 +5,24 @@
 // used only where the page is wide enough to keep its smallest type readable (76rem); below that
 // the phone cut is shown, no wider than 30rem. Text passed as
 // children becomes the caption.
+//
+// With `film`, the picture is the poster of a muted looping film that plays over it, with a pause
+// button, as the home page hero does (src/hero/play.mjs): public/race/<name>-<cut>-<theme>.mp4,
+// each the same shape as its poster, switched at the same width. Reduced motion keeps the poster.
 import { getImage } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
+import { playHero } from '../../hero/play.mjs';
+import { inlineJson } from '../../hero/setup.mjs';
+import '../../styles/film.css';
 
 interface Props {
   name: 'filter' | 'race' | 'lineup';
   alt: string;
-  /** Makes the picture a link. */
+  /** Makes the picture a link. Not with a film, whose pause button cannot sit inside a link. */
   href?: string;
+  film?: boolean;
 }
-const { name, alt, href } = Astro.props;
+const { name, alt, href, film } = Astro.props;
 
 const files = import.meta.glob<{ default: ImageMetadata }>('../../assets/home/*.webp', {
   eager: true,
@@ -41,33 +49,56 @@ const themes = await Promise.all(
     phone: await cut('phone', theme),
   })),
 );
-const Frame = href ? 'a' : 'div';
+const Frame = href && !film ? 'a' : 'div';
+const PHONE_QUERY = '(max-width: 75.99rem)';
+const t = Astro.locals.t;
+const video = (cut: string) => ({
+  dark: `/race/${name}-${cut}-dark.mp4`,
+  light: `/race/${name}-${cut}-light.mp4`,
+});
+const play =
+  film &&
+  `(${playHero})(window,${inlineJson({
+    selector: `[data-film="${name}"]`,
+    id: name,
+    videos: { [name]: { desktop: video('desktop'), phone: video('phone') } },
+    usePhone: true,
+    phoneQuery: PHONE_QUERY,
+    controls: { pause: t('hero.stage.pause'), play: t('hero.stage.play') },
+  })});`;
 ---
 
 <figure class="home-figure">
-  <Frame class="frame" href={href}>
-    {themes.map(({ hide, desktop, phone }) => (
-      <picture class={hide}>
-        <source
-          media="(max-width: 75.99rem)"
-          srcset={phone.srcset}
-          sizes="(min-width: 34rem) 30rem, 94vw"
-          width={phone.width}
-          height={phone.height}
-        />
-        <img
-          src={desktop.src}
-          srcset={desktop.srcset}
-          sizes="(min-width: 80rem) 72rem, 94vw"
-          width={desktop.width}
-          height={desktop.height}
-          alt={alt}
-          loading="lazy"
-          decoding="async"
-        />
-      </picture>
-    ))}
-  </Frame>
+  <div class="film-frame">
+    <Frame
+      class="frame"
+      href={Frame === 'a' ? href : undefined}
+      data-film={film ? name : undefined}
+    >
+      {themes.map(({ hide, desktop, phone }) => (
+        <picture class={hide}>
+          <source
+            media={PHONE_QUERY}
+            srcset={phone.srcset}
+            sizes="(min-width: 34rem) 30rem, 94vw"
+            width={phone.width}
+            height={phone.height}
+          />
+          <img
+            src={desktop.src}
+            srcset={desktop.srcset}
+            sizes="(min-width: 80rem) 72rem, 94vw"
+            width={desktop.width}
+            height={desktop.height}
+            alt={alt}
+            loading="lazy"
+            decoding="async"
+          />
+        </picture>
+      ))}
+    </Frame>
+    {play && <script is:inline set:html={play} />}
+  </div>
   {Astro.slots.has('default') && (
     <figcaption>
       <slot />
@@ -79,7 +110,11 @@ const Frame = href ? 'a' : 'div';
   .home-figure {
     margin: 0;
   }
+  .film-frame {
+    position: relative;
+  }
   .frame {
+    position: relative;
     display: block;
     border-radius: 0.9rem;
     overflow: hidden;

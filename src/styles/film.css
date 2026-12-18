@@ -1,0 +1,61 @@
+/* The video and the pause and play button that src/hero/play.mjs adds to a film: the home page hero
+   (HeroStage.astro) and a section picture with a film (Figure.astro). The video covers its stage,
+   which must be positioned; the button sits in the bottom corner of the stage's positioned frame. */
+
+/* 44 px square for a finger, a pause or play glyph drawn in CSS. */
+.hero-toggle {
+  position: absolute;
+  right: 0.75rem;
+  bottom: 0.75rem;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgb(0 0 0 / 0.55);
+  color: #fff;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+.hero-toggle:hover {
+  background: rgb(0 0 0 / 0.75);
+}
+.hero-toggle:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px rgb(0 0 0 / 0.75);
+}
+.hero-toggle::before {
+  content: '';
+  display: block;
+  width: 0.75rem;
+  height: 0.875rem;
+  border-inline: 0.25rem solid currentColor;
+  box-sizing: border-box;
+}
+.hero-toggle[data-state='stopped']::before {
+  width: 0;
+  height: 0;
+  margin-left: 0.2rem;
+  border-block: 0.45rem solid transparent;
+  border-inline: 0.8rem solid currentColor;
+  border-inline-end-width: 0;
+}
+.hero-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.hero-video[data-playing] {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-video {
+    display: none;
+  }
+}
