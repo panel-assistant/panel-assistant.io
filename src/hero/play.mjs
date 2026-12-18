@@ -1,6 +1,7 @@
 // Runs inline straight after the stage: names the chosen candidate for assistive technology and,
 // unless the visitor asks for reduced motion, plays its video over the poster. Serialised into the
-// page, so it must stay self-contained.
+// page, so it must stay self-contained. The home page hero is the default; a section picture with a
+// film (Figure.astro) passes its own element as config.selector and its name as config.id.
 //
 // The video gets a source only once the stage is near the viewport, follows the theme and the
 // phone/desktop cut as they change, and pauses while the stage is off screen. A button beside it
@@ -9,10 +10,10 @@
 export function playHero(win, config) {
   const doc = win.document;
   const root = doc.documentElement;
-  const stage = doc.querySelector('.hero-stage');
-  const id = root.dataset.hero;
+  const stage = doc.querySelector(config.selector ?? '.hero-stage');
+  const id = config.id ?? root.dataset.hero;
   if (!stage || !id || !config.videos[id]) return;
-  stage.setAttribute('aria-label', config.labels[id]);
+  if (config.labels?.[id]) stage.setAttribute('aria-label', config.labels[id]);
 
   const motion = win.matchMedia('(prefers-reduced-motion: reduce)');
   const phone = win.matchMedia(config.phoneQuery);
