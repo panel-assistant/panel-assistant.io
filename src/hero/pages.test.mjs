@@ -16,7 +16,8 @@ test('the English home page has the stage exactly when candidates are listed', (
     assert.match(html, /class="hero not-content one-column"/);
     assert.doesNotMatch(html, /class="scene/);
   } else {
-    assert.doesNotMatch(html, /hero-stage|one-column|\/hero\//);
+    // The link-preview picture lives in /hero/ and is named on every page, stage or no stage.
+    assert.doesNotMatch(html, /hero-stage|one-column|\/hero\/(?!social-card\.jpg)/);
     assert.match(html, /<figure class="scene/);
   }
 });
