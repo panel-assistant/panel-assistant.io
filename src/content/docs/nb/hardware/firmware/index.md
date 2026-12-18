@@ -9,6 +9,8 @@ sourceCommit: d065bdd77558dea8c6c28cb09dddd98e83118cf7
 
 Produsenter av veggpaneler publiserer nesten ingen informasjon om fastvaren sin. Nedlastingsadresser er ikke offentlig oppført, endres uten varsel og forsvinner når en nyere versjon kommer, og versjonsmerknader mangler ofte. Fastvareindeksen registrerer det som er funnet, slik at en kjent versjon fortsatt kan finnes, verifiseres og, dersom den er arkivert, hentes etter at produsenten har fjernet den.
 
+Hvis du vil bidra til støtte for et panel som ennå ikke er dekket, kan du følge [veiledningen for å sende inn en fastvaredump](/nb/hardware/firmware/submit/) for å samle inn og dele en skrivebeskyttet ADB-dump med personlige identifikatorer fjernet som beskrevet i veiledningen.
+
 <a id="what-the-index-records"></a>
 
 ## Hva indeksen registrerer

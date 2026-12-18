@@ -159,7 +159,7 @@ X2i 电源底座提供 `/sys/class/strelay/relay1` 和 `relay2`，权限为所�
 
 这些测试仅覆盖所列操作；屏幕控制修复已随 1.0 发布。它们不能证明与任一固件完全兼容。实际手指触摸，以及成对的远近接近感应和环境光测量仍待验证。接近感应驱动运行正常，但仍需校准。更新后报告问题时，请提供固件版本。
 
-在 **2.8.0** 至 **2.8.5** 中，新型号提供 <span lang="en">**Uninstall all updates**</span>（卸载所有更新），可回到出厂的厂商应用版本。**固件 2.8.6 移除了此选项**，并在所有型号上加入设备所有者对 HOME 的无条件锁定，2.8.7 沿用这一机制。在 2.8.6 及更高版本完成兼容性验证前，请将 X2i 保留在 **2.8.5 或更早版本**。此设备出厂为 2.5.4，早于 2.6.2，因此 Shelly 表示该操作还会恢复出厂默认值。请先分别备份 Panel Assistant 和 Shelly 设置；两者都不是完整 Android 恢复镜像。该操作是否会保留 Panel Assistant 尚未验证。准确限制见[系列恢复说明](/zh-hans/hardware/panels/shelly/#恢复出厂时的版本)。
+在 **2.8.0** 至 **2.8.5** 中，新型号提供 <span lang="en">**Uninstall all updates**</span>（卸载所有更新），可回到厂商应用的出厂版本。**固件 2.8.6 移除了此选项**，并在所有 WallDisplayV2 型号（`X2i`、`X1i`、`U1`、`D1` 和 `XL`）上加入设备所有者对 HOME 的无条件锁定，2.8.7 沿用这一机制。第一代 `WallDisplay` 使用空实现的 `DeviceAdminBridge` 存根。在 2.8.6 及更高版本完成兼容性验证前，请将 X2i 保留在 **2.8.5 或更早版本**。此设备出厂固件为 2.5.4，早于 2.6.2，因此 Shelly 表示该操作还会恢复出厂默认值。请先分别备份 Panel Assistant 和 Shelly 的设置，两份备份均不是完整的 Android 恢复镜像。该操作是否会保留 Panel Assistant 尚未验证。具体限制见[系列恢复说明](/zh-hans/hardware/panels/shelly/#恢复出厂时的版本)。
 
 OTA 端点和固件版本历史见 [Wall Display 系列页面](/zh-hans/hardware/panels/shelly/)，更新分支为 `WallDisplayV2`。
 

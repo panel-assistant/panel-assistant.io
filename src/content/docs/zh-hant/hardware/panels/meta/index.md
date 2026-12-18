@@ -12,7 +12,7 @@ sourceCommit: 8c7d72f1542ef68fa4ee7ee5cb4e71d20153e850
 目前找不到與韌體目錄所收錄的 Portal 建置編號相符的原廠發行說明。韌體目錄記錄套件中繼資料及保存的下載檔案。Meta 的產品公告無法證明個別建置版本有哪些變更。
 
 :::note
-**已有一款型號經過實機檢查：[Portal 10"（第 2 代）](/zh-hant/hardware/panels/meta/portal-10-gen2/)。** 該頁記錄實測結果，包括可用與不可用的功能，以及重要的設定步驟。面板應用程式從 1.0 版起支援 Portal，並提供兩種 Portal 設定檔。較早的版本會使用通用設定檔。本頁其餘型號的資訊均來自 Meta 開發者文件與使用者的公開回報，尚未經過實機確認。
+**已有一款型號經過實機檢查：[Portal 10"（第 2 代）](/zh-hant/hardware/panels/meta/portal-10-gen2/)。** 該頁記錄實測結果，包括可用與不可用的功能，以及重要的設定步驟。面板應用程式從 1.0 版起支援 Portal，並提供兩種 Portal 設定檔。較早的版本會使用通用設定檔。Panel Assistant 1.1 為 Portal（第 1 代）、Portal+（第 1 代）和 Portal Go 各新增專用設定檔。本頁其餘型號的資訊均來自 Meta 開發者文件與使用者的公開回報，尚未經過實機確認。
 :::
 
 Meta（原 Facebook）自 2018 年起販售 Portal，這是一款主打視訊通話的智慧顯示器。Meta 在 2022 年停止販售消費者機型（[MobileSyrup，2022 年 6 月](https://mobilesyrup.com/2022/06/10/meta-is-discontinuing-all-consumer-versions-of-its-portal-smart-display/)）。每款 Portal 都在 Meta 自家介面的底層執行 Android。依 Meta 開發者文件，所有型號都有 **Settings › Debug**（設定 › 偵錯）下的 **ADB Enabled** 開關（[Meta：設定 Portal 以開發 Android 應用程式](https://developers.meta.com/horizon/documentation/android-apps/portal-setup/)）。有了這個開關，Panel Assistant 就能安裝面板應用程式。Portal 因此成了少數價格低、容易買到，又無需 root 就能用作 Home Assistant 面板的智慧顯示器。
@@ -23,21 +23,21 @@ Portal 是值得考慮的二手選擇。它有做工良好的 10 吋螢幕、攝
 
 ## 其他名稱
 
-Facebook Portal、Meta Portal、Portal (2nd gen)、Portal 10"、Portal Mini、Portal+、Portal Plus、Portal Go。型號 WD50JM（10 吋第 2 代），裝置代號 `omni` 和 `aloha`，Meta 軟體套件前綴 `com.facebook.aloha`。
+Facebook Portal、Meta Portal、Portal (2nd gen)、Portal 10"、Portal Mini、Portal+、Portal Plus、Portal Go。型號 WD50JM（10 吋第 2 代），裝置代號 `omni`、`aloha`、`ohana`、`cipher` 和 `terry`，Meta 軟體套件前綴 `com.facebook.aloha`。
 
 <a id="models-and-support"></a>
 
 ## 型號與支援狀態
 
-| 型號                                                                 | 推出年份 | 螢幕                        | Android | 裝置代號                 | Panel Assistant 支援狀態                                                                    |
-| -------------------------------------------------------------------- | -------- | --------------------------- | ------- | ------------------------ | ------------------------------------------------------------------------------------------- |
-| **Portal (2nd gen)**                                                 | 2019     | 10.1 吋、1280×800、橫向     | 10      | `omni`（實測）           | **[初步支援](/zh-hant/hardware/panels/meta/portal-10-gen2/)**，已測試一台，有專用硬體設定檔 |
-| [Portal Mini](/zh-hant/hardware/panels/meta/portal-mini/)            | 2019     | 8 吋、1280×800              | 10      | `omni`（一位使用者回報） | 系列設定檔，未經測試                                                                        |
-| [Portal+ (2nd gen)](/zh-hant/hardware/panels/meta/portal-plus-gen2/) | 2021     | 14 吋、2160×1440            | 10      | `cipher`（社群回報）     | 未經測試。自動選擇會使用通用設定檔                                                          |
-| [Portal Go](/zh-hant/hardware/panels/meta/portal-go/)                | 2021     | 10.1 吋、1280×800，內建電池 | 10      | `terry`（社群回報）      | 未經測試。自動選擇會使用通用設定檔                                                          |
-| [Portal (1st gen)](/zh-hant/hardware/panels/meta/portal-gen1/)       | 2018     | 10.1 吋、1280×800           | 9       | `aloha`（使用者回報）    | 系列設定檔，未經測試。採用較舊的平台，感測器較少。據回報有環境光感測器，無動作感測器        |
-| [Portal+ (1st gen)](/zh-hant/hardware/panels/meta/portal-gen1/)      | 2018     | 15.6 吋、1920×1080、可旋轉  | 9       | `aloha`（使用者回報）    | 系列設定檔，未經測試                                                                        |
-| Portal TV                                                            | 2019     | 無螢幕，需接電視            | 9       | `ripley`（使用者回報）   | **不支援**，裝置本身沒有螢幕或觸控輸入                                                      |
+| 型號                                                                 | 推出年份 | 螢幕                        | Android | 裝置代號                 | Panel Assistant 支援狀態                                                                                                     |
+| -------------------------------------------------------------------- | -------- | --------------------------- | ------- | ------------------------ | ---------------------------------------------------------------------------------------------------------------------------- |
+| **Portal (2nd gen)**                                                 | 2019     | 10.1 吋、1280×800、橫向     | 10      | `omni`（實測）           | **[初步支援](/zh-hant/hardware/panels/meta/portal-10-gen2/)**，已測試一台，有專用硬體設定檔                                  |
+| [Portal Mini](/zh-hant/hardware/panels/meta/portal-mini/)            | 2019     | 8 吋、1280×800              | 10      | `omni`（一位使用者回報） | 系列設定檔，未經測試                                                                                                         |
+| [Portal+ (2nd gen)](/zh-hant/hardware/panels/meta/portal-plus-gen2/) | 2021     | 14 吋、2160×1440            | 10      | `cipher`（社群回報）     | 未經測試。使用系列設定檔                                                                                                     |
+| [Portal Go](/zh-hant/hardware/panels/meta/portal-go/)                | 2021     | 10.1 吋、1280×800，內建電池 | 10      | `terry`（社群回報）      | 未經測試。Panel Assistant 1.1 提供專用設定檔，尚未經實機確認                                                                 |
+| [Portal (1st gen)](/zh-hant/hardware/panels/meta/portal-gen1/)       | 2018     | 10.1 吋、1280×800           | 9       | `aloha`（使用者回報）    | 未經測試。Panel Assistant 1.1 提供專用設定檔，尚未經實機確認。採用較舊的平台，感測器較少。據回報有環境光感測器，無動作感測器 |
+| [Portal+ (1st gen)](/zh-hant/hardware/panels/meta/portal-gen1/)      | 2018     | 15.6 吋、1920×1080、可旋轉  | 9       | `aloha`（使用者回報）    | 未經測試。Panel Assistant 1.1 提供專用設定檔，尚未經實機確認                                                                 |
+| Portal TV                                                            | 2019     | 無螢幕，需接電視            | 9       | `ripley`（使用者回報）   | **不支援**，裝置本身沒有螢幕或觸控輸入                                                                                       |
 
 Android 版本以 Meta 開發者文件為準。第 2 代系列、Mini 和 Go 使用 Android 10，第 1 代型號使用 Android 9。兩者均高於 Panel Assistant 要求的最低版本 Android 8.0。
 
@@ -50,7 +50,8 @@ Android 版本以 Meta 開發者文件為準。第 2 代系列、Mini 和 Go 使
 自動選擇設定檔時，面板應用程式依據 Android 回報的裝置資訊辨識 Portal。Meta 印在外盒上的名稱不影響辨識結果。
 
 - 型號回報為 **Portal** 且裝置代號為 **`omni`** 時，會辨識為 10 吋（第 2 代），並套用其[專用設定檔](/zh-hant/hardware/panels/meta/portal-10-gen2/)，依實測結果啟用攝影機、麥克風與光線感測器。
-- 其他回報 **`omni`**（Android 10 平台，據回報 Mini 也是此平台）或 **`aloha`**（第 1 代 Portal 與 Portal+ 的 Android 9 平台）的裝置，會使用 **Meta Portal 系列設定檔**。這個設定檔保留真正關閉螢幕的功能與對 Meta 啟動器的處理方式，攝影機和麥克風是否可用則交由面板自行檢查。這些型號尚未實測，因此設定檔不宣告光線感測器，也不指定螢幕密度。
+- 在 Panel Assistant 1.1 中，回報 **`terry`** 的 Portal 會使用 Portal Go 的專用設定檔。第 1 代 Portal 回報硬體識別碼 **`ohana`** 時，會使用 Portal（第 1 代）設定檔。裝置及硬體識別碼皆為 **`aloha`** 時，則會使用 Portal+（第 1 代）設定檔。這三個設定檔皆尚未經過實機確認。
+- 其他回報 **`omni`**（Android 10 平台，據回報 Mini 也使用此平台）、**`aloha`** 或 **`ohana`**（第 1 代 Portal 與 Portal+ 的 Android 9 平台），或 **`cipher`**（據回報為 Portal+ 第 2 代所用）的 Portal，會使用 **Meta Portal 系列設定檔**。這個設定檔保留真正關閉螢幕的功能與對 Meta 啟動器的處理方式，攝影機和麥克風是否可用則交由面板自行檢查。這些型號尚未實測，因此設定檔不宣告光線感測器，也不指定螢幕密度。
 - 回報其他代號的 Portal 會使用[通用設定檔](/zh-hant/install/supported-panels/#every-other-android-panel)，包括回報 `ripley` 的 Portal TV。
 
 面板應用程式的診斷資訊會顯示所選的設定檔。如果你有 Portal Mini、Portal+ 或 Portal Go，歡迎[回報](https://github.com/panel-assistant/android/issues)裝置代號及所選的設定檔，協助確認[面板清單](/zh-hant/install/supported-panels/)中對應的項目。

@@ -61,6 +61,10 @@ Si aparecen algunas entidades y otras no, normalmente se debe al perfil de hardw
 
 La mayoría de los paneles de pared carecen de botones físicos de volumen o encendido, por lo que los consejos habituales de recuperación de Android no se aplican. [Recuperar un panel bloqueado](/es/hardware/guides/rescue-a-stuck-panel/) empieza por la seguridad eléctrica y las soluciones que conservan los datos, y a continuación indica el método de recuperación del fabricante para cada panel.
 
+## La hora o la zona horaria del panel es incorrecta
+
+En Panel Assistant 1.1, con la app del panel 1.1, **Usar la hora y la zona horaria de Home Assistant** está activado por defecto. Cada cinco minutos, el panel consulta la hora de Home Assistant a través de la conexión existente y aplica los cambios de hora y zona horaria que admite el panel. Si hay un desfase importante o una discrepancia de zona horaria que el panel no puede corregir, aparece un aviso. Se conservan los ajustes de hora automática de Android y el servidor NTP que hayas configurado. Desactiva la opción para que Android siga gestionando la hora. Si el desfase es tan grande que el panel no puede establecer una conexión segura, puede que tengas que corregirlo a mano.
+
 ## Otro problema
 
 Si la respuesta no está en este sitio ni en la documentación de referencia que enlaza, pregunta en las [incidencias de la integración](https://github.com/panel-assistant/ha-integration/issues) o, para cualquier tema relacionado con la propia aplicación del panel, en las [incidencias de ha-paneld](https://github.com/panel-assistant/android/issues). Incluye el modelo del panel, la versión que aparece en la página del dispositivo del panel y la descarga de diagnóstico, porque cualquier respuesta partirá de esos tres datos. El diagnóstico ya oculta información sensible, pero léelo completo antes de publicarlo y elimina cualquier dato que aún identifique tu panel, tu red o tu instalación de Home Assistant.

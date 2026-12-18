@@ -73,7 +73,7 @@ Rå inndatahendelser fra Linux bekrefter ikke at Android leverer de samme tasten
 
 Androids sensortjeneste lister vanlige lyssensorer og nærhetssensorer med vekking som ikke krever tillatelse. Eierens opptak viser aktive lysmålinger, men bekrefter verken kalibrerte nærhetsmålinger eller at skjermen vekkes. X2is råsensorfil `/sys/class/st_psensor/psensor_value` fantes ikke på denne XL-enheten.
 
-Diagnostikkeksporten lister også `/sys/class/strelay/relay1`. Det bekrefter verken at en vanlig app kan skrive til den, eller at den styrer reléet på XL. Tilgangen uten utvidede privilegier som fungerte på X2i, er bare målt på den maskinvaren og fastvaren.
+Diagnostikkeksporten lister også `/sys/class/strelay/relay1`. I Panel Assistant 1.1 tilbyr XL-profilen styring av det ene releet via denne filen med omvendt polaritet. Releet slås på når appen skriver `0`. Releet vises bare når panelappen kan lese og skrive filen uten root. Releklemmene virker ikke når panelet får strøm via USB. Det er ennå ikke bekreftet på en XL at filen styrer releet. Den fungerende tilgangen uten utvidede privilegier som ble målt på X2i, gjelder bare den maskinvaren og fastvaren.
 
 Eieren oppklarte den første rapporten om høy CPU-bruk. Dashbordet viste fire kameraer. Et tomt dashbord ga ca. **360 % ledig av 400 %** til sammen på de fire kjernene. Rapporten påviser ingen CPU-feil i Panel Assistant.
 

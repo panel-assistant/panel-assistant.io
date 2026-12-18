@@ -52,6 +52,8 @@ XL 内置的 Home Assistant 浏览器在 Home Assistant 前端 2025.12 和 2026.
 
 从面板应用 1.0.1 起，XL 具有基于已记录输入设备名称的早期按钮和接近感应支持，需要启用 Android 无障碍服务。XL 还具有 [X2i](/zh-hans/hardware/panels/shelly/wall-display-x2i/) 在此固件上展示的 Shelly 共用能力：无需 root 即可完全关闭屏幕，支持返回和主屏幕，但不支持最近任务。Panel Assistant 启动时会在面板上检查其自身传感器。尚未确认过 XL 实机，欢迎用户提供报告；请参阅 [X2i 对系列其他型号意味着什么](/zh-hans/hardware/panels/shelly/#x2i-对系列其他型号的意义)。
 
+导出的诊断信息还列出了 `/sys/class/strelay/relay1`。在 Panel Assistant 1.1 中，XL 的配置文件通过这个文件提供单路继电器控制，其极性反转（写入 `0` 时开启）。只有当面板应用无需 root 即可读写该文件时，才会显示继电器。面板通过 USB 供电时，继电器接线端不起作用。该文件能否切换继电器尚未在 XL 实机上验证；X2i 实测可用的无需特权的继电器途径仅适用于当时测试的硬件和固件。
+
 有关访问方式的完整分析、OTA 更新端点（`WallDisplayV2` 分支）和固件版本历史，请参阅 [Wall Display 系列页面](/zh-hans/hardware/panels/shelly/)。
 
 ## 来源

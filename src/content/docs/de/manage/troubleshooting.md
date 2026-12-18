@@ -61,6 +61,10 @@ Wenn manche Entitäten erscheinen und andere nicht, liegt das meist am Hardwarep
 
 Die meisten Wandpanels haben keine physischen Lautstärke- oder Ein/Aus-Tasten. Die üblichen Android-Wiederherstellungsanleitungen greifen deshalb nicht. [Ein festhängendes Panel wiederherstellen](/de/hardware/guides/rescue-a-stuck-panel/) beginnt mit elektrischer Sicherheit und Maßnahmen ohne Datenverlust und beschreibt anschließend die Wiederherstellungswege der Hersteller für die einzelnen Panels.
 
+## Die Uhrzeit oder Zeitzone des Panels stimmt nicht
+
+In Panel Assistant 1.1 mit der Panel-App 1.1 ist **Uhrzeit und Zeitzone von Home Assistant verwenden** standardmäßig eingeschaltet. Das Panel prüft alle fünf Minuten über die bestehende Verbindung die Uhrzeit von Home Assistant und übernimmt Änderungen an Uhrzeit und Zeitzone, soweit das Panel dies zulässt. Kann es eine größere Zeitabweichung oder eine abweichende Zeitzone nicht korrigieren, zeigt es eine Warnung. Androids Einstellungen für die automatische Uhrzeit und ein von dir eingestellter NTP-Server bleiben erhalten. Schalte die Option aus, damit Android die Uhrzeit verwaltet. Geht die Uhr so stark falsch, dass das Panel keine sichere Verbindung aufbauen kann, musst du sie gegebenenfalls von Hand stellen.
+
 ## Etwas anderes
 
 Wenn du die Antwort weder auf dieser Website noch in der verlinkten Referenzdokumentation findest, frage in den [Issues der Integration](https://github.com/panel-assistant/ha-integration/issues) oder, wenn es um die Panel-App selbst geht, in den [ha-paneld-Issues](https://github.com/panel-assistant/android/issues). Nenne das Panelmodell und die Version von der Geräteseite des Panels und füge den Diagnose-Download bei, denn diese drei Angaben sind der Ausgangspunkt für jede Antwort. Die Diagnosedaten sind bereits bereinigt. Lies sie trotzdem vor einer öffentlichen Veröffentlichung durch und entferne alles Verbliebene, das dein Panel, dein Netzwerk oder deine Home Assistant-Einrichtung identifiziert.

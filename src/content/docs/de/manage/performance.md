@@ -72,7 +72,7 @@ Automatisches Lernen kann nicht jede Abhängigkeit einer benutzerdefinierten Kar
 
 Wenn alte gelernte Nachweise oder manuelle Entscheidungen das Dashboard nicht mehr beschreiben, verwende **Gelernte Daten zurücksetzen** auf der Entitätenseite. Nach deiner Bestätigung werden gelernte Zugehörigkeiten, Fixierungen, Ausschlüsse und ignorierte Sicherheitsentscheidungen gelöscht. Der bewährte aktive Filter bleibt erhalten und ein neuer Scan beginnt. Während der Kandidat neu aufgebaut wird, bleibt der Filter als Rückfalloption bestehen.
 
-In Entwicklungsbuilds der Panel Assistant-Integration 1.1 mit **Alle Panels → Entitätsfilter** kannst du die Dashboard-Ergebnisse prüfen und Entscheidungen auf dem Server speichern. Eine dort gespeicherte Entscheidung wird nicht auf den aktiven Filter eines Panels angewendet.
+In Panel Assistant 1.1 unter **Alle Panels → Entitätsfilter** kannst du die Dashboard-Ergebnisse prüfen und Entscheidungen auf dem Server speichern. Eine dort gespeicherte Entscheidung wird nicht auf den aktiven Filter eines Panels angewendet.
 
 ### 2. Das Dashboard selbst vereinfachen
 

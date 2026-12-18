@@ -52,6 +52,8 @@ Der integrierte Home Assistant-Browser des XL hatte Darstellungs- und Layoutprob
 
 Ab Panel-App 1.0.1 ist frühe Unterstützung für die Tasten und den Näherungssensor des XL enthalten, basierend auf erfassten Eingaben. Das XL teilt die am [X2i](/de/hardware/panels/shelly/wall-display-x2i/) beobachteten Shelly-Fähigkeiten dieser Firmware: vollständiges Ausschalten des Bildschirms ohne Root sowie Zurück und Home ohne Übersicht der letzten Apps. Die eigenen Sensoren werden beim Start von Panel Assistant auf dem Panel geprüft. Noch wurde kein XL bestätigt; ein Bericht eines Besitzers ist daher willkommen. Siehe [Was das X2i für den Rest der Reihe bedeutet](/de/hardware/panels/shelly/#what-the-x2i-means-for-the-rest-of-the-line).
 
+Der Diagnoseexport eines XL nennt `/sys/class/strelay/relay1`. In Panel Assistant 1.1 stellt das XL-Profil sein einzelnes Relais über diese Datei mit umgekehrter Polarität bereit. Schreiben von `0` schaltet es ein. Das Relais erscheint nur, wenn die Panel-App die Datei ohne Root lesen und beschreiben kann. Bei USB-Stromversorgung bleiben die Relaisklemmen ohne Funktion. Dass die Datei das Relais schaltet, wurde noch nicht an einem XL bestätigt. Der am X2i gemessene Steuerpfad ohne Root gilt nur für dessen Hardware und Firmware.
+
 Auf der [Seite zur Wall Display-Familie](/de/hardware/panels/shelly/) findest du die vollständige Begründung des Zugangsmodells, die OTA-Update-Endpunkte (`WallDisplayV2`-Zweig) und den Versionsverlauf der Firmware.
 
 ## Quelle

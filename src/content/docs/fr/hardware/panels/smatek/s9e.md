@@ -114,7 +114,7 @@ echo 1 > /sys/class/st_relay/relay1
 
 ## Boutons : `F1` à `F4` via l’auxiliaire root
 
-Avec le profil S9E expérimental intégré à l’application du panneau 1.0.8 et à l’application de développement 1.1, l’auxiliaire root lit les quatre touches via evdev. Home Assistant reçoit `KEYCODE_F1` à `KEYCODE_F4` sur `event.<panel>_button`, avec un événement `_RELEASED` correspondant au relâchement de chaque touche. Le profil capture les touches de façon exclusive pour éviter de signaler chaque appui une seconde fois via l’accessibilité Android.
+À partir de la version 1.0.8 de l’application du panneau, avec le profil S9E expérimental intégré, l’auxiliaire root lit les quatre touches via evdev. Home Assistant reçoit `KEYCODE_F1` à `KEYCODE_F4` sur `event.<panel>_button`, avec un événement `_RELEASED` correspondant au relâchement de chaque touche. Le profil capture les touches de façon exclusive pour éviter de signaler chaque appui une seconde fois via l’accessibilité Android.
 
 ## LED : rétroéclairage GPIO par bouton
 

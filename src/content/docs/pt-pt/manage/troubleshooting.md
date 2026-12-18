@@ -78,6 +78,10 @@ Quando aparecem algumas entidades e faltam outras, a causa costuma ser o perfil 
 
 A maioria dos painéis de parede não tem botões físicos de volume ou de ligar, pelo que as indicações habituais de recuperação do Android não se aplicam. [Recuperar um painel bloqueado](/pt-pt/hardware/guides/rescue-a-stuck-panel/) começa pela segurança elétrica e pelas soluções que preservam os dados e indica depois o método de recuperação do fabricante para cada painel.
 
+## A hora ou o fuso horário do painel está incorreto
+
+No Panel Assistant 1.1, com a aplicação do painel 1.1, **Usar a hora e o fuso horário do Home Assistant** está ativo por predefinição. A cada cinco minutos, o painel verifica a hora do Home Assistant pela ligação existente e aplica as alterações de hora e fuso horário que o painel permite. É apresentado um aviso se houver um desvio grande no relógio ou uma diferença de fuso horário que o painel não consiga corrigir. As definições de hora automática do Android e qualquer servidor NTP que tenha configurado são mantidos. Desative esta opção para deixar o Android gerir a hora. Se o desvio for tão grande que impeça o painel de estabelecer uma ligação segura, pode ser necessário acertar o relógio manualmente.
+
 ## Outros problemas
 
 Se não encontrar a resposta neste site nem na documentação de referência indicada, peça ajuda na [lista de problemas da integração](https://github.com/panel-assistant/ha-integration/issues). Para questões sobre a própria aplicação do painel, use a [lista de problemas do ha-paneld](https://github.com/panel-assistant/android/issues). Inclua o modelo, a versão indicada na página do dispositivo e o ficheiro de diagnóstico descarregado. Estes são os dados necessários para começar a investigar. O ficheiro de diagnóstico já tem dados sensíveis ocultados. Leia-o antes de o publicar e remova qualquer informação que ainda possa identificar o painel, a sua rede ou a sua instalação do Home Assistant.

@@ -27,6 +27,12 @@ Når den lærte model er pålidelig, og den aktive hardwareprofil giver adgang t
 
 Begge entiteter er utilgængelige, indtil der er tilstrækkeligt med målinger, og når sensoren ikke fungerer korrekt. Panelet viser ingen tilsyneladende sikker værdi fra en model, det ikke stoler på. En sensor med kun to værdier kan stadig registrere tilstedeværelse og håndbevægelser til vækning. Panelet rapporterer kun et nærhedsniveau, når signalet understøtter det.
 
+## Skærmdvale
+
+Med **Automatisk dvale** slukker panelet skærmen, når der ikke er nogen i nærheden. **Tilstedeværelse** bestemmer, hvordan panelet registrerer det. **Automatisk** lærer at tolke nærhedssensoren ud fra dine berøringer. **Home Assistant-enhed** bruger tilstedeværelsesenheder i panelets område. **Manuel (konfigurationsguide)** bruger målingerne fra guiden, og **Hybrid** tager udgangspunkt i dem og fortsætter med at lære. Berøring af skærmen tæller altid som tilstedeværelse. Med **Fra**, eller hvis **Home Assistant-enhed** ikke har en brugbar enhed, slukker skærmen efter den tid uden berøring, der er angivet i **Forsinkelse efter sidste berøring**. Standarden er 30 sekunder.
+
+I Panel Assistant 1.1 med panelapp 1.1 kan **Lys i rummet tæller som tilstedeværelse** bruges i alle tilstande under **Tilstedeværelse**. Indstillingen er slået fra som standard. Lys i panelets område eller lys, som du selv vælger, tæller som tilstedeværelse, når de er tændt. Skærmen vågner, når et af lysene tændes. Når alle lys, der tæller med, er slukket, og ingen andre kilder registrerer tilstedeværelse, slukker skærmen tidligst efter forsinkelsen siden sidste berøring. Indstillingen har ingen virkning, når **Automatisk dvale** er slået fra. I Panel Assistant 1.1 findes **Forsinkelse efter sidste berøring** også som en talentitet på panelets enhed i Home Assistant, deaktiveret ved oprettelse.
+
 <a id="wake-on-wave"></a>
 
 ## Væk ved håndbevægelse

@@ -19,7 +19,7 @@ sourceCommit: e0363f58e1f5d1e1ef290e2bc3b240e3a89b015c
 ---
 
 :::note
-**Por testar.** O Panel Assistant ainda não foi executado num Portal Go, <span lang="en">and the Android codename it reports has not been seen.</span> A aplicação do painel só lhe atribui o perfil da família Meta Portal se indicar `omni` ou `aloha`. Caso contrário, usa o perfil Genérico.
+**Por testar.** O Panel Assistant ainda não foi executado num Portal Go e o projeto ainda não observou o nome de código que o Android indica neste modelo. No Panel Assistant 1.1, o Portal Go tem um perfil próprio. A aplicação seleciona-o quando o Portal indica `terry`, o nome de código atribuído a este modelo pela investigação da comunidade. O perfil ainda não foi confirmado numa unidade física e mantém a câmara e o microfone desativados até serem verificados neste modelo. Como o perfil declara a bateria, o painel disponibiliza no Home Assistant sensores de nível, estado de carregamento, temperatura e estado da bateria, e o sensor binário **Ligado à alimentação externa**.
 :::
 
 O Portal Go é o Portal portátil de 2021. Tem um ecrã de 10,1 pol. e 1280×800, como o Portal 10" (2.ª geração), uma bateria de 44 Wh e uma base de carregamento. Se for usado como painel de parede, fica normalmente na base. A bateria é relevante sobretudo porque um painel sempre ligado a mantém totalmente carregada. A documentação da Meta sobre ADB inclui este modelo, cuja porta USB-C fica atrás de uma tampa de borracha.

@@ -78,6 +78,10 @@ Om vissa entiteter visas men andra saknas beror det oftast på modellens hårdva
 
 De flesta väggpaneler har inga fysiska volymknappar eller strömknappar. Vanliga råd om Android-återställning gäller därför inte. [Få igång en panel som har fastnat](/sv/hardware/guides/rescue-a-stuck-panel/) börjar med elsäkerhet och åtgärder som bevarar data och visar sedan tillverkarens återställningsmetod för varje panel.
 
+## Panelens klocka eller tidszon är fel
+
+I Panel Assistant 1.1 med panelappen 1.1 är **Använd tid och tidszon från Home Assistant** på som standard. Var femte minut kontrollerar panelen tiden i Home Assistant via den befintliga anslutningen och rättar tiden och tidszonen där panelen tillåter det. En varning visas om klockan går mycket fel eller om tidszonen avviker och panelen inte kan rätta den. Androids inställningar för automatisk tid och eventuell NTP-server behålls. Stäng av inställningen om du vill låta Android sköta tiden. Om klockan går så fel att panelen inte kan upprätta en säker anslutning kan du behöva ställa den manuellt.
+
 <a id="something-else"></a>
 
 ## Andra problem

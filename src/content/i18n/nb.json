@@ -118,6 +118,7 @@
   "sidebar.overview": "Oversikt",
   "sidebar.profiles_overview": "Oversikt",
   "sidebar.firmware_overview": "Oversikt",
+  "sidebar.submit_firmware": "Send inn en fastvaredump",
   "sidebar.third_party_tools": "Tredjepartsverktøy",
   "sidebar.wall_display_original": "Wall Display (opprinnelig modell)",
   "sidebar.release_notes": "Versjonsnotater",

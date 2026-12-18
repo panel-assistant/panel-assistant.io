@@ -41,7 +41,7 @@ Rækkefølgen i trin 4 betyder, at HTTP-svaret sendes _før_ genstarten, så kal
 
 Lokal administration forbliver tilgængelig, hvis en profil svigter. Hvis ingen installeret panelspecifik profil kan køre, vælger ha-paneld normalt den medfølgende reserveprofil `generic.yaml`. Hvis den mangler eller er beskadiget, bevarer en nødkontrakt uden funktionserklæringer den lokale administration uden at antage hardwareunderstøttelse.
 
-I det kompatible udviklingsmiljø med Panel Assistant 1.1 ligger det administrerede profilbibliotek i Home Assistant. **Kontrollér** forhåndsviser ugemt YAML på det valgte panel. **Gem profil** opretter en revision i biblioteket og kan opdatere den revision, som tildelte paneler følger. En tilsidesættelse for et bestemt panel har forrang frem for fælles standard for typen. Levering går stadig via panelets validering og aktivering ved genstart. **Gendannelse** er adskilt fra biblioteket, og en central tildeling eller standardregel kan tilsidesætte eller forhindre gendannelse.
+I Panel Assistant 1.1 med panelapp 1.1 ligger det administrerede profilbibliotek i Home Assistant. **Kontrollér** forhåndsviser ugemt YAML på det valgte panel. **Gem profil** opretter en revision i biblioteket og kan opdatere den revision, som tildelte paneler følger. En tilsidesættelse for et bestemt panel har forrang frem for fælles standard for typen. Levering går stadig via panelets validering og aktivering ved genstart. **Gendannelse** er adskilt fra biblioteket, og en central tildeling eller standardregel kan tilsidesætte eller forhindre gendannelse.
 
 <a id="sources-and-immutability"></a>
 
@@ -100,7 +100,7 @@ Kladden indeholder bevidst ukendte værdier og TODO-punkter. En bidragyder får 
 
 ## Skema og kompatibilitet
 
-Profilskemaets beskrivelse og driverkataloget er typebestemte kontrakter, som den kørende app bruger ved validering. Den selvstændige <span lang="en">**Profile**</span>-side i 1.0 viser oplysningerne. I udviklingseditoren til 1.1 leverer det valgte panel skemaet og validerer YAML. Almindelige ukendte felter giver valideringsfejl. Krævede id'er for drivere og opskrifter skal findes i den kørende kerne. Kun skema 2 accepteres som dokumentformat. Panelet kan stadig identificere, eksportere og slette gemte revisioner med skema 1. De kan ikke aktiveres eller bruges til tilbagerulning.
+Profilskemaets beskrivelse og driverkataloget er typebestemte kontrakter, som den kørende app bruger ved validering. Den selvstændige <span lang="en">**Profile**</span>-side i 1.0 viser oplysningerne. I editoren i Panel Assistant 1.1 leverer det valgte panel skemaet og validerer YAML. Almindelige ukendte felter giver valideringsfejl. Krævede id'er for drivere og opskrifter skal findes i den kørende kerne. Kun skema 2 accepteres som dokumentformat. Panelet kan stadig identificere, eksportere og slette gemte revisioner med skema 1. De kan ikke aktiveres eller bruges til tilbagerulning.
 
 Profilens indholdsversion er uafhængig af dokumentskemaet. Installerede profiler valideres igen efter en appopdatering, og en inkompatibel lokal revision kan ikke erstatte en fungerende aktiv profil.
 

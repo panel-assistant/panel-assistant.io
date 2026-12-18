@@ -4,7 +4,7 @@ description: Selitteellinen yleiskatsaus skeeman 2 paneeliprofiileihin ja paneel
 sourceCommit: faf4749b709b6d8fed83947ab1c421315c48c77d
 ---
 
-Ajonaikaiset paneeliprofiilit ovat suljettuun, versioituun skeemaan perustuvia YAML-dokumentteja. Tällä sivulla kuvataan rakenne ja sen säännöt. Käynnissä oleva paneelisovellus tarjoaa koneellisesti luettavan skeemakuvauksen ja ajuriluettelon. Käytä julkaistussa paneelisovelluksessa 1.0 erillistä <span lang="en">**Profile**</span>-sivua. Yhteensopivassa Panel Assistantin 1.1-kehityskokoonpanossa avaa **Kaikki paneelit** → **Profiilit** ja valitse paneeli kohdassa **Tarkistuspaneeli**. Editori käyttää kohdepaneelin skeemaa, ja **Tarkista** tekee validoinnin siinä paneelissa.
+Ajonaikaiset paneeliprofiilit ovat suljettuun, versioituun skeemaan perustuvia YAML-dokumentteja. Tällä sivulla kuvataan rakenne ja sen säännöt. Käynnissä oleva paneelisovellus tarjoaa koneellisesti luettavan skeemakuvauksen ja ajuriluettelon. Käytä julkaistussa paneelisovelluksessa 1.0 erillistä <span lang="en">**Profile**</span>-sivua. Panel Assistant 1.1:ssä paneelisovelluksen versiolla 1.1 avaa **Kaikki paneelit** → **Profiilit** ja valitse paneeli kohdassa **Tarkistuspaneeli**. Editori käyttää kohdepaneelin skeemaa, ja **Tarkista** tekee validoinnin siinä paneelissa.
 
 <a id="document-model"></a>
 

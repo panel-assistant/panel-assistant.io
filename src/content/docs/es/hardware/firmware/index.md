@@ -28,6 +28,8 @@ El índice solo enumera las compilaciones que se han encontrado. La ausencia de 
 - La página de [Smatek S9E](/es/hardware/panels/smatek/s9e/#versiones-de-firmware) describe las dos imágenes de firmware original analizadas y sus diferencias.
 - [Meta Portal](/es/hardware/panels/meta/): el [índice de compilaciones](/es/hardware/firmware/builds/) enumera metadatos de paquetes comprobados manualmente y enlaces a descargas archivadas del fabricante.
 
+Para ayudar a incorporar compatibilidad con otro modelo de panel, consulta [Enviar un volcado de firmware](/es/hardware/firmware/submit/) para recopilar por ADB un volcado de solo lectura con datos identificativos ocultos y compartirlo.
+
 Antes de cambiar el firmware de cualquier panel, lee [Copia de seguridad y restauración del firmware](/es/hardware/guides/firmware-backup-and-restore/).
 
 <span id="firmware-updates-and-capabilities"></span>

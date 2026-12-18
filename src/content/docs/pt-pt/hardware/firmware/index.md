@@ -32,6 +32,8 @@ O índice lista apenas as compilações encontradas. A ausência de uma entrada 
 - [Meta Portal](/pt-pt/hardware/panels/meta/): o [índice de compilações](/pt-pt/hardware/firmware/builds/) lista metadados de pacotes verificados manualmente e ligações para transferências arquivadas do fabricante.
 - Smatek S9E: as duas imagens de origem analisadas e as suas diferenças estão na página [Smatek S9E](/pt-pt/hardware/panels/smatek/s9e/#firmware-versions).
 
+Para ajudar a acrescentar suporte a outro modelo de painel, consulte [Enviar uma cópia do firmware](/pt-pt/hardware/firmware/submit/) para recolher por ADB e partilhar uma cópia de só leitura com dados identificativos ocultados.
+
 Antes de alterar o firmware de qualquer painel, leia [Cópia de segurança e restauro de firmware](/pt-pt/hardware/guides/firmware-backup-and-restore/).
 
 <span id="firmware-updates-and-capabilities"></span>

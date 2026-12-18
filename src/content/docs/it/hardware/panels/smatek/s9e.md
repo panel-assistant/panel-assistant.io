@@ -114,7 +114,7 @@ echo 1 > /sys/class/st_relay/relay1
 
 ## Pulsanti: da `F1` a `F4` tramite l’helper root
 
-Con il profilo S9E sperimentale incluso nell’app del pannello 1.0.8 e nell’app 1.1 in sviluppo, l’helper root legge i quattro tasti tramite evdev. Home Assistant riceve da `KEYCODE_F1` a `KEYCODE_F4` su `event.<panel>_button`, con un evento `_RELEASED` corrispondente al rilascio di ogni tasto. Il profilo acquisisce i tasti in esclusiva per evitare di segnalare ogni pressione due volte tramite l’accessibilità Android.
+Dalla versione 1.0.8 dell’app del pannello, con il profilo S9E sperimentale incluso, l’helper root legge i quattro tasti tramite evdev. Home Assistant riceve da `KEYCODE_F1` a `KEYCODE_F4` su `event.<panel>_button`, con un evento `_RELEASED` corrispondente al rilascio di ogni tasto. Il profilo acquisisce i tasti in esclusiva per evitare di segnalare ogni pressione due volte tramite l’accessibilità Android.
 
 ## LED: retroilluminazione GPIO per pulsante
 

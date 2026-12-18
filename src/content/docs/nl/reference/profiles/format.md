@@ -4,7 +4,7 @@ description: Een toegelicht overzicht van schema-2-paneelprofielen, met de valid
 sourceCommit: 1969c9acf0faa42c05410c5b96af34f9e6b10eb4
 ---
 
-Runtime-paneelprofielen zijn YAML-documenten met een gesloten schema met versienummer. Op deze pagina vind je een toegelicht overzicht. De draaiende paneel-app beheert de machineleesbare beschrijving van het schema en de drivercatalogus. Gebruik met de uitgebrachte paneel-app 1.0 de zelfstandige pagina **Profiel**. Kies met de compatibele Panel Assistant 1.1-ontwikkelversies een paneel onder **Controleren op** in **Alle panelen** → **Profielen**. De editor gebruikt het schema van dat paneel en met **Controleren** valideer je de YAML op dat paneel.
+Runtime-paneelprofielen zijn YAML-documenten met een gesloten schema met versienummer. Op deze pagina vind je een toegelicht overzicht. De draaiende paneel-app beheert de machineleesbare beschrijving van het schema en de drivercatalogus. Gebruik met de uitgebrachte paneel-app 1.0 de zelfstandige pagina **Profiel**. Kies in Panel Assistant 1.1 met versie 1.1 van de paneel-app een paneel onder **Controleren op** in **Alle panelen** → **Profielen**. De editor gebruikt het schema van dat paneel en met **Controleren** valideer je de YAML op dat paneel.
 
 ## Documentmodel
 

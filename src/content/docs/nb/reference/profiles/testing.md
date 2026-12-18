@@ -12,7 +12,7 @@ En gyldig YAML-fil er ennå ikke en verifisert maskinvareprofil. Validering vise
 
 Sørg for at noen på stedet kan se og berøre panelet når en kandidat påvirker skjermstrøm, inndatafangst, LED-er, reléer, appstartere, pakker eller maskinvare som krever privilegier. Ikke start et eksternt panel på nytt, avinstaller appen eller installer ny fastvare som del av profiltestingen. Ikke start et eksternt, PIN-låst panel på nytt. Androids filbaserte kryptering kan hindre ha-paneld i å starte før panelet låses opp.
 
-Bekreft at den aktive revisjonen fungerer, og sjekk hvilken revisjon du kan gjenopprette før du gjør klar en endring. I den utgitte panelappen 1.0 bruker du den frittstående siden <span lang="en">**Profile**</span>. Med en kompatibel utviklingsversjon av Panel Assistant 1.1 og panelappen åpner du **Alle paneler** → **Profiler**, velger panelet under **Panelverktøy** og åpner **Gjenoppretting**. Eksporter eller behold nøyaktig YAML for både aktiv revisjon og den nye kandidaten. Kontroller at panelet fortsatt kan nås i det lokale administrasjonsgrensesnittet, og at et vanlig dashbord er konfigurert før du tester skjermoppførsel.
+Bekreft at den aktive revisjonen fungerer, og sjekk hvilken revisjon du kan gjenopprette før du gjør klar en endring. I den utgitte panelappen 1.0 bruker du den frittstående siden <span lang="en">**Profile**</span>. Med Panel Assistant 1.1 og panelapp 1.1 åpner du **Alle paneler** → **Profiler**, velger panelet under **Panelverktøy** og åpner **Gjenoppretting**. Eksporter eller behold nøyaktig YAML for både aktiv revisjon og den nye kandidaten. Kontroller at panelet fortsatt kan nås i det lokale administrasjonsgrensesnittet, og at et vanlig dashbord er konfigurert før du tester skjermoppførsel.
 
 <a id="staged-test-sequence"></a>
 
@@ -22,9 +22,9 @@ Bekreft at den aktive revisjonen fungerer, og sjekk hvilken revisjon du kan gjen
 
 ### Trinn 1: Bare identitet og samsvar
 
-Begynn med metadata, krav og presise samsvarsregler. Utelat valgfri maskinvare. På <span lang="en">**Profile**</span>-siden i 1.0 importerer og validerer du uten å aktivere. I profilredigeringen i utviklingsversjonen av 1.1 velger du målpanelet under **Kontroller på** og deretter **Kontroller** for å validere og sammenligne ulagret YAML på panelet. Sjekk at riktig fingeravtrykk gir treff, og at nesten like enheter ikke gjør det. Dette er særlig viktig for paneler som deler en Rockchip-referansemodell. Hvis en profil også har et bredt reservevalg, gir du den gruppen lavere grenprioritet. Test et sammenfall mellom profiler der en annen enhets eksakte regel skal vinne.
+Begynn med metadata, krav og presise samsvarsregler. Utelat valgfri maskinvare. På <span lang="en">**Profile**</span>-siden i 1.0 importerer og validerer du uten å aktivere. I profilredigeringen i Panel Assistant 1.1 velger du målpanelet under **Kontroller på** og deretter **Kontroller** for å validere og sammenligne ulagret YAML på panelet. Sjekk at riktig fingeravtrykk gir treff, og at nesten like enheter ikke gjør det. Dette er særlig viktig for paneler som deler en Rockchip-referansemodell. Hvis en profil også har et bredt reservevalg, gir du den gruppen lavere grenprioritet. Test et sammenfall mellom profiler der en annen enhets eksakte regel skal vinne.
 
-Aktiver denne minimale revisjonen først. I 1.0 lagrer du en inaktiv lokal revisjon før du aktiverer den. I den administrerte arbeidsflyten i utviklingsversjonen av 1.1 lagrer du en uavhengig profil før du tilordner den til testpanelet. Hvis du lagrer endringer i en delt profil, kan panelene den er tilordnet, oppdateres. Sjekk at tjenesten kommer tilbake, riktig revisjon kjører, funksjonene som er trygge med Generic fortsatt virker, og tilbakerulling gjenoppretter forrige revisjon. Kontroller den gjeldende sentrale tilordningen eller standarden før du stoler på at et administrert panel fortsetter å bruke den gjenopprettede revisjonen.
+Aktiver denne minimale revisjonen først. I 1.0 lagrer du en inaktiv lokal revisjon før du aktiverer den. I den administrerte arbeidsflyten i Panel Assistant 1.1 lagrer du en uavhengig profil før du tilordner den til testpanelet. Hvis du lagrer endringer i en delt profil, kan panelene den er tilordnet, oppdateres. Sjekk at tjenesten kommer tilbake, riktig revisjon kjører, funksjonene som er trygge med Generic fortsatt virker, og tilbakerulling gjenoppretter forrige revisjon. Kontroller den gjeldende sentrale tilordningen eller standarden før du stoler på at et administrert panel fortsetter å bruke den gjenopprettede revisjonen.
 
 <a id="stage-2-standard-android-capabilities"></a>
 
@@ -62,7 +62,7 @@ En driver som bruker root eller hjelperen, må holde seg til den kompilerte oper
 
 Start ha-paneld på nytt gjennom profilaktiveringen. Test deretter en vanlig omstart av enheten bare når noen er fysisk til stede og omstart ellers er trygt. Bekreft at den valgte revisjonen kommer tilbake, at tap av rettigheter rapporteres, og at administrasjonsgrensesnittet fortsatt fungerer hvis en driversjekk mislykkes.
 
-Forhåndsvis en bevisst ugyldig eller inkompatibel kandidat, og bekreft at den vanlige arbeidsflyten ikke kan aktivere den. I det innebygde 1.0-grensesnittet må valideringen i forhåndsvisningen lykkes før <span lang="en">**Save revision**</span>. I profilredigeringen i utviklingsversjonen av 1.1 bruker du **Kontroller** på målpanelet før du lagrer eller tilordner. Test også i et utviklingsmiljø at en allerede installert revisjon som blir inkompatibel etter en kjerneoppgradering, automatisk rulles tilbake til den sist fungerende revisjonen. Kontroller at endrede funksjoner både fjerner utdaterte entiteter fra Home Assistants automatiske oppdagelse og legger til nye.
+Forhåndsvis en bevisst ugyldig eller inkompatibel kandidat, og bekreft at den vanlige arbeidsflyten ikke kan aktivere den. I det innebygde 1.0-grensesnittet må valideringen i forhåndsvisningen lykkes før <span lang="en">**Save revision**</span>. I profilredigeringen i Panel Assistant 1.1 bruker du **Kontroller** på målpanelet før du lagrer eller tilordner. Test også i et utviklingsmiljø at en allerede installert revisjon som blir inkompatibel etter en kjerneoppgradering, automatisk rulles tilbake til den sist fungerende revisjonen. Kontroller at endrede funksjoner både fjerner utdaterte entiteter fra Home Assistants automatiske oppdagelse og legger til nye.
 
 <a id="what-to-record"></a>
 
@@ -114,7 +114,7 @@ Validering bekrefter deklarasjonen og parameterne. Kontroller den fysiske maskin
 
 ### Aktiveringen står som ventende og siden mister forbindelsen
 
-Det er normalt at forbindelsen brytes kortvarig når tjenesten starter på nytt. Den utgitte <span lang="en">**Profile**</span>-siden i 1.0 henter jevnlig status og katalogen. Koble til samme panel på nytt og sjekk om kandidaten ble aktiv, forble ventende en kort stund eller ble rullet tilbake automatisk. I profilredigeringen i utviklingsversjonen av 1.1 kontrollerer du den rapporterte kjørende versjonen etter at panelet er tilkoblet igjen. En lagret tilordning alene bekrefter ikke at aktivering har skjedd.
+Det er normalt at forbindelsen brytes kortvarig når tjenesten starter på nytt. Den utgitte <span lang="en">**Profile**</span>-siden i 1.0 henter jevnlig status og katalogen. Koble til samme panel på nytt og sjekk om kandidaten ble aktiv, forble ventende en kort stund eller ble rullet tilbake automatisk. I profilredigeringen i Panel Assistant 1.1 kontrollerer du den rapporterte kjørende versjonen etter at panelet er tilkoblet igjen. En lagret tilordning alene bekrefter ikke at aktivering har skjedd.
 
 <a id="the-candidate-auto-rolled-back"></a>
 
@@ -126,7 +126,7 @@ Behold den sist fungerende revisjonen aktiv. På et sentralt administrert panel 
 
 ### Forhåndsvisningen for lagring eller aktiveringen er utdatert
 
-Hvis forhåndsvisningen er utdatert i <span lang="en">**Profile**</span>-siden i 1.0, validerer du den uendrede YAML-koden på nytt og prøver <span lang="en">**Save revision**</span> igjen. Lagringen på panelet bruker et kortvarig engangstoken bundet til de nøyaktige YAML-bytene. Hvis aktiveringen melder om en utdatert katalogrevisjon, laster du katalogen på nytt, sammenligner igjen og prøver å aktivere den nøyaktige revisjonen du kontrollerte. Hvis en annen har oppdatert den delte revisjonen i profilredigeringen i utviklingsversjonen av 1.1, laster du den på nytt og sammenligner igjen, eller bruker **Rediger en kopi** for å beholde et uavhengig utkast.
+Hvis forhåndsvisningen er utdatert i <span lang="en">**Profile**</span>-siden i 1.0, validerer du den uendrede YAML-koden på nytt og prøver <span lang="en">**Save revision**</span> igjen. Lagringen på panelet bruker et kortvarig engangstoken bundet til de nøyaktige YAML-bytene. Hvis aktiveringen melder om en utdatert katalogrevisjon, laster du katalogen på nytt, sammenligner igjen og prøver å aktivere den nøyaktige revisjonen du kontrollerte. Hvis en annen har oppdatert den delte revisjonen i profilredigeringen i Panel Assistant 1.1, laster du den på nytt og sammenligner igjen, eller bruker **Rediger en kopi** for å beholde et uavhengig utkast.
 
 <a id="the-local-profile-catalogue-is-full"></a>
 

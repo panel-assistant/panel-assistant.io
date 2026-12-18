@@ -19,7 +19,7 @@ sourceCommit: e0363f58e1f5d1e1ef290e2bc3b240e3a89b015c
 ---
 
 :::note
-**未測試。** 尚未在 Portal Go 上執行 Panel Assistant。<span lang="en">and the Android codename it reports has not been seen.</span> 只有在裝置回報 `omni` 或 `aloha` 時，面板應用程式才會選用 Meta Portal 系列設定檔，否則會使用通用設定檔。
+**未測試。** 專案尚未在 Portal Go 上執行 Panel Assistant，也尚未在實機上看到它回報的 Android 裝置代號。在 Panel Assistant 1.1 中，若裝置回報社群研究指出的型號代號 `terry`，面板應用程式會選用 Portal Go 的專用設定檔。這個設定檔尚未經實機確認，在此型號的攝影機和麥克風通過檢查前會保持關閉。由於設定檔宣告配有電池，面板會在 Home Assistant 中提供**電池電量**、**電池狀態**、**電池溫度**、**電池健康狀況**感測器和**外部電源已連接**二元感測器。
 :::
 
 Portal Go 是 2021 年推出的可攜式 Portal。它配備與 10 吋（第 2 代）相同的 10.1 吋 1280×800 螢幕，另有 44 Wh 電池與充電座。作為壁掛面板使用時，通常會放在充電座上。長時間開著當面板，電池便會一直保持滿電，這是使用電池時主要需要考量的事。Meta 的 ADB 文件涵蓋此型號，USB-C 連接埠位於橡膠蓋下方。

@@ -151,6 +151,7 @@
   "sidebar.overview": "Overzicht",
   "sidebar.profiles_overview": "Overzicht",
   "sidebar.firmware_overview": "Overzicht",
+  "sidebar.submit_firmware": "Een firmwaredump indienen",
   "sidebar.third_party_tools": "Hulpmiddelen van derden",
   "sidebar.wall_display_original": "Wall Display (oorspronkelijk)",
   "sidebar.updates_recovery": "Updates en herstel",

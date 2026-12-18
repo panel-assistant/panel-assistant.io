@@ -85,7 +85,7 @@ Az automatikus tanulással nem lehet igazolni egy egyéni kártya vagy dinamikus
 
 Ha a korábban megtanult adatok vagy kézi döntések már nem írják le az irányítópultot, válaszd a **Tanult adatok visszaállítása** lehetőséget az **Entitások** oldalon. A megerősítés után törli a megtanult tagságot, a rögzítéseket, a kizárásokat és a biztonsági figyelmeztetések figyelmen kívül hagyására vonatkozó döntéseket, megőrzi a működő aktív szűrőt, és új beolvasást indít. A javasolt készlet újraépítése alatt az aktív szűrő marad a tartalék.
 
-A Panel Assistant 1.1 integráció azon fejlesztői buildjeiben, amelyekben elérhető az **Összes panel → Entitásszűrő**, ott nézheted át az irányítópultra vonatkozó megállapításokat és mentheted a döntéseket a szerverre. Az ott mentett döntés nem módosítja a panel aktív szűrőjét.
+A Panel Assistant 1.1-ben az **Összes panel → Entitásszűrő** alatt nézheted át az irányítópultra vonatkozó megállapításokat és mentheted a döntéseket a szerverre. Az ott mentett döntés nem módosítja a panel aktív szűrőjét.
 
 <a id="2-lighten-the-dashboard-itself"></a>
 

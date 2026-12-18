@@ -41,7 +41,7 @@ Vaiheessa 4 HTTP-vastaus palautetaan _ennen_ uudelleenkäynnistystä, jotta kuts
 
 Paneelisovellus pitää paikallisen hallinnan käytettävissä profiilivirheen aikana. Jos asennettua paneelikohtaista profiilia ei voi käyttää, ha-paneld valitsee tavallisesti mukana toimitetun `generic.yaml`-varaprofiilin. Jos varaprofiili puuttuu tai on vioittunut, suppea hätäkokoonpano pitää paikallisen hallinnan käytettävissä ilman oletuksia laitetuesta.
 
-Yhteensopivissa Panel Assistantin 1.1-kehitysversioissa Home Assistant ylläpitää hallittua profiilikirjastoa. **Tarkista** esikatselee tallentamatonta YAMLia valitussa paneelissa. **Tallenna profiili** tallentaa kirjastoversion ja voi siirtää profiilille määritetyt paneelit seuraamaan uutta versiota. Paneelikohtainen määritys ohittaa tyypin jaetun oletuksen. Paneeli validoi toimitetun version ja ottaa sen käyttöön uudelleenkäynnistyksen yhteydessä. **Palautus** toimii kirjastosta erillään. Keskitetty määritys tai oletuskäytäntö voi ohittaa palautustoiminnon tai estää sen.
+Panel Assistant 1.1:ssä paneelisovelluksen versiolla 1.1 Home Assistant ylläpitää hallittua profiilikirjastoa. **Tarkista** esikatselee tallentamatonta YAMLia valitussa paneelissa. **Tallenna profiili** tallentaa kirjastoversion ja voi siirtää profiilille määritetyt paneelit seuraamaan uutta versiota. Paneelikohtainen määritys ohittaa tyypin jaetun oletuksen. Paneeli validoi toimitetun version ja ottaa sen käyttöön uudelleenkäynnistyksen yhteydessä. **Palautus** toimii kirjastosta erillään. Keskitetty määritys tai oletuskäytäntö voi ohittaa palautustoiminnon tai estää sen.
 
 <a id="sources-and-immutability"></a>
 
@@ -100,7 +100,7 @@ Luonnos sisältää tarkoituksella tuntemattomia tai keskeneräisiä arvoja. Se 
 
 ## Skeema ja yhteensopivuus
 
-Profiiliskeeman kuvaus ja ajuriluettelo ovat sovelluksen ajonaikaisia, tyypitettyjä validointisopimuksia. Erillinen 1.0-version <span lang="en">**Profile**</span>-sivu näyttää nämä tiedot. Kehitysversion 1.1 editorissa valittu paneeli toimittaa skeemansa ja validoi YAMLin. Tavalliset tuntemattomat kentät hylätään, ja vaadittujen ajuri- ja reseptitunnusten on löydyttävä käynnissä olevasta ytimestä. Skeema 2 on ainoa hyväksytty dokumenttimuoto. Paneeliin tallennetut skeeman 1 versiot voi edelleen tunnistaa, viedä ja poistaa, mutta niitä ei voi ottaa käyttöön tai käyttää palautuskohteena.
+Profiiliskeeman kuvaus ja ajuriluettelo ovat sovelluksen ajonaikaisia, tyypitettyjä validointisopimuksia. Erillinen 1.0-version <span lang="en">**Profile**</span>-sivu näyttää nämä tiedot. Panel Assistant 1.1:n editorissa valittu paneeli toimittaa skeemansa ja validoi YAMLin. Tavalliset tuntemattomat kentät hylätään, ja vaadittujen ajuri- ja reseptitunnusten on löydyttävä käynnissä olevasta ytimestä. Skeema 2 on ainoa hyväksytty dokumenttimuoto. Paneeliin tallennetut skeeman 1 versiot voi edelleen tunnistaa, viedä ja poistaa, mutta niitä ei voi ottaa käyttöön tai käyttää palautuskohteena.
 
 Profiilin sisältöversio ei riipu dokumentin skeemaversiosta. Asennetut profiilit validoidaan uudelleen sovelluksen päivityksen jälkeen. Yhteensopimaton paikallinen versio ei voi korvata toimivaa käytössä olevaa profiilia.
 

@@ -38,7 +38,7 @@ Potrzebujesz instalacji ha-paneld obsługującej profile i przeglądarki. Androi
 7. Postępuj według [listy kontrolnej testowania](/pl/reference/profiles/testing/). Zadbaj o obecność osoby przy panelu podczas zmian dotyczących ekranu, wejść, diod LED, przekaźników, pakietów lub innych funkcji wymagających podwyższonych uprawnień. **Aktywuj** wymaga potwierdzenia dokładnej rewizji i uruchamia ponownie aplikację panelu.
 8. Po restarcie potwierdź oczekiwaną aktywną rewizję, dostępne funkcje i encje Home Assistant, a potem przetestuj **Cofnij**. Nieudana aktywacja może przywrócić ostatnią sprawną rewizję.
 
-**Kompilacje rozwojowe Panel Assistant 1.1 ze zgodną aplikacją panelu:** otwórz **Wszystkie panele** → **Profile** w Home Assistant. Zgodna aplikacja panelu 1.1 wyświetla wskazówki na stronie osadzonej przez starsze integracje.
+**Panel Assistant 1.1 z aplikacją panelu 1.1:** otwórz **Wszystkie panele** → **Profile** w Home Assistant. Zgodna aplikacja panelu 1.1 wyświetla wskazówki na stronie osadzonej przez starsze integracje.
 
 1. Wklej YAML do edytora. W polu **Sprawdź na** wybierz panel docelowy, a następnie wybierz **Sprawdź**. Przed zapisem przejrzyj wyniki walidacji i porównania na panelu. Ta kontrola pozostawia bibliotekę i działający panel bez zmian.
 2. Wybierz **Zapisz profil**, aby zachować rewizję w Home Assistant. Panel zacznie używać nowego niezależnego profilu po jego przypisaniu. Zapisanie zmian we wspólnym profilu może automatycznie zaktualizować przypisane panele, w tym panele offline, gdy ponownie się połączą.
@@ -50,7 +50,7 @@ Zachowaj wyeksportowany YAML do wymiany, wraz z danymi o jego pochodzeniu i wyni
 
 Przykład [`minimal-community.yaml`](https://github.com/panel-assistant/android/blob/main/docs/profiles/examples/minimal-community.yaml) używa publicznego schematu profilu. To materiał szkoleniowy, który nie odwołuje się do rzeczywistego sprzętu. Stanowi zachowawczy punkt wyjścia ze standardowym Androidem. Nie włącza protokołu producenta, ścieżki roota ani pomocnika, przekaźnika, wejścia evdev, artefaktu aktualizacji, docelowego stanu pakietów ani receptury konfiguracji.
 
-Przed sprawdzeniem przykładu na rzeczywistym panelu zmień identyfikator, pochodzenie, dokładne dane identyfikacyjne, przetestowane oprogramowanie układowe i ograniczenia. Na potrzeby testu zapisz go jako nieaktywną rewizję na stronie **Profil** aplikacji 1.0 albo jako niezależny profil w edytorze **Profile** wersji rozwojowej 1.1. Samo dopasowanie nie przypisuje profilu społecznościowego.
+Przed sprawdzeniem przykładu na rzeczywistym panelu zmień identyfikator, pochodzenie, dokładne dane identyfikacyjne, przetestowane oprogramowanie układowe i ograniczenia. Na potrzeby testu zapisz go jako nieaktywną rewizję na stronie **Profil** aplikacji 1.0 albo jako niezależny profil w edytorze **Profile** w Panel Assistant 1.1. Samo dopasowanie nie przypisuje profilu społecznościowego.
 
 Pełne przykłady produkcyjne uzyskasz, eksportując niezmienny dołączony profil z działającego panelu lub czytając [dołączone pliki YAML](https://github.com/panel-assistant/android/tree/main/app/src/main/assets/device-profiles). Używają tego samego schematu, ale mogą wybierać uprzywilejowane skompilowane sterowniki i artefakty rdzenia, których nie należy kopiować bez dowodów sprzętowych.
 
@@ -121,7 +121,7 @@ Nie zalecaj rootowania urządzenia dostarczonego bez root tylko dla spełnienia 
 
 Wersja treści profilu i wersja schematu rozwiązują różne problemy. Zwiększ wersję profilu przy zmianie wiedzy o sprzęcie lub zachowania. Wersja schematu zmienia się tylko wtedy, gdy ha-paneld zmienia język dokumentu.
 
-Przed zapisaniem aktualizacji porównaj ją z aktywną rewizją i przeczytaj raport zgodności. Jeśli zmieniasz wspólny profil w edytorze wersji rozwojowej 1.1, sprawdź zmianę przed zapisem, ponieważ przypisane panele mogą automatycznie przejąć nową rewizję. Aktualizacja ha-paneld ponownie sprawdza zainstalowane profile przed użyciem. Pliku wymagającego nowszego rdzenia, niedostępnego sterownika lub nieobsługiwanego przyszłego schematu nie można aktywować.
+Przed zapisaniem aktualizacji porównaj ją z aktywną rewizją i przeczytaj raport zgodności. Jeśli zmieniasz wspólny profil w edytorze Panel Assistant 1.1, sprawdź zmianę przed zapisem, ponieważ przypisane panele mogą automatycznie przejąć nową rewizję. Aktualizacja ha-paneld ponownie sprawdza zainstalowane profile przed użyciem. Pliku wymagającego nowszego rdzenia, niedostępnego sterownika lub nieobsługiwanego przyszłego schematu nie można aktywować.
 
 Zmianę dopasowania, uprzywilejowanego sterownika, ścieżki, wariantu firmware, żądanego stanu pakietów, receptury lub artefaktu aktualizacji rdzenia traktuj jako istotną dla zachowania nawet przy małej różnicy YAML. Powtórz odpowiednie etapy testowania i zwiększ wersję profilu.
 

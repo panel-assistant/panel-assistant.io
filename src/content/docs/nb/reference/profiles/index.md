@@ -42,7 +42,7 @@ Du trenger en ha-paneld-installasjon med profilstøtte og en nettleser. Android 
 7. Følg [sjekklisten for testing](/nb/reference/profiles/testing/). Sørg for at noen er fysisk til stede ved endringer i skjerm, inndata, LED, reléer, pakker eller annen privilegert funksjonalitet. <span lang="en">**Activate**</span> krever at du bekrefter den nøyaktige revisjonen, og starter panelappen på nytt.
 8. Etter omstart kontrollerer du at forventet revisjon, funksjoner og Home Assistant-entiteter er aktive, og tester <span lang="en">**Rollback**</span>. Hvis en aktivering mislykkes, kan panelet gå tilbake til den siste fungerende revisjonen.
 
-**Utviklingsversjoner av Panel Assistant 1.1 med en kompatibel panelapp:** Åpne **Alle paneler** → **Profiler** i Home Assistant. Ved bruk av eldre integrasjoner viser den kompatible 1.1-panelappen til veiledning på den innebygde siden.
+**Panel Assistant 1.1 med panelapp 1.1:** Åpne **Alle paneler** → **Profiler** i Home Assistant. Ved bruk av eldre integrasjoner viser den kompatible 1.1-panelappen til veiledning på den innebygde siden.
 
 1. Lim inn YAML-koden i redigeringsfeltet. Under **Kontroller på** velger du målpanelet og deretter **Kontroller**. Gå gjennom panelets validering og sammenligning før du lagrer. Kontrollen endrer verken biblioteket eller det kjørende panelet.
 2. Velg **Lagre profil** for å lagre revisjonen i Home Assistant. Du må tilordne en ny, uavhengig profil før et panel bruker den. Når du lagrer en oppdatering av en delt profil, kan panelene den er tilordnet, oppdateres automatisk. Dette gjelder også frakoblede paneler når de kobler seg til igjen.
@@ -56,7 +56,7 @@ Behold den eksporterte YAML-filen som kilde for utveksling, sammen med opphavsop
 
 Eksemplet [`minimal-community.yaml`](https://github.com/panel-assistant/android/blob/main/docs/profiles/examples/minimal-community.yaml) bruker det offentlige profilskjemaet. Det er et læreeksempel med fiktiv maskinvare. Eksemplet er et forsiktig utgangspunkt for standard Android uten aktivering av leverandørprotokoller, root- eller hjelpetilgang, reléer, evdev-inndata, oppdateringsartefakter, ønsket pakketilstand eller klargjøringsoppskrifter.
 
-Endre ID, opphav, nøyaktig fingeravtrykk, testet fastvare og begrensninger før du kontrollerer profilen på et virkelig panel. For testing kan du lagre den som en inaktiv revisjon på <span lang="en">**Profile**</span>-siden i 1.0, eller som en uavhengig profil i **Profiler**-redigeringen i utviklingsversjonen av 1.1. Samsvar alene tilordner ingen fellesskapsprofil.
+Endre ID, opphav, nøyaktig fingeravtrykk, testet fastvare og begrensninger før du kontrollerer profilen på et virkelig panel. For testing kan du lagre den som en inaktiv revisjon på <span lang="en">**Profile**</span>-siden i 1.0, eller som en uavhengig profil i **Profiler**-redigeringen i Panel Assistant 1.1. Samsvar alene tilordner ingen fellesskapsprofil.
 
 Hvis du vil se komplette eksempler fra produksjon, kan du eksportere en uforanderlig, medfølgende profil fra et kjørende panel eller lese [de medfølgende YAML-filene](https://github.com/panel-assistant/android/tree/main/app/src/main/assets/device-profiles). Disse profilene bruker det samme skjemaet, men kan velge kompilerte, privilegerte drivere og artefakter som ha-paneld-kjernen forvalter. Kopier slike valg bare når du har dokumentasjon fra maskinvaren.
 
@@ -139,7 +139,7 @@ Ikke anbefal root på en enhet som ble levert uten root, bare for å oppfylle et
 
 Profilversjonen og dokumentets skjemaversjon har ulike formål. Øk profilversjonen når kunnskapen om maskinvaren eller oppførselen endres. Skjemaversjonen endres bare når ha-paneld endrer dokumentspråket.
 
-Før du lagrer en oppdatering, sammenligner du den med den aktive revisjonen og leser kompatibilitetsrapporten. Kontroller endringen før lagring av en delt profil i redigeringen i utviklingsversjonen av 1.1, fordi tilordnede paneler kan følge den nye revisjonen automatisk. En ha-paneld-oppdatering validerer installerte profiler på nytt før bruk. En fil som krever en nyere kjerne, en utilgjengelig driver eller et framtidig skjema uten støtte, kan ikke aktiveres.
+Før du lagrer en oppdatering, sammenligner du den med den aktive revisjonen og leser kompatibilitetsrapporten. Kontroller endringen før lagring av en delt profil i redigeringen i Panel Assistant 1.1, fordi tilordnede paneler kan følge den nye revisjonen automatisk. En ha-paneld-oppdatering validerer installerte profiler på nytt før bruk. En fil som krever en nyere kjerne, en utilgjengelig driver eller et framtidig skjema uten støtte, kan ikke aktiveres.
 
 Regn endringer i samsvarsregler, privilegert driver, bane, fastvarevariant, ønsket pakketilstand, valg av oppskrift eller oppdateringsartefakt som ha-paneld-kjernen forvalter, som vesentlige for oppførselen. Dette gjelder også ved små YAML-endringer. Gjenta de relevante testfasene og øk profilversjonen.
 

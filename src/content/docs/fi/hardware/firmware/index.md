@@ -9,6 +9,8 @@ sourceCommit: d065bdd77558dea8c6c28cb09dddd98e83118cf7
 
 Seinäpaneelien valmistajat julkaisevat laiteohjelmistoistaan hyvin vähän tietoa. Latausosoitteita ei luetella julkisesti, ne muuttuvat ilman ilmoitusta ja katoavat uuden version ilmestyessä, ja julkaisutiedot puuttuvat usein. Laiteohjelmistoluettelo kirjaa löydetyt tiedot, jotta tunnettu koontiversio voidaan yhä paikantaa, varmentaa ja arkistoiduissa tapauksissa palauttaa senkin jälkeen, kun valmistaja poistaa sen.
 
+Jos haluat auttaa lisäämään tuen paneelille, jota ei vielä tueta, katso ohje [Lähetä laiteohjelmistovedos](/fi/hardware/firmware/submit/). Ohjeen avulla voit kerätä ADB:n kautta vedoksen pelkästään lukemalla paneelin tietoja. Voit sitten lähettää vedoksen, josta tunnistetietoja on peitetty.
+
 <a id="what-the-index-records"></a>
 
 ## Mitä luetteloon kirjataan

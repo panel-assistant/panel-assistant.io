@@ -42,7 +42,7 @@ Precisa de uma instalação do ha-paneld com suporte para perfis e de um navegad
 7. Siga a [lista de verificação de testes](/pt-pt/reference/profiles/testing/). Tenha alguém junto ao painel sempre que alterar o ecrã, as entradas, os LEDs, os relés, os pacotes ou outro comportamento privilegiado. <span lang="en">**Activate**</span> exige a confirmação da revisão exata e reinicia a aplicação do painel.
 8. Após o reinício, confirme a revisão ativa esperada, as funções e as entidades do Home Assistant. Teste <span lang="en">**Rollback**</span>. Uma ativação mal sucedida pode repor a última revisão conhecida como funcional.
 
-**Versões de desenvolvimento do Panel Assistant 1.1 com uma aplicação do painel compatível:** abra **Todos os painéis** → **Perfis** no Home Assistant. Quando a aplicação do painel 1.1 compatível é usada com integrações mais antigas, a página incorporada mostra instruções.
+**Panel Assistant 1.1 com a aplicação do painel 1.1:** abra **Todos os painéis** → **Perfis** no Home Assistant. Quando a aplicação do painel 1.1 compatível é usada com integrações mais antigas, a página incorporada mostra instruções.
 
 1. Cole o YAML no editor. Em **Verificar em**, escolha o painel de destino e selecione **Verificar**. Reveja os resultados da validação e da comparação efetuadas pelo painel antes de guardar. Esta verificação não altera a biblioteca nem o painel em execução.
 2. Selecione **Guardar perfil** para guardar a revisão no Home Assistant. É preciso atribuir um novo perfil independente antes de um painel o usar. Guardar uma atualização de um perfil partilhado pode atualizar automaticamente os painéis a que foi atribuído, incluindo os painéis desligados da rede quando voltarem a ligar-se.
@@ -56,7 +56,7 @@ Guarde o YAML exportado como ficheiro para partilha, a par da sua proveniência 
 
 O exemplo [`minimal-community.yaml`](https://github.com/panel-assistant/android/blob/main/docs/profiles/examples/minimal-community.yaml) usa o esquema público dos perfis. Foi criado para ensinar e descreve hardware fictício. É um ponto de partida conservador que usa Android padrão e não ativa protocolos do fabricante, vias root ou do auxiliar, relés, entradas evdev, artefactos de atualização, estados desejados de pacotes nem receitas de aprovisionamento.
 
-Altere o ID, a proveniência, os dados de identificação exatos, o firmware testado e as limitações antes de o verificar num painel real. Para testar, guarde uma revisão inativa na página <span lang="en">**Profile**</span> da versão 1.0 ou um perfil independente no editor **Perfis** da versão de desenvolvimento 1.1. Uma correspondência, por si só, não atribui um perfil da comunidade.
+Altere o ID, a proveniência, os dados de identificação exatos, o firmware testado e as limitações antes de o verificar num painel real. Para testar, guarde uma revisão inativa na página <span lang="en">**Profile**</span> da versão 1.0 ou um perfil independente no editor **Perfis** do Panel Assistant 1.1. Uma correspondência, por si só, não atribui um perfil da comunidade.
 
 Para ver exemplos completos usados em produção, exporte um dos perfis imutáveis incluídos num painel em execução ou leia os [ficheiros YAML incluídos na aplicação](https://github.com/panel-assistant/android/tree/main/app/src/main/assets/device-profiles). São perfis que usam o mesmo esquema, mas podem selecionar controladores privilegiados compilados e artefactos definidos pelo núcleo. Só os copie se tiver evidência no hardware.
 
@@ -141,7 +141,7 @@ Evite recomendar a obtenção de root num dispositivo vendido sem root só para 
 
 As versões do conteúdo do perfil e as versões do esquema do documento têm finalidades diferentes. Incremente a versão do perfil quando mudarem os dados de hardware ou o comportamento. A versão do esquema só muda quando o ha-paneld altera a linguagem do documento.
 
-Antes de guardar uma atualização, compare-a com a revisão ativa e leia o relatório de compatibilidade. Para um perfil partilhado no editor da versão de desenvolvimento 1.1, verifique a alteração antes de guardar, pois os painéis atribuídos podem passar automaticamente à nova revisão. Uma atualização do ha-paneld volta a validar os perfis instalados antes de os usar. Um ficheiro que exija um núcleo mais recente, um controlador indisponível ou um esquema futuro não suportado não pode ficar ativo.
+Antes de guardar uma atualização, compare-a com a revisão ativa e leia o relatório de compatibilidade. Para um perfil partilhado no editor do Panel Assistant 1.1, verifique a alteração antes de guardar, pois os painéis atribuídos podem passar automaticamente à nova revisão. Uma atualização do ha-paneld volta a validar os perfis instalados antes de os usar. Um ficheiro que exija um núcleo mais recente, um controlador indisponível ou um esquema futuro não suportado não pode ficar ativo.
 
 Trate uma alteração às regras de correspondência, a um controlador privilegiado, a um caminho, a uma variante de firmware, ao estado desejado de um pacote, à seleção de receitas ou a um artefacto de atualização definido pelo núcleo como uma alteração importante do comportamento, mesmo que a diferença no YAML seja pequena. Repita as etapas de teste relevantes e incremente a versão do perfil.
 

@@ -9,15 +9,15 @@ Poprawny plik YAML to jeszcze nie zweryfikowany profil sprzętowy. Walidacja pot
 
 Jeśli testowany profil wpływa na zasilanie ekranu, przechwytywanie wejścia, diody LED, przekaźniki, aplikacje uruchamiające, pakiety lub sprzęt wymagający podwyższonych uprawnień, przy panelu musi być ktoś, kto go widzi i może go dotknąć. W ramach testów profilu nie uruchamiaj ponownie panelu obsługiwanego zdalnie, nie odinstalowuj aplikacji panelu ani nie wgrywaj na niego oprogramowania układowego. Nie uruchamiaj ponownie zdalnie obsługiwanego panelu zablokowanego kodem PIN. W systemie Android szyfrowanie plikowe może uniemożliwić uruchomienie aplikacji ha-paneld przed odblokowaniem.
 
-Zanim przygotujesz zmianę, sprawdź, czy obecna aktywna rewizja działa prawidłowo, i zweryfikuj, jaką rewizję będziesz mógł przywrócić. W wydanej aplikacji panelu 1.0 użyj samodzielnej strony **Profil**. Przy zgodnych wersjach rozwojowych Panel Assistant 1.1 otwórz **Wszystkie panele** → **Profile**, wybierz panel w sekcji **Narzędzia panelu**, a potem otwórz **Odzyskiwanie**. Wyeksportuj lub zachowaj dokładny YAML aktywnej oraz proponowanej rewizji. Przed testowaniem działania ekranu upewnij się, że masz dostęp do lokalnego interfejsu zarządzania i że na panelu skonfigurowano zwykły pulpit.
+Zanim przygotujesz zmianę, sprawdź, czy obecna aktywna rewizja działa prawidłowo, i zweryfikuj, jaką rewizję będziesz mógł przywrócić. W wydanej aplikacji panelu 1.0 użyj samodzielnej strony **Profil**. W Panel Assistant 1.1 z aplikacją panelu 1.1 otwórz **Wszystkie panele** → **Profile**, wybierz panel w sekcji **Narzędzia panelu**, a potem otwórz **Odzyskiwanie**. Wyeksportuj lub zachowaj dokładny YAML aktywnej oraz proponowanej rewizji. Przed testowaniem działania ekranu upewnij się, że masz dostęp do lokalnego interfejsu zarządzania i że na panelu skonfigurowano zwykły pulpit.
 
 ## Kolejność testów
 
 ### Etap 1. Tylko identyfikacja i dopasowanie
 
-Zacznij od metadanych, wymagań i dokładnych reguł dopasowania. Pomiń opcjonalny sprzęt. Na stronie **Profil** aplikacji 1.0 zaimportuj i sprawdź profil bez aktywacji. W edytorze wersji rozwojowej 1.1 wybierz panel docelowy w polu **Sprawdź na**, a potem użyj **Sprawdź**, aby na tym panelu zweryfikować i porównać niezapisany YAML. Upewnij się, że właściwe dane identyfikacyjne pasują, a podobne nie, zwłaszcza w panelach o tym samym modelu referencyjnym Rockchip. Jeśli profil ma też szeroką regułę zastępczą, nadaj jej niższy priorytet gałęzi i przetestuj konflikt z innym profilem, w którym musi wygrać dokładna reguła dla innego produktu.
+Zacznij od metadanych, wymagań i dokładnych reguł dopasowania. Pomiń opcjonalny sprzęt. Na stronie **Profil** aplikacji 1.0 zaimportuj i sprawdź profil bez aktywacji. W edytorze Panel Assistant 1.1 wybierz panel docelowy w polu **Sprawdź na**, a potem użyj **Sprawdź**, aby na tym panelu zweryfikować i porównać niezapisany YAML. Upewnij się, że właściwe dane identyfikacyjne pasują, a podobne nie, zwłaszcza w panelach o tym samym modelu referencyjnym Rockchip. Jeśli profil ma też szeroką regułę zastępczą, nadaj jej niższy priorytet gałęzi i przetestuj konflikt z innym profilem, w którym musi wygrać dokładna reguła dla innego produktu.
 
-Najpierw aktywuj tę minimalną rewizję. W aplikacji 1.0 przed aktywacją zapisz nieaktywną rewizję lokalną. W zarządzanym trybie wersji rozwojowej 1.1 zapisz niezależny profil przed przypisaniem go do panelu testowego. Zapisanie zmian we wspólnym profilu może zaktualizować korzystające z niego panele. Potwierdź, że usługa wznowiła działanie, działa właściwa rewizja, podstawowe funkcje dostępne w Generic nadal działają, a wycofanie przywraca poprzednią rewizję. Zanim założysz, że zarządzany panel pozostanie na przywróconej rewizji, sprawdź obowiązujące centralne przypisanie lub ustawienie domyślne.
+Najpierw aktywuj tę minimalną rewizję. W aplikacji 1.0 przed aktywacją zapisz nieaktywną rewizję lokalną. W zarządzanym trybie Panel Assistant 1.1 zapisz niezależny profil przed przypisaniem go do panelu testowego. Zapisanie zmian we wspólnym profilu może zaktualizować korzystające z niego panele. Potwierdź, że usługa wznowiła działanie, działa właściwa rewizja, podstawowe funkcje dostępne w Generic nadal działają, a wycofanie przywraca poprzednią rewizję. Zanim założysz, że zarządzany panel pozostanie na przywróconej rewizji, sprawdź obowiązujące centralne przypisanie lub ustawienie domyślne.
 
 ### Etap 2. Standardowe funkcje systemu Android
 
@@ -45,7 +45,7 @@ Sterownik korzystający z uprawnień root lub z pomocnika musi pozostać ogranic
 
 Uruchom ponownie usługę ha-paneld przez procedurę aktywacji profilu. Następnie sprawdź zwykły restart urządzenia tylko na sprzęcie, który jest pod nadzorem na miejscu i dla którego taki restart jest bezpieczny. Upewnij się, że po restarcie wraca wybrana rewizja, utrata uprawnień jest zgłaszana wprost, a interfejs zarządzania nadal działa, gdy próba wykrycia sprzętu przez sterownik się nie powiedzie.
 
-Wyświetl podgląd celowo niepoprawnego lub niezgodnego profilu i potwierdź, że nie można go aktywować zwykłą procedurą. W aplikacji 1.0 walidacja podglądu na panelu musi się powieść przed użyciem opcji **Zapisz wersję**. W edytorze wersji rozwojowej 1.1 użyj **Sprawdź** na panelu docelowym przed zapisem lub przypisaniem. W środowisku testowym sprawdź też przypadek, w którym zainstalowana rewizja traci zgodność po aktualizacji rdzenia, i potwierdź automatyczny powrót do ostatniej sprawnej rewizji. Sprawdź, czy zmiana funkcji usuwa nieaktualne encje wykrywania Home Assistant i dodaje nowe.
+Wyświetl podgląd celowo niepoprawnego lub niezgodnego profilu i potwierdź, że nie można go aktywować zwykłą procedurą. W aplikacji 1.0 walidacja podglądu na panelu musi się powieść przed użyciem opcji **Zapisz wersję**. W edytorze Panel Assistant 1.1 użyj **Sprawdź** na panelu docelowym przed zapisem lub przypisaniem. W środowisku testowym sprawdź też przypadek, w którym zainstalowana rewizja traci zgodność po aktualizacji rdzenia, i potwierdź automatyczny powrót do ostatniej sprawnej rewizji. Sprawdź, czy zmiana funkcji usuwa nieaktualne encje wykrywania Home Assistant i dodaje nowe.
 
 ## Co dokumentować
 
@@ -83,7 +83,7 @@ Walidacja potwierdza poprawność deklaracji i parametrów, a nie obecność fiz
 
 ### Aktywacja ma stan oczekujący i strona traci połączenie
 
-Krótkie rozłączenie podczas ponownego uruchamiania usługi jest spodziewane. Strona **Profil** w wydanej aplikacji 1.0 regularnie sprawdza stan usługi i katalog. Połącz się z tym samym panelem i ustal, czy proponowana rewizja została aktywowana, przez chwilę oczekiwała na aktywację, czy została automatycznie wycofana. W edytorze wersji rozwojowej 1.1 sprawdź zgłoszoną działającą wersję po ponownym połączeniu panelu. Sam zapis przypisania nie potwierdza aktywacji.
+Krótkie rozłączenie podczas ponownego uruchamiania usługi jest spodziewane. Strona **Profil** w wydanej aplikacji 1.0 regularnie sprawdza stan usługi i katalog. Połącz się z tym samym panelem i ustal, czy proponowana rewizja została aktywowana, przez chwilę oczekiwała na aktywację, czy została automatycznie wycofana. W edytorze Panel Assistant 1.1 sprawdź zgłoszoną działającą wersję po ponownym połączeniu panelu. Sam zapis przypisania nie potwierdza aktywacji.
 
 ### Testowana rewizja została automatycznie wycofana
 
@@ -91,7 +91,7 @@ Pozostaw aktywną ostatnią sprawną rewizję. Na centralnie zarządzanym panelu
 
 ### Podgląd zapisu lub stan katalogu przy aktywacji jest nieaktualny
 
-Jeśli podgląd na stronie **Profil** aplikacji 1.0 stracił ważność, ponownie sprawdź niezmieniony YAML i wybierz **Zapisz wersję**. Lokalny zapis wykorzystuje krótkotrwały, jednorazowy token związany z dokładnymi bajtami YAML. Jeśli aktywacja zgłosi nieaktualny stan katalogu, odśwież katalog, ponów porównanie i aktywuj dokładnie tę rewizję, którą sprawdzono. Jeśli w edytorze wersji rozwojowej 1.1 ktoś inny zmienił wspólną rewizję, wczytaj ją ponownie i porównaj lub wybierz **Edytuj kopię**, aby zachować własny szkic oddzielnie.
+Jeśli podgląd na stronie **Profil** aplikacji 1.0 stracił ważność, ponownie sprawdź niezmieniony YAML i wybierz **Zapisz wersję**. Lokalny zapis wykorzystuje krótkotrwały, jednorazowy token związany z dokładnymi bajtami YAML. Jeśli aktywacja zgłosi nieaktualny stan katalogu, odśwież katalog, ponów porównanie i aktywuj dokładnie tę rewizję, którą sprawdzono. Jeśli w edytorze Panel Assistant 1.1 ktoś inny zmienił wspólną rewizję, wczytaj ją ponownie i porównaj lub wybierz **Edytuj kopię**, aby zachować własny szkic oddzielnie.
 
 ### Lokalny katalog profili jest pełny
 

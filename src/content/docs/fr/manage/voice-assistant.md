@@ -27,7 +27,7 @@ Le panneau intègre quatre mots de réveil : **Okay Nabu**, **Hey Jarvis**, **He
 
 Vous pouvez également changer les mots de réveil actifs depuis Home Assistant : les réglages de l’entité Assist, sous **Paramètres > Assistants vocaux** ou sur la page de l’appareil du panneau, affichent la même liste et transmettent les modifications au panneau. Le pipeline de chaque mot de réveil se règle sur la page Configurer du panneau.
 
-La détection du mot de réveil s’exécute sur le panneau, et non dans le cloud ou sur votre serveur Home Assistant. Le panneau commence à envoyer de l’audio à Home Assistant uniquement après avoir entendu un mot de réveil, et seulement tant que la reconnaissance vocale reçoit encore votre commande ; l’envoi cesse dès que Home Assistant signale la fin de la commande.
+La détection du mot de réveil s’exécute sur le panneau, et non dans le cloud ou sur votre serveur Home Assistant. Le panneau commence à envoyer de l’audio à Home Assistant uniquement après avoir entendu un mot de réveil, et seulement tant que la reconnaissance vocale reçoit encore votre commande ; l’envoi cesse dès que Home Assistant signale la fin de la commande. Lorsque **Conserver les extraits d’activation** est activé, le panneau envoie aussi les 3 secondes de son précédant chaque activation qui lance une conversation. Vous pouvez ainsi entendre ce qui l’a déclenchée. Voir [Extraits d’activation](#extraits-dactivation).
 
 Vous souhaitez un mot de réveil absent de cette liste ? Voir [Mots de réveil personnalisés](/fr/manage/custom-wake-words/).
 
@@ -37,9 +37,15 @@ Un bref carillon et une ondulation marquent la détection d’un mot de réveil.
 
 Si l’agent de conversation du pipeline pose une question complémentaire, le panneau reprend l’écoute automatiquement, sans qu’il soit nécessaire de répéter le mot de réveil.
 
+Dans Panel Assistant 1.1, lorsque Home Assistant diffuse la réponse vocale en continu, le panneau peut commencer à parler dès qu’il reçoit les premiers sons, sans attendre la réponse complète. Si l’agent pose une question complémentaire, le panneau reprend l’écoute une fois la réponse terminée.
+
 ## Annonces et lancement d’une conversation
 
-Une fois l’assistant vocal activé, `assist_satellite.announce` énonce un message sur le panneau depuis toute automatisation ou tout script, éventuellement précédé d’un bref carillon. `assist_satellite.start_conversation` énonce une invite puis écoute la réponse ; Home Assistant ne l’autorise qu’avec un agent de conversation capable de démarrer lui-même une conversation, ce que l’agent Home Assistant intégré ne permet pas. Les deux services nécessitent que l’assistant vocal soit activé ; voir [Synthèse vocale](/fr/manage/text-to-speech/#diffuser-une-annonce-lorsque-lassistant-vocal-est-activé) pour l’alternative REST plus simple sur les panneaux sans microphone.
+Une fois l’assistant vocal activé, `assist_satellite.announce` énonce un message sur le panneau depuis toute automatisation ou tout script, éventuellement précédé d’un bref carillon. `assist_satellite.start_conversation` énonce une invite puis écoute la réponse ; Home Assistant ne l’autorise qu’avec un agent de conversation capable de démarrer lui-même une conversation, ce que l’agent Home Assistant intégré ne permet pas. Ces deux services nécessitent que l’assistant vocal soit activé. Sur un panneau sans microphone, ou si l’assistant vocal est désactivé, utilisez le lecteur multimédia du panneau avec la voix de synthèse de votre choix. Voir [Synthèse vocale](/fr/manage/text-to-speech/#utiliser-une-voix-de-synthèse-vocale).
+
+## Autres lecteurs dans la pièce
+
+Dans Panel Assistant 1.1, l’étape **Voix** des options du panneau dans Home Assistant propose **Baisser le volume des autres lecteurs de cette zone pendant que le panneau écoute**, activé par défaut. Le volume des lecteurs multimédias de toute intégration en cours de lecture dans la zone du panneau est baissé ou coupé pendant l’échange, puis rétabli. Seul le panneau retenu pour répondre au mot de réveil baisse le volume dans la pièce.
 
 ## Plusieurs assistants dans une même pièce
 
@@ -49,7 +55,7 @@ Si deux appareils signalent le même mot de réveil à Assist sur la même insta
 
 ## Le bouton Assist du tableau de bord
 
-À partir de la version 1.1.0 de l’application, un appui sur le bouton Assist de Home Assistant peut lancer l’assistant vocal du panneau via HTTP ou HTTPS si **Assistant vocal** est activé et que le microphone peut être utilisé. Si le panneau ne propose pas Assist en mode natif, Home Assistant ouvre sa propre boîte de dialogue Assist.
+À partir de la version 1.1 de l’application du panneau, un appui sur le bouton Assist de Home Assistant peut lancer l’assistant vocal du panneau via HTTP ou HTTPS si **Assistant vocal** est activé et que le microphone peut être utilisé. Si le panneau ne propose pas Assist en mode natif, Home Assistant ouvre sa propre boîte de dialogue Assist.
 
 Pour enregistrer dans le navigateur, Home Assistant doit être chargé via HTTPS. Seules les pages de la même origine que Home Assistant peuvent utiliser le microphone. Les sites d’une autre origine ne peuvent donc pas enregistrer, même s’ils sont intégrés au tableau de bord. Lorsqu’une page enregistre du son, la détection du mot de réveil est suspendue et reprend à la fin de l’enregistrement.
 
@@ -62,6 +68,18 @@ La carte Voix propose quelques options de réglage en plus de la liste des mots 
 - **Sensibilité au mot d’activation :** Faible, Normale ou Élevée. Élevée abaisse le seuil du modèle de mot de réveil : le panneau se réveille plus facilement, mais risque aussi davantage de se réveiller sur une fausse correspondance ; Faible exige une correspondance plus nette.
 - **Gain du microphone (dB) :** amplifie uniquement l’audio envoyé à Home Assistant pour la transcription, jamais celui analysé par l’écoute du mot de réveil. Augmentez-le si le mot de réveil est détecté de façon fiable mais que les commandes prononcées de l’autre côté de la pièce sont manquées ou mal comprises.
 - **Source audio :** la source audio Android utilisée pour capturer le microphone. Laissez sa valeur par défaut (`voice_recognition`) sauf indication contraire.
+
+Panel Assistant 1.1 et la version 1.1 de l’application du panneau ajoutent les réglages suivants à la carte Voix.
+
+- **Couper le micro** désactive toute écoute sur le panneau, y compris la détection du mot de réveil, Assist, le son ambiant de la caméra et l’écoute par les pages du tableau de bord. Un appel en cours sur le tableau de bord, par exemple via une carte d’interphone, reste connecté et ne transmet que du silence. Android peut donc encore indiquer que le microphone est utilisé. Ce réglage est aussi un interrupteur sur l’appareil du panneau dans Home Assistant, ce qui permet de couper le micro par automatisation. La commande Android pour couper le microphone, si le panneau en dispose, est indépendante.
+- **Capteur de bruit ambiant** (désactivé par défaut) transmet à Home Assistant le **Niveau de bruit ambiant**, en décibels au-dessus du niveau de référence du panneau dans le calme. Seule la valeur numérique quitte le panneau. Aucun son n’est enregistré ni envoyé. Si l’assistant vocal est désactivé, ce réglage n’ouvre le microphone que pour la mesure.
+- **Volume vocal adaptatif** (désactivé par défaut) utilise cette mesure pour réduire le volume des réponses et des annonces dans une pièce calme, jusqu’à retrouver le volume du panneau dans une pièce bruyante. Le capteur de bruit ambiant doit être activé. La musique et les autres médias restent au volume du panneau. **Volume adaptatif dans une pièce calme (%)** fixe le niveau dans le calme, à 40 % du volume du panneau par défaut.
+
+## Extraits d’activation
+
+**Conserver les extraits d’activation** enregistre les 3 secondes de son qui précèdent chaque activation lançant une conversation et les envoie à Home Assistant. Vous pouvez ainsi entendre le déclencheur, par exemple lors d’une activation involontaire ou lorsque vous [entraînez un mot de réveil](/fr/manage/custom-wake-words/#tests-et-réglages). Ce réglage nécessite Panel Assistant 1.1 et la version 1.1 de l’application du panneau. Il est proposé uniquement lorsque le panneau est connecté à Panel Assistant.
+
+Sur la carte Voix, définissez quand la collecte s’arrêtera en choisissant 1 heure, 1 jour ou 7 jours. La collecte s’arrête automatiquement à l’échéance. Home Assistant supprime chaque extrait 30 jours après son enregistrement. Les extraits sont exclus des sauvegardes de Home Assistant. Sur la page Configurer du panneau dans Panel Assistant, vous pouvez écouter ou supprimer chaque extrait, ou les télécharger ou les supprimer tous. Chaque extrait indique le mot de réveil, le score et si une commande a suivi. Seul le propriétaire du panneau peut activer cette collecte. Panel Assistant, les profils et les réglages importés ne peuvent pas l’activer.
 
 ## Dépannage
 

@@ -120,7 +120,7 @@ echo 1 > /sys/class/st_relay/relay1
 
 ## Knappar: `F1` till `F4` genom root-hjälpprogrammet
 
-Med den medföljande experimentella S9E-profilen i panelapp 1.0.8 och utvecklingsversionen 1.1 läser root-hjälpprogrammet de fyra knapparna via evdev. Home Assistant tar emot `KEYCODE_F1` till `KEYCODE_F4` på `event.<panel>_button`, med motsvarande `_RELEASED`-händelse när varje knapp släpps. Profilen tar exklusivt kontroll över knapparna så att varje tryck inte också rapporteras genom Androids tillgänglighet.
+Från och med panelappen 1.0.8 läser root-hjälpprogrammet de fyra knapparna via evdev med den medföljande experimentella S9E-profilen. Home Assistant tar emot `KEYCODE_F1` till `KEYCODE_F4` på `event.<panel>_button`, med motsvarande `_RELEASED`-händelse när varje knapp släpps. Profilen tar exklusivt kontroll över knapparna så att varje tryck inte också rapporteras genom Androids tillgänglighet.
 
 <a id="led-per-button-gpio-backlight"></a>
 

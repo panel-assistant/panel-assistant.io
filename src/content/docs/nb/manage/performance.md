@@ -85,7 +85,7 @@ Automatisk innlæring kan ikke fastslå alle avhengighetene til egendefinerte ko
 
 Hvis gamle observasjoner eller manuelle valg ikke lenger passer til dashbordet, kan du velge **Slett innlærte data** på siden **Entiteter**. Når du bekrefter, slettes innlærte opplysninger om hvilke entiteter som brukes, manuelt festede og utelatte entiteter, og valg om å ignorere sikkerhetskontroller. Det aktive filteret som er bekreftet å fungere, beholdes, og en ny skanning starter. Filteret beholdes som reserve mens forslaget bygges opp på nytt.
 
-I utviklingsbygg av Panel Assistant-integrasjonen i versjon 1.1 som har **Alle paneler → Entitetsfilter**, kan du se over funn for dashbordet og lagre valg på serveren. Lagring av valg der endrer ikke det aktive filteret på et panel.
+I Panel Assistant 1.1 kan du bruke **Alle paneler → Entitetsfilter** til å se over funn for dashbordet og lagre valg på serveren. Lagring av valg der endrer ikke det aktive filteret på et panel.
 
 <a id="2-lighten-the-dashboard-itself"></a>
 

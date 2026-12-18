@@ -72,7 +72,7 @@ L'apprendimento automatico non può dimostrare ogni dipendenza di una scheda per
 
 Se vecchie evidenze apprese o scelte manuali non descrivono più la plancia, usa **Reimposta dati appresi** nella pagina Entità. Dopo la conferma cancella appartenenza appresa, elementi fissati, esclusioni e decisioni di sicurezza ignorate, conserva il filtro attivo noto come funzionante e avvia una nuova scansione. Il filtro rimane come alternativa mentre il candidato viene ricostruito.
 
-Nelle build di sviluppo dell'integrazione Panel Assistant 1.1 che offrono **Tutti i pannelli → Filtro delle entità**, usa questa opzione per esaminare i risultati dell'analisi della plancia e salvare le scelte sul server. Una scelta salvata qui non viene applicata al filtro attivo del pannello.
+In Panel Assistant 1.1, usa **Tutti i pannelli → Filtro delle entità** per esaminare i risultati dell'analisi della plancia e salvare le scelte sul server. Una scelta salvata qui non viene applicata al filtro attivo del pannello.
 
 ### 2. Alleggerire la plancia stessa
 

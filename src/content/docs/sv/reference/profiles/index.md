@@ -42,7 +42,7 @@ Du behöver en ha-paneld-installation med profilstöd och en webbläsare. Det be
 7. Följ [checklistan för testning](/sv/reference/profiles/testing/). Se till att någon finns på plats när profilen ändrar skärm, inmatning, lysdioder, reläer, paket eller andra privilegierade funktioner. Med <span lang="en">**Activate**</span> bekräftar du den exakta revisionen. Panelappen startar därefter om.
 8. Kontrollera efter omstart att rätt revision är aktiv, granska funktionerna och Home Assistant-entiteterna och prova <span lang="en">**Rollback**</span> (gå tillbaka). Om aktiveringen misslyckas kan panelen återgå till den senaste fungerande revisionen.
 
-**Utvecklingsversioner av Panel Assistant 1.1 med en kompatibel panelapp.** Öppna **Alla paneler** → **Profiler** i Home Assistant. Med en äldre integration ger den kompatibla panelappen 1.1 vägledning i den inbäddade vyn.
+**Panel Assistant 1.1 med panelappen 1.1.** Öppna **Alla paneler** → **Profiler** i Home Assistant. Med en äldre integration ger den kompatibla panelappen 1.1 vägledning i den inbäddade vyn.
 
 1. Klistra in YAML i redigeraren. Välj målpanelen under **Kontrollera på** och välj sedan **Kontrollera**. Granska panelens validering och jämförelse innan du sparar. Kontrollen ändrar varken biblioteket eller den körande panelen.
 2. Välj **Spara profil** för att spara revisionen i Home Assistant. En ny fristående profil behöver tilldelas en panel innan panelen använder den. Om du sparar en uppdatering av en delad profil kan panelerna som tilldelats den uppdateras automatiskt, även paneler som är frånkopplade när de sedan ansluter igen.
@@ -56,7 +56,7 @@ Behåll den exporterade YAML-filen som delbar källa tillsammans med uppgifter o
 
 Exemplet [`minimal-community.yaml`](https://github.com/panel-assistant/android/blob/main/docs/profiles/examples/minimal-community.yaml) använder det offentliga profilschemat. Det är undervisningsmaterial och utgår från fiktiv hårdvara. Det är en försiktig utgångspunkt med standardfunktioner i Android och aktiverar inga tillverkarprotokoll, rootvägar eller hjälptjänster, reläer, evdev-inmatning, uppdateringsartefakter, önskade pakettillstånd eller installationsrecept.
 
-Ändra id, ursprung, exakt enhetsfingeravtryck, testad fast programvara och begränsningar innan du kontrollerar profilen på en verklig panel. Spara den för test som en inaktiv revision på sidan <span lang="en">**Profile**</span> i 1.0 eller som en fristående profil i utvecklingsredigeraren **Profiler** i 1.1. En matchning i sig tilldelar ingen profil från användare.
+Ändra id, ursprung, exakt enhetsfingeravtryck, testad fast programvara och begränsningar innan du kontrollerar profilen på en verklig panel. Spara den för test som en inaktiv revision på sidan <span lang="en">**Profile**</span> i 1.0 eller som en fristående profil i redigeraren **Profiler** i Panel Assistant 1.1. En matchning i sig tilldelar ingen profil från användare.
 
 Om du vill se kompletta exempel som används i produktion exporterar du en av de oföränderliga profiler som följer med appen från en körande panel, eller läser [de medföljande YAML-filerna](https://github.com/panel-assistant/android/tree/main/app/src/main/assets/device-profiles). De använder samma schema, men kan välja kompilerade privilegierade drivrutiner och artefakter som hanteras av kärnan. Kopiera inte sådana val utan hårdvaruunderlag.
 
@@ -141,7 +141,7 @@ Rekommendera inte att roota en enhet som levererades utan root bara för att upp
 
 Profilens innehållsversion och dokumentets schemaversion har olika syften. Höj profilversionen när kunskapen om hårdvaran eller beteendet ändras. Schemaversionen ändras bara när ha-paneld ändrar dokumentspråket.
 
-Jämför med den aktiva revisionen och läs kompatibilitetsrapporten innan du sparar en uppdatering. Om profilen delas i utvecklingsredigeraren för 1.1, kontrollera ändringen före sparandet eftersom tilldelade paneler kan följa den nya revisionen automatiskt. En uppdatering av ha-paneld validerar installerade profiler på nytt före användning. En fil som kräver en nyare kärna, en otillgänglig drivrutin eller ett framtida schema som inte stöds kan inte bli aktiv.
+Jämför med den aktiva revisionen och läs kompatibilitetsrapporten innan du sparar en uppdatering. Om profilen delas i redigeraren i Panel Assistant 1.1, kontrollera ändringen före sparandet eftersom tilldelade paneler kan följa den nya revisionen automatiskt. En uppdatering av ha-paneld validerar installerade profiler på nytt före användning. En fil som kräver en nyare kärna, en otillgänglig drivrutin eller ett framtida schema som inte stöds kan inte bli aktiv.
 
 Ändringar av matchning, en privilegierad drivrutin, en sökväg, en variant av den fasta programvaran, ett önskat pakettillstånd, val av recept eller en kärnägd uppdateringsartefakt kan ändra beteendet även om skillnaden i YAML är liten. Upprepa berörda teststeg och höj profilversionen.
 

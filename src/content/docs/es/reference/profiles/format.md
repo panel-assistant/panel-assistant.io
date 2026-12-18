@@ -4,7 +4,7 @@ description: Resumen anotado de los perfiles de panel del esquema 2, con las reg
 sourceCommit: 2ef99e6f646c9c16596e51ebee3c239cce4ec471
 ---
 
-Los perfiles de panel en ejecución son documentos YAML con un esquema cerrado y versionado. Esta página es un resumen anotado. La app del panel en ejecución define el descriptor de autoría legible por máquinas y el catálogo de controladores. En la versión publicada 1.0 de la app del panel, usa la página independiente **Perfil**. Con las versiones compatibles de desarrollo de Panel Assistant 1.1, elige un panel en **Comprobar en**, dentro de **Todos los paneles** → **Perfiles**. El editor usa el esquema de ese panel y **Comprobar** valida el YAML en ese mismo panel.
+Los perfiles de panel en ejecución son documentos YAML con un esquema cerrado y versionado. Esta página es un resumen anotado. La app del panel en ejecución define el descriptor de autoría legible por máquinas y el catálogo de controladores. En la versión publicada 1.0 de la app del panel, usa la página independiente **Perfil**. En Panel Assistant 1.1, con la app del panel 1.1, elige un panel en **Comprobar en**, dentro de **Todos los paneles** → **Perfiles**. El editor usa el esquema de ese panel y **Comprobar** valida el YAML en ese mismo panel.
 
 ## Modelo de documento
 

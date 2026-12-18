@@ -34,6 +34,8 @@ Indexul enumeră numai versiunile care au fost găsite. Absența unei intrări n
 
 Înainte de a schimba firmware-ul oricărui panou, citiți [Copierea de rezervă și restaurarea firmware-ului](/ro/hardware/guides/firmware-backup-and-restore/).
 
+Pentru a ajuta la adăugarea compatibilității cu un panou care nu este încă acoperit, urmează ghidul [Trimite o copie a firmware-ului](/ro/hardware/firmware/submit/) ca să colectezi prin ADB o copie în mod doar pentru citire, cu identificatorii mascați, și să o trimiți.
+
 <span id="firmware-updates-and-capabilities"></span>
 
 ## Actualizări de firmware și funcționalități

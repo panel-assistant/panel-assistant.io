@@ -41,7 +41,7 @@ In Schritt 4 kommt die HTTP-Antwort _vor_ dem Neustart. So erfährt der Aufrufer
 
 Die Panel-App hält die lokale Verwaltung auch bei einem Profilfehler verfügbar. Kann kein installiertes panelspezifisches Profil ausgeführt werden, greift ha-paneld normalerweise auf das mitgelieferte `generic.yaml` zurück. Fehlt auch dieses Profil oder ist es beschädigt, bleibt die lokale Verwaltung über einen Notfallmodus ohne Hardwarefähigkeiten zugänglich.
 
-Im kompatiblen Entwicklungsstand von Panel Assistant 1.1 liegt die verwaltete Profilbibliothek in Home Assistant. **Prüfen** prüft nicht gespeichertes YAML auf einem ausgewählten Panel. **Profil speichern** legt eine Bibliotheksrevision ab und kann die Revision der zugewiesenen Panels aktualisieren. Eine Zuweisung für ein einzelnes Panel hat Vorrang vor einem gemeinsamen Standard für den Gerätetyp. Bei der Übertragung prüft das Panel das Profil weiterhin selbst und aktiviert es mit einem Neustart. Die **Wiederherstellung** ist von der Bibliothek getrennt. Eine zentrale Zuweisung oder Standardregel kann eine Wiederherstellung übersteuern oder verhindern.
+In Panel Assistant 1.1 mit der Panel-App 1.1 liegt die verwaltete Profilbibliothek in Home Assistant. **Prüfen** prüft nicht gespeichertes YAML auf einem ausgewählten Panel. **Profil speichern** legt eine Bibliotheksrevision ab und kann die Revision der zugewiesenen Panels aktualisieren. Eine Zuweisung für ein einzelnes Panel hat Vorrang vor einem gemeinsamen Standard für den Gerätetyp. Bei der Übertragung prüft das Panel das Profil weiterhin selbst und aktiviert es mit einem Neustart. Die **Wiederherstellung** ist von der Bibliothek getrennt. Eine zentrale Zuweisung oder Standardregel kann eine Wiederherstellung übersteuern oder verhindern.
 
 <a id="sources-and-immutability"></a>
 
@@ -100,7 +100,7 @@ Der Entwurf enthält absichtlich unbekannte Werte und TODO-Einträge. Er gibt de
 
 ## Schema und Kompatibilität
 
-Das laufende System stellt die typisierte Schemabeschreibung und den Treiberkatalog für die Validierung bereit. In der veröffentlichten App 1.0 findest du diese Informationen auf der eigenständigen Seite **Profil**. Im 1.1-Entwicklungseditor liefert das ausgewählte Panel sein Schema und prüft das YAML. Gewöhnliche unbekannte Felder führen zu einem Validierungsfehler. Erforderliche Treiber- und Rezept-IDs müssen im laufenden Kern verfügbar sein, und nur Schema 2 wird als Dokumentformat angenommen. Gespeicherte Schema-1-Revisionen auf dem Panel lassen sich weiterhin erkennen, exportieren und löschen, aber weder aktivieren noch zur Wiederherstellung auswählen.
+Das laufende System stellt die typisierte Schemabeschreibung und den Treiberkatalog für die Validierung bereit. In der veröffentlichten App 1.0 findest du diese Informationen auf der eigenständigen Seite **Profil**. Im Editor von Panel Assistant 1.1 liefert das ausgewählte Panel sein Schema und prüft das YAML. Gewöhnliche unbekannte Felder führen zu einem Validierungsfehler. Erforderliche Treiber- und Rezept-IDs müssen im laufenden Kern verfügbar sein, und nur Schema 2 wird als Dokumentformat angenommen. Gespeicherte Schema-1-Revisionen auf dem Panel lassen sich weiterhin erkennen, exportieren und löschen, aber weder aktivieren noch zur Wiederherstellung auswählen.
 
 Die Inhaltsversion eines Profils ist vom Dokumentschema unabhängig. Installierte Profile werden nach einem App-Update erneut validiert. Eine inkompatible lokale Revision kann ein funktionsfähiges aktives Profil nicht ersetzen.
 

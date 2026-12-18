@@ -32,7 +32,7 @@ O painel inclui quatro palavras de ativação: **Okay Nabu**, **Hey Jarvis**, **
 
 Também pode mudar as palavras de ativação no próprio Home Assistant. As definições da entidade do Assist, em **Configuração → Assistentes de voz** (**Settings → Voice assistants**) ou na página do dispositivo, mostram a mesma lista e enviam as alterações para o painel. O fluxo usado por cada palavra é definido na página **Configurar** do painel.
 
-O painel deteta a palavra de ativação localmente, sem recorrer à nuvem nem ao servidor Home Assistant. Só começa a enviar áudio quando ouve a palavra e enquanto a transcrição de voz estiver a receber o pedido. Assim que o Home Assistant indica que o pedido terminou, o painel deixa de enviar áudio.
+O painel deteta a palavra de ativação localmente, sem recorrer à nuvem nem ao servidor Home Assistant. Só começa a enviar áudio quando ouve a palavra e enquanto a transcrição de voz estiver a receber o pedido. Assim que o Home Assistant indica que o pedido terminou, o painel deixa de enviar áudio. A exceção é **Guardar clipes de ativação**. Enquanto esta opção estiver ativa, o painel envia também os 3 segundos de som anteriores a cada ativação que inicie uma conversa, para que possa ouvir o que a desencadeou. Consulte [Clipes de ativação](#clipes-de-ativação).
 
 Para acrescentar outra palavra à lista, consulte [palavras de ativação personalizadas](/pt-pt/manage/custom-wake-words/).
 
@@ -44,11 +44,17 @@ Um breve sinal sonoro e uma animação em forma de onda indicam que o painel ouv
 
 Se o agente de conversação do fluxo fizer uma pergunta de seguimento, o painel volta a escutar automaticamente, sem que seja necessário repetir a palavra de ativação.
 
+No Panel Assistant 1.1, quando o Home Assistant transmite a resposta falada em contínuo, o painel pode começar a falar assim que recebe o primeiro áudio. Se o agente fizer uma pergunta de seguimento, o painel volta a escutar depois de terminar a resposta.
+
 <a id="announcements-and-starting-a-conversation"></a>
 
 ## Anúncios e início de conversa
 
-Com o assistente de voz ativo, `assist_satellite.announce` lê uma mensagem no painel a partir de qualquer automatização ou script, com um breve sinal sonoro opcional. A ação `assist_satellite.start_conversation` lê uma pergunta ou indicação e depois fica à escuta da resposta. O Home Assistant só permite esta ação quando o agente de conversação consegue iniciar uma conversa. O agente integrado do Home Assistant não tem essa capacidade. Ambas as ações precisam do assistente de voz ativo. Consulte [Síntese de voz](/pt-pt/manage/text-to-speech/#play-an-announcement-with-the-voice-assistant-on) para usar a alternativa REST mais simples em painéis sem microfone.
+Com o assistente de voz ativo, `assist_satellite.announce` lê uma mensagem no painel a partir de qualquer automatização ou script, com um breve sinal sonoro opcional. A ação `assist_satellite.start_conversation` lê uma pergunta ou indicação e depois fica à escuta da resposta. O Home Assistant só permite esta ação quando o agente de conversação consegue iniciar uma conversa. O agente integrado do Home Assistant não tem essa capacidade. Ambas as ações precisam do assistente de voz ativo. Num painel sem microfone, ou com o assistente de voz desativado, use o leitor multimédia do painel com qualquer voz de síntese. Consulte [Síntese de voz](/pt-pt/manage/text-to-speech/#usar-uma-voz-de-síntese).
+
+## Outros leitores na divisão
+
+No Panel Assistant 1.1, o passo **Voz** nas opções do painel no Home Assistant inclui **Baixar o volume de outros leitores nesta área enquanto o painel escuta**, ativo por predefinição. Durante a conversa, o volume dos leitores multimédia de qualquer integração que estejam a reproduzir na área do painel é reduzido ou silenciado. No fim, é reposto o estado anterior dos leitores. Só o painel que ganha a deteção da palavra de ativação baixa o volume na divisão.
 
 <a id="several-assistants-in-one-room"></a>
 
@@ -60,7 +66,7 @@ Se dois dispositivos comunicarem a mesma palavra de ativação ao Assist na mesm
 
 ## O botão Assist do painel de controlo
 
-A partir da versão 1.1.0 da aplicação, o botão Assist do próprio Home Assistant pode iniciar o assistente de voz do painel por HTTP ou HTTPS, desde que **Assistente de voz** esteja ativo e o microfone esteja operacional. Se o painel não oferecer Assist nativo, o Home Assistant abre a sua própria janela do Assist.
+A partir da versão 1.1 da aplicação do painel, o botão Assist do próprio Home Assistant pode iniciar o assistente de voz do painel por HTTP ou HTTPS, desde que **Assistente de voz** esteja ativo e o microfone esteja operacional. Se o painel não oferecer Assist nativo, o Home Assistant abre a sua própria janela do Assist.
 
 Para gravar no navegador, o Home Assistant tem de ser carregado por HTTPS. Só as páginas da própria origem do Home Assistant podem usar o microfone. Uma página de outra origem não consegue gravar, mesmo que esteja incorporada no painel de controlo. Enquanto uma página grava, a escuta da palavra de ativação fica em pausa e é retomada quando a gravação acaba.
 
@@ -75,6 +81,18 @@ Para além da lista de palavras de ativação, o cartão Voz inclui as seguintes
 - **Sensibilidade de ativação** (**Wake sensitivity**). Pode escolher **Baixa** (**Low**), **Normal** ou **Alta** (**High**). A sensibilidade alta baixa o limiar de deteção do modelo, o que facilita a ativação mas aumenta a probabilidade de falsos acionamentos. A baixa exige uma correspondência mais clara.
 - **Ganho do microfone (dB)** (**Microphone gain (dB)**). Amplifica apenas o áudio enviado ao Home Assistant para transcrição. O áudio analisado pelo detetor de palavras de ativação fica igual. Aumente o ganho se a palavra for reconhecida de forma fiável mas houver falhas ou erros em pedidos feitos do outro lado da divisão.
 - **Fonte de áudio** (**Audio source**). É a fonte que o Android usa para captar o microfone. Mantenha a predefinição (`voice_recognition`), salvo indicação em contrário.
+
+O Panel Assistant 1.1 e a aplicação do painel 1.1 acrescentam estas opções ao cartão Voz.
+
+- **Silenciar microfone** interrompe toda a escuta no painel, incluindo a palavra de ativação, o Assist, o som ambiente da câmara e as páginas do painel de controlo. Uma chamada no painel de controlo, por exemplo num cartão de intercomunicador, mantém-se ligada, mas só envia silêncio. Por isso, o Android pode continuar a indicar que o microfone está em uso. A opção também está disponível como interruptor no dispositivo do painel no Home Assistant, para uso em automatizações. Nos painéis que o têm, o controlo de silêncio do próprio Android é independente.
+- **Sensor de ruído na divisão** (desativado por predefinição) indica ao Home Assistant o nível de ruído na divisão através de um sensor **Nível de ruído na divisão**, em decibéis acima do nível de silêncio do próprio painel. O painel só envia o valor numérico, sem gravar nem enviar som. Se o assistente de voz estiver desligado, a opção abre o microfone apenas para esta medição.
+- **Volume adaptativo da voz** (desativado por predefinição) usa a medição do ruído para reproduzir respostas faladas e anúncios mais baixo numa divisão silenciosa, subindo até ao volume do painel quando há ruído. Requer que o sensor de ruído ambiente esteja ativo. A música e os restantes conteúdos multimédia mantêm o volume do painel. **Volume adaptativo numa divisão silenciosa (%)** define o volume em silêncio, por predefinição 40% do volume do painel.
+
+## Clipes de ativação
+
+**Guardar clipes de ativação** guarda os 3 segundos de som anteriores a cada ativação que inicie uma conversa e envia-os para o Home Assistant. Assim, pode ouvir o que ativou o painel, por exemplo quando este responde por engano ou quando está a [treinar uma palavra de ativação](/pt-pt/manage/custom-wake-words/#testar-e-afinar). Requer o Panel Assistant 1.1 e a aplicação do painel 1.1. A opção só está disponível enquanto o painel estiver ligado ao Panel Assistant.
+
+No cartão Voz, defina a hora a que termina a recolha escolhendo um prazo de 1 hora, 1 dia ou 7 dias. A recolha termina automaticamente no fim do prazo. O Home Assistant apaga cada clipe 30 dias após a gravação. Os clipes ficam fora das cópias de segurança do Home Assistant. Na página Configurar do painel no Panel Assistant, pode ouvir ou apagar cada clipe, ou descarregar ou apagar todos de uma só vez. Cada clipe mostra a palavra de ativação, a respetiva pontuação e se houve um pedido a seguir. Só o proprietário do painel pode ativar a recolha de clipes. O Panel Assistant, os perfis e as definições importadas não a podem ativar.
 
 <a id="troubleshooting"></a>
 

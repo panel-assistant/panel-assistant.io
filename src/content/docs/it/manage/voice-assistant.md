@@ -27,7 +27,7 @@ Il pannello include quattro parole di attivazione: **Okay Nabu**, **Hey Jarvis**
 
 Puoi cambiare le parole di attivazione attive anche da Home Assistant stesso: le impostazioni dell’entità Assist, sotto **Impostazioni > Assistenti vocali** o nella pagina del dispositivo del pannello, mostrano lo stesso elenco e riportano le modifiche al pannello. La pipeline usata da ogni parola di attivazione viene impostata nella pagina Configura del pannello.
 
-Il rilevamento della parola di attivazione avviene sul pannello, non nel cloud o sul server Home Assistant. Il pannello inizia a inviare audio a Home Assistant solo quando sente una parola di attivazione, e solo finché il riconoscimento vocale sta ancora ricevendo il tuo comando; smette di inviare non appena Home Assistant segnala che il comando è terminato.
+Il rilevamento della parola di attivazione avviene sul pannello, non nel cloud o sul server Home Assistant. Il pannello inizia a inviare audio a Home Assistant solo quando sente una parola di attivazione, e solo finché il riconoscimento vocale sta ancora ricevendo il tuo comando; smette di inviare non appena Home Assistant segnala che il comando è terminato. Quando **Conserva le clip di attivazione** è attivo, il pannello invia anche i 3 secondi di audio che precedono ogni attivazione che avvia una conversazione. Puoi così ascoltare cosa l'ha fatta scattare. Vedi [Clip di attivazione](#clip-di-attivazione).
 
 Vuoi una parola di attivazione che non è in questo elenco? Vedi [Parole di attivazione personalizzate](/it/manage/custom-wake-words/).
 
@@ -37,9 +37,15 @@ Un breve suono e un'onda indicano il momento in cui il pannello sente una parola
 
 Se l'agente di conversazione della pipeline pone una domanda successiva, il pannello ricomincia ad ascoltare da solo, senza dover ripetere la parola di attivazione.
 
+In Panel Assistant 1.1, quando Home Assistant trasmette la risposta vocale in streaming, il pannello può iniziare a parlare appena riceve il primo audio, senza aspettare la risposta completa. Se l'agente fa un'altra domanda, il pannello torna in ascolto una volta terminata la risposta.
+
 ## Annunci e avvio di una conversazione
 
-Una volta attivo l'assistente vocale, `assist_satellite.announce` pronuncia un messaggio sul pannello da qualsiasi automazione o script, facoltativamente preceduto da un breve suono. `assist_satellite.start_conversation` pronuncia una richiesta e poi ascolta la risposta; Home Assistant lo consente solo con un agente di conversazione che supporti l'avvio autonomo di una conversazione, cosa che l'agente integrato Home Assistant non supporta. Entrambi i servizi richiedono l'assistente vocale attivo; vedi [Sintesi vocale](/it/manage/text-to-speech/#riproduci-un-annuncio-con-lassistente-vocale-attivo) per l'alternativa REST più semplice sui pannelli senza microfono.
+Una volta attivo l'assistente vocale, `assist_satellite.announce` pronuncia un messaggio sul pannello da qualsiasi automazione o script, facoltativamente preceduto da un breve suono. `assist_satellite.start_conversation` pronuncia una richiesta e poi ascolta la risposta; Home Assistant lo consente solo con un agente di conversazione che supporti l'avvio autonomo di una conversazione, cosa che l'agente integrato Home Assistant non supporta. Entrambi i servizi richiedono che l'assistente vocale sia attivo. Su un pannello senza microfono o con l'assistente vocale disattivato, usa il lettore multimediale del pannello con la voce di sintesi che preferisci. Vedi [Sintesi vocale](/it/manage/text-to-speech/#usa-una-voce-di-sintesi-vocale).
+
+## Altri lettori nella stanza
+
+In Panel Assistant 1.1, nelle opzioni del pannello in Home Assistant, il passaggio **Voce** include **Abbassa il volume degli altri lettori in quest'area mentre il pannello ascolta**, attivo per impostazione predefinita. L'audio dei lettori multimediali di qualsiasi integrazione in riproduzione nell'area del pannello viene abbassato o silenziato durante la conversazione, poi ripristinato. Solo il pannello scelto per rispondere alla parola di attivazione abbassa il volume nella stanza.
 
 ## Più assistenti nella stessa stanza
 
@@ -49,7 +55,7 @@ Se due dispositivi segnalano la stessa parola di attivazione ad Assist sulla ste
 
 ## Il pulsante Assist della dashboard
 
-Dalla versione 1.1.0 dell'app, toccando il pulsante Assist di Home Assistant puoi avviare l'assistente vocale del pannello via HTTP o HTTPS, se **Assistente vocale** è attivo e il microfono è utilizzabile. Se il pannello non offre Assist nativo, Home Assistant apre la propria finestra di dialogo di Assist.
+Dalla versione 1.1 dell'app del pannello, toccando il pulsante Assist di Home Assistant puoi avviare l'assistente vocale del pannello via HTTP o HTTPS, se **Assistente vocale** è attivo e il microfono è utilizzabile. Se il pannello non offre Assist nativo, Home Assistant apre la propria finestra di dialogo di Assist.
 
 Per registrare dal browser, Home Assistant deve essere caricato via HTTPS. Solo le pagine che hanno la stessa origine di Home Assistant possono usare il microfono. I siti di altre origini non possono quindi registrare, nemmeno se incorporati nella dashboard. Quando una pagina registra l'audio, il rilevamento della parola di attivazione si sospende e riprende al termine della registrazione.
 
@@ -62,6 +68,18 @@ La scheda Voce offre alcune opzioni di regolazione oltre all'elenco delle parole
 - **Sensibilità di attivazione:** Bassa, Normale o Alta. Alta abbassa la soglia del modello della parola di attivazione: il pannello si attiva quindi più facilmente, ma è anche più probabile un'attivazione errata; Bassa richiede una corrispondenza più chiara prima dell'attivazione.
 - **Guadagno del microfono (dB):** amplifica solo l'audio inviato a Home Assistant per la trascrizione, mai l'audio analizzato dal rilevatore della parola di attivazione stesso. Aumentalo se la parola di attivazione viene rilevata in modo affidabile ma i comandi pronunciati dall'altro lato della stanza vengono persi o capiti male.
 - **Sorgente audio:** la sorgente audio Android usata per acquisire il microfono. Lasciala al valore predefinito (`voice_recognition`) salvo indicazioni diverse.
+
+Panel Assistant 1.1 e l'app del pannello 1.1 aggiungono queste impostazioni alla scheda Voce.
+
+- **Disattiva microfono** interrompe ogni ascolto sul pannello, compresi il rilevamento della parola di attivazione, Assist, l'audio ambientale della telecamera e l'ascolto da parte delle pagine della plancia. Una chiamata in corso sulla plancia, per esempio tramite una scheda citofono, rimane connessa e trasmette solo silenzio. Android può quindi continuare a segnalare che il microfono è in uso. L'impostazione è disponibile anche come interruttore sul dispositivo del pannello in Home Assistant, così puoi disattivare il microfono con un'automazione. L'eventuale comando di Android per disattivare il microfono è indipendente.
+- **Sensore di rumore ambientale** (disattivato per impostazione predefinita) comunica a Home Assistant il **Livello di rumore nella stanza**, in decibel sopra il livello di riferimento del pannello in condizioni di silenzio. Dal pannello esce solo il valore numerico. L'audio non viene registrato né trasmesso. Se l'assistente vocale è disattivato, questa impostazione apre il microfono solo per la misurazione.
+- **Volume vocale adattivo** (disattivato per impostazione predefinita) usa questa misura per abbassare il volume delle risposte e degli annunci in una stanza silenziosa. In una stanza rumorosa risale al volume del pannello. Richiede che il sensore di rumore ambientale sia attivo. Musica e altri contenuti multimediali restano al volume del pannello. **Volume adattivo in una stanza silenziosa (%)** imposta il livello in condizioni di silenzio, pari al 40% del volume del pannello per impostazione predefinita.
+
+## Clip di attivazione
+
+**Conserva le clip di attivazione** salva i 3 secondi di audio che precedono ogni attivazione che avvia una conversazione e li invia a Home Assistant. Puoi così ascoltare cosa l'ha fatta scattare, per esempio in caso di attivazione involontaria o mentre [addestri una parola di attivazione](/it/manage/custom-wake-words/#test-e-regolazione). Richiede Panel Assistant 1.1 e l'app del pannello 1.1 ed è disponibile solo quando il pannello è connesso a Panel Assistant.
+
+Nella scheda Voce, imposta quando terminerà la raccolta scegliendo 1 ora, 1 giorno o 7 giorni. La raccolta si interrompe automaticamente alla scadenza. Home Assistant elimina ogni clip 30 giorni dopo la registrazione. Le clip sono escluse dai backup di Home Assistant. Nella pagina Configura del pannello in Panel Assistant puoi ascoltare o eliminare ogni clip, oppure scaricarle o eliminarle tutte. Ogni clip indica la parola di attivazione, il punteggio e se è seguito un comando. Solo il proprietario del pannello può avviare la raccolta. Panel Assistant, i profili e le impostazioni importate non possono attivarla.
 
 ## Risoluzione dei problemi
 

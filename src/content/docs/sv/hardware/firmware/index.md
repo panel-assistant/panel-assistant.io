@@ -9,6 +9,8 @@ sourceCommit: d065bdd77558dea8c6c28cb09dddd98e83118cf7
 
 Tillverkare av väggpaneler publicerar nästan ingen information om sin fasta programvara. Nedladdningsadresser listas inte offentligt, ändras utan förvarning och försvinner när en nyare version släpps. Versionsanteckningar saknas ofta. Indexet över fast programvara registrerar det som har hittats, så att en känd version fortfarande kan hittas, verifieras och, om den har arkiverats, hämtas efter att tillverkaren har tagit bort den.
 
+Vill du bidra till stöd för en panel som ännu inte stöds kan du följa [guiden för att skicka in en firmwaredump](/sv/hardware/firmware/submit/) för att samla in en ADB-dump utan att skriva till panelen och dela den med personliga identifierare borttagna enligt guiden.
+
 <a id="what-the-index-records"></a>
 
 ## Vad indexet registrerar

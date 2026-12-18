@@ -27,7 +27,7 @@ Panel zawiera cztery hasła wybudzania: **Okay Nabu**, **Hey Jarvis**, **Hey Myc
 
 Aktywne hasła wybudzania możesz zmieniać także w samym Home Assistant: ustawienia encji Assist w **Ustawienia > Asystenci głosowi** lub na stronie urządzenia panelu pokazują tę samą listę i zapisują zmiany na panelu. Potok dla każdego hasła ustawia się na stronie Konfiguracja panelu.
 
-Samo wykrywanie hasła działa na panelu, nie w chmurze ani na serwerze Home Assistant. Panel rozpoczyna wysyłanie dźwięku do Home Assistant dopiero po usłyszeniu hasła i tylko tak długo, jak rozpoznawanie mowy nadal odbiera polecenie; kończy wysyłanie, gdy Home Assistant zgłosi zakończenie polecenia.
+Samo wykrywanie hasła działa na panelu, nie w chmurze ani na serwerze Home Assistant. Panel rozpoczyna wysyłanie dźwięku do Home Assistant dopiero po usłyszeniu hasła i tylko tak długo, jak rozpoznawanie mowy nadal odbiera polecenie; kończy wysyłanie, gdy Home Assistant zgłosi zakończenie polecenia. Wyjątkiem jest opcja **Zachowuj nagrania sprzed wybudzenia**. Gdy jest włączona, panel wysyła również 3 sekundy dźwięku sprzed każdego wybudzenia, po którym rozpoczyna się rozmowa. Dzięki temu możesz usłyszeć, co wybudziło panel (zobacz [Nagrania sprzed wybudzenia](#nagrania-sprzed-wybudzenia)).
 
 Chcesz hasło spoza tej listy? Zobacz [własne hasła wybudzania](/pl/manage/custom-wake-words/).
 
@@ -37,9 +37,15 @@ Krótki sygnał i rozchodząca się fala oznaczają moment usłyszenia hasła pr
 
 Jeśli agent rozmowy potoku zada dodatkowe pytanie, panel sam ponownie rozpoczyna słuchanie, bez potrzeby powtarzania hasła.
 
+W Panel Assistant 1.1, gdy Home Assistant przesyła odpowiedź głosową strumieniowo, panel może zacząć ją odtwarzać już po odebraniu pierwszego fragmentu dźwięku. Jeśli agent zada dodatkowe pytanie, panel wznowi nasłuchiwanie po zakończeniu odpowiedzi.
+
 ## Komunikaty i rozpoczynanie rozmowy
 
-Gdy asystent głosowy jest włączony, `assist_satellite.announce` odczytuje na panelu wiadomość z dowolnej automatyzacji lub skryptu, opcjonalnie poprzedzoną krótkim sygnałem. `assist_satellite.start_conversation` odczytuje komunikat rozpoczynający rozmowę i nasłuchuje odpowiedzi; Home Assistant pozwala na to tylko z agentem rozmowy obsługującym samodzielne rozpoczynanie rozmowy, czego wbudowany agent Home Assistant nie obsługuje. Obie usługi wymagają włączonego asystenta głosowego; [Zamiana tekstu na mowę](/pl/manage/text-to-speech/#odtwórz-komunikat-przy-włączonym-asystencie-głosowym) opisuje prostszą alternatywę REST na panelach bez mikrofonu.
+Gdy asystent głosowy jest włączony, `assist_satellite.announce` odczytuje na panelu wiadomość z dowolnej automatyzacji lub skryptu, opcjonalnie poprzedzoną krótkim sygnałem. `assist_satellite.start_conversation` odczytuje komunikat rozpoczynający rozmowę i nasłuchuje odpowiedzi; Home Assistant pozwala na to tylko z agentem rozmowy obsługującym samodzielne rozpoczynanie rozmowy, czego wbudowany agent Home Assistant nie obsługuje. Obie usługi wymagają włączonego asystenta głosowego. Na panelu bez mikrofonu lub z wyłączonym asystentem użyj odtwarzacza multimediów panelu z dowolnym głosem syntezy mowy. Zobacz [Zamiana tekstu na mowę](/pl/manage/text-to-speech/#użyj-głosu-syntezy-mowy).
+
+## Inne odtwarzacze w pomieszczeniu
+
+W Panel Assistant 1.1 w opcjach panelu w Home Assistant, w kroku **Głos**, jest domyślnie włączone ustawienie **Ścisz inne odtwarzacze w tym obszarze, gdy panel nasłuchuje**. Na czas rozmowy grające w obszarze panelu odtwarzacze multimediów dowolnej integracji są ściszane lub wyciszane, a po rozmowie wracają do poprzedniego stanu. Odtwarzacze ścisza tylko panel, który wygrał wykrywanie hasła wybudzania.
 
 ## Kilku asystentów w jednym pomieszczeniu
 
@@ -49,7 +55,7 @@ Jeśli dwa urządzenia zgłoszą to samo hasło wybudzania do Assist w tej samej
 
 ## Przycisk Assist na pulpicie
 
-Od wersji 1.1.0 aplikacji dotknięcie przycisku Assist w Home Assistant może uruchomić asystenta głosowego panelu zarówno przez HTTP, jak i HTTPS, jeśli opcja **Asystent głosowy** jest włączona i można użyć mikrofonu. Jeśli panel nie oferuje natywnej obsługi Assist, Home Assistant otwiera własne okno dialogowe Assist.
+Od wersji 1.1 aplikacji panelu dotknięcie przycisku Assist w Home Assistant może uruchomić asystenta głosowego panelu zarówno przez HTTP, jak i HTTPS, jeśli opcja **Asystent głosowy** jest włączona i można użyć mikrofonu. Jeśli panel nie oferuje natywnej obsługi Assist, Home Assistant otwiera własne okno dialogowe Assist.
 
 Nagrywanie w przeglądarce wymaga wczytania Home Assistant przez HTTPS. Z mikrofonu mogą korzystać tylko strony o tym samym pochodzeniu co Home Assistant. Witryny o innym pochodzeniu nie mogą nagrywać, nawet jeśli są osadzone na pulpicie. Na czas nagrywania panel wstrzymuje nasłuchiwanie hasła wybudzania i wznawia je po zakończeniu nagrywania.
 
@@ -62,6 +68,18 @@ Karta Głos ma kilka opcji regulacji poza listą haseł:
 - **Czułość budzenia:** niska, normalna lub wysoka. Wysoka obniża próg modelu hasła, więc panel wybudza się łatwiej, ale też częściej po fałszywym dopasowaniu; niska wymaga wyraźniejszego dopasowania przed wybudzeniem.
 - **Wzmocnienie mikrofonu (dB):** wzmacnia tylko dźwięk wysyłany do Home Assistant do transkrypcji, nigdy dźwięk analizowany przez detektor hasła. Zwiększ je, jeśli hasło niezawodnie wyzwala panel, ale polecenia z drugiego końca pokoju są pomijane lub błędnie rozpoznawane.
 - **Źródło dźwięku:** źródło dźwięku Androida używane do przechwytywania mikrofonu. Pozostaw domyślne (`voice_recognition`), chyba że otrzymasz inne zalecenie.
+
+Panel Assistant 1.1 i aplikacja panelu 1.1 dodają do karty **Głos** następujące ustawienia:
+
+- **Wyciszenie mikrofonu** zatrzymuje wszelkie nasłuchiwanie na panelu, w tym wykrywanie hasła wybudzania, Assist, dźwięk otoczenia z kamery i nasłuch na stronach pulpitu. Połączenie na pulpicie, np. w karcie domofonu, pozostaje aktywne, ale przesyła tylko ciszę. Android może więc nadal pokazywać, że mikrofon jest używany. Na urządzeniu panelu w Home Assistant jest też przełącznik, który pozwala wyciszyć panel z automatyzacji. Własne wyciszanie mikrofonu w Androidzie jest osobną funkcją, jeśli panel ją obsługuje.
+- **Czujnik hałasu w pomieszczeniu** (domyślnie wyłączony) przekazuje do Home Assistant odczyty czujnika Poziom hałasu w pomieszczeniu w decybelach ponad własny poziom odniesienia panelu dla ciszy. Z panelu wysyłana jest wyłącznie wartość liczbowa. Dźwięk nie jest nagrywany ani przesyłany. Gdy asystent głosowy jest wyłączony, włączenie tej opcji uruchamia mikrofon wyłącznie do pomiaru.
+- **Adaptacyjna głośność mowy** (domyślnie wyłączona) korzysta z odczytu hałasu, aby ciszej odtwarzać odpowiedzi i komunikaty w cichym pomieszczeniu, a w głośnym zwiększać ich głośność do poziomu panelu. Wymaga włączonego czujnika hałasu. Muzyka i inne multimedia zachowują głośność panelu. **Adaptacyjna głośność w cichym pomieszczeniu (%)** ustala poziom dla ciszy, domyślnie 40% głośności panelu.
+
+## Nagrania sprzed wybudzenia
+
+Opcja **Zachowuj nagrania sprzed wybudzenia** zapisuje 3 sekundy dźwięku sprzed każdego wybudzenia, po którym rozpoczyna się rozmowa, i przesyła je do Home Assistant. Dzięki temu możesz odsłuchać, co wybudziło panel, np. gdy stało się to przez pomyłkę lub podczas [trenowania hasła wybudzania](/pl/manage/custom-wake-words/#testowanie-i-dostrajanie). Wymagane są Panel Assistant 1.1 i aplikacja panelu 1.1. Opcja jest dostępna wyłącznie wtedy, gdy panel jest połączony z Panel Assistant.
+
+Na karcie **Głos** ustaw termin zakończenia zbierania nagrań. Do wyboru są 1 godzina, 1 dzień lub 7 dni. Zbieranie zakończy się automatycznie po upływie wybranego czasu. Home Assistant usuwa każde nagranie 30 dni po jego zarejestrowaniu. Kopie zapasowe Home Assistant nie obejmują nagrań. Na stronie Konfiguracja panelu w Panel Assistant możesz odtwarzać lub usuwać pojedyncze nagrania oraz pobrać lub usunąć wszystkie naraz. Przy każdym nagraniu widać hasło wybudzania, wynik dopasowania oraz informację o tym, czy potem padło polecenie. Zbieranie nagrań może włączyć tylko właściciel panelu. Nie mogą tego zrobić Panel Assistant, profile ani zaimportowane ustawienia.
 
 ## Rozwiązywanie problemów
 

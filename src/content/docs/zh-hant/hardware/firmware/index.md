@@ -34,6 +34,8 @@ sourceCommit: d065bdd77558dea8c6c28cb09dddd98e83118cf7
 
 變更任何面板的韌體前，請先閱讀[韌體備份與還原](/zh-hant/hardware/guides/firmware-backup-and-restore/)。
 
+若想協助 Panel Assistant 支援目前尚未涵蓋的面板，請依照[提交韌體傾印](/zh-hant/hardware/firmware/submit/)的說明，透過 ADB 擷取並分享經隱私處理的唯讀傾印。
+
 <span id="firmware-updates-and-capabilities"></span>
 
 ## 韌體更新與功能

@@ -41,7 +41,7 @@ Repare na ordem do passo 4: a resposta HTTP é devolvida _antes_ do reinício, p
 
 A aplicação mantém a gestão local disponível quando um perfil falha. Se nenhum perfil específico instalado puder funcionar, o ha-paneld resolve normalmente o perfil de recurso incluído, `generic.yaml`. Se esse perfil faltar ou estiver corrompido, um contrato de emergência sem capacidades preserva a gestão local sem presumir suporte para hardware.
 
-Na pilha de desenvolvimento compatível do Panel Assistant 1.1, o Home Assistant aloja a biblioteca de perfis geridos. **Verificar** pré-visualiza YAML não guardado num painel escolhido. **Guardar perfil** guarda uma revisão na biblioteca e pode fazer avançar a revisão seguida pelos painéis atribuídos. Uma substituição por painel prevalece sobre uma predefinição partilhada por tipo. O envio continua sujeito à validação do painel e à ativação com reinício. A **Recuperação** é independente da biblioteca. Uma atribuição central ou política predefinida pode sobrepor-se a uma ação de recuperação ou impedi-la.
+No Panel Assistant 1.1, com a aplicação do painel 1.1, o Home Assistant aloja a biblioteca de perfis geridos. **Verificar** pré-visualiza YAML não guardado num painel escolhido. **Guardar perfil** guarda uma revisão na biblioteca e pode fazer avançar a revisão seguida pelos painéis atribuídos. Uma substituição por painel prevalece sobre uma predefinição partilhada por tipo. O envio continua sujeito à validação do painel e à ativação com reinício. A **Recuperação** é independente da biblioteca. Uma atribuição central ou política predefinida pode sobrepor-se a uma ação de recuperação ou impedi-la.
 
 <a id="sources-and-immutability"></a>
 
@@ -100,7 +100,7 @@ O rascunho contém propositadamente valores desconhecidos ou por preencher. Dest
 
 ## Esquema e compatibilidade
 
-O descritor de esquema e o catálogo de controladores são contratos tipados do sistema em execução, usados na validação. A página autónoma <span lang="en">**Profile**</span> da versão 1.0 apresenta essa informação. No editor de desenvolvimento 1.1, o painel escolhido fornece o seu esquema e valida o YAML. Os campos desconhecidos normais provocam um erro. Os identificadores de controladores e receitas exigidos têm de existir no núcleo em execução. O esquema 2 é o único formato aceite. As revisões de esquema 1 guardadas no painel ainda podem ser identificadas, exportadas e eliminadas, mas não ativadas nem usadas como destino de recuperação.
+O descritor de esquema e o catálogo de controladores são contratos tipados do sistema em execução, usados na validação. A página autónoma <span lang="en">**Profile**</span> da versão 1.0 apresenta essa informação. No editor do Panel Assistant 1.1, o painel escolhido fornece o seu esquema e valida o YAML. Os campos desconhecidos normais provocam um erro. Os identificadores de controladores e receitas exigidos têm de existir no núcleo em execução. O esquema 2 é o único formato aceite. As revisões de esquema 1 guardadas no painel ainda podem ser identificadas, exportadas e eliminadas, mas não ativadas nem usadas como destino de recuperação.
 
 A versão do conteúdo de um perfil é independente do esquema documental. Após uma atualização da aplicação, os perfis instalados voltam a ser validados e uma revisão local incompatível não pode substituir um perfil ativo e funcional.
 

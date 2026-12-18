@@ -118,6 +118,7 @@
   "sidebar.overview": "Oversigt",
   "sidebar.profiles_overview": "Oversigt",
   "sidebar.firmware_overview": "Oversigt",
+  "sidebar.submit_firmware": "Indsend et firmwaredump",
   "sidebar.third_party_tools": "Tredjepartsværktøjer",
   "sidebar.wall_display_original": "Wall Display (original)",
   "sidebar.release_notes": "Udgivelsesnoter",

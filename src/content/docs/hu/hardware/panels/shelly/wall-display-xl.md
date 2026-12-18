@@ -73,7 +73,7 @@ A nyers Linux-bemeneti események önmagukban nem igazolják, hogy az Android ug
 
 Az Android érzékelőszolgáltatása hagyományos fényérzékelőt és ébresztésre alkalmas közelségérzékelőt sorol fel. Egyikhez sem kell engedély. A tulajdonosi naplóban vannak aktív fénymérések, de kalibrált közelségértékeket és ébresztési működést nem igazol. Az X2i `/sys/class/st_psensor/psensor_value` nyers érzékelőfájlja ezen az XL-en hiányzott.
 
-A diagnosztikai export a `/sys/class/strelay/relay1` fájlt is felsorolja. A fájl jelenléte önmagában nem igazolja, hogy közönséges alkalmazás írhatja, vagy hogy ezzel az XL reléje kapcsolható. Az X2i-n vizsgált, emelt jogosultság nélkül működő relévezérlés az ottani hardverhez és firmware-hez kötődik.
+A diagnosztikai export a `/sys/class/strelay/relay1` fájlt is felsorolja. A Panel Assistant 1.1-ben az XL profilja ezen a fájlon keresztül, fordított polaritással kínálja az egyetlen relé vezérlését. A `0` beírása bekapcsolja a relét. A relé csak akkor jelenik meg, ha a panelalkalmazás rootjog nélkül tudja olvasni és írni a fájlt. A relé kimeneti kapcsai nem működnek, amíg a panel USB-ről kap áramot. XL-en még nem igazoltuk, hogy a fájl írása kapcsolja a relét. Az X2i-n méréssel igazolt, rootjog nélküli vezérlés annak a modellnek a hardverére és firmware-ére vonatkozik.
 
 Az eredeti magas CPU-terhelés okát a tulajdonos feltárta. Az irányítópult négy kamerát jelenített meg. Üres irányítópulttal a négy magon együttesen kb. **360% üresjárat maradt a lehetséges 400%-ból**. A beszámoló nem igazol CPU-terhelési hibát a Panel Assistantban.
 

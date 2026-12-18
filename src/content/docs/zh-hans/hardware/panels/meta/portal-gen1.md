@@ -23,7 +23,7 @@ sidebar:
 ---
 
 :::note
-**未经测试。** 目前还没有在第一代 Portal 上运行过 Panel Assistant。据设备所有者报告，两款机型均将自己标识为 Meta 的 Android 9 平台 `aloha`。当面板报告此设备代号时，内置 Meta Portal 系列配置文件可以匹配它。这些机型上的安装和硬件控制仍需测试。[Portal 10 英寸（第二代）](/zh-hans/hardware/panels/meta/portal-10-gen2/)使用不同的平台。
+**未经测试。** 目前还没有在第一代 Portal 上运行过 Panel Assistant。据设备所有者报告，两款机型均将自己标识为 Meta 的 Android 9 平台 `aloha`。在 Panel Assistant 1.1 中，两款机型各有一个尚未在实机上验证的专用配置文件。Android 报告硬件标识为 `ohana` 时，面板应用会选择 Portal（第一代）配置文件；设备和硬件标识均为 `aloha` 时，会选择 Portal+（第一代）配置文件。两者均不匹配的第一代 Portal 会使用 Meta Portal 系列配置文件。这些机型上的安装和硬件控制仍需测试。[Portal 10 英寸（第二代）](/zh-hans/hardware/panels/meta/portal-10-gen2/)使用不同的平台。
 :::
 
 Facebook 于 2018 年 10 月同时公布 Portal 和 Portal+，这是该公司首批用于视频通话的智能显示器。两款机型于 11 月在美国上市，售价分别为 199 美元和 349 美元。它们具有相同的摄像头、麦克风和隐私控制，并运行相同的基于 Android 的 Meta 软件。屏幕与音响配置有所不同。卖家常把各代机型都简称为“Portal”，建议购买前核对发布年份和屏幕。

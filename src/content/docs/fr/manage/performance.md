@@ -72,7 +72,7 @@ L’apprentissage ne peut pas prouver toutes les dépendances d’une carte pers
 
 Si les anciennes observations ou choix manuels ne décrivent plus le tableau de bord, utilisez **Réinitialiser les données apprises** sur la page Entités. Après confirmation, cela efface appartenances apprises, épinglages, exclusions et décisions de sécurité ignorées, conserve le filtre actif connu comme fonctionnel et lance une analyse. Le filtre reste le repli pendant la reconstruction du candidat.
 
-Dans les versions de développement de l’intégration Panel Assistant 1.1 qui proposent **Tous les panneaux → Filtre d’entités**, vous pouvez examiner les résultats de l’analyse du tableau de bord et enregistrer des choix sur le serveur. Enregistrer un choix ici ne l’applique pas au filtre actif d’un panneau.
+Dans Panel Assistant 1.1, utilisez **Tous les panneaux → Filtre d’entités** pour examiner les résultats de l’analyse du tableau de bord et enregistrer des choix sur le serveur. Enregistrer un choix ici ne l’applique pas au filtre actif d’un panneau.
 
 ### 2. Alléger le tableau de bord
 

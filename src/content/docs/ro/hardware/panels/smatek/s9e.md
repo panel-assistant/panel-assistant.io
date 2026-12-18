@@ -120,7 +120,7 @@ echo 1 > /sys/class/st_relay/relay1
 
 ## Butoane: `F1` până la `F4` prin serviciul auxiliar root
 
-Cu profilul experimental S9E inclus în aplicația panoului 1.0.8 și în aplicația de dezvoltare 1.1, serviciul auxiliar root citește cele patru taste prin evdev. Home Assistant primește `KEYCODE_F1` până la `KEYCODE_F4` pe `event.<panel>_button`, cu un eveniment `_RELEASED` corespunzător când fiecare tastă este eliberată. Profilul preia exclusiv tastele pentru a evita raportarea dublă a fiecărei apăsări prin accesibilitatea Android.
+Începând cu versiunea 1.0.8 a aplicației de panou, cu profilul experimental S9E inclus, serviciul auxiliar root citește cele patru taste prin evdev. Home Assistant primește `KEYCODE_F1` până la `KEYCODE_F4` pe `event.<panel>_button`, cu un eveniment `_RELEASED` corespunzător când fiecare tastă este eliberată. Profilul preia exclusiv tastele pentru a evita raportarea dublă a fiecărei apăsări prin accesibilitatea Android.
 
 <span id="led-per-button-gpio-backlight"></span>
 

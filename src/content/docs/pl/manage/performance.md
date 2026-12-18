@@ -72,7 +72,7 @@ Automatyczne uczenie nie potwierdza każdej zależności niestandardowej karty l
 
 Jeśli stare wyuczone dane lub ręczne decyzje nie opisują już pulpitu, użyj **Zresetuj wyuczone dane** na stronie Encje. Po potwierdzeniu usuwa to wyuczony skład, przypięcia, wykluczenia i zignorowane decyzje bezpieczeństwa, zachowuje sprawdzony aktywny filtr i rozpoczyna nowy skan. Filtr pozostaje zabezpieczeniem podczas odbudowy proponowanego zbioru.
 
-W kompilacjach rozwojowych integracji Panel Assistant 1.1, które udostępniają **Wszystkie panele → Filtr encji**, użyj tej karty, aby przejrzeć wyniki analizy pulpitu i zapisać decyzje na serwerze. Zapisana tam decyzja nie jest stosowana do aktywnego filtra panelu.
+W Panel Assistant 1.1 użyj karty **Wszystkie panele → Filtr encji**, aby przejrzeć wyniki analizy pulpitu i zapisać decyzje na serwerze. Zapisana tam decyzja nie jest stosowana do aktywnego filtra panelu.
 
 ### 2. Odciąż sam pulpit
 

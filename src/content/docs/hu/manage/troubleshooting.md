@@ -78,6 +78,10 @@ Ha egyes entitások megjelennek, mások pedig hiányoznak, azt általában a mod
 
 A legtöbb falipanelen nincs fizikai hangerő- vagy bekapcsológomb, így a szokásos androidos helyreállítási tanácsok nem használhatók. Az [Elakadt panel helyreállítása](/hu/hardware/guides/rescue-a-stuck-panel/) az elektromos biztonsággal és az adatvesztés nélküli javítással kezdődik, majd panelenként ismerteti a gyártói helyreállítást.
 
+## A panel órája vagy időzónája pontatlan
+
+A Panel Assistant 1.1-ben az 1.1-es panelalkalmazással **A Home Assistant idejének és időzónájának használata** alapból be van kapcsolva. A panel ötpercenként ellenőrzi a Home Assistant idejét a meglévő kapcsolaton keresztül, és módosítja az órát és az időzónát, ha a készülék engedi. Ha az óra jelentősen eltér, vagy a panel nem tudja javítani az időzóna-eltérést, figyelmeztetést jelenít meg. Az Android automatikus időbeállításai és az általad megadott NTP-kiszolgáló megmaradnak. Ha az idő kezelését az Androidra bíznád, kapcsold ki a beállítást. Ha az óra annyira pontatlan, hogy a panel nem tud biztonságos kapcsolatot létesíteni, előfordulhat, hogy kézzel kell beállítanod.
+
 <a id="something-else"></a>
 
 ## Egyéb problémák

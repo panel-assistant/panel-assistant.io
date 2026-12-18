@@ -32,7 +32,7 @@ description: 將有麥克風的面板用作 Home Assistant Assist 的語音助�
 
 你也可以直接在 Home Assistant 更改啟用的喚醒詞。前往**設定 → 語音助理**（**Settings → Voice assistants**）或面板的裝置頁面，Assist 實體的設定會顯示相同的清單，並將變更寫回面板。各喚醒詞使用的管線則在面板的**設定**頁面選擇。
 
-喚醒詞辨識在面板上執行，無須使用雲端或 Home Assistant 伺服器。面板聽到喚醒詞後才開始傳送音訊，而且只在語音轉文字功能仍在接收指令時傳送。Home Assistant 一回報指令已結束，面板就會停止傳送。
+喚醒詞辨識在面板上執行，無須使用雲端或 Home Assistant 伺服器。面板聽到喚醒詞後才開始傳送音訊，而且只在語音轉文字功能仍在接收指令時傳送。Home Assistant 一回報指令已結束，面板就會停止傳送。 開啟**保留喚醒音訊片段**期間，每次喚醒並開始對話時，面板也會將喚醒前 3 秒的聲音傳給 Home Assistant，方便你聽聽是什麼觸發喚醒。請參閱[喚醒音訊片段](#喚醒音訊片段)。
 
 如果清單裡沒有想用的喚醒詞，請參閱[自訂喚醒詞](/zh-hant/manage/custom-wake-words/)。
 
@@ -44,11 +44,17 @@ description: 將有麥克風的面板用作 Home Assistant Assist 的語音助�
 
 如果管線的對話代理程式接著提問，面板會自動恢復聆聽，無須重複說出喚醒詞。
 
+在 Panel Assistant 1.1 中，如果 Home Assistant 以串流方式傳送語音回覆，面板一收到第一段音訊便可開始朗讀。若對話代理程式接著提問，面板會在回覆播完後恢復聆聽。
+
 <a id="announcements-and-starting-a-conversation"></a>
 
 ## 廣播與開始對話
 
-開啟語音助理後，任何自動化或指令碼都可以透過 `assist_satellite.announce` 讓面板朗讀訊息，也可以先播放一聲簡短的提示音。`assist_satellite.start_conversation` 則會先朗讀提示，再聆聽回覆。Home Assistant 只允許能主動開始對話的代理程式執行這個動作。Home Assistant 內建的代理程式沒有這項功能。這兩個動作都需要開啟語音助理。沒有麥克風的面板可以用較簡單的 REST 方式，請參閱[文字轉語音](/zh-hant/manage/text-to-speech/#play-an-announcement-with-the-voice-assistant-on)。
+開啟語音助理後，任何自動化或指令碼都可以透過 `assist_satellite.announce` 讓面板朗讀訊息，也可以先播放一聲簡短的提示音。`assist_satellite.start_conversation` 則會先朗讀提示，再聆聽回覆。Home Assistant 只允許能主動開始對話的代理程式執行這個動作。Home Assistant 內建的代理程式沒有這項功能。這兩個動作都需要開啟語音助理。面板沒有麥克風或語音助理已關閉時，可以透過面板的媒體播放器以任意語音朗讀文字。請參閱[文字轉語音](/zh-hant/manage/text-to-speech/#use-a-text-to-speech-voice)。
+
+## 房間裡的其他播放器
+
+在 Panel Assistant 1.1 中，Home Assistant 的面板選項有一個**語音**步驟，其中的**面板聆聽時，降低此區域其他播放器的音量**預設開啟。對話期間，面板所在區域內正在播放的媒體播放器會降低音量或靜音，對話結束後便會恢復。這適用於任何整合的播放器。只有取得喚醒詞回應權的面板會調低房間裡其他播放器的音量。
 
 <a id="several-assistants-in-one-room"></a>
 
@@ -60,7 +66,7 @@ description: 將有麥克風的面板用作 Home Assistant Assist 的語音助�
 
 ## 儀表板上的 Assist 按鈕
 
-從面板應用程式 1.1.0 起，已開啟**語音助理**且麥克風可用時，按下 Home Assistant 的 Assist 按鈕即可透過 HTTP 或 HTTPS 啟動面板的語音助理。如果面板不提供原生 Assist，Home Assistant 會開啟自己的 Assist 對話框。
+從面板應用程式 1.1 起，已開啟**語音助理**且麥克風可用時，按下 Home Assistant 的 Assist 按鈕即可透過 HTTP 或 HTTPS 啟動面板的語音助理。如果面板不提供原生 Assist，Home Assistant 會開啟自己的 Assist 對話框。
 
 瀏覽器錄音需要透過 HTTPS 載入 Home Assistant。只有與 Home Assistant 同源的網頁才能使用麥克風。即使嵌入儀表板，其他來源的網頁也無法錄音。網頁錄音期間會暫停偵測喚醒詞，錄音結束後才恢復。
 
@@ -75,6 +81,18 @@ description: 將有麥克風的面板用作 Home Assistant Assist 的語音助�
 - **喚醒靈敏度**（**Wake sensitivity**）。可選**低**（**Low**）、**一般**（**Normal**）或**高**（**High**）。高靈敏度會降低模型的判定門檻，喚醒較容易，但也更可能誤判。低靈敏度需要更清楚的比對結果才會喚醒。
 - **麥克風增益（dB）**（**Microphone gain (dB)**）。只放大傳給 Home Assistant 轉錄的音訊，喚醒詞偵測所分析的音訊維持原樣。如果喚醒詞反應正常，但在房間另一側說的指令常被漏聽或聽錯，可以提高增益。
 - **音訊來源**（**Audio source**）。Android 擷取麥克風音訊所用的來源。除非另有指示，請保留預設值（`voice_recognition`）。
+
+Panel Assistant 1.1 和 1.1 版面板應用程式在**語音**卡片新增下列設定。
+
+- **麥克風靜音**會停止面板上所有收音，包括喚醒詞偵測、Assist、攝影機收錄的室內聲音，以及儀表板網頁。儀表板上的通話（例如對講卡片）會維持連線，但只傳送靜音，因此 Android 可能仍顯示麥克風使用中。Home Assistant 的面板裝置上也有這個開關，可透過自動化將面板靜音。某些面板提供的 Android 系統麥克風靜音是獨立的設定。
+- **室內噪音感測器**預設關閉。它會透過 Home Assistant 的**室內噪音等級**感測器，回報室內音量比面板自身的安靜基準高出多少分貝。面板只傳送數值，既不錄音也不傳送聲音。語音助理關閉時，開啟此功能只會使用麥克風進行量測。
+- **自適應語音音量**預設關閉。室內噪音感測器須先開啟。此功能會依噪音讀值，在安靜時降低回覆和廣播音量，隨噪音增加逐漸升至面板音量。音樂和其他媒體會維持面板音量。**安靜房間的自適應音量（%）**可設定安靜時的音量，預設為面板音量的 40%。
+
+## 喚醒音訊片段
+
+開啟**保留喚醒音訊片段**後，每次喚醒並開始對話時，面板都會儲存喚醒前 3 秒的聲音，並傳給 Home Assistant。如此一來，面板誤喚醒或你在[訓練喚醒詞](/zh-hant/manage/custom-wake-words/#testing-and-tuning)時，就能聽到觸發喚醒的聲音。此功能需要 Panel Assistant 1.1 和 1.1 版面板應用程式，且只在面板已連上 Panel Assistant 時提供。
+
+這項設定會指定收集截止時間。在**語音**卡片上選擇收集 1 小時、1 天或 7 天，期限一到就會自動停止。Home Assistant 會在每段錄音錄製滿 30 天時將它刪除，Home Assistant 備份也不含這些片段。在 Panel Assistant 的面板**設定**頁面可逐段播放或刪除，也可下載或刪除全部片段。每段均會顯示喚醒詞、分數，以及之後是否有指令。只有面板擁有者可以啟用片段收集，Panel Assistant、設定檔和匯入的設定都無法啟用。
 
 <a id="troubleshooting"></a>
 

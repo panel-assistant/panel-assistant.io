@@ -4,7 +4,7 @@ description: Uma visão comentada dos perfis de painel de esquema 2, com as regr
 sourceCommit: faf4749b709b6d8fed83947ab1c421315c48c77d
 ---
 
-Os perfis de painel usados em execução são documentos YAML com esquema fechado e versionado. Esta página dá uma visão comentada. A aplicação do painel em execução fornece o descritor de autoria legível por máquinas e o catálogo de controladores. Na versão publicada 1.0 da aplicação do painel, use a página autónoma <span lang="en">**Profile**</span>. Na pilha de desenvolvimento compatível do Panel Assistant 1.1, escolha um painel em **Verificar em**, dentro de **Todos os painéis** → **Perfis**. O editor usa o esquema desse painel e **Verificar** faz a validação nele.
+Os perfis de painel usados em execução são documentos YAML com esquema fechado e versionado. Esta página dá uma visão comentada. A aplicação do painel em execução fornece o descritor de autoria legível por máquinas e o catálogo de controladores. Na versão publicada 1.0 da aplicação do painel, use a página autónoma <span lang="en">**Profile**</span>. No Panel Assistant 1.1, com a aplicação do painel 1.1, escolha um painel em **Verificar em**, dentro de **Todos os painéis** → **Perfis**. O editor usa o esquema desse painel e **Verificar** faz a validação nele.
 
 <a id="document-model"></a>
 

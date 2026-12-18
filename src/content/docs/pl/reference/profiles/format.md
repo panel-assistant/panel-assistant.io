@@ -4,7 +4,7 @@ description: Omówienie profili paneli w schemacie 2 wraz z regułami walidacji,
 sourceCommit: 2ef99e6f646c9c16596e51ebee3c239cce4ec471
 ---
 
-Profile paneli używane podczas działania są dokumentami YAML z zamkniętym, wersjonowanym schematem. Ta strona przedstawia jego najważniejsze elementy z objaśnieniami. Działająca aplikacja panelu udostępnia opis schematu i katalog sterowników w postaci czytelnej maszynowo. W wydanej aplikacji panelu 1.0 użyj samodzielnej strony **Profil**. Przy zgodnych wersjach rozwojowych Panel Assistant 1.1 otwórz **Wszystkie panele** → **Profile** i wybierz panel w polu **Sprawdź na**. Edytor korzysta ze schematu tego panelu, a **Sprawdź** przeprowadza na nim walidację.
+Profile paneli używane podczas działania są dokumentami YAML z zamkniętym, wersjonowanym schematem. Ta strona przedstawia jego najważniejsze elementy z objaśnieniami. Działająca aplikacja panelu udostępnia opis schematu i katalog sterowników w postaci czytelnej maszynowo. W wydanej aplikacji panelu 1.0 użyj samodzielnej strony **Profil**. W Panel Assistant 1.1 z aplikacją panelu 1.1 otwórz **Wszystkie panele** → **Profile** i wybierz panel w polu **Sprawdź na**. Edytor korzysta ze schematu tego panelu, a **Sprawdź** przeprowadza na nim walidację.
 
 ## Model dokumentu
 

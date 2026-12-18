@@ -23,7 +23,7 @@ sourceCommit: 0e4a4f53bbbf411d2d2bf33d4075cdfe59fa633e
 ---
 
 :::note
-**Nem tesztelt.** Első generációs Portalon még nem futtattak Panel Assistantot. Tulajdonosok szerint mindkét modell `aloha` néven azonosítja magát, a Meta Android 9 platformján. Ha egy panel ezt az eszközkódnevet jelenti, a mellékelt Meta Portal családprofil illeszkedhet hozzá. A telepítést és a hardvervezérlést ezeken a modelleken még tesztelni kell. A [Portal 10 hüvelykes (2. generáció)](/hu/hardware/panels/meta/portal-10-gen2/) más platformot használ.
+**Nem tesztelt.** Első generációs Portalon még nem futtattak Panel Assistantot. Tulajdonosok szerint mindkét modell `aloha` néven azonosítja magát, a Meta Android 9 platformján. A Panel Assistant 1.1-ben mindkét modell saját profilt kap, de ezeket még nem ellenőriztük fizikai készüléken. A panelalkalmazás a Portal (1. generáció) profilt választja, ha az Android `ohana` hardverazonosítót jelent, és a Portal+ (1. generáció) profilt, ha az eszköz- és a hardverazonosító egyaránt `aloha`. Ha egyik sem illik az első generációs Portalra, a Meta Portal családprofilt kapja. A telepítést és a hardvervezérlést ezeken a modelleken még tesztelni kell. A [Portal 10 hüvelykes (2. generáció)](/hu/hardware/panels/meta/portal-10-gen2/) más platformot használ.
 :::
 
 A Facebook 2018 októberében együtt jelentette be a Portalt és a Portal+-t első videohívásos okoskijelzőiként. Az Egyesült Államokban novemberben kezdték árulni őket, 199 és 349 dollárért. Kamerájuk, mikrofonjaik és adatvédelmi vezérlőik közösek, és ugyanazt az Androidra épülő Meta-szoftvert futtatják. Kijelzőjük és hangjuk eltér. Az eladók gyakran minden generációt egyszerűen „Portal” néven hirdetnek, ezért vásárlás előtt ellenőrizd a megjelenés évét és a kijelzőt.

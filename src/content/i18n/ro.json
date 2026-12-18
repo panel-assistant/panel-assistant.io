@@ -118,6 +118,7 @@
   "sidebar.overview": "Prezentare generală",
   "sidebar.profiles_overview": "Prezentare generală",
   "sidebar.firmware_overview": "Prezentare generală",
+  "sidebar.submit_firmware": "Trimite o copie a firmware-ului",
   "sidebar.third_party_tools": "Instrumente de la terți",
   "sidebar.wall_display_original": "Wall Display (modelul original)",
   "sidebar.release_notes": "Note de versiune",

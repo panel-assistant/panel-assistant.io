@@ -41,7 +41,7 @@ I steg 4 skickas HTTP-svaret _före_ omstarten så att anroparen får veta utfal
 
 Panelappen håller lokal hantering tillgänglig även vid profilfel. Om ingen installerad, panelspecifik profil kan köras väljer ha-paneld normalt den medföljande reservprofilen `generic.yaml`. Om även den saknas eller är skadad används ett reservkontrakt utan hårdvarufunktioner som håller lokal hantering tillgänglig.
 
-I den kompatibla utvecklingsmiljön för Panel Assistant 1.1 finns det hanterade profilbiblioteket i Home Assistant. **Kontrollera** förhandsvisar osparad YAML på en vald panel. **Spara profil** sparar en biblioteksrevision och kan flytta fram revisionen som tilldelade paneler följer. Ett åsidosättande för en panel har företräde framför ett gemensamt standardval för typen. Leveransen går fortfarande genom panelens validering och aktivering via omstart. **Återställning** är skild från biblioteket, och en central tilldelning eller standardpolicy kan åsidosätta eller hindra en återställningsåtgärd.
+I Panel Assistant 1.1 med panelappen 1.1 finns det hanterade profilbiblioteket i Home Assistant. **Kontrollera** förhandsvisar osparad YAML på en vald panel. **Spara profil** sparar en biblioteksrevision och kan flytta fram revisionen som tilldelade paneler följer. Ett åsidosättande för en panel har företräde framför ett gemensamt standardval för typen. Leveransen går fortfarande genom panelens validering och aktivering via omstart. **Återställning** är skild från biblioteket, och en central tilldelning eller standardpolicy kan åsidosätta eller hindra en återställningsåtgärd.
 
 <a id="sources-and-immutability"></a>
 
@@ -100,7 +100,7 @@ Utkastet innehåller avsiktligt okända värden och TODO-markeringar. Det ger de
 
 ## Schema och kompatibilitet
 
-Profilens schemabeskrivning och katalogen över drivrutiner är typade kontrakt som systemet äger och använder för validering. Den fristående sidan <span lang="en">**Profile**</span> (profil) i 1.0 visar den här informationen. I redigeraren för utvecklingsversion 1.1 tillhandahåller den valda panelen sitt schema och validerar YAML. Vanliga okända fält underkänns vid validering, nödvändiga ID:n för drivrutiner och recept måste finnas i den körande kärnan och schema 2 är det enda dokumentformat som godtas. Sparade lokala revisioner enligt schema 1 går fortfarande att identifiera, exportera och ta bort. De kan varken aktiveras eller användas som mål för återställning.
+Profilens schemabeskrivning och katalogen över drivrutiner är typade kontrakt som systemet äger och använder för validering. Den fristående sidan <span lang="en">**Profile**</span> (profil) i 1.0 visar den här informationen. I redigeraren i Panel Assistant 1.1 tillhandahåller den valda panelen sitt schema och validerar YAML. Vanliga okända fält underkänns vid validering, nödvändiga ID:n för drivrutiner och recept måste finnas i den körande kärnan och schema 2 är det enda dokumentformat som godtas. Sparade lokala revisioner enligt schema 1 går fortfarande att identifiera, exportera och ta bort. De kan varken aktiveras eller användas som mål för återställning.
 
 Profilens egen innehållsversion är oberoende av dokumentets schema. Installerade profiler valideras på nytt när appen uppdateras. En inkompatibel lokal revision kan inte ta över från en fungerande aktiv profil.
 

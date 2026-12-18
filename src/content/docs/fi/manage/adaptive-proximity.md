@@ -27,6 +27,12 @@ Kun opittu malli on luotettava ja aktiivinen laiteprofiili tarjoaa käyttökelpo
 
 Kumpikin entiteetti pysyy poissa käytöstä, kun havaintoja ei ole riittävästi tai anturi ei toimi kunnolla. Paneeli ei anna varmalta näyttävää lukemaa mallista, johon se ei luota. Vain kaksi arvoa ilmoittava anturi voi silti tunnistaa läsnäolon ja herätyseleet. Taso ilmoitetaan vain, jos anturin signaali todella mahdollistaa sen.
 
+## Näytön lepo
+
+Kun **Automaattilepo** on käytössä, paneeli sammuttaa näytön, kun lähellä ei ole ketään. **Läsnäolo** määrittää, miten paneeli havaitsee läsnäolon. **Automaattinen** oppii läheisyysanturin toiminnan kosketuksistasi, **Home Assistant -laite** käyttää paneelin alueen läsnäololaitteita, **Manuaalinen** käyttää ohjatussa käyttöönotossa saatuja lukemia ja **Hybridi** aloittaa samoista lukemista ja jatkaa oppimista. Näytön koskettaminen tulkitaan aina läsnäoloksi. Jos **Läsnäolo** on **Pois** tai **Home Assistant -laite** ei löydä sopivaa laitetta, näyttö sammuu, kun viimeisestä kosketuksesta on kulunut **Kosketustauon viive** (oletuksena 30 sekuntia).
+
+Panel Assistant 1.1:ssä ja paneelisovelluksessa 1.1 **Huoneen valot lasketaan läsnäoloksi** (oletuksena pois käytöstä) tulkitsee mukaan lasketun valon palamisen läsnäoloksi kaikissa läsnäolotiloissa. Mukaan lasketaan paneelin alueen valot tai itse valitsemasi valot. Kun jokin niistä syttyy, näyttö herää. Näyttö sammuu, kun kaikki mukaan lasketut valot ovat pois päältä, muut lähteet eivät havaitse läsnäoloa ja viimeisestä kosketuksesta on kulunut asetettu viive. Asetus vaikuttaa vain, kun **Automaattilepo** on käytössä. Panel Assistant 1.1:ssä **Kosketustauon viive** on myös numeroentiteetti paneelin Home Assistant -laitesivulla. Entiteetti luodaan oletuksena pois käytöstä.
+
 <a id="wake-on-wave"></a>
 
 ## Herätä heilauttamalla kättä

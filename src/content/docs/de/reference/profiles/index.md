@@ -38,7 +38,7 @@ Du brauchst nur eine profilfähige ha-paneld-Installation und einen Webbrowser. 
 7. Folge der [Testcheckliste](/de/reference/profiles/testing/). Bei Änderungen an Bildschirm, Eingaben, LEDs, Relais, Paketen oder anderen privilegierten Funktionen muss jemand vor Ort sein. **Aktivieren** verlangt die Bestätigung der genauen Revision und startet die Panel-App neu.
 8. Prüfe nach dem Neustart die erwartete aktive Revision, die Fähigkeiten und Home-Assistant-Entitäten und teste <span lang="en">**Rollback**</span>. Schlägt die Aktivierung fehl, kann das Panel zur letzten funktionierenden Revision zurückkehren.
 
-**Entwicklungsbuilds von Panel Assistant 1.1 mit kompatibler Panel-App:** Öffne in Home Assistant **Alle Panels** → **Profile**. In älteren Integrationen zeigt die kompatible Panel-App 1.1 auf der eingebetteten Seite einen Hinweis zum weiteren Vorgehen.
+**Panel Assistant 1.1 mit der Panel-App 1.1:** Öffne in Home Assistant **Alle Panels** → **Profile**. In älteren Integrationen zeigt die kompatible Panel-App 1.1 auf der eingebetteten Seite einen Hinweis zum weiteren Vorgehen.
 
 1. Füge das YAML in den Editor ein. Wähle das Zielpanel unter **Prüfen auf** und dann **Prüfen**. Sieh dir vor dem Speichern die Validierung und den Vergleich des Panels an. Die Prüfung lässt die Bibliothek und das laufende Panel unverändert.
 2. Wähle **Profil speichern**, um die Revision in Home Assistant abzulegen. Ein neues eigenständiges Profil muss einem Panel zugewiesen werden, bevor dieses es verwendet. Speicherst du Änderungen an einem gemeinsamen Profil, können zugewiesene Panels automatisch aktualisiert werden, auch wenn sie erst später wieder online gehen.
@@ -50,7 +50,7 @@ Bewahre das exportierte YAML als austauschbare Quelle zusammen mit seinem Herkun
 
 Das Beispiel [`minimal-community.yaml`](https://github.com/panel-assistant/android/blob/main/docs/profiles/examples/minimal-community.yaml) verwendet das öffentliche Profilschema. Es ist Lehrmaterial und keine Aussage darüber, dass die fiktive Hardware existiert. Es ist ein vorsichtiger Ausgangspunkt mit Standard-Android und aktiviert weder Herstellerprotokolle noch Root-/Helper-Pfade, Relais, evdev-Eingaben, Update-Artefakte, Paketsollzustände oder Bereitstellungsrezepte.
 
-Ändere ID, Herkunft, exakten Gerätefingerabdruck, getestete Firmware und Einschränkungen, bevor du das Beispiel auf einem echten Panel prüfst. Speichere es für Tests als inaktive Revision auf der Seite **Profil** in 1.0 oder als eigenständiges Profil im 1.1-Entwicklungseditor **Profile**. Eine passende Geräteidentität allein weist kein Community-Profil zu.
+Ändere ID, Herkunft, exakten Gerätefingerabdruck, getestete Firmware und Einschränkungen, bevor du das Beispiel auf einem echten Panel prüfst. Speichere es für Tests als inaktive Revision auf der Seite **Profil** in 1.0 oder als eigenständiges Profil im Editor **Profile** von Panel Assistant 1.1. Eine passende Geräteidentität allein weist kein Community-Profil zu.
 
 Exportiere für vollständige Produktionsbeispiele eines der unveränderlichen mitgelieferten Profile aus einem laufenden Panel oder lies die [mitgelieferten YAML-Dateien](https://github.com/panel-assistant/android/tree/main/app/src/main/assets/device-profiles). Diese Profile nutzen dasselbe Schema, können aber privilegierte kompilierte Treiber und vom Kern verwaltete Artefakte auswählen, die ohne Hardwarenachweise nicht kopiert werden sollten.
 
@@ -121,7 +121,7 @@ Empfiehl nicht, ein ohne Root geliefertes Gerät nur für ein Profil zu rooten. 
 
 Profilinhaltsversionen und Dokumentschemaversionen lösen unterschiedliche Probleme. Erhöhe die Profilversion, wenn sich Hardwarewissen oder Verhalten ändern. Die Schemaversion ändert sich nur, wenn ha-paneld die Dokumentsprache ändert.
 
-Vergleiche ein Update vor dem Speichern mit der aktiven Revision und lies den Kompatibilitätsbericht. Prüfe Änderungen an einem gemeinsamen Profil im 1.1-Entwicklungseditor vor dem Speichern, denn zugewiesene Panels können die neue Revision automatisch übernehmen. Ein ha-paneld-Update validiert installierte Profile vor der Nutzung erneut. Eine Datei, die einen neueren Kern, einen nicht verfügbaren Treiber oder ein nicht unterstütztes zukünftiges Schema voraussetzt, kann nicht aktiv werden.
+Vergleiche ein Update vor dem Speichern mit der aktiven Revision und lies den Kompatibilitätsbericht. Prüfe Änderungen an einem gemeinsamen Profil im Editor von Panel Assistant 1.1 vor dem Speichern, denn zugewiesene Panels können die neue Revision automatisch übernehmen. Ein ha-paneld-Update validiert installierte Profile vor der Nutzung erneut. Eine Datei, die einen neueren Kern, einen nicht verfügbaren Treiber oder ein nicht unterstütztes zukünftiges Schema voraussetzt, kann nicht aktiv werden.
 
 Behandle Änderungen an Zuordnung, privilegierten Treibern, Pfaden, Firmwarevarianten, Paketsollzuständen, Rezeptauswahl oder vom Kern verwalteten Update-Artefakten als verhaltensrelevant, selbst bei kleinem YAML-Diff. Wiederhole die betreffenden Teststufen und erhöhe die Profilversion.
 

@@ -78,6 +78,10 @@ Jos vain osa entiteeteistä näkyy, se johtuu yleensä paneelin mallikohtaisesta
 
 Useimmissa seinäpaneeleissa ei ole fyysisiä äänenvoimakkuus- tai virtapainikkeita, joten tavalliset Androidin palautusohjeet eivät päde. [Jumittuneen paneelin palauttaminen](/fi/hardware/guides/rescue-a-stuck-panel/) alkaa sähköturvallisuudesta ja tiedot säilyttävistä korjauksista ja kertoo sen jälkeen paneelikohtaiset valmistajan palautusmenetelmät.
 
+## Paneelin kellonaika tai aikavyöhyke on väärä
+
+Panel Assistant 1.1:ssä ja paneelisovelluksessa 1.1 **Käytä Home Assistantin aikaa ja aikavyöhykettä** on oletuksena käytössä. Paneeli tarkistaa Home Assistantin ajan nykyisen yhteyden kautta viiden minuutin välein ja päivittää ajan ja aikavyöhykkeen, jos laite sallii sen. Jos kellossa on suuri heitto tai paneeli ei voi korjata aikavyöhykettä, se näyttää varoituksen. Androidin automaattiset aika-asetukset ja itse määrittämäsi NTP-palvelin säilyvät. Poista asetus käytöstä, jos haluat jättää ajan säädön Androidille. Jos kellonaika on niin paljon pielessä, ettei paneeli saa muodostettua suojattua yhteyttä, se on ehkä korjattava käsin.
+
 <a id="something-else"></a>
 
 ## Muu ongelma

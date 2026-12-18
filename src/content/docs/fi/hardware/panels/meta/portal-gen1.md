@@ -23,7 +23,7 @@ sourceCommit: 0e4a4f53bbbf411d2d2bf33d4075cdfe59fa633e
 ---
 
 :::note
-**Ei testattu.** Panel Assistantia ei ole vielä käytetty ensimmäisen sukupolven Portalilla. Omistajien mukaan molemmat mallit tunnistautuvat nimellä `aloha`, joka on Metan Android 9 -alusta. Jos paneeli ilmoittaa tämän laitekoodin, mukana tuleva Meta Portal -tuoteperheen profiili voi tunnistaa sen. Asennus ja laitteisto-ohjaus on vielä testattava näillä malleilla. [Portal 10" (2. sukupolvi)](/fi/hardware/panels/meta/portal-10-gen2/) käyttää eri alustaa.
+**Ei testattu.** Panel Assistantia ei ole vielä käytetty ensimmäisen sukupolven Portalilla. Omistajien mukaan molemmat mallit tunnistautuvat nimellä `aloha`, joka on Metan Android 9 -alusta. Panel Assistant 1.1:ssä kummallakin mallilla on oma profiili, jota ei ole vielä varmennettu laitteella. Paneelisovellus valitsee Portal (1. sukupolvi) -profiilin, kun Android ilmoittaa laitteistotunnisteen `ohana`, ja Portal+ (1. sukupolvi) -profiilin, kun sekä laite- että laitteistotunniste ovat `aloha`. Jos kumpikaan ehto ei täyty, ensimmäisen sukupolven Portal saa Meta Portal -malliston yhteisen profiilin. Asennus ja laitteisto-ohjaus on vielä testattava näillä malleilla. [Portal 10" (2. sukupolvi)](/fi/hardware/panels/meta/portal-10-gen2/) käyttää eri alustaa.
 :::
 
 Facebook julkisti Portalin ja Portal+:n yhdessä lokakuussa 2018 ensimmäisinä videopuheluihin tarkoitettuina älynäyttöinään. Ne tulivat Yhdysvalloissa myyntiin marraskuussa hintaan $199 ja $349. Niissä on sama kamera, mikrofonit ja yksityisyystoiminnot, ja ne käyttävät samaa Android-pohjaista Meta-ohjelmistoa. Näytöt ja äänentoisto eroavat. Myyjät listaavat usein kaikki sukupolvet vain nimellä "Portal", joten tarkista julkaisuvuosi ja näyttö ennen ostamista.

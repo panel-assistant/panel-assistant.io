@@ -85,7 +85,7 @@ A aprendizagem automática não consegue verificar todas as dependências de um 
 
 Se as observações anteriores ou as decisões manuais já não corresponderem ao painel de controlo, use **Limpar dados aprendidos** (<span lang="en">**Reset learned data**</span>) na página **Entidades**. Depois de confirmar, são eliminadas as associações aprendidas, as entidades fixadas, as exclusões e as decisões de ignorar verificações de segurança. O painel mantém o filtro ativo que já funciona e inicia uma nova análise. Esse filtro serve de recurso enquanto o conjunto proposto é reconstruído.
 
-Nas versões de desenvolvimento da integração Panel Assistant 1.1 que disponibilizem **Todos os painéis → Filtro de entidades**, use essa página para rever os resultados do painel de controlo e guardar as escolhas no servidor. Guardar uma escolha aí não a aplica ao filtro ativo de um painel.
+No Panel Assistant 1.1, use **Todos os painéis → Filtro de entidades** para rever os resultados do painel de controlo e guardar as escolhas no servidor. Guardar uma escolha aí não a aplica ao filtro ativo de um painel.
 
 <a id="2-lighten-the-dashboard-itself"></a>
 

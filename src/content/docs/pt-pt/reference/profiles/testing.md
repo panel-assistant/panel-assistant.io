@@ -12,7 +12,7 @@ Um ficheiro YAML válido ainda não é um perfil de hardware verificado. A valid
 
 Tenha alguém fisicamente em condições de ver e tocar no painel sempre que o candidato afete a alimentação do ecrã, a captura de entrada, LED, relés, lançadores, pacotes ou hardware privilegiado. Não reinicie, desinstale nem reinstale o firmware de um painel remoto como parte do teste de perfis. Não reinicie um painel remoto bloqueado por PIN. A encriptação de ficheiros do Android pode impedir que o ha-paneld arranque antes do desbloqueio.
 
-Confirme que a revisão ativa funciona e verifique o destino de recuperação antes de preparar uma alteração. Na versão publicada 1.0 da aplicação, use a página autónoma <span lang="en">**Profile**</span>. Na pilha de desenvolvimento compatível do Panel Assistant 1.1, abra **Todos os painéis** → **Perfis**, escolha o painel em **Ferramentas do painel** e abra **Recuperação**. Exporte ou guarde o YAML exato da revisão ativa e do candidato. Antes de testar o ecrã, confirme que a interface local de gestão continua acessível e que está configurado um painel de controlo normal.
+Confirme que a revisão ativa funciona e verifique o destino de recuperação antes de preparar uma alteração. Na versão publicada 1.0 da aplicação, use a página autónoma <span lang="en">**Profile**</span>. No Panel Assistant 1.1, com a aplicação do painel 1.1, abra **Todos os painéis** → **Perfis**, escolha o painel em **Ferramentas do painel** e abra **Recuperação**. Exporte ou guarde o YAML exato da revisão ativa e do candidato. Antes de testar o ecrã, confirme que a interface local de gestão continua acessível e que está configurado um painel de controlo normal.
 
 <a id="staged-test-sequence"></a>
 
@@ -22,9 +22,9 @@ Confirme que a revisão ativa funciona e verifique o destino de recuperação an
 
 ### Etapa 1: só identidade e correspondência
 
-Comece pelos metadados, requisitos e regras de correspondência exata. Deixe o hardware opcional de fora. Em <span lang="en">**Profile**</span> da versão 1.0, importe e valide sem ativar. No editor de desenvolvimento 1.1, escolha o destino em **Verificar em** e selecione **Verificar** para validar e comparar o YAML não guardado nesse painel. Confirme que a impressão digital pretendida corresponde e que as quase correspondências falham, sobretudo em painéis que partilham um modelo de referência Rockchip. Se um perfil também tiver uma alternativa abrangente, atribua menor prioridade a esse grupo e teste uma colisão entre perfis em que a regra exata de outro produto deva prevalecer.
+Comece pelos metadados, requisitos e regras de correspondência exata. Deixe o hardware opcional de fora. Em <span lang="en">**Profile**</span> da versão 1.0, importe e valide sem ativar. No editor do Panel Assistant 1.1, escolha o destino em **Verificar em** e selecione **Verificar** para validar e comparar o YAML não guardado nesse painel. Confirme que a impressão digital pretendida corresponde e que as quase correspondências falham, sobretudo em painéis que partilham um modelo de referência Rockchip. Se um perfil também tiver uma alternativa abrangente, atribua a esse grupo uma prioridade de ramo mais baixa e teste uma colisão entre perfis em que a regra exata de outro produto deva prevalecer.
 
-Ative primeiro esta revisão mínima. Em 1.0, guarde uma revisão local inativa antes de a ativar. Na gestão da versão de desenvolvimento 1.1, guarde um perfil independente antes de o atribuir ao painel de teste. Guardar alterações a um perfil partilhado pode atualizar os painéis que o seguem. Confirme que o serviço regressa, que a revisão pretendida está em execução, que as capacidades seguras de Generic continuam a funcionar e que a reversão volta à revisão anterior. Antes de contar com a permanência de um painel gerido na revisão recuperada, confirme a atribuição central ou predefinição efetiva.
+Ative primeiro esta revisão mínima. Em 1.0, guarde uma revisão local inativa antes de a ativar. No fluxo gerido pelo Panel Assistant 1.1, guarde um perfil independente antes de o atribuir ao painel de teste. Guardar alterações a um perfil partilhado pode atualizar os painéis que o seguem. Confirme que o serviço regressa, que a revisão pretendida está em execução, que as capacidades seguras de Generic continuam a funcionar e que a reversão volta à revisão anterior. Antes de contar com a permanência de um painel gerido na revisão recuperada, confirme a atribuição central ou predefinição efetiva.
 
 <a id="stage-2-standard-android-capabilities"></a>
 
@@ -62,7 +62,7 @@ Um controlador suportado por root ou pelo auxiliar tem de ficar limitado à oper
 
 Reinicie o ha-paneld pelo processo de ativação do perfil. Teste depois um reinício normal do dispositivo só em hardware com alguém presente, quando o reinício for seguro. Confirme que a revisão selecionada regressa, que a perda de acesso é indicada explicitamente e que a interface de gestão sobrevive a uma sondagem falhada.
 
-Pré-visualize um candidato deliberadamente inválido ou incompatível e confirme que não pode ser ativado pelo processo normal. Na versão 1.0, a pré-visualização de validação nativa tem de passar antes de <span lang="en">**Save revision**</span>. No editor de desenvolvimento 1.1, use **Verificar** no destino antes de guardar ou atribuir. Num ponto de teste do código de desenvolvimento, experimente também uma revisão já instalada tornar-se incompatível após uma atualização do núcleo e confirme a reversão automática para a última revisão funcional conhecida. Verifique que uma mudança nas capacidades elimina entidades antigas da descoberta do Home Assistant, além de acrescentar as novas.
+Pré-visualize um candidato deliberadamente inválido ou incompatível e confirme que não pode ser ativado pelo processo normal. Na versão 1.0, a pré-visualização de validação nativa tem de passar antes de <span lang="en">**Save revision**</span>. No editor do Panel Assistant 1.1, use **Verificar** no destino antes de guardar ou atribuir. Num ponto de teste do código de desenvolvimento, experimente também uma revisão já instalada tornar-se incompatível após uma atualização do núcleo e confirme a reversão automática para a última revisão funcional conhecida. Verifique que uma mudança nas capacidades elimina entidades antigas da descoberta do Home Assistant, além de acrescentar as novas.
 
 <a id="what-to-record"></a>
 
@@ -114,7 +114,7 @@ A validação confirma a declaração e os parâmetros. Verifique a sondagem em 
 
 ### A ativação fica pendente e a página perde a ligação
 
-Durante o reinício do serviço, é normal perder a ligação temporariamente. A página <span lang="en">**Profile**</span> da versão publicada 1.0 consulta o estado de saúde e o catálogo. Volte a ligar-se ao mesmo painel e confirme se o candidato ficou ativo, se permaneceu pendente por pouco tempo ou se foi revertido automaticamente. No editor de desenvolvimento 1.1, verifique a versão indicada em execução depois de o painel voltar a ligar-se. Guardar uma atribuição, por si só, não confirma a ativação.
+Durante o reinício do serviço, é normal perder a ligação temporariamente. A página <span lang="en">**Profile**</span> da versão publicada 1.0 consulta o estado de saúde e o catálogo. Volte a ligar-se ao mesmo painel e confirme se o candidato ficou ativo, se permaneceu pendente por pouco tempo ou se foi revertido automaticamente. No editor do Panel Assistant 1.1, verifique a versão indicada em execução depois de o painel voltar a ligar-se. Guardar uma atribuição, por si só, não confirma a ativação.
 
 <a id="the-candidate-auto-rolled-back"></a>
 
@@ -126,7 +126,7 @@ Mantenha ativa a última revisão funcional conhecida. Num painel gerido central
 
 ### A pré-visualização ao guardar ou a ativação está desatualizada
 
-Na página <span lang="en">**Profile**</span> da versão 1.0, volte a validar o mesmo YAML sem alterações se a pré-visualização estiver desatualizada e repita <span lang="en">**Save revision**</span>. O mecanismo nativo usa um token de curta duração e de uso único ligado aos bytes exatos do YAML. Se a ativação indicar uma revisão de catálogo desatualizada, atualize o catálogo, compare de novo e repita a ativação da revisão exata que inspecionou. No editor de desenvolvimento 1.1, se alguém avançou entretanto a revisão partilhada, recarregue-a e compare novamente ou use **Editar uma cópia** para manter um rascunho independente.
+Na página <span lang="en">**Profile**</span> da versão 1.0, volte a validar o mesmo YAML sem alterações se a pré-visualização estiver desatualizada e repita <span lang="en">**Save revision**</span>. O mecanismo nativo usa um token de curta duração e de uso único ligado aos bytes exatos do YAML. Se a ativação indicar uma revisão de catálogo desatualizada, atualize o catálogo, compare de novo e repita a ativação da revisão exata que inspecionou. No editor do Panel Assistant 1.1, se alguém avançou entretanto a revisão partilhada, recarregue-a e compare novamente ou use **Editar uma cópia** para manter um rascunho independente.
 
 <a id="the-local-profile-catalogue-is-full"></a>
 

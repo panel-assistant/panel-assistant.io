@@ -19,7 +19,7 @@ sourceCommit: e0363f58e1f5d1e1ef290e2bc3b240e3a89b015c
 ---
 
 :::note
-**Teszteletlen.** A Panel Assistant még nem futott második generációs Portal+ készüléken, <span lang="en">and the Android codename it reports has not been seen.</span> A panelalkalmazás csak akkor rendeli hozzá a Meta Portal családprofilt, ha az eszköz az `omni` vagy az `aloha` nevet jelenti. Egyébként az általános (Generic) profilt használja.
+**Teszteletlen.** A Panel Assistant még nem futott második generációs Portal+ készüléken, és a projekt még nem látta, milyen Android-kódnevet jelent. A panelalkalmazás a Meta Portal családprofilt választja, ha a készülék a közösségi kutatásban szereplő `cipher` kódnevet vagy az `omni` kódnevet jelenti. Egyébként a Generic profilt használja.
 :::
 
 A második generációs Portal+ a 2021-es nagykijelzős Portal. A 14 hüvelykes, fekvő kijelző dönthető állványon van. A forgatható, 15,6 hüvelykes [első generációs Portal+](/hu/hardware/panels/meta/portal-gen1/) helyébe lépett. A Meta nem tette közzé a processzor adatait, de a készüléken ugyanaz az Android 10-es Portal-szoftver fut, mint a 10 hüvelykes második generációs modellen. Panelként használva a nagyobb és élesebb kijelző, valamint a kamera az érdemi eltérés.

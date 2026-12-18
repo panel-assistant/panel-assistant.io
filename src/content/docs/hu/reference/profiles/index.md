@@ -42,7 +42,7 @@ A ha-paneld profilokat támogató telepítésére és webböngészőre van szük
 7. Kövesd a [tesztelési ellenőrzőlistát](/hu/reference/profiles/testing/). A képernyő, a bemenetek, a LED-ek, a relék vagy a csomagok működésének, illetve más emelt jogosultságú funkciónak a módosításakor legyen valaki fizikailag a panelnél. Az <span lang="en">**Activate**</span> (Aktiválás) művelethez jóvá kell hagynod a pontos verziót. A művelet újraindítja a panelalkalmazást.
 8. Az újraindulás után ellenőrizd az aktív verziót, a képességeket és a Home Assistant-entitásokat, majd próbáld ki a <span lang="en">**Rollback**</span> (Visszagörgetés) műveletet. Sikertelen aktiválás esetén a panel visszatérhet az utolsó ismerten működő verzióra.
 
-**A Panel Assistant 1.1-es fejlesztői verziójában, kompatibilis panelalkalmazással** nyisd meg a Home Assistantban az **Összes panel** → **Profilok** menüpontot. Régebbi integrációval a kompatibilis 1.1-es panelalkalmazás a beágyazott oldalon útmutatást jelenít meg.
+**A Panel Assistant 1.1-ben az 1.1-es panelalkalmazással** nyisd meg a Home Assistantban az **Összes panel** → **Profilok** menüpontot. Régebbi integrációval a kompatibilis 1.1-es panelalkalmazás a beágyazott oldalon útmutatást jelenít meg.
 
 1. Illeszd be a YAML-t a szerkesztőbe. Az **Ellenőrzés ezen a panelen** mezőben válaszd ki a célpanelt, majd kattints az **Ellenőrzés** gombra. Mentés előtt nézd át a panel ellenőrzési eredményét és az összehasonlítást. Az ellenőrzés sem a könyvtárat, sem a futó panelt nem módosítja.
 2. A **Profil mentése** gombbal mentsd a verziót a Home Assistantba. Új önálló profilt csak hozzárendelés után használ a panel. Egy megosztott profil frissítésének mentése automatikusan frissítheti a hozzá rendelt paneleket, az éppen elérhetetleneket is, amikor újra csatlakoznak.
@@ -56,7 +56,7 @@ Az exportált YAML-t tartsd meg megosztható forrásként az eredet adataival é
 
 A [`minimal-community.yaml`](https://github.com/panel-assistant/android/blob/main/docs/profiles/examples/minimal-community.yaml) példa a nyilvános profilsémát használja. Oktatási példa egy kitalált eszközhöz. Biztonságos kiindulópontként csak szabványos Android-funkciókra támaszkodik. Nem engedélyez gyártói protokollt, root vagy segédszolgáltatás útján történő hozzáférést, relét, evdev-bemenetet, frissítőcsomagot, előírt csomagállapotot vagy kiépítési eljárást.
 
-Mielőtt valódi panelen ellenőrzöd, írd át az azonosítót, az eredet adatait, a pontos eszközazonosító adatokat, a tesztelt firmware-t és a korlátozásokat. Teszteléshez mentsd inaktív verzióként az 1.0-s <span lang="en">**Profile**</span> lapon, vagy önálló profilként az 1.1-es fejlesztői **Profilok** szerkesztőben. Egy közösségi profilt a találat önmagában nem rendel hozzá a panelhez.
+Mielőtt valódi panelen ellenőrzöd, írd át az azonosítót, az eredet adatait, a pontos eszközazonosító adatokat, a tesztelt firmware-t és a korlátozásokat. Teszteléshez mentsd inaktív verzióként az 1.0-s <span lang="en">**Profile**</span> lapon, vagy önálló profilként a Panel Assistant 1.1 **Profilok** szerkesztőjében. Egy közösségi profilt a találat önmagában nem rendel hozzá a panelhez.
 
 A ténylegesen használt profilok teljes példáihoz exportálj egy változtathatatlan beépített verziót egy futó panelről, vagy olvasd el [az alkalmazással szállított YAML-fájlokat](https://github.com/panel-assistant/android/tree/main/app/src/main/assets/device-profiles). Ezek ugyanazt a sémát használják, de emelt jogosultságú, beépített illesztőket és a ha-paneld által kezelt csomagokat is kiválaszthatnak. Ezeket ne másold át hardveres bizonyíték nélkül.
 
@@ -141,7 +141,7 @@ Pusztán a profil követelményei miatt ne javasold olyan eszköz rootolását, 
 
 A profil tartalmának és a dokumentum sémájának verziója külön célt szolgál. A profil verzióját akkor növeld, ha a hardverről szerzett ismeret vagy a működés megváltozik. A sémaverzió csak akkor változik, ha a ha-paneld módosítja a dokumentum nyelvét.
 
-Frissítés mentése előtt hasonlítsd össze a jelöltet az aktív verzióval, és olvasd el a kompatibilitási jelentést. Az 1.1-es fejlesztői szerkesztőben megosztott profilnál még mentés előtt ellenőrizd a módosítást, mert a hozzárendelt panelek automatikusan átvehetik az új verziót. A ha-paneld frissítése használat előtt újraellenőrzi a telepített profilokat. A fájl nem aktiválható, ha újabb ha-paneld-alaprendszert, nem elérhető illesztőt vagy nem támogatott jövőbeli sémát igényel.
+Frissítés mentése előtt hasonlítsd össze a jelöltet az aktív verzióval, és olvasd el a kompatibilitási jelentést. A Panel Assistant 1.1 szerkesztőjében megosztott profilnál még mentés előtt ellenőrizd a módosítást, mert a hozzárendelt panelek automatikusan átvehetik az új verziót. A ha-paneld frissítése használat előtt újraellenőrzi a telepített profilokat. A fájl nem aktiválható, ha újabb ha-paneld-alaprendszert, nem elérhető illesztőt vagy nem támogatott jövőbeli sémát igényel.
 
 Az illesztés, az emelt jogosultságú illesztő, egy elérési út, firmware-változat, előírt csomagállapot, kiépítési eljárás vagy a ha-paneld által kezelt frissítőcsomag változását akkor is tekintsd működésbeli változásnak, ha kevés sor módosult a YAML-ban. Ismételd meg az érintett tesztelési szakaszokat, és növeld a profil verzióját.
 

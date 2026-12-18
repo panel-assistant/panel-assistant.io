@@ -27,6 +27,12 @@ Når den innlærte modellen er pålitelig og den aktive maskinvareprofilen har e
 
 Begge entitetene er utilgjengelige så lenge datagrunnlaget er for tynt eller sensoren ikke fungerer som den skal. Panelet rapporterer bare verdier når det kan stole på modellen. En sensor som bare rapporterer to verdier, kan fortsatt registrere nærvær og håndbevegelser for vekking. Nærhetsnivået rapporteres bare hvis signalet gir grunnlag for det.
 
+## Skjermhvile
+
+Med **Automatisk hvilemodus** slår panelet av skjermen når ingen er i nærheten. **Tilstedeværelse** avgjør hvordan panelet registrerer det. **Automatisk** lærer å tolke nærhetssensoren ut fra berøringene dine. **Home Assistant-enhet** bruker tilstedeværelsesenheter i panelets område. **Manuelt (oppsettsveiviseren)** bruker målingene fra veiviseren, mens **Hybrid** tar utgangspunkt i dem og fortsetter å lære. Berøring av skjermen teller alltid som tilstedeværelse. Når **Tilstedeværelse** er satt til **Av**, eller **Home Assistant-enhet** ikke har en brukbar enhet, slås skjermen av etter tiden uten berøring som er angitt i **Forsinkelse uten berøring**. Standard er 30 sekunder.
+
+I Panel Assistant 1.1 med panelapp 1.1 kan **Lys i rommet teller som tilstedeværelse** brukes i alle moduser under **Tilstedeværelse**. Valget er av som standard. Lysene i panelets område, eller lysene du velger selv, teller som tilstedeværelse når de er på. Skjermen våkner når et av disse lysene slås på. Når alle lysene er av og ingen andre kilder registrerer tilstedeværelse, slås skjermen av tidligst når forsinkelsen etter siste berøring er over. Valget har ingen effekt når **Automatisk hvilemodus** er av. I Panel Assistant 1.1 finnes **Forsinkelse uten berøring** også som en tallentitet på panelets enhet i Home Assistant. Den er deaktivert når den opprettes.
+
 <a id="wake-on-wave"></a>
 
 ## Vekking med håndbevegelse

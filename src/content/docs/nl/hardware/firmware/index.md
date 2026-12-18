@@ -30,6 +30,8 @@ De index bevat alleen builds die zijn gevonden. Een ontbrekende vermelding zegt 
 
 Lees [Firmware back-uppen en herstellen](/nl/hardware/guides/firmware-backup-and-restore/) voordat je de firmware op een paneel wijzigt.
 
+Wil je helpen ondersteuning voor een paneel toe te voegen, volg dan [Een firmwaredump indienen](/nl/hardware/firmware/submit/) om met alleen-lezen toegang een ADB-dump te verzamelen, gevoelige kenmerken te laten verwijderen en het archief te delen.
+
 <span id="firmware-updates-and-capabilities"></span>
 
 ## Firmware-updates en functies

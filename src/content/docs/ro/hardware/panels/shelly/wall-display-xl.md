@@ -73,7 +73,7 @@ Evenimentele brute de intrare din Linux nu dovedesc că Android transmite acelea
 
 Serviciul Android pentru senzori enumeră un senzor obișnuit de lumină și un senzor de proximitate cu trezire, care nu necesită permisiuni. Captura proprietarului arată că senzorul de lumină furnizează valori, dar nu confirmă citiri calibrate de proximitate sau comportamentul la trezire. Fișierul cu valorile brute ale senzorului de pe X2i, `/sys/class/st_psensor/psensor_value`, lipsea de pe acest XL.
 
-Exportul de diagnostic enumeră și `/sys/class/strelay/relay1`. Prezența căii nu dovedește că o aplicație obișnuită poate scrie acolo sau că scrierea comută releul XL. Accesul neprivilegiat la releu, măsurat pe X2i, este specific hardware-ului și firmware-ului respectiv.
+Exportul de diagnostic enumeră și `/sys/class/strelay/relay1`. În Panel Assistant 1.1, profilul XL oferă prin acest fișier un singur releu cu polaritate inversată (scrierea valorii `0` îl pornește). Releul apare numai dacă aplicația panoului poate citi și scrie fișierul fără acces root. Bornele releului nu funcționează când panoul este alimentat prin USB. Comutarea releului prin acest fișier rămâne de confirmat pe un XL. Accesul fără privilegii la releu măsurat pe X2i este specific hardware-ului și firmware-ului acelui model.
 
 Proprietarul a lămurit raportul inițial privind consumul ridicat de CPU. Tabloul de bord afișa patru camere. Cu un tablou de bord gol, timpul inactiv a revenit la aproximativ **360% din 400%** pe cele patru nuclee. Raportul nu dovedește o problemă de utilizare a procesorului în Panel Assistant.
 

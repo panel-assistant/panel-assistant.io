@@ -4,7 +4,7 @@ description: Kommenteret oversigt over panelprofiler med skema 2 og de regler fo
 sourceCommit: faf4749b709b6d8fed83947ab1c421315c48c77d
 ---
 
-Panelprofiler, der indlæses under kørsel, er YAML-dokumenter med et lukket, versioneret skema. Denne side er en kommenteret oversigt. Den kørende panelapp leverer den maskinlæsbare beskrivelse til profilredigering og driverkataloget. Brug den selvstændige side <span lang="en">**Profile**</span> i den udgivne panelapp 1.0. I det kompatible udviklingsmiljø med Panel Assistant 1.1 skal du åbne **Alle paneler** → **Profiler** og vælge et panel under **Kontrollér på**. Editoren bruger det pågældende panels skema, og **Kontrollér** validerer på det panel.
+Panelprofiler, der indlæses under kørsel, er YAML-dokumenter med et lukket, versioneret skema. Denne side er en kommenteret oversigt. Den kørende panelapp leverer den maskinlæsbare beskrivelse til profilredigering og driverkataloget. Brug den selvstændige side <span lang="en">**Profile**</span> i den udgivne panelapp 1.0. I Panel Assistant 1.1 med panelapp 1.1 skal du åbne **Alle paneler** → **Profiler** og vælge et panel under **Kontrollér på**. Editoren bruger det pågældende panels skema, og **Kontrollér** validerer på det panel.
 
 <a id="document-model"></a>
 

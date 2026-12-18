@@ -52,6 +52,8 @@ De ingebouwde Home Assistant-browser op de XL had problemen met weergave en inde
 
 **XL-specifieke ondersteuning voor knoppen en nabijheid is beschikbaar vanaf paneel-app 1.0.1.** Daarvoor wordt Androids Toegankelijkheidsservice gebruikt wanneer deze is ingeschakeld. F5/F6 worden afzonderlijk als nabijheidsgebeurtenissen verwerkt in plaats van als dashboardknoppen. De eigen sensoren worden op het paneel gecontroleerd wanneer Panel Assistant start. Er is nog geen XL bevestigd, dus een melding van een eigenaar is welkom; zie [Wat de X2i betekent voor de rest van de reeks](/nl/hardware/panels/shelly/#what-the-x2i-means-for-the-rest-of-the-line).
 
+De diagnostische export van een XL vermeldt `/sys/class/strelay/relay1`. In Panel Assistant 1.1 biedt het XL-profiel zijn enkele relais via dat bestand aan, met omgekeerde polariteit. Door `0` te schrijven schakel je het relais in. Het relais verschijnt alleen als de paneel-app het bestand zonder rootrechten kan lezen en beschrijven. De relaisklemmen doen niets zolang het paneel USB-voeding gebruikt. Dat het bestand het relais daadwerkelijk schakelt, is nog niet op een XL bevestigd. De op de X2i gemeten route zonder rootrechten geldt alleen voor die hardware en firmware.
+
 Zie de [Wall Display-familiepagina](/nl/hardware/panels/shelly/) voor de volledige onderbouwing van het toegangsmodel, de OTA-update-eindpunten (kanaal `WallDisplayV2`) en de firmwareversiegeschiedenis.
 
 ## Bron

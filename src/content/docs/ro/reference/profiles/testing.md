@@ -12,7 +12,7 @@ Un fișier YAML valid nu este încă un profil verificat pe hardware. Validarea 
 
 Asigură-te că cineva se află lângă panou, îl poate vedea și îl poate atinge ori de câte ori profilul propus afectează alimentarea ecranului, capturarea intrărilor, LED-urile, releele, lansatoarele, pachetele sau hardware-ul care necesită privilegii. Nu reporni, nu dezinstala aplicația și nu rescrie firmware-ul unui panou de la distanță ca parte a testării profilului. Nu reporni de la distanță un panou blocat cu PIN. Criptarea Android la nivel de fișier poate împiedica pornirea ha-paneld înainte de deblocare.
 
-Confirmă că revizia activă funcționează și verifică destinația de recuperare înainte să pregătești schimbarea. În versiunea publicată 1.0 a aplicației panoului, folosește pagina separată <span lang="en">**Profile**</span> (Profil). Cu versiunile de dezvoltare Panel Assistant 1.1 compatibile, deschide **Toate panourile** → **Profiluri**, alege panoul la **Instrumente pentru panou**, apoi deschide **Recuperare**. Exportă sau păstrează conținutul YAML exact al reviziei active și al reviziei propuse. Înainte de a testa comportamentul ecranului, verifică dacă poți ajunge în continuare la panou din interfața locală de administrare și dacă este configurat un tablou de bord obișnuit.
+Confirmă că revizia activă funcționează și verifică destinația de recuperare înainte să pregătești schimbarea. În versiunea publicată 1.0 a aplicației panoului, folosește pagina separată <span lang="en">**Profile**</span> (Profil). În Panel Assistant 1.1, cu aplicația de panou 1.1, deschide **Toate panourile** → **Profiluri**, alege panoul la **Instrumente pentru panou**, apoi deschide **Recuperare**. Exportă sau păstrează conținutul YAML exact al reviziei active și al reviziei propuse. Înainte de a testa comportamentul ecranului, verifică dacă poți ajunge în continuare la panou din interfața locală de administrare și dacă este configurat un tablou de bord obișnuit.
 
 <a id="staged-test-sequence"></a>
 
@@ -22,9 +22,9 @@ Confirmă că revizia activă funcționează și verifică destinația de recupe
 
 ### Etapa 1: doar identitatea și potrivirea
 
-Începe cu metadatele, cerințele și regulile de identificare exacte. Lasă hardware-ul opțional nedeclarat. În pagina <span lang="en">**Profile**</span> din 1.0, importă și validează fără activare. În editorul versiunii de dezvoltare 1.1, alege panoul țintă la **Verifică pe** și selectează **Verifică** pentru a valida și compara pe acel panou conținutul YAML nesalvat. Verifică dacă se potrivește amprenta dorită și sunt respinse amprentele asemănătoare, mai ales la panourile care folosesc același model de referință Rockchip. Dacă un profil are și o regulă generală de rezervă, dă acelui grup o prioritate mai mică și testează cazul în care regula exactă a altui profil trebuie să câștige.
+Începe cu metadatele, cerințele și regulile de identificare exacte. Lasă hardware-ul opțional nedeclarat. În pagina <span lang="en">**Profile**</span> din 1.0, importă și validează fără activare. În editorul Panel Assistant 1.1, alege panoul țintă la **Verifică pe** și selectează **Verifică** pentru a valida și compara pe acel panou conținutul YAML nesalvat. Verifică dacă se potrivește amprenta dorită și sunt respinse amprentele asemănătoare, mai ales la panourile care folosesc același model de referință Rockchip. Dacă un profil are și o regulă generală de rezervă, dă acelui grup o prioritate mai mică și testează cazul în care regula exactă a altui profil trebuie să câștige.
 
-Activează mai întâi această revizie minimă. În 1.0, salvează o revizie locală inactivă înainte de activare. În fluxul gestionat din versiunea de dezvoltare 1.1, salvează un profil independent înainte de a-l atribui panoului de test. Salvarea modificărilor unui profil partajat poate actualiza panourile care îl urmăresc. Confirmă că serviciul revine, că rulează revizia dorită, că funcțiile sigure oferite de Generic încă funcționează și că revenirea restaurează revizia anterioară. Verifică atribuirea centrală sau profilul implicit aplicabil înainte să te bazezi pe păstrarea reviziei recuperate pe un panou gestionat.
+Activează mai întâi această revizie minimă. În 1.0, salvează o revizie locală inactivă înainte de activare. În fluxul gestionat din Panel Assistant 1.1, salvează un profil independent înainte de a-l atribui panoului de test. Salvarea modificărilor unui profil partajat poate actualiza panourile care îl urmăresc. Confirmă că serviciul revine, că rulează revizia dorită, că funcțiile sigure oferite de Generic încă funcționează și că revenirea restaurează revizia anterioară. Verifică atribuirea centrală sau profilul implicit aplicabil înainte să te bazezi pe păstrarea reviziei recuperate pe un panou gestionat.
 
 <a id="stage-2-standard-android-capabilities"></a>
 
@@ -62,7 +62,7 @@ Un driver care folosește root sau serviciul auxiliar trebuie să rămână limi
 
 Repornește ha-paneld prin fluxul de activare a profilului. Testează apoi o repornire obișnuită a dispozitivului numai pe hardware supravegheat fizic și numai dacă repornirea este sigură și din celelalte puncte de vedere. Confirmă că revine revizia selectată, că pierderea privilegiilor este raportată și că interfața de administrare rămâne disponibilă dacă verificarea unui driver eșuează.
 
-Previzualizează un profil propus deliberat nevalid sau incompatibil și confirmă că fluxul obișnuit nu îl poate activa. În 1.0, validarea din previzualizarea nativă trebuie să reușească înainte de <span lang="en">**Save revision**</span> (Salvează revizia). În editorul de dezvoltare 1.1, folosește **Verifică** pe panoul țintă înainte de a salva sau atribui. Într-un punct de test din mediul de dezvoltare, verifică și cazul în care o revizie deja instalată devine incompatibilă după actualizarea nucleului. Confirmă revenirea automată la ultima revizie cunoscută ca funcțională. Verifică dacă schimbarea funcțiilor elimină din Home Assistant entitățile vechi publicate prin detectare, pe lângă adăugarea celor noi.
+Previzualizează un profil propus deliberat nevalid sau incompatibil și confirmă că fluxul obișnuit nu îl poate activa. În 1.0, validarea din previzualizarea nativă trebuie să reușească înainte de <span lang="en">**Save revision**</span> (Salvează revizia). În editorul Panel Assistant 1.1, folosește **Verifică** pe panoul țintă înainte de a salva sau atribui. Într-un punct de test din mediul de dezvoltare, verifică și cazul în care o revizie deja instalată devine incompatibilă după actualizarea nucleului. Confirmă revenirea automată la ultima revizie cunoscută ca funcțională. Verifică dacă schimbarea funcțiilor elimină din Home Assistant entitățile vechi publicate prin detectare, pe lângă adăugarea celor noi.
 
 <a id="what-to-record"></a>
 
@@ -114,7 +114,7 @@ Validarea confirmă declarația și parametrii. Disponibilitatea hardware trebui
 
 ### Activarea rămâne în așteptare, iar pagina se deconectează
 
-Este normal să se întrerupă temporar conexiunea cât timp serviciul repornește. Pagina <span lang="en">**Profile**</span> din versiunea publicată 1.0 interoghează starea și catalogul. Reconectează-te la același panou și confirmă dacă revizia propusă a devenit activă, a rămas puțin timp în așteptare sau a fost înlocuită prin revenire automată. În editorul de dezvoltare 1.1, verifică versiunea raportată ca fiind în execuție după reconectarea panoului. Salvarea atribuirii nu confirmă singură activarea.
+Este normal să se întrerupă temporar conexiunea cât timp serviciul repornește. Pagina <span lang="en">**Profile**</span> din versiunea publicată 1.0 interoghează starea și catalogul. Reconectează-te la același panou și confirmă dacă revizia propusă a devenit activă, a rămas puțin timp în așteptare sau a fost înlocuită prin revenire automată. În editorul Panel Assistant 1.1, verifică versiunea raportată ca fiind în execuție după reconectarea panoului. Salvarea atribuirii nu confirmă singură activarea.
 
 <a id="the-candidate-auto-rolled-back"></a>
 
@@ -126,7 +126,7 @@ Păstrează activă ultima revizie cunoscută ca funcțională. Pe un panou gest
 
 ### Previzualizarea pentru salvare sau activarea nu mai este actuală
 
-În pagina <span lang="en">**Profile**</span> din 1.0, validează din nou conținutul YAML nemodificat dacă previzualizarea a expirat, apoi reîncearcă <span lang="en">**Save revision**</span>. Salvarea nativă folosește un jeton de unică folosință, cu valabilitate scurtă, legat de octeții exacți ai conținutului YAML. Dacă activarea semnalează că revizia catalogului s-a schimbat, reîncarcă-l, compară din nou și reîncearcă activarea reviziei exacte pe care ai inspectat-o. În editorul de dezvoltare 1.1, dacă altcineva a actualizat revizia partajată, reîncarcă și compară din nou sau folosește **Editează o copie** pentru a păstra schița ca profil independent.
+În pagina <span lang="en">**Profile**</span> din 1.0, validează din nou conținutul YAML nemodificat dacă previzualizarea a expirat, apoi reîncearcă <span lang="en">**Save revision**</span>. Salvarea nativă folosește un jeton de unică folosință, cu valabilitate scurtă, legat de octeții exacți ai conținutului YAML. Dacă activarea semnalează că revizia catalogului s-a schimbat, reîncarcă-l, compară din nou și reîncearcă activarea reviziei exacte pe care ai inspectat-o. În editorul Panel Assistant 1.1, dacă altcineva a actualizat revizia partajată, reîncarcă și compară din nou sau folosește **Editează o copie** pentru a păstra schița ca profil independent.
 
 <a id="the-local-profile-catalogue-is-full"></a>
 

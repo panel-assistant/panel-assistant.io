@@ -41,7 +41,7 @@ W kroku 4 odpowiedź HTTP wraca _przed_ restartem. Wywołujący otrzymuje wynik,
 
 Aplikacja panelu zachowuje dostęp do lokalnego zarządzania, gdy profil zawiedzie. Jeśli żaden zainstalowany profil właściwy dla panelu nie może działać, ha-paneld zwykle wybiera dołączony profil zastępczy `generic.yaml`. Jeśli tego profilu brakuje lub jest uszkodzony, awaryjny zestaw bez funkcji sprzętowych zachowuje dostęp do lokalnego zarządzania bez przypisywania panelowi niepotwierdzonej obsługi sprzętu.
 
-Przy zgodnych wersjach rozwojowych Panel Assistant 1.1 biblioteka zarządzanych profili znajduje się w Home Assistant. **Sprawdź** pokazuje podgląd niezapisanego YAML na wybranym panelu. **Zapisz profil** przechowuje rewizję w bibliotece i może uaktualnić rewizję używaną przez przypisane panele. Ustawienie dla konkretnego panelu ma pierwszeństwo przed wspólnym ustawieniem domyślnym dla typu. Dostarczenie profilu nadal obejmuje walidację na panelu oraz aktywację związaną z restartem. **Odzyskiwanie** jest oddzielone od biblioteki. Centralne przypisanie lub ustawienie domyślne może przesłonić lub uniemożliwić operację odzyskiwania.
+W Panel Assistant 1.1 z aplikacją panelu 1.1 biblioteka zarządzanych profili znajduje się w Home Assistant. **Sprawdź** pokazuje podgląd niezapisanego YAML na wybranym panelu. **Zapisz profil** przechowuje rewizję w bibliotece i może uaktualnić rewizję używaną przez przypisane panele. Ustawienie dla konkretnego panelu ma pierwszeństwo przed wspólnym ustawieniem domyślnym dla typu. Dostarczenie profilu nadal obejmuje walidację na panelu oraz aktywację związaną z restartem. **Odzyskiwanie** jest oddzielone od biblioteki. Centralne przypisanie lub ustawienie domyślne może przesłonić lub uniemożliwić operację odzyskiwania.
 
 <a id="sources-and-immutability"></a>
 
@@ -98,7 +98,7 @@ Szkic celowo zawiera wartości nieznane i oznaczenia TODO. Daje członkom społe
 
 ## Schemat i zgodność
 
-Opis schematu profilu i katalog sterowników to typowane kontrakty środowiska wykonawczego używane do walidacji. Informacje te udostępnia samodzielna strona **Profil** aplikacji 1.0. W edytorze rozwojowym 1.1 wybrany panel udostępnia swój schemat i sprawdza YAML. Zwykłe nieznane pola nie przechodzą walidacji, wymagane identyfikatory sterowników i receptur muszą istnieć w działającym rdzeniu, a jedynym akceptowanym formatem dokumentu jest schemat 2. Zapisane na panelu rewizje ze schematem 1 nadal można zidentyfikować, wyeksportować i usunąć. Nie można ich aktywować ani używać jako celu wycofania.
+Opis schematu profilu i katalog sterowników to typowane kontrakty środowiska wykonawczego używane do walidacji. Informacje te udostępnia samodzielna strona **Profil** aplikacji 1.0. W edytorze Panel Assistant 1.1 wybrany panel udostępnia swój schemat i sprawdza YAML. Zwykłe nieznane pola nie przechodzą walidacji, wymagane identyfikatory sterowników i receptur muszą istnieć w działającym rdzeniu, a jedynym akceptowanym formatem dokumentu jest schemat 2. Zapisane na panelu rewizje ze schematem 1 nadal można zidentyfikować, wyeksportować i usunąć. Nie można ich aktywować ani używać jako celu wycofania.
 
 Wersja treści profilu jest niezależna od schematu dokumentu. Po aktualizacji aplikacja ponownie sprawdza zainstalowane profile. Niezgodna rewizja lokalna nie może zastąpić sprawnego aktywnego profilu.
 

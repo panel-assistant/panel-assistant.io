@@ -23,7 +23,7 @@ sourceCommit: 0e4a4f53bbbf411d2d2bf33d4075cdfe59fa633e
 ---
 
 :::note
-**Otestad.** Ingen första generationens Portal har ännu körts med Panel Assistant. Ägare rapporterar att båda modellerna identifierar sig som `aloha`, Metas Android 9-plattform. När en panel rapporterar det enhetskodnamnet kan den medföljande familjeprofilen för Meta Portal matcha den. Installation och hårdvarustyrning behöver fortfarande testas på dessa modeller. [Portal 10 tum (2:a gen.)](/sv/hardware/panels/meta/portal-10-gen2/) använder en annan plattform.
+**Otestad.** Ingen första generationens Portal har ännu körts med Panel Assistant. Ägare rapporterar att båda modellerna identifierar sig som `aloha`, Metas Android 9-plattform. I Panel Assistant 1.1 har varje modell en egen profil som ännu inte är bekräftad på ett exemplar. Panelappen väljer Portal-profilen när Android rapporterar hårdvarukodnamnet `ohana` och Portal+-profilen när Android rapporterar både enhets- och hårdvarukodnamnet `aloha`. En Portal av första generationen som inte matchar någon av profilerna får familjeprofilen för Meta Portal. Installation och hårdvarustyrning behöver fortfarande testas på dessa modeller. [Portal 10 tum (2:a gen.)](/sv/hardware/panels/meta/portal-10-gen2/) använder en annan plattform.
 :::
 
 Facebook presenterade Portal och Portal+ tillsammans i oktober 2018 som sina första smarta skärmar för videosamtal. De började säljas i USA i november för 199 respektive 349 dollar. De har samma kamera, mikrofoner och integritetskontroller och kör samma Android-baserade Meta-programvara. Skärmar och ljud skiljer sig åt. Säljare listar ofta alla generationer enbart som ”Portal”, så kontrollera lanseringsår och skärm före köp.

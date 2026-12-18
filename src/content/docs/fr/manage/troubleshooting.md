@@ -61,6 +61,10 @@ Si certaines entités apparaissent et d’autres non, cela tient généralement 
 
 La plupart des panneaux muraux sont dépourvus de boutons physiques de volume ou d’alimentation, ce qui rend les conseils de récupération Android standard inapplicables. Le guide [Récupérer un panneau bloqué](/fr/hardware/guides/rescue-a-stuck-panel/) commence par les précautions électriques et les solutions qui préservent les données, puis indique la procédure de récupération du fabricant pour chaque panneau.
 
+## L’heure ou le fuseau horaire du panneau est incorrect
+
+Dans Panel Assistant 1.1, avec la version 1.1 de l’application du panneau, **Utiliser l’heure et le fuseau horaire de Home Assistant** est activé par défaut. Toutes les cinq minutes, le panneau vérifie l’heure de Home Assistant via sa connexion existante et applique les changements d’heure et de fuseau horaire lorsque le panneau le permet. Il affiche un avertissement s’il ne peut pas corriger un écart important d’heure ou un fuseau horaire différent. Les réglages automatiques de l’heure d’Android et le serveur NTP éventuellement configuré sont conservés. Désactivez ce réglage pour laisser Android gérer l’heure. Si l’horloge est trop décalée pour établir une connexion sécurisée, vous devrez peut-être la corriger manuellement.
+
 ## Autre problème
 
 Si la réponse ne figure ni sur ce site ni dans la documentation de référence vers laquelle il renvoie, posez votre question dans les [tickets de l’intégration](https://github.com/panel-assistant/ha-integration/issues) ou, pour tout ce qui concerne l’application du panneau elle-même, dans les [tickets de ha-paneld](https://github.com/panel-assistant/android/issues). Indiquez le modèle du panneau, la version figurant sur la page de l’appareil correspondant au panneau et le fichier de diagnostics, car toute réponse commencera par ces trois éléments. Les diagnostics sont déjà expurgés, mais relisez-les avant de les publier et supprimez tout ce qui permet encore d’identifier votre panneau, votre réseau ou votre installation Home Assistant.

@@ -27,6 +27,12 @@ Ha a megtanult modell megbízható, és az aktív hardverprofil használható k�
 
 Mindkét entitás elérhetetlen marad, amíg nincs elegendő adat, vagy az érzékelő hibásan működik. A panel csak megbízhatónak ítélt modellből közöl értéket. Egy kétértékű érzékelő is jelezheti a jelenlétet és az ébresztő kézmozdulatokat. Szintérték csak akkor jelenik meg, ha a jelből ténylegesen meghatározható.
 
+## A képernyő alvó módja
+
+Ha az **Automatikus alvás** be van kapcsolva, a panel kikapcsolja a képernyőt, amikor senki nincs a közelben. A **Jelenlét** beállítás adja meg, hogyan állapítja ezt meg. Az **Automatikus** mód az érintések alapján tanulja meg a közelségérzékelő viselkedését, a **Home Assistant-eszköz** a panel területének jelenlétérzékelő eszközeit használja, a **Kézi** mód az irányított beállításkor mért értékekre támaszkodik, a **Hibrid** pedig ezekből az értékekből indul ki és tovább tanul. A képernyő megérintése mindig jelenlétnek számít. Ha a **Jelenlét** beállítása **Kikapcsolva**, vagy a **Home Assistant-eszköz** nem talál használható eszközt, a képernyő az **Érintés nélküli várakozási idő** (alapból 30 másodperc) leteltével kapcsol ki.
+
+A Panel Assistant 1.1-ben az 1.1-es panelalkalmazással **A szoba világítása jelenlétnek számít** beállítás (alapból kikapcsolva) minden jelenléti módban jelenlétnek tekinti, ha a figyelt lámpák közül bármelyik világít. Ezek lehetnek a panel területéhez tartozó vagy külön kiválasztott lámpák. Ha valamelyik felkapcsolódik, a képernyő felébred. Ha minden figyelt lámpa elalszik, más forrás sem jelez jelenlétet, és az utolsó érintés óta letelt a várakozási idő, a képernyő kikapcsol. A beállítás csak bekapcsolt **Automatikus alvás** esetén hat. A Panel Assistant 1.1-ben az **Érintés nélküli várakozási idő** a panel Home Assistant-eszközoldalán szám típusú entitásként is elérhető. Az entitás letiltva jön létre.
+
 <a id="wake-on-wave"></a>
 
 ## Ébresztés kézmozdulatra

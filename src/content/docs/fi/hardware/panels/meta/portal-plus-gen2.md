@@ -19,7 +19,7 @@ sourceCommit: e0363f58e1f5d1e1ef290e2bc3b240e3a89b015c
 ---
 
 :::note
-**Testaamaton.** Panel Assistantia ei ole vielä käytetty yhdelläkään Portal+ (2. sukupolvi) -laitteella, <span lang="en">and the Android codename it reports has not been seen.</span> Paneelisovellus valitsee Meta Portal -malliston yhteisen profiilin vain, jos laite ilmoittaa koodinimekseen `omni` tai `aloha`. Muussa tapauksessa se käyttää Generic-profiilia.
+**Testaamaton.** Panel Assistantia ei ole vielä käytetty yhdelläkään Portal+ (2. sukupolvi) -laitteella, eikä projekti ole nähnyt laitteen ilmoittamaa Android-koodinimeä. Paneelisovellus valitsee Meta Portal -malliston yhteisen profiilin, jos laite ilmoittaa yhteisön selvityksissä mainitun koodinimen `cipher` tai koodinimen `omni`. Muuten se käyttää Generic-profiilia.
 :::
 
 Portal+ (2. sukupolvi) on vuoden 2021 suurinäyttöinen Portal. Sen 14 tuuman vaakasuuntainen näyttö istuu kallistettavassa jalustassa. Malli korvasi kääntyvällä 15,6 tuuman näytöllä varustetun [Portal+:n (1. sukupolvi)](/fi/hardware/panels/meta/portal-gen1/). Meta ei ole julkaissut tietoa suorittimesta. Laitteessa toimii sama Android 10:een pohjautuva Portal-ohjelmisto kuin 10 tuuman mallissa (2. sukupolvi). Paneelikäytössä olennaiset erot ovat suurempi, tarkempi näyttö ja kamera.

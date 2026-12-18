@@ -38,7 +38,7 @@ Je hebt een ha-paneld-installatie met profielondersteuning en een webbrowser nod
 7. Volg de [testcontrolelijst](/nl/reference/profiles/testing/). Zorg dat iemand bij het paneel is bij wijzigingen aan scherm, invoer, leds, relais, pakketten of ander gedrag waarvoor bevoegdheden nodig zijn. **Activeren** vereist bevestiging van de exacte revisie en herstart de paneel-app.
 8. Controleer na de herstart de verwachte actieve revisie, functies en Home Assistant-entiteiten en test **Terugdraaien**. Bij een mislukte activering kan het paneel terugkeren naar de laatst bekende werkende revisie.
 
-**Panel Assistant 1.1-ontwikkelversies met een compatibele paneel-app:** open **Alle panelen** → **Profielen** in Home Assistant. De compatibele 1.1-paneel-app toont uitleg in de ingesloten pagina als je een oudere integratie gebruikt.
+**Panel Assistant 1.1 met versie 1.1 van de paneel-app:** open **Alle panelen** → **Profielen** in Home Assistant. De compatibele 1.1-paneel-app toont uitleg in de ingesloten pagina als je een oudere integratie gebruikt.
 
 1. Plak de YAML in de editor. Kies het doelpaneel onder **Controleren op** en selecteer **Controleren**. Bekijk de validatie en de vergelijking van het paneel voordat je opslaat. De controle wijzigt de bibliotheek en het draaiende profiel op het paneel niet.
 2. Kies **Profiel opslaan** om de revisie in Home Assistant te bewaren. Een paneel gebruikt een nieuw onafhankelijk profiel pas na toewijzing. Als je een nieuwere versie van een gedeeld profiel opslaat, kunnen toegewezen panelen automatisch worden bijgewerkt, ook offline panelen zodra ze opnieuw verbinden.
@@ -50,7 +50,7 @@ Bewaar de geëxporteerde YAML als uitwisselbare bron, samen met de herkomstgegev
 
 Het voorbeeld [`minimal-community.yaml`](https://github.com/panel-assistant/android/blob/main/docs/profiles/examples/minimal-community.yaml) gebruikt het openbare profielschema. Het is lesmateriaal met fictieve hardware. Het gebruikt alleen veilige standaardmogelijkheden van Android en schakelt geen leveranciersprotocol, root- of helperroute, relais, evdev-invoer, updateartefact, gewenste pakkettoestand of inrichtingsrecept in.
 
-Wijzig de ID, herkomst, exacte vingerafdruk, geteste firmware en beperkingen voordat je het op een echt paneel controleert. Sla het voor tests op als inactieve revisie op de pagina **Profiel** in 1.0 of als onafhankelijk profiel in de editor **Profielen** van de 1.1-ontwikkelversie. Een match alleen wijst een communityprofiel niet toe.
+Wijzig de ID, herkomst, exacte vingerafdruk, geteste firmware en beperkingen voordat je het op een echt paneel controleert. Sla het voor tests op als inactieve revisie op de pagina **Profiel** in 1.0 of als onafhankelijk profiel in de editor **Profielen** van Panel Assistant 1.1. Een match alleen wijst een communityprofiel niet toe.
 
 Exporteer voor volledige productievoorbeelden een van de onveranderlijke meegeleverde profielen vanaf een draaiend paneel of lees de [meegeleverde YAML-bestanden](https://github.com/panel-assistant/android/tree/main/app/src/main/assets/device-profiles). Die gebruiken hetzelfde schema, maar kunnen bevoorrechte gecompileerde drivers en door de kern beheerde artefacten selecteren die je zonder hardwarebewijs niet moet kopiëren.
 
@@ -121,7 +121,7 @@ Adviseer niet om een apparaat dat zonder root is geleverd te rooten alleen om aa
 
 Profielinhoudsversies en documentschemaversies lossen verschillende problemen op. Verhoog de profielversie wanneer hardwarekennis of gedrag verandert. De schemaversie verandert alleen wanneer ha-paneld de documenttaal verandert.
 
-Vergelijk een update vóór het opslaan met de actieve revisie en lees het compatibiliteitsrapport. Controleer in de 1.1-ontwikkelversie wijzigingen aan een gedeeld profiel vóór je ze opslaat, omdat toegewezen panelen automatisch de nieuwe revisie kunnen volgen. Na een ha-paneld-update worden geïnstalleerde profielen opnieuw gevalideerd vóór gebruik. Een bestand dat een nieuwere kern, een niet-beschikbare driver of een niet-ondersteund toekomstig schema vereist, kan niet actief worden.
+Vergelijk een update vóór het opslaan met de actieve revisie en lees het compatibiliteitsrapport. Controleer in de editor van Panel Assistant 1.1 wijzigingen aan een gedeeld profiel vóór je ze opslaat, omdat toegewezen panelen automatisch de nieuwe revisie kunnen volgen. Na een ha-paneld-update worden geïnstalleerde profielen opnieuw gevalideerd vóór gebruik. Een bestand dat een nieuwere kern, een niet-beschikbare driver of een niet-ondersteund toekomstig schema vereist, kan niet actief worden.
 
 Behandel een wijziging in matching, een bevoorrechte driver, pad, firmwarevariant, gewenste pakkettoestand, receptselectie of door de kern beheerd updateartefact als gedragsmatig betekenisvol, ook als het YAML-verschil klein is. Herhaal de relevante testfasen en verhoog de profielversie.
 

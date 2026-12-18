@@ -121,7 +121,7 @@ echo 1 > /sys/class/st_relay/relay1
 
 ## Gombok: `F1`–`F4` a root segédprogramon keresztül
 
-A panelalkalmazás 1.0.8 verziójának és az 1.1-es fejlesztői alkalmazásnak a mellékelt, kísérleti S9E profiljával a root segédprogram evdev útján olvassa a négy gombot. A Home Assistant `KEYCODE_F1`–`KEYCODE_F4` eseményt kap az `event.<panel>_button` entitáson, és a gomb felengedésekor a megfelelő `_RELEASED` eseményt. A profil kizárólagosan lefoglalja a gombokat, hogy az Android akadálymentesítésén keresztül ne jelentse kétszer az egyes lenyomásokat.
+A panelalkalmazás 1.0.8-as verziójától a mellékelt, kísérleti S9E-profillal a root segédprogram evdev útján olvassa a négy gombot. A Home Assistant `KEYCODE_F1`–`KEYCODE_F4` eseményt kap az `event.<panel>_button` entitáson, és a gomb felengedésekor a megfelelő `_RELEASED` eseményt. A profil kizárólagosan lefoglalja a gombokat, hogy az Android akadálymentesítésén keresztül ne jelentse kétszer az egyes lenyomásokat.
 
 <span id="led-per-button-gpio-backlight"></span>
 

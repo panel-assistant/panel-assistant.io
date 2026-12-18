@@ -72,7 +72,7 @@ El aprendizaje automático no demuestra todas las dependencias de tarjetas o pla
 
 Si los datos aprendidos o decisiones manuales antiguos ya no describen el panel de control, usa **Restablecer datos aprendidos** en Entidades. Tras confirmar, borra pertenencia aprendida, fijaciones, exclusiones y decisiones de seguridad ignoradas, conserva el filtro activo correcto y empieza otro análisis. El filtro permanece como alternativa mientras se reconstruye el candidato.
 
-En las versiones de desarrollo de la integración Panel Assistant 1.1 que ofrecen **Todos los paneles → Filtro de entidades**, usa esa sección para revisar los resultados del análisis del panel de control y guardar las decisiones en el servidor. Guardar una decisión ahí no la aplica al filtro activo de un panel.
+En Panel Assistant 1.1, usa **Todos los paneles → Filtro de entidades** para revisar los resultados del análisis del panel de control y guardar las decisiones en el servidor. Guardar una decisión ahí no la aplica al filtro activo de un panel.
 
 ### 2. Aligera el propio panel de control
 

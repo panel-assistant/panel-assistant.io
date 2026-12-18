@@ -118,6 +118,7 @@
   "sidebar.overview": "Yleiskatsaus",
   "sidebar.profiles_overview": "Yleiskatsaus",
   "sidebar.firmware_overview": "Yleiskatsaus",
+  "sidebar.submit_firmware": "Lähetä laiteohjelmistovedos",
   "sidebar.third_party_tools": "Kolmannen osapuolen työkalut",
   "sidebar.wall_display_original": "Wall Display (alkuperäinen)",
   "sidebar.release_notes": "Julkaisutiedot",

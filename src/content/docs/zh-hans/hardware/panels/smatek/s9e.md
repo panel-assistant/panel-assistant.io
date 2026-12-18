@@ -114,7 +114,7 @@ echo 1 > /sys/class/st_relay/relay1
 
 ## 按键：通过 root 辅助进程读取 `F1` 至 `F4`
 
-在面板应用 1.0.8 和 1.1 开发版应用中，内置的实验性 S9E 配置文件通过 root 辅助进程经 evdev 读取四个按键。Home Assistant 在 `event.<panel>_button` 上接收 `KEYCODE_F1` 至 `KEYCODE_F4`，松开各按键时还会收到对应的 `_RELEASED` 事件。配置文件独占这些按键，避免每次按下又通过 Android 无障碍功能重复报告。
+从面板应用 1.0.8 起，使用内置实验性 S9E 配置文件时，root 辅助进程会通过 evdev 读取四个按键。Home Assistant 在 `event.<panel>_button` 上接收 `KEYCODE_F1` 至 `KEYCODE_F4`，松开各按键时还会收到对应的 `_RELEASED` 事件。配置文件独占这些按键，避免每次按下又通过 Android 无障碍功能重复报告。
 
 ## LED：各按键的 GPIO 背光
 

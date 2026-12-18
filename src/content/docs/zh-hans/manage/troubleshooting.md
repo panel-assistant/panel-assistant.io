@@ -61,6 +61,10 @@ sourceCommit: 03a4ef94d2f13624feee19f2a8df41935d3bc2ac
 
 大多数壁挂面板没有实体音量键或电源键，因此常规 Android 恢复建议并不适用。[恢复卡住的面板](/zh-hans/hardware/guides/rescue-a-stuck-panel/)先介绍用电安全和不清除数据的修复方法，再列出各面板的厂商恢复方式。
 
+## 面板时钟或时区不正确
+
+使用 Panel Assistant 1.1 和 1.1 版面板应用时，**使用 Home Assistant 的时间和时区**默认开启。面板每五分钟通过现有连接检查一次 Home Assistant 的时间，并在面板允许的情况下更新时钟和时区。时钟偏差过大或时区不一致且面板无法纠正时，会显示警告。Android 的自动时间设置和您指定的 NTP 服务器都会保留。关闭此设置即可将计时交给 Android。如果时钟偏差导致面板无法建立安全连接，可能需要手动校正。
+
 ## 其他问题
 
 如果本站或其链接的参考文档中没有答案，请在 [集成的问题区](https://github.com/panel-assistant/ha-integration/issues)提问；涉及面板应用本身的问题，请在 [ha-paneld 的问题区](https://github.com/panel-assistant/android/issues)提问。请附上面板型号、面板设备页面显示的版本，以及下载的诊断信息，因为回答问题首先需要这三项信息。诊断信息已经过脱敏，但公开发布前仍请通读一遍，删除任何残留的、可识别面板、网络或 Home Assistant 配置的信息。

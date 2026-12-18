@@ -12,7 +12,7 @@ Validi YAML-tiedosto ei vielä ole laitteella vahvistettu profiili. Validointi o
 
 Varmista, että joku voi nähdä paneelin ja koskea siihen aina, kun ehdokas vaikuttaa näytön virtaan, syötteen sieppaukseen, ledeihin, releisiin, käynnistyssovellukseen, paketteihin tai korotettujen oikeuksien laitteistotoimintoihin. Älä käynnistä etäpaneelia uudelleen, poista sen sovelluksia tai kirjoita sen laiteohjelmistoa profiilitestin osana. Älä käynnistä uudelleen PIN-koodilla lukittua etäpaneelia. Androidin tiedostokohtainen salaus voi estää ha-paneldin käynnistymisen ennen lukituksen avaamista.
 
-Varmista, että käytössä oleva versio toimii ja palautuskohde on kunnossa ennen muutoksen valmistelua. Käytä julkaistun paneelisovelluksen 1.0 erillistä <span lang="en">**Profile**</span>-sivua. Jos käytät yhteensopivia Panel Assistantin 1.1-kehitysversioita, avaa **Kaikki paneelit** → **Profiilit**, valitse paneeli kohdassa **Paneelin työkalut** ja avaa **Palautus**. Vie tai säilytä käytössä olevan version ja ehdokkaan tarkka YAML. Varmista ennen näytön toiminnan testausta, että paneeli on tavoitettavissa paikallisesta hallintakäyttöliittymästä ja että siinä on määritetty tavallinen kojelauta.
+Varmista, että käytössä oleva versio toimii ja palautuskohde on kunnossa ennen muutoksen valmistelua. Käytä julkaistun paneelisovelluksen 1.0 erillistä <span lang="en">**Profile**</span>-sivua. Jos käytät Panel Assistant 1.1:tä ja paneelisovellusta 1.1, avaa **Kaikki paneelit** → **Profiilit**, valitse paneeli kohdassa **Paneelin työkalut** ja avaa **Palautus**. Vie tai säilytä käytössä olevan version ja ehdokkaan tarkka YAML. Varmista ennen näytön toiminnan testausta, että paneeli on tavoitettavissa paikallisesta hallintakäyttöliittymästä ja että siinä on määritetty tavallinen kojelauta.
 
 <a id="staged-test-sequence"></a>
 
@@ -22,9 +22,9 @@ Varmista, että käytössä oleva versio toimii ja palautuskohde on kunnossa enn
 
 ### Vaihe 1: tunnistetiedot ja tunnistus
 
-Aloita metatiedoista, vaatimuksista ja tarkoista tunnistussäännöistä. Jätä valinnainen laitteisto pois. Tuo ja validoi 1.0-version <span lang="en">**Profile**</span>-sivulla ottamatta profiilia käyttöön. Valitse kehitysversion 1.1 editorissa kohde kohdassa **Tarkistuspaneeli** ja valitse **Tarkista**, jotta voit validoida ja verrata tallentamatonta YAMLia kyseisessä paneelissa. Varmista, että kohteen tunnistetiedot täsmäävät ja samankaltaiset laitteet eivät, erityisesti samaa Rockchip-referenssimallia käyttävät paneelit. Jos profiilissa on myös yleinen varasääntö, anna sille pienempi haaran prioriteetti ja testaa profiilien välinen osuma, jossa toisen tuotteen tarkan säännön pitää voittaa.
+Aloita metatiedoista, vaatimuksista ja tarkoista tunnistussäännöistä. Jätä valinnainen laitteisto pois. Tuo ja validoi 1.0-version <span lang="en">**Profile**</span>-sivulla ottamatta profiilia käyttöön. Valitse Panel Assistant 1.1:n editorissa kohde kohdassa **Tarkistuspaneeli** ja valitse **Tarkista**, jotta voit validoida ja verrata tallentamatonta YAMLia kyseisessä paneelissa. Varmista, että kohteen tunnistetiedot täsmäävät ja samankaltaiset laitteet eivät, erityisesti samaa Rockchip-referenssimallia käyttävät paneelit. Jos profiilissa on myös yleinen varasääntö, anna sille pienempi haaran prioriteetti ja testaa profiilien välinen osuma, jossa toisen tuotteen tarkan säännön pitää voittaa.
 
-Ota ensin käyttöön tämä suppea versio. Tallenna 1.0-versiossa passiivinen paikallinen versio ennen käyttöönottoa. Hallitussa 1.1-kehitystyönkulussa tallenna itsenäinen profiili ennen sen määrittämistä testipaneelille. Jaetun profiilin muutosten tallentaminen voi päivittää sitä seuraavat paneelit. Varmista, että palvelu palaa käyttöön, haluttu versio on käynnissä, Generic-profiilille turvalliset ominaisuudet toimivat ja palautus vie edelliseen versioon. Tarkista voimassa oleva keskitetty määritys tai oletus ennen kuin luotat hallitun paneelin pysyvän palautetussa versiossa.
+Ota ensin käyttöön tämä suppea versio. Tallenna 1.0-versiossa passiivinen paikallinen versio ennen käyttöönottoa. Panel Assistant 1.1:n hallitussa työnkulussa tallenna itsenäinen profiili ennen sen määrittämistä testipaneelille. Jaetun profiilin muutosten tallentaminen voi päivittää sitä seuraavat paneelit. Varmista, että palvelu palaa käyttöön, haluttu versio on käynnissä, Generic-profiilille turvalliset ominaisuudet toimivat ja palautus vie edelliseen versioon. Tarkista voimassa oleva keskitetty määritys tai oletus ennen kuin luotat hallitun paneelin pysyvän palautetussa versiossa.
 
 <a id="stage-2-standard-android-capabilities"></a>
 
@@ -62,7 +62,7 @@ Root- tai apupalvelureittiä käyttävä ajuri saa käyttää vain siihen kään
 
 Käynnistä ha-paneld uudelleen profiilin käyttöönottotyönkululla. Testaa tavallinen laitteen uudelleenkäynnistys vain, kun joku on laitteen luona ja uudelleenkäynnistys on muuten turvallinen. Varmista, että valittu versio palaa käyttöön, käyttöoikeuden menetys raportoidaan ja hallintakäyttöliittymä toimii edelleen ajurin tarkistuksen epäonnistuttua.
 
-Esikatsele tarkoituksella virheellistä tai yhteensopimatonta ehdokasta ja varmista, ettei sitä voi ottaa käyttöön tavallisen työnkulun kautta. Paneelin oman validoinnin esikatselun pitää onnistua 1.0-versiossa ennen <span lang="en">**Save revision**</span> -toimintoa. Valitse kehitysversion 1.1 editorissa kohdepaneelille **Tarkista** ennen tallennusta tai määritystä. Testaa kehitysympäristössä myös tilanne, jossa asennetusta versiosta tulee yhteensopimaton ytimen päivityksen jälkeen, ja varmista automaattinen palautus viimeksi toimivaksi todettuun versioon. Tarkista, että ominaisuuksien muutos sekä lisää uudet että poistaa vanhentuneet Home Assistantin löytämät entiteetit.
+Esikatsele tarkoituksella virheellistä tai yhteensopimatonta ehdokasta ja varmista, ettei sitä voi ottaa käyttöön tavallisen työnkulun kautta. Paneelin oman validoinnin esikatselun pitää onnistua 1.0-versiossa ennen <span lang="en">**Save revision**</span> -toimintoa. Valitse Panel Assistant 1.1:n editorissa kohdepaneelille **Tarkista** ennen tallennusta tai määritystä. Testaa kehitysympäristössä myös tilanne, jossa asennetusta versiosta tulee yhteensopimaton ytimen päivityksen jälkeen, ja varmista automaattinen palautus viimeksi toimivaksi todettuun versioon. Tarkista, että ominaisuuksien muutos sekä lisää uudet että poistaa vanhentuneet Home Assistantin löytämät entiteetit.
 
 <a id="what-to-record"></a>
 
@@ -114,7 +114,7 @@ Validointi vahvistaa määrityksen ja parametrit. Tarkista ajonaikaisen tarkistu
 
 ### Käyttöönotto jää odottamaan ja sivun yhteys katkeaa
 
-Tilapäinen katkos kuuluu palvelun uudelleenkäynnistykseen. Julkaistun 1.0-version <span lang="en">**Profile**</span>-sivu kyselee palvelun kuntoa ja profiililuetteloa. Yhdistä takaisin samaan paneeliin ja varmista, tuliko ehdokas käyttöön, jäikö se hetkeksi odottamaan vai palautuiko edellinen versio automaattisesti. Tarkista 1.1-kehitysversion editorin ilmoittama käytössä oleva versio, kun paneeli on jälleen yhteydessä. Pelkkä tallennettu määritys ei vahvista käyttöönottoa.
+Tilapäinen katkos kuuluu palvelun uudelleenkäynnistykseen. Julkaistun 1.0-version <span lang="en">**Profile**</span>-sivu kyselee palvelun kuntoa ja profiililuetteloa. Yhdistä takaisin samaan paneeliin ja varmista, tuliko ehdokas käyttöön, jäikö se hetkeksi odottamaan vai palautuiko edellinen versio automaattisesti. Tarkista Panel Assistant 1.1:n editorin ilmoittama käytössä oleva versio, kun paneeli on jälleen yhteydessä. Pelkkä tallennettu määritys ei vahvista käyttöönottoa.
 
 <a id="the-candidate-auto-rolled-back"></a>
 
@@ -126,7 +126,7 @@ Pidä viimeksi toimivaksi todettu versio käytössä. Tarkista keskitetysti hall
 
 ### Tallennuksen esikatselu tai käyttöönotto on vanhentunut
 
-Validoi muuttumaton YAML uudelleen 1.0-version <span lang="en">**Profile**</span>-sivulla, jos esikatselu on vanhentunut. Yritä sitten uudelleen valinnalla <span lang="en">**Save revision**</span>. Paneeli käyttää tallennuksessa lyhytikäistä ja kertakäyttöistä tunnistetta, joka on sidottu tarkkoihin YAML-tavuihin. Jos käyttöönotto ilmoittaa luetteloversion vanhentuneen, päivitä luettelo, vertaa uudelleen ja yritä ottaa käyttöön tarkastamasi täsmällinen versio. Jos joku muu on päivittänyt jaetun version 1.1-kehitysversion editorissa, lataa se uudelleen ja vertaa tai säilytä luonnos itsenäisenä valitsemalla **Muokkaa kopiota**.
+Validoi muuttumaton YAML uudelleen 1.0-version <span lang="en">**Profile**</span>-sivulla, jos esikatselu on vanhentunut. Yritä sitten uudelleen valinnalla <span lang="en">**Save revision**</span>. Paneeli käyttää tallennuksessa lyhytikäistä ja kertakäyttöistä tunnistetta, joka on sidottu tarkkoihin YAML-tavuihin. Jos käyttöönotto ilmoittaa luetteloversion vanhentuneen, päivitä luettelo, vertaa uudelleen ja yritä ottaa käyttöön tarkastamasi täsmällinen versio. Jos joku muu on päivittänyt jaetun version Panel Assistant 1.1:n editorissa, lataa se uudelleen ja vertaa tai säilytä luonnos itsenäisenä valitsemalla **Muokkaa kopiota**.
 
 <a id="the-local-profile-catalogue-is-full"></a>
 

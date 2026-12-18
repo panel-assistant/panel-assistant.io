@@ -159,7 +159,7 @@ X2i 電源底座提供 `/sys/class/strelay/relay1` 與 `relay2`，所有使用�
 
 這些測試僅涵蓋上述操作；螢幕控制修正已於 1.0 推出。它們不能證明任一韌體完全相容。真實手指觸控、成對近／遠接近感測與環境光量測仍待驗證。接近感測驅動程式狀態正常，但仍需校準。回報更新後問題時，請附上韌體版本。
 
-在 **2.8.0** 至 **2.8.5** 之間，新版型號提供 **<span lang="en">Uninstall all updates</span>**，可返回出廠廠商應用程式版本。**韌體 2.8.6 移除了這個選項**，並由裝置擁有者在所有型號上無條件鎖定 HOME 應用程式。2.8.7 沿用此機制。在 2.8.6 及更新版本完成相容性驗證前，請讓 X2i 維持在 **2.8.5 或更早版本**。此實機的出廠 2.5.4 早於 2.6.2，因此 Shelly 表示，該操作也會重設為原廠預設值。請先分別備份 Panel Assistant 與 Shelly 設定；兩者都不是完整 Android 還原映像檔。尚未驗證此操作會保留 Panel Assistant。確切限制見[系列復原說明](/zh-hant/hardware/panels/shelly/#returning-to-the-shipped-version)。
+在 **2.8.0** 至 **2.8.5** 之間，新版型號提供 **<span lang="en">Uninstall all updates</span>**（解除安裝所有更新），可回到原廠應用程式的出廠版本。**韌體 2.8.6 移除了這個選項**，並在所有 WallDisplayV2 型號（`X2i`、`X1i`、`U1`、`D1` 和 `XL`）上以裝置擁有者權限無條件鎖定 HOME。2.8.7 沿用此機制。第一代 `WallDisplay` 編入不執行任何操作的 `DeviceAdminBridge` 虛設實作。在 2.8.6 及更新版本完成相容性驗證前，請讓 X2i 維持在 **2.8.5 或更早版本**。此實機的出廠韌體 2.5.4 早於 2.6.2，因此 Shelly 表示該操作也會重設為原廠預設值。請先分別備份 Panel Assistant 與 Shelly 的設定，兩份備份都不是完整的 Android 還原映像檔。尚未驗證此操作是否會保留 Panel Assistant。確切限制見[系列復原說明](/zh-hant/hardware/panels/shelly/#returning-to-the-shipped-version)。
 
 `WallDisplayV2` 分支的 OTA 端點與韌體版本歷史，請參閱 [Wall Display 系列頁面](/zh-hant/hardware/panels/shelly/)。
 

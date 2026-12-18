@@ -61,6 +61,10 @@ Jeśli część encji się pojawia, a inne nie, zwykle odpowiada za to profil sp
 
 Większość paneli ściennych nie ma fizycznych przycisków głośności ani zasilania, więc typowe instrukcje odzyskiwania Androida się nie sprawdzą. Poradnik [Odzyskiwanie dostępu do zawieszonego panelu](/pl/hardware/guides/rescue-a-stuck-panel/) zaczyna się od zasad bezpieczeństwa elektrycznego i metod bez kasowania danych, a potem opisuje metody odzyskiwania udostępniane przez producentów poszczególnych paneli.
 
+## Zegar lub strefa czasowa panelu są nieprawidłowe
+
+W Panel Assistant 1.1 z aplikacją panelu 1.1 opcja **Używaj czasu i strefy czasowej Home Assistant** jest domyślnie włączona. Co pięć minut panel sprawdza czas Home Assistant przez istniejące połączenie i aktualizuje czas oraz strefę czasową, o ile na to pozwala. Gdy różnica czasu jest duża lub panel nie może skorygować strefy czasowej, pojawia się ostrzeżenie. Ustawienia automatycznego czasu w Androidzie i wybrany serwer NTP zostają zachowane. Wyłącz tę opcję, aby za czas odpowiadał Android. Jeśli różnica czasu uniemożliwia bezpieczne połączenie, może być konieczne ręczne ustawienie zegara.
+
 ## Coś innego
 
 Jeśli odpowiedzi nie ma na tej stronie ani w podlinkowanej dokumentacji technicznej, zapytaj w [zgłoszeniach integracji](https://github.com/panel-assistant/ha-integration/issues) lub, w sprawach samej aplikacji panelu, w [zgłoszeniach ha-paneld](https://github.com/panel-assistant/android/issues). Podaj model panelu, wersję ze strony urządzenia panelu i pobraną diagnostykę, ponieważ każda odpowiedź zacznie się od tych trzech rzeczy. Diagnostyka ma już ukryte dane wrażliwe, ale przed publicznym opublikowaniem przeczytaj ją i usuń pozostałe informacje identyfikujące panel, sieć lub konfigurację Home Assistant.

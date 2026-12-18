@@ -19,7 +19,7 @@ sidebar:
 ---
 
 :::note
-**Otestad.** Panel Assistant har ännu inte körts på någon Portal Go, <span lang="en">and the Android codename it reports has not been seen.</span> Panelappen tilldelar bara modellen den gemensamma Meta Portal-profilen om den rapporterar `omni` eller `aloha`. Annars används profilen Generic.
+**Otestad.** Panel Assistant har ännu inte körts på någon Portal Go och projektet har inte sett vilket Android-kodnamn den rapporterar. I Panel Assistant 1.1 har Portal Go en egen profil. Panelappen väljer den när enheten rapporterar `terry`, kodnamnet som användare har hittat för modellen. Profilen är ännu inte bekräftad på ett exemplar och håller kameran och mikrofonen avstängda tills de har kontrollerats på modellen. Eftersom profilen anger ett batteri får Home Assistant sensorer för batterinivå, batteristatus, batteritemperatur och batterihälsa samt en binär sensor för ansluten extern ström.
 :::
 
 Portal Go är den bärbara Portal-modellen från 2021. Den har samma skärmstorlek som 10" (2:a generationen), 10,1 tum och 1280 × 800, samt ett batteri på 44 Wh och en laddningsdocka. Som väggpanel skulle den normalt stå i dockan. Batteriet har främst betydelse eftersom en panel som alltid är på håller det fulladdat. Modellen omfattas av Metas ADB-dokumentation och USB-C-porten sitter bakom ett gummiskydd.

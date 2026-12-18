@@ -72,7 +72,7 @@ Automatisch leren bewijst niet elke afhankelijkheid van een aangepaste kaart of 
 
 Beschrijven oude geleerde gegevens of handmatige keuzes het dashboard niet meer, gebruik dan **Geleerde gegevens resetten** op Entiteiten. Na bevestiging wist dit geleerde lidmaatschappen, vastzettingen, uitsluitingen en genegeerde veiligheidsbesluiten, behoudt het bekende goede actieve filter en start een nieuwe scan. Het filter blijft als terugvaloptie actief terwijl de kandidaat opnieuw wordt opgebouwd.
 
-Gebruik in ontwikkelversies van de Panel Assistant-integratie 1.1 die **Alle panelen → Entiteitsfilter** aanbieden die optie om dashboardbevindingen te bekijken en keuzes op de server op te slaan. Een daar opgeslagen keuze wordt niet toegepast op het actieve filter van een paneel.
+Gebruik in Panel Assistant 1.1 **Alle panelen → Entiteitsfilter** om dashboardbevindingen te bekijken en keuzes op de server op te slaan. Een daar opgeslagen keuze wordt niet toegepast op het actieve filter van een paneel.
 
 ### 2. Het dashboard zelf lichter maken
 

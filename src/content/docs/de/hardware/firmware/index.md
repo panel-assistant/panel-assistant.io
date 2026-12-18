@@ -30,6 +30,8 @@ Der Index führt nur Builds auf, die gefunden wurden. Ein fehlender Eintrag läs
 
 Bevor du die Firmware auf einem Panel änderst, lies [Firmware sichern und wiederherstellen](/de/hardware/guides/firmware-backup-and-restore/).
 
+Um die Unterstützung für ein bisher nicht abgedecktes Panel zu erleichtern, kannst du nach der Anleitung [Einen Firmware-Dump einreichen](/de/hardware/firmware/submit/) einen ADB-Dump mit rein lesendem Zugriff erstellen, sensible Kennungen entfernen lassen und das Archiv teilen.
+
 <span id="firmware-updates-and-capabilities"></span>
 
 ## Firmware-Updates und Funktionen

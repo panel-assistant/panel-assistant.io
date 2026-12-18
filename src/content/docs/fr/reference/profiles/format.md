@@ -4,7 +4,7 @@ description: Présentation annotée des profils de panneau de schéma 2 et des r
 sourceCommit: 1969c9acf0faa42c05410c5b96af34f9e6b10eb4
 ---
 
-Les profils de panneau utilisés à l’exécution sont des documents YAML à schéma fermé et versionné. Cette page en est une présentation annotée. Le descripteur d’édition lisible par machine et le catalogue des pilotes sont fournis par l’application du panneau en cours d’exécution. Dans la version publiée 1.0, utilisez la page autonome **Profil**. Avec des versions de développement compatibles de Panel Assistant 1.1, ouvrez **Tous les panneaux** → **Profils** et choisissez un panneau sous **Vérifier sur**. L’éditeur utilise le schéma de ce panneau et **Vérifier** y valide le YAML.
+Les profils de panneau utilisés à l’exécution sont des documents YAML à schéma fermé et versionné. Cette page en est une présentation annotée. Le descripteur d’édition lisible par machine et le catalogue des pilotes sont fournis par l’application du panneau en cours d’exécution. Dans la version publiée 1.0, utilisez la page autonome **Profil**. Dans Panel Assistant 1.1, avec la version 1.1 de l’application du panneau, ouvrez **Tous les panneaux** → **Profils** et choisissez un panneau sous **Vérifier sur**. L’éditeur utilise le schéma de ce panneau et **Vérifier** y valide le YAML.
 
 <a id="document-model"></a>
 

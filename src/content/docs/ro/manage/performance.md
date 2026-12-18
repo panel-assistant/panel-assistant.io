@@ -85,7 +85,7 @@ Pe un panou cu interfața 1.0.7 în engleză, caută **Configure → Dashboard �
 
 Dacă datele învățate sau alegerile manuale nu mai corespund tabloului de bord, folosește **Resetează datele învățate** pe pagina **Entități**. După confirmare, comanda șterge asocierile învățate, entitățile fixate și excluse și deciziile de a ignora avertismentele de siguranță, păstrează filtrul activ a cărui funcționare este cunoscută și pornește o nouă scanare. Filtrul rămâne soluția de rezervă în timp ce se reface setul propus.
 
-În versiunile de dezvoltare ale integrării Panel Assistant 1.1 care oferă **Toate panourile → Filtru de entități**, folosește această pagină pentru a verifica observațiile despre tabloul de bord și a salva alegerile pe server. Salvarea unei alegeri acolo nu o aplică filtrului activ al niciunui panou.
+În Panel Assistant 1.1, folosește **Toate panourile → Filtru de entități** pentru a verifica observațiile despre tabloul de bord și a salva alegerile pe server. Salvarea unei alegeri acolo nu o aplică filtrului activ al niciunui panou.
 
 <a id="2-lighten-the-dashboard-itself"></a>
 

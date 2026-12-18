@@ -4,7 +4,7 @@ description: En kommentert oversikt over panelprofiler med skjema 2 og reglene p
 sourceCommit: faf4749b709b6d8fed83947ab1c421315c48c77d
 ---
 
-Panelprofilene som brukes under kjøring, er YAML-dokumenter med et lukket, versjonert skjema. Denne siden gir en kommentert oversikt. Panelappen som kjører, leverer den maskinlesbare beskrivelsen for profilforfattere og driverkatalogen. I den utgitte panelappen 1.0 bruker du den frittstående siden <span lang="en">**Profile**</span>. I det kompatible utviklingsmiljøet for Panel Assistant 1.1 velger du et panel under **Kontroller på** i **Alle paneler** → **Profiler**. Redigeringsprogrammet bruker skjemaet fra det valgte panelet, og **Kontroller** validerer profilen på det panelet.
+Panelprofilene som brukes under kjøring, er YAML-dokumenter med et lukket, versjonert skjema. Denne siden gir en kommentert oversikt. Panelappen som kjører, leverer den maskinlesbare beskrivelsen for profilforfattere og driverkatalogen. I den utgitte panelappen 1.0 bruker du den frittstående siden <span lang="en">**Profile**</span>. I Panel Assistant 1.1 med panelapp 1.1 velger du et panel under **Kontroller på** i **Alle paneler** → **Profiler**. Redigeringsprogrammet bruker skjemaet fra det valgte panelet, og **Kontroller** validerer profilen på det panelet.
 
 <a id="document-model"></a>
 

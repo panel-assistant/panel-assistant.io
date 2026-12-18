@@ -32,7 +32,7 @@ Panelet leveres med fire aktiveringsord, **Okay Nabu**, **Hey Jarvis**, **Hey My
 
 Du kan også endre aktive aktiveringsord i Home Assistant. Assist-entitetens egne innstillinger under **Innstillinger → Taleassistenter** eller på panelets enhetsside viser den samme listen og lagrer endringene på panelet. Du velger hvilken kjede hvert ord skal bruke på panelets side **Konfigurer**.
 
-Panelet gjenkjenner aktiveringsordene lokalt. Det begynner først å sende lyd til Home Assistant når det hører et aktiveringsord, og sender bare mens tale-til-tekst mottar kommandoen din. Overføringen stopper så snart Home Assistant melder at kommandoen er ferdig.
+Panelet gjenkjenner aktiveringsordene lokalt. Det begynner først å sende lyd til Home Assistant når det hører et aktiveringsord, og sender bare mens tale-til-tekst mottar kommandoen din. Overføringen stopper så snart Home Assistant melder at kommandoen er ferdig. Unntaket er **Lagre lydklipp før aktivering**. Når funksjonen er på, sender panelet også de 3 sekundene med lyd før hver aktivering som starter en samtale, slik at du kan høre hva panelet reagerte på ([Lydklipp før aktivering](#lydklipp-før-aktivering)).
 
 Vil du bruke et ord som ikke står i listen, kan du se [egendefinerte aktiveringsord](/nb/manage/custom-wake-words/).
 
@@ -44,11 +44,17 @@ Panelet spiller av en kort lyd og viser en bølge på skjermen når det hører e
 
 Hvis samtaleagenten stiller et oppfølgingsspørsmål, begynner panelet å lytte igjen på egen hånd, uten at du må gjenta aktiveringsordet.
 
+I Panel Assistant 1.1 kan panelet begynne å lese opp svaret så snart den første lyden kommer, når Home Assistant strømmer det. Hvis agenten stiller et oppfølgingsspørsmål, lytter panelet igjen når svaret er ferdig.
+
 <a id="announcements-and-starting-a-conversation"></a>
 
 ## Kunngjøringer og start av en samtale
 
-Når taleassistenten er på, kan en automasjon eller et skript bruke `assist_satellite.announce` til å lese opp en melding på panelet, eventuelt med en kort lyd først. `assist_satellite.start_conversation` leser opp et spørsmål eller en beskjed og lytter deretter etter svaret. Home Assistant tillater bare denne handlingen med en samtaleagent som selv kan starte en samtale. Den innebygde Home Assistant-agenten har ikke denne funksjonen. Begge handlingene krever at taleassistenten er på. Se [Tekst til tale](/nb/manage/text-to-speech/#play-an-announcement-with-the-voice-assistant-on) for et enklere REST-alternativ på paneler uten mikrofon.
+Når taleassistenten er på, kan en automasjon eller et skript bruke `assist_satellite.announce` til å lese opp en melding på panelet, eventuelt med en kort lyd først. `assist_satellite.start_conversation` leser opp et spørsmål eller en beskjed og lytter deretter etter svaret. Home Assistant tillater bare denne handlingen med en samtaleagent som selv kan starte en samtale. Den innebygde Home Assistant-agenten har ikke denne funksjonen. Begge handlingene krever at taleassistenten er på. På paneler uten mikrofon, eller når taleassistenten er av, kan du bruke panelets mediespiller med valgfri tekst-til-tale-stemme. Se [Tekst til tale](/nb/manage/text-to-speech/#use-a-text-to-speech-voice).
+
+## Andre mediespillere i rommet
+
+I Panel Assistant 1.1 finner du **Senk lyden på andre mediespillere i området mens panelet lytter** på trinnet **Stemme** i panelets innstillinger i Home Assistant. Valget er på som standard. Mediespillere fra alle integrasjoner som spiller av noe i panelets område, får lyden senket eller dempet under samtalen og gjenopprettet etterpå. Bare panelet som vant aktiveringen, demper de andre mediespillerne.
 
 <a id="several-assistants-in-one-room"></a>
 
@@ -60,7 +66,7 @@ Hvis to enheter melder det samme aktiveringsordet til Assist på samme Home Assi
 
 ## Dashbordets egen Assist-knapp
 
-Fra panelapp 1.1.0 kan Home Assistants egen Assist-knapp starte taleassistenten på panelet over HTTP eller HTTPS når **Taleassistent** er slått på og mikrofonen virker. Hvis panelet ikke tilbyr innebygd Assist, åpner Home Assistant sin egen Assist-dialog.
+Fra panelapp 1.1 kan Home Assistants egen Assist-knapp starte taleassistenten på panelet over HTTP eller HTTPS når **Taleassistent** er slått på og mikrofonen virker. Hvis panelet ikke tilbyr innebygd Assist, åpner Home Assistant sin egen Assist-dialog.
 
 Opptak i nettleseren krever at Home Assistant lastes over HTTPS. Bare sider med samme nettopprinnelse som Home Assistant kan bruke mikrofonen. Andre nettsteder kan ikke ta opp, heller ikke når de er bygd inn i dashbordet. Lytting etter aktiveringsordet settes på pause mens en side tar opp, og fortsetter når opptaket er ferdig.
 
@@ -77,6 +83,18 @@ I tillegg til listen over aktiveringsord har kortet **Stemme** noen innstillinge
 - **Lydkilde:** lydkilden i Android som brukes til opptak fra mikrofonen. Behold standardverdien (`voice_recognition`) med mindre du har fått beskjed om å velge en annen verdi.
 
 I panelapp 1.0.7 heter innstillingene <span lang="en">**Wake sensitivity**, **Microphone gain (dB)**, **Audio source**</span>, og verdiene for følsomhet heter <span lang="en">**Low**, **Normal**, **High**</span>.
+
+Panel Assistant 1.1 og panelapp 1.1 legger til disse innstillingene på kortet **Stemme**:
+
+- **Demp mikrofonen** stopper all lytting på panelet, inkludert aktiveringsord, Assist, kameraets romlyd og sider på dashbordet. En pågående samtale på dashbordet, for eksempel via et porttelefonkort, forblir tilkoblet, men sender bare stillhet. Android kan derfor fremdeles vise at mikrofonen er i bruk. Valget finnes også som bryter på panelets enhet i Home Assistant, slik at en automatisering kan dempe mikrofonen. Androids egen mikrofondemping er separat på paneler som har den.
+- **Støysensor for rommet** er av som standard. Sensoren **Støynivå i rommet** rapporterer til Home Assistant hvor høy lyden er, målt i desibel over panelets nivå i et stille rom. Bare tallet forlater panelet. Funksjonen tar ikke opp eller sender lyd. Når taleassistenten er av, aktiverer denne innstillingen mikrofonen bare for å måle støynivået.
+- **Adaptivt talevolum** er av som standard. Det bruker støymålingen til å spille av svar og kunngjøringer på lavere volum i et stille rom og opptil panelets volum i et støyende rom. Dette krever at støysensoren for rommet er på. Musikk og andre medier spilles fortsatt av på panelets volum. **Adaptivt volum i et stille rom (%)** angir det lavere volumet. Standardverdien er 40 % av panelets volum.
+
+## Lydklipp før aktivering
+
+**Lagre lydklipp før aktivering** lagrer de 3 sekundene med lyd før hver aktivering som starter en samtale, og sender klippet til Home Assistant. Da kan du høre hva panelet reagerte på, for eksempel når det aktiveres ved en feil, eller når du [trener et aktiveringsord](/nb/manage/custom-wake-words/#testing-and-tuning). Funksjonen krever Panel Assistant 1.1 og panelapp 1.1 og er bare tilgjengelig mens panelet er koblet til Panel Assistant.
+
+På kortet **Stemme** angir du når innsamlingen skal slutte ved å velge 1 time, 1 dag eller 7 dager. Innsamlingen stopper automatisk når perioden er over. Home Assistant sletter hvert klipp 30 dager etter opptak. Klippene inngår ikke i sikkerhetskopier av Home Assistant. På panelets side **Konfigurer** i Panel Assistant kan du spille av eller slette enkeltklipp og laste ned eller slette alle klipp. Hvert klipp viser aktiveringsordet, skåren og om det ble fulgt av en kommando. Bare panelets eier kan slå på funksjonen. Verken Panel Assistant, profiler eller importerte innstillinger kan aktivere den.
 
 <a id="troubleshooting"></a>
 

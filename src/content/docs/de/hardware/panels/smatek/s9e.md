@@ -116,7 +116,7 @@ echo 1 > /sys/class/st_relay/relay1
 
 ## Tasten: `F1` bis `F4` über den Root-Helfer
 
-Mit dem mitgelieferten experimentellen S9E-Profil in der Panel-App 1.0.8 und der Entwicklungsversion 1.1 liest der Root-Helfer die vier Tasten über evdev. Home Assistant erhält `KEYCODE_F1` bis `KEYCODE_F4` auf `event.<panel>_button`, mit einem entsprechenden `_RELEASED`-Ereignis beim Loslassen jeder Taste. Das Profil übernimmt die Tasten exklusiv, damit nicht jeder Tastendruck zusätzlich über die Android-Bedienungshilfe doppelt gemeldet wird.
+Mit dem ab Panel-App 1.0.8 mitgelieferten experimentellen S9E-Profil liest der Root-Helfer die vier Tasten über evdev. Home Assistant erhält `KEYCODE_F1` bis `KEYCODE_F4` auf `event.<panel>_button`, mit einem entsprechenden `_RELEASED`-Ereignis beim Loslassen jeder Taste. Das Profil übernimmt die Tasten exklusiv, damit nicht jeder Tastendruck zusätzlich über die Android-Bedienungshilfe doppelt gemeldet wird.
 
 ## LED: GPIO-Hintergrundbeleuchtung pro Taste
 

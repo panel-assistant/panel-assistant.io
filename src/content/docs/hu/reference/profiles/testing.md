@@ -12,7 +12,7 @@ Az érvényes YAML-fájl még nem igazolt hardverprofil. Az ellenőrzés azt mut
 
 Legyen valaki fizikailag a panelnél, aki látja és meg tudja érinteni, ha a jelölt a képernyő tápellátását, a bemenetek elfogását, a LED-eket, reléket, indítókat, csomagokat vagy emelt jogosultságú hardvert érint. Profilteszt részeként távoli panelt ne indíts újra, ne távolítsd el róla az alkalmazást és ne írj rá firmware-t. Távoli, PIN-kóddal védett panelt ne indíts újra. Az Android fájlalapú titkosítása megakadályozhatja a ha-paneld indulását a zárolás feloldásáig.
 
-Módosítás előkészítése előtt ellenőrizd, hogy az aktív verzió működik, és igazold a helyreállítási célt. A kiadott 1.0-s panelalkalmazásban az önálló <span lang="en">**Profile**</span> (Profil) lapot használd. A kompatibilis Panel Assistant 1.1-es fejlesztői összeállításában nyisd meg az **Összes panel** → **Profilok** menüpontot, válaszd ki a panelt a **Paneleszközök** alatt, majd nyisd meg a **Helyreállítás** részt. Exportáld vagy őrizd meg az aktív verzió és a jelölt pontos YAML-ját. A képernyő viselkedésének tesztelése előtt ellenőrizd, hogy a panel a helyi kezelőfelületen elérhető, és be van állítva egy szokásos irányítópult.
+Módosítás előkészítése előtt ellenőrizd, hogy az aktív verzió működik, és igazold a helyreállítási célt. A kiadott 1.0-s panelalkalmazásban az önálló <span lang="en">**Profile**</span> (Profil) lapot használd. A Panel Assistant 1.1-ben az 1.1-es panelalkalmazással nyisd meg az **Összes panel** → **Profilok** menüpontot, válaszd ki a panelt a **Paneleszközök** alatt, majd nyisd meg a **Helyreállítás** részt. Exportáld vagy őrizd meg az aktív verzió és a jelölt pontos YAML-ját. A képernyő viselkedésének tesztelése előtt ellenőrizd, hogy a panel a helyi kezelőfelületen elérhető, és be van állítva egy szokásos irányítópult.
 
 <a id="staged-test-sequence"></a>
 
@@ -22,9 +22,9 @@ Módosítás előkészítése előtt ellenőrizd, hogy az aktív verzió működ
 
 ### 1. szakasz. Azonosság és illesztés
 
-Kezdd a metaadatokkal, a követelményekkel és a pontos illesztési szabályokkal. Az opcionális hardvert hagyd ki. Az 1.0-s <span lang="en">**Profile**</span> lapon importáld és ellenőrizd a profilt aktiválás nélkül. Az 1.1-es fejlesztői szerkesztőben válaszd ki a célpanelt az **Ellenőrzés ezen a panelen** mezőben, majd válaszd az **Ellenőrzés** műveletet a még nem mentett YAML célpanelen történő ellenőrzéséhez és összehasonlításához. Ellenőrizd, hogy a kívánt eszközazonosítók pontosan illeszkednek, a hasonló, de eltérő eszközök pedig nem, különösen közös Rockchip-referenciamodell esetén. Ha a profilnak tágabb tartalékszabálya is van, adj a csoportjának alacsonyabb ágprioritást, és tesztelj olyan ütközést, amelyben egy másik termék pontos szabályának kell nyernie.
+Kezdd a metaadatokkal, a követelményekkel és a pontos illesztési szabályokkal. Az opcionális hardvert hagyd ki. Az 1.0-s <span lang="en">**Profile**</span> lapon importáld és ellenőrizd a profilt aktiválás nélkül. A Panel Assistant 1.1 szerkesztőjében válaszd ki a célpanelt az **Ellenőrzés ezen a panelen** mezőben, majd válaszd az **Ellenőrzés** műveletet a még nem mentett YAML célpanelen történő ellenőrzéséhez és összehasonlításához. Ellenőrizd, hogy a kívánt eszközazonosítók pontosan illeszkednek, a hasonló, de eltérő eszközök pedig nem, különösen közös Rockchip-referenciamodell esetén. Ha a profilnak tágabb tartalékszabálya is van, adj a csoportjának alacsonyabb ágprioritást, és tesztelj olyan ütközést, amelyben egy másik termék pontos szabályának kell nyernie.
 
-Először ezt a minimális verziót aktiváld. Az 1.0-s változatban ments inaktív helyi verziót aktiválás előtt. A központilag kezelt 1.1-es fejlesztői munkafolyamatban ments önálló profilt, mielőtt a tesztpanelhez rendeled. Egy megosztott profil módosításainak mentése frissítheti az azt követő paneleket. Ellenőrizd, hogy a szolgáltatás visszatér, a kívánt verzió fut, a Generic profil biztonságos képességei tovább működnek és a visszagörgetés visszaállítja az előző verziót. Ellenőrizd a tényleges központi hozzárendelést vagy alapértelmezést, mielőtt arra számítasz, hogy a kezelt panel a helyreállított verzión marad.
+Először ezt a minimális verziót aktiváld. Az 1.0-s változatban ments inaktív helyi verziót aktiválás előtt. A Panel Assistant 1.1 központilag kezelt munkafolyamatában ments önálló profilt, mielőtt a tesztpanelhez rendeled. Egy megosztott profil módosításainak mentése frissítheti az azt követő paneleket. Ellenőrizd, hogy a szolgáltatás visszatér, a kívánt verzió fut, a Generic profil biztonságos képességei tovább működnek és a visszagörgetés visszaállítja az előző verziót. Ellenőrizd a tényleges központi hozzárendelést vagy alapértelmezést, mielőtt arra számítasz, hogy a kezelt panel a helyreállított verzión marad.
 
 <a id="stage-2-standard-android-capabilities"></a>
 
@@ -62,7 +62,7 @@ A rootra vagy segédszolgáltatásra épülő illesztő maradjon a beépített m
 
 Indítsd újra a ha-paneld-t a profilaktiválási folyamatban. A teljes eszköz szokásos újraindítását csak helyszínen felügyelt hardveren teszteld, ahol az egyébként is biztonságos. Ellenőrizd, hogy a kiválasztott verzió újra elindul, az alkalmazás jelzi az elvesztett jogosultságot, és a kezelőfelület működik sikertelen illesztőpróba után is.
 
-Nézd meg egy szándékosan érvénytelen vagy inkompatibilis jelölt előnézetét, és igazold, hogy a normál munkafolyamattal nem aktiválható. Az 1.0-s panel saját ellenőrzési előnézetének sikeresnek kell lennie a <span lang="en">**Save revision**</span> (Verzió mentése) előtt. Az 1.1-es fejlesztői szerkesztőben futtasd az **Ellenőrzés** műveletet a célpanelen mentés vagy hozzárendelés előtt. Fejlesztői tesztkörnyezetben próbáld ki azt is, hogy egy telepített verzió az alaprendszer frissítése után inkompatibilissé válik, és a panel automatikusan visszatér az utolsó ismerten működő verzióra. Ellenőrizd, hogy képességváltozáskor a Home Assistant felderítéséből eltűnnek az elavult entitások, és megjelennek az újak.
+Nézd meg egy szándékosan érvénytelen vagy inkompatibilis jelölt előnézetét, és igazold, hogy a normál munkafolyamattal nem aktiválható. Az 1.0-s panel saját ellenőrzési előnézetének sikeresnek kell lennie a <span lang="en">**Save revision**</span> (Verzió mentése) előtt. A Panel Assistant 1.1 szerkesztőjében futtasd az **Ellenőrzés** műveletet a célpanelen mentés vagy hozzárendelés előtt. Fejlesztői tesztkörnyezetben próbáld ki azt is, hogy egy telepített verzió az alaprendszer frissítése után inkompatibilissé válik, és a panel automatikusan visszatér az utolsó ismerten működő verzióra. Ellenőrizd, hogy képességváltozáskor a Home Assistant felderítéséből eltűnnek az elavult entitások, és megjelennek az újak.
 
 <a id="what-to-record"></a>
 
@@ -114,7 +114,7 @@ Az ellenőrzés a deklarációt és a paramétereket igazolja, nem a fizikai har
 
 ### Az aktiválás függőben marad, és az oldal kapcsolata megszakad
 
-A szolgáltatás újraindulása alatt rövid megszakadás várható. A kiadott 1.0-s <span lang="en">**Profile**</span> lap lekérdezi az állapotot és a katalógust. Kapcsolódj vissza ugyanahhoz a panelhez, és ellenőrizd, hogy a jelölt aktív lett, rövid időre függőben maradt vagy automatikusan visszagördült. Az 1.1-es fejlesztői szerkesztőben újracsatlakozás után nézd meg a jelentett futó verziót. Mentett hozzárendelés önmagában nem igazolja az aktiválást.
+A szolgáltatás újraindulása alatt rövid megszakadás várható. A kiadott 1.0-s <span lang="en">**Profile**</span> lap lekérdezi az állapotot és a katalógust. Kapcsolódj vissza ugyanahhoz a panelhez, és ellenőrizd, hogy a jelölt aktív lett, rövid időre függőben maradt vagy automatikusan visszagördült. A Panel Assistant 1.1 szerkesztőjében újracsatlakozás után nézd meg a jelentett futó verziót. Mentett hozzárendelés önmagában nem igazolja az aktiválást.
 
 <a id="the-candidate-auto-rolled-back"></a>
 
@@ -126,7 +126,7 @@ Hagyd aktívan az utolsó ismerten működő verziót. Központilag kezelt panel
 
 ### Elavult a mentés előnézete vagy az aktiválás
 
-Ha az 1.0-s <span lang="en">**Profile**</span> lapon lejárt az előnézet, ellenőrizd újra a változatlan YAML-t, majd ismételd meg a <span lang="en">**Save revision**</span> műveletet. A panel saját mentése rövid életű, egyszer használható, a pontos YAML-bájtokhoz kötött tokent használ. Ha az aktiválás szerint elavult a katalógusverzió, frissítsd a katalógust, hasonlítsd össze újra az adatokat, majd próbáld újra aktiválni a pontosan megvizsgált verziót. Az 1.1-es fejlesztői szerkesztőben, ha másvalaki már előreléptette a megosztott verziót, töltsd újra és hasonlítsd össze ismét, vagy a **Másolat szerkesztése** művelettel őrizd meg a vázlatot önállóan.
+Ha az 1.0-s <span lang="en">**Profile**</span> lapon lejárt az előnézet, ellenőrizd újra a változatlan YAML-t, majd ismételd meg a <span lang="en">**Save revision**</span> műveletet. A panel saját mentése rövid életű, egyszer használható, a pontos YAML-bájtokhoz kötött tokent használ. Ha az aktiválás szerint elavult a katalógusverzió, frissítsd a katalógust, hasonlítsd össze újra az adatokat, majd próbáld újra aktiválni a pontosan megvizsgált verziót. A Panel Assistant 1.1 szerkesztőjében, ha másvalaki már előreléptette a megosztott verziót, töltsd újra és hasonlítsd össze ismét, vagy a **Másolat szerkesztése** művelettel őrizd meg a vázlatot önállóan.
 
 <a id="the-local-profile-catalogue-is-full"></a>
 

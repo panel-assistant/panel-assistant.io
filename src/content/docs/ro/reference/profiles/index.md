@@ -42,7 +42,7 @@ Ai nevoie de o instalare ha-paneld care acceptă profiluri și de un browser web
 7. Urmează [lista de verificări pentru testare](/ro/reference/profiles/testing/). Asigură-te că cineva se află fizic lângă panou când modifici ecranul, intrările, LED-urile, releele, pachetele sau alte funcții privilegiate. <span lang="en">**Activate**</span> (Activează) cere confirmarea reviziei exacte și repornește aplicația panoului.
 8. După repornire, confirmă revizia activă, funcțiile și entitățile Home Assistant așteptate, apoi testează <span lang="en">**Rollback**</span> (Revino la revizia anterioară). Dacă activarea eșuează, panoul poate reveni la ultima revizie cunoscută ca funcțională.
 
-**Versiunile de dezvoltare Panel Assistant 1.1 cu o aplicație de panou compatibilă:** deschide **Toate panourile** → **Profiluri** în Home Assistant. Aplicația compatibilă 1.1 a panoului afișează instrucțiuni pentru integrările mai vechi în pagina încorporată.
+**Panel Assistant 1.1 cu aplicația de panou 1.1:** deschide **Toate panourile** → **Profiluri** în Home Assistant. Aplicația compatibilă 1.1 a panoului afișează instrucțiuni pentru integrările mai vechi în pagina încorporată.
 
 1. Lipește conținutul YAML în editor. La **Verifică pe**, alege panoul țintă, apoi selectează **Verifică**. Înainte de a salva, consultă rezultatul validării pe panou și comparația. Verificarea nu modifică nici biblioteca, nici panoul în funcțiune.
 2. Selectează **Salvează profilul** pentru a stoca revizia în Home Assistant. Un profil independent nou trebuie atribuit înainte ca un panou să-l folosească. Salvarea unei actualizări a unui profil partajat poate actualiza automat panourile cărora le este atribuit profilul, inclusiv pe cele deconectate, după reconectare.
@@ -56,7 +56,7 @@ Păstrează fișierul YAML exportat ca sursă pe care o poți distribui, împreu
 
 Exemplul [`minimal-community.yaml`](https://github.com/panel-assistant/android/blob/main/docs/profiles/examples/minimal-community.yaml) folosește schema publică a profilurilor. Este material didactic pentru un model fictiv. Oferă un punct de plecare conservator bazat pe Android standard, fără a activa protocoale ale producătorului, căi root sau prin serviciul auxiliar, relee, intrări evdev, pachete de actualizare, stări dorite pentru pachete ori rețete de configurare.
 
-Schimbă ID-ul, proveniența, amprenta exactă, firmware-ul testat și limitările înainte de a verifica profilul pe un panou real. Pentru testare, salvează-l ca revizie inactivă în pagina <span lang="en">**Profile**</span> din versiunea 1.0 sau ca profil independent în editorul **Profiluri** din versiunea de dezvoltare 1.1. O potrivire nu atribuie singură un profil al comunității.
+Schimbă ID-ul, proveniența, amprenta exactă, firmware-ul testat și limitările înainte de a verifica profilul pe un panou real. Pentru testare, salvează-l ca revizie inactivă în pagina <span lang="en">**Profile**</span> din versiunea 1.0 sau ca profil independent în editorul **Profiluri** din Panel Assistant 1.1. O potrivire nu atribuie singură un profil al comunității.
 
 Pentru exemple complete folosite în producție, exportă un profil imuabil inclus în aplicație de pe un panou în funcțiune sau citește [fișierele YAML incluse în aplicație](https://github.com/panel-assistant/android/tree/main/app/src/main/assets/device-profiles). Aceste profiluri folosesc aceeași schemă, dar pot selecta drivere privilegiate compilate și pachete gestionate de nucleu, care nu ar trebui copiate fără dovezi de pe hardware.
 
@@ -141,7 +141,7 @@ Nu recomanda obținerea accesului root pe un dispozitiv livrat fără root doar 
 
 Versiunea conținutului profilului și versiunea schemei documentului au roluri diferite. Mărește versiunea profilului când se schimbă informațiile despre hardware sau comportamentul acestuia. Versiunea schemei se schimbă numai când ha-paneld modifică limbajul documentului.
 
-Înainte de a salva o actualizare, compar-o cu revizia activă și citește raportul de compatibilitate. Pentru un profil partajat în editorul versiunii de dezvoltare 1.1, verifică modificarea înainte de salvare, deoarece panourile cărora le este atribuit pot trece automat la noua revizie. După o actualizare, ha-paneld validează din nou profilurile instalate înainte de a le folosi. Un fișier care necesită un nucleu mai nou, un driver indisponibil sau o schemă viitoare neacceptată nu poate deveni activ.
+Înainte de a salva o actualizare, compar-o cu revizia activă și citește raportul de compatibilitate. Pentru un profil partajat în editorul Panel Assistant 1.1, verifică modificarea înainte de salvare, deoarece panourile cărora le este atribuit pot trece automat la noua revizie. După o actualizare, ha-paneld validează din nou profilurile instalate înainte de a le folosi. Un fișier care necesită un nucleu mai nou, un driver indisponibil sau o schemă viitoare neacceptată nu poate deveni activ.
 
 Tratează ca semnificativă pentru comportament orice modificare a identificării, unui driver privilegiat, unei căi, unei variante de firmware, stării dorite pentru pachete, selecției unei rețete sau a unui pachet de actualizare gestionat de nucleu, chiar dacă diferența din YAML este mică. Repetă etapele de testare relevante și mărește versiunea profilului.
 

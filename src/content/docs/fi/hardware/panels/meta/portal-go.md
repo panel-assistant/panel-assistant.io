@@ -19,7 +19,7 @@ sourceCommit: e0363f58e1f5d1e1ef290e2bc3b240e3a89b015c
 ---
 
 :::note
-**Testaamaton.** Panel Assistantia ei ole vielä käytetty yhdelläkään Portal Go -laitteella, <span lang="en">and the Android codename it reports has not been seen.</span> Paneelisovellus valitsee Meta Portal -malliston yhteisen profiilin vain, jos laite ilmoittaa koodinimekseen `omni` tai `aloha`. Muussa tapauksessa se käyttää Generic-profiilia.
+**Testaamaton.** Panel Assistantia ei ole vielä käytetty yhdelläkään Portal Go -laitteella, eikä projekti ole nähnyt laitteen ilmoittamaa Android-koodinimeä. Panel Assistant 1.1:ssä Portal Go:lla on oma profiili, jonka paneelisovellus valitsee, kun laite ilmoittaa yhteisön selvityksissä mainitun koodinimen `terry`. Profiilia ei ole vielä varmennettu laitteella. Se pitää kameran ja mikrofonin poissa käytöstä, kunnes ne on tarkistettu kyseisellä mallilla. Koska profiili määrittää akun, paneeli tarjoaa Home Assistantille akun varaustason, lataustilan, lämpötilan ja kunnon anturit sekä binäärianturin **Ulkoinen virransyöttö kytketty**.
 :::
 
 Vuoden 2021 Portal Go on kannettava Portal. Sen näyttö on samankokoinen kuin 10 tuuman mallissa (2. sukupolvi), 10,1 tuumaa ja 1280×800. Siinä on 44 Wh:n akku ja lataustelakka. Seinäpaneelina se olisi yleensä telakassa. Tällöin akun kannalta on olennaista, että jatkuvasti päällä oleva paneeli pitää akun täyteen ladattuna. Metan ADB-dokumentaatio kattaa mallin, jonka USB-C-portti on kumisuojuksen takana.

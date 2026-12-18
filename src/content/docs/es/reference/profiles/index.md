@@ -38,7 +38,7 @@ Necesitas una instalación de ha-paneld con perfiles y un navegador. No necesita
 7. Sigue la [lista de pruebas](/es/reference/profiles/testing/). Asegúrate de que haya alguien físicamente presente para los cambios de pantalla, entrada, LED, relé, paquetes u otros comportamientos privilegiados. **Activar** exige confirmar la revisión exacta y reinicia la app del panel.
 8. Tras reiniciar, confirma la revisión activa, las capacidades y las entidades de Home Assistant que esperabas y prueba **Revertir**. Si falla la activación, el panel puede volver a la última revisión que funcionaba.
 
-**Compilaciones de desarrollo de Panel Assistant 1.1 con una app del panel compatible.** En Home Assistant, abre **Todos los paneles** → **Perfiles**. La app del panel compatible con 1.1 muestra indicaciones en la página integrada cuando se usa con integraciones anteriores.
+**Panel Assistant 1.1 con la app del panel 1.1.** En Home Assistant, abre **Todos los paneles** → **Perfiles**. La app del panel compatible con 1.1 muestra indicaciones en la página integrada cuando se usa con integraciones anteriores.
 
 1. Pega el YAML en el editor. Elige el panel de destino en **Comprobar en** y selecciona **Comprobar**. Antes de guardar, revisa la validación y la comparación que devuelve el panel. Esta comprobación deja intactos tanto la biblioteca como el panel en ejecución.
 2. Selecciona **Guardar perfil** para almacenar la revisión en Home Assistant. Hay que asignar un perfil independiente nuevo para que el panel lo use. Guardar una actualización de un perfil compartido puede actualizar automáticamente los paneles que lo tienen asignado, incluso los que estaban desconectados cuando vuelvan a conectarse.
@@ -50,7 +50,7 @@ Conserva el YAML exportado como fuente intercambiable, junto con su procedencia 
 
 [`minimal-community.yaml`](https://github.com/panel-assistant/android/blob/main/docs/profiles/examples/minimal-community.yaml) usa el esquema público de perfiles. Es material didáctico, no una afirmación de que exista ese hardware ficticio. Es un punto de partida conservador con Android estándar que no activa protocolos de fabricante, rutas root/auxiliar, relés, entrada evdev, artefactos de actualización, estados deseados de paquetes ni recetas de aprovisionamiento.
 
-Cambia el ID, la procedencia, la huella exacta, el firmware probado y las limitaciones antes de comprobarlo en un panel real. Para probarlo, guárdalo como revisión inactiva en la página **Perfil** de la versión 1.0 o como perfil independiente en el editor de desarrollo **Perfiles** de la versión 1.1. Una coincidencia por sí sola no asigna un perfil de la comunidad.
+Cambia el ID, la procedencia, la huella exacta, el firmware probado y las limitaciones antes de comprobarlo en un panel real. Para probarlo, guárdalo como revisión inactiva en la página **Perfil** de la versión 1.0 o como perfil independiente en el editor **Perfiles** de Panel Assistant 1.1. Una coincidencia por sí sola no asigna un perfil de la comunidad.
 
 Como ejemplos completos de producción, exporta un perfil incluido e inmutable desde un panel o lee los [YAML incluidos](https://github.com/panel-assistant/android/tree/main/app/src/main/assets/device-profiles). Usan el mismo esquema, pero pueden seleccionar controladores privilegiados compilados y artefactos controlados por el núcleo que no debes copiar sin pruebas de hardware.
 
@@ -121,7 +121,7 @@ No recomiendes rootear un dispositivo suministrado sin root solo para satisfacer
 
 Las versiones del contenido y del esquema resuelven problemas distintos. Incrementa la versión del perfil cuando cambien el conocimiento del hardware o el comportamiento. La del esquema solo cambia cuando ha-paneld cambia el lenguaje documental.
 
-Antes de guardar, compara con la revisión activa y lee el informe de compatibilidad. Si es un perfil compartido en el editor de desarrollo 1.1, comprueba el cambio antes de guardarlo, porque los paneles asignados pueden adoptar la nueva revisión automáticamente. Una actualización de ha-paneld vuelve a validar los perfiles instalados antes de usarlos. Un archivo que requiere un núcleo más reciente, un controlador no disponible o un esquema futuro no admitido no se puede activar.
+Antes de guardar, compara con la revisión activa y lee el informe de compatibilidad. Si es un perfil compartido en el editor de Panel Assistant 1.1, comprueba el cambio antes de guardarlo, porque los paneles asignados pueden adoptar la nueva revisión automáticamente. Una actualización de ha-paneld vuelve a validar los perfiles instalados antes de usarlos. Un archivo que requiere un núcleo más reciente, un controlador no disponible o un esquema futuro no admitido no se puede activar.
 
 Trata un cambio de coincidencias, controlador privilegiado, ruta, variante de firmware, estado deseado de paquetes, receta o artefacto de actualización controlado por el núcleo como significativo para el comportamiento aunque el diff YAML sea pequeño. Repite las pruebas pertinentes e incrementa la versión.
 

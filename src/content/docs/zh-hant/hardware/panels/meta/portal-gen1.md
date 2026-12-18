@@ -23,7 +23,7 @@ sourceCommit: 0e4a4f53bbbf411d2d2bf33d4075cdfe59fa633e
 ---
 
 :::note
-**尚未測試。** 尚無第一代 Portal 執行 Panel Assistant 的測試。擁有者回報兩款型號皆識別為 `aloha`，即 Meta 的 Android 9 平台。面板回報此裝置代號時，內建的 Meta Portal 系列設定檔便可比對。這些型號的安裝與硬體控制仍須測試。[Portal 10 吋（第 2 代）](/zh-hant/hardware/panels/meta/portal-10-gen2/)使用不同平台。
+**尚未測試。** 尚無第一代 Portal 執行 Panel Assistant 的測試。擁有者回報兩款型號皆識別為 `aloha`，即 Meta 的 Android 9 平台。在 Panel Assistant 1.1 中，兩款型號各有一個尚未經實機確認的專用設定檔。當 Android 回報硬體識別碼為 `ohana` 時，面板應用程式會選用 Portal（第 1 代）設定檔。裝置和硬體識別碼皆為 `aloha` 時，則會選用 Portal+（第 1 代）設定檔。若兩者都無法比對，第 1 代 Portal 會使用 Meta Portal 系列設定檔。這些型號的安裝與硬體控制仍須測試。[Portal 10 吋（第 2 代）](/zh-hant/hardware/panels/meta/portal-10-gen2/)使用不同平台。
 :::
 
 Facebook 於 2018 年 10 月同時發表 Portal 與 Portal+，作為首批視訊通話智慧螢幕。兩者於 11 月在美國上市，售價分別為 199 與 349 美元。它們共用相機、麥克風與隱私控制，並執行相同的 Android 基礎 Meta 軟體，但螢幕與音效不同。賣家常將各世代都簡稱為「Portal」，購買前請確認推出年份與螢幕。

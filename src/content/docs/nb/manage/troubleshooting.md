@@ -78,6 +78,10 @@ Hvis noen entiteter vises og andre mangler, skyldes det vanligvis maskinvareprof
 
 De fleste veggpaneler har ingen fysiske volum- eller av/på-knapper. Vanlige råd for Android-gjenoppretting gjelder derfor ikke. [Få i gang et panel som har låst seg](/nb/hardware/guides/rescue-a-stuck-panel/) begynner med elsikkerhet og tiltak som bevarer data, og viser deretter produsentens gjenopprettingsmetode for hvert panel.
 
+## Klokken eller tidssonen på panelet er feil
+
+I Panel Assistant 1.1 med panelapp 1.1 er **Bruk tid og tidssone fra Home Assistant** på som standard. Hvert femte minutt sjekker panelet tiden i Home Assistant over den eksisterende tilkoblingen og korrigerer klokke og tidssone der panelet tillater det. Du får en advarsel hvis klokken går mye feil, eller hvis tidssonen avviker og ikke kan rettes. Androids innstillinger for automatisk tid og en eventuell NTP-server beholdes. Slå av innstillingen for å la Android styre tiden. Hvis klokken går så feil at panelet ikke kan opprette en sikker tilkobling, kan du måtte stille den manuelt.
+
 <a id="something-else"></a>
 
 ## Andre problemer

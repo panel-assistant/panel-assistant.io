@@ -4,7 +4,7 @@ description: Panoramica commentata dei profili pannello con schema 2, con le reg
 sourceCommit: 1969c9acf0faa42c05410c5b96af34f9e6b10eb4
 ---
 
-I profili pannello a runtime sono documenti YAML con uno schema chiuso e versionato. Questa pagina è una panoramica commentata. Il descrittore leggibile da macchina per la scrittura dei profili e il catalogo dei driver sono gestiti dall’app in esecuzione sul pannello. Nell’app del pannello 1.0 rilasciata, usa la pagina autonoma **Profilo**. Con lo stack di sviluppo compatibile di Panel Assistant 1.1, scegli un pannello in **Verifica su** da **Tutti i pannelli** → **Profili**. L’editor usa lo schema di quel pannello e **Verifica** esegue la convalida sul pannello stesso.
+I profili pannello a runtime sono documenti YAML con uno schema chiuso e versionato. Questa pagina è una panoramica commentata. Il descrittore leggibile da macchina per la scrittura dei profili e il catalogo dei driver sono gestiti dall’app in esecuzione sul pannello. Nell’app del pannello 1.0 rilasciata, usa la pagina autonoma **Profilo**. In Panel Assistant 1.1, con l’app del pannello 1.1, scegli un pannello in **Verifica su** da **Tutti i pannelli** → **Profili**. L’editor usa lo schema di quel pannello e **Verifica** esegue la convalida sul pannello stesso.
 
 ## Modello del documento
 

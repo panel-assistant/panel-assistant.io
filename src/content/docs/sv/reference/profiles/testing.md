@@ -12,7 +12,7 @@ En giltig YAML-fil är ännu ingen verifierad hårdvaruprofil. Valideringen visa
 
 Se till att någon på plats kan se och röra panelen när en kandidat påverkar skärmens ström, registrering av inmatning, LED-lampor, reläer, startappar, paket eller privilegierad hårdvara. Starta inte om en fjärrpanel, avinstallera inget från den och installera inte ny fast programvara på den som del av ett profiltest. Starta inte om en fjärrpanel som är PIN-låst. Androids filbaserade kryptering kan hindra ha-paneld från att starta före upplåsning.
 
-Kontrollera att den aktiva revisionen fungerar och verifiera målet för återställning innan du förbereder en ändring. I den utgivna panelappen 1.0 använder du den fristående sidan <span lang="en">**Profile**</span> (profil). I den kompatibla utvecklingsmiljön för Panel Assistant 1.1 öppnar du **Alla paneler** → **Profiler**, väljer panelen under **Panelverktyg** och öppnar sedan **Återställning**. Exportera eller behåll exakt YAML för både den aktiva revisionen och den nya kandidaten. Se till att panelen förblir nåbar via det lokala gränssnittet för hantering och att en vanlig kontrollpanel är konfigurerad innan du testar skärmens beteende.
+Kontrollera att den aktiva revisionen fungerar och verifiera målet för återställning innan du förbereder en ändring. I den utgivna panelappen 1.0 använder du den fristående sidan <span lang="en">**Profile**</span> (profil). I Panel Assistant 1.1 med panelappen 1.1 öppnar du **Alla paneler** → **Profiler**, väljer panelen under **Panelverktyg** och öppnar sedan **Återställning**. Exportera eller behåll exakt YAML för både den aktiva revisionen och den nya kandidaten. Se till att panelen förblir nåbar via det lokala gränssnittet för hantering och att en vanlig kontrollpanel är konfigurerad innan du testar skärmens beteende.
 
 <a id="staged-test-sequence"></a>
 
@@ -22,9 +22,9 @@ Kontrollera att den aktiva revisionen fungerar och verifiera målet för återst
 
 ### Etapp 1: enbart identitet och matchning
 
-Börja med metadata, krav och exakta matchningsregler och lämna valfri hårdvara utanför. På sidan <span lang="en">**Profile**</span> i 1.0 importerar och validerar du utan att aktivera. I redigeraren för utvecklingsversion 1.1 väljer du målpanelen under **Kontrollera på** och väljer **Kontrollera** för att validera och jämföra osparad YAML på panelen. Kontrollera att rätt fingeravtryck matchar och att närliggande varianter inte gör det. Var särskilt noga med paneler som delar referensmodell från Rockchip. Om en profil också har en bred reservregel ger du den gruppen lägre grenprioritet och testar en kollision mellan profiler där en annan produkts exakta regel måste vinna.
+Börja med metadata, krav och exakta matchningsregler och lämna valfri hårdvara utanför. På sidan <span lang="en">**Profile**</span> i 1.0 importerar och validerar du utan att aktivera. I redigeraren i Panel Assistant 1.1 väljer du målpanelen under **Kontrollera på** och väljer **Kontrollera** för att validera och jämföra osparad YAML på panelen. Kontrollera att rätt fingeravtryck matchar och att närliggande varianter inte gör det. Var särskilt noga med paneler som delar referensmodell från Rockchip. Om en profil också har en bred reservregel ger du den gruppen lägre grenprioritet och testar en kollision mellan profiler där en annan produkts exakta regel måste vinna.
 
-Aktivera den här minimala revisionen först. I 1.0 sparar du en inaktiv lokal revision innan du aktiverar den. I det hanterade arbetsflödet för utvecklingsversion 1.1 sparar du en fristående profil innan du tilldelar den till testpanelen. När ändringar i en delad profil sparas kan panelerna som följer den uppdateras. Bekräfta att tjänsten kommer tillbaka, att rätt revision körs, att de säkra funktionerna från Generic fortfarande fungerar och att återställning går tillbaka till den tidigare revisionen. Kontrollera vilken central tilldelning eller vilket standardval som faktiskt gäller innan du förlitar dig på att en hanterad panel stannar på sin återställda revision.
+Aktivera den här minimala revisionen först. I 1.0 sparar du en inaktiv lokal revision innan du aktiverar den. I det hanterade arbetsflödet i Panel Assistant 1.1 sparar du en fristående profil innan du tilldelar den till testpanelen. När ändringar i en delad profil sparas kan panelerna som följer den uppdateras. Bekräfta att tjänsten kommer tillbaka, att rätt revision körs, att de säkra funktionerna från Generic fortfarande fungerar och att återställning går tillbaka till den tidigare revisionen. Kontrollera vilken central tilldelning eller vilket standardval som faktiskt gäller innan du förlitar dig på att en hanterad panel stannar på sin återställda revision.
 
 <a id="stage-2-standard-android-capabilities"></a>
 
@@ -62,7 +62,7 @@ En drivrutin med stöd av root eller hjälptjänsten måste förbli begränsad t
 
 Starta om ha-paneld med arbetsflödet för profilaktivering. Testa därefter en vanlig omstart av enheten endast på hårdvara med någon på plats och bara när omstart i övrigt är säker. Bekräfta att den valda revisionen kommer tillbaka, att förlorad behörighet rapporteras utan att systemet chansar och att gränssnittet för hantering fungerar även efter en misslyckad kontroll av en drivrutin.
 
-Förhandsvisa en avsiktligt ogiltig eller inkompatibel kandidat och kontrollera att den inte kan aktiveras via det normala arbetsflödet. I 1.0 måste den lokala valideringen i förhandsvisningen lyckas före <span lang="en">**Save revision**</span> (spara revision). I redigeraren för utvecklingsversion 1.1 använder du **Kontrollera** på målpanelen före sparande eller tilldelning. Prova i en särskild testmiljö för utveckling att en redan installerad revision blir inkompatibel efter en uppgradering av kärnan. Bekräfta automatisk återgång till den senast fungerande revisionen. Kontrollera att en ändring av funktionerna både tar bort föråldrade entiteter från automatisk upptäckt i Home Assistant och lägger till nya.
+Förhandsvisa en avsiktligt ogiltig eller inkompatibel kandidat och kontrollera att den inte kan aktiveras via det normala arbetsflödet. I 1.0 måste den lokala valideringen i förhandsvisningen lyckas före <span lang="en">**Save revision**</span> (spara revision). I redigeraren i Panel Assistant 1.1 använder du **Kontrollera** på målpanelen före sparande eller tilldelning. Prova i en särskild testmiljö för utveckling att en redan installerad revision blir inkompatibel efter en uppgradering av kärnan. Bekräfta automatisk återgång till den senast fungerande revisionen. Kontrollera att en ändring av funktionerna både tar bort föråldrade entiteter från automatisk upptäckt i Home Assistant och lägger till nya.
 
 <a id="what-to-record"></a>
 
@@ -114,7 +114,7 @@ Valideringen bekräftar deklarationen och parametrarna. Den bekräftar inte den 
 
 ### Aktiveringen väntar och sidan tappar anslutningen
 
-Ett tillfälligt avbrott väntas medan tjänsten startar om. Den utgivna 1.0-sidan <span lang="en">**Profile**</span> frågar regelbundet efter tjänstens status och katalogen. Anslut till samma panel igen och kontrollera om kandidaten blev aktiv, väntade en kort tid eller återställdes automatiskt. I redigeraren för utvecklingsversion 1.1 kontrollerar du vilken version som rapporteras som aktiv efter att panelen anslutit igen. En sparad tilldelning bekräftar inte i sig att profilen aktiverats.
+Ett tillfälligt avbrott väntas medan tjänsten startar om. Den utgivna 1.0-sidan <span lang="en">**Profile**</span> frågar regelbundet efter tjänstens status och katalogen. Anslut till samma panel igen och kontrollera om kandidaten blev aktiv, väntade en kort tid eller återställdes automatiskt. I redigeraren i Panel Assistant 1.1 kontrollerar du vilken version som rapporteras som aktiv efter att panelen anslutit igen. En sparad tilldelning bekräftar inte i sig att profilen aktiverats.
 
 <a id="the-candidate-auto-rolled-back"></a>
 
@@ -126,7 +126,7 @@ Behåll den senast fungerande revisionen aktiv. På en centralt hanterad panel k
 
 ### Förhandsvisningen vid sparande eller aktiveringen är inaktuell
 
-På 1.0-sidan <span lang="en">**Profile**</span> validerar du samma oförändrade YAML igen om förhandsvisningen blivit inaktuell och försöker sedan med <span lang="en">**Save revision**</span> på nytt. Det lokala sparandet använder en kortlivad engångstoken som binds till YAML-filens exakta byte. Om aktiveringen rapporterar en inaktuell katalogrevision läser du in katalogen igen, jämför på nytt och försöker aktivera exakt den revision som du granskade. I redigeraren för utvecklingsversion 1.1 behöver du läsa in och jämföra igen om någon annan redan har uppdaterat den delade revisionen, eller välja **Redigera en kopia** för att behålla ett fristående utkast.
+På 1.0-sidan <span lang="en">**Profile**</span> validerar du samma oförändrade YAML igen om förhandsvisningen blivit inaktuell och försöker sedan med <span lang="en">**Save revision**</span> på nytt. Det lokala sparandet använder en kortlivad engångstoken som binds till YAML-filens exakta byte. Om aktiveringen rapporterar en inaktuell katalogrevision läser du in katalogen igen, jämför på nytt och försöker aktivera exakt den revision som du granskade. I redigeraren i Panel Assistant 1.1 behöver du läsa in och jämföra igen om någon annan redan har uppdaterat den delade revisionen, eller välja **Redigera en kopia** för att behålla ett fristående utkast.
 
 <a id="the-local-profile-catalogue-is-full"></a>
 

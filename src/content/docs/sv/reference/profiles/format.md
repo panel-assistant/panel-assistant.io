@@ -4,7 +4,7 @@ description: En kommenterad översikt över panelprofiler enligt schema 2 och pa
 sourceCommit: faf4749b709b6d8fed83947ab1c421315c48c77d
 ---
 
-Panelprofiler som läses in vid körning är YAML-dokument med ett slutet, versionshanterat schema. Den här sidan ger en kommenterad översikt. Den panelapp som körs tillhandahåller den maskinläsbara beskrivningen för profilredigering och katalogen över drivrutiner. I den utgivna panelappen 1.0 använder du den fristående sidan <span lang="en">**Profile**</span> (profil). Med den kompatibla utvecklingsmiljön för Panel Assistant 1.1 väljer du en panel under **Kontrollera på** i **Alla paneler** → **Profiler**. Redigeraren använder den panelens schema och **Kontrollera** validerar på panelen.
+Panelprofiler som läses in vid körning är YAML-dokument med ett slutet, versionshanterat schema. Den här sidan ger en kommenterad översikt. Den panelapp som körs tillhandahåller den maskinläsbara beskrivningen för profilredigering och katalogen över drivrutiner. I den utgivna panelappen 1.0 använder du den fristående sidan <span lang="en">**Profile**</span> (profil). I Panel Assistant 1.1 med panelappen 1.1 väljer du en panel under **Kontrollera på** i **Alla paneler** → **Profiler**. Redigeraren använder den panelens schema och **Kontrollera** validerar på panelen.
 
 <a id="document-model"></a>
 

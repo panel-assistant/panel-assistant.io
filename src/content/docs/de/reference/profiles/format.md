@@ -4,7 +4,7 @@ description: Kommentierter Überblick über Schema-2-Panelprofile mit den Validi
 sourceCommit: 1969c9acf0faa42c05410c5b96af34f9e6b10eb4
 ---
 
-Panelprofile zur Laufzeit sind YAML-Dokumente mit einem geschlossenen, versionierten Schema. Diese Seite bietet einen kommentierten Überblick. Die laufende Panel-App stellt die maschinenlesbare Schemabeschreibung für den Editor und den Treiberkatalog bereit. Verwende in der veröffentlichten Panel-App 1.0 die eigenständige Seite **Profil**. Wähle im kompatiblen Entwicklungsstand von Panel Assistant 1.1 unter **Alle Panels** → **Profile** bei **Prüfen auf** ein Panel. Der Editor verwendet das Schema dieses Panels, und **Prüfen** validiert das YAML auf diesem Panel.
+Panelprofile zur Laufzeit sind YAML-Dokumente mit einem geschlossenen, versionierten Schema. Diese Seite bietet einen kommentierten Überblick. Die laufende Panel-App stellt die maschinenlesbare Schemabeschreibung für den Editor und den Treiberkatalog bereit. Verwende in der veröffentlichten Panel-App 1.0 die eigenständige Seite **Profil**. Wähle in Panel Assistant 1.1 mit der Panel-App 1.1 unter **Alle Panels** → **Profile** bei **Prüfen auf** ein Panel. Der Editor verwendet das Schema dieses Panels, und **Prüfen** validiert das YAML auf diesem Panel.
 
 ## Dokumentmodell
 

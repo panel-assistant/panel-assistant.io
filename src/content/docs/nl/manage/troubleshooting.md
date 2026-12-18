@@ -61,6 +61,10 @@ Verschijnen sommige entiteiten wel en andere niet, dan ligt dit meestal aan het 
 
 De meeste wandpanelen hebben geen fysieke volume- of aan-uitknoppen. De gebruikelijke Android-herstelstappen werken daardoor niet. [Een vastgelopen paneel herstellen](/nl/hardware/guides/rescue-a-stuck-panel/) begint met elektrische veiligheid en oplossingen zonder gegevensverlies en beschrijft daarna per paneel de herstelprocedure van de fabrikant.
 
+## De klok of tijdzone van het paneel klopt niet
+
+In Panel Assistant 1.1 met versie 1.1 van de paneel-app staat **Tijd en tijdzone van Home Assistant gebruiken** standaard aan. Het paneel controleert elke vijf minuten de tijd van Home Assistant via de bestaande verbinding en neemt wijzigingen van tijd en tijdzone over voor zover het paneel dat toestaat. Kan het paneel een grote tijdsafwijking of een afwijkende tijdzone niet corrigeren, dan verschijnt er een waarschuwing. De Android-instellingen voor automatische tijd en een eventueel ingestelde NTP-server blijven behouden. Zet de optie uit om Android de tijd te laten bijhouden. Als de klok zo ver afwijkt dat het paneel geen beveiligde verbinding kan maken, moet je de tijd mogelijk handmatig corrigeren.
+
 ## Iets anders
 
 Staat het antwoord niet op deze site of in de gekoppelde referentiedocumentatie, vraag dan in de [integratie-issues](https://github.com/panel-assistant/ha-integration/issues) of, voor de paneel-app zelf, de [ha-paneld-issues](https://github.com/panel-assistant/android/issues). Vermeld het paneelmodel, de versie op de apparaatpagina en de gedownloade diagnostiek, want elk antwoord begint met die drie. De diagnostiek is al ontdaan van gevoelige gegevens, maar lees haar voordat je haar openbaar plaatst en verwijder overgebleven gegevens die je paneel, netwerk of Home Assistant-installatie identificeren.

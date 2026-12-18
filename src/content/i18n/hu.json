@@ -115,6 +115,7 @@
   "sidebar.overview": "Áttekintés",
   "sidebar.profiles_overview": "Áttekintés",
   "sidebar.firmware_overview": "Áttekintés",
+  "sidebar.submit_firmware": "Firmware-mentés beküldése",
   "sidebar.third_party_tools": "Külső fejlesztők eszközei",
   "sidebar.wall_display_original": "Wall Display (eredeti)",
   "sidebar.release_notes": "Kiadási megjegyzések",

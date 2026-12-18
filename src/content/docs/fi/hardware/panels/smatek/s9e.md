@@ -120,7 +120,7 @@ echo 1 > /sys/class/st_relay/relay1
 
 ## Painikkeet: `F1`–`F4` root-apuohjelman kautta
 
-Paneelisovelluksen 1.0.8 ja kehityssovelluksen 1.1 mukana tulevalla kokeellisella S9E-profiililla root-apuohjelma lukee neljä painiketta evdevin kautta. Home Assistant vastaanottaa tapahtumat `KEYCODE_F1`–`KEYCODE_F4` entiteetissä `event.<panel>_button` sekä vastaavan `_RELEASED`-tapahtuman kunkin painikkeen vapautuessa. Profiili kaappaa painikkeet estääkseen jokaisen painalluksen kaksinkertaisen raportoinnin Androidin esteettömyyspalvelun kautta.
+Paneelisovelluksen versiosta 1.0.8 alkaen mukana tulevalla kokeellisella S9E-profiililla root-apuohjelma lukee neljä painiketta evdevin kautta. Home Assistant vastaanottaa tapahtumat `KEYCODE_F1`–`KEYCODE_F4` entiteetissä `event.<panel>_button` sekä vastaavan `_RELEASED`-tapahtuman kunkin painikkeen vapautuessa. Profiili kaappaa painikkeet estääkseen jokaisen painalluksen kaksinkertaisen raportoinnin Androidin esteettömyyspalvelun kautta.
 
 <a id="led-per-button-gpio-backlight"></a>
 

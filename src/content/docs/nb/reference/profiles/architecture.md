@@ -41,7 +41,7 @@ Rekkefølgen i trinn 4 gjør at klienten får vite resultatet. HTTP-svaret komme
 
 Panelappen holder lokal administrasjon tilgjengelig ved profilfeil. Når ingen installert panelspesifikk profil kan brukes, velger ha-paneld normalt den medfølgende reserveprofilen `generic.yaml`. Hvis også denne filen mangler eller er skadet, holder et nødoppsett uten maskinvarefunksjoner lokal administrasjon tilgjengelig.
 
-I den kompatible utviklingsversjonen av Panel Assistant 1.1 ligger det administrerte profilbiblioteket i Home Assistant. **Kontroller** forhåndsviser ulagret YAML på et valgt panel. **Lagre profil** lagrer en revisjon i biblioteket og kan oppdatere revisjonen paneler som er tilordnet profilen, følger. En overstyring for ett panel går foran en delt standard for paneltypen. Leveringen går fortsatt gjennom panelets validering og aktivering ved omstart. **Gjenoppretting** ligger adskilt fra biblioteket. En sentral tilordning eller standardregel kan overstyre eller hindre en gjenopprettingshandling.
+I Panel Assistant 1.1 med panelapp 1.1 ligger det administrerte profilbiblioteket i Home Assistant. **Kontroller** forhåndsviser ulagret YAML på et valgt panel. **Lagre profil** lagrer en revisjon i biblioteket og kan oppdatere revisjonen paneler som er tilordnet profilen, følger. En overstyring for ett panel går foran en delt standard for paneltypen. Leveringen går fortsatt gjennom panelets validering og aktivering ved omstart. **Gjenoppretting** ligger adskilt fra biblioteket. En sentral tilordning eller standardregel kan overstyre eller hindre en gjenopprettingshandling.
 
 <a id="sources-and-immutability"></a>
 
@@ -98,7 +98,7 @@ Utkastet inneholder bevisst verdier som markerer hva som er ukjent eller gjenst�
 
 ## Skjema og kompatibilitet
 
-Beskrivelsen av profilskjemaet og driverkatalogen er kontrakter med definerte typer som den kjørende appen forvalter og bruker til validering. Opplysningene vises på den frittstående <span lang="en">**Profile**</span>-siden i 1.0. I profilredigeringen i utviklingsversjonen av 1.1 leverer det valgte panelet skjemaet sitt og validerer YAML-koden. Vanlige ukjente felt gir valideringsfeil, påkrevde driver- og oppskrifts-ID-er må finnes i den kjørende kjernen, og bare skjema 2 godtas. Lagrede panelrevisjoner med skjema 1 kan fremdeles identifiseres, eksporteres og slettes, men de kan verken aktiveres eller brukes til tilbakerulling.
+Beskrivelsen av profilskjemaet og driverkatalogen er kontrakter med definerte typer som den kjørende appen forvalter og bruker til validering. Opplysningene vises på den frittstående <span lang="en">**Profile**</span>-siden i 1.0. I profilredigeringen i Panel Assistant 1.1 leverer det valgte panelet skjemaet sitt og validerer YAML-koden. Vanlige ukjente felt gir valideringsfeil, påkrevde driver- og oppskrifts-ID-er må finnes i den kjørende kjernen, og bare skjema 2 godtas. Lagrede panelrevisjoner med skjema 1 kan fremdeles identifiseres, eksporteres og slettes, men de kan verken aktiveres eller brukes til tilbakerulling.
 
 Profilens innholdsversjon er uavhengig av dokumentskjemaet. Installerte profiler valideres på nytt etter en appoppdatering. En inkompatibel lokal revisjon kan ikke erstatte en fungerende aktiv profil.
 

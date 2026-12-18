@@ -30,6 +30,8 @@ Indeks zawiera tylko znalezione kompilacje. Brak wpisu nie rozstrzyga, czy produ
 
 Przed zmianą firmware dowolnego panelu przeczytaj przewodnik [Tworzenie kopii zapasowej i przywracanie firmware](/pl/hardware/guides/firmware-backup-and-restore/).
 
+Aby pomóc dodać obsługę panelu, którego jeszcze nie uwzględniono, skorzystaj z przewodnika [Prześlij zrzut firmware](/pl/hardware/firmware/submit/). Dowiesz się, jak zebrać przez ADB zrzut w trybie tylko do odczytu, z zamaskowanymi identyfikatorami, i jak go udostępnić.
+
 <span id="firmware-updates-and-capabilities"></span>
 
 ## Aktualizacje firmware i funkcje

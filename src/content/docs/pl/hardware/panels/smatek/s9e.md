@@ -114,7 +114,7 @@ echo 1 > /sys/class/st_relay/relay1
 
 ## Przyciski: od `F1` do `F4` przez pomocnika root
 
-Z dołączonym eksperymentalnym profilem S9E w aplikacji panelu 1.0.8 i aplikacji rozwojowej 1.1 pomocnik root odczytuje cztery klawisze przez evdev. Home Assistant otrzymuje `KEYCODE_F1` do `KEYCODE_F4` w `event.<panel>_button`, wraz z odpowiednim zdarzeniem `_RELEASED` przy zwolnieniu każdego klawisza. Profil przechwytuje klawisze na wyłączność, aby uniknąć dwukrotnego zgłaszania każdego naciśnięcia przez ułatwienia dostępu Androida.
+Od wersji 1.0.8 aplikacji panelu z dołączonym eksperymentalnym profilem S9E pomocnik root odczytuje cztery klawisze przez evdev. Home Assistant otrzymuje `KEYCODE_F1` do `KEYCODE_F4` w `event.<panel>_button`, wraz z odpowiednim zdarzeniem `_RELEASED` przy zwolnieniu każdego klawisza. Profil przechwytuje klawisze na wyłączność, aby uniknąć dwukrotnego zgłaszania każdego naciśnięcia przez ułatwienia dostępu Androida.
 
 ## LED: podświetlenie GPIO każdego przycisku
 

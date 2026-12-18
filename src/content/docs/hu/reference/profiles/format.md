@@ -4,7 +4,7 @@ description: A 2-es sémájú panelprofilok magyarázatos áttekintése a panela
 sourceCommit: faf4749b709b6d8fed83947ab1c421315c48c77d
 ---
 
-A futásidejű panelprofilok zárt, verziózott sémájú YAML-dokumentumok. Ez az oldal magyarázatokkal mutatja be a formátumot. A géppel olvasható szerkesztési leírót és az illesztőprogramok katalógusát a futó panelalkalmazás szolgáltatja. A panelalkalmazás kiadott 1.0-s verziójában használd a különálló <span lang="en">**Profile**</span> (Profil) oldalt. A kompatibilis Panel Assistant 1.1-es fejlesztői rendszerben válassz panelt az **Összes panel** → **Profilok** oldalon az **Ellenőrzés ezen a panelen** mezőben. A szerkesztő annak a panelnek a sémáját használja, az **Ellenőrzés** pedig azon a panelen ellenőrzi a profilt.
+A futásidejű panelprofilok zárt, verziózott sémájú YAML-dokumentumok. Ez az oldal magyarázatokkal mutatja be a formátumot. A géppel olvasható szerkesztési leírót és az illesztőprogramok katalógusát a futó panelalkalmazás szolgáltatja. A panelalkalmazás kiadott 1.0-s verziójában használd a különálló <span lang="en">**Profile**</span> (Profil) oldalt. A Panel Assistant 1.1-ben az 1.1-es panelalkalmazással válassz panelt az **Összes panel** → **Profilok** oldalon az **Ellenőrzés ezen a panelen** mezőben. A szerkesztő annak a panelnek a sémáját használja, az **Ellenőrzés** pedig azon a panelen ellenőrzi a profilt.
 
 <a id="document-model"></a>
 

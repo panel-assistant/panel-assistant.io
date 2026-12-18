@@ -83,7 +83,7 @@ Automatisk inlärning kan inte fastställa alla beroenden som ett anpassat kort 
 
 Om tidigare observationer eller manuella val inte längre stämmer för kontrollpanelen, välj **Rensa inlärda data** (**<span lang="en">Reset learned data</span>** i version 1.0.7) på sidan **Entiteter**. När du bekräftar rensas uppgifterna om vilka entiteter kontrollpanelen använder, vilka som har fästs eller uteslutits och vilka säkerhetskontroller du valt att ignorera. Det aktiva filtret som redan fungerar behålls och en ny genomsökning startar. Filtret finns kvar som reserv medan förslaget byggs om.
 
-I utvecklingsversioner av Panel Assistant-integrationen 1.1 som har **Alla paneler → Entitetsfilter** kan du granska vad som hittats på kontrollpanelen och spara val på servern. Att spara ett val där ändrar inte något aktivt filter på panelen.
+I Panel Assistant 1.1 kan du använda **Alla paneler → Entitetsfilter** för att granska vad som hittats på kontrollpanelen och spara val på servern. Att spara ett val där ändrar inte något aktivt filter på panelen.
 
 <a id="2-lighten-the-dashboard-itself"></a>
 

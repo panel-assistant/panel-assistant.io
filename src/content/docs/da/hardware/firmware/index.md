@@ -9,6 +9,8 @@ sourceCommit: d065bdd77558dea8c6c28cb09dddd98e83118cf7
 
 Producenter af vægpaneler offentliggør næsten intet om deres firmware. Downloadadresser er ikke offentligt oplistet, ændres uden varsel og forsvinder, når en nyere udgave kommer, og udgivelsesnoter mangler ofte. Firmwareindekset registrerer det, der er fundet, så et kendt build stadig kan findes, verificeres og, hvor det er arkiveret, gendannes, efter at producenten har fjernet det.
 
+Vil du hjælpe med at tilføje understøttelse af et panel, der endnu ikke er dækket, kan du følge [guiden til at indsende et firmwaredump](/da/hardware/firmware/submit/) og indsamle og dele et ADB-dump i skrivebeskyttet tilstand med personlige identifikatorer fjernet som beskrevet i guiden.
+
 <a id="what-the-index-records"></a>
 
 ## Hvad indekset registrerer

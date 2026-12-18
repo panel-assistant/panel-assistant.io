@@ -72,7 +72,7 @@ Raaoista Linuxin syötetapahtumista ei voi päätellä, toimittaako Android sama
 
 Androidin anturipalvelu luettelee tavallisen valoanturin ja herättävän lähestymisanturin, jotka eivät vaadi käyttöoikeuksia. Omistajan tallenteessa näkyy aktiivisia valolukemia, mutta se ei osoita kalibroituja lähestymislukemia eikä herätyksen toimintaa. X2i:n anturin raakalukemat sisältävää tiedostoa `/sys/class/st_psensor/psensor_value` ei ollut tällä XL:llä.
 
-Diagnostiikkaviennissä näkyy myös `/sys/class/strelay/relay1`. Tiedoston näkyminen ei osoita, että tavallinen sovellus voi kirjoittaa siihen tai että kirjoitus kytkee XL:n relettä. X2i:llä mitattu toimiva releen ohjaustapa ilman korotettuja oikeuksia koskee nimenomaan sen laitteistoa ja laiteohjelmistoa.
+Diagnostiikkaviennissä näkyy myös `/sys/class/strelay/relay1`. Panel Assistant 1.1:ssä XL:n profiili tarjoaa yhden releen ohjauksen tiedoston kautta käänteisellä napaisuudella. Rele kytkeytyy päälle kirjoittamalla `0`. Rele tulee näkyviin vain, jos paneelisovellus voi lukea tiedostoa ja kirjoittaa siihen ilman root-oikeuksia. Releliittimet eivät toimi, kun paneeli saa virtansa USB:stä. Tiedoston vaikutusta releeseen ei ole vielä varmennettu XL:llä. X2i:llä mitattu releen ohjaustapa ilman korotettuja oikeuksia koskee sen omaa laitteistoa ja laiteohjelmistoa.
 
 Omistaja selvitti alkuperäisen ilmoituksen korkeasta suoritinkuormasta. Kojelauta näytti neljää kameraa. Tyhjällä kojelaudalla neljän ytimen yhteenlaskettu joutokäyntiosuus palautui noin tasolle **360 % kaikkiaan 400 %:sta**. Raportti ei osoita Panel Assistantin suoritinkuormaan liittyvää vikaa.
 

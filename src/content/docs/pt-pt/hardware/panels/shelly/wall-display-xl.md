@@ -73,7 +73,7 @@ Os eventos de entrada brutos do Linux não provam que o Android entregue as mesm
 
 O serviço de sensores do Android indica um sensor de luz normal e um sensor de proximidade com ativação, ambos sem necessidade de permissões. O registo do proprietário mostra leituras de luz em funcionamento. As leituras calibradas de proximidade e o comportamento da ativação ainda estão por verificar. Não foi encontrado neste XL o ficheiro de dados brutos do sensor do X2i, `/sys/class/st_psensor/psensor_value`.
 
-A exportação de diagnóstico também indica `/sys/class/strelay/relay1`. A presença deste ficheiro não demonstra que uma aplicação normal tenha permissão para escrever nele ou que a escrita comute o relé do XL. A via sem privilégios que funcionou nos testes com o X2i é específica do hardware e do firmware desse modelo.
+A exportação de diagnóstico também indica `/sys/class/strelay/relay1`. No Panel Assistant 1.1, o perfil do XL disponibiliza o único relé através desse ficheiro, com polaridade invertida (escrever `0` liga o relé). O relé só aparece quando a aplicação do painel consegue ler e escrever no ficheiro sem acesso root. Os terminais do relé ficam inativos quando o painel recebe alimentação por USB. Ainda não foi confirmado num XL que o ficheiro comute o relé. O método sem privilégios medido no X2i é específico do hardware e do firmware desse modelo.
 
 O proprietário resolveu o problema inicial de utilização elevada do CPU. O painel de controlo estava a apresentar quatro câmaras. Com um painel de controlo vazio, o tempo em repouso voltou a cerca de **360% de um total de 400%**, somando os quatro núcleos. O relato não demonstra um defeito de utilização do CPU no Panel Assistant.
 

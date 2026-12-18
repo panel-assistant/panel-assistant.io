@@ -4,7 +4,7 @@ description: Prezentarea comentată a profilurilor de panou cu schema 2 și a re
 sourceCommit: faf4749b709b6d8fed83947ab1c421315c48c77d
 ---
 
-Profilurile de panou încărcate în timpul funcționării sunt documente YAML cu schemă închisă și versionată. Această pagină prezintă formatul și explică regulile lui. Aplicația în execuție furnizează descriptorul de editare în format prelucrabil automat și catalogul de drivere. În versiunea publicată 1.0, folosește pagina separată <span lang="en">**Profile**</span> (Profil). Cu versiunile de dezvoltare Panel Assistant 1.1 compatibile, alege un panou la **Verifică pe**, în **Toate panourile** → **Profiluri**. Editorul folosește schema acelui panou, iar **Verifică** validează profilul pe el.
+Profilurile de panou încărcate în timpul funcționării sunt documente YAML cu schemă închisă și versionată. Această pagină prezintă formatul și explică regulile lui. Aplicația în execuție furnizează descriptorul de editare în format prelucrabil automat și catalogul de drivere. În versiunea publicată 1.0, folosește pagina separată <span lang="en">**Profile**</span> (Profil). În Panel Assistant 1.1, cu aplicația de panou 1.1, alege un panou la **Verifică pe**, în **Toate panourile** → **Profiluri**. Editorul folosește schema acelui panou, iar **Verifică** validează profilul pe el.
 
 <a id="document-model"></a>
 

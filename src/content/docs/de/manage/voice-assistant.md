@@ -27,7 +27,7 @@ Das Panel enthält vier Aktivierungswörter: **Okay Nabu**, **Hey Jarvis**, **He
 
 Du kannst die aktiven Aktivierungswörter auch direkt in Home Assistant ändern: Die Einstellungen der Assist-Entität unter **Einstellungen > Sprachassistenten** oder auf der Geräteseite des Panels zeigen dieselbe Liste und schreiben Änderungen auf das Panel zurück. Welche Pipeline jedes Aktivierungswort verwendet, legst du auf der Seite „Konfiguration“ des Panels fest.
 
-Die Erkennung des Aktivierungsworts läuft auf dem Panel selbst, weder in der Cloud noch auf deinem Home Assistant-Server. Das Panel sendet erst Audio an Home Assistant, wenn es ein Aktivierungswort hört, und nur so lange, wie die Spracherkennung deinen Befehl noch empfängt. Es hört mit der Übertragung auf, sobald Home Assistant das Ende des Befehls meldet.
+Die Erkennung des Aktivierungsworts läuft auf dem Panel selbst, weder in der Cloud noch auf deinem Home Assistant-Server. Das Panel sendet erst Audio an Home Assistant, wenn es ein Aktivierungswort hört, und nur so lange, wie die Spracherkennung deinen Befehl noch empfängt. Es hört mit der Übertragung auf, sobald Home Assistant das Ende des Befehls meldet. Solange **Aufnahmen vor der Aktivierung speichern** eingeschaltet ist, sendet das Panel zusätzlich die 3 Sekunden vor jeder Aktivierung, die eine Konversation startet. So kannst du hören, worauf das Panel reagiert hat. Siehe [Aufnahmen vor der Aktivierung](#aufnahmen-vor-der-aktivierung).
 
 Du möchtest ein Aktivierungswort, das nicht in dieser Liste steht? Siehe [Eigene Aktivierungswörter](/de/manage/custom-wake-words/).
 
@@ -37,9 +37,15 @@ Ein kurzer Signalton und eine Welle markieren den Moment, in dem das Panel ein A
 
 Wenn der Konversationsagent der Pipeline eine Rückfrage stellt, beginnt das Panel selbstständig wieder zuzuhören, ohne dass du das Aktivierungswort wiederholen musst.
 
+Wenn Home Assistant die gesprochene Antwort streamt, kann das Panel mit Panel Assistant 1.1 schon beim Eintreffen der ersten Audiodaten zu sprechen beginnen. Stellt der Agent eine Rückfrage, hört das Panel nach der vollständigen Wiedergabe wieder zu.
+
 ## Durchsagen und eine Konversation starten
 
-Wenn der Sprachassistent eingeschaltet ist, spricht `assist_satellite.announce` eine Nachricht aus einer beliebigen Automatisierung oder einem Skript auf dem Panel, optional mit einem kurzen Signalton davor. `assist_satellite.start_conversation` spricht eine Aufforderung und lauscht anschließend auf die Antwort. Home Assistant erlaubt dies nur mit einem Konversationsagenten, der das eigenständige Starten einer Konversation unterstützt. Der integrierte Home Assistant-Agent unterstützt das nicht. Beide Dienste benötigen den eingeschalteten Sprachassistenten. Eine einfachere REST-Alternative für Panels ohne Mikrofon findest du unter [Text-to-Speech](/de/manage/text-to-speech/#eine-ankündigung-bei-eingeschaltetem-sprachassistenten-wiedergeben).
+Wenn der Sprachassistent eingeschaltet ist, spricht `assist_satellite.announce` eine Nachricht aus einer beliebigen Automatisierung oder einem Skript auf dem Panel, optional mit einem kurzen Signalton davor. `assist_satellite.start_conversation` spricht eine Aufforderung und lauscht anschließend auf die Antwort. Home Assistant erlaubt dies nur mit einem Konversationsagenten, der das eigenständige Starten einer Konversation unterstützt. Der integrierte Home Assistant-Agent unterstützt das nicht. Beide Dienste benötigen den eingeschalteten Sprachassistenten. Auf einem Panel ohne Mikrofon oder mit ausgeschaltetem Sprachassistenten kannst du über den Mediaplayer des Panels eine beliebige Text-to-Speech-Stimme verwenden. Siehe [Text-to-Speech](/de/manage/text-to-speech/#eine-text-to-speech-stimme-verwenden).
+
+## Andere Mediaplayer im Raum
+
+In Panel Assistant 1.1 gibt es in den Optionen des Panels in Home Assistant den Schritt **Sprachassistent**. Dort ist **Andere Mediaplayer in diesem Bereich leiser stellen, während das Panel zuhört** standardmäßig eingeschaltet. Bei einer Konversation werden gerade wiedergebende Mediaplayer im Bereich des Panels leiser gestellt oder stummgeschaltet, unabhängig von ihrer Integration. Danach wird der vorherige Zustand wiederhergestellt. Das übernimmt nur das Panel, das bei der Erkennung des Aktivierungsworts ausgewählt wurde.
 
 ## Mehrere Assistenten in einem Raum
 
@@ -49,7 +55,7 @@ Wenn zwei Geräte innerhalb von zwei Sekunden dasselbe Aktivierungswort an Assis
 
 ## Die Assist-Schaltfläche von Home Assistant im Dashboard
 
-Ab App-Version 1.1.0 kannst du über die Assist-Schaltfläche von Home Assistant den Sprachassistenten des Panels starten. Das funktioniert über HTTP oder HTTPS, wenn **Sprachassistent** eingeschaltet ist und das Mikrofon genutzt werden kann. Bietet das Panel kein natives Assist an, öffnet Home Assistant seinen eigenen Assist-Dialog.
+Ab Version 1.1 der Panel-App kannst du über die Assist-Schaltfläche von Home Assistant den Sprachassistenten des Panels starten. Das funktioniert über HTTP oder HTTPS, wenn **Sprachassistent** eingeschaltet ist und das Mikrofon genutzt werden kann. Bietet das Panel kein natives Assist an, öffnet Home Assistant seinen eigenen Assist-Dialog.
 
 Für Aufnahmen im Browser muss Home Assistant über HTTPS geladen werden. Nur Seiten mit demselben Ursprung (Origin) wie Home Assistant können das Mikrofon nutzen. Seiten mit einem anderen Ursprung können auch dann nicht aufnehmen, wenn sie im Dashboard eingebettet sind. Während eine Seite aufnimmt, pausiert die Erkennung des Aktivierungsworts. Nach Ende der Aufnahme wird die Erkennung fortgesetzt.
 
@@ -62,6 +68,18 @@ Die Karte „Sprachassistent“ bietet neben der Aktivierungswortliste einige we
 - **Aktivierungsempfindlichkeit:** Niedrig, Normal oder Hoch. „Hoch“ senkt den Schwellenwert des Aktivierungswortmodells. Das Panel reagiert dadurch leichter, aber auch eher auf eine falsche Übereinstimmung. „Niedrig“ verlangt vor der Aktivierung eine deutlichere Übereinstimmung.
 - **Mikrofonverstärkung (dB):** Verstärkt nur das Audio, das zur Transkription an Home Assistant gesendet wird, niemals das Audio, das der Aktivierungswort-Erkenner selbst analysiert. Erhöhe sie, wenn das Aktivierungswort zuverlässig auslöst, aber aus der Entfernung gesprochene Befehle überhört oder falsch verstanden werden.
 - **Audioquelle:** Die Android-Audioquelle für die Mikrofonaufnahme. Belasse den Standard (`voice_recognition`), sofern du keine andere Anweisung erhalten hast.
+
+Panel Assistant 1.1 und die Panel-App 1.1 ergänzen diese Einstellungen auf der Karte **Sprachassistent**:
+
+- **Mikrofon stummschalten** unterbindet sämtliche Mikrofoneingaben auf dem Panel, darunter das Aktivierungswort, Assist, den Raumton der Kamera und den Mikrofonzugriff von Dashboardseiten. Ein Anruf im Dashboard, etwa über eine Gegensprechkarte, bleibt verbunden, überträgt aber nur Stille. Android kann das Mikrofon deshalb weiterhin als aktiv anzeigen. Am Gerät des Panels in Home Assistant gibt es dafür auch einen Schalter, den du in Automatisierungen verwenden kannst. Die Android-eigene Mikrofonstummschaltung ist davon unabhängig, sofern das Panel sie anbietet.
+- **Raumgeräuschsensor** (standardmäßig aus) meldet den Geräuschpegel als Sensor „Raumgeräuschpegel“ an Home Assistant, in Dezibel über dem Ruhepegel des Panels. Das Panel überträgt nur den Messwert. Es zeichnet keinen Ton auf und sendet keinen. Auch bei ausgeschaltetem Sprachassistenten aktiviert diese Einstellung das Mikrofon für die Messung.
+- **Adaptive Sprachlautstärke** (standardmäßig aus) nutzt den Messwert des Raumgeräuschsensors, um Antworten und Durchsagen in einem ruhigen Raum leiser und in einem lauten Raum bis zur eingestellten Panel-Lautstärke wiederzugeben. Dazu muss der Raumgeräuschsensor eingeschaltet sein. Musik und andere Medien bleiben auf der Panel-Lautstärke. Mit **Adaptive Lautstärke in einem ruhigen Raum (%)** stellst du ein, wie leise die Sprachausgabe wird. Der Standardwert beträgt 40 % der Panel-Lautstärke.
+
+## Aufnahmen vor der Aktivierung
+
+**Aufnahmen vor der Aktivierung speichern** erfasst die 3 Sekunden vor jeder Aktivierung, die eine Konversation startet, und sendet den Ton an Home Assistant. So kannst du hören, worauf das Panel reagiert hat, etwa bei einer versehentlichen Aktivierung oder beim [Trainieren eines Aktivierungsworts](/de/manage/custom-wake-words/#testen-und-abstimmen). Die Funktion setzt Panel Assistant 1.1 und die Panel-App 1.1 voraus und ist nur verfügbar, solange das Panel mit Panel Assistant verbunden ist.
+
+Auf der Karte **Sprachassistent** legst du ein Ende für die Erfassung fest: nach 1 Stunde, 1 Tag oder 7 Tagen. Zum gewählten Zeitpunkt endet sie automatisch. Home Assistant löscht jede Aufnahme 30 Tage nach ihrer Erstellung und nimmt sie nicht in seine Backups auf. Auf der Seite **Konfiguration** des Panels in Panel Assistant kannst du einzelne Aufnahmen abspielen oder löschen und alle Aufnahmen gesammelt herunterladen oder löschen. Zu jeder Aufnahme siehst du das Aktivierungswort, seine Bewertung und ob ein Befehl folgte. Nur der Eigentümer des Panels kann die Aufnahme einschalten. Panel Assistant, Profile und importierte Einstellungen können sie nicht einschalten.
 
 ## Fehlerbehebung
 

@@ -38,7 +38,7 @@ Servono un’installazione ha-paneld che supporti i profili e un browser web. No
 7. Segui la [lista di controllo dei test](/it/reference/profiles/testing/). Assicurati che qualcuno sia fisicamente presente per le modifiche a schermo, input, LED, relè, pacchetti o altri comportamenti privilegiati. **Attiva** richiede la conferma della revisione esatta e riavvia l’app del pannello.
 8. Dopo il riavvio, verifica la revisione attiva attesa, le funzionalità e le entità Home Assistant e prova **Ripristina**. Un’attivazione non riuscita può riportare il pannello all’ultima revisione funzionante nota.
 
-**Build di sviluppo di Panel Assistant 1.1 con app del pannello compatibile:** in Home Assistant, apri **Tutti i pannelli** → **Profili**. L’app del pannello 1.1 compatibile mostra indicazioni nella pagina incorporata quando è usata con integrazioni precedenti.
+**Panel Assistant 1.1 con l’app del pannello 1.1:** in Home Assistant, apri **Tutti i pannelli** → **Profili**. L’app del pannello 1.1 compatibile mostra indicazioni nella pagina incorporata quando è usata con integrazioni precedenti.
 
 1. Incolla lo YAML nell’editor. In **Verifica su**, scegli il pannello di destinazione e seleziona **Verifica**. Prima di salvare, esamina l’esito della convalida e del confronto sul pannello. La verifica lascia invariati sia la libreria sia il pannello in esecuzione.
 2. Seleziona **Salva profilo** per archiviare la revisione in Home Assistant. Un nuovo profilo indipendente va assegnato prima che il pannello lo usi. Salvare un aggiornamento a un profilo condiviso può aggiornare automaticamente i pannelli a cui è assegnato, compresi quelli offline quando si riconnettono.
@@ -50,7 +50,7 @@ Conserva lo YAML esportato come sorgente da condividere, insieme alla provenienz
 
 L'esempio [`minimal-community.yaml`](https://github.com/panel-assistant/android/blob/main/docs/profiles/examples/minimal-community.yaml) usa lo schema pubblico dei profili. È materiale didattico, non un'affermazione che l'hardware fittizio esista. È un punto di partenza prudente basato su Android standard che non abilita protocolli del produttore, percorsi root/helper, relè, input evdev, artefatti di aggiornamento, stato desiderato dei pacchetti o ricette di provisioning.
 
-Cambia ID, provenienza, impronta esatta, firmware testato e limiti prima di verificare l’esempio su un pannello reale. Per provarlo, salvalo come revisione inattiva nella pagina **Profilo** della versione 1.0 oppure come profilo indipendente nell’editor **Profili** della versione di sviluppo 1.1. Una corrispondenza da sola non assegna un profilo della comunità.
+Cambia ID, provenienza, impronta esatta, firmware testato e limiti prima di verificare l’esempio su un pannello reale. Per provarlo, salvalo come revisione inattiva nella pagina **Profilo** della versione 1.0 oppure come profilo indipendente nell’editor **Profili** di Panel Assistant 1.1. Una corrispondenza da sola non assegna un profilo della comunità.
 
 Per esempi completi di produzione, esporta uno dei profili inclusi immutabili da un pannello in esecuzione, oppure leggi i [file YAML inclusi](https://github.com/panel-assistant/android/tree/main/app/src/main/assets/device-profiles). Quei profili esercitano lo stesso schema, ma possono selezionare driver compilati privilegiati e artefatti gestiti dal core che non dovrebbero essere copiati senza prove hardware.
 
@@ -121,7 +121,7 @@ Non raccomandare di ottenere il root su un dispositivo fornito senza root solo p
 
 Le versioni del contenuto dei profili e quelle dello schema dei documenti risolvono problemi diversi. Incrementa la versione del profilo quando cambiano le conoscenze hardware o il comportamento. La versione dello schema cambia solo quando ha-paneld modifica il linguaggio del documento.
 
-Prima di salvare un aggiornamento, confrontalo con la revisione attiva e leggi il rapporto di compatibilità. Se stai modificando un profilo condiviso nell’editor 1.1 in sviluppo, verifica la modifica prima di salvarla, perché i pannelli assegnati possono seguire automaticamente la nuova revisione. Un aggiornamento di ha-paneld convalida nuovamente i profili installati prima dell’uso. Un file che richiede un core più recente, un driver non disponibile o uno schema futuro non supportato non può diventare attivo.
+Prima di salvare un aggiornamento, confrontalo con la revisione attiva e leggi il rapporto di compatibilità. Se stai modificando un profilo condiviso nell’editor di Panel Assistant 1.1, verifica la modifica prima di salvarla, perché i pannelli assegnati possono seguire automaticamente la nuova revisione. Un aggiornamento di ha-paneld convalida nuovamente i profili installati prima dell’uso. Un file che richiede un core più recente, un driver non disponibile o uno schema futuro non supportato non può diventare attivo.
 
 Considera una modifica alla corrispondenza, a un driver privilegiato, a un percorso, a una variante del firmware, allo stato desiderato dei pacchetti, alla selezione di ricette o a un artefatto di aggiornamento gestito dal core come significativa per il comportamento anche quando la differenza YAML è piccola. Ripeti le fasi di test pertinenti e incrementa la versione del profilo.
 

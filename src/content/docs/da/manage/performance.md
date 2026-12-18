@@ -85,7 +85,7 @@ Automatisk indlæring kan ikke fastslå alle afhængigheder for brugerdefinerede
 
 Hvis gamle observationer eller manuelle valg ikke længere passer til betjeningspanelet, kan du bruge **Nulstil indlærte data** på fanen **Entiteter**. Når du bekræfter, ryddes de indlærte oplysninger om, hvilke entiteter der bruges, samt manuelle fastgørelser, udeladelser og valg om at ignorere sikkerhedskontroller. Det aktive, fungerende filter bevares, og en ny scanning starter. Filteret bliver liggende som reserve, mens forslaget genopbygges.
 
-I udviklingsudgaver af Panel Assistant-integrationen i version 1.1 med **Alle paneler → Entitetsfilter** kan du gennemgå resultaterne for betjeningspanelet og gemme valg på serveren. De valg ændrer ikke et panels aktive filter.
+I Panel Assistant 1.1 kan du under **Alle paneler → Entitetsfilter** gennemgå resultaterne for betjeningspanelet og gemme valg på serveren. De valg ændrer ikke et panels aktive filter.
 
 <a id="2-lighten-the-dashboard-itself"></a>
 

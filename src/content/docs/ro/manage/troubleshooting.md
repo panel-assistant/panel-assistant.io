@@ -76,6 +76,10 @@ Dacă unele entități apar, iar altele lipsesc, cauza este de obicei profilul h
 
 Majoritatea panourilor de perete nu au butoane fizice de volum sau de pornire, așa că instrucțiunile obișnuite de recuperare pentru Android nu se aplică. Ghidul [Recuperarea unui panou blocat](/ro/hardware/guides/rescue-a-stuck-panel/) începe cu măsurile de siguranță electrică și remediile care păstrează datele, apoi prezintă procedura producătorului pentru fiecare panou.
 
+## Ora sau fusul orar al panoului este greșit
+
+În Panel Assistant 1.1, cu aplicația de panou 1.1, opțiunea **Folosește ora și fusul orar din Home Assistant** este pornită implicit. La fiecare cinci minute, panoul verifică ora din Home Assistant prin conexiunea existentă și actualizează ora și fusul orar dacă dispozitivul permite. Panoul afișează un avertisment dacă ora diferă mult sau dacă nu poate corecta fusul orar. Setările automate pentru oră din Android și eventualul server NTP configurat sunt păstrate. Oprește opțiunea pentru a lăsa Android să gestioneze ora. Dacă ora diferă atât de mult încât panoul nu poate stabili o conexiune securizată, poate fi nevoie să corectezi ceasul manual.
+
 <a id="something-else"></a>
 
 ## Alte probleme

@@ -19,7 +19,7 @@ sourceCommit: e0363f58e1f5d1e1ef290e2bc3b240e3a89b015c
 ---
 
 :::note
-**Por testar.** O Panel Assistant ainda não foi executado num Portal+ (2.ª geração), <span lang="en">and the Android codename it reports has not been seen.</span> A aplicação do painel só lhe atribui o perfil da família Meta Portal se indicar `omni` ou `aloha`. Caso contrário, usa o perfil Genérico.
+**Por testar.** O Panel Assistant ainda não foi executado num Portal+ (2.ª geração) e o projeto ainda não observou o nome de código que o Android indica neste modelo. A aplicação atribui-lhe o perfil da família Meta Portal se indicar `cipher`, o nome de código atribuído a este modelo pela investigação da comunidade, ou `omni`. Nos restantes casos, usa o perfil Genérico.
 :::
 
 O Portal+ (2.ª geração) é o Portal de ecrã grande de 2021. Tem um ecrã horizontal de 14 pol. num suporte inclinável e substitui o [Portal+ (1.ª geração)](/pt-pt/hardware/panels/meta/portal-gen1/), com ecrã rotativo de 15,6 pol. A Meta não publicou o processador, mas o dispositivo usa o mesmo software Portal em Android 10 que o Portal 10" (2.ª geração). As diferenças relevantes para o uso como painel são o ecrã maior e mais nítido e a câmara.

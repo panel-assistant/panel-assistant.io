@@ -20,7 +20,7 @@ sidebar:
 <div lang="en">
 
 :::note
-**Untested.** No Portal+ (2nd gen) has been run with Panel Assistant yet, and the Android codename it reports has not been seen. The panel app gives it the Meta Portal family profile only if it reports `omni` or `aloha`; otherwise it runs on the Generic profile.
+**Non testato.** Nessun Portal+ di seconda generazione è stato provato con Panel Assistant e il progetto non ha osservato il nome in codice riportato da Android su questo dispositivo. L’app del pannello gli assegna il profilo della famiglia Meta Portal se riporta `cipher`, il nome in codice indicato dalla ricerca della comunità per questo modello, oppure `omni`. Negli altri casi usa il profilo generico.
 :::
 
 The Portal+ (2nd gen) is the 2021 large-screen Portal: a 14 in landscape screen on a tilting stand, replacing the rotating 15.6 in [Portal+ (1st gen)](https://panel-assistant.io/hardware/panels/meta/portal-gen1/). Meta has not published its processor, but it runs the same Android 10 Portal software as the 10" (2nd gen), and the differences that matter for a panel are the larger, sharper screen and the camera.

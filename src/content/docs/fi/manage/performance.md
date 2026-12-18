@@ -83,7 +83,7 @@ Automaattinen oppiminen ei pysty varmistamaan kaikkia mukautetun kortin tai dyna
 
 Jos vanhat opitut tiedot tai manuaaliset valinnat eivät enää vastaa kojelautaa, valitse **Entiteetit**-sivulla **Nollaa opitut tiedot** (versiossa 1.0.7 **<span lang="en">Reset learned data</span>**). Vahvistuksen jälkeen toiminto poistaa opitut tiedot kojelautaan kuuluvista entiteeteistä, kiinnitykset, poissulut ja päätökset ohittaa turvallisuustarkistuksia. Se säilyttää toimivaksi todetun aktiivisen suodattimen ja aloittaa uuden tarkistuksen. Suodatin säilyy varalla ehdotuksen uudelleenrakentamisen ajan.
 
-Niissä Panel Assistant 1.1 -integraation kehitysversioissa, joissa näkyy **Kaikki paneelit → Entiteettisuodatin**, voit tarkistaa kojelaudasta tehdyt havainnot ja tallentaa päätöksiä palvelimelle. Valinnan tallentaminen siellä ei muuta paneelin aktiivista suodatinta.
+Panel Assistant 1.1:ssä voit kohdassa **Kaikki paneelit → Entiteettisuodatin** tarkistaa kojelaudasta tehdyt havainnot ja tallentaa päätöksiä palvelimelle. Valinnan tallentaminen siellä ei muuta paneelin aktiivista suodatinta.
 
 <a id="2-lighten-the-dashboard-itself"></a>
 

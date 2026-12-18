@@ -52,6 +52,8 @@ Il browser Home Assistant integrato di XL ha presentato problemi di rendering e 
 
 Dalla versione 1.0.1 dell'app del pannello, XL dispone di un primo supporto specifico per pulsanti e prossimità e condivide le capacità Shelly osservate su [X2i](/it/hardware/panels/shelly/wall-display-x2i/) con questo firmware: spegnimento completo dello schermo senza root, e Indietro e Home senza Recenti. I suoi sensori vengono controllati sul pannello all'avvio di Panel Assistant. Nessun XL è stato ancora confermato, quindi una segnalazione da un proprietario è benvenuta; vedi [Cosa significa X2i per il resto della gamma](/it/hardware/panels/shelly/#cosa-significa-x2i-per-il-resto-della-gamma).
 
+L’esportazione diagnostica di un XL elenca anche `/sys/class/strelay/relay1`. In Panel Assistant 1.1, il profilo di XL offre il suo unico relè tramite questo file, a polarità invertita. Scrivendo `0` il relè si attiva. Il relè compare solo se l’app del pannello può leggere e scrivere il file senza root. I morsetti del relè sono inattivi quando il pannello è alimentato via USB. Resta da verificare su un XL che il file commuti il relè. Il percorso senza privilegi misurato su X2i è specifico del suo hardware e firmware.
+
 Vedi la [pagina della famiglia Wall Display](/it/hardware/panels/shelly/) per il ragionamento completo sul modello di accesso, gli endpoint di aggiornamento OTA (canale `WallDisplayV2`) e la cronologia delle versioni del firmware.
 
 ## Fonte

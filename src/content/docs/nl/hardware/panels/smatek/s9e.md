@@ -114,7 +114,7 @@ echo 1 > /sys/class/st_relay/relay1
 
 ## Knoppen: `F1` tot `F4` via de roothelper
 
-Met het meegeleverde experimentele S9E-profiel in paneel-app 1.0.8 en de 1.1-ontwikkelapp leest de roothelper de vier toetsen via evdev. Home Assistant ontvangt `KEYCODE_F1` tot `KEYCODE_F4` op `event.<panel>_button`, met een overeenkomstige `_RELEASED`-gebeurtenis wanneer elke toets wordt losgelaten. Het profiel neemt de toetsen exclusief over om te voorkomen dat elke druk tweemaal wordt gemeld via Android-toegankelijkheid.
+Met het experimentele S9E-profiel dat vanaf paneel-app 1.0.8 wordt meegeleverd, leest de roothelper de vier toetsen via evdev. Home Assistant ontvangt `KEYCODE_F1` tot `KEYCODE_F4` op `event.<panel>_button`, met een overeenkomstige `_RELEASED`-gebeurtenis wanneer elke toets wordt losgelaten. Het profiel neemt de toetsen exclusief over om te voorkomen dat elke druk tweemaal wordt gemeld via Android-toegankelijkheid.
 
 ## Led: GPIO-achtergrondverlichting per knop
 

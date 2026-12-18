@@ -41,7 +41,7 @@ A 4. lépésben a HTTP-válasz az újraindítás _előtt_ érkezik meg, így a h
 
 A panelalkalmazás profilhiba esetén is elérhetően tartja a helyi kezelőfelületet. Ha egyetlen telepített panelspecifikus profil sem futtatható, a ha-paneld rendszerint a beépített `generic.yaml` tartalékprofilt választja. Ha ez a fájl is hiányzik vagy sérült, egy hardverképességeket nem deklaráló vészüzemi konfiguráció tartja fenn a helyi kezelést.
 
-A kompatibilis Panel Assistant 1.1-es fejlesztői összeállításában a Home Assistant tárolja a központilag kezelt profilkönyvtárat. Az **Ellenőrzés** a kiválasztott panelen ad előnézetet a még nem mentett YAML-ról. A **Profil mentése** könyvtári verziót tárol, és előreléptetheti a hozzárendelt panelek által követett verziót. A panelenkénti felülbírálás elsőbbséget élvez a típus közös alapértelmezésével szemben. A kiküldés továbbra is a panel ellenőrzésén és újraindításhoz kötött aktiválásán megy át. A **Helyreállítás** elkülönül a könyvtártól. A központi hozzárendelés vagy az alapértelmezési szabály felülbírálhat vagy megakadályozhat helyreállítási műveletet.
+A Panel Assistant 1.1-ben az 1.1-es panelalkalmazással a Home Assistant tárolja a központilag kezelt profilkönyvtárat. Az **Ellenőrzés** a kiválasztott panelen ad előnézetet a még nem mentett YAML-ról. A **Profil mentése** könyvtári verziót tárol, és előreléptetheti a hozzárendelt panelek által követett verziót. A panelenkénti felülbírálás elsőbbséget élvez a típus közös alapértelmezésével szemben. A kiküldés továbbra is a panel ellenőrzésén és újraindításhoz kötött aktiválásán megy át. A **Helyreállítás** elkülönül a könyvtártól. A központi hozzárendelés vagy az alapértelmezési szabály felülbírálhat vagy megakadályozhat helyreállítási műveletet.
 
 <a id="sources-and-immutability"></a>
 
@@ -98,7 +98,7 @@ A vázlat szándékosan tartalmaz ismeretlen és kitöltendő értékeket. Bizto
 
 ## Séma és kompatibilitás
 
-A profilséma leírója és az illesztőprogram-katalógus a futtatókörnyezet típusos ellenőrzési szerződése. Az 1.0-s önálló <span lang="en">**Profile**</span> lap megjeleníti ezt az információt. Az 1.1-es fejlesztői szerkesztőben a kiválasztott panel adja a sémát és ellenőrzi a YAML-t. A szabványos mezők között az ismeretlenek hibát okoznak. A megkövetelt illesztő- és eljárásazonosítóknak létezniük kell a futó alaprendszerben. Csak a 2-es séma fogadható el dokumentumformátumként. A panelen tárolt 1-es sémájú verziók továbbra is azonosíthatók, exportálhatók és törölhetők, de nem aktiválhatók és nem használhatók visszagörgetési célként.
+A profilséma leírója és az illesztőprogram-katalógus a futtatókörnyezet típusos ellenőrzési szerződése. Az 1.0-s önálló <span lang="en">**Profile**</span> lap megjeleníti ezt az információt. A Panel Assistant 1.1 szerkesztőjében a kiválasztott panel adja a sémát és ellenőrzi a YAML-t. A szabványos mezők között az ismeretlenek hibát okoznak. A megkövetelt illesztő- és eljárásazonosítóknak létezniük kell a futó alaprendszerben. Csak a 2-es séma fogadható el dokumentumformátumként. A panelen tárolt 1-es sémájú verziók továbbra is azonosíthatók, exportálhatók és törölhetők, de nem aktiválhatók és nem használhatók visszagörgetési célként.
 
 A profil saját tartalmi verziója független a dokumentum sémájától. Egy alkalmazásfrissítés után a rendszer újraellenőrzi a telepített profilokat. Inkompatibilis helyi verzió nem válthat fel működő aktív profilt.
 

@@ -30,6 +30,8 @@ sidebar:
 
 更换任何面板的固件前，请先阅读[固件备份与恢复](/zh-hans/hardware/guides/firmware-backup-and-restore/)。
 
+如果你想帮助 Panel Assistant 支持目前尚未覆盖的面板，请按[提交固件转储](/zh-hans/hardware/firmware/submit/)中的说明，通过 ADB 采集并分享经过隐私处理的只读转储。
+
 <span id="firmware-updates-and-capabilities"></span>
 
 ## 固件更新与功能

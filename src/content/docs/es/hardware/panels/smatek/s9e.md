@@ -114,7 +114,7 @@ echo 1 > /sys/class/st_relay/relay1
 
 ## Botones: `F1` a `F4` mediante el auxiliar root
 
-Con el perfil S9E experimental incluido en la app del panel 1.0.8 y en la app de desarrollo 1.1, el auxiliar root lee las cuatro teclas mediante evdev. Home Assistant recibe `KEYCODE_F1` a `KEYCODE_F4` en `event.<panel>_button`, con un evento `_RELEASED` correspondiente al soltar cada tecla. El perfil captura las teclas en exclusiva para evitar comunicar cada pulsación dos veces mediante la accesibilidad de Android.
+A partir de la versión 1.0.8 de la app del panel, con el perfil experimental del S9E incluido, el auxiliar root lee las cuatro teclas mediante evdev. Home Assistant recibe `KEYCODE_F1` a `KEYCODE_F4` en `event.<panel>_button`, con un evento `_RELEASED` correspondiente al soltar cada tecla. El perfil captura las teclas en exclusiva para evitar comunicar cada pulsación dos veces mediante la accesibilidad de Android.
 
 ## LED: retroiluminación GPIO por botón
 

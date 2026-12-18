@@ -61,6 +61,10 @@ Se alcune entità appaiono e altre no, di solito la causa è il profilo hardware
 
 La maggior parte dei pannelli da parete è priva di tasti fisici di volume o accensione, quindi le procedure standard per il ripristino di Android non si applicano. [Recuperare un pannello bloccato](/it/hardware/guides/rescue-a-stuck-panel/) parte dalla sicurezza elettrica e dai rimedi che preservano i dati, poi elenca le procedure di ripristino del produttore per ciascun pannello.
 
+## L'ora o il fuso orario del pannello è errato
+
+In Panel Assistant 1.1, con l'app del pannello 1.1, **Usa l'ora e il fuso orario di Home Assistant** è attivo per impostazione predefinita. Ogni cinque minuti il pannello controlla l'ora di Home Assistant tramite la connessione esistente e applica le modifiche all'ora e al fuso orario se il pannello lo consente. Se non riesce a correggere un forte scarto dell'orologio o una differenza di fuso orario, mostra un avviso. Le impostazioni automatiche dell'ora di Android e l'eventuale server NTP che hai impostato vengono mantenuti. Disattiva l'impostazione per lasciare la gestione dell'ora ad Android. Se l'orologio è troppo fuori sincronia per stabilire una connessione sicura, potresti doverlo correggere a mano.
+
 ## Un altro problema
 
 Se la risposta non si trova in questo sito o nella documentazione di riferimento a cui rimanda, chiedi nelle [segnalazioni dell'integrazione](https://github.com/panel-assistant/ha-integration/issues) o, per qualsiasi questione relativa all'app del pannello, nelle [segnalazioni di ha-paneld](https://github.com/panel-assistant/android/issues). Includi il modello del pannello, la versione riportata nella pagina del dispositivo del pannello e il file di diagnostica scaricato, perché qualsiasi risposta partirà da questi tre elementi. La diagnostica è già oscurata, ma leggila per intero prima di pubblicarla e rimuovi qualsiasi informazione residua che identifichi il pannello, la tua rete o la tua configurazione di Home Assistant.

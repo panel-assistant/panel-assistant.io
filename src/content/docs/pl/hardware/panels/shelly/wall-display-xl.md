@@ -52,6 +52,8 @@ Wbudowana przeglądarka Home Assistant na XL miała problemy z renderowaniem i u
 
 **Obsługa przycisków i zbliżenia właściwa dla XL jest dostępna od wersji 1.0.1 aplikacji panelu.** Korzysta z usługi Ułatwienia dostępu Androida, gdy jest włączona. F5/F6 są obsługiwane osobno jako zdarzenia zbliżenia, a nie naciśnięcia przycisków pulpitu. Jego własne czujniki są sprawdzane na panelu przy uruchomieniu Panel Assistant. Nie potwierdzono jeszcze żadnego XL, dlatego mile widziane jest zgłoszenie właściciela; zobacz [Co X2i oznacza dla reszty rodziny](/pl/hardware/panels/shelly/#what-the-x2i-means-for-the-rest-of-the-line).
 
+Eksport diagnostyczny zawiera też `/sys/class/strelay/relay1`. W Panel Assistant 1.1 profil XL udostępnia przez ten plik jeden przekaźnik o odwróconej polaryzacji (zapis `0` go włącza). Przekaźnik pojawia się tylko wtedy, gdy aplikacja panelu może odczytywać i zapisywać plik bez roota. Zaciski przekaźnika nie działają, gdy panel jest zasilany przez USB. Nie potwierdzono jeszcze na XL, że plik przełącza przekaźnik. Dostęp bez uprawnień roota do przekaźnika zmierzony na X2i dotyczy tej konkretnej konfiguracji sprzętu i oprogramowania układowego.
+
 [Strona rodziny Wall Display](/pl/hardware/panels/shelly/) zawiera pełne uzasadnienie modelu dostępu, punkty aktualizacji OTA (kanał `WallDisplayV2`) i historię wersji firmware.
 
 ## Źródło

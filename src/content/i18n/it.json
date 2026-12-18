@@ -66,6 +66,7 @@
   "sidebar.start": "Inizia da qui",
   "sidebar.getting_started": "Primi passi",
   "sidebar.browse_builds": "Consulta le build",
+  "sidebar.submit_firmware": "Inviare un dump del firmware",
   "sidebar.settings": "Impostazioni",
   "sidebar.research_and_interoperability": "Ricerca e interoperabilità",
   "sidebar.notifications": "Notifiche",

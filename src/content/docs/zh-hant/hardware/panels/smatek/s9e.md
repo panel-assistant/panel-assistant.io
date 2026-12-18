@@ -120,7 +120,7 @@ echo 1 > /sys/class/st_relay/relay1
 
 ## 按鍵：透過 root 輔助程式讀取 `F1` 至 `F4`
 
-在面板應用程式 1.0.8 與 1.1 開發版應用程式的內建實驗性 S9E 設定檔中，root 輔助程式透過 evdev 讀取四個按鍵。Home Assistant 會在 `event.<panel>_button` 收到 `KEYCODE_F1` 至 `KEYCODE_F4`，並在每個按鍵放開時收到相應的 `_RELEASED` 事件。設定檔會獨占按鍵，避免透過 Android 無障礙服務重複回報每次按下事件。
+從面板應用程式 1.0.8 起，使用內建實驗性 S9E 設定檔時，root 輔助程式透過 evdev 讀取四個按鍵。Home Assistant 會在 `event.<panel>_button` 收到 `KEYCODE_F1` 至 `KEYCODE_F4`，並在每個按鍵放開時收到相應的 `_RELEASED` 事件。設定檔會獨占按鍵，避免透過 Android 無障礙服務重複回報每次按下事件。
 
 <span id="led-per-button-gpio-backlight"></span>
 

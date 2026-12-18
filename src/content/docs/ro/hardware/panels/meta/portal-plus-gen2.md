@@ -19,7 +19,7 @@ sourceCommit: e0363f58e1f5d1e1ef290e2bc3b240e3a89b015c
 ---
 
 :::note
-**Netestat.** Niciun Portal+ (a doua generație) nu a rulat încă cu Panel Assistant, <span lang="en">and the Android codename it reports has not been seen.</span> Aplicația panoului îi atribuie profilul familiei Meta Portal numai dacă raportează `omni` sau `aloha`. În celelalte cazuri rulează cu profilul Generic.
+**Netestat.** Panel Assistant nu a rulat încă pe niciun Portal+ din a doua generație, iar proiectul nu a observat numele de cod pe care îl raportează Android. Aplicația panoului alege profilul de familie Meta Portal dacă dispozitivul raportează `cipher`, numele de cod indicat de comunitate pentru acest model, sau `omni`. În celelalte cazuri folosește profilul Generic.
 :::
 
 Portal+ (a doua generație) este modelul Portal cu ecran mare din 2021. Are un ecran de 14 inchi în orientare peisaj, pe un suport înclinabil, și înlocuiește [Portal+ (prima generație)](/ro/hardware/panels/meta/portal-gen1/), cu ecran rotativ de 15,6 inchi. Meta nu a publicat procesorul, dar modelul rulează același software Portal cu Android 10 ca modelul de 10" (a doua generație). Pentru utilizarea ca panou, diferențele care contează sunt ecranul mai mare și mai clar și camera.

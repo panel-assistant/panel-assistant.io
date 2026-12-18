@@ -30,6 +30,8 @@ L’indice elenca solo le build che sono state trovate. Una voce mancante non pe
 
 Prima di modificare il firmware di un pannello, leggi [Backup e ripristino del firmware](/it/hardware/guides/firmware-backup-and-restore/).
 
+Per aiutare ad aggiungere il supporto per un pannello ancora non supportato, segui la guida [Inviare un dump del firmware](/it/hardware/firmware/submit/) per raccogliere via ADB e condividere un dump del firmware in sola lettura, con i dati sensibili oscurati.
+
 <span id="firmware-updates-and-capabilities"></span>
 
 ## Aggiornamenti del firmware e funzionalità

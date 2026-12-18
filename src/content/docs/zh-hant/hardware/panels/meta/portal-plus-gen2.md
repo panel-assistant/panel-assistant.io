@@ -19,7 +19,7 @@ sourceCommit: e0363f58e1f5d1e1ef290e2bc3b240e3a89b015c
 ---
 
 :::note
-**未測試。** 尚未在 Portal+（第 2 代） 上執行 Panel Assistant。<span lang="en">and the Android codename it reports has not been seen.</span> 只有在裝置回報 `omni` 或 `aloha` 時，面板應用程式才會選用 Meta Portal 系列設定檔，否則會使用通用設定檔。
+**未測試。** 專案尚未在 Portal+（第 2 代）上執行 Panel Assistant，也尚未在實機上看到它回報的 Android 裝置代號。如果裝置回報社群研究指出的型號代號 `cipher`，或回報 `omni`，面板應用程式會選用 Meta Portal 系列設定檔，否則會使用通用設定檔。
 :::
 
 Portal+（第 2 代）是 2021 年推出的大螢幕 Portal。14 吋橫向螢幕搭配可傾斜的支架，取代了可旋轉螢幕的 15.6 吋 [Portal+（第 1 代）](/zh-hant/hardware/panels/meta/portal-gen1/)。Meta 未公開處理器型號，但它與 10 吋（第 2 代）執行相同的 Android 10 Portal 軟體。作為面板使用時，主要差異在於更大、更清晰的螢幕，以及攝影機。

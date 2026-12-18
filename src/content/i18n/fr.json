@@ -66,6 +66,7 @@
   "sidebar.start": "Commencez ici",
   "sidebar.getting_started": "Premiers pas",
   "sidebar.browse_builds": "Consulter les versions",
+  "sidebar.submit_firmware": "Soumettre une copie du micrologiciel",
   "sidebar.settings": "Réglages",
   "sidebar.research_and_interoperability": "Recherche et interopérabilité",
   "sidebar.notifications": "Notifications",

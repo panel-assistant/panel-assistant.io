@@ -52,6 +52,8 @@ Le navigateur Home Assistant intégré au XL avait des problèmes de rendu et de
 
 Depuis la version 1.0.1 de l’application du panneau, le XL bénéficie d’une première prise en charge propre de ses boutons et de sa proximité et partage les capacités Shelly observées sur le [X2i](/fr/hardware/panels/shelly/wall-display-x2i/) avec ce micrologiciel : extinction complète de l’écran sans root, et Retour et Accueil sans Applications récentes. Ses propres capteurs sont vérifiés sur le panneau au démarrage de Panel Assistant. Aucun XL n’a encore été confirmé : un retour de propriétaire est donc bienvenu ; voir [Ce que le X2i implique pour le reste de la gamme](/fr/hardware/panels/shelly/#what-the-x2i-means-for-the-rest-of-the-line).
 
+L’export de diagnostic d’un XL liste aussi `/sys/class/strelay/relay1`. Dans Panel Assistant 1.1, le profil du XL propose son relais unique via ce fichier, avec une polarité inversée. L’écriture de `0` active le relais. Le relais apparaît uniquement si l’application du panneau peut lire et écrire le fichier sans root. Les bornes du relais sont inactives quand le panneau est alimenté par USB. La commutation du relais par ce fichier reste à confirmer sur un XL. La voie sans privilèges mesurée sur le X2i est propre à son matériel et à son micrologiciel.
+
 Consultez la [page de la famille Wall Display](/fr/hardware/panels/shelly/) pour le raisonnement complet sur le modèle d’accès, les points de mise à jour OTA (branche `WallDisplayV2`) et l’historique des versions du micrologiciel.
 
 ## Source

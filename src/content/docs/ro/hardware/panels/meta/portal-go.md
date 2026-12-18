@@ -19,7 +19,7 @@ sourceCommit: e0363f58e1f5d1e1ef290e2bc3b240e3a89b015c
 ---
 
 :::note
-**Netestat.** Niciun Portal Go nu a rulat încă cu Panel Assistant, <span lang="en">and the Android codename it reports has not been seen.</span> Aplicația panoului îi atribuie profilul familiei Meta Portal numai dacă raportează `omni` sau `aloha`. În celelalte cazuri rulează cu profilul Generic.
+**Netestat.** Proiectul nu a rulat încă Panel Assistant pe un Portal Go și nu a observat numele de cod pe care îl raportează Android. În Panel Assistant 1.1, Portal Go are un profil propriu. Aplicația panoului îl alege când Portal raportează `terry`, numele de cod indicat de comunitate pentru acest model. Profilul rămâne de confirmat pe un exemplar. Camera și microfonul rămân dezactivate până la verificarea lor pe acest model. Profilul declară bateria, astfel încât panoul oferă în Home Assistant senzori pentru nivelul, starea, temperatura și sănătatea bateriei, precum și un senzor binar pentru conectarea alimentării externe.
 :::
 
 Portal Go este modelul portabil din 2021. Are un ecran de aceeași dimensiune, de 10,1 inchi și 1280×800, ca modelul de 10" (a doua generație), o baterie de 44 Wh și un suport de încărcare. În rol de panou de perete, ar sta de obicei pe suport. Bateria contează mai ales pentru că un panou permanent pornit o ține complet încărcată. Documentația Meta pentru ADB acoperă acest model, al cărui port USB-C este acoperit de un capac de cauciuc.

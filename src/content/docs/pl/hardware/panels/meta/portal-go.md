@@ -20,7 +20,7 @@ sidebar:
 <div lang="en">
 
 :::note
-**Untested.** No Portal Go has been run with Panel Assistant yet, and the Android codename it reports has not been seen. The panel app gives it the Meta Portal family profile only if it reports `omni` or `aloha`; otherwise it runs on the Generic profile.
+**Nieprzetestowany.** Projekt nie uruchomił jeszcze Panel Assistant na Portal Go ani nie odczytał zgłaszanej przez Androida nazwy kodowej. W Panel Assistant 1.1 Portal Go ma własny profil. Aplikacja panelu wybiera go, gdy Portal zgłasza `terry`, nazwę kodową podawaną dla tego modelu przez społeczność. Profilu jeszcze nie potwierdzono na urządzeniu. Kamera i mikrofon pozostają wyłączone do czasu sprawdzenia ich na tym modelu. Profil deklaruje akumulator, więc panel udostępnia w Home Assistant czujniki poziomu naładowania, stanu, temperatury i kondycji akumulatora oraz czujnik binarny podłączenia zewnętrznego zasilania.
 :::
 
 The Portal Go is the portable 2021 Portal: the same 10.1 in, 1280×800 screen size as the 10" (2nd gen), with a 44 Wh battery and a charging cradle. As a wall panel it would normally sit on its cradle; the battery mainly matters because a panel that is always on keeps it fully charged. Meta's ADB documentation covers it, with its USB-C port behind a rubber cover.

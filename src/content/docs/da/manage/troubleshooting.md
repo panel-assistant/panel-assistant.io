@@ -78,6 +78,10 @@ Hvis nogle entiteter vises, mens andre mangler, skyldes det som regel modellens 
 
 De fleste vægpaneler har ingen fysiske lydstyrke- eller tænd/sluk-knapper. De sædvanlige råd om Android-gendannelse gælder derfor ikke. [Få et fastlåst panel i gang igen](/da/hardware/guides/rescue-a-stuck-panel/) gennemgår først elsikkerhed og løsninger, der bevarer data, og viser derefter producentens gendannelsesmetode for hvert panel.
 
+## Panelets ur eller tidszone er forkert
+
+I Panel Assistant 1.1 med panelapp 1.1 er **Brug Home Assistants tid og tidszone** slået til som standard. Hvert femte minut tjekker panelet tiden i Home Assistant via den eksisterende forbindelse og retter tid og tidszone, hvis panelet tillader det. Der vises en advarsel, hvis uret går meget forkert, eller hvis tidszonen afviger og ikke kan rettes. Androids indstillinger for automatisk tid og en eventuel NTP-server bevares. Slå indstillingen fra, hvis Android skal styre tiden. Hvis uret går så forkert, at panelet ikke kan oprette en sikker forbindelse, kan det være nødvendigt at rette det manuelt.
+
 <a id="something-else"></a>
 
 ## Andre problemer

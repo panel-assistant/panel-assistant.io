@@ -73,7 +73,7 @@ Råa Linux-inmatningshändelser visar inte att Android skickar samma knapphände
 
 Androids sensortjänst listar vanliga sensorer för ljus och närhet med väckning, utan krav på särskilda behörigheter. Ägarens inspelning visar aktiva ljusmätningar. Kalibrerade närhetsvärden och väckningsbeteendet har inte fastställts. Råsensorfilen `/sys/class/st_psensor/psensor_value` från X2i saknades på den här XL-panelen.
 
-Diagnostikexporten listar också `/sys/class/strelay/relay1`. Det visar varken att en vanlig app kan skriva till filen eller att filen styr XL:s relä. Den fungerande relästyrningen utan förhöjd behörighet som uppmättes på X2i gäller den hårdvaran och firmwaren.
+Diagnostikexporten listar också `/sys/class/strelay/relay1`. I Panel Assistant 1.1 erbjuder XL:s profil styrning av det enda reläet via filen med omvänd polaritet. Reläet slås på när appen skriver `0`. Reläet visas bara när panelappen kan läsa och skriva filen utan root. Reläplintarna fungerar inte när panelen får ström via USB. Det är ännu inte bekräftat på ett XL-exemplar att filen styr reläet. Den fungerande relästyrningen utan förhöjd behörighet som uppmättes på X2i gäller den hårdvaran och firmwaren.
 
 Ägaren löste den ursprungliga rapporten om hög CPU-belastning. Kontrollpanelen visade fyra kameror. Med en tom kontrollpanel återgick processorns sammanlagda lediga kapacitet till cirka **360 % av 400 %** över de fyra kärnorna. Rapporten visar inget CPU-fel i Panel Assistant.
 

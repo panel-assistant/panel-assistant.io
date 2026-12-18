@@ -19,7 +19,7 @@ sourceCommit: e0363f58e1f5d1e1ef290e2bc3b240e3a89b015c
 ---
 
 :::note
-**Teszteletlen.** A Panel Assistant még nem futott Portal Go készüléken, <span lang="en">and the Android codename it reports has not been seen.</span> A panelalkalmazás csak akkor rendeli hozzá a Meta Portal családprofilt, ha az eszköz az `omni` vagy az `aloha` nevet jelenti. Egyébként az általános (Generic) profilt használja.
+**Teszteletlen.** A Panel Assistant még nem futott Portal Go készüléken, és a projekt még nem látta, milyen Android-kódnevet jelent. A Panel Assistant 1.1-ben a Portal Go saját profilt kap. A panelalkalmazás akkor választja ki, ha a készülék a közösségi kutatásban szereplő `terry` kódnevet jelenti. A profil működését még nem igazoltuk készüléken. A kamera és a mikrofon ki van kapcsolva benne, amíg nem ellenőrizzük őket ezen a modellen. Mivel a profil megadja az akkumulátort, a panel a Home Assistantban közzéteszi az akkumulátor töltöttségének, töltési állapotának, hőmérsékletének és állapotának érzékelőit, valamint a **Külső tápellátás csatlakoztatva** bináris érzékelőt.
 :::
 
 A Portal Go a 2021-es hordozható Portal. Kijelzője ugyanúgy 10,1 hüvelykes és 1280×800 képpontos, mint a második generációs, 10 hüvelykes modellé. 44 Wh-s akkumulátorral és töltődokkolóval érkezik. Falipanelként általában a dokkolón marad. Az akkumulátor azért számít, mert egy folyamatosan bekapcsolt panel teljesen feltöltve tartja. A Meta ADB-dokumentációja erre a modellre is kiterjed. Az USB-C-port gumifedél mögött található.

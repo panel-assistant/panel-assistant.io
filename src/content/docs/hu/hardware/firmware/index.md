@@ -9,6 +9,8 @@ sourceCommit: d065bdd77558dea8c6c28cb09dddd98e83118cf7
 
 A falipanelek gyártói alig tesznek közzé információt a firmware-eikről. A letöltési URL-ek nincsenek felsorolva, előzetes jelzés nélkül változnak, és egy újabb kiadás megjelenésekor eltűnnek; gyakran kiadási megjegyzések sincsenek. A firmware-nyilvántartás rögzíti a megtalált buildeket, hogy egy ismert build a gyártói eltávolítás után is megkereshető, ellenőrizhető és – ha archiválták – visszaszerezhető legyen.
 
+Ha szeretnél segíteni egy még nem támogatott panel támogatásának hozzáadásában, a [Firmware-mentés beküldése](/hu/hardware/firmware/submit/) útmutató alapján ADB-n keresztül, csak olvasással gyűjthetsz, majd az azonosítók kitakarása után megoszthatsz egy mentést.
+
 <span id="what-the-index-records"></span>
 
 ## Mit rögzít a nyilvántartás?

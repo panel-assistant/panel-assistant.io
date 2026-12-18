@@ -42,7 +42,7 @@ Tarvitset profiileja tukevan ha-paneld-asennuksen ja verkkoselaimen. Android Stu
 7. Noudata [testauksen tarkistuslistaa](/fi/reference/profiles/testing/). Varmista, että joku on paneelin luona, kun muutat näytön, syötteiden, ledien, releiden, pakettien tai muiden korotettuja oikeuksia edellyttävien toimintojen asetuksia. <span lang="en">**Activate**</span> edellyttää tarkan version vahvistamista ja käynnistää paneelisovelluksen uudelleen.
 8. Varmista uudelleenkäynnistyksen jälkeen käytössä oleva versio, ominaisuudet ja Home Assistant -entiteetit. Testaa myös <span lang="en">**Rollback**</span>. Jos käyttöönotto epäonnistuu, paneeli voi palata viimeksi toimivaksi todettuun versioon.
 
-**Panel Assistantin 1.1-kehitysversio ja yhteensopiva paneelisovellus:** avaa Home Assistantissa **Kaikki paneelit** → **Profiilit**. Yhteensopiva 1.1-paneelisovellus näyttää vanhemmille integraatioille ohjeen upotetulla sivulla.
+**Panel Assistant 1.1 ja paneelisovellus 1.1:** avaa Home Assistantissa **Kaikki paneelit** → **Profiilit**. Yhteensopiva 1.1-paneelisovellus näyttää vanhemmille integraatioille ohjeen upotetulla sivulla.
 
 1. Liitä YAML editoriin. Valitse kohdepaneeli kohdassa **Tarkistuspaneeli** ja valitse **Tarkista**. Käy läpi paneelin validointi ja vertailu ennen tallennusta. Tarkistus jättää sekä kirjaston että käynnissä olevan paneelin ennalleen.
 2. Tallenna versio Home Assistantiin valitsemalla **Tallenna profiili**. Uusi itsenäinen profiili pitää määrittää paneelille ennen kuin paneeli käyttää sitä. Jaetun profiilin päivityksen tallennus voi päivittää sille määritetyt paneelit automaattisesti. Tämä koskee myös yhteydettömiä paneeleja, kun ne muodostavat yhteyden uudelleen.
@@ -56,7 +56,7 @@ Säilytä viety YAML siirrettävänä lähdetiedostona. Säilytä sen mukana alk
 
 [`minimal-community.yaml`](https://github.com/panel-assistant/android/blob/main/docs/profiles/examples/minimal-community.yaml) käyttää julkista profiiliskeemaa. Se on opetusesimerkki, jonka kuvitteellisesta laitteistosta ei esitetä olemassaoloväitettä. Se on varovainen, Androidin vakiotoimintoihin perustuva lähtökohta, joka ei ota käyttöön valmistajakohtaista protokollaa, root- tai apupalvelureittiä, relettä, evdev-syötettä, päivityspakettia, pakettien tavoitetilaa eikä valmistelureseptiä.
 
-Vaihda tunnus, alkuperätiedot, tarkat tunnistetiedot, testattu laiteohjelmisto ja rajoitukset ennen testaamista oikealla paneelilla. Tallenna testattava profiili passiiviseksi versioksi version 1.0 <span lang="en">**Profile**</span>-sivulla tai itsenäiseksi profiiliksi 1.1-kehitysversion **Profiilit**-editorissa. Pelkkä vastaavuus ei määritä yhteisöprofiilia paneelille.
+Vaihda tunnus, alkuperätiedot, tarkat tunnistetiedot, testattu laiteohjelmisto ja rajoitukset ennen testaamista oikealla paneelilla. Tallenna testattava profiili passiiviseksi versioksi version 1.0 <span lang="en">**Profile**</span>-sivulla tai itsenäiseksi profiiliksi Panel Assistant 1.1:n **Profiilit**-editorissa. Pelkkä vastaavuus ei määritä yhteisöprofiilia paneelille.
 
 Saat kokonaisia tuotantoesimerkkejä viemällä muuttumattoman, mukana toimitetun profiilin käynnissä olevasta paneelista tai lukemalla [mukana toimitettavat YAML-tiedostot](https://github.com/panel-assistant/android/tree/main/app/src/main/assets/device-profiles). Ne käyttävät samaa skeemaa, mutta voivat valita korotettuja oikeuksia vaativia sovellukseen käännettyjä ajureita ja ytimen määrittämiä asennuspaketteja. Älä kopioi näitä ilman laitteella kerättyä näyttöä.
 
@@ -141,7 +141,7 @@ Sovellukseen käännetty ajuri voi edellyttää valmistajan toimivaa `su`-reitti
 
 Profiilin sisältöversio ja dokumentin skeemaversio kuvaavat eri asioita. Nosta profiiliversiota, kun laitetiedot tai toiminta muuttuvat. Skeemaversio vaihtuu vain, kun ha-paneld muuttaa dokumentin kieltä.
 
-Vertaa päivitystä käytössä olevaan versioon ja lue yhteensopivuusraportti ennen tallentamista. Tarkista jaetun profiilin muutos 1.1-kehitysversion editorissa ennen tallentamista, sillä profiilille määritetyt paneelit voivat siirtyä automaattisesti uuteen versioon. ha-paneld-päivitys validoi asennetut profiilit uudelleen ennen käyttöä. Tiedostoa ei voi ottaa käyttöön, jos se edellyttää uudempaa ydintä, käytettävissä olematonta ajuria tai tulevaa skeemaversiota, jota ei tueta.
+Vertaa päivitystä käytössä olevaan versioon ja lue yhteensopivuusraportti ennen tallentamista. Tarkista jaetun profiilin muutos Panel Assistant 1.1:n editorissa ennen tallentamista, sillä profiilille määritetyt paneelit voivat siirtyä automaattisesti uuteen versioon. ha-paneld-päivitys validoi asennetut profiilit uudelleen ennen käyttöä. Tiedostoa ei voi ottaa käyttöön, jos se edellyttää uudempaa ydintä, käytettävissä olematonta ajuria tai tulevaa skeemaversiota, jota ei tueta.
 
 Tunnistuksen, korotettuja oikeuksia vaativan ajurin, reitin, laiteohjelmistovariantin, paketin tavoitetilan, reseptivalinnan tai ytimen määrittämän päivityspaketin muutos on toiminnallisesti merkittävä, vaikka YAML-muutos olisi pieni. Toista olennaiset testivaiheet ja nosta profiiliversiota.
 

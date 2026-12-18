@@ -30,6 +30,8 @@ L’index ne répertorie que les versions qui ont été trouvées. L’absence d
 
 Avant de modifier le micrologiciel d’un panneau, consultez [Sauvegarde et restauration du firmware](/fr/hardware/guides/firmware-backup-and-restore/).
 
+Pour aider à ajouter la prise en charge d’un panneau qui n’est pas encore pris en charge, suivez le guide [Soumettre une copie du micrologiciel](/fr/hardware/firmware/submit/) afin de recueillir par ADB et de partager une copie du micrologiciel en lecture seule, après masquage des données sensibles.
+
 <span id="firmware-updates-and-capabilities"></span>
 
 ## Mises à jour du micrologiciel et fonctionnalités

@@ -19,7 +19,7 @@ sourceCommit: e0363f58e1f5d1e1ef290e2bc3b240e3a89b015c
 ---
 
 :::note
-**Ikke testet.** Ingen Portal+ (2. generasjon) er kjørt med Panel Assistant ennå, <span lang="en">and the Android codename it reports has not been seen.</span> Panelappen velger serieprofilen for Meta Portal bare hvis enheten rapporterer `omni` eller `aloha`. Ellers bruker den den generiske profilen.
+**Ikke testet.** Ingen Portal+ (2. generasjon) er kjørt med Panel Assistant ennå, og vi har ikke sett hvilket Android-kodenavn enheten rapporterer. Panelappen velger serieprofilen for Meta Portal hvis enheten oppgir `cipher`, kodenavnet brukere har funnet for denne modellen, eller `omni`. Ellers bruker den den generiske profilen.
 :::
 
 Portal+ (2. generasjon) er Portal-modellen med stor skjerm fra 2021. Den har en 14-tommers liggende skjerm på et stativ som kan vinkles. Den erstatter den dreibare 15,6-tommers [Portal+ (1. generasjon)](/nb/hardware/panels/meta/portal-gen1/). Meta har ikke offentliggjort hvilken prosessor den bruker. Den kjører samme Portal-programvare for Android 10 som 10" (2. generasjon). Forskjellene som har betydning som veggpanel, er den større og skarpere skjermen og kameraet.
