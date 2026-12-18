@@ -10,6 +10,7 @@
   "hero.fact.open": "免费且开源",
   "hero.fact.ha": "Home Assistant 2026.8.3+",
   "hero.fact.android": "Android 8.0+ 面板",
+  "social.image_alt": "Panel Assistant：四块不同的墙面面板显示同一个 Home Assistant 仪表盘。",
   "hero.panel": "一块宽屏墙面面板，显示 Home Assistant 仪表盘，包含灯光、温控器、门锁、能耗和天气",
   "hero.tab.home": "首页",
   "hero.tab.lights": "灯光",

@@ -13,6 +13,7 @@
   "hero.fact.open": "Maksuton ja avoimen lähdekoodin",
   "hero.fact.ha": "Home Assistant 2026.8.3+",
   "hero.fact.android": "Android 8.0+ -paneelit",
+  "social.image_alt": "Panel Assistant: neljä erilaista seinäpaneelia, jotka näyttävät saman Home Assistant -kojelaudan.",
   "hero.panel": "Leveä seinäpaneeli näyttää Home Assistant -kojelaudan, jossa on valot, termostaatti, lukot, energiankulutus ja sää.",
   "hero.tab.home": "Yleiskatsaus",
   "hero.tab.lights": "Valot",

@@ -13,6 +13,7 @@
   "hero.fact.open": "Kostnadsfritt med öppen källkod",
   "hero.fact.ha": "Home Assistant 2026.8.3+",
   "hero.fact.android": "Paneler med Android 8.0+",
+  "social.image_alt": "Panel Assistant: fyra olika väggpaneler som visar samma kontrollpanel i Home Assistant.",
   "hero.panel": "En väggpanel i bredbildsformat visar en kontrollpanel i Home Assistant med belysning, termostat, lås, energianvändning och väder",
   "hero.tab.home": "Hem",
   "hero.tab.lights": "Belysning",

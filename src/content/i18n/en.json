@@ -19,6 +19,7 @@
   "hero.fact.open": "Free and open source",
   "hero.fact.ha": "Home Assistant 2026.8.3+",
   "hero.fact.android": "Android 8.0+ panels",
+  "social.image_alt": "Panel Assistant: four different wall panels showing the same Home Assistant dashboard.",
   "hero.panel": "A widescreen wall panel showing a Home Assistant dashboard with lights, a thermostat, locks, energy use and the weather",
   "hero.tab.home": "Home",
   "hero.tab.lights": "Lights",

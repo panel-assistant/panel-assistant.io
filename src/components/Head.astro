@@ -18,8 +18,5 @@ const card = new URL(SOCIAL_CARD.src, Astro.site).href;
 <meta property="og:image" content={card} />
 <meta property="og:image:width" content={String(SOCIAL_CARD.width)} />
 <meta property="og:image:height" content={String(SOCIAL_CARD.height)} />
-<meta
-  property="og:image:alt"
-  content="Panel Assistant: four different wall panels showing the same Home Assistant dashboard."
-/>
+<meta property="og:image:alt" content={Astro.locals.t('social.image_alt')} />
 <meta name="twitter:image" content={card} />

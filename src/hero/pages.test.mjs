@@ -3,7 +3,8 @@
 // after a build.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
+import { parseFragment } from 'parse5';
 import sharp from 'sharp';
 import variants from './variants.json' with { type: 'json' };
 
@@ -46,5 +47,32 @@ test('every page names a link-preview picture that the site serves at the stated
       [meta('og:image:width'), meta('og:image:height')],
       path,
     );
+  }
+});
+
+test('link previews describe the picture in the site language even on untranslated pages', () => {
+  const catalogues = new URL('../content/i18n/', import.meta.url);
+  for (const file of readdirSync(catalogues)) {
+    const lang = file.replace(/\.json$/, '');
+    const route =
+      { en: '', 'zh-CN': 'zh-hans/', 'zh-TW': 'zh-hant/' }[lang] ?? lang.toLowerCase() + '/';
+    const alt = JSON.parse(readFileSync(new URL(file, catalogues), 'utf8'))['social.image_alt'];
+    assert.ok(alt, lang);
+    const paths = [route + 'index.html'];
+    if (lang === 'de') {
+      paths.push(
+        'de/start/getting-started/index.html',
+        'de/hardware/firmware/nspanel-pro/index.html',
+      );
+    }
+    for (const path of paths) {
+      const head = parseFragment(page(path).split('</head>')[0]);
+      const descriptions = head.childNodes
+        .filter((node) => node.tagName === 'meta')
+        .map((node) => Object.fromEntries(node.attrs.map(({ name, value }) => [name, value])))
+        .filter((meta) => meta.property === 'og:image:alt')
+        .map((meta) => meta.content);
+      assert.deepEqual(descriptions, [alt], path);
+    }
   }
 });

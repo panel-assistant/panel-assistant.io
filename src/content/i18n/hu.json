@@ -10,6 +10,7 @@
   "hero.fact.open": "Ingyenes és nyílt forráskódú",
   "hero.fact.ha": "Home Assistant 2026.8.3+",
   "hero.fact.android": "Android 8.0+ rendszerű panelek",
+  "social.image_alt": "Panel Assistant: négy különböző fali panelen ugyanaz a Home Assistant irányítópult látható.",
   "hero.panel": "Széles kijelzős fali panel, rajta a Home Assistant irányítópultja világítással, termosztáttal, zárakkal, energiafogyasztással és időjárással",
   "hero.tab.home": "Kezdőlap",
   "hero.tab.lights": "Világítás",
