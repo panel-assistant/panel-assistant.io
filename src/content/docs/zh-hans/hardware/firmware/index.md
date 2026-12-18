@@ -20,7 +20,7 @@ sidebar:
 ## 按厂商浏览固件
 
 :::danger[Shelly Wall Display：请停留在固件 2.8.5 或更早版本]
-**在兼容性验证完成前，请勿将现代 Shelly Wall Display 型号（X2i、XL、X1i、U1 或 D1）升级至固件 2.8.6 或 2.8.7。** 固件 2.8.6 移除了允许特定型号跳过设备所有者锁定的检查，并新增 `ACTION_PREFERRED_ACTIVITY_CHANGED` 监视机制。每当 Stargate 的主 Activity 运行或 HOME 应用发生变更，该机制都会在所有型号上无条件将 Shelly 的 Stargate 启动器重新设为持久首选 HOME 应用。固件 2.8.6 还移除了 **Uninstall all updates**（卸载所有更新）选项。固件 2.8.7 保留了同样的锁定机制。请参阅[Shelly Wall Display 固件公告](/zh-hans/hardware/panels/shelly/#当前固件与兼容性)。
+**在兼容性验证完成前，请勿将现代 Shelly Wall Display 型号（X2i、XL、X1i、U1 或 D1）升级至固件 2.8.6 或 2.8.7。** 在 WallDisplayV2 型号上，固件 2.8.6 移除了允许特定型号跳过设备所有者锁定的检查，并新增 `ACTION_PREFERRED_ACTIVITY_CHANGED` 监视机制，每当 Stargate 的主 Activity 运行或 HOME 应用发生变更，该机制都会无条件将 Shelly 的 Stargate 启动器重新设为持久首选 HOME 应用（第 1 代 `WallDisplay` 编译了一个无操作的 `DeviceAdminBridge` 存根，且省略了 `ShellyDeviceAdminReceiver` 和 `PreferredActivityReceiver`，因此不会强制执行此 HOME 锁定）。固件 2.8.6 还移除了 **Uninstall all updates**（卸载所有更新）选项。固件 2.8.7 保留了同样的锁定机制。请参阅[Shelly Wall Display 固件公告](/zh-hans/hardware/panels/shelly/#当前固件与兼容性)。
 :::
 
 - [Sonoff NSPanel Pro](/zh-hans/hardware/firmware/nspanel-pro/)页面介绍 CoolKit CDN 的 URL 规则、URL 的验证方法、更新路径，以及经实机验证的刷写流程。[86P 和 120P 的构建版本](/zh-hans/hardware/firmware/builds/)分开列出。

@@ -24,7 +24,7 @@ sourceCommit: d065bdd77558dea8c6c28cb09dddd98e83118cf7
 ## 依廠商分類的韌體
 
 :::danger[Shelly Wall Display：請維持韌體 2.8.5 或更早版本]
-**在相容性驗證完成前，請勿將新版 Shelly Wall Display 型號（X2i、XL、X1i、U1 或 D1）升級至韌體 2.8.6 或 2.8.7。** 韌體 2.8.6 移除了允許個別型號略過裝置擁有者鎖定的檢查，並加入 `ACTION_PREFERRED_ACTIVITY_CHANGED` 監控機制。每當 Stargate 的主要 Activity 執行或 HOME 應用程式變更時，這個機制都會在所有型號上無條件將 Shelly 的 Stargate 啟動器重新設為永久偏好的 HOME 應用程式。韌體 2.8.6 還移除了 **Uninstall all updates**（解除安裝所有更新）選項。韌體 2.8.7 保留相同的鎖定機制。請參閱[Shelly Wall Display 韌體公告](/zh-hant/hardware/panels/shelly/#current-firmware-and-compatibility)。
+**在相容性驗證完成前，請勿將新版 Shelly Wall Display 型號（X2i、XL、X1i、U1 或 D1）升級至韌體 2.8.6 或 2.8.7。** 在 WallDisplayV2 型號上，韌體 2.8.6 移除了允許個別型號略過裝置擁有者鎖定的檢查，並加入 `ACTION_PREFERRED_ACTIVITY_CHANGED` 監控機制，每當 Stargate 的主要 Activity 執行或 HOME 應用程式變更時，這個機制都會無條件將 Shelly 的 Stargate 啟動器重新設為永久偏好的 HOME 應用程式（第 1 代 `WallDisplay` 編譯了無操作的 `DeviceAdminBridge` 虛設常式，且省略了 `ShellyDeviceAdminReceiver` 和 `PreferredActivityReceiver`，因此不會強制執行此 HOME 鎖定）。韌體 2.8.6 還移除了 **Uninstall all updates**（解除安裝所有更新）選項。韌體 2.8.7 保留相同的鎖定機制。請參閱[Shelly Wall Display 韌體公告](/zh-hant/hardware/panels/shelly/#current-firmware-and-compatibility)。
 :::
 
 - [Sonoff NSPanel Pro](/zh-hant/hardware/firmware/nspanel-pro/)：CoolKit CDN 網址規則、網址驗證方式、更新途徑，以及經實機驗證的刷寫程序。[86P 與 120P 組建](/zh-hant/hardware/firmware/builds/)分開列出。
