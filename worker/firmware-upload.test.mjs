@@ -238,7 +238,8 @@ test('unknown, malformed, revoked, and expired keys return 403 without writing t
   assert.equal(env.FIRMWARE_STAGING.puts.length, 0);
 });
 
-test('size_bytes above 5 GiB or key max_bytes returns 413 without consuming an attempt', async () => {
+test('size_bytes above 5 GiB minus 5 MiB or key max_bytes returns 413 without consuming an attempt', async () => {
+  assert.equal(HARD_MAX_BYTES, 5363466240);
   const env = makeEnv({
     'keys/PA-TEST-1234.json': activeKey({ max_bytes: HARD_MAX_BYTES }),
   });

@@ -15,13 +15,13 @@ The script only reads from your panel over ADB. It does not write to the panel, 
 
 - Read-only device probes and hardware topology (kernel/SoC info, sysfs/dev/input/sensor listings, display and audio capabilities).
 - Sanitized Android system properties (`getprop`) and `/proc/cmdline`.
-- Read-only system firmware trees (such as `/system`, `/vendor`, `/product`, `/odm`, `/system_ext`, HAL libraries, framework files and core system APKs). When root access is available (`uid=0`, `su`, or `userdebug` `adb root`), the script captures the fuller read-only partition set; without root it automatically falls back to what standard ADB `shell` (`uid=2000`) can read.
+- Read-only system firmware trees (such as `/system`, `/vendor`, `/product`, `/odm`, `/system_ext`, HAL libraries, framework files and core system APKs). When root access is already available (`uid=0` or `su`), the script captures the fuller read-only partition set; without root it automatically falls back to what standard ADB `shell` (`uid=2000`) can read and never calls `adb root`.
 
 ### Strictly excluded and redacted
 
 - **No personal or user data:** `/data`, `/sdcard`, `/storage`, `/cache`, installed user apps, accounts, Wi-Fi passwords and Home Assistant credentials are never read.
 - **No device-unique, DRM or calibration partitions:** `userdata`, `idme`, `nvram`, `nvdata`, `proinfo`, `persist`, `frp`, `dkb`, `kb`, `sec1`, `seccfg`, `security`, `vendor_storage`, `updatekey`, `misc` and `metadata` are excluded.
-- **Redacted identifiers:** serial numbers (`ro.serialno`, `dsn`, `usid`, `imei`, `meid`), MAC addresses and IP addresses are stripped from `getprop` and `/proc/cmdline` output before packaging.
+- **Redacted identifiers:** serial numbers (`ro.serialno`, `dsn`, `usid`, `imei`, `meid`), MAC addresses, and IP, gateway and DNS addresses are stripped from `getprop` and `/proc/cmdline` output before packaging, and raw serial, MAC and `bootargs` entries are omitted from device-tree captures.
 - **Private staging with automatic expiry:** uploaded archives go to private staging storage accessible only to the Panel Assistant developer and expire automatically after 60 days.
 - **No upload by default:** without `--upload-key` or `--upload-url`, the script writes only a local `.tar` file on your computer.
 
@@ -56,19 +56,19 @@ curl -fsSL https://panel-assistant.io/go/dump-firmware | bash -s -- --lite --upl
 
 ### Inspect locally before uploading
 
-To review the archive on your own machine before uploading anything, run the script with no upload flag:
+To review the archive on your own machine before uploading anything, run the script with no upload flag and `--split-mb 0` so it writes a single `.tar` file instead of splitting large archives:
 
 ```bash
-curl -fsSL https://panel-assistant.io/go/dump-firmware | bash
+curl -fsSL https://panel-assistant.io/go/dump-firmware | bash -s -- --split-mb 0
 ```
 
-Inspect the generated `.tar` file (for example with `tar -tf <FILE.tar>`). When you are happy with its contents, upload that exact file without re-dumping the panel or needing `adb`:
+Inspect the generated `.tar` file (for example with `tar -tf "./fw-example-panel-full.tar"`). When you are happy with its contents, upload that exact file without re-dumping the panel or needing `adb`:
 
 ```bash
-curl -fsSL https://panel-assistant.io/go/dump-firmware | bash -s -- --retry-upload <FILE.tar> --upload-key "<KEY>"
+curl -fsSL https://panel-assistant.io/go/dump-firmware | bash -s -- --retry-upload "./fw-example-panel-full.tar" --upload-key "<KEY>"
 ```
 
-The same `--retry-upload` command also resumes cleanly if a previous upload timed out mid-transfer.
+The same `--retry-upload` command restarts the upload from your existing local archive without dumping the panel again if a previous transfer failed.
 
 ## Windows setup (Git Bash)
 

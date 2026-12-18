@@ -9,7 +9,7 @@
 
 export const PRESIGN_PATH = '/v1/presign';
 export const DEFAULT_EXPIRES_SECONDS = 3600;
-export const HARD_MAX_BYTES = 5 * 1024 * 1024 * 1024; // 5 GiB (R2 single-PUT maximum)
+export const HARD_MAX_BYTES = 5 * 1024 * 1024 * 1024 - 5 * 1024 * 1024; // 5 GiB - 5 MiB (5,363,466,240 B, R2 single-PUT max)
 export const MAX_JSON_BYTES = 8 * 1024;
 export const MAX_FILENAME_LENGTH = 180;
 const MAX_UPLOAD_HISTORY = 20;
