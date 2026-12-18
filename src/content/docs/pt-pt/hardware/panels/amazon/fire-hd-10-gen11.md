@@ -77,7 +77,7 @@ adb shell dumpsys deviceidle whitelist +io.panelassistant.android
 
 O Fire OS define `config_amazonwindowmanager_restrictAppsDisplayOverLockScreen=true`, impedindo aplicações de terceiros de se apresentarem sobre o ecrã de bloqueio (`FLAG_SHOW_WHEN_LOCKED`). Os tablets Fire com anúncios executam também o Special Offers (`com.amazon.kindle.kso`), que injeta anúncios no ecrã de bloqueio e não pode ser desativado com `pm disable-user` no Fire OS 7.3.2.2+.
 
-Para um comportamento fiável de despertar direto para o painel, utilize um ecrã de bloqueio sem anúncios (remova o Special Offers através da sua conta Amazon ou das definições do dispositivo) e defina **Screen Lock** como **None**. Se não puder remover os anúncios do ecrã de bloqueio, mantenha o ecrã desperto ligado à corrente e reduza-o para o brilho mínimo do Panel Assistant (`3` na escala `3`–`255` de `Settings.System`), em vez de deixar o Android suspender para o ecrã de bloqueio.
+Para um comportamento fiável de despertar direto para o painel, utilize um ecrã de bloqueio sem anúncios (remova o Special Offers através da sua conta Amazon ou das definições do dispositivo) e defina **Screen Lock** como **None**. Se não puder remover os anúncios do ecrã de bloqueio, mantenha o ecrã desperto ligado à corrente e reduza o brilho para o mínimo do Panel Assistant (`3` na escala `3`–`255` de `Settings.System`), em vez de deixar o Android suspender para o ecrã de bloqueio.
 
 ### 5. Desativar Show Mode, Alexa Hands-Free e Screen Saver (Dreams)
 

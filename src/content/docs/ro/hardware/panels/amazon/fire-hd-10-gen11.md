@@ -85,7 +85,7 @@ Fire OS activează implicit Screen Saver / Dreams la andocare sau deconectare de
 
 ### 6. Evitați suporturile magnetice lângă senzorul Hall și porturile USB-C în încăperi umede
 
-Fire HD 10 include un **senzor Hall** magnetic pentru husă cu `config_lidControlsSleep=true`. Un suport de perete magnetic amplasat lângă senzorul Hall declanșează intrarea imediată în repaus a ecranului și intră în conflict cu setările de menținere trează. Testați pozițiile magneților cu ecranul pornit înainte de montarea finală sau folosiți o ramă de perete nemagnetică.
+Fire HD 10 include un **senzor Hall** magnetic pentru husă cu `config_lidControlsSleep=true`. Un suport de perete magnetic amplasat lângă senzorul Hall declanșează intrarea imediată în repaus a ecranului și intră în conflict cu setările de menținere a ecranului treaz. Testați pozițiile magneților cu ecranul pornit înainte de montarea finală sau folosiți o ramă de perete nemagnetică.
 
 Fire OS activează și **detectarea lichidelor pe USB-C** (`com.amazon.feature.liquiddetection`), care poate suspenda încărcarea prin USB-C dacă detectează umiditate în port. Aveți grijă la montarea în băi sau bucătării umede și mențineți conectorul USB-C uscat și bine ventilat.
 

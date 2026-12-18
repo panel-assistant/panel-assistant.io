@@ -77,7 +77,7 @@ adb shell dumpsys deviceidle whitelist +io.panelassistant.android
 
 Fire OS asettaa arvon `config_amazonwindowmanager_restrictAppsDisplayOverLockScreen=true`, mikä estää kolmannen osapuolen sovelluksia näkymästä lukitusnäytön päällä (`FLAG_SHOW_WHEN_LOCKED`). Mainostuetuissa Fire-tableteissa pyörii lisäksi Special Offers (`com.amazon.kindle.kso`), joka syöttää lukitusnäytön mainoksia eikä ole poistettavissa käytöstä komennolla `pm disable-user` Fire OS 7.3.2.2+ -versioissa.
 
-Luotettavaa suoraan hallintapaneeliin heräämistä varten käytä mainoksetonta lukitusnäyttöä (poista Special Offers Amazon-tilisi tai laitteen asetusten kautta) ja aseta **Screen Lock** tilaan **None**. Jos et voi poistaa lukitusnäytön mainoksia, pidä näyttö hereillä verkkovirralla ja himmennä se Panel Assistantin minimikirkkauteen (`3` asteikolla `3`–`255` asetuksessa `Settings.System`) sen sijaan, että päästäisit Androidin nukahtamaan lukitusnäyttöön.
+Luotettavaa suoraan hallintapaneeliin heräämistä varten käytä mainoksetonta lukitusnäyttöä (poista Special Offers Amazon-tilisi tai laitteen asetusten kautta) ja aseta **Screen Lock** tilaan **None**. Jos et voi poistaa lukitusnäytön mainoksia, pidä näyttö hereillä verkkovirralla ja himmennä se Panel Assistantin minimikirkkauteen (`3` `Settings.System`-asteikolla `3`–`255`) sen sijaan, että päästäisit Androidin nukahtamaan lukitusnäyttöön.
 
 ### 5. Poista Show Mode, Alexa Hands-Free ja Screen Saver (Dreams) käytöstä
 
