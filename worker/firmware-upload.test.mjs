@@ -1,7 +1,14 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash, createHmac } from 'node:crypto';
-import worker, { HARD_MAX_BYTES, presignS3Url, sanitizeFilename } from './firmware-upload.js';
+import worker, {
+  HARD_MAX_BYTES,
+  MAX_EXPIRES_SECONDS,
+  MIN_EXPIRES_SECONDS,
+  handlePresign,
+  presignS3Url,
+  sanitizeFilename,
+} from './firmware-upload.js';
 
 const ENDPOINT = 'https://upload.panel-assistant.io/v1/presign';
 const FIXED_NOW = Date.parse('2026-12-16T23:30:00Z');
@@ -81,7 +88,6 @@ const makeEnv = (keys = { 'keys/PA-TEST-1234.json': activeKey() }, over = {}, bu
   R2_ACCESS_KEY_ID: 'test-access-key',
   R2_SECRET_ACCESS_KEY: 'test-secret-key',
   PRESIGN_EXPIRES_SECONDS: '3600',
-  NOW_MS: FIXED_NOW,
   ...over,
 });
 
@@ -96,12 +102,12 @@ const post = (body, { url = ENDPOINT, method = 'POST', headers = {} } = {}) =>
     body: typeof body === 'string' ? body : JSON.stringify(body),
   });
 
-const call = async (request, env) => {
-  const response = await worker.fetch(request, env);
+const call = async (request, env, now = new Date(FIXED_NOW)) => {
+  const response = await handlePresign(request, env, { now });
   return { response, status: response.status, body: await response.json() };
 };
 
-test('presignS3Url matches an independent node:crypto SigV4 reference calculation', async () => {
+test('presignS3Url matches an independent node:crypto SigV4 reference calculation with signed content-length', async () => {
   const accessKeyId = 'TESTKEY0000000000001';
   const secretAccessKey = 'test-secret-for-sigv4-reference-check';
   const host = 'example-account.r2.cloudflarestorage.com';
@@ -109,6 +115,7 @@ test('presignS3Url matches an independent node:crypto SigV4 reference calculatio
   const objectKey = 'staging/PA-TEST-1234/panel dump.tar';
   const region = 'auto';
   const expiresIn = 3600;
+  const contentLength = 123456789;
   const now = new Date('2026-12-16T23:30:00Z');
 
   const signed = await presignS3Url({
@@ -120,6 +127,7 @@ test('presignS3Url matches an independent node:crypto SigV4 reference calculatio
     secretAccessKey,
     region,
     expiresIn,
+    contentLength,
     now,
   });
 
@@ -132,13 +140,13 @@ test('presignS3Url matches an independent node:crypto SigV4 reference calculatio
     `&X-Amz-Credential=${encodeURIComponent(`${accessKeyId}/${scope}`)}` +
     `&X-Amz-Date=${amzDate}` +
     `&X-Amz-Expires=${expiresIn}` +
-    '&X-Amz-SignedHeaders=host';
+    `&X-Amz-SignedHeaders=${encodeURIComponent('content-length;host')}`;
   const canonicalRequest = [
     'PUT',
     canonicalUri,
     canonicalQuery,
-    `host:${host}\n`,
-    'host',
+    `content-length:${contentLength}\nhost:${host}\n`,
+    'content-length;host',
     'UNSIGNED-PAYLOAD',
   ].join('\n');
   const reqHash = createHash('sha256').update(canonicalRequest).digest('hex');
@@ -186,7 +194,7 @@ test('valid presign returns a direct R2 PUT URL with unsigned content-type and i
   );
   assert.equal(parsed.searchParams.get('X-Amz-Date'), '20261216T233000Z');
   assert.equal(parsed.searchParams.get('X-Amz-Expires'), '3600');
-  assert.equal(parsed.searchParams.get('X-Amz-SignedHeaders'), 'host');
+  assert.equal(parsed.searchParams.get('X-Amz-SignedHeaders'), 'content-length;host');
   assert.match(parsed.searchParams.get('X-Amz-Signature'), /^[0-9a-f]{64}$/);
 
   const saved = JSON.parse(env.FIRMWARE_STAGING.objects.get('keys/PA-TEST-1234.json').body);
@@ -341,4 +349,36 @@ test('invalid path, method, json, size, sha256, rate limit, and missing secrets 
     ).status,
     429,
   );
+});
+
+test('PRESIGN_EXPIRES_SECONDS is clamped to R2 bounds and production fetch ignores env.NOW_MS', async () => {
+  const tooHigh = makeEnv(undefined, {
+    PRESIGN_EXPIRES_SECONDS: String(MAX_EXPIRES_SECONDS + 999),
+  });
+  const rHigh = await call(
+    post({ key: 'PA-TEST-1234', filename: 'a.tar', size_bytes: 10, sha256: VALID_SHA }),
+    tooHigh,
+  );
+  assert.equal(rHigh.status, 200);
+  assert.equal(rHigh.body.expires_in, MAX_EXPIRES_SECONDS);
+
+  const tooLow = makeEnv(undefined, { PRESIGN_EXPIRES_SECONDS: '5' });
+  const rLow = await call(
+    post({ key: 'PA-TEST-1234', filename: 'a.tar', size_bytes: 10, sha256: VALID_SHA }),
+    tooLow,
+  );
+  assert.equal(rLow.status, 200);
+  assert.equal(rLow.body.expires_in, MIN_EXPIRES_SECONDS);
+
+  // An expired key must still be rejected by worker.fetch even if a bogus env.NOW_MS is set.
+  const prodEnv = makeEnv(
+    { 'keys/PA-PAST-0001.json': activeKey({ expires_at: '2020-01-01T00:00:00Z' }) },
+    { NOW_MS: Date.parse('2019-01-01T00:00:00Z') },
+  );
+  const prodResp = await worker.fetch(
+    post({ key: 'PA-PAST-0001', filename: 'a.tar', size_bytes: 10, sha256: VALID_SHA }),
+    prodEnv,
+  );
+  assert.equal(prodResp.status, 403);
+  assert.equal((await prodResp.json()).error, 'key_expired');
 });

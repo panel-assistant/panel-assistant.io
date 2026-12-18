@@ -9,6 +9,8 @@
 
 export const PRESIGN_PATH = '/v1/presign';
 export const DEFAULT_EXPIRES_SECONDS = 3600;
+export const MIN_EXPIRES_SECONDS = 60;
+export const MAX_EXPIRES_SECONDS = 7 * 24 * 60 * 60; // 7 days (R2 SigV4 maximum)
 export const HARD_MAX_BYTES = 5 * 1024 * 1024 * 1024 - 5 * 1024 * 1024; // 5 GiB - 5 MiB (5,363,466,240 B, R2 single-PUT max)
 export const MAX_JSON_BYTES = 8 * 1024;
 export const MAX_FILENAME_LENGTH = 180;
@@ -88,7 +90,8 @@ export function formatAmzDate(date) {
 
 /**
  * Signs an AWS/R2 S3 SigV4 query-string presigned URL using WebCrypto.
- * Only `host` is signed (never `content-type`) so plain `curl -X PUT -T <file> <url>` matches.
+ * Signs `content-length;host` when `contentLength` is given (never `content-type`) so R2
+ * enforces the exact declared upload size while plain `curl -X PUT -T <file> <url>` matches.
  */
 export async function presignS3Url({
   method = 'PUT',
@@ -99,6 +102,7 @@ export async function presignS3Url({
   secretAccessKey,
   region = 'auto',
   expiresIn = DEFAULT_EXPIRES_SECONDS,
+  contentLength = null,
   now = new Date(),
   virtualHosted = false,
 }) {
@@ -110,20 +114,26 @@ export async function presignS3Url({
     .join('/');
   const canonicalUri = virtualHosted ? `/${encodedKey}` : `/${encodeRfc3986(bucket)}/${encodedKey}`;
 
+  const headerEntries = [['host', host]];
+  if (Number.isSafeInteger(contentLength) && contentLength > 0) {
+    headerEntries.push(['content-length', String(contentLength)]);
+  }
+  headerEntries.sort(([a], [b]) => a.localeCompare(b));
+  const signedHeaders = headerEntries.map(([k]) => k).join(';');
+  const canonicalHeaders = headerEntries.map(([k, v]) => `${k}:${v}\n`).join('');
+
   // Query parameters MUST be sorted lexicographically by parameter name.
   const queryParams = [
     ['X-Amz-Algorithm', 'AWS4-HMAC-SHA256'],
     ['X-Amz-Credential', `${accessKeyId}/${credentialScope}`],
     ['X-Amz-Date', amzDate],
     ['X-Amz-Expires', String(expiresIn)],
-    ['X-Amz-SignedHeaders', 'host'],
+    ['X-Amz-SignedHeaders', signedHeaders],
   ];
   const canonicalQuery = queryParams
     .map(([k, v]) => `${encodeRfc3986(k)}=${encodeRfc3986(v)}`)
     .join('&');
 
-  const canonicalHeaders = `host:${host}\n`;
-  const signedHeaders = 'host';
   const canonicalRequest = [
     method,
     canonicalUri,
@@ -178,163 +188,172 @@ function parsePositiveInt(value, fallback) {
   return Number.isSafeInteger(n) && n > 0 ? n : fallback;
 }
 
-export default {
-  async fetch(request, env) {
-    const url = new URL(request.url);
-    if (url.pathname !== PRESIGN_PATH) return json(404, { error: 'not_found' });
-    if (request.method !== 'POST') return json(405, { error: 'method_not_allowed' });
+function clampExpiresSeconds(value) {
+  const raw = parsePositiveInt(value, DEFAULT_EXPIRES_SECONDS);
+  return Math.min(Math.max(raw, MIN_EXPIRES_SECONDS), MAX_EXPIRES_SECONDS);
+}
 
-    if (
-      !env.FIRMWARE_STAGING ||
-      !env.FIRMWARE_UPLOAD_RATE ||
-      !env.R2_ACCOUNT_ID ||
-      !env.R2_BUCKET ||
-      !env.R2_ACCESS_KEY_ID ||
-      !env.R2_SECRET_ACCESS_KEY
-    ) {
+export async function handlePresign(request, env, { now = new Date() } = {}) {
+  const url = new URL(request.url);
+  if (url.pathname !== PRESIGN_PATH) return json(404, { error: 'not_found' });
+  if (request.method !== 'POST') return json(405, { error: 'method_not_allowed' });
+
+  if (
+    !env.FIRMWARE_STAGING ||
+    !env.FIRMWARE_UPLOAD_RATE ||
+    !env.R2_ACCOUNT_ID ||
+    !env.R2_BUCKET ||
+    !env.R2_ACCESS_KEY_ID ||
+    !env.R2_SECRET_ACCESS_KEY
+  ) {
+    return json(503, { error: 'unavailable' });
+  }
+
+  const address = request.headers.get('cf-connecting-ip') ?? '';
+  const { success: allowed } = await env.FIRMWARE_UPLOAD_RATE.limit({ key: address });
+  if (!allowed) return json(429, { error: 'rate_limited' });
+
+  const declared = Number(request.headers.get('content-length'));
+  if (Number.isFinite(declared) && declared > MAX_JSON_BYTES) {
+    return json(413, { error: 'request_too_large' });
+  }
+
+  let rawText;
+  try {
+    rawText = await readLimitedText(request, MAX_JSON_BYTES);
+  } catch {
+    return json(400, { error: 'invalid_json' });
+  }
+  if (rawText === null) return json(413, { error: 'request_too_large' });
+
+  let payload;
+  try {
+    payload = JSON.parse(rawText);
+  } catch {
+    return json(400, { error: 'invalid_json' });
+  }
+  if (!payload || typeof payload !== 'object' || Array.isArray(payload)) {
+    return json(400, { error: 'invalid_request' });
+  }
+
+  const key = typeof payload.key === 'string' ? payload.key.trim() : '';
+  if (!KEY_PATTERN.test(key)) return json(403, { error: 'invalid_key' });
+
+  const filename = sanitizeFilename(payload.filename);
+  if (!filename) return json(400, { error: 'invalid_filename' });
+
+  const sizeBytes = payload.size_bytes;
+  if (!Number.isSafeInteger(sizeBytes) || sizeBytes <= 0) {
+    return json(400, { error: 'invalid_size' });
+  }
+
+  let sha256 = null;
+  if (payload.sha256 !== undefined && payload.sha256 !== null && payload.sha256 !== '') {
+    if (typeof payload.sha256 !== 'string' || !SHA256_PATTERN.test(payload.sha256.trim())) {
+      return json(400, { error: 'invalid_sha256' });
+    }
+    sha256 = payload.sha256.trim().toLowerCase();
+  }
+
+  const keyPath = `keys/${key}.json`;
+  const objectKey = `staging/${key}/${filename}`;
+  const nowMs = now.getTime();
+  const expiresIn = clampExpiresSeconds(env.PRESIGN_EXPIRES_SECONDS);
+
+  for (let attempt = 0; attempt < MAX_CONFLICT_RETRIES; attempt++) {
+    let existing;
+    try {
+      existing = await env.FIRMWARE_STAGING.get(keyPath);
+    } catch {
+      return json(503, { error: 'unavailable' });
+    }
+    if (!existing) return json(403, { error: 'invalid_key' });
+
+    let record;
+    try {
+      record = JSON.parse(await existing.text());
+    } catch {
+      return json(503, { error: 'unavailable' });
+    }
+    if (!record || typeof record !== 'object' || Array.isArray(record)) {
       return json(503, { error: 'unavailable' });
     }
 
-    const address = request.headers.get('cf-connecting-ip') ?? '';
-    const { success: allowed } = await env.FIRMWARE_UPLOAD_RATE.limit({ key: address });
-    if (!allowed) return json(429, { error: 'rate_limited' });
+    if (record.revoked === true) return json(403, { error: 'key_revoked' });
 
-    const declared = Number(request.headers.get('content-length'));
-    if (Number.isFinite(declared) && declared > MAX_JSON_BYTES) {
-      return json(413, { error: 'request_too_large' });
+    const expiresAtMs = Date.parse(String(record.expires_at ?? ''));
+    if (Number.isNaN(expiresAtMs) || expiresAtMs <= nowMs) {
+      return json(403, { error: 'key_expired' });
     }
 
-    let rawText;
+    const maxUploads = parsePositiveInt(record.max_uploads, 5);
+    const usedUploads =
+      Number.isSafeInteger(record.used_uploads) && record.used_uploads >= 0
+        ? record.used_uploads
+        : 0;
+    if (usedUploads >= maxUploads) {
+      return json(403, { error: 'key_exhausted' });
+    }
+
+    const maxBytes = Math.min(parsePositiveInt(record.max_bytes, HARD_MAX_BYTES), HARD_MAX_BYTES);
+    if (sizeBytes > maxBytes) {
+      return json(413, { error: 'too_large', max_bytes: maxBytes });
+    }
+
+    const history = Array.isArray(record.uploads)
+      ? record.uploads.slice(-(MAX_UPLOAD_HISTORY - 1))
+      : [];
+    history.push({
+      at: now.toISOString(),
+      object_key: objectKey,
+      size_bytes: sizeBytes,
+      ...(sha256 ? { sha256 } : {}),
+    });
+
+    const updated = {
+      ...record,
+      used_uploads: usedUploads + 1,
+      last_presign_at: now.toISOString(),
+      uploads: history,
+    };
+
+    let saved;
     try {
-      rawText = await readLimitedText(request, MAX_JSON_BYTES);
+      saved = await env.FIRMWARE_STAGING.put(keyPath, JSON.stringify(updated, null, 2) + '\n', {
+        onlyIf: { etagMatches: existing.etag },
+        httpMetadata: { contentType: 'application/json; charset=utf-8' },
+      });
     } catch {
-      return json(400, { error: 'invalid_json' });
+      return json(503, { error: 'unavailable' });
     }
-    if (rawText === null) return json(413, { error: 'request_too_large' });
+    if (!saved) continue;
 
-    let payload;
-    try {
-      payload = JSON.parse(rawText);
-    } catch {
-      return json(400, { error: 'invalid_json' });
-    }
-    if (!payload || typeof payload !== 'object' || Array.isArray(payload)) {
-      return json(400, { error: 'invalid_request' });
-    }
+    const host = `${env.R2_ACCOUNT_ID}.r2.cloudflarestorage.com`;
+    const uploadUrl = await presignS3Url({
+      method: 'PUT',
+      host,
+      bucket: env.R2_BUCKET,
+      objectKey,
+      accessKeyId: env.R2_ACCESS_KEY_ID,
+      secretAccessKey: env.R2_SECRET_ACCESS_KEY,
+      region: 'auto',
+      expiresIn,
+      contentLength: sizeBytes,
+      now,
+    });
 
-    const key = typeof payload.key === 'string' ? payload.key.trim() : '';
-    if (!KEY_PATTERN.test(key)) return json(403, { error: 'invalid_key' });
+    return json(200, {
+      upload_url: uploadUrl,
+      object_key: objectKey,
+      expires_in: expiresIn,
+    });
+  }
 
-    const filename = sanitizeFilename(payload.filename);
-    if (!filename) return json(400, { error: 'invalid_filename' });
+  return json(409, { error: 'conflict_retry' });
+}
 
-    const sizeBytes = payload.size_bytes;
-    if (!Number.isSafeInteger(sizeBytes) || sizeBytes <= 0) {
-      return json(400, { error: 'invalid_size' });
-    }
-
-    let sha256 = null;
-    if (payload.sha256 !== undefined && payload.sha256 !== null && payload.sha256 !== '') {
-      if (typeof payload.sha256 !== 'string' || !SHA256_PATTERN.test(payload.sha256.trim())) {
-        return json(400, { error: 'invalid_sha256' });
-      }
-      sha256 = payload.sha256.trim().toLowerCase();
-    }
-
-    const keyPath = `keys/${key}.json`;
-    const objectKey = `staging/${key}/${filename}`;
-    const now = typeof env.NOW_MS === 'number' ? new Date(env.NOW_MS) : new Date();
-    const nowMs = now.getTime();
-    const expiresIn = parsePositiveInt(env.PRESIGN_EXPIRES_SECONDS, DEFAULT_EXPIRES_SECONDS);
-
-    for (let attempt = 0; attempt < MAX_CONFLICT_RETRIES; attempt++) {
-      let existing;
-      try {
-        existing = await env.FIRMWARE_STAGING.get(keyPath);
-      } catch {
-        return json(503, { error: 'unavailable' });
-      }
-      if (!existing) return json(403, { error: 'invalid_key' });
-
-      let record;
-      try {
-        record = JSON.parse(await existing.text());
-      } catch {
-        return json(503, { error: 'unavailable' });
-      }
-      if (!record || typeof record !== 'object' || Array.isArray(record)) {
-        return json(503, { error: 'unavailable' });
-      }
-
-      if (record.revoked === true) return json(403, { error: 'key_revoked' });
-
-      const expiresAtMs = Date.parse(String(record.expires_at ?? ''));
-      if (Number.isNaN(expiresAtMs) || expiresAtMs <= nowMs) {
-        return json(403, { error: 'key_expired' });
-      }
-
-      const maxUploads = parsePositiveInt(record.max_uploads, 5);
-      const usedUploads =
-        Number.isSafeInteger(record.used_uploads) && record.used_uploads >= 0
-          ? record.used_uploads
-          : 0;
-      if (usedUploads >= maxUploads) {
-        return json(403, { error: 'key_exhausted' });
-      }
-
-      const maxBytes = Math.min(parsePositiveInt(record.max_bytes, HARD_MAX_BYTES), HARD_MAX_BYTES);
-      if (sizeBytes > maxBytes) {
-        return json(413, { error: 'too_large', max_bytes: maxBytes });
-      }
-
-      const history = Array.isArray(record.uploads)
-        ? record.uploads.slice(-(MAX_UPLOAD_HISTORY - 1))
-        : [];
-      history.push({
-        at: now.toISOString(),
-        object_key: objectKey,
-        size_bytes: sizeBytes,
-        ...(sha256 ? { sha256 } : {}),
-      });
-
-      const updated = {
-        ...record,
-        used_uploads: usedUploads + 1,
-        last_presign_at: now.toISOString(),
-        uploads: history,
-      };
-
-      let saved;
-      try {
-        saved = await env.FIRMWARE_STAGING.put(keyPath, JSON.stringify(updated, null, 2) + '\n', {
-          onlyIf: { etagMatches: existing.etag },
-          httpMetadata: { contentType: 'application/json; charset=utf-8' },
-        });
-      } catch {
-        return json(503, { error: 'unavailable' });
-      }
-      if (!saved) continue;
-
-      const host = `${env.R2_ACCOUNT_ID}.r2.cloudflarestorage.com`;
-      const uploadUrl = await presignS3Url({
-        method: 'PUT',
-        host,
-        bucket: env.R2_BUCKET,
-        objectKey,
-        accessKeyId: env.R2_ACCESS_KEY_ID,
-        secretAccessKey: env.R2_SECRET_ACCESS_KEY,
-        region: 'auto',
-        expiresIn,
-        now,
-      });
-
-      return json(200, {
-        upload_url: uploadUrl,
-        object_key: objectKey,
-        expires_in: expiresIn,
-      });
-    }
-
-    return json(409, { error: 'conflict_retry' });
+export default {
+  fetch(request, env) {
+    return handlePresign(request, env);
   },
 };

@@ -15,14 +15,13 @@ The script only reads from your panel over ADB. It does not write to the panel, 
 
 - Read-only device probes and hardware topology (kernel/SoC info, sysfs/dev/input/sensor listings, display and audio capabilities).
 - Sanitized Android system properties (`getprop`) and `/proc/cmdline`.
-- Read-only system firmware trees (such as `/system`, `/vendor`, `/product`, `/odm`, `/system_ext`, HAL libraries, framework files and core system APKs). When root access is already available (`uid=0` or `su`), the script captures the fuller read-only partition set; without root it automatically falls back to what standard ADB `shell` (`uid=2000`) can read and never calls `adb root`.
+- Read-only system firmware trees from a strict allowlist (`/system`, `/vendor`, `/product`, `/system_ext`, `/odm`, `/oem` — HAL libraries, framework files and core system APKs). When root access is already available (`uid=0` or `su`), the script also captures a strict allowlist of boot-chain partitions (`boot`, `init_boot`, `vendor_boot`, `dtbo`, `dtb`, `vbmeta`, `recovery`, `lk`/`uboot`, `tee`/`trust`, `resource`, `logo`); without root it falls back to what standard ADB `shell` (`uid=2000`) can read and never calls `adb root`.
 
 ### Strictly excluded and redacted
 
-- **No personal or user data:** `/data`, `/sdcard`, `/storage`, `/cache`, installed user apps, accounts, Wi-Fi passwords and Home Assistant credentials are never read.
-- **No device-unique, DRM or calibration partitions:** `userdata`, `idme`, `nvram`, `nvdata`, `proinfo`, `persist`, `frp`, `dkb`, `kb`, `sec1`, `seccfg`, `security`, `vendor_storage`, `updatekey`, `misc` and `metadata` are excluded.
-- **Redacted identifiers:** serial numbers (`ro.serialno`, `dsn`, `usid`, `imei`, `meid`), MAC addresses, and IP, gateway and DNS addresses are stripped from `getprop` and `/proc/cmdline` output before packaging, and raw serial, MAC and `bootargs` entries are omitted from device-tree captures.
-- **Private staging with automatic expiry:** uploaded archives go to private staging storage accessible only to the Panel Assistant developer and expire automatically after 60 days.
+- **Allowlist-only collection (no user or device-unique partitions):** because the script only reads the allowlisted system trees and boot-chain partitions above, `/data`, `/sdcard`, `/storage`, `/cache`, installed user apps, accounts, Wi-Fi passwords, Home Assistant credentials and vendor device-unique/DRM/calibration partitions (such as `userdata`, `idme`, `nvram`, `nvdata`, `modemst1`/`modemst2`, `efs`, `proinfo`, `persist`, `frp`, `sec1`, `seccfg`, `vendor_storage`, `misc` and `metadata`) are never read.
+- **Redacted identifiers:** serial numbers (`ro.serialno`, `dsn`, `usid`, `imei`, `meid`), MAC addresses, and IP, gateway and DNS addresses are stripped from `getprop` and `/proc/cmdline` output before packaging, `Serial` lines are stripped from `/proc/cpuinfo`, and raw serial, modem, MAC and `bootargs` entries are omitted from device-tree captures.
+- **Private staging and archive retention:** uploaded archives land in private staging storage accessible only to the Panel Assistant developer (automatically deleted from staging after 60 days) and may be kept privately in the project's firmware archive to maintain hardware support for your panel.
 - **No upload by default:** without `--upload-key` or `--upload-url`, the script writes only a local `.tar` file on your computer.
 
 ## 1. Get a submission key
@@ -68,7 +67,7 @@ Inspect the generated `.tar` file (for example with `tar -tf "./fw-example-panel
 curl -fsSL https://panel-assistant.io/go/dump-firmware | bash -s -- --retry-upload "./fw-example-panel-full.tar" --upload-key "<KEY>"
 ```
 
-The same `--retry-upload` command restarts the upload from your existing local archive without dumping the panel again if a previous transfer failed.
+The same `--retry-upload` command restarts the upload from your existing local archive without dumping the panel again if a previous transfer failed (each retry uses one of the key's 5 attempts).
 
 ## Windows setup (Git Bash)
 
