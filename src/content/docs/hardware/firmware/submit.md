@@ -5,7 +5,7 @@ description: Collect a read-only, privacy-scrubbed Android firmware dump over AD
 
 If you have an Android wall panel that Panel Assistant does not yet support cleanly — or whose sensors, relays, buttons, LEDs or brightness controls are not mapped yet — sharing a read-only firmware dump lets us add a hardware profile or driver without needing your physical panel.
 
-The dump script is open source under the Apache-2.0 licence, runs read-only on your panel, excludes personal data and device-unique partitions, and uploads nothing unless you explicitly pass an upload key or URL. The script lives in the public Android repository, and `https://panel-assistant.io/go/dump-firmware` redirects directly to it on GitHub. You can read every line of [tools/dump-android-firmware.sh on GitHub](https://github.com/panel-assistant/android/blob/main/tools/dump-android-firmware.sh) before running it, or run it in local mode first and inspect the `.tar` archive yourself.
+The dump script is open source under the Apache-2.0 licence, runs read-only on your panel, excludes personal storage and device-unique partitions, and uploads nothing unless you explicitly pass an upload key or URL. The script lives in the public Android repository, and `https://panel-assistant.io/go/dump-firmware` redirects directly to it on GitHub. You can read every line of [tools/dump-android-firmware.sh on GitHub](https://github.com/panel-assistant/android/blob/main/tools/dump-android-firmware.sh) before running it, or run it in local mode first and inspect the `.tar` archive yourself.
 
 ## Privacy and what is collected
 
@@ -13,16 +13,14 @@ The script only reads from your panel over ADB. It does not write to the panel, 
 
 ### Collected
 
-- Read-only device probes and hardware topology (kernel/SoC info, sysfs/dev/input/sensor listings, display and audio capabilities).
-- Sanitized Android system properties (`getprop`) and `/proc/cmdline`.
-- Read-only system firmware trees (such as `/system`, `/vendor`, `/product`, `/odm`, `/system_ext`, HAL libraries, framework files and core system APKs). When root access is already available (`uid=0` or `su`), the script captures the fuller read-only partition set; without root it automatically falls back to what standard ADB `shell` (`uid=2000`) can read and never calls `adb root`.
+- **Diagnostic probes (`probe/`):** kernel, SoC, sysfs, `/dev`, input, audio and storage topology, `pm list packages -s` (system packages only), `pm list features`, `cmd overlay list`, redacted `getprop`, `/proc/cmdline` and `/proc/cpuinfo`, filtered `/sys/firmware/devicetree/base`, and raw `dumpsys` output for `sensorservice`, `display`, `audio`, `media.camera`, `power`, `battery`, `input` and `webviewupdate`. Raw `dumpsys` output (especially `dumpsys input` and `dumpsys display`) reflects live system state and can include currently focused app package or window names.
+- **Firmware trees and partitions (`fs/`, `raw_partitions/`):** read-only system firmware trees from a strict allowlist (`/system`, `/vendor`, `/product`, `/system_ext`, `/odm`, `/oem` — HAL libraries, framework files and core system APKs). When root access is already available (`uid=0` or `su`), the script also captures a strict allowlist of boot-chain partitions (`boot`, `init_boot`, `vendor_boot`, `dtbo`, `dtb`, `vbmeta`, `vbmeta_system`, `vbmeta_vendor`, `recovery`, `lk`, `uboot`, `tee`, `tee1`, `trust` and their `_a` slot variants, plus `resource` and `logo`, and raw `super` only when `--include-super` is explicitly passed); without root it falls back to what standard ADB `shell` (`uid=2000`) can read and never calls `adb root`.
 
-### Strictly excluded and redacted
+### Excluded storage and redaction
 
-- **No personal or user data:** `/data`, `/sdcard`, `/storage`, `/cache`, installed user apps, accounts, Wi-Fi passwords and Home Assistant credentials are never read.
-- **No device-unique, DRM or calibration partitions:** `userdata`, `idme`, `nvram`, `nvdata`, `proinfo`, `persist`, `frp`, `dkb`, `kb`, `sec1`, `seccfg`, `security`, `vendor_storage`, `updatekey`, `misc` and `metadata` are excluded.
-- **Redacted identifiers:** serial numbers (`ro.serialno`, `dsn`, `usid`, `imei`, `meid`), MAC addresses, and IP, gateway and DNS addresses are stripped from `getprop` and `/proc/cmdline` output before packaging, and raw serial, MAC and `bootargs` entries are omitted from device-tree captures.
-- **Private staging with automatic expiry:** uploaded archives go to private staging storage accessible only to the Panel Assistant developer and expire automatically after 60 days.
+- **Excluded storage and partitions:** firmware collection only reads the allowlisted system trees and boot-chain partitions above (plus `super` only with `--include-super`), so `/data`, `/sdcard`, `/storage`, `/cache`, user-app APKs and app data, accounts, Wi-Fi passwords, Home Assistant credentials and vendor device-unique/DRM/calibration partitions (such as `userdata`, `idme`, `nvram`, `nvdata`, `modemst1`/`modemst2`, `efs`, `proinfo`, `persist`, `frp`, `sec1`, `seccfg`, `vendor_storage`, `misc` and `metadata`) are not read from storage. As noted under Diagnostic probes above, live `dumpsys` text can still mention currently focused app or window names.
+- **Redacted identifiers:** serial numbers (`ro.serialno`, `dsn`, `usid`, `imei`, `meid`), MAC addresses, and IP, gateway and DNS addresses are replaced with redaction placeholders in `getprop` and `/proc/cmdline` before packaging, the `Serial` value in `/proc/cpuinfo` is replaced with `<REDACTED>` (the redacted line itself remains), and device-tree captures omit files whose names match `serial-number`, `bootargs`, `*serial*`/`*SERIAL*`, `*imei*`/`*IMEI*`, `*meid*`/`*MEID*`, `*dsn*`/`*DSN*`, `*mac*`/`*MAC*` or `*ethaddr*`/`*ETHADDR*`.
+- **Private staging and archive retention:** uploaded archives land in private staging storage accessible only to the Panel Assistant developer (automatically deleted from staging after 60 days) and may be kept privately in the project's firmware archive to maintain hardware support for your panel.
 - **No upload by default:** without `--upload-key` or `--upload-url`, the script writes only a local `.tar` file on your computer.
 
 ## 1. Get a submission key
@@ -62,13 +60,21 @@ To review the archive on your own machine before uploading anything, run the scr
 curl -fsSL https://panel-assistant.io/go/dump-firmware | bash -s -- --split-mb 0
 ```
 
-Inspect the generated `.tar` file (for example with `tar -tf "./fw-example-panel-full.tar"`). When you are happy with its contents, upload that exact file without re-dumping the panel or needing `adb`:
+The outer `.tar` holds `probe/*.txt` plus nested archives (`probe/devicetree.tar.gz` and `fs/*.tar.gz` or `fs/*.tar.zst`), so `tar -tf` on the outer archive only shows those top-level paths. Extract it into an empty directory to read `probe/*.txt` (including `dumpsys_*.txt`) and list any nested archive before uploading:
+
+```bash
+mkdir inspect && tar -xf "./fw-example-panel-full.tar" -C inspect
+ls -la inspect/*/probe/
+tar -tzf inspect/*/probe/devicetree.tar.gz
+```
+
+When you are happy with its contents, upload that exact `.tar` file without re-dumping the panel or needing `adb`:
 
 ```bash
 curl -fsSL https://panel-assistant.io/go/dump-firmware | bash -s -- --retry-upload "./fw-example-panel-full.tar" --upload-key "<KEY>"
 ```
 
-The same `--retry-upload` command restarts the upload from your existing local archive without dumping the panel again if a previous transfer failed.
+The same `--retry-upload` command restarts the upload from your existing local archive without dumping the panel again if a previous transfer failed (each retry uses one of the key's 5 attempts).
 
 ## Windows setup (Git Bash)
 
