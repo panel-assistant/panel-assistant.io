@@ -1,0 +1,40 @@
+---
+title: Umbral de la interfaz moderna de Home Assistant
+description: Home Assistant sirve una versión moderna y otra de compatibilidad de su panel de control. El motor del navegador del panel determina cuál recibe. Consulta el umbral actual, cómo ha cambiado y qué supone quedar por debajo.
+sidebar:
+  label: Umbral de la interfaz moderna
+  order: 2.5
+---
+
+import FrontendFloor from '../../../../../components/FrontendFloor.astro';
+
+Home Assistant distribuye su panel de control en dos versiones. Cada vez que un panel abre Home Assistant, la página comprueba el motor del navegador. Si alcanza o supera el **umbral de la interfaz moderna**, recibe la versión moderna. Si queda por debajo, recibe la versión de compatibilidad, convertida a un JavaScript más antiguo y con código adicional de compatibilidad.
+
+<FrontendFloor current />
+
+En la mayoría de los paneles, el motor es el WebView del sistema Android, así que la cifra que debes comparar es su versión de Chromium. La guía de [actualización del WebView del sistema](/es/hardware/guides/update-the-webview/) explica cómo consultarla y actualizarla.
+
+<a id="what-the-legacy-build-costs"></a>
+
+## Qué supone usar la versión de compatibilidad
+
+Salvo que el motor sea demasiado antiguo para mostrar el panel de control, un panel por debajo del umbral sigue mostrándolo, por lo que es fácil pasar por alto la diferencia. Estas son las consecuencias.
+
+- **Velocidad.** La versión de compatibilidad ocupa más y hace que el navegador trabaje más. Los procesadores lentos de algunos paneles lo acusan sobre todo en la primera carga del panel de control.
+- **Pruebas.** Los desarrolladores de Home Assistant y la mayoría de sus usuarios ejecutan la versión moderna. Por eso, los problemas que solo aparecen en la versión de compatibilidad tardan más en detectarse.
+- **Tarjetas personalizadas.** Las tarjetas y los paneles instalados desde HACS traen su propio código, escrito para navegadores actuales. Home Assistant no lo convierte para la versión de compatibilidad, así que algunos no se cargan en motores antiguos.
+- **Correcciones de seguridad.** Las correcciones de seguridad de Chromium llegan solo a sus versiones actuales, que están por encima del umbral de Home Assistant. Un motor por debajo del umbral ya no las recibe.
+
+## El umbral va cambiando
+
+Home Assistant fija el umbral según las versiones de los navegadores en uso cuando se compila la interfaz de cada versión. Por eso puede cambiar de una versión a otra. Para Chromium fue 109 durante la mayor parte de 2025 y 2026, hasta que Home Assistant 2026.9 lo elevó a 129. Desde entonces ha subido aproximadamente una versión al mes. Un WebView que hoy supere el umbral puede quedar por debajo más adelante si no se actualiza.
+
+Mantener todos los paneles por encima del umbral es uno de los objetivos principales de Panel Assistant.
+
+## Historial del umbral
+
+La tabla muestra la versión mínima de cada motor que recibe la versión moderna, para cada versión de Home Assistant desde la 2025.1. Edge, Opera y Samsung Internet la reciben si su propia versión alcanza el mínimo de su columna o si su versión de Chromium alcanza el mínimo de la columna de Chromium. Por eso, una actualización de Home Assistant puede hacer que pasen a la versión de compatibilidad aunque no cambie la columna de Chromium. Los demás navegadores basados en Chromium reciben la versión moderna cuando su versión de Chromium alcanza el umbral de esa columna. Cuando un iPad solicita el sitio web de escritorio, como hace por defecto, se identifica como Safari en un Mac. En modo móvil se identifica como un iPhone.
+
+<FrontendFloor />
+
+Esta tabla se genera a partir de la prueba `isModern` de la interfaz de cada versión (en `hass_frontend/index.html` del paquete `home-assistant-frontend` que fija Home Assistant). Se actualiza automáticamente cuando Home Assistant publica una versión.

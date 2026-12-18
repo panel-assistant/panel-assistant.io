@@ -1,0 +1,40 @@
+---
+title: Minimikrav för Home Assistants moderna gränssnitt
+description: Home Assistant levererar en modern och en äldre variant av kontrollpanelen. Panelens webbläsarmotor avgör vilken den får. Här ser du vilka versioner som krävs i dag, hur kraven har ändrats och vad den äldre varianten innebär.
+sidebar:
+  label: Minimikrav för modernt gränssnitt
+  order: 2.5
+---
+
+import FrontendFloor from '../../../../../components/FrontendFloor.astro';
+
+Home Assistant levererar kontrollpanelen i två varianter. Varje gång en panel öppnar Home Assistant kontrolleras webbläsarmotorn. En motor som uppfyller **minimikravet** får den moderna varianten. En äldre motor får den äldre varianten, som har anpassats till äldre JavaScript och innehåller extra kod för kompatibilitet.
+
+<FrontendFloor current />
+
+På de flesta paneler är motorn Androids system-WebView. Jämför i så fall dess Chromium-version med minimikravet. [Uppdatera systemets WebView](/sv/hardware/guides/update-the-webview/) beskriver hur du hittar versionsnumret och uppdaterar WebView.
+
+<a id="what-the-legacy-build-costs"></a>
+
+## Vad den äldre varianten innebär
+
+Så länge motorn är tillräckligt ny för att visa kontrollpanelen över huvud taget kan en panel som inte når minimikravet ändå visa den. Därför är det lätt att missa skillnaden.
+
+- **Hastighet.** Den äldre varianten är större och kräver mer arbete av webbläsaren. Det märks främst när kontrollpanelen läses in på en panel med långsam processor.
+- **Testning.** Home Assistants utvecklare och de flesta användare kör den moderna varianten, så problem som bara finns i den äldre varianten upptäcks senare.
+- **Anpassade kort.** Kort och paneler som installeras via HACS innehåller egen kod som är skriven för aktuella webbläsare. Home Assistant anpassar inte den koden till den äldre varianten, så en del laddas inte på gamla motorer.
+- **Säkerhetsfixar.** Chromium ger bara ut säkerhetsfixar för sina aktuella versioner, som ligger över Home Assistants minimikrav. En motor som inte når kravet får därför inga fler säkerhetsfixar.
+
+## Minimikravet höjs med tiden
+
+Home Assistant utgår från de webbläsarversioner som används när varje utgåvas gränssnitt byggs. Därför kan kravet ändras mellan utgåvor. För Chromium låg det på 109 under större delen av 2025 och 2026, tills Home Assistant 2026.9 höjde det till 129. Sedan dess har kravet höjts med ungefär en version i månaden. En WebView som uppfyller kravet i dag kan falla under det senare om den inte uppdateras.
+
+Ett av Panel Assistants främsta mål är att alla paneler ligger över minimikravet.
+
+## Versionsgränser över tid
+
+Tabellen visar den lägsta version av varje motor som får den moderna varianten för varje utgåva av Home Assistant sedan 2025.1. Edge, Opera och Samsung Internet får den moderna varianten om antingen webbläsarens egen version når gränsen i dess kolumn eller dess Chromium-version når gränsen i Chromium-kolumnen. En uppdatering av Home Assistant kan alltså göra att de får den äldre varianten även om Chromium-kolumnen inte ändras. Andra Chromium-baserade webbläsare får den moderna varianten så snart deras Chromium-version når gränsen i Chromium-kolumnen. En iPad identifierar sig som Safari på en Mac när den begär webbplatser i datorläge, vilket är standard, och annars som en iPhone.
+
+<FrontendFloor />
+
+Tabellen bygger på kontrollen `isModern` i varje utgåvas gränssnitt (`hass_frontend/index.html` i den version av paketet `home-assistant-frontend` som Home Assistant använder) och uppdateras automatiskt när Home Assistant publicerar en utgåva.

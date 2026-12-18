@@ -9,7 +9,7 @@ screen: 10,1 hüvelyk, 1280 × 800
 support: Előzetes
 root: Nincs rootjog. A beállításhoz elegendő a Meta ADB-kapcsolója.
 webview_ships_with: 'Meta WebView, Chromium 131.0.6778.39 a 3051355900018050 firmware-en'
-webview_can_reach: 'Chromium 131. Az ellenőrzött gyári firmware csak a gyártói WebView-t engedi. Újabb szolgáltatót nem igazoltunk. Ez a főverzió már nem kap Chromium-biztonsági javításokat.'
+webview_can_reach: 'Chromium 138 — csak a gyártói WebView használható. A Meta 2026 novemberében 16.0.1-re frissítette. Más szolgáltatót a rendszer nem fogad el. Ez a főverzió már nem kap Chromium-biztonsági javításokat.'
 released: '2019'
 evidence: [bench, firmware, documented]
 sidebar:
@@ -36,23 +36,23 @@ A készülék jól használható panelként, de néhány szokatlan feltételhez 
 
 Meta Portal, Facebook Portal, Portal (2nd gen), Portal 10", WD50JM modell. Az Android a modellt `Portal`, az eszközt és az alaplapot `omni`, a terméket `omni_prod`, a gyártót és a márkát `Facebook`, a hardverplatformot pedig `atlas` néven jelenti.
 
-|             |                                                                                                                                                                                                          |
-| ----------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| SoC         | Qualcomm **QCS605**, 8 mag                                                                                                                                                                               |
-| RAM         | Kb. **3 GB** (az Android 2,85 GB-ot jelez)                                                                                                                                                               |
-| Tárhely     | 6,7 GB az alkalmazásokhoz és adatokhoz, beállítás után kb. 3,9 GB szabad. Memóriakártya-foglalat nincs.                                                                                                  |
-| Kijelző     | **1280×800 képpontos**, fekvő, 10,1 hüvelyk, **kb. 149 ppi**. Az Android alapsűrűsége 160 dpi. A FocalTech érintésvezérlő dupla koppintással ébreszt.                                                    |
-| Android     | 10 (API 29), éles `user` build, a SELinux enforcing módban fut, arm64-v8a                                                                                                                                |
-| WebView     | A Meta saját Chromium **131** verziója. Az ellenőrzött gyári firmware csak gyártói WebView-t enged, újabb szolgáltatót nem igazoltunk. Ez a főverzió már nem kap Chromium-biztonsági javításokat.        |
-| Érzékelők   | **Gyorsulásmérő** és dőlésérzékelés, valamint **színt is mérő környezetifény-érzékelő**. **Közelségérzékelő nincs.**                                                                                     |
-| Kamera      | **13 MP-es** érzékelő a keret bal felső sarkában, mellette **zöld kamerajelző fény**. Az alkalmazások, köztük a panelalkalmazás, 1280×720-as felbontást kapnak.                                          |
-| Hang        | **Két mikrofon**, egy hangszóró                                                                                                                                                                          |
-| Adatvédelem | **Háromállású csúszka**. Az első állásban a kamera és a mikrofonok be vannak kapcsolva, a másodikban a kamera le van takarva, a harmadikban a kamera le van takarva és a mikrofonok ki vannak kapcsolva. |
-| Gombok      | Hangerő növelése és csökkentése. Bekapcsológomb nincs.                                                                                                                                                   |
-| Rádiók      | Wi-Fi, Bluetooth **Bluetooth Low Energy** támogatással                                                                                                                                                   |
-| Csatlakozók | **USB-C**, ezen keresztül működik az ADB                                                                                                                                                                 |
-| Rootjog     | Nincs. `su` nincs, a rendszerbetöltő feloldására nincs ismert módszer. Az ADB a Meta saját Debug beállításából érhető el.                                                                                |
-| Megjelenés  | 2019 (szeptemberben jelentették be, októberben került forgalomba)                                                                                                                                        |
+|             |                                                                                                                                                                                                                                         |
+| ----------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| SoC         | Qualcomm **QCS605**, 8 mag                                                                                                                                                                                                              |
+| RAM         | Kb. **3 GB** (az Android 2,85 GB-ot jelez)                                                                                                                                                                                              |
+| Tárhely     | 6,7 GB az alkalmazásokhoz és adatokhoz, beállítás után kb. 3,9 GB szabad. Memóriakártya-foglalat nincs.                                                                                                                                 |
+| Kijelző     | **1280×800 képpontos**, fekvő, 10,1 hüvelyk, **kb. 149 ppi**. Az Android alapsűrűsége 160 dpi. A FocalTech érintésvezérlő dupla koppintással ébreszt.                                                                                   |
+| Android     | 10 (API 29), éles `user` build, a SELinux enforcing módban fut, arm64-v8a                                                                                                                                                               |
+| WebView     | A Meta saját WebView-ja, gyárilag Chromium **131**, a Meta 2026. novemberi frissítése után **138**. Csak a gyártói szolgáltató használható, másikat a rendszer nem fogad el. Ez a főverzió már nem kap Chromium-biztonsági javításokat. |
+| Érzékelők   | **Gyorsulásmérő** és dőlésérzékelés, valamint **színt is mérő környezetifény-érzékelő**. **Közelségérzékelő nincs.**                                                                                                                    |
+| Kamera      | **13 MP-es** érzékelő a keret bal felső sarkában, mellette **zöld kamerajelző fény**. Az alkalmazások, köztük a panelalkalmazás, 1280×720-as felbontást kapnak.                                                                         |
+| Hang        | **Két mikrofon**, egy hangszóró                                                                                                                                                                                                         |
+| Adatvédelem | **Háromállású csúszka**. Az első állásban a kamera és a mikrofonok be vannak kapcsolva, a másodikban a kamera le van takarva, a harmadikban a kamera le van takarva és a mikrofonok ki vannak kapcsolva.                                |
+| Gombok      | Hangerő növelése és csökkentése. Bekapcsológomb nincs.                                                                                                                                                                                  |
+| Rádiók      | Wi-Fi, Bluetooth **Bluetooth Low Energy** támogatással                                                                                                                                                                                  |
+| Csatlakozók | **USB-C**, ezen keresztül működik az ADB                                                                                                                                                                                                |
+| Rootjog     | Nincs. `su` nincs, a rendszerbetöltő feloldására nincs ismert módszer. Az ADB a Meta saját Debug beállításából érhető el.                                                                                                               |
+| Megjelenés  | 2019 (szeptemberben jelentették be, októberben került forgalomba)                                                                                                                                                                       |
 
 <a id="before-you-buy"></a>
 
@@ -100,7 +100,7 @@ Ezután a szokásos módon [add hozzá a panelt](/hu/install/installing-ha-panel
 
 ## Mi működik?
 
-- **Az irányítópult** gördülékenyen fut a Meta saját Chromium 131 WebView-jában.
+- **Az irányítópult** gördülékenyen fut a Meta saját WebView-jában (Chromium 131, a Meta 2026. novemberi frissítése óta Chromium 138).
 - **Kamera.** Mint minden panelen, alapértelmezés szerint ki van kapcsolva. A Beállítás lap **Kamera** kártyáján kapcsolható be. Ezután 1280×720-as videófolyamot és állóképeket ad a Home Assistantnak, és használat közben világít a Portal zöld kamerajelző fénye.
 - **Mikrofonok, ébresztőszó és hangos válaszok.** A panel felismerte az ébresztőszót, a Home Assistant hangfeldolgozási folyamata pedig a Portal hangszóróján válaszolt. Lásd a [hangasszisztenst](/hu/manage/voice-assistant/).
 - **Környezeti fény**, színinformációval együtt, szokásos androidos érzékelőként az adaptív fényerőhöz és a Home Assistanthoz.

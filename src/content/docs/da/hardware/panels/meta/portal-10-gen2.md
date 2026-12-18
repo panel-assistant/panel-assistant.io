@@ -9,7 +9,7 @@ screen: '10,1 tommer, 1280 × 800'
 support: 'Foreløbig understøttelse'
 root: 'Ingen root. Metas ADB-kontakt er tilstrækkelig til opsætningen'
 webview_ships_with: 'Meta WebView, Chromium 131.0.6778.39 på firmware 3051355900018050'
-webview_can_reach: 'Chromium 131. Kun producentens WebView på verificeret fabriksfirmware. Ingen nyere verificeret WebView-implementering. Denne hovedversion modtager ikke længere sikkerhedsrettelser til Chromium'
+webview_can_reach: 'Chromium 138, kun fra producenten. Meta opdaterede sin WebView til 16.0.1 i november 2026. Panelet accepterer ingen anden implementering. Denne hovedversion modtager ikke længere sikkerhedsrettelser til Chromium.'
 released: '2019'
 evidence: [bench, firmware, documented]
 sidebar:
@@ -36,23 +36,23 @@ Det er et godt panel med nogle usædvanlige vilkår, som for det meste skyldes M
 
 Meta Portal, Facebook Portal, Portal (2nd gen), Portal 10", model WD50JM. Android rapporterer modellen `Portal`, enhed og kort `omni`, produkt `omni_prod`, producent og mærke `Facebook` og hardwareplatformen `atlas`.
 
-|           |                                                                                                                                                                                                           |
-| --------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| SoC       | Qualcomm **QCS605**, 8 kerner                                                                                                                                                                             |
-| RAM       | Ca. **3 GB** (Android rapporterer 2,85 GB)                                                                                                                                                                |
-| Lager     | 6,7 GB til apps og data, ca. 3,9 GB ledig efter opsætning. Ingen plads til hukommelseskort                                                                                                                |
-| Skærm     | **1280×800** liggende, 10,1 tommer, **ca. 149 ppi**, med Androids grundtæthed på 160 dpi. FocalTech-touchcontroller med vækning ved dobbelttryk                                                           |
-| Android   | 10 (API 29), produktionsbuild af typen `user`, SELinux i håndhævende tilstand, arm64-v8a                                                                                                                  |
-| WebView   | Metas egen Chromium **131**. Kun producentens WebView på verificeret fabriksfirmware, uden en nyere verificeret implementering. Denne hovedversion modtager ikke længere sikkerhedsrettelser til Chromium |
-| Sensorer  | **Accelerometer** og hældning, **omgivelseslys med farve**. **Ingen nærhedssensor**                                                                                                                       |
-| Kamera    | **13 MP** øverst til venstre i rammen med en **grøn kameraindikator** ved siden af. Apps som panelappen får tilbudt 1280×720                                                                              |
-| Lyd       | **To mikrofoner**, én højttaler                                                                                                                                                                           |
-| Privatliv | **Skydeknap med tre positioner**. Kamera og mikrofoner slået til, kamera dækket, samt kamera dækket og mikrofoner slået fra                                                                               |
-| Knapper   | Lydstyrke op og ned. Ingen tænd/sluk-knap                                                                                                                                                                 |
-| Radioer   | Wi-Fi, Bluetooth med **Bluetooth Low Energy**                                                                                                                                                             |
-| Stik      | **USB-C**, bruges til ADB                                                                                                                                                                                 |
-| Root      | Ingen. Ingen `su`, og ingen kendt metode til at låse bootloaderen op. ADB kommer fra Metas egen indstilling Debug                                                                                         |
-| Udgivet   | 2019 (præsenteret i september, til salg i oktober)                                                                                                                                                        |
+|           |                                                                                                                                                                                                                                        |
+| --------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| SoC       | Qualcomm **QCS605**, 8 kerner                                                                                                                                                                                                          |
+| RAM       | Ca. **3 GB** (Android rapporterer 2,85 GB)                                                                                                                                                                                             |
+| Lager     | 6,7 GB til apps og data, ca. 3,9 GB ledig efter opsætning. Ingen plads til hukommelseskort                                                                                                                                             |
+| Skærm     | **1280×800** liggende, 10,1 tommer, **ca. 149 ppi**, med Androids grundtæthed på 160 dpi. FocalTech-touchcontroller med vækning ved dobbelttryk                                                                                        |
+| Android   | 10 (API 29), produktionsbuild af typen `user`, SELinux i håndhævende tilstand, arm64-v8a                                                                                                                                               |
+| WebView   | Metas egen WebView med Chromium **131** fra fabrikken og **138** efter Metas opdatering i november 2026. Panelet accepterer kun producentens implementering. Denne hovedversion modtager ikke længere sikkerhedsrettelser til Chromium |
+| Sensorer  | **Accelerometer** og hældning, **omgivelseslys med farve**. **Ingen nærhedssensor**                                                                                                                                                    |
+| Kamera    | **13 MP** øverst til venstre i rammen med en **grøn kameraindikator** ved siden af. Apps som panelappen får tilbudt 1280×720                                                                                                           |
+| Lyd       | **To mikrofoner**, én højttaler                                                                                                                                                                                                        |
+| Privatliv | **Skydeknap med tre positioner**. Kamera og mikrofoner slået til, kamera dækket, samt kamera dækket og mikrofoner slået fra                                                                                                            |
+| Knapper   | Lydstyrke op og ned. Ingen tænd/sluk-knap                                                                                                                                                                                              |
+| Radioer   | Wi-Fi, Bluetooth med **Bluetooth Low Energy**                                                                                                                                                                                          |
+| Stik      | **USB-C**, bruges til ADB                                                                                                                                                                                                              |
+| Root      | Ingen. Ingen `su`, og ingen kendt metode til at låse bootloaderen op. ADB kommer fra Metas egen indstilling Debug                                                                                                                      |
+| Udgivet   | 2019 (præsenteret i september, til salg i oktober)                                                                                                                                                                                     |
 
 <a id="before-you-buy"></a>
 
@@ -100,7 +100,7 @@ Du vælger selv **betjeningspanelets zoom**. Med Portals oprindelige tæthed vis
 
 ## Det virker
 
-- **Betjeningspanelet** kører jævnt i Metas egen Chromium 131-WebView.
+- **Betjeningspanelet** kører jævnt i Metas egen WebView (Chromium 131 og siden Metas opdatering i november 2026 også 138).
 - **Kamera.** Det er slået fra som standard ligesom på andre paneler. Slå det til på kortet **Kamera** under Konfigurér. Det leverer derefter en stream på 1280×720 og stillbilleder til Home Assistant. Portals grønne kameraindikator lyser, mens kameraet er i brug.
 - **Mikrofoner, aktiveringsord og talte svar.** Aktiveringsordet blev genkendt, og Home Assistants stemmeforløb svarede via Portals højttaler. Se [stemmeassistent](/da/manage/voice-assistant/).
 - **Omgivelseslys**, herunder farve, måles med en almindelig Android-sensor til brug for adaptiv lysstyrke og Home Assistant.

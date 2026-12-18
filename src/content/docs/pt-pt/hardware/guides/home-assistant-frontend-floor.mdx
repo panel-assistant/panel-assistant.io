@@ -1,0 +1,40 @@
+---
+title: Limiar da interface moderna do Home Assistant
+description: O Home Assistant disponibiliza uma versão moderna e uma versão de compatibilidade do painel de controlo. O motor do navegador do painel determina qual recebe. Consulte o limiar atual, como tem evoluído e as consequências de ficar abaixo dele.
+sidebar:
+  label: Limiar da interface moderna
+  order: 2.5
+---
+
+import FrontendFloor from '../../../../../components/FrontendFloor.astro';
+
+O Home Assistant disponibiliza duas versões do painel de controlo. Sempre que um painel abre o Home Assistant, a página verifica o motor do navegador. Um motor que atinja ou ultrapasse o **limiar da interface moderna** recebe a versão moderna. Os motores mais antigos recebem a versão de compatibilidade, convertida para JavaScript de uma versão anterior e com código adicional de compatibilidade.
+
+<FrontendFloor current />
+
+Na maioria dos painéis, o motor é o WebView de sistema do Android. O número a comparar é, por isso, a respetiva versão do Chromium. O guia [Atualizar o WebView de sistema](/pt-pt/hardware/guides/update-the-webview/) explica como consultar a versão instalada e passar para uma versão mais recente.
+
+<a id="what-the-legacy-build-costs"></a>
+
+## O custo da versão de compatibilidade
+
+Um painel abaixo do limiar continua a apresentar o painel de controlo, desde que o motor não seja demasiado antigo para o conseguir mostrar. Por isso, é fácil não reparar na diferença. Estas são as consequências.
+
+- **Velocidade.** A versão de compatibilidade é maior e exige mais trabalho do navegador. Nos painéis com processadores lentos, isso nota-se sobretudo no primeiro carregamento do painel de controlo.
+- **Testes.** Os programadores do Home Assistant e a maioria dos utilizadores usam a versão moderna. Os problemas que só surgem na versão de compatibilidade acabam por ser detetados mais tarde.
+- **Cartões personalizados.** Os cartões e painéis instalados pelo HACS trazem código próprio, escrito para navegadores atuais. O Home Assistant não converte esse código para a versão de compatibilidade, pelo que alguns não carregam num motor antigo.
+- **Correções de segurança.** O Chromium só publica correções de segurança para as versões atuais, que ficam acima do limiar do Home Assistant. Um motor abaixo do limiar deixou, por isso, de as receber.
+
+## O limiar muda
+
+O Home Assistant define o limiar em função das versões dos navegadores em uso quando compila a interface de cada versão. É por isso que o limiar pode mudar de uma versão para outra. Para o Chromium, foi 109 durante a maior parte de 2025 e 2026, até o Home Assistant 2026.9 o subir para 129. Desde então, tem subido cerca de uma versão por mês. Um WebView que hoje ultrapasse o limiar pode ficar abaixo dele mais tarde, se não for atualizado.
+
+Manter todos os painéis acima do limiar é um dos principais objetivos do Panel Assistant.
+
+## Histórico do limiar
+
+A tabela mostra a versão mínima de cada motor que recebe a versão moderna, para cada versão do Home Assistant desde a 2025.1. O Edge, o Opera e o Samsung Internet recebem a versão moderna se a sua versão atingir o limiar da respetiva coluna ou se a sua versão do Chromium atingir o da coluna Chromium. Uma atualização do Home Assistant pode fazê-los passar para a versão de compatibilidade mesmo que a coluna Chromium não mude. Os restantes navegadores baseados no Chromium recebem a versão moderna quando a sua versão do Chromium atinge o limiar dessa coluna. Um iPad apresenta-se como Safari num Mac quando pede a versão para computador dos sites, que é a predefinição. Em modo móvel, apresenta-se como um iPhone.
+
+<FrontendFloor />
+
+Esta tabela é gerada a partir do teste `isModern` da interface de cada versão, em `hass_frontend/index.html`, no pacote `home-assistant-frontend` cuja versão o Home Assistant fixa. É atualizada automaticamente quando o Home Assistant publica uma versão.

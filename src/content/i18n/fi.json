@@ -209,5 +209,14 @@
   "hardware.sold_as.name": "Nimi",
   "hardware.sold_as.difference": "Erot",
   "hardware.sold_as.main_name": "Ensisijainen nimi",
-  "hardware.sold_as.same_hardware": "Sama laitteisto"
+  "hardware.sold_as.same_hardware": "Sama laitteisto",
+  "floor.current": "Home Assistant {core} tarjoaa nykyaikaisen koontiversion Chromiumille ja Androidin WebView’lle versiosta {chromium} alkaen, Firefoxille ja GeckoView’lle versiosta {firefox} alkaen sekä Safarille versiosta {safari} alkaen",
+  "floor.requirement": " (selainmoottorin on tuettava myös JavaScriptin seuraavia ominaisuuksia: {features})",
+  "floor.legacy": ". Tätä vanhemmat versiot saavat vanhan koontiversion.",
+  "floor.history": "Nykyaikaisen käyttöliittymän vähimmäisversioiden historia",
+  "floor.range": "{first}–{last}",
+  "floor.chromium": "Chromium ja Androidin WebView",
+  "floor.firefox": "Firefox ja GeckoView",
+  "floor.safari": "Safari Macissa, sivustojen työpöytäversiot iPadissa",
+  "floor.ios": "iPhone, sivustojen mobiiliversiot iPadissa"
 }

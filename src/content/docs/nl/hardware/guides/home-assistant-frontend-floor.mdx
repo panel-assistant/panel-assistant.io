@@ -1,0 +1,40 @@
+---
+title: Minimumversies voor de moderne frontend van Home Assistant
+description: Home Assistant levert een moderne en een oudere versie van het dashboard. De browser-engine van het paneel bepaalt welke versie het krijgt. Bekijk de huidige minimumversies, hoe die zijn veranderd en wat het betekent om eronder te zitten.
+sidebar:
+  label: Minimumversies voor de moderne frontend
+  order: 2.5
+---
+
+import FrontendFloor from '../../../../../components/FrontendFloor.astro';
+
+Home Assistant levert zijn dashboard in twee versies. Telkens wanneer een paneel Home Assistant opent, controleert de pagina de browser-engine. Een engine die de **minimumversie voor de moderne frontend** haalt, krijgt de moderne versie. Oudere engines krijgen de oudere versie, die is omgezet naar ouder JavaScript en extra compatibiliteitscode bevat.
+
+<FrontendFloor current />
+
+Op de meeste panelen is de browser-engine Androids systeem-WebView. Vergelijk dan de Chromium-versie van de WebView met de minimumversie. In [De systeem-WebView bijwerken](/nl/hardware/guides/update-the-webview/) lees je hoe je de versie opzoekt en de WebView bijwerkt.
+
+<a id="what-the-legacy-build-costs"></a>
+
+## Nadelen van de oudere versie
+
+Een paneel onder de minimumversie geeft het dashboard nog steeds weer zolang de engine daar nieuw genoeg voor is. Daardoor valt het verschil niet snel op. De oudere versie heeft een aantal nadelen.
+
+- **Snelheid.** De oudere versie is groter en vraagt meer werk van de browser. Op een paneel met een trage processor merk je dat vooral wanneer het dashboard voor het eerst wordt geladen.
+- **Tests.** De ontwikkelaars van Home Assistant en de meeste gebruikers gebruiken de moderne versie. Problemen die alleen in de oudere versie optreden, worden daardoor later ontdekt.
+- **Aangepaste kaarten.** Kaarten en panelen uit HACS brengen eigen code mee die is geschreven voor huidige browsers. Home Assistant zet die code niet om voor de oudere versie. Daardoor worden sommige kaarten en panelen op een oude browser-engine niet geladen.
+- **Beveiligingsupdates.** Chromium krijgt alleen beveiligingsupdates voor de huidige versies. Die liggen boven de minimumversie van Home Assistant. Een engine onder de minimumversie krijgt die updates dus niet meer.
+
+## De minimumversies lopen op
+
+Home Assistant bepaalt de minimumversies op basis van de browserversies die in gebruik zijn op het moment dat de frontend voor een release wordt gebouwd. Daarom kunnen ze van release tot release veranderen. Voor Chromium was de minimumversie gedurende het grootste deel van 2025 en 2026 versie 109, totdat Home Assistant 2026.9 de grens verhoogde naar 129. Sindsdien is de grens ongeveer één versie per maand gestegen. Een WebView die nu de minimumversie haalt, kan daar later onder vallen als je die niet bijwerkt.
+
+Een van de belangrijkste doelen van Panel Assistant is om elk paneel boven de minimumversie te houden.
+
+## Geschiedenis van de minimumversies
+
+Voor elke Home Assistant-release sinds 2025.1 toont de tabel de laagste versie van elke browser-engine die de moderne versie krijgt. Edge, Opera en Samsung Internet krijgen de moderne versie als hun eigen versie de waarde in hun kolom haalt of hun Chromium-versie de waarde in de Chromium-kolom haalt. Een Home Assistant-update kan ze dus naar de oudere versie laten overschakelen terwijl de Chromium-kolom gelijk blijft. Andere browsers op basis van Chromium krijgen de moderne versie zodra hun Chromium-versie de waarde in de Chromium-kolom haalt. Een iPad meldt zich als Safari op een Mac wanneer die om desktopwebsites vraagt. Dat is de standaardinstelling. Anders meldt de iPad zich als een iPhone.
+
+<FrontendFloor />
+
+De tabel wordt samengesteld uit de test `isModern` in de frontend van elke release. Die staat in `hass_frontend/index.html` in de versie van het pakket `home-assistant-frontend` die Home Assistant vastlegt. De tabel wordt automatisch bijgewerkt zodra Home Assistant een release publiceert.

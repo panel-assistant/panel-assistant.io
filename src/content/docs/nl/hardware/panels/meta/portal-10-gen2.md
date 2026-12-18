@@ -8,7 +8,8 @@ android: '10'
 screen: 10.1 in, 1280 × 800
 support: Voorlopig
 root: Geen root; Meta's ADB-schakelaar volstaat voor het instellen
-webview: Meta's eigen Chromium 131-WebView
+webview_ships_with: 'Meta WebView, Chromium 131.0.6778.39 op firmware 3051355900018050'
+webview_can_reach: 'Chromium 138, uitsluitend via Meta. Meta werkte zijn WebView in november 2026 bij naar 16.0.1. Het apparaat accepteert geen andere provider. Deze hoofdversie ontvangt geen Chromium-beveiligingsupdates meer.'
 released: '2019'
 evidence: [bench, firmware, documented]
 sidebar:
@@ -33,23 +34,23 @@ De belangrijkste gegevens: **houd het Meta-account aangemeld**, want de ADB-scha
 
 Meta Portal, Facebook Portal, Portal (2e generatie), Portal 10", model WD50JM. Android meldt model `Portal`, apparaat en bord `omni`, product `omni_prod`, fabrikant en merk `Facebook`, hardwareplatform `atlas`.
 
-|               |                                                                                                                                                       |
-| ------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
-| SoC           | Qualcomm **QCS605**, 8 kernen                                                                                                                         |
-| RAM           | Ongeveer **3 GB** (Android meldt 2.85 GB)                                                                                                             |
-| Opslag        | 6.7 GB voor apps en gegevens, ongeveer 3.9 GB vrij na instellen; geen geheugenkaartsleuf                                                              |
-| Scherm        | **1280×800** liggend, 10,1 inch, **ongeveer 149 ppi**, bij Androids basisdichtheid 160 dpi. FocalTech-aanraakcontroller met dubbeltikken om te wekken |
-| Android       | 10 (API 29), productie-`user`-build, SELinux enforcing; arm64-v8a                                                                                     |
-| WebView       | Meta's eigen WebView-build, Chromium **131**, actueel gehouden door Meta's achtergrondupdater. Geen WebView-werk nodig                                |
-| Sensoren      | **Versnellingsmeter** en kanteling; **omgevingslicht met kleur**. **Geen nabijheidssensor**                                                           |
-| Camera        | **13MP**-sensor linksboven in de rand, met een **groen cameralampje** ernaast. Apps zoals de paneel-app krijgen 1280×720 aangeboden                   |
-| Audio         | **Twee microfoons**, één luidspreker                                                                                                                  |
-| Privacy       | **Schuif met drie standen**: camera en microfoons aan; camera afgedekt; camera afgedekt en microfoons uit                                             |
-| Knoppen       | Volume omhoog en omlaag. Geen aan-uitknop                                                                                                             |
-| Radio's       | Wifi, Bluetooth met **Bluetooth Low Energy**                                                                                                          |
-| Aansluitingen | **USB-C**, gebruikt voor ADB                                                                                                                          |
-| Root          | Geen. Geen `su`, geen bekende bootloaderontgrendeling. ADB komt uit Meta's eigen Debug-instelling                                                     |
-| Uitgebracht   | 2019 (aangekondigd in september, te koop in oktober)                                                                                                  |
+|               |                                                                                                                                                                                                                            |
+| ------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| SoC           | Qualcomm **QCS605**, 8 kernen                                                                                                                                                                                              |
+| RAM           | Ongeveer **3 GB** (Android meldt 2.85 GB)                                                                                                                                                                                  |
+| Opslag        | 6.7 GB voor apps en gegevens, ongeveer 3.9 GB vrij na instellen; geen geheugenkaartsleuf                                                                                                                                   |
+| Scherm        | **1280×800** liggend, 10,1 inch, **ongeveer 149 ppi**, bij Androids basisdichtheid 160 dpi. FocalTech-aanraakcontroller met dubbeltikken om te wekken                                                                      |
+| Android       | 10 (API 29), productie-`user`-build, SELinux enforcing; arm64-v8a                                                                                                                                                          |
+| WebView       | Meta’s eigen WebView, af fabriek met Chromium **131** en sinds Meta’s update van november 2026 met **138**. Het apparaat accepteert alleen Meta’s provider. Deze hoofdversie krijgt geen Chromium-beveiligingsupdates meer |
+| Sensoren      | **Versnellingsmeter** en kanteling; **omgevingslicht met kleur**. **Geen nabijheidssensor**                                                                                                                                |
+| Camera        | **13MP**-sensor linksboven in de rand, met een **groen cameralampje** ernaast. Apps zoals de paneel-app krijgen 1280×720 aangeboden                                                                                        |
+| Audio         | **Twee microfoons**, één luidspreker                                                                                                                                                                                       |
+| Privacy       | **Schuif met drie standen**: camera en microfoons aan; camera afgedekt; camera afgedekt en microfoons uit                                                                                                                  |
+| Knoppen       | Volume omhoog en omlaag. Geen aan-uitknop                                                                                                                                                                                  |
+| Radio's       | Wifi, Bluetooth met **Bluetooth Low Energy**                                                                                                                                                                               |
+| Aansluitingen | **USB-C**, gebruikt voor ADB                                                                                                                                                                                               |
+| Root          | Geen. Geen `su`, geen bekende bootloaderontgrendeling. ADB komt uit Meta's eigen Debug-instelling                                                                                                                          |
+| Uitgebracht   | 2019 (aangekondigd in september, te koop in oktober)                                                                                                                                                                       |
 
 ## Vóór je aankoop
 
@@ -89,7 +90,7 @@ Eén instelling kies je zelf: **dashboardzoom**. Bij de eigen dichtheid van de P
 
 ## Wat werkt
 
-- **Het dashboard**, soepel, in Meta's eigen actuele WebView.
+- **Het dashboard** draait soepel in Meta’s eigen WebView (Chromium 131 en sinds Meta’s update van november 2026 ook 138).
 - **Camera.** Standaard uit, zoals op elk paneel, en ingeschakeld via de kaart **Camera** in Configureren. Deze biedt dan een stream van 1280×720 en stilstaande beelden aan Home Assistant en het groene cameralampje van de Portal brandt tijdens gebruik.
 - **Microfoons, activeringswoord en gesproken antwoorden.** Het activeringswoord werd herkend en de Home Assistant-spraakpipeline antwoordde via de Portal-luidspreker. Zie [spraakassistent](/nl/manage/voice-assistant/).
 - **Omgevingslicht**, inclusief kleur, als gewone Android-sensor, voor adaptieve helderheid en Home Assistant.
