@@ -4,6 +4,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import sharp from 'sharp';
 import variants from './variants.json' with { type: 'json' };
 
 const page = (path) => readFileSync(new URL(`../../dist/${path}`, import.meta.url), 'utf8');
@@ -15,7 +16,8 @@ test('the English home page has the stage exactly when candidates are listed', (
     assert.match(html, /class="hero not-content one-column"/);
     assert.doesNotMatch(html, /class="scene/);
   } else {
-    assert.doesNotMatch(html, /hero-stage|one-column|\/hero\//);
+    // The link-preview picture lives in /hero/ and is named on every page, stage or no stage.
+    assert.doesNotMatch(html, /hero-stage|one-column|\/hero\/(?!social-card\.jpg)/);
     assert.match(html, /<figure class="scene/);
   }
 });
@@ -25,5 +27,24 @@ test('other languages keep the two-column hero', () => {
     const html = page(`${lang}/index.html`);
     assert.doesNotMatch(html, /hero-stage|one-column/, lang);
     assert.match(html, /<figure class="scene/, lang);
+  }
+});
+
+test('every page names a link-preview picture that the site serves at the stated size', async () => {
+  for (const path of ['index.html', 'de/index.html', 'start/getting-started/index.html']) {
+    const html = page(path);
+    const meta = (key) =>
+      html.match(new RegExp(`<meta (?:property|name)="${key}" content="([^"]*)"`))?.[1];
+    const image = meta('og:image');
+    assert.match(image ?? '', /^https:\/\/panel-assistant\.io\//, path);
+    assert.equal(meta('twitter:image'), image, path);
+    const file = new URL(`../../dist${new URL(image).pathname}`, import.meta.url);
+    const { width, height, format } = await sharp(readFileSync(file)).metadata();
+    assert.equal(format, 'jpeg', path);
+    assert.deepEqual(
+      [String(width), String(height)],
+      [meta('og:image:width'), meta('og:image:height')],
+      path,
+    );
   }
 });
