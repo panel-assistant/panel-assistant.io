@@ -5,8 +5,21 @@
 import Default from '@astrojs/starlight/components/Head.astro';
 import manrope from '@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2?url';
 import sourceSans from '@fontsource-variable/source-sans-3/files/source-sans-3-latin-wght-normal.woff2?url';
+import { SOCIAL_CARD } from '../hero/social-card.mjs';
+// Starlight sends twitter:card summary_large_image but no image, so a shared link showed no
+// picture. Every page names one card, a frame of the home page film. Link-preview fetchers need
+// an absolute address.
+const card = new URL(SOCIAL_CARD.src, Astro.site).href;
 ---
 
 <Default />
 <link rel="preload" href={manrope} as="font" type="font/woff2" crossorigin />
 <link rel="preload" href={sourceSans} as="font" type="font/woff2" crossorigin />
+<meta property="og:image" content={card} />
+<meta property="og:image:width" content={String(SOCIAL_CARD.width)} />
+<meta property="og:image:height" content={String(SOCIAL_CARD.height)} />
+<meta
+  property="og:image:alt"
+  content="A wall panel showing a Home Assistant dashboard while it answers a spoken request."
+/>
+<meta name="twitter:image" content={card} />

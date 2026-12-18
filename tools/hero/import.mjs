@@ -15,6 +15,7 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
 import { format } from 'prettier';
+import { writeSocialCard } from './social-card.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 const variants = JSON.parse(readFileSync(join(root, 'src/hero/variants.json'), 'utf8'));
@@ -79,6 +80,8 @@ for (const [id, { source: stem }] of Object.entries(variants.candidates)) {
 
 const text = await format(JSON.stringify(manifest), { parser: 'json' });
 await writeFile(MANIFEST, text);
+// The link-preview card is a crop of a poster written above, so it follows every import.
+if (Object.keys(manifest).length) await writeSocialCard(root);
 console.log(
   `wrote ${MANIFEST.slice(root.length + 1)} with ${Object.keys(manifest).length} candidate(s)`,
 );
