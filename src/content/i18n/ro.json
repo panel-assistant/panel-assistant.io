@@ -209,5 +209,14 @@
   "hardware.sold_as.name": "Denumire",
   "hardware.sold_as.difference": "Diferențe",
   "hardware.sold_as.main_name": "Denumire principală",
-  "hardware.sold_as.same_hardware": "Același hardware"
+  "hardware.sold_as.same_hardware": "Același hardware",
+  "floor.current": "Home Assistant {core} oferă versiunea modernă pentru Chromium și Android WebView începând cu versiunea {chromium}, pentru Firefox și GeckoView începând cu {firefox} și pentru Safari începând cu {safari}",
+  "floor.requirement": " (motorul trebuie să accepte și următoarele funcționalități JavaScript: {features})",
+  "floor.legacy": ". Versiunile mai vechi primesc varianta de compatibilitate.",
+  "floor.history": "Istoricul pragului pentru interfața modernă",
+  "floor.range": "{first}–{last}",
+  "floor.chromium": "Chromium și Android WebView",
+  "floor.firefox": "Firefox și GeckoView",
+  "floor.safari": "Safari pe Mac, site-uri în mod desktop pe iPad",
+  "floor.ios": "iPhone, site-uri în mod mobil pe iPad"
 }

@@ -65,7 +65,7 @@ Android 版本以 Meta 開發者文件為準。第 2 代系列、Mini 和 Go 使
 - **必須先登入 Meta 帳號，才能進入設定。** Meta 提供 Facebook 和 WhatsApp 登入，實測僅 Facebook 能成功登入。把 Portal 當作面板使用期間，請保持帳號登入。[10"（第 2 代）頁面](/zh-hant/hardware/panels/meta/portal-10-gen2/#before-you-buy)說明了原因。
 - **原廠韌體沒有 root 權限。** 零售版 Portal 出廠時搭載鎖定的正式建置版本，沒有 `su`，也沒有已知的 bootloader 解鎖方式。社群研究已回報可在特定建置版本上暫時以特權執行佈建，見 [CVE-2026-43499](#cve-2026-43499-and-community-provisioning)。Panel Assistant 在 Portal 上無需 root，但需要 root 的自行更新與以螢幕截圖為基礎的遠端控制功能無法使用。實測的 Portal 執行 Android 10，低於無 root 時透過無障礙服務擷取螢幕截圖所需的 Android 11。
 - **設定過程中，Panel Assistant 會嘗試關閉回報 `omni` 或 `aloha` 的 Portal 的套件驗證功能。** 關閉後，Android 安裝程式在安裝應用程式及其更新時會略過 Meta 的簽章檢查，面板應用程式的更新也在此範圍內。設定過程會記錄之後要還原的驗證設定。首次記錄時若驗證功能已關閉，則會記錄原廠預設的啟用狀態。在 Panel Assistant 中選擇 **Remove from this panel**（從此面板移除）時，會嘗試透過網路 ADB 還原記錄的設定。還原失敗時仍可繼續移除應用程式。
-- **Meta 自家的 WebView。** 實測的 Portal 10 吋（第 2 代）執行 Meta 的 Chromium **131**。經驗證的原廠韌體只接受 Meta 的提供者，目前沒有經過驗證且可用的新版引擎。Chromium 131 已不再收到 Chromium 安全性修正，不過目前沒有儀表板故障可歸因於它。下述社群佈建研究尚未建立經過驗證的 WebView 升級方式。其他 Portal 型號的版本與可達版本上限仍未經驗證。
+- **Meta 自家的 WebView。** 經驗證的原廠韌體只接受 Meta 的 WebView，因此只有 Meta 能提高版本。實測的 Portal 10 吋（第 2 代）出廠時搭載 Chromium **131**。2026 年 11 月，Meta 自家的更新程式安裝了 WebView 16.0.1（Chromium **138**）。Chromium 138 已不再收到 Chromium 安全性修正，不過目前沒有儀表板故障可歸因於它。下述社群佈建研究尚未確認有其他 WebView 升級方式。其他 Portal 型號的版本與可升級上限仍未經驗證。
 - **Meta 正逐步停止 Portal 的服務。** Meta 在 2022 年停止販售 Portal，此後陸續撤除部分功能。未來可能有更多 Meta 自家的服務停止運作，登入方式也可能受影響。面板應用程式不依賴這些服務，但 Meta 帳號與需要透過帳號才能開啟的 ADB 開關，都由 Meta 掌控。
 
 <a id="cve-2026-43499-and-community-provisioning"></a>

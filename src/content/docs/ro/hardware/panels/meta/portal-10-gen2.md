@@ -9,7 +9,7 @@ screen: 10,1 inchi, 1280 × 800
 support: Preliminar
 root: Fără root. Opțiunea ADB de la Meta este suficientă pentru configurare
 webview_ships_with: 'Meta WebView, Chromium 131.0.6778.39 pe firmware 3051355900018050'
-webview_can_reach: 'Chromium 131. Pe firmware-ul din fabrică verificat este disponibil numai furnizorul Meta. Niciun furnizor mai nou nu a fost validat. Această versiune majoră nu mai primește remedieri de securitate Chromium'
+webview_can_reach: 'Chromium 138 — doar furnizorul producătorului. Meta și-a actualizat WebView la 16.0.1 în noiembrie 2026. Niciun alt furnizor nu este acceptat. Această versiune majoră nu mai primește remedieri de securitate Chromium.'
 released: '2019'
 evidence: [bench, firmware, documented]
 sidebar:
@@ -36,23 +36,23 @@ Este un panou bun, cu câteva condiții neobișnuite, în mare parte impuse de M
 
 Meta Portal, Facebook Portal, Portal (a doua generație), Portal 10", model WD50JM. Android raportează modelul `Portal`, dispozitivul și placa `omni`, produsul `omni_prod`, producătorul și marca `Facebook` și platforma hardware `atlas`.
 
-|                     |                                                                                                                                                                                                                          |
-| ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| SoC                 | Qualcomm **QCS605**, 8 nuclee                                                                                                                                                                                            |
-| RAM                 | Aproximativ **3 GB** (Android raportează 2,85 GB)                                                                                                                                                                        |
-| Stocare             | 6,7 GB pentru aplicații și date, aproximativ 3,9 GB liberi după configurare. Fără slot pentru card de memorie.                                                                                                           |
-| Ecran               | **1280×800**, peisaj, 10,1 inchi, **aproximativ 149 ppi**, la densitatea de bază Android de 160 dpi. Controler tactil FocalTech cu trezire prin atingere dublă.                                                          |
-| Android             | 10 (API 29), compilare de producție `user`, SELinux în modul enforcing, arm64-v8a                                                                                                                                        |
-| WebView             | Chromium **131** de la Meta. Doar furnizorul Meta este disponibil pe firmware-ul din fabrică verificat. Nu a fost validat un furnizor mai nou. Această versiune majoră nu mai primește remedieri de securitate Chromium. |
-| Senzori             | **Accelerometru** și înclinare, **lumină ambiantă, inclusiv culoarea**. **Fără senzor de proximitate.**                                                                                                                  |
-| Cameră              | Senzor de **13 MP** în colțul din stânga sus al ramei, cu un **indicator luminos verde** alături. Aplicațiile, inclusiv aplicația panoului, au la dispoziție rezoluția 1280×720.                                         |
-| Audio               | **Două microfoane**, un difuzor                                                                                                                                                                                          |
-| Confidențialitate   | **Comutator glisant cu trei poziții**: camera și microfoanele active, camera acoperită, respectiv camera acoperită și microfoanele oprite                                                                                |
-| Butoane             | Mărire și reducere a volumului. Fără buton de pornire.                                                                                                                                                                   |
-| Conectivitate radio | Wi-Fi, Bluetooth cu **Bluetooth Low Energy**                                                                                                                                                                             |
-| Conectori           | **USB-C**, folosit pentru ADB                                                                                                                                                                                            |
-| Root                | Fără root. Nu există `su` și nu este cunoscută o metodă de deblocare a încărcătorului de pornire. ADB se activează din setarea Debug a Meta.                                                                             |
-| Lansare             | 2019 (anunțat în septembrie, la vânzare în octombrie)                                                                                                                                                                    |
+|                     |                                                                                                                                                                                                                                     |
+| ------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| SoC                 | Qualcomm **QCS605**, 8 nuclee                                                                                                                                                                                                       |
+| RAM                 | Aproximativ **3 GB** (Android raportează 2,85 GB)                                                                                                                                                                                   |
+| Stocare             | 6,7 GB pentru aplicații și date, aproximativ 3,9 GB liberi după configurare. Fără slot pentru card de memorie.                                                                                                                      |
+| Ecran               | **1280×800**, peisaj, 10,1 inchi, **aproximativ 149 ppi**, la densitatea de bază Android de 160 dpi. Controler tactil FocalTech cu trezire prin atingere dublă.                                                                     |
+| Android             | 10 (API 29), compilare de producție `user`, SELinux în modul enforcing, arm64-v8a                                                                                                                                                   |
+| WebView             | WebView propriu Meta, cu Chromium **131** din fabrică și **138** după actualizarea Meta din noiembrie 2026. Este acceptat doar furnizorul producătorului. Această versiune majoră nu mai primește remedieri de securitate Chromium. |
+| Senzori             | **Accelerometru** și înclinare, **lumină ambiantă, inclusiv culoarea**. **Fără senzor de proximitate.**                                                                                                                             |
+| Cameră              | Senzor de **13 MP** în colțul din stânga sus al ramei, cu un **indicator luminos verde** alături. Aplicațiile, inclusiv aplicația panoului, au la dispoziție rezoluția 1280×720.                                                    |
+| Audio               | **Două microfoane**, un difuzor                                                                                                                                                                                                     |
+| Confidențialitate   | **Comutator glisant cu trei poziții**: camera și microfoanele active, camera acoperită, respectiv camera acoperită și microfoanele oprite                                                                                           |
+| Butoane             | Mărire și reducere a volumului. Fără buton de pornire.                                                                                                                                                                              |
+| Conectivitate radio | Wi-Fi, Bluetooth cu **Bluetooth Low Energy**                                                                                                                                                                                        |
+| Conectori           | **USB-C**, folosit pentru ADB                                                                                                                                                                                                       |
+| Root                | Fără root. Nu există `su` și nu este cunoscută o metodă de deblocare a încărcătorului de pornire. ADB se activează din setarea Debug a Meta.                                                                                        |
+| Lansare             | 2019 (anunțat în septembrie, la vânzare în octombrie)                                                                                                                                                                               |
 
 <a id="before-you-buy"></a>
 
@@ -100,7 +100,7 @@ Apoi [adaugă panoul](/ro/install/installing-ha-paneld/) în Panel Assistant ca 
 
 ## Ce funcționează
 
-- **Tabloul de bord** se afișează fluent în WebView Chromium 131 de la Meta.
+- **Tabloul de bord** se afișează fluent în WebView de la Meta (Chromium 131, respectiv Chromium 138 de la actualizarea Meta din noiembrie 2026).
 - **Camera** este oprită implicit, ca pe orice panou. O pornești din cardul **Cameră** din Configurare. Apoi furnizează flux video la 1280×720 și imagini către Home Assistant, iar indicatorul verde de pe Portal se aprinde cât timp este folosită.
 - **Microfoanele, cuvântul de activare și răspunsurile vocale.** Cuvântul de activare a fost recunoscut, iar asistentul vocal Home Assistant a răspuns prin difuzorul Portalului. Vezi [Asistent vocal](/ro/manage/voice-assistant/).
 - **Lumina ambiantă**, inclusiv culoarea, este disponibilă printr-un senzor Android obișnuit, pentru reglarea adaptivă a luminozității și pentru Home Assistant.

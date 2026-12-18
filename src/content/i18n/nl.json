@@ -210,5 +210,14 @@
   "hardware.sold_as.name": "Naam",
   "hardware.sold_as.difference": "Verschillen",
   "hardware.sold_as.main_name": "Hoofdnaam",
-  "hardware.sold_as.same_hardware": "Dezelfde hardware"
+  "hardware.sold_as.same_hardware": "Dezelfde hardware",
+  "floor.current": "Home Assistant {core} levert de moderne versie aan Chromium en Android WebView {chromium} of hoger, Firefox en GeckoView {firefox} of hoger en Safari {safari} of hoger",
+  "floor.requirement": " (de engine moet ook {features} in JavaScript ondersteunen)",
+  "floor.legacy": ". Oudere versies krijgen de oudere versie.",
+  "floor.history": "Geschiedenis van de minimumversies voor de moderne frontend",
+  "floor.range": "{first} tot {last}",
+  "floor.chromium": "Chromium en Android WebView",
+  "floor.firefox": "Firefox en GeckoView",
+  "floor.safari": "Safari op een Mac, desktopwebsites op iPad",
+  "floor.ios": "iPhone, mobiele websites op iPad"
 }

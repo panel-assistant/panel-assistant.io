@@ -206,5 +206,14 @@
   "hardware.sold_as.name": "Név",
   "hardware.sold_as.difference": "Eltérések",
   "hardware.sold_as.main_name": "Elsődleges név",
-  "hardware.sold_as.same_hardware": "Ugyanaz a hardver"
+  "hardware.sold_as.same_hardware": "Ugyanaz a hardver",
+  "floor.current": "A Home Assistant {core} a modern változatot a Chromium és az Android WebView {chromium} vagy újabb, a Firefox és a GeckoView {firefox} vagy újabb, valamint a Safari {safari} vagy újabb verzióinak adja",
+  "floor.requirement": " (a motornak ezeket a JavaScript-funkciókat is támogatnia kell: {features})",
+  "floor.legacy": ". A régebbi verziók a régebbi összeállítást kapják.",
+  "floor.history": "A modern felület verzióküszöbének változásai",
+  "floor.range": "{first}–{last}",
+  "floor.chromium": "Chromium és Android WebView",
+  "floor.firefox": "Firefox és GeckoView",
+  "floor.safari": "Safari Macen, asztali webhelyek iPaden",
+  "floor.ios": "iPhone, mobilwebhelyek iPaden"
 }

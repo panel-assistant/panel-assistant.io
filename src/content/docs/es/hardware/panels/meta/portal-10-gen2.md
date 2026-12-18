@@ -8,7 +8,8 @@ android: '10'
 screen: 10,1 pulgadas, 1280 × 800
 support: Preliminar
 root: Sin root; el interruptor ADB de Meta basta para configurar
-webview: WebView Chromium 131 propio de Meta
+webview_ships_with: 'WebView de Meta, Chromium 131.0.6778.39 en el firmware 3051355900018050'
+webview_can_reach: 'Chromium 138 — solo mediante Meta, que actualizó su WebView a 16.0.1 en noviembre de 2026. El dispositivo no admite otros proveedores. Esta versión principal ya no recibe correcciones de seguridad de Chromium'
 released: '2019'
 evidence: [bench, firmware, documented]
 sidebar:
@@ -33,23 +34,23 @@ Lo esencial: **mantén iniciada la sesión de Meta**, porque el interruptor ADB 
 
 Meta Portal, Facebook Portal, Portal (2nd gen), Portal 10", modelo WD50JM. Android comunica modelo `Portal`, dispositivo y placa `omni`, producto `omni_prod`, fabricante y marca `Facebook`, plataforma `atlas`.
 
-|                |                                                                                                                                        |
-| -------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
-| SoC            | Qualcomm **QCS605**, 8 núcleos                                                                                                         |
-| RAM            | Unos **3 GB** (Android comunica 2,85 GB)                                                                                               |
-| Almacenamiento | 6,7 GB para apps y datos, unos 3,9 GB libres tras configurar; sin ranura para tarjeta de memoria                                       |
-| Pantalla       | **1280×800** horizontal, 10,1 pulgadas, **unos 149 ppi**, densidad base Android 160 dpi. Táctil FocalTech con doble toque para activar |
-| Android        | 10 (API 29), producción `user`, SELinux enforcing; arm64-v8a                                                                           |
-| WebView        | Compilación propia de Meta, Chromium **131**, actualizada en segundo plano por Meta. No requiere cambios                               |
-| Sensores       | **Acelerómetro** e inclinación; **luz ambiental con color**. **Sin proximidad**                                                        |
-| Cámara         | **13 MP** en la esquina superior izquierda del marco, con **luz verde** al lado. Las apps como la del panel reciben 1280×720           |
-| Audio          | **Dos micrófonos**, un altavoz                                                                                                         |
-| Privacidad     | **Deslizador de tres posiciones**: cámara y micrófonos activos; cámara tapada; cámara tapada y micrófonos apagados                     |
-| Botones        | Subir y bajar volumen. Sin botón de encendido                                                                                          |
-| Radios         | Wi-Fi, Bluetooth con **Bluetooth Low Energy**                                                                                          |
-| Conectores     | **USB-C**, para ADB                                                                                                                    |
-| Root           | Ninguno. Sin `su` ni desbloqueo de cargador conocido. ADB se activa en Debug de Meta                                                   |
-| Lanzamiento    | 2019 (anunciado en septiembre, a la venta en octubre)                                                                                  |
+|                |                                                                                                                                                                                                                                                                        |
+| -------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| SoC            | Qualcomm **QCS605**, 8 núcleos                                                                                                                                                                                                                                         |
+| RAM            | Unos **3 GB** (Android comunica 2,85 GB)                                                                                                                                                                                                                               |
+| Almacenamiento | 6,7 GB para apps y datos, unos 3,9 GB libres tras configurar; sin ranura para tarjeta de memoria                                                                                                                                                                       |
+| Pantalla       | **1280×800** horizontal, 10,1 pulgadas, **unos 149 ppi**, densidad base Android 160 dpi. Táctil FocalTech con doble toque para activar                                                                                                                                 |
+| Android        | 10 (API 29), producción `user`, SELinux enforcing; arm64-v8a                                                                                                                                                                                                           |
+| WebView        | WebView propio de Meta, Chromium **131** de fábrica y **138** tras la actualización de Meta de noviembre de 2026. Solo Meta puede actualizarlo y el dispositivo no admite otros proveedores. Esta versión principal ya no recibe correcciones de seguridad de Chromium |
+| Sensores       | **Acelerómetro** e inclinación; **luz ambiental con color**. **Sin proximidad**                                                                                                                                                                                        |
+| Cámara         | **13 MP** en la esquina superior izquierda del marco, con **luz verde** al lado. Las apps como la del panel reciben 1280×720                                                                                                                                           |
+| Audio          | **Dos micrófonos**, un altavoz                                                                                                                                                                                                                                         |
+| Privacidad     | **Deslizador de tres posiciones**: cámara y micrófonos activos; cámara tapada; cámara tapada y micrófonos apagados                                                                                                                                                     |
+| Botones        | Subir y bajar volumen. Sin botón de encendido                                                                                                                                                                                                                          |
+| Radios         | Wi-Fi, Bluetooth con **Bluetooth Low Energy**                                                                                                                                                                                                                          |
+| Conectores     | **USB-C**, para ADB                                                                                                                                                                                                                                                    |
+| Root           | Ninguno. Sin `su` ni desbloqueo de cargador conocido. ADB se activa en Debug de Meta                                                                                                                                                                                   |
+| Lanzamiento    | 2019 (anunciado en septiembre, a la venta en octubre)                                                                                                                                                                                                                  |
 
 ## Antes de comprar
 
@@ -89,7 +90,7 @@ Después [añade el panel](/es/install/installing-ha-paneld/) en Panel Assistant
 
 ## Qué funciona
 
-- **Panel de control** fluido con WebView actual de Meta.
+- **Panel de control** fluido con el WebView propio de Meta, basado en Chromium 131 y en Chromium 138 desde la actualización de Meta de noviembre de 2026.
 - **Cámara.** Desactivada por defecto como en todos los paneles; se activa en **Cámara** de Configurar. Sirve vídeo 1280×720 e imágenes fijas a Home Assistant y enciende la luz verde mientras se usa.
 - **Micrófonos, palabra de activación y respuestas habladas.** Reconoció la palabra y el flujo de voz de Home Assistant respondió por el altavoz. Consulta [asistente de voz](/es/manage/voice-assistant/).
 - **Luz ambiental**, incluido color, mediante sensor Android normal para brillo adaptativo y Home Assistant.

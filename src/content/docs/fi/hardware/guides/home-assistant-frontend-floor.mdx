@@ -1,0 +1,40 @@
+---
+title: Home Assistantin nykyaikaisen käyttöliittymän vähimmäisversio
+description: Home Assistant tarjoaa kojelaudasta nykyaikaisen ja vanhan version. Paneelin selainmoottori ratkaisee, kumpi näytetään. Katso nykyinen vähimmäisversio, sen muutokset ja vanhan version haitat.
+sidebar:
+  label: Käyttöliittymän vähimmäisversio
+  order: 2.5
+---
+
+import FrontendFloor from '../../../../../components/FrontendFloor.astro';
+
+Home Assistant toimittaa kojelaudasta kaksi koontiversiota. Kun paneeli avaa Home Assistantin, sivu tarkistaa selainmoottorin. Jos moottori täyttää **nykyaikaisen käyttöliittymän vähimmäisvaatimuksen**, se saa nykyaikaisen koontiversion. Vanhemmille moottoreille tarjotaan vanha koontiversio, joka on muunnettu vanhemmaksi JavaScriptiksi ja sisältää lisää yhteensopivuuskoodia.
+
+<FrontendFloor current />
+
+Useimmissa paneeleissa selainmoottori on Androidin järjestelmän WebView, joten vertaa sen Chromium-versiota vähimmäisversioon. [Järjestelmän WebView’n päivittäminen](/fi/hardware/guides/update-the-webview/) kertoo, miten löydät version ja päivität sen.
+
+<a id="what-the-legacy-build-costs"></a>
+
+## Vanhan koontiversion haitat
+
+Jos selainmoottori ei ole liian vanha näyttämään kojelautaa lainkaan, vähimmäisversion alittava paneeli näyttää edelleen kojelaudan. Siksi eroa on helppo olla huomaamatta.
+
+- **Nopeus.** Vanha koontiversio on suurempi ja vaatii selaimelta enemmän työtä. Paneelin hidas suoritin tuntuu selvimmin, kun kojelauta latautuu ensimmäisen kerran.
+- **Testaus.** Home Assistantin kehittäjät ja useimmat käyttäjät käyttävät nykyaikaista koontiversiota. Vain vanhassa versiossa ilmenevät ongelmat huomataan siksi myöhemmin.
+- **Mukautetut kortit.** HACS:stä asennetut kortit ja paneelit sisältävät omaa, nykyisille selaimille kirjoitettua koodiaan. Home Assistant ei muunna sitä vanhaa koontiversiota varten, joten osa korteista ja paneeleista ei lataudu vanhalla selainmoottorilla.
+- **Tietoturvakorjaukset.** Chromiumin tietoturvakorjaukset julkaistaan vain sen nykyisille versioille, jotka ovat Home Assistantin vähimmäisversion yläpuolella. Vähimmäisversion alittava selainmoottori ei enää saa niitä.
+
+## Vähimmäisversio muuttuu
+
+Home Assistant asettaa vähimmäisversion niiden selainversioiden perusteella, jotka ovat käytössä kunkin julkaisun käyttöliittymää koostettaessa. Siksi raja voi muuttua julkaisusta toiseen. Chromiumin vähimmäisversio oli suurimman osan vuosista 2025 ja 2026 versio 109, kunnes Home Assistant 2026.9 nosti sen versioon 129. Sen jälkeen vaatimus on noussut noin yhden version kuukaudessa. Vaatimuksen nyt täyttävä WebView voi jäädä sen alle myöhemmin, jos WebView’ta ei päivitetä.
+
+Yksi Panel Assistantin päätavoitteista on pitää jokainen paneeli vähimmäisversion yläpuolella.
+
+## Vähimmäisversion historia
+
+Taulukossa näkyy kullekin selainmoottorille pienin versio, joka saa nykyaikaisen koontiversion, Home Assistantin julkaisusta 2025.1 alkaen. Edge, Opera ja Samsung Internet saavat nykyaikaisen koontiversion, jos joko niiden oma versio täyttää oman sarakkeensa vaatimuksen tai niiden Chromium-versio täyttää Chromium-sarakkeen vaatimuksen. Home Assistantin päivitys voi siis siirtää ne vanhaan koontiversioon, vaikka Chromium-sarake ei muuttuisi. Muut Chromiumiin perustuvat selaimet saavat nykyaikaisen koontiversion, kun niiden Chromium-versio täyttää Chromium-sarakkeen vaatimuksen. Kun iPad pyytää verkkosivuston työpöytäversiota, kuten se oletusarvoisesti tekee, se näkyy Macin Safarina. Muulloin se näkyy iPhonena.
+
+<FrontendFloor />
+
+Taulukko muodostetaan kunkin julkaisun käyttöliittymän `isModern`-testistä. Testi on Home Assistantin käyttämään versioon lukitun `home-assistant-frontend`-paketin tiedostossa `hass_frontend/index.html`. Taulukko päivittyy automaattisesti Home Assistantin julkaisun yhteydessä.

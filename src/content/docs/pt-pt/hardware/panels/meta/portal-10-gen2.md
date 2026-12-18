@@ -9,7 +9,7 @@ screen: 10,1 pol., 1280 × 800
 support: Preliminary
 root: Sem acesso root; basta a opção ADB da Meta para a configuração
 webview_ships_with: 'WebView da Meta, Chromium 131.0.6778.39 no firmware 3051355900018050'
-webview_can_reach: 'Chromium 131 — apenas o WebView do fabricante no firmware de fábrica verificado, sem uma aplicação mais recente validada como fornecedor de WebView. Esta versão principal deixou de receber correções de segurança do Chromium'
+webview_can_reach: 'Chromium 138 — só a Meta o pode atualizar e instalou o WebView 16.0.1 em novembro de 2026. O dispositivo não aceita outros fornecedores. Esta versão principal deixou de receber correções de segurança do Chromium'
 released: '2019'
 evidence: [bench, firmware, documented]
 sidebar:
@@ -36,23 +36,23 @@ O Portal 10" (2.ª geração), modelo **WD50JM**, é um ecrã inteligente horizo
 
 Meta Portal, Facebook Portal, Portal (2.ª geração), Portal 10", modelo WD50JM. O Android indica `Portal` como modelo, `omni` como dispositivo e placa, `omni_prod` como produto, `Facebook` como fabricante e marca, e `atlas` como plataforma de hardware.
 
-|               |                                                                                                                                                                                                                                                       |
-| ------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| SoC           | Qualcomm **QCS605**, 8 núcleos                                                                                                                                                                                                                        |
-| RAM           | Cerca de **3 GB** (o Android indica 2,85 GB)                                                                                                                                                                                                          |
-| Armazenamento | 6,7 GB para aplicações e dados, com cerca de 3,9 GB livres após a configuração. Sem ranhura para cartão de memória.                                                                                                                                   |
-| Ecrã          | **1280×800** na horizontal, 10,1 pol. e **cerca de 149 ppi**, com densidade de base do Android de 160 dpi. Controlador tátil FocalTech com ativação por duplo toque.                                                                                  |
-| Android       | 10 (API 29), compilação de produção `user`, SELinux em modo enforcing, arm64-v8a                                                                                                                                                                      |
-| WebView       | Chromium **131** da Meta. No firmware de fábrica verificado, só funciona o WebView do fabricante. Não foi validada uma aplicação mais recente como fornecedor de WebView. Esta versão principal deixou de receber correções de segurança do Chromium. |
-| Sensores      | **Acelerómetro** e inclinação. **Luz ambiente com cor**. **Sem sensor de proximidade**.                                                                                                                                                               |
-| Câmara        | Sensor de **13 MP** no canto superior esquerdo da moldura, com um **indicador verde da câmara** ao lado. A resolução disponibilizada a aplicações como a aplicação do painel é de 1280×720.                                                           |
-| Áudio         | **Dois microfones** e um altifalante                                                                                                                                                                                                                  |
-| Privacidade   | **Seletor deslizante de três posições**: câmara e microfones ligados, câmara tapada, ou câmara tapada e microfones desligados                                                                                                                         |
-| Botões        | Aumentar e baixar o volume. Sem botão de alimentação.                                                                                                                                                                                                 |
-| Comunicações  | Wi-Fi e Bluetooth com **Bluetooth Low Energy**                                                                                                                                                                                                        |
-| Ligações      | **USB-C**, usado para ADB                                                                                                                                                                                                                             |
-| Acesso root   | Nenhum. Sem `su` e sem desbloqueio conhecido do carregador de arranque. O ADB é disponibilizado na opção Debug da Meta.                                                                                                                               |
-| Lançamento    | 2019 (anunciado em setembro, à venda em outubro)                                                                                                                                                                                                      |
+|               |                                                                                                                                                                                                                                 |
+| ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| SoC           | Qualcomm **QCS605**, 8 núcleos                                                                                                                                                                                                  |
+| RAM           | Cerca de **3 GB** (o Android indica 2,85 GB)                                                                                                                                                                                    |
+| Armazenamento | 6,7 GB para aplicações e dados, com cerca de 3,9 GB livres após a configuração. Sem ranhura para cartão de memória.                                                                                                             |
+| Ecrã          | **1280×800** na horizontal, 10,1 pol. e **cerca de 149 ppi**, com densidade de base do Android de 160 dpi. Controlador tátil FocalTech com ativação por duplo toque.                                                            |
+| Android       | 10 (API 29), compilação de produção `user`, SELinux em modo enforcing, arm64-v8a                                                                                                                                                |
+| WebView       | WebView da Meta, Chromium **131** de fábrica e **138** após a atualização da Meta de novembro de 2026. O dispositivo só aceita o fornecedor da Meta. Esta versão principal deixou de receber correções de segurança do Chromium |
+| Sensores      | **Acelerómetro** e inclinação. **Luz ambiente com cor**. **Sem sensor de proximidade**.                                                                                                                                         |
+| Câmara        | Sensor de **13 MP** no canto superior esquerdo da moldura, com um **indicador verde da câmara** ao lado. A resolução disponibilizada a aplicações como a aplicação do painel é de 1280×720.                                     |
+| Áudio         | **Dois microfones** e um altifalante                                                                                                                                                                                            |
+| Privacidade   | **Seletor deslizante de três posições**: câmara e microfones ligados, câmara tapada, ou câmara tapada e microfones desligados                                                                                                   |
+| Botões        | Aumentar e baixar o volume. Sem botão de alimentação.                                                                                                                                                                           |
+| Comunicações  | Wi-Fi e Bluetooth com **Bluetooth Low Energy**                                                                                                                                                                                  |
+| Ligações      | **USB-C**, usado para ADB                                                                                                                                                                                                       |
+| Acesso root   | Nenhum. Sem `su` e sem desbloqueio conhecido do carregador de arranque. O ADB é disponibilizado na opção Debug da Meta.                                                                                                         |
+| Lançamento    | 2019 (anunciado em setembro, à venda em outubro)                                                                                                                                                                                |
 
 <a id="before-you-buy"></a>
 
@@ -100,7 +100,7 @@ Depois, [adicione o painel](/pt-pt/install/installing-ha-paneld/) no Panel Assis
 
 ## O que funciona
 
-- **Painel de controlo.** Funciona com fluidez no WebView da Meta baseado no Chromium 131.
+- **Painel de controlo.** Funciona com fluidez no WebView da Meta, baseado no Chromium 131 e, desde a atualização da Meta de novembro de 2026, no Chromium 138.
 - **Câmara.** Está desligada por predefinição, como em todos os painéis, e pode ativá-la no cartão **Câmara** em Configurar. Disponibiliza uma transmissão de vídeo de 1280×720 e imagens fixas ao Home Assistant. O indicador verde do Portal acende durante a utilização.
 - **Microfones, palavra de ativação e respostas faladas.** A palavra de ativação foi reconhecida e o processamento de voz do Home Assistant respondeu pelo altifalante do Portal. Consulte [Assistente de voz](/pt-pt/manage/voice-assistant/).
 - **Luz ambiente**, incluindo a cor, como um sensor normal do Android, para o brilho adaptativo e para o Home Assistant.

@@ -9,15 +9,16 @@ interface Props {
 }
 type Floor = Record<string, number | string | null>;
 type Frontend = { modern: Floor; requires: string[] };
+const t = Astro.locals.t;
 
 const engines = [
-  ['chromium', 'Chromium and Android WebView'],
+  ['chromium', t('floor.chromium')],
   ['edge', 'Edge'],
   ['opera', 'Opera'],
   ['samsung', 'Samsung Internet'],
-  ['firefox', 'Firefox and GeckoView'],
-  ['safari', 'Safari on a Mac, iPad desktop websites'],
-  ['ios', 'iPhone, iPad mobile websites'],
+  ['firefox', t('floor.firefox')],
+  ['safari', t('floor.safari')],
+  ['ios', t('floor.ios')],
 ] as const;
 const frontends = data.frontends as Record<string, Frontend>;
 const releases = [...data.core].reverse();
@@ -47,23 +48,29 @@ for (const { core, frontend } of releases) {
 groups.reverse();
 const newest = data.core[0];
 const now = frontends[newest.frontend];
+const currentVersions = {
+  core: newest.core,
+  chromium: value(now.modern.chromium),
+  firefox: value(now.modern.firefox),
+  safari: value(now.modern.safari),
+};
+const currentFloor = t('floor.current').replace(
+  /\{(core|chromium|firefox|safari)\}/g,
+  (_, version: keyof typeof currentVersions) => currentVersions[version],
+);
 const { current } = Astro.props;
 ---
 
 {current ? (
   <p>
-    <strong>
-      Home Assistant {newest.core} gives the modern build to Chromium and Android WebView{' '}
-      {now.modern.chromium} or newer, Firefox and GeckoView {now.modern.firefox} or newer, and
-      Safari {value(now.modern.safari)} or newer
-    </strong>
+    <strong>{currentFloor}</strong>
     {now.requires.length
-      ? ` (the engine must also support JavaScript's ${now.requires.join(', ')})`
+      ? t('floor.requirement').replace('{features}', now.requires.join(', '))
       : ''}
-    . Anything older gets the legacy build.
+    {t('floor.legacy')}
   </p>
 ) : (
-  <div class="frontend-floor" tabindex="0" role="region" aria-label="Modern frontend floor history">
+  <div class="frontend-floor" tabindex="0" role="region" aria-label={t('floor.history')}>
     <table>
       <thead>
         <tr>
@@ -76,7 +83,11 @@ const { current } = Astro.props;
       <tbody>
         {groups.map(({ first, last, frontend }) => (
           <tr>
-            <th scope="row">{first === last ? first : `${first} to ${last}`}</th>
+            <th scope="row">
+              {first === last
+                ? first
+                : t('floor.range').replace('{first}', first).replace('{last}', last)}
+            </th>
             {engines.map(([engine]) => (
               <td>{value(frontend.modern[engine])}</td>
             ))}

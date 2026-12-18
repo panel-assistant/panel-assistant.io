@@ -1,0 +1,40 @@
+---
+title: Home Assistant 現代前端的最低版本要求
+description: Home Assistant 的儀表板有現代版和相容版，面板的瀏覽器引擎決定會收到哪一版。這裡列出目前的最低要求、以往的變化，以及低於要求的影響。
+sidebar:
+  label: 現代前端最低要求
+  order: 2.5
+---
+
+import FrontendFloor from '../../../../../components/FrontendFloor.astro';
+
+Home Assistant 提供兩種儀表板建置版本。面板每次開啟 Home Assistant，網頁都會檢查瀏覽器引擎。達到 **現代版的最低要求** 就會收到現代版。較舊的引擎則會收到相容版，其中的程式碼會轉換為較舊的 JavaScript，並加入額外的相容性程式碼。
+
+<FrontendFloor current />
+
+多數面板使用 Android 的系統 WebView，因此要比較的是它的 Chromium 版本。[更新系統 WebView](/zh-hant/hardware/guides/update-the-webview/)說明如何查看版本與更新。
+
+<a id="what-the-legacy-build-costs"></a>
+
+## 使用相容版的代價
+
+即使版本低於要求，只要引擎還能繪製儀表板，面板仍會顯示它，因此差異不容易察覺。
+
+- **速度。** 相容版體積較大，瀏覽器要處理的工作也較多。面板的處理器較慢時，第一次載入儀表板會特別有感。
+- **測試。** Home Assistant 的開發者和大多數使用者都使用現代版，因此只有在相容版出現的問題通常較晚被發現。
+- **自訂卡片。** 從 HACS 安裝的卡片和面板自帶為現行瀏覽器撰寫的程式碼。Home Assistant 不會為相容版轉換這些程式碼，因此部分卡片或面板無法在舊引擎上載入。
+- **安全性修正。** Chromium 只為現行版本提供安全性修正，這些版本都高於 Home Assistant 的最低要求。因此，低於要求的引擎不會再收到這些修正。
+
+## 最低版本要求會提高
+
+Home Assistant 依各發行版本建置前端時使用中的瀏覽器版本設定最低要求，所以不同發行版本的要求可能不同。2025 年和 2026 年的大部分時間，Chromium 的最低版本是 109，直到 Home Assistant 2026.9 將它提高至 129。此後大約每月提高一個版本。現在符合要求的 WebView 若未更新，日後可能就無法達到要求。
+
+讓每台面板都高於最低要求，是 Panel Assistant 的主要目標之一。
+
+## 最低版本要求的沿革
+
+下表列出 Home Assistant 自 2025.1 起各發行版本中，能取得現代版的各引擎最低版本。Edge、Opera 和 Samsung Internet 只要瀏覽器自身的版本達到對應欄位的要求，或其 Chromium 版本達到 Chromium 欄位的要求，就會收到現代版。因此，即使 Chromium 欄位沒有變動，更新 Home Assistant 也可能讓這些瀏覽器改用相容版。其他以 Chromium 為基礎的瀏覽器，只要其 Chromium 版本達到 Chromium 欄位的要求，就會收到現代版。iPad 在要求桌面版網站時會被識別為 Mac 上的 Safari，這也是預設模式。在其他情況下會被識別為 iPhone。
+
+<FrontendFloor />
+
+此表是根據各發行版本前端中的 `isModern` 檢查產生。檢查位於 Home Assistant 指定使用的 `home-assistant-frontend` 套件版本中的 `hass_frontend/index.html`，表格會在 Home Assistant 發布新版本時自動更新。

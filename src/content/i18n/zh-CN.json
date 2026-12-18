@@ -206,5 +206,14 @@
   "hardware.sold_as.name": "名称",
   "hardware.sold_as.difference": "差异",
   "hardware.sold_as.main_name": "主要名称",
-  "hardware.sold_as.same_hardware": "相同硬件"
+  "hardware.sold_as.same_hardware": "相同硬件",
+  "floor.current": "Home Assistant {core} 会向 Chromium 和 Android WebView {chromium} 或更高版本、Firefox 和 GeckoView {firefox} 或更高版本，以及 Safari {safari} 或更高版本提供现代版",
+  "floor.requirement": " （引擎还必须支持 JavaScript 的 {features}）",
+  "floor.legacy": "。更早的版本会收到兼容版。",
+  "floor.history": "现代前端最低版本要求的历史记录",
+  "floor.range": "{first} 至 {last}",
+  "floor.chromium": "Chromium 和 Android WebView",
+  "floor.firefox": "Firefox 和 GeckoView",
+  "floor.safari": "Mac 上的 Safari、iPad 桌面版网站",
+  "floor.ios": "iPhone、iPad 移动版网站"
 }

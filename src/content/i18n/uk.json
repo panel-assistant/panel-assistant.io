@@ -212,5 +212,14 @@
   "hardware.sold_as.name": "Назва",
   "hardware.sold_as.difference": "Чим відрізняється",
   "hardware.sold_as.main_name": "Основна назва",
-  "hardware.sold_as.same_hardware": "Те саме обладнання"
+  "hardware.sold_as.same_hardware": "Те саме обладнання",
+  "floor.current": "Home Assistant {core} надає сучасну збірку для Chromium і Android WebView версії {chromium} або новішої, Firefox і GeckoView версії {firefox} або новішої та Safari версії {safari} або новішої",
+  "floor.requirement": " (рушій також має підтримувати {features} у JavaScript)",
+  "floor.legacy": ". Старіші версії отримують застарілу збірку.",
+  "floor.history": "Історія мінімальних версій для сучасного інтерфейсу",
+  "floor.range": "від {first} до {last}",
+  "floor.chromium": "Chromium і Android WebView",
+  "floor.firefox": "Firefox і GeckoView",
+  "floor.safari": "Safari на Mac, iPad у режимі для комп’ютера",
+  "floor.ios": "iPhone, iPad у мобільному режимі"
 }
