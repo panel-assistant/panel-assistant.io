@@ -30,6 +30,8 @@
     "shelly": "/hardware/firmware/builds/#shelly-wall-display",
     "sonoff": "/hardware/firmware/builds/#sonoff-nspanel-pro-86p"
   },
+  "submit-firmware": "/hardware/firmware/submit/",
+  "dump-firmware": "https://raw.githubusercontent.com/panel-assistant/android/main/tools/dump-android-firmware.sh",
   "issues": "https://github.com/panel-assistant/ha-integration/issues",
   "discord": "https://discord.gg/BsahqbZzRX",
   "docs": {
