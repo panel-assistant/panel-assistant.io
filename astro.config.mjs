@@ -237,20 +237,6 @@ export default defineConfig({
           items: [
             { ...label('sidebar.overview'), slug: 'hardware' },
             {
-              ...label('sidebar.panels'),
-              // One group per manufacturer and per brand a board is also sold under, generated from
-              // the panel pages' front matter (src/hardware/catalogue.mjs).
-              items: panelsSidebar().map((group) => ({
-                ...group,
-                items: group.items.map(
-                  /** @param {PanelSidebarLink} item */ (item) => ({
-                    ...item,
-                    ...panelSidebarLabels[item.slug ?? ''],
-                  }),
-                ),
-              })),
-            },
-            {
               ...label('sidebar.firmware'),
               items: [
                 { ...label('sidebar.firmware_overview'), slug: 'hardware/firmware' },
@@ -264,6 +250,20 @@ export default defineConfig({
               items: [{ autogenerate: { directory: 'hardware/guides' } }],
             },
             { ...label('sidebar.third_party_tools'), slug: 'hardware/tools' },
+            {
+              ...label('sidebar.panels'),
+              // One group per manufacturer and per brand a board is also sold under, generated from
+              // the panel pages' front matter (src/hardware/catalogue.mjs).
+              items: panelsSidebar().map((group) => ({
+                ...group,
+                items: group.items.map(
+                  /** @param {PanelSidebarLink} item */ (item) => ({
+                    ...item,
+                    ...panelSidebarLabels[item.slug ?? ''],
+                  }),
+                ),
+              })),
+            },
           ],
         },
         {
