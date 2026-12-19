@@ -5,6 +5,8 @@ description: What each Panel Assistant Repair means, why it appears and how to r
 
 Open **Settings → System → Repairs** in Home Assistant and choose the Panel Assistant message. Its first link opens the relevant setting or recovery steps. Use **Learn more** for the explanation below.
 
+In Panel Assistant 1.1, if you select **Submit** in a Repair and the page stays open with an error, you can choose **Try again**, **Send to the developer** or **Support report** on that page.
+
 Keep the saved support report while checking a failed installation or update. The **Clear error** action removes that report; it does not change the panel.
 
 Use the existing Repair’s guarded **Try again** only after checking its report and the panel. Do not start a fresh automatic installation, uninstall or reset while the installed state is unknown. See [installation recovery](/manage/troubleshooting/#a-network-install-stopped-partway) and [support reports](/home-assistant/support-report/).
