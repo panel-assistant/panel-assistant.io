@@ -13,13 +13,13 @@ The same Repair also offers **Send to the developer**. It sends the full report,
 
 From Panel Assistant 1.0.7, some Repairs also offer **Send to the developer** for failures other than installation and updates. If the Repair has no send action or no Repair describes the problem, open Panel Assistant under **Settings → Devices & services** in Home Assistant, choose **Configure** on the panel’s entry, then **Send a report about this panel**. When you confirm the send, Panel Assistant includes the panel’s diagnostics and recent log lines if it can collect them.
 
-In Panel Assistant 1.1, if you select **Submit** in a Repair and the page stays open with an error, you can choose **Try again**, **Send to the developer** or **Support report** on that page.
-
 With Panel Assistant 1.0.7 the panel's own status page offers the same: use **Visit** on the panel's device page in Home Assistant, then on the **Capabilities** card press **Send to the developer**, then **Send**. When the panel can hand the report to Panel Assistant, the integration sends it and the panel needs no internet access of its own. Otherwise the panel tries to send it directly and needs internet access. If sending fails, download the diagnostics from the same card and attach them to an issue instead.
 
 From Panel Assistant 1.0.7 every Repair that reports a failure offers **Send to the developer**, not only installation and update failures. For a problem no Repair names, such as a sensor that reads unknown or a display that misbehaves, open Panel Assistant under **Settings → Devices & services** in Home Assistant, choose **Configure** on the panel's entry, then **Send a report about this panel**. That report also carries the panel's own diagnostics and its recent log lines.
 
 With Panel Assistant 1.0.7 the panel's own status page offers the same: use **Visit** on the panel's device page in Home Assistant, then on the **Capabilities** card press **Send to the developer**, then **Send**. Panel Assistant sends this report for the panel, so the panel needs no internet access of its own. If it cannot send, download the diagnostics from the same card and attach them to an issue instead.
+
+In Panel Assistant 1.1, if you select **Submit** in a Repair and the page stays open with an error, you can choose **Try again**, **Send to the developer** or **Support report** on that page.
 
 For a failed [USB installation](/install/install-over-usb/), open the installer's support details instead.
 
