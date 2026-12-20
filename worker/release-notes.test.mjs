@@ -24,3 +24,21 @@ test('an unreadable version or no version lands at the top of the page', () => {
   assert.equal(go('?v=latest'), 'https://panel-assistant.io/release-notes/?v=latest');
   assert.equal(go(''), 'https://panel-assistant.io/release-notes/');
 });
+
+test('release discussions route to GitHub without forwarding query parameters', () => {
+  const base = 'https://github.com/panel-assistant/ha-integration/discussions/';
+  for (const [query, destination] of [
+    ['?v=1.0.11&build=123', '59'],
+    ['?v=1.1.0-rc1', '58'],
+    ['?v=v1.0.0', '33'],
+    ['?v=99.0.0', 'categories/announcements'],
+    ['?v=constructor', 'categories/announcements'],
+    ['', 'categories/announcements'],
+  ]) {
+    assert.deepEqual(resolve(`https://panel-assistant.io/go/discuss${query}`, topics), {
+      location: base + destination,
+      known: true,
+      topic: 'discuss',
+    });
+  }
+});

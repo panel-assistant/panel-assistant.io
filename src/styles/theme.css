@@ -369,9 +369,16 @@ section.release details[open] > summary::before {
   margin-top: 1.5rem;
 }
 
+.release-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  font-size: var(--sl-text-sm);
+}
+
 .release-github {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  font-size: var(--sl-text-sm);
 }

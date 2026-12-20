@@ -19,7 +19,14 @@ function fixture(files) {
 test('the published notes all parse and every pairing resolves', () => {
   const notes = readNotes(fileURLToPath(new URL('./notes', import.meta.url)));
   assert.ok(notes['panel-assistant'].has('1.0.0'));
-  assert.match(render(notes), /id="panel-app-1-0-0"/);
+  const page = render(notes);
+  assert.match(page, /id="panel-app-1-0-0"/);
+  for (const section of page.split('<section class="release"').slice(1)) {
+    const version = section.match(/data-version="([^"]+)"/)[1];
+    assert.deepEqual(section.match(/<a href="[^"]+">Discuss this release<\/a>/g), [
+      `<a href="/go/discuss?v=${version}">Discuss this release</a>`,
+    ]);
+  }
 });
 
 test('releases are newest first and app notes sit inside their Panel Assistant release, marked', () => {

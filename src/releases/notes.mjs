@@ -95,9 +95,7 @@ function section(component, note, inner) {
     '',
     `<details open>`,
     `<summary><span class="release-meta">${note.date}${kind}</span></summary>`,
-    githubLink(component, note)
-      ? `<p class="release-links">${githubLink(component, note).trim()}</p>`
-      : '',
+    `<p class="release-links">${githubLink(component, note).trim()} <a href="/go/discuss?v=${note.version}">Discuss this release</a></p>`,
     '',
     inner,
     '',

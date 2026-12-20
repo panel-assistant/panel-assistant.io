@@ -18,6 +18,17 @@ const FIRMWARE_TOPIC = 'firmware';
 // reference page for the nearest published version, at that setting. The app never learns page
 // paths; the published versions come from the build's settings-versions.json.
 const SETTINGS_TOPIC = 'settings';
+// Add the Announcements discussion number when a release thread opens.
+const discussions = new Map([
+  ['1.1.0-rc1', 58],
+  ['1.0.11', 59],
+  ['1.0.3', 35],
+  ['1.0.1', 34],
+  ['1.0.0', 33],
+  ['1.0.0-rc1', 23],
+  ['0.9.0', 9],
+  ['0.7.0-rc2', 3],
+]);
 // The release-notes topic takes `v=<version>` and `component=panel-app` (default Panel Assistant)
 // and lands on that release's anchor. Anchors follow the version, so no manifest is needed; a
 // version the page does not have simply lands at the top of the page.
@@ -127,6 +138,14 @@ export function resolve(requestUrl, topics, settings) {
   }
   if (topic === SETTINGS_TOPIC && typeof topics[SETTINGS_TOPIC] === 'string') {
     return resolveSettingsTopic(url, topics[SETTINGS_TOPIC], settings);
+  }
+  if (topic === 'discuss') {
+    const thread = discussions.get(url.searchParams.get('v')?.trim().replace(/^v/, ''));
+    return {
+      location: `https://github.com/panel-assistant/ha-integration/discussions/${thread ?? 'categories/announcements'}`,
+      known: true,
+      topic,
+    };
   }
   if (topic === RELEASE_NOTES_TOPIC && typeof topics[RELEASE_NOTES_TOPIC] === 'string') {
     return resolveReleaseNotesTopic(url, topics[RELEASE_NOTES_TOPIC]);
