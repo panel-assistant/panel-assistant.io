@@ -24,7 +24,7 @@ test('the published notes all parse and every pairing resolves', () => {
   for (const section of page.split('<section class="release"').slice(1)) {
     const version = section.match(/data-version="([^"]+)"/)[1];
     assert.deepEqual(section.match(/<a href="[^"]+">Discuss this release<\/a>/g), [
-      `<a href="/go/discuss?v=${version}">Discuss this release</a>`,
+      `<a href="https://panel-assistant.io/go/discuss?v=${version}">Discuss this release</a>`,
     ]);
   }
 });
