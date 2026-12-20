@@ -154,6 +154,7 @@
   "confidence.platform": "與我們檢查過的面板使用相同平台",
   "confidence.owners": "有使用者在一部這款面板上執行 Panel Assistant",
   "confidence.older_android": "Android {android}：版本早於 10，且未經檢查",
+  "panels.talk_to_owners": "與其他機主交流",
   "reports.title": "面板持有者回報",
   "reports.scope": "持有者的回報僅適用於所列的型號、韌體及設定檔。其他功能尚未測試。",
   "reports.testimony": "持有者回報",

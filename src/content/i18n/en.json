@@ -169,6 +169,7 @@
   "confidence.platform": "Same platform as a panel we inspected",
   "confidence.owners": "An owner runs Panel Assistant on one",
   "confidence.older_android": "Android {android}: older than 10, and not inspected",
+  "panels.talk_to_owners": "Talk to other owners",
   "reports.title": "Owner reports",
   "reports.scope": "Owner testimony applies to the model, firmware and profile shown. Other features remain untested.",
   "reports.testimony": "Owner testimony",

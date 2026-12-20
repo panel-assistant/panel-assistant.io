@@ -153,6 +153,7 @@
   "confidence.owners": "Un propietario usa Panel Assistant en uno",
   "confidence.older_android": "Android {android}: anterior a 10 y sin inspeccionar",
   "panels.count": "{models} paneles identificados de {brands} marcas",
+  "panels.talk_to_owners": "Habla con otros propietarios",
   "reports.title": "Informes de propietarios",
   "reports.scope": "El testimonio corresponde al modelo, firmware y perfil indicados. Las demás funciones siguen sin probarse.",
   "reports.testimony": "Testimonio del propietario",
