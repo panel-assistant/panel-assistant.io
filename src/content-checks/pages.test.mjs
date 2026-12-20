@@ -474,6 +474,37 @@ test('the localized WebView guide links to the TPA10 procedure in the same local
   }
 });
 
+test('USB update recovery instructions use the article language and local installer link', () => {
+  const debugging = {
+    da: 'netværksfejlfinding',
+    fi: 'verkkovirheenkorjauksen',
+    hu: 'hálózati hibakeresést',
+    nb: 'nettverksfeilsøking',
+    'pt-pt': 'depuração de rede',
+    ro: 'depanarea prin rețea',
+    sv: 'nätverksfelsökningen',
+    'zh-hant': '網路偵錯',
+  };
+  const installer = '/install/install-over-usb/';
+  const anchor = 'it-starts-inside-home-assistant';
+  for (const locale of FIRST_USE_LOCALES) {
+    const path = `/${locale}/manage/updates-and-recovery/`;
+    const href = `/${locale}${installer}#${anchor}`;
+    const paragraph = content(path)
+      .match(/<p\b[^>]*>[\s\S]*?<\/p>/g)
+      ?.find((p) => p.includes(`href="${href}"`));
+    assert.ok(paragraph, path);
+    assert.ok(plain(paragraph).includes(debugging[locale]), path);
+    assert.doesNotMatch(paragraph, /lang="en"|If the Repair stays/, path);
+    assert.match(
+      paragraph,
+      /<strong>Always allow from this computer<\/strong>.*<strong>Allow<\/strong>/s,
+      path,
+    );
+    assert.ok(content(`/${locale}${installer}`).includes(`id="${anchor}"`), path);
+  }
+});
+
 test('English passages in native first-use articles declare their spoken language', () => {
   const cases = [
     [
@@ -483,7 +514,6 @@ test('English passages in native first-use articles declare their spoken languag
     ],
     [['fi', 'zh-hant'], '/start/getting-started/', ['The hard part', 'If the panel is already']],
     [['sv', 'da', 'fi', 'zh-hant'], '/home-assistant/custom-integration/', ['The installer.']],
-    [FIRST_USE_LOCALES, '/manage/updates-and-recovery/', ['If the Repair stays']],
     [
       FIRST_USE_LOCALES,
       '/hardware/guides/update-the-webview/',
