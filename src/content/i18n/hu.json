@@ -154,6 +154,7 @@
   "confidence.platform": "Azonos platform egy megvizsgált panelével",
   "confidence.owners": "Egy tulajdonos Panel Assistant alkalmazást futtat rajta",
   "confidence.older_android": "Android {android}, a 10-esnél régebbi, nem vizsgált verzió",
+  "panels.talk_to_owners": "Beszélgess más tulajdonosokkal",
   "reports.title": "Tulajdonosi beszámolók",
   "reports.scope": "A tulajdonos beszámolója a feltüntetett modellre, firmware-re és profilra vonatkozik. A többi funkciót még nem tesztelték.",
   "reports.testimony": "A tulajdonos beszámolója",

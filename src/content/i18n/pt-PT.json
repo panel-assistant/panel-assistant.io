@@ -155,6 +155,7 @@
   "confidence.platform": "Mesma plataforma que um painel que inspecionámos",
   "confidence.owners": "Um proprietário usa o Panel Assistant neste modelo",
   "confidence.older_android": "Android {android}: anterior à versão 10 e ainda não inspecionado",
+  "panels.talk_to_owners": "Fale com outros proprietários",
   "reports.title": "Relatos de proprietários",
   "reports.scope": "O relato do proprietário refere-se ao modelo, ao firmware e ao perfil indicados. As restantes funcionalidades ainda não foram testadas.",
   "reports.testimony": "Relato do proprietário",

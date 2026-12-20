@@ -157,6 +157,7 @@
   "confidence.platform": "Samme platform som et panel, vi har undersøgt",
   "confidence.owners": "En ejer kører Panel Assistant på modellen",
   "confidence.older_android": "Android {android}: ældre end 10 og ikke undersøgt",
+  "panels.talk_to_owners": "Tal med andre ejere",
   "reports.title": "Ejerrapporter",
   "reports.scope": "Ejerens oplysninger gælder den viste model, firmware og profil. Andre funktioner er ikke testet.",
   "reports.testimony": "Oplysninger fra ejeren",

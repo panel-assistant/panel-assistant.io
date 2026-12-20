@@ -153,6 +153,7 @@
   "confidence.platform": "Gleiche Plattform wie ein von uns geprüftes Panel",
   "confidence.owners": "Ein Besitzer betreibt Panel Assistant auf einem solchen Gerät",
   "confidence.older_android": "Android {android}: älter als 10 und nicht geprüft",
+  "panels.talk_to_owners": "Mit anderen Besitzern austauschen",
   "reports.title": "Besitzerberichte",
   "reports.scope": "Die Aussagen gelten für das angegebene Modell, die Firmware und das Profil. Andere Funktionen bleiben ungetestet.",
   "reports.testimony": "Aussage des Besitzers",

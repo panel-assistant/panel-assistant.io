@@ -153,6 +153,7 @@
   "confidence.platform": "Même plateforme qu’un panneau que nous avons inspecté",
   "confidence.owners": "Un propriétaire utilise Panel Assistant sur un exemplaire",
   "confidence.older_android": "Android {android} : antérieur à 10 et non inspecté",
+  "panels.talk_to_owners": "Échanger avec d’autres propriétaires",
   "reports.title": "Rapports de propriétaires",
   "reports.scope": "Le témoignage concerne le modèle, le micrologiciel et le profil indiqués. Les autres fonctions restent non testées.",
   "reports.testimony": "Témoignage du propriétaire",

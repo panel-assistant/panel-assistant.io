@@ -157,6 +157,7 @@
   "confidence.platform": "Aceeași platformă ca la un panou verificat de noi",
   "confidence.owners": "Un proprietar folosește Panel Assistant pe un astfel de panou",
   "confidence.older_android": "Android {android}, mai vechi decât Android 10, fără verificare directă",
+  "panels.talk_to_owners": "Discută cu alți proprietari",
   "reports.title": "Rapoarte de la proprietari",
   "reports.scope": "Relatarea proprietarului se referă la modelul, firmware-ul și profilul afișate. Celelalte funcții rămân netestate.",
   "reports.testimony": "Relatarea proprietarului",

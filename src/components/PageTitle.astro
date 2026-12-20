@@ -16,6 +16,14 @@ const { entry, entryMeta, lang } = Astro.locals.starlightRoute;
 const t = Astro.locals.t;
 const contentLanguage = { lng: entryMeta.lang };
 const identity = entry.data.panelIndex ? null : panelIdentity(entry.id);
+const general = 'https://github.com/panel-assistant/ha-integration/discussions/categories/general';
+// Use each discussion's permalink once its opening post is live.
+const ownerThreads = new Map([
+  ['sonoff/nspanel-pro-120p', general],
+  ['shelly/wall-display', general],
+  ['tuya/tpa10', general],
+]);
+const ownerThread = identity && ownerThreads.get(identity.id);
 const isPanel = identity !== null || entry.id.startsWith('hardware/panels/');
 const canonical =
   identity && entry.id !== `hardware/panels/${identity.id}`
@@ -45,6 +53,11 @@ const brands = new Set(names.map((n: { brand: string }) => n.brand)).size;
 
 <Default />
 <TranslationNote />
+{ownerThread && (
+  <p lang={lang}>
+    <a href={ownerThread}>{t('panels.talk_to_owners')}</a>
+  </p>
+)}
 {requiresCustomOs && (
   <aside
     class="custom-os-banner"

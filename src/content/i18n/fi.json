@@ -157,6 +157,7 @@
   "confidence.platform": "Sama alusta kuin tutkimassamme paneelissa",
   "confidence.owners": "Paneelin omistaja käyttää siinä Panel Assistantia",
   "confidence.older_android": "Android {android}: vanhempi kuin 10, tutkimaton",
+  "panels.talk_to_owners": "Keskustele muiden omistajien kanssa",
   "reports.title": "Omistajien raportit",
   "reports.scope": "Omistajan kertomus koskee tässä esitettyä mallia, laiteohjelmistoa ja profiilia. Muita ominaisuuksia ei ole testattu.",
   "reports.testimony": "Omistajan kertomus",
