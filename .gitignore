@@ -27,3 +27,4 @@ public/screenshots/
 public/releases/
 # Generated from src/releases/notes/ before each build.
 src/content/docs/release-notes.md
+/public/hero/*.avif

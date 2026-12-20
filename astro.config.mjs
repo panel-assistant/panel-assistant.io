@@ -5,6 +5,7 @@ import starlightLinksValidator from 'starlight-links-validator';
 import { satteri } from '@astrojs/markdown-satteri';
 import { assetUrls, ASSET_BASE } from './src/plugins/asset-urls.mjs';
 import { panelsSidebar, panelRedirects } from './src/hardware/catalogue.mjs';
+import { locales } from './src/locales.mjs';
 import en from './src/content/i18n/en.json' with { type: 'json' };
 import nl from './src/content/i18n/nl.json' with { type: 'json' };
 import pl from './src/content/i18n/pl.json' with { type: 'json' };
@@ -60,26 +61,6 @@ const panelSidebarLabels = {
   'hardware/panels/shelly': label('sidebar.overview'),
   'hardware/panels/shelly/wall-display': label('sidebar.wall_display_original'),
   'hardware/panels/sonoff': label('sidebar.overview'),
-};
-
-const locales = {
-  root: { label: 'English', lang: 'en' },
-  nl: { label: 'Nederlands', lang: 'nl' },
-  pl: { label: 'Polski', lang: 'pl' },
-  uk: { label: 'Українська', lang: 'uk' },
-  de: { label: 'Deutsch', lang: 'de' },
-  es: { label: 'Español', lang: 'es' },
-  fr: { label: 'Français', lang: 'fr' },
-  it: { label: 'Italiano', lang: 'it' },
-  'zh-hans': { label: '简体中文', lang: 'zh-CN' },
-  sv: { label: 'Svenska', lang: 'sv' },
-  da: { label: 'Dansk', lang: 'da' },
-  'pt-pt': { label: 'Português (Portugal)', lang: 'pt-PT' },
-  nb: { label: 'Norsk bokmål', lang: 'nb' },
-  ro: { label: 'Română', lang: 'ro' },
-  hu: { label: 'Magyar', lang: 'hu' },
-  'zh-hant': { label: '繁體中文', lang: 'zh-TW' },
-  fi: { label: 'Suomi', lang: 'fi' },
 };
 
 const localePrefixes = Object.keys(locales).map((l) => (l === 'root' ? '' : `/${l}`));

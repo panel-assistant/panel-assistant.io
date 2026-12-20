@@ -17,10 +17,13 @@ export const PHONE_QUERY = '(max-width: 40rem)';
 const url = (src) => `url("${src}")`;
 function background({ posters }) {
   const sets = posters.map((p, i) => `${url(p.src)} ${i + 1}x`).join(', ');
+  const avif = posters
+    .map((p, i) => `${url(p.src.replace(/\.webp$/, '.avif'))} ${i + 1}x type("image/avif")`)
+    .join(', ');
   return [
     `background-image:${url(posters[0].src)}`,
     `background-image:-webkit-image-set(${sets})`,
-    `background-image:image-set(${sets})`,
+    `background-image:image-set(${avif}, ${sets})`,
   ].join(';');
 }
 

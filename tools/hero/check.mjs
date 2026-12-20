@@ -67,6 +67,7 @@ const TYPES = {
   '.js': 'text/javascript',
   '.json': 'application/json',
   '.svg': 'image/svg+xml',
+  '.avif': 'image/avif',
   '.webp': 'image/webp',
   '.png': 'image/png',
   '.jpg': 'image/jpeg',
@@ -272,12 +273,13 @@ async function candidateRun(browser, engine, viewport, theme, id) {
     check(g.stage.top < g.vh, `${key}: stage starts below the fold at ${r.stageTop}`);
     check(r.share >= 0.3, `${key}: only ${Math.round(r.share * 100)}% of the stage shows`);
   }
-  const posters = [...new Set(seen.filter((p) => p.endsWith('.webp')))];
+  const posters = [...new Set(seen.filter((p) => /\.(avif|webp)$/.test(p)))];
   const videos = [...new Set(seen.filter((p) => p.endsWith('.mp4')))];
   r.posters = posters;
   r.videos = videos;
   const own = new RegExp(`^/hero/${id}-${cut}-${theme}[-.]`);
   check(posters.length === 1, `${key}: ${posters.length} posters fetched: ${posters.join(' ')}`);
+  check(posters[0]?.endsWith('.avif'), `${key}: expected an AVIF poster`);
   check(videos.length <= 1, `${key}: ${videos.length} videos fetched: ${videos.join(' ')}`);
   for (const p of [...posters, ...videos]) check(own.test(p), `${key}: fetched ${p}`);
   await page.screenshot({ path: join(out, `${engine}-${viewport}-${theme}-${id}.png`) });
@@ -372,6 +374,19 @@ async function reducedRun(browser, engine, viewport, theme, id) {
     new RegExp(`/hero/${id}-\\w+-${theme}-`).test(r.background),
     `${key}: poster ${r.background}`,
   );
+  // Simulate an unsupported image type without changing the cascade or density choices.
+  const loaded = page.waitForResponse((res) => res.url().endsWith('.webp') && res.ok(), {
+    timeout: 5000,
+  });
+  await page.evaluate(() => {
+    const style = [...document.querySelectorAll('style')].find((s) =>
+      s.textContent.includes('image/avif'),
+    );
+    style.textContent = style.textContent.replaceAll('image/avif', 'image/unsupported');
+  });
+  const fallback = seen.find((p) => p.endsWith('.avif'))?.replace(/\.avif$/, '.webp');
+  await loaded;
+  check(!!fallback && seen.includes(fallback), `${key}: expected WebP fallback, saw ${seen}`);
   // Withdrawing the request brings the video and its button back without a reload.
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await page.waitForTimeout(1500);
