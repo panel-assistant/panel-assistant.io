@@ -27,7 +27,7 @@ description: 讓面板應用程式維持最新版本，並了解發生問題時�
 
 大多數面板重新開啟開發人員選項和 USB 偵錯後，就能恢復更新。步驟和第一次[準備面板](/zh-hant/install/prepare-a-panel/#1-developer-options-and-debugging-are-on)時相同。各面板進入這些設定的方式不一，有些製造商需要你在「關於」畫面連續點選數次，才會顯示這些選項。
 
-<span lang="en">If the Repair stays, or the panel switches network debugging off by itself, such as a Meta Portal after a restart or a Shelly Wall Display after a reset, plug the panel into your computer by USB and start the USB installer from Home Assistant, as in [install over USB](/zh-hant/install/install-over-usb/#it-starts-inside-home-assistant). Nothing has to be removed first: on a panel that already has the app the installer installs nothing. If the panel asks, tick **Always allow from this computer** and tap **Allow**; the installer then turns network debugging back on and says Panel Assistant can reach the panel again. Home Assistant offers the panel's update from there, and the update keeps its settings and history.</span>
+如果修復項目仍然顯示，或面板自行關閉網路偵錯，請用 USB 傳輸線將面板連接到電腦。例如，Meta Portal 重新啟動後或 Shelly Wall Display 重設後，都可能發生這種情況。請依照[透過 USB 安裝](/zh-hant/install/install-over-usb/#it-starts-inside-home-assistant)的說明，從 Home Assistant 啟動 USB 安裝程式。不必先移除任何東西。如果面板上已有這個應用程式，安裝程式就不會安裝任何東西。如果面板顯示提示，請勾選 **Always allow from this computer**（一律允許這部電腦進行偵錯），再點選 **Allow**（允許）。安裝程式會重新開啟網路偵錯，並告知你 Panel Assistant 已能再次連線至面板。接著，Home Assistant 就會提供面板更新。更新會保留面板的設定和歷程記錄。
 
 如果 Home Assistant 也為該面板顯示 **Allow updates on …**（允許在 … 上更新），表示目前已能連線至該面板，但面板尚未核准這個 Home Assistant 的存取要求。請開啟該修復項目，或依序進入 **設定** → **裝置與服務** → **Panel Assistant**，為該面板選取 **設定**，再選擇 **Allow updates**（允許更新）。面板顯示提示時，在面板上點選 **Allow**（允許）。
 
