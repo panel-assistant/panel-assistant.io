@@ -284,11 +284,16 @@ test('a setting key named by a constant from another class still gets its page e
     '}',
   ].join('\n');
   const label = (text) => ({ text });
-  const en = JSON.stringify({ strings: {
-    'settings.presence_mode.label': label('Presence'),
-    'settings.gesture_overrides.label': label('Gestures'),
-    'settings.dashboard_entity_overrides.label': label('Entity overrides'),
-  } });
+  const en = JSON.stringify({
+    strings: {
+      'settings.presence_mode.label': label('Presence'),
+      'settings.gesture_overrides.label': label('Gestures'),
+      'settings.dashboard_entity_overrides.label': label('Entity overrides'),
+    },
+  });
   const [card] = extractSettings(registry, en);
-  assert.deepEqual(card.settings.map((s) => s.key), ['presence_mode', 'gesture_overrides', 'dashboard_entity_overrides']);
+  assert.deepEqual(
+    card.settings.map((s) => s.key),
+    ['presence_mode', 'gesture_overrides', 'dashboard_entity_overrides'],
+  );
 });

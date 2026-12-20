@@ -110,7 +110,12 @@ export function extractSettings(registrySource, enJson) {
     // PanelGestures.OVERRIDES_KEY: the class name picks gesture_overrides over dashboard_entity_overrides.
     const owner = name.split('.').slice(0, -1).join('').toLowerCase();
     if (found.length > 1 && owner) {
-      found = found.filter((k) => k.split('_').slice(0, -1).some((w) => owner.includes(w)));
+      found = found.filter((k) =>
+        k
+          .split('_')
+          .slice(0, -1)
+          .some((w) => owner.includes(w)),
+      );
     }
     return found.length === 1 ? found[0] : undefined;
   };
