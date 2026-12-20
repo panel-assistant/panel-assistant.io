@@ -32,7 +32,7 @@ Panel Assistant makes these changes only during an install or update you start, 
 - **Home screen.** The app becomes the panel's home screen, and each install or update sets it again.
 - **Permissions.** The camera and microphone where the panel has them, notifications on Android 13 or later, and the rights to modify system settings, display over other apps, install its own updates and change secure settings. A permission you turned off is left off.
 - **Network debugging.** Panel Assistant updates the app over network debugging (ADB on port 5555). A fresh USB install tries to turn it on. Whether network debugging stays on after a restart depends on the panel’s firmware and how it was enabled. From panel app 1.0.5, a rooted panel leaves network debugging as its firmware has it. Turning on the panel's own **Keep ADB off** setting (off by default) closes the port once the panel connects to Home Assistant and keeps it closed, because Panel Assistant works over the app's own connection.
-- **Device administrator.** Once the panel's own setup is finished, the app becomes a device administrator, which it uses only to lock the screen where Android's screen timeout does not turn it off.
+- **Device administrator.** After setup, Panel Assistant can give the panel app permission to lock the screen. The app needs this permission only if the panel can use Android's screen lock to turn off the screen, even as a fallback.
 - **Accessibility service.** Turned on, and turned back on each time the app starts. The app uses it to:
   - send hardware button presses to Home Assistant
   - show Back and Recents on panels without navigation keys

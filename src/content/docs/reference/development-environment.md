@@ -67,7 +67,11 @@ The JSON leaves out the panel's URL and ID, the Home Assistant URL and dashboard
 
 You do not need to configure signing to build and run ha-paneld. A checkout without signing configuration uses the committed `debug.keystore` for debug builds. If `keystore.properties` supplies signing configuration, debug builds use that key instead. Official releases are signed with the project's private release key, which is never in the repository.
 
-Android refuses to update an installed app with an APK signed by a different key. Moving a panel between an official release, your own release key and a debug build therefore means uninstalling first. Before you do, make a full encrypted `.hpb` backup from **Install → Backup** and check the file was saved; uninstalling otherwise removes profiles, learned state and history. Panel Assistant makes the panel app a device admin, and Android refuses to uninstall a device admin, so release it first. Either remove the app with the panel's **Remove from this panel** option, under **Configure** in Home Assistant, or release the device admin and uninstall over ADB:
+Android refuses to update an installed app with an APK signed by a different key. Moving a panel between an official release, your own release key and a debug build therefore means uninstalling first. Before you do, make a full encrypted `.hpb` backup from **Install → Backup** and check the file was saved; uninstalling otherwise removes profiles, learned state and history.
+
+The panel app needs device administrator access only if the panel's method of turning off the screen can use Android's screen lock, even as a fallback. Android blocks uninstallation while the app is an active device administrator.
+
+In Home Assistant, choose **Configure → Remove from this panel**. To uninstall over ADB instead, run the first command to release device administrator access, then the second to uninstall the app. Skip the first command if the app isn't an active device administrator.
 
 ```sh
 adb shell am broadcast --include-stopped-packages -n io.panelassistant.android/io.panelassistant.android.platform.ReleaseDeviceAdminReceiver
