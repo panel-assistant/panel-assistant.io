@@ -97,10 +97,27 @@ export function extractSettings(registrySource, enJson) {
   const constants = Object.fromEntries(
     [...registrySource.matchAll(/\bconst val (\w+) = "([^"]*)"/g)].map((m) => [m[1], m[2]]),
   );
+  // A key constant defined in another class (PanelGestures.OVERRIDES_KEY, or PRESENCE_MODE_KEY =
+  // PresenceMode.KEY) is not in this source; take the one setting whose key ends with its name.
+  const settingKeys = Object.keys(strings)
+    .map((k) => /^settings\.([a-z0-9_]+)\.label$/.exec(k)?.[1])
+    .filter(Boolean);
+  const fromOtherClass = (name) => {
+    const tail = name?.split('.').pop();
+    if (!tail?.endsWith('_KEY')) return undefined;
+    const n = tail.slice(0, -4).toLowerCase();
+    let found = settingKeys.filter((k) => k === n || k.endsWith(`_${n}`));
+    // PanelGestures.OVERRIDES_KEY: the class name picks gesture_overrides over dashboard_entity_overrides.
+    const owner = name.split('.').slice(0, -1).join('').toLowerCase();
+    if (found.length > 1 && owner) {
+      found = found.filter((k) => k.split('_').slice(0, -1).some((w) => owner.includes(w)));
+    }
+    return found.length === 1 ? found[0] : undefined;
+  };
   const groups = [];
   for (const block of specBlocks(registrySource)) {
-    const written = /\bkey = (?:"([a-z0-9_]+)"|(\w+))/.exec(block);
-    const key = written?.[1] ?? constants[written?.[2]];
+    const written = /\bkey = (?:"([a-z0-9_]+)"|([\w.]+))/.exec(block);
+    const key = written?.[1] ?? constants[written?.[2]] ?? fromOtherClass(written?.[2]);
     const group = /\bgroup = "([^"]+)"/.exec(block)?.[1];
     if (!key || !group) throw new Error(`Unreadable SettingSpec: ${block.slice(0, 80)}`);
     if (/\bhidden = true\b/.test(block)) continue;
