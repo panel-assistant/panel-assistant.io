@@ -36,6 +36,8 @@ Panel Assistant controleert het paneel voordat het iets wijzigt. Voordat de pane
 
 Maak vóór een wijziging waarover je twijfelt zelf een back-up. Open **Installeren** in de webinterface van het paneel, kies **Back-up downloaden** en bewaar het gedownloade bestand. Met een wachtwoordzin wordt een versleuteld `.hpb`-bestand gemaakt. Als je uitdrukkelijk voor een onversleutelde back-up kiest, krijg je een `.zip`-bestand.
 
+In Panel Assistant 1.1 wordt **REST API** op het paneel ingeschakeld als het herstel niet wordt voltooid. Zo blijft het paneel via je netwerk bereikbaar terwijl je het resultaat controleert en het opnieuw probeert. Dit geldt als het herstel mislukt of als slechts een deel van de back-up wordt teruggezet. Bij een onderbreking schakelt de paneelapp de instelling in wanneer de app de volgende keer start. Je kunt de instelling weer uitschakelen op de instellingenpagina van het paneel onder **Configureren** → **Systeem** → **REST API**. Als het herstel is voltooid, blijft de huidige REST API-instelling behouden. Als het paneel de wijziging niet kan opslaan, zie je dat in het herstelresultaat en probeert de paneelapp het bij de volgende start opnieuw.
+
 ## Herstel
 
 Een dashboard dat na een update niet laadt, heeft meestal een probleem met de systeem-WebView of het dashboard zelf. Het paneel heeft daarvoor eigen gedrag bij [opstarten en herstel](/nl/manage/built-in-renderer/#opstarten-en-herstel). [Problemen oplossen](/nl/manage/troubleshooting/) behandelt de gebruikelijke oorzaken.

@@ -17,6 +17,8 @@ Aceeași remediere oferă și opțiunea **Trimite dezvoltatorului**. Aceasta tri
 
 În Panel Assistant 1.0.7 poți trimite un astfel de raport și de pe pagina de stare a panoului. Apasă pe **Vizitează** (<span lang="en">**Visit**</span>) pe pagina dispozitivului din Home Assistant. Pe cardul **Capabilități** (<span lang="en">**Capabilities**</span>), apasă pe **Trimite dezvoltatorului** (<span lang="en">**Send to the developer**</span>), apoi pe **Trimite** (<span lang="en">**Send**</span>). Dacă panoul poate preda raportul către Panel Assistant, integrarea îl trimite, iar panoul nu are nevoie de acces propriu la internet. În caz contrar, panoul încearcă să trimită raportul direct și are nevoie de acces la internet. Dacă trimiterea nu reușește, descarcă datele de diagnosticare de pe același card și atașează-le unei sesizări.
 
+În Panel Assistant 1.1, dacă alegi **Submit** (Trimite) într-o remediere și pagina rămâne deschisă cu un mesaj de eroare, poți alege pe aceeași pagină **Încearcă din nou**, **Trimite dezvoltatorului** sau **Raport pentru asistență**.
+
 Dacă a eșuat o [instalare prin USB](/ro/install/install-over-usb/), deschide detaliile pentru asistență din programul de instalare.
 
 Citește raportul copiat înainte să-l publici. Poate conține adresa panoului, identificatori ai dispozitivului, detalii despre versiune și traseul unei excepții. Elimină orice informație pe care nu vrei s-o publici într-o sesizare. Dacă poți, păstrează motivul eșecului și detaliile din jurul lui. Ajută la înțelegerea problemei.

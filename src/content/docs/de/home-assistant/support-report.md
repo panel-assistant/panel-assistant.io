@@ -16,6 +16,8 @@ Ab Panel Assistant 1.0.7 bieten einige Reparaturen auch bei anderen Fehlern als 
 
 Mit Panel Assistant 1.0.7 kannst du auch auf der Statusseite des Panels einen Bericht senden. Wähle auf der Geräteseite des Panels in Home Assistant **Besuchen**. Klicke dann auf der Karte **Funktionen** auf **An Entwickler senden** und anschließend auf **Senden**. Kann das Panel den Bericht an Panel Assistant übergeben, sendet die Integration ihn, und das Panel braucht keinen eigenen Internetzugang. Andernfalls versucht das Panel, den Bericht direkt zu senden, und benötigt dafür Internetzugang. Falls der Versand fehlschlägt, lade die Diagnose über dieselbe Karte herunter und hänge sie an ein Issue an.
 
+Wenn du in Panel Assistant 1.1 bei einer Reparatur **OK** wählst und die Seite mit einer Fehlermeldung geöffnet bleibt, kannst du dort **Erneut versuchen**, **An den Entwickler senden** oder **Supportbericht** wählen.
+
 Wenn eine [USB-Installation](/de/install/install-over-usb/) fehlgeschlagen ist, öffne stattdessen die Supportdetails des Installationsprogramms.
 
 Lies den kopierten Bericht, bevor du ihn irgendwo öffentlich einfügst. Er kann eine Panel-Adresse, Gerätekennungen, Details zur Veröffentlichung und eine Ausnahme-Trace enthalten. Entferne alles, was du nicht in einem öffentlichen Issue veröffentlichen möchtest. Behalte nach Möglichkeit den Fehlergrund und die zugehörigen Details bei; sie helfen zu erklären, was passiert ist.

@@ -5,6 +5,8 @@ description: 說明各個 Panel Assistant 修復項目的含義、出現原因�
 
 在 Home Assistant 開啟 **設定 → 系統 → 修復**，選擇 Panel Assistant 的訊息。第一個連結會開啟相關設定或復原步驟。選擇 **了解更多**可查看下方對應的說明。
 
+在 Panel Assistant 1.1 中，如果你在修復項目中選擇**傳送**後頁面仍開啟並顯示錯誤，可以在同一頁選擇 **重試**、**傳送給開發者** 或 **支援報告**。
+
 在排查安裝或更新失敗的原因時，請保留已儲存的支援報告。**清除錯誤**（Panel Assistant 1.0.7 顯示為 <span lang="en">**Clear error**</span>）會刪除該報告，面板本身不會變更。
 
 請先檢查報告與面板，再使用現有修復項目中會先檢查狀態的 **重試**操作（1.0.7 版顯示為 <span lang="en">**Try again**</span>）。只要還無法確認目前的安裝狀態，就不要重新開始自動安裝、解除安裝或重設面板。請參閱[安裝中斷時的復原方式](/zh-hant/manage/troubleshooting/#a-network-install-stopped-partway)及[支援報告](/zh-hant/home-assistant/support-report/)。

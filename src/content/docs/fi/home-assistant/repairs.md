@@ -5,6 +5,8 @@ description: Mitä kukin Panel Assistantin korjausilmoitus tarkoittaa, miksi se 
 
 Avaa Home Assistantissa **Asetukset → Järjestelmä → Korjaukset** ja valitse Panel Assistantin ilmoitus. Sen ensimmäinen linkki avaa tarvittavan asetuksen tai palautusohjeen. Valitse **Lue lisää** ja katso ilmoituksen selitys alta.
 
+Jos valitset Panel Assistant 1.1:ssä korjausilmoituksessa **Lähetä** ja sivu jää auki virheilmoituksen kanssa, voit valita samalla sivulla **Yritä uudelleen**, **Lähetä kehittäjälle** tai **Tukiraportti**.
+
 Säilytä tallennettu tukiraportti, kun selvität epäonnistunutta asennusta tai päivitystä. **Poista virhe** (**Clear error**) poistaa raportin eikä muuta paneelia.
 
 Valitse korjausilmoituksen **Yritä uudelleen** (**Try again**) vasta, kun olet tarkistanut sen raportin ja paneelin. Toiminto tarkistaa, voiko yritystä jatkaa. Älä aloita uutta automaattista asennusta, poista sovellusta tai nollaa paneelia, jos et tiedä, mitä paneelille on asennettu. Katso [asennuksen palautusohje](/fi/manage/troubleshooting/#a-network-install-stopped-partway) ja [tukiraportit](/fi/home-assistant/support-report/).

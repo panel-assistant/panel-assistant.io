@@ -16,6 +16,8 @@ A partire da Panel Assistant 1.0.7, alcune riparazioni offrono l’opzione **Inv
 
 Con Panel Assistant 1.0.7 puoi inviare un rapporto anche dalla pagina di stato del pannello. Scegli **Visita** nella pagina del dispositivo del pannello in Home Assistant. Nella scheda **Funzionalità**, premi **Invia allo sviluppatore** e poi **Invia**. Se il pannello può passare il rapporto a Panel Assistant, l’integrazione lo invia e il pannello non ha bisogno di un proprio accesso a Internet. Altrimenti il pannello prova a inviare il rapporto direttamente e deve avere accesso a Internet. Se l’invio non riesce, scarica la diagnostica dalla stessa scheda e allegala a una segnalazione.
 
+In Panel Assistant 1.1, se selezioni **Invia** in una Riparazione e la pagina rimane aperta con un errore, nella stessa pagina puoi scegliere **Riprova**, **Invia allo sviluppatore** o **Rapporto di assistenza**.
+
 Per un'[installazione USB](/it/install/install-over-usb/) non riuscita, apri invece i dettagli di supporto del programma di installazione.
 
 Leggi il rapporto copiato prima di incollarlo in un luogo pubblico. Può contenere l'indirizzo di un pannello, identificatori dei dispositivi, dettagli sulla versione rilasciata e una traccia dell'eccezione. Rimuovi tutto ciò che non vuoi pubblicare in una segnalazione pubblica. Se puoi, mantieni il motivo dell'errore e i dettagli correlati: aiutano a spiegare cosa è successo.

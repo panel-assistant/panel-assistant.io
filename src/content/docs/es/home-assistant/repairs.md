@@ -6,6 +6,8 @@ sourceCommit: 909b9380c8cfacc743c099e74e56e8ef2524d3b8
 
 Abre **Configuración → Sistema → Reparaciones** en Home Assistant y elige el mensaje de Panel Assistant. Su primer enlace abre el ajuste o los pasos de recuperación pertinentes. Usa **Más información** para consultar la explicación siguiente.
 
+En Panel Assistant 1.1, si seleccionas **Enviar** en una reparación y la página sigue abierta con un error, en esa misma página puedes elegir **Reintentar**, **Enviar al desarrollador** o **Informe de soporte**.
+
 Conserva el informe de soporte guardado mientras compruebas una instalación o actualización fallida. **Borrar error** elimina ese informe; no modifica el panel.
 
 Usa **Reintentar** en la reparación existente, con sus comprobaciones de seguridad, solo después de revisar el informe y el panel. No inicies otra instalación automática, desinstalación ni restablecimiento mientras se desconozca el estado instalado. Consulta la [recuperación de instalación](/es/manage/troubleshooting/#una-instalación-por-red-se-detuvo-a-mitad-del-proceso) y los [informes de soporte](/es/home-assistant/support-report/).

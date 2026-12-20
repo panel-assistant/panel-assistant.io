@@ -6,6 +6,8 @@ sourceCommit: 909b9380c8cfacc743c099e74e56e8ef2524d3b8
 
 Open **Instellingen → Systeem → Reparaties** in Home Assistant en kies het Panel Assistant-bericht. De eerste link opent de betreffende instelling of herstelstappen. Gebruik **Meer informatie** voor de onderstaande uitleg.
 
+Als je in Panel Assistant 1.1 bij een reparatie **Verzend** kiest en de pagina open blijft met een foutmelding, kun je op diezelfde pagina **Opnieuw proberen**, **Naar de ontwikkelaar sturen** of **Ondersteuningsrapport** kiezen.
+
 Bewaar het opgeslagen ondersteuningsrapport terwijl je een mislukte installatie of update onderzoekt. De actie **Fout wissen** verwijdert dat rapport; deze verandert niets aan het paneel.
 
 Gebruik de beveiligde actie **Opnieuw proberen** van de bestaande reparatie pas nadat je het rapport en het paneel hebt gecontroleerd. Start geen nieuwe automatische installatie, verwijdering of reset zolang de geïnstalleerde toestand onbekend is. Zie [installatieherstel](/nl/manage/troubleshooting/#een-netwerkinstallatie-stopte-halverwege) en [ondersteuningsrapporten](/nl/home-assistant/support-report/).

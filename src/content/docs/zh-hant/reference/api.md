@@ -124,7 +124,7 @@ data:
 
 `/api/v1` 下的 REST API 已淘汰，不再發佈 OpenAPI 參考文件。通過請求防護檢查後，已停用的路徑會回傳 `410`，JSON 中的 `error` 值是 `gone`。在 1.0.8 版面板應用程式中，如果整合協商後關閉了舊版路徑，這些路徑也會回傳相同結果。
 
-使用 1.1 版面板應用程式且面板由 Panel Assistant 1.1 接管後，**REST API** 預設關閉。這會限制直接遠端存取。因該設定遭拒的 HTTP 請求會回傳 `403`，JSON 中的 `error` 值是 `rest_api_off`。面板本機迴路連線、內建頁面、健康狀態和偵錯端點仍可用，各自的檢查也仍然適用。Panel Assistant 仍可從記錄中的位址執行允許的讀取，或透過已驗證身分的復原讀取路徑取得資訊。請使用 Home Assistant 進行自動化與監控。
+使用 1.1 版面板應用程式且面板由 Panel Assistant 1.1 接管後，**REST API** 預設關閉。這會限制直接遠端存取。因該設定遭拒的 HTTP 請求會回傳 `403`，JSON 中的 `error` 值是 `rest_api_off`。面板本機迴路連線、內建頁面、健康狀態和偵錯端點仍可用，各自的檢查也仍然適用。Panel Assistant 仍可從記錄中的位址執行允許的讀取，或透過已驗證身分的復原讀取路徑取得資訊。從備份還原時，如果還原未完成，面板會開啟 **REST API**。成功還原後，目前設定維持不變。請參閱[更新會保護哪些內容](/zh-hant/manage/updates-and-recovery/#更新會保護哪些內容)。請使用 Home Assistant 進行自動化與監控。
 
 <a id="pairing-and-discovery"></a>
 

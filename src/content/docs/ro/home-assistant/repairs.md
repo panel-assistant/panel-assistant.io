@@ -5,6 +5,8 @@ description: Ce înseamnă fiecare remediere Panel Assistant, de ce apare și cu
 
 În Home Assistant, deschide **Configurare → Sistem → Remedieri** (**Settings → System → Repairs**, în Home Assistant 2026.8.3 **Reparații**) și alege mesajul Panel Assistant. Primul link deschide setarea relevantă sau pașii de recuperare. Alege **Mai multe informații** (**Learn more**) pentru explicația de mai jos.
 
+În Panel Assistant 1.1, dacă alegi **Submit** (Trimite) într-o remediere și pagina rămâne deschisă cu un mesaj de eroare, poți alege pe aceeași pagină **Încearcă din nou**, **Trimite dezvoltatorului** sau **Raport pentru asistență**.
+
 Păstrează raportul pentru asistență salvat cât timp verifici o instalare sau o actualizare eșuată. Acțiunea **Clear error** (Șterge eroarea) elimină raportul și lasă panoul neschimbat.
 
 Folosește acțiunea **Try again** (Încearcă din nou) din remedierea existentă numai după ce i-ai verificat raportul și ai verificat panoul. Acțiunea face verificări înainte să continue. Cât timp nu știi ce este instalat pe panou, nu porni o nouă instalare automată, o dezinstalare sau o resetare. Vezi [recuperarea după o instalare eșuată](/ro/manage/troubleshooting/#a-network-install-stopped-partway) și [rapoartele pentru asistență](/ro/home-assistant/support-report/).

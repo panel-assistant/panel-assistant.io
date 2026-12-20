@@ -36,6 +36,8 @@ Panel Assistant prüft das Panel, bevor es etwas ändert. Vor einem Update der P
 
 Erstelle vor einer Änderung, bei der du unsicher bist, selbst eine Sicherung. Öffne in der Weboberfläche des Panels **Installation**, wähle **Sicherung herunterladen** und bewahre die heruntergeladene Datei auf. Mit einer Passphrase wird eine verschlüsselte `.hpb`-Datei erstellt. Wenn du ausdrücklich eine unverschlüsselte Sicherung wählst, erhältst du eine `.zip`-Datei.
 
+In Panel Assistant 1.1 wird **REST API** auf dem Panel aktiviert, wenn eine Wiederherstellung nicht abgeschlossen wird. So bleibt das Panel über dein Netzwerk erreichbar, während du das Ergebnis prüfst und es erneut versuchst. Das gilt, wenn die Wiederherstellung fehlschlägt oder nur ein Teil der Sicherung übernommen wird. Bei einer Unterbrechung aktiviert die Panel-App die Einstellung beim nächsten Start. Auf der Einstellungsseite des Panels kannst du **REST API** unter **Konfiguration** → **System** wieder deaktivieren. Eine erfolgreiche Wiederherstellung behält die aktuelle REST-API-Einstellung bei. Kann das Panel die Änderung nicht speichern, steht das im Ergebnis der Wiederherstellung und die Panel-App versucht es beim nächsten Start erneut.
+
 ## Wiederherstellung
 
 Wenn ein Dashboard nach einem Update nicht lädt, liegt das meist an der System-WebView oder am Dashboard selbst. Das Panel hat dafür sein eigenes Verhalten für [Start und Wiederherstellung](/de/manage/built-in-renderer/#start-und-wiederherstellung). [Fehlerbehebung](/de/manage/troubleshooting/) beschreibt die üblichen Ursachen.

@@ -6,6 +6,8 @@ sourceCommit: 909b9380c8cfacc743c099e74e56e8ef2524d3b8
 
 Öffne in Home Assistant **Einstellungen → System → Reparaturen** und wähle die Panel Assistant-Meldung. Ihr erster Link öffnet die betreffende Einstellung oder die Wiederherstellungsschritte. Verwende **Mehr erfahren** für die folgende Erklärung.
 
+Wenn du in Panel Assistant 1.1 bei einer Reparatur **OK** wählst und die Seite mit einer Fehlermeldung geöffnet bleibt, kannst du dort **Erneut versuchen**, **An den Entwickler senden** oder **Supportbericht** wählen.
+
 Bewahre den gespeicherten Supportbericht auf, während du eine fehlgeschlagene Installation oder ein Update prüfst. Die Aktion **Fehler löschen** entfernt diesen Bericht; sie verändert das Panel nicht.
 
 Verwende das abgesicherte **Erneut versuchen** der vorhandenen Reparatur erst, nachdem du Bericht und Panel geprüft hast. Starte keine neue automatische Installation, Deinstallation oder Rücksetzung, solange der Installationszustand unbekannt ist. Siehe [Installationswiederherstellung](/de/manage/troubleshooting/#eine-netzwerkinstallation-wurde-unterbrochen) und [Supportberichte](/de/home-assistant/support-report/).

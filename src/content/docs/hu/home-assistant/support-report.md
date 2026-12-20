@@ -17,6 +17,8 @@ A Panel Assistant 1.0.7-es verziójától egyes, telepítéstől és frissítés
 
 A Panel Assistant 1.0.7-es verziójától a panel saját állapotoldaláról is küldhetsz jelentést. A Home Assistantban a panel eszközoldalán válaszd az **Eszköz kezelőfelülete** (<span lang="en">**Visit**</span>) lehetőséget. A **Képességek** (<span lang="en">**Capabilities**</span>) kártyán kattints a **Küldés a fejlesztőnek** (<span lang="en">**Send to the developer**</span>), majd a **Küldés** (<span lang="en">**Send**</span>) gombra. Ha a panel át tudja adni a jelentést a Panel Assistantnak, az integráció küldi el, így magának a panelnek nincs szüksége internetelérésre. Ellenkező esetben a panel közvetlenül próbálja elküldeni a jelentést, amihez internetelérésre van szüksége. Ha a küldés sikertelen, töltsd le a diagnosztikát ugyanarról a kártyáról, és csatold egy hibajegyhez.
 
+Ha a Panel Assistant 1.1-ben egy javításnál a **Mehet** gombot választod, és az oldal hibaüzenettel nyitva marad, ugyanott választhatsz a következő lehetőségek közül: **Próbáld újra**, **Küldés a fejlesztőnek** vagy **Támogatási jelentés**.
+
 Sikertelen [USB-s telepítés](/hu/install/install-over-usb/) esetén a telepítő támogatási adatait nyisd meg.
 
 Mielőtt a másolt jelentést bárhová nyilvánosan beilleszted, olvasd át. Szerepelhet benne a panel címe, eszközazonosítók, a kiadás adatai és a kivétel veremkövetése. Töröld belőle, amit nem szeretnél nyilvános hibajegyben megosztani. Ha teheted, hagyd meg a hiba okát és a hozzá kapcsolódó részleteket. Ezekből derülhet ki, mi történt.

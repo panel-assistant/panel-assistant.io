@@ -17,6 +17,8 @@ Panel Assistant 1.0.7:stä alkaen joissakin muita kuin asennus- tai päivitysvir
 
 Panel Assistant 1.0.7 tarjoaa saman mahdollisuuden myös paneelin omalla tilasivulla. Valitse Home Assistantin paneelin laitesivulta **Vieraile** (<span lang="en">**Visit**</span>). Valitse **Toiminnot** (<span lang="en">**Capabilities**</span>)-kortista **Lähetä kehittäjälle** (<span lang="en">**Send to the developer**</span>) ja sitten **Lähetä** (<span lang="en">**Send**</span>). Jos paneeli pystyy välittämään raportin Panel Assistantille, integraatio lähettää sen eikä paneeli tarvitse omaa internetyhteyttä. Muussa tapauksessa paneeli yrittää lähettää raportin suoraan ja tarvitsee internetyhteyden. Jos lähetys epäonnistuu, lataa diagnostiikkatiedot samalta kortilta ja liitä ne ongelmailmoitukseen.
 
+Jos valitset Panel Assistant 1.1:ssä korjausilmoituksessa **Lähetä** ja sivu jää auki virheilmoituksen kanssa, voit valita samalla sivulla **Yritä uudelleen**, **Lähetä kehittäjälle** tai **Tukiraportti**.
+
 Jos [USB-asennus](/fi/install/install-over-usb/) epäonnistui, avaa tukitiedot USB-asennusohjelmasta.
 
 Lue kopioitu raportti ennen kuin liität sen mihinkään julkiseen paikkaan. Raportissa voi olla paneelin osoite, laitetunnisteita, julkaisutietoja ja poikkeuksen pinovedos. Poista kaikki, mitä et halua julkaista ongelmailmoituksessa. Säilytä mahdollisuuksien mukaan virheen syy ja sitä koskevat tiedot, sillä ne auttavat selvittämään, mitä tapahtui.

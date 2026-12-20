@@ -17,6 +17,8 @@ A partir do Panel Assistant 1.0.7, algumas correções de falhas que não sejam 
 
 No Panel Assistant 1.0.7, a página de estado do painel também permite enviar um relatório. Selecione **Aceder** (<span lang="en">**Visit**</span>) na página do dispositivo do painel no Home Assistant. No cartão **Capacidades** (<span lang="en">**Capabilities**</span>), selecione **Enviar ao programador** (<span lang="en">**Send to the developer**</span>) e depois **Enviar** (<span lang="en">**Send**</span>). Se o painel puder entregar o relatório ao Panel Assistant, a integração envia-o e o painel não precisa de acesso próprio à Internet. Caso contrário, o painel tenta enviar o relatório diretamente e precisa de acesso à Internet. Se o envio falhar, descarregue o diagnóstico a partir do mesmo cartão e anexe-o a uma issue.
 
+No Panel Assistant 1.1, se selecionar **Enviar** numa correção e a página continuar aberta com um erro, pode escolher **Tentar novamente**, **Enviar ao programador** ou **Relatório de suporte** nessa mesma página.
+
 Em caso de falha numa [instalação por USB](/pt-pt/install/install-over-usb/), abra os detalhes de suporte do instalador.
 
 Leia o relatório que copiou antes de o publicar. Pode incluir o endereço do painel, identificadores do dispositivo, detalhes da versão e um rastreio de exceção. Retire o que não quer partilhar numa issue pública. Se puder, mantenha o motivo da falha e os detalhes relacionados, pois ajudam a explicar o que aconteceu.

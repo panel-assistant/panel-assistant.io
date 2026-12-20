@@ -36,6 +36,8 @@ Panel Assistant sprawdza panel przed wprowadzeniem jakichkolwiek zmian. Przed ak
 
 Przed zmianą, której nie jesteś pewien, samodzielnie utwórz kopię zapasową. W interfejsie internetowym panelu otwórz kartę **Instalacja**, wybierz **Pobierz kopię zapasową** w sekcji **Kopia zapasowa i przywracanie** i zachowaj pobrany plik. Podanie frazy hasłowej tworzy zaszyfrowany plik `.hpb`. Jeśli wyraźnie wybierzesz kopię bez szyfrowania, otrzymasz plik `.zip`.
 
+W Panel Assistant 1.1 nieukończone przywracanie włącza opcję **REST API** na panelu. Dzięki temu panel pozostaje dostępny przez sieć, gdy sprawdzasz wynik przywracania i ponawiasz próbę. Dotyczy to zarówno niepowodzenia, jak i przywrócenia tylko części kopii zapasowej. Jeśli przywracanie zostanie przerwane, aplikacja panelu włączy tę opcję przy następnym uruchomieniu. Aby ponownie ją wyłączyć, otwórz stronę ustawień panelu i wybierz **Konfiguracja** → **System** → **REST API**. Pomyślne przywrócenie zachowuje bieżące ustawienie REST API. Jeśli panel nie może zapisać zmiany, w wyniku przywracania pojawi się taka informacja, a aplikacja panelu ponowi próbę zapisu przy następnym uruchomieniu.
+
 ## Odzyskiwanie
 
 Pulpit, który nie ładuje się po aktualizacji, zwykle wskazuje na systemowy WebView lub sam pulpit. Panel ma własne zachowanie [uruchamiania i odzyskiwania](/pl/manage/built-in-renderer/#uruchamianie-i-odzyskiwanie) dla takiej sytuacji. [Rozwiązywanie problemów](/pl/manage/troubleshooting/) opisuje typowe przyczyny.

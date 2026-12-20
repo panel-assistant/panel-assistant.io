@@ -17,6 +17,8 @@ description: 查看 Panel Assistant 安裝或更新失敗的詳細資料，並�
 
 使用 Panel Assistant 1.0.7 時，面板自己的狀態頁面也能傳送報告。請在 Home Assistant 的面板裝置頁面選擇 **造訪**（<span lang="en">**Visit**</span>），在 **支援的功能**（<span lang="en">**Capabilities**</span>）卡片上選擇 **傳送給開發人員**（<span lang="en">**Send to the developer**</span>），再選擇 **傳送**（<span lang="en">**Send**</span>）。如果面板能把報告交給 Panel Assistant，報告就會由整合傳送，面板本身無須連上網際網路。否則，面板會嘗試直接傳送報告，因此需要連上網際網路。如果無法傳送，請從同一張卡片下載診斷資料，並附在問題回報中。
 
+在 Panel Assistant 1.1 中，如果你在修復項目中選擇**傳送**後頁面仍開啟並顯示錯誤，可以在同一頁選擇 **重試**、**傳送給開發者** 或 **支援報告**。
+
 如果 [USB 安裝](/zh-hant/install/install-over-usb/)失敗，請開啟 USB 安裝程式中的支援資訊。
 
 公開貼出複製的報告前，請先閱讀內容。報告可能包含面板位址、裝置識別碼、版本資料和例外追蹤。請刪除不願在公開問題回報中分享的內容。請盡量保留失敗原因和相關資訊，以便釐清發生了什麼事。

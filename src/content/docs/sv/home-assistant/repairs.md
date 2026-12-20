@@ -5,6 +5,8 @@ description: Vad varje reparation från Panel Assistant betyder, varför den vis
 
 Öppna **Inställningar → System → Lagningar** i Home Assistant och välj meddelandet från Panel Assistant. Den första länken öppnar den aktuella inställningen eller återställningsstegen. Välj **Läs mer** för att läsa förklaringen nedan.
 
+Om du väljer **Bekräfta** i en lagning i Panel Assistant 1.1 och sidan är kvar med ett felmeddelande kan du välja **Försök igen**, **Skicka till utvecklaren** eller **Supportrapport** på samma sida.
+
 Behåll den sparade supportrapporten medan du undersöker en misslyckad installation eller uppdatering. Åtgärden **Rensa felet** (**Clear error**) tar bort rapporten och lämnar panelen oförändrad.
 
 Använd **Försök igen** (**Try again**) i den befintliga reparationen först efter att du har kontrollerat rapporten och panelen. Åtgärden omfattar säkerhetskontroller. Starta ingen ny automatisk installation, avinstallation eller återställning så länge du inte vet vad som är installerat på panelen. Se [Återställning efter en installation](/sv/manage/troubleshooting/#a-network-install-stopped-partway) och [Supportrapporter](/sv/home-assistant/support-report/).

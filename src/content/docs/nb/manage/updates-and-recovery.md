@@ -37,6 +37,8 @@ Panel Assistant kontrollerer panelet før den endrer noe. Før Panel Assistant o
 
 Ta en egen sikkerhetskopi før en endring du er usikker på. Åpne **Installer** (**Install**) i panelets nettgrensesnitt og velg **Last ned sikkerhetskopi** (**Download backup**) under **Sikkerhetskopi og gjenoppretting** (**Backup & restore**). Ta vare på filen du laster ned. Med en passfrase opprettes en kryptert `.hpb`-fil. Hvis du uttrykkelig velger en ukryptert sikkerhetskopi, får du en `.zip`-fil.
 
+I Panel Assistant 1.1 slås **REST API** på for panelet hvis en gjenoppretting ikke fullføres. Da kan du fortsatt nå panelet over nettverket mens du sjekker resultatet og prøver på nytt. Dette gjelder hvis gjenopprettingen mislykkes eller bare deler av sikkerhetskopien gjenopprettes. Hvis gjenopprettingen avbrytes, slår panelappen på innstillingen neste gang den starter. Du kan slå den av igjen på innstillingssiden til panelet under **Konfigurer** → **System** → **REST API**. En fullført gjenoppretting beholder den gjeldende REST API-innstillingen. Hvis panelet ikke kan lagre endringen, står det i resultatet av gjenopprettingen, og panelappen prøver på nytt neste gang den starter.
+
 ## Gjenoppretting
 
 Hvis et dashbord ikke lastes inn etter en oppdatering, skyldes det som regel systemets WebView eller selve dashbordet. Panelet har sin egen fremgangsmåte for [oppstart og gjenoppretting](/nb/manage/built-in-renderer/#startup-and-recovery) i en slik situasjon. Se [Feilsøking](/nb/manage/troubleshooting/) for vanlige årsaker.

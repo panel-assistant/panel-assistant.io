@@ -37,6 +37,8 @@ O Panel Assistant verifica o painel antes de fazer qualquer alteração. Antes d
 
 Antes de uma alteração sobre a qual tenha dúvidas, faça uma cópia de segurança. Na interface web do painel, abra **Instalar** (**Install**). Em **Cópia de segurança e restauro** (**Backup & restore**), escolha **Descarregar cópia de segurança** (**Download backup**) e guarde o ficheiro transferido. Com uma frase-passe, é criado um ficheiro cifrado `.hpb`. Se escolher explicitamente uma cópia de segurança sem cifragem, é criado um ficheiro `.zip`.
 
+No Panel Assistant 1.1, se um restauro não for concluído, a opção **REST API** do painel é ativada. Assim, o painel continua acessível através da rede enquanto verifica o resultado e volta a tentar. Isto aplica-se quando o restauro falha ou apenas parte da cópia de segurança é restaurada. Se o restauro for interrompido, a aplicação do painel ativa a opção da próxima vez que iniciar. Para a voltar a desativar, abra a página de definições do painel e aceda a **Configurar** → **Sistema** → **REST API**. Um restauro concluído mantém a definição atual da API REST. Se o painel não conseguir guardar a alteração, o resultado do restauro indica essa falha e a aplicação do painel volta a tentar da próxima vez que iniciar.
+
 ## Recuperação
 
 Se um painel de controlo não carregar depois de uma atualização, a causa é geralmente o WebView do sistema ou o próprio painel de controlo. Para essa situação, o painel tem o seu próprio mecanismo de [arranque e recuperação](/pt-pt/manage/built-in-renderer/#startup-and-recovery). Consulte [Resolução de problemas](/pt-pt/manage/troubleshooting/) para conhecer as causas mais comuns.

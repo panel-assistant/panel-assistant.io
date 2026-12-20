@@ -37,6 +37,8 @@ Panel Assistant kontrollerar panelen innan något ändras. Innan panelappen uppd
 
 Gör en egen säkerhetskopia före en ändring som du känner dig osäker på. Öppna **Installera** (**Install**) i panelens webbgränssnitt, välj **Hämta säkerhetskopian** (**Download backup**) och spara den hämtade filen. Med en lösenfras skapas en krypterad `.hpb`-fil. Om du uttryckligen väljer en okrypterad säkerhetskopia får du en `.zip`-fil.
 
+I Panel Assistant 1.1 aktiveras **REST API** på panelen om en återställning inte slutförs. Då kan du fortfarande nå panelen via nätverket medan du kontrollerar resultatet och försöker igen. Det gäller om återställningen misslyckas eller om bara en del av säkerhetskopian återställs. Om återställningen avbryts aktiverar panelappen inställningen nästa gång appen startar. Du kan stänga av den igen på panelens inställningssida under **Konfigurera** → **System** → **REST API**. En slutförd återställning behåller den aktuella inställningen för REST API. Om panelen inte kan spara ändringen visas det i resultatet av återställningen och panelappen försöker igen nästa gång appen startar.
+
 ## Återställning
 
 Om kontrollpanelen inte läses in efter en uppdatering ligger orsaken oftast i systemets WebView eller i själva kontrollpanelen. Panelen har ett eget [start- och återställningsförlopp](/sv/manage/built-in-renderer/#startup-and-recovery) för den situationen. I [Felsökning](/sv/manage/troubleshooting/) beskrivs de vanligaste orsakerna.

@@ -37,6 +37,8 @@ A Panel Assistant ellenőrzi a panelt, mielőtt bármit módosítana. Mielőtt a
 
 Ha nem vagy biztos egy módosítás hatásában, készíts kézzel biztonsági mentést. A panel webes felületén nyisd meg az **Install** (Telepítés) lapot, a **Backup & restore** (Biztonsági mentés és visszaállítás) szakaszban válaszd a **Download backup** (Biztonsági mentés letöltése) lehetőséget, és őrizd meg a letöltött fájlt. Ha jelmondatot adsz meg, titkosított `.hpb` fájl készül. Ha kifejezetten titkosítatlan mentést választasz, `.zip` fájlt kapsz.
 
+A Panel Assistant 1.1-ben a panelen bekapcsol a **REST API**, ha a visszaállítás nem fejeződik be. Így a hálózaton keresztül továbbra is eléred a panelt, amíg ellenőrzöd az eredményt, és újra próbálkozol. Ez akkor is érvényes, ha a visszaállítás sikertelen, vagy csak a biztonsági mentés egy része áll vissza. Ha a visszaállítás megszakad, a panelalkalmazás a következő indításakor kapcsolja be a beállítást. A panel beállítási oldalán a **Beállítás** → **Rendszer** → **REST API** menüpontban ismét kikapcsolhatod. A sikeres visszaállítás megőrzi a REST API aktuális beállítását. Ha a panel nem tudja menteni a módosítást, ez megjelenik a visszaállítás eredményében, és a panelalkalmazás a következő indításakor újra megpróbálja a mentést.
+
 ## Helyreállítás
 
 Ha egy irányítópult a frissítés után nem töltődik be, a hiba oka általában a rendszer WebView-ja vagy maga az irányítópult. A panel ilyenkor a saját [indítási és helyreállítási eljárását](/hu/manage/built-in-renderer/#startup-and-recovery) követi. A gyakoribb okokat a [Hibaelhárítás](/hu/manage/troubleshooting/) oldalon találod.

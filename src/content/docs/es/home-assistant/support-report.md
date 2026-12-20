@@ -16,6 +16,8 @@ A partir de Panel Assistant 1.0.7, algunas reparaciones por fallos ajenos a la i
 
 Con Panel Assistant 1.0.7 también puedes enviar un informe desde la página de estado del panel. Elige **Visitar** en la página del dispositivo del panel en Home Assistant. En la tarjeta **Capacidades**, pulsa **Enviar al desarrollador** y después **Enviar**. Cuando el panel puede entregar el informe a Panel Assistant, la integración lo envía y el panel no necesita acceso propio a Internet. En caso contrario, el panel intenta enviarlo directamente y necesita acceso a Internet. Si el envío falla, descarga los diagnósticos desde esa misma tarjeta y adjúntalos a una incidencia.
 
+En Panel Assistant 1.1, si seleccionas **Enviar** en una reparación y la página sigue abierta con un error, en esa misma página puedes elegir **Reintentar**, **Enviar al desarrollador** o **Informe de soporte**.
+
 Si ha fallado una [instalación por USB](/es/install/install-over-usb/), abre en su lugar los detalles de soporte del instalador.
 
 Lee el informe copiado antes de pegarlo en cualquier lugar público. Puede incluir la dirección de un panel, identificadores de dispositivos, detalles de la versión publicada y una traza de excepción. Elimina cualquier dato que no quieras publicar en una incidencia pública. Si puedes, conserva el motivo del fallo y los detalles relacionados; ayudan a explicar lo que ocurrió.

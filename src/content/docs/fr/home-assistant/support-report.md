@@ -16,6 +16,8 @@ La même correction propose aussi l’option **Envoyer au développeur**. Elle e
 
 Avec Panel Assistant 1.0.7, vous pouvez également envoyer un rapport depuis la page d’état du panneau. Choisissez **Visiter** depuis la page de l’appareil correspondant au panneau dans Home Assistant. Sur la carte **Fonctionnalités**, cliquez sur **Envoyer au développeur**, puis sur **Envoyer**. Si le panneau peut transmettre le rapport à Panel Assistant, l’intégration l’envoie et le panneau n’a pas besoin de son propre accès à Internet. Sinon, le panneau tente d’envoyer le rapport directement et doit pouvoir accéder à Internet. En cas d’échec de l’envoi, téléchargez les diagnostics depuis la même carte et joignez-les à un ticket.
 
+Dans Panel Assistant 1.1, si vous sélectionnez **Valider** dans une réparation et que la page reste ouverte avec un message d’erreur, vous pouvez choisir **Réessayer**, **Envoyer au développeur** ou **Rapport d'assistance** sur cette même page.
+
 En cas d’échec d’une [installation par USB](/fr/install/install-over-usb/), ouvrez plutôt les détails d’assistance de l’installateur.
 
 Lisez le rapport copié avant de le coller dans un espace public. Il peut contenir l'adresse d'un panneau, des identifiants d'appareils, des détails sur la version publiée et une trace d'exception. Supprimez tout ce que vous ne souhaitez pas publier dans un ticket public. Si possible, conservez le motif de l'échec et les détails associés ; ils aident à expliquer ce qui s'est passé.

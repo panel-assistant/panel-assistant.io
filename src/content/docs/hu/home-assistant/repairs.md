@@ -5,6 +5,8 @@ description: Mit jelentenek a Panel Assistant javításai, miért jelennek meg, 
 
 Nyisd meg a Home Assistantban a **Beállítások → Rendszer → Javítások** menüt, és válaszd ki a Panel Assistant üzenetét. Az első hivatkozás a vonatkozó beállítást vagy a helyreállítás lépéseit nyitja meg. A **Learn more** (További információ) az alábbi magyarázathoz vezet.
 
+Ha a Panel Assistant 1.1-ben egy javításnál a **Mehet** gombot választod, és az oldal hibaüzenettel nyitva marad, ugyanott választhatsz a következő lehetőségek közül: **Próbáld újra**, **Küldés a fejlesztőnek** vagy **Támogatási jelentés**.
+
 Sikertelen telepítés vagy frissítés kivizsgálásakor őrizd meg a mentett támogatási jelentést. A **Clear error** (1.1-ben **Hiba törlése**) eltávolítja a jelentést. A panel állapota ettől nem változik.
 
 Csak akkor használd a meglévő javítás ellenőrzésekkel védett **Try again** (1.1-ben **Próbáld újra**) műveletét, ha már megnézted a jelentést és ellenőrizted a panelt. Amíg nem tudod, mi van telepítve a panelre, ne indíts új automatikus telepítést, ne távolíts el alkalmazást, és ne állítsd vissza a panelt. Lásd a [telepítés helyreállítását](/hu/manage/troubleshooting/#a-network-install-stopped-partway) és a [támogatási jelentéseket](/hu/home-assistant/support-report/).

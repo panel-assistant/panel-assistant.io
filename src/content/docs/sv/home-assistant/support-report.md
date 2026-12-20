@@ -17,6 +17,8 @@ Från och med Panel Assistant 1.0.7 har vissa lagningar för andra fel än insta
 
 Med Panel Assistant 1.0.7 kan du också skicka en rapport från panelens egen statussida. Välj **Besök** (<span lang="en">**Visit**</span>) på panelens enhetssida i Home Assistant. Välj **Skicka till utvecklaren** (<span lang="en">**Send to the developer**</span>) på kortet **Funktioner** (<span lang="en">**Capabilities**</span>) och sedan **Skicka** (<span lang="en">**Send**</span>). Om panelen kan lämna över rapporten till Panel Assistant skickar integrationen den, så panelen behöver ingen egen internetanslutning. Annars försöker panelen skicka rapporten direkt och behöver då internetåtkomst. Om rapporten inte går att skicka kan du ladda ned diagnostiken från samma kort och bifoga den i ett ärende.
 
+Om du väljer **Bekräfta** i en lagning i Panel Assistant 1.1 och sidan är kvar med ett felmeddelande kan du välja **Försök igen**, **Skicka till utvecklaren** eller **Supportrapport** på samma sida.
+
 Om en [USB-installation](/sv/install/install-over-usb/) misslyckades öppnar du i stället supportuppgifterna i installationsprogrammet.
 
 Läs igenom en kopierad rapport innan du klistrar in den någonstans offentligt. Den kan innehålla panelens adress, enhetsidentifierare, versionsuppgifter och ett stackspår för undantaget. Ta bort sådant du inte vill dela i ett offentligt ärende. Behåll om möjligt uppgifterna om felets orsak tillsammans med informationen runt dem. De hjälper till att förklara vad som hände.

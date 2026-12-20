@@ -6,6 +6,8 @@ sourceCommit: 909b9380c8cfacc743c099e74e56e8ef2524d3b8
 
 Ouvrez **Paramètres → Système → Réparations** dans Home Assistant et choisissez le message Panel Assistant. Son premier lien ouvre le réglage ou les étapes de récupération utiles. Utilisez **En savoir plus** pour l’explication ci-dessous.
 
+Dans Panel Assistant 1.1, si vous sélectionnez **Valider** dans une réparation et que la page reste ouverte avec un message d’erreur, vous pouvez choisir **Réessayer**, **Envoyer au développeur** ou **Rapport d'assistance** sur cette même page.
+
 Gardez le rapport d’assistance enregistré pendant l’examen d’une installation ou mise à jour échouée. L’action **Effacer l’erreur** supprime ce rapport ; elle ne change pas le panneau.
 
 N’utilisez **Réessayer**, avec les contrôles de la réparation existante, qu’après examen du rapport et du panneau. Ne lancez pas une nouvelle installation automatique, une désinstallation ou une réinitialisation tant que l’état installé est inconnu. Voir [Récupération d’installation](/fr/manage/troubleshooting/#une-installation-réseau-sest-arrêtée-en-cours-de-route) et [Rapports d’assistance](/fr/home-assistant/support-report/).

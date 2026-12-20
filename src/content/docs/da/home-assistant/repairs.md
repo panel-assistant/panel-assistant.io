@@ -5,6 +5,8 @@ description: Hvad hver reparation fra Panel Assistant betyder, hvorfor den vises
 
 Åbn **Indstillinger → System → Reparationer** i Home Assistant, og vælg meddelelsen fra Panel Assistant. Det første link åbner den relevante indstilling eller vejledningen til gendannelse. Vælg **Læs mere** for at åbne forklaringen nedenfor. I nogle versioner af Home Assistant hedder knapperne **Lær mere** og **Send** i stedet for **Læs mere** og **Indsend**.
 
+Hvis du i Panel Assistant 1.1 vælger **Indsend** i en reparation, og siden forbliver åben med en fejl, kan du på samme side vælge **Prøv igen**, **Send til udvikleren** eller **Supportrapport**.
+
 Behold den gemte supportrapport, mens du undersøger en mislykket installation eller opdatering. Handlingen **Ryd fejl** (<span lang="en">**Clear error**</span>) sletter rapporten. Den ændrer ikke panelet. I Panel Assistant 1.0.7 hedder valgene <span lang="en">**Support report**</span>, <span lang="en">**Clear error**</span> og <span lang="en">**Try again**</span>. I 1.1-prøveversionen hedder de **Supportrapport**, **Ryd fejl** og **Prøv igen**.
 
 Brug først handlingen **Prøv igen** (<span lang="en">**Try again**</span>) i den eksisterende reparation, når du har kontrolleret rapporten og panelet. Handlingen kontrollerer, om det er sikkert at fortsætte. Start ikke en ny automatisk installation, afinstallation eller nulstilling, mens installationens tilstand er ukendt. Se [gendannelse efter installation](/da/manage/troubleshooting/#a-network-install-stopped-partway) og [supportrapporter](/da/home-assistant/support-report/).

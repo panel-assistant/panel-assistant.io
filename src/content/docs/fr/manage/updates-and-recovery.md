@@ -36,6 +36,8 @@ Panel Assistant vérifie le panneau avant toute modification. Avant de mettre à
 
 Avant une modification dont vous n’êtes pas sûr, faites vous-même une sauvegarde. Dans l’interface web du panneau, ouvrez **Installer**, puis choisissez **Télécharger la sauvegarde** dans **Sauvegarde et restauration**. Conservez le fichier téléchargé. Une phrase secrète permet de créer un fichier `.hpb` chiffré. Si vous choisissez explicitement une sauvegarde non chiffrée, vous obtenez un fichier `.zip`.
 
+Dans Panel Assistant 1.1, si une restauration n’aboutit pas, le réglage **REST API** du panneau s’active. Le panneau reste ainsi accessible sur votre réseau pendant que vous vérifiez le résultat et réessayez. Cela vaut si la restauration échoue ou si seule une partie de la sauvegarde est restaurée. En cas d’interruption, l’application du panneau active ce réglage à son prochain démarrage. Pour le désactiver à nouveau, ouvrez les paramètres du panneau et accédez à **Configurer** → **Système** → **REST API**. Une restauration réussie conserve le réglage actuel de l’API REST. Si le panneau ne peut pas enregistrer la modification, le résultat de la restauration le signale et l’application du panneau réessaie à son prochain démarrage.
+
 ## Récupération
 
 Lorsqu’un tableau de bord ne se charge plus après une mise à jour, la cause est généralement le WebView système ou le tableau de bord lui-même, et le panneau possède son propre comportement de [démarrage et récupération](/fr/manage/built-in-renderer/#démarrage-et-récupération) pour y faire face. [Dépannage](/fr/manage/troubleshooting/) présente les causes habituelles.

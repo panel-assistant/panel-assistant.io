@@ -5,6 +5,8 @@ description: Saiba o que significa cada Reparação do Panel Assistant, por que 
 
 No Home Assistant, abra **Configuração → Sistema → Correções** e selecione a mensagem do Panel Assistant. A primeira ligação abre a definição relevante ou os passos de recuperação. Selecione **Saiba mais** para consultar a explicação abaixo.
 
+No Panel Assistant 1.1, se selecionar **Enviar** numa correção e a página continuar aberta com um erro, pode escolher **Tentar novamente**, **Enviar ao programador** ou **Relatório de suporte** nessa mesma página.
+
 Conserve o relatório de suporte guardado enquanto investiga uma falha de instalação ou atualização. A opção **Limpar erro** (no Panel Assistant 1.0.7, <span lang="en">**Clear error**</span>) elimina o relatório sem alterar o painel.
 
 Só depois de verificar o relatório e o painel use a opção **Tentar novamente** (na versão 1.0.7, <span lang="en">**Try again**</span>) da Reparação existente, que verifica se é seguro prosseguir. Evite iniciar uma nova instalação automática, desinstalar a aplicação ou repor o painel enquanto não souber em que estado ficou a instalação. Consulte [recuperar de uma falha de instalação](/pt-pt/manage/troubleshooting/#a-network-install-stopped-partway) e [relatórios de suporte](/pt-pt/home-assistant/support-report/).

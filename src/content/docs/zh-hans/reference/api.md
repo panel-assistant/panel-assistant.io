@@ -108,7 +108,7 @@ data:
 
 `/api/v1` 下的 REST API 已弃用，不再发布其 OpenAPI 参考。通过请求检查后，访问已停用的路径会返回 `410`，JSON 中的 `error` 为 `gone`。在 1.0.8 面板应用中，经集成协商停用的旧版路由也返回此响应。
 
-使用 1.1 版面板应用且面板由 Panel Assistant 1.1 接管后，**REST API** 默认关闭。此设置限制直接远程访问；被它拒绝的 HTTP 请求返回 `403`，JSON 中的 `error` 为 `rest_api_off`。面板本地回环访问以及内置页面、健康状态和诊断仍可使用，各自仍需通过相应检查。Panel Assistant 仍可从其已记录的地址发起获准的读取，或使用经过身份验证的恢复读取。请通过 Home Assistant 进行自动化和监控。
+使用 1.1 版面板应用且面板由 Panel Assistant 1.1 接管后，**REST API** 默认关闭。此设置限制直接远程访问；被它拒绝的 HTTP 请求返回 `403`，JSON 中的 `error` 为 `rest_api_off`。面板本地回环访问以及内置页面、健康状态和诊断仍可使用，各自仍需通过相应检查。Panel Assistant 仍可从其已记录的地址发起获准的读取，或使用经过身份验证的恢复读取。从备份恢复时，如果恢复未完成，面板会开启 **REST API**。恢复成功后，当前设置保持不变。请参阅[更新会保护什么](/zh-hans/manage/updates-and-recovery/#更新会保护什么)。请通过 Home Assistant 进行自动化和监控。
 
 ## 配对与发现
 

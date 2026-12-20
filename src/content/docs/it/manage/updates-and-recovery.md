@@ -36,6 +36,8 @@ Panel Assistant controlla il pannello prima di apportare modifiche. Prima di agg
 
 Prima di una modifica di cui non sei sicuro, crea tu stesso un backup. Nell’interfaccia web del pannello, apri **Installa**, poi scegli **Scarica backup** in **Backup e ripristino**. Conserva il file scaricato. Con una passphrase viene creato un file `.hpb` cifrato. Se scegli esplicitamente un backup non cifrato, ottieni un file `.zip`.
 
+In Panel Assistant 1.1, se un ripristino non viene completato, sul pannello si attiva **REST API**. Il pannello resta così raggiungibile tramite la rete mentre controlli l’esito del ripristino e riprovi. Questo vale se il ripristino non riesce o se viene ripristinata solo una parte del backup. Se il ripristino si interrompe, l’app del pannello attiva l’impostazione al successivo avvio. Per disattivarla di nuovo, apri le impostazioni del pannello e vai a **Configura** → **Sistema** → **REST API**. Un ripristino completato mantiene l’impostazione corrente dell’API REST. Se il pannello non riesce a salvare la modifica, l’esito del ripristino lo segnala e l’app del pannello riprova al successivo avvio.
+
 ## Ripristino
 
 Una plancia che non si carica dopo un aggiornamento dipende solitamente dalla WebView di sistema o dalla plancia stessa e il pannello ha un proprio comportamento di [avvio e ripristino](/it/manage/built-in-renderer/#avvio-e-recupero) per questo caso. [Risoluzione dei problemi](/it/manage/troubleshooting/) descrive le cause abituali.

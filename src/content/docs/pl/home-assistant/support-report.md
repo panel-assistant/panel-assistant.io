@@ -16,6 +16,8 @@ Od wersji 1.0.7 Panel Assistant niektóre wpisy w sekcji Problemy dotyczące bł
 
 W Panel Assistant 1.0.7 możesz też wysłać raport ze strony stanu panelu. Na stronie urządzenia panelu w Home Assistant wybierz **Odwiedź**. Na karcie **Możliwości** naciśnij **Wyślij do dewelopera**, a następnie **Wyślij**. Jeśli panel może przekazać raport do Panel Assistant, integracja go wysyła i panel nie potrzebuje własnego dostępu do internetu. W przeciwnym razie panel próbuje wysłać raport bezpośrednio i potrzebuje dostępu do internetu. Jeśli wysłanie się nie powiedzie, pobierz dane diagnostyczne z tej samej karty i dołącz je do zgłoszenia.
 
+Jeśli w Panel Assistant 1.1 po wybraniu opcji **Zatwierdź** w zgłoszeniu naprawy strona pozostaje otwarta z komunikatem o błędzie, na tej samej stronie możesz wybrać **Spróbuj ponownie**, **Wyślij do dewelopera** lub **Raport dla wsparcia**.
+
 Jeśli nie powiodła się [instalacja przez USB](/pl/install/install-over-usb/), zamiast tego otwórz szczegóły pomocy technicznej w instalatorze.
 
 Przeczytaj skopiowany raport przed wklejeniem go w publicznym miejscu. Może zawierać adres panelu, identyfikatory urządzenia, szczegóły wydania i ślad wyjątku. Usuń wszystko, czego nie chcesz umieszczać w publicznym zgłoszeniu. Jeśli możesz, zachowaj przyczynę niepowodzenia i towarzyszące jej szczegóły — pomagają wyjaśnić, co się stało.

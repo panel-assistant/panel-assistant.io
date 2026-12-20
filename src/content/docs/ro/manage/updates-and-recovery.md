@@ -37,6 +37,8 @@ Panel Assistant verifică panoul înainte de a face vreo modificare. Înainte de
 
 Înaintea unei modificări de care nu ești sigur, fă manual o copie de rezervă. În interfața web a panoului, deschide fila **Install** (Instalare), alege **Download backup** (Descarcă copia de rezervă) în secțiunea **Backup & restore** (Copii de rezervă și restaurare) și păstrează fișierul descărcat. Dacă folosești o frază de acces, se creează un fișier `.hpb` criptat. Dacă alegi explicit o copie necriptată, primești un fișier `.zip`.
 
+În Panel Assistant 1.1, dacă o restaurare nu se finalizează, se activează opțiunea **REST API** a panoului. Astfel, panoul rămâne accesibil prin rețea în timp ce verifici rezultatul restaurării și încerci din nou. Acest lucru se întâmplă dacă restaurarea eșuează sau dacă se restaurează doar o parte din copia de rezervă. Dacă restaurarea se întrerupe, aplicația panoului activează opțiunea la următoarea pornire a aplicației. Pentru a o dezactiva din nou, deschide pagina de setări a panoului și mergi la **Configurare** → **Sistem** → **REST API**. O restaurare finalizată păstrează setarea actuală pentru REST API. Dacă panoul nu poate salva modificarea, rezultatul restaurării indică acest lucru, iar aplicația panoului încearcă din nou la următoarea pornire.
+
 ## Recuperare
 
 Dacă un tablou de bord nu se încarcă după o actualizare, cauza este de obicei componenta WebView a sistemului sau tabloul de bord în sine. În astfel de situații se aplică mecanismele proprii ale panoului de [pornire și recuperare](/ro/manage/built-in-renderer/#startup-and-recovery). Pagina de [depanare](/ro/manage/troubleshooting/) acoperă cauzele obișnuite.

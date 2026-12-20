@@ -17,6 +17,8 @@ Fra Panel Assistant 1.0.7 har nogle reparationer for andre fejl end installation
 
 Fra Panel Assistant 1.0.7 kan du også sende en rapport fra panelets egen statusside. Vælg **Besøg** (<span lang="en">**Visit**</span>) på panelets enhedsside i Home Assistant. Vælg **Send til udvikleren** (<span lang="en">**Send to the developer**</span>) på kortet **Funktioner** (<span lang="en">**Capabilities**</span>), og vælg derefter **Send** (<span lang="en">**Send**</span>). Hvis panelet kan overdrage rapporten til Panel Assistant, sender integrationen den, og panelet behøver ingen egen internetforbindelse. Ellers forsøger panelet at sende rapporten direkte og har derfor brug for internetadgang. Hvis rapporten ikke kan sendes, kan du hente diagnostikken fra samme kort og vedhæfte den i en sag.
 
+Hvis du i Panel Assistant 1.1 vælger **Indsend** i en reparation, og siden forbliver åben med en fejl, kan du på samme side vælge **Prøv igen**, **Send til udvikleren** eller **Supportrapport**.
+
 Hvis en [USB-installation](/da/install/install-over-usb/) mislykkes, skal du i stedet åbne installationsprogrammets supportoplysninger.
 
 Læs en kopieret rapport igennem, før du indsætter den et offentligt sted. Den kan indeholde panelets adresse, enhedsidentifikatorer, versionsoplysninger og en stacktrace for en undtagelse. Fjern oplysninger, som du ikke vil dele i en offentlig sag. Behold så vidt muligt fejlårsagen og oplysningerne omkring den. Det gør det nemmere at forstå, hvad der skete.

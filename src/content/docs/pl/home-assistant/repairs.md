@@ -6,6 +6,8 @@ sourceCommit: 909b9380c8cfacc743c099e74e56e8ef2524d3b8
 
 Otwórz **Ustawienia → System → Naprawy** w Home Assistant i wybierz komunikat Panel Assistant. Pierwszy odnośnik otwiera odpowiednie ustawienie lub kroki odzyskiwania. Wybierz **Dowiedz się więcej**, aby przeczytać wyjaśnienie poniżej.
 
+Jeśli w Panel Assistant 1.1 po wybraniu opcji **Zatwierdź** w zgłoszeniu naprawy strona pozostaje otwarta z komunikatem o błędzie, na tej samej stronie możesz wybrać **Spróbuj ponownie**, **Wyślij do dewelopera** lub **Raport dla wsparcia**.
+
 Zachowaj zapisany raport pomocy podczas sprawdzania nieudanej instalacji lub aktualizacji. Działanie **Wyczyść błąd** usuwa ten raport; nie zmienia panelu.
 
 Używaj zabezpieczonego działania **Spróbuj ponownie** w istniejącej naprawie dopiero po sprawdzeniu jej raportu i panelu. Nie rozpoczynaj nowej instalacji automatycznej, odinstalowania ani resetowania, gdy stan instalacji jest nieznany. Zobacz [odzyskiwanie instalacji](/pl/manage/troubleshooting/#instalacja-sieciowa-zatrzymała-się-w-trakcie) i [raporty pomocy](/pl/home-assistant/support-report/).

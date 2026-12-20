@@ -16,6 +16,8 @@ Vanaf Panel Assistant 1.0.7 bieden sommige reparatiemeldingen ook bij andere fou
 
 Met Panel Assistant 1.0.7 kun je ook een rapport versturen vanaf de statuspagina van het paneel. Kies **Bezoeken** op de apparaatpagina van het paneel in Home Assistant. Klik op de kaart **Mogelijkheden** op **Naar ontwikkelaar sturen** en daarna op **Versturen**. Als het paneel het rapport aan Panel Assistant kan doorgeven, verstuurt de integratie het en heeft het paneel zelf geen internettoegang nodig. Anders probeert het paneel het rapport rechtstreeks te versturen en heeft het daarvoor internettoegang nodig. Lukt het verzenden niet, download dan de diagnostiek via dezelfde kaart en voeg die toe aan een issue.
 
+Als je in Panel Assistant 1.1 bij een reparatie **Verzend** kiest en de pagina open blijft met een foutmelding, kun je op diezelfde pagina **Opnieuw proberen**, **Naar de ontwikkelaar sturen** of **Ondersteuningsrapport** kiezen.
+
 Open bij een mislukte [USB-installatie](/nl/install/install-over-usb/) in plaats daarvan de ondersteuningsdetails van het installatieprogramma.
 
 Lees het gekopieerde rapport voordat je het op een openbare plek plakt. Het kan een paneeladres, apparaatidentificatoren, releasegegevens en een trace van een uitzondering bevatten. Verwijder alles wat je niet in een openbaar issue wilt zetten. Behoud indien mogelijk de reden van de mislukking en de bijbehorende details; die helpen verklaren wat er is gebeurd.

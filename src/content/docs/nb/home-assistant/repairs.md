@@ -5,6 +5,8 @@ description: Hva hver reparasjon fra Panel Assistant betyr, hvorfor den vises og
 
 Åpne **Innstillinger → System → Reparasjoner** i Home Assistant, og velg meldingen fra Panel Assistant. Den første lenken åpner den aktuelle innstillingen eller gjenopprettingsveiledningen. Velg **Lære mer** for å lese forklaringen nedenfor.
 
+Hvis du i Panel Assistant 1.1 velger **Send inn** i en reparasjon og siden blir stående åpen med en feilmelding, kan du velge **Prøv på nytt**, **Send til utvikleren** eller **Støtterapport** på samme side.
+
 Behold den lagrede støtterapporten mens du undersøker en installering eller oppdatering som mislyktes. **Fjern feilen** sletter rapporten. Panelet forblir som det er. I Panel Assistant 1.0.7 heter valgene <span lang="en">**Support report**</span>, <span lang="en">**Clear error**</span> og <span lang="en">**Try again**</span>. I 1.1-forhåndsversjonen heter de **Støtterapport**, **Fjern feilen** og **Prøv på nytt**.
 
 Bruk den eksisterende reparasjonens **Prøv på nytt**, som først kontrollerer tilstanden, bare etter at du har sjekket rapporten og panelet. Så lenge du ikke vet hva som faktisk er installert, må du vente med å starte en ny automatisk installering, avinstallere appen eller tilbakestille panelet. Se [gjenoppretting ved installasjonsfeil](/nb/manage/troubleshooting/#a-network-install-stopped-partway) og [støtterapporter](/nb/home-assistant/support-report/).

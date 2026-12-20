@@ -6,6 +6,8 @@ sourceCommit: 909b9380c8cfacc743c099e74e56e8ef2524d3b8
 
 Apri **Impostazioni → Sistema → Riparazioni** in Home Assistant e scegli il messaggio di Panel Assistant. Il primo link apre l'impostazione o i passaggi di recupero pertinenti. Usa **Ulteriori informazioni** per la spiegazione seguente.
 
+In Panel Assistant 1.1, se selezioni **Invia** in una Riparazione e la pagina rimane aperta con un errore, nella stessa pagina puoi scegliere **Riprova**, **Invia allo sviluppatore** o **Rapporto di assistenza**.
+
 Conserva il rapporto di assistenza salvato mentre controlli un'installazione o un aggiornamento non riusciti. L'azione **Cancella errore** elimina quel rapporto; non modifica il pannello.
 
 Usa **Riprova**, con le sue verifiche di sicurezza, nella Riparazione esistente solo dopo aver controllato il rapporto e il pannello. Non avviare una nuova installazione automatica, una disinstallazione o un ripristino mentre lo stato dell'installazione è sconosciuto. Vedi [recupero dell'installazione](/it/manage/troubleshooting/#uninstallazione-di-rete-si-è-interrotta) e [rapporti di assistenza](/it/home-assistant/support-report/).

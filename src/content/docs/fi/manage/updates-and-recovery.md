@@ -37,6 +37,8 @@ Panel Assistant tarkistaa paneelin ennen muutosten tekemistä. Ennen kuin paneel
 
 Jos olet epävarma muutoksesta, tee ensin oma varmuuskopio. Avaa paneelin verkkokäyttöliittymästä **Asenna** (**Install**), valitse **Lataa varmuuskopio** (**Download backup**) ja säilytä ladattu tiedosto. Salalauseella luodaan salattu `.hpb`-tiedosto. Jos valitset nimenomaisesti salaamattoman varmuuskopion, saat `.zip`-tiedoston.
 
+Panel Assistant 1.1:ssä paneelin **REST API** otetaan käyttöön, jos palautus jää kesken. Näin saat paneeliin edelleen yhteyden verkon kautta, kun tarkistat palautuksen tuloksen ja yrität uudelleen. Tämä koskee sekä epäonnistunutta palautusta että tilannetta, jossa vain osa varmuuskopiosta palautuu. Jos palautus keskeytyy, paneelisovellus ottaa asetuksen käyttöön seuraavan kerran käynnistyessään. Voit poistaa sen taas käytöstä paneelin asetussivulla kohdassa **Määritä** → **Järjestelmä** → **REST API**. Onnistunut palautus säilyttää REST API -asetuksen nykyisen arvon. Jos paneeli ei voi tallentaa muutosta, siitä ilmoitetaan palautuksen tuloksessa ja paneelisovellus yrittää uudelleen seuraavan kerran käynnistyessään.
+
 ## Palautus
 
 Jos kojelauta ei lataudu päivityksen jälkeen, syynä on yleensä järjestelmän WebView tai itse kojelauta. Paneelilla on näitä tilanteita varten oma [käynnistys- ja palautustoimintonsa](/fi/manage/built-in-renderer/#startup-and-recovery). [Vianmääritysohjeessa](/fi/manage/troubleshooting/) käydään läpi yleisimmät syyt.

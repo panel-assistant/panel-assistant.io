@@ -37,6 +37,8 @@ Panel Assistant kontrollerer panelet, før den ændrer noget. Før Panel Assista
 
 Lav selv en sikkerhedskopi inden en ændring, du er usikker på. Åbn **Installér** (**Install**) i panelets webgrænseflade, og vælg **Hent sikkerhedskopi** (**Download backup**) under **Backup og gendannelse** (**Backup & restore**). Gem den hentede fil. Med en adgangssætning oprettes en krypteret `.hpb`-fil. Hvis du udtrykkeligt vælger en ukrypteret sikkerhedskopi, får du en `.zip`-fil.
 
+I Panel Assistant 1.1 slås panelets **REST API** til, hvis en gendannelse ikke gennemføres. Så kan du stadig nå panelet via netværket, mens du tjekker resultatet og prøver igen. Det gælder, hvis gendannelsen mislykkes, eller kun en del af sikkerhedskopien gendannes. Hvis gendannelsen afbrydes, slår panelappen indstillingen til, næste gang den starter. Du kan slå den fra igen på panelets indstillingsside under **Konfigurér** → **System** → **REST API**. En gennemført gendannelse bevarer den aktuelle REST API-indstilling. Hvis panelet ikke kan gemme ændringen, fremgår det af resultatet, og panelappen prøver igen, næste gang den starter.
+
 ## Gendannelse
 
 Hvis et dashboard ikke kan indlæses efter en opdatering, skyldes det som regel systemets WebView eller selve dashboardet. Panelet har sin egen procedure for [opstart og gendannelse](/da/manage/built-in-renderer/#startup-and-recovery) i den situation. De almindelige årsager er beskrevet i [Fejlfinding](/da/manage/troubleshooting/).

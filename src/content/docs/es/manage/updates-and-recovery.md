@@ -36,6 +36,8 @@ Panel Assistant comprueba el panel antes de modificar nada. Antes de actualizar 
 
 Antes de un cambio del que no estés seguro, haz una copia de seguridad. En la interfaz web del panel, abre **Instalar** y elige **Descargar copia de seguridad** en **Copia de seguridad y restauración** y conserva el archivo descargado. Con una frase de contraseña se crea un archivo cifrado `.hpb`. Si eliges explícitamente una copia sin cifrar, se descarga un archivo `.zip`.
 
+En Panel Assistant 1.1, si una restauración no se completa, se activa **REST API** en el panel. Así puedes seguir accediendo al panel por la red mientras compruebas el resultado y vuelves a intentarlo. Esto ocurre si la restauración falla o si solo se aplica parte de la copia de seguridad. Si se interrumpe, la aplicación del panel activa la opción la próxima vez que se inicia. Para volver a desactivarla, abre los ajustes del panel y ve a **Configurar** → **Sistema** → **REST API**. Si la restauración se completa, se conserva el ajuste actual de la API REST. Si el panel no puede guardar el cambio, el resultado de la restauración lo indica y la aplicación del panel vuelve a intentarlo la próxima vez que se inicia.
+
 ## Recuperación
 
 Si un panel de control no se carga después de una actualización, el problema suele estar en el WebView del sistema o en el propio panel de control, y el panel tiene su propio comportamiento de [Inicio y recuperación](/es/manage/built-in-renderer/#inicio-y-recuperación) para esos casos. [Solución de problemas](/es/manage/troubleshooting/) explica las causas habituales.
