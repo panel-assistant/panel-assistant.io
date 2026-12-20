@@ -264,3 +264,36 @@ test(
     }
   },
 );
+
+test('a setting key named by a constant from another class still gets its page entry', async () => {
+  const { extractSettings } = await import('./extract.mjs');
+  const registry = [
+    'object SettingsRegistry {',
+    '    const val PRESENCE_MODE_KEY = io.panelassistant.android.PresenceMode.KEY',
+    '    val SPECS: List<SettingSpec> = listOf(',
+    '        SettingSpec(',
+    '            key = PRESENCE_MODE_KEY, type = SettingType.ENUM, group = "Behaviour",',
+    '        ),',
+    '        SettingSpec(',
+    '            key = PanelGestures.OVERRIDES_KEY, type = SettingType.STRING, group = "Behaviour",',
+    '        ),',
+    '        SettingSpec(',
+    '            key = "dashboard_entity_overrides", type = SettingType.STRING, group = "Behaviour",',
+    '        ),',
+    '    )',
+    '}',
+  ].join('\n');
+  const label = (text) => ({ text });
+  const en = JSON.stringify({
+    strings: {
+      'settings.presence_mode.label': label('Presence'),
+      'settings.gesture_overrides.label': label('Gestures'),
+      'settings.dashboard_entity_overrides.label': label('Entity overrides'),
+    },
+  });
+  const [card] = extractSettings(registry, en);
+  assert.deepEqual(
+    card.settings.map((s) => s.key),
+    ['presence_mode', 'gesture_overrides', 'dashboard_entity_overrides'],
+  );
+});
