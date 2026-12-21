@@ -13,6 +13,8 @@ When you need to see what the panel is doing as it happens, the **Logs** tab on 
 
 Check the system WebView first. This is the most common first-run failure by a wide margin, and an old WebView produces exactly these symptoms while looking like a fault in the panel app. [Updating the system WebView](/hardware/guides/update-the-webview/) says which update route each panel has.
 
+If Home Assistant can still reach the panel, try **Reload dashboard** on its device page. In Panel Assistant 1.1, if the built-in dashboard stays stuck, [enable and press **Restart dashboard app**](/home-assistant/custom-integration/#reload-the-dashboard-or-restart-the-app) on a supported panel. This reopens the saved view without rebooting Android. The button is disabled by default and unavailable during app updates.
+
 If the WebView is current, the [startup and recovery](/manage/built-in-renderer/#startup-and-recovery) section covers what the panel does when a dashboard fails to load and how to see why.
 
 ## The dashboard is slow

@@ -36,6 +36,11 @@ On a panel with a microphone, Home Assistant also gets an `assist_satellite.<pan
 
 Registry-backed configuration, performance and diagnostic entities are published only when exposed on the Configure page. The optional diagnostic sensors include Last boot time, CPU usage, Memory usage, SoC temperature, IP address, Wi-Fi network, Wi-Fi signal strength and Wi-Fi outages (24 h).
 
+In Panel Assistant 1.1, with the 1.1 panel app, you can check whether the app restarted while the panel stayed on. Open **Configure**, show advanced settings and find **Diagnostics**. Use the icon beside each sensor to expose it to Home Assistant, then save.
+
+- **App start time** changes each time the panel app starts. If it changes while **Last boot time** stays the same, Android kept running.
+- **Last app exit reason** uses Android's exit history on Android 11 and newer. It can show **Crash**, **Low memory** or **Not responding**. Android 14 and newer can also identify an **App update**. If the record is missing, ambiguous or cannot be matched to the previous run, the sensor shows **Unknown**.
+
 In Panel Assistant 1.1, with the 1.1 panel app, a panel can also have these entities:
 
 - **Microphone mute**, a switch on a panel with a microphone, published by default; see [Voice assistant](/manage/voice-assistant/#settings).

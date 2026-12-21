@@ -47,6 +47,20 @@ Stable releases are offered by default. On Home Assistant 2026.11 or newer, inte
 
   This replaces **Panel logs (all panels)** in each panel's Configure dialog.
 
+## Reload the dashboard or restart the app
+
+On the panel's device page in Home Assistant, choose **Reload dashboard** to refresh the built-in dashboard.
+
+In Panel Assistant 1.1, if the page stays stuck, try **Restart dashboard app**. This button is disabled by default. Open the device's disabled entities, select **Restart dashboard app**, open its settings and enable it. Press the button to reopen the saved dashboard view. Android stays on and your settings stay in place.
+
+The button requires a configured built-in dashboard set as the default Home app on Android 10 through 14. The app needs permission to display over other apps, and the panel must have no secure screen lock. The button is unavailable during app updates.
+
+## When Home Assistant restarts
+
+In Panel Assistant 1.1, the restart card on the panel estimates how long it will take to use your dashboard again. On the first run, the card says the time has not been measured yet. After a measured restart, the card uses previous timings to count down. The countdown stops at **Reloading**. If the restart takes longer than usual, a plus sign shows how much time has passed beyond the estimate.
+
+The dashboard can be ready before Home Assistant Core finishes starting. The panel looks for fresh, available states for the entities it can identify in the current view and checks that it can draw the page. If it cannot confirm readiness this way, it waits for Core to finish starting. **Still starting** lists integrations Home Assistant is still setting up, even when you can already use the dashboard.
+
 ## Help and feedback
 
 Panel Assistant is new and evolving quickly. A panel that is already installed is updated from its update entity in Home Assistant, as described in [Updates and recovery](/manage/updates-and-recovery/). Feedback is welcome in the [issues](https://github.com/panel-assistant/ha-integration/issues) and on [Discord](https://panel-assistant.io/go/discord).
