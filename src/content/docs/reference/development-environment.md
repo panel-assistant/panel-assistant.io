@@ -69,7 +69,9 @@ You do not need to configure signing to build and run ha-paneld. A checkout with
 
 Android refuses to update an installed app with an APK signed by a different key. Moving a panel between an official release, your own release key and a debug build therefore means uninstalling first. Before you do, make a full encrypted `.hpb` backup from **Install → Backup** and check the file was saved; uninstalling otherwise removes profiles, learned state and history.
 
-The panel app needs device administrator access only if the panel's method of turning off the screen can use Android's screen lock, even as a fallback. Android blocks uninstallation while the app is an active device administrator.
+In the 1.1 development builds, Panel Assistant checks how the panel turns off its screen. If it can identify the method, it activates the panel app as a device administrator only if that method can use Android's screen lock, even as a fallback.
+
+Android blocks uninstallation while the app is an active device administrator. Older installations can still have this access even when the panel doesn't need it.
 
 In Home Assistant, choose **Configure → Remove from this panel**. To uninstall over ADB instead, run the first command to release device administrator access, then the second to uninstall the app. Skip the first command if the app isn't an active device administrator.
 
@@ -78,7 +80,7 @@ adb shell am broadcast --include-stopped-packages -n io.panelassistant.android/i
 adb shell pm uninstall io.panelassistant.android
 ```
 
-If `pm uninstall` still answers `DELETE_FAILED_DEVICE_POLICY_MANAGER`, wait a second and run it again. Install the other build, then restore the backup from **Install → Restore**. See [Updates and recovery](/manage/updates-and-recovery/).
+If `pm uninstall` returns `DELETE_FAILED_DEVICE_POLICY_MANAGER`, run the first command if you skipped it. Wait a second after the broadcast, then retry `pm uninstall`. Install the other build, then restore the backup from **Install → Restore**. See [Updates and recovery](/manage/updates-and-recovery/).
 
 To sign your own builds consistently, copy [`keystore.properties.example`](https://github.com/panel-assistant/android/blob/main/keystore.properties.example) to `keystore.properties` and fill it in; with the file present, `assembleRelease` is release-signed. A fork that publishes tagged releases through GitHub Actions supplies the same key as repository secrets instead.
 
