@@ -40,6 +40,7 @@ jobs:
     # Actions variable CI_RUNNER is blacksmith. Pull requests, schedules and runs started by a bot (the
     # firmware monitors' CI dispatch, Dependabot) stay GitHub-hosted.
     runs-on: ${{ (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && !endsWith(github.triggering_actor, '[bot]') && !endsWith(github.actor, '[bot]') && vars.CI_RUNNER == 'blacksmith' && 'blacksmith-4vcpu-ubuntu-2404' || 'ubuntu-24.04' }}
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -105,7 +106,8 @@ jobs:
     name: Publish to Cloudflare
     needs: build
     if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
     # Holds CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID. Keeping them on a
     # protected environment rather than in repository secrets means the checks
     # above can never reach the publishing credential.
