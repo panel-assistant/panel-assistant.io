@@ -231,3 +231,18 @@ test('a known topic and a known docs page record no missKey', () => {
   assert.equal(go('/go/usb-install').missKey, undefined);
   assert.equal(go('/go/docs?page=api').missKey, undefined);
 });
+
+test('old discussion fallback links reach Announcements without sharing query parameters', () => {
+  const expected = {
+    location:
+      'https://github.com/panel-assistant/ha-integration/discussions/categories/announcements',
+    known: true,
+    topic: 'discuss',
+  };
+  assert.deepEqual(go('/go/discuss'), expected);
+  assert.deepEqual(go('/?go=discuss'), expected);
+  assert.deepEqual(go('/?go=discuss&build=123'), expected);
+  assert.equal(go('/?go=unknown'), null);
+  assert.equal(go('/'), null);
+  assert.equal(resolve('https://panel-assistant.io/?go=discuss', {}), null);
+});
