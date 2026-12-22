@@ -117,6 +117,13 @@ function resolveRepairTopic(url, repairMap) {
 
 export function resolve(requestUrl, topics, settings) {
   const url = new URL(requestUrl);
+  if (
+    url.pathname === '/' &&
+    url.searchParams.get('go') === 'discuss' &&
+    typeof topics.discuss === 'string'
+  ) {
+    url.pathname = '/go/discuss';
+  }
   if (url.pathname !== '/go' && !url.pathname.startsWith(PREFIX)) return null;
   const topic = decodeURIComponent(url.pathname.slice(PREFIX.length)).replace(/\/+$/, '');
   if (topic === DOCS_TOPIC && typeof topics[DOCS_TOPIC] === 'object' && topics[DOCS_TOPIC]) {
