@@ -141,11 +141,13 @@ export function resolve(requestUrl, topics, settings) {
   }
   if (topic === 'discuss') {
     const thread = discussions.get(url.searchParams.get('v')?.trim().replace(/^v/, ''));
-    return {
-      location: `https://github.com/panel-assistant/ha-integration/discussions/${thread ?? 'categories/announcements'}`,
-      known: true,
-      topic,
-    };
+    if (thread) {
+      return {
+        location: `https://github.com/panel-assistant/ha-integration/discussions/${thread}`,
+        known: true,
+        topic,
+      };
+    }
   }
   if (topic === RELEASE_NOTES_TOPIC && typeof topics[RELEASE_NOTES_TOPIC] === 'string') {
     return resolveReleaseNotesTopic(url, topics[RELEASE_NOTES_TOPIC]);
