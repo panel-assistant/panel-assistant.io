@@ -11,6 +11,8 @@ The Voice card is offered when the device profile declares a microphone, or when
 
 ## Turn it on
 
+Before you start, Home Assistant needs an Assist pipeline with both speech-to-text and text-to-speech. Home Assistant calls a pipeline an assistant, and the one it creates for you may have neither. If yours does not have both, follow [Home Assistant's Assist documentation](https://www.home-assistant.io/voice_control/) first. Without them, the panel still wakes but speaks no answer. If its dashboard is showing, a card on it reads **Didn't catch that**.
+
 Voice is on by default on a new installation when the panel's device profile declares a microphone. Existing saved settings are preserved. On other panels where the Voice card is offered, turn **Voice assistant** on to use it. Turn it off if you do not want the panel listening for a wake word.
 
 1. Use **Visit** on the panel's device page in Home Assistant, then open **Configure** (for example, `http://<panel>:8888/` with the default port).
@@ -82,6 +84,6 @@ It is not a switch but an end time: on the Voice card choose to keep clips for 1
 
 **The panel never wakes.** Confirm **Voice assistant** is on and the wake word you are saying is ticked under **Wake words**. Try **Wake sensitivity: High**, and speak from where you normally would use the panel, not right next to the microphone.
 
-**It wakes but does not understand the command.** Raise **Microphone gain (dB)** a little and try again; this only affects the audio sent for transcription, so it will not make the panel wake more easily by itself. If you are training your own wake word, the panel's log also records near misses with the score they reached, which is the most direct way to see whether a missed wake word was close or nowhere near. See [custom wake words](/manage/custom-wake-words/#testing-and-tuning).
+**It wakes but does not understand the command.** First check that the wake word's pipeline has both speech-to-text and text-to-speech; see [Turn it on](#turn-it-on). Then raise **Microphone gain (dB)** a little and try again; this only affects the audio sent for transcription, so it will not make the panel wake more easily by itself. If you are training your own wake word, the panel's log also records near misses with the score they reached, which is the most direct way to see whether a missed wake word was close or nowhere near. See [custom wake words](/manage/custom-wake-words/#testing-and-tuning).
 
 **The Assist entity is unavailable or disabled.** Check that the panel is connected to Home Assistant and that **Voice assistant** is on. With version 1.0.0 or later of both the panel app and the integration, re-enabling the Assist entity in Home Assistant can turn voice on at a connected, compatible panel. This works when the integration disabled the entity because voice was off. You can also turn on **Voice assistant** from the panel’s **Configure** page if the option is available there.
