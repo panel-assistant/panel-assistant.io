@@ -15,6 +15,8 @@ On Home Assistant **2026.11 or newer**, install Panel Assistant from **Settings*
 
 Open developer options on the panel: on most panels, open **Settings**, then **About**, and tap **Build number** seven times. Then turn on **USB debugging** if you are plugging the panel in, or **network ADB on TCP port 5555** for the network route. Not every panel has a network ADB switch; the [hardware pages](/hardware/) list known routes and say when initial access is unverified. If network access is unavailable, use USB once USB debugging and a USB data port are confirmed for your model. [Prepare the panel](/install/prepare-a-panel/) has the details.
 
+On a new Sonoff NSPanel Pro, also open the built-in eWeLink app on the panel at least once before you install.
+
 ## 3. Add the panel
 
 In Home Assistant, go to **Settings**, **Devices and services**, **Add integration**, and choose **Panel Assistant**. Then pick how the panel is connected.
@@ -136,4 +138,4 @@ Setup can finish even when the panel's browser engine is too old to show a curre
 
 ## Where the detail lives
 
-The pages under **Keep it running** cover each feature of the panel app in depth. The reference section documents the [API](/reference/api/), [hardware profiles](/reference/profiles/) and the [security model](/reference/security/), and the [hardware pages](/hardware/) cover each supported panel.
+The pages under **Features** cover each feature of the panel app in depth, and those under **Keep it running** cover updates, performance and troubleshooting. The reference section documents the [API](/reference/api/), [hardware profiles](/reference/profiles/) and the [security model](/reference/security/), and the [hardware pages](/hardware/) cover each supported panel.
