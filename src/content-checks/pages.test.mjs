@@ -414,6 +414,14 @@ test('the old-app Repair warns about lost Settings access before the home screen
   assert.doesNotMatch(section, /<code|adb (connect|uninstall)/);
 });
 
+test('the removal guide says a recovery boot erases the panel wherever it offers one', () => {
+  const offers = content('/manage/removal-risks/')
+    .split(/recovery boot with a computer/)
+    .slice(1);
+  assert.equal(offers.length, 2);
+  for (const after of offers) assert.match(plain(after.slice(0, 120)), /erases the panel/);
+});
+
 test('a shared wake word is removed only after its replacement works', () => {
   const repairs = content('/home-assistant/repairs/');
   const guide = content('/manage/custom-wake-words/');

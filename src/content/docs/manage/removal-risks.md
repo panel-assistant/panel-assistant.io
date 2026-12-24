@@ -62,7 +62,7 @@ The eWeLink home screen has no way into Android Settings, so the firmware versio
 - **Firmware 4.0.0 and later:** Sonoff added an F-Droid entry to the panel's menu, and apps installed from it open from that menu. Before removing ha-paneld, install an app launcher from F-Droid: an app that lists the other apps on the panel. Open it and check that you can open Android Settings from it, so you can switch debugging back on later. If you cannot, try another launcher before you remove ha-paneld.
 - **Firmware below 4.0.0:** there is no app store and no way into Android Settings from the panel. If the panel is already linked to an eWeLink account, debugging is switched back on from the eWeLink phone app: tap _Device ID_ in the panel's device settings until _Developer mode_ appears, then turn on ADB there. Linking a panel to an account later may not work: on one panel the pairing code stayed greyed out, waiting.
 
-  Without a linked account, or if _Developer mode_ never appears, the remaining route is a recovery boot with a computer connected by USB: see [Gaining adb and root access](/hardware/panels/sonoff/#gaining-adb-and-root-access). If the panel is linked to eWeLink, update it there to 4.0.0 or later before removing ha-paneld.
+  Without a linked account, or if _Developer mode_ never appears, the remaining route is a recovery boot with a computer connected by USB. **This erases the panel’s apps and settings** and puts back the firmware in its recovery partition, often the older version it shipped with: see [Gaining adb and root access](/hardware/panels/sonoff/#gaining-adb-and-root-access). If the panel is linked to eWeLink, update it there to 4.0.0 or later before removing ha-paneld.
 
 The firmware number to compare is the one the eWeLink app and Panel Assistant show, such as 4.0.12, not the internal `ro.product.version`. See [firmware quirks by version](/hardware/panels/sonoff/#firmware-quirks-by-version).
 
@@ -131,7 +131,7 @@ Some of Panel Assistant’s settings files stay in Home Assistant’s configurat
       verdict =
         major >= 4
           ? 'This firmware has F-Droid in its menu: before you remove ha-paneld, install an app launcher from it and check that the launcher opens Android Settings.'
-          : 'This firmware has no way into Android Settings from the panel. Getting debugging back needs the eWeLink phone app with the panel already linked to an account, or a recovery boot with a computer. If it is linked, update it to 4.0.0 or later first.';
+          : 'This firmware has no way into Android Settings from the panel. Getting debugging back needs the eWeLink phone app with the panel already linked to an account, or a recovery boot with a computer, which erases the panel. If it is linked, update it to 4.0.0 or later first.';
     }
     document.getElementById('removal-this-panel-verdict').textContent = verdict;
     box.hidden = false;
