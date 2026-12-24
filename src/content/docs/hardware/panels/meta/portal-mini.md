@@ -9,7 +9,7 @@ screen: 8 in, 1280 × 800
 support: Untested
 root: No root; Meta's ADB switch is expected to be enough
 webview_ships_with: 'Not established for this model'
-webview_can_reach: 'Not established — the stock Meta-only restriction is verified on the Portal 10-inch (2nd gen), not this model'
+webview_can_reach: 'Not established — the firmware accepts only Meta’s WebView, so only Meta can raise it. This is read from the firmware and not yet checked on a unit'
 released: '2019'
 evidence: [documented, platform]
 sidebar:

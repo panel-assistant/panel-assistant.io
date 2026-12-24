@@ -16,7 +16,7 @@ No vendor firmware release notes were found that match the indexed Portal build 
 
 Meta (formerly Facebook) sold the Portal as a video-calling smart display from 2018 until it stopped selling consumer models in 2022 ([MobileSyrup, June 2022](https://mobilesyrup.com/2022/06/10/meta-is-discontinuing-all-consumer-versions-of-its-portal-smart-display/)). Every Portal runs Android underneath Meta's own interface, and Meta's developer documentation describes an **ADB Enabled** switch under **Settings › Debug** on every model ([Meta, Portal setup for Android apps](https://developers.meta.com/horizon/documentation/android-apps/portal-setup/)). That switch is what lets Panel Assistant install its panel app, and it makes the Portal one of the very few cheap, widely available smart displays that can become a Home Assistant panel without root.
 
-That makes it an attractive second-hand buy: a well-made 10 in screen with a camera, microphones, a speaker and a privacy slider, often for very little money. It also comes with conditions that a purpose-built wall panel does not have, chiefly a Meta account that has to stay signed in and a debugging connection that does not survive a restart. Read the [10" (2nd gen) page](/hardware/panels/meta/portal-10-gen2/#before-you-buy) before you buy.
+That makes it an attractive second-hand buy: a well-made 10 in screen with a camera, microphones, a speaker and a privacy slider, often for very little money. It also comes with conditions that a purpose-built wall panel does not have, chiefly a Meta account that has to stay signed in and a debugging connection that does not survive a restart by default. Read the [10" (2nd gen) page](/hardware/panels/meta/portal-10-gen2/#before-you-buy) before you buy.
 
 ## Also sold as
 
