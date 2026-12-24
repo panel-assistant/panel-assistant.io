@@ -51,7 +51,7 @@
 
 :root[data-theme='light'] {
   --sl-color-accent-low: #d3eaf6;
-  --sl-color-accent: #0a84bd;
+  --sl-color-accent: #0773a6;
   --sl-color-accent-high: #06537b;
   --sl-color-text-accent: #06689a;
   --sl-color-text-invert: #ffffff;
@@ -77,7 +77,7 @@
   --pa-sunk: #e3e9ee;
   --pa-line: #d3dce3;
   --pa-wall: #dde4ea;
-  --pa-amber: #c7821c;
+  --pa-amber: #986315;
   --pa-shadow: 0 34px 60px -32px rgb(23 34 44 / 0.45);
 
   --pa-ha-bg: #fafafa;
@@ -110,6 +110,20 @@ h1#_top {
 /* Long CTA labels must be breakable when the inline-flex link computes its width. */
 .sl-markdown-content .sl-link-button > p {
   overflow-wrap: anywhere;
+}
+
+/* The default focus ring is chosen for a code background this site replaces, and vanishes on ours. */
+.expressive-code {
+  --ec-focusBrd: var(--sl-color-text-accent);
+}
+
+#starlight__search {
+  --pagefind-ui-border: var(--sl-color-gray-3);
+}
+/* With nothing to clear, the button is only transparent and still takes a Tab stop. It stays while
+   focused, so pressing it does not drop focus. */
+#starlight__search .pagefind-ui__suppressed:not(:focus) {
+  visibility: hidden;
 }
 
 /* The homepage's trademark note opens the footer: full width, the footer's size and colour. */
@@ -191,6 +205,11 @@ h1#_top {
   text-transform: uppercase;
   color: var(--sl-color-gray-2);
   margin-bottom: 0.75rem;
+}
+
+/* The current section is marked by more than its colour. */
+.right-sidebar-panel a[aria-current='true'] {
+  box-shadow: inset 2px 0 0 var(--sl-color-text-accent);
 }
 
 /* Wizard screenshots: a sideways strip of Home Assistant dialogs, one per step, in order. */

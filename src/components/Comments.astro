@@ -30,6 +30,7 @@ const messages = {
 
 <section
   class="comments"
+  lang={lang}
   aria-labelledby="comments-heading"
   data-messages={JSON.stringify(messages)}
 >
@@ -76,7 +77,7 @@ const messages = {
         <p class="status" role="status" aria-live="polite"></p>
       </form>
     </details>
-    <p class="note autoload">
+    <p class="note autoload" role="status">
       <button type="button" class="stop-autoload">
         {t('comments.stop_autoload')}
       </button>
@@ -236,7 +237,7 @@ const messages = {
     padding: 0.5rem;
     color: var(--sl-color-white);
     background: var(--sl-color-black);
-    border: 1px solid var(--sl-color-gray-5);
+    border: 1px solid var(--sl-color-gray-3);
     border-radius: 0.25rem;
     max-width: 100%;
   }

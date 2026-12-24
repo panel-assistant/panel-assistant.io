@@ -52,6 +52,22 @@ const areas = [
   </div>
 </div>
 
+<script>
+  // The search box swaps its result message in and out, so a copy that stays in place announces it.
+  // It sits in the search dialog because the rest of the page is inert while that is open.
+  const results = document.getElementById('starlight__search');
+  if (results) {
+    const status = document.createElement('p');
+    status.className = 'sr-only';
+    status.setAttribute('role', 'status');
+    results.closest('dialog')!.append(status);
+    new MutationObserver(() => {
+      const message = results.querySelector('.pagefind-ui__message')?.textContent?.trim() ?? '';
+      if (status.textContent !== message) status.textContent = message;
+    }).observe(results, { childList: true, characterData: true, subtree: true });
+  }
+</script>
+
 <style>
   .header {
     display: flex;
@@ -91,6 +107,9 @@ const areas = [
   .areas a[aria-current] {
     color: var(--sl-color-white);
     background: var(--pa-sunk);
+  }
+  .areas a[aria-current] {
+    box-shadow: inset 0 -2px 0 var(--sl-color-text-accent);
   }
   .search {
     margin-inline-start: auto;
