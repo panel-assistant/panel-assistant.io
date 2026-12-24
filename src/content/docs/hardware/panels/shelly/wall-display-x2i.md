@@ -49,13 +49,15 @@ Shelly Wall Display X2i, firmware codename Jenna.
 
 The hidden unlock below was confirmed on an X2i running earlier firmware, including 2.5.4. Its availability depends on firmware: an [owner report on 2.8.4](https://github.com/RapierXbox/ShellyElevate/issues/125) says the About Device sequence no longer opens developer mode. That report does not establish permanent removal or the behaviour of every model. If it is unavailable, ask Shelly for the supported developer-mode procedure for your exact model and firmware before attempting installation.
 
-On the confirmed firmware, open **Settings → General → About Device** and tap two specific labels in this order:
+On the confirmed firmware, open **Settings → General → About Device** and tap the **values** at the right of these two rows, in this order:
 
 > **FW Version:**, **Hardware Revision:**, **FW Version:**, **FW Version:**, **Hardware Revision:**, **FW Version:**, **Hardware Revision:**, **Hardware Revision:**
 
-![The X2i's About Device screen. A Hardware Information card lists serial number, device ID, numeric device ID and hardware revision, with the first three values blanked out in this capture; a Software Information card below it lists FW Version, FW Date, WebView and WebView Version. Two row labels are outlined: Hardware Revision in the upper card and FW Version in the lower one. Below the cards sit a crash reports switch and a Check for update button.](../../../../../assets/shelly-x2i-about-device.png)
+![The X2i's About Device screen. A Hardware Information card lists serial number, device ID, numeric device ID and hardware revision, with the first three values blanked out in this capture; a Software Information card below it lists FW Version, FW Date, WebView and WebView Version. In the Hardware Revision row of the upper card and the FW Version row of the lower one, the value on the right has a solid outline and the label on the left has a dashed outline. Below the cards sit a crash reports switch and a Check for update button.](../../../../../assets/shelly-x2i-developer-mode-taps.png)
 
-**Tap the two outlined labels themselves**, rather than the values to their right or the card headings "Hardware Information" and "Software Information". Correct tap targets do not guarantee that the unlock is available on your firmware.
+**Tap the two values with solid outlines. If nothing opens, repeat the same sequence on the two labels with dashed outlines.** We have unlocked one X2i that responded only to the values and another that responded only to the labels. Both ran firmware 2.5.4, and we do not know why they differ.
+
+The card headings "Hardware Information" and "Software Information" do nothing. Correct tap targets do not guarantee that the unlock is available on your firmware.
 
 The screen returns to the home view after a few seconds of inactivity, so tap at a steady pace rather than pausing to check between taps.
 
