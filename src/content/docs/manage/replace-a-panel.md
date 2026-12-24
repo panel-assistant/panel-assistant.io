@@ -9,7 +9,7 @@ Do not delete the old panel from Home Assistant before step 4. Deleting it also 
 
 To Home Assistant, the new panel is a new device. With the same name and area, it usually gets the same entity IDs, such as `sensor.hallway_wall_panel_temperature`. Dashboards and automations that use those IDs then work again, and history carries on. [Some things are always lost](#what-you-have-to-redo).
 
-Already deleted the old panel? Write down its entity IDs from your automations and dashboards, then start at step 5. Skip step 6 if you have no backup file.
+Already deleted the old panel? Write down its entity IDs from your automations and dashboards, and any automation, script or scene that used the panel as a device. Then start at step 5. No backup file? Skip step 6 and choose the settings by hand.
 
 ## 1. Make sure it is dead
 
@@ -19,7 +19,7 @@ Try [Rescue a stuck panel](/hardware/guides/rescue-a-stuck-panel/) first. If the
 
 Open the old panel's device page in Home Assistant and write down:
 
-- its area and its name. A dead panel may show its Panel ID, such as `wall_panel`, instead of its name: note that too, and take the name from the entity IDs
+- its area, and its name as the entity IDs show it: `wall_panel` in the IDs means Wall Panel. If the page shows a different name, note that too
 - the full ID of every entity your automations and dashboards use; select an entity and open its settings to see the ID
 - any entities you renamed, hid or turned on, relays you show as a light, lock or fan, and helpers such as statistics
 - every automation, script and scene the page lists, because the list goes when you delete the panel
@@ -45,13 +45,15 @@ Do not use **Remove from this panel**, which needs a working panel. Delete the o
 
 If the panel is wired to the mains, switch off the breaker before you swap it. Then [add the new panel](/install/installing-ha-paneld/). In its setup wizard:
 
-1. Enter the same **Friendly name** as before, because it makes the entity IDs, whatever the wizard says: `sensor.hallway_wall_panel_temperature` comes from the area Hallway and the name Wall Panel. Enter the same **Panel ID** too if you know it.
+1. As the **Friendly name**, enter the name your old entity IDs contain, because it makes the new ones, whatever the wizard says: `sensor.hallway_wall_panel_temperature` comes from the area Hallway and the name Wall Panel. If the name itself starts with the area, look twice: for Porch Panel in the area Porch, `sensor.porch_panel_temperature` starts with the panel's name, and `sensor.porch_porch_panel_temperature` starts with the area. Enter the same **Panel ID** too if you know it.
 2. Sign in to Home Assistant with the account the old panel used.
-3. Choose the same dashboard and, on the same page, the same area. If most of your old IDs start with the panel's name, leave the area empty, here and in the window Home Assistant shows at the end. Do step 7 before step 6, then set the area on the device page.
+3. Choose the same dashboard and, on the same page, the same area. If most of your old IDs start with the panel's name, leave the area empty, here and in the window Home Assistant shows at the end. Set the area on the device page when you have finished.
 
 ## 6. Put the settings back
 
 Skip this if the new panel is a different model and you once chose or edited a **profile** on the old one. The backup would bring that profile with it.
+
+Left the area empty in step 5? Do step 7 first, then this step, then check the entity IDs again.
 
 1. On the new panel's device page, select **Visit**, then **Install**, and find **Backup & restore**.
 2. If your file ends in `.hpb`, type its passphrase first.
@@ -68,7 +70,7 @@ If the new panel's entity IDs differ from your notes:
 1. On the new panel's device page, check the name. If most of your old IDs start with the area, check the area too.
 2. Open the three-dot menu and choose **Recreate entity IDs**. Home Assistant shows the old and new IDs before it changes anything.
 3. If more of them match your notes than now, choose **Update**. Home Assistant warns that automations and dashboards stay as they are. That is what you want: they already use the old IDs. Otherwise choose **Cancel**.
-4. Change every ID that still differs by hand, one at a time.
+4. Change every ID that still differs by hand, in that entity's settings. Leave your automations as they are.
 
 History carries on under each old ID, without the new panel's readings so far.
 
