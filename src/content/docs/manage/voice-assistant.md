@@ -17,8 +17,9 @@ Voice is on by default on a new installation when the panel's device profile dec
 
 1. Use **Visit** on the panel's device page in Home Assistant, then open **Configure** (for example, `http://<panel>:8888/` with the default port).
 2. On the **Voice** card, turn on **Voice assistant**.
-3. Tick each wake word you want the panel to listen for under **Wake words**.
-4. Under **Wake word pipelines**, choose which Assist pipeline each ticked wake word should use.
+3. Choose the wake words and the Assist pipeline each one should use:
+   - **If the Voice card shows Change in All panels** (Panel Assistant 1.1 with the 1.1 panel app), open **All panels → Settings** in the Panel Assistant sidebar. On the **Voice assistant** card, tick the wake words. To choose a pipeline for each one, expand the card's advanced settings.
+   - **Otherwise**, stay on the panel's **Voice** card and tick each wake word under **Wake words**. To choose a pipeline for each one, expand the card's advanced settings and find **Wake word pipelines**.
 
 With the voice assistant off, its microphone leases are released. When a connected, compatible panel reports that voice is off, the Panel Assistant integration disables its Assist entity in Home Assistant. Another enabled feature, such as camera room audio, may still use the microphone.
 
@@ -26,7 +27,9 @@ With the voice assistant off, its microphone leases are released. When a connect
 
 The panel ships with four wake words: **Okay Nabu**, **Hey Jarvis**, **Hey Mycroft** and **Alexa**. You can have several active at once, and each one can point at a different Assist pipeline, so one wake word can answer in a different language, or hand off to a different conversation agent, than another. Leaving a wake word on its default uses whatever pipeline Home Assistant currently treats as preferred. If a pipeline you assigned is later deleted, that wake word falls back to the preferred pipeline as well.
 
-You can also change the active wake words from Home Assistant itself: the Assist entity's own settings, under **Settings > Voice assistants** or on the panel's device page, show the same list and write changes back to the panel. Which pipeline each wake word uses is set on the panel's Configure page.
+In Panel Assistant 1.1, wake words and their pipelines are set once, under **All panels → Settings**, for every panel with a microphone and the 1.1 panel app. The list starts with the wake words those panels already use, so a panel may begin listening for a word that was only on another panel. The Assist entity's own settings in Home Assistant can no longer change wake words once this list exists. A panel still on the 1.0 app keeps its own wake words and pipelines, which you change on its Configure page.
+
+In Panel Assistant 1.0, you can also change the active wake words from Home Assistant itself: the Assist entity's own settings, under **Settings > Voice assistants** or on the panel's device page, show the same list and write changes back to the panel. Which pipeline each wake word uses is set on the panel's Configure page.
 
 Wake word detection itself runs on the panel, not in the cloud or on your Home Assistant server. The panel only starts sending audio to Home Assistant once it hears a wake word, and only for as long as speech-to-text is still receiving your command; it stops sending as soon as Home Assistant reports the command has ended. The one exception is **Keep wake clips**: while it is on, the panel also sends the 3 seconds of sound before each wake that starts a conversation, so you can hear what set it off (see [Wake clips](#wake-clips)).
 
@@ -50,7 +53,7 @@ In Panel Assistant 1.1, the panel's options in Home Assistant have a **Voice** s
 
 ## Several assistants in one room
 
-If two devices report the same wake word to Assist on the same Home Assistant instance within two seconds of each other, Assist ignores the second report. This applies even if the devices are in different areas. To choose which device answers, give them different wake words.
+If two devices report the same wake word to Assist on the same Home Assistant instance within two seconds of each other, Assist ignores the second report. This applies even if the devices are in different areas. To choose which device answers, give them different wake words. Panels that share the **All panels** wake words in Panel Assistant 1.1 cannot have different ones, so turn **Voice assistant** off on the panel that should not answer.
 
 ## The dashboard's own Assist button
 
