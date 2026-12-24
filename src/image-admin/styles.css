@@ -88,7 +88,7 @@ textarea {
   display: block;
   width: 100%;
   padding: 0.65rem 0.75rem;
-  border: 1px solid var(--border);
+  border: 1px solid var(--muted);
   border-radius: 6px;
   background: var(--surface);
   color: var(--ink);
@@ -104,7 +104,7 @@ textarea:focus-visible,
 button:focus-visible,
 .button:focus-within,
 a:focus-visible {
-  outline: 3px solid #47a9a1;
+  outline: 3px solid var(--accent);
   outline-offset: 3px;
 }
 a {
@@ -683,7 +683,7 @@ body.busy .button {
     --muted: #a0b5c1;
     --ink: #e1eaf0;
     --accent: #6fd3b7;
-    --accent-hover: #33997d;
+    --accent-hover: #2b826c;
     --danger: #ffa3a9;
   }
   .primary {
@@ -863,5 +863,4 @@ body.busy .button {
 
 .model-website-only {
   padding: 0.5rem 0.75rem;
-  opacity: 0.85;
 }

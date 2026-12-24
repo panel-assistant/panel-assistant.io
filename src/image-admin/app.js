@@ -770,7 +770,7 @@ function renderAllImages() {
       masterDownload(download, image);
       actions.append(
         download,
-        action('Open panel', `Open ${entry.title} at ${image.alt || image.id}`, () =>
+        action('Open panel', `Open panel: ${entry.title} at ${image.alt || image.id}`, () =>
           openPanel(entry, image),
         ),
       );
@@ -1015,11 +1015,16 @@ function renderPanel() {
     const container = image.archiveOnly ? $('sources') : $('gallery');
     const group = image.archiveOnly ? sourceMasters : gallery;
     const position = group.indexOf(image);
+    // Controls are named by the number shown on the card, which counts within its own list.
+    const numbered = `${image.archiveOnly ? 'source image' : 'image'} ${position + 1}`;
     const focusCard = () =>
       [...container.children].find((card) => card.dataset.imageId === image.id);
     const card = element('article', 'image-card');
     card.dataset.imageId = image.id;
-    card.setAttribute('aria-label', `Image ${index + 1}: ${image.alt || image.id}`);
+    card.setAttribute(
+      'aria-label',
+      `${image.archiveOnly ? 'Source image' : 'Image'} ${position + 1}: ${image.alt || image.id}`,
+    );
     const top = element('div', 'image-top');
     top.append(
       element(
@@ -1034,7 +1039,7 @@ function renderPanel() {
       const checkbox = element('input');
       checkbox.type = 'checkbox';
       checkbox.dataset.sourceSelect = image.id;
-      checkbox.setAttribute('aria-label', `Select source image ${position + 1}`);
+      checkbox.setAttribute('aria-label', `Select ${numbered}`);
       checkbox.addEventListener('change', () => {
         if (checkbox.checked) selectedSources.add(image.id);
         else selectedSources.delete(image.id);
@@ -1043,7 +1048,7 @@ function renderPanel() {
       label.prepend(checkbox);
       top.append(label);
     }
-    const preview = action('', `Enlarge image ${index + 1}`, () => openPreview(index));
+    const preview = action('', `Enlarge ${numbered}`, () => openPreview(index));
     preview.className = 'image-preview';
     const img = element('img');
     img.src = fileUrl(image.delivery.thumb);
@@ -1117,17 +1122,16 @@ function renderPanel() {
     fields.append(details);
     const master = element('div', 'master-tools');
     const download = element('a', 'button', '↓ Download full-resolution master');
-    download.setAttribute('aria-label', `Download full-resolution master for image ${index + 1}`);
+    download.setAttribute('aria-label', `Download full-resolution master for ${numbered}`);
     masterDownload(download, image);
-    const editLabel = element(
-      'label',
-      'button',
-      image.archiveOnly ? 'Upload edited version to gallery' : 'Upload edited master',
-    );
+    const editText = image.archiveOnly
+      ? 'Upload edited version to gallery'
+      : 'Upload edited master';
+    const editLabel = element('label', 'button', editText);
     const edit = element('input', 'visually-hidden');
     edit.type = 'file';
     edit.accept = ACCEPT;
-    edit.setAttribute('aria-label', `Upload edited master for image ${index + 1}`);
+    edit.setAttribute('aria-label', `${editText} for ${numbered}`);
     edit.addEventListener('change', () => {
       if (edit.files[0]) uploadFiles([edit.files[0]], entry, index, true);
       edit.value = '';
@@ -1145,7 +1149,7 @@ function renderPanel() {
           : ['◆ Icon · Clear', '◇ Use as icon', 'icon'];
       const button = action(
         role ? on : off,
-        role ? `Clear ${name} image ${index + 1}` : `Use image ${index + 1} as ${name}`,
+        role ? `${name} · Clear: ${numbered}` : `Use as ${name}: ${numbered}`,
         async () => {
           if (role) clearRole(entry, image, kind);
           else {
@@ -1154,7 +1158,7 @@ function renderPanel() {
               busy = true;
               controls();
               message();
-              $('save-status').textContent = `Making the square icon for image ${index + 1}…`;
+              $('save-status').textContent = `Making the square icon for ${numbered}…`;
               try {
                 await ensureIcon(image);
               } catch (error) {
@@ -1193,12 +1197,12 @@ function renderPanel() {
       const background = element('div', 'background-toggle');
       background.dataset.kind = kind;
       background.setAttribute('role', 'group');
-      background.setAttribute('aria-label', `Background for ${name} image ${index + 1}`);
+      background.setAttribute('aria-label', `Background for ${name} ${numbered}`);
       for (const [side, text] of [
         ['light', '☀ Light'],
         ['dark', '☾ Dark'],
       ]) {
-        const toggle = action(text, `Use ${name} image ${index + 1} on ${side} backgrounds`, () => {
+        const toggle = action(text, `Use ${name} ${numbered} on ${side} backgrounds`, () => {
           if (side === role) return;
           [entry[light], entry[dark]] = [entry[dark], entry[light]];
           dirty = true;
@@ -1227,8 +1231,8 @@ function renderPanel() {
         card.querySelector('[aria-pressed]')
       ).focus();
     };
-    const up = action('↑', `Move image ${index + 1} earlier`, () => move(group[position - 1]));
-    const down = action('↓', `Move image ${index + 1} later`, () => move(group[position + 1]));
+    const up = action('↑', `Move ${numbered} earlier`, () => move(group[position - 1]));
+    const down = action('↓', `Move ${numbered} later`, () => move(group[position + 1]));
     up.dataset.boundary = String(position === 0);
     down.dataset.boundary = String(position === group.length - 1);
     up.dataset.move = 'earlier';
@@ -1237,37 +1241,31 @@ function renderPanel() {
     const replace = element('input', 'visually-hidden');
     replace.type = 'file';
     replace.accept = ACCEPT;
-    replace.setAttribute('aria-label', `Replace original for image ${index + 1}`);
+    replace.setAttribute('aria-label', `Replace original for ${numbered}`);
     replace.addEventListener('change', () => {
       if (replace.files[0]) uploadFiles([replace.files[0]], entry, index);
       replace.value = '';
     });
     replaceLabel.append(replace);
-    const remove = action(
-      'Remove source',
-      `Remove source image ${index + 1} from this panel`,
-      () => {
-        if (
-          !confirm(
-            'Remove this source master from the browsable library? Its bytes and previous saved history stay in storage. Save the private draft to keep this change.',
-          )
+    const remove = action('Remove source', `Remove ${numbered} from this panel`, () => {
+      if (
+        !confirm(
+          'Remove this source master from the browsable library? Its bytes and previous saved history stay in storage. Save the private draft to keep this change.',
         )
-          return;
-        entry.images.splice(index, 1);
-        dirty = true;
-        renderModels();
-        renderPanel();
-        controls();
-        const neighbor = $('sources').children[Math.min(position, sourceMasters.length - 2)];
-        (neighbor?.querySelector('[data-gallery-toggle]') ?? $('sources-empty')).focus();
-      },
-    );
+      )
+        return;
+      entry.images.splice(index, 1);
+      dirty = true;
+      renderModels();
+      renderPanel();
+      controls();
+      const neighbor = $('sources').children[Math.min(position, sourceMasters.length - 2)];
+      (neighbor?.querySelector('[data-gallery-toggle]') ?? $('sources-empty')).focus();
+    });
     remove.className = 'remove';
     const toggle = action(
       image.archiveOnly ? 'Add to gallery' : 'Keep as source master',
-      image.archiveOnly
-        ? `Add source image ${index + 1} to gallery`
-        : `Keep image ${index + 1} as a private source master`,
+      image.archiveOnly ? `Add to gallery: ${numbered}` : `Keep as source master: ${numbered}`,
       () => {
         image.archiveOnly = !image.archiveOnly;
         for (const kind of Object.keys(ROLES)) clearRole(entry, image, kind);
