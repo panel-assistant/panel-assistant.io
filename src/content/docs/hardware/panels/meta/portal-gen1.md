@@ -3,13 +3,13 @@ title: Meta Portal (1st gen) and Portal+ (1st gen)
 description: Hardware facts for the 2018 Facebook Portal and Portal+, the first-generation Portals on Meta's Android 9 platform, how the two differ, and what is known about running Panel Assistant on them.
 vendor: Meta
 model: Portal (1st gen), Portal+ (1st gen)
-soc: Not published
+soc: Qualcomm Snapdragon 835 (MSM8998)
 android: '9'
 screen: 10.1 in, 1280 × 800; Portal+ 15.6 in, 1920 × 1080
 support: Untested
 root: No root documented; Meta documents an ADB switch, and installation is untested
 webview_ships_with: 'Not established for this model'
-webview_can_reach: 'Not established — the stock Meta-only restriction is verified on the Portal 10-inch (2nd gen), not this model'
+webview_can_reach: 'Vendor only: the firmware accepts only Meta’s WebView. This is read from the firmware and not yet checked on a unit. The newest version Meta offers for this model is not established'
 released: '2018'
 sold_as_note: '10.1 in, 1280×800 landscape screen; two full-range speakers'
 covers:
@@ -38,7 +38,7 @@ Facebook announced the Portal and the Portal+ together in October 2018 as its fi
 | Privacy      | A button that disconnects the camera and microphones, and a clip-on lens cover | Same                                                               |
 | Radios       | Wi-Fi and Bluetooth                                                            | Same                                                               |
 | Android      | 9                                                                              | 9                                                                  |
-| Processor    | Not published                                                                  | Not published                                                      |
+| Processor    | Qualcomm Snapdragon 835 (MSM8998)                                              | Same                                                               |
 | Launch price | $199                                                                           | $349                                                               |
 
 ## What this means for a panel

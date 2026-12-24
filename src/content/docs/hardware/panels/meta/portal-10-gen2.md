@@ -26,7 +26,7 @@ The Portal 10" (2nd gen), model **WD50JM**, is a 10.1 in landscape smart display
 It is a good panel with an unusual set of conditions attached, most of them Meta's. The ones that matter before you spend money are in [Before you buy](#before-you-buy).
 
 :::tip
-The most-needed facts: **keep the Meta account signed in**, because the ADB switch is behind its PIN. **The ADB switch looks the same on and off**, so check your computer to see which state it is in. **Expect to switch ADB on again after a restart**, and the network debugging that Panel Assistant uses for updates never survives one. To factory reset, hold **both volume buttons while plugging in power, with no computer connected by USB**.
+The most-needed facts: **keep the Meta account signed in**, because the ADB switch is behind its PIN. **The ADB switch looks the same on and off**, so check your computer to see which state it is in. **ADB may be off again after a restart**, and network debugging never survives one, but the panel app can still install its own updates without either. To factory reset, hold **both volume buttons while plugging in power, with no computer connected by USB**.
 :::
 
 ## Also sold as
@@ -57,7 +57,7 @@ None of these is a reason not to buy a Portal, but each one is easier to know in
 
 - **You need a Facebook account.** Meta's setup will not reach Settings without a sign-in. It offers Facebook or WhatsApp; the WhatsApp QR code never appeared for us, and Facebook sign-in worked. A new account made for the panel is fine.
 - **The account has to stay signed in.** Turning ADB on asks for the PIN of the Meta account created during setup. With no account signed in, we found no way to turn ADB back on, and Meta's on-screen factory reset stopped working too; only the [hardware reset](#recovery-factory-reset) brought the Portal back. Do not remove the account, and do not disable Meta's setup app.
-- **ADB does not stay on.** Meta's ADB setting is reported to switch itself off at every restart, so expect to turn it on again, and the network debugging connection that Panel Assistant uses for updates was lost at every restart we tried. That has consequences for [updates](#updates).
+- **ADB does not stay on.** Meta's ADB setting is reported to switch itself off at every restart, and network debugging was lost at every restart we tried. [Updates](#updates) to the panel app do not normally need either one. If you want USB debugging to come back after a restart, turn on **Keep USB ADB on** in the advanced **System** settings on the panel's **Configure** page. It is off by default.
 - **Decline the firmware download during setup if you can.** Meta's setup offers to download an update. We declined it, so everything on this page was tested on the firmware build named at the top. Whether a later Meta firmware changes ADB access is not known, and Meta publishes no way to go back.
 - **Meta is winding Portal down.** Meta stopped selling Portals in 2022 and has withdrawn features since. Expect more of Meta's own services, and possibly sign-in methods, to stop working. The panel app does not rely on any of them.
 - **A computer with a Chromium-based browser and a USB-C data cable** are needed to install, as on any panel installed [over USB](/install/install-over-usb/).
@@ -66,13 +66,13 @@ None of these is a reason not to buy a Portal, but each one is easier to know in
 
 Meta documents the procedure for every Portal ([Meta, Portal setup for Android apps](https://developers.meta.com/horizon/documentation/android-apps/portal-setup/)):
 
-1. On the Portal, open **Settings › Debug**.
+1. On the Portal, open **Settings › Debug**. If the panel app is already installed, the **Settings** tile in its launcher opens Android's own settings, which have no **Debug** page. Use the launcher's **Developer options** tile instead, turn on **USB debugging** there, and go to step 3.
 2. Tap **ADB Enabled**, and enter the Meta account PIN when asked.
 3. Connect the Portal to the computer over USB-C.
 4. The first time, tap **Allow** on the Portal to trust the computer.
 
 :::caution
-**The ADB Enabled item looks exactly the same whether ADB is on or off, and every tap switches it.** Nothing on the Portal's screen tells you its state. The only proof is on the computer: the Portal appearing in the browser's USB device list, or in `adb devices`. If it is not there, tap the item once more and check again rather than tapping several times.
+**The ADB Enabled item looks exactly the same whether ADB is on or off, and every tap switches it.** Meta's settings do not tell you its state. Once the panel app is installed and running, it shows **USB debugging: on** or **USB debugging: off** at the top of the screen for a few seconds each time the switch changes. Before that, the only proof is on the computer: the Portal appearing in the browser's USB device list, or in `adb devices`. If it is not there, tap the item once more and check again rather than tapping several times.
 :::
 
 There is no verified way to enable network ADB on TCP port 5555 without a computer. Use the USB route above first; enabling Meta’s ADB switch alone is not a verified network-install route. The USB installer prepares network debugging for later updates. No root is needed.
@@ -81,7 +81,7 @@ There is no verified way to enable network ADB on TCP port 5555 without a comput
 
 Install the panel app from Home Assistant with the [USB installer](/install/install-over-usb/), with the Portal connected to your computer by USB-C and ADB switched on as above. Panel Assistant is required: it is how the app is installed, connected and updated. On the tested Portal the installer completed normally, the app came up on the dashboard setup screen, and on first start it selected the Portal 10" (2nd gen) profile on its own.
 
-For a Portal, Panel Assistant also prepares the panel during installation: it makes the panel app the home screen, grants the microphone permission, and turns off Meta's screensaver and Meta's swipe-up bar, none of which can be changed from Meta's own Settings app. The camera permission is asked for on the Portal's screen the first time you turn the camera on.
+For a Portal, Panel Assistant also prepares the panel during installation: it makes the panel app the home screen, grants the microphone permission, and turns off Meta's screensaver and Meta's swipe-up bar, none of which can be changed from Meta's own Settings app. It grants the camera permission too, but the camera stays off until you turn it on. The Portal asks for the permission on its screen only if it is missing when you turn the camera on.
 
 One setting is yours to choose: **dashboard zoom**. At the Portal's native density the dashboard draws larger than on other landscape panels. The panel's profile sets **Zoom (%)** to **85** by default, which keeps Android's own screens sharp; change it in the [built-in renderer](/manage/built-in-renderer/) settings if you prefer another size.
 
@@ -101,8 +101,8 @@ Then [add the panel](/install/installing-ha-paneld/) in Panel Assistant as usual
 
 - **Auto sleep is off by default, and we recommend leaving it off.** The Portal has no proximity sensor, so the panel app cannot tell whether someone is in front of it. Sleeping after a period without touch turned the screen off under a person sitting at the panel, and Meta's motion detection then woke it again, over and over. That motion detection wakes on any movement, including someone walking past, occasionally woke the screen with nobody in the room, and is not readable by other apps, so the panel app cannot use it as a presence signal. You can still switch the screen off and on from Home Assistant.
 - **Two camera indicators.** The panel app draws its own camera-on indicator at the top centre of the screen, while the Portal's lens and green camera light are at the top left. The on-screen indicator is redundant here and cannot be turned off.
-- **Meta's volume slider does not change media volume**, which is the volume spoken replies and announcements use. Media volume can start at zero, which makes the first reply silent. Set it with the panel's **Panel volume** setting or its volume entity in Home Assistant; Meta's slider will not move it.
-- **Android's settings are mostly out of reach.** Meta replaces Android's Settings app with its own reduced one. Panel Assistant sets what the panel app needs during installation; anything else in Android's settings cannot be changed on the panel itself.
+- **Meta's volume slider does not change media volume**, which is the volume spoken replies and announcements use. Media volume can start at zero, which makes the first reply silent. Set it with the volume control of the panel's **Media player** entity in Home Assistant.
+- **Android's settings are hidden behind Meta's.** Meta puts its own reduced Settings app in front of Android's, but Android's is still there. To open it, tap **Launcher** in the panel app's navigation, then **Settings**. The same launcher has a **Developer options** tile if Android offers that screen. Panel Assistant sets what the panel app needs during installation.
 
 :::danger
 **Do not disable Meta's setup app (`com.facebook.alohaapps.devicesetup`) or remove the Meta account.** With the account removed and that app disabled, the tested Portal lost both the ADB switch and Meta's on-screen factory reset, and only the [hardware reset](#recovery-factory-reset) recovered it. Leave Meta's account, settings and setup apps alone.
@@ -110,7 +110,9 @@ Then [add the panel](/install/installing-ha-paneld/) in Panel Assistant as usual
 
 ## Updates
 
-A Portal cannot install app updates by itself, because that needs root. Panel Assistant therefore updates it over network debugging, which the Portal switches off at every restart, including after a power cut. When that happens the panel keeps working on the version it has, and Home Assistant shows a Repair, as described in [Updates and recovery](/manage/updates-and-recovery/#a-panel-that-cannot-be-updated).
+From version 1.0, the panel app can install its own updates without root and without network debugging, so updates keep working after a restart. Start the update from Home Assistant. The panel app can confirm Android's install prompt itself; if the prompt stays on the Portal's screen, tap **Install**.
+
+Panel Assistant still needs network debugging if the panel app is not allowed to install updates. The Portal switches network debugging off at every restart, including after a power cut. The panel then keeps working on the version it has, and Home Assistant shows a Repair, as described in [Updates and recovery](/manage/updates-and-recovery/#a-panel-that-cannot-be-updated).
 
 To let Panel Assistant update it again, switch [ADB](#enabling-adb) on, plug the Portal into your computer by USB and start the USB installer from Home Assistant, as described in [a panel that cannot be updated](/manage/updates-and-recovery/#a-panel-that-cannot-be-updated). The installer installs nothing on a Portal that already has the app; it turns network debugging back on so Panel Assistant can update it. After the update, check that the Portal still opens the dashboard as its [home screen](#installing-panel-assistant).
 
@@ -122,7 +124,9 @@ A Portal remains a Meta device with Meta's software on it, and the panel app doe
 
 **Meta's camera analysis does not light the green light.** Meta's own motion and presence detection watches the room through a separate, reduced camera stream that runs continuously without switching the camera light on. The green light reports only the camera stream that other apps use. The panel app cannot open Meta's analysis stream, so whenever the panel app uses the camera, the green light is on.
 
-**The privacy slider works for the panel app.** With the slider at the camera position, Android reports the camera as unavailable and the panel app's camera stops delivering images. At the microphone-off position the panel app's voice assistant heard nothing. In 1.0 the panel app follows Meta's privacy event alongside Android's mute state and can show microphone mute. Physical slider transitions and startup with the microphone on have not yet been qualified for that reporting path.
+**The privacy slider works for the panel app.** With the slider at the camera position, Android reports the camera as unavailable and the panel app's camera stops delivering images. At the microphone-off position the panel app's voice assistant heard nothing.
+
+From 1.0 the panel app also follows Meta's privacy event alongside Android's mute state, and reports the microphone as muted while the slider is at the microphone-off position. On the tested unit this was right at all three slider positions, and when the app started with the microphone already off. That test read the panel app itself, not Home Assistant.
 
 **The panel app.** The camera is off until enabled. While enabled, its stream is available to clients on your local network, with room audio where microphone access is permitted. Assist and the Home Assistant entities use your own Home Assistant connection.
 
