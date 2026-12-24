@@ -58,7 +58,7 @@ A brand-new panel can be set up before it ever goes on the wall. Plug it into yo
 
 ### On your network
 
-If the panel is already on the wall, all Home Assistant needs is its address.
+If the panel is already on the wall, all Home Assistant needs is its address. If the panel is not on your network yet, join it in the panel's own Settings app first. To find the address, look for the panel in your router's list of connected devices. On some panels, the Settings app shows it too.
 
 <div class="pa-steps" role="region" aria-label="Adding a panel on your network, step by step" tabindex="0">
 <figure>
