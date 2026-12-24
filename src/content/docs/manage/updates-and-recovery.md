@@ -15,7 +15,7 @@ From panel app 1.0.5, a supported rooted panel leaves network ADB as its firmwar
 
 ### Panels that need ADB
 
-When you install an update from Home Assistant, Panel Assistant uses ADB automatically for panels that cannot install the update themselves. If the panel accepts the connection without an on-screen tap, your original consent to install Panel Assistant also covers creating and storing an ADB key for future updates. If the panel requires approval on its screen, Home Assistant raises a Repair that names the panel and starts authorization. Follow the Repair to approve the prompt on that panel.
+When you install an update from Home Assistant, Panel Assistant uses ADB automatically for panels that cannot install the update themselves. If the panel accepts the connection without an on-screen tap, your original consent to install Panel Assistant also covers creating and storing an ADB key for future updates. If the panel requires approval on its screen, Home Assistant raises a Repair that names the panel and starts authorization. Follow the Repair to approve the prompt on that panel. The approval lets Home Assistant install and update the app, and the panel remembers it; [prepare a panel](/install/prepare-a-panel/#1-developer-options-and-debugging-are-on) says how to withdraw it.
 
 ### A panel that cannot be updated
 

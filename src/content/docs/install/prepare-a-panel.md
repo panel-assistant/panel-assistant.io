@@ -9,7 +9,9 @@ One thing needs to be true before you add a panel, and a second decides whether 
 
 The installer talks to the panel through Android's debugging interface, which vendors may disable or restrict. Switching it on is a step on the panel itself, in its own Settings; nothing needs installing on your computer. On most panels, open **Settings**, then **About**, and tap **Build number** seven times until the panel says you are a developer; **Developer options** then appears in Settings. Some vendors hide or rename this, and the [hardware pages](/hardware/) give the known steps and mark procedures that are unverified. In developer options, turn on **USB debugging** for the [USB route](/install/install-over-usb/), or **network ADB on TCP port 5555** for the network route. Not every panel has a network ADB switch; the hardware page for your model says whether it does, and if it has none, use the USB route once USB debugging is available. If USB access is also unverified, ask the supplier for instructions for your model and firmware before choosing either installer. Root access is a separate matter, and Panel Assistant does not need it to install. Android's paired Wireless debugging feature is a different connection method and is not supported by this installer.
 
-If the panel asks you to authorise the connection, someone has to accept that prompt on the panel's own screen; it cannot be accepted remotely.
+If the panel asks you to authorise the connection, someone has to accept that prompt on the panel's own screen; it cannot be accepted remotely. Tick **Always allow from this computer**, then tap **Allow**. This lets Home Assistant install and update the panel's app.
+
+The panel remembers the approval, even if you remove the app, until you withdraw it. Newer Android versions can also drop it after seven days without use. To withdraw it on most panels, open **Developer options** and select **Revoke USB debugging authorizations**. This withdraws the approval of every computer the panel has allowed. If Home Assistant needs the approval again, it asks you.
 
 The panel does not need a fixed address: Panel Assistant follows a panel whose address changes.
 
