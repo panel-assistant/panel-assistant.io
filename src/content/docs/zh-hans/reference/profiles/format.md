@@ -19,7 +19,7 @@ sourceCommit: 1969c9acf0faa42c05410c5b96af34f9e6b10eb4
 | 匹配       | 针对面板指纹的有界规则。                                                     |
 | 能力与驱动 | 硬件事实、已编译驱动选择和类型化参数。                                       |
 | 命名策略   | 针对少量受支持、依赖固件/型号的值的可选核心规则。                            |
-| 配置意图   | 访问指引、软件/显示建议、软件包期望状态及选定核心配方；绝非权限授予。        |
+| 配置意图   | 软件/显示建议、软件包期望状态及选定核心配方；绝非权限授予。                  |
 
 根字段包括 `schema`、`id`、`version`、`display_name`、`soc_class`、`soc`、`metadata`、`requires`、`match`、`platform`、`hardware`、`sensors`、`identity`、`input`、`cpu`、`display` 和 `provisioning`。字段名采用小写 `snake_case`；除非字段说明另有规定，值区分大小写。参见[最小社区示例](https://github.com/panel-assistant/android/blob/main/docs/profiles/examples/minimal-community.yaml)。
 
@@ -49,7 +49,7 @@ sourceCommit: 1969c9acf0faa42c05410c5b96af34f9e6b10eb4
 
 ## 带注释的模式 2 字段概览
 
-“必填”表示该键必须存在且符合所述类型。“可选；默认……”表示省略（或可选字段为 null）会产生该值。任何层级的未知键均报错。检查更窄字段范围之前，所有整数必须符合有符号 32 位范围；字段使用数值时，所有数值转换为 32 位浮点数后必须仍为有限值。
+“必填”表示该键必须存在且符合所述类型。“可选；默认……”表示省略（或可选字段为 null）会产生该值。`metadata.maturity`、谓词的 `field` 和 `op`，以及软件包的 `desired_state` 和 `importance` 可以省略，但不能为 null。任何层级的未知键均报错。检查更窄字段范围之前，所有整数必须符合有符号 32 位范围；字段使用数值时，所有数值转换为 32 位浮点数后必须仍为有限值。
 
 ### 根字段
 
@@ -75,19 +75,19 @@ sourceCommit: 1969c9acf0faa42c05410c5b96af34f9e6b10eb4
 
 ### `metadata` 和 `requires`
 
-| 字段                        | 是否必需        | 类型与验证                                                                                                                                            |
-| --------------------------- | --------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `metadata.author`           | 必填            | 非空白字符串，1 至 100 个字符。                                                                                                                       |
-| `metadata.source`           | 可选；默认缺失  | 绝对 HTTPS URL，最多 500 个字符，主机非空且无用户信息部分。                                                                                           |
-| `metadata.links`            | 可选；默认 `[]` | 最多八个仅供显示的外部链接。ha-paneld 绝不抓取、预加载或将其用于配置。URL 和标签必须唯一，且链接不得重复 `metadata.source`。                          |
-| `metadata.links[].label`    | 每项必填        | 非空白显示标签，1 至 48 个字符，不含控制或双向格式字符。配置文件界面还会以隔离文本段显示目标主机名。                                                  |
-| `metadata.links[].url`      | 每项必填        | 绝对 HTTPS URL，遵循与 `metadata.source` 相同的 500 字符、主机及禁止用户信息规则。                                                                    |
-| `metadata.license`          | 必填            | SPDX 风格字符串，由一个或多个符合 `[A-Za-z0-9][A-Za-z0-9.+-]*` 的 1 至 64 字符标识组成，仅以 `AND` 或 `OR` 分隔。不接受括号、`WITH` 或任意文字。      |
-| `metadata.maturity`         | 必填            | `draft`、`experimental` 或 `verified`。                                                                                                               |
-| `metadata.tested_firmware`  | 可选；默认 `[]` | 最多 32 个非空白字符串，各最多 120 个字符。                                                                                                           |
-| `metadata.limitations`      | 可选；默认 `[]` | 最多 32 个非空白字符串，各最多 500 个字符。                                                                                                           |
-| `requires.min_core_version` | 可选；默认缺失  | 点分发行版本，最多 64 个字符：1 至 4 个数值部分，各为 1 至 6 位数字，可带点分 ASCII 字母数字/`-` 预发布后缀。运行核心必须相等或更新，包括预发布顺序。 |
-| `requires.drivers`          | 必填            | 核心驱动 ID 列表。未知 ID 报错；已填写能力所需的驱动必须列入。未使用的驱动产生警告。                                                                  |
+| 字段                        | 是否必需           | 类型与验证                                                                                                                                            |
+| --------------------------- | ------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `metadata.author`           | 必填               | 非空白字符串，1 至 100 个字符。                                                                                                                       |
+| `metadata.source`           | 可选；默认缺失     | 绝对 HTTPS URL，最多 500 个字符，主机非空且无用户信息部分。                                                                                           |
+| `metadata.links`            | 可选；默认 `[]`    | 最多八个仅供显示的外部链接。ha-paneld 绝不抓取、预加载或将其用于配置。URL 和标签必须唯一，且链接不得重复 `metadata.source`。                          |
+| `metadata.links[].label`    | 每项必填           | 非空白显示标签，1 至 48 个字符，不含控制字符或 Unicode 格式字符。配置文件界面还会以隔离文本段显示目标主机名。                                         |
+| `metadata.links[].url`      | 每项必填           | 绝对 HTTPS URL，遵循与 `metadata.source` 相同的 500 字符、主机及禁止用户信息规则。                                                                    |
+| `metadata.license`          | 必填               | SPDX 风格字符串，由一个或多个符合 `[A-Za-z0-9][A-Za-z0-9.+-]*` 的 1 至 64 字符标识组成，仅以 `AND` 或 `OR` 分隔。不接受括号、`WITH` 或任意文字。      |
+| `metadata.maturity`         | 可选；默认 `draft` | `draft`、`experimental` 或 `verified`。                                                                                                               |
+| `metadata.tested_firmware`  | 可选；默认 `[]`    | 最多 32 个非空白字符串，各最多 120 个字符。                                                                                                           |
+| `metadata.limitations`      | 可选；默认 `[]`    | 最多 32 个非空白字符串，各最多 500 个字符。                                                                                                           |
+| `requires.min_core_version` | 可选；默认缺失     | 点分发行版本，最多 64 个字符：1 至 4 个数值部分，各为 1 至 6 位数字，可带点分 ASCII 字母数字/`-` 预发布后缀。运行核心必须相等或更新，包括预发布顺序。 |
+| `requires.drivers`          | 必填               | 核心驱动 ID 列表。未知 ID 报错；已填写能力所需的驱动必须列入。未使用的驱动产生警告。                                                                  |
 
 ### `soc`
 
@@ -105,16 +105,16 @@ sourceCommit: 1969c9acf0faa42c05410c5b96af34f9e6b10eb4
 
 `match.any` 在组之间为 OR；一个组的 `all` 列表在谓词之间为 AND；一个谓词的 `values` 列表为 OR。比较区分大小写，所比较的构建事实已由 ha-paneld 转为小写。
 
-| 字段                       | 是否必需 | 类型与验证                                                                            |
-| -------------------------- | -------- | ------------------------------------------------------------------------------------- |
-| `match.priority`           | 必填     | 0 至 1000 的整数；匹配组优先级之后用于决胜。                                          |
-| `match.fallback`           | 必填     | 布尔值。仅 ID 为 `generic` 的内置配置文件可为 `true`；导入/社区配置文件不能作为回退。 |
-| `match.any`                | 必填     | 最多 64 个组对象。非回退配置文件至少需要一组；内置通用配置可用空列表。                |
-| `match.any[].priority`     | 必填     | 0 至 1000 的整数；分支具体程度优先于配置文件优先级。                                  |
-| `match.any[].all`          | 必填     | 1 至 8 个谓词对象的列表。                                                             |
-| `match.any[].all[].field`  | 必填     | `model`、`device`、`product_version` 或 `build_display`。                             |
-| `match.any[].all[].op`     | 必填     | `equals`、`starts_with` 或 `contains`。                                               |
-| `match.any[].all[].values` | 必填     | 1 至 32 个非空白小写字符串；各最多 100 个字符，不得含 C0 或 DEL 控制字符。            |
+| 字段                       | 是否必需            | 类型与验证                                                                                                                                                                                                                                                 |
+| -------------------------- | ------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `match.priority`           | 必填                | 0 至 1000 的整数；匹配组优先级之后用于决胜。                                                                                                                                                                                                               |
+| `match.fallback`           | 必填                | 布尔值。仅 ID 为 `generic` 的内置配置文件可为 `true`；导入/社区配置文件不能作为回退。                                                                                                                                                                      |
+| `match.any`                | 必填                | 最多 64 个组对象。非回退配置文件至少需要一组；内置通用配置可用空列表。                                                                                                                                                                                     |
+| `match.any[].priority`     | 必填                | 0 至 1000 的整数；分支具体程度优先于配置文件优先级。                                                                                                                                                                                                       |
+| `match.any[].all`          | 必填                | 1 至 8 个谓词对象的列表。                                                                                                                                                                                                                                  |
+| `match.any[].all[].field`  | 可选；默认 `model`  | `model`、`device`、`product_version` 或 `build_display`。1.1 版面板应用还接受：`lineage_device`、`system_device`、`smatek_show_navigationbar`、`oem_product_brand`、`px30_evb_variant`、`oem_product_name`、`build_type`、`hardware`、`board`、`product`。 |
+| `match.any[].all[].op`     | 可选；默认 `equals` | `equals`、`starts_with` 或 `contains`。1.1 版面板应用还接受：`not_equals`。在 1.1 中，每组至少需要一个不使用 `not_equals` 的谓词。                                                                                                                         |
+| `match.any[].all[].values` | 必填                | 1 至 32 个非空白小写字符串；各最多 100 个字符，不得含 C0 或 DEL 控制字符。                                                                                                                                                                                 |
 
 ### `platform` 和 `hardware`
 
@@ -132,7 +132,7 @@ sourceCommit: 1969c9acf0faa42c05410c5b96af34f9e6b10eb4
 | `hardware.has_button_backlight`          | 可选；默认 `false`    | 布尔值；为 true 时选择有界、由辅助程序支持的按键背光能力。                                                                                                                                                                                                                       |
 | `hardware.local_wake`                    | 可选；默认缺失        | 从 `touch`、`proximity` 和 `button` 中选取唯一值的列表：完全黑屏时可在面板本机唤醒的方式。`touch` 表示任意触摸唤醒，`proximity` 表示校准接近检测后挥手唤醒，`button` 表示实体按键唤醒。未知时省略；空列表声明仅 Home Assistant 可唤醒。Home Assistant 始终可唤醒，因此绝不列入。 |
 | `hardware.zigbee_gateway_dir`            | 可选；默认缺失        | 允许列表中的精确路径 `/vendor/bin/siliconlabs_host`；不接受其他路径。                                                                                                                                                                                                            |
-| `hardware.relay_base`                    | 可选；默认缺失        | 允许列表中的一个精确路径：`/sys/class/relay`、`/sys/class/st_relay` 或 `/sys/class/strelay`。                                                                                                                                                                                    |
+| `hardware.relay_base`                    | 可选；默认缺失        | 允许列表中的一个精确路径：`/sys/class/relay`、`/sys/class/st_relay` 或 `/sys/class/strelay`。1.1 版面板应用还接受：`/sys/devices/platform/leds`。                                                                                                                                |
 | `hardware.relay_base_fallbacks`          | 可选；默认 `[]`       | 同一继电器允许列表中的最多三个路径。条目必须唯一，不得重复 `relay_base`。                                                                                                                                                                                                        |
 | `hardware.button_led_gpio_base`          | 可选；默认缺失        | 0 至 4092 的整数，表示连续四个 GPIO 中的第一个。                                                                                                                                                                                                                                 |
 | `hardware.camera`                        | 可选；默认缺失        | 三态布尔值：省略允许 Android 枚举，`true` 即使枚举失败也声明候选，`false` 禁用摄像头。采集始终要求附着于屏幕的指示器；显示屏关闭时还要求实时 LED 指示。没有关屏指示时，显示屏关闭即停止采集。                                                                                    |
@@ -158,36 +158,37 @@ sourceCommit: 1969c9acf0faa42c05410c5b96af34f9e6b10eb4
 
 ### `input`、`cpu` 和 `display`
 
-| 字段                               | 是否必需           | 类型与验证                                                                                                            |
-| ---------------------------------- | ------------------ | --------------------------------------------------------------------------------------------------------------------- |
-| `input.evdev_buttons`              | 可选；默认 `[]`    | 最多 32 个 evdev 映射对象。即使节点不同，也拒绝重复 `(sw, code)` 对。                                                 |
-| `input.evdev_buttons[].node`       | 每项必填           | 匹配 `/dev/input/eventN` 的字符串，`N` 为 1 至 3 位十进制数字。不接受其他设备路径。                                   |
-| `input.evdev_buttons[].code`       | 每项必填           | 1 至 767 的整数 Linux 输入/开关码。                                                                                   |
-| `input.evdev_buttons[].grab`       | 每项必填           | 布尔值；true 请求独占 `EVIOCGRAB`。                                                                                   |
-| `input.evdev_buttons[].event_type` | 每项必填           | 最多 64 个字符、匹配 `KEYCODE_[A-Z0-9_]+` 的字符串。                                                                  |
-| `input.evdev_buttons[].sw`         | 可选；默认 `false` | 布尔值；false 选择 `EV_KEY`，true 选择 `EV_SW`。                                                                      |
-| `cpu.governors`                    | 可选；默认缺失     | 映射，仅允许键 `Performance`、`Efficiency` 和 `Auto`。各值为 1 至 32 个字符、匹配 `[a-z][a-z0-9_-]*` 的调频策略名称。 |
-| `display.physical_ppi`             | 可选；默认缺失     | 50 至 1000 的整数。                                                                                                   |
+| 字段                                | 是否必需                    | 类型与验证                                                                                                                                                         |
+| ----------------------------------- | --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `input.evdev_buttons`               | 可选；默认 `[]`             | 最多 32 个 evdev 映射对象。即使节点不同，也拒绝重复 `(sw, code)` 对。`device_name` 值不同的映射可以使用相同的对。                                                  |
+| `input.evdev_buttons[].node`        | 未设置 `device_name` 时必填 | 匹配 `/dev/input/eventN` 的字符串，`N` 为 1 至 3 位十进制数字。不接受其他设备路径。                                                                                |
+| `input.evdev_buttons[].device_name` | 未设置 `node` 时必填        | Android 输入设备的精确名称，最多 128 个字符。按键通过 Android 的 `AccessibilityService` 接收，不需要辅助程序。不能与 `node`、`grab: true` 或 `sw: true` 同时使用。 |
+| `input.evdev_buttons[].code`        | 每项必填                    | 1 至 767 的整数 Linux 输入/开关码。                                                                                                                                |
+| `input.evdev_buttons[].grab`        | 每项必填                    | 布尔值；true 请求独占 `EVIOCGRAB`。                                                                                                                                |
+| `input.evdev_buttons[].event_type`  | 每项必填                    | 最多 64 个字符、匹配 `KEYCODE_[A-Z0-9_]+` 的字符串。                                                                                                               |
+| `input.evdev_buttons[].sw`          | 可选；默认 `false`          | 布尔值；false 选择 `EV_KEY`，true 选择 `EV_SW`。                                                                                                                   |
+| `input.evdev_buttons[].release`     | 可选；默认 `false`          | 布尔值；为 true 时还会报告按键松开，其值为 `event_type` 的值后接 `_RELEASED`。                                                                                     |
+| `cpu.governors`                     | 可选；默认缺失              | 映射，仅允许键 `Performance`、`Efficiency` 和 `Auto`。各值为 1 至 32 个字符、匹配 `[a-z][a-z0-9_-]*` 的调频策略名称。                                              |
+| `display.physical_ppi`              | 可选；默认缺失              | 50 至 1000 的整数。                                                                                                                                                |
 
 ### `provisioning`
 
-| 字段                                          | 是否必需           | 类型与验证                                                                                                                                    |
-| --------------------------------------------- | ------------------ | --------------------------------------------------------------------------------------------------------------------------------------------- |
-| `provisioning.access`                         | 可选；默认 `{}`    | 访问建议映射。                                                                                                                                |
-| `provisioning.access.shizuku`                 | 退役兼容字段       | 接受并忽略旧值，不提供运行时访问途径。                                                                                                        |
-| `provisioning.software`                       | 可选；默认 `{}`    | 核心管理的软件策略映射。                                                                                                                      |
-| `provisioning.software.webview.artifact`      | 可选；默认缺失     | 从下表选择核心管理的 ID。配置文件不能提供 URL、版本或签名者哈希。                                                                             |
-| `provisioning.software.companion.max_version` | 可选；默认缺失     | 点分发行版本，语法和 64 字符限制与 `requires.min_core_version` 相同。                                                                         |
-| `provisioning.display.density`                | 可选；默认缺失     | 80 至 640 dpi 的整数，或命名策略 `nspanel-variant`。                                                                                          |
-| `provisioning.display.font_scale`             | 可选；默认缺失     | 0.5 至 1.5 的有限数值。                                                                                                                       |
-| `provisioning.packages`                       | 可选；默认 `[]`    | 0 至 128 个软件包期望状态对象。                                                                                                               |
-| `provisioning.packages[].package`             | 每项必填           | 唯一 Android 包名，匹配 `[A-Za-z][A-Za-z0-9_]*(\.[A-Za-z0-9_]+)+`。                                                                           |
-| `provisioning.packages[].desired_state`       | 每项必填           | `disabled`。描述目标状态，不代表执行许可。                                                                                                    |
-| `provisioning.packages[].importance`          | 每项必填           | `recommended` 或 `optional`。重要性仅控制显示，绝不表示默认应用。                                                                             |
-| `provisioning.packages[].tags`                | 可选；默认 `[]`    | 最多八个标签。各为 1 至 24 个字符，以小写 ASCII 字母开头，之后仅含小写字母、数字或 `-`。                                                      |
-| `provisioning.packages[].note`                | 可选；默认空字符串 | 最多 500 个字符的字符串。备注是补充解释，不是操作流程。                                                                                       |
-| `provisioning.recipes`                        | 可选；默认 `[]`    | 最多 32 个核心管理的配方选择。                                                                                                                |
-| `provisioning.recipes[].id`                   | 每项必填           | 唯一注册 ID。模式 2 认识 `nspanel-pro.watchdog-e2big-repair` 和 `tpa10.vendor-stack-minimize`。配方条目不能包含参数、命令、URL 或工作流定义。 |
+| 字段                                          | 是否必需                                      | 类型与验证                                                                                                                                    |
+| --------------------------------------------- | --------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| `provisioning.access.shizuku`                 | 退役兼容字段                                  | 接受并忽略旧值，不提供运行时访问途径。                                                                                                        |
+| `provisioning.software`                       | 可选；默认 `{}`                               | 核心管理的软件策略映射。                                                                                                                      |
+| `provisioning.software.webview.artifact`      | 可选；默认缺失                                | 从下表选择核心管理的 ID。配置文件不能提供 URL、版本或签名者哈希。                                                                             |
+| `provisioning.software.companion.max_version` | 存在 `provisioning.software.companion` 时必填 | 点分发行版本，语法和 64 字符限制与 `requires.min_core_version` 相同。                                                                         |
+| `provisioning.display.density`                | 可选；默认缺失                                | 80 至 640 dpi 的整数，或命名策略 `nspanel-variant`。                                                                                          |
+| `provisioning.display.font_scale`             | 可选；默认缺失                                | 0.5 至 1.5 的有限数值。                                                                                                                       |
+| `provisioning.packages`                       | 可选；默认 `[]`                               | 0 至 128 个软件包期望状态对象。                                                                                                               |
+| `provisioning.packages[].package`             | 每项必填                                      | 唯一 Android 包名，匹配 `[A-Za-z][A-Za-z0-9_]*(\.[A-Za-z0-9_]+)+`。                                                                           |
+| `provisioning.packages[].desired_state`       | 可选；默认 `disabled`                         | `disabled`。描述目标状态，不代表执行许可。                                                                                                    |
+| `provisioning.packages[].importance`          | 可选；默认 `optional`                         | `recommended` 或 `optional`。重要性仅控制显示，绝不表示默认应用。                                                                             |
+| `provisioning.packages[].tags`                | 可选；默认 `[]`                               | 最多八个标签。各为 1 至 24 个字符，以小写 ASCII 字母开头，之后仅含小写字母、数字或 `-`。                                                      |
+| `provisioning.packages[].note`                | 可选；默认空字符串                            | 最多 500 个字符的字符串。备注是补充解释，不是操作流程。                                                                                       |
+| `provisioning.recipes`                        | 可选；默认 `[]`                               | 最多 32 个核心管理的配方选择。                                                                                                                |
+| `provisioning.recipes[].id`                   | 每项必填                                      | 唯一注册 ID。模式 2 认识 `nspanel-pro.watchdog-e2big-repair` 和 `tpa10.vendor-stack-minimize`。配方条目不能包含参数、命令、URL 或工作流定义。 |
 
 下列 WebView ID 对应由核心管理的构建和兼容性信息：
 
@@ -204,28 +205,33 @@ WebView 制品字段选择一个构建，其下载地址、校验和、软件包
 
 所有由已填写字段选择的驱动都必须列入 `requires.drivers`。提供的驱动目录说明各驱动的权限要求；多种 Android 和厂商服务途径无需 root。
 
-| 配置文件条件                                                      | 必需驱动                  |
-| ----------------------------------------------------------------- | ------------------------- |
-| `platform.su_form: android` 且 `platform.app_can_su: true`        | `access.android-su`       |
-| `platform.su_form: toolbox` 且 `platform.app_can_su: true`        | `access.toolbox-su`       |
-| `hardware.led.mechanism: autodetect`                              | `led.autodetect`          |
-| `hardware.led.mechanism: rk3576-ioctl`                            | `led.rk3576-ioctl`        |
-| `hardware.led.mechanism: rk3576-ioctl-daemon`                     | `led.rk3576-ioctl-daemon` |
-| `hardware.led.mechanism: sysfs-daemon`                            | `led.sysfs-daemon`        |
-| `hardware.screen_off: brightness-zero`                            | `screen.brightness-zero`  |
-| `hardware.screen_off: su-blpower`                                 | `screen.su-blpower`       |
-| `hardware.screen_off: daemon-blpower`                             | `screen.daemon-blpower`   |
-| `hardware.screen_off: keyevent`                                   | `screen.keyevent`         |
-| `hardware.zigbee_gateway_dir` 存在                                | `radio.siliconlabs-host`  |
-| `hardware.relay_base` 存在, 或 `relay_base_fallbacks` 非空        | `relay.sysfs`             |
-| `hardware.button_led_gpio_base` 存在                              | `relay.gpio-button-led`   |
-| `hardware.has_button_backlight: true`                             | `input.button-backlight`  |
-| `sensors.proximity_technology` 或 `sensors.light_technology` 存在 | `sensor.android`          |
-| `sensors.proximity_gpio` 存在                                     | `sensor.gpio-proximity`   |
-| `sensors.cht8305: true`                                           | `sensor.cht8305-daemon`   |
-| `sensors.vi530x: true`                                            | `sensor.vi530x-daemon`    |
-| `input.evdev_buttons` 非空                                        | `input.evdev`             |
-| `provisioning.software.webview.artifact` 存在                     | `update.webview`          |
+| 配置文件条件                                                      | 必需驱动                    |
+| ----------------------------------------------------------------- | --------------------------- |
+| `platform.su_form: android` 且 `platform.app_can_su: true`        | `access.android-su`         |
+| `platform.su_form: toolbox` 且 `platform.app_can_su: true`        | `access.toolbox-su`         |
+| `hardware.led.mechanism: autodetect`                              | `led.autodetect`            |
+| `hardware.led.mechanism: rk3576-ioctl`                            | `led.rk3576-ioctl`          |
+| `hardware.led.mechanism: rk3576-ioctl-daemon`                     | `led.rk3576-ioctl-daemon`   |
+| `hardware.led.mechanism: sysfs-daemon`                            | `led.sysfs-daemon`          |
+| `hardware.screen_off: brightness-zero`                            | `screen.brightness-zero`    |
+| `hardware.screen_off: su-blpower`                                 | `screen.su-blpower`         |
+| `hardware.screen_off: daemon-blpower`                             | `screen.daemon-blpower`     |
+| `hardware.screen_off: keyevent`                                   | `screen.keyevent`           |
+| `hardware.screen_off: screen-timeout`                             | `screen.screen-timeout`     |
+| `hardware.screen_off: device-admin`                               | `screen.device-admin`       |
+| `hardware.screen_off: vendor-rpc`                                 | `screen.vendor-rpc`         |
+| `hardware.screen_off: accessibility-lock` (1.1)                   | `screen.accessibility-lock` |
+| `hardware.zigbee_gateway_dir` 存在                                | `radio.siliconlabs-host`    |
+| `hardware.relay_base` 存在, 或 `relay_base_fallbacks` 非空        | `relay.sysfs`               |
+| `hardware.button_led_gpio_base` 存在                              | `relay.gpio-button-led`     |
+| `hardware.has_button_backlight: true`                             | `input.button-backlight`    |
+| `sensors.proximity_technology` 或 `sensors.light_technology` 存在 | `sensor.android`            |
+| `sensors.proximity_gpio` 存在                                     | `sensor.gpio-proximity`     |
+| `sensors.cht8305: true`                                           | `sensor.cht8305-daemon`     |
+| `sensors.vi530x: true`                                            | `sensor.vi530x-daemon`      |
+| `input.evdev_buttons[].node` 存在                                 | `input.evdev`               |
+| `input.evdev_buttons[].device_name` 存在                          | `input.android-keys`        |
+| `provisioning.software.webview` 存在                              | `update.webview`            |
 
 ### 语法与存储配额
 
@@ -250,7 +256,7 @@ WebView 制品字段选择一个构建，其下载地址、校验和、软件包
 
 ## 匹配规则
 
-匹配规则仅作用于 ha-paneld 提供的不可变 `model`、`device`、`product_version` 和 `build_display` 事实。`match.any` 列表为 OR；同一组 `all` 列表中的谓词为 AND。谓词对小写预期值支持 `equals`、`starts_with` 和 `contains`，绝不支持正则表达式。
+匹配规则仅作用于 ha-paneld 提供的不可变 `match.any[].all[].field` 事实。`match.any` 列表为 OR；同一组 `all` 列表中的谓词为 AND。谓词对小写预期值支持 `equals`、`not_equals` (1.1)、`starts_with` 和 `contains`，绝不支持正则表达式。
 
 每组有 0 至 1000 的分支 `priority`。匹配组优先级最高的匹配内置配置文件胜出；若仍并列，以配置文件级 `match.priority` 决胜；完全并列时安全回退到通用配置。精确产品标识应使用较高组优先级，宽泛兼容回退使用较低优先级。仅匹配 `px30`、`rk3326`、`rk3566`、`rk3576` 或类似复用参考名，不足以证明可使用硬件专属控制。
 
