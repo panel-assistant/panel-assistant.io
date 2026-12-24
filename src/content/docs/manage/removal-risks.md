@@ -25,11 +25,15 @@ Read the section for your panel before you confirm.
 3. Panel Assistant tries to restore the vendor and display settings it applied during installation. If it cannot restore those settings, it logs a warning and can still uninstall ha-paneld. Panel Assistant checks again that another launcher holds the home screen immediately before uninstalling. Uninstalling deletes ha-paneld’s settings from the panel.
 4. Successful removal also deletes the panel’s entry from Home Assistant.
 
+Panel Assistant leaves network debugging and any browser engine update as they are, but the panel’s own firmware may turn debugging off later. To remove Panel Assistant from Home Assistant as well, see [Removing the integration](#removing-the-integration).
+
 If removal stops partway through, follow the error’s instructions before trying again. Panel Assistant checks the panel’s current state on the next attempt.
 
 ## Reinstalling this panel
 
-First get debugging back using the section for your panel below and [Prepare a panel](/install/prepare-a-panel/#1-developer-options-and-debugging-are-on). Then follow [Add a panel](/install/installing-ha-paneld/) to install Panel Assistant again. Removal deletes the app’s settings; reinstalling does not restore them.
+First get debugging back using the section for your panel below and [Prepare a panel](/install/prepare-a-panel/#1-developer-options-and-debugging-are-on). Then follow [Add a panel](/install/installing-ha-paneld/) to install Panel Assistant again. Removal deletes the app’s settings, and reinstalling does not bring them back by itself. Before you remove the app, [download a backup yourself](/manage/install-safety/#backed-up-before-app-updates).
+
+Panel Assistant 1.1 also keeps any backups it holds for a removed panel for 30 days. After you add the panel again, an administrator can open **All panels**, **Backups** in the Panel Assistant sidebar and choose one under **Restore from another panel**. Panel Assistant 1.0 deletes its backups when the panel is removed.
 
 ## Why a panel can get stuck
 
@@ -43,7 +47,7 @@ If network debugging turns off, the way to restore it depends on your panel and 
 
 The eWeLink home screen has no way into Android Settings, so the firmware version decides how hard it is to get debugging back.
 
-- **Firmware 4.0.0 and later:** Sonoff added an F-Droid entry to the panel's menu, and apps installed from it open from that menu. Before removing ha-paneld, install an app launcher from F-Droid, which lists Android Settings among the panel's apps, so you can switch debugging back on later.
+- **Firmware 4.0.0 and later:** Sonoff added an F-Droid entry to the panel's menu, and apps installed from it open from that menu. Before removing ha-paneld, install an app launcher from F-Droid: an app that lists the other apps on the panel. Open it and check that you can open Android Settings from it, so you can switch debugging back on later. If you cannot, try another launcher before you remove ha-paneld.
 - **Firmware below 4.0.0:** there is no app store and no way into Android Settings from the panel. If the panel is already linked to an eWeLink account, debugging is switched back on from the eWeLink phone app: tap _Device ID_ in the panel's device settings until _Developer mode_ appears, then turn on ADB there. Linking a panel to an account later may not work: on one panel the pairing code stayed greyed out, waiting. Without a linked account, the remaining route is a recovery boot with a computer connected by USB: see [Gaining adb and root access](/hardware/panels/sonoff/#gaining-adb-and-root-access). If the panel is linked to eWeLink, update it there to 4.0.0 or later before removing ha-paneld.
 
 The firmware number to compare is the one the eWeLink app and Panel Assistant show, such as 4.0.12, not the internal `ro.product.version`. See [firmware quirks by version](/hardware/panels/sonoff/#firmware-quirks-by-version).
@@ -81,6 +85,15 @@ Before you remove ha-paneld, confirm how to turn debugging back on for your pane
 - **Keep a launcher that opens Android Settings** if the vendor's home screen has none.
 - **Do not restart the panel** between removing ha-paneld and anything you still need debugging for.
 
+## Removing the integration
+
+1. Remove ha-paneld from every panel first, as described at the top of this page. Uninstalling the integration does not remove the app from a panel.
+2. In Panel Assistant 1.1, open **Backups** in the Panel Assistant sidebar and delete any backups you do not want to keep. Do this before you restart Home Assistant: with no panels left, the sidebar entry does not come back after a restart. Once the integration is uninstalled, it can no longer delete old backups for you.
+3. On Home Assistant 2026.11 or newer, open Panel Assistant in **Settings**, **Marketplace** and choose **Uninstall** from its three-dot menu. On older versions, open HACS and choose **Remove** from Panel Assistant’s three-dot menu.
+4. Restart Home Assistant.
+
+Some of Panel Assistant’s settings files stay in Home Assistant’s configuration folder, along with any backups you kept. Panel Assistant 1.1 may also have created a Home Assistant user named **Panel Assistant**. That user stays, and you can delete it.
+
 <script>
   // Panel Assistant links here with the panel's make, model and firmware
   // (make, model, fw). Each is optional; an unrecognised value is ignored.
@@ -103,7 +116,7 @@ Before you remove ha-paneld, confirm how to turn debugging back on for your pane
       const major = Number(fw.split('.')[0]);
       verdict =
         major >= 4
-          ? 'This firmware has F-Droid in its menu: install an app launcher from it before you remove ha-paneld.'
+          ? 'This firmware has F-Droid in its menu: before you remove ha-paneld, install an app launcher from it and check that the launcher opens Android Settings.'
           : 'This firmware has no way into Android Settings from the panel. Getting debugging back needs the eWeLink phone app with the panel already linked to an account, or a recovery boot with a computer. If it is linked, update it to 4.0.0 or later first.';
     }
     document.getElementById('removal-this-panel-verdict').textContent = verdict;
