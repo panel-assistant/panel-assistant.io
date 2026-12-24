@@ -89,7 +89,7 @@ Huomaa myös, että **releliittimet ovat toimimattomia paneelin käyttäessä US
 
 Kaksi käyttöönoton yksityiskohtaa on hyvä tietää ennen aloittamista:
 
-- **Se ei määritä Wi-Fi-yhteyttä.** Pakasta otetulla paneelilla ei ole verkkoa, ja käyttöönotto jatkuu paneelin omalla näytöllä, joka tarvitsee sen. Liitä paneeli Wi-Fi-verkkoon asetuksissa ennen asennusta tai sen jälkeen.
+- **Wi-Fi yhdistetään paneelissa asennuksen aikana.** Pakasta otetulla paneelilla ei ole vielä verkkoa. Kun sovellus on asennettu, USB-asennusohjelma avaa X2i:n Wi-Fi-asetukset kaapelin kautta, odottaa, kun yhdistät sen siellä, ja jatkaa sitten suoraan käyttöönottoon samassa selainvälilehdessä. Jos ohitat tämän vaiheen, voit yhdistää Wi-Fi-verkkoon myöhemmin paneelin näytön kohdasta **Verkkoasetukset**.
 - **Käyttöönotto yrittää tehdä Panel Assistantista aloitussovelluksen ja tarkistaa tuloksen.** Noudata tarvittaessa jäljellä olevaa valintaohjetta. Aloitussovellukseksi asettaminen toimii ilman root-oikeuksia ja säilyy sen jälkeen luotettavasti. Shellyn aloitusnäkymään palauttava valvonta ei ota sitä takaisin.
 
 <a id="screen-off-and-waking"></a>

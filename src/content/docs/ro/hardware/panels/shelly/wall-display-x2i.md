@@ -89,7 +89,7 @@ Rețineți și că **bornele releelor sunt inactive cât timp panoul este alimen
 
 Două detalii de configurare trebuie cunoscute înainte de a începe:
 
-- **Nu configurează Wi-Fi.** Un panou nou nu are rețea, iar configurarea continuă pe ecranul panoului, care are nevoie de ea. Conectați panoul la Wi-Fi în Setări înainte sau după instalare.
+- **Conectarea la Wi-Fi se face pe panou în timpul instalării.** Un panou abia scos din cutie nu are încă rețea. După instalarea aplicației, programul de instalare USB deschide setările Wi-Fi pe X2i prin cablu, așteaptă cât timp îl conectezi acolo și continuă apoi direct cu configurarea în aceeași filă a browserului. Dacă sari peste acest pas, te poți conecta la Wi-Fi mai târziu din **Setări de rețea** de pe ecranul panoului.
 - **Configurarea încearcă să facă Panel Assistant aplicația de pornire și verifică rezultatul.** Urmați eventualele instrucțiuni rămase pentru selector. Setarea ca aplicație de pornire funcționează fără root și rămâne stabilă ulterior. Mecanismul Shelly de revenire la pagina de pornire nu o înlocuiește.
 
 <span id="screen-off-and-waking"></span>

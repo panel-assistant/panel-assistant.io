@@ -85,7 +85,7 @@ The [browser installer](/install/install-over-usb/) completed against a factory 
 
 Two setup details are worth knowing before you start:
 
-- **It does not configure Wi-Fi.** A boxed panel has no network, and setup continues on the panel's own screen, which needs one. Join the panel to Wi-Fi in Settings before or after the install.
+- **Wi-Fi is joined on the panel during the install.** A boxed panel has no network yet. Once the app is installed, the USB installer opens Wi-Fi settings on the X2i over the cable, waits while you connect it there, and then continues straight into setup in the same browser tab. If you skip that step, you can join Wi-Fi later from **Network settings** on the panel's screen.
 - **Setup tries to make Panel Assistant the home app and checks the result.** Follow any remaining chooser instruction if needed. Setting it as the home app works without root, and it holds home reliably afterwards. Shelly's return-to-home watchdog does not take it back.
 
 ## Screen off and waking

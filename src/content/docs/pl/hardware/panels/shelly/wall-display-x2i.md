@@ -89,7 +89,7 @@ Pamiętaj też, że **zaciski przekaźników są nieaktywne, gdy panel działa z
 
 Przed rozpoczęciem warto znać dwa szczegóły konfiguracji:
 
-- **Nie konfiguruje Wi-Fi.** Panel wyjęty z pudełka nie ma sieci, a konfiguracja jest kontynuowana na jego ekranie, gdzie sieć jest potrzebna. Połącz panel z Wi-Fi w Ustawieniach przed instalacją lub po niej.
+- **Łączenie z Wi-Fi odbywa się na panelu podczas instalacji.** Panel wyjęty z pudełka nie ma jeszcze sieci. Po zainstalowaniu aplikacji instalator USB otwiera przez kabel ustawienia Wi-Fi na X2i, czeka, aż tam go połączysz, a następnie przechodzi prosto do konfiguracji w tej samej karcie przeglądarki. Jeśli pominiesz ten krok, możesz połączyć się z Wi-Fi później z przycisku **Ustawienia sieci** na ekranie panelu.
 - **Konfiguracja próbuje ustawić Panel Assistant jako aplikację ekranu głównego i sprawdza wynik.** W razie potrzeby wykonaj pozostałe instrukcje wyboru aplikacji. Ustawienie go jako aplikacji głównej działa bez roota i później niezawodnie zachowuje tę rolę. Mechanizm Shelly pilnujący powrotu do ekranu głównego jej nie odbiera.
 
 <span id="screen-off-and-waking"></span>
