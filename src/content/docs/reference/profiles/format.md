@@ -165,6 +165,7 @@ A stored schema-2 revision may contain `proximity_near_below`, `proximity_near_r
 | `input.evdev_buttons[].grab`       | Required per item         | Boolean; true requests exclusive `EVIOCGRAB`.                                                                                                            |
 | `input.evdev_buttons[].event_type` | Required per item         | String of at most 64 characters matching `KEYCODE_[A-Z0-9_]+`.                                                                                           |
 | `input.evdev_buttons[].sw`         | Optional; default `false` | Boolean; false selects `EV_KEY`, true selects `EV_SW`.                                                                                                   |
+| `input.evdev_buttons[].release`    | Optional; default `false` | Boolean; true also reports the key's release, as the `event_type` value followed by `_RELEASED`.                                                         |
 | `cpu.governors`                    | Optional; default absent  | Mapping whose only allowed keys are `Performance`, `Efficiency` and `Auto`. Each value is a 1 to 32 character governor name matching `[a-z][a-z0-9_-]*`. |
 | `display.physical_ppi`             | Optional; default absent  | Integer 50 to 1000.                                                                                                                                      |
 
