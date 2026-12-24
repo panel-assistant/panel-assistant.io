@@ -68,14 +68,20 @@ JSON pomija URL i identyfikator panelu, URL Home Assistant i ścieżkę pulpitu,
 
 Nie musisz konfigurować podpisywania, aby kompilować i uruchamiać ha-paneld. Kopia repozytorium bez konfiguracji podpisywania używa zatwierdzonego `debug.keystore` do kompilacji debug. Jeśli `keystore.properties` zawiera konfigurację podpisywania, kompilacje debug używają zamiast tego wskazanego klucza. Oficjalne wydania są podpisywane prywatnym kluczem wydaniowym projektu, którego nigdy nie ma w repozytorium.
 
-Android odmawia aktualizacji zainstalowanej aplikacji plikiem APK podpisanym innym kluczem. Przeniesienie panelu między oficjalnym wydaniem, własnym kluczem wydaniowym a kompilacją debug wymaga więc wcześniejszego odinstalowania. Zanim to zrobisz, utwórz pełną zaszyfrowaną kopię `.hpb` przez **Instalacja → Kopia zapasowa** i sprawdź, czy plik został zapisany; w przeciwnym razie odinstalowanie usuwa profile, wyuczony stan i historię. Panel Assistant czyni aplikację panelu administratorem urządzenia, a Android odmawia odinstalowania administratora urządzenia, więc najpierw odbierz tę rolę. Usuń aplikację opcją panelu **Usuń z tego panelu** w **Konfiguruj** w Home Assistant albo zwolnij administratora urządzenia i odinstaluj przez ADB:
+Android odmawia aktualizacji zainstalowanej aplikacji plikiem APK podpisanym innym kluczem. Przeniesienie panelu między oficjalnym wydaniem, własnym kluczem wydaniowym a kompilacją debug wymaga więc wcześniejszego odinstalowania. Zanim to zrobisz, utwórz pełną zaszyfrowaną kopię `.hpb` przez **Instalacja → Kopia zapasowa** i sprawdź, czy plik został zapisany; w przeciwnym razie odinstalowanie usuwa profile, wyuczony stan i historię.
+
+W wersjach rozwojowych 1.1 Panel Assistant sprawdza, jak panel wyłącza ekran. Jeśli rozpozna metodę, aktywuje aplikację panelu jako administratora urządzenia tylko wtedy, gdy ta metoda może korzystać z blokady ekranu Androida, choćby jako rozwiązania awaryjnego.
+
+Android blokuje odinstalowanie aplikacji, dopóki jest ona aktywnym administratorem urządzenia. W starszych instalacjach aplikacja może nadal mieć te uprawnienia, nawet jeśli panel ich nie potrzebuje.
+
+W Home Assistant wybierz **Konfiguruj → Usuń z tego panelu**. Jeśli wolisz odinstalować aplikację przez ADB, wykonaj pierwsze polecenie, aby odebrać uprawnienia administratora urządzenia, a następnie drugie, aby odinstalować aplikację. Pomiń pierwsze polecenie, jeśli aplikacja nie jest aktywnym administratorem urządzenia.
 
 ```sh
 adb shell am broadcast --include-stopped-packages -n io.panelassistant.android/io.panelassistant.android.platform.ReleaseDeviceAdminReceiver
 adb shell pm uninstall io.panelassistant.android
 ```
 
-Jeśli `pm uninstall` nadal odpowiada `DELETE_FAILED_DEVICE_POLICY_MANAGER`, odczekaj sekundę i uruchom je ponownie. Zainstaluj drugą kompilację, a następnie przywróć kopię przez **Instalacja → Przywróć**. Zobacz [Aktualizacje i odzyskiwanie](/pl/manage/updates-and-recovery/).
+Jeśli `pm uninstall` zwróci błąd `DELETE_FAILED_DEVICE_POLICY_MANAGER`, wykonaj pierwsze polecenie, jeśli zostało pominięte. Po wysłaniu komunikatu rozgłoszeniowego odczekaj sekundę i ponów polecenie `pm uninstall`. Zainstaluj drugą kompilację, a następnie przywróć kopię przez **Instalacja → Przywróć**. Zobacz [Aktualizacje i odzyskiwanie](/pl/manage/updates-and-recovery/).
 
 Aby konsekwentnie podpisywać własne kompilacje, skopiuj [`keystore.properties.example`](https://github.com/panel-assistant/android/blob/main/keystore.properties.example) do `keystore.properties` i uzupełnij plik; gdy jest obecny, `assembleRelease` podpisuje kluczem wydaniowym. Fork publikujący oznaczone tagami wydania przez GitHub Actions dostarcza ten sam klucz jako sekrety repozytorium.
 

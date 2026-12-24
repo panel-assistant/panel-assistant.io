@@ -80,14 +80,20 @@ JSON-ul omite adresa URL și ID-ul panoului, adresa URL Home Assistant și calea
 
 Poți compila și rula ha-paneld fără să configurezi semnarea. O copie a depozitului fără configurare de semnare folosește fișierul `debug.keystore` din depozit pentru versiunile de depanare. Dacă `keystore.properties` furnizează configurația de semnare, versiunile de depanare folosesc acea cheie. Versiunile oficiale sunt semnate cu cheia privată de lansare a proiectului, care nu este păstrată în depozit.
 
-Android refuză actualizarea unei aplicații instalate cu un APK semnat cu altă cheie. Pentru a trece de la o versiune oficială la una semnată cu cheia proprie sau la o versiune de depanare, ori invers, dezinstalează mai întâi aplicația. Înainte, fă o copie de rezervă completă și criptată `.hpb` din <span lang="en">**Install → Backup & restore → Download backup**</span> (în versiunea de dezvoltare 1.1, **Instalare → Copii de rezervă și restaurare → Descarcă copia de rezervă**) și verifică dacă fișierul a fost salvat. Altfel, dezinstalarea șterge profilurile, starea învățată și istoricul. Panel Assistant configurează aplicația panoului ca administrator al dispozitivului. Android nu permite dezinstalarea ei cât timp are acest rol. Revocă-l mai întâi. Folosește opțiunea <span lang="en">**Remove from this panel**</span> (în versiunea de dezvoltare Panel Assistant 1.1, **Elimină de pe acest panou**), din **Configurare** în Home Assistant, sau revocă rolul de administrator al dispozitivului și dezinstalează prin ADB:
+Android refuză actualizarea unei aplicații instalate cu un APK semnat cu altă cheie. Pentru a trece de la o versiune oficială la una semnată cu cheia proprie sau la o versiune de depanare, ori invers, dezinstalează mai întâi aplicația. Înainte, fă o copie de rezervă completă și criptată `.hpb` din <span lang="en">**Install → Backup & restore → Download backup**</span> (în versiunea de dezvoltare 1.1, **Instalare → Copii de rezervă și restaurare → Descarcă copia de rezervă**) și verifică dacă fișierul a fost salvat. Altfel, dezinstalarea șterge profilurile, starea învățată și istoricul.
+
+În versiunile de dezvoltare 1.1, Panel Assistant verifică modul în care panoul stinge ecranul. Dacă poate identifica metoda, activează aplicația panoului ca administrator al dispozitivului numai dacă metoda poate folosi blocarea ecranului din Android, chiar și ca soluție de rezervă.
+
+Android împiedică dezinstalarea cât timp aplicația este activă ca administrator al dispozitivului. În instalările mai vechi, aplicația poate păstra aceste drepturi chiar dacă panoul nu are nevoie de ele.
+
+În Home Assistant, alege **Configurare → Elimină de pe acest panou**. Dacă preferi dezinstalarea prin ADB, rulează prima comandă pentru a revoca drepturile de administrator al dispozitivului, apoi pe a doua pentru a dezinstala aplicația. Omite prima comandă dacă aplicația nu este activă ca administrator al dispozitivului.
 
 ```sh
 adb shell am broadcast --include-stopped-packages -n io.panelassistant.android/io.panelassistant.android.platform.ReleaseDeviceAdminReceiver
 adb shell pm uninstall io.panelassistant.android
 ```
 
-Dacă `pm uninstall` răspunde încă cu `DELETE_FAILED_DEVICE_POLICY_MANAGER`, așteaptă o secundă și repetă comanda. Instalează cealaltă versiune, apoi restaurează copia din <span lang="en">**Install → Backup & restore → Restore**</span> (în versiunea de dezvoltare 1.1, **Instalare → Copii de rezervă și restaurare → Restaurarea**). Vezi [Actualizări și recuperare](/ro/manage/updates-and-recovery/).
+Dacă `pm uninstall` returnează `DELETE_FAILED_DEVICE_POLICY_MANAGER`, rulează prima comandă dacă ai omis-o. Așteaptă o secundă după trimiterea mesajului de difuzare, apoi reîncearcă `pm uninstall`. Instalează cealaltă versiune, apoi restaurează copia din <span lang="en">**Install → Backup & restore → Restore**</span> (în versiunea de dezvoltare 1.1, **Instalare → Copii de rezervă și restaurare → Restaurarea**). Vezi [Actualizări și recuperare](/ro/manage/updates-and-recovery/).
 
 Pentru a semna propriile versiuni cu aceeași cheie, copiază [`keystore.properties.example`](https://github.com/panel-assistant/android/blob/main/keystore.properties.example) în `keystore.properties` și completează-l. Când fișierul există, `assembleRelease` semnează versiunea de lansare. Un fork care publică versiuni etichetate prin GitHub Actions furnizează în schimb aceeași cheie prin secretele depozitului.
 

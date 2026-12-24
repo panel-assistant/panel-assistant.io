@@ -76,14 +76,20 @@ JSON-filen utelämnar panelens URL och id, Home Assistants URL och sökvägen ti
 
 Du behöver inte ställa in signering för att bygga och köra ha-paneld. En lokal kopia utan signerarkonfiguration använder den incheckade `debug.keystore` för felsökningsbyggen. Om `keystore.properties` innehåller signeringsinställningar använder felsökningsbyggen den nyckeln i stället. Officiella versioner signeras med projektets privata utgivningsnyckel, som aldrig finns i kodförrådet.
 
-Android vägrar att uppdatera en installerad app med en APK signerad med en annan nyckel. När du växlar mellan en officiell version, en version signerad med egen utgivningsnyckel och ett felsökningsbygge måste du därför avinstallera först. Innan dess tar du en fullständig krypterad `.hpb`-kopia via **Installera → Backup och återställning → Hämta säkerhetskopian** i utvecklingsversion 1.1 (<span lang="en">**Install → Backup & restore → Download backup**</span> i den utgivna panelappen 1.0) och kontrollerar att filen sparades. Annars försvinner profiler, inlärt tillstånd och historik vid avinstallationen. Panel Assistant gör panelappen till enhetsadministratör. Android vägrar att avinstallera en enhetsadministratör, så ta bort den behörigheten först. Öppna integrationsinställningarna för panelen i Home Assistant och välj **Ta bort från den här panelen** i utvecklingsversion 1.1 av Panel Assistant (<span lang="en">**Remove from this panel**</span> i den utgivna integrationen 1.0.3). Du kan också ta bort behörigheten och avinstallera via ADB:
+Android vägrar att uppdatera en installerad app med en APK signerad med en annan nyckel. När du växlar mellan en officiell version, en version signerad med egen utgivningsnyckel och ett felsökningsbygge måste du därför avinstallera först. Innan dess tar du en fullständig krypterad `.hpb`-kopia via **Installera → Backup och återställning → Hämta säkerhetskopian** i utvecklingsversion 1.1 (<span lang="en">**Install → Backup & restore → Download backup**</span> i den utgivna panelappen 1.0) och kontrollerar att filen sparades. Annars försvinner profiler, inlärt tillstånd och historik vid avinstallationen.
+
+I utvecklingsversionerna av 1.1 kontrollerar Panel Assistant hur panelen stänger av skärmen. Om Panel Assistant kan identifiera metoden aktiveras panelappen som enhetsadministratör bara om metoden kan använda Androids skärmlås, även som reservlösning.
+
+Android blockerar avinstallationen så länge appen är aktiv som enhetsadministratör. I äldre installationer kan appen ha kvar behörigheten även om panelen inte behöver den.
+
+Välj **Konfigurera → Ta bort från den här panelen** i Home Assistant. Om du hellre vill avinstallera via ADB kör du det första kommandot för att ta bort behörigheten som enhetsadministratör och sedan det andra för att avinstallera appen. Hoppa över det första kommandot om appen inte är aktiv som enhetsadministratör.
 
 ```sh
 adb shell am broadcast --include-stopped-packages -n io.panelassistant.android/io.panelassistant.android.platform.ReleaseDeviceAdminReceiver
 adb shell pm uninstall io.panelassistant.android
 ```
 
-Om `pm uninstall` fortfarande svarar `DELETE_FAILED_DEVICE_POLICY_MANAGER` väntar du en sekund och kör det igen. Installera det andra bygget och återställ sedan säkerhetskopian via **Installera → Backup och återställning → Återställning** i utvecklingsversion 1.1 (<span lang="en">**Install → Backup & restore → Restore**</span> i den utgivna panelappen 1.0). Se [Uppdateringar och återställning](/sv/manage/updates-and-recovery/).
+Om `pm uninstall` returnerar `DELETE_FAILED_DEVICE_POLICY_MANAGER` kör du det första kommandot om du hoppade över det. Vänta en sekund efter att meddelandet har sänts ut och försök sedan med `pm uninstall` igen. Installera det andra bygget och återställ sedan säkerhetskopian via **Installera → Backup och återställning → Återställning** i utvecklingsversion 1.1 (<span lang="en">**Install → Backup & restore → Restore**</span> i den utgivna panelappen 1.0). Se [Uppdateringar och återställning](/sv/manage/updates-and-recovery/).
 
 För att alltid signera dina egna byggen med samma nyckel kopierar du [`keystore.properties.example`](https://github.com/panel-assistant/android/blob/main/keystore.properties.example) till `keystore.properties` och fyller i den. När filen finns signerar `assembleRelease` med utgivningsnyckeln. En avknoppning som publicerar taggade versioner via GitHub Actions använder i stället kodförrådets hemligheter för samma nyckel.
 

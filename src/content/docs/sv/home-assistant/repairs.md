@@ -115,9 +115,9 @@ Använd **Försök igen** (**Try again**) i den befintliga reparationen först e
 
 ## Slutför konfigurationen
 
-**Vad det betyder.** Det sista konfigurationssteget blev inte klart efter en installation eller uppdatering. Det steget låter Panel Assistant låsa skärmen som enhetsadministratör, slutför en eventuell begäran från panelens konfiguration om att göra Panel Assistant till startskärm och tillämpar inställningar för panelmodellen.
+**Vad det betyder.** Det sista konfigurationssteget blev inte klart efter en installation eller uppdatering. Steget tillämpar inställningarna för panelmodellen och gör Panel Assistant till startskärm om det har begärts. Det kan också ge panelappen behörighet som enhetsadministratör så att den kan låsa skärmen.
 
-**Varför det händer.** Panel Assistant behöver ett aktuellt svar från rätt panel, en slutförd konfiguration på panelen och en anslutning som gör att arbetet kan slutföras. Reparationen stängs när Android bekräftar åtkomst som enhetsadministratör och panelen bekräftar att startskärmsbegäran inte längre väntar. Om reparationen visar **Kontrollens resultat** (**What the check found**) efter att du skickat formuläret anges vilken kontroll som stoppade försöket.
+**Varför det händer.** Panel Assistant behöver ett aktuellt svar från rätt panel, en slutförd konfiguration på panelen och en anslutning som gör att arbetet kan slutföras. Reparationen stängs när konfigurationskontrollerna är godkända och panelen bekräftar att begäran om startskärm inte längre väntar på behandling. Om konfigurationen begär behörighet som enhetsadministratör måste Android bekräfta behörigheten. Om reparationen visar **Kontrollens resultat** (**What the check found**) efter att du skickat formuläret anges vilken kontroll som stoppade försöket.
 
 **Så åtgärdar du det.** Kontrollera att panelen är på och ansluten, slutför konfigurationsguiden vid behov och vänta tills en pågående installation eller uppdatering på panelen är klar. Öppna reparationen, välj **Slutför konfigurationen nu** (**Finish the setup now**) om alternativet visas och välj sedan **Bekräfta**. Godkänn Home Assistant på panelen om den ber om det. Åtgärda den rapporterade orsaken om kontrollen fortfarande misslyckas innan du försöker igen.
 

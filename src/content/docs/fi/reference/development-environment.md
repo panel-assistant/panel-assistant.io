@@ -78,14 +78,20 @@ JSON-tiedosto ei sisällä paneelin URL-osoitetta tai tunnusta, Home Assistantin
 
 ha-paneldin kääntäminen ja ajaminen ei edellytä omia allekirjoitusasetuksia. Ilman niitä työkopio käyttää debug-koonneissa repositorion `debug.keystore`-avainta. Jos `keystore.properties` sisältää allekirjoitusasetukset, debug-koonnit käyttävät sen avainta. Viralliset julkaisut allekirjoitetaan projektin yksityisellä julkaisuavaimella, jota ei koskaan tallenneta repositorioon.
 
-Android ei päivitä asennettua sovellusta APK:lla, joka on allekirjoitettu eri avaimella. Siirtyminen virallisen julkaisun, oman julkaisuavaimen ja debug-koonnin välillä edellyttää siksi sovelluksen poistamista ensin. Tee sitä ennen täydellinen salattu `.hpb`-varmuuskopio kohdassa **Asenna → Varmuuskopiointi ja palautus → Lataa varmuuskopio** (<span lang="en">**Install → Backup & restore → Download backup**</span>) ja tarkista, että tiedosto tallentui. Asennuksen poisto hävittää muuten profiilit, opitut tiedot ja historian. Panel Assistant tekee paneelisovelluksesta laitteen järjestelmänvalvojan, eikä Android salli tällaisen sovelluksen poistamista. Poista ensin sen järjestelmänvalvojan oikeudet. Voit poistaa sovelluksen Home Assistantin kohdassa **Määrittele** olevalla **Poista tästä paneelista** -valinnalla (1.0:ssa <span lang="en">**Remove from this panel**</span>) tai vapauttaa järjestelmänvalvojan oikeudet ja poistaa sovelluksen ADB:llä:
+Android ei päivitä asennettua sovellusta APK:lla, joka on allekirjoitettu eri avaimella. Siirtyminen virallisen julkaisun, oman julkaisuavaimen ja debug-koonnin välillä edellyttää siksi sovelluksen poistamista ensin. Tee sitä ennen täydellinen salattu `.hpb`-varmuuskopio kohdassa **Asenna → Varmuuskopiointi ja palautus → Lataa varmuuskopio** (<span lang="en">**Install → Backup & restore → Download backup**</span>) ja tarkista, että tiedosto tallentui. Asennuksen poisto hävittää muuten profiilit, opitut tiedot ja historian.
+
+Version 1.1 kehitysversioissa Panel Assistant tarkistaa, miten paneeli sammuttaa näytön. Jos Panel Assistant tunnistaa menetelmän, se aktivoi paneelisovelluksen laitteen järjestelmänvalvojaksi vain, jos menetelmä voi käyttää Androidin näytön lukitusta edes varakeinona.
+
+Android estää sovelluksen poistamisen, kun sovellus toimii laitteen järjestelmänvalvojana. Vanhemmissa asennuksissa sovelluksella voi yhä olla nämä oikeudet, vaikka paneeli ei tarvitse niitä.
+
+Valitse Home Assistantissa **Määrittele → Poista tästä paneelista**. Jos haluat sen sijaan poistaa sovelluksen ADB:n kautta, poista ensin laitteen järjestelmänvalvojan oikeudet ensimmäisellä komennolla ja sitten sovellus toisella komennolla. Ohita ensimmäinen komento, jos sovellus ei toimi laitteen järjestelmänvalvojana.
 
 ```sh
 adb shell am broadcast --include-stopped-packages -n io.panelassistant.android/io.panelassistant.android.platform.ReleaseDeviceAdminReceiver
 adb shell pm uninstall io.panelassistant.android
 ```
 
-Jos `pm uninstall` palauttaa yhä `DELETE_FAILED_DEVICE_POLICY_MANAGER`, odota sekunti ja yritä uudelleen. Asenna toinen koontiversio ja palauta varmuuskopio kohdassa **Asenna → Varmuuskopiointi ja palautus → Palautus** (<span lang="en">**Install → Backup & restore → Restore**</span>). Katso [Päivitykset ja palautus](/fi/manage/updates-and-recovery/).
+Jos `pm uninstall` palauttaa virheen `DELETE_FAILED_DEVICE_POLICY_MANAGER`, suorita ensimmäinen komento, jos ohitit sen. Odota sekunti yleislähetyksen jälkeen ja yritä sitten komentoa `pm uninstall` uudelleen. Asenna toinen koontiversio ja palauta varmuuskopio kohdassa **Asenna → Varmuuskopiointi ja palautus → Palautus** (<span lang="en">**Install → Backup & restore → Restore**</span>). Katso [Päivitykset ja palautus](/fi/manage/updates-and-recovery/).
 
 Jos haluat allekirjoittaa omat koontiversiosi aina samalla avaimella, kopioi [`keystore.properties.example`](https://github.com/panel-assistant/android/blob/main/keystore.properties.example) tiedostoksi `keystore.properties` ja täytä kentät. Kun tiedosto on paikallaan, `assembleRelease` allekirjoittaa koonnin julkaisuavaimella. Jos haaran julkaisut tehdään GitHub Actionsissa tunnisteiden perusteella, anna sama avain sen sijaan repositorion salaisuuksina.
 

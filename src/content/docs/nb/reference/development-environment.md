@@ -78,14 +78,20 @@ JSON-filen utelater panelets URL og ID, Home Assistant-adressen og dashbordstien
 
 Du kan bygge og kjøre ha-paneld uten å konfigurere signering. En arbeidskopi uten signeringskonfigurasjon bruker `debug.keystore` fra repositoriet til feilsøkingsbygg. Hvis `keystore.properties` angir signering, bruker feilsøkingsbyggene den nøkkelen i stedet. Offisielle utgivelser er signert med prosjektets private utgivelsesnøkkel, som aldri ligger i repositoriet.
 
-Android nekter å oppdatere en installert app med en APK som er signert med en annen nøkkel. Skal du bytte mellom en offisiell utgivelse, din egen utgivelsesnøkkel og et feilsøkingsbygg, må du avinstallere først. Ta en fullstendig kryptert `.hpb`-sikkerhetskopi under **Installer** → **Sikkerhetskopi og gjenoppretting** (<span lang="en">**Install** → **Backup & restore**</span> i 1.0), og kontroller at filen er lagret. Ellers fjernes profiler, innlært tilstand og historikk ved avinstallering. Panel Assistant gir panelappen rollen som enhetsadministrator, og Android nekter å avinstallere en enhetsadministrator. Fjern derfor rollen først. Bruk enten valget **Fjern fra dette panelet** (<span lang="en">**Remove from this panel**</span> på engelsk) under **Konfigurer** i Home Assistant, eller fjern enhetsadministratorrollen og avinstaller via ADB:
+Android nekter å oppdatere en installert app med en APK som er signert med en annen nøkkel. Skal du bytte mellom en offisiell utgivelse, din egen utgivelsesnøkkel og et feilsøkingsbygg, må du avinstallere først. Ta en fullstendig kryptert `.hpb`-sikkerhetskopi under **Installer** → **Sikkerhetskopi og gjenoppretting** (<span lang="en">**Install** → **Backup & restore**</span> i 1.0), og kontroller at filen er lagret. Ellers fjernes profiler, innlært tilstand og historikk ved avinstallering.
+
+I utviklingsversjonene av 1.1 sjekker Panel Assistant hvordan panelet slår av skjermen. Hvis Panel Assistant kan identifisere metoden, aktiveres panelappen som enhetsadministrator bare hvis metoden kan bruke skjermlåsen i Android, også som reserveløsning.
+
+Android hindrer avinstallering så lenge appen er aktiv som enhetsadministrator. På eldre installasjoner kan appen fortsatt ha denne tilgangen selv om panelet ikke trenger den.
+
+Velg **Konfigurer → Fjern fra dette panelet** i Home Assistant. Hvis du heller vil avinstallere via ADB, kjører du den første kommandoen for å fjerne tilgangen som enhetsadministrator og deretter den andre for å avinstallere appen. Hopp over den første kommandoen hvis appen ikke er aktiv som enhetsadministrator.
 
 ```sh
 adb shell am broadcast --include-stopped-packages -n io.panelassistant.android/io.panelassistant.android.platform.ReleaseDeviceAdminReceiver
 adb shell pm uninstall io.panelassistant.android
 ```
 
-Hvis `pm uninstall` fortsatt svarer `DELETE_FAILED_DEVICE_POLICY_MANAGER`, venter du ett sekund og prøver på nytt. Installer det andre bygget og gjenopprett sikkerhetskopien under **Installer** → **Sikkerhetskopi og gjenoppretting** → **Gjenoppretting** (<span lang="en">**Install** → **Backup & restore** → **Restore**</span> i 1.0). Se [Oppdateringer og gjenoppretting](/nb/manage/updates-and-recovery/).
+Hvis `pm uninstall` returnerer `DELETE_FAILED_DEVICE_POLICY_MANAGER`, kjører du den første kommandoen hvis du hoppet over den. Vent ett sekund etter kringkastingen, og prøv deretter `pm uninstall` på nytt. Installer det andre bygget og gjenopprett sikkerhetskopien under **Installer** → **Sikkerhetskopi og gjenoppretting** → **Gjenoppretting** (<span lang="en">**Install** → **Backup & restore** → **Restore**</span> i 1.0). Se [Oppdateringer og gjenoppretting](/nb/manage/updates-and-recovery/).
 
 Hvis du vil signere dine egne bygg konsekvent, kopierer du [`keystore.properties.example`](https://github.com/panel-assistant/android/blob/main/keystore.properties.example) til `keystore.properties` og fyller den ut. Når filen finnes, signeres `assembleRelease` med utgivelsesnøkkelen. En egen variant av repositoriet som publiserer taggede utgivelser via GitHub Actions, leverer i stedet samme nøkkel som hemmeligheter i repositoriet.
 

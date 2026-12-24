@@ -76,14 +76,20 @@ JSON-filen udelader panelets URL og id, Home Assistants URL, betjeningspanelets 
 
 Du behøver ikke konfigurere signering for at bygge og køre ha-paneld. En lokal kopi uden signeringskonfiguration bruger den medfølgende `debug.keystore` til debug-builds. Hvis `keystore.properties` angiver en signeringskonfiguration, bruges den pågældende nøgle i stedet til debug-builds. Officielle udgivelser signeres med projektets private udgivelsesnøgle, som aldrig ligger i repositoryet.
 
-Android afviser en opdatering af en installeret app med en APK signeret med en anden nøgle. Når du skifter mellem en officiel udgivelse, en udgivelse signeret med din egen nøgle eller et debug-build, skal du derfor først afinstallere appen. Lav inden da en fuld krypteret `.hpb`-sikkerhedskopi under <span lang="en">**Install → Backup & restore → Download backup**</span> i den udgivne 1.0-app eller **Installér → Backup og gendannelse → Hent sikkerhedskopi** i udviklingsversionen 1.1, og kontrollér, at filen er gemt. Afinstallationen fjerner profiler, indlært tilstand og historik. Panel Assistant gør panelappen til enhedsadministrator, og Android afviser at afinstallere en enhedsadministrator, før rollen er fjernet. Åbn panelets integrationsindstillinger i Home Assistant, og vælg **Fjern fra dette panel** i udviklingsversion 1.1 af Panel Assistant (<span lang="en">**Remove from this panel**</span> i den udgivne integration 1.0.3). Du kan også fjerne enhedsadministratorrollen og afinstallere via ADB:
+Android afviser en opdatering af en installeret app med en APK signeret med en anden nøgle. Når du skifter mellem en officiel udgivelse, en udgivelse signeret med din egen nøgle eller et debug-build, skal du derfor først afinstallere appen. Lav inden da en fuld krypteret `.hpb`-sikkerhedskopi under <span lang="en">**Install → Backup & restore → Download backup**</span> i den udgivne 1.0-app eller **Installér → Backup og gendannelse → Hent sikkerhedskopi** i udviklingsversionen 1.1, og kontrollér, at filen er gemt. Afinstallationen fjerner profiler, indlært tilstand og historik.
+
+I udviklingsversionerne af 1.1 kontrollerer Panel Assistant, hvordan panelet slukker skærmen. Hvis Panel Assistant kan identificere metoden, aktiveres panelappen kun som enhedsadministrator, hvis metoden kan bruge Androids skærmlås, også som reserveløsning.
+
+Android blokerer afinstallation, mens appen er aktiv som enhedsadministrator. På ældre installationer kan appen stadig have denne adgang, selv om panelet ikke har brug for den.
+
+Vælg **Konfigurer → Fjern fra dette panel** i Home Assistant. Hvis du i stedet vil afinstallere via ADB, skal du køre den første kommando for at fjerne adgangen som enhedsadministrator og derefter den anden for at afinstallere appen. Spring den første kommando over, hvis appen ikke er aktiv som enhedsadministrator.
 
 ```sh
 adb shell am broadcast --include-stopped-packages -n io.panelassistant.android/io.panelassistant.android.platform.ReleaseDeviceAdminReceiver
 adb shell pm uninstall io.panelassistant.android
 ```
 
-Hvis `pm uninstall` stadig svarer `DELETE_FAILED_DEVICE_POLICY_MANAGER`, så vent et sekund, og kør kommandoen igen. Installér det andet build, og gendan sikkerhedskopien under <span lang="en">**Install → Backup & restore → Restore**</span> i 1.0 eller **Installér → Backup og gendannelse → Gendannelse** i 1.1-udviklingsversionen. Se [Opdateringer og gendannelse](/da/manage/updates-and-recovery/).
+Hvis `pm uninstall` returnerer `DELETE_FAILED_DEVICE_POLICY_MANAGER`, skal du køre den første kommando, hvis du sprang den over. Vent et sekund efter udsendelsen, og prøv derefter `pm uninstall` igen. Installér det andet build, og gendan sikkerhedskopien under <span lang="en">**Install → Backup & restore → Restore**</span> i 1.0 eller **Installér → Backup og gendannelse → Gendannelse** i 1.1-udviklingsversionen. Se [Opdateringer og gendannelse](/da/manage/updates-and-recovery/).
 
 Kopiér [`keystore.properties.example`](https://github.com/panel-assistant/android/blob/main/keystore.properties.example) til `keystore.properties`, og udfyld filen, hvis du vil signere dine builds med samme nøgle. Når filen findes, signerer `assembleRelease` buildet med udgivelsesnøglen. En fork, der offentliggør taggede udgivelser via GitHub Actions, angiver den samme nøgle som repository-hemmeligheder i stedet.
 

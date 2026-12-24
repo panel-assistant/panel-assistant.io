@@ -78,14 +78,20 @@ A JSON-ban nincs benne a panel címe és azonosítója, a Home Assistant URL-je,
 
 A ha-paneld fordításához és futtatásához nem kell aláírást beállítani. Aláírási beállítás nélkül a hibakereső buildhez a tárolóban lévő `debug.keystore` használatos. Ha a `keystore.properties` fájl aláírási konfigurációt ad meg, a hibakereső build az ott megadott kulcsot használja. A hivatalos kiadások a projekt privát kiadási kulcsával vannak aláírva. Ez a kulcs sosem található meg a tárolóban.
 
-Az Android nem frissít telepített alkalmazást más kulccsal aláírt APK-val. A hivatalos kiadás, a saját kiadási kulcs vagy egy hibakereső build közötti váltás előtt el kell távolítanod az alkalmazást. Előtte készíts teljes, titkosított `.hpb` mentést az <span lang="en">**Install → Backup & restore → Download backup**</span> útvonalon (az 1.1-es fejlesztői alkalmazásban **Telepítés → Biztonsági mentés és visszaállítás → Biztonsági mentés letöltése**), és ellenőrizd, hogy a fájl mentése sikerült. Eltávolításkor különben elvesznek a profilok, a megtanult állapot és az előzmények. A Panel Assistant eszközadminisztrátorrá teszi a panelalkalmazást. Az Android nem enged eltávolítani eszközadminisztrátort, ezért előbb vond vissza ezt a jogosultságot. A Home Assistantban a panel **Konfigurálás** műveleténél válaszd a <span lang="en">**Remove from this panel**</span> (az 1.1-es fejlesztői integrációban **Eltávolítás erről a panelről**) lehetőséget, vagy ADB-n keresztül szüntesd meg az eszközadminisztrátori jogosultságot és távolítsd el az alkalmazást:
+Az Android nem frissít telepített alkalmazást más kulccsal aláírt APK-val. A hivatalos kiadás, a saját kiadási kulcs vagy egy hibakereső build közötti váltás előtt el kell távolítanod az alkalmazást. Előtte készíts teljes, titkosított `.hpb` mentést az <span lang="en">**Install → Backup & restore → Download backup**</span> útvonalon (az 1.1-es fejlesztői alkalmazásban **Telepítés → Biztonsági mentés és visszaállítás → Biztonsági mentés letöltése**), és ellenőrizd, hogy a fájl mentése sikerült. Eltávolításkor különben elvesznek a profilok, a megtanult állapot és az előzmények.
+
+Az 1.1-es fejlesztői verziókban a Panel Assistant ellenőrzi, hogyan kapcsolja ki a panel a képernyőt. Ha azonosítani tudja a módszert, csak akkor aktiválja a panelalkalmazást eszközadminisztrátorként, ha a módszer használhatja az Android képernyőzárát, akár tartalék megoldásként is.
+
+Az Android nem engedi eltávolítani az alkalmazást, amíg az aktív eszközadminisztrátor. Régebbi telepítéseknél az alkalmazásnak akkor is megmaradhat ez a jogosultsága, ha a panelnek nincs rá szüksége.
+
+A Home Assistantban válaszd a **Konfigurálás → Eltávolítás erről a panelről** lehetőséget. Ha inkább ADB-n keresztül távolítanád el az alkalmazást, az első paranccsal vond vissza az eszközadminisztrátori jogosultságot, majd a másodikkal távolítsd el az alkalmazást. Hagyd ki az első parancsot, ha az alkalmazás nem aktív eszközadminisztrátor.
 
 ```sh
 adb shell am broadcast --include-stopped-packages -n io.panelassistant.android/io.panelassistant.android.platform.ReleaseDeviceAdminReceiver
 adb shell pm uninstall io.panelassistant.android
 ```
 
-Ha a `pm uninstall` továbbra is `DELETE_FAILED_DEVICE_POLICY_MANAGER` választ ad, várj egy másodpercet, majd futtasd újra. Telepítsd a másik buildet, majd állítsd vissza a mentést az <span lang="en">**Install → Backup & restore → Restore**</span> útvonalon (az 1.1-es fejlesztői alkalmazásban **Telepítés → Biztonsági mentés és visszaállítás → Visszaállítás**). Lásd a [Frissítés és helyreállítás](/hu/manage/updates-and-recovery/) útmutatót.
+Ha a `pm uninstall` a `DELETE_FAILED_DEVICE_POLICY_MANAGER` hibát adja vissza, futtasd az első parancsot, ha kihagytad. A körüzenet elküldése után várj egy másodpercet, majd próbáld újra a `pm uninstall` parancsot. Telepítsd a másik buildet, majd állítsd vissza a mentést az <span lang="en">**Install → Backup & restore → Restore**</span> útvonalon (az 1.1-es fejlesztői alkalmazásban **Telepítés → Biztonsági mentés és visszaállítás → Visszaállítás**). Lásd a [Frissítés és helyreállítás](/hu/manage/updates-and-recovery/) útmutatót.
 
 Saját buildjeid egységes aláírásához másold a [`keystore.properties.example`](https://github.com/panel-assistant/android/blob/main/keystore.properties.example) fájlt `keystore.properties` néven, és töltsd ki. Ha a fájl jelen van, az `assembleRelease` a kiadási kulccsal ír alá. Egy saját változat, amely címkézett kiadásokat tesz közzé a GitHub Actionsszel, ugyanezt a kulcsot tárolóhoz tartozó titkokként adja meg.
 

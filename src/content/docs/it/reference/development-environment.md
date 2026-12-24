@@ -68,14 +68,20 @@ Il JSON omette URL e ID del pannello, URL Home Assistant e percorso della planci
 
 Non serve configurare la firma per compilare ed eseguire ha-paneld. Un checkout senza configurazione della firma usa il `debug.keystore` incluso nel repository per le build di debug. Se `keystore.properties` fornisce una configurazione della firma, le build di debug usano invece quella chiave. Le versioni ufficiali sono firmate con la chiave di rilascio privata del progetto, che non è mai presente nel repository.
 
-Android rifiuta di aggiornare un'app installata con un APK firmato con una chiave diversa. Passare un pannello tra una versione ufficiale, la tua chiave di rilascio e una build di debug richiede quindi prima la disinstallazione. Prima di farlo, crea un backup `.hpb` completo e cifrato da **Installa → Backup** e verifica che il file sia stato salvato; altrimenti la disinstallazione rimuove profili, stato appreso e cronologia. Panel Assistant rende l'app del pannello un amministratore del dispositivo e Android rifiuta di disinstallare un amministratore del dispositivo, quindi prima revocagli quel ruolo. Rimuovi l'app con l'opzione **Rimuovi da questo pannello** del pannello, sotto **Configura** in Home Assistant, oppure revoca il ruolo di amministratore del dispositivo e disinstalla tramite ADB:
+Android rifiuta di aggiornare un'app installata con un APK firmato con una chiave diversa. Passare un pannello tra una versione ufficiale, la tua chiave di rilascio e una build di debug richiede quindi prima la disinstallazione. Prima di farlo, crea un backup `.hpb` completo e cifrato da **Installa → Backup** e verifica che il file sia stato salvato; altrimenti la disinstallazione rimuove profili, stato appreso e cronologia.
+
+Nelle build di sviluppo della versione 1.1, Panel Assistant verifica come il pannello spegne lo schermo. Se identifica il metodo, attiva l’app del pannello come amministratore del dispositivo solo se il metodo può usare il blocco schermo di Android, anche come soluzione di riserva.
+
+Android impedisce la disinstallazione finché l’app è attiva come amministratore del dispositivo. Nelle installazioni precedenti l’app può conservare questi diritti anche se il pannello non ne ha bisogno.
+
+In Home Assistant scegli **Configura → Rimuovi da questo pannello**. Se preferisci disinstallare tramite ADB, esegui il primo comando per revocare i diritti di amministratore del dispositivo e poi il secondo per disinstallare l’app. Salta il primo comando se l’app non è attiva come amministratore del dispositivo.
 
 ```sh
 adb shell am broadcast --include-stopped-packages -n io.panelassistant.android/io.panelassistant.android.platform.ReleaseDeviceAdminReceiver
 adb shell pm uninstall io.panelassistant.android
 ```
 
-Se `pm uninstall` risponde ancora `DELETE_FAILED_DEVICE_POLICY_MANAGER`, attendi un secondo e rieseguilo. Installa l'altra build, poi ripristina il backup da **Installa → Ripristino**. Vedi [Aggiornamenti e ripristino](/it/manage/updates-and-recovery/).
+Se `pm uninstall` restituisce `DELETE_FAILED_DEVICE_POLICY_MANAGER`, esegui il primo comando se lo hai saltato. Attendi un secondo dopo l’invio del broadcast, poi riprova con `pm uninstall`. Installa l'altra build, poi ripristina il backup da **Installa → Ripristino**. Vedi [Aggiornamenti e ripristino](/it/manage/updates-and-recovery/).
 
 Per firmare in modo coerente le tue build, copia [`keystore.properties.example`](https://github.com/panel-assistant/android/blob/main/keystore.properties.example) in `keystore.properties` e compilalo; con il file presente, `assembleRelease` è firmato per il rilascio. Un fork che pubblica versioni con tag tramite GitHub Actions fornisce invece la stessa chiave come segreti del repository.
 

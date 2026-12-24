@@ -68,14 +68,20 @@ De JSON laat paneel-URL en -ID, Home Assistant-URL en dashboardpad, entiteits-ID
 
 Je hoeft ondertekening niet in te stellen om ha-paneld te bouwen en uit te voeren. Een checkout zonder ondertekeningsconfiguratie gebruikt de meegeleverde `debug.keystore` voor debugbuilds. Levert `keystore.properties` een ondertekeningsconfiguratie, dan gebruiken debugbuilds die sleutel. Officiële releases worden ondertekend met de privésleutel voor releases van het project, die nooit in de repository staat.
 
-Android weigert een geïnstalleerde app bij te werken met een APK die met een andere sleutel is ondertekend. Wisselen tussen een officiële release, je eigen releasesleutel en een debugbuild vereist daarom eerst verwijderen. Maak daarvoor een volledige versleutelde `.hpb`-back-up via **Installeren → Back-up** en controleer of het bestand is opgeslagen; anders verwijdert het de profielen, geleerde toestand en geschiedenis. Panel Assistant maakt de paneel-app apparaatbeheerder, en Android weigert een apparaatbeheerder te verwijderen. Geef die bevoegdheid dus eerst vrij. Verwijder de app met de paneeloptie **Van dit paneel verwijderen**, onder **Configureren** in Home Assistant, of geef apparaatbeheer vrij en verwijder via ADB:
+Android weigert een geïnstalleerde app bij te werken met een APK die met een andere sleutel is ondertekend. Wisselen tussen een officiële release, je eigen releasesleutel en een debugbuild vereist daarom eerst verwijderen. Maak daarvoor een volledige versleutelde `.hpb`-back-up via **Installeren → Back-up** en controleer of het bestand is opgeslagen; anders verwijdert het de profielen, geleerde toestand en geschiedenis.
+
+In de ontwikkelversies van 1.1 controleert Panel Assistant hoe het paneel het scherm uitschakelt. Als Panel Assistant de methode kan bepalen, wordt de paneel-app alleen als apparaatbeheerder geactiveerd als die methode de schermvergrendeling van Android kan gebruiken, ook als terugvaloptie.
+
+Android blokkeert de verwijdering zolang de app actief is als apparaatbeheerder. Bij oudere installaties kan de app die rechten nog hebben, ook als het paneel ze niet nodig heeft.
+
+Kies in Home Assistant **Configureren → Van dit paneel verwijderen**. Als je de app liever via ADB verwijdert, trek je met de eerste opdracht de rechten als apparaatbeheerder in en verwijder je de app met de tweede. Sla de eerste opdracht over als de app geen actieve apparaatbeheerder is.
 
 ```sh
 adb shell am broadcast --include-stopped-packages -n io.panelassistant.android/io.panelassistant.android.platform.ReleaseDeviceAdminReceiver
 adb shell pm uninstall io.panelassistant.android
 ```
 
-Antwoordt `pm uninstall` nog steeds met `DELETE_FAILED_DEVICE_POLICY_MANAGER`, wacht dan een seconde en voer het opnieuw uit. Installeer de andere build en herstel daarna de back-up via **Installeren → Herstellen**. Zie [Updates en herstel](/nl/manage/updates-and-recovery/).
+Als `pm uninstall` de fout `DELETE_FAILED_DEVICE_POLICY_MANAGER` geeft, voer je de eerste opdracht uit als je die hebt overgeslagen. Wacht na de broadcast één seconde en probeer dan `pm uninstall` opnieuw. Installeer de andere build en herstel daarna de back-up via **Installeren → Herstellen**. Zie [Updates en herstel](/nl/manage/updates-and-recovery/).
 
 Om je eigen builds consequent te ondertekenen, kopieer je [`keystore.properties.example`](https://github.com/panel-assistant/android/blob/main/keystore.properties.example) naar `keystore.properties` en vul je het in; als het bestand aanwezig is, wordt `assembleRelease` met de releasesleutel ondertekend. Een fork die getagde releases via GitHub Actions publiceert, levert dezelfde sleutel in plaats daarvan als repositorysecrets aan.
 

@@ -111,9 +111,9 @@ Używaj zabezpieczonego działania **Spróbuj ponownie** w istniejącej naprawie
 
 ## Dokończ konfigurację panelu
 
-**Co to oznacza.** Podczas instalacji lub aktualizacji nie ukończono ostatniego kroku konfiguracji. Ten krok pozwala aplikacji Panel Assistant blokować ekran z uprawnieniami administratora urządzenia, ustawia ją jako ekran główny, jeśli zażądano tego podczas konfiguracji panelu, oraz stosuje ustawienia właściwe dla danego modelu.
+**Co to oznacza.** Podczas instalacji lub aktualizacji nie ukończono ostatniego kroku konfiguracji. Ten krok stosuje ustawienia właściwe dla modelu panelu i ustawia Panel Assistant jako ekran główny, jeśli tego zażądano. Może też nadać aplikacji panelu uprawnienia administratora urządzenia, aby mogła blokować ekran.
 
-**Dlaczego.** Panel Assistant potrzebuje aktualnej odpowiedzi od właściwego panelu. Konfiguracja na samym panelu musi być ukończona, a połączenie musi umożliwiać dokończenie tego kroku. Naprawa znika, gdy Android potwierdzi uprawnienia administratora urządzenia, a panel potwierdzi, że żądanie ustawienia ekranu głównego nie oczekuje już na realizację. Jeśli po zatwierdzeniu naprawa wyświetli **Wynik kontroli**, znajdziesz tam informację, która kontrola przerwała tę próbę.
+**Dlaczego.** Panel Assistant potrzebuje aktualnej odpowiedzi od właściwego panelu. Konfiguracja na samym panelu musi być ukończona, a połączenie musi umożliwiać dokończenie tego kroku. Naprawa znika, gdy kontrole konfiguracji zakończą się pomyślnie, a panel potwierdzi, że żądanie ustawienia ekranu głównego nie oczekuje już na realizację. Jeśli podczas konfiguracji pojawi się żądanie uprawnień administratora urządzenia, Android musi potwierdzić ich przyznanie. Jeśli po zatwierdzeniu naprawa wyświetli **Wynik kontroli**, znajdziesz tam informację, która kontrola przerwała tę próbę.
 
 **Jak naprawić.** Upewnij się, że panel jest włączony i połączony. W razie potrzeby dokończ konfigurację w kreatorze panelu i poczekaj na zakończenie trwającej na nim instalacji lub aktualizacji. Otwórz naprawę, wybierz **Dokończ konfigurację teraz**, jeśli ta opcja jest dostępna, i kliknij **Zatwierdź**. Jeśli na panelu pojawi się prośba o zatwierdzenie Home Assistant, potwierdź ją. Jeśli kontrola nadal kończy się niepowodzeniem, usuń zgłoszoną przyczynę przed ponowną próbą.
 

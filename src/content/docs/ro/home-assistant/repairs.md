@@ -117,9 +117,9 @@ Denumirile localizate ale opțiunilor Panel Assistant de mai jos se referă la v
 
 ## Finalizează configurarea
 
-**Ce înseamnă.** Ultimul pas al configurării a rămas neterminat după instalare sau actualizare. Acesta îi permite aplicației Panel Assistant să blocheze ecranul ca administrator al dispozitivului, rezolvă orice solicitare făcută la configurarea panoului ca Panel Assistant să preia ecranul de pornire și aplică setările pentru modelul panoului.
+**Ce înseamnă.** Ultimul pas al configurării a rămas neterminat după instalare sau actualizare. Acest pas aplică setările pentru modelul panoului și setează Panel Assistant ca ecran de pornire dacă s-a solicitat acest lucru. Tot în acest pas, aplicația panoului poate primi drepturi de administrator al dispozitivului pentru a bloca ecranul.
 
-**De ce apare.** Panel Assistant are nevoie de un răspuns recent de la panoul corect, cu configurarea locală terminată și o conexiune care îi permite să finalizeze operațiunea. Remedierea se închide după ce Android confirmă accesul de administrator al dispozitivului, iar panoul confirmă că solicitarea privind ecranul de pornire nu mai este în așteptare. Dacă după trimitere remedierea afișează **What the check found** (**Rezultatul verificării**), acolo apare verificarea care a oprit încercarea.
+**De ce apare.** Panel Assistant are nevoie de un răspuns recent de la panoul corect, cu configurarea locală terminată și o conexiune care îi permite să finalizeze operațiunea. Remedierea se închide după ce verificările de configurare au trecut cu succes, iar panoul confirmă că solicitarea privind ecranul de pornire nu mai este în așteptare. Dacă la configurare se solicită drepturi de administrator al dispozitivului, Android trebuie să le confirme. Dacă după trimitere remedierea afișează **What the check found** (**Rezultatul verificării**), acolo apare verificarea care a oprit încercarea.
 
 **Cum rezolvi.** Asigură-te că panoul este pornit și conectat, termină configurarea ghidată dacă este nevoie și așteaptă să se termine orice instalare sau actualizare pe acel panou. Deschide remedierea, alege **Finish the setup now** (Finalizează configurarea acum) dacă apare și apasă **Submit** (Trimite). Autorizează Home Assistant pe panou dacă ți se cere. Dacă verificarea eșuează în continuare, rezolvă cauza afișată înainte să încerci din nou.
 
