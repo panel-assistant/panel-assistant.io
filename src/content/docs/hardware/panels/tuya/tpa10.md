@@ -31,7 +31,7 @@ sidebar:
 
 No vendor firmware release notes were found for this panel. The hardware and full Panel Assistant support were verified on a rooted Android 11 unit running `2.6.8-beta.33`. The newer firmware observations below come from owner reports.
 
-A roomy **10.1 in 1920×1200** rk3566 panel with a single front RGB LED, a monochrome button backlight, a rich sensor set (time-of-flight proximity, temperature and humidity, ambient light), a camera and five physical buttons. It has no Zigbee, NFC or IR.
+A roomy **10.1 in 1920×1200** rk3566 panel with a single front RGB LED, a monochrome button backlight, a rich sensor set (time-of-flight proximity, temperature and humidity, ambient light), a camera and five physical buttons. It has no NFC or IR.
 
 ## Also sold as
 
@@ -40,19 +40,21 @@ Tuya TPA10, TPA10, TPA10-M2 (M2A, M2E, M2U, M2X), TPA10 Control Panel MAX, Contr
 A supplier lists the TPA10-M2E and TPA10-M2U as compatible with building intercoms. An owner reports that their bundled video intercom stops working after a firmware change or reset. [Supplier listing](https://www.tuyaexpo.com/store/zh/product/Paiyao8dgfls2/1141007), [owner report](https://github.com/seaky/nspanel_pro_tools_apk/issues/123#issuecomment-3950120695).
 
 :::tip
-Check the firmware first. The USB diagnostics app enabled ADB access on the tested `userdebug` build. The LED and room temperature and humidity sensors need the **`hapaneld-helper` root helper daemon**. Writing the front LED's `custom_animation` can **reboot the panel**. The tested stock WebView is too old for a current Home Assistant dashboard. See [Firmware and root access](#firmware-and-root-access) and [WebView: update this first](#webview-update-this-first).
+Check the firmware first. The USB diagnostics app enabled ADB access on the tested `userdebug` build. The LED needs the **`hapaneld-helper` root helper daemon**, and so do the room temperature and humidity sensors before panel app 1.1. Writing the front LED's `custom_animation` can **reboot the panel**.
+
+The tested stock WebView is too old for a current Home Assistant dashboard. See [Firmware and root access](#firmware-and-root-access) and [WebView: update this first](#webview-update-this-first).
 :::
 
-|          |                                                                                                                                                                                                    |
-| -------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| SoC      | Rockchip **rk3566**                                                                                                                                                                                |
-| Display  | **1920×1200** (16:10 landscape), about 10.1 in, **about 226 physical ppi**, 56 Hz. Android factory base logical density **240 dpi** (commonly overridden for dashboard sizing; 212 is recommended) |
-| Android  | 11 (API 30)                                                                                                                                                                                        |
-| Audio    | Built-in **microphones** and **speaker**; works with the [voice assistant](/manage/voice-assistant/). The orange switch mutes the microphones                                                      |
-| ABI      | armeabi-v7a (32-bit userspace)                                                                                                                                                                     |
-| Radios   | Wi-Fi, Bluetooth and BLE, plus a vendor `com.smartos.xinch.platform.ethernet` feature (wired, PoE). **No Zigbee, NFC, IR or cellular.**                                                            |
-| Root     | Depends on firmware. The `su` shell and root helper were verified on `2.6.8-beta.33`. See [Firmware and root access](#firmware-and-root-access).                                                   |
-| Released | About August 2023 (est.); FCC ID 2A789-TPA10, listed as "Control Panel MAX," was granted around 22 August 2023 ([FCC ID 2A789-TPA10 grant record](https://fccid.io/2A789-TPA10))                   |
+|          |                                                                                                                                                                                                                                                                                                    |
+| -------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| SoC      | Rockchip **rk3566**                                                                                                                                                                                                                                                                                |
+| Display  | **1920×1200** (16:10 landscape), about 10.1 in, **about 226 physical ppi**, 56 Hz. Android factory base logical density **240 dpi** (commonly overridden for dashboard sizing; 212 is recommended)                                                                                                 |
+| Android  | 11 (API 30)                                                                                                                                                                                                                                                                                        |
+| Audio    | Built-in **microphones** and **speaker**; works with the [voice assistant](/manage/voice-assistant/). The orange switch mutes the microphones                                                                                                                                                      |
+| ABI      | armeabi-v7a (32-bit userspace)                                                                                                                                                                                                                                                                     |
+| Radios   | Wi-Fi, Bluetooth and BLE, plus a vendor `com.smartos.xinch.platform.ethernet` feature (wired, PoE). An owner reports [Zigbee on a MOES TPA10-M2E](https://github.com/seaky/nspanel_pro_tools_apk/issues/123#issuecomment-2691226695); Panel Assistant does not use it. **No NFC, IR or cellular.** |
+| Root     | Depends on firmware. The `su` shell and root helper were verified on `2.6.8-beta.33`. See [Firmware and root access](#firmware-and-root-access).                                                                                                                                                   |
+| Released | About August 2023 (est.); FCC ID 2A789-TPA10, listed as "Control Panel MAX," was granted around 22 August 2023 ([FCC ID 2A789-TPA10 grant record](https://fccid.io/2A789-TPA10))                                                                                                                   |
 
 :::tip
 Changing firmware on a button-less panel? Read [Firmware backup and restore](/hardware/guides/firmware-backup-and-restore/) first. The TPA10 (rk3566, Android 11, 7.28 GB eMMC `mmcblk2`) supports software Loader entry via `adb reboot loader`, hardware Loader entry by holding the **bottom-right physical button** while connecting **USB-C power only** (detached from the wall backplate; an under-powered USB port can drop into Maskrom with a blank screen), and Android Recovery by holding that same **bottom-right physical button** while powering on from the **wall backplate**. Do not rely on the recessed [pin-hole button](#buttons), never erase `vendor_storage` (stores `tuya.uuid`, `tuya.key`, `tuya.fwkey` and `tuya.cmiit`), and never cross-flash mismatched `boot`/`dtbo`/`vbmeta` sets across hardware revisions.
@@ -73,9 +75,9 @@ If your TPA10 is on `2.8.x` and you rely on root, the helper or a replacement We
 
 ### Using Panel Assistant without root
 
-On firmware that allows APK installation, Panel Assistant can use Android's proximity and ambient light sensors, ordinary screen brightness with the **Modify system settings** grant, and the four side keys and Back action with Accessibility enabled. Camera and microphone access use Android permissions. The dashboard still needs a compatible WebView. These are the app's Android routes. Availability on the reported production builds depends on what that firmware exposes and which permissions it lets you grant.
+On firmware that allows APK installation, Panel Assistant can use Android's proximity and ambient light sensors, its temperature and humidity sensors (from panel app 1.1), ordinary screen brightness with the **Modify system settings** grant, and the four side keys and Back action with Accessibility enabled. Camera and microphone access use Android permissions. The dashboard still needs a compatible WebView. These are the app's Android routes. Availability on the reported production builds depends on what that firmware exposes and which permissions it lets you grant.
 
-The TPA10 profile uses the root helper for the RGB LED, button backlight, room temperature and humidity readings, the orange switch's Home Assistant event and full backlight power-off. The orange switch still physically mutes the microphones. When the app has neither direct `su` nor a running helper, the Dashboard shows **Root (su)** as unavailable directly, **Helper daemon** as needed but stopped, and **Screen on/off** as **DIM ONLY**. Dimming still requires the Android permission shown separately under **Screen brightness**.
+The TPA10 profile uses the root helper for the RGB LED, button backlight, the orange switch's Home Assistant event and full backlight power-off. It also uses the helper first for room temperature and humidity, but from panel app 1.1 it can read them from Android's own sensors when the helper is not running. The orange switch still physically mutes the microphones. When the app has neither direct `su` nor a running helper, the Dashboard shows **Root (su)** as unavailable directly, **Helper daemon** as needed but stopped, and **Screen on/off** as **DIM ONLY**. Dimming still requires the Android permission shown separately under **Screen brightness**.
 
 ## Gaining adb and root access
 
@@ -124,7 +126,7 @@ The panel must be on Wi-Fi for the network route. From then on, `adb connect <pa
 :::
 
 :::danger
-Disable the vendor `com.smartos.xinch.*` packages only as the **very last step**, after confirming adb is solid _and_ you have a replacement for the hardware buttons. Disabling the hardware or settings apps before adb is reliable can lock you out. The panel app's remote navigation actions (Back, Home) and its button backlight and LED entities replace the vendor app's functions.
+Disable the vendor `com.smartos.xinch.*` packages only as the **very last step**, after confirming adb is solid _and_ you have a replacement for the hardware buttons. Disabling the hardware or settings apps before adb is reliable can lock you out. The panel app's remote navigation actions (**Back** and **Dashboard**) and its button backlight and LED entities replace the vendor app's functions.
 :::
 
 :::note
@@ -201,10 +203,10 @@ adb -s $IP reboot
 **If anything goes wrong**, revert with the backups from step 1: copy `/data/local/tmp/webview.bak` back over `/product/app/webview/webview.apk` and `/data/local/tmp/packages.xml.bak` back over `/data/system/packages.xml` (with the same `chown`, `chmod` and `restorecon`), then reboot.
 
 :::danger
-**The reported WebView version is wrong after this method, so do not trust it.** `Settings, WebView` and `adb shell dumpsys webviewupdate` still show **`83.0.4103.120`**, because a sideloaded SystemWebView **stamps the OEM stock `versionName` and `versionCode`** to clear the panel's minimum-version gate and get selected. The _actual_ engine is 150. Verify it by:
+**The reported WebView version can be wrong after this method, so do not rely on it alone.** `Settings, WebView` and `adb shell dumpsys webviewupdate` may show **`150.0.7871.63`**, or may still show the stock **`83.0.4103.120`** although the engine is 150. Both have been seen on a panel after a successful swap. Check the engine itself by:
 
 - **User-Agent:** open any "what's my user agent" page on the panel; the UA contains `Chrome/150.0.7871.63`.
-- **The panel app:** the panel's status page and `/diag`, using its reported HTTP port (8888 by default) show `engine Chromium 150.0.7871.63`, because they read the UA, not the stamped package version.
+- **The panel app:** the panel's status page and `/diag`, using its reported HTTP port (8888 by default) show the result under **System WebView**. This is `com.android.webview 150.0.7871.63` when Android reports the new version, or `Chromium 150.0.7871.63 rendering engine` when Android still reports the old one.
 
 A plain adb sideload does **not** work on this signature-locked panel. Cromite 147 remains in the mirror as a fallback, using the same procedure with a different APK.
 :::
@@ -219,7 +221,7 @@ The front RGB LED is a **single** LED (`avsux_info` reports `led type:[single] n
 Writing `custom_animation` to `avsux_select` has been observed to **reboot the panel**. Use `avsux_animation` for colour, and treat `avsux_select` and `custom_animation` as read-only unless testing.
 :::
 
-There is **no app-accessible `/dev` node** for the LED (compare the [WF1589T](/hardware/panels/electron/wf1589t/)'s `/dev/ledjni`), and the sysfs attributes are `system:system`, so an `untrusted_app` cannot write them. The panel app therefore uses a small **root helper daemon** (`/system/bin/hapaneld-helper`, running as root on a Unix socket); `SocketLedController` is the client. See the [helper documentation](https://github.com/panel-assistant/android/blob/main/helper/README.md).
+There is **no app-accessible `/dev` node** for the LED (compare the [WF1589T](/hardware/panels/electron/wf1589t/)'s `/dev/ledjni`), and the sysfs attributes are `system:system`, so an `untrusted_app` cannot write them. The panel app therefore uses a small **root helper daemon** (`/data/local/hapaneld-helper`, running as root on a Unix socket); `SocketLedController` is the client. See the [helper documentation](https://github.com/panel-assistant/android/blob/main/helper/README.md).
 
 #### `avs-pwm-led` sysfs attributes
 
@@ -237,7 +239,7 @@ There is **no app-accessible `/dev` node** for the LED (compare the [WF1589T](/h
 
 ## Sensors
 
-Proximity and ambient light are app-direct through `SensorManager`. Temperature and humidity are root-only (input subsystem and I²C) and need the helper daemon.
+Proximity and ambient light are app-direct through `SensorManager`. Temperature and humidity come from the helper daemon where it is running, which needs root. From panel app 1.1, the app reads them through `SensorManager` when the helper is absent, so they can also work without root.
 
 :::tip
 The CHT8305 makes this panel a usable **room temperature and humidity sensor** for Home Assistant. The helper daemon reads it with its `CHT8305` verb, an `EVIOCGABS` point read of the driver's `ABS_THROTTLE` input axis that matches the `temperature` and `humidity` input devices by name. The panel app offers **Room temperature** and **Room humidity** sensors in Home Assistant. Reporting is enabled by default; the controls are in Configure, Sensors, in the Advanced view. An advanced **Room temperature offset** setting, or the profile's `sensors.room_temp_offset_c`, corrects for the panel's own warmth.
@@ -247,11 +249,11 @@ The TPA10's time-of-flight sensor means proximity is genuinely distance-based, b
 
 ### Sensor chips and access paths
 
-| Sensor                     | Chip                                                                          | Access                                                                                                                            |
-| -------------------------- | ----------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
-| Proximity (time of flight) | Vishay **VI5300** (i2c-3 `0x6c`, `proximity_vi5300`, 30 ms poll)              | Android `SensorManager` `TYPE_PROXIMITY`, no root. The raw distance in mm on the driver's I²C node (`…/i2c-3/3-006c`) needs root. |
-| Temperature and humidity   | **CHT8305** (`temperature_cht8305` at 3-0040, `humidity_cht8305` at 3-0040-1) | **Not** in `SensorManager`; reports through the **input subsystem** on I²C, root only.                                            |
-| Ambient light              | **CG5256** (`light_cg5256`)                                                   | Android `SensorManager` light sensor, no root.                                                                                    |
+| Sensor                     | Chip                                                                          | Access                                                                                                                                                                                                |
+| -------------------------- | ----------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Proximity (time of flight) | Evisionics **VI5300** (i2c-3 `0x6c`, `proximity_vi5300`, 30 ms poll)          | Android `SensorManager` `TYPE_PROXIMITY`, no root. The raw distance in mm on the driver's I²C node (`…/i2c-3/3-006c`) needs root.                                                                     |
+| Temperature and humidity   | **CHT8305** (`temperature_cht8305` at 3-0040, `humidity_cht8305` at 3-0040-1) | Android `SensorManager`, no root; the panel app uses this from version 1.1 when the helper daemon is absent. The helper reads the same chip through the **input subsystem** on I²C, which needs root. |
+| Ambient light              | **CG5256** (`light_cg5256`)                                                   | Android `SensorManager` light sensor, no root.                                                                                                                                                        |
 
 ## Buttons
 
@@ -287,7 +289,9 @@ Treat the vendor's `media_codecs_performance.xml` figures as boilerplate, not me
 
 A panel showing camera cards is not idle. On a measured dashboard the panel app held two live `OMX.rk.video_decoder.avc` instances, so an encode session competes with existing decode work on the same Rockchip VPU.
 
-The panel app can serve this camera as a feature that is **off by default**. The **Camera** switch on the Camera card in Configure turns it on, with **Resolution**, **Frame rate** and **Bitrate** defaults (720p, 15 fps, 2000 kbps) and an **Exposure** bias. It serves an H.264 stream at `rtsp://<panel>:8554/live`, with room audio where microphone access is available and permitted. Home Assistant obtains still images through the panel's camera entity from that stream. Whenever the camera is open, the panel shows a red indicator that page content cannot cover. See the [control reference](/reference/api/) for the camera entity.
+The panel app can serve this camera as a feature that is **off by default**. The **Camera** switch on the Camera card in Configure turns it on, with **Resolution**, **Frame rate** and **Bitrate** defaults (720p, 15 fps, 2000 kbps) and an **Exposure** bias. It serves an H.264 stream at `rtsp://<panel>:8554/live`, with room audio where microphone access is available and permitted. Home Assistant obtains still images through the panel's camera entity from that stream. See the [control reference](/reference/api/) for the camera entity.
+
+When the camera opens, a red light that page content cannot cover flashes about once a second at the top of the screen. If the camera stays open, the flashes become dimmer and less frequent over a few minutes, down to about one a minute, so seeing no light at a given moment does not mean the camera is closed. While the screen is off, the RGB LED lights red instead, and the camera stops if the LED cannot be lit.
 
 :::caution
 Do not put a Home Assistant camera card for **this** panel on **this** panel's own dashboard. The panel would decode its own encode in a loop, on the same video engine, for no benefit.
@@ -301,5 +305,5 @@ Camera GalaxyCore **GC05A2 / GC5035**; audio codec **ES7202** (a capture ADC; cl
 
 - **LED and button backlight:** root only (`system:system` sysfs), through `hapaneld-helper`.
 - **Proximity and ambient light:** app-direct (`SensorManager`).
-- **Temperature, humidity:** root only (input subsystem and I²C), through the helper daemon.
+- **Temperature, humidity:** through the helper daemon where it is running (root); from panel app 1.1, app-direct (`SensorManager`) when it is absent.
 - **Buttons:** the four side buttons are app-direct (KeyEvents through accessibility); the fifth orange button is an `EV_SW` switch read through the `hapaneld-helper` evdev watch; the pin-hole button is not an input.
