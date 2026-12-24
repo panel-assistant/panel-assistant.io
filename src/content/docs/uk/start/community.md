@@ -14,4 +14,4 @@ sourceCommit: a6e17b469e044c9ae7e6bd6de31c8d0b08550738
 
 ## Чат
 
-Щоб швидко щось запитати чи поговорити, приєднуйтеся до [сервера Discord](https://panel-assistant.io/go/discord). Щоб поставити докладніше запитання чи поділитися ідеєю, створіть тему в [GitHub Discussions](https://github.com/panel-assistant/android/discussions).
+Щоб швидко щось запитати чи поговорити, приєднуйтеся до [сервера Discord](https://panel-assistant.io/go/discord). Щоб поставити докладніше запитання чи поділитися ідеєю, створіть тему в [GitHub Discussions](https://github.com/panel-assistant/ha-integration/discussions).

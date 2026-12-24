@@ -13,4 +13,4 @@ Comunique problemas com o Panel Assistant no [sistema de gestão de ocorrências
 
 ## Conversa
 
-Para fazer uma pergunta rápida ou conversar, junte-se ao [servidor no Discord](https://panel-assistant.io/go/discord). Para uma pergunta mais longa ou uma ideia, abra um tópico nas [GitHub Discussions](https://github.com/panel-assistant/android/discussions).
+Para fazer uma pergunta rápida ou conversar, junte-se ao [servidor no Discord](https://panel-assistant.io/go/discord). Para uma pergunta mais longa ou uma ideia, abra um tópico nas [GitHub Discussions](https://github.com/panel-assistant/ha-integration/discussions).

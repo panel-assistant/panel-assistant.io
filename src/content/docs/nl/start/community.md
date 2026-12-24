@@ -14,4 +14,4 @@ Meld een probleem met Panel Assistant in de [issue tracker](https://panel-assist
 
 ## Chat
 
-Kom naar de [Discord-server](https://panel-assistant.io/go/discord) voor een snelle vraag of een praatje. Start voor een langere vraag of een idee een onderwerp in de [GitHub Discussions](https://github.com/panel-assistant/android/discussions).
+Kom naar de [Discord-server](https://panel-assistant.io/go/discord) voor een snelle vraag of een praatje. Start voor een langere vraag of een idee een onderwerp in de [GitHub Discussions](https://github.com/panel-assistant/ha-integration/discussions).

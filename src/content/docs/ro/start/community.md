@@ -13,4 +13,4 @@ Raportează problemele cu Panel Assistant în [sistemul de urmărire a problemel
 
 ## Chat
 
-Pentru o întrebare rapidă sau pentru a sta de vorbă, intră pe [serverul de Discord](https://panel-assistant.io/go/discord). Pentru o întrebare mai lungă sau o idee, deschide un subiect în [GitHub Discussions](https://github.com/panel-assistant/android/discussions).
+Pentru o întrebare rapidă sau pentru a sta de vorbă, intră pe [serverul de Discord](https://panel-assistant.io/go/discord). Pentru o întrebare mai lungă sau o idee, deschide un subiect în [GitHub Discussions](https://github.com/panel-assistant/ha-integration/discussions).
