@@ -25,6 +25,8 @@ The USB installer is started from Home Assistant by an administrator: go to **Se
 4. For a new installation, confirm before the app is copied or installed. If the exact selected build is already installed, Continue finishes its setup. If another build of the app is already installed, the installer reconnects it to Panel Assistant by enabling network ADB when needed; it does not install an update.
 5. Keep the cable connected and the installer window open until it reports that installation is complete. The installer can open the panel’s setup wizard when the computer is on the same network. If the installer asks you to finish on the panel’s screen or says the panel is signed in to another Home Assistant, follow the instructions it shows.
 
+If the panel is not in your browser's list, check that USB debugging is on, then try another cable: some cables power the panel but carry no data. On Windows, a missing USB driver can also keep the panel off the list; Mac and Linux computers do not normally need one.
+
 If the cable comes out part way, plug it back in and wait for the panel to start. If the error message asks you to retry, press **Try again** and then **Find my panel**. If the installer window was closed, reopen it from Home Assistant in the same browser and choose the same version. The USB installer can resume saved progress for the same panel and release if its checks pass. Follow the on-screen instructions if it stops.
 
 ## Afterwards
