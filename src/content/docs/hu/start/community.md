@@ -13,4 +13,4 @@ Ha hibát vagy más problémát tapasztal a Panel Assistant használata közben,
 
 ## Csevegés
 
-Ha rövid kérdése van, vagy beszélgetni szeretne, csatlakozzon a [Discord-szerverhez](https://panel-assistant.io/go/discord). Hosszabb kérdéssel vagy ötlettel nyisson témát a [GitHub Discussions](https://github.com/panel-assistant/android/discussions) felületén.
+Ha rövid kérdése van, vagy beszélgetni szeretne, csatlakozzon a [Discord-szerverhez](https://panel-assistant.io/go/discord). Hosszabb kérdéssel vagy ötlettel nyisson témát a [GitHub Discussions](https://github.com/panel-assistant/ha-integration/discussions) felületén.

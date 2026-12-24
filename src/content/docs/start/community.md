@@ -13,4 +13,4 @@ Report a problem with Panel Assistant in the [issue tracker](https://panel-assis
 
 ## Chat
 
-For a quick question or a conversation, join the [Discord server](https://panel-assistant.io/go/discord). For a longer question or an idea, start a thread in [GitHub Discussions](https://github.com/panel-assistant/android/discussions).
+For a quick question or a conversation, join the [Discord server](https://panel-assistant.io/go/discord). For a longer question or an idea, start a thread in [GitHub Discussions](https://github.com/panel-assistant/ha-integration/discussions).
