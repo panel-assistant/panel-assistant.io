@@ -68,14 +68,20 @@ Das JSON lässt URL und ID des Panels, Home Assistant-URL und Dashboardpfad, Ent
 
 Du musst keine Signierung konfigurieren, um ha-paneld zu bauen und auszuführen. Ein Checkout ohne Signierungskonfiguration verwendet für Debug-Builds den eingecheckten `debug.keystore`. Wenn `keystore.properties` eine Signierungskonfiguration bereitstellt, verwenden Debug-Builds stattdessen diesen Schlüssel. Offizielle Veröffentlichungen werden mit dem privaten Release-Schlüssel des Projekts signiert, der sich niemals im Repository befindet.
 
-Android verweigert das Aktualisieren einer installierten App mit einem APK, das mit einem anderen Schlüssel signiert ist. Ein Wechsel zwischen offizieller Veröffentlichung, eigenem Release-Schlüssel und Debug-Build erfordert daher zuerst eine Deinstallation. Erstelle vorher unter **Installation → Sicherung** eine vollständige verschlüsselte `.hpb`-Sicherung und prüfe, ob die Datei gespeichert wurde. Andernfalls entfernt die Deinstallation Profile, erlernten Zustand und Verlauf. Panel Assistant macht die Panel-App zum Geräteadministrator, und Android verweigert die Deinstallation eines Geräteadministrators. Gib diese Rolle daher zuerst frei. Entferne die App entweder über die Option **Von diesem Panel entfernen** unter **Konfigurieren** in Home Assistant oder gib die Geräteadministratorrolle frei und deinstalliere über ADB:
+Android verweigert das Aktualisieren einer installierten App mit einem APK, das mit einem anderen Schlüssel signiert ist. Ein Wechsel zwischen offizieller Veröffentlichung, eigenem Release-Schlüssel und Debug-Build erfordert daher zuerst eine Deinstallation. Erstelle vorher unter **Installation → Sicherung** eine vollständige verschlüsselte `.hpb`-Sicherung und prüfe, ob die Datei gespeichert wurde. Andernfalls entfernt die Deinstallation Profile, erlernten Zustand und Verlauf.
+
+In den Entwicklungsversionen von 1.1 prüft Panel Assistant, wie das Panel den Bildschirm ausschaltet. Kann Panel Assistant das Verfahren bestimmen, aktiviert er die Panel-App nur dann als Geräteadministrator, wenn das Verfahren die Android-Bildschirmsperre nutzen kann, auch als Ausweichlösung.
+
+Android verhindert die Deinstallation, solange die App als Geräteadministrator aktiv ist. Bei älteren Installationen kann die App diese Rechte noch haben, auch wenn das Panel sie nicht benötigt.
+
+Wähle in Home Assistant **Konfigurieren → Von diesem Panel entfernen**. Wenn du stattdessen über ADB deinstallierst, entziehe der App mit dem ersten Befehl die Geräteadministratorrechte und deinstalliere sie dann mit dem zweiten. Überspringe den ersten Befehl, wenn die App kein aktiver Geräteadministrator ist.
 
 ```sh
 adb shell am broadcast --include-stopped-packages -n io.panelassistant.android/io.panelassistant.android.platform.ReleaseDeviceAdminReceiver
 adb shell pm uninstall io.panelassistant.android
 ```
 
-Wenn `pm uninstall` weiterhin `DELETE_FAILED_DEVICE_POLICY_MANAGER` meldet, warte eine Sekunde und führe den Befehl erneut aus. Installiere den anderen Build und stelle die Sicherung anschließend über **Installation → Wiederherstellen** wieder her. Siehe [Updates und Wiederherstellung](/de/manage/updates-and-recovery/).
+Gibt `pm uninstall` den Fehler `DELETE_FAILED_DEVICE_POLICY_MANAGER` zurück, hole den ersten Befehl nach, falls du ihn übersprungen hast. Warte nach dem Broadcast eine Sekunde und versuche es dann erneut mit `pm uninstall`. Installiere den anderen Build und stelle die Sicherung anschließend über **Installation → Wiederherstellen** wieder her. Siehe [Updates und Wiederherstellung](/de/manage/updates-and-recovery/).
 
 Um eigene Builds einheitlich zu signieren, kopiere [`keystore.properties.example`](https://github.com/panel-assistant/android/blob/main/keystore.properties.example) nach `keystore.properties` und fülle die Datei aus. Wenn sie vorhanden ist, wird `assembleRelease` mit dem Release-Schlüssel signiert. Ein Fork, der getaggte Veröffentlichungen über GitHub Actions bereitstellt, hinterlegt denselben Schlüssel stattdessen als Repository-Secrets.
 

@@ -68,14 +68,20 @@ Le JSON omet URL et identifiant du panneau, URL Home Assistant et chemin du tabl
 
 Vous n’avez pas besoin de configurer la signature pour compiler et exécuter ha-paneld. Un dépôt sans configuration de signature utilise le `debug.keystore` versionné pour les compilations de débogage. Si `keystore.properties` fournit une configuration de signature, les compilations de débogage utilisent cette clé à la place. Les versions officielles sont signées avec la clé de publication privée du projet, qui ne figure jamais dans le dépôt.
 
-Android refuse de mettre à jour une application installée avec un APK signé par une autre clé. Passer un panneau d’une version officielle à votre propre clé de publication ou à une compilation de débogage nécessite donc une désinstallation préalable. Avant cela, créez une sauvegarde chiffrée complète `.hpb` depuis **Installer → Sauvegarde** et vérifiez que le fichier a été enregistré ; sinon, la désinstallation supprime profils, état appris et historique. Panel Assistant fait de l’application du panneau un administrateur de l’appareil, et Android refuse de désinstaller un administrateur : libérez donc d’abord ce rôle. Retirez l’application avec l’option **Retirer de ce panneau**, sous **Configurer** dans Home Assistant, ou libérez le rôle d’administrateur et désinstallez via ADB :
+Android refuse de mettre à jour une application installée avec un APK signé par une autre clé. Passer un panneau d’une version officielle à votre propre clé de publication ou à une compilation de débogage nécessite donc une désinstallation préalable. Avant cela, créez une sauvegarde chiffrée complète `.hpb` depuis **Installer → Sauvegarde** et vérifiez que le fichier a été enregistré ; sinon, la désinstallation supprime profils, état appris et historique.
+
+Dans les versions de développement de la branche 1.1, Panel Assistant vérifie comment le panneau éteint l’écran. S’il identifie la méthode, il n’active l’application du panneau comme administrateur de l’appareil que si cette méthode peut utiliser le verrouillage d’écran d’Android, même en dernier recours.
+
+Android empêche la désinstallation tant que l’application est active en tant qu’administrateur de l’appareil. Sur les installations plus anciennes, elle peut conserver ces droits même si le panneau n’en a pas besoin.
+
+Dans Home Assistant, choisissez **Configurer → Retirer de ce panneau**. Si vous préférez désinstaller l’application via ADB, exécutez la première commande pour révoquer les droits d’administrateur de l’appareil, puis la seconde pour désinstaller l’application. Ignorez la première commande si l’application n’est pas active en tant qu’administrateur de l’appareil.
 
 ```sh
 adb shell am broadcast --include-stopped-packages -n io.panelassistant.android/io.panelassistant.android.platform.ReleaseDeviceAdminReceiver
 adb shell pm uninstall io.panelassistant.android
 ```
 
-Si `pm uninstall` répond encore `DELETE_FAILED_DEVICE_POLICY_MANAGER`, attendez une seconde et relancez-le. Installez l’autre compilation, puis restaurez la sauvegarde depuis **Installer → Restaurer**. Voir [Mises à jour et récupération](/fr/manage/updates-and-recovery/).
+Si `pm uninstall` renvoie `DELETE_FAILED_DEVICE_POLICY_MANAGER`, exécutez la première commande si vous l’avez ignorée. Attendez une seconde après la diffusion, puis réessayez `pm uninstall`. Installez l’autre compilation, puis restaurez la sauvegarde depuis **Installer → Restaurer**. Voir [Mises à jour et récupération](/fr/manage/updates-and-recovery/).
 
 Pour signer systématiquement vos propres compilations avec la même clé, copiez [`keystore.properties.example`](https://github.com/panel-assistant/android/blob/main/keystore.properties.example) vers `keystore.properties` et renseignez-le ; lorsque ce fichier est présent, `assembleRelease` utilise la signature de publication. Un fork qui publie des versions balisées via GitHub Actions fournit plutôt cette même clé sous forme de secrets du dépôt.
 

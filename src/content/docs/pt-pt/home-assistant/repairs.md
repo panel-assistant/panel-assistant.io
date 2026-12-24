@@ -115,9 +115,9 @@ Só depois de verificar o relatório e o painel use a opção **Tentar novamente
 
 ## Concluir a configuração
 
-**O que significa:** Uma instalação ou atualização deixou por concluir o último passo da configuração. Este passo permite ao Panel Assistant bloquear o ecrã como administrador do dispositivo, conclui um eventual pedido da configuração do painel para que o Panel Assistant seja o ecrã inicial e aplica as definições para o modelo do painel.
+**O que significa:** Uma instalação ou atualização deixou por concluir o último passo da configuração. Este passo aplica as definições para o modelo do painel e define o Panel Assistant como ecrã inicial se tal tiver sido solicitado. Pode também conceder à aplicação do painel acesso de administrador do dispositivo para bloquear o ecrã.
 
-**Porque acontece:** O Panel Assistant precisa de uma resposta atual do painel certo, com a configuração do próprio painel concluída e uma ligação que permita terminar o processo. Encerra a Reparação depois de o Android confirmar o acesso de administrador do dispositivo e de o painel confirmar que já não há um pedido pendente para o ecrã inicial. Se, após o envio, a Reparação apresentar **Resultado da verificação**, essa secção indica a verificação que impediu esta tentativa de avançar.
+**Porque acontece:** O Panel Assistant precisa de uma resposta atual do painel certo, com a configuração do próprio painel concluída e uma ligação que permita terminar o processo. O Panel Assistant encerra a Reparação quando as verificações de configuração forem bem-sucedidas e o painel confirmar que já não há um pedido pendente para o ecrã inicial. Se a configuração solicitar acesso de administrador do dispositivo, o Android tem de o confirmar. Se, após o envio, a Reparação apresentar **Resultado da verificação**, essa secção indica a verificação que impediu esta tentativa de avançar.
 
 **Como resolver:** Confirme que o painel está ligado e tem ligação. Se for preciso, termine o assistente de configuração do painel e aguarde que qualquer instalação ou atualização nesse painel termine. Abra a Reparação, escolha **Concluir a configuração agora** se a opção estiver disponível e selecione **Enviar**. Se o painel pedir, autorize o Home Assistant. Se a verificação voltar a falhar, resolva o motivo indicado antes de tentar novamente.
 

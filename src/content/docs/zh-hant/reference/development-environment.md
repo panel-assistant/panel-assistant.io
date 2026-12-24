@@ -80,14 +80,20 @@ JSON 不包含面板網址或 ID、Home Assistant 網址或儀表板路徑、實
 
 建置和執行 ha-paneld 無須另外設定簽署。若本機儲存庫沒有簽署設定，偵錯建置會使用儲存庫內的 `debug.keystore`。若在 `keystore.properties` 提供簽署設定，偵錯建置就會改用指定的金鑰。官方發行版使用專案的私有發行金鑰簽署，該金鑰不在儲存庫中。
 
-Android 會拒絕使用不同金鑰簽署的 APK 更新已安裝的應用程式。在官方發行版、自行簽署的發行版與偵錯建置之間切換時，必須先解除安裝。操作前，請在**安裝** → **備份與還原**（1.0 版為 <span lang="en">**Install → Backup & restore**</span>）建立完整的加密 `.hpb` 備份，並確認檔案已儲存。直接解除安裝會移除設定檔、已學習的狀態與歷史記錄。Panel Assistant 會將面板應用程式設為裝置管理員，Android 不會解除安裝具有該身分的應用程式，因此須先解除裝置管理員權限。可在 Home Assistant 的**設定**中，使用面板的**從這台面板移除**選項（1.0 版整合顯示 <span lang="en">**Remove from this panel**</span>）移除應用程式，或透過 ADB 解除裝置管理員權限再解除安裝：
+Android 會拒絕使用不同金鑰簽署的 APK 更新已安裝的應用程式。在官方發行版、自行簽署的發行版與偵錯建置之間切換時，必須先解除安裝。操作前，請在**安裝** → **備份與還原**（1.0 版為 <span lang="en">**Install → Backup & restore**</span>）建立完整的加密 `.hpb` 備份，並確認檔案已儲存。直接解除安裝會移除設定檔、已學習的狀態與歷史記錄。
+
+在 1.1 開發版中，Panel Assistant 會檢查面板關閉螢幕的方式。如果能辨識該方式，Panel Assistant 只會在該方式可使用 Android 螢幕鎖定功能時，將面板應用程式啟用為裝置管理員，即使鎖定螢幕只是備用方式。
+
+只要應用程式仍是已啟用的裝置管理員，Android 就會阻止解除安裝。較早安裝的應用程式即使在面板不需要這項權限時，也可能仍保有這項權限。
+
+在 Home Assistant 中選取**設定 → 從這台面板移除**。如果你想改用 ADB 解除安裝，請先執行第一個指令來解除裝置管理員權限，再執行第二個指令來解除安裝應用程式。如果應用程式並未啟用為裝置管理員，請略過第一個指令。
 
 ```sh
 adb shell am broadcast --include-stopped-packages -n io.panelassistant.android/io.panelassistant.android.platform.ReleaseDeviceAdminReceiver
 adb shell pm uninstall io.panelassistant.android
 ```
 
-如果 `pm uninstall` 仍然回覆 `DELETE_FAILED_DEVICE_POLICY_MANAGER`，請等一秒再執行一次。安裝另一個建置版本後，從**安裝**中的**還原**（1.0 版為 <span lang="en">**Install**</span> 下的 <span lang="en">**Restore**</span>）還原備份。詳見[更新與復原](/zh-hant/manage/updates-and-recovery/)。
+如果 `pm uninstall` 傳回 `DELETE_FAILED_DEVICE_POLICY_MANAGER`，而你先前略過了第一個指令，請執行第一個指令。送出廣播後等一秒，再重試 `pm uninstall`。安裝另一個建置版本後，從**安裝**中的**還原**（1.0 版為 <span lang="en">**Install**</span> 下的 <span lang="en">**Restore**</span>）還原備份。詳見[更新與復原](/zh-hant/manage/updates-and-recovery/)。
 
 若要用同一把金鑰簽署自己的建置版本，請將 [`keystore.properties.example`](https://github.com/panel-assistant/android/blob/main/keystore.properties.example) 複製為 `keystore.properties` 並填寫內容。檔案存在時，`assembleRelease` 會使用發行金鑰簽署建置。若分支透過 GitHub Actions 發佈以標籤標記的版本，則會以儲存庫的機密變數提供同一把金鑰。
 

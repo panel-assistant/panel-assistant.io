@@ -115,9 +115,9 @@ Valitse korjausilmoituksen **Yritä uudelleen** (**Try again**) vasta, kun olet 
 
 ## Viimeistele käyttöönotto
 
-**Mitä tämä tarkoittaa?** Asennus tai päivitys jätti käyttöönoton viimeisen vaiheen kesken. Vaihe antaa Panel Assistantille oikeuden lukita näyttö laitteen järjestelmänvalvojana, käsittelee paneelin käyttöönotossa mahdollisesti tehdyn pyynnön käyttää Panel Assistantia aloitusnäyttönä ja ottaa käyttöön paneelimallin asetukset.
+**Mitä tämä tarkoittaa?** Asennus tai päivitys jätti käyttöönoton viimeisen vaiheen kesken. Vaihe ottaa käyttöön paneelimallin asetukset ja asettaa Panel Assistantin aloitusnäytöksi, jos sitä on pyydetty. Se voi myös antaa paneelisovellukselle laitteen järjestelmänvalvojan oikeudet näytön lukitsemista varten.
 
-**Miksi näin käy?** Panel Assistant tarvitsee oikealta paneelilta tuoreen vastauksen, paneelin oman käyttöönoton pitää olla valmis ja yhteyden on sallittava vaiheen viimeistely. Ilmoitus poistuu, kun Android vahvistaa laitteen järjestelmänvalvojan oikeuden ja paneeli vahvistaa, ettei sen aloitusnäyttöpyyntö enää odota käsittelyä. Jos lähettämisen jälkeen näkyy **Tarkistuksen tulos** (**What the check found**), kohdassa kerrotaan, mikä tarkistus pysäytti yrityksen.
+**Miksi näin käy?** Panel Assistant tarvitsee oikealta paneelilta tuoreen vastauksen, paneelin oman käyttöönoton pitää olla valmis ja yhteyden on sallittava vaiheen viimeistely. Ilmoitus poistuu, kun käyttöönoton tarkistukset on läpäisty ja paneeli vahvistaa, ettei sen aloitusnäyttöpyyntö enää odota käsittelyä. Jos käyttöönotossa pyydetään laitteen järjestelmänvalvojan oikeuksia, Androidin on vahvistettava ne. Jos lähettämisen jälkeen näkyy **Tarkistuksen tulos** (**What the check found**), kohdassa kerrotaan, mikä tarkistus pysäytti yrityksen.
 
 **Miten korjaan ongelman?** Varmista, että paneeli on päällä ja yhteydessä. Suorita tarvittaessa sen ohjattu käyttöönotto loppuun ja odota, että paneelilla käynnissä oleva asennus tai päivitys valmistuu. Avaa korjausilmoitus, valitse **Viimeistele käyttöönotto nyt** (**Finish the setup now**), jos valinta näkyy, ja valitse **Lähetä**. Hyväksy Home Assistant paneelissa, jos hyväksyntää pyydetään. Jos tarkistus epäonnistuu edelleen, korjaa ilmoitettu syy ennen uutta yritystä.
 

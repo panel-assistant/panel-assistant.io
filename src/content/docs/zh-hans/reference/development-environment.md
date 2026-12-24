@@ -68,14 +68,20 @@ JSON 不包含面板 URL 和 ID、Home Assistant URL 和仪表盘路径、实体
 
 构建和运行 ha-paneld 无需配置签名。未配置签名的检出副本使用仓库中提交的 `debug.keystore` 签署调试构建。如果 `keystore.properties` 提供签名配置，调试构建则改用该密钥。官方发布版本使用项目私有的发布密钥签名，该密钥从不存放在仓库中。
 
-Android 拒绝使用签名密钥不同的 APK 更新已安装应用。因此，在官方发布版本、您自己的发布密钥和调试构建之间切换时，需要先卸载。在操作之前，请从 **安装 → 备份** 创建完整的加密 `.hpb` 备份，并确认文件已保存；否则卸载会删除配置文件、已学习的状态和历史记录。Panel Assistant 会将面板应用设为设备管理员，而 Android 拒绝卸载设备管理员，因此请先解除该权限。可以在 Home Assistant 的 **配置** 中，使用面板的 **从此面板移除** 选项移除应用，也可以通过 ADB 解除设备管理员权限并卸载：
+Android 拒绝使用签名密钥不同的 APK 更新已安装应用。因此，在官方发布版本、您自己的发布密钥和调试构建之间切换时，需要先卸载。在操作之前，请从 **安装 → 备份** 创建完整的加密 `.hpb` 备份，并确认文件已保存；否则卸载会删除配置文件、已学习的状态和历史记录。
+
+在 1.1 开发版中，Panel Assistant 会检查面板关闭屏幕的方式。如果能识别该方式，Panel Assistant 只会在该方式可以使用 Android 锁屏功能时将面板应用激活为设备管理员，即使锁屏只是一种备用方式。
+
+只要应用仍是处于激活状态的设备管理员，Android 就会阻止卸载。较早安装的应用可能仍有此权限，即使面板已不需要它。
+
+在 Home Assistant 中选择 **配置 → 从此面板移除**。如果您想改用 ADB 卸载，请先运行第一条命令解除设备管理员权限，再运行第二条命令卸载应用。如果应用未激活为设备管理员，请跳过第一条命令。
 
 ```sh
 adb shell am broadcast --include-stopped-packages -n io.panelassistant.android/io.panelassistant.android.platform.ReleaseDeviceAdminReceiver
 adb shell pm uninstall io.panelassistant.android
 ```
 
-如果 `pm uninstall` 仍返回 `DELETE_FAILED_DEVICE_POLICY_MANAGER`，请等待一秒后再运行一次。安装另一个构建版本，然后从 **安装 → 恢复** 恢复备份。参阅[更新与恢复](/zh-hans/manage/updates-and-recovery/)。
+如果 `pm uninstall` 返回 `DELETE_FAILED_DEVICE_POLICY_MANAGER`，而您之前跳过了第一条命令，请补运行第一条命令。发送广播后等待一秒，再重试 `pm uninstall`。安装另一个构建版本，然后从 **安装 → 恢复** 恢复备份。参阅[更新与恢复](/zh-hans/manage/updates-and-recovery/)。
 
 要一致地签署自己的构建，请将 [`keystore.properties.example`](https://github.com/panel-assistant/android/blob/main/keystore.properties.example) 复制为 `keystore.properties` 并填写内容；存在此文件时，`assembleRelease` 会使用发布密钥签名。通过 GitHub Actions 发布带标签版本的 fork 项目则应以仓库机密提供同一密钥。
 
