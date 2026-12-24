@@ -70,11 +70,20 @@ A local import makes the wake word available for selection. To use it, tick it u
 
 **With the 1.1 integration and compatible panel apps.** In the Panel Assistant sidebar, open **All panels → Settings** and find the **Voice assistant** card. Expand its advanced settings. Under **Add a wake word**, choose **Import a trained wake word…**, press **Add**, then select the `.json` and `.tflite` files together. This route derives the ID from the `.json` filename. Give the two files the same stem if you also use the panel-local route.
 
-Panel Assistant checks the upload and stores the shared copy in Home Assistant. It sends the model to compatible microphone panels that follow the shared voice settings as they connect. Each panel checks the model with its own engine. It also selects the wake word centrally if there is room among the selected words. Check that it is selected under **Wake words** and choose its pipeline in the same card. If Panel Assistant already keeps different files under that ID, import the pair with a new `.json` filename, then untick the old wake word to try the new one. Remove the old one only when the new one works, because removing it takes it off every panel.
+Panel Assistant checks the upload and stores the shared copy in Home Assistant. It sends the model to compatible microphone panels that follow the shared voice settings as they connect. Each panel checks the model with its own engine. It also selects the wake word centrally if there is room among the selected words. Check that it is selected under **Wake words** and choose its pipeline in the same card. If Panel Assistant already keeps different files under that ID, follow [replacing a shared wake word](#replacing-a-shared-wake-word).
 
 **With the panel app and integration at 1.0.7.** An import made directly on a panel stays on that panel. To share one, select a panel in the Panel Assistant sidebar and use **Configure** there. After that panel validates the model, Panel Assistant keeps a shared copy and sends it to other compatible microphone panels. A newer sidebar import under the same ID can replace a previously shared copy. Select the wake word and pipeline separately on each panel to use it.
 
 If Panel Assistant finds a different model under the shared ID and does not recognise it as an earlier shared copy, it leaves that model in place and raises [Wake word kept](/home-assistant/repairs/#wake-word-kept). If the panel rejects the model during installation, look for [Wake word refused](/home-assistant/repairs/#wake-word-refused) and read the reason. A missing connection or unsupported install command may only produce a warning.
+
+### Replacing a shared wake word
+
+Use these steps in Panel Assistant 1.1 to put a corrected or retrained model in place of a wake word that your panels share.
+
+1. Give the `.json` file a new name. The wake word's ID comes from that name, so renaming only the `.tflite` file is not enough.
+2. Open **All panels → Settings**, then import both files in the advanced settings of the **Voice assistant** card.
+3. Both wake words can show the same name, with the old one above the new one. Give the new one the same choice under **Starts**, then untick the old one.
+4. When the new one works on your panels, select **Remove** for the old one, which removes it from every panel. If it does not work, tick the old one again and set its choice under **Starts** again.
 
 ## Testing and tuning
 

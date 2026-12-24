@@ -415,11 +415,18 @@ test('the old-app Repair warns about lost Settings access before the home screen
 });
 
 test('a shared wake word is removed only after its replacement works', () => {
-  const body = content('/home-assistant/repairs/');
+  const repairs = content('/home-assistant/repairs/');
+  const guide = content('/manage/custom-wake-words/');
+  const section = (body, id) => body.split(`id="${id}"`)[1].split(/<h[23]/)[0];
   for (const id of ['wake-word-kept', 'wake-word-refused']) {
-    const section = plain(body.split(`id="${id}"`)[1].split('<h2')[0]);
-    assert.match(section, /import.*Starts.*untick the old one.*works on.*Remove.*tick the old/, id);
+    const repair = section(repairs, id);
+    assert.ok(repair.includes('/manage/custom-wake-words/#replacing-a-shared-wake-word'), id);
+    assert.doesNotMatch(plain(repair), /select Remove/, id);
   }
+  assert.match(
+    plain(section(guide, 'replacing-a-shared-wake-word')),
+    /import both files.*Starts.*untick the old one.*works on.*Remove.*tick the old one again/,
+  );
   assert.doesNotMatch(text('/manage/custom-wake-words/'), /remove the shared wake word first/);
 });
 
