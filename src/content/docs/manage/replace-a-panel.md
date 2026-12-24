@@ -24,7 +24,7 @@ Open the old panel's device page in Home Assistant and write down:
 - any entities you renamed, hid or turned on, relays you show as a light, lock or fan, and helpers such as statistics
 - every automation, script and scene the page lists, because the list goes when you delete the panel
 
-Note how most of the IDs start: with the area (`sensor.hallway_wall_panel_temperature`) or with the panel's name (`sensor.wall_panel_temperature`). Many panels have both kinds.
+Note how most of the IDs start: with the area (`sensor.hallway_wall_panel_temperature`) or with the panel's name (`sensor.wall_panel_temperature`). A panel you set up before Panel Assistant 1.0 can have both kinds.
 
 ## 3. Save its last backup
 
