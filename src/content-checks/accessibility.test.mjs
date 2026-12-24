@@ -21,7 +21,7 @@ const PAGES = [
   '/install/supported-panels/',
   '/manage/troubleshooting/',
   '/hardware/',
-  '/hardware/panels/sonoff-nspanel-pro/',
+  '/hardware/panels/sonoff/nspanel-pro-86p/',
   '/reference/api/',
   '/reference/settings/',
 ];
@@ -93,6 +93,11 @@ async function failures(path, theme, prepare) {
 
 for (const path of PAGES) {
   test(`${path} meets WCAG 2.2 AA in light and dark`, { timeout: 60_000 }, async () => {
+    const html = await (await fetch(origin + path)).text();
+    assert.ok(
+      !html.includes('http-equiv="refresh"'),
+      `${path} redirects; list the page it leads to`,
+    );
     const [light, dark] = await Promise.all(['light', 'dark'].map((t) => failures(path, t)));
     assert.deepEqual({ light, dark }, { light: [], dark: [] });
   });
