@@ -77,10 +77,11 @@ const messages = {
         <p class="status" role="status" aria-live="polite"></p>
       </form>
     </details>
-    <p class="note autoload" role="status">
+    <p class="note autoload">
       <button type="button" class="stop-autoload">
         {t('comments.stop_autoload')}
       </button>
+      <span role="status"></span>
     </p>
   </div>
 </section>
@@ -135,7 +136,8 @@ const messages = {
     });
     stop.addEventListener('click', () => {
       remember(false);
-      stop.parentElement!.textContent = text.stopped;
+      stop.nextElementSibling!.textContent = text.stopped;
+      stop.remove();
     });
 
     if (remembered()) {
