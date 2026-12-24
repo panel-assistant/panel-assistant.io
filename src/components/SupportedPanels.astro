@@ -353,11 +353,13 @@ const {
     font-size: var(--sl-text-xs);
     color: var(--sl-color-gray-3);
   }
-  /* The evidence list opens across the card, so it cannot run off a narrow screen. */
+  /* The evidence list opens across the card, so it cannot run off a narrow screen. As tall as the
+     row, so the pointer still reaches the list when the label beside the bar wraps. */
   .evidence :global(.confidence-wrap) {
     position: static;
     z-index: 1;
     flex: 1;
+    align-self: stretch;
   }
   .evidence :global(.confidence) {
     width: 100%;
@@ -427,11 +429,15 @@ const {
     max-width: 24rem;
     min-height: 2.75rem;
     padding: 0.5rem 0.75rem;
-    border: 1px solid var(--sl-color-gray-4);
+    border: 1px solid var(--sl-color-gray-3);
     border-radius: 0.5rem;
     background: var(--sl-color-bg);
     color: var(--sl-color-white);
     font: inherit;
+  }
+  .find input::placeholder {
+    color: var(--sl-color-gray-3);
+    opacity: 1;
   }
   .find input:focus-visible {
     outline: 2px solid var(--sl-color-accent);

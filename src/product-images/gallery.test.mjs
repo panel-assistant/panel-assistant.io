@@ -34,7 +34,7 @@ test('hero opens the selected gallery position without changing image order or c
   const gallery = renderGallery(model);
   assert.ok(gallery.indexOf(front.thumb) < gallery.indexOf(rear.thumb));
   assert.match(gallery, /data-full-photo="https:\/\/assets.example\/rear-large.webp"/);
-  assert.match(gallery, /<dialog class="photo-viewer">/);
+  assert.match(gallery, /<dialog class="photo-viewer" aria-label="[^"]+">/);
   assert.match(gallery, /data-photo-credit="0" data-active>Front photographer/);
   assert.match(gallery, /data-photo-credit="1">Rear photographer/);
   assert.match(gallery, /href="https:\/\/vendor.example\/rear"/);

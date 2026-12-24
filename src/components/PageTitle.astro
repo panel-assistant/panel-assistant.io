@@ -129,6 +129,7 @@ const brands = new Set(names.map((n: { brand: string }) => n.brand)).size;
 )}
 {identity && (
   <div
+    lang="en"
     data-panel-images="hero"
     data-panel-model={identity.id}
     data-panel-locale={identity.locale}
@@ -157,6 +158,7 @@ const brands = new Set(names.map((n: { brand: string }) => n.brand)).size;
 {isPanel && entry.data.ownerReports && <OwnerReports reports={entry.data.ownerReports} />}
 {identity && (
   <div
+    lang="en"
     data-panel-images="gallery"
     data-panel-model={identity.id}
     data-panel-locale={identity.locale}

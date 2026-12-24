@@ -78,7 +78,7 @@ export function renderGallery(model) {
     photos.length > 1
       ? `<button type="button" class="photo-viewer-nav photo-viewer-${direction}" data-${direction}-photo aria-label="${label}">${glyph}</button>`
       : '';
-  return `<figure class="hardware-photos not-content"><ul>${thumbnails}</ul></figure><dialog class="photo-viewer"><button type="button" class="photo-viewer-close" data-close-photo aria-label="Close">✕</button>${navigation('prev', 'Previous photo', '‹')}<img class="photo-viewer-img" alt=""><p class="photo-viewer-caption"></p><div class="photo-viewer-credits">${credits}</div>${navigation('next', 'Next photo', '›')}</dialog>`;
+  return `<figure class="hardware-photos not-content"><ul>${thumbnails}</ul></figure><dialog class="photo-viewer" aria-label="Photo viewer"><button type="button" class="photo-viewer-close" data-close-photo aria-label="Close">✕</button>${navigation('prev', 'Previous photo', '‹')}<img class="photo-viewer-img" alt=""><p class="photo-viewer-caption" role="status"></p><div class="photo-viewer-credits">${credits}</div>${navigation('next', 'Next photo', '›')}</dialog>`;
 }
 
 // A small square picture: the model's icon for this background, else its hero, else its first

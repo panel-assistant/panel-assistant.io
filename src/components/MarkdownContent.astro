@@ -10,3 +10,15 @@ const fallback =
 ---
 
 <Default>{fallback === undefined ? <slot /> : <Fragment set:html={fallback} />}</Default>
+
+<script>
+  // A table too wide for its column scrolls by itself, and Safari only lets the keyboard reach a
+  // scrolling element that has a tabindex. Zooming can make a table too wide after the page loads.
+  const watch = new ResizeObserver((entries) => {
+    for (const { target } of entries) {
+      if (target.scrollWidth > target.clientWidth) target.setAttribute('tabindex', '0');
+      else target.removeAttribute('tabindex');
+    }
+  });
+  document.querySelectorAll('.sl-markdown-content table').forEach((table) => watch.observe(table));
+</script>

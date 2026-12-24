@@ -102,6 +102,10 @@ const { current } = Astro.props;
   .frontend-floor {
     overflow-x: auto;
   }
+  /* The focusable region scrolls, not the table inside it. */
+  .frontend-floor table {
+    display: table;
+  }
   .frontend-floor th[scope='row'] {
     white-space: nowrap;
   }
