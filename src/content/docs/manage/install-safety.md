@@ -21,9 +21,13 @@ When Home Assistant cannot tell how far an install got, it stops rather than gue
 
 ## Backed up before app updates
 
-Before updating the panel app from Home Assistant, Panel Assistant verifies a backup of the panel's settings. In Panel Assistant 1.0.3, it keeps up to five backups per panel. In Panel Assistant 1.1, it keeps backups by age and also retains up to five of the most recent pre-update snapshots per panel. After the app update, it checks that the panel came back healthy.
+Before updating the panel app from Home Assistant, Panel Assistant tries to make and check a backup of the panel's settings. If that backup fails, Panel Assistant 1.0 stops the update. Panel Assistant 1.1 stops if the panel stays busy, but in most other cases it goes ahead without a fresh backup and shows a **Pre-update backup failed** notification in Home Assistant. To be certain you have a backup, make one yourself before you start the update.
 
-Before a change you are unsure about, and always before removing the app or clearing its data, make a full backup yourself: on the panel's web interface, open **Install**, then **Backup**, and check that the downloaded backup is not empty. A passphrase creates an encrypted `.hpb` file. If you explicitly choose an unencrypted backup, you get a `.zip` file. The backup carries settings, durable panel state and the profile catalogue. If **Include Home Assistant Companion login** is available and checked, it also includes that login. Both formats can contain credentials, so store the backup securely. The learned entity catalogue and the proximity and ambient histories are learned again rather than restored. Restore it from **Install**, then **Restore**, on the same page.
+Panel Assistant 1.0 keeps up to five backups per panel. Panel Assistant 1.1 keeps backups by age and also retains up to five of the most recent pre-update snapshots per panel. After the app update, Panel Assistant checks that the panel came back healthy.
+
+Before a change you are unsure about, and always before removing the app or clearing its data, make a full backup yourself: choose the panel in the Panel Assistant sidebar in Home Assistant, open **Install**, choose **Download backup** under **Backup & restore**, and check that the downloaded backup is not empty. A passphrase creates an encrypted `.hpb` file. If you explicitly choose an unencrypted backup, you get a `.zip` file.
+
+The backup carries settings, durable panel state and the profile catalogue. If **Include Home Assistant Companion login** is available and checked, it also includes that login. Both formats can contain credentials, so store the backup securely. The learned entity catalogue and the proximity and ambient histories are learned again rather than restored. Restore it from **Install**, then **Restore**, on the same page.
 
 ## What Panel Assistant leaves alone
 
