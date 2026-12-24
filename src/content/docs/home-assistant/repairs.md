@@ -50,6 +50,7 @@ Use the existing Repair’s guarded **Try again** only after checking its report
 - [Installer failure: ADB authorization](#installer-failure-adb-authorization)
 - [Adb update authorization](#adb-update-authorization)
 - [Home Assistant certificate](#home-assistant-certificate)
+- [Panel storage low](#panel-storage-low)
 - [Another Home Assistant](#another-home-assistant)
 
 ## Remove Panel Assistant from &lt;panel&gt;
@@ -378,6 +379,14 @@ panel_assistant:
 ```
 
 Panel Assistant uses TCP port 8124 on Home Assistant’s detected private address. Home Assistant keeps its current HTTP port and existing clients and configured panels keep their URLs. A compatible new panel can receive the HTTPS address and certificate during setup. Complete sign-in on the panel so it can use the delivered certificate.
+
+## Panel storage low
+
+**What it means:** The panel still works, but its next app update may not fit. From 1.1.0-rc2, Panel Assistant does not send an update the panel has no room for, and automatic updates wait until there is room.
+
+**Why it happens:** Installing an update needs free space for several copies of the app at once, and Android keeps some storage for itself. On Android 11, earlier versions of the app could also leave the old copy taking up space after each update until the panel restarted. Version 1.1.0-rc2 stops that, but the update that installs it can leave one last copy behind.
+
+**How to fix it:** Restart the panel, and unlock it if it asks. If the Repair is still there ten minutes later, remove apps you do not use in the panel’s Android settings. Keep Panel Assistant and its data on the panel: clearing the app’s data removes its settings and pairing. The Repair clears by itself once there is enough room.
 
 ## Another Home Assistant
 
