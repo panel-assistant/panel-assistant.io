@@ -152,7 +152,7 @@ If the Repair offers **Stop asking**, choose it to clear the Repair and leave th
 
 **Why it happens:** The installed model has a different SHA-256 from the shared model and is not a previous shared copy. Panel Assistant preserves an independently imported model instead of overwriting it.
 
-**How to fix it:** Open this panel in Panel Assistant, Configure, Wake words. If you want the shared model there, import its matching .json manifest and .tflite model on this panel. Leave the current model alone if that was intentional; automatic sharing never replaces it. Importing through the sidebar also makes the imported model the shared copy; sharing does not activate wake words.
+**How to fix it:** Open this panel in Panel Assistant, Configure, Wake words. If it shows **Change in All panels**, use the **Voice assistant** card under **All panels → Settings** instead. If you want the shared model there, import its matching .json manifest and .tflite model on this panel. Leave the current model alone if that was intentional; automatic sharing never replaces it. Importing through the sidebar also makes the imported model the shared copy; sharing does not activate wake words.
 
 Importing through the sidebar replaces the shared copy and can update other panels. See [custom wake words](/manage/custom-wake-words/).
 
@@ -162,7 +162,7 @@ Importing through the sidebar replaces the shared copy and can update other pane
 
 **Why it happens:** The panel refused the imported model and reported a reason. A model may have an invalid manifest, exceed its limits, fail the wake word engine check, or fail to save. A model accepted by one panel can be refused by another.
 
-**How to fix it:** Open this panel in Panel Assistant, Configure, Wake words. Use the reported reason to correct or retrain the microWakeWord model, then import its matching .json manifest and .tflite file there. The import displays the panel response and preserves its last good model on refusal. Sharing does not activate the wake word; select it if you want the panel to listen for it. Unsupported older app commands and connection timeouts produce warnings rather than this Repair.
+**How to fix it:** Open this panel in Panel Assistant, Configure, Wake words. If it shows **Change in All panels**, use the **Voice assistant** card under **All panels → Settings** instead. Use the reported reason to correct or retrain the microWakeWord model, then import its matching .json manifest and .tflite file there. The import displays the panel response and preserves its last good model on refusal. Sharing does not activate the wake word; select it if you want the panel to listen for it. Unsupported older app commands and connection timeouts produce warnings rather than this Repair.
 
 Importing through the sidebar replaces the shared copy and can update other panels. See [custom wake words](/manage/custom-wake-words/).
 
