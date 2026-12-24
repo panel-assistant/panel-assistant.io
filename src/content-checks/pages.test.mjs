@@ -407,21 +407,18 @@ test('the old-app Repair warns about lost Settings access before the home screen
     'href="/manage/removal-risks/#opening-android-settings-from-ha-paneld"',
   );
   const uninstall = section.indexOf('Uninstall</strong>');
-  assert.ok(risks >= 0 && risks < restore && restore < settings && settings < uninstall);
+  assert.ok(risks >= 0 && risks < settings && settings < restore && restore < uninstall);
+  assert.match(section, /If you cannot, stop here and keep using the old app/);
   assert.match(section, /no other home app to choose, do not uninstall/);
   assert.match(section, /Do not reset the panel/);
   assert.doesNotMatch(section, /<code|adb (connect|uninstall)/);
 });
 
 test('a shared wake word is removed only after its replacement works', () => {
-  const body = text('/home-assistant/repairs/');
-  for (const name of ['Wake word kept', 'Wake word refused']) {
-    const section = body.slice(body.lastIndexOf(`${name} What it means:`)).split('See custom')[0];
-    assert.match(
-      section,
-      /import.*Starts.*untick the old one.*works on.*Remove.*tick the old/,
-      name,
-    );
+  const body = content('/home-assistant/repairs/');
+  for (const id of ['wake-word-kept', 'wake-word-refused']) {
+    const section = plain(body.split(`id="${id}"`)[1].split('<h2')[0]);
+    assert.match(section, /import.*Starts.*untick the old one.*works on.*Remove.*tick the old/, id);
   }
   assert.doesNotMatch(text('/manage/custom-wake-words/'), /remove the shared wake word first/);
 });

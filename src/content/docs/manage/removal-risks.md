@@ -45,9 +45,11 @@ If network debugging turns off, the way to restore it depends on your panel and 
 
 While ha-paneld is installed, it can open Android Settings even if the vendor’s home screen cannot. This still works after you give the home screen back, and stops working once ha-paneld is removed.
 
-1. On the panel, find ha-paneld’s navigation bar at the bottom of the screen, swiping up from the bottom edge if it is hidden. If there is no bar, open **Configure** on ha-paneld’s own page and set **Navbar mode** to **Always on**.
+1. On the panel, find ha-paneld’s navigation bar at the bottom of the screen, swiping up from the bottom edge if it is hidden. If there is no bar, or it has no **Launcher** button, open **Configure** on ha-paneld’s own page and set **Navbar mode** to **Always on**.
 2. Tap **Launcher**, the button with the Android robot.
-3. Tap **Settings**. If another app launcher opened instead, look for Settings there.
+3. Tap **Settings**. If another app launcher opened instead, look for Settings there. If the vendor’s home screen opened, set **Launcher app** on **Configure** back to its automatic choice and try again.
+
+If the dashboard comes back by itself, turn off **Lock Android to dashboard** in the advanced settings on **Configure** and try again. Versions before 0.9.6 call it **Kiosk lock**.
 
 On a Shelly Wall Display this needs ha-paneld 0.9.9 or later, because earlier versions open Shelly’s own app. We have checked it on an X2i, not on the other models. If you cannot reach Android Settings this way, do not uninstall ha-paneld by hand.
 
