@@ -132,10 +132,13 @@ const fill = `hsl(${Math.round(90 + 50 * t)} ${Math.round(70 * t)}% var(--fill-l
   .confidence-wrap:focus-within .detail {
     display: flex;
   }
+  /* Drawn on the bar: around the padded wrap, the open evidence list would cover its lower edge. */
   .confidence-wrap:focus-visible {
+    outline: none;
+  }
+  .confidence-wrap:focus-visible .confidence {
     outline: 2px solid var(--sl-color-accent);
     outline-offset: 2px;
-    border-radius: 0.25rem;
   }
   .detail-title {
     font-weight: 600;

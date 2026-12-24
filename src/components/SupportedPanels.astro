@@ -353,11 +353,13 @@ const {
     font-size: var(--sl-text-xs);
     color: var(--sl-color-gray-3);
   }
-  /* The evidence list opens across the card, so it cannot run off a narrow screen. */
+  /* The evidence list opens across the card, so it cannot run off a narrow screen. As tall as the
+     row, so the pointer still reaches the list when the label beside the bar wraps. */
   .evidence :global(.confidence-wrap) {
     position: static;
     z-index: 1;
     flex: 1;
+    align-self: stretch;
   }
   .evidence :global(.confidence) {
     width: 100%;
