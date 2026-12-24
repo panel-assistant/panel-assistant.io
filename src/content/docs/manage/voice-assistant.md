@@ -85,7 +85,7 @@ It is not a switch but an end time: on the Voice card choose to keep clips for 1
 
 ## Troubleshooting
 
-**The panel never wakes.** Confirm **Voice assistant** is on and the wake word you are saying is ticked under **Wake words**. Try **Wake sensitivity: High**, and speak from where you normally would use the panel, not right next to the microphone.
+**The panel never wakes.** Confirm **Voice assistant** is on and the wake word you are saying is ticked. In Panel Assistant 1.1 the wake words can be set for every panel at once instead of on the panel’s own page: step 3 of [Turn it on](#turn-it-on) shows where to look. Try **Wake sensitivity: High**, and speak from where you normally would use the panel, not right next to the microphone.
 
 **It wakes but does not understand the command.** First check that the wake word's pipeline has both speech-to-text and text-to-speech; see [Turn it on](#turn-it-on). Then raise **Microphone gain (dB)** a little and try again; this only affects the audio sent for transcription, so it will not make the panel wake more easily by itself. If you are training your own wake word, the panel's log also records near misses with the score they reached, which is the most direct way to see whether a missed wake word was close or nowhere near. See [custom wake words](/manage/custom-wake-words/#testing-and-tuning).
 
