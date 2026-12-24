@@ -770,7 +770,7 @@ function renderAllImages() {
       masterDownload(download, image);
       actions.append(
         download,
-        action('Open panel', `Open ${entry.title} at ${image.alt || image.id}`, () =>
+        action('Open panel', `Open panel: ${entry.title} at ${image.alt || image.id}`, () =>
           openPanel(entry, image),
         ),
       );
@@ -1119,15 +1119,14 @@ function renderPanel() {
     const download = element('a', 'button', '↓ Download full-resolution master');
     download.setAttribute('aria-label', `Download full-resolution master for image ${index + 1}`);
     masterDownload(download, image);
-    const editLabel = element(
-      'label',
-      'button',
-      image.archiveOnly ? 'Upload edited version to gallery' : 'Upload edited master',
-    );
+    const editText = image.archiveOnly
+      ? 'Upload edited version to gallery'
+      : 'Upload edited master';
+    const editLabel = element('label', 'button', editText);
     const edit = element('input', 'visually-hidden');
     edit.type = 'file';
     edit.accept = ACCEPT;
-    edit.setAttribute('aria-label', `Upload edited master for image ${index + 1}`);
+    edit.setAttribute('aria-label', `${editText} for image ${index + 1}`);
     edit.addEventListener('change', () => {
       if (edit.files[0]) uploadFiles([edit.files[0]], entry, index, true);
       edit.value = '';
@@ -1145,7 +1144,7 @@ function renderPanel() {
           : ['◆ Icon · Clear', '◇ Use as icon', 'icon'];
       const button = action(
         role ? on : off,
-        role ? `Clear ${name} image ${index + 1}` : `Use image ${index + 1} as ${name}`,
+        role ? `${name} · Clear: image ${index + 1}` : `Use as ${name}: image ${index + 1}`,
         async () => {
           if (role) clearRole(entry, image, kind);
           else {
@@ -1266,8 +1265,8 @@ function renderPanel() {
     const toggle = action(
       image.archiveOnly ? 'Add to gallery' : 'Keep as source master',
       image.archiveOnly
-        ? `Add source image ${index + 1} to gallery`
-        : `Keep image ${index + 1} as a private source master`,
+        ? `Add to gallery: source image ${index + 1}`
+        : `Keep as source master: image ${index + 1}`,
       () => {
         image.archiveOnly = !image.archiveOnly;
         for (const kind of Object.keys(ROLES)) clearRole(entry, image, kind);
