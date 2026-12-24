@@ -27,13 +27,17 @@ Läs avsnittet om din panel innan du bekräftar.
 3. Panel Assistant försöker återställa de tillverkar- och skärminställningar som ändrades vid installationen. Om inställningarna inte kan återställas loggar Panel Assistant en varning och kan ändå avinstallera ha-paneld. Omedelbart före avinstallationen kontrollerar Panel Assistant på nytt att en annan startapp hanterar startskärmen. När ha-paneld avinstalleras raderas appens inställningar från panelen.
 4. När borttagningen lyckas tas även panelens post bort från Home Assistant.
 
+Panel Assistant lämnar nätverksfelsökningen och eventuella uppdateringar av webbläsarmotorn oförändrade. Panelens firmware kan dock stänga av felsökningen senare. Om du också vill ta bort Panel Assistant från Home Assistant, se [Ta bort integrationen](#ta-bort-integrationen).
+
 Om borttagningen avbryts under arbetets gång följer du anvisningarna i felmeddelandet innan du försöker igen. Panel Assistant kontrollerar panelens aktuella tillstånd vid nästa försök.
 
 <a id="reinstalling-this-panel"></a>
 
 ## Installera om Panel Assistant på panelen
 
-Återställ först åtkomsten till felsökning med hjälp av avsnittet om din panel nedan och guiden [Förbered en panel](/sv/install/prepare-a-panel/#1-developer-options-and-debugging-are-on). Följ sedan [Lägg till en panel](/sv/install/installing-ha-paneld/) för att installera Panel Assistant på nytt. Borttagningen raderar appens inställningar. Inställningarna kommer inte tillbaka vid en ominstallation.
+Återställ först åtkomsten till felsökning med hjälp av avsnittet om din panel nedan och guiden [Förbered en panel](/sv/install/prepare-a-panel/#1-developer-options-and-debugging-are-on). Följ sedan [Lägg till en panel](/sv/install/installing-ha-paneld/) för att installera Panel Assistant på nytt. När du tar bort appen raderas inställningarna. De återställs inte automatiskt när du installerar appen igen. [Ladda själv ned en säkerhetskopia](/sv/manage/install-safety/#backed-up-before-app-updates) innan du tar bort appen.
+
+Panel Assistant 1.1 behåller också de säkerhetskopior som finns sparade för panelen i 30 dagar efter att panelen tagits bort. När du har lagt till panelen igen kan en administratör öppna **Alla paneler** → **Säkerhetskopior** i sidofältet i Panel Assistant och välja en kopia under **Återställ från en annan panel**. Panel Assistant 1.0 raderar sina säkerhetskopior när panelen tas bort.
 
 <a id="why-a-panel-can-get-stuck"></a>
 
@@ -49,7 +53,7 @@ Om nätverksfelsökningen stängs av beror vägen tillbaka på panelen och dess 
 
 Från eWeLinks startskärm går det inte att öppna Android-inställningarna. Firmwareversionen avgör därför hur svårt det är att aktivera felsökningen igen.
 
-- **Firmware 4.0.0 och senare.** Sonoff lade till F-Droid i panelens meny. Appar som installeras därifrån kan öppnas från menyn. Installera en appstartare från F-Droid innan du tar bort ha-paneld. Den listar Android-inställningarna bland panelens appar så att du kan slå på felsökningen senare.
+- **Firmware 4.0.0 och senare.** Sonoff lade till F-Droid i panelens meny. Appar som installeras därifrån kan öppnas från menyn. Installera en appstartare från F-Droid innan du tar bort ha-paneld. Det är en app som listar de andra apparna på panelen. Öppna den och kontrollera att du kan öppna Android-inställningarna därifrån så att du kan slå på felsökningen igen senare. Om det inte går, prova en annan appstartare innan du tar bort ha-paneld.
 - **Firmware äldre än 4.0.0.** Det finns ingen appbutik och det går inte att öppna Android-inställningarna från panelen. Om panelen redan är kopplad till ett eWeLink-konto kan du slå på felsökningen från eWeLink-appen på telefonen. Tryck på _Device ID_ i panelens enhetsinställningar tills _Developer mode_ visas och aktivera sedan ADB där. Det är inte säkert att det går att koppla panelen till ett konto senare. På en panel förblev parkopplingskoden nedtonad i vänteläget. Om panelen saknar kopplat konto är den återstående vägen att starta i återställningsläge med en dator ansluten via USB. Se [Få åtkomst via ADB och root](/sv/hardware/panels/sonoff/#gaining-adb-and-root-access). Om panelen är kopplad till eWeLink uppdaterar du den där till 4.0.0 eller senare innan du tar bort ha-paneld.
 
 Jämför firmwareversionen som visas i eWeLink-appen och Panel Assistant, exempelvis 4.0.12. Det interna värdet `ro.product.version` används inte i jämförelsen. Se [Skillnader mellan firmwareversioner](/sv/hardware/panels/sonoff/#firmware-quirks-by-version).
@@ -91,6 +95,15 @@ Kontrollera hur du aktiverar felsökning igen för just din panel och firmware i
 - **Behåll en startapp som öppnar Android-inställningarna** om tillverkarens startskärm saknar den möjligheten.
 - **Starta inte om panelen** mellan borttagningen av ha-paneld och det du fortfarande behöver felsökning till.
 
+## Ta bort integrationen
+
+1. Ta först bort ha-paneld från alla paneler enligt anvisningarna högst upp på sidan. Appen finns kvar på panelerna om du bara avinstallerar integrationen.
+2. I Panel Assistant 1.1 öppnar du **Säkerhetskopior** i sidofältet i Panel Assistant och raderar de kopior du inte vill behålla. Gör detta innan du startar om Home Assistant. När det inte finns några paneler kvar visas inte posten i sidofältet igen efter en omstart. När integrationen har avinstallerats kan den inte längre radera gamla säkerhetskopior åt dig.
+3. I Home Assistant 2026.11 eller senare öppnar du Panel Assistant under **Inställningar** → **Marketplace** och väljer **Avinstallera** i menyn med tre punkter. I äldre versioner öppnar du HACS och väljer **Ta bort** i menyn med tre punkter vid Panel Assistant.
+4. Starta om Home Assistant.
+
+Några av inställningsfilerna för Panel Assistant blir kvar i konfigurationsmappen för Home Assistant tillsammans med de säkerhetskopior du har sparat. Panel Assistant 1.1 kan även ha skapat en användare i Home Assistant med namnet **Panel Assistant**. Användaren finns kvar och du kan ta bort den.
+
 <script>
   // Panel Assistant links here with the panel's make, model and firmware
   // (make, model, fw). Each is optional; an unrecognised value is ignored.
@@ -113,7 +126,7 @@ Kontrollera hur du aktiverar felsökning igen för just din panel och firmware i
       const major = Number(fw.split('.')[0]);
       verdict =
         major >= 4
-          ? 'Den här firmwareversionen har F-Droid i menyn. Installera en appstartare därifrån innan du tar bort ha-paneld.'
+          ? 'Den här firmwareversionen har F-Droid i menyn. Innan du tar bort ha-paneld ska du installera en appstartare därifrån och kontrollera att den kan öppna Android-inställningarna.'
           : 'Den här firmwareversionen ger ingen åtkomst till Android-inställningarna från panelen. För att återaktivera felsökning behöver du eWeLink-appen på telefonen och en panel som redan är kopplad till ett konto, eller starta panelen i återställningsläge med en dator. Om panelen är kopplad till ett konto uppdaterar du den först till 4.0.0 eller senare.';
     }
     document.getElementById('removal-this-panel-verdict').textContent = verdict;

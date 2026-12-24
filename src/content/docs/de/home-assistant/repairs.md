@@ -51,6 +51,7 @@ Verwende das abgesicherte **Erneut versuchen** der vorhandenen Reparatur erst, n
 - [Installationsfehler: ADB-Autorisierung](#installer-failure-adb-authorization)
 - [ADB-Update-Autorisierung](#adb-update-authorization)
 - [Home Assistant-Zertifikat](#home-assistant-certificate)
+- [Wenig Speicherplatz auf dem Panel](#panel-storage-low)
 - [Anderer Home Assistant](#another-home-assistant)
 
 ## Panel Assistant von &lt;panel&gt; entfernen
@@ -455,6 +456,16 @@ panel_assistant:
 ```
 
 Panel Assistant verwendet den TCP-Port 8124 an der ermittelten privaten Adresse von Home Assistant. Home Assistant behält seinen bisherigen HTTP-Port. Bestehende Clients und bereits eingerichtete Panels behalten ihre URLs. Ein kompatibles neues Panel kann die HTTPS-Adresse und das Zertifikat während der Einrichtung erhalten. Schließe die Anmeldung auf dem Panel ab, damit es das übermittelte Zertifikat verwenden kann.
+
+<a id="panel-storage-low"></a>
+
+## Wenig Speicherplatz auf dem Panel
+
+**Bedeutung:** Das Panel funktioniert weiterhin, aber der Platz für das nächste App-Update reicht möglicherweise nicht aus. Ab 1.1.0-rc2 sendet Panel Assistant ein Update nur, wenn genug Platz dafür vorhanden ist. Automatische Updates warten, bis wieder genügend Platz frei ist.
+
+**Ursache:** Bei der Installation eines Updates müssen mehrere Kopien der App gleichzeitig Platz finden. Android reserviert außerdem einen Teil des Speichers für sich. Unter Android 11 konnten frühere App-Versionen nach jedem Update eine alte Kopie zurücklassen, die bis zum Neustart des Panels Platz belegte. Version 1.1.0-rc2 verhindert das. Beim Update auf diese Version kann jedoch noch eine letzte Kopie zurückbleiben.
+
+**So behebst du es:** Starte das Panel neu und entsperre es, falls du dazu aufgefordert wirst. Ist die Reparatur nach zehn Minuten noch da, entferne ungenutzte Apps in den Android-Einstellungen des Panels. Behalte Panel Assistant und seine Daten auf dem Panel. Wenn du die App-Daten löschst, gehen die Einstellungen und die Kopplung verloren. Sobald genug Platz frei ist, verschwindet die Reparatur von selbst.
 
 <a id="another-home-assistant"></a>
 

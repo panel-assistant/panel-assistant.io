@@ -54,13 +54,15 @@ Shelly Wall Display X2i, Jenna firmware-kódnév.
 
 Az alábbi rejtett feloldást korábbi firmware-t, köztük 2.5.4-et futtató X2i-n igazolták. Elérhetősége firmware-függő: egy [2.8.4-ről szóló tulajdonosi beszámoló](https://github.com/RapierXbox/ShellyElevate/issues/125) szerint az Eszköz névjegye lépéssor már nem nyitja meg a fejlesztői módot. Ez a beszámoló nem igazolja a végleges eltávolítást vagy minden modell viselkedését. Ha nem érhető el, telepítés előtt kérd el a Shellytől a pontos modelledhez és firmware-edhez támogatott fejlesztőimód-eljárást.
 
-Az igazolt firmware-en nyisd meg a **<span lang="en">Settings → General → About Device</span>** oldalt, és érintsd meg a két megfelelő feliratot ebben a sorrendben:
+Az igazolt firmware-en nyisd meg a **<span lang="en">Settings → General → About Device</span>** oldalt, és érintsd meg a két sor jobb oldalán látható **értékeket** ebben a sorrendben:
 
 > **<span lang="en">FW Version:</span>**, **<span lang="en">Hardware Revision:</span>**, **<span lang="en">FW Version:</span>**, **<span lang="en">FW Version:</span>**, **<span lang="en">Hardware Revision:</span>**, **<span lang="en">FW Version:</span>**, **<span lang="en">Hardware Revision:</span>**, **<span lang="en">Hardware Revision:</span>**
 
-![Az X2i About Device képernyője. A Hardware Information kártyán a sorozatszám, eszközazonosító, numerikus eszközazonosító és hardverrevízió látható; az első három érték ezen a képen kitakarva szerepel. Az alatta lévő Software Information kártya FW Version, FW Date, WebView és WebView Version sorokat tartalmaz. Két sorfelirat körvonalazott: fent a Hardware Revision, lent a FW Version. A kártyák alatt hibajelentési kapcsoló és frissítéskereső gomb van.](../../../../../../assets/shelly-x2i-about-device.png)
+![Az X2i About Device képernyője. A Hardware Information kártyán a sorozatszám, eszközazonosító, numerikus eszközazonosító és hardverrevízió látható; az első három érték ezen a képen kitakarva szerepel. Az alatta lévő Software Information kártya FW Version, FW Date, WebView és WebView Version sorokat tartalmaz. A felső kártya Hardware Revision és az alsó kártya FW Version sorában a jobb oldali értéket folytonos, a bal oldali feliratot szaggatott vonal keretezi. A kártyák alatt hibajelentési kapcsoló és frissítéskereső gomb van.](../../../../../../assets/shelly-x2i-developer-mode-taps.png)
 
-**Magukat a két körvonalazott feliratot érintsd meg**, ne a tőlük jobbra lévő értékeket vagy a <span lang="en">„Hardware Information”</span> és <span lang="en">„Software Information”</span> kártyacímeket. A helyes érintési célpontok nem garantálják, hogy a feloldás a te firmware-eden is elérhető.
+**Érintsd meg a folytonos vonallal keretezett két értéket. Ha semmi sem nyílik meg, ismételd meg ugyanezt a sorozatot a szaggatott vonallal keretezett két feliraton.** Két X2i panelen oldottuk fel a fejlesztői módot. Az egyik csak az értékek, a másik csak a feliratok megérintésére reagált. Mindkettőn a 2.5.4-es firmware futott, és nem tudjuk, mi okozza az eltérést.
+
+A <span lang="en">„Hardware Information”</span> és <span lang="en">„Software Information”</span> kártyacímek megérintésekor nem történik semmi. A helyes érintési célpontok nem garantálják, hogy a feloldás a te firmware-eden is elérhető.
 
 A képernyő néhány másodperc tétlenség után visszatér a kezdőnézethez, ezért egyenletes ütemben érints, és ne állj meg ellenőrizni az egyes érintések között.
 

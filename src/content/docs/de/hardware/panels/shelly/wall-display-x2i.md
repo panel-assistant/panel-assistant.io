@@ -54,13 +54,15 @@ Shelly Wall Display X2i, Firmware-Codename Jenna.
 
 Die folgende versteckte Freischaltung wurde auf einem X2i mit älterer Firmware, darunter 2.5.4, bestätigt. Ob sie verfügbar ist, hängt von der Firmware ab. Laut einem [Besitzerbericht zu 2.8.4](https://github.com/RapierXbox/ShellyElevate/issues/125) öffnet die Tippfolge unter „<span lang="en">About Device</span>“ den Entwicklermodus nicht mehr. Der Bericht belegt weder eine dauerhafte Entfernung noch dasselbe Verhalten auf allen Modellen. Falls die Freischaltung nicht verfügbar ist, frage Shelly vor einem Installationsversuch nach dem unterstützten Verfahren für dein genaues Modell und deine Firmware.
 
-Öffne mit einer Firmware, auf der das Verfahren bestätigt ist, **Settings → General → About Device** (Einstellungen → Allgemein → Geräteinformationen) und tippe in dieser Reihenfolge auf die beiden Bezeichnungen:
+Öffne mit einer Firmware, auf der das Verfahren bestätigt ist, **Settings → General → About Device** (Einstellungen → Allgemein → Geräteinformationen) und tippe in dieser Reihenfolge auf die **Werte** rechts in diesen beiden Zeilen:
 
 > **FW Version:**, **Hardware Revision:**, **FW Version:**, **FW Version:**, **Hardware Revision:**, **FW Version:**, **Hardware Revision:**, **Hardware Revision:**
 
-![Geräteinformationen des X2i. Unter „Hardware Information“ stehen Seriennummer, Geräte-ID, numerische Geräte-ID und Hardwarerevision. Die ersten drei Werte sind im Bild unkenntlich gemacht. Darunter stehen unter „Software Information“ FW Version, FW Date, WebView und WebView Version. Die Bezeichnungen „Hardware Revision“ oben und „FW Version“ unten sind umrahmt. Unter den beiden Bereichen stehen der Schalter für Absturzberichte und die Schaltfläche zur Updatesuche.](../../../../../../assets/shelly-x2i-about-device.png)
+![Geräteinformationen des X2i. Unter „Hardware Information“ stehen Seriennummer, Geräte-ID, numerische Geräte-ID und Hardwarerevision. Die ersten drei Werte sind im Bild unkenntlich gemacht. Darunter stehen unter „Software Information“ FW Version, FW Date, WebView und WebView Version. In der Zeile „Hardware Revision“ oben und der Zeile „FW Version“ unten ist der Wert rechts mit einer durchgezogenen Linie umrahmt und die Bezeichnung links mit einer gestrichelten Linie. Unter den beiden Bereichen stehen der Schalter für Absturzberichte und die Schaltfläche zur Updatesuche.](../../../../../../assets/shelly-x2i-developer-mode-taps.png)
 
-**Tippe auf die beiden umrahmten Bezeichnungen selbst.** Die Werte rechts daneben und die Überschriften „Hardware Information“ und „Software Information“ sind andere Felder. Auch mit den richtigen Tippzielen hängt die Freischaltung weiterhin von der Firmware ab.
+**Tippe auf die beiden Werte mit durchgezogenem Rahmen. Wenn sich nichts öffnet, wiederhole dieselbe Folge auf den beiden Bezeichnungen mit gestricheltem Rahmen.** Wir haben zwei X2i freigeschaltet. Das eine reagierte nur auf die Werte, das andere nur auf die Bezeichnungen. Beide liefen mit Firmware 2.5.4. Warum sie unterschiedlich reagieren, wissen wir nicht.
+
+Ein Tipp auf die Überschriften „Hardware Information“ und „Software Information“ hat keine Wirkung. Auch mit den richtigen Tippzielen hängt die Freischaltung weiterhin von der Firmware ab.
 
 Der Bildschirm kehrt nach wenigen Sekunden ohne Eingabe zur Startansicht zurück. Tippe daher gleichmäßig weiter, ohne nach jedem Tipp zu warten.
 

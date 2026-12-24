@@ -26,11 +26,15 @@ Lisez la section de votre panneau avant de confirmer.
 3. Panel Assistant tente de rétablir les réglages du fabricant et les paramètres d’affichage qu’il a modifiés lors de l’installation. S’il ne peut pas les rétablir, il consigne un avertissement et peut tout de même désinstaller ha-paneld. Juste avant la désinstallation, Panel Assistant vérifie de nouveau qu’un autre lanceur gère l’écran d’accueil. La désinstallation supprime les réglages de ha-paneld sur le panneau.
 4. Un retrait réussi supprime également l’entrée du panneau de Home Assistant.
 
+Panel Assistant ne modifie ni le débogage réseau ni les éventuelles mises à jour du moteur du navigateur. Le micrologiciel du panneau peut toutefois désactiver le débogage par la suite. Pour retirer aussi Panel Assistant de Home Assistant, consultez la section [Retirer l’intégration](#retirer-lintégration).
+
 Si le retrait s’interrompt en cours de route, suivez les indications du message d’erreur avant de réessayer. Panel Assistant vérifie l’état actuel du panneau lors de la tentative suivante.
 
 ## Réinstallation de ce panneau
 
-Rétablissez d’abord le débogage en vous aidant de la section consacrée à votre panneau ci-dessous et de [Préparer un panneau](/fr/install/prepare-a-panel/#1-les-options-pour-les-développeurs-et-le-débogage-sont-activés). Suivez ensuite [Ajouter un panneau](/fr/install/installing-ha-paneld/) pour réinstaller Panel Assistant. Le retrait efface les paramètres de l’application ; la réinstallation ne les restaure pas.
+Rétablissez d’abord le débogage en vous aidant de la section consacrée à votre panneau ci-dessous et de [Préparer un panneau](/fr/install/prepare-a-panel/#1-les-options-pour-les-développeurs-et-le-débogage-sont-activés). Suivez ensuite [Ajouter un panneau](/fr/install/installing-ha-paneld/) pour réinstaller Panel Assistant. Le retrait efface les paramètres de l’application. La réinstallation seule ne les restaure pas. [Téléchargez vous-même une sauvegarde](/fr/manage/install-safety/#backed-up-before-app-updates) avant de retirer l’application.
+
+Panel Assistant 1.1 conserve aussi les sauvegardes dont il dispose pour le panneau pendant 30 jours après son retrait. Une fois le panneau ajouté à nouveau, un administrateur peut ouvrir **Tous les panneaux** → **Sauvegardes** dans la barre latérale de Panel Assistant et choisir une sauvegarde sous **Restaurer à partir d’un autre panneau**. Panel Assistant 1.0 supprime ses sauvegardes lors du retrait du panneau.
 
 ## Pourquoi un panneau peut se retrouver bloqué
 
@@ -44,7 +48,7 @@ Si le débogage réseau est désactivé, la façon de le rétablir dépend du pa
 
 L’écran d’accueil eWeLink ne permet pas d’ouvrir les paramètres Android : la version du micrologiciel détermine donc la difficulté à rétablir le débogage.
 
-- **Micrologiciel 4.0.0 ou ultérieur :** Sonoff a ajouté une entrée F-Droid au menu du panneau, et les applications installées depuis celle-ci s’ouvrent depuis ce menu. Avant de retirer ha-paneld, installez depuis F-Droid un lanceur d’applications qui répertorie les paramètres Android parmi les applications du panneau, afin de pouvoir réactiver le débogage plus tard.
+- **Micrologiciel 4.0.0 ou ultérieur :** Sonoff a ajouté une entrée F-Droid au menu du panneau, et les applications installées depuis celle-ci s’ouvrent depuis ce menu. Avant de retirer ha-paneld, installez un lanceur d’applications depuis F-Droid. Il s’agit d’une application qui répertorie les autres applications du panneau. Ouvrez le lanceur et vérifiez qu’il vous permet d’ouvrir les paramètres Android pour pouvoir réactiver le débogage plus tard. Si ce n’est pas le cas, essayez un autre lanceur avant de retirer ha-paneld.
 - **Micrologiciel antérieur à 4.0.0 :** il n’y a ni boutique d’applications ni accès aux paramètres Android depuis le panneau. Si le panneau est déjà lié à un compte eWeLink, le débogage se réactive depuis l’application eWeLink du téléphone : appuyez sur _Device ID_ dans les paramètres de l’appareil du panneau jusqu’à l’apparition de _Developer mode_, puis activez ADB à cet endroit. Lier ultérieurement un panneau à un compte peut échouer : sur un panneau, le code d’association restait grisé, en attente. Sans compte lié, la dernière méthode est un démarrage en récupération avec un ordinateur connecté par USB : voir [Obtenir l’accès adb et root](/fr/hardware/panels/sonoff/#gaining-adb-and-root-access). Si le panneau est lié à eWeLink, mettez-le à jour vers 4.0.0 ou une version ultérieure avant de retirer ha-paneld.
 
 Le numéro de micrologiciel à comparer est celui qu’affichent l’application eWeLink et Panel Assistant, comme 4.0.12, et non le `ro.product.version` interne. Voir [Particularités du micrologiciel par version](/fr/hardware/panels/sonoff/#firmware-quirks-by-version).
@@ -82,6 +86,15 @@ Avant de retirer ha-paneld, vérifiez comment réactiver le débogage sur votre 
 - **Conservez un lanceur qui ouvre les paramètres Android** si l’écran d’accueil du fabricant ne le permet pas.
 - **Ne redémarrez pas le panneau** entre le retrait de ha-paneld et toute opération qui nécessite encore le débogage.
 
+## Retirer l’intégration
+
+1. Retirez d’abord ha-paneld de tous les panneaux comme indiqué en haut de cette page. La désinstallation de l’intégration ne retire pas l’application des panneaux.
+2. Dans Panel Assistant 1.1, ouvrez **Sauvegardes** dans la barre latérale de Panel Assistant et supprimez les sauvegardes que vous ne souhaitez pas conserver. Faites-le avant de redémarrer Home Assistant. S’il ne reste aucun panneau, l’entrée de la barre latérale ne réapparaît pas après le redémarrage. Une fois désinstallée, l’intégration ne peut plus supprimer les anciennes sauvegardes à votre place.
+3. Dans Home Assistant 2026.11 ou version ultérieure, ouvrez Panel Assistant sous **Paramètres** → **Marketplace** et choisissez **Désinstaller** dans le menu à trois points. Dans les versions antérieures, ouvrez HACS et choisissez **Supprimer** dans le menu à trois points de Panel Assistant.
+4. Redémarrez Home Assistant.
+
+Certains fichiers de paramètres de Panel Assistant restent dans le dossier de configuration de Home Assistant avec les sauvegardes que vous avez conservées. Panel Assistant 1.1 peut aussi avoir créé un utilisateur Home Assistant nommé **Panel Assistant**. Ce compte reste en place et vous pouvez le supprimer.
+
 <script>
   // Panel Assistant links here with the panel's make, model and firmware
   // (make, model, fw). Each is optional; an unrecognised value is ignored.
@@ -104,7 +117,7 @@ Avant de retirer ha-paneld, vérifiez comment réactiver le débogage sur votre 
       const major = Number(fw.split('.')[0]);
       verdict =
         major >= 4
-          ? 'Ce micrologiciel propose F-Droid dans son menu : installez-y un lanceur d’applications avant de retirer ha-paneld.'
+          ? 'Le menu de ce micrologiciel propose F-Droid. Avant de retirer ha-paneld, installez un lanceur d’applications depuis F-Droid et vérifiez qu’il permet d’ouvrir les paramètres Android.'
           : 'Ce micrologiciel ne permet pas d’ouvrir les paramètres Android depuis le panneau. Rétablir le débogage nécessite l’application eWeLink du téléphone avec le panneau déjà lié à un compte, ou un démarrage en récupération avec un ordinateur. S’il est lié, mettez-le d’abord à jour vers 4.0.0 ou une version ultérieure.';
     }
     document.getElementById('removal-this-panel-verdict').textContent = verdict;

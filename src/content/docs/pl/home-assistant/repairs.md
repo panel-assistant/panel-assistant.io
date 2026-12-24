@@ -51,6 +51,7 @@ Używaj zabezpieczonego działania **Spróbuj ponownie** w istniejącej naprawie
 - [Niepowodzenie instalatora: autoryzacja ADB](#installer-failure-adb-authorization)
 - [Autoryzacja aktualizacji ADB](#adb-update-authorization)
 - [Certyfikat Home Assistant](#home-assistant-certificate)
+- [Mało miejsca w pamięci panelu](#panel-storage-low)
 - [Inny Home Assistant](#another-home-assistant)
 
 ## Usuń Panel Assistant z panelu &lt;panel&gt;
@@ -455,6 +456,16 @@ panel_assistant:
 ```
 
 Panel Assistant używa portu TCP 8124 pod wykrytym adresem prywatnym Home Assistant. Home Assistant zachowuje obecny port HTTP, a dotychczasowi klienci i skonfigurowane panele zachowują swoje adresy URL. Zgodny nowy panel może otrzymać adres HTTPS i certyfikat podczas konfiguracji. Dokończ logowanie na panelu, aby mógł używać otrzymanego certyfikatu.
+
+<a id="panel-storage-low"></a>
+
+## Mało miejsca w pamięci panelu
+
+**Co to oznacza:** Panel nadal działa, ale może zabraknąć miejsca na kolejną aktualizację aplikacji. Od wersji 1.1.0-rc2 Panel Assistant wysyła aktualizację tylko wtedy, gdy na panelu jest wystarczająco dużo miejsca. Aktualizacje automatyczne czekają, aż zwolni się odpowiednia ilość miejsca.
+
+**Dlaczego:** Instalacja wymaga miejsca na kilka kopii aplikacji jednocześnie. Android również rezerwuje część pamięci. W systemie Android 11 starsze wersje mogły po każdej aktualizacji pozostawiać starą kopię aż do ponownego uruchomienia panelu. Wersja 1.1.0-rc2 zapobiega temu, ale po jej instalacji może pozostać jeszcze jedna kopia.
+
+**Jak naprawić:** Uruchom ponownie panel i odblokuj go, jeśli pojawi się taka prośba. Jeśli po dziesięciu minutach naprawa nadal jest widoczna, usuń nieużywane aplikacje w ustawieniach Androida na panelu. Zachowaj Panel Assistant i jego dane. Wyczyszczenie danych aplikacji usuwa ustawienia i sparowanie. Naprawa zniknie automatycznie, gdy będzie wystarczająco dużo miejsca.
 
 <a id="another-home-assistant"></a>
 

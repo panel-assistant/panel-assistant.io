@@ -27,13 +27,17 @@ Dacă ai șters deja intrarea, adaugă din nou panoul în Home Assistant, apoi f
 3. Panel Assistant încearcă să readucă setările producătorului și setările de afișare pe care le-a modificat la instalare la valorile anterioare. Dacă nu le poate restabili, înregistrează un avertisment și poate totuși dezinstala ha-paneld. Imediat înainte de dezinstalare, Panel Assistant verifică încă o dată dacă un alt lansator controlează ecranul de pornire. Dezinstalarea șterge de pe panou setările ha-paneld.
 4. Dacă eliminarea reușește, intrarea panoului este ștearsă și din Home Assistant.
 
+Panel Assistant nu modifică depanarea prin rețea și nici actualizările deja aplicate motorului browserului. Firmware-ul panoului poate însă dezactiva depanarea mai târziu. Pentru a elimina și Panel Assistant din Home Assistant, consultă secțiunea [Eliminarea integrării](#eliminarea-integrării).
+
 Dacă eliminarea se oprește pe parcurs, urmează indicațiile din mesajul de eroare înainte de a încerca din nou. La următoarea încercare, Panel Assistant verifică starea actuală a panoului.
 
 <a id="reinstalling-this-panel"></a>
 
 ## Reinstalarea panoului
 
-Mai întâi, reactivează depanarea conform secțiunii de mai jos pentru panoul tău și ghidului [Pregătește panoul](/ro/install/prepare-a-panel/#1-developer-options-and-debugging-are-on). Apoi urmează ghidul [Adaugă un panou](/ro/install/installing-ha-paneld/) pentru a reinstala Panel Assistant. Eliminarea șterge setările aplicației. Reinstalarea nu le recuperează.
+Mai întâi, reactivează depanarea conform secțiunii de mai jos pentru panoul tău și ghidului [Pregătește panoul](/ro/install/prepare-a-panel/#1-developer-options-and-debugging-are-on). Apoi urmează ghidul [Adaugă un panou](/ro/install/installing-ha-paneld/) pentru a reinstala Panel Assistant. Eliminarea șterge setările aplicației. Simpla reinstalare nu le restabilește. [Descarcă tu o copie de rezervă](/ro/manage/install-safety/#backed-up-before-app-updates) înainte de a elimina aplicația.
+
+Panel Assistant 1.1 păstrează și copiile de rezervă pe care le are pentru panou timp de 30 de zile după eliminarea acestuia. După ce adaugi din nou panoul, un administrator poate deschide **Toate panourile** → **Copii de rezervă** în bara laterală din Panel Assistant și poate alege o copie din secțiunea **Restaurează din copia altui panou**. Panel Assistant 1.0 își șterge copiile de rezervă la eliminarea panoului.
 
 <a id="why-a-panel-can-get-stuck"></a>
 
@@ -49,7 +53,7 @@ Dacă depanarea prin rețea se dezactivează, modul de reactivare depinde de pan
 
 Din ecranul de pornire eWeLink nu poți accesa setările Android. Cât de ușor poți reactiva depanarea depinde de versiunea de firmware.
 
-- **Firmware 4.0.0 sau mai nou.** Sonoff a adăugat în meniul panoului o opțiune pentru F-Droid. Aplicațiile instalate prin F-Droid se deschid din același meniu. Înainte de a elimina ha-paneld, instalează din F-Droid un lansator care include setările Android în lista de aplicații ale panoului, ca să poți reactiva depanarea mai târziu.
+- **Firmware 4.0.0 sau mai nou.** Sonoff a adăugat în meniul panoului o opțiune pentru F-Droid. Aplicațiile instalate prin F-Droid se deschid din același meniu. Înainte de a elimina ha-paneld, instalează din F-Droid un lansator de aplicații. Este o aplicație care afișează lista celorlalte aplicații de pe panou. Deschide lansatorul și verifică dacă poți deschide din el setările Android ca să poți reactiva depanarea mai târziu. Dacă nu poți, încearcă alt lansator înainte de a elimina ha-paneld.
 - **Firmware mai vechi de 4.0.0.** Panoul nu are magazin de aplicații și nu oferă acces la setările Android. Dacă panoul este deja asociat cu un cont eWeLink, poți reactiva depanarea din aplicația eWeLink de pe telefon. În setările dispozitivului, apasă pe _Device ID_ până apare _Developer mode_, apoi activează ADB acolo. Asocierea ulterioară a panoului cu un cont poate să nu funcționeze. Pe un panou, codul de asociere a rămas gri, în așteptare. Fără un cont asociat, mai poți porni panoul în modul de recuperare cu un computer conectat prin USB. Vezi [Obținerea accesului adb și root](/ro/hardware/panels/sonoff/#gaining-adb-and-root-access). Dacă panoul este asociat cu eWeLink, actualizează firmware-ul din eWeLink la 4.0.0 sau mai nou înainte de a elimina ha-paneld.
 
 Pentru comparație, folosește versiunea de firmware afișată de aplicația eWeLink și de Panel Assistant, de exemplu 4.0.12. Valoarea internă `ro.product.version` indică altceva. Vezi [particularitățile după versiunea de firmware](/ro/hardware/panels/sonoff/#firmware-quirks-by-version).
@@ -91,6 +95,15 @@ Poți activa opțiunile pentru dezvoltatori în aplicația de setări a panoului
 - **Păstrează un lansator care deschide setările Android** dacă ecranul de pornire al producătorului nu oferă acces la ele.
 - **Nu reporni panoul** între eliminarea ha-paneld și finalizarea operațiunilor pentru care mai ai nevoie de depanare.
 
+## Eliminarea integrării
+
+1. Mai întâi elimină ha-paneld de pe toate panourile așa cum se arată la începutul paginii. Dezinstalarea integrării nu elimină aplicația de pe panouri.
+2. În Panel Assistant 1.1, deschide **Copii de rezervă** în bara laterală din Panel Assistant și șterge copiile pe care nu vrei să le păstrezi. Fă acest lucru înainte de a reporni Home Assistant. Dacă nu mai există panouri, opțiunea din bara laterală nu reapare după repornire. După dezinstalare, integrarea nu mai poate șterge copiile vechi în locul tău.
+3. În Home Assistant 2026.11 sau o versiune mai nouă, deschide Panel Assistant din **Configurare** → **Marketplace** și alege **Dezinstalează** din meniul cu trei puncte. În versiunile mai vechi, deschide HACS și alege **Elimină** din meniul cu trei puncte al Panel Assistant.
+4. Repornește Home Assistant.
+
+Unele fișiere de setări ale Panel Assistant rămân în dosarul de configurare Home Assistant împreună cu copiile de rezervă păstrate. Este posibil ca Panel Assistant 1.1 să fi creat și un utilizator Home Assistant numit **Panel Assistant**. Acest utilizator rămâne și îl poți șterge.
+
 <script>
   // Panel Assistant links here with the panel's make, model and firmware
   // (make, model, fw). Each is optional; an unrecognised value is ignored.
@@ -113,7 +126,7 @@ Poți activa opțiunile pentru dezvoltatori în aplicația de setări a panoului
       const major = Number(fw.split('.')[0]);
       verdict =
         major >= 4
-          ? 'Acest firmware include F-Droid în meniu. Instalează de acolo un lansator înainte de a elimina ha-paneld.'
+          ? 'Acest firmware include F-Droid în meniu. Înainte de a elimina ha-paneld, instalează de acolo un lansator de aplicații și verifică dacă poate deschide setările Android.'
           : 'Cu acest firmware nu poți accesa setările Android de pe panou. Pentru a reactiva depanarea, folosește aplicația eWeLink de pe telefon dacă panoul este deja asociat cu un cont sau pornește panoul în modul de recuperare cu un computer. Dacă panoul este asociat cu un cont, actualizează mai întâi firmware-ul la 4.0.0 sau mai nou.';
     }
     document.getElementById('removal-this-panel-verdict').textContent = verdict;

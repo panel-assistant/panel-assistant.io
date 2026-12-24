@@ -15,7 +15,8 @@ Järjestelmänvalvoja käynnistää USB-asennusohjelman Home Assistantista. Avaa
 
 - Asennetun [integraation](/fi/home-assistant/custom-integration/) ja järjestelmänvalvojan tilin.
 - Chromium-pohjaisen selaimen, kuten Chromen tai Edgen. Firefox ja Safari eivät pysty käyttämään USB-laitteita.
-- USB-kaapelin paneelista tietokoneeseen tai puhelimeen, jossa selain on auki. Älä kytke kaapelia Home Assistant -palvelimeen.
+- Tiedonsiirtoon sopivan USB-kaapelin paneelista tietokoneeseen, jossa selain on auki. Älä kytke kaapelia Home Assistant -palvelimeen.
+- Pääsyn paneelin USB-porttiin. Seinäpaneelissa portti voi olla takana tai kotelon sisällä. Tarkista ensin mallisi [laitteistosivu](/fi/hardware/). Jos sivulla ei kerrota portin sijaintia, kysy myyjältä. Jos paneeli on kytketty kiinteästi sähköverkkoon, katkaise virta johdonsuojakatkaisijasta ennen kuin irrotat paneelin seinästä. Pidä katkaisija pois päältä niin kauan kuin paneeli on kytketty tietokoneeseen.
 - USB-virheenkorjauksen on oltava käytössä paneelin kehittäjäasetuksissa. Jos paneeli pyytää yhteyden hyväksymistä, jonkun on hyväksyttävä pyyntö paneelin luona. Kaikki paneelit eivät kysy lupaa. [Laitesivuilla](/fi/hardware/) kerrotaan tunnetut virheenkorjausohjeet ja merkitään mallit, joiden USB-yhteyttä ei ole vielä vahvistettu käyttöönotossa.
 
 ## Asennuksen vaiheet
@@ -25,6 +26,8 @@ Järjestelmänvalvoja käynnistää USB-asennusohjelman Home Assistantista. Avaa
 3. Jos paneeli pyytää lupaa USB-virheenkorjaukseen, valitse **Salli aina tältä tietokoneelta (Always allow from this computer)** ja hyväksy pyyntö paneelin näytöllä. Kaikki paneelit eivät kysy lupaa, jolloin asennusohjelma jatkaa suoraan.
 4. Vahvista uusi asennus ennen sovelluksen kopiointia tai asennusta. Jos täsmälleen valittu koontiversio on jo asennettu, Jatka (Continue) viimeistelee sen käyttöönoton. Jos sovelluksen toinen koontiversio on jo asennettu, asennusohjelma yhdistää sen uudelleen Panel Assistantiin ottamalla tarvittaessa verkko-ADB:n käyttöön. Se ei asenna päivitystä.
 5. Pidä kaapeli kytkettynä ja asennusohjelman ikkuna auki, kunnes asennusohjelma ilmoittaa, että asennus on valmis. Jos paneeli ei ole vielä Wi-Fi-verkossa, asennusohjelma avaa paneelin Wi-Fi-asetukset USB-yhteyden kautta ja odottaa, kun yhdistät sen siellä, ja jatkaa sitten käyttöönottoon samassa välilehdessä heti kun paneeli saa osoitteen verkostasi. Voit myös ohittaa tämän vaiheen ja yhdistää Wi-Fi-verkkoon myöhemmin paneelin näytöltä. Kun tietokone on samassa verkossa, asennusohjelma avaa paneelin ohjatun käyttöönoton automaattisesti; jos se pyytää viimeistelemään käyttöönoton paneelin näytöllä tai ilmoittaa, että paneeli on kirjautunut toiseen Home Assistant -järjestelmään, noudata sen näyttämiä ohjeita.
+
+Jos paneelia ei näy selaimen luettelossa, tarkista, että USB-virheenkorjaus on käytössä, ja kokeile sitten toista kaapelia. Jotkin kaapelit syöttävät paneeliin virtaa mutta eivät siirrä tietoja. Windowsissa myös puuttuva USB-ohjain voi estää paneelia näkymästä luettelossa. Mac- ja Linux-tietokoneissa ei yleensä tarvita erillistä ohjainta.
 
 Jos kaapeli irtoaa kesken asennuksen, kytke se takaisin ja odota paneelin käynnistymistä. Jos virheilmoitus pyytää yrittämään uudelleen, paina **Yritä uudelleen (Try again)** ja sitten **Etsi paneelini (Find my panel)**. Jos asennusohjelman ikkuna on suljettu, avaa se uudelleen Home Assistantista samassa selaimessa ja valitse sama versio. USB-asennusohjelma voi jatkaa saman paneelin ja julkaisun tallennetusta etenemiskohdasta, jos tarkistukset onnistuvat. Jos asennusohjelma pysähtyy, noudata näytön ohjeita.
 

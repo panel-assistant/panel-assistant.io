@@ -26,11 +26,15 @@ Przed potwierdzeniem przeczytaj sekcję dla swojego panelu.
 3. Panel Assistant próbuje przywrócić ustawienia producenta i ekranu, które zastosował podczas instalacji. Jeśli nie może ich przywrócić, zapisuje ostrzeżenie w logach i nadal może odinstalować ha-paneld. Bezpośrednio przed odinstalowaniem ponownie sprawdza, czy ekran główny obsługuje inny program uruchamiający. Odinstalowanie usuwa ustawienia ha-paneld z panelu.
 4. Pomyślne usunięcie usuwa również wpis panelu z Home Assistant.
 
+Panel Assistant pozostawia bez zmian debugowanie przez sieć i ewentualne aktualizacje silnika przeglądarki. Oprogramowanie układowe panelu może jednak później wyłączyć debugowanie. Aby usunąć również Panel Assistant z Home Assistant, zobacz sekcję [Usuwanie integracji](#usuwanie-integracji).
+
 Jeśli usuwanie zatrzyma się w trakcie, przed ponowną próbą postępuj zgodnie z instrukcjami w komunikacie o błędzie. Przy następnej próbie Panel Assistant sprawdza bieżący stan panelu.
 
 ## Ponowna instalacja na tym panelu
 
-Najpierw przywróć debugowanie, korzystając z poniższej sekcji dotyczącej twojego panelu oraz instrukcji [Przygotuj panel](/pl/install/prepare-a-panel/#1-opcje-programisty-i-debugowanie-są-włączone). Następnie postępuj zgodnie z instrukcją [Dodaj panel](/pl/install/installing-ha-paneld/), aby ponownie zainstalować Panel Assistant. Usunięcie kasuje ustawienia aplikacji; ponowna instalacja ich nie przywraca.
+Najpierw przywróć debugowanie, korzystając z poniższej sekcji dotyczącej twojego panelu oraz instrukcji [Przygotuj panel](/pl/install/prepare-a-panel/#1-opcje-programisty-i-debugowanie-są-włączone). Następnie postępuj zgodnie z instrukcją [Dodaj panel](/pl/install/installing-ha-paneld/), aby ponownie zainstalować Panel Assistant. Usunięcie aplikacji kasuje jej ustawienia. Sama ponowna instalacja ich nie przywraca. Przed usunięciem aplikacji [pobierz samodzielnie kopię zapasową](/pl/manage/install-safety/#backed-up-before-app-updates).
+
+Panel Assistant 1.1 przechowuje też istniejące kopie zapasowe panelu przez 30 dni po jego usunięciu. Po ponownym dodaniu panelu administrator może otworzyć **Wszystkie panele** → **Kopie zapasowe** na pasku bocznym Panel Assistant i wybrać kopię w sekcji **Przywróć z kopii innego panelu**. Panel Assistant 1.0 kasuje swoje kopie zapasowe przy usuwaniu panelu.
 
 ## Dlaczego panel może utknąć
 
@@ -44,7 +48,7 @@ Jeśli debugowanie sieciowe zostanie wyłączone, sposób jego przywrócenia zal
 
 Ekran główny eWeLink nie pozwala wejść do Ustawień Androida, więc wersja firmware decyduje o trudności przywrócenia debugowania.
 
-- **Firmware 4.0.0 i nowsze:** Sonoff dodał pozycję F-Droid do menu panelu, a zainstalowane z niego aplikacje otwierają się z tego menu. Przed usunięciem ha-paneld zainstaluj z F-Droid program uruchamiający aplikacje, który pokazuje Ustawienia Androida wśród aplikacji panelu, aby móc później ponownie włączyć debugowanie.
+- **Firmware 4.0.0 i nowsze:** Sonoff dodał pozycję F-Droid do menu panelu, a zainstalowane z niego aplikacje otwierają się z tego menu. Przed usunięciem ha-paneld zainstaluj z F-Droid program uruchamiający aplikacje. To aplikacja wyświetlająca listę pozostałych aplikacji na panelu. Otwórz ją i sprawdź, czy można z niej otworzyć Ustawienia Androida, aby później ponownie włączyć debugowanie. Jeśli to niemożliwe, przed usunięciem ha-paneld wypróbuj inny program uruchamiający.
 - **Firmware poniżej 4.0.0:** nie ma sklepu aplikacji ani dostępu do Ustawień Androida z panelu. Jeśli panel jest już powiązany z kontem eWeLink, debugowanie włącza się ponownie z aplikacji eWeLink w telefonie: dotykaj _Identyfikator urządzenia_ w ustawieniach urządzenia panelu aż pojawi się _Tryb programisty_, a następnie włącz tam ADB. Późniejsze powiązanie panelu z kontem może nie działać: na jednym panelu kod parowania pozostawał wyszarzony w oczekiwaniu. Bez powiązanego konta pozostaje uruchomienie odzyskiwania z komputerem podłączonym przez USB: zobacz [Uzyskiwanie dostępu adb i root](/pl/hardware/panels/sonoff/#uzyskiwanie-dostępu-adb-i-root). Jeśli panel jest powiązany z eWeLink, przed usunięciem ha-paneld zaktualizuj go tam do 4.0.0 lub nowszej.
 
 Porównuj numer firmware pokazywany przez aplikację eWeLink i Panel Assistant, na przykład 4.0.12, a nie wewnętrzny `ro.product.version`. Zobacz [osobliwości firmware według wersji](/pl/hardware/panels/sonoff/#osobliwości-firmware-według-wersji).
@@ -82,6 +86,15 @@ Przed usunięciem ha-paneld sprawdź, jak ponownie włączyć debugowanie na swo
 - **Zachowaj program uruchamiający otwierający Ustawienia Androida**, jeśli ekran główny producenta nie ma tej możliwości.
 - **Nie uruchamiaj ponownie panelu** między usunięciem ha-paneld a czynnościami, do których nadal potrzebujesz debugowania.
 
+## Usuwanie integracji
+
+1. Najpierw usuń ha-paneld ze wszystkich paneli zgodnie z opisem na początku strony. Odinstalowanie integracji nie usuwa aplikacji z paneli.
+2. W Panel Assistant 1.1 otwórz **Kopie zapasowe** na pasku bocznym Panel Assistant i usuń kopie, których nie chcesz zachować. Zrób to przed ponownym uruchomieniem Home Assistant. Jeśli nie ma już żadnych paneli, po ponownym uruchomieniu pozycja na pasku bocznym już się nie pojawi. Po odinstalowaniu integracja nie może już usuwać starych kopii za Ciebie.
+3. W Home Assistant 2026.11 lub nowszym otwórz Panel Assistant w sekcji **Ustawienia** → **Marketplace** i wybierz **Odinstaluj** z menu z trzema kropkami. W starszych wersjach otwórz HACS i wybierz **Usuń** z menu z trzema kropkami przy Panel Assistant.
+4. Uruchom ponownie Home Assistant.
+
+Niektóre pliki ustawień Panel Assistant pozostają w folderze konfiguracji Home Assistant wraz z zachowanymi kopiami zapasowymi. Panel Assistant 1.1 mógł również utworzyć w Home Assistant użytkownika o nazwie **Panel Assistant**. To konto pozostaje i możesz je usunąć.
+
 <script>
   // Panel Assistant links here with the panel's make, model and firmware
   // (make, model, fw). Each is optional; an unrecognised value is ignored.
@@ -104,7 +117,7 @@ Przed usunięciem ha-paneld sprawdź, jak ponownie włączyć debugowanie na swo
       const major = Number(fw.split('.')[0]);
       verdict =
         major >= 4
-          ? 'To firmware ma F-Droid w menu: zainstaluj z niego program uruchamiający aplikacje, zanim usuniesz ha-paneld.'
+          ? 'W menu tej wersji oprogramowania jest F-Droid. Przed usunięciem ha-paneld zainstaluj z niego program uruchamiający aplikacje i sprawdź, czy można za jego pomocą otworzyć Ustawienia Androida.'
           : 'To firmware nie pozwala wejść do Ustawień Androida z panelu. Przywrócenie debugowania wymaga aplikacji eWeLink w telefonie z panelem już powiązanym z kontem albo uruchomienia odzyskiwania z komputerem. Jeśli panel jest powiązany, najpierw zaktualizuj go do 4.0.0 lub nowszej.';
     }
     document.getElementById('removal-this-panel-verdict').textContent = verdict;

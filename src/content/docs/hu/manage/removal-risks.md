@@ -27,13 +27,17 @@ A megerősítés előtt olvasd el a paneledre vonatkozó részt.
 3. A Panel Assistant megpróbálja visszaállítani a telepítéskor módosított gyártói és kijelzőbeállításokat. Ha ez nem sikerül, figyelmeztetést naplóz, és ettől még eltávolíthatja a ha-paneld alkalmazást. Közvetlenül az eltávolítás előtt még egyszer ellenőrzi, hogy egy másik indító kezeli-e a kezdőképernyőt. Az alkalmazás eltávolítása törli a ha-paneld panelen tárolt beállításait.
 4. Sikeres eltávolításkor a panel bejegyzése is törlődik a Home Assistantból.
 
+A Panel Assistant változatlanul hagyja a hálózati hibakeresést és a böngészőmotor esetleges frissítéseit. A panel firmware-e azonban később kikapcsolhatja a hibakeresést. Ha a Panel Assistantot is el szeretnéd távolítani a Home Assistantból, lásd [Az integráció eltávolítása](#az-integráció-eltávolítása) című részt.
+
 Ha az eltávolítás félbeszakad, kövesd a hibaüzenet utasításait, mielőtt újra próbálkozol. A következő próbálkozáskor a Panel Assistant ellenőrzi a panel aktuális állapotát.
 
 <a id="reinstalling-this-panel"></a>
 
 ## A panel újratelepítése
 
-Először állítsd vissza a hibakeresést az alábbi, a paneledre vonatkozó szakasz és [A panel előkészítése](/hu/install/prepare-a-panel/#1-developer-options-and-debugging-are-on) útmutató alapján. Ezután telepítsd újra a Panel Assistantot a [Panel hozzáadása](/hu/install/installing-ha-paneld/) útmutató szerint. Az eltávolítás törli az alkalmazás beállításait. Az újratelepítés nem állítja vissza őket.
+Először állítsd vissza a hibakeresést az alábbi, a paneledre vonatkozó szakasz és [A panel előkészítése](/hu/install/prepare-a-panel/#1-developer-options-and-debugging-are-on) útmutató alapján. Ezután telepítsd újra a Panel Assistantot a [Panel hozzáadása](/hu/install/installing-ha-paneld/) útmutató szerint. Az eltávolítás törli az alkalmazás beállításait. Az újratelepítés önmagában nem állítja vissza őket. Mielőtt eltávolítod az alkalmazást, [tölts le magadnak egy biztonsági mentést](/hu/manage/install-safety/#backed-up-before-app-updates).
+
+A Panel Assistant 1.1 a panel eltávolítása után még 30 napig megőrzi a panelről nála tárolt biztonsági mentéseket. Miután újra hozzáadtad a panelt, egy rendszergazda a Panel Assistant oldalsávjában megnyithatja az **Összes panel** → **Biztonsági mentések** menüpontot, és kiválaszthat egy mentést a **Visszaállítás egy másik panel mentéséből** résznél. A Panel Assistant 1.0 a panel eltávolításakor törli a mentéseit.
 
 <a id="why-a-panel-can-get-stuck"></a>
 
@@ -49,7 +53,7 @@ Ha a hálózati hibakeresés kikapcsol, a paneltől és a firmware-től függ, h
 
 Az eWeLink kezdőképernyőjéről nem érhetők el az Android beállításai. A firmware-verziótól függ, mennyire nehéz visszakapcsolni a hibakeresést.
 
-- **4.0.0-s vagy újabb firmware.** A Sonoff F-Droid menüpontot adott a panel menüjéhez. Az innen telepített alkalmazásokat ugyanebből a menüből nyithatod meg. A ha-paneld eltávolítása előtt telepíts az F-Droidból olyan alkalmazásindítót, amely a panel alkalmazásai között megjeleníti az Android beállításait. Így később visszakapcsolhatod a hibakeresést.
+- **4.0.0-s vagy újabb firmware.** A Sonoff F-Droid menüpontot adott a panel menüjéhez. Az innen telepített alkalmazásokat ugyanebből a menüből nyithatod meg. A ha-paneld eltávolítása előtt telepíts az F-Droidból egy alkalmazásindítót. Ez az alkalmazás kilistázza a panel többi alkalmazását. Nyisd meg, és ellenőrizd, hogy el tudod-e érni belőle az Android beállításait, hogy később visszakapcsolhasd a hibakeresést. Ha nem sikerül, próbálj ki egy másik indítót, mielőtt eltávolítod a ha-paneldet.
 - **4.0.0-nál régebbi firmware.** Nincs alkalmazásbolt, és a panelről nem érhetők el az Android beállításai. Ha a panelt már összekapcsoltad egy eWeLink-fiókkal, az eWeLink telefonos alkalmazásból kapcsolhatod vissza a hibakeresést. A panel eszközbeállításainál koppints az _Device ID_ elemre addig, amíg megjelenik a _Developer mode_, majd ott kapcsold be az ADB-t. Előfordulhat, hogy a panelt utólag már nem tudod fiókhoz kapcsolni. Egy panelen a párosítási kód szürkén maradt, várakozó állapotban. Kapcsolt fiók nélkül a megmaradó lehetőség a panel helyreállítási indítása egy USB-n csatlakoztatott számítógéppel. Lásd [Az adb és a rootjog elérése](/hu/hardware/panels/sonoff/#gaining-adb-and-root-access) szakaszt. Ha a panel össze van kapcsolva az eWeLinkkel, a ha-paneld eltávolítása előtt frissítsd a firmware-t ott a 4.0.0-s vagy újabb verzióra.
 
 Az eWeLink alkalmazásban és a Panel Assistantban megjelenő firmware-verziót hasonlítsd össze, például a 4.0.12-t. A belső `ro.product.version` más érték. Lásd a [firmware-verziónkénti sajátosságokat](/hu/hardware/panels/sonoff/#firmware-quirks-by-version).
@@ -91,6 +95,15 @@ A ha-paneld eltávolítása előtt ellenőrizd, hogyan kapcsolható vissza a hib
 - **Tarts meg egy indítót, amellyel megnyithatod az Android beállításait**, ha ezt a gyártó kezdőképernyője nem teszi lehetővé.
 - **Ne indítsd újra a panelt** a ha-paneld eltávolítása és az olyan műveletek befejezése között, amelyekhez még szükséged van a hibakeresésre.
 
+## Az integráció eltávolítása
+
+1. Először távolítsd el a ha-paneldet minden panelről az oldal elején leírtak szerint. Az integráció eltávolítása nem törli az alkalmazást a panelekről.
+2. A Panel Assistant 1.1 oldalsávjában nyisd meg a **Biztonsági mentések** menüpontot, és töröld azokat a mentéseket, amelyeket nem szeretnél megtartani. Ezt a Home Assistant újraindítása előtt tedd meg. Ha már nincs egyetlen panel sem, az oldalsáv bejegyzése újraindítás után nem jelenik meg újra. Az integráció az eltávolítása után már nem tudja törölni helyetted a régi mentéseket.
+3. A Home Assistant 2026.11-es vagy újabb verziójában nyisd meg a Panel Assistantot a **Beállítások** → **Közösségi tár** (**Marketplace**) alatt, majd a hárompontos menüben válaszd az **Eltávolítás** lehetőséget. Régebbi verziókban nyisd meg a HACS-t, és a Panel Assistant hárompontos menüjében válaszd az **Eltávolítás** lehetőséget.
+4. Indítsd újra a Home Assistantot.
+
+A Panel Assistant néhány beállításfájlja a megtartott mentésekkel együtt a Home Assistant konfigurációs mappájában marad. A Panel Assistant 1.1 egy **Panel Assistant** nevű felhasználót is létrehozhatott a Home Assistantban. Ez a felhasználó megmarad, de törölheted.
+
 <script>
   // Panel Assistant links here with the panel's make, model and firmware
   // (make, model, fw). Each is optional; an unrecognised value is ignored.
@@ -113,7 +126,7 @@ A ha-paneld eltávolítása előtt ellenőrizd, hogyan kapcsolható vissza a hib
       const major = Number(fw.split('.')[0]);
       verdict =
         major >= 4
-          ? 'Ennél a firmware-nél az F-Droid elérhető a menüből. Telepíts belőle egy alkalmazásindítót a ha-paneld eltávolítása előtt.'
+          ? 'Ennél a firmware-nél az F-Droid elérhető a menüből. A ha-paneld eltávolítása előtt telepíts belőle egy alkalmazásindítót, és ellenőrizd, hogy meg tudod-e nyitni vele az Android beállításait.'
           : 'Ezzel a firmware-rel a panelről nem érhetők el az Android beállításai. A hibakeresés visszakapcsolásához az eWeLink telefonos alkalmazás kell, ha a panel már egy fiókhoz van kapcsolva, vagy helyreállítási indítás szükséges egy számítógéppel. Ha a panel fiókhoz van kapcsolva, előbb frissítsd a firmware-t 4.0.0-s vagy újabb verzióra.';
     }
     document.getElementById('removal-this-panel-verdict').textContent = verdict;

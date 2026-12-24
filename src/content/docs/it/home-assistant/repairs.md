@@ -51,6 +51,7 @@ Usa **Riprova**, con le sue verifiche di sicurezza, nella Riparazione esistente 
 - [Installazione non riuscita: autorizzazione ADB](#installazione-non-riuscita-autorizzazione-adb)
 - [Autorizzazione aggiornamento ADB](#autorizzazione-aggiornamento-adb)
 - [Certificato di Home Assistant](#home-assistant-certificate)
+- [Poco spazio sul pannello](#panel-storage-low)
 - [Un altro Home Assistant](#un-altro-home-assistant)
 
 ## Rimuovi Panel Assistant da &lt;pannello&gt;
@@ -455,6 +456,16 @@ panel_assistant:
 ```
 
 Panel Assistant usa la porta TCP 8124 all’indirizzo privato rilevato di Home Assistant. Home Assistant mantiene la porta HTTP attuale. I client esistenti e i pannelli già configurati mantengono i propri URL. Un nuovo pannello compatibile può ricevere l’indirizzo HTTPS e il certificato durante la configurazione. Completa l’accesso sul pannello affinché possa usare il certificato ricevuto.
+
+<a id="panel-storage-low"></a>
+
+## Poco spazio sul pannello
+
+**Cosa significa:** Il pannello funziona ancora, ma potrebbe non esserci spazio per il prossimo aggiornamento dell’app. Dalla versione 1.1.0-rc2, Panel Assistant invia l’aggiornamento solo se c’è spazio sufficiente. Gli aggiornamenti automatici attendono che si liberi abbastanza spazio.
+
+**Perché accade:** Per installare un aggiornamento serve spazio per più copie dell’app contemporaneamente. Android riserva parte dello spazio per sé. Su Android 11 le versioni precedenti potevano lasciare una vecchia copia dopo ogni aggiornamento fino al riavvio del pannello. La versione 1.1.0-rc2 risolve il problema, ma la sua installazione può lasciare un’ultima copia.
+
+**Come risolvere:** Riavvia il pannello e sbloccalo se richiesto. Se la Riparazione è ancora presente dopo dieci minuti, rimuovi le app che non usi dalle impostazioni Android del pannello. Conserva Panel Assistant e i suoi dati. Cancellare i dati dell’app elimina le impostazioni e l’associazione. La Riparazione scompare da sola quando lo spazio è sufficiente.
 
 <a id="another-home-assistant"></a>
 

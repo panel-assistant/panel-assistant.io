@@ -54,13 +54,15 @@ Shelly Wall Display X2i, kodnamn Jenna i den fasta programvaran.
 
 Den dolda upplåsningen nedan bekräftades på en X2i med äldre fast programvara, däribland 2.5.4. Tillgängligheten beror på versionen: en [ägarrapport om 2.8.4](https://github.com/RapierXbox/ShellyElevate/issues/125) säger att sekvensen under <span lang="en">About Device</span> inte längre öppnar utvecklarläget. Rapporten fastställer inte ett permanent borttagande eller beteendet på alla modeller. Om funktionen saknas, be Shelly om den stödda proceduren för utvecklarläge för din exakta modell och version innan du försöker installera.
 
-På den bekräftade versionen öppnar du <span lang="en">**Settings → General → About Device**</span> och trycker på två specifika etiketter i denna ordning:
+På den bekräftade versionen öppnar du <span lang="en">**Settings → General → About Device**</span> och trycker på **värdena** till höger på de här två raderna i denna ordning:
 
 > <span lang="en">**FW Version:**, **Hardware Revision:**, **FW Version:**, **FW Version:**, **Hardware Revision:**, **FW Version:**, **Hardware Revision:**, **Hardware Revision:**</span>
 
-![X2i:s About Device-skärm. Kortet Hardware Information listar serienummer, enhets-ID, numeriskt enhets-ID och hårdvarurevision, där de tre första värdena har maskerats i bilden. Kortet Software Information nedanför listar FW Version, FW Date, WebView och WebView Version. Två radetiketter är inramade: Hardware Revision i det övre kortet och FW Version i det nedre. Under korten finns ett reglage för kraschrapporter och knappen Check for update.](../../../../../../assets/shelly-x2i-about-device.png)
+![X2i:s About Device-skärm. Kortet Hardware Information listar serienummer, enhets-ID, numeriskt enhets-ID och hårdvarurevision, där de tre första värdena har maskerats i bilden. Kortet Software Information nedanför listar FW Version, FW Date, WebView och WebView Version. På raden Hardware Revision på det övre kortet och raden FW Version på det nedre har värdet till höger en heldragen ram och etiketten till vänster en streckad ram. Under korten finns ett reglage för kraschrapporter och knappen Check for update.](../../../../../../assets/shelly-x2i-developer-mode-taps.png)
 
-**Tryck på själva de två inramade etiketterna**, inte på värdena till höger eller kortrubrikerna <span lang="en">”Hardware Information”</span> och <span lang="en">”Software Information”</span>. Korrekta tryckpunkter garanterar inte att upplåsningen finns i din fasta programvara.
+**Tryck på de två värdena med heldragna ramar. Om inget öppnas upprepar du samma sekvens på de två etiketterna med streckade ramar.** Vi har låst upp två X2i-paneler. Den ena reagerade bara på tryck på värdena och den andra bara på tryck på etiketterna. Båda körde version 2.5.4 av den fasta programvaran och vi vet inte varför de reagerade olika.
+
+Det händer inget när du trycker på kortrubrikerna <span lang="en">”Hardware Information”</span> och <span lang="en">”Software Information”</span>. Korrekta tryckpunkter garanterar inte att upplåsningen finns i din fasta programvara.
 
 Skärmen återgår till hemskärmen efter några sekunders inaktivitet, så tryck i jämn takt utan att pausa för att kontrollera mellan tryckningarna.
 

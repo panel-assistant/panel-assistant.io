@@ -15,7 +15,8 @@ Rendszergazdaként lépj be a Home Assistantba, majd a **Beállítások** → **
 
 - Telepített [integráció](/hu/home-assistant/custom-integration/) és rendszergazdai fiók.
 - Chromium-alapú böngésző, például Chrome vagy Edge. A Firefox és a Safari nem tud USB-eszközökkel kommunikálni.
-- USB-kábel, amellyel a panelt a böngészőt futtató számítógéphez vagy telefonhoz csatlakoztatod. A kábelt ne a Home Assistant-kiszolgálóhoz csatlakoztasd.
+- Adatátvitelre alkalmas USB-kábel, amellyel a panelt a böngészőt futtató számítógéphez csatlakoztatod. A kábelt ne a Home Assistant-kiszolgálóhoz csatlakoztasd.
+- Hozzáférés a panel USB-portjához. Fali panelen a port a hátlapon vagy a burkolaton belül is lehet. Először nézd meg a modelled [hardveroldalát](/hu/hardware/). Ha ott nincs feltüntetve a port helye, kérdezd meg az eladót. Ha a panel közvetlenül a villamos hálózatra van bekötve, kapcsold le a hozzá tartozó kismegszakítót, mielőtt leveszed a falról. Hagyd lekapcsolva, amíg a panel számítógéphez csatlakozik.
 - Bekapcsolt USB-hibakeresés a panel fejlesztői beállításaiban. Ha csatlakozáskor a panel engedélyt kér, valakinek helyben jóvá kell hagynia. Egyes panelek nem kérnek engedélyt. A [hardveroldalakon](/hu/hardware/) megtalálod az ismert hibakeresési eljárásokat és azokat a modelleket, amelyeknél a kezdeti USB-hozzáférés még nincs igazolva.
 
 ## A telepítés menete
@@ -25,6 +26,8 @@ Rendszergazdaként lépj be a Home Assistantba, majd a **Beállítások** → **
 3. Ha a panel az USB-hibakeresés engedélyezését kéri, jelöld be a **Mindig engedélyezze erről a számítógépről** (**Always allow from this computer**) jelölőnégyzetet, majd hagyd jóvá a panel képernyőjén. Egyes panelek nem kérnek engedélyt, és a telepítő rögtön továbblép.
 4. Új telepítésnél erősítsd meg a műveletet, mielőtt a telepítő másolná vagy telepítené az alkalmazást. Ha pontosan a kiválasztott build van már telepítve, a **Tovább** gomb befejezi a beállítását. Ha az alkalmazás másik buildje van telepítve, a telepítő szükség esetén bekapcsolja a hálózati ADB-t, hogy újra csatlakoztassa a Panel Assistanthoz. Ilyenkor nem telepít frissítést.
 5. Hagyd csatlakoztatva a kábelt és nyitva a telepítőablakot, amíg a telepítő nem jelzi, hogy a telepítés befejeződött. Ha a panel még nincs Wi-Fi-hálózaton, a telepítő USB-n keresztül megnyitja a panel Wi-Fi-beállításait, megvárja, amíg ott csatlakoztatod, majd amint a panel címet kap a hálózatodon, ugyanabban a lapban folytatja a beállítást. Ezt a lépést ki is hagyhatod, és később a panel kijelzőjéről csatlakozhatsz Wi-Fihez. Ha a számítógép ugyanazon a hálózaton van, a telepítő automatikusan megnyitja a panel beállítóvarázslóját; ha arra kér, hogy a panel kijelzőjén fejezd be a beállítást, vagy azt jelzi, hogy a panel egy másik Home Assistant-rendszerbe van bejelentkezve, kövesd a megjelenő utasításokat.
+
+Ha a panel nem jelenik meg a böngésző listájában, ellenőrizd, hogy be van-e kapcsolva az USB-hibakeresés, majd próbálj ki egy másik kábelt. Egyes kábelek árammal látják el a panelt, de adatot nem továbbítanak. Windows alatt egy hiányzó USB-illesztőprogram miatt is kimaradhat a panel a listából. Mac és Linux rendszerű számítógépeken általában nincs szükség külön illesztőprogramra.
 
 Ha közben kihúzódik a kábel, csatlakoztasd újra, és várd meg, amíg a panel elindul. Ha a hibaüzenet újrapróbálkozást kér, kattints a **Próbálja újra**, majd a **Panel keresése** gombra. Ha bezártad a telepítőablakot, nyisd meg újra a Home Assistantból ugyanabban a böngészőben, és válaszd ki ugyanazt a verziót. Az USB-telepítő folytathatja a mentett folyamatot ugyanazon a panelen, ugyanazzal a kiadással, ha az ellenőrzések sikeresek. Ha a telepítő megáll, kövesd a képernyőn megjelenő utasításokat.
 

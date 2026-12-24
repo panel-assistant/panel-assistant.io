@@ -52,6 +52,7 @@ Använd **Försök igen** (**Try again**) i den befintliga reparationen först e
 - [Installationsfel som kräver ADB-godkännande](#installer-failure-adb-authorization)
 - [Godkänn ADB-uppdateringar](#adb-update-authorization)
 - [Home Assistants certifikat](#home-assistant-certificate)
+- [Lite ledigt lagringsutrymme på panelen](#panel-storage-low)
 - [En annan Home Assistant-instans](#another-home-assistant)
 
 <a id="remove-panel-assistant-from-panel"></a>
@@ -461,6 +462,16 @@ panel_assistant:
 ```
 
 Panel Assistant använder TCP-port 8124 på den privata adress som Panel Assistant upptäcker för Home Assistant. Home Assistant behåller sin nuvarande HTTP-port och befintliga klienter och konfigurerade paneler behåller sina URL:er. En kompatibel ny panel kan få HTTPS-adressen och certifikatet vid konfigurationen. Slutför inloggningen på panelen så att den kan använda det mottagna certifikatet.
+
+<a id="panel-storage-low"></a>
+
+## Lite ledigt lagringsutrymme på panelen
+
+**Vad det betyder.** Panelen fungerar fortfarande, men utrymmet kanske inte räcker för nästa appuppdatering. Från 1.1.0-rc2 skickar Panel Assistant bara uppdateringar som får plats på panelen. Automatiska uppdateringar väntar tills det finns tillräckligt med utrymme.
+
+**Varför det händer.** Installationen kräver plats för flera kopior av appen samtidigt. Android reserverar också en del utrymme. På Android 11 kunde äldre versioner lämna kvar en gammal kopia efter varje uppdatering tills panelen startades om. Version 1.1.0-rc2 förhindrar detta, men när den installeras kan en sista kopia bli kvar.
+
+**Så åtgärdar du det.** Starta om panelen och lås upp den om du uppmanas att göra det. Om reparationen finns kvar efter tio minuter, ta bort appar du inte använder i panelens Android-inställningar. Behåll Panel Assistant och appens data. Om du rensar appens data försvinner inställningarna och parkopplingen. Reparationen försvinner automatiskt när utrymmet räcker.
 
 <a id="another-home-assistant"></a>
 

@@ -54,13 +54,15 @@ Shelly Wall Display X2i, firmwarekodenavn Jenna.
 
 Den skjulte oplåsning nedenfor blev bekræftet på en X2i med tidligere firmware, herunder 2.5.4. Tilgængeligheden afhænger af firmwaren: en [ejerrapport om 2.8.4](https://github.com/RapierXbox/ShellyElevate/issues/125) siger, at sekvensen under Om enheden ikke længere åbner udviklertilstand. Rapporten fastslår ikke permanent fjernelse eller adfærden på alle modeller. Hvis den ikke er tilgængelig, skal du bede Shelly om den understøttede procedure til udviklertilstand for netop din model og firmware, før du forsøger installation.
 
-På den bekræftede firmware åbner du <span lang="en">**Settings → General → About Device**</span> og trykker på to bestemte etiketter i denne rækkefølge:
+På den bekræftede firmware åbner du <span lang="en">**Settings → General → About Device**</span> og trykker på **værdierne** til højre i disse to rækker i denne rækkefølge:
 
 > <span lang="en">**FW Version:**, **Hardware Revision:**, **FW Version:**, **FW Version:**, **Hardware Revision:**, **FW Version:**, **Hardware Revision:**, **Hardware Revision:**</span>
 
-![X2i's skærm Om enheden. Et kort med hardwareoplysninger viser serienummer, enheds-ID, numerisk enheds-ID og hardwarerevision; de første tre værdier er skjult i billedet. Et kort med softwareoplysninger nedenunder viser firmwareversion, firmwaredato, WebView og WebView-version. To rækkeetiketter er markeret: Hardware Revision i det øverste kort og FW Version i det nederste. Under kortene findes en kontakt til nedbrudsrapporter og en knap til at søge efter opdateringer.](../../../../../../assets/shelly-x2i-about-device.png)
+![X2i's skærm Om enheden. Et kort med hardwareoplysninger viser serienummer, enheds-ID, numerisk enheds-ID og hardwarerevision; de første tre værdier er skjult i billedet. Et kort med softwareoplysninger nedenunder viser firmwareversion, firmwaredato, WebView og WebView-version. I rækken Hardware Revision på det øverste kort og rækken FW Version på det nederste har værdien til højre en fuldt optrukket ramme og etiketten til venstre en stiplet ramme. Under kortene findes en kontakt til nedbrudsrapporter og en knap til at søge efter opdateringer.](../../../../../../assets/shelly-x2i-developer-mode-taps.png)
 
-**Tryk på selve de to markerede etiketter**, frem for værdierne til højre eller kortoverskrifterne <span lang="en">"Hardware Information"</span> og <span lang="en">"Software Information"</span>. De korrekte tryksteder garanterer ikke, at oplåsningen findes på din firmware.
+**Tryk på de to værdier med fuldt optrukne rammer. Hvis der ikke åbnes noget, skal du gentage rækkefølgen på de to etiketter med stiplede rammer.** Vi har låst to X2i-paneler op. Det ene reagerede kun på værdierne, det andet kun på etiketterne. Begge kørte firmware 2.5.4, og vi ved ikke, hvorfor de reagerede forskelligt.
+
+Der sker ikke noget, når du trykker på kortoverskrifterne <span lang="en">"Hardware Information"</span> og <span lang="en">"Software Information"</span>. De korrekte tryksteder garanterer ikke, at oplåsningen findes på din firmware.
 
 Skærmen vender tilbage til startvisningen efter få sekunders inaktivitet, så tryk i et jævnt tempo frem for at holde pause for at kontrollere mellem trykkene.
 

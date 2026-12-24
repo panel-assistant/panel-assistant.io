@@ -27,13 +27,17 @@ Lue paneeliasi koskeva osio ennen vahvistamista.
 3. Panel Assistant yrittää palauttaa valmistajan asetukset ja näyttöasetukset, joita se muutti asennuksen yhteydessä. Jos asetuksia ei saada palautettua, Panel Assistant kirjaa varoituksen ja voi silti poistaa ha-paneldin. Välittömästi ennen asennuksen poistamista Panel Assistant tarkistaa uudelleen, että aloitusnäyttö on toisen käynnistyssovelluksen hallinnassa. Asennuksen poistaminen poistaa ha-paneldin asetukset paneelista.
 4. Onnistunut poisto poistaa myös paneelin tietueen Home Assistantista.
 
+Panel Assistant ei muuta verkkovirheenkorjauksen asetuksia eikä peru selaimen moottorin mahdollisia päivityksiä. Paneelin laiteohjelmisto voi kuitenkin myöhemmin poistaa virheenkorjauksen käytöstä. Jos haluat poistaa myös Panel Assistantin Home Assistantista, katso [Integraation poistaminen](#integraation-poistaminen).
+
 Jos poisto keskeytyy, noudata virheilmoituksen ohjeita ennen uutta yritystä. Panel Assistant tarkistaa paneelin senhetkisen tilan seuraavalla yrityksellä.
 
 <a id="reinstalling-this-panel"></a>
 
 ## Asenna Panel Assistant uudelleen paneeliin
 
-Palauta ensin pääsy virheenkorjaukseen noudattamalla alla olevaa paneelisi osiota ja ohjetta [Valmistele paneeli](/fi/install/prepare-a-panel/#1-developer-options-and-debugging-are-on). Asenna sitten Panel Assistant uudelleen ohjeen [Lisää paneeli](/fi/install/installing-ha-paneld/) mukaan. Poistaminen hävittää sovelluksen asetukset. Uudelleenasennus ei palauta niitä.
+Palauta ensin pääsy virheenkorjaukseen noudattamalla alla olevaa paneelisi osiota ja ohjetta [Valmistele paneeli](/fi/install/prepare-a-panel/#1-developer-options-and-debugging-are-on). Asenna sitten Panel Assistant uudelleen ohjeen [Lisää paneeli](/fi/install/installing-ha-paneld/) mukaan. Kun poistat sovelluksen, sen asetukset poistuvat. Pelkkä uudelleenasennus ei palauta niitä. [Lataa varmuuskopio itse](/fi/manage/install-safety/#backed-up-before-app-updates) ennen sovelluksen poistamista.
+
+Panel Assistant 1.1 säilyttää lisäksi hallussaan olevat paneelin varmuuskopiot 30 päivän ajan paneelin poistamisen jälkeen. Kun olet lisännyt paneelin uudelleen, ylläpitäjä voi avata Panel Assistantin sivupalkista kohdan **Kaikki paneelit** → **Varmuuskopiot** ja valita varmuuskopion kohdasta **Palauta toisesta paneelista**. Panel Assistant 1.0 poistaa varmuuskopionsa, kun paneeli poistetaan.
 
 <a id="why-a-panel-can-get-stuck"></a>
 
@@ -49,7 +53,7 @@ Jos verkkovirheenkorjaus poistuu käytöstä, sen palautustapa riippuu paneelist
 
 eWeLinkin aloitusnäytöstä ei pääse Androidin asetuksiin. Laiteohjelmiston versio ratkaisee, kuinka hankalaa virheenkorjauksen palauttaminen on.
 
-- **Laiteohjelmisto 4.0.0 tai uudempi.** Sonoff lisäsi F-Droidin paneelin valikkoon. Sen kautta asennetut sovellukset voi avata samasta valikosta. Asenna F-Droidista käynnistyssovellus ennen ha-paneldin poistamista. Se näyttää Androidin asetukset paneelin sovellusluettelossa, joten saat virheenkorjauksen myöhemmin takaisin käyttöön.
+- **Laiteohjelmisto 4.0.0 tai uudempi.** Sonoff lisäsi F-Droidin paneelin valikkoon. Sen kautta asennetut sovellukset voi avata samasta valikosta. Asenna F-Droidista käynnistyssovellus ennen ha-paneldin poistamista. Se luettelee paneelin muut sovellukset. Avaa käynnistyssovellus ja tarkista, että saat sen kautta Androidin asetukset auki, jotta voit myöhemmin ottaa virheenkorjauksen uudelleen käyttöön. Jos tämä ei onnistu, kokeile toista käynnistyssovellusta ennen ha-paneldin poistamista.
 - **Laiteohjelmistoa 4.0.0 vanhemmat versiot.** Paneelissa ei ole sovelluskauppaa eikä siitä pääse Androidin asetuksiin. Jos paneeli on jo liitetty eWeLink-tiliin, voit ottaa virheenkorjauksen takaisin käyttöön puhelimen eWeLink-sovelluksessa. Napauta paneelin laiteasetuksissa kohtaa _Device ID_, kunnes _Developer mode_ tulee näkyviin, ja ota ADB siinä käyttöön. Paneelin liittäminen tiliin jälkikäteen ei välttämättä onnistu. Yhdessä paneelissa pariliitoskoodi jäi harmaaksi odotustilaan. Jos paneelia ei ole liitetty tiliin, jäljelle jää käynnistys palautustilaan tietokoneen ollessa kytkettynä USB:llä. Katso [ADB- ja root-oikeuksien hankkiminen](/fi/hardware/panels/sonoff/#gaining-adb-and-root-access). Jos paneeli on liitetty eWeLinkiin, päivitä se siellä versioon 4.0.0 tai uudempaan ennen ha-paneldin poistamista.
 
 Vertaa eWeLink-sovelluksen ja Panel Assistantin näyttämää laiteohjelmistoversiota, esimerkiksi 4.0.12. Sisäistä `ro.product.version`-arvoa ei käytetä vertailussa. Katso [Laiteohjelmistoversioiden erityispiirteet](/fi/hardware/panels/sonoff/#firmware-quirks-by-version).
@@ -91,6 +95,15 @@ Selvitä ennen ha-paneldin poistamista, kuinka virheenkorjaus otetaan uudelleen 
 - **Säilytä käynnistyssovellus, joka avaa Androidin asetukset**, jos valmistajan aloitusnäytöstä ei pääse niihin.
 - **Älä käynnistä paneelia uudelleen** ha-paneldin poistamisen ja niiden toimien välissä, joihin vielä tarvitset virheenkorjausta.
 
+## Integraation poistaminen
+
+1. Poista ensin ha-paneld kaikista paneeleista tämän sivun alussa kuvatulla tavalla. Integraation poistaminen ei poista sovellusta paneeleista.
+2. Avaa Panel Assistant 1.1:n sivupalkista **Varmuuskopiot** ja poista varmuuskopiot, joita et halua säilyttää. Tee tämä ennen kuin käynnistät Home Assistantin uudelleen. Kun paneeleita ei enää ole, sivupalkin valinta ei palaa näkyviin uudelleenkäynnistyksen jälkeen. Poistettu integraatio ei enää voi poistaa vanhoja varmuuskopioita puolestasi.
+3. Avaa Home Assistantin versiossa 2026.11 tai uudemmassa Panel Assistant kohdasta **Asetukset** → **Markkinapaikka** (Marketplace) ja valitse kolmen pisteen valikosta **Poista asennus**. Avaa vanhemmissa versioissa HACS ja valitse Panel Assistantin kolmen pisteen valikosta **Poista**.
+4. Käynnistä Home Assistant uudelleen.
+
+Osa Panel Assistantin asetustiedostoista jää Home Assistantin määrityskansioon säilyttämiesi varmuuskopioiden kanssa. Panel Assistant 1.1 on myös saattanut luoda Home Assistantiin käyttäjän nimeltä **Panel Assistant**. Käyttäjä säilyy, ja voit poistaa sen.
+
 <script>
   // Panel Assistant links here with the panel's make, model and firmware
   // (make, model, fw). Each is optional; an unrecognised value is ignored.
@@ -113,7 +126,7 @@ Selvitä ennen ha-paneldin poistamista, kuinka virheenkorjaus otetaan uudelleen 
       const major = Number(fw.split('.')[0]);
       verdict =
         major >= 4
-          ? 'Tämän laiteohjelmiston valikossa on F-Droid. Asenna sieltä käynnistyssovellus ennen ha-paneldin poistamista.'
+          ? 'Tämän laiteohjelmiston valikossa on F-Droid. Ennen kuin poistat ha-paneldin, asenna sieltä käynnistyssovellus ja tarkista, että sillä voi avata Androidin asetukset.'
           : 'Tästä laiteohjelmistosta ei pääse paneelin kautta Androidin asetuksiin. Virheenkorjauksen palauttamiseen tarvitaan puhelimen eWeLink-sovellus ja valmiiksi tiliin liitetty paneeli tai käynnistys palautustilaan tietokoneen avulla. Jos paneeli on liitetty tiliin, päivitä se ensin versioon 4.0.0 tai uudempaan.';
     }
     document.getElementById('removal-this-panel-verdict').textContent = verdict;
