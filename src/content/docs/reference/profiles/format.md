@@ -9,16 +9,16 @@ Runtime panel profiles are YAML documents with a closed, versioned schema. This 
 
 Every profile contains these conceptual sections:
 
-| Section                  | Purpose                                                                                                                             |
-| ------------------------ | ----------------------------------------------------------------------------------------------------------------------------------- |
-| Schema                   | Selects the profile document language understood by ha-paneld.                                                                      |
-| Identity                 | Stable profile ID and independently versioned profile content.                                                                      |
-| Metadata                 | Human name, author, source, display-only links, licence, maturity, tested firmware and known limitations.                           |
-| Requirements             | Minimum compatible ha-paneld core and the compiled drivers/features the document requires.                                          |
-| Match                    | Bounded rules over the panel fingerprint.                                                                                           |
-| Capabilities and drivers | Hardware facts plus compiled driver selections and typed parameters.                                                                |
-| Named strategies         | Optional core-owned rules for the small set of supported firmware/model-dependent values.                                           |
-| Provisioning intent      | Access guidance, software/display recommendations, package desired state and selected core-owned recipes; never a permission grant. |
+| Section                  | Purpose                                                                                                            |
+| ------------------------ | ------------------------------------------------------------------------------------------------------------------ |
+| Schema                   | Selects the profile document language understood by ha-paneld.                                                     |
+| Identity                 | Stable profile ID and independently versioned profile content.                                                     |
+| Metadata                 | Human name, author, source, display-only links, licence, maturity, tested firmware and known limitations.          |
+| Requirements             | Minimum compatible ha-paneld core and the compiled drivers/features the document requires.                         |
+| Match                    | Bounded rules over the panel fingerprint.                                                                          |
+| Capabilities and drivers | Hardware facts plus compiled driver selections and typed parameters.                                               |
+| Named strategies         | Optional core-owned rules for the small set of supported firmware/model-dependent values.                          |
+| Provisioning intent      | Software/display recommendations, package desired state and selected core-owned recipes; never a permission grant. |
 
 Root fields include `schema`, `id`, `version`, `display_name`, `soc_class`, `soc`, `metadata`, `requires`, `match`, `platform`, `hardware`, `sensors`, `identity`, `input`, `cpu`, `display` and `provisioning`. Field names are lowercase `snake_case`; values are case-sensitive unless their field description says otherwise. See the [minimal community example](https://github.com/panel-assistant/android/blob/main/docs/profiles/examples/minimal-community.yaml).
 
@@ -48,7 +48,7 @@ The schema version belongs to ha-paneld. Authors must not increment it to versio
 
 ## Annotated schema-2 field overview
 
-“Required” means the key must be present with the stated type. “Optional; default …” means omission (or null for an optional field) produces that value. Unknown keys at every level are errors. All integers must fit a signed 32-bit value before the narrower field range is checked, and all numbers must remain finite when converted to a 32-bit float where the field uses a number.
+“Required” means the key must be present with the stated type. “Optional; default …” means omission (or null for an optional field) produces that value. `metadata.maturity`, a predicate’s `field` and `op`, and a package’s `desired_state` and `importance` can be left out but not set to null. Unknown keys at every level are errors. All integers must fit a signed 32-bit value before the narrower field range is checked, and all numbers must remain finite when converted to a 32-bit float where the field uses a number.
 
 ### Root fields
 
@@ -79,7 +79,7 @@ The schema version belongs to ha-paneld. Authors must not increment it to versio
 | `metadata.author`           | Required                  | Non-blank string, 1 to 100 characters.                                                                                                                                                                                                             |
 | `metadata.source`           | Optional; default absent  | Absolute HTTPS URL, at most 500 characters, with a non-empty host and no user-information component.                                                                                                                                               |
 | `metadata.links`            | Optional; default `[]`    | List of at most eight display-only external links. ha-paneld never fetches, preloads or uses them for provisioning. URLs and labels must be unique and a link cannot repeat `metadata.source`.                                                     |
-| `metadata.links[].label`    | Required per item         | Non-blank display label, 1 to 48 characters, without control or bidirectional-formatting characters. The Profiles UI also shows the destination hostname in an isolated text run.                                                                  |
+| `metadata.links[].label`    | Required per item         | Non-blank display label, 1 to 48 characters, without control or Unicode format characters. The Profiles UI also shows the destination hostname in an isolated text run.                                                                            |
 | `metadata.links[].url`      | Required per item         | Absolute HTTPS URL using the same 500-character, host and no-user-information rules as `metadata.source`.                                                                                                                                          |
 | `metadata.license`          | Required                  | SPDX-style string consisting of one or more 1 to 64 character identifiers matching `[A-Za-z0-9][A-Za-z0-9.+-]*`, separated only by `AND` or `OR`. Parentheses, `WITH` and arbitrary prose are not accepted.                                        |
 | `metadata.maturity`         | Optional; default `draft` | `draft`, `experimental` or `verified`.                                                                                                                                                                                                             |
@@ -104,16 +104,16 @@ The schema version belongs to ha-paneld. Authors must not increment it to versio
 
 `match.any` is OR across groups; one group’s `all` list is AND across predicates; one predicate’s `values` list is OR. Comparisons are case-sensitive against build facts that ha-paneld has already lowercased.
 
-| Field                      | Presence                   | Type and validation                                                                                                           |
-| -------------------------- | -------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
-| `match.priority`           | Required                   | Integer 0 to 1000; tie-breaks profiles after matched group priority.                                                          |
-| `match.fallback`           | Required                   | Boolean. `true` is valid only for the bundled profile whose ID is `generic`; imported/community profiles cannot be fallbacks. |
-| `match.any`                | Required                   | List of at most 64 group objects. A non-fallback profile requires at least one group; bundled Generic may use an empty list.  |
-| `match.any[].priority`     | Required                   | Integer 0 to 1000; branch specificity used before profile priority.                                                           |
-| `match.any[].all`          | Required                   | List of 1 to 8 predicate objects.                                                                                             |
-| `match.any[].all[].field`  | Optional; default `model`  | `model`, `device`, `product_version` or `build_display`.                                                                      |
-| `match.any[].all[].op`     | Optional; default `equals` | `equals`, `starts_with` or `contains`.                                                                                        |
-| `match.any[].all[].values` | Required                   | List of 1 to 32 non-blank lowercase strings; each is at most 100 characters and cannot contain C0 or DEL control characters.  |
+| Field                      | Presence                   | Type and validation                                                                                                                                                                                                                                               |
+| -------------------------- | -------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `match.priority`           | Required                   | Integer 0 to 1000; tie-breaks profiles after matched group priority.                                                                                                                                                                                              |
+| `match.fallback`           | Required                   | Boolean. `true` is valid only for the bundled profile whose ID is `generic`; imported/community profiles cannot be fallbacks.                                                                                                                                     |
+| `match.any`                | Required                   | List of at most 64 group objects. A non-fallback profile requires at least one group; bundled Generic may use an empty list.                                                                                                                                      |
+| `match.any[].priority`     | Required                   | Integer 0 to 1000; branch specificity used before profile priority.                                                                                                                                                                                               |
+| `match.any[].all`          | Required                   | List of 1 to 8 predicate objects.                                                                                                                                                                                                                                 |
+| `match.any[].all[].field`  | Optional; default `model`  | `model`, `device`, `product_version` or `build_display`. Panel app 1.1 also accepts `lineage_device`, `system_device`, `smatek_show_navigationbar`, `oem_product_brand`, `px30_evb_variant`, `oem_product_name`, `build_type`, `hardware`, `board` and `product`. |
+| `match.any[].all[].op`     | Optional; default `equals` | `equals`, `starts_with` or `contains`. Panel app 1.1 also accepts `not_equals`. In 1.1 a group needs at least one predicate that does not use `not_equals`.                                                                                                       |
+| `match.any[].all[].values` | Required                   | List of 1 to 32 non-blank lowercase strings; each is at most 100 characters and cannot contain C0 or DEL control characters.                                                                                                                                      |
 
 ### `platform` and `hardware`
 
@@ -131,7 +131,7 @@ The schema version belongs to ha-paneld. Authors must not increment it to versio
 | `hardware.has_button_backlight`          | Optional; default `false`    | Boolean; selects the bounded helper-backed button-backlight capability when true.                                                                                                                                                                                                                                                                                                                                                   |
 | `hardware.local_wake`                    | Optional; default absent     | List of unique values from `touch`, `proximity` and `button`: the ways a fully dark panel can be woken at the panel itself. `touch` means any touch wakes it, `proximity` means a wave wakes it once proximity has been calibrated, and `button` means a hardware button wakes it. Omit it when unknown; an empty list declares that only Home Assistant wakes the panel. Home Assistant can always wake it, so it is never listed. |
 | `hardware.zigbee_gateway_dir`            | Optional; default absent     | Exact allowlisted path `/vendor/bin/siliconlabs_host`; no other path is accepted.                                                                                                                                                                                                                                                                                                                                                   |
-| `hardware.relay_base`                    | Optional; default absent     | One exact allowlisted path: `/sys/class/relay`, `/sys/class/st_relay` or `/sys/class/strelay`.                                                                                                                                                                                                                                                                                                                                      |
+| `hardware.relay_base`                    | Optional; default absent     | One exact allowlisted path: `/sys/class/relay`, `/sys/class/st_relay` or `/sys/class/strelay`. Panel app 1.1 also accepts `/sys/devices/platform/leds`.                                                                                                                                                                                                                                                                             |
 | `hardware.relay_base_fallbacks`          | Optional; default `[]`       | List of at most three paths from the same relay allowlist. Entries must be unique and must not repeat `relay_base`.                                                                                                                                                                                                                                                                                                                 |
 | `hardware.button_led_gpio_base`          | Optional; default absent     | Integer 0 to 4092, representing the first GPIO in a four-GPIO block.                                                                                                                                                                                                                                                                                                                                                                |
 | `hardware.camera`                        | Optional; default absent     | Boolean with three states: omission permits Android enumeration, `true` declares a candidate even when enumeration fails, and `false` suppresses the camera. Capture always requires an attached on-screen indicator; while the display is off it also requires live LED indication. Without off-display indication, capture stops when the display turns off.                                                                      |
@@ -157,37 +157,37 @@ A stored schema-2 revision may contain `proximity_near_below`, `proximity_near_r
 
 ### `input`, `cpu` and `display`
 
-| Field                              | Presence                  | Type and validation                                                                                                                                      |
-| ---------------------------------- | ------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `input.evdev_buttons`              | Optional; default `[]`    | List of at most 32 evdev mapping objects. Duplicate `(sw, code)` pairs are rejected even if their nodes differ.                                          |
-| `input.evdev_buttons[].node`       | Required per item         | String matching `/dev/input/eventN`, where `N` is 1 to 3 decimal digits. No other device path is accepted.                                               |
-| `input.evdev_buttons[].code`       | Required per item         | Integer Linux input/switch code 1 to 767.                                                                                                                |
-| `input.evdev_buttons[].grab`       | Required per item         | Boolean; true requests exclusive `EVIOCGRAB`.                                                                                                            |
-| `input.evdev_buttons[].event_type` | Required per item         | String of at most 64 characters matching `KEYCODE_[A-Z0-9_]+`.                                                                                           |
-| `input.evdev_buttons[].sw`         | Optional; default `false` | Boolean; false selects `EV_KEY`, true selects `EV_SW`.                                                                                                   |
-| `input.evdev_buttons[].release`    | Optional; default `false` | Boolean; true also reports the key's release, as the `event_type` value followed by `_RELEASED`.                                                         |
-| `cpu.governors`                    | Optional; default absent  | Mapping whose only allowed keys are `Performance`, `Efficiency` and `Auto`. Each value is a 1 to 32 character governor name matching `[a-z][a-z0-9_-]*`. |
-| `display.physical_ppi`             | Optional; default absent  | Integer 50 to 1000.                                                                                                                                      |
+| Field                               | Presence                             | Type and validation                                                                                                                                                                            |
+| ----------------------------------- | ------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `input.evdev_buttons`               | Optional; default `[]`               | List of at most 32 evdev mapping objects. Duplicate `(sw, code)` pairs are rejected even if their nodes differ. Mappings with different `device_name` values may share a pair.                 |
+| `input.evdev_buttons[].node`        | Required unless `device_name` is set | String matching `/dev/input/eventN`, where `N` is 1 to 3 decimal digits. No other device path is accepted.                                                                                     |
+| `input.evdev_buttons[].device_name` | Required unless `node` is set        | Exact Android input device name, at most 128 characters. Keys arrive through Android’s `AccessibilityService`, without the helper. Cannot be combined with `node`, `grab: true` or `sw: true`. |
+| `input.evdev_buttons[].code`        | Required per item                    | Integer Linux input/switch code 1 to 767.                                                                                                                                                      |
+| `input.evdev_buttons[].grab`        | Required per item                    | Boolean; true requests exclusive `EVIOCGRAB`.                                                                                                                                                  |
+| `input.evdev_buttons[].event_type`  | Required per item                    | String of at most 64 characters matching `KEYCODE_[A-Z0-9_]+`.                                                                                                                                 |
+| `input.evdev_buttons[].sw`          | Optional; default `false`            | Boolean; false selects `EV_KEY`, true selects `EV_SW`.                                                                                                                                         |
+| `input.evdev_buttons[].release`     | Optional; default `false`            | Boolean; true also reports the key's release, as the `event_type` value followed by `_RELEASED`.                                                                                               |
+| `cpu.governors`                     | Optional; default absent             | Mapping whose only allowed keys are `Performance`, `Efficiency` and `Auto`. Each value is a 1 to 32 character governor name matching `[a-z][a-z0-9_-]*`.                                       |
+| `display.physical_ppi`              | Optional; default absent             | Integer 50 to 1000.                                                                                                                                                                            |
 
 ### `provisioning`
 
-| Field                                         | Presence                       | Type and validation                                                                                                                                                                          |
-| --------------------------------------------- | ------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `provisioning.access`                         | Optional; default `{}`         | Access recommendation mapping.                                                                                                                                                               |
-| `provisioning.access.shizuku`                 | Retired compatibility field    | Old values are accepted and ignored. They provide no runtime access route.                                                                                                                   |
-| `provisioning.software`                       | Optional; default `{}`         | Core-owned software policy mapping.                                                                                                                                                          |
-| `provisioning.software.webview.artifact`      | Optional; default absent       | A core-owned ID from the table below. A profile cannot provide the URL, version or signer hash.                                                                                              |
-| `provisioning.software.companion.max_version` | Optional; default absent       | Dotted release version using the same syntax and 64-character bound as `requires.min_core_version`.                                                                                          |
-| `provisioning.display.density`                | Optional; default absent       | Integer 80 to 640 dpi, or the named strategy `nspanel-variant`.                                                                                                                              |
-| `provisioning.display.font_scale`             | Optional; default absent       | Finite number from 0.5 through 1.5.                                                                                                                                                          |
-| `provisioning.packages`                       | Optional; default `[]`         | List of 0 to 128 package desired-state objects.                                                                                                                                              |
-| `provisioning.packages[].package`             | Required per item              | Unique Android package name matching `[A-Za-z][A-Za-z0-9_]*(\.[A-Za-z0-9_]+)+`.                                                                                                              |
-| `provisioning.packages[].desired_state`       | Optional; default `disabled`   | `disabled`. This describes the target state and is not execution consent.                                                                                                                    |
-| `provisioning.packages[].importance`          | Optional; default `optional`   | `recommended` or `optional`. Importance controls presentation only and never means apply by default.                                                                                         |
-| `provisioning.packages[].tags`                | Optional; default `[]`         | List of at most eight tags. Each is 1 to 24 characters, starts with a lowercase ASCII letter and then contains only lowercase letters, digits or `-`.                                        |
-| `provisioning.packages[].note`                | Optional; default empty string | String at most 500 characters. Notes are supplementary explanations, not procedures.                                                                                                         |
-| `provisioning.recipes`                        | Optional; default `[]`         | List of at most 32 core-owned recipe selections.                                                                                                                                             |
-| `provisioning.recipes[].id`                   | Required per item              | Unique registered ID. Schema 2 knows `nspanel-pro.watchdog-e2big-repair` and `tpa10.vendor-stack-minimize`. Recipe entries cannot contain arguments, commands, URLs or workflow definitions. |
+| Field                                         | Presence                                                   | Type and validation                                                                                                                                                                          |
+| --------------------------------------------- | ---------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `provisioning.access.shizuku`                 | Retired compatibility field                                | Old values are accepted and ignored. They provide no runtime access route.                                                                                                                   |
+| `provisioning.software`                       | Optional; default `{}`                                     | Core-owned software policy mapping.                                                                                                                                                          |
+| `provisioning.software.webview.artifact`      | Optional; default absent                                   | A core-owned ID from the table below. A profile cannot provide the URL, version or signer hash.                                                                                              |
+| `provisioning.software.companion.max_version` | Required when `provisioning.software.companion` is present | Dotted release version using the same syntax and 64-character bound as `requires.min_core_version`.                                                                                          |
+| `provisioning.display.density`                | Optional; default absent                                   | Integer 80 to 640 dpi, or the named strategy `nspanel-variant`.                                                                                                                              |
+| `provisioning.display.font_scale`             | Optional; default absent                                   | Finite number from 0.5 through 1.5.                                                                                                                                                          |
+| `provisioning.packages`                       | Optional; default `[]`                                     | List of 0 to 128 package desired-state objects.                                                                                                                                              |
+| `provisioning.packages[].package`             | Required per item                                          | Unique Android package name matching `[A-Za-z][A-Za-z0-9_]*(\.[A-Za-z0-9_]+)+`.                                                                                                              |
+| `provisioning.packages[].desired_state`       | Optional; default `disabled`                               | `disabled`. This describes the target state and is not execution consent.                                                                                                                    |
+| `provisioning.packages[].importance`          | Optional; default `optional`                               | `recommended` or `optional`. Importance controls presentation only and never means apply by default.                                                                                         |
+| `provisioning.packages[].tags`                | Optional; default `[]`                                     | List of at most eight tags. Each is 1 to 24 characters, starts with a lowercase ASCII letter and then contains only lowercase letters, digits or `-`.                                        |
+| `provisioning.packages[].note`                | Optional; default empty string                             | String at most 500 characters. Notes are supplementary explanations, not procedures.                                                                                                         |
+| `provisioning.recipes`                        | Optional; default `[]`                                     | List of at most 32 core-owned recipe selections.                                                                                                                                             |
+| `provisioning.recipes[].id`                   | Required per item                                          | Unique registered ID. Schema 2 knows `nspanel-pro.watchdog-e2big-repair` and `tpa10.vendor-stack-minimize`. Recipe entries cannot contain arguments, commands, URLs or workflow definitions. |
 
 The WebView IDs below resolve to the following core-owned builds and compatibility metadata:
 
@@ -204,28 +204,33 @@ The WebView artifact field selects a build whose download, checksum, package, ve
 
 Every driver selected by populated fields must appear in `requires.drivers`. The served driver catalogue states each driver's authority requirements; several Android and vendor-service routes work without root.
 
-| Profile condition                                                        | Required driver           |
-| ------------------------------------------------------------------------ | ------------------------- |
-| `platform.su_form: android` and `platform.app_can_su: true`              | `access.android-su`       |
-| `platform.su_form: toolbox` and `platform.app_can_su: true`              | `access.toolbox-su`       |
-| `hardware.led.mechanism: autodetect`                                     | `led.autodetect`          |
-| `hardware.led.mechanism: rk3576-ioctl`                                   | `led.rk3576-ioctl`        |
-| `hardware.led.mechanism: rk3576-ioctl-daemon`                            | `led.rk3576-ioctl-daemon` |
-| `hardware.led.mechanism: sysfs-daemon`                                   | `led.sysfs-daemon`        |
-| `hardware.screen_off: brightness-zero`                                   | `screen.brightness-zero`  |
-| `hardware.screen_off: su-blpower`                                        | `screen.su-blpower`       |
-| `hardware.screen_off: daemon-blpower`                                    | `screen.daemon-blpower`   |
-| `hardware.screen_off: keyevent`                                          | `screen.keyevent`         |
-| `hardware.zigbee_gateway_dir` is present                                 | `radio.siliconlabs-host`  |
-| `hardware.relay_base` is present, or `relay_base_fallbacks` is non-empty | `relay.sysfs`             |
-| `hardware.button_led_gpio_base` is present                               | `relay.gpio-button-led`   |
-| `hardware.has_button_backlight: true`                                    | `input.button-backlight`  |
-| `sensors.proximity_technology` or `sensors.light_technology` is present  | `sensor.android`          |
-| `sensors.proximity_gpio` is present                                      | `sensor.gpio-proximity`   |
-| `sensors.cht8305: true`                                                  | `sensor.cht8305-daemon`   |
-| `sensors.vi530x: true`                                                   | `sensor.vi530x-daemon`    |
-| `input.evdev_buttons` is non-empty                                       | `input.evdev`             |
-| `provisioning.software.webview.artifact` is present                      | `update.webview`          |
+| Profile condition                                                        | Required driver             |
+| ------------------------------------------------------------------------ | --------------------------- |
+| `platform.su_form: android` and `platform.app_can_su: true`              | `access.android-su`         |
+| `platform.su_form: toolbox` and `platform.app_can_su: true`              | `access.toolbox-su`         |
+| `hardware.led.mechanism: autodetect`                                     | `led.autodetect`            |
+| `hardware.led.mechanism: rk3576-ioctl`                                   | `led.rk3576-ioctl`          |
+| `hardware.led.mechanism: rk3576-ioctl-daemon`                            | `led.rk3576-ioctl-daemon`   |
+| `hardware.led.mechanism: sysfs-daemon`                                   | `led.sysfs-daemon`          |
+| `hardware.screen_off: brightness-zero`                                   | `screen.brightness-zero`    |
+| `hardware.screen_off: su-blpower`                                        | `screen.su-blpower`         |
+| `hardware.screen_off: daemon-blpower`                                    | `screen.daemon-blpower`     |
+| `hardware.screen_off: keyevent`                                          | `screen.keyevent`           |
+| `hardware.screen_off: screen-timeout`                                    | `screen.screen-timeout`     |
+| `hardware.screen_off: device-admin`                                      | `screen.device-admin`       |
+| `hardware.screen_off: vendor-rpc`                                        | `screen.vendor-rpc`         |
+| `hardware.screen_off: accessibility-lock` (1.1)                          | `screen.accessibility-lock` |
+| `hardware.zigbee_gateway_dir` is present                                 | `radio.siliconlabs-host`    |
+| `hardware.relay_base` is present, or `relay_base_fallbacks` is non-empty | `relay.sysfs`               |
+| `hardware.button_led_gpio_base` is present                               | `relay.gpio-button-led`     |
+| `hardware.has_button_backlight: true`                                    | `input.button-backlight`    |
+| `sensors.proximity_technology` or `sensors.light_technology` is present  | `sensor.android`            |
+| `sensors.proximity_gpio` is present                                      | `sensor.gpio-proximity`     |
+| `sensors.cht8305: true`                                                  | `sensor.cht8305-daemon`     |
+| `sensors.vi530x: true`                                                   | `sensor.vi530x-daemon`      |
+| `input.evdev_buttons[].node` is present                                  | `input.evdev`               |
+| `input.evdev_buttons[].device_name` is present                           | `input.android-keys`        |
+| `provisioning.software.webview` is present                               | `update.webview`            |
 
 ### Syntax and storage quotas
 
@@ -250,7 +255,7 @@ Do not broaden requirements pre-emptively. Requiring an unused privileged driver
 
 ## Match rules
 
-Match rules operate only on the immutable `model`, `device`, `product_version` and `build_display` facts exposed by ha-paneld. A `match.any` list is OR; predicates in one group's `all` list are AND. Predicates support `equals`, `starts_with` and `contains` over lowercase expected values, never regular expressions.
+Match rules operate only on the immutable `match.any[].all[].field` facts exposed by ha-paneld. A `match.any` list is OR; predicates in one group's `all` list are AND. Predicates support `equals`, `not_equals` (1.1), `starts_with` and `contains` over lowercase expected values, never regular expressions.
 
 Every group has a branch `priority` from 0 to 1000. The matching bundled profile with the highest matched group priority wins; profile-level `match.priority` breaks a remaining tie, and an exact tie fails closed to Generic. Use higher group priorities for exact product identities and lower priorities for broad compatibility fallbacks. A rule matching only `px30`, `rk3326`, `rk3566`, `rk3576` or a similarly reused reference name is not enough evidence for hardware-specific controls.
 

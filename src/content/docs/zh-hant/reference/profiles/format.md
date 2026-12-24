@@ -12,16 +12,16 @@ sourceCommit: faf4749b709b6d8fed83947ab1c421315c48c77d
 
 每份設定檔含有下列概念區段：
 
-| 區段           | 用途                                                                                       |
-| -------------- | ------------------------------------------------------------------------------------------ |
-| 結構描述       | 選擇 ha-paneld 能解讀的設定檔文件語言。                                                    |
-| 識別           | 固定的設定檔 ID，以及獨立編號的設定檔內容版本。                                            |
-| 中繼資料       | 易讀名稱、作者、來源、僅供顯示的連結、授權條款、成熟度、已測試的韌體與已知限制。           |
-| 需求           | 相容的最低 ha-paneld 核心版本，以及文件所需的已編譯驅動程式與功能。                        |
-| 比對           | 範圍受限的面板指紋比對規則。                                                               |
-| 功能與驅動程式 | 硬體資料、選用的已編譯驅動程式與具型別的參數。                                             |
-| 具名策略       | 由核心程式管理的選用規則，只適用於少數支援且取決於韌體或機型的值。                         |
-| 佈建意圖       | 存取說明、軟體與顯示建議、套件目標狀態，以及選用的核心程式管理配方。這些項目不會授予權限。 |
+| 區段           | 用途                                                                             |
+| -------------- | -------------------------------------------------------------------------------- |
+| 結構描述       | 選擇 ha-paneld 能解讀的設定檔文件語言。                                          |
+| 識別           | 固定的設定檔 ID，以及獨立編號的設定檔內容版本。                                  |
+| 中繼資料       | 易讀名稱、作者、來源、僅供顯示的連結、授權條款、成熟度、已測試的韌體與已知限制。 |
+| 需求           | 相容的最低 ha-paneld 核心版本，以及文件所需的已編譯驅動程式與功能。              |
+| 比對           | 範圍受限的面板指紋比對規則。                                                     |
+| 功能與驅動程式 | 硬體資料、選用的已編譯驅動程式與具型別的參數。                                   |
+| 具名策略       | 由核心程式管理的選用規則，只適用於少數支援且取決於韌體或機型的值。               |
+| 佈建意圖       | 軟體與顯示建議、套件目標狀態，以及選用的核心程式管理配方。這些項目不會授予權限。 |
 
 根層級欄位包括 `schema`、`id`、`version`、`display_name`、`soc_class`、`soc`、`metadata`、`requires`、`match`、`platform`、`hardware`、`sensors`、`identity`、`input`、`cpu`、`display` 和 `provisioning`。欄位名稱使用小寫 `snake_case`，欄位值除非另有說明，皆區分大小寫。請參閱[最小社群範例](https://github.com/panel-assistant/android/blob/main/docs/profiles/examples/minimal-community.yaml)。
 
@@ -57,7 +57,7 @@ sourceCommit: faf4749b709b6d8fed83947ab1c421315c48c77d
 
 ## 第 2 版結構描述欄位概覽
 
-「必要」代表必須提供指定型別的鍵。「選用，預設……」代表省略欄位（或選用欄位為 null）時採用該值。任何層級的未知鍵都會造成錯誤。整數必須先符合有號 32 位元整數的範圍，才會檢查欄位更窄的範圍。使用數值的欄位將數字轉換為 32 位元浮點數後，仍必須是有限值。
+「必要」代表必須提供指定型別的鍵。「選用，預設……」代表省略欄位（或選用欄位為 null）時採用該值。`metadata.maturity`、條件的 `field` 和 `op`，以及套件的 `desired_state` 和 `importance` 可以省略，但不能是 null。任何層級的未知鍵都會造成錯誤。整數必須先符合有號 32 位元整數的範圍，才會檢查欄位更窄的範圍。使用數值的欄位將數字轉換為 32 位元浮點數後，仍必須是有限值。
 
 <a id="root-fields"></a>
 
@@ -87,19 +87,19 @@ sourceCommit: faf4749b709b6d8fed83947ab1c421315c48c77d
 
 ### `metadata` 與 `requires`
 
-| 欄位                        | 是否必要         | 型別與驗證                                                                                                                                                                                 |
-| --------------------------- | ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `metadata.author`           | 必要             | 1 至 100 個字元的非空白字串。                                                                                                                                                              |
-| `metadata.source`           | 選用，預設不提供 | 最多 500 個字元的絕對 HTTPS 網址，主機不得為空，且無使用者資訊部分。                                                                                                                       |
-| `metadata.links`            | 選用，預設 `[]`  | 最多八個僅供顯示的外部連結。ha-paneld 不會擷取、預先載入連結，也不會用於佈建。網址和標籤皆不得重複，連結也不得與 `metadata.source` 重複。                                                  |
-| `metadata.links[].label`    | 每項必要         | 1 至 48 個字元的非空白顯示標籤，不含控制字元或雙向文字格式字元。設定檔介面也會將目的地主機名稱放在隔離的文字區段中顯示。                                                                   |
-| `metadata.links[].url`      | 每項必要         | 絕對 HTTPS 網址，遵循與 `metadata.source` 相同的 500 字元、主機和不含使用者資訊的規則。                                                                                                    |
-| `metadata.license`          | 必要             | SPDX 樣式字串，含一個或多個 1 至 64 個字元且符合 `[A-Za-z0-9][A-Za-z0-9.+-]*` 的識別碼，只能用 `AND` 或 `OR` 分隔。不接受括號、`WITH` 或任意說明文字。                                     |
-| `metadata.maturity`         | 必要             | `draft`、`experimental` 或 `verified`。                                                                                                                                                    |
-| `metadata.tested_firmware`  | 選用，預設 `[]`  | 最多 32 個非空白字串，每個最多 120 個字元。                                                                                                                                                |
-| `metadata.limitations`      | 選用，預設 `[]`  | 最多 32 個非空白字串，每個最多 500 個字元。                                                                                                                                                |
-| `requires.min_core_version` | 選用，預設不提供 | 不超過 64 個字元的點號分隔發行版本，由 1 至 4 段數字組成，每段 1 至 6 位。可附加以點號分隔的 ASCII 英數字元或 `-` 組成的預發行後綴。含預發行排序在內，執行中的核心程式版本必須相同或更新。 |
-| `requires.drivers`          | 必要             | 核心驅動程式 ID 清單。未知的 ID 會造成錯誤，已填寫的功能所需的驅動程式必須列出。未使用的驅動程式會產生警告。                                                                               |
+| 欄位                        | 是否必要           | 型別與驗證                                                                                                                                                                                 |
+| --------------------------- | ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `metadata.author`           | 必要               | 1 至 100 個字元的非空白字串。                                                                                                                                                              |
+| `metadata.source`           | 選用，預設不提供   | 最多 500 個字元的絕對 HTTPS 網址，主機不得為空，且無使用者資訊部分。                                                                                                                       |
+| `metadata.links`            | 選用，預設 `[]`    | 最多八個僅供顯示的外部連結。ha-paneld 不會擷取、預先載入連結，也不會用於佈建。網址和標籤皆不得重複，連結也不得與 `metadata.source` 重複。                                                  |
+| `metadata.links[].label`    | 每項必要           | 1 至 48 個字元的非空白顯示標籤，不含控制字元或 Unicode 格式字元。設定檔介面也會將目的地主機名稱放在隔離的文字區段中顯示。                                                                  |
+| `metadata.links[].url`      | 每項必要           | 絕對 HTTPS 網址，遵循與 `metadata.source` 相同的 500 字元、主機和不含使用者資訊的規則。                                                                                                    |
+| `metadata.license`          | 必要               | SPDX 樣式字串，含一個或多個 1 至 64 個字元且符合 `[A-Za-z0-9][A-Za-z0-9.+-]*` 的識別碼，只能用 `AND` 或 `OR` 分隔。不接受括號、`WITH` 或任意說明文字。                                     |
+| `metadata.maturity`         | 選用，預設 `draft` | `draft`、`experimental` 或 `verified`。                                                                                                                                                    |
+| `metadata.tested_firmware`  | 選用，預設 `[]`    | 最多 32 個非空白字串，每個最多 120 個字元。                                                                                                                                                |
+| `metadata.limitations`      | 選用，預設 `[]`    | 最多 32 個非空白字串，每個最多 500 個字元。                                                                                                                                                |
+| `requires.min_core_version` | 選用，預設不提供   | 不超過 64 個字元的點號分隔發行版本，由 1 至 4 段數字組成，每段 1 至 6 位。可附加以點號分隔的 ASCII 英數字元或 `-` 組成的預發行後綴。含預發行排序在內，執行中的核心程式版本必須相同或更新。 |
+| `requires.drivers`          | 必要               | 核心驅動程式 ID 清單。未知的 ID 會造成錯誤，已填寫的功能所需的驅動程式必須列出。未使用的驅動程式會產生警告。                                                                               |
 
 <a id="soc"></a>
 
@@ -121,16 +121,16 @@ sourceCommit: faf4749b709b6d8fed83947ab1c421315c48c77d
 
 `match.any` 對各群組取 OR，同一群組的 `all` 清單對各條件取 AND，同一條件的 `values` 清單取 OR。ha-paneld 已將建置資料轉為小寫，比對仍區分大小寫。
 
-| 欄位                       | 是否必要 | 型別與驗證                                                                           |
-| -------------------------- | -------- | ------------------------------------------------------------------------------------ |
-| `match.priority`           | 必要     | 0 至 1000 的整數。比對群組優先順序相同時，用來決定設定檔的優先順序。                 |
-| `match.fallback`           | 必要     | 布林值。`true` 只適用於 ID 為 `generic` 的隨附設定檔。匯入或社群設定檔不能作為備用。 |
-| `match.any`                | 必要     | 最多 64 個群組物件。非備用的設定檔至少須有一個群組，隨附的 Generic 可以使用空清單。  |
-| `match.any[].priority`     | 必要     | 0 至 1000 的整數。先依此值比較比對分支的精確程度，再看設定檔優先順序。               |
-| `match.any[].all`          | 必要     | 1 至 8 個條件物件。                                                                  |
-| `match.any[].all[].field`  | 必要     | `model`、`device`、`product_version` 或 `build_display`。                            |
-| `match.any[].all[].op`     | 必要     | `equals`、`starts_with` 或 `contains`。                                              |
-| `match.any[].all[].values` | 必要     | 1 至 32 個非空白小寫字串。每個最多 100 個字元，不得包含 C0 或 DEL 控制字元。         |
+| 欄位                       | 是否必要            | 型別與驗證                                                                                                                                                                                                                                                     |
+| -------------------------- | ------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `match.priority`           | 必要                | 0 至 1000 的整數。比對群組優先順序相同時，用來決定設定檔的優先順序。                                                                                                                                                                                           |
+| `match.fallback`           | 必要                | 布林值。`true` 只適用於 ID 為 `generic` 的隨附設定檔。匯入或社群設定檔不能作為備用。                                                                                                                                                                           |
+| `match.any`                | 必要                | 最多 64 個群組物件。非備用的設定檔至少須有一個群組，隨附的 Generic 可以使用空清單。                                                                                                                                                                            |
+| `match.any[].priority`     | 必要                | 0 至 1000 的整數。先依此值比較比對分支的精確程度，再看設定檔優先順序。                                                                                                                                                                                         |
+| `match.any[].all`          | 必要                | 1 至 8 個條件物件。                                                                                                                                                                                                                                            |
+| `match.any[].all[].field`  | 選用，預設 `model`  | `model`、`device`、`product_version` 或 `build_display`。1.1 版面板應用程式也接受：`lineage_device`、`system_device`、`smatek_show_navigationbar`、`oem_product_brand`、`px30_evb_variant`、`oem_product_name`、`build_type`、`hardware`、`board`、`product`。 |
+| `match.any[].all[].op`     | 選用，預設 `equals` | `equals`、`starts_with` 或 `contains`。1.1 版面板應用程式也接受：`not_equals`。在 1.1 中，每個群組至少要有一個不使用 `not_equals` 的條件。                                                                                                                     |
+| `match.any[].all[].values` | 必要                | 1 至 32 個非空白小寫字串。每個最多 100 個字元，不得包含 C0 或 DEL 控制字元。                                                                                                                                                                                   |
 
 <a id="platform-and-hardware"></a>
 
@@ -150,7 +150,7 @@ sourceCommit: faf4749b709b6d8fed83947ab1c421315c48c77d
 | `hardware.has_button_backlight`          | 選用，預設 `false`    | 布林值。為真時，選用由輔助程式提供、範圍受限的按鈕背光功能。                                                                                                                                                                                                                                             |
 | `hardware.local_wake`                    | 選用，預設不提供      | 由 `touch`、`proximity`、`button` 組成且值不得重複的清單，說明如何在面板本機喚醒完全黑屏的面板。`touch` 表示任意觸碰即可喚醒，`proximity` 表示校準接近感測後可揮手喚醒，`button` 表示可用實體按鈕喚醒。未知時請省略，空清單表示只能透過 Home Assistant 喚醒。Home Assistant 一律可以喚醒，因此不會列入。 |
 | `hardware.zigbee_gateway_dir`            | 選用，預設不提供      | 只接受允許清單中的確切路徑 `/vendor/bin/siliconlabs_host`。                                                                                                                                                                                                                                              |
-| `hardware.relay_base`                    | 選用，預設不提供      | 使用允許清單中的一條確切路徑：`/sys/class/relay`、`/sys/class/st_relay` 或 `/sys/class/strelay`。                                                                                                                                                                                                        |
+| `hardware.relay_base`                    | 選用，預設不提供      | 使用允許清單中的一條確切路徑：`/sys/class/relay`、`/sys/class/st_relay` 或 `/sys/class/strelay`。1.1 版面板應用程式也接受：`/sys/devices/platform/leds`。                                                                                                                                                |
 | `hardware.relay_base_fallbacks`          | 選用，預設 `[]`       | 取自同一繼電器允許清單的路徑，最多三條。項目不得重複，也不得與 `relay_base` 相同。                                                                                                                                                                                                                       |
 | `hardware.button_led_gpio_base`          | 選用，預設不提供      | 0 至 4092 的整數，表示一組四個 GPIO 中的第一個。                                                                                                                                                                                                                                                         |
 | `hardware.camera`                        | 選用，預設不提供      | 有三種狀態的布林欄位：省略時允許 Android 列舉，`true` 表示即使列舉失敗也宣告候選攝影機，`false` 則停用攝影機。擷取時一律須有隨攝影機使用狀態顯示的螢幕指示。關閉螢幕時還需要可正常運作的 LED 指示。若沒有不依賴螢幕的指示機制，關閉螢幕時會停止擷取。                                                    |
@@ -180,38 +180,39 @@ sourceCommit: faf4749b709b6d8fed83947ab1c421315c48c77d
 
 ### `input`、`cpu` 與 `display`
 
-| 欄位                               | 是否必要           | 型別與驗證                                                                                                                    |
-| ---------------------------------- | ------------------ | ----------------------------------------------------------------------------------------------------------------------------- |
-| `input.evdev_buttons`              | 選用，預設 `[]`    | 最多 32 個 evdev 對應物件。即使節點不同，重複的 `(sw, code)` 組合仍會遭拒。                                                   |
-| `input.evdev_buttons[].node`       | 每項必要           | 符合 `/dev/input/eventN` 的字串，其中 `N` 為 1 至 3 位十進位數。不接受其他裝置路徑。                                          |
-| `input.evdev_buttons[].code`       | 每項必要           | 1 至 767 的 Linux 輸入或開關整數代碼。                                                                                        |
-| `input.evdev_buttons[].grab`       | 每項必要           | 布林值。為真時要求 `EVIOCGRAB` 獨佔存取。                                                                                     |
-| `input.evdev_buttons[].event_type` | 每項必要           | 最多 64 個字元且符合 `KEYCODE_[A-Z0-9_]+` 的字串。                                                                            |
-| `input.evdev_buttons[].sw`         | 選用，預設 `false` | 布林值。為假時選擇 `EV_KEY`，為真時選擇 `EV_SW`。                                                                             |
-| `cpu.governors`                    | 選用，預設不提供   | 映射，只允許 `Performance`、`Efficiency` 與 `Auto` 鍵。每個值為 1 至 32 個字元且符合 `[a-z][a-z0-9_-]*` 的 CPU 調節策略名稱。 |
-| `display.physical_ppi`             | 選用，預設不提供   | 50 至 1000 的整數。                                                                                                           |
+| 欄位                                | 是否必要                    | 型別與驗證                                                                                                                                                         |
+| ----------------------------------- | --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `input.evdev_buttons`               | 選用，預設 `[]`             | 最多 32 個 evdev 對應物件。即使節點不同，重複的 `(sw, code)` 組合仍會遭拒。`device_name` 值不同的對應可以使用相同的組合。                                          |
+| `input.evdev_buttons[].node`        | 未設定 `device_name` 時必要 | 符合 `/dev/input/eventN` 的字串，其中 `N` 為 1 至 3 位十進位數。不接受其他裝置路徑。                                                                               |
+| `input.evdev_buttons[].device_name` | 未設定 `node` 時必要        | Android 輸入裝置的確切名稱，最多 128 個字元。按鍵透過 Android 的 `AccessibilityService` 接收，不需要輔助程式。不能與 `node`、`grab: true` 或 `sw: true` 同時使用。 |
+| `input.evdev_buttons[].code`        | 每項必要                    | 1 至 767 的 Linux 輸入或開關整數代碼。                                                                                                                             |
+| `input.evdev_buttons[].grab`        | 每項必要                    | 布林值。為真時要求 `EVIOCGRAB` 獨佔存取。                                                                                                                          |
+| `input.evdev_buttons[].event_type`  | 每項必要                    | 最多 64 個字元且符合 `KEYCODE_[A-Z0-9_]+` 的字串。                                                                                                                 |
+| `input.evdev_buttons[].sw`          | 選用，預設 `false`          | 布林值。為假時選擇 `EV_KEY`，為真時選擇 `EV_SW`。                                                                                                                  |
+| `input.evdev_buttons[].release`     | 選用，預設 `false`          | 布林值。為真時，也會回報按鍵放開，其值為 `event_type` 的值加上 `_RELEASED`。                                                                                       |
+| `cpu.governors`                     | 選用，預設不提供            | 映射，只允許 `Performance`、`Efficiency` 與 `Auto` 鍵。每個值為 1 至 32 個字元且符合 `[a-z][a-z0-9_-]*` 的 CPU 調節策略名稱。                                      |
+| `display.physical_ppi`              | 選用，預設不提供            | 50 至 1000 的整數。                                                                                                                                                |
 
 <a id="provisioning"></a>
 
 ### `provisioning` 佈建
 
-| 欄位                                          | 是否必要           | 型別與驗證                                                                                                                                                    |
-| --------------------------------------------- | ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `provisioning.access`                         | 選用，預設 `{}`    | 存取建議映射。                                                                                                                                                |
-| `provisioning.access.shizuku`                 | 已淘汰的相容性欄位 | 接受舊值但忽略，不提供任何執行階段存取路徑。                                                                                                                  |
-| `provisioning.software`                       | 選用，預設 `{}`    | 由核心程式管理的軟體原則映射。                                                                                                                                |
-| `provisioning.software.webview.artifact`      | 選用，預設不提供   | 下表中由核心程式管理的 ID。設定檔無法提供網址、版本或簽署者雜湊。                                                                                             |
-| `provisioning.software.companion.max_version` | 選用，預設不提供   | 以點號分隔的發行版本，使用與 `requires.min_core_version` 相同的語法和 64 字元上限。                                                                           |
-| `provisioning.display.density`                | 選用，預設不提供   | 80 至 640 dpi 的整數，或具名策略 `nspanel-variant`。                                                                                                          |
-| `provisioning.display.font_scale`             | 選用，預設不提供   | 0.5 至 1.5 的有限數值。                                                                                                                                       |
-| `provisioning.packages`                       | 選用，預設 `[]`    | 0 至 128 個套件目標狀態物件。                                                                                                                                 |
-| `provisioning.packages[].package`             | 每項必要           | 不重複且符合 `[A-Za-z][A-Za-z0-9_]*(\.[A-Za-z0-9_]+)+` 的 Android 套件名稱。                                                                                  |
-| `provisioning.packages[].desired_state`       | 每項必要           | `disabled`。只描述目標狀態，並未授權執行。                                                                                                                    |
-| `provisioning.packages[].importance`          | 每項必要           | `recommended` 或 `optional`。重要程度只影響呈現方式，永遠不代表預設要套用。                                                                                   |
-| `provisioning.packages[].tags`                | 選用，預設 `[]`    | 最多八個標籤。每個為 1 至 24 個字元，以小寫 ASCII 字母開頭，後面只能有小寫字母、數字或 `-`。                                                                  |
-| `provisioning.packages[].note`                | 選用，預設空字串   | 最多 500 個字元的字串。備註只供補充說明，不能用來指定操作程序。                                                                                               |
-| `provisioning.recipes`                        | 選用，預設 `[]`    | 最多 32 個由核心程式管理的配方選項。                                                                                                                          |
-| `provisioning.recipes[].id`                   | 每項必要           | 不重複的已登錄 ID。結構描述第 2 版識別 `nspanel-pro.watchdog-e2big-repair` 與 `tpa10.vendor-stack-minimize`。配方項目不能含有引數、命令、網址或工作流程定義。 |
+| 欄位                                          | 是否必要                                      | 型別與驗證                                                                                                                                                    |
+| --------------------------------------------- | --------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `provisioning.access.shizuku`                 | 已淘汰的相容性欄位                            | 接受舊值但忽略，不提供任何執行階段存取路徑。                                                                                                                  |
+| `provisioning.software`                       | 選用，預設 `{}`                               | 由核心程式管理的軟體原則映射。                                                                                                                                |
+| `provisioning.software.webview.artifact`      | 選用，預設不提供                              | 下表中由核心程式管理的 ID。設定檔無法提供網址、版本或簽署者雜湊。                                                                                             |
+| `provisioning.software.companion.max_version` | 提供 `provisioning.software.companion` 時必要 | 以點號分隔的發行版本，使用與 `requires.min_core_version` 相同的語法和 64 字元上限。                                                                           |
+| `provisioning.display.density`                | 選用，預設不提供                              | 80 至 640 dpi 的整數，或具名策略 `nspanel-variant`。                                                                                                          |
+| `provisioning.display.font_scale`             | 選用，預設不提供                              | 0.5 至 1.5 的有限數值。                                                                                                                                       |
+| `provisioning.packages`                       | 選用，預設 `[]`                               | 0 至 128 個套件目標狀態物件。                                                                                                                                 |
+| `provisioning.packages[].package`             | 每項必要                                      | 不重複且符合 `[A-Za-z][A-Za-z0-9_]*(\.[A-Za-z0-9_]+)+` 的 Android 套件名稱。                                                                                  |
+| `provisioning.packages[].desired_state`       | 選用，預設 `disabled`                         | `disabled`。只描述目標狀態，並未授權執行。                                                                                                                    |
+| `provisioning.packages[].importance`          | 選用，預設 `optional`                         | `recommended` 或 `optional`。重要程度只影響呈現方式，永遠不代表預設要套用。                                                                                   |
+| `provisioning.packages[].tags`                | 選用，預設 `[]`                               | 最多八個標籤。每個為 1 至 24 個字元，以小寫 ASCII 字母開頭，後面只能有小寫字母、數字或 `-`。                                                                  |
+| `provisioning.packages[].note`                | 選用，預設空字串                              | 最多 500 個字元的字串。備註只供補充說明，不能用來指定操作程序。                                                                                               |
+| `provisioning.recipes`                        | 選用，預設 `[]`                               | 最多 32 個由核心程式管理的配方選項。                                                                                                                          |
+| `provisioning.recipes[].id`                   | 每項必要                                      | 不重複的已登錄 ID。結構描述第 2 版識別 `nspanel-pro.watchdog-e2big-repair` 與 `tpa10.vendor-stack-minimize`。配方項目不能含有引數、命令、網址或工作流程定義。 |
 
 下列 WebView ID 會解析為核心程式管理的建置版本及相容性中繼資料：
 
@@ -230,28 +231,33 @@ WebView 安裝套件欄位選擇的建置版本，其下載位置、總和檢查
 
 已填寫欄位所選用的每個驅動程式，都必須出現在 `requires.drivers` 中。執行中版本提供的驅動程式目錄會說明各驅動程式的權限要求，有些 Android 或廠商服務路徑不需要 Root 權限。
 
-| 設定檔條件                                                          | 必要驅動程式              |
-| ------------------------------------------------------------------- | ------------------------- |
-| `platform.su_form: android` 與 `platform.app_can_su: true`          | `access.android-su`       |
-| `platform.su_form: toolbox` 與 `platform.app_can_su: true`          | `access.toolbox-su`       |
-| `hardware.led.mechanism: autodetect`                                | `led.autodetect`          |
-| `hardware.led.mechanism: rk3576-ioctl`                              | `led.rk3576-ioctl`        |
-| `hardware.led.mechanism: rk3576-ioctl-daemon`                       | `led.rk3576-ioctl-daemon` |
-| `hardware.led.mechanism: sysfs-daemon`                              | `led.sysfs-daemon`        |
-| `hardware.screen_off: brightness-zero`                              | `screen.brightness-zero`  |
-| `hardware.screen_off: su-blpower`                                   | `screen.su-blpower`       |
-| `hardware.screen_off: daemon-blpower`                               | `screen.daemon-blpower`   |
-| `hardware.screen_off: keyevent`                                     | `screen.keyevent`         |
-| 已提供 `hardware.zigbee_gateway_dir`                                | `radio.siliconlabs-host`  |
-| 已提供 `hardware.relay_base`，或 `relay_base_fallbacks` 非空白      | `relay.sysfs`             |
-| 已提供 `hardware.button_led_gpio_base`                              | `relay.gpio-button-led`   |
-| `hardware.has_button_backlight: true`                               | `input.button-backlight`  |
-| 已提供 `sensors.proximity_technology` 或 `sensors.light_technology` | `sensor.android`          |
-| 已提供 `sensors.proximity_gpio`                                     | `sensor.gpio-proximity`   |
-| `sensors.cht8305: true`                                             | `sensor.cht8305-daemon`   |
-| `sensors.vi530x: true`                                              | `sensor.vi530x-daemon`    |
-| `input.evdev_buttons` 不是空清單                                    | `input.evdev`             |
-| 已提供 `provisioning.software.webview.artifact`                     | `update.webview`          |
+| 設定檔條件                                                          | 必要驅動程式                |
+| ------------------------------------------------------------------- | --------------------------- |
+| `platform.su_form: android` 與 `platform.app_can_su: true`          | `access.android-su`         |
+| `platform.su_form: toolbox` 與 `platform.app_can_su: true`          | `access.toolbox-su`         |
+| `hardware.led.mechanism: autodetect`                                | `led.autodetect`            |
+| `hardware.led.mechanism: rk3576-ioctl`                              | `led.rk3576-ioctl`          |
+| `hardware.led.mechanism: rk3576-ioctl-daemon`                       | `led.rk3576-ioctl-daemon`   |
+| `hardware.led.mechanism: sysfs-daemon`                              | `led.sysfs-daemon`          |
+| `hardware.screen_off: brightness-zero`                              | `screen.brightness-zero`    |
+| `hardware.screen_off: su-blpower`                                   | `screen.su-blpower`         |
+| `hardware.screen_off: daemon-blpower`                               | `screen.daemon-blpower`     |
+| `hardware.screen_off: keyevent`                                     | `screen.keyevent`           |
+| `hardware.screen_off: screen-timeout`                               | `screen.screen-timeout`     |
+| `hardware.screen_off: device-admin`                                 | `screen.device-admin`       |
+| `hardware.screen_off: vendor-rpc`                                   | `screen.vendor-rpc`         |
+| `hardware.screen_off: accessibility-lock` (1.1)                     | `screen.accessibility-lock` |
+| 已提供 `hardware.zigbee_gateway_dir`                                | `radio.siliconlabs-host`    |
+| 已提供 `hardware.relay_base`，或 `relay_base_fallbacks` 非空白      | `relay.sysfs`               |
+| 已提供 `hardware.button_led_gpio_base`                              | `relay.gpio-button-led`     |
+| `hardware.has_button_backlight: true`                               | `input.button-backlight`    |
+| 已提供 `sensors.proximity_technology` 或 `sensors.light_technology` | `sensor.android`            |
+| 已提供 `sensors.proximity_gpio`                                     | `sensor.gpio-proximity`     |
+| `sensors.cht8305: true`                                             | `sensor.cht8305-daemon`     |
+| `sensors.vi530x: true`                                              | `sensor.vi530x-daemon`      |
+| 已提供 `input.evdev_buttons[].node`                                 | `input.evdev`               |
+| 已提供 `input.evdev_buttons[].device_name`                          | `input.android-keys`        |
+| 已提供 `provisioning.software.webview`                              | `update.webview`            |
 
 <a id="syntax-and-storage-quotas"></a>
 
@@ -282,7 +288,7 @@ WebView 安裝套件欄位選擇的建置版本，其下載位置、總和檢查
 
 ## 比對規則
 
-比對規則只使用 ha-paneld 提供的不可變更資料 `model`、`device`、`product_version` 和 `build_display`。`match.any` 清單採用 OR，同一群組的 `all` 清單內的條件採用 AND。條件可以對預期的小寫值用 `equals`、`starts_with` 或 `contains` 比對，不支援正規表示式。
+比對規則只使用 ha-paneld 提供的不可變更資料 `match.any[].all[].field`。`match.any` 清單採用 OR，同一群組的 `all` 清單內的條件採用 AND。條件可以對預期的小寫值用 `equals`、`not_equals` (1.1)、`starts_with` 或 `contains` 比對，不支援正規表示式。
 
 每個群組有 0 至 1000 的分支 `priority`。符合的隨附設定檔中，由符合的群組優先順序最高者勝出。同分時，用設定檔層級的 `match.priority` 決定；完全同分時，安全地退回 Generic。精確的產品識別應使用較高的群組優先順序，廣泛的相容備用規則則較低。只比對 `px30`、`rk3326`、`rk3566`、`rk3576` 或類似會被共用的參考機型名稱，不足以證明硬體專用控制可用。
 

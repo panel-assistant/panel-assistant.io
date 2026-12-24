@@ -12,16 +12,16 @@ Panelprofiler, der indlæses under kørsel, er YAML-dokumenter med et lukket, ve
 
 En profil består af følgende områder:
 
-| Område                | Formål                                                                                                                                      |
-| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
-| Skema                 | Vælger det dokumentformat, ha-paneld kan fortolke.                                                                                          |
-| Identitet             | Stabilt profil-id og særskilt versioneret profilindhold.                                                                                    |
-| Metadata              | Læsbart navn, forfatter, kilde, links til visning, licens, modenhed, testet firmware og kendte begrænsninger.                               |
-| Krav                  | Mindste kompatible ha-paneld-kerne og de kompilerede drivere og funktioner, som dokumentet kræver.                                          |
-| Matchning             | Afgrænsede regler for panelets fingeraftryk.                                                                                                |
-| Funktioner og drivere | Hardwareoplysninger, valg af kompilerede drivere og typebestemte parametre.                                                                 |
-| Navngivne strategier  | Valgfrie regler styret af kernen for det lille sæt understøttede firmware- og modelafhængige værdier.                                       |
-| Klargøringsønsker     | Adgangsvejledning, software- og skærmanbefalinger, ønsket pakketilstand og valg af opskrifter styret af kernen. Giver aldrig en tilladelse. |
+| Område                | Formål                                                                                                                   |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| Skema                 | Vælger det dokumentformat, ha-paneld kan fortolke.                                                                       |
+| Identitet             | Stabilt profil-id og særskilt versioneret profilindhold.                                                                 |
+| Metadata              | Læsbart navn, forfatter, kilde, links til visning, licens, modenhed, testet firmware og kendte begrænsninger.            |
+| Krav                  | Mindste kompatible ha-paneld-kerne og de kompilerede drivere og funktioner, som dokumentet kræver.                       |
+| Matchning             | Afgrænsede regler for panelets fingeraftryk.                                                                             |
+| Funktioner og drivere | Hardwareoplysninger, valg af kompilerede drivere og typebestemte parametre.                                              |
+| Navngivne strategier  | Valgfrie regler styret af kernen for det lille sæt understøttede firmware- og modelafhængige værdier.                    |
+| Klargøringsønsker     | Software- og skærmanbefalinger, ønsket pakketilstand og valg af opskrifter styret af kernen. Giver aldrig en tilladelse. |
 
 Rodfelterne omfatter `schema`, `id`, `version`, `display_name`, `soc_class`, `soc`, `metadata`, `requires`, `match`, `platform`, `hardware`, `sensors`, `identity`, `input`, `cpu`, `display` og `provisioning`. Feltnavne skrives med små bogstaver i `snake_case`. Store og små bogstaver skelnes i værdier, medmindre feltbeskrivelsen siger andet. Se det [minimale fællesskabseksempel](https://github.com/panel-assistant/android/blob/main/docs/profiles/examples/minimal-community.yaml).
 
@@ -57,7 +57,7 @@ ha-paneld bestemmer skemaversionen. Forfattere må ikke forhøje den for at vers
 
 ## Kommenteret feltoversigt for skema 2
 
-»Påkrævet« betyder, at nøglen skal findes med den angivne type. »Valgfrit, standard …« angiver værdien ved udeladelse eller null for et valgfrit felt. Ukendte nøgler på ethvert niveau giver fejl. Alle heltal skal kunne rummes i et 32-bit heltal med fortegn, før feltets snævrere interval kontrolleres. Tal skal forblive endelige efter konvertering til et 32-bit flydende kommatal, hvor feltet bruger denne taltype.
+»Påkrævet« betyder, at nøglen skal findes med den angivne type. »Valgfrit, standard …« angiver værdien ved udeladelse eller null for et valgfrit felt. `metadata.maturity`, `field` og `op` i en betingelse samt `desired_state` og `importance` for en pakke kan udelades, men må ikke være null. Ukendte nøgler på ethvert niveau giver fejl. Alle heltal skal kunne rummes i et 32-bit heltal med fortegn, før feltets snævrere interval kontrolleres. Tal skal forblive endelige efter konvertering til et 32-bit flydende kommatal, hvor feltet bruger denne taltype.
 
 <a id="root-fields"></a>
 
@@ -92,10 +92,10 @@ ha-paneld bestemmer skemaversionen. Forfattere må ikke forhøje den for at vers
 | `metadata.author`           | Påkrævet                      | Ikke-blank streng på 1 til 100 tegn.                                                                                                                                                                                                                                                              |
 | `metadata.source`           | Valgfrit, ingen standardværdi | Absolut HTTPS-URL på højst 500 tegn med ikke-tomt værtsnavn og uden brugeroplysninger i adressen.                                                                                                                                                                                                 |
 | `metadata.links`            | Valgfrit, standard `[]`       | Liste med højst otte eksterne links til visning. ha-paneld henter eller forudindlæser dem aldrig og bruger dem aldrig til klargøring. URL'er og etiketter skal være unikke, og et link må ikke gentage `metadata.source`.                                                                         |
-| `metadata.links[].label`    | Påkrævet pr. element          | Ikke-blank visningsetiket på 1 til 48 tegn uden kontroltegn eller formateringstegn for tekstretning. Profilgrænsefladen viser også destinationsværtsnavnet i et isoleret tekstafsnit.                                                                                                             |
+| `metadata.links[].label`    | Påkrævet pr. element          | Ikke-blank visningsetiket på 1 til 48 tegn uden kontroltegn eller Unicode-formateringstegn. Profilgrænsefladen viser også destinationsværtsnavnet i et isoleret tekstafsnit.                                                                                                                      |
 | `metadata.links[].url`      | Påkrævet pr. element          | Absolut HTTPS-URL med samme regler for de 500 tegn, værtsnavn og fravær af brugeroplysninger som `metadata.source`.                                                                                                                                                                               |
 | `metadata.license`          | Påkrævet                      | Streng i SPDX-stil med et eller flere id'er på 1 til 64 tegn, der matcher `[A-Za-z0-9][A-Za-z0-9.+-]*`, kun adskilt med `AND` eller `OR`. Parenteser, `WITH` og fri tekst accepteres ikke.                                                                                                        |
-| `metadata.maturity`         | Påkrævet                      | `draft`, `experimental` eller `verified`.                                                                                                                                                                                                                                                         |
+| `metadata.maturity`         | Valgfrit, standard `draft`    | `draft`, `experimental` eller `verified`.                                                                                                                                                                                                                                                         |
 | `metadata.tested_firmware`  | Valgfrit, standard `[]`       | Liste med højst 32 ikke-blanke strenge på hver højst 120 tegn.                                                                                                                                                                                                                                    |
 | `metadata.limitations`      | Valgfrit, standard `[]`       | Liste med højst 32 ikke-blanke strenge på hver højst 500 tegn.                                                                                                                                                                                                                                    |
 | `requires.min_core_version` | Valgfrit, ingen standardværdi | Punktumadskilt udgivelsesversion på højst 64 tegn: 1 til 4 numeriske dele på 1 til 6 cifre hver, eventuelt med punktumadskilte forhåndsudgivelses-id'er af alfanumeriske ASCII-tegn og `-`. Den kørende kerne skal være samme eller nyere version, også efter rækkefølgen for forhåndsudgivelser. |
@@ -117,16 +117,16 @@ ha-paneld bestemmer skemaversionen. Forfattere må ikke forhøje den for at vers
 
 `match.any` betyder ELLER mellem grupper. En gruppes `all`-liste betyder OG mellem betingelser. En betingelses `values`-liste betyder ELLER. Sammenligningen skelner mellem store og små bogstaver i buildoplysninger, som ha-paneld allerede har konverteret til små bogstaver.
 
-| Felt                       | Tilstedeværelse | Type og validering                                                                                                                                          |
-| -------------------------- | --------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `match.priority`           | Påkrævet        | Heltal fra 0 til 1000. Afgør rækkefølgen efter sammenligning af matchende gruppers prioritet.                                                               |
-| `match.fallback`           | Påkrævet        | Boolesk værdi. `true` er kun gyldigt for den medfølgende profil med id'et `generic`. Importerede profiler og fællesskabsprofiler kan ikke være reservevalg. |
-| `match.any`                | Påkrævet        | Liste med højst 64 gruppeobjekter. En profil uden reservestatus kræver mindst én gruppe. Medfølgende Generic må bruge en tom liste.                         |
-| `match.any[].priority`     | Påkrævet        | Heltal fra 0 til 1000. Angiver grenens specificitet og bruges før profilprioriteten.                                                                        |
-| `match.any[].all`          | Påkrævet        | Liste med 1 til 8 betingelsesobjekter.                                                                                                                      |
-| `match.any[].all[].field`  | Påkrævet        | `model`, `device`, `product_version` eller `build_display`.                                                                                                 |
-| `match.any[].all[].op`     | Påkrævet        | `equals`, `starts_with` eller `contains`.                                                                                                                   |
-| `match.any[].all[].values` | Påkrævet        | Liste med 1 til 32 ikke-blanke strenge med små bogstaver. Hver må højst have 100 tegn og må ikke indeholde C0- eller DEL-kontroltegn.                       |
+| Felt                       | Tilstedeværelse             | Type og validering                                                                                                                                                                                                                                                   |
+| -------------------------- | --------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `match.priority`           | Påkrævet                    | Heltal fra 0 til 1000. Afgør rækkefølgen efter sammenligning af matchende gruppers prioritet.                                                                                                                                                                        |
+| `match.fallback`           | Påkrævet                    | Boolesk værdi. `true` er kun gyldigt for den medfølgende profil med id'et `generic`. Importerede profiler og fællesskabsprofiler kan ikke være reservevalg.                                                                                                          |
+| `match.any`                | Påkrævet                    | Liste med højst 64 gruppeobjekter. En profil uden reservestatus kræver mindst én gruppe. Medfølgende Generic må bruge en tom liste.                                                                                                                                  |
+| `match.any[].priority`     | Påkrævet                    | Heltal fra 0 til 1000. Angiver grenens specificitet og bruges før profilprioriteten.                                                                                                                                                                                 |
+| `match.any[].all`          | Påkrævet                    | Liste med 1 til 8 betingelsesobjekter.                                                                                                                                                                                                                               |
+| `match.any[].all[].field`  | Valgfrit, standard `model`  | `model`, `device`, `product_version` eller `build_display`. Panelapp 1.1 accepterer også: `lineage_device`, `system_device`, `smatek_show_navigationbar`, `oem_product_brand`, `px30_evb_variant`, `oem_product_name`, `build_type`, `hardware`, `board`, `product`. |
+| `match.any[].all[].op`     | Valgfrit, standard `equals` | `equals`, `starts_with` eller `contains`. Panelapp 1.1 accepterer også: `not_equals`. I 1.1 skal en gruppe have mindst én betingelse, der ikke bruger `not_equals`.                                                                                                  |
+| `match.any[].all[].values` | Påkrævet                    | Liste med 1 til 32 ikke-blanke strenge med små bogstaver. Hver må højst have 100 tegn og må ikke indeholde C0- eller DEL-kontroltegn.                                                                                                                                |
 
 <a id="platform-and-hardware"></a>
 
@@ -146,7 +146,7 @@ ha-paneld bestemmer skemaversionen. Forfattere må ikke forhøje den for at vers
 | `hardware.has_button_backlight`          | Valgfrit, standard `false`    | Boolesk værdi. Sand vælger den afgrænsede funktion til knapbagbelysning via hjælpeprocessen.                                                                                                                                                                                                                                                                                                        |
 | `hardware.local_wake`                    | Valgfrit, ingen standardværdi | Liste med unikke værdier fra `touch`, `proximity` og `button`. De angiver, hvordan et helt mørkt panel kan vækkes lokalt. `touch` betyder enhver berøring, `proximity` et vink efter nærhedskalibrering og `button` en fysisk knap. Udelad, hvis det er ukendt. En tom liste erklærer, at kun Home Assistant kan vække panelet. Home Assistant kan altid vække det og står derfor aldrig på listen. |
 | `hardware.zigbee_gateway_dir`            | Valgfrit, ingen standardværdi | Den nøjagtige tilladte sti `/vendor/bin/siliconlabs_host`. Ingen anden sti accepteres.                                                                                                                                                                                                                                                                                                              |
-| `hardware.relay_base`                    | Valgfrit, ingen standardværdi | Én nøjagtig, tilladt sti: `/sys/class/relay`, `/sys/class/st_relay` eller `/sys/class/strelay`.                                                                                                                                                                                                                                                                                                     |
+| `hardware.relay_base`                    | Valgfrit, ingen standardværdi | Én nøjagtig, tilladt sti: `/sys/class/relay`, `/sys/class/st_relay` eller `/sys/class/strelay`. Panelapp 1.1 accepterer også: `/sys/devices/platform/leds`.                                                                                                                                                                                                                                         |
 | `hardware.relay_base_fallbacks`          | Valgfrit, standard `[]`       | Liste med højst tre stier fra samme tilladelsesliste for relæer. Elementerne skal være unikke og må ikke gentage `relay_base`.                                                                                                                                                                                                                                                                      |
 | `hardware.button_led_gpio_base`          | Valgfrit, ingen standardværdi | Heltal fra 0 til 4092, som angiver den første GPIO i en blok på fire.                                                                                                                                                                                                                                                                                                                               |
 | `hardware.camera`                        | Valgfrit, ingen standardværdi | Boolesk værdi med tre tilstande. Udeladelse tillader Android-registrering, `true` erklærer en kandidat, selv om registreringen fejler, og `false` undertrykker kameraet. Optagelse kræver altid en tilknyttet skærmindikator. Mens skærmen er slukket, kræves også aktiv LED-indikation. Uden indikator, der virker med slukket skærm, stopper optagelsen, når skærmen slukkes.                     |
@@ -176,36 +176,37 @@ En gemt revision med skema 2 kan indeholde `proximity_near_below`, `proximity_ne
 
 ### `input`, `cpu` og `display`
 
-| Felt                               | Tilstedeværelse               | Type og validering                                                                                                                                                       |
-| ---------------------------------- | ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `input.evdev_buttons`              | Valgfrit, standard `[]`       | Liste med højst 32 evdev-tilknytningsobjekter. Dublerede par af `(sw, code)` afvises, selv om deres enhedsknuder er forskellige.                                         |
-| `input.evdev_buttons[].node`       | Påkrævet pr. element          | Streng, der matcher `/dev/input/eventN`, hvor `N` er 1 til 3 decimalcifre. Ingen anden enhedssti accepteres.                                                             |
-| `input.evdev_buttons[].code`       | Påkrævet pr. element          | Kode for en Linux-inputhændelse eller kontakt, som heltal fra 1 til 767.                                                                                                 |
-| `input.evdev_buttons[].grab`       | Påkrævet pr. element          | Boolesk værdi. Sand anmoder om eksklusiv `EVIOCGRAB`.                                                                                                                    |
-| `input.evdev_buttons[].event_type` | Påkrævet pr. element          | Streng på højst 64 tegn, der matcher `KEYCODE_[A-Z0-9_]+`.                                                                                                               |
-| `input.evdev_buttons[].sw`         | Valgfrit, standard `false`    | Boolesk værdi. Falsk vælger `EV_KEY`, sand vælger `EV_SW`.                                                                                                               |
-| `cpu.governors`                    | Valgfrit, ingen standardværdi | Mapning, hvor kun nøglerne `Performance`, `Efficiency` og `Auto` er tilladt. Hver værdi er et navn på en CPU-regulator på 1 til 32 tegn, der matcher `[a-z][a-z0-9_-]*`. |
-| `display.physical_ppi`             | Valgfrit, ingen standardværdi | Heltal fra 50 til 1000.                                                                                                                                                  |
+| Felt                                | Tilstedeværelse                              | Type og validering                                                                                                                                                                                       |
+| ----------------------------------- | -------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `input.evdev_buttons`               | Valgfrit, standard `[]`                      | Liste med højst 32 evdev-tilknytningsobjekter. Dublerede par af `(sw, code)` afvises, selv om deres enhedsknuder er forskellige. Tilknytninger med forskellige `device_name`-værdier må bruge samme par. |
+| `input.evdev_buttons[].node`        | Påkrævet, medmindre `device_name` er angivet | Streng, der matcher `/dev/input/eventN`, hvor `N` er 1 til 3 decimalcifre. Ingen anden enhedssti accepteres.                                                                                             |
+| `input.evdev_buttons[].device_name` | Påkrævet, medmindre `node` er angivet        | Det nøjagtige navn på inputenheden i Android, højst 128 tegn. Tasterne modtages via Androids `AccessibilityService` uden hjælpeprocessen. Kan ikke kombineres med `node`, `grab: true` eller `sw: true`. |
+| `input.evdev_buttons[].code`        | Påkrævet pr. element                         | Kode for en Linux-inputhændelse eller kontakt, som heltal fra 1 til 767.                                                                                                                                 |
+| `input.evdev_buttons[].grab`        | Påkrævet pr. element                         | Boolesk værdi. Sand anmoder om eksklusiv `EVIOCGRAB`.                                                                                                                                                    |
+| `input.evdev_buttons[].event_type`  | Påkrævet pr. element                         | Streng på højst 64 tegn, der matcher `KEYCODE_[A-Z0-9_]+`.                                                                                                                                               |
+| `input.evdev_buttons[].sw`          | Valgfrit, standard `false`                   | Boolesk værdi. Falsk vælger `EV_KEY`, sand vælger `EV_SW`.                                                                                                                                               |
+| `input.evdev_buttons[].release`     | Valgfrit, standard `false`                   | Boolesk værdi. Sand rapporterer også, når tasten slippes, som værdien af `event_type` efterfulgt af `_RELEASED`.                                                                                         |
+| `cpu.governors`                     | Valgfrit, ingen standardværdi                | Mapning, hvor kun nøglerne `Performance`, `Efficiency` og `Auto` er tilladt. Hver værdi er et navn på en CPU-regulator på 1 til 32 tegn, der matcher `[a-z][a-z0-9_-]*`.                                 |
+| `display.physical_ppi`              | Valgfrit, ingen standardværdi                | Heltal fra 50 til 1000.                                                                                                                                                                                  |
 
 ### `provisioning`
 
-| Felt                                          | Tilstedeværelse               | Type og validering                                                                                                                                                                                                   |
-| --------------------------------------------- | ----------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `provisioning.access`                         | Valgfrit, standard `{}`       | Mapning med anbefalinger for adgang.                                                                                                                                                                                 |
-| `provisioning.access.shizuku`                 | Udgået kompatibilitetsfelt    | Ældre værdier accepteres og ignoreres. De giver ingen adgang under kørsel.                                                                                                                                           |
-| `provisioning.software`                       | Valgfrit, standard `{}`       | Mapning med softwareregler styret af kernen.                                                                                                                                                                         |
-| `provisioning.software.webview.artifact`      | Valgfrit, ingen standardværdi | Et id styret af kernen fra tabellen nedenfor. Profilen kan ikke angive URL, version eller signeringshash.                                                                                                            |
-| `provisioning.software.companion.max_version` | Valgfrit, ingen standardværdi | Punktumadskilt udgivelsesversion med samme syntaks og 64-tegnsgrænse som `requires.min_core_version`.                                                                                                                |
-| `provisioning.display.density`                | Valgfrit, ingen standardværdi | Heltal fra 80 til 640 dpi eller den navngivne strategi `nspanel-variant`.                                                                                                                                            |
-| `provisioning.display.font_scale`             | Valgfrit, ingen standardværdi | Endeligt tal fra 0,5 til og med 1,5.                                                                                                                                                                                 |
-| `provisioning.packages`                       | Valgfrit, standard `[]`       | Liste med 0 til 128 objekter, der angiver ønsket pakketilstand.                                                                                                                                                      |
-| `provisioning.packages[].package`             | Påkrævet pr. element          | Unikt Android-pakkenavn, der matcher `[A-Za-z][A-Za-z0-9_]*(\.[A-Za-z0-9_]+)+`.                                                                                                                                      |
-| `provisioning.packages[].desired_state`       | Påkrævet pr. element          | `disabled`. Beskriver måltilstanden og udgør ikke et samtykke til at udføre ændringen.                                                                                                                               |
-| `provisioning.packages[].importance`          | Påkrævet pr. element          | `recommended` eller `optional`. Vigtigheden styrer kun visningen. Ingen af værdierne betyder, at ændringen anvendes som standard.                                                                                    |
-| `provisioning.packages[].tags`                | Valgfrit, standard `[]`       | Liste med højst otte mærker. Hvert mærke har 1 til 24 tegn, begynder med et lille ASCII-bogstav og kan derefter kun indeholde små bogstaver, cifre eller `-`.                                                        |
-| `provisioning.packages[].note`                | Valgfrit, standard tom streng | Streng på højst 500 tegn. Bemærkningerne forklarer anbefalingen og angiver ingen fremgangsmåde.                                                                                                                      |
-| `provisioning.recipes`                        | Valgfrit, standard `[]`       | Liste med højst 32 valg af opskrifter styret af kernen.                                                                                                                                                              |
-| `provisioning.recipes[].id`                   | Påkrævet pr. element          | Unikt registreret id. Skema 2 kender `nspanel-pro.watchdog-e2big-repair` og `tpa10.vendor-stack-minimize`. Et opskriftselement må ikke indeholde argumenter, kommandoer, URL'er eller definitioner af arbejdsforløb. |
+| Felt                                          | Tilstedeværelse                                        | Type og validering                                                                                                                                                                                                   |
+| --------------------------------------------- | ------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `provisioning.access.shizuku`                 | Udgået kompatibilitetsfelt                             | Ældre værdier accepteres og ignoreres. De giver ingen adgang under kørsel.                                                                                                                                           |
+| `provisioning.software`                       | Valgfrit, standard `{}`                                | Mapning med softwareregler styret af kernen.                                                                                                                                                                         |
+| `provisioning.software.webview.artifact`      | Valgfrit, ingen standardværdi                          | Et id styret af kernen fra tabellen nedenfor. Profilen kan ikke angive URL, version eller signeringshash.                                                                                                            |
+| `provisioning.software.companion.max_version` | Påkrævet, når `provisioning.software.companion` findes | Punktumadskilt udgivelsesversion med samme syntaks og 64-tegnsgrænse som `requires.min_core_version`.                                                                                                                |
+| `provisioning.display.density`                | Valgfrit, ingen standardværdi                          | Heltal fra 80 til 640 dpi eller den navngivne strategi `nspanel-variant`.                                                                                                                                            |
+| `provisioning.display.font_scale`             | Valgfrit, ingen standardværdi                          | Endeligt tal fra 0,5 til og med 1,5.                                                                                                                                                                                 |
+| `provisioning.packages`                       | Valgfrit, standard `[]`                                | Liste med 0 til 128 objekter, der angiver ønsket pakketilstand.                                                                                                                                                      |
+| `provisioning.packages[].package`             | Påkrævet pr. element                                   | Unikt Android-pakkenavn, der matcher `[A-Za-z][A-Za-z0-9_]*(\.[A-Za-z0-9_]+)+`.                                                                                                                                      |
+| `provisioning.packages[].desired_state`       | Valgfrit, standard `disabled`                          | `disabled`. Beskriver måltilstanden og udgør ikke et samtykke til at udføre ændringen.                                                                                                                               |
+| `provisioning.packages[].importance`          | Valgfrit, standard `optional`                          | `recommended` eller `optional`. Vigtigheden styrer kun visningen. Ingen af værdierne betyder, at ændringen anvendes som standard.                                                                                    |
+| `provisioning.packages[].tags`                | Valgfrit, standard `[]`                                | Liste med højst otte mærker. Hvert mærke har 1 til 24 tegn, begynder med et lille ASCII-bogstav og kan derefter kun indeholde små bogstaver, cifre eller `-`.                                                        |
+| `provisioning.packages[].note`                | Valgfrit, standard tom streng                          | Streng på højst 500 tegn. Bemærkningerne forklarer anbefalingen og angiver ingen fremgangsmåde.                                                                                                                      |
+| `provisioning.recipes`                        | Valgfrit, standard `[]`                                | Liste med højst 32 valg af opskrifter styret af kernen.                                                                                                                                                              |
+| `provisioning.recipes[].id`                   | Påkrævet pr. element                                   | Unikt registreret id. Skema 2 kender `nspanel-pro.watchdog-e2big-repair` og `tpa10.vendor-stack-minimize`. Et opskriftselement må ikke indeholde argumenter, kommandoer, URL'er eller definitioner af arbejdsforløb. |
 
 WebView-id'erne nedenfor matcher følgende builds og kompatibilitetsoplysninger, som kernen styrer:
 
@@ -224,28 +225,33 @@ Feltet for WebView-opdateringsfil vælger et build, hvis hentested, kontrolsum, 
 
 Hver driver, som angivne felter vælger, skal fremgå af `requires.drivers`. Panelets driverkatalog angiver de rettigheder, hver driver kræver. Flere veje via Android og producenttjenester virker uden root.
 
-| Betingelse i profilen                                                      | Krævet driver             |
-| -------------------------------------------------------------------------- | ------------------------- |
-| `platform.su_form: android` og `platform.app_can_su: true`                 | `access.android-su`       |
-| `platform.su_form: toolbox` og `platform.app_can_su: true`                 | `access.toolbox-su`       |
-| `hardware.led.mechanism: autodetect`                                       | `led.autodetect`          |
-| `hardware.led.mechanism: rk3576-ioctl`                                     | `led.rk3576-ioctl`        |
-| `hardware.led.mechanism: rk3576-ioctl-daemon`                              | `led.rk3576-ioctl-daemon` |
-| `hardware.led.mechanism: sysfs-daemon`                                     | `led.sysfs-daemon`        |
-| `hardware.screen_off: brightness-zero`                                     | `screen.brightness-zero`  |
-| `hardware.screen_off: su-blpower`                                          | `screen.su-blpower`       |
-| `hardware.screen_off: daemon-blpower`                                      | `screen.daemon-blpower`   |
-| `hardware.screen_off: keyevent`                                            | `screen.keyevent`         |
-| `hardware.zigbee_gateway_dir` er angivet                                   | `radio.siliconlabs-host`  |
-| `hardware.relay_base` er angivet, eller `relay_base_fallbacks` er ikke tom | `relay.sysfs`             |
-| `hardware.button_led_gpio_base` er angivet                                 | `relay.gpio-button-led`   |
-| `hardware.has_button_backlight: true`                                      | `input.button-backlight`  |
-| `sensors.proximity_technology` eller `sensors.light_technology` er angivet | `sensor.android`          |
-| `sensors.proximity_gpio` er angivet                                        | `sensor.gpio-proximity`   |
-| `sensors.cht8305: true`                                                    | `sensor.cht8305-daemon`   |
-| `sensors.vi530x: true`                                                     | `sensor.vi530x-daemon`    |
-| `input.evdev_buttons` er ikke tom                                          | `input.evdev`             |
-| `provisioning.software.webview.artifact` er angivet                        | `update.webview`          |
+| Betingelse i profilen                                                      | Krævet driver               |
+| -------------------------------------------------------------------------- | --------------------------- |
+| `platform.su_form: android` og `platform.app_can_su: true`                 | `access.android-su`         |
+| `platform.su_form: toolbox` og `platform.app_can_su: true`                 | `access.toolbox-su`         |
+| `hardware.led.mechanism: autodetect`                                       | `led.autodetect`            |
+| `hardware.led.mechanism: rk3576-ioctl`                                     | `led.rk3576-ioctl`          |
+| `hardware.led.mechanism: rk3576-ioctl-daemon`                              | `led.rk3576-ioctl-daemon`   |
+| `hardware.led.mechanism: sysfs-daemon`                                     | `led.sysfs-daemon`          |
+| `hardware.screen_off: brightness-zero`                                     | `screen.brightness-zero`    |
+| `hardware.screen_off: su-blpower`                                          | `screen.su-blpower`         |
+| `hardware.screen_off: daemon-blpower`                                      | `screen.daemon-blpower`     |
+| `hardware.screen_off: keyevent`                                            | `screen.keyevent`           |
+| `hardware.screen_off: screen-timeout`                                      | `screen.screen-timeout`     |
+| `hardware.screen_off: device-admin`                                        | `screen.device-admin`       |
+| `hardware.screen_off: vendor-rpc`                                          | `screen.vendor-rpc`         |
+| `hardware.screen_off: accessibility-lock` (1.1)                            | `screen.accessibility-lock` |
+| `hardware.zigbee_gateway_dir` er angivet                                   | `radio.siliconlabs-host`    |
+| `hardware.relay_base` er angivet, eller `relay_base_fallbacks` er ikke tom | `relay.sysfs`               |
+| `hardware.button_led_gpio_base` er angivet                                 | `relay.gpio-button-led`     |
+| `hardware.has_button_backlight: true`                                      | `input.button-backlight`    |
+| `sensors.proximity_technology` eller `sensors.light_technology` er angivet | `sensor.android`            |
+| `sensors.proximity_gpio` er angivet                                        | `sensor.gpio-proximity`     |
+| `sensors.cht8305: true`                                                    | `sensor.cht8305-daemon`     |
+| `sensors.vi530x: true`                                                     | `sensor.vi530x-daemon`      |
+| `input.evdev_buttons[].node` er angivet                                    | `input.evdev`               |
+| `input.evdev_buttons[].device_name` er angivet                             | `input.android-keys`        |
+| `provisioning.software.webview` er angivet                                 | `update.webview`            |
 
 <a id="syntax-and-storage-quotas"></a>
 
@@ -276,7 +282,7 @@ Udvid ikke kravene på forhånd. En ubrugt driver, der kræver forhøjede rettig
 
 ## Matchregler
 
-Matchregler bruger kun de uforanderlige værdier for `model`, `device`, `product_version` og `build_display`, som ha-paneld stiller til rådighed. En `match.any`-liste er ELLER. Betingelserne i en gruppes `all`-liste er OG. Betingelserne understøtter `equals`, `starts_with` og `contains` mod forventede værdier med små bogstaver. Regulære udtryk er aldrig tilladt.
+Matchregler bruger kun de uforanderlige værdier for `match.any[].all[].field`, som ha-paneld stiller til rådighed. En `match.any`-liste er ELLER. Betingelserne i en gruppes `all`-liste er OG. Betingelserne understøtter `equals`, `not_equals` (1.1), `starts_with` og `contains` mod forventede værdier med små bogstaver. Regulære udtryk er aldrig tilladt.
 
 Hver gruppe har en grenprioritet `priority` fra 0 til 1000. Den matchende medfølgende profil med den højest prioriterede matchende gruppe vinder. Profilens `match.priority` afgør valget, hvis grupperne står lige. Ved fuldstændig lighed vælges Generic. Brug højere gruppeprioritet til eksakt produktidentitet og lavere prioritet til brede reservevalg. En regel, der kun matcher `px30`, `rk3326`, `rk3566`, `rk3576` eller et tilsvarende genbrugt referencenavn, er ikke tilstrækkelig dokumentation til hardwarespecifik betjening.
 
