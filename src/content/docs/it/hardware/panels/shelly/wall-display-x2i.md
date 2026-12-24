@@ -54,13 +54,15 @@ Shelly Wall Display X2i, nome in codice firmware Jenna.
 
 Lo sblocco nascosto seguente è stato confermato su un X2i con firmware precedente, inclusa la 2.5.4. La disponibilità dipende dal firmware: una [segnalazione di un proprietario sulla 2.8.4](https://github.com/RapierXbox/ShellyElevate/issues/125) riferisce che la sequenza in <span lang="en">About Device</span> non apre più la modalità sviluppatore. La segnalazione non dimostra una rimozione permanente o il comportamento di ogni modello. Se non è disponibile, prima di tentare l’installazione chiedi a Shelly la procedura supportata per la modalità sviluppatore del modello e firmware esatti.
 
-Sul firmware confermato, apri **<span lang="en">Settings → General → About Device</span>** e tocca due etichette specifiche in quest’ordine:
+Sul firmware confermato, apri **<span lang="en">Settings → General → About Device</span>** e tocca i **valori** a destra di queste due righe in quest’ordine:
 
 > **<span lang="en">FW Version:</span>**, **<span lang="en">Hardware Revision:</span>**, **<span lang="en">FW Version:</span>**, **<span lang="en">FW Version:</span>**, **<span lang="en">Hardware Revision:</span>**, **<span lang="en">FW Version:</span>**, **<span lang="en">Hardware Revision:</span>**, **<span lang="en">Hardware Revision:</span>**
 
-![La schermata About Device di X2i. Una scheda Hardware Information elenca numero di serie, ID dispositivo, ID dispositivo numerico e revisione hardware; in questa immagine i primi tre valori sono oscurati. Una scheda Software Information sotto elenca FW Version, FW Date, WebView e WebView Version. Due etichette sono contornate: Hardware Revision nella scheda superiore e FW Version in quella inferiore. Sotto le schede ci sono un interruttore per le segnalazioni di arresto anomalo e un pulsante Check for update.](../../../../../../assets/shelly-x2i-about-device.png)
+![La schermata About Device di X2i. Una scheda Hardware Information elenca numero di serie, ID dispositivo, ID dispositivo numerico e revisione hardware; in questa immagine i primi tre valori sono oscurati. Una scheda Software Information sotto elenca FW Version, FW Date, WebView e WebView Version. Nella riga Hardware Revision della scheda superiore e nella riga FW Version di quella inferiore, il valore a destra ha un contorno continuo e l’etichetta a sinistra un contorno tratteggiato. Sotto le schede ci sono un interruttore per le segnalazioni di arresto anomalo e un pulsante Check for update.](../../../../../../assets/shelly-x2i-developer-mode-taps.png)
 
-**Tocca le due etichette contornate**, non i valori alla loro destra o i titoli delle schede «<span lang="en">Hardware Information</span>» e «<span lang="en">Software Information</span>». Toccare i punti corretti non garantisce che lo sblocco sia disponibile sul tuo firmware.
+**Tocca i due valori con il contorno continuo. Se non si apre nulla, ripeti la stessa sequenza sulle due etichette con il contorno tratteggiato.** Abbiamo sbloccato due X2i. Uno rispondeva solo ai tocchi sui valori e l’altro solo ai tocchi sulle etichette. Entrambi usavano il firmware 2.5.4 e non sappiamo perché si comportino diversamente.
+
+Toccare i titoli delle schede «<span lang="en">Hardware Information</span>» e «<span lang="en">Software Information</span>» non ha alcun effetto. Toccare i punti corretti non garantisce che lo sblocco sia disponibile sul tuo firmware.
 
 Dopo alcuni secondi di inattività lo schermo torna alla vista Home, quindi tocca a ritmo costante senza fermarti a controllare tra un tocco e l’altro.
 

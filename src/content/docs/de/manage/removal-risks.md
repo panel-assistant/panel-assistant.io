@@ -26,11 +26,15 @@ Lies den Abschnitt für dein Panel, bevor du bestätigst.
 3. Panel Assistant versucht, die Hersteller- und Anzeigeeinstellungen wiederherzustellen, die Panel Assistant bei der Installation angewendet hat. Gelingt das nicht, protokolliert Panel Assistant eine Warnung und kann ha-paneld trotzdem deinstallieren. Unmittelbar vor der Deinstallation prüft Panel Assistant erneut, ob ein anderer Launcher den Startbildschirm übernommen hat. Die Deinstallation löscht die Einstellungen von ha-paneld auf dem Panel.
 4. Eine erfolgreiche Entfernung löscht auch den Eintrag des Panels aus Home Assistant.
 
+Panel Assistant lässt das Netzwerk-Debugging und etwaige Updates der Browser-Engine unverändert. Die Firmware des Panels kann das Debugging später jedoch ausschalten. Wenn du auch Panel Assistant aus Home Assistant entfernen möchtest, lies den Abschnitt [Integration entfernen](#integration-entfernen).
+
 Wenn die Entfernung nicht abgeschlossen wird, folge zuerst den Hinweisen in der Fehlermeldung. Beim nächsten Versuch prüft Panel Assistant den aktuellen Zustand des Panels.
 
 ## Dieses Panel neu installieren
 
-Aktiviere zunächst das Debugging wieder mithilfe des unten stehenden Abschnitts für dein Panel und der Anleitung [Ein Panel vorbereiten](/de/install/prepare-a-panel/#1-entwickleroptionen-und-debugging-sind-eingeschaltet). Folge anschließend der Anleitung [Ein Panel hinzufügen](/de/install/installing-ha-paneld/), um Panel Assistant erneut zu installieren. Beim Entfernen werden die Einstellungen der App gelöscht; eine erneute Installation stellt sie nicht wieder her.
+Aktiviere zunächst das Debugging wieder mithilfe des unten stehenden Abschnitts für dein Panel und der Anleitung [Ein Panel vorbereiten](/de/install/prepare-a-panel/#1-entwickleroptionen-und-debugging-sind-eingeschaltet). Folge anschließend der Anleitung [Ein Panel hinzufügen](/de/install/installing-ha-paneld/), um Panel Assistant erneut zu installieren. Beim Entfernen werden die Einstellungen der App gelöscht. Eine Neuinstallation stellt sie nicht automatisch wieder her. [Lade selbst eine Sicherung herunter](/de/manage/install-safety/#backed-up-before-app-updates), bevor du die App entfernst.
+
+Panel Assistant 1.1 bewahrt vorhandene Sicherungen des Panels nach dem Entfernen noch 30 Tage lang auf. Sobald du das Panel wieder hinzugefügt hast, kann ein Administrator in der Seitenleiste von Panel Assistant **Alle Panels** → **Sicherungen** öffnen und unter **Aus der Sicherung eines anderen Panels wiederherstellen** eine Sicherung auswählen. Panel Assistant 1.0 löscht seine Sicherungen beim Entfernen des Panels.
 
 ## Warum ein Panel feststecken kann
 
@@ -44,7 +48,7 @@ Wird das Netzwerk-Debugging ausgeschaltet, hängt der Weg zur Wiederherstellung 
 
 Der eWeLink-Startbildschirm bietet keinen Zugang zu den Android-Einstellungen. Daher entscheidet die Firmwareversion, wie schwierig es ist, Debugging zurückzubekommen.
 
-- **Firmware 4.0.0 und neuer:** Sonoff hat dem Panelmenü einen F-Droid-Eintrag hinzugefügt. Von dort installierte Apps lassen sich über dieses Menü öffnen. Installiere vor dem Entfernen von ha-paneld einen App-Launcher aus F-Droid, der die Android-Einstellungen unter den Apps des Panels auflistet, damit du Debugging später wieder einschalten kannst.
+- **Firmware 4.0.0 und neuer:** Sonoff hat dem Panelmenü einen F-Droid-Eintrag hinzugefügt. Von dort installierte Apps lassen sich über dieses Menü öffnen. Installiere vor dem Entfernen von ha-paneld einen App-Launcher aus F-Droid. Das ist eine App, die die anderen Apps auf dem Panel auflistet. Öffne den Launcher und prüfe, ob du darüber die Android-Einstellungen öffnen kannst, damit du das Debugging später wieder einschalten kannst. Falls das nicht geht, probiere einen anderen Launcher aus, bevor du ha-paneld entfernst.
 - **Firmware unter 4.0.0:** Es gibt weder einen App-Store noch einen Zugang zu den Android-Einstellungen am Panel. Ist das Panel bereits mit einem eWeLink-Konto verknüpft, lässt sich Debugging über die eWeLink-Telefon-App wieder einschalten: Tippe in den Geräteeinstellungen des Panels auf _Geräte-ID_, bis _Entwicklermodus_ erscheint, und schalte dort ADB ein. Ein Panel erst später mit einem Konto zu verknüpfen, funktioniert möglicherweise nicht: Auf einem Panel blieb der Kopplungscode ausgegraut und wartete. Ohne verknüpftes Konto bleibt ein Recovery-Start mit einem per USB angeschlossenen Computer: siehe [adb- und Root-Zugriff erhalten](/de/hardware/panels/sonoff/#gaining-adb-and-root-access). Wenn das Panel mit eWeLink verknüpft ist, aktualisiere es dort vor dem Entfernen von ha-paneld auf 4.0.0 oder neuer.
 
 Vergleiche die Firmwareversion, die die eWeLink-App und Panel Assistant anzeigen, etwa 4.0.12, nicht den internen Wert `ro.product.version`. Siehe [Firmwarebesonderheiten nach Version](/de/hardware/panels/sonoff/#firmware-quirks-by-version).
@@ -82,6 +86,15 @@ Prüfe vor dem Entfernen von ha-paneld, wie du Debugging für dein Panel und sei
 - **Behalte einen Launcher, der die Android-Einstellungen öffnet**, wenn der Hersteller-Startbildschirm das nicht kann.
 - **Starte das Panel nicht neu**, nachdem du ha-paneld entfernt hast und solange du Debugging noch benötigst.
 
+## Integration entfernen
+
+1. Entferne zuerst ha-paneld von allen Panels, wie oben auf dieser Seite beschrieben. Beim Deinstallieren der Integration bleibt die App auf den Panels installiert.
+2. Öffne in Panel Assistant 1.1 in der Seitenleiste von Panel Assistant **Sicherungen** und lösche die Sicherungen, die du nicht behalten möchtest. Erledige das vor dem Neustart von Home Assistant. Wenn keine Panels mehr vorhanden sind, erscheint der Eintrag in der Seitenleiste nach einem Neustart nicht mehr. Nach der Deinstallation kann die Integration keine alten Sicherungen mehr für dich löschen.
+3. Öffne ab Home Assistant 2026.11 unter **Einstellungen** → **Marketplace** den Eintrag Panel Assistant und wähle im Dreipunktmenü **Deinstallieren**. Öffne in älteren Versionen HACS und wähle im Dreipunktmenü von Panel Assistant **Entfernen**.
+4. Starte Home Assistant neu.
+
+Einige Einstellungsdateien von Panel Assistant bleiben zusammen mit den aufbewahrten Sicherungen im Konfigurationsordner von Home Assistant. Möglicherweise hat Panel Assistant 1.1 auch einen Home Assistant-Benutzer namens **Panel Assistant** angelegt. Dieser Benutzer bleibt erhalten. Du kannst ihn löschen.
+
 <script>
   // Panel Assistant links here with the panel's make, model and firmware
   // (make, model, fw). Each is optional; an unrecognised value is ignored.
@@ -104,7 +117,7 @@ Prüfe vor dem Entfernen von ha-paneld, wie du Debugging für dein Panel und sei
       const major = Number(fw.split('.')[0]);
       verdict =
         major >= 4
-          ? 'Diese Firmware hat F-Droid im Menü: Installiere daraus einen App-Launcher, bevor du ha-paneld entfernst.'
+          ? 'Diese Firmware bietet F-Droid im Menü. Bevor du ha-paneld entfernst, installiere darüber einen App-Launcher und prüfe, ob er die Android-Einstellungen öffnet.'
           : 'Diese Firmware bietet am Panel keinen Zugang zu den Android-Einstellungen. Für Debugging benötigst du die eWeLink-Telefon-App mit bereits verknüpftem Panel oder einen Recovery-Start mit einem Computer. Ist es verknüpft, aktualisiere es zuerst auf 4.0.0 oder neuer.';
     }
     document.getElementById('removal-this-panel-verdict').textContent = verdict;

@@ -54,13 +54,15 @@ Shelly Wall Display X2i，固件代号 Jenna。
 
 以下隐藏解锁操作已在运行较早固件（包括 2.5.4）的 X2i 上确认。能否使用取决于固件：[一位运行 2.8.4 的用户报告](https://github.com/RapierXbox/ShellyElevate/issues/125)，在“关于设备”页面按顺序点击已无法打开开发者模式。这不能证明该功能已永久移除，也不能说明所有型号的行为。如果无法使用，请先向 Shelly 索取适用于您的具体型号和固件的受支持开发者模式操作步骤，再尝试安装。
 
-在已确认的固件上，打开 <span lang="en">**Settings → General → About Device**</span>（设置 → 常规 → 关于设备），按以下顺序点击两个标签：
+在已确认的固件上，打开 <span lang="en">**Settings → General → About Device**</span>（设置 → 常规 → 关于设备），按以下顺序点击这两行右侧的**值**：
 
 > <span lang="en">**FW Version:**, **Hardware Revision:**, **FW Version:**, **FW Version:**, **Hardware Revision:**, **FW Version:**, **Hardware Revision:**, **Hardware Revision:**</span>
 
-![X2i 的“关于设备”页面。上方硬件信息卡列出序列号、设备 ID、数字设备 ID 和硬件修订版；截图中前三项已隐去。下方软件信息卡列出固件版本、固件日期、WebView 和 WebView 版本。两个行标签用框标出：上方卡片的 Hardware Revision 和下方卡片的 FW Version。卡片下方有崩溃报告开关和检查更新按钮。](../../../../../../assets/shelly-x2i-about-device.png)
+![X2i 的“关于设备”页面。上方硬件信息卡列出序列号、设备 ID、数字设备 ID 和硬件修订版；截图中前三项已隐去。下方软件信息卡列出固件版本、固件日期、WebView 和 WebView 版本。在上方卡片的 Hardware Revision 行和下方卡片的 FW Version 行中，右侧的值用实线框标出，左侧的标签用虚线框标出。卡片下方有崩溃报告开关和检查更新按钮。](../../../../../../assets/shelly-x2i-developer-mode-taps.png)
 
-**点击框出的两个标签本身**，不要点击右侧的数值，也不要点击卡片标题 <span lang="en">“Hardware Information”</span>（硬件信息）和 <span lang="en">“Software Information”</span>（软件信息）。即使点击目标正确，也不保证您的固件提供此解锁方式。
+**请点击实线框中的两个值。如果没有打开任何界面，请按相同的顺序点击虚线框中的两个标签。** 我们解锁过两台 X2i，一台只对点击值有反应，另一台只对点击标签有反应。两台设备的固件版本都是 2.5.4，我们尚不清楚原因。
+
+点击卡片标题 <span lang="en">“Hardware Information”</span>（硬件信息）和 <span lang="en">“Software Information”</span>（软件信息）不会有任何反应。即使点击目标正确，也不保证您的固件提供此解锁方式。
 
 几秒不操作后，屏幕会返回主页面，因此请保持稳定的点击节奏，不要在两次点击之间停下来检查。
 

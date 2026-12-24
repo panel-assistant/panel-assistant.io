@@ -14,7 +14,8 @@ Instalator USB uruchamia administrator z Home Assistant: przejdź do **Ustawieni
 
 - Zainstalowanej [integracji](/pl/home-assistant/custom-integration/) i konta administratora.
 - Przeglądarki opartej na Chromium, takiej jak Chrome lub Edge. Firefox i Safari nie potrafią komunikować się z urządzeniami USB.
-- Kabla USB od panelu do komputera lub telefonu z tą przeglądarką. Nie do serwera Home Assistant.
+- Kabla USB do przesyłania danych między panelem a komputerem z tą przeglądarką. Nie podłączaj go do serwera Home Assistant.
+- Dostępu do portu USB panelu. W panelu ściennym port może znajdować się z tyłu lub wewnątrz obudowy. Najpierw sprawdź [stronę sprzętu](/pl/hardware/) dla swojego modelu. Jeśli nie ma tam informacji o położeniu portu, zapytaj sprzedawcę. Jeśli panel jest podłączony na stałe do sieci elektrycznej, wyłącz odpowiedni wyłącznik nadprądowy przed zdjęciem panelu ze ściany. Pozostaw wyłącznik w pozycji wyłączonej przez cały czas, gdy panel jest podłączony do komputera.
 - Włączonego debugowania USB w opcjach programisty panelu. Jeśli po podłączeniu panel wyświetli prośbę o autoryzację, ktoś przy panelu musi ją zaakceptować; niektóre panele nigdy o to nie proszą. [Strony sprzętu](/pl/hardware/) opisują znane procedury debugowania i wskazują modele, dla których początkowy dostęp USB pozostaje niezweryfikowany.
 
 ## Co się dzieje
@@ -24,6 +25,8 @@ Instalator USB uruchamia administrator z Home Assistant: przejdź do **Ustawieni
 3. Jeśli panel poprosi o zezwolenie na debugowanie USB, zaznacz **Zawsze zezwalaj z tego komputera** i zatwierdź na ekranie panelu. Niektóre panele nie pytają i instalator przechodzi od razu dalej.
 4. W przypadku nowej instalacji potwierdź, zanim aplikacja zostanie skopiowana lub zainstalowana. Jeśli zainstalowana jest już dokładnie ta kompilacja, którą wybrano, przycisk Kontynuuj kończy jej konfigurację. Jeśli zainstalowana jest już inna kompilacja aplikacji, instalator ponownie łączy ją z Panel Assistant, w razie potrzeby włączając ADB przez sieć; nie instaluje aktualizacji.
 5. Nie odłączaj kabla i nie zamykaj okna instalatora, dopóki nie zgłosi on zakończenia instalacji. Instalator może otworzyć kreator konfiguracji panelu, gdy komputer jest w tej samej sieci co panel. Jeśli instalator poprosi o dokończenie konfiguracji na ekranie panelu lub poinformuje, że panel jest zalogowany do innej instancji Home Assistant, postępuj zgodnie z wyświetlanymi instrukcjami.
+
+Jeśli panelu nie ma na liście w przeglądarce, sprawdź, czy debugowanie USB jest włączone, a następnie wypróbuj inny kabel. Niektóre kable zasilają panel, ale nie przesyłają danych. W systemie Windows panel może się też nie pojawić na liście z powodu braku sterownika USB. Komputery Mac i komputery z systemem Linux zwykle nie wymagają dodatkowego sterownika.
 
 Jeśli kabel odłączy się w trakcie instalacji, podłącz go ponownie i poczekaj na uruchomienie panelu. Jeśli komunikat o błędzie zaleca ponowienie próby, wybierz **Spróbuj ponownie**, a potem **Znajdź mój panel**. Jeśli okno instalatora zostało zamknięte, otwórz je ponownie z Home Assistant w tej samej przeglądarce i wybierz tę samą wersję. Instalator USB może wznowić instalację od zapisanego etapu dla tego samego panelu i wydania, jeśli kontrole przebiegną pomyślnie. Jeśli instalator się zatrzyma, postępuj zgodnie z instrukcjami na ekranie.
 

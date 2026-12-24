@@ -15,7 +15,8 @@ Um administrador inicia o instalador USB no Home Assistant. Abra **Configuraçã
 
 - A [integração](/pt-pt/home-assistant/custom-integration/) instalada e uma conta de administrador.
 - Um navegador baseado em Chromium, como o Chrome ou o Edge. O Firefox e o Safari não conseguem comunicar com dispositivos USB.
-- Um cabo USB entre o painel e o computador ou telemóvel onde o navegador está aberto. O cabo não deve ir para o servidor do Home Assistant.
+- Um cabo USB de dados entre o painel e o computador onde o navegador está aberto. Não ligue o cabo ao servidor do Home Assistant.
+- Acesso à porta USB do painel. Num painel de parede, a porta pode ficar na parte de trás ou dentro da caixa. Consulte primeiro a [página de hardware](/pt-pt/hardware/) do seu modelo. Se a página não indicar onde fica a porta, pergunte ao vendedor. Se o painel estiver ligado diretamente à rede elétrica, desligue o disjuntor correspondente antes de retirar o painel da parede e mantenha o disjuntor desligado enquanto o painel estiver ligado a um computador.
 - A depuração USB ativa nas opções de programador do painel. Se o painel mostrar um pedido de autorização quando o ligar, alguém junto ao painel tem de o aceitar. Alguns painéis nunca o pedem. As [páginas de hardware](/pt-pt/hardware/) indicam os procedimentos de depuração conhecidos e identificam os modelos cujo acesso inicial por USB ainda não foi verificado.
 
 ## Como funciona a instalação
@@ -25,6 +26,8 @@ Um administrador inicia o instalador USB no Home Assistant. Abra **Configuraçã
 3. Se o painel pedir autorização para a depuração USB, assinale **Permitir sempre a partir deste computador** (Always allow from this computer) e autorize-a no ecrã do painel. Alguns painéis não pedem confirmação e o instalador prossegue logo.
 4. Numa instalação nova, confirme antes de a aplicação ser copiada ou instalada. Se já estiver instalada exatamente a compilação selecionada, **Continuar** (Continue) conclui a configuração dessa compilação. Se estiver instalada outra compilação da aplicação, o instalador volta a ligá-la ao Panel Assistant, ativando o ADB pela rede quando necessário. Não instala uma atualização.
 5. Mantenha o cabo ligado e a janela do instalador aberta até este indicar que a instalação foi concluída. O instalador pode abrir o assistente de configuração do painel se o computador estiver na mesma rede. Se o instalador indicar que deve concluir a configuração no ecrã do painel ou que o painel tem sessão iniciada noutra instância do Home Assistant, siga as instruções apresentadas.
+
+Se o painel não aparecer na lista do navegador, verifique se a depuração USB está ativada e experimente outro cabo. Alguns cabos fornecem energia ao painel, mas não transmitem dados. No Windows, a falta de um controlador USB também pode impedir que o painel apareça na lista. Os computadores Mac e Linux normalmente não precisam de um controlador adicional.
 
 Se o cabo se desligar a meio, volte a ligá-lo e aguarde que o painel arranque. Se a mensagem de erro indicar que deve tentar novamente, selecione **Tentar novamente** (Try again) e, depois, **Encontrar o meu painel** (Find my panel). Se tiver fechado a janela do instalador, volte a abri-la a partir do Home Assistant no mesmo navegador e escolha a mesma versão. O instalador USB pode retomar o progresso guardado para o mesmo painel e a mesma versão se as verificações forem bem-sucedidas. Se o instalador parar, siga as instruções no ecrã.
 

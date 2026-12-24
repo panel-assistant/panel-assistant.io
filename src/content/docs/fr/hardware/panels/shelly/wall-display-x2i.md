@@ -54,13 +54,15 @@ Shelly Wall Display X2i, nom de code du micrologiciel Jenna.
 
 Le déverrouillage caché ci-dessous a été confirmé sur un X2i exécutant des micrologiciels antérieurs, dont 2.5.4. Sa disponibilité dépend du micrologiciel : un [témoignage de propriétaire sous 2.8.4](https://github.com/RapierXbox/ShellyElevate/issues/125) indique que la séquence de l’écran À propos de l’appareil n’ouvre plus le mode développeur. Ce témoignage n’établit ni une suppression définitive ni le comportement de tous les modèles. Si cette fonction n’est pas disponible, demandez à Shelly la procédure de mode développeur prise en charge pour votre modèle et votre micrologiciel exacts avant de tenter l’installation.
 
-Sur le micrologiciel vérifié, ouvrez <span lang="en">**Settings → General → About Device**</span> et touchez deux libellés précis dans cet ordre :
+Sur le micrologiciel vérifié, ouvrez <span lang="en">**Settings → General → About Device**</span> et touchez les **valeurs** à droite de ces deux lignes dans cet ordre :
 
 > <span lang="en">**FW Version:**, **Hardware Revision:**, **FW Version:**, **FW Version:**, **Hardware Revision:**, **FW Version:**, **Hardware Revision:**, **Hardware Revision:**</span>
 
-![Écran À propos de l’appareil du X2i. Une carte Hardware Information indique le numéro de série, l’identifiant de l’appareil, son identifiant numérique et la révision matérielle ; les trois premières valeurs sont masquées sur cette capture. Une carte Software Information en dessous indique FW Version, FW Date, WebView et WebView Version. Deux libellés de ligne sont encadrés : Hardware Revision dans la carte supérieure et FW Version dans celle du bas. Sous les cartes se trouvent un commutateur de rapports de plantage et un bouton de recherche de mise à jour.](../../../../../../assets/shelly-x2i-about-device.png)
+![Écran À propos de l’appareil du X2i. Une carte Hardware Information indique le numéro de série, l’identifiant de l’appareil, son identifiant numérique et la révision matérielle ; les trois premières valeurs sont masquées sur cette capture. Une carte Software Information en dessous indique FW Version, FW Date, WebView et WebView Version. À la ligne Hardware Revision de la carte du haut et à la ligne FW Version de celle du bas, la valeur à droite est encadrée d’un trait plein et le libellé à gauche d’un trait discontinu. Sous les cartes se trouvent un commutateur de rapports de plantage et un bouton de recherche de mise à jour.](../../../../../../assets/shelly-x2i-developer-mode-taps.png)
 
-**Touchez les deux libellés encadrés eux-mêmes**, et non les valeurs à leur droite ou les titres de carte <span lang="en">« Hardware Information »</span> et <span lang="en">« Software Information »</span>. Les bons emplacements ne garantissent pas que le déverrouillage soit disponible sur votre micrologiciel.
+**Touchez les deux valeurs encadrées d’un trait plein. Si rien ne s’ouvre, répétez la même séquence sur les deux libellés encadrés d’un trait discontinu.** Nous avons déverrouillé deux X2i. L’un réagissait uniquement aux pressions sur les valeurs et l’autre uniquement aux pressions sur les libellés. Tous deux utilisaient le micrologiciel 2.5.4 et nous ignorons la raison de cette différence.
+
+Toucher les titres des cartes <span lang="en">« Hardware Information »</span> et <span lang="en">« Software Information »</span> n’a aucun effet. Les bons emplacements ne garantissent pas que le déverrouillage soit disponible sur votre micrologiciel.
 
 L’écran revient à l’accueil après quelques secondes d’inactivité : touchez donc à un rythme régulier, sans vous arrêter pour vérifier entre les pressions.
 

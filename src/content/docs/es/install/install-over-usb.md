@@ -14,7 +14,8 @@ Un administrador inicia el instalador USB desde Home Assistant: ve a **Configura
 
 - La [integración](/es/home-assistant/custom-integration/) instalada y una cuenta de administrador.
 - Un navegador basado en Chromium, como Chrome o Edge. Firefox y Safari no pueden comunicarse con dispositivos USB.
-- Un cable USB desde el panel hasta el ordenador o teléfono que ejecuta ese navegador. No hasta el servidor de Home Assistant.
+- Un cable USB de datos que conecte el panel al ordenador donde se ejecuta ese navegador. No lo conectes al servidor de Home Assistant.
+- Acceso al puerto USB del panel. En un panel de pared puede estar en la parte trasera o dentro de la carcasa. Consulta primero la [página de hardware](/es/hardware/) de tu modelo. Si no indica dónde está el puerto, pregunta al vendedor. Si el panel está conectado directamente a la red eléctrica, baja el interruptor automático correspondiente antes de retirarlo de la pared y déjalo bajado mientras el panel esté conectado a un ordenador.
 - Depuración USB activada en las opciones para desarrolladores del panel. Si muestra una solicitud de autorización al conectar, alguien debe aceptarla en el panel; algunos paneles nunca la solicitan. Las [páginas de hardware](/es/hardware/) indican los procedimientos de depuración conocidos e identifican los modelos cuyo acceso USB inicial sigue sin verificarse.
 
 ## Qué ocurre
@@ -24,6 +25,8 @@ Un administrador inicia el instalador USB desde Home Assistant: ve a **Configura
 3. Si el panel pide permiso para la depuración USB, marca **Permitir siempre desde este ordenador** y aprueba la solicitud en su pantalla. Algunos paneles no lo piden y el instalador continúa directamente.
 4. Para una instalación nueva, confirma antes de que se copie o instale la aplicación. Si ya está instalada exactamente la compilación seleccionada, Continuar termina su configuración. Si ya está instalada otra compilación de la aplicación, el instalador vuelve a conectarla a Panel Assistant activando ADB por red cuando sea necesario; no instala ninguna actualización.
 5. Mantén el cable conectado y la ventana del instalador abierta hasta que indique que la instalación ha terminado. El instalador puede abrir el asistente de configuración del panel si el ordenador está en la misma red. Si el instalador te pide que termines en la pantalla del panel o indica que el panel tiene una sesión iniciada en otro Home Assistant, sigue las instrucciones que muestra.
+
+Si el panel no aparece en la lista del navegador, comprueba que la depuración USB esté activada y prueba con otro cable. Algunos cables alimentan el panel, pero no transmiten datos. En Windows, la falta de un controlador USB también puede impedir que el panel aparezca en la lista. Los equipos Mac y Linux normalmente no necesitan un controlador adicional.
 
 Si el cable se desconecta durante la instalación, vuelve a conectarlo y espera a que arranque el panel. Si el mensaje de error te pide que vuelvas a intentarlo, pulsa **Volver a intentar** y luego **Buscar mi panel**. Si la ventana del instalador se cerró, vuelve a abrirla desde Home Assistant en el mismo navegador y elige la misma versión. El instalador por USB puede reanudar el progreso guardado para el mismo panel y la misma versión si supera las comprobaciones. Si el instalador se detiene, sigue las instrucciones en pantalla.
 

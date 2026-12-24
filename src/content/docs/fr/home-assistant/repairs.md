@@ -51,6 +51,7 @@ N’utilisez **Réessayer**, avec les contrôles de la réparation existante, qu
 - [Échec de l’installateur : autorisation ADB](#installer-failure-adb-authorization)
 - [Autorisation de mise à jour ADB](#adb-update-authorization)
 - [Certificat de Home Assistant](#home-assistant-certificate)
+- [Espace de stockage insuffisant sur le panneau](#panel-storage-low)
 - [Un autre Home Assistant](#another-home-assistant)
 
 ## Retirer Panel Assistant de &lt;panneau&gt;
@@ -455,6 +456,16 @@ panel_assistant:
 ```
 
 Panel Assistant utilise le port TCP 8124 à l’adresse privée détectée de Home Assistant. Home Assistant conserve son port HTTP actuel. Les clients existants et les panneaux déjà configurés conservent leurs URL. Un nouveau panneau compatible peut recevoir l’adresse HTTPS et le certificat pendant la configuration. Terminez l’authentification sur le panneau pour qu’il puisse utiliser le certificat reçu.
+
+<a id="panel-storage-low"></a>
+
+## Espace de stockage insuffisant sur le panneau
+
+**Signification :** Le panneau fonctionne toujours, mais il risque de manquer de place pour la prochaine mise à jour de l’application. Depuis la version 1.1.0-rc2, Panel Assistant n’envoie une mise à jour que si le panneau dispose de suffisamment d’espace. Les mises à jour automatiques attendent que cet espace soit disponible.
+
+**Cause :** L’installation nécessite de la place pour plusieurs copies de l’application à la fois. Android réserve aussi une partie du stockage. Sous Android 11, les anciennes versions pouvaient laisser une copie de l’application après chaque mise à jour jusqu’au redémarrage du panneau. La version 1.1.0-rc2 corrige ce problème, mais son installation peut laisser une dernière copie.
+
+**Solution :** Redémarrez le panneau et déverrouillez-le si vous y êtes invité. Si la réparation est toujours affichée dix minutes plus tard, désinstallez les applications inutilisées dans les paramètres Android du panneau. Conservez Panel Assistant et ses données. Effacer les données de l’application supprime ses réglages et son association. La réparation disparaît automatiquement dès que l’espace suffit.
 
 <a id="another-home-assistant"></a>
 

@@ -26,11 +26,15 @@ Lees het gedeelte over jouw paneel voordat je bevestigt.
 3. Panel Assistant probeert de instellingen van de fabrikant en de weergave-instellingen te herstellen die het bij de installatie heeft toegepast. Lukt het herstel niet, dan schrijft Panel Assistant een waarschuwing naar het logboek en kan het ha-paneld alsnog verwijderen. Direct vóór het verwijderen controleert Panel Assistant opnieuw of een andere launcher het startscherm beheert. Het verwijderen van ha-paneld wist de instellingen van de app op het paneel.
 4. Bij een geslaagde verwijdering wordt ook de vermelding van het paneel in Home Assistant verwijderd.
 
+Panel Assistant laat netwerkfoutopsporing en eventuele updates van de browserengine ongemoeid. De firmware van het paneel kan foutopsporing later wel uitschakelen. Wil je ook Panel Assistant uit Home Assistant verwijderen? Zie [De integratie verwijderen](#de-integratie-verwijderen).
+
 Stopt de verwijdering halverwege, volg dan eerst de aanwijzingen in de foutmelding. Bij de volgende poging controleert Panel Assistant de huidige toestand van het paneel.
 
 ## Dit paneel opnieuw installeren
 
-Zorg eerst dat foutopsporing weer beschikbaar is met behulp van het onderstaande gedeelte voor jouw paneel en [Een paneel voorbereiden](/nl/install/prepare-a-panel/#1-ontwikkelaarsopties-en-foutopsporing-staan-aan). Volg daarna [Een paneel toevoegen](/nl/install/installing-ha-paneld/) om Panel Assistant opnieuw te installeren. Bij het verwijderen worden de instellingen van de app gewist; opnieuw installeren herstelt ze niet.
+Zorg eerst dat foutopsporing weer beschikbaar is met behulp van het onderstaande gedeelte voor jouw paneel en [Een paneel voorbereiden](/nl/install/prepare-a-panel/#1-ontwikkelaarsopties-en-foutopsporing-staan-aan). Volg daarna [Een paneel toevoegen](/nl/install/installing-ha-paneld/) om Panel Assistant opnieuw te installeren. Als je de app verwijdert, worden de instellingen gewist. Opnieuw installeren herstelt ze niet automatisch. [Download zelf een back-up](/nl/manage/install-safety/#backed-up-before-app-updates) voordat je de app verwijdert.
+
+Panel Assistant 1.1 bewaart de bestaande back-ups van het paneel ook nog 30 dagen nadat je het paneel hebt verwijderd. Zodra je het paneel opnieuw hebt toegevoegd, kan een beheerder in de zijbalk van Panel Assistant **Alle panelen** → **Back-ups** openen en onder **Herstellen vanuit de back-up van een ander paneel** een back-up kiezen. Panel Assistant 1.0 wist zijn back-ups zodra je het paneel verwijdert.
 
 ## Waarom een paneel kan vastlopen
 
@@ -44,7 +48,7 @@ Als foutopsporing via het netwerk uitgaat, hangt de manier om die opnieuw in te 
 
 Het eWeLink-startscherm heeft geen route naar Android-instellingen, dus de firmwareversie bepaalt hoe lastig foutopsporing terug te krijgen is.
 
-- **Firmware 4.0.0 en later:** Sonoff heeft F-Droid aan het paneelmenu toegevoegd; daaruit geïnstalleerde apps openen vanuit dat menu. Installeer vóór verwijdering van ha-paneld een app-launcher vanuit F-Droid die Android-instellingen tussen de paneelapps toont, zodat je foutopsporing later weer kunt inschakelen.
+- **Firmware 4.0.0 en later:** Sonoff heeft F-Droid aan het paneelmenu toegevoegd; daaruit geïnstalleerde apps openen vanuit dat menu. Installeer voordat je ha-paneld verwijdert een app-launcher uit F-Droid. Dit is een app die de andere apps op het paneel weergeeft. Open de launcher en controleer of je daarmee de Android-instellingen kunt openen om later foutopsporing weer in te schakelen. Lukt dat niet, probeer dan een andere launcher voordat je ha-paneld verwijdert.
 - **Firmware onder 4.0.0:** er is geen appwinkel en geen route naar Android-instellingen op het paneel. Is het paneel al aan een eWeLink-account gekoppeld, dan schakel je foutopsporing weer in vanuit de eWeLink-telefoonapp: tik op _Device ID_ in de apparaatinstellingen tot _Developer mode_ verschijnt en schakel daar ADB in. Een paneel later koppelen lukt mogelijk niet: op één paneel bleef de koppelcode grijs en wachten. Zonder gekoppeld account resteert opstarten in herstelmodus met een via USB aangesloten computer: zie [adb- en roottoegang verkrijgen](/nl/hardware/panels/sonoff/#gaining-adb-and-root-access). Is het paneel aan eWeLink gekoppeld, werk het daar dan bij naar 4.0.0 of later voordat je ha-paneld verwijdert.
 
 Vergelijk het firmwarenummer dat de eWeLink-app en Panel Assistant tonen, zoals 4.0.12, niet de interne `ro.product.version`. Zie [Firmware-eigenaardigheden per versie](/nl/hardware/panels/sonoff/#firmware-quirks-by-version).
@@ -82,6 +86,15 @@ Controleer vóór het verwijderen van ha-paneld hoe je foutopsporing weer inscha
 - **Bewaar een launcher die Android-instellingen opent** als het fabrieksstartscherm die niet heeft.
 - **Herstart het paneel niet** tussen het verwijderen van ha-paneld en alles waarvoor je nog foutopsporing nodig hebt.
 
+## De integratie verwijderen
+
+1. Verwijder eerst ha-paneld van alle panelen zoals bovenaan deze pagina staat beschreven. Als je de integratie verwijdert, blijft de app op de panelen staan.
+2. Open in Panel Assistant 1.1 **Back-ups** in de zijbalk van Panel Assistant en verwijder de back-ups die je niet wilt bewaren. Doe dit voordat je Home Assistant opnieuw start. Als er geen panelen meer zijn, komt het item in de zijbalk na een herstart niet terug. Zodra de integratie is verwijderd, kan die geen oude back-ups meer voor je wissen.
+3. Open in Home Assistant 2026.11 of hoger Panel Assistant onder **Instellingen** → **Marketplace** en kies **De-installeren** in het menu met de drie puntjes. Open in oudere versies HACS en kies **Verwijderen** in het menu met de drie puntjes bij Panel Assistant.
+4. Start Home Assistant opnieuw.
+
+Sommige instellingenbestanden van Panel Assistant blijven samen met de bewaarde back-ups in de configuratiemap van Home Assistant staan. Panel Assistant 1.1 heeft mogelijk ook een Home Assistant-gebruiker met de naam **Panel Assistant** aangemaakt. Die gebruiker blijft bestaan en je kunt deze verwijderen.
+
 <script>
   // Panel Assistant links here with the panel's make, model and firmware
   // (make, model, fw). Each is optional; an unrecognised value is ignored.
@@ -104,7 +117,7 @@ Controleer vóór het verwijderen van ha-paneld hoe je foutopsporing weer inscha
       const major = Number(fw.split('.')[0]);
       verdict =
         major >= 4
-          ? 'Deze firmware heeft F-Droid in het menu: installeer daaruit een app-launcher voordat je ha-paneld verwijdert.'
+          ? 'In het menu van deze firmware staat F-Droid. Installeer daaruit een app-launcher en controleer of je daarmee de Android-instellingen kunt openen voordat je ha-paneld verwijdert.'
           : 'Deze firmware heeft geen route naar Android-instellingen op het paneel. Foutopsporing herstellen vereist de eWeLink-telefoonapp met het paneel al aan een account gekoppeld, of opstarten in herstelmodus met een computer. Is het gekoppeld, werk het dan eerst bij naar 4.0.0 of later.';
     }
     document.getElementById('removal-this-panel-verdict').textContent = verdict;

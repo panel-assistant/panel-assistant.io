@@ -54,13 +54,15 @@ Shelly Wall Display X2i, nombre en clave de firmware Jenna.
 
 El desbloqueo oculto siguiente se confirmó en un X2i con firmware anterior, incluido 2.5.4. Su disponibilidad depende del firmware: un [informe de un propietario sobre 2.8.4](https://github.com/RapierXbox/ShellyElevate/issues/125) indica que la secuencia de <span lang="en">About Device</span> ya no abre el modo de desarrollador. Ese informe no establece una eliminación permanente ni el comportamiento de todos los modelos. Si no está disponible, pide a Shelly el procedimiento de modo de desarrollador admitido para tu modelo y firmware exactos antes de intentar la instalación.
 
-En el firmware confirmado, abre **<span lang="en">Settings → General → About Device</span>** y pulsa dos etiquetas concretas en este orden:
+En el firmware confirmado, abre **<span lang="en">Settings → General → About Device</span>** y pulsa los **valores** de la derecha de estas dos filas en este orden:
 
 > **<span lang="en">FW Version:</span>**, **<span lang="en">Hardware Revision:</span>**, **<span lang="en">FW Version:</span>**, **<span lang="en">FW Version:</span>**, **<span lang="en">Hardware Revision:</span>**, **<span lang="en">FW Version:</span>**, **<span lang="en">Hardware Revision:</span>**, **<span lang="en">Hardware Revision:</span>**
 
-![Pantalla de información del dispositivo del X2i. Una tarjeta de información de hardware muestra el número de serie, el ID del dispositivo, el ID numérico del dispositivo y la revisión de hardware, con los tres primeros valores ocultos en esta captura; debajo, una tarjeta de información de software muestra la versión de firmware, su fecha, WebView y la versión de WebView. Dos etiquetas de fila están enmarcadas: Hardware Revision en la tarjeta superior y FW Version en la inferior. Debajo de las tarjetas hay un interruptor de informes de errores y un botón para buscar actualizaciones.](../../../../../../assets/shelly-x2i-about-device.png)
+![Pantalla de información del dispositivo del X2i. Una tarjeta de información de hardware muestra el número de serie, el ID del dispositivo, el ID numérico del dispositivo y la revisión de hardware, con los tres primeros valores ocultos en esta captura; debajo, una tarjeta de información de software muestra la versión de firmware, su fecha, WebView y la versión de WebView. En la fila Hardware Revision de la tarjeta superior y en la fila FW Version de la inferior, el valor de la derecha tiene un marco de línea continua y la etiqueta de la izquierda, uno de línea discontinua. Debajo de las tarjetas hay un interruptor de informes de errores y un botón para buscar actualizaciones.](../../../../../../assets/shelly-x2i-developer-mode-taps.png)
 
-**Pulsa las dos etiquetas enmarcadas**, no los valores a su derecha ni los títulos de tarjeta <span lang="en">Hardware Information</span> y <span lang="en">Software Information</span>. Pulsar los elementos correctos no garantiza que el desbloqueo esté disponible en tu firmware.
+**Pulsa los dos valores enmarcados con líneas continuas. Si no se abre nada, repite la misma secuencia en las dos etiquetas enmarcadas con líneas discontinuas.** Desbloqueamos dos X2i. Uno solo respondió al pulsar los valores y el otro solo al pulsar las etiquetas. Ambos tenían el firmware 2.5.4 y desconocemos el motivo de la diferencia.
+
+Pulsar los títulos de las tarjetas <span lang="en">Hardware Information</span> y <span lang="en">Software Information</span> no tiene ningún efecto. Pulsar los elementos correctos no garantiza que el desbloqueo esté disponible en tu firmware.
 
 La pantalla vuelve a la vista de inicio tras unos segundos de inactividad, así que pulsa a un ritmo constante en lugar de detenerte a comprobar cada pulsación.
 

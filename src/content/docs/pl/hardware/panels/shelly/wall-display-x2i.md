@@ -54,13 +54,15 @@ Shelly Wall Display X2i, kryptonim firmware Jenna.
 
 Poniższe ukryte odblokowanie potwierdzono na X2i ze starszym firmware, w tym 2.5.4. Jego dostępność zależy od firmware: [relacja właściciela o 2.8.4](https://github.com/RapierXbox/ShellyElevate/issues/125) mówi, że sekwencja w <span lang="en">About Device</span> nie otwiera już trybu programisty. Ta relacja nie dowodzi trwałego usunięcia ani zachowania każdego modelu. Jeśli opcja jest niedostępna, przed próbą instalacji zapytaj Shelly o obsługiwaną procedurę trybu programisty dla dokładnego modelu i firmware.
 
-Na potwierdzonym firmware otwórz **<span lang="en">Settings → General → About Device</span>** i dotknij dwóch konkretnych etykiet w tej kolejności:
+Na potwierdzonym firmware otwórz **<span lang="en">Settings → General → About Device</span>** i dotykaj **wartości** po prawej stronie tych dwóch wierszy w tej kolejności:
 
 > **<span lang="en">FW Version:</span>**, **<span lang="en">Hardware Revision:</span>**, **<span lang="en">FW Version:</span>**, **<span lang="en">FW Version:</span>**, **<span lang="en">Hardware Revision:</span>**, **<span lang="en">FW Version:</span>**, **<span lang="en">Hardware Revision:</span>**, **<span lang="en">Hardware Revision:</span>**
 
-![Ekran About Device panelu X2i. Karta Hardware Information wymienia numer seryjny, identyfikator urządzenia, numeryczny identyfikator urządzenia i rewizję sprzętu; pierwsze trzy wartości zasłonięto na tym zrzucie. Karta Software Information poniżej wymienia FW Version, FW Date, WebView i WebView Version. Obramowano dwie etykiety wierszy: Hardware Revision w górnej karcie i FW Version w dolnej. Pod kartami znajdują się przełącznik raportów awarii i przycisk Check for update.](../../../../../../assets/shelly-x2i-about-device.png)
+![Ekran About Device panelu X2i. Karta Hardware Information wymienia numer seryjny, identyfikator urządzenia, numeryczny identyfikator urządzenia i rewizję sprzętu; pierwsze trzy wartości zasłonięto na tym zrzucie. Karta Software Information poniżej wymienia FW Version, FW Date, WebView i WebView Version. W wierszu Hardware Revision na górnej karcie i w wierszu FW Version na dolnej karcie wartość po prawej stronie obramowano linią ciągłą, a etykietę po lewej linią przerywaną. Pod kartami znajdują się przełącznik raportów awarii i przycisk Check for update.](../../../../../../assets/shelly-x2i-developer-mode-taps.png)
 
-**Dotykaj samych dwóch obramowanych etykiet**, a nie wartości po ich prawej stronie ani nagłówków kart „<span lang="en">Hardware Information</span>” i „<span lang="en">Software Information</span>”. Prawidłowe miejsca dotknięcia nie gwarantują dostępności odblokowania na Twoim firmware.
+**Dotykaj dwóch wartości obramowanych linią ciągłą. Jeśli nic się nie otworzy, powtórz tę samą sekwencję na dwóch etykietach obramowanych linią przerywaną.** Odblokowaliśmy dwa panele X2i. Jeden reagował tylko na dotykanie wartości, a drugi tylko na dotykanie etykiet. Oba miały firmware 2.5.4 i nie wiemy, skąd ta różnica.
+
+Dotykanie nagłówków kart „<span lang="en">Hardware Information</span>” i „<span lang="en">Software Information</span>” nie daje żadnego efektu. Prawidłowe miejsca dotknięcia nie gwarantują dostępności odblokowania na Twoim firmware.
 
 Po kilku sekundach bezczynności ekran wraca do widoku głównego, więc dotykaj w stałym tempie zamiast zatrzymywać się między dotknięciami, by sprawdzać wynik.
 

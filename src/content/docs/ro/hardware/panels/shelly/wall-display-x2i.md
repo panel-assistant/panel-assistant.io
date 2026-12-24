@@ -54,13 +54,15 @@ Shelly Wall Display X2i, nume de cod firmware Jenna.
 
 Deblocarea ascunsă de mai jos a fost confirmată pe un X2i cu firmware anterior, inclusiv 2.5.4. Disponibilitatea sa depinde de firmware: [un raport al unui proprietar pe 2.8.4](https://github.com/RapierXbox/ShellyElevate/issues/125) spune că secvența din Despre dispozitiv nu mai deschide modul pentru dezvoltatori. Raportul nu stabilește eliminarea permanentă sau comportamentul fiecărui model. Dacă nu este disponibilă, cereți Shelly procedura acceptată pentru modul de dezvoltare pe modelul și firmware-ul exacte înainte de a încerca instalarea.
 
-Pe firmware-ul confirmat, deschideți <span lang="en">**Settings → General → About Device**</span> (Setări → General → Despre dispozitiv) și atingeți două etichete precise în această ordine:
+Pe firmware-ul confirmat, deschideți <span lang="en">**Settings → General → About Device**</span> (Setări → General → Despre dispozitiv) și atingeți **valorile** din dreapta acestor două rânduri, în această ordine:
 
 > <span lang="en">**FW Version:**, **Hardware Revision:**, **FW Version:**, **FW Version:**, **Hardware Revision:**, **FW Version:**, **Hardware Revision:**, **Hardware Revision:**</span>
 
-![Ecranul Despre dispozitiv al X2i. Un card Informații hardware enumeră numărul de serie, ID-ul dispozitivului, ID-ul numeric și revizia hardware, cu primele trei valori ascunse în această captură; un card Informații software de dedesubt enumeră FW Version, FW Date, WebView și WebView Version. Două etichete de rând sunt încadrate: Hardware Revision în cardul superior și FW Version în cel inferior. Sub carduri sunt un comutator pentru rapoarte de blocare și un buton de verificare a actualizărilor.](../../../../../../assets/shelly-x2i-about-device.png)
+![Ecranul Despre dispozitiv al X2i. Un card Informații hardware enumeră numărul de serie, ID-ul dispozitivului, ID-ul numeric și revizia hardware, cu primele trei valori ascunse în această captură; un card Informații software de dedesubt enumeră FW Version, FW Date, WebView și WebView Version. Pe rândul Hardware Revision din cardul de sus și pe rândul FW Version din cel de jos, valoarea din dreapta are un contur continuu, iar eticheta din stânga are un contur întrerupt. Sub carduri sunt un comutator pentru rapoarte de blocare și un buton de verificare a actualizărilor.](../../../../../../assets/shelly-x2i-developer-mode-taps.png)
 
-**Atingeți chiar cele două etichete încadrate**, nu valorile din dreapta sau titlurile cardurilor <span lang="en">"Hardware Information"</span> și <span lang="en">"Software Information"</span>. Alegerea corectă a țintelor de atingere nu garantează că deblocarea este disponibilă pe firmware-ul dvs.
+**Atingeți cele două valori cu contur continuu. Dacă nu se deschide nimic, repetați aceeași secvență pe cele două etichete cu contur întrerupt.** Am deblocat două panouri X2i. Unul a reacționat doar la atingerea valorilor, iar celălalt doar la atingerea etichetelor. Ambele aveau versiunea de firmware 2.5.4 și nu știm de ce au reacționat diferit.
+
+Atingerea titlurilor cardurilor <span lang="en">"Hardware Information"</span> și <span lang="en">"Software Information"</span> nu are niciun efect. Alegerea corectă a țintelor de atingere nu garantează că deblocarea este disponibilă pe firmware-ul dvs.
 
 Ecranul revine la pagina principală după câteva secunde de inactivitate, așa că atingeți într-un ritm constant, fără pauze de verificare între atingeri.
 

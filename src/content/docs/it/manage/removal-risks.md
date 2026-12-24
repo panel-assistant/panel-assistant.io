@@ -26,11 +26,15 @@ Leggi la sezione relativa al tuo pannello prima di confermare.
 3. Panel Assistant prova a ripristinare le impostazioni del produttore e dello schermo che ha applicato durante l’installazione. Se non riesce a ripristinarle, registra un avviso e può comunque disinstallare ha-paneld. Subito prima della disinstallazione verifica di nuovo che un altro launcher gestisca la schermata iniziale. La disinstallazione elimina le impostazioni di ha-paneld dal pannello.
 4. Una rimozione riuscita elimina anche la voce del pannello da Home Assistant.
 
+Panel Assistant lascia invariati il debug di rete e gli eventuali aggiornamenti del motore del browser. Il firmware del pannello potrebbe però disattivare il debug in seguito. Per rimuovere anche Panel Assistant da Home Assistant, consulta [Rimuovere l’integrazione](#rimuovere-lintegrazione).
+
 Se la rimozione si interrompe a metà, segui le indicazioni del messaggio di errore prima di riprovare. Al tentativo successivo Panel Assistant verifica lo stato attuale del pannello.
 
 ## Reinstallazione di questo pannello
 
-Per prima cosa ripristina il debug seguendo la sezione dedicata al tuo pannello più sotto e [Preparare un pannello](/it/install/prepare-a-panel/#1-opzioni-sviluppatore-e-debug-sono-attivi). Poi segui [Aggiungere un pannello](/it/install/installing-ha-paneld/) per installare di nuovo Panel Assistant. La rimozione elimina le impostazioni dell'app; la reinstallazione non le ripristina.
+Per prima cosa ripristina il debug seguendo la sezione dedicata al tuo pannello più sotto e [Preparare un pannello](/it/install/prepare-a-panel/#1-opzioni-sviluppatore-e-debug-sono-attivi). Poi segui [Aggiungere un pannello](/it/install/installing-ha-paneld/) per installare di nuovo Panel Assistant. La rimozione elimina le impostazioni dell’app. La sola reinstallazione non le ripristina. [Scarica personalmente un backup](/it/manage/install-safety/#backed-up-before-app-updates) prima di rimuovere l’app.
+
+Panel Assistant 1.1 conserva anche i backup del pannello già in suo possesso per 30 giorni dopo la rimozione del pannello. Una volta aggiunto di nuovo il pannello, un amministratore può aprire **Tutti i pannelli** → **Backup** nella barra laterale di Panel Assistant e scegliere un backup in **Ripristina da un altro pannello**. Panel Assistant 1.0 elimina i suoi backup alla rimozione del pannello.
 
 ## Perché un pannello può rimanere bloccato
 
@@ -44,7 +48,7 @@ Se il debug di rete si disattiva, il modo per riattivarlo dipende dal pannello e
 
 La schermata iniziale eWeLink non offre un modo per aprire le Impostazioni Android, quindi la versione del firmware determina quanto sia difficile ripristinare il debug.
 
-- **Firmware 4.0.0 e successivi:** Sonoff ha aggiunto una voce F-Droid al menu del pannello, e le app installate da lì si aprono da quel menu. Prima di rimuovere ha-paneld, installa da F-Droid un launcher di app che elenchi le Impostazioni Android tra le app del pannello, così potrai riattivare il debug in seguito.
+- **Firmware 4.0.0 e successivi:** Sonoff ha aggiunto una voce F-Droid al menu del pannello, e le app installate da lì si aprono da quel menu. Prima di rimuovere ha-paneld, installa da F-Droid un launcher di app, cioè un’app che elenca le altre app del pannello. Aprilo e verifica che ti permetta di aprire le Impostazioni di Android, così potrai riattivare il debug in seguito. Se non ci riesci, prova un altro launcher prima di rimuovere ha-paneld.
 - **Firmware precedenti a 4.0.0:** non c'è un negozio di app né un modo per aprire le Impostazioni Android dal pannello. Se il pannello è già associato a un account eWeLink, il debug si riattiva dall'app eWeLink sul telefono: tocca _ID dispositivo_ nelle impostazioni del dispositivo del pannello finché non compare _Modalità sviluppatore_, poi attiva ADB lì. Associare un pannello a un account in seguito potrebbe non funzionare: su un pannello il codice di associazione è rimasto grigio, in attesa. Senza un account associato, il percorso rimanente è un avvio in recovery con un computer collegato tramite USB: vedi [Ottenere l'accesso adb e root](/it/hardware/panels/sonoff/#ottenere-accesso-adb-e-root). Se il pannello è associato a eWeLink, aggiornalo da lì alla versione 4.0.0 o successiva prima di rimuovere ha-paneld.
 
 Il numero di firmware da confrontare è quello mostrato dall'app eWeLink e da Panel Assistant, come 4.0.12, non il valore interno `ro.product.version`. Vedi [Particolarità del firmware per versione](/it/hardware/panels/sonoff/#particolarità-del-firmware-per-versione).
@@ -82,6 +86,15 @@ Prima di rimuovere ha-paneld, verifica come riattivare il debug sul tuo pannello
 - **Conserva un launcher che apra le Impostazioni Android** se la schermata iniziale del produttore non lo consente.
 - **Non riavviare il pannello** tra la rimozione di ha-paneld e qualsiasi operazione per cui ti serva ancora il debug.
 
+## Rimuovere l’integrazione
+
+1. Per prima cosa rimuovi ha-paneld da tutti i pannelli come descritto all’inizio di questa pagina. Disinstallare l’integrazione non rimuove l’app dai pannelli.
+2. In Panel Assistant 1.1, apri **Backup** nella barra laterale di Panel Assistant ed elimina i backup che non vuoi conservare. Fallo prima di riavviare Home Assistant. Se non ci sono più pannelli, la voce nella barra laterale non ricompare dopo il riavvio. Una volta disinstallata, l’integrazione non può più eliminare i vecchi backup per te.
+3. In Home Assistant 2026.11 o versioni successive, apri Panel Assistant in **Impostazioni** → **Marketplace** e scegli **Disinstalla** dal menu con i tre puntini. Nelle versioni precedenti apri HACS e scegli **Rimuovi** dal menu con i tre puntini di Panel Assistant.
+4. Riavvia Home Assistant.
+
+Alcuni file delle impostazioni di Panel Assistant rimangono nella cartella di configurazione di Home Assistant insieme ai backup che hai conservato. Panel Assistant 1.1 potrebbe anche aver creato un utente di Home Assistant chiamato **Panel Assistant**. L’utente rimane e puoi eliminarlo.
+
 <script>
   // Panel Assistant links here with the panel's make, model and firmware
   // (make, model, fw). Each is optional; an unrecognised value is ignored.
@@ -104,7 +117,7 @@ Prima di rimuovere ha-paneld, verifica come riattivare il debug sul tuo pannello
       const major = Number(fw.split('.')[0]);
       verdict =
         major >= 4
-          ? 'Questo firmware ha F-Droid nel menu: usalo per installare un launcher di app prima di rimuovere ha-paneld.'
+          ? 'Il menu di questo firmware include F-Droid. Prima di rimuovere ha-paneld, installa da lì un launcher di app e verifica che apra le Impostazioni di Android.'
           : 'Questo firmware non offre un modo per aprire le Impostazioni Android dal pannello. Per ripristinare il debug serve l’app eWeLink sul telefono con il pannello già associato a un account, oppure un avvio in recovery con un computer. Se è associato, aggiornalo prima alla versione 4.0.0 o successiva.';
     }
     document.getElementById('removal-this-panel-verdict').textContent = verdict;

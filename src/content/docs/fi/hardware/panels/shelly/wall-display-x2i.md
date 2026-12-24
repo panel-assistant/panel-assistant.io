@@ -54,13 +54,15 @@ Shelly Wall Display X2i, laiteohjelmiston koodinimi Jenna.
 
 Alla oleva piilotettu avaus vahvistettiin aiempaa laiteohjelmistoa, myös versiota 2.5.4, käyttävällä X2i:llä. Sen saatavuus riippuu laiteohjelmistosta: [omistajaraportti versiosta 2.8.4](https://github.com/RapierXbox/ShellyElevate/issues/125) kertoo, ettei laitteen tietonäkymän sarja enää avaa kehittäjätilaa. Raportti ei osoita pysyvää poistoa eikä kaikkien mallien toimintaa. Jos se ei ole käytettävissä, pyydä Shellyltä oman täsmällisen mallisi ja laiteohjelmistosi tuettu kehittäjätilamenettely ennen asennusyritystä.
 
-Vahvistetussa laiteohjelmistossa avaa <span lang="en">**Settings → General → About Device**</span> ja napauta kahta tiettyä nimekettä tässä järjestyksessä:
+Vahvistetussa laiteohjelmistossa avaa <span lang="en">**Settings → General → About Device**</span> ja napauta näiden kahden rivin oikeassa reunassa olevia **arvoja** tässä järjestyksessä:
 
 > <span lang="en">**FW Version:**, **Hardware Revision:**, **FW Version:**, **FW Version:**, **Hardware Revision:**, **FW Version:**, **Hardware Revision:**, **Hardware Revision:**</span>
 
-![X2i:n laitetietonäkymä. Laitteistotietokortti näyttää sarjanumeron, laitetunnisteen, numeerisen laitetunnisteen ja laitteistorevision; kolme ensimmäistä arvoa on peitetty kuvassa. Alla oleva ohjelmistotietokortti näyttää laiteohjelmistoversion, päivämäärän, WebView'n ja WebView-version. Kaksi rivinimekettä on rajattu: Hardware Revision ylemmässä kortissa ja FW Version alemmassa. Korttien alla ovat kaatumisraporttien kytkin ja päivitysten tarkistuspainike.](../../../../../../assets/shelly-x2i-about-device.png)
+![X2i:n laitetietonäkymä. Laitteistotietokortti näyttää sarjanumeron, laitetunnisteen, numeerisen laitetunnisteen ja laitteistorevision; kolme ensimmäistä arvoa on peitetty kuvassa. Alla oleva ohjelmistotietokortti näyttää laiteohjelmistoversion, päivämäärän, WebView'n ja WebView-version. Ylemmän kortin Hardware Revision -rivillä ja alemman kortin FW Version -rivillä oikealla oleva arvo on rajattu yhtenäisellä viivalla ja vasemmalla oleva nimeke katkoviivalla. Korttien alla ovat kaatumisraporttien kytkin ja päivitysten tarkistuspainike.](../../../../../../assets/shelly-x2i-developer-mode-taps.png)
 
-**Napauta itse kahta rajattua nimekettä**, älä niiden oikealla puolella olevia arvoja tai korttien otsikoita <span lang="en">"Hardware Information"</span> ja <span lang="en">"Software Information"</span>. Oikeat napautuskohteet eivät takaa avauksen saatavuutta laiteohjelmistossasi.
+**Napauta kahta yhtenäisellä viivalla rajattua arvoa. Jos mitään ei avaudu, napauta kahta katkoviivalla rajattua nimekettä samassa järjestyksessä.** Avasimme kehittäjätilan kahdessa X2i-paneelissa. Toinen reagoi vain arvojen ja toinen vain nimekkeiden napautuksiin. Molemmissa oli laiteohjelmistoversio 2.5.4. Emme tiedä, mistä ero johtuu.
+
+Korttien otsikoiden <span lang="en">"Hardware Information"</span> ja <span lang="en">"Software Information"</span> napauttaminen ei vaikuta mihinkään. Oikeat napautuskohteet eivät takaa avauksen saatavuutta laiteohjelmistossasi.
 
 Näyttö palaa aloitusnäkymään muutaman sekunnin toimettomuuden jälkeen, joten napauta tasaiseen tahtiin pysähtymättä tarkistamaan napautusten välissä.
 

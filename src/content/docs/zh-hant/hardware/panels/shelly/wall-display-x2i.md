@@ -54,13 +54,15 @@ Shelly Wall Display X2i，韌體代號 Jenna。
 
 下列隱藏解鎖程序，已在執行較早韌體（包括 2.5.4）的 X2i 上確認。能否使用取決於韌體：[2.8.4 擁有者回報](https://github.com/RapierXbox/ShellyElevate/issues/125)表示，「關於裝置」的操作順序已無法開啟開發者模式。此回報不能證明功能永久移除，也不能代表所有型號的行為。若無法使用，嘗試安裝前，請向 Shelly 詢問適用於確切型號與韌體、受支援的開發者模式啟用程序。
 
-在已確認的韌體上，開啟 **<span lang="en">Settings → General → About Device</span>**，依下列順序點按兩個特定標籤：
+在已確認的韌體上，開啟 **<span lang="en">Settings → General → About Device</span>**，依下列順序點按這兩列右側的**值**：
 
 > **<span lang="en">FW Version:</span>**、**<span lang="en">Hardware Revision:</span>**、**<span lang="en">FW Version:</span>**、**<span lang="en">FW Version:</span>**、**<span lang="en">Hardware Revision:</span>**、**<span lang="en">FW Version:</span>**、**<span lang="en">Hardware Revision:</span>**、**<span lang="en">Hardware Revision:</span>**
 
-![X2i 的「關於裝置」畫面。「硬體資訊」卡片列出序號、裝置 ID、數字裝置 ID 與硬體修訂；此截圖將前三項的值留白。下方「軟體資訊」卡片列出 FW Version、FW Date、WebView 與 WebView Version。有兩個列標籤以框線標示：上方卡片的 Hardware Revision，以及下方卡片的 FW Version。卡片下方有當機回報開關與檢查更新按鈕。](../../../../../../assets/shelly-x2i-about-device.png)
+![X2i 的「關於裝置」畫面。「硬體資訊」卡片列出序號、裝置 ID、數字裝置 ID 與硬體修訂；此截圖將前三項的值留白。下方「軟體資訊」卡片列出 FW Version、FW Date、WebView 與 WebView Version。在上方卡片的 Hardware Revision 列及下方卡片的 FW Version 列中，右側的值以實線框標示，左側的標籤以虛線框標示。卡片下方有當機回報開關與檢查更新按鈕。](../../../../../../assets/shelly-x2i-developer-mode-taps.png)
 
-**請點按有框線的兩個標籤本身**，而非右側數值，也不是「<span lang="en">Hardware Information</span>」或「<span lang="en">Software Information</span>」卡片標題。點按目標正確，也不保證您的韌體提供此解鎖方式。
+**請點按實線框中的兩個值。如果沒有開啟任何畫面，請依相同順序點按虛線框中的兩個標籤。** 我們曾解鎖兩台 X2i，一台只對點按值有反應，另一台只對點按標籤有反應。兩台的韌體版本都是 2.5.4，我們尚不清楚原因。
+
+點按卡片標題「<span lang="en">Hardware Information</span>」或「<span lang="en">Software Information</span>」不會有任何反應。點按目標正確，也不保證您的韌體提供此解鎖方式。
 
 幾秒未操作後，畫面便會返回主畫面，因此請以穩定節奏點按，不要每次之間停下確認。
 

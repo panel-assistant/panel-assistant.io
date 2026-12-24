@@ -27,13 +27,17 @@ Leia a secção do seu painel antes de confirmar.
 3. O Panel Assistant tenta repor as definições do fabricante e do ecrã que aplicou durante a instalação. Se não conseguir repô-las, regista um aviso e ainda pode desinstalar o ha-paneld. Imediatamente antes de desinstalar, verifica novamente se o ecrã inicial está sob o controlo de outro lançador. A desinstalação elimina as definições do ha-paneld do painel.
 4. Quando a remoção é concluída, a entrada do painel também é eliminada do Home Assistant.
 
+O Panel Assistant deixa inalteradas a depuração pela rede e as eventuais atualizações do motor do navegador. No entanto, o firmware do painel pode desativar a depuração mais tarde. Para remover também o Panel Assistant do Home Assistant, consulte [Remover a integração](#remover-a-integração).
+
 Se a remoção parar a meio, siga as instruções do erro antes de tentar novamente. Na tentativa seguinte, o Panel Assistant verifica o estado atual do painel.
 
 <a id="reinstalling-this-panel"></a>
 
 ## Reinstalar neste painel
 
-Recupere primeiro o acesso à depuração com a secção do seu painel abaixo e o guia [Preparar um painel](/pt-pt/install/prepare-a-panel/#1-developer-options-and-debugging-are-on). Em seguida, siga [Adicionar um painel](/pt-pt/install/installing-ha-paneld/) para voltar a instalar o Panel Assistant. A remoção elimina as definições da aplicação. A reinstalação, por si só, não as repõe.
+Recupere primeiro o acesso à depuração com a secção do seu painel abaixo e o guia [Preparar um painel](/pt-pt/install/prepare-a-panel/#1-developer-options-and-debugging-are-on). Em seguida, siga [Adicionar um painel](/pt-pt/install/installing-ha-paneld/) para voltar a instalar o Panel Assistant. A remoção elimina as definições da aplicação. A reinstalação, por si só, não as repõe. [Transfira uma cópia de segurança por sua iniciativa](/pt-pt/manage/install-safety/#backed-up-before-app-updates) antes de remover a aplicação.
+
+O Panel Assistant 1.1 conserva ainda as cópias de segurança que tem do painel durante 30 dias após a remoção do painel. Depois de voltar a adicionar o painel, um administrador pode abrir **Todos os painéis** → **Cópias de segurança** na barra lateral do Panel Assistant e escolher uma cópia em **Restaurar a partir de outro painel**. O Panel Assistant 1.0 elimina as suas cópias de segurança quando o painel é removido.
 
 <a id="why-a-panel-can-get-stuck"></a>
 
@@ -49,7 +53,7 @@ Se a depuração pela rede for desativada, a forma de a recuperar depende do pai
 
 O ecrã inicial da eWeLink não dá acesso às Definições do Android. A versão do firmware determina como pode recuperar a depuração.
 
-- **Firmware 4.0.0 e posterior:** a Sonoff adicionou uma entrada para o F-Droid ao menu do painel. As aplicações instaladas a partir do F-Droid abrem nesse menu. Antes de remover o ha-paneld, instale um lançador de aplicações do F-Droid que inclua as Definições do Android na lista de aplicações do painel. Assim poderá voltar a ativar a depuração mais tarde.
+- **Firmware 4.0.0 e posterior:** a Sonoff adicionou uma entrada para o F-Droid ao menu do painel. As aplicações instaladas a partir do F-Droid abrem nesse menu. Antes de remover o ha-paneld, instale um lançador de aplicações a partir do F-Droid. Trata-se de uma aplicação que lista as restantes aplicações do painel. Abra o lançador e verifique se consegue abrir as Definições do Android a partir dele para poder voltar a ativar a depuração mais tarde. Se não conseguir, experimente outro lançador antes de remover o ha-paneld.
 - **Firmware anterior a 4.0.0:** o painel não tem loja de aplicações nem acesso às Definições do Android. Se já estiver associado a uma conta eWeLink, volte a ativar a depuração na aplicação eWeLink no telemóvel. Nas definições do dispositivo, toque em _Device ID_ até aparecer _Developer mode_ e ative aí o ADB. Pode não conseguir associar o painel a uma conta mais tarde. Num painel, o código de emparelhamento ficou cinzento e não chegou a ficar disponível. Sem uma conta associada, resta arrancar em modo de recuperação com um computador ligado por USB. Consulte [Obter acesso ADB e root](/pt-pt/hardware/panels/sonoff/#gaining-adb-and-root-access). Se o painel estiver associado à eWeLink, atualize-o aí para a versão 4.0.0 ou posterior antes de remover o ha-paneld.
 
 Para comparar versões, consulte o número apresentado na aplicação eWeLink e no Panel Assistant, como 4.0.12. O valor interno de `ro.product.version` não serve para esta comparação. Consulte as [particularidades de cada versão do firmware](/pt-pt/hardware/panels/sonoff/#firmware-quirks-by-version).
@@ -91,6 +95,15 @@ Antes de remover o ha-paneld, confirme como voltar a ativar a depuração no seu
 - **Mantenha um lançador que abra as Definições do Android** se o ecrã inicial do fabricante não permitir abri-las.
 - **Não reinicie o painel** entre a remoção do ha-paneld e qualquer operação para a qual ainda precise de depuração.
 
+## Remover a integração
+
+1. Remova primeiro o ha-paneld de todos os painéis conforme descrito no início desta página. Desinstalar a integração não remove a aplicação dos painéis.
+2. No Panel Assistant 1.1, abra **Cópias de segurança** na barra lateral do Panel Assistant e elimine as cópias que não quer guardar. Faça-o antes de reiniciar o Home Assistant. Quando já não houver painéis, a opção na barra lateral não voltará a aparecer após o reinício. Uma vez desinstalada, a integração deixa de poder eliminar cópias de segurança antigas por si.
+3. No Home Assistant 2026.11 ou posterior, abra o Panel Assistant em **Configuração** → **Marketplace** e escolha **Desinstalar** no menu de três pontos. Em versões anteriores, abra o HACS e escolha **Remover** no menu de três pontos do Panel Assistant.
+4. Reinicie o Home Assistant.
+
+Alguns ficheiros de definições do Panel Assistant ficam na pasta de configuração do Home Assistant juntamente com as cópias de segurança que guardou. O Panel Assistant 1.1 pode também ter criado um utilizador no Home Assistant com o nome **Panel Assistant**. Esse utilizador mantém-se e pode eliminá-lo.
+
 <script>
   // Panel Assistant links here with the panel's make, model and firmware
   // (make, model, fw). Each is optional; an unrecognised value is ignored.
@@ -113,7 +126,7 @@ Antes de remover o ha-paneld, confirme como voltar a ativar a depuração no seu
       const major = Number(fw.split('.')[0]);
       verdict =
         major >= 4
-          ? 'Esta versão de firmware inclui o F-Droid no menu. Instale um lançador de aplicações a partir do F-Droid antes de remover o ha-paneld.'
+          ? 'O menu deste firmware inclui o F-Droid. Antes de remover o ha-paneld, instale um lançador de aplicações a partir do F-Droid e verifique se permite abrir as Definições do Android.'
           : 'Esta versão de firmware não permite abrir as Definições do Android a partir do painel. Para recuperar a depuração, use a aplicação eWeLink no telemóvel se o painel já estiver associado a uma conta ou arranque em modo de recuperação com um computador. Se já estiver associado, atualize primeiro para a versão 4.0.0 ou posterior.';
     }
     document.getElementById('removal-this-panel-verdict').textContent = verdict;

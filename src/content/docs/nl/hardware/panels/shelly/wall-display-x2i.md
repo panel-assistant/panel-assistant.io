@@ -54,13 +54,15 @@ Shelly Wall Display X2i, firmwarecodenaam Jenna.
 
 De verborgen ontgrendeling hieronder is bevestigd op een X2i met eerdere firmware, waaronder 2.5.4. De beschikbaarheid hangt van de firmware af: een [eigenaarsrapport op 2.8.4](https://github.com/RapierXbox/ShellyElevate/issues/125) zegt dat de reeks op het scherm Over apparaat de ontwikkelaarsmodus niet meer opent. Dat rapport bewijst geen permanente verwijdering of het gedrag van elk model. Als deze niet beschikbaar is, vraag Shelly dan vóór een installatiepoging naar de ondersteunde procedure voor ontwikkelaarsmodus voor jouw exacte model en firmware.
 
-Open op de bevestigde firmware <span lang="en">**Settings → General → About Device**</span> en tik op twee specifieke labels in deze volgorde:
+Open op de bevestigde firmware <span lang="en">**Settings → General → About Device**</span> en tik op de **waarden** rechts in deze twee rijen, in deze volgorde:
 
 > <span lang="en">**FW Version:**, **Hardware Revision:**, **FW Version:**, **FW Version:**, **Hardware Revision:**, **FW Version:**, **Hardware Revision:**, **Hardware Revision:**</span>
 
-![Het scherm Over apparaat van de X2i. Een kaart Hardware Information toont serienummer, apparaat-ID, numerieke apparaat-ID en hardwarerevisie; de eerste drie waarden zijn in deze opname leeggemaakt. Een kaart Software Information eronder toont FW Version, FW Date, WebView en WebView Version. Twee rijlabels zijn omlijnd: Hardware Revision op de bovenste kaart en FW Version op de onderste. Onder de kaarten staan een schakelaar voor crashrapporten en een knop om op updates te controleren.](../../../../../../assets/shelly-x2i-about-device.png)
+![Het scherm Over apparaat van de X2i. Een kaart Hardware Information toont serienummer, apparaat-ID, numerieke apparaat-ID en hardwarerevisie; de eerste drie waarden zijn in deze opname leeggemaakt. Een kaart Software Information eronder toont FW Version, FW Date, WebView en WebView Version. In de rij Hardware Revision op de bovenste kaart en de rij FW Version op de onderste kaart staat om de waarde rechts een doorgetrokken lijn en om het label links een onderbroken lijn. Onder de kaarten staan een schakelaar voor crashrapporten en een knop om op updates te controleren.](../../../../../../assets/shelly-x2i-developer-mode-taps.png)
 
-**Tik op de twee omlijnde labels zelf**, niet op de waarden rechts ervan of de kaartkoppen <span lang="en">‘Hardware Information’</span> en <span lang="en">‘Software Information’</span>. De juiste tikdoelen garanderen niet dat ontgrendeling op jouw firmware beschikbaar is.
+**Tik op de twee waarden met een doorgetrokken lijn eromheen. Als er niets opengaat, herhaal je dezelfde reeks op de twee labels met een onderbroken lijn eromheen.** We hebben twee X2i-panelen ontgrendeld. Het ene reageerde alleen op tikken op de waarden en het andere alleen op tikken op de labels. Beide draaiden op firmware 2.5.4. We weten niet waar het verschil vandaan komt.
+
+Tikken op de kaartkoppen <span lang="en">‘Hardware Information’</span> en <span lang="en">‘Software Information’</span> heeft geen effect. De juiste tikdoelen garanderen niet dat ontgrendeling op jouw firmware beschikbaar is.
 
 Het scherm gaat na enkele seconden inactiviteit terug naar het startscherm, dus tik in een gelijkmatig tempo in plaats van tussen tikken te stoppen om te controleren.
 

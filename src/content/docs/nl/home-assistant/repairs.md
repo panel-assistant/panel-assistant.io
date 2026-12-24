@@ -51,6 +51,7 @@ Gebruik de beveiligde actie **Opnieuw proberen** van de bestaande reparatie pas 
 - [Installatiefout: ADB-autorisatie](#installer-failure-adb-authorization)
 - [ADB-updateautorisatie](#adb-update-authorization)
 - [Home Assistant-certificaat](#home-assistant-certificate)
+- [Weinig opslagruimte op het paneel](#panel-storage-low)
 - [Een andere Home Assistant](#another-home-assistant)
 
 ## Panel Assistant van &lt;panel&gt; halen
@@ -455,6 +456,16 @@ panel_assistant:
 ```
 
 Panel Assistant gebruikt TCP-poort 8124 op het gedetecteerde privéadres van Home Assistant. Home Assistant behoudt zijn huidige HTTP-poort en bestaande clients en geconfigureerde panelen behouden hun URL's. Een compatibel nieuw paneel kan tijdens de installatie het HTTPS-adres en certificaat ontvangen. Rond de aanmelding op het paneel af zodat het het ontvangen certificaat kan gebruiken.
+
+<a id="panel-storage-low"></a>
+
+## Weinig opslagruimte op het paneel
+
+**Wat het betekent:** Het paneel werkt nog, maar mogelijk is er te weinig ruimte voor de volgende app-update. Vanaf 1.1.0-rc2 verstuurt Panel Assistant alleen updates waarvoor het paneel genoeg ruimte heeft. Automatische updates wachten tot er voldoende ruimte is.
+
+**Waarom dit gebeurt:** Voor de installatie moeten er meerdere kopieën van de app tegelijk passen. Android reserveert ook opslagruimte. Op Android 11 konden oudere versies na elke update een oude kopie achterlaten tot het paneel opnieuw werd opgestart. Versie 1.1.0-rc2 voorkomt dit, maar bij de installatie ervan kan nog één kopie achterblijven.
+
+**Hoe je dit oplost:** Start het paneel opnieuw op en ontgrendel het als daarom wordt gevraagd. Als de reparatie na tien minuten nog zichtbaar is, verwijder dan ongebruikte apps via de Android-instellingen van het paneel. Behoud Panel Assistant en de appgegevens. Als je de appgegevens wist, verdwijnen de instellingen en de koppeling. De reparatie verdwijnt vanzelf zodra er voldoende ruimte is.
 
 <a id="another-home-assistant"></a>
 
