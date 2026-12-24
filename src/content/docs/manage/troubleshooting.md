@@ -58,7 +58,7 @@ If some entities appear and others do not, that is usually the hardware profile 
 
 ## The panel is stuck on a black screen or frozen app
 
-Most wall panels have no physical Volume or Power buttons, so standard Android recovery advice does not apply. [Rescue a stuck panel](/hardware/guides/rescue-a-stuck-panel/) starts with electrical safety and non-destructive fixes before listing each panel's vendor recovery route.
+Most wall panels have no physical Volume or Power buttons, so standard Android recovery advice does not apply. [Rescue a stuck panel](/hardware/guides/rescue-a-stuck-panel/) starts with electrical safety and non-destructive fixes before listing each panel's vendor recovery route. If the panel cannot be rescued, see [Replace a broken panel](/manage/replace-a-panel/).
 
 ## The panel's clock or timezone is wrong
 

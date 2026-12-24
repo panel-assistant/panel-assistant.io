@@ -208,6 +208,7 @@ export default defineConfig({
                 { ...label('sidebar.performance'), slug: 'manage/performance' },
                 { ...label('sidebar.drag_race'), slug: 'manage/drag-race' },
                 { ...label('sidebar.troubleshooting'), slug: 'manage/troubleshooting' },
+                { ...label('sidebar.replace_panel'), slug: 'manage/replace-a-panel' },
                 { ...label('sidebar.removal_risks'), slug: 'manage/removal-risks' },
               ],
             },

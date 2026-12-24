@@ -33,7 +33,7 @@ If Home Assistant also shows **Allow updates on …** for the panel, it can be r
 
 Panel Assistant checks the panel before it changes anything. Before updating the panel app from Home Assistant, it verifies a backup of the panel's settings. In Panel Assistant 1.0.3, it keeps up to five backups per panel. In Panel Assistant 1.1, it keeps backups by age and also retains up to five of the most recent pre-update snapshots per panel.
 
-Before a change you are unsure about, make a backup yourself: on the panel's web interface, open **Install**, then **Backup**, and keep the downloaded file. A passphrase creates an encrypted `.hpb` file. If you explicitly choose an unencrypted backup, you get a `.zip` file.
+Before a change you are unsure about, make a backup yourself: on the panel's web interface, open **Install**, then **Backup**, and keep the downloaded file. A passphrase creates an encrypted `.hpb` file. If you explicitly choose an unencrypted backup, you get a `.zip` file. To use a backup on a different panel, see [Replace a broken panel](/manage/replace-a-panel/).
 
 In Panel Assistant 1.1, a restore that does not complete turns the panel's **REST API** setting on, so the panel stays reachable over your network while you check the restore result and try again. This covers a restore that fails, one that applies only part of the backup, and one that is interrupted, where the panel app turns the setting on when it next starts. To turn it off again, open the panel's settings page and use **REST API** under **Configure**, **System**. A restore that completes keeps your current REST API setting. If the panel cannot save the change, the restore result says so and the panel app tries again when it next starts.
 

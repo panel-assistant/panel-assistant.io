@@ -11,7 +11,7 @@ On a new Sonoff NSPanel Pro, open the built-in eWeLink app on the panel at least
 
 ## Over the network
 
-For a panel that is already on your network. Go to **Settings**, **Devices and services**, add **Panel Assistant**, and give it the panel's address, which your router's list of connected devices shows. The integration checks what is on the panel, asks you to approve a debugging prompt on the panel's own screen if required, asks you to confirm the install, installs the panel app, starts it, and only then creates the device. If the panel is already running the app, it adopts it instead, which is quicker. If Panel Assistant says the panel still runs the old app, [replace that first](/home-assistant/repairs/#old-app-needs-090).
+For a panel that is already on your network. Go to **Settings**, **Devices and services**, add **Panel Assistant**, and give it the panel's address, which your router's list of connected devices shows. The integration checks what is on the panel, asks you to approve a debugging prompt on the panel's own screen if required, asks you to confirm the install, installs the panel app, starts it, and only then creates the device. If the panel is already running the app, it adopts it instead, which is quicker. If Panel Assistant says the panel still runs the old app, [replace that first](/home-assistant/repairs/#old-app-needs-090). If this panel takes the place of a broken one, read [Replace a broken panel](/manage/replace-a-panel/) first.
 
 ## Over USB
 

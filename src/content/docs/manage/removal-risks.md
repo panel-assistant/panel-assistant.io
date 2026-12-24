@@ -16,6 +16,8 @@ Deleting the panel’s entry in Home Assistant leaves ha-paneld installed. Befor
 
 If you have already deleted the entry, add the panel again in Home Assistant, then use the removal option described above.
 
+If the panel is dead and cannot answer, this removal cannot run. Follow [Replace a broken panel](/manage/replace-a-panel/) before you delete its entry, because Panel Assistant 1.0 deletes its backups with it.
+
 Read the section for your panel before you confirm.
 
 ## What removal does
