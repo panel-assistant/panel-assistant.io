@@ -89,7 +89,7 @@ Il [programma di installazione nel browser](/it/install/install-over-usb/) ha co
 
 Prima di iniziare è utile conoscere due dettagli della configurazione:
 
-- **Non configura il Wi-Fi.** Un pannello appena estratto dalla confezione non ha una rete e la configurazione prosegue sul suo schermo, dove la rete serve. Collega il pannello al Wi-Fi nelle Impostazioni prima o dopo l’installazione.
+- **Il Wi-Fi si collega sul pannello durante l’installazione.** Un pannello appena estratto dalla confezione non ha ancora una rete. Una volta installata l’app, il programma di installazione USB apre le impostazioni Wi-Fi sull’X2i tramite il cavo, attende mentre lo colleghi lì e prosegue poi direttamente con la configurazione nella stessa scheda del browser. Se salti questo passaggio, puoi collegare il Wi-Fi più tardi da **Impostazioni di rete** sullo schermo del pannello.
 - **La configurazione tenta di impostare Panel Assistant come app Home e verifica il risultato.** Segui le eventuali istruzioni residue del selettore. Impostarlo come app Home funziona senza root e poi mantiene stabilmente questo ruolo. Il watchdog Shelly di ritorno alla Home non lo riprende.
 
 <span id="screen-off-and-waking"></span>

@@ -89,7 +89,7 @@ A [böngészős telepítő](/hu/install/install-over-usb/) gyári készüléken,
 
 Kezdés előtt két beállítási részletet érdemes ismerni:
 
-- **Nem állítja be a Wi-Fit.** A dobozból kivett panelnek nincs hálózata; a beállítás a panel saját képernyőjén folytatódik, amihez hálózat kell. Telepítés előtt vagy után csatlakoztasd a panelt Wi-Fihez a Beállításokban.
+- **A Wi-Fi-csatlakozás a telepítés közben, a panelen történik.** A dobozból kivett panelnek még nincs hálózata. Amint az alkalmazás felkerült, az USB-telepítő a kábelen keresztül megnyitja a Wi-Fi-beállításokat az X2i-n, megvárja, amíg ott csatlakoztatod, majd ugyanazon a böngészőlapon közvetlenül folytatja a beállítást. Ha ezt a lépést kihagyod, később a panel képernyőjén lévő **Hálózati beállítások** gombbal csatlakozhatsz Wi-Fihez.
 - **A beállítás megpróbálja a Panel Assistantot kezdőalkalmazássá tenni, és ellenőrzi az eredményt.** Szükség esetén kövesd a még látható alkalmazásválasztási utasítást. A kezdőalkalmazássá állítás rootjog nélkül működik, és utána megbízhatóan megtartja a kezdőképernyőt. A Shelly kezdőképernyőre visszaterelő felügyelete nem veszi vissza.
 
 <span id="screen-off-and-waking"></span>

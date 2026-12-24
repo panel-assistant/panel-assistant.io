@@ -89,7 +89,7 @@ Das [Browser-Installationsprogramm](/de/install/install-over-usb/) installierte 
 
 Beachte vor der Einrichtung folgende Punkte:
 
-- **WLAN musst du selbst einrichten.** Ein fabrikneues Panel ist noch nicht verbunden. Die Einrichtung wird auf dem Bildschirm des Panels fortgesetzt und benötigt eine Verbindung. Verbinde das Panel vor oder nach der Installation in den Einstellungen mit deinem WLAN.
+- **WLAN wird während der Installation am Panel verbunden.** Ein fabrikneues Panel hat noch kein Netzwerk. Sobald die App installiert ist, öffnet der USB-Installer über das Kabel die WLAN-Einstellungen auf dem X2i, wartet, bis du es dort verbunden hast, und geht dann im selben Browser-Tab direkt zur Einrichtung über. Wenn du diesen Schritt überspringst, kannst du das WLAN später über **Netzwerkeinstellungen** auf dem Bildschirm des Panels verbinden.
 - **Die Einrichtung versucht, Panel Assistant als Start-App auszuwählen, und überprüft das Ergebnis.** Folge bei Bedarf den verbleibenden Anweisungen in der App-Auswahl. Die Auswahl als Start-App funktioniert ohne Root und bleibt anschließend erhalten. Auch Shellys Überwachung, die normalerweise zur Start-App zurückkehrt, nimmt diese Auswahl nicht zurück.
 
 <a id="screen-off-and-waking"></a>
