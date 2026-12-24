@@ -47,7 +47,7 @@ With automatic profile selection, the panel app identifies the Portal from what 
 - Any other Portal reporting **`omni`** (the Android 10 platform, which the Mini is reported to share), **`aloha`** or **`ohana`** (the Android 9 platform of the 1st-gen Portal and Portal+) or **`cipher`** (reported for the Portal+ (2nd gen)) gets the **Meta Portal family profile**. That profile keeps the panel's real screen-off and Meta's launcher handling, but leaves the camera and microphone to the panel's own checks rather than assuming them, and claims no light sensor or screen density, because none of that has been measured on those models.
 - A Portal reporting anything else, including the Portal TV's `ripley`, runs on the [Generic profile](/install/supported-panels/#every-other-android-panel).
 
-The panel app's diagnostics show which profile it chose. If you own a Portal Mini, Portal+ or Portal Go, you can [send in](https://github.com/panel-assistant/android/issues) the device codename and the selected profile to help verify that model's entry in the [panel list](/install/supported-panels/).
+The panel app's diagnostics show which profile it chose. If you own a Portal Mini, Portal+ or Portal Go, you can [send in](https://github.com/panel-assistant/ha-integration/issues/new?template=owner_hardware_report.md) the device codename and the selected profile to help verify that model's entry in the [panel list](/install/supported-panels/).
 
 ## What applies to the whole family
 

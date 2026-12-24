@@ -49,7 +49,7 @@ Facebook announced the Portal and the Portal+ together in October 2018 as its fi
 - **The Portal+ stand.** The Portal+ screen pivots on a fixed base, which makes it a desk or shelf device rather than one for a wall.
 - **The Meta account, ADB after a restart and factory reset.** The observations in [before you buy](/hardware/panels/meta/portal-10-gen2/#before-you-buy) are from the 10" (2nd gen). Check those behaviours separately on a 1st-generation unit.
 
-If you own one, the device codename and Android version it reports, from the panel app's diagnostics, are the most useful things to [send in](https://github.com/panel-assistant/android/issues).
+If you own one, the device codename and Android version it reports, from the panel app's diagnostics, are the most useful things to [send in](https://github.com/panel-assistant/ha-integration/issues/new?template=owner_hardware_report.md).
 
 ## Firmware
 
