@@ -58,20 +58,20 @@ This defect is distinct from a stable `zgateway` busy-looping against a radio th
 
 Home Assistant's frontend normally subscribes to the state of every entity the signed-in user can see. The panel has to receive and process all of those states even when its dashboard uses only a few. The built-in renderer can add the dashboard's learned entity set to that subscription, so Home Assistant filters the stream before it serialises and sends it. The panel keeps its ordinary authenticated connection to Home Assistant; no proxy or extra server is involved.
 
-The entity filter applies only to the built-in renderer. On panels with local entity-filter controls, guided setup asks whether to turn it on before the first dashboard load. On a panel that is already set up and still has those controls:
+The entity filter applies only to the built-in renderer. On panels with local entity-filter controls, guided setup asks whether to turn it on before the first dashboard load. On a panel that is already set up, open its pages and look for an **Entities** tab. If there is no such tab, Panel Assistant 1.1 manages the filter in Home Assistant: skip these steps and see the end of this section. If there is one:
 
 1. Open the panel’s **Configure** page and find the **Dashboard** section. Under **Dashboard app**, select **Built-in renderer (Panel Assistant)** and turn on **Entity filtering**.
-2. Open the **Entities** tab and select **Scan dashboard now**.
+2. Open the **Entities** tab and select **Scan dashboard now**. If the button says **Scanning…**, wait for that scan to finish. Leave **Entity filtering** on for the remaining steps, because this tab only works while it is on.
 3. Visit every dashboard tab and use its controls, pop-ups and conditional content, so dependencies at run time have a chance to be observed.
 4. Review the current, suggested and excluded entities. Pin anything a custom card or template needs indirectly.
 5. Resolve any entity-filter checks. Narrow a broad or dynamic dashboard rule where you can, or make an explicit choice and accept the warning the panel shows.
-6. Apply the set, let the dashboard reload, and compare the same views using the performance cards on the Dashboard tab.
+6. Look at the button next to **Scan dashboard now**. If it says **Apply policy set** or **Enable automatic updates**, select it and confirm. If it says **Subscription up to date**, the filter is already in use. Then compare the same views using the performance cards on the Dashboard tab.
 
-Automatic learning cannot prove every dependency of a custom card or dynamic template. A missing entity can leave a card stale or unavailable, so review the result on a panel you do not depend on first, and keep filtering off until the candidate is credible. The unfiltered subscription stays available as the way back: turn off **Entity filtering** and reload the dashboard.
+Automatic learning can miss an entity that a custom card or dynamic template needs, and that card can then stop updating or show as unavailable. If you have several panels, start with one you do not depend on. If a card goes wrong, search for its entity on the **Entities** tab and pin it. To go back to receiving every entity, turn off **Entity filtering** on the **Configure** page and reload the dashboard.
 
-If old learned evidence or manual choices no longer describe the dashboard, use **Reset learned data** on the Entities page. After you confirm, it clears learned membership, pins, exclusions and ignored safety decisions, keeps the known-good active filter and starts a new scan. The filter stays in place as the fallback while the candidate is rebuilt.
+If old learned evidence or manual choices no longer describe the dashboard, use **Reset learned data** on the Entities page. After you confirm, it clears learned membership, pins, exclusions and ignored safety decisions, keeps the known-good active filter and starts a new scan. The current filter stays in place while the new list is built.
 
-In Panel Assistant 1.1, use **All panels → Entity filter** to review dashboard findings and save choices on the server. Saving a choice there does not apply it to a panel’s active filter.
+In Panel Assistant 1.1, with the 1.1 panel app, Panel Assistant manages the filter from Home Assistant, and the panel’s own **Entities** tab and **Entity filtering** setting go away. Open **Panel Assistant** in the sidebar, then **All panels → Entity filter**, and choose the dashboard. If a card stops updating, pin its entity there. Panel Assistant sends the change to the panels that use that dashboard, which can take a few minutes.
 
 ### 2. Lighten the dashboard itself
 
@@ -93,7 +93,7 @@ PX30 and RK3566 panels can run a focused dashboard well, but they still have lim
 ## Checklist
 
 - [ ] The renderer matches the dashboard’s needs, including Companion Android push if required
-- [ ] On panels with local filtering, automatic entity filtering is on, scanned, reviewed and explicitly applied
+- [ ] On panels with an **Entities** tab, **Entity filtering** is on, the dashboard has been scanned and reviewed, and the tab shows **Subscription up to date**
 - [ ] Every dashboard tab, pop-up and conditional path was used during learning
 - [ ] Custom-card and template dependencies are pinned or otherwise accounted for
 - [ ] Entity-filter checks were resolved deliberately, not ignored by accident
