@@ -30,6 +30,7 @@ The most-needed facts: the panel ships **`userdebug` with no adb password**, so 
 | Storage | eMMC; `/data` about 3.5 GB                                                                                                      |
 | Android | 8.1 (API 27)                                                                                                                    |
 | ABI     | arm64-v8a                                                                                                                       |
+| Audio   | Built-in **microphone** and **speaker**; works with the [voice assistant](/manage/voice-assistant/)                             |
 | Radios  | **Zigbee 3.0** (Silicon Labs EFR32 coordinator on UART `ttyS5`, see below), Wi-Fi, Bluetooth. No NFC, IR, Ethernet or cellular. |
 
 :::note

@@ -70,7 +70,8 @@ NSPanel Pro Gen2, NSPanel86PB-Relay, NSPanel86PW-Relay, NSPanel Pro Gen2 dual-ch
 | Android | **11** (API 30), `userdebug` build with `su`, SELinux permissive (owner report)                                                 |
 | Relays  | **Two**, 5 A per gang, 10 A total resistive load (advertised); switched by the Gen2 profile from panel app 1.0.5                |
 | Radios  | **Zigbee 3.0** (Silicon Labs EFR32**MG24**, where the 86P has an MG21), dual-band Wi-Fi, Bluetooth LE                           |
-| Sensors | Light and proximity, speaker and microphone (advertised)                                                                        |
+| Audio   | **Microphone** and **speaker** (advertised); the microphone passed the voice check on an owner's two units                      |
+| Sensors | Light and proximity (advertised)                                                                                                |
 | Source  | [Sonoff product page](https://sonoff.tech/products/sonoff-nspanel-pro-gen2-dual-channel-relay-smart-home-control-panel-86-type) |
 
 ## Reported by an owner

@@ -48,6 +48,7 @@ Check the firmware first. The USB diagnostics app enabled ADB access on the test
 | SoC      | Rockchip **rk3566**                                                                                                                                                                                |
 | Display  | **1920×1200** (16:10 landscape), about 10.1 in, **about 226 physical ppi**, 56 Hz. Android factory base logical density **240 dpi** (commonly overridden for dashboard sizing; 212 is recommended) |
 | Android  | 11 (API 30)                                                                                                                                                                                        |
+| Audio    | Built-in **microphones** and **speaker**; works with the [voice assistant](/manage/voice-assistant/). The orange switch mutes the microphones                                                      |
 | ABI      | armeabi-v7a (32-bit userspace)                                                                                                                                                                     |
 | Radios   | Wi-Fi, Bluetooth and BLE, plus a vendor `com.smartos.xinch.platform.ethernet` feature (wired, PoE). **No Zigbee, NFC, IR or cellular.**                                                            |
 | Root     | Depends on firmware. The `su` shell and root helper were verified on `2.6.8-beta.33`. See [Firmware and root access](#firmware-and-root-access).                                                   |

@@ -28,6 +28,7 @@ The Portal+ (2nd gen) is the 2021 large-screen Portal: a 14 in landscape screen 
 | Screen   | 14 in, 2160×1440, landscape, tilting stand              | 10.1 in, 1280×800              |
 | SoC      | Not published                                           | Qualcomm QCS605                |
 | Camera   | 12 MP, 131° field of view                               | 13 MP sensor                   |
+| Audio    | Four microphones, two speakers and a subwoofer          | Two microphones, one speaker   |
 | Privacy  | Camera and microphone off button, built-in camera cover | Three-position slider          |
 | Network  | Dual-band Wi-Fi, Bluetooth 5.1                          | Wi-Fi, Bluetooth LE            |
 | Android  | 10                                                      | 10                             |

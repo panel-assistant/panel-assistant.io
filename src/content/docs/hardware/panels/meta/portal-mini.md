@@ -30,6 +30,7 @@ The Portal Mini is the smallest 2nd-generation Portal: an 8 in screen. A publish
 | RAM          | 3 GB LPDDR4X                                            | About 3 GB                     |
 | Storage      | 8 GB                                                    | 6.7 GB for apps and data       |
 | Android      | 10                                                      | 10                             |
+| Audio        | Speaker; microphones not established                    | Two microphones, one speaker   |
 | Connectivity | Wi-Fi 5, Bluetooth 5.0, USB-C behind the speaker grille | Wi-Fi, Bluetooth LE, USB-C     |
 | Released     | 2019                                                    | 2019                           |
 

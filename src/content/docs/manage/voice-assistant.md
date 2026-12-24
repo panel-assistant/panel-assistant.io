@@ -6,14 +6,14 @@ description: Turning a panel's microphone into a voice assistant for Home Assist
 A panel with a microphone can act as a voice assistant for Home Assistant [Assist](https://www.home-assistant.io/voice_control/). It listens for a wake word, streams your command to Home Assistant, and speaks the answer back through the panel's speaker. There is no separate device to add: it is an `assist_satellite.<panel>` entity on the panel's existing Home Assistant device, and the audio travels over the same connection the panel already uses.
 
 :::note
-The Voice card is offered when the device profile declares a microphone, or when Android reports a built-in microphone on a panel whose profile leaves it unspecified. An unverified microphone must pass the panel's capture check before listening starts. A profile that explicitly declares no microphone does not offer Voice.
+To see whether your panel has a microphone and speaker, open its [hardware page](/hardware/). If the page does not say, or your panel has no page, install the panel app, open the panel's **Configure** page and look at the **Voice** card. It shows the **Voice assistant** switch if the panel reports a microphone, and tells you if it does not. If nobody has confirmed that microphone yet, the panel checks that it picks up sound before listening starts.
 :::
 
 ## Turn it on
 
 Before you start, Home Assistant needs an Assist pipeline with both speech-to-text and text-to-speech. Home Assistant calls a pipeline an assistant, and the one it creates for you may have neither. If yours does not have both, follow [Home Assistant's Assist documentation](https://www.home-assistant.io/voice_control/) first. Without them, the panel still wakes but speaks no answer. If its dashboard is showing, a card on it reads **Didn't catch that**.
 
-Voice is on by default on a new installation when the panel's device profile declares a microphone. Existing saved settings are preserved. On other panels where the Voice card is offered, turn **Voice assistant** on to use it. Turn it off if you do not want the panel listening for a wake word.
+Voice is on by default on a new installation when Panel Assistant already knows the panel's microphone. Existing saved settings are preserved. On other panels with a microphone, turn **Voice assistant** on to use it. Turn it off if you do not want the panel listening for a wake word.
 
 1. Use **Visit** on the panel's device page in Home Assistant, then open **Configure** (for example, `http://<panel>:8888/` with the default port).
 2. On the **Voice** card, turn on **Voice assistant**.

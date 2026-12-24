@@ -18,7 +18,7 @@ sold_as:
 evidence: [documented]
 ---
 
-Smatek lists the S6E as a 4-inch Android 8.1 panel with 2 GB RAM, 8 GB storage, a Tuya Zigbee gateway and two wired relays. [Smatek S6E product page](https://smatek.com/product/4-inch-smart-control-panel-s6e/).
+Smatek lists the S6E as a 4-inch Android 8.1 panel with 2 GB RAM, 8 GB storage, a Tuya Zigbee gateway and two wired relays. [Smatek S6E product page](https://smatek.com/product/4-inch-smart-control-panel-s6e/). Smatek also lists two **microphones** and a 1 W **speaker**; voice has not been tested.
 
 ## Related models
 

@@ -23,7 +23,7 @@ sold_as:
 evidence: [documented]
 ---
 
-The Android T6E is a 4-inch, 480 × 480 in-wall panel. Smatek specifies a Rockchip PX30, Android 8.1, 1 GB RAM, 8 GB storage, 2.4 GHz Wi-Fi, BLE and a Tuya Zigbee gateway. The [Smatek S6E](/hardware/panels/smatek/s6e/) is a related design with two wired relays. [Tuya panel comparison](https://pages.tuya.com/iot/Touch-Control-Panel), [Smatek T6E product page](https://smatek.com/product/4-inch-smart-control-panel-t6e/).
+The Android T6E is a 4-inch, 480 × 480 in-wall panel. Smatek specifies a Rockchip PX30, Android 8.1, 1 GB RAM, 8 GB storage, 2.4 GHz Wi-Fi, BLE and a Tuya Zigbee gateway. The [Smatek S6E](/hardware/panels/smatek/s6e/) is a related design with two wired relays. [Tuya panel comparison](https://pages.tuya.com/iot/Touch-Control-Panel), [Smatek T6E product page](https://smatek.com/product/4-inch-smart-control-panel-t6e/). Smatek also lists two **microphones** and a 1 W **speaker**; voice has not been tested, and other brands' versions may differ.
 
 :::caution[Watch out for non-Android RK3308 Linux lookalikes (TPP01-Z)]
 Retailers sell visually identical 4-inch Tuya panels under the same listings that use a Rockchip RK3308 (256 MB RAM, 256 MB SPI NAND, Linux 5.10) — commonly labelled `TPP01-Z` or Smatek `P6EL` Linux. Those Linux units cannot run Android apps or Panel Assistant. Only Android 8.1 Rockchip PX30 units (`T6E`, `S6E`, and Sznaner `86M`, `FX`, `F7`, with 1–2 GB RAM and 8 GB eMMC) are compatible.

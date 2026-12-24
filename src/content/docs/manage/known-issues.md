@@ -7,7 +7,7 @@ This page lists known limitations and what to do about each. Report anything els
 
 ## Voice starts on where the device profile declares a microphone
 
-Voice starts on by default when the panel's device profile declares a microphone, unless you had already turned it off. If you do not want the panel listening for a wake word, turn **Voice assistant** off under **Voice** on the panel's **Configure** page.
+On panels Panel Assistant already knows have a microphone, voice starts on, unless you had already turned it off. If you do not want the panel listening for a wake word, turn **Voice assistant** off under **Voice** on the panel's **Configure** page.
 
 ## A screen lock PIN may be needed after a full screen-off
 
