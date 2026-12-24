@@ -17,7 +17,9 @@ Confirm that the current active revision is healthy and verify the recovery targ
 
 Start with metadata, requirements and exact match rules, leaving optional hardware absent. In the 1.0 **Profile** page, import and validate without activating. In the Panel Assistant 1.1 editor, choose the target under **Check on** and select **Check** to validate and compare the unsaved YAML on that panel. Check that the intended fingerprint matches and close near-misses do not, especially panels sharing a Rockchip reference model. When one profile also has a broad fallback, give that group a lower branch priority and test a cross-profile collision where another product's exact rule must win.
 
-Activate this minimal revision first. In 1.0, save an inactive local revision before activating it. In the managed Panel Assistant 1.1 workflow, save an independent profile before assigning it to the test panel. Saving changes to a shared profile can update its followers. Confirm that the service returns, the intended revision is running, Generic-safe capabilities still work, and rollback returns to the prior revision. Check the effective central assignment or default before relying on a managed panel staying on its recovered revision.
+Activate this minimal revision first. In 1.0, save an inactive local revision before activating it. In the managed Panel Assistant 1.1 workflow, save an independent profile before assigning it to the test panel. Saving changes to a shared profile can update its followers.
+
+Confirm that the service returns, the intended revision is running, Generic-safe capabilities still work, and you can return to the previous profile. In 1.0, use **Rollback**. In Panel Assistant 1.1, **Roll back to last working profile** is unavailable while a profile is assigned to the panel or its panel type, so under **Your panels** choose the profile the panel used before, or **Automatic**. Check the effective central assignment or default before relying on a managed panel staying on its recovered revision.
 
 ### Stage 2: standard Android capabilities
 
@@ -95,7 +97,9 @@ In the 1.0 **Profile** page, validate the unchanged YAML again if the preview is
 
 ### The local profile catalogue is full
 
-Export any revision you still need, then delete obsolete inactive local revisions. The catalogue deliberately limits total revisions, revisions under one profile ID and aggregate YAML bytes. Active, pending and last-known-good revisions cannot be deleted; activate and prove a replacement before retiring a protected rollback target.
+On the 1.0 **Profile** page, export any revision you still need, then delete obsolete inactive local revisions. The catalogue deliberately limits total revisions, revisions under one profile ID and aggregate YAML bytes. Active, pending and last-known-good revisions cannot be deleted; activate and prove a replacement before retiring a protected rollback target.
+
+Panel Assistant 1.1 has no button for deleting a revision stored on a panel: **Delete this version…** removes only Home Assistant's copy. Instead, once a newer revision of a profile delivered by Panel Assistant is running, the 1.1 panel app removes that profile's older imported revisions itself, except any it still needs for recovery.
 
 ### Home Assistant still shows a removed entity
 

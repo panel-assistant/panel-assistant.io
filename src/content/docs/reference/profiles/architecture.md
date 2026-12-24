@@ -48,14 +48,16 @@ The panel resolves either an explicitly pinned revision or an automatic match. S
 
 ## Matching
 
-Automatic matching is pure and limited to immutable build facts: Android build model, build device, the vendor product-version property, and the Android build display ID (`ro.build.display.id`, matched as `build_display` in profile YAML). It does not probe sysfs or run privileged commands.
+Automatic matching reads facts about the installed Android build: Android build model, build device, the vendor product-version property, and the Android build display ID (`ro.build.display.id`, matched as `build_display` in profile YAML). Panel app 1.1 adds more, such as board, hardware and OEM brand; the [format page](/reference/profiles/format/#match) lists them all. For boards that report the shared name `px30_evb`, 1.1 also looks at the installed packages, whether certain system files exist, and the screen size and density to tell the products apart. Matching does not write to hardware or run privileged commands.
 
-Exact bundled product identities are evaluated before bundled reference-platform fallbacks such as `px30`, `rk3326`, `rk3566` and `rk3576`, because unrelated vendors can ship the same SoC. The resolver compares the highest matched group priority, then the profile priority; an exact tie fails closed to the bundled Generic profile (or the capability-empty emergency contract if that asset is unavailable). This two-level order lets one profile carry both an exact identity and a lower-priority compatibility fallback without its broad branch defeating another product's exact rule. Local and community match rules are preview evidence only and never enter automatic selection. A local revision can override bundled detection only through explicit activation; once pinned, the panel keeps that exact revision rather than being reinterpreted by a later import.
+Exact bundled product identities are evaluated before bundled reference-platform fallbacks such as `px30`, `rk3326`, `rk3566` and `rk3576`, because unrelated vendors can ship the same SoC. The resolver compares the highest matched group priority, then the profile priority; an exact tie fails closed to the bundled Generic profile (or the capability-empty emergency contract if that asset is unavailable). This two-level order lets one profile carry both an exact identity and a lower-priority compatibility fallback without its broad branch defeating another product's exact rule.
+
+Local and community match rules never enter automatic selection, but they must still fit the panel: the panel refuses to activate a local profile whose rules do not match it. A local revision can override bundled detection only through explicit activation; once pinned, the panel keeps that exact revision rather than being reinterpreted by a later import.
 
 In order, the resolver:
 
 1. uses an explicitly pinned revision if there is one;
-2. otherwise reads the immutable build facts and collects the bundled profiles whose exact product identity or reference-platform fallback matches;
+2. otherwise reads the match facts and collects the bundled profiles whose exact product identity or reference-platform fallback matches;
 3. ranks the candidates by highest matched group priority, then by profile priority;
 4. falls back to the bundled `generic.yaml` when nothing matches or the top candidates tie exactly;
 5. falls back to the capability-empty emergency contract when the bundled Generic profile is missing or invalid.
@@ -72,26 +74,30 @@ Some facts cannot be discovered generically, so they remain explicit profile kno
 
 Consequences:
 
-- **Generic is conservative.** Standard Android sensors, available CPU governors and other safe routes can be observed; relays, evdev buttons, vendor radios, climate chips, update artifacts and privileged paths remain absent until a reviewed profile declares them.
+- **Generic is conservative.** Standard Android sensors, available CPU governors and other safe routes can be observed; relays, evdev buttons, vendor radios, climate chips and update artifacts remain absent until a reviewed profile declares them. Generic does try ordinary Android `su` where the panel offers it, for actions such as screenshots and CPU speed.
 - **Declaration is not authority.** A root driver is unavailable when live `su`/helper checks fail.
 - **Capabilities degrade rather than inventing success.** The UI and diagnostics distinguish a declaration from live availability and a missing authority route.
 - **A profile never expands the helper protocol.** Root/helper commands remain compiled, authenticated, allowlisted and bounded independently of YAML.
 
 ## Generic passive draft
 
-An unrecognised panel can export a draft built only from passive evidence. Draft generation reads the immutable fingerprint and bounded Android observations; it must not write hardware, change settings, run `su`, invoke the helper or perform exploratory active probes.
+On the released 1.0 panel app, the **Profile** page of a panel running Generic can produce a draft built only from passive evidence, with **Generate device draft**. Draft generation reads the immutable fingerprint and bounded Android observations; it must not write hardware, change settings, run `su`, invoke the helper or perform exploratory active probes. The Panel Assistant 1.1 editor has no button for this; start there from the [minimal community example](https://github.com/panel-assistant/android/blob/main/docs/profiles/examples/minimal-community.yaml).
 
 The draft deliberately contains unknown/TODO values. Its purpose is to give a community author a safe, reproducible starting point, not to turn filenames and retail claims into asserted capabilities. See [Starting from Generic](/reference/profiles/#starting-from-generic).
 
 ## Schema and compatibility
 
-The profile schema descriptor and driver catalogue are runtime-owned, typed contracts used for validation. The standalone 1.0 **Profile** page exposes this information. In the Panel Assistant 1.1 editor, the selected panel supplies its schema and validates the YAML. Normal unknown fields fail validation, required driver and recipe IDs must exist in the running core, and schema 2 is the sole accepted document format. Stored schema-1 panel revisions can still be identified, exported and deleted, but cannot activate or serve as rollback targets.
+The profile schema descriptor and driver catalogue are runtime-owned, typed contracts used for validation. The standalone 1.0 **Profile** page uses the schema for its editor hints. It does not list the drivers, but reports an unknown one when you select **Validate YAML**. In the Panel Assistant 1.1 editor, the selected panel supplies its schema and validates the YAML.
+
+Normal unknown fields fail validation, required driver and recipe IDs must exist in the running core, and schema 2 is the sole accepted document format. Stored schema-1 panel revisions can still be identified, exported and deleted, but cannot activate or serve as rollback targets.
 
 The profile's own content version is independent of the document schema. Installed profiles are revalidated after an app update, and an incompatible local revision cannot replace a healthy active profile.
 
 ## Risks highlighted before import
 
-Validation identifies unusually consequential behaviour separately from ordinary metadata. The preview calls out root-controlled paths, relay or GPIO writes, evdev reads and grabs, recommended package-disable intents, legacy WebView artifact metadata, and a local profile that overrides a bundled match. These are review prompts, not permissions; activation still requires an exact confirmed revision and every driver still enforces its own parameter validation and live checks.
+Validation identifies unusually consequential behaviour separately from ordinary metadata. The preview on the released 1.0 **Profile** page calls out root-controlled paths, relay or GPIO writes, evdev reads and grabs, recommended package-disable intents, legacy WebView artifact metadata, and a local profile that reuses a bundled profile's ID. These are review prompts, not permissions; activation still requires an exact confirmed revision and every driver still enforces its own parameter validation and live checks.
+
+**Check** in the Panel Assistant 1.1 editor shows validation issues and the differences from the active profile, but not these warnings, so look for them in the YAML yourself before you save.
 
 :::note
 For the runtime trust boundaries around profile import, the root helper, `su` and the LAN HTTP surface, see the [security posture](/reference/security/).
