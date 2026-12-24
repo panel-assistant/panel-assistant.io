@@ -76,8 +76,8 @@ Diff:      https://global-otadl2bsy.coolkit.cc/<channel>/rom-diff/<INDEX>/<diff>
 Verify a candidate cheaply, without downloading the whole image:
 
 ```bash
-curl -sS -I -L "<url>"                       # 206 + Content-Range total = exists
-curl -sS -r 0-3 -L "<url>" | od -An -tx1     # 50 4b 03 04 = real ZIP
+curl -sS -o /dev/null -D - -r 0-0 -L "<url>"  # 206 + Content-Range total = exists
+curl -sS -r 0-3 -L "<url>" | od -An -tx1      # 50 4b 03 04 = real ZIP
 ```
 
 ## Update path, hardware-verified through 4.4.0
@@ -90,7 +90,9 @@ From about 3.0.0 on the 86P and about 3.5.0 on the 120P, the on-device updater a
 
 The 4.0.12 step is **not** universal. Which targets are reachable in one hop depends on the model and on the starting version: several releases carry inbound diffs from 4.4.0, 4.5.1, 4.5.3 or 4.6.0 as well as from 4.0.12, so a panel already past the checkpoint often needs no round trip through it. Some releases are app-only and carry no ROM diff at all, and a release can be a ROM diff on one model and app-only on the other: **4.5.3** is a ROM diff on the 120P but an app-only update on the 86P, and **4.6.2** is indexed as an app-only update with no ROM diff on either channel. The [per-model build pages](/hardware/firmware/builds/) list the inbound diffs for each target version. Read the route from those entries. The intermediate 4.0.10 diff is **not** needed.
 
-Verified on a 120P: **3.7.1, then the 4.0.12 full ROM (applied directly), then the 4.4.0 diff**. 4.4.0 was the target at the time, and nothing past it has been flashed live; later diffs are verified against the CDN only. For the most recently indexed releases, no vendor documentation was found when this was last checked (2026-08-14). [Sonoff's public changelog](https://sonoff.tech/en-us/blogs/news/sonoff-nspanel-pro-version-update-information-and-faq) documents releases up to **4.6.0**; 4.6.2 and 4.8.0 were located only by probing the CDN; and 4.7.0 is discussed only in an [eWeLink user feedback thread](https://forum.ewelink.cc/t/nspanel-pro-v4-7-0-feeback/208789), which is a discussion, not a release announcement or official release notes. For **4.8.0** the only vendor statement found is an eWeLink staff post of 2026-07-16 scheduling it for August; no changelog has been published. Absence from the index means the build was not found by probing: the CDN cannot be listed, so absence never proves a build does not exist.
+Verified on a 120P: **3.7.1, then the 4.0.12 full ROM (applied directly), then the 4.4.0 diff**. 4.4.0 was the target at the time, and nothing past it has been flashed live; later diffs are verified against the CDN only.
+
+[Sonoff's public changelog](https://sonoff.tech/en-us/blogs/news/sonoff-nspanel-pro-version-update-information-and-faq) has entries for **4.6.0**, **4.7.0**, **4.8.0**, **4.9.0** and **4.10.0** (last checked 2026-12-24). Some indexed builds in between, such as 4.6.2, 4.9.2 and 4.9.5, have no entry of their own. Owners also discuss 4.7.0 in an [eWeLink user feedback thread](https://forum.ewelink.cc/t/nspanel-pro-v4-7-0-feeback/208789). Absence from the index means the build was not found by probing: the CDN cannot be listed, so absence never proves a build does not exist.
 
 :::caution
 **Community reports describe restart loops on 4.5.1 and 4.5.2**, at intervals of about 10 to 60 minutes on both the 86P and 120P. For **4.7.0**, the user feedback thread contains reports of sub-device connectivity trouble after updating, some resolved by a reboot and others described as continuing. These have not been reproduced or quantified, so treat them as unverified user reports rather than a known regression. For **4.8.0** no feedback thread has been found at all, which is an absence of evidence rather than a clean bill of health. Verify any of these on one panel before rolling it out to others; **4.0.12** remains the conservative full-ROM checkpoint to pin. The [build index](/hardware/firmware/builds/) records the download availability.
@@ -106,7 +108,7 @@ In every block, `DEV=<panel-ip>:5555` and the panel is rooted (`su` works).
 Back up first. When imaging partitions, do **not** stream them through `adb exec-out` or `adb shell ... dd`: the shell PTY translates `\n` to `\r\n` and silently corrupts the binary. Use `dd` to a file and then `adb pull`, and verify each image against `blockdev --getsize64`.
 :::
 
-1. **Identify and back up.** Confirm `getprop ro.product.version` and root, then image the partitions (`dd if=/dev/block/by-name/<p> of=/sdcard/_bk.img`, `adb pull`, verify the size). The identity-critical small partitions are `STSN`, `keypart` and `smatek`.
+1. **Identify and back up.** Confirm the model with `getprop ro.product.version` (it starts with `NSPanel120P` on a 120P, and with `NSPanel86P` or `s6_android` on an 86P), the firmware version with `getprop ro.build.display.id`, and root. Then image the partitions (`dd if=/dev/block/by-name/<p> of=/sdcard/_bk.img`, `adb pull`, verify the size). The identity-critical small partitions are `STSN`, `keypart` and `smatek`.
 
 2. **Push the firmware ZIP** to the panel and confirm it arrived intact:
 
@@ -123,13 +125,13 @@ Back up first. When imaging partitions, do **not** stream them through `adb exec
    adb -s $DEV shell su -c 'head -2 /cache/recovery/block.map'   # line1=/dev/block/by-name/userdata, line2=<size> 4096
    printf -- '--update_package=@/cache/recovery/block.map\n--locale=en_US\n' > rcmd
    adb -s $DEV push rcmd /sdcard/rcmd
-   adb -s $DEV shell su -c 'cp /sdcard/rcmd /cache/recovery/command && chmod 644 /cache/recovery/command && rm -f /sdcard/rcmd'
-   adb -s $DEV shell su -c 'sync; reboot recovery'
+   adb -s $DEV shell "su -c 'cp /sdcard/rcmd /cache/recovery/command && chmod 644 /cache/recovery/command && rm -f /sdcard/rcmd'"
+   adb -s $DEV shell "su -c 'sync; reboot recovery'"
    ```
 
    The panel drops off adb and shows a recovery progress screen while it applies the package (about 5 minutes for the full ROM, about 13 minutes for a diff), then reboots to Android on its own.
 
-4. **Verify before considering a newer diff.** Reconnect and check `getprop ro.product.version`. Repeating steps 2 and 3 with the 4.0.12 to 4.4.0 diff follows the hardware-verified procedure. The diffs indexed past 4.4.0 have only been verified as valid CDN packages, so applying one is an experimental step to try first on one recoverable panel. See the [build index](/hardware/firmware/builds/) for CDN URLs and availability.
+4. **Verify before considering a newer diff.** Reconnect and check `getprop ro.build.display.id`, which shows Sonoff's firmware version, such as `4.0.12`. Do not use `ro.product.version` for this: on an 86P it is an internal number, and a panel on 4.0.12 reports `NSPanel86P_1.5.5`. Repeating steps 2 and 3 with the 4.0.12 to 4.4.0 diff follows the hardware-verified procedure. The diffs indexed past 4.4.0 have only been verified as valid CDN packages, so applying one is an experimental step to try first on one recoverable panel. See the [build index](/hardware/firmware/builds/) for CDN URLs and availability.
 
 **What survives:** these OTAs do not touch `/data`, so apps, settings, adb and USB debugging, an installed modern WebView, and the panel app (including its start at boot) all persist. A factory reset would wipe them; this method does not.
 
