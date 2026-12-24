@@ -80,14 +80,9 @@ Use the existing Repair’s guarded **Try again** only after checking its report
 
 1. On the old app’s web interface, open **Install** and use **Export settings**. Keep the file before removing the app. The export leaves out passwords and tokens by default, so keep any credentials you will need to enter again.
 2. If you used the old app to quieten vendor apps, use **Restore the home screen** on its **Install** page before removing it. Keep network ADB enabled on port **5555** so Panel Assistant can install the new app.
-3. Connect to the panel with ADB and remove only the old app:
+3. Remove the old app. If the panel is already in Panel Assistant, open its **Configure** menu in Home Assistant, choose **Remove from this panel**, read [what removal can do to your panel](/manage/removal-risks/) and select **Submit**. This uninstalls the old app and deletes the panel from Home Assistant.
 
-   ```sh
-   adb connect PANEL_IP:5555
-   adb uninstall io.github.maxlyth.hapaneld
-   ```
-
-   Replace `PANEL_IP` with your panel’s address. Do not reset the panel.
+   If the panel is not in Panel Assistant, or removal stops with an error you cannot clear, use Android Settings on the panel. Under Apps, first choose another home app as the default, then open ha-paneld and choose **Uninstall**. If there is no other home app to choose, do not uninstall. Do not reset the panel.
 
 4. Remove this panel’s existing entry from Panel Assistant in Home Assistant, if it has one. With the current Panel Assistant installed, [add the panel](/install/installing-ha-paneld/) to install the current app. Finish the linked panel setup page, including its name, Home Assistant address, sign-in and dashboard, then return to Home Assistant and select **Submit**.
 5. On the new app’s web interface, open **Install**, choose **Import settings…** and select your export. Review the list of changes before applying them. MQTT settings do not come across. Settings saved at the old app’s defaults can replace the new app’s defaults, so inspect the voice assistant and entity filter on **Configure** afterwards.

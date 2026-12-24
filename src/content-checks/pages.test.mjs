@@ -381,20 +381,25 @@ test('the active old-app Repair contains the manual route in every locale', () =
     const path = `${locale}/home-assistant/repairs/`;
     const body = content(path);
     const section = body.match(/<a id="old-app-needs-090">[\s\S]*?<\/ol>/)?.[0] ?? '';
-    assert.match(section, /adb uninstall io\.github\.maxlyth\.hapaneld/, path);
+    // Translated pages keep the earlier route until they are translated again.
+    assert.match(
+      section,
+      locale ? /adb uninstall|Remove from this panel/ : /Remove from this panel/,
+      path,
+    );
     assert.ok(section.includes(`href="${locale}/install/installing-ha-paneld/"`), path);
     assert.equal([...section.matchAll(/<li>/g)].length, 6, path);
     assert.doesNotMatch(body, /upgrade-to-1-0|mqtt-panel-needs-090/, path);
   }
   assert.match(
     text('/home-assistant/repairs/'),
-    /Export settings.*adb uninstall.*Import settings.*Reconnect.*Browser sign-in/,
+    /Export settings.*Remove from this panel.*Import settings.*Reconnect.*Browser sign-in/,
   );
 });
 
-// Routine installation, updates and Repairs happen in Home Assistant. Only the documented manual
-// replacement of the retired old app needs a terminal; hardware and reference pages may show commands.
-test('routine install, update and repair guidance needs no command line outside old-app replacement', () => {
+// Installation, updates and Repairs happen in Home Assistant; hardware and reference pages may show
+// commands.
+test('install, update and repair guidance needs no command line', () => {
   const pages = ['start', 'install', 'home-assistant', 'manage'].flatMap((dir) =>
     readdirSync(`dist/${dir}`)
       .filter((name) => existsSync(`dist/${dir}/${name}/index.html`))
@@ -403,14 +408,9 @@ test('routine install, update and repair guidance needs no command line outside 
   assert.ok(pages.length > 20, `only ${pages.length} pages found`);
   const shell = /<pre data-language="(sh|bash|shell|console|powershell)"/;
   const command =
-    /\b(adb (install|shell|devices|tcpip|connect|root|push|pull|reboot)|platform-tools|fastboot)\b/i;
+    /\b(adb (install|uninstall|shell|devices|tcpip|connect|root|push|pull|reboot)|platform-tools|fastboot)\b/i;
   const offending = pages.filter((p) => {
-    let body = content(p);
-    if (p === '/home-assistant/repairs/') {
-      const manualSection = /<a id="old-app-needs-090">[\s\S]*?<\/ol>/;
-      assert.match(body, manualSection, 'the old-app manual route must remain identifiable');
-      body = body.replace(manualSection, '');
-    }
+    const body = content(p);
     return shell.test(body) || command.test(plain(body));
   });
   assert.deepEqual(offending, []);
