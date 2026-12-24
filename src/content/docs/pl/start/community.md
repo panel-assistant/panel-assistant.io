@@ -14,4 +14,4 @@ Zgłoś problem z Panel Assistant w [systemie zgłoszeń](https://panel-assistan
 
 ## Czat
 
-Jeśli masz szybkie pytanie lub chcesz pogadać, dołącz do [serwera na Discordzie](https://panel-assistant.io/go/discord). Jeśli masz dłuższe pytanie lub pomysł, załóż wątek w [GitHub Discussions](https://github.com/panel-assistant/android/discussions).
+Jeśli masz szybkie pytanie lub chcesz pogadać, dołącz do [serwera na Discordzie](https://panel-assistant.io/go/discord). Jeśli masz dłuższe pytanie lub pomysł, załóż wątek w [GitHub Discussions](https://github.com/panel-assistant/ha-integration/discussions).

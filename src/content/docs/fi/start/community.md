@@ -13,4 +13,4 @@ Ilmoita Panel Assistantin ongelmista [virheseurannassa](https://panel-assistant.
 
 ## Keskustelu
 
-Jos sinulla on lyhyt kysymys tai haluat vain jutella, liity [Discord-palvelimelle](https://panel-assistant.io/go/discord). Jos kysymyksesi on pidempi tai sinulla on idea, aloita ketju [GitHub-keskusteluissa](https://github.com/panel-assistant/android/discussions).
+Jos sinulla on lyhyt kysymys tai haluat vain jutella, liity [Discord-palvelimelle](https://panel-assistant.io/go/discord). Jos kysymyksesi on pidempi tai sinulla on idea, aloita ketju [GitHub-keskusteluissa](https://github.com/panel-assistant/ha-integration/discussions).

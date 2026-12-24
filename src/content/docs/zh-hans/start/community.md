@@ -14,4 +14,4 @@ sourceCommit: f84c3d3fbf79006c96fdb0539ba346aaa9ff6435
 
 ## 聊天
 
-如果想快速提问或聊一聊，请加入 [Discord 服务器](https://panel-assistant.io/go/discord)。如果问题较长或有想法要分享，请在 [GitHub Discussions](https://github.com/panel-assistant/android/discussions) 中发起讨论。
+如果想快速提问或聊一聊，请加入 [Discord 服务器](https://panel-assistant.io/go/discord)。如果问题较长或有想法要分享，请在 [GitHub Discussions](https://github.com/panel-assistant/ha-integration/discussions) 中发起讨论。

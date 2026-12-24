@@ -14,4 +14,4 @@ Segnala un problema con Panel Assistant nel [tracker delle segnalazioni](https:/
 
 ## Chat
 
-Per una domanda veloce o una conversazione, unisciti al [server Discord](https://panel-assistant.io/go/discord). Per una domanda più lunga o un’idea, apri una discussione nelle [GitHub Discussions](https://github.com/panel-assistant/android/discussions).
+Per una domanda veloce o una conversazione, unisciti al [server Discord](https://panel-assistant.io/go/discord). Per una domanda più lunga o un’idea, apri una discussione nelle [GitHub Discussions](https://github.com/panel-assistant/ha-integration/discussions).
