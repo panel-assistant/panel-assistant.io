@@ -7,11 +7,11 @@ Home Assistant waits for every integration to finish setting up before it report
 
 ## What it costs
 
-| Panels | Every panel answers | Panels switched off | Panels that accept a connection and never answer |
-| ------ | ------------------- | ------------------- | ------------------------------------------------ |
-| 1      | 0.3 s               | 0.1 s               | 2.6 s (11.7 s in 1.0)                            |
-| 10     | 0.3 s               | 0.1 s               | 2.6 s (11.7 s in 1.0)                            |
-| 30     | 0.4 s               | 0.2 s               | 2.6 s (11.7 s in 1.0)                            |
+| Panels | Every panel answers | Panels that refuse the connection at once | Panels that accept a connection and never answer |
+| ------ | ------------------- | ----------------------------------------- | ------------------------------------------------ |
+| 1      | 0.3 s               | 0.1 s                                     | 2.6 s (11.7 s in 1.0)                            |
+| 10     | 0.3 s               | 0.1 s                                     | 2.6 s (11.7 s in 1.0)                            |
+| 30     | 0.4 s               | 0.2 s                                     | 2.6 s (11.7 s in 1.0)                            |
 
 Each figure is Panel Assistant's total setup time as Home Assistant reports it, the median of three starts of a new installation. About 0.14 s of it is shared work done once, whatever the number of panels; the rest is the slowest panel, because panels are set up side by side rather than one after another. With panels that answer, almost all of that is the panel's own reply time, so adding panels adds almost nothing: 30 panels took 0.06 s longer than one.
 
@@ -38,5 +38,5 @@ logger:
 ## How it was measured
 
 - **Production, read only.** Home Assistant's own setup timings, read over its WebSocket API (`integration/setup_info`), the core log of 29 restarts over a week, and the reply time of each panel's local API, read three times from the Home Assistant host.
-- **Development.** A fresh Home Assistant, with the same Home Assistant release as the test suite, started with 1, 10 and 30 Panel Assistant entries, three times each, against stand-in panels on the same machine. Stand-ins either answered after the reply time measured from the production host, refused the connection (a panel switched off), or accepted it and never answered (a panel that has hung). A small companion integration recorded Panel Assistant's setup phases, the event loop's delays and every request the stand-ins received, and a debug run reported every event-loop callback that took longer than 0.02 s.
+- **Development.** A fresh Home Assistant, with the same Home Assistant release as the test suite, started with 1, 10 and 30 Panel Assistant entries, three times each, against stand-in panels on the same machine. Stand-ins either answered after the reply time measured from the production host, refused the connection (a panel that is on but whose app is not running), or accepted it and never answered (a panel that has hung). A panel that is switched off was not measured: it cannot refuse a connection, so expect it to cost up to the full 2.5 s wait, like one that has hung. A small companion integration recorded Panel Assistant's setup phases, the event loop's delays and every request the stand-ins received, and a debug run reported every event-loop callback that took longer than 0.02 s.
 - **Imports.** Loading Panel Assistant's code takes about 0.45 s, most of it the audio streaming library its voice features use. Home Assistant loads it on a worker thread, not on the event loop. It is still loaded at setup: Home Assistant accepts panel connections before it has finished starting, and a panel that connects before the voice server exists gets no voice streaming for that connection.

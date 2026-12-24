@@ -7,7 +7,7 @@ A panel that has been added to Home Assistant connects to it in two ways. One pu
 
 ## The dashboard on the screen
 
-You choose the dashboard in the panel's setup wizard when the panel is added. To change it later, select **Visit** on the panel's device page in Home Assistant to open its status page, and pick another one. The panel loads that dashboard itself. With [entity filtering enabled](/manage/performance/), it learns which entities the dashboard uses and asks Home Assistant for only those. Details of how the dashboard is loaded and what the panel does if it fails to load are in the [built-in renderer](/manage/built-in-renderer/) page.
+You choose the dashboard in the panel's setup wizard when the panel is added. To change it later, select **Visit** on the panel's device page in Home Assistant to open its status page, then open the **Configure** tab and pick another one under **Home dashboard**. The panel loads that dashboard itself. With [entity filtering](/manage/performance/), it asks Home Assistant for only the entities the dashboard uses. Details of how the dashboard is loaded and what the panel does if it fails to load are in the [built-in renderer](/manage/built-in-renderer/) page.
 
 ## The panel's hardware in Home Assistant
 
