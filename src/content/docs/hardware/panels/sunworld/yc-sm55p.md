@@ -47,7 +47,7 @@ Basic dashboard compatibility is reported by an owner on Generic. Individual con
 
 ## Initial debugging access
 
-On the examined Android 14 build (`P76S01-A14-55P-MIPI-720x1280-20260722-V0.02`), the panel ships stock Android 14 (`Launcher3QuickStep` and stock Settings, with no vendor kiosk lock-in) with **both USB debugging and network ADB on TCP port 5555 enabled out of the box**. Connect the panel to Wi-Fi or Ethernet, read its IP address in Settings and point Panel Assistant at `<ip>:5555`, or connect a data-capable USB cable and use the [USB installer](/install/install-over-usb/). Standard Android 14 **Settings → About tablet → Build number** (tap seven times) → **System → Developer options** is also available.
+On the examined Android 14 build (`P76S01-A14-55P-MIPI-720x1280-20260722-V0.02`), the panel ships stock Android 14 (`Launcher3QuickStep` and stock Settings, with no vendor kiosk lock-in) with **both USB debugging and network ADB on TCP port 5555 enabled out of the box**. Connect the panel to Wi-Fi or Ethernet, read its IP address in Settings and point Panel Assistant at `<ip>:5555`, or connect a data-capable USB cable and use the [USB installer](/install/install-over-usb/). Standard Android 14 **Settings → About tablet → Build number** (tap seven times) → **System → Developer options** is also available. Where the USB port is on the case is not recorded here; the network route does not need it.
 
 Seller listings also advertise Android 11 or 13 variants that have not been verified from firmware, so confirm which Android version you are buying before ordering. If a panel becomes stuck, see [Rescue a stuck panel](/hardware/guides/rescue-a-stuck-panel/).
 

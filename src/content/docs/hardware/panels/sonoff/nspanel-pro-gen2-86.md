@@ -53,7 +53,7 @@ Sonoff markets the NSPanel Pro Gen2 86 as a new panel for the EU 86 mm wall box,
 
 ## Initial debugging access
 
-Examined international firmware (`4.8.0` to `4.9.6`) uses the same eWeLink Developer Mode flow as the [original 86P and 120P on 4.x](/hardware/panels/sonoff/#gaining-adb-and-root-access). Turning on Developer Mode enables **network ADB on TCP port 5555** and USB debugging, saves that flag in Rockchip `vendor_storage` and re-applies it on every reboot.
+Examined international firmware (`4.8.0` to `4.9.6`) uses the same eWeLink Developer Mode flow as the [original 86P and 120P on 4.x](/hardware/panels/sonoff/#gaining-adb-and-root-access). Turning on Developer Mode enables **network ADB on TCP port 5555** and USB debugging, saves that flag in Rockchip `vendor_storage` and re-applies it on every reboot. Where the USB port is on the Gen2 is not recorded here, so start with this network route.
 
 Live hardware verification still comes from owner reports on `4.6.0` and `4.7.0`, while `4.8.0` to `4.9.6` behaviour is verified from firmware inspection rather than bench hardware. If a panel becomes stuck, see [Rescue a stuck panel](/hardware/guides/rescue-a-stuck-panel/).
 

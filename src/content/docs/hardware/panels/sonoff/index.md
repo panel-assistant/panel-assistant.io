@@ -101,6 +101,8 @@ Unlike the TPA10, the NSPanel Pro has **no adb password**. It ships as a `userde
 
 **Initial route (86P and 120P).** Whether network ADB on TCP port 5555 can be enabled without a computer depends on firmware; no universal on-panel switch is established. The eWeLink developer-mode route below is documented for the stated firmware, but does not establish TCP5555 on every later build. If network ADB is unavailable, use the documented USB route for your firmware. Root commands do not enable initial access.
 
+**Where the USB port is.** On the 86P it is inside the case, behind the back cover and the circuit board. The case-opening steps below describe the 86P; the 120P is a different board and its port position is not recorded here. If the eWeLink app offers developer mode for your panel, try that first: if it turns on network ADB, the case can stay closed. Before opening the case, switch off the mains at the breaker, and keep it off while the panel is connected to a computer.
+
 **1. Enable adb.** The route depends on firmware:
 
 - **Older firmware:** open the case (remove the back screws and disconnect the touch connector) to expose the OTG USB port, and connect a host; adb works directly over USB.

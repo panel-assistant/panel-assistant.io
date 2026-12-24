@@ -13,7 +13,8 @@ The USB installer is started from Home Assistant by an administrator: go to **Se
 
 - The [integration](/home-assistant/custom-integration/) installed, and an administrator account.
 - A Chromium-based browser such as Chrome or Edge. Firefox and Safari cannot talk to USB devices.
-- A USB cable from the panel to the computer running that browser. Not to the Home Assistant server.
+- A USB cable that carries data, from the panel to the computer running that browser. Not to the Home Assistant server.
+- A way to reach the panel's USB port. On a wall panel it can be on the back or inside the case, so check your model's [hardware page](/hardware/) first. If that page does not say where the port is, ask the seller. If the panel is wired into the mains, switch off the breaker before you take it off the wall, and keep it off while the panel is connected to a computer.
 - USB debugging turned on in the panel's developer options. If the panel shows an authorisation prompt when you connect, someone at the panel needs to accept it; some panels never ask. The [hardware pages](/hardware/) give the known debugging procedures and identify models whose initial USB access is still unverified.
 
 ## What happens

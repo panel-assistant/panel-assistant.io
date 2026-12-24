@@ -64,7 +64,7 @@ On the measured earlier firmware, Developer options and USB debugging then appea
 There is no known way to turn on network ADB on the X2i without a computer, so, once USB debugging is available, install it over USB with the [browser installer](/install/install-over-usb/).
 
 :::caution
-A USB-C to USB-C cable does **not** power or enumerate the panel. The USB port is wired for legacy host power, so a USB-C source never raises its supply. Use a USB-A to USB-C cable, as Shelly's own documentation specifies.
+A USB-C to USB-C cable does **not** power or enumerate the panel. The USB port is wired for legacy host power, so a USB-C source never raises its supply. Use a USB-A to USB-C cable, as Shelly's own documentation specifies. That cable also powers the panel, so it can be set up on a desk without mains. Where the port sits on the case is not recorded here.
 
 **Cable type is not the whole story, and this is the one that wastes an afternoon.** A cable that powers this panel perfectly well may still not carry data, and the screen lights either way. It took five cables here. See [Connecting a panel to a computer](/hardware/panels/shelly/#connecting-a-panel-to-a-computer) on the family page.
 

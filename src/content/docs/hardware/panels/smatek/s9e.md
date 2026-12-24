@@ -36,7 +36,7 @@ A 10.1 in **1920×1200** RK3566 in-wall panel, the same SoC family as the TPA10,
 
 Both examined stock firmware builds (`S9_Android_1.0.2` / `20240712` and `S9_Android_1.1.0` / `20251202`) ship stock Android 11 (`Launcher3QuickStep` and stock Settings, with no vendor kiosk lock-in) and start **network ADB on TCP port 5555 automatically at every boot**. Connect the panel to Wi-Fi or Ethernet, read its IP address in Android Settings, and point Panel Assistant at `<ip>:5555`.
 
-If you prefer USB, standard Android 11 **Settings → About tablet → Build number** (tap seven times) → **System → Developer options → USB debugging** also works with a data-capable cable and the [USB installer](/install/install-over-usb/). Root access and initial debugging access are separate questions. If a panel becomes stuck, see [Rescue a stuck panel](/hardware/guides/rescue-a-stuck-panel/).
+If you prefer USB, standard Android 11 **Settings → About tablet → Build number** (tap seven times) → **System → Developer options → USB debugging** also works with a data-capable cable and the [USB installer](/install/install-over-usb/). Where the USB port is, and whether USB alone powers the panel, is not recorded here; disconnect mains power before connecting a computer. Root access and initial debugging access are separate questions. If a panel becomes stuck, see [Rescue a stuck panel](/hardware/guides/rescue-a-stuck-panel/).
 
 ## Also sold as
 

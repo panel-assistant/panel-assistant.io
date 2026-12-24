@@ -44,4 +44,4 @@ The Cortex-A35 is an efficiency core with markedly lower per-clock throughput th
 
 ## Initial debugging access
 
-Network ADB on TCP port 5555 without a computer depends on the installed firmware; no universal switch is established. Follow the [NSPanel Pro initial ADB steps](/hardware/panels/sonoff/#gaining-adb-and-root-access), including the firmware-specific USB procedure when network access is unavailable. The later root steps require an existing debugging connection.
+Network ADB on TCP port 5555 without a computer depends on the installed firmware; no universal switch is established. Follow the [NSPanel Pro initial ADB steps](/hardware/panels/sonoff/#gaining-adb-and-root-access), including the firmware-specific USB procedure when network access is unavailable. Where the USB port is on the 120P is not recorded here, so try the network steps first. The later root steps require an existing debugging connection.

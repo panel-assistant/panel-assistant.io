@@ -80,7 +80,7 @@ The TPA10 profile uses the root helper for the RGB LED, button backlight, room t
 
 On the tested `2.6.8-beta.33` build, ADB is password-protected and network ADB starts off. The USB diagnostics app allowed local ADB access without the password, and `su` was available to the shell. The steps below were verified on that build. Verify `su` before using the root-only steps. [Owner thread](https://github.com/seaky/nspanel_pro_tools_apk/issues/123)
 
-**Initial route.** There is no verified way to enable network ADB on TCP port 5555 without a computer. Use USB first, following the diagnostics-app procedure below; the later root commands make network ADB persistent only after that first connection.
+**Initial route.** There is no verified way to enable network ADB on TCP port 5555 without a computer. Use USB first, following the diagnostics-app procedure below; the later root commands make network ADB persistent only after that first connection. The USB-C port is beside the recessed pin-hole button, and can power the panel while it is off its wall backplate. Do not press the pin-hole button.
 
 **1. Enable Developer options.** Settings, _About_, tap the build or version number seven times.
 
