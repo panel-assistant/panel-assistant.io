@@ -77,7 +77,7 @@ The JSON leaves out the panel's URL and ID, the Home Assistant URL and dashboard
 
 You do not need to configure signing to build and run ha-paneld. A checkout without signing configuration uses the committed `debug.keystore` for debug builds. If `keystore.properties` supplies signing configuration, debug builds use that key instead. Official releases are signed with the project's private release key, which is never in the repository.
 
-Android refuses to update an installed app with an APK signed by a different key. Moving a panel between an official release, your own release key and a debug build therefore means uninstalling first. Before you do, make a full encrypted `.hpb` backup from **Install → Backup** and check the file was saved; uninstalling otherwise removes profiles, learned state and history.
+Android refuses to update an installed app with an APK signed by a different key. Moving a panel between an official release, your own release key and a debug build therefore means uninstalling first. Before you do, make a full encrypted `.hpb` backup with **Download backup** under **Install → Backup & restore** and check the file was saved; uninstalling otherwise removes profiles, learned state and history.
 
 In the 1.1 development builds, Panel Assistant checks how the panel turns off its screen. If it can identify the method, it activates the panel app as a device administrator only if that method can use Android's screen lock, even as a fallback.
 

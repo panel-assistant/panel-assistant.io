@@ -41,7 +41,7 @@ You need a profile-capable ha-paneld installation and a web browser. You do not 
 
 1. Select **New profile**, then replace the starter text in the editor with your YAML. Do not paste over the profile shown when the page opens, which your panels may already use: a supplied profile is read-only, and saving changes to a custom one updates every panel that follows it. Under **Check on**, choose the target panel, then select **Check**. Review the panel's validation and comparison before saving. This check leaves both the library and the running panel unchanged.
 2. Select **Save profile** to store the revision in Home Assistant. A new independent profile needs an assignment before a panel uses it. Saving an update to a shared profile can update its assigned panels automatically, including offline panels when they reconnect.
-3. With someone physically present, use the **Try on** button that names the selected panel to test an independent profile. Check the running revision and capabilities after the app returns. Choose the panel under **Panel tools**, then open **Recovery** to review the available actions. A central assignment or default policy can override or prevent a recovery action.
+3. With someone physically present, use the **Try on** button that names the selected panel to test an independent profile. Check the running revision and capabilities after the app returns. To go back, find the panel under **Your panels** and choose **Automatic**, or the profile it used before. **Roll back to last working profile**, under **Recovery**, stays off while the panel has a profile you chose for it.
 
 Keep the profile's YAML as the exchangeable source, along with its provenance and staged hardware results.
 

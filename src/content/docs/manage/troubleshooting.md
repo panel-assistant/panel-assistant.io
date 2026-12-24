@@ -3,7 +3,7 @@ title: Troubleshooting
 description: The things that usually go wrong with a wall panel, and where to look first.
 ---
 
-Start with the panel's device in Home Assistant, which has a status sensor and a diagnostics download, and with the panel's own status page: use **Visit** on its device page in Home Assistant. Its `/diag` report answers most of the questions below without guesswork.
+Start with the panel's device in Home Assistant, which has a status sensor and a diagnostics download. Then select **Visit** on its device page to open the panel in the Panel Assistant sidebar. The **Diagnostics dump** (`/diag`) on its **Capabilities** card answers most of the questions below without guesswork. If Home Assistant cannot reach the panel, open the report in a browser at the panel's own address (`http://<panel>:8888/diag` with the default port).
 
 When you need to see what the panel is doing as it happens, open the panel app's live log, which has tokens and passwords redacted. In Panel Assistant 1.0, use the **Logs** tab on the panel's own page. In Panel Assistant 1.1 that tab is gone: open **All panels** in the Panel Assistant sidebar and choose its **Logs** tab, which lists lines from every connected panel and can be filtered by panel, source (App, System or Browser console) and minimum level. While the destination under **Settings** on the same page is Off, the tab shows live lines only while it is open. The tab keeps lines in memory only, so a Home Assistant restart clears them; a destination you choose may keep its own copy.
 
