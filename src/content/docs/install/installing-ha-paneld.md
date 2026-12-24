@@ -54,8 +54,8 @@ To undo setup, choose **Remove from this panel** in Panel Assistant's options fo
 ### On your network and online
 
 - **Devices that announce network debugging.** Any Android device that announces it is offered as a panel you can install onto.
-- **Panels other apps know.** Panels that Fully Kiosk, Shelly, ESPHome or the Companion app already know are looked for only when you open Add panel, which briefly checks their network debugging and app ports.
-  - In Panel Assistant 1.1, you can also turn on _Look for them after Home Assistant starts_ (sidebar, **All panels**, **Settings**, under _Panels other apps know_; off by default). Panel Assistant then makes the same check once in the background:
+- **Panels other apps know.** Panels that Fully Kiosk, Shelly, ESPHome or the Companion app already know are looked for when you open Add panel, which briefly checks their network debugging and app ports.
+  - From version 1.1, Panel Assistant also makes this check by itself in the background, once each time Home Assistant starts. This is on by default; to turn it off, use _Look for them after Home Assistant starts_ (sidebar, **All panels**, **Settings**, under _Panels other apps know_). The background check runs:
     - at least 15 minutes after Home Assistant has started, and only once it is not busy; if it stays busy for an hour after that, the check is skipped until Home Assistant next starts
     - four devices at a time, for at most seven seconds each
     - never contacting an address you have already added
