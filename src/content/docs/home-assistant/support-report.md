@@ -35,40 +35,40 @@ From Panel Assistant 1.0.7, you can also send from the panel's status page:
 
 ## How to read the fields
 
-| Field | Meaning |
-| --- | --- |
-| `panel_assistant.version`, `panel_assistant.build`, `home_assistant.version` | Software versions |
-| `repair.issue_id` | Repair ID |
-| `events[N]` | Saved events in order. A later one may be a retry hold, not the original failure |
-| `events[*]` | Values shared between events |
-| `events.count` | Number of events |
-| `kind` | `install`, `update` or `retry_hold` |
-| `at` | Recorded time, when present |
-| `panel` | Panel name or address |
-| `address` | Network target used |
-| `entry_id` | Integration entry |
-| `job_id` | Installation attempt |
-| `reason` | Saved result or error message |
-| `target_version`, `artifact.*` | Release selected for an update |
-| `receipt.*` | Installation target and step details |
-| `receipt.result_code` | Broad outcome |
-| `receipt.failure_stage` | Step active at the failure |
-| `receipt.result_subcode` | Narrower diagnosis. Values can change between releases |
-| `exception` | Technical trace. The last lines often show the immediate failure |
-| `note:` | How much was trimmed to fit one GitHub issue |
+| Field                                                                        | Meaning                                                                          |
+| ---------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
+| `panel_assistant.version`, `panel_assistant.build`, `home_assistant.version` | Software versions                                                                |
+| `repair.issue_id`                                                            | Repair ID                                                                        |
+| `events[N]`                                                                  | Saved events in order. A later one may be a retry hold, not the original failure |
+| `events[*]`                                                                  | Values shared between events                                                     |
+| `events.count`                                                               | Number of events                                                                 |
+| `kind`                                                                       | `install`, `update` or `retry_hold`                                              |
+| `at`                                                                         | Recorded time, when present                                                      |
+| `panel`                                                                      | Panel name or address                                                            |
+| `address`                                                                    | Network target used                                                              |
+| `entry_id`                                                                   | Integration entry                                                                |
+| `job_id`                                                                     | Installation attempt                                                             |
+| `reason`                                                                     | Saved result or error message                                                    |
+| `target_version`, `artifact.*`                                               | Release selected for an update                                                   |
+| `receipt.*`                                                                  | Installation target and step details                                             |
+| `receipt.result_code`                                                        | Broad outcome                                                                    |
+| `receipt.failure_stage`                                                      | Step active at the failure                                                       |
+| `receipt.result_subcode`                                                     | Narrower diagnosis. Values can change between releases                           |
+| `exception`                                                                  | Technical trace. The last lines often show the immediate failure                 |
+| `note:`                                                                      | How much was trimmed to fit one GitHub issue                                     |
 
 ### Installation results
 
-| Result | Meaning |
-| --- | --- |
-| `authorization_failed` | Home Assistant did not get permission to work with the panel |
-| `preflight_rejected` | Checks before installing failed |
-| `artifact_rejected` | App file not accepted |
-| `transport_failed` | Communication with the panel failed |
-| `install_failed` | Install step failed |
-| `launch_failed` | App-start step failed |
-| `health_check_failed` | Check after installing failed |
-| `ambiguous_mutation`, `verification_required` | Panel state not proven |
+| Result                                        | Meaning                                                      |
+| --------------------------------------------- | ------------------------------------------------------------ |
+| `authorization_failed`                        | Home Assistant did not get permission to work with the panel |
+| `preflight_rejected`                          | Checks before installing failed                              |
+| `artifact_rejected`                           | App file not accepted                                        |
+| `transport_failed`                            | Communication with the panel failed                          |
+| `install_failed`                              | Install step failed                                          |
+| `launch_failed`                               | App-start step failed                                        |
+| `health_check_failed`                         | Check after installing failed                                |
+| `ambiguous_mutation`, `verification_required` | Panel state not proven                                       |
 
 After `ambiguous_mutation` or `verification_required`, [inspect the panel](/manage/troubleshooting/#the-install-may-have-changed-the-panel) before another attempt.
 
