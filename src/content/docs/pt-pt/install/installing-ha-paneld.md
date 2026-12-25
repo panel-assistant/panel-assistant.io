@@ -1,69 +1,90 @@
 ---
 title: Adicionar um painel
 description: Adicione um painel a partir do Home Assistant, pela rede ou com um cabo USB.
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-Pode adicionar um painel no Home Assistant sem recorrer à linha de comandos. Há dois métodos e, em ambos, o painel acaba por aparecer como dispositivo.
+Vai substituir um painel avariado? Leia primeiro [Substituir um painel avariado](/pt-pt/manage/replace-a-panel/).
 
-Qualquer que seja o método, siga primeiro os passos em [Preparar o painel](/pt-pt/install/prepare-a-panel/).
+Primeiro, [prepare o painel](/pt-pt/install/prepare-a-panel/). Num Sonoff NSPanel Pro novo, abra também a aplicação eWeLink integrada no painel pelo menos uma vez.
 
-Num Sonoff NSPanel Pro novo, abra a aplicação eWeLink integrada no painel pelo menos uma vez antes de iniciar qualquer um dos instaladores.
+Se o painel ainda estiver na caixa ou se o software do fabricante dificultar o acesso pela rede, [instale por USB](/pt-pt/install/install-over-usb/).
+
+<a id="over-the-network"></a>
 
 ## Pela rede
 
-Use este método para um painel que já está na sua rede. Abra **Configuração** → **Dispositivos e serviços**, adicione o **Panel Assistant** e indique o endereço do painel. A integração verifica o que está no painel, pede que autorize a depuração no ecrã do próprio painel se for necessário, pede a confirmação da instalação, instala a aplicação, inicia-a e só então cria o dispositivo. Se o painel já estiver a executar a aplicação, a integração adota-o, o que é mais rápido.
+1. No Home Assistant, abra **Definições**, **Dispositivos e serviços** e adicione o **Panel Assistant**.
+2. Introduza o endereço do painel. Pode encontrá-lo na lista de dispositivos ligados ao router.
+3. Se o painel pedir autorização para a depuração, marque **Permitir sempre a partir deste computador** e toque em **Permitir**.
+4. Confirme a instalação no Home Assistant.
+5. Conclua o assistente de configuração no ecrã do painel ou leia o código QR para terminar a partir de um telemóvel. Neste passo, dá um nome ao painel e escolhe o painel de controlo.
 
-## Por USB
+O Home Assistant adiciona então o painel como dispositivo.
 
-Use este método para um painel que ainda está na caixa ou cujo software de fábrica dificulta o acesso pela rede. Ligue-o ao portátil e instale a partir do navegador pelo cabo USB. O navegador mantém-se ligado ao Home Assistant, que fornece a versão verificada. O painel não precisa de ADB pela rede. Abra **Configuração** → **Dispositivos e serviços** → **Adicionar integração** → **Panel Assistant** → **Instalar por USB neste computador** (Install using USB on this computer). Precisa de um navegador baseado em Chromium. Consulte [Instalar por USB](/pt-pt/install/install-over-usb/).
+Se o Panel Assistant indicar que o painel ainda está a executar a aplicação antiga, [substitua-a primeiro](/pt-pt/home-assistant/repairs/#old-app-needs-090). Se a instalação parar a meio, consulte [Resolução de problemas](/pt-pt/manage/troubleshooting/#a-network-install-stopped-partway).
 
-Nos painéis suportados, qualquer um dos instaladores pode pedir uma atualização verificada e compatível do motor do navegador. Se a atualização não terminar, continua a ser possível configurar e emparelhar o painel. Consulte [Preparar o painel](/pt-pt/install/prepare-a-panel/) para saber como retomar a atualização.
+A seguir, [ligue o painel](/pt-pt/home-assistant/connect-a-panel/) para usar o respetivo hardware no Home Assistant.
 
-## O que o instalador protege
+<a id="what-setup-changes"></a>
 
-Ambos os métodos verificam o painel antes de fazer qualquer alteração. A instalação pela rede adota a aplicação existente sem a reinstalar. A instalação por USB não substitui uma instalação existente diferente. Se já estiver instalada exatamente a compilação selecionada, conclui a configuração dessa compilação. O instalador USB pode retomar o progresso guardado para o mesmo painel e a mesma versão se as verificações forem bem-sucedidas. Para informações sobre cópias de segurança antes de atualizar a aplicação, consulte [Atualizações e recuperação](/pt-pt/manage/updates-and-recovery/).
+## O que muda durante a configuração
 
-## O que muda durante a instalação
+<a id="on-the-panel"></a>
 
 ### No painel
 
-O Panel Assistant só faz estas alterações durante uma instalação ou atualização que tenha iniciado, ou quando confirma a Reparação que a conclui. As verificações de rotina do Home Assistant, uma nova ligação ou um reinício não voltam a fazer estas alterações, salvo para concluir uma instalação que iniciou. Assim, se repuser uma definição no painel, esta fica como a deixou até à próxima atualização. O serviço de acessibilidade e a depuração pela rede em painéis com root são as exceções, descritas abaixo.
+O Panel Assistant só faz alterações durante uma instalação ou atualização, ou quando confirma uma Reparação para concluir uma delas. A partir da versão 1.1, as atualizações podem ser [automáticas](/pt-pt/manage/updates-and-recovery/#automatic-updates).
 
-- **Ecrã inicial.** A aplicação passa a ser o ecrã inicial do painel. Cada instalação ou atualização volta a defini-la como tal.
-- **Permissões.** Acesso à câmara e ao microfone, quando o painel os tem, notificações no Android 13 ou posterior e permissões para modificar as definições do sistema, apresentar conteúdo sobre outras aplicações, instalar as próprias atualizações e alterar definições protegidas. Uma permissão que tenha desativado continua desativada.
-- **Depuração pela rede.** O Panel Assistant atualiza a aplicação pela depuração de rede (ADB na porta 5555). Uma instalação nova por USB tenta ativá-la. A depuração pela rede pode continuar ativa após um reinício, dependendo do firmware do painel e da forma como foi ativada. A partir da versão 1.0.5 da aplicação do painel, num painel com root a depuração pela rede fica como o firmware a deixa. Se ativar a opção **Manter o ADB desligado** (Keep ADB off) no painel, desativada por defeito, a porta fecha assim que o painel se liga ao Home Assistant e fica fechada, porque o Panel Assistant usa a ligação da própria aplicação.
-- **Administrador do dispositivo.** Após a configuração, o Panel Assistant pode dar à aplicação do painel permissão para bloquear o ecrã. A aplicação só precisa desta permissão se o painel puder usar o bloqueio de ecrã do Android para desligar o ecrã, mesmo que apenas como recurso alternativo.
-- **Serviço de acessibilidade.** É ativado e volta a ser ativado sempre que a aplicação arranca. A aplicação usa-o para:
-  - enviar ao Home Assistant os eventos de pressão dos botões físicos
+Se repuser uma definição, esta fica como a deixou até à próxima atualização. O serviço de acessibilidade e a depuração pela rede em painéis com root são as exceções, descritas abaixo.
+
+- **Ecrã inicial.** Cada instalação ou atualização define a aplicação como ecrã inicial do painel, salvo se tiver escolhido outra aplicação de painel de controlo.
+- **Permissões.** Uma permissão que tenha desativado continua desativada. A aplicação recebe:
+  - acesso à câmara e ao microfone, quando o painel os tem; a [transmissão da câmara](/pt-pt/reference/security/#what-the-panel-opens) está desativada por defeito
+  - permissão para enviar notificações, no Android 13 ou posterior
+  - permissões para modificar as definições do sistema, apresentar conteúdo sobre outras aplicações, instalar as próprias atualizações e alterar definições protegidas
+- **Assistente de voz.** Em muitos painéis com microfone, começa por estar ativo e fica à escuta de uma palavra de ativação. Para o desativar, desligue o [**Assistente de voz**](/pt-pt/manage/voice-assistant/#turn-it-on) no cartão **Voz** da página **Configurar** do painel.
+- **Depuração pela rede.** O Panel Assistant atualiza a aplicação por ADB na porta 5555. Uma instalação nova por USB tenta ativar a depuração pela rede. Em alguns painéis, esta não se mantém ativa após um reinício.
+  - A partir da versão 1.0.5 da aplicação do painel, nos painéis com root, a depuração pela rede mantém a configuração definida pelo firmware.
+  - Nos painéis com root suportados, pode ativar **Manter o ADB desligado** nas definições do próprio painel. Esta opção fecha a porta enquanto o painel estiver ligado ao Home Assistant. O Panel Assistant passa então a usar a ligação da própria aplicação.
+- **Administrador do dispositivo.** Quando o bloqueio de ecrã do Android permite desligar o ecrã, a aplicação pode receber permissão para o bloquear.
+- **Serviço de acessibilidade.** A aplicação ativa-o sempre que arranca e, se o desativar, costuma voltar a ativá-lo em poucos segundos. A aplicação usa-o para:
+  - informar o Home Assistant quando se prime um botão físico
   - mostrar Voltar e Recentes em painéis sem teclas de navegação
   - fazer capturas de ecrã (no Android 11 ou posterior) e simular toques iniciados na página do painel, nos painéis sem acesso root
   - escolher-se a si própria quando o Android pergunta que aplicação deve usar como ecrã inicial
   - selecionar Instalar quando o Android pede confirmação da atualização da própria aplicação
   - num Meta Portal, fechar o pedido da Meta para apresentar conteúdo sobre outras aplicações ao arrancar e definir o nome do dispositivo
-- **Motor do navegador.** Nos painéis que precisam dele, uma instalação ou atualização pode atualizar o WebView do Android, o motor que apresenta o painel de controlo, como descrito acima.
-- **Tamanho da apresentação e do texto.** São definidos uma vez nos modelos em que é necessário.
-- **Meta Portal.** A proteção de ecrã da Meta é desativada, o centro de controlo da Meta deixa de mostrar a barra de deslizar para cima sobre outras aplicações e o verificador de pacotes do Android é desativado para que a aplicação se possa atualizar. Esta última é uma alteração de segurança. O Portal deixa de verificar se as novas aplicações foram assinadas pela Meta antes de as instalar.
+- **Motor do navegador.** Nos painéis suportados que precisam da atualização, o WebView do Android, que apresenta o painel de controlo, pode ser atualizado. Se a atualização falhar, [continua a ser possível concluir a configuração](/pt-pt/install/prepare-a-panel/#2-the-system-webview-is-current).
+- **Tamanho da apresentação e do texto.** É definido uma única vez nos modelos que o exigem.
+- **Tempo limite do ecrã.** No primeiro arranque, é definido para o máximo. Para evitar que isso aconteça, desative **Impedir a redução do brilho por inatividade** nas definições da aplicação.
+- **Som de arranque.** Num painel com root, no primeiro arranque, o volume do toque e das notificações é reduzido a zero. Para evitar que isso aconteça, desative **Silenciar o som de arranque**.
+- **Meta Portal.**
+  - A proteção de ecrã da Meta é desativada.
+  - O centro de controlo da Meta deixa de mostrar a barra de deslizar para cima sobre outras aplicações.
+  - O Panel Assistant tenta desativar o verificador de pacotes do Android para que a aplicação se possa atualizar. Se conseguir, o Portal deixa de verificar se as novas aplicações foram assinadas pela Meta antes de as instalar.
 - **Shelly Wall Display.** O iniciador da Shelly deixa de mostrar o elemento do canto sobre outras aplicações.
 
-Duas ações são automáticas. Quando um painel com root reinicia, o Home Assistant volta a iniciar o auxiliar root da aplicação se tiver parado. O auxiliar gere a depuração pela rede. Sempre que um Shelly Wall Display volta a ligar-se, o Home Assistant verifica o painel pela depuração de rede. Se o firmware da Shelly tiver interrompido a aplicação, o Home Assistant carrega uma vez em Início para voltar a abri-la.
+O Home Assistant também executa algumas ações por iniciativa própria:
 
-No primeiro arranque, a aplicação também silencia o toque e as notificações, o que elimina o som de arranque, e define o tempo limite do ecrã do Android para o máximo, para o firmware não reduzir o brilho. Pode desativar ambas as ações nas definições da aplicação.
+- Depois de um painel com root reiniciar, volta a iniciar o auxiliar root da aplicação se este tiver parado.
+- Se o firmware da Shelly parar a aplicação num Wall Display X2i, volta a abri-la ao premir Início através da depuração pela rede.
 
-Para reverter a instalação, escolha **Remover deste painel** (Remove from this panel) nas opções do Panel Assistant para esse painel. O processo repõe o ecrã inicial, o tamanho da apresentação e do texto e as definições do fabricante que alterou. A depuração pela rede e o motor atualizado do navegador ficam como estão.
+Antes de reverter a configuração, leia [Antes de remover o ha-paneld](/pt-pt/manage/removal-risks/). A remoção elimina a aplicação e as respetivas definições. Em alguns painéis, deixa de ser possível aceder às Definições do Android.
+
+Em seguida, abra o menu **Configurar** do painel no Home Assistant e escolha **Remover deste painel**. O processo tenta repor o ecrã inicial, o tamanho da apresentação e do texto e as definições do fabricante que alterou.
+
+A remoção não desativa a depuração pela rede e a versão atualizada do motor do navegador permanece instalada.
+
+<a id="on-your-network-and-online"></a>
 
 ### Na rede local e na Internet
 
-- **Dispositivos que anunciam a depuração pela rede.** Qualquer dispositivo Android que a anuncie é apresentado como um painel onde pode instalar a aplicação.
-- **Painéis conhecidos de outras aplicações.** O Panel Assistant procura painéis já conhecidos do Fully Kiosk, da Shelly, do ESPHome ou da aplicação Companion apenas quando abre **Adicionar painel** (Add panel). Nessa altura, verifica brevemente as portas de depuração pela rede e da aplicação.
-  - No Panel Assistant 1.1, pode também ativar _Procurar depois de o Home Assistant arrancar_ (Look for them after Home Assistant starts). Na barra lateral, escolha **Todos os painéis** → **Definições**, em _Painéis conhecidos de outras aplicações_. A opção está desativada por defeito. Quando ativa, o Panel Assistant faz uma vez a mesma verificação em segundo plano:
-    - pelo menos 15 minutos depois de o Home Assistant arrancar e apenas quando deixar de estar ocupado. Se continuar ocupado durante mais uma hora, a verificação fica para o próximo arranque
-    - quatro dispositivos de cada vez, durante até sete segundos por dispositivo
-    - sem contactar endereços que já tenha adicionado
-    - apresenta os painéis encontrados em Descobertos (Discovered) e para quando o Home Assistant para ou quando desativa a opção
-- **Na Internet.** A página do instalador USB é carregada a partir de install.panel-assistant.io. De seis em seis horas, o Home Assistant procura novas versões da aplicação do painel em panel-assistant.io, ou no GitHub se essa lista estiver indisponível. As atualizações do WebView são descarregadas de panel-assistant.io.
-
-## Após a instalação
-
-O painel aparece como dispositivo, com um sensor de estado e diagnósticos, e na página do Panel Assistant na barra lateral. A seguir, conclua a configuração no assistente do próprio painel, onde lhe dá um nome e escolhe o painel de controlo. Até concluir a configuração, o ecrã do painel mostra um código QR e um botão **Configurar** (Set up), por isso também pode terminar a partir de um telemóvel ou no próprio painel. Para mudar de painel de controlo mais tarde, abra a página do dispositivo no Home Assistant e selecione **Visitar** (Visit). Se abrir diretamente o endereço do painel, use a porta HTTP indicada pelo painel. A porta por defeito é a 8888.
-
-Continue em [Ligar um painel](/pt-pt/home-assistant/connect-a-panel/).
+- **Dispositivos que anunciam a sua presença.** Qualquer dispositivo Android que anuncie a depuração pela rede é apresentado como painel. O mesmo acontece com qualquer Shelly Wall Display que anuncie a sua presença.
+- **Painéis conhecidos por outras aplicações.** Ao abrir Adicionar painel, o Panel Assistant procura painéis conhecidos pelo Fully Kiosk, pela Shelly, pelo ESPHome ou pela aplicação Companion. Verifica brevemente as portas de depuração pela rede e da aplicação desses painéis.
+- **Verificação em segundo plano.** A partir da versão 1.1, esta verificação também pode ser executada uma vez após o arranque do Home Assistant. Fica desativada até a ativar. Os painéis encontrados aparecem em Descobertos.
+  - Para a ativar, abra **Todos os painéis**, **Definições** na barra lateral. Em _Painéis conhecidos por outras aplicações_, ative _Procurá-los após o arranque do Home Assistant_.
+- **Na Internet.**
+  - A página do instalador USB é carregada a partir de install.panel-assistant.io.
+  - De seis em seis horas, o Home Assistant procura novas versões da aplicação em panel-assistant.io ou, se a consulta falhar, no GitHub.
+  - As atualizações do WebView são descarregadas de panel-assistant.io.

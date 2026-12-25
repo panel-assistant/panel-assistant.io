@@ -1,69 +1,90 @@
 ---
 title: Tilføj et panel
 description: Tilføj et panel fra Home Assistant over netværket eller med et USB-kabel.
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-Du tilføjer et panel fra Home Assistant uden at bruge kommandolinjen. Du kan vælge mellem to metoder, der begge får panelet til at vises som en enhed.
+Skal du udskifte et defekt panel? Læs først [Udskift et defekt panel](/da/manage/replace-a-panel/).
 
-Uanset metoden skal du først følge [Klargør panelet](/da/install/prepare-a-panel/).
+Start med at [klargøre panelet](/da/install/prepare-a-panel/). På et nyt Sonoff NSPanel Pro skal du også åbne den indbyggede eWeLink-app på panelet mindst én gang.
 
-På et nyt Sonoff NSPanel Pro skal du åbne den indbyggede eWeLink-app på panelet mindst én gang, før du starter en af installationerne.
+Hvis panelet stadig er i kassen, eller producentens software gør netværksadgang besværlig, skal du [installere via USB](/da/install/install-over-usb/).
+
+<a id="over-the-network"></a>
 
 ## Over netværket
 
-Brug denne metode, når panelet allerede er på netværket. Gå til **Indstillinger**, **Enheder & tjenester**, tilføj **Panel Assistant**, og indtast panelets adresse. Integrationen tjekker, hvad der er på panelet, og beder dig om nødvendigt godkende fejlfinding på panelets egen skærm. Derefter beder den dig bekræfte installationen, installerer panelappen og starter den. Først derefter opretter den enheden. Hvis appen allerede kører, tilknytter den panelet med den eksisterende installation. Det går hurtigere.
+1. Gå til **Indstillinger**, **Enheder & tjenester** i Home Assistant, og tilføj **Panel Assistant**.
+2. Indtast panelets adresse. Du finder den på routerens liste over tilsluttede enheder.
+3. Hvis panelet beder dig om at tillade fejlfinding, skal du markere **Tillad altid fra denne computer** og trykke på **Tillad**.
+4. Bekræft installationen i Home Assistant.
+5. Gør opsætningen færdig i guiden på panelets skærm, eller scan QR-koden for at gøre det fra en telefon. Du giver panelet et navn og vælger dets betjeningspanel.
 
-## Via USB
+Home Assistant tilføjer derefter panelet som en enhed.
 
-Brug denne metode, hvis panelet stadig er i kassen, eller producentens software gør netværksadgang besværlig. Slut det til din computer, og installér fra browseren via USB-kablet. Browseren holder forbindelsen til Home Assistant, som leverer den verificerede udgivelse. Panelet behøver ikke netværks-ADB. Start under **Indstillinger**, **Enheder & tjenester**, **Tilføj integration**, **Panel Assistant**, **Installér via USB på denne computer**. Du skal bruge en Chromium-baseret browser. Se [Installér via USB](/da/install/install-over-usb/).
+Hvis Panel Assistant siger, at panelet stadig kører den gamle app, skal du [udskifte den først](/da/home-assistant/repairs/#old-app-needs-090). Hvis installationen stopper undervejs, kan du se [Fejlfinding](/da/manage/troubleshooting/#a-network-install-stopped-partway).
 
-Begge installationsprogrammer kan også anmode om en kompatibel, verificeret opdatering af browsermotoren på understøttede paneler. Hvis opdateringen ikke kan gennemføres, kan du stadig konfigurere og parre panelet. Se [Klargør panelet](/da/install/prepare-a-panel/) for at komme videre.
+Derefter skal du [forbinde panelet](/da/home-assistant/connect-a-panel/) for at bruge dets hardware i Home Assistant.
 
-## Sådan beskytter installationsprogrammet panelet
+<a id="what-setup-changes"></a>
 
-Begge metoder tjekker panelet, før de ændrer noget. Ved installation over netværket tilknyttes et panel med den eksisterende app uden geninstallation. Ved installation via USB overskrives en anden eksisterende installation ikke. Hvis netop det valgte build allerede er installeret, gøres konfigurationen af det build færdig. USB-installationsprogrammet kan fortsætte fra gemt status for samme panel og udgivelse, hvis dets tjek lykkes. Se [Opdateringer og gendannelse](/da/manage/updates-and-recovery/) for sikkerhedskopiering før en appopdatering.
+## Hvad opsætningen ændrer
 
-## Det ændrer installationen
+<a id="on-the-panel"></a>
 
 ### På panelet
 
-Panel Assistant foretager kun disse ændringer, når du starter en installation eller opdatering, eller når du bekræfter den opgave under Reparationer, der afslutter den. Home Assistants rutinetjek, en ny forbindelse eller en genstart foretager ikke ændringerne igen, medmindre det er nødvendigt for at afslutte en installation, du har startet. Hvis du ændrer en indstilling tilbage på panelet, bliver den derfor, som du satte den, indtil næste opdatering. Tilgængelighedstjenesten og netværksfejlfinding på paneler med root-adgang er undtagelserne og er beskrevet nedenfor.
+Panel Assistant foretager kun ændringer under en installation eller opdatering, eller når du bekræfter en opgave under Reparationer for at afslutte den. Fra version 1.1 kan opdateringer ske [automatisk](/da/manage/updates-and-recovery/#automatic-updates).
 
-- **Startskærm.** Appen bliver panelets startskærm, og hver installation eller opdatering vælger den igen.
-- **Tilladelser.** Kamera og mikrofon, hvis panelet har dem, notifikationer fra Android 13 og ret til at ændre systemindstillinger, vise indhold oven på andre apps, installere egne opdateringer og ændre beskyttede indstillinger. En tilladelse, du har slået fra, forbliver slået fra.
-- **Netværksfejlfinding.** Panel Assistant opdaterer appen via netværksfejlfinding (ADB på port 5555). En ny installation via USB forsøger at slå funktionen til. Om netværksfejlfinding forbliver slået til efter en genstart, afhænger af panelets firmware, og hvordan funktionen blev aktiveret. Fra panelappens version 1.0.5 lader et panel med root-adgang netværksfejlfinding stå, som firmwaren har indstillet den. Slår du panelets egen indstilling **Keep ADB off** (Hold ADB slået fra) til, lukkes porten, når panelet opretter forbindelse til Home Assistant. Porten holdes lukket, fordi Panel Assistant bruger appens egen forbindelse. Indstillingen er som standard slået fra.
-- **Enhedsadministrator.** Efter opsætningen kan Panel Assistant give panelappen tilladelse til at låse skærmen. Appen har kun brug for tilladelsen, hvis panelet kan bruge Androids skærmlås til at slukke skærmen, også hvis det kun er en reserveløsning.
-- **Tilgængelighedstjeneste.** Den slås til ved installationen og igen, hver gang appen starter. Appen bruger den til at:
+Hvis du ændrer en indstilling tilbage, forbliver den sådan indtil næste opdatering. Tilgængelighedstjenesten og netværksfejlfinding på paneler med root-adgang er undtagelserne og er beskrevet nedenfor.
+
+- **Startskærm.** Ved hver installation eller opdatering bliver appen panelets startskærm, medmindre du har valgt en anden app til betjeningspanelet.
+- **Tilladelser.** En tilladelse, du har slået fra, forbliver slået fra. Appen får:
+  - adgang til kamera og mikrofon, hvis panelet har dem. [Kamerastreamen](/da/reference/security/#what-the-panel-opens) er som standard slået fra
+  - tilladelse til at vise notifikationer på Android 13 eller nyere
+  - ret til at ændre systemindstillinger, vise indhold oven på andre apps, installere egne opdateringer og ændre beskyttede indstillinger
+- **Stemmeassistent.** På mange paneler med mikrofon er den slået til fra starten og lytter efter et aktiveringsord. Slå [**Stemmeassistent**](/da/manage/voice-assistant/#turn-it-on) fra på kortet **Stemme** på panelets side **Konfigurér** for at stoppe den.
+- **Netværksfejlfinding.** Panel Assistant opdaterer appen via ADB på port 5555, og en ny installation via USB forsøger at slå netværksfejlfinding til. På nogle paneler forbliver den ikke slået til efter en genstart.
+  - Fra panelappens version 1.0.5 lader et panel med root-adgang netværksfejlfinding stå, som firmwaren har indstillet den.
+  - På understøttede paneler med root-adgang kan du aktivere **Hold ADB slået fra** i panelets egne indstillinger. Det lukker porten, mens panelet er forbundet til Home Assistant. Panel Assistant bruger så appens egen forbindelse.
+- **Enhedsadministrator.** På paneler, hvor Androids skærmlås kan slukke skærmen, kan appen få tilladelse til at låse den.
+- **Tilgængelighedstjeneste.** Appen slår den til ved hver start og som regel inden for få sekunder, hvis du slår den fra. Appen bruger den til at:
   - sende tryk på fysiske knapper til Home Assistant
   - vise Tilbage og Seneste apps på paneler uden navigationsknapper
-  - tage skærmbilleder (fra Android 11) og udføre tryk fra panelsiden på paneler uden root-adgang
+  - tage skærmbilleder (på Android 11 eller nyere) og udføre tryk fra panelsiden på paneler uden root-adgang
   - vælge sig selv, når Android spørger, hvilken app der skal bruges som startskærm
   - trykke på Installér, når Android beder om bekræftelse af appens egen opdatering
-  - lukke Metas anmodning om overlejring ved opstart og angive enhedsnavnet på et Meta Portal
-- **Browsermotor.** På paneler, der har brug for det, kan en installation eller opdatering opdatere Androids WebView, som viser dit betjeningspanel, som beskrevet ovenfor.
+  - lukke Metas anmodning om overlejring ved opstart og angive enhedsnavnet på en Meta Portal
+- **Browsermotor.** På understøttede paneler, der har brug for det, kan Androids WebView, som viser dit betjeningspanel, blive opdateret. Hvis det mislykkes, kan du [stadig gøre opsætningen færdig](/da/install/prepare-a-panel/#2-the-system-webview-is-current).
 - **Skærm- og tekststørrelse.** Indstilles én gang på de modeller, der har brug for det.
-- **Meta Portal.** Metas pauseskærm slås fra, og Metas kontrolcenter holder op med at vise sin strygebjælke oven på andre apps. Androids pakkekontrol slås fra, så appen kan opdatere sig selv. Det sidste ændrer en sikkerhedsindstilling. Portal kontrollerer derefter ikke, om nye apps er signeret af Meta, før de installeres.
+- **Skærmtimeout.** Indstilles til den længste tid ved første start. Hvis du vil undgå det, skal du slå **Undgå dæmpning ved inaktivitet** fra i appens indstillinger.
+- **Opstartslyd.** På et panel med root-adgang slås ringe- og notifikationslyden fra ved første start. Hvis du vil undgå det, skal du deaktivere **Slå opstartslyden fra**.
+- **Meta Portal.**
+  - Metas pauseskærm slås fra.
+  - Metas kontrolcenter viser ikke længere bjælken til opadgående strøg oven på andre apps.
+  - Panel Assistant forsøger at slå Androids pakkekontrol fra, så appen kan opdatere sig selv. Hvis det lykkes, holder Portal op med at kontrollere, om nye apps er signeret af Meta, før de installeres.
 - **Shelly Wall Display.** Shellys startapp holder op med at vise sin hjørneoverlejring oven på andre apps.
 
-To ting sker automatisk. Når et panel med root-adgang er genstartet, starter Home Assistant appens root-hjælper igen, hvis den er stoppet. Hjælperen tager sig af netværksfejlfinding. Hver gang et Shelly Wall Display opretter forbindelse igen, tjekker Home Assistant panelet via netværksfejlfinding. Hvis Shellys firmware har stoppet appen, trykker den én gang på Hjem for at åbne den igen.
+Home Assistant gør også følgende automatisk:
 
-Ved første start slår appen ringe- og notifikationslyden fra, så opstartslyden forsvinder. Den sætter også Androids skærmtimeout til den længste tid, så firmwaren ikke dæmper skærmen. Du kan slå begge ændringer fra i appens indstillinger.
+- Når et panel med root-adgang er genstartet, starter Home Assistant appens root-hjælper igen, hvis den er stoppet.
+- Hvis Shellys firmware stopper appen på et Wall Display X2i, åbner Home Assistant den igen ved at trykke på Hjem via netværksfejlfinding.
 
-Hvis du vil fortryde installationens ændringer, skal du vælge **Fjern fra dette panel** i Panel Assistants indstillinger for panelet. Handlingen gendanner startskærmen, skærm- og tekststørrelsen og de producentindstillinger, der blev ændret. Netværksfejlfinding og den opdaterede browsermotor forbliver som de er.
+Læs [Før du fjerner ha-paneld](/da/manage/removal-risks/), før du fortryder opsætningen. Når du fjerner appen, slettes både appen og dens indstillinger. På nogle paneler kan du derefter ikke længere åbne Androids indstillinger.
+
+Åbn derefter panelets menu **Konfigurér** i Home Assistant, og vælg **Fjern fra dette panel**. Panel Assistant forsøger at gendanne startskærmen, skærm- og tekststørrelsen og de producentindstillinger, der blev ændret.
+
+Når du fjerner appen, slås netværksfejlfinding ikke fra, og den opdaterede browsermotor bevares.
+
+<a id="on-your-network-and-online"></a>
 
 ### På netværket og internettet
 
-- **Enheder, der annoncerer netværksfejlfinding.** Enhver Android-enhed, der annoncerer funktionen, vises som et panel, du kan installere på.
-- **Paneler, som andre apps kender.** Paneler, der allerede er kendt af Fully Kiosk, Shelly, ESPHome eller Companion-appen, søges som udgangspunkt kun frem, når du åbner Tilføj panel. Her tjekkes kort portene til netværksfejlfinding og panelappen.
-  - I Panel Assistant 1.1 kan du også slå _Søg efter dem, når Home Assistant er startet_ til (i sidebjælken, **Alle paneler**, **Indstillinger**, under _Paneler, som andre apps kender_; slået fra som standard). Så udfører Panel Assistant samme tjek én gang i baggrunden:
-    - tidligst 15 minutter efter Home Assistant er startet, og kun når der er ledig kapacitet. Hvis systemet stadig har travlt en time senere, springes tjekket over indtil næste start af Home Assistant
-    - fire enheder ad gangen og højst syv sekunder pr. enhed
-    - uden at kontakte adresser, du allerede har tilføjet
-    - hvert fundet panel bliver vist under Fundet, og tjekket stopper, hvis Home Assistant stopper, eller du slår indstillingen fra
-- **På internettet.** USB-installationssiden indlæses fra install.panel-assistant.io. Hver sjette time tjekker Home Assistant panel-assistant.io for nye udgivelser af panelappen, eller GitHub, hvis listen ikke er tilgængelig. WebView-opdateringer hentes fra panel-assistant.io.
-
-## Efter installationen
-
-Panelet vises som en enhed med statussensor og diagnostik og vises også på siden Panel Assistant i sidebjælken. Gør derefter konfigurationen færdig i panelets egen guide, hvor du giver panelet et navn og vælger dets betjeningspanel. Indtil konfigurationen er færdig, vises en QR-kode og knappen **Konfigurér** på panelets egen skærm, så du også kan afslutte fra en telefon eller på selve panelet. Hvis du senere vil skifte betjeningspanel, skal du åbne panelets enhedsside i Home Assistant og vælge **Besøg**. Åbner du panelets adresse direkte, skal du bruge den HTTP-port, panelet oplyser. Standardporten er 8888.
-
-Fortsæt med [Forbind et panel](/da/home-assistant/connect-a-panel/).
+- **Enheder, der annoncerer sig selv.** Enhver Android-enhed, der annoncerer netværksfejlfinding, vises som et panel, du kan tilføje. Det samme gælder ethvert Shelly Wall Display, der annoncerer sig selv.
+- **Paneler, som andre apps kender.** Når du åbner Tilføj panel, søger Panel Assistant efter paneler, som Fully Kiosk, Shelly, ESPHome eller Companion-appen kender. Den tjekker kort deres porte til netværksfejlfinding og panelappen.
+- **Tjek i baggrunden.** Fra version 1.1 kan det samme tjek også køre én gang, efter at Home Assistant er startet. Det er slået fra, medmindre du slår det til. De paneler, det finder, vises under Fundet.
+  - Åbn **Alle paneler**, **Indstillinger** i sidebjælken for at slå det til. Under _Paneler, som andre apps kender_ skal du slå _Søg efter dem, når Home Assistant er startet_ til.
+- **På internettet.**
+  - USB-installationssiden indlæses fra install.panel-assistant.io.
+  - Hver sjette time søger Home Assistant efter nye versioner af panelappen på panel-assistant.io eller, hvis det mislykkes, på GitHub.
+  - WebView-opdateringer hentes fra panel-assistant.io.

@@ -1,69 +1,90 @@
 ---
 title: Lisää paneeli
 description: Paneelin lisääminen Home Assistantista verkon tai USB-kaapelin kautta.
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-Paneeli lisätään Home Assistantissa ilman komentoriviä. Voit käyttää kahta asennustapaa, ja kummankin jälkeen paneeli näkyy laitteena.
+Oletko vaihtamassa rikkoutunutta paneelia? Lue ensin [Vaihda rikkoutunut paneeli](/fi/manage/replace-a-panel/).
 
-Käy kummassakin tapauksessa ensin läpi ohje [Valmistele paneeli](/fi/install/prepare-a-panel/).
+[Valmistele paneeli](/fi/install/prepare-a-panel/) ensin. Jos Sonoff NSPanel Pro on uusi, avaa myös paneelin sisäinen eWeLink-sovellus vähintään kerran.
 
-Jos Sonoff NSPanel Pro on uusi, avaa paneelin sisäinen eWeLink-sovellus vähintään kerran ennen kuin käynnistät kummankaan asennusohjelman.
+Jos paneeli on vielä paketissa tai valmistajan ohjelmisto hankaloittaa verkkoyhteyttä, [asenna USB:n kautta](/fi/install/install-over-usb/).
+
+<a id="over-the-network"></a>
 
 ## Verkon kautta
 
-Tämä asennustapa sopii paneelille, joka on jo verkossasi. Avaa **Asetukset** ja **Laitteet ja palvelut**, lisää **Panel Assistant** ja anna paneelin osoite. Integraatio tarkistaa, mitä paneelissa on. Se pyytää tarvittaessa hyväksymään virheenkorjauspyynnön paneelin omalla näytöllä ja vahvistamaan asennuksen. Sitten se asentaa ja käynnistää paneelisovelluksen ja luo laitteen vasta tämän jälkeen. Jos sovellus on jo käynnissä paneelissa, integraatio ottaa sen käyttöön suoraan, mikä on nopeampaa.
+1. Avaa Home Assistantissa **Asetukset**, **Laitteet ja palvelut** ja lisää **Panel Assistant**.
+2. Anna paneelin osoite. Löydät sen reitittimen yhdistettyjen laitteiden luettelosta.
+3. Jos paneeli pyytää lupaa virheenkorjaukseen, valitse **Salli aina tästä tietokoneesta** ja napauta **Salli**.
+4. Vahvista asennus Home Assistantissa.
+5. Viimeistele ohjattu käyttöönotto paneelin näytöllä tai skannaa sen QR-koodi ja viimeistele käyttöönotto puhelimella. Anna paneelille nimi ja valitse sen kojelauta.
 
-## USB:n kautta
+Home Assistant lisää sitten paneelin laitteeksi.
 
-Tämä asennustapa sopii vielä paketissa olevalle paneelille tai paneelille, jonka valmistajan ohjelmisto hankaloittaa verkkoyhteyttä. Kytke paneeli kannettavaan tietokoneeseen ja asenna selaimessa USB-kaapelin kautta. Selain pysyy yhteydessä Home Assistantiin, joka toimittaa varmennetun julkaisun. Paneeli ei tarvitse verkko-ADB:tä. Avaa **Asetukset**, **Laitteet ja palvelut** ja **Lisää integraatio**. Valitse **Panel Assistant** ja **Asenna tämän tietokoneen USB-yhteydellä (Install using USB on this computer)**. Tarvitset Chromium-pohjaisen selaimen. Katso [Asenna USB:n kautta](/fi/install/install-over-usb/).
+Jos Panel Assistant ilmoittaa, että paneelissa on yhä käytössä vanha sovellus, [vaihda se ensin](/fi/home-assistant/repairs/#old-app-needs-090). Jos asennus keskeytyy, katso [Vianmääritys](/fi/manage/troubleshooting/#a-network-install-stopped-partway).
 
-Kumpikin asennusohjelma voi pyytää tuetuille paneeleille varmennetun ja yhteensopivan selainmoottoripäivityksen. Jos päivitys ei valmistu, voit silti tehdä käyttöönoton ja pariliitoksen. Katso palautusohjeet sivulta [Valmistele paneeli](/fi/install/prepare-a-panel/).
+Seuraavaksi [yhdistä paneeli](/fi/home-assistant/connect-a-panel/), jotta voit käyttää sen laitteistoa Home Assistantissa.
 
-## Mitä asennusohjelma suojaa
-
-Kumpikin asennustapa tarkistaa paneelin ennen muutoksia. Verkkoasennus ottaa jo asennetun sovelluksen käyttöön asentamatta sitä uudelleen. USB-asennus ei korvaa eri asennusta. Jos täsmälleen valittu koontiversio on jo asennettu, USB-asennus viimeistelee sen käyttöönoton. USB-asennusohjelma voi jatkaa saman paneelin ja julkaisun tallennetusta etenemiskohdasta, jos tarkistukset onnistuvat. Katso ennen sovelluspäivitystä otettavista varmuuskopioista [Päivitykset ja palautus](/fi/manage/updates-and-recovery/).
+<a id="what-setup-changes"></a>
 
 ## Mitä käyttöönotto muuttaa
 
+<a id="on-the-panel"></a>
+
 ### Paneelissa
 
-Panel Assistant tekee nämä muutokset vain käynnistämäsi asennuksen tai päivityksen aikana tai kun vahvistat niiden viimeistelyn Korjaukset-näkymässä. Home Assistantin säännöllinen paneelin tarkistus, yhteyden muodostaminen uudelleen tai uudelleenkäynnistys ei toista muutoksia muuten kuin käynnistämäsi asennuksen viimeistelemiseksi. Jos palautat asetuksen paneelissa entiselleen, se pysyy valitsemassasi tilassa seuraavaan päivitykseen asti. Poikkeukset ovat esteettömyyspalvelu ja rootattujen paneelien verkkovirheenkorjaus, jotka kuvataan alla.
+Panel Assistant tekee muutoksia vain asennuksen tai päivityksen aikana tai kun vahvistat niiden viimeistelyyn tarvittavan korjauksen. Versiosta 1.1 lähtien päivitykset voivat olla [automaattisia](/fi/manage/updates-and-recovery/#automatic-updates).
 
-- **Aloitusnäyttö.** Sovelluksesta tulee paneelin aloitusnäyttö. Se asetetaan aloitusnäytöksi uudelleen jokaisessa asennuksessa ja päivityksessä.
-- **Käyttöoikeudet.** Kamera ja mikrofoni, jos paneelissa on ne, sekä ilmoitukset Android 13:ssa ja uudemmissa. Lisäksi sovellus saa muuttaa järjestelmäasetuksia, näkyä muiden sovellusten päällä, asentaa omat päivityksensä ja muuttaa suojattuja asetuksia. Jos olet poistanut käyttöoikeuden, se pysyy pois käytöstä.
-- **Verkkovirheenkorjaus.** Panel Assistant päivittää sovelluksen verkkovirheenkorjauksen kautta (ADB portissa 5555). Uusi USB-asennus yrittää ottaa sen käyttöön. Se, pysyykö verkkovirheenkorjaus käytössä uudelleenkäynnistyksen jälkeen, riippuu paneelin laiteohjelmistosta ja siitä, miten verkkovirheenkorjaus otettiin käyttöön. Paneelisovelluksen versiosta 1.0.5 lähtien verkkovirheenkorjaus säilyy rootatussa paneelissa laiteohjelmiston määrittämässä tilassa. Paneelin asetus **Pidä ADB poissa käytöstä (Keep ADB off)** on oletuksena pois käytöstä. Jos otat sen käyttöön, portti sulkeutuu, kun paneeli muodostaa yhteyden Home Assistantiin, ja pysyy suljettuna, koska Panel Assistant käyttää sovelluksen omaa yhteyttä.
-- **Laitteen järjestelmänvalvoja.** Käyttöönoton jälkeen Panel Assistant voi antaa paneelisovellukselle luvan lukita näytön. Sovellus tarvitsee luvan vain, jos paneeli voi sammuttaa näytön Androidin näytön lukituksella, vaikka vain varakeinona.
-- **Esteettömyyspalvelu.** Palvelu otetaan käyttöön ja kytketään takaisin päälle aina, kun sovellus käynnistyy. Sovellus käyttää sitä seuraaviin tarkoituksiin:
+Jos palautat asetuksen entiselleen, se pysyy valitsemassasi tilassa seuraavaan päivitykseen asti. Poikkeukset ovat esteettömyyspalvelu ja rootattujen paneelien verkkovirheenkorjaus, jotka kuvataan alla.
+
+- **Aloitusnäyttö.** Jokainen asennus tai päivitys asettaa sovelluksen paneelin aloitusnäytöksi, ellet ole valinnut toista kojelautasovellusta.
+- **Käyttöoikeudet.** Jos olet poistanut käyttöoikeuden, se pysyy pois käytöstä. Sovellus saa seuraavat oikeudet:
+  - kameran ja mikrofonin käyttö, jos ne ovat paneelissa. [Kameran suoratoisto](/fi/reference/security/#what-the-panel-opens) on oletuksena pois käytöstä
+  - ilmoitusten näyttäminen Android 13:ssa ja uudemmissa
+  - järjestelmäasetusten muuttaminen, sovelluksen näyttäminen muiden sovellusten päällä, omien päivitysten asentaminen ja suojattujen asetusten muuttaminen
+- **Puheavustaja.** Monissa mikrofonilla varustetuissa paneeleissa puheavustaja on aluksi käytössä ja kuuntelee herätesanaa. Voit poistaa sen käytöstä paneelin **Määritä**-sivun **Puhe**-kortin kohdasta [**Puheavustaja**](/fi/manage/voice-assistant/#turn-it-on).
+- **Verkkovirheenkorjaus.** Panel Assistant päivittää sovelluksen ADB:n kautta portissa 5555. Uusi USB-asennus yrittää ottaa verkkovirheenkorjauksen käyttöön. Joissakin paneeleissa se ei pysy käytössä uudelleenkäynnistyksen jälkeen.
+  - Paneelisovelluksen versiosta 1.0.5 lähtien verkkovirheenkorjaus säilyy rootatussa paneelissa laiteohjelmiston määrittämässä tilassa.
+  - Tuetuissa rootatuissa paneeleissa voit ottaa paneelin omissa asetuksissa käyttöön asetuksen **Pidä ADB poissa käytöstä**. Se sulkee portin siksi aikaa, kun paneeli on yhteydessä Home Assistantiin. Panel Assistant käyttää silloin sovelluksen omaa yhteyttä.
+- **Laitteen järjestelmänvalvoja.** Jos Androidin näytön lukitus voi sammuttaa näytön, sovellus voi saada luvan lukita sen.
+- **Esteettömyyspalvelu.** Sovellus ottaa palvelun käyttöön jokaisella käynnistyskerralla ja yleensä muutamassa sekunnissa, jos poistat sen käytöstä. Sovellus käyttää sitä seuraaviin tarkoituksiin:
   - fyysisten painikkeiden painallusten välittämiseen Home Assistantiin
   - Takaisin- ja Viimeaikaiset sovellukset -toimintojen näyttämiseen paneeleissa, joissa ei ole navigointipainikkeita
-  - kuvakaappausten ottamiseen (Android 11 ja uudemmat) ja paneelisivulta lähetettyjen napautusten suorittamiseen paneeleissa, joissa ei ole root-oikeuksia
+  - kuvakaappausten ottamiseen (Android 11:ssä ja uudemmissa) ja napautusten tekemiseen paneelisivulta käsin paneeleissa, joissa ei ole root-oikeuksia
   - itsensä valitsemiseen, kun Android kysyy, mikä sovellus toimii aloitusnäyttönä
-  - Asenna (Install) -painikkeen painamiseen, kun Android pyytää vahvistamaan sovelluksen oman päivityksen
-  - Metan peittokuvapyynnön sulkemiseen käynnistyksessä ja laitteen nimen asettamiseen Meta Portalissa
-- **Selainmoottori.** Paneeleissa, joissa päivitystä tarvitaan, asennus tai päivitys voi päivittää Androidin WebView’n eli kojelaudan piirtävän moottorin, kuten edellä kuvataan.
+  - Asenna-painikkeen painamiseen, kun Android pyytää vahvistamaan sovelluksen oman päivityksen
+  - Metan muiden sovellusten päällä näyttämistä koskevan lupapyynnön sulkemiseen käynnistyksessä ja laitteen nimen asettamiseen Meta Portalissa
+- **Selainmoottori.** Tuetuissa paneeleissa voidaan tarvittaessa päivittää Androidin WebView, joka piirtää kojelaudan. Jos päivitys epäonnistuu, voit [silti viimeistellä käyttöönoton](/fi/install/prepare-a-panel/#2-the-system-webview-is-current).
 - **Näytön ja tekstin koko.** Koko määritetään kerran malleissa, joissa sitä tarvitaan.
-- **Meta Portal.** Metan näytönsäästäjä poistetaan käytöstä. Metan ohjauskeskus lakkaa piirtämästä ylöspäin pyyhkäistävää palkkia muiden sovellusten päälle. Androidin pakettien tarkistus poistetaan käytöstä, jotta sovellus voi päivittää itsensä. Viimeinen muutos vaikuttaa tietoturvaan: Portal ei enää ennen uusien sovellusten asentamista tarkista, että Meta on allekirjoittanut ne.
+- **Näytön aikakatkaisu.** Aikakatkaisu asetetaan pisimmäksi mahdolliseksi ensimmäisellä käynnistyskerralla. Voit estää tämän poistamalla **Estä näytön himmeneminen käyttämättömänä** -asetuksen käytöstä sovelluksen asetuksissa.
+- **Käynnistysääni.** Rootatussa paneelissa sovellus mykistää soitto- ja ilmoitusäänet ensimmäisellä käynnistyskerralla. Voit estää tämän poistamalla käytöstä asetuksen **Mykistä käynnistysääni**.
+- **Meta Portal.**
+  - Metan näytönsäästäjä poistetaan käytöstä.
+  - Metan ohjauskeskus lakkaa piirtämästä ylöspäin pyyhkäistävää palkkia muiden sovellusten päälle.
+  - Panel Assistant yrittää poistaa Androidin pakettien tarkistuksen käytöstä, jotta sovellus voi päivittää itsensä. Jos tämä onnistuu, Portal ei enää tarkista ennen uusien sovellusten asentamista, onko Meta allekirjoittanut ne.
 - **Shelly Wall Display.** Shellyn käynnistin lakkaa piirtämästä kulmaan tulevaa peittokuvaa muiden sovellusten päälle.
 
-Kaksi toimintoa tapahtuu automaattisesti. Kun rootattu paneeli käynnistyy uudelleen, Home Assistant käynnistää sovelluksen root-apuohjelman uudelleen, jos se on pysähtynyt. Apuohjelma huolehtii verkkovirheenkorjauksesta. Aina kun Shelly Wall Display muodostaa yhteyden uudelleen, Home Assistant tarkistaa paneelin verkkovirheenkorjauksen kautta. Jos Shellyn laiteohjelmisto on pysäyttänyt sovelluksen, Home Assistant palauttaa sen painamalla Koti-painiketta kerran.
+Home Assistant tekee myös seuraavat toimet itsenäisesti:
 
-Ensimmäisellä käynnistyskerralla sovellus myös mykistää soitto- ja ilmoitusäänet, mikä hiljentää käynnistysäänen. Se asettaa Androidin näytön aikakatkaisun pisimmäksi mahdolliseksi, jotta laiteohjelmisto ei himmennä näyttöä. Molemmat toiminnot voi poistaa käytöstä sovelluksen asetuksista.
+- Kun rootattu paneeli käynnistyy uudelleen, Home Assistant käynnistää sovelluksen root-apuohjelman uudelleen, jos se on pysähtynyt.
+- Jos Shellyn laiteohjelmisto pysäyttää sovelluksen Wall Display X2i:ssä, Home Assistant avaa sen uudelleen painamalla Koti-painiketta verkkovirheenkorjauksen kautta.
 
-Voit perua käyttöönoton valitsemalla Panel Assistantin paneelikohtaisista asetuksista **Poista tältä paneelilta (Remove from this panel)**. Toiminto palauttaa aloitusnäytön, näytön ja tekstin koon sekä valmistajan asetukset, joita se muutti. Verkkovirheenkorjaus ja päivitetty selainmoottori säilyvät ennallaan.
+Ennen kuin perut käyttöönoton, lue [Ennen kuin poistat ha-paneld:n](/fi/manage/removal-risks/). Poisto hävittää sovelluksen ja sen asetukset. Joissakin paneeleissa Androidin asetuksiin ei enää pääse poiston jälkeen.
+
+Avaa sitten Home Assistantissa paneelin **Määritä**-valikko ja valitse **Poista tältä paneelilta**. Toiminto yrittää palauttaa aloitusnäytön, näytön ja tekstin koon sekä valmistajan asetukset, joita se muutti.
+
+Verkkovirheenkorjaus ei kytkeydy pois käytöstä poiston yhteydessä, ja päivitetty selainmoottori säilyy.
+
+<a id="on-your-network-and-online"></a>
 
 ### Lähiverkossa ja internetissä
 
-- **Verkkovirheenkorjauksesta ilmoittavat laitteet.** Jokainen siitä ilmoittava Android-laite näkyy paneelina, johon voi asentaa sovelluksen.
-- **Muiden sovellusten tuntemat paneelit.** Kun avaat toiminnon Lisää paneeli (Add panel), Panel Assistant etsii Fully Kioskin, Shellyn, ESPHomen tai Companion-sovelluksen jo tuntemia paneeleita tarkistamalla lyhyesti niiden verkkovirheenkorjaus- ja sovellusportit. Muulloin niitä ei etsitä tällä toiminnolla.
-  - Panel Assistant 1.1:ssä voit myös ottaa käyttöön asetuksen _Etsi paneeleita Home Assistantin käynnistyttyä (Look for them after Home Assistant starts)_. Löydät sen sivupalkista kohdasta **Kaikki paneelit (All panels)**, **Asetukset (Settings)**, _Muiden sovellusten tuntemat paneelit (Panels other apps know)_. Asetus on oletuksena pois käytöstä. Jos otat sen käyttöön, Panel Assistant tekee saman tarkistuksen kerran taustalla:
-    - aikaisintaan 15 minuuttia Home Assistantin käynnistymisen jälkeen ja vasta kun se ei ole enää varattu. Jos se pysyy sen jälkeen varattuna tunnin, tarkistus ohitetaan seuraavaan Home Assistantin käynnistykseen asti
-    - neljä laitetta kerrallaan, enintään seitsemän sekuntia laitetta kohti
-    - ottamatta yhteyttä osoitteeseen, jonka olet jo lisännyt
-    - näyttäen löydetyt paneelit kohdassa Löydetyt (Discovered) ja pysähtyen, kun Home Assistant sammuu tai poistat asetuksen käytöstä
-- **Internetissä.** USB-asennusohjelman sivu ladataan osoitteesta install.panel-assistant.io. Home Assistant tarkistaa kuuden tunnin välein uudet paneelisovelluksen julkaisut osoitteesta panel-assistant.io tai GitHubista, jos julkaisuluetteloa ei saada. WebView-päivitykset ladataan osoitteesta panel-assistant.io.
-
-## Asennuksen jälkeen
-
-Paneeli näkyy Home Assistantissa laitteena, jolla on tila-anturi ja vianmääritystiedot. Se näkyy myös sivupalkin Panel Assistant -sivulla. Viimeistele paneelin oma ohjattu käyttöönotto, jossa annat paneelille nimen ja valitset kojelaudan. Paneelin omalla näytöllä näkyy QR-koodi ja **Ota käyttöön (Set up)** -painike, kunnes käyttöönotto on valmis. Voit siis viimeistellä sen myös puhelimella tai itse paneelissa. Voit vaihtaa kojelautaa myöhemmin avaamalla paneelin laitesivun Home Assistantissa ja valitsemalla **Avaa (Visit)**. Jos avaat paneelin osoitteen suoraan, käytä sen ilmoittamaa HTTP-porttia. Oletusportti on 8888.
-
-Jatka ohjeesta [Yhdistä paneeli](/fi/home-assistant/connect-a-panel/).
+- **Itsestään ilmoittavat laitteet.** Jokaista verkkovirheenkorjauksesta ilmoittavaa Android-laitetta ehdotetaan paneeliksi. Sama koskee jokaista itsestään ilmoittavaa Shelly Wall Display -laitetta.
+- **Muiden sovellusten tuntemat paneelit.** Kun avaat Lisää paneeli -toiminnon, Panel Assistant etsii Fully Kioskin, Shellyn, ESPHomen tai Companion-sovelluksen tuntemia paneeleita. Se tarkistaa lyhyesti niiden verkkovirheenkorjaus- ja sovellusportit.
+- **Taustatarkistus.** Versiosta 1.1 lähtien sama tarkistus voidaan tehdä myös kerran Home Assistantin käynnistyttyä. Tarkistus on pois käytöstä, ellet ota sitä käyttöön. Löydetyt paneelit näkyvät kohdassa Löydetyt.
+  - Jos haluat ottaa tarkistuksen käyttöön, avaa sivupalkista **Kaikki paneelit** ja sitten **Asetukset**. Ota kohdassa _Muiden sovellusten tuntemat paneelit_ käyttöön asetus _Etsi paneeleita Home Assistantin käynnistyttyä_.
+- **Internetissä.**
+  - USB-asennusohjelman sivu ladataan osoitteesta install.panel-assistant.io.
+  - Home Assistant tarkistaa kuuden tunnin välein uudet sovellusjulkaisut osoitteesta panel-assistant.io tai GitHubista, jos tarkistus epäonnistuu.
+  - WebView-päivitykset ladataan osoitteesta panel-assistant.io.
