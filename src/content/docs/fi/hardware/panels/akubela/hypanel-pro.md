@@ -10,8 +10,15 @@ sold_as:
     name: PG71
     note: HyPanel Pro -malliperhe
 evidence: [documented]
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-HyPanel Pro (PG71) on 8 tuuman Android-seinäpaneeli. Alkuperäisissä PG71-versioissa on 5 MP:n kamera, jossa on yksityisyyssuljin. Verkkovirralla toimivassa PG71-R2-EU:ssa on kaksi relettä. PG71-PoE-EU tukee virransyöttöä Ethernetin kautta sekä RS485:tä. Akubelan uudemmissa PG71N-versioissa ei ole kameraa. [Akubela HyPanel Pron tekniset tiedot](https://www.akubela.com/parameter?id=ks71-param).
+Panel Assistantin asennusta ja integraatiota ei ole varmennettu tällä paneelilla. [Akubelan ohjeessa](https://knowledge.akuvox.com/docs/install-third-party-app-on-akubela-panels) kerrotaan, miten kolmansien osapuolten sovelluksia (APK-tiedostoja) voi asentaa paneelin verkkoportaalin kautta laiteohjelmistoversiosta 71.1.30.63 alkaen.
 
-Akubelan ohjeen mukaan kolmannen osapuolen APK-paketteja voi asentaa paneelin verkkoportaalin kautta laiteohjelmistoversiosta 71.1.30.63 alkaen. Panel Assistantin asennusta ja integraatiota ei ole varmennettu. [Akubelan APK-asennusohje](https://knowledge.akuvox.com/docs/install-third-party-app-on-akubela-panels).
+8 tuuman Android-paneelissa on kaksi **mikrofonia** ja **kaiutin** ([tekniset tiedot PDF-muodossa](https://shop.cie-group.com/files/akubela-hypanel-pro-datasheet-en.pdf)). Puhetoimintoja ei ole testattu.
+
+[Akubelan teknisten tietojen](https://www.akubela.com/parameter?id=ks71-param) mukaan:
+
+- **Kamera:** Alkuperäisissä PG71-versioissa on 5 MP:n kamera, jossa on yksityisyyssuljin. Uudemmissa PG71N-versioissa ei ole kameraa.
+- **PG71-R2-EU:** Verkkovirta, kaksi relettä.
+- **PG71-PoE-EU:** Tukee virransyöttöä Ethernetin kautta (PoE) sekä RS485:tä.

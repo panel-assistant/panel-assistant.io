@@ -4,44 +4,36 @@ description: Răsfoiți versiunile de firmware Sonoff, Shelly și Meta Portal in
 sidebar:
   label: Prezentare generală
   order: 0
-sourceCommit: d065bdd77558dea8c6c28cb09dddd98e83118cf7
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-Producătorii de panouri de perete publică foarte puține informații despre firmware. Adresele de descărcare nu sunt listate public, se schimbă fără notificare și dispar când apare o versiune nouă, iar notele de lansare lipsesc adesea. Indexul firmware consemnează ce s-a găsit, astfel încât o versiune cunoscută să poată fi în continuare localizată, verificată și, dacă a fost arhivată, recuperată după ce producătorul o elimină.
+[Căutați firmware-ul după model și versiune](/ro/hardware/firmware/builds/). Dacă linkul producătorului nu mai funcționează, folosiți copia arhivată, dacă apare în index. Înainte de a schimba firmware-ul oricărui panou, citiți [Copierea de rezervă și restaurarea firmware-ului](/ro/hardware/guides/firmware-backup-and-restore/).
 
-<span id="what-the-index-records"></span>
+:::danger[Shelly Wall Display: păstrați firmware-ul 2.8.5 sau o versiune anterioară]
+**Nu actualizați încă modelele X2i, XL, X1i, U1 sau D1 la firmware-ul 2.8.6 sau 2.8.7.** În ambele versiuni, ecranul de pornire propriu al Shelly îl înlocuiește pe cel ales de dvs. de fiecare dată când pornește sau când se schimbă aplicația pentru ecranul de pornire. Nu puteți anula niciuna dintre cele două actualizări din meniul Setări al Shelly, deoarece versiunea 2.8.6 a eliminat opțiunea **Dezinstalați toate actualizările**.
 
-## Ce consemnează indexul
-
-Indexul consemnează modelul, versiunea, adresa de descărcare și dimensiunea fiecărui obiect firmware, împreună cu verificările disponibilității și capturile Wayback, acolo unde au fost înregistrate. [Răsfoiți toate versiunile indexate după model și versiune](/ro/hardware/firmware/builds/). [Fișierele cu date sursă](https://github.com/panel-assistant/panel-assistant.io/tree/main/tools/firmware-index) combină datele cataloagelor Sonoff și Shelly cu metadate ale pachetelor Meta Portal verificate manual. Monitorul zilnic al adreselor furnizează istoricul disponibilității pentru Sonoff și Shelly.
-
-:::note
-Indexul enumeră numai versiunile care au fost găsite. Absența unei intrări nu stabilește dacă producătorul a lansat versiunea respectivă.
+Modelele originale Wall Display și X2 (Gen 1, `WallDisplay`) nu au această problemă cu ecranul de pornire. Consultați [avertismentul privind firmware-ul Shelly](/ro/hardware/panels/shelly/#current-firmware-and-compatibility).
 :::
 
-<span id="firmware-by-vendor"></span>
+<a id="firmware-by-vendor"></a>
 
 ## Firmware după producător
 
-:::danger[Shelly Wall Display: păstrează firmware-ul 2.8.5 sau o versiune anterioară]
-**Nu actualiza modelele moderne Shelly Wall Display (X2i, XL, X1i, U1 sau D1) la firmware-ul 2.8.6 ori 2.8.7 până la confirmarea compatibilității acestor versiuni.** Pe modelele WallDisplayV2, firmware-ul 2.8.6 elimină excepția în funcție de model de la blocarea impusă prin rolul Device Owner și adaugă un mecanism de supraveghere pentru `ACTION_PREFERRED_ACTIVITY_CHANGED`. Ori de câte ori rulează activitatea principală Stargate sau se schimbă aplicația HOME, mecanismul impune din nou, necondiționat, lansatorul Stargate al Shelly ca aplicație HOME preferată permanent (Gen 1 `WallDisplay` compilează un stub `DeviceAdminBridge` fără efect și omite `ShellyDeviceAdminReceiver` și `PreferredActivityReceiver`, deci nu impune această blocare HOME). Firmware-ul 2.8.6 elimină și opțiunea **Uninstall all updates**. Firmware-ul 2.8.7 păstrează această blocare. Vezi [avertismentul privind firmware-ul Shelly Wall Display](/ro/hardware/panels/shelly/#current-firmware-and-compatibility).
-:::
+- **Sonoff NSPanel Pro:** [adresele de descărcare, calea de actualizare și pașii pentru rescrierea firmware-ului](/ro/hardware/firmware/nspanel-pro/). Indexul versiunilor listează separat modelele 86P și 120P.
+- **Shelly Wall Display:** [alegerea și instalarea unei versiuni](/ro/hardware/panels/shelly/#firmware-ota-mechanism). Indexul versiunilor arată ce fișiere de actualizare folosește fiecare model documentat.
+- **Meta Portal:** [versiunile pentru fiecare model](/ro/hardware/panels/meta/#firmware), cu copii arhivate ale fișierelor oferite de producător.
+- **Smatek S9E:** [cele două versiuni ale producătorului pe care le-am analizat](/ro/hardware/panels/smatek/s9e/#firmware-versions). Linkurile originale de descărcare nu mai funcționează.
 
-- [Sonoff NSPanel Pro](/ro/hardware/firmware/nspanel-pro/): structura adreselor CDN CoolKit, verificarea unei adrese, calea de actualizare și procedura de rescriere verificată pe hardware. Versiunile pentru [86P și 120P](/ro/hardware/firmware/builds/) sunt enumerate separat.
-- Shelly Wall Display: canalele OTA, punctele de acces pentru actualizări și formatul fișierelor sunt descrise pe [pagina familiei Shelly Wall Display](/ro/hardware/panels/shelly/#firmware-ota-mechanism). [Indexul versiunilor](/ro/hardware/firmware/builds/) asociază canalele OTA comune fiecărui model documentat.
-- [Meta Portal](/ro/hardware/panels/meta/): [indexul versiunilor](/ro/hardware/firmware/builds/) enumeră metadate ale pachetelor verificate manual și linkuri către descărcările arhivate ale producătorului.
-- Smatek S9E: cele două imagini de firmware din fabrică analizate și diferențele dintre ele sunt descrise pe pagina [Smatek S9E](/ro/hardware/panels/smatek/s9e/#firmware-versions).
+Dacă panoul dvs. nu este încă documentat, [trimiteți-ne o copie a firmware-ului său](/ro/hardware/firmware/submit/) pentru a ne ajuta să adăugăm suport pentru el.
 
-Înainte de a schimba firmware-ul oricărui panou, citiți [Copierea de rezervă și restaurarea firmware-ului](/ro/hardware/guides/firmware-backup-and-restore/).
+Indexul enumeră numai versiunile găsite, așa că o versiune care lipsește din index poate totuși să existe. Includerea unei versiuni în index nu înseamnă că am evaluat-o.
 
-Pentru a ajuta la adăugarea compatibilității cu un panou care nu este încă acoperit, urmează ghidul [Trimite o copie a firmware-ului](/ro/hardware/firmware/submit/) ca să colectezi prin ADB o copie în mod doar pentru citire, cu identificatorii mascați, și să o trimiți.
-
-<span id="firmware-updates-and-capabilities"></span>
+<a id="firmware-updates-and-capabilities"></a>
 
 ## Actualizări de firmware și funcționalități
 
-Evaluările Panel Assistant pentru noi familii de panouri și versiuni de firmware ale producătorilor iau în considerare atât corecțiile de securitate, cât și accesul util proprietarului, inclusiv posibilele [căi bazate pe CVE-2026-43499](/ro/hardware/guides/root-access/#potential-routes-on-other-firmware). O descărcare indexată nu dovedește că versiunea a fost evaluată.
+O actualizare poate remedia o vulnerabilitate de securitate și, în același timp, poate bloca accesul necesar unor funcții Panel Assistant. Înainte de actualizare, verificați modelul exact și versiunea exactă de firmware pe [pagina panoului](/ro/hardware/#panels). Dacă amânați actualizarea, nu beneficiați nici de corecțiile de securitate incluse, așa că puneți în balanță aceste corecții și accesul pe care l-ați pierde.
 
-Când se verifică faptul că o actualizare închide accesul care oferă funcționalități utile Panel Assistant, îndrumările modelului ar trebui să numească versiunile exacte care funcționează și cele afectate, funcționalitatea pierdută, consecințele de securitate ale păstrării versiunii mai vechi și calea de recuperare disponibilă. Amânarea acelei actualizări poate fi apoi recomandată dacă avantajul funcționalității justifică compromisul de securitate pentru configurația respectivă. Aceasta nu este o recomandare de a păstra nediferențiat firmware vulnerabil sau de a reveni la o versiune mai veche pe un panou.
+Recomandarea de a amâna o anumită actualizare nu înseamnă că vă recomandăm să reveniți la o versiune anterioară sau să păstrați orice versiune veche de firmware.
 
-Înainte de a decide, verificați modelul și versiunea exacte în raport cu acele îndrumări. O corecție în Linux upstream nu dovedește că un producător a inclus-o; o versiune de nucleu neschimbată nu dovedește că lipsește. Fără dovezi verificate pentru versiunea exactă, considerați necunoscute atât păstrarea funcționalităților, cât și starea vulnerabilităților.
+Dacă pagina panoului nu acoperă versiunea dvs. de firmware, considerați că nu se știe nici ce acces ați pierde, nici dacă vulnerabilitatea a fost remediată. [Versiunea nucleului](/ro/hardware/guides/root-access/#potential-routes-on-other-firmware) nu indică singură dacă o vulnerabilitate a fost remediată.

@@ -1,61 +1,87 @@
 ---
 title: Shelly Wall Display XL
-description: Caractéristiques matérielles du Shelly Wall Display XL, un panneau RK3566 de 10.1 pouces sous Android 11, nom de code Blake.
+description: Caractéristiques matérielles du Shelly Wall Display XL, un panneau RK3566 de 10,1 pouces sous Android 11, nom de code Blake.
 vendor: Shelly
 model: Wall Display XL
 soc: RK3566
 android: '11'
-screen: 10.1 in
+screen: 10,1 pouces
 support: Non testé
 root: Non établi sur ce modèle
-webview: 'Non établi (la branche WallDisplayV2 ne contient aucun paquet WebView OTA)'
+webview_ships_with: 'Google WebView 131.0.6778.105 sur le micrologiciel du propriétaire'
+webview_can_reach: 'Non établi — le signataire de la version installée et la méthode de mise à jour restent à vérifier'
 released: '2025-09 (est.)'
-evidence: [firmware, documented, platform]
+evidence: [owners, firmware, documented, platform]
 sidebar:
   label: Wall Display XL
   order: 5
-sourceCommit: 2ef99e6f646c9c16596e51ebee3c239cce4ec471
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-:::danger[Rester sur la version 2.8.5 ou antérieure]
-**Ne mettez pas à jour votre Shelly Wall Display XL vers le micrologiciel 2.8.6 ou 2.8.7 tant que sa compatibilité n’a pas été vérifiée.** Le micrologiciel 2.8.6 supprime l’exception par modèle au verrouillage imposé par le propriétaire de l’appareil et ajoute un mécanisme de surveillance de `ACTION_PREFERRED_ACTIVITY_CHANGED`. Dès que l’activité principale de Stargate s’exécute ou que l’application HOME change, ce mécanisme rétablit systématiquement le lanceur Stargate de Shelly comme application HOME préférée persistante. Il en va de même dans la version 2.8.7. L’option **Désinstaller toutes les mises à jour** disparaît également. Voir [avertissement sur le micrologiciel de la gamme Shelly Wall Display](/fr/hardware/panels/shelly/#current-firmware-and-compatibility).
+:::danger[Conservez la version 2.8.5 du micrologiciel ou une version antérieure]
+**Pour l’instant, ne passez pas à la version 2.8.6 ou ultérieure du micrologiciel.** Les versions 2.8.6 et 2.8.7 remplacent l’écran d’accueil que vous avez choisi par celui de Shelly. Cela se produit chaque fois que l’application Shelly s’exécute ou que l’application d’accueil change.
+
+Vous ne pouvez pas annuler la mise à jour depuis le menu Paramètres de Shelly, car l’option **Désinstaller toutes les mises à jour** a disparu. Consultez l’[avertissement sur le micrologiciel](/fr/hardware/panels/shelly/#current-firmware-and-compatibility).
 :::
 
-:::note
-**Aucun exemplaire de ce modèle n’a été testé.** Consultez la [page de la famille Wall Display](/fr/hardware/panels/shelly/) pour les sources, le mécanisme OTA du micrologiciel, le modèle d’accès et les notes de sécurité communs à toute la gamme.
-:::
+<a id="install-panel-assistant"></a>
 
-Le Wall Display XL, nom de code du micrologiciel **Blake**, est un panneau de 10.1 pouces doté d’un Rockchip RK3566 (Cortex-A55), sous Android 11 : le modèle le plus grand et le plus performant de la [famille Shelly Wall Display](/fr/hardware/panels/shelly/). Il utilise la branche OTA moderne **WallDisplayV2** (arm64-v8a), comme les [X1i](/fr/hardware/panels/shelly/wall-display-x1i/), [X2i](/fr/hardware/panels/shelly/wall-display-x2i/), Maverick et Dayna, et dispose de l’AppStore intégré.
+## Installer Panel Assistant
 
-## Accès initial au débogage
+<a id="initial-debugging-access"></a>
 
-**ADB réseau sur le port TCP 5555 sans ordinateur : non établi sur ce modèle.** Le débogage USB initial et le déverrouillage par le menu du fabricant ne sont pas non plus vérifiés ici. La [procédure du X2i](/fr/hardware/panels/shelly/wall-display-x2i/#unlocking-developer-mode) n’est confirmée que sur le X2i ; un micrologiciel commun ne prouve pas qu’elle fonctionne ici. Demandez à Shelly la procédure pour votre modèle et votre micrologiciel. N’utilisez l’[installateur USB](/fr/install/install-over-usb/) qu’une fois le débogage USB et une connexion USB de données disponibles. Une compilation capable de root ne suffit pas à activer le débogage.
+### Accès initial au débogage
 
-## Également vendu sous les noms
+L’installation nécessite le débogage USB, mais aucune méthode d’activation n’est confirmée sur le XL. La possibilité d’utiliser ADB sur le réseau via le port TCP 5555 sans ordinateur n’est pas établie non plus.
 
-Shelly Wall Display XL, nom de code du micrologiciel Blake.
+1. Demandez à Shelly comment activer le débogage USB pour votre modèle et votre micrologiciel. La [procédure du X2i](/fr/hardware/panels/shelly/wall-display-x2i/#unlocking-developer-mode), un panneau Shelly plus petit, n’est confirmée que sur ce modèle.
+2. Une fois que le débogage USB fonctionne via une connexion USB permettant le transfert de données, utilisez l’[installateur USB](/fr/install/install-over-usb/).
 
-|                   |                                                                                                                                                                                                                                                                                                                                                                                                              |
-| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| SoC               | Rockchip **RK3566**, Cortex-A55                                                                                                                                                                                                                                                                                                                                                                              |
-| Écran             | 10.1 in                                                                                                                                                                                                                                                                                                                                                                                                      |
-| Android           | 11                                                                                                                                                                                                                                                                                                                                                                                                           |
-| ABI               | arm64-v8a                                                                                                                                                                                                                                                                                                                                                                                                    |
-| Capteurs          | Lumière ambiante documentée ; capteur de mouvement (officiel, technologie exacte non vérifiée) ; exposition par l’API Android non vérifiée                                                                                                                                                                                                                                                                   |
-| Relais            | 1 sortie                                                                                                                                                                                                                                                                                                                                                                                                     |
-| Root              | Non établi sur ce modèle ; l’OTA moderne ne déclare aucun type de compilation. Sur un [Wall Display X2i](/fr/hardware/panels/shelly/wall-display-x2i/) testé avec le micrologiciel d’usine 2.5.4, les options pour les développeurs et le débogage USB se déverrouillent depuis l’application Paramètres et adb se connecte ensuite, toujours sans root ; ce fonctionnement n’a pas été testé sur ce modèle. |
-| Commercialisation | Vers septembre 2025 (est.) ; Shelly a lancé le XL en Europe vers le 10 septembre 2025 ([article de lancement, Notebookcheck, septembre 2025](https://www.notebookcheck.net/Shelly-launches-new-Wall-Display-XL-smart-home-hub.1110802.0.html))                                                                                                                                                               |
+<a id="what-to-expect"></a>
 
-:::caution
-Le navigateur Home Assistant intégré au XL avait des problèmes de rendu et de mise en page avec le frontend Home Assistant 2025.12 et une préversion 2026.1 (suivis dans [home-assistant/frontend#28755](https://github.com/home-assistant/frontend/issues/28755) et `#28746` ; compatibilité Core dans [home-assistant/core#162665](https://github.com/home-assistant/core/issues/162665)). Une application utilisant le WebView système sur le même appareil affichait correctement les pages, ce qui montre que le problème était propre au WebView du navigateur intégré plutôt qu’au matériel.
-:::
+## À quoi s’attendre
 
-Depuis la version 1.0.1 de l’application du panneau, le XL bénéficie d’une première prise en charge propre de ses boutons et de sa proximité et partage les capacités Shelly observées sur le [X2i](/fr/hardware/panels/shelly/wall-display-x2i/) avec ce micrologiciel : extinction complète de l’écran sans root, et Retour et Accueil sans Applications récentes. Ses propres capteurs sont vérifiés sur le panneau au démarrage de Panel Assistant. Aucun XL n’a encore été confirmé : un retour de propriétaire est donc bienvenu ; voir [Ce que le X2i implique pour le reste de la gamme](/fr/hardware/panels/shelly/#what-the-x2i-means-for-the-rest-of-the-line).
+Sur le XL, personne n’a encore confirmé les actions des boutons, le réveil à l’approche ni la commutation du relais.
 
-L’export de diagnostic d’un XL liste aussi `/sys/class/strelay/relay1`. Dans Panel Assistant 1.1, le profil du XL propose son relais unique via ce fichier, avec une polarité inversée. L’écriture de `0` active le relais. Le relais apparaît uniquement si l’application du panneau peut lire et écrire le fichier sans root. Les bornes du relais sont inactives quand le panneau est alimenté par USB. La commutation du relais par ce fichier reste à confirmer sur un XL. La voie sans privilèges mesurée sur le X2i est propre à son matériel et à son micrologiciel.
+- **Boutons et réveil à l’approche :** l’application du panneau les prend en charge depuis la version 1.0.1. Ces fonctions nécessitent le [service d’accessibilité](/fr/install/installing-ha-paneld/#on-the-panel), que l’application active au démarrage.
+- **Relais (interrupteur intégré) :** nécessite la version 1.1 de l’application du panneau. L’application ne le propose que si elle peut lire et modifier le fichier du relais sans root. Le relais est inactif quand le panneau est alimenté par USB.
+- **Écran :** les [observations sur le X2i](/fr/hardware/panels/shelly/#what-the-x2i-means-for-the-rest-of-the-line) indiquent que l’écran peut s’éteindre complètement sans root et que les boutons Retour et Accueil sont disponibles, sans bouton Applications récentes. Ces points restent à vérifier sur un XL.
+- **Redémarrage :** la possibilité de redémarrer depuis Panel Assistant sans root ni utilitaire doté de privilèges élevés n’est pas établie.
+- **Navigateur Home Assistant intégré de Shelly :** il présentait des [problèmes d’affichage](https://github.com/home-assistant/frontend/issues/28755) avec la version 2025.12 de l’interface de Home Assistant et une préversion de la version 2026.1. Une application utilisant le WebView système affichait correctement les pages.
 
-Consultez la [page de la famille Wall Display](/fr/hardware/panels/shelly/) pour le raisonnement complet sur le modèle d’accès, les points de mise à jour OTA (branche `WallDisplayV2`) et l’historique des versions du micrologiciel.
+<a id="specifications"></a>
 
-## Source
+## Caractéristiques techniques
 
-[Shelly Wall Display XL — base de connaissances](https://kb.shelly.cloud/knowledge-base/shelly-wall-display-xl).
+[Base de connaissances Shelly](https://kb.shelly.cloud/knowledge-base/shelly-wall-display-xl)
+
+|                          |                                                                                                                                                  |
+| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| SoC                      | Rockchip **RK3566**, Cortex-A55                                                                                                                  |
+| Écran                    | 10,1 pouces, 1280×800                                                                                                                            |
+| Android                  | 11                                                                                                                                               |
+| ABI                      | arm64-v8a                                                                                                                                        |
+| WebView                  | Google WebView 131.0.6778.105 sur le micrologiciel signalé                                                                                       |
+| Branche du micrologiciel | **WallDisplayV2**, avec l’AppStore intégré                                                                                                       |
+| Audio                    | **Quatre microphones** et deux **haut-parleurs** de 2 W selon la documentation. Aucun test vocal consigné                                        |
+| Capteurs                 | Luminosité et proximité pour le réveil                                                                                                           |
+| Relais                   | 1 sortie                                                                                                                                         |
+| Root                     | Non établi                                                                                                                                       |
+| Commercialisation        | [Lancement en Europe vers le 10 septembre 2025](https://www.notebookcheck.net/Shelly-launches-new-Wall-Display-XL-smart-home-hub.1110802.0.html) |
+
+<a id="owner-reported-hardware"></a>
+
+## Matériel signalé par les propriétaires
+
+D’après les [diagnostics et captures d’événements d’entrée d’un propriétaire](https://github.com/panel-assistant/android/issues/165). Le panneau s’identifie sous le nom **Shelly Blake**.
+
+| Périphérique d’entrée | Événements signalés | Ce qui est établi                                                                   |
+| --------------------- | ------------------- | ----------------------------------------------------------------------------------- |
+| `adc-keys`            | `KEY_F1`–`KEY_F4`   | Quatre boutons en façade, de haut en bas                                            |
+| `rk805 pwrkey`        | `KEY_F10`           | Bouton d’alimentation de l’écran                                                    |
+| `gpio_keys`           | `KEY_F5`, `KEY_F6`  | Événements de mouvement. On suppose que F5 indique la proximité et F6 l’éloignement |
+
+- **Capteur de luminosité :** fournit des mesures sans autorisation.
+- **Capteur de proximité :** répertorié, aucune autorisation nécessaire. Les mesures étalonnées et le comportement au réveil restent à vérifier.
+- **Fichier des données brutes de proximité :** `/sys/class/st_psensor/psensor_value` était absent.
+- **Fichier du relais :** `/sys/class/strelay/relay1`, à logique inversée (`0` active le relais).

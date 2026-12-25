@@ -1,61 +1,87 @@
 ---
 title: Shelly Wall Display XL
-description: Datos de hardware del Shelly Wall Display XL, un panel RK3566 de 10.1 pulgadas con Android 11, nombre en clave Blake.
+description: Datos de hardware del Shelly Wall Display XL, un panel RK3566 de 10,1 pulgadas con Android 11 y nombre en clave Blake.
 vendor: Shelly
 model: Wall Display XL
 soc: RK3566
 android: '11'
-screen: 10.1 pulgadas
+screen: 10,1 pulgadas
 support: Sin probar
 root: No establecido en este modelo
-webview: 'No establecido (el canal WallDisplayV2 no incluye un paquete OTA de WebView)'
-released: '2025-09 (estimado)'
-evidence: [firmware, documented, platform]
+webview_ships_with: 'Google WebView 131.0.6778.105 en el firmware del propietario que envió el informe'
+webview_can_reach: 'No establecido — aún no se han verificado el firmante de la versión instalada ni la vía de actualización'
+released: '2025-09 (est.)'
+evidence: [owners, firmware, documented, platform]
 sidebar:
   label: Wall Display XL
   order: 5
-sourceCommit: 2ef99e6f646c9c16596e51ebee3c239cce4ec471
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
 :::danger[Mantén el firmware en la versión 2.8.5 o anterior]
-**No actualices tu Shelly Wall Display XL al firmware 2.8.6 o 2.8.7 hasta que se verifique su compatibilidad.** El firmware 2.8.6 elimina la excepción por modelo al bloqueo del propietario del dispositivo y añade un mecanismo de vigilancia de `ACTION_PREFERRED_ACTIVITY_CHANGED`. Cada vez que se ejecuta la actividad principal de Stargate o cambia la aplicación HOME, el mecanismo vuelve a fijar incondicionalmente el lanzador Stargate de Shelly como aplicación HOME preferida persistente. Lo mismo ocurre en el firmware 2.8.7. También desaparece la opción **Desinstalar todas las actualizaciones**. Consulta [aviso de firmware de la familia Shelly Wall Display](/es/hardware/panels/shelly/#firmware-actual-y-compatibilidad).
+**No actualices todavía al firmware 2.8.6 ni a versiones posteriores.** Las versiones 2.8.6 y 2.8.7 sustituyen la pantalla de inicio que elegiste por la de Shelly. Esto ocurre cada vez que se ejecuta la aplicación de Shelly o cambia la aplicación de inicio.
+
+No puedes deshacer la actualización desde el menú Ajustes de Shelly porque ha desaparecido la opción **Desinstalar todas las actualizaciones**. Consulta el [aviso sobre el firmware](/es/hardware/panels/shelly/#current-firmware-and-compatibility).
 :::
 
-:::note
-**No se ha probado ninguna unidad de este modelo.** Consulta la [página de la familia Wall Display](/es/hardware/panels/shelly/) para conocer las fuentes, el mecanismo OTA del firmware, el modelo de acceso y las notas de seguridad compartidas por toda la línea.
-:::
+<a id="install-panel-assistant"></a>
 
-El Wall Display XL, con nombre en clave de firmware **Blake**, es un panel de 10.1 pulgadas con Rockchip RK3566 (Cortex-A55) y Android 11: el modelo más grande y potente de la [familia Shelly Wall Display](/es/hardware/panels/shelly/). Utiliza el canal OTA moderno **WallDisplayV2** (arm64-v8a), junto con el [X1i](/es/hardware/panels/shelly/wall-display-x1i/), el [X2i](/es/hardware/panels/shelly/wall-display-x2i/), Maverick y Dayna, y tiene acceso a la AppStore integrada.
+## Instalar Panel Assistant
 
-## Acceso inicial de depuración
+<a id="initial-debugging-access"></a>
 
-**ADB por red en el puerto TCP 5555 sin ordenador: no establecido en este modelo.** La depuración USB inicial y el desbloqueo desde el menú del fabricante tampoco están verificados aquí. El [procedimiento del X2i](/es/hardware/panels/shelly/wall-display-x2i/#unlocking-developer-mode) solo está confirmado en el X2i; compartir firmware no demuestra que funcione aquí. Pide a Shelly el procedimiento para tu modelo y firmware. Utiliza el [instalador USB](/es/install/install-over-usb/) únicamente cuando estén disponibles la depuración USB y una conexión de datos USB. Una compilación con capacidad root no habilita por sí sola la depuración.
+### Acceso inicial a la depuración
 
-## También se vende como
+La instalación requiere depuración USB y aún no se ha confirmado cómo activarla en el XL. Tampoco se ha confirmado que se pueda usar ADB por red en el puerto TCP 5555 sin ordenador.
 
-Shelly Wall Display XL, nombre en clave del firmware Blake.
+1. Pregunta a Shelly cómo activar la depuración USB en tu modelo y versión de firmware. El [procedimiento del X2i](/es/hardware/panels/shelly/wall-display-x2i/#unlocking-developer-mode), un panel Shelly más pequeño, solo está confirmado en ese modelo.
+2. Cuando funcione la depuración USB mediante una conexión de datos USB, utiliza el [instalador USB](/es/install/install-over-usb/).
 
-|             |                                                                                                                                                                                                                                                                                                                                                                                             |
-| ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| SoC         | Rockchip **RK3566**, Cortex-A55                                                                                                                                                                                                                                                                                                                                                             |
-| Pantalla    | 10.1 pulgadas                                                                                                                                                                                                                                                                                                                                                                               |
-| Android     | 11                                                                                                                                                                                                                                                                                                                                                                                          |
-| ABI         | arm64-v8a                                                                                                                                                                                                                                                                                                                                                                                   |
-| Sensores    | Luz ambiental documentada; un sensor de movimiento (oficial, tecnología exacta sin verificar); exposición mediante la API de Android sin verificar                                                                                                                                                                                                                                          |
-| Relé        | 1 salida                                                                                                                                                                                                                                                                                                                                                                                    |
-| Root        | No establecido en este modelo; la OTA moderna no declara el tipo de compilación. En un [Wall Display X2i](/es/hardware/panels/shelly/wall-display-x2i/) probado con firmware de fábrica 2.5.4, las opciones para desarrolladores y la depuración USB se desbloquean desde la aplicación Ajustes y después adb se conecta, aún sin root; no se ha probado si ocurre lo mismo en este modelo. |
-| Lanzamiento | Hacia septiembre de 2025 (estimado); Shelly lanzó el XL en Europa alrededor del 10 de septiembre de 2025 ([noticia del lanzamiento, Notebookcheck, septiembre de 2025](https://www.notebookcheck.net/Shelly-launches-new-Wall-Display-XL-smart-home-hub.1110802.0.html))                                                                                                                    |
+<a id="what-to-expect"></a>
 
-:::caution
-El navegador de Home Assistant integrado en el XL tuvo problemas de renderizado y disposición con el frontend de Home Assistant 2025.12 y una versión preliminar de 2026.1 (registrados en [home-assistant/frontend#28755](https://github.com/home-assistant/frontend/issues/28755) y `#28746`; compatibilidad del núcleo en [home-assistant/core#162665](https://github.com/home-assistant/core/issues/162665)). Una aplicación que utilizaba el WebView del sistema en el mismo dispositivo renderizaba correctamente, lo que demuestra que el problema era específico del WebView del navegador integrado y no del hardware.
-:::
+## Qué puedes esperar
 
-Desde la app del panel 1.0.1 se incluye soporte inicial para los botones y la proximidad del XL, basado en entradas capturadas. El XL comparte las capacidades de Shelly observadas en el [X2i](/es/hardware/panels/shelly/wall-display-x2i/) con este firmware: apagado completo de pantalla sin root, y Atrás e Inicio sin Recientes. Sus propios sensores se comprueban en el panel al iniciarse Panel Assistant. Todavía no se ha confirmado ningún XL, por lo que agradecemos los informes de sus propietarios; consulta [Qué significa el X2i para el resto de la línea](/es/hardware/panels/shelly/#what-the-x2i-means-for-the-rest-of-the-line).
+Nadie ha confirmado todavía que las acciones de los botones, la activación por proximidad o la conmutación del relé funcionen en un XL.
 
-Un informe de diagnóstico de un propietario del XL registra `/sys/class/strelay/relay1`. En Panel Assistant 1.1, el perfil del XL ofrece control de su único relé mediante ese archivo, con polaridad invertida (escribir `0` lo activa). El relé solo aparece si la aplicación del panel puede leer y escribir el archivo sin root. Los terminales del relé no funcionan mientras el panel se alimenta por USB. Todavía no se ha confirmado en un XL que el archivo accione el relé. La ruta sin privilegios medida en el X2i es específica de su hardware y firmware.
+- **Botones y activación por proximidad:** la aplicación del panel admite estas funciones desde la versión 1.0.1. Requieren el [servicio de accesibilidad](/es/install/installing-ha-paneld/#on-the-panel), que la aplicación activa al iniciarse.
+- **Relé (el interruptor integrado):** requiere la versión 1.1 de la aplicación del panel. La aplicación solo ofrece esta función si puede leer y escribir el archivo del relé sin root. El relé no funciona mientras el panel se alimenta por USB.
+- **Pantalla:** en el [X2i se ha comprobado](/es/hardware/panels/shelly/#what-the-x2i-means-for-the-rest-of-the-line) que la pantalla se puede apagar por completo sin root y que hay botones Atrás e Inicio, pero no Recientes. Esto no se ha comprobado en un XL.
+- **Reinicio:** no se ha confirmado que se pueda reiniciar el panel desde Panel Assistant sin root ni una aplicación auxiliar con privilegios.
+- **Navegador integrado de Shelly para Home Assistant:** tuvo [problemas de visualización](https://github.com/home-assistant/frontend/issues/28755) con el frontend de Home Assistant 2025.12 y una versión preliminar de 2026.1. Una aplicación que utilizaba el WebView del sistema mostraba el contenido correctamente.
 
-Consulta la [página de la familia Wall Display](/es/hardware/panels/shelly/) para conocer el razonamiento completo sobre el modelo de acceso, los puntos de actualización OTA (canal `WallDisplayV2`) y el historial de versiones del firmware.
+<a id="specifications"></a>
 
-## Fuente
+## Especificaciones
 
-[Base de conocimientos del Shelly Wall Display XL](https://kb.shelly.cloud/knowledge-base/shelly-wall-display-xl).
+[Base de conocimientos de Shelly](https://kb.shelly.cloud/knowledge-base/shelly-wall-display-xl)
+
+|                   |                                                                                                                                                                 |
+| ----------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| SoC               | Rockchip **RK3566**, Cortex-A55                                                                                                                                 |
+| Pantalla          | 10,1 pulgadas, 1280×800                                                                                                                                         |
+| Android           | 11                                                                                                                                                              |
+| ABI               | arm64-v8a                                                                                                                                                       |
+| WebView           | Google WebView 131.0.6778.105 en el firmware indicado en el informe                                                                                             |
+| Canal de firmware | **WallDisplayV2**, con la AppStore integrada                                                                                                                    |
+| Audio             | La documentación indica **cuatro micrófonos** y dos **altavoces** de 2 W. No consta ninguna prueba de voz                                                       |
+| Sensores          | Luz y proximidad para la activación                                                                                                                             |
+| Relé              | 1 salida                                                                                                                                                        |
+| Root              | No establecido                                                                                                                                                  |
+| Lanzamiento       | [Lanzamiento en Europa alrededor del 10 de septiembre de 2025](https://www.notebookcheck.net/Shelly-launches-new-Wall-Display-XL-smart-home-hub.1110802.0.html) |
+
+<a id="owner-reported-hardware"></a>
+
+## Hardware según los propietarios
+
+Datos de [diagnósticos y capturas de eventos de entrada de un propietario](https://github.com/panel-assistant/android/issues/165). El panel se identifica como **Shelly Blake**.
+
+| Dispositivo de entrada | Eventos registrados | Qué se ha confirmado                                                 |
+| ---------------------- | ------------------- | -------------------------------------------------------------------- |
+| `adc-keys`             | `KEY_F1`–`KEY_F4`   | Cuatro botones frontales, de arriba abajo                            |
+| `rk805 pwrkey`         | `KEY_F10`           | Botón de encendido de la pantalla                                    |
+| `gpio_keys`            | `KEY_F5`, `KEY_F6`  | Eventos de movimiento. Se deduce que F5 indica cercanía y F6 lejanía |
+
+- **Sensor de luz:** proporciona lecturas sin necesidad de permisos.
+- **Sensor de proximidad:** aparece en la lista y no requiere permisos. No se han confirmado las lecturas calibradas ni el comportamiento de la activación por proximidad.
+- **Archivo de datos sin procesar del sensor de proximidad:** no se encontró `/sys/class/st_psensor/psensor_value`.
+- **Archivo del relé:** `/sys/class/strelay/relay1`, con lógica invertida (`0` lo activa).

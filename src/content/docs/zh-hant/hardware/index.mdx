@@ -1,18 +1,19 @@
 ---
 title: 面板硬體
-description: Android 面板的硬體資料與擁有者回報，並列出各型號的依據與安裝限制。
+description: 各款 Android 面板的硬體資料、擁有者回報與安裝限制。
 sidebar:
   label: 概覽
   order: 0
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
 import HardwareTable from '../../../../components/HardwareTable.astro';
 
-這些頁面記錄各款壁掛面板實際配備的硬體以及控制方式，包括 SoC、LED 控制、感測器、按鈕、NFC、Zigbee、繼電器，以及取得 adb 和 root 權限的方法。這些裝置幾乎沒有公開文件，因此資料來自實機（已取得 root 權限的裝置、可使用 `adb root` 的 `userdebug` 版本，或透過 adb 存取但未取得 root 權限的裝置）、回報者提供的診斷資料，以及韌體分析。各面板頁面會說明其資料依據。
+從[下表](#panels)開啟你的面板頁面。安裝前，請先確認韌體要求。
 
-準備好相容的面板後，Home Assistant 就能安裝、更新及修復應用程式。部分 [Sonoff NSPanel Pro](/zh-hant/hardware/panels/sonoff/#gaining-adb-and-root-access) 韌體會隱藏偵錯開關。經測試，[Tuya TPA10](/zh-hant/hardware/panels/tuya/tpa10/#webview-update-this-first) 的 `2.6.8-beta.33` 韌體隨附的 WebView 太舊，無法載入目前版本的 Home Assistant 儀表板，需要手動更新。請在各硬體頁面查閱韌體要求。[Echo Show 5 擁有者回報](/zh-hant/hardware/panels/amazon/echo-show-5-gen2/)只描述一台已執行 LineageOS 的裝置，未提供在 Fire OS 上安裝的方法。
-
-如果清單沒有列出你的面板，請先參閱[裝置設定檔](/zh-hant/reference/profiles/)。設定檔可描述面板硬體，無須編譯程式。若面板有攝影機，但「攝影機」卡片沒有提供該裝置，請參閱[社群設定檔](/zh-hant/reference/profiles/community/)，並將未驗證的硬體資料標明為未驗證。
+- **Sonoff NSPanel Pro：** 部分韌體會隱藏安裝時需要的 Android 偵錯開關。[開啟偵錯功能](/zh-hant/hardware/panels/sonoff/#gaining-adb-and-root-access)。
+- **Tuya TPA10：** 經測試，`2.6.8-beta.33` 韌體隨附的 WebView（Android 的瀏覽器引擎）太舊，無法載入目前版本的儀表板。[手動更新 WebView](/zh-hant/hardware/panels/tuya/tpa10/#webview-update-this-first)。
+- **表中沒有你的面板？** 只要[符合要求](/zh-hant/install/supported-panels/#every-other-android-panel)，就仍受支援。
 
 <a id="panels"></a>
 
@@ -20,88 +21,55 @@ import HardwareTable from '../../../../components/HardwareTable.astro';
 
 <HardwareTable />
 
-`support` 欄位使用以下分類：full（專案已在自己使用的裝置上驗證硬體設定檔）、preliminary（專案已檢查自己使用的裝置，設定檔仍屬實驗性質）、community-tested（擁有者在該型號上使用 Panel Assistant）、owner report only（只有一則針對所述組態的回報，未經專案驗證）、untested（內附設定檔符合或預期會符合該型號，但仍待實機測試），以及 research（韌體與文件分析）。
+`support` 欄位中的完整支援表示我們已在自己的裝置上驗證設定檔，初步支援表示我們已檢查自己的裝置，但設定檔仍屬實驗性質。其他類別包括社群已測試（擁有者在該型號上使用 Panel Assistant）和僅有擁有者回報（一位擁有者的設定，未經我們驗證）。其餘為尚未測試（尚待實機測試，只有部分型號內附設定檔）和研究中（分析韌體與文件）。
 
-:::tip
-修改已取得 root 權限的 Tuya TPA10 或 Electron WF1589T 韌體前，請閱讀[韌體備份與還原](/zh-hant/hardware/guides/firmware-backup-and-restore/)。這些 Rockchip 面板使用 `adb reboot loader` 和 `rkdeveloptool`，有別於 Android 常用的按鈕組合。該指南不適用於 Shelly 系列、未取得 root 權限的面板，或硬體特性尚未查明的裝置，也尚未記載可直接寫入的 Maskrom 復原程序。
+:::caution
+修改已取得 root 權限的 Tuya TPA10 或 Electron WF1589T 韌體前，請閱讀[韌體備份與還原](/zh-hant/hardware/guides/firmware-backup-and-restore/)。指南中的備份與還原步驟不適用於 Shelly 面板、未取得 root 權限的面板，或我們尚未查明特性的硬體。指南也沒有可直接使用的 Maskrom 模式復原步驟。
 :::
 
 <a id="known-locked--unsupported-stock-panels"></a>
 
 ## 已知原廠系統鎖定或不受支援的面板
 
-部分採用 Android 的壁掛面板和智慧顯示器搭載鎖定的原廠韌體，停用了開發人員選項和 ADB。Panel Assistant 需要標準 Android 偵錯存取權才能安裝，因此不支援這些裝置的原廠韌體，也不提供解鎖開機載入程式、刷寫韌體或取得更高權限的操作說明。[選擇面板](/zh-hant/install/supported-panels/)將需要由擁有者預先準備 Android 的面板列在獨立區段，與可直接在原廠韌體上安裝的面板分開。
+這些裝置的原廠韌體會封鎖 Android 偵錯功能，因此無法安裝 Panel Assistant。我們不提供解鎖或刷寫韌體的操作說明。這些裝置都只能執行 32 位元 `armeabi-v7a` 應用程式。
 
-- **[Aqara Panel Hub S1 Plus](/zh-hant/hardware/panels/aqara/panel-hub-s1-plus/)** (`lumi.switch.agl003` / `lumi.switch.acn034`): 開機載入程式已鎖定，搭載正式生產用 Android 10 `user` 組建 (`4.5.80_0016.0017`, `ro.secure=1`, `ro.adb.secure=1`, `ro.debuggable=0`, `persist.sys.usb.config=none`) `LumiSettings` 中沒有供使用者操作的開發人員選項或 ADB 開關；僅支援 32 位元 `armeabi-v7a`。頁面記錄了屬於擁有者自行準備裝置這一支援層級的硬體資料。
-- **[Amazon Echo Show 5 / 8 與 Echo Spot（MT8163）](/zh-hant/hardware/panels/amazon/echo-show-5-gen2/)**（`checkers`、`cronos`、`crown`、`rook`）：不支援原廠 Fire OS，僅支援 32 位元 `armeabi-v7a`。面向 1.1.0 及以上版本的 LineageOS 18.1 社群設定檔僅供匯入，新增 `ro.product.system.device` 與 LineageOS 建置識別資訊驗證，在無 root 情況下使用 `AccessibilityService`，預設以 `brightness-zero` 關閉螢幕（沒有 `bl_power`），提供僅有環境光感測器的 Echo Spot（`rook`）專用設定檔，並以唯讀方式處理攝影機遮蓋開關。先前的 1.0 `cronos` 草稿已使用 `brightness-zero`，當時尚未引入 LineageOS 識別資訊驗證和無 root 方案。
-- **[Lenovo ThinkSmart View](/zh-hant/hardware/panels/lenovo/thinksmart-view/)** (`CD-18781Y` / `starfire`): Lenovo 原廠韌體（Microsoft Teams 或 Zoom 版本）已鎖定且不受支援；僅支援 32 位元 `armeabi-v7a`（Android 8.1 上的 `com.android.webview` 最高支援 Chromium 138）。提供只能透過匯入使用的 LineageOS 15.1（Android 8.1）社群設定檔（適用於面板應用程式 1.1.0+ 的設定檔修訂版 `0.4.0` 加入 `ro.lineage.device=starfire` 檢查；連結的 `0.3.0` 草案尚無此檢查）。頁面記錄了屬於擁有者自行準備裝置這一支援層級的硬體資料。
+- **[Aqara Panel Hub S1 Plus](/zh-hant/hardware/panels/aqara/panel-hub-s1-plus/)**（`lumi.switch.agl003`、`lumi.switch.acn034`）：開機載入程式已鎖定，沒有偵錯開關。
+- **[Amazon Echo Show 5 / 8 與 Echo Spot（MT8163）](/zh-hant/hardware/panels/amazon/echo-show-5-gen2/)**（`checkers`、`cronos`、`crown`、`rook`）：不支援 Fire OS。社群設定檔僅供匯入，裝置必須已在執行 LineageOS 18.1。擁有者回報只涵蓋一台 Echo Show 5。
+- **[Lenovo ThinkSmart View](/zh-hant/hardware/panels/lenovo/thinksmart-view/)**（`CD-18781Y`、`starfire`）：社群設定檔僅供匯入，裝置必須已在執行 LineageOS 15.1（Android 8.1）。目前的設定檔版本需要面板應用程式 1.1，較舊的 `0.3.0` 草稿適用於 1.0。WebView 最高只能升級到 Chromium 138。
 
 <a id="guides-and-tools"></a>
 
 ## 指南與工具
 
-- [取得 adb 和 root 權限](/zh-hant/hardware/guides/root-access/)概述各種方式，並提供各型號的操作連結。
-- [更新系統 WebView](/zh-hant/hardware/guides/update-the-webview/)說明這些面板初次執行時最常見的故障，並列出各面板的原廠版本與已知可用的替代版本。
-- [韌體備份與還原](/zh-hant/hardware/guides/firmware-backup-and-restore/)說明如何透過網路備份分割區，以及在 Loader 模式下還原已取得 root 權限的 Rockchip 面板。
-- [韌體](/zh-hant/hardware/firmware/)收錄 Sonoff NSPanel Pro 的韌體索引與刷寫程序。
-- [第三方工具](/zh-hant/hardware/tools/)列出這些頁面所用的所有外部工具與各自的用途。
-
-<a id="method"></a>
-
-## 資料查證方式
-
-- **實際搭載的硬體。** 從 `/sys/bus/i2c/devices/*/name` 讀取已繫結的 I²C 裝置。Rockchip 板級支援套件編入數百個選用驅動程式，因此 `drivers/` 的清單會列出遠多於實際裝置的項目。請勿從 `…/drivers/` 讀取這項資訊。
-- **通訊介面。** 查看 `pm list features`（`nfc`、`consumerir`、`bluetooth`、`ethernet` 等）以及 `/dev` 下的裝置節點。
-- **Android 提供的感測器資訊。** 查看 `dumpsys sensorservice`。
-- **控制介面。** 查看 `/sys/class/leds`、`/dev` 和各 LED 節點的屬性。有些面板會提供自身資訊，例如 TPA10 的 `avsux_info` 和 `avsux_firmware`。
-
-歡迎提供更正或補充其他面板的資料。
-
-導覽列的 `Native` 模式可依設定檔啟用，與製造商無關。內附的 WF1589T 設定檔已宣告此模式，因為該韌體的 Android 導覽列已經過驗證。其他設定檔確認其系統導覽列後，也可以啟用同一模式。
+- [取得 adb 和 root 權限](/zh-hant/hardware/guides/root-access/)：說明如何取得文件所列各型號的存取權。
+- [更新系統 WebView](/zh-hant/hardware/guides/update-the-webview/)：適用於儀表板空白或顯示異常時。
+- [韌體](/zh-hant/hardware/firmware/)：包含 Shelly 更新警告。
+- [第三方工具](/zh-hant/hardware/tools/)
 
 <a id="performance-comparison"></a>
 
 ## 效能比較
 
-三款完整支援的面板各有不同的效能定位。**Sonoff NSPanel Pro (PX30)** 屬於入門級，**Tuya TPA10 (rk3566)** 屬於中階，**Electron WF1589T (rk3576)** 的效能最高。設計儀表板時首先要考量螢幕的形狀和長寬比，而 2 GB 面板的主要瓶頸是 RAM。數據來自面板應用程式自己的效能報告與裝置規格。
-
-<a id="specification-ladder"></a>
-
-### 規格比較
+以下三款面板皆獲完整支援，依速度由慢到快排列。
 
 |        | NSPanel Pro (PX30)               | TPA10 (rk3566)                                                     | WF1589T (rk3576)                                                                                                                |
 | ------ | -------------------------------- | ------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------- |
+| 等級   | 入門                             | 中階                                                               | 高階                                                                                                                            |
 | CPU    | 4× Cortex-A35，1.5 GHz           | 4× Cortex-A55，1.8 GHz                                             | 4× A72（2.1 GHz）加 4× A53（1.9 GHz）                                                                                           |
 | RAM    | 2 GB                             | 2 GB                                                               | 4 GB                                                                                                                            |
 | GPU    | Mali-G31                         | Mali-G52 (2EE)                                                     | Mali-G52 (MC3)                                                                                                                  |
-| 螢幕   | 480×480 **正方形**，約 4 吋      | 1920×1200，16:10，約 10.1 吋、226 ppi                              | 1920×1200，16:10，約 10.1 吋、226 ppi                                                                                           |
+| 螢幕   | 86P：480×480 **正方形**，約 4 吋 | 1920×1200，16:10，約 10.1 吋                                       | 1920×1200，16:10，約 10.1 吋                                                                                                    |
 | 更新率 | 60 Hz                            | 56 Hz                                                              | 60 Hz                                                                                                                           |
 | 版面   | 基準邏輯密度 160 dpi，480×480 dp | 基準邏輯密度 240 dpi，建議使用 212 dpi                             | 基準邏輯密度 160 dpi，1920×1200 dp，[調高密度](/zh-hant/hardware/panels/electron/wf1589t/#display-density-raise-it)前介面會很小 |
 | 攝影機 | 無                               | GC05A2，`Facing: Back`，透過 `OMX.rk.video_encoder.avc` 處理 H.264 | GC05A2，`Facing: Front`，透過 `c2.rk.avc.encoder` 處理 H.264                                                                    |
-| 等級   | 入門                             | 中階                                                               | 高階                                                                                                                            |
 
-<a id="live-snapshot"></a>
+<a id="choosing-a-dashboard-for-your-panel"></a>
 
-### 實際運作的測量值
+## 為面板選擇儀表板
 
-以下數據僅供參考，反映各面板在自身實際工作負載下的表現，並非受控的效能測試。
+- **螢幕：** 請依面板的版面大小（dp）和形狀設計儀表板，不要以像素數為準。NSPanel Pro 86P 適合使用單一窄欄，TPA10 則有足夠空間顯示多欄。
+- **NSPanel Pro 120P：** 配備 750×1334 的直向螢幕，也支援橫向顯示。
+- **2 GB 面板：** 卡片多、圖片大、歷程圖表涵蓋的時間長，或使用耗用資源的自訂卡片，都會造成儀表板重新載入及畫面卡頓。NSPanel Pro 的 CPU 是三者中最慢的，這款面板的儀表板尤其要儘量精簡。
+- **WF1589T：** 配備 4 GB RAM，大多能避免這些問題。
 
-|          | PX30（大多處於閒置）     | WF1589T（儀表板使用中）          |
-| -------- | ------------------------ | -------------------------------- |
-| CPU      | 9 %                      | 29 %                             |
-| 時脈     | 408 MHz（最高 1512 MHz） | 大核心 1608 MHz（最高 2112 MHz） |
-| 已用 RAM | 508 / 1960 MB            | 2265 / 3897 MB                   |
-| 溫度     | 49 °C                    | 63 °C                            |
-| 反應     | 順暢，主執行緒 3.6 %     | 順暢，主執行緒 25.9 %            |
-
-TPA10 的 CPU 表現介於兩者之間。
-
-<a id="practical-deployment"></a>
-
-## 實際部署
-
-- **螢幕的形狀和長寬比是設計時的首要考量。** NSPanel Pro 86P 的 480×480 正方形螢幕（原廠密度下為 480×480 dp）適合使用單一窄欄。NSPanel Pro 120P 配備 750×1334 的直向螢幕，也支援橫向顯示。TPA10 的 10.1 吋 1920×1200 螢幕有足夠空間顯示多欄儀表板。WF1589T 出廠時的基準邏輯密度偏低，因此調高密度前介面會很小。請根據面板以 dp 計算的可用版面和螢幕長寬比設計儀表板。單看像素數無法決定版面。Android 的基準邏輯 DPI 是版面設定，PPI 則是實際的像素密度。
-- **2 GB 面板（PX30、TPA10）的主要瓶頸是 RAM。** 儀表板的 WebView、Android 以及背景應用程式共用約 2 GB。卡片多、圖片大、含長時間範圍的歷程圖表，或使用耗用資源的自訂卡片的儀表板，會造成 WebView 重新載入及畫面卡頓。WF1589T 的 4 GB RAM 大幅減輕這項限制。
-- **NSPanel Pro 的 CPU 是三者中最慢的**（Cortex-A35），切換和動畫明顯慢於搭載 A55 或 A72 的裝置。這款面板的儀表板應儘量精簡。
-- **使用內建繪製引擎時，請先篩選 Home Assistant 的實體訂閱，再考慮簡化儀表板或更換面板。** 自動實體學習可避免無關的狀態傳到 WebView，面板與 Home Assistant 的一般連線會維持原樣。請參閱[效能調校](/zh-hant/manage/performance/)。
-- **面板應用程式會量測其餘的效能瓶頸。** 儀表板回應時間、非預期的重新載入、CPU 時脈與降頻情況、記憶體壓力、活動最頻繁的程序，以及 WebView 的繪製指標，有助於區分硬體限制、資源需求高的儀表板與資料量過大等原因。
+如果儀表板在內建繪製引擎中執行緩慢，請先[篩選儀表板的實體](/zh-hant/manage/performance/)。

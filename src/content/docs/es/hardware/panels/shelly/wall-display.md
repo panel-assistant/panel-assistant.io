@@ -8,46 +8,48 @@ android: '7.0'
 screen: 4 pulgadas, 480 × 480
 support: Investigación
 root: No establecido; compilación base userdebug, sin confirmar
-webview: 'com.google.android.webview 119.0.6045.194 mediante ZIP oficial'
-released: '2023-09 (estimado)'
+webview_ships_with: 'Versión de fábrica sin determinar'
+webview_can_reach: 'Chromium 119.0.6045.194 mediante el ZIP oficial de WebView de Shelly; última versión principal compatible con Android 7'
+released: '2023-09 (est.)'
 evidence: [firmware, documented]
 sidebar:
   label: Wall Display (original)
   order: 1
-sourceCommit: 2ef99e6f646c9c16596e51ebee3c239cce4ec471
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-:::note
-**Solo investigación: no se ha probado ninguna unidad de este modelo.** Consulta la [página de la familia Wall Display](/es/hardware/panels/shelly/) para conocer las fuentes, el mecanismo OTA del firmware, el modelo de acceso y las notas de seguridad compartidas por toda la línea.
-:::
+**No se puede instalar Panel Assistant en este modelo.** Usa Android 7.0 y la versión mínima requerida es Android 8.0. Con el firmware 2.3.0 o posterior, puedes seguir usando el [navegador para Home Assistant que incluye Shelly](/es/hardware/panels/shelly/#home-assistant-dashboards-on-the-vendor-firmware).
 
-:::caution
-**Viene con Android 7.0**, inferior a la versión mínima de Android compatible con Panel Assistant.
-:::
+No se ha probado ninguna unidad de este modelo. Encontrarás el firmware y las actualizaciones en la [página de la familia Wall Display](/es/hardware/panels/shelly/).
 
-El Wall Display original, con nombre en clave de firmware **Stargate**, es el modelo de entrada de la [familia Shelly Wall Display](/es/hardware/panels/shelly/): un panel de 4 pulgadas y 480×480 con MediaTek MT6580 y Android 7. Utiliza el canal OTA antiguo **WallDisplay** (armeabi-v7a), junto con el [X2](/es/hardware/panels/shelly/wall-display-x2/).
+<a id="initial-debugging-access"></a>
 
-## Acceso inicial de depuración
+## Acceso inicial para la depuración
 
-**ADB por red en el puerto TCP 5555 sin ordenador: no establecido en este modelo.** La depuración USB inicial y el desbloqueo desde el menú del fabricante tampoco están verificados aquí. El [procedimiento del X2i](/es/hardware/panels/shelly/wall-display-x2i/#unlocking-developer-mode) solo está confirmado en el X2i; compartir firmware no demuestra que funcione aquí. Pide a Shelly el procedimiento para tu modelo y firmware. Utiliza el [instalador USB](/es/install/install-over-usb/) únicamente cuando estén disponibles la depuración USB y una conexión de datos USB. Una compilación con capacidad root no habilita por sí sola la depuración.
+No se ha confirmado ningún método para activar la depuración USB en este modelo. Tampoco se ha confirmado si se puede usar ADB por red en el puerto TCP 5555 sin ordenador.
 
-## También se vende como
+El [procedimiento del X2i](/es/hardware/panels/shelly/wall-display-x2i/#unlocking-developer-mode) solo está confirmado en el X2i. Compartir firmware no demuestra que funcione aquí. Pide a Shelly el procedimiento para tu modelo y firmware.
 
-Shelly Wall Display, SAWD-0A1XX10EU1, nombre en clave del firmware Stargate, ID de dispositivo k400_mt6580_32_n.
+<a id="specification"></a>
 
-|             |                                                                                                                                                                                                                                                                                                                        |
-| ----------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| SoC         | MediaTek **MT6580**                                                                                                                                                                                                                                                                                                    |
-| Pantalla    | **480×480 cuadrada**, 4 pulgadas                                                                                                                                                                                                                                                                                       |
-| Android     | 7.0                                                                                                                                                                                                                                                                                                                    |
-| ABI         | armeabi-v7a                                                                                                                                                                                                                                                                                                            |
-| Sensores    | Temperatura, humedad y luz ambiental documentadas; exposición mediante la API de Android sin verificar                                                                                                                                                                                                                 |
-| Relé        | 1 salida                                                                                                                                                                                                                                                                                                               |
-| WebView     | No está en la OTA estándar; Shelly publica un ZIP independiente que instala `com.google.android.webview` **119.0.6045.194**                                                                                                                                                                                            |
-| Root        | No establecido en este modelo. La OTA declara una compilación base `userdebug` (`alps/full_k400_mt6580_32_n/...:7.0/.../userdebug/test-keys`), por lo que `adb root` podría funcionar **si** se consigue una conexión adb, aunque no se ha confirmado en una unidad.                                                   |
-| Lanzamiento | Hacia septiembre de 2023 (estimado); Shelly presentó por primera vez Wall Display en IFA Berlín en septiembre de 2023 ([noticia de los productos de Shelly en IFA Berlín 2023, Maison et Objet Domotique](https://www.maison-et-domotique.com/en/157856-shelly-11-new-products-in-wi-fi-bluetooth-and-zwave-ifa2023/)) |
+## Especificaciones
 
-Consulta la [página de la familia Wall Display](/es/hardware/panels/shelly/) para conocer el razonamiento completo sobre el modelo de acceso, los puntos de actualización OTA (canal `WallDisplay`) y el historial de versiones del firmware.
+|                               |                                                                                                                                                                                                                                               |
+| ----------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Modelo                        | SAWD-0A1XX10EU1                                                                                                                                                                                                                               |
+| Firmware                      | Nombre en clave **Stargate**, ID de dispositivo `k400_mt6580_32_n`, canal OTA antiguo **WallDisplay**, compartido con el [X2](/es/hardware/panels/shelly/wall-display-x2/)                                                                    |
+| SoC                           | MediaTek **MT6580**                                                                                                                                                                                                                           |
+| Pantalla                      | **Cuadrada de 480×480**, 4 pulgadas                                                                                                                                                                                                           |
+| Android                       | 7.0                                                                                                                                                                                                                                           |
+| ABI                           | armeabi-v7a                                                                                                                                                                                                                                   |
+| Audio                         | No se ha confirmado si tiene **micrófono** o **altavoz**                                                                                                                                                                                      |
+| Sensores                      | Temperatura, humedad y luz ambiental documentadas. No se ha verificado si la API de Android permite acceder a estos sensores                                                                                                                  |
+| Relé                          | 1 salida                                                                                                                                                                                                                                      |
+| WebView (motor del navegador) | No está en la OTA estándar. El [ZIP independiente de Shelly](/es/hardware/panels/shelly/#webview) instala `com.google.android.webview` **119.0.6045.194**, la versión más reciente para Android 7                                             |
+| Root (control total)          | No establecido. La OTA declara una compilación base `userdebug` (`alps/full_k400_mt6580_32_n/...:7.0/.../userdebug/test-keys`), por lo que `adb root` podría funcionar **si** adb consigue conectarse. No se ha confirmado en ninguna unidad. |
+| Lanzamiento                   | Septiembre de 2023 (estimado). Se presentó por primera vez en IFA Berlín ese mes ([Maison et Objet Domotique](https://www.maison-et-domotique.com/en/157856-shelly-11-new-products-in-wi-fi-bluetooth-and-zwave-ifa2023/))                    |
+
+<a id="source"></a>
 
 ## Fuente
 

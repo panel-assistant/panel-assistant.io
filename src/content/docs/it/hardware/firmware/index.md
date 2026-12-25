@@ -1,43 +1,39 @@
 ---
 title: Firmware
 description: Consulta le build firmware di Sonoff, Shelly e Meta Portal indicizzate per modello e versione, con la disponibilità registrata e i collegamenti agli archivi.
-sourceCommit: d065bdd77558dea8c6c28cb09dddd98e83118cf7
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 sidebar:
   label: Panoramica
   order: 0
 ---
 
-I produttori di pannelli a parete pubblicano pochissime informazioni sui loro firmware. Gli URL di download non sono elencati pubblicamente, cambiano senza preavviso e scompaiono quando esce una versione più recente. Spesso mancano anche le note di rilascio. L'indice dei firmware registra le build trovate, in modo da poter individuare e verificare una build nota e, se è stata archiviata, recuperarla dopo che il produttore l'ha rimossa.
+[Cerca una build del firmware per modello e versione](/it/hardware/firmware/builds/). Se il collegamento del produttore non funziona più, usa la copia archiviata, se presente nell’indice. Prima di modificare il firmware di un pannello, leggi [Backup e ripristino del firmware](/it/hardware/guides/firmware-backup-and-restore/).
 
-## Cosa registra l'indice
+:::danger[Shelly Wall Display: mantieni il firmware alla versione 2.8.5 o precedente]
+**Per ora non aggiornare i modelli X2i, XL, X1i, U1 o D1 al firmware 2.8.6 o 2.8.7.** In entrambe le versioni, la schermata Home di Shelly sostituisce quella che hai scelto ogni volta che si avvia o che cambia l’app Home. Non puoi annullare nessuno dei due aggiornamenti dal menu Impostazioni di Shelly, perché la versione 2.8.6 ha rimosso l’opzione **Disinstalla tutti gli aggiornamenti**.
 
-L’indice registra il modello, la versione, l’URL di download e le dimensioni di ogni file firmware, con le verifiche di disponibilità e le copie Wayback, quando registrate. [Consulta tutte le build indicizzate per modello e versione](/it/hardware/firmware/builds/). I [file di dati sorgente](https://github.com/panel-assistant/panel-assistant.io/tree/main/tools/firmware-index) combinano i dati dei cataloghi Sonoff e Shelly con i metadati dei pacchetti Meta Portal controllati manualmente. Il monitoraggio giornaliero degli URL fornisce la cronologia della disponibilità per Sonoff e Shelly.
-
-:::note
-L’indice elenca solo le build che sono state trovate. Una voce mancante non permette di stabilire se il produttore abbia rilasciato quella build.
+Il Wall Display originale e l’X2 (Gen 1, `WallDisplay`) non presentano questo problema con la schermata Home. Vedi l’[avviso sul firmware Shelly](/it/hardware/panels/shelly/#current-firmware-and-compatibility).
 :::
+
+<a id="firmware-by-vendor"></a>
 
 ## Firmware per produttore
 
-:::danger[Shelly Wall Display: mantieni il firmware alla versione 2.8.5 o precedente]
-**Non aggiornare i modelli Shelly Wall Display moderni (X2i, XL, X1i, U1 o D1) al firmware 2.8.6 o 2.8.7 finché non ne sarà verificata la compatibilità.** Sui modelli WallDisplayV2, il firmware 2.8.6 elimina l’eccezione per modello al blocco imposto dal proprietario del dispositivo e aggiunge un watchdog per `ACTION_PREFERRED_ACTIVITY_CHANGED` che imposta di nuovo incondizionatamente il launcher Stargate di Shelly come app HOME preferita permanente ogni volta che viene eseguita l’attività principale di Stargate o cambia l’app HOME (il `WallDisplay` Gen 1 compila uno stub `DeviceAdminBridge` no-op e omette `ShellyDeviceAdminReceiver` e `PreferredActivityReceiver`, quindi non applica questo blocco HOME); il firmware 2.8.6 rimuove anche l’opzione **Disinstalla tutti gli aggiornamenti**. Il firmware 2.8.7 mantiene lo stesso blocco. Vedi [avviso sul firmware della gamma Shelly Wall Display](/it/hardware/panels/shelly/#firmware-attuale-e-compatibilità).
-:::
+- **Sonoff NSPanel Pro:** [indirizzi di download, procedura di aggiornamento e passaggi per il flash](/it/hardware/firmware/nspanel-pro/). L’indice delle build elenca separatamente 86P e 120P.
+- **Shelly Wall Display:** [scelta e installazione di una build](/it/hardware/panels/shelly/#firmware-ota-mechanism). L’indice delle build indica quali file di aggiornamento usa ciascun modello documentato.
+- **Meta Portal:** [build per ciascun modello](/it/hardware/panels/meta/#firmware), con copie archiviate dei file scaricabili dal sito del produttore.
+- **Smatek S9E:** [le due versioni del produttore che abbiamo analizzato](/it/hardware/panels/smatek/s9e/#firmware-versions). I collegamenti originali per il download non funzionano più.
 
-- [Sonoff NSPanel Pro](/it/hardware/firmware/nspanel-pro/) descrive lo schema degli URL della CDN di CoolKit, come verificare un URL, la procedura di aggiornamento e quella di flash verificata sull'hardware. Le [build per 86P e 120P](/it/hardware/firmware/builds/) sono elencate separatamente.
-- La [pagina della famiglia Shelly Wall Display](/it/hardware/panels/shelly/#meccanismo-ota-del-firmware) descrive i canali OTA, gli endpoint di aggiornamento e il formato dei file. L'[indice delle build](/it/hardware/firmware/builds/) indica quali canali OTA condivisi corrispondono a ciascun modello documentato.
-- [Meta Portal](/it/hardware/panels/meta/): l’[indice delle build](/it/hardware/firmware/builds/) elenca i metadati dei pacchetti controllati manualmente e i collegamenti ai download del produttore archiviati.
-- La pagina [Smatek S9E](/it/hardware/panels/smatek/s9e/#versioni-firmware) descrive le due immagini del firmware originale analizzate e le loro differenze.
+Se il tuo pannello non è ancora documentato, [inviaci una copia del suo firmware](/it/hardware/firmware/submit/) per aiutarci ad aggiungere il supporto.
 
-Prima di modificare il firmware di un pannello, leggi [Backup e ripristino del firmware](/it/hardware/guides/firmware-backup-and-restore/).
+L’indice elenca solo le build che sono state trovate, quindi una build assente dall’indice potrebbe comunque esistere. La presenza di una build nell’indice non significa che l’abbiamo valutata.
 
-Per aiutare ad aggiungere il supporto per un pannello ancora non supportato, segui la guida [Inviare un dump del firmware](/it/hardware/firmware/submit/) per raccogliere via ADB e condividere un dump del firmware in sola lettura, con i dati sensibili oscurati.
-
-<span id="firmware-updates-and-capabilities"></span>
+<a id="firmware-updates-and-capabilities"></a>
 
 ## Aggiornamenti del firmware e funzionalità
 
-Nelle valutazioni delle nuove famiglie di pannelli e delle versioni firmware rilasciate dai produttori, Panel Assistant considera sia le correzioni di sicurezza sia le modalità di accesso utili ai proprietari, comprese le [possibili modalità di accesso tramite CVE-2026-43499](/it/hardware/guides/root-access/#possibili-percorsi-su-altri-firmware). La presenza di un download nell'indice, da sola, non dimostra che la build sia stata valutata.
+Un aggiornamento può correggere una falla di sicurezza e al tempo stesso bloccare un accesso necessario per alcune funzionalità di Panel Assistant. Prima di aggiornare, verifica il modello e la build esatti del tuo pannello [nella pagina dedicata](/it/hardware/#panels). Se rimandi un aggiornamento, rimandi anche le relative correzioni di sicurezza. Valuta quindi la loro importanza rispetto all’accesso che perderesti.
 
-Quando si verifica che un aggiornamento chiude un accesso che permette di usare funzionalità utili di Panel Assistant, la guida del modello dovrebbe indicare le build esatte su cui l'accesso funziona e quelle interessate, la funzionalità che si perde, la conseguenza per la sicurezza del mantenere la build precedente e la procedura di ripristino disponibile. Si può quindi consigliare di rimandare quello specifico aggiornamento se il vantaggio di conservare la funzionalità giustifica il compromesso sul piano della sicurezza per quella configurazione. La raccomandazione si limita a rimandare quello specifico aggiornamento ed esclude sia il mantenimento indiscriminato di firmware vulnerabili sia il ritorno a una versione precedente su un pannello.
+Consigliare di rimandare un aggiornamento non significa consigliare di tornare a una versione precedente o di mantenere tutte le vecchie versioni del firmware.
 
-Prima di decidere, verifica il modello e la build esatti del tuo pannello nella guida corrispondente. Un produttore può distribuire una build senza aver integrato una correzione apportata al codice sorgente di Linux. Può anche integrare una correzione senza cambiare la versione del kernel. In mancanza di riscontri verificati per la build in questione, considera sconosciuti sia il mantenimento delle funzionalità sia lo stato della vulnerabilità.
+Se la pagina del pannello non tratta la tua build, considera incerte sia la perdita di accesso sia la presenza della correzione di sicurezza. La [sola versione del kernel](/it/hardware/guides/root-access/#potential-routes-on-other-firmware) non indica se una falla è stata corretta.

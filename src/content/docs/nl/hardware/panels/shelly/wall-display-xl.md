@@ -1,61 +1,87 @@
 ---
 title: Shelly Wall Display XL
 description: Hardwaregegevens van de Shelly Wall Display XL, een 10,1-inch RK3566-paneel met Android 11, codenaam Blake.
-sourceCommit: 2ef99e6f646c9c16596e51ebee3c239cce4ec471
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 vendor: Shelly
 model: Wall Display XL
 soc: RK3566
 android: '11'
-screen: 10.1 in
+screen: 10,1 inch
 support: Niet getest
 root: Niet vastgesteld voor dit model
-webview: 'Niet vastgesteld (het WallDisplayV2-kanaal bevat geen OTA-WebView-pakket)'
-released: '2025-09 (schatting)'
-evidence: [firmware, documented, platform]
+webview_ships_with: 'Google WebView 131.0.6778.105 op de firmware van de melder'
+webview_can_reach: 'Niet vastgesteld — de ondertekenaar van de geïnstalleerde versie en de updatemethode zijn nog niet geverifieerd'
+released: '2025-09 (est.)'
+evidence: [owners, firmware, documented, platform]
 sidebar:
   label: Wall Display XL
   order: 5
 ---
 
 :::danger[Blijf op firmware 2.8.5 of eerder]
-**Werk je Shelly Wall Display XL pas bij naar firmware 2.8.6 of 2.8.7 als die versies zijn gekwalificeerd.** Firmware 2.8.6 verwijdert de uitzondering per model op de vergrendeling door de apparaateigenaar en voegt een `ACTION_PREFERRED_ACTIVITY_CHANGED`-watchdog toe. Telkens wanneer de hoofdactiviteit van Stargate wordt uitgevoerd of de HOME-app verandert, stelt de watchdog Shelly’s Stargate-launcher onvoorwaardelijk opnieuw in als permanente voorkeursapp voor HOME. Firmware 2.8.7 handhaaft deze vergrendeling. Firmware 2.8.6 verwijdert ook **Alle updates verwijderen**. Zie de [firmwarewaarschuwing voor deze productfamilie](/nl/hardware/panels/shelly/#huidige-firmware-en-compatibiliteit).
+**Werk de firmware nog niet bij naar 2.8.6 of hoger.** Versies 2.8.6 en 2.8.7 vervangen het door jou gekozen startscherm door dat van Shelly. Dit gebeurt telkens wanneer de app van Shelly wordt uitgevoerd of de startscherm-app verandert.
+
+Je kunt de update niet ongedaan maken via het menu Instellingen van Shelly, omdat de optie **Alle updates verwijderen** is verdwenen. Zie de [firmwarewaarschuwing](/nl/hardware/panels/shelly/#current-firmware-and-compatibility).
 :::
 
-:::note
-**Geen exemplaar van dit model is getest.** Zie de [Wall Display-familiepagina](/nl/hardware/panels/shelly/) voor broninformatie, het OTA-firmwaremechanisme, het toegangsmodel en beveiligingsnotities voor de hele reeks.
-:::
+<a id="install-panel-assistant"></a>
 
-De Wall Display XL, firmwarecodenaam **Blake**, is een 10,1-inch paneel met een Rockchip RK3566 (Cortex-A55) en Android 11: het grootste en krachtigste model in de [Shelly Wall Display-familie](/nl/hardware/panels/shelly/). Het gebruikt het moderne **WallDisplayV2** (arm64-v8a) OTA-kanaal, samen met de [X1i](/nl/hardware/panels/shelly/wall-display-x1i/), [X2i](/nl/hardware/panels/shelly/wall-display-x2i/), Maverick en Dayna, en heeft toegang tot de ingebouwde AppStore.
+## Panel Assistant installeren
 
-## Eerste toegang voor foutopsporing
+<a id="initial-debugging-access"></a>
 
-**Netwerk-ADB op TCP-poort 5555 zonder computer: niet vastgesteld voor dit model.** Ook de eerste USB-foutopsporing en het ontgrendelen van het leveranciersmenu zijn hier niet geverifieerd. De [X2i-procedure](/nl/hardware/panels/shelly/wall-display-x2i/#unlocking-developer-mode) is alleen bevestigd op de X2i; gedeelde firmware bewijst niet dat deze hier werkt. Vraag Shelly om de procedure voor jouw model en firmware. Gebruik het [USB-installatieprogramma](/nl/install/install-over-usb/) pas zodra USB-foutopsporing en een USB-dataverbinding beschikbaar zijn. Alleen een build met rootmogelijkheden schakelt foutopsporing niet in.
+### Eerste toegang voor foutopsporing
 
-## Ook verkocht als
+Voor de installatie is USB-foutopsporing nodig. Voor de XL is nog geen manier bevestigd om die in te schakelen. Ook is niet vastgesteld of ADB via het netwerk op TCP-poort 5555 zonder computer werkt.
 
-Shelly Wall Display XL, firmwarecodenaam Blake.
+1. Vraag Shelly hoe je USB-foutopsporing inschakelt voor jouw model en firmware. De [procedure voor de X2i](/nl/hardware/panels/shelly/wall-display-x2i/#unlocking-developer-mode), een kleiner paneel van Shelly, is alleen bevestigd op dat model.
+2. Gebruik het [USB-installatieprogramma](/nl/install/install-over-usb/) zodra USB-foutopsporing via een USB-dataverbinding werkt.
 
-|             |                                                                                                                                                                                                                                                                                                                                                                                       |
-| ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| SoC         | Rockchip **RK3566**, Cortex-A55                                                                                                                                                                                                                                                                                                                                                       |
-| Scherm      | 10,1 inch                                                                                                                                                                                                                                                                                                                                                                             |
-| Android     | 11                                                                                                                                                                                                                                                                                                                                                                                    |
-| ABI         | arm64-v8a                                                                                                                                                                                                                                                                                                                                                                             |
-| Sensoren    | Omgevingslicht gedocumenteerd; een bewegingssensor (officieel, exacte technologie niet geverifieerd); beschikbaarheid via Android-API niet geverifieerd                                                                                                                                                                                                                               |
-| Relais      | 1 uitgang                                                                                                                                                                                                                                                                                                                                                                             |
-| Root        | Niet vastgesteld voor dit model; de moderne OTA vermeldt geen buildtype. Op een [Wall Display X2i](/nl/hardware/panels/shelly/wall-display-x2i/) getest met fabrieksfirmware 2.5.4 worden ontwikkelaarsopties en USB-foutopsporing vanuit de app Instellingen ontgrendeld en maakt adb vervolgens verbinding, nog steeds zonder root; of dit ook voor dit model geldt is niet getest. |
-| Uitgebracht | Rond september 2025 (schatting); Shelly introduceerde de XL in Europa rond 10 september 2025 ([verslag over de introductie, Notebookcheck, september 2025](https://www.notebookcheck.net/Shelly-launches-new-Wall-Display-XL-smart-home-hub.1110802.0.html))                                                                                                                          |
+<a id="what-to-expect"></a>
 
-:::caution
-De ingebouwde Home Assistant-browser op de XL had problemen met weergave en indeling bij Home Assistant-frontend 2025.12 en een pre-release van 2026.1 (bijgehouden in [home-assistant/frontend#28755](https://github.com/home-assistant/frontend/issues/28755) en `#28746`; core-compatibiliteit in [home-assistant/core#162665](https://github.com/home-assistant/core/issues/162665)). Een app die de systeem-WebView op hetzelfde apparaat gebruikte gaf alles correct weer. Dat toont dat het probleem specifiek was voor de WebView van de ingebouwde browser en niet voor de hardware.
-:::
+## Wat je kunt verwachten
 
-**XL-specifieke ondersteuning voor knoppen en nabijheid is beschikbaar vanaf paneel-app 1.0.1.** Daarvoor wordt Androids Toegankelijkheidsservice gebruikt wanneer deze is ingeschakeld. F5/F6 worden afzonderlijk als nabijheidsgebeurtenissen verwerkt in plaats van als dashboardknoppen. De eigen sensoren worden op het paneel gecontroleerd wanneer Panel Assistant start. Er is nog geen XL bevestigd, dus een melding van een eigenaar is welkom; zie [Wat de X2i betekent voor de rest van de reeks](/nl/hardware/panels/shelly/#what-the-x2i-means-for-the-rest-of-the-line).
+Nog niemand heeft bevestigd dat knopacties, het activeren van het scherm bij nadering of het schakelen van het relais op een XL werken.
 
-De diagnostische export van een XL vermeldt `/sys/class/strelay/relay1`. In Panel Assistant 1.1 biedt het XL-profiel zijn enkele relais via dat bestand aan, met omgekeerde polariteit. Door `0` te schrijven schakel je het relais in. Het relais verschijnt alleen als de paneel-app het bestand zonder rootrechten kan lezen en beschrijven. De relaisklemmen doen niets zolang het paneel USB-voeding gebruikt. Dat het bestand het relais daadwerkelijk schakelt, is nog niet op een XL bevestigd. De op de X2i gemeten route zonder rootrechten geldt alleen voor die hardware en firmware.
+- **Knoppen en scherm activeren bij nadering:** de paneel-app ondersteunt dit vanaf versie 1.0.1. Hiervoor is de [Toegankelijkheidsservice](/nl/install/installing-ha-paneld/#on-the-panel) nodig, die de app bij het opstarten inschakelt.
+- **Relais (de ingebouwde schakelaar):** hiervoor is paneel-app 1.1 nodig. De app biedt het relais alleen aan als ze het relaisbestand zonder rootrechten kan lezen en ernaar kan schrijven. Het relais doet niets zolang het paneel via USB wordt gevoed.
+- **Scherm:** uit de [bevindingen voor de X2i](/nl/hardware/panels/shelly/#what-the-x2i-means-for-the-rest-of-the-line) blijkt dat het scherm zonder rootrechten volledig uit kan en dat er knoppen voor Terug en Home zijn, maar geen knop voor Recente apps. Dit is niet gecontroleerd op een XL.
+- **Opnieuw opstarten:** het is niet vastgesteld of je vanuit Panel Assistant opnieuw kunt opstarten zonder rootrechten of een hulpprogramma met verhoogde rechten.
+- **Ingebouwde Home Assistant-browser van Shelly:** deze had [weergaveproblemen](https://github.com/home-assistant/frontend/issues/28755) met Home Assistant-frontend 2025.12 en een pre-release van 2026.1. Een app die de systeem-WebView gebruikte, gaf alles correct weer.
 
-Zie de [Wall Display-familiepagina](/nl/hardware/panels/shelly/) voor de volledige onderbouwing van het toegangsmodel, de OTA-update-eindpunten (kanaal `WallDisplayV2`) en de firmwareversiegeschiedenis.
+<a id="specifications"></a>
 
-## Bron
+## Specificaties
 
-[Shelly Wall Display XL-kennisbank](https://kb.shelly.cloud/knowledge-base/shelly-wall-display-xl).
+[Kennisbank van Shelly](https://kb.shelly.cloud/knowledge-base/shelly-wall-display-xl)
+
+|                |                                                                                                                                                |
+| -------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| SoC            | Rockchip **RK3566**, Cortex-A55                                                                                                                |
+| Scherm         | 10,1 inch, 1280×800                                                                                                                            |
+| Android        | 11                                                                                                                                             |
+| ABI            | arm64-v8a                                                                                                                                      |
+| WebView        | Google WebView 131.0.6778.105 op de gemelde firmware                                                                                           |
+| Firmwarekanaal | **WallDisplayV2**, met de ingebouwde AppStore                                                                                                  |
+| Audio          | **Vier microfoons** en twee **luidsprekers** van 2 W gedocumenteerd. Geen spraaktest vastgelegd                                                |
+| Sensoren       | Lichtsensor en nabijheidssensor om het scherm te activeren                                                                                     |
+| Relais         | 1 uitgang                                                                                                                                      |
+| Root           | Niet vastgesteld                                                                                                                               |
+| Uitgebracht    | [Europese introductie rond 10 september 2025](https://www.notebookcheck.net/Shelly-launches-new-Wall-Display-XL-smart-home-hub.1110802.0.html) |
+
+<a id="owner-reported-hardware"></a>
+
+## Door eigenaren gemelde hardware
+
+Gebaseerd op [diagnostische gegevens en invoerregistraties van een eigenaar](https://github.com/panel-assistant/android/issues/165). Het paneel identificeert zich als **Shelly Blake**.
+
+| Invoerapparaat | Gemelde gebeurtenissen | Wat is vastgesteld                                                              |
+| -------------- | ---------------------- | ------------------------------------------------------------------------------- |
+| `adc-keys`     | `KEY_F1`–`KEY_F4`      | Vier knoppen aan de voorkant, van boven naar beneden                            |
+| `rk805 pwrkey` | `KEY_F10`              | Aan-uitknop van het scherm                                                      |
+| `gpio_keys`    | `KEY_F5`, `KEY_F6`     | Bewegingsgebeurtenissen. Vermoedelijk staat F5 voor dichtbij en F6 voor ver weg |
+
+- **Lichtsensor:** geeft meetwaarden zonder dat toestemming nodig is.
+- **Nabijheidssensor:** staat in de lijst en vereist geen toestemming. Gekalibreerde meetwaarden en het gedrag bij het activeren van het scherm zijn niet vastgesteld.
+- **Bestand met ruwe nabijheidsgegevens:** `/sys/class/st_psensor/psensor_value` ontbrak.
+- **Relaisbestand:** `/sys/class/strelay/relay1`, met omgekeerde logica (`0` schakelt het relais in).

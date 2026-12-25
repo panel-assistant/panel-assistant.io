@@ -1,58 +1,64 @@
 ---
 title: Meta Portal Mini
-description: Caratteristiche hardware del Meta Portal Mini, un Portal da 8 pollici di 2ª generazione con la stessa piattaforma Qualcomm QCS605 del Portal da 10 pollici (2ª gen.) misurato, e cosa aspettarsi usando Panel Assistant su questo dispositivo.
+description: Scopri come configurare Panel Assistant sul Meta Portal Mini da 8 pollici, ancora non testato, e consulta le sue caratteristiche hardware.
 vendor: Meta
 model: Portal Mini
 soc: Qualcomm QCS605
 android: '10'
 screen: 8 pollici, 1280 × 800
 support: Non testato
-root: Non serve l’accesso root, l’interruttore ADB di Meta dovrebbe bastare
+root: Non serve l’accesso root. Dovrebbe bastare l’opzione ADB di Meta
 webview_ships_with: 'Non accertata per questo modello'
-webview_can_reach: 'Non accertata. La limitazione di fabbrica alla sola WebView di Meta è stata verificata sul Portal da 10 pollici (2ª gen.), ma non su questo modello'
+webview_can_reach: 'Non accertata. Il firmware accetta solo la WebView di Meta, quindi solo Meta può aumentarne la versione. Lo indica l’analisi del firmware, ma manca ancora una verifica sul dispositivo'
 released: '2019'
 evidence: [documented, platform]
 sidebar:
   label: Portal Mini
   order: 2
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-:::note
-**Non testato.** Panel Assistant non è ancora stato eseguito su alcun Portal Mini. Un proprietario riferisce che il dispositivo si identifica come `omni`, la stessa piattaforma Android del [Portal da 10 pollici (2ª gen.)](/it/hardware/panels/meta/portal-10-gen2/), e riceve quindi il profilo della famiglia Meta Portal.
-:::
+**Non testato.** Panel Assistant non è ancora stato eseguito su alcun Portal Mini.
 
-Il Portal Mini è il Portal di 2ª generazione più piccolo, con uno schermo da 8 pollici. Un’analisi pubblicata dopo lo smontaggio indica lo stesso processore Qualcomm **QCS605** rilevato nel modello da 10 pollici (2ª gen.) e la stessa quantità di memoria. A parte lo schermo, dovrebbe quindi comportarsi come quel modello.
+Segui le istruzioni per il [Portal da 10 pollici (2ª gen.)](/it/hardware/panels/meta/portal-10-gen2/). Dovrebbero funzionare anche su questo modello.
 
-|               | Portal Mini                                                       | Portal da 10 pollici (2ª gen.), misurato |
-| ------------- | ----------------------------------------------------------------- | ---------------------------------------- |
-| Schermo       | 8 pollici, 1280×800                                               | 10,1 pollici, 1280×800                   |
-| SoC           | Qualcomm QCS605 (smontaggio di TechInsights)                      | Qualcomm QCS605                          |
-| RAM           | 3 GB LPDDR4X                                                      | Circa 3 GB                               |
-| Archiviazione | 8 GB                                                              | 6,7 GB per app e dati                    |
-| Android       | 10                                                                | 10                                       |
-| Connettività  | Wi-Fi 5, Bluetooth 5.0, USB-C dietro la griglia dell’altoparlante | Wi-Fi, Bluetooth LE, USB-C               |
-| Uscita        | 2019                                                              | 2019                                     |
+<a id="set-it-up"></a>
 
-## Configurazione e utilizzo
+## Configurazione
 
-Tutto quanto riportato di seguito è stato rilevato sul [Portal da 10 pollici (2ª gen.)](/it/hardware/panels/meta/portal-10-gen2/) e dovrebbe valere anche qui, perché questo modello usa lo stesso software Meta sulla stessa piattaforma Android 10. Non è stato verificato su questo modello. Consulta le singole sezioni di quella pagina:
+1. Leggi [Prima dell’acquisto](/it/hardware/panels/meta/portal-10-gen2/#before-you-buy). Il tuo account Facebook deve restare connesso, altrimenti potresti non riuscire a riattivare ADB.
+2. [Attiva ADB](/it/hardware/panels/meta/portal-10-gen2/#enabling-adb) (debug USB). Per impostazione predefinita si disattiva al riavvio.
+3. [Installa Panel Assistant](/it/hardware/panels/meta/portal-10-gen2/#installing-panel-assistant). Sul Portal Mini il valore iniziale di **Zoom (%)** è 100, non 85. Modificalo solo se la dashboard non viene visualizzata correttamente.
+4. Facoltativo: attiva l’impostazione **Mantieni attivo ADB via USB** nell’app del pannello. Dopo un riavvio può ripristinare il debug USB, ma non il debug di rete.
 
-- [Prima dell’acquisto](/it/hardware/panels/meta/portal-10-gen2/#prima-dellacquisto): l’account Meta deve restare connesso e ADB non resta attivo dopo un riavvio.
-- [Attivare ADB](/it/hardware/panels/meta/portal-10-gen2/#attivare-adb) e [installare Panel Assistant](/it/hardware/panels/meta/portal-10-gen2/#installare-panel-assistant).
-- [Cosa funziona](/it/hardware/panels/meta/portal-10-gen2/#cosa-funziona) e [limitazioni attuali](/it/hardware/panels/meta/portal-10-gen2/#limitazioni-attuali).
-- [Aggiornamenti](/it/hardware/panels/meta/portal-10-gen2/#aggiornamenti), [privacy](/it/hardware/panels/meta/portal-10-gen2/#privacy) e [ripristino delle impostazioni di fabbrica](/it/hardware/panels/meta/portal-10-gen2/#recupero-ripristino-di-fabbrica).
+I normali [aggiornamenti](/it/hardware/panels/meta/portal-10-gen2/#updates) non richiedono né il debug USB né il debug di rete.
 
-Al primo avvio l’app del pannello sceglie il profilo in base alle informazioni che il Portal comunica su di sé. Consulta [come l’app del pannello riconosce un Portal](/it/hardware/panels/meta/#how-to-tell-which-model-you-have). Il nome in codice del dispositivo comunicato da questo modello è l’informazione più utile che un proprietario può [inviare](https://github.com/panel-assistant/android/issues).
+Consulta poi [cosa funziona](/it/hardware/panels/meta/portal-10-gen2/#what-works), le [limitazioni attuali](/it/hardware/panels/meta/portal-10-gen2/#current-limitations) e le informazioni sulla [privacy](/it/hardware/panels/meta/portal-10-gen2/#privacy).
+
+Ricorri al [ripristino delle impostazioni di fabbrica](/it/hardware/panels/meta/portal-10-gen2/#recovery-factory-reset) solo come ultima risorsa. Cancella tutto, comprese l’app del pannello e le sue impostazioni. Per ripetere la configurazione devi accedere di nuovo a Meta.
+
+Un proprietario riferisce che il Portal Mini si identifica come `omni` e riceve quindi il [profilo della famiglia Meta Portal](/it/hardware/panels/meta/#how-to-tell-which-model-you-have). Se ne possiedi uno, [segnala il nome in codice del dispositivo](https://github.com/panel-assistant/ha-integration/issues/new?template=owner_hardware_report.md).
+
+## Hardware
+
+|               | Portal Mini                                                       |
+| ------------- | ----------------------------------------------------------------- |
+| Schermo       | 8 pollici, 1280×800                                               |
+| SoC           | Qualcomm QCS605                                                   |
+| RAM           | 3 GB LPDDR4X                                                      |
+| Archiviazione | 8 GB                                                              |
+| Android       | 10                                                                |
+| Audio         | Altoparlante, presenza di microfoni non confermata                |
+| Connettività  | Wi-Fi 5, Bluetooth 5.0, USB-C dietro la griglia dell’altoparlante |
+| Uscita        | 2019                                                              |
 
 ## Firmware
 
-<div lang="en">
+Trovi le build nel [catalogo firmware del Portal Mini](/it/hardware/firmware/builds/meta-portal-mini-8/).
 
-Community research reports Portal Mini on `omni`, firmware `3051355900018050`, kernel `4.9.227-perf+`, as a tested target for CVE-2026-43499. See [the family security and provisioning note](https://panel-assistant.io/hardware/panels/meta/#cve-2026-43499-and-community-provisioning) for possible benefits, limits and the source; Panel Assistant has not independently tested this exploit.
+Secondo le ricerche della community, l’exploit per [CVE-2026-43499](/it/hardware/panels/meta/#cve-2026-43499-and-community-provisioning) è stato testato sul firmware `3051355900018050`. Panel Assistant non ha bisogno di questo exploit e non lo ha testato.
 
-</div>
-
-Consulta il [catalogo firmware del Portal Mini](/it/hardware/firmware/builds/meta-portal-mini-8/) per le build indicizzate, gli URL di download originali di Meta e le copie su Internet Archive.
+<a id="sources"></a>
 
 ## Fonti
 

@@ -1,64 +1,65 @@
 ---
 title: Meta Portal+ (2ª gen.)
-description: Caratteristiche hardware del Meta Portal+ (2ª gen.), il Portal da 14 pollici del 2021, e cosa aspettarsi usando Panel Assistant su questo dispositivo in base alle misurazioni sul Portal da 10 pollici (2ª gen.).
+description: Caratteristiche hardware e link per la configurazione del Meta Portal+ (2ª gen.), il Portal da 14 pollici del 2021, non testato con Panel Assistant.
 vendor: Meta
 model: Portal+ (2nd gen)
 soc: Non pubblicato
 android: '10'
 screen: 14 pollici, 2160 × 1440
 support: Non testato
-root: Non serve l’accesso root, l’interruttore ADB di Meta dovrebbe bastare
+root: Non serve l’accesso root. Dovrebbe bastare l’interruttore ADB di Meta
 webview_ships_with: 'Non accertata per questo modello'
-webview_can_reach: 'Non accertata. La limitazione di fabbrica alla sola WebView di Meta è stata verificata sul Portal da 10 pollici (2ª gen.), ma non su questo modello'
+webview_can_reach: 'Non accertata. Il firmware accetta solo la WebView di Meta, quindi solo Meta può aggiornarla a una versione superiore. Questo risulta dall’analisi del firmware e non è ancora stato verificato su un dispositivo'
 released: '2021'
 evidence: [documented, platform]
 sidebar:
   label: Portal+ (2ª gen.)
   order: 3
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-<div lang="en">
+**Non testato con Panel Assistant.**
 
-:::note
-**Non testato.** Nessun Portal+ di seconda generazione è stato provato con Panel Assistant e il progetto non ha osservato il nome in codice riportato da Android su questo dispositivo. L’app del pannello gli assegna il profilo della famiglia Meta Portal se riporta `cipher`, il nome in codice indicato dalla ricerca della comunità per questo modello, oppure `omni`. Negli altri casi usa il profilo generico.
-:::
+Segui la procedura per il [Portal da 10 pollici (2ª gen.)](/it/hardware/panels/meta/portal-10-gen2/), già testato. Dovrebbe funzionare anche su questo modello, perché entrambi usano lo stesso software Meta su Android 10.
 
-The Portal+ (2nd gen) is the 2021 large-screen Portal: a 14 in landscape screen on a tilting stand, replacing the rotating 15.6 in [Portal+ (1st gen)](https://panel-assistant.io/hardware/panels/meta/portal-gen1/). Meta has not published its processor, but it runs the same Android 10 Portal software as the 10" (2nd gen), and the differences that matter for a panel are the larger, sharper screen and the camera.
+<a id="setup-and-use"></a>
 
-</div>
+## Configurazione e uso
 
-|            | Portal+ (2ª gen.)                                                                     | Portal da 10 pollici (2ª gen.), misurato |
-| ---------- | ------------------------------------------------------------------------------------- | ---------------------------------------- |
-| Schermo    | 14 pollici, 2160×1440, orientamento orizzontale, supporto inclinabile                 | 10,1 pollici, 1280×800                   |
-| SoC        | Non pubblicato                                                                        | Qualcomm QCS605                          |
-| Fotocamera | 12 MP, campo visivo di 131°                                                           | Sensore da 13 MP                         |
-| Privacy    | Pulsante per disattivare fotocamera e microfono, copertura integrata della fotocamera | Cursore a tre posizioni                  |
-| Rete       | Wi-Fi a doppia banda, Bluetooth 5.1                                                   | Wi-Fi, Bluetooth LE                      |
-| Android    | 10                                                                                    | 10                                       |
-| Uscita     | 2021                                                                                  | 2019                                     |
+1. Leggi [Prima dell’acquisto](/it/hardware/panels/meta/portal-10-gen2/#before-you-buy). L’account Meta deve rimanere connesso e, per impostazione predefinita, ADB si disattiva al riavvio.
+2. [Attiva ADB](/it/hardware/panels/meta/portal-10-gen2/#enabling-adb).
+3. [Installa Panel Assistant](/it/hardware/panels/meta/portal-10-gen2/#installing-panel-assistant).
+4. Facoltativo, con il profilo della famiglia Meta Portal: nella schermata **Configura**, nelle impostazioni avanzate di **Sistema**, attiva **Mantieni attivo ADB tramite USB**. Dopo un riavvio, questa opzione può riattivare il debug USB, ma non il debug di rete.
+5. [Inviaci il nome in codice del dispositivo](https://github.com/panel-assistant/ha-integration/issues/new?template=owner_hardware_report.md) riportato dal tuo Portal. Non ne abbiamo ancora visto uno proveniente da questo modello.
 
-<div lang="en">
+L’app [sceglie il profilo](/it/hardware/panels/meta/#how-to-tell-which-model-you-have) automaticamente. Se il tuo Portal+ riporta `cipher` o `omni`, usa il profilo della famiglia Meta Portal. Altrimenti usa il profilo Generico.
 
-## Setup and use
+Le ricerche della comunità indicano `cipher` per questo modello. Panel Assistant non disattiva ancora il controllo delle app di Meta su `cipher`, quindi gli aggiornamenti delle app potrebbero essere rifiutati.
 
-Everything below was measured on the [Portal 10" (2nd gen)](https://panel-assistant.io/hardware/panels/meta/portal-10-gen2/) and is expected to apply here, because this model runs the same Meta software on the same Android 10 platform. It has not been checked on this model. Read each section on that page:
+Come ultima risorsa, il [ripristino delle impostazioni di fabbrica](/it/hardware/panels/meta/portal-10-gen2/#recovery-factory-reset) del modello da 10 pollici dovrebbe funzionare anche su questo modello. Cancella tutto e per configurare di nuovo il dispositivo devi accedere all’account Meta.
 
-- [Before you buy](https://panel-assistant.io/hardware/panels/meta/portal-10-gen2/#before-you-buy): the Meta account that has to stay signed in, and ADB that does not survive a restart.
-- [Enabling ADB](https://panel-assistant.io/hardware/panels/meta/portal-10-gen2/#enabling-adb) and [installing Panel Assistant](https://panel-assistant.io/hardware/panels/meta/portal-10-gen2/#installing-panel-assistant).
-- [What works](https://panel-assistant.io/hardware/panels/meta/portal-10-gen2/#what-works) and [current limitations](https://panel-assistant.io/hardware/panels/meta/portal-10-gen2/#current-limitations).
-- [Updates](https://panel-assistant.io/hardware/panels/meta/portal-10-gen2/#updates), [privacy](https://panel-assistant.io/hardware/panels/meta/portal-10-gen2/#privacy) and the [factory reset](https://panel-assistant.io/hardware/panels/meta/portal-10-gen2/#recovery-factory-reset).
+## Hardware
 
-On first start the panel app picks the profile from what the Portal reports about itself; see [how the panel app recognises a Portal](https://panel-assistant.io/hardware/panels/meta/#how-to-tell-which-model-you-have). The device codename this model reports is the most useful thing an owner can [send in](https://github.com/panel-assistant/android/issues).
+|            | Portal+ (2ª gen.)                                                                     |
+| ---------- | ------------------------------------------------------------------------------------- |
+| Schermo    | 14 pollici, 2160×1440, orientamento orizzontale, supporto inclinabile                 |
+| SoC        | Non pubblicato                                                                        |
+| Fotocamera | 12 MP, campo visivo di 131°                                                           |
+| Audio      | Quattro microfoni, due altoparlanti e un subwoofer                                    |
+| Privacy    | Pulsante per disattivare fotocamera e microfono, copertura integrata della fotocamera |
+| Rete       | Wi-Fi a doppia banda, Bluetooth 5.1                                                   |
+
+Per un confronto, consulta le [specifiche del modello da 10 pollici](/it/hardware/panels/meta/portal-10-gen2/#specifications). Il modello con schermo girevole da 15,6 pollici è il [Portal+ (1ª gen.)](/it/hardware/panels/meta/portal-gen1/).
 
 ## Firmware
 
-Community research reports Portal+ (2nd gen) on `cipher`, firmware `4051355900018050`, kernel `4.9.227-perf+`, as a tested target for CVE-2026-43499. See [the family security and provisioning note](https://panel-assistant.io/hardware/panels/meta/#cve-2026-43499-and-community-provisioning) for possible benefits, limits and the source; Panel Assistant has not independently tested this exploit.
+Il [catalogo dei firmware](/it/hardware/firmware/builds/meta-portal-plus-gen2/) elenca le build e i link per il download.
 
-See the [Portal+ (2nd gen) firmware catalogue](https://panel-assistant.io/hardware/firmware/builds/meta-portal-plus-gen2/) for indexed builds, original Meta download URLs and Internet Archive copies.
+Le ricerche della comunità indicano che CVE-2026-43499 è stata testata sul firmware `4051355900018050` con kernel `4.9.227-perf+`. Panel Assistant non ne ha bisogno e non l’abbiamo testata. Consulta [i limiti e la fonte](/it/hardware/panels/meta/#cve-2026-43499-and-community-provisioning).
 
-## Sources
+<a id="sources"></a>
 
-- [Reviewed hands-on review](https://www.reviewed.com/smarthome/content/facebook-portal-plus-review) and [Stuff review](https://www.stuff.tv/review/facebook-portal-review-brilliant-at-the-basics): screen, camera, privacy controls and radios.
-- [Meta for Developers: Portal setup for Android apps](https://developers.meta.com/horizon/documentation/android-apps/portal-setup/): Android version and the ADB procedure.
+## Fonti
 
-</div>
+- [Reviewed](https://www.reviewed.com/smarthome/content/facebook-portal-plus-review) e [Stuff](https://www.stuff.tv/review/facebook-portal-review-brilliant-at-the-basics): schermo, fotocamera, controlli per la privacy e connettività radio.
+- [Meta for Developers: configurazione di Portal per le app Android](https://developers.meta.com/horizon/documentation/android-apps/portal-setup/): versione di Android e procedura per ADB.

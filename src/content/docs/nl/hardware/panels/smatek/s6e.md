@@ -1,32 +1,52 @@
 ---
 title: Smatek S6E
-description: 'Hardwaregegevens van de Smatek S6E en de varianten S6EPro-NZ en S6PE-NZ.'
+description: Hardwaregegevens van de Smatek S6E en de varianten S6EPro-NZ en S6PE-NZ.
 vendor: Smatek
 model: S6E
 soc: Rockchip PX30
 android: '8.1'
-screen: 4 in, 480 × 480
-support: Untested
-sold_as_note: 'Tuya Zigbee-gateway en twee bedrade relais'
+screen: 4 inch, 480 × 480
+support: Niet getest
+sold_as_note: Tuya Zigbee-gateway en twee bedrade relais
 sold_as:
   - brand: Smatek
     name: S6EPro-NZ
-    note: 'Android 11, wisselstroomvoeding, ethernet, RS485 en twee relais'
+    note: Android 11, wisselstroomvoeding, ethernet, RS485 en twee relais
   - brand: Smatek
     name: S6PE-NZ
-    note: 'Android 11 en voeding via ethernet'
+    note: Android 11 en voeding via ethernet
 evidence: [documented]
-sourceCommit: 1ddd2df0491776360f321a6752a9b1bf87393b88
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-Smatek vermeldt de S6E als een 4-inch paneel met Android 8.1, 2 GB RAM, 8 GB opslag, een Tuya Zigbee-gateway en twee bedrade relais. [Productpagina van de Smatek S6E](https://smatek.com/product/4-inch-smart-control-panel-s6e/).
+Niemand heeft bevestigd dat het gelukt is om Panel Assistant op dit paneel te installeren of de relais ermee te schakelen.
+
+[Let vóór aankoop op modellen die op de S6E lijken](/nl/hardware/panels/tuya/t6e/). `TPP01-Z`-panelen (RK3308) draaien op Linux en kunnen Panel Assistant niet uitvoeren. Sla de controle op Android 8.1 op die pagina over voor de S6EPro-NZ en S6PE-NZ. Die draaien op Android 11.
+
+[Smatek vermeldt voor de S6E](https://smatek.com/product/4-inch-smart-control-panel-s6e/):
+
+- een scherm van 4 inch, Android 8.1, 2 GB RAM en 8 GB opslag
+- een Tuya Zigbee-gateway en twee bedrade relais
+- twee **microfoons** en een **luidspreker** van 1 W. Spraak is niet getest
+
+<a id="related-models"></a>
 
 ## Verwante modellen
 
-De S6EPro-NZ is een PX30-paneel met Android 11, netvoeding, ethernet, RS485 en twee relais. [Productpagina van de Smatek S6EPro-NZ](https://smatek.com/product/4-inch-android-panel-s6epro-nz/).
+- [S6EPro-NZ](https://smatek.com/product/4-inch-android-panel-s6epro-nz/): PX30, Android 11, netvoeding, ethernet, RS485 en twee relais.
+- [S6PE-NZ](https://smatek.com/product/4-inch-poe-android-wall-panel-s6pe-nz/): Android 11, voeding via ethernet.
 
-Smatek vermeldt de S6PE-NZ met Android 11 voor installaties die voeding via ethernet krijgen. [Productpagina van de Smatek S6PE-NZ](https://smatek.com/product/4-inch-poe-android-wall-panel-s6pe-nz/).
+<a id="panel-assistant-profile"></a>
+
+## Panel Assistant-profiel
+
+Panel Assistant 1.1 voegt het profiel `smatek-t6e-s6e` toe voor de S6E. Dit profiel stuurt de relais niet aan.
+
+Versie 1.0 kan [een `px30_evb`-paneel verwarren met een Sonoff](/nl/hardware/panels/tuya/t6e/#panel-assistant-profile). Versie 1.1 doet dat nog steeds als de productversie van het paneel begint met `s6_android_`.
+
+<a id="owner-reports"></a>
 
 ## Meldingen van eigenaren
 
-Een eigenaar vermoedde dat zijn paneel een S6E-printplaat had en meldde na het flashen van een firmware-image de Android-identificaties `px30_evb` en `s6_android_1.0.2`. Los daarvan meldt een S6E-eigenaar twee relaislijnen op `gpio114` en `gpio115`. Of Panel Assistant kan worden geïnstalleerd en de relais ermee kunnen worden aangestuurd, is niet geverifieerd. Zie de [T6E-familiepagina](/nl/hardware/panels/tuya/t6e/#panel-assistant-profiel) voor uitleg over hoe gedeelde Android-identificaties als `px30_evb` in huidige releases het Sonoff-profiel kunnen selecteren, het profiel `smatek-t6e-s6e` in Panel Assistant 1.1 en de waarschuwing voor uiterlijk identieke `TPP01-Z`-panelen met RK3308 en Linux zonder Android. [Melding over het geflashte firmware-image](https://github.com/seaky/nspanel_pro_tools_apk/issues/196#issuecomment-2614483736), [melding over de relais](https://github.com/seaky/nspanel_pro_tools_apk/issues/95).
+- Een eigenaar die vermoedde dat zijn paneel een S6E-printplaat had, [meldde `px30_evb` en `s6_android_1.0.2`](https://github.com/seaky/nspanel_pro_tools_apk/issues/196#issuecomment-2614483736) na het flashen van een firmware-image.
+- Een S6E-eigenaar [meldde relaislijnen](https://github.com/seaky/nspanel_pro_tools_apk/issues/95) op `gpio114` en `gpio115`.

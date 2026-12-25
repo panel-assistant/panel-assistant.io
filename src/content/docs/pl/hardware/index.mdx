@@ -1,103 +1,75 @@
 ---
-title: Sprzęt paneli
-description: Dane techniczne paneli z Androidem i raporty właścicieli, wraz z podstawą ustaleń oraz ograniczeniami instalacji dla każdego modelu.
+title: Specyfikacje paneli
+description: Dane techniczne, raporty właścicieli i ograniczenia instalacji dla każdego panelu z Androidem.
 sidebar:
   label: Przegląd
   order: 0
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
 import HardwareTable from '../../../../components/HardwareTable.astro';
 
-Na tych stronach opisujemy, w co wyposażony jest każdy panel ścienny i jak nim sterować. Znajdziesz tu informacje o SoC, sterowaniu diodami LED, czujnikach, przyciskach, NFC, Zigbee, przekaźnikach oraz sposobach uzyskania dostępu przez adb i dostępu root. Publicznej dokumentacji tych urządzeń prawie nie ma, więc ustalenia opieramy na działających egzemplarzach (z rootem, z kompilacjami `userdebug` i dostępem przez `adb root` albo bez roota z dostępem przez adb), danych diagnostycznych od zgłaszających oraz analizie firmware. Na stronie każdego panelu wskazujemy, które z tych źródeł są podstawą ustaleń.
+Otwórz stronę swojego panelu z [poniższej tabeli](#panels). Przed instalacją sprawdź wymagania dotyczące firmware.
 
-Po przygotowaniu zgodnego panelu Home Assistant instaluje, aktualizuje i naprawia aplikację. Niektóre wersje firmware paneli [Sonoff NSPanel Pro](/pl/hardware/panels/sonoff/#uzyskiwanie-dostępu-adb-i-root) ukrywają przełącznik debugowania. W sprawdzonej wersji firmware `2.6.8-beta.33` dla panelu [Tuya TPA10](/pl/hardware/panels/tuya/tpa10/#webview-update-this-first) fabryczny WebView jest zbyt stary, aby wyświetlać aktualny pulpit Home Assistant, i wymaga ręcznej aktualizacji. Wymagania dotyczące firmware sprawdź na stronie danego panelu. [Raport właściciela Echo Show 5](/pl/hardware/panels/amazon/echo-show-5-gen2/) dotyczy jednego egzemplarza, na którym działał już LineageOS, i nie opisuje sposobu instalacji w Fire OS.
+- **Sonoff NSPanel Pro:** niektóre wersje firmware ukrywają przełącznik debugowania Androida, który jest potrzebny do instalacji. [Włącz debugowanie](/pl/hardware/panels/sonoff/#gaining-adb-and-root-access).
+- **Tuya TPA10:** w sprawdzonej wersji firmware `2.6.8-beta.33` fabryczny WebView (silnik przeglądarki Androida) jest zbyt stary, aby wyświetlać aktualny pulpit. [Zaktualizuj go ręcznie](/pl/hardware/panels/tuya/tpa10/#webview-update-this-first).
+- **Twojego panelu nie ma w tabeli?** Nadal jest obsługiwany, jeśli [spełnia wymagania](/pl/install/supported-panels/#every-other-android-panel).
 
-Jeśli Twojego panelu nie ma na liście, zacznij od [profili urządzeń](/pl/reference/profiles/), które opisują sprzęt panelu i nie wymagają kompilacji. Jeśli panel ma kamerę, której nie udostępnia karta Kamera, zobacz [społecznościowe profile paneli](/pl/reference/profiles/community/). Informacje o sprzęcie, których nie udało się zweryfikować, pozostaw oznaczone jako niezweryfikowane.
+<a id="panels"></a>
 
 ## Panele
 
 <HardwareTable />
 
-Kolumna `support` zawiera sześć poziomów obsługi. Wartość „full” oznacza, że projekt zweryfikował profil sprzętowy na egzemplarzu, którego używa. Przy wartości „preliminary” projekt sprawdził egzemplarz, którego używa, a profil wciąż jest eksperymentalny. Wartość „community-tested” oznacza, że właściciele używają Panel Assistant na tym modelu, a „owner report only” wskazuje jeden raport dotyczący podanej konfiguracji, bez weryfikacji przez projekt. Przy wartości „untested” dołączony profil pasuje lub powinien pasować, a testy na urządzeniu jeszcze się nie odbyły. Wartość „research” oznacza analizę firmware i dokumentacji.
+W kolumnie `support` wartość „full” oznacza, że zweryfikowaliśmy profil na naszym urządzeniu, a „preliminary” oznacza, że sprawdziliśmy nasze urządzenie, ale profil jest eksperymentalny. Wartość „community-tested” oznacza, że właściciele używają Panel Assistant na tym modelu, a „owner report only” wskazuje konfigurację jednego właściciela, której nie zweryfikowaliśmy. Pozostałe wartości to „untested” (testy na urządzeniu są jeszcze przed nami, tylko do niektórych modeli dołączono profil) i „research” (analiza firmware i dokumentacji).
 
-:::tip
-Zanim zmienisz firmware panelu Tuya TPA10 lub Electron WF1589T z rootem, przeczytaj przewodnik [Kopia zapasowa i przywracanie firmware](/pl/hardware/guides/firmware-backup-and-restore/). Na tych panelach z układami Rockchip procedura wykorzystuje `adb reboot loader` i `rkdeveloptool` zamiast typowej dla Androida kombinacji przycisków. Przewodnik nie obejmuje rodziny Shelly, paneli bez roota ani sprzętu o nierozpoznanej konfiguracji. Nie opisuje też jeszcze gotowej procedury odzyskiwania z zapisem w trybie Maskrom.
+:::caution
+Zanim zmienisz firmware panelu Tuya TPA10 lub Electron WF1589T z rootem, przeczytaj przewodnik [Kopia zapasowa i przywracanie firmware](/pl/hardware/guides/firmware-backup-and-restore/). Opisane w nim procedury tworzenia kopii zapasowej i przywracania nie są przeznaczone do paneli Shelly, paneli bez roota ani sprzętu, którego właściwości nie zbadaliśmy. Przewodnik nie zawiera gotowej procedury odzyskiwania w trybie Maskrom.
 :::
 
 <a id="known-locked--unsupported-stock-panels"></a>
 
 ## Znane panele z blokadą / nieobsługiwane z fabrycznym firmware
 
-Niektóre panele ścienne i inteligentne wyświetlacze z Androidem są sprzedawane z zablokowanym fabrycznym firmware, które wyłącza Opcje programisty i ADB. Do instalacji Panel Assistant potrzebny jest standardowy dostęp do debugowania Androida, dlatego projekt nie obsługuje tych urządzeń z fabrycznym firmware i nie udostępnia instrukcji odblokowania bootloadera, flashowania ani uzyskiwania podwyższonych uprawnień. Na stronie [Wybierz panel](/pl/install/supported-panels/) panele wymagające Androida przygotowanego przez właściciela znajdują się w osobnej sekcji, oddzielnie od paneli umożliwiających instalację z fabrycznym firmware.
+Fabryczne oprogramowanie tych urządzeń blokuje debugowanie Androida, przez co nie można zainstalować Panel Assistant. Nie udostępniamy instrukcji odblokowania ani wgrywania firmware. Wszystkie te urządzenia uruchamiają wyłącznie 32-bitowe aplikacje `armeabi-v7a`.
 
-- **[Aqara Panel Hub S1 Plus](/pl/hardware/panels/aqara/panel-hub-s1-plus/)** (`lumi.switch.agl003` / `lumi.switch.acn034`): zablokowany bootloader i produkcyjna kompilacja Androida 10 typu `user` (`4.5.80_0016.0017`, `ro.secure=1`, `ro.adb.secure=1`, `ro.debuggable=0`, `persist.sys.usb.config=none`), bez dostępnych dla użytkownika Opcji programisty ani przełącznika ADB w `LumiSettings`; wyłącznie 32-bitowe `armeabi-v7a`. Dane sprzętowe dla poziomu z przygotowaniem przez właściciela podano na stronie modelu.
-- **[Amazon Echo Show 5 / 8 i Echo Spot (MT8163)](/pl/hardware/panels/amazon/echo-show-5-gen2/)** (`checkers`, `cronos`, `crown`, `rook`): fabryczny Fire OS nie jest obsługiwany. Wyłącznie 32-bitowe `armeabi-v7a`. W Panel Assistant 1.1 profile społecznościowe LineageOS 18.1 są dostępne tylko do importu. Sprawdzają `ro.product.system.device` wraz z tożsamością kompilacji LineageOS, używają `AccessibilityService` bez roota i domyślnie wyłączają ekran przez `brightness-zero` (bez `bl_power`). Echo Spot (`rook`) ma oddzielny profil obsługujący tylko pomiar oświetlenia otoczenia. Przełącznik osłony kamery pozostaje tylko do odczytu. Wcześniejszy szkic `cronos` dla 1.0 korzysta z `brightness-zero` i powstał przed dodaniem warunków LineageOS i obsługi bez roota.
-- **[Lenovo ThinkSmart View](/pl/hardware/panels/lenovo/thinksmart-view/)** (`CD-18781Y` / `starfire`): fabryczne firmware Lenovo (wersja Microsoft Teams lub Zoom) jest zablokowane i nieobsługiwane; wyłącznie 32-bitowe `armeabi-v7a` (`com.android.webview` najwyżej Chromium 138 na Androidzie 8.1). Dostępny jest społecznościowy profil LineageOS 15.1 (Android 8.1), wyłącznie do importu: rewizja profilu `0.4.0` dla aplikacji panelu 1.1.0+ dodaje warunek `ro.lineage.device=starfire`; podlinkowany szkic `0.3.0` pochodzi sprzed jego dodania. Dane sprzętowe dla poziomu z przygotowaniem przez właściciela podano na stronie modelu.
+- **[Aqara Panel Hub S1 Plus](/pl/hardware/panels/aqara/panel-hub-s1-plus/)** (`lumi.switch.agl003`, `lumi.switch.acn034`): zablokowany bootloader, brak przełącznika debugowania.
+- **[Amazon Echo Show 5 / 8 i Echo Spot (MT8163)](/pl/hardware/panels/amazon/echo-show-5-gen2/)** (`checkers`, `cronos`, `crown`, `rook`): Fire OS nie jest obsługiwany. Profile społecznościowe dostępne wyłącznie do importu wymagają już działającego systemu LineageOS 18.1. Raport właściciela dotyczy jednego egzemplarza Echo Show 5.
+- **[Lenovo ThinkSmart View](/pl/hardware/panels/lenovo/thinksmart-view/)** (`CD-18781Y`, `starfire`): profil społecznościowy dostępny wyłącznie do importu wymaga już działającego systemu LineageOS 15.1 (Android 8.1). Aktualna wersja profilu wymaga aplikacji panelu 1.1, a starszy szkic `0.3.0` jest przeznaczony do wersji 1.0. WebView można zaktualizować najwyżej do Chromium 138.
+
+<a id="guides-and-tools"></a>
 
 ## Przewodniki i narzędzia
 
-- [Uzyskiwanie dostępu adb i root](/pl/hardware/guides/root-access/) przedstawia ogólne zasady i podaje odnośniki do procedur dla poszczególnych modeli.
-- [Aktualizacja systemowego WebView](/pl/hardware/guides/update-the-webview/) opisuje najczęstszy problem przy pierwszym uruchomieniu tych paneli oraz podaje fabryczne wersje WebView i sprawdzone zamienniki dla poszczególnych paneli.
-- [Kopia zapasowa i przywracanie firmware](/pl/hardware/guides/firmware-backup-and-restore/) opisuje tworzenie kopii zapasowych partycji przez sieć i ich przywracanie w trybie Loader na panelach z układami Rockchip i dostępem root.
-- [Firmware](/pl/hardware/firmware/) zawiera indeks firmware paneli Sonoff NSPanel Pro oraz procedurę jego wgrywania.
-- [Narzędzia zewnętrzne](/pl/hardware/tools/) to lista wszystkich zewnętrznych narzędzi używanych na tych stronach wraz z ich zastosowaniami.
-
-## Metody weryfikacji
-
-- **Rzeczywiście obecne układy.** Informacje o urządzeniach I²C, z którymi powiązano sterownik, odczytujemy z `/sys/bus/i2c/devices/*/name`, a nie z `…/drivers/`. Pakiety obsługi płyt Rockchip zawierają setki opcjonalnych sterowników wkompilowanych w system, więc lista w `drivers/` znacznie zawyża liczbę rzeczywiście obecnych urządzeń.
-- **Układy łączności.** Sprawdzamy wynik `pm list features` (`nfc`, `consumerir`, `bluetooth`, `ethernet` itd.) oraz węzły w `/dev`.
-- **Czujniki udostępniane przez Androida.** Sprawdzamy wynik `dumpsys sensorservice`.
-- **Interfejsy sterowania.** Sprawdzamy `/sys/class/leds`, `/dev` oraz atrybuty poszczególnych węzłów LED. Niektóre panele same udostępniają informacje o sprzęcie, na przykład w atrybutach `avsux_info` i `avsux_firmware` panelu TPA10.
-
-Chętnie przyjmiemy poprawki i uzupełnienia dotyczące innych paneli.
-
-Tryb paska nawigacji `Native` włącza się w profilu i nie jest on przypisany do jednego producenta. Dołączony profil WF1589T deklaruje ten tryb, ponieważ sprawdzono pasek nawigacji Androida w firmware tego panelu. Inne profile mogą włączyć ten sam tryb po sprawdzeniu działania paska systemowego na danym panelu.
+- [Uzyskiwanie dostępu przez adb i uprawnień roota](/pl/hardware/guides/root-access/) opisuje, jak uzyskać dostęp do każdego z udokumentowanych przez nas modeli.
+- [Aktualizacja systemowego WebView](/pl/hardware/guides/update-the-webview/) przydaje się, gdy pulpit jest pusty lub wyświetla się nieprawidłowo.
+- [Firmware](/pl/hardware/firmware/) zawiera ostrzeżenie dotyczące aktualizacji paneli Shelly.
+- [Narzędzia zewnętrzne](/pl/hardware/tools/)
 
 <a id="performance-comparison"></a>
 
 ## Porównanie wydajności
 
-Wśród w pełni obsługiwanych paneli trzy modele wyraźnie różnią się wydajnością. **Sonoff NSPanel Pro (PX30)** to model podstawowy, **Tuya TPA10 (rk3566)** reprezentuje średnią klasę, a **Electron WF1589T (rk3576)** jest z nich najwydajniejszy. Geometria ekranu to pierwsze ograniczenie przy projektowaniu pulpitu. W panelach z 2 GB głównym ograniczeniem jest pamięć RAM. Dane pochodzą z raportu wydajności aplikacji panelu oraz ze specyfikacji urządzeń.
+Trzy w pełni obsługiwane panele, od najwolniejszego.
 
-### Porównanie parametrów
+|             | NSPanel Pro (PX30)                          | TPA10 (rk3566)                                                 | WF1589T (rk3576)                                                                                                                                                                    |
+| ----------- | ------------------------------------------- | -------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Klasa       | podstawowa                                  | średnia                                                        | wysoka                                                                                                                                                                              |
+| CPU         | 4× Cortex-A35 1,5 GHz                       | 4× Cortex-A55 1,8 GHz                                          | 4× A72 2,1 GHz oraz 4× A53 1,9 GHz                                                                                                                                                  |
+| RAM         | 2 GB                                        | 2 GB                                                           | 4 GB                                                                                                                                                                                |
+| GPU         | Mali-G31                                    | Mali-G52 (2EE)                                                 | Mali-G52 (MC3)                                                                                                                                                                      |
+| Ekran       | 86P: 480×480 **kwadratowy**, ok. 4 cale     | 1920×1200 16:10, ok. 10,1 cala                                 | 1920×1200 16:10, ok. 10,1 cala                                                                                                                                                      |
+| Odświeżanie | 60 Hz                                       | 56 Hz                                                          | 60 Hz                                                                                                                                                                               |
+| Układ       | bazowa gęstość logiczna 160 dpi, 480×480 dp | bazowa gęstość logiczna 240 dpi, zalecana 212 dpi              | bazowa gęstość logiczna 160 dpi, 1920×1200 dp, elementy interfejsu są bardzo małe, dopóki nie [zwiększysz gęstości](/pl/hardware/panels/electron/wf1589t/#display-density-raise-it) |
+| Kamera      | brak                                        | GC05A2, `Facing: Back`, H.264 przez `OMX.rk.video_encoder.avc` | GC05A2, `Facing: Front`, H.264 przez `c2.rk.avc.encoder`                                                                                                                            |
 
-<div lang="en">
+<a id="choosing-a-dashboard-for-your-panel"></a>
 
-|         | NSPanel Pro (PX30)               | TPA10 (rk3566)                                               | WF1589T (rk3576)                                                                                                                                     |
-| ------- | -------------------------------- | ------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
-| CPU     | 4× Cortex-A35 at 1.5 GHz         | 4× Cortex-A55 at 1.8 GHz                                     | 4× A72 at 2.1 GHz plus 4× A53 at 1.9 GHz                                                                                                             |
-| RAM     | 2 GB                             | 2 GB                                                         | 4 GB                                                                                                                                                 |
-| GPU     | Mali-G31                         | Mali-G52 (2EE)                                               | Mali-G52 (MC3)                                                                                                                                       |
-| Display | 480×480 **square**, about 4 in   | 1920×1200 16:10, about 10.1 in, about 226 ppi                | 1920×1200 16:10, about 10.1 in, about 226 ppi                                                                                                        |
-| Refresh | 60 Hz                            | 56 Hz                                                        | 60 Hz                                                                                                                                                |
-| Layout  | base logical 160 dpi, 480×480 dp | base logical 240 dpi; 212 recommended                        | base logical 160 dpi, 1920×1200 dp, so the UI is tiny until you [raise the density](/pl/hardware/panels/electron/wf1589t/#gęstość-ekranu-zwiększ-ją) |
-| Camera  | none                             | GC05A2, `Facing: Back`; H.264 via `OMX.rk.video_encoder.avc` | GC05A2, `Facing: Front`; H.264 via `c2.rk.avc.encoder`                                                                                               |
-| Class   | entry level                      | mid-range                                                    | high                                                                                                                                                 |
+## Wybór pulpitu do panelu
 
-</div>
+- **Ekran:** projektuj pulpit z uwzględnieniem wymiarów układu (w dp) i kształtu ekranu panelu, a nie liczby pikseli. Na NSPanel Pro 86P sprawdzi się jedna wąska kolumna, a na TPA10 zmieści się ich kilka.
+- **NSPanel Pro 120P:** pionowy ekran 750×1334 obsługuje także układ poziomy.
+- **Panele z 2 GB RAM:** duża liczba kart, duże obrazy, długie wykresy historii lub wymagające karty niestandardowe powodują przeładowania i przycięcia. Na NSPanel Pro używaj możliwie najlżejszych pulpitów, ponieważ ten panel ma najwolniejszy procesor z całej trójki.
+- **WF1589T:** dzięki 4 GB RAM w dużej mierze unika tych problemów.
 
-### Pomiary podczas pracy
-
-To pomiary poglądowe wykonane podczas pracy każdego panelu pod jego rzeczywistym obciążeniem. Nie są to wyniki kontrolowanego testu porównawczego.
-
-<div lang="en">
-
-|                | PX30 (mostly idle)        | WF1589T (active dashboard)   |
-| -------------- | ------------------------- | ---------------------------- |
-| CPU            | 9 %                       | 29 %                         |
-| Clock          | 408 MHz (of 1512)         | big cores 1608 MHz (of 2112) |
-| RAM used       | 508 / 1960 MB             | 2265 / 3897 MB               |
-| Temperature    | 49 °C                     | 63 °C                        |
-| Responsiveness | smooth, main thread 3.6 % | smooth, main thread 25.9 %   |
-
-</div>
-
-Pod względem wydajności CPU TPA10 plasuje się między tymi dwoma panelami.
-
-## Wskazówki dotyczące wdrożenia
-
-- **Geometria ekranu to pierwsze ograniczenie przy projektowaniu pulpitu.** Kwadratowy ekran NSPanel Pro 86P ma 480×480 pikseli (480×480 dp przy fabrycznej gęstości) i nadaje się do układu z jedną wąską kolumną. NSPanel Pro 120P ma pionowy ekran 750×1334 pikseli i obsługuje także układ poziomy. Ekran TPA10 o przekątnej 10,1 cala i rozdzielczości 1920×1200 pikseli mieści pulpity wielokolumnowe. WF1589T ma fabrycznie niską bazową gęstość logiczną, więc elementy interfejsu pozostają bardzo małe, dopóki nie zwiększysz tej gęstości. Projektuj pulpit z uwzględnieniem obszaru dostępnego w dp i proporcji ekranu panelu, a nie samej liczby pikseli. Bazowe logiczne DPI Androida to ustawienie układu, a nie fizyczne PPI ekranu.
-- **W panelach z 2 GB (PX30, TPA10) głównym ograniczeniem jest pamięć RAM.** WebView wyświetlający pulpit, Android i ewentualne aplikacje w tle dzielą około 2 GB. Rozbudowane pulpity z wieloma kartami, dużymi obrazami, długimi wykresami historii lub wymagającymi kartami niestandardowymi powodują przeładowania WebView i przycięcia. W modelu WF1589T 4 GB pamięci w znacznym stopniu zmniejsza presję na pamięć.
-- **NSPanel Pro ma najwolniejszy CPU z tej trójki** (Cortex-A35), więc przejścia i animacje działają na nim zauważalnie wolniej niż na urządzeniach z A55 lub A72. Projektuj dla niego możliwie lekkie pulpity.
-- **Jeśli korzystasz z wbudowanego renderera, przefiltruj subskrypcję encji Home Assistant, zanim uprościsz pulpit lub wymienisz panel.** Automatyczne uczenie encji pozwala odfiltrować stany niezwiązanych encji, zanim dotrą do WebView, przy zachowaniu zwykłego połączenia panelu z Home Assistant. Zobacz [Wydajność](/pl/manage/performance/).
-- **Aplikacja panelu mierzy pozostałe wąskie gardła.** Czas reakcji pulpitu, nieoczekiwane przeładowania, częstotliwość taktowania i ograniczanie taktowania CPU, presja na pamięć, najbardziej aktywne procesy oraz wskaźniki renderowania WebView pomagają odróżnić ograniczenia sprzętu od skutków obciążającego pulpitu lub nadmiaru danych.
+Jeśli pulpit działa wolno we wbudowanym rendererze, najpierw [przefiltruj jego encje](/pl/manage/performance/).

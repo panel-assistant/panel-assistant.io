@@ -1,6 +1,6 @@
 ---
 title: Meta Portal Mini
-description: Date hardware pentru Meta Portal Mini, un Portal de 8 inchi din a doua generație, cu aceeași platformă Qualcomm QCS605 ca exemplarul Portal 10 inchi (a doua generație) măsurat, și la ce te poți aștepta de la Panel Assistant pe acest model.
+description: Configurează Panel Assistant pe Meta Portal Mini de 8 inchi, un model netestat, și consultă specificațiile hardware.
 vendor: Meta
 model: Portal Mini
 soc: Qualcomm QCS605
@@ -9,51 +9,56 @@ screen: 8 inchi, 1280 × 800
 support: Netestat
 root: Fără root. Opțiunea ADB de la Meta ar trebui să fie suficientă
 webview_ships_with: 'Versiune neconfirmată pentru acest model'
-webview_can_reach: 'Neconfirmat. Restricția la furnizorul Meta pe firmware-ul din fabrică a fost verificată pe Portal 10" (a doua generație). Acest model nu a fost verificat'
+webview_can_reach: 'Versiune neconfirmată. Firmware-ul acceptă doar WebView de la Meta, deci numai Meta poate trece la o versiune mai nouă. Aceste informații provin din analiza firmware-ului și nu au fost încă verificate pe un dispozitiv'
 released: '2019'
 evidence: [documented, platform]
 sidebar:
   label: Portal Mini
   order: 2
-sourceCommit: e0363f58e1f5d1e1ef290e2bc3b240e3a89b015c
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-:::note
-**Netestat.** Niciun Portal Mini nu a rulat încă cu Panel Assistant. Un proprietar spune că panoul se identifică drept `omni`, aceeași platformă Android ca [Portal 10" (a doua generație)](/ro/hardware/panels/meta/portal-10-gen2/). Cu acest identificator, primește profilul familiei Meta Portal.
-:::
+**Netestat.** Panel Assistant nu a fost rulat încă pe niciun Portal Mini.
 
-Portal Mini este cel mai mic model Portal din a doua generație, cu un ecran de 8 inchi. O analiză publicată după demontare indică același procesor Qualcomm **QCS605** măsurat la modelul de 10" (a doua generație) și aceeași cantitate de memorie. În afară de ecran, este de așteptat să se comporte ca acel model.
+Urmează pașii pentru [Portal 10" (a doua generație)](/ro/hardware/panels/meta/portal-10-gen2/). Ar trebui să funcționeze și pe acest model.
 
-|               | Portal Mini                                                 | Portal 10" (a doua generație), măsurat |
-| ------------- | ----------------------------------------------------------- | -------------------------------------- |
-| Ecran         | 8 inchi, 1280×800                                           | 10,1 inchi, 1280×800                   |
-| SoC           | Qualcomm QCS605 (demontare TechInsights)                    | Qualcomm QCS605                        |
-| RAM           | 3 GB LPDDR4X                                                | Aproximativ 3 GB                       |
-| Stocare       | 8 GB                                                        | 6,7 GB pentru aplicații și date        |
-| Android       | 10                                                          | 10                                     |
-| Conectivitate | Wi-Fi 5, Bluetooth 5.0, USB-C în spatele grilei difuzorului | Wi-Fi, Bluetooth LE, USB-C             |
-| Lansare       | 2019                                                        | 2019                                   |
+<a id="set-it-up"></a>
 
-<a id="setup-and-use"></a>
+## Configurare
 
-## Configurare și utilizare
+1. Citește [Înainte să cumperi](/ro/hardware/panels/meta/portal-10-gen2/#before-you-buy). Trebuie să rămâi autentificat în contul Facebook, altfel s-ar putea să nu mai poți activa ADB.
+2. [Activează ADB](/ro/hardware/panels/meta/portal-10-gen2/#enabling-adb) (depanare prin USB). În mod implicit, ADB nu rămâne activ după repornire.
+3. [Instalează Panel Assistant](/ro/hardware/panels/meta/portal-10-gen2/#installing-panel-assistant). Pe Portal Mini, valoarea inițială pentru **Zoom (%)** este 100, nu 85. Schimb-o doar dacă tabloul de bord nu se afișează corect.
+4. Opțional, activează setarea **Menține activ ADB prin USB** din aplicația panoului. După o repornire, aceasta poate reactiva depanarea prin USB, nu și depanarea prin rețea.
 
-<span lang="en">Everything below was measured on the [Portal 10" (2nd gen)](/ro/hardware/panels/meta/portal-10-gen2/) and is expected to apply here, because this model runs the same Meta software on the same Android 10 platform.</span> Informațiile nu au fost verificate pe acest model. Consultă următoarele secțiuni din pagina respectivă:
+[Actualizările](/ro/hardware/panels/meta/portal-10-gen2/#updates) obișnuite nu necesită depanare prin USB sau prin rețea.
 
-- [Înainte să cumperi](/ro/hardware/panels/meta/portal-10-gen2/#before-you-buy), despre contul Meta care trebuie să rămână autentificat și ADB, care nu rămâne activ după repornire.
-- [Activarea ADB](/ro/hardware/panels/meta/portal-10-gen2/#enabling-adb) și [instalarea Panel Assistant](/ro/hardware/panels/meta/portal-10-gen2/#installing-panel-assistant).
-- [Ce funcționează](/ro/hardware/panels/meta/portal-10-gen2/#what-works) și [limitările actuale](/ro/hardware/panels/meta/portal-10-gen2/#current-limitations).
-- [Actualizări](/ro/hardware/panels/meta/portal-10-gen2/#updates), [confidențialitate](/ro/hardware/panels/meta/portal-10-gen2/#privacy) și [resetarea la setările din fabrică](/ro/hardware/panels/meta/portal-10-gen2/#recovery-factory-reset).
+Consultă apoi [ce funcționează](/ro/hardware/panels/meta/portal-10-gen2/#what-works), [limitările actuale](/ro/hardware/panels/meta/portal-10-gen2/#current-limitations) și [informațiile despre confidențialitate](/ro/hardware/panels/meta/portal-10-gen2/#privacy).
 
-La prima pornire, aplicația panoului alege profilul după informațiile raportate de dispozitivul Portal. Vezi [cum recunoaște aplicația un Portal](/ro/hardware/panels/meta/#how-to-tell-which-model-you-have). Cea mai utilă informație pe care o poate [trimite](https://github.com/panel-assistant/android/issues) un proprietar este numele de cod raportat de dispozitiv.
+Folosește [resetarea la setările din fabrică](/ro/hardware/panels/meta/portal-10-gen2/#recovery-factory-reset) doar ca ultimă soluție. Aceasta șterge totul, inclusiv aplicația panoului și setările ei. Pentru a configura din nou dispozitivul, trebuie să te autentifici la Meta.
+
+Un proprietar spune că Portal Mini se identifică drept `omni`, așa că primește [profilul familiei Meta Portal](/ro/hardware/panels/meta/#how-to-tell-which-model-you-have). Dacă ai un Portal Mini, te rugăm să [raportezi numele de cod al dispozitivului](https://github.com/panel-assistant/ha-integration/issues/new?template=owner_hardware_report.md).
+
+## Hardware
+
+|               | Portal Mini                                                 |
+| ------------- | ----------------------------------------------------------- |
+| Ecran         | 8 inchi, 1280×800                                           |
+| SoC           | Qualcomm QCS605                                             |
+| RAM           | 3 GB LPDDR4X                                                |
+| Stocare       | 8 GB                                                        |
+| Android       | 10                                                          |
+| Audio         | Difuzor, prezența microfoanelor nu este confirmată          |
+| Conectivitate | Wi-Fi 5, Bluetooth 5.0, USB-C în spatele grilei difuzorului |
+| Lansare       | 2019                                                        |
 
 <a id="firmware"></a>
 
 ## Versiuni de firmware
 
-Potrivit cercetării comunității, Portal Mini, cu numele de cod `omni`, firmware `3051355900018050` și nucleu `4.9.227-perf+`, a fost testat în contextul CVE-2026-43499. Vezi [secțiunea despre securitate și configurare a familiei](/ro/hardware/panels/meta/#cve-2026-43499-and-community-provisioning) pentru posibile avantaje, limite și sursă. Panel Assistant nu a testat independent acest exploit.
+Găsești versiunile în [catalogul de firmware pentru Portal Mini](/ro/hardware/firmware/builds/meta-portal-mini-8/).
 
-În [catalogul de firmware pentru Portal Mini](/ro/hardware/firmware/builds/meta-portal-mini-8/) găsești versiunile din index, adresele de descărcare originale Meta și copiile din Internet Archive.
+Potrivit cercetărilor comunității, firmware-ul `3051355900018050` a fost testat ca țintă pentru [CVE-2026-43499](/ro/hardware/panels/meta/#cve-2026-43499-and-community-provisioning). Panel Assistant nu are nevoie de acest exploit și nu l-a testat.
 
 <a id="sources"></a>
 

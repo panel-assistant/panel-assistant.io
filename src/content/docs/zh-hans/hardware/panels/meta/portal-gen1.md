@@ -1,20 +1,20 @@
 ---
-sourceCommit: 0e4a4f53bbbf411d2d2bf33d4075cdfe59fa633e
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 title: Meta Portal（第一代）和 Portal+（第一代）
-description: 介绍 2018 年发布的 Facebook Portal 和 Portal+ 的硬件资料、两款机型的差异，以及目前已知的 Panel Assistant 运行情况。第一代 Portal 使用 Meta 的 Android 9 平台。
+description: 介绍 2018 年发布、运行 Android 9 的 Facebook Portal 和 Portal+、两款机型的差异，以及如何试用 Panel Assistant。
 vendor: Meta
 model: Portal（第一代）、Portal+（第一代）
-soc: 未公开
+soc: Qualcomm Snapdragon 835 (MSM8998)
 android: '9'
 screen: 10.1 英寸，1280 × 800；Portal+ 为 15.6 英寸，1920 × 1080
 support: 未测试
-root: 未记录 root；Meta 记录了 ADB 开关，安装尚未测试
+root: 尚无获取 root 权限的记录；Meta 文档介绍了 ADB 开关，安装尚未测试
 webview_ships_with: '本型号尚未确认'
-webview_can_reach: '本型号尚未确认；原厂系统仅限 Meta 自有 WebView 的限制已在 Portal 10 英寸（第二代）上验证'
+webview_can_reach: '仅限厂商版本：固件仅接受 Meta 的 WebView。这一结论来自固件分析，尚未在实机上验证。Meta 为本型号提供的最新版本尚未确认'
 released: '2018'
 sold_as_note: '10.1 英寸横屏，1280×800，配备两个全频扬声器'
 covers:
-  - name: 'Portal+（第一代）'
+  - name: 'Portal+ (1st gen)'
     note: '15.6 英寸屏幕，1920×1080，可在横屏和竖屏之间旋转，配备两个高音单元和一个 4 英寸低音单元'
 evidence: [documented]
 sidebar:
@@ -22,55 +22,63 @@ sidebar:
   order: 5
 ---
 
-:::note
-**未经测试。** 目前还没有在第一代 Portal 上运行过 Panel Assistant。据设备所有者报告，两款机型均将自己标识为 Meta 的 Android 9 平台 `aloha`。在 Panel Assistant 1.1 中，两款机型各有一个尚未在实机上验证的专用配置文件。Android 报告硬件标识为 `ohana` 时，面板应用会选择 Portal（第一代）配置文件；设备和硬件标识均为 `aloha` 时，会选择 Portal+（第一代）配置文件。两者均不匹配的第一代 Portal 会使用 Meta Portal 系列配置文件。这些机型上的安装和硬件控制仍需测试。[Portal 10 英寸（第二代）](/zh-hans/hardware/panels/meta/portal-10-gen2/)使用不同的平台。
-:::
+**未经测试。** 目前还没有人在第一代（2018 年）Portal 或 Portal+ 上运行过 Panel Assistant。安装和硬件控制仍需测试。
 
-Facebook 于 2018 年 10 月同时公布 Portal 和 Portal+，这是该公司首批用于视频通话的智能显示器。两款机型于 11 月在美国上市，售价分别为 199 美元和 349 美元。它们具有相同的摄像头、麦克风和隐私控制，并运行相同的基于 Android 的 Meta 软件。屏幕与音响配置有所不同。卖家常把各代机型都简称为“Portal”，建议购买前核对发布年份和屏幕。
+<a id="if-you-want-to-try-one"></a>
+
+## 如果您想试用其中一款
+
+1. 购买前，请核对[发布年份和屏幕](/zh-hans/hardware/panels/meta/#models-and-support)。10 英寸（第二代）机型的屏幕尺寸相同，但标签上标有 **WD50JM**，并配有三档隐私滑动开关。
+2. 阅读[购买前](/zh-hans/hardware/panels/meta/portal-10-gen2/#before-you-buy)中的 Meta 账号和重启后 ADB 的相关说明，以及[恢复出厂设置](/zh-hans/hardware/panels/meta/portal-10-gen2/#recovery-factory-reset)的步骤。这些说明针对硬件不同的 10 英寸（第二代）机型，请在您的设备上逐项核实。
+3. 要允许电脑安装应用，请打开 **设置 › 调试 › 启用 ADB**。Meta 文档为两款机型都列出了此开关。请按照已在第二代设备上验证的[启用 ADB 步骤](/zh-hans/hardware/panels/meta/portal-10-gen2/#enabling-adb)操作。
+4. 尝试[通过 USB 安装](/zh-hans/hardware/panels/meta/portal-10-gen2/#installing-panel-assistant)。此方法尚未在这两款机型上测试。
+5. [提交硬件报告](https://github.com/panel-assistant/ha-integration/issues/new?template=owner_hardware_report.md)，附上面板应用诊断信息中的设备代号和 Android 版本。
 
 <a id="how-the-two-differ"></a>
 
 ## 两款机型的差异
 
-|          | Portal（第一代）                             | Portal+（第一代）                                     |
-| -------- | -------------------------------------------- | ----------------------------------------------------- |
-| 屏幕     | 10.1 英寸，1280×800，横屏                    | 15.6 英寸，1920×1080（1080p），可在横屏与竖屏之间旋转 |
-| 扬声器   | 两个全频单元，10 W                           | 两个高音单元和一个 4 英寸低音单元                     |
-| 摄像头   | 1200 万像素，140° 视野，自动取景和变焦       | 相同                                                  |
-| 麦克风   | 四个                                         | 相同                                                  |
-| 隐私     | 可断开摄像头和麦克风的按钮，以及卡扣式镜头盖 | 相同                                                  |
-| 无线连接 | Wi-Fi 和蓝牙                                 | 相同                                                  |
-| Android  | 9                                            | 9                                                     |
-| 处理器   | 未公开                                       | 未公开                                                |
-| 首发价格 | $199                                         | $349                                                  |
+|          | Portal（第一代）                             | Portal+（第一代）                            |
+| -------- | -------------------------------------------- | -------------------------------------------- |
+| 屏幕     | 10.1 英寸，1280×800，横屏                    | 15.6 英寸，1920×1080，可在横屏与竖屏之间旋转 |
+| 扬声器   | 两个全频单元，10 W                           | 两个高音单元和一个 4 英寸低音单元            |
+| 摄像头   | 1200 万像素，140° 视野                       | 相同                                         |
+| 麦克风   | 四个                                         | 相同                                         |
+| 隐私     | 可断开摄像头和麦克风的按钮，以及卡扣式镜头盖 | 相同                                         |
+| 无线连接 | Wi-Fi 和蓝牙                                 | 相同                                         |
+| 处理器   | Qualcomm Snapdragon 835 (MSM8998)            | 相同                                         |
 
-<a id="what-this-means-for-a-panel"></a>
+Portal+ 采用固定底座，适合摆放在桌面或架子上，不适合壁挂。
 
-## 用作面板时的注意事项
+<a id="what-to-expect"></a>
 
-- **ADB。** Meta 开发者文档在介绍 **<span lang="en">Settings › Debug › ADB Enabled</span>** 开关时，将第一代机型和后续机型一并列出。文档为这些机型记录了此开关，但在其上安装面板应用仍未经测试。在第二代设备上实测的步骤见[启用 ADB](/zh-hans/hardware/panels/meta/portal-10-gen2/#启用-adb)。
-- **Android 9** 高于 Panel Assistant 要求的最低版本 Android 8.0。
-- **传感器。** 据设备所有者报告，这两款机型有环境光传感器，但没有运动传感器，因此预计无法像第二代机型上的 Meta 软件那样在检测到运动时唤醒。
-- **Portal+ 底座。** Portal+ 的屏幕可在固定底座上转动，设计为摆放在桌面或架子上，不适合壁挂。
-- **Meta 账号、重启后的 ADB 和恢复出厂设置。** [购买前](/zh-hans/hardware/panels/meta/portal-10-gen2/#购买前)中的观察结果来自 10 英寸（第二代）设备。请在第一代设备上分别检查这些行为。
+## 使用须知
 
-如果您拥有其中一款，最有用的[反馈信息](https://github.com/panel-assistant/android/issues)是面板应用诊断信息中报告的设备代号和 Android 版本。
+- **Android。** 两款机型均运行 Android 9，高于 Panel Assistant 要求的最低版本 8.0。
+- **传感器。** 据设备所有者报告，两款机型有环境光传感器，但没有运动传感器，因此不要指望设备能感应动作自动唤醒。
+- **配置文件。** Panel Assistant 1.1 为两款机型分别提供了配置文件，尚未在实机上验证。据设备所有者报告，两款机型的设备标识均为 `aloha`，因此面板应用还会检查硬件名称：
+
+| Android 报告的信息               | 配置文件          |
+| -------------------------------- | ----------------- |
+| 硬件标识为 `ohana`               | Portal（第一代）  |
+| 设备和硬件标识均为 `aloha`       | Portal+（第一代） |
+| 第一代 Portal 不符合上述任一条件 | Meta Portal 系列  |
 
 <a id="firmware"></a>
 
-## 两款机型的固件
+## 固件
 
-社区研究报告称，两款第一代机型在平台为 `aloha`、固件为 `1041515800015050`、内核为 `4.4.153+` 时，均是 CVE-2026-43499 的已测试目标。可能的益处、限制和来源请参阅[该系列的安全与配置说明](/zh-hans/hardware/panels/meta/#cve-2026-43499-and-community-provisioning)。Panel Assistant 尚未独立测试此漏洞利用。
+各机型的构建版本和下载链接：
 
-每款机型都有固件目录，其中列有已编入索引的构建版本、Meta 原始下载地址及 Internet Archive 副本。
+- [Portal（第一代）](/zh-hans/hardware/firmware/builds/meta-portal-10-gen1/)
+- [Portal+（第一代）](/zh-hans/hardware/firmware/builds/meta-portal-plus-gen1/)
 
-- [Portal（第一代）固件](/zh-hans/hardware/firmware/builds/meta-portal-10-gen1/)。
-- [Portal+（第一代）固件](/zh-hans/hardware/firmware/builds/meta-portal-plus-gen1/)。
+据社区研究报告，研究人员已在运行固件 `1041515800015050` 的两款机型上测试了 CVE-2026-43499 漏洞利用方法。Panel Assistant 不需要也不使用此方法，且尚未对其进行测试。请参阅[构建版本、风险和来源](/zh-hans/hardware/panels/meta/#cve-2026-43499-and-community-provisioning)。
 
 <a id="sources"></a>
 
 ## 资料来源
 
-- [TechCrunch，2018 年 10 月](https://techcrunch.com/2018/10/08/facebook-portal/)。发布、售价、摄像头、麦克风、Portal+ 的旋转屏幕和低音单元、隐私按钮和镜头盖，以及基于 Android 的平台。
-- [GearBrain 评测](https://www.gearbrain.com/facebook-portal-smart-display-review-2627815886.html)。屏幕尺寸与分辨率、摄像头、扬声器和蓝牙。
-- [Meta 开发者文档：为 Android 应用配置 Portal](https://developers.meta.com/horizon/documentation/android-apps/portal-setup/)。ADB 步骤以及各机型的 Android 版本。
+- [TechCrunch，2018 年 10 月](https://techcrunch.com/2018/10/08/facebook-portal/)
+- [GearBrain 评测](https://www.gearbrain.com/facebook-portal-smart-display-review-2627815886.html)
+- [Meta：为 Android 应用配置 Portal](https://developers.meta.com/horizon/documentation/android-apps/portal-setup/)

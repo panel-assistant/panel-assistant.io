@@ -1,16 +1,16 @@
 ---
 title: Portworld YC-SM10P
-description: Compatibilità con la plancia segnalata da un proprietario e risultati di prove circoscritte per il Portworld YC-SM10P.
+description: Compatibilità segnalata dai proprietari e specifiche del Portworld YC-SM10P.
 vendor: Portworld
 model: YC-SM10P
-soc: Rockchip RK3566; RK3576 on the 2026 Android 14 version
+soc: Rockchip RK3566; RK3576 nella versione del 2026 con Android 14
 android: '11'
-screen: 10.1 in, 1280 × 800
+screen: 10,1 pollici, 1280 × 800
 sold_as:
   - brand: Sunworld
     name: 'YC-SM10P'
     note: 'Proposto da alcuni venditori con il nome Sunworld'
-support: Community-tested
+support: Testato dalla community
 evidence: []
 ownerReports:
   - schemaVersion: 1
@@ -37,7 +37,7 @@ ownerReports:
         outcome: works
         notes: Il proprietario ha riferito che la plancia funzionava bene con il renderer integrato e il profilo Generic. L'interazione tramite tocco non è stata confermata separatamente.
     limitations:
-      - Il resoconto sulla plancia precede le prove successive con il profilo della community. Il resoconto successivo corregge le indicazioni relative ai sensori.
+      - Questo resoconto sulla plancia precede le prove con il profilo della community. Per le correzioni relative ai sensori, consulta il resoconto successivo.
   - schemaVersion: 1
     id: android-138-corrected-hardware
     source: https://github.com/panel-assistant/android/issues/138#issuecomment-5570358840
@@ -60,13 +60,13 @@ ownerReports:
     results:
       - behavior: brightness
         outcome: works
-        notes: La regolazione della luminosità ha funzionato dopo aver concesso WRITE_SETTINGS.
+        notes: La regolazione della luminosità ha funzionato dopo la concessione del permesso WRITE_SETTINGS.
       - behavior: sleep-wake
         outcome: works
         notes: Durante la sospensione e la riattivazione, il proprietario ha osservato i valori 4 / 0 per lo stato di alimentazione della retroilluminazione e 0 / 120 per la luminosità.
       - behavior: light
         outcome: fails
-        notes: "Correzione. Il sensore indicato inizialmente non ha risposto. Un messaggio nel log sull'avvio dei sensori non ha confermato alcuna lettura."
+        notes: 'Correzione. Il sensore indicato inizialmente non ha risposto. La voce sensors-started nel log non ha confermato alcuna lettura.'
       - behavior: proximity
         outcome: fails
         notes: 'Correzione. Il sensore dichiarato non ha risposto. La segnalazione iniziale di funzionamento è stata ritirata.'
@@ -80,16 +80,21 @@ ownerReports:
         outcome: not-fitted
         notes: Non è stata segnalata la presenza di relè.
     limitations:
-      - Il profilo della community attivo era alla versione 0.1.1. L'hash esatto della revisione è sconosciuto.
+      - Era attiva la versione 0.1.1 del profilo della community. L'hash esatto della revisione è sconosciuto.
       - L'accesso diretto tramite su ha funzionato. La persistenza dell'helper restava da accertare.
-      - La compatibilità con la plancia era stata segnalata in precedenza con il profilo Generic. In questo resoconto non è stata confermata di nuovo separatamente con il profilo della community.
-sourceCommit: 4818f3643b069620cac3e87e1d37a390a0e87b25
+      - La compatibilità con la plancia era stata segnalata in precedenza con il profilo Generic. Questo resoconto non ne conferma separatamente la compatibilità con il profilo della community.
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-Un proprietario ha segnalato una compatibilità di base con la plancia usando il profilo Generic. Di seguito sono riportati separatamente i risultati dei singoli controlli e sensori. Questi riscontri non derivano da una verifica al banco e non attestano la compatibilità per tutte le versioni del firmware.
+Un proprietario ha segnalato una compatibilità di base con la plancia sulla versione con RK3566 e Android 11 usando il profilo Generic. I resoconti qui sopra riportano separatamente i risultati dei singoli controlli e sensori. Non abbiamo eseguito queste prove e i resoconti non coprono tutte le versioni del firmware.
+
+<a id="published-specifications"></a>
 
 ## Specifiche pubblicate
 
-Le inserzioni su AliExpress indicano uno schermo da 10.1 pollici con risoluzione di 1280 × 800. Due versioni sono in vendita con lo stesso nome di modello. Una descrive un Rockchip RK3566 con Android 11. I resoconti dei proprietari qui sopra riguardano questa versione. Un'altra descrive una versione del 2026 con RK3576, Android 14, 4 GB di RAM, uno schermo IPS e RJ45, RS485 e USB Type-C. Una terza propone il pannello come Sunworld YC-SM10P.
+Due versioni condividono lo stesso nome di modello, quindi prima dell'acquisto verifica il chip (RK3566 o RK3576) e la versione di Android. I venditori indicano uno schermo da 10,1 pollici con risoluzione di 1280 × 800.
 
-Questi dati si limitano a quanto dichiarato dai venditori nelle inserzioni consultate a novembre 2026. Per queste specifiche non sono riportate misurazioni. Il campo della marca in un'inserzione non identifica il venditore. [Inserzione del modello con RK3566](https://www.aliexpress.com/item/1005011952795896.html), [inserzione del modello con RK3576](https://www.aliexpress.com/item/1005012371267912.html), [inserzione con il nome Sunworld](https://www.aliexpress.com/item/1005012467458518.html).
+- **[Inserzione del modello con RK3566](https://www.aliexpress.com/item/1005011952795896.html):** Android 11, la versione a cui si riferiscono i resoconti dei proprietari.
+- **[Inserzione del modello con RK3576](https://www.aliexpress.com/item/1005012371267912.html):** versione del 2026 con Android 14, 4 GB di RAM, schermo IPS, RJ45, RS485 e USB Type-C.
+
+Venduto anche come [Sunworld YC-SM10P](https://www.aliexpress.com/item/1005012467458518.html). Questi dati provengono dalle dichiarazioni dei venditori consultate a novembre 2026, non da misurazioni.

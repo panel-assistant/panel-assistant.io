@@ -1,63 +1,69 @@
 ---
 title: Meta Portal+ (2. generáció)
-description: A 2021-es, 14 hüvelykes Meta Portal+ (2. generáció) műszaki adatai, valamint a Panel Assistant várható működése a 10 hüvelykes, második generációs Portalon mért eredmények alapján.
+description: A 2021-es, 14 hüvelykes Meta Portal+ (2. generáció) műszaki adatai és a beállítási útmutatókra mutató hivatkozások. A készüléket még nem teszteltük a Panel Assistanttal.
 vendor: Meta
 model: Portal+ (2. generáció)
 soc: Nem tették közzé
 android: '10'
 screen: 14 hüvelyk, 2160 × 1440
 support: Teszteletlen
-root: Nincs rootjog. A Meta ADB-kapcsolója várhatóan elegendő.
+root: Nincs szükség rootjogra. A Meta ADB-kapcsolója várhatóan elegendő.
 webview_ships_with: 'Ezen a modellen nem ismert'
-webview_can_reach: 'Nem ismert. Azt, hogy gyári firmware-en csak a Meta WebView-ja használható, a 10 hüvelykes, második generációs Portalon ellenőriztük. Ezen a modellen nincs ilyen ellenőrzés.'
+webview_can_reach: 'Nem ismert. A firmware csak a Meta WebView-ját fogadja el, így csak a Meta emelheti a verziószámot. Ezt a firmware-ből olvastuk ki, készüléken még nem ellenőriztük.'
 released: '2021'
 evidence: [documented, platform]
 sidebar:
   label: Portal+ (2. generáció)
   order: 3
-sourceCommit: e0363f58e1f5d1e1ef290e2bc3b240e3a89b015c
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-:::note
-**Teszteletlen.** A Panel Assistant még nem futott második generációs Portal+ készüléken, és a projekt még nem látta, milyen Android-kódnevet jelent. A panelalkalmazás a Meta Portal családprofilt választja, ha a készülék a közösségi kutatásban szereplő `cipher` kódnevet vagy az `omni` kódnevet jelenti. Egyébként a Generic profilt használja.
-:::
+**A Panel Assistanttal még nem teszteltük.**
 
-A második generációs Portal+ a 2021-es nagykijelzős Portal. A 14 hüvelykes, fekvő kijelző dönthető állványon van. A forgatható, 15,6 hüvelykes [első generációs Portal+](/hu/hardware/panels/meta/portal-gen1/) helyébe lépett. A Meta nem tette közzé a processzor adatait, de a készüléken ugyanaz az Android 10-es Portal-szoftver fut, mint a 10 hüvelykes második generációs modellen. Panelként használva a nagyobb és élesebb kijelző, valamint a kamera az érdemi eltérés.
-
-|             | Portal+ (2. generáció)                                              | 10 hüvelykes Portal (2. generáció), mért adatok |
-| ----------- | ------------------------------------------------------------------- | ----------------------------------------------- |
-| Kijelző     | 14 hüvelyk, 2160×1440, fekvő, dönthető állvány                      | 10,1 hüvelyk, 1280×800                          |
-| SoC         | Nem tették közzé                                                    | Qualcomm QCS605                                 |
-| Kamera      | 12 MP, 131°-os látómező                                             | 13 MP-es érzékelő                               |
-| Adatvédelem | Gomb a kamera és a mikrofon kikapcsolásához, beépített kameratakaró | Háromállású csúszka                             |
-| Hálózat     | Kétsávos Wi-Fi, Bluetooth 5.1                                       | Wi-Fi, Bluetooth LE                             |
-| Android     | 10                                                                  | 10                                              |
-| Megjelenés  | 2021                                                                | 2019                                            |
+Kövesd a tesztelt [Portal 10" (2. generáció)](/hu/hardware/panels/meta/portal-10-gen2/) beállítási lépéseit. Várhatóan itt is működnek, mert mindkét készüléken ugyanaz a Meta-szoftver fut Android 10-en.
 
 <a id="setup-and-use"></a>
 
 ## Beállítás és használat
 
-<span lang="en">Everything below was measured on the [Portal 10" (2nd gen)](/hu/hardware/panels/meta/portal-10-gen2/) and is expected to apply here, because this model runs the same Meta software on the same Android 10 platform.</span> Ezen a modellen ezt nem ellenőriztük. A részletek az alábbi szakaszokban olvashatók.
+1. Olvasd el a [Vásárlás előtt](/hu/hardware/panels/meta/portal-10-gen2/#before-you-buy) című részt. A Meta-fióknak bejelentkezve kell maradnia, és alapértelmezés szerint újraindításkor megszűnik az ADB-hozzáférés.
+2. [Engedélyezd az ADB-t](/hu/hardware/panels/meta/portal-10-gen2/#enabling-adb).
+3. [Telepítsd a Panel Assistantot](/hu/hardware/panels/meta/portal-10-gen2/#installing-panel-assistant).
+4. Ha a Meta Portal készülékcsalád profilját használod, igény szerint kapcsold be az **USB-s ADB bekapcsolva tartása** lehetőséget a **Konfigurálás** oldalon, a **Rendszer** speciális beállításai között. Újraindítás után ez visszakapcsolhatja az USB-s hibakeresést, a hálózati hibakeresést viszont nem.
+5. [Küldd be a készülék kódnevét](https://github.com/panel-assistant/ha-integration/issues/new?template=owner_hardware_report.md), amelyet a Portalod jelent. Ennél a modellnél még nem láttuk, milyen kódnevet jelent a készülék.
 
-- [Vásárlás előtt](/hu/hardware/panels/meta/portal-10-gen2/#before-you-buy), a bejelentkezve hagyandó Meta-fiókról és az újraindítás után megszakadó ADB-hozzáférésről.
-- [Az ADB engedélyezése](/hu/hardware/panels/meta/portal-10-gen2/#enabling-adb) és [a Panel Assistant telepítése](/hu/hardware/panels/meta/portal-10-gen2/#installing-panel-assistant).
-- [Mi működik?](/hu/hardware/panels/meta/portal-10-gen2/#what-works) és [Jelenlegi korlátok](/hu/hardware/panels/meta/portal-10-gen2/#current-limitations).
-- [Frissítések](/hu/hardware/panels/meta/portal-10-gen2/#updates), [adatvédelem](/hu/hardware/panels/meta/portal-10-gen2/#privacy) és [gyári visszaállítás](/hu/hardware/panels/meta/portal-10-gen2/#recovery-factory-reset).
+Az alkalmazás automatikusan [választ profilt](/hu/hardware/panels/meta/#how-to-tell-which-model-you-have). Ha a Portal+ a `cipher` vagy az `omni` kódnevet jelenti, az alkalmazás a Meta Portal készülékcsalád profilját használja. Egyébként az Általános profilt használja.
 
-Az első indításkor a panelalkalmazás a Portal által jelentett adatok alapján választ profilt. Lásd, [hogyan ismeri fel a Portal modellt](/hu/hardware/panels/meta/#how-to-tell-which-model-you-have). A tulajdonosok a legtöbbet azzal segíthetnek, ha [beküldik](https://github.com/panel-assistant/android/issues) az adott modell által jelentett eszközkódnevet.
+A közösségi kutatás szerint ennek a modellnek a kódneve `cipher`. A Panel Assistant a `cipher` kódnevű készülékeken még nem kapcsolja ki a Meta alkalmazás-ellenőrzését, így a rendszer elutasíthatja az alkalmazásfrissítéseket.
+
+Végső megoldásként várhatóan itt is működik a 10 hüvelykes modellnél leírt [gyári visszaállítás](/hu/hardware/panels/meta/portal-10-gen2/#recovery-factory-reset). Ez mindent töröl, és az újbóli beállításhoz be kell jelentkezned a Meta-fiókodba.
+
+<a id="hardware"></a>
+
+## Hardver
+
+|             | Portal+ (2. generáció)                                              |
+| ----------- | ------------------------------------------------------------------- |
+| Kijelző     | 14 hüvelyk, 2160×1440, fekvő, dönthető állvány                      |
+| SoC         | Nem tették közzé                                                    |
+| Kamera      | 12 MP, 131°-os látómező                                             |
+| Hang        | Négy mikrofon, két hangszóró és egy mélynyomó                       |
+| Adatvédelem | Gomb a kamera és a mikrofon kikapcsolásához, beépített kameratakaró |
+| Hálózat     | Kétsávos Wi-Fi, Bluetooth 5.1                                       |
+
+Összehasonlításként lásd a [10 hüvelykes modell műszaki adatait](/hu/hardware/panels/meta/portal-10-gen2/#specifications). A forgatható, 15,6 hüvelykes modell a [Portal+ (1. generáció)](/hu/hardware/panels/meta/portal-gen1/).
 
 <a id="firmware"></a>
 
 ## Firmware-verziók
 
-A közösségi vizsgálat a Portal+ (2. generáció) `cipher` eszközkódnevű, `4051355900018050` firmware-t és `4.9.227-perf+` kernelt futtató változatát a CVE-2026-43499 tesztelt célpontjaként említi. A lehetséges előnyökről, a korlátokról és a forrásról lásd [a család biztonsági és üzembe helyezési tudnivalóit](/hu/hardware/panels/meta/#cve-2026-43499-and-community-provisioning). A Panel Assistant saját vizsgálatban nem ellenőrizte a sérülékenység kihasználását.
+A [firmware-katalógusban](/hu/hardware/firmware/builds/meta-portal-plus-gen2/) megtalálod a buildeket és a letöltési hivatkozásokat.
 
-A [Portal+ (2. generáció) firmware-katalógusában](/hu/hardware/firmware/builds/meta-portal-plus-gen2/) megtalálod az indexelt buildeket, az eredeti Meta-letöltési címeket és az Internet Archive másolatait.
+A közösségi kutatás a `4051355900018050` firmware-t a `4.9.227-perf+` kernellel a CVE-2026-43499 tesztelt célpontjaként említi. A Panel Assistantnak nincs szüksége a sérülékenység kihasználására, és mi sem teszteltük. Lásd [a korlátokat és a forrást](/hu/hardware/panels/meta/#cve-2026-43499-and-community-provisioning).
 
 <a id="sources"></a>
 
 ## Források
 
-- [A Reviewed gyakorlati tesztje](https://www.reviewed.com/smarthome/content/facebook-portal-plus-review) és [a Stuff tesztje](https://www.stuff.tv/review/facebook-portal-review-brilliant-at-the-basics) a kijelzőről, kameráról, adatvédelmi kezelőszervekről és rádiós kapcsolatokról.
-- [Meta for Developers, a Portal beállítása androidos alkalmazásokhoz](https://developers.meta.com/horizon/documentation/android-apps/portal-setup/) az Android-verzióról és az ADB-eljárásról.
+- [Reviewed](https://www.reviewed.com/smarthome/content/facebook-portal-plus-review) és [Stuff](https://www.stuff.tv/review/facebook-portal-review-brilliant-at-the-basics): kijelző, kamera, adatvédelmi kezelőszervek és rádiós kapcsolatok.
+- [Meta for Developers: A Portal beállítása androidos alkalmazásokhoz](https://developers.meta.com/horizon/documentation/android-apps/portal-setup/): Android-verzió és az ADB beállításának menete.

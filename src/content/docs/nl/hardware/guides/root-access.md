@@ -1,46 +1,60 @@
 ---
 title: adb- en roottoegang verkrijgen
-description: Hoe elk gedocumenteerd wandpaneel adb en root bereikt, waarvoor de paneel-app root gebruikt en waar de precieze procedure per model staat.
+description: Hoe je op elk gedocumenteerd wandpaneel adb- en roottoegang krijgt en waarvoor de paneel-app root gebruikt.
 sidebar:
   label: adb- en roottoegang
   order: 1
-sourceCommit: f49bf12954ed3e89e5e32d635b4bbcb06095cf9b
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-Elk paneel bereikt adb en, waar beschikbaar, root via een andere route. Deze pagina geeft het algemene beeld; de precieze firmwareafhankelijke stappen staan op de pagina van elk paneel.
+Je kunt de paneel-app zonder root installeren en gebruiken. Met root heb je de volledige controle over Android die gewone apps missen. Wil je de [extra functies die root vereisen](#what-root-is-for) gebruiken? Loop dan eerst de controles hieronder door en volg daarna de instructies op [de pagina van je paneel](#routes-by-panel).
 
-## Waarvoor root dient
-
-De paneel-app installeert en draait zonder root. Root is alleen van belang voor hardware die Android niet aan een gewone app beschikbaar stelt:
-
-- **Sysfs- en invoerknooppunten van `system`.** Op sommige panelen zijn de led, knopverlichting en klimaatsensoren bestanden met eigenaar `system:system`, die een afgeschermde app niet kan schrijven of lezen. De paneel-app communiceert dan via een Unix-socket met een kleine root-helperdaemon, `hapaneld-helper`. Zie de [helperdocumentatie](https://github.com/panel-assistant/android/blob/main/helper/README.md).
-- **De achtergrondverlichting werkelijk uitschakelen, herstarten en de CPU-governor besturen.** Zonder rootroute vallen die terug op wat Android toestaat, bijvoorbeeld helderheid nul in plaats van de achtergrondverlichting stroomloos maken.
-- **Relais en GPIO-lijnen**, waar een paneel die alleen via root-sysfs beschikbaar stelt.
-
-De paneelapp controleert routes met verhoogde rechten wanneer ze die gebruikt. Een paneel zonder root heeft nog steeds het dashboard, de standaardsensoren, helderheidsregeling en de ondersteunde navigatie. Sommige bedieningselementen die verhoogde rechten vereisen, blijven zichtbaar als hun status kan worden uitgelezen, maar het wijzigen ervan kan mislukken als geen enkele route met verhoogde rechten werkt.
-
-## Routes per paneel
-
-- **[Sonoff NSPanel Pro](/nl/hardware/panels/sonoff/#gaining-adb-and-root-access).** Een `userdebug`-build met testsleutels en **zonder adb-wachtwoord**. De enige hindernis is de ontwikkelaarsmodus bereiken, wat afhangt van de eWeLink-firmware. Daarna `adb root`, opnieuw aankoppelen en een blijvende `su` installeren.
-- **[Tuya TPA10](/nl/hardware/panels/tuya/tpa10/#gaining-adb-and-root-access).** adb is **met een wachtwoord beveiligd**. De betrouwbare route is de achterdeur via de USB-diagnoseapp, en `su` is al aanwezig. Een kort script maakt netwerk-adb daarna blijvend beschikbaar over herstarts heen.
-- **[Electron WF1589T](/nl/hardware/panels/electron/wf1589t/#gaining-adb-and-root-access).** Een `userdebug`-build met Google Play. `adb root` werkt direct. De led is rechtstreeks vanuit de app te bedienen, dus root is zelden nodig.
-- **[Electron WF2489T (ZHICAI SMT1019)](/nl/hardware/panels/electron/wf2489t/#root-access-by-firmware-build).** De productiebuild uit de winkel heeft geen root. De `userdebug`-build van de leverancier is geroot, maar vereist opnieuw aankoppelen voordat de helper blijvend kan worden geïnstalleerd.
-- **[SMT156](/nl/hardware/panels/electron/smt156/).** Geen vanuit apps toegankelijke `su` op de gemelde installatie. USB `adb root`, de engineeringmodus van de fabrikant en blijvende ontgrendelroutes zijn niet getest.
-- **[Smatek S9E](/nl/hardware/panels/smatek/s9e/).** De fabrieksapp voert rootopdrachten uit en sommige exemplaren worden met ontgrendelde ontwikkelaarsmodus geleverd. `su` op appniveau is gemeld op firmware 1.1.0; toegang hangt nog af van het exemplaar en de firmware.
-- **[Shelly Wall Display](/nl/hardware/panels/shelly/).** Op een [Wall Display X2i](/nl/hardware/panels/shelly/wall-display-x2i/), getest met fabrieksfirmware 2.5.4, worden ontwikkelaarsopties en USB-foutopsporing via de app Instellingen ontgrendeld. adb verbindt daarna zonder autorisatiemelding en er is geen root: geen `su`, en `adb root` is niet beschikbaar. De paneel-app installeren en dagelijks gebruiken vereist daar geen root, maar de bevoorrechte functies op deze pagina wel. De andere modellen zijn niet getest; de oudere firmware is gericht op een `userdebug`-basisbuild, dus `adb root` werkt daar mogelijk als een adb-verbinding tot stand kan worden gebracht.
+<a id="before-you-change-anything"></a>
 
 ## Voordat je iets verandert
 
-- Zorg dat adb betrouwbaar werkt, bij voorkeur via het netwerk met de sleutel van je werkstation vooraf geautoriseerd, voordat je een fabrieksapp uitschakelt. Eerst een launcher, instellingenapp of hardware-app van de fabrikant uitschakelen kan je buitensluiten.
-- Houd een manier om te navigeren. Op een paneel zonder knoppen vervangen de navigatieacties van de paneel-app Terug en Recente apps van de fabrikant.
-- Controleer wat een update van de fabrikant verandert voordat je beslist of je die uitstelt: updates kunnen wijzigingen in de toegang terugdraaien, maar ook beveiligingslekken verhelpen. Zie [Firmware-updates en mogelijkheden](/nl/hardware/firmware/#firmware-updates-and-capabilities) en [Ongewenste updates stoppen](/nl/hardware/guides/firmware-backup-and-restore/#stop-unwanted-updates).
-- Maak een partitieback-up voordat je firmware op een geroot Rockchip-paneel wijzigt. Zie [Firmwareback-up en herstel](/nl/hardware/guides/firmware-backup-and-restore/).
-- Sommige routes vereisen `adb disable-verity`, wat het paneel herstart. Een met een pincode beveiligd paneel kan na een herstart zijn apps pas starten als iemand de pincode invoert, dus zorg dat je erbij bent.
+:::caution
+Zorg dat adb betrouwbaar werkt voordat je het startscherm (de launcher), de instellingenapp of een andere app van de fabrikant uitschakelt. Anders kun je jezelf buitensluiten.
+:::
+
+- **Autoriseer de adb-sleutel van je computer**, bij voorkeur met adb via het netwerk.
+- **Zorg dat je kunt blijven navigeren.** Heeft het paneel geen knoppen, gebruik dan de navigatieacties Terug en Recente apps van de paneel-app.
+- **Maak een back-up voordat je de firmware wijzigt.** Zodra je een Tuya TPA10 of Electron WF1589T hebt geroot, [maak je een back-up van de firmware](/nl/hardware/guides/firmware-backup-and-restore/). Lees voor een NSPanel Pro, Smatek S9E of Shelly in plaats daarvan de [opmerkingen per paneel](/nl/hardware/guides/firmware-backup-and-restore/#per-panel-notes).
+- **Weet hoe je terug kunt.** Volg bij een vastgelopen paneel de instructies in [Een vastgelopen paneel herstellen](/nl/hardware/guides/rescue-a-stuck-panel/).
+- **Zorg dat je bij het paneel bent als het een pincode heeft.** Sommige routes vereisen `adb disable-verity`, waardoor het paneel opnieuw opstart. De apps kunnen pas starten als iemand de pincode invoert.
+- **Controleer [updates van de fabrikant](/nl/hardware/firmware/#firmware-updates-and-capabilities) voordat je ze installeert of [pauzeert](/nl/hardware/guides/firmware-backup-and-restore/#stop-unwanted-updates).** Ze kunnen wijzigingen in de toegang terugdraaien, maar ook beveiligingslekken verhelpen.
+
+<a id="routes-by-panel"></a>
+
+## Routes per paneel
+
+- **[Sonoff NSPanel Pro](/nl/hardware/panels/sonoff/#gaining-adb-and-root-access)**: Geen adb-wachtwoord. De `userdebug`-build staat `adb root` toe. De toegang tot de ontwikkelaarsmodus hangt af van de eWeLink-firmware.
+- **[Tuya TPA10](/nl/hardware/panels/tuya/tpa10/#gaining-adb-and-root-access)**: adb is met een wachtwoord beveiligd. Gebruik op de geteste build `2.6.8-beta.33` de eigen diagnoseapp van het paneel via USB. Root (`su`) is al aanwezig. Volgens eigenaars ontbreekt `su` op `2.9.604` en `3.0.605`.
+- **[Electron WF1589T](/nl/hardware/panels/electron/wf1589t/#gaining-adb-and-root-access)**: De `userdebug`-build staat `adb root` toe. De app bedient de led zonder root.
+- **[Electron WF2489T (ZHICAI SMT1019)](/nl/hardware/panels/electron/wf2489t/#root-access-by-firmware-build)**: De productiebuild uit de winkel heeft geen root. De `userdebug`-build van de leverancier wel.
+- **[SMT156](/nl/hardware/panels/electron/smt156/)**: De gemelde installatie heeft geen `su` die apps kunnen gebruiken. `adb root` via USB, de engineeringmodus van de fabrikant en blijvende ontgrendeling zijn niet getest.
+- **[Smatek S9E](/nl/hardware/panels/smatek/s9e/)**: Sommige exemplaren worden met ontgrendelde ontwikkelaarsmodus geleverd. `su` op appniveau is gemeld op firmware 1.1.0, maar de toegang verschilt per exemplaar en firmwareversie.
+- **[Shelly Wall Display X2i](/nl/hardware/panels/shelly/wall-display-x2i/)**: Op de geteste fabrieksfirmware 2.5.4 kun je USB-foutopsporing ontgrendelen via de app Instellingen. Er is geen root. Voor het volledig uitschakelen van het scherm en het bedienen van de relais is geen root nodig.
+- **[Andere Shelly Wall Displays](/nl/hardware/panels/shelly/)**: Niet getest. Als je verbinding kunt maken met adb, werkt `adb root` mogelijk op de oudere firmware, die is gericht op een `userdebug`-basisbuild.
+
+<a id="what-root-is-for"></a>
+
+## Waarvoor root dient
+
+Het dashboard, de standaardsensoren, de helderheidsregeling en de ondersteunde navigatie werken zonder root. Afhankelijk van het paneel kan root de volgende extra mogelijkheden bieden:
+
+- **Led, knopverlichting en klimaatsensoren**, als Android die afschermt voor gewone apps.
+- **De achtergrondverlichting volledig uitschakelen.** Zonder root kunnen sommige panelen de helderheid alleen op nul zetten.
+- **Het paneel vanuit de app opnieuw opstarten en de CPU-governor wijzigen.** Geen van beide werkt zonder root.
+- **Android vergrendelen op het dashboard**, een instelling onder Configureren.
+- **Relais en GPIO-lijnen**, als het paneel die alleen met root toegankelijk maakt.
+
+Zonder root blijven sommige van deze bedieningselementen mogelijk zichtbaar, maar werken ze niet.
+
+<a id="potential-routes-on-other-firmware"></a>
 
 ## Mogelijke routes op andere firmware
 
-[CVE-2026-43499](https://github.com/CVEProject/cvelistV5/blob/main/cves/2026/43xxx/CVE-2026-43499.json) is een kwetsbaarheid in de Linux-kernel waarmee code die al lokaal wordt uitgevoerd hogere rechten kan verkrijgen. Het is een onderzoekskandidaat voor andere huidige en toekomstige paneelfamilies, niet alleen voor Meta Portal. Een kernelversie alleen toont niet aan dat er op een build van de fabrikant een bruikbare route bestaat: patches, de kernelconfiguratie en apparaatbeperkingen moeten worden gecontroleerd.
+[CVE-2026-43499](https://github.com/CVEProject/cvelistV5/blob/main/cves/2026/43xxx/CVE-2026-43499.json) is een kwetsbaarheid in de Linux-kernel en komt alleen in aanmerking voor onderzoek. Panel Assistant gebruikt deze kwetsbaarheid niet.
 
-Houd drie vragen gescheiden: kan een eigenaar eerst code installeren of uitvoeren; kan die code kernelrechten verkrijgen; en kan de paneel-app de resulterende toegang gebruiken, ook na een herstart? Tijdelijke rechten zouden kunnen helpen bij de installatie, ADB minder omslachtig maken, beheerinstellingen wijzigen of toegang tot afgeschermde hardware mogelijk maken. Op zichzelf levert dit geen blijvende roottoegang of een voor apps toegankelijke helper op.
-
-Het [onderzoek naar Meta Portal](/nl/hardware/panels/meta/#cve-2026-43499-and-community-provisioning) is een voorbeeld met exact gerapporteerde doelen en expliciete beperkingen. Het is geen algemeen installatieprogramma voor Panel Assistant en ook geen nieuw geleverde functie. De toepasbaarheid op Shelly en op gepatchte builds van fabrikanten is niet vastgesteld. Normale installatie en dagelijks gebruik blijven zonder root mogelijk waar het paneel die ondersteunt.
+De kernelversie alleen toont niet aan dat deze route op je firmware werkt. Het [onderzoek naar Meta Portal](/nl/hardware/panels/meta/#cve-2026-43499-and-community-provisioning) vermeldt de gemelde builds en beperkingen. Het is niet aangetoond dat de kwetsbaarheid bruikbaar is op Shelly-panelen of op gepatchte builds van fabrikanten.

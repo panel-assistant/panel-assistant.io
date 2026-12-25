@@ -1,7 +1,7 @@
 ---
 title: Sunworld YC-SM55P
-description: Ejerens rapport om dashboardkompatibilitet og afgrænsede testresultater for Sunworld YC-SM55P.
-sourceCommit: f48cae37b1569e09b02fb20336a54a662dfcbac6
+description: Slut en Sunworld YC-SM55P til Panel Assistant, og se, hvad der ifølge en ejer fungerer.
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 vendor: Sunworld
 model: YC-SM55P
 android: '14'
@@ -44,18 +44,36 @@ ownerReports:
       - Ejeren bekræftede, at der ikke var monteret et kamera. Angivelser i firmwaren alene bekræfter ikke, at hardwaren findes.
 ---
 
-En ejer rapporterer grundlæggende dashboardkompatibilitet med Generic-profilen. Resultaterne for de enkelte betjeningsfunktioner og sensorer er anført særskilt nedenfor. Rapporten bygger på ejerens observationer. Der er ikke foretaget en selvstændig undersøgelse af hardwaren, og resultaterne gælder ikke nødvendigvis andre firmwareversioner.
-
 <a id="initial-debugging-access"></a>
 
 ## Første adgang til fejlfinding
 
-I det undersøgte Android 14-build (`P76S01-A14-55P-MIPI-720x1280-20260722-V0.02`) leveres panelet med standard-Android 14 (`Launcher3QuickStep` og standardindstillingerne, uden producentens kiosklås). **Både USB-fejlfinding og netværks-ADB på TCP-port 5555 er slået til fra fabrikken.** Slut panelet til Wi-Fi eller Ethernet, find IP-adressen i Indstillinger, og angiv `<ip>:5555` i Panel Assistant, eller tilslut et USB-kabel med dataoverførsel og brug [USB-installationsprogrammet](/da/install/install-over-usb/). Standardtrinnene i Android 14 er også tilgængelige. Gå til **Indstillinger → Om tablet → Buildnummer** (tryk syv gange) og derefter **System → Udviklerindstillinger**.
+1. Slut panelet til Wi-Fi eller Ethernet, og find IP-adressen i Indstillinger.
+2. Vælg **Tilføj et panel på dit netværk** i Panel Assistant, og angiv adressen uden portnummer. Panel Assistant prøver automatisk port 5555.
 
-Sælgerne annoncerer også varianter med Android 11 eller 13, som ikke er verificeret ud fra firmwaren. Få derfor bekræftet Android-versionen, før du bestiller. Hvis panelet låser sig, så se [Få et fastlåst panel i gang igen](/da/hardware/guides/rescue-a-stuck-panel/).
+Du kan også bruge et USB-kabel med dataoverførsel og [USB-installationsprogrammet](/da/install/install-over-usb/). Det er ikke angivet her, hvor på kabinettet USB-porten sidder.
 
-<a id="published-specifications"></a>
+Det undersøgte build kører Android 14: `P76S01-A14-55P-MIPI-720x1280-20260722-V0.02`. USB-fejlfinding og netværks-ADB på TCP-port 5555 er slået til fra fabrikken.
 
-## Offentliggjorte specifikationer
+Hvis fejlfinding er slået fra på dit panel, skal du gå til **Indstillinger → Om tablet → Buildnummer** og trykke syv gange på buildnummeret. Åbn derefter **System → Udviklerindstillinger**, og [slå fejlfinding til](/da/install/prepare-a-panel/#1-developer-options-and-debugging-are-on).
 
-En annonce på AliExpress med mærket Sunworld beskriver en IPS-skærm på 5,5 tommer med 1280 × 720, to mikrofoner, en højttaler på 1 W, intet kamera og et RJ45-stik. Ifølge annoncen forsynes panelet med 12 V jævnstrøm eller strøm via Ethernet. Annoncens titel nævner også RS485. Sælgere anfører Android 11 eller 13, mens ejeren ovenfor rapporterede om en enhed med Android 14. Oplysningerne fra sælgeren blev læst i november 2026 og bygger ikke på målinger. [Annonce](https://www.aliexpress.com/item/1005012430488902.html).
+Hvis panelet låser sig, så se [Få et fastlåst panel i gang igen](/da/hardware/guides/rescue-a-stuck-panel/).
+
+<a id="what-works"></a>
+
+## Hvad fungerer
+
+En ejer rapporterede, at dashboardet fungerede på Android 14 med Generic-profilen. Betjeningsfunktioner og sensorer er angivet i ejerens rapport ovenfor. Resultaterne kan variere med andre firmwareversioner.
+
+<a id="before-you-buy"></a>
+
+## Før du køber
+
+Spørg sælgeren, hvilken Android-version du får. Nogle annoncer tilbyder Android 11 eller 13. Ingen af de to versioner er verificeret.
+
+Ifølge [en annonce på AliExpress](https://www.aliexpress.com/item/1005012430488902.html), læst i november 2026, har panelet følgende specifikationer:
+
+- IPS-skærm, intet kamera
+- to mikrofoner, højttaler på 1 W
+- RJ45-netværksstik. Kun annoncens titel nævner RS485
+- strøm fra 12 V jævnstrøm eller via Ethernet

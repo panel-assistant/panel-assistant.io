@@ -1,6 +1,6 @@
 ---
 title: Meta Portal Mini
-description: Характеристики Meta Portal Mini, 8-дюймового Portal другого покоління на тій самій платформі Qualcomm QCS605, що й перевірений у вимірюваннях Portal 10 дюймів (2-ге покоління), і чого очікувати від роботи Panel Assistant на цій моделі.
+description: Як налаштувати Panel Assistant на 8-дюймовому Meta Portal Mini, на якому його ще не перевіряли, та які характеристики має пристрій.
 vendor: Meta
 model: Portal Mini
 soc: Qualcomm QCS605
@@ -8,51 +8,61 @@ android: '10'
 screen: 8 дюймів, 1280 × 800
 support: Не перевірено
 root: Root-доступ не потрібен; імовірно, достатньо перемикача ADB від Meta
-webview_ships_with: 'Для цієї моделі не встановлено'
-webview_can_reach: 'Для цієї моделі не встановлено. На Portal 10 дюймів (2-ге покоління) підтверджено, що штатна прошивка дозволяє використовувати лише WebView від Meta.'
+webview_ships_with: 'Для цієї моделі невідомо'
+webview_can_reach: 'Невідомо — прошивка приймає лише WebView від Meta, тому оновити його до новішої версії може лише Meta. Це з’ясували під час аналізу прошивки, але на пристрої ще не перевіряли'
 released: '2019'
 evidence: [documented, platform]
 sidebar:
   label: Portal Mini
   order: 2
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-:::note
-**Не перевірено.** Panel Assistant ще не запускали на жодному Portal Mini. За повідомленням одного власника, пристрій визначає себе як `omni`: це та сама платформа Android, що й у [Portal 10" (2-ге покоління)](/uk/hardware/panels/meta/portal-10-gen2/), тому пристрій отримує профіль сімейства Meta Portal.
-:::
+**Не перевірено.** Panel Assistant ще не запускали на жодному Portal Mini.
 
-Portal Mini — найменший Portal другого покоління, з екраном 8 дюймів. В опублікованому розборі пристрою вказано той самий процесор Qualcomm **QCS605**, що й у 10-дюймової моделі другого покоління, на якій проводили вимірювання, і такий самий обсяг пам’яті. Тому, за винятком екрана, очікується, що Mini працюватиме так само.
+Виконайте кроки для [Portal 10" (2-ге покоління)](/uk/hardware/panels/meta/portal-10-gen2/). Очікується, що вони підійдуть і для цієї моделі.
 
-|                    | Portal Mini                                        | Portal 10" (2-ге покоління), за вимірюваннями |
-| ------------------ | -------------------------------------------------- | --------------------------------------------- |
-| Екран              | 8 дюймів, 1280×800                                 | 10,1 дюйма, 1280×800                          |
-| SoC                | Qualcomm QCS605 (розбір TechInsights)              | Qualcomm QCS605                               |
-| Оперативна пам’ять | 3 GB LPDDR4X                                       | Близько 3 GB                                  |
-| Сховище            | 8 GB                                               | 6,7 GB для застосунків і даних                |
-| Android            | 10                                                 | 10                                            |
-| Підключення        | Wi-Fi 5, Bluetooth 5.0, USB-C за решіткою динаміка | Wi-Fi, Bluetooth LE, USB-C                    |
-| Рік випуску        | 2019                                               | 2019                                          |
+<a id="set-it-up"></a>
 
-## Налаштування й використання
+## Налаштування
 
-Усе описане нижче виміряно на [Portal 10" (2-ге покоління)](/uk/hardware/panels/meta/portal-10-gen2/). Очікується, що це стосується й Mini, оскільки на ньому працює те саме програмне забезпечення Meta на тій самій платформі Android 10. На Mini цього ще не перевіряли. Прочитайте такі розділи на тій сторінці:
+1. Прочитайте розділ [Перед купівлею](/uk/hardware/panels/meta/portal-10-gen2/#before-you-buy). Не виходьте з облікового запису Facebook, інакше ви ризикуєте втратити можливість знову ввімкнути ADB.
+2. [Увімкніть ADB](/uk/hardware/panels/meta/portal-10-gen2/#enabling-adb) (налагодження через USB). За замовчуванням після перезапуску ADB вимикається.
+3. [Установіть Panel Assistant](/uk/hardware/panels/meta/portal-10-gen2/#installing-panel-assistant). Початкове значення параметра **Масштаб (%)** на Portal Mini — 100, а не 85. Змінюйте його лише тоді, коли інформаційна панель відображається неправильно.
+4. За бажанням увімкніть у застосунку панелі параметр **Залишати ADB через USB увімкненим**. Після перезапуску він може відновити налагодження через USB, але не через мережу.
 
-- [Перед купівлею](/uk/hardware/panels/meta/portal-10-gen2/#перед-купівлею): потрібно залишатися в обліковому записі Meta й знову вмикати ADB після перезапуску.
-- [Увімкнення ADB](/uk/hardware/panels/meta/portal-10-gen2/#увімкнення-adb) і [встановлення Panel Assistant](/uk/hardware/panels/meta/portal-10-gen2/#встановлення-panel-assistant).
-- [Що працює](/uk/hardware/panels/meta/portal-10-gen2/#що-працює) і [поточні обмеження](/uk/hardware/panels/meta/portal-10-gen2/#поточні-обмеження).
-- [Оновлення](/uk/hardware/panels/meta/portal-10-gen2/#оновлення), [конфіденційність](/uk/hardware/panels/meta/portal-10-gen2/#приватність) і [скидання до заводських налаштувань](/uk/hardware/panels/meta/portal-10-gen2/#відновлення-заводське-скидання).
+Для звичайних [оновлень](/uk/hardware/panels/meta/portal-10-gen2/#updates) не потрібне налагодження ні через USB, ні через мережу.
 
-Під час першого запуску застосунок панелі вибирає профіль за відомостями, які повідомляє Portal. Дивіться, [як застосунок панелі розпізнає Portal](/uk/hardware/panels/meta/#how-to-tell-which-model-you-have). Найкорисніші відомості, які власник може [надіслати](https://github.com/panel-assistant/android/issues), — це кодова назва, яку повідомляє пристрій.
+Потім перегляньте розділи [Що працює](/uk/hardware/panels/meta/portal-10-gen2/#what-works), [Поточні обмеження](/uk/hardware/panels/meta/portal-10-gen2/#current-limitations) і [Конфіденційність](/uk/hardware/panels/meta/portal-10-gen2/#privacy).
+
+Вдавайтеся до [скидання до заводських налаштувань](/uk/hardware/panels/meta/portal-10-gen2/#recovery-factory-reset) лише в крайньому разі. Воно стирає все, зокрема застосунок панелі та його налаштування. Для повторного налаштування потрібно пройти процедуру входу від Meta.
+
+За повідомленням одного власника, Portal Mini визначає себе як `omni`, тому отримує [профіль сімейства Meta Portal](/uk/hardware/panels/meta/#how-to-tell-which-model-you-have). Якщо у вас є Portal Mini, [повідомте кодову назву пристрою](https://github.com/panel-assistant/ha-integration/issues/new?template=owner_hardware_report.md).
+
+<a id="hardware"></a>
+
+## Апаратні характеристики
+
+|                    | Portal Mini                                        |
+| ------------------ | -------------------------------------------------- |
+| Екран              | 8 дюймів, 1280×800                                 |
+| SoC                | Qualcomm QCS605                                    |
+| Оперативна пам’ять | 3 ГБ LPDDR4X                                       |
+| Сховище            | 8 ГБ                                               |
+| Android            | 10                                                 |
+| Аудіо              | Динамік; наявність мікрофонів не підтверджено      |
+| Підключення        | Wi-Fi 5, Bluetooth 5.0, USB-C за решіткою динаміка |
+| Рік випуску        | 2019                                               |
+
+<a id="firmware"></a>
 
 ## Прошивка
 
-<div lang="en">
+Збірки можна знайти в [каталозі прошивок Portal Mini](/uk/hardware/firmware/builds/meta-portal-mini-8/).
 
-Community research reports Portal Mini on `omni`, firmware `3051355900018050`, kernel `4.9.227-perf+`, as a tested target for CVE-2026-43499. See [the family security and provisioning note](https://panel-assistant.io/hardware/panels/meta/#cve-2026-43499-and-community-provisioning) for possible benefits, limits and the source; Panel Assistant has not independently tested this exploit.
+За даними дослідників зі спільноти, на прошивці `3051355900018050` перевіряли експлойт для [CVE-2026-43499](/uk/hardware/panels/meta/#cve-2026-43499-and-community-provisioning). Panel Assistant не потребує цього експлойта, і команда Panel Assistant його не перевіряла.
 
-</div>
-
-У [каталозі прошивок Portal Mini](/uk/hardware/firmware/builds/meta-portal-mini-8/) є перелік збірок, оригінальні посилання на завантаження від Meta й копії в Internet Archive.
+<a id="sources"></a>
 
 ## Джерела
 

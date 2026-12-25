@@ -10,47 +10,53 @@ support: Ikke testet
 root: Ikke fastslått på denne modellen
 webview_ships_with: 'Ikke fastslått'
 webview_can_reach: 'Ikke fastslått. Ingen verifisert måte å oppdatere WebView-implementeringen på denne modellen.'
-released: '2025-01 (anslag)'
+released: '2025-01 (est.)'
 evidence: [firmware, documented]
 sidebar:
   label: Wall Display X2
   order: 2
-sourceCommit: e0363f58e1f5d1e1ef290e2bc3b240e3a89b015c
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-:::note
-**Ingen enheter av denne modellen er testet.** Panel Assistant velger den medfølgende profilen for eldre Shelly-modeller, som ennå ikke er kjørt på noen X2. På [seriesiden for Wall Display](/nb/hardware/panels/shelly/) finner du kilder, OTA-mekanismen for fastvare, tilgangsmåten og sikkerhetsmerknadene som gjelder hele serien.
-:::
-
-Wall Display X2, med fastvarekodenavn **Pegasus**, er et panel på 6,9 tommer og 1440×720 med Spreadtrum/UNISOC SC7731E (Cortex-A7) og Android 8.1. Den følger den eldre OTA-kanalen **WallDisplay** (armeabi-v7a) sammen med [originalmodellen](/nb/hardware/panels/shelly/wall-display/).
+**Ingen enheter av denne modellen er testet.** Spør Shelly hvordan du aktiverer USB-feilsøking for din modell og fastvare. Når USB-feilsøking er aktivert, bruker du [USB-installasjonsprogrammet](/nb/install/install-over-usb/) med en USB-datakabel.
 
 <a id="initial-debugging-access"></a>
 
-## Førstegangstilgang til feilsøking
+## Første tilgang til feilsøking
 
-**ADB over nettverket på TCP-port 5555 uten datamaskin er ikke bekreftet på denne modellen.** Førstegangsaktivering av USB-feilsøking og opplåsing gjennom leverandørens meny er også ubekreftet. [Fremgangsmåten for X2i](/nb/hardware/panels/shelly/wall-display-x2i/#unlocking-developer-mode) er bare bekreftet på X2i. Felles fastvare er ingen garanti for at den virker her. Be Shelly om fremgangsmåten for din modell og fastvare. Bruk [USB-installasjonsprogrammet](/nb/install/install-over-usb/) først når USB-feilsøking og en USB-datatilkobling er tilgjengelige. Et bygg med mulighet for root aktiverer ikke feilsøking i seg selv.
+[Fremgangsmåten for å låse opp X2i](/nb/hardware/panels/shelly/wall-display-x2i/#unlocking-developer-mode) er bare bekreftet på X2i. Det er ikke bekreftet at du kan installere uten datamaskin via ADB over nettverket på TCP-port 5555 på X2.
 
-<a id="also-sold-as"></a>
+<a id="panel-profile"></a>
 
-## Selges også som
+## Panelprofil
 
-Shelly Wall Display X2, SAWD-2A1XX10EU1, fastvarekodenavn Pegasus, enhets-ID e500_7731e_32u_o.
+Fra og med versjon 1.0.10 av panelappen har X2 en egen profil. Den er basert på Shellys fastvare og er ikke bekreftet på et fysisk panel. Appen velger profilen ut fra kodenavnet eller modellnummeret nedenfor. Et panel som bare oppgir navnet på kretskortet, `e500_7731e`, får den eldre, felles Shelly-profilen.
 
-|          |                                                                                                                                                                                                                                                    |
-| -------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| SoC      | Spreadtrum/UNISOC **SC7731E**, Cortex-A7                                                                                                                                                                                                           |
-| Skjerm   | **1440×720**, 6,9 tommer                                                                                                                                                                                                                           |
-| Android  | 8.1                                                                                                                                                                                                                                                |
-| ABI      | armeabi-v7a                                                                                                                                                                                                                                        |
-| Sensorer | Temperatur, luftfuktighet, omgivelseslys og nærhet er dokumentert. Tilgang via Androids API er ubekreftet.                                                                                                                                         |
-| Relé     | 1 utgang                                                                                                                                                                                                                                           |
-| Root     | Ikke fastslått på denne modellen. Det er ingen bekreftede opplysninger om byggtype i OTA-oppdateringen for akkurat denne modellen.                                                                                                                 |
-| Lansert  | Rundt januar 2025 (anslag). Kunngjort sammen med Shellys Gen4-serie på CES 2025 ([Shellys egen presseside for CES 2025](https://us.shelly.com/blogs/media-kit/shelly-is-set-to-launch-shelly-dimmer-gen3-and-shelly-wall-display-x2-at-ces-2025)). |
+<a id="specifications"></a>
 
-Se [seriesiden for Wall Display](/nb/hardware/panels/shelly/) for bakgrunnen for tilgangsmåten, endepunktene for OTA-oppdatering (kanalen `WallDisplay`) og fastvarehistorikken.
+## Spesifikasjoner
+
+|               |                                                                                                                          |
+| ------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| Modellnummer  | SAWD-2A1XX10EU1                                                                                                          |
+| Kodenavn      | Pegasus                                                                                                                  |
+| Enhets-ID     | e500_7731e_32u_o                                                                                                         |
+| SoC           | Spreadtrum/UNISOC **SC7731E**, Cortex-A7                                                                                 |
+| Skjerm        | **1440×720**, 6,9 tommer                                                                                                 |
+| Android       | 8.1                                                                                                                      |
+| ABI           | armeabi-v7a                                                                                                              |
+| Lyd           | **Mikrofon** og **høyttaler** på 0,8 W er dokumentert. Talefunksjonen er ikke testet.                                    |
+| Sensorer      | Temperatur, luftfuktighet, omgivelseslys og nærhet er dokumentert. Det er ikke bekreftet om apper kan lese av sensorene. |
+| Relé          | 1 utgang. Se [reléstyring](/nb/hardware/panels/shelly/#built-in-sensors-and-relay)                                       |
+| Root          | Ikke fastslått                                                                                                           |
+| Fastvarekanal | **WallDisplay** (eldre kanal)                                                                                            |
+| Lansert       | Januar 2025 (anslag)                                                                                                     |
+
+Fastvareoppdateringer og tilgang: [Wall Display-serien](/nb/hardware/panels/shelly/).
 
 <a id="source"></a>
 
-## Kilde
+## Kilder
 
-[Shellys kunnskapsbase for Wall Display X2](https://kb.shelly.cloud/knowledge-base/shelly-wall-display-x2).
+- [Shellys kunnskapsbase for Wall Display X2](https://kb.shelly.cloud/knowledge-base/shelly-wall-display-x2)
+- [Shellys presseside for CES 2025](https://us.shelly.com/blogs/media-kit/shelly-is-set-to-launch-shelly-dimmer-gen3-and-shelly-wall-display-x2-at-ces-2025)

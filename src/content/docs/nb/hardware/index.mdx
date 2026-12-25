@@ -1,18 +1,19 @@
 ---
 title: Maskinvare i panelene
-description: Fakta om maskinvare og eierrapporter for Android-paneler, med grunnlaget for opplysningene og installasjonsgrenser for hver modell.
+description: Fakta om maskinvare, eierrapporter og installasjonsbegrensninger for hvert Android-panel.
 sidebar:
   label: Oversikt
   order: 0
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
 import HardwareTable from '../../../../components/HardwareTable.astro';
 
-Disse sidene viser hvilken maskinvare hvert veggpanel har, og hvordan du kan bruke den. De dekker SoC, styring av LED, sensorer, knapper, NFC, Zigbee, releer og tilgang via adb og root. Det finnes nesten ingen offentlig dokumentasjon om enhetene som leveres. Opplysningene kommer derfor fra enheter i drift med root, fra `userdebug`-bygg med `adb root`, fra enheter uten root som er tilgjengelige via adb, fra innsendt diagnostikk og fra fastvareanalyse. På siden for hvert panel står det hva opplysningene bygger på.
+Åpne siden for panelet ditt fra [tabellen nedenfor](#panels). Sjekk fastvarekravene før du installerer.
 
-Home Assistant kan installere, oppdatere og reparere appen når et kompatibelt panel er klargjort. Noen fastvareversjoner for [Sonoff NSPanel Pro](/nb/hardware/panels/sonoff/#gaining-adb-and-root-access) skjuler bryteren for feilsøking. Med den testede fastvaren `2.6.8-beta.33` for [Tuya TPA10](/nb/hardware/panels/tuya/tpa10/#webview-update-this-first) er den medfølgende WebView-versjonen for gammel for et dashbord i dagens Home Assistant og må oppdateres manuelt. Se maskinvaresiden for hvert panel for å finne fastvarekravene. [Eierrapporten om Echo Show 5](/nb/hardware/panels/amazon/echo-show-5-gen2/) gjelder ett eksemplar som allerede kjører LineageOS. Den viser ingen fremgangsmåte for installasjon på Fire OS.
-
-Hvis panelet ditt ikke står på listen, kan du begynne med [enhetsprofiler](/nb/reference/profiles/). De beskriver maskinvaren i panelet uten at du må kompilere noe. Hvis panelet har et kamera som ikke kan velges i kamerakortet, kan du se i [fellesskapsprofilene](/nb/reference/profiles/community/). Merk maskinvareopplysninger som ikke er verifisert.
+- **Sonoff NSPanel Pro:** Noen fastvareversjoner skjuler bryteren for Android-feilsøking, som må være slått på for å installere. [Slå på feilsøking](/nb/hardware/panels/sonoff/#gaining-adb-and-root-access).
+- **Tuya TPA10:** Med den testede fastvaren `2.6.8-beta.33` er den medfølgende versjonen av WebView (nettlesermotoren i Android) for gammel for et moderne dashbord. [Oppdater den manuelt](/nb/hardware/panels/tuya/tpa10/#webview-update-this-first).
+- **Står ikke panelet i tabellen?** Det støttes likevel hvis det [oppfyller kravene](/nb/install/supported-panels/#every-other-android-panel).
 
 <a id="panels"></a>
 
@@ -20,88 +21,55 @@ Hvis panelet ditt ikke står på listen, kan du begynne med [enhetsprofiler](/nb
 
 <HardwareTable />
 
-Kolonnen **Støtte** (`support`) bruker disse verdiene. full betyr at prosjektet har verifisert en maskinvareprofil på en enhet prosjektet selv bruker. preliminary betyr at prosjektet har undersøkt en enhet det bruker, og at profilen fortsatt er eksperimentell. community-tested betyr at eiere kjører Panel Assistant på modellen. owner report only viser til én rapport om den angitte konfigurasjonen, uten verifisering fra prosjektet. untested betyr at en medfølgende profil passer eller antas å passe, og at testing på enheten gjenstår. research bygger på analyse av fastvare og dokumentasjon.
+Kolonnen `support` viser full støtte (profilen er verifisert på vår enhet) og foreløpig støtte (vi har undersøkt enheten vår, og profilen er eksperimentell). Andre verdier er testet av fellesskapet (eiere kjører Panel Assistant) og kun eierrapport (én eiers oppsett, som vi ikke har verifisert). De øvrige er ikke testet (testing på enheten gjenstår, og bare noen har en medfølgende profil) og under utredning (analyse av fastvare og dokumentasjon).
 
-:::tip
-Les [Sikkerhetskopiering og gjenoppretting av fastvare](/nb/hardware/guides/firmware-backup-and-restore/) før du endrer fastvaren på et rootet Tuya TPA10 eller Electron WF1589T. Disse Rockchip-panelene bruker `adb reboot loader` og `rkdeveloptool` i stedet for den vanlige knappekombinasjonen i Android. Veiledningen gjelder verken Shelly-familien, paneler uten root eller maskinvare som ikke er undersøkt. Den dokumenterer foreløpig ingen fremgangsmåte for gjenoppretting som skriver til enheten i Maskrom-modus.
+:::caution
+Les [Sikkerhetskopiering og gjenoppretting av fastvare](/nb/hardware/guides/firmware-backup-and-restore/) før du endrer fastvaren på et rootet Tuya TPA10 eller Electron WF1589T. Fremgangsmåten for sikkerhetskopiering og gjenoppretting gjelder ikke Shelly-paneler, paneler uten root eller maskinvare vi ikke har kartlagt. Veiledningen har ingen ferdig fremgangsmåte for gjenoppretting i Maskrom-modus.
 :::
 
 <a id="known-locked--unsupported-stock-panels"></a>
 
 ## Kjente paneler med låst eller ikke støttet fabrikkfastvare
 
-Enkelte Android-baserte veggpaneler og smartskjermer leveres med låst fabrikkfastvare som deaktiverer utvikleralternativer og ADB. Panel Assistant krever vanlig tilgang til Android-feilsøking for å kunne installeres. Derfor støttes ikke disse enhetene med fabrikkfastvaren, og prosjektet gir ingen veiledning i å låse opp oppstartslasteren, flashe fastvare eller skaffe utvidede rettigheter. På [Velg et panel](/nb/install/supported-panels/) står paneler som krever Android klargjort av eieren, i en egen del adskilt fra paneler der installasjon er mulig med fabrikkfastvaren.
+Panel Assistant kan ikke installeres på disse enhetene med fabrikkfastvaren, som blokkerer Android-feilsøking. Vi gir ingen veiledning i å låse opp enhetene eller flashe fastvare. Alle kan bare kjøre 32-biters `armeabi-v7a`-apper.
 
-- **[Aqara Panel Hub S1 Plus](/nb/hardware/panels/aqara/panel-hub-s1-plus/)** (`lumi.switch.agl003` / `lumi.switch.acn034`): låst oppstartslaster og et produksjonsbygg av Android 10 av typen `user` (`4.5.80_0016.0017`, `ro.secure=1`, `ro.adb.secure=1`, `ro.debuggable=0`, `persist.sys.usb.config=none`) uten utvikleralternativer eller ADB-bryter tilgjengelig for brukeren i `LumiSettings`; bare 32-biters `armeabi-v7a`. Maskinvareopplysninger på støttenivået for enheter klargjort av eieren er registrert på siden.
-- **[Amazon Echo Show 5 / 8 & Echo Spot (MT8163)](/nb/hardware/panels/amazon/echo-show-5-gen2/)** (`checkers`, `cronos`, `crown`, `rook`): Original Fire OS støttes ikke. Disse enhetene bruker kun 32-biters `armeabi-v7a`. LineageOS 18.1-fellesskapsprofilene kan bare importeres manuelt. I Panel Assistant 1.1 sjekker de `ro.product.system.device` og LineageOS-byggidentiteten, bruker `AccessibilityService` uten root-tilgang, har `brightness-zero` for skjermavslåing som standard (uten `bl_power`) og håndterer kameradekselet med lesetilgang. Echo Spot (`rook`) har en egen profil med kun omgivelseslyssensor. Det tidligere 1.0-utkastet for `cronos` bruker `brightness-zero`, men kom før LineageOS-sjekkene og driften uten root.
-- **[Lenovo ThinkSmart View](/nb/hardware/panels/lenovo/thinksmart-view/)** (`CD-18781Y` / `starfire`): Lenovos fabrikkfastvare (Microsoft Teams- eller Zoom-utgaven) er låst og støttes ikke; bare 32-biters `armeabi-v7a` (`com.android.webview` har Chromium 138 som øvre grense på Android 8.1). Det finnes en fellesskapsprofil for LineageOS 15.1 (Android 8.1) som bare kan importeres (profilrevisjon `0.4.0` for panelappen 1.1.0+ legger til kontrollen `ro.lineage.device=starfire`; det lenkede `0.3.0`-utkastet er fra før den). Maskinvareopplysninger på støttenivået for enheter klargjort av eieren er registrert på siden.
+- **[Aqara Panel Hub S1 Plus](/nb/hardware/panels/aqara/panel-hub-s1-plus/)** (`lumi.switch.agl003`, `lumi.switch.acn034`): låst oppstartslaster, ingen bryter for feilsøking.
+- **[Amazon Echo Show 5 / 8 og Echo Spot (MT8163)](/nb/hardware/panels/amazon/echo-show-5-gen2/)** (`checkers`, `cronos`, `crown`, `rook`): Fire OS støttes ikke. Fellesskapsprofilene kan bare importeres og krever at enheten allerede kjører LineageOS 18.1. Eierrapporten gjelder ett eksemplar av Echo Show 5.
+- **[Lenovo ThinkSmart View](/nb/hardware/panels/lenovo/thinksmart-view/)** (`CD-18781Y`, `starfire`): Fellesskapsprofilen kan bare importeres og krever at enheten allerede kjører LineageOS 15.1 (Android 8.1). Den nåværende versjonen krever panelappen 1.1. Det eldre utkastet `0.3.0` er for 1.0. WebView kan ikke oppdateres lenger enn til Chromium 138.
 
 <a id="guides-and-tools"></a>
 
 ## Veiledninger og verktøy
 
-- [Få tilgang via adb og root](/nb/hardware/guides/root-access/) gir en oversikt med lenker til fremgangsmåten for hver modell.
-- [Oppdater systemets WebView](/nb/hardware/guides/update-the-webview/) beskriver den vanligste feilen ved første gangs bruk av panelene, med medfølgende versjoner og erstatninger som er kjent for å fungere på hvert panel.
-- [Sikkerhetskopiering og gjenoppretting av fastvare](/nb/hardware/guides/firmware-backup-and-restore/) beskriver sikkerhetskopiering av partisjoner over nettverket og gjenoppretting i Loader-modus på rootede Rockchip-paneler.
-- [Fastvare](/nb/hardware/firmware/) inneholder fastvareoversikten for Sonoff NSPanel Pro og fremgangsmåten for å flashe den.
-- [Tredjepartsverktøy](/nb/hardware/tools/) viser alle de eksterne verktøyene disse sidene bygger på, og hva hvert verktøy brukes til.
-
-<a id="method"></a>
-
-## Metode
-
-- **Fysiske komponenter.** I²C-enheter som en driver er bundet til, leses fra `/sys/bus/i2c/devices/*/name`, ikke fra `…/drivers/`. Støttepakkene til Rockchip-kortene bygges med hundrevis av valgfrie drivere, så oppføringen i `drivers/` viser altfor mange enheter.
-- **Radioer.** Kildene er `pm list features` (`nfc`, `consumerir`, `bluetooth`, `ethernet` og så videre) og enhetsfilene under `/dev`.
-- **Sensorer som Android gjør tilgjengelige.** Kilden er `dumpsys sensorservice`.
-- **Styringsgrensesnitt.** Kildene er `/sys/class/leds`, `/dev` og attributtene til hver LED-enhet. Noen paneler oppgir informasjon selv, for eksempel TPA10 med `avsux_info` og `avsux_firmware`.
-
-Rettelser og tillegg om andre paneler er velkomne.
-
-Den enkelte profilen avgjør om modusen `Native` for navigasjonslinjen er tilgjengelig, uavhengig av produsent. Den medfølgende WF1589T-profilen angir den fordi Androids navigasjonslinje er verifisert på den fastvaren. Andre profiler kan slå på samme modus når systemets navigasjonslinje er bekreftet.
+- [Få adb- og root-tilgang](/nb/hardware/guides/root-access/): Slik får du tilgang til hver modell vi har dokumentert.
+- [Oppdater systemets WebView](/nb/hardware/guides/update-the-webview/): For dashbord som er tomme eller ikke fungerer som de skal.
+- [Fastvare](/nb/hardware/firmware/): Inneholder en advarsel om oppdatering av Shelly-paneler.
+- [Tredjepartsverktøy](/nb/hardware/tools/)
 
 <a id="performance-comparison"></a>
 
 ## Sammenligning av ytelse
 
-Tre av panelene med full støtte skiller seg tydelig fra hverandre i ytelse. **Sonoff NSPanel Pro (PX30)** er innstegsmodellen, **Tuya TPA10 (rk3566)** er i mellomklassen, og **Electron WF1589T (rk3576)** har mest kapasitet. Skjermens dimensjoner er den første begrensningen for utformingen. På panelene med 2 GB er RAM den avgjørende begrensningen. Tallene kommer fra panelappens egen ytelsesrapport og enhetenes spesifikasjoner.
+Tre paneler med full støtte, det tregeste først.
 
-<a id="specification-ladder"></a>
+|                      | NSPanel Pro (PX30)                         | TPA10 (rk3566)                                               | WF1589T (rk3576)                                                                                                                                                        |
+| -------------------- | ------------------------------------------ | ------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Klasse               | innstegsnivå                               | mellomklasse                                                 | toppklasse                                                                                                                                                              |
+| CPU                  | 4× Cortex-A35 ved 1,5 GHz                  | 4× Cortex-A55 ved 1,8 GHz                                    | 4× A72 ved 2,1 GHz pluss 4× A53 ved 1,9 GHz                                                                                                                             |
+| RAM                  | 2 GB                                       | 2 GB                                                         | 4 GB                                                                                                                                                                    |
+| GPU                  | Mali-G31                                   | Mali-G52 (2EE)                                               | Mali-G52 (MC3)                                                                                                                                                          |
+| Skjerm               | 86P: 480×480, **kvadratisk**, ca. 4 tommer | 1920×1200 i 16:10, ca. 10,1 tommer                           | 1920×1200 i 16:10, ca. 10,1 tommer                                                                                                                                      |
+| Oppdateringsfrekvens | 60 Hz                                      | 56 Hz                                                        | 60 Hz                                                                                                                                                                   |
+| Oppsett              | logisk grunntetthet på 160 dpi, 480×480 dp | logisk grunntetthet på 240 dpi, 212 anbefales                | logisk grunntetthet på 160 dpi, 1920×1200 dp. Brukergrensesnittet er svært lite før du [øker tettheten](/nb/hardware/panels/electron/wf1589t/#display-density-raise-it) |
+| Kamera               | ingen                                      | GC05A2, `Facing: Back`, H.264 via `OMX.rk.video_encoder.avc` | GC05A2, `Facing: Front`, H.264 via `c2.rk.avc.encoder`                                                                                                                  |
 
-### Spesifikasjoner etter ytelsesnivå
+<a id="choosing-a-dashboard-for-your-panel"></a>
 
-|                      | NSPanel Pro (PX30)                         | TPA10 (rk3566)                                               | WF1589T (rk3576)                                                                                                                                                               |
-| -------------------- | ------------------------------------------ | ------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| CPU                  | 4× Cortex-A35 ved 1,5 GHz                  | 4× Cortex-A55 ved 1,8 GHz                                    | 4× A72 ved 2,1 GHz pluss 4× A53 ved 1,9 GHz                                                                                                                                    |
-| RAM                  | 2 GB                                       | 2 GB                                                         | 4 GB                                                                                                                                                                           |
-| GPU                  | Mali-G31                                   | Mali-G52 (2EE)                                               | Mali-G52 (MC3)                                                                                                                                                                 |
-| Skjerm               | 480×480, **kvadratisk**, ca. 4 tommer      | 1920×1200 i 16:10, ca. 10,1 tommer, ca. 226 ppi              | 1920×1200 i 16:10, ca. 10,1 tommer, ca. 226 ppi                                                                                                                                |
-| Oppdateringsfrekvens | 60 Hz                                      | 56 Hz                                                        | 60 Hz                                                                                                                                                                          |
-| Oppsett              | logisk grunntetthet på 160 dpi, 480×480 dp | logisk grunntetthet på 240 dpi, 212 anbefales                | logisk grunntetthet på 160 dpi, 1920×1200 dp. Brukergrensesnittet er derfor svært lite før du [øker tettheten](/nb/hardware/panels/electron/wf1589t/#display-density-raise-it) |
-| Kamera               | intet                                      | GC05A2, `Facing: Back`, H.264 via `OMX.rk.video_encoder.avc` | GC05A2, `Facing: Front`, H.264 via `c2.rk.avc.encoder`                                                                                                                         |
-| Klasse               | innstegsnivå                               | mellomklasse                                                 | høy                                                                                                                                                                            |
+## Velg et dashbord for panelet ditt
 
-<a id="live-snapshot"></a>
+- **Skjerm:** Utform dashbordet etter panelets visningsområde i dp og skjermformat fremfor antallet piksler. NSPanel Pro 86P passer til én smal kolonne. TPA10 har plass til flere.
+- **NSPanel Pro 120P:** Skjermen på 750×1334 er stående og støtter også liggende visning.
+- **Paneler med 2 GB:** Mange kort, store bilder, lange historikkgrafer eller krevende egendefinerte kort får dashbordet til å laste inn på nytt og visningen til å hakke. Hold dashbordene på NSPanel Pro så enkle som mulig, siden modellen har den tregeste CPU-en av de tre.
+- **WF1589T:** Med 4 GB unngår du stort sett disse problemene.
 
-### Øyeblikksbilde under bruk
-
-Tallene illustrerer panelenes egen, reelle belastning. De er ikke fra en kontrollert ytelsestest.
-
-|                | PX30 (for det meste inaktiv) | WF1589T (aktivt dashbord)           |
-| -------------- | ---------------------------- | ----------------------------------- |
-| CPU            | 9 %                          | 29 %                                |
-| Klokkefrekvens | 408 MHz (av 1512)            | store kjerner på 1608 MHz (av 2112) |
-| RAM i bruk     | 508 / 1960 MB                | 2265 / 3897 MB                      |
-| Temperatur     | 49 °C                        | 63 °C                               |
-| Respons        | jevn, hovedtråd 3,6 %        | jevn, hovedtråd 25,9 %              |
-
-TPA10 ligger mellom de to i CPU-ytelse.
-
-<a id="practical-deployment"></a>
-
-## Praktisk bruk
-
-- **Skjermens dimensjoner er den første begrensningen for utformingen.** Den kvadratiske skjermen på NSPanel Pro 86P har 480×480 piksler (480×480 dp med fabrikktettheten) og passer til én smal kolonne. NSPanel Pro 120P har en stående skjerm på 750×1334 og støtter også liggende visning. Skjermen til TPA10 er på 10,1 tommer med 1920×1200, og har plass til dashbord med flere kolonner. WF1589T leveres med lav logisk grunntetthet, så brukergrensesnittet er svært lite før tettheten økes. Utform dashbordet etter panelets visningsområde i dp og skjermformat fremfor det fysiske antallet piksler. Androids logiske grunntetthet i dpi er en innstilling for oppsettet og tilsvarer ikke fysisk pikseltetthet i ppi.
-- **På panelene med 2 GB (PX30, TPA10) er RAM den avgjørende begrensningen.** Dashbordets WebView, Android og eventuelle apper i bakgrunnen deler rundt 2 GB. Tunge dashbord med mange kort, store bilder, lange historikkgrafer eller krevende egendefinerte kort får WebView til å laste inn på nytt og brukergrensesnittet til å hakke. De 4 GB på WF1589T fjerner stort sett denne begrensningen.
-- **NSPanel Pro har den tregeste CPU-en av de tre** (Cortex-A35), så overganger og animasjoner er synlig tregere enn på enheter med A55 eller A72. Hold dashbordene på denne modellen så enkle som mulig.
-- **Med den innebygde visningen bør du filtrere abonnementet på Home Assistant-entiteter før du forenkler dashbordet eller bytter ut panelet.** Automatisk innlæring av entiteter hindrer irrelevante tilstander i å nå WebView, mens panelets vanlige tilkobling til Home Assistant fortsetter som før. Se [Ytelsesjustering](/nb/manage/performance/).
-- **Panelappen måler flaskehalsene som gjenstår.** Responstid i dashbordet, uventede nye innlastinger, CPU-frekvens og nedklokking, minnepress, de mest aktive prosessene og målinger av gjengivelsen i WebView bidrar til å avklare om problemet skyldes maskinvaren, et krevende dashbord eller for mye data.
+Hvis et dashbord er tregt i den innebygde visningen, bør du først [filtrere entitetene på dashbordet](/nb/manage/performance/).

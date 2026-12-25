@@ -4,16 +4,25 @@ description: Hardwaregegevens en informatie van de fabrikant over app-installati
 vendor: Akubela
 model: HyPanel Supreme
 android: '12'
-screen: 12.35 in, 2560 × 1600
-support: Untested
+screen: 12,35 inch, 2560 × 1600
+support: Niet getest
 sold_as:
   - brand: Akubela
     name: PHX1
     note: Modelfamilie HyPanel Supreme
 evidence: [documented]
-sourceCommit: 0551cf94ff4c6a2a0712df07f29e36e00e5f7601
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-De HyPanel Supreme (PHX1) draait op Android 12. Akubela vermeldt voor de PHX1-ST een 12,35-inch touchscreen met een resolutie van 2560 × 1600 pixels, een 5 MP-camera met een privacyklep, Ethernet, RS485 en zes potentiaalvrije uitgangen. [Productpagina van de Akubela HyPanel Supreme](https://www.akubela.com/products/hypanel-supreme), [specificaties](https://www.akubela.com/parameter?id=phx1-param).
+Panel Assistant is niet getest op dit paneel. In de handleiding van Akubela lees je hoe je [andere apps (APK-bestanden) installeert](https://knowledge.akuvox.com/docs/install-third-party-app-on-akubela-panels) via het webportaal van het paneel. Hiervoor heb je firmwareversie 1001.1.31.37 of hoger nodig.
 
-Akubela beschrijft hoe je vanaf firmwareversie 1001.1.31.37 APK's van derden installeert via het webportaal van het paneel. De installatie en integratie van Panel Assistant zijn nog niet geverifieerd. [Handleiding van Akubela voor APK-installatie](https://knowledge.akuvox.com/docs/install-third-party-app-on-akubela-panels).
+Het paneel draait op Android 12. Akubela vermeldt voor de PHX1-ST:
+
+- 12,35-inch touchscreen met een resolutie van 2560 × 1600 pixels
+- 5 MP-camera met een privacyklep
+- Twee **microfoons** en twee **luidsprekers**; spraakbediening is niet getest
+- Ethernet, RS485 en zes potentiaalvrije uitgangen
+
+Zie het [specificatieblad (PDF)](https://shop.cie-group.com/files/HyPanel-Supreme-PHX1-ST.pdf) voor de afmetingen, montage, voeding en nominale waarden van de uitgangen.
+
+Andere bronnen: [productpagina](https://www.akubela.com/products/hypanel-supreme), [specificaties](https://www.akubela.com/parameter?id=phx1-param).

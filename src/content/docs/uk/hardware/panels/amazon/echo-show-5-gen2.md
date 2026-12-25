@@ -1,24 +1,24 @@
 ---
 title: Amazon Echo Show 5 (2-ге покоління, лише звіт власника про LineageOS)
-description: Один звіт власника про LineageOS 18.1 на Echo Show 5 2021 року. Panel Assistant не перевірив це на пристрої; заводська Fire OS не підтримується.
+description: Один звіт власника про LineageOS 18.1 на Echo Show 5 2021 року. Команда Panel Assistant не перевіряла цього на пристрої. Заводська Fire OS не підтримується.
 vendor: Amazon
-model: Echo Show 5 (2nd generation)
+model: Echo Show 5 (2-ге покоління)
 soc: MediaTek MT8163
 screen: 5,5 дюйма 960×480
 android: '11'
 support: Лише звіт власника
-root: Немає на заводській Fire OS; встановлена власником LineageOS 18.1 userdebug надає налагодження з правами root
+root: У заводській Fire OS немає доступу root. Установлена власником LineageOS 18.1 userdebug дає змогу налагоджувати систему з правами root
 webview_ships_with: 'AOSP System WebView у LineageOS 18.1 (Android 11)'
 webview_can_reach: 'Поточний System WebView для Android 11 (com.android.webview або com.google.android.webview, лише 32-бітний armeabi-v7a)'
 evidence: []
 requires_custom_os: true
 sold_as_note: 'Echo Show 5 (2-ге покоління, cronos), 5,5 дюйма 960×480, один звіт власника про LineageOS 18.1'
 covers:
-  - name: Echo Show 5 (1-ше покоління)
+  - name: Echo Show 5 (1st generation)
     note: Кодова назва checkers, екран 5,5 дюйма 960×480, MT8163, лише аналіз прошивки LineageOS 18.1 (без випробувань на реальному обладнанні)
-  - name: Echo Show 8 (1-ше покоління)
+  - name: Echo Show 8 (1st generation)
     note: Кодова назва crown, екран 8,0 дюйма 1280×800, MT8163, лише аналіз прошивки LineageOS 18.1 (без випробувань на реальному обладнанні)
-  - name: Echo Spot (1-ше покоління)
+  - name: Echo Spot (1st generation)
     note: Кодова назва rook, круглий екран 2,5 дюйма 480×480, TI OPT3001 лише для вимірювання освітленості (без датчика наближення), без служби шторки камери, MT8163, лише аналіз прошивки LineageOS 18.1 (без випробувань на реальному обладнанні)
 ownerReports:
   - schemaVersion: 1
@@ -45,7 +45,7 @@ ownerReports:
         outcome: untested
         notes: Власник повідомив, що застосунок добре працював із Generic. Звіт не описує перевірки інформаційної панелі, сенсорного керування чи підключення до Home Assistant.
     limitations:
-      - Працює на образі LineageOS 18.1 від спільноти. Panel Assistant не має підтримуваного способу встановлення на заводську Fire OS.
+      - Звіт стосується одного образу LineageOS 18.1 від спільноти. Panel Assistant не має підтримуваного способу встановлення на заводську Fire OS.
   - schemaVersion: 1
     id: android-28-profile
     source: https://github.com/panel-assistant/android/issues/28#issuecomment-4983311989
@@ -68,7 +68,7 @@ ownerReports:
     results:
       - behavior: brightness
         outcome: untested
-        notes: 'За повідомленням власника, діапазон регулювання підсвічування в Android становить від 10 до 255. Про регулювання яскравості з Home Assistant окремо не повідомлялося.'
+        notes: 'За повідомленням власника, діапазон регулювання підсвічування в Android становить від 10 до 255. Про зменшення яскравості з Home Assistant окремо не повідомлялося.'
       - behavior: light
         outcome: untested
         notes: 'Android повідомляє про вхідний канал для вимірювання навколишньої освітленості. Реакцію на фактичні зміни освітленості не підтверджено.'
@@ -83,34 +83,54 @@ ownerReports:
         notes: 'Про реле не повідомлялося.'
     limitations:
       - Діагностика власника від 12 липня показала, що попередній профіль розпізнав пристрій, коли ще постачався із застосунком. Із v0.9.5 чернетка доступна для ручного імпорту. Звіт передує цій чернетці.
-      - Обидва звіти надав той самий власник про той самий пристрій другого покоління 2021 року й той самий образ LineageOS.
-sourceCommit: ead1bdbb4717afd2d2256102c0163658d84a6bd9
+      - Обидва звіти надійшли від одного власника й стосуються того самого пристрою другого покоління 2021 року та того самого образу LineageOS.
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-Один власник повідомив про роботу ha-paneld на Echo Show 5 (2-ге покоління, 2021 рік, `cronos`) із LineageOS 18.1. Проєкт ще не підтвердив цього на пристрої. Заводська Fire OS не підтримується. Статичний аналіз образів LineageOS 18.1 від спільноти також описує споріднені моделі на MediaTek MT8163 (`checkers`, `crown` і `rook`, наведені вище), які ще не випробувано на реальному обладнанні; версії Kids і новіші покоління (як-от Echo Show 8 Gen 2 або Echo Show 5 Gen 3) не охоплено.
+Купуєте панель для Home Assistant? Виберіть іншу в [посібнику з вибору панелей](/uk/install/supported-panels/).
 
-Радимо вибрати іншу панель для інформаційної панелі Home Assistant. Якщо ви вже маєте одну з цих моделей Echo на MT8163 із LineageOS 18.1, дивіться [профіль спільноти й поради щодо вибору](/uk/reference/profiles/community/echo-show-5-gen2/): там наведено звіт власника, обмеження чернеток профілів і варіанти з кращою підтримкою.
+Якщо ваш Echo є [у списку нижче](#models) і вже працює на LineageOS 18.1, файл налаштувань для нього знайдете в [посібнику з профілю спільноти](/uk/reference/profiles/community/echo-show-5-gen2/). Наведені в посібнику кроки стосуються лише Echo Show 5 (2-ге покоління).
 
-## Обмеження заводської прошивки
+Для інших трьох моделей потрібен Panel Assistant 1.1. Завантажте [файл для `checkers` і `crown`](https://github.com/panel-assistant/android/blob/main/docs/profiles/unofficial/community-amazon-echo-show-lineageos18.yaml) або [файл для `rook`](https://github.com/panel-assistant/android/blob/main/docs/profiles/unofficial/community-amazon-echo-spot-lineageos18.yaml), а потім [імпортуйте його](/uk/reference/profiles/community/).
 
-Заводська Amazon Fire OS на Echo Show та Echo Spot не надає придатного режиму розробника чи звичайного способу встановлення сторонніх застосунків Android, тому заводська прошивка не підтримується. Panel Assistant не надає інструкцій із розблокування завантажувача, перепрошивання чи встановлення іншої операційної системи. У Panel Assistant 1.1 профілі спільноти лише для імпорту вимагають установленої власником LineageOS 18.1 (`ro.product.system.device` зі значенням `checkers`, `cronos`, `crown` або `rook` разом з ідентифікатором збірки LineageOS), тому заводська Fire OS ніколи їм не відповідає (попередня чернетка `cronos` для 1.0 у `main` з’явилася до цих перевірок LineageOS).
+Fire OS, з якою постачається Echo, не підтримується. У ній немає придатного для використання режиму розробника чи звичайного способу встановлення сторонніх застосунків Android. Panel Assistant не надає інструкцій із розблокування завантажувача чи заміни Fire OS на LineageOS.
 
-## Моделі та ідентифікація плати
+<a id="what-has-been-tested"></a>
 
-- **Echo Show 5 (1-ше покоління):** `ro.product.system.device=checkers`, `ro.product.system.model=Echo Show 5`, 5,5 дюйма 960×480, альбомна орієнтація (`amazon-checkers-lineage-18.1-checkers-v0.9`).
-- **Echo Show 5 (2-ге покоління):** `ro.product.system.device=cronos`, `ro.product.system.model=Echo Show 5 (2nd Generation)`, 5,5 дюйма 960×480, альбомна орієнтація (`amazon-cronos-lineage-18.1-cronos-v0.6`).
-- **Echo Show 8 (1-ше покоління):** `ro.product.system.device=crown`, `ro.product.system.model=Echo Show 8`, 8,0 дюйма 1280×800, альбомна орієнтація (`amazon-crown-lineage-18.1-crown-v0.7`).
-- **Echo Spot (1-ше покоління):** `ro.product.system.device=rook`, `ro.product.system.model=Echo Spot`, круглий екран 2,5 дюйма 480×480 (`amazon-rook-lineage-18.1-rook-v0.3`). Кодова назва `rook` означає Echo Spot 1-го покоління й не охоплює Echo Show 8 (2-ге покоління).
+## Що перевірено
 
-## Довідка з обладнання для пристроїв, підготовлених власником
+[Один власник повідомив](https://github.com/panel-assistant/android/issues/28), що запустив застосунок для панелі (ha-paneld) на Echo Show 5 (2-ге покоління, `cronos`) із LineageOS 18.1. Команда проєкту ще не підтвердила цього на пристрої.
 
-Наведені нижче відомості про обладнання походять зі статичного аналізу чотирьох образів LineageOS 18.1 від спільноти й не перевірені на реальному стендовому пристрої.
+Інші три моделі не випробувано на реальному обладнанні. Версії Kids не охоплено. Новіші покоління, як-от Echo Show 8 (2-ге покоління) або Echo Show 5 (3-тє покоління), також не охоплено.
 
-- **SoC та ABI:** MediaTek MT8163, Android 11 (API 30, `RQ3A.211001.001`, `userdebug`, SELinux у режимі permissive), **лише 32-бітний користувацький простір `armeabi-v7a`** (`ro.product.cpu.abilist=armeabi-v7a,armeabi`; `abilist64` порожній). 64-бітні виконувані файли (`arm64-v8a`) не працюватимуть. Конфігурація фреймворку Android 11 дозволяє як `com.android.webview`, так і `com.google.android.webview` (`armeabi-v7a`).
-- **Підсвічування й вимкнення екрана:** Яскравість регулює стандартний параметр `Settings.System.screen_brightness` (`0`–`255`) через `mediatek,lcd-backlight`. Цей інтерфейс використовує клас LED MediaTek замість вузла `bl_power` у Linux. У прошивках із підтвердженим сенсорним контролером Goodix (`checkers`, `cronos` і `rook`) файл `goodix-ts.idc` не оголошує `touch.wake = 1`. Аналіз образів не підтвердив контролер на `crown`. Тому в Panel Assistant 1.1 профілі спільноти типово використовують `brightness-zero` без root, щоб зберегти можливість пробудження дотиком, доки стендові випробування не покажуть, чи `accessibility-lock` (`GLOBAL_ACTION_LOCK_SCREEN`) в Android 11 дає змогу пробудити екран дотиком чи потребує натискання фізичної кнопки гучності.
-- **Робота без root:** Стандартна LineageOS 18.1 надає `/system/bin/adb_root` лише для налагодження через ADB, а команда `su` недоступна застосункам. У Panel Assistant 1.1 профілі спільноти працюють без root (`platform.su_form: none`, `platform.app_can_su: false`). Увімкніть Android `AccessibilityService` на панелі, щоб використовувати віддалені дотики, знімки екрана та керування панеллю навігації без доступу застосунку до `su`.
-- **Типовий масштаб:** `community-cronos-lineageos18.yaml` задає `setting_defaults.dashboard_zoom: 85` для широкої й невисокої області перегляду 5,5-дюймового екрана 960×480. Echo Show 8 (`1280×800`) вміщує типові інформаційні панелі зі масштабом 100%, а для круглого екрана Echo Spot (`480×480`) потрібне окреме компонування з коротким оглядом або карткою годинника.
-- **Захисна шторка камери (лише читання):** На `checkers`, `cronos` і `crown` служба `EchoParts` керує апаратним перемикачем `9` (`SW_CAMERA_LENS_COVER`). Panel Assistant вважає фізичний перемикач шторки доступним виключно для читання й ніколи не захоплює його та не записує в нього. Echo Spot (`rook`) не має служби шторки камери `EchoParts`.
-- **Датчики:** На Echo Show 5/8 (`checkers`, `cronos`, `crown`) освітленість і наближення доступні через Android `SensorManager` (Solteam `JSA1214`, I2C `0x44`). На платі Echo Spot (`rook`) встановлено TI `OPT3001` (I2C `0x44`), який вимірює лише освітленість. Оптичного датчика наближення немає, тож окремий профіль вимикає його пошук. Показники на реальних пристроях ще не досліджено.
-- **Кнопки, звук і температура:** Клавіші гучності й фізична кнопка вимкнення мікрофона через `gpio-keys` / `mute-gpio`; стандартні Android `AudioRecord` / `AudioTrack` (`amazon_wrapper`, з підсилювачем динаміка TI TAS5805M на `cronos`); стандартні теплові зони MediaTek у `/sys/class/thermal/thermal_zone*/temp` (тисячні частки градуса C); стандартне налагодження з правами root у LineageOS 18.1 (`/system/bin/adb_root`), коли власник увімкнув його в параметрах розробника.
-- **Недоступні:** Встановлення на заводську Fire OS, вбудована команда `su` для застосунків у стандартній LineageOS 18.1, оптичний датчик наближення на Echo Spot (`rook`), виконання 64-бітних файлів (`arm64-v8a`), а також вбудовані реле, Ethernet/PoE чи радіомодулі Zigbee/Thread.
+<a id="models"></a>
+
+## Моделі
+
+У Panel Assistant 1.1 профілі спільноти перевіряють `ro.product.system.device` та ідентифікатор збірки LineageOS. У попередній чернетці профілю `cronos` для застосунку панелі версії 1.0 перевірки LineageOS немає.
+
+| Модель                       | `ro.product.system.device` | Екран                      | Проаналізований образ LineageOS              |
+| ---------------------------- | -------------------------- | -------------------------- | -------------------------------------------- |
+| Echo Show 5 (1-ше покоління) | `checkers`                 | 5,5 дюйма 960×480          | `amazon-checkers-lineage-18.1-checkers-v0.9` |
+| Echo Show 5 (2-ге покоління) | `cronos`                   | 5,5 дюйма 960×480          | `amazon-cronos-lineage-18.1-cronos-v0.6`     |
+| Echo Show 8 (1-ше покоління) | `crown`                    | 8,0 дюйма 1280×800         | `amazon-crown-lineage-18.1-crown-v0.7`       |
+| Echo Spot (1-ше покоління)   | `rook`                     | 2,5 дюйма 480×480, круглий | `amazon-rook-lineage-18.1-rook-v0.3`         |
+
+<a id="hardware-details"></a>
+
+## Відомості про обладнання
+
+Ці відомості отримано під час аналізу чотирьох образів LineageOS. На реальному пристрої їх не перевіряли.
+
+- **Процесор:** MediaTek MT8163, Android 11. Працюють лише 32-бітні застосунки `armeabi-v7a`.
+- **WebView:** `com.android.webview` або `com.google.android.webview`.
+- **Вимкнення екрана:** У профілях версії 1.1 за замовчуванням використовується `brightness-zero`, щоб зберегти можливість пробудження дотиком до отримання результатів стендових випробувань. Пробудження дотиком не підтверджено. Також невідомо, чи в режимі `accessibility-lock` екран прокидається від дотику, чи потрібно натиснути кнопку гучності.
+- **Сенсорне керування:** На `checkers`, `cronos` і `rook` у файлі `goodix-ts.idc` не оголошено `touch.wake = 1`. Сенсорний контролер на `crown` не підтверджено.
+- **Доступ root:** Профілі версії 1.1 працюють без root, тому застосунок не має прав root. Увімкніть службу `AccessibilityService` в Android для віддалених дотиків, знімків екрана й керування панеллю навігації. `/system/bin/adb_root` призначено лише для налагодження через ADB.
+- **Розмір інформаційної панелі:** У файлі `community-cronos-lineageos18.yaml` задано `dashboard_zoom: 85`. На Echo Show 8 стандартні інформаційні панелі вміщуються в масштабі 100%. Для Echo Spot потрібне компонування з карткою короткого огляду або годинника.
+- **Шторка камери:** На `checkers`, `cronos` і `crown` Panel Assistant може лише зчитувати стан фізичного перемикача. Echo Spot не має служби шторки камери.
+- **Камера й мікрофон:** Роботу не підтверджено на жодній із чотирьох моделей.
+- **Датчики Echo Show 5 і 8 (показники на реальних пристроях не перевірено):** Образи надають доступ до даних про освітленість і наближення (`JSA1214`). У звіті власника для Echo Show 5 (2-ге покоління) датчика наближення не зазначено.
+- **Датчики Echo Spot (показники на реальному пристрої не перевірено):** Є датчик освітленості `OPT3001`, оптичного датчика наближення немає.
+- **Кнопки й звук:** Клавіші гучності, кнопка вимкнення мікрофона та стандартна звукова система Android.
+- **Не встановлено:** Реле, Ethernet, PoE, Zigbee і Thread.

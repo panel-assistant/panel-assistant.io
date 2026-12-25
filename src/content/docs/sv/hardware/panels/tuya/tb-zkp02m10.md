@@ -6,8 +6,11 @@ model: TB-ZKP02M10GY
 screen: 10,1 tum
 support: Otestad
 evidence: [documented]
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-TSC Solution listar TB-ZKP02M10GY på Tuya Expo som en kontrollpanel på 10,1 tum med Zigbee. Listningen anger att panelen är svart och finns i versioner för den kinesiska och den brittiska marknaden. [Leverantörens produktlistning på Tuya Expo](https://www.tuyaexpo.com/product/1133230).
+Panel Assistant har inte testats på den här panelen. Det är inte bekräftat vilken processor eller vilket operativsystem panelen har eller om den har **mikrofon** eller **högtalare**.
 
-Listningen anger varken processor eller operativsystem. Förhållandet till [TPA10](/sv/hardware/panels/tuya/tpa10/) och kompatibiliteten med Panel Assistant har ännu inte verifierats.
+För en testad Tuya-panel på 10,1 tum, se [TPA10](/sv/hardware/panels/tuya/tpa10/). Det är inte bekräftat om de två panelerna har samma hårdvara.
+
+TSC Solution listar panelen på [Tuya Expo](https://www.tuyaexpo.com/product/1133230) som en kontrollpanel på 10,1 tum med Zigbee. Listningen anger att panelen är svart och finns i versioner för den kinesiska och den brittiska marknaden.

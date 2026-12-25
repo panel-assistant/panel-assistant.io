@@ -1,6 +1,6 @@
 ---
 title: Meta Portal+ (2e generatie)
-description: Hardwaregegevens van de Meta Portal+ (2e generatie), een 14-inch Portal uit 2021, en wat je op basis van metingen aan de Portal 10 inch (2e generatie) kunt verwachten als je er Panel Assistant op gebruikt.
+description: Hardwaregegevens en links voor het instellen van de Meta Portal+ (2e generatie), de 14-inch Portal uit 2021 die nog niet is getest met Panel Assistant.
 vendor: Meta
 model: Portal+ (2nd gen)
 soc: Niet gepubliceerd
@@ -9,56 +9,57 @@ screen: 14 inch, 2160 × 1440
 support: Niet getest
 root: Geen root nodig; naar verwachting volstaat de ADB-schakelaar van Meta
 webview_ships_with: 'Voor dit model niet vastgesteld'
-webview_can_reach: 'Voor dit model niet vastgesteld. Dat de standaardfirmware alleen Meta als WebView-aanbieder toestaat, is bevestigd op de Portal 10 inch (2e generatie).'
+webview_can_reach: 'Niet vastgesteld — de firmware accepteert alleen de WebView van Meta, dus alleen Meta kan de versie verhogen. Dit blijkt uit de firmware en is nog niet op een toestel gecontroleerd'
 released: '2021'
 evidence: [documented, platform]
 sidebar:
   label: Portal+ (2e generatie)
   order: 3
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-<div lang="en">
+**Niet getest met Panel Assistant.**
 
-:::note
-**Niet getest.** Panel Assistant heeft nog op geen enkele Portal+ van de tweede generatie gedraaid. De Android-codenaam die het toestel doorgeeft is nog niet vastgesteld. De paneel-app kiest het profiel voor de Meta Portal-serie als het toestel `cipher` doorgeeft, de codenaam die volgens onderzoek uit de community bij dit model hoort, of als het `omni` doorgeeft. Anders gebruikt de app het generieke profiel.
-:::
+Volg de stappen voor de geteste [Portal 10" (2e generatie)](/nl/hardware/panels/meta/portal-10-gen2/). Naar verwachting gelden ze ook voor dit model, omdat beide dezelfde Meta-software op Android 10 gebruiken.
 
-The Portal+ (2nd gen) is the 2021 large-screen Portal: a 14 in landscape screen on a tilting stand, replacing the rotating 15.6 in [Portal+ (1st gen)](https://panel-assistant.io/hardware/panels/meta/portal-gen1/). Meta has not published its processor, but it runs the same Android 10 Portal software as the 10" (2nd gen), and the differences that matter for a panel are the larger, sharper screen and the camera.
+<a id="setup-and-use"></a>
 
-</div>
+## Instellen en gebruiken
 
-|             | Portal+ (2e generatie)                                                            | Portal 10" (2e generatie), gemeten |
-| ----------- | --------------------------------------------------------------------------------- | ---------------------------------- |
-| Scherm      | 14 inch, 2160×1440, liggend, kantelbare standaard                                 | 10.1 inch, 1280×800                |
-| SoC         | Niet gepubliceerd                                                                 | Qualcomm QCS605                    |
-| Camera      | 12 MP, beeldhoek van 131°                                                         | 13 MP-sensor                       |
-| Privacy     | Knop om camera en microfoon uit te schakelen, ingebouwde afdekking voor de camera | Schuifknop met drie standen        |
-| Netwerk     | Dualband-wifi, Bluetooth 5.1                                                      | Wi-Fi, Bluetooth LE                |
-| Android     | 10                                                                                | 10                                 |
-| Uitgebracht | 2021                                                                              | 2019                               |
+1. Lees [Voordat je koopt](/nl/hardware/panels/meta/portal-10-gen2/#before-you-buy). Je moet aangemeld blijven bij je Meta-account en standaard wordt ADB bij een herstart uitgeschakeld.
+2. [Schakel ADB in](/nl/hardware/panels/meta/portal-10-gen2/#enabling-adb).
+3. [Installeer Panel Assistant](/nl/hardware/panels/meta/portal-10-gen2/#installing-panel-assistant).
+4. Optioneel, met het profiel voor de Meta Portal-serie: ga naar **Configureren** en schakel bij de geavanceerde instellingen voor **Systeem** de optie **USB-ADB ingeschakeld houden** in. Na een herstart kan deze optie USB-foutopsporing weer inschakelen, maar foutopsporing via het netwerk niet.
+5. [Stuur de codenaam door die je Portal meldt](https://github.com/panel-assistant/ha-integration/issues/new?template=owner_hardware_report.md). We hebben zelf nog geen codenaam van dit model gezien.
 
-<div lang="en">
+De app [kiest zelf het profiel](/nl/hardware/panels/meta/#how-to-tell-which-model-you-have). Als je Portal+ `cipher` of `omni` doorgeeft, gebruikt de app het profiel voor de Meta Portal-serie. Anders gebruikt de app het generieke profiel.
 
-## Setup and use
+Onderzoek uit de community noemt `cipher` als codenaam voor dit model. Panel Assistant schakelt de appcontrole van Meta op `cipher` nog niet uit, waardoor app-updates geweigerd kunnen worden.
 
-Everything below was measured on the [Portal 10" (2nd gen)](https://panel-assistant.io/hardware/panels/meta/portal-10-gen2/) and is expected to apply here, because this model runs the same Meta software on the same Android 10 platform. It has not been checked on this model. Read each section on that page:
+Als laatste redmiddel werkt de procedure voor het [herstellen van de fabrieksinstellingen](/nl/hardware/panels/meta/portal-10-gen2/#recovery-factory-reset) van het 10-inch model naar verwachting ook hier. Hiermee wis je alles. Om het toestel opnieuw in te stellen, moet je je bij Meta aanmelden.
 
-- [Before you buy](https://panel-assistant.io/hardware/panels/meta/portal-10-gen2/#before-you-buy): the Meta account that has to stay signed in, and ADB that does not survive a restart.
-- [Enabling ADB](https://panel-assistant.io/hardware/panels/meta/portal-10-gen2/#enabling-adb) and [installing Panel Assistant](https://panel-assistant.io/hardware/panels/meta/portal-10-gen2/#installing-panel-assistant).
-- [What works](https://panel-assistant.io/hardware/panels/meta/portal-10-gen2/#what-works) and [current limitations](https://panel-assistant.io/hardware/panels/meta/portal-10-gen2/#current-limitations).
-- [Updates](https://panel-assistant.io/hardware/panels/meta/portal-10-gen2/#updates), [privacy](https://panel-assistant.io/hardware/panels/meta/portal-10-gen2/#privacy) and the [factory reset](https://panel-assistant.io/hardware/panels/meta/portal-10-gen2/#recovery-factory-reset).
+## Hardware
 
-On first start the panel app picks the profile from what the Portal reports about itself; see [how the panel app recognises a Portal](https://panel-assistant.io/hardware/panels/meta/#how-to-tell-which-model-you-have). The device codename this model reports is the most useful thing an owner can [send in](https://github.com/panel-assistant/android/issues).
+|         | Portal+ (2e generatie)                                                            |
+| ------- | --------------------------------------------------------------------------------- |
+| Scherm  | 14 inch, 2160×1440, liggend, kantelbare standaard                                 |
+| SoC     | Niet gepubliceerd                                                                 |
+| Camera  | 12 MP, beeldhoek van 131°                                                         |
+| Audio   | Vier microfoons, twee luidsprekers en een subwoofer                               |
+| Privacy | Knop om camera en microfoon uit te schakelen, ingebouwde afdekking voor de camera |
+| Netwerk | Dualband-wifi, Bluetooth 5.1                                                      |
+
+Bekijk ter vergelijking de [specificaties van het 10-inch model](/nl/hardware/panels/meta/portal-10-gen2/#specifications). Het draaibare model van 15,6 inch is de [Portal+ (1e generatie)](/nl/hardware/panels/meta/portal-gen1/).
 
 ## Firmware
 
-Community research reports Portal+ (2nd gen) on `cipher`, firmware `4051355900018050`, kernel `4.9.227-perf+`, as a tested target for CVE-2026-43499. See [the family security and provisioning note](https://panel-assistant.io/hardware/panels/meta/#cve-2026-43499-and-community-provisioning) for possible benefits, limits and the source; Panel Assistant has not independently tested this exploit.
+In de [firmwarecatalogus](/nl/hardware/firmware/builds/meta-portal-plus-gen2/) vind je builds en downloads.
 
-See the [Portal+ (2nd gen) firmware catalogue](https://panel-assistant.io/hardware/firmware/builds/meta-portal-plus-gen2/) for indexed builds, original Meta download URLs and Internet Archive copies.
+Onderzoekers uit de community noemen firmware `4051355900018050` met kernel `4.9.227-perf+` als getest doelwit voor CVE-2026-43499. Panel Assistant heeft dit niet nodig en we hebben het zelf niet getest. Zie [de beperkingen en de bron](/nl/hardware/panels/meta/#cve-2026-43499-and-community-provisioning).
 
-## Sources
+<a id="sources"></a>
 
-- [Reviewed hands-on review](https://www.reviewed.com/smarthome/content/facebook-portal-plus-review) and [Stuff review](https://www.stuff.tv/review/facebook-portal-review-brilliant-at-the-basics): screen, camera, privacy controls and radios.
-- [Meta for Developers: Portal setup for Android apps](https://developers.meta.com/horizon/documentation/android-apps/portal-setup/): Android version and the ADB procedure.
+## Bronnen
 
-</div>
+- [Reviewed](https://www.reviewed.com/smarthome/content/facebook-portal-plus-review) en [Stuff](https://www.stuff.tv/review/facebook-portal-review-brilliant-at-the-basics): scherm, camera, privacyfuncties en draadloze verbindingen.
+- [Meta for Developers: Portal instellen voor Android-apps](https://developers.meta.com/horizon/documentation/android-apps/portal-setup/): Android-versie en ADB-procedure.

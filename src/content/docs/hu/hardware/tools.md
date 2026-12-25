@@ -1,0 +1,56 @@
+---
+title: Külső eszközök
+description: A panelek hardveroldalain említett külső eszközök és beszerzési helyük.
+sidebar:
+  label: Külső eszközök
+  order: 2
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+---
+
+Először nézd meg az ismert beállítási lépéseket [a paneled hardveroldalán](/hu/hardware/). Egyes paneleken és bizonyos firmware-verzióknál külön eszköz kell a hibakeresés bekapcsolásához, mielőtt telepíthetnéd a Panel Assistant alkalmazást.
+
+<a id="access-and-shell"></a>
+
+## Hozzáférés és parancssor
+
+| Eszköz                            | Mire használható?                                                                                                                                                                                                                                                                                                                                                                                                                                                         | Hol érhető el?                                                                                   |
+| --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| **adb** (Android Debug Bridge)    | Parancsok futtatására, alkalmazások (APK-k) telepítésére és [partícióképek másolására](/hu/hardware/guides/firmware-backup-and-restore/) USB-n vagy hálózaton keresztül (5555-ös port). A Home Assistant SSH-bővítményei nem tartalmazzák. Ha valamelyik bővítményből szeretnéd használni, a beállításaiban add hozzá az `android-tools` csomagot a Terminal & SSH esetén az `apks`, az Advanced SSH & Web Terminal esetén a `packages` listához.                         | [Android fejlesztői dokumentáció](https://developer.android.com/tools/adb)                       |
+| **SuperSU `su` 2.76**             | [Rootjogosultság megadására a panelalkalmazásnak a Sonoff NSPanel Pro készüléken](/hu/hardware/panels/sonoff/#gaining-adb-and-root-access).                                                                                                                                                                                                                                                                                                                               | Nincs hozzá hivatkozás. Statikus bináris fájl, amelyet az `adb push` paranccsal másolhatsz át.   |
+| **ultra-small-launcher**          | A fejlesztői beállítások elérésére az NSPanel Pro azon firmware-verzióin, amelyeknél az eWeLink alkalmazás nem kínál fejlesztői módot. Akkor is helyreállíthatod vele a panelt, ha elakad a gyártó QR-kódos képernyőjén. **A telepítéshez helyreállítási módban kell elindítanod a panelt, ami törli az alkalmazásait és a beállításait.** Először olvasd el [Az adb- és roothozzáférés megszerzése](/hu/hardware/panels/sonoff/#gaining-adb-and-root-access) című részt. | [Letöltés a blakadder oldaláról](https://blakadder.com/nspanel-pro-sideload/#install-a-launcher) |
+| **Tuya diagnosztikai alkalmazás** | [A Tuya TPA10 első elérésére](/hu/hardware/panels/tuya/tpa10/#gaining-adb-and-root-access). Amíg az alkalmazás nyitva van, az adb USB-n keresztül jelszó nélkül működik.                                                                                                                                                                                                                                                                                                  | A panelen, a Fejlesztői beállítások között                                                       |
+
+<a id="webview-builds"></a>
+
+## WebView-verziók
+
+A WebView jeleníti meg az irányítópultodat. [A rendszer WebView összetevőjének frissítése](/hu/hardware/guides/update-the-webview/) című útmutatóból megtudhatod, melyik panelhez melyik verzió megfelelő. A fájlokra mutató hivatkozásokat is ott találod.
+
+| Eszköz                          | Mire használható?                                                                                                                                                                                                                                                                                    | Hol érhető el?                                                                                                                                                                           |
+| ------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **LineageOS System WebView**    | A cseréhez ajánlott verzió (`com.android.webview`) Android 8.1 esetén a 138-as (NSPanel Pro), Android 10 és újabb rendszereken a 150-es (TPA10). A Home Assistant kameráinak élőképe automatikusan elindul vele. A Smatek S9E készüléken még egyetlen helyettesítő változat működését sem igazolták. | [A Panel WebView tükörtárhelyén közzétett kiadás](https://github.com/panel-assistant/android/releases/tag/webview-mirror)                                                                |
+| **Cromite SystemWebView**       | Tartalék megoldás (a TPA10-en a Cromite 147). Blokkolja az automatikus lejátszást, így a kamerák élőképét koppintással kell elindítanod. A SystemWebView változatot használd, ne a Cromite böngészőalkalmazást.                                                                                      | [A Panel WebView tükörtárhelyén közzétett kiadás](https://github.com/panel-assistant/android/releases/tag/webview-mirror)                                                                |
+| **APKMirror**                   | A LineageOS WebView 138 APK-fájlja innen is letölthető.                                                                                                                                                                                                                                              | [APKMirror](https://www.apkmirror.com/apk/lineageos/android-system-webview-2/android-system-webview-138-0-7204-63-2-release/android-system-webview-138-0-7204-63-8-android-apk-download) |
+| **Magisk OpenWebView**          | A közösség beszámolói szerint a Smatek S9E készüléken használható megoldás.                                                                                                                                                                                                                          | Nincs hozzá hivatkozás                                                                                                                                                                   |
+| **Shelly WebView-frissítő ZIP** | A `com.google.android.webview` 119-es verziójának telepítésére az eredeti Wall Display készüléken (`SAWD-0A1XX10EU1`). Az `ISRG Root X2` tanúsítvány megőrzéséhez a frissítést a `2.8.x` firmware telepítése **előtt** alkalmazd, vagy utána telepítsd újra a `2.8.x` verziót.                       | [repo.shelly.cloud](https://repo.shelly.cloud/firmware/SAWD-0A1XX10EU1/stable/SAWD-0A1XX10EU1-WebViewUpdate.zip)                                                                         |
+
+<a id="rockchip-flashing-and-recovery"></a>
+
+## Rockchip-firmware írása és helyreállítása
+
+| Eszköz                           | Mire használható?                                                                                                                                                                                                                                                                                     | Hol érhető el?                                                                                                       |
+| -------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| **rkdeveloptool**                | Partíció helyreállítására USB-n keresztül, kizárólag a TPA10 és a WF1589T készülékeken. [Az rkdeveloptool beállítása](/hu/hardware/guides/firmware-backup-and-restore/#setting-up-rkdeveloptool) című rész a macOS, a Linux és a Windows rendszerre is kitér.                                         | [rockchip-linux/rkdeveloptool](https://github.com/rockchip-linux/rkdeveloptool)                                      |
+| **RKDevTool** és **AndroidTool** | Régebbi, csak Windowson futó Rockchip-eszközök, amelyekhez külön illesztőprogram kell. A közösségi beszámolók szerint az NSPanel Pro nyers rendszerképének USB-n keresztüli újraírásához az AndroidTool eszközt használják Maskrom módban, az **RKDumper** eszközzel együtt (ehhez nincs hivatkozás). | [A Radxa áttekintése a Rockchip firmware-író eszközeiről](https://wiki.radxa.com/Rock5/install/rockchip-flash-tools) |
+
+<a id="firmware-analysis"></a>
+
+## Firmware-elemzés
+
+A panel beállításához nincs szükséged ezekre az eszközökre.
+
+| Eszköz             | Mire használható?                                                                                    | Hol érhető el?                                                                                                                |
+| ------------------ | ---------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| **curl** és **od** | [Az NSPanel Pro firmware-címének ellenőrzésére](/hu/hardware/firmware/nspanel-pro/#cdn-url-scheme).  | [curl](https://curl.se/)                                                                                                      |
+| **brotli**         | A `.new.dat.br` rendszerképek kitömörítésére. Ilyenek találhatók például a Smatek S9E firmware-ében. | [google/brotli](https://github.com/google/brotli)                                                                             |
+| **lpunpack**       | Az Android `super` lemezképének kibontására.                                                         | [Az AOSP partíciókezelő eszközei](https://android.googlesource.com/platform/system/extras/+/refs/heads/main/partition_tools/) |

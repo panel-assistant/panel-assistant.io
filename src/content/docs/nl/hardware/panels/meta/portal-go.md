@@ -1,64 +1,73 @@
 ---
 title: Meta Portal Go
-description: Hardwaregegevens van de Meta Portal Go, een 10.1-inch Portal uit 2021 met een accu, en wat je op basis van metingen aan de Portal 10 inch (2e generatie) kunt verwachten als je er Panel Assistant op gebruikt.
+description: Wat je kunt verwachten als je Panel Assistant gebruikt op de Meta Portal Go, de 10,1-inch Portal uit 2021 met een accu. Nog niet getest.
 vendor: Meta
 model: Portal Go
 soc: Niet gepubliceerd
 android: '10'
-screen: 10.1 inch, 1280 × 800
+screen: 10,1 inch, 1280 × 800
 support: Niet getest
 root: Geen root nodig; naar verwachting volstaat de ADB-schakelaar van Meta
 webview_ships_with: 'Voor dit model niet vastgesteld'
-webview_can_reach: 'Voor dit model niet vastgesteld. Dat de standaardfirmware alleen Meta als WebView-aanbieder toestaat, is bevestigd op de Portal 10 inch (2e generatie).'
+webview_can_reach: 'Niet vastgesteld. De firmware accepteert alleen de WebView van Meta, dus alleen Meta kan de versie verhogen. Dit blijkt uit de firmware en is nog niet op een toestel gecontroleerd'
 released: '2021'
 evidence: [documented, platform]
 sidebar:
   label: Portal Go
   order: 4
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-<div lang="en">
+**Niet getest:** Panel Assistant heeft nog op geen enkele Portal Go gedraaid. De links hieronder verwijzen naar instructies voor de [Portal 10" (2e generatie)](/nl/hardware/panels/meta/portal-10-gen2/), het model dat we hebben getest. De meeste instructies zijn waarschijnlijk ook hier van toepassing, omdat beide modellen dezelfde software van Meta op Android 10 draaien.
 
-:::note
-**Niet getest.** Panel Assistant heeft nog op geen enkele Portal Go gedraaid. Het project heeft de Android-codenaam die het toestel doorgeeft nog niet kunnen vaststellen. In Panel Assistant 1.1 heeft de Portal Go een eigen profiel. De paneel-app kiest dit profiel als het toestel `terry` doorgeeft, de codenaam die volgens onderzoek uit de community bij dit model hoort. Dit profiel is nog niet op een toestel bevestigd. De camera en microfoon blijven uit tot ze op dit model zijn gecontroleerd. Omdat het profiel een accu opgeeft, maakt het paneel in Home Assistant sensoren voor batterijniveau, batterijstatus, batterijtemperatuur en batterijconditie beschikbaar, samen met de binaire sensor **Externe voeding aangesloten**.
-:::
+Twee dingen kunnen op de Portal Go anders zijn:
 
-The Portal Go is the portable 2021 Portal: the same 10.1 in, 1280×800 screen size as the 10" (2nd gen), with a 44 Wh battery and a charging cradle. As a wall panel it would normally sit on its cradle; the battery mainly matters because a panel that is always on keeps it fully charged. Meta's ADB documentation covers it, with its USB-C port behind a rubber cover.
+- **App-updates kunnen worden geweigerd.** Op toestellen met de codenaam `terry` schakelt Panel Assistant de appcontrole van Meta, de schermbeveiliging en de balk voor omhoog vegen nog niet uit. Volgens onderzoek uit de community hoort die codenaam bij dit model.
+- **Terugzetten naar de fabrieksinstellingen werkt mogelijk niet.** De eerste stap is de stroom loskoppelen en dit model heeft een accu. Bij het terugzetten wordt alles gewist. Om het toestel opnieuw in te stellen, moet je je bij Meta aanmelden.
 
-</div>
+<a id="setup"></a>
 
-|             | Portal Go                                        | Portal 10" (2e generatie), gemeten |
-| ----------- | ------------------------------------------------ | ---------------------------------- |
-| Scherm      | 10.1 inch, 1280×800                              | 10.1 inch, 1280×800                |
-| SoC         | Niet gepubliceerd                                | Qualcomm QCS605                    |
-| Camera      | 12 MP ultragroothoek                             | 13 MP-sensor                       |
-| Audio       | Vier microfoons, twee luidsprekers en een woofer | Twee microfoons en één luidspreker |
-| Voeding     | Accu van 44 Wh, laadstation                      | Netadapter                         |
-| Android     | 10                                               | 10                                 |
-| Uitgebracht | 2021                                             | 2019                               |
+## Instellen
 
-<div lang="en">
+1. Lees [Voordat je koopt](/nl/hardware/panels/meta/portal-10-gen2/#before-you-buy). Je moet aangemeld blijven met je Meta-account, anders kun je ADB mogelijk niet meer inschakelen.
+2. [Schakel ADB in](/nl/hardware/panels/meta/portal-10-gen2/#enabling-adb) zodat je de app vanaf je computer via een USB-C-datakabel kunt installeren. De USB-C-poort zit achter een rubberen klepje.
+3. [Installeer Panel Assistant](/nl/hardware/panels/meta/portal-10-gen2/#installing-panel-assistant).
+4. Optioneel: schakel **USB-ADB ingeschakeld houden** in op de pagina **Configureren** van het paneel, bij de geavanceerde instellingen onder **Systeem**. Na een herstart kan deze optie USB-foutopsporing weer inschakelen, maar foutopsporing via het netwerk niet.
 
-## Setup and use
+Zie ook [wat werkt](/nl/hardware/panels/meta/portal-10-gen2/#what-works), [huidige beperkingen](/nl/hardware/panels/meta/portal-10-gen2/#current-limitations), [updates](/nl/hardware/panels/meta/portal-10-gen2/#updates), [privacy](/nl/hardware/panels/meta/portal-10-gen2/#privacy) en [terugzetten naar de fabrieksinstellingen](/nl/hardware/panels/meta/portal-10-gen2/#recovery-factory-reset).
 
-Everything below was measured on the [Portal 10" (2nd gen)](https://panel-assistant.io/hardware/panels/meta/portal-10-gen2/) and is expected to apply here, because this model runs the same Meta software on the same Android 10 platform. It has not been checked on this model. Read each section on that page:
+<a id="camera-voice-and-battery"></a>
 
-- [Before you buy](https://panel-assistant.io/hardware/panels/meta/portal-10-gen2/#before-you-buy): the Meta account that has to stay signed in, and ADB that does not survive a restart.
-- [Enabling ADB](https://panel-assistant.io/hardware/panels/meta/portal-10-gen2/#enabling-adb) and [installing Panel Assistant](https://panel-assistant.io/hardware/panels/meta/portal-10-gen2/#installing-panel-assistant).
-- [What works](https://panel-assistant.io/hardware/panels/meta/portal-10-gen2/#what-works) and [current limitations](https://panel-assistant.io/hardware/panels/meta/portal-10-gen2/#current-limitations).
-- [Updates](https://panel-assistant.io/hardware/panels/meta/portal-10-gen2/#updates), [privacy](https://panel-assistant.io/hardware/panels/meta/portal-10-gen2/#privacy) and the [factory reset](https://panel-assistant.io/hardware/panels/meta/portal-10-gen2/#recovery-factory-reset).
+## Camera, spraak en accu
 
-On first start the panel app picks the profile from what the Portal reports about itself; see [how the panel app recognises a Portal](https://panel-assistant.io/hardware/panels/meta/#how-to-tell-which-model-you-have). The device codename this model reports is the most useful thing an owner can [send in](https://github.com/panel-assistant/android/issues).
+Geen van deze functies is op een Portal Go gecontroleerd.
+
+- **Camera en spraakassistent:** beide staan in het begin uit. Je kunt ze inschakelen onder **Configureren** als Android een camera en een microfoon meldt.
+- **Accu:** Home Assistant krijgt naar verwachting sensoren voor batterijniveau, batterijstatus, batterijtemperatuur en batterijconditie, plus de binaire sensor **Externe voeding aangesloten**. Hiervoor heb je Panel Assistant 1.1 nodig en een paneel dat `terry` doorgeeft.
+
+Heb je een Portal Go? [Geef dan door](https://github.com/panel-assistant/ha-integration/issues/new?template=owner_hardware_report.md) [welke codenaam het toestel meldt](/nl/hardware/panels/meta/#how-to-tell-which-model-you-have).
+
+## Hardware
+
+|             | Portal Go                                        |
+| ----------- | ------------------------------------------------ |
+| Scherm      | 10,1 inch, 1280×800                              |
+| SoC         | Niet gepubliceerd                                |
+| Camera      | 12 MP ultragroothoek                             |
+| Audio       | Vier microfoons, twee luidsprekers en een woofer |
+| Voeding     | Accu van 44 Wh, laadstation                      |
+| Android     | 10                                               |
+| Uitgebracht | 2021                                             |
 
 ## Firmware
 
-Community research reports Portal Go on `terry`, firmware `5051355900018050`, kernel `4.9.227-perf+`, as a tested target for CVE-2026-43499. See [the family security and provisioning note](https://panel-assistant.io/hardware/panels/meta/#cve-2026-43499-and-community-provisioning) for possible benefits, limits and the source; Panel Assistant has not independently tested this exploit.
+[Builds en downloads voor de Portal Go](/nl/hardware/firmware/builds/meta-portal-go/).
 
-See the [Portal Go firmware catalogue](https://panel-assistant.io/hardware/firmware/builds/meta-portal-go/) for indexed builds, original Meta download URLs and Internet Archive copies.
+Volgens onderzoek uit de community is `terry` met firmware `5051355900018050` en kernel `4.9.227-perf+` getest op CVE-2026-43499. Panel Assistant heeft deze kwetsbaarheid niet nodig, maakt er geen gebruik van en heeft deze niet getest. Zie [de beveiligingsnotitie](/nl/hardware/panels/meta/#cve-2026-43499-and-community-provisioning).
 
-## Sources
+<a id="sources"></a>
 
-- [Tech Advisor, Portal Go](https://www.techadvisor.com/article/744754/portal-go-everything-you-need-to-know-about-the-portable-portal.html) and [Meta, Portal Go tech specs](https://www.meta.com/gb/portal/products/portal-go/tech-specs/): screen, camera, audio and battery.
-- [Meta for Developers: Portal setup for Android apps](https://developers.meta.com/horizon/documentation/android-apps/portal-setup/): Android version, the ADB procedure and the USB-C port.
+## Bronnen
 
-</div>
+- [Tech Advisor](https://www.techadvisor.com/article/744754/portal-go-everything-you-need-to-know-about-the-portable-portal.html) en [technische specificaties van Meta](https://www.meta.com/gb/portal/products/portal-go/tech-specs/): scherm, camera, audio en accu.
+- [Meta for Developers](https://developers.meta.com/horizon/documentation/android-apps/portal-setup/): Android-versie, ADB en USB-C-poort.

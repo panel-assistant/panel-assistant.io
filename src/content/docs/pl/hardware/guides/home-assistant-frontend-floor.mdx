@@ -1,40 +1,41 @@
 ---
 title: Minimalne wymagania nowoczesnego interfejsu Home Assistant
-description: Home Assistant udostępnia nowoczesną i starszą wersję pulpitu. To silnik przeglądarki w panelu decyduje, która z nich się wyświetli. Sprawdź aktualne minimum, jego zmiany i skutki korzystania ze starszego silnika.
+description: Sprawdź, jakiej minimalnej wersji silnika przeglądarki wymaga nowoczesny pulpit Home Assistant, jakie są skutki niespełnienia tego wymagania i jak się ono zmieniało.
 sidebar:
   label: Wymagania nowoczesnego interfejsu
   order: 2.5
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
 import FrontendFloor from '../../../../../components/FrontendFloor.astro';
 
-Home Assistant udostępnia pulpit w dwóch wersjach. Gdy panel otwiera Home Assistant, strona sprawdza silnik przeglądarki. Silnik spełniający **minimalne wymagania nowoczesnego interfejsu** otrzymuje nowoczesną wersję. Starsze silniki otrzymują wersję przekształconą do starszego standardu JavaScript, z dodatkowym kodem zapewniającym zgodność.
+Sprawdź, czy silnik przeglądarki w panelu spełnia poniższe **minimalne wymagania nowoczesnego interfejsu**. Na starszym silniku wczytuje się starsza, wolniejsza wersja pulpitu Home Assistant.
+
+W większości paneli silnikiem jest systemowy WebView Androida, więc porównaj jego wersję Chromium. Z poradnika [Aktualizacja systemowego WebView](/pl/hardware/guides/update-the-webview/) dowiesz się, jak sprawdzić tę wersję i zaktualizować WebView.
 
 <FrontendFloor current />
 
-W większości paneli silnikiem jest systemowy WebView Androida, więc do porównania służy jego wersja Chromium. W poradniku [Aktualizacja systemowego WebView](/pl/hardware/guides/update-the-webview/) dowiesz się, jak sprawdzić i podnieść tę wersję.
+Minimalne wymagania mogą się zmieniać z każdym wydaniem Home Assistant. Od wydania 2026.9 minimum dla Chromium rośnie mniej więcej o jedną wersję miesięcznie, więc regularnie aktualizuj WebView.
 
 <a id="what-the-legacy-build-costs"></a>
 
 ## Koszty korzystania ze starszej wersji
 
-Jeśli silnik nie jest na tyle stary, że w ogóle nie potrafi wyświetlić pulpitu, panel niespełniający minimum nadal go pokazuje. Różnicę łatwo więc przeoczyć.
+Panel, który nie spełnia minimalnych wymagań, nadal wyświetla pulpit, chyba że silnik jest zbyt stary, by go wyświetlić. Korzystanie ze starszej wersji ma swoje koszty:
 
-- **Szybkość.** Starsza wersja jest większa i obciąża przeglądarkę bardziej. Na panelu z wolnym procesorem najbardziej widać to przy pierwszym wczytaniu pulpitu.
-- **Testowanie.** Programiści Home Assistant i większość użytkowników korzystają z nowoczesnej wersji. Problemy występujące tylko w starszej wersji są więc wykrywane później.
-- **Niestandardowe karty.** Karty i panele zainstalowane z HACS zawierają własny kod napisany dla współczesnych przeglądarek. Home Assistant nie przekształca go na potrzeby starszej wersji, więc część z nich nie wczyta się na starym silniku.
-- **Poprawki bezpieczeństwa.** Poprawki bezpieczeństwa Chromium trafiają tylko do jego aktualnych wersji, które przekraczają minimum wymagane przez Home Assistant. Silnik niespełniający tego minimum nie otrzymuje już tych poprawek.
+- **Szybkość.** Starsza wersja jest większa i bardziej obciąża procesor panelu. Najbardziej widać to przy pierwszym wczytaniu pulpitu.
+- **Testowanie.** Większość użytkowników Home Assistant korzysta z nowoczesnej wersji, więc problemy występujące tylko w starszej wersji są wykrywane później.
+- **Niestandardowe karty.** Niektóre karty i panele zainstalowane z HACS nie wczytują się na starym silniku.
+- **Poprawki bezpieczeństwa.** Poprawki bezpieczeństwa Chromium trafiają tylko do jego aktualnych wersji, które przekraczają wymagane minimum. Silnik niespełniający tego minimum nie otrzymuje już tych poprawek.
 
-## Wymagania się zmieniają
-
-Home Assistant ustala minimum na podstawie wersji przeglądarek używanych w czasie tworzenia interfejsu danego wydania. Dlatego minimum może się zmieniać między wydaniami. Dla Chromium przez większą część lat 2025 i 2026 był to numer 109. W Home Assistant 2026.9 minimum wzrosło do 129, a potem rosło mniej więcej o jedną wersję miesięcznie. WebView, który dziś spełnia wymagania, z czasem może przestać je spełniać, jeśli nie zostanie zaktualizowany.
-
-Jednym z głównych celów Panel Assistant jest utrzymanie każdego panelu powyżej tego minimum.
+<a id="floor-history"></a>
 
 ## Historia minimalnych wymagań
 
-Tabela pokazuje najniższą wersję każdego silnika, która otrzymuje nowoczesny interfejs w danym wydaniu Home Assistant, począwszy od 2025.1. Edge, Opera i Samsung Internet otrzymują nowoczesny interfejs, gdy ich własna wersja osiągnie minimum w odpowiedniej kolumnie lub gdy ich wersja Chromium osiągnie minimum w kolumnie Chromium. Aktualizacja Home Assistant może więc przełączyć je na starszy interfejs nawet wtedy, gdy wartość w kolumnie Chromium się nie zmienia. Pozostałe przeglądarki oparte na Chromium otrzymują nowoczesny interfejs, gdy ich wersja Chromium osiągnie minimum w kolumnie Chromium. iPad jest rozpoznawany jako Safari na komputerze Mac, gdy żąda witryny w wersji na komputer, co jest ustawieniem domyślnym. W przeciwnym razie jest rozpoznawany jako iPhone.
+Tabela pokazuje minimalne wersje silników wymagane do korzystania z nowoczesnego interfejsu w każdym wydaniu Home Assistant od 2025.1.
+
+- Edge, Opera i Samsung Internet otrzymują nowoczesny interfejs, gdy ich własna wersja osiągnie minimum w odpowiedniej kolumnie lub gdy ich wersja Chromium osiągnie minimum w kolumnie Chromium.
+- W przypadku pozostałych przeglądarek opartych na Chromium obowiązuje minimum z kolumny Chromium.
+- iPad jest rozpoznawany jako Safari na komputerze Mac, gdy żąda witryn w wersji na komputer, co jest ustawieniem domyślnym. W przeciwnym razie jest rozpoznawany jako iPhone.
 
 <FrontendFloor />
-
-Tabela powstaje na podstawie testu `isModern` w interfejsie każdego wydania (plik `hass_frontend/index.html` w określonej przez Home Assistant wersji pakietu `home-assistant-frontend`). Jest aktualizowana automatycznie po opublikowaniu nowego wydania Home Assistant.

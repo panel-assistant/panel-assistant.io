@@ -8,47 +8,63 @@ android: '11'
 screen: 4 pulgadas, 720 × 720
 support: Sin probar
 root: No establecido en este modelo
-webview: 'No establecido (el canal WallDisplayV2 no incluye un paquete OTA de WebView)'
-released: '2026-07 (estimado)'
+webview_ships_with: 'No establecido'
+webview_can_reach: 'No establecido — no se ha verificado ningún método para actualizar el proveedor en este modelo'
+released: '2026-07 (est.)'
 evidence: [firmware, documented, platform]
 sidebar:
   label: Wall Display X1i
   order: 3
-sourceCommit: 2ef99e6f646c9c16596e51ebee3c239cce4ec471
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
 :::danger[Mantén el firmware en la versión 2.8.5 o anterior]
-**No actualices tu Shelly Wall Display X1i al firmware 2.8.6 o 2.8.7 hasta que se verifique su compatibilidad.** El firmware 2.8.6 elimina la excepción por modelo al bloqueo del propietario del dispositivo y añade un mecanismo de vigilancia de `ACTION_PREFERRED_ACTIVITY_CHANGED`. Cada vez que se ejecuta la actividad principal de Stargate o cambia la aplicación HOME, el mecanismo vuelve a fijar incondicionalmente el lanzador Stargate de Shelly como aplicación HOME preferida persistente. Lo mismo ocurre en el firmware 2.8.7. También desaparece la opción **Desinstalar todas las actualizaciones**. Consulta [aviso de firmware de la familia Shelly Wall Display](/es/hardware/panels/shelly/#firmware-actual-y-compatibilidad).
+**No actualices todavía al firmware 2.8.6 ni a versiones posteriores.**
+
+Las versiones 2.8.6 y 2.8.7 sustituyen Panel Assistant por la pantalla de inicio de Shelly. Esto ocurre cada vez que se ejecuta el lanzador de Shelly o cambia la aplicación de inicio. También eliminan la opción **Desinstalar todas las actualizaciones**, por lo que no puedes volver a una versión anterior desde los ajustes de Shelly.
+
+Consulta [Firmware actual y compatibilidad](/es/hardware/panels/shelly/#current-firmware-and-compatibility).
 :::
 
-:::note
-**No se ha probado ninguna unidad de este modelo.** Consulta la [página de la familia Wall Display](/es/hardware/panels/shelly/) para conocer las fuentes, el mecanismo OTA del firmware, el modelo de acceso y las notas de seguridad compartidas por toda la línea.
-:::
+**No se ha probado ninguna unidad de este modelo.**
 
-El Wall Display X1i, con nombre en clave de firmware **Cally**, es un panel de 4 pulgadas y 720×720 con Rockchip RK3326-S (Cortex-A35) y Android 11. Utiliza el canal OTA moderno **WallDisplayV2** (arm64-v8a), junto con el [X2i](/es/hardware/panels/shelly/wall-display-x2i/), el [XL](/es/hardware/panels/shelly/wall-display-xl/), Maverick y Dayna, y tiene acceso a la AppStore integrada.
+<a id="initial-debugging-access"></a>
 
-## Acceso inicial de depuración
+## Acceso inicial a la depuración
 
-**ADB por red en el puerto TCP 5555 sin ordenador: no establecido en este modelo.** La depuración USB inicial y el desbloqueo desde el menú del fabricante tampoco están verificados aquí. El [procedimiento del X2i](/es/hardware/panels/shelly/wall-display-x2i/#unlocking-developer-mode) solo está confirmado en el X2i; compartir firmware no demuestra que funcione aquí. Pide a Shelly el procedimiento para tu modelo y firmware. Utiliza el [instalador USB](/es/install/install-over-usb/) únicamente cuando estén disponibles la depuración USB y una conexión de datos USB. Una compilación con capacidad root no habilita por sí sola la depuración.
+No se ha verificado cómo activar la depuración USB en el X1i.
 
-## También se vende como
+1. Pregunta a Shelly cómo activar la depuración USB en tu modelo y versión de firmware. El [procedimiento de desbloqueo del X2i](/es/hardware/panels/shelly/wall-display-x2i/#unlocking-developer-mode) solo está confirmado en el X2i.
+2. Cuando funcionen la depuración USB y la conexión de datos USB, utiliza el [instalador USB](/es/install/install-over-usb/).
 
-Shelly Wall Display X1i, nombre en clave del firmware Cally.
+**ADB por red en el puerto TCP 5555 sin ordenador: no establecido.**
 
-|             |                                                                                                                                                                                                                                                                                                                                                                                             |
-| ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| SoC         | Rockchip **RK3326-S**, Cortex-A35                                                                                                                                                                                                                                                                                                                                                           |
-| Pantalla    | **720×720 cuadrada**, 4 pulgadas                                                                                                                                                                                                                                                                                                                                                            |
-| Android     | 11                                                                                                                                                                                                                                                                                                                                                                                          |
-| ABI         | arm64-v8a                                                                                                                                                                                                                                                                                                                                                                                   |
-| Sensores    | Luz ambiental y proximidad documentadas; sin sensor de temperatura ni humedad; exposición mediante la API de Android sin verificar                                                                                                                                                                                                                                                          |
-| Relé        | Base intercambiable: 1 salida de serie, base opcional de 2 salidas                                                                                                                                                                                                                                                                                                                          |
-| Root        | No establecido en este modelo; la OTA moderna no declara el tipo de compilación. En un [Wall Display X2i](/es/hardware/panels/shelly/wall-display-x2i/) probado con firmware de fábrica 2.5.4, las opciones para desarrolladores y la depuración USB se desbloquean desde la aplicación Ajustes y después adb se conecta, aún sin root; no se ha probado si ocurre lo mismo en este modelo. |
-| Lanzamiento | Hacia julio de 2026 (estimado); Shelly anunció el X1i el 15 de julio de 2026 ([noticia del lanzamiento, TechBuzz Ireland, julio de 2026](https://techbuzzireland.com/2026/07/15/shelly-expands-its-smart-home-portfolio-with-wall-display-x1i-and-blu-motion-zb/))                                                                                                                          |
+<a id="what-to-expect"></a>
 
-Desde Panel Assistant 1.0, el X1i utiliza el perfil compartido de Shelly, que recoge lo que mostró el [X2i](/es/hardware/panels/shelly/wall-display-x2i/) sobre este firmware: apagado completo de pantalla sin root, y Atrás e Inicio sin Recientes. Sus propios sensores se comprueban en el panel al iniciarse Panel Assistant. Todavía no se ha confirmado ningún X1i, por lo que agradecemos los informes de sus propietarios; consulta [Qué significa el X2i para el resto de la línea](/es/hardware/panels/shelly/#what-the-x2i-means-for-the-rest-of-the-line).
+## Qué esperar
 
-Consulta la [página de la familia Wall Display](/es/hardware/panels/shelly/) para conocer el razonamiento completo sobre el modelo de acceso, los puntos de actualización OTA (canal `WallDisplayV2`) y el historial de versiones del firmware.
+Desde la versión 1.0.10 de la aplicación del panel, el X1i tiene un perfil propio basado en el [X2i](/es/hardware/panels/shelly/wall-display-x2i/). Nada de lo siguiente se ha confirmado en un X1i:
+
+- La pantalla puede apagarse por completo sin root.
+- Atrás e Inicio funcionan. No hay botón de Recientes.
+- Hay hasta dos relés (salidas conmutadas) disponibles cuando la aplicación puede leer y escribir los archivos de los relés sin root. En caso contrario, utiliza la [integración de Shelly de Home Assistant](/es/hardware/panels/shelly/#built-in-sensors-and-relay).
+
+## Hardware
+
+|                              |                                                                                                                                                      |
+| ---------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Nombre en clave del firmware | **Cally**                                                                                                                                            |
+| SoC                          | Rockchip **RK3326-S**, Cortex-A35                                                                                                                    |
+| Pantalla                     | **Cuadrada de 720×720**, 4 pulgadas                                                                                                                  |
+| Android                      | 11                                                                                                                                                   |
+| ABI                          | arm64-v8a                                                                                                                                            |
+| Canal de firmware            | **WallDisplayV2**, con la AppStore integrada                                                                                                         |
+| Audio                        | **Micrófono** y **altavoz** de 1 W documentados. No se ha probado la voz                                                                             |
+| Sensores                     | Luz ambiental y proximidad documentadas. No se ha verificado si las aplicaciones pueden leer estos sensores. Sin sensor de temperatura ni de humedad |
+| Relé                         | Base intercambiable: 1 salida de serie, base opcional de 2 salidas                                                                                   |
+| Root                         | No establecido                                                                                                                                       |
+
+<a id="source"></a>
 
 ## Fuente
 

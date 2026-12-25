@@ -10,8 +10,15 @@ sold_as:
     name: PG71
     note: Modelserien HyPanel Pro
 evidence: [documented]
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-HyPanel Pro (PG71) er et vægpanel på 8 tommer med Android. De oprindelige PG71-varianter har et kamera på 5 MP med en afskærmning, der kan dække objektivet. PG71-R2-EU får strøm fra elnettet og har to relæer. PG71-PoE-EU kan få strøm via Ethernet og understøtter RS485. Akubelas senere PG71N-varianter har intet kamera. [Specifikationer for Akubela HyPanel Pro](https://www.akubela.com/parameter?id=ks71-param).
+Installation og integration af Panel Assistant er endnu ikke verificeret på dette panel. [Akubelas vejledning](https://knowledge.akuvox.com/docs/install-third-party-app-on-akubela-panels) beskriver, hvordan du installerer apps fra tredjeparter (APK-filer) via panelets webportal med firmware 71.1.30.63 eller nyere.
 
-Akubela beskriver, hvordan man installerer APK-filer fra tredjeparter via panelets webportal med firmware 71.1.30.63 eller nyere. Installation og integration af Panel Assistant er endnu ikke verificeret. [Akubelas vejledning til installation af APK-filer](https://knowledge.akuvox.com/docs/install-third-party-app-on-akubela-panels).
+Android-panelet på 8 tommer har to **mikrofoner** og en **højttaler** ([datablad i PDF-format](https://shop.cie-group.com/files/akubela-hypanel-pro-datasheet-en.pdf)). Stemmestyring er ikke testet.
+
+[Akubelas specifikationer](https://www.akubela.com/parameter?id=ks71-param) angiver følgende:
+
+- **Kamera:** De oprindelige PG71-varianter har et kamera på 5 MP med en afskærmning, der kan dække objektivet. De senere PG71N-varianter har intet kamera.
+- **PG71-R2-EU:** får strøm fra elnettet og har to relæer.
+- **PG71-PoE-EU:** understøtter strømforsyning via Ethernet (PoE) og RS485.

@@ -1,22 +1,22 @@
 ---
 title: Lenovo ThinkSmart View
-description: Zgodność pulpitu zgłoszona przez właściciela oraz wyniki testów o ograniczonym zakresie dla Lenovo ThinkSmart View z LineageOS 15.1 (Android 8.1).
+description: Co według jednego właściciela działa na Lenovo ThinkSmart View z LineageOS 15.1 (Android 8.1) oraz dane techniczne urządzenia.
 vendor: Lenovo
 model: ThinkSmart View
 soc: Qualcomm Snapdragon 624 / APQ8053
-screen: 8,0 cali 1280×800
-root: Brak w fabrycznym firmware Lenovo (wersja Teams lub Zoom); LineageOS 15.1 userdebug zainstalowany przez właściciela zapewnia root i sieciowe ADB
+screen: 8,0 cala 1280×800
+android: '8.1'
+support: Przetestowany przez społeczność
+root: Brak w fabrycznym oprogramowaniu Lenovo (wersja Teams lub Zoom). LineageOS 15.1 userdebug zainstalowany przez właściciela zapewnia uprawnienia root i sieciowe ADB
 webview_ships_with: 'Przestarzały AOSP System WebView w LineageOS 15.1 (Android 8.1)'
 webview_can_reach: 'Maksymalnie Chromium 138 na Androidzie 8.1 (com.android.webview, wyłącznie 32-bitowy armeabi-v7a)'
-requires_custom_os: true
-android: '8.1'
-support: Community-tested
 sold_as:
   - brand: Lenovo
     name: 'ThinkSmart View for Zoom'
   - brand: Lenovo
     name: 'ThinkSmart View for Microsoft Teams'
 evidence: []
+requires_custom_os: true
 ownerReports:
   - schemaVersion: 1
     id: android-130-generic
@@ -40,7 +40,7 @@ ownerReports:
     results:
       - behavior: dashboard
         outcome: works
-        notes: Właściciel zgłosił, że wszystko działało poza wyłączaniem ekranu. Nie potwierdzono osobno działania obsługi dotykowej.
+        notes: Właściciel zgłosił, że wszystko działało poza wyłączaniem ekranu. Nie sprawdzono osobno, czy działa obsługa dotykowa.
       - behavior: brightness
         outcome: works
         notes: Przyciemnianie działało po przyznaniu uprawnienia do modyfikowania ustawień systemowych.
@@ -80,39 +80,49 @@ ownerReports:
         notes: Android zgłasza czujnik zbliżeniowy. Brak informacji o jego reakcji.
       - behavior: microphone
         outcome: untested
-        notes: Działania nie potwierdzono na tym oprogramowaniu układowym. Profil pozostawia mikrofon wyłączony.
+        notes: Nie potwierdzono działania mikrofonu na tym oprogramowaniu układowym. Profil nie deklaruje mikrofonu, więc aplikacja panelu w wersji 1.0 i nowszych udostępnia asystenta głosowego tylko wtedy, gdy Android zgłasza wbudowany mikrofon. Przed rozpoczęciem nasłuchiwania aplikacja sprawdza, czy mikrofon rejestruje dźwięk.
     limitations:
       - Wyniki dotyczą panelu i kompilacji oprogramowania układowego jednego właściciela. Profil wymaga importu i nie jest wybierany automatycznie.
       - Nie ustawiaj na panelu kodu PIN, wzoru ani hasła. Na zabezpieczonym panelu funkcja wyłączania ekranu przyciemnia go bez przechodzenia w tryb uśpienia.
-sourceCommit: fd47cd5eb667148a4d630406ec45f4449846015c
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-ThinkSmart View sprzedawano w wersjach Microsoft Teams i Zoom. Obie mają ten sam sprzęt i różne oprogramowanie do spotkań, dlatego opisano je na jednej stronie. Jeden właściciel zgłosił podstawową zgodność pulpitu na ThinkSmart View z wgranym LineageOS 15.1 (Android 8.1). Wyłączanie ekranu i wybudzanie wymagają importu [profilu społecznościowego](/pl/reference/profiles/community/lenovo-thinksmart-view/). Na jego stronie opisano kroki aktywacji i zamieszczono pełne wyniki. Raporty właściciela podają oddzielne wyniki dla poszczególnych elementów sterowania i czujników. Zakres ogranicza się do zgłoszonych testów i nie obejmuje niezależnych oględzin sprzętu ani oprogramowania układowego Lenovo.
+Aby korzystać z Panel Assistant, musisz zastąpić oprogramowanie Lenovo systemem LineageOS 15.1 (Android 8.1). Fabryczne oprogramowanie nie jest obsługiwane ani w wersji Teams, ani w wersji Zoom. Panel Assistant nie udostępnia instrukcji odblokowania urządzenia ani ponownego wgrywania oprogramowania.
+
+[Według jednego właściciela](https://github.com/panel-assistant/android/issues/130) podstawowe funkcje pulpitu działają w LineageOS 15.1.
+
+1. Nie ustawiaj kodu PIN, wzoru ani hasła. Jeśli ustawisz którąkolwiek z tych blokad, panel będzie się tylko przyciemniał, gdy powinien się wyłączyć.
+2. Przyznaj aplikacji panelu [uprawnienie **Modyfikowanie ustawień systemu**](/pl/home-assistant/repairs/#panel-permissions), aby mogła przyciemniać ekran.
+3. [Zaimportuj i aktywuj profil społecznościowy](/pl/reference/profiles/community/lenovo-thinksmart-view/#first-activation), aby ekran mógł się całkowicie wyłączyć. Samo ustawienie jasności na zero pozostawia ekran podświetlony.
+4. Wyłącz lub włącz **Ekran** w Home Assistant. Dotyk nie wybudza panelu, ale wybudza go dowolny z dwóch przycisków głośności.
+
+<a id="community-profile-version"></a>
+
+## Wersja profilu społecznościowego
+
+Profil społecznościowy ma wersję `0.4.1`. Wymaga aplikacji panelu w wersji 1.1.0-rc1 lub nowszej. Pasuje tylko do kompilacji LineageOS, które zgłaszają `ro.lineage.device=starfire`.
+
+Aby sprawdzić swoją kompilację, uruchom `adb shell getprop ro.lineage.device`.
+
+Wcześniejsza wersja `0.3.0` nie sprawdza, czy urządzenie działa pod kontrolą LineageOS. Jeśli masz ją już zaimportowaną, pozostanie aktywna po aktualizacji aplikacji, dopóki nie zaimportujesz i nie aktywujesz nowszego pliku.
 
 <a id="stock-firmware-limits"></a>
 
 ## Ograniczenia fabrycznego oprogramowania
 
-Fabryczny firmware Lenovo ThinkSmart View jest ograniczony do dedykowanego klienta spotkań (Microsoft Teams w wersji Teams lub Zoom w wersji Zoom) i nie udostępnia zwykłej metody instalacji aplikacji Android. Fabryczny firmware nie jest obsługiwany w obu wersjach. Panel Assistant nie udostępnia instrukcji odblokowania programu rozruchowego, flashowania ani instalowania niestandardowego systemu operacyjnego. Rewizja profilu `0.4.0` (dla aplikacji panelu 1.1.0+) dodaje warunek `ro.lineage.device=starfire`, więc fabryczny firmware Lenovo nigdy nie pasuje (podlinkowany szkic `0.3.0` w `main` dopasowuje model i urządzenie bez tego warunku LineageOS).
+Fabryczne oprogramowanie pozwala korzystać wyłącznie z aplikacji do spotkań (Microsoft Teams w wersji Teams lub Zoom w wersji Zoom). Nie umożliwia instalowania aplikacji na Androida w standardowy sposób.
 
-<a id="models-and-board-identity"></a>
+<a id="hardware-details"></a>
 
-## Modele i identyfikacja płyty
+## Dane techniczne
 
-- **Nazwy handlowe i identyfikator modelu:** Lenovo ThinkSmart View (`CD-18781Y`, sprzedawany w wersjach Microsoft Teams i Zoom).
-- **Identyfikacja płyty w LineageOS:** `ro.product.model=Lenovo StarView`, `ro.product.device=starfire`, `ro.lineage.device=starfire`.
-- **Zbadany społecznościowy firmware:** `lenovo-thinksmart-view-lineage-15.1-20240531` (`OPM7.181205.001`, `lineage_starfire-userdebug`).
+Poniższe informacje pochodzą z powyższych raportów właściciela oraz z analizy obrazu LineageOS `lenovo-thinksmart-view-lineage-15.1-20240531`. Działanie pozostałych elementów nie zostało potwierdzone w tych raportach.
 
-<a id="owner-provisioned-tier-hardware-reference"></a>
-
-## Informacje o sprzęcie dla urządzeń przygotowanych przez właściciela
-
-Poniższe szczegóły sprzętowe pochodzą z analizy statycznej społecznościowego obrazu LineageOS 15.1 oraz powyższego raportu jednego właściciela; elementów nieoznaczonych w raportach jako działające nie zweryfikowano na działającym sprzęcie.
-
-- **SoC i ABI:** Qualcomm Snapdragon 624 / APQ8053 (`msm8953`), Android 8.1.0 (API 27, SELinux w trybie permissive), **wyłącznie 32-bitowa przestrzeń użytkownika `armeabi-v7a`** (`ro.product.cpu.abilist=armeabi-v7a`; `abilist64` jest puste). Pliki binarne 64-bitowe (`arm64-v8a`) nie mogą działać.
-- **Limit środowiska WebView:** Konfiguracja platformy Android 8.1 dopuszcza tylko `com.android.webview` (`com.google.android.webview` jest odrzucane przez systemową listę dozwolonych pakietów); limit dla API 27 to Chromium 138.
-- **Ekran, podświetlenie i wyłączanie ekranu:** Pojemnościowy ekran dotykowy Goodix (`gt9xx-i2c@14`), 8,0 cali, 1280×800 (`ro.sf.lcd_density=260`). Jasność używa standardowego `Settings.System.screen_brightness` (`0`–`255`) z uprawnieniem **Modyfikowanie ustawień systemu**. Ponieważ przy zerowej jasności Androida ekran nadal widocznie świeci, rzeczywiste wyłączenie ekranu używa `KEYCODE_SLEEP` przez metodę `keyevent` profilu społecznościowego; dotyk nie wybudza lokalnie, a fizyczny przycisk głośności tak. Nie ustawiaj kodu PIN, wzoru ani hasła blokady ekranu.
-- **Czujniki:** Czujniki oświetlenia otoczenia, zbliżeniowy i IMU są udostępniane przez Android `SensorManager` (`sensors.qcom` i `/sys/devices/iio:device*`), lecz odczyty na działającym urządzeniu nie zostały scharakteryzowane w raportach właścicieli.
-- **Przyciski, kamera i dźwięk:** Fizyczne przyciski są mapowane przez standardowe układy klawiszy (`VOLUME_UP`, `HOMEPAGE`, `POWER`, `VOLUME_DOWN`); przednia kamera 5 MP z fizyczną przesuwną osłoną przez Android `Camera2`; macierz dwóch mikrofonów ze sprzętowym wyciszeniem i głośnik 10 W przez standardowe interfejsy audio Android (przechwytywanie kamery i mikrofonu pozostaje niezweryfikowane w społecznościowej kompilacji).
-- **Temperatura i debugowanie:** Standardowe linuksowe strefy termiczne w `/sys/class/thermal/thermal_zone*/temp` (tysięczne stopnia C); LineageOS 15.1 zawiera sieciowe ADB (`service.adb.tcp.port=5555`), gdy właściciel włączy je w opcjach programisty.
-- **Niedostępne:** Instalacja na fabrycznym systemie, wykonywanie plików 64-bitowych (`arm64-v8a`), wbudowane przekaźniki oraz sprzęt radiowy Zigbee lub Thread.
+- **Model:** `CD-18781Y`. Wersje Teams i Zoom mają identyczny sprzęt.
+- **Procesor:** Qualcomm Snapdragon 624 / APQ8053 (`msm8953`). Obsługuje wyłącznie 32-bitowe aplikacje `armeabi-v7a`.
+- **WebView:** Android 8.1 (API 27) akceptuje tylko `com.android.webview`, maksymalnie do wersji Chromium 138.
+- **Ekran:** Pojemnościowy ekran dotykowy o przekątnej 8,0 cala i rozdzielczości 1280×800. Profil wyłącza go za pomocą `KEYCODE_SLEEP`.
+- **Czujniki:** Światła otoczenia, zbliżenia i ruchu samego panelu. Żaden raport właściciela nie potwierdza odczytów na żywo.
+- **Kamera:** Przednia kamera 5 MP z przesuwną osłoną.
+- **Dźwięk:** Dwa mikrofony ze sprzętowym przełącznikiem wyciszenia i głośnik 10 W. Żaden raport właściciela nie potwierdza działania kamery ani mikrofonów.
+- **Niedostępne:** Wbudowane przekaźniki oraz moduły radiowe Zigbee lub Thread.

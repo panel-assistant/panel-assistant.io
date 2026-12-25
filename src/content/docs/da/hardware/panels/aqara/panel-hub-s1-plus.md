@@ -1,6 +1,6 @@
 ---
 title: Aqara Panel Hub S1 Plus
-description: Hardwareoplysninger fra firmwareanalyse og begrænsninger i fabriks-OS og ADB på Aqara Panel Hub S1 Plus. Fabriksfirmwaren er låst og understøttes ikke; ejerklargjort Android kræves.
+description: Aqara Panel Hub S1 Plus er låst og understøttes ikke med fabriksfirmwaren. Hardwareoplysninger til ejere, der allerede kører deres egen Android på panelet.
 vendor: Aqara
 model: Panel Hub S1 Plus
 soc: Allwinner R818 / A133
@@ -8,7 +8,7 @@ android: '10'
 support: Undersøgelse
 root: Ingen på fabriksfirmwaren; låst bootloader og produktionsbuild af typen user
 webview_ships_with: 'AOSP System WebView Chromium 74.0.3729.186 (armeabi-v7a, firmware 4.5.80_0016.0017)'
-webview_can_reach: 'Kræver opgradering til en moderne 32-bit armeabi-v7a WebView på ejerklargjort Android'
+webview_can_reach: 'Kræver opgradering til en moderne 32-bit armeabi-v7a WebView på Android, som ejeren selv har klargjort'
 evidence: [firmware]
 requires_custom_os: true
 sold_as:
@@ -17,31 +17,91 @@ sold_as:
 sidebar:
   label: Panel Hub S1 Plus
   order: 1
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-:::note
-**Kun firmwareanalyse: Projektet har ikke testet en fysisk enhed, og panelet har ingen medfølgende profil.** Fabriksfirmwaren fra Aqara understøttes ikke. Hardwareoplysningerne på denne side er kun til reference, herunder for ejere, som allerede vedligeholder deres eget klargjorte Android-miljø uden for Panel Assistants installationsområde.
-:::
+Panel Assistant understøtter ikke dette panel med fabriksfirmwaren fra Aqara. [Vælg et understøttet panel](/da/install/supported-panels/), hvis du stadig er på udkig.
 
-## Begrænsninger i fabriksfirmwaren
+Disse oplysninger er til ejere, der allerede kører deres egen Android på panelet. De stammer fra firmware `4.5.80_0016.0017`. Vi har ikke testet et fysisk panel. Der følger ingen profil med, så panelappen ville bruge Generic uden mulighed for at styre relæerne eller Zigbee-radioen.
 
-Firmwareanalyse af fabriksbuild `4.5.80_0016.0017` bekræfter, at Aqara Panel Hub S1 Plus leveres med låst bootloader og et låst Android 10-produktionsbuild af typen `user` (API 29, `QP1A.191105.004`, `ro.secure=1`, `ro.adb.secure=1`, `ro.debuggable=0`, `persist.sys.usb.config=none`) uden brugeradgang til udviklerindstillinger eller ADB-kontakt i `LumiSettings`. Da fabriksfirmwaren ikke giver en installationsmetode via ADB uden rootadgang, understøttes panelet ikke med fabriksfirmwaren. Panel Assistant udvikler ikke understøttelse af fabriksoperativsystemet og giver ingen instruktioner til oplåsning af bootloader, flashing eller forhøjede rettigheder.
+<a id="stock-firmware"></a>
 
-## Modeller og printkortidentitet
+## Fabriksfirmware
 
-- **Salgsnavne og model-id'er:** Aqara Panel Hub S1 Plus / MagicPad S1 Plus (`lumi.switch.agl003` globalt i EU/US/AU/KR, `lumi.switch.acn034` i Kina. Producentens produktkoder er `JYMKP01LM` med Wi-Fi og `JYMKP02LM` med USB-Ethernet `eth0`).
-- **Printkort- og producentidentitet:** `Allwinner/peony_evb2/peony-perf1` (`QUAD-CORE R818 EVB2`, `ro.board.platform=peony`) med egenskaberne `ro.sys.name=Aqara-Panel`, `ro.sys.model=lumi.switch.acn034` og `ro.sys.manufacturer=Aqara` i `/vendor/etc/build.prop`.
-- **Undersøgt firmware:** `4.5.80_0016.0017`.
+Panelet har en låst bootloader og et låst produktionsbuild af Android 10. Indstillingsappen `LumiSettings` giver ikke brugeren adgang til udviklerindstillinger eller en ADB-kontakt, og der er ingen mulighed for at installere via ADB uden rootadgang. Vi giver ingen vejledning i oplåsning, flashing eller opnåelse af forhøjede rettigheder.
 
-## Hardwarereference for ejerklargjorte enheder
+<a id="models"></a>
 
-Grænsefladerne nedenfor stammer fra statisk firmwareanalyse af `4.5.80_0016.0017` og er ikke bekræftet på en fysisk enhed.
+## Modeller
 
-- **SoC, ABI, WebView og TLS:** Allwinner R818 / A133 (`sun50iw10p1`, `peony`), Android 10 (API 29), **kun 32-bit `armeabi-v7a`-brugermiljø** (`ro.product.cpu.abilist=armeabi-v7a,armeabi`; `abilist64` er tom). APK'er og System WebView (`product/app/webview`) på ejerklargjorte enheder kræver `armeabi-v7a`-binærfiler. 64-bit-APK'er (`arm64-v8a`) kan ikke køre. Fabrikkens Chromium `74.0.3729.186` (`armeabi-v7a`) er for gammelt til moderne Home Assistant-betjeningspaneler. Opgrader til en moderne `armeabi-v7a`-WebView, eller brug den indbyggede renderer. Systemets rodcertifikatlager `/system/etc/security/cacerts/` indeholder 138 rodcertifikater, herunder Let's Encrypt `ISRG Root X1` (`6187b673.0`), men ikke `ISRG Root X2` (`8794b4e3.0`). HTTPS-kæder fra Let's Encrypt skal derfor ende ved `ISRG Root X1`, enten direkte eller via en krydssignering fra X1.
-- **Vægbasens relæer og effektmåling:** Mikrocontrolleren i den aftagelige vægbase (Huada HC32 / `UniverBase`) styrer dem via UART `/dev/ttyS3` (`115200 8N1`, `0777`, `system:system`) frem for direkte GPIO eller sysfs-noder under `/sys/class/strelay`. `/vendor/bin/bracket_cli /dev/ttyS3 115200 0 <res_id> [val]` giver adgang til relækanalerne `4.1.85`–`4.3.85` (CH1–CH3), belastningens aktive effekt `0.12.85` (W), samlet energiforbrug `0.13.85`, beskyttelsestilstand `8.0.2014` (`0` normal, `1` overophedning ved `85 °C`, `2` overbelastning ved `2200 W`) og basens MCU-firmwareversion `8.0.2022`. Stop producentens `ha_*`-baggrundstjenester (`sys.svc.gateway=100`), før du bruger `/dev/ttyS3` direkte, så `ha_master` ikke bruger den samme serielle port.
-- **Zigbee-/Thread-radio:** Silicon Labs EFR32MG Multi-PAN Zigbee/Thread RCP på SPI `/dev/spidev2.0` (`4 MHz` under drift, `2 MHz` ved OTA, IRQ `PH19` / `gpio243`, vækning `PB8` / `gpio40`, nulstilling `PB7` / `gpio39`). Fabriksfirmwaren bruger den sammen med `cpcd` og `zigbeed` / `Z3Gateway` / `ha_matter` (PTY `/dev/ttyZigbeeNCP`). Stop producentens `zigbee_*`-baggrundstjenester (`sys.zigbee.ota=21`), før du overtager SPI direkte.
-- **Mikrofoner og lyd:** 4-kanals digitalt mikrofonarray (`SUNXI-DMIC`) via Android `AudioRecord` (ALSA-mixerkort `1`, kontroller `0..3` via `tinymix`) samt højttaler (`SUNXI-CODEC`, `PF2` aktiverer effektforstærkeren).
-- **Sensorer til nærhed og omgivelseslys:** VisionICs `VI5300` måler nærhed med Time-of-Flight (ToF) (`twi1` `0x6c`, `"vi5300 Proximity Sensor"`) og er tilgængelig via Androids `SensorManager` (`TYPE_PROXIMITY`) med **omvendt binær polaritet** (`1.0` = nær, `0.0` = fjern). Rå afstand i millimeter og udløsningstærsklen er tilgængelige via `/dev/vi5300` (`ioctl` `0x8010700c` læser afstandsstrukturen på 16 byte, mens `0x4004700f` sætter udløsningstærsklen i mm). Sensoren til omgivelseslys er en `MK6212` (`twi1` `0x43`, `"mk6212 Ambient Light Sensor"`, `TYPE_LIGHT`). `VI5300` forbliver inaktiv efter genstart, indtil `/system/bin/vi5300 -s` køres (`setprop sys.gateway.config 3`).
-- **Producentsoftware og opstart:** På ejerklargjorte enheder, hvor Aqaras brugerflade udskiftes, kører `com.lumi.systemmanager` (`SystemManager.apk`) `setprop sys.gateway.config 3` ved opstart for at starte afstandsmåling med `VI5300`. Deaktivér kun `com.lumi.systemmanager`, hvis opstartskaldet bevares. Ellers forbliver `TYPE_PROXIMITY` permanent inaktiv. Behold `com.lumi.settings` (`LumiSettings.apk`), da AOSP-standardappen `Settings.apk` mangler. Ifølge statisk firmwareanalyse kan følgende producentpakker muligvis deaktiveres, hvis du erstatter Aqaras brugerflade, men det er endnu ikke verificeret på en fysisk enhed, heller ikke for producentens OTA-app `com.lumi.ota`: `com.aqara.inhome.launcher`, `com.aqara.inhome.manager`, `com.aqara.inhome.vassistant`, `com.aqara.inhome.embedded_chat`, `com.aqara.music`, `com.lumi.siri`, `com.lumi.dream`, `com.lumi.ota`, `com.lumi.aging`, `com.goodix.rawdata`, `com.lumi.factory` og `com.android.gallery3d`.
-- **Skærm, berøring, realtidsur og temperatur:** MIPI DSI med fire databaner `gc9702_lcd` (`720x1440` stående / `1440x720` liggende, `ro.sf.lcd_density=240`). Bagbelysning via `Settings.System.screen_brightness` (`0`–`255`) eller `/sys/class/leds/lcd-backlight/brightness` (kun `system:system`, hardware-`pwm3` ved `50 kHz`). Kapacitiv Goodix-berøringscontroller (`twi0` `0x5d`, `/sys/class/ctp/tp_version`). `sd2059`-realtidsur (`twi1` `0x32`). SoC-temperatur via `/sys/class/thermal/thermal_zone0/temp` (tusindedele grader C).
-- **Ikke tilgængeligt:** Brugeradgang til udviklerindstillinger eller ADB-kontakt på fabriksfirmwaren, kørsel af 64-bit (`arm64-v8a`), Let's Encrypt `ISRG Root X2` (`8794b4e3.0`) i fabriksfirmwarens rodcertifikatlager (`ISRG Root X1` findes), fysisk kamera (trods inaktive kamera-HAL-stubbe i `/vendor/etc/init`), accelerometer, gyroskop, magnetometer, temperatur- og fugtsensorer, direkte GPIO-sysfs-relænoder samt `/dev/ttyS2`, `/dev/ttyS4` og `/dev/ttyS5` (deaktiveret i DTS).
+| Oplysning                          | Værdi                                                |
+| ---------------------------------- | ---------------------------------------------------- |
+| Model-id, globalt (EU, US, AU, KR) | `lumi.switch.agl003`                                 |
+| Model-id, Kina                     | `lumi.switch.acn034`                                 |
+| Produktkode, Wi-Fi                 | `JYMKP01LM`                                          |
+| Produktkode, USB-Ethernet (`eth0`) | `JYMKP02LM`                                          |
+| Printkort                          | `Allwinner/peony_evb2/peony-perf1`, platform `peony` |
+
+<a id="apps-webview-and-https"></a>
+
+## Apps, WebView og HTTPS
+
+- **Apps:** Kun 32-bit `armeabi-v7a`-builds kan køre, ikke `arm64-v8a`.
+- **WebView:** Fabriksfirmwarens Chromium `74.0.3729.186` er for gammel til moderne Home Assistant-betjeningspaneler. Udskift den med det moderne `armeabi-v7a`-build i [rækken for dette panel](/da/hardware/guides/update-the-webview/#stock-versions-and-known-working-replacements). Vi har ikke bekræftet, at det virker på dette panel. Panel Assistants indbyggede renderer kræver det også.
+- **HTTPS:** Fabriksfirmwarens certifikatlager indeholder `ISRG Root X1`, men ikke `ISRG Root X2`. Hvis du bruger Let's Encrypt, skal din certifikatkæde ende ved `ISRG Root X1`, enten direkte eller via en krydssignering. [Ret en certifikatfejl](/da/manage/troubleshooting/#https-and-lets-encrypt-certificate-errors).
+
+<a id="replacing-the-aqara-apps"></a>
+
+## Udskiftning af Aqara-apps
+
+Ved hver opstart kører `com.lumi.systemmanager` kommandoen `setprop sys.gateway.config 3` for at starte nærhedssensoren. Deaktivér kun appen, hvis noget andet kører kommandoen ved opstart. Ellers starter sensoren aldrig.
+
+Behold `com.lumi.settings`, da Androids standardapp til indstillinger mangler.
+
+En statisk firmwareanalyse peger på følgende apps, som muligvis kan deaktiveres. Vi har ikke testet at deaktivere nogen af dem på et fysisk panel. `com.lumi.ota` er opdateringsappen.
+
+- **Aqara:** `com.aqara.inhome.launcher`, `com.aqara.inhome.manager`, `com.aqara.inhome.vassistant`, `com.aqara.inhome.embedded_chat`, `com.aqara.music`
+- **Lumi:** `com.lumi.siri`, `com.lumi.dream`, `com.lumi.ota`, `com.lumi.aging`, `com.lumi.factory`
+- **Andre:** `com.goodix.rawdata`, `com.android.gallery3d`
+
+<a id="relays-and-power-metering"></a>
+
+## Relæer og effektmåling
+
+Stop først producentens `ha_*`-baggrundstjenester (`sys.svc.gateway=100`), som konkurrerer om den serielle port. Den aftagelige vægbase styrer relæerne via `/dev/ttyS3` ved `115200 8N1` uden direkte GPIO- eller sysfs-noder.
+
+Kommando: `/vendor/bin/bracket_cli /dev/ttyS3 115200 0 <res_id> [val]`
+
+| Ressource-id                 | Funktion                                                                            |
+| ---------------------------- | ----------------------------------------------------------------------------------- |
+| `4.1.85`, `4.2.85`, `4.3.85` | Relæ 1 til 3                                                                        |
+| `0.12.85`                    | Belastningens effekt (W)                                                            |
+| `0.13.85`                    | Samlet energiforbrug                                                                |
+| `8.0.2014`                   | Beskyttelse: `0` normal, `1` overophedning (`85 °C`), `2` overbelastning (`2200 W`) |
+| `8.0.2022`                   | Vægbasens firmwareversion                                                           |
+
+<a id="zigbee-and-thread-radio"></a>
+
+## Zigbee- og Thread-radio
+
+Stop producentens `zigbee_*`-baggrundstjenester (`sys.zigbee.ota=21`), før du bruger radioen direkte. Det er en Silicon Labs EFR32MG Multi-PAN-radiocoprocessor (RCP).
+
+| Forbindelse | Værdi                                                           |
+| ----------- | --------------------------------------------------------------- |
+| SPI         | `/dev/spidev2.0`, `4 MHz` under drift, `2 MHz` ved opdateringer |
+| Interrupt   | `PH19` / `gpio243`                                              |
+| Vækning     | `PB8` / `gpio40`                                                |
+| Nulstilling | `PB7` / `gpio39`                                                |
+
+<a id="sensors-sound-and-screen"></a>
+
+## Sensorer, lyd og skærm
+
+- **Nærhed:** `VI5300`, Android `TYPE_PROXIMITY`, **omvendt binær polaritet** (`1.0` = nær, `0.0` = fjern). Efter en genstart forbliver sensoren inaktiv, indtil `/system/bin/vi5300 -s` køres (`setprop sys.gateway.config 3`).
+- **Afstand i millimeter:** `/dev/vi5300`. `ioctl` `0x8010700c` læser afstandsstrukturen på 16 byte, mens `0x4004700f` indstiller udløsningstærsklen.
+- **Omgivelseslys:** `MK6212`, `TYPE_LIGHT`.
+- **Lyd:** Højttaler og 4-kanals digitalt mikrofonarray (`AudioRecord`, mikrofonkontroller `0` til `3` på ALSA-kort `1`).
+- **Skærm:** `720x1440` stående eller `1440x720` liggende, pixeltæthed `240`.
+- **Bagbelysning:** `Settings.System.screen_brightness`, `0` til `255`. Kun `system` har adgang til `/sys/class/leds/lcd-backlight/brightness`.
+- **Processortemperatur:** `/sys/class/thermal/thermal_zone0/temp`, i tusindedele af en grad Celsius.
+- **Ikke monteret:** Kamera, accelerometer, gyroskop, magnetometer, temperatur- eller fugtsensorer.

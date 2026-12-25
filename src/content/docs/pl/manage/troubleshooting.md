@@ -44,6 +44,8 @@ Przez USB:
 
 [Przygotowanie panelu](/pl/install/prepare-a-panel/) i [strony poświęcone sprzętowi](/pl/hardware/) opisują, jak włączyć debugowanie. Jeśli panel nie przyjmuje połączenia sieciowego, [zainstaluj przez USB](/pl/install/install-over-usb/).
 
+<a id="instalacja-sieciowa-zatrzymała-się-w-trakcie"></a>
+
 <a id="a-network-install-stopped-partway"></a>
 
 ## Instalacja przez sieć została przerwana

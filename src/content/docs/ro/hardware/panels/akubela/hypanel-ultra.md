@@ -11,8 +11,16 @@ sold_as:
     name: PH81
     note: Familia de modele HyPanel Ultra
 evidence: [documented]
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-HyPanel Ultra (PH81) rulează Android 12. Ecranul tactil de 10,36 inchi are rezoluția de 2000 × 1200. Atât PH81-ST, cât și PH81-PoE-ST au Ethernet și RS485. Varianta PoE permite alimentarea prin Ethernet și are două ieșiri cu contacte fără potențial. PH81-ST are șase ieșiri cu contacte fără potențial. [Pagina produsului Akubela HyPanel Ultra](https://www.akubela.com/products/hypanel-ultra), [specificații](https://www.akubela.com/parameter?id=ph81-param).
+Nu s-a confirmat că Panel Assistant se poate instala sau că funcționează pe HyPanel Ultra (PH81).
 
-Akubela documentează instalarea de APK-uri de la terți prin portalul web al panoului, începând cu versiunea de firmware 281.1.31.18. Instalarea și integrarea Panel Assistant rămân neverificate. [Ghidul Akubela pentru instalarea APK-urilor](https://knowledge.akuvox.com/docs/install-third-party-app-on-akubela-panels).
+[Ghidul Akubela pentru instalarea aplicațiilor Android de la terți (fișiere APK)](https://knowledge.akuvox.com/docs/install-third-party-app-on-akubela-panels) descrie instalarea prin portalul web al panoului. Este necesară versiunea de firmware 281.1.31.18 sau o versiune ulterioară.
+
+Panoul are Android 12, un ecran tactil de 10,36 inchi cu rezoluția de 2000 × 1200, Ethernet și RS485.
+
+- **PH81-ST:** șase ieșiri cu contacte fără potențial.
+- **PH81-PoE-ST:** două ieșiri cu contacte fără potențial și posibilitatea alimentării prin cablul Ethernet.
+
+Surse: [pagina produsului](https://www.akubela.com/products/hypanel-ultra), [specificații](https://www.akubela.com/parameter?id=ph81-param).

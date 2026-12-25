@@ -6,122 +6,79 @@ panelIndex: true
 sidebar:
   label: Overzicht
   order: 0
-sourceCommit: 3c2d618c24d3ddd2baf1868792ee3e46ad57f8de
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-De oorspronkelijke NSPanel Pro-reeks bestaat uit twee fysiek verschillende panelen, de **[86P](/nl/hardware/panels/sonoff/nspanel-pro-86p/)** en de **[120P](/nl/hardware/panels/sonoff/nspanel-pro-120p/)**, genoemd naar de EU-inbouwdozen van 86 mm en 120 mm. Beide hebben een ingebouwde **Zigbee 3.0-coördinator**, geen NFC of IR en de CPU met het laagste vermogen van de volledig ondersteunde panelen. Ze delen bijna alles op deze pagina (rootprocedure, WebView, led, sensoren, Zigbee-gateway); de eigen pagina van elke variant bevat alleen de eigen specificaties en de weinige afwijkende gegevens. Deze pagina is voornamelijk via reverse-engineering opgesteld op een werkende **86P** (Android 8.1, geroot, toolbox-`su`), met afzonderlijke liveverificatie op de 120P waar vermeld.
+[Schakel adb in](#gaining-adb-and-root-access) via de eWeLink-app op je telefoon en [installeer daarna de paneel-app](/nl/install/installing-ha-paneld/).
 
-De **[NSPanel Pro Gen2 86](/nl/hardware/panels/sonoff/nspanel-pro-gen2-86/)** is het model met twee relais op hetzelfde platform en volgt dezelfde firmwareversielijn (RK3326-**S**, twee relais, EFR32**MG24**). Dit model draait op Android 11, de oorspronkelijke modellen op Android 8.1. Sinds versie 1.0.5 heeft de paneel-app een eigen NSPanel Pro Gen2-profiel dat beide relais schakelt. Een eigenaar, fxsml, heeft de hardwaregegevens van twee exemplaren doorgegeven. Bedankt, fxsml.
-
-## Ook verkocht als
-
-Sonoff NSPanel Pro 86, NSPanel Pro 120, NSPanel Pro 86P, NSPanel Pro 120P, NSPanel120P, NSPanel Pro Gen1, px30_evb, SN_3326S, SN-RKPX30-NSP-01, nspanel-pro, nspanel-pro-ver120. Niet te verwarren met de NSPanel Pro Gen2 of de Tuya S6E- en T6E-printplaten, die andere hardware zijn.
-
-:::tip
-De belangrijkste gegevens: het paneel wordt geleverd als **`userdebug` zonder adb-wachtwoord**, dus `adb root` werkt direct. De **led is niet in kaart gebracht** (er is geen bedienbare RGB-node gevonden). Licht en nabijheid zijn **rechtstreeks vanuit de app toegankelijk**. De ingebouwde **EFR32-Zigbee-radio** wordt beheerd via een lokale broker, niet door opnieuw te flashen. Installaties en updates van de paneel-app die vanuit Home Assistant worden gestart kunnen de geverifieerde WebView installeren; zie [WebView: werk deze eerst bij](#webview-update-this-first).
-:::
-
-|         |                                                                                                                                             |
-| ------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
-| SoC     | Rockchip **PX30 / rk3326**                                                                                                                  |
-| CPU     | 4× **Cortex-A35** tot **1.512 GHz** (408 MHz in rust)                                                                                       |
-| GPU     | **Mali-G31** (op apparaat bevestigd)                                                                                                        |
-| Scherm  | **480×480 vierkant** (1:1), ongeveer 4 in, 160 dpi (mdpi, passend bij ongeveer 170 fysieke ppi), 60 Hz, een canvas van **480×480 dp**       |
-| RAM     | **2 GB** (ongeveer 1960 MB bruikbaar)                                                                                                       |
-| Opslag  | eMMC; `/data` ongeveer 3.5 GB                                                                                                               |
-| Android | 8.1 (API 27)                                                                                                                                |
-| ABI     | arm64-v8a                                                                                                                                   |
-| Radio's | **Zigbee 3.0** (Silicon Labs EFR32-coördinator op UART `ttyS5`, zie hieronder), Wi-Fi, Bluetooth. Geen NFC, IR, Ethernet of mobiel netwerk. |
-
-:::note
-De Cortex-A35 is een efficiëntiekern met duidelijk minder verwerkingscapaciteit per klokcyclus dan de A55 (TPA10) of A72 (WF1589T). Met 2 GB RAM biedt de NSPanel Pro **instapprestaties** binnen de volledig ondersteunde panelen; zie de [prestatievergelijking](/nl/hardware/#performance-comparison).
-:::
-
-:::tip
-Firmware wijzigen op een paneel zonder knoppen? Lees eerst [Firmwareback-up en -herstel](/nl/hardware/guides/firmware-backup-and-restore/). De NSPanel Pro gebruikt [de modelspecifieke hulpmiddelen van seaky](/nl/hardware/guides/firmware-backup-and-restore/#per-panel-notes) in plaats van `rkdeveloptool`.
-:::
-
-## Varianten: 86P en 120P
-
-De bovenstaande specificatietabel en het grootste deel van deze pagina zijn vastgelegd op een **86P**; de **120P** heeft een andere printplaat. Zie de pagina's van de [86P](/nl/hardware/panels/sonoff/nspanel-pro-86p/) en [120P](/nl/hardware/panels/sonoff/nspanel-pro-120p/) voor de eigen specificatietabel en foto van elke variant.
-
-|                      | NSPanel Pro **86P**                                                                                                                                                   | NSPanel Pro **120P**                                                                                                    |
-| -------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
-| SoC                  | Rockchip **PX30**                                                                                                                                                     | Rockchip **RK3326-S** (dezelfde PX30/RK3326-familie; `ro.board.platform=rk3326`, apparaatboom `rockchip,px30`)          |
-| Scherm               | **480×480** vierkant, ongeveer 160 dpi, alleen staand                                                                                                                 | **750×1334** staand, **240 dpi** (override 250); liggend beschikbaar; ongeveer 1 cm smaller en langer dan de 86P        |
-| Build-ID's           | beide melden `ro.product.model/device/name = px30_evb`, een gedeelde Rockchip-printplaatnaam en _geen_ betrouwbare manier om de varianten te onderscheiden            | als 86P                                                                                                                 |
-| `ro.product.version` | vorm `NSPanel86P_x.y.z` of `s6_android_x.y.z`                                                                                                                         | `NSPanel120P_x.y.z` (OTA-kanaal `nspanel-pro-ver120`, volledige ROM `SN_3326S_750X1334_…`)                              |
-| OTA-vorm             | volledige ROM tot en met **4.0.12**; latere geïndexeerde releases zijn diffs of uitsluitend app-updates (zie de [firmwarepagina](/nl/hardware/firmware/nspanel-pro/)) | als 86P                                                                                                                 |
-| Nabijheidsfirmware   | **4.0.12 herstelde bereikmetingen**                                                                                                                                   | bleef **binair** op 4.x (de kernels verschillen per model; zie [Sensoren](#sensors-light-and-proximity-are-app-direct)) |
-
-Beide delen de EFR32-Zigbee-radio, Android 8.1 (AOSP), arm64-v8a en de hieronder beschreven root- en herstelroutes. Live geverifieerd op een 120P (firmware `NSPanel120P_3.7.1`): `wm size` 750×1334, dichtheid 240, `ro.board.platform=rk3326`.
-
-:::note
-Deze pagina beveelt in de tekst geen firmwareversie aan; de gegenereerde [firmware-index](/nl/hardware/firmware/) is gezaghebbend. De flashprocedure is op hardware geverifieerd tot en met **4.4.0**. Latere geïndexeerde releases zijn alleen tegen het CDN geverifieerd, nooit live geflasht. Op 2026-08-14 documenteert [Sonoffs openbare wijzigingslogboek](https://sonoff.tech/en-us/blogs/news/sonoff-nspanel-pro-version-update-information-and-faq) releases tot **4.6.0**; 4.6.2 en 4.8.0 zijn alleen gevonden door het CDN te bevragen en 4.7.0 wordt alleen besproken in een [eWeLink-feedbackdraad van gebruikers](https://forum.ewelink.cc/t/nspanel-pro-v4-7-0-feeback/208789), een discussie en geen releaseaankondiging. Release **4.5.3** is een ROM-diff op de 120P maar uitsluitend een app-update op de 86P, en **4.6.2** is uitsluitend een app-update zonder ROM-diff op beide kanalen. Een upgrade kan dus meerdere stappen vergen. Ontbreken in de index betekent dat de build niet is gevonden door bevraging; het CDN kan niet worden opgesomd, dus ontbreken bewijst nooit dat een build niet bestaat.
-
-**Communitymeldingen beschrijven herstartlussen op 4.5.1 en 4.5.2**, met intervallen van ongeveer 10 tot 60 minuten op beide modellen. Voor 4.7.0 bevat de feedbackdraad meldingen van verbindingsproblemen met subapparaten na bijwerken; sommige werden opgelost door een herstart, andere worden als aanhoudend beschreven. Die zijn niet gereproduceerd of gekwantificeerd, dus behandel ze als ongeverifieerde gebruikersmeldingen in plaats van een bekende regressie. Verifieer een nieuwere release op één paneel voordat je die op meerdere uitrolt; **4.0.12** blijft het conservatieve volledige-ROM-controlepunt om op vast te zetten.
-:::
-
-<a id="firmware-quirks-by-version"></a>
-
-### Firmware-eigenaardigheden per versie
-
-Gedrag dat verandert tussen eWeLink-firmwareversies, oudste eerst. `ro.product.version` is het **interne** ID (`NSPanel86P_x.y.z` of `s6_android_x.y.z` op de 86P, `NSPanel120P_x.y.z` op de 120P), _niet_ het marketing- of OTA-nummer dat de eWeLink-app toont (4.0.12, 4.5.x). Detectie en versiegebonden logica moeten `ro.product.version` lezen, niet de marketingtekst.
-
-| Firmware                                | Eigenaardigheid of gedrag                                                                                                                                                                                                                                                                                                                                                                                                                                                                           | Wat te doen                                                                                                                                                                                                                                                                                                                                                                          |
-| --------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| **Ouder (vóór 1.3.2)**                  | Geen adb-schakelaar in de app; ontwikkelaarsopties onbereikbaar vanuit de interface                                                                                                                                                                                                                                                                                                                                                                                                                 | Schakel adb in via de interne **OTG-poort** (behuizing openen); zie [Adb- en roottoegang verkrijgen](#gaining-adb-and-root-access).                                                                                                                                                                                                                                                  |
-| **1.3.2 en later**                      | Adb inschakelen verplaatst naar de eWeLink-app                                                                                                                                                                                                                                                                                                                                                                                                                                                      | eWeLink, _Device Settings_, tik acht keer op **Device ID**, ontwikkelaarsmodus, adb.                                                                                                                                                                                                                                                                                                 |
-| **1.4 en later**                        | Ontwikkelaarsmodus **verwijderd** uit de interface                                                                                                                                                                                                                                                                                                                                                                                                                                                  | Schakel adb in via de **vijf stroomcycli** tijdens de Sonoff-opstartanimatie; zie [Adb- en roottoegang verkrijgen](#gaining-adb-and-root-access).                                                                                                                                                                                                                                    |
-| **3.5.1 (86P, geverifieerd)**           | Standaard-systeem-WebView is **Chromium 107.0.5304.105**, veel te oud voor een modern Home Assistant-dashboard; andere firmware kan afwijken                                                                                                                                                                                                                                                                                                                                                        | Gebruik de beheerde WebView-update of de handmatige terugvaloptie via adb; zie [WebView: werk deze eerst bij](#webview-update-this-first). De statusbanner van de paneelapp markeert ook WebView-versies onder Chromium 110.                                                                                                                                                         |
-| **3.7.1 (120P, live)**                  | Basisreferentiebuild                                                                                                                                                                                                                                                                                                                                                                                                                                                                                | `wm size` 750×1334, dichtheid 240, `ro.board.platform=rk3326`.                                                                                                                                                                                                                                                                                                                       |
-| **4.0.0** (uitgerold vanaf 2025-09-19)  | Standaardfirmware bevat de F-Droid-appwinkel; merkbaar snellere interface                                                                                                                                                                                                                                                                                                                                                                                                                           | Controleer of zowel **APP** _als_ **OS** versie 4.0.0 of later aangeven.                                                                                                                                                                                                                                                                                                             |
-| **4.0.12**                              | Bereikmetingen voor nabijheid hersteld op de **86P**; de **120P blijft binair** (de kernels verschillen per model)                                                                                                                                                                                                                                                                                                                                                                                  | De conservatieve stabiele vastgezette versie. De ruwe invoervorm hangt af van model en firmware; begeleide nabijheidsconfiguratie kalibreert en normaliseert beide vormen; zie [Sensoren](#sensors-light-and-proximity-are-app-direct).                                                                                                                                              |
-| **4.5.1 en 4.5.2**                      | **Wijdverspreide communitymeldingen van herstartlussen** (ongeveer 10 tot 60 minuten, beide modellen); 4.5.2 is uitsluitend een applaag op 4.5.1                                                                                                                                                                                                                                                                                                                                                    | Vervangen door latere releases. Zet vast op **4.0.12** voor maximale stabiliteit of test een nieuwere release eerst op één paneel.                                                                                                                                                                                                                                                   |
-| **4.5.3**                               | Automatische Matter-ontdekking en optimalisaties voor schermbeheer; ROM-diff op de 120P maar uitsluitend app-update op de 86P                                                                                                                                                                                                                                                                                                                                                                       | Geen herstartlusbewijs specifiek voor 4.5.3; vervangen door latere releases.                                                                                                                                                                                                                                                                                                         |
-| **4.6.0** (juni 2026)                   | **Local Web Portal** (`nspanelpro.local`: LAN-configuratie, MQTT Discovery-export naar Home Assistant, Matter Bridge); CDN-inspectie vond diffs vanaf 4.0.12, 4.4.0 en 4.5.1                                                                                                                                                                                                                                                                                                                        | Gedocumenteerd in Sonoffs openbare wijzigingslogboek. **4.6.2** is geïndexeerd als uitsluitend app-update zonder ROM-diff op beide kanalen; er is geen 4.6.1 gevonden.                                                                                                                                                                                                               |
-| **4.7.0** (juli 2026)                   | Besproken in een eWeLink-feedbackdraad maar **ontbreekt in Sonoffs openbare wijzigingslogboek**; omvat Gen1- en Gen2-panelen; gebruikers melden toegevoegde ondersteuning voor Basic gen-5-relais (BASIC-1GS); CDN-inspectie vond inkomende diffs vanaf 4.0.12, 4.4.0, 4.5.1 en 4.6.0 op beide modellen, plus 4.5.3 uitsluitend op de 120P                                                                                                                                                          | Communitymeldingen van verbindingsproblemen met subapparaten, deels opgelost door herstart en deels als aanhoudend beschreven; ongeverifieerd. Verifieer op één paneel voordat je verder uitrolt.                                                                                                                                                                                    |
-| **4.8.0** (augustus 2026)               | **Geen releaseaankondiging of wijzigingslogboek gevonden**; gevonden door het CDN te bevragen. Een eWeLink-medewerker plande deze op 2026-07-16 in de [roadmapdraad](https://forum.ewelink.cc/t/nspanel-pro-roadmap-and-co-created-future/206240) voor augustus en bevestigde één functie: een optie om het paneel automatisch bij te werken via de eWeLink-app. CDN-inspectie vond inkomende diffs vanaf 4.0.12, 4.4.0, 4.5.1, 4.6.0 en 4.7.0 op beide modellen, plus 4.5.3 uitsluitend op de 120P | Inhoud verder onbekend en geen feedbackdraad gevonden, dus er zijn geen meldingen over de stabiliteit in welke richting dan ook. Behandel deze als niet beoordeeld in plaats van probleemloos. **Als automatisch bijwerken standaard aan staat, kan een paneel zonder toezicht firmware installeren**; controleer die instelling dus voordat je vertrouwt op een vastgezette versie. |
-| **4.9.x** (`4.9.0` / `4.9.5` / `4.9.6`) | `com.eWeLinkControlPanel` voegt een ingebouwde **BTHome BLE-gateway** toe (`BTHomeService` / `BTHomeBleHandler` via Android `BluetoothLeScanner`, met een bridge via `127.0.0.1:1884`), naast de Matter-controller (`ChipDeviceController`) en de bijgewerkte Termux Zigbee2MQTT (`ember`-adapter, EmberZNet `8.0.2.0` / EZSP v14)                                                                                                                                                                  | **Gelijktijdig gebruik van BLE:** als je een Bluetooth Proxy of andere BLE-scanner op het paneel gebruikt, schakel dan `com.eWeLinkControlPanel` uit. Zo concurreren de BTHome BLE-scanner, de Matter-controller en de Termux Zigbee-watchdog van 60 s niet om BLE-scanslots.                                                                                                        |
-
-:::note
-Dit zijn eigenaardigheden van de oorspronkelijke 86P en 120P. De NSPanel Pro **Gen2** (RK3326-**S**, twee relais, EFR32**MG24**) is een ander hardwaredoel. Sonoff levert Gen1 en Gen2 op dezelfde firmwareversielijn (4.7.0 omvat beide), dus leid geen afzonderlijke firmwarelijn af en neem niet aan dat elke opmerking over het oorspronkelijke model ook daar geldt.
-:::
-
-Een eigenaar vermoedde dat zijn paneel een **S6E**-printplaat had. Na het flashen van een firmware-image meldde hij `px30_evb` als shellprompt en `s6_android_1.0.2` als productversie. Beide waarden hebben betrekking op het geflashte image. Bij vergelijking van een **T6E** met versie 3.3.5 en een NSPanel Pro 86P met versie 3.7.0 vond Seaky gelijkwaardige SystemUI-code, servicecode en SELinux-instellingen. ([S6E-melding](https://github.com/seaky/nspanel_pro_tools_apk/issues/196#issuecomment-2614475852), [productversie](https://github.com/seaky/nspanel_pro_tools_apk/issues/196#issuecomment-2614483736), [T6E-vergelijking](https://github.com/seaky/nspanel_pro_tools_apk/issues/102#issuecomment-2654668918))
-
-Een eigenaar die zijn paneel als een **S6** identificeerde, meldde dat hij de OTA-update 3.0 voor de NSPanel Pro had geflasht en daarna dezelfde firmware voor de Zigbee-radio aantrof. De compatibiliteit met de S6E en de T6E is nog niet geverifieerd. Seaky waarschuwt dat een Sonoff-update op een andere T6E-variant mogelijk niet kan worden geïnstalleerd of dat het paneel daarna niet meer opstart. Gebruik firmware voor het exacte model. ([Melding over het flashen van de S6](https://github.com/seaky/nspanel_pro_roottool_apk/issues/3#issuecomment-2141513944), [discussie over T6E-firmware](https://github.com/seaky/nspanel_pro_tools_apk/discussions/92#discussioncomment-9375643))
-
-De [**Smatek S9E**](/nl/hardware/panels/smatek/s9e/) en de [**Tuya TPA10**](/nl/hardware/panels/tuya/tpa10/) (RK3566, Cortex-A55, Android 11) zijn afzonderlijke hardwaredoelen.
-
-:::danger
-Detectie kan niet vertrouwen op `ro.product.model`, omdat beide varianten `px30_evb` melden. Gebruik `ro.product.version`, schermmetingen of `ro.board.platform` om de 86P en 120P te onderscheiden. Nabijheidsgedrag verschilt ook tussen modellen en firmware. Daarom kalibreert begeleide nabijheidsconfiguratie de huidige metingen en slaat het resultaat op in plaats van een firmwarespecifieke classificator te kiezen.
-:::
+Deze pagina gaat over de **[86P](/nl/hardware/panels/sonoff/nspanel-pro-86p/)** en de **[120P](/nl/hardware/panels/sonoff/nspanel-pro-120p/)**, niet over de **[NSPanel Pro Gen2 86](/nl/hardware/panels/sonoff/nspanel-pro-gen2-86/)** met twee relais.
 
 <a id="gaining-adb-and-root-access"></a>
 
-## Adb- en roottoegang verkrijgen
+## adb- en roottoegang verkrijgen
 
-In tegenstelling tot de TPA10 heeft de NSPanel Pro **geen adb-wachtwoord**. Hij wordt geleverd als `userdebug`-build met testsleutels (`ro.debuggable=1`), dus `adb root` werkt en `/system` kan opnieuw worden aangekoppeld. De enige moeilijkheid is de ontwikkelaarsopties _bereiken_, die eWeLink-firmware per versie anders verbergt. Samengevat uit de handleidingen van blakadder ([sideloaden](https://blakadder.com/nspanel-pro-sideload/), [geheimen](https://blakadder.com/nspanel-pro-secrets/)).
+:::caution
+**Bij één 120P startte de stroomtoevoer via de USB-poort een fabrieksupdate die alle apps en instellingen van het paneel wiste.** Probeer bij een 120P eerst de methode via eWeLink. Gebruik USB alleen als je bereid bent het paneel opnieuw in te stellen.
+:::
 
-**Eerste route (86P en 120P).** Of netwerk-ADB op TCP-poort 5555 zonder computer kan worden ingeschakeld hangt af van de firmware; een universele schakelaar op het paneel is niet vastgesteld. De eWeLink-ontwikkelaarsmodusroute hieronder is gedocumenteerd voor de vermelde firmware, maar bewijst TCP5555 niet op elke latere build. Gebruik bij ontbrekende netwerk-ADB de gedocumenteerde USB-route voor jouw firmware. Rootopdrachten geven geen eerste toegang.
+Met adb kan een computer of Home Assistant apps op het paneel installeren. Er is **geen adb-wachtwoord**. [Installeer eerst adb op je computer](/nl/hardware/guides/rescue-a-stuck-panel/#option-b-recover-over-adb) voordat je een stap met een `adb`-opdracht uitvoert.
 
-**1. Adb inschakelen.** De route hangt af van de firmware:
+<a id="1-turn-on-adb"></a>
 
-- **Oudere firmware:** open de behuizing (verwijder de achterste schroeven en maak de aanraakconnector los) om de OTG-USB-poort bloot te leggen en sluit een host aan; adb werkt rechtstreeks via USB.
-- **Firmware 1.3.2 en later:** open in de **eWeLink-app** de _Device Settings_ van het paneel en tik acht keer op **Device ID** om ontwikkelaarsmodus in te schakelen, wat adb herstelt.
-- **Firmware 1.4 en later** (ontwikkelaarsmodus verwijderd): schakel tijdens de Sonoff-opstartanimatie **vijf keer** de stroom uit en in om een herstelstart af te dwingen en voer in dat tijdvenster `adb install ultra-small-launcher.apk` uit. Stel na de herstart die launcher als standaard in en tik zeven keer op _Instellingen, Systeem, Over tablet, Buildnummer_ om ontwikkelaarsopties opnieuw in te schakelen en USB-foutopsporing aan te zetten.
+### 1. adb inschakelen
 
-**2. Overschakelen naar netwerk-adb**, zodat de behuizing dicht kan blijven:
+**Bij firmware 1.3.2 en later, of als je je versie niet weet:**
+
+1. Koppel het paneel aan je eWeLink-account.
+2. Open de _Apparaatinstellingen_ van het paneel in de **eWeLink-app** op je telefoon, niet op het paneel.
+3. Tik acht keer op **Apparaat-ID** of totdat _Ontwikkelaarsmodus_ verschijnt.
+4. Schakel daar adb in.
+
+Bij sommige firmwareversies schakel je hiermee ook adb via het netwerk in, zodat de behuizing dicht kan blijven.
+
+Voer ter controle `adb connect <panel-ip>:5555` uit op je computer. Je vindt het adres van het paneel in de lijst met verbonden apparaten op je router.
+
+Lukt het verbinden, sla dan de opdrachten in stap 2 over. Zo niet, volg dan de USB-stappen voor oudere firmware. Op een 120P kunnen die stappen de apps en instellingen wissen.
+
+**Oudere firmware:** gebruik de USB-poort in de behuizing.
+
+1. Schakel de netspanning uit met de installatieautomaat in de meterkast. Laat de netspanning uitgeschakeld zolang het paneel op een computer is aangesloten.
+2. Verwijder bij de 86P de schroeven aan de achterkant en maak de connector van het aanraakscherm los. De poort zit achter de achterklep en de printplaat.
+3. Sluit de computer via USB aan. Op een 120P kan dit de apps en instellingen van het paneel wissen.
+
+Ook bij de 120P zit de poort in de behuizing, maar stap 2 geldt alleen voor de 86P.
+
+**Alleen als de eWeLink-app geen ontwikkelaarsmodus biedt** (gemeld bij sommige firmwareversies vanaf 1.4): forceer een start in de herstelmodus. **Hierdoor worden de apps en instellingen van het paneel gewist.** Ook wordt de firmware van de herstelpartitie teruggezet, vaak de oudere versie waarmee het paneel is geleverd.
+
+1. Download [Ultra Small Launcher](https://blakadder.com/nspanel-pro-sideload/#install-a-launcher) naar je computer.
+2. Schakel de netspanning uit met de installatieautomaat in de meterkast, open de behuizing en sluit een computer via USB aan. Laat de netspanning uitgeschakeld zolang de computer is aangesloten.
+3. Schakel het paneel tijdens de Sonoff-opstartanimatie **vijf keer** uit en weer in. Gebruik hiervoor nooit de installatieautomaat zolang de behuizing open is.
+4. Voer tijdens het opstarten in de herstelmodus `adb install ultra-small-launcher.apk` uit.
+5. Stel na de herstart die launcher (app voor het startscherm) als standaard in.
+6. Ga naar _Instellingen, Systeem, Over tablet, Buildnummer_, tik zeven keer op het buildnummer en schakel USB-foutopsporing in.
+
+<a id="2-switch-to-network-adb"></a>
+
+### 2. Overschakelen naar adb via het netwerk
+
+Voer deze opdrachten uit op de computer terwijl adb via USB werkt:
 
 ```bash
 adb tcpip 5555
 adb shell ip -o a            # find the panel IP
 adb connect <panel-ip>:5555
-adb shell su 0 setprop persist.adb.tcp.port 5555   # survive reboot (service prop resets)
+adb shell su 0 setprop persist.adb.tcp.port 5555   # keep network adb on after a restart
 ```
 
-**3. Root.** Omdat de build `userdebug` is, geeft `adb root` direct een adbd-shell met root. De paneelapp roept `su` vanuit zijn sandbox aan, dus installeer een blijvende `su` in `/system`. **SuperSU `su` 2.76** op `/system/xbin/su` is de geteste build:
+Voer `adb -s <panel-ip>:5555 install your-app.apk` uit om een eigen app te installeren.
+
+### 3. Root
+
+Root is optioneel. Je kunt de paneel-app [zonder root installeren en gebruiken](/nl/hardware/guides/root-access/#what-root-is-for). Op dit paneel kan de app met root de achtergrondverlichting volledig uitschakelen.
+
+Root is permanent, zelfs na het terugzetten naar de fabrieksinstellingen. Gerootе panelen die bij eWeLink zijn geregistreerd, [verliezen ook voorgoed enkele cloudfuncties](/nl/hardware/guides/firmware-backup-and-restore/#per-panel-notes).
+
+Voor roottoegang heeft de paneel-app een permanente installatie van `su` nodig, het programma dat apps roottoegang geeft. De geteste versie is **SuperSU `su` 2.76**:
 
 ```bash
 adb root
@@ -131,116 +88,112 @@ adb push su /system/xbin/su
 adb shell chmod 06755 /system/xbin/su
 ```
 
-:::danger
-Schakel de eWeLink-apps (`com.eWeLinkNSPro.dev`, `com.eWeLinkControlPanel`) pas uit **nadat** adb en `su` betrouwbaar werken en je een andere manier hebt om naar start en terug te gaan; de navigatieacties van de paneelapp bieden dat. De eWeLink-**Zigbee-gatewaystack** is onafhankelijk van deze apps en blijft draaien; beheer die met de [Zigbee-routerschakelaar](#zigbee-gateway) in plaats van die te verwijderen.
-:::
+Schakel de eWeLink-apps (`com.eWeLinkNSPro.dev`, `com.eWeLinkControlPanel`) pas uit als zowel adb als `su` betrouwbaar werken. Je hebt ook een andere manier nodig om naar het startscherm en terug te gaan, zoals de navigatieacties van de paneel-app. Bij firmware 4.x kan de Zigbee-gateway uitgeschakeld blijven als je `com.eWeLinkControlPanel` uitschakelt, tenzij de [Zigbee-routerschakelaar](#zigbee-gateway) aanstaat.
+
+Bronnen: de handleidingen van blakadder over [sideloaden](https://blakadder.com/nspanel-pro-sideload/) en [verborgen functies](https://blakadder.com/nspanel-pro-secrets/).
 
 <a id="webview-update-this-first"></a>
 
 ## WebView: werk deze eerst bij
 
-Een 86P die vers was geflasht met firmware `3.5.1` (build `164637`) is geverifieerd met `com.android.webview` **107.0.5304.105** (Chromium 107), te oud voor een actueel Home Assistant-dashboard. Andere firmware en modellen kunnen afwijken, dus controleer de geïnstalleerde provider voordat je besluit bij te werken. De gearchiveerde OTA-diffpakketten bevatten geen WebView-APK. Deze versie is daarom met `dumpsys webviewupdate` van het werkende exemplaar gelezen. Dat exemplaar draait Chromium **138** na een adb-update. Installaties en updates van de paneel-app die vanuit Home Assistant worden gestart kunnen een geverifieerde compatibele WebView installeren. Als die poging onvoltooid blijft, kies je **Opnieuw proberen** in de update-Repair van het paneel om verder te gaan. De handmatige terugvaloptie is een update via adb; zie [De systeem-WebView bijwerken](/nl/hardware/guides/update-the-webview/#handmatige-terugvaloptie).
+De systeem-WebView geeft je dashboard weer. Bij installaties en updates van de paneel-app die je vanuit Home Assistant start, kan een WebView worden geïnstalleerd waarvan de compatibiliteit is geverifieerd.
 
-## LED
+Als die update onvoltooid blijft, kies je **Opnieuw proberen** in de reparatiemelding voor de paneelupdate. Het [handmatige alternatief](/nl/hardware/guides/update-the-webview/#manual-fallback) is een update via adb.
 
-Er is op dit exemplaar geen RGB-node onder `/sys/class/leds` en geen `/dev/ledjni` gevonden. Er is dus **geen vanuit de app of sysfs bedienbare RGB-led in kaart gebracht** op de NSPanel Pro (vergelijk de `avsux`-node van de TPA10 en `/dev/ledjni` van de WF1589T). Schermhelderheid en achtergrondverlichting gebruiken de standaard-Android-paden.
+Een 86P met firmware 3.5.1 werd geleverd met Chromium 107 (`107.0.5304.105`), te oud voor een actueel Home Assistant-dashboard. Na een update via adb draait dit paneel op Chromium 138. Controleer eerst de geïnstalleerde versie.
 
-<a id="sensors-light-and-proximity-are-app-direct"></a>
+<a id="variants-86p-and-120p"></a>
 
-## Sensoren: licht en nabijheid rechtstreeks vanuit de app
+## Varianten: 86P en 120P
 
-In tegenstelling tot de TPA10, waar temperatuur en vochtigheid root vereisen, biedt de NSPanel Pro zijn gecombineerde Sensortek-sensor aan via de standaard-`SensorManager`: `android.sensor.light`, `android.sensor.proximity` en `android.sensor.accelerometer`, alle leesbaar door een gewone app zonder root. De paneelapp leest hier licht en nabijheid rechtstreeks. Er is geen temperatuur- of vochtigheidssensor aanwezig.
+|                           | 86P                                                           | 120P                                                                 |
+| ------------------------- | ------------------------------------------------------------- | -------------------------------------------------------------------- |
+| Scherm                    | **480×480** vierkant, ongeveer 4 inch, 160 dpi, alleen staand | **750×1334** staand, 240 dpi (ingesteld op 250), liggend beschikbaar |
+| Chip                      | Rockchip **PX30**                                             | Rockchip **RK3326-S**, dezelfde familie                              |
+| `ro.product.version`      | `NSPanel86P_x.y.z` of `s6_android_x.y.z`                      | `NSPanel120P_x.y.z`                                                  |
+| Volledige firmware-images | Tot en met **3.0.0**, en **4.0.12**                           | Alleen **4.0.12**                                                    |
 
-:::note
-**Nabijheidsmetingen hangen af van zowel firmware als model.** De sensor is een Sensortek STK3A5x in een uitsparing in de bovenste printplaat achter het dekglas. De rustbasislijn varieert sterk tussen exemplaren (bij het ene ongeveer 1000, bij het andere ongeveer 4000); alleen de _relatieve_ verandering telt. Een hoge rustbasislijn is dus normaal, geen fout. Tot ongeveer firmware **3.3** meldt hij een bereikmeting met intervallen van ongeveer 50 ms; van ongeveer **3.3 tot 3.4** schakelde de kerneldriver over op binair 0 of 1. **4.0.12 herstelde bereikmetingen uitsluitend op de 86P**; de **120P bleef binair**. Begeleide nabijheidsconfiguratie kalibreert beide signalen en slaat het resultaat op. Daarna normaliseert het paneel het bruikbare bereik over je panelen, zodat profielen geen drempels per firmware of bereik- en binaire classificatoren bevatten. (Bronnen: issues van seaky's tools [142](https://github.com/seaky/nspanel_pro_tools_apk/issues/142), [144](https://github.com/seaky/nspanel_pro_tools_apk/issues/144), [171](https://github.com/seaky/nspanel_pro_tools_apk/issues/171) en [262](https://github.com/seaky/nspanel_pro_tools_apk/issues/262).)
-:::
+Beide hebben:
 
-### Gebonden I²C-apparaten
+- Android 8.1 (API 27), arm64-v8a, 2 GB RAM en ongeveer 3,5 GB opslagruimte op `/data`
+- Zigbee 3.0, Wi-Fi en Bluetooth, maar geen NFC, IR, Ethernet of mobiel netwerk
+- een microfoon en luidspreker die werken met de [spraakassistent](/nl/manage/voice-assistant/)
 
-| I²C-adres           | Driver of naam               | Wat het is                                                       |
-| ------------------- | ---------------------------- | ---------------------------------------------------------------- |
-| `0-0020`            | `rk809`                      | PMIC                                                             |
-| `1-001a` / `1-005a` | `CST226` / `CST226SE`        | Hynitron capacitieve aanraakcontroller                           |
-| `2-003c`            | `tp`                         | aanraakpaneel                                                    |
-| `2-0046`            | `ls_stk3a5x` en `ps_stk3a5x` | Sensortek **STK3A5x** gecombineerd omgevingslicht en nabijheid   |
-| `2-0047`            | `ls_stk3x3x` en `ps_stk3x3x` | Sensortek **STK3x3x** licht en nabijheid (alternatief onderdeel) |
+Beide melden `px30_evb` als model. Je kunt ze onderscheiden aan de schermgrootte of met de opdracht `adb shell getprop ro.product.version`.
 
-<a id="zigbee-gateway"></a>
+<a id="firmware-quirks-by-version"></a>
+
+### Firmware-eigenaardigheden per versie
+
+Voor beide modellen is het verstandig om op **4.0.12** te blijven. Probeer een nieuwere versie eerst op één paneel. Het flashen is op hardware alleen getest tot en met **4.4.0**.
+
+Deze tabel gebruikt de versienummers uit de eWeLink-app, niet die van `ro.product.version`.
+
+| Firmware           | Wat er verandert                                                                                                                                                                                                                                  | Wat je moet doen                                                                                                                       |
+| ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| **1.4 en later**   | Volgens meldingen was de ontwikkelaarsmodus verwijderd, maar eigenaren melden dat deze werkt op 1.7.0 en 3.4.0. De onderzochte 4.x-firmware bevat de modus nog steeds                                                                             | [Probeer eerst de eWeLink-app](#gaining-adb-and-root-access). De alternatieve methode **wist de apps en instellingen van het paneel**. |
+| **4.0.0**          | Bevat de F-Droid-appwinkel                                                                                                                                                                                                                        | Controleer of zowel **APP** als **OS** versie 4.0.0 of later aangeven.                                                                 |
+| **4.5.1 en 4.5.2** | Veel eigenaren melden dat beide modellen om de 10 tot 60 minuten blijven herstarten. Dit is hier niet gereproduceerd                                                                                                                              | Gebruik 4.0.12 of test een nieuwere versie op één paneel.                                                                              |
+| **4.5.3**          | Automatische Matter-detectie. Werkt de systeemfirmware bij op de 120P, maar alleen de apps op de 86P                                                                                                                                              | Er zijn geen aanwijzingen voor herstartlussen specifiek bij deze versie.                                                               |
+| **4.6.0**          | Lokaal webportaal op `nspanelpro.local`. Het biedt toegang tot de MQTT Discovery-export naar Home Assistant en de Matter Bridge, die beide [in 4.1.0 zijn toegevoegd](/nl/hardware/firmware/nspanel-pro/)                                         | 4.6.2 werkt alleen de apps bij.                                                                                                        |
+| **4.7.0**          | Bediening van de BASIC-1GS-schakelaar via het scherm. [Eigenaren melden](https://forum.ewelink.cc/t/nspanel-pro-v4-7-0-feeback/208789) verbindingsproblemen met subapparaten. Dit is niet geverifieerd                                            | Een herstart hielp sommige eigenaren, maar niet iedereen.                                                                              |
+| **4.8.0**          | Schermrotatie, meer Zigbee-apparaten en bediening van Smart Security vanuit Home Assistant. Medewerkers van eWeLink [beschreven een optie voor automatische updates](https://forum.ewelink.cc/t/nspanel-pro-roadmap-and-co-created-future/206240) | De stabiliteit is onbekend. Controleer de instelling voor automatische updates, anders kan het paneel zichzelf bijwerken.              |
+| **4.9.x**          | `com.eWeLinkControlPanel` voegt een BTHome Bluetooth-gateway toe                                                                                                                                                                                  | Schakel die app uit als er een Bluetooth-proxy op het paneel draait. Lees eerst [wanneer dat veilig is](#3-root).                      |
+
+Zie [het wijzigingslogboek van Sonoff](https://sonoff.tech/en-us/blogs/news/sonoff-nspanel-pro-version-update-information-and-faq) voor de releaseopmerkingen en [NSPanel Pro-firmware](/nl/hardware/firmware/nspanel-pro/) voor downloads en instructies voor het flashen. Lees [Firmwareback-up en -herstel](/nl/hardware/guides/firmware-backup-and-restore/#per-panel-notes) voordat je de firmware wijzigt. Gebruik `rkdeveloptool` niet op dit paneel.
+
+Gebruik firmware voor het exacte model. De Tuya S6E en T6E hebben andere hardware en de compatibiliteit is niet geverifieerd. Seaky waarschuwt dat een andere T6E-variant [na een Sonoff-update mogelijk niet meer opstart](https://github.com/seaky/nspanel_pro_tools_apk/discussions/92#discussioncomment-9375643). Meldingen van eigenaren: [S6E](https://github.com/seaky/nspanel_pro_tools_apk/issues/196#issuecomment-2614475852) en [S6](https://github.com/seaky/nspanel_pro_roottool_apk/issues/3#issuecomment-2141513944).
 
 ## Zigbee-gateway
 
-De NSPanel Pro heeft een ingebouwde **Silicon Labs EFR32 Zigbee 3.0-radio** op UART `/dev/ttyS5`, bestuurd door de hoststack van de fabrikant (`/vendor/bin/siliconlabs_host/zgateway`) via een lokale MQTT-broker. De eWeLink-apps gebruiken dezelfde stack; daarom wordt het paneel geleverd als eWeLink-Zigbee-hub.
+Met de paneel-app geïnstalleerd kan het paneel als Zigbee-**router** je bestaande ZHA- of Zigbee2MQTT-netwerk uitbreiden. Hiervoor heb je firmware **2.2.0 of later** nodig, met de eigen Zigbee-gatewaysoftware van Sonoff. Zonder die software verschijnt de onderstaande schakelaar niet.
 
-De paneelapp beheert die rechtstreeks. `switch.<panel>_zigbee_router` verandert het paneel in een Zigbee-**router** die je bestaande mesh uitbreidt (start de gateway en verzekert de rol Repeater), en schakelt die weer uit (stopt de gateway en geeft de radio vrij). Dit werkt via de lokale broker, zonder aanmeldgegevens en zonder rechtstreeks `ttyS5` te bedienen. Het paneel verschijnt dan als een normale router in je ZHA- of Zigbee2MQTT-coördinator.
+1. Sta het koppelen van apparaten toe in ZHA of Zigbee2MQTT.
+2. Zet `switch.<panel>_zigbee_router` aan.
+3. Kies bij firmware 4.x ook **Koppelen aanvragen** op het tabblad Configureren van de paneel-app. Bij deze firmware zoekt het paneel niet naar een netwerk als je alleen de schakelaar aanzet.
 
-:::note
-Van rol wisselen is **geen flashbewerking**: er is geen `.gbl`- of bootloaderstap; het stelt alleen het EZSP-knooppunttype in. Zie [Firmwareback-up en -herstel](/nl/hardware/guides/firmware-backup-and-restore/) voor firmwarewerk op partitieniveau.
-:::
+Het paneel verschijnt dan als router in ZHA of Zigbee2MQTT. Als het na 15 minuten nog niet is gekoppeld, probeer het dan opnieuw of zet de schakelaar uit. Herhaalde koppelpogingen kunnen veel CPU-capaciteit verbruiken.
 
-:::note
-**Er is geen Thread Border Router gedocumenteerd of in kaart gebracht.** De geïnstalleerde fabrikantstack gebruikt de EFR32 als Zigbee-NCP. De EFR32MG21-chip ondersteunt meerdere protocollen, maar dat bewijst geen Thread-firmware of borderrouter op het paneel; Sonoff documenteert in plaats daarvan een Matter Bridge.
+Bij firmware 3.x en eerder kan de paneel-app de schakelaar uitzetten als de gateway niet goed werkt. De sensor `sensor.<panel>_zigbee_gateway_health` toont de status van de gateway. Bij een onbekende gateway-indeling van 4.x geeft de sensor `unknown` aan.
 
-**Firmware 4.x heeft de Zigbee-stack herwerkt.** Community-inspectie vond een Zigbee2MQTT-fork, een gewijzigd MQTT-wachtwoord op het apparaat en een andere opstartvolgorde. [Sonoff documenteert wisselen tussen coördinator en router](https://sonoff.tech/blogs/news/nspanel-pro-v4-3-0-central-heating-redefining-whole-home-temperature-automation) in actuele firmware, maar de lokale-brokerbediening van de paneelapp is gebouwd voor 3.x en eerder en **moet mogelijk worden aangepast voor 4.x**. (Communitybronnen: issues van seaky's tools [241](https://github.com/seaky/nspanel_pro_tools_apk/issues/241), [244](https://github.com/seaky/nspanel_pro_tools_apk/issues/244) en [255](https://github.com/seaky/nspanel_pro_tools_apk/issues/255), en [roottool issue 3](https://github.com/seaky/nspanel_pro_roottool_apk/issues/3).)
-:::
+De paneel-app ondersteunt de gateway-indeling van 4.0.12. Voor een latere 4.x-versie is mogelijk een app-update nodig. Communitybronnen: issues [241](https://github.com/seaky/nspanel_pro_tools_apk/issues/241), [244](https://github.com/seaky/nspanel_pro_tools_apk/issues/244) en [255](https://github.com/seaky/nspanel_pro_tools_apk/issues/255) van seaky's tools.
 
-:::caution
-**Een melder bevestigt een defect in de oude Zigbee-watchdog van de fabrikant op NSPanel Pro 120-standaardfirmware 3.8.0.** Firmware met de recursieve `LD_LIBRARY_PATH`-toewijzing uit [het issue van de melder](https://github.com/panel-assistant/android/issues/34) kan uiteindelijk elke externe opdracht van de watchdog laten mislukken met `E2BIG`, één CPU-kern verbruiken en het herstellen van een uitgevallen `zgateway` stoppen. Herstarten wist het probleem slechts tijdelijk. Zie [Prestaties afstemmen](/nl/manage/performance/) voor het bewijs en de vereisten voor veilig herstel. De tijdelijke oplossing van de melder is niet onafhankelijk gevalideerd. Community-inspectie van 4.0.12 en 4.6.0 vond de kwetsbare toewijzing niet.
-:::
+Voor dit paneel is geen Thread Border Router gedocumenteerd.
 
-### Vereisten: firmware 2.2.0 of later
+**Hoog CPU-gebruik bij standaardfirmware 3.8.0:** een eigenaar [bevestigde een fout in de Zigbee-watchdog van de fabrikant](https://github.com/panel-assistant/android/issues/34) op een 120P. Deze fout kan een volledige CPU-kern belasten en het herstel van Zigbee verhinderen. Een herstart helpt slechts tijdelijk.
 
-De hoststack is de **eigen** eWeLink- en Sonoff-gateway van de fabrikant, met een versie passend bij de paneelfirmware (bijvoorbeeld `sonoff-v3.5.4`). Zigbee-**routermodus** kwam in **NSPanel Pro-firmware 2.2.0** (2023; eWeLink-app, _Device Settings, Pilot Features, Zigbee Mode_) en lokale hoststack-ondersteuning voor repeater in gatewaypakket 1.1.9. In de praktijk:
+Bij controles door de community is de fout niet aangetroffen in 4.0.12 of 4.6.0. De paneel-app kan je waarschuwen als die deze fout detecteert. Lees [Prestaties afstemmen](/nl/manage/performance/) voordat je een reparatie probeert.
 
-- **Gateway aanwezig** (firmware 2.2.0 of later, of gesideload): de paneelapp detecteert die en publiceert `switch.<panel>_zigbee_router`. Zet die aan en het paneel sluit zich als router aan bij je coördinator.
-- **Geen gateway** (zeer oude firmware, nooit ingericht): de schakelaar **verschijnt niet**, omdat die afhankelijk is van het startscript van de gateway. Werk de firmware bij naar 2.2.0 of later.
+**Overstappen vanaf NSPanelTools:** verwijder NSPanelTools voordat je de scherm- en sensorbediening van Panel Assistant inschakelt. Een gateway die NSPanelTools in `/vendor` heeft geïnstalleerd, blijft daar staan en kan door Panel Assistant worden gebruikt.
 
-De paneelapp **bedient** de gateway; hij levert of installeert die niet, omdat het een eWeLink-binary is. Firmware 4.x voegt een Matter-bridge toe en kan Zigbee-apparaten via MQTT Discovery naar Home Assistant exporteren, als alternatieven voor de routerrol.
+Wil je in plaats daarvan een volwaardige Zigbee2MQTT- of ZHA-coördinator op het paneel draaien, zie dan [seaky/nspanel_pro_zigbee](https://github.com/seaky/nspanel_pro_zigbee). Dit vervangt de gateway van de fabrikant.
 
-### Gatewaystatus en automatische begrenzing
+<a id="sensors-light-and-proximity-are-app-direct"></a>
 
-Op een paneel met Zigbee rapporteert `sensor.<panel>_zigbee_gateway_health` de fabrikantstack onafhankelijk van de routerschakelaar. Een niet-geconfigureerde standaardgateway blijft dus zichtbaar zonder de paneelapp toestemming te geven die te stoppen.
+## Sensoren: de app leest licht en nabijheid rechtstreeks uit
 
-Als de routerschakelaar expliciet is aangezet, geeft de paneelapp 15 minuten respijt voor opstarten en koppelen. Daarna controleert hij elke minuut op twee ontsporingssignaturen: een expliciet ongeldig of niet-aangesloten netwerk samen met meer dan 50% van één CPU-kern gedurende vijf opeenvolgende metingen, of minstens drie wijzigingen van het gatewayproces-ID binnen tien minuten. Een aangesloten router met aanhoudend hoog CPU-gebruik geeft alleen een waarschuwing en blijft draaien. Onbekende 4.x-indelingen of ontbrekend firmwarespecifiek aansluitbewijs vallen veilig terug op `unknown`.
+De paneel-app leest licht en nabijheid zonder root uit. Er is ook een versnellingsmeter, maar geen temperatuur- of vochtigheidssensor.
 
-De Zigbee-routerschakelaar aanzetten vraagt expliciet de rol Repeater, ook als de fabrikantgateway al draait. Inschakelen terwijl je ZHA- of Zigbee2MQTT-coördinator aansluiten toestaat werkt dus als een nieuwe aansluitpoging zonder een tweede gatewaysupervisor te starten.
+Volg de stappen om de nabijheidssensor in te stellen, want de meetwaarden verschillen per exemplaar, model en firmwareversie. Een hoge meetwaarde in rust is normaal.
 
-Het tabblad Configureren toont een actie **Koppelen aanvragen** direct onder de Zigbee-routerschakelaar; de schakelaar blijft de enige aan/uit-bediening. Sta aansluiten toe in ZHA of Zigbee2MQTT, vraag dan aansluiting aan en bevestig dat aansluiten is toegestaan. De actie stelt de rol Repeater opnieuw in, start een nieuwe respijtperiode van 15 minuten en bevraagt de status; het paneel wordt niet herstart. In Panel Assistant 1.1 vraagt deze actie bij firmware 4.x ook aan de gateway om je netwerk te zoeken, wat de routerschakelaar niet doet, dus gebruik **Koppelen aanvragen** om een paneel met firmware 4.x aan te sluiten. De knop is onbeschikbaar als de router is uitgeschakeld, al is aangesloten of afkoelt na een recente aanvraag.
+- **Oudere firmware:** meetwaarden op een schaal.
+- **Vanaf een versie tussen ongeveer 3.0.0 en 3.4 (meldingen verschillen) tot aan 4.0.12:** meestal alleen dichtbij of ver weg. Eén eigenaar van een 86P kreeg op 3.7.0 nog meetwaarden op een schaal.
+- **4.0.12:** op de 86P weer meetwaarden op een schaal. De 120P geeft nog steeds alleen dichtbij of ver weg aan.
 
-Na de respijtperiode geeft een ingeschakelde gateway die nog niet is aangesloten een blijvende waarschuwing op het dashboard en het tabblad Installeren, gekoppeld aan die configuratieactie. Laat die niet in die toestand: herhaalde aansluitpogingen kunnen veel CPU verbruiken. Sluit het paneel aan als router of zet de Zigbee-routerschakelaar uit.
+Bronnen: issues [142](https://github.com/seaky/nspanel_pro_tools_apk/issues/142), [144](https://github.com/seaky/nspanel_pro_tools_apk/issues/144), [171](https://github.com/seaky/nspanel_pro_tools_apk/issues/171) en [262](https://github.com/seaky/nspanel_pro_tools_apk/issues/262) van seaky's tools.
 
-Als een geconfigureerde oude gateway aan een ontsporingsregel voldoet, zet de paneelapp de routerschakelaar blijvend uit en probeert één begrensde indamming. Fabrikantspecifieke indamming kan alleen de Sonoff-guard, `zgateway` en de bijbehorende lokale broker treffen. Als een proces niet kan worden gestopt, wordt waar mogelijk de herstarter verwijderd en wordt overblijvend gatewaywerk verlaagd naar nice 19 en de Android-achtergrond-cpuset. De routerschakelaar later aanzetten start één nieuwe respijtperiode en poging.
+## LED
 
-De statusattributen bevatten firmware- en productversie, gateway-indeling en pakketversie, aansluit- en rolstatus, afgerond CPU-gebruik van gateway en guard, recent aantal herstarts en indammingsresultaat. Ze bevatten nooit de Zigbee-netwerksleutel, ruwe aanmeldgegevens voor de lokale broker, het MAC-adres van de radio of ruwe gateway-`netinfo`.
+Er is geen bedienbare RGB-led gevonden.
 
-### Overstappen vanaf NSPanelTools
-
-Als NSPanelTools de Sonoff-gateway op een ouder paneel heeft geïnstalleerd, blijft de hoststack in `/vendor` bestaan na het verwijderen van NSPanelTools. Verwijder NSPanelTools voordat je de scherm- en sensorbediening van Panel Assistant inschakelt om dubbele acties te voorkomen. Panel Assistant kan de bestaande gateway bedienen; als de Zigbee-routerschakelaar aan blijft, start het de gateway bij opstarten, ook als de vorige opstart-hook is verwijderd.
-
-### Interne werking van de EZSP-hoststack
-
-Op de oude native fabrikantstack (3.x en eerder) draait de radio **EZSP-NCP-firmware** (EFR32MG21, EZSP v8). `zgateway` is een EZSP-_hostbinary_ in `/vendor/bin/siliconlabs_host/`, in leven gehouden door zijn eigen supervisor `guard_process.sh` (een lus van 5 seconden, gestart bij opstarten) en bestuurd via een **lokale mosquitto-broker** op `127.0.0.1:1883`. De broker is anoniem: de regel `password_file` is uitgecommentarieerd in `mosquitto.conf`. De 4.x-stack verschilt zoals hierboven beschreven.
-
-- Rolstatus: `zigbee/system/network-role/information` geeft `{"role":"Repeater"|"Coordinator"}` terug
-- Rolwissel: publiceer `{"role":"Repeater"}` naar `zigbee/system/network-role/switch`
-
-"Repeater" is routermodus, die een bestaande mesh uitbreidt; de rol blijft bewaard in het niet-vluchtige geheugen van de NCP. De fabrikant-`zgateway` overleeft het verwijderen van de eWeLink-_apps_, omdat die in `/vendor` staat en niet in een APK.
-
-Zie voor een volledige zelfstandige Zigbee2MQTT- of ZHA-coördinator _op het paneel_ [seaky/nspanel_pro_zigbee](https://github.com/seaky/nspanel_pro_zigbee), dat de hoststack vervangt. Dit is zwaarder en is niet wat de paneelapp doet.
-
-## Samenvatting van het toegangsmodel
-
-- **Licht, nabijheid, versnellingsmeter:** rechtstreeks vanuit de app (`SensorManager`).
-- **Schermhelderheid, slaapstand, navigatie, tekst-naar-spraak:** standaard-Android-paden (`su` voor echt uitschakelen van de achtergrondverlichting).
-- **Led:** geen in kaart gebracht.
-- **Zigbee:** EFR32-radio beheerd via de lokale broker van de gateway op het apparaat (`switch.<panel>_zigbee_router`).
-- **Radio's:** Zigbee 3.0, Wi-Fi en Bluetooth.
+<a id="performance-expectations"></a>
 
 ## Verwachte prestaties
 
-De NSPanel Pro heeft **beperkte CPU en RAM** voor uitgebreide dashboards:
+Van de volledig ondersteunde panelen biedt dit model [prestaties op instapniveau](/nl/hardware/#performance-comparison). Grote dashboards met veel kaarten, grote afbeeldingen of lange geschiedenisgrafieken kunnen haperen en opnieuw laden. Begin met het automatische entiteitsfilter voor dashboards uit [Prestaties afstemmen](/nl/manage/performance/).
 
-- In rust draait hij op 408 MHz met ongeveer 500 MB RAM in gebruik; een zwaar dashboard belast beide sterk.
-- **2 GB RAM is de beperkende factor.** De dashboard-WebView, Android en achtergrondapps concurreren erom. Grote dashboards met veel kaarten, grote afbeeldingen, lange geschiedenisgrafieken of zware aangepaste kaarten veroorzaken WebView-herladingen en haperingen.
-- De A35-kernen maken paginaovergangen en animaties zichtbaar langzamer dan op A55- of A72-panelen.
+<a id="also-sold-as"></a>
 
-Begin met de ingebouwde renderer met het automatische dashboardentiteitsfilter uit [Prestaties afstemmen](/nl/manage/performance/), zodat het paneel geen statussen verwerkt die zijn dashboard nooit toont. Gebruik daarna de prestatiekaarten op het tabblad Dashboard om resterende zware weergaven, geheugendruk of thermische beperkingen te vinden voordat je het dashboard vereenvoudigt.
+## Ook verkocht als
+
+NSPanel Pro 86, NSPanel Pro 120, NSPanel Pro Gen1, SN_3326S, SN-RKPX30-NSP-01, nspanel-pro-ver120.

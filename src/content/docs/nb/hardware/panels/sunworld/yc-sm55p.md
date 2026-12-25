@@ -1,12 +1,13 @@
 ---
 title: Sunworld YC-SM55P
-description: Eierrapport om dashbordkompatibilitet og avgrensede testresultater for Sunworld YC-SM55P.
+description: Koble en Sunworld YC-SM55P til Panel Assistant, og se hva som fungerte ifølge en eier.
 vendor: Sunworld
 model: YC-SM55P
 android: '14'
 screen: 5,5 tommer, 1280 × 720
 support: Testet av fellesskapet
 evidence: []
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ownerReports:
   - schemaVersion: 1
     id: android-129-generic
@@ -39,22 +40,40 @@ ownerReports:
         notes: Eieren rapporterte at panelet ikke hadde fargede lysdioder.
     limitations:
       - Rapporten gjelder Generic. En fellesskapsprofil som ble publisert senere, bekrefter verken aktivering eller maskinvarestøtte.
-      - Selges som Sunworld YC-SM55P med et Portworld P76S01-kort. Den rå modellidentifikatoren i Android er rk3576s_u.
+      - Selges som Sunworld YC-SM55P med et Portworld P76S01-kort. Android oppgir rk3576s_u som modellnavn.
       - Eieren bekreftet at det ikke var montert kamera. Opplysninger fra fastvaren alene bekrefter ikke hvilken maskinvare som er montert.
 ---
 
-En eier rapporterer grunnleggende dashbordkompatibilitet med Generic. Resultatene for de enkelte kontrollene og sensorene står nedenfor. Dette er en eierrapport. Panelet er ikke undersøkt på en testbenk, og rapporten sier ikke noe om støtte på tvers av fastvareversjoner.
-
 <a id="initial-debugging-access"></a>
 
-## Første tilgang til feilsøking
+## Få tilgang til feilsøking
 
-I det undersøkte Android 14-bygget (`P76S01-A14-55P-MIPI-720x1280-20260722-V0.02`) leveres panelet med standard Android 14 (`Launcher3QuickStep` og de vanlige innstillingene, uten produsentens kiosklås). **Både USB-feilsøking og nettverks-ADB på TCP-port 5555 er slått på fra fabrikken.** Koble panelet til Wi-Fi eller Ethernet, finn IP-adressen i Innstillinger og angi `<ip>:5555` i Panel Assistant, eller koble til en USB-kabel som støtter dataoverføring og bruk [USB-installasjonsprogrammet](/nb/install/install-over-usb/). Du kan også følge standardtrinnene i Android 14. Åpne **Innstillinger → Om nettbrettet → Buildnummer** (trykk sju ganger), og gå deretter til **System → Utvikleralternativer**.
+1. Koble panelet til Wi-Fi eller Ethernet, og finn IP-adressen i Innstillinger.
+2. Velg **Legg til et panel på nettverket ditt** i Panel Assistant, og skriv inn adressen uten portnummer. Panel Assistant prøver automatisk port 5555.
 
-Selgerne annonserer også varianter med Android 11 eller 13 som ikke er verifisert gjennom undersøkelser av fastvaren. Sjekk hvilken Android-versjon du kjøper før du bestiller. Hvis panelet låser seg, se [Få i gang et panel som har låst seg](/nb/hardware/guides/rescue-a-stuck-panel/).
+Du kan også bruke en USB-kabel som støtter dataoverføring, og [USB-installasjonsprogrammet](/nb/install/install-over-usb/). Det er ikke dokumentert her hvor på kabinettet USB-porten sitter.
 
-<a id="published-specifications"></a>
+Den undersøkte fastvareversjonen kjører Android 14: `P76S01-A14-55P-MIPI-720x1280-20260722-V0.02`. Både USB-feilsøking og nettverks-ADB på TCP-port 5555 er slått på fra fabrikken.
 
-## Publiserte spesifikasjoner
+Hvis feilsøking er slått av på panelet ditt, trykker du sju ganger på **Innstillinger → Om nettbrettet → Delversjonsnummer**. Åpne deretter **System → Utvikleralternativer** og [slå på feilsøking](/nb/install/prepare-a-panel/#1-developer-options-and-debugging-are-on).
 
-En produktoppføring på AliExpress med Sunworld som merke beskriver en 5,5-tommers IPS-skjerm med 1280 × 720, to mikrofoner, en høyttaler på 1 W, uten kamera. Den oppgir RJ45 og strømforsyning med 12 V likestrøm eller over Ethernet. Tittelen nevner også RS485. Selgere oppgir Android 11 eller 13, mens eierrapporten ovenfor gjelder en enhet med Android 14. Opplysningene kommer fra en selger og ble lest i november 2026. De bygger ikke på målinger. [Produktoppføring](https://www.aliexpress.com/item/1005012430488902.html).
+Hvis panelet låser seg, se [Få i gang et panel som har låst seg](/nb/hardware/guides/rescue-a-stuck-panel/).
+
+<a id="what-works"></a>
+
+## Hva fungerer?
+
+En eier rapporterte at dashbordet fungerte på Android 14 med Generic-profilen. Kontrollene og sensorene står oppført i eierrapporten ovenfor. Andre fastvareversjoner kan gi andre resultater.
+
+<a id="before-you-buy"></a>
+
+## Før du kjøper
+
+Spør selgeren hvilken Android-versjon du får. Noen annonser oppgir Android 11 eller 13. Ingen av disse versjonene er verifisert.
+
+[En produktoppføring på AliExpress](https://www.aliexpress.com/item/1005012430488902.html), lest i november 2026, oppgir følgende:
+
+- IPS-skjerm, uten kamera
+- to mikrofoner, høyttaler på 1 W
+- RJ45-nettverkskontakt. Bare tittelen nevner RS485
+- strømforsyning med 12 V likestrøm eller over Ethernet

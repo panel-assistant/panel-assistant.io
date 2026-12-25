@@ -1,6 +1,6 @@
 ---
 title: SMT97T
-description: Dane sprzętowe Electron SMT97T, panelu ściennego z ekranem 9,7 cala, układem Rockchip rk3566, dwoma przekaźnikami i diodą RGB LED sterowaną bezpośrednio przez aplikację. Panel można rozpoznać po identyfikatorze kompilacji ZX-SMT97.
+description: Dane techniczne panelu ściennego Electron SMT97T z ekranem 9,7 cala, układem Rockchip rk3566, dwoma przekaźnikami i diodą LED RGB sterowaną bezpośrednio przez aplikację. Panel można rozpoznać po identyfikatorze kompilacji ZX-SMT97.
 vendor: Electron (ELC)
 model: SMT97T
 soc: Rockchip RK3566
@@ -16,40 +16,48 @@ sold_as:
 evidence: [owners]
 sidebar:
   label: SMT97T
-sourceCommit: 53c8966159b3e9eee8eec90c6d78d71c64701e29
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-:::note
-Ta strona i profil `zx-smt97` w aplikacji panelu powstały na podstawie [zgłoszenia właściciela dotyczącego sprzętu](https://github.com/panel-assistant/ha-integration/issues/37). Profil jest dostępny od wersji 1.0.5 aplikacji panelu. Obsługa przekaźników opiera się na opisie interfejsu producenta przekazanym przez właściciela. Nie potwierdzono jej jeszcze na egzemplarzu z uruchomionym Panel Assistant.
-:::
+Zapytaj dostawcę, jak włączyć debugowanie przez USB w Twojej wersji firmware. Poproś o potwierdzenie, że panel ma port USB do przesyłania danych. Port ładowania może nie obsługiwać przesyłania danych.
 
-SMT97T to panel ścienny firmy **Electron** (ELC) z Androidem 13 i ekranem 9,7 cala. Podaje ten sam identyfikator modelu i urządzenia `rk3566_t` co [SMT156](/pl/hardware/panels/electron/smt156/). Aplikacja panelu rozróżnia je więc na podstawie identyfikatora kompilacji firmware `ro.build.display.id`, który w SMT97T zaczyna się od `ZX-SMT97`.
+Jeśli debugowanie przez USB jest dostępne, użyj [instalatora USB](/pl/install/install-over-usb/) z komputerem i kablem USB do przesyłania danych.
+
+Panel wymaga aplikacji w wersji 1.0.5 lub nowszej, ponieważ od tej wersji obsługuje ona profil `zx-smt97`.
+
+Te informacje o panelu **Electron** (ELC) z ekranem 9,7 cala pochodzą ze [zgłoszenia właściciela dotyczącego sprzętu](https://github.com/panel-assistant/ha-integration/issues/37).
+
+<a id="initial-debugging-access"></a>
 
 ## Początkowy dostęp do debugowania
 
-**Nie ustalono, czy sieciowe ADB jest dostępne bez komputera na porcie TCP 5555.** Zgłoszenie właściciela nie pokazuje, jak po raz pierwszy włączyć debugowanie na nowym panelu.
+- **Sieciowe ADB na porcie TCP 5555 bez komputera:** nie ustalono, czy jest dostępne. Nie znamy jeszcze sposobu na jego włączenie.
+- **Procedura pierwszego włączenia debugowania przez USB:** nieustalona. Zapytaj dostawcę.
+- **Dostęp root:** nieustalony. Sprawdzenie dostępu root wymaga już działającego połączenia ADB.
 
-**Nie ustalono też procedury pierwszego włączenia debugowania przez USB.** Poproś dostawcę o instrukcję debugowania dla konkretnej wersji firmware i o potwierdzenie, że panel ma port USB do przesyłania danych. Jeśli panel obsługuje debugowanie przez USB, użyj [instalatora USB](/pl/install/install-over-usb/).
-
-Sprawdzenie dostępu root wymaga działającego połączenia ADB. Dostęp root i początkowy dostęp do debugowania to osobne kwestie.
+<a id="what-the-owner-reported"></a>
 
 ## Co zgłosił właściciel
 
-|                       |                                                                                                                                                    |
-| --------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Identyfikacja profilu | Model i urządzenie `rk3566_t`. Firmware `ZX-SMT97-R128V1.2A-GG-9.7-J4.62-20250106`.                                                                |
-| SoC                   | Rockchip rk3566                                                                                                                                    |
-| Android               | 13 (API 33), kompilacja `userdebug`, SELinux w trybie permissive                                                                                   |
-| Pulpit                | Działa w orientacji pionowej, również z kartą z podglądem na żywo z kamery.                                                                        |
-| Jasność i uśpienie    | Można nimi sterować z Home Assistant. Naciśnięcia fizycznego przycisku zasilania nie są jeszcze zgłaszane do Home Assistant.                       |
-| RGB LED               | Działa, również z kolorami i efektami.                                                                                                             |
-| Czujnik światła       | Zgłasza odczyty tylko w dużych krokach.                                                                                                            |
-| Zbliżenie             | Brak odczytów. Machnięcie ręką nie wybudza panelu.                                                                                                 |
-| Głośnik i mikrofon    | Działają, w tym słowo wybudzające rozpoznawane na urządzeniu.                                                                                      |
-| Przekaźniki           | **Dwa**, na GPIO 4 i 5 urządzenia `/dev/gpio_control` producenta, dostępnego dla zwykłej aplikacji. Aplikacja panelu steruje nimi od wersji 1.0.5. |
+|                       |                                                                                                     |
+| --------------------- | --------------------------------------------------------------------------------------------------- |
+| Identyfikacja profilu | Model i urządzenie `rk3566_t`. Firmware `ZX-SMT97-R128V1.2A-GG-9.7-J4.62-20250106`.                 |
+| SoC                   | Rockchip rk3566                                                                                     |
+| Android               | 13 (API 33), kompilacja `userdebug`, SELinux w trybie permissive                                    |
+| Pulpit                | Działa w orientacji pionowej, także z kartą pokazującą obraz na żywo z kamery.                      |
+| Jasność i uśpienie    | Można nimi sterować z Home Assistant. Naciśnięcia przycisku zasilania nie są tam jeszcze zgłaszane. |
+| Dioda LED RGB         | Działa, można zmieniać kolory i efekty.                                                             |
+| Czujnik światła       | Podaje wartości tylko z dużym skokiem.                                                              |
+| Czujnik zbliżeniowy   | Brak odczytów. Machnięcie ręką nie wybudza panelu.                                                  |
+| Głośnik i mikrofon    | Działają. Urządzenie rozpoznaje też lokalnie słowo wybudzające.                                     |
+| Przekaźniki           | **Dwa**, GPIO 4 (przekaźnik 1) i GPIO 5 (przekaźnik 2) na `/dev/gpio_control`.                      |
+
+[SMT156](/pl/hardware/panels/electron/smt156/) podaje te same identyfikatory modelu i urządzenia. W SMT97T nazwa firmware (`ro.build.display.id`) zaczyna się od `ZX-SMT97`.
+
+<a id="relays"></a>
 
 ## Przekaźniki
 
-[NSPanel Pro Gen2](/pl/hardware/panels/sonoff/nspanel-pro-gen2-86/) udostępnia przekaźniki przez klasę sysfs. W SMT97T aplikacja przekaźników producenta przełącza je przez wywołanie ioctl na urządzeniu `/dev/gpio_control`, podając numer GPIO jako argument. Przekaźnik 1 to GPIO 4, a przekaźnik 2 to GPIO 5. Każdy użytkownik ma prawo odczytu i zapisu do tego węzła urządzenia. Dzięki temu aplikacja panelu steruje przekaźnikami własnym kodem natywnym, bez dostępu root ani programu pomocniczego. Przekaźniki pojawiają się w Home Assistant tylko wtedy, gdy ten węzeł istnieje. Profil SMT97 można wybrać tylko na sprzęcie, dla którego został przeznaczony.
+Od wersji 1.0.5 aplikacja panelu przełącza oba przekaźniki bez uprawnień roota i bez programu pomocniczego. Nikt jeszcze nie potwierdził tego na SMT97T z uruchomionym Panel Assistant. Przekaźniki pojawiają się w Home Assistant tylko wtedy, gdy dostępny jest interfejs przekaźników producenta `/dev/gpio_control`.
 
-Jeśli masz SMT97T, przyda się [zgłoszenie błędu lub raport dla pomocy technicznej](https://github.com/panel-assistant/android/issues/new/choose), zwłaszcza jeśli możesz potwierdzić, że oba przekaźniki przełączają się i zgłaszają swój stan.
+[Daj nam znać](https://github.com/panel-assistant/android/issues/new/choose), czy oba przekaźniki przełączają się i zgłaszają swój stan.

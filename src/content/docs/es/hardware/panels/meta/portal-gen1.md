@@ -1,76 +1,82 @@
 ---
 title: Meta Portal (1.ª generación) y Portal+ (1.ª generación)
-description: Datos de hardware de los Facebook Portal y Portal+ de 2018, los primeros Portal con la plataforma Android 9 de Meta, sus diferencias y lo que se sabe sobre el uso de Panel Assistant en ambos modelos.
+description: Los Facebook Portal y Portal+ de 2018 con Android 9, sus diferencias y cómo probar Panel Assistant.
 vendor: Meta
 model: Portal (1st gen), Portal+ (1st gen)
-soc: No publicado
+soc: Qualcomm Snapdragon 835 (MSM8998)
 android: '9'
 screen: 10,1 pulgadas, 1280 × 800; Portal+ 15,6 pulgadas, 1920 × 1080
 support: Sin probar
 root: No hay root documentado; Meta documenta un interruptor ADB y la instalación no se ha probado
 webview_ships_with: 'Sin determinar para este modelo'
-webview_can_reach: 'Sin determinar. La restricción del firmware original al WebView de Meta se ha verificado en el Portal de 10 pulgadas (2.ª generación), no en este modelo'
+webview_can_reach: 'Solo el del fabricante: el firmware solo acepta el WebView de Meta. Esto se deduce del firmware y aún no se ha comprobado en una unidad física. No se ha determinado cuál es la versión más reciente que ofrece Meta para este modelo'
 released: '2018'
 sold_as_note: 'Pantalla horizontal de 10,1 pulgadas, 1280×800; dos altavoces de rango completo'
 covers:
-  - name: 'Portal+ (1.ª generación)'
+  - name: 'Portal+ (1st gen)'
     note: 'Pantalla de 15,6 pulgadas, 1920×1080, que gira entre horizontal y vertical; dos altavoces de agudos y uno de graves de 4 pulgadas'
 evidence: [documented]
 sidebar:
   label: Portal (1.ª generación)
   order: 5
-sourceCommit: 0e4a4f53bbbf411d2d2bf33d4075cdfe59fa633e
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-:::note
-**Sin probar.** Aún no se ha probado ningún Portal de primera generación con Panel Assistant. Los propietarios indican que ambos modelos se identifican como `aloha`, la plataforma Android 9 de Meta. En Panel Assistant 1.1, cada modelo tiene un perfil propio, pendiente de confirmar en una unidad física. La app del panel elige el perfil del Portal (1.ª generación) cuando Android comunica `ohana` como hardware y el del Portal+ (1.ª generación) cuando comunica `aloha` como dispositivo y hardware. Un Portal de 1.ª generación que no coincide con ninguno de los dos recibe el perfil de la familia Meta Portal. Todavía hay que probar la instalación y los controles de hardware en estos modelos. El [Portal de 10 pulgadas (2.ª generación)](/es/hardware/panels/meta/portal-10-gen2/) usa una plataforma diferente.
-:::
+**Sin probar.** Nadie ha ejecutado aún Panel Assistant en un Portal o Portal+ de primera generación (2018). Todavía hay que probar la instalación y los controles de hardware.
 
-Facebook anunció juntos el Portal y el Portal+ en octubre de 2018 como sus primeras pantallas inteligentes para videollamadas. Salieron a la venta en Estados Unidos en noviembre por 199 y 349 dólares. Comparten cámara, micrófonos y controles de privacidad, y ejecutan el mismo software de Meta basado en Android. Sus pantallas y sonido difieren. Los vendedores suelen anunciar todas las generaciones simplemente como «Portal», así que comprueba el año de lanzamiento y la pantalla antes de comprar.
+<a id="if-you-want-to-try-one"></a>
+
+## Si quieres probar uno
+
+1. Antes de comprar, comprueba el [año de lanzamiento y la pantalla](/es/hardware/panels/meta/#models-and-support). El modelo de 10 pulgadas (2.ª generación) tiene el mismo tamaño de pantalla, pero lleva una etiqueta **WD50JM** y un interruptor deslizante de privacidad de tres posiciones.
+2. Lee [Antes de comprar](/es/hardware/panels/meta/portal-10-gen2/#before-you-buy) para informarte sobre la cuenta de Meta y ADB después de reiniciar, y consulta los pasos para el [restablecimiento de fábrica](/es/hardware/panels/meta/portal-10-gen2/#recovery-factory-reset). Estas indicaciones se refieren al modelo de 10 pulgadas (2.ª generación), que tiene un hardware diferente, así que comprueba cada punto en el tuyo.
+3. Para que tu ordenador pueda instalar la app, activa **Ajustes › Depuración › ADB habilitado**, una opción que Meta documenta para ambos modelos. Sigue los [pasos para habilitar ADB](/es/hardware/panels/meta/portal-10-gen2/#enabling-adb), comprobados en una unidad de segunda generación.
+4. Prueba la [instalación por USB](/es/hardware/panels/meta/portal-10-gen2/#installing-panel-assistant), que aún no se ha probado en estos modelos.
+5. [Envía un informe de hardware](https://github.com/panel-assistant/ha-integration/issues/new?template=owner_hardware_report.md) con el nombre en clave del dispositivo y la versión de Android que figuran en el diagnóstico de la app del panel.
 
 <a id="how-the-two-differ"></a>
 
 ## Diferencias entre ambos modelos
 
-| Característica        | Portal (1.ª generación)                                                                  | Portal+ (1.ª generación)                                           |
-| --------------------- | ---------------------------------------------------------------------------------------- | ------------------------------------------------------------------ |
-| Pantalla              | 10,1 pulgadas, 1280×800, horizontal                                                      | 15,6 pulgadas, 1920×1080 (1080p), gira entre horizontal y vertical |
-| Altavoces             | Dos altavoces de rango completo, 10 W                                                    | Dos altavoces de agudos y uno de graves de 4 pulgadas              |
-| Cámara                | 12 MP, campo de visión de 140°, encuadre y zoom automáticos                              | Igual                                                              |
-| Micrófonos            | Cuatro                                                                                   | Igual                                                              |
-| Privacidad            | Un botón que desconecta la cámara y los micrófonos y una tapa de encaje para el objetivo | Igual                                                              |
-| Radios                | Wi-Fi y Bluetooth                                                                        | Igual                                                              |
-| Android               | 9                                                                                        | 9                                                                  |
-| Procesador            | No publicado                                                                             | No publicado                                                       |
-| Precio de lanzamiento | 199 dólares                                                                              | 349 dólares                                                        |
+|            | Portal (1.ª generación)                                                                  | Portal+ (1.ª generación)                                   |
+| ---------- | ---------------------------------------------------------------------------------------- | ---------------------------------------------------------- |
+| Pantalla   | 10,1 pulgadas, 1280×800, horizontal                                                      | 15,6 pulgadas, 1920×1080, gira entre horizontal y vertical |
+| Altavoces  | Dos altavoces de rango completo, 10 W                                                    | Dos altavoces de agudos y uno de graves de 4 pulgadas      |
+| Cámara     | 12 MP, campo de visión de 140°                                                           | Igual                                                      |
+| Micrófonos | Cuatro                                                                                   | Igual                                                      |
+| Privacidad | Un botón que desconecta la cámara y los micrófonos y una tapa de encaje para el objetivo | Igual                                                      |
+| Radios     | Wi-Fi y Bluetooth                                                                        | Igual                                                      |
+| Procesador | Qualcomm Snapdragon 835 (MSM8998)                                                        | Igual                                                      |
 
-<a id="what-this-means-for-a-panel"></a>
+El Portal+ tiene una base fija, por lo que es adecuado para un escritorio o una estantería, no para la pared.
 
-## Qué implica para el uso como panel
+<a id="what-to-expect"></a>
 
-- **ADB.** La documentación para desarrolladores de Meta incluye los modelos de primera generación junto con los posteriores para su interruptor **<span lang="en">Settings › Debug › ADB Enabled</span>**. El interruptor está documentado para estos modelos, y la instalación de la app del panel en ellos sigue sin probarse. Consulta [Habilitar ADB](/es/hardware/panels/meta/portal-10-gen2/#habilitar-adb) para ver los pasos comprobados en una unidad de segunda generación.
-- **Android 9** supera el mínimo de Android 8.0 que requiere Panel Assistant.
-- **Sensores.** Los propietarios indican que hay un sensor de luz ambiental y que no hay sensor de movimiento, así que no se espera que la pantalla se active al detectar movimiento, como hace el software de Meta en la segunda generación.
-- **El soporte del Portal+.** La pantalla del Portal+ gira sobre una base fija, pensada para colocar el dispositivo sobre una mesa o estantería en vez de montarlo en la pared.
-- **La cuenta Meta, ADB después de reiniciar y el restablecimiento de fábrica.** Las observaciones de [Antes de comprar](/es/hardware/panels/meta/portal-10-gen2/#antes-de-comprar) proceden del modelo de 10 pulgadas de segunda generación. Comprueba esos comportamientos por separado en una unidad de primera generación.
+## Qué puedes esperar
 
-Si tienes uno de estos modelos, los datos más útiles que puedes [enviar](https://github.com/panel-assistant/android/issues) son el nombre en clave del dispositivo y la versión de Android que figuran en el diagnóstico de la app del panel.
+- **Android.** Ambos modelos ejecutan Android 9, que supera el mínimo de 8.0 que requiere Panel Assistant.
+- **Sensores.** Los propietarios indican que hay un sensor de luz ambiental, pero no uno de movimiento, así que no esperes que la pantalla se active al detectar movimiento.
+- **Perfiles.** Panel Assistant 1.1 tiene un perfil para cada modelo, aún sin confirmar en una unidad física. Los propietarios indican que ambos modelos se identifican como `aloha`, así que la app del panel también comprueba el nombre del hardware:
 
-<a id="firmware"></a>
+| Datos que comunica Android                        | Perfil                   |
+| ------------------------------------------------- | ------------------------ |
+| Hardware `ohana`                                  | Portal (1.ª generación)  |
+| Dispositivo y hardware `aloha`                    | Portal+ (1.ª generación) |
+| Ninguno de los dos en un Portal de 1.ª generación | Familia Meta Portal      |
 
-## Catálogos de firmware
+## Firmware
 
-Según la investigación de la comunidad, la vulnerabilidad CVE-2026-43499 se ha probado en ambos modelos de primera generación con la plataforma `aloha`, el firmware `1041515800015050` y el kernel `4.4.153+`. Consulta la [nota de seguridad y aprovisionamiento de la familia](/es/hardware/panels/meta/#cve-2026-43499-and-community-provisioning) para conocer los posibles beneficios, los límites y la fuente. Panel Assistant no ha probado este exploit de forma independiente.
+Compilaciones y descargas para cada modelo:
 
-Cada modelo tiene un catálogo de firmware con compilaciones indexadas, las URL de descarga originales de Meta y copias en Internet Archive:
+- [Portal (1.ª generación)](/es/hardware/firmware/builds/meta-portal-10-gen1/)
+- [Portal+ (1.ª generación)](/es/hardware/firmware/builds/meta-portal-plus-gen1/)
 
-- [Firmware del Portal (1.ª generación)](/es/hardware/firmware/builds/meta-portal-10-gen1/).
-- [Firmware del Portal+ (1.ª generación)](/es/hardware/firmware/builds/meta-portal-plus-gen1/).
+Según la investigación de la comunidad, se ha probado un exploit, CVE-2026-43499, en ambos modelos con el firmware `1041515800015050`. Panel Assistant no lo necesita ni lo usa y tampoco lo ha probado. Consulta [las compilaciones, los riesgos y la fuente](/es/hardware/panels/meta/#cve-2026-43499-and-community-provisioning).
 
 <a id="sources"></a>
 
 ## Fuentes
 
-- [TechCrunch, octubre de 2018](https://techcrunch.com/2018/10/08/facebook-portal/): lanzamiento, precios, cámara, micrófonos, pantalla giratoria y altavoz de graves del Portal+, botón y tapa de privacidad, y base de Android.
-- [Análisis de GearBrain](https://www.gearbrain.com/facebook-portal-smart-display-review-2627815886.html): tamaños y resoluciones de pantalla, cámara, altavoces y Bluetooth.
-- [Meta for Developers: configuración de Portal para aplicaciones Android](https://developers.meta.com/horizon/documentation/android-apps/portal-setup/): procedimiento de ADB y versión de Android de cada modelo.
+- [TechCrunch, octubre de 2018](https://techcrunch.com/2018/10/08/facebook-portal/)
+- [Análisis de GearBrain](https://www.gearbrain.com/facebook-portal-smart-display-review-2627815886.html)
+- [Meta: configuración de Portal para aplicaciones Android](https://developers.meta.com/horizon/documentation/android-apps/portal-setup/)

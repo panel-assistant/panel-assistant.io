@@ -1,100 +1,109 @@
 ---
 title: Familia Meta Portal
-description: Ce modele Meta Portal pot rula Panel Assistant și cât de bine funcționează, cum le recunoaște aplicația panoului și ce trebuie să știi înainte de a cumpăra un Portal folosit sau în cutie sigilată ca panou de perete pentru Home Assistant.
+description: Ce modele Meta Portal pot rula Panel Assistant, cum le deosebești și ce trebuie să știi înainte de a cumpăra unul la mâna a doua.
 vendor: Meta
 panelIndex: true
 sidebar:
   label: Prezentare generală
   order: 0
-sourceCommit: 8c7d72f1542ef68fa4ee7ee5cb4e71d20153e850
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-Nu am găsit note de versiune ale producătorului care să corespundă numerelor de compilare Portal din index. Catalogul de firmware consemnează metadatele pachetelor și descărcările arhivate. Anunțurile de produs ale Meta nu permit stabilirea modificărilor dintr-o anumită compilare.
-
-:::note
-**Am examinat un singur model pe un dispozitiv fizic, [Portal 10" (a doua generație)](/ro/hardware/panels/meta/portal-10-gen2/).** Pagina sa arată ce am măsurat, ce funcționează, ce nu funcționează și ce pași de configurare contează. Compatibilitatea cu Portal, inclusiv cele două profiluri Portal, este disponibilă de la versiunea 1.0 a aplicației panoului. Versiunile anterioare folosesc profilul Generic pentru Portal. Panel Assistant 1.1 adaugă profiluri proprii pentru Portal și Portal+ din prima generație, precum și pentru Portal Go. Informațiile despre celelalte modele provin din documentația Meta pentru dezvoltatori și din relatările publice ale proprietarilor. Nu le-am verificat pe dispozitive.
-:::
-
-Meta (fosta Facebook) a vândut Portal ca ecran inteligent pentru apeluri video din 2018 până în 2022, când a încetat să mai vândă modelele pentru consumatori ([MobileSyrup, iunie 2022](https://mobilesyrup.com/2022/06/10/meta-is-discontinuing-all-consumer-versions-of-its-portal-smart-display/)). Fiecare Portal rulează Android sub interfața proprie Meta, iar documentația Meta pentru dezvoltatori descrie opțiunea **ADB Enabled** din **Settings › Debug** pentru toate modelele ([Meta, configurarea Portal pentru aplicații Android](https://developers.meta.com/horizon/documentation/android-apps/portal-setup/)). Această opțiune permite instalarea aplicației panoului din Panel Assistant. Portal este astfel unul dintre puținele ecrane inteligente ieftine și ușor de găsit care pot servi ca panou Home Assistant fără acces root.
-
-Merită luat în considerare la mâna a doua. Adesea costă foarte puțin și are un ecran de 10 inchi bine construit, o cameră, microfoane, un difuzor și un comutator glisant pentru confidențialitate. Are însă condiții pe care un panou de perete dedicat nu le impune. În primul rând, contul Meta trebuie să rămână autentificat, iar conexiunea de depanare se pierde la repornire. Citește [pagina modelului de 10" (a doua generație)](/ro/hardware/panels/meta/portal-10-gen2/#before-you-buy) înainte de a cumpăra.
-
-<a id="also-sold-as"></a>
-
-## Alte denumiri comerciale
-
-Facebook Portal, Meta Portal, Portal (2nd gen), Portal 10", Portal Mini, Portal+, Portal Plus, Portal Go, modelul WD50JM (10", a doua generație), numele de cod ale dispozitivelor `omni`, `aloha`, `ohana`, `cipher` și `terry` și prefixul de pachet software Meta `com.facebook.aloha`.
+Dacă vrei să cumperi un Portal, caută **Portal 10" (a doua generație)**, modelul **WD50JM**, singurul Portal pe care l-am testat. Trebuie să rămâi conectat la un cont Meta. Citește mai întâi [Înainte de a cumpăra](/ro/hardware/panels/meta/portal-10-gen2/#before-you-buy), deoarece, în mod implicit, conexiunea de depanare folosită la configurare (ADB) se pierde la repornire.
 
 <a id="models-and-support"></a>
 
 ## Modele și compatibilitate
 
-| Model                                                                    | Lansare | Ecran                                          | Android | Numele de cod al dispozitivului        | Stare în Panel Assistant                                                                                                                                                                                              |
-| ------------------------------------------------------------------------ | ------- | ---------------------------------------------- | ------- | -------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Portal (a doua generație)**                                            | 2019    | 10,1 inchi, 1280×800, orientare peisaj         | 10      | `omni` (măsurat)                       | **[Preliminară](/ro/hardware/panels/meta/portal-10-gen2/)** — un exemplar testat, cu profil hardware propriu                                                                                                          |
-| [Portal Mini](/ro/hardware/panels/meta/portal-mini/)                     | 2019    | 8 inchi, 1280×800                              | 10      | `omni` (relatarea unui proprietar)     | Profil de familie, model netestat                                                                                                                                                                                     |
-| [Portal+ (a doua generație)](/ro/hardware/panels/meta/portal-plus-gen2/) | 2021    | 14 inchi, 2160×1440                            | 10      | `cipher` (relatare din comunitate)     | Netestat. Profil de familie                                                                                                                                                                                           |
-| [Portal Go](/ro/hardware/panels/meta/portal-go/)                         | 2021    | 10,1 inchi, 1280×800, cu baterie               | 10      | `terry` (relatare din comunitate)      | Netestat. Profilul propriu din Panel Assistant 1.1 rămâne de confirmat pe un exemplar                                                                                                                                 |
-| [Portal (prima generație)](/ro/hardware/panels/meta/portal-gen1/)        | 2018    | 10,1 inchi, 1280×800                           | 9       | `aloha` (relatări ale proprietarilor)  | Netestat. Profilul propriu din Panel Assistant 1.1 rămâne de confirmat pe un exemplar. Platformă mai veche, cu mai puțini senzori. Potrivit relatărilor, are senzor de lumină ambientală, dar nu și senzor de mișcare |
-| [Portal+ (prima generație)](/ro/hardware/panels/meta/portal-gen1/)       | 2018    | 15,6 inchi, 1920×1080, rotativ                 | 9       | `aloha` (relatări ale proprietarilor)  | Netestat. Profilul propriu din Panel Assistant 1.1 rămâne de confirmat pe un exemplar                                                                                                                                 |
-| Portal TV                                                                | 2019    | Fără ecran propriu, se conectează la televizor | 9       | `ripley` (relatări ale proprietarilor) | **Incompatibil** — nu are ecran sau comenzi tactile proprii                                                                                                                                                           |
+| Model                                                                         | Lansare | Ecran                                          | Android | Numele de cod al dispozitivului        | Stare în Panel Assistant                                                          |
+| ----------------------------------------------------------------------------- | ------- | ---------------------------------------------- | ------- | -------------------------------------- | --------------------------------------------------------------------------------- |
+| **[Portal 10" (a doua generație)](/ro/hardware/panels/meta/portal-10-gen2/)** | 2019    | 10,1 inchi, 1280×800                           | 10      | `omni` (măsurat)                       | **Preliminară**: un exemplar testat                                               |
+| [Portal Mini](/ro/hardware/panels/meta/portal-mini/)                          | 2019    | 8 inchi, 1280×800                              | 10      | `omni` (relatarea unui proprietar)     | Netestat. Profil de familie                                                       |
+| [Portal+ (a doua generație)](/ro/hardware/panels/meta/portal-plus-gen2/)      | 2021    | 14 inchi, 2160×1440                            | 10      | `cipher` (relatare din comunitate)     | Netestat. Profil de familie                                                       |
+| [Portal Go](/ro/hardware/panels/meta/portal-go/)                              | 2021    | 10,1 inchi, 1280×800, cu baterie               | 10      | `terry` (relatare din comunitate)      | Netestat                                                                          |
+| [Portal (prima generație)](/ro/hardware/panels/meta/portal-gen1/)             | 2018    | 10,1 inchi, 1280×800                           | 9       | `aloha` (relatări ale proprietarilor)  | Netestat. Potrivit relatărilor, are senzor de lumină, dar nu și senzor de mișcare |
+| [Portal+ (prima generație)](/ro/hardware/panels/meta/portal-gen1/)            | 2018    | 15,6 inchi, 1920×1080, rotativ                 | 9       | `aloha` (relatări ale proprietarilor)  | Netestat                                                                          |
+| Portal TV                                                                     | 2019    | Fără ecran propriu, se conectează la televizor | 9       | `ripley` (relatări ale proprietarilor) | **Incompatibil**: nu are ecran sau comenzi tactile proprii                        |
 
-Versiunile Android provin din documentația Meta pentru dezvoltatori. Aceasta indică Android 10 pentru familia de a doua generație, Mini și Go, respectiv Android 9 pentru modelele din prima generație. Ambele depășesc cerința minimă a Panel Assistant, Android 8.0.
+Profilurile Portal necesită versiunea 1.0 sau o versiune ulterioară a aplicației panoului. Profilurile din versiunea 1.1 nu au fost confirmate pe dispozitive fizice. Informațiile despre modelele netestate provin de la Meta și din relatări publice.
+
+<a id="set-up-a-portal"></a>
+
+## Configurarea unui Portal
+
+:::caution
+**Rămâi conectat la contul Meta și nu dezactiva aplicația de configurare Meta.** După ce am eliminat contul și am dezactivat aplicația, opțiunea ADB a dispărut de pe Portalul testat. Am recuperat-o doar printr-o [resetare hardware](/ro/hardware/panels/meta/portal-10-gen2/#recovery-factory-reset), care șterge totul.
+:::
+
+Acești pași au funcționat pe modelul de 10" (a doua generație) și nu au fost verificați pe alte modele. [Meta descrie opțiunea ADB](https://developers.meta.com/horizon/documentation/android-apps/portal-setup/) pentru fiecare model.
+
+La pasul 3, Panel Assistant încearcă să dezactiveze verificatorul de pachete Android pe dispozitivele Portal care raportează `omni` sau `aloha`. Android nu mai verifică apoi semnătura Meta a aplicațiilor și actualizărilor. Pe dispozitivele cu alte nume de cod, precum `cipher` și `terry`, actualizările aplicațiilor pot fi refuzate.
+
+Opțiunea **Elimină de pe acest panou** încearcă să restaureze setarea prin ADB în rețea, dar eliminarea poate continua dacă restaurarea eșuează.
+
+1. În timpul configurării, autentifică-te în contul Meta prin Facebook, deoarece WhatsApp nu a funcționat la testare. Dacă poți, refuză descărcarea firmware-ului, deoarece Meta nu publică nicio metodă de revenire la versiunea anterioară.
+2. Deschide **Setări › Depanare** și atinge [**ADB activat**](/ro/hardware/panels/meta/portal-10-gen2/#enabling-adb). Dacă ți se cere, introdu codul PIN stabilit pentru contul Meta în timpul configurării.
+3. Instalează aplicația panoului din Home Assistant folosind [programul de instalare prin USB](/ro/install/install-over-usb/).
 
 <a id="how-to-tell-which-model-you-have"></a>
 
 ## Cum afli ce model ai
 
-Modelul de **10" (a doua generație)** are numărul **WD50JM** pe etichetă. Caută acest număr într-un anunț de vânzare la mâna a doua. Vânzătorii folosesc adesea doar numele „Portal” pentru toate generațiile, iar prima generație are o platformă diferită și mai veche.
+Caută **WD50JM** pe eticheta modelului de 10" (a doua generație). Vânzătorii folosesc adesea numele „Portal” pentru toate generațiile. Modelul mai vechi, Portal (prima generație), are un ecran de aceeași dimensiune, dar nu are comutatorul glisant cu trei poziții pentru confidențialitate.
 
-Când selecția profilului este automată, aplicația panoului identifică dispozitivul din informațiile raportate de Android, independent de denumirea imprimată de Meta pe cutie.
+Pentru orice alt model, compară ecranul cu datele din [tabelul de mai sus](#models-and-support).
 
-- Un Portal care raportează modelul **Portal** și numele de cod **`omni`** este tratat ca modelul de 10" (a doua generație) și primește [profilul său propriu](/ro/hardware/panels/meta/portal-10-gen2/). Profilul activează camera, microfoanele și senzorul de lumină, conform măsurătorilor.
-- În Panel Assistant 1.1, un dispozitiv care raportează **`terry`** primește profilul propriu pentru Portal Go. Un dispozitiv din prima generație care raportează **`ohana`** ca identificator hardware primește profilul Portal (prima generație). Dacă raportează **`aloha`** atât ca identificator al dispozitivului, cât și ca identificator hardware, primește profilul Portal+ (prima generație). Aceste trei profiluri rămân de confirmat pe dispozitive fizice.
-- Orice alt Portal care raportează **`omni`** (platforma Android 10, folosită și de Mini conform relatărilor), **`aloha`** sau **`ohana`** (platforma Android 9 a modelelor Portal și Portal+ din prima generație) ori **`cipher`** (raportat pentru Portal+ din a doua generație) primește **profilul de familie Meta Portal**. Profilul păstrează stingerea efectivă a ecranului și gestionarea lansatorului Meta. Verificările proprii ale panoului determină dacă sunt disponibile camera și microfonul. Profilul nu declară prezența unui senzor de lumină și nu specifică densitatea ecranului, deoarece niciuna dintre aceste caracteristici nu a fost măsurată pe modelele respective.
-- Un Portal care raportează altceva, inclusiv `ripley` pentru Portal TV, rulează cu [profilul Generic](/ro/install/supported-panels/#every-other-android-panel).
+După instalare, [datele de diagnostic](/ro/manage/troubleshooting/) ale aplicației panoului arată profilul ales. Numele de cod apare între paranteze la sfârșitul liniei `Device=`. Proprietarii spun că ambele modele din prima generație folosesc numele de cod `aloha`, așa că aplicația verifică și numele hardware-ului.
 
-Datele de diagnostic ale aplicației panoului arată profilul ales. Dacă ai un Portal Mini, Portal+ sau Portal Go, poți [trimite](https://github.com/panel-assistant/android/issues) numele de cod al dispozitivului și profilul selectat pentru a ajuta la verificarea modelului în [lista de panouri](/ro/install/supported-panels/).
+| Ce raportează Android                              | Profil                                                                    |
+| -------------------------------------------------- | ------------------------------------------------------------------------- |
+| Modelul **Portal** și dispozitivul `omni`          | [Portal 10" (a doua generație)](/ro/hardware/panels/meta/portal-10-gen2/) |
+| `terry`                                            | Portal Go, de la versiunea 1.1                                            |
+| Identificator hardware `ohana`                     | Portal (prima generație), de la versiunea 1.1                             |
+| `aloha` pentru dispozitiv și hardware              | Portal+ (prima generație), de la versiunea 1.1                            |
+| Orice alt `omni`, `aloha` sau `ohana` ori `cipher` | Familia Meta Portal                                                       |
+| Orice altă valoare, inclusiv `ripley`              | [Generic](/ro/install/supported-panels/#every-other-android-panel)        |
 
-<a id="what-applies-to-the-whole-family"></a>
+Profilul de familie permite stingerea completă a ecranului. Aplicația panoului verifică singură dacă există cameră, microfon și senzor de lumină.
 
-## Ce se aplică întregii familii
+Dacă ai un model netestat, [trimite-ne](https://github.com/panel-assistant/ha-integration/issues/new?template=owner_hardware_report.md) numele de cod și profilul acestuia.
 
-Aceste informații provin din documentația Meta sau descriu caracteristici ale software-ului comun al Meta. Le-am confirmat pe modelul de 10" (a doua generație). Ne așteptăm să se aplice și celorlalte modele, dar nu le-am verificat acolo.
+<a id="limits-to-expect"></a>
 
-- **ADB se activează din setările Meta, separat de opțiunile Android pentru dezvoltatori.** Opțiunea este **Settings › Debug › ADB Enabled**. Documentația Meta arată că trebuie să introduci codul PIN dacă ți se cere. Pe exemplarul testat, acesta era PIN-ul stabilit pentru contul Meta în timpul configurării.
-- **Pentru configurare trebuie să te autentifici într-un cont Meta** înainte de a putea deschide **Settings**. Meta oferă autentificare prin Facebook și WhatsApp. La testare a funcționat doar Facebook. Păstrează acel cont autentificat cât timp folosești Portal ca panou. [Pagina modelului de 10" (a doua generație)](/ro/hardware/panels/meta/portal-10-gen2/#before-you-buy) explică de ce.
-- **Firmware-ul din fabrică nu oferă acces root.** Dispozitivele Portal din comerț vin cu versiuni de producție blocate, fără `su`, și nu se cunoaște nicio metodă de deblocare a încărcătorului de pornire. Cercetările comunității menționează acum configurarea temporară cu privilegii ridicate pe anumite versiuni. Vezi [CVE-2026-43499](#cve-2026-43499-and-community-provisioning). Panel Assistant nu are nevoie de acces root pe Portal. Actualizarea proprie care depinde de root și controlul de la distanță bazat pe capturi de ecran sunt însă indisponibile. Portalul testat rulează Android 10. Capturile prin serviciul de accesibilitate, fără root, necesită Android 11.
-- **În timpul configurării, Panel Assistant încearcă să dezactiveze verificatorul de pachete pe dispozitivele Portal care raportează `omni` sau `aloha`.** Cu verificatorul dezactivat, programul de instalare Android omite verificarea semnăturii de către Meta pentru aplicații și actualizări, inclusiv actualizările aplicației panoului. Configurarea înregistrează valoarea setării care trebuie restaurată. Dacă verificatorul este deja dezactivat la prima înregistrare, configurarea înregistrează valoarea din fabrică, adică activat. Opțiunea **Elimină de pe acest panou** (Remove from this panel) din Panel Assistant încearcă să restaureze setarea înregistrată folosind ADB în rețea. Eliminarea aplicației poate continua dacă restaurarea eșuează.
-- **WebView propriu Meta.** Firmware-ul din fabrică verificat acceptă numai furnizorul Meta, așa că doar Meta poate actualiza WebView. Portalul de 10 inchi (a doua generație) testat avea din fabrică Chromium **131**. În noiembrie 2026, serviciul de actualizare Meta a instalat WebView 16.0.1, bazat pe Chromium **138**. Chromium 138 nu mai primește remedieri de securitate Chromium, deși nu i-a fost atribuită nicio defecțiune a tabloului de bord. Cercetările comunității descrise mai jos nu au stabilit o metodă verificată de actualizare a WebView. Versiunile altor modele Portal și limitele lor de actualizare rămân neverificate.
-- **Meta retrage treptat serviciile Portal.** Meta a încetat să mai vândă dispozitivele în 2022 și de atunci a retras unele funcții. În timp, este de așteptat să nu mai funcționeze și alte servicii Meta și, posibil, unele metode de autentificare. Aplicația panoului nu depinde de aceste servicii. Contul Meta și opțiunea ADB la care acesta dă acces depind exclusiv de Meta.
+## La ce limitări să te aștepți
+
+- **Nu ai nevoie de acces root.** Dispozitivele Portal cu firmware din fabrică nu oferă acces root. În timpul unei [actualizări](/ro/hardware/panels/meta/portal-10-gen2/#updates) a aplicației panoului, dacă solicitarea de instalare Android rămâne pe ecran, atinge **Instalează**.
+- **Vizualizare de la distanță:** de la versiunea 1.1, din Home Assistant poți vedea și controla prin atingere tabloul de bord integrat cât timp acesta este afișat. Pentru alte ecrane ai nevoie de acces root sau de Android 11, iar Portalul testat nu are niciuna dintre aceste opțiuni.
+- **Doar Meta poate actualiza WebView** pe firmware-ul din fabrică verificat. Portalul testat avea din fabrică Chromium **131**, iar Meta l-a actualizat la versiunea **138** în noiembrie 2026.
+- **Chromium 138 nu mai primește actualizările de securitate pentru Chromium.** Nu cunoaștem nicio defecțiune a tabloului de bord cauzată de această versiune. Versiunile WebView de pe celelalte modele nu au fost verificate.
+- [Meta a încetat să mai vândă dispozitive Portal în 2022](https://mobilesyrup.com/2022/06/10/meta-is-discontinuing-all-consumer-versions-of-its-portal-smart-display/). Este de așteptat să nu mai funcționeze și alte servicii Meta, posibil chiar și autentificarea. Aplicația panoului nu depinde de aceste servicii.
+- **Doar Meta controlează contul**, iar opțiunea ADB depinde de acesta. La fel și configurarea după o resetare la setările din fabrică.
 
 <a id="cve-2026-43499-and-community-provisioning"></a>
 
-## CVE-2026-43499 și cercetările comunității privind configurarea
+## CVE-2026-43499 și metoda de configurare a comunității
 
-**Situația la 29 octombrie 2026.** [CVE-2026-43499](https://www.cve.org/CVERecord?id=CVE-2026-43499), publicată la 21 mai 2026, este o vulnerabilitate în mecanismul de blocare rtmutex/futex din nucleul Linux. Ea poate permite codului care rulează deja local să obțină privilegii mai mari. [Înregistrarea CVE oficială](https://github.com/CVEProject/cvelistV5/blob/main/cves/2026/43xxx/CVE-2026-43499.json) o clasifică la nivel ridicat, cu scor CVSS 3.1 de **7,8**. Codul local de neîncredere, cum ar fi o aplicație rău intenționată, ar putea prelua astfel controlul dispozitivului. Vulnerabilitatea le permite și proprietarilor să modifice setări altfel restricționate.
+Panel Assistant nu are nevoie de această metodă și nu o folosește. Încercările pot bloca sau reporni dispozitivul.
 
-[Cercetarea comunității privind configurarea Portal](https://github.com/jxlarrea/portal-root-kiosk-satellite/tree/f941b575caa118d48afdf8b17d791d024932a088) adaptează exploitul GhostLock la firmware-ul Portal. Autorul [raportează că a testat exact aceste combinații](https://github.com/jxlarrea/portal-root-kiosk-satellite/blob/f941b575caa118d48afdf8b17d791d024932a088/README.md#supported-models).
+[CVE-2026-43499](https://www.cve.org/CVERecord?id=CVE-2026-43499) este o vulnerabilitate a nucleului Linux care poate permite unei aplicații rău intenționate să preia controlul dispozitivului. Are un [nivel de severitate ridicat](https://github.com/CVEProject/cvelistV5/blob/main/cves/2026/43xxx/CVE-2026-43499.json), cu un scor CVSS 3.1 de **7,8**.
 
-| Model                         | Nume de cod | Android | Număr de compilare al firmware-ului | Nucleu          |
-| ----------------------------- | ----------- | ------- | ----------------------------------- | --------------- |
-| Portal (prima generație)      | `aloha`     | 9       | `1041515800015050`                  | `4.4.153+`      |
-| Portal+ (prima generație)     | `aloha`     | 9       | `1041515800015050`                  | `4.4.153+`      |
-| Portal 10" (a doua generație) | `omni`      | 10      | `3051355900018050`                  | `4.9.227-perf+` |
-| Portal Mini                   | `omni`      | 10      | `3051355900018050`                  | `4.9.227-perf+` |
-| Portal+ (a doua generație)    | `cipher`    | 10      | `4051355900018050`                  | `4.9.227-perf+` |
-| Portal Go                     | `terry`     | 10      | `5051355900018050`                  | `4.9.227-perf+` |
+[Cercetarea comunității](https://github.com/jxlarrea/portal-root-kiosk-satellite/tree/f941b575caa118d48afdf8b17d791d024932a088) folosește vulnerabilitatea pentru a obține temporar acces privilegiat pe dispozitivele Portal. La 29 octombrie 2026, autorul [raporta că a testat aceste versiuni de firmware](https://github.com/jxlarrea/portal-root-kiosk-satellite/blob/f941b575caa118d48afdf8b17d791d024932a088/README.md#supported-models):
 
-Aceste combinații au fost raportate de autorul cercetării. Panel Assistant nu le-a validat independent și lista nu implică compatibilitatea tuturor versiunilor de firmware. Sursa indicată consemnează amprentele complete ale firmware-ului. Proiectul de cercetare include și Portal TV, care rămâne incompatibil cu Panel Assistant.
+| Model                                      | Numărul versiunii de firmware |
+| ------------------------------------------ | ----------------------------- |
+| Portal și Portal+ (prima generație)        | `1041515800015050`            |
+| Portal 10" (a doua generație), Portal Mini | `3051355900018050`            |
+| Portal+ (a doua generație)                 | `4051355900018050`            |
+| Portal Go                                  | `5051355900018050`            |
 
-Potrivit proiectului, executarea temporară cu privilegii ridicate poate păstra ADB wireless disponibil după repornire, poate modifica setări audio restricționate sau poate instala componente auxiliare cu atribuții limitate, fără a instala permanent `su` sau un serviciu root. Configurația prestabilită recomandată, `kiosk`, instalează altă aplicație ca ecran de pornire și îi atribuie rolul Device Owner, elimină conturile Meta și dezactivează servicii. Configurația înlocuiește Panel Assistant și nu pregătește panoul pentru acesta.
+Nu am testat aceste versiuni. Este posibil ca metoda să nu funcționeze pe alte versiuni.
 
-Panel Assistant continuă să folosească [instalarea prin USB pe firmware-ul din fabrică](/ro/hardware/panels/meta/portal-10-gen2/#installing-panel-assistant). Nu integrează acest exploit. Încercările de exploatare pot bloca sau reporni dispozitivul, iar modificările persistente de configurare nu remediază vulnerabilitatea. Măsurătorile pe firmware-ul din fabrică și starea compatibilității modelelor din aceste pagini rămân valabile.
+- **Configurația prestabilită recomandată, `kiosk`, înlocuiește Panel Assistant.** Instalează altă aplicație ca ecran de pornire și îi atribuie rolul Device Owner, elimină conturile Meta și dezactivează servicii.
+- **Metoda nu remediază vulnerabilitatea.** Cercetarea nu a stabilit o metodă de actualizare a WebView.
 
 ## Firmware
 
-Aceste cataloage enumeră versiunile din index, adresele originale de descărcare Meta și copiile din Internet Archive. Adresele originale sunt linkuri CDN semnate și pot expira.
+Versiuni de firmware, descărcări de la Meta și copii din Internet Archive. Linkurile Meta pot expira.
 
 - [Portal (prima generație)](/ro/hardware/firmware/builds/meta-portal-10-gen1/).
 - [Portal+ (prima generație)](/ro/hardware/firmware/builds/meta-portal-plus-gen1/).
@@ -102,11 +111,10 @@ Aceste cataloage enumeră versiunile din index, adresele originale de descărcar
 - [Portal Mini](/ro/hardware/firmware/builds/meta-portal-mini-8/).
 - [Portal+ (a doua generație)](/ro/hardware/firmware/builds/meta-portal-plus-gen2/).
 - [Portal Go](/ro/hardware/firmware/builds/meta-portal-go/).
-- [Portal TV](/ro/hardware/firmware/builds/meta-portal-tv/), care nu poate fi folosit ca panou Panel Assistant.
+- [Portal TV](/ro/hardware/firmware/builds/meta-portal-tv/).
 
-<a id="sources"></a>
+<a id="also-sold-as"></a>
 
-## Surse
+## Alte denumiri comerciale
 
-- [Meta for Developers, configurarea Portal pentru aplicații Android](https://developers.meta.com/horizon/documentation/android-apps/portal-setup/) descrie procedura **Settings › Debug › ADB Enabled**, lista modelelor acceptate și versiunea Android a fiecărui model.
-- [MobileSyrup, iunie 2022](https://mobilesyrup.com/2022/06/10/meta-is-discontinuing-all-consumer-versions-of-its-portal-smart-display/) anunță încetarea vânzărilor Meta Portal pentru consumatori.
+Facebook Portal, Portal Plus.

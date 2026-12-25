@@ -1,82 +1,75 @@
 ---
 title: Tuya TPA10
-description: Dati hardware del Tuya TPA10, un pannello Rockchip rk3566 da 10,1 pollici con LED RGB, cinque pulsanti, fotocamera e sensori di temperatura, umidità e prossimità.
+description: Abilita ADB e sostituisci il vecchio WebView sul Tuya TPA10, un pannello da parete Rockchip rk3566 da 10,1 pollici, e verifica cosa funziona con ciascun firmware.
 vendor: Tuya
 model: TPA10
 soc: Rockchip RK3566
 android: '11'
-screen: 10.1 in, 1920 × 1200
+screen: 10,1 pollici, 1920 × 1200
 support: Completo
-root: su presente; helper per LED, clima e quinto pulsante
-webview: Chrome 83; sostituzione con LineageOS 150 tramite root
-released: '2023-08 (stima)'
+root: 'Dipende dal firmware. Il controllo completo dell’hardware è stato verificato con l’helper root sulla versione 2.6.8-beta.33.'
+webview_ships_with: 'Chromium 83 sulla build 2.6.8-beta.33 testata'
+webview_can_reach: 'Chromium 156.0.8078.47 verificato sulla versione 2.6.8-beta.33 dopo una sostituzione con root e un aggiornamento con lo stesso firmatario. Il limite massimo non è stato determinato.'
+released: '2023-08 (est.)'
 sold_as:
   - brand: Tuya
     name: 'TPA10-M2'
     note: 'Nome nel catalogo Tuya'
   - brand: Tuya
     name: 'Control Panel MAX'
-    note: 'Nome commerciale e nella registrazione FCC'
+    note: 'Nome usato nella vendita al dettaglio e nella registrazione FCC'
+  - brand: Tuya
+    name: 'T2E'
+    note: 'Nome del modello nei cataloghi commerciali e sui marketplace'
+  - brand: MOES
+    name: '10.1-Inch Smart Control Panel Max'
+    note: 'Nome commerciale MOES, SKU CCP-TY10. Un proprietario riferisce che il dispositivo nella confezione è un TPA10-M2E'
 evidence: [bench, mostly-open, firmware, documented, owners]
 sidebar:
   label: TPA10
-sourceCommit: 2ef99e6f646c9c16596e51ebee3c239cce4ec471
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-Non sono state trovate note di rilascio del firmware del produttore per questo pannello. I dati sul firmware in questa pagina sono osservazioni del dispositivo esaminato.
+Controlla la versione del firmware del pannello prima di iniziare. Questa procedura è stata testata su un dispositivo Android 11 [con accesso root](/it/hardware/guides/root-access/) e firmware `2.6.8-beta.33`.
 
-Un ampio pannello rk3566 **10,1 in 1920×1200** con un singolo LED RGB frontale, retroilluminazione monocromatica dei pulsanti, numerosi sensori (prossimità a tempo di volo, temperatura e umidità, luce ambiente), fotocamera e cinque pulsanti fisici. Non ha Zigbee, NFC o IR. Analizzato tramite reverse engineering su un'unità funzionante (Android 11, con root e `su` presente).
+1. Su questa build, [abilita ADB tramite USB](#gaining-adb-and-root-access).
+2. [Sostituisci WebView](#webview-update-this-first), il motore del browser che visualizza la plancia. Quello di serie è troppo vecchio per una plancia attuale di Home Assistant.
+3. [Installa l'app del pannello](/it/install/installing-ha-paneld/).
 
-## Venduto anche come
+Per qualsiasi altra build, leggi prima [Firmware e accesso root](#firmware-and-root-access). Le build più recenti potrebbero non offrire l'accesso root, necessario per la procedura di aggiornamento di WebView.
 
-Tuya TPA10, TPA10, TPA10-M2 (M2A, M2E, M2U, M2X), TPA10 Control Panel MAX, Control Panel MAX, Panel MAX, pannello Tuya rk3566, SmartOS Xinch (pacchetti del produttore `com.smartos.xinch.setting`, `com.smartos.xinch.hardware`, `com.smartos.xinch.platform.ethernet`), `com.tuya.devicetest`.
+Non intendi ottenere l'accesso root? Prima dell'acquisto o dell'installazione, controlla [cosa funziona senza root](#using-panel-assistant-without-root).
 
-:::tip
-Le informazioni essenziali: adb è **protetto da password**, quindi usa l'accesso alternativo tramite l'app diagnostica USB. Il LED e i sensori riservati a root richiedono il **demone helper root `hapaneld-helper`**. Scrivere `custom_animation` sul LED frontale può **riavviare il pannello** (vedi l'avvertenza sotto). Aggiorna **prima WebView**; vedi [WebView: aggiorna prima questo](#webview-aggiorna-prima-questo).
-:::
+Il TPA10 è venduto anche come TPA10-M2 (M2A, M2E, M2U, M2X), Panel MAX e SmartOS Xinch. Il suo FCC ID è [2A789-TPA10](https://fccid.io/2A789-TPA10), registrato come "Control Panel MAX". I nomi dei pacchetti delle app del produttore iniziano con `com.smartos.xinch`.
 
-|         |                                                                                                                                                                                                            |
-| ------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| SoC     | Rockchip **rk3566**                                                                                                                                                                                        |
-| Schermo | **1920×1200** (16:10 orizzontale), circa 10,1 in, **circa 226 ppi fisici**, 56 Hz. Densità logica di base Android di fabbrica **240 dpi** (spesso modificata per dimensionare la plancia; consigliati 212) |
-| Android | 11 (API 30)                                                                                                                                                                                                |
-| ABI     | armeabi-v7a (spazio utente a 32 bit)                                                                                                                                                                       |
-| Radio   | Wi-Fi, Bluetooth e BLE, più una funzione del produttore `com.smartos.xinch.platform.ethernet` (cablata, PoE). **Niente Zigbee, NFC, IR o rete cellulare.**                                                 |
-| Root    | `su` disponibile; LED e sensori sysfs sono `system:system`, quindi **serve un demone helper root** (vedi sotto).                                                                                           |
-| Uscita  | Circa agosto 2023 (stima); FCC ID 2A789-TPA10, registrato come "Control Panel MAX", approvato intorno al 22 agosto 2023 ([registrazione FCC ID 2A789-TPA10](https://fccid.io/2A789-TPA10))                 |
+<a id="gaining-adb-and-root-access"></a>
 
-:::tip
-Stai cambiando firmware su un pannello senza pulsanti? Leggi prima [Backup e ripristino del firmware](/it/hardware/guides/firmware-backup-and-restore/). Il TPA10 (rk3566, Android 11, eMMC `mmcblk2` da 7,28 GB) ha un percorso Loader verificato attivabile via software tramite `adb reboot loader` e `rkdeveloptool`. Il [pulsante nel forellino](#pulsanti) non è un ingresso Linux e il suo comportamento di ripristino di fabbrica o Maskrom non è stato confermato in sicurezza: non considerarlo un percorso di recupero.
-:::
+## Ottenere l'accesso ad adb e i privilegi di root
 
-## Ottenere accesso adb e root
+Questa procedura è stata verificata sulla versione `2.6.8-beta.33`. Ti servono un computer con [`adb`](/it/hardware/tools/) e un cavo USB. La porta USB-C può alimentare il pannello quando è staccato dalla piastra di supporto a parete.
 
-Il TPA10 viene fornito con adb **protetto da password** e adb di rete disattivato. Il percorso affidabile per il primo accesso è l'accesso alternativo tramite l'app diagnostica USB, senza calcoli di password. `su` è già presente, quindi una volta ottenuto adb hai root. Sintesi di [seaky/nspanel_pro_tools_apk, segnalazione 123](https://github.com/seaky/nspanel_pro_tools_apk/issues/123).
+**1. Attiva le Opzioni sviluppatore.** Apri Impostazioni, _Informazioni_ e tocca sette volte il numero della build o della versione.
 
-**Percorso iniziale.** Non esiste un modo verificato di abilitare ADB di rete sulla porta TCP 5555 senza un computer. Usa prima USB, seguendo la procedura dell'app diagnostica sotto; i successivi comandi root rendono persistente ADB di rete solo dopo quella prima connessione.
+**2. Apri l'app diagnostica di Tuya** dalle Opzioni sviluppatore (l'interfaccia è solo in cinese). Finché l'app è aperta, ADB tramite USB funziona senza la password ADB del pannello.
 
-**1. Abilita Opzioni sviluppatore.** Impostazioni, _Informazioni_, tocca sette volte il numero build o versione.
-
-**2. Primo accesso tramite l'app diagnostica USB (consigliato).** Opzioni sviluppatore espone un'**app diagnostica** di ingegneria Tuya con interfaccia solo in cinese. Mentre l'app è aperta, adb tramite la porta **USB** è consentito _senza_ password e la sessione ha già root. Collega USB ed esegui:
+**3. Collega il cavo USB e verifica l'accesso root.** Non premere il pulsante incassato nel forellino accanto alla porta USB-C.
 
 ```bash
 adb devices          # the panel appears
 adb shell su 0 id    # uid=0 → root confirmed
 ```
 
-Il root adb del TPA10 è più affidabile tramite la porta USB che tramite rete.
+Fermati qui se il secondo comando non mostra `uid=0`.
 
-**3. Rendi adb persistente (root, senza password, percorso affidabile).** Con l'app diagnostica in primo piano hai una sessione adb con root (`su` è presente e funziona anche `adb root`, essendo una build `userdebug`). Usala per rendere adb persistente, senza più bisogno dell'app di test o di una password. Sopravvive alla chiusura dell'app diagnostica **e** a un riavvio completo, verificato su un'unità funzionante. Trasferisci ed esegui come root:
+**4. Mantieni ADB attivo dopo il riavvio.** Salva lo script seguente come `persist-adb.sh`.
+
+Sostituisci la riga `PASTE` con il contenuto di `~/.android/adbkey.pub` di ciascun computer che userai, una chiave per riga.
 
 ```bash
-# persist-adb.sh — run via the diagnostics-app backdoor:
-#   adb push persist-adb.sh /data/local/tmp/ && adb shell su 0 sh /data/local/tmp/persist-adb.sh
-settings put global adb_enabled 1                   # USB debugging, persisted in /data
+settings put global adb_enabled 1                   # USB debugging
 settings put global development_settings_enabled 1  # keep Developer options visible
-setprop persist.adb.tcp.port 5555                   # network adb on :5555 — persist.* survives reboot
+setprop persist.adb.tcp.port 5555                   # network adb on :5555
 
-# Pre-authorise each controlling machine so NO on-screen "Allow USB debugging" is needed after reboot.
-# Append the contents of every workstation's ~/.android/adbkey.pub (one key per line):
 mkdir -p /data/misc/adb
 cat >> /data/misc/adb/adb_keys <<'KEYS'
 PASTE-EACH-adbkey.pub-LINE-HERE
@@ -85,66 +78,80 @@ chmod 640 /data/misc/adb/adb_keys
 chown system:shell /data/misc/adb/adb_keys 2>/dev/null
 restorecon /data/misc/adb/adb_keys 2>/dev/null
 
-setprop ctl.restart adbd                            # apply now (and it auto-starts every boot)
+setprop ctl.restart adbd                            # apply now
 echo "adb persisted: adb_enabled=$(settings get global adb_enabled) tcp=$(getprop persist.adb.tcp.port)"
 ```
 
-Il pannello deve essere su Wi-Fi per il percorso di rete. Da quel momento, `adb connect <panel-ip>:5555` funziona da qualsiasi macchina preautorizzata, anche dopo riavvii, con le app del produttore chiuse. Cancellare `/data` o ripristinare le impostazioni di fabbrica elimina `adb_keys` e `adb_enabled`, quindi in seguito esegui di nuovo lo script.
+Tieni aperta l'app diagnostica ed esegui lo script:
 
-:::caution
-**La password "Abilita ADB" in Opzioni sviluppatore non è un percorso utilizzabile: non cercare di calcolarla.** La ricetta della comunità nella [segnalazione 123](https://github.com/seaky/nspanel_pro_tools_apk/issues/123) non è riproducibile. La decompilazione di `checkDevPassword` in `com.smartos.xinch.setting` ne conferma la _struttura_: `base64(takeLast(ro.tuya.uuid,3) + takeLast(deviceId,3))` poi `takeLast(6)`, senza distinzione tra maiuscole e minuscole (oppure `takeLast(ro.tuya.uuid,6)` quando `deviceId` è vuoto). Ma il `deviceId` usato non è stato associato ad alcun identificatore leggibile: `ro.serialno`, `android_id` e `ro.tuya.key` sono stati tutti rifiutati su un'unità funzionante. Il logger dell'app **non** è logcat, quindi neppure il valore atteso è leggibile sul dispositivo. Anche l'esempio svolto nella segnalazione contiene un refuso (`11a` più `xia` scritto come `11xia`; deve essere `11axia`). Usa il metodo root sopra, che rende irrilevante la password.
-:::
+```bash
+adb push persist-adb.sh /data/local/tmp/ && adb shell su 0 sh /data/local/tmp/persist-adb.sh
+```
+
+**5. Connettiti tramite Wi-Fi.** Con il pannello connesso al Wi-Fi, esegui `adb connect <panel-ip>:5555` da uno di quei computer.
+
+Il ripristino delle impostazioni di fabbrica cancella questa configurazione, quindi esegui di nuovo lo script dopo il ripristino.
+
+Il metodo della comunità per ottenere la password di "Abilita ADB" [non ha funzionato](https://github.com/seaky/nspanel_pro_tools_apk/issues/123) sul dispositivo testato.
 
 :::danger
-Disabilita i pacchetti del produttore `com.smartos.xinch.*` solo come **ultimissimo passaggio**, dopo aver confermato che adb è affidabile _e_ di avere un sostituto per i pulsanti hardware. Disabilitare le app hardware o delle impostazioni prima che adb sia affidabile può lasciarti senza accesso. Le azioni di navigazione remota dell'app del pannello (Indietro, Home) e le sue entità per retroilluminazione dei pulsanti e LED sostituiscono le funzioni dell'app del produttore.
+Disabilitare troppo presto i pacchetti del produttore `com.smartos.xinch.*` può impedirti di accedere al pannello. Fallo per ultimo, una volta verificato che ADB sia affidabile e che tu abbia un'alternativa ai pulsanti fisici. L'app del pannello offre le azioni **Indietro** e **Plancia** e le entità per la retroilluminazione dei pulsanti e il LED.
 :::
 
-:::note
-Le app del produttore sul dispositivo _non_ sono state una fonte utile per il reverse engineering. `com.tuya.devicetest` è odexed (nessun dex nell'APK) e `com.smartos.xinch.hardware` include l'**SDK AVS (Alexa)** Tuya (`libLibSampleApp.so`, 17 MB) e un lettore di tasti (`libjnimain.so`). La fonte autorevole sono i nodi sysfs autodescrittivi del dispositivo stesso.
-:::
+Se ADB funziona ancora, puoi [riattivare un pacchetto disabilitato](/it/hardware/guides/rescue-a-stuck-panel/#option-b-recover-over-adb) con `pm enable`.
 
-## WebView: aggiorna prima questo
+<a id="webview-update-this-first"></a>
 
-WebView di serie è **Chrome 83**, troppo vecchio per il frontend attuale di Home Assistant: la plancia resta vuota o non funziona finché non lo sostituisci. La build consigliata è **LineageOS System WebView 150** (`armeabi-v7a`), un motore Chromium attuale, mantenuto e senza personalizzazioni. Preferiscilo a Cromite: Cromite modifica l'impostazione di riproduzione automatica di Chromium per _bloccarla_, impedendo l'avvio dei flussi delle schede fotocamera (WebRTC) di Home Assistant senza un tocco; LineageOS lascia consentita la riproduzione automatica, quindi i flussi partono da soli.
+## Aggiorna prima WebView
 
-Il TPA10 ha margine limitato per la decodifica video in WebView. Più schede WebRTC 720p visibili possono perdere fotogrammi o lasciare un flusso in attesa del primo fotogramma anche se un singolo flusso funziona bene. In quel caso usa flussi secondari a risoluzione inferiore, meno schede con riproduzione automatica simultanea, oppure immagini statiche che passano al video dal vivo con un tocco.
+Il WebView di serie sulla versione `2.6.8-beta.33` è **Chrome 83**. Questa procedura lo sostituisce con **LineageOS System WebView 150** e richiede l'accesso root. Non è stata verificata alcuna procedura di sostituzione senza root e Panel Assistant non può eseguire questa prima sostituzione per te.
 
-Scaricalo dal mirror (URL stabile):
+Al primo tentativo, un semplice `adb install -r` non riesce e restituisce `INSTALL_FAILED_UPDATE_INCOMPATIBLE`. Una build di `com.google.android.webview` si installa ma non viene mai selezionata.
+
+Prima di iniziare, [esegui il backup del firmware](/it/hardware/guides/firmware-backup-and-restore/).
+
+**1. Scarica WebView** sul computer:
 
 ```
 https://github.com/panel-assistant/android/releases/download/webview-mirror/lineageos-webview-150.0.7871.63-arm.apk
 ```
 
-### Perché una semplice installazione non funziona
-
-WebView è distribuito come `com.android.webview`, quindi deve **sostituire** il fornitore di sistema, ed entrambi i percorsi più ovvi falliscono su questo pannello Android 11:
-
-- `adb install -r` viene rifiutato con `INSTALL_FAILED_UPDATE_INCOMPATIBLE: signatures do not match`. Android consente di aggiornare `com.android.webview` solo con un APK firmato dalla **stessa chiave** di quello installato, e ogni fornitore WebView usa una chiave diversa. Per lo stesso motivo, **un semplice sideload non può eseguire questa prima sostituzione**: installa tramite `pm install`, che il pannello blocca. La sostituzione seguente è un passaggio manuale **una tantum**. Una volta installato LineageOS, le versioni LineageOS successive possono essere caricate con `adb install -r`, perché hanno lo stesso firmatario.
-- L'elenco consentito della ROM accetta solo `com.android.webview`, non la variante `com.google.android.webview`: una build Google si installa ma non viene mai selezionata.
-
-### Metodo funzionante con root: sostituire il file ed eliminare il vincolo della firma
-
-Il pannello è vincolato alla firma ma consente root: l'app non può usare `su`, una shell sì (`adb shell su root <cmd>`). Il metodo inserisce il nuovo APK nella posizione WebView di _sistema_ ed elimina la sua voce dal database dei pacchetti, affinché PackageManager lo registri **da zero** al riavvio, leggendo la firma del nuovo APK senza conflitti.
+**2. Connettiti e verifica l'accesso root.** Tieni aperto questo terminale per tutta la procedura.
 
 ```bash
 IP=<panel-ip>:5555
 adb connect $IP
 adb -s $IP shell su root id                           # confirm it prints uid=0(root)
+```
 
-# 1. push the new WebView, and back up the current WebView + package database first:
+**3. Disattiva verity** una sola volta, se il sistema del pannello non è mai stato modificato.
+
+Collega prima il cavo USB. `adb root` è più affidabile tramite USB che tramite rete. Il comando seguente riavvia il pannello, quindi ripeti il passaggio 2 dopo il riavvio.
+
+```bash
+adb -d root && adb -d disable-verity && adb -d reboot   # -d uses the USB connection
+```
+
+**4. Copia il nuovo WebView sul pannello ed esegui il backup dei vecchi file.** Prosegui solo se entrambi i backup sono riusciti.
+
+```bash
 adb -s $IP push lineageos-webview-150.0.7871.63-arm.apk /data/local/tmp/wv-new.apk
 adb -s $IP shell "su root sh -c 'cp /product/app/webview/webview.apk /data/local/tmp/webview.bak;
                                 cp /data/system/packages.xml /data/local/tmp/packages.xml.bak'"
+```
 
-# 2. replace the system WebView APK (remount /product read-write first — verity must already be off;
-#    a never-modified panel needs a one-time `adb root && adb disable-verity && adb reboot` beforehand):
+**5. Sostituisci il file di WebView.**
+
+```bash
 adb -s $IP shell "su root sh -c 'mount -o rw,remount /product;
     cp /data/local/tmp/wv-new.apk /product/app/webview/webview.apk;
     chmod 644 /product/app/webview/webview.apk; chown root:root /product/app/webview/webview.apk;
     restorecon /product/app/webview/webview.apk'"
+```
 
-# 3. remove the single <package name="com.android.webview" …>…</package> element from packages.xml.
-#    Do NOT hand-edit it — pull it, let a parser remove exactly that element, then push it back:
+**6. Rimuovi la voce del vecchio WebView da `packages.xml`.** Non modificare il file a mano e fermati se lo script segnala un errore.
+
+```bash
 adb -s $IP shell "su root sh -c 'cp /data/system/packages.xml /data/local/tmp/pkgs.xml; chmod 644 /data/local/tmp/pkgs.xml'"
 adb -s $IP pull /data/local/tmp/pkgs.xml packages.xml
 python3 - <<'PY'
@@ -159,117 +166,119 @@ ET.fromstring(new)                                                # abort if the
 open('packages.xml', 'w', encoding='utf-8').write(new)
 print('removed com.android.webview; XML still valid')
 PY
+```
+
+**7. Rimetti il file al suo posto e riavvia.**
+
+```bash
 adb -s $IP push packages.xml /data/local/tmp/pkgs.new
 adb -s $IP shell "su root sh -c 'cp /data/local/tmp/pkgs.new /data/system/packages.xml;
     chown system:system /data/system/packages.xml; chmod 660 /data/system/packages.xml;
     restorecon /data/system/packages.xml'"
-
-# 4. reboot — PackageManager registers the new WebView fresh:
 adb -s $IP reboot
 ```
 
-**Se qualcosa va storto**, torna indietro con i backup del passaggio 1: ricopia `/data/local/tmp/webview.bak` su `/product/app/webview/webview.apk` e `/data/local/tmp/packages.xml.bak` su `/data/system/packages.xml` (con gli stessi `chown`, `chmod` e `restorecon`), poi riavvia.
+**8. Verifica il motore.** Apri sul pannello una qualsiasi pagina che mostra il tuo user agent e cerca `Chrome/150.0.7871.63`.
 
-:::danger
-**La versione WebView riportata dopo questo metodo è errata: non fidartene.** `Impostazioni, WebView` e `adb shell dumpsys webviewupdate` mostrano ancora **`83.0.4103.120`**, perché un SystemWebView caricato manualmente **assume `versionName` e `versionCode` originali dell'OEM** per superare il controllo della versione minima del pannello ed essere selezionato. Il motore _effettivo_ è 150. Verificalo tramite:
+Le impostazioni di WebView di Android potrebbero mostrare ancora `83.0.4103.120` anche se la sostituzione è riuscita.
 
-- **User-Agent:** apri sul pannello una pagina che mostra il tuo user agent; lo UA contiene `Chrome/150.0.7871.63`.
-- **L'app del pannello:** la pagina di stato del pannello e `/diag`, usando la porta HTTP indicata (8888 per impostazione predefinita), mostrano `engine Chromium 150.0.7871.63`, perché leggono lo UA, non la versione del pacchetto sostituita.
+**Se qualcosa va storto**, ricopia i backup del passaggio 4 nelle posizioni originali, poi riavvia:
 
-Un semplice sideload adb **non** funziona su questo pannello vincolato alla firma. Cromite 147 resta nel mirror come alternativa, usando la stessa procedura con un APK diverso.
-:::
+- Da `/data/local/tmp/webview.bak` a `/product/app/webview/webview.apk`
+- Da `/data/local/tmp/packages.xml.bak` a `/data/system/packages.xml`
+
+Usa gli stessi comandi `mount`, `chown`, `chmod` e `restorecon` dei passaggi 5 e 7. Se il pannello non risponde, consulta [Recuperare un pannello bloccato](/it/hardware/guides/rescue-a-stuck-panel/).
+
+Le versioni successive di LineageOS si installano con `adb install -r`. L'aggiornamento alla versione **156.0.8078.47** ha funzionato sulla build testata. [Cromite 147](/it/hardware/tools/) è un'alternativa, ma richiede un tocco per avviare i flussi delle fotocamere.
+
+Con più schede fotocamera in diretta a 720p si possono perdere fotogrammi. Usa flussi a risoluzione inferiore o meno schede con riproduzione automatica.
+
+<a id="firmware-and-root-access"></a>
+
+## Firmware e accesso root
+
+Non sono state trovate note di rilascio del firmware del produttore per questo pannello. A eccezione della versione `2.6.8-beta.33`, i dati della tabella provengono dalle segnalazioni dei proprietari.
+
+| Firmware             | Accesso root e WebView                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `2.6.8-beta.33`      | Testato. Build `userdebug` con `su` disponibile nella shell.                                                                                                                                                                                                                                                                                                                                                                                                       |
+| `2.8.0beta9`         | [Un proprietario](https://github.com/seaky/nspanel_pro_tools_apk/discussions/205#discussioncomment-12430861) usa questa versione su un pannello con accesso root. [Un altro](https://github.com/seaky/nspanel_pro_tools_apk/discussions/205#discussioncomment-12431352) descrive un firmware `userdebug` del TPA10 che include `su` ma ne impedisce l'uso alle app.                                                                                                |
+| `2.9.604`            | [L'aggiornamento del produttore](https://github.com/seaky/nspanel_pro_tools_apk/issues/123#issuecomment-2773067222) ha rimosso `su`, disabilitato `adb root` e ripristinato il vecchio WebView di serie. I risultati con Magisk variano: [root ripristinato](https://github.com/seaky/nspanel_pro_tools_apk/issues/123#issuecomment-2899105346), [root perso al secondo avvio](https://github.com/seaky/nspanel_pro_tools_apk/issues/123#issuecomment-2899064250). |
+| `3.0.605`            | [Un proprietario di TPA10-M3](https://github.com/seaky/nspanel_pro_tools_apk/issues/123#issuecomment-3938109355) segnala l'assenza di `su`, il rifiuto di `adb disable-verity` e una mancata corrispondenza della firma di WebView.                                                                                                                                                                                                                                |
+| Altre versioni `3.x` | [Un proprietario di TPA10-M2A](https://github.com/seaky/nspanel_pro_tools_apk/issues/123#issuecomment-3936701464) riferisce che la password ADB ha funzionato ma non ha concesso l'accesso root.                                                                                                                                                                                                                                                                   |
+
+Se ti serve l'accesso root o un WebView sostitutivo, [evita l'aggiornamento del produttore](https://github.com/seaky/nspanel_pro_tools_apk/discussions/205#discussioncomment-12703540) a meno che tu non possa confermare che li mantiene.
+
+Prima di cambiare firmware, leggi le [note sul backup e sul ripristino del TPA10](/it/hardware/guides/firmware-backup-and-restore/#per-panel-notes). Non cancellare mai `vendor_storage` e non combinare mai file `boot`, `dtbo` e `vbmeta` di revisioni hardware diverse, come M2E e M3.
+
+Un fornitore indica che il TPA10-M2E e il TPA10-M2U sono [compatibili con gli impianti citofonici degli edifici](https://www.tuyaexpo.com/store/zh/product/Paiyao8dgfls2/1141007). Un proprietario riferisce che il videocitofono fornito con il pannello [smette di funzionare dopo un cambio di firmware o un ripristino](https://github.com/seaky/nspanel_pro_tools_apk/issues/123#issuecomment-3950120695).
+
+<a id="using-panel-assistant-without-root"></a>
+
+### Usare Panel Assistant senza root
+
+Il firmware deve consentire l'installazione di app.
+
+**La plancia:** il WebView di serie sul dispositivo testato è [troppo vecchio per una plancia attuale](/it/hardware/guides/home-assistant-frontend-floor/) e non è stata verificata alcuna procedura di sostituzione senza root. La tabella copre tutte le altre funzioni. Le build più recenti potrebbero non offrire tutti i sensori o le autorizzazioni elencati di seguito.
+
+| Funzione                                                              | Senza root                                                     |
+| --------------------------------------------------------------------- | -------------------------------------------------------------- |
+| Prossimità e luce ambiente                                            | Funzionano                                                     |
+| Temperatura e umidità ambiente                                        | Funzionano dalla versione 1.1 dell'app del pannello            |
+| Luminosità dello schermo                                              | Richiede l'autorizzazione **Modifica impostazioni di sistema** |
+| Quattro pulsanti laterali e Indietro                                  | Richiedono l'attivazione di Accessibilità                      |
+| Fotocamera e microfoni                                                | Richiedono le autorizzazioni Android                           |
+| Spegnimento completo dello schermo                                    | È possibile solo ridurre la luminosità                         |
+| LED RGB e retroilluminazione dei pulsanti                             | Richiedono l'helper root                                       |
+| Evento dell'interruttore arancione (`KEYCODE_MUTE`) in Home Assistant | Richiede l'helper root                                         |
+
+L'helper root è [`hapaneld-helper`](https://github.com/panel-assistant/android/blob/main/helper/README.md), un piccolo servizio che viene eseguito come root.
+
+## Hardware
+
+| Componente            | Dettagli                                                                                                                                                                                                                          |
+| --------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Processore            | Rockchip **rk3566**, app a 32 bit (`armeabi-v7a`)                                                                                                                                                                                 |
+| Schermo               | 10,1 pollici, **1920×1200** in orizzontale, 56 Hz. La densità di Android è **240 dpi**, quella consigliata è 212                                                                                                                  |
+| Audio                 | **Microfoni** e **altoparlante**. Funziona con l'[assistente vocale](/it/manage/voice-assistant/) a distanza ravvicinata. Non sono stati verificati la ricezione a distanza e l'ascolto con musica di sottofondo                  |
+| Radio                 | Wi-Fi, Bluetooth e BLE. **Niente NFC, IR o rete cellulare.** Un proprietario segnala [Zigbee su un MOES TPA10-M2E](https://github.com/seaky/nspanel_pro_tools_apk/issues/123#issuecomment-2691226695). Panel Assistant non lo usa |
+| Rete cablata          | Ethernet con PoE, tramite `com.smartos.xinch.platform.ethernet` del produttore                                                                                                                                                    |
+| Prossimità            | Evisionics **VI5300** a tempo di volo                                                                                                                                                                                             |
+| Temperatura e umidità | **CHT8305**                                                                                                                                                                                                                       |
+| Luce ambiente         | **CG5256**                                                                                                                                                                                                                        |
+| Fotocamera            | GalaxyCore **GC05A2 / GC5035**, 2592×1944, senza flash né autofocus. Encoder hardware H.264, nessun encoder hardware HEVC                                                                                                         |
+| Uscita                | Circa agosto 2023 (stima), in base all'[approvazione FCC ID 2A789-TPA10](https://fccid.io/2A789-TPA10)                                                                                                                            |
 
 ## LED
 
-### LED RGB: driver `avsux` (demone helper root)
+Il LED RGB frontale si trova in `/sys/class/leds/avs-pwm-led/`. Usa `avsux_animation` per scrivere sul LED. Scrivere `custom_animation` in `avsux_select` può **riavviare il pannello**.
 
-Il LED RGB frontale è un LED **singolo** (`avsux_info` riporta `led type:[single] nums:[1]`) sul driver di piattaforma `leds_pwm_avs` (dispositivo `avsux`), esposto in `/sys/class/leds/avs-pwm-led/`.
-
-:::danger
-È stato osservato che scrivere `custom_animation` in `avsux_select` **riavvia il pannello**. Usa `avsux_animation` per il colore e considera `avsux_select` e `custom_animation` di sola lettura, salvo durante test.
-:::
-
-Per il LED **non esiste alcun nodo `/dev` accessibile all'app** (confronta `/dev/ledjni` del [WF1589T](/it/hardware/panels/electron/wf1589t/)) e gli attributi sysfs sono `system:system`, quindi un'`untrusted_app` non può scriverli. L'app del pannello usa quindi un piccolo **demone helper root** (`/system/bin/hapaneld-helper`, eseguito come root su un socket Unix); `SocketLedController` è il client. Vedi la [documentazione dell'helper](https://github.com/panel-assistant/android/blob/main/helper/README.md).
-
-#### Attributi sysfs `avs-pwm-led`
-
-| Attributo         | Permessi           | Uso                                                       |
-| ----------------- | ------------------ | --------------------------------------------------------- |
-| `brightness`      | `system:system` rw | livello complessivo da 0 a 255                            |
-| `avsux_animation` | `system:system` rw | scrittura sicura di colore o animazione                   |
-| `avsux_select`    | `system:system` rw | `custom_animation[][0][0]:<dur_ms>:<RRGGBB>[,…≤12 slots]` |
-| `avsux_firmware`  | r                  | elenca le animazioni denominate (`bootanime`, `idle`)     |
-| `avsux_info`      | r                  | metadati (numero e tipo di LED)                           |
-
-### Retroilluminazione dei pulsanti
-
-`/sys/class/leds/button-backlight/brightness` è un'uscita PWM **monocromatica**, da 0 a 255 (driver standard `leds_pwm`, dispositivo `pwmleds`). È `system:system` 0664, quindi viene controllata dallo stesso demone `hapaneld-helper`.
+<a id="sensors"></a>
 
 ## Sensori
 
-Prossimità e luce ambiente sono accessibili direttamente all'app tramite `SensorManager`. Temperatura e umidità richiedono root (sottosistema input e I²C) e il demone helper.
+Per compensare il calore prodotto dal pannello stesso, imposta **Correzione temperatura ambiente** in Configura, Sensori, nella vista Avanzate.
 
-:::tip
-Il CHT8305 rende questo pannello utilizzabile come **sensore di temperatura e umidità ambiente** per Home Assistant. Il demone ausiliario lo legge con il proprio comando `CHT8305`, una lettura puntuale tramite `EVIOCGABS` dell'asse di input `ABS_THROTTLE` del driver, che identifica per nome i dispositivi di input `temperature` e `humidity`. L'app del pannello offre i sensori **Temperatura ambiente** e **Umidità ambiente** in Home Assistant. L'invio dei dati è abilitato per impostazione predefinita; i controlli si trovano in Configura, Sensori, nella vista Avanzate. L'impostazione avanzata **Correzione temperatura ambiente**, oppure `sensors.room_temp_offset_c` nel profilo, compensa il calore prodotto dal pannello stesso.
-:::
+Per la prossimità, esegui la configurazione guidata sul pannello.
 
-Il sensore a tempo di volo del TPA10 rende la prossimità realmente basata sulla distanza, ma l'HAL Android la quantizza. La configurazione guidata sul pannello acquisisce e salva gli estremi libero e vicino e la direzione del sensore attivo; il pannello riporta poi la stessa scala normalizzata usata da ogni pannello supportato, anziché affidarsi a una soglia fissa specifica del dispositivo.
-
-### Chip dei sensori e percorsi di accesso
-
-| Sensore                    | Chip                                                                          | Accesso                                                                                                                                  |
-| -------------------------- | ----------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
-| Prossimità (tempo di volo) | Vishay **VI5300** (i2c-3 `0x6c`, `proximity_vi5300`, polling 30 ms)           | Android `SensorManager` `TYPE_PROXIMITY`, senza root. La distanza grezza in mm sul nodo I²C del driver (`…/i2c-3/3-006c`) richiede root. |
-| Temperatura e umidità      | **CHT8305** (`temperature_cht8305` in 3-0040, `humidity_cht8305` in 3-0040-1) | **Non** in `SensorManager`; riporta tramite il **sottosistema input** su I²C, solo con root.                                             |
-| Luce ambiente              | **CG5256** (`light_cg5256`)                                                   | Sensore di luce Android `SensorManager`, senza root.                                                                                     |
+<a id="buttons"></a>
 
 ## Pulsanti
 
-Il TPA10 ha **tre classi** di pulsanti fisici, confermate sul dispositivo con `getevent`:
+- **Quattro pulsanti laterali:** inviano i tasti da `F1` a `F4`.
+- **Pulsante arancione:** un interruttore che disattiva fisicamente i microfoni.
+- **Pulsante nel forellino:** non premerlo. La sua funzione non è confermata, quindi non farci affidamento per recuperare il pannello.
 
-- **I quattro pulsanti laterali:** `adc-keys`, KeyEvent standard associati da `F1` a `F4`, acquisiti dal filtro tasti di accessibilità dell'app del pannello senza percorsi speciali.
-- **Il quinto pulsante (arancione):** un _interruttore_ `EV_SW`, non un tasto, letto dal lettore evdev del demone helper root e inviato a Home Assistant come evento.
-- **Il pulsante nel forellino** (incassato, accanto alla porta USB-C): non è un ingresso Android, quindi non è disponibile per Home Assistant.
-
-### Dettaglio dei pulsanti
-
-**1. I quattro pulsanti laterali sono `adc-keys` e inviano KeyEvent standard.** Sono sul **SARADC** rk3566 (`fe720000.saradc`), dispositivo `adc-keys1` (`/dev/input/event7`), scancode da `59` a `62`. Il `Generic.kl` di serie li associa da **`F1` a `F4`**, che diventano da `KEYCODE_F1` a `KEYCODE_F4` Android; l'app del pannello li acquisisce tramite il filtro tasti di accessibilità. Su un'unità con `su` possono essere rimappati modificando `/system/usr/keylayout/Generic.kl` (per esempio a `BRIGHTNESS_*` o `VOLUME_*`).
-
-**2. Il quinto pulsante (arancione) è un interruttore, non un tasto.** Su `gpio-keys` (`/dev/input/event8`) riporta **`EV_SW` `SW_MUTE_DEVICE`** (codice interruttore `14`), un evento _a stato mantenuto_, **non** un `EV_KEY`. Per questo non esiste una voce keylayout e l'accessibilità Android non lo vede mai. Disattiva fisicamente i microfoni, indipendentemente dall'invio dei tasti tramite accessibilità. L'app del pannello lo legge tramite il lettore evdev del demone helper root (`WATCH /dev/input/event8`, `sw=true`) e invia un evento Home Assistant (`KEYCODE_MUTE`) a ogni commutazione, verificato dall'inizio alla fine. È il comportamento **di serie**, non documentato altrove al momento della stesura.
-
-**3. Il pulsante nel forellino (incassato, accanto alla porta USB-C) non è un ingresso Android.** È assente da `getevent`, `gpio-keys` e `dmesg`, quindi Home Assistant non può usarlo. Il suo ruolo elettrico non è stato confermato in sicurezza. Posizione e piattaforma rk3566 suggeriscono una funzione di reset o modalità di avvio, ma non esistono una durata di pressione, un comportamento di ripristino di fabbrica o una procedura di ingresso Maskrom verificati. Non premerlo né tenerlo premuto presumendo che offra un percorso di riflash recuperabile. Usa il percorso Loader verificato attivabile via software mentre Android si avvia ancora e rispetta i limiti in [Backup e ripristino del firmware](/it/hardware/guides/firmware-backup-and-restore/).
+<a id="camera"></a>
 
 ## Fotocamera
 
-GalaxyCore **GC05A2 / GC5035**, sensore 2592×1944. Android riporta una fotocamera di livello hardware `LIMITED`, solo `BACKWARD_COMPATIBLE`, `Facing: Back`, senza flash e autofocus, tramite il fornitore `legacy/0` (`device@3.3`).
+La fotocamera è **disattivata per impostazione predefinita**. Attiva **Fotocamera** nella scheda Fotocamera in Configura. Si avvia a 720p, 15 fps e 2000 kbps.
 
-:::note
-I flag delle funzionalità del firmware sono errati: il pannello dichiara `android.hardware.camera.front`, mentre l'HAL riporta `Facing: Back`. Basati sul profilo dispositivo e su ciò che `CameraManager` enumera effettivamente, mai su `hasSystemFeature`.
-:::
+Il flusso H.264 è disponibile su `rtsp://<panel>:8554/live`, con audio ambiente se il microfono è disponibile e il suo utilizzo è autorizzato.
 
-1280×720 è offerto in tutti e tre i formati, `IMPLEMENTATION_DEFINED`, `YUV_420_888` e `BLOB`, quindi sono disponibili sia anteprima sia acquisizione di immagini statiche. L'HAL dichiara uno stallo di un fotogramma per un'acquisizione `BLOB` 720p a 30 fps. Quel dato del produttore sulle immagini statiche non misura il costo del flusso H.264 dell'app del pannello. `android.control.aeAvailableTargetFpsRanges` offre solo `[15 30]` e `[30 30]`: non esiste una modalità del sensore bloccata a 15 fps, quindi un flusso a 15 fps deriva dalla regolazione dell'encoder, non dal sensore.
+Quando la fotocamera si attiva, una luce rossa lampeggia nella parte superiore dello schermo. I lampeggi rallentano fino a circa uno al minuto, quindi l'assenza di luce non significa che la fotocamera sia disattivata.
 
-L'unico encoder hardware H.264 è `OMX.rk.video_encoder.avc`, servito dall'HAL OMX IL (questo pannello ha un processo `media.codec` e nessun servizio Codec2 del produttore). Dichiara da `176x144` a `1920x1088` con allineamento `16x8`, un intervallo di bitrate riportato da 1 bps a 10 Mbps e quattro istanze simultanee. **Non esiste un encoder hardware HEVC**; l'unica voce HEVC è il software `c2.android.hevc.encoder`, distribuito con `enabled="false"`.
+Quando lo schermo è spento, si accende invece il LED RGB in rosso. Se il LED non può accendersi, la fotocamera si arresta.
 
-:::caution
-Considera i dati del produttore in `media_codecs_performance.xml` come valori standard, non misurazioni: gli encoder AVC hardware e software riportano valori `measured-frame-rate` identici sia a 720×480 sia a 1280×720, cosa che non può essere una misurazione reale. Presumi 720p finché non hai misurato diversamente sul tuo pannello.
-:::
-
-Un pannello che mostra schede fotocamera non è inattivo. Su una plancia misurata l'app del pannello manteneva due istanze `OMX.rk.video_decoder.avc` attive, quindi una sessione di codifica compete con il lavoro di decodifica esistente sulla stessa VPU Rockchip.
-
-L'app del pannello può offrire questa fotocamera come funzione **disattivata per impostazione predefinita**. L'interruttore **Videocamera** nella scheda Fotocamera in Configura la attiva, con valori predefiniti per **Risoluzione**, **Frequenza fotogrammi** e **Bitrate** (720p, 15 fps, 2000 kbps) e una compensazione di **Esposizione**. Offre un flusso H.264 su `rtsp://<panel>:8554/live`, con audio ambiente dove l'accesso al microfono è disponibile e consentito. Home Assistant ottiene immagini statiche da quel flusso tramite l'entità fotocamera del pannello. Quando la fotocamera è aperta, il pannello mostra un indicatore rosso che i contenuti della pagina non possono coprire. Vedi il [riferimento dei controlli](/it/reference/api/) per l'entità fotocamera.
-
-:::caution
-Non inserire una scheda fotocamera Home Assistant per **questo** pannello nella plancia dello **stesso** pannello. Il pannello decodificherebbe in ciclo la propria codifica, sullo stesso motore video, senza alcun beneficio.
-:::
-
-## Altri componenti
-
-Fotocamera GalaxyCore **GC05A2 / GC5035**; codec audio **ES7202** (ADC di acquisizione; voce vicino al pannello e Assist sono stati verificati tramite acquisizione Android dopo aver riattivato l'audio con il pulsante hardware arancione; acquisizione a distanza e prestazioni con musica di sottofondo restano non qualificate); touch Goodix; PMIC `rk808` e `rk860`.
-
-## Riepilogo del modello di accesso
-
-- **LED e retroilluminazione pulsanti:** solo root (sysfs `system:system`), tramite `hapaneld-helper`.
-- **Prossimità e luce ambiente:** accesso diretto dell'app (`SensorManager`).
-- **Temperatura, umidità:** solo root (sottosistema input e I²C), tramite il demone helper.
-- **Pulsanti:** i quattro laterali sono accessibili direttamente all'app (KeyEvent tramite accessibilità); il quinto arancione è un interruttore `EV_SW` letto dal monitor evdev di `hapaneld-helper`; il pulsante nel forellino non è un ingresso.
+Non mostrare la fotocamera di questo pannello sulla plancia del pannello stesso.

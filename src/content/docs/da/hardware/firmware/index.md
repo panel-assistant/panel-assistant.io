@@ -4,44 +4,36 @@ description: Gennemse indekserede firmwarebuilds til Sonoff, Shelly og Meta Port
 sidebar:
   label: Oversigt
   order: 0
-sourceCommit: d065bdd77558dea8c6c28cb09dddd98e83118cf7
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-Producenter af vægpaneler offentliggør næsten intet om deres firmware. Downloadadresser er ikke offentligt oplistet, ændres uden varsel og forsvinder, når en nyere udgave kommer, og udgivelsesnoter mangler ofte. Firmwareindekset registrerer det, der er fundet, så et kendt build stadig kan findes, verificeres og, hvor det er arkiveret, gendannes, efter at producenten har fjernet det.
+[Find et firmwarebuild efter model og version](/da/hardware/firmware/builds/). Hvis producentens link ikke længere virker, kan du bruge den arkiverede kopi, hvis der er registreret en. Læs [Sikkerhedskopiering og gendannelse af firmware](/da/hardware/guides/firmware-backup-and-restore/), før du ændrer firmware på et panel.
 
-Vil du hjælpe med at tilføje understøttelse af et panel, der endnu ikke er dækket, kan du følge [guiden til at indsende et firmwaredump](/da/hardware/firmware/submit/) og indsamle og dele et ADB-dump i skrivebeskyttet tilstand med personlige identifikatorer fjernet som beskrevet i guiden.
+:::danger[Shelly Wall Display – behold firmware 2.8.5 eller ældre]
+**Opgrader ikke X2i, XL, X1i, U1 eller D1 til firmware 2.8.6 eller 2.8.7 endnu.** I begge versioner erstatter Shellys egen startskærm den, du har valgt, hver gang Shellys startskærm kører, eller startappen skifter. Du kan ikke fortryde nogen af opgraderingerne i Shellys indstillingsmenu, fordi **Afinstaller alle opdateringer** blev fjernet i version 2.8.6.
 
-<a id="what-the-index-records"></a>
-
-## Hvad indekset registrerer
-
-Indekset registrerer hvert firmwareobjekts model, version, downloadadresse og størrelse med tilgængelighedskontroller og Wayback-kopier, hvor de er registreret. [Gennemse alle indekserede builds efter model og version](/da/hardware/firmware/builds/). [Kildedatafilerne](https://github.com/panel-assistant/panel-assistant.io/tree/main/tools/firmware-index) kombinerer Sonoffs og Shellys katalogdata med manuelt kontrollerede pakkemetadata for Meta Portal. Den daglige URL-overvågning leverer tilgængelighedshistorik for Sonoff og Shelly.
-
-:::note
-Indekset viser kun builds, der er fundet. En manglende post fastslår ikke, om producenten har udgivet det pågældende build.
+Det oprindelige Wall Display og X2 (Gen 1, `WallDisplay`) har ikke dette problem med startskærmen. Se [firmwareadvarslen for Shelly](/da/hardware/panels/shelly/#current-firmware-and-compatibility).
 :::
 
 <a id="firmware-by-vendor"></a>
 
 ## Firmware efter producent
 
-:::danger[Shelly Wall Display – behold firmware 2.8.5 eller ældre]
-**Opgrader ikke nyere Shelly Wall Display-modeller (X2i, XL, X1i, U1 eller D1) til firmware 2.8.6 eller 2.8.7, før kompatibiliteten er verificeret.** På WallDisplayV2-modeller fjerner firmware 2.8.6 den kontrol, der kunne undtage enkelte modeller fra enhedsejerens låsning af startappen, og tilføjer overvågning af `ACTION_PREFERRED_ACTIVITY_CHANGED`. Hver gang Stargates hovedaktivitet kører, eller HOME-appen skifter, sætter overvågningen ubetinget Shellys Stargate tilbage som vedvarende foretrukken HOME-app (Gen 1 `WallDisplay` kompilerer en no-op `DeviceAdminBridge`-stub og udelader `ShellyDeviceAdminReceiver` og `PreferredActivityReceiver`, så den håndhæver ikke denne HOME-låsning). Firmware 2.8.6 fjerner også **Uninstall all updates**. Firmware 2.8.7 beholder den samme låsning. Se [firmwareadvarslen for Shelly Wall Display](/da/hardware/panels/shelly/#current-firmware-and-compatibility).
-:::
+- **Sonoff NSPanel Pro:** [downloadadresser, opdateringsforløb og trin til flashing](/da/hardware/firmware/nspanel-pro/). I buildindekset er 86P og 120P opført hver for sig.
+- **Shelly Wall Display:** [valg og installation af et build](/da/hardware/panels/shelly/#firmware-ota-mechanism). Buildindekset viser, hvilke opdateringsfiler hver dokumenteret model bruger.
+- **Meta Portal:** [builds til hver model](/da/hardware/panels/meta/#firmware) med arkiverede downloads fra producenten.
+- **Smatek S9E:** [de to versioner fra producenten, vi har analyseret](/da/hardware/panels/smatek/s9e/#firmware-versions). De oprindelige downloadlinks virker ikke længere.
 
-- [Sonoff NSPanel Pro](/da/hardware/firmware/nspanel-pro/): CoolKit-CDN'ets URL-mønster, verificering af en adresse, opdateringsforløbet og den hardwareverificerede flashprocedure. Dets [86P- og 120P-builds](/da/hardware/firmware/builds/) er opført hver for sig.
-- Shelly Wall Display: OTA-spor, opdateringsendepunkter og filformat er beskrevet på [siden om Shelly Wall Display-familien](/da/hardware/panels/shelly/#firmware-ota-mechanism). [Buildindekset](/da/hardware/firmware/builds/) knytter fælles OTA-spor til hver dokumenteret model.
-- [Meta Portal](/da/hardware/panels/meta/): [Buildindekset](/da/hardware/firmware/builds/) viser manuelt kontrollerede pakkemetadata og links til arkiverede downloads fra producenten.
-- Smatek S9E: de to analyserede fabriksbilleder og deres forskelle er beskrevet på siden [Smatek S9E](/da/hardware/panels/smatek/s9e/#firmware-versions).
+Hvis dit panel endnu ikke er dækket, kan du [sende os en kopi af panelets firmware](/da/hardware/firmware/submit/) for at hjælpe med at tilføje understøttelse.
 
-Læs [Sikkerhedskopiering og gendannelse af firmware](/da/hardware/guides/firmware-backup-and-restore/), før du ændrer firmware på et panel.
+Indekset viser kun builds, der er fundet, så et build kan godt findes, selv om det mangler i indekset. At et build er opført, betyder ikke, at vi har vurderet det.
 
 <a id="firmware-updates-and-capabilities"></a>
 
 ## Firmwareopdateringer og funktioner
 
-Panel Assistants vurderinger af nye panelfamilier og producenternes firmwareudgivelser tager hensyn til både sikkerhedsrettelser og nyttig ejeradgang, herunder mulige [metoder via CVE-2026-43499](/da/hardware/guides/root-access/#potential-routes-on-other-firmware). En indekseret download er ikke bevis for, at et build er blevet vurderet.
+En opdatering kan rette en sikkerhedsfejl og samtidig lukke for adgang, som funktioner i Panel Assistant kræver. Tjek din præcise model og dit build på [siden om dit panel](/da/hardware/#panels), før du opdaterer. Hvis du udskyder en opdatering, går du også glip af dens sikkerhedsrettelser, så afvej dem mod den adgang, du vil miste.
 
-Når en opdatering er bekræftet at lukke adgang, som giver nyttige Panel Assistant-funktioner, bør modellens vejledning angive de præcise fungerende og berørte builds, den mistede funktion, sikkerhedskonsekvensen af at beholde det ældre build og den tilgængelige gendannelsesmetode. Det kan så anbefales at udskyde netop denne opdatering, hvor funktionens fordel opvejer sikkerhedsafvejningen i den pågældende opsætning. Det er ikke en anbefaling om at beholde enhver sårbar firmware eller nedgradere et panel.
+En anbefaling om at udskyde en bestemt opdatering er ikke en anbefaling om at nedgradere eller beholde alle gamle firmwareversioner.
 
-Kontroller din præcise model og dit build i forhold til vejledningen, før du beslutter dig. En rettelse i den oprindelige Linux-kode beviser ikke, at en producent har leveret den; en uændret kerneversion beviser ikke, at den mangler. Uden verificeret evidens for det konkrete build skal både bevarelse af funktioner og sårbarhedsstatus betragtes som ukendte.
+Hvis siden om panelet ikke dækker dit build, skal du betragte det som uvist, både hvilken adgang du mister, og om sikkerhedsfejlen er rettet. [Kerneversionen alene](/da/hardware/guides/root-access/#potential-routes-on-other-firmware) viser ikke, om en fejl er rettet.

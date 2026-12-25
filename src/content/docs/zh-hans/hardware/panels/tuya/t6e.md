@@ -5,8 +5,8 @@ vendor: Tuya
 model: T6E
 soc: Rockchip PX30
 android: '8.1'
-screen: 4 in, 480 × 480
-support: Untested
+screen: 4 英寸，480 × 480
+support: 未测试
 sold_as:
   - brand: Smatek
     name: T6E
@@ -19,25 +19,63 @@ sold_as:
     note: '搭载 PX30 的 Android 版'
   - brand: MOES
     name: T6E
-    note: '4 英寸 Android 版本'
+    note: '4 英寸 Android 版'
 evidence: [documented]
-sourceCommit: 1ddd2df0491776360f321a6752a9b1bf87393b88
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-Android 版 T6E 是一款 4 英寸嵌墙式面板，分辨率为 480 × 480。Smatek 的规格包括 Rockchip PX30、Android 8.1、1 GB 内存、8 GB 存储、2.4 GHz Wi-Fi、BLE 和 Tuya Zigbee 网关。[Smatek S6E](/zh-hans/hardware/panels/smatek/s6e/) 采用相关设计，配有两个有线继电器。[Tuya 面板对比](https://pages.tuya.com/iot/Touch-Control-Panel)、[Smatek T6E 产品页面](https://smatek.com/product/4-inch-smart-control-panel-t6e/)。
+购买前，请确认商品页面标明了 **Rockchip PX30** 和 **Android 8.1**。Panel Assistant 尚未在任何 T6E 上通过验证。
+
+有些 4 英寸 Tuya 面板外观完全相同，但运行 Linux，无法运行 Panel Assistant。零售商会在同一商品页面销售这两种版本。Linux 版通常标为 `TPP01-Z` 或 Smatek `P6EL`，搭载 Rockchip RK3308，配有 256 MB 内存。
+
+<a id="hardware"></a>
+
+## 硬件
+
+以下是 Smatek 列出的硬件配置，其他品牌可能有所不同。
+
+- 4 英寸嵌墙式屏幕，分辨率为 480 × 480
+- 1 GB 内存和 8 GB 存储空间
+- 2.4 GHz Wi-Fi、低功耗蓝牙（BLE）和 Tuya Zigbee 网关
+- 两个**麦克风**和一个 1 W **扬声器**，语音功能尚未测试
+
+来源：[Smatek](https://smatek.com/product/4-inch-smart-control-panel-t6e/)、[Tuya](https://pages.tuya.com/iot/Touch-Control-Panel)。
+
+<a id="also-sold-as"></a>
 
 ## 其他销售版本
 
-- Zemismart 的商品页面列出了 4 英寸欧版 T6E 的 Tuya 和 Alexa 两个版本。[Zemismart T6E 商品页面](https://www.zemismart.com/products/t6e)。
-- 其中一款 Avatto T6E 的说明书列出了 PX30 和 Android 8.1。Avatto 也用 T6E 指代一款名为 Smart Control Panel S 的 Linux 版本，该版本使用 RK3308B-S。请以具体商品页面列出的操作系统和处理器为准。[Android 版 T6E 说明书（PDF）](https://www.a2t.ro/source/Manual_de_utilizare_T6E_Panel.pdf)、[Linux 版 T6E 产品页面](https://avattoeg.com/product/smart-control-panel-s/)。
-- 有零售商将一款 4 英寸 MOES Android 面板标为 T6E。[MOES T6E 零售页面](https://expert-smart1.odoo.com/shop/tuya-4-inch-moes-4-inch-smart-screen-thermostat-control-panel-25548)。
+- [Zemismart](https://www.zemismart.com/products/t6e)：4 英寸欧版面板，有 Tuya 版和 Alexa 版。
+- Avatto：一款 T6E 搭载 [PX30 和 Android 8.1](https://www.a2t.ro/source/Manual_de_utilizare_T6E_Panel.pdf)。另一款 T6E 名为 [Smart Control Panel S](https://avattoeg.com/product/smart-control-panel-s/)，搭载 RK3308B-S，运行 Linux。
+- MOES：据[零售商商品页面](https://expert-smart1.odoo.com/shop/tuya-4-inch-moes-4-inch-smart-screen-thermostat-control-panel-25548)介绍，有一款 4 英寸 Android 版 T6E。
 
-:::caution[留意外观相同的非 Android RK3308 Linux 面板（TPP01-Z）]
-一些零售商在同一商品页面销售外观完全相同的 4 英寸 Tuya 面板，其中使用 Rockchip RK3308 的版本配有 256 MB 内存、256 MB SPI NAND 和 Linux 5.10，通常标为 `TPP01-Z` 或 Smatek `P6EL` Linux。这些 Linux 设备无法运行 Android 应用或 Panel Assistant。仅搭载 Android 8.1 和 Rockchip PX30 的型号（`T6E`、`S6E`，以及 Sznaner `86M`、`FX` 和 `F7`，配有 1–2 GB 内存与 8 GB eMMC）兼容。
-:::
+<a id="panel-assistant-profile"></a>
 
 ## Panel Assistant 配置文件
 
-在当前仅凭共用 Android 标识符匹配 Sonoff NSPanel Pro 配置文件的版本中，如果型号或设备名称包含 `px30` 或 `rk3326`，或产品版本以 `s6_android_` 开头，T6E 或 S6E 就可能采用 Sonoff 的名称和设置。Sonoff 配置文件预期设备具有 Sonoff Zigbee 网关目录，且系统原生导航栏已隐藏。它能识别 eWeLink 启动器软件包，但没有 S6E 的继电器映射。Panel Assistant 1.1 计划提供专用的实验性 `smatek-t6e-s6e`（Smatek T6E/S6E）和 `sznaner-px30`（Sznaner 86M 4 英寸、FX 6.8 英寸、F7 7 英寸）配置文件，在运行时区分共用 `px30_evb` 标识符的设备，尚未经实机验证。[疑似 S6E 主板的刷入镜像报告](https://github.com/seaky/nspanel_pro_tools_apk/issues/196#issuecomment-2614483736)、[T6E 用户讨论](https://github.com/seaky/nspanel_pro_tools_apk/discussions/201)。
+请使用 Panel Assistant 1.1 或更高版本。它能识别这些面板，并应用以下两个实验性配置文件之一。两者均未经实机验证：
 
-对两个系列的固件分析表明，它们运行 Android 8.1（API 27，`arm64-v8a` 和 `armeabi-v7a`），仅支持 `com.android.webview`（最高 Chromium 138），并且有 `ISRG Root X1`，没有 `ISRG Root X2`。在 API 27 面板上使用现代 Home Assistant 仪表盘，需要升级 `com.android.webview`（最高 Chromium 138）或使用内置渲染器。采用 HTTPS 时需要使用证书链可追溯至 X1 的证书。S6E 固件和机主报告显示，Zigbee 无线模块接在 `/dev/ttyS5`（须先停止 `/oem/ember-host/bin/*` 与 `ty_launcher`），部分设备有接在 `twi.1` 的 CHT8305 温湿度传感器和接在 `gpio114`、`gpio115` 的继电器线路。Sznaner `86M` / `FX` / `F7` 镜像提供 `/proc/vendor/relay_{first..forth}` 继电器接口以及 `/dev/ttyS3` 上的 Zigbee。尚未在这些变体的实机上验证 Panel Assistant 安装、继电器或无线模块控制。[Zigbee 串口报告](https://github.com/seaky/nspanel_pro_tools_apk/discussions/147)、[网关目录报告](https://github.com/seaky/nspanel_pro_tools_apk/discussions/164#discussioncomment-11735301)、[S6E 继电器报告](https://github.com/seaky/nspanel_pro_tools_apk/issues/95)、[T6E 固件比较](https://github.com/seaky/nspanel_pro_tools_apk/issues/102#issuecomment-2654668918)。
+- `smatek-t6e-s6e`：Smatek T6E 和相关型号 [S6E](/zh-hans/hardware/panels/smatek/s6e/)
+- `sznaner-px30`：Sznaner 86M 4 英寸、FX 6.8 英寸和 F7 7 英寸
+
+这两个配置文件都无法控制继电器或 Zigbee 无线模块。
+
+**配置文件匹配错误：** 1.1 之前的版本可能会给 T6E 或 S6E 套用 Sonoff NSPanel Pro 的名称和设置。如果产品版本以 `s6_android_` 开头，或已安装 eWeLink 软件，1.1 版仍会出现此问题。相关报告：[更换过固件的面板，可能是 S6E](https://github.com/seaky/nspanel_pro_tools_apk/issues/196#issuecomment-2614483736)、[T6E 用户报告](https://github.com/seaky/nspanel_pro_tools_apk/discussions/201)。
+
+**WebView：** 当前的 Home Assistant 仪表盘需要比面板预装版本更新的 `com.android.webview`。该面板最高支持 Chromium 138。尚未确认能否在此面板上[更新 WebView](/zh-hans/hardware/guides/update-the-webview/)。
+
+**HTTPS：** 由于固件缺少 `ISRG Root X2`，Let's Encrypt 证书的证书链必须可追溯至 `ISRG Root X1`。[修复证书错误](/zh-hans/manage/troubleshooting/#https-and-lets-encrypt-certificate-errors)。
+
+<a id="reported-wiring"></a>
+
+## 已报告的接线情况
+
+| 部件            | S6E                             | Sznaner 86M、FX 和 F7               |
+| --------------- | ------------------------------- | ----------------------------------- |
+| Zigbee 无线模块 | `/dev/ttyS5`                    | `/dev/ttyS3`                        |
+| 继电器          | `gpio114` 和 `gpio115`（可选）  | `/proc/vendor/relay_{first..forth}` |
+| 温湿度传感器    | 接在 `twi.1` 的 CHT8305（可选） | 无记录                              |
+
+在 S6E 上，必须先停止 `/oem/ember-host/bin/*` 和 `ty_launcher`，其他软件才能使用 Zigbee 无线模块。
+
+资料来自固件分析和机主报告：[Zigbee 串口](https://github.com/seaky/nspanel_pro_tools_apk/discussions/147)、[网关目录](https://github.com/seaky/nspanel_pro_tools_apk/discussions/164#discussioncomment-11735301)、[S6E 继电器](https://github.com/seaky/nspanel_pro_tools_apk/issues/95)、[T6E 固件比较](https://github.com/seaky/nspanel_pro_tools_apk/issues/102#issuecomment-2654668918)。

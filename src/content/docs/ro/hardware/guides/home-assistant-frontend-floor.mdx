@@ -1,40 +1,41 @@
 ---
 title: Pragul minim pentru interfața modernă Home Assistant
-description: Home Assistant oferă o versiune modernă și una mai veche a tabloului de bord. Motorul de browser al panoului decide pe care o primește. Află care este pragul actual, cum s-a schimbat și ce pierzi sub acest prag.
+description: Versiunea minimă a motorului de browser care primește tabloul de bord modern Home Assistant, ce pierzi sub acest prag și cum s-a schimbat pragul.
 sidebar:
   label: Pragul interfeței moderne
   order: 2.5
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
 import FrontendFloor from '../../../../../components/FrontendFloor.astro';
 
-Home Assistant oferă tabloul de bord în două versiuni. De fiecare dată când un panou deschide Home Assistant, pagina verifică motorul de browser. Un motor care atinge sau depășește **pragul pentru interfața modernă** primește versiunea modernă. Motoarele mai vechi primesc versiunea compatibilă cu JavaScript mai vechi, cu cod suplimentar pentru compatibilitate.
-
-<FrontendFloor current />
+Verifică dacă motorul de browser al panoului atinge sau depășește **pragul pentru interfața modernă** de mai jos. Un motor mai vechi primește varianta pentru browsere vechi, o versiune mai lentă a tabloului de bord Home Assistant.
 
 Pe majoritatea panourilor, motorul este WebView de sistem din Android. Compară, așadar, versiunea sa de Chromium cu pragul. Ghidul [Actualizarea WebView de sistem](/ro/hardware/guides/update-the-webview/) arată cum verifici și cum actualizezi versiunea.
 
+<FrontendFloor current />
+
+Pragul se poate schimba la fiecare ediție Home Assistant. Pentru Chromium, pragul a crescut cu aproximativ o versiune pe lună începând cu 2026.9, așa că menține WebView la zi.
+
 <a id="what-the-legacy-build-costs"></a>
 
-## Dezavantajele versiunii mai vechi
+## Dezavantajele variantei pentru browsere vechi
 
-Dacă motorul nu este prea vechi pentru a afișa deloc tabloul de bord, un panou rămas sub prag îl va afișa în continuare. Diferența poate trece ușor neobservată.
+Un panou aflat sub prag afișează în continuare tabloul de bord, cu excepția cazului în care motorul este prea vechi pentru a-l afișa. Varianta pentru browsere vechi are următoarele dezavantaje:
 
-- **Viteză.** Versiunea mai veche este mai mare și solicită mai mult browserul. Pe un panou cu procesor lent, efectul se simte cel mai mult la prima încărcare a tabloului de bord.
-- **Testare.** Dezvoltatorii Home Assistant și majoritatea utilizatorilor folosesc versiunea modernă, astfel că problemele care apar doar în versiunea mai veche sunt descoperite mai târziu.
-- **Carduri personalizate.** Cardurile și panourile instalate prin HACS conțin cod propriu, scris pentru browsere actuale. Home Assistant nu îl convertește pentru versiunea mai veche, așa că unele nu se încarcă pe un motor vechi.
-- **Remedieri de securitate.** Remedierile de securitate Chromium sunt disponibile doar pentru versiunile sale actuale, care depășesc pragul Home Assistant. Un motor aflat sub prag nu le mai primește.
+- **Viteză.** Această variantă este mai mare și solicită mai mult procesorul panoului. Efectul se simte cel mai mult la prima încărcare a tabloului de bord.
+- **Testare.** Majoritatea utilizatorilor Home Assistant folosesc versiunea modernă, astfel că problemele care apar doar în varianta pentru browsere vechi sunt descoperite mai târziu.
+- **Carduri personalizate.** Unele carduri și panouri instalate prin HACS nu se încarcă pe un motor vechi.
+- **Remedieri de securitate.** Remedierile de securitate Chromium sunt disponibile doar pentru versiunile sale actuale, care depășesc pragul. Un motor aflat sub prag nu le mai primește.
 
-## Pragul se schimbă
-
-Home Assistant stabilește pragul pe baza versiunilor de browser aflate în uz când este construită interfața fiecărei ediții, așa că pragul se poate schimba de la o ediție la alta. Pentru Chromium, pragul a fost 109 în cea mai mare parte a anilor 2025 și 2026, până când Home Assistant 2026.9 l-a ridicat la 129. De atunci a crescut cu aproximativ o versiune pe lună. Un WebView care îndeplinește cerințele astăzi poate ajunge ulterior sub prag dacă nu este actualizat.
-
-Unul dintre obiectivele principale ale Panel Assistant este ca fiecare panou să rămână peste prag.
+<a id="floor-history"></a>
 
 ## Istoricul pragului
 
-Tabelul arată versiunea minimă a fiecărui motor care primește interfața modernă, pentru fiecare ediție Home Assistant începând cu 2025.1. Edge, Opera și Samsung Internet primesc interfața modernă dacă fie versiunea proprie atinge pragul din coloana lor, fie versiunea Chromium atinge pragul din coloana Chromium. Astfel, după o actualizare Home Assistant, ele pot trece la versiunea mai veche chiar dacă valoarea din coloana Chromium nu se schimbă. Celelalte browsere bazate pe Chromium primesc interfața modernă când versiunea lor de Chromium atinge pragul din coloana Chromium. Un iPad este identificat ca Safari pe Mac când solicită versiunea pentru desktop a site-urilor, opțiunea implicită. În rest, este identificat ca iPhone.
+Tabelul arată versiunea minimă a fiecărui motor care primește interfața modernă, pentru fiecare ediție Home Assistant începând cu 2025.1.
+
+- Edge, Opera și Samsung Internet primesc interfața modernă dacă fie versiunea proprie atinge pragul din coloana lor, fie versiunea Chromium atinge pragul din coloana Chromium.
+- Celelalte browsere bazate pe Chromium folosesc coloana Chromium.
+- Un iPad este identificat ca Safari pe Mac când solicită versiunea pentru desktop a site-urilor, opțiunea implicită. În rest, este identificat ca iPhone.
 
 <FrontendFloor />
-
-Tabelul este generat pe baza testului `isModern` din interfața fiecărei ediții. Testul se află în fișierul `hass_frontend/index.html` din versiunea pachetului `home-assistant-frontend` fixată de Home Assistant. Tabelul se actualizează automat când Home Assistant publică o ediție nouă.

@@ -6,8 +6,11 @@ model: TB-ZKP02M10GY
 screen: 10,1 pol.
 support: Por testar
 evidence: [documented]
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-A TSC Solution apresenta o TB-ZKP02M10GY na Tuya Expo como um painel de controlo de 10,1 pol. com Zigbee. A ficha indica a cor preta e versões para os mercados chinês e britânico. [Ficha do fornecedor na Tuya Expo](https://www.tuyaexpo.com/product/1133230).
+O Panel Assistant ainda não foi testado neste painel. Ainda não se sabe qual é o processador, qual é o sistema operativo nem se o painel tem **microfone** ou **altifalante**.
 
-A ficha não especifica o processador nem o sistema operativo. A relação com o [TPA10](/pt-pt/hardware/panels/tuya/tpa10/) e a compatibilidade com o Panel Assistant continuam por verificar.
+Para conhecer um painel Tuya de 10,1 pol. já testado, consulte o [TPA10](/pt-pt/hardware/panels/tuya/tpa10/). Não está confirmado se os dois usam o mesmo hardware.
+
+A TSC Solution apresenta o TB-ZKP02M10GY na [Tuya Expo](https://www.tuyaexpo.com/product/1133230) como um painel de controlo de 10,1 pol. com Zigbee. A ficha indica a cor preta e versões para os mercados chinês e britânico.

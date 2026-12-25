@@ -1,7 +1,7 @@
 ---
 title: Smatek S6E
 description: Hardwareoplysninger om Smatek S6E og varianterne S6EPro-NZ og S6PE-NZ.
-sourceCommit: 1ddd2df0491776360f321a6752a9b1bf87393b88
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 vendor: Smatek
 model: S6E
 soc: Rockchip PX30
@@ -19,18 +19,34 @@ sold_as:
 evidence: [documented]
 ---
 
-Smatek angiver, at S6E er et 4-tommers panel med Android 8.1, 2 GB RAM, 8 GB lagerplads, en Tuya Zigbee-gateway og to kablede relæer. [Produktside for Smatek S6E](https://smatek.com/product/4-inch-smart-control-panel-s6e/).
+Ingen har bekræftet, at de har installeret Panel Assistant på dette panel eller styret dets relæer med appen.
+
+[Tjek for modeller, der ligner](/da/hardware/panels/tuya/t6e/), før du køber. `TPP01-Z`-paneler (RK3308) kører Linux og kan ikke køre Panel Assistant. Se bort fra sidens kontrol af Android 8.1 for S6EPro-NZ og S6PE-NZ, som kører Android 11.
+
+[Smatek angiver, at S6E](https://smatek.com/product/4-inch-smart-control-panel-s6e/) har:
+
+- en 4-tommers skærm, Android 8.1, 2 GB RAM og 8 GB lagerplads
+- en Tuya Zigbee-gateway og to kablede relæer
+- to **mikrofoner** og en **højttaler** på 1 W. Stemmefunktionerne er ikke testet
 
 <a id="related-models"></a>
 
 ## Beslægtede modeller
 
-S6EPro-NZ er et PX30-panel med Android 11, netstrøm, Ethernet, RS485 og to relæer. [Produktside for Smatek S6EPro-NZ](https://smatek.com/product/4-inch-android-panel-s6epro-nz/).
+- [S6EPro-NZ](https://smatek.com/product/4-inch-android-panel-s6epro-nz/): PX30, Android 11, netstrøm, Ethernet, RS485 og to relæer.
+- [S6PE-NZ](https://smatek.com/product/4-inch-poe-android-wall-panel-s6pe-nz/): Android 11, strøm via Ethernet.
 
-Smatek angiver, at S6PE-NZ med Android 11 er beregnet til installationer med strøm via Ethernet. [Produktside for Smatek S6PE-NZ](https://smatek.com/product/4-inch-poe-android-wall-panel-s6pe-nz/).
+<a id="panel-assistant-profile"></a>
+
+## Panel Assistant-profil
+
+Panel Assistant 1.1 tilføjer profilen `smatek-t6e-s6e` til S6E. Den styrer ikke relæerne.
+
+Version 1.0 kan [forveksle et `px30_evb`-panel med et Sonoff-panel](/da/hardware/panels/tuya/t6e/#panel-assistant-profile). Det gør version 1.1 stadig, hvis panelets produktversion begynder med `s6_android_`.
 
 <a id="owner-reports"></a>
 
 ## Ejernes rapporter
 
-En ejer formodede, at panelet brugte et S6E-printkort, og rapporterede Android-identifikatorerne `px30_evb` og `s6_android_1.0.2` efter at have installeret et firmwareimage. En anden S6E-ejer rapporterer to relælinjer på `gpio114` og `gpio115`. Relæstyring og installation med Panel Assistant er ikke bekræftet. Se [siden om T6E-familien](/da/hardware/panels/tuya/t6e/#panel-assistant-profile) for at læse, hvordan fælles Android-identifikatorer som `px30_evb` kan få Sonoff-profilen valgt i de aktuelle udgivelser. Siden beskriver også `smatek-t6e-s6e`-profilen i Panel Assistant 1.1 og advarer om RK3308-baserede `TPP01-Z`-paneler, der ligner Android-modellerne, men kører Linux. [Rapport efter installation af firmwareimage](https://github.com/seaky/nspanel_pro_tools_apk/issues/196#issuecomment-2614483736), [relærapport](https://github.com/seaky/nspanel_pro_tools_apk/issues/95).
+- En ejer, der formodede, at panelet brugte et S6E-printkort, [rapporterede `px30_evb` og `s6_android_1.0.2`](https://github.com/seaky/nspanel_pro_tools_apk/issues/196#issuecomment-2614483736) efter at have installeret et firmwareimage.
+- En S6E-ejer [rapporterede relælinjer](https://github.com/seaky/nspanel_pro_tools_apk/issues/95) på `gpio114` og `gpio115`.

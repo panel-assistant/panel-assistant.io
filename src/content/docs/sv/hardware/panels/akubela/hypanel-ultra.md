@@ -11,8 +11,16 @@ sold_as:
     name: PH81
     note: Modellfamiljen HyPanel Ultra
 evidence: [documented]
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-HyPanel Ultra (PH81) kör Android 12. Pekskärmen är 10,36 tum och har upplösningen 2000 × 1200. Både PH81-ST och PH81-PoE-ST har Ethernet och RS485. PoE-versionen kan strömförsörjas via Ethernet och har två potentialfria utgångar. PH81-ST har sex potentialfria utgångar. [Produktsida för Akubela HyPanel Ultra](https://www.akubela.com/products/hypanel-ultra), [specifikationer](https://www.akubela.com/parameter?id=ph81-param).
+Det är inte bekräftat att Panel Assistant går att installera eller fungerar på HyPanel Ultra (PH81).
 
-Akubela beskriver hur APK-filer från tredje part installeras via panelens webbportal med firmware 281.1.31.18 eller senare. Installation och integration av Panel Assistant har ännu inte verifierats. [Akubelas guide för installation av APK-filer](https://knowledge.akuvox.com/docs/install-third-party-app-on-akubela-panels).
+Akubelas [guide för installation av Android-appar från tredje part (APK-filer)](https://knowledge.akuvox.com/docs/install-third-party-app-on-akubela-panels) beskriver hur du använder panelens webbportal. Det kräver firmware 281.1.31.18 eller senare.
+
+Panelen har Android 12, en pekskärm på 10,36 tum med upplösningen 2000 × 1200, Ethernet och RS485.
+
+- **PH81-ST:** sex potentialfria utgångar.
+- **PH81-PoE-ST:** två potentialfria utgångar och möjlighet till strömförsörjning via Ethernet-kabeln.
+
+Källor: [produktsida](https://www.akubela.com/products/hypanel-ultra), [specifikationer](https://www.akubela.com/parameter?id=ph81-param).

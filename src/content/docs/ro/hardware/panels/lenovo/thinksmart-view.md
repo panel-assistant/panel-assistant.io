@@ -1,22 +1,22 @@
 ---
 title: Lenovo ThinkSmart View
-description: Un proprietar descrie cum funcționează tabloul de bord și ce a testat pe Lenovo ThinkSmart View cu LineageOS 15.1 (Android 8.1).
+description: Ce funcționează, potrivit unui proprietar, pe un Lenovo ThinkSmart View cu LineageOS 15.1 (Android 8.1) și ce componente hardware are panoul.
 vendor: Lenovo
 model: ThinkSmart View
 soc: Qualcomm Snapdragon 624 / APQ8053
 screen: 8,0 inchi 1280×800
-root: Fără root pe firmware-ul Lenovo din fabrică (ediția Teams sau Zoom); LineageOS 15.1 userdebug instalat de proprietar oferă root și ADB prin rețea
-webview_ships_with: 'AOSP System WebView învechit pe LineageOS 15.1 (Android 8.1)'
-webview_can_reach: 'Limită Chromium 138 pe Android 8.1 (com.android.webview, numai armeabi-v7a pe 32 de biți)'
-requires_custom_os: true
 android: '8.1'
-support: Community-tested
+support: Testat de comunitate
+root: Fără root pe firmware-ul Lenovo din fabrică (ediția Teams sau Zoom). LineageOS 15.1 userdebug instalat de proprietar oferă root și ADB prin rețea
+webview_ships_with: 'AOSP System WebView învechit pe LineageOS 15.1 (Android 8.1)'
+webview_can_reach: 'Cel mult Chromium 138 pe Android 8.1 (com.android.webview, numai armeabi-v7a pe 32 de biți)'
 sold_as:
   - brand: Lenovo
     name: 'ThinkSmart View for Zoom'
   - brand: Lenovo
     name: 'ThinkSmart View for Microsoft Teams'
 evidence: []
+requires_custom_os: true
 ownerReports:
   - schemaVersion: 1
     id: android-130-generic
@@ -48,7 +48,7 @@ ownerReports:
         outcome: fails
         notes: Cu profilul Generic, tabloul de bord rămânea vizibil iluminat chiar și la luminozitate zero. Acest firmware nu oferă un control al iluminării de fundal care să stingă ecranul.
     limitations:
-      - Panoul rulează o imagine LineageOS 15.1 (Android 8.1) din comunitate, cu acces root, în locul firmware-ului Lenovo. Deblocarea panoului și rescrierea firmware-ului nu intră în sfera Panel Assistant.
+      - Panoul rulează o imagine LineageOS 15.1 (Android 8.1) din comunitate, cu acces root, în locul firmware-ului Lenovo. Panel Assistant nu oferă instrucțiuni pentru deblocarea panoului sau rescrierea firmware-ului.
   - schemaVersion: 1
     id: android-130-community-profile
     source: https://github.com/panel-assistant/android/issues/130#issuecomment-5606586655
@@ -80,39 +80,49 @@ ownerReports:
         notes: Android raportează un senzor de proximitate. Proprietarul nu a raportat dacă senzorul răspunde.
       - behavior: microphone
         outcome: untested
-        notes: Funcționarea nu a fost confirmată pe acest firmware. Profilul lasă microfonul dezactivat.
+        notes: Funcționarea nu a fost confirmată pe acest firmware. Profilul nu declară niciun microfon, așa că, începând cu versiunea 1.0, aplicația panoului oferă asistentul vocal numai dacă Android raportează un microfon încorporat. Înainte de a începe să asculte, aplicația verifică dacă microfonul captează sunet.
     limitations:
-      - Rezultatele provin de la un singur panou și un singur build de firmware. Profilul trebuie importat și nu este selectat automat.
+      - Rezultatele provin de la panoul unui singur proprietar, cu un singur build de firmware. Profilul trebuie importat și nu este selectat automat.
       - Nu seta un cod PIN, un model de deblocare sau o parolă pe panou. Pe un panou securizat, comanda de stingere reduce luminozitatea fără să treacă panoul în repaus.
-sourceCommit: 161663cc1017c4c51696b7e49bd7749771910b78
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-ThinkSmart View a fost vândut în ediții pentru Microsoft Teams și Zoom. Edițiile au același hardware, iar aplicația de conferințe diferă. Această pagină se aplică ambelor ediții. Un proprietar a raportat că tabloul de bord funcționa pe un ThinkSmart View pe care LineageOS 15.1 (Android 8.1) înlocuise firmware-ul original. Pentru stingerea ecranului și trezire trebuie să imporți [profilul comunității](/ro/reference/profiles/community/lenovo-thinksmart-view/). Pagina profilului descrie pașii de activare și prezintă toate dovezile. Rapoartele proprietarilor prezintă separat rezultatele pentru fiecare comandă și senzor. Rezultatele provin din utilizarea panoului de către proprietar. Ele nu confirmă comportamentul pe firmware-ul Lenovo și nu provin din teste de laborator.
+Înainte de a putea folosi Panel Assistant, trebuie să înlocuiești software-ul Lenovo cu LineageOS 15.1 (Android 8.1). Firmware-ul din fabrică nu este acceptat în niciuna dintre ediții, Teams sau Zoom. Panel Assistant nu oferă instrucțiuni pentru deblocarea panoului sau rescrierea firmware-ului.
+
+[Un proprietar raportează](https://github.com/panel-assistant/android/issues/130) că funcțiile de bază ale tabloului de bord funcționează pe LineageOS 15.1.
+
+1. Nu seta un cod PIN, un model de deblocare sau o parolă. Dacă setezi oricare dintre acestea, panoul doar reduce luminozitatea când ar trebui să stingă ecranul.
+2. Acordă aplicației panoului [permisiunea **Modificarea setărilor de sistem**](/ro/home-assistant/repairs/#panel-permissions) ca să poată reduce luminozitatea ecranului.
+3. [Importă și activează profilul comunității](/ro/reference/profiles/community/lenovo-thinksmart-view/#first-activation) ca să poți stinge complet ecranul. Dacă doar reduci luminozitatea la zero, ecranul rămâne aprins.
+4. Dezactivează sau activează **Ecran** din Home Assistant. Atingerea ecranului nu trezește panoul, dar oricare dintre cele două butoane de volum îl trezește.
+
+<a id="community-profile-version"></a>
+
+## Versiunea profilului comunității
+
+Profilul comunității este la revizia `0.4.1`. Necesită versiunea 1.1.0-rc1 sau mai nouă a aplicației panoului. Se potrivește numai cu buildurile LineageOS care raportează `ro.lineage.device=starfire`.
+
+Pentru a-ți verifica buildul, rulează `adb shell getprop ro.lineage.device`.
+
+Revizia anterioară `0.3.0` nu verifică dacă panoul rulează LineageOS. Dacă ai importat-o, rămâne activă după actualizarea aplicației până când imporți și activezi fișierul mai nou.
 
 <a id="stock-firmware-limits"></a>
 
 ## Limitele firmware-ului din fabrică
 
-Firmware-ul Lenovo ThinkSmart View din fabrică este blocat pe clientul său de conferințe dedicat (Microsoft Teams în ediția Teams sau Zoom în ediția Zoom) și nu expune o cale normală de instalare Android. Firmware-ul din fabrică nu este acceptat în niciuna dintre ediții. Panel Assistant nu oferă instrucțiuni pentru deblocarea bootloaderului, rescrierea firmware-ului sau instalarea unui sistem de operare personalizat. Revizia de profil `0.4.0` (pentru aplicația panoului 1.1.0+) adaugă condiția `ro.lineage.device=starfire`, astfel că firmware-ul Lenovo din fabrică nu i se potrivește niciodată (profilul provizoriu `0.3.0` din `main`, indicat prin link, verifică modelul și dispozitivul fără această condiție LineageOS).
+Firmware-ul din fabrică permite doar utilizarea aplicației de conferințe dedicate (Microsoft Teams în ediția Teams sau Zoom în ediția Zoom). Nu oferă nicio metodă obișnuită de instalare a aplicațiilor Android.
 
-<a id="models-and-board-identity"></a>
+<a id="hardware-details"></a>
 
-## Modele și identitatea plăcii
+## Detalii hardware
 
-- **Denumiri comerciale și ID de model:** Lenovo ThinkSmart View (`CD-18781Y`, vândut în ediții Microsoft Teams și Zoom).
-- **Identitatea plăcii LineageOS:** `ro.product.model=Lenovo StarView`, `ro.product.device=starfire`, `ro.lineage.device=starfire`.
-- **Firmware comunitar analizat:** `lenovo-thinksmart-view-lineage-15.1-20240531` (`OPM7.181205.001`, `lineage_starfire-userdebug`).
+Aceste detalii provin din rapoartele de mai sus ale proprietarului și din analiza imaginii LineageOS `lenovo-thinksmart-view-lineage-15.1-20240531`. Tot ce nu este indicat ca funcțional în aceste rapoarte rămâne neverificat.
 
-<a id="owner-provisioned-tier-hardware-reference"></a>
-
-## Referință hardware pentru dispozitive pregătite de proprietar
-
-Detaliile hardware de mai jos provin din analiza statică a imaginii comunitare LineageOS 15.1, alături de raportul unicului proprietar de mai sus; elementele nemarcate ca funcționale în rapoarte nu au fost verificate pe hardware real.
-
-- **SoC și ABI:** Qualcomm Snapdragon 624 / APQ8053 (`msm8953`), Android 8.1.0 (API 27, SELinux permisiv), **numai spațiu utilizator `armeabi-v7a` pe 32 de biți** (`ro.product.cpu.abilist=armeabi-v7a`; `abilist64` este gol). Binarele pe 64 de biți (`arm64-v8a`) nu pot rula.
-- **Limita mediului WebView:** Configurația cadrului Android 8.1 permite numai `com.android.webview` (`com.google.android.webview` este respins de lista de permisiuni a sistemului), cu limita Chromium 138 pe API 27.
-- **Ecran, iluminare de fundal și stingere:** Ecran tactil capacitiv Goodix (`gt9xx-i2c@14`), 8,0 inchi, 1280×800 (`ro.sf.lcd_density=260`). Luminozitatea folosește `Settings.System.screen_brightness` standard (`0`–`255`) cu permisiunea **Modificarea setărilor de sistem**. Deoarece ecranul rămâne vizibil iluminat la luminozitate zero în Android, stingerea reală folosește `KEYCODE_SLEEP` prin metoda `keyevent` a profilului comunității; atingerea nu îl trezește local, dar un buton fizic de volum îl trezește. Nu setați PIN, model sau parolă pentru ecranul de blocare.
-- **Senzori:** Senzorii de lumină ambientală, proximitate și IMU sunt expuși prin Android `SensorManager` (`sensors.qcom` și `/sys/devices/iio:device*`), deși citirile reale nu au fost caracterizate în rapoartele proprietarilor.
-- **Butoane, cameră și audio:** Butoanele fizice sunt mapate prin configurații standard de taste (`VOLUME_UP`, `HOMEPAGE`, `POWER`, `VOLUME_DOWN`); cameră frontală de 5 MP cu obturator fizic glisant prin Android `Camera2`; matrice cu două microfoane cu un comutator hardware de dezactivare și difuzor de 10 W prin API-urile audio Android standard (captura camerei și a microfonului rămâne neverificată în versiunea comunitară).
-- **Temperatură și depanare:** Zone termice Linux standard la `/sys/class/thermal/thermal_zone*/temp` (miimi de grad C); LineageOS 15.1 include ADB prin rețea (`service.adb.tcp.port=5555`) când proprietarul îl activează în Opțiuni pentru dezvoltatori.
-- **Indisponibile:** Instalare pe sistemul din fabrică, execuție pe 64 de biți (`arm64-v8a`), relee integrate și radio Zigbee sau Thread.
+- **Model:** `CD-18781Y`. Edițiile Teams și Zoom au același hardware.
+- **Procesor:** Qualcomm Snapdragon 624 / APQ8053 (`msm8953`). Rulează numai aplicații `armeabi-v7a` pe 32 de biți.
+- **WebView:** Android 8.1 (API 27) acceptă numai `com.android.webview`, până la Chromium 138 inclusiv.
+- **Ecran:** Ecran tactil capacitiv de 8,0 inchi, 1280×800. Profilul îl stinge cu `KEYCODE_SLEEP`.
+- **Senzori:** Lumină ambientală, proximitate și mișcarea panoului în sine. Niciun raport al proprietarilor nu confirmă citirile în timp real.
+- **Cameră:** Cameră frontală de 5 MP cu obturator glisant.
+- **Audio:** Două microfoane cu un comutator fizic pentru dezactivarea lor și un difuzor de 10 W. Niciun raport al proprietarilor nu confirmă funcționarea camerei sau a microfoanelor.
+- **Indisponibile:** Relee integrate, module radio Zigbee sau Thread.

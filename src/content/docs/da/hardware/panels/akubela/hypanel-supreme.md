@@ -11,8 +11,18 @@ sold_as:
     name: PHX1
     note: Modelserien HyPanel Supreme
 evidence: [documented]
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-HyPanel Supreme (PHX1) kører Android 12. Ifølge Akubela har PHX1-ST en berøringsskærm på 12,35 tommer med en opløsning på 2560 × 1600, et kamera på 5 MP med en afskærmning, der kan dække objektivet, Ethernet, RS485 og seks potentialfrie udgange. [Produktside for Akubela HyPanel Supreme](https://www.akubela.com/products/hypanel-supreme), [specifikationer](https://www.akubela.com/parameter?id=phx1-param).
+Panel Assistant er ikke testet på dette panel. Akubelas vejledning beskriver, hvordan du [installerer andre apps (APK-filer)](https://knowledge.akuvox.com/docs/install-third-party-app-on-akubela-panels) via panelets webportal. Det kræver firmware 1001.1.31.37 eller nyere.
 
-Akubela beskriver, hvordan man installerer APK-filer fra tredjeparter via panelets webportal med firmware 1001.1.31.37 eller nyere. Installation og integration af Panel Assistant er endnu ikke verificeret. [Akubelas vejledning til installation af APK-filer](https://knowledge.akuvox.com/docs/install-third-party-app-on-akubela-panels).
+Panelet kører Android 12. Akubela angiver følgende for PHX1-ST:
+
+- Berøringsskærm på 12,35 tommer med en opløsning på 2560 × 1600
+- Kamera på 5 MP med privatlivslukker
+- To **mikrofoner** og to **højttalere**. Stemmefunktioner er ikke testet
+- Ethernet, RS485 og seks potentialfrie kontaktudgange
+
+Se [databladet (PDF)](https://shop.cie-group.com/files/HyPanel-Supreme-PHX1-ST.pdf) for oplysninger om mål, montering, strømforsyning og udgangenes mærkeværdier.
+
+Andre kilder: [produktside](https://www.akubela.com/products/hypanel-supreme), [specifikationer](https://www.akubela.com/parameter?id=phx1-param).

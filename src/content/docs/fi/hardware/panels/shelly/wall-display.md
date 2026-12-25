@@ -7,52 +7,47 @@ soc: MT6580
 android: '7.0'
 screen: 4 tuumaa, 480 × 480
 support: Selvityksessä
-root: Ei selvitetty. OTA-paketti ilmoittaa pohjaksi userdebug-koontiversion. Root-oikeuksia ei ole varmennettu.
+root: Ei selvitetty. Pohjana on userdebug-koontiversio. Root-oikeuksia ei ole varmennettu.
 webview_ships_with: 'Tehdasversiota ei ole selvitetty'
-webview_can_reach: 'Chromium 119.0.6045.194 Shellyn virallisella WebView-ZIP-paketilla. Android 7:n ylin pääversio.'
-released: '2023-09 (arvio)'
+webview_can_reach: 'Chromium 119.0.6045.194 Shellyn virallisella WebView-ZIP-paketilla. Uusin Android 7:n tukema Chromium-pääversio.'
+released: '2023-09 (est.)'
 evidence: [firmware, documented]
 sidebar:
   label: Wall Display (alkuperäinen)
   order: 1
-sourceCommit: e0363f58e1f5d1e1ef290e2bc3b240e3a89b015c
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-:::note
-**Vain selvitystietoa. Yhtään tämän mallin laitetta ei ole testattu.** Katso [Wall Display -malliston sivulta](/fi/hardware/panels/shelly/) tietolähteet, laiteohjelmiston OTA-päivitystapa, käyttöoikeudet ja koko mallistoa koskevat tietoturvahuomiot.
-:::
+**Panel Assistantia ei voi asentaa tähän malliin.** Sen Android 7.0 alittaa vähimmäisvaatimuksen, joka on Android 8.0. Jos laiteohjelmiston versio on 2.3.0 tai uudempi, voit silti käyttää Shellyn [sisäänrakennettua Home Assistant -selainta](/fi/hardware/panels/shelly/#home-assistant-dashboards-on-the-vendor-firmware).
 
-:::caution
-**Laitteessa toimitetaan Android 7.0**, joka alittaa Panel Assistantin vaatiman Androidin vähimmäisversion.
-:::
-
-Alkuperäinen Wall Display, jonka laiteohjelmiston koodinimi on **Stargate**, on [Shelly Wall Display -malliston](/fi/hardware/panels/shelly/) perustason malli. Se on neljän tuuman 480×480-paneeli, jossa on MediaTek MT6580 ja Android 7. Se käyttää samaa vanhempaa **WallDisplay**-OTA-haaraa (armeabi-v7a) kuin [X2](/fi/hardware/panels/shelly/wall-display-x2/).
+Yhtään tämän mallin laitetta ei ole testattu. Laiteohjelmisto ja päivitykset löytyvät [Wall Display -malliston sivulta](/fi/hardware/panels/shelly/).
 
 <a id="initial-debugging-access"></a>
 
 ## Virheenkorjausyhteyden käyttöönotto
 
-**Verkko-ADB:n käyttö TCP-portissa 5555 ilman tietokonetta: ei osoitettu tällä mallilla.** USB-virheenkorjauksen käyttöönottoa ja valmistajan valikon avaamista ei myöskään ole varmennettu tällä mallilla. [X2i:n menettely](/fi/hardware/panels/shelly/wall-display-x2i/#unlocking-developer-mode) on varmennettu vain X2i:llä. Yhteinen laiteohjelmisto ei osoita sen toimivan tässä mallissa. Pyydä Shellyltä oman mallisi ja laiteohjelmistoversiosi ohjeet. Virheenkorjausyhteyskään ei mahdollista asennusta. Android 7.0 alittaa Panel Assistantin vähimmäisvaatimuksen, joten paneelisovellusta ei voi asentaa tähän malliin millään asennustavalla.
+Tälle mallille ei ole varmennettu tapaa ottaa USB-virheenkorjausta käyttöön. Myöskään verkko-ADB:n käyttöä TCP-portissa 5555 ilman tietokonetta ei ole varmennettu.
 
-<a id="also-sold-as"></a>
+[X2i:n menettely](/fi/hardware/panels/shelly/wall-display-x2i/#unlocking-developer-mode) on varmennettu vain X2i:llä. Yhteinen laiteohjelmisto ei osoita sen toimivan tässä mallissa. Pyydä Shellyltä oman mallisi ja laiteohjelmistoversiosi ohjeet.
 
-## Muita myyntinimiä
+<a id="specification"></a>
 
-Shelly Wall Display, SAWD-0A1XX10EU1, laiteohjelmiston koodinimi Stargate, laitetunnus k400_mt6580_32_n.
+## Tekniset tiedot
 
-|                  |                                                                                                                                                                                                                                                                                                              |
-| ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Järjestelmäpiiri | MediaTek **MT6580**                                                                                                                                                                                                                                                                                          |
-| Näyttö           | **480×480**, neliö, 4 tuumaa                                                                                                                                                                                                                                                                                 |
-| Android          | 7.0                                                                                                                                                                                                                                                                                                          |
-| ABI              | armeabi-v7a                                                                                                                                                                                                                                                                                                  |
-| Anturit          | Lämpötila, kosteus ja ympäristön valo on dokumentoitu. Saatavuutta Androidin rajapinnan kautta ei ole varmennettu.                                                                                                                                                                                           |
-| Rele             | 1 lähtö                                                                                                                                                                                                                                                                                                      |
-| WebView          | Ei tavallisessa OTA-paketissa. Shelly julkaisee erillisen ZIP-paketin, joka asentaa paketin `com.google.android.webview` version **119.0.6045.194**.                                                                                                                                                         |
-| Root-oikeudet    | Tämän mallin tilannetta ei ole selvitetty. OTA-paketti ilmoittaa pohjaksi `userdebug`-koontiversion (`alps/full_k400_mt6580_32_n/...:7.0/.../userdebug/test-keys`). `adb root` saattaa toimia, **jos** adb-yhteyden saa muodostettua. Tätä ei ole varmennettu laitteella.                                    |
-| Julkaistu        | Noin syyskuussa 2023 (arvio). Shelly esitteli Wall Displayn ensimmäisen kerran IFA-messuilla Berliinissä syyskuussa 2023 ([Maison et Objet Domotiquen artikkeli Shellyn IFA 2023 -mallistosta](https://www.maison-et-domotique.com/en/157856-shelly-11-new-products-in-wi-fi-bluetooth-and-zwave-ifa2023/)). |
-
-[Wall Display -malliston sivulla](/fi/hardware/panels/shelly/) kuvataan tarkemmin käyttöoikeuksia koskevat perustelut, `WallDisplay`-haaran OTA-päivitysten päätepisteet ja laiteohjelmistoversioiden historia.
+|                                |                                                                                                                                                                                                                                                     |
+| ------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Malli                          | SAWD-0A1XX10EU1                                                                                                                                                                                                                                     |
+| Laiteohjelmisto                | Koodinimi **Stargate**, laitetunnus `k400_mt6580_32_n`, sama vanhempi **WallDisplay**-OTA-haara kuin [X2:ssa](/fi/hardware/panels/shelly/wall-display-x2/)                                                                                          |
+| Järjestelmäpiiri               | MediaTek **MT6580**                                                                                                                                                                                                                                 |
+| Näyttö                         | **480×480, neliö**, 4 tuumaa                                                                                                                                                                                                                        |
+| Android                        | 7.0                                                                                                                                                                                                                                                 |
+| ABI                            | armeabi-v7a                                                                                                                                                                                                                                         |
+| Ääni                           | Ei ole selvitetty, onko laitteessa **mikrofoni** tai **kaiutin**                                                                                                                                                                                    |
+| Anturit                        | Lämpötila, kosteus ja ympäristön valo on dokumentoitu. Saatavuutta Androidin rajapinnan kautta ei ole varmennettu.                                                                                                                                  |
+| Rele                           | 1 lähtö                                                                                                                                                                                                                                             |
+| WebView (selainmoottori)       | Ei tavallisessa OTA-paketissa. [Shellyn erillinen ZIP-paketti](/fi/hardware/panels/shelly/#webview) asentaa paketin `com.google.android.webview` version **119.0.6045.194**, joka on Android 7:n uusin.                                             |
+| Root-oikeudet (täysi hallinta) | Ei selvitetty. OTA-paketti ilmoittaa pohjaksi `userdebug`-koontiversion (`alps/full_k400_mt6580_32_n/...:7.0/.../userdebug/test-keys`). `adb root` saattaa siksi toimia, **jos** adb-yhteyden saa muodostettua. Tätä ei ole varmennettu laitteella. |
+| Julkaistu                      | Syyskuussa 2023 (arvio). Esiteltiin ensimmäisen kerran samassa kuussa IFA-messuilla Berliinissä ([Maison et Objet Domotique](https://www.maison-et-domotique.com/en/157856-shelly-11-new-products-in-wi-fi-bluetooth-and-zwave-ifa2023/)).          |
 
 <a id="source"></a>
 

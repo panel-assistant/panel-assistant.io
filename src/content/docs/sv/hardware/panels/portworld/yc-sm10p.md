@@ -1,16 +1,16 @@
 ---
 title: Portworld YC-SM10P
-description: Ägarrapporter om kompatibilitet med kontrollpanelen och avgränsade testresultat för Portworld YC-SM10P.
+description: Ägarrapporter om kompatibilitet och specifikationer för Portworld YC-SM10P.
 vendor: Portworld
 model: YC-SM10P
-soc: Rockchip RK3566; RK3576 on the 2026 Android 14 version
+soc: Rockchip RK3566; RK3576 i 2026 års version med Android 14
 android: '11'
-screen: 10.1 in, 1280 × 800
+screen: 10,1 tum, 1280 × 800
 sold_as:
   - brand: Sunworld
     name: 'YC-SM10P'
     note: 'Vissa säljare listar panelen under namnet Sunworld'
-support: Community-tested
+support: Testad av gemenskapen
 evidence: []
 ownerReports:
   - schemaVersion: 1
@@ -82,15 +82,19 @@ ownerReports:
     limitations:
       - Den aktiva profilen från gemenskapen var version 0.1.1. Den exakta revisionshashen är okänd.
       - Direkt användning av su fungerade. Det fastställdes inte om hjälpprocessen kunde göras beständig.
-      - En tidigare rapport anger att kontrollpanelen fungerade med Generic. Det kontrollerades inte på nytt med profilen från gemenskapen i den här rapporten.
+      - En tidigare rapport anger att kontrollpanelen fungerade med Generic. Det bekräftades inte separat med den här profilen i den här rapporten.
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-En ägare rapporterade att kontrollpanelen i grunden fungerade med profilen Generic. Ägarrapporterna redovisar resultat för enskilda styrfunktioner och sensorer. Uppgifterna kommer från ägarens tester, utan laboratorieundersökning eller belägg för att andra firmwareversioner fungerar på samma sätt.
+En ägare rapporterar att kontrollpanelen i grunden fungerar med profilen Generic på versionen med RK3566 och Android 11. Rapporterna ovan redovisar separata resultat för enskilda styrfunktioner och sensorer. Vi har inte gjort testerna själva och rapporterna täcker inte alla firmwareversioner.
 
 <a id="published-specifications"></a>
 
 ## Publicerade specifikationer
 
-I annonser på AliExpress anges en skärm på 10,1 tum med upplösningen 1280 × 800. Två versioner säljs under samma modellnamn. En annons beskriver Rockchip RK3566 med Android 11. Det är den version ägarrapporterna gäller. En annan annons beskriver en version från 2026 med RK3576, Android 14, 4 GB RAM, IPS-skärm samt RJ45, RS485 och USB Type-C. I en tredje annons säljs panelen som Sunworld YC-SM10P.
+Två versioner säljs under samma modellnamn. Kontrollera därför vilket chip (RK3566 eller RK3576) och vilken Android-version panelen har innan du köper den. Säljarna anger en skärm på 10,1 tum med upplösningen 1280 × 800.
 
-Specifikationerna kommer från säljarannonser som lästes i november 2026. De bygger på säljarnas uppgifter, utan egna mätningar. Fältet för varumärke i en annons anger inte vem säljaren är. Se [annonsen för RK3566](https://www.aliexpress.com/item/1005011952795896.html), [annonsen för RK3576](https://www.aliexpress.com/item/1005012371267912.html) och [annonsen med namnet Sunworld](https://www.aliexpress.com/item/1005012467458518.html).
+- **[Annons för RK3566](https://www.aliexpress.com/item/1005011952795896.html):** Android 11, den version som ägarrapporterna gäller.
+- **[Annons för RK3576](https://www.aliexpress.com/item/1005012371267912.html):** en version från 2026 med Android 14, 4 GB RAM, IPS-skärm, RJ45, RS485 och USB Type-C.
+
+Panelen säljs även som [Sunworld YC-SM10P](https://www.aliexpress.com/item/1005012467458518.html). Detta är uppgifter från säljarna som vi läste i november 2026, inte mätresultat.

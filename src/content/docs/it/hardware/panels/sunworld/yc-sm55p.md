@@ -1,11 +1,11 @@
 ---
 title: Sunworld YC-SM55P
-description: Compatibilità con la plancia segnalata da un proprietario e risultati di prove circoscritte per il Sunworld YC-SM55P.
+description: Collega un Sunworld YC-SM55P a Panel Assistant e scopri cosa funziona secondo un proprietario.
 vendor: Sunworld
 model: YC-SM55P
 android: '14'
-screen: 5.5 in, 1280 × 720
-support: Community-tested
+screen: 5,5 pollici, 1280 × 720
+support: Testato dalla community
 evidence: []
 ownerReports:
   - schemaVersion: 1
@@ -30,7 +30,7 @@ ownerReports:
     results:
       - behavior: dashboard
         outcome: works
-        notes: Il proprietario ha riferito che la plancia funzionava come dispositivo Generic. Il renderer integrato ha segnalato che il rendering era riuscito. L'interazione tramite tocco non è stata confermata separatamente.
+        notes: Il proprietario ha riferito che la plancia funzionava con il profilo Generic. Il renderer integrato ha restituito lo stato «rendered». L'interazione tramite tocco non è stata confermata separatamente.
       - behavior: proximity
         outcome: not-fitted
         notes: Il proprietario ha confermato l'assenza dell'hardware per il rilevamento di prossimità.
@@ -41,17 +41,39 @@ ownerReports:
       - Il resoconto riguarda Generic. La successiva pubblicazione di un profilo della community non ne dimostra l'attivazione né il supporto dell'hardware.
       - Venduto come Sunworld YC-SM55P con scheda Portworld P76S01. Il valore grezzo del modello Android è rk3576s_u.
       - Il proprietario ha confermato che non era installata alcuna telecamera. Le sole dichiarazioni del firmware non provano la presenza fisica dell'hardware.
-sourceCommit: d4bc441d28602654b5d4238abf58e5892392d3e6
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-Un proprietario ha segnalato una compatibilità di base con la plancia usando il profilo Generic. Di seguito sono riportati separatamente i risultati dei singoli controlli e sensori. Questi riscontri non derivano da una verifica al banco e non attestano la compatibilità per tutte le versioni del firmware.
+<a id="initial-debugging-access"></a>
 
 ## Accesso iniziale al debug
 
-Nella build esaminata (`P76S01-A14-55P-MIPI-720x1280-20260722-V0.02`), il pannello viene fornito con Android 14 di serie (`Launcher3QuickStep` e Impostazioni standard, senza vincoli di modalità kiosk imposti dal produttore). **Il debug USB e ADB di rete sulla porta TCP 5555 sono entrambi attivi di fabbrica.** Collega il pannello al Wi-Fi o a Ethernet, leggi il suo indirizzo IP nelle Impostazioni e indica `<ip>:5555` a Panel Assistant, oppure collega un cavo USB dati e usa il [programma di installazione USB](/it/install/install-over-usb/). È disponibile anche la procedura standard di Android 14. Apri **Impostazioni → Informazioni sul tablet → Numero build**, tocca sette volte il numero di build e apri **Sistema → Opzioni sviluppatore**.
+1. Collega il pannello al Wi-Fi o a Ethernet e leggi il suo indirizzo IP nelle Impostazioni.
+2. In Panel Assistant, scegli **Aggiungi un pannello sulla tua rete** e inserisci l'indirizzo senza specificare la porta. Panel Assistant prova automaticamente la porta 5555.
 
-I venditori offrono anche varianti con Android 11 o 13 che non sono state verificate tramite analisi del firmware. Prima di ordinare, verifica quale versione di Android stai acquistando. Se il pannello si blocca, consulta [Recuperare un pannello bloccato](/it/hardware/guides/rescue-a-stuck-panel/).
+In alternativa, usa un cavo USB per il trasferimento dati e il [programma di installazione USB](/it/install/install-over-usb/). La posizione della porta USB sulla scocca non è documentata qui.
 
-## Specifiche pubblicate
+La build esaminata usa Android 14: `P76S01-A14-55P-MIPI-720x1280-20260722-V0.02`. Il debug USB e ADB di rete sulla porta TCP 5555 sono entrambi attivi di fabbrica.
 
-Un'inserzione su AliExpress che indica Sunworld come marca descrive uno schermo IPS da 5.5 pollici con risoluzione di 1280 × 720, due microfoni, un altoparlante da 1 W e nessuna telecamera. Indica inoltre una connessione RJ45 e un'alimentazione a 12 V DC o via Ethernet. Il titolo cita anche RS485. I venditori propongono il pannello con Android 11 o 13. Il resoconto del proprietario qui sopra riguarda un'unità con Android 14. Questi dati si limitano a quanto dichiarato dal venditore nell'[inserzione](https://www.aliexpress.com/item/1005012430488902.html), consultata a novembre 2026. Per queste specifiche non sono riportate misurazioni.
+Se il debug è disattivato sul tuo pannello, tocca sette volte **Impostazioni → Informazioni sul tablet → Numero build**. Poi apri **Sistema → Opzioni sviluppatore** e [attiva il debug](/it/install/prepare-a-panel/#1-developer-options-and-debugging-are-on).
+
+Se il pannello si blocca, consulta [Recuperare un pannello bloccato](/it/hardware/guides/rescue-a-stuck-panel/).
+
+<a id="what-works"></a>
+
+## Cosa funziona
+
+Un proprietario ha riferito che la plancia funzionava su Android 14 con il profilo Generic. I controlli e i sensori sono elencati nel resoconto del proprietario qui sopra. Con altre versioni del firmware i risultati potrebbero essere diversi.
+
+<a id="before-you-buy"></a>
+
+## Prima dell'acquisto
+
+Chiedi al venditore quale versione di Android riceverai. Alcune inserzioni propongono Android 11 o 13, versioni che non sono state verificate.
+
+[Un'inserzione su AliExpress](https://www.aliexpress.com/item/1005012430488902.html), consultata a novembre 2026, dichiara:
+
+- schermo IPS, nessuna telecamera
+- due microfoni, altoparlante da 1 W
+- presa di rete RJ45, con RS485 menzionato solo nel titolo
+- alimentazione a 12 V DC o via Ethernet

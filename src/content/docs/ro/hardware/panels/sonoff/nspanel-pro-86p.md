@@ -7,48 +7,60 @@ soc: Rockchip PX30
 android: '8.1'
 screen: 4 inchi, 480 × 480, doar portret
 support: Suport complet
-root: userdebug, fără parolă ADB. Comanda su permite stingerea iluminării de fundal
+root: userdebug, fără parolă adb. Comanda su permite stingerea iluminării de fundal
 webview_ships_with: 'Chromium 107 pe firmware 1.5.0 și 3.5.1, respectiv 131 pe 4.0.12'
 webview_can_reach: 'Chromium 138, instalat manual și verificat pe firmware userdebug deschis. Este versiunea majoră maximă pentru Android 8/9'
-released: '2022-09 (estimativ)'
+released: '2022-09 (est.)'
 evidence: [bench, open, firmware, documented, owners]
 sidebar:
   label: NSPanel Pro 86P
   order: 1
-sourceCommit: e0363f58e1f5d1e1ef290e2bc3b240e3a89b015c
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-**86P** este varianta pătrată din gama [Sonoff NSPanel Pro](/ro/hardware/panels/sonoff/), denumită după doza de perete europeană de 86 mm. Pagina descrie specificațiile modelului și diferențele față de [120P](/ro/hardware/panels/sonoff/nspanel-pro-120p/). Pentru obținerea accesului root, actualizarea WebView, LED, senzori, gateway-ul Zigbee și particularitățile firmware-ului, consultă [pagina familiei](/ro/hardware/panels/sonoff/).
+<a id="turn-on-debugging"></a>
 
-<a id="also-sold-as"></a>
+## Activează depanarea
 
-## Alte denumiri
+Pentru a conecta un computer, urmează [pașii de depanare pentru NSPanel Pro](/ro/hardware/panels/sonoff/#gaining-adb-and-root-access) corespunzători versiunii tale de firmware. Încearcă mai întâi conectarea prin rețea, deoarece portul USB se află în interiorul carcasei. Dacă panoul nu se conectează prin rețea, urmează pașii pentru USB.
 
-Sonoff listează modelul alb 86P drept **NSPanel86PW** și modelul gri închis drept **NSPanel86PB**. [Lista de modele Sonoff](https://sonoff.tech/en-us/pages/eu-data-act).
+[Pagina NSPanel Pro](/ro/hardware/panels/sonoff/) prezintă și actualizarea WebView, LED-ul, senzorii, Zigbee și particularitățile firmware-ului.
 
-NSPanel Pro 86, NSPanel Pro 86P, NSPanel120P (unele anunțuri pentru 86P reutilizează această denumire), NSPanel Pro Gen1, px30_evb, SN-RKPX30-NSP-01, nspanel-pro. [NSPanel Pro Gen2 86](/ro/hardware/panels/sonoff/nspanel-pro-gen2-86/) are propria pagină. Plăcile Tuya S6E și T6E sunt echipamente diferite.
+<a id="specifications"></a>
 
-|                     |                                                                                                                                                                                                                                                                                                                             |
-| ------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| SoC                 | Rockchip **PX30**                                                                                                                                                                                                                                                                                                           |
-| CPU                 | 4× **Cortex-A35** la maximum **1,512 GHz** (408 MHz în repaus)                                                                                                                                                                                                                                                              |
-| GPU                 | **Mali-G31** (confirmat pe dispozitiv)                                                                                                                                                                                                                                                                                      |
-| Ecran               | **480×480, pătrat** (1:1), aproximativ 4 inchi, 160 dpi (mdpi, apropiată de densitatea fizică de aproximativ 170 ppi), 60 Hz, suprafață de afișare de **480×480 dp**                                                                                                                                                        |
-| RAM                 | **2 GB** (aproximativ 1960 MB utilizabili)                                                                                                                                                                                                                                                                                  |
-| Stocare             | eMMC, aproximativ 3,5 GB în `/data`                                                                                                                                                                                                                                                                                         |
-| Android             | 8.1 (API 27)                                                                                                                                                                                                                                                                                                                |
-| ABI                 | arm64-v8a                                                                                                                                                                                                                                                                                                                   |
-| Conectivitate radio | **Zigbee 3.0** (coordonator Silicon Labs EFR32, vezi [pagina familiei](/ro/hardware/panels/sonoff/#zigbee-gateway)), Wi-Fi, Bluetooth. Fără NFC, IR, Ethernet sau conexiune celulară.                                                                                                                                       |
-| Lansare             | Aproximativ în septembrie 2022. Precomenzile s-au deschis în august 2022, iar livrarea era programată începând cu 20 septembrie 2022 ([articol despre precomenzi, CNX Software, august 2022](https://www.cnx-software.com/2022/08/12/sonoff-nspanel-pro-android-control-panel-doubles-as-wifi-zigbee-smart-home-gateway/)). |
+## Specificații
 
-Atât `ro.product.model`, cât și `ro.product.device` raportează `px30_evb`, un nume de placă Rockchip comun, care nu permite deosebirea sigură între 86P și 120P. `ro.product.version` raportează forma `NSPanel86P_x.y.z`, specifică modelului 86P, sau `s6_android_x.y.z` pe unele versiuni de firmware. Actualizările OTA sunt livrate ca ROM complet până la **4.0.12**, inclusiv. Versiunile ulterioare din index sunt livrate ca actualizări diferențiale sau doar pentru aplicație (vezi [pagina de firmware](/ro/hardware/firmware/nspanel-pro/)). Firmware-ul senzorului de proximitate pentru 86P a **restabilit citirile pe o plajă de valori în 4.0.12**. Pe 120P, citirile au rămas binare pe 4.x. Vezi [Senzori](/ro/hardware/panels/sonoff/#sensors-light-and-proximity-are-app-direct) pe pagina familiei.
+|                     |                                                                                                                                                                                                        |
+| ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| SoC                 | Rockchip **PX30**                                                                                                                                                                                      |
+| CPU                 | 4× **Cortex-A35** la maximum **1,512 GHz**                                                                                                                                                             |
+| GPU                 | **Mali-G31**                                                                                                                                                                                           |
+| Ecran               | **480×480, pătrat** (1:1), aproximativ 4 inchi, 160 dpi (mdpi, densitate fizică de aproximativ 170 ppi), 60 Hz, suprafață de afișare de **480×480 dp**                                                 |
+| RAM                 | **2 GB** (aproximativ 1960 MB utilizabili)                                                                                                                                                             |
+| Stocare             | eMMC, aproximativ 3,5 GB în `/data`                                                                                                                                                                    |
+| Android             | 8.1 (API 27)                                                                                                                                                                                           |
+| ABI                 | arm64-v8a                                                                                                                                                                                              |
+| Conectivitate radio | **Zigbee 3.0** ([coordonator Silicon Labs EFR32](/ro/hardware/panels/sonoff/#zigbee-gateway)), Wi-Fi, Bluetooth. Fără NFC, IR, Ethernet sau conexiune celulară.                                        |
+| Audio               | **Microfon** și **difuzor** integrate. Microfonul funcționează cu [asistentul vocal](/ro/manage/voice-assistant/)                                                                                      |
+| Lansare             | Livrările erau programate începând cu 20 septembrie 2022 ([CNX Software](https://www.cnx-software.com/2022/08/12/sonoff-nspanel-pro-android-control-panel-doubles-as-wifi-zigbee-smart-home-gateway/)) |
 
-:::note
-Cortex-A35 este un nucleu eficient energetic, cu un randament pe ciclu vizibil mai mic decât A55 (TPA10) sau A72 (WF1589T). Cu 2 GB RAM, gama NSPanel Pro are **performanța de bază** dintre panourile cu suport complet. Vezi [comparația de performanță](/ro/hardware/#performance-comparison).
-:::
+Dintre panourile cu suport complet, gama NSPanel Pro oferă performanțe de bază. Vezi [comparația de performanță](/ro/hardware/#performance-comparison).
 
-<a id="initial-debugging-access"></a>
+<a id="check-which-model-you-have"></a>
 
-## Acces inițial la depanare
+## Verifică ce model ai
 
-Disponibilitatea ADB prin rețea pe portul TCP 5555, fără computer, depinde de firmware-ul instalat. Nu a fost confirmată o opțiune universală de activare. Urmează [pașii inițiali pentru ADB pe NSPanel Pro](/ro/hardware/panels/sonoff/#gaining-adb-and-root-access), inclusiv procedura prin USB pentru firmware-ul tău dacă accesul prin rețea nu este disponibil. Pentru pașii ulteriori de acces root ai deja nevoie de o conexiune de depanare.
+**86P** este varianta pătrată din prima generație NSPanel Pro, denumită după doza de perete europeană de 86 mm. [120P](/ro/hardware/panels/sonoff/nspanel-pro-120p/) este varianta înaltă. [NSPanel Pro Gen2 86](/ro/hardware/panels/sonoff/nspanel-pro-gen2-86/) este tot pătrat, dar are două relee și rulează Android 11.
+
+- **86P sau 120P, identificare prin software:** rulează `adb shell getprop ro.product.version`. Un 86P afișează `NSPanel86P_x.y.z` sau, pe unele versiuni de firmware, `s6_android_x.y.z`. Ignoră `ro.product.model` și `ro.product.device`: ambele panouri raportează `px30_evb`.
+- **Coduri de model Sonoff:** **NSPanel86PW** este alb, iar **NSPanel86PB** este gri închis ([lista de modele Sonoff](https://sonoff.tech/en-us/pages/eu-data-act)).
+- **Comercializat și sub denumirile:** NSPanel Pro 86 și NSPanel Pro Gen1. Și modelul 120P se vinde sub denumirea Gen1.
+- **Alte denumiri:** SN-RKPX30-NSP-01 și nspanel-pro. Unele anunțuri pentru 86P folosesc denumirea NSPanel120P, așa că verifică dacă ecranul este pătrat.
+
+Plăcile Tuya S6E și T6E au hardware diferit. Un dispozitiv presupus a fi un S6E [a afișat și el `s6_android_1.0.2`](https://github.com/seaky/nspanel_pro_tools_apk/issues/196#issuecomment-2614483736) după înlocuirea firmware-ului.
+
+## Firmware
+
+Indexul include ROM-uri complete până la versiunea **3.0.0** inclusiv și pentru versiunea **4.0.12**. Celelalte versiuni de pe [pagina de firmware](/ro/hardware/firmware/nspanel-pro/) sunt actualizări diferențiale sau doar pentru aplicație.
+
+Pe modelul 86P, firmware-ul **4.0.12** a restabilit posibilitatea de a [citi o gamă de valori ale senzorului de proximitate](/ro/hardware/panels/sonoff/#sensors-light-and-proximity-are-app-direct).

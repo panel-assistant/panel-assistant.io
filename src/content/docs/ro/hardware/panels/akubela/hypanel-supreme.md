@@ -11,8 +11,18 @@ sold_as:
     name: PHX1
     note: Familia de modele HyPanel Supreme
 evidence: [documented]
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-HyPanel Supreme (PHX1) rulează Android 12. Akubela listează modelul PHX1-ST cu un ecran tactil de 12,35 inchi, cu rezoluția de 2560 × 1600, o cameră de 5 MP cu obturator pentru protejarea vieții private, Ethernet, RS485 și șase ieșiri cu contacte fără potențial. [Pagina produsului Akubela HyPanel Supreme](https://www.akubela.com/products/hypanel-supreme), [specificații](https://www.akubela.com/parameter?id=phx1-param).
+Panel Assistant nu a fost testat pe acest panou. Ghidul Akubela explică [instalarea altor aplicații (fișiere APK)](https://knowledge.akuvox.com/docs/install-third-party-app-on-akubela-panels) prin portalul web al panoului. Este necesară versiunea de firmware 1001.1.31.37 sau o versiune ulterioară.
 
-Akubela documentează instalarea de APK-uri de la terți prin portalul web al panoului, începând cu versiunea de firmware 1001.1.31.37. Instalarea și integrarea Panel Assistant rămân neverificate. [Ghidul Akubela pentru instalarea APK-urilor](https://knowledge.akuvox.com/docs/install-third-party-app-on-akubela-panels).
+Panoul rulează Android 12. Pentru PHX1-ST, Akubela indică următoarele caracteristici:
+
+- Ecran tactil de 12,35 inchi, cu rezoluția de 2560 × 1600
+- Cameră de 5 MP cu obturator pentru protejarea vieții private
+- Două **microfoane** și două **difuzoare**; funcțiile vocale nu au fost testate
+- Ethernet, RS485 și șase ieșiri cu contacte fără potențial
+
+Pentru dimensiuni, montaj, alimentare și valorile nominale ale ieșirilor, consultați [fișa tehnică (PDF)](https://shop.cie-group.com/files/HyPanel-Supreme-PHX1-ST.pdf).
+
+Alte surse: [pagina produsului](https://www.akubela.com/products/hypanel-supreme), [specificații](https://www.akubela.com/parameter?id=phx1-param).

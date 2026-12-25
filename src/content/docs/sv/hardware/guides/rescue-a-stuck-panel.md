@@ -1,55 +1,67 @@
 ---
 title: Få igång en panel som har fastnat
-description: Steg för att återställa Android-väggpaneler utan knappar. Börja med elsäkerhet och åtgärder som bevarar data innan du använder tillverkarens återställningsmetoder.
+description: Så får du igång en Android-väggpanel som har fastnat. Börja med elsäkerhet och åtgärder som bevarar dina data.
 sidebar:
   label: Få igång en panel som har fastnat
   order: 4
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-De flesta guider för Android-återställning börjar med ”håll ned volymsänkning och strömknappen”. Väggpaneler har sällan de knapparna. När skärmen blir svart, startappen låser sig eller en uppdatering stannar är det lätt att tro att panelen har gått sönder.
+Är skärmen svart, har startskärmen låst sig eller har en uppdatering stannat? Läs först säkerhetsanvisningarna nedan.
 
-Oftast fungerar hårdvaran fortfarande. Börja med säkerhetskontrollerna nedan och prova först åtgärderna som bevarar dina data. Ta bara bort en app med dess data eller använd en av tillverkarens återställningsmetoder om det inte går att nå panelen på något annat sätt.
+Anslut ett USB-tangentbord och prova [alternativ A](#option-a-plug-in-a-usb-keyboard). Om det inte fungerar, använd [alternativ B](#option-b-recover-over-adb) med en dator.
 
-:::caution
-Guiden beskriver hur du som ägare kan få igång panelen med vanliga Android-verktyg, ett USB-tangentbord och tillverkarens egna återställningslägen. Den omfattar inte upplåsning av starthanteraren, att skaffa root-åtkomst eller att kringgå tillverkarens säkerhetsskydd.
-:::
+<a id="safety-and-cables-first"></a>
 
-## Kontrollera ström och kablar först
-
-Kontrollera elsäkerheten och USB-kabeln innan du använder något återställningsverktyg.
+## Elsäkerhet och kablar först
 
 :::danger
-**Bryt nätströmmen i elcentralen** och ta ut panelen ur väggdosan innan du öppnar någon lucka på baksidan eller ansluter en USB-kabel till en dator. Anslut aldrig nätström och datorns USB samtidigt om panelens USB-port sitter bakom den nätanslutna bakplattan.
+**Slå av säkringen i elcentralen** och ta loss panelen från väggdosan. Gör det innan du öppnar en lucka på baksidan eller ansluter datorns USB-kabel till panelen. Anslut aldrig nätström och datorns USB samtidigt om panelens USB-port sitter bakom den nätanslutna bakplattan.
 :::
 
-- **Använd en USB-kabel som kan överföra data.** Kablar som bara kan ladda är den vanligaste orsaken till att datorn inte hittar panelen. Om du är osäker, prova kabeln med en telefon först och kontrollera att den kan överföra data.
-- **Använd OTG-porten.** Många väggpaneler har en USB-port för tillbehör (enbart värdläge) och en separat **OTG**-port (ofta USB-C eller en försänkt micro-USB-port) för anslutning till en dator. Anslut datorn till OTG-porten.
+- **Använd en USB-kabel som kan överföra data.** Datorn kan inte hitta panelen med en kabel som bara kan ladda.
+- **Använd OTG-porten för att ansluta datorn.** Det är ofta en USB-C-port eller en försänkt micro-USB-port.
+
+<a id="stage-1-rescue-without-wiping"></a>
 
 ## Steg 1 – Få igång panelen utan att radera data
 
-När en väggpanel har fastnat ligger felet oftast i programvaran. Det kan vara en låst startapp från tredje part, en trasig WebView-uppdatering, en inaktiverad startapp eller en felaktig inställning av skärmstorleken. Android kör ofta fortfarande i bakgrunden. Prova först de här åtgärderna som går att ångra, utan att radera appdata eller flasha fast programvara.
+<a id="option-a-plug-in-a-usb-keyboard"></a>
 
-### Alternativ A – Anslut ett USB-tangentbord utan dator
+### Alternativ A – Anslut ett USB-tangentbord
 
-Om pekskärmen har fastnat eller ADB är avstängt kan du ansluta ett vanligt USB-tangentbord till panelens USB- eller OTG-port. Använd vid behov en adapter från USB-A till USB-C.
+Anslut ett vanligt USB-tangentbord till panelens USB- eller OTG-port. Använd en adapter vid behov.
 
-- **`Win + I`** öppnar Androids inställningar direkt (Android 10 och senare).
-- **`Win + N`** drar ned aviseringspanelen så att du kan öppna inställningarna via kugghjulet.
-- **`Alt + Tab`** växlar bort från en app som har fastnat i förgrunden.
-- **`Esc`** och **`Win + Enter`** motsvarar Tillbaka respektive Hem.
-- **I Androids återställningsläge** använder du **upp- och nedpilarna** och **Enter** för att gå igenom menyerna om panelen saknar volymknappar eller strömknapp.
+- **`Win + I`**: öppna Androids inställningar (Android 14 och senare).
+- **`Win + N`**: öppna aviseringspanelen på äldre paneler och klicka sedan på kugghjulet för att öppna Inställningar.
+- **`Alt + Tab`**: växla bort från en app som har fastnat.
+- **`Win + Backspace`** och **`Win + Enter`**: Tillbaka respektive Hem.
+- **Upp- och nedpilarna** och **Enter**: navigera i menyerna i Androids återställningsläge.
 
-### Alternativ B – Återställ via ADB från en dator
+<a id="option-b-recover-over-adb"></a>
 
-Installera Googles kostnadsfria Android Platform Tools (`adb`) på datorn.
+### Alternativ B – Återställ via ADB
 
-- **Windows**. Hämta den officiella [ZIP-filen för Android SDK Platform Tools](https://developer.android.com/tools/releases/platform-tools), packa upp den i en enkel mapp som `C:\platform-tools` och öppna **PowerShell** i mappen.
-- **macOS**. Kör `brew install --cask android-platform-tools` i Terminal.
-- **Linux (Debian/Ubuntu)**. Kör `sudo apt install adb fastboot`.
+ADB skickar kommandon från en dator till panelen. Installera Android Platform Tools (`adb`) på datorn:
 
-Anslut sedan till panelen och spara dess exakta enhets-id i `TARGET` (eller `$TARGET` i PowerShell). Då skickas varje kommando bara till den panelen, även om en annan Android-enhet är ansluten. Välj **antingen** kommandoblocket för nätverket **eller** blocket för USB-OTG som passar din dator.
+- **Windows**: hämta [ZIP-filen för Platform Tools](https://developer.android.com/tools/releases/platform-tools). Packa upp den i `C:\platform-tools` och öppna sedan **PowerShell** i den mappen.
+- **macOS**: kör `brew install --cask android-platform-tools` i Terminal.
+- **Linux (Debian/Ubuntu)**: kör `sudo apt install adb fastboot`.
 
-**macOS och Linux (Terminal) via nätverket**. Nätverks-ADB är redan på vid start på Smatek S9E, Sunworld YC-SM55P med Android 14 V0.02, ZHICAI SMT1019 V2.0 och Sonoff NSPanel Pro med Developer Mode aktiverat.
+Om **Håll ADB avstängt** är aktiverat i panelens egna inställningar, stäng av den inställningen. Den blockerar ADB via både nätverket och USB medan panelen är ansluten till Home Assistant.
+
+Kör **ett** av blocken nedan som passar din dator och anslutning. Det anger värdet på `TARGET`, som används i senare kommandon. Du hittar panelens IP-adress i routerns enhetslista.
+
+ADB via nätverket är redan aktiverat vid start på följande paneler:
+
+- Smatek S9E med `1.0.2` och `1.1.0`
+- Sunworld YC-SM55P med Android 14 `V0.02` (även ADB via USB är aktiverat)
+- ZHICAI SMT1019 V2.0
+- Sonoff NSPanel Pro med utvecklarläget aktiverat
+
+På övriga paneler öppnar du Inställningar med [alternativ A](#option-a-plug-in-a-usb-keyboard) och [aktiverar sedan felsökning](/sv/install/prepare-a-panel/#1-developer-options-and-debugging-are-on).
+
+**macOS och Linux, via nätverket:**
 
 ```bash
 PANEL_IP=192.168.1.50        # replace with your panel's IP address
@@ -58,14 +70,14 @@ adb connect "$TARGET"
 adb devices
 ```
 
-**macOS och Linux (Terminal) via USB-OTG**. Kör först `adb devices` för att se panelens USB-serienummer. Ange det sedan i `TARGET`.
+**macOS och Linux, via USB-OTG:**
 
 ```bash
 adb devices
 TARGET=YOUR_USB_SERIAL       # replace with the serial printed by adb devices
 ```
 
-**Windows (PowerShell i `C:\platform-tools`) via nätverket**
+**Windows PowerShell, via nätverket:**
 
 ```powershell
 $PANEL_IP = "192.168.1.50"   # replace with your panel's IP address
@@ -74,16 +86,18 @@ $TARGET = "${PANEL_IP}:5555"
 .\adb.exe devices
 ```
 
-**Windows (PowerShell i `C:\platform-tools`) via USB-OTG**. Kör först `.\adb.exe devices` för att se panelens USB-serienummer. Ange det sedan i `$TARGET`.
+**Windows PowerShell, via USB-OTG:**
 
 ```powershell
 .\adb.exe devices
 $TARGET = "YOUR_USB_SERIAL"  # replace with the serial printed by adb devices
 ```
 
-Kontrollera att enheten visas som `device` och inte `unauthorized`. Om det står `unauthorized`, tryck på **Tillåt** på panelens skärm. Om listan är tom, kontrollera kabeln och OTG-porten igen.
+Panelen ska visas som `device`. Om det står `unauthorized`, tryck på **Tillåt** på panelens skärm. Om listan är tom, kontrollera kabeln och OTG-porten igen.
 
-När panelen svarar, kör bara det kommando som går att ångra och som motsvarar ditt problem. I Windows PowerShell använder du `.\adb.exe -s $TARGET` och `$VAR = "value"` i stället för `adb -s "$TARGET"` och `VAR=value`. Inget av dessa kommandon raderar appdata.
+Kör bara den grupp kommandon som motsvarar ditt problem. Inget av kommandona raderar appdata.
+
+I Windows använder du `.\adb.exe -s $TARGET` i stället för `adb -s "$TARGET"` och `$VAR = "value"` i stället för `VAR=value`.
 
 ```bash
 # Wake a stuck black screen and raise brightness
@@ -96,25 +110,33 @@ adb -s "$TARGET" shell am start -a android.settings.SETTINGS
 # Undo a bad display size or density override
 adb -s "$TARGET" shell wm size reset && adb -s "$TARGET" shell wm density reset
 
+# Find a package name: apps added to the panel, then disabled apps
+adb -s "$TARGET" shell pm list packages -3
+adb -s "$TARGET" shell pm list packages -d
+
 # Temporarily disable a misbehaving third-party app or launcher (keeps its data; reversible with pm enable)
 BROKEN_PKG=com.example.launcher   # replace with the misbehaving package name
 adb -s "$TARGET" shell pm disable-user --user 0 "$BROKEN_PKG"
 
 # Re-enable a disabled stock launcher or restore a working home app
-STOCK_LAUNCHER=com.android.launcher3
-HOME_ACTIVITY=com.android.launcher3/.Launcher
+STOCK_LAUNCHER=com.android.launcher3   # replace with your panel's own launcher package
 adb -s "$TARGET" shell pm enable "$STOCK_LAUNCHER"
+# List the home screens on this panel, then put the right one in HOME_ACTIVITY
+adb -s "$TARGET" shell cmd package query-activities --brief -a android.intent.action.MAIN -c android.intent.category.HOME
+HOME_ACTIVITY=com.android.launcher3/.uioverrides.QuickstepLauncher   # replace with your panel's own home screen
 adb -s "$TARGET" shell cmd package set-home-activity "$HOME_ACTIVITY"
 
 # Re-enable the stock system WebView
 adb -s "$TARGET" shell pm enable com.android.webview
 ```
 
-## Ta bort en trasig app eller en fristående WebView-uppdatering (raderar appens data)
+<a id="removing-a-broken-app-or-standalone-webview-update"></a>
 
-:::caution
-`adb uninstall` **raderar appens lokala inställningar och data permanent**. Prova först `pm disable-user` ovan. Avinstallera endast en trasig app från tredje part eller en fristående WebView-uppdatering vars data du inte behöver spara. Om du vill ta bort själva Panel Assistant använder du **Ta bort från den här panelen** i Home Assistant. Se [Innan du tar bort ha-paneld](/sv/manage/removal-risks/).
-:::
+## Ta bort en trasig app eller en fristående WebView-uppdatering
+
+En avinstallation **raderar appens lokala inställningar och data permanent**. Prova först `pm disable-user` ovan. Avinstallera endast en trasig app från tredje part eller en fristående WebView-uppdatering vars data du inte behöver spara.
+
+Om du vill ta bort själva Panel Assistant använder du i stället **Ta bort från den här panelen** i Home Assistant. Läs först [vad du bör kontrollera innan du tar bort Panel Assistant](/sv/manage/removal-risks/).
 
 ```bash
 # Permanently remove a broken third-party app or standalone WebView update and its data
@@ -122,32 +144,117 @@ BROKEN_PKG=com.example.brokenapp   # replace with the exact package name to remo
 adb -s "$TARGET" uninstall "$BROKEN_PKG"
 ```
 
+<a id="stage-2-vendor-recovery-routes"></a>
+
 ## Steg 2 – Tillverkarens återställningsmetoder
 
-Använd de här metoderna endast när du inte kan nå panelen i steg 1. En återställning till fabriksutförande eller flashning av en fullständig avbildning raderar panelens användardata.
+Använd de här metoderna endast när du inte kan nå panelen i steg 1. **En fabriksåterställning eller flashning av en fullständig avbildning raderar panelens användardata.**
+
+På en Sonoff, Smatek S9E eller Tuya TPA10 kan ADB fortfarande svara. Kör i så fall `adb -s "$TARGET" reboot recovery` eller `adb -s "$TARGET" reboot loader`. Leta annars upp din panel nedan.
+
+När du har återställt den fasta programvaran ska du vänta **3 till 5 minuter** medan Android startar för första gången. Bryt inte strömmen under tiden. Om du avbryter starten kan Sonoff- och Smatek-kort fastna i en återställningsloop igen. Koppla ur datorns USB-kabel innan du sätter tillbaka panelen på väggdosan.
+
+<a id="sonoff-nspanel-pro-86p-120p-and-gen2-86"></a>
+
+### Sonoff NSPanel Pro 86P, 120P och Gen2 86
+
+- **Om ADB inte svarar:** starta en fabriksåterställning genom att **bryta strömmen under uppstart 5 gånger**. **Detta raderar allt på panelen, inklusive Panel Assistant och dess inställningar.** Panelen återgår till den fasta programvaran på återställningspartitionen, ofta den äldre version som panelen levererades med.
+  1. Håll höljet stängt och USB-kabeln urkopplad. Bryt strömmen när startlogotypen visas, innan Android hinner starta klart.
+  2. Vänta 5 sekunder och slå sedan på strömmen igen.
+  3. Upprepa 5 gånger.
+- **Återställning via USB (endast 86P eller 120P):** bryt nätströmmen, anslut USB-OTG och följ [anvisningarna för fast programvara per panel](/sv/hardware/guides/firmware-backup-and-restore/#per-panel-notes). Använd inte `rkdeveloptool` på någon av de här panelerna.
+- **Radera aldrig** `STSN`, `keypart`, `smatek`, `security`, `trust`, `vendor_storage` eller `misc`.
+- **Flasha aldrig** radiofiler (`.gbl`) för Gen 1 MG21 på en Gen2 MG24-panel.
+
+Läs mer om [Sonoff-paneler](/sv/hardware/panels/sonoff/).
+
+### Smatek S9E
+
+- **Endast i `1.0.2`:** återställningen startar om du bryter strömmen under uppstart 5 gånger. **Funktionen är borttagen i `1.1.0`.**
+- **Kontrollera vilken strömförsörjning panelen använder** innan du ansluter USB-OTG: nätspänning (`100–240 V`) eller PoE/DC (`S9PE-NZ`).
+- **Om ADB inte svarar:** bryt nätströmmen och återställ en fullständig fabriksavbildning (`.img`) via USB-OTG med [`RKDevTool` i Windows](#setting-up-rockchip-tools-rockchip-panels-only). Be Smateks support om avbildningen för just din modell.
+- **Ha minst 100 MB ledigt på `/data` i `1.1.0`.** Med mindre ledigt utrymme kan `storage_detection.sh` radera `/data` om uppstarten inte är klar inom 180 sekunder.
+- **Radera aldrig** `vendor_storage`, `security`, `trust` eller `baseparameter`.
+
+Läs mer om [Smatek S9E](/sv/hardware/panels/smatek/s9e/).
+
+<a id="zhicai-smt1019-electron-wf2489t-and-smt156"></a>
+
+### ZHICAI SMT1019, Electron WF2489T och SMT156
+
+**Radera eller formatera aldrig partitionen `updatekey`.**
+
+1. Installera [Rockchip-verktygen](#setting-up-rockchip-tools-rockchip-panels-only).
+2. Om ADB fortfarande svarar, klicka på **Switch** i `RKDevTool` eller kör `adb -s "$TARGET" reboot loader`.
+3. Om ADB inte svarar, håll ned den försänkta **uppgraderingsknappen i det lilla hålet** med ett gem eller ett SIM-verktyg medan du ansluter USB-OTG till datorn. Släpp när `RKDevTool` visar `Found One LOADER Device` eller `rkdeveloptool ld` visar `Loader`.
+4. Flasha leverantörens fullständiga fabriksavbildning (`.img`) för just den här modellen med `RKDevTool` (`Upgrade Firmware`) i Windows.
+
+Läs mer om [Electron WF2489T](/sv/hardware/panels/electron/wf2489t/).
+
+### Electron WF1589T
+
+Om ADB svarar kan du [återställa din egen säkerhetskopia](/sv/hardware/guides/firmware-backup-and-restore/#if-you-ever-need-to-restore). Om ADB inte svarar finns det ingen känd återställningsmetod.
+
+### Sunworld / Portworld YC-SM55P
+
+- **Om ADB inte svarar:** koppla från strömmen och öppna luckan på baksidan. Håll ned den interna brytaren `RECOVERY` medan du strömförsörjer panelen via USB-OTG för att komma till Loader/Recovery. Brytaren `MASKROM` används för återställning av Rockchip på låg nivå.
+- **Det går inte att installera 32-bitars APK-filer.** Det är normalt eftersom Android 14 `V0.02` bara stöder `arm64-v8a`.
+
+Läs mer om [Sunworld YC-SM55P](/sv/hardware/panels/sunworld/yc-sm55p/).
+
+### Tuya TPA10
+
+- **Tryck inte in något i det lilla försänkta hålet.**
+- **För Androids återställningsläge:** håll ned **den fysiska knappen längst ned till höger** när du startar panelen med ström från **den väggmonterade bakplattan**.
+- **För Rockchip Loader-läge:** ta loss panelen från den väggmonterade bakplattan. Håll ned samma knapp medan du ansluter **enbart ström via USB-C**. Använd sedan `RKDevTool` via USB-C OTG eller [återställ din egen säkerhetskopia](/sv/hardware/guides/firmware-backup-and-restore/#if-you-ever-need-to-restore).
+- **Radera aldrig `vendor_storage`.** Blanda aldrig `boot`-, `dtbo`- och `vbmeta`-avbildningar från olika hårdvarurevisioner.
+- **Innan du godkänner en uppdatering från tillverkaren**, läs [sidan om TPA10](/sv/hardware/panels/tuya/tpa10/). Tillverkarens uppdateringar `2.9.604` och `3.x` ersätter version `2.6.8`.
+
+<a id="shelly-wall-display-family"></a>
+
+### Shelly Wall Display-familjen
+
+- **Om panelen är ansluten till nätverket:** använd Shellys återställning på enheten eller det lokala HTTP-anropet `POST /rpc/Shelly.FactoryReset`.
+- **Om ADB svarar:** inaktivera eller ta bort den trasiga appen och aktivera `cloud.shelly.stargate` igen.
+- **Med fast programvara `2.8.6` och `2.8.7`:** en fabriksåterställning återställer **inte** `/system/priv-app` till `2.8.5`. `Shelly.UninstallAllUpdates` är borttaget.
+- Shelly publicerar inga officiella, fullständiga fabriksavbildningar för återställning av Rockchip eller MediaTek.
+- **V2 / X2i:** återställningen startar **inte** om du bryter strömmen under uppstart fem gånger.
+- **Kopiera aldrig** partitionerna `security` eller `trust` mellan enheter.
+
+Läs mer om [Shelly Wall Display-paneler](/sv/hardware/panels/shelly/).
+
+<a id="meta-portal-family"></a>
+
+### Meta Portal-familjen
+
+**Fabriksåterställ inte en fungerande Meta Portal** om du inte har verifierat att Metas inloggningsservrar fortfarande kan aktivera ditt konto. En fabriksåterställning raderar konfigurationen och gör att panelen fastnar vid Metas onlineinloggning.
+
+Starta om panelen eller återställ den med ADB via USB-C (`Settings → Debug → ADB enabled`). Starthanteraren är låst, så du kan inte flasha en avbildning.
+
+Läs mer om [Meta Portal](/sv/hardware/panels/meta/).
+
+<a id="lenovo-thinksmart-view-and-amazon-echo-show-lineageos"></a>
+
+### Lenovo ThinkSmart View och Amazon Echo Show (LineageOS)
+
+Gäller bara enheter som redan kör LineageOS.
+
+1. Håll ned **volym upp** (eller **volym ned**, beroende på modell) vid uppstart för att öppna LineageOS Recovery.
+2. Välj **Apply update → Apply from ADB**.
+3. Kör `adb -s "$TARGET" sideload lineage.zip`. Det reparerar systemet utan att radera dina data.
+
+Läs mer om [Lenovo ThinkSmart View](/sv/hardware/panels/lenovo/thinksmart-view/) och [Amazon Echo Show](/sv/hardware/panels/amazon/echo-show-5-gen2/).
+
+<a id="setting-up-rockchip-tools-rockchip-panels-only"></a>
 
 ### Installera Rockchip-verktyg (endast för Rockchip-paneler)
 
-De flesta väggpaneler nedan har en Rockchip-processor. Du behöver verktygen bara om ADB inte når panelen och du återställer en officiell fabriksavbildning via USB-OTG.
+- **Windows**: installera Rockchip `DriverAssitant_v5.1.1` (`DriverInstall.exe`) och **starta sedan om Windows**. Öppna [`RKDevTool`](/sv/hardware/tools/#rockchip-flashing-and-recovery) (`v3.30`) och leta efter `Found One LOADER Device` eller `Found One MASKROM Device`.
+- **Debian eller Ubuntu**: kör `sudo apt install rkdeveloptool`.
+- **macOS**: bygg verktyget enligt anvisningarna i [Installera rkdeveloptool](/sv/hardware/guides/firmware-backup-and-restore/#setting-up-rkdeveloptool).
 
-- **Windows**. Installera Rockchip `DriverAssitant_v5.1.1` (`DriverInstall.exe`) och **starta om Windows**. Windows kan inte ansluta till Rockchip-enheten tillförlitligt via USB förrän efter omstarten. Starta sedan `RKDevTool` (`v3.30`) och leta efter `Found One LOADER Device` eller `Found One MASKROM Device` i statusfältet längst ned.
-- **macOS och Linux**. Installera `rkdeveloptool` (`brew install rkdeveloptool` eller `sudo apt install rkdeveloptool`). Kontrollera anslutningen med `rkdeveloptool ld`, som visar `Loader` eller `Maskrom` när panelen är ansluten.
+I macOS och Linux visar `rkdeveloptool ld` `Loader` eller `Maskrom` när panelen är ansluten. Verktyget kan inte installera en fullständig fabriksavbildning. Använd `RKDevTool` i Windows för det.
 
-När återställningen av den fasta programvaran är klar, vänta **3 till 5 minuter** på den första Android-starten utan att bryta strömmen. Om du bryter strömmen under den första starten kan Sonoff- och Smatek-kort fastna i återställningsläget igen. Koppla ur datorns USB-kabel innan du sätter tillbaka panelen i väggdosan.
+Läs [Säkerhetskopiera och återställ fast programvara](/sv/hardware/guides/firmware-backup-and-restore/) innan du skriver till en enda partition. Radera aldrig `vendor_storage`, `misc`, `baseparameter`, `security`, `trust` eller `updatekey` och flasha dem aldrig med avbildningar från en annan panel.
 
-### Återställning per panel
-
-| Panelfamilj                                                                                                                                                | Knappar eller brytare                                                                            | Starta återställning utan de vanliga knapparna                                                                                                                                                                                                                                           | Starthanterare eller fabriksåterställning                                                                                                                                                                                                                                                 | Viktiga varningar                                                                                                                                                                                                                                                                                                       |
-| ---------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **[Sonoff NSPanel Pro 86P, 120P och Gen2 86](/sv/hardware/panels/sonoff/)**                                                                                | Inga på frontramen                                                                               | **5 avbrutna starter.** Bryt strömmen när startlogotypen visas, innan Android hinner starta klart. Vänta 5 sekunder och slå på strömmen igen. Upprepa 5 gånger för att öppna återställningsläget.                                                                                        | Kör `adb -s "$TARGET" reboot recovery` eller `adb -s "$TARGET" reboot loader` om ADB svarar. Bryt annars nätströmmen, anslut USB-OTG och använd Rockchip-verktygen eller [informationen om fast programvara per panel](/sv/hardware/guides/firmware-backup-and-restore/#per-panel-notes). | Radera aldrig `STSN`, `keypart`, `smatek`, `security`, `trust`, `vendor_storage` eller `misc`. De lagrar serienummer, nycklar, MAC-adresser och relätillstånd som bevaras på Gen2. Flasha aldrig Gen 1 MG21-radiofiler (`.gbl`) på en Gen2 MG24-panel.                                                                  |
-| **[Smatek S9E](/sv/hardware/panels/smatek/s9e/)**                                                                                                          | Fyra funktionsknappar på framsidan utan kombination av volym- och strömknappar för återställning | **Nätverks-ADB (`:5555`) är på vid varje start** i både `1.0.2` och `1.1.0`. Prova därför `adb connect "$TARGET"` först. `1.0.2` kan också starta återställningen efter fem avbrutna starter. **Den funktionen är borttagen i `1.1.0`.**                                                 | Kör `adb -s "$TARGET" reboot recovery` eller `adb -s "$TARGET" reboot loader` om ADB svarar. Bryt annars nätströmmen och återställ fabriksavbildningen (`.img`) via USB-OTG med `RKDevTool` eller `rkdeveloptool`.                                                                        | Kontrollera om din enhet använder nätspänning (`100–240 V`) eller PoE/DC (`S9PE-NZ`), och bryt nätströmmen före USB-OTG. På `1.1.0` ska du ha minst 100 MB ledigt på `/data` så att `storage_detection.sh` inte raderar `/data` automatiskt. Radera aldrig `vendor_storage`, `security`, `trust` eller `baseparameter`. |
-| **[ZHICAI SMT1019, Electron WF2489T och SMT156](/sv/hardware/panels/electron/wf2489t/)**                                                                   | Försänkt **uppgraderingsknapp i ett litet hål**                                                  | Håll ned knappen med ett SIM-verktyg eller ett gem medan du ansluter USB-OTG till datorn. Släpp när `RKDevTool` visar `Found One LOADER Device` eller `rkdeveloptool ld` visar `Loader`.                                                                                                 | Flasha hela fabriksavbildningen (`.img`) i Loader-läge med `RKDevTool` (`Upgrade Firmware`) eller `rkdeveloptool`. Om ADB fortfarande svarar, klicka på **Switch** i `RKDevTool` eller kör `adb -s "$TARGET" reboot loader`.                                                              | **Radera eller formatera aldrig partitionen `updatekey`.** Den innehåller fabrikskalibreringen för närhetssensorn och mikrofonens DSP-licensfiler. Starta om Windows efter installation av `DriverAssitant_v5.1.1`.                                                                                                     |
-| **[Sunworld / Portworld YC-SM55P](/sv/hardware/panels/sunworld/yc-sm55p/)**                                                                                | Brytare på kretskortet (`RECOVERY`, `MASKROM`, `RESET`)                                          | **USB-ADB och nätverks-ADB (`:5555`) är på vid start** i Android 14 `V0.02`. Prova steg 1 först.                                                                                                                                                                                         | Koppla från strömmen, öppna luckan på baksidan och håll ned brytaren `RECOVERY` på kretskortet medan du strömförsörjer panelen via USB-OTG för att komma till Loader/Recovery. Använd `MASKROM` för återställning av Rockchip på låg nivå.                                                | Android 14 `V0.02` använder enbart 64 bitar (`arm64-v8a`). Att en 32-bitars APK inte går att installera är väntat och betyder inte att panelen är förstörd.                                                                                                                                                             |
-| **[Tuya TPA10](/sv/hardware/panels/tuya/tpa10/)**                                                                                                          | `vol-up` och strömknapp på sidan eller kanten                                                    | Håll ned **den fysiska knappen längst ned till höger** när du startar panelen med ström från **väggens bakplatta** för Androids återställningsläge. För Rockchip Loader-läge håller du ned samma knapp medan du ansluter **enbart ström via USB-C**, med panelen lossad från bakplattan. | När ADB svarar, använd `adb -s "$TARGET" reboot recovery` eller `adb -s "$TARGET" reboot loader`. Du kan också använda `RKDevTool` eller `rkdeveloptool` via USB-C OTG.                                                                                                                   | Radera aldrig `vendor_storage` och blanda inte inkompatibla `boot`-, `dtbo`- och `vbmeta`-avbildningar från olika hårdvarurevisioner. Tillverkarens uppdateringar `2.9.604` och `3.x` ersätter version `2.6.8`. Läs [sidan om TPA10](/sv/hardware/panels/tuya/tpa10/) innan du godkänner tillverkarens uppdateringar.   |
-| **[Shelly Wall Display-familjen](/sv/hardware/panels/shelly/)**                                                                                            | Inga (utom fyra sidoknappar på XL)                                                               | Om panelen går att nå via nätverket, använd Shellys återställning på enheten eller det lokala HTTP-anropet `POST /rpc/Shelly.FactoryReset`. Om ADB svarar, inaktivera eller ta bort den trasiga appen och aktivera `com.shelly.walldisplay` igen.                                        | Shelly publicerar inga officiella, fullständiga fabriksavbildningar för Rockchip eller MediaTek. Den fasta programvaran för V2 / X2i kan **inte** starta återställning efter fem avbrutna starter.                                                                                        | **Varning för fast programvara `2.8.6` och `2.8.7`.** `Shelly.UninstallAllUpdates` är borttaget och en fabriksåterställning återställer **inte** `/system/priv-app` till `2.8.5`. Kopiera aldrig partitionerna `security` eller `trust` mellan enheter.                                                                 |
-| **[Meta Portal-familjen](/sv/hardware/panels/meta/)**                                                                                                      | Fysiska knappar för höjning och sänkning av volymen samt ström/ljudavstängning                   | Om programvaran har låst sig, använd ADB via USB-C (`Settings → Debug → ADB enabled`) eller starta om fysiskt.                                                                                                                                                                           | Starthanteraren är låst. Ägaren kan inte flasha en avbildning.                                                                                                                                                                                                                            | **Fabriksåterställ inte en fungerande Meta Portal** förrän du har verifierat att Metas inloggningsservrar fortfarande kan aktivera ditt konto. En fabriksåterställning raderar konfigurationen och gör att panelen fastnar vid Metas onlineinloggning.                                                                  |
-| **[Lenovo ThinkSmart View](/sv/hardware/panels/lenovo/thinksmart-view/) och [Amazon Echo Show](/sv/hardware/panels/amazon/echo-show-5-gen2/) (LineageOS)** | Fysiska knappar för volym upp och ned                                                            | Håll ned **volym upp** eller **volym ned** vid uppstart, beroende på modell, för att öppna LineageOS Recovery.                                                                                                                                                                           | Välj **Apply update → Apply from ADB** och kör `adb -s "$TARGET" sideload lineage.zip` för att reparera systemet utan att radera dina data.                                                                                                                                               | Gäller bara enheter som redan kör LineageOS förberett av ägaren. Gäller inte enheter med låst originalprogramvara.                                                                                                                                                                                                      |
-
-## Säkerhetskopiera och återställ enskilda partitioner
-
-Läs [Säkerhetskopiera och återställ fast programvara](/sv/hardware/guides/firmware-backup-and-restore/) först om du vill säkerhetskopiera eller återställa enskilda partitioner på en Rockchip-panel som stöds och som kan starta. Om du återställer enskilda partitioner i stället för en fullständig fabriksavbildning får du aldrig radera `vendor_storage`, `misc`, `baseparameter`, `security`, `trust` eller `updatekey` eller flasha dem med avbildningar från andra enheter.
+Om ingen av metoderna fungerar, se [Byt ut en trasig panel](/sv/manage/replace-a-panel/).

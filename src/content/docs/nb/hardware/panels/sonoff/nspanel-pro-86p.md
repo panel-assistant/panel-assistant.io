@@ -7,48 +7,62 @@ soc: Rockchip PX30
 android: '8.1'
 screen: 4 tommer, 480 × 480, bare stående
 support: Full støtte
-root: 'userdebug, uten ADB-passord. su for å slå av bakbelysningen'
+root: 'userdebug, uten adb-passord. su for å slå av bakbelysningen'
 webview_ships_with: 'Chromium 107 på fastvare 1.5.0 og 3.5.1, 131 på 4.0.12'
 webview_can_reach: 'Chromium 138. Manuell installasjon er verifisert på åpen userdebug-fastvare. Dette er øvre hovedversjon for Android 8/9.'
-released: '2022-09 (anslag)'
+released: '2022-09 (est.)'
 evidence: [bench, open, firmware, documented, owners]
 sidebar:
   label: NSPanel Pro 86P
   order: 1
-sourceCommit: e0363f58e1f5d1e1ef290e2bc3b240e3a89b015c
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-**86P** er den kvadratiske varianten i [Sonoff NSPanel Pro-serien](/nb/hardware/panels/sonoff/) og er oppkalt etter den europeiske veggboksen på 86 mm. Her finner du spesifikasjonene for 86P og forskjellene fra [120P](/nb/hardware/panels/sonoff/nspanel-pro-120p/). Root-tilgang, WebView-oppdatering, LED, sensorer, Zigbee-gateway og særegenheter ved fastvaren er dokumentert på [seriesiden](/nb/hardware/panels/sonoff/), som avsnittene her viser tilbake til.
+<a id="turn-on-debugging"></a>
 
-<a id="also-sold-as"></a>
+## Slå på feilsøking
 
-## Selges også som
+For å koble til en datamaskin følger du [feilsøkingstrinnene for NSPanel Pro](/nb/hardware/panels/sonoff/#gaining-adb-and-root-access) for din fastvare. Prøv først å koble til via nettverket, siden USB-porten sitter inne i kabinettet. Hvis panelet ikke kobler seg til via nettverket, følger du trinnene for USB.
 
-Sonoff oppgir den hvite 86P som **NSPanel86PW** og den mørkegrå som **NSPanel86PB**. [Sonoffs modelliste](https://sonoff.tech/en-us/pages/eu-data-act).
+[Siden om NSPanel Pro](/nb/hardware/panels/sonoff/) tar også for seg WebView-oppdateringen, LED-lyset, sensorene, Zigbee og særegenheter ved fastvaren.
 
-NSPanel Pro 86, NSPanel Pro 86P, NSPanel120P (dette navnet brukes av og til også i annonser for 86P), NSPanel Pro Gen1, px30_evb, SN-RKPX30-NSP-01, nspanel-pro. [NSPanel Pro Gen2 86](/nb/hardware/panels/sonoff/nspanel-pro-gen2-86/) har sin egen side. Tuya S6E og T6E er egne kretskort med annen maskinvare.
+<a id="specifications"></a>
 
-|         |                                                                                                                                                                                                                                                                                                           |
-| ------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| SoC     | Rockchip **PX30**                                                                                                                                                                                                                                                                                         |
-| CPU     | 4× **Cortex-A35** opptil **1,512 GHz** (408 MHz i hvile)                                                                                                                                                                                                                                                  |
-| GPU     | **Mali-G31** (bekreftet på enheten)                                                                                                                                                                                                                                                                       |
-| Skjerm  | **Kvadratisk, 480×480** (1:1), ca. 4 tommer, 160 dpi (mdpi, som passer godt til ca. 170 ppi fysisk), 60 Hz, en visningsflate på **480×480 dp**                                                                                                                                                            |
-| RAM     | **2 GB** (ca. 1960 MB tilgjengelig)                                                                                                                                                                                                                                                                       |
-| Lagring | eMMC. `/data` er ca. 3,5 GB                                                                                                                                                                                                                                                                               |
-| Android | 8.1 (API 27)                                                                                                                                                                                                                                                                                              |
-| ABI     | arm64-v8a                                                                                                                                                                                                                                                                                                 |
-| Radio   | **Zigbee 3.0** (Silicon Labs EFR32-koordinator, se [seriesiden](/nb/hardware/panels/sonoff/#zigbee-gateway)), Wi-Fi, Bluetooth. Ingen NFC, IR, Ethernet eller mobilnett.                                                                                                                                  |
-| Lansert | Rundt september 2022 (anslag). Forhåndsbestilling åpnet i august 2022, med planlagt utsending fra 20. september 2022 ([omtale av forhåndssalget, CNX Software, august 2022](https://www.cnx-software.com/2022/08/12/sonoff-nspanel-pro-android-control-panel-doubles-as-wifi-zigbee-smart-home-gateway/)) |
+## Spesifikasjoner
 
-Både `ro.product.model` og `ro.product.device` rapporterer `px30_evb`, et felles Rockchip-kortnavn som ikke kan brukes til å skille 86P fra 120P pålitelig. `ro.product.version` har den modellspesifikke formen `NSPanel86P_x.y.z`, eller `s6_android_x.y.z` med enkelte fastvareversjoner. OTA-oppdateringer kom som en komplett ROM til og med **4.0.12**. Senere indekserte utgaver er differanseoppdateringer eller oppdaterer bare apper (se [fastvaresiden](/nb/hardware/firmware/nspanel-pro/)). Nærhetssensorens fastvare på 86P **begynte å rapportere graderte målinger igjen i 4.0.12** (120P forble binær med 4.x). Se [Sensorer](/nb/hardware/panels/sonoff/#sensors-light-and-proximity-are-app-direct) på seriesiden.
+|         |                                                                                                                                                                                             |
+| ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| SoC     | Rockchip **PX30**                                                                                                                                                                           |
+| CPU     | 4× **Cortex-A35** på opptil **1,512 GHz**                                                                                                                                                   |
+| GPU     | **Mali-G31**                                                                                                                                                                                |
+| Skjerm  | **Kvadratisk, 480×480** (1:1), ca. 4 tommer, 160 dpi (mdpi, ca. 170 fysiske ppi), 60 Hz, en visningsflate på **480×480 dp**                                                                 |
+| RAM     | **2 GB** (ca. 1960 MB tilgjengelig)                                                                                                                                                         |
+| Lagring | eMMC. `/data` er ca. 3,5 GB                                                                                                                                                                 |
+| Android | 8.1 (API 27)                                                                                                                                                                                |
+| ABI     | arm64-v8a                                                                                                                                                                                   |
+| Radio   | **Zigbee 3.0** ([Silicon Labs EFR32-koordinator](/nb/hardware/panels/sonoff/#zigbee-gateway)), Wi-Fi, Bluetooth. Ingen NFC, IR, Ethernet eller mobilnett.                                   |
+| Lyd     | Innebygd **mikrofon** og **høyttaler**. Mikrofonen fungerer med [taleassistenten](/nb/manage/voice-assistant/)                                                                              |
+| Lansert | Utsending var planlagt fra 20. september 2022 ([CNX Software](https://www.cnx-software.com/2022/08/12/sonoff-nspanel-pro-android-control-panel-doubles-as-wifi-zigbee-smart-home-gateway/)) |
 
-:::note
-Cortex-A35 er en strømeffektiv kjerne med merkbart lavere ytelse per klokkesyklus enn A55 (TPA10) eller A72 (WF1589T). Med 2 GB RAM ligger NSPanel Pro-serien **i nedre ende av ytelsesskalaen** for paneler med full støtte. Se [ytelsessammenligningen](/nb/hardware/#performance-comparison).
-:::
+NSPanel Pro-serien ligger i nedre ende av ytelsesskalaen for paneler med full støtte. Se [ytelsessammenligningen](/nb/hardware/#performance-comparison).
 
-<a id="initial-debugging-access"></a>
+<a id="check-which-model-you-have"></a>
 
-## Førstegangstilgang til feilsøking
+## Sjekk hvilken modell du har
 
-Om ADB over nettverket på TCP-port 5555 kan slås på uten datamaskin, avhenger av fastvaren som er installert. Ingen felles bryter er bekreftet. Følg [de første ADB-trinnene for NSPanel Pro](/nb/hardware/panels/sonoff/#gaining-adb-and-root-access), med USB-fremgangsmåten for din fastvare hvis nettverkstilgang er utilgjengelig. De senere trinnene for root krever en feilsøkingstilkobling som allerede fungerer.
+**86P** er den kvadratiske modellen i første generasjon av NSPanel Pro, oppkalt etter den europeiske veggboksen på 86 mm. [120P](/nb/hardware/panels/sonoff/nspanel-pro-120p/) er den høye modellen. [NSPanel Pro Gen2 86](/nb/hardware/panels/sonoff/nspanel-pro-gen2-86/) er også kvadratisk, men har to releer og kjører Android 11.
+
+- **Sjekk om du har 86P eller 120P i programvaren:** Kjør `adb shell getprop ro.product.version`. En 86P viser `NSPanel86P_x.y.z`, eller `s6_android_x.y.z` med enkelte fastvareversjoner. Se bort fra `ro.product.model` og `ro.product.device`. Begge panelene rapporterer `px30_evb`.
+- **Sonoffs modellnumre:** **NSPanel86PW** er hvit og **NSPanel86PB** er mørkegrå ([Sonoffs modelliste](https://sonoff.tech/en-us/pages/eu-data-act)).
+- **Selges også som:** NSPanel Pro 86 og NSPanel Pro Gen1. 120P selges også som Gen1.
+- **Andre navn:** SN-RKPX30-NSP-01 og nspanel-pro. I annonser for 86P står det av og til NSPanel120P, så sjekk at skjermen er kvadratisk.
+
+Tuya S6E og T6E er kretskort med annen maskinvare. En enhet som trolig var en S6E, [viste også `s6_android_1.0.2`](https://github.com/seaky/nspanel_pro_tools_apk/issues/196#issuecomment-2614483736) etter at fastvaren ble byttet ut.
+
+<a id="firmware"></a>
+
+## Fastvare
+
+Det finnes komplette ROM-er i oversikten til og med **3.0.0** og for **4.0.12**. De øvrige utgavene på [fastvaresiden](/nb/hardware/firmware/nspanel-pro/) er differanseoppdateringer eller oppdaterer bare apper.
+
+Med fastvare **4.0.12** kunne nærhetssensoren på 86P igjen rapportere [avstandsmålinger](/nb/hardware/panels/sonoff/#sensors-light-and-proximity-are-app-direct).

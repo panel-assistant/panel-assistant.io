@@ -21,26 +21,61 @@ sold_as:
     name: T6E
     note: 4 hüvelykes Android-változat
 evidence: [documented]
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-Az androidos T6E egy falba építhető, 4 hüvelykes, 480 × 480-as panel. A Smatek műszaki adatai szerint Rockchip PX30 processzorral, Android 8.1-gyel, 1 GB RAM-mal, 8 GB tárhellyel, 2,4 GHz-es Wi-Fi-vel, BLE-vel és Tuya Zigbee-átjáróval rendelkezik. A [Smatek S6E](/hu/hardware/panels/smatek/s6e/) rokon kialakítás, két vezetékes relével. [Tuya-panel-összehasonlítás](https://pages.tuya.com/iot/Touch-Control-Panel), [a Smatek T6E termékoldala](https://smatek.com/product/4-inch-smart-control-panel-t6e/).
+Vásárlás előtt ellenőrizd, hogy a hirdetésben **Rockchip PX30** és **Android 8.1** szerepel-e. A Panel Assistant működését még egyetlen T6E-n sem ellenőriztük.
 
-:::caution[Figyelj az Android nélküli RK3308-as Linux-változatokra (TPP01-Z)]
-A kereskedők azonos hirdetésekben kínálnak ugyanolyan külsejű, 4 hüvelykes Tuya paneleket Rockchip RK3308 processzorral (256 MB RAM, 256 MB SPI NAND, Linux 5.10), általában `TPP01-Z` vagy Smatek `P6EL` Linux néven. Ezeken nem futnak Android-alkalmazások, így a Panel Assistant sem. Csak az Android 8.1-et és Rockchip PX30-at használó változatok kompatibilisek (`T6E`, `S6E`, valamint Sznaner `86M`, `FX`, `F7`, 1–2 GB RAM-mal és 8 GB eMMC-vel).
-:::
+Egyes 4 hüvelykes Tuya panelek ugyanúgy néznek ki, de Linux fut rajtuk, így nem tudják futtatni a Panel Assistantot. A kereskedők mindkét változatot ugyanabban a hirdetésben kínálják. A linuxos változatok jelölése általában `TPP01-Z` vagy Smatek `P6EL`, és Rockchip RK3308 processzorral, valamint 256 MB RAM-mal rendelkeznek.
+
+<a id="hardware"></a>
+
+## Hardver
+
+A Smatek az alábbi alkatrészeket adja meg. Más márkáknál ezek eltérhetnek.
+
+- 4 hüvelykes, 480 × 480-as, falba építhető kijelző
+- 1 GB RAM és 8 GB tárhely
+- 2,4 GHz-es Wi-Fi, Bluetooth Low Energy (BLE) és Tuya Zigbee-átjáró
+- Két **mikrofon** és egy 1 W-os **hangszóró**. A hangfunkciókat még nem teszteltük.
+
+Források: [Smatek](https://smatek.com/product/4-inch-smart-control-panel-t6e/), [Tuya](https://pages.tuya.com/iot/Touch-Control-Panel).
 
 <a id="also-sold-as"></a>
 
 ## További kereskedelmi változatok
 
-- A Zemismart 4 hüvelykes, EU-s T6E panelt kínál Tuya és Alexa kiadásban. [Zemismart T6E termékoldal](https://www.zemismart.com/products/t6e).
-- Az egyik Avatto T6E kézikönyve PX30-at és Android 8.1-et ad meg. Az Avatto a T6E nevet egy Linuxot és RK3308B-S processzort használó, Smart Control Panel S nevű változatra is használja. A konkrét hirdetésben ellenőrizd az operációs rendszert és a processzort. [Az androidos T6E kézikönyve (PDF)](https://www.a2t.ro/source/Manual_de_utilizare_T6E_Panel.pdf), [a linuxos T6E termékoldala](https://avattoeg.com/product/smart-control-panel-s/).
-- Egy kereskedő MOES márkájú, 4 hüvelykes androidos panelt kínál T6E néven. [A MOES T6E hirdetése](https://expert-smart1.odoo.com/shop/tuya-4-inch-moes-4-inch-smart-screen-thermostat-control-panel-25548).
+- [Zemismart](https://www.zemismart.com/products/t6e): 4 hüvelykes EU-panel, Tuya vagy Alexa kiadásban.
+- Avatto: az egyik T6E [PX30 processzorral és Android 8.1-gyel](https://www.a2t.ro/source/Manual_de_utilizare_T6E_Panel.pdf) készül. Egy másik T6E-n, a [Smart Control Panel S](https://avattoeg.com/product/smart-control-panel-s/) modellen Linux fut RK3308B-S processzoron.
+- MOES: 4 hüvelykes androidos T6E egy [kereskedő hirdetése](https://expert-smart1.odoo.com/shop/tuya-4-inch-moes-4-inch-smart-screen-thermostat-control-panel-25548) szerint.
 
 <a id="panel-assistant-profile"></a>
 
 ## Panel Assistant-profil
 
-A jelenlegi kiadásokban, amelyek pusztán közös Android-azonosítók alapján illesztik a Sonoff NSPanel Pro profilt, a `px30` vagy `rk3326` szöveget tartalmazó modell- vagy eszköznév, illetve az `s6_android_` előtagú termékverzió miatt egy T6E vagy S6E a Sonoff nevét és beállításait kaphatja. A Sonoff-profil a Sonoff Zigbee-átjáró könyvtárát és a gyári navigációs sáv elrejtését feltételezi. Felismeri az eWeLink indítóalkalmazás csomagját, de nem tartalmaz S6E-relékiosztást. A Panel Assistant 1.1-ben ezekhez a panelekhez külön, kísérleti `smatek-t6e-s6e` (Smatek T6E/S6E) és `sznaner-px30` (Sznaner 86M 4 hüvelyk, FX 6,8 hüvelyk és F7 7 hüvelyk) profil tartozik, amelyek a `px30_evb` eszközöket futás közben különböztetik meg. Ezeket működő készüléken még nem ellenőriztük. [Beszámoló egy lehetséges S6E-alaplapra telepített lemezképről](https://github.com/seaky/nspanel_pro_tools_apk/issues/196#issuecomment-2614483736), [T6E-tulajdonosok beszélgetése](https://github.com/seaky/nspanel_pro_tools_apk/discussions/201).
+Használd a Panel Assistant 1.1-es vagy újabb verzióját. Ez felismeri ezeket a paneleket, és az alábbi két kísérleti profil egyikét alkalmazza. A profilokat valódi paneleken még nem ellenőriztük:
 
-Mindkét család firmware-elemzése Android 8.1-et (API 27, `arm64-v8a` + `armeabi-v7a`), kizárólag `com.android.webview` csomagot (legfeljebb Chromium 138) és `ISRG Root X1` tanúsítványt jelez, `ISRG Root X2` nélkül. A modern Home Assistant-irányítópultokhoz API 27-es panelen frissített `com.android.webview` (legfeljebb Chromium 138) vagy a beépített megjelenítő, HTTPS esetén pedig X1-re visszavezethető tanúsítvány kell. Az S6E firmware-e és tulajdonosi beszámolói szerint a Zigbee-rádió a `/dev/ttyS5` eszközön érhető el (az `/oem/ember-host/bin/*` és a `ty_launcher` leállítása után), és egyes változatokon `twi.1`-re kötött CHT8305 hőmérséklet- és páratartalom-érzékelő és `gpio114`/`gpio115` relévonal is van. A Sznaner `86M`/`FX`/`F7` rendszerképei a `/proc/vendor/relay_{first..forth}` reléfelületet és a `/dev/ttyS3` eszközön a Zigbee-rádiót teszik elérhetővé. A Panel Assistant telepítését, valamint a relé- és rádióvezérlést ezeken a változatokon még nem ellenőrizték működő eszközön. [Beszámoló a Zigbee soros portjáról](https://github.com/seaky/nspanel_pro_tools_apk/discussions/147), [beszámoló az átjáró könyvtáráról](https://github.com/seaky/nspanel_pro_tools_apk/discussions/164#discussioncomment-11735301), [beszámoló az S6E reléiről](https://github.com/seaky/nspanel_pro_tools_apk/issues/95), [a T6E firmware összehasonlítása](https://github.com/seaky/nspanel_pro_tools_apk/issues/102#issuecomment-2654668918).
+- `smatek-t6e-s6e`: Smatek T6E és a rokon [S6E](/hu/hardware/panels/smatek/s6e/)
+- `sznaner-px30`: Sznaner 86M (4 hüvelyk), FX (6,8 hüvelyk) és F7 (7 hüvelyk)
+
+Egyik profil sem vezérli a reléket vagy a Zigbee-rádiót.
+
+**Téves profil:** az 1.1 előtti kiadásokban a T6E vagy az S6E a Sonoff NSPanel Pro nevét és beállításait kaphatja. Az 1.1-es verzióban is ez történik, ha a termékverzió `s6_android_` előtaggal kezdődik, vagy eWeLink szoftver van telepítve. Beszámolók: [panel cserélt firmware-rel, esetleg S6E](https://github.com/seaky/nspanel_pro_tools_apk/issues/196#issuecomment-2614483736), [egy T6E-tulajdonos beszámolója](https://github.com/seaky/nspanel_pro_tools_apk/discussions/201).
+
+**WebView:** a jelenlegi Home Assistant-irányítópultokhoz a `com.android.webview` gyárilag telepített verziójánál újabb kell. A panelen használható legújabb verzió a Chromium 138. Ezen a panelen még nem ellenőriztük, hogy [a frissítés](/hu/hardware/guides/update-the-webview/) működik-e.
+
+**HTTPS:** a Let's Encrypt tanúsítványláncának az `ISRG Root X1` gyökértanúsítványhoz kell vezetnie, mert a firmware-ből hiányzik az `ISRG Root X2`. [Tanúsítványhiba javítása](/hu/manage/troubleshooting/#https-and-lets-encrypt-certificate-errors).
+
+<a id="reported-wiring"></a>
+
+## Bekötés a beszámolók alapján
+
+| Alkatrész     | S6E                                   | Sznaner 86M, FX és F7               |
+| ------------- | ------------------------------------- | ----------------------------------- |
+| Zigbee-rádió  | `/dev/ttyS5`                          | `/dev/ttyS3`                        |
+| Relék         | `gpio114` és `gpio115` (opcionális)   | `/proc/vendor/relay_{first..forth}` |
+| Klímaérzékelő | CHT8305 a `twi.1` buszon (opcionális) | Nincs adat                          |
+
+Az S6E-n le kell állítani a `/oem/ember-host/bin/*` és a `ty_launcher` folyamatokat, mielőtt más szoftver használhatná a Zigbee-rádiót.
+
+A firmware elemzése és tulajdonosi beszámolók alapján: [a Zigbee soros portja](https://github.com/seaky/nspanel_pro_tools_apk/discussions/147), [az átjáró könyvtára](https://github.com/seaky/nspanel_pro_tools_apk/discussions/164#discussioncomment-11735301), [az S6E reléi](https://github.com/seaky/nspanel_pro_tools_apk/issues/95), [a T6E firmware-verzióinak összehasonlítása](https://github.com/seaky/nspanel_pro_tools_apk/issues/102#issuecomment-2654668918).

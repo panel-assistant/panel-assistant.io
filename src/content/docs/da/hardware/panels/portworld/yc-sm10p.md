@@ -1,6 +1,6 @@
 ---
 title: Portworld YC-SM10P
-description: En ejers erfaringer med betjeningspanelet i Home Assistant og resultater fra afgrænsede test af Portworld YC-SM10P.
+description: Ejerrapporter om kompatibilitet og specifikationer for Portworld YC-SM10P.
 vendor: Portworld
 model: YC-SM10P
 soc: Rockchip RK3566. 2026-udgaven med Android 14 har RK3576
@@ -10,7 +10,7 @@ sold_as:
   - brand: Sunworld
     name: 'YC-SM10P'
     note: 'Nogle sælgere fører modellen under navnet Sunworld'
-support: Community-tested
+support: Testet af fællesskabet
 evidence: []
 ownerReports:
   - schemaVersion: 1
@@ -35,7 +35,7 @@ ownerReports:
     results:
       - behavior: dashboard
         outcome: works
-        notes: Ejeren rapporterede, at Home Assistants betjeningspanel fungerede godt med den indbyggede visningsmotor og profilen Generic. Betjening med tryk på skærmen blev ikke verificeret særskilt.
+        notes: Ejeren rapporterede, at betjeningspanelet fungerede godt med den indbyggede visningsmotor og profilen Generic. Berøringsbetjening blev ikke verificeret særskilt.
     limitations:
       - Rapporten om betjeningspanelet er fra før testene med fællesskabets profil. Se den efterfølgende rapport for de korrigerede oplysninger om sensorerne.
   - schemaVersion: 1
@@ -66,7 +66,7 @@ ownerReports:
         notes: Ved dvale og vækning observerede ejeren værdierne 4 / 0 for bagbelysningens strømtilstand og 0 / 120 for lysstyrken.
       - behavior: light
         outcome: fails
-        notes: 'Rettelse: Sensoren, som først blev meldt fungerende, reagerede ikke. En loglinje om sensorernes opstart dokumenterede ingen måling.'
+        notes: 'Rettelse: Den sensor, der oprindeligt blev angivet som fungerende, reagerede ikke. En loglinje om sensorernes opstart bekræftede ikke, at der var foretaget en måling.'
       - behavior: proximity
         outcome: fails
         notes: 'Rettelse: Den angivne sensor reagerede ikke. Den oprindelige melding om, at den virkede, blev trukket tilbage.'
@@ -81,16 +81,20 @@ ownerReports:
         notes: Der er ikke rapporteret om relæer.
     limitations:
       - Den aktive profil fra fællesskabet var version 0.1.1. Den præcise revisionshash er ukendt.
-      - Direkte brug af su virkede. Det var stadig uafklaret, om root-hjælperen kunne bevares.
-      - Kompatibilitet med betjeningspanelet var tidligere rapporteret på Generic og blev ikke verificeret særskilt med denne profil i den efterfølgende ejerrapport.
+      - Direkte brug af su virkede. Det var stadig uafklaret, om hjælperen kunne forblive aktiv.
+      - Kompatibilitet med betjeningspanelet var tidligere rapporteret med profilen Generic og blev ikke verificeret særskilt med denne profil i denne rapport.
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-En ejer rapporterer, at de grundlæggende funktioner i Home Assistants betjeningspanel virker med profilen Generic. Resultaterne for de enkelte betjeningsfunktioner og sensorer er angivet særskilt. Det er ikke en undersøgelse på testbænk, og resultaterne gælder ikke nødvendigvis alle firmwareversioner.
+En ejer rapporterer, at betjeningspanelets grundlæggende funktioner virker med profilen Generic på udgaven med RK3566 og Android 11. Rapporterne ovenfor viser særskilte resultater for de enkelte betjeningsfunktioner og sensorer. Vi har ikke selv udført testene, og de dækker ikke alle firmwareversioner.
 
 <a id="published-specifications"></a>
 
 ## Offentliggjorte specifikationer
 
-Annoncer på AliExpress angiver en skærm på 10,1 tommer med 1280 × 800 pixels. To udgaver sælges under samme modelnavn. Én annonce beskriver en Rockchip RK3566 med Android 11. Ejerrapporterne ovenfor gælder denne udgave. En anden annonce beskriver en 2026-udgave med RK3576, Android 14, 4 GB RAM, IPS-skærm og RJ45, RS485 og USB Type-C. En tredje annonce sælger panelet som Sunworld YC-SM10P.
+To udgaver har samme modelnavn, så tjek chippen (RK3566 eller RK3576) og Android-versionen, før du køber. Sælgerne angiver en skærm på 10,1 tommer med 1280 × 800 pixels.
 
-Oplysningerne stammer fra sælgernes annoncer i november 2026 og bygger ikke på målinger. Mærkefeltet i en annonce viser ikke, hvem sælgeren er. [Annonce for RK3566](https://www.aliexpress.com/item/1005011952795896.html), [annonce for RK3576](https://www.aliexpress.com/item/1005012371267912.html), [annonce med Sunworld-navnet](https://www.aliexpress.com/item/1005012467458518.html).
+- **[Annonce for RK3566](https://www.aliexpress.com/item/1005011952795896.html):** Android 11, den udgave, som ejerrapporterne gælder.
+- **[Annonce for RK3576](https://www.aliexpress.com/item/1005012371267912.html):** en 2026-udgave med Android 14, 4 GB RAM, IPS-skærm, RJ45, RS485 og USB Type-C.
+
+Sælges også som [Sunworld YC-SM10P](https://www.aliexpress.com/item/1005012467458518.html). Det er oplysninger fra sælgernes annoncer, læst i november 2026, ikke måleresultater.

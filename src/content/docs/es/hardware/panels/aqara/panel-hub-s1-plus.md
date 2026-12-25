@@ -1,6 +1,6 @@
 ---
 title: Aqara Panel Hub S1 Plus
-description: Datos de hardware obtenidos del análisis del firmware y límites del sistema operativo y ADB de fábrica del Aqara Panel Hub S1 Plus. El firmware de fábrica está bloqueado y no es compatible; se requiere Android preparado por el propietario.
+description: Con el firmware de fábrica, el Aqara Panel Hub S1 Plus está bloqueado y Panel Assistant no lo admite. Datos de hardware para propietarios que ya usan su propio Android en el panel.
 vendor: Aqara
 model: Panel Hub S1 Plus
 soc: Allwinner R818 / A133
@@ -8,7 +8,7 @@ android: '10'
 support: Investigación
 root: Ninguno en el firmware de fábrica; gestor de arranque bloqueado y compilación de producción de tipo user
 webview_ships_with: 'WebView del sistema AOSP Chromium 74.0.3729.186 (armeabi-v7a, firmware 4.5.80_0016.0017)'
-webview_can_reach: 'Requiere actualizar a un WebView moderno armeabi-v7a de 32 bits en Android preparado por el propietario'
+webview_can_reach: 'Requiere actualizar WebView a una versión moderna de 32 bits para armeabi-v7a en el Android preparado por el propietario'
 evidence: [firmware]
 requires_custom_os: true
 sold_as:
@@ -17,31 +17,91 @@ sold_as:
 sidebar:
   label: Panel Hub S1 Plus
   order: 1
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-:::note
-**Solo análisis de firmware: el proyecto no ha probado ninguna unidad física y no se incluye ningún perfil para este panel.** El firmware Aqara de fábrica no es compatible. Los datos de hardware de esta página se registran solo como referencia, también para propietarios que ya mantienen su propio entorno Android preparado fuera del ámbito de instalación de Panel Assistant.
-:::
+Panel Assistant no es compatible con este panel si usa el firmware de fábrica de Aqara. [Elige un panel compatible](/es/install/supported-panels/) si aún estás buscando uno.
 
-## Limitaciones del firmware de fábrica
+Estos datos son para propietarios que ya usan su propio Android en el panel. Proceden del firmware `4.5.80_0016.0017`. No hemos probado ningún panel físico. No se incluye un perfil para este panel, por lo que la aplicación del panel usaría Generic, sin control de los relés ni de la radio Zigbee.
 
-El análisis del firmware de fábrica `4.5.80_0016.0017` confirma que el Aqara Panel Hub S1 Plus se entrega con un gestor de arranque bloqueado y una compilación de producción de Android 10 de tipo `user` bloqueada (API 29, `QP1A.191105.004`, `ro.secure=1`, `ro.adb.secure=1`, `ro.debuggable=0`, `persist.sys.usb.config=none`), sin Opciones de desarrollador ni interruptor ADB accesibles al usuario en `LumiSettings`. Como el firmware de fábrica no expone ninguna vía de instalación por ADB sin root, el panel no es compatible con dicho firmware. Panel Assistant no desarrolla soporte para el sistema operativo de fábrica ni proporciona instrucciones para desbloquear el gestor de arranque, flashear u obtener acceso elevado.
+<a id="stock-firmware"></a>
 
-## Modelos e identidad de la placa
+## Firmware de fábrica
 
-- **Nombres comerciales e identificadores de modelo:** Aqara Panel Hub S1 Plus / MagicPad S1 Plus (`lumi.switch.agl003` global para EU/US/AU/KR, `lumi.switch.acn034` para CN, códigos del fabricante `JYMKP01LM` con Wi-Fi y `JYMKP02LM` con Ethernet USB `eth0`).
-- **Identidad de la placa y del fabricante:** `Allwinner/peony_evb2/peony-perf1` (`QUAD-CORE R818 EVB2`, `ro.board.platform=peony`), junto con las propiedades `ro.sys.name=Aqara-Panel`, `ro.sys.model=lumi.switch.acn034` y `ro.sys.manufacturer=Aqara` en `/vendor/etc/build.prop`.
-- **Firmware examinado:** `4.5.80_0016.0017`.
+El panel tiene el gestor de arranque bloqueado y una compilación de producción de Android 10 bloqueada. Su aplicación de ajustes, `LumiSettings`, no ofrece al usuario las Opciones de desarrollador ni un interruptor para activar ADB. No hay forma de instalar aplicaciones por ADB sin root. No proporcionamos instrucciones para desbloquear el panel, flashearlo ni obtener acceso con privilegios elevados.
 
-## Referencia de hardware para dispositivos preparados por el propietario
+<a id="models"></a>
 
-Las interfaces siguientes proceden del análisis estático del firmware `4.5.80_0016.0017` y no se han verificado en un dispositivo físico.
+## Modelos
 
-- **SoC, ABI, WebView y TLS:** Allwinner R818 / A133 (`sun50iw10p1`, `peony`), Android 10 (API 29), **espacio de usuario exclusivamente `armeabi-v7a` de 32 bits** (`ro.product.cpu.abilist=armeabi-v7a,armeabi`; `abilist64` está vacío). Todo APK o WebView del sistema (`product/app/webview`) instalado en una unidad preparada por el propietario requiere binarios `armeabi-v7a`. Los APK de 64 bits (`arm64-v8a`) no se pueden ejecutar. El WebView de fábrica es Chromium `74.0.3729.186` (`armeabi-v7a`), demasiado antiguo para los paneles de control actuales de Home Assistant, por lo que hace falta un WebView `armeabi-v7a` moderno o el motor de renderizado integrado. `/system/etc/security/cacerts/` (138 CA raíz) incluye `ISRG Root X1` de Let’s Encrypt (`6187b673.0`) y omite `ISRG Root X2` (`8794b4e3.0`). Las cadenas HTTPS de Let’s Encrypt deben llegar a `ISRG Root X1`, directamente o mediante una firma cruzada X1.
-- **Relés de la base de pared y medición de potencia:** El microcontrolador Huada HC32 (`UniverBase`) de la base de pared extraíble los gestiona por UART `/dev/ttyS3` (`115200 8N1`, `0777`, `system:system`), sin usar GPIO directos ni nodos sysfs `/sys/class/strelay`. `/vendor/bin/bracket_cli /dev/ttyS3 115200 0 <res_id> [val]` permite acceder a los canales de relé `4.1.85`–`4.3.85` (CH1–CH3), la potencia activa de la carga `0.12.85` (W), la energía acumulada `0.13.85`, el estado de protección `8.0.2014` (`0` normal, `1` sobrecalentamiento a `85 °C`, `2` sobrecarga a `2200 W`) y la versión de firmware del microcontrolador de la base `8.0.2022`. Detén los servicios `ha_*` del fabricante (`sys.svc.gateway=100`) antes de acceder directamente a `/dev/ttyS3` para evitar que compitan con `ha_master` por el puerto serie.
-- **Radio Zigbee / Thread:** RCP Multi-PAN Zigbee/Thread Silicon Labs EFR32MG en SPI `/dev/spidev2.0` (`4 MHz` en funcionamiento, `2 MHz` durante OTA, IRQ `PH19` / `gpio243`, activación `PB8` / `gpio40`, reinicio `PB7` / `gpio39`), asociado en el firmware de fábrica con `cpcd` y `zigbeed` / `Z3Gateway` / `ha_matter` (PTY `/dev/ttyZigbeeNCP`). Detén los servicios `zigbee_*` del fabricante (`sys.zigbee.ota=21`) antes de tomar control directo de SPI.
-- **Micrófonos y audio:** Matriz de micrófonos digitales de 4 canales (`SUNXI-DMIC`) mediante Android `AudioRecord` (tarjeta de mezclador ALSA `1`, controles `0..3` mediante `tinymix`), más altavoz (`SUNXI-CODEC`, activación del amplificador de potencia `PF2`).
-- **Sensores de proximidad y luz ambiental:** Android `SensorManager` expone el sensor de proximidad de tiempo de vuelo (ToF) VisionICs `VI5300` (`twi1` `0x6c`, `"vi5300 Proximity Sensor"`) como `TYPE_PROXIMITY`, con polaridad **binaria invertida** (`1.0` = cerca, `0.0` = lejos). `/dev/vi5300` ofrece la distancia sin procesar en milímetros y el umbral de activación (`ioctl` `0x8010700c` lee la estructura de distancia de 16 bytes y `0x4004700f` fija el umbral en mm). La luz ambiental usa `MK6212` (`twi1` `0x43`, `"mk6212 Ambient Light Sensor"`, `TYPE_LIGHT`). `VI5300` queda inactivo tras reiniciar hasta que se ejecuta `/system/bin/vi5300 -s` (`setprop sys.gateway.config 3`).
-- **Software del fabricante e inicialización al arrancar:** En unidades preparadas por el propietario en las que se sustituye la interfaz de Aqara, `com.lumi.systemmanager` (`SystemManager.apk`) ejecuta `setprop sys.gateway.config 3` al arranque para iniciar la medición de distancia de `VI5300`. Si deshabilitas `com.lumi.systemmanager` conserva ese paso de arranque o `TYPE_PROXIMITY` quedará inactivo permanentemente. Conserva `com.lumi.settings` (`LumiSettings.apk`), ya que el firmware de fábrica carece de `Settings.apk` de AOSP. El análisis estático del firmware señala estos paquetes de fábrica como candidatos a deshabilitar al sustituir la interfaz de Aqara, aún sin verificar en un dispositivo real, incluida la aplicación OTA `com.lumi.ota`: `com.aqara.inhome.launcher`, `com.aqara.inhome.manager`, `com.aqara.inhome.vassistant`, `com.aqara.inhome.embedded_chat`, `com.aqara.music`, `com.lumi.siri`, `com.lumi.dream`, `com.lumi.ota`, `com.lumi.aging`, `com.goodix.rawdata`, `com.lumi.factory` y `com.android.gallery3d`.
-- **Pantalla, control táctil, RTC y temperatura:** MIPI DSI de 4 líneas `gc9702_lcd` (`720x1440` vertical / `1440x720` horizontal, `ro.sf.lcd_density=240`). Retroiluminación mediante `Settings.System.screen_brightness` (`0`–`255`) o `/sys/class/leds/lcd-backlight/brightness` (solo `system:system`, hardware `pwm3` a `50 kHz`). Controlador táctil capacitivo Goodix (`twi0` `0x5d`, `/sys/class/ctp/tp_version`), RTC de hardware `sd2059` (`twi1` `0x32`) y temperatura del SoC en `/sys/class/thermal/thermal_zone0/temp` (milésimas de grado Celsius).
-- **No disponible:** Opciones de desarrollador ni selector ADB accesibles al usuario en el firmware de fábrica, ejecución de 64 bits (`arm64-v8a`), `ISRG Root X2` de Let’s Encrypt (`8794b4e3.0`) en el almacén de CA de fábrica (sí incluye `ISRG Root X1`), cámara física (aunque hay componentes HAL de cámara inactivos en `/vendor/etc/init`), sensores de aceleración, giro, campo magnético, temperatura y humedad, nodos sysfs de relé GPIO directo, y `/dev/ttyS2`, `/dev/ttyS4` y `/dev/ttyS5` (deshabilitados en DTS).
+| Detalle                                   | Valor                                                  |
+| ----------------------------------------- | ------------------------------------------------------ |
+| ID de modelo, global (EU, US, AU, KR)     | `lumi.switch.agl003`                                   |
+| ID de modelo, China                       | `lumi.switch.acn034`                                   |
+| Código de producto, Wi-Fi                 | `JYMKP01LM`                                            |
+| Código de producto, Ethernet USB (`eth0`) | `JYMKP02LM`                                            |
+| Placa                                     | `Allwinner/peony_evb2/peony-perf1`, plataforma `peony` |
+
+<a id="apps-webview-and-https"></a>
+
+## Aplicaciones, WebView y HTTPS
+
+- **Aplicaciones:** solo se ejecutan las compilaciones `armeabi-v7a` de 32 bits, no las `arm64-v8a`.
+- **WebView:** la versión de fábrica de Chromium `74.0.3729.186` es demasiado antigua para los paneles de control actuales de Home Assistant. Sustitúyela por la compilación moderna `armeabi-v7a` que figura en [la fila de este panel](/es/hardware/guides/update-the-webview/#stock-versions-and-known-working-replacements). No hemos confirmado que funcione en este panel. El motor de renderizado integrado de Panel Assistant también la necesita.
+- **HTTPS:** el almacén de certificados de fábrica incluye `ISRG Root X1`, pero no `ISRG Root X2`. Si usas Let's Encrypt, tu cadena de certificados debe llegar a `ISRG Root X1`, directamente o mediante una firma cruzada. [Solucionar un error de certificado](/es/manage/troubleshooting/#https-and-lets-encrypt-certificate-errors).
+
+<a id="replacing-the-aqara-apps"></a>
+
+## Sustitución de las aplicaciones de Aqara
+
+En cada arranque, `com.lumi.systemmanager` ejecuta `setprop sys.gateway.config 3` para iniciar el sensor de proximidad. Desactiva la aplicación solo si otro proceso ejecuta ese comando al arrancar. De lo contrario, el sensor nunca se iniciará.
+
+Conserva `com.lumi.settings`, ya que el panel no incluye la aplicación Ajustes estándar de Android.
+
+El análisis estático del firmware identifica las siguientes aplicaciones que se podrían desactivar. No hemos probado a desactivar ninguna en un panel físico. `com.lumi.ota` es la aplicación de actualizaciones.
+
+- **Aqara:** `com.aqara.inhome.launcher`, `com.aqara.inhome.manager`, `com.aqara.inhome.vassistant`, `com.aqara.inhome.embedded_chat`, `com.aqara.music`
+- **Lumi:** `com.lumi.siri`, `com.lumi.dream`, `com.lumi.ota`, `com.lumi.aging`, `com.lumi.factory`
+- **Otras:** `com.goodix.rawdata`, `com.android.gallery3d`
+
+<a id="relays-and-power-metering"></a>
+
+## Relés y medición de potencia
+
+Primero detén los servicios `ha_*` del fabricante (`sys.svc.gateway=100`), que compiten por el puerto serie. La base de pared extraíble controla los relés por `/dev/ttyS3` a `115200 8N1`, sin GPIO directos ni nodos sysfs.
+
+Comando: `/vendor/bin/bracket_cli /dev/ttyS3 115200 0 <res_id> [val]`
+
+| ID de recurso                | Función                                                                             |
+| ---------------------------- | ----------------------------------------------------------------------------------- |
+| `4.1.85`, `4.2.85`, `4.3.85` | Relés 1 a 3                                                                         |
+| `0.12.85`                    | Potencia de la carga (W)                                                            |
+| `0.13.85`                    | Energía total                                                                       |
+| `8.0.2014`                   | Protección: `0` normal, `1` sobrecalentamiento (`85 °C`), `2` sobrecarga (`2200 W`) |
+| `8.0.2022`                   | Versión del firmware de la base de pared                                            |
+
+<a id="zigbee-and-thread-radio"></a>
+
+## Radio Zigbee y Thread
+
+Detén los servicios `zigbee_*` del fabricante (`sys.zigbee.ota=21`) antes de usar la radio directamente. Es un coprocesador de radio (RCP) Multi-PAN Silicon Labs EFR32MG.
+
+| Conexión     | Valor                                                                     |
+| ------------ | ------------------------------------------------------------------------- |
+| SPI          | `/dev/spidev2.0`, `4 MHz` en funcionamiento, `2 MHz` para actualizaciones |
+| Interrupción | `PH19` / `gpio243`                                                        |
+| Activación   | `PB8` / `gpio40`                                                          |
+| Reinicio     | `PB7` / `gpio39`                                                          |
+
+<a id="sensors-sound-and-screen"></a>
+
+## Sensores, sonido y pantalla
+
+- **Proximidad:** `VI5300`, `TYPE_PROXIMITY` de Android, con **polaridad binaria invertida** (`1.0` = cerca, `0.0` = lejos). Tras reiniciar, permanece inactivo hasta que se ejecuta `/system/bin/vi5300 -s` (`setprop sys.gateway.config 3`).
+- **Distancia en milímetros:** `/dev/vi5300`. El comando `ioctl` `0x8010700c` lee la estructura de distancia de 16 bytes y `0x4004700f` fija el umbral de activación.
+- **Luz ambiental:** `MK6212`, `TYPE_LIGHT`.
+- **Sonido:** altavoz y matriz de micrófonos digitales de 4 canales (`AudioRecord`, controles de micrófono del `0` al `3` en la tarjeta ALSA `1`).
+- **Pantalla:** `720x1440` en vertical o `1440x720` en horizontal, densidad `240`.
+- **Retroiluminación:** `Settings.System.screen_brightness`, de `0` a `255`. Solo `system` tiene acceso a `/sys/class/leds/lcd-backlight/brightness`.
+- **Temperatura del procesador:** `/sys/class/thermal/thermal_zone0/temp`, en milésimas de °C.
+- **No incluye:** cámara, acelerómetro, giroscopio, magnetómetro ni sensores de temperatura o humedad.

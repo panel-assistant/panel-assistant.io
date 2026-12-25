@@ -1,49 +1,62 @@
 ---
 title: Shelly Wall Display X2
-description: Dane sprzętowe Shelly Wall Display X2, panelu SC7731E o przekątnej 6.9 cala z Androidem 8.1 i nazwą kodową Pegasus.
+description: Dane sprzętowe Shelly Wall Display X2, panelu o przekątnej 6,9 cala z układem SC7731E i Androidem 8.1, o nazwie kodowej Pegasus.
 vendor: Shelly
 model: Wall Display X2
 soc: SC7731E
 android: '8.1'
-screen: 6.9 in, 1440 × 720
+screen: 6,9 cala, 1440 × 720
 support: Nieprzetestowany
 root: Nie ustalono dla tego modelu
-webview: 'Nie ustalono (ścieżka WallDisplay nie zawiera pakietu OTA WebView dla tego modelu)'
-released: '2025-01 (szac.)'
+webview_ships_with: 'Nie ustalono'
+webview_can_reach: 'Nie ustalono — brak potwierdzonego sposobu aktualizacji dostawcy WebView dla tego modelu'
+released: '2025-01 (est.)'
 evidence: [firmware, documented]
 sidebar:
   label: Wall Display X2
   order: 2
-sourceCommit: 2ef99e6f646c9c16596e51ebee3c239cce4ec471
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-:::note
-**Nie przetestowano żadnego egzemplarza tego modelu.** Panel Assistant dopasowuje go do dołączonego starszego profilu Shelly, którego nie uruchomiono jeszcze na żadnym X2. [Strona rodziny Wall Display](/pl/hardware/panels/shelly/) opisuje pochodzenie informacji, mechanizm OTA firmware, model dostępu i uwagi o bezpieczeństwie wspólne dla całej linii.
-:::
+**Nie przetestowano żadnego egzemplarza tego modelu.** Zapytaj Shelly, jak włączyć debugowanie USB w swoim modelu z daną wersją firmware. Po włączeniu debugowania użyj [instalatora USB](/pl/install/install-over-usb/) i kabla USB do przesyłania danych.
 
-Wall Display X2, o nazwie kodowej firmware **Pegasus**, to panel 6.9 in 1440×720 oparty na Spreadtrum/UNISOC SC7731E (Cortex-A7), z Androidem 8.1. Korzysta ze starszej ścieżki OTA **WallDisplay** (armeabi-v7a), podobnie jak [oryginalny model](/pl/hardware/panels/shelly/wall-display/).
+<a id="initial-debugging-access"></a>
 
 ## Początkowy dostęp do debugowania
 
-**Sieciowe ADB na porcie TCP 5555 bez komputera: nie ustalono dla tego modelu.** Początkowe debugowanie USB i odblokowanie z menu producenta także nie są tutaj zweryfikowane. [Procedura X2i](/pl/hardware/panels/shelly/wall-display-x2i/#unlocking-developer-mode) jest potwierdzona tylko na X2i; wspólne firmware nie dowodzi, że działa tutaj. Poproś Shelly o procedurę dla swojego modelu i firmware. Użyj [instalatora USB](/pl/install/install-over-usb/) dopiero po udostępnieniu debugowania USB i połączenia danych USB. Sama kompilacja obsługująca root nie włącza debugowania.
+[Procedurę odblokowania X2i](/pl/hardware/panels/shelly/wall-display-x2i/#unlocking-developer-mode) potwierdzono tylko na X2i. Nie ustalono, czy na X2 można przeprowadzić instalację bez komputera przez sieciowe ADB na porcie TCP 5555.
 
-## Także sprzedawany jako
+<a id="panel-profile"></a>
 
-Shelly Wall Display X2, SAWD-2A1XX10EU1, nazwa kodowa firmware Pegasus, identyfikator urządzenia e500_7731e_32u_o.
+## Profil panelu
 
-|             |                                                                                                                                                                                                                                                 |
-| ----------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| SoC         | Spreadtrum/UNISOC **SC7731E**, Cortex-A7                                                                                                                                                                                                        |
-| Wyświetlacz | **1440×720**, 6.9 in                                                                                                                                                                                                                            |
-| Android     | 8.1                                                                                                                                                                                                                                             |
-| ABI         | armeabi-v7a                                                                                                                                                                                                                                     |
-| Czujniki    | Udokumentowane temperatura, wilgotność, światło otoczenia i zbliżenie; udostępnianie przez API Androida niezweryfikowane                                                                                                                        |
-| Przekaźnik  | 1 wyjście                                                                                                                                                                                                                                       |
-| Root        | Nie ustalono dla tego modelu; brak ustalonych dowodów typu kompilacji OTA konkretnie dla tego modelu                                                                                                                                            |
-| Premiera    | Około stycznia 2025 (szac.); zapowiedziany z serią Shelly Gen4 na CES 2025 ([własna strona prasowa Shelly o CES 2025](https://us.shelly.com/blogs/media-kit/shelly-is-set-to-launch-shelly-dimmer-gen3-and-shelly-wall-display-x2-at-ces-2025)) |
+Od wersji 1.0.10 aplikacji panelu model X2 ma własny profil oparty na firmware Shelly. Działania profilu nie potwierdzono na fizycznym panelu. Aplikacja wybiera go na podstawie podanej niżej nazwy kodowej lub numeru modelu. Panel zgłaszający tylko nazwę płyty głównej, `e500_7731e`, otrzymuje wspólny starszy profil Shelly.
 
-[Strona rodziny Wall Display](/pl/hardware/panels/shelly/) zawiera pełne uzasadnienie modelu dostępu, punkty końcowe aktualizacji OTA (ścieżka `WallDisplay`) i historię wersji firmware.
+<a id="specifications"></a>
+
+## Dane techniczne
+
+|                             |                                                                                                                                            |
+| --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| Numer modelu                | SAWD-2A1XX10EU1                                                                                                                            |
+| Nazwa kodowa                | Pegasus                                                                                                                                    |
+| Identyfikator urządzenia    | e500_7731e_32u_o                                                                                                                           |
+| SoC                         | Spreadtrum/UNISOC **SC7731E**, Cortex-A7                                                                                                   |
+| Wyświetlacz                 | **1440×720**, 6,9 cala                                                                                                                     |
+| Android                     | 8.1                                                                                                                                        |
+| ABI                         | armeabi-v7a                                                                                                                                |
+| Dźwięk                      | Udokumentowano **mikrofon** i **głośnik** o mocy 0,8 W. Nie przetestowano funkcji głosowych                                                |
+| Czujniki                    | Udokumentowano czujniki temperatury, wilgotności, światła otoczenia i zbliżenia. Nie zweryfikowano, czy aplikacje mogą odczytywać ich dane |
+| Przekaźnik                  | 1 wyjście, zobacz [sterowanie przekaźnikiem](/pl/hardware/panels/shelly/#built-in-sensors-and-relay)                                       |
+| Root                        | Nie ustalono                                                                                                                               |
+| Kanał aktualizacji firmware | **WallDisplay** (starszy)                                                                                                                  |
+| Premiera                    | Styczeń 2025 (szac.)                                                                                                                       |
+
+Aktualizacje firmware i dostęp: [rodzina Wall Display](/pl/hardware/panels/shelly/).
+
+<a id="source"></a>
 
 ## Źródło
 
-[Baza wiedzy Shelly Wall Display X2](https://kb.shelly.cloud/knowledge-base/shelly-wall-display-x2).
+- [Baza wiedzy Shelly X2](https://kb.shelly.cloud/knowledge-base/shelly-wall-display-x2)
+- [Strona prasowa Shelly o CES 2025](https://us.shelly.com/blogs/media-kit/shelly-is-set-to-launch-shelly-dimmer-gen3-and-shelly-wall-display-x2-at-ces-2025)

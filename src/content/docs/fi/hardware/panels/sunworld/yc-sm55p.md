@@ -1,6 +1,6 @@
 ---
 title: Sunworld YC-SM55P
-description: Omistajan raportoima Sunworld YC-SM55P:n kojelautayhteensopivuus ja rajatut testitulokset.
+description: Yhdistä Sunworld YC-SM55P Panel Assistantiin ja katso, mikä omistajan mukaan toimi.
 vendor: Sunworld
 model: YC-SM55P
 android: '14'
@@ -36,26 +36,44 @@ ownerReports:
         notes: Omistaja vahvisti, ettei laitteessa ollut läheisyysanturia.
       - behavior: leds
         outcome: not-fitted
-        notes: Omistajan mukaan laitteessa ei ollut värillisiä LEDejä.
+        notes: Omistajan mukaan laitteessa ei ollut värillisiä ledejä.
     limitations:
       - Raportti koskee Generic-profiilia. Myöhemmin julkaistu yhteisöprofiili ei osoita sen aktivoituneen eikä vahvista laitteistotukea.
-      - Myyntinimi on Sunworld YC-SM55P ja piirilevy Portworld P76S01. Androidin ilmoittama raakamalli on rk3576s_u.
+      - Myyntinimi on Sunworld YC-SM55P ja piirilevy Portworld P76S01. Androidin ilmoittama alkuperäinen mallitunnus on rk3576s_u.
       - Omistaja vahvisti, ettei laitteessa ollut kameraa. Pelkät laiteohjelmiston ilmoitukset eivät osoita, että komponentti on asennettu.
-sourceCommit: f48cae37b1569e09b02fb20336a54a662dfcbac6
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
-
-Omistaja raportoi kojelaudan perustason yhteensopivuudesta Generic-profiililla. Yksittäisten ohjainten ja anturien tulokset on eritelty alla. Kyseessä ei ole laitteiston penkkitesti eikä väite kaikkien laiteohjelmistoversioiden toiminnasta.
 
 <a id="initial-debugging-access"></a>
 
-## Virheenkorjausyhteyden ensimmäinen käyttöönotto
+## Virheenkorjausyhteyden käyttöönotto
 
-Tutkitussa Android 14 -koontiversiossa (`P76S01-A14-55P-MIPI-720x1280-20260722-V0.02`) paneelissa on vakio-Android 14 (`Launcher3QuickStep` ja Androidin oma Asetukset-sovellus ilman valmistajan kioskilukitusta). **Sekä USB-virheenkorjaus että verkko-ADB TCP-portissa 5555 ovat heti käytössä.** Yhdistä paneeli Wi-Fi- tai Ethernet-verkkoon, katso sen IP-osoite asetuksista ja anna Panel Assistantille osoite `<ip>:5555`. Voit myös kytkeä tiedonsiirtoa tukevan USB-kaapelin ja käyttää [USB-asennusohjelmaa](/fi/install/install-over-usb/). Käytettävissä on myös Android 14:n tavallinen valikkopolku **Asetukset → Tietoja tabletista → Koontiversion numero** (napauta seitsemän kertaa) → **Järjestelmä → Kehittäjäasetukset**.
+1. Yhdistä paneeli Wi-Fi- tai Ethernet-verkkoon ja katso sen IP-osoite asetuksista.
+2. Valitse Panel Assistantissa **Lisää verkossasi oleva paneeli** ja anna IP-osoite ilman porttinumeroa. Panel Assistant kokeilee automaattisesti porttia 5555.
 
-Myynti-ilmoituksissa tarjotaan myös Android 11- ja 13-versioita, joiden laiteohjelmistoa ei ole varmennettu. Tarkista ennen tilaamista, minkä Android-version ostat. Jos paneeli jumittuu, katso [Jumittuneen paneelin palauttaminen](/fi/hardware/guides/rescue-a-stuck-panel/).
+Voit myös käyttää tiedonsiirtoa tukevaa USB-kaapelia ja [USB-asennusohjelmaa](/fi/install/install-over-usb/). USB-portin sijaintia kotelossa ei ole kirjattu tähän.
 
-<a id="published-specifications"></a>
+Tutkitussa koontiversiossa `P76S01-A14-55P-MIPI-720x1280-20260722-V0.02` on Android 14. USB-virheenkorjaus ja verkko-ADB TCP-portissa 5555 ovat oletuksena käytössä.
 
-## Julkaistut tekniset tiedot
+Jos virheenkorjaus ei ole paneelissasi käytössä, napauta kohtaa **Asetukset → Tietoja tabletista → Koontiversion numero** seitsemän kertaa. Avaa sitten **Järjestelmä → Kehittäjäasetukset** ja [ota virheenkorjaus käyttöön](/fi/install/prepare-a-panel/#1-developer-options-and-debugging-are-on).
 
-AliExpress-ilmoitus, jossa tuotemerkiksi on merkitty Sunworld, kuvaa laitteen 5,5 tuuman 1280 × 720 IPS-näytöllä, kahdella mikrofonilla, 1 W:n kaiuttimella ja RJ45-liitännällä varustetuksi. Kameraa ei ilmoituksen mukaan ole. Virransyöttö on 12 V DC tai Ethernetin kautta. Ilmoituksen otsikossa mainitaan myös RS485. Myyjät ilmoittavat paneelin käyttöjärjestelmäksi Android 11:n tai 13:n. Yllä oleva omistajan raportti koskee Android 14 -laitetta. Kyseessä ovat marraskuussa 2026 luetut myyjän tiedot, eivät mittaustulokset. [Myynti-ilmoitus](https://www.aliexpress.com/item/1005012430488902.html).
+Jos paneeli jumittuu, katso [Jumittuneen paneelin palauttaminen](/fi/hardware/guides/rescue-a-stuck-panel/).
+
+<a id="what-works"></a>
+
+## Mikä toimii
+
+Yhden omistajan mukaan kojelauta toimi Android 14:ssä Generic-profiililla. Ohjaimet ja anturit on lueteltu yllä olevassa omistajan raportissa. Toiminta voi vaihdella laiteohjelmistoversion mukaan.
+
+<a id="before-you-buy"></a>
+
+## Ennen ostoa
+
+Kysy myyjältä, minkä Android-version saat. Joissakin myynti-ilmoituksissa tarjotaan Android 11:tä tai 13:a. Kummankaan toimivuutta ei ole varmennettu.
+
+[Marraskuussa 2026 luetun AliExpress-ilmoituksen](https://www.aliexpress.com/item/1005012430488902.html) mukaan paneelissa on seuraavat ominaisuudet:
+
+- IPS-näyttö, ei kameraa
+- kaksi mikrofonia, 1 W:n kaiutin
+- RJ45-verkkoliitäntä, RS485 mainitaan vain otsikossa
+- virransyöttö 12 V:n tasavirralla tai Ethernetin kautta

@@ -3,12 +3,14 @@ title: Tuya TB-ZKP02M10GY
 description: 'Informacje z oferty panelu TB-ZKP02M10GY o przekątnej 10,1 cala sprzedawanego w serwisie Tuya Expo.'
 vendor: Tuya
 model: TB-ZKP02M10GY
-screen: 10.1 in
-support: Untested
+screen: 10,1 cala
+support: Nieprzetestowany
 evidence: [documented]
-sourceCommit: 0551cf94ff4c6a2a0712df07f29e36e00e5f7601
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-TSC Solution przedstawia TB-ZKP02M10GY w serwisie Tuya Expo jako panel sterowania o przekątnej 10,1 cala z Zigbee. Oferta podaje kolor czarny oraz wersje na rynek chiński i brytyjski. [Oferta dostawcy w serwisie Tuya Expo](https://www.tuyaexpo.com/product/1133230).
+Panel Assistant nie był testowany na tym panelu. Nie potwierdzono, jaki ma procesor i system operacyjny ani czy ma **mikrofon** lub **głośnik**.
 
-Oferta nie podaje procesora ani systemu operacyjnego. Nie zweryfikowano, czy ten panel jest powiązany z modelem [TPA10](/pl/hardware/panels/tuya/tpa10/) ani czy jest zgodny z Panel Assistant.
+Jeśli szukasz przetestowanego panelu Tuya o przekątnej 10,1 cala, zobacz [TPA10](/pl/hardware/panels/tuya/tpa10/). Nie potwierdzono, czy oba modele mają takie same podzespoły.
+
+TSC Solution przedstawia ten model w serwisie [Tuya Expo](https://www.tuyaexpo.com/product/1133230) jako panel sterowania o przekątnej 10,1 cala z Zigbee. Oferta podaje kolor czarny oraz wersje na rynek chiński i brytyjski.

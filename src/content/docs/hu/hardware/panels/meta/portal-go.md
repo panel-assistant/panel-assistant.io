@@ -1,6 +1,6 @@
 ---
 title: Meta Portal Go
-description: A 2021-es, akkumulátoros, 10,1 hüvelykes Meta Portal Go műszaki adatai, valamint a Panel Assistant várható működése a 10 hüvelykes, második generációs Portalon mért eredmények alapján.
+description: Mire számíthatsz, ha a Panel Assistantot a 2021-es, akkumulátoros, 10,1 hüvelykes Meta Portal Go készüléken futtatod? Még nem teszteltük.
 vendor: Meta
 model: Portal Go
 soc: Nem tették közzé
@@ -9,55 +9,69 @@ screen: 10,1 hüvelyk, 1280 × 800
 support: Teszteletlen
 root: Nincs rootjog. A Meta ADB-kapcsolója várhatóan elegendő.
 webview_ships_with: 'Ezen a modellen nem ismert'
-webview_can_reach: 'Nem ismert. Azt, hogy gyári firmware-en csak a Meta WebView-ja használható, a 10 hüvelykes, második generációs Portalon ellenőriztük. Ezen a modellen nincs ilyen ellenőrzés.'
+webview_can_reach: 'Nem ismert. A firmware csak a Meta WebView-ját fogadja el, így csak a Meta frissítheti újabb verzióra. Ezt a firmware-ből állapítottuk meg, készüléken még nem ellenőriztük.'
 released: '2021'
 evidence: [documented, platform]
 sidebar:
   label: Portal Go
   order: 4
-sourceCommit: e0363f58e1f5d1e1ef290e2bc3b240e3a89b015c
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-:::note
-**Teszteletlen.** A Panel Assistant még nem futott Portal Go készüléken, és a projekt még nem látta, milyen Android-kódnevet jelent. A Panel Assistant 1.1-ben a Portal Go saját profilt kap. A panelalkalmazás akkor választja ki, ha a készülék a közösségi kutatásban szereplő `terry` kódnevet jelenti. A profil működését még nem igazoltuk készüléken. A kamera és a mikrofon ki van kapcsolva benne, amíg nem ellenőrizzük őket ezen a modellen. Mivel a profil megadja az akkumulátort, a panel a Home Assistantban közzéteszi az akkumulátor töltöttségének, töltési állapotának, hőmérsékletének és állapotának érzékelőit, valamint a **Külső tápellátás csatlakoztatva** bináris érzékelőt.
-:::
+**Teszteletlen:** a Panel Assistant még egyetlen Portal Go készüléken sem futott. Az alábbi hivatkozások az általunk tesztelt [10 hüvelykes Portal (2. generáció)](/hu/hardware/panels/meta/portal-10-gen2/) útmutatójára mutatnak. Az utasítások többsége várhatóan itt is érvényes, mivel mindkét modellen ugyanaz a Meta-szoftver fut Android 10 alatt.
 
-A Portal Go a 2021-es hordozható Portal. Kijelzője ugyanúgy 10,1 hüvelykes és 1280×800 képpontos, mint a második generációs, 10 hüvelykes modellé. 44 Wh-s akkumulátorral és töltődokkolóval érkezik. Falipanelként általában a dokkolón marad. Az akkumulátor azért számít, mert egy folyamatosan bekapcsolt panel teljesen feltöltve tartja. A Meta ADB-dokumentációja erre a modellre is kiterjed. Az USB-C-port gumifedél mögött található.
+A Portal Go két dologban térhet el:
 
-|            | Portal Go                                     | 10 hüvelykes Portal (2. generáció), mért adatok |
-| ---------- | --------------------------------------------- | ----------------------------------------------- |
-| Kijelző    | 10,1 hüvelyk, 1280×800                        | 10,1 hüvelyk, 1280×800                          |
-| SoC        | Nem tették közzé                              | Qualcomm QCS605                                 |
-| Kamera     | 12 MP, ultraszéles látószög                   | 13 MP-es érzékelő                               |
-| Hang       | Négy mikrofon, két hangszóró és egy mélynyomó | Két mikrofon, egy hangszóró                     |
-| Tápellátás | 44 Wh-s akkumulátor, töltődokkoló             | Hálózati adapter                                |
-| Android    | 10                                            | 10                                              |
-| Megjelenés | 2021                                          | 2019                                            |
+- **A készülék elutasíthatja az alkalmazásfrissítéseket.** A Panel Assistant a `terry` kódnevű készülékeken még nem kapcsolja ki a Meta alkalmazásellenőrzését, képernyővédőjét és a felfelé húzható sávot. A közösségi kutatás szerint ez a modell kódneve.
+- **Előfordulhat, hogy a gyári visszaállítás nem működik.** Az első lépés a tápkábel kihúzása, de ebben a modellben akkumulátor is van. A visszaállítás mindent töröl, és az újbóli beállításhoz be kell jelentkezned a Meta-fiókodba.
 
-<a id="setup-and-use"></a>
+<a id="setup"></a>
 
-## Beállítás és használat
+## Beállítás
 
-<span lang="en">Everything below was measured on the [Portal 10" (2nd gen)](/hu/hardware/panels/meta/portal-10-gen2/) and is expected to apply here, because this model runs the same Meta software on the same Android 10 platform.</span> Ezen a modellen ezt nem ellenőriztük. A részletek az alábbi szakaszokban olvashatók.
+1. Olvasd el a [Vásárlás előtt](/hu/hardware/panels/meta/portal-10-gen2/#before-you-buy) című részt. A Meta-fiókodban bejelentkezve kell maradnod, különben előfordulhat, hogy nem tudod újra bekapcsolni az ADB-t.
+2. [Kapcsold be az ADB-t](/hu/hardware/panels/meta/portal-10-gen2/#enabling-adb), hogy a számítógépedről USB-C-adatkábelen keresztül telepíthesd az alkalmazást. Az USB-C-port gumifedél mögött található.
+3. [Telepítsd a Panel Assistantot](/hu/hardware/panels/meta/portal-10-gen2/#installing-panel-assistant).
+4. Opcionálisan kapcsold be az **USB-s ADB bekapcsolva tartása** beállítást a panel **Konfigurálás** oldalán, a **Rendszer** speciális beállításai között. Újraindítás után ez visszakapcsolhatja az USB-s hibakeresést, a hálózati hibakeresést viszont nem.
 
-- [Vásárlás előtt](/hu/hardware/panels/meta/portal-10-gen2/#before-you-buy), a bejelentkezve hagyandó Meta-fiókról és az újraindítás után megszakadó ADB-hozzáférésről.
-- [Az ADB engedélyezése](/hu/hardware/panels/meta/portal-10-gen2/#enabling-adb) és [a Panel Assistant telepítése](/hu/hardware/panels/meta/portal-10-gen2/#installing-panel-assistant).
-- [Mi működik?](/hu/hardware/panels/meta/portal-10-gen2/#what-works) és [Jelenlegi korlátok](/hu/hardware/panels/meta/portal-10-gen2/#current-limitations).
-- [Frissítések](/hu/hardware/panels/meta/portal-10-gen2/#updates), [adatvédelem](/hu/hardware/panels/meta/portal-10-gen2/#privacy) és [gyári visszaállítás](/hu/hardware/panels/meta/portal-10-gen2/#recovery-factory-reset).
+Lásd még a [Mi működik?](/hu/hardware/panels/meta/portal-10-gen2/#what-works), a [Jelenlegi korlátok](/hu/hardware/panels/meta/portal-10-gen2/#current-limitations), a [Frissítések](/hu/hardware/panels/meta/portal-10-gen2/#updates), az [Adatvédelem](/hu/hardware/panels/meta/portal-10-gen2/#privacy) és a [Gyári visszaállítás](/hu/hardware/panels/meta/portal-10-gen2/#recovery-factory-reset) című részeket.
 
-Az első indításkor a panelalkalmazás a Portal által jelentett adatok alapján választ profilt. Lásd, [hogyan ismeri fel a Portal modellt](/hu/hardware/panels/meta/#how-to-tell-which-model-you-have). A tulajdonosok a legtöbbet azzal segíthetnek, ha [beküldik](https://github.com/panel-assistant/android/issues) az adott modell által jelentett eszközkódnevet.
+<a id="camera-voice-and-battery"></a>
+
+## Kamera, hangasszisztens és akkumulátor
+
+Az alábbiak egyikét sem ellenőriztük még Portal Go készüléken.
+
+- **Kamera és hangasszisztens:** kezdetben mindkettő ki van kapcsolva. A **Konfigurálás** oldalon kapcsolhatod be őket, ha az Android kamerát és mikrofont is jelez.
+- **Akkumulátor:** a Home Assistantban várhatóan megjelennek az akkumulátor töltöttségét, töltési állapotát, hőmérsékletét és általános állapotát jelző érzékelők, valamint a **Külső tápellátás csatlakoztatva** bináris érzékelő. Ehhez a Panel Assistant 1.1 és olyan panel szükséges, amely a `terry` kódnevet jelenti.
+
+Ha van ilyen készüléked, kérjük, [küldd be](https://github.com/panel-assistant/ha-integration/issues/new?template=owner_hardware_report.md) az [általa jelentett kódnevet](/hu/hardware/panels/meta/#how-to-tell-which-model-you-have).
+
+<a id="hardware"></a>
+
+## Hardver
+
+|            | Portal Go                                     |
+| ---------- | --------------------------------------------- |
+| Kijelző    | 10,1 hüvelyk, 1280×800                        |
+| SoC        | Nem tették közzé                              |
+| Kamera     | 12 MP, ultraszéles látószög                   |
+| Hang       | Négy mikrofon, két hangszóró és egy mélynyomó |
+| Tápellátás | 44 Wh-s akkumulátor, töltődokkoló             |
+| Android    | 10                                            |
+| Megjelenés | 2021                                          |
 
 <a id="firmware"></a>
 
 ## Firmware-verziók
 
-A közösségi vizsgálat a Portal Go `terry` eszközkódnevű, `5051355900018050` firmware-t és `4.9.227-perf+` kernelt futtató változatát a CVE-2026-43499 tesztelt célpontjaként említi. A lehetséges előnyökről, a korlátokról és a forrásról lásd [a család biztonsági és üzembe helyezési tudnivalóit](/hu/hardware/panels/meta/#cve-2026-43499-and-community-provisioning). A Panel Assistant saját vizsgálatban nem ellenőrizte a sérülékenység kihasználását.
+[Portal Go firmware-verziók és letöltések](/hu/hardware/firmware/builds/meta-portal-go/).
 
-A [Portal Go firmware-katalógusában](/hu/hardware/firmware/builds/meta-portal-go/) megtalálod az indexelt buildeket, az eredeti Meta-letöltési címeket és az Internet Archive másolatait.
+A közösségi kutatás a `terry` kódnevű, `5051355900018050` firmware-t és `4.9.227-perf+` kernelt futtató készüléket a CVE-2026-43499 tesztelt célpontjaként említi. A Panel Assistantnak nincs szüksége a sérülékenység kihasználására, nem használja ki, és nem is tesztelte. Lásd a [biztonsági megjegyzést](/hu/hardware/panels/meta/#cve-2026-43499-and-community-provisioning).
 
 <a id="sources"></a>
 
 ## Források
 
-- [Tech Advisor, Portal Go](https://www.techadvisor.com/article/744754/portal-go-everything-you-need-to-know-about-the-portable-portal.html) és [Meta, a Portal Go műszaki adatai](https://www.meta.com/gb/portal/products/portal-go/tech-specs/) a kijelzőről, kameráról, hangról és akkumulátorról.
-- [Meta for Developers, a Portal beállítása androidos alkalmazásokhoz](https://developers.meta.com/horizon/documentation/android-apps/portal-setup/) az Android-verzióról, az ADB-eljárásról és az USB-C-portról.
+- [Tech Advisor](https://www.techadvisor.com/article/744754/portal-go-everything-you-need-to-know-about-the-portable-portal.html) és [a Meta műszaki adatai](https://www.meta.com/gb/portal/products/portal-go/tech-specs/): kijelző, kamera, hang és akkumulátor.
+- [Meta for Developers](https://developers.meta.com/horizon/documentation/android-apps/portal-setup/): Android-verzió, ADB és USB-C-port.

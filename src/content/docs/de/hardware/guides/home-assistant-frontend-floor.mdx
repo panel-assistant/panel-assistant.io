@@ -1,40 +1,41 @@
 ---
 title: Mindestversionen für das moderne Frontend von Home Assistant
-description: Home Assistant stellt eine moderne und eine ältere Version seines Dashboards bereit. Die Browser-Engine des Panels entscheidet, welche es erhält. Hier findest du die aktuellen Mindestversionen, ihre Entwicklung und die Folgen, wenn eine Engine darunter liegt.
+description: Welche Mindestversion der Browser-Engine das moderne Dashboard von Home Assistant erfordert, welche Nachteile ältere Versionen haben und wie sich die Mindestversionen entwickelt haben.
 sidebar:
   label: Mindestversionen für das moderne Frontend
   order: 2.5
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
 import FrontendFloor from '../../../../../components/FrontendFloor.astro';
 
-Home Assistant liefert sein Dashboard in zwei Versionen aus. Jedes Mal, wenn ein Panel Home Assistant öffnet, prüft die Seite die Browser-Engine. Erreicht sie die **Mindestversion für das moderne Frontend**, erhält sie die moderne Version. Ältere Engines erhalten die Legacy-Version, die in älteres JavaScript umgewandelt wurde und zusätzlichen Kompatibilitätscode enthält.
+Prüfe, ob die Browser-Engine deines Panels die unten angegebene **Mindestversion für das moderne Frontend** erreicht oder überschreitet. Ältere Engines erhalten die Legacy-Version, eine langsamere Variante des Dashboards von Home Assistant.
+
+Auf den meisten Panels ist die Browser-Engine die System-WebView von Android. Vergleiche dort ihre Chromium-Version mit der Mindestversion. Unter [System-WebView aktualisieren](/de/hardware/guides/update-the-webview/) erfährst du, wie du die Version ermittelst und die WebView aktualisierst.
 
 <FrontendFloor current />
 
-Auf den meisten Panels ist die Browser-Engine die System-WebView von Android. Vergleiche dort ihre Chromium-Version mit der Mindestversion. Unter [System-WebView aktualisieren](/de/hardware/guides/update-the-webview/) erfährst du, wie du die Version ermittelst und die WebView aktualisierst.
+Die Mindestversion kann sich mit jeder Veröffentlichung von Home Assistant ändern. Für Chromium steigt sie seit 2026.9 um etwa eine Versionsnummer pro Monat. Halte die WebView deshalb aktuell.
 
 <a id="what-the-legacy-build-costs"></a>
 
 ## Nachteile der Legacy-Version
 
-Ein Panel unterhalb der Mindestversion zeigt das Dashboard weiterhin an, sofern seine Engine dafür noch aktuell genug ist. Darum übersieht man den Unterschied leicht. Die Legacy-Version bringt mehrere Nachteile mit sich.
+Ein Panel unterhalb der Mindestversion zeigt das Dashboard weiterhin an, sofern seine Engine dafür nicht zu alt ist. Die Legacy-Version hat folgende Nachteile:
 
-- **Geschwindigkeit.** Die Legacy-Version ist größer und verursacht mehr Arbeit im Browser. Auf Panels mit langsamem Prozessor spürst du das vor allem beim ersten Laden des Dashboards.
-- **Tests.** Die Entwickler von Home Assistant und die meisten Nutzer verwenden die moderne Version. Fehler, die nur in der Legacy-Version auftreten, fallen deshalb später auf.
-- **Benutzerdefinierte Karten.** Karten und Panels aus HACS bringen eigenen Code mit, der für aktuelle Browser geschrieben wurde. Home Assistant wandelt diesen Code für die Legacy-Version nicht um. Auf alten Engines laden manche dieser Erweiterungen daher nicht.
-- **Sicherheitsupdates.** Sicherheitsupdates für Chromium erscheinen nur für aktuelle Versionen. Diese liegen über den Mindestversionen von Home Assistant. Eine Engine unterhalb der Mindestversion erhält daher keine mehr.
+- **Geschwindigkeit.** Sie ist größer und belastet den Prozessor des Panels stärker. Das spürst du vor allem beim ersten Laden des Dashboards.
+- **Tests.** Die meisten Nutzer von Home Assistant verwenden die moderne Version. Fehler, die nur in der Legacy-Version auftreten, fallen deshalb später auf.
+- **Benutzerdefinierte Karten.** Manche über HACS installierten Karten und Panels laden auf einer alten Engine nicht.
+- **Sicherheitsupdates.** Sicherheitsupdates für Chromium erscheinen nur für aktuelle Versionen. Diese liegen über der Mindestversion. Eine Engine unterhalb der Mindestversion erhält diese Sicherheitsupdates nicht mehr.
 
-## Die Mindestversionen steigen
-
-Home Assistant legt die Mindestversionen anhand der Browser-Versionen fest, die zum Zeitpunkt des Frontend-Builds einer Veröffentlichung verbreitet sind. Deshalb können sie sich von einer Veröffentlichung zur nächsten ändern. Für Chromium lag die Mindestversion den größten Teil von 2025 und 2026 bei 109, bis Home Assistant 2026.9 sie auf 129 anhob. Seitdem steigt sie um etwa eine Versionsnummer pro Monat. Eine WebView, die heute die Mindestversion erreicht, kann mit der Zeit darunter fallen, wenn du sie nicht aktualisierst.
-
-Eines der wichtigsten Ziele von Panel Assistant ist es, jedes Panel über der Mindestversion zu halten.
+<a id="floor-history"></a>
 
 ## Verlauf der Mindestversionen
 
-Die Tabelle zeigt für jede Home Assistant-Veröffentlichung seit 2025.1, ab welcher Version jede Browser-Engine die moderne Version erhält. Edge, Opera und Samsung Internet erhalten die moderne Version, wenn ihre eigene Version den Wert in ihrer Spalte erreicht oder ihre Chromium-Version den Wert in der Chromium-Spalte erreicht. Ein Home Assistant-Update kann sie also auf die Legacy-Version umstellen, auch wenn sich der Wert in der Chromium-Spalte nicht ändert. Andere Chromium-basierte Browser erhalten die moderne Version, sobald ihre Chromium-Version den Wert in der Chromium-Spalte erreicht. Ein iPad gibt sich als Safari auf einem Mac aus, wenn es Desktop-Websites anfordert. Das ist die Standardeinstellung. Andernfalls gibt es sich als iPhone aus.
+Die Tabelle zeigt für jede Veröffentlichung von Home Assistant seit 2025.1, ab welcher Version der jeweiligen Browser-Engine das moderne Frontend verfügbar ist.
+
+- Edge, Opera und Samsung Internet erhalten die moderne Version, wenn ihre eigene Version den Wert in ihrer Spalte oder ihre Chromium-Version den Wert in der Chromium-Spalte erreicht.
+- Für andere Browser auf Chromium-Basis gilt die Chromium-Spalte.
+- Ein iPad zählt als Safari auf einem Mac, wenn es Desktop-Websites anfordert. Das ist die Standardeinstellung. Andernfalls zählt es als iPhone.
 
 <FrontendFloor />
-
-Die Tabelle wird aus dem Test `isModern` im Frontend jeder Veröffentlichung erzeugt. Er steht in `hass_frontend/index.html` in der von Home Assistant festgelegten Version des Pakets `home-assistant-frontend`. Die Tabelle wird automatisch aktualisiert, wenn Home Assistant eine neue Version veröffentlicht.

@@ -1,55 +1,67 @@
 ---
 title: Få et fastlåst panel i gang igen
-description: En trinvis vejledning til gendannelse af Android-vægpaneler uden knapper. Start med elsikkerhed og løsninger, der bevarer data, før du prøver producentens gendannelsesmetoder.
+description: Sådan får du et fastlåst Android-vægpanel i gang igen. Start med elsikkerhed og løsninger, der bevarer dine data.
 sidebar:
   label: Få et fastlåst panel i gang igen
   order: 4
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-De fleste vejledninger til Android-gendannelse begynder med »hold lydstyrke ned og tænd/sluk inde«. Vægpaneler har sjældent de knapper. Hvis skærmen bliver sort, startskærmen fryser, eller en opdatering går i stå, er det derfor let at tro, at panelet er gået i stykker.
+Er skærmen sort, er startskærmen frosset, eller er en opdatering gået i stå? Læs først sikkerhedsanvisningerne nedenfor.
 
-Som regel virker hardwaren stadig. Start med sikkerhedskontrollen nedenfor, og prøv først løsningerne, der bevarer dine data. Slet kun en app, eller brug kun producentens gendannelsesmetode, hvis du ikke kan få adgang til panelet på anden vis.
+Tilslut et USB-tastatur, og prøv [mulighed A](#option-a-plug-in-a-usb-keyboard). Hvis det ikke virker, så brug [mulighed B](#option-b-recover-over-adb) med en computer.
 
-:::caution
-Vejledningen viser, hvordan du som ejer kan gendanne dit panel med almindelige Android-værktøjer, et USB-tastatur og producentens egne gendannelsestilstande. Den dækker ikke oplåsning af bootloaderen, etablering af rootadgang eller omgåelse af producentens sikkerhed.
-:::
+<a id="safety-and-cables-first"></a>
 
-## Tjek strømforsyning og kabler først
-
-Sørg for, at det er sikkert at arbejde med strømforsyningen, og tjek dit USB-kabel, før du bruger et gendannelsesværktøj.
+## Tjek sikkerhed og kabler først
 
 :::danger
-**Slå gruppen fra på eltavlen**, og tag panelet ud af vægdåsen, før du åbner et dæksel på bagsiden eller sætter USB-kablet i en computer. Tilslut aldrig netspænding og USB fra en computer samtidig, hvis panelets USB-port sidder bag den bagplade, der er tilsluttet elnettet.
+**Slå gruppen fra på eltavlen**, og tag panelet ud af vægdåsen. Gør det, før du åbner et dæksel på bagsiden eller tilslutter et USB-kabel fra en computer. Tilslut aldrig netspænding og USB fra en computer samtidig, hvis USB-porten sidder bag den bagplade, der er tilsluttet elnettet.
 :::
 
-- **Brug et USB-kabel, der kan overføre data.** Kabler, der kun kan oplade, er den hyppigste årsag til, at computeren ikke registrerer panelet. Er du i tvivl, så test først kablet med en telefon, og kontrollér, at det kan overføre data.
-- **Brug OTG-porten.** Mange vægpaneler har én USB-port til tilbehør (kun vært) og en separat **OTG**-port (ofte USB-C eller en forsænket micro-USB-port) til forbindelse med en computer. Slut computeren til OTG-porten.
+- **Brug et USB-kabel, der kan overføre data.** Computeren kan ikke registrere panelet via et kabel, der kun kan oplade.
+- **Brug OTG-porten til computeren.** Det er ofte en USB-C-port eller en forsænket micro-USB-port.
+
+<a id="stage-1-rescue-without-wiping"></a>
 
 ## Trin 1 – Få panelet i gang uden at slette data
 
-Når et vægpanel fryser, skyldes det som regel softwaren. Det kan være en fastlåst startapp fra en tredjepart, en fejl i en WebView-opdatering, en deaktiveret startapp eller en forkert indstilling af skærmstørrelsen. Android kører ofte stadig i baggrunden. Prøv derfor først de trin, der kan fortrydes, uden at slette appdata eller flashe firmware.
+<a id="option-a-plug-in-a-usb-keyboard"></a>
 
-### Mulighed A – Tilslut et USB-tastatur uden en computer
+### Mulighed A – Tilslut et USB-tastatur
 
-Hvis berøringsskærmen er frosset, eller ADB er slået fra, kan du sætte et almindeligt USB-tastatur i panelets USB- eller OTG-port. Brug om nødvendigt en adapter fra USB-A til USB-C.
+Sæt et almindeligt USB-tastatur i panelets USB- eller OTG-port. Brug om nødvendigt en adapter.
 
-- **`Win + I`** åbner Androids indstillinger direkte (Android 10 og nyere).
-- **`Win + N`** trækker notifikationspanelet ned, så du kan trykke på tandhjulet for at åbne indstillingerne.
-- **`Alt + Tab`** skifter væk fra en fastlåst app i forgrunden.
-- **`Esc`** og **`Win + Enter`** svarer til henholdsvis Tilbage og Start.
-- **I Androids gendannelsestilstand** kan du bruge **pil op, pil ned** og **Enter** i menuerne, hvis panelet ikke har lydstyrke- eller tænd/sluk-knapper.
+- **`Win + I`** åbner Androids indstillinger (Android 14 og nyere).
+- **`Win + N`** åbner notifikationspanelet på ældre paneler. Klik derefter på tandhjulet for at åbne indstillingerne.
+- **`Alt + Tab`** skifter væk fra en fastlåst app.
+- **`Win + Backspace`** og **`Win + Enter`** svarer til henholdsvis Tilbage og Start.
+- **Pil op og pil ned** og **Enter** bruges til at navigere i menuerne i Android Recovery.
 
-### Mulighed B – Gendan via ADB fra en computer
+<a id="option-b-recover-over-adb"></a>
 
-Installér Googles gratis Android Platform Tools (`adb`) på computeren.
+### Mulighed B – Gendan via ADB
 
-- **Windows**. Hent den officielle [ZIP-fil med Android SDK Platform Tools](https://developer.android.com/tools/releases/platform-tools), pak den ud i en mappe som `C:\platform-tools`, og åbn **PowerShell** i mappen.
-- **macOS**. Kør `brew install --cask android-platform-tools` i Terminal.
-- **Linux (Debian/Ubuntu)**. Kør `sudo apt install adb fastboot`.
+ADB sender kommandoer fra en computer til panelet. Installér Android Platform Tools (`adb`) på computeren.
 
-Opret derefter forbindelse til panelet, og gem dets nøjagtige enheds-id i `TARGET` (eller `$TARGET` i PowerShell). Så sendes hver kommando kun til det panel, selv om en anden Android-enhed er tilsluttet. Brug **enten** kommandoblokken til netværk **eller** blokken til USB-OTG, der passer til din computer.
+- **Windows**: Hent [ZIP-filen med Platform Tools](https://developer.android.com/tools/releases/platform-tools). Pak den ud i `C:\platform-tools`, og åbn **PowerShell** i mappen.
+- **macOS**: Kør `brew install --cask android-platform-tools` i Terminal.
+- **Linux (Debian/Ubuntu)**: Kør `sudo apt install adb fastboot`.
 
-**macOS og Linux (Terminal) via netværket**. Netværks-ADB er aktiv ved opstart på Smatek S9E, Sunworld YC-SM55P med Android 14 V0.02, ZHICAI SMT1019 V2.0 og Sonoff NSPanel Pro med Developer Mode slået til.
+Hvis **Hold ADB slået fra** er slået til i panelets egne indstillinger, skal du slå indstillingen fra. Den blokerer ADB via både netværket og USB, mens panelet er forbundet til Home Assistant.
+
+Kør **én** af blokkene nedenfor, alt efter hvilken computer og forbindelse du bruger. Blokken angiver `TARGET`, som de efterfølgende kommandoer bruger. Du finder panelets IP-adresse på routerens enhedsliste.
+
+På disse paneler er ADB via netværket allerede slået til ved opstart:
+
+- Smatek S9E med `1.0.2` og `1.1.0`
+- Sunworld YC-SM55P med Android 14 `V0.02` (ADB via USB er også slået til)
+- ZHICAI SMT1019 V2.0
+- Sonoff NSPanel Pro med udviklertilstand slået til
+
+På alle andre paneler skal du åbne indstillingerne med [mulighed A](#option-a-plug-in-a-usb-keyboard) og derefter [slå fejlretning til](/da/install/prepare-a-panel/#1-developer-options-and-debugging-are-on).
+
+**macOS og Linux, netværk:**
 
 ```bash
 PANEL_IP=192.168.1.50        # replace with your panel's IP address
@@ -58,14 +70,14 @@ adb connect "$TARGET"
 adb devices
 ```
 
-**macOS og Linux (Terminal) via USB-OTG**. Kør først `adb devices` for at se panelets USB-serienummer, og angiv det derefter i `TARGET`.
+**macOS og Linux, USB-OTG:**
 
 ```bash
 adb devices
 TARGET=YOUR_USB_SERIAL       # replace with the serial printed by adb devices
 ```
 
-**Windows (PowerShell i `C:\platform-tools`) via netværket**
+**Windows PowerShell, netværk:**
 
 ```powershell
 $PANEL_IP = "192.168.1.50"   # replace with your panel's IP address
@@ -74,16 +86,18 @@ $TARGET = "${PANEL_IP}:5555"
 .\adb.exe devices
 ```
 
-**Windows (PowerShell i `C:\platform-tools`) via USB-OTG**. Kør først `.\adb.exe devices` for at se panelets USB-serienummer, og angiv det derefter i `$TARGET`.
+**Windows PowerShell, USB-OTG:**
 
 ```powershell
 .\adb.exe devices
 $TARGET = "YOUR_USB_SERIAL"  # replace with the serial printed by adb devices
 ```
 
-Kontrollér, at panelet står som `device` og ikke `unauthorized`. Hvis der står `unauthorized`, skal du trykke på **Tillad** på panelets skærm. Hvis listen er tom, så tjek kablet og OTG-porten igen.
+Panelet bør stå som `device`. Hvis der står `unauthorized`, skal du trykke på **Tillad** på panelets skærm. Hvis listen er tom, så tjek kablet og OTG-porten igen.
 
-Når panelet svarer, skal du kun køre den kommando, der passer til problemet, og som kan fortrydes. I Windows PowerShell bruger du `.\adb.exe -s $TARGET` og `$VAR = "value"` i stedet for `adb -s "$TARGET"` og `VAR=value`. Ingen af disse kommandoer sletter appdata.
+Kør kun den gruppe kommandoer, der passer til problemet. Ingen af dem sletter appdata.
+
+På Windows skal du bruge `.\adb.exe -s $TARGET` i stedet for `adb -s "$TARGET"` og `$VAR = "value"` i stedet for `VAR=value`.
 
 ```bash
 # Wake a stuck black screen and raise brightness
@@ -96,25 +110,33 @@ adb -s "$TARGET" shell am start -a android.settings.SETTINGS
 # Undo a bad display size or density override
 adb -s "$TARGET" shell wm size reset && adb -s "$TARGET" shell wm density reset
 
+# Find a package name: apps added to the panel, then disabled apps
+adb -s "$TARGET" shell pm list packages -3
+adb -s "$TARGET" shell pm list packages -d
+
 # Temporarily disable a misbehaving third-party app or launcher (keeps its data; reversible with pm enable)
 BROKEN_PKG=com.example.launcher   # replace with the misbehaving package name
 adb -s "$TARGET" shell pm disable-user --user 0 "$BROKEN_PKG"
 
 # Re-enable a disabled stock launcher or restore a working home app
-STOCK_LAUNCHER=com.android.launcher3
-HOME_ACTIVITY=com.android.launcher3/.Launcher
+STOCK_LAUNCHER=com.android.launcher3   # replace with your panel's own launcher package
 adb -s "$TARGET" shell pm enable "$STOCK_LAUNCHER"
+# List the home screens on this panel, then put the right one in HOME_ACTIVITY
+adb -s "$TARGET" shell cmd package query-activities --brief -a android.intent.action.MAIN -c android.intent.category.HOME
+HOME_ACTIVITY=com.android.launcher3/.uioverrides.QuickstepLauncher   # replace with your panel's own home screen
 adb -s "$TARGET" shell cmd package set-home-activity "$HOME_ACTIVITY"
 
 # Re-enable the stock system WebView
 adb -s "$TARGET" shell pm enable com.android.webview
 ```
 
-## Fjern en defekt app eller en separat WebView-opdatering (sletter data for den pågældende app)
+<a id="removing-a-broken-app-or-standalone-webview-update"></a>
 
-:::caution
-`adb uninstall` **sletter appens lokale indstillinger og data permanent**. Prøv først `pm disable-user` ovenfor. Afinstallér kun en defekt tredjepartsapp eller separat WebView-opdatering, hvis du ikke behøver dens data. Hvis du vil fjerne selve Panel Assistant, skal du bruge **Fjern fra dette panel** i Home Assistant. Se [Før du fjerner ha-paneld](/da/manage/removal-risks/).
-:::
+## Fjern en defekt app eller en separat WebView-opdatering
+
+Afinstallation **sletter appens lokale indstillinger og data permanent**. Prøv først `pm disable-user` ovenfor. Afinstallér kun en defekt tredjepartsapp eller en separat WebView-opdatering, hvis du ikke har brug for dens data.
+
+Hvis du vil fjerne selve Panel Assistant, skal du i stedet bruge **Fjern fra dette panel** i Home Assistant. Læs først, [hvad du skal tjekke, før du fjerner det](/da/manage/removal-risks/).
 
 ```bash
 # Permanently remove a broken third-party app or standalone WebView update and its data
@@ -122,32 +144,117 @@ BROKEN_PKG=com.example.brokenapp   # replace with the exact package name to remo
 adb -s "$TARGET" uninstall "$BROKEN_PKG"
 ```
 
+<a id="stage-2-vendor-recovery-routes"></a>
+
 ## Trin 2 – Producentens gendannelsesmetoder
 
-Brug kun disse metoder, hvis du ikke kan få adgang til panelet i trin 1. Gendannelse til fabrikstilstand eller flashing af et komplet firmwareimage sletter panelets brugerdata.
+Brug kun disse metoder, hvis du ikke kan få adgang til panelet i trin 1. **Gendannelse til fabrikstilstand eller flashing af et komplet firmwareimage sletter panelets brugerdata.**
+
+På en Sonoff, Smatek S9E eller Tuya TPA10 svarer ADB muligvis stadig. Kør i så fald `adb -s "$TARGET" reboot recovery` eller `adb -s "$TARGET" reboot loader`. Find ellers dit panel nedenfor.
+
+Efter gendannelse af firmwaren skal du vente **3 til 5 minutter** på den første Android-opstart uden at afbryde strømmen. Afbryder du opstarten, kan Sonoff- og Smatek-printkort igen ende i en gendannelsessløjfe. Frakobl computerens USB-kabel, før du monterer panelet på vægdåsen igen.
+
+<a id="sonoff-nspanel-pro-86p-120p-and-gen2-86"></a>
+
+### Sonoff NSPanel Pro 86P, 120P og Gen2 86
+
+- **Hvis ADB ikke svarer:** Start en gendannelse til fabrikstilstand ved at **afbryde strømmen under opstart 5 gange**. **Det sletter alt på panelet, herunder Panel Assistant og dets indstillinger.** Panelet vender tilbage til firmwaren på gendannelsespartitionen, ofte den ældre version, det blev leveret med.
+  1. Hold kabinettet lukket, og lad USB-kablet være frakoblet. Sluk for strømmen, mens opstartslogoet vises, inden Android er færdig med at starte.
+  2. Vent 5 sekunder, og tænd igen.
+  3. Gentag 5 gange.
+- **Gendannelse via USB (kun 86P eller 120P):** Afbryd netspændingen, tilslut USB-OTG, og følg [firmwarebemærkningerne til de enkelte paneler](/da/hardware/guides/firmware-backup-and-restore/#per-panel-notes). Brug ikke `rkdeveloptool` på nogen af disse paneler.
+- **Slet aldrig** `STSN`, `keypart`, `smatek`, `security`, `trust`, `vendor_storage` eller `misc`.
+- **Flash aldrig** Gen 1 MG21-radiofiler (`.gbl`) på et Gen2 MG24-panel.
+
+Læs mere om [Sonoff-paneler](/da/hardware/panels/sonoff/).
+
+### Smatek S9E
+
+- **Kun på `1.0.2`:** Hvis du afbryder strømmen under opstart 5 gange, starter gendannelsen. **Denne mulighed er fjernet i `1.1.0`.**
+- **Tjek strømforsyningstypen**, før du tilslutter USB-OTG: netspænding (`100–240 V`) eller PoE/DC (`S9PE-NZ`).
+- **Hvis ADB ikke svarer:** Afbryd netspændingen, og gendan et komplet fabriksimage (`.img`) via USB-OTG med [`RKDevTool` på Windows](#setting-up-rockchip-tools-rockchip-panels-only). Bed Smateks support om et image til netop din model.
+- **På `1.1.0` skal der være mindst 100 MB ledigt på `/data`.** Hvis der er mindre plads, kan `storage_detection.sh` slette `/data`, hvis opstarten ikke er færdig inden for 180 sekunder.
+- **Slet aldrig** `vendor_storage`, `security`, `trust` eller `baseparameter`.
+
+Læs mere om [Smatek S9E](/da/hardware/panels/smatek/s9e/).
+
+<a id="zhicai-smt1019-electron-wf2489t-and-smt156"></a>
+
+### ZHICAI SMT1019, Electron WF2489T og SMT156
+
+**Slet eller formatér aldrig partitionen `updatekey`.**
+
+1. Installér [Rockchip-værktøjerne](#setting-up-rockchip-tools-rockchip-panels-only).
+2. Hvis ADB stadig svarer, så klik på **Switch** i `RKDevTool`, eller kør `adb -s "$TARGET" reboot loader`.
+3. Hvis ikke, så hold den forsænkede **opgraderingsknap i det lille hul** inde med en papirclips eller et SIM-værktøj, mens du tilslutter USB-OTG til computeren. Slip knappen, når `RKDevTool` viser `Found One LOADER Device`, eller `rkdeveloptool ld` viser `Loader`.
+4. Flash leverandørens komplette fabriksimage (`.img`) til netop denne model med `RKDevTool` (`Upgrade Firmware`) på Windows.
+
+Læs mere om [Electron WF2489T](/da/hardware/panels/electron/wf2489t/).
+
+### Electron WF1589T
+
+Hvis ADB svarer, kan du [gendanne din egen sikkerhedskopi](/da/hardware/guides/firmware-backup-and-restore/#if-you-ever-need-to-restore). Ellers er der ingen kendt gendannelsesmetode.
+
+### Sunworld / Portworld YC-SM55P
+
+- **Hvis ADB ikke svarer:** Afbryd strømmen, og åbn bagdækslet. Hold den interne kontakt `RECOVERY` inde, mens du forsyner panelet med strøm via USB-OTG, for at starte Loader/Recovery. Kontakten `MASKROM` bruges til gendannelse på lavt niveau med Rockchip.
+- **32-bit APK-filer kan ikke installeres.** Det er normalt, fordi Android 14 `V0.02` kun understøtter `arm64-v8a`.
+
+Læs mere om [Sunworld YC-SM55P](/da/hardware/panels/sunworld/yc-sm55p/).
+
+### Tuya TPA10
+
+- **Tryk ikke i det lille forsænkede hul.**
+- **Sådan starter du Android Recovery:** Hold **den fysiske knap nederst til højre** inde, mens du tænder for strømmen fra **bagpladen på væggen**.
+- **Sådan starter du Rockchip Loader-tilstand:** Tag panelet af bagpladen på væggen. Hold den samme knap inde, mens du tilslutter **strøm udelukkende via USB-C**. Brug derefter `RKDevTool` via USB-C OTG, eller [gendan din egen sikkerhedskopi](/da/hardware/guides/firmware-backup-and-restore/#if-you-ever-need-to-restore).
+- **Slet aldrig `vendor_storage`.** Bland aldrig `boot`-, `dtbo`- og `vbmeta`-images fra forskellige hardwarerevisioner.
+- **Før du accepterer en opdatering fra producenten**, skal du tjekke [TPA10-siden](/da/hardware/panels/tuya/tpa10/). Producentens opdateringer `2.9.604` og `3.x` erstatter build `2.6.8`.
+
+<a id="shelly-wall-display-family"></a>
+
+### Shelly Wall Display-familien
+
+- **Hvis panelet er på netværket:** Brug Shellys nulstillingsfunktion på panelet eller en lokal HTTP-anmodning med `POST /rpc/Shelly.FactoryReset`.
+- **Hvis ADB svarer:** Deaktivér eller fjern den defekte app, og aktivér `cloud.shelly.stargate` igen.
+- **På firmware `2.8.6` og `2.8.7`:** En fabriksnulstilling nedgraderer **ikke** `/system/priv-app` til `2.8.5`. `Shelly.UninstallAllUpdates` er fjernet.
+- Shelly udgiver ingen officielle, komplette fabriksimages til gendannelse af Rockchip- eller MediaTek-enheder.
+- **V2 / X2i:** Gendannelsen starter **ikke**, hvis du afbryder strømmen under opstart fem gange.
+- **Kopiér aldrig** partitionerne `security` eller `trust` mellem enheder.
+
+Læs mere om [Shelly Wall Displays](/da/hardware/panels/shelly/).
+
+<a id="meta-portal-family"></a>
+
+### Meta Portal-familien
+
+**Fabriksnulstil ikke en fungerende Meta Portal**, medmindre du har kontrolleret, at Metas loginservere stadig aktiverer din konto. En nulstilling sletter klargøringen, så panelet sidder fast på Metas online-loginskærm.
+
+Genstart panelet, eller gendan det via ADB over USB-C (`Settings → Debug → ADB enabled`). Bootloaderen er låst, så du kan ikke flashe et image.
+
+Læs mere om [Meta Portal](/da/hardware/panels/meta/).
+
+<a id="lenovo-thinksmart-view-and-amazon-echo-show-lineageos"></a>
+
+### Lenovo ThinkSmart View og Amazon Echo Show (LineageOS)
+
+Gælder kun enheder, der allerede kører LineageOS.
+
+1. Hold **lydstyrke op** (eller **lydstyrke ned**, afhængigt af modellen) inde ved opstart for at åbne LineageOS Recovery.
+2. Vælg **Anvend opdatering → Anvend fra ADB**.
+3. Kør `adb -s "$TARGET" sideload lineage.zip`. Det reparerer systemet uden at slette dine data.
+
+Læs mere om [Lenovo ThinkSmart View](/da/hardware/panels/lenovo/thinksmart-view/) og [Amazon Echo Show](/da/hardware/panels/amazon/echo-show-5-gen2/).
+
+<a id="setting-up-rockchip-tools-rockchip-panels-only"></a>
 
 ### Installér Rockchip-værktøjerne (kun Rockchip-paneler)
 
-De fleste paneler nedenfor bruger en Rockchip-processor. Du skal kun bruge disse værktøjer, hvis du ikke kan få adgang til panelet via ADB, og du gendanner et officielt fabriksimage via USB-OTG.
+- **Windows**: Installér Rockchip `DriverAssitant_v5.1.1` (`DriverInstall.exe`), og **genstart Windows**. Åbn [`RKDevTool`](/da/hardware/tools/#rockchip-flashing-and-recovery) (`v3.30`), og se efter `Found One LOADER Device` eller `Found One MASKROM Device`.
+- **Debian eller Ubuntu**: Kør `sudo apt install rkdeveloptool`.
+- **macOS**: Kompilér værktøjet som beskrevet i [Installation af rkdeveloptool](/da/hardware/guides/firmware-backup-and-restore/#setting-up-rkdeveloptool).
 
-- **Windows**. Installér Rockchip `DriverAssitant_v5.1.1` (`DriverInstall.exe`), og **genstart Windows**. Windows får først en stabil forbindelse til Rockchip-USB-enheden efter genstart. Start derefter `RKDevTool` (`v3.30`), og se efter `Found One LOADER Device` eller `Found One MASKROM Device` på statuslinjen nederst.
-- **macOS og Linux**. Installér `rkdeveloptool` (`brew install rkdeveloptool` eller `sudo apt install rkdeveloptool`), og kontrollér forbindelsen med `rkdeveloptool ld`. Det viser `Loader` eller `Maskrom`, når panelet er tilsluttet.
+På macOS og Linux viser `rkdeveloptool ld` enten `Loader` eller `Maskrom`, når panelet er tilsluttet. Værktøjet kan ikke installere et komplet fabriksimage. Brug `RKDevTool` på Windows til det.
 
-Efter gendannelse af firmwaren skal du vente **3 til 5 minutter** på den første Android-opstart uden at afbryde strømmen. Afbryder du strømmen ved første opstart, kan Sonoff- og Smatek-printkort igen ende i en gendannelsessløjfe. Tag USB-kablet ud af computeren, før du monterer panelet i vægdåsen igen.
+Læs [Sikkerhedskopiering og gendannelse af firmware](/da/hardware/guides/firmware-backup-and-restore/), før du skriver til en enkelt partition. Slet aldrig `vendor_storage`, `misc`, `baseparameter`, `security`, `trust` eller `updatekey`, og flash dem aldrig med images fra et andet panel.
 
-### Gendannelse for hvert panel
-
-| Panelfamilie                                                                                                                                              | Knapper eller kontakter                                                                | Start gendannelse uden de normale knapper                                                                                                                                                                                                                 | Bootloader eller gendannelse til fabrikstilstand                                                                                                                                                                                                                                                     | Vigtige advarsler                                                                                                                                                                                                                                                                                                         |
-| --------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **[Sonoff NSPanel Pro 86P, 120P og Gen2 86](/da/hardware/panels/sonoff/)**                                                                                | Ingen foran                                                                            | **5 afbrudte opstarter.** Sluk, mens opstartslogoet vises, inden Android er færdig med at starte. Vent 5 sekunder, og tænd igen. Gentag 5 gange for at starte i gendannelsestilstand.                                                                     | Hvis ADB svarer, brug `adb -s "$TARGET" reboot recovery` eller `adb -s "$TARGET" reboot loader`. Afbryd ellers netspændingen, tilslut USB-OTG, og brug Rockchip-værktøjerne eller [firmwarebemærkningerne til de enkelte paneler](/da/hardware/guides/firmware-backup-and-restore/#per-panel-notes). | Slet aldrig `STSN`, `keypart`, `smatek`, `security`, `trust`, `vendor_storage` eller `misc`. De gemmer serienumre, nøgler, MAC-adresser og vedvarende relætilstand på Gen2. Flash aldrig Gen 1 MG21-radiofiler (`.gbl`) på et Gen2 MG24-panel.                                                                            |
-| **[Smatek S9E](/da/hardware/panels/smatek/s9e/)**                                                                                                         | Fire funktionsknapper foran uden kombination af lydstyrke og tænd/sluk til gendannelse | **Netværks-ADB (`:5555`) er aktiv ved hver opstart** på både `1.0.2` og `1.1.0`. Prøv derfor `adb connect "$TARGET"` først. `1.0.2` kan desuden stadig starte gendannelse efter fem afbrudte opstarter. **Det kan `1.1.0` ikke.**                         | Hvis ADB svarer, brug `adb -s "$TARGET" reboot recovery` eller `adb -s "$TARGET" reboot loader`. Afbryd ellers netspændingen, og gendan fabriksfirmwaren (`.img`) via USB-OTG med `RKDevTool` eller `rkdeveloptool`.                                                                                 | Tjek, om dit panel bruger netspænding (`100–240 V`) eller PoE/DC (`S9PE-NZ`). Afbryd netspændingen før USB-OTG. På `1.1.0` skal der være mindst 100 MB ledigt på `/data`, så `storage_detection.sh` ikke udløser automatisk sletning af `/data`. Slet aldrig `vendor_storage`, `security`, `trust` eller `baseparameter`. |
-| **[ZHICAI SMT1019, Electron WF2489T og SMT156](/da/hardware/panels/electron/wf2489t/)**                                                                   | **Forsænket opgraderingsknap i et lille hul**                                          | Hold knappen inde med et SIM-værktøj eller en papirclips, mens du tilslutter USB-OTG til computeren. Slip, når `RKDevTool` viser `Found One LOADER Device`, eller `rkdeveloptool ld` viser `Loader`.                                                      | Flash hele fabriksimaget (`.img`) i Loader-tilstand med `RKDevTool` (`Upgrade Firmware`) eller `rkdeveloptool`. Hvis ADB stadig svarer, kan du klikke på **Switch** i `RKDevTool` eller køre `adb -s "$TARGET" reboot loader`.                                                                       | **Slet eller formatér aldrig partitionen `updatekey`.** Den indeholder fabrikskalibrering for nærhedssensoren og licensfiler til mikrofonens DSP. Genstart Windows efter installation af `DriverAssitant_v5.1.1`.                                                                                                         |
-| **[Sunworld / Portworld YC-SM55P](/da/hardware/panels/sunworld/yc-sm55p/)**                                                                               | Kontakter på printkortet (`RECOVERY`, `MASKROM`, `RESET`)                              | **USB-ADB og netværks-ADB (`:5555`) er aktive ved opstart** på Android 14 `V0.02`. Prøv derfor trin 1 først.                                                                                                                                              | Afbryd strømmen, åbn bagdækslet, og hold kontakten `RECOVERY` på printkortet inde, mens du forsyner panelet med strøm via USB-OTG for Loader/Recovery. Brug `MASKROM` til gendannelse på lavt niveau med Rockchip.                                                                                   | Android 14 `V0.02` er rent 64-bit (kun `arm64-v8a`). Hvis en 32-bit APK ikke kan installeres, er det forventet og betyder ikke, at panelet er ødelagt.                                                                                                                                                                    |
-| **[Tuya TPA10](/da/hardware/panels/tuya/tpa10/)**                                                                                                         | `vol-up` og tænd/sluk på siden eller kanten                                            | Hold **den fysiske knap nederst til højre** inde ved opstart med strøm fra **bagpladen på væggen** for Androids gendannelsestilstand, eller ved tilslutning af **udelukkende USB-C-strøm** (med panelet taget af bagpladen) for Rockchip Loader-tilstand. | Brug `adb -s "$TARGET" reboot recovery` eller `adb -s "$TARGET" reboot loader`, når ADB svarer, eller `RKDevTool` / `rkdeveloptool` via USB-C OTG.                                                                                                                                                   | Slet aldrig `vendor_storage`, og bland ikke `boot`-, `dtbo`- og `vbmeta`-images fra forskellige, inkompatible hardwarerevisioner. Producentens opdateringer `2.9.604` og `3.x` erstatter build `2.6.8`. Tjek [TPA10-siden](/da/hardware/panels/tuya/tpa10/), før du accepterer producentens opdateringer.                 |
-| **[Shelly Wall Display-familien](/da/hardware/panels/shelly/)**                                                                                           | Ingen (undtagen fire sideknapper på XL)                                                | Hvis du kan nå panelet via netværket, så brug Shellys nulstilling på panelet eller en lokal HTTP-anmodning med `POST /rpc/Shelly.FactoryReset`. Hvis ADB svarer, så deaktivér eller fjern den defekte app, og aktivér `com.shelly.walldisplay` igen.      | Shelly udgiver ingen officielle, komplette fabriksimages til Rockchip eller MediaTek. Firmware til V2 / X2i kan **ikke** starte gendannelse via fem afbrudte opstarter.                                                                                                                              | **Advarsel for firmware `2.8.6` og `2.8.7`.** `Shelly.UninstallAllUpdates` er fjernet. En fabriksnulstilling nedgraderer **ikke** `/system/priv-app` til `2.8.5`. Kopiér aldrig partitionerne `security` eller `trust` mellem enheder.                                                                                    |
-| **[Meta Portal-familien](/da/hardware/panels/meta/)**                                                                                                     | Fysiske knapper til lydstyrke op/ned og tænd/sluk og mikrofondæmpning                  | Ved fastlåst software kan du bruge ADB via USB-C (`Settings → Debug → ADB enabled`) eller genstarte fysisk.                                                                                                                                               | Bootloaderen er låst. Ejeren kan ikke flashe et firmwareimage.                                                                                                                                                                                                                                       | **Fabriksnulstil ikke en fungerende Meta Portal**, medmindre du har kontrolleret, at Metas loginservere stadig aktiverer din konto. En fabriksnulstilling sletter klargøringen og efterlader panelet på Metas online-loginskærm.                                                                                          |
-| **[Lenovo ThinkSmart View](/da/hardware/panels/lenovo/thinksmart-view/) og [Amazon Echo Show](/da/hardware/panels/amazon/echo-show-5-gen2/) (LineageOS)** | Fysiske knapper til lydstyrke op og ned                                                | Hold **lydstyrke op** eller **lydstyrke ned** inde ved opstart (afhængigt af modellen) for at åbne LineageOS Recovery.                                                                                                                                    | Vælg **Apply update → Apply from ADB**, og kør `adb -s "$TARGET" sideload lineage.zip` for at reparere systemet uden at slette dine data.                                                                                                                                                            | Gælder kun enheder, der allerede kører LineageOS, som ejeren har klargjort. Gælder ikke låst fabriksfirmware.                                                                                                                                                                                                             |
-
-## Sikkerhedskopiering og gendannelse af partitioner
-
-Læs først [Sikkerhedskopiering og gendannelse af firmware](/da/hardware/guides/firmware-backup-and-restore/), hvis du vil sikkerhedskopiere eller gendanne enkelte partitioner på et understøttet Rockchip-panel, der allerede kan starte. Hvis du gendanner enkelte partitioner i stedet for et helt fabriksimage, må du aldrig slette `vendor_storage`, `misc`, `baseparameter`, `security`, `trust` eller `updatekey` eller flashe dem med images fra andre enheder.
+Hvis ingen af disse metoder virker, så se [Udskift et defekt panel](/da/manage/replace-a-panel/).

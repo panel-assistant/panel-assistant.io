@@ -10,47 +10,53 @@ support: Testaamaton
 root: Tämän mallin tilannetta ei ole selvitetty
 webview_ships_with: 'Ei selvitetty'
 webview_can_reach: 'Ei selvitetty. Mallille ei ole varmennettua tapaa päivittää WebView-toteutusta.'
-released: '2025-01 (arvio)'
+released: '2025-01 (est.)'
 evidence: [firmware, documented]
 sidebar:
   label: Wall Display X2
   order: 2
-sourceCommit: e0363f58e1f5d1e1ef290e2bc3b240e3a89b015c
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-:::note
-**Yhtään tämän mallin laitetta ei ole testattu.** Panel Assistant valitsee mallille mukana toimitettavan vanhempien Shelly-mallien profiilin, jota ei ole vielä käytetty yhdelläkään X2:lla. Katso [Wall Display -malliston sivulta](/fi/hardware/panels/shelly/) tietolähteet, laiteohjelmiston OTA-päivitystapa, käyttöoikeudet ja koko mallistoa koskevat tietoturvahuomiot.
-:::
-
-Wall Display X2, jonka laiteohjelmiston koodinimi on **Pegasus**, on 6,9 tuuman 1440×720-paneeli, jossa on Spreadtrum/UNISOC SC7731E (Cortex-A7) ja Android 8.1. Se käyttää samaa vanhempaa **WallDisplay**-OTA-haaraa (armeabi-v7a) kuin [alkuperäinen malli](/fi/hardware/panels/shelly/wall-display/).
+**Yhtään tämän mallin laitetta ei ole testattu.** Pyydä Shellyltä ohjeet USB-virheenkorjauksen käyttöönottoon omalla mallillasi ja laiteohjelmistoversiollasi. Kun USB-virheenkorjaus on käytössä, käytä [USB-asennusohjelmaa](/fi/install/install-over-usb/) ja USB-tiedonsiirtokaapelia.
 
 <a id="initial-debugging-access"></a>
 
 ## Virheenkorjausyhteyden käyttöönotto
 
-**Verkko-ADB:n käyttö TCP-portissa 5555 ilman tietokonetta: ei osoitettu tällä mallilla.** USB-virheenkorjauksen käyttöönottoa ja valmistajan valikon avaamista ei myöskään ole varmennettu tällä mallilla. [X2i:n menettely](/fi/hardware/panels/shelly/wall-display-x2i/#unlocking-developer-mode) on varmennettu vain X2i:llä. Yhteinen laiteohjelmisto ei osoita sen toimivan tässä mallissa. Pyydä Shellyltä oman mallisi ja laiteohjelmistoversiosi ohjeet. Käytä [USB-asennusohjelmaa](/fi/install/install-over-usb/) vasta, kun USB-virheenkorjaus ja USB-tiedonsiirtoyhteys ovat käytettävissä. Root-oikeudet mahdollistava koontiversio ei yksin ota virheenkorjausta käyttöön.
+[X2i:n kehittäjätilan avaaminen](/fi/hardware/panels/shelly/wall-display-x2i/#unlocking-developer-mode) on varmennettu vain X2i:llä. Asennusta ilman tietokonetta verkko-ADB:n kautta TCP-portissa 5555 ei ole varmennettu X2:lla.
 
-<a id="also-sold-as"></a>
+<a id="panel-profile"></a>
 
-## Muita myyntinimiä
+## Paneelin profiili
 
-Shelly Wall Display X2, SAWD-2A1XX10EU1, laiteohjelmiston koodinimi Pegasus, laitetunnus e500_7731e_32u_o.
+Paneelisovelluksen versiosta 1.0.10 alkaen X2:lla on oma profiili, joka perustuu Shellyn laiteohjelmistoon. Profiilia ei ole varmennettu oikealla paneelilla. Sovellus valitsee profiilin alla olevan koodinimen tai mallinumeron perusteella. Jos paneeli ilmoittaa vain piirilevynsä nimen `e500_7731e`, se saa Shellyn vanhan yhteisen profiilin.
 
-|                  |                                                                                                                                                                                                                                                                     |
-| ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Järjestelmäpiiri | Spreadtrum/UNISOC **SC7731E**, Cortex-A7                                                                                                                                                                                                                            |
-| Näyttö           | **1440×720**, 6,9 tuumaa                                                                                                                                                                                                                                            |
-| Android          | 8.1                                                                                                                                                                                                                                                                 |
-| ABI              | armeabi-v7a                                                                                                                                                                                                                                                         |
-| Anturit          | Lämpötila, kosteus, ympäristön valo ja lähestyminen on dokumentoitu. Saatavuutta Androidin rajapinnan kautta ei ole varmennettu.                                                                                                                                    |
-| Rele             | 1 lähtö                                                                                                                                                                                                                                                             |
-| Root-oikeudet    | Tämän mallin tilannetta ei ole selvitetty. Juuri tämän mallin OTA-koontityypistä ei ole näyttöä.                                                                                                                                                                    |
-| Julkaistu        | Noin tammikuussa 2025 (arvio). Julkistettiin Shellyn Gen4-sarjan yhteydessä CES 2025 -messuilla ([Shellyn oma CES 2025 -lehdistötiedote](https://us.shelly.com/blogs/media-kit/shelly-is-set-to-launch-shelly-dimmer-gen3-and-shelly-wall-display-x2-at-ces-2025)). |
+<a id="specifications"></a>
 
-[Wall Display -malliston sivulla](/fi/hardware/panels/shelly/) kuvataan tarkemmin käyttöoikeuksia koskevat perustelut, `WallDisplay`-haaran OTA-päivitysten päätepisteet ja laiteohjelmistoversioiden historia.
+## Tekniset tiedot
+
+|                      |                                                                                                                                 |
+| -------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| Mallinumero          | SAWD-2A1XX10EU1                                                                                                                 |
+| Koodinimi            | Pegasus                                                                                                                         |
+| Laitetunnus          | e500_7731e_32u_o                                                                                                                |
+| Järjestelmäpiiri     | Spreadtrum/UNISOC **SC7731E**, Cortex-A7                                                                                        |
+| Näyttö               | **1440×720**, 6,9 tuumaa                                                                                                        |
+| Android              | 8.1                                                                                                                             |
+| ABI                  | armeabi-v7a                                                                                                                     |
+| Ääni                 | **Mikrofoni** ja 0,8 W:n **kaiutin** on dokumentoitu. Puhetoimintoja ei ole testattu.                                           |
+| Anturit              | Lämpötila-, kosteus-, valo- ja läheisyysanturit on dokumentoitu. Ei ole varmennettu, voivatko sovellukset lukea niiden tietoja. |
+| Rele                 | 1 lähtö. Katso [releen ohjaus](/fi/hardware/panels/shelly/#built-in-sensors-and-relay).                                         |
+| Root-oikeudet        | Ei selvitetty                                                                                                                   |
+| Laiteohjelmistohaara | **WallDisplay** (vanha)                                                                                                         |
+| Julkaistu            | Tammikuussa 2025 (arvio)                                                                                                        |
+
+Laiteohjelmistopäivitykset ja käyttöoikeudet: [Wall Display -mallisto](/fi/hardware/panels/shelly/).
 
 <a id="source"></a>
 
 ## Lähde
 
-[Shellyn Wall Display X2 -tietopankki](https://kb.shelly.cloud/knowledge-base/shelly-wall-display-x2).
+- [Shellyn Wall Display X2 -tietopankki](https://kb.shelly.cloud/knowledge-base/shelly-wall-display-x2)
+- [Shellyn CES 2025 -lehdistösivu](https://us.shelly.com/blogs/media-kit/shelly-is-set-to-launch-shelly-dimmer-gen3-and-shelly-wall-display-x2-at-ces-2025)

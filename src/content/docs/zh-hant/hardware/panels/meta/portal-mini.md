@@ -1,59 +1,66 @@
 ---
 title: Meta Portal Mini
-description: Meta Portal Mini 的硬體資訊與 Panel Assistant 的預期表現。這款 8 吋第 2 代 Portal 與實測的 Portal 10 吋（第 2 代）使用相同的 Qualcomm QCS605 平台。
+description: 瞭解如何在尚未測試的 8 吋 Meta Portal Mini 上設定 Panel Assistant，並查看硬體資訊。
 vendor: Meta
 model: Portal Mini
 soc: Qualcomm QCS605
 android: '10'
 screen: 8 吋，1280 × 800
-support: Untested
-root: 無 root，預期使用 Meta 的 ADB 開關即可
+support: 未測試
+root: 無需 root，預期使用 Meta 的 ADB 開關即可
 webview_ships_with: '此型號尚未確認'
-webview_can_reach: '尚未確認，原廠韌體僅接受 Meta 提供的 WebView，這項限制已於 Portal 10 吋（第 2 代）驗證，此型號尚未驗證'
+webview_can_reach: '尚未確認。韌體僅接受 Meta 提供的 WebView，因此只有 Meta 能提升其版本。這是從韌體得知的資訊，尚未在實機上驗證'
 released: '2019'
 evidence: [documented, platform]
 sidebar:
   label: Portal Mini
   order: 2
-sourceCommit: e0363f58e1f5d1e1ef290e2bc3b240e3a89b015c
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-:::note
-**未測試。** 尚未在 Portal Mini 上執行 Panel Assistant。一位裝置擁有者回報，其裝置代號為 `omni`，與 [Portal 10 吋（第 2 代）](/zh-hant/hardware/panels/meta/portal-10-gen2/)屬於同一 Android 平台，因此會選用 Meta Portal 系列設定檔。
-:::
+**未測試。** 尚未在 Portal Mini 上執行過 Panel Assistant。
 
-Portal Mini 是第 2 代 Portal 中最小的一款，配備 8 吋螢幕。公開的拆解報告顯示，它使用與實測 10 吋（第 2 代）相同的 Qualcomm **QCS605** 處理器與相同容量的記憶體，因此除了螢幕之外，預期運作方式與該型號相同。
+請依照 [Portal 10 吋（第 2 代）](/zh-hant/hardware/panels/meta/portal-10-gen2/)的步驟操作。這些步驟預期也適用於此型號。
 
-|          | Portal Mini                                  | Portal 10 吋（第 2 代），實測 |
-| -------- | -------------------------------------------- | ----------------------------- |
-| 螢幕     | 8 吋，1280×800                               | 10.1 吋，1280×800             |
-| SoC      | Qualcomm QCS605（TechInsights 拆解報告）     | Qualcomm QCS605               |
-| RAM      | 3 GB LPDDR4X                                 | 約 3 GB                       |
-| 儲存空間 | 8 GB                                         | 6.7 GB 可供應用程式及資料使用 |
-| Android  | 10                                           | 10                            |
-| 連線方式 | Wi-Fi 5、藍牙 5.0、USB-C（位於喇叭網罩後方） | Wi-Fi、低功耗藍牙、USB-C      |
-| 上市     | 2019                                         | 2019                          |
+<a id="set-it-up"></a>
 
-<a id="setup-and-use"></a>
+## 設定
 
-## 設定與使用
+1. 閱讀[購買前須知](/zh-hant/hardware/panels/meta/portal-10-gen2/#before-you-buy)。你的 Facebook 帳號必須保持登入，否則可能無法重新啟用 ADB。
+2. [啟用 ADB](/zh-hant/hardware/panels/meta/portal-10-gen2/#enabling-adb)（USB 偵錯）。依預設，重新啟動後 ADB 不會保持啟用。
+3. [安裝 Panel Assistant](/zh-hant/hardware/panels/meta/portal-10-gen2/#installing-panel-assistant)。Portal Mini 的**縮放比例 (%)** 預設為 100，而非 85。只有在儀表板顯示異常時才需要調整。
+4. 選用：在面板應用程式中開啟**保持 USB ADB 啟用**設定。重新啟動後，此設定可恢復 USB 偵錯，但無法恢復網路偵錯。
 
-<span lang="en">Everything below was measured on the [Portal 10" (2nd gen)](/zh-hant/hardware/panels/meta/portal-10-gen2/) and is expected to apply here, because this model runs the same Meta software on the same Android 10 platform.</span> 以下事項尚未在此型號上確認。請參閱該頁面的各個章節：
+一般[更新](/zh-hant/hardware/panels/meta/portal-10-gen2/#updates)無需啟用 USB 偵錯或網路偵錯。
 
-- [購買前須知](/zh-hant/hardware/panels/meta/portal-10-gen2/#before-you-buy)：須保持 Meta 帳號登入，重新啟動後 ADB 不會保持啟用。
-- [啟用 ADB](/zh-hant/hardware/panels/meta/portal-10-gen2/#enabling-adb)與[安裝 Panel Assistant](/zh-hant/hardware/panels/meta/portal-10-gen2/#installing-panel-assistant)。
-- [可用功能](/zh-hant/hardware/panels/meta/portal-10-gen2/#what-works)與[目前的限制](/zh-hant/hardware/panels/meta/portal-10-gen2/#current-limitations)。
-- [更新](/zh-hant/hardware/panels/meta/portal-10-gen2/#updates)、[隱私權](/zh-hant/hardware/panels/meta/portal-10-gen2/#privacy)與[恢復原廠設定](/zh-hant/hardware/panels/meta/portal-10-gen2/#recovery-factory-reset)。
+接著請參閱[可用功能](/zh-hant/hardware/panels/meta/portal-10-gen2/#what-works)、[目前的限制](/zh-hant/hardware/panels/meta/portal-10-gen2/#current-limitations)與[隱私權](/zh-hant/hardware/panels/meta/portal-10-gen2/#privacy)。
 
-第一次啟動時，面板應用程式會根據 Portal 回報的裝置資訊選擇設定檔。請參閱[面板應用程式如何辨識 Portal](/zh-hant/hardware/panels/meta/#how-to-tell-which-model-you-have)。此型號回報的裝置代號，是裝置擁有者最能協助提供的[回報資訊](https://github.com/panel-assistant/android/issues)。
+只有在別無選擇時才[恢復原廠設定](/zh-hant/hardware/panels/meta/portal-10-gen2/#recovery-factory-reset)。這會清除所有內容，包括面板應用程式及其設定。重新設定時需要透過 Meta 登入。
+
+一位裝置擁有者回報，Portal Mini 的裝置代號為 `omni`，因此會套用 [Meta Portal 系列設定檔](/zh-hant/hardware/panels/meta/#how-to-tell-which-model-you-have)。如果你有一台 Portal Mini，請[回報裝置代號](https://github.com/panel-assistant/ha-integration/issues/new?template=owner_hardware_report.md)。
+
+<a id="hardware"></a>
+
+## 硬體
+
+|          | Portal Mini                                  |
+| -------- | -------------------------------------------- |
+| 螢幕     | 8 吋，1280×800                               |
+| SoC      | Qualcomm QCS605                              |
+| RAM      | 3 GB LPDDR4X                                 |
+| 儲存空間 | 8 GB                                         |
+| Android  | 10                                           |
+| 音訊     | 喇叭，尚未確認是否配備麥克風                 |
+| 連線方式 | Wi-Fi 5、藍牙 5.0、USB-C（位於喇叭網罩後方） |
+| 上市     | 2019                                         |
 
 <a id="firmware"></a>
 
 ## 韌體
 
-社群研究回報，裝置代號為 `omni`、韌體為 `3051355900018050`、核心為 `4.9.227-perf+` 的 Portal Mini 是 CVE-2026-43499 的已測試目標。可能的用途、限制和資料來源請參閱[系列頁面的安全性及佈建說明](/zh-hant/hardware/panels/meta/#cve-2026-43499-and-community-provisioning)。Panel Assistant 尚未獨立測試此漏洞利用方式。
+請至 [Portal Mini 韌體目錄](/zh-hant/hardware/firmware/builds/meta-portal-mini-8/)查找建置版本。
 
-請參閱 [Portal Mini 韌體目錄](/zh-hant/hardware/firmware/builds/meta-portal-mini-8/)，其中收錄已編入目錄的建置版本、Meta 的原始下載網址與 Internet Archive 副本。
+據社群研究報告，研究人員已在韌體 `3051355900018050` 上測試過 [CVE-2026-43499](/zh-hant/hardware/panels/meta/#cve-2026-43499-and-community-provisioning)。Panel Assistant 無需利用此漏洞，也尚未測試此漏洞利用方式。
 
 <a id="sources"></a>
 

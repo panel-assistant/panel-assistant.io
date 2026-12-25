@@ -1,46 +1,60 @@
 ---
-title: Uzyskiwanie dostępu adb i root
-description: Jak uzyskać adb i root na każdym opisanym panelu ściennym, do czego aplikacja panelu używa roota i gdzie znaleźć dokładną procedurę dla modelu.
+title: Uzyskiwanie dostępu do adb i uprawnień roota
+description: Jak uzyskać dostęp do adb i uprawnienia roota na każdym z opisanych paneli ściennych i do czego aplikacja panelu używa tych uprawnień.
 sidebar:
-  label: Dostęp adb i root
+  label: Dostęp do adb i uprawnienia roota
   order: 1
-sourceCommit: f49bf12954ed3e89e5e32d635b4bbcb06095cf9b
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-Każdy panel udostępnia adb oraz root, jeśli go ma, w inny sposób. Ta strona przedstawia ogólny obraz; dokładne kroki dla konkretnego firmware znajdują się na stronie każdego panelu.
+Aplikacja panelu instaluje się i działa bez roota, czyli pełnej kontroli nad systemem Android, której nie mają zwykłe aplikacje. Jeśli chcesz korzystać z [dodatkowych funkcji wymagających roota](#what-root-is-for), zapoznaj się z poniższymi wskazówkami, a następnie postępuj zgodnie z instrukcjami na [stronie swojego panelu](#routes-by-panel).
 
-## Do czego służy root
-
-Aplikacja panelu instaluje się i działa bez roota. Root ma znaczenie tylko dla sprzętu, którego Android nie udostępnia zwykłej aplikacji:
-
-- **Sysfs i węzły wejściowe należące do `system`.** Na niektórych panelach dioda LED, podświetlenie przycisków i czujniki klimatu są plikami `system:system`, których aplikacja w piaskownicy nie może zapisywać ani odczytywać. Aplikacja panelu komunikuje się wtedy z małym demonem pomocniczym działającym jako root, `hapaneld-helper`, przez gniazdo Unix. Zobacz [dokumentację pomocnika](https://github.com/panel-assistant/android/blob/main/helper/README.md).
-- **Rzeczywiste wyłączanie podświetlenia, ponowne uruchamianie i sterowanie zarządcą CPU.** Bez drogi roota używane są możliwości Androida, na przykład jasność zero zamiast odłączenia zasilania podświetlenia.
-- **Przekaźniki i linie GPIO**, gdy panel udostępnia je tylko przez sysfs wymagający roota.
-
-Aplikacja panelu sprawdza ścieżki dostępu wymagające podwyższonych uprawnień w chwili ich użycia. Na panelu bez uprawnień roota nadal dostępne są pulpit, standardowe czujniki, regulacja jasności i obsługiwana nawigacja. Niektóre elementy sterujące wymagające podwyższonych uprawnień pozostają widoczne, gdy można odczytać ich stan, ale próba jego zmiany może się nie powieść, jeśli żadna ścieżka dostępu z podwyższonymi uprawnieniami nie działa.
-
-## Drogi dostępu według panelu
-
-- **[Sonoff NSPanel Pro](/pl/hardware/panels/sonoff/#uzyskiwanie-dostępu-adb-i-root).** Kompilacja `userdebug` z kluczami testowymi i **bez hasła adb**. Jedyną przeszkodą jest wejście w tryb programisty, co zależy od firmware eWeLink. Następnie `adb root`, ponowne zamontowanie i instalacja trwałego `su`.
-- **[Tuya TPA10](/pl/hardware/panels/tuya/tpa10/#uzyskiwanie-dostępu-adb-i-root).** adb jest **chronione hasłem**. Niezawodna droga prowadzi przez tylne wejście aplikacji diagnostycznej USB, a `su` jest już obecne. Krótki skrypt zapewnia następnie utrzymanie sieciowego adb po ponownych uruchomieniach.
-- **[Electron WF1589T](/pl/hardware/panels/electron/wf1589t/#uzyskiwanie-dostępu-adb-i-root).** Kompilacja `userdebug` z Google Play. `adb root` działa bezpośrednio. Dioda LED jest dostępna bezpośrednio dla aplikacji, więc root rzadko jest potrzebny.
-- **[Electron WF2489T (ZHICAI SMT1019)](/pl/hardware/panels/electron/wf2489t/#dostęp-root-według-kompilacji-firmware).** Detaliczna kompilacja produkcyjna nie ma roota. Kompilacja `userdebug` dostawcy ma roota, ale wymaga ponownego zamontowania, zanim pomocnik będzie mógł zostać utrwalony.
-- **[SMT156](/pl/hardware/panels/electron/smt156/).** W zgłoszonej instalacji brak `su` dostępnego dla aplikacji. Nie przetestowano USB `adb root`, trybu inżynierskiego producenta ani trwałych metod odblokowania.
-- **[Smatek S9E](/pl/hardware/panels/smatek/s9e/).** Aplikacja producenta wykonuje polecenia roota, a niektóre egzemplarze mają fabrycznie odblokowany tryb programisty. Zgłaszano `su` na poziomie aplikacji w firmware 1.1.0; dostęp nadal zależy od egzemplarza i firmware.
-- **[Shelly Wall Display](/pl/hardware/panels/shelly/).** Na [Wall Display X2i](/pl/hardware/panels/shelly/wall-display-x2i/) przetestowanym z fabrycznym firmware 2.5.4 opcje programistyczne i debugowanie USB odblokowuje się z aplikacji Ustawienia, adb łączy się następnie bez monitu autoryzacji, a roota nie ma: brak `su`, a `adb root` jest niedostępne. Instalacja aplikacji panelu i jej codzienne używanie nie wymagają tam roota, ale uprzywilejowane funkcje na tej stronie go wymagają. Pozostałe modele nie zostały przetestowane; starsze firmware jest przeznaczone dla bazowej kompilacji `userdebug`, więc `adb root` może tam działać, jeśli uda się nawiązać połączenie adb.
+<a id="before-you-change-anything"></a>
 
 ## Zanim cokolwiek zmienisz
 
-- Zapewnij niezawodne działanie adb, najlepiej w sieci ze wstępnie autoryzowanym kluczem stacji roboczej, zanim wyłączysz aplikację producenta. Wcześniejsze wyłączenie programu uruchamiającego, ustawień lub aplikacji sprzętowej producenta może pozbawić cię dostępu do panelu.
-- Zachowaj sposób nawigacji. Na panelu bez przycisków działania nawigacyjne aplikacji panelu zastępują przyciski Wstecz i Ostatnie producenta.
-- Sprawdź, co zmienia aktualizacja producenta, zanim zdecydujesz, czy ją odroczyć: aktualizacje mogą cofnąć zmiany w dostępie, ale także naprawić luki w zabezpieczeniach. Zobacz [Aktualizacje firmware i możliwości](/pl/hardware/firmware/#firmware-updates-and-capabilities) oraz [Zatrzymywanie niechcianych aktualizacji](/pl/hardware/guides/firmware-backup-and-restore/#stop-unwanted-updates).
-- Utwórz kopię partycji przed modyfikowaniem firmware na panelu Rockchip z rootem. Zobacz [Kopia zapasowa i przywracanie firmware](/pl/hardware/guides/firmware-backup-and-restore/).
-- Niektóre drogi wymagają `adb disable-verity`, co ponownie uruchamia panel. Panel chroniony kodem PIN nie może po restarcie ponownie uruchomić aplikacji, dopóki ktoś nie wpisze kodu, więc bądź przy nim osobiście.
+:::caution
+Zanim wyłączysz ekran główny (program uruchamiający), ustawienia lub inną aplikację producenta, upewnij się, że adb działa niezawodnie. W przeciwnym razie możesz stracić dostęp do panelu.
+:::
 
-## Potencjalne drogi dostępu w innym firmware
+- **Autoryzuj klucz adb swojego komputera**, najlepiej korzystając z adb przez sieć.
+- **Zachowaj możliwość nawigacji.** Jeśli panel nie ma przycisków, używaj akcji nawigacyjnych Wstecz i Ostatnie w aplikacji panelu.
+- **Przed modyfikacją firmware utwórz kopię zapasową.** Po uzyskaniu roota na panelu Tuya TPA10 lub Electron WF1589T [utwórz kopię zapasową jego firmware](/pl/hardware/guides/firmware-backup-and-restore/). W przypadku NSPanel Pro, Smatek S9E lub Shelly zapoznaj się zamiast tego z [uwagami dla poszczególnych paneli](/pl/hardware/guides/firmware-backup-and-restore/#per-panel-notes).
+- **Dowiedz się, jak przywrócić działanie panelu.** Jeśli panel się zawiesi, postępuj zgodnie z poradnikiem [Jak przywrócić działanie zawieszonego panelu](/pl/hardware/guides/rescue-a-stuck-panel/).
+- **Jeśli panel jest chroniony kodem PIN, bądź przy nim.** Niektóre metody wymagają użycia `adb disable-verity`, co powoduje ponowne uruchomienie panelu. Aplikacje nie mogą się uruchomić, dopóki ktoś nie wpisze kodu PIN.
+- **Sprawdź, co zmieniają [aktualizacje producenta](/pl/hardware/firmware/#firmware-updates-and-capabilities), zanim je zainstalujesz lub [wstrzymasz](/pl/hardware/guides/firmware-backup-and-restore/#stop-unwanted-updates).** Mogą cofnąć zmiany w dostępie, ale także naprawić luki w zabezpieczeniach.
 
-[CVE-2026-43499](https://github.com/CVEProject/cvelistV5/blob/main/cves/2026/43xxx/CVE-2026-43499.json) to luka w jądrze Linuksa umożliwiająca eskalację uprawnień, którą może wykorzystać kod już działający lokalnie. Jest ona kandydatem do zbadania w innych obecnych i przyszłych rodzinach paneli, nie tylko w Meta Portal. Sama wersja jądra nie potwierdza istnienia użytecznej drogi dostępu w kompilacji producenta: trzeba sprawdzić poprawki, konfigurację jądra i ograniczenia urządzenia.
+<a id="routes-by-panel"></a>
 
-Rozpatruj oddzielnie trzy pytania: czy właściciel może najpierw zainstalować lub uruchomić kod; czy ten kod może uzyskać uprawnienia jądra; i czy aplikacja panelu może korzystać z uzyskanego dostępu, także po ponownym uruchomieniu? Tymczasowe uprawnienia mogłyby pomóc w instalacji, ułatwić korzystanie z ADB, zmienić ustawienia administracyjne lub umożliwić dostęp do sprzętu objętego ograniczeniami. Same w sobie nie zapewniają trwałego dostępu root ani pomocnika dostępnego dla aplikacji.
+## Metody uzyskiwania dostępu dla poszczególnych paneli
 
-[Badania nad Meta Portal](/pl/hardware/panels/meta/#cve-2026-43499-and-community-provisioning) to przykład z dokładnie określonymi, zgłoszonymi celami i wyraźnymi ograniczeniami. Nie jest to uniwersalny instalator Panel Assistant ani nowo udostępniona funkcja. Nie ustalono możliwości zastosowania w Shelly ani tego, które kompilacje producentów zawierają poprawki. Zwykła instalacja i codzienne użytkowanie nadal nie wymagają dostępu root tam, gdzie panel je obsługuje.
+- **[Sonoff NSPanel Pro](/pl/hardware/panels/sonoff/#gaining-adb-and-root-access)**: adb nie wymaga hasła. Kompilacja `userdebug` pozwala na użycie `adb root`. Dostęp do trybu programisty zależy od firmware eWeLink.
+- **[Tuya TPA10](/pl/hardware/panels/tuya/tpa10/#gaining-adb-and-root-access)**: adb jest chronione hasłem. W przetestowanej kompilacji `2.6.8-beta.33` użyj wbudowanej aplikacji diagnostycznej panelu przez USB. Root (`su`) jest już dostępny. Właściciele zgłaszają brak `su` w wersjach `2.9.604` i `3.0.605`.
+- **[Electron WF1589T](/pl/hardware/panels/electron/wf1589t/#gaining-adb-and-root-access)**: Kompilacja `userdebug` pozwala na użycie `adb root`. Aplikacja steruje diodą LED bez roota.
+- **[Electron WF2489T (ZHICAI SMT1019)](/pl/hardware/panels/electron/wf2489t/#root-access-by-firmware-build)**: Kompilacja produkcyjna dostępna w sprzedaży detalicznej nie ma roota. Kompilacja `userdebug` od dostawcy ma roota.
+- **[SMT156](/pl/hardware/panels/electron/smt156/)**: W zgłoszonej instalacji brak `su` dostępnego dla aplikacji. Nie przetestowano `adb root` przez USB, trybu inżynierskiego producenta ani trwałego odblokowania.
+- **[Smatek S9E](/pl/hardware/panels/smatek/s9e/)**: Niektóre egzemplarze mają fabrycznie odblokowany tryb programisty. Zgłaszano, że w wersji firmware 1.1.0 aplikacje mają dostęp do `su`, ale zależy to od egzemplarza i wersji firmware.
+- **[Shelly Wall Display X2i](/pl/hardware/panels/shelly/wall-display-x2i/)**: W przetestowanym fabrycznym firmware 2.5.4 debugowanie USB odblokowuje się w aplikacji Ustawienia. Root jest niedostępny. Całkowite wyłączenie ekranu i obsługa przekaźników nie wymagają roota.
+- **[Pozostałe modele Shelly Wall Display](/pl/hardware/panels/shelly/)**: Nieprzetestowane. Jeśli uda się nawiązać połączenie adb, `adb root` może działać w starszym firmware, które jest przeznaczone dla bazowej kompilacji `userdebug`.
+
+<a id="what-root-is-for"></a>
+
+## Do czego służy root
+
+Pulpit, standardowe czujniki, regulacja jasności i obsługiwane funkcje nawigacji działają bez roota. W zależności od panelu root może dodatkowo umożliwić:
+
+- **Obsługę diody LED, podświetlenia przycisków i czujników klimatu**, gdy Android nie udostępnia ich zwykłym aplikacjom.
+- **Całkowite wyłączenie podświetlenia.** Bez roota na niektórych panelach można tylko zmniejszyć jasność do zera.
+- **Ponowne uruchamianie panelu z aplikacji i zmianę algorytmu sterowania częstotliwością CPU.** Żadna z tych funkcji nie działa bez roota.
+- **Zablokowanie systemu Android na pulpicie**, dostępne w sekcji Konfiguruj.
+- **Obsługę przekaźników i linii GPIO**, gdy panel udostępnia je tylko użytkownikowi root.
+
+Bez roota niektóre z tych elementów sterujących mogą być nadal widoczne, ale nie działać.
+
+<a id="potential-routes-on-other-firmware"></a>
+
+## Możliwe metody uzyskania dostępu w innych wersjach firmware
+
+[CVE-2026-43499](https://github.com/CVEProject/cvelistV5/blob/main/cves/2026/43xxx/CVE-2026-43499.json) to luka w jądrze Linuksa, której wykorzystanie na razie rozważa się wyłącznie w ramach badań. Panel Assistant jej nie wykorzystuje.
+
+Sama wersja jądra nie potwierdza, że lukę można wykorzystać w Twoim firmware. W [opisie badań nad Meta Portal](/pl/hardware/panels/meta/#cve-2026-43499-and-community-provisioning) wymieniono zgłoszone kompilacje i ograniczenia. Nie potwierdzono możliwości wykorzystania luki na panelach Shelly ani w kompilacjach producentów z poprawkami.

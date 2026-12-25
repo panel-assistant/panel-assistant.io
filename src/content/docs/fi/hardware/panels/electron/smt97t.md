@@ -16,45 +16,48 @@ sold_as:
 evidence: [owners]
 sidebar:
   label: SMT97T
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-:::note
-Tämä sivu ja paneelisovelluksen `zx-smt97`-profiili perustuvat [omistajan laiteraporttiin](https://github.com/panel-assistant/ha-integration/issues/37). Profiili sisältyy paneelisovelluksen versioon 1.0.5. Reletuki perustuu omistajan kuvaukseen valmistajan relerajapinnasta. Tukea ei ole vielä varmennettu laitteella, jossa on käytössä Panel Assistant.
-:::
+Kysy toimittajalta, miten USB-virheenkorjaus otetaan käyttöön juuri sinun laiteohjelmistoversiossasi. Pyydä toimittajaa vahvistamaan, että paneelissa on tiedonsiirtoon soveltuva USB-portti. Latausportti ei välttämättä tue tiedonsiirtoa.
 
-SMT97T on **Electronin** (ELC) 9,7 tuuman Android 13 -seinäpaneeli. Se ilmoittaa täsmälleen saman `rk3566_t`-malli- ja laitetunnuksen kuin [SMT156](/fi/hardware/panels/electron/smt156/), joten paneelisovellus erottaa ne laiteohjelmiston koontitunnuksella `ro.build.display.id`, joka alkaa merkkijonolla `ZX-SMT97`.
+Jos USB-virheenkorjaus on käytettävissä, käytä [USB-asennusohjelmaa](/fi/install/install-over-usb/) tietokoneen ja USB-datakaapelin kanssa.
+
+Tämä paneeli vaatii paneelisovelluksen version 1.0.5 tai uudemman. Versiossa 1.0.5 lisättiin paneelin `zx-smt97`-profiili.
+
+Nämä tiedot **Electronin** (ELC) 9,7 tuuman paneelista perustuvat [omistajan laiteraporttiin](https://github.com/panel-assistant/ha-integration/issues/37).
 
 <a id="initial-debugging-access"></a>
 
 ## Virheenkorjauksen käyttöönotto
 
-**Verkon kautta käytettävää ADB-yhteyttä TCP-portissa 5555 ilman tietokonetta ei ole varmistettu.** Omistajan raportti ei kerro, miten virheenkorjaus otetaan käyttöön uudessa paneelissa.
-
-**Myöskään USB-virheenkorjauksen ensimmäisen käyttöönoton vaiheita ei ole varmistettu.** Pyydä toimittajalta juuri oman laiteohjelmistoversiosi virheenkorjausohjeet ja varmista, että laitteessa on tiedonsiirtoon soveltuva USB-portti. Jos laite tukee USB-virheenkorjausta, käytä [USB-asennusohjelmaa](/fi/install/install-over-usb/).
-
-Root-oikeuksien tarkistamiseen tarvitaan toimiva ADB-yhteys. Root-oikeudet ja virheenkorjauksen käyttöönotto ovat eri asioita.
+- **ADB-yhteys verkon kautta TCP-portissa 5555 ilman tietokonetta:** ei varmistettu. Tiedossa ei vielä ole keinoa muodostaa yhteyttä.
+- **USB-virheenkorjauksen ensimmäinen käyttöönotto:** menettelyä ei ole varmistettu. Kysy ohjeet toimittajalta.
+- **Root-oikeudet:** ei varmistettu. Root-oikeuksien tarkistamiseen tarvitaan jo toimiva ADB-yhteys.
 
 <a id="what-the-owner-reported"></a>
 
 ## Omistajan havainnot
 
-|                           |                                                                                                                                                               |
-| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Profiilin laitetunnisteet | malli ja laite `rk3566_t`; laiteohjelmisto `ZX-SMT97-R128V1.2A-GG-9.7-J4.62-20250106`                                                                         |
-| Järjestelmäpiiri          | Rockchip rk3566                                                                                                                                               |
-| Android                   | 13 (API 33), `userdebug`-koonti, SELinux sallivassa tilassa                                                                                                   |
-| Kojelauta                 | toimii pystyasennossa, myös suoraa kuvaa näyttävä kamerakortti                                                                                                |
-| Kirkkaus ja lepotila      | toimivat Home Assistantista; fyysisen virtapainikkeen käyttöä ei vielä ilmoiteta Home Assistantille                                                           |
-| RGB-LED                   | toimii, myös värit ja tehosteet                                                                                                                               |
-| Valoanturi                | ilmoittaa arvot vain suurin askelin                                                                                                                           |
-| Läheisyys                 | ei lukemia; käden heilautus ei herätä näyttöä                                                                                                                 |
-| Kaiutin ja mikrofoni      | toimivat, myös laitteessa tunnistettava herätyssana                                                                                                           |
-| Releet                    | **kaksi**, GPIO 4 ja 5 valmistajan `/dev/gpio_control`-laitteessa, jota tavallinen sovellus voi käyttää; paneelisovellus ohjaa releitä versiosta 1.0.5 alkaen |
+|                           |                                                                                            |
+| ------------------------- | ------------------------------------------------------------------------------------------ |
+| Profiilin laitetunnisteet | malli ja laite `rk3566_t`; laiteohjelmisto `ZX-SMT97-R128V1.2A-GG-9.7-J4.62-20250106`      |
+| Järjestelmäpiiri          | Rockchip rk3566                                                                            |
+| Android                   | 13 (API 33), `userdebug`-koonti, SELinux sallivassa tilassa                                |
+| Kojelauta                 | toimii pystyasennossa, myös suoraa kuvaa näyttävä kamerakortti                             |
+| Kirkkaus ja lepotila      | toimivat Home Assistantista; virtapainikkeen käyttöä ei vielä ilmoiteta Home Assistantille |
+| RGB-LED                   | toimii, myös värit ja tehosteet                                                            |
+| Valoanturi                | ilmoittaa arvot vain suurin askelin                                                        |
+| Läheisyys                 | ei lukemia; käden heilautus ei herätä näyttöä                                              |
+| Kaiutin ja mikrofoni      | toimivat, myös laitteessa tunnistettava herätyssana                                        |
+| Releet                    | **kaksi**, GPIO 4 (rele 1) ja GPIO 5 (rele 2) `/dev/gpio_control`-rajapinnassa             |
+
+[SMT156](/fi/hardware/panels/electron/smt156/) ilmoittaa saman malli- ja laitetunnuksen. SMT97T:n laiteohjelmiston nimi (`ro.build.display.id`) alkaa merkkijonolla `ZX-SMT97`.
 
 <a id="relays"></a>
 
 ## Releet
 
-Releet eivät ole sysfs-luokka kuten [NSPanel Pro Gen2:ssa](/fi/hardware/panels/sonoff/nspanel-pro-gen2-86/). Valmistajan relesovellus kytkee niitä `/dev/gpio_control`-laitteen ioctl-kutsulla, jonka argumentti on GPIO-numero. Rele 1 käyttää GPIO 4:ää ja rele 2 GPIO 5:tä. Kaikilla käyttäjillä on laitesolmun luku- ja kirjoitusoikeus, joten paneelisovellus ohjaa releitä omalla natiivikoodillaan ilman root-oikeuksia tai apuohjelmaa. Releet näkyvät Home Assistantissa vain, jos laitesolmu on olemassa. SMT97-profiilia ei voi valita muille laitteille.
+Paneelisovellus ohjaa molempia releitä versiosta 1.0.5 alkaen ilman root-oikeuksia tai apuohjelmaa. Kukaan ei ole vielä vahvistanut tätä SMT97T-paneelissa, jossa on käytössä Panel Assistant. Releet näkyvät Home Assistantissa vain, jos valmistajan relerajapinta `/dev/gpio_control` on käytettävissä.
 
-Jos sinulla on SMT97T, [vika- tai tukiraportista](https://github.com/panel-assistant/android/issues/new/choose) on apua. Erityisen hyödyllistä on vahvistaa, että molemmat releet kytkeytyvät ja ilmoittavat tilansa.
+[Kerro meille](https://github.com/panel-assistant/android/issues/new/choose), kytkeytyvätkö molemmat releet ja ilmoittavatko ne tilansa.

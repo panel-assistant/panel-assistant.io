@@ -1,64 +1,69 @@
 ---
 title: Meta Portal+ (2-ге покоління)
-description: Характеристики Meta Portal+ (2-ге покоління), 14-дюймового Portal 2021 року, і чого очікувати від роботи Panel Assistant на ньому за результатами вимірювань на Portal 10 дюймів (2-ге покоління).
+description: Характеристики й посилання на інструкції з налаштування Meta Portal+ (2-ге покоління), 14-дюймового Portal 2021 року, роботу якого з Panel Assistant ще не перевірено.
 vendor: Meta
-model: Portal+ (2nd gen)
+model: Portal+ (2-ге покоління)
 soc: Не оприлюднено
 android: '10'
 screen: 14 дюймів, 2160 × 1440
 support: Не перевірено
 root: Root-доступ не потрібен; імовірно, достатньо перемикача ADB від Meta
-webview_ships_with: 'Для цієї моделі не встановлено'
-webview_can_reach: 'Для цієї моделі не встановлено. На Portal 10 дюймів (2-ге покоління) підтверджено, що штатна прошивка дозволяє використовувати лише WebView від Meta.'
+webview_ships_with: 'Для цієї моделі версію не з’ясовано'
+webview_can_reach: 'Версію не з’ясовано — прошивка приймає лише WebView від Meta, тому підвищити версію може лише Meta. Це з’ясовано з аналізу прошивки, але ще не перевірено на пристрої'
 released: '2021'
 evidence: [documented, platform]
 sidebar:
   label: Portal+ (2-ге покоління)
   order: 3
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-<div lang="en">
+**Роботу з Panel Assistant не перевірено.**
 
-:::note
-**Не перевірено.** Panel Assistant ще не запускали на Portal+ другого покоління, тож кодову назву, яку повідомляє Android, не підтверджено. Застосунок панелі вибирає профіль сімейства Meta Portal, якщо пристрій повідомляє `cipher` — кодову назву цієї моделі за даними спільноти — або `omni`. В інших випадках він використовує профіль Generic.
-:::
+Виконайте кроки для перевіреної моделі [Portal 10" (2-ге покоління)](/uk/hardware/panels/meta/portal-10-gen2/). Очікується, що вони підійдуть і для цієї моделі, оскільки обидві працюють на Android 10 з однаковим програмним забезпеченням Meta.
 
-The Portal+ (2nd gen) is the 2021 large-screen Portal: a 14 in landscape screen on a tilting stand, replacing the rotating 15.6 in [Portal+ (1st gen)](https://panel-assistant.io/hardware/panels/meta/portal-gen1/). Meta has not published its processor, but it runs the same Android 10 Portal software as the 10" (2nd gen), and the differences that matter for a panel are the larger, sharper screen and the camera.
+<a id="setup-and-use"></a>
 
-</div>
+## Налаштування й використання
 
-|                  | Portal+ (2-ге покоління)                                                        | Portal 10" (2-ге покоління), за вимірюваннями |
-| ---------------- | ------------------------------------------------------------------------------- | --------------------------------------------- |
-| Екран            | 14 дюймів, 2160×1440, горизонтальна орієнтація, підставка з регулюванням нахилу | 10.1 дюйма, 1280×800                          |
-| SoC              | Не оприлюднено                                                                  | Qualcomm QCS605                               |
-| Камера           | 12 MP, кут огляду 131°                                                          | Сенсор 13 MP                                  |
-| Конфіденційність | Кнопка вимкнення камери й мікрофона, вбудована шторка камери                    | Трипозиційний повзунок                        |
-| Мережа           | Дводіапазонний Wi-Fi, Bluetooth 5.1                                             | Wi-Fi, Bluetooth LE                           |
-| Android          | 10                                                                              | 10                                            |
-| Рік випуску      | 2021                                                                            | 2019                                          |
+1. Прочитайте розділ [Перед купівлею](/uk/hardware/panels/meta/portal-10-gen2/#before-you-buy). Не можна виходити з облікового запису Meta, а за замовчуванням після перезапуску доступ до ADB втрачається.
+2. [Увімкніть ADB](/uk/hardware/panels/meta/portal-10-gen2/#enabling-adb).
+3. [Установіть Panel Assistant](/uk/hardware/panels/meta/portal-10-gen2/#installing-panel-assistant).
+4. За бажанням, якщо використовуєте профіль сімейства Meta Portal, на сторінці **Налаштувати** в розширених налаштуваннях розділу **Система** увімкніть **Залишати ADB через USB увімкненим**. Після перезапуску ця функція може знову ввімкнути налагодження через USB, але не через мережу.
+5. [Надішліть кодову назву пристрою](https://github.com/panel-assistant/ha-integration/issues/new?template=owner_hardware_report.md), яку повідомляє ваш Portal. Ми ще не бачили, яку назву повідомляє ця модель.
 
-<div lang="en">
+Застосунок сам [вибирає профіль](/uk/hardware/panels/meta/#how-to-tell-which-model-you-have). Якщо ваш Portal+ повідомляє `cipher` або `omni`, застосунок використовує профіль сімейства Meta Portal. В інших випадках він використовує профіль Generic.
 
-## Setup and use
+За даними досліджень спільноти, кодова назва цієї моделі — `cipher`. Panel Assistant поки що не вимикає перевірку застосунків, яку виконує Meta на `cipher`, тому пристрій може відхиляти оновлення застосунків.
 
-Everything below was measured on the [Portal 10" (2nd gen)](https://panel-assistant.io/hardware/panels/meta/portal-10-gen2/) and is expected to apply here, because this model runs the same Meta software on the same Android 10 platform. It has not been checked on this model. Read each section on that page:
+У крайньому разі тут теж має спрацювати [скидання до заводських налаштувань](/uk/hardware/panels/meta/portal-10-gen2/#recovery-factory-reset) за інструкцією для 10-дюймової моделі. Воно видаляє всі дані, а для повторного налаштування потрібно ввійти в обліковий запис Meta.
 
-- [Before you buy](https://panel-assistant.io/hardware/panels/meta/portal-10-gen2/#before-you-buy): the Meta account that has to stay signed in, and ADB that does not survive a restart.
-- [Enabling ADB](https://panel-assistant.io/hardware/panels/meta/portal-10-gen2/#enabling-adb) and [installing Panel Assistant](https://panel-assistant.io/hardware/panels/meta/portal-10-gen2/#installing-panel-assistant).
-- [What works](https://panel-assistant.io/hardware/panels/meta/portal-10-gen2/#what-works) and [current limitations](https://panel-assistant.io/hardware/panels/meta/portal-10-gen2/#current-limitations).
-- [Updates](https://panel-assistant.io/hardware/panels/meta/portal-10-gen2/#updates), [privacy](https://panel-assistant.io/hardware/panels/meta/portal-10-gen2/#privacy) and the [factory reset](https://panel-assistant.io/hardware/panels/meta/portal-10-gen2/#recovery-factory-reset).
+<a id="hardware"></a>
 
-On first start the panel app picks the profile from what the Portal reports about itself; see [how the panel app recognises a Portal](https://panel-assistant.io/hardware/panels/meta/#how-to-tell-which-model-you-have). The device codename this model reports is the most useful thing an owner can [send in](https://github.com/panel-assistant/android/issues).
+## Апаратні характеристики
 
-## Firmware
+|                  | Portal+ (2-ге покоління)                                                        |
+| ---------------- | ------------------------------------------------------------------------------- |
+| Екран            | 14 дюймів, 2160×1440, горизонтальна орієнтація, підставка з регулюванням нахилу |
+| SoC              | Не оприлюднено                                                                  |
+| Камера           | 12 Мп, кут огляду 131°                                                          |
+| Звук             | Чотири мікрофони, два динаміки й сабвуфер                                       |
+| Конфіденційність | Кнопка вимкнення камери й мікрофона, вбудована шторка камери                    |
+| Мережа           | Дводіапазонний Wi-Fi, Bluetooth 5.1                                             |
 
-Community research reports Portal+ (2nd gen) on `cipher`, firmware `4051355900018050`, kernel `4.9.227-perf+`, as a tested target for CVE-2026-43499. See [the family security and provisioning note](https://panel-assistant.io/hardware/panels/meta/#cve-2026-43499-and-community-provisioning) for possible benefits, limits and the source; Panel Assistant has not independently tested this exploit.
+Для порівняння див. [характеристики 10-дюймової моделі](/uk/hardware/panels/meta/portal-10-gen2/#specifications). Модель із поворотним екраном діагоналлю 15,6 дюйма — це [Portal+ (1-ше покоління)](/uk/hardware/panels/meta/portal-gen1/).
 
-See the [Portal+ (2nd gen) firmware catalogue](https://panel-assistant.io/hardware/firmware/builds/meta-portal-plus-gen2/) for indexed builds, original Meta download URLs and Internet Archive copies.
+<a id="firmware"></a>
 
-## Sources
+## Прошивка
 
-- [Reviewed hands-on review](https://www.reviewed.com/smarthome/content/facebook-portal-plus-review) and [Stuff review](https://www.stuff.tv/review/facebook-portal-review-brilliant-at-the-basics): screen, camera, privacy controls and radios.
-- [Meta for Developers: Portal setup for Android apps](https://developers.meta.com/horizon/documentation/android-apps/portal-setup/): Android version and the ADB procedure.
+У [каталозі прошивок](/uk/hardware/firmware/builds/meta-portal-plus-gen2/) наведено збірки й посилання для завантаження.
 
-</div>
+За даними досліджень спільноти, CVE-2026-43499 перевірено на прошивці `4051355900018050` з ядром `4.9.227-perf+`. Panel Assistant не потребує використання цієї вразливості, і ми її не перевіряли. Див. [обмеження й джерело](/uk/hardware/panels/meta/#cve-2026-43499-and-community-provisioning).
+
+<a id="sources"></a>
+
+## Джерела
+
+- [Reviewed](https://www.reviewed.com/smarthome/content/facebook-portal-plus-review) і [Stuff](https://www.stuff.tv/review/facebook-portal-review-brilliant-at-the-basics): екран, камера, засоби керування конфіденційністю й радіомодулі.
+- [Meta for Developers: налаштування Portal для застосунків Android](https://developers.meta.com/horizon/documentation/android-apps/portal-setup/): версія Android і процедура ввімкнення ADB.

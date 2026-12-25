@@ -1,122 +1,120 @@
 ---
 title: 'Amazon Fire HD 10 (11. generation)'
-description: 'Hardwarefakta og guide til vægpanelopsætning for Amazon Fire HD 10 (11. generation, 2021, KFTRWI / trona) på Fire OS 7.3.3.1, herunder Smart Suspend, Doze, begrænsninger på låseskærmen, Show Mode, placering af Hall-sensor, batteripleje og sikker tæmning af producentpakker.'
+description: 'Sådan konfigurerer du Amazon Fire HD 10 (11. generation, 2021, KFTRWI / trona) med Fire OS 7.3.3.1 som vægpanel. Se også hardwarespecifikationerne.'
 vendor: Amazon
 model: 'Fire HD 10 (11. gen.), KFTRWI'
 soc: MediaTek MT8183
 android: '9'
 screen: '10,1", 1200 × 1920'
 support: Ikke testet
-root: 'Ingen på standard Fire OS (låst bootloader, håndhævende SELinux); USB ADB er nok til opsætning'
+root: 'Ingen root-adgang på standardudgaven af Fire OS (låst bootloader, SELinux i håndhævende tilstand). ADB via USB er nok til opsætningen'
 webview_ships_with: 'Amazon WebView (com.amazon.webview.chromium), Chromium 120 på Fire OS 7.3.3.1'
-webview_can_reach: "Låst til com.amazon.webview.chromium; opdateringer kommer kun fra Amazon OTA eller Amazon Appstore (under Home Assistant 2026.12's moderne minimumskrav på Chromium 132)"
+webview_can_reach: 'Låst til com.amazon.webview.chromium. Opdateringer kommer kun via Amazon OTA eller Amazon Appstore (under minimumskravet på Chromium 132 for den moderne udgave af Home Assistant 2026.12)'
 released: '2021'
 evidence: [firmware, documented]
 sidebar:
   label: 'Fire HD 10 (11. gen.)'
   order: 1
-sourceCommit: bd5ac5abbd7346dafdbce5edf7ef35db32473cc6
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-:::note
-**Ikke testet.** Alt på denne side stammer fra statisk analyse af standard Fire OS 7.3.3.1 (`PS7331.4494N`, Android 9 / API 28) og offentliggjorte hardwarespecifikationer; ingen fysisk enhed har endnu været på vores testbænk. I Panel Assistant 1.1 matcher den medfølgende `amazon-fire-hd-10-trona`-profil automatisk modellen `KFTRWI` på kortet `trona`. Den matcher ikke 11. generations Fire HD 10 Plus (`KFTRPWI`) eller andre Fire-generationer.
-:::
+Gør dette, før du monterer tabletten. **Ikke testet:** Vi har ikke afprøvet denne tablet. Oplysningerne stammer fra standardfirmwaren til Fire OS 7.3.3.1 og offentliggjorte specifikationer.
 
-Amazon Fire HD 10 (11. generation, 2021, model `KFTRWI`, kodenavn `trona`) er en 10,1-tommers 1200×1920 forbrugertablet med en MediaTek MT8183, 3 GB RAM, 32 GB intern eMMC-lagerplads, en sensor til omgivende lys, et accelerometer, et 6300 mAh-batteri, dobbelte mikrofoner samt front- og bagkamera. I modsætning til Fire OS Echo Show-enheder har standard Fire OS på Fire HD 10 udviklerindstillinger og USB-fejlfinding, så Panel Assistant kan installeres direkte over USB uden at låse tabletten op eller flashe den om.
+Panel Assistant 1.1 genkender automatisk modellen `KFTRWI` og bruger profilen `amazon-fire-hd-10-trona`. Profilen passer ikke til Fire HD 10 Plus (`KFTRPWI`) eller andre Fire-generationer.
 
-At køre en Fire-tablet som et 24/7 Home Assistant-vægpanel kræver, at man omgår flere standardindstillinger i Fire OS for strømstyring, låseskærm og launcher. Gennemgå tjeklisten til [vægpanelopsætning](#wall-panel-setup-on-fire-os-7331) nedenfor, før du monterer tabletten på væggen.
+<a id="set-up-the-tablet"></a>
 
-## Hardwareoversigt
+## Konfigurer tabletten
 
-|                     |                                                                                                                                                                                    |
-| ------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Model               | `KFTRWI` (`ro.product.device=trona`, `ro.product.board=trona`, pakke `com.amazon.trona.android.os`)                                                                                |
-| SoC                 | MediaTek **MT8183**, 8 kerner (4× Arm Cortex-A73 + 4× Arm Cortex-A53)                                                                                                              |
-| RAM                 | **3 GB** (ca. 2,86 GB tilgængelig, ingen swap)                                                                                                                                     |
-| Lagerplads          | **32 GB** eMMC (`24 GiB` `/data`, ext4 med `noatime`, ingen `dirsync`, ingen `discard`); håndhævende SELinux blokerer eMMC sysfs-slidnoder, så telemetri bruger `StatFs`           |
-| Skærm               | **1200×1920** nativ stående IPS LCD, 10,1", 240 dpi basistæthed, 60 Hz, autorotation understøttet; lysstyrke via `Settings.System` (`3`–`255`, standard `77`)                      |
-| Android             | **9** (API 28) / Fire OS **7.3.3.1** (`PS7331.4494N`), produktions-`user`-build, SELinux håndhævende, `arm64-v8a` + `armeabi-v7a`                                                  |
-| WebView             | **Kun `com.amazon.webview.chromium`** (Chromium **120** på `PS7331.4494N`); Google Play og AOSP `com.android.webview` kan ikke vælges                                              |
-| TLS-rodcertifikater | 134 system-CA'er inklusive **ISRG Root X1** (`6187b673.0`); **ISRG Root X2** (`8794b4e3.0`) mangler                                                                                |
-| Sensorer            | **Omgivende lys** (`TYPE_LIGHT`, MTK), **accelerometer** (`TYPE_ACCELEROMETER`, MTK), **Hall-magnetkontakt til cover**. **Ingen nærhedssensor, gyroskop eller kompas**             |
-| Kameraer            | **2 MP frontkamera** (`Camera2 FULL`, 1600×1200, valgfri kamerastream eller bevægelsesvækningsinput) og **5 MP bagkamera** (`Camera2 FULL`, 2592×1944, blokeret ved planmontering) |
-| Lyd                 | Dobbelte indbyggede mikrofoner, højttalere, 3,5 mm jackstik, USB-C og Bluetooth-lyd; **25 medielydstyrketrin** (`ro.config.media_vol_steps=25`) med sikker lydstyrke aktiv         |
-| Batteri             | **6300 mAh** Li-ion eksponeret via `BatteryManager` (entiteter for niveau, status, temperatur, sundhed og ekstern strøm i Home Assistant)                                          |
-| Trådløst            | Dual-band Wi-Fi (`wlan0`), Bluetooth / BLE; kablet Ethernet muligt via USB-C OTG Ethernet/PD-splitter                                                                              |
-| Porte               | **USB-C** (ADB, opladning, OTG, væskedetektering), microSD-kortplads, 3,5 mm lydstik                                                                                               |
-| Knapper             | Tænd/sluk, lydstyrke op, lydstyrke ned; ingen haptisk vibrator                                                                                                                     |
-| Root                | Ingen på standard Fire OS (låst bootloader, `ro.adb.secure=1`, håndhævende SELinux)                                                                                                |
+<a id="1-install-panel-assistant-over-usb"></a>
 
-<a id="wall-panel-setup-on-fire-os-7331"></a>
+### 1. Installér Panel Assistant via USB
 
-## Vægpanelopsætning på Fire OS 7.3.3.1
+1. Åbn **Indstillinger › Enhedsindstillinger › Om Fire-tabletten**, og tryk på **Serienummer** syv gange.
+2. Åbn **Indstillinger › Enhedsindstillinger › Udviklerindstillinger**, og slå **Aktivér ADB** (USB-fejlfinding) til.
+3. Slut tabletten til computeren med et USB-C-datakabel, og godkend anmodningen om fejlfinding.
+4. Installér Panel Assistant med [USB-installationsprogrammet](/da/install/install-over-usb/).
 
-### 1. Aktivér USB-fejlfinding og installér Panel Assistant
+Ved genstart slås netværksfejlfinding fra. Hvis en appopdatering derefter mislykkes, skal du [oprette forbindelse via USB igen](/da/manage/updates-and-recovery/#a-panel-that-cannot-be-updated).
 
-1. Åbn **Settings › Device Options › About Fire Tablet**, og tryk på **Serial Number** syv gange for at låse Developer Options op.
-2. Åbn **Settings › Device Options › Developer Options**, og slå **Enable ADB** (USB-fejlfinding) til.
-3. Tilslut tabletten til din computer med et USB-C-datakabel, godkend fejlfindingsprompten på skærmen, og installér Panel Assistant med [USB-installationsprogrammet](/da/install/install-over-usb/).
+<a id="2-turn-off-smart-suspend"></a>
 
-Da standard Fire OS ikke har root-adgang og nulstiller netværks-ADB ved genstart, må du forvente at tilslutte via USB igen, hvis en genstart afbryder netværksfejlfinding før en appopdatering (se [et panel, der ikke kan opdateres](/da/manage/updates-and-recovery/#a-panel-that-cannot-be-updated)).
+### 2. Slå Smart Suspend fra
 
-### 2. Deaktivér Fire OS Smart Suspend (forhindrer slukning af Wi-Fi om natten)
+Slå **Indstillinger › Batteri › Smart Suspend** fra. Funktionen afbryder Wi-Fi-forbindelsen, når tabletten er inaktiv, og om natten.
 
-Fire OS aktiverer **Smart Suspend** som standard (`config_smartsuspend_enabled=1`, `config_smartsuspend_autowifiEnabled=1`, foruddefineret natplan). Hvis funktionen forbliver aktiveret, afbryder tabletten Wi-Fi ved inaktivitet og om natten, hvilket gør panelet offline i Home Assistant.
+<a id="3-exempt-panel-assistant-from-battery-optimisation"></a>
 
-Slå Smart Suspend fra i **Settings › Battery › Smart Suspend**. Hvor det er tilladt over ADB, kan du også bekræfte `smartsuspend_enabled=0` og `smartsuspend_auto_wifi_enabled=0`, eller holde tabletten vågen på vægstrøm.
+### 3. Undtag Panel Assistant fra batterioptimering
 
-### 3. Undtag Panel Assistant fra Doze (Fire OS Smart Idle)
-
-Fire OS indstiller `config_AmazonSmartIdle_bypass_motion=true`, hvilket lader en stationær vægmonteret tablet gå hurtigt i Deep Doze, selv når bevægelsessensorerne er i ro. Undtag Panel Assistant fra batterioptimering i Fire OS-indstillingerne, eller føj den til Doze-hvidlisten over USB ADB:
+Ellers kan Fire OS hurtigt sætte tabletten i dyb dvale. Skift indstillingen i Fire OS, eller kør denne kommando via USB. [Installér `adb` på computeren](/da/hardware/guides/rescue-a-stuck-panel/#option-b-recover-over-adb) først.
 
 ```sh
 adb shell dumpsys deviceidle whitelist +io.panelassistant.android
 ```
 
-### 4. Begrænsning på låseskærmsoverlay og Special Offers-reklamer
+<a id="4-remove-the-lock-screen-and-its-ads"></a>
 
-Fire OS indstiller `config_amazonwindowmanager_restrictAppsDisplayOverLockScreen=true`, hvilket forhindrer tredjepartsapps i at blive vist over låseskærmen (`FLAG_SHOW_WHEN_LOCKED`). Reklamefinansierede Fire-tablets kører også Special Offers (`com.amazon.kindle.kso`), som indsætter reklamer på låseskærmen og ikke kan deaktiveres med `pm disable-user` på Fire OS 7.3.2.2+.
+### 4. Fjern låseskærmen og reklamerne på den
 
-For pålidelig vækning direkte til dashboardet skal du bruge en reklamefri låseskærm (fjern Special Offers via din Amazon-konto eller enhedsindstillingerne) og sætte **Screen Lock** til **None**. Hvis du ikke kan fjerne reklamerne på låseskærmen, skal du holde skærmen vågen på vægstrøm og dæmpe den til Panel Assistants minimumslysstyrke (`3` på `3`–`255` `Settings.System`-skalaen) i stedet for at lade Android gå i dvale til låseskærmen.
+1. Fjern Special Offers (reklamerne) via din Amazon-konto eller enhedsindstillingerne.
+2. Sæt **Skærmlås** til **Ingen**. Fire OS forhindrer andre apps i at blive vist oven på låseskærmen.
 
-### 5. Deaktivér Show Mode, Alexa Hands-Free og Screen Saver (Dreams)
+Hvis du ikke kan fjerne reklamerne, skal du sætte lysstyrken til minimum (`3` ud af `255`) og holde skærmen tændt. Den [indbyggede renderer](/da/manage/built-in-renderer/#setting-it-up) holder skærmen tændt, så længe **Undgå dæmpning ved inaktivitet** er slået til, og **Automatisk dvale** er slået fra. Det er standardindstillingerne.
 
-Fire OS aktiverer Screen Saver / Dreams ved dock- eller strømskift som standard (`config_dreamsActivatedOnDockByDefault=true`), og Show Mode (`com.amazon.alexa.multimodal.gemini`) kan stjæle forgrundsfokus fra Home Assistant, når strømmen afbrydes og tilsluttes igen. Slå **Alexa Hands-Free**, **Show Mode** og **Screen Saver / Dreams** fra i Fire OS-indstillingerne, og deaktivér eventuelt `com.amazon.alexa.multimodal.gemini` ved hjælp af listen over [sikker tæmning af producentapps](#safe-rootless-vendor-app-taming-fire-os-7322) nedenfor.
+<a id="5-turn-off-show-mode-alexa-and-the-screen-saver"></a>
 
-### 6. Undgå magnetbeslag nær Hall-sensoren og USB-C-porte i fugtige rum
+### 5. Slå Show Mode, Alexa og pauseskærmen fra
 
-Fire HD 10 har en magnetisk cover-**Hall-sensor** med `config_lidControlsSleep=true`. Et magnetisk vægbeslag placeret nær Hall-sensoren udløser øjeblikkelig skærmdvale og modarbejder indstillinger for at holde skærmen vågen. Test magnetplaceringer med skærmen tændt før endelig montering, eller brug en ikke-magnetisk vægramme.
+Slå **Håndfri Alexa**, **Show Mode** og **Pauseskærm / Dreams** fra i Fire OS-indstillingerne. Show Mode og pauseskærmen kan skjule dit dashboard, når strømmen slås til eller fra.
 
-Fire OS aktiverer også **USB-C-væskedetektering** (`com.amazon.feature.liquiddetection`), som kan sætte USB-C-opladning på pause, hvis der registreres fugt i porten. Vær forsigtig ved montering i fugtige badeværelser eller køkkener, og hold USB-C-stikket tørt og godt ventileret.
+<a id="6-limit-charging-to-80"></a>
 
-### 7. Beskyt 6300 mAh-batteriet med en smart-stikkontakt (20–80 %)
+### 6. Begræns opladningen til 80 %
 
-Standard Fire OS giver ingen root-baseret sysfs-styring af opladningsgrænse, så hvis en 6300 mAh Li-ion-tablet sidder konstant tilsluttet ved 100 %, fremskynder det opsvulmning af batteriet. I Panel Assistant 1.1 deklarerer `amazon-fire-hd-10-trona`-profilen det rigtige batteri og eksponerer entiteterne **Batteriniveau**, **Batteristatus**, **Batteritemperatur**, **Batterisundhed** og **Ekstern strøm** til Home Assistant.
+Hvis batteriet konstant er opladet til 100 %, svulmer det hurtigere op. Panel Assistant kan ikke begrænse opladningen på standardudgaven af Fire OS.
 
-Tilslut tablettens oplader gennem en Home Assistant-smart-stikkontakt, og automatisér den til at slukke opladningen ved **80 %** og tænde den igen ved **20 %**. Hold øje med entiteten for batteritemperatur inde i lukkede vægrammer.
+1. Sæt opladeren i en smart stikkontakt, der er tilsluttet Home Assistant.
+2. Brug entiteten **Batteriniveau** i Panel Assistant 1.1 til at slukke stikkontakten ved **80 %** og tænde den ved **20 %**.
+3. Hold øje med entiteten **Batteritemperatur**, hvis tabletten sidder i en lukket ramme.
 
-## Skærm, lyd, sensorer, WebView og HTTPS
+<a id="7-check-the-mount"></a>
 
-- **Lysstyrke (`3`–`255`, `Settings.System`):** Tabletten eksponerer ingen `/sys/class/backlight`-node. Lysstyrken styres gennem Androids `Settings.System.SCREEN_BRIGHTNESS` med hardwareminimum `3` (standard `77`), så profilen sætter `min_brightness: 3` og `backlight.route: setting`.
-- **Medielydstyrke (25 trin):** Fire OS konfigurerer `ro.config.media_vol_steps=25` i stedet for AOSP's 15, med sikker medielydstyrke aktiv. Panel Assistant forespørger `AudioManager.getStreamMaxVolume()` dynamisk, så Home Assistants lydstyrkeprocenter afbildes rent hen over alle 25 trin.
-- **Sensorer og valgfrit frontkamera:** Sensor til omgivende lys (`TYPE_LIGHT`) understøtter adaptiv lysstyrke og lux-rapportering til Home Assistant, og accelerometeret understøtter stående eller liggende montering. Der er **ingen hardware-nærhedssensor**, gyroskop, magnetometer eller vibrator; brug berøring, eksterne tilstedeværelsesudløsere fra Home Assistant eller det valgfrie 2 MP frontkamera (`Camera2 FULL`, slået fra som standard under Konfigurer), hvis du ønsker kamerabaseret visning eller bevægelsesudløsere.
-- **Lagertelemetri:** `/data` (`24 GiB`, ext4 uden `dirsync` eller `discard`) medfører lavere risiko for flash-slid end 8 GB `dirsync`-vægpaneler. Fordi håndhævende SELinux blokerer almindelige apps fra at læse `/sys/block/mmcblk0/device/{life_time,pre_eol_info}`, falder Panel Assistant rent tilbage på `StatFs("/data")` for ledig og samlet plads uden gentagne fejllogger. Bemærk, at `/cache` (`519 MiB`) kan ligge tæt på 98 % fuld på grund af klargjorte Fire OS OTA-images; det er normalt på standardfirmware.
-- **WebView (kun `com.amazon.webview.chromium`) og Let's Encrypt TLS:** `config_webview_packages.xml` tillader **kun `com.amazon.webview.chromium`**. Forsøg aldrig at sideload `com.android.webview` eller `com.google.android.webview` — Android ignorerer dem, og Panel Assistant afviser dem under denne profil. Fire OS `7.3.3.1` leveres med Chromium **120**, som viser Home Assistant-dashboards i dag, men ligger under Home Assistants [moderne frontend-minimumskrav](/da/hardware/guides/home-assistant-frontend-floor/) (Chromium 132 i 2026.12), så Home Assistant leverer legacy-udgaven, medmindre Amazon udsender en nyere WebView via OTA eller Amazon Appstore. Til HTTPS reverse proxies skal du levere et standardcertifikat kædet til **ISRG Root X1** (`6187b673.0` findes); **ISRG Root X2** (`8794b4e3.0`) mangler i CA-lageret på Fire OS 7.3.3.1.
+### 7. Kontrollér monteringen
 
-<a id="safe-rootless-vendor-app-taming-fire-os-7322"></a>
+- En magnet tæt på coversensoren slukker skærmen. Brug en ramme uden magneter, eller afprøv magneternes placering med skærmen tændt.
+- Hold USB-C-porten tør og godt ventileret. Fugt i porten kan stoppe opladningen.
 
-## Sikker tæmning af producentapps uden root (Fire OS 7.3.2.2+)
+<a id="return-to-the-dashboard-automatically"></a>
 
-Fire OS 7.3.2.2 og nyere (inklusive 7.3.3.1) håndhæver `LauncherHijackPreventer` og `ControlProtectedPackagesCallback` i `system_server`. Forsøg på at køre `pm disable-user --user 0` på Amazons beskyttede pakker fejler med vilje. Panel Assistants Fire HD 10-profil udelader alle beskyttede pakker fra sine tæmningsforudindstillinger, så opsætningen aldrig rammer falske fejl.
+## Vend automatisk tilbage til dashboardet
 
-- **Beskyttet på Fire OS 7.3.2.2+ (forsøg ikke at deaktivere):** `com.amazon.firelauncher`, `com.amazon.device.software.ota`, `com.amazon.device.software.ota.override`, `com.amazon.kindle.otter.oobe.forced.ota`, `com.amazon.kindle.kso`, `com.amazon.dcp`. Brug hold-vågen kiosktilstand, skærmfastgørelse (Screen Pinning), forgrundsgendannelse via tilgængelighed eller Device Owner-klargøring (efter en frisk fabriksnulstilling før login på en Amazon-konto) i stedet for at forsøge at deaktivere Fire Launcher.
-- **Hold aktiveret (påkrævet for OS-, WebView- og UI-stabilitet):** `com.amazon.webview.chromium`, `com.amazon.settings`, `com.android.settings`, `com.android.systemui`, `com.android.launcher3` (Seneste/Oversigt), `com.amazon.platform` og `com.amazon.venezia` (hvis du er afhængig af Amazon Appstore til opdateringer af `com.amazon.webview.chromium`).
-- **Sikkert at deaktivere over USB ADB ved dedikeret vægdashboard-brug (kan fortrydes med `pm enable <pkg>`):**
-  - _Anbefalet (Show Mode, Alexa, Retail Demo og telemetri):_ `com.amazon.alexa.multimodal.gemini`, `com.amazon.dee.app`, `com.amazon.kor.demo`, `com.amazon.advertisingidsettings`, `com.amazon.hybridadidservice`, `com.amazon.device.metrics`, `com.amazon.client.metrics`, `com.amazon.wirelessmetrics.service`.
-  - _Valgfrit (forbrugermedier, browser, børne- og kontorapps):_ `com.amazon.kindle`, `com.amazon.mp3`, `com.amazon.cloud9`, `com.amazon.cloud9.kids`, `com.amazon.comms.kids`, `com.amazon.avod`, `com.audible.application.kindle`, `com.amazon.tahoe`, `com.amazon.imdb.tv.mobile.app`, `com.amazon.photos`, `com.amazon.ags.app`, `com.amazon.windowshop`, `com.amazon.weather`, `com.kingsoft.office.amz`.
+Brug den [indbyggede renderer](/da/manage/built-in-renderer/#setting-it-up), som viser dit Home Assistant-dashboard. På siden kan du se, hvordan du logger ind, vælger et dashboard og åbner **Konfigurer**.
+
+På siden **Konfigurer** skal du slå **Appovervågning** til i de avancerede indstillinger under **Adfærd**. Funktionen vender tilbage til dashboardet, når en anden app har stået åben i cirka fem minutter.
+
+**Lås Android til dashboardet** kræver root-adgang, som standardudgaven af Fire OS ikke giver. Derfor virker funktionen ikke her.
+
+<a id="webview-and-https"></a>
+
+## WebView og HTTPS
+
+Installér aldrig `com.android.webview` eller `com.google.android.webview` manuelt uden om appbutikken. Android ignorerer dem, og Panel Assistant afviser dem. Opdateringer kommer kun via Fire OS eller Amazon Appstore.
+
+Fire OS 7.3.3.1 har Chromium 120, som i dag kan vise Home Assistant-dashboards. Versionen ligger under [minimumskravet på Chromium 132](/da/hardware/guides/home-assistant-frontend-floor/) i Home Assistant 2026.12. Medmindre Amazon udgiver en nyere version, leverer Home Assistant den ældre udgave, som er langsommere.
+
+Hvis du bruger HTTPS med et Let's Encrypt-certifikat, skal certifikatkæden føre til **ISRG Root X1**. Fire OS 7.3.3.1 indeholder ikke **ISRG Root X2**.
+
+<a id="disable-amazon-apps-optional"></a>
+
+## Deaktivér Amazon-apps (valgfrit)
+
+Disse kommandoer køres via USB på Fire OS 7.3.2.2 og nyere. Du kan fortryde en deaktivering ved at køre `adb shell pm enable <package>`.
+
+Kodeblokken nedenfor virker ikke i Windows PowerShell. Kør i stedet `.\adb.exe shell pm disable-user --user 0 <package>` én gang for hvert navn.
 
 ```sh
-# Example: disable the recommended Show Mode, demo and telemetry set over USB ADB
+# Disable the Show Mode, Alexa, demo and telemetry apps over USB ADB
 for pkg in \
   com.amazon.alexa.multimodal.gemini \
   com.amazon.dee.app \
@@ -129,3 +127,27 @@ for pkg in \
   adb shell pm disable-user --user 0 "$pkg"
 done
 ```
+
+Lad følgende være aktiveret:
+
+- **Nødvendige for tabletten:** `com.amazon.webview.chromium`, `com.amazon.settings`, `com.android.settings`, `com.android.systemui`, `com.android.launcher3`, `com.amazon.platform`
+- **Nødvendig for WebView-opdateringer via Appstore:** `com.amazon.venezia`
+- **Beskyttet af Fire OS:** `com.amazon.firelauncher`, `com.amazon.device.software.ota`, `com.amazon.device.software.ota.override`, `com.amazon.kindle.otter.oobe.forced.ota`, `com.amazon.kindle.kso`, `com.amazon.dcp`. Forsøg på at deaktivere dem mislykkes.
+
+## Hardware
+
+|            |                                                                                                                                                                  |
+| ---------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Model      | `KFTRWI`, kodenavn `trona`                                                                                                                                       |
+| Processor  | MediaTek **MT8183**, 8 kerner (4× Cortex-A73, 4× Cortex-A53), `arm64-v8a` og `armeabi-v7a`                                                                       |
+| Hukommelse | **3 GB** RAM, **32 GB** eMMC-lagerplads (24 GiB til apps og data), microSD-kortplads                                                                             |
+| Skærm      | 10,1" IPS LCD, **1200×1920** i stående format, 240 dpi, 60 Hz. Kan monteres stående eller liggende                                                               |
+| Lysstyrke  | Android-indstilling, `3` til `255`, standard `77`                                                                                                                |
+| Android    | **9** (API 28), Fire OS **7.3.3.1** (`PS7331.4494N`)                                                                                                             |
+| Sensorer   | Lyssensor, accelerometer, magnetisk Hall-sensor til coveret. **Ingen nærhedssensor, gyroskop eller kompas**. Væk tabletten ved berøring eller fra Home Assistant |
+| Kameraer   | 2 MP foran (valgfri videostream, slået fra som standard, ingen bevægelsesregistrering). 5 MP bagpå, blokeret ved planmontering                                   |
+| Lyd        | To mikrofoner, højttalere, 3,5 mm jackstik, lyd via USB-C og Bluetooth. 25 lydstyrketrin                                                                         |
+| Batteri    | 6300 mAh Li-ion                                                                                                                                                  |
+| Netværk    | Dual-band Wi-Fi, Bluetooth / BLE. Kablet Ethernet er muligt via en USB-C-splitter til Ethernet og strøm                                                          |
+| Knapper    | Tænd/sluk, lydstyrke op, lydstyrke ned. Ingen vibrator                                                                                                           |
+| Root       | Ingen root-adgang på standardudgaven af Fire OS (låst bootloader, SELinux i håndhævende tilstand)                                                                |

@@ -1,11 +1,11 @@
 ---
 title: Sunworld YC-SM55P
-description: Compatibilité avec le tableau de bord signalée par un propriétaire et résultats de tests limités pour le Sunworld YC-SM55P.
+description: Connectez un Sunworld YC-SM55P à Panel Assistant et découvrez ce qui fonctionne d’après un propriétaire.
 vendor: Sunworld
 model: YC-SM55P
 android: '14'
-screen: 5.5 in, 1280 × 720
-support: Community-tested
+screen: 5,5 pouces, 1280 × 720
+support: Testé par la communauté
 evidence: []
 ownerReports:
   - schemaVersion: 1
@@ -30,7 +30,7 @@ ownerReports:
     results:
       - behavior: dashboard
         outcome: works
-        notes: Le propriétaire a signalé que le tableau de bord fonctionnait sur cet appareil sous Generic. Le moteur de rendu intégré a indiqué que le rendu avait abouti. Les interactions tactiles n’ont pas été confirmées séparément.
+        notes: Le propriétaire a signalé que le tableau de bord fonctionnait sur cet appareil avec le profil Generic. Le moteur de rendu intégré a indiqué que le rendu avait abouti. Les interactions tactiles n’ont pas été confirmées séparément.
       - behavior: proximity
         outcome: not-fitted
         notes: Le propriétaire a confirmé l’absence de matériel de détection de proximité.
@@ -38,20 +38,42 @@ ownerReports:
         outcome: not-fitted
         notes: Le propriétaire a signalé qu’il n’y avait aucune LED de couleur.
     limitations:
-      - Le rapport a été réalisé sous Generic. La publication ultérieure d’un profil communautaire n’établit ni son activation ni la prise en charge du matériel.
+      - Le rapport concerne le profil Generic. La publication ultérieure d’un profil communautaire n’établit ni son activation ni la prise en charge du matériel.
       - Vendu sous le nom Sunworld YC-SM55P et doté d’une carte Portworld P76S01. La valeur brute du modèle Android est rk3576s_u.
-      - Le propriétaire a confirmé qu’aucune caméra n’était installée. Les déclarations du micrologiciel seules n’établissent pas la présence physique de matériel.
-sourceCommit: d4bc441d28602654b5d4238abf58e5892392d3e6
+      - Le propriétaire a confirmé qu’aucune caméra n’était installée. Les seules déclarations du micrologiciel ne suffisent pas à confirmer la présence physique du matériel.
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-Un propriétaire a signalé que les fonctions de base du tableau de bord étaient compatibles avec Generic. Les résultats concernant les différentes commandes et les capteurs sont indiqués séparément ci-dessous. Ces données ne proviennent pas d’un examen sur banc d’essai et ne permettent pas de conclure pour toutes les versions du micrologiciel.
+<a id="initial-debugging-access"></a>
 
 ## Accès initial au débogage
 
-Dans la version examinée (`P76S01-A14-55P-MIPI-720x1280-20260722-V0.02`), le panneau est livré avec Android 14 d’origine (`Launcher3QuickStep` et les paramètres standard, sans verrouillage en mode kiosque par le fabricant). **Le débogage USB et ADB réseau sur le port TCP 5555 sont tous deux activés dès la sortie d’usine.** Connectez le panneau au Wi-Fi ou à Ethernet, relevez son adresse IP dans les paramètres et indiquez `<ip>:5555` à Panel Assistant, ou branchez un câble USB de données et utilisez l’[installateur USB](/fr/install/install-over-usb/). La procédure standard d’Android 14 est également disponible. Ouvrez **Paramètres → À propos de la tablette → Numéro de build**, appuyez sept fois sur le numéro, puis ouvrez **Système → Options pour les développeurs**.
+1. Connectez le panneau au Wi-Fi ou à Ethernet et relevez son adresse IP dans les paramètres.
+2. Dans Panel Assistant, choisissez **Ajouter un panneau sur votre réseau** et saisissez cette adresse sans préciser de port. Panel Assistant essaie automatiquement le port 5555.
 
-Les vendeurs proposent aussi des variantes sous Android 11 ou 13 dont le micrologiciel n’a pas été vérifié. Confirmez la version d’Android avant de commander. Si le panneau se bloque, consultez [Récupérer un panneau bloqué](/fr/hardware/guides/rescue-a-stuck-panel/).
+Vous pouvez aussi utiliser un câble USB permettant le transfert de données et l’[installateur USB](/fr/install/install-over-usb/). L’emplacement du port USB sur le boîtier n’est pas indiqué ici.
 
-## Caractéristiques publiées
+La version examinée fonctionne sous Android 14 : `P76S01-A14-55P-MIPI-720x1280-20260722-V0.02`. Le débogage USB et ADB en réseau sur le port TCP 5555 sont activés dès la sortie d’usine.
 
-Une annonce sur AliExpress qui indique Sunworld comme marque décrit un écran IPS de 5.5 pouces en 1280 × 720, deux microphones, un haut-parleur de 1 W et l’absence de caméra. Elle indique une connexion RJ45 et une alimentation en 12 V DC ou par Ethernet. Le titre mentionne aussi RS485. Les vendeurs proposent le panneau sous Android 11 ou 13. Le rapport du propriétaire ci-dessus concerne un appareil sous Android 14. Les informations de cette [annonce](https://www.aliexpress.com/item/1005012430488902.html), consultée en novembre 2026, proviennent du vendeur. Aucune mesure n’est fournie ici pour ces caractéristiques.
+Si le débogage est désactivé sur votre panneau, appuyez sept fois sur **Paramètres → À propos de la tablette → Numéro de build**. Ouvrez ensuite **Système → Options pour les développeurs** et [activez le débogage](/fr/install/prepare-a-panel/#1-developer-options-and-debugging-are-on).
+
+Si le panneau se bloque, consultez [Récupérer un panneau bloqué](/fr/hardware/guides/rescue-a-stuck-panel/).
+
+<a id="what-works"></a>
+
+## Ce qui fonctionne
+
+Un propriétaire a signalé que le tableau de bord fonctionnait sous Android 14 avec le profil Generic. Les commandes et les capteurs sont répertoriés dans le rapport du propriétaire ci-dessus. Les résultats peuvent varier selon la version du micrologiciel.
+
+<a id="before-you-buy"></a>
+
+## Avant d’acheter
+
+Demandez au vendeur quelle version d’Android vous recevrez. Certaines annonces proposent Android 11 ou 13, deux versions qui n’ont pas été vérifiées.
+
+[Une annonce sur AliExpress](https://www.aliexpress.com/item/1005012430488902.html), consultée en novembre 2026, indique les caractéristiques suivantes :
+
+- écran IPS, sans caméra
+- deux microphones, haut-parleur de 1 W
+- prise réseau RJ45 ; seul le titre mentionne RS485
+- alimentation en 12 V CC ou par Ethernet

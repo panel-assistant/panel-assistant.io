@@ -1,12 +1,12 @@
 ---
-sourceCommit: f48cae37b1569e09b02fb20336a54a662dfcbac6
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 title: Sunworld YC-SM55P
-description: Compatibilidade com o painel de controlo relatada por um proprietário e resultados de testes de alcance limitado para o Sunworld YC-SM55P.
+description: Ligue um Sunworld YC-SM55P ao Panel Assistant e veja o que funcionou segundo um proprietário.
 vendor: Sunworld
 model: YC-SM55P
 android: '14'
-screen: 5.5 in, 1280 × 720
-support: Community-tested
+screen: 5,5 polegadas, 1280 × 720
+support: Testado pela comunidade
 evidence: []
 ownerReports:
   - schemaVersion: 1
@@ -31,29 +31,49 @@ ownerReports:
     results:
       - behavior: dashboard
         outcome: works
-        notes: O proprietário relatou que funcionava como dispositivo Generic. O motor de apresentação incorporado indicou que o painel de controlo foi apresentado. A interação tátil não foi confirmada separadamente.
+        notes: O proprietário relatou que funcionava como dispositivo Generic. O motor de renderização integrado indicou o estado rendered. A interação tátil não foi confirmada separadamente.
       - behavior: proximity
         outcome: not-fitted
         notes: O proprietário confirmou a ausência de hardware de proximidade.
       - behavior: leds
         outcome: not-fitted
-        notes: O proprietário relatou que não havia LED de cor.
+        notes: O proprietário relatou que não havia LEDs coloridos.
     limitations:
       - O relato refere-se ao perfil Generic. A publicação posterior de um perfil comunitário não comprova que esse perfil tenha sido ativado nem que suporte o hardware.
       - Vendido como Sunworld YC-SM55P numa placa Portworld P76S01. O identificador de modelo devolvido pelo Android é rk3576s_u.
       - O proprietário confirmou que o painel não tinha câmara. As declarações do firmware, por si só, não comprovam a presença física do hardware.
 ---
 
-Um proprietário relata compatibilidade básica com o painel de controlo através do perfil Generic. Os resultados para os vários controlos e sensores aparecem em separado abaixo. O relato não resulta de uma inspeção em bancada nem é extensível a todas as versões de firmware.
-
-<a id="published-specifications"></a>
+<a id="initial-debugging-access"></a>
 
 ## Acesso inicial à depuração
 
-Na compilação de Android 14 examinada (`P76S01-A14-55P-MIPI-720x1280-20260722-V0.02`), o painel inclui Android 14 de origem (`Launcher3QuickStep` e a aplicação Definições normal, sem bloqueio num modo quiosque do fabricante), com **a depuração por USB e o ADB pela rede na porta TCP 5555 ativos de fábrica**. Ligue o painel à rede por Wi-Fi ou Ethernet, consulte o endereço IP nas Definições e introduza `<ip>:5555` no Panel Assistant. Também pode ligar um cabo USB que transfira dados e usar o [instalador por USB](/pt-pt/install/install-over-usb/). O procedimento normal do Android 14 também está disponível. Abra **Definições → Acerca do tablet**, toque sete vezes em **Número de compilação** e aceda a **Sistema → Opções de programador**.
+1. Ligue o painel à rede por Wi-Fi ou Ethernet e consulte o respetivo endereço IP nas Definições.
+2. No Panel Assistant, escolha **Adicionar um painel na sua rede** e introduza esse endereço sem indicar a porta. O Panel Assistant tenta automaticamente a porta 5555.
 
-Os vendedores também anunciam variantes com Android 11 ou 13 cujo firmware ainda não foi verificado. Confirme a versão do Android antes de encomendar. Se o painel bloquear, consulte [Recuperar um painel bloqueado](/pt-pt/hardware/guides/rescue-a-stuck-panel/).
+Em alternativa, use um cabo USB que permita transferir dados e o [instalador por USB](/pt-pt/install/install-over-usb/). A localização da porta USB na caixa do painel não está documentada aqui.
 
-## Especificações publicadas
+A compilação examinada usa Android 14: `P76S01-A14-55P-MIPI-720x1280-20260722-V0.02`. A depuração por USB e o ADB pela rede na porta TCP 5555 estão ativos de fábrica.
 
-Um anúncio no AliExpress que indica Sunworld como marca descreve um ecrã IPS de 5,5 polegadas com resolução de 1280 × 720, dois microfones, um altifalante de 1 W, sem câmara, com RJ45 e alimentação a 12 V CC ou por Ethernet. O título também menciona RS485. Os vendedores anunciam o painel com Android 11 ou 13. A unidade do relato acima tinha Android 14. Estes dados vêm do [anúncio](https://www.aliexpress.com/item/1005012430488902.html), consultado em novembro de 2026, e não de medições.
+Se a depuração estiver desativada no seu painel, toque sete vezes em **Definições → Acerca do tablet → Número de compilação**. Em seguida, abra **Sistema → Opções de programador** e [ative a depuração](/pt-pt/install/prepare-a-panel/#1-developer-options-and-debugging-are-on).
+
+Se o painel bloquear, consulte [Recuperar um painel bloqueado](/pt-pt/hardware/guides/rescue-a-stuck-panel/).
+
+<a id="what-works"></a>
+
+## O que funciona
+
+Um proprietário relatou que o painel de controlo funcionava no Android 14 com o perfil Generic. Os controlos e sensores estão indicados no relato do proprietário acima. Os resultados podem variar com outras versões do firmware.
+
+<a id="before-you-buy"></a>
+
+## Antes de comprar
+
+Pergunte ao vendedor que versão do Android vai receber. Alguns anúncios oferecem Android 11 ou 13, versões que ainda não foram verificadas.
+
+[Um anúncio no AliExpress](https://www.aliexpress.com/item/1005012430488902.html), consultado em novembro de 2026, indica:
+
+- Ecrã IPS, sem câmara
+- Dois microfones, altifalante de 1 W
+- Tomada de rede RJ45. Apenas o título menciona RS485
+- Alimentação a 12 V CC ou por Ethernet

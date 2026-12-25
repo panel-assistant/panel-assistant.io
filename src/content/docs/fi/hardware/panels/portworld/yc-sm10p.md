@@ -1,16 +1,16 @@
 ---
 title: Portworld YC-SM10P
-description: Omistajan ilmoittama kojelautayhteensopivuus ja rajatut testitulokset Portworld YC-SM10P -paneelista.
+description: Portworld YC-SM10P -paneelin omistajan ilmoittama yhteensopivuus ja paneelin tekniset tiedot.
 vendor: Portworld
 model: YC-SM10P
-soc: Rockchip RK3566; RK3576 on the 2026 Android 14 version
+soc: Rockchip RK3566; vuoden 2026 Android 14 -versiossa RK3576
 android: '11'
-screen: 10.1 in, 1280 × 800
+screen: 10,1 tuumaa, 1280 × 800
 sold_as:
   - brand: Sunworld
     name: 'YC-SM10P'
     note: 'Osa myyjistä listaa paneelin Sunworld-nimellä'
-support: Community-tested
+support: Yhteisön testaama
 evidence: []
 ownerReports:
   - schemaVersion: 1
@@ -37,7 +37,7 @@ ownerReports:
         outcome: works
         notes: Omistajan mukaan kojelauta toimi hyvin sisäisellä renderöinnillä ja Generic-profiililla. Kosketusohjauksen toimivuutta ei varmistettu erikseen.
     limitations:
-      - Kojelaudan toimivuudesta raportoitiin ennen myöhempiä yhteisöprofiilin testejä. Korjatut tiedot antureista ovat jälkimmäisessä raportissa.
+      - Kojelaudan toimivuudesta raportoitiin ennen yhteisöprofiilin testausta. Korjatut tiedot antureista ovat jälkimmäisessä raportissa.
   - schemaVersion: 1
     id: android-138-corrected-hardware
     source: https://github.com/panel-assistant/android/issues/138#issuecomment-5570358840
@@ -80,17 +80,21 @@ ownerReports:
         outcome: not-fitted
         notes: Releistä ei raportoitu.
     limitations:
-      - Käytössä oli yhteisöprofiilin versio 0.1.1. Tarkkaa version tiivistetunnistetta ei tiedetä.
-      - Suora su-komennon käyttö toimi. Apuohjelman toiminnan pysyvyys jäi selvittämättä.
+      - Käytössä oli yhteisöprofiilin versio 0.1.1. Tarkan revision tiivistettä ei tiedetä.
+      - su-komento toimi suoraan. Apuohjelman pysyvyys jäi ratkaisematta.
       - Kojelaudan kerrottiin aiemmin toimivan Generic-profiililla. Tässä raportissa sen toimivuutta ei varmistettu uudelleen erikseen yhteisöprofiililla.
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-Omistajan mukaan kojelauta toimi perustasolla Generic-profiililla. Omistajaraporteissa kerrotaan erikseen eri ohjaustoimintojen ja anturien tuloksista. Tulokset perustuvat omistajan testeihin. Laitetta ei tutkittu testipenkissä, eivätkä tulokset kata kaikkia laiteohjelmistoversioita.
+Omistajan mukaan kojelaudan perustoiminnot toimivat Generic-profiililla paneelin RK3566- ja Android 11 -versiossa. Yllä olevissa raporteissa on erilliset tulokset kullekin ohjaustoiminnolle ja anturille. Emme ole tehneet testejä itse, eivätkä tulokset kata kaikkia laiteohjelmistoversioita.
 
 <a id="published-specifications"></a>
 
 ## Julkaistut tekniset tiedot
 
-AliExpressin myynti-ilmoitusten mukaan paneelissa on 10,1 tuuman näyttö, jonka tarkkuus on 1280 × 800. Samalla mallinimellä myydään kahta versiota. Yhdessä ilmoituksessa mainitaan Rockchip RK3566 ja Android 11. Omistajaraportit koskevat tätä versiota. Toisessa ilmoituksessa kuvataan vuoden 2026 versio, jossa on RK3576, Android 14, 4 Gt RAM-muistia, IPS-näyttö sekä RJ45-, RS485- ja USB Type-C -liitännät. Kolmannessa ilmoituksessa paneelia myydään nimellä Sunworld YC-SM10P.
+Samalla mallinimellä myydään kahta versiota, joten tarkista järjestelmäpiiri (RK3566 tai RK3576) ja Android-versio ennen ostoa. Myyjien mukaan paneelissa on 10,1 tuuman näyttö, jonka tarkkuus on 1280 × 800.
 
-Tiedot perustuvat marraskuussa 2026 luettuihin myynti-ilmoituksiin ja ovat myyjien ilmoittamia. Tietoja ei ole tarkistettu mittaamalla. Ilmoituksen merkkikentästä ei voi päätellä myyjää. Katso [RK3566-version ilmoitus](https://www.aliexpress.com/item/1005011952795896.html), [RK3576-version ilmoitus](https://www.aliexpress.com/item/1005012371267912.html) ja [Sunworld-nimellä julkaistu ilmoitus](https://www.aliexpress.com/item/1005012467458518.html).
+- **[RK3566-version ilmoitus](https://www.aliexpress.com/item/1005011952795896.html):** Android 11. Omistajaraportit koskevat tätä versiota.
+- **[RK3576-version ilmoitus](https://www.aliexpress.com/item/1005012371267912.html):** vuoden 2026 versio, jossa on Android 14, 4 Gt RAM-muistia, IPS-näyttö sekä RJ45-, RS485- ja USB Type-C -liitännät.
+
+Paneelia myydään myös nimellä [Sunworld YC-SM10P](https://www.aliexpress.com/item/1005012467458518.html). Tiedot perustuvat marraskuussa 2026 luettuihin myyjien ilmoituksiin, eivät mittauksiin.

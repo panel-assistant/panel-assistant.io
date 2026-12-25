@@ -1,7 +1,7 @@
 ---
-sourceCommit: 2ef99e6f646c9c16596e51ebee3c239cce4ec471
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 title: Sonoff NSPanel Pro 86P
-description: Sonoff NSPanel Pro 86P 硬件资料：搭载瑞芯微 PX30、配备 480×480 正方形屏幕和内置 Zigbee 无线模块的面板。
+description: Sonoff NSPanel Pro 86P 硬件资料：搭载 Rockchip PX30、配备 480×480 正方形屏幕和内置 Zigbee 无线模块的面板。
 vendor: Sonoff
 model: NSPanel Pro 86P
 soc: Rockchip PX30
@@ -9,39 +9,60 @@ android: '8.1'
 screen: 4 英寸，480 × 480，仅竖屏
 support: 完整支持
 root: userdebug，无 adb 密码；关闭背光需要 su
-webview: 固件 3.5.1 为 Chromium 107；可侧载 LineageOS 138
-released: '2022-09（估计）'
+webview_ships_with: '固件 1.5.0 和 3.5.1 自带 Chromium 107；4.0.12 自带 Chromium 131'
+webview_can_reach: 'Chromium 138 — 已在开放的 userdebug 固件上验证可侧载；这是 Android 8/9 支持的最高主版本'
+released: '2022-09 (est.)'
 evidence: [bench, open, firmware, documented, owners]
 sidebar:
   label: NSPanel Pro 86P
   order: 1
 ---
 
-**86P** 是 [Sonoff NSPanel Pro](/zh-hans/hardware/panels/sonoff/) 系列的正方形型号，以欧式 86 mm 墙盒命名。本页仅列出其自身规格以及与 [120P](/zh-hans/hardware/panels/sonoff/nspanel-pro-120p/) 不同的事实；其他内容（root 流程、WebView 更新、LED、传感器、Zigbee 网关和固件特性）统一记录在[系列页面](/zh-hans/hardware/panels/sonoff/)，本页相关章节会链接至该页面。
+<a id="turn-on-debugging"></a>
 
-## 其他名称
+## 启用调试
 
-NSPanel Pro 86、NSPanel Pro 86P、NSPanel120P（86P 商品信息偶尔也使用此字符串）、NSPanel Pro Gen1、px30_evb、SN-RKPX30-NSP-01、nspanel-pro。不要与 NSPanel Pro Gen2 或 Tuya S6E 和 T6E 主板混淆，它们是不同的硬件。
+如需连接电脑，请按照适用于当前固件的 [NSPanel Pro 调试步骤](/zh-hans/hardware/panels/sonoff/#gaining-adb-and-root-access)操作。由于 USB 接口位于外壳内部，请先尝试通过网络连接。如果面板无法通过网络连接，请按 USB 连接步骤操作。
 
-|          |                                                                                                                                                                                                                                                         |
-| -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| SoC      | Rockchip **PX30**                                                                                                                                                                                                                                       |
-| CPU      | 4× **Cortex-A35**，最高 **1.512 GHz**（空闲时 408 MHz）                                                                                                                                                                                                 |
-| GPU      | **Mali-G31**（实机确认）                                                                                                                                                                                                                                |
-| 屏幕     | **480×480 正方形**（1:1），约 4 英寸，160 dpi（mdpi，与约 170 的物理 ppi 较为匹配），60 Hz，**480×480 dp** 画布                                                                                                                                         |
-| RAM      | **2 GB**（约 1960 MB 可用）                                                                                                                                                                                                                             |
-| 存储     | eMMC；`/data` 约 3.5 GB                                                                                                                                                                                                                                 |
-| Android  | 8.1 (API 27)                                                                                                                                                                                                                                            |
-| ABI      | arm64-v8a                                                                                                                                                                                                                                               |
-| 无线连接 | **Zigbee 3.0**（Silicon Labs EFR32 协调器，参阅[系列页面](/zh-hans/hardware/panels/sonoff/#zigbee-网关)）、Wi-Fi、蓝牙。无 NFC、红外、以太网或蜂窝网络。                                                                                                |
-| 发布日期 | 约 2022 年 9 月（估计）；2022 年 8 月开始预售，计划于 2022 年 9 月 20 日起发货（[CNX Software 于 2022 年 8 月的预售报道](https://www.cnx-software.com/2022/08/12/sonoff-nspanel-pro-android-control-panel-doubles-as-wifi-zigbee-smart-home-gateway/)） |
+[NSPanel Pro 页面](/zh-hans/hardware/panels/sonoff/)还介绍了 WebView 更新、LED、传感器、Zigbee 和固件的特殊之处。
 
-`ro.product.model` 和 `ro.product.device` 都报告 `px30_evb`，这是共用的瑞芯微主板名称，_不能_可靠区分 86P 和 120P；`ro.product.version` 则报告 86P 专用的 `NSPanel86P_x.y.z` 格式，部分固件为 `s6_android_x.y.z`。截至 **4.0.12**，OTA 以完整 ROM 提供；索引中的后续发布版本为差分更新或仅应用更新（参阅[固件页面](/zh-hans/hardware/firmware/nspanel-pro/)）。86P 的接近感应固件在 **4.0.12 恢复了距离读数**（120P 在 4.x 仍为二值读数）；参阅系列页面的[传感器](/zh-hans/hardware/panels/sonoff/#传感器光照和接近传感器可由应用直接访问)。
+<a id="specifications"></a>
 
-:::note
-Cortex-A35 是能效核心，每时钟周期吞吐量明显低于 A55（TPA10）或 A72（WF1589T）。配备 2 GB RAM 的 NSPanel Pro 系列，在完整支持的面板中属于**入门性能级别**；参阅[性能比较](/zh-hans/hardware/#performance-comparison)。
-:::
+## 规格
 
-## 首次启用调试访问
+|          |                                                                                                                                                                                  |
+| -------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| SoC      | Rockchip **PX30**                                                                                                                                                                |
+| CPU      | 4× **Cortex-A35**，最高 **1.512 GHz**                                                                                                                                            |
+| GPU      | **Mali-G31**                                                                                                                                                                     |
+| 屏幕     | **480×480 正方形**（1:1），约 4 英寸，160 dpi（mdpi；物理像素密度约 170 ppi），60 Hz，**480×480 dp** 画布                                                                        |
+| RAM      | **2 GB**（约 1960 MB 可用）                                                                                                                                                      |
+| 存储     | eMMC；`/data` 约 3.5 GB                                                                                                                                                          |
+| Android  | 8.1（API 27）                                                                                                                                                                    |
+| ABI      | arm64-v8a                                                                                                                                                                        |
+| 无线连接 | **Zigbee 3.0**（[Silicon Labs EFR32 协调器](/zh-hans/hardware/panels/sonoff/#zigbee-gateway)）、Wi-Fi、蓝牙。无 NFC、红外、以太网或蜂窝网络。                                    |
+| 音频     | 内置**麦克风**和**扬声器**；麦克风可用于[语音助手](/zh-hans/manage/voice-assistant/)                                                                                             |
+| 发布日期 | 原计划于 2022 年 9 月 20 日起发货（[CNX Software](https://www.cnx-software.com/2022/08/12/sonoff-nspanel-pro-android-control-panel-doubles-as-wifi-zigbee-smart-home-gateway/)） |
 
-不使用电脑、通过 TCP 端口 5555 连接网络 ADB 是否可行取决于已安装固件；尚未确认通用开关。请按照 [NSPanel Pro 首次 ADB 访问步骤](/zh-hans/hardware/panels/sonoff/#获取-adb-和-root-访问权限)操作；无法通过网络访问时，使用针对该固件的 USB 步骤。后续 root 步骤需要已有调试连接。
+在完整支持的面板中，NSPanel Pro 系列的性能属于入门级。参阅[性能比较](/zh-hans/hardware/#performance-comparison)。
+
+<a id="check-which-model-you-have"></a>
+
+## 确认面板型号
+
+**86P** 是第一代 NSPanel Pro 的正方形型号，以欧式 86 mm 墙盒命名。[120P](/zh-hans/hardware/panels/sonoff/nspanel-pro-120p/) 是长竖屏型号。[NSPanel Pro Gen2 86](/zh-hans/hardware/panels/sonoff/nspanel-pro-gen2-86/) 也是正方形，但配有两个继电器，运行 Android 11。
+
+- **通过软件区分 86P 和 120P：** 运行 `adb shell getprop ro.product.version`。86P 显示 `NSPanel86P_x.y.z`，部分固件显示 `s6_android_x.y.z`。请忽略 `ro.product.model` 和 `ro.product.device`，这两款面板的这两个属性均返回 `px30_evb`。
+- **Sonoff 型号：** **NSPanel86PW** 为白色，**NSPanel86PB** 为暗灰色（[Sonoff 型号列表](https://sonoff.tech/en-us/pages/eu-data-act)）。
+- **其他销售名称：** NSPanel Pro 86 和 NSPanel Pro Gen1。120P 也以 Gen1 的名称销售。
+- **其他名称：** SN-RKPX30-NSP-01 和 nspanel-pro。86P 的商品信息有时会写成 NSPanel120P，请确认屏幕是否为正方形。
+
+Tuya S6E 和 T6E 主板使用的是不同的硬件。一台疑似 S6E 的设备在更换固件后[也显示了 `s6_android_1.0.2`](https://github.com/seaky/nspanel_pro_tools_apk/issues/196#issuecomment-2614483736)。
+
+<a id="firmware"></a>
+
+## 固件
+
+索引收录了截至 **3.0.0** 的完整 ROM，以及 **4.0.12** 的完整 ROM。[固件页面](/zh-hans/hardware/firmware/nspanel-pro/)列出的其他版本为差分更新或仅更新应用的版本。
+
+固件 **4.0.12** 恢复了 86P 的[接近传感器距离读数](/zh-hans/hardware/panels/sonoff/#sensors-light-and-proximity-are-app-direct)。

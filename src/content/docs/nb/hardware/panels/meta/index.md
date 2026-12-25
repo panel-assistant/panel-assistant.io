@@ -1,102 +1,111 @@
 ---
 title: Meta Portal-serien
-description: Hvilke Meta Portal-modeller som kan kjøre Panel Assistant, hvor godt de fungerer, hvordan panelappen identifiserer dem, og hva du bør vite før du kjøper en brukt eller uåpnet Portal som veggpanel for Home Assistant.
+description: Hvilke Meta Portal-modeller som kan kjøre Panel Assistant, hvordan du skiller dem fra hverandre, og hva du bør vite før du kjøper en brukt Portal.
 vendor: Meta
 panelIndex: true
-sourceCommit: 8c7d72f1542ef68fa4ee7ee5cb4e71d20153e850
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 sidebar:
   label: Oversikt
   order: 0
 ---
 
-Vi fant ingen utgivelsesmerknader fra Meta som samsvarer med Portal-byggnumrene i katalogen. Fastvarekatalogen inneholder pakkemetadata og arkiverte nedlastinger. Metas produktkunngjøringer sier ikke hvilke endringer et bestemt bygg inneholder.
-
-:::note
-**Én modell er undersøkt på en fysisk enhet: [Portal 10" (2. generasjon)](/nb/hardware/panels/meta/portal-10-gen2/).** Modellsiden viser hva vi målte, hva som fungerer, hva som ikke fungerer, og hvilke trinn som er viktige under oppsettet. Panelappen støtter Portal fra versjon 1.0, med begge Portal-profilene. Tidligere versjoner bruker den generiske profilen på Portal. Panel Assistant 1.1 legger til egne profiler for Portal (1. generasjon), Portal+ (1. generasjon) og Portal Go. Opplysningene om de øvrige modellene kommer fra Metas utviklerdokumentasjon og offentlige rapporter fra eiere. Vi har ikke kontrollert dem på fysiske enheter.
-:::
-
-Meta (tidligere Facebook) solgte Portal som en smartskjerm for videosamtaler fra 2018 til selskapet sluttet å selge forbrukermodeller i 2022 ([MobileSyrup, juni 2022](https://mobilesyrup.com/2022/06/10/meta-is-discontinuing-all-consumer-versions-of-its-portal-smart-display/)). Alle Portal-modeller kjører Android under Metas eget grensesnitt, og Metas utviklerdokumentasjon beskriver bryteren **ADB Enabled** under **Settings › Debug** på alle modeller ([Meta, Portal-oppsett for Android-apper](https://developers.meta.com/horizon/documentation/android-apps/portal-setup/)). Bryteren gjør at Panel Assistant kan installere panelappen. Dermed er Portal en av få rimelige og lett tilgjengelige smartskjermer som kan bli et Home Assistant-panel uten root-tilgang.
-
-Det gjør Portal til et attraktivt bruktkjøp. Du får en solid 10-tommers skjerm med kamera, mikrofoner, høyttaler og en skyvebryter for personvern, ofte til en lav pris. Portal har også noen vilkår du slipper med et dedikert veggpanel. De viktigste er at Meta-kontoen må forbli pålogget, og at tilkoblingen for feilsøking faller bort ved omstart. Les [siden for 10" (2. generasjon)](/nb/hardware/panels/meta/portal-10-gen2/#before-you-buy) før du kjøper.
-
-<a id="also-sold-as"></a>
-
-## Andre salgsnavn
-
-Facebook Portal, Meta Portal, Portal (2nd gen), Portal 10", Portal Mini, Portal+, Portal Plus, Portal Go, modell WD50JM (10" 2. generasjon), enhetskodenavnene `omni`, `aloha`, `ohana`, `cipher` og `terry`, og Metas prefiks for programvarepakker `com.facebook.aloha`.
+Skal du kjøpe en Portal, bør du se etter **Portal 10" (2. generasjon)**, modell **WD50JM**. Det er den eneste Portal-modellen vi har testet. Du må være pålogget med en Meta-konto. Les [Før du kjøper](/nb/hardware/panels/meta/portal-10-gen2/#before-you-buy) først. Som standard brytes feilsøkingstilkoblingen (ADB) som brukes under oppsettet, ved omstart.
 
 <a id="models-and-support"></a>
 
 ## Modeller og støtte
 
-| Modell                                                                | Lansert | Skjerm                          | Android | Enhetens kodenavn              | Status i Panel Assistant                                                                                                                                                                                    |
-| --------------------------------------------------------------------- | ------- | ------------------------------- | ------- | ------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Portal (2. generasjon)**                                            | 2019    | 10,1 tommer, 1280×800, liggende | 10      | `omni` (målt)                  | **[Foreløpig støtte](/nb/hardware/panels/meta/portal-10-gen2/)**: én enhet testet, med egen maskinvareprofil                                                                                                |
-| [Portal Mini](/nb/hardware/panels/meta/portal-mini/)                  | 2019    | 8 tommer, 1280×800              | 10      | `omni` (rapport fra én eier)   | Bruker serieprofilen. Ikke testet                                                                                                                                                                           |
-| [Portal+ (2. generasjon)](/nb/hardware/panels/meta/portal-plus-gen2/) | 2021    | 14 tommer, 2160×1440            | 10      | `cipher` (brukerrapport)       | Ikke testet. Bruker serieprofilen                                                                                                                                                                           |
-| [Portal Go](/nb/hardware/panels/meta/portal-go/)                      | 2021    | 10,1 tommer, 1280×800, batteri  | 10      | `terry` (brukerrapport)        | Ikke testet. Har egen profil i Panel Assistant 1.1. Profilen er ennå ikke bekreftet på en fysisk enhet.                                                                                                     |
-| [Portal (1. generasjon)](/nb/hardware/panels/meta/portal-gen1/)       | 2018    | 10,1 tommer, 1280×800           | 9       | `aloha` (rapporter fra eiere)  | Ikke testet. Har egen profil i Panel Assistant 1.1. Profilen er ennå ikke bekreftet på en fysisk enhet. Eldre plattform med færre sensorer. Ifølge rapportene har den lyssensor, men ingen bevegelsessensor |
-| [Portal+ (1. generasjon)](/nb/hardware/panels/meta/portal-gen1/)      | 2018    | 15,6 tommer, 1920×1080, dreibar | 9       | `aloha` (rapporter fra eiere)  | Ikke testet. Har egen profil i Panel Assistant 1.1. Profilen er ennå ikke bekreftet på en fysisk enhet.                                                                                                     |
-| Portal TV                                                             | 2019    | Ingen skjerm. Kobles til en TV  | 9       | `ripley` (rapporter fra eiere) | **Støttes ikke**. Den har verken egen skjerm eller berøringsstyring                                                                                                                                         |
+| Modell                                                                     | Lansert | Skjerm                          | Android | Enhetens kodenavn                    | Status i Panel Assistant                                                     |
+| -------------------------------------------------------------------------- | ------- | ------------------------------- | ------- | ------------------------------------ | ---------------------------------------------------------------------------- |
+| **[Portal 10" (2. generasjon)](/nb/hardware/panels/meta/portal-10-gen2/)** | 2019    | 10,1 tommer, 1280×800           | 10      | `omni` (målt)                        | **Foreløpig støtte**: én enhet testet                                        |
+| [Portal Mini](/nb/hardware/panels/meta/portal-mini/)                       | 2019    | 8 tommer, 1280×800              | 10      | `omni` (rapport fra én eier)         | Ikke testet. Bruker serieprofilen                                            |
+| [Portal+ (2. generasjon)](/nb/hardware/panels/meta/portal-plus-gen2/)      | 2021    | 14 tommer, 2160×1440            | 10      | `cipher` (rapport fra brukermiljøet) | Ikke testet. Bruker serieprofilen                                            |
+| [Portal Go](/nb/hardware/panels/meta/portal-go/)                           | 2021    | 10,1 tommer, 1280×800, batteri  | 10      | `terry` (rapport fra brukermiljøet)  | Ikke testet                                                                  |
+| [Portal (1. generasjon)](/nb/hardware/panels/meta/portal-gen1/)            | 2018    | 10,1 tommer, 1280×800           | 9       | `aloha` (rapporter fra eiere)        | Ikke testet. Ifølge rapportene har den lyssensor, men ingen bevegelsessensor |
+| [Portal+ (1. generasjon)](/nb/hardware/panels/meta/portal-gen1/)           | 2018    | 15,6 tommer, 1920×1080, dreibar | 9       | `aloha` (rapporter fra eiere)        | Ikke testet                                                                  |
+| Portal TV                                                                  | 2019    | Ingen skjerm. Kobles til en TV  | 9       | `ripley` (rapporter fra eiere)       | **Støttes ikke**. Den har verken egen skjerm eller berøringsstyring          |
 
-Android-versjonene kommer fra Metas utviklerdokumentasjon. Der står det at andre generasjon, Mini og Go kjører Android 10, og at førstegenerasjonsmodellene kjører Android 9. Begge versjonene er nyere enn Panel Assistants minstekrav, Android 8.0.
+Portal-profilene krever versjon 1.0 eller nyere av panelappen. Profilene fra versjon 1.1 er ennå ikke bekreftet på en fysisk enhet. Opplysningene om de utestede modellene kommer fra Meta og offentlige rapporter.
+
+<a id="set-up-a-portal"></a>
+
+## Slik setter du opp en Portal
+
+:::caution
+**Hold Meta-kontoen pålogget, og ikke deaktiver Metas oppsettsapp.** Da vi fjernet kontoen og deaktiverte appen, forsvant ADB-bryteren på Portal-enheten vi testet. Vi fikk den bare tilbake ved å [tilbakestille enheten med de fysiske knappene](/nb/hardware/panels/meta/portal-10-gen2/#recovery-factory-reset), og det sletter alt.
+:::
+
+Disse trinnene fungerte på 10" (2. generasjon), men er ikke bekreftet på andre modeller. [Meta dokumenterer ADB-bryteren](https://developers.meta.com/horizon/documentation/android-apps/portal-setup/) for alle modellene.
+
+I trinn 3 prøver Panel Assistant å slå av Androids pakkekontroll på Portal-modeller som oppgir `omni` eller `aloha`. Android hopper da over Metas signaturkontroll av apper og oppdateringer. På enheter med andre kodenavn, som `cipher` og `terry`, kan appoppdateringer bli avvist.
+
+**Fjern fra dette panelet** prøver å gjenopprette innstillingen via ADB over nettverket, men fjerningen kan fortsette selv om det mislykkes.
+
+1. Logg på Meta med Facebook under oppsettet, siden WhatsApp ikke fungerte for oss. Avslå nedlastingen av fastvare hvis du kan, siden Meta ikke har publisert noen fremgangsmåte for å gå tilbake til en tidligere versjon.
+2. Åpne **Innstillinger › Feilsøking** og trykk på [**ADB aktivert**](/nb/hardware/panels/meta/portal-10-gen2/#enabling-adb). Hvis du blir bedt om det, oppgir du PIN-koden du valgte for Meta-kontoen under oppsettet.
+3. Installer panelappen fra Home Assistant med [installasjonsverktøyet for USB](/nb/install/install-over-usb/).
 
 <a id="how-to-tell-which-model-you-have"></a>
 
 ## Slik finner du ut hvilken modell du har
 
-**10" (2. generasjon)** har modellnummeret **WD50JM** på etiketten. Se etter dette nummeret i bruktannonser. Selgere kaller ofte alle generasjonene «Portal», selv om første generasjon har en eldre plattform.
+Se etter **WD50JM** på etiketten på 10" (2. generasjon). Selgere kaller ofte alle generasjonene «Portal». Den eldre Portal (1. generasjon) har samme skjermstørrelse, men mangler skyvebryteren for personvern med tre posisjoner.
 
-Ved automatisk profilvalg bruker panelappen enhetsopplysningene fra Android til å identifisere Portal-modellen. Navnet på esken styrer ikke profilvalget.
+For andre modeller kan du sammenligne skjermen med [tabellen ovenfor](#models-and-support).
 
-- Når Android oppgir modellen **Portal** og enhetens kodenavn **`omni`**, behandler panelappen den som 10" (2. generasjon) og velger [modellens egen profil](/nb/hardware/panels/meta/portal-10-gen2/). Profilen aktiverer kamera, mikrofoner og lyssensor i tråd med målingene.
-- I Panel Assistant 1.1 får en Portal som oppgir **`terry`**, den egne profilen for Portal Go. En Portal av første generasjon får Portal-profilen når den oppgir maskinvare **`ohana`**, og Portal+-profilen når den oppgir både enhet og maskinvare **`aloha`**. De tre profilene er ennå ikke bekreftet på fysiske enheter.
-- Andre Portal-modeller som rapporterer **`omni`** (Android 10-plattformen som Mini ifølge rapporter bruker), **`aloha`** eller **`ohana`** (Android 9-plattformen i første generasjon Portal og Portal+) eller **`cipher`** (rapportert for Portal+ av andre generasjon), får **serieprofilen for Meta Portal**. Profilen beholder muligheten til å slå skjermen helt av og håndteringen av Metas startapp. Panelet selv sjekker om det har kamera og mikrofon, og profilen angir verken lyssensor eller skjermtetthet. Ingen av disse egenskapene er målt på de aktuelle modellene.
-- En Portal som oppgir et annet kodenavn, for eksempel `ripley` på Portal TV, bruker [den generiske profilen](/nb/install/supported-panels/#every-other-android-panel).
+Etter installasjonen viser [diagnostikken](/nb/manage/troubleshooting/) i panelappen hvilken profil appen valgte. Kodenavnet står i parentes på slutten av linjen `Device=`. Ifølge eiere bruker begge førstegenerasjonsmodellene kodenavnet `aloha`, så appen sjekker også maskinvarenavnet.
 
-Diagnostikken i panelappen viser hvilken profil appen valgte. Har du en Portal Mini, Portal+ eller Portal Go, kan du [sende inn](https://github.com/panel-assistant/android/issues) enhetens kodenavn og den valgte profilen. Da hjelper du oss å verifisere oppføringen i [panellisten](/nb/install/supported-panels/).
+| Hva Android oppgir                                                       | Profil                                                                 |
+| ------------------------------------------------------------------------ | ---------------------------------------------------------------------- |
+| Modell **Portal** og enhet `omni`                                        | [Portal 10" (2. generasjon)](/nb/hardware/panels/meta/portal-10-gen2/) |
+| `terry`                                                                  | Portal Go, fra versjon 1.1                                             |
+| Maskinvare `ohana`                                                       | Portal (1. generasjon), fra versjon 1.1                                |
+| Både enhet og maskinvare `aloha`                                         | Portal+ (1. generasjon), fra versjon 1.1                               |
+| Alle andre med `omni`, `aloha` eller `ohana`, eller enheter med `cipher` | Meta Portal-serien                                                     |
+| Alt annet, inkludert `ripley`                                            | [Generisk](/nb/install/supported-panels/#every-other-android-panel)    |
 
-<a id="what-applies-to-the-whole-family"></a>
+Med serieprofilen kan du slå skjermen helt av. Panelappen sjekker selv om enheten har kamera, mikrofon og lyssensor.
 
-## Dette gjelder hele serien
+Har du en modell vi ikke har testet, kan du [sende inn](https://github.com/panel-assistant/ha-integration/issues/new?template=owner_hardware_report.md) kodenavnet og profilen.
 
-Opplysningene kommer fra Metas dokumentasjon eller beskriver programvaren modellene har til felles. De er bekreftet på 10" (2. generasjon). Vi forventer at de også gjelder de andre modellene, men har ikke verifisert det.
+<a id="limits-to-expect"></a>
 
-- **ADB styres av en Meta-innstilling, utenom Androids utvikleralternativer.** Du finner den under **Settings › Debug › ADB Enabled**. Metas dokumentasjon ber deg oppgi PIN-koden hvis du blir bedt om det. På enheten vi testet, var dette PIN-koden som ble satt for Meta-kontoen under oppsettet.
-- **Du må logge på med en Meta-konto** før du kommer til innstillingene. Meta tilbyr pålogging med Facebook og WhatsApp. Hos oss fungerte bare Facebook. La kontoen forbli pålogget så lenge du bruker Portal som panel. [Siden for 10" (2. generasjon)](/nb/hardware/panels/meta/portal-10-gen2/#before-you-buy) forklarer hvorfor.
-- **Fabrikkfastvaren gir ingen root-tilgang.** Portal-enheter i salg leveres med låste produksjonsbygg uten `su`, og det finnes ingen kjent metode for å låse opp oppstartslasteren. Brukernes undersøkelser beskriver nå midlertidig oppsett med høyere privilegier på bestemte bygg. Se [CVE-2026-43499](#cve-2026-43499-and-community-provisioning). Panel Assistant trenger ikke root på Portal. Panelappens selvoppdatering, som krever root, og fjernstyring basert på skjermbilder er likevel utilgjengelig. Den testede Portal-enheten kjører Android 10. Skjermbilder via tilgjengelighetstjenesten uten root krever Android 11.
-- **Under oppsettet prøver Panel Assistant å slå av pakkekontrollen på Portal-modeller som oppgir `omni` eller `aloha`.** Når pakkekontrollen er av, hopper Androids installasjonsprogram over Metas signaturkontroll av apper og appoppdateringer, inkludert oppdateringer av panelappen. Oppsettet registrerer hvilken innstilling for pakkekontroll som skal gjenopprettes. Hvis pakkekontrollen allerede er av første gang innstillingen registreres, lagres fabrikkinnstillingen, der kontrollen er på. Valget **Fjern fra dette panelet** i Panel Assistant prøver å gjenopprette den registrerte innstillingen via ADB over nettverket. Appen kan fortsatt fjernes hvis gjenopprettingen mislykkes.
-- **Metas egen WebView.** Den verifiserte fabrikkfastvaren godtar bare Metas WebView-implementering, så bare Meta kan oppdatere den. Portal 10" (2. generasjon) som vi testet, ble levert med Chromium **131**. I november 2026 installerte Metas egen oppdateringsfunksjon WebView 16.0.1 med Chromium **138**. Chromium 138 får ikke lenger sikkerhetsrettelser for Chromium, men ingen dashbordfeil er tilskrevet denne versjonen. Brukernes undersøkelser av oppsett nedenfor har ikke etablert en verifisert metode for å oppgradere WebView. Versjonene og de øvre versjonsgrensene for andre Portal-modeller er fortsatt uverifiserte.
-- **Meta avvikler Portal gradvis.** Meta sluttet å selge Portal-enheter i 2022 og har siden fjernet funksjoner. Regn med at flere av Metas tjenester, og kanskje noen påloggingsmetoder, kan slutte å virke. Panelappen er uavhengig av disse tjenestene, men bare Meta styrer kontoen og ADB-bryteren som krever pålogging.
+## Begrensninger du bør kjenne til
+
+- **Du trenger ikke root-tilgang.** Portal-enheter med fabrikkfastvare har ikke root-tilgang. Hvis Androids installasjonsmelding blir stående på skjermen under en [oppdatering](/nb/hardware/panels/meta/portal-10-gen2/#updates) av panelappen, trykker du på **Installer**.
+- **Fjernvisning:** Fra versjon 1.1 kan du se og trykke på det innebygde dashbordet fra Home Assistant mens det vises på panelet. Andre skjermbilder krever root-tilgang eller Android 11. Portal-enheten vi testet, har ingen av delene.
+- **Bare Meta kan oppdatere WebView** på den verifiserte fabrikkfastvaren. Portal-enheten vi testet, ble levert med Chromium **131**, og Meta oppdaterte den til **138** i november 2026.
+- **Chromium 138 får ikke lenger sikkerhetsrettelser for Chromium.** Vi kjenner ikke til noen dashbordfeil som skyldes denne versjonen. WebView-versjonene på andre modeller er ikke verifisert.
+- [Meta sluttet å selge Portal-enheter i 2022](https://mobilesyrup.com/2022/06/10/meta-is-discontinuing-all-consumer-versions-of-its-portal-smart-display/). Regn med at flere av Metas tjenester, og kanskje også påloggingen, vil slutte å virke. Panelappen er uavhengig av disse tjenestene.
+- **Bare Meta styrer kontoen**, og ADB-bryteren er avhengig av den. Det samme gjelder oppsettet etter en tilbakestilling til fabrikkinnstillingene.
 
 <a id="cve-2026-43499-and-community-provisioning"></a>
 
-## CVE-2026-43499 og brukernes undersøkelser av oppsett
+## CVE-2026-43499 og oppsettsmetoden fra brukermiljøet
 
-**Per 29. oktober 2026:** [CVE-2026-43499](https://www.cve.org/CVERecord?id=CVE-2026-43499), publisert 21. mai 2026, er en feil i Linux-kjernens låsing med rtmutex/futex. Feilen kan gi kode som allerede kjører lokalt, høyere privilegier. [Den offisielle CVE-oppføringen](https://github.com/CVEProject/cvelistV5/blob/main/cves/2026/43xxx/CVE-2026-43499.json) gir den alvorlighetsgraden Høy og poengsummen **7.8** i CVSS 3.1. Upålitelig lokal kode, for eksempel en ondsinnet app, kan utnytte feilen til å ta kontroll over enheten. Feilen åpner også for at eiere kan endre innstillinger som ellers er låst.
+Panel Assistant verken trenger eller bruker denne metoden. Forsøk kan få enheten til å henge eller starte på nytt.
 
-[Brukernes undersøkelser av oppsett på Portal](https://github.com/jxlarrea/portal-root-kiosk-satellite/tree/f941b575caa118d48afdf8b17d791d024932a088) tilpasser utnyttelsen GhostLock til Portal-fastvaren. Forfatteren [oppgir å ha testet akkurat disse kombinasjonene](https://github.com/jxlarrea/portal-root-kiosk-satellite/blob/f941b575caa118d48afdf8b17d791d024932a088/README.md#supported-models):
+[CVE-2026-43499](https://www.cve.org/CVERecord?id=CVE-2026-43499) er en feil i Linux-kjernen som kan la en ondsinnet app ta kontroll over enheten. Feilen har [høy alvorlighetsgrad](https://github.com/CVEProject/cvelistV5/blob/main/cves/2026/43xxx/CVE-2026-43499.json) og en CVSS 3.1-poengsum på **7,8**.
 
-| Modell                     | Kodenavn | Android | Fastvarebygg       | Kjerne          |
-| -------------------------- | -------- | ------- | ------------------ | --------------- |
-| Portal (1. generasjon)     | `aloha`  | 9       | `1041515800015050` | `4.4.153+`      |
-| Portal+ (1. generasjon)    | `aloha`  | 9       | `1041515800015050` | `4.4.153+`      |
-| Portal 10" (2. generasjon) | `omni`   | 10      | `3051355900018050` | `4.9.227-perf+` |
-| Portal Mini                | `omni`   | 10      | `3051355900018050` | `4.9.227-perf+` |
-| Portal+ (2. generasjon)    | `cipher` | 10      | `4051355900018050` | `4.9.227-perf+` |
-| Portal Go                  | `terry`  | 10      | `5051355900018050` | `4.9.227-perf+` |
+[Et prosjekt i brukermiljøet](https://github.com/jxlarrea/portal-root-kiosk-satellite/tree/f941b575caa118d48afdf8b17d791d024932a088) utnytter feilen for å få midlertidig tilgang med utvidede rettigheter på Portal-enheter. Per 29. oktober 2026 [oppgir forfatteren å ha testet disse byggene](https://github.com/jxlarrea/portal-root-kiosk-satellite/blob/f941b575caa118d48afdf8b17d791d024932a088/README.md#supported-models):
 
-Dette er kombinasjonene forfatteren rapporterer å ha brukt til å utnytte feilen. Panel Assistant har ikke verifisert dem uavhengig, og listen sier ikke at alle fastvarebygg støttes. Kilden oppgir fullstendige fastvarefingeravtrykk. Undersøkelsen lister også Portal TV, som Panel Assistant fortsatt ikke støtter.
+| Modell                                  | Fastvarebygg       |
+| --------------------------------------- | ------------------ |
+| Portal og Portal+ (1. generasjon)       | `1041515800015050` |
+| Portal 10" (2. generasjon), Portal Mini | `3051355900018050` |
+| Portal+ (2. generasjon)                 | `4051355900018050` |
+| Portal Go                               | `5051355900018050` |
 
-Ifølge prosjektet kan midlertidig kjøring med høyere privilegier holde trådløs ADB tilgjengelig etter omstart, endre låste lydinnstillinger eller installere hjelpeprogrammer med begrenset funksjon, uten å installere en permanent `su` eller root-tjeneste. Den anbefalte forhåndsinnstillingen `kiosk` installerer en annen app som startskjerm og enhetseier (Device Owner), fjerner Meta-kontoer og deaktiverer tjenester. Dermed erstatter den Panel Assistant i stedet for å klargjøre panelet for det.
+Vi har ikke testet disse byggene. Det er ikke sikkert at metoden fungerer på andre bygg.
 
-Panel Assistant bruker fortsatt den etablerte [USB-installasjonen med fabrikkfastvare](/nb/hardware/panels/meta/portal-10-gen2/#installing-panel-assistant) og har ingen integrasjon med denne utnyttelsen. Forsøk på å utnytte feilen kan få enheten til å henge eller starte på nytt. Vedvarende endringer i oppsettet retter ikke sårbarheten. Målingene med fabrikkfastvare og opplysningene om modellstøtte på disse sidene gjelder fortsatt.
+- **Prosjektets anbefalte forhåndsinnstilling `kiosk` erstatter Panel Assistant.** Den installerer en annen app som startskjerm og enhetseier (Device Owner), fjerner Meta-kontoer og deaktiverer tjenester.
+- **Metoden retter ikke feilen.** Prosjektet har ikke funnet en måte å oppgradere WebView på.
 
 <a id="firmware"></a>
 
 ## Fastvare
 
-Katalogene lister indekserte bygg, Metas opprinnelige nedlastingsadresser og kopier i Internet Archive. De opprinnelige adressene er signerte CDN-lenker og kan utløpe.
+Her finner du fastvarebygg, nedlastinger fra Meta og kopier i Internet Archive. Lenkene til Meta kan utløpe.
 
 - [Portal (1. generasjon)](/nb/hardware/firmware/builds/meta-portal-10-gen1/).
 - [Portal+ (1. generasjon)](/nb/hardware/firmware/builds/meta-portal-plus-gen1/).
@@ -104,11 +113,10 @@ Katalogene lister indekserte bygg, Metas opprinnelige nedlastingsadresser og kop
 - [Portal Mini](/nb/hardware/firmware/builds/meta-portal-mini-8/).
 - [Portal+ (2. generasjon)](/nb/hardware/firmware/builds/meta-portal-plus-gen2/).
 - [Portal Go](/nb/hardware/firmware/builds/meta-portal-go/).
-- [Portal TV](/nb/hardware/firmware/builds/meta-portal-tv/), som ikke støttes som panel i Panel Assistant.
+- [Portal TV](/nb/hardware/firmware/builds/meta-portal-tv/).
 
-<a id="sources"></a>
+<a id="also-sold-as"></a>
 
-## Kilder
+## Andre salgsnavn
 
-- [Meta for Developers: Portal-oppsett for Android-apper](https://developers.meta.com/horizon/documentation/android-apps/portal-setup/) beskriver fremgangsmåten for **Settings › Debug › ADB Enabled** og lister støttede modeller med Android-versjonen for hver modell.
-- [MobileSyrup, juni 2022](https://mobilesyrup.com/2022/06/10/meta-is-discontinuing-all-consumer-versions-of-its-portal-smart-display/) omtaler Metas avvikling av Portal-modellene for forbrukere.
+Facebook Portal, Portal Plus.

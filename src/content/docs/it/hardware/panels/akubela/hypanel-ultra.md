@@ -4,16 +4,23 @@ description: Caratteristiche hardware e informazioni del produttore sull’insta
 vendor: Akubela
 model: HyPanel Ultra
 android: '12'
-screen: 10.36 in, 2000 × 1200
-support: Untested
+screen: 10,36 pollici, 2000 × 1200
+support: Non testato
 sold_as:
   - brand: Akubela
     name: PH81
     note: Famiglia di modelli HyPanel Ultra
 evidence: [documented]
-sourceCommit: 0551cf94ff4c6a2a0712df07f29e36e00e5f7601
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-HyPanel Ultra (PH81) usa Android 12. Lo schermo tattile da 10,36 pollici ha una risoluzione di 2000 × 1200. Sia il PH81-ST sia il PH81-PoE-ST dispongono di Ethernet e RS485. La versione PoE supporta l’alimentazione via Ethernet e ha due uscite a contatto pulito. Il PH81-ST ha sei uscite a contatto pulito. [Pagina del prodotto Akubela HyPanel Ultra](https://www.akubela.com/products/hypanel-ultra), [specifiche](https://www.akubela.com/parameter?id=ph81-param).
+Non è confermato che sia possibile installare Panel Assistant su HyPanel Ultra (PH81) o che l’app funzioni su questo pannello.
 
-Akubela documenta come installare APK di terze parti dal portale web del pannello con il firmware 281.1.31.18 o successivo. L’installazione e l’integrazione di Panel Assistant restano da verificare. [Guida di Akubela all’installazione di APK](https://knowledge.akuvox.com/docs/install-third-party-app-on-akubela-panels).
+La [guida di Akubela all’installazione di app Android di terze parti (file APK)](https://knowledge.akuvox.com/docs/install-third-party-app-on-akubela-panels) prevede l’uso del portale web del pannello. È necessario il firmware 281.1.31.18 o successivo.
+
+Il pannello dispone di Android 12, uno schermo tattile da 10,36 pollici con risoluzione di 2000 × 1200, Ethernet e RS485.
+
+- **PH81-ST:** sei uscite a contatto pulito.
+- **PH81-PoE-ST:** due uscite a contatto pulito e possibilità di alimentazione tramite il cavo Ethernet.
+
+Fonti: [pagina del prodotto](https://www.akubela.com/products/hypanel-ultra), [specifiche](https://www.akubela.com/parameter?id=ph81-param).

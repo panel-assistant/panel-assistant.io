@@ -10,8 +10,15 @@ sold_as:
     name: PG71
     note: Família de modelos HyPanel Pro
 evidence: [documented]
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-O HyPanel Pro (PG71) é um painel de parede Android de 8 pol. As variantes originais PG71 têm uma câmara de 5 MP com uma tampa de privacidade. O PG71-R2-EU é alimentado pela rede elétrica e tem dois relés. O PG71-PoE-EU suporta alimentação por Ethernet e dispõe de uma interface RS485. As variantes posteriores PG71N da Akubela não têm câmara. [Especificações do Akubela HyPanel Pro](https://www.akubela.com/parameter?id=ks71-param).
+A instalação e a integração do Panel Assistant neste painel continuam por verificar. O [guia da Akubela](https://knowledge.akuvox.com/docs/install-third-party-app-on-akubela-panels) explica como instalar aplicações de terceiros (ficheiros APK) através do portal Web do painel com a versão 71.1.30.63 ou posterior do firmware.
 
-A Akubela documenta a instalação de APK de terceiros através do portal Web do painel a partir da versão 71.1.30.63 do firmware. A instalação do Panel Assistant e a sua integração continuam por verificar. [Guia da Akubela para a instalação de APK](https://knowledge.akuvox.com/docs/install-third-party-app-on-akubela-panels).
+O painel Android de 8 pol. tem dois **microfones** e um **altifalante** ([ficha técnica em PDF](https://shop.cie-group.com/files/akubela-hypanel-pro-datasheet-en.pdf)). As funções de voz estão por testar.
+
+As [especificações da Akubela](https://www.akubela.com/parameter?id=ks71-param) indicam:
+
+- **Câmara:** as variantes originais PG71 têm uma câmara de 5 MP com uma tampa de privacidade. As variantes posteriores PG71N não têm câmara.
+- **PG71-R2-EU:** alimentação pela rede elétrica, dois relés.
+- **PG71-PoE-EU:** suporta alimentação por Ethernet (PoE) e RS485.

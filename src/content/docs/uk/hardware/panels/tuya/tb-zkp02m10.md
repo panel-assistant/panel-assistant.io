@@ -1,14 +1,16 @@
 ---
 title: Tuya TB-ZKP02M10GY
-description: 'Відомості з каталогу Tuya Expo про 10.1-дюймову панель TB-ZKP02M10GY.'
+description: Відомості про 10,1-дюймову панель TB-ZKP02M10GY, яку продають через Tuya Expo.
 vendor: Tuya
 model: TB-ZKP02M10GY
-screen: 10.1 in
-support: Untested
+screen: 10,1 дюйма
+support: Не перевірено
 evidence: [documented]
-sourceCommit: 0551cf94ff4c6a2a0712df07f29e36e00e5f7601
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-TSC Solution представляє TB-ZKP02M10GY у каталозі Tuya Expo як 10.1-дюймову панель керування із Zigbee. У каталозі вказано чорний колір і версії для ринків Китаю та Великої Британії. [Пропозиція постачальника на Tuya Expo](https://www.tuyaexpo.com/product/1133230).
+Panel Assistant на цій панелі не перевіряли. Немає підтверджених даних про процесор, операційну систему та наявність **мікрофона** чи **динаміка**.
 
-У каталозі не зазначено процесор та операційну систему. Спорідненість із [TPA10](/uk/hardware/panels/tuya/tpa10/) і сумісність із Panel Assistant залишаються неперевіреними.
+Якщо шукаєте перевірену 10,1-дюймову панель Tuya, дивіться [TPA10](/uk/hardware/panels/tuya/tpa10/). Чи однакове апаратне забезпечення в цих двох панелей, не підтверджено.
+
+TSC Solution представляє цю модель у каталозі [Tuya Expo](https://www.tuyaexpo.com/product/1133230) як 10,1-дюймову панель керування із Zigbee. У каталозі вказано чорний колір і версії для ринків Китаю та Великої Британії.

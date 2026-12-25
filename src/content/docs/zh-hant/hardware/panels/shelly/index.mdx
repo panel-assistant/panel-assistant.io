@@ -1,175 +1,87 @@
 ---
 title: Shelly Wall Display
-description: Shelly Wall Display 系列的型號平台、韌體更新管道、WebView、感測器和存取方式，另收錄 X2i 實機量測與 XL 使用者回報。
+description: 哪些 Shelly Wall Display 型號可使用 Panel Assistant、韌體應維持在哪個版本，以及各型號有哪些配備。
 vendor: Shelly
 panelIndex: true
 sidebar:
   label: 概覽
   order: 0
-sourceCommit: 9ed23605515042202889b6c00a0373444df17a42
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-:::danger[請維持韌體 2.8.5 或更早版本]
-**在相容性驗證完成前，請勿將 Shelly Wall Display X2i、XL、X1i、U1 或 D1 面板升級至韌體 2.8.6 或 2.8.7。** 在 WallDisplayV2（`X2i`、`X1i`、`U1`、`D1` 和 `XL`）上，韌體 2.8.6 移除了允許個別型號略過裝置擁有者鎖定的檢查，並加入 `ACTION_PREFERRED_ACTIVITY_CHANGED` 監控機制。每當 Stargate 的主要 Activity 執行或 HOME 應用程式變更時，這個機制都會無條件呼叫 `DevicePolicyManager.addPersistentPreferredActivity`，將 Shelly 的 Stargate 啟動器重新設為永久偏好的 HOME 應用程式。韌體 2.8.7 沿用相同的鎖定機制。第一代（`WallDisplay`）編入不執行任何操作的 `DeviceAdminBridge` 虛設實作，並省略 `ShellyDeviceAdminReceiver` 和 `PreferredActivityReceiver`，因此不會以裝置擁有者權限持續鎖定 HOME。韌體 2.8.6 還移除了 **Uninstall all updates**（解除安裝所有更新）選項及其 `Shelly.UninstallAllUpdates` 呼叫。新版型號不允許透過 OTA 降級，因此升級後無法從 Shelly 的設定選單回到先前版本。請參閱[目前的韌體與相容性](#current-firmware-and-compatibility)。
+如果你使用 X2i，請先[啟用開發人員模式](/zh-hant/hardware/panels/shelly/wall-display-x2i/#unlocking-developer-mode)，再[透過 USB 安裝面板應用程式](/zh-hant/install/install-over-usb/)。目前只有 X2i 確認可使用這些步驟。有使用者回報，韌體 2.8.4 已無法用上述步驟啟用開發人員模式。
+
+如果操作失敗，請向 Shelly 提供你的確切型號和韌體版本，並詢問適用的操作步驟。
+
+:::danger[請將韌體維持在 2.8.5 或更早版本]
+**請暫勿將 X2i、XL、X1i、U1 或 D1 升級至 2.8.6 或更新版本。** 在 2.8.6 和 2.8.7 上，Shelly 啟動器會取代 Panel Assistant，重新成為主畫面。你無法從 Shelly 的設定選單復原這次升級，這些型號也不允許降級。
+
+啟動器的變更不影響初代與 X2。
 :::
 
-:::note
-**[X2i](/zh-hant/hardware/panels/shelly/wall-display-x2i/) 已在工作臺上進行實機檢查，[XL 使用者也提供了診斷資訊和輸入事件紀錄](/zh-hant/hardware/panels/shelly/wall-display-xl/#owner-reported-hardware)。** 各型號頁面會說明哪些硬體已有實測結果，哪些控制功能仍有待驗證。其他型號的資料來自研究。產品規格取自 Shelly 目前的產品和知識庫頁面，韌體行為則依據 OTA 分析（含新版分割區映像的裝置樹解析）及官方 [Wall Display 變更記錄](https://github.com/ShellyGroup/Wall-Display-Changelog)。從 Panel Assistant 1.0 起，X1i、XL 與使用相同韌體的後續型號共用以 X2i 韌體研究結果為基礎的設定檔，詳見[下方說明](#what-the-x2i-means-for-the-rest-of-the-line)。各型號的個別硬體仍由面板在執行時檢查。
-:::
-
-Shelly 以 Wall Display 名義販售五款型號，分屬兩種不同的硬體平台。**初代**與 **X2** 採用 armeabi-v7a 舊版管道，**X1i**、**X2i** 與 **XL** 採用 arm64-v8a 新版管道。同一管道的型號共用韌體、OTA 機制、存取方式及安全機制，而不同管道之間也大致相同，因此集中在本頁說明。各型號頁面各自收錄規格、其他名稱及照片。
-
-- [Wall Display（初代）](/zh-hant/hardware/panels/shelly/wall-display/)：4 吋、480×480、Android 7
-- [Wall Display X2](/zh-hant/hardware/panels/shelly/wall-display-x2/)：6.9 吋、1440×720、Android 8.1
-- [Wall Display X1i](/zh-hant/hardware/panels/shelly/wall-display-x1i/)：4 吋、720×720、Android 11
-- [Wall Display X2i](/zh-hant/hardware/panels/shelly/wall-display-x2i/)：6.9 吋、1440×720、Android 11
-- [Wall Display XL](/zh-hant/hardware/panels/shelly/wall-display-xl/)：10.1 吋、Android 11
-
-:::caution
-**初代 Wall Display 出廠搭載 Android 7.0**，低於 Panel Assistant 支援的最低 Android 版本。X2 執行 Android 8.1，X1i、X2i 和 XL 執行 Android 11。
-:::
-
-<a id="also-sold-as"></a>
-
-## 其他名稱
-
-Shelly Wall Display、Shelly Wall Display X2、Shelly Wall Display X1i、Shelly Wall Display X2i、Shelly Wall Display XL、SAWD-0A1XX10EU1、SAWD-2A1XX10EU1。韌體代號有 Stargate、Pegasus、Cally、Jenna、Blake、Maverick、Dayna 和 Atlantis。OTA 管道為 WallDisplay 與 WallDisplayV2，裝置 ID 為 k400_mt6580_32_n 和 e500_7731e_32u_o，啟動器套件名稱為 cloud.shelly.stargate。
+- **X2、X1i、XL、U1 和 D1：** 尚未確認如何啟用 USB 偵錯。嘗試安裝前，請先向 Shelly 提供你的確切型號和韌體版本，並詢問適用的操作步驟。
+- **初代 Wall Display：** Panel Assistant 不支援此型號。它搭載的 Android 7.0 低於最低版本要求。
 
 <a id="product-family"></a>
 
 ## 產品系列
 
-檢查 OTA 時可以參考韌體代號，辨識零售機型仍須使用其市售型號名稱。
+| 型號                                                                  | 螢幕             | 晶片與 Android                                          | 韌體代號 | 韌體管道        | 繼電器輸出                |
+| --------------------------------------------------------------------- | ---------------- | ------------------------------------------------------- | -------- | --------------- | ------------------------- |
+| [Wall Display（初代）](/zh-hant/hardware/panels/shelly/wall-display/) | 4 吋、480×480    | MT6580、Android 7.0                                     | Stargate | `WallDisplay`   | 1 路                      |
+| [Wall Display X2](/zh-hant/hardware/panels/shelly/wall-display-x2/)   | 6.9 吋、1440×720 | SC7731E、Android 8.1                                    | Pegasus  | `WallDisplay`   | 1 路                      |
+| [Wall Display X1i](/zh-hant/hardware/panels/shelly/wall-display-x1i/) | 4 吋、720×720    | RK3326-S、Android 11                                    | Cally    | `WallDisplayV2` | 1 路，另購底座可提供 2 路 |
+| [Wall Display X2i](/zh-hant/hardware/panels/shelly/wall-display-x2i/) | 6.9 吋、1440×720 | Shelly 規格列為 RK3326-S（晶片回報 RK3326）、Android 11 | Jenna    | `WallDisplayV2` | 1 路，另購底座可提供 2 路 |
+| [Wall Display XL](/zh-hant/hardware/panels/shelly/wall-display-xl/)   | 10.1 吋          | RK3566、Android 11                                      | Blake    | `WallDisplayV2` | 1 路                      |
+| Wall Display U1                                                       | 無記錄           | 無記錄                                                  | Maverick | `WallDisplayV2` | 最多 2 路，尚未確認       |
+| Wall Display D1                                                       | 無記錄           | 無記錄                                                  | Dayna    | `WallDisplayV2` | 無記錄                    |
 
-| 韌體代號 | 市售名稱                                                              | 螢幕             | 平台                                                                   | 繼電器硬體                                             |
-| -------- | --------------------------------------------------------------------- | ---------------- | ---------------------------------------------------------------------- | ------------------------------------------------------ |
-| Stargate | [Wall Display（初代）](/zh-hant/hardware/panels/shelly/wall-display/) | 4 吋、480×480    | MT6580、Android 7                                                      | 1 路輸出                                               |
-| Pegasus  | [Wall Display X2](/zh-hant/hardware/panels/shelly/wall-display-x2/)   | 6.9 吋、1440×720 | SC7731E、Cortex-A7、Android 8.1                                        | 1 路輸出                                               |
-| Cally    | [Wall Display X1i](/zh-hant/hardware/panels/shelly/wall-display-x1i/) | 4 吋、720×720    | RK3326-S、Cortex-A35、Android 11                                       | 底座可更換，標準底座為 1 路輸出，另可選購 2 路輸出底座 |
-| Jenna    | [Wall Display X2i](/zh-hant/hardware/panels/shelly/wall-display-x2i/) | 6.9 吋、1440×720 | Shelly 規格列為 RK3326-S，晶片回報 RK3326 系列。Cortex-A35、Android 11 | 底座可更換，標準底座為 1 路輸出，另可選購 2 路輸出底座 |
-| Blake    | [Wall Display XL](/zh-hant/hardware/panels/shelly/wall-display-xl/)   | 10.1 吋          | RK3566、Cortex-A55、Android 11                                         | 1 路輸出                                               |
-
-:::note
-Shelly 的韌體也提及 **Maverick**、**Dayna** 與 **Atlantis**，但與 Shelly 目前販售的產品均不相符。請先視為沒有文件的型號，直到有實機可供辨識。
-:::
-
-:::caution
-有一份封存的分割區映像按類似 XL 的 SKU 歸檔，但映像自稱 `Jenna`，描述的顯示平台也不同。這可以作為該映像本身的證據，無法可靠地證明目前零售產品的規格。請優先參考上方的官方型號頁面，辨識實機時則應使用裝置執行時回報的識別碼。
-:::
-
-<a id="hardware-platform"></a>
-
-## 硬體平台
-
-Wall Display 是 **Android 裝置**，與 Shelly Gen1 和 Gen2 開關等採用 ESP 的嵌入式產品不同。它執行名為 Stargate 的自訂 Android 啟動器。
-
-初代 Wall Display、X2、X1i 與 X2i，以及 XL 的硬體無法互換，依序使用 MT6580、SC7731E、RK3326-S 與 RK3566。共用 OTA 管道表示套件相容，並不代表使用相同的 SoC。舊版映像以 `userdebug` 基礎建置版本為目標。如果能建立 adb 連線，或許可以執行 `adb root`，但尚未驗證有使用者可用的連線方式。新版映像沒有 OTA 中繼資料指紋，也未顯示建置類型。一台採用出廠韌體的 X2i 回報 `user` 建置版本，因此至少這台裝置沒有原廠提供的 root 方式。見[存取方式](#access-model)。
-
-Shelly 的文件顯示，初代與 X2 有溫濕度感測，初代、X2、X1i、X2i 和 XL 有環境光感測。X2、X1i 與 X2i 有接近感測，XL 有動作感測器。在 X2i 上，環境光和接近感測都是一般的 Android 感測器，元件型號為 Sensortek STK3A5x。<span lang="en">on every other model the components and access paths are still unestablished.</span> 繼電器數量取決於型號和底座。目前確認有應用程式可存取的 Android 繼電器介面的只有 X2i，以及從面板應用程式 1.0.7 起的 X2。
-
-<a id="home-assistant-dashboards-on-the-vendor-firmware"></a>
-
-## 在原廠韌體上使用 Home Assistant 儀表板
-
-<a id="two-modes-firmware-270-and-later"></a>
-
-### 兩種模式（韌體 2.7.0 以上）
-
-**內建 WebView 瀏覽器**（所有型號）：在 Settings 中選擇 _Home Assistant_（較舊韌體的路徑為 Settings, Network, Home Assistant），會使用 WebView 開啟設定的 Home Assistant 網址。從 2.7.0 起重新獲得完整支援，並新增 _Clear WebView cache_（清除 WebView 快取）選項。
-
-**從內建 AppStore 安裝的應用程式**（僅限支援 AppStore 的新版裝置：Blake、Jenna、Cally、Maverick、Dayna）。以這種方式安裝的應用程式使用系統 WebView，在內建瀏覽器顯示異常的情況下，這些應用程式曾正常顯示。
-
-<a id="built-in-browser-by-firmware"></a>
-
-### 各韌體版本的內建瀏覽器支援狀態
-
-| 韌體           | 狀態                                                               |
-| -------------- | ------------------------------------------------------------------ |
-| 2.3.0 之前     | 沒有這項功能                                                       |
-| 2.3.0 預發行版 | 在 Settings, Network, Home Assistant 中首次加入                    |
-| 2.6.0          | 支援 AppStore 的裝置**停止建議使用**此功能，改用 AppStore 應用程式 |
-| 2.7.0          | **恢復支援**，可與 AppStore 應用程式並用                           |
-
-<a id="known-compatibility-issues"></a>
-
-### 已知的相容性問題
-
-Wall Display XL 的內建瀏覽器在 Home Assistant 前端 2025.12 與 2026.1 預發行版發生顯示與版面配置問題，見 [home-assistant/frontend#28755](https://github.com/home-assistant/frontend/issues/28755) 與 `#28746`。Core 相容性則見 [home-assistant/core#162665](https://github.com/home-assistant/core/issues/162665)。同一台裝置上，使用系統 WebView 的應用程式能正常顯示，顯示問題出在內建瀏覽器的 WebView。
-
-### WebView
-
-**初代 Wall Display（`SAWD-0A1XX10EU1`，Android 7）：** 標準 OTA 包不含原廠系統 WebView。Shelly 單獨提供更新 ZIP，安裝 `com.google.android.webview` **119.0.6045.194**（`armeabi-v7a`，API 24 的版本上限），並為 `framework-res.apk` 打補丁，允許使用 `com.android.webview`、`com.google.android.webview` 和 `org.bromite.webview`。請**先**應用 `SAWD-0A1XX10EU1-WebViewUpdate.zip`，再刷入 `WallDisplay` `2.8.x`（或者在應用 ZIP 後重新刷入 `2.8.x`）。WebView 更新 ZIP 會清空 `/system/etc/security/cacerts` 並安裝 135 個根憑證，其中不含 Let’s Encrypt `ISRG Root X2`（`8794b4e3.0`）。`2.8.x` 會安裝 186 個根憑證，其中包含 `ISRG Root X2`。其他型號尚未確認有同類 WebView 更新包。
-
-**WallDisplayV2 管道（arm64、Android 11）：** 標準 OTA 不含 WebView 套件，因此無法從韌體套件讀出出廠 WebView 版本。一台搭載出廠韌體 2.5.4 的 X2i 隨附 Chromium 131.0.6778.200，遠高於 Panel Assistant 的最低要求，無需更新。其他新版型號是否隨附相同建置版本，仍未確認。
-
-見[更新系統 WebView](/zh-hant/hardware/guides/update-the-webview/)。
-
-<a id="access-model"></a>
-
-## 存取方式
-
-:::caution
-**Shelly 的 Wall Display 系列沒有開放 root，但部分韌體可使用 adb。** 未知有任何型號提供 `su` 或開放給開發者的 root 方式。在[較早的 X2i 韌體](/zh-hant/hardware/panels/shelly/wall-display-x2i/#unlocking-developer-mode)上，已確認可透過設定進入開發人員選項並啟用 USB 偵錯，之後無須確認授權即可連上 adb。有使用者回報 2.8.4 無法使用該解鎖方式，詳見該頁的韌體注意事項。只要能透過 adb 安裝 Panel Assistant，就能正常使用其日常功能。下方列出的額外特權功能仍無法使用。其他新版型號能否以同樣方式解鎖仍未經測試，舊版管道的 `userdebug` 基礎建置則有另一項待確認的情況，見下文。
-:::
-
-以下資訊大多在取得 Shelly 實機前就已整理，當時這個系列被視為不開放存取。若 X2i 的實測結果有所不同，請以其專頁為準，適用範圍僅限 X2i。
-
-**有一項值得確認的情況，僅適用於舊版硬體。** 舊版 OTA 在 `META-INF/com/android/metadata` 宣告目標建置版本，至韌體 2.7.3 仍為 `alps/full_k400_mt6580_32_n/k400_mt6580_32_n:7.0/NRD90M/vXD100008:userdebug/test-keys`。`userdebug` 建置版本可*成功*執行 `adb root`，所以**如果**能建立 adb 連線，就能取得 root 並使用輔助常駐程式。這項證據有兩個限制。指紋描述的是裝置的**基礎作業系統映像**，其時間戳記為 2022-11-14，只更新應用程式的 OTA 不會更動此映像。此外，尚未在實機上確認可用的 adb 連線方式。
-
-**這項證據不適用於新版管道。** WallDisplayV2 套件未宣告建置類型。它沒有 `META-INF/com/android/metadata` 指紋，隨附的 APK 以外的項目也都未出現 `userdebug`、`test-keys`、`release-keys` 或 `ro.build.fingerprint`（以 2.7.3 檢查，未搜尋 APK 本身的內容）。更新指令碼只讀取 `ro.build.product` 作為裝置記錄，並將 `ro.build.version.incremental` 讀入 `HW_VERSION`，用於一項條件式步驟。只有該值以 `vBlake` 開頭且裝置尚未安裝攝影機套件時，才會安裝 `Camera2.apk`。指令碼不強制驗證這兩個值，<span lang="en">so one ZIP installs on every modern model</span>。**新版零售 OTA** 仍未顯示任何建置類型。Shelly 在官方變更記錄的同一個存放庫發表了適用於現行世代硬體的[安全機制說明](https://github.com/ShellyGroup/Wall-Display-Changelog/blob/main/SECURITY_POSTURE.md)，其中指出：_「正式出貨的裝置搭載 Android `user` 建置版本，預設停用 ADB 以及開發和偵錯功能。」_
-
-另有一份曾封存的**分割區**映像自稱是 Android 11 `userdebug`。這份映像不屬於任何一條零售 OTA 管道。其 SKU 與代號的歸檔關係不可靠，映像中的顯示平台也與目前的零售規格不符，因此只能證明該份映像的狀態。除非有實機顯示新版硬體開放存取，否則應視為未開放。
-
-**沒有 root 對面板應用程式的影響如下。**
-
-- 輔助常駐程式（`hapaneld-helper`）需要有權限存取 `/system` 的方式。如果沒有能取得 root 的 adb 連線，就無法使用，因此每個設定檔都宣告 `platform.app_can_su: false`。舊版 `userdebug` 基礎建置版本是否改變這個情況，仍有待確認。
-- 必須有 root 才能執行的操作無法使用。X2i 上的日常功能無需 root。亮度使用 Android 自有的設定，感測器是一般的 Android 感測器，面板應用程式透過 Shelly 的本機 API 完全關閉螢幕，必要時以 Android 螢幕逾時作為備用方式。Panel Assistant 透過 adb 安裝、更新及設定應用程式，包括調整顯示大小和文字大小。少數需要特權的操作無法使用，包括從面板重新開機或切換回原廠啟動器。Android 11 以上也能透過已啟用的無障礙服務擷取螢幕截圖及執行點按，無需 root。遠端點按仍受安全設定限制。
-- 新版裝置內建的 AppStore 顯示 Shelly 可以散布經核准的應用程式。面板應用程式未在 AppStore 上架。X2i 要先依上述方式解鎖開發人員模式，啟用 USB 偵錯後再手動安裝。是否可解鎖取決於韌體。舊版裝置仍無已確認的安裝方式。
-- **裝置擁有者的行為取決於韌體。** X2i 的出廠韌體 2.5.4 沒有裝置擁有者，也完全沒有裝置管理員。更新到 2.7.4 後，Shelly 啟動器成為裝置擁有者，但在該台裝置上，Panel Assistant 的功能未受影響。這兩個韌體版本都能在無 root 的情況下將 Panel Assistant 設為主畫面應用程式，且設定能保留。在實測韌體上，裝置擁有者未對其他應用程式施加限制。從新版韌體 **2.7.4 起**，Shelly 啟動器是受保護套件，系統會拒絕一般的套件停用指令。出廠韌體 2.5.4 的行為不同，請勿依賴舊版行為進行設定。在 **2.8.0** 至 **2.8.5** 韌體上，新版型號可以還原至出廠的應用程式版本，使用前請閱讀下方的[復原限制](#returning-to-the-shipped-version)。
+X2i 已在工作臺上進行實機測試，[XL 使用者也提供了診斷資訊](/zh-hant/hardware/panels/shelly/wall-display-xl/#owner-reported-hardware)。其他型號的詳細資料尚未確認。
 
 <a id="connecting-a-panel-to-a-computer"></a>
 
 ## 將面板連接到電腦
 
-:::caution
-**有些 USB 線可以供電給 Wall Display，卻無法傳輸資料。** 這取決於線材。無論是否能傳輸資料，面板都會亮起，所以單看面板無法分辨線材是否可用。如果電腦一直偵測不到面板，問題發生在線材的可能性比面板、驅動程式或瀏覽器高得多，請先換另一條線試試。
-:::
+請使用可傳輸資料的 USB 線。如果電腦一直偵測不到面板，請換另一條線試試。
 
-[X2i](/zh-hant/hardware/panels/shelly/wall-display-x2i/) 還需要 USB-A 對 USB-C 的線材，不能用 USB-C 對 USB-C。原因見該型號頁面。其他型號是否也有這個限制，尚未經測試。
+X2i 需要 USB-A 對 USB-C 的線材，不能用 USB-C 對 USB-C。其他型號是否也有這個限制，尚未經測試。
 
 <a id="built-in-sensors-and-relay"></a>
 
 ## 內建感測器與繼電器
 
-感測器和繼電器因型號而異。以下資訊來自韌體與產品頁面。
+| 元件         | 配備的型號                        | 已確認的情況                                                |
+| ------------ | --------------------------------- | ----------------------------------------------------------- |
+| 溫度與濕度   | 僅限初代與 X2                     | 尚未驗證應用程式能否讀取溫濕度                              |
+| 環境光       | 初代、X2、X1i、X2i 和 XL          | X2i 已實測，XL 使用者提供的診斷資訊也顯示有效讀值           |
+| 接近感測     | X2、X1i 和 X2i，XL 則有動作感測器 | X2i 已實測，XL 也列出接近感測器，但尚未驗證能否用它喚醒螢幕 |
+| 麥克風與喇叭 | X2、X1i、X2i 和 XL，初代尚未確認  | 已在 X2i 上測試語音功能，靠近面板時可正常使用               |
 
-| 元件       | 說明                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
-| ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| 溫度與濕度 | 初代與 X2 有相關文件。X1i、X2i 與 XL 沒有內建溫濕度感測器。能否透過 Android API 讀取仍未經驗證。                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
-| 環境光     | 初代、X2、X1i、X2i 與 XL 有相關文件。X2i 已實測，XL 使用者提供的診斷資訊也顯示一般的 Android 光線感測器與有效讀值。其他型號尚未驗證。                                                                                                                                                                                                                                                                                                                                                                                                                                                |
-| 動作與接近 | X2、X1i 和 X2i 有接近感測的文件。XL 的官方規格有動作感測器。X2i 已實測；XL 診斷資訊列出 Android 喚醒型接近感測器，實際喚醒行為仍未驗證。                                                                                                                                                                                                                                                                                                                                                                                                                                             |
-| 繼電器     | 初代、X2 與 XL 有 1 路輸出。X1i 和 X2i 隨附 1 路輸出底座，並支援另售的 2 路輸出底座。X2i 實測有不需特權的 sysfs 控制方式，從面板應用程式 1.0.1 起可直接控制。見[繼電器](/zh-hant/hardware/panels/shelly/wall-display-x2i/#relays)。在 X2 上，若面板應用程式能以寫入模式開啟 `/sys/devices/platform/leds/red_enable` 節點，1.0.7 版可透過該節點切換繼電器。這個路徑來自使用者回報，專案尚未實測。在 Panel Assistant 1.1 中，如果應用程式可在無 root 權限下讀寫 `/sys/class/strelay/relay1`，XL 的專用設定檔會透過此路徑提供單一繼電器控制，其極性反轉。這個方式還未在 XL 實機上確認。 |
+這些面板都沒有 Zigbee 或 Thread 無線電。
 
-在設定檔和韌體有支援的情況下，面板應用程式從 1.0.1 起可直接控制 X2i 的繼電器，從 1.0.7 起可控制 X2 的單一繼電器，Panel Assistant 1.1 則提供 XL 的單一繼電器控制。其他型號可使用 Home Assistant 的 Shelly 整合。XL 使用者的診斷資訊顯示 Android 光線與接近感測器，實際接近感測行為仍未經驗證。其他型號仍需在裝置上檢查。
+只有面板允許在無 root 權限下控制繼電器時，面板應用程式才能直接切換繼電器（面板的開關輸出）：
+
+- **X2i：** 從面板應用程式 1.0.1 起支援，[已在實機上量測](/zh-hant/hardware/panels/shelly/wall-display-x2i/#relays)。
+- **X2：** 從面板應用程式 1.0.7 起可控制 1 個繼電器。此資訊由使用者回報，我們尚未實測。
+- **X1i 和 U1：** 從面板應用程式 1.0.10 起最多可控制 2 個繼電器，尚未在實機上確認。
+- **XL：** 從面板應用程式 1.1 起可控制 1 個繼電器，尚未在實機上確認。
+
+其他情況請使用 Home Assistant 的 Shelly 整合。繼電器需要經由供電底座接入市電。
 
 <a id="what-the-x2i-means-for-the-rest-of-the-line"></a>
 
-## X2i 的測試結果如何適用於系列其他型號
+## X2i 的測試結果如何適用於同系列其他型號
 
-已有一台 [X2i](/zh-hant/hardware/panels/shelly/wall-display-x2i/) 在工作臺上進行實機檢查。X1i、XL、Maverick 與 Dayna 在相同的 OTA 管道上執行同一套 Shelly 韌體，X1i 的處理器也與 X2i 同系列。<span lang="en">**From Panel Assistant 1.0 they share one Shelly profile that carries what the X2i showed to be true of the firmware itself**</span>。這些共用行為來自韌體，適用範圍不限於 X2i 電路板本身。
+X1i、XL、U1 和 D1 與 X2i 執行相同的 Shelly 韌體。面板應用程式也將下列結果套用到這些型號，但目前只在 X2i 上驗證過：
 
-- **完全關閉螢幕，無需 root。** 面板應用程式透過 Shelly 的本機 API 關閉背光，Android 仍保持喚醒。若設有 Shelly 密碼，目前會改用 Android 螢幕逾時，因為 API 要求 Digest 驗證。這項功能僅在 X2i 上測試過。
-- **只有返回和主畫面。** 新版設定檔依據 X2i 的韌體證據，對其他新版型號也隱藏「最近使用的應用程式」。目前只有 X2i 經過實機檢查。
-- **以 Panel Assistant 作為主畫面。** Shelly 啟動器會維持安裝狀態，且 <span lang="en">cannot be disabled</span>，但它不會重新成為主畫面。
-- **儀表板不顯示角落的浮層。** Panel Assistant 會關閉 Shelly 韌體在所有應用程式上方繪製的角落浮層，仍可透過導覽列進入 Shelly 自有的介面。
+- **完全關閉螢幕，無需 root。** 設定 Shelly 密碼後，面板應用程式可能無法關閉螢幕。
+- **只有返回和主畫面。** 沒有「最近使用的應用程式」按鈕。
+- **以 Panel Assistant 作為主畫面。** 適用於韌體 2.8.5 或更早版本。
+- **儀表板不顯示角落的浮層。** Panel Assistant 會關閉 Shelly 在螢幕角落繪製的浮層。
 
-取決於各型號硬體的功能，會由 Panel Assistant 啟動時在面板上檢查，不能直接套用 X2i 的結果。
+其他型號尚未確認能否透過觸控或揮手喚醒螢幕。
 
-- **揮手喚醒**需要接近感測器。X1i 文件記載有這個元件，可能與 X2i 使用相同的零件。XL 使用者的輸入事件紀錄顯示 F5/F6 動作事件經由 `gpio_keys` 傳出。這些事件是否分別代表靠近與離開，以及應用程式能否收到，仍待實機驗證。
-- 螢幕完全熄滅時的**觸控喚醒**僅在 X2i 上實測過。
-- X2i 的**繼電器**已實測可經由無特權的 sysfs 路徑控制。從面板應用程式 1.0.1 起，使用其專用設定檔且通過執行時的存取檢查，即可直接控制。從面板應用程式 1.0.7 起，舊版系列設定檔可以透過 `/sys/devices/platform/leds/red_enable` 提供單一繼電器的控制，前提是應用程式能以寫入模式開啟該節點。此路徑由 X2 使用者回報，初代 Wall Display 則未經測試。新版系列設定檔不啟用繼電器控制。在 Panel Assistant 1.1 中，如果應用程式可在無 root 權限下讀寫 `/sys/class/strelay/relay1`，XL 的專用設定檔會提供單一繼電器控制，其極性反轉。此路徑是否能切換繼電器，還未在 XL 實機上確認。繼電器需要經由供電底座接入市電。
-
-**XL 使用者回報確認了硬體識別碼和原始輸入事件。這些控制項仍未完整驗證。** 如果你有執行 Panel Assistant 的 X1i 或 XL，回報可用的功能是最快提升該型號在[支援面板清單](/zh-hant/install/supported-panels/)中支援等級的方法。較早的 X2i 韌體已確認有隱藏的開發人員模式解鎖方式，也有使用者回報 2.8.4 無法使用此方式。[X2i 頁面記錄了確切步驟與韌體注意事項](/zh-hant/hardware/panels/shelly/wall-display-x2i/#unlocking-developer-mode)。若無法使用這個方法，請先向 Shelly 詢問適用於確切型號和韌體版本的正式操作程序，再嘗試安裝。
+面板應用程式 1.0.1 新增了 XL 專用設定。1.0.10 版則根據韌體分析結果，新增了 X2、X1i、U1 和 D1 的專用設定。
 
 <a id="firmware-ota-mechanism"></a>
 
@@ -179,145 +91,128 @@ Wall Display XL 的內建瀏覽器在 Home Assistant 前端 2025.12 與 2026.1 �
 
 ### 選擇並安裝建置版本
 
-請使用裝置所屬 OTA 管道提供的版本，並在更換前查閱[官方 Wall Display 變更記錄](https://github.com/ShellyGroup/Wall-Display-Changelog)。[韌體目錄](https://panel-assistant.io/go/firmware?device=shelly)記錄已找到的套件及其可取得狀態，無法據此確認版本適用於所有型號或安裝情境。即使版本編號相同，`WallDisplay` 和 `WallDisplayV2` 的套件也不相容。套用 ZIP 之前，請先確認實機使用的更新管道。
+1. 在[上表](#product-family)查詢你所用型號的韌體管道。即使版本編號相同，`WallDisplay` 和 `WallDisplayV2` 的套件也不相容。
+2. 對照[目前的韌體與相容性](#current-firmware-and-compatibility)確認版本。**請勿在 `WallDisplayV2` 面板上安裝 2.8.6 或更新版本。**
+3. 儲存一份 [Panel Assistant 備份](/zh-hant/manage/updates-and-recovery/#make-a-backup)，另行備份 Shelly 的組態。這兩份備份都不是完整的 Android 韌體映像。
+4. 選擇下列一種方式安裝更新：
+   - **Shelly 提供的版本：** 在 Shelly 應用程式中開啟 Wall Display，選擇**設定 → 裝置資訊 → 韌體 → 更新**。
+   - **透過瀏覽器安裝同一版本：** 開啟 `http://<device-ip>`，選擇**設定 → 韌體 → 更新**。
+   - **特定版本：** 從[韌體目錄](https://panel-assistant.io/go/firmware?device=shelly)下載符合你所用管道的 ZIP，再於瀏覽器中選擇**韌體 → 自訂韌體**。如果使用 `WallDisplayV2` 面板，請開啟 `http://<device-ip>/#/settings/firmware`。
 
-日常更新無需電腦。請開啟 Shelly 應用程式，選取 Wall Display，再選擇 **Settings → Device Information → Firmware → Update**（設定 → 裝置資訊 → 韌體 → 更新）。也可以在 `http://<device-ip>` 開啟裝置的本機網頁介面，接著選擇 **Settings → Firmware → Update**。Shelly 採用分批推出的方式，因此新版本可能不會立即出現在每台裝置上。若要套用特定版本，請從目錄下載符合裝置更新管道的 ZIP，再從網頁介面選擇 **Firmware → Custom firmware**（韌體 → 自訂韌體）。在 WallDisplayV2 裝置上，此頁網址為 `http://<device-ip>/#/settings/firmware`。
+Shelly 分批推出更新，因此新版本可能不會立即出現。
 
-Shelly 現行建置版本的 CDN 連結可能會在新版取代它後失效。若需取得舊版，請**只在目錄已記錄存檔時**使用其中的 Wayback 連結。未封存的版本有可能無法取回。
+`WallDisplayV2` 型號不允許降級。若要取得較舊的 `WallDisplay` 建置版本，請使用目錄中記錄的 Wayback 連結（如有）。目錄收錄某個版本，並不代表它適用於你的型號。
 
 <a id="current-firmware-and-compatibility"></a>
 
 ### 目前的韌體與相容性
 
-:::danger[請暫勿升級至 2.8.6 或 2.8.7]
-**在相容性驗證完成前，請讓新版 WallDisplayV2 面板（X2i、XL、X1i、U1 和 D1）維持在韌體 2.8.5 或更早版本。** Shelly 在 **2.8.6** 移除了 WallDisplayV2（`X2i`、`X1i`、`U1`、`D1` 和 `XL`）上允許個別型號略過裝置擁有者對啟動器鎖定的檢查，並加入 `ACTION_PREFERRED_ACTIVITY_CHANGED` 監控機制。**2.8.7** 沿用此機制。這些型號上的 Stargate 會在其主要 Activity 執行或 HOME 應用程式變更時，無條件呼叫 `DevicePolicyManager.addPersistentPreferredActivity`，將自己重新設為永久偏好的 HOME 啟動器，覆寫使用者選擇的預設主畫面應用程式。第一代（`WallDisplay`）編入不執行任何操作的 `DeviceAdminBridge` 虛設實作，並省略 `ShellyDeviceAdminReceiver` 和 `PreferredActivityReceiver`，因此不會以裝置擁有者權限持續鎖定 HOME。韌體 2.8.6 還移除了 **Uninstall all updates**（解除安裝所有更新）選項及其 `Shelly.UninstallAllUpdates` 呼叫，並在兩個產品系列上移除舊版 `GET /settings` 和 `GET /status` 路由。
-:::
+**請讓 X2i、XL、X1i、U1 或 D1 維持在 2.8.5 或更早版本。** 韌體分析顯示，2.8.6 和 2.8.7 有下列變更：
 
-[下方的發行說明表](#vendor-release-notes)列出原廠自 2.4.0 起有文件的發行版本，包括 2.8.5。2.8.4 處理設定還原、Shelly Cloud 伺服器驗證與本機網頁介面的安全性問題。2.8.5 新增 WebView 選擇功能，以及透過 Android 復原模式安裝的安全性更新。詳見[下方表格](#firmware-versions-that-affect-third-party-apps)。[韌體目錄](https://panel-assistant.io/go/firmware?device=shelly)列出各 OTA 管道已收錄的套件。原廠發行說明與此處記載的開發測試是不同的資料。
+- 每當 Shelly 啟動器執行或主畫面應用程式變更時，Shelly 啟動器都會將自己重新設為主畫面。這不影響初代與 X2。
+- 移除了**解除安裝所有更新**選項。
+- 兩個管道都移除了舊版 `GET /settings` 和 `GET /status` 位址。
 
-Panel Assistant **1.0** 開發期間，X2i 已執行過 **2.8.2、2.8.3 和 2.8.4**。在 2.8.4 上，Shelly 自家的更新可就地安裝，面板在更新後以及另一次完整重新啟動後，都自行返回 Home Assistant 儀表板。Panel Assistant 的安裝、設定、主畫面角色及 Home Assistant 連線均有保留。在 2.8.4 上也檢查了由 Panel Assistant 就地更新面板應用程式、還原設定、透過 API 關閉螢幕、由軟體觸發喚醒，以及設有 Shelly 密碼時的備用方式。啟動時的亮度已在 2.8.2 和 2.8.3 上檢查。[X2i 頁面](/zh-hant/hardware/panels/shelly/wall-display-x2i/#firmware-and-why-the-shipped-version-matters)記錄了 2.8.2 與 2.8.3 的實測限制。
+如果上述型號已安裝 2.8.6 或 2.8.7，目前沒有已知的還原方式。還原出廠設定也無法回到 2.8.5。
 
-**這只是部分驗證。** 2.8.4 的實體觸控，以及成對量測的接近和光線讀值，仍未驗證。
+一台 X2i 先更新至 2.8.4，再更新至 2.8.5，每次更新後都回到儀表板。設定、主畫面角色與 Home Assistant 連線均有保留。在 2.8.4 上尚未完成觸控、接近感測和光線感測測試。
 
-同一台 X2i 已檢查 2.8.5。Shelly 更新使 Android 重新啟動一次，面板隨後自行回到 Home Assistant 儀表板，Panel Assistant 的安裝、設定、主畫面角色與 Home Assistant 連線均有保留。透過 API 關閉螢幕和由軟體觸發喚醒也仍可使用。接著在同一台 X2i 上安裝第一個安全性套件。面板經過復原模式重新啟動並返回儀表板，設定仍保留。此後 adb 連線前會要求在螢幕上接受金鑰。這些結果無法證明 X1i、XL 或其他 Shelly 型號會有相同行為。
-
-回報問題時，請記錄型號及韌體版本，尤其是更新原廠韌體後才出現的問題。更新前請保留 Panel Assistant 備份，另行備份 Shelly 的組態。這兩份設定備份都不是完整的 Android 韌體映像。
+安裝第一個 2.8.5 安全性套件後，這台 X2i 要求在螢幕上接受金鑰。在接受金鑰前，adb（USB 偵錯連線）無法連線。這些測試結果不涵蓋其他 Shelly 型號。
 
 <a id="returning-to-the-shipped-version"></a>
 
 ### 還原至出廠版本
 
-在 **2.8.0** 至 **2.8.5** 之間，新版型號提供 **Settings → Reset device → Uninstall all updates**（設定 → 重設裝置 → 解除安裝所有更新），也可透過 `Shelly.UninstallAllUpdates` 使用。**韌體 2.8.6 移除了這個選項及對應的 RPC**，新版型號也不允許透過 OTA 降級。據 Shelly 說明，在韌體 2.8.0 至 2.8.5 上，這個操作會讓原廠應用程式回到**該台顯示器出廠時隨附的唯一版本**，版本會依製造日期而異。此功能無法從韌體目錄任意選擇更早的版本。
+採用韌體 **2.8.0 至 2.8.5** 的 `WallDisplayV2` 型號只能還原至該台顯示器出廠時隨附的版本。**韌體 2.8.6 移除了這個選項。**
 
-Shelly 說明指出，通常會保留裝置、房間及設定，但 Android 有可能重設這些資料。如果顯示器出廠時的韌體**早於 2.6.2，執行此操作會還原出廠設定**。請先閱讀確認訊息並儲存兩份設定備份。Panel Assistant 尚未驗證執行此操作後是否能保留其安裝及設定。
+**這項操作可能會清除面板上的資料。** Shelly 表示通常會保留設定，但 Android 可能會重設這些設定。如果顯示器出廠時的韌體**早於 2.6.2，執行此操作會還原出廠設定**。
 
-已簽署的 OTA 下載套件會更新原廠應用程式及相關檔案。這些套件沒有完整的 Android 分割區映像，從 2.8.5 起另行發布的安全性更新則會寫入 Android 分割區。因此，保存 OTA 無法證明可以完整還原韌體，也無法證明能保留裝置個別的校正資料。[Shelly 的更新與復原說明](https://github.com/ShellyGroup/Wall-Display-Changelog#modern-devices-ota-updates)有記載還原至出廠版本的選項。專案尚未測試這項操作。
+我們尚未測試這項操作，因此 Panel Assistant 及其設定可能無法保留。
 
-<a id="what-the-firmware-is"></a>
+1. 儲存一份 [Panel Assistant 備份](/zh-hant/manage/updates-and-recovery/#make-a-backup)和一份 Shelly 組態備份。
+2. 選擇**設定 → 重設裝置 → 解除安裝所有更新**。
+3. 確認前請先閱讀確認訊息。
 
-### 韌體的內容
+請參閱 [Shelly 的更新與復原說明](https://github.com/ShellyGroup/Wall-Display-Changelog#modern-devices-ota-updates)。
 
-<div lang="en">
+<a id="update-addresses"></a>
 
-Wall Display firmware is an **Android APK** (the Stargate launcher app) packaged as a signed Android OTA ZIP. It is nothing like Shelly Gen1 firmware (ESP8266 `.zip`) or Gen2 switch firmware (EFR32 `.gbl`): it is an Android application update applied by Shelly's in-app OTA downloader, not a partition-level flash.
+### 更新網址
 
-</div>
-
-<a id="ota-api"></a>
-
-### OTA API 介面
-
-Wall Display 裝置使用 **Shelly Gen2 RPC API** 管理更新。
+下列網址會回報各管道的目前版本。安裝前請先對照[目前的韌體與相容性](#current-firmware-and-compatibility)確認版本。
 
 ```
-Shelly.CheckForUpdate  →  { "stable": {"version": "2.7.1", "build_id": "..."}, ... }
-Shelly.Update { "stage": "stable" }    // pull from the update manifest
-Shelly.Update { "url": "..." }         // install from a custom URL
+https://updates.shelly.cloud/update/WallDisplay
+https://updates.shelly.cloud/update/WallDisplayV2
 ```
 
-裝置會在啟動時自動檢查更新，從 2.6.0 起也會每小時自動檢查一次。檢查與安裝是兩個獨立操作。從 2.7.0 起，OTA 會在套用下載的更新前，先確認套件是針對正確的硬體建置。
-
-<a id="update-manifest-endpoints-verified"></a>
-
-### 經驗證的更新資訊端點
-
-韌體有**兩個管道**，依據套件 ABI 劃分。各管道可以涵蓋不同世代的硬體。
-
-<a id="track-1-walldisplay-armeabi-v7a-original-and-x2"></a>
-
-#### 管道 1：WallDisplay（armeabi-v7a，初代與 X2）
-
-```
-GET https://updates.shelly.cloud/update/WallDisplay
-```
-
-涵蓋 SAWD-0A1XX10EU1（Stargate）以及 SAWD-2A1XX10EU1（Pegasus）。OTA 更新指令碼會在套用前確認 `ro.product.device` 為 `k400_mt6580_32_n`（Stargate）或 `e500_7731e_32u_o`（Pegasus）。
-
-在 2.7.1 取得的回應範例包含 `stable.version` 為 `2.7.1`、`build_id` 為 `20260609-205046/2.7.1-857d7175`，以及以檔案的 SHA-256 命名的 CDN 網址，如下方附註所述。若要查看現行版本，請查閱索引。
-
-<a id="track-2-walldisplayv2-arm64-v8a-android-11-models"></a>
-
-#### 管道 2：WallDisplayV2（arm64-v8a，Android 11 型號）
-
-```
-GET https://updates.shelly.cloud/update/WallDisplayV2
-```
-
-涵蓋 Blake、Jenna、Cally、Maverick 和 Dayna。OTA 更新指令碼讀取 `ro.build.product` 只是為了留下記錄，不會強制驗證個別產品，<span lang="en">so one ZIP installs on all modern models.</span>
-
-回應中的版本與建置 ID 和管道 1 相同（上方範例是 `2.7.1`），但為 arm64-v8a 編譯。兩個管道的版本號與建置 ID 相同，因為兩者取自同一套程式碼，同時針對不同的 ABI 編譯。
-
-:::note
-**CDN 網址以檔案內容定址**，以 SHA-256 作為檔名，路徑中沒有版本號。網址在每次發行時都會變更，無法推算舊版網址。新版發布後，過去的網址可能回傳 404，因此應趁原始檔案仍可取得時保存。每次發現新版本時都會**嘗試**以 Wayback Machine 封存，只有在 [`tools/firmware-index/fw-shelly-walldisplay.dat`](https://github.com/panel-assistant/panel-assistant.io/blob/main/tools/firmware-index/fw-shelly-walldisplay.dat) 中，對應發行版本的 CDN 網址旁寫有擷取時間戳記時，才算**確認已封存**。時間戳記欄位空白表示仍在等待封存或尚未封存成功。請從索引本身查看哪些版本已確認封存。若未確認已擷取，可能已無法透過目錄下載該版本。
-:::
-
-<a id="static-legacy-cdn-sawd-0a1xx10eu1-only"></a>
-
-#### 固定的舊版 CDN（僅限 SAWD-0A1XX10EU1）
+初代 Wall Display 另有固定下載網址，版本停留在 1.2.1（2023-08-15），這是目前已確認的最舊版本：
 
 ```
 https://repo.shelly.cloud/firmware/SAWD-0A1XX10EU1/stable/SAWD-0A1XX10EU1.zip
-https://repo.shelly.cloud/firmware/SAWD-0A1XX10EU1/stable/SAWD-0A1XX10EU1-WebViewUpdate.zip
 ```
 
-版本停留在 1.2.1（2023-08-15）。WebView 更新 ZIP（107.5 MB）內含舊版 Android 7 裝置的系統 WebView APK。列出目錄的請求會回傳 403。
+<a id="home-assistant-dashboards-on-the-vendor-firmware"></a>
 
-<a id="ota-file-format"></a>
+## 在原廠韌體上使用 Home Assistant 儀表板
 
-### OTA 檔案格式
+沒有 Panel Assistant 時，你可以使用：
 
-兩個管道都已驗證。每個 OTA ZIP 都包含下列檔案。
+- **內建瀏覽器（所有型號）：** 開啟**設定 → Home Assistant**，輸入你的 Home Assistant 網址。較舊韌體的路徑為**設定 → 網路 → Home Assistant**。此功能需要韌體 2.3.0 或更新版本，2.7.0 新增了**清除 WebView 快取**選項。
+- **從 Shelly 的 AppStore 安裝的應用程式：** 僅限 X1i、X2i、XL、U1 和 D1。
 
-- `META-INF/com/google/android/updater-script`：使用自訂 shell 指令碼套用 OTA，未使用 Edify。
-- `manifest.json`：`{"name":"WallDisplay[V2]","version":"X.Y.Z","build_id":"...","build_timestamp":"..."}`
-- `system/priv-app/Stargate/Stargate.apk`：Shelly 啟動器（arm64 為 31 MB，armeabi-v7a 約 10 MB）
-- `META-INF/MANIFEST.MF`、`CERT.SF` 和 `CERT.RSA`，以 SignApk 簽署
+XL 的內建瀏覽器在使用 Home Assistant 前端 2025.12 和 2026.1 預發行版時曾發生版面配置問題。請參閱 [home-assistant/frontend#28755](https://github.com/home-assistant/frontend/issues/28755) 和 [home-assistant/core#162665](https://github.com/home-assistant/core/issues/162665)。
 
-舊版另外包含 `scatter.txt`（MediaTek MT6580 分割區配置）以及 `META-INF/com/android/metadata`（建置指紋 `alps/full_k400_mt6580_32_n/...`，Android 7.0）。更新程式的指令碼會在繼續前強制確認裝置型號。
+### WebView
 
-新版另外包含 `device_owner_2.xml`、`device_admins.xml` 和 `tzdata/` 更新。因為不涉及分割區層級的刷寫，所以沒有 `scatter.txt`。
+**X1i、X2i、XL、U1 和 D1：** 韌體 2.8.5 可讓你選擇 WebView。尚未確認 X2i 提供哪些版本可選。
 
-Stargate APK 的原生程式庫路徑可用於確認 ABI：`lib/armeabi-v7a/libstargate_input.so`（舊版）及 `lib/arm64-v8a/libstargate_input.so`（新版）。
+- **X2i：** 出廠韌體 2.5.4 搭載 Chromium 131.0.6778.200。
+- **XL：** 使用者回報為 Google WebView 131.0.6778.105。
+- **其他型號：** 尚未確認。
 
-<a id="known-firmware-files"></a>
+從 Home Assistant 2026.11.2 起，X2i 搭載的 WebView 版本會載入[速度較慢的舊版儀表板](/zh-hant/hardware/guides/home-assistant-frontend-floor/)。
 
-### 已知的韌體檔案
+**初代 Wall Display（`SAWD-0A1XX10EU1`）：** Shelly 的 [WebView 更新 ZIP](https://repo.shelly.cloud/firmware/SAWD-0A1XX10EU1/stable/SAWD-0A1XX10EU1-WebViewUpdate.zip) 會安裝 `com.google.android.webview` **119.0.6045.194**，這是 Android 7 可用的最新版本。
 
-| 檔案                                       | 管道                      | 版本                     | ABI         | 大小     |
-| ------------------------------------------ | ------------------------- | ------------------------ | ----------- | -------- |
-| `WallDisplay-2.7.1-stable.bin`             | `WallDisplay`             | 2.7.1                    | armeabi-v7a | 28.6 MB  |
-| `WallDisplayV2-2.7.1-stable.bin`           | `WallDisplayV2`           | 2.7.1                    | arm64-v8a   | 38 MB    |
-| `SAWD-0A1XX10EU1-stable-firmware.zip`      | repo.shelly.cloud（固定） | 1.2.1（2023-08-15）      | armeabi-v7a | 12.5 MB  |
-| `SAWD-0A1XX10EU1-stable-WebViewUpdate.zip` | repo.shelly.cloud（固定） | Android 7 適用的 WebView | armeabi-v7a | 107.5 MB |
+請在安裝韌體 2.8.x **之前**套用此 ZIP，或在套用後重新安裝 2.8.x。這個 ZIP 會移除 `ISRG Root X2` 憑證，2.8.x 則會將它裝回。
 
-<a id="security"></a>
+目前尚不清楚其他型號是否有類似的 ZIP。請參閱[更新系統 WebView](/zh-hant/hardware/guides/update-the-webview/)。
 
-## 安全性
+<a id="access-model"></a>
 
-韌體 2.6.0 公開了一項問題：任何 BLE 連線都能使用經由 BLE 的 RPC，無需驗證。此問題由 [Pen Test Partners](https://www.pentestpartners.com/) 回報，後續分階段修正。
+## 存取方式
 
-- **2.6.0：** 新增 BLE 連線確認對話方塊。使用者必須確認，才能開啟 RPC 工作階段。
-- **2.7.0：** 關閉 _Enable Bluetooth RPC_（啟用藍牙 RPC）時，無法連線至 GATT 伺服器。BLE 掃描的比對條件也更嚴格，以減少非預期的連線。
+**目前沒有已知型號提供 root 權限，X2i 也不需要 root。** 沒有 root 時，少數額外功能無法使用，例如從應用程式將面板重新開機。
+
+在 Android 11 上，可透過無障礙服務擷取螢幕截圖及執行點按。
+
+X2i 的 [USB 偵錯解鎖方式](/zh-hant/hardware/panels/shelly/wall-display-x2i/#unlocking-developer-mode)尚未在 X1i、XL、U1 和 D1 上測試。Shelly 表示，[現行面板出廠時預設關閉 adb 和開發人員選項](https://github.com/ShellyGroup/Wall-Display-Changelog/blob/main/SECURITY_POSTURE.md)。
+
+從韌體 2.7.4 起，X1i、X2i、XL、U1 和 D1 上的 Shelly 啟動器受到保護，無法停用。在實測的 X2i 上，其他應用程式並未因此受到限制。
+
+<a id="firmware-versions-that-affect-third-party-apps"></a>
+
+## 影響第三方應用程式的韌體版本
+
+從 2.8.1 起採用 Shelly 的套件建置日期。
+
+| 版本  | 日期       | 相關變更                                                                                                                                                                                           |
+| ----- | ---------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 2.8.7 | 2026-12-15 | **請暫勿升級 `WallDisplayV2` 面板。** 啟動器問題與 2.8.6 相同                                                                                                                                      |
+| 2.8.6 | 2026-12-08 | **請暫勿升級 `WallDisplayV2` 面板。** 請參閱[變更內容](#current-firmware-and-compatibility)                                                                                                        |
+| 2.8.5 | 2026-11-08 | `WallDisplayV2` 型號可選擇 WebView。透過 Android 復原模式安裝安全性更新。已在 X2i 進行部分測試                                                                                                     |
+| 2.8.4 | 2026-10-19 | 修正備份還原、Shelly Cloud 伺服器驗證與本機網頁存取的安全性問題。已在 X2i 進行部分測試                                                                                                             |
+| 2.8.3 | 2026-10-12 | 修正 Home Assistant 儀表板及更新偵測問題。已在 X2i 進行部分測試                                                                                                                                    |
+| 2.8.2 | 2026-10-08 | 修正群組控制及 Shelly Cloud 重新連線問題。已在 X2i 進行部分測試                                                                                                                                    |
+| 2.8.0 | 見變更記錄 | `WallDisplayV2` 型號新增 Matter 功能及[還原至出廠版本](#returning-to-the-shipped-version)的功能，後者可能會重設面板                                                                                |
+| 2.7.3 | 2026-07-29 | `WallDisplay` 套件標明基礎建置版本為 `userdebug`                                                                                                                                                   |
+| 2.7.2 | 2026-07-16 | 還原出廠設定時會解除安裝第三方應用程式                                                                                                                                                             |
+| 2.7.0 | 2026-06-03 | 恢復支援內建 Home Assistant 瀏覽器。更新前會檢查硬體。關閉**啟用藍牙 RPC** 時無法建立藍牙連線                                                                                                      |
+| 2.6.0 | 2026-05-12 | `WallDisplayV2` 型號新增 AppStore，並將內建 Home Assistant 瀏覽器列為即將淘汰的功能。每小時檢查一次更新。收到 [Pen Test Partners](https://www.pentestpartners.com/) 的回報後，新增藍牙確認對話方塊 |
+| 2.5.6 | 2026-02-04 | 為避免負載較重的儀表板造成當機，WebView 進入背景時會暫停，因此 WebRTC 串流也會重新載入                                                                                                             |
+| 2.5.1 | 2025-10-27 | 開放 Android 的無障礙設定                                                                                                                                                                          |
+| 2.3.4 | 2025-02-23 | 緊急修正更新失敗導致面板停留在舊版韌體的問題                                                                                                                                                       |
 
 <a id="vendor-release-notes"></a>
 
@@ -325,86 +220,12 @@ Stargate APK 的原生程式庫路徑可用於確認 ABI：`lib/armeabi-v7a/libs
 
 import ShellyReleaseNotes from '../../../../../../components/ShellyReleaseNotes.astro';
 
-下方的簡短摘要是本站對 Shelly 發行說明的整理。來源連結指向記錄當時的原廠檔案版本，後續編輯不會改變所連結的內容。「Archived copy」（封存副本）只會在 Wayback 可用性 API 確認已擷取後顯示。來源檔案也會另外保存。有些版本雖然找不到套件，仍可能有發行說明。發行說明無法證明特定型號的相容性。
-
-<div lang="en">
+以下是我們整理的 [Shelly 變更記錄](https://github.com/ShellyGroup/Wall-Display-Changelog)摘要。
 
 <ShellyReleaseNotes />
 
-</div>
+<a id="also-sold-as"></a>
 
-<a id="firmware-versions-that-affect-third-party-apps"></a>
+## 其他名稱
 
-## 影響第三方應用程式的韌體版本
-
-以下為穩定版管道，依版本由新至舊排列。從 2.8.1 起採用原廠套件建置日期，其中 2.8.5 採用 `WallDisplayV2` 套件日期。[ShellyGroup/Wall-Display-Changelog](https://github.com/ShellyGroup/Wall-Display-Changelog) 收錄 2.4.0 起的完整產品變更記錄。更早的發行版本記錄在 `community.shelly.cloud`，需登入才能查看。
-
-| 版本  | 日期       | 相關變更                                                                                                                                                                                                                                                                                                                                              |
-| ----- | ---------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 2.8.7 | 2026-12-15 | **WallDisplayV2 暫勿升級：**在 WallDisplayV2（X2i、X1i、U1、D1 和 XL）上保留 2.8.6 的裝置擁有者無條件 HOME 鎖定與 `ACTION_PREFERRED_ACTIVITY_CHANGED` 監控機制。第一代（`WallDisplay`）編入不執行任何操作的 `DeviceAdminBridge` 虛設實作，沒有裝置擁有者 HOME 鎖定。                                                                                  |
-| 2.8.6 | 2026-12-08 | **WallDisplayV2 暫勿升級：**移除允許個別型號略過裝置擁有者鎖定的檢查，在 WallDisplayV2（X2i、X1i、U1、D1 和 XL）上加入用於鎖定 HOME 的 `ACTION_PREFERRED_ACTIVITY_CHANGED` 監控機制。第一代 `WallDisplay` 編入不執行任何操作的 `DeviceAdminBridge` 虛設實作。韌體也移除了 `Shelly.UninstallAllUpdates` 及舊版 `GET /settings` 和 `GET /status` 路由。 |
-| 2.8.5 | 2026-11-08 | 新版型號可由使用者選擇 WebView。新增透過 Android 復原模式安裝的安全性更新，可變更 Android 分割區。第一個 X2i 安全性套件包含啟用 adb 金鑰授權的設定。已在 X2i 進行部分開發測試，涵蓋第一個安全性套件                                                                                                                                                   |
-| 2.8.4 | 2026-10-19 | 原廠修正備份還原、Cloud 伺服器驗證與本機網頁存取的安全性問題。已在 X2i 進行部分開發測試，仍待完整驗證                                                                                                                                                                                                                                                 |
-| 2.8.3 | 2026-10-12 | 於 2026-10-12 檢查時為穩定版。修正 Home Assistant 儀表板及更新偵測問題。已在 X2i 進行部分測試，仍待完整驗證                                                                                                                                                                                                                                           |
-| 2.8.2 | 2026-10-08 | 修正群組控制及 Shelly Cloud 重新連線問題。已在 X2i 進行部分開發測試，仍待完整驗證                                                                                                                                                                                                                                                                     |
-| 2.8.1 | 2026-10-06 | 原廠攝影機對講的麥克風只在按住按鈕時錄音                                                                                                                                                                                                                                                                                                              |
-| 2.8.0 | 見變更記錄 | 新版型號新增 Matter 功能及還原至出廠應用程式版本的功能，部分裝置會重設為出廠設定                                                                                                                                                                                                                                                                      |
-| 2.7.3 | 2026-07-29 | 歷史分析顯示舊版 OTA 宣告使用 `userdebug` 基礎建置                                                                                                                                                                                                                                                                                                    |
-| 2.7.2 | 2026-07-16 | 還原出廠設定時會解除安裝第三方應用程式                                                                                                                                                                                                                                                                                                                |
-| 2.7.0 | 2026-06-03 | 恢復支援內建 Home Assistant 瀏覽器，並新增清除快取的選項。新增 OTA 硬體相容性檢查。停用 BLE RPC 時無法連線到 GATT 伺服器                                                                                                                                                                                                                              |
-| 2.6.0 | 2026-05-12 | 新增 AppStore（僅限新版型號）、每小時檢查 OTA 更新、BLE 驗證對話方塊。支援 AppStore 的型號停止建議使用內建 Home Assistant 瀏覽器                                                                                                                                                                                                                      |
-| 2.5.6 | 2026-02-04 | 為避免負載較重的 Home Assistant 儀表板造成當機，WebView 進入背景時會暫停，因此 WebRTC 串流也會重新載入                                                                                                                                                                                                                                                |
-| 2.5.3 | 約 2025-10 | 舊款 X1 可檢查 WebView 版本                                                                                                                                                                                                                                                                                                                           |
-| 2.5.1 | 2025-10-27 | 開放 Android 的無障礙設定                                                                                                                                                                                                                                                                                                                             |
-| 2.3.4 | 2025-02-23 | 緊急修正 OTA 更新管道故障造成裝置停留在舊韌體的問題                                                                                                                                                                                                                                                                                                   |
-| 1.2.1 | 2023-08-15 | 已確認可下載的最舊版本（固定 CDN）                                                                                                                                                                                                                                                                                                                    |
-
-<a id="device-profiles-known-and-unknown"></a>
-
-## 裝置設定檔：已知與待確認事項
-
-兩個共用設定檔分別對應兩條 OTA 管道，另有從面板應用程式 1.0.1 起提供的 XL 型號專屬支援，以及[專用的 X2i 設定檔](https://github.com/panel-assistant/android/blob/main/app/src/main/assets/device-profiles/shelly-wall-display-x2i.yaml)。兩個共用設定檔是 [`shelly-wall-display.yaml`](https://github.com/panel-assistant/android/blob/main/app/src/main/assets/device-profiles/shelly-wall-display.yaml) 和 [`shelly-wall-display-v2.yaml`](https://github.com/panel-assistant/android/blob/main/app/src/main/assets/device-profiles/shelly-wall-display-v2.yaml)。OTA 管道涵蓋範圍太廣，無法充分反映各型號的 SoC、螢幕與繼電器差異，因此這兩個設定檔刻意採用通用設定，欄位內容仍屬初步資料。下表說明兩個設定檔。X2i 的實際回報請見[該型號頁面](/zh-hant/hardware/panels/shelly/wall-display-x2i/)。
-
-<a id="known-or-derivable-from-firmware"></a>
-
-### 已知或可從韌體推知的事項
-
-| 欄位                              | `shelly-wall-display`（舊版）                                                         | `shelly-wall-display-v2`（新版）          | 資料來源                                                                                                                                                                                                                                                 |
-| --------------------------------- | ------------------------------------------------------------------------------------- | ----------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `soc_class`                       | 依型號而異。初代是 MT6580，X2 是 SC7731E                                              | 依型號而異。X1i 是 RK3326-S，XL 是 RK3566 | 官方型號頁面和 OTA 指紋                                                                                                                                                                                                                                  |
-| `platform.su_form` / `app_can_su` | `none` / `false`                                                                      | `none` / `false`                          | 未向使用者開放 root（舊版以 `userdebug` 基礎建置為目標，新版不顯示建置類型，詳見[存取方式](#access-model)）                                                                                                                                              |
-| `hardware.led.mechanism`          | `none`                                                                                | `none`                                    | 目前設定檔的宣告，尚未驗證所有型號                                                                                                                                                                                                                       |
-| `hardware.screen_off`             | `brightness-zero`                                                                     | `vendor-rpc`                              | 新版 Stargate 螢幕 API，無法使用或有密碼保護時，以 Android 螢幕逾時作為備用方式                                                                                                                                                                          |
-| `platform.has_recents`            | `true`                                                                                | `false`                                   | 新版設定檔依據 X2i 的韌體實測結果推定，其他型號仍需實機確認                                                                                                                                                                                              |
-| `hardware.relay_base`             | `/sys/devices/platform/leds`，一個繼電器（`red_enable`），從面板應用程式 1.0.7 起支援 | 無                                        | 根據 X2 使用者回報。應用程式只在能以寫入模式開啟節點時提供繼電器控制。新版設定檔未宣告繼電器支援，因此使用該設定檔的型號可透過 Home Assistant 的 Shelly 整合控制繼電器。Panel Assistant 1.1 中 XL 的專用設定檔提供其單一繼電器控制。X2i 的實測方式見上文 |
-| `hardware.zigbee_gateway_dir`     | 無                                                                                    | 無                                        | 沒有 Zigbee 或 Thread 無線電                                                                                                                                                                                                                             |
-| `sensors.proximity_technology`    | 無                                                                                    | 無                                        | 其他各型號仍需取得實機證據                                                                                                                                                                                                                               |
-| `sensors.light_technology`        | `Ambient light`                                                                       | `Ambient light`                           | 官方型號頁面。<span lang="en">Android API exposure unverified outside the X2i</span>                                                                                                                                                                     |
-| 應用程式套件                      | `cloud.shelly.stargate`（主畫面啟動器）                                               | 相同                                      | Stargate APK 資訊清單。2.7.3 套件另會安裝裝置擁有者的政策檔案                                                                                                                                                                                            |
-
-<a id="unknown-until-a-live-unit-is-examined"></a>
-
-### 仍須實機檢查的事項
-
-- 準確區分 X2 與 X1i、避免誤判設定檔所需的執行時識別碼。X2i 的診斷資訊辨識為 Jenna，XL 使用者的診斷資訊辨識為 Blake。
-- Android 的 `SensorManager` 是否提供 X2 和 X1i 文件上所列的每個感測器，以及 XL 的接近感測讀值和喚醒行為是否符合其感測器宣告。
-- X2i 以外型號的 `platform.has_recents`。新版設定檔依據 X2i 韌體證據省略「最近使用的應用程式」，舊版設定檔則宣告支援。在 X2i 上，「最近使用的應用程式」按鍵與 Android 無障礙服務的同名操作都沒有作用，因為韌體沒有「最近使用的應用程式」任務目錄。
-- 各型號的預設螢幕密度與適當的 `provisioning.display.density` 值。
-- 是否能在採用 `userdebug` 基礎建置版本的舊版裝置上建立 adb 連線並使用 `adb root`，以便使用輔助常駐程式。一台 X2i 出廠時使用 `user` 建置版本，因此該台沒有原廠提供的 root 方式。其他新版型號是否相同仍未經測試。
-- 是否能從區域網路連到面板應用程式回報的連接埠（預設為 8888）所提供的 HTTP 服務，視裝置的防火牆而定。
-
-<a id="sources"></a>
-
-## 資料來源
-
-- [ShellyGroup/Wall-Display-Changelog](https://github.com/ShellyGroup/Wall-Display-Changelog) 是官方的韌體變更記錄。
-- [SECURITY_POSTURE.md](https://github.com/ShellyGroup/Wall-Display-Changelog/blob/main/SECURITY_POSTURE.md) 記載 Shelly 對現行世代硬體的建置類型、adb、手動安裝及更新簽署機制的說明。
-- [Shelly Wall Display 知識庫](https://kb.shelly.cloud/knowledge-base/shelly-wall-display)涵蓋初代 4 吋型號。
-- [Shelly Wall Display X2 知識庫](https://kb.shelly.cloud/knowledge-base/shelly-wall-display-x2)
-- [Shelly Wall Display X1i 知識庫](https://kb.shelly.cloud/knowledge-base/shelly-wall-display-x1i)
-- [Shelly Wall Display X2i 知識庫](https://kb.shelly.cloud/knowledge-base/shelly-wall-display-x2i)
-- [Shelly Wall Display XL 知識庫](https://kb.shelly.cloud/knowledge-base/shelly-wall-display-xl)
-- [Shelly Gen2 RPC API](https://shelly-api-docs.shelly.cloud/gen2/ComponentsAndServices/Shelly/) 說明 `Shelly.CheckForUpdate` 和 `Shelly.Update`。
-- [home-assistant/frontend#28755](https://github.com/home-assistant/frontend/issues/28755) 追蹤 XL 內建瀏覽器的顯示問題。
-- [home-assistant/core#162665](https://github.com/home-assistant/core/issues/162665) 追蹤 Home Assistant 整合的相容性。
-- [Pen Test Partners](https://www.pentestpartners.com/) 回報 BLE RPC 驗證問題，此問題已在 2.6.0 及 2.7.0 中修正。
+SAWD-0A1XX10EU1、SAWD-2A1XX10EU1，韌體代號 Atlantis，裝置 ID 為 k400_mt6580_32_n 和 e500_7731e_32u_o，啟動器套件名稱為 cloud.shelly.stargate。

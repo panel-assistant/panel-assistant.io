@@ -1,32 +1,52 @@
 ---
 title: Smatek S6E
-description: 'Апаратні характеристики Smatek S6E та варіантів S6EPro-NZ і S6PE-NZ.'
+description: Апаратні характеристики Smatek S6E та варіантів S6EPro-NZ і S6PE-NZ.
 vendor: Smatek
 model: S6E
 soc: Rockchip PX30
 android: '8.1'
-screen: 4 in, 480 × 480
-support: Untested
-sold_as_note: 'Шлюз Tuya Zigbee і два дротові реле'
+screen: 4 дюйми, 480 × 480
+support: Не перевірено
+sold_as_note: Шлюз Tuya Zigbee і два дротові реле
 sold_as:
   - brand: Smatek
     name: S6EPro-NZ
-    note: 'Android 11, живлення від мережі змінного струму, Ethernet, RS485 і два реле'
+    note: Android 11, живлення від мережі змінного струму, Ethernet, RS485 і два реле
   - brand: Smatek
     name: S6PE-NZ
-    note: 'Android 11 і живлення через Ethernet'
+    note: Android 11 і живлення через Ethernet
 evidence: [documented]
-sourceCommit: 1ddd2df0491776360f321a6752a9b1bf87393b88
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-Smatek описує S6E як 4-дюймову панель з Android 8.1, 2 ГБ оперативної пам’яті, 8 ГБ сховища, шлюзом Tuya Zigbee і двома дротовими реле. [Сторінка Smatek S6E](https://smatek.com/product/4-inch-smart-control-panel-s6e/).
+Ніхто ще не підтвердив встановлення Panel Assistant на цій панелі чи перемикання її реле за допомогою Panel Assistant.
+
+Перед покупкою [перевірте, чи не схожа панель на інші моделі](/uk/hardware/panels/tuya/t6e/). Панелі `TPP01-Z` (RK3308) працюють на Linux і не можуть запускати Panel Assistant. Пропустіть описану на тій сторінці перевірку на Android 8.1 для S6EPro-NZ і S6PE-NZ, оскільки вони працюють на Android 11.
+
+[Smatek наводить такі характеристики S6E](https://smatek.com/product/4-inch-smart-control-panel-s6e/):
+
+- 4-дюймовий екран, Android 8.1, 2 ГБ оперативної пам’яті та 8 ГБ сховища
+- шлюз Tuya Zigbee і два дротові реле
+- два **мікрофони** та **динамік** потужністю 1 Вт. Голосові функції не перевірено
+
+<a id="related-models"></a>
 
 ## Споріднені моделі
 
-S6EPro-NZ — панель на PX30 з Android 11, живленням від електромережі, Ethernet, RS485 і двома реле. [Сторінка Smatek S6EPro-NZ](https://smatek.com/product/4-inch-android-panel-s6epro-nz/).
+- [S6EPro-NZ](https://smatek.com/product/4-inch-android-panel-s6epro-nz/): PX30, Android 11, живлення від електромережі, Ethernet, RS485 і два реле.
+- [S6PE-NZ](https://smatek.com/product/4-inch-poe-android-wall-panel-s6pe-nz/): Android 11, живлення через Ethernet.
 
-За даними Smatek, S6PE-NZ з Android 11 призначена для встановлення з живленням через Ethernet. [Сторінка Smatek S6PE-NZ](https://smatek.com/product/4-inch-poe-android-wall-panel-s6pe-nz/).
+<a id="panel-assistant-profile"></a>
+
+## Профіль Panel Assistant
+
+У Panel Assistant 1.1 додано профіль `smatek-t6e-s6e` для S6E. Він не керує реле.
+
+Версія 1.0 може [помилково розпізнати панель `px30_evb` як Sonoff](/uk/hardware/panels/tuya/t6e/#panel-assistant-profile). Версія 1.1 досі припускається цієї помилки, якщо версія продукту починається з `s6_android_`.
+
+<a id="owner-reports"></a>
 
 ## Повідомлення власників
 
-Один із власників припустив, що в його панелі встановлено плату S6E, і повідомив про ідентифікатори Android `px30_evb` та `s6_android_1.0.2` після запису образу прошивки. Інший власник S6E повідомляє про дві лінії керування реле на `gpio114` і `gpio115`. Керування реле й встановлення Panel Assistant залишаються неперевіреними. На [сторінці сімейства T6E](/uk/hardware/panels/tuya/t6e/#%D0%BF%D1%80%D0%BE%D1%84%D1%96%D0%BB%D1%8C-panel-assistant) описано, як спільні ідентифікатори Android `px30_evb` можуть призвести до вибору профілю Sonoff у поточних випусках. Там також наведено відомості про профіль `smatek-t6e-s6e` у Panel Assistant 1.1 і застереження щодо зовні ідентичних панелей `TPP01-Z` з RK3308 і Linux замість Android. [Повідомлення про запис образу](https://github.com/seaky/nspanel_pro_tools_apk/issues/196#issuecomment-2614483736), [повідомлення про реле](https://github.com/seaky/nspanel_pro_tools_apk/issues/95).
+- Один із власників, який припустив, що в його панелі встановлено плату S6E, після запису образу прошивки [повідомив про `px30_evb` та `s6_android_1.0.2`](https://github.com/seaky/nspanel_pro_tools_apk/issues/196#issuecomment-2614483736).
+- Власник S6E [повідомив про лінії керування реле](https://github.com/seaky/nspanel_pro_tools_apk/issues/95) на `gpio114` і `gpio115`.

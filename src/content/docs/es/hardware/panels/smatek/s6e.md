@@ -5,9 +5,9 @@ vendor: Smatek
 model: S6E
 soc: Rockchip PX30
 android: '8.1'
-screen: 4 in, 480 × 480
-support: Untested
-sold_as_note: 'Gateway Zigbee de Tuya y dos relés cableados'
+screen: 4 pulgadas, 480 × 480
+support: Sin probar
+sold_as_note: 'Pasarela Zigbee de Tuya y dos relés cableados'
 sold_as:
   - brand: Smatek
     name: S6EPro-NZ
@@ -16,17 +16,37 @@ sold_as:
     name: S6PE-NZ
     note: 'Android 11 y alimentación por Ethernet'
 evidence: [documented]
-sourceCommit: 1ddd2df0491776360f321a6752a9b1bf87393b88
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-Smatek presenta el S6E como un panel de 4 pulgadas con Android 8.1, 2 GB de RAM, 8 GB de almacenamiento, un gateway Zigbee de Tuya y dos relés cableados. [Ficha del Smatek S6E](https://smatek.com/product/4-inch-smart-control-panel-s6e/).
+Nadie ha confirmado haber instalado Panel Assistant en este panel ni haber accionado sus relés con la aplicación.
+
+Antes de comprar, [comprueba si hay modelos de aspecto similar](/es/hardware/panels/tuya/t6e/). Los paneles `TPP01-Z` (RK3308) usan Linux y no pueden ejecutar Panel Assistant. Omite la comprobación de Android 8.1 de esa página para el S6EPro-NZ y el S6PE-NZ, que usan Android 11.
+
+[Smatek indica que el S6E](https://smatek.com/product/4-inch-smart-control-panel-s6e/) incluye:
+
+- una pantalla de 4 pulgadas, Android 8.1, 2 GB de RAM y 8 GB de almacenamiento
+- una pasarela Zigbee de Tuya y dos relés cableados
+- dos **micrófonos** y un **altavoz** de 1 W; no se han probado las funciones de voz
+
+<a id="related-models"></a>
 
 ## Modelos relacionados
 
-El S6EPro-NZ es un panel con PX30, Android 11, alimentación de red, Ethernet, RS485 y dos relés. [Ficha del Smatek S6EPro-NZ](https://smatek.com/product/4-inch-android-panel-s6epro-nz/).
+- [S6EPro-NZ](https://smatek.com/product/4-inch-android-panel-s6epro-nz/): PX30, Android 11, alimentación de la red eléctrica, Ethernet, RS485 y dos relés.
+- [S6PE-NZ](https://smatek.com/product/4-inch-poe-android-wall-panel-s6pe-nz/): Android 11, alimentación por Ethernet.
 
-Smatek ofrece el S6PE-NZ con Android 11 para instalaciones con alimentación por Ethernet. [Ficha del Smatek S6PE-NZ](https://smatek.com/product/4-inch-poe-android-wall-panel-s6pe-nz/).
+<a id="panel-assistant-profile"></a>
+
+## Perfil de Panel Assistant
+
+Panel Assistant 1.1 añade el perfil `smatek-t6e-s6e` para el S6E. Este perfil no controla los relés.
+
+La versión 1.0 puede [confundir un panel `px30_evb` con un Sonoff](/es/hardware/panels/tuya/t6e/#panel-assistant-profile). La versión 1.1 sigue haciéndolo si la versión del producto empieza por `s6_android_`.
+
+<a id="owner-reports"></a>
 
 ## Informes de propietarios
 
-Un propietario sospechaba que su panel usaba una placa S6E e informó de los identificadores de Android `px30_evb` y `s6_android_1.0.2` después de flashear una imagen de firmware. Otro propietario de un S6E indica que las dos líneas de relé son `gpio114` y `gpio115`. El control de los relés y la instalación con Panel Assistant siguen sin verificarse. Consulta la [página de la familia T6E](/es/hardware/panels/tuya/t6e/#perfil-de-panel-assistant) para ver cómo el identificador compartido de Android `px30_evb` puede seleccionar el perfil de Sonoff en las versiones actuales, el perfil `smatek-t6e-s6e` de Panel Assistant 1.1 y cómo evitar los modelos `TPP01-Z` de aspecto idéntico con RK3308 y Linux sin Android. [Informe sobre la imagen flasheada](https://github.com/seaky/nspanel_pro_tools_apk/issues/196#issuecomment-2614483736), [informe sobre los relés](https://github.com/seaky/nspanel_pro_tools_apk/issues/95).
+- Un propietario que sospechaba que su panel usaba una placa S6E [informó de los identificadores `px30_evb` y `s6_android_1.0.2`](https://github.com/seaky/nspanel_pro_tools_apk/issues/196#issuecomment-2614483736) después de flashear una imagen de firmware.
+- Un propietario de un S6E [indicó que las líneas de los relés](https://github.com/seaky/nspanel_pro_tools_apk/issues/95) son `gpio114` y `gpio115`.

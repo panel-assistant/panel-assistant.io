@@ -1,15 +1,15 @@
 ---
 title: Lenovo ThinkSmart View
-description: 裝置持有者回報的 Lenovo ThinkSmart View（LineageOS 15.1 (Android 8.1)）儀表板相容性、測試結果及適用範圍。
+description: 一位持有者回報 Lenovo ThinkSmart View 在 LineageOS 15.1（Android 8.1）上可正常使用的功能，以及裝置的硬體規格。
 vendor: Lenovo
 model: ThinkSmart View
 soc: Qualcomm Snapdragon 624 / APQ8053
 screen: 8.0 吋 1280×800
 android: '8.1'
-support: Community-tested
+support: 經社群測試
 root: Lenovo 原廠韌體（Teams 或 Zoom 版）沒有 root；持有者安裝的 LineageOS 15.1 userdebug 提供 root 和網路 ADB
-webview_ships_with: 'LineageOS 15.1 (Android 8.1) 上過時的 AOSP System WebView'
-webview_can_reach: 'Android 8.1 最高支援 Chromium 138 (com.android.webview，僅限 32 位元 armeabi-v7a)'
+webview_ships_with: 'LineageOS 15.1（Android 8.1）上過時的 AOSP System WebView'
+webview_can_reach: 'Android 8.1 最高支援 Chromium 138（com.android.webview，僅限 32 位元 armeabi-v7a）'
 sold_as:
   - brand: Lenovo
     name: 'ThinkSmart View for Zoom'
@@ -43,12 +43,12 @@ ownerReports:
         notes: 持有者回報，除了無法關閉螢幕，其餘功能都能運作。觸控操作未另行驗證。
       - behavior: brightness
         outcome: works
-        notes: 授予「修改系統設定」（Modify system settings）權限後，即可調暗螢幕。
+        notes: 授予「修改系統設定」權限後，即可調暗螢幕。
       - behavior: sleep-wake
         outcome: fails
         notes: 使用 Generic 設定檔時，即使亮度設為零，儀表板仍明顯亮著。這個韌體沒有可關閉螢幕的背光控制功能。
     limitations:
-      - 這部裝置使用具備 root 權限的社群 LineageOS 15.1 (Android 8.1) 映像，與 Lenovo 原廠韌體不同。解鎖及刷寫韌體不在 Panel Assistant 的支援範圍內。
+      - 這部裝置使用具備 root 權限的社群 LineageOS 15.1（Android 8.1）映像，並非 Lenovo 原廠韌體。解鎖及重新刷寫韌體不在 Panel Assistant 的支援範圍內。
   - schemaVersion: 1
     id: android-130-community-profile
     source: https://github.com/panel-assistant/android/issues/130#issuecomment-5606586655
@@ -80,33 +80,49 @@ ownerReports:
         notes: Android 顯示有接近感測器。報告未說明感測器是否有反應。
       - behavior: microphone
         outcome: untested
-        notes: 麥克風在這個韌體上的功能尚未獲得驗證。此設定檔仍停用麥克風。
+        notes: 麥克風在這個韌體上的功能尚未獲得驗證。此設定檔未宣告有麥克風，因此面板應用程式 1.0 及後續版本僅在 Android 顯示有內建麥克風時才提供語音助理，並會在開始聆聽前確認麥克風能收到聲音。
     limitations:
-      - 結果僅適用於一位持有者的面板及其韌體建置版本。這個設定檔須手動匯入，系統不會自動選用。
+      - 僅有一位持有者使用其面板及韌體建置版本進行測試。這個設定檔須手動匯入，系統不會自動選用。
       - 請勿在面板上設定 PIN 碼、圖形鎖或密碼。設定上述任一鎖定方式後，關閉螢幕的操作只會調暗螢幕，不會讓面板進入休眠。
-sourceCommit: 34b88776010eed59748deb0e3401eff345549535
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-ThinkSmart View 曾推出 Microsoft Teams 版與 Zoom 版。兩款使用相同硬體，僅會議軟體不同，因此本頁適用於兩款。一位持有者回報，刷入 LineageOS 15.1 (Android 8.1) 的 ThinkSmart View 可正常使用儀表板的基本功能。關閉螢幕及喚醒面板需要手動匯入[社群設定檔](/zh-hant/reference/profiles/community/lenovo-thinksmart-view/)，啟用步驟與完整證據請見該設定檔頁面。各項控制和感測器的結果分別列於持有者報告中。這些結果來自持有者的回報，並非實機檢測的結果，也無法用來判定 Lenovo 原廠韌體的相容性。
+使用 Panel Assistant 前，必須先將 Lenovo 原廠軟體換成 LineageOS 15.1（Android 8.1）。Teams 版和 Zoom 版的原廠韌體均不受支援。Panel Assistant 不提供解鎖或重新刷寫韌體的說明。
+
+[一位持有者回報](https://github.com/panel-assistant/android/issues/130)，在 LineageOS 15.1 上可正常使用儀表板的基本功能。
+
+1. 請勿設定 PIN 碼、圖形鎖或密碼。設定後，面板在應關閉螢幕時只會調暗螢幕。
+2. 授予面板應用程式[**修改系統設定**權限](/zh-hant/home-assistant/repairs/#panel-permissions)，讓它能調暗螢幕。
+3. [匯入並啟用社群設定檔](/zh-hant/reference/profiles/community/lenovo-thinksmart-view/#first-activation)，才能完全關閉螢幕。只將亮度設為零，螢幕仍會亮著。
+4. 從 Home Assistant 關閉或開啟**螢幕**。觸碰螢幕無法喚醒面板，按任一音量鍵則可以。
+
+<a id="community-profile-version"></a>
+
+## 社群設定檔版本
+
+社群設定檔的修訂版為 `0.4.1`，需要面板應用程式 1.1.0-rc1 或更新版本。此設定檔僅適用於回報 `ro.lineage.device=starfire` 的 LineageOS 建置版本。
+
+若要確認你的裝置是否符合條件，請執行 `adb shell getprop ro.lineage.device`。
+
+較早的修訂版 `0.3.0` 不會檢查 LineageOS。如果你已匯入此版本，更新應用程式後它仍會維持啟用，直到你匯入並啟用新版檔案為止。
+
+<a id="stock-firmware-limits"></a>
 
 ## 原廠韌體的限制
 
-Lenovo ThinkSmart View 原廠韌體鎖定為專用會議用戶端（Teams 版使用 Microsoft Teams，Zoom 版使用 Zoom），不提供一般 Android 應用程式安裝途徑。兩個版本均不支援原廠韌體。Panel Assistant 不提供解鎖開機載入程式、刷機或安裝自訂作業系統的說明。設定檔修訂版 `0.4.0`（適用於面板應用程式 1.1.0+）加入 `ro.lineage.device=starfire` 檢查條件，因此 Lenovo 原廠韌體永遠不會符合（連結指向的 `main` 上的 `0.3.0` 草案只比對型號和裝置，未包含此 LineageOS 檢查條件）。
+原廠韌體只能執行指定的會議應用程式（Teams 版使用 Microsoft Teams，Zoom 版使用 Zoom），無法透過一般方式安裝 Android 應用程式。
 
-## 機型與主機板識別
+<a id="hardware-details"></a>
 
-- **銷售名稱與型號 ID：** Lenovo ThinkSmart View（`CD-18781Y`，以 Microsoft Teams 版和 Zoom 版銷售）。
-- **LineageOS 主機板識別：** `ro.product.model=Lenovo StarView`、`ro.product.device=starfire`、`ro.lineage.device=starfire`。
-- **分析的社群韌體：** `lenovo-thinksmart-view-lineage-15.1-20240531`（`OPM7.181205.001`、`lineage_starfire-userdebug`）。
+## 硬體規格
 
-## 由持有者自行準備 Android 環境的硬體參考
+以下資料來自上述持有者報告及對 LineageOS 映像 `lenovo-thinksmart-view-lineage-15.1-20240531` 的檢查。報告中未標示為可正常運作的項目均未經驗證。
 
-以下硬體資料來自對社群 LineageOS 15.1 映像的靜態分析，並結合上方唯一一位持有者的回報；持有者報告中未標示為可正常運作的項目，均未經實機驗證。
-
-- **SoC 與 ABI：** Qualcomm Snapdragon 624 / APQ8053（`msm8953`），Android 8.1.0（API 27，SELinux 為 permissive 模式），**使用者空間僅支援 32 位元 `armeabi-v7a`**（`ro.product.cpu.abilist=armeabi-v7a`；`abilist64` 為空）。無法執行 64 位元（`arm64-v8a`）二進位檔。
-- **WebView 執行階段上限：** Android 8.1 框架設定僅允許 `com.android.webview`（系統允許清單拒絕 `com.google.android.webview`），API 27 上限為 Chromium 138。
-- **顯示器、背光與關閉螢幕：** 8.0 吋 1280×800（`ro.sf.lcd_density=260`）Goodix（`gt9xx-i2c@14`）電容觸控螢幕。授予 <span lang="en">**Modify system settings**</span>（修改系統設定）權限後，亮度使用標準 `Settings.System.screen_brightness`（`0`–`255`）。由於 Android 亮度為零時螢幕仍明顯亮著，真正關閉螢幕透過社群設定檔的 `keyevent` 路徑使用 `KEYCODE_SLEEP`；本機觸控無法喚醒螢幕，而實體音量按鈕可以。請勿設定鎖定畫面的 PIN、解鎖圖形或密碼。
-- **感測器：** 環境光、接近和 IMU 感測器透過 Android `SensorManager`（`sensors.qcom` 和 `/sys/devices/iio:device*`）提供，但持有者報告尚未確認實際讀值的特性。
-- **按鈕、攝影機與音訊：** 實體按鈕透過標準按鍵配置對應（`VOLUME_UP`、`HOMEPAGE`、`POWER`、`VOLUME_DOWN`）；帶實體滑動遮罩的 500 萬畫素前置攝影機透過 Android `Camera2`；帶硬體靜音開關的雙麥克風陣列及 10 W 喇叭透過標準 Android 音訊 API（社群建置上的攝影機與麥克風擷取仍未經驗證）。
-- **溫度與偵錯：** 標準 Linux 溫度區域位於 `/sys/class/thermal/thermal_zone*/temp`（千分之一攝氏度）；持有者在開發人員選項中啟用後，LineageOS 15.1 提供網路 ADB（`service.adb.tcp.port=5555`）。
-- **不具備：** 在原廠作業系統上安裝、執行 64 位元（`arm64-v8a`）程式、板載繼電器，以及 Zigbee 或 Thread 無線電硬體。
+- **型號：** `CD-18781Y`。Teams 版和 Zoom 版使用相同的硬體。
+- **處理器：** Qualcomm Snapdragon 624 / APQ8053（`msm8953`）。僅能執行 32 位元 `armeabi-v7a` 應用程式。
+- **WebView：** Android 8.1（API 27）僅接受 `com.android.webview`，最高支援 Chromium 138。
+- **螢幕：** 8.0 吋 1280×800 電容式觸控螢幕。設定檔使用 `KEYCODE_SLEEP` 關閉螢幕。
+- **感測器：** 環境光、接近及面板本身的移動感測器。尚無持有者確認能取得即時讀值。
+- **攝影機：** 500 萬畫素前置攝影機，配有滑動式遮罩。
+- **音訊：** 兩個麥克風，配有硬體靜音開關，另有一個 10 W 喇叭。尚無持有者回報確認攝影機或麥克風能正常運作。
+- **不具備：** 板載繼電器、Zigbee 或 Thread 無線電硬體。

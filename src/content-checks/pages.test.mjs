@@ -553,16 +553,20 @@ test('first-use pages no longer fall back to English instructions', () => {
       'install/supported-panels',
       'start/getting-started',
       'home-assistant/custom-integration',
+      'hardware/guides/update-the-webview',
     ]) {
       const path = `/${locale}/${route}/`;
       const article = content(path);
       const language =
         { 'pt-pt': 'pt-PT', 'zh-hans': 'zh-CN', 'zh-hant': 'zh-TW' }[locale] ?? locale;
       assert.match(article, new RegExp(`^ [^>]*\\blang="${language}"`), path);
-      assert.ok(plain(article).includes('Panel Assistant'), path);
+      assert.ok(
+        plain(article).includes(route.endsWith('webview') ? 'WebView' : 'Panel Assistant'),
+        path,
+      );
       assert.doesNotMatch(
         article,
-        /<(span|div) lang="en">|Panel Assistant runs on ARM|The hard part|The installer\./,
+        /<(span|div) lang="en">|Panel Assistant runs on ARM|The hard part|The installer\.|The plain sideload below/,
         path,
       );
     }

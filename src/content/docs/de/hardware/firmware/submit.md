@@ -1,93 +1,95 @@
 ---
 title: Einen Firmware-Dump einreichen
-description: Erstelle über ADB mit rein lesendem Zugriff einen Android-Firmware-Dump, lass sensible Kennungen entfernen und lade den Dump privat hoch, um die Unterstützung für ein neues Wandpanel zu erleichtern.
+description: Erstelle über ADB mit rein lesendem Zugriff einen Android-Firmware-Dump und lade ihn privat hoch, um die Unterstützung für ein neues Wandpanel zu erleichtern.
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-Wenn Panel Assistant dein Android-Wandpanel noch nicht zuverlässig unterstützt oder seine Sensoren, Relais, Tasten, LEDs oder Helligkeitsregler noch nicht zugeordnet sind, hilft ein Firmware-Dump. Damit können wir ein Hardwareprofil oder einen Treiber ergänzen, ohne dein Panel vor Ort zu benötigen.
+Schick uns die Firmware deines Android-Panels, wenn Panel Assistant dein Panel nicht unterstützt. Das gilt auch, wenn Sensoren, Relais, Tasten, LEDs oder die Helligkeitsregelung fehlen.
 
-Das Dump-Skript ist unter der Apache-2.0-Lizenz öffentlich verfügbar. Es liest nur vom Panel, lässt persönliche Speicherbereiche und gerätespezifische Partitionen aus und lädt nur dann etwas hoch, wenn du ausdrücklich einen Upload-Schlüssel oder eine Upload-URL angibst. Das Skript liegt im öffentlichen Android-Repository. `https://panel-assistant.io/go/dump-firmware` leitet direkt zum Skript auf GitHub weiter. Vor dem Ausführen kannst du den vollständigen Quelltext von [tools/dump-android-firmware.sh auf GitHub](https://github.com/panel-assistant/android/blob/main/tools/dump-android-firmware.sh) lesen. Du kannst es auch zunächst lokal ausführen und das `.tar`-Archiv selbst prüfen.
+Das Skript liest nur Daten von deinem Panel und ändert nichts daran. Es überspringt deine persönlichen Dateien, Passwörter und Konten und entfernt alle Seriennummern und Netzwerkadressen, die es erkennt. Manche Nummern und Adressen kann es übersehen. Seine Berichte können den Namen der App enthalten, die auf dem Panel geöffnet ist.
 
-## Datenschutz und erfasste Daten
+Geh auf Nummer sicher und [prüfe die Datei vor dem Upload](#check-the-file-before-you-upload).
 
-Das Skript liest ausschließlich über ADB vom Panel. Es schreibt nichts auf das Panel, installiert nichts, ändert keine Einstellungen und startet das Gerät nicht neu.
+Nur der Entwickler von Panel Assistant kann deine hochgeladene Datei öffnen. Der Upload-Speicher löscht sie nach 60 Tagen, aber der Entwickler kann eine private Kopie behalten.
 
-### Erfasste Daten
-
-- **Diagnosedaten (`probe/`):** Kernel, SoC, sysfs, `/dev` sowie die Struktur von Eingabe, Audio und Speicher, `pm list packages -s` (nur Systempakete), `pm list features`, `cmd overlay list`, bereinigte Ausgaben von `getprop`, `/proc/cmdline` und `/proc/cpuinfo`, gefilterte Daten aus `/sys/firmware/devicetree/base` sowie die unveränderte `dumpsys`-Ausgabe für `sensorservice`, `display`, `audio`, `media.camera`, `power`, `battery`, `input` und `webviewupdate`. Die unveränderte `dumpsys`-Ausgabe (besonders bei `dumpsys input` und `dumpsys display`) zeigt den aktuellen Systemzustand und kann die Paket- oder Fensternamen von Apps im Vordergrund enthalten.
-- **Firmware-Verzeichnisse und -Partitionen (`fs/`, `raw_partitions/`):** Das Skript liest nur eine festgelegte Liste von Systemverzeichnissen (`/system`, `/vendor`, `/product`, `/system_ext`, `/odm`, `/oem` mit HAL-Bibliotheken, Framework-Dateien und zentralen System-APKs). Steht Root-Zugriff bereits zur Verfügung (`uid=0` oder `su`), erfasst es außerdem eine festgelegte Liste von Partitionen der Startkette (`boot`, `init_boot`, `vendor_boot`, `dtbo`, `dtb`, `vbmeta`, `vbmeta_system`, `vbmeta_vendor`, `recovery`, `lk`, `uboot`, `tee`, `tee1`, `trust` und ihre `_a`-Slot-Varianten sowie `resource` und `logo`; die Rohpartition `super` nur, wenn du ausdrücklich `--include-super` angibst). Ohne Root liest es nur, was die normale ADB-`shell` (`uid=2000`) lesen kann. Es ruft niemals `adb root` auf.
-
-### Ausgeschlossene Speicherbereiche und unkenntlich gemachte Kennungen
-
-- **Ausgeschlossene Speicherbereiche und Partitionen:** Die Firmware-Erfassung liest nur die oben aufgeführten Systemverzeichnisse und Partitionen der Startkette (sowie `super` nur mit `--include-super`). Sie liest `/data`, `/sdcard`, `/storage`, `/cache`, APKs und Daten von Benutzer-Apps, Konten, WLAN-Passwörter, Home Assistant-Zugangsdaten und gerätespezifische Hersteller-, DRM- oder Kalibrierungspartitionen (etwa `userdata`, `idme`, `nvram`, `nvdata`, `modemst1`/`modemst2`, `efs`, `proinfo`, `persist`, `frp`, `sec1`, `seccfg`, `vendor_storage`, `misc` und `metadata`) nicht aus dem Speicher. Wie unter „Diagnosedaten“ beschrieben kann die aktuelle `dumpsys`-Ausgabe trotzdem Namen von Apps oder Fenstern im Vordergrund enthalten.
-- **Unkenntlich gemachte Kennungen:** Vor dem Packen ersetzt das Skript Seriennummern (`ro.serialno`, `dsn`, `usid`, `imei`, `meid`), MAC-Adressen sowie IP-, Gateway- und DNS-Adressen in `getprop` und `/proc/cmdline` durch Platzhalter. Den Wert von `Serial` in `/proc/cpuinfo` ersetzt es durch `<REDACTED>` und behält die Zeile bei. Bei der Erfassung des Gerätebaums lässt es Dateien mit passenden Namen aus: `serial-number`, `bootargs`, `*serial*`/`*SERIAL*`, `*imei*`/`*IMEI*`, `*meid*`/`*MEID*`, `*dsn*`/`*DSN*`, `*mac*`/`*MAC*` oder `*ethaddr*`/`*ETHADDR*`.
-- **Privater Zwischenspeicher und Aufbewahrung:** Hochgeladene Archive kommen in einen privaten Zwischenspeicher, auf den nur der Entwickler von Panel Assistant zugreifen kann. Dort werden sie nach 60 Tagen automatisch gelöscht. Sie können privat im Firmware-Archiv des Projekts aufbewahrt werden, um die Hardwareunterstützung für dein Panel zu pflegen.
-- **Standardmäßig kein Upload:** Ohne `--upload-key` oder `--upload-url` schreibt das Skript nur eine lokale `.tar`-Datei auf deinem Computer.
+<a id="1-get-a-submission-key"></a>
 
 ## 1. Einen Upload-Schlüssel anfordern
 
-Um den Dump direkt hochzuladen, ohne an Größenlimits von Dateifreigaben zu stoßen, sende dem Entwickler von Panel Assistant auf [Discord](https://panel-assistant.io/go/discord) eine Direktnachricht mit Marke und Modell deines Panels. Du erhältst einen befristeten Upload-Schlüssel, zum Beispiel `PA-XXXX-XXXX`.
+Sende dem Entwickler von Panel Assistant auf [Discord](https://panel-assistant.io/go/discord) eine Direktnachricht mit Marke und Modell deines Panels. Der Schlüssel, den du erhältst, gilt standardmäßig für **7 Tage** und **5 Upload-Versuche**.
 
-- Jeder Schlüssel ist **7 Tage** gültig und erlaubt bis zu **5 Upload-Versuche**. Bricht die Verbindung ab, kannst du es mit demselben Schlüssel erneut versuchen.
-- Das Skript erstellt das lokale `.tar`-Archiv und berechnet seinen Hash, bevor es eine Upload-URL anfordert. Eine fehlgeschlagene ADB-Verbindung verbraucht deshalb keinen Versuch.
+<a id="2-connect-your-panel-over-adb"></a>
 
 ## 2. Das Panel über ADB verbinden
 
-Aktiviere das ADB-Debugging auf dem Panel und prüfe, ob `adb devices` es auflistet, entweder über USB oder Netzwerk-ADB. Wenn du Debugging noch nie aktiviert hast, siehe [Panel vorbereiten](/de/install/prepare-a-panel/).
+[Aktiviere das ADB-Debugging](/de/install/prepare-a-panel/) und [stelle dann die Verbindung über USB oder das Netzwerk her](/de/hardware/guides/rescue-a-stuck-panel/#option-b-recover-over-adb).
 
-## 3. Das Dump-Skript ausführen
+**Schalte die Sicherung für die Netzversorgung des Panels aus, bevor du das Panel öffnest oder ein USB-Kabel anschließt.** Verbinde das Panel niemals gleichzeitig mit dem Stromnetz und dem USB-Anschluss eines Computers. Verwende bei einem Sonoff NSPanel Pro 120P das Netzwerk, da eine USB-Verbindung die Apps und Einstellungen des Panels löschen kann.
 
-### Linux, macOS und Windows (Git Bash)
+Unter macOS oder Linux [installiere zuerst `adb`](/de/hardware/guides/rescue-a-stuck-panel/#option-b-recover-over-adb).
 
-Führe den folgenden Einzeiler aus und ersetze `<KEY>` durch den Schlüssel, den du auf Discord erhalten hast.
-
-```bash
-curl -fsSL https://panel-assistant.io/go/dump-firmware | bash -s -- --upload-key "<KEY>"
-```
-
-### Langsame Verbindungen (`--lite`)
-
-Je nach Panel ist ein vollständiger Firmware-Dump 500 MiB bis 2 GiB groß. Verwende bei einer langsamen Verbindung `--lite`, um eine kleinere Auswahl mit etwa 100–250 MiB zu erfassen: Hardwarediagnosedaten, Eigenschaften, `etc/`, `framework/`, HALs, WebView und zentrale System-APKs.
-
-```bash
-curl -fsSL https://panel-assistant.io/go/dump-firmware | bash -s -- --lite --upload-key "<KEY>"
-```
-
-### Vor dem Upload lokal prüfen
-
-Wenn du das Archiv vor dem Upload auf deinem Computer prüfen möchtest, führe das Skript ohne Upload-Option, aber mit `--split-mb 0` aus. Damit schreibt es auch bei großen Archiven eine einzige `.tar`-Datei.
-
-```bash
-curl -fsSL https://panel-assistant.io/go/dump-firmware | bash -s -- --split-mb 0
-```
-
-Das äußere `.tar`-Archiv enthält `probe/*.txt` und verschachtelte Archive (`probe/devicetree.tar.gz` sowie `fs/*.tar.gz` oder `fs/*.tar.zst`). `tar -tf` zeigt für das äußere Archiv daher nur diese Pfade an. Entpacke es in ein leeres Verzeichnis, um `probe/*.txt` (einschließlich `dumpsys_*.txt`) zu lesen und die Inhalte verschachtelter Archive vor dem Upload aufzulisten.
-
-```bash
-mkdir inspect && tar -xf "./fw-example-panel-full.tar" -C inspect
-ls -la inspect/*/probe/
-tar -tzf inspect/*/probe/devicetree.tar.gz
-```
-
-Wenn du den Inhalt geprüft hast, kannst du genau diese `.tar`-Datei hochladen. Dafür musst du das Panel nicht erneut auslesen und brauchst kein `adb`.
-
-```bash
-curl -fsSL https://panel-assistant.io/go/dump-firmware | bash -s -- --retry-upload "./fw-example-panel-full.tar" --upload-key "<KEY>"
-```
-
-Ist ein früherer Upload fehlgeschlagen, startet derselbe Befehl mit `--retry-upload` die Übertragung aus dem vorhandenen lokalen Archiv erneut, ohne das Panel erneut auszulesen. Jeder erneute Upload verbraucht einen der 5 Versuche des Schlüssels.
-
-## Einrichtung unter Windows (Git Bash)
-
-Führe den Befehl `curl ... | bash` nicht direkt in Windows PowerShell oder der Eingabeaufforderung (`cmd.exe`) aus. Windows PowerShell verwendet `curl` als Alias für `Invoke-WebRequest` und stellt `bash` nicht bereit.
-
-1. Installiere **Git für Windows** (mit Git Bash und `curl`) und **Android Platform-Tools** (`adb`) in einem PowerShell- oder Terminalfenster.
+Unter Windows führe zuerst diese Befehle in PowerShell aus:
 
 ```powershell
 winget install Git.Git
 winget install Google.PlatformTools
 ```
 
-2. Öffne **Git Bash** über das Startmenü, nicht PowerShell oder `cmd.exe`.
-3. Prüfe, ob `adb devices` dein Panel anzeigt. Führe anschließend den obigen Einzeiler für Linux, macOS und Git Bash aus.
+Öffne dann **Git Bash** über das Startmenü und führe dort alle folgenden Befehle aus, nicht in PowerShell oder der Eingabeaufforderung. Das Skript aus Schritt 3 funktioniert auch im Windows-Subsystem für Linux (WSL).
 
-Das Windows-Subsystem für Linux (WSL) funktioniert ebenfalls. Das Skript verwendet automatisch `adb.exe` von Windows, wenn `adb` nicht in WSL installiert ist.
+Prüfe, ob dein Panel aufgelistet ist:
+
+```bash
+adb devices
+```
+
+<a id="3-run-the-script"></a>
+
+## 3. Das Skript ausführen
+
+Ersetze `<KEY>` durch deinen Schlüssel. Das Skript speichert eine `.tar`-Datei in dem Ordner, in dem du es ausführst, zeigt den vollständigen Dateipfad an und lädt die Datei anschließend hoch:
+
+```bash
+curl -fsSL https://panel-assistant.io/go/dump-firmware | bash -s -- --upload-key "<KEY>"
+```
+
+Die Datei kann 500 MiB bis 2 GiB groß sein. Sende bei einer langsamen Verbindung eine kleinere Auswahl von etwa 100–250 MiB:
+
+```bash
+curl -fsSL https://panel-assistant.io/go/dump-firmware | bash -s -- --lite --upload-key "<KEY>"
+```
+
+Wenn der Upload fehlschlägt, [lade die gespeicherte Datei erneut hoch](#upload-a-saved-file).
+
+<a id="check-the-file-before-you-upload"></a>
+
+## Die Datei vor dem Upload prüfen
+
+Schließe zuerst Schritt 2 ab. Dieser Befehl speichert eine einzige `.tar`-Datei auf deinem Computer und lädt nichts hoch:
+
+```bash
+curl -fsSL https://panel-assistant.io/go/dump-firmware | bash -s -- --split-mb 0
+```
+
+Entpacke die Datei und verwende dabei deinen eigenen Dateinamen:
+
+```bash
+mkdir inspect && tar -xf "./fw-example-panel-full.tar" -C inspect
+ls -la inspect/*/probe/
+```
+
+Lies die `.txt`-Dateien in `probe`. Sie enthalten die von deinem Panel ausgelesenen Angaben. Die Archive in `probe` und `fs` enthalten die Hardwarebeschreibung und die Systemdateien deines Panels. [Lade anschließend die gespeicherte Datei hoch](#upload-a-saved-file).
+
+Wenn auf dem Panel bereits Root-Zugriff besteht, kopiert [das Skript](https://github.com/panel-assistant/android/blob/main/tools/dump-android-firmware.sh) auch die Boot-Partitionen.
+
+<a id="upload-a-saved-file"></a>
+
+## Eine gespeicherte Datei hochladen
+
+Verwende deinen eigenen Dateinamen und Schlüssel:
+
+```bash
+curl -fsSL https://panel-assistant.io/go/dump-firmware | bash -s -- --retry-upload "./fw-example-panel-full.tar" --upload-key "<KEY>"
+```
+
+Damit startet der Upload von vorn, ohne dass das Skript erneut Daten vom Panel kopiert. Du kannst denselben Schlüssel verwenden. Jede Wiederholung verbraucht einen Upload-Versuch.

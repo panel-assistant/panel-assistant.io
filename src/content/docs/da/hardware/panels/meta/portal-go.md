@@ -1,61 +1,73 @@
 ---
-title: 'Meta Portal Go'
-description: 'Hardwareoplysninger om Meta Portal Go, den batteridrevne Portal på 10,1 tommer fra 2021, og hvad du kan forvente af Panel Assistant ud fra målingerne på Portal 10" (2. generation).'
+title: Meta Portal Go
+description: Hvad du kan forvente, når du kører Panel Assistant på Meta Portal Go, den batteridrevne Portal på 10,1 tommer fra 2021. Endnu ikke testet.
 vendor: Meta
-model: 'Portal Go'
-soc: 'Ikke offentliggjort'
+model: Portal Go
+soc: Ikke offentliggjort
 android: '10'
-screen: '10,1 tommer, 1280 × 800'
-support: 'Ikke testet'
-root: 'Ingen root. Metas ADB-kontakt forventes at være tilstrækkelig'
+screen: 10,1 tommer, 1280 × 800
+support: Ikke testet
+root: Ingen root. Metas ADB-kontakt forventes at være tilstrækkelig
 webview_ships_with: 'Ikke fastslået for denne model'
-webview_can_reach: 'Ikke fastslået. Begrænsningen til Metas egen WebView på fabriksfirmwaren er verificeret på Portal 10" (2. generation), ikke denne model'
+webview_can_reach: 'Ikke fastslået. Firmwaren accepterer kun Metas egen WebView, så kun Meta kan hæve versionen. Det fremgår af firmwaren, men er endnu ikke kontrolleret på en fysisk enhed'
 released: '2021'
 evidence: [documented, platform]
 sidebar:
-  label: 'Portal Go'
+  label: Portal Go
   order: 4
-sourceCommit: e0363f58e1f5d1e1ef290e2bc3b240e3a89b015c
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-:::note
-**Ikke testet.** Der er endnu ikke kørt Panel Assistant på nogen Portal Go, og projektet har ikke set det Android-kodenavn, den rapporterer. I Panel Assistant 1.1 har Portal Go sin egen profil. Panelappen vælger den, hvis enheden rapporterer `terry`, det kodenavn brugere har fundet for modellen. Profilen er endnu ikke efterprøvet på en fysisk enhed og holder kamera og mikrofon slået fra, indtil de er kontrolleret på denne model. Profilen angiver et batteri, så panelet giver Home Assistant sensorer for batteriniveau, -status, -temperatur og -tilstand samt en binær sensor for tilsluttet ekstern strøm.
-:::
+**Ikke testet:** Panel Assistant har endnu ikke kørt på nogen Portal Go. Linkene nedenfor fører til vejledninger for [Portal 10" (2. generation)](/da/hardware/panels/meta/portal-10-gen2/), den model, vi har testet. Det meste bør også gælde her, da begge modeller kører den samme software fra Meta på Android 10.
 
-Portal Go er den bærbare Portal fra 2021. Den har samme skærmstørrelse som 10" (2. generation), 10,1 tommer og 1280×800, samt et batteri på 44 Wh og en ladestation. Som vægpanel ville den normalt stå i ladestationen. Batteriet har især betydning, fordi et panel, der altid er tændt, holder det fuldt opladet. Metas ADB-vejledning omfatter modellen, hvis USB-C-port sidder bag et gummidæksel.
+To ting kan være anderledes på Portal Go:
 
-|         | Portal Go                                         | Portal 10" (2. generation), målt |
-| ------- | ------------------------------------------------- | -------------------------------- |
-| Skærm   | 10,1 tommer, 1280×800                             | 10,1 tommer, 1280×800            |
-| SoC     | Ikke offentliggjort                               | Qualcomm QCS605                  |
-| Kamera  | 12 MP ultravidvinkel                              | 13 MP-sensor                     |
-| Lyd     | Fire mikrofoner, to højttalere og en bashøjttaler | To mikrofoner, én højttaler      |
-| Strøm   | Batteri på 44 Wh, ladestation                     | Strømforsyning                   |
-| Android | 10                                                | 10                               |
-| Udgivet | 2021                                              | 2019                             |
+- **Appopdateringer kan blive afvist.** Panel Assistant deaktiverer endnu ikke Metas appkontrol, pauseskærm eller bjælke til opadgående stryg på enheder med kodenavnet `terry`. Ifølge brugernes undersøgelser har denne model det kodenavn.
+- **Nulstilling til fabriksindstillinger virker muligvis ikke.** Første trin er at trække strømstikket ud, og denne model har et batteri. En nulstilling sletter alt, og du skal logge ind hos Meta for at sætte enheden op igen.
 
-<a id="setup-and-use"></a>
+<a id="setup"></a>
 
-## Opsætning og brug
+## Opsætning
 
-<span lang="en">Everything below was measured on the [Portal 10" (2nd gen)](/da/hardware/panels/meta/portal-10-gen2/) and is expected to apply here, because this model runs the same Meta software on the same Android 10 platform.</span> Det er ikke kontrolleret på denne model. Læs afsnittene på den side.
+1. Læs [Før du køber](/da/hardware/panels/meta/portal-10-gen2/#before-you-buy). Meta-kontoen skal forblive logget ind, ellers kan du muligvis ikke slå ADB til igen.
+2. [Slå ADB til](/da/hardware/panels/meta/portal-10-gen2/#enabling-adb), så din computer kan installere appen via et USB-C-datakabel. USB-C-porten sidder bag et gummidæksel.
+3. [Installér Panel Assistant](/da/hardware/panels/meta/portal-10-gen2/#installing-panel-assistant).
+4. Valgfrit: Aktivér **Hold USB-ADB slået til** under de avancerede indstillinger for **System** på panelets side **Konfigurer**. Efter en genstart kan funktionen slå USB-fejlfinding til igen, men ikke netværksfejlfinding.
 
-- [Før du køber](/da/hardware/panels/meta/portal-10-gen2/#before-you-buy) beskriver, hvorfor Meta-kontoen skal forblive logget ind, og hvorfor ADB skal slås til igen efter genstart.
-- [Slå ADB til](/da/hardware/panels/meta/portal-10-gen2/#enabling-adb) og [installér Panel Assistant](/da/hardware/panels/meta/portal-10-gen2/#installing-panel-assistant).
-- [Det virker](/da/hardware/panels/meta/portal-10-gen2/#what-works) og [aktuelle begrænsninger](/da/hardware/panels/meta/portal-10-gen2/#current-limitations).
-- [Opdateringer](/da/hardware/panels/meta/portal-10-gen2/#updates), [privatliv](/da/hardware/panels/meta/portal-10-gen2/#privacy) og [nulstilling til fabriksindstillinger](/da/hardware/panels/meta/portal-10-gen2/#recovery-factory-reset).
+Se også [hvad der virker](/da/hardware/panels/meta/portal-10-gen2/#what-works), [aktuelle begrænsninger](/da/hardware/panels/meta/portal-10-gen2/#current-limitations), [opdateringer](/da/hardware/panels/meta/portal-10-gen2/#updates), [privatliv](/da/hardware/panels/meta/portal-10-gen2/#privacy) og [nulstilling til fabriksindstillinger](/da/hardware/panels/meta/portal-10-gen2/#recovery-factory-reset).
 
-Ved første opstart vælger panelappen en profil ud fra det, enheden rapporterer. Se [hvordan panelappen genkender en Portal](/da/hardware/panels/meta/#how-to-tell-which-model-you-have). Det mest nyttige, en ejer kan [indsende](https://github.com/panel-assistant/android/issues), er det enhedskodenavn, som modellen rapporterer.
+<a id="camera-voice-and-battery"></a>
+
+## Kamera, stemme og batteri
+
+Intet af dette er kontrolleret på en Portal Go.
+
+- **Kamera og stemmeassistent:** Begge er som udgangspunkt slået fra. Du kan slå dem til under **Konfigurer**, hvis Android rapporterer et kamera og en mikrofon.
+- **Batteri:** Home Assistant bør få sensorer for batteriniveau, -status, -temperatur og -tilstand samt en binær sensor for **Ekstern strøm tilsluttet**. Det kræver Panel Assistant 1.1 og et panel, der rapporterer `terry`.
+
+Hvis du har en Portal Go, må du gerne [indsende](https://github.com/panel-assistant/ha-integration/issues/new?template=owner_hardware_report.md) [det kodenavn, den rapporterer](/da/hardware/panels/meta/#how-to-tell-which-model-you-have).
+
+## Hardware
+
+|         | Portal Go                                         |
+| ------- | ------------------------------------------------- |
+| Skærm   | 10,1 tommer, 1280×800                             |
+| SoC     | Ikke offentliggjort                               |
+| Kamera  | 12 MP ultravidvinkel                              |
+| Lyd     | Fire mikrofoner, to højttalere og en bashøjttaler |
+| Strøm   | Batteri på 44 Wh, ladestation                     |
+| Android | 10                                                |
+| Udgivet | 2021                                              |
 
 ## Firmware
 
-I brugernes undersøgelser er Portal Go rapporteret som afprøvet for CVE-2026-43499 med enhedskodenavnet `terry`, firmware `5051355900018050` og kerne `4.9.227-perf+`. Se [seriens afsnit om sikkerhed og opsætning](/da/hardware/panels/meta/#cve-2026-43499-and-community-provisioning) for mulige fordele, begrænsninger og kilden. Panel Assistant har ikke selv testet, om sårbarheden kan udnyttes.
+[Firmwareversioner og downloads til Portal Go](/da/hardware/firmware/builds/meta-portal-go/).
 
-Se [firmwarekataloget for Portal Go](/da/hardware/firmware/builds/meta-portal-go/) for indekserede builds, Metas oprindelige downloadadresser og kopier i Internet Archive.
+Ifølge brugernes undersøgelser er CVE-2026-43499 testet på `terry` med firmware `5051355900018050` og kerne `4.9.227-perf+`. Panel Assistant har ikke brug for sårbarheden, udnytter den ikke og har ikke testet den. Se [sikkerhedsnotatet](/da/hardware/panels/meta/#cve-2026-43499-and-community-provisioning).
 
 <a id="sources"></a>
 
 ## Kilder
 
-- [Tech Advisor om Portal Go](https://www.techadvisor.com/article/744754/portal-go-everything-you-need-to-know-about-the-portable-portal.html) og [Metas tekniske specifikationer for Portal Go](https://www.meta.com/gb/portal/products/portal-go/tech-specs/) beskriver skærm, kamera, lyd og batteri.
-- [Meta for Developers om opsætning af Portal til Android-apps](https://developers.meta.com/horizon/documentation/android-apps/portal-setup/) beskriver Android-versionen, ADB-fremgangsmåden og USB-C-porten.
+- [Tech Advisor](https://www.techadvisor.com/article/744754/portal-go-everything-you-need-to-know-about-the-portable-portal.html) og [Metas tekniske specifikationer](https://www.meta.com/gb/portal/products/portal-go/tech-specs/): skærm, kamera, lyd og batteri.
+- [Meta for Developers](https://developers.meta.com/horizon/documentation/android-apps/portal-setup/): Android-version, ADB og USB-C-port.

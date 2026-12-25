@@ -1,43 +1,39 @@
 ---
 title: Firmware
 description: Bekijk geïndexeerde firmwarebuilds van Sonoff, Shelly en Meta Portal per model en versie, met vastgelegde beschikbaarheid en archieflinks.
-sourceCommit: d065bdd77558dea8c6c28cb09dddd98e83118cf7
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 sidebar:
   label: Overzicht
   order: 0
 ---
 
-Fabrikanten van wandpanelen publiceren bijna niets over hun firmware. Download-URL’s staan nergens vermeld, wijzigen zonder aankondiging en verdwijnen zodra een nieuwere versie uitkomt. Ook ontbreken releasenotities vaak. De firmware-index legt vast wat er gevonden is. Zo kun je een bekende build nog vinden, verifiëren en, als er een archiefkopie bestaat, terughalen nadat de fabrikant die heeft verwijderd.
+[Zoek een firmwarebuild op model en versie](/nl/hardware/firmware/builds/). Als de link van de fabrikant niet meer werkt, gebruik dan de archiefkopie als die vermeld staat. Lees [Firmware back-uppen en herstellen](/nl/hardware/guides/firmware-backup-and-restore/) voordat je de firmware op een paneel wijzigt.
 
-## Wat de index vastlegt
+:::danger[Shelly Wall Display: blijf op firmware 2.8.5 of eerder]
+**Werk een X2i, XL, X1i, U1 of D1 nog niet bij naar firmware 2.8.6 of 2.8.7.** In beide versies vervangt het eigen startscherm van Shelly je gekozen startscherm telkens als het wordt gestart of de startscherm-app verandert. Je kunt geen van beide upgrades ongedaan maken via het instellingenmenu van Shelly, omdat de optie **Alle updates verwijderen** in versie 2.8.6 is verwijderd.
 
-Per firmwarebestand registreert de index het model, de versie, de download-URL en de bestandsgrootte, met beschikbaarheidscontroles en Wayback-opnamen waar die zijn vastgelegd. [Bekijk alle geïndexeerde builds per model en versie](/nl/hardware/firmware/builds/). De [bronbestanden](https://github.com/panel-assistant/panel-assistant.io/tree/main/tools/firmware-index) combineren catalogusgegevens van Sonoff en Shelly met handmatig gecontroleerde pakketmetadata van Meta Portal. De dagelijkse URL-monitor levert de beschikbaarheidsgeschiedenis voor Sonoff en Shelly.
-
-:::note
-De index bevat alleen builds die zijn gevonden. Een ontbrekende vermelding zegt niet of de fabrikant die build heeft uitgebracht.
+De oorspronkelijke Wall Display en de X2 (Gen 1, `WallDisplay`) hebben dit probleem met het startscherm niet. Zie de [firmwarewaarschuwing voor Shelly](/nl/hardware/panels/shelly/#current-firmware-and-compatibility).
 :::
+
+<a id="firmware-by-vendor"></a>
 
 ## Firmware per fabrikant
 
-:::danger[Shelly Wall Display: blijf op firmware 2.8.5 of eerder]
-**Werk moderne Shelly Wall Display-modellen (X2i, XL, X1i, U1 en D1) pas bij naar firmware 2.8.6 of 2.8.7 als die versies zijn gekwalificeerd.** Op WallDisplayV2-modellen verwijdert firmware 2.8.6 de uitzondering per model op de vergrendeling door de apparaateigenaar en voegt deze een `ACTION_PREFERRED_ACTIVITY_CHANGED`-watchdog toe. Telkens wanneer de hoofdactiviteit van Stargate wordt uitgevoerd of de HOME-app verandert, stelt de watchdog Shelly’s Stargate-launcher onvoorwaardelijk opnieuw in als permanente voorkeursapp voor HOME (Gen 1 `WallDisplay` compileert een no-op `DeviceAdminBridge`-stub en laat `ShellyDeviceAdminReceiver` en `PreferredActivityReceiver` weg, waardoor deze HOME-vergrendeling daar niet wordt afgedwongen). Firmware 2.8.6 verwijdert ook **Alle updates verwijderen**. Firmware 2.8.7 handhaaft deze vergrendeling. Zie de [firmwarewaarschuwing voor Shelly Wall Display](/nl/hardware/panels/shelly/#huidige-firmware-en-compatibiliteit).
-:::
+- **Sonoff NSPanel Pro:** [downloadadressen, updatepad en stappen om te flashen](/nl/hardware/firmware/nspanel-pro/). De 86P en 120P staan apart in de buildindex.
+- **Shelly Wall Display:** [een build kiezen en installeren](/nl/hardware/panels/shelly/#firmware-ota-mechanism). De buildindex laat zien welke updatebestanden elk gedocumenteerd model gebruikt.
+- **Meta Portal:** [builds per model](/nl/hardware/panels/meta/#firmware), met gearchiveerde downloads van de fabrikant.
+- **Smatek S9E:** [de twee versies van de fabrikant die we hebben geanalyseerd](/nl/hardware/panels/smatek/s9e/#firmware-versions). De oorspronkelijke downloads werken niet meer.
 
-- [Sonoff NSPanel Pro](/nl/hardware/firmware/nspanel-pro/) beschrijft het URL-schema van het CoolKit-CDN, hoe je een URL verifieert, het updatepad en de flashprocedure die op de hardware is geverifieerd. De [builds voor 86P en 120P](/nl/hardware/firmware/builds/) staan apart in de index.
-- Voor de Shelly Wall Display staan de OTA-kanalen, update-eindpunten en het bestandsformaat op de [pagina over de Shelly Wall Display-reeks](/nl/hardware/panels/shelly/#ota-mechanisme-van-de-firmware). De [buildindex](/nl/hardware/firmware/builds/) koppelt gedeelde OTA-kanalen aan elk gedocumenteerd model.
-- [Meta Portal](/nl/hardware/panels/meta/): de [buildindex](/nl/hardware/firmware/builds/) bevat handmatig gecontroleerde pakketmetadata en links naar gearchiveerde downloads van de fabrikant.
-- De twee geanalyseerde originele firmware-images van de Smatek S9E en hun verschillen staan op de [Smatek S9E-pagina](/nl/hardware/panels/smatek/s9e/#firmwareversies).
+Staat je paneel er nog niet bij? [Stuur ons een kopie van de firmware](/nl/hardware/firmware/submit/) zodat we ondersteuning voor je paneel kunnen toevoegen.
 
-Lees [Firmware back-uppen en herstellen](/nl/hardware/guides/firmware-backup-and-restore/) voordat je de firmware op een paneel wijzigt.
+De index bevat alleen builds die zijn gevonden. Een ontbrekende build kan dus wel bestaan. Een vermelding in de index betekent niet dat we de build hebben beoordeeld.
 
-Wil je helpen ondersteuning voor een paneel toe te voegen, volg dan [Een firmwaredump indienen](/nl/hardware/firmware/submit/) om met alleen-lezen toegang een ADB-dump te verzamelen, gevoelige kenmerken te laten verwijderen en het archief te delen.
-
-<span id="firmware-updates-and-capabilities"></span>
+<a id="firmware-updates-and-capabilities"></a>
 
 ## Firmware-updates en functies
 
-Bij het beoordelen van nieuwe paneelreeksen en firmwareversies van fabrikanten houdt Panel Assistant rekening met beveiligingspatches en toegangsmogelijkheden die voor de eigenaar nuttig zijn, waaronder mogelijke [toegangsroutes via CVE-2026-43499](/nl/hardware/guides/root-access/#mogelijke-routes-op-andere-firmware). Een download in de index bewijst niet dat de build is beoordeeld.
+Een update kan een beveiligingslek dichten en tegelijk de toegang blokkeren die functies van Panel Assistant nodig hebben. Controleer vóór de update je exacte model en build op [de pagina van je paneel](/nl/hardware/#panels). Als je een update uitstelt, mis je ook de beveiligingsoplossingen van die update. Weeg die af tegen de toegang die je zou verliezen.
 
-Als is vastgesteld dat een update een toegangsmogelijkheid sluit die nuttige Panel Assistant-functies mogelijk maakt, moeten de aanwijzingen voor het model de exacte werkende en getroffen builds noemen, welke functie verloren gaat, wat de gevolgen voor de beveiliging zijn van het behoud van de oudere build en welke herstelmogelijkheid er is. Uitstel van die specifieke update kan dan worden aangeraden als het nut van de functie in die opstelling opweegt tegen het beveiligingsnadeel. Deze afweging geeft geen algemeen advies om kwetsbare firmware te behouden of een paneel te downgraden.
+Het advies om één update uit te stellen is geen advies om te downgraden of alle oude firmware te behouden.
 
-Vergelijk voor je beslissing je exacte model en build met die aanwijzingen. Een fix in upstream Linux bewijst niet dat de fabrikant die heeft uitgebracht. Een ongewijzigde kernelversie bewijst evenmin dat de fix ontbreekt. Zolang geverifieerd bewijs voor de specifieke build ontbreekt, zijn zowel het behoud van de functie als de kwetsbaarheidsstatus onbekend.
+Als je build niet op de pagina van je paneel staat, beschouw het dan als onbekend of je toegang verliest en of het beveiligingslek is gedicht. Aan [de kernelversie alleen](/nl/hardware/guides/root-access/#potential-routes-on-other-firmware) kun je niet zien of een lek is gedicht.

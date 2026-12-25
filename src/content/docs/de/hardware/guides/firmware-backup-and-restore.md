@@ -1,269 +1,199 @@
 ---
 title: Firmware sichern und wiederherstellen
-description: Sichere alle Partitionen eines gerooteten Rockchip-Wandpanels über das Netzwerk und stelle eine Partition im Loader-Modus mit rkdeveloptool wieder her.
-sourceCommit: a604a8cfdca999d594084f39aedb89b953bb8edf
+description: Sichere auf einem gerooteten Tuya TPA10 oder Electron WF1589T alle Partitionen außer userdata über das Netzwerk und stelle eine Partition mit rkdeveloptool wieder her.
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 sidebar:
   label: Firmware sichern und wiederherstellen
   order: 3
 ---
 
-Tuya TPA10 und Electron WF1589T bieten nicht die übliche Kombination aus Lautstärke- und Ein/Aus-Tasten für die Android-Wiederherstellung. Standardanleitungen, die mit „Lautstärke leiser und Ein/Aus gedrückt halten“ beginnen, gelten daher nicht: Diese Panels verwenden stattdessen das Loader-Protokoll von Rockchip. Wenn dein Panel einen schwarzen Bildschirm zeigt, eine App festhängt oder das Gerät in einer Startschleife steckt, lies zuerst [Ein festhängendes Panel wiederherstellen](/de/hardware/guides/rescue-a-stuck-panel/), bevor du an einzelnen Partitionen arbeitest.
+Sichere ein gerootetes **Tuya TPA10** oder **Electron WF1589T** über dein Netzwerk, ganz ohne USB-Kabel. Verwende diese Befehle auf keinem anderen Panel.
 
-Eine Partitionssicherung liest nur Daten, kann aber groß sein. Sie läuft ohne Moduswechsel über das Netzwerk, benötigt Root und legt jedes Abbild vorübergehend im gemeinsamen Speicher des Panels ab ([Jetzt sichern](#jetzt-sichern)). Prüfe vor dem Start, ob das Panel genug freien Speicher für seine größte Partition hat. Die Wiederherstellung ist aufwendiger, benötigt ein USB-Kabel und einen Laptop und bleibt experimentell, bis eine vollständige Wiederherstellung an einem Ersatzgerät nachgewiesen wurde.
+Für andere Panels enthält diese Seite keine Anleitung zur vollständigen Sicherung. Die [Hinweise zu einzelnen Panels](#per-panel-notes) fassen zusammen, was über das NSPanel Pro, Smatek S9E und Shelly bekannt ist. Wenn dein Panel festhängt, versuche es zuerst mit [Ein festhängendes Panel wiederherstellen](/de/hardware/guides/rescue-a-stuck-panel/).
 
-Der normale Weg im Loader-Modus verwendet das quelloffene, plattformübergreifende `rkdeveloptool`. Die alten Herstellerwerkzeuge (`RKDevTool` und `AndroidTool`) sind grafische Programme nur für Windows; `rkdeveloptool` läuft unter Linux, macOS oder über WSL2 unter Windows. Das Sonoff NSPanel Pro verwendet eigene modellspezifische Werkzeuge, beschrieben unter [Hinweise zu einzelnen Panels](#hinweise-zu-einzelnen-panels).
-
-:::note
-Die folgenden Befehle gelten ausschließlich für die unter [Hinweise zu einzelnen Panels](#hinweise-zu-einzelnen-panels) dokumentierten Partitionslayouts der gerooteten TPA10 und WF1589T. Verwende sie nicht auf einem ZHICAI SMT1019 oder ZX-SMT156 ohne Root, einem Shelly Wall Display oder einem noch nicht untersuchten Generic-Profil. Die Wiederherstellungsschritte wurden nicht an einem absichtlich unbrauchbar gemachten Gerät getestet. Die Maskrom-Wiederherstellung ist nicht dokumentiert, weil noch keine verifizierte modellspezifische Loader-Datei vorliegt.
-:::
-
-<span id="back-up-now"></span>
+<a id="back-up-now"></a>
 
 ## Jetzt sichern
 
-Lies jede Partition direkt über das Netzwerk vom laufenden Panel. Diese Befehle schreiben keine Partitionen und ändern den Startmodus nicht. Prüfe vor dem Start den Root-Zugriff über den dokumentierten Weg mit `su 0` und bestätige, dass du die Adresse des Panels mit [adb](https://developer.android.com/tools/adb) auf TCP-Port 5555 erreichen kannst. Die Firmware oder die Panel-Einstellung **<span lang="en">Keep ADB off</span>** kann Netzwerk-ADB deaktiviert halten. Sind diese Voraussetzungen erfüllt, benötigt die Sicherung kein USB.
+Die Sicherung umfasst nicht die Partition `userdata`, auf der deine Apps, Einstellungen und Dateien liegen.
 
-```bash
-IP=192.168.1.50         # replace with your panel's IP address
-DIR="backup-$(date +%Y%m%d-%H%M%S)"   # a new folder each run; earlier backups are never touched
-mkdir "$DIR" && cd "$DIR" || exit 1
-adb -s "$IP:5555" shell 'su 0 sh -c "for f in /dev/block/by-name/*; do echo \$(basename \$f) \$(readlink -f \$f); done"' > partitions.txt \
-  || { echo "could not list partitions; stop"; exit 1; }
-tr -d '\r' < partitions.txt > inventory.txt
-[ -s inventory.txt ] || { echo "the partition list is empty; stop"; exit 1; }
-while read -r name dev extra; do
-  case "$name" in ''|*[!A-Za-z0-9_.-]*) echo "bad partition name '$name'; stop"; exit 1 ;; esac
-  case "$dev" in /dev/block/by-name/*|'') echo "$name did not resolve to a block device; stop"; exit 1 ;; esac
-  case "$dev" in /dev/block/*) ;; *) echo "$name resolved to '$dev'; stop"; exit 1 ;; esac
-  [ -z "$extra" ] || { echo "unexpected line for $name; stop"; exit 1; }
-done < inventory.txt || exit 1
-while read -r name dev; do
-  echo "backing up $name ($dev)"
-  size=$(adb -s "$IP:5555" shell "su 0 blockdev --getsize64 $dev" </dev/null) \
-    || { echo "could not read the size of $name; stop"; exit 1; }
-  size=$(printf '%s' "$size" | tr -d '\r\n')
-  case "$size" in ''|*[!0-9]*) echo "could not read the size of $name; stop"; exit 1 ;; esac
-  adb -s "$IP:5555" shell "su 0 sh -c 'rm -f /sdcard/$name.img && dd if=$dev of=/sdcard/$name.img bs=1M 2>/dev/null'" </dev/null \
-    || { echo "reading $name failed; stop"; exit 1; }
-  adb -s "$IP:5555" pull "/sdcard/$name.img" "./$name.img.part" </dev/null \
-    || { rm -f "./$name.img.part"; echo "copying $name failed; the panel copy is kept; stop"; exit 1; }
-  [ "$(wc -c < "./$name.img.part" | tr -d ' ')" = "$size" ] \
-    || { rm -f "./$name.img.part"; echo "$name was not $size bytes; the panel copy is kept; stop"; exit 1; }
-  mv "./$name.img.part" "./$name.img" || exit 1
-  adb -s "$IP:5555" shell "rm /sdcard/$name.img" </dev/null \
-    || echo "note: could not delete /sdcard/$name.img on the panel; $name.img here is complete"
-done < inventory.txt || exit 1
-echo "all $(wc -l < inventory.txt | tr -d ' ') partitions backed up and size-checked in $DIR"
-```
+1. [Installiere adb und verbinde dich über das Netzwerk auf TCP-Port 5555 mit dem Panel](/de/hardware/guides/rescue-a-stuck-panel/#option-b-recover-over-adb). Die Firmware oder die Panel-Einstellung **ADB deaktiviert lassen** kann die Verbindung blockieren.
+2. Führe `adb shell su 0 id` aus. Die Ausgabe muss `uid=0` enthalten. Das bedeutet, dass du Root-Zugriff hast. Andernfalls lies die Seite zum [TPA10](/de/hardware/panels/tuya/tpa10/#gaining-adb-and-root-access) oder [WF1589T](/de/hardware/panels/electron/wf1589t/#gaining-adb-and-root-access).
+3. Prüfe, ob das Panel genug freien Speicher für seine größte Partition außer `userdata` hat.
+4. Trage in der ersten Zeile die Adresse deines Panels ein. Führe das Skript dann unter Linux oder macOS in `bash` aus (gib auf einem Mac zuerst `bash` ein). Unter Windows wurde es nicht getestet.
 
-Bewahre den Ordner sicher auf. Sichere dann die ersten 8 MiB der eMMC als zusätzlichen Nachweis des Startlayouts. Dieser rohe Anfang des Flash-Speichers ist **keine** Rockchip-MiniLoader-Datei und darf nicht an `rkdeveloptool db` übergeben werden:
+   ```bash
+   IP=192.168.1.50         # replace with your panel's IP address
+   DIR="backup-$(date +%Y%m%d-%H%M%S)"   # a new folder each run; earlier backups are never touched
+   mkdir "$DIR" && cd "$DIR" || exit 1
+   adb -s "$IP:5555" shell 'su 0 sh -c "for f in /dev/block/by-name/*; do echo \$(basename \$f) \$(readlink -f \$f); done"' > partitions.txt \
+     || { echo "could not list partitions; stop"; exit 1; }
+   # userdata holds /sdcard itself, so it cannot be copied this way
+   tr -d '\r' < partitions.txt | grep -v '^userdata ' > inventory.txt
+   [ -s inventory.txt ] || { echo "the partition list is empty; stop"; exit 1; }
+   while read -r name dev extra; do
+     case "$name" in ''|*[!A-Za-z0-9_.-]*) echo "bad partition name '$name'; stop"; exit 1 ;; esac
+     case "$dev" in /dev/block/by-name/*|'') echo "$name did not resolve to a block device; stop"; exit 1 ;; esac
+     case "$dev" in /dev/block/*) ;; *) echo "$name resolved to '$dev'; stop"; exit 1 ;; esac
+     [ -z "$extra" ] || { echo "unexpected line for $name; stop"; exit 1; }
+   done < inventory.txt || exit 1
+   while read -r name dev; do
+     echo "backing up $name ($dev)"
+     size=$(adb -s "$IP:5555" shell "su 0 blockdev --getsize64 $dev" </dev/null) \
+       || { echo "could not read the size of $name; stop"; exit 1; }
+     size=$(printf '%s' "$size" | tr -d '\r\n')
+     case "$size" in ''|*[!0-9]*) echo "could not read the size of $name; stop"; exit 1 ;; esac
+     adb -s "$IP:5555" shell "su 0 sh -c 'rm -f /sdcard/$name.img && dd if=$dev of=/sdcard/$name.img bs=1M 2>/dev/null'" </dev/null \
+       || { echo "reading $name failed; stop"; exit 1; }
+     adb -s "$IP:5555" pull "/sdcard/$name.img" "./$name.img.part" </dev/null \
+       || { rm -f "./$name.img.part"; echo "copying $name failed; the panel copy is kept; stop"; exit 1; }
+     [ "$(wc -c < "./$name.img.part" | tr -d ' ')" = "$size" ] \
+       || { rm -f "./$name.img.part"; echo "$name was not $size bytes; the panel copy is kept; stop"; exit 1; }
+     mv "./$name.img.part" "./$name.img" || exit 1
+     adb -s "$IP:5555" shell "rm /sdcard/$name.img" </dev/null \
+       || echo "note: could not delete /sdcard/$name.img on the panel; $name.img here is complete"
+   done < inventory.txt || exit 1
+   echo "all $(wc -l < inventory.txt | tr -d ' ') partitions except userdata backed up and size-checked in $DIR"
+   ```
 
-```bash
-DISK=/dev/block/mmcblk2   # mmcblk2 on TPA10; mmcblk1 on WF1589T
-adb -s "$IP:5555" shell "su 0 sh -c 'rm -f /sdcard/idb_head.img && dd if=$DISK of=/sdcard/idb_head.img bs=1M count=8 2>/dev/null'" \
-  && adb -s "$IP:5555" pull /sdcard/idb_head.img ./idb_head.img.part \
-  && [ "$(wc -c < ./idb_head.img.part | tr -d ' ')" = 8388608 ] \
-  && mv ./idb_head.img.part ./idb_head.img \
-  || { rm -f ./idb_head.img.part; echo "eMMC head capture failed; the panel copy, if any, is kept"; false; } \
-  && { adb -s "$IP:5555" shell "rm /sdcard/idb_head.img" \
-       || echo "note: could not delete /sdcard/idb_head.img on the panel; idb_head.img here is complete"; }
-```
+5. Warte auf die letzte Zeile. Sie beginnt mit `all`. Ohne diese Zeile ist die Sicherung unvollständig.
+6. Bewahre den Ordner sicher auf.
 
-:::note
-**Was du gerade gesichert hast.** Jede benannte Partition, jeweils gegen die von `blockdev --getsize64` gemeldete Größe geprüft: den Bootloader (`uboot`, `trust`, `security`), das System (`boot`, `recovery`, `super` und die übrigen Partitionen) und deine Daten (`userdata`, möglicherweise sehr groß). Jeder Durchlauf schreibt in einen neuen datierten Ordner und verändert nie eine frühere Sicherung. Das Skript lehnt eine unvollständige oder nicht aufgelöste Partitionsliste ab und stoppt bei der ersten Partition, die es nicht lesen, kopieren oder auf die richtige Größe prüfen kann. Ein Abbild erhält seinen endgültigen Namen erst, wenn die Größe stimmt. Bei einer fehlgeschlagenen Partition bleibt die Kopie auf dem Panel erhalten; lösche sie daher nach Behebung des Fehlers aus `/sdcard`. Eine Sicherung ist erst vollständig, wenn das Skript seine letzte Zeile ausgibt. Diese Befehle benötigen den verifizierten Weg mit `su 0` auf dem TPA10 oder WF1589T; allein aus der SoC-Familie folgt kein Root-Zugriff. Das NSPanel Pro verwendet [modellspezifische Werkzeuge](#hinweise-zu-einzelnen-panels).
-:::
+Wenn das Skript abbricht, lies die letzte Meldung. Bei einem fehlgeschlagenen Kopiervorgang kann eine `.img`-Datei in `/sdcard` auf dem Panel zurückbleiben. Lösche sie, sobald du das Problem behoben hast.
 
-<span id="stop-unwanted-updates"></span>
+<a id="stop-unwanted-updates"></a>
 
 ## Unerwünschte Updates stoppen
 
-Entscheide anhand der [Hinweise zu Firmware-Sicherheit und Funktionsumfang](/de/hardware/firmware/#firmware-updates-and-capabilities), ob du ein Herstellerupdate aufschieben möchtest. Eine Sicherung allein beweist nicht, dass ein Downgrade möglich ist oder sich der Zugriff wiederherstellen lässt. Wenn du automatische Updates auf einem **WF1589T** pausieren möchtest, deaktiviert dies dessen Updater; `pm enable` aktiviert ihn wieder:
+Wenn du Updates pausierst, entgehen dir auch die darin enthaltenen Sicherheitskorrekturen. [Wäge sie gegen die Zugriffsmöglichkeiten ab, die du verlieren könntest](/de/hardware/firmware/#firmware-updates-and-capabilities). Eine Sicherung allein beweist nicht, dass ein Downgrade möglich ist oder sich der Zugriff wiederherstellen lässt.
+
+Um Updates auf einem **WF1589T** zu pausieren, [installiere zuerst adb und verbinde dich mit dem Panel](/de/hardware/guides/rescue-a-stuck-panel/#option-b-recover-over-adb). Deaktiviere dann den Updater.
 
 ```bash
-adb -s $IP:5555 shell 'pm disable-user --user 0 com.elclcd.otaupdater'   # WF1589T
+IP=192.168.1.50         # replace with your panel's IP address
+adb -s "$IP:5555" shell 'pm disable-user --user 0 com.elclcd.otaupdater'   # WF1589T
 ```
 
-:::note
-Die Updater-App unterscheidet sich je nach Panel. Das **WF1589T** verwendet `com.elclcd.otaupdater`; das **TPA10** hat keinen eigenen Updater, achte daher auf Tuya-Updates. Siehe [Hinweise zu einzelnen Panels](#hinweise-zu-einzelnen-panels).
-:::
-
-<span id="if-you-ever-need-to-restore"></span>
-
-## Falls du wiederherstellen musst
-
-Eine Wiederherstellung schreibt auf das Panel und benötigt daher anders als eine Sicherung ein **USB-Kabel zu einem Computer** und das Programm `rkdeveloptool`. Bring einen Laptop zum Panel; möglicherweise musst du das Panel von der Wand nehmen, um den USB-Anschluss zu erreichen. Die einmalige Einrichtung steht unter [rkdeveloptool einrichten](#rkdeveloptool-einrichten). Prüfe das Panel-Modell, die Sicherung und ob Android noch mit funktionierender Netzwerk-ADB-Verbindung startet.
-
-1. **Welches Panel?** Verwende für ein NSPanel Pro 86P oder 120P die [modellspezifischen Werkzeuge](#hinweise-zu-einzelnen-panels); `rkdeveloptool` ist dort nicht der richtige Weg. Fahre bei einem TPA10 oder WF1589T fort.
-2. **Hast du eine verifizierte Sicherung**, bei der die Größe jeder Datei mit `blockdev --getsize64` verglichen wurde? Falls nicht, stoppe und erstelle zuerst eine. Befolge die rein lesenden Sicherungsschritte oben.
-3. **Startet Android noch?** Falls ja und eine Verbindung über Netzwerk-ADB möglich ist, verwende den unten beschriebenen unterstützten Weg im Loader-Modus: `adb reboot loader`, `Loader` mit `rkdeveloptool ld` bestätigen, mit `wlx` nach Partitionsnamen wiederherstellen und dann mit `rd` neu starten.
-4. **Wenn Android nicht startet**, stoppe. Der hardwareseitige Einstieg in Maskrom wurde beim TPA10 und WF1589T nicht verifiziert; dieser Leitfaden beschreibt daher keine Einstiegsprozedur. Ein Gerät, das bereits in Maskrom ist, erscheint bei `rkdeveloptool ld`. Schreiben aus Maskrom benötigt aber einen verifizierten, zum Modell und Speicher passenden MiniLoader. Für keines der hier dokumentierten Panels liegt ein solcher vor. Nutze Maskrom nur zur Beobachtung: Führe `ld` aus, um den Modus zu bestätigen, und führe weder `db`, `wl`, `wlx`, `gpt`, `ul` noch `ef` aus. Ein Schreibverfahren aus Maskrom liegt außerhalb dieses Leitfadens, selbst mit einem an einem Ersatzgerät erprobten Loader.
-
-**Android startet, und eine Verbindung über Netzwerk-ADB ist möglich.** Wechsle über diese Verbindung in den Loader-Modus und schreibe die Partition dann über USB zurück.
+Um den Updater wieder zu aktivieren, setze `IP` erneut, falls du ein neues Terminalfenster geöffnet hast. Führe dann diesen Befehl aus.
 
 ```bash
-adb -s "$IP:5555" reboot loader     # software entry — no buttons
-rkdeveloptool ld                     # expect exactly one line: <id>  Loader
+adb -s "$IP:5555" shell 'pm enable com.elclcd.otaupdater'   # WF1589T
 ```
 
-Stoppe hier, es sei denn, `ld` führt genau ein Gerät auf, dieses Gerät ist das betreffende Panel und sein Modus ist `Loader`. Bestätige außerdem den Partitionsnamen und dass das Abbild die eigene verifizierte Sicherung genau dieser Partition auf genau diesem Panel ist. Erst dann darfst du es schreiben und neu starten:
+Das **TPA10** erhält Updates über `com.smartos.xinch.hardware` und `com.smartos.xinch.setting`. Beide steuern auch andere Panel-Funktionen, darunter die physischen Tasten. Lass beide aktiviert, es sei denn, adb funktioniert zuverlässig und du hast [einen Ersatz für die Tasten](/de/hardware/panels/tuya/tpa10/#gaining-adb-and-root-access). Sonst kannst du dich aussperren.
 
-```bash
-if rkdeveloptool wlx boot boot.img; then   # restore a partition by name
-  rkdeveloptool rd                          # reboot only after a successful write
-else
-  echo "the write failed; the panel stays in Loader mode: do not reboot it, retry with the same image"
-  false
-fi
-```
+Wähle auf einem **NSPanel Pro 86P oder 120P** mit `4.0.12` am Panel **Einstellungen → Info → Firmware-Updates blockieren**.
 
-**Das Panel startet nicht.** Stoppe hier. Wie sich ein TPA10 oder WF1589T in Maskrom versetzen lässt, wurde nicht verifiziert. Ist ein Panel bereits in Maskrom, führt `rkdeveloptool ld` es auf. Schreiben aus Maskrom benötigt jedoch zuerst einen gültigen, zum Modell und Speicher passenden MiniLoader; eine solche Datei wurde für diese Panels noch nicht beschafft und in einem Wiederherstellungstest geprüft:
+Diese Website enthält keine Anleitung zum Pausieren von Updates auf dem NSPanel Pro Gen2 86, Smatek S9E oder Shelly Wall Display.
 
-```bash
-# only for a device already in Maskrom; observation only:
-rkdeveloptool ld                     # expect: <id>  Maskrom
-# Do not run `db`, `wl`, `wlx`, `gpt`, `ul` or `ef` without a verified MiniLoader and recovery plan.
-```
+<a id="if-you-ever-need-to-restore"></a>
+
+## Falls du eine Partition wiederherstellen musst
+
+Diese Schritte gelten nur für ein TPA10 oder WF1589T. Du benötigst einen Laptop und ein USB-Kabel.
 
 :::danger
-Das bei der Sicherung erfasste rohe `idb_head.img` ist kein Ersatz für einen Rockchip MiniLoader. Benenne es nicht in `loader.bin` um und übergib es nicht an `rkdeveloptool db`. Solange kein Loader extrahiert oder beschafft, seine Echtheit geprüft und er an einem Ersatzgerät erprobt wurde, ist nur der oben beschriebene Wiederherstellungsweg im per Software aufgerufenen Loader-Modus dokumentiert.
+Die Wiederherstellung ist experimentell. Bisher hat niemand eine vollständige Wiederherstellung an einem Ersatzgerät nachgewiesen. Probiere sie nach Möglichkeit zuerst an einem Ersatzgerät aus. Schreibe niemals `uboot`, `trust`, einen Loader oder eine Partitionstabelle, auch nicht aus deiner eigenen Sicherung.
 :::
 
-<span id="reference"></span>
+1. Prüfe, ob du eine vollständige Sicherung von genau diesem Panel hast. Falls nicht, [erstelle eine Sicherung](#back-up-now), sofern Android noch startet. Andernfalls brich hier ab.
+2. [Richte rkdeveloptool auf dem Laptop ein](#setting-up-rkdeveloptool).
+3. Versetze das Panel in den Loader-Modus.
+   - **Android startet und Netzwerk-ADB funktioniert:** Führe diesen Befehl aus. Setze in einem neuen Terminalfenster zuerst `IP` auf die Adresse des Panels.
+
+     ```bash
+     adb -s "$IP:5555" reboot loader     # software entry — no buttons
+     ```
+
+   - **Ein TPA10 startet nicht oder Netzwerk-ADB funktioniert nicht:** Nimm das Panel von der Wandbasis ab. Halte die **physische Taste unten rechts** gedrückt, während du **nur die Stromversorgung über USB-C anschließt**. Drücke nicht auf die versenkte Taste in der kleinen Öffnung. Liefert der USB-Anschluss zu wenig Strom, kann das Gerät stattdessen mit leerem Bildschirm im Maskrom-Modus starten.
+   - **Ein WF1589T startet nicht oder Netzwerk-ADB funktioniert nicht:** Brich hier ab. Mit dieser Anleitung kannst du es in diesem Fall nicht in den Loader-Modus versetzen.
+
+4. Verbinde das Panel per USB mit dem Laptop und prüfe den Modus.
+
+   ```bash
+   rkdeveloptool ld                     # expect exactly one line: <id>  Loader
+   ```
+
+   Fahre nur fort, wenn ausschließlich dieses Panel im Modus `Loader` aufgeführt ist. Wenn `Maskrom` angezeigt wird, führe weder `db`, `wl`, `wlx`, `gpt`, `ul` noch `ef` aus. Zum Schreiben in diesem Modus benötigst du eine Loader-Datei. Für diese Panels wurde bisher keine solche Datei gefunden und getestet.
+
+5. Lies die [Hinweise](#per-panel-notes) zu deinem Panel. Prüfe den Partitionsnamen und vergewissere dich, dass das Abbild aus der Sicherung genau dieser Partition auf genau diesem Panel stammt.
+
+   Dieses Beispiel stellt `boot` wieder her. Führe es im Sicherungsordner aus.
+
+   ```bash
+   if rkdeveloptool wlx boot boot.img; then   # restore a partition by name
+     rkdeveloptool rd                          # reboot only after a successful write
+   else
+     echo "the write failed; the panel stays in Loader mode: do not reboot it, retry with the same image"
+     false
+   fi
+   ```
+
+   Wenn der Schreibvorgang fehlschlägt, starte das Panel nicht neu. Schreibe immer mit `wlx` nach Partitionsnamen. Verwende `wl` nicht zum Schreiben auf den gesamten Datenträger, da Daten dabei an der falschen Stelle landen können.
+
+<a id="reference"></a>
 
 ## Referenz
 
-Alles Folgende dient als Hintergrund und zum Nachschlagen; für eine Sicherung benötigst du es nicht.
-
-<span id="setting-up-rkdeveloptool"></span>
+<a id="setting-up-rkdeveloptool"></a>
 
 ### rkdeveloptool einrichten
 
-Nur für die [Wiederherstellung](#falls-du-wiederherstellen-musst) erforderlich. `rkdeveloptool` ist der quelloffene Ersatz für die alten, nur unter Windows laufenden Rockchip-Werkzeuge. Es kommuniziert über USB mithilfe von [libusb](https://libusb.info) mit dem Panel und läuft daher auf deinem vorhandenen Laptop:
+1. Bereite deinen Computer vor.
+   - **macOS:** Führe `brew install automake autoconf pkgconf libusb` aus.
+   - **Linux (Debian oder Ubuntu):** Führe `sudo apt install git build-essential autoconf automake pkg-config libusb-1.0-0-dev` aus.
+   - **Windows:** Installiere [WSL2](https://learn.microsoft.com/windows/wsl/about) und [`usbipd-win`](https://github.com/dorssel/usbipd-win). Reiche die USB-Verbindung des Panels mit `usbipd bind` und anschließend `usbipd attach --wsl` an Linux durch. Führe in WSL2 den obigen Linux-Befehl aus.
+2. Kompiliere das Werkzeug.
 
-| Dein Computer  | Funktioniert?                                                  | Vorgehen                                                                                                                                                                                     |
-| -------------- | -------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| macOS          | Ja                                                             | `brew install automake autoconf libusb`, dann wie unten bauen                                                                                                                                |
-| Windows        | Ja, über [WSL2](https://learn.microsoft.com/windows/wsl/about) | [`usbipd-win`](https://github.com/dorssel/usbipd-win) installieren, dann mit `usbipd bind` und `usbipd attach --wsl` das USB-Gerät an Linux übergeben und wie unten innerhalb von WSL2 bauen |
-| Linux          | Ja, nativ                                                      | Wie unten bauen; die udev-Regel `99-rk-rockusb.rules` gewährt USB-Zugriff                                                                                                                    |
-| Windows, nativ | Nur alte Werkzeuge                                             | Die alte grafische Oberfläche `RKDevTool.exe` und ein spezieller Treiber. Vermeide diesen Weg und verwende stattdessen WSL2                                                                  |
+   ```bash
+   git clone https://github.com/rockchip-linux/rkdeveloptool && cd rkdeveloptool
+   autoreconf -i && ./configure && make
+   sudo cp rkdeveloptool /usr/local/bin/
+   sudo cp 99-rk-rockusb.rules /etc/udev/rules.d/ && sudo udevadm control --reload   # Linux/WSL2 only
+   ```
 
-Baue es auf jeder Plattform mit denselben Befehlen:
-
-```bash
-git clone https://github.com/rockchip-linux/rkdeveloptool && cd rkdeveloptool
-autoreconf -i && ./configure && make
-sudo cp rkdeveloptool /usr/local/bin/
-sudo cp 99-rk-rockusb.rules /etc/udev/rules.d/ && sudo udevadm control --reload   # Linux/WSL2 only
-```
-
-<span id="docker-on-a-linux-host"></span>
-
-#### Docker auf einem Linux-Host
-
-Auf einem Linux-Host kannst du es aus einem Container ausführen, statt es selbst zu bauen:
-
-```dockerfile
-# Dockerfile
-FROM debian:stable-slim
-RUN apt-get update && apt-get install -y --no-install-recommends \
-      build-essential autoconf automake pkg-config libusb-1.0-0-dev git ca-certificates \
- && git clone https://github.com/rockchip-linux/rkdeveloptool /src \
- && cd /src && autoreconf -i && ./configure && make && cp rkdeveloptool /usr/local/bin/ \
- && apt-get purge -y build-essential git && apt-get autoremove -y && rm -rf /var/lib/apt/lists/* /src
-ENTRYPOINT ["rkdeveloptool"]
-```
-
-```bash
-docker build -t rkdeveloptool .
-docker run --rm -it --privileged -v /dev/bus/usb:/dev/bus/usb rkdeveloptool ld
-```
-
-Docker Desktop unter macOS und Windows hat keinen USB-Zugriff, weil es in einer virtuellen Maschine läuft. Der Container-Weg gilt daher nur für Linux.
-
-:::note
-Mit einer funktionierenden Netzwerk-ADB-Verbindung auf TCP-Port 5555 kannst du ein gerootetes Panel ohne USB sichern und in den Loader-Modus versetzen. Die Schritte mit `rkdeveloptool` benötigen USB und einen Laptop am Panel.
-:::
-
-<span id="rkdeveloptool-commands"></span>
-
-### rkdeveloptool-Befehle
-
-Aus der Hilfe des Werkzeugs selbst; führe `rkdeveloptool -h` aus, um deine Version zu prüfen:
-
-| Befehl                             | Zweck                                                                                                             |
-| ---------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
-| `ld`                               | Verbundene Geräte auflisten und anzeigen, ob sie im Modus `Loader` oder `Maskrom` sind                            |
-| `rfi` / `rid` / `rcb`              | Flash-Informationen, Flash-ID und Kapazität lesen                                                                 |
-| `ppt`                              | Partitionstabelle ausgeben (Namen, Start-[LBA](https://en.wikipedia.org/wiki/Logical_block_addressing) und Größe) |
-| `rl <BeginSec> <SectorLen> <File>` | Einen LBA-Bereich in eine Datei **lesen** (Sicherung auf dem Computer)                                            |
-| `wl <BeginSec> <File>`             | Eine Datei an eine rohe LBA schreiben (für Fortgeschrittene)                                                      |
-| `wlx <PartitionName> <File>`       | Eine Datei in eine benannte Partition **schreiben** (Wiederherstellung, die sicherere Wahl)                       |
-| `db <Loader>`                      | Einen Loader auf ein **Maskrom**-Gerät laden                                                                      |
-| `ul <Loader>`                      | Den Loader im Flash-Speicher aktualisieren                                                                        |
-| `gpt <table>`                      | Eine [GPT](https://en.wikipedia.org/wiki/GUID_Partition_Table)-Partitionstabelle schreiben                        |
-| `ef`                               | Flash-Speicher löschen                                                                                            |
-| `rd [subcode]`                     | Gerät zurücksetzen (neu starten)                                                                                  |
-
-<span id="why-these-panels-need-special-steps"></span>
-
-### Warum diese Panels besondere Schritte benötigen
-
-TPA10 und WF1589T verwenden [Rockchip](https://en.wikipedia.org/wiki/Rockchip)-SoCs (rk3566 und rk3576) und starten von [eMMC](https://en.wikipedia.org/wiki/MultiMediaCard#eMMC). Das gilt nicht für jedes unterstützte Panel. Bei diesen beiden Modellen scheitern die üblichen Android-Ratschläge aus folgenden Gründen:
-
-- **Es gibt keine Tasten.** Anleitungen wie „Lautstärke leiser und Ein/Aus für [fastboot](https://en.wikipedia.org/wiki/Fastboot) oder die Wiederherstellung gedrückt halten“ können nicht gelten.
-- **Es ist kein fastboot.** Rockchip verwendet sein eigenes USB-Protokoll _rockusb_ mit zwei [Flash-Modi](https://wiki.radxa.com/Rock5/install/rockchip-flash-tools):
-  - **Loader**, per Software mit `adb reboot loader` ohne Tasten aufgerufen. Normale Wiederherstellungen verwenden diesen Modus.
-  - **Maskrom**, ein Rettungsmodus im ROM des Chips, der auch mit gelöschtem Bootloader läuft. Er startet ohne eingerichteten RAM, deshalb ist vor dem Partitionszugriff ein gültiger modellspezifischer MiniLoader erforderlich. Der rohe eMMC-Anfang ist dieser Loader nicht; dieser Leitfaden enthält kein Schreibverfahren aus Maskrom.
-
-So hängen die Modi zusammen:
-
-- **Android läuft.** Mit Root und einer funktionierenden Netzwerk-ADB-Verbindung kannst du Partitionen ohne Moduswechsel rein lesend sichern. Über diese Verbindung versetzt `adb reboot loader` das Panel in den Loader-Modus.
-- **Loader-Modus.** `rkdeveloptool ld` meldet `Loader`. `wlx` stellt eine benannte Partition wieder her, und `rkdeveloptool rd` kehrt zu Android zurück.
-- **Maskrom-Modus.** Nur per Hardware aufrufbar: Die Öffnung am TPA10 ist lediglich ein möglicher Zugang, und der Testpunkt des WF1589T wurde noch nicht gefunden. `ld` meldet den Modus und schreibt nichts. Jeder Schreibvorgang (`db`, `wl`, `wlx`, `gpt`, `ul`, `ef`) benötigt einen verifizierten modellspezifischen MiniLoader, der noch nicht beschafft wurde; deshalb ist er hier nicht dokumentiert.
-
-**Loader ist der einzige Modus, aus dem dieser Leitfaden wiederherstellen kann.** Der dokumentierte Einstieg per Software setzt voraus, dass Android startet und eine Netzwerk-ADB-Verbindung funktioniert. Erstelle eine Sicherung, solange das Panel läuft und du noch Zugriff hast. Für die Maskrom-Wiederherstellung fehlt weiterhin eine verifizierte Loader-Datei.
-
-<span id="per-panel-notes"></span>
+<a id="per-panel-notes"></a>
 
 ### Hinweise zu einzelnen Panels
 
-Die Partitionstabellen wurden von laufenden Geräten gelesen.
+**Tuya TPA10** (rk3566, Android 11, 7,28 GB eMMC `mmcblk2`)
 
-**Tuya TPA10** (rk3566, Android 11, 7.28 GB eMMC `mmcblk2`). Root mit `su 0`. USB-C-Anschluss. Partitionen: `security uboot trust misc dtbo vbmeta boot recovery backup cache metadata logo frp upgrade super userdata`. Wenn ADB nicht verfügbar ist, halte die **physische Taste unten rechts** gedrückt, während du das von der Wandbasis abgenommene Panel **ausschließlich über USB-C mit Strom versorgst**. So startet der Rockchip-Loader-Modus für `rkdeveloptool`. Liefert der USB-Anschluss zu wenig Strom, kann das Gerät mit leerem Bildschirm in Maskrom wechseln. Verlass dich nicht auf die versenkte Öffnung. Hältst du die **physische Taste unten rechts** beim Einschalten über die **Wandbasis** gedrückt, startet Android Recovery. Von dort führt `adb reboot fastboot` zu Fastboot. Lösche niemals `vendor_storage`, das `tuya.uuid`, `tuya.key`, `tuya.fwkey` und `tuya.cmiit` enthält. Flashe keine zueinander oder zur Hardware unpassenden Sätze aus `boot`, `dtbo` und `vbmeta` zwischen verschiedenen TPA10-Hardwarerevisionen wie M2E und M3.
+- Um Android Recovery zu starten, halte die **physische Taste unten rechts** beim Einschalten über die **Wandbasis** gedrückt.
+- Lösche niemals `vendor_storage`. Darin liegen `tuya.uuid`, `tuya.key`, `tuya.fwkey` und `tuya.cmiit`.
+- Kombiniere niemals Abbilder von `boot`, `dtbo` und `vbmeta` aus verschiedenen Hardwarerevisionen wie M2E und M3.
 
-**Smatek S9E** (rk3566, Android 11). Netzwerk-ADB auf TCP-Port 5555 ist sowohl unter `S9_Android_1.0.2` als auch unter `S9_Android_1.1.0` beim Start aktiv. Teste deshalb zuerst `adb connect <ip>:5555`, bevor du eine Wiederherstellung über USB versuchst. U-Boot `1.0.2` löst mit `smatekrepair`/`user_reboot_count` nach fünf unterbrochenen Startvorgängen die Wiederherstellung aus. **U-Boot `1.1.0` entfernt `smatekrepair`**. Unter `1.1.0` schreibt `/system/bin/storage_detection.sh` den Befehl `--wipe_data` nach `/cache/recovery/command` und startet in den Wiederherstellungsmodus, wenn der freie Speicher auf `/data` unter 100 MB bleibt und der Start nicht innerhalb von 180 s abgeschlossen wird. Halte ausreichend Speicher frei. Trenne das Gerät vom Stromnetz, bevor du USB-OTG anschließt. Lösche niemals `vendor_storage` (enthält den Relaiszustand `ralaysave`), `security`, `trust` oder `baseparameter`.
+**Electron WF1589T** (rk3576, Android 14, 58,24 GB eMMC `mmcblk1`)
 
-**Shelly Wall Display V2** (`Jenna` X2i, `Cally` X1i, `Blake` XL, `Maverick`, `Dayna`; Rockchip PX30/RK3326-S/RK3566, Android 11). Shelly veröffentlicht keine offiziellen vollständigen Rockchip-Wiederherstellungsimages. U-Boot für X2i/V2 enthält den Wiederherstellungsauslöser `smatekrepair` nach fünf Stromunterbrechungen nicht. **Fehler beim Auslesen ab 32 MiB:** Beim Auslesen über USB im Rockchip-Loader-Modus liefert das X2i (`Jenna`) für jeden Sektor ab der absoluten LBA `65536` (`32.0 MiB`) unbemerkt `0xCC`-Fülldaten und meldet dennoch den Exit-Code 0. Dadurch bricht das Abbild von `boot` (ab LBA `51200`) nach 7 MiB ab und die Abbilder von `recovery`, `super`, `stback` und `userdata` sind beschädigt. Prüfe immer die Formatkennungen (Magic Bytes) und die Datenstruktur. Der Exit-Status allein reicht nicht. Übertrage niemals `security` oder `trust` von einem Gerät auf ein anderes.
+- Der Maskrom-Testpunkt wurde noch nicht gefunden.
 
-**Electron WF1589T** (rk3576, Android 14, 58.24 GB eMMC `mmcblk1`). Root mit `su 0`. Updater `com.elclcd.otaupdater`. Maskrom-Testpunkt noch nicht gefunden. Partitionen: `security uboot trust misc dtbo vbmeta boot recovery backup cache metadata frp baseparameter updatekey super userdata`.
+**Smatek S9E** (rk3566, Android 11)
 
-**Sonoff NSPanel Pro 86P** (PX30), **120P** (rk3326-S) und **Gen2 86** (RK3326-S, Android 11). Verwende seakys etablierte Werkzeuge statt `rkdeveloptool`: [nspanel_pro_roottool_apk](https://github.com/seaky/nspanel_pro_roottool_apk) und [nspanel_pro_tools_apk](https://github.com/seaky/nspanel_pro_tools_apk), das eine Firmware-Wiederherstellung enthält. Die folgenden Angaben stammen aus der Firmwareanalyse und seakys Issue-Diskussionen.
+- Probiere `adb connect <ip>:5555` aus, bevor du USB anschließt. Netzwerk-ADB ist sowohl unter `S9_Android_1.0.2` als auch unter `S9_Android_1.1.0` beim Start aktiv.
+- Unter `1.0.2` öffnen fünf unterbrochene Startvorgänge den Wiederherstellungsmodus. Unter `1.1.0` entfällt diese Funktion.
+- Halte unter `1.1.0` mehr als 100 MB auf `/data` frei. Bei weniger freiem Speicher löscht das Panel `/data`, wenn es den Start nicht innerhalb von 180 Sekunden abschließt.
+- Trenne das Gerät vom Stromnetz, bevor du USB anschließt.
+- Lösche niemals `vendor_storage`, `security`, `trust` oder `baseparameter`. In `vendor_storage` liegt der gespeicherte Relaiszustand.
 
-- **Identitäts- und Kalibrierungspartitionen niemals löschen.** Lass `STSN`, `keypart`, `smatek`, `security`, `trust`, `misc` sowie Rockchips `vendor_storage` (`/dev/vendor_storage`) intakt. In `vendor_storage` enthält Platz **7** die Lizenzzeichenfolge (Einträge 4 und 5 sind die beiden MAC-Adressen), Platz **8** die Produkt-ID (`SN-RKPX30-NSP-01`), Platz **11** den beim Einschalten wiederherzustellenden Relaiszustand der zweiten Generation und Platz **15** den `smatekrepair`-Zähler für fünf Startvorgänge. Wird `vendor_storage` gelöscht, startet das Panel mit einem chinesischen Werks-QR-Bildschirm. Lies Partitionen nie über die Standardausgabe von `adb shell dd` aus. Das Pseudoterminal wandelt `\n` in `\r\n` um und beschädigt das Abbild. Schreibe mit `dd` immer in eine Datei und übertrage sie mit `adb pull`. Flashe niemals `.gbl`-Dateien für EFR32MG21 der ersten Generation auf ein EFR32MG24-Funkmodul der zweiten Generation. ([roottool-Issue 1](https://github.com/seaky/nspanel_pro_roottool_apk/issues/1))
-- **OTA-Updates über das lokale Netzwerk mit `uncrypt` bei montiertem Panel.** Da `/data` unverschlüsselt ist, können gerootete Panels Original-OTA-ZIP-Dateien ohne USB über Netzwerk-ADB einspielen. Führe `uncrypt /data/local/tmp/update.zip /cache/recovery/block.map` aus, schreibe `--update_package=@/cache/recovery/block.map` nach `/cache/recovery/command` und führe `reboot recovery` aus. Dabei bleiben `/data`, ADB und Panel Assistant beim Wechsel von `3.x` über `4.0.12` zu `4.9.x` erhalten. Siehe [Firmware-Anleitung zum NSPanel Pro](/de/hardware/firmware/nspanel-pro/#flashing-a-panel-hardware-verified-through-440).
-- **Vom QR-Bildschirm ohne erneutes Flashen wiederherstellen:** Installiere einen Launcher per adb, verbinde dich mit dem WLAN, öffne die eWeLink-Panel-App erneut und tippe einige Male auf **<span lang="en">Activate</span>**. Die Lizenz wird online neu bereitgestellt, und das Panel wird wieder funktionsfähig. ([roottool-Issue 9](https://github.com/seaky/nspanel_pro_roottool_apk/issues/9))
-- **Fünfmal aus- und einschalten** (fünfmal beim Sonoff-Startlogo ausschalten) setzt das Panel auf die Firmware in seiner _Wiederherstellungspartition_ zurück. Das ist oft die Version, mit der es ausgeliefert wurde. Beispielsweise kehrt ein Gerät mit 2.3 zu 1.7 zurück, weil OTA-Upgrades nicht in die Wiederherstellungspartition geschrieben werden. ([roottool-Issues 1](https://github.com/seaky/nspanel_pro_roottool_apk/issues/1) und [8](https://github.com/seaky/nspanel_pro_roottool_apk/issues/8))
-- **Kein Downgrade** (eine Android-OTA-Beschränkung). **Entwicklermodus und Root sind dauerhaft** und überstehen einen Werksreset; bei eWeLink registrierte gerootete Geräte verlieren außerdem dauerhaft einige Cloud-Funktionen. ([roottool-Issue 1](https://github.com/seaky/nspanel_pro_roottool_apk/issues/1))
-- **Anzeichen einer defekten eMMC:** eine Startschleife, bei der die Hintergrundbeleuchtung an- und wieder ausgeht und die Wiederherstellung nicht reagiert, oder ein Verifizierungsfehler beim Flashen einer bekanntermaßen intakten Datei. Beides deutet auf einen eMMC-Defekt (oder ein gelöschtes Systemzertifikat) hin und lässt sich in der Regel nicht beheben. ([roottool-Issues 8](https://github.com/seaky/nspanel_pro_roottool_apk/issues/8) und [12](https://github.com/seaky/nspanel_pro_roottool_apk/issues/12))
-- Ein vollständiges erneutes Flashen eines Rohabbilds verwendet **RKDumper und Rockchip AndroidTool** über USB im Maskrom-Modus; beim PX30 muss der USB-Treiber angepasst werden. Im Wiederherstellungsmodus identifiziert adb das Panel als `product/model/device = px30_evb`, angezeigt als `rockchipplatform … recovery`. ([roottool-Issue 2](https://github.com/seaky/nspanel_pro_roottool_apk/issues/2), [tools-Issue 87](https://github.com/seaky/nspanel_pro_tools_apk/issues/87))
-- **Wiederherstellungsschleife auf einem NSPanel Pro 86 PW.** Ein Besitzer berichtete von einer Schleife nach einem offenbar automatischen Update. Das Panel wurde über USB in `adb devices -l` als `recovery` angezeigt. Laut seinem Bericht ließ sich die Schleife durch `adb reboot sideload` und anschließend `adb sideload nspanel-pro-tools-2.1.0-release.apk` beenden. Ob die Wiederherstellung das APK installierte, ist unklar. ([Wiederherstellungsbericht des Besitzers](https://github.com/seaky/nspanel_pro_tools_apk/issues/87#issuecomment-2049107356))
-- **Verwende Firmware für das exakte Modell.** Ein Besitzer berichtete, dass ein 120P-Update die Prüfung auf seinem NSPanel Pro bestand, bei dem es sich offenbar um ein 86P handelte. Die Wiederherstellung machte das Update während der Installation rückgängig. Seaky warnt außerdem, dass ein Sonoff-Update möglicherweise nicht installiert wird oder eine andere T6E-Variante danach nicht mehr startet. ([Bericht zum Rückgängigmachen des 120P-Updates](https://github.com/seaky/nspanel_pro_roottool_apk/issues/1#issuecomment-3049855048), [T6E-Firmware-Diskussion](https://github.com/seaky/nspanel_pro_tools_apk/discussions/92#discussioncomment-9375643))
+**Shelly Wall Display V2** (X2i, X1i, XL, U1 und D1, Android 11)
 
-<span id="safety-notes"></span>
+- Shelly veröffentlicht keine vollständigen Wiederherstellungsabbilder. Beim X2i öffnet fünfmaliges Aus- und Einschalten den Wiederherstellungsmodus nicht.
+- Verlass dich nicht auf eine Sicherung, die du beim X2i über USB im Loader-Modus ausgelesen hast. Nach den ersten 32 MiB erhältst du nur noch Fülldaten, ohne Fehlermeldung.
+- Schreibe niemals `security` oder `trust` von einem anderen Panel auf dieses Gerät.
 
-### Sicherheitshinweise
+**Sonoff NSPanel Pro 86P** (PX30), **120P** (rk3326-S) und **Gen2 86** (RK3326-S, Android 11)
 
-- Stelle nach Partitions**namen** (`wlx`) statt nach rohen Sektoren wieder her, um manuelle Offset-Fehler zu vermeiden. Bestätige vor dem Schreiben den exakten Partitionsnamen, das Abbild und das Panel-Modell.
-- Vermeide rohe Schreibvorgänge auf den gesamten Datenträger (`wl` bei Sektor 0). Dabei greift eine rockusb-Besonderheit mit einem Offset von `0x2000` Sektoren; bleibe bei partitionsweisem `wlx` und `rl`.
-- Schreibe weder `uboot`, `trust`, einen Loader noch eine Partitionstabelle ohne eine verifizierte Sicherung, einen auf Echtheit geprüften modellspezifischen MiniLoader und einen bereits an einem Ersatzgerät erprobten Wiederherstellungsplan.
-- Probe nach Möglichkeit eine Wiederherstellung an einem Ersatzgerät, bevor du sie an einem in der Wand eingebauten Panel durchführst.
+Verwende `rkdeveloptool` nicht. Auf einem 86P oder 120P, das noch Android startet, installiert seakys [nspanel_pro_roottool_apk](https://github.com/seaky/nspanel_pro_roottool_apk) offizielle Sonoff-Updates. Der Einsatz zur Wiederherstellung einer Sicherung oder auf dem Gen2 86 ist nicht dokumentiert.
 
-<span id="open-gaps"></span>
-
-### Offene Punkte
-
-Hilfe wird benötigt bei:
-
-- Bestätigen des **Maskrom-Einstiegs** für jedes Panel: ob die Öffnung am TPA10 Reset oder Maskrom auslöst und wo sich der Testpunkt des WF1589T befindet.
-- Dokumentieren, wie sich die **Loader-Datei** für jedes Panel beschaffen oder extrahieren lässt; sie ist die eine Voraussetzung für eine Rettung über Maskrom.
-- Einem vollständigen **Test mit absichtlichem Unbrauchbarmachen und Wiederherstellung** an einem Ersatzgerät zur Prüfung der Wiederherstellungsschritte.
+- **Update über das Netzwerk:** Folge auf einem gerooteten Panel der Anleitung [Ein Panel flashen](/de/hardware/firmware/nspanel-pro/#flashing-a-panel-hardware-verified-through-440). Sie wurde auf einem 120P bis einschließlich `4.4.0` getestet. Probiere einen neueren Build zuerst auf einem einzelnen Panel aus, das du wiederherstellen kannst.
+- **Verwende Firmware für das exakte Modell.** Bei einem Besitzer bestand ein 120P-Update die Prüfung auf einem Gerät, das offenbar ein 86P war. Anschließend [wurde das Update rückgängig gemacht](https://github.com/seaky/nspanel_pro_roottool_apk/issues/1#issuecomment-3049855048). Seaky warnt, dass die Installation eines Sonoff-Updates fehlschlagen oder eine [andere T6E-Variante](https://github.com/seaky/nspanel_pro_tools_apk/discussions/92#discussioncomment-9375643) danach nicht mehr starten kann.
+- **Führe von 3.5.0 oder neuer kein Downgrade auf eine Version unter 3.0.0 durch.** Seaky [warnt ausdrücklich davor](https://github.com/seaky/nspanel_pro_tools_apk/discussions/134#discussioncomment-10681514). Verlass dich nicht darauf, dass das Panel ein älteres Paket ablehnt.
+- **Lösche niemals** `STSN`, `keypart`, `smatek`, `security`, `trust`, `misc` oder `vendor_storage`. Sie enthalten Identitäts- und Kalibrierungsdaten. Wenn du `vendor_storage` löschst, bleibt das Panel [auf einem chinesischen Werksbildschirm mit QR-Code hängen](https://github.com/seaky/nspanel_pro_roottool_apk/issues/1).
+- **Flashe niemals eine `.gbl`-Datei für den EFR32MG21 der ersten Generation** auf ein EFR32MG24-Funkmodul der zweiten Generation.
+- **Eine Partition kopieren:** Schreibe mit `dd` in eine Datei auf dem Panel und übertrage sie dann mit `adb pull`. Wenn du die Ausgabe von `dd` direkt über `adb shell` überträgst, wird das Abbild beschädigt.
+- **Entwicklermodus und Root bleiben dauerhaft erhalten**, auch nach dem Zurücksetzen auf die Werkseinstellungen. Bei eWeLink registrierte gerootete Panels [verlieren außerdem dauerhaft einige Cloud-Funktionen](https://github.com/seaky/nspanel_pro_roottool_apk/issues/1).
+- **Das Panel hängt auf dem QR-Bildschirm fest:** Installiere einen Launcher per adb und verbinde dich mit dem WLAN. Öffne die eWeLink-Panel-App erneut und [tippe einige Male auf **Aktivieren**](https://github.com/seaky/nspanel_pro_roottool_apk/issues/9).
+- **Fünfmaliges Ausschalten beim Sonoff-Logo setzt das Panel auf die Werkseinstellungen zurück.** Es kehrt zur Wiederherstellungsfirmware zurück, oft zur ursprünglichen Auslieferungsversion. (roottool-Issues [1](https://github.com/seaky/nspanel_pro_roottool_apk/issues/1) und [8](https://github.com/seaky/nspanel_pro_roottool_apk/issues/8))
+- **Wiederherstellungsschleife auf einem 86 PW:** Ein Besitzer führte über USB `adb reboot sideload` und anschließend `adb sideload nspanel-pro-tools-2.1.0-release.apk` aus. [Laut seinem Bericht ließ sich die Schleife damit beenden](https://github.com/seaky/nspanel_pro_tools_apk/issues/87#issuecomment-2049107356). Ob die App im Wiederherstellungsmodus installiert wurde, ist unklar.
+- **Ein Update besteht die Prüfung nicht:** Prüfe den freien Speicherplatz und ob die richtige Datei vollständig kopiert wurde. Scheitert die Prüfung auch bei einer korrekten Datei, könnte [ein Systemzertifikat gelöscht worden oder der Speicher defekt sein](https://github.com/seaky/nspanel_pro_roottool_apk/issues/12).
+- **Startschleife, bei der die Hintergrundbeleuchtung an- und wieder ausgeht und der Wiederherstellungsmodus nicht reagiert:** Der Speicher ist wahrscheinlich defekt. Das lässt sich [in der Regel nicht beheben](https://github.com/seaky/nspanel_pro_roottool_apk/issues/8).
+- **Ein Rohabbild erneut flashen:** Dafür kommen RKDumper und Rockchip AndroidTool über USB im Maskrom-Modus zum Einsatz. Beim PX30 muss der USB-Treiber gewechselt werden. ([roottool-Issue 2](https://github.com/seaky/nspanel_pro_roottool_apk/issues/2), [tools-Issue 87](https://github.com/seaky/nspanel_pro_tools_apk/issues/87))

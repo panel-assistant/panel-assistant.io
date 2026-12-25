@@ -1,11 +1,11 @@
 ---
 title: Sunworld YC-SM55P
-description: Zgodność pulpitu zgłoszona przez właściciela oraz wyniki testów o ograniczonym zakresie dla Sunworld YC-SM55P.
+description: Połącz panel Sunworld YC-SM55P z Panel Assistant i sprawdź, co działa według właściciela.
 vendor: Sunworld
 model: YC-SM55P
 android: '14'
-screen: 5.5 in, 1280 × 720
-support: Community-tested
+screen: 5,5 cala, 1280 × 720
+support: Przetestowany przez społeczność
 evidence: []
 ownerReports:
   - schemaVersion: 1
@@ -30,7 +30,7 @@ ownerReports:
     results:
       - behavior: dashboard
         outcome: works
-        notes: Właściciel zgłosił, że pulpit działał na urządzeniu w profilu Generic. Wbudowany mechanizm renderowania zgłosił wyrenderowanie pulpitu. Nie potwierdzono osobno działania obsługi dotykowej.
+        notes: Według właściciela pulpit działał z profilem Generic. Wbudowany mechanizm renderowania zgłosił, że pulpit został wyświetlony. Nie potwierdzono osobno obsługi dotykowej.
       - behavior: proximity
         outcome: not-fitted
         notes: Właściciel potwierdził brak sprzętowego czujnika zbliżeniowego.
@@ -41,17 +41,39 @@ ownerReports:
       - Raport dotyczy profilu Generic. Późniejsza publikacja profilu społecznościowego nie potwierdza jego aktywacji ani obsługi sprzętu.
       - Panel sprzedawany jako Sunworld YC-SM55P korzysta z płyty Portworld P76S01. Identyfikator modelu w surowych danych Androida to rk3576s_u.
       - Właściciel potwierdził, że panel nie ma kamery. Same deklaracje w oprogramowaniu układowym nie potwierdzają fizycznej obecności sprzętu.
-sourceCommit: d4bc441d28602654b5d4238abf58e5892392d3e6
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-Właściciel zgłosił podstawową zgodność pulpitu w profilu Generic. Osobne wyniki dla poszczególnych elementów sterowania i czujników podano poniżej. Wyniki pochodzą z testów właściciela, bez niezależnych oględzin sprzętu, i dotyczą zgłoszonej wersji oprogramowania układowego.
+<a id="initial-debugging-access"></a>
 
 ## Początkowy dostęp do debugowania
 
-Sprawdzona kompilacja (`P76S01-A14-55P-MIPI-720x1280-20260722-V0.02`) zawiera standardowego Androida 14 (`Launcher3QuickStep` i standardowe ustawienia, bez trybu kiosku narzuconego przez producenta). Od razu są aktywne **debugowanie USB i sieciowe ADB na porcie TCP 5555**. Podłącz panel do Wi-Fi lub Ethernetu, odczytaj jego adres IP w ustawieniach i podaj `<ip>:5555` w Panel Assistant albo podłącz przewód USB obsługujący przesyłanie danych i użyj [instalatora USB](/pl/install/install-over-usb/). Dostępna jest też standardowa ścieżka Androida 14 **Ustawienia → Informacje o tablecie → Numer kompilacji** (dotknij siedem razy) → **System → Opcje programisty**.
+1. Podłącz panel do Wi-Fi lub Ethernetu i odczytaj jego adres IP w Ustawieniach.
+2. W Panel Assistant wybierz **Dodaj panel w swojej sieci** i wpisz ten adres bez numeru portu. Panel Assistant automatycznie spróbuje połączyć się przez port 5555.
 
-Sprzedawcy oferują też warianty z Androidem 11 lub 13, których nie zweryfikowano na podstawie firmware. Przed zamówieniem sprawdź, którą wersję Androida kupujesz. Jeśli panel się zawiesi, zobacz [Odzyskiwanie dostępu do zawieszonego panelu](/pl/hardware/guides/rescue-a-stuck-panel/).
+Możesz też użyć przewodu USB obsługującego przesyłanie danych i [instalatora USB](/pl/install/install-over-usb/). Nie odnotowano tutaj, gdzie na obudowie znajduje się port USB.
 
-## Opublikowane dane techniczne
+Sprawdzona kompilacja Androida 14 to `P76S01-A14-55P-MIPI-720x1280-20260722-V0.02`. Debugowanie USB i sieciowe ADB na porcie TCP 5555 są w niej fabrycznie włączone.
 
-Oferta na AliExpress podająca Sunworld jako markę opisuje ekran IPS o przekątnej 5,5 cala i rozdzielczości 1280 × 720, dwa mikrofony, głośnik o mocy 1 W, brak kamery oraz złącze RJ45. Zasilanie to 12 V DC lub przez Ethernet. Tytuł oferty wymienia też RS485. Sprzedawcy oferują panel z Androidem 11 lub 13, a powyższy raport właściciela dotyczy egzemplarza z Androidem 14. Dane z tej [oferty](https://www.aliexpress.com/item/1005012430488902.html) odczytano w listopadzie 2026 roku. Pochodzą od sprzedawcy i nie zostały zmierzone.
+Jeśli na Twoim panelu debugowanie jest wyłączone, dotknij siedem razy pozycji **Ustawienia → Informacje o tablecie → Numer kompilacji**. Następnie otwórz **System → Opcje programisty** i [włącz debugowanie](/pl/install/prepare-a-panel/#1-developer-options-and-debugging-are-on).
+
+Jeśli panel się zawiesi, zobacz [Odzyskiwanie dostępu do zawieszonego panelu](/pl/hardware/guides/rescue-a-stuck-panel/).
+
+<a id="what-works"></a>
+
+## Co działa
+
+Jeden właściciel zgłosił, że pulpit działał na Androidzie 14 w profilu Generic. Informacje o elementach sterowania i czujnikach znajdziesz w raporcie właściciela powyżej. W innych wersjach oprogramowania układowego wyniki mogą być inne.
+
+<a id="before-you-buy"></a>
+
+## Przed zakupem
+
+Zapytaj sprzedawcę, którą wersję Androida otrzymasz. Niektóre oferty dotyczą paneli z Androidem 11 lub 13. Tych wersji nie zweryfikowano.
+
+W [jednej z ofert na AliExpress](https://www.aliexpress.com/item/1005012430488902.html), sprawdzonej w listopadzie 2026 roku, sprzedawca podaje:
+
+- ekran IPS, brak kamery
+- dwa mikrofony, głośnik o mocy 1 W
+- gniazdo sieciowe RJ45, wzmianka o RS485 tylko w tytule
+- zasilanie 12 V DC lub przez Ethernet

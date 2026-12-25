@@ -11,8 +11,16 @@ sold_as:
     name: PH81
     note: Família de modelos HyPanel Ultra
 evidence: [documented]
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-O HyPanel Ultra (PH81) corre Android 12. O seu ecrã tátil de 10,36 pol. tem uma resolução de 2000 × 1200. Tanto o PH81-ST como o PH81-PoE-ST têm Ethernet e RS485. A versão PoE suporta alimentação por Ethernet e tem duas saídas de contacto seco. O PH81-ST tem seis saídas de contacto seco. [Página do Akubela HyPanel Ultra](https://www.akubela.com/products/hypanel-ultra), [especificações](https://www.akubela.com/parameter?id=ph81-param).
+Não está confirmado que seja possível instalar o Panel Assistant no HyPanel Ultra (PH81) nem que funcione neste painel.
 
-A Akubela documenta a instalação de APK de terceiros através do portal Web do painel a partir da versão 281.1.31.18 do firmware. A instalação do Panel Assistant e a sua integração continuam por verificar. [Guia da Akubela para a instalação de APK](https://knowledge.akuvox.com/docs/install-third-party-app-on-akubela-panels).
+O [guia da Akubela para instalar aplicações Android de terceiros (ficheiros APK)](https://knowledge.akuvox.com/docs/install-third-party-app-on-akubela-panels) utiliza o portal Web do painel. É necessária a versão 281.1.31.18 ou posterior do firmware.
+
+O painel tem Android 12, um ecrã tátil de 10,36 pol. com resolução de 2000 × 1200, Ethernet e RS485.
+
+- **PH81-ST:** seis saídas de contacto seco.
+- **PH81-PoE-ST:** duas saídas de contacto seco e possibilidade de alimentação através do cabo Ethernet.
+
+Fontes: [página do produto](https://www.akubela.com/products/hypanel-ultra), [especificações](https://www.akubela.com/parameter?id=ph81-param).

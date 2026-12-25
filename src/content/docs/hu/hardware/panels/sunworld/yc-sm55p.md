@@ -1,6 +1,6 @@
 ---
 title: Sunworld YC-SM55P
-description: Tulajdonosi beszámoló a Sunworld YC-SM55P irányítópultjának kompatibilitásáról és az egyes próbák eredményeiről.
+description: Csatlakoztasd a Sunworld YC-SM55P panelt a Panel Assistanthoz, és nézd meg, mi működött egy tulajdonos beszámolója szerint.
 vendor: Sunworld
 model: YC-SM55P
 android: '14'
@@ -41,20 +41,39 @@ ownerReports:
       - A beszámoló a Generic profilra vonatkozik. Egy később közzétett közösségi profil nem igazolja az aktiválást vagy a hardver támogatását.
       - A panelt Sunworld YC-SM55P néven árulják, az alaplapja Portworld P76S01. Az Android nyers modellazonosítója rk3576s_u.
       - A tulajdonos megerősítette, hogy a panelben nincs kamera. A firmware-ben szereplő deklarációk önmagukban nem igazolják a fizikai hardver jelenlétét.
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
-
-Egy tulajdonos az irányítópult alapvető működéséről számolt be a Generic profillal. Az egyes vezérlők és érzékelők eredményei külön szerepelnek alább. A beszámoló egyetlen eszközről készült, műszeres vizsgálat nélkül, és nem terjed ki minden firmware-verzióra.
 
 <a id="initial-debugging-access"></a>
 
 ## Kezdeti hibakeresési hozzáférés
 
-A vizsgált Android 14-es builden (`P76S01-A14-55P-MIPI-720x1280-20260722-V0.02`) gyári Android 14 fut (`Launcher3QuickStep` és a gyári Beállítások alkalmazás, gyártói kioszkkorlátozás nélkül). **Az USB-hibakeresés és a hálózati ADB az 5555-ös TCP-porton már gyárilag be van kapcsolva.** Csatlakoztasd a panelt Wi-Fi- vagy Ethernet-hálózathoz, nézd meg az IP-címét a beállításokban, és add meg a Panel Assistantnak a `<ip>:5555` címet. Adatátvitelre alkalmas USB-kábelt is csatlakoztathatsz az [USB-telepítő](/hu/install/install-over-usb/) használatához. Az Android 14 szabványos **Beállítások → A táblagépről → Buildszám** (koppints hétszer) → **Rendszer → Fejlesztői beállítások** útvonala is elérhető.
+1. Csatlakoztasd a panelt Wi-Fi- vagy Ethernet-hálózathoz, és nézd meg az IP-címét a Beállításokban.
+2. A Panel Assistantban válaszd a **Panel hozzáadása a hálózaton** lehetőséget, és add meg az IP-címet portszám nélkül. Az alkalmazás automatikusan megpróbál csatlakozni az 5555-ös porton.
 
-Az eladók Android 11-es vagy 13-as változatokat is hirdetnek. Ezeket firmware alapján nem ellenőriztük, ezért rendelés előtt ellenőrizd, melyik Android-verziót vásárolod. Ha elakad a panel, lásd az [Elakadt panel helyreállítása](/hu/hardware/guides/rescue-a-stuck-panel/) útmutatót.
+Használhatsz adatátvitelre alkalmas USB-kábelt és [USB-telepítőt](/hu/install/install-over-usb/) is. Arról nincs itt adat, hogy a készülékházon hol található az USB-port.
 
-<a id="published-specifications"></a>
+A vizsgált builden Android 14 fut: `P76S01-A14-55P-MIPI-720x1280-20260722-V0.02`. Az USB-hibakeresés és az 5555-ös TCP-porton elérhető hálózati ADB már gyárilag be van kapcsolva.
 
-## Közzétett műszaki adatok
+Ha a panelen ki van kapcsolva a hibakeresés, koppints hétszer a **Beállítások → A táblagépről → Buildszám** menüpontra. Ezután nyisd meg a **Rendszer → Fejlesztői beállítások** menüt, és [kapcsold be a hibakeresést](/hu/install/prepare-a-panel/#1-developer-options-and-debugging-are-on).
 
-Egy AliExpress-hirdetésben Sunworld márkanéven szerepel a panel 5,5 hüvelykes, 1280 × 720-as IPS-kijelzővel, két mikrofonnal, 1 W-os hangszóróval, kamera nélkül, RJ45-csatlakozóval, 12 V-os egyenáramú vagy Etherneten keresztüli tápellátással. A hirdetés címében az RS485 is szerepel. Az eladók Android 11-gyel vagy 13-mal hirdetik a panelt, a fenti tulajdonosi beszámoló viszont egy Android 14-es példányról szól. Ezek a 2026 novemberében olvasott eladói állítások, mérések nem támasztják őket alá. [Hirdetés](https://www.aliexpress.com/item/1005012430488902.html).
+Ha elakad a panel, lásd az [Elakadt panel helyreállítása](/hu/hardware/guides/rescue-a-stuck-panel/) útmutatót.
+
+<a id="what-works"></a>
+
+## Mi működik?
+
+Egy tulajdonos beszámolója szerint az irányítópult Android 14-en a Generic profillal működött. A vezérlők és érzékelők a fenti tulajdonosi beszámolóban szerepelnek. Más firmware-verzióknál eltérhetnek az eredmények.
+
+<a id="before-you-buy"></a>
+
+## Vásárlás előtt
+
+Kérdezd meg az eladót, melyik Android-verzióval kapod meg a panelt. Egyes hirdetésekben Android 11 vagy 13 szerepel. Ezeket a változatokat nem ellenőriztük.
+
+Egy 2026 novemberében olvasott [AliExpress-hirdetés](https://www.aliexpress.com/item/1005012430488902.html) szerint a panel jellemzői:
+
+- IPS-kijelző, kamera nélkül
+- két mikrofon, 1 W-os hangszóró
+- RJ45-ös hálózati aljzat, az RS485 csak a hirdetés címében szerepel
+- tápellátás 12 V-os egyenárammal vagy Etherneten keresztül

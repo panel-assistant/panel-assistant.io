@@ -4,16 +4,23 @@ description: Hardwaregegevens en informatie van de fabrikant over app-installati
 vendor: Akubela
 model: HyPanel Ultra
 android: '12'
-screen: 10.36 in, 2000 × 1200
-support: Untested
+screen: 10,36 inch, 2000 × 1200
+support: Niet getest
 sold_as:
   - brand: Akubela
     name: PH81
     note: Modelfamilie HyPanel Ultra
 evidence: [documented]
-sourceCommit: 0551cf94ff4c6a2a0712df07f29e36e00e5f7601
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-De HyPanel Ultra (PH81) draait op Android 12. Het 10,36-inch touchscreen heeft een resolutie van 2000 × 1200 pixels. De PH81-ST en PH81-PoE-ST hebben beide Ethernet en RS485. De PoE-uitvoering ondersteunt voeding via Ethernet en heeft twee potentiaalvrije uitgangen. De PH81-ST heeft zes potentiaalvrije uitgangen. [Productpagina van de Akubela HyPanel Ultra](https://www.akubela.com/products/hypanel-ultra), [specificaties](https://www.akubela.com/parameter?id=ph81-param).
+Het is niet bevestigd of je Panel Assistant op de HyPanel Ultra (PH81) kunt installeren of dat de app erop werkt.
 
-Akubela beschrijft hoe je vanaf firmwareversie 281.1.31.18 APK's van derden installeert via het webportaal van het paneel. De installatie en integratie van Panel Assistant zijn nog niet geverifieerd. [Handleiding van Akubela voor APK-installatie](https://knowledge.akuvox.com/docs/install-third-party-app-on-akubela-panels).
+In de [handleiding voor het installeren van Android-apps van derden (APK-bestanden)](https://knowledge.akuvox.com/docs/install-third-party-app-on-akubela-panels) gebruikt Akubela het webportaal van het paneel. Hiervoor heb je firmwareversie 281.1.31.18 of hoger nodig.
+
+Het paneel draait op Android 12 en heeft een 10,36-inch touchscreen met een resolutie van 2000 × 1200 pixels, Ethernet en RS485.
+
+- **PH81-ST:** zes potentiaalvrije uitgangen.
+- **PH81-PoE-ST:** heeft twee potentiaalvrije uitgangen en kan via de Ethernetkabel van stroom worden voorzien.
+
+Bronnen: [productpagina](https://www.akubela.com/products/hypanel-ultra), [specificaties](https://www.akubela.com/parameter?id=ph81-param).

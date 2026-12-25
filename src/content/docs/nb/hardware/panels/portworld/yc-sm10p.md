@@ -1,6 +1,6 @@
 ---
 title: Portworld YC-SM10P
-description: Én eiers erfaringer med Home Assistant-dashbordet og resultater fra avgrensede tester av Portworld YC-SM10P.
+description: Eierrapportert kompatibilitet og spesifikasjoner for Portworld YC-SM10P.
 vendor: Portworld
 model: YC-SM10P
 soc: Rockchip RK3566. 2026-utgaven med Android 14 har RK3576
@@ -10,7 +10,7 @@ sold_as:
   - brand: Sunworld
     name: 'YC-SM10P'
     note: 'Noen selgere oppgir modellen under navnet Sunworld'
-support: Community-tested
+support: Testet av fellesskapet
 evidence: []
 ownerReports:
   - schemaVersion: 1
@@ -35,7 +35,7 @@ ownerReports:
     results:
       - behavior: dashboard
         outcome: works
-        notes: Eieren rapporterte at dashbordet fungerte godt med den innebygde visningen og profilen Generic. Betjening via berøring ble ikke bekreftet særskilt.
+        notes: Eieren rapporterte at dashbordet fungerte godt med den innebygde gjengivelsesmotoren med profilen Generic. Berøringsstyring ble ikke bekreftet særskilt.
     limitations:
       - Dashbordrapporten er fra før testene med profilen fra fellesskapet. Se oppfølgingsrapporten for korrigerte opplysninger om sensorene.
   - schemaVersion: 1
@@ -81,16 +81,20 @@ ownerReports:
         notes: Det er ikke rapportert om releer.
     limitations:
       - Den aktive profilen fra fellesskapet var versjon 0.1.1. Den nøyaktige revisjonshashen er ukjent.
-      - Direkte bruk av su fungerte. Det var fortsatt uavklart om roothjelperen kunne beholdes.
+      - Direkte bruk av su fungerte. Det var fortsatt uavklart om hjelperen kunne forbli aktiv.
       - Støtte for dashbordet var tidligere rapportert på Generic og ble ikke bekreftet særskilt med denne profilen i oppfølgingsrapporten.
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-En eier rapporterer at de grunnleggende funksjonene i Home Assistant-dashbordet virker med profilen Generic. Resultatene for hver betjeningsfunksjon og sensor er oppgitt hver for seg. Resultatene bygger på eierens erfaringer, uten benktesting, og sier ikke hvordan panelet fungerer med andre fastvareversjoner.
+En eier rapporterer at de grunnleggende funksjonene i dashbordet virker med profilen Generic på utgaven med RK3566 og Android 11. Rapportene ovenfor viser resultatene for hver betjeningsfunksjon og sensor for seg. Vi har ikke utført testene selv, og rapportene dekker ikke alle fastvareversjoner.
 
 <a id="published-specifications"></a>
 
 ## Publiserte spesifikasjoner
 
-Annonser på AliExpress oppgir en skjerm på 10,1 tommer med 1280 × 800 piksler. To utgaver selges med samme modellnavn. Én annonse beskriver en Rockchip RK3566 med Android 11. Eierrapportene ovenfor gjelder denne utgaven. En annen annonse beskriver en 2026-utgave med RK3576, Android 14, 4 GB RAM, IPS-skjerm og RJ45, RS485 og USB Type-C. En tredje annonse selger panelet som Sunworld YC-SM10P.
+To utgaver har samme modellnavn, så sjekk brikken (RK3566 eller RK3576) og Android-versjonen før du kjøper. Selgerne oppgir en skjerm på 10,1 tommer med 1280 × 800 piksler.
 
-Opplysningene er fra selgernes annonser i november 2026 og bygger ikke på målinger. Merkefeltet i en annonse viser ikke hvem selgeren er. [Annonse for RK3566](https://www.aliexpress.com/item/1005011952795896.html), [annonse for RK3576](https://www.aliexpress.com/item/1005012371267912.html), [annonse med Sunworld-navnet](https://www.aliexpress.com/item/1005012467458518.html).
+- **[Annonse for RK3566](https://www.aliexpress.com/item/1005011952795896.html):** Android 11, utgaven som eierrapportene gjelder.
+- **[Annonse for RK3576](https://www.aliexpress.com/item/1005012371267912.html):** en 2026-utgave med Android 14, 4 GB RAM, IPS-skjerm, RJ45, RS485 og USB Type-C.
+
+Selges også som [Sunworld YC-SM10P](https://www.aliexpress.com/item/1005012467458518.html). Dette er opplysninger fra selgerne, lest i november 2026, ikke måleresultater.

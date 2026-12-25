@@ -6,8 +6,11 @@ model: TB-ZKP02M10GY
 screen: 10,1 hüvelyk
 support: Teszteletlen
 evidence: [documented]
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-A TSC Solution a Tuya Expón 10,1 hüvelykes, Zigbee-t támogató vezérlőpanelként mutatja be a TB-ZKP02M10GY modellt. Az adatlapon fekete szín, valamint a kínai és az egyesült királyságbeli piacra készült változatok szerepelnek. [A beszállító termékadatlapja a Tuya Expón](https://www.tuyaexpo.com/product/1133230).
+A Panel Assistant alkalmazást még nem tesztelték ezen a panelen. Nincs megerősített információ arról, hogy milyen processzora és operációs rendszere van, illetve hogy van-e benne **mikrofon** vagy **hangszóró**.
 
-Az adatlap nem adja meg a processzort vagy az operációs rendszert. A [TPA10](/hu/hardware/panels/tuya/tpa10/) modellel való esetleges kapcsolatot és a Panel Assistant-kompatibilitást még nem ellenőrizték.
+Ha tesztelt, 10,1 hüvelykes Tuya panelt keres, nézze meg a [TPA10](/hu/hardware/panels/tuya/tpa10/) modellt. Nem erősítették meg, hogy a két modell hardvere azonos-e.
+
+A TSC Solution a [Tuya Expón](https://www.tuyaexpo.com/product/1133230) 10,1 hüvelykes, Zigbee-t támogató vezérlőpanelként mutatja be. Az adatlapon fekete szín, valamint a kínai és az egyesült királyságbeli piacra készült változatok szerepelnek.

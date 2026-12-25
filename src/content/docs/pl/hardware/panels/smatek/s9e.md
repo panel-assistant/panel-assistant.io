@@ -1,167 +1,135 @@
 ---
 title: Smatek S9E
-description: Dane Smatek S9E, podtynkowego panelu 10,1 cala z Rockchip RK3566, dwoma przekaźnikami sieciowymi, czterema przyciskami podświetlanymi LED, radarem zbliżenia, Zigbee, Ethernet i RS485.
+description: Podłącz Smatek S9E, podtynkowy panel 10,1 cala z układem Rockchip RK3566, dwoma przekaźnikami sieciowymi, czterema podświetlanymi przyciskami, Zigbee, Ethernetem i RS485.
 vendor: Smatek
 model: S9E
 soc: Rockchip RK3566
 android: '11'
 screen: 10,1 cala, 1920 × 1200
 support: Przetestowany przez społeczność
-root: Przekaźniki, LED przycisków, zbliżenie (zgłoszono działające su aplikacji)
-webview: Chromium 83 w 2024-07; 131 w 2025-12
-released: 'nie wcześniej niż 2021 (szac., SoC RK3566)'
+root: Przekaźniki, diody LED przycisków, wykrywanie zbliżenia (według właściciela su działa w aplikacji)
+webview_ships_with: 'Chromium 83 w oprogramowaniu 2024-07; 131 w oprogramowaniu 2025-12'
+webview_can_reach: 'Nie ustalono — sam root i userdebug nie potwierdzają działania zamiennika'
+released: 'not before 2021 (est., RK3566 SoC)'
 sold_as_note: 'Wersja Zigbee (Tuya) z dwoma przekaźnikami sieciowymi, AC 100-240 V'
 sold_as:
   - brand: Smatek
     name: 'S9E-NZ'
-    note: 'Wersja Android bez bramki Zigbee: RS485, cztery przyciski, AC 100-240 V'
+    note: 'Wersja z Androidem bez bramki Zigbee: RS485, cztery przyciski, AC 100-240 V'
   - brand: Smatek
     name: 'S9PE-NZ'
-    note: 'Jak S9E-NZ, zasilany przez Ethernet (PoE) lub DC 9-24 V zamiast napięcia sieciowego'
+    note: 'Jak S9E-NZ, zasilany przez Ethernet (PoE) lub DC 9-24 V zamiast z sieci elektrycznej'
 evidence: [firmware, documented, platform, owners]
 sidebar:
   label: S9E
-sourceCommit: db41accf6e7b61442c2e01e028d7caf4ddc77cef
-webview_ships_with: 'Chromium 83 w oprogramowaniu 2024-07; 131 w oprogramowaniu 2025-12'
-webview_can_reach: 'Nie ustalono — sam root i userdebug nie potwierdzają działającego zamiennika'
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-Nie znaleziono informacji producenta o zmianach firmware dla dwóch opisanych tutaj wersji. Ich porównanie opiera się na tych obrazach.
-
-:::note
-Specyfikacja pochodzi z oferty Smatek. Ścieżki sterowania pochodzą ze [zgłoszenia seaky/nspanel_pro_tools_apk 98](https://github.com/seaky/nspanel_pro_tools_apk/issues/98), wątku społeczności Home Assistant i relacji właścicieli. Właściciel przełączał przekaźniki i LED przycisków z Home Assistant na firmware 1.1.0 ([zgłoszenie 93](https://github.com/panel-assistant/android/issues/93)). Dołączony profil S9E jest eksperymentalny. Obrazy firmware i relacje właścicieli potwierdzają poszczególne ścieżki na wskazanym niżej firmware; nie potwierdzają pełnej obsługi wszystkich egzemplarzy S9E.
-:::
-
-Podtynkowy panel 10,1 cala **1920×1200** z RK3566, tej samej rodziny SoC co TPA10, z **dwoma wbudowanymi przekaźnikami sieciowymi**, czterema przyciskami z LED, radarowym czujnikiem zbliżenia oraz **Zigbee, Ethernet i RS485**.
+<a id="initial-debugging-access"></a>
 
 ## Początkowy dostęp do debugowania
 
-Obie sprawdzone fabryczne kompilacje firmware (`S9_Android_1.0.2` / `20240712` i `S9_Android_1.1.0` / `20251202`) zawierają standardowego Androida 11 (`Launcher3QuickStep` i standardowe ustawienia, bez trybu kiosku narzuconego przez producenta) i **automatycznie uruchamiają sieciowe ADB na porcie TCP 5555 przy każdym rozruchu**. Podłącz panel do Wi-Fi lub Ethernetu, odczytaj jego adres IP w ustawieniach Androida i podaj `<ip>:5555` w Panel Assistant.
+1. Podłącz panel do Wi-Fi lub Ethernetu.
+2. Odczytaj jego adres IP w ustawieniach Androida.
+3. W [Panel Assistant](/pl/install/installing-ha-paneld/#over-the-network) wybierz **Dodaj panel w swojej sieci** i wpisz ten adres bez numeru portu.
 
-Jeśli wolisz połączenie USB, w standardowych ustawieniach Androida 11 przejdź do **Ustawienia → Informacje o tablecie → Numer kompilacji** (dotknij siedem razy), a następnie **System → Opcje programisty → Debugowanie USB**. Użyj przewodu obsługującego przesyłanie danych i [instalatora USB](/pl/install/install-over-usb/). Dostęp root i początkowy dostęp do debugowania to osobne kwestie. Jeśli panel się zawiesi, zobacz [Odzyskiwanie dostępu do zawieszonego panelu](/pl/hardware/guides/rescue-a-stuck-panel/).
+Firmware 1.0.2 i 1.1.0 automatycznie uruchamiają sieciowe ADB na porcie TCP 5555 przy każdym rozruchu. Panel Assistant sam próbuje połączyć się przez ten port.
+
+Jeśli połączenie przez sieć się nie uda, spróbuj przez USB. Nie potwierdzono działania tej metody na rzeczywistym S9E ani nie udokumentowano położenia portu USB.
+
+1. Otwórz **Ustawienia → Informacje o tablecie** i dotknij siedem razy pozycji **Numer kompilacji**.
+2. Włącz **System → Opcje programisty → Debugowanie USB**.
+3. Przed podłączeniem komputera odłącz zasilanie sieciowe. Nie wiadomo, czy samo USB wystarcza do zasilania panelu.
+4. Podłącz przewód obsługujący przesyłanie danych i postępuj zgodnie z instrukcjami [instalatora USB](/pl/install/install-over-usb/).
+
+Jeśli panel przestanie odpowiadać, zobacz [Odzyskiwanie dostępu do zawieszonego panelu](/pl/hardware/guides/rescue-a-stuck-panel/).
+
+<a id="what-works-in-home-assistant"></a>
+
+## Co działa w Home Assistant
+
+Jeden z właścicieli sterował przekaźnikami i diodami LED przycisków z Home Assistant na firmware 1.1.0. Według relacji właściciela działają też czujnik światła i surowy sygnał zbliżenia.
+
+Profil S9E w aplikacji jest eksperymentalny. Nie potwierdzono obsługi wszystkich egzemplarzy S9E ani wszystkich wersji firmware.
+
+Przekaźniki przełączają **obciążenia zasilane z sieci**. Sprawdź ich działanie na swoim S9E, zanim zaczniesz na nich polegać. Nie zweryfikowano ich działania na rzeczywistym panelu z firmware 1.0.2.
+
+<a id="buttons-f1-to-f4-keyevents-app-direct"></a>
+
+| Funkcja                                  | W Home Assistant                                                                                               |
+| ---------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| Przekaźniki                              | `switch.<panel>_relay_1` i `_relay_2`                                                                          |
+| Przyciski od F1 do F4                    | `event.<panel>_button`: od `KEYCODE_F1` do `KEYCODE_F4`, każdy ze zdarzeniem `_RELEASED`                       |
+| Diody LED przycisków                     | od `light.<panel>_button_led_1` do `_button_led_4`, włączone lub wyłączone                                     |
+| Zbliżenie                                | `binary_sensor.<panel>_proximity` i `sensor.<panel>_proximity_level`                                           |
+| Światło                                  | `sensor.<panel>_illuminance`                                                                                   |
+| Temperatura i wilgotność w pomieszczeniu | `sensor.<panel>_room_temperature` i `_room_humidity`, odczytywane przez proces pomocniczy z uprawnieniami root |
+| Wyłączenie ekranu                        | Podświetlenie się wyłącza, Android pozostaje włączony                                                          |
+
+- Wszystkie wymienione funkcje poza czujnikiem światła wymagają dostępu root.
+- Przyciski wymagają aplikacji panelu w wersji 1.0.0 lub nowszej.
+- Wykrywanie zbliżenia wymaga najpierw [konfiguracji z przewodnikiem](/pl/manage/adaptive-proximity/#guided-setup).
+- Aplikacja nie udostępnia diody stanu RGB, silnika wibracyjnego ani diod LED aktywności Ethernetu.
+
+<a id="hardware"></a>
+
+## Sprzęt
+
+|              |                                                                                                                |
+| ------------ | -------------------------------------------------------------------------------------------------------------- |
+| SoC          | Rockchip **RK3566** (cztery rdzenie Cortex-A55)                                                                |
+| RAM i pamięć | **2 GB** RAM, **16 GB** eMMC                                                                                   |
+| Ekran        | **10,1 cala**, **1920×1200**, wielodotykowy                                                                    |
+| Android      | 11                                                                                                             |
+| Łączność     | Wi-Fi, Bluetooth, **Zigbee**, **RJ45 Ethernet**, **RS485**                                                     |
+| Czujniki     | **Radar** zbliżeniowy, czujniki **światła** otoczenia oraz **temperatury i wilgotności**                       |
+| Dźwięk       | **Cztery mikrofony** i dwa **głośniki** po 2 W. Brak udokumentowanego testu głosowego                          |
+| Root         | Według właściciela `su` działa z poziomu aplikacji na firmware 1.1.0. Nie zweryfikowano innych wersji firmware |
+
+Specyfikacja pochodzi z oferty Smatek.
+
+<a id="dashboard-looks-broken"></a>
+
+## Pulpit wyświetla się nieprawidłowo
+
+Sprawdź WebView, który odpowiada za wyświetlanie pulpitu. Firmware 1.0.2 zawiera Chromium 83, a 1.1.0 zawiera Chromium 131. Na tym modelu nie zweryfikowano żadnego zamiennika. Zobacz [Aktualizację systemowego WebView](/pl/hardware/guides/update-the-webview/).
+
+<a id="also-sold-as"></a>
 
 ## Sprzedawany również jako
 
-Smatek S9E, Smatek S9, S9E-NZ (bez bramki Zigbee), S9PE, S9PE-NZ (wariant PoE), `Build.MODEL` S9, `Build.DEVICE` rk3566_r, `ro.product.version` S9_Android_1.0.2 i S9_Android_1.1.0.
+Smatek S9, S9E-NZ (bez bramki Zigbee), S9PE i S9PE-NZ (PoE). Android zgłasza `Build.MODEL` `S9` i `Build.DEVICE` `rk3566_r`.
 
-:::tip
-**Przekaźniki przełączają obciążenia sieciowe** (sysfs z root, właściciel zgłosił działanie na firmware 1.1.0). Dołączony [profil S9E](#buttons-f1-to-f4-keyevents-app-direct) przechwytuje cztery przyciski **F1 do F4** przez pomocnika root. Najpierw sprawdź WebView: firmware 2024-07 zawiera **Chromium 83**.
-:::
-
-|              |                                                                                                                                                                                                                                                                                                   |
-| ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| SoC          | Rockchip **RK3566** (cztery Cortex-A55), ta sama rodzina SoC co TPA10                                                                                                                                                                                                                             |
-| RAM i pamięć | **2 GB** RAM, **16 GB** eMMC                                                                                                                                                                                                                                                                      |
-| Ekran        | **10,1 cala**, **1920×1200**, wielodotykowy                                                                                                                                                                                                                                                       |
-| Android      | 11                                                                                                                                                                                                                                                                                                |
-| Łączność     | Wi-Fi, Bluetooth, **Zigbee**, **RJ45 Ethernet**, **RS485** (istnieje też wariant PoE **S9PE**)                                                                                                                                                                                                    |
-| Czujniki     | **radar** zbliżenia, **światło** otoczenia, **temperatura i wilgotność**                                                                                                                                                                                                                          |
-| Wejścia      | **4 fizyczne przyciski** z osobnymi LED                                                                                                                                                                                                                                                           |
-| Przekaźniki  | **2 wbudowane przekaźniki sieciowe**                                                                                                                                                                                                                                                              |
-| Root         | Aplikacja producenta zawiera ścieżkę poleceń root (`execRootCmd`). Właściciel zgłasza, że `su` działało z piaskownicy aplikacji na firmware 1.1.0. Dostęp root z aplikacji i ścieżka pomocnika są niezweryfikowane na innym firmware.                                                             |
-| Premiera     | Brak pewnej daty; rodzina SoC RK3566 trafiła na rynek dopiero około 2021, co jest najlepszą znalezioną dolną granicą dla panelu ([opis dokumentacji RK3566, CNX Software, grudzień 2020](https://www.cnx-software.com/2020/12/16/rockchip-rk3566-and-rk3568-datasheets-and-features-comparison/)) |
-
-:::danger
-Poniższe operacje sterowania to zapisy do **sysfs z uprawnieniami root**, a przekaźniki przełączają **obciążenia zasilane z sieci**. Właściciel zgłosił działanie przekaźników i diod przycisków na 1.1.0. Analiza fabrycznych obrazów potwierdza, że w 1.0.2 i 1.1.0 plik `boot.img` zawiera ten sam sterownik Linux 4.19.232 `st_relay`/`st-relay-timer`, a U-Boot przy włączeniu przywraca stan przekaźników `ralaysave` z `vendor_storage` (`uboot.img`). Działanie na sprzęcie z 1.0.2 pozostaje niezweryfikowane. Sprawdź działanie na swoim S9E, zanim zaczniesz na nim polegać.
-:::
-
-:::tip
-Starszy firmware zawiera **Chromium 83**. Firmware 2025-12 zawiera Chromium 131. Na tym modelu nie zweryfikowano żadnego zamiennika WebView. Sam root i kompilacja userdebug nie dowodzą zgodności zamiennika. Zobacz [Aktualizację systemowego WebView](/pl/hardware/guides/update-the-webview/).
-:::
-
-:::tip
-S9E ma cztery przednie przyciski funkcyjne i nie ma udokumentowanej kombinacji zasilania i głośności do przywracania. Zarówno 1.0.2, jak i 1.1.0 włączają sieciowe ADB na porcie TCP 5555 podczas rozruchu. **U-Boot w 1.1.0 usuwa mechanizm odzyskiwania `smatekrepair`/`user_reboot_count` po pięciu przerwanych rozruchach**, obecny w U-Boot w 1.0.2. W 1.1.0 dodano `storage_detection.sh`, który czyści `/data` w trybie odzyskiwania, jeżeli wolne miejsce w `/data` spadnie poniżej 100 MB, a rozruch nie zakończy się w ciągu 180 s. Przed bezpośrednią zmianą partycji przeczytaj [Kopia zapasowa i przywracanie firmware](/pl/hardware/guides/firmware-backup-and-restore/#per-panel-notes).
-:::
+<a id="firmware-versions"></a>
 
 ## Wersje firmware
 
-Przeanalizowano dwa fabryczne obrazy. To blokowe pliki OTA `.zip` w formacie dynamicznych partycji AOSP: rozpakuj `.new.dat.br` przez `brotli -d`, obraz super przez `lpunpack`, a następnie przeszukaj `build.prop` i pliki init `.rc` przez `strings`. Oba zgłaszają `Build.MODEL` **`S9`**, `Build.DEVICE` **`rk3566_r`** i Android 11; kod kompilacji producenta jest w **`ro.product.version`**:
+Nie znaleziono informacji producenta o zmianach w tych dwóch wersjach firmware. Aby sprawdzić swoją wersję, uruchom `adb shell getprop ro.product.version`.
 
 | Obraz                              | `ro.product.version` | Kompilacja                   | Klasa przekaźnika     |
 | ---------------------------------- | -------------------- | ---------------------------- | --------------------- |
 | `S9_1920x1200_20240712_Android_US` | `S9_Android_1.0.2`   | `eng.*.20240712`             | `/sys/class/st_relay` |
 | `S9_1920x1200_20251202_Android_US` | `S9_Android_1.1.0`   | `eng.xiaolp.20251202.160404` | `/sys/class/strelay`  |
 
-:::caution
-**Klasa sysfs przekaźników zmieniła się między dwoma udokumentowanymi obrazami firmware.** Obraz 1.0.2 używa `/sys/class/st_relay`, a obraz 1.1.0 używa `/sys/class/strelay`. Ten drugi pojawia się też w [relacji właściciela](https://github.com/panel-assistant/android/issues/3). Aplikacja panelu sprawdza obie nazwy klas i używa tej, którą udostępnia panel. Zobacz [Przekaźniki](#przekaźniki-klasa-strelay-lub-st_relay-root).
-:::
+Oba obrazy zawierają ten sam sterownik przekaźników i mechanizm przywracania ich stanu po włączeniu zasilania. Ani sterownika, ani mechanizmu przywracania nie przetestowano na rzeczywistym panelu z firmware 1.0.2. Aplikacja sprawdza obie nazwy klas przekaźników.
 
-Oba obrazy zgłaszający otrzymał od Smatek: `S9_1920x1200_20240712_Android_US` (**1.0.2**) i `S9_1920x1200_20251202_Android_US` (**1.1.0**). Oryginalne odnośniki Smatek w `docs.smatek.store:10001` nie są już dostępne; poproś wsparcie Smatek lub zgłaszającego o kopię.
-
-Oba obrazy mają wersję produktu z prefiksem S9. Dołączony profil używa tego prefiksu jako jednej z reguł dopasowania. Dopasowanie profilu nie potwierdza ścieżek sprzętowych na innym firmware.
-
-## Przekaźniki: klasa `strelay` lub `st_relay` (root)
-
-Aplikacja udostępnia dwa przekaźniki sieciowe jako `switch.<panel>_relay1` i `switch.<panel>_relay2`, tylko na panelu z klasą sysfs przekaźników.
-
-:::note
-**Nazwa klasy zależy od firmware** (zobacz [Wersje firmware](#wersje-firmware)): `st_relay` w udokumentowanym obrazie 1.0.2 i `strelay` w udokumentowanym obrazie 1.1.0. Analiza fabrycznych obrazów potwierdza, że obie wersje mają ten sam sterownik Linux 4.19.232 `st_relay`/`st-relay-timer` w `boot.img` i że U-Boot przy włączeniu przywraca `ralaysave` z `vendor_storage` (`uboot.img`). Aplikacja panelu sprawdza **obie** nazwy. Działanie ścieżki 1.0.2 na żywym sprzęcie pozostaje niezweryfikowane.
-:::
-
-```bash
-# firmware 1.1.0 (owner-reported)
-echo 1 > /sys/class/strelay/relay1    # on
-echo 0 > /sys/class/strelay/relay1    # off
-echo 1 > /sys/class/strelay/relay2
-
-# firmware 1.0.2 (documented image; relay path unverified on live hardware)
-echo 1 > /sys/class/st_relay/relay1
-```
-
-<a id="buttons-f1-to-f4-keyevents-app-direct"></a>
-
-<span id="przyciski-keyevents-f1-do-f4-bezpośrednio-do-aplikacji"></span>
-
-## Przyciski: od `F1` do `F4` przez pomocnika root
-
-Od wersji 1.0.8 aplikacji panelu z dołączonym eksperymentalnym profilem S9E pomocnik root odczytuje cztery klawisze przez evdev. Home Assistant otrzymuje `KEYCODE_F1` do `KEYCODE_F4` w `event.<panel>_button`, wraz z odpowiednim zdarzeniem `_RELEASED` przy zwolnieniu każdego klawisza. Profil przechwytuje klawisze na wyłączność, aby uniknąć dwukrotnego zgłaszania każdego naciśnięcia przez ułatwienia dostępu Androida.
-
-## LED: podświetlenie GPIO każdego przycisku
-
-Każdy przycisk ma LED pod `/sys/class/gpio/gpio<16+keycode>/value`, czyli GPIO **147 do 150** dla F1–F4. Każda jest monochromatyczna, włączona lub wyłączona. Aplikacja udostępnia je jako `light.<panel>_button_led1` do `light.<panel>_button_led4` (przełączane przez `su`), licząc od `hardware.button_led_gpio_base` profilu. LED **nie** znajdują się pod `/sys/class/leds`, gdzie S9E ma tylko LED karty SD `mmc2::`; to surowe GPIO.
-
-:::note
-**Analiza firmware:** skrypty init eksportują **tylko `gpio113`**. Piny LED przycisków **gpio147 do gpio150 nie są eksportowane przy starcie**, więc ich węzły `/sys/class/gpio/gpioNNN/value` nie istnieją do eksportu. Aplikacja eksportuje każdy pin na żądanie i ustawia wyjście przed pierwszym zapisem, dlatego LED działają mimo braku eksportu przy starcie.
-:::
-
-```bash
-echo 147 > /sys/class/gpio/export        # one-time, if the node is absent
-echo 1 > /sys/class/gpio/gpio147/value   # button F1 LED on
-```
-
-:::tip
-Firmware zawiera też **RGB LED stanu** (`led_r`, `led_g`, `led_b`), **silnik wibracyjny** i **LED aktywności Ethernet**. Aplikacja panelu nie udostępnia żadnych z nich.
-:::
-
-## Czujniki: zbliżenie pochodzi z GPIO 18, nie `SensorManager`
+Oryginalne linki Smatek do pobrania obrazów już nie działają. O kopię poproś dział wsparcia Smatek lub [właściciela, który udostępnił obrazy](https://github.com/panel-assistant/android/issues/3).
 
 :::caution
-Czujnik zbliżenia jest zarejestrowany w `SensorManager` z `Proximity=yes · Binary · 0/1 cm`. Na S9E zgłaszającego nie dostarczał zdarzeń, podczas gdy czujnik światła działał (około 46 lx). Zgłaszający potwierdził zbliżenie przez `gpio18`. [Kolejne zgłoszenie](https://github.com/panel-assistant/android/issues/5).
+Firmware 1.1.0 może usunąć dane z panelu. Czyści `/data`, jeśli ilość wolnego miejsca na tej partycji spadnie poniżej 100 MB, a rozruch nie zakończy się w ciągu 180 sekund.
 :::
 
-Profil S9E aplikacji odczytuje zbliżenie z GPIO 18 przez pomocnika root.
+Firmware 1.0.2 uruchamia tryb odzyskiwania po pięciu przerwanych rozruchach. W wersji 1.1.0 usunięto ten mechanizm. Dla żadnej z tych wersji nie udokumentowano kombinacji przycisków zasilania i głośności uruchamiającej tryb odzyskiwania. Przed jakimikolwiek operacjami na partycjach przeczytaj poradnik [Kopia zapasowa i przywracanie firmware](/pl/hardware/guides/firmware-backup-and-restore/#per-panel-notes).
 
-```bash
-cat /sys/class/gpio/gpio18/value   # 1 = near, 0 = far  (no export needed — reporter-confirmed)
-```
-
-Profil S9E deklaruje `sensors.proximity_gpio: 18`. Pomocnik root utrzymuje otwarty deskryptor wartości i natychmiast przesyła zmiany, gdy jądro obsługuje zbocza GPIO. W przeciwnym razie sprawdza ten sam deskryptor dwa razy na sekundę. Utrata deskryptora jest jawnie zgłaszana, więc Home Assistant pokazuje niedostępny czujnik, dopóki odzyskany strumień pomocnika nie dostarczy bieżącej wartości. Sygnał używa tej samej konfiguracji z przewodnikiem i zapisanej kalibracji co czujniki Androida. Skalibrowana obecność i gesty stają się dostępne po udanej konfiguracji. Zgłaszający potwierdził **0 daleko, 1 blisko** dla GPIO 18, a konfiguracja mierzy końce zakresu. Światło otoczenia używa `SensorManager`. W dołączonym profilu temperatura i wilgotność pomieszczenia korzystają z bezpośredniej ścieżki czujnika I²C pomocnika root.
-
-## Podsumowanie modelu dostępu
-
-- **Przekaźniki:** `switch.<panel>_relay1` i `switch.<panel>_relay2` przez klasę sysfs przekaźników (root); sprawdzane są `strelay` i `st_relay`.
-- **Przyciski:** `event.<panel>_button` z `KEYCODE_F1` do `KEYCODE_F4` i odpowiednimi zdarzeniami `_RELEASED` przez pomocnika root.
-- **LED przycisków:** `light.<panel>_button_led1` do `light.<panel>_button_led4` przez `su` (GPIO 147 do 150, eksportowane na żądanie).
-- **Zbliżenie:** skalibrowany `binary_sensor.<panel>_proximity` i znormalizowany `sensor.<panel>_proximity_level` ze strumienia utrzymywanego `gpio18` pomocnika root.
-- **Światło:** `sensor.<panel>_illuminance` przez `SensorManager`, według relacji działający.
-- **Temperatura i wilgotność pomieszczenia:** odczytywane przez pomocnika root bezpośrednią ścieżką I²C zdefiniowaną w profilu.
-- **Wyłączenie ekranu:** dołączony profil wybiera `su-blpower`, aby wyłączyć podświetlenie, pozostawiając Androida interaktywnym. Aplikacja najpierw próbuje pomocnika root i może użyć `su` z aplikacji, jeśli pomocnik nie odpowiada.
+<a id="sources"></a>
 
 ## Źródła
 
-- [Zgłoszenie Smatek S9E na GitHubie](https://github.com/panel-assistant/android/issues/3): `/diag` zgłaszającego (ciągi wykrywania, zbliżenie `SensorManager`), zmiana klasy `st_relay` na `strelay` i dwa obrazy firmware.
-- Fabryczny firmware Smatek S9E udostępniony przez zgłaszającego: 1.0.2 (20240712) i 1.1.0 (20251202), dwa przeanalizowane obrazy. Oryginalne odnośniki Smatek (`docs.smatek.store:10001`) nie są już dostępne.
-- [seaky/nspanel_pro_tools_apk, zgłoszenie 98 „Add Smatek S9E Support”](https://github.com/seaky/nspanel_pro_tools_apk/issues/98): ścieżki sterowania przekaźnikiem (`st_relay`), przyciskami (kody 131–134), LED przycisków (GPIO 147–150) i zbliżeniem (GPIO 18).
-- [Społeczność Home Assistant: „Smatek S9E Touch Panel”](https://community.home-assistant.io/t/smatek-s9e-touch-panel/828244): aktualizacja WebView, skrypty zbliżenia GPIO 18, uwagi o integracji.
-- [Strona produktu Smatek S9E](https://smatek.com/product/10-1-inch-smart-control-panel-s9e/) i [wariant PoE S9PE-NZ](https://smatek.com/product/10-1-inch-android-panel-s9e-nz/): SoC, RAM i pamięć, ekran, czujniki i łączność.
-- [Specyfikacja Smatek S9E (PDF)](https://smatek.com/wp-content/uploads/2025/03/Smatek-S9E-10-Super-Smart-Control-Panelin-wall-SPEC.pdf): skan graficzny bez możliwości wyodrębnienia tekstu, ale źródłowy arkusz danych.
+- [Zgłoszenie dotyczące Smatek S9E na GitHubie](https://github.com/panel-assistant/android/issues/3): dwa obrazy firmware.
+- [Działające przekaźniki i diody LED przycisków na firmware 1.1.0](https://github.com/panel-assistant/android/issues/93) i [wykrywanie zbliżenia przez GPIO 18](https://github.com/panel-assistant/android/issues/5): relacje właścicieli.
+- [seaky/nspanel_pro_tools_apk, zgłoszenie 98 „Dodanie obsługi Smatek S9E”](https://github.com/seaky/nspanel_pro_tools_apk/issues/98): ścieżki sterowania.
+- [Społeczność Home Assistant: „Panel dotykowy Smatek S9E”](https://community.home-assistant.io/t/smatek-s9e-touch-panel/828244).
+- [Strona produktu Smatek S9E](https://smatek.com/product/10-1-inch-smart-control-panel-s9e/).
+- [Smatek S9E-NZ z zasilaniem sieciowym](https://smatek.com/product/10-1-inch-android-panel-s9e-nz/).
+- [Smatek S9PE-NZ z zasilaniem PoE](https://smatek.com/product/10-inch-poe-android-smart-control-panel-s9pe-nz/).
+- [Specyfikacja Smatek S9E (PDF)](https://smatek.com/wp-content/uploads/2025/03/Smatek-S9E-10-Super-Smart-Control-Panelin-wall-SPEC.pdf).

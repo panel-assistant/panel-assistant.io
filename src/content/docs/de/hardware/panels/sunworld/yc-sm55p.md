@@ -1,11 +1,11 @@
 ---
 title: Sunworld YC-SM55P
-description: Von einem Besitzer gemeldete Dashboard-Kompatibilität und begrenzte Testergebnisse für das Sunworld YC-SM55P.
+description: Verbinde ein Sunworld YC-SM55P mit Panel Assistant und erfahre, was laut einem Besitzer funktioniert.
 vendor: Sunworld
 model: YC-SM55P
 android: '14'
-screen: 5.5 in, 1280 × 720
-support: Community-tested
+screen: 5,5 Zoll, 1280 × 720
+support: Von der Community getestet
 evidence: []
 ownerReports:
   - schemaVersion: 1
@@ -30,28 +30,50 @@ ownerReports:
     results:
       - behavior: dashboard
         outcome: works
-        notes: Der Besitzer meldete, dass das Dashboard auf dem Gerät unter Generic funktionierte. Der integrierte Renderer meldete, dass es gerendert wurde. Die Touch-Bedienung wurde nicht separat bestätigt.
+        notes: Laut Besitzer funktionierte das Dashboard mit dem Profil Generic. Der integrierte Renderer meldete den Status „rendered“. Die Touch-Bedienung wurde nicht separat bestätigt.
       - behavior: proximity
         outcome: not-fitted
-        notes: Der Besitzer bestätigte, dass keine Näherungshardware vorhanden war.
+        notes: Der Besitzer bestätigte, dass kein Näherungssensor verbaut war.
       - behavior: leds
         outcome: not-fitted
         notes: Der Besitzer meldete, dass keine farbigen LEDs vorhanden waren.
     limitations:
       - Der Bericht bezieht sich auf Generic. Das später veröffentlichte Community-Profil belegt weder seine Aktivierung noch die Hardwareunterstützung.
-      - Als Sunworld YC-SM55P verkauft, mit einer Portworld P76S01 als Platine. Die unveränderte Android-Modellkennung lautet rk3576s_u.
+      - Als Sunworld YC-SM55P mit einer Platine vom Typ Portworld P76S01 verkauft. Die unveränderte Android-Modellkennung lautet rk3576s_u.
       - Der Besitzer bestätigte, dass keine Kamera verbaut war. Angaben in der Firmware allein belegen keine physisch vorhandene Hardware.
-sourceCommit: d4bc441d28602654b5d4238abf58e5892392d3e6
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-Ein Besitzer meldete grundlegende Dashboard-Kompatibilität unter Generic. Die Ergebnisse zu einzelnen Bedienelementen und Sensoren stehen unten getrennt. Die Angaben stammen aus einem Besitzerbericht. Sie ersetzen keine Prüfung am Prüfstand und erlauben keine Aussage über alle Firmwareversionen.
+<a id="initial-debugging-access"></a>
 
 ## Erster Debugging-Zugang
 
-Der untersuchte Build (`P76S01-A14-55P-MIPI-720x1280-20260722-V0.02`) enthält unverändertes Android 14 (`Launcher3QuickStep` und Android-Standardeinstellungen ohne Kiosksperre des Herstellers). **USB-Debugging und Netzwerk-ADB auf TCP-Port 5555 sind ab Werk aktiviert.** Verbinde das Panel mit WLAN oder Ethernet, lies seine IP-Adresse in den Einstellungen ab und gib in Panel Assistant `<ip>:5555` ein. Alternativ kannst du ein USB-Datenkabel anschließen und den [USB-Installer](/de/install/install-over-usb/) verwenden. Auch der Standardweg für Android 14 ist verfügbar. Öffne **Einstellungen → Über das Tablet → Build-Nummer**, tippe siebenmal darauf und öffne dann **System → Entwickleroptionen**.
+1. Verbinde das Panel mit WLAN oder Ethernet und lies seine IP-Adresse in den Einstellungen ab.
+2. Wähle in Panel Assistant **Panel in deinem Netzwerk hinzufügen** und gib die Adresse ohne Port ein. Panel Assistant probiert automatisch Port 5555 aus.
 
-Händler bieten auch Varianten mit Android 11 oder 13 an, deren Firmware nicht geprüft wurde. Kläre daher vor der Bestellung, welche Android-Version du bekommst. Wenn das Panel festhängt, siehe [Ein festhängendes Panel wiederherstellen](/de/hardware/guides/rescue-a-stuck-panel/).
+Alternativ kannst du ein USB-Datenkabel und den [USB-Installer](/de/install/install-over-usb/) verwenden. Wo sich der USB-Anschluss am Gehäuse befindet, ist hier nicht dokumentiert.
 
-## Veröffentlichte technische Daten
+Der untersuchte Build basiert auf Android 14: `P76S01-A14-55P-MIPI-720x1280-20260722-V0.02`. USB-Debugging und Netzwerk-ADB auf TCP-Port 5555 sind ab Werk aktiviert.
 
-Ein AliExpress-Angebot mit Sunworld im Markenfeld beschreibt einen 5.5-Zoll-IPS-Bildschirm mit 1280 × 720, zwei Mikrofone, einen Lautsprecher mit 1 W Leistung, RJ45 und eine Stromversorgung mit 12 V DC oder über Ethernet. Laut Angebot hat das Panel keine Kamera. Im Titel steht außerdem RS485. Verkäufer bieten das Panel mit Android 11 oder 13 an. Der obige Besitzerbericht bezieht sich auf ein Gerät mit Android 14. Die technischen Daten stammen aus Verkäuferangaben im [Angebot](https://www.aliexpress.com/item/1005012430488902.html), das im November 2026 gelesen wurde. Für diese Daten liegen hier keine Messungen vor.
+Wenn das Debugging auf deinem Panel deaktiviert ist, tippe siebenmal auf **Einstellungen → Über das Tablet → Build-Nummer**. Öffne dann **System → Entwickleroptionen** und [aktiviere das Debugging](/de/install/prepare-a-panel/#1-developer-options-and-debugging-are-on).
+
+Wenn das Panel festhängt, siehe [Ein festhängendes Panel wiederherstellen](/de/hardware/guides/rescue-a-stuck-panel/).
+
+<a id="what-works"></a>
+
+## Was funktioniert
+
+Ein Besitzer meldete, dass das Dashboard unter Android 14 mit dem Profil Generic funktionierte. Die Bedienelemente und Sensoren sind im Besitzerbericht oben aufgeführt. Bei anderen Firmwareversionen kann es Abweichungen geben.
+
+<a id="before-you-buy"></a>
+
+## Vor dem Kauf
+
+Frag den Verkäufer, welche Android-Version du bekommst. Einige Angebote nennen Android 11 oder 13. Diese Angaben sind nicht bestätigt.
+
+[Ein AliExpress-Angebot](https://www.aliexpress.com/item/1005012430488902.html) enthielt im November 2026 folgende Angaben:
+
+- IPS-Bildschirm, keine Kamera
+- zwei Mikrofone, Lautsprecher mit 1 W
+- RJ45-Netzwerkanschluss, RS485 wird nur im Titel erwähnt
+- Stromversorgung mit 12 V Gleichstrom oder über Ethernet

@@ -1,40 +1,41 @@
 ---
 title: Limiar da interface moderna do Home Assistant
-description: O Home Assistant disponibiliza uma versão moderna e uma versão de compatibilidade do painel de controlo. O motor do navegador do painel determina qual recebe. Consulte o limiar atual, como tem evoluído e as consequências de ficar abaixo dele.
+description: A versão mais antiga do motor do navegador que recebe o painel de controlo moderno do Home Assistant, as consequências de ficar abaixo do limiar e a evolução desse limiar.
 sidebar:
   label: Limiar da interface moderna
   order: 2.5
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
 import FrontendFloor from '../../../../../components/FrontendFloor.astro';
 
-O Home Assistant disponibiliza duas versões do painel de controlo. Sempre que um painel abre o Home Assistant, a página verifica o motor do navegador. Um motor que atinja ou ultrapasse o **limiar da interface moderna** recebe a versão moderna. Os motores mais antigos recebem a versão de compatibilidade, convertida para JavaScript de uma versão anterior e com código adicional de compatibilidade.
+Verifique se a versão do motor do navegador do painel atinge ou ultrapassa o **limiar da interface moderna** indicado abaixo. Um motor mais antigo recebe a versão de compatibilidade, uma versão mais lenta do painel de controlo do Home Assistant.
+
+Na maioria dos painéis, o motor é o WebView de sistema do Android. Compare, por isso, a respetiva versão do Chromium. O guia [Atualizar o WebView de sistema](/pt-pt/hardware/guides/update-the-webview/) explica como consultar a versão instalada e passar para uma versão mais recente.
 
 <FrontendFloor current />
 
-Na maioria dos painéis, o motor é o WebView de sistema do Android. O número a comparar é, por isso, a respetiva versão do Chromium. O guia [Atualizar o WebView de sistema](/pt-pt/hardware/guides/update-the-webview/) explica como consultar a versão instalada e passar para uma versão mais recente.
+O limiar pode mudar a cada versão do Home Assistant. Para o Chromium, tem subido cerca de uma versão por mês desde a 2026.9, pelo que convém manter o WebView atualizado.
 
 <a id="what-the-legacy-build-costs"></a>
 
 ## O custo da versão de compatibilidade
 
-Um painel abaixo do limiar continua a apresentar o painel de controlo, desde que o motor não seja demasiado antigo para o conseguir mostrar. Por isso, é fácil não reparar na diferença. Estas são as consequências.
+Um painel abaixo do limiar continua a apresentar o painel de controlo, a menos que o motor seja demasiado antigo para o conseguir mostrar. A versão de compatibilidade tem as seguintes desvantagens:
 
-- **Velocidade.** A versão de compatibilidade é maior e exige mais trabalho do navegador. Nos painéis com processadores lentos, isso nota-se sobretudo no primeiro carregamento do painel de controlo.
-- **Testes.** Os programadores do Home Assistant e a maioria dos utilizadores usam a versão moderna. Os problemas que só surgem na versão de compatibilidade acabam por ser detetados mais tarde.
-- **Cartões personalizados.** Os cartões e painéis instalados pelo HACS trazem código próprio, escrito para navegadores atuais. O Home Assistant não converte esse código para a versão de compatibilidade, pelo que alguns não carregam num motor antigo.
-- **Correções de segurança.** O Chromium só publica correções de segurança para as versões atuais, que ficam acima do limiar do Home Assistant. Um motor abaixo do limiar deixou, por isso, de as receber.
+- **Velocidade.** É maior e exige mais do processador do painel, o que se nota sobretudo no primeiro carregamento do painel de controlo.
+- **Testes.** A maioria dos utilizadores do Home Assistant usa a versão moderna, pelo que os problemas que só surgem na versão de compatibilidade são detetados mais tarde.
+- **Cartões personalizados.** Alguns cartões e painéis instalados pelo HACS não carregam num motor antigo.
+- **Correções de segurança.** O Chromium só publica correções de segurança para as versões atuais, que ficam acima do limiar. Um motor abaixo do limiar já não as recebe.
 
-## O limiar muda
-
-O Home Assistant define o limiar em função das versões dos navegadores em uso quando compila a interface de cada versão. É por isso que o limiar pode mudar de uma versão para outra. Para o Chromium, foi 109 durante a maior parte de 2025 e 2026, até o Home Assistant 2026.9 o subir para 129. Desde então, tem subido cerca de uma versão por mês. Um WebView que hoje ultrapasse o limiar pode ficar abaixo dele mais tarde, se não for atualizado.
-
-Manter todos os painéis acima do limiar é um dos principais objetivos do Panel Assistant.
+<a id="floor-history"></a>
 
 ## Histórico do limiar
 
-A tabela mostra a versão mínima de cada motor que recebe a versão moderna, para cada versão do Home Assistant desde a 2025.1. O Edge, o Opera e o Samsung Internet recebem a versão moderna se a sua versão atingir o limiar da respetiva coluna ou se a sua versão do Chromium atingir o da coluna Chromium. Uma atualização do Home Assistant pode fazê-los passar para a versão de compatibilidade mesmo que a coluna Chromium não mude. Os restantes navegadores baseados no Chromium recebem a versão moderna quando a sua versão do Chromium atinge o limiar dessa coluna. Um iPad apresenta-se como Safari num Mac quando pede a versão para computador dos sites, que é a predefinição. Em modo móvel, apresenta-se como um iPhone.
+A tabela mostra a versão mínima de cada motor que recebe a versão moderna, para cada versão do Home Assistant desde a 2025.1.
+
+- O Edge, o Opera e o Samsung Internet recebem a versão moderna se a sua versão atingir o limiar da respetiva coluna ou se a sua versão do Chromium atingir o da coluna Chromium.
+- Para os restantes navegadores baseados no Chromium, consulte a coluna Chromium.
+- Um iPad é considerado equivalente ao Safari num Mac quando pede a versão para computador dos sites, que é a predefinição. Caso contrário, é considerado equivalente a um iPhone.
 
 <FrontendFloor />
-
-Esta tabela é gerada a partir do teste `isModern` da interface de cada versão, em `hass_frontend/index.html`, no pacote `home-assistant-frontend` cuja versão o Home Assistant fixa. É atualizada automaticamente quando o Home Assistant publica uma versão.

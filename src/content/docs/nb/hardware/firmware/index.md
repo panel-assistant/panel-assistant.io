@@ -1,47 +1,39 @@
 ---
 title: Fastvare
-description: Bla gjennom indekserte fastvareversjoner for Sonoff, Shelly og Meta Portal etter modell og versjon, med registrert tilgjengelighet og arkivlenker.
+description: Finn fastvareutgaver for Sonoff, Shelly og Meta Portal i indeksen etter modell og versjon, med opplysninger om tilgjengelighet og lenker til arkiverte kopier.
 sidebar:
   label: Oversikt
   order: 0
-sourceCommit: d065bdd77558dea8c6c28cb09dddd98e83118cf7
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-Produsenter av veggpaneler publiserer nesten ingen informasjon om fastvaren sin. Nedlastingsadresser er ikke offentlig oppført, endres uten varsel og forsvinner når en nyere versjon kommer, og versjonsmerknader mangler ofte. Fastvareindeksen registrerer det som er funnet, slik at en kjent versjon fortsatt kan finnes, verifiseres og, dersom den er arkivert, hentes etter at produsenten har fjernet den.
+[Finn en fastvareutgave etter modell og versjon](/nb/hardware/firmware/builds/). Hvis produsentens lenke ikke lenger virker, kan du bruke den arkiverte kopien dersom den er registrert. Les [Sikkerhetskopiering og gjenoppretting av fastvare](/nb/hardware/guides/firmware-backup-and-restore/) før du endrer fastvaren på et panel.
 
-Hvis du vil bidra til støtte for et panel som ennå ikke er dekket, kan du følge [veiledningen for å sende inn en fastvaredump](/nb/hardware/firmware/submit/) for å samle inn og dele en skrivebeskyttet ADB-dump med personlige identifikatorer fjernet som beskrevet i veiledningen.
+:::danger[Shelly Wall Display – behold fastvare 2.8.5 eller eldre]
+**Ikke oppgrader X2i, XL, X1i, U1 eller D1 til fastvare 2.8.6 eller 2.8.7 ennå.** I begge versjonene erstatter Shellys egen startskjerm den du har valgt, hver gang den kjøres eller startappen endres. Du kan ikke angre noen av oppgraderingene fra Shellys innstillingsmeny, fordi valget **Avinstaller alle oppdateringer** ble fjernet i versjon 2.8.6.
 
-<a id="what-the-index-records"></a>
-
-## Hva indeksen registrerer
-
-Indeksen registrerer modell, versjon, nedlastingsadresse og størrelse for hver fastvarefil, med tilgjengelighetskontroller og Wayback-kopier der slike er registrert. [Bla gjennom alle indekserte utgaver etter modell og versjon](/nb/hardware/firmware/builds/). [Kildedatafilene](https://github.com/panel-assistant/panel-assistant.io/tree/main/tools/firmware-index) kombinerer katalogdata fra Sonoff og Shelly med manuelt kontrollerte pakkemetadata for Meta Portal. Den daglige URL-overvåkingen gir tilgjengelighetshistorikk for Sonoff og Shelly.
-
-:::note
-Indeksen viser bare versjoner som er funnet. En manglende oppføring fastslår ikke om produsenten har gitt ut den versjonen.
+Den opprinnelige Wall Display og X2 (Gen 1, `WallDisplay`) har ikke dette problemet med startskjermen. Se [fastvareadvarselen for Shelly](/nb/hardware/panels/shelly/#current-firmware-and-compatibility).
 :::
 
 <a id="firmware-by-vendor"></a>
 
 ## Fastvare etter produsent
 
-:::danger[Shelly Wall Display – behold fastvare 2.8.5 eller eldre]
-**Ikke oppgrader nyere Shelly Wall Display-modeller (X2i, XL, X1i, U1 eller D1) til fastvare 2.8.6 eller 2.8.7 før kompatibiliteten er verifisert.** På WallDisplayV2-modeller fjerner fastvare 2.8.6 kontrollen som kunne unnta enkelte modeller fra enhetseierens låsing av startappen, og legger til overvåking av `ACTION_PREFERRED_ACTIVITY_CHANGED` som uten vilkår setter Shellys Stargate tilbake som vedvarende foretrukket HOME-app hver gang Stargates hovedaktivitet kjører eller HOME-appen endres (Gen 1 `WallDisplay` kompilerer en no-op `DeviceAdminBridge`-stub og utelater `ShellyDeviceAdminReceiver` og `PreferredActivityReceiver`, så den håndhever ikke denne HOME-låsingen); fastvare 2.8.6 fjerner også **Uninstall all updates**. Fastvare 2.8.7 beholder den samme låsingen. Se [fastvareadvarselen for Shelly Wall Display](/nb/hardware/panels/shelly/#current-firmware-and-compatibility).
-:::
+- **Sonoff NSPanel Pro:** [nedlastingsadresser, oppdateringsvei og fremgangsmåte for flashing](/nb/hardware/firmware/nspanel-pro/). Versjonsindeksen viser 86P og 120P hver for seg.
+- **Shelly Wall Display:** [slik velger og installerer du en fastvareutgave](/nb/hardware/panels/shelly/#firmware-ota-mechanism). Versjonsindeksen viser hvilke oppdateringsfiler hver dokumenterte modell bruker.
+- **Meta Portal:** [fastvareutgaver for hver modell](/nb/hardware/panels/meta/#firmware), med arkiverte nedlastinger fra produsenten.
+- **Smatek S9E:** [de to versjonene fra produsenten som vi har analysert](/nb/hardware/panels/smatek/s9e/#firmware-versions). De opprinnelige nedlastingslenkene virker ikke lenger.
 
-- [Sonoff NSPanel Pro](/nb/hardware/firmware/nspanel-pro/): URL-mønsteret for CoolKit CDN, hvordan en adresse verifiseres, oppdateringsveien og fremgangsmåten for flashing som er verifisert på maskinvaren. [86P- og 120P-utgaver](/nb/hardware/firmware/builds/) er oppført hver for seg.
-- Shelly Wall Display: OTA-sporene, oppdateringsadressene og filformatet beskrives på [siden for Shelly Wall Display-familien](/nb/hardware/panels/shelly/#firmware-ota-mechanism). [Versjonsindeksen](/nb/hardware/firmware/builds/) knytter delte OTA-spor til hver dokumenterte modell.
-- [Meta Portal](/nb/hardware/panels/meta/): [versjonsindeksen](/nb/hardware/firmware/builds/) viser manuelt kontrollerte pakkemetadata og lenker til arkiverte nedlastinger fra produsenten.
-- Smatek S9E: de to analyserte originalavbildningene og forskjellene mellom dem er beskrevet på siden [Smatek S9E](/nb/hardware/panels/smatek/s9e/#firmware-versions).
+Hvis panelet ditt ennå ikke er omtalt, kan du [sende oss en kopi av fastvaren](/nb/hardware/firmware/submit/) for å hjelpe oss med å legge til støtte for panelet.
 
-Les [Sikkerhetskopiering og gjenoppretting av fastvare](/nb/hardware/guides/firmware-backup-and-restore/) før du endrer fastvaren på et panel.
+Indeksen viser bare utgaver som er funnet, så en utgave kan finnes selv om den mangler i indeksen. At en utgave er oppført, betyr ikke at vi har vurdert den.
 
 <a id="firmware-updates-and-capabilities"></a>
 
 ## Fastvareoppdateringer og funksjoner
 
-Panel Assistants vurderinger av nye panelfamilier og produsentenes fastvareutgaver tar hensyn til både sikkerhetsrettelser og nyttig tilgang for eieren, blant annet mulige [veier via CVE-2026-43499](/nb/hardware/guides/root-access/#potential-routes-on-other-firmware). En indeksert nedlasting er ikke bevis på at versjonen er vurdert.
+En oppdatering kan rette en sikkerhetsfeil og samtidig fjerne tilgangen som funksjoner i Panel Assistant trenger. Sjekk den nøyaktige modellen og fastvareutgaven din på [siden for panelet](/nb/hardware/#panels) før du oppdaterer. Utsetter du en oppdatering, må du også vente på sikkerhetsrettelsene den inneholder. Vei derfor disse opp mot tilgangen du vil miste.
 
-Når det er verifisert at en oppdatering stenger tilgang som gir nyttige Panel Assistant-funksjoner, bør modellens veiledning angi nøyaktig hvilke versjoner som fungerer og hvilke som rammes, funksjonen som går tapt, sikkerhetskonsekvensen av å beholde den eldre versjonen og den tilgjengelige gjenopprettingsveien. Da kan det anbefales å utsette akkurat den oppdateringen dersom funksjonsnytten forsvarer sikkerhetsavveiningen for det aktuelle oppsettet. Dette er ingen anbefaling om å beholde all sårbar fastvare eller nedgradere et panel.
+Et råd om å utsette én oppdatering er ikke et råd om å nedgradere eller beholde alle gamle fastvareversjoner.
 
-Sjekk den nøyaktige modellen og versjonen din mot veiledningen før du bestemmer deg. En rettelse i oppstrøms Linux beviser ikke at produsenten har levert den; en uendret kjerneversjon beviser ikke at den mangler. Uten verifiserte bevis for den spesifikke versjonen må både bevaring av funksjoner og sårbarhetsstatus regnes som ukjent.
+Hvis fastvareutgaven din ikke er omtalt på siden for panelet, må du regne det som uavklart både om du mister tilgang og om sikkerhetsfeilen er rettet. [Kjerneversjonen alene](/nb/hardware/guides/root-access/#potential-routes-on-other-firmware) viser ikke om en feil er rettet.

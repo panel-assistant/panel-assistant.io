@@ -1,40 +1,41 @@
 ---
 title: Seuil de l’interface moderne de Home Assistant
-description: Home Assistant sert une version moderne et une version de compatibilité de son tableau de bord. Le moteur du navigateur du panneau détermine laquelle il reçoit. Consultez le seuil actuel, son évolution et les conséquences d’un passage sous ce seuil.
+description: La version minimale du moteur de navigateur pour afficher le tableau de bord moderne de Home Assistant, les conséquences d’un passage sous ce seuil et son évolution.
 sidebar:
   label: Seuil de l’interface moderne
   order: 2.5
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
 import FrontendFloor from '../../../../../components/FrontendFloor.astro';
 
-Home Assistant distribue son tableau de bord en deux versions. Chaque fois qu’un panneau ouvre Home Assistant, la page vérifie le moteur du navigateur. Un moteur qui atteint ou dépasse le **seuil de l’interface moderne** reçoit la version moderne. Un moteur plus ancien reçoit la version de compatibilité, convertie dans une version plus ancienne de JavaScript et enrichie de code de compatibilité.
+Vérifiez que le moteur du navigateur de votre panneau atteint ou dépasse le **seuil de l’interface moderne** indiqué ci-dessous. Un moteur plus ancien reçoit la version de compatibilité, une version plus lente du tableau de bord de Home Assistant.
+
+Sur la plupart des panneaux, le moteur est le WebView du système Android. Comparez donc sa version de Chromium au seuil. Consultez [Mettre à jour le WebView système](/fr/hardware/guides/update-the-webview/) pour savoir comment vérifier cette version et passer à une version supérieure.
 
 <FrontendFloor current />
 
-Sur la plupart des panneaux, le moteur est le WebView du système Android. Comparez donc sa version de Chromium au seuil. Consultez [Mettre à jour le WebView système](/fr/hardware/guides/update-the-webview/) pour savoir comment vérifier cette version et passer à une version supérieure.
+Le seuil peut changer à chaque version de Home Assistant. Pour Chromium, il augmente d’environ une version par mois depuis la version 2026.9. Gardez donc le WebView à jour.
 
 <a id="what-the-legacy-build-costs"></a>
 
 ## Ce que coûte la version de compatibilité
 
-Un panneau sous le seuil affiche toujours un tableau de bord, sauf si son moteur est trop ancien pour l’afficher. La différence peut donc passer inaperçue. Voici les conséquences.
+Un panneau sous le seuil affiche toujours un tableau de bord, sauf si son moteur est trop ancien pour l’afficher. Voici les inconvénients de la version de compatibilité.
 
-- **Vitesse.** La version de compatibilité est plus volumineuse et sollicite davantage le navigateur. Les panneaux aux processeurs lents le ressentent surtout au premier chargement du tableau de bord.
-- **Tests.** Les développeurs et la plupart des utilisateurs de Home Assistant utilisent la version moderne. Les problèmes propres à la version de compatibilité sont donc détectés plus tard.
-- **Cartes personnalisées.** Les cartes et panneaux installés via HACS apportent leur propre code, écrit pour les navigateurs actuels. Home Assistant ne l’adapte pas à la version de compatibilité. Certains de ces éléments ne se chargent donc pas sur un moteur ancien.
-- **Correctifs de sécurité.** Seules les versions actuelles de Chromium reçoivent ses correctifs de sécurité. Elles sont au-dessus du seuil de Home Assistant, donc un moteur sous le seuil ne les reçoit plus.
+- **Vitesse.** Elle est plus volumineuse et sollicite davantage le processeur du panneau, surtout au premier chargement du tableau de bord.
+- **Tests.** La plupart des utilisateurs de Home Assistant utilisent la version moderne. Les problèmes propres à la version de compatibilité sont donc détectés plus tard.
+- **Cartes personnalisées.** Certaines cartes et certains panneaux installés via HACS ne se chargent pas sur un moteur ancien.
+- **Correctifs de sécurité.** Seules les versions actuelles de Chromium reçoivent ses correctifs de sécurité. Elles sont au-dessus du seuil. Un moteur sous le seuil ne les reçoit plus.
 
-## Le seuil évolue
-
-Home Assistant fixe le seuil à partir des versions de navigateurs utilisées au moment de compiler l’interface de chaque version. Le seuil peut donc changer d’une version à l’autre. Pour Chromium, il était à 109 pendant la majeure partie de 2025 et de 2026. Home Assistant 2026.9 l’a fait passer à 129, et il augmente d’environ une version par mois depuis. Un WebView qui dépasse le seuil aujourd’hui risque de passer sous le seuil plus tard si vous ne le mettez pas à jour.
-
-Maintenir tous les panneaux au-dessus du seuil est l’un des principaux objectifs de Panel Assistant.
+<a id="floor-history"></a>
 
 ## Historique du seuil
 
-Le tableau indique la version minimale de chaque moteur qui reçoit la version moderne, pour chaque version de Home Assistant depuis la 2025.1. Edge, Opera et Samsung Internet reçoivent cette version si leur propre version atteint le seuil de leur colonne ou si leur version de Chromium atteint le seuil de la colonne Chromium. Une mise à jour de Home Assistant peut donc les faire passer à la version de compatibilité même si la colonne Chromium ne change pas. Les autres navigateurs basés sur Chromium reçoivent la version moderne dès que leur version de Chromium atteint le seuil de cette colonne. Un iPad s’identifie comme Safari sur Mac quand il demande la version pour ordinateur des sites, son réglage par défaut. En mode mobile, il s’identifie comme un iPhone.
+Pour chaque version de Home Assistant depuis la version 2025.1, le tableau indique la version minimale de chaque moteur requise pour obtenir l’interface moderne.
+
+- Edge, Opera et Samsung Internet reçoivent la version moderne si leur propre version atteint le seuil de leur colonne ou si leur version de Chromium atteint le seuil de la colonne Chromium.
+- Pour les autres navigateurs basés sur Chromium, consultez la colonne Chromium.
+- Un iPad est considéré comme Safari sur Mac quand il demande la version pour ordinateur des sites, son réglage par défaut. Sinon, il est considéré comme un iPhone.
 
 <FrontendFloor />
-
-Ce tableau est généré à partir du test `isModern` de l’interface de chaque version (dans `hass_frontend/index.html`, dans le paquet `home-assistant-frontend` dont Home Assistant fixe la version). Il est mis à jour automatiquement à chaque publication d’une version de Home Assistant.

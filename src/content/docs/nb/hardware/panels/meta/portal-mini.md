@@ -1,6 +1,6 @@
 ---
 title: Meta Portal Mini
-description: Maskinvareopplysninger om Meta Portal Mini, en 8-tommers Portal av andre generasjon med samme Qualcomm QCS605-plattform som den målte Portal 10" (2. generasjon), og hva du kan forvente av Panel Assistant.
+description: Slik setter du opp Panel Assistant på Meta Portal Mini med 8-tommers skjerm. Se maskinvareopplysningene for denne modellen, som ennå ikke er testet.
 vendor: Meta
 model: Portal Mini
 soc: Qualcomm QCS605
@@ -9,55 +9,62 @@ screen: 8 tommer, 1280 × 800
 support: Ikke testet
 root: Ingen root. Metas ADB-bryter forventes å være tilstrekkelig.
 webview_ships_with: 'Ikke fastslått for denne modellen'
-webview_can_reach: 'Ikke fastslått. Fabrikkfastvarens begrensning til Metas egen WebView er bekreftet på Portal 10" (2. generasjon), ikke på denne modellen.'
+webview_can_reach: 'Ikke fastslått. Fastvaren godtar bare Metas egen WebView, så bare Meta kan øke versjonsnummeret. Dette fremgår av fastvaren, men er ennå ikke sjekket på en enhet.'
 released: '2019'
 evidence: [documented, platform]
 sidebar:
   label: Portal Mini
   order: 2
-sourceCommit: e0363f58e1f5d1e1ef290e2bc3b240e3a89b015c
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-:::note
-**Ikke testet.** Ingen Portal Mini er kjørt med Panel Assistant ennå. Én eier rapporterer at den identifiserer seg som `omni`, samme Android-plattform som [Portal 10" (2. generasjon)](/nb/hardware/panels/meta/portal-10-gen2/). Den får da serieprofilen for Meta Portal.
-:::
+**Ikke testet.** Ingen har kjørt Panel Assistant på en Portal Mini ennå.
 
-Portal Mini er den minste Portal-modellen av andre generasjon, med en skjerm på 8 tommer. En publisert demontering identifiserer samme Qualcomm **QCS605**-prosessor som vi målte i 10" (2. generasjon), og like mye minne. Bortsett fra skjermen forventes den derfor å oppføre seg som den modellen.
+Følg trinnene for [Portal 10" (2. generasjon)](/nb/hardware/panels/meta/portal-10-gen2/). De forventes å fungere her også.
 
-|            | Portal Mini                                         | Portal 10" (2. generasjon), målt |
-| ---------- | --------------------------------------------------- | -------------------------------- |
-| Skjerm     | 8 tommer, 1280×800                                  | 10,1 tommer, 1280×800            |
-| SoC        | Qualcomm QCS605 (demontering fra TechInsights)      | Qualcomm QCS605                  |
-| RAM        | 3 GB LPDDR4X                                        | Ca. 3 GB                         |
-| Lagring    | 8 GB                                                | 6,7 GB til apper og data         |
-| Android    | 10                                                  | 10                               |
-| Tilkobling | Wi-Fi 5, Bluetooth 5.0, USB-C bak høyttalergitteret | Wi-Fi, Bluetooth LE, USB-C       |
-| Lansert    | 2019                                                | 2019                             |
+<a id="set-it-up"></a>
 
-<a id="setup-and-use"></a>
+## Slik setter du den opp
 
-## Oppsett og bruk
+1. Les [Før du kjøper](/nb/hardware/panels/meta/portal-10-gen2/#before-you-buy). Du må forbli pålogget Facebook-kontoen din, ellers kan du miste muligheten til å slå på ADB igjen.
+2. [Slå på ADB](/nb/hardware/panels/meta/portal-10-gen2/#enabling-adb) (USB-feilsøking). Som standard slås ADB av ved omstart.
+3. [Installer Panel Assistant](/nb/hardware/panels/meta/portal-10-gen2/#installing-panel-assistant). **Zoom (%)** er som standard satt til 100 på Portal Mini, ikke 85. Endre verdien bare hvis dashbordet ser feil ut.
+4. Valgfritt: Slå på innstillingen **Hold USB-ADB på** i panelappen. Etter en omstart kan den slå på USB-feilsøking igjen, men ikke nettverksfeilsøking.
 
-<span lang="en">Everything below was measured on the [Portal 10" (2nd gen)](/nb/hardware/panels/meta/portal-10-gen2/) and is expected to apply here, because this model runs the same Meta software on the same Android 10 platform.</span> Dette er ikke sjekket på denne modellen. Les de aktuelle avsnittene på den siden:
+Vanlige [oppdateringer](/nb/hardware/panels/meta/portal-10-gen2/#updates) krever verken USB-feilsøking eller nettverksfeilsøking.
 
-- [Før du kjøper](/nb/hardware/panels/meta/portal-10-gen2/#before-you-buy) omtaler Meta-kontoen som må forbli pålogget, og at ADB ikke forblir aktivert etter omstart.
-- [Slå på ADB](/nb/hardware/panels/meta/portal-10-gen2/#enabling-adb) og [installer Panel Assistant](/nb/hardware/panels/meta/portal-10-gen2/#installing-panel-assistant).
-- [Hva som fungerer](/nb/hardware/panels/meta/portal-10-gen2/#what-works) og [gjeldende begrensninger](/nb/hardware/panels/meta/portal-10-gen2/#current-limitations).
-- [Oppdateringer](/nb/hardware/panels/meta/portal-10-gen2/#updates), [personvern](/nb/hardware/panels/meta/portal-10-gen2/#privacy) og [tilbakestilling til fabrikkinnstillinger](/nb/hardware/panels/meta/portal-10-gen2/#recovery-factory-reset).
+Se deretter [hva som fungerer](/nb/hardware/panels/meta/portal-10-gen2/#what-works), [gjeldende begrensninger](/nb/hardware/panels/meta/portal-10-gen2/#current-limitations) og [personvern](/nb/hardware/panels/meta/portal-10-gen2/#privacy).
 
-Ved første oppstart velger panelappen profil ut fra opplysningene enheten selv rapporterer. Se [hvordan panelappen gjenkjenner en Portal](/nb/hardware/panels/meta/#how-to-tell-which-model-you-have). Det mest nyttige en eier kan [sende inn](https://github.com/panel-assistant/android/issues), er kodenavnet enheten rapporterer.
+Bruk [tilbakestilling til fabrikkinnstillinger](/nb/hardware/panels/meta/portal-10-gen2/#recovery-factory-reset) bare som en siste utvei. Det sletter alt, inkludert panelappen og innstillingene. Du må logge på hos Meta for å sette opp enheten på nytt.
+
+Én eier rapporterer at Portal Mini identifiserer seg som `omni` og derfor får [serieprofilen for Meta Portal](/nb/hardware/panels/meta/#how-to-tell-which-model-you-have). Hvis du har en Portal Mini, kan du gjerne [sende inn enhetens kodenavn](https://github.com/panel-assistant/ha-integration/issues/new?template=owner_hardware_report.md).
+
+<a id="hardware"></a>
+
+## Maskinvare
+
+|            | Portal Mini                                         |
+| ---------- | --------------------------------------------------- |
+| Skjerm     | 8 tommer, 1280×800                                  |
+| SoC        | Qualcomm QCS605                                     |
+| RAM        | 3 GB LPDDR4X                                        |
+| Lagring    | 8 GB                                                |
+| Android    | 10                                                  |
+| Lyd        | Høyttaler, mikrofoner ikke bekreftet                |
+| Tilkobling | Wi-Fi 5, Bluetooth 5.0, USB-C bak høyttalergitteret |
+| Lansert    | 2019                                                |
 
 <a id="firmware"></a>
 
 ## Fastvare
 
-Brukernes undersøkelser rapporterer at Portal Mini med `omni`, fastvare `3051355900018050` og kjerne `4.9.227-perf+` er testet for CVE-2026-43499. Se [sikkerhetsmerknaden og merknaden om oppsett på seriesiden](/nb/hardware/panels/meta/#cve-2026-43499-and-community-provisioning) for mulige fordeler, begrensninger og kilden. Panel Assistant har ikke testet utnyttelsen uavhengig.
+Du finner fastvareversjoner i [fastvarekatalogen for Portal Mini](/nb/hardware/firmware/builds/meta-portal-mini-8/).
 
-Se [fastvarekatalogen for Portal Mini](/nb/hardware/firmware/builds/meta-portal-mini-8/) for indekserte bygg, Metas opprinnelige nedlastingsadresser og kopier i Internet Archive.
+Ifølge undersøkelser i brukermiljøet er utnyttelse av [CVE-2026-43499](/nb/hardware/panels/meta/#cve-2026-43499-and-community-provisioning) testet på fastvare `3051355900018050`. Panel Assistant trenger ikke å utnytte denne sårbarheten og har ikke testet metoden.
 
 <a id="sources"></a>
 
 ## Kilder
 
 - [TechInsights, demontering av Facebook Portal Mini DT90GB](https://www.techinsights.com/products/ddt-2007-804) identifiserer QCS605-prosessoren.
-- [Wikipedia, Meta Portal](https://en.wikipedia.org/wiki/Meta_Portal) oppgir skjerm, minne, lagring, Android-versjon, tilkobling og lansering.
+- [Wikipedia, Meta Portal](https://en.wikipedia.org/wiki/Meta_Portal) gir opplysninger om skjerm, minne, lagring, Android-versjon, tilkobling og lansering.

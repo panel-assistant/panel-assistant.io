@@ -44,6 +44,8 @@ Via USB:
 
 [Prepara il pannello](/it/install/prepare-a-panel/) e le [pagine hardware](/it/hardware/) spiegano come attivare il debug. Se il pannello non accetta una connessione di rete, [installa via USB](/it/install/install-over-usb/).
 
+<a id="uninstallazione-di-rete-si-è-interrotta"></a>
+
 <a id="a-network-install-stopped-partway"></a>
 
 ## L’installazione via rete si è interrotta prima del termine

@@ -1,25 +1,25 @@
 ---
 title: Amazon Echo Show 5 (generația a 2-a, doar un raport despre utilizarea cu LineageOS)
-description: Raportul unui proprietar despre LineageOS 18.1 pe Echo Show 5 din 2021. Panel Assistant nu a verificat funcționarea pe un dispozitiv, iar Fire OS din fabrică nu este acceptat de proiect.
+description: Raportul unui proprietar despre LineageOS 18.1 pe Echo Show 5 din 2021. Panel Assistant nu a verificat funcționarea pe un dispozitiv, iar Fire OS din fabrică nu este acceptat.
 vendor: Amazon
-model: Echo Show 5 (2nd generation)
+model: Echo Show 5 (generația a 2-a)
 soc: MediaTek MT8163
 screen: 5,5 inchi 960×480
+android: '11'
+support: Doar raportul unui proprietar
 root: Fără root pe Fire OS din fabrică; LineageOS 18.1 userdebug instalat de proprietar oferă depanare cu root
 webview_ships_with: 'AOSP System WebView pe LineageOS 18.1 (Android 11)'
 webview_can_reach: 'System WebView actual pentru Android 11 (com.android.webview sau com.google.android.webview, numai armeabi-v7a pe 32 de biți)'
-requires_custom_os: true
-sold_as_note: 'Echo Show 5 (generația a 2-a, cronos), 5,5 inchi 960×480, un raport de proprietar pe LineageOS 18.1'
-covers:
-  - name: Echo Show 5 (generația 1)
-    note: Nume de cod checkers, ecran de 5,5 inchi 960×480, MT8163, numai analiză firmware LineageOS 18.1 (netestat pe hardware real)
-  - name: Echo Show 8 (generația 1)
-    note: Nume de cod crown, ecran de 8,0 inchi 1280×800, MT8163, numai analiză firmware LineageOS 18.1 (netestat pe hardware real)
-  - name: Echo Spot (generația 1)
-    note: Nume de cod rook, ecran circular de 2,5 inchi 480×480, senzor TI OPT3001 doar pentru lumină ambientală (fără proximitate), fără serviciu pentru obturatorul camerei, MT8163, numai analiză firmware LineageOS 18.1 (netestat pe hardware real)
-android: '11'
-support: Doar raportul unui proprietar
 evidence: []
+requires_custom_os: true
+sold_as_note: 'Echo Show 5 (generația a 2-a, cronos), 5,5 inchi 960×480, un raport al unui proprietar despre utilizarea cu LineageOS 18.1'
+covers:
+  - name: Echo Show 5 (1st generation)
+    note: Nume de cod checkers, ecran de 5,5 inchi 960×480, MT8163, doar analiza firmware-ului LineageOS 18.1 (netestat pe hardware real)
+  - name: Echo Show 8 (1st generation)
+    note: Nume de cod crown, ecran de 8,0 inchi 1280×800, MT8163, doar analiza firmware-ului LineageOS 18.1 (netestat pe hardware real)
+  - name: Echo Spot (1st generation)
+    note: Nume de cod rook, ecran circular de 2,5 inchi 480×480, senzor TI OPT3001 doar pentru lumină ambientală (fără senzor de proximitate), fără serviciu pentru obturatorul camerei, MT8163, doar analiza firmware-ului LineageOS 18.1 (netestat pe hardware real)
 ownerReports:
   - schemaVersion: 1
     id: android-28-generic
@@ -83,39 +83,54 @@ ownerReports:
         notes: Nu a fost raportat niciun releu.
     limitations:
       - Raportul de diagnostic al proprietarului din 12 iulie a arătat că profilul preliminar a identificat dispozitivul când încă era inclus în aplicație. Începând cu v0.9.5, profilul provizoriu este disponibil pentru import manual. Raportul este anterior acestui profil provizoriu.
-      - Ambele rapoarte provin de la același proprietar, de pe același dispozitiv din generația a 2-a, din 2021, și cu aceeași imagine LineageOS.
+      - Ambele rapoarte provin de la același proprietar și se referă la același dispozitiv din 2021 (generația a 2-a) și la aceeași imagine LineageOS.
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-Un proprietar a raportat că a rulat ha-paneld pe un Echo Show 5 (generația a 2-a, 2021, `cronos`) cu LineageOS 18.1. Proiectul încă nu a confirmat funcționarea pe un dispozitiv. Fire OS din fabrică nu este acceptat. Analiza statică a imaginilor comunitare LineageOS 18.1 documentează și modelele înrudite MediaTek MT8163 (`checkers`, `crown` și `rook`, enumerate mai sus), care rămân netestate pe hardware real; edițiile Kids și generațiile mai noi (precum Echo Show 8 Gen 2 sau Echo Show 5 Gen 3) nu sunt acoperite.
+Cumpărați un panou pentru Home Assistant? Alegeți altul din [ghidul panourilor](/ro/install/supported-panels/).
 
-Pentru un tablou de bord Home Assistant, recomandăm să alegeți alt panou. Dacă dețineți deja unul dintre aceste modele Echo MT8163 cu LineageOS 18.1, consultați [profilul comunității și ghidul de cumpărare](/ro/reference/profiles/community/echo-show-5-gen2/) pentru raportul proprietarului, limitele profilurilor provizorii și opțiunile cu suport mai bine documentat.
+Dacă modelul dvs. Echo [apare în lista de mai jos](#models) și rulează deja LineageOS 18.1, consultați [ghidul profilului comunității](/ro/reference/profiles/community/echo-show-5-gen2/) pentru a găsi fișierul de setări. Pașii din ghid se aplică doar modelului Echo Show 5 (generația a 2-a).
 
-<a id="stock-firmware-limits"></a>
+Celelalte trei modele necesită Panel Assistant 1.1. Descărcați [fișierul pentru `checkers` și `crown`](https://github.com/panel-assistant/android/blob/main/docs/profiles/unofficial/community-amazon-echo-show-lineageos18.yaml) sau [fișierul pentru `rook`](https://github.com/panel-assistant/android/blob/main/docs/profiles/unofficial/community-amazon-echo-spot-lineageos18.yaml), apoi [importați-l](/ro/reference/profiles/community/).
 
-## Limitele firmware-ului din fabrică
+Fire OS, sistemul de operare cu care vine un Echo, nu este acceptat. Nu oferă nici un mod utilizabil pentru dezvoltatori, nici o metodă obișnuită de instalare a aplicațiilor Android de la terți. Panel Assistant nu oferă instrucțiuni pentru deblocarea bootloaderului sau înlocuirea Fire OS cu LineageOS.
 
-Amazon Fire OS din fabrică pe dispozitivele Echo Show și Echo Spot nu oferă un mod pentru dezvoltatori utilizabil sau o cale normală de instalare a aplicațiilor Android terțe, astfel că firmware-ul din fabrică nu este acceptat. Panel Assistant nu oferă instrucțiuni pentru deblocarea bootloaderului, rescrierea firmware-ului sau instalarea unui sistem de operare personalizat. În Panel Assistant 1.1, profilurile comunității disponibile numai prin import necesită versiuni LineageOS 18.1 instalate de proprietar (`ro.product.system.device` cu valoarea `checkers`, `cronos`, `crown` sau `rook`, împreună cu o identitate de compilare LineageOS), astfel că Fire OS din fabrică nu li se potrivește niciodată (profilul provizoriu `cronos` pentru 1.0 din `main` precedă aceste condiții LineageOS).
+<a id="what-has-been-tested"></a>
 
-<a id="models-and-board-identity"></a>
+## Ce s-a testat
 
-## Modele și identitatea plăcii
+[Un proprietar a raportat](https://github.com/panel-assistant/android/issues/28) că a rulat aplicația pentru panou (ha-paneld) pe un Echo Show 5 (generația a 2-a, `cronos`) cu LineageOS 18.1. Proiectul încă nu a confirmat funcționarea pe un dispozitiv.
 
-- **Echo Show 5 (generația 1):** `ro.product.system.device=checkers`, `ro.product.system.model=Echo Show 5`, 5,5 inchi, 960×480, peisaj (`amazon-checkers-lineage-18.1-checkers-v0.9`).
-- **Echo Show 5 (generația a 2-a):** `ro.product.system.device=cronos`, `ro.product.system.model=Echo Show 5 (2nd Generation)`, 5,5 inchi, 960×480, peisaj (`amazon-cronos-lineage-18.1-cronos-v0.6`).
-- **Echo Show 8 (generația 1):** `ro.product.system.device=crown`, `ro.product.system.model=Echo Show 8`, 8,0 inchi, 1280×800, peisaj (`amazon-crown-lineage-18.1-crown-v0.7`).
-- **Echo Spot (generația 1):** `ro.product.system.device=rook`, `ro.product.system.model=Echo Spot`, ecran circular de 2,5 inchi, 480×480 (`amazon-rook-lineage-18.1-rook-v0.3`). Numele de cod `rook` desemnează Echo Spot din prima generație și nu acoperă Echo Show 8 (generația a 2-a).
+Celelalte trei modele nu au fost testate pe hardware real. Edițiile Kids nu sunt acoperite. Nici generațiile mai noi, precum Echo Show 8 (generația a 2-a) sau Echo Show 5 (generația a 3-a), nu sunt acoperite.
 
-<a id="owner-provisioned-tier-hardware-reference"></a>
+<a id="models"></a>
 
-## Referință hardware pentru dispozitive pregătite de proprietar
+## Modele
 
-Detaliile hardware de mai jos provin din analiza statică a celor patru imagini comunitare LineageOS 18.1 și nu au fost verificate pe un dispozitiv real de test.
+În Panel Assistant 1.1, profilurile comunității verifică `ro.product.system.device` și identificatorul versiunii compilate de LineageOS. Versiunea preliminară anterioară a profilului `cronos`, destinată versiunii 1.0 a aplicației pentru panou, nu verifică prezența LineageOS.
 
-- **SoC și ABI:** MediaTek MT8163, Android 11 (API 30, `RQ3A.211001.001`, `userdebug`, SELinux permisiv), **numai spațiu utilizator `armeabi-v7a` pe 32 de biți** (`ro.product.cpu.abilist=armeabi-v7a,armeabi`; `abilist64` este gol). Binarele pe 64 de biți (`arm64-v8a`) nu pot rula. Configurația cadrului Android 11 permite atât `com.android.webview`, cât și `com.google.android.webview` (`armeabi-v7a`).
-- **Iluminarea de fundal și stingerea ecranului:** Luminozitatea folosește `Settings.System.screen_brightness` standard (`0`–`255`) prin `mediatek,lcd-backlight`. `mediatek,lcd-backlight` folosește clasa LED MediaTek și nu are nodul Linux `bl_power`. În imaginile cu controler tactil Goodix confirmat (`checkers`, `cronos`, `rook`), `goodix-ts.idc` nu declară `touch.wake = 1`. Controlerul de pe `crown` rămâne neconfirmat prin analiza statică. În Panel Assistant 1.1, profilurile comunitare sting implicit ecranul prin `brightness-zero`, fără root, pentru a păstra trezirea la atingere până când testele pe hardware vor stabili dacă `accessibility-lock` (`GLOBAL_ACTION_LOCK_SCREEN`) pe Android 11 permite trezirea la atingere sau cere apăsarea unui buton fizic de volum.
-- **Funcționare fără root:** LineageOS 18.1 standard oferă `/system/bin/adb_root` numai pentru depanare ADB și nu permite apelarea `su` din aplicație. În Panel Assistant 1.1, profilurile comunitare rulează fără root (`platform.su_form: none`, `platform.app_can_su: false`). După activarea pe panou, serviciul Android `AccessibilityService` permite atingeri de la distanță, capturi de ecran și controlul barei de navigare fără `su` la nivelul aplicației.
-- **Setări implicite pentru zona de afișare:** `community-cronos-lineageos18.yaml` setează `setting_defaults.dashboard_zoom: 85` pentru zona de afișare lată și joasă de 5,5 inchi, 960×480. Pe Echo Show 8 (`1280×800`), tablourile de bord standard încap la 100%. Echo Spot (ecran circular `480×480`) are nevoie de un aranjament dedicat, cu carduri de tip Privire de ansamblu sau ceas.
-- **Obturatorul de confidențialitate al camerei (numai citire):** Pe `checkers`, `cronos` și `crown`, `EchoParts` gestionează comutatorul hardware `9` (`SW_CAMERA_LENS_COVER`). Panel Assistant tratează comutatorul fizic al obturatorului strict ca sursă numai pentru citire și nu îl acaparează exclusiv și nu scrie în el niciodată. Echo Spot (`rook`) nu are serviciul `EchoParts` pentru obturatorul camerei.
-- **Senzori:** Pe Echo Show 5/8 (`checkers`, `cronos`, `crown`), lumina ambientală și proximitatea sunt expuse prin Android `SensorManager` (Solteam `JSA1214`, I2C `0x44`). Pe Echo Spot (`rook`), placa are un TI `OPT3001` (I2C `0x44`) care măsoară doar lumina ambientală. Profilul dedicat nu caută un senzor optic de proximitate, deoarece acesta lipsește. Citirile pe hardware real nu au fost încă caracterizate.
-- **Butoane, audio și temperatură:** Taste de volum și buton fizic de dezactivare a microfonului prin `gpio-keys` / `mute-gpio`; Android `AudioRecord` / `AudioTrack` standard (`amazon_wrapper`, cu amplificator TI TAS5805M pentru difuzor pe `cronos`); zone termice MediaTek standard la `/sys/class/thermal/thermal_zone*/temp` (miimi de grad C); depanare standard LineageOS 18.1 cu root (`/system/bin/adb_root`) când proprietarul o activează în Opțiuni pentru dezvoltatori.
-- **Indisponibile:** Instalarea pe Fire OS din fabrică, `su` integrat și apelabil din aplicație pe LineageOS 18.1 standard, senzor optic de proximitate pe Echo Spot (`rook`), execuția pe 64 de biți (`arm64-v8a`), relee integrate, Ethernet/PoE sau radio Zigbee/Thread.
+| Model                         | `ro.product.system.device` | Ecran                       | Imagine LineageOS analizată                  |
+| ----------------------------- | -------------------------- | --------------------------- | -------------------------------------------- |
+| Echo Show 5 (generația 1)     | `checkers`                 | 5,5 inchi 960×480           | `amazon-checkers-lineage-18.1-checkers-v0.9` |
+| Echo Show 5 (generația a 2-a) | `cronos`                   | 5,5 inchi 960×480           | `amazon-cronos-lineage-18.1-cronos-v0.6`     |
+| Echo Show 8 (generația 1)     | `crown`                    | 8,0 inchi 1280×800          | `amazon-crown-lineage-18.1-crown-v0.7`       |
+| Echo Spot (generația 1)       | `rook`                     | Circular, 2,5 inchi 480×480 | `amazon-rook-lineage-18.1-rook-v0.3`         |
+
+<a id="hardware-details"></a>
+
+## Detalii hardware
+
+Aceste detalii provin din analiza celor patru imagini LineageOS. Nu au fost verificate pe un dispozitiv real.
+
+- **Procesor:** MediaTek MT8163, Android 11. Rulează numai aplicații `armeabi-v7a` pe 32 de biți.
+- **WebView:** `com.android.webview` sau `com.google.android.webview`.
+- **Stingerea ecranului:** Profilurile 1.1 folosesc implicit `brightness-zero` pentru a păstra posibilitatea de a reaprinde ecranul prin atingere până la testarea pe hardware real. Nu s-a confirmat dacă ecranul se reaprinde la atingere sau dacă, în cazul `accessibility-lock`, este suficientă o atingere ori trebuie apăsat un buton de volum.
+- **Comenzi tactile:** `goodix-ts.idc` nu declară `touch.wake = 1` pe `checkers`, `cronos` și `rook`. Controlerul tactil de pe `crown` nu a fost confirmat.
+- **Root:** Profilurile 1.1 rulează fără root, deci aplicația nu are acces root. Activați serviciul Android `AccessibilityService` pentru atingeri de la distanță, capturi de ecran și controlul barei de navigare. `/system/bin/adb_root` este destinat exclusiv depanării ADB.
+- **Dimensiunea tabloului de bord:** `community-cronos-lineageos18.yaml` setează `dashboard_zoom: 85`. Pe Echo Show 8, tablourile de bord standard încap la 100%. Echo Spot necesită un aranjament cu carduri de tip Privire de ansamblu sau Ceas.
+- **Obturatorul camerei:** Pe `checkers`, `cronos` și `crown`, Panel Assistant poate doar să citească starea comutatorului fizic. Echo Spot nu are un serviciu pentru obturatorul camerei.
+- **Cameră și microfon:** Funcționarea nu a fost confirmată pe niciunul dintre cele patru modele.
+- **Senzorii Echo Show 5 și 8 (citiri neverificate pe dispozitive reale):** Imaginile oferă acces la senzorii de lumină ambientală și de proximitate (`JSA1214`). Raportul proprietarului nu menționează niciun senzor de proximitate pe Echo Show 5 (generația a 2-a).
+- **Senzorii Echo Spot (citiri neverificate pe dispozitive reale):** Un senzor de lumină `OPT3001` și niciun senzor optic de proximitate.
+- **Butoane și audio:** Taste de volum, buton de dezactivare a microfonului și sistemul audio standard Android.
+- **Dotări absente:** Relee, Ethernet, PoE, Zigbee și Thread.

@@ -1,93 +1,95 @@
 ---
 title: Enviar uma cópia do firmware
-description: Recolha por ADB uma cópia de só leitura do firmware Android com dados identificativos ocultados e carregue-a em privado para ajudar a acrescentar suporte a um novo painel de parede.
+description: Recolha por ADB uma cópia de só leitura do firmware Android e carregue-a em privado para ajudar a acrescentar suporte a um novo painel de parede.
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-Se tiver um painel de parede Android que o Panel Assistant ainda não suporta devidamente ou cujos sensores, relés, botões, LED ou controlos de luminosidade ainda não estão mapeados, pode partilhar uma cópia de só leitura do firmware. Assim podemos acrescentar um perfil de hardware ou um controlador sem precisar de ter o painel físico.
+Envie-nos o firmware do seu painel Android se o Panel Assistant não suportar o painel. Faça o mesmo se faltarem sensores, relés, botões, LED ou o controlo de luminosidade.
 
-O script de recolha é de código aberto, com licença Apache-2.0. Acede ao painel apenas para leitura, exclui o armazenamento pessoal e as partições específicas do dispositivo e só carrega o ficheiro se indicar explicitamente uma chave ou um URL de carregamento. O script está no repositório público de Android e `https://panel-assistant.io/go/dump-firmware` redireciona diretamente para o script no GitHub. Pode ler todas as linhas de [tools/dump-android-firmware.sh no GitHub](https://github.com/panel-assistant/android/blob/main/tools/dump-android-firmware.sh) antes de o executar ou começar pelo modo local e inspecionar o arquivo `.tar` no seu computador.
+O script só lê dados do painel e não altera nada. Ignora os seus ficheiros pessoais, palavras-passe e contas e remove os números de série e endereços de rede que reconhece. Alguns números e endereços podem escapar à deteção e os relatórios podem incluir o nome da aplicação aberta no painel.
 
-## Privacidade e dados recolhidos
+Por precaução, [verifique primeiro o ficheiro](#check-the-file-before-you-upload).
 
-O script só lê dados do painel por ADB. Não escreve no painel, instala software, altera definições nem reinicia o dispositivo.
+Só o programador do Panel Assistant pode abrir o ficheiro que enviar. O serviço de armazenamento apaga-o ao fim de 60 dias, mas o programador pode guardar uma cópia privada.
 
-### Dados recolhidos
-
-- **Verificações de diagnóstico (`probe/`):** kernel, SoC, sysfs, `/dev`, topologia de entrada, áudio e armazenamento, `pm list packages -s` (apenas pacotes do sistema), `pm list features`, `cmd overlay list`, `getprop` com dados ocultados, `/proc/cmdline`, `/proc/cpuinfo`, `/sys/firmware/devicetree/base` filtrado e saída sem filtragem de `dumpsys` para `sensorservice`, `display`, `audio`, `media.camera`, `power`, `battery`, `input` e `webviewupdate`. A saída sem filtragem de `dumpsys`, em especial `dumpsys input` e `dumpsys display`, reflete o estado atual do sistema e pode incluir o nome do pacote da aplicação ou da janela que tem o foco.
-- **Árvores e partições do firmware (`fs/`, `raw_partitions/`):** acesso de só leitura a uma lista restrita de árvores do firmware do sistema (`/system`, `/vendor`, `/product`, `/system_ext`, `/odm` e `/oem`), que contêm bibliotecas HAL, ficheiros da framework e APK essenciais do sistema. Se o acesso root já estiver disponível (`uid=0` ou `su`), o script também recolhe uma lista restrita de partições da cadeia de arranque (`boot`, `init_boot`, `vendor_boot`, `dtbo`, `dtb`, `vbmeta`, `vbmeta_system`, `vbmeta_vendor`, `recovery`, `lk`, `uboot`, `tee`, `tee1`, `trust` e as respetivas variantes da ranhura `_a`, bem como `resource` e `logo`, e a partição `super` em bruto apenas se indicar expressamente `--include-super`). Sem acesso root, o script limita-se aos dados que a sessão ADB padrão `shell` (`uid=2000`) consegue ler e nunca executa `adb root`.
-
-### Armazenamento excluído e dados ocultados
-
-- **Armazenamento e partições excluídos:** a recolha do firmware só lê as árvores do sistema e as partições de arranque indicadas acima (mais `super` apenas com `--include-super`). Por isso, o script não lê do armazenamento `/data`, `/sdcard`, `/storage`, `/cache`, os APK nem os dados das aplicações do utilizador, as contas, as palavras-passe de Wi-Fi, as credenciais do Home Assistant nem as partições do fabricante específicas do dispositivo, de DRM ou de calibração, como `userdata`, `idme`, `nvram`, `nvdata`, `modemst1`/`modemst2`, `efs`, `proinfo`, `persist`, `frp`, `sec1`, `seccfg`, `vendor_storage`, `misc` e `metadata`. Como indicado nas verificações de diagnóstico, a saída de `dumpsys` pode mencionar o nome da aplicação ou da janela que tem o foco no momento da recolha.
-- **Identificadores ocultados:** antes de empacotar a cópia, o script substitui em `getprop` e `/proc/cmdline` os números de série (`ro.serialno`, `dsn`, `usid`, `imei` e `meid`), os endereços MAC e os endereços IP, de gateway e DNS por marcas de ocultação. Em `/proc/cpuinfo`, substitui o valor de `Serial` por `<REDACTED>` e mantém a linha. Nas capturas da árvore de dispositivos, omite ficheiros cujos nomes correspondem a `serial-number`, `bootargs`, `*serial*`/`*SERIAL*`, `*imei*`/`*IMEI*`, `*meid*`/`*MEID*`, `*dsn*`/`*DSN*`, `*mac*`/`*MAC*` ou `*ethaddr*`/`*ETHADDR*`.
-- **Armazenamento temporário privado e conservação no arquivo do projeto:** os arquivos carregados são guardados num espaço temporário privado, acessível apenas ao programador do Panel Assistant. São apagados automaticamente desse espaço ao fim de 60 dias e podem ser conservados em privado no arquivo de firmware do projeto para manter o suporte ao seu painel.
-- **Sem carregamento por predefinição:** sem `--upload-key` ou `--upload-url`, o script escreve apenas um ficheiro `.tar` local no seu computador.
+<a id="1-get-a-submission-key"></a>
 
 ## 1. Obter uma chave de envio
 
-Para carregar o arquivo diretamente sem os limites de tamanho dos serviços de partilha de ficheiros, envie uma mensagem direta ao programador do Panel Assistant no [Discord](https://panel-assistant.io/go/discord) com a marca e o modelo do seu painel. Receberá uma chave de envio temporária (por exemplo, `PA-XXXX-XXXX`).
+Envie uma mensagem direta ao programador do Panel Assistant no [Discord](https://panel-assistant.io/go/discord) com a marca e o modelo do seu painel. Por predefinição, a chave que receber é válida durante **7 dias** e permite **5 tentativas de carregamento**.
 
-- Cada chave é válida durante **7 dias** e permite até **5 tentativas de carregamento**. Se a ligação cair, pode voltar a tentar com a mesma chave.
-- O script cria o arquivo `.tar` local e calcula o respetivo hash antes de pedir um URL de carregamento, pelo que uma falha da ligação ADB não consome nenhuma tentativa.
+<a id="2-connect-your-panel-over-adb"></a>
 
 ## 2. Ligar o painel por ADB
 
-Confirme que a depuração ADB está ativa no painel e que `adb devices` o apresenta, por USB ou ADB em rede. Se ainda não ativou a depuração, consulte [Preparar o painel](/pt-pt/install/prepare-a-panel/).
+[Ative a depuração ADB](/pt-pt/install/prepare-a-panel/) e depois [ligue o painel por USB ou pela rede](/pt-pt/hardware/guides/rescue-a-stuck-panel/#option-b-recover-over-adb).
 
-## 3. Executar o script de recolha
+**Antes de abrir o painel ou ligar um cabo USB, desligue o disjuntor que alimenta o painel.** Nunca ligue o painel à rede elétrica e à porta USB do computador ao mesmo tempo. Num Sonoff NSPanel Pro 120P, use a rede, pois a ligação USB pode apagar as aplicações e definições do painel.
 
-### Linux, macOS e Windows (Git Bash)
+No macOS ou Linux, [instale primeiro o `adb`](/pt-pt/hardware/guides/rescue-a-stuck-panel/#option-b-recover-over-adb).
 
-Execute o comando abaixo e substitua `<KEY>` pela chave que recebeu no Discord.
-
-```bash
-curl -fsSL https://panel-assistant.io/go/dump-firmware | bash -s -- --upload-key "<KEY>"
-```
-
-### Ligações lentas (`--lite`)
-
-Uma cópia completa do firmware pode ocupar entre 500 MiB e 2 GiB, consoante o painel. Numa ligação lenta, use `--lite` para recolher um conjunto reduzido de cerca de 100–250 MiB (verificações de hardware, propriedades, `etc/`, `framework/`, HAL, WebView e APK essenciais do sistema).
-
-```bash
-curl -fsSL https://panel-assistant.io/go/dump-firmware | bash -s -- --lite --upload-key "<KEY>"
-```
-
-### Inspecionar a cópia localmente antes de a carregar
-
-Para rever o arquivo no seu computador antes de o carregar, execute o script sem opções de carregamento e com `--split-mb 0`. Assim, o script escreve um único ficheiro `.tar` mesmo que o arquivo seja grande.
-
-```bash
-curl -fsSL https://panel-assistant.io/go/dump-firmware | bash -s -- --split-mb 0
-```
-
-O `.tar` exterior contém `probe/*.txt` e arquivos aninhados (`probe/devicetree.tar.gz` e `fs/*.tar.gz` ou `fs/*.tar.zst`). No arquivo exterior, `tar -tf` só mostra os caminhos desse nível. Extraia-o para uma pasta vazia para ler `probe/*.txt` (incluindo `dumpsys_*.txt`) e listar o conteúdo dos arquivos aninhados antes do carregamento.
-
-```bash
-mkdir inspect && tar -xf "./fw-example-panel-full.tar" -C inspect
-ls -la inspect/*/probe/
-tar -tzf inspect/*/probe/devicetree.tar.gz
-```
-
-Quando tiver revisto o conteúdo, carregue esse mesmo ficheiro `.tar` sem voltar a recolher o firmware do painel nem usar `adb`.
-
-```bash
-curl -fsSL https://panel-assistant.io/go/dump-firmware | bash -s -- --retry-upload "./fw-example-panel-full.tar" --upload-key "<KEY>"
-```
-
-Se a transferência falhar, use o mesmo comando com `--retry-upload` para reiniciar o carregamento a partir do arquivo local, sem repetir a recolha. Cada nova tentativa consome uma das 5 tentativas da chave.
-
-## Configuração no Windows (Git Bash)
-
-Evite executar `curl ... | bash` diretamente no Windows PowerShell ou na Linha de Comandos (`cmd.exe`). O Windows PowerShell usa `curl` como alias de `Invoke-WebRequest` e não disponibiliza `bash`.
-
-1. Instale **Git for Windows** (inclui o Git Bash e `curl`) e **Android Platform-Tools** (`adb`) numa janela do PowerShell ou do Terminal.
+No Windows, execute primeiro estes comandos no PowerShell:
 
 ```powershell
 winget install Git.Git
 winget install Google.PlatformTools
 ```
 
-2. Abra o **Git Bash** no menu Iniciar. Não abra o PowerShell nem `cmd.exe` para os passos seguintes.
-3. Confirme que `adb devices` deteta o painel e execute o comando indicado acima para Linux, macOS e Git Bash.
+Depois, abra o **Git Bash** no menu Iniciar e use-o para executar todos os comandos abaixo. Não use o PowerShell nem a Linha de Comandos. O script do passo 3 também funciona no Subsistema Windows para Linux (WSL).
 
-Também pode usar o Subsistema Windows para Linux (WSL). Se `adb` não estiver instalado no WSL, o script recorre automaticamente ao `adb.exe` do Windows.
+Confirme que o painel aparece na lista:
+
+```bash
+adb devices
+```
+
+<a id="3-run-the-script"></a>
+
+## 3. Executar o script
+
+Substitua `<KEY>` pela sua chave. Este comando guarda um ficheiro `.tar` na pasta onde o executar, mostra o caminho completo do ficheiro e depois carrega-o:
+
+```bash
+curl -fsSL https://panel-assistant.io/go/dump-firmware | bash -s -- --upload-key "<KEY>"
+```
+
+O ficheiro pode ocupar entre 500 MiB e 2 GiB. Se a ligação for lenta, envie um conjunto de dados mais pequeno, com cerca de 100–250 MiB:
+
+```bash
+curl -fsSL https://panel-assistant.io/go/dump-firmware | bash -s -- --lite --upload-key "<KEY>"
+```
+
+Se o carregamento falhar, [volte a carregar o ficheiro guardado](#upload-a-saved-file).
+
+<a id="check-the-file-before-you-upload"></a>
+
+## Verificar o ficheiro antes de o carregar
+
+Conclua primeiro o passo 2. Este comando guarda um único ficheiro `.tar` no seu computador e não carrega nada:
+
+```bash
+curl -fsSL https://panel-assistant.io/go/dump-firmware | bash -s -- --split-mb 0
+```
+
+Extraia o conteúdo usando o nome do seu ficheiro:
+
+```bash
+mkdir inspect && tar -xf "./fw-example-panel-full.tar" -C inspect
+ls -la inspect/*/probe/
+```
+
+Leia os ficheiros `.txt` em `probe`, que contêm os dados lidos do painel. Os arquivos em `probe` e `fs` contêm a descrição do hardware e os ficheiros de sistema do painel. Depois, [carregue o ficheiro guardado](#upload-a-saved-file).
+
+Se o painel já tiver acesso root, [o script](https://github.com/panel-assistant/android/blob/main/tools/dump-android-firmware.sh) também copia as partições de arranque.
+
+<a id="upload-a-saved-file"></a>
+
+## Carregar um ficheiro guardado
+
+Use o nome do seu ficheiro e a sua chave:
+
+```bash
+curl -fsSL https://panel-assistant.io/go/dump-firmware | bash -s -- --retry-upload "./fw-example-panel-full.tar" --upload-key "<KEY>"
+```
+
+Este comando reinicia o carregamento sem voltar a copiar dados do painel. Pode usar a mesma chave. Cada nova tentativa consome uma das tentativas de carregamento disponíveis.

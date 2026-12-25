@@ -10,79 +10,78 @@ support: Teszteletlen
 root: Ezen a modellen nem igazolt
 webview_ships_with: 'Google WebView 131.0.6778.105 a beszámolóban szereplő firmware-en'
 webview_can_reach: 'Nem ismert. A telepített WebView aláírója és a frissítés módja nincs ellenőrizve.'
-released: '2025-09 (becslés)'
+released: '2025-09 (est.)'
 evidence: [owners, firmware, documented, platform]
 sidebar:
   label: Wall Display XL
   order: 5
-sourceCommit: d065bdd77558dea8c6c28cb09dddd98e83118cf7
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
 :::danger[Maradj a 2.8.5-ös vagy korábbi firmware-nél]
-**Ne frissítsd a Shelly Wall Display XL panelt a 2.8.6-os vagy 2.8.7-es firmware-re, amíg a kompatibilitásukat nem igazolták.** A 2.8.6-os firmware megszünteti az eszköztulajdonosi zárolás modellfüggő kivételét, és az `ACTION_PREFERRED_ACTIVITY_CHANGED` eseményt figyelő mechanizmust vezet be. Valahányszor fut a Stargate fő tevékenysége vagy megváltozik a HOME alkalmazás, a figyelő mechanizmus feltétel nélkül visszaállítja a Shelly Stargate alkalmazásindítóját tartósan előnyben részesített HOME alkalmazásként. A 2.8.7-es firmware megtartja ezt a zárolást. A 2.8.6-os firmware eltávolítja az **Összes frissítés eltávolítása** menüpontot is. Lásd a [termékcsalád firmware-figyelmeztetését](/hu/hardware/panels/shelly/#current-firmware-and-compatibility).
+**Egyelőre ne frissíts a 2.8.6-os vagy újabb firmware-re.** A 2.8.6-os és a 2.8.7-es verzió a választott kezdőképernyődet a Shelly sajátjára cseréli. Ez minden alkalommal megtörténik, amikor a Shelly alkalmazása fut, vagy megváltozik a kezdőképernyő-alkalmazás.
+
+A Shelly Beállítások menüjében nem tudod visszavonni a frissítést, mert az **Összes frissítés eltávolítása** menüpont megszűnt. Lásd a [firmware-rel kapcsolatos figyelmeztetést](/hu/hardware/panels/shelly/#current-firmware-and-compatibility).
 :::
 
-:::note
-**A tulajdonosok diagnosztikát és nyers bemeneti eseménynaplókat küldtek [az XL támogatási hibajegyébe](https://github.com/panel-assistant/android/issues/165).** Ezek igazolják az alábbi hardverazonosítókat és bemeneti kódokat. A Panel Assistant gombkezelését, a közelségre ébresztést és a relékapcsolást még XL-en kell ellenőrizni. Lásd a [Wall Display család áttekintő oldalát](/hu/hardware/panels/shelly/) a forrásokért és a teljes sorozatra érvényes OTA-frissítési eljárásért, a hozzáférési lehetőségekért és a biztonsági tudnivalókért.
-:::
+<a id="install-panel-assistant"></a>
 
-A Wall Display XL, a firmware-ben **Blake**, 10,1 hüvelykes panel Rockchip RK3566 (Cortex-A55) rendszerchippel és Android 11-gyel. A [Shelly Wall Display család](/hu/hardware/panels/shelly/) legnagyobb és legtöbbet tudó modellje. Az [X1i](/hu/hardware/panels/shelly/wall-display-x1i/), az [X2i](/hu/hardware/panels/shelly/wall-display-x2i/), a Maverick és a Dayna mellett az újabb **WallDisplayV2** (arm64-v8a) OTA-ághoz tartozik. Eléri a beépített AppStore-t.
+## A Panel Assistant telepítése
 
 <a id="initial-debugging-access"></a>
 
-## A hibakeresési hozzáférés első beállítása
+### A hibakeresési hozzáférés első beállítása
 
-**Számítógép nélküli hálózati ADB az 5555-ös TCP-porton: ezen a modellen nem igazolt.** Az USB-hibakeresés első bekapcsolását és a gyártói menü feloldását sem ellenőriztük ezen a modellen. [Az X2i-eljárást](/hu/hardware/panels/shelly/wall-display-x2i/#unlocking-developer-mode) csak az X2i-n igazolták. A közös firmware önmagában nem igazolja, hogy ezen a modellen is működik. A modelledhez és firmware-edhez megfelelő eljárást a Shellytől kérd. Az [USB-s telepítőt](/hu/install/install-over-usb/) csak akkor használd, ha működik az USB-hibakeresés és van USB-adatkapcsolat. A rootjogot támogató build önmagában nem engedélyezi a hibakeresést.
+A telepítéshez USB-hibakeresés kell. Az XL-en még nem igazolták, hogyan lehet bekapcsolni. Azt sem igazolták, hogy számítógép nélkül használható a hálózati ADB az 5555-ös TCP-porton.
 
-<a id="also-sold-as"></a>
+1. Kérdezd meg a Shellytől, hogyan kapcsolhatod be az USB-hibakeresést a modelleden a jelenlegi firmware-rel. A kisebb Shelly panelhez, az [X2i-hez leírt eljárást](/hu/hardware/panels/shelly/wall-display-x2i/#unlocking-developer-mode) csak azon a modellen igazolták.
+2. Ha az USB-hibakeresés már működik USB-adatkapcsolaton keresztül, használd az [USB-s telepítőt](/hu/install/install-over-usb/).
 
-## Más elnevezések
+<a id="what-to-expect"></a>
 
-Shelly Wall Display XL, firmware-kódnév Blake.
+## Mire számíthatsz?
 
-|            |                                                                                                                                                                                                                                                                                                                                                                            |
-| ---------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| SoC        | Rockchip **RK3566**, Cortex-A55                                                                                                                                                                                                                                                                                                                                            |
-| Kijelző    | 10,1 hüvelyk                                                                                                                                                                                                                                                                                                                                                               |
-| Android    | 11                                                                                                                                                                                                                                                                                                                                                                         |
-| ABI        | arm64-v8a                                                                                                                                                                                                                                                                                                                                                                  |
-| Érzékelők  | A tulajdonosi diagnosztika androidos fényérzékelőt és ébresztésre alkalmas közelségérzékelőt sorol fel. A `gpio_keys` mozgáseseményeihez még fizikai közel–távol ellenőrzés kell.                                                                                                                                                                                          |
-| Relé       | 1 kimenet                                                                                                                                                                                                                                                                                                                                                                  |
-| Rootjog    | Ezen a modellen nem igazolt. Az újabb OTA nem közöl buildtípust. Egy gyári 2.5.4 firmware-rel tesztelt [Wall Display X2i-n](/hu/hardware/panels/shelly/wall-display-x2i/) a Beállítások alkalmazásból bekapcsolhatók a fejlesztői beállítások és az USB-hibakeresés. Az adb ezután csatlakozik, továbbra is rootjog nélkül. Ezen a modellen még nem ellenőrizték ugyanezt. |
-| Megjelenés | Kb. 2025. szeptember (becslés). A Shelly 2025. szeptember 10. körül vezette be az XL-t Európában. [Notebookcheck, 2025. szeptember](https://www.notebookcheck.net/Shelly-launches-new-Wall-Display-XL-smart-home-hub.1110802.0.html)                                                                                                                                       |
+Az XL-en még senki sem igazolta a gombműveletek, a közelségre ébresztés vagy a relékapcsolás működését.
 
-:::caution
-Az XL beépített Home Assistant-böngészőjében megjelenítési és elrendezési hibák jelentkeztek a Home Assistant frontend 2025.12-es és egy 2026.1-es előzetes kiadásával. Lásd a [home-assistant/frontend#28755](https://github.com/home-assistant/frontend/issues/28755) és a `#28746` hibajegyet, valamint a Core kompatibilitásáról a [home-assistant/core#162665](https://github.com/home-assistant/core/issues/162665) hibajegyet. Ugyanezen az eszközön a rendszer WebView-ját használó alkalmazás helyesen jelenítette meg az oldalt, ami a beépített böngésző saját WebView-jára szűkítette a hibát.
-:::
+- **Gombok és közelségre ébresztés:** a panelalkalmazás az 1.0.1-es verziótól támogatja ezeket. Ehhez a [kisegítő lehetőségek szolgáltatása](/hu/install/installing-ha-paneld/#on-the-panel) kell, amelyet az alkalmazás induláskor bekapcsol.
+- **Relé (a beépített kapcsoló):** a panelalkalmazás 1.1-es verziója kell hozzá. Az alkalmazás csak akkor kínálja fel a relé vezérlését, ha rootjog nélkül tudja olvasni és írni a relé fájlját. A relé nem működik, amíg a panel USB-ről kap áramot.
+- **Képernyő:** [az X2i-n végzett vizsgálatok](/hu/hardware/panels/shelly/#what-the-x2i-means-for-the-rest-of-the-line) szerint a képernyő rootjog nélkül teljesen kikapcsolható, és van Vissza és Kezdőképernyő gomb, de nincs Legutóbbi appok gomb. Az XL-en ezeket még nem ellenőrizték.
+- **Újraindítás:** nem igazolt, hogy a Panel Assistant rootjog vagy emelt jogosultságú segéd nélkül újra tudja indítani a panelt.
+- **A Shelly beépített Home Assistant-böngészője:** [megjelenítési hibák](https://github.com/home-assistant/frontend/issues/28755) jelentkeztek a Home Assistant frontend 2025.12-es és egy 2026.1-es előzetes kiadásával. A rendszer WebView-ját használó alkalmazás helyesen jelenítette meg az oldalt.
+
+<a id="specifications"></a>
+
+## Műszaki adatok
+
+[Shelly tudásbázis](https://kb.shelly.cloud/knowledge-base/shelly-wall-display-xl)
+
+|             |                                                                                                                                         |
+| ----------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| SoC         | Rockchip **RK3566**, Cortex-A55                                                                                                         |
+| Kijelző     | 10,1 hüvelyk, 1280×800                                                                                                                  |
+| Android     | 11                                                                                                                                      |
+| ABI         | arm64-v8a                                                                                                                               |
+| WebView     | Google WebView 131.0.6778.105 a beszámolóban szereplő firmware-en                                                                       |
+| Firmware-ág | **WallDisplayV2**, beépített AppStore-ral                                                                                               |
+| Hang        | A dokumentáció szerint **négy mikrofon** és két 2 W-os **hangszóró**. Beszédtesztről nincs feljegyzés.                                  |
+| Érzékelők   | Fényérzékelő és ébresztésre alkalmas közelségérzékelő                                                                                   |
+| Relé        | 1 kimenet                                                                                                                               |
+| Rootjog     | Nem igazolt                                                                                                                             |
+| Megjelenés  | [Európában 2025. szeptember 10. körül](https://www.notebookcheck.net/Shelly-launches-new-Wall-Display-XL-smart-home-hub.1110802.0.html) |
 
 <a id="owner-reported-hardware"></a>
 
 ## Tulajdonosok által jelentett hardveradatok
 
-[A tulajdonosi diagnosztika és a bemeneti eseménynaplók](https://github.com/panel-assistant/android/issues/165) az XL-t **Shelly Blake** néven azonosítják, 1280×800 képpontos kijelzővel, Android 11-gyel és a jelentett firmware-en Google WebView 131.0.6778.105-tel. A bemeneti eszközöket a nevük alapján azonosítjuk, mert az `event` sorszámok indításonként vagy modellenként változhatnak.
+Az adatok [a tulajdonosi diagnosztikából és a bemeneti eseménynaplókból](https://github.com/panel-assistant/android/issues/165) származnak. A panel **Shelly Blake** néven azonosítja magát.
 
-| Bemeneti eszköz | Jelentett események | Igazolt adatok                                                                                                                          |
-| --------------- | ------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
-| `adc-keys`      | `KEY_F1`–`KEY_F4`   | Négy előlapi gomb, felülről lefelé.                                                                                                     |
-| `rk805 pwrkey`  | `KEY_F10`           | A képernyő be- és kikapcsológombja.                                                                                                     |
-| `gpio_keys`     | `KEY_F5`, `KEY_F6`  | Mozgásesemények. A napló alapján az F5 a közeli, az F6 a távoli állapotot jelentheti. Ezt még jelölt fizikai próbával kell ellenőrizni. |
+| Bemeneti eszköz | Jelentett események | Igazolt adatok                                                               |
+| --------------- | ------------------- | ---------------------------------------------------------------------------- |
+| `adc-keys`      | `KEY_F1`–`KEY_F4`   | Négy előlapi gomb, felülről lefelé                                           |
+| `rk805 pwrkey`  | `KEY_F10`           | A képernyő be- és kikapcsológombja                                           |
+| `gpio_keys`     | `KEY_F5`, `KEY_F6`  | Mozgásesemények. Feltehetően az F5 a közeli, az F6 a távoli állapotot jelzi. |
 
-**Az XL saját gomb- és közelségérzékelési támogatása a panelalkalmazás 1.0.1-es verziójától érhető el.** Az alkalmazás a fenti neveket használja a bemeneti eszközök azonosítására. Ha az Android kisegítő lehetőségek szolgáltatása be van kapcsolva, azon keresztül hagyományos alkalmazásként is kezelheti az eseményeket. Az F5/F6 külön közelségérzékelési eseményként szerepel, az irányítópult nem kap belőle gombnyomást.
-
-A nyers Linux-bemeneti események önmagukban nem igazolják, hogy az Android ugyanezeket a gombkódokat továbbítja a Panel Assistant kisegítő lehetőségek szolgáltatásának. A gombműveletek vagy a közelségre ébresztés igazolásához ezt a root nélküli útvonalat a készüléken kell rögzíteni. Az [X2i-nek](/hu/hardware/panels/shelly/wall-display-x2i/) nincsenek fizikai gombjai, ezért az XL gombjainak működése azon nem ellenőrizhető.
-
-Az Android érzékelőszolgáltatása hagyományos fényérzékelőt és ébresztésre alkalmas közelségérzékelőt sorol fel. Egyikhez sem kell engedély. A tulajdonosi naplóban vannak aktív fénymérések, de kalibrált közelségértékeket és ébresztési működést nem igazol. Az X2i `/sys/class/st_psensor/psensor_value` nyers érzékelőfájlja ezen az XL-en hiányzott.
-
-A diagnosztikai export a `/sys/class/strelay/relay1` fájlt is felsorolja. A Panel Assistant 1.1-ben az XL profilja ezen a fájlon keresztül, fordított polaritással kínálja az egyetlen relé vezérlését. A `0` beírása bekapcsolja a relét. A relé csak akkor jelenik meg, ha a panelalkalmazás rootjog nélkül tudja olvasni és írni a fájlt. A relé kimeneti kapcsai nem működnek, amíg a panel USB-ről kap áramot. XL-en még nem igazoltuk, hogy a fájl írása kapcsolja a relét. Az X2i-n méréssel igazolt, rootjog nélküli vezérlés annak a modellnek a hardverére és firmware-ére vonatkozik.
-
-Az eredeti magas CPU-terhelés okát a tulajdonos feltárta. Az irányítópult négy kamerát jelenített meg. Üres irányítópulttal a négy magon együttesen kb. **360% üresjárat maradt a lehetséges 400%-ból**. A beszámoló nem igazol CPU-terhelési hibát a Panel Assistantban.
-
-Az újabb Shelly-profil alapértékei [az X2i firmware-én megfigyelt viselkedésből](/hu/hardware/panels/shelly/#what-the-x2i-means-for-the-rest-of-the-line) indulnak ki, beleértve a képernyő teljes kikapcsolását rootjog nélkül, valamint a Vissza és a Kezdőképernyő műveletet a Legutóbbi appok nélkül. Az XL saját kezelőszerveit ettől függetlenül fizikai készüléken kell ellenőrizni. Ezen a modellen nem igazolt, hogy a Panel Assistant rootjog vagy emelt jogosultságú segéd nélkül újra tudja indítani a panelt.
-
-A hozzáférési lehetőségek részletes indoklása, az OTA-frissítés végpontjai (`WallDisplayV2` ág) és a firmware-verziók előzményei a [Wall Display család áttekintő oldalán](/hu/hardware/panels/shelly/) olvashatók.
-
-<a id="source"></a>
-
-## Forrás
-
-[Shelly Wall Display XL tudásbázis](https://kb.shelly.cloud/knowledge-base/shelly-wall-display-xl).
+- **Fényérzékelő:** engedély nélkül is ad mérési értékeket.
+- **Közelségérzékelő:** szerepel a listán, nem kell hozzá engedély. A kalibrált mérési értékeket és az ébresztés működését még nem igazolták.
+- **A nyers közelségadatok fájlja:** a `/sys/class/st_psensor/psensor_value` hiányzott.
+- **A relé fájlja:** `/sys/class/strelay/relay1`, fordított logikával (a `0` kapcsolja be).

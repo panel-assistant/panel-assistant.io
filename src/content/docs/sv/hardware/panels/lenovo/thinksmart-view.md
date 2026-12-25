@@ -1,13 +1,13 @@
 ---
 title: Lenovo ThinkSmart View
-description: Ägarrapporter om kompatibilitet med kontrollpanelen och avgränsade testresultat för Lenovo ThinkSmart View med LineageOS 15.1 (Android 8.1).
+description: Vad som enligt en ägare fungerar på Lenovo ThinkSmart View med LineageOS 15.1 (Android 8.1) och uppgifter om hårdvaran.
 vendor: Lenovo
 model: ThinkSmart View
 soc: Qualcomm Snapdragon 624 / APQ8053
 screen: 8,0 tum 1280×800
 android: '8.1'
-support: Community-tested
-root: Ingen på Lenovos originalfirmware (Teams- eller Zoom-utgåvan); LineageOS 15.1 userdebug installerat av ägaren ger rootåtkomst och nätverks-ADB
+support: Testad av gemenskapen
+root: Ingen på Lenovos originalfirmware (Teams- eller Zoom-utgåvan). LineageOS 15.1 userdebug installerat av ägaren ger rootåtkomst och nätverks-ADB
 webview_ships_with: 'Föråldrad AOSP System WebView på LineageOS 15.1 (Android 8.1)'
 webview_can_reach: 'Högst Chromium 138 på Android 8.1 (com.android.webview, endast 32-bitars armeabi-v7a)'
 sold_as:
@@ -48,7 +48,7 @@ ownerReports:
         outcome: fails
         notes: Med Generic lyste skärmen fortfarande och visade kontrollpanelen när ljusstyrkan var noll. Den här firmwaren saknar styrning av bakgrundsbelysningen för att stänga av skärmen.
     limitations:
-      - Panelen kör en LineageOS 15.1 (Android 8.1)-avbild från gemenskapen med rootåtkomst i stället för Lenovos egen firmware. Panel Assistant omfattar inte upplåsning av enheten eller installation av annan firmware.
+      - Panelen kör en LineageOS 15.1 (Android 8.1)-avbild från gemenskapen med rootåtkomst i stället för Lenovos egen firmware. Panel Assistant omfattar inte upplåsning av enheten eller ominstallation av firmware.
   - schemaVersion: 1
     id: android-130-community-profile
     source: https://github.com/panel-assistant/android/issues/130#issuecomment-5606586655
@@ -80,33 +80,49 @@ ownerReports:
         notes: Android rapporterar en närhetssensor. Ingen reaktion från sensorn rapporterades.
       - behavior: microphone
         outcome: untested
-        notes: Mikrofonen har inte verifierats med den här firmwaren. Den är inaktiverad i profilen.
+        notes: Mikrofonen har inte verifierats med den här firmwaren. Profilen anger ingen mikrofon, så panelappen från och med version 1.0 erbjuder röstassistenten endast om Android rapporterar en inbyggd mikrofon. Appen kontrollerar att mikrofonen tar upp ljud innan den börjar lyssna.
     limitations:
       - Rapporten gäller en ägares panel och firmwarebygge. Profilen måste importeras manuellt och väljs inte automatiskt.
       - Ställ inte in någon PIN-kod, något mönster eller något lösenord på panelen. Om något av dessa skärmlås har ställts in dimmas skärmen när du försöker stänga av den, och panelen försätts inte i viloläge.
-sourceCommit: 34b88776010eed59748deb0e3401eff345549535
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-ThinkSmart View såldes i versioner för Microsoft Teams och Zoom. Båda har samma hårdvara men olika mötesprogram och omfattas därför av den här sidan. En ägare rapporterade grundläggande kompatibilitet med kontrollpanelen på en ThinkSmart View där Lenovos egen firmware hade ersatts med LineageOS 15.1 (Android 8.1). För att stänga av skärmen och väcka panelen behövs [profilen från gemenskapen](/sv/reference/profiles/community/lenovo-thinksmart-view/), som måste importeras manuellt. Profilsidan innehåller aktiveringsstegen och det fullständiga underlaget. Ägarrapporterna redovisar separata resultat för styrfunktioner och sensorer. De bygger på ägarens tester. Panelen undersöktes inte på provbänk, och resultaten visar inte hur Lenovos egen firmware fungerar.
+Innan du kan använda Panel Assistant måste du ersätta Lenovos programvara med LineageOS 15.1 (Android 8.1). Originalfirmware stöds varken på Teams- eller Zoom-utgåvan. Panel Assistant har inga anvisningar för hur du låser upp panelen eller installerar om dess firmware.
+
+[En ägare rapporterar](https://github.com/panel-assistant/android/issues/130) att det går att använda kontrollpanelens grundläggande funktioner på LineageOS 15.1.
+
+1. Ställ inte in någon PIN-kod, något mönster eller något lösenord. Med ett sådant skärmlås dimmas panelen bara när den ska stängas av.
+2. Ge panelappen [behörigheten **Ändra systeminställningar**](/sv/home-assistant/repairs/#panel-permissions) så att den kan dimma skärmen.
+3. [Importera och aktivera profilen från gemenskapen](/sv/reference/profiles/community/lenovo-thinksmart-view/#first-activation) så att skärmen kan stängas av helt. Om du bara sänker ljusstyrkan till noll lyser skärmen fortfarande.
+4. Stäng av eller slå på **Skärm** från Home Assistant. Beröring väcker inte panelen, men du kan väcka den med valfri volymknapp.
+
+<a id="community-profile-version"></a>
+
+## Version av profilen från gemenskapen
+
+Profilen från gemenskapen har revision `0.4.1`. Den kräver panelappen 1.1.0-rc1 eller senare. Den matchar endast LineageOS-byggen som rapporterar `ro.lineage.device=starfire`.
+
+Kontrollera ditt bygge genom att köra `adb shell getprop ro.lineage.device`.
+
+Den tidigare revisionen `0.3.0` saknar kontroll av LineageOS. Om du har importerat den förblir den aktiv efter en appuppdatering tills du importerar och aktiverar den nyare filen.
+
+<a id="stock-firmware-limits"></a>
 
 ## Begränsningar i originalfirmware
 
-Lenovo ThinkSmart Views originalfirmware är låst till sin mötesklient (Microsoft Teams på Teams-utgåvan eller Zoom på Zoom-utgåvan) och har ingen normal väg för installation av Android-appar. Originalfirmware stöds inte på någon av utgåvorna. Panel Assistant tillhandahåller inga anvisningar för upplåsning av starthanteraren, flashning eller installation av ett anpassat operativsystem. Profilrevision `0.4.0` (för panelappen 1.1.0+) lägger till villkoret `ro.lineage.device=starfire`, så Lenovos originalfirmware matchar aldrig (det länkade `0.3.0`-utkastet på `main` matchar modell och enhet utan detta LineageOS-villkor).
+Originalfirmwaren är låst till sin mötesapp (Microsoft Teams på Teams-utgåvan eller Zoom på Zoom-utgåvan). Det finns inget vanligt sätt att installera Android-appar.
 
-## Modeller och kortidentitet
+<a id="hardware-details"></a>
 
-- **Marknadsnamn och modell-ID:** Lenovo ThinkSmart View (`CD-18781Y`, såld i Microsoft Teams- och Zoom-utgåvor).
-- **Kortidentitet i LineageOS:** `ro.product.model=Lenovo StarView`, `ro.product.device=starfire`, `ro.lineage.device=starfire`.
-- **Analyserad gemenskapsfirmware:** `lenovo-thinksmart-view-lineage-15.1-20240531` (`OPM7.181205.001`, `lineage_starfire-userdebug`).
+## Hårdvaruuppgifter
 
-## Hårdvarureferens för enheter som ägaren själv har förberett
+Uppgifterna kommer från ägarrapporterna ovan och en granskning av LineageOS-avbilden `lenovo-thinksmart-view-lineage-15.1-20240531`. Allt som inte markerats som fungerande i rapporterna är overifierat.
 
-Hårdvaruuppgifterna nedan kommer från statisk analys av gemenskapens LineageOS 15.1-avbild tillsammans med den enda ägarrapporten ovan. Uppgifter som inte markerats som fungerande i ägarrapporterna har inte verifierats på fysisk hårdvara.
-
-- **SoC och ABI:** Qualcomm Snapdragon 624 / APQ8053 (`msm8953`), Android 8.1.0 (API 27, SELinux i permissive-läge), **endast 32-bitars `armeabi-v7a` i användarutrymmet** (`ro.product.cpu.abilist=armeabi-v7a`; `abilist64` är tom). 64-bitarsbinärer (`arm64-v8a`) kan inte köras.
-- **Övre gräns för WebView:** Ramverkskonfigurationen i Android 8.1 tillåter endast `com.android.webview` (`com.google.android.webview` avvisas av systemets tillåtelselista), med Chromium 138 som högsta version på API 27.
-- **Skärm, bakgrundsbelysning och skärmavstängning:** Kapacitiv pekskärm från Goodix (`gt9xx-i2c@14`) på 8,0 tum, 1280×800 (`ro.sf.lcd_density=260`). Ljusstyrkan använder standardinställningen `Settings.System.screen_brightness` (`0`–`255`) med behörigheten <span lang="en">**Modify system settings**</span>. Eftersom Androids ljusstyrka noll fortfarande lämnar skärmen synligt belyst används `KEYCODE_SLEEP` via gemenskapsprofilens `keyevent`-väg för att stänga av den helt. Beröring väcker den inte lokalt, men en fysisk volymknapp gör det. Ställ inte in PIN-kod, mönster eller lösenord för skärmlåset.
-- **Sensorer:** Sensorer för omgivningsljus, närhet och IMU exponeras via Androids `SensorManager` (`sensors.qcom` och `/sys/devices/iio:device*`), men faktiska avläsningar har inte karakteriserats i ägarrapporterna.
-- **Knappar, kamera och ljud:** Fysiska knappar använder vanliga tangentmappningar (`VOLUME_UP`, `HOMEPAGE`, `POWER`, `VOLUME_DOWN`); frontkamera på 5 MP med fysisk skjutlucka via Androids `Camera2`; dubbla mikrofoner med fysisk avstängningsbrytare och högtalare på 10 W via Androids vanliga ljud-API:er (kamera- och mikrofoninspelning är fortfarande overifierade på gemenskapsbygget).
-- **Temperatur och felsökning:** Vanliga Linux-temperaturzoner på `/sys/class/thermal/thermal_zone*/temp` (tusendels grader C). LineageOS 15.1 har nätverks-ADB (`service.adb.tcp.port=5555`) när ägaren aktiverar det i utvecklaralternativen.
-- **Saknas:** Installation på originaloperativsystemet, körning av 64-bitarsbinärer (`arm64-v8a`), inbyggda reläer och radiohårdvara för Zigbee eller Thread.
+- **Modell:** `CD-18781Y`. Teams- och Zoom-utgåvorna har samma hårdvara.
+- **Processor:** Qualcomm Snapdragon 624 / APQ8053 (`msm8953`). Den kan endast köra 32-bitarsappar för `armeabi-v7a`.
+- **WebView:** Android 8.1 (API 27) tillåter endast `com.android.webview`, upp till Chromium 138.
+- **Skärm:** Kapacitiv pekskärm på 8,0 tum med upplösningen 1280×800. Profilen stänger av den med `KEYCODE_SLEEP`.
+- **Sensorer:** Omgivningsljus, närhet och rörelser hos själva panelen. Ingen ägarrapport bekräftar faktiska sensorvärden.
+- **Kamera:** Frontkamera på 5 MP med skjutlucka.
+- **Ljud:** Två mikrofoner med fysisk avstängningsbrytare och en högtalare på 10 W. Ingen ägarrapport bekräftar att kameran eller mikrofonerna fungerar.
+- **Saknas:** Inbyggda reläer och radiohårdvara för Zigbee eller Thread.

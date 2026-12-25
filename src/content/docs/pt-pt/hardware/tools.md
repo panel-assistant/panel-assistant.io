@@ -1,0 +1,56 @@
+---
+title: Ferramentas de terceiros
+description: As ferramentas externas usadas nas páginas de hardware dos painéis e onde obtê-las.
+sidebar:
+  label: Ferramentas de terceiros
+  order: 2
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+---
+
+Comece pela [página de hardware do seu painel](/pt-pt/hardware/) para consultar os passos de configuração conhecidos. Alguns painéis e versões de firmware exigem uma ferramenta de acesso para ativar a depuração antes de poder instalar o Panel Assistant.
+
+<a id="access-and-shell"></a>
+
+## Acesso e shell
+
+| Ferramenta                           | Para que serve                                                                                                                                                                                                                                                                                                                                                                                                                                 | Onde obter                                                                                         |
+| ------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| **adb** (Android Debug Bridge)       | Executar comandos, instalar aplicações (APK) e [copiar imagens de partições](/pt-pt/hardware/guides/firmware-backup-and-restore/) por USB ou pela rede (porta 5555). Os suplementos SSH do Home Assistant não incluem o adb. Para o usar nesses suplementos, adicione `android-tools` à configuração do suplemento, em `apks` no Terminal & SSH ou em `packages` no Advanced SSH & Web Terminal.                                               | [Documentação para programadores Android](https://developer.android.com/tools/adb)                 |
+| **SuperSU `su` 2.76**                | [Dar acesso root à aplicação do painel no Sonoff NSPanel Pro](/pt-pt/hardware/panels/sonoff/#gaining-adb-and-root-access).                                                                                                                                                                                                                                                                                                                     | Sem ligação. É um binário estático que se copia com `adb push`                                     |
+| **ultra-small-launcher**             | Aceder às opções de programador nas versões de firmware do NSPanel Pro em que a aplicação eWeLink não disponibiliza o modo de programador. Também permite recuperar um painel bloqueado no ecrã com o código QR do fabricante. **O arranque em modo de recuperação usado para o instalar apaga as aplicações e as definições do painel.** Leia primeiro [Obter acesso adb e root](/pt-pt/hardware/panels/sonoff/#gaining-adb-and-root-access). | [Descarregar do site de blakadder](https://blakadder.com/nspanel-pro-sideload/#install-a-launcher) |
+| **Aplicação de diagnóstico da Tuya** | [Aceder pela primeira vez ao Tuya TPA10](/pt-pt/hardware/panels/tuya/tpa10/#gaining-adb-and-root-access). Enquanto a aplicação estiver aberta, o adb por USB funciona sem a palavra-passe.                                                                                                                                                                                                                                                     | No painel, nas opções de programador                                                               |
+
+<a id="webview-builds"></a>
+
+## Versões do WebView
+
+O WebView apresenta o seu painel de controlo. Consulte [Atualizar o WebView do sistema](/pt-pt/hardware/guides/update-the-webview/) para saber qual a versão adequada a cada painel e encontrar as ligações para os ficheiros.
+
+| Ferramenta                                  | Para que serve                                                                                                                                                                                                                                                                                           | Onde obter                                                                                                                                                                               |
+| ------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **LineageOS System WebView**                | É o substituto recomendado (`com.android.webview`). Use a versão 138 para Android 8.1 (NSPanel Pro) e a 150 para Android 10 e posteriores (TPA10). Com este WebView, as transmissões das câmaras do Home Assistant iniciam-se automaticamente. Ainda não foi verificado nenhum substituto no Smatek S9E. | [Versões do WebView para painéis no repositório espelho](https://github.com/panel-assistant/android/releases/tag/webview-mirror)                                                         |
+| **Cromite SystemWebView**                   | Uma alternativa (Cromite 147 no TPA10). Bloqueia a reprodução automática, pelo que é preciso tocar no ecrã para iniciar as transmissões das câmaras. Use a versão SystemWebView, não o navegador Cromite.                                                                                                | [Versões do WebView para painéis no repositório espelho](https://github.com/panel-assistant/android/releases/tag/webview-mirror)                                                         |
+| **APKMirror**                               | Outra fonte para obter o APK do LineageOS WebView 138.                                                                                                                                                                                                                                                   | [APKMirror](https://www.apkmirror.com/apk/lineageos/android-system-webview-2/android-system-webview-138-0-7204-63-2-release/android-system-webview-138-0-7204-63-8-android-apk-download) |
+| **Magisk OpenWebView**                      | Uma opção indicada pela comunidade para o Smatek S9E.                                                                                                                                                                                                                                                    | Sem ligação                                                                                                                                                                              |
+| **ZIP de atualização do WebView da Shelly** | Instalar o `com.google.android.webview` 119 no Wall Display original (`SAWD-0A1XX10EU1`). Aplique a atualização **antes** do firmware `2.8.x` ou volte a aplicar o `2.8.x` depois da atualização para manter o certificado `ISRG Root X2`.                                                               | [repo.shelly.cloud](https://repo.shelly.cloud/firmware/SAWD-0A1XX10EU1/stable/SAWD-0A1XX10EU1-WebViewUpdate.zip)                                                                         |
+
+<a id="rockchip-flashing-and-recovery"></a>
+
+## Gravação e recuperação de firmware Rockchip
+
+| Ferramenta                      | Para que serve                                                                                                                                                                                                                                                        | Onde obter                                                                                                             |
+| ------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| **rkdeveloptool**               | Restaurar uma partição por USB apenas no TPA10 e no WF1589T. A secção [Configurar o rkdeveloptool](/pt-pt/hardware/guides/firmware-backup-and-restore/#setting-up-rkdeveloptool) abrange macOS, Linux e Windows.                                                      | [rockchip-linux/rkdeveloptool](https://github.com/rockchip-linux/rkdeveloptool)                                        |
+| **RKDevTool** e **AndroidTool** | Ferramentas Rockchip mais antigas, exclusivas do Windows, que exigem um controlador específico. Os relatos da comunidade sobre a regravação de imagens em bruto no NSPanel Pro por USB referem o uso do AndroidTool em modo Maskrom com o **RKDumper** (sem ligação). | [Visão geral das ferramentas de gravação Rockchip da Radxa](https://wiki.radxa.com/Rock5/install/rockchip-flash-tools) |
+
+<a id="firmware-analysis"></a>
+
+## Análise de firmware
+
+Não precisa destas ferramentas para configurar um painel.
+
+| Ferramenta        | Para que serve                                                                                            | Onde obter                                                                                                                     |
+| ----------------- | --------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| **curl** e **od** | [Verificar um endereço de firmware do NSPanel Pro](/pt-pt/hardware/firmware/nspanel-pro/#cdn-url-scheme). | [curl](https://curl.se/)                                                                                                       |
+| **brotli**        | Descomprimir imagens do sistema `.new.dat.br`, como as do firmware do Smatek S9E.                         | [google/brotli](https://github.com/google/brotli)                                                                              |
+| **lpunpack**      | Extrair o conteúdo da imagem `super` do Android.                                                          | [Ferramentas de partições do AOSP](https://android.googlesource.com/platform/system/extras/+/refs/heads/main/partition_tools/) |

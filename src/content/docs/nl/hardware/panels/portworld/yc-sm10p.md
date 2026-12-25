@@ -1,16 +1,16 @@
 ---
 title: Portworld YC-SM10P
-description: Door een eigenaar gemelde dashboardcompatibiliteit en afgebakende testresultaten voor de Portworld YC-SM10P.
+description: Door een eigenaar gemelde compatibiliteit en specificaties van de Portworld YC-SM10P.
 vendor: Portworld
 model: YC-SM10P
-soc: Rockchip RK3566; RK3576 on the 2026 Android 14 version
+soc: Rockchip RK3566; RK3576 bij de uitvoering uit 2026 met Android 14
 android: '11'
-screen: 10.1 in, 1280 × 800
+screen: 10,1 inch, 1280 × 800
 sold_as:
   - brand: Sunworld
     name: 'YC-SM10P'
     note: 'Door sommige verkopers aangeboden onder de naam Sunworld'
-support: Community-tested
+support: Getest door de community
 evidence: []
 ownerReports:
   - schemaVersion: 1
@@ -63,10 +63,10 @@ ownerReports:
         notes: De helderheidsregeling werkte nadat WRITE_SETTINGS was verleend.
       - behavior: sleep-wake
         outcome: works
-        notes: De eigenaar zag waarden van 4 / 0 voor de voeding van de achtergrondverlichting en 0 / 120 voor de helderheid tijdens slapen en wekken.
+        notes: De eigenaar zag waarden van 4 / 0 voor de voeding van de achtergrondverlichting en 0 / 120 voor de helderheid bij het inschakelen van de slaapstand en het ontwaken.
       - behavior: light
         outcome: fails
-        notes: 'Correctie. De eerder gemelde sensor reageerde niet. Een logmelding dat de sensoren waren gestart, toont geen meetwaarde aan.'
+        notes: 'Correctie. De eerder gemelde sensor reageerde niet. De logmelding dat de sensoren waren gestart, bevestigde niet dat er een meetwaarde was.'
       - behavior: proximity
         outcome: fails
         notes: 'Correctie. De opgegeven sensor reageerde niet. De eerdere melding dat deze werkte, is ingetrokken.'
@@ -81,15 +81,20 @@ ownerReports:
         notes: Er zijn geen relais gemeld.
     limitations:
       - Het actieve communityprofiel had versie 0.1.1. De exacte revisiehash is onbekend.
-      - Rechtstreeks gebruik van su werkte. Of de helper blijvend beschikbaar kon blijven, is niet vastgesteld.
+      - Rechtstreeks gebruik van su werkte. Het bleef onduidelijk of de helper beschikbaar zou blijven.
       - De dashboardcompatibiliteit werd eerder gemeld met het profiel Generic en is in dit rapport niet opnieuw afzonderlijk vastgesteld met dit communityprofiel.
-sourceCommit: 4818f3643b069620cac3e87e1d37a390a0e87b25
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-Een eigenaar meldde dat het dashboard in de basis werkt met het profiel Generic. Hieronder staan afzonderlijke resultaten voor de bediening en sensoren. Het gaat om tests van een eigenaar zonder onafhankelijke hardware-inspectie, met resultaten voor de gemelde firmwareversie.
+Een eigenaar meldt dat het dashboard in de basis werkt met het profiel Generic op de uitvoering met de RK3566 en Android 11. De rapporten hierboven vermelden afzonderlijke resultaten voor de verschillende bedieningselementen en sensoren. We hebben deze tests niet zelf uitgevoerd en ze dekken niet alle firmwareversies.
+
+<a id="published-specifications"></a>
 
 ## Gepubliceerde specificaties
 
-Volgens aanbiedingen op AliExpress heeft het paneel een 10,1-inch scherm met een resolutie van 1280 × 800. Twee uitvoeringen worden onder dezelfde modelnaam verkocht. Eén aanbieding noemt een Rockchip RK3566 met Android 11. De eigenaarsrapporten hierboven gaan over die uitvoering. Een andere aanbieding beschrijft een uitvoering uit 2026 met een RK3576, Android 14, 4 GB RAM, een IPS-scherm en RJ45, RS485 en USB Type-C. In een derde aanbieding wordt het paneel verkocht als Sunworld YC-SM10P.
+Twee uitvoeringen worden onder dezelfde modelnaam verkocht. Controleer daarom vóór aankoop de chip (RK3566 of RK3576) en de Android-versie. Verkopers vermelden een scherm van 10,1 inch met een resolutie van 1280 × 800.
 
-Deze gegevens komen uit verkopersaanbiedingen die in november 2026 zijn geraadpleegd. De opgegeven merknaam zegt niets over wie de verkoper is. De gegevens zijn niet nagemeten. Zie de [RK3566-aanbieding](https://www.aliexpress.com/item/1005011952795896.html), de [RK3576-aanbieding](https://www.aliexpress.com/item/1005012371267912.html) en de [aanbieding onder de naam Sunworld](https://www.aliexpress.com/item/1005012467458518.html).
+- **[RK3566-aanbieding](https://www.aliexpress.com/item/1005011952795896.html):** Android 11, de uitvoering uit de eigenaarsrapporten.
+- **[RK3576-aanbieding](https://www.aliexpress.com/item/1005012371267912.html):** een uitvoering uit 2026 met Android 14, 4 GB RAM, een IPS-scherm, RJ45, RS485 en USB Type-C.
+
+Ook verkocht als de [Sunworld YC-SM10P](https://www.aliexpress.com/item/1005012467458518.html). Deze gegevens komen uit aanbiedingen van verkopers die in november 2026 zijn geraadpleegd. Het gaat om opgaven van verkopers, niet om meetresultaten.

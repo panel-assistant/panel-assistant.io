@@ -1,32 +1,52 @@
 ---
 title: Smatek S6E
-description: 'Caractéristiques matérielles du Smatek S6E et des variantes S6EPro-NZ et S6PE-NZ.'
+description: Caractéristiques matérielles du Smatek S6E et des variantes S6EPro-NZ et S6PE-NZ.
 vendor: Smatek
 model: S6E
 soc: Rockchip PX30
 android: '8.1'
-screen: 4 in, 480 × 480
-support: Untested
-sold_as_note: 'Passerelle Zigbee Tuya et deux relais câblés'
+screen: 4 pouces, 480 × 480
+support: Non testé
+sold_as_note: Passerelle Zigbee Tuya et deux relais câblés
 sold_as:
   - brand: Smatek
     name: S6EPro-NZ
-    note: 'Android 11, alimentation secteur, Ethernet, RS485 et deux relais'
+    note: Android 11, alimentation en courant alternatif, Ethernet, RS485 et deux relais
   - brand: Smatek
     name: S6PE-NZ
-    note: 'Android 11 et alimentation par Ethernet'
+    note: Android 11 et alimentation par Ethernet
 evidence: [documented]
-sourceCommit: 1ddd2df0491776360f321a6752a9b1bf87393b88
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-Smatek présente le S6E comme un panneau de 4 pouces sous Android 8.1 avec 2 Go de RAM, 8 Go de stockage, une passerelle Zigbee Tuya et deux relais câblés. [Page produit du Smatek S6E](https://smatek.com/product/4-inch-smart-control-panel-s6e/).
+Personne n’a confirmé avoir installé Panel Assistant sur ce panneau ni avoir commandé ses relais avec l’application.
+
+Avant d’acheter, [repérez les modèles d’apparence similaire](/fr/hardware/panels/tuya/t6e/). Les panneaux `TPP01-Z` (RK3308) fonctionnent sous Linux et ne peuvent pas exécuter Panel Assistant. Ignorez la vérification d’Android 8.1 indiquée sur cette page pour les S6EPro-NZ et S6PE-NZ, qui fonctionnent sous Android 11.
+
+[Smatek indique pour le S6E](https://smatek.com/product/4-inch-smart-control-panel-s6e/) :
+
+- un écran de 4 pouces, Android 8.1, 2 Go de RAM et 8 Go de stockage
+- une passerelle Zigbee Tuya et deux relais câblés
+- deux **microphones** et un **haut-parleur** de 1 W ; les fonctions vocales n’ont pas été testées
+
+<a id="related-models"></a>
 
 ## Modèles apparentés
 
-Le S6EPro-NZ est un panneau PX30 sous Android 11, alimenté sur secteur et équipé d’Ethernet, d’une interface RS485 et de deux relais. [Page produit du Smatek S6EPro-NZ](https://smatek.com/product/4-inch-android-panel-s6epro-nz/).
+- [S6EPro-NZ](https://smatek.com/product/4-inch-android-panel-s6epro-nz/) : PX30, Android 11, alimentation en courant alternatif, Ethernet, RS485 et deux relais.
+- [S6PE-NZ](https://smatek.com/product/4-inch-poe-android-wall-panel-s6pe-nz/) : Android 11, alimentation par Ethernet.
 
-Smatek présente le S6PE-NZ sous Android 11 comme un modèle destiné aux installations alimentées par Ethernet. [Page produit du Smatek S6PE-NZ](https://smatek.com/product/4-inch-poe-android-wall-panel-s6pe-nz/).
+<a id="panel-assistant-profile"></a>
+
+## Profil Panel Assistant
+
+Panel Assistant 1.1 ajoute le profil `smatek-t6e-s6e` pour le S6E. Ce profil ne commande pas les relais.
+
+La version 1.0 peut [confondre un panneau `px30_evb` avec un Sonoff](/fr/hardware/panels/tuya/t6e/#panel-assistant-profile). La version 1.1 le confond encore avec un Sonoff si la version du produit commence par `s6_android_`.
+
+<a id="owner-reports"></a>
 
 ## Retours de propriétaires
 
-Un propriétaire soupçonnait que son panneau utilisait une carte S6E et a relevé les identifiants Android `px30_evb` et `s6_android_1.0.2` après avoir flashé une image de micrologiciel. Un autre propriétaire de S6E signale deux lignes de commande de relais, sur `gpio114` et `gpio115`. L’installation de Panel Assistant et le pilotage des relais restent à vérifier. La [page de la famille T6E](/fr/hardware/panels/tuya/t6e/#profil-panel-assistant) explique comment les identifiants Android communs `px30_evb` peuvent entraîner la sélection du profil Sonoff dans les versions actuelles. Elle présente aussi le profil `smatek-t6e-s6e` de Panel Assistant 1.1 et met en garde contre les panneaux visuellement identiques `TPP01-Z` sous Linux sur RK3308. [Retour après flashage de l’image](https://github.com/seaky/nspanel_pro_tools_apk/issues/196#issuecomment-2614483736), [retour sur les relais](https://github.com/seaky/nspanel_pro_tools_apk/issues/95).
+- Un propriétaire qui soupçonnait que son panneau utilisait une carte S6E [a relevé `px30_evb` et `s6_android_1.0.2`](https://github.com/seaky/nspanel_pro_tools_apk/issues/196#issuecomment-2614483736) après avoir flashé une image de micrologiciel.
+- Un propriétaire de S6E [a signalé des lignes de commande de relais](https://github.com/seaky/nspanel_pro_tools_apk/issues/95) sur `gpio114` et `gpio115`.

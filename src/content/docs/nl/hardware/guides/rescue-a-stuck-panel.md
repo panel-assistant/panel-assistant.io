@@ -1,55 +1,67 @@
 ---
 title: Een vastgelopen paneel herstellen
-description: Stappen in gewone taal om Android-wandpanelen zonder knoppen te herstellen. Begin met elektrische veiligheid en oplossingen zonder gegevensverlies voordat je de herstelprocedure van de fabrikant gebruikt.
+description: Stappen om een vastgelopen Android-wandpaneel te herstellen. Begin met elektrische veiligheid en oplossingen waarbij je gegevens behouden blijven.
 sidebar:
   label: Een vastgelopen paneel herstellen
   order: 4
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-De meeste Android-herstelhandleidingen beginnen met ‘houd Volume omlaag en de aan-uitknop ingedrukt’. Wandpanelen hebben die knoppen zelden. Als het scherm zwart wordt, een launcher vastloopt of een update blijft hangen, lijkt het al snel alsof het paneel kapot is.
+Zwart scherm, vastgelopen startscherm of een update die blijft hangen? Lees eerst de veiligheidsinstructies hieronder.
 
-Meestal is de hardware niet defect. Begin met de veiligheidscontroles hieronder en probeer eerst de oplossingen waarbij je geen gegevens kwijtraakt. Verwijder pas een app met haar gegevens of volg pas de herstelprocedure van de fabrikant als je het paneel op geen andere manier kunt bereiken.
+Sluit een USB-toetsenbord aan en probeer [optie A](#option-a-plug-in-a-usb-keyboard). Lukt dat niet, probeer dan [optie B](#option-b-recover-over-adb) met een computer.
 
-:::caution
-Deze handleiding helpt eigenaren hun paneel te herstellen met standaard Android-hulpmiddelen, een USB-toetsenbord en de herstelmodi van de fabrikant. De stappen omvatten geen ontgrendeling van de bootloader, het verkrijgen van roottoegang of het omzeilen van beveiliging van de fabrikant.
-:::
+<a id="safety-and-cables-first"></a>
 
 ## Controleer eerst de veiligheid en de kabels
 
-Controleer de elektrische veiligheid en je USB-kabel voordat je herstelhulpmiddelen gebruikt.
-
 :::danger
-**Schakel de stroom uit in de groepenkast** en haal het paneel uit de inbouwdoos voordat je een achterklep opent of een USB-kabel op een computer aansluit. Sluit een paneel nooit tegelijk aan op netspanning en op de USB-poort van een computer als de USB-poort van het paneel achter de wandplaat met netspanningsaansluiting zit.
+**Schakel de betreffende groep in de groepenkast uit** en haal het paneel van de inbouwdoos. Doe dit voordat je de achterklep opent of een USB-kabel van een computer aansluit. Sluit een paneel nooit tegelijk aan op netspanning en op de USB-poort van een computer als de USB-poort van het paneel achter de wandplaat met netspanningsaansluiting zit.
 :::
 
-- **Gebruik een USB-kabel die gegevens kan overdragen.** Een kabel die alleen kan opladen is de meest voorkomende reden waarom een computer een paneel niet ziet. Test de kabel bij twijfel eerst met een telefoon en controleer of je gegevens kunt overdragen.
-- **Gebruik de OTG-poort.** Veel wandpanelen hebben één USB-poort alleen voor randapparatuur (host) en een aparte **OTG**-poort (vaak USB-C of een verzonken micro-USB-poort) voor de verbinding met een computer. Sluit je computer aan op de OTG-poort.
+- **Gebruik een USB-kabel die gegevens kan overdragen.** Een computer kan het paneel niet detecteren via een kabel die alleen kan opladen.
+- **Gebruik de OTG-poort om een computer aan te sluiten.** Dit is vaak een USB-C-poort of een verzonken micro-USB-poort.
+
+<a id="stage-1-rescue-without-wiping"></a>
 
 ## Fase 1 – Herstellen zonder gegevens te wissen
 
-De meeste vastgelopen wandpanelen hebben een softwareprobleem. Denk aan een vastgelopen launcher van derden, een mislukte WebView-update, een uitgeschakelde startscherm-app of een verkeerde instelling voor de schermgrootte. Android draait vaak nog op de achtergrond. Probeer daarom eerst deze stappen die je kunt terugdraaien, zonder appgegevens te wissen of firmware te flashen.
+<a id="option-a-plug-in-a-usb-keyboard"></a>
 
-### Optie A – Een USB-toetsenbord aansluiten (geen computer nodig)
+### Optie A – Een USB-toetsenbord aansluiten
 
-Als het aanraakscherm niet reageert of ADB uitstaat, sluit dan een gewoon USB-toetsenbord aan op de USB- of OTG-poort van het paneel. Gebruik zo nodig een adapter van USB-A naar USB-C.
+Sluit een gewoon USB-toetsenbord aan op de USB- of OTG-poort van het paneel. Gebruik zo nodig een adapter.
 
-- **`Win + I`** opent direct de Android-instellingen (vanaf Android 10).
-- **`Win + N`** opent het meldingenpaneel. Klik op het tandwiel om de instellingen te openen.
-- **`Alt + Tab`** schakelt over van een vastgelopen app op de voorgrond naar een andere app.
-- **`Esc`** gaat terug en **`Win + Enter`** opent het startscherm.
-- **In Android Recovery** navigeer je met de **pijltoetsen omhoog en omlaag** en **Enter** als het paneel geen volume- of aan-uitknoppen heeft.
+- **`Win + I`**: open de Android-instellingen (Android 14 en nieuwer).
+- **`Win + N`**: open op oudere panelen het meldingenpaneel en klik op het tandwiel om de instellingen te openen.
+- **`Alt + Tab`**: schakel van een vastgelopen app over naar een andere app.
+- **`Win + Backspace`** en **`Win + Enter`**: ga respectievelijk terug en naar het startscherm.
+- **Pijltoetsen omhoog en omlaag** en **Enter**: navigeer door de menu’s van Android Recovery.
 
-### Optie B – Via ADB herstellen vanaf een computer
+<a id="option-b-recover-over-adb"></a>
 
-Installeer de gratis Android Platform Tools (`adb`) van Google op je computer.
+### Optie B – Herstellen via ADB
 
-- **Windows**. Download het officiële [ZIP-bestand van de Android SDK Platform Tools](https://developer.android.com/tools/releases/platform-tools), pak het uit in een map zoals `C:\platform-tools` en open **PowerShell** in die map.
-- **macOS**. Voer `brew install --cask android-platform-tools` uit in Terminal.
-- **Linux (Debian/Ubuntu)**. Voer `sudo apt install adb fastboot` uit.
+Met ADB stuur je opdrachten van een computer naar het paneel. Installeer Android Platform Tools (`adb`) op je computer:
 
-Maak vervolgens verbinding met het paneel en sla de exacte ADB-doel-ID op in `TARGET` (of `$TARGET` in PowerShell). Elke opdracht bereikt dan uitsluitend dat paneel, ook als er een ander Android-apparaat is aangesloten. Gebruik **óf** het opdrachtblok voor het netwerk **óf** dat voor USB-OTG.
+- **Windows**: download het [ZIP-bestand van Platform Tools](https://developer.android.com/tools/releases/platform-tools). Pak het uit in `C:\platform-tools` en open **PowerShell** in die map.
+- **macOS**: voer `brew install --cask android-platform-tools` uit in Terminal.
+- **Linux (Debian/Ubuntu)**: voer `sudo apt install adb fastboot` uit.
 
-**macOS en Linux (Terminal), via het netwerk**. Netwerk-ADB staat bij het opstarten al aan op de Smatek S9E, de Sunworld YC-SM55P met Android 14 V0.02, de ZHICAI SMT1019 V2.0 en de Sonoff NSPanel Pro met ingeschakelde ontwikkelaarsmodus.
+Staat **ADB uitgeschakeld houden** aan in de instellingen van het paneel zelf, zet die instelling dan uit. Zolang het paneel met Home Assistant is verbonden, blokkeert deze instelling ADB via zowel het netwerk als USB.
+
+Voer hieronder **één** opdrachtblok uit dat bij je computer en verbinding past. Daarmee stel je `TARGET` in voor de volgende opdrachten. Je vindt het IP-adres van het paneel in de apparatenlijst van je router.
+
+Op deze panelen staat ADB via het netwerk bij het opstarten al aan:
+
+- Smatek S9E met `1.0.2` en `1.1.0`
+- Sunworld YC-SM55P met Android 14 `V0.02` (ADB via USB staat ook aan)
+- ZHICAI SMT1019 V2.0
+- Sonoff NSPanel Pro met ingeschakelde ontwikkelaarsmodus
+
+Open op alle andere panelen de instellingen met [optie A](#option-a-plug-in-a-usb-keyboard) en [schakel foutopsporing in](/nl/install/prepare-a-panel/#1-developer-options-and-debugging-are-on).
+
+**macOS en Linux, via het netwerk:**
 
 ```bash
 PANEL_IP=192.168.1.50        # replace with your panel's IP address
@@ -58,14 +70,14 @@ adb connect "$TARGET"
 adb devices
 ```
 
-**macOS en Linux (Terminal), via USB-OTG**. Voer eerst `adb devices` uit om het USB-serienummer van het paneel af te lezen en stel daarna `TARGET` in.
+**macOS en Linux, via USB-OTG:**
 
 ```bash
 adb devices
 TARGET=YOUR_USB_SERIAL       # replace with the serial printed by adb devices
 ```
 
-**Windows (PowerShell in `C:\platform-tools`), via het netwerk**
+**Windows PowerShell, via het netwerk:**
 
 ```powershell
 $PANEL_IP = "192.168.1.50"   # replace with your panel's IP address
@@ -74,16 +86,18 @@ $TARGET = "${PANEL_IP}:5555"
 .\adb.exe devices
 ```
 
-**Windows (PowerShell in `C:\platform-tools`), via USB-OTG**. Voer eerst `.\adb.exe devices` uit om het USB-serienummer van het paneel af te lezen en stel daarna `$TARGET` in.
+**Windows PowerShell, via USB-OTG:**
 
 ```powershell
 .\adb.exe devices
 $TARGET = "YOUR_USB_SERIAL"  # replace with the serial printed by adb devices
 ```
 
-Zoek je paneel in de lijst en controleer de status. Bij `device` is het paneel geautoriseerd. Bij `unauthorized` moet je nog toestemming geven. Staat er `unauthorized`, kijk dan op het scherm van het paneel en tik op **Toestaan**. Is de lijst leeg, controleer dan opnieuw de kabel en de OTG-poort.
+Je paneel hoort met de status `device` in de lijst te staan. Staat er `unauthorized`, tik dan op **Toestaan** op het scherm van het paneel. Is de lijst leeg, controleer dan opnieuw de kabel en de OTG-poort.
 
-Zodra het paneel reageert, voer je alleen de omkeerbare opdracht uit die bij je probleem past. Gebruik in Windows PowerShell `.\adb.exe -s $TARGET` en `$VAR = "value"` in plaats van `adb -s "$TARGET"` en `VAR=value`. Bij deze opdrachten blijven de appgegevens behouden.
+Voer alleen de groep opdrachten uit die bij je probleem past. Geen van deze opdrachten wist appgegevens.
+
+Gebruik in Windows `.\adb.exe -s $TARGET` in plaats van `adb -s "$TARGET"` en `$VAR = "value"` in plaats van `VAR=value`.
 
 ```bash
 # Wake a stuck black screen and raise brightness
@@ -96,25 +110,33 @@ adb -s "$TARGET" shell am start -a android.settings.SETTINGS
 # Undo a bad display size or density override
 adb -s "$TARGET" shell wm size reset && adb -s "$TARGET" shell wm density reset
 
+# Find a package name: apps added to the panel, then disabled apps
+adb -s "$TARGET" shell pm list packages -3
+adb -s "$TARGET" shell pm list packages -d
+
 # Temporarily disable a misbehaving third-party app or launcher (keeps its data; reversible with pm enable)
 BROKEN_PKG=com.example.launcher   # replace with the misbehaving package name
 adb -s "$TARGET" shell pm disable-user --user 0 "$BROKEN_PKG"
 
 # Re-enable a disabled stock launcher or restore a working home app
-STOCK_LAUNCHER=com.android.launcher3
-HOME_ACTIVITY=com.android.launcher3/.Launcher
+STOCK_LAUNCHER=com.android.launcher3   # replace with your panel's own launcher package
 adb -s "$TARGET" shell pm enable "$STOCK_LAUNCHER"
+# List the home screens on this panel, then put the right one in HOME_ACTIVITY
+adb -s "$TARGET" shell cmd package query-activities --brief -a android.intent.action.MAIN -c android.intent.category.HOME
+HOME_ACTIVITY=com.android.launcher3/.uioverrides.QuickstepLauncher   # replace with your panel's own home screen
 adb -s "$TARGET" shell cmd package set-home-activity "$HOME_ACTIVITY"
 
 # Re-enable the stock system WebView
 adb -s "$TARGET" shell pm enable com.android.webview
 ```
 
-## Een defecte app of losse WebView-update verwijderen (wist de gegevens van die app)
+<a id="removing-a-broken-app-or-standalone-webview-update"></a>
 
-:::caution
-`adb uninstall` **wist definitief de lokale instellingen en gegevens van die app**. Probeer eerst `pm disable-user` zoals hierboven beschreven. Verwijder alleen een defecte app van derden of een losse WebView-update. Controleer in beide gevallen of je de bijbehorende gegevens kunt missen. Wil je Panel Assistant zelf verwijderen, gebruik dan **Van dit paneel verwijderen** in Home Assistant (zie [Voordat je ha-paneld verwijdert](/nl/manage/removal-risks/)).
-:::
+## Een defecte app of losse WebView-update verwijderen
+
+Verwijderen **wist definitief de lokale instellingen en gegevens van die app**. Probeer eerst `pm disable-user` zoals hierboven beschreven. Verwijder alleen een defecte app van derden of een losse WebView-update waarvan je de gegevens niet nodig hebt.
+
+Wil je Panel Assistant zelf verwijderen, gebruik dan **Van dit paneel verwijderen** in Home Assistant. Lees eerst [wat je moet controleren voordat je Panel Assistant verwijdert](/nl/manage/removal-risks/).
 
 ```bash
 # Permanently remove a broken third-party app or standalone WebView update and its data
@@ -122,32 +144,117 @@ BROKEN_PKG=com.example.brokenapp   # replace with the exact package name to remo
 adb -s "$TARGET" uninstall "$BROKEN_PKG"
 ```
 
+<a id="stage-2-vendor-recovery-routes"></a>
+
 ## Fase 2 – Herstelprocedures van de fabrikant
 
-Volg deze procedures alleen als je het paneel in fase 1 niet kunt bereiken. Zowel herstellen naar de fabrieksstaat als het flashen van een volledig image wist de gebruikersgegevens op het paneel.
+Volg deze procedures alleen als je het paneel in fase 1 niet kunt bereiken. **Als je de fabrieksinstellingen herstelt of een volledig image flasht, worden de gebruikersgegevens op het paneel gewist.**
+
+Op een Sonoff, Smatek S9E of Tuya TPA10 reageert ADB mogelijk nog. Voer in dat geval `adb -s "$TARGET" reboot recovery` of `adb -s "$TARGET" reboot loader` uit. Zoek anders hieronder je paneel op.
+
+Wacht na het herstellen van de firmware **3 tot 5 minuten** tot Android voor het eerst is opgestart en laat de stroom in die tijd aan. Als je de eerste opstart onderbreekt, kunnen Sonoff- en Smatek-printplaten opnieuw in een herstellus terechtkomen. Koppel de USB-kabel van de computer los voordat je het paneel terugplaatst op de inbouwdoos.
+
+<a id="sonoff-nspanel-pro-86p-120p-and-gen2-86"></a>
+
+### Sonoff NSPanel Pro 86P, 120P en Gen2 86
+
+- **Als ADB niet reageert:** onderbreek **5 opstartcycli** om het fabrieksherstel te starten. **Hiermee wis je het paneel, inclusief Panel Assistant en de bijbehorende instellingen.** Het paneel keert terug naar de firmware op de herstelpartitie. Dat is vaak de oudere versie waarmee het is geleverd.
+  1. Laat de behuizing dicht en de USB-kabel losgekoppeld. Schakel de stroom uit zodra het opstartlogo zichtbaar is en Android nog niet volledig is geladen.
+  2. Wacht 5 seconden en schakel de stroom weer in.
+  3. Herhaal dit 5 keer.
+- **Herstel via USB (alleen 86P of 120P):** koppel de netspanning los, sluit USB-OTG aan en volg de [firmwareopmerkingen per paneel](/nl/hardware/guides/firmware-backup-and-restore/#per-panel-notes). Gebruik `rkdeveloptool` op geen van deze panelen.
+- **Wis nooit** `STSN`, `keypart`, `smatek`, `security`, `trust`, `vendor_storage` of `misc`.
+- **Flash nooit** Gen 1 MG21-radiobestanden (`.gbl`) op een Gen2 MG24-paneel.
+
+Meer informatie: [Sonoff-panelen](/nl/hardware/panels/sonoff/).
+
+### Smatek S9E
+
+- **Alleen op `1.0.2`:** als je tijdens het opstarten 5 keer de stroom uitschakelt, start het herstel. **Op `1.1.0` werkt dit niet meer.**
+- **Controleer het type voeding** voordat je USB-OTG aansluit: netspanning (`100–240 V`) of PoE/gelijkspanning (`S9PE-NZ`).
+- **Als ADB niet reageert:** koppel de netspanning los en herstel een volledig fabrieksimage (`.img`) via USB-OTG met [`RKDevTool` op Windows](#setting-up-rockchip-tools-rockchip-panels-only). Vraag de klantenservice van Smatek om het image voor jouw exacte model.
+- **Houd op `1.1.0` minstens 100 MB vrij op `/data`.** Bij minder vrije ruimte kan `storage_detection.sh` de partitie `/data` wissen als het opstarten niet binnen 180 seconden is voltooid.
+- **Wis nooit** `vendor_storage`, `security`, `trust` of `baseparameter`.
+
+Meer informatie: [Smatek S9E](/nl/hardware/panels/smatek/s9e/).
+
+<a id="zhicai-smt1019-electron-wf2489t-and-smt156"></a>
+
+### ZHICAI SMT1019, Electron WF2489T en SMT156
+
+**Wis of formatteer de partitie `updatekey` nooit.**
+
+1. Installeer de [Rockchip-hulpmiddelen](#setting-up-rockchip-tools-rockchip-panels-only).
+2. Als ADB nog reageert, klik je op **Switch** in `RKDevTool` of voer je `adb -s "$TARGET" reboot loader` uit.
+3. Reageert ADB niet, houd dan de verzonken **upgradeknop in het gaatje** ingedrukt met een paperclip of simkaartpinnetje terwijl je USB-OTG aansluit op de computer. Laat de knop los zodra `RKDevTool` `Found One LOADER Device` of `rkdeveloptool ld` `Loader` toont.
+4. Flash op Windows met `RKDevTool` (`Upgrade Firmware`) het volledige fabrieksimage (`.img`) van je leverancier voor dit exacte model.
+
+Meer informatie: [Electron WF2489T](/nl/hardware/panels/electron/wf2489t/).
+
+### Electron WF1589T
+
+Als ADB reageert, kun je [je eigen back-up terugzetten](/nl/hardware/guides/firmware-backup-and-restore/#if-you-ever-need-to-restore). Reageert ADB niet, dan is er geen herstelprocedure bekend.
+
+### Sunworld / Portworld YC-SM55P
+
+- **Als ADB niet reageert:** koppel de voeding los en open de achterklep. Houd de interne schakelaar `RECOVERY` ingedrukt terwijl je het paneel via USB-OTG van stroom voorziet om Loader/Recovery te starten. De schakelaar `MASKROM` is bedoeld voor Rockchip-herstel op laag niveau.
+- **32-bits APK’s kunnen niet worden geïnstalleerd.** Dit is normaal, omdat Android 14 `V0.02` alleen `arm64-v8a` ondersteunt.
+
+Meer informatie: [Sunworld YC-SM55P](/nl/hardware/panels/sunworld/yc-sm55p/).
+
+### Tuya TPA10
+
+- **Druk niet op de verzonken knop in het gaatje.**
+- **Voor Android Recovery:** houd de **fysieke knop rechtsonder** ingedrukt terwijl je het paneel via de **wandplaat** van stroom voorziet.
+- **Voor de Rockchip Loader-modus:** haal het paneel van de wandplaat. Houd dezelfde knop ingedrukt terwijl je **alleen USB-C-voeding** aansluit. Gebruik daarna `RKDevTool` via USB-C OTG of [zet je eigen back-up terug](/nl/hardware/guides/firmware-backup-and-restore/#if-you-ever-need-to-restore).
+- **Wis nooit `vendor_storage`.** Gebruik nooit `boot`-, `dtbo`- en `vbmeta`-images van verschillende hardwarerevisies door elkaar.
+- **Voordat je een update van de fabrikant accepteert**, bekijk je de [TPA10-pagina](/nl/hardware/panels/tuya/tpa10/). De updates `2.9.604` en `3.x` van de fabrikant vervangen build `2.6.8`.
+
+<a id="shelly-wall-display-family"></a>
+
+### Shelly Wall Display-familie
+
+- **Als het paneel op het netwerk is aangesloten:** gebruik de resetfunctie van Shelly op het apparaat of voer lokaal het HTTP-verzoek `POST /rpc/Shelly.FactoryReset` uit.
+- **Als ADB reageert:** schakel de defecte app uit of verwijder deze en schakel `cloud.shelly.stargate` weer in.
+- **Op firmware `2.8.6` en `2.8.7`:** terugzetten naar de fabrieksinstellingen brengt `/system/priv-app` **niet** terug naar `2.8.5`. `Shelly.UninstallAllUpdates` is verwijderd.
+- Shelly publiceert geen officiële volledige fabrieksimages voor Rockchip- of MediaTek-herstel.
+- **V2 / X2i:** vijf onderbroken opstartcycli starten het herstel **niet**.
+- **Kopieer nooit** `security`- of `trust`-partities van het ene apparaat naar het andere.
+
+Meer informatie: [Shelly Wall Displays](/nl/hardware/panels/shelly/).
+
+<a id="meta-portal-family"></a>
+
+### Meta Portal-familie
+
+**Zet een werkende Meta Portal niet terug naar de fabrieksinstellingen** tenzij je hebt vastgesteld dat de aanmeldservers van Meta je account nog activeren. Een fabrieksreset wist de configuratie en laat het paneel vastlopen bij het online aanmelden bij Meta.
+
+Start het paneel opnieuw op of herstel het via ADB over USB-C (`Settings → Debug → ADB enabled`). De bootloader is vergrendeld, dus je kunt geen image flashen.
+
+Meer informatie: [Meta Portal](/nl/hardware/panels/meta/).
+
+<a id="lenovo-thinksmart-view-and-amazon-echo-show-lineageos"></a>
+
+### Lenovo ThinkSmart View en Amazon Echo Show (LineageOS)
+
+Alleen voor apparaten waarop LineageOS al draait.
+
+1. Houd bij het inschakelen **Volume omhoog** (of **Volume omlaag**, afhankelijk van het model) ingedrukt om LineageOS Recovery te starten.
+2. Kies **Update toepassen → Toepassen via ADB**.
+3. Voer `adb -s "$TARGET" sideload lineage.zip` uit. Hiermee herstel je het systeem zonder je gegevens te wissen.
+
+Meer informatie: [Lenovo ThinkSmart View](/nl/hardware/panels/lenovo/thinksmart-view/) en [Amazon Echo Show](/nl/hardware/panels/amazon/echo-show-5-gen2/).
+
+<a id="setting-up-rockchip-tools-rockchip-panels-only"></a>
 
 ### Rockchip-hulpmiddelen installeren (alleen voor Rockchip-panelen)
 
-De meeste wandpanelen hieronder hebben een Rockchip-processor. Je hebt deze hulpmiddelen alleen nodig als ADB het paneel niet kan bereiken en je een officieel fabrieksimage via USB-OTG wilt herstellen.
+- **Windows**: installeer Rockchip `DriverAssitant_v5.1.1` (`DriverInstall.exe`) en **start Windows opnieuw op**. Open [`RKDevTool`](/nl/hardware/tools/#rockchip-flashing-and-recovery) (`v3.30`) en kijk of `Found One LOADER Device` of `Found One MASKROM Device` verschijnt.
+- **Debian of Ubuntu**: voer `sudo apt install rkdeveloptool` uit.
+- **macOS**: compileer het programma zoals beschreven in [rkdeveloptool installeren](/nl/hardware/guides/firmware-backup-and-restore/#setting-up-rkdeveloptool).
 
-- **Windows**. Installeer Rockchip `DriverAssitant_v5.1.1` (`DriverInstall.exe`) en **start Windows opnieuw op**. Pas na een herstart koppelt Windows het Rockchip-USB-apparaat betrouwbaar aan het stuurprogramma. Start daarna `RKDevTool` (`v3.30`) en kijk of onder in de statusbalk `Found One LOADER Device` of `Found One MASKROM Device` staat.
-- **macOS en Linux**. Installeer `rkdeveloptool` (`brew install rkdeveloptool` of `sudo apt install rkdeveloptool`) en controleer de verbinding met `rkdeveloptool ld`. Zodra het paneel is aangesloten, verschijnt `Loader` of `Maskrom`.
+Op macOS en Linux toont `rkdeveloptool ld` de melding `Loader` of `Maskrom` als het paneel is aangesloten. Met dit hulpmiddel kun je geen volledig fabrieksimage installeren. Gebruik daarvoor `RKDevTool` op Windows.
 
-Wacht na het herstellen van de firmware **3 tot 5 minuten** tot Android voor het eerst is opgestart en laat de stroom in die tijd aan. Als de stroom tijdens de eerste start wegvalt, kunnen Sonoff- en Smatek-printplaten opnieuw in een herstellus terechtkomen. Koppel de USB-kabel van de computer los voordat je het paneel terugplaatst op de wandplaat.
+Lees [Firmwareback-up en herstel](/nl/hardware/guides/firmware-backup-and-restore/) voordat je ook maar één partitie schrijft. Wis nooit `vendor_storage`, `misc`, `baseparameter`, `security`, `trust` of `updatekey` en flash deze partities nooit vanaf een ander paneel.
 
-### Herstelprocedure per paneel
-
-| Paneelfamilie                                                                                                                                             | Knoppen of schakelaars                                                                  | Herstel starten zonder knoppen                                                                                                                                                                                                                                                      | Bootloader of fabrieksherstel                                                                                                                                                                                                                                                               | Belangrijke waarschuwingen                                                                                                                                                                                                                                                                                                               |
-| --------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **[Sonoff NSPanel Pro 86P, 120P en Gen2 86](/nl/hardware/panels/sonoff/)**                                                                                | Geen op de voorrand                                                                     | **5 onderbroken opstartcycli.** Schakel de stroom uit zodra het opstartlogo zichtbaar is en Android nog niet volledig is geladen, wacht 5 seconden en schakel de stroom weer in. Herhaal dit 5 keer om in Recovery te komen.                                                        | Als ADB reageert: `adb -s "$TARGET" reboot recovery` of `adb -s "$TARGET" reboot loader`. Koppel anders de netspanning los, sluit USB-OTG aan en gebruik de Rockchip-hulpmiddelen of de [firmwareopmerkingen per paneel](/nl/hardware/guides/firmware-backup-and-restore/#per-panel-notes). | Wis nooit `STSN`, `keypart`, `smatek`, `security`, `trust`, `vendor_storage` of `misc`. Die bevatten serienummers, sleutels, MAC-adressen en de opgeslagen relaisstatus van de Gen2. Flash nooit MG21-radiobestanden (`.gbl`) van de eerste generatie op een Gen2-paneel met MG24.                                                       |
-| **[Smatek S9E](/nl/hardware/panels/smatek/s9e/)**                                                                                                         | Vier functieknoppen aan de voorkant (geen herstelcombinatie van volume- en aan-uitknop) | **Netwerk-ADB (`:5555`) staat bij elke start aan** op zowel `1.0.2` als `1.1.0`. Probeer dus eerst `adb connect "$TARGET"`. Op `1.0.2` kun je herstel ook nog starten door vijf opstartcycli te onderbreken. **Op `1.1.0` werkt dat niet meer**.                                    | Als ADB reageert: `adb -s "$TARGET" reboot recovery` of `adb -s "$TARGET" reboot loader`. Koppel anders de netspanning los en herstel het fabrieksimage (`.img`) via USB-OTG met `RKDevTool` of `rkdeveloptool`.                                                                            | Controleer of je exemplaar netspanning (`100–240 V`) of PoE/gelijkspanning (`S9PE-NZ`) gebruikt. Koppel de netspanning los voordat je USB-OTG aansluit. Houd op `1.1.0` minstens 100 MB vrij op `/data`, zodat `storage_detection.sh` `/data` niet automatisch wist. Wis nooit `vendor_storage`, `security`, `trust` of `baseparameter`. |
-| **[ZHICAI SMT1019, Electron WF2489T en SMT156](/nl/hardware/panels/electron/wf2489t/)**                                                                   | Verzonken **upgradeknop in een gaatje**                                                 | Houd de knop ingedrukt met een simkaartpinnetje of paperclip terwijl je USB-OTG aansluit op de computer. Laat de knop los zodra `RKDevTool` `Found One LOADER Device` of `rkdeveloptool ld` `Loader` toont.                                                                         | Flash vanuit Loader-modus het volledige fabrieksimage (`.img`) via `RKDevTool` (`Upgrade Firmware`) of `rkdeveloptool`. Als ADB nog reageert, klik je op **Switch** in `RKDevTool` of voer je `adb -s "$TARGET" reboot loader` uit.                                                         | **Wis of formatteer de partitie `updatekey` nooit.** Die bevat de fabriekskalibratie voor nabijheidsdetectie en licentiebestanden voor de microfoon-DSP. Herstart Windows na installatie van `DriverAssitant_v5.1.1`.                                                                                                                    |
-| **[Sunworld / Portworld YC-SM55P](/nl/hardware/panels/sunworld/yc-sm55p/)**                                                                               | Interne schakelaars op de printplaat (`RECOVERY`, `MASKROM`, `RESET`)                   | **USB-ADB en netwerk-ADB (`:5555`) staan bij het opstarten aan** op Android 14 `V0.02`. Probeer daarom eerst fase 1.                                                                                                                                                                | Koppel de voeding los, open de achterklep en houd de schakelaar `RECOVERY` op de printplaat ingedrukt terwijl je het paneel via USB-OTG voedt voor Loader/Recovery. Gebruik `MASKROM` voor herstel op laag niveau via Rockchip.                                                             | Android 14 `V0.02` is uitsluitend 64-bits (alleen `arm64-v8a`). Het is normaal dat een 32-bits APK niet kan worden geïnstalleerd. Dat betekent niet dat het paneel defect is.                                                                                                                                                            |
-| **[Tuya TPA10](/nl/hardware/panels/tuya/tpa10/)**                                                                                                         | Knop Volume omhoog (`vol-up`) en aan-uitknop aan de zijkant                             | Houd de **fysieke knop rechtsonder** ingedrukt terwijl je het paneel via de **wandplaat** van stroom voorziet om Android Recovery te starten. Houd voor Rockchip Loader-modus die knop ingedrukt terwijl je **alleen USB-C-voeding** aansluit, met het paneel los van de wandplaat. | Gebruik `adb -s "$TARGET" reboot recovery` of `adb -s "$TARGET" reboot loader` als ADB reageert, of gebruik `RKDevTool` of `rkdeveloptool` via USB-C OTG.                                                                                                                                   | Wis nooit `vendor_storage` en gebruik nooit `boot`-, `dtbo`- en `vbmeta`-images van verschillende hardwarerevisies door elkaar. De updates `2.9.604` en `3.x` van de fabrikant vervangen build `2.6.8`. Bekijk de [TPA10-pagina](/nl/hardware/panels/tuya/tpa10/) voordat je een update van de fabrikant accepteert.                     |
-| **[Shelly Wall Display-familie](/nl/hardware/panels/shelly/)**                                                                                            | Geen (vier zijknoppen op de XL)                                                         | Bereik je het paneel via het netwerk, gebruik dan Shelly’s resetfunctie op het apparaat of doe lokaal het HTTP-verzoek `POST /rpc/Shelly.FactoryReset`. Reageert ADB, dan kun je de defecte app uitschakelen of verwijderen en `com.shelly.walldisplay` weer inschakelen.           | Shelly publiceert geen officiële volledige fabrieksimages voor Rockchip- of MediaTek-herstel. V2-/X2i-firmware heeft **geen** hersteltrigger na vijf onderbroken opstartcycli.                                                                                                              | **Waarschuwing voor firmware `2.8.6` en `2.8.7`.** `Shelly.UninstallAllUpdates` is verwijderd. Terugzetten naar fabrieksinstellingen brengt `/system/priv-app` **niet** terug naar `2.8.5`. Kopieer nooit `security`- of `trust`-partities van het ene exemplaar naar het andere.                                                        |
-| **[Meta Portal-familie](/nl/hardware/panels/meta/)**                                                                                                      | Fysieke knoppen voor Volume omhoog, Volume omlaag en Aan-uit/Dempen                     | Verhelp vastgelopen software via ADB over USB-C (`Settings → Debug → ADB enabled`) of herstart het paneel met de fysieke knop.                                                                                                                                                      | De bootloader is vergrendeld. Eigenaren kunnen geen images flashen.                                                                                                                                                                                                                         | **Zet een werkende Meta Portal alleen terug naar de fabrieksinstellingen** als je hebt gecontroleerd dat de online aanmeldservers van Meta je account nog activeren. Een fabrieksreset wist de configuratie en laat het paneel vastlopen bij het online aanmelden bij Meta.                                                              |
-| **[Lenovo ThinkSmart View](/nl/hardware/panels/lenovo/thinksmart-view/) en [Amazon Echo Show](/nl/hardware/panels/amazon/echo-show-5-gen2/) (LineageOS)** | Fysieke knoppen Volume omhoog en Volume omlaag                                          | Houd bij het inschakelen **Volume omhoog** (of **Volume omlaag**, afhankelijk van het model) ingedrukt om LineageOS Recovery te starten.                                                                                                                                            | Kies **Apply update → Apply from ADB** en voer `adb -s "$TARGET" sideload lineage.zip` uit om het systeem te herstellen met behoud van je gegevens.                                                                                                                                         | Alleen voor exemplaren waarop al een door de eigenaar voorbereide versie van LineageOS draait. Deze route geldt niet voor vergrendelde fabrieksfirmware.                                                                                                                                                                                 |
-
-## Afzonderlijke partities back-uppen en herstellen
-
-Wil je afzonderlijke partities back-uppen of herstellen op een ondersteund Rockchip-paneel dat al opstart, lees dan eerst [Firmwareback-up en herstel](/nl/hardware/guides/firmware-backup-and-restore/). Als je afzonderlijke partities herstelt, mag je `vendor_storage`, `misc`, `baseparameter`, `security`, `trust` en `updatekey` nooit wissen of van het ene apparaat naar het andere flashen.
+Werkt geen van deze procedures, lees dan [Een defect paneel vervangen](/nl/manage/replace-a-panel/).

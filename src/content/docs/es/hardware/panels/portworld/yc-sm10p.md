@@ -1,16 +1,16 @@
 ---
 title: Portworld YC-SM10P
-description: Compatibilidad con el panel de control según un propietario y resultados de pruebas de alcance limitado para el Portworld YC-SM10P.
+description: Compatibilidad según los propietarios y especificaciones del Portworld YC-SM10P.
 vendor: Portworld
 model: YC-SM10P
-soc: Rockchip RK3566; RK3576 on the 2026 Android 14 version
+soc: Rockchip RK3566; RK3576 en la versión de 2026 con Android 14
 android: '11'
-screen: 10.1 in, 1280 × 800
+screen: 10,1 pulgadas, 1280 × 800
 sold_as:
   - brand: Sunworld
     name: 'YC-SM10P'
     note: 'Algunos vendedores lo anuncian con el nombre Sunworld'
-support: Community-tested
+support: Probado por la comunidad
 evidence: []
 ownerReports:
   - schemaVersion: 1
@@ -66,10 +66,10 @@ ownerReports:
         notes: Durante la suspensión y la reactivación, el propietario observó los valores 4 / 0 para el estado de alimentación de la retroiluminación y 0 / 120 para el brillo.
       - behavior: light
         outcome: fails
-        notes: 'Corrección. El sensor que se había indicado al principio no respondió. Un mensaje del registro sobre el inicio de los sensores no llegó a acreditar ninguna lectura.'
+        notes: 'Corrección: el sensor indicado inicialmente no respondió. El registro de inicio de los sensores no confirmó ninguna lectura.'
       - behavior: proximity
         outcome: fails
-        notes: 'Corrección. El sensor declarado no respondió. Se retiró la afirmación inicial de que funcionaba.'
+        notes: 'Corrección: el sensor declarado no respondió. Se retiró la afirmación inicial de que funcionaba.'
       - behavior: buttons
         outcome: not-fitted
         notes: No se informó de botones físicos.
@@ -81,15 +81,20 @@ ownerReports:
         notes: No se informó de relés.
     limitations:
       - El perfil comunitario activo era la versión 0.1.1. Se desconoce el hash exacto de su revisión.
-      - El acceso directo mediante su funcionó. Quedó por aclarar si el programa auxiliar se mantenía de forma persistente.
+      - El acceso directo mediante su funcionó. Quedó sin resolver la persistencia del programa auxiliar.
       - La compatibilidad con el panel de control se había indicado antes con el perfil Generic. Este informe no volvió a confirmarla por separado con el perfil comunitario.
-sourceCommit: 4818f3643b069620cac3e87e1d37a390a0e87b25
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-Un propietario indicó que las funciones básicas del panel de control eran compatibles con el perfil Generic. Más abajo se recogen por separado los resultados de cada control y sensor. Estos datos no proceden de una inspección en banco de pruebas ni avalan la compatibilidad con todas las versiones de firmware.
+Según un propietario, la versión con RK3566 y Android 11 ofrece compatibilidad básica con el panel de control al usar el perfil Generic. Los informes anteriores recogen por separado los resultados de cada control y sensor. No son pruebas nuestras ni abarcan todas las versiones de firmware.
+
+<a id="published-specifications"></a>
 
 ## Especificaciones publicadas
 
-Los anuncios de AliExpress indican una pantalla de 10.1 pulgadas con una resolución de 1280 × 800. Hay dos versiones a la venta con el mismo nombre de modelo. Un anuncio describe un Rockchip RK3566 con Android 11, que es la versión a la que corresponden los informes de propietarios anteriores. Otro describe una versión de 2026 con RK3576, Android 14, 4 GB de RAM, una pantalla IPS y RJ45, RS485 y USB Type-C. Un tercer anuncio vende el panel como Sunworld YC-SM10P.
+Dos versiones comparten este nombre de modelo, así que comprueba el chip (RK3566 o RK3576) y la versión de Android antes de comprar. Los vendedores indican que la pantalla es de 10,1 pulgadas y tiene una resolución de 1280 × 800.
 
-Estos datos se limitan a lo indicado por los vendedores en los anuncios consultados en noviembre de 2026. No se aportan mediciones. El campo de marca de un anuncio tampoco indica quién es el vendedor. [Anuncio del RK3566](https://www.aliexpress.com/item/1005011952795896.html), [anuncio del RK3576](https://www.aliexpress.com/item/1005012371267912.html), [anuncio con el nombre Sunworld](https://www.aliexpress.com/item/1005012467458518.html).
+- **[Anuncio del RK3566](https://www.aliexpress.com/item/1005011952795896.html):** Android 11, la versión a la que corresponden los informes de propietarios.
+- **[Anuncio del RK3576](https://www.aliexpress.com/item/1005012371267912.html):** una versión de 2026 con Android 14, 4 GB de RAM, pantalla IPS, RJ45, RS485 y USB Type-C.
+
+También se vende como [Sunworld YC-SM10P](https://www.aliexpress.com/item/1005012467458518.html). Estos datos proceden de los anuncios de los vendedores consultados en noviembre de 2026. No son mediciones.

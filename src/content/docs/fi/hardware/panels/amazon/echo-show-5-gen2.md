@@ -7,19 +7,19 @@ soc: MediaTek MT8163
 screen: 5,5 tuumaa 960×480
 android: '11'
 support: Vain omistajan raportti
-root: Ei alkuperäisessä Fire OS:ssä; omistajan asentama LineageOS 18.1 userdebug tarjoaa virheenkorjauksen root-oikeuksin
+root: Alkuperäisessä Fire OS:ssä ei ole root-oikeuksia. Omistajan asentama LineageOS 18.1 userdebug tarjoaa virheenkorjauksen root-oikeuksin
 webview_ships_with: 'AOSP System WebView LineageOS 18.1:ssä (Android 11)'
 webview_can_reach: 'Ajantasainen Android 11 System WebView (com.android.webview tai com.google.android.webview, vain 32-bittinen armeabi-v7a)'
+evidence: []
 requires_custom_os: true
 sold_as_note: 'Echo Show 5 (2. sukupolvi, cronos), 5,5 tuumaa 960×480, yksi omistajan raportti LineageOS 18.1:stä'
 covers:
-  - name: Echo Show 5 (1. sukupolvi)
+  - name: Echo Show 5 (1st generation)
     note: Koodinimi checkers, 5,5 tuuman 960×480-näyttö, MT8163, vain LineageOS 18.1 -laiteohjelmiston analyysi (ei testattu oikealla laitteella)
-  - name: Echo Show 8 (1. sukupolvi)
+  - name: Echo Show 8 (1st generation)
     note: Koodinimi crown, 8,0 tuuman 1280×800-näyttö, MT8163, vain LineageOS 18.1 -laiteohjelmiston analyysi (ei testattu oikealla laitteella)
-  - name: Echo Spot (1. sukupolvi)
-    note: Koodinimi rook, pyöreä 2,5 tuuman 480×480-näyttö, TI OPT3001 -ympäristön valoanturi (ei läheisyysanturia), ei kameran suljinpalvelua, MT8163, vain LineageOS 18.1 -laiteohjelmiston analyysi (ei testattu oikealla laitteella)
-evidence: []
+  - name: Echo Spot (1st generation)
+    note: Koodinimi rook, pyöreä 2,5 tuuman 480×480-näyttö, vain ympäristön valoa mittaava TI OPT3001 -anturi (ei läheisyysanturia), ei kameran suljinpalvelua, MT8163, vain LineageOS 18.1 -laiteohjelmiston analyysi (ei testattu oikealla laitteella)
 ownerReports:
   - schemaVersion: 1
     id: android-28-generic
@@ -71,7 +71,7 @@ ownerReports:
         notes: Omistajan ilmoittama Androidin taustavalon säätöalue oli 10–255. Home Assistantista tehtävää himmennystä ei raportoitu erikseen.
       - behavior: light
         outcome: untested
-        notes: Android ilmoittaa ympäristön valoanturin tulon. Ei ole varmistettu, reagoiko se todellisiin valaistuksen muutoksiin.
+        notes: Android ilmoittaa ympäristön valon mittaustulon. Ei ole varmistettu, reagoiko se todellisiin valaistuksen muutoksiin.
       - behavior: proximity
         outcome: untested
         notes: Raportissa ei mainita läheisyysanturia.
@@ -82,34 +82,55 @@ ownerReports:
         outcome: untested
         notes: Raportissa ei mainita releitä.
     limitations:
-      - Omistajan 12. heinäkuuta lähettämät diagnostiikkatiedot osoittivat, että alustava profiili tunnisti laitteen, kun profiili vielä toimitettiin sovelluksen mukana. Versiosta v0.9.5 alkaen luonnoksen on voinut tuoda käsin. Tämä raportti on luonnosta vanhempi.
+      - Omistajan 12. heinäkuuta päivätyt diagnostiikkatiedot osoittivat, että alustava profiili tunnisti laitteen, kun profiili vielä toimitettiin sovelluksen mukana. Versiosta v0.9.5 alkaen luonnoksen on voinut tuoda käsin. Tämä raportti on luonnosta vanhempi.
       - Molemmat raportit ovat samalta omistajalta ja koskevat samaa vuoden 2021 toisen sukupolven laitetta ja samaa LineageOS-näköistiedostoa.
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-Yksi omistaja kertoi ha-paneldin toimivan Echo Show 5:ssä (2. sukupolvi, 2021, `cronos`), jossa on LineageOS 18.1. Projekti ei ole vielä varmistanut tätä laitteella. Alkuperäistä Fire OS:ää ei tueta. Yhteisön LineageOS 18.1 -näköistiedostojen staattinen analyysi dokumentoi myös samaan MediaTek MT8163 -perheeseen kuuluvat mallit (`checkers`, `crown` ja `rook`, lueteltu yllä), joita ei ole testattu oikeilla laitteilla; Kids-versiot ja uudemmat sukupolvet (kuten Echo Show 8 Gen 2 tai Echo Show 5 Gen 3) eivät kuulu tuen piiriin.
+Oletko ostamassa paneelia Home Assistantille? Valitse [paneelioppaasta](/fi/install/supported-panels/) jokin toinen malli.
 
-Suosittelemme valitsemaan toisen paneelin Home Assistant -kojelaudaksi. Jos sinulla on jo jokin näistä MT8163 Echo -malleista, jossa on LineageOS 18.1, [yhteisöprofiili ja osto-opas](/fi/reference/profiles/community/echo-show-5-gen2/) kertovat omistajan havainnoista, profiililuonnosten rajoituksista ja paremmin tuetuista vaihtoehdoista.
+Jos Echo-laitteesi on [alla olevassa luettelossa](#models) ja siinä on jo LineageOS 18.1, löydät sen asetustiedoston [yhteisöprofiilin oppaasta](/fi/reference/profiles/community/echo-show-5-gen2/). Oppaan ohjeet koskevat vain Echo Show 5:tä (2. sukupolvi).
 
-## Alkuperäisen laiteohjelmiston rajoitukset
+Kolme muuta mallia edellyttää Panel Assistantin versiota 1.1. Lataa [mallien `checkers` ja `crown` tiedosto](https://github.com/panel-assistant/android/blob/main/docs/profiles/unofficial/community-amazon-echo-show-lineageos18.yaml) tai [mallin `rook` tiedosto](https://github.com/panel-assistant/android/blob/main/docs/profiles/unofficial/community-amazon-echo-spot-lineageos18.yaml) ja [tuo se](/fi/reference/profiles/community/).
 
-Echo Show- ja Echo Spot -laitteiden alkuperäinen Amazon Fire OS ei tarjoa käyttökelpoista kehittäjätilaa eikä tavallista kolmansien osapuolten Android-sovellusten asennusreittiä, joten alkuperäistä laiteohjelmistoa ei tueta. Panel Assistant ei tarjoa ohjeita käynnistyslataimen lukituksen avaamiseen, laiteohjelmiston kirjoittamiseen tai vaihtoehtoisen käyttöjärjestelmän asentamiseen. Panel Assistant 1.1:ssä vain tuomalla saatavat yhteisöprofiilit edellyttävät omistajan asentamaa LineageOS 18.1 -versiota (`ro.product.system.device` on `checkers`, `cronos`, `crown` tai `rook`, ja sen rinnalla on LineageOS-koontitunniste), joten alkuperäinen Fire OS ei koskaan täsmää niihin (aiempi 1.0:n `cronos`-luonnos `main`-haarassa on ajalta ennen näitä LineageOS-tarkistuksia).
+Echo-laitteen mukana toimitettavaa Fire OS:ää ei tueta. Siinä ei ole käyttökelpoista kehittäjätilaa eikä tavallista tapaa asentaa kolmansien osapuolten Android-sovelluksia. Panel Assistant ei tarjoa ohjeita käynnistyslataimen lukituksen avaamiseen tai Fire OS:n korvaamiseen LineageOS:llä.
 
-## Mallit ja piirilevyn tunnisteet
+<a id="what-has-been-tested"></a>
 
-- **Echo Show 5 (1. sukupolvi):** `ro.product.system.device=checkers`, `ro.product.system.model=Echo Show 5`, 5,5 tuumaa 960×480 vaakasuunnassa (`amazon-checkers-lineage-18.1-checkers-v0.9`).
-- **Echo Show 5 (2. sukupolvi):** `ro.product.system.device=cronos`, `ro.product.system.model=Echo Show 5 (2nd Generation)`, 5,5 tuumaa 960×480 vaakasuunnassa (`amazon-cronos-lineage-18.1-cronos-v0.6`).
-- **Echo Show 8 (1. sukupolvi):** `ro.product.system.device=crown`, `ro.product.system.model=Echo Show 8`, 8,0 tuumaa 1280×800 vaakasuunnassa (`amazon-crown-lineage-18.1-crown-v0.7`).
-- **Echo Spot (1. sukupolvi):** `ro.product.system.device=rook`, `ro.product.system.model=Echo Spot`, pyöreä 2,5 tuuman 480×480-näyttö (`amazon-rook-lineage-18.1-rook-v0.3`). Koodinimi `rook` tarkoittaa 1. sukupolven Echo Spotia eikä kata Echo Show 8:aa (2. sukupolvi).
+## Mitä on testattu
 
-## Laitteistoviite omistajan valmistelemille laitteille
+[Yksi omistaja kertoi](https://github.com/panel-assistant/android/issues/28) käyttävänsä paneelisovellusta (ha-paneld) Echo Show 5:ssä (2. sukupolvi, `cronos`), jossa on LineageOS 18.1. Projekti ei ole vielä varmistanut tätä laitteella.
 
-Seuraavat laitteistotiedot perustuvat neljän yhteisön LineageOS 18.1 -näköistiedoston staattiseen analyysiin, eikä niitä ole varmennettu fyysisellä testilaitteella.
+Kolmea muuta mallia ei ole testattu oikeilla laitteilla. Kids-versiot eivät kuulu tämän oppaan piiriin. Opas ei myöskään kata uudempia sukupolvia, kuten Echo Show 8:aa (2. sukupolvi) tai Echo Show 5:tä (3. sukupolvi).
 
-- **Järjestelmäpiiri ja ABI:** MediaTek MT8163, Android 11 (API 30, `RQ3A.211001.001`, `userdebug`, SELinux permissive-tilassa), **vain 32-bittinen `armeabi-v7a`-käyttäjätila** (`ro.product.cpu.abilist=armeabi-v7a,armeabi`; `abilist64` on tyhjä). 64-bittisiä (`arm64-v8a`) ohjelmatiedostoja ei voi suorittaa. Android 11:n järjestelmäkehys sallii sekä `com.android.webview`- että `com.google.android.webview`-paketin (`armeabi-v7a`).
-- **Näytön taustavalo ja sammutus:** Kirkkautta säädetään Androidin tavallisella `Settings.System.screen_brightness`-asetuksella (`0`–`255`) ja `mediatek,lcd-backlight`-liitännällä. Taustavalo on MediaTekin LED-luokan laite, jolta puuttuu Linuxin taustavalon `bl_power`-solmu. Laitteissa, joiden levykuvista löytyi Goodixin kosketusohjain (`checkers`, `cronos` ja `rook`), `goodix-ts.idc` ei myöskään määritä asetusta `touch.wake = 1`. Staattinen analyysi ei vahvistanut `crown`-mallin kosketusohjainta. Siksi Panel Assistant 1.1:ssä yhteisöprofiilit käyttävät ilman root-oikeuksia oletuksena `brightness-zero`-menetelmää. Tavoitteena on säilyttää herätys kosketuksella. Laitetestissä on vielä selvitettävä, voiko näytön herättää koskettamalla Android 11:n `accessibility-lock`-lukituksen (`GLOBAL_ACTION_LOCK_SCREEN`) jälkeen vai tarvitaanko fyysistä äänenvoimakkuuspainiketta.
-- **Toiminta ilman root-oikeuksia:** LineageOS 18.1 sisältää vain ADB-vianmääritykseen tarkoitetun ohjelman `/system/bin/adb_root`. Sovellukset eivät voi käyttää `su`-komentoa. Panel Assistant 1.1:ssä yhteisöprofiilit toimivat ilman root-oikeuksia (`platform.su_form: none`, `platform.app_can_su: false`). Kun Androidin `AccessibilityService` otetaan paneelissa käyttöön, profiilit voivat lähettää etäkosketuksia, ottaa kuvakaappauksia ja ohjata navigointipalkkia ilman sovellustason `su`-komentoa.
-- **Näytön oletusasetukset:** `community-cronos-lineageos18.yaml` määrittää `setting_defaults.dashboard_zoom: 85` leveälle ja matalalle 5,5 tuuman näytölle (960×480). Echo Show 8:n (1280×800) näytöllä tavalliset kojelaudat mahtuvat 100 prosentin zoomauksella. Pyöreä Echo Spot (480×480) tarvitsee erillisen asettelun, jossa on yhteenveto- tai kellokortti.
-- **Kameran yksityisyyssuljin (vain luku):** Malleissa `checkers`, `cronos` ja `crown` `EchoParts` hallitsee fyysistä kytkintä `9` (`SW_CAMERA_LENS_COVER`). Panel Assistant vain lukee fyysisen sulkimen kytkintä eikä koskaan varaa sitä yksinoikeudella tai kirjoita siihen. Echo Spotissa (`rook`) ei ole `EchoParts`-kamerasuljinpalvelua.
-- **Anturit:** Echo Show 5/8:ssa (`checkers`, `cronos`, `crown`) ympäristön valo- ja läheisyysanturit ovat käytettävissä Androidin `SensorManager`-rajapinnan kautta (Solteam `JSA1214`, I2C `0x44`). Echo Spotin (`rook`) piirilevyllä on TI `OPT3001` -ympäristön valoanturi (I2C `0x44`) eikä optista läheisyysanturia. Sen oma profiili ei siksi odota läheisyysanturia. Anturilukemien käyttäytymistä laitteissa ei ole vielä selvitetty.
-- **Painikkeet, ääni ja lämpötila:** Äänenvoimakkuuspainikkeet ja fyysinen mikrofonin mykistyspainike liitäntöjen `gpio-keys` / `mute-gpio` kautta; tavalliset Androidin `AudioRecord` / `AudioTrack` (`amazon_wrapper`, `cronos`-mallissa TI TAS5805M -kaiutinvahvistin); tavalliset MediaTekin lämpötilavyöhykkeet polussa `/sys/class/thermal/thermal_zone*/temp` (celsiusasteen tuhannesosina); tavallinen LineageOS 18.1:n virheenkorjaus root-oikeuksin (`/system/bin/adb_root`), kun omistaja ottaa sen käyttöön kehittäjäasetuksista.
-- **Ei käytettävissä:** Asennus Fire OS:n tehdasversioon, sovellusten sisäänrakennettu `su` LineageOS 18.1:n vakioversiossa, optinen läheisyysanturi Echo Spotissa (`rook`), 64-bittisten (`arm64-v8a`) binäärien ajaminen sekä sisäänrakennetut releet, Ethernet/PoE tai Zigbee-/Thread-radio.
+<a id="models"></a>
+
+## Mallit
+
+Panel Assistant 1.1:ssä yhteisöprofiilit tarkistavat `ro.product.system.device`-arvon ja LineageOS-koontitunnisteen. Paneelisovelluksen version 1.0 aiemmassa `cronos`-luonnoksessa ei ole LineageOS-tarkistusta.
+
+| Malli                      | `ro.product.system.device` | Näyttö                    | Analysoitu LineageOS-näköistiedosto          |
+| -------------------------- | -------------------------- | ------------------------- | -------------------------------------------- |
+| Echo Show 5 (1. sukupolvi) | `checkers`                 | 5,5 tuumaa 960×480        | `amazon-checkers-lineage-18.1-checkers-v0.9` |
+| Echo Show 5 (2. sukupolvi) | `cronos`                   | 5,5 tuumaa 960×480        | `amazon-cronos-lineage-18.1-cronos-v0.6`     |
+| Echo Show 8 (1. sukupolvi) | `crown`                    | 8,0 tuumaa 1280×800       | `amazon-crown-lineage-18.1-crown-v0.7`       |
+| Echo Spot (1. sukupolvi)   | `rook`                     | Pyöreä 2,5 tuumaa 480×480 | `amazon-rook-lineage-18.1-rook-v0.3`         |
+
+<a id="hardware-details"></a>
+
+## Laitteistotiedot
+
+Nämä tiedot perustuvat neljän LineageOS-näköistiedoston analyysiin. Niitä ei ole tarkistettu oikealla laitteella.
+
+- **Suoritin:** MediaTek MT8163, Android 11. Vain 32-bittiset `armeabi-v7a`-sovellukset toimivat.
+- **WebView:** `com.android.webview` tai `com.google.android.webview`.
+- **Näytön sammutus:** Version 1.1 profiilit käyttävät oletuksena `brightness-zero`-menetelmää, jotta herätys kosketuksella säilyisi käytettävissä, kunnes laitetesteistä saadaan tuloksia. Herätystä kosketuksella ei ole varmistettu. Ei myöskään tiedetä, herääkö näyttö `accessibility-lock`-lukituksen jälkeen kosketuksella vai tarvitaanko äänenvoimakkuuspainiketta.
+- **Kosketus:** Malleissa `checkers`, `cronos` ja `rook` tiedosto `goodix-ts.idc` ei määritä asetusta `touch.wake = 1`. Mallin `crown` kosketusohjainta ei ole vahvistettu.
+- **Root-oikeudet:** Version 1.1 profiilit toimivat ilman root-oikeuksia, joten sovelluksella ei ole niitä. Ota Androidin `AccessibilityService` käyttöön etäkosketuksia, kuvakaappauksia ja navigointipalkin ohjausta varten. `/system/bin/adb_root` on tarkoitettu vain ADB-virheenkorjaukseen.
+- **Kojelaudan koko:** `community-cronos-lineageos18.yaml` määrittää asetuksen `dashboard_zoom: 85`. Echo Show 8:n näytölle mahtuvat tavalliset kojelaudat 100 prosentin zoomauksella. Echo Spot tarvitsee asettelun, jossa on yhteenveto- tai kellokortti.
+- **Kameran suljin:** Malleissa `checkers`, `cronos` ja `crown` Panel Assistant voi vain lukea fyysisen kytkimen tilan. Echo Spotissa ei ole kameran suljinpalvelua.
+- **Kamera ja mikrofoni:** Toimivuutta ei ole varmistettu millään neljästä mallista.
+- **Echo Show 5:n ja 8:n anturit (lukemia ei ole varmistettu laitteilla):** Näköistiedostojen perusteella käytettävissä ovat ympäristön valo- ja läheisyysanturit (`JSA1214`). Omistajan raportin mukaan Echo Show 5:ssä (2. sukupolvi) ei ole läheisyysanturia.
+- **Echo Spotin anturit (lukemia ei ole varmistettu laitteella):** `OPT3001`-valoanturi, ei optista läheisyysanturia.
+- **Painikkeet ja ääni:** Äänenvoimakkuuspainikkeet, mikrofonin mykistyspainike ja Androidin tavalliset äänitoiminnot.
+- **Laitteista puuttuvat:** Releet, Ethernet, PoE, Zigbee ja Thread.

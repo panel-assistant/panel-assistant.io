@@ -10,50 +10,59 @@ support: 'Ikke testet'
 root: 'Ikke fastslået på denne model'
 webview_ships_with: 'Ikke fastslået'
 webview_can_reach: 'Ikke fastslået. Ingen verificeret metode til at opdatere WebView-implementeringen på denne model'
-released: '2026-07 (estimat)'
+released: '2026-07 (est.)'
 evidence: [firmware, documented, platform]
 sidebar:
   label: Wall Display X1i
   order: 3
-sourceCommit: d065bdd77558dea8c6c28cb09dddd98e83118cf7
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
 :::danger[Behold firmware 2.8.5 eller ældre]
-**Opgrader ikke din Shelly Wall Display X1i til firmware 2.8.6 eller 2.8.7, før kompatibiliteten er verificeret.** I firmware 2.8.6 og 2.8.7 er den kontrol, der kunne undtage enkelte modeller fra enhedsejerens låsning af startappen, fjernet. I stedet er der tilføjet overvågning af `ACTION_PREFERRED_ACTIVITY_CHANGED`. Hver gang Stargates hovedaktivitet kører, eller HOME-appen skifter, sætter overvågningen ubetinget Shellys Stargate tilbage som vedvarende foretrukken HOME-app. Firmware 2.8.6 fjerner også **Uninstall all updates**. Se [firmwareadvarslen for modelserien](/da/hardware/panels/shelly/#current-firmware-and-compatibility).
+**Opgrader endnu ikke til firmware 2.8.6 eller nyere.**
+
+Version 2.8.6 og 2.8.7 erstatter Panel Assistant med Shellys startskærm. Det sker, hver gang Shellys startapp kører, eller startappen ændres. De fjerner også **Afinstaller alle opdateringer**, så du ikke kan gå tilbage til en tidligere version via Shellys indstillinger.
+
+Se [Aktuel firmware og kompatibilitet](/da/hardware/panels/shelly/#current-firmware-and-compatibility).
 :::
 
-:::note
-**Ingen enhed af denne model er testet.** [Siden om Wall Display-serien](/da/hardware/panels/shelly/) beskriver, hvor panelerne fås, hvordan OTA-opdateringerne fungerer, hvordan du får adgang, og hvilke sikkerhedsforhold der gælder for serien.
-:::
-
-Wall Display X1i har firmwarekodenavnet **Cally**. Det er et 4-tommers panel på 720×720 med Rockchip RK3326-S (Cortex-A35) og Android 11. Det følger det nyere OTA-spor **WallDisplayV2** (arm64-v8a) sammen med [X2i](/da/hardware/panels/shelly/wall-display-x2i/), [XL](/da/hardware/panels/shelly/wall-display-xl/), Maverick og Dayna og har adgang til den indbyggede AppStore.
+**Ingen enhed af denne model er testet.**
 
 <a id="initial-debugging-access"></a>
 
 ## Første adgang til fejlfinding
 
-**Netværks-ADB på TCP-port 5555 uden en computer er ikke fastslået på denne model.** Hverken den første adgang via USB-fejlfinding eller oplåsning af producentens menu er verificeret på modellen. Fremgangsmåden for [X2i](/da/hardware/panels/shelly/wall-display-x2i/#unlocking-developer-mode) er kun bekræftet på X2i. Fælles firmware viser ikke, at den virker her. Spørg Shelly om fremgangsmåden til din model og firmware. Brug først [USB-installationsprogrammet](/da/install/install-over-usb/), når USB-fejlfinding og en USB-dataforbindelse er tilgængelige. Et build med mulighed for root slår ikke i sig selv fejlfinding til.
+Det er ikke verificeret, hvordan du slår USB-fejlfinding til på X1i.
 
-<a id="also-sold-as"></a>
+1. Spørg Shelly, hvordan du slår USB-fejlfinding til på din model med din firmwareversion. [Fremgangsmåden til at låse X2i op](/da/hardware/panels/shelly/wall-display-x2i/#unlocking-developer-mode) er kun bekræftet på X2i.
+2. Når USB-fejlfinding og en USB-dataforbindelse fungerer, skal du bruge [USB-installationsprogrammet](/da/install/install-over-usb/).
 
-## Sælges også som
+**Det er ikke fastslået, om netværks-ADB på TCP-port 5555 fungerer uden en computer.**
 
-Shelly Wall Display X1i, firmwarekodenavn Cally.
+<a id="what-to-expect"></a>
 
-|          |                                                                                                                                                                                                                                                                                                                                                                                               |
-| -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| SoC      | Rockchip **RK3326-S**, Cortex-A35                                                                                                                                                                                                                                                                                                                                                             |
-| Skærm    | **720×720, kvadratisk**, 4 tommer                                                                                                                                                                                                                                                                                                                                                             |
-| Android  | 11                                                                                                                                                                                                                                                                                                                                                                                            |
-| ABI      | arm64-v8a                                                                                                                                                                                                                                                                                                                                                                                     |
-| Sensorer | Omgivelseslys og nærhed er dokumenteret. Ingen sensor til temperatur eller luftfugtighed. Adgang via Androids API er ikke verificeret                                                                                                                                                                                                                                                         |
-| Relæ     | Udskiftelig base med 1 udgang som standard og mulighed for en base med 2 udgange                                                                                                                                                                                                                                                                                                              |
-| Root     | Root er ikke fastslået på denne model. Den nyere OTA-pakke angiver ingen buildtype. På en [Wall Display X2i](/da/hardware/panels/shelly/wall-display-x2i/) med fabriksfirmware 2.5.4 kunne vi åbne udviklerindstillingerne og slå USB-fejlfinding til fra appen Indstillinger. Derefter kunne ADB oprette forbindelse, stadig uden root. Det er ikke testet, om det samme gælder denne model. |
-| Udgivet  | Ca. juli 2026 (estimat). Shelly præsenterede X1i den 15. juli 2026 ([omtale af lanceringen, TechBuzz Ireland, juli 2026](https://techbuzzireland.com/2026/07/15/shelly-expands-its-smart-home-portfolio-with-wall-display-x1i-and-blu-motion-zb/))                                                                                                                                            |
+## Hvad du kan forvente
 
-Fra Panel Assistant 1.0 bruger X1i den fælles Shelly-profil. Den bygger på firmwaretestene af [X2i](/da/hardware/panels/shelly/wall-display-x2i/), hvor skærmen kunne slukkes helt uden root, og Tilbage og Start var tilgængelige, mens Seneste apps ikke var det. Panel Assistant kontrollerer X1i’s egne sensorer på panelet ved opstart. Det er endnu ikke bekræftet på en X1i, så ejere må gerne sende en rapport. Se [hvad erfaringerne med X2i betyder for resten af serien](/da/hardware/panels/shelly/#what-the-x2i-means-for-the-rest-of-the-line).
+Fra version 1.0.10 af panelappen har X1i sin egen profil baseret på [X2i](/da/hardware/panels/shelly/wall-display-x2i/). Intet af følgende er bekræftet på en X1i:
 
-Se [siden om Wall Display-serien](/da/hardware/panels/shelly/) for baggrunden for adgangsmetoden, OTA-adresserne til sporet `WallDisplayV2` og oversigten over firmwareversioner.
+- Skærmen kan slukkes helt uden root.
+- Tilbage og Start fungerer. Der er ingen knap til Seneste apps.
+- Du kan bruge op til to relæer (styrede udgange), hvis appen kan læse fra og skrive til relæfilerne uden root. Ellers skal du bruge [Shelly-integrationen i Home Assistant](/da/hardware/panels/shelly/#built-in-sensors-and-relay).
+
+## Hardware
+
+|                  |                                                                                                                                                  |
+| ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Firmwarekodenavn | **Cally**                                                                                                                                        |
+| SoC              | Rockchip **RK3326-S**, Cortex-A35                                                                                                                |
+| Skærm            | **720×720, kvadratisk**, 4 tommer                                                                                                                |
+| Android          | 11                                                                                                                                               |
+| ABI              | arm64-v8a                                                                                                                                        |
+| Firmwarespor     | **WallDisplayV2** med den indbyggede AppStore                                                                                                    |
+| Lyd              | **Mikrofon** og **højttaler** på 1 W er dokumenteret. Stemmefunktioner er ikke testet                                                            |
+| Sensorer         | Omgivelseslys og nærhed er dokumenteret. Det er ikke verificeret, om apps kan aflæse sensorerne. Ingen sensor til temperatur eller luftfugtighed |
+| Relæ             | Udskiftelig base med 1 udgang som standard og mulighed for en base med 2 udgange                                                                 |
+| Root             | Ikke fastslået                                                                                                                                   |
 
 <a id="source"></a>
 

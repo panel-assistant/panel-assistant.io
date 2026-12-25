@@ -5,49 +5,51 @@ vendor: Shelly
 model: Wall Display (oryginalny)
 soc: MT6580
 android: '7.0'
-screen: 4 in, 480 × 480
+screen: 4 cale, 480 × 480
 support: Badania
-root: Nie ustalono; bazowa kompilacja userdebug, niepotwierdzone
-webview: 'com.google.android.webview 119.0.6045.194 przez oficjalny ZIP'
-released: '2023-09 (szac.)'
+root: Nie ustalono. Bazowa kompilacja userdebug, dostęp niepotwierdzony
+webview_ships_with: 'Nie ustalono wersji fabrycznej'
+webview_can_reach: 'Chromium 119.0.6045.194 z oficjalnego pliku ZIP WebView od Shelly; najwyższa wersja główna dla Androida 7'
+released: '2023-09 (est.)'
 evidence: [firmware, documented]
 sidebar:
   label: Wall Display (oryginalny)
   order: 1
-sourceCommit: 2ef99e6f646c9c16596e51ebee3c239cce4ec471
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-:::note
-**Wyłącznie badania: nie przetestowano żadnego egzemplarza tego modelu.** [Strona rodziny Wall Display](/pl/hardware/panels/shelly/) opisuje pochodzenie informacji, mechanizm OTA firmware, model dostępu i uwagi o bezpieczeństwie wspólne dla całej linii.
-:::
+**Na tym modelu nie można zainstalować Panel Assistant.** Ma Androida 7.0, a minimalna wymagana wersja to Android 8.0. Jeśli masz firmware w wersji 2.3.0 lub nowszej, nadal możesz korzystać z [wbudowanej przeglądarki Home Assistant od Shelly](/pl/hardware/panels/shelly/#home-assistant-dashboards-on-the-vendor-firmware).
 
-:::caution
-**Fabrycznie ma Androida 7.0**, czyli wersję niższą od minimalnej obsługiwanej przez Panel Assistant.
-:::
+Nie przetestowano żadnego egzemplarza tego modelu. Informacje o firmware i aktualizacjach znajdziesz na [stronie rodziny Wall Display](/pl/hardware/panels/shelly/).
 
-Oryginalny Wall Display, o nazwie kodowej firmware **Stargate**, jest podstawowym modelem [rodziny Shelly Wall Display](/pl/hardware/panels/shelly/): panel 4 in 480×480 na MediaTek MT6580 z Androidem 7. Korzysta ze starszej ścieżki OTA **WallDisplay** (armeabi-v7a), podobnie jak [X2](/pl/hardware/panels/shelly/wall-display-x2/).
+<a id="initial-debugging-access"></a>
 
 ## Początkowy dostęp do debugowania
 
-**Sieciowe ADB na porcie TCP 5555 bez komputera: nie ustalono dla tego modelu.** Początkowe debugowanie USB i odblokowanie z menu producenta także nie są tutaj zweryfikowane. [Procedura X2i](/pl/hardware/panels/shelly/wall-display-x2i/#unlocking-developer-mode) jest potwierdzona tylko na X2i; wspólne firmware nie dowodzi, że działa tutaj. Poproś Shelly o procedurę dla swojego modelu i firmware. Użyj [instalatora USB](/pl/install/install-over-usb/) dopiero po udostępnieniu debugowania USB i połączenia danych USB. Sama kompilacja obsługująca root nie włącza debugowania.
+Nie potwierdzono żadnego sposobu włączenia debugowania USB na tym modelu. Nie ustalono też, czy bez komputera można korzystać z ADB przez sieć na porcie TCP 5555.
 
-## Także sprzedawany jako
+[Procedurę dla X2i](/pl/hardware/panels/shelly/wall-display-x2i/#unlocking-developer-mode) potwierdzono tylko na X2i. Wspólny firmware nie dowodzi, że działa ona również na tym modelu. Poproś Shelly o procedurę dla swojego modelu i wersji firmware.
 
-Shelly Wall Display, SAWD-0A1XX10EU1, nazwa kodowa firmware Stargate, identyfikator urządzenia k400_mt6580_32_n.
+<a id="specification"></a>
 
-|             |                                                                                                                                                                                                                                                                                                |
-| ----------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| SoC         | MediaTek **MT6580**                                                                                                                                                                                                                                                                            |
-| Wyświetlacz | **480×480, kwadratowy**, 4 in                                                                                                                                                                                                                                                                  |
-| Android     | 7.0                                                                                                                                                                                                                                                                                            |
-| ABI         | armeabi-v7a                                                                                                                                                                                                                                                                                    |
-| Czujniki    | Udokumentowane temperatura, wilgotność i światło otoczenia; udostępnianie przez API Androida niezweryfikowane                                                                                                                                                                                  |
-| Przekaźnik  | 1 wyjście                                                                                                                                                                                                                                                                                      |
-| WebView     | Brak w standardowym OTA; Shelly publikuje osobny ZIP instalujący `com.google.android.webview` **119.0.6045.194**                                                                                                                                                                               |
-| Root        | Nie ustalono dla tego modelu. OTA deklaruje bazową kompilację `userdebug` (`alps/full_k400_mt6580_32_n/...:7.0/.../userdebug/test-keys`), więc `adb root` może działać, **jeśli** uda się nawiązać połączenie adb, ale nie potwierdzono tego na egzemplarzu.                                   |
-| Premiera    | Około września 2023 (szac.); Shelly po raz pierwszy pokazało Wall Display na IFA Berlin we wrześniu 2023 ([relacja z oferty Shelly na IFA Berlin 2023, Maison et Objet Domotique](https://www.maison-et-domotique.com/en/157856-shelly-11-new-products-in-wi-fi-bluetooth-and-zwave-ifa2023/)) |
+## Specyfikacja
 
-[Strona rodziny Wall Display](/pl/hardware/panels/shelly/) zawiera pełne uzasadnienie modelu dostępu, punkty końcowe aktualizacji OTA (ścieżka `WallDisplay`) i historię wersji firmware.
+|                               |                                                                                                                                                                                                                                            |
+| ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Model                         | SAWD-0A1XX10EU1                                                                                                                                                                                                                            |
+| Firmware                      | Nazwa kodowa **Stargate**, identyfikator urządzenia `k400_mt6580_32_n`, starsza ścieżka OTA **WallDisplay**, wspólna z [X2](/pl/hardware/panels/shelly/wall-display-x2/)                                                                   |
+| SoC                           | MediaTek **MT6580**                                                                                                                                                                                                                        |
+| Wyświetlacz                   | **480×480, kwadratowy**, 4 cale                                                                                                                                                                                                            |
+| Android                       | 7.0                                                                                                                                                                                                                                        |
+| ABI                           | armeabi-v7a                                                                                                                                                                                                                                |
+| Dźwięk                        | Nie ustalono, czy panel ma **mikrofon** lub **głośnik**                                                                                                                                                                                    |
+| Czujniki                      | Udokumentowano czujniki temperatury, wilgotności i światła otoczenia. Nie sprawdzono, czy są dostępne przez API Androida                                                                                                                   |
+| Przekaźnik                    | 1 wyjście                                                                                                                                                                                                                                  |
+| WebView (silnik przeglądarki) | Brak w standardowej aktualizacji OTA. [Osobny plik ZIP od Shelly](/pl/hardware/panels/shelly/#webview) instaluje `com.google.android.webview` **119.0.6045.194**, najnowszą wersję dla Androida 7                                          |
+| Root (pełna kontrola)         | Nie ustalono. OTA deklaruje bazową kompilację `userdebug` (`alps/full_k400_mt6580_32_n/...:7.0/.../userdebug/test-keys`), więc `adb root` może działać, **jeśli** uda się nawiązać połączenie adb. Nie potwierdzono tego na urządzeniu.    |
+| Premiera                      | Wrzesień 2023 (szac.). Model po raz pierwszy pokazano w tym samym miesiącu na targach IFA Berlin ([Maison et Objet Domotique](https://www.maison-et-domotique.com/en/157856-shelly-11-new-products-in-wi-fi-bluetooth-and-zwave-ifa2023/)) |
+
+<a id="source"></a>
 
 ## Źródło
 

@@ -1,6 +1,6 @@
 ---
 title: Sunworld YC-SM55P
-description: En ägares rapport om stöd för kontrollpanelen och vilka tester som har gjorts på Sunworld YC-SM55P.
+description: Anslut en Sunworld YC-SM55P till Panel Assistant och se vad som fungerade enligt en ägare.
 vendor: Sunworld
 model: YC-SM55P
 android: '14'
@@ -30,7 +30,7 @@ ownerReports:
     results:
       - behavior: dashboard
         outcome: works
-        notes: Ägaren rapporterade att enheten fungerade som Generic. Den inbyggda renderaren rapporterade att kontrollpanelen visades. Pekstyrning verifierades inte separat.
+        notes: Ägaren rapporterade att enheten fungerade som Generic. Den inbyggda renderaren rapporterade statusen rendered. Pekstyrning verifierades inte separat.
       - behavior: proximity
         outcome: not-fitted
         notes: Ägaren bekräftade att hårdvara för närhetsavkänning saknades.
@@ -38,24 +38,42 @@ ownerReports:
         outcome: not-fitted
         notes: Ägaren rapporterade att färgade lysdioder saknades.
     limitations:
-      - Rapporterat med Generic. En användarprofil som publicerades senare visar inte att den har aktiverats eller att hårdvaran stöds.
+      - Rapporterat med Generic. En profil från användargemenskapen som publicerades senare visar inte att profilen har aktiverats eller att hårdvaran stöds.
       - Säljs som Sunworld YC-SM55P med kortet Portworld P76S01. Androids obearbetade modellnamn är rk3576s_u.
       - Ägaren bekräftade att ingen kamera var monterad. Deklarationer i den fasta programvaran bevisar inte att hårdvaran finns.
-sourceCommit: f48cae37b1569e09b02fb20336a54a662dfcbac6
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
-
-En ägare rapporterar att grundläggande visning av kontrollpanelen fungerar med Generic. Resultat för enskilda reglage och sensorer visas separat nedan. Det här är ingen undersökning på testbänk och säger inget om kompatibilitet för alla versioner av den fasta programvaran.
 
 <a id="initial-debugging-access"></a>
 
 ## Första åtkomsten för felsökning
 
-I den undersökta Android 14-versionen (`P76S01-A14-55P-MIPI-720x1280-20260722-V0.02`) levereras panelen med standard-Android 14 (`Launcher3QuickStep` och Androids vanliga inställningar, utan tillverkarens kiosklåsning). **Både USB-felsökning och nätverks-ADB på TCP-port 5555 är aktiverade från fabrik.** Anslut panelen till wifi eller Ethernet, läs av dess IP-adress i inställningarna och ange `<ip>:5555` i Panel Assistant, eller anslut en USB-kabel som kan överföra data och använd [USB-installationsprogrammet](/sv/install/install-over-usb/). Du kan även använda standardvägen i Android 14. Öppna **Inställningar → Om surfplattan → Versionsnummer** (tryck sju gånger) och sedan **System → Utvecklaralternativ**.
+1. Anslut panelen till wifi eller Ethernet och läs av IP-adressen i Inställningar.
+2. Välj **Lägg till en panel i ditt nätverk** i Panel Assistant och ange adressen utan portnummer. Panel Assistant provar automatiskt port 5555.
 
-Säljarna annonserar också varianter med Android 11 eller 13 som inte har verifierats genom granskning av den fasta programvaran. Kontrollera därför vilken Android-version du köper innan du beställer. Om panelen har fastnat, se [Få igång en panel som har fastnat](/sv/hardware/guides/rescue-a-stuck-panel/).
+Du kan också använda en USB-kabel som kan överföra data och [USB-installationsprogrammet](/sv/install/install-over-usb/). Det finns ingen uppgift här om var på höljet USB-porten sitter.
 
-<a id="published-specifications"></a>
+Den undersökta versionen kör Android 14: `P76S01-A14-55P-MIPI-720x1280-20260722-V0.02`. USB-felsökning och nätverks-ADB på TCP-port 5555 är aktiverade från fabrik.
 
-## Publicerade specifikationer
+Om felsökning är avstängd på din panel trycker du sju gånger på **Inställningar → Om surfplattan → Versionsnummer**. Öppna sedan **System → Utvecklaralternativ** och [aktivera felsökning](/sv/install/prepare-a-panel/#1-developer-options-and-debugging-are-on).
 
-En annons på AliExpress anger märket Sunworld och beskriver en IPS-skärm på 5,5 tum med 1280 × 720 pixlar, två mikrofoner, en högtalare på 1 W och ingen kamera. Den anger också RJ45 och strömförsörjning via 12 V likström eller Ethernet. Rubriken nämner dessutom RS485. Säljare anger Android 11 eller 13. Ägarrapporten ovan gäller en enhet med Android 14. Det här är säljaruppgifter som lästes i november 2026, inte mätningar. [Annons](https://www.aliexpress.com/item/1005012430488902.html).
+Om panelen har fastnat, se [Få igång en panel som har fastnat](/sv/hardware/guides/rescue-a-stuck-panel/).
+
+<a id="what-works"></a>
+
+## Vad som fungerar
+
+En ägare rapporterade att kontrollpanelen fungerade på Android 14 med profilen Generic. Reglage och sensorer listas i ägarrapporten ovan. Resultaten kan variera med andra versioner av den fasta programvaran.
+
+<a id="before-you-buy"></a>
+
+## Innan du köper
+
+Fråga säljaren vilken Android-version du får. I vissa annonser erbjuds Android 11 eller 13, som inte har verifierats.
+
+I [en annons på AliExpress](https://www.aliexpress.com/item/1005012430488902.html) som lästes i november 2026 uppger säljaren följande:
+
+- IPS-skärm, ingen kamera
+- två mikrofoner, högtalare på 1 W
+- RJ45-nätverksuttag, RS485 nämns bara i rubriken
+- strömförsörjning via 12 V likström eller Ethernet

@@ -1,22 +1,22 @@
 ---
 title: Lenovo ThinkSmart View
-description: Door een eigenaar gemelde dashboardcompatibiliteit en afgebakende testresultaten voor de Lenovo ThinkSmart View met LineageOS 15.1 (Android 8.1).
+description: Wat volgens één eigenaar werkt op een Lenovo ThinkSmart View met LineageOS 15.1 (Android 8.1) en wat de hardwarekenmerken zijn.
 vendor: Lenovo
 model: ThinkSmart View
 soc: Qualcomm Snapdragon 624 / APQ8053
 screen: 8,0 inch 1280×800
 android: '8.1'
-support: Community-tested
-root: Geen op Lenovo-standaardfirmware (Teams- of Zoom-uitvoering); door de eigenaar geïnstalleerde LineageOS 15.1 userdebug biedt root en netwerk-ADB
-webview_ships_with: Verouderde AOSP System WebView op LineageOS 15.1 (Android 8.1)
-webview_can_reach: Chromium 138 als bovengrens op Android 8.1 (com.android.webview, alleen 32-bits armeabi-v7a)
-requires_custom_os: true
+support: Getest door de community
+root: Geen roottoegang met de standaardfirmware van Lenovo (Teams- of Zoom-uitvoering). LineageOS 15.1 userdebug, geïnstalleerd door de eigenaar, biedt roottoegang en ADB via het netwerk
+webview_ships_with: 'Verouderde AOSP System WebView op LineageOS 15.1 (Android 8.1)'
+webview_can_reach: 'Chromium 138 als bovengrens op Android 8.1 (com.android.webview, alleen 32-bits armeabi-v7a)'
 sold_as:
   - brand: Lenovo
     name: 'ThinkSmart View for Zoom'
   - brand: Lenovo
     name: 'ThinkSmart View for Microsoft Teams'
 evidence: []
+requires_custom_os: true
 ownerReports:
   - schemaVersion: 1
     id: android-130-generic
@@ -80,33 +80,49 @@ ownerReports:
         notes: Android meldt een nabijheidssensor. Er is geen respons gemeld.
       - behavior: microphone
         outcome: untested
-        notes: De werking is op deze firmware niet aangetoond. Het profiel laat de microfoon uitgeschakeld.
+        notes: De werking is op deze firmware niet aangetoond. Het profiel vermeldt geen microfoon. Daarom biedt de paneelapp vanaf versie 1.0 de spraakassistent alleen aan als Android een ingebouwde microfoon meldt. Voordat de app gaat luisteren, controleert hij of de microfoon geluid opvangt.
     limitations:
       - De resultaten gelden voor het paneel en de firmwarebuild van één eigenaar. Het profiel moet worden geïmporteerd en wordt niet automatisch geselecteerd.
-      - Stel geen pincode, patroon of wachtwoord in op het paneel. Als het paneel is beveiligd, dimt de functie voor het uitschakelen van het scherm het paneel en gaat het niet in slaapstand.
-sourceCommit: 34b88776010eed59748deb0e3401eff345549535
+      - Stel geen pincode, patroon of wachtwoord in op het paneel. Als het paneel is beveiligd, dimt het scherm bij het uitschakelen en gaat het paneel niet in de slaapstand.
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-De ThinkSmart View werd verkocht in Microsoft Teams- en Zoom-uitvoeringen. Beide hebben dezelfde hardware met verschillende vergadersoftware en vallen onder deze pagina. Eén eigenaar meldde dat het dashboard in de basis werkt op een ThinkSmart View waarop LineageOS 15.1 (Android 8.1) is geflasht. Om het scherm uit te schakelen en het paneel weer te wekken, moet je het [communityprofiel](/nl/reference/profiles/community/lenovo-thinksmart-view/) importeren. Op die pagina staan de activeringsstappen en de volledige testgegevens. De eigenaarsrapporten vermelden afzonderlijke resultaten voor de bediening en sensoren. Deze resultaten zijn beperkt tot de gemelde tests, zonder onafhankelijke hardware-inspectie of conclusies over de firmware van Lenovo zelf.
+Voordat je Panel Assistant kunt gebruiken, moet je de software van Lenovo vervangen door LineageOS 15.1 (Android 8.1). De standaardfirmware wordt op zowel de Teams- als de Zoom-uitvoering niet ondersteund. Panel Assistant biedt geen instructies voor het ontgrendelen of opnieuw flashen van het paneel.
+
+[Eén eigenaar meldt](https://github.com/panel-assistant/android/issues/130) dat de basisfuncties van het dashboard werken op LineageOS 15.1.
+
+1. Stel geen pincode, patroon of wachtwoord in. Anders dimt het paneel alleen wanneer het scherm uit zou moeten gaan.
+2. Geef de paneelapp de [machtiging **Systeeminstellingen wijzigen**](/nl/home-assistant/repairs/#panel-permissions) zodat de app het scherm kan dimmen.
+3. [Importeer en activeer het communityprofiel](/nl/reference/profiles/community/lenovo-thinksmart-view/#first-activation) zodat het scherm volledig uit kan. Als je alleen de helderheid op nul zet, blijft het scherm verlicht.
+4. Zet **Scherm** uit of aan vanuit Home Assistant. Aanraken wekt het paneel niet. Je kunt het wel wekken met een van de twee volumeknoppen.
+
+<a id="community-profile-version"></a>
+
+## Versie van het communityprofiel
+
+Het communityprofiel heeft revisie `0.4.1`. Hiervoor heb je paneelapp 1.1.0-rc1 of nieuwer nodig. Het profiel komt alleen overeen met LineageOS-builds die `ro.lineage.device=starfire` melden.
+
+Voer `adb shell getprop ro.lineage.device` uit om je eigen build te controleren.
+
+De eerdere revisie `0.3.0` controleert niet op LineageOS. Als je die hebt geïmporteerd, blijft die na een app-update actief totdat je het nieuwere bestand importeert en activeert.
+
+<a id="stock-firmware-limits"></a>
 
 ## Beperkingen van de standaardfirmware
 
-De standaardfirmware van de Lenovo ThinkSmart View is vergrendeld op de eigen vergaderclient (Microsoft Teams op de Teams-uitvoering of Zoom op de Zoom-uitvoering) en biedt geen normale Android-installatieroute. De standaardfirmware wordt op beide uitvoeringen niet ondersteund. Panel Assistant biedt geen instructies voor het ontgrendelen van de bootloader, flashen of installeren van een aangepast besturingssysteem. Profielrevisie `0.4.0` (voor paneelapp 1.1.0+) voegt de voorwaarde `ro.lineage.device=starfire` toe, zodat Lenovo-standaardfirmware nooit overeenkomt (het gekoppelde concept `0.3.0` op `main` vergelijkt model en apparaat zonder die LineageOS-voorwaarde).
+Met de standaardfirmware kun je alleen de bijbehorende vergaderapp gebruiken (Microsoft Teams op de Teams-uitvoering of Zoom op de Zoom-uitvoering). Je kunt Android-apps niet op de gebruikelijke manier installeren.
 
-## Modellen en bordidentiteit
+<a id="hardware-details"></a>
 
-- **Verkoopnamen en model-ID:** Lenovo ThinkSmart View (`CD-18781Y`, verkocht in Microsoft Teams- en Zoom-uitvoeringen).
-- **LineageOS-bordidentiteit:** `ro.product.model=Lenovo StarView`, `ro.product.device=starfire`, `ro.lineage.device=starfire`.
-- **Geanalyseerde communityfirmware:** `lenovo-thinksmart-view-lineage-15.1-20240531` (`OPM7.181205.001`, `lineage_starfire-userdebug`).
+## Hardwaregegevens
 
-## Hardwarereferentie voor door de eigenaar ingerichte apparaten
+Deze gegevens komen uit de bovenstaande meldingen van de eigenaar en uit onderzoek van de LineageOS-image `lenovo-thinksmart-view-lineage-15.1-20240531`. Alles wat in die meldingen niet als werkend is aangemerkt, is ongeverifieerd.
 
-De onderstaande hardwaregegevens komen uit statische analyse van de LineageOS 15.1-image van de community, naast het bovenstaande rapport van één eigenaar. Onderdelen die in de eigenaarsrapporten niet als werkend zijn aangemerkt, zijn niet op echte hardware geverifieerd.
-
-- **SoC en ABI:** Qualcomm Snapdragon 624 / APQ8053 (`msm8953`), Android 8.1.0 (API 27, permissieve SELinux-modus), **uitsluitend 32-bits `armeabi-v7a`-gebruikersomgeving** (`ro.product.cpu.abilist=armeabi-v7a`; `abilist64` is leeg). 64-bits uitvoerbare bestanden (`arm64-v8a`) kunnen niet draaien.
-- **Bovengrens van WebView:** De frameworkconfiguratie van Android 8.1 staat alleen `com.android.webview` toe (`com.google.android.webview` wordt door de systeemlijst geweigerd), met Chromium 138 als bovengrens op API 27.
-- **Scherm, achtergrondverlichting en uitschakelen:** 8,0-inch 1280×800 (`ro.sf.lcd_density=260`) capacitief aanraakscherm van Goodix (`gt9xx-i2c@14`). Helderheid gebruikt de standaardinstelling `Settings.System.screen_brightness` (`0`–`255`) met **Systeeminstellingen wijzigen**. Omdat Android-helderheid nul zichtbaar verlicht blijft, gebruikt echt uitschakelen `KEYCODE_SLEEP` via de `keyevent`-route van het communityprofiel. Aanraken wekt het paneel niet lokaal; een fysieke volumeknop wel. Stel geen pincode, patroon of wachtwoord voor schermvergrendeling in.
-- **Sensoren:** Omgevingslicht-, nabijheids- en IMU-sensoren worden aangeboden via Android `SensorManager` (`sensors.qcom` en `/sys/devices/iio:device*`), maar de eigenaarsrapporten beschrijven geen metingen in gebruik.
-- **Knoppen, camera en audio:** Fysieke knoppen gebruiken standaardtoetstoewijzingen (`VOLUME_UP`, `HOMEPAGE`, `POWER`, `VOLUME_DOWN`); 5 MP-frontcamera met fysieke schuifafdekking via Android `Camera2`; twee microfoons met hardwarematige dempschakelaar en een luidspreker van 10 W via standaard-Android-audio-API's (camera- en microfoonopnamen zijn nog niet geverifieerd op de communityversie).
-- **Temperatuur en foutopsporing:** Standaard-Linux-temperatuurzones op `/sys/class/thermal/thermal_zone*/temp` (milligraden Celsius); LineageOS 15.1 bevat netwerk-ADB (`service.adb.tcp.port=5555`) wanneer de eigenaar dit inschakelt in Ontwikkelaarsopties.
-- **Niet beschikbaar:** Installatie op het standaardbesturingssysteem, 64-bits uitvoering (`arm64-v8a`), ingebouwde relais en Zigbee- of Thread-radiohardware.
+- **Model:** `CD-18781Y`. De Teams- en Zoom-uitvoeringen hebben dezelfde hardware.
+- **Processor:** Qualcomm Snapdragon 624 / APQ8053 (`msm8953`). Alleen 32-bits `armeabi-v7a`-apps kunnen erop draaien.
+- **WebView:** Android 8.1 (API 27) accepteert alleen `com.android.webview`, tot en met Chromium 138.
+- **Scherm:** Capacitief aanraakscherm van 8,0 inch met een resolutie van 1280×800. Het profiel schakelt het uit met `KEYCODE_SLEEP`.
+- **Sensoren:** Omgevingslicht, nabijheid en beweging van het paneel zelf. Geen enkele melding van een eigenaar bevestigt actuele meetwaarden.
+- **Camera:** Frontcamera van 5 MP met een schuifje om de lens af te dekken.
+- **Audio:** Twee microfoons met een fysieke dempschakelaar en een luidspreker van 10 W. Geen enkele melding van een eigenaar bevestigt dat de camera of de microfoons werken.
+- **Niet beschikbaar:** Ingebouwde relais en Zigbee- of Thread-radio's.

@@ -1,149 +1,156 @@
 ---
 title: Meta Portal 10" (2. generacja)
-description: Dane sprzętowe i porady zakupowe Meta Portal 10 cali (2. generacja), model WD50JM, inteligentnego wyświetlacza Qualcomm QCS605 z Androidem 10, zmierzone na fizycznym egzemplarzu z Panel Assistant bez root.
+description: Dane sprzętowe i porady dotyczące zakupu Meta Portal 10" (2. generacja), model WD50JM. Pomiary wykonaliśmy na fizycznym egzemplarzu tego inteligentnego wyświetlacza z procesorem Qualcomm QCS605 i Androidem 10, na którym działał Panel Assistant bez uprawnień roota.
 vendor: Meta
-model: Portal 10" (2nd gen), WD50JM
+model: Portal 10" (2. generacja), WD50JM
 soc: Qualcomm QCS605
 android: '10'
 screen: 10,1 cala, 1280 × 800
 support: Wstępne
-root: Bez root; przełącznik ADB Meta wystarcza do konfiguracji
-webview_ships_with: 'WebView Meta, Chromium 131.0.6778.39 w oprogramowaniu układowym 3051355900018050'
-webview_can_reach: 'Chromium 138 — tylko dostawca producenta. W listopadzie 2026 r. Meta zaktualizowała WebView do wersji 16.0.1. Inni dostawcy nie są akceptowani. Ta główna wersja nie otrzymuje już poprawek bezpieczeństwa Chromium.'
+root: Bez uprawnień roota. Do konfiguracji wystarczy przełącznik ADB firmy Meta
+webview_ships_with: 'Meta WebView, Chromium 131.0.6778.39 w oprogramowaniu układowym 3051355900018050'
+webview_can_reach: 'Chromium 138 — wyłącznie od producenta. W listopadzie 2026 r. Meta zaktualizowała swój WebView do wersji 16.0.1. Inni dostawcy nie są akceptowani. Ta wersja główna Chromium nie otrzymuje już poprawek bezpieczeństwa'
 released: '2019'
 evidence: [bench, firmware, documented]
 sidebar:
   label: Portal 10" (2. generacja)
   order: 1
-sourceCommit: 2ef99e6f646c9c16596e51ebee3c239cce4ec471
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-:::note
-**Wszystko na tej stronie zmierzono na jednym sklepowym Portal 10" (2. generacja)** z firmware Meta `QKQ1.210213.001.3051355900018050` (Android 10, poprawka bezpieczeństwa 2020-08-05), z Panel Assistant bez root. Obsługa Portal wymaga aplikacji panelu w wersji 1.0 lub nowszej. Niczego tu nie sprawdzono na innym modelu Portal; [strona rodziny Meta Portal](/pl/hardware/panels/meta/) opisuje pozostałe modele.
+Portal 10" (2. generacja), model **WD50JM**, działa jako panel Home Assistant bez uprawnień roota. Zaloguj się przez Facebooka, a następnie [włącz ADB](#enabling-adb), aby umożliwić instalację aplikacji z komputera. Potem [zainstaluj aplikację przez USB](#installing-panel-assistant).
+
+Obsługa urządzenia Portal wymaga aplikacji panelu w wersji 1.0 lub nowszej.
+
+:::caution
+**Nie wylogowuj się z konta Meta i nie wyłączaj aplikacji konfiguracyjnej firmy Meta (`com.facebook.alohaapps.devicesetup`).** Bez nich na testowanym urządzeniu Portal zniknęły zarówno przełącznik ADB, jak i dostępna na ekranie opcja przywracania ustawień fabrycznych firmy Meta. Pomógł dopiero [reset sprzętowy](#recovery-factory-reset), który usuwa wszystko.
 :::
 
-Portal 10" (2. generacja), model **WD50JM**, to inteligentny wyświetlacz poziomy 10,1 cala z Qualcomm QCS605, około 3 GB RAM, kamerą 13 MP z własną lampką, dwoma mikrofonami, głośnikiem i fizycznym suwakiem prywatności. [Przełącznik ADB](#włączanie-adb) Meta jest wszystkim, czego potrzebuje Panel Assistant: aplikacja instaluje się przez USB, rozpoznaje Portal i ładuje własny profil sprzętu, a pulpit, kamera, mikrofon, hasło wybudzania, odpowiedzi głosowe, czujnik światła i rzeczywiste wyłączenie ekranu działają bez root.
-
-To dobry panel z nietypowymi warunkami, głównie narzuconymi przez Meta. Istotne przed wydaniem pieniędzy opisuje sekcja [Przed zakupem](#przed-zakupem).
-
-:::tip
-Najważniejsze fakty: **pozostaw konto Meta zalogowane**, ponieważ przełącznik ADB wymaga jego PIN-u. **Przełącznik ADB wygląda tak samo po włączeniu i wyłączeniu**, więc sprawdzaj stan na komputerze. **Spodziewaj się ponownego włączania ADB po restarcie**, a debugowanie sieciowe używane przez Panel Assistant do aktualizacji nigdy go nie przetrwa. Aby przywrócić ustawienia fabryczne, trzymaj **oba przyciski głośności podczas podłączania zasilania, bez komputera podłączonego przez USB**.
-:::
-
-## Sprzedawany również jako
-
-Meta Portal, Facebook Portal, Portal (2. generacja), Portal 10", model WD50JM. Android zgłasza model `Portal`, urządzenie i płytę `omni`, produkt `omni_prod`, producenta i markę `Facebook`, platformę sprzętową `atlas`.
-
-|            |                                                                                                                                                                                                                                     |
-| ---------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| SoC        | Qualcomm **QCS605**, 8 rdzeni                                                                                                                                                                                                       |
-| RAM        | Około **3 GB** (Android zgłasza 2.85 GB)                                                                                                                                                                                            |
-| Pamięć     | 6.7 GB na aplikacje i dane, około 3.9 GB wolne po konfiguracji; brak gniazda karty pamięci                                                                                                                                          |
-| Ekran      | **1280×800** poziomo, 10,1 cala, **około 149 ppi**, przy bazowej gęstości Androida 160 dpi. Kontroler dotyku FocalTech z wybudzaniem podwójnym dotknięciem                                                                          |
-| Android    | 10 (API 29), produkcyjna kompilacja `user`, SELinux enforcing; arm64-v8a                                                                                                                                                            |
-| WebView    | Własny WebView Meta, fabrycznie Chromium **131**, a po aktualizacji Meta z listopada 2026 r. Chromium **138**. Akceptowany jest wyłącznie dostawca producenta. Ta główna wersja nie otrzymuje już poprawek bezpieczeństwa Chromium. |
-| Czujniki   | **Akcelerometr** i pochylenie; **światło otoczenia z kolorem**. **Brak czujnika zbliżenia**                                                                                                                                         |
-| Kamera     | Matryca **13 MP** w lewym górnym rogu ramki, z **zieloną lampką kamery** obok. Aplikacje takie jak aplikacja panelu otrzymują 1280×720                                                                                              |
-| Dźwięk     | **Dwa mikrofony**, jeden głośnik                                                                                                                                                                                                    |
-| Prywatność | **Trójpozycyjny suwak**: kamera i mikrofony włączone; kamera zasłonięta; kamera zasłonięta i mikrofony wyłączone                                                                                                                    |
-| Przyciski  | Zwiększanie i zmniejszanie głośności. Brak przycisku zasilania                                                                                                                                                                      |
-| Łączność   | Wi-Fi, Bluetooth z **Bluetooth Low Energy**                                                                                                                                                                                         |
-| Złącza     | **USB-C**, używane przez ADB                                                                                                                                                                                                        |
-| Root       | Brak. Bez `su`, brak znanego odblokowania bootloadera. ADB zapewnia własne ustawienie Debug Meta                                                                                                                                    |
-| Premiera   | 2019 (zapowiedź we wrześniu, sprzedaż w październiku)                                                                                                                                                                               |
-
-## Przed zakupem
-
-Żaden z tych punktów nie jest powodem, by nie kupować Portal, ale każdy łatwiej znać wcześniej.
-
-- **Potrzebujesz konta Facebook.** Konfiguracja Meta nie pozwala otworzyć Ustawień bez logowania. Oferuje Facebook lub WhatsApp; kod QR WhatsApp nigdy się u nas nie pojawił, a Facebook działał. Może to być nowe konto utworzone dla panelu.
-- **Konto musi pozostać zalogowane.** Włączenie ADB pyta o PIN konta Meta utworzony podczas konfiguracji. Bez zalogowanego konta nie znaleźliśmy sposobu ponownego włączenia ADB, a ekranowy reset fabryczny Meta też przestał działać; dopiero [reset sprzętowy](#odzyskiwanie-reset-fabryczny) przywrócił Portal. Nie usuwaj konta i nie wyłączaj aplikacji konfiguracji Meta.
-- **ADB nie pozostaje włączone.** Według zgłoszeń ustawienie ADB Meta wyłącza się przy każdym restarcie, więc spodziewaj się ponownego włączania; sieciowe połączenie debugowania Panel Assistant znikało przy każdym sprawdzonym restarcie. Ma to konsekwencje dla [aktualizacji](#aktualizacje).
-- **Jeśli możesz, odmów pobrania firmware podczas konfiguracji.** Meta proponuje aktualizację. Odmówiliśmy, więc całą stronę przetestowano na kompilacji wskazanej na początku. Nie wiadomo, czy późniejszy firmware zmienia dostęp ADB, a Meta nie udostępnia powrotu.
-- **Meta wycofuje Portal.** Zakończyła sprzedaż w 2022 i od tego czasu usuwa funkcje. Spodziewaj się wyłączania kolejnych usług Meta i być może metod logowania. Aplikacja panelu od nich nie zależy.
-- Do instalacji potrzebujesz **komputera z przeglądarką opartą na Chromium i kabla USB-C do danych**, jak na każdym panelu instalowanym [przez USB](/pl/install/install-over-usb/).
+<a id="enabling-adb"></a>
 
 ## Włączanie ADB
 
-Meta dokumentuje procedurę dla każdego Portal ([Meta, konfiguracja Portal dla aplikacji Androida](https://developers.meta.com/horizon/documentation/android-apps/portal-setup/)):
+Potrzebujesz komputera z przeglądarką Chrome, Edge lub inną opartą na Chromium oraz kabla USB-C do przesyłania danych.
 
-1. Na Portal otwórz **Settings › Debug**.
-2. Dotknij **ADB Enabled** i na żądanie wpisz PIN konta Meta.
-3. Podłącz Portal do komputera przez USB-C.
-4. Za pierwszym razem dotknij **Allow** na Portal, aby zaufać komputerowi.
+1. Podczas konfiguracji urządzenia Meta zaloguj się przez Facebooka. Jeśli możesz, odmów pobrania oprogramowania układowego. Nie testowaliśmy nowszych wersji, a Meta nie udostępnia sposobu powrotu do poprzedniej.
+2. Na urządzeniu Portal otwórz **Ustawienia › Debugowanie**.
+3. Dotknij raz opcji **ADB włączone**. Gdy pojawi się prośba, wpisz PIN konta Meta użytego do logowania.
+4. Podłącz Portal do komputera przez USB-C.
+5. Za pierwszym razem dotknij **Zezwól** na urządzeniu Portal. Jeśli korzystasz z instalatora USB, komunikat pojawi się po naciśnięciu **Znajdź mój panel**.
 
-:::caution
-**Pozycja ADB Enabled wygląda identycznie przy włączonym i wyłączonym ADB, a każde dotknięcie przełącza stan.** Ekran Portal nie wskazuje stanu. Dowód jest tylko na komputerze: Portal na liście urządzeń USB przeglądarki lub w `adb devices`. Jeśli go nie ma, dotknij pozycji jeszcze raz i sprawdź zamiast dotykać wielokrotnie.
-:::
+**Opcja ADB włączone wygląda tak samo przy włączonym i wyłączonym ADB, a każde dotknięcie zmienia jej stan.** Aby sprawdzić stan, uruchom [instalator USB](/pl/install/install-over-usb/) i naciśnij **Znajdź mój panel**. Jeśli urządzenia Portal nie ma na liście, dotknij opcji **ADB włączone** jeszcze raz i sprawdź ponownie.
 
-Nie ma zweryfikowanego sposobu włączenia sieciowego ADB na porcie TCP 5555 bez komputera. Najpierw użyj powyższej ścieżki USB; samo włączenie przełącznika Meta nie jest zweryfikowaną metodą instalacji sieciowej. Instalator USB przygotowuje debugowanie sieciowe do późniejszych aktualizacji. Root nie jest potrzebny.
+Jeśli aplikacja panelu jest już zainstalowana, zamiast kroków 2 i 3 dotknij **Program uruchamiający** w menu nawigacyjnym aplikacji, otwórz **Opcje programistyczne** i włącz **Debugowanie USB**.
+
+Nie ma sprawdzonego sposobu na włączenie debugowania sieciowego (ADB przez sieć) bez komputera.
+
+<a id="installing-panel-assistant"></a>
 
 ## Instalacja Panel Assistant
 
-Zainstaluj aplikację panelu z Home Assistant przez [instalator USB](/pl/install/install-over-usb/), z Portal podłączonym przez USB-C i ADB włączonym jak wyżej. Panel Assistant jest wymagany: instaluje, łączy i aktualizuje aplikację. Na testowanym Portal instalator zakończył się prawidłowo, aplikacja pokazała konfigurację pulpitu i przy pierwszym starcie samodzielnie wybrała profil Portal 10" (2. generacja).
+1. Uruchom [instalator USB](/pl/install/install-over-usb/) z Home Assistant.
+2. Gdy na urządzeniu Portal pojawi się ekran konfiguracji pulpitu, [dodaj panel](/pl/install/installing-ha-paneld/) w Panel Assistant.
 
-Dla Portal Panel Assistant przygotowuje również panel podczas instalacji: ustawia aplikację jako ekran główny, przyznaje uprawnienie mikrofonu i wyłącza wygaszacz oraz pasek przesunięcia w górę Meta; żadnej z tych rzeczy nie można zmienić w Ustawieniach Meta. O zgodę na kamerę panel pyta na ekranie przy jej pierwszym włączeniu.
+Instalator ustawia aplikację panelu jako ekran główny i przyznaje jej dostęp do mikrofonu i kamery. Wyłącza też wygaszacz ekranu i pasek gestu przesunięcia w górę firmy Meta.
 
-Jedno ustawienie wybierasz samodzielnie: **powiększenie pulpitu**. Przy natywnej gęstości Portal pulpit jest większy niż na innych panelach poziomych. Profil domyślnie ustawia **Powiększenie (%)** na **85**, zachowując ostrość ekranów Androida; jeśli wolisz inny rozmiar, zmień go w ustawieniach [wbudowanego renderera](/pl/manage/built-in-renderer/).
+Próbuje również wyłączyć mechanizm weryfikacji pakietów Androida. Jeśli się to uda, Portal przestanie sprawdzać, czy nowe aplikacje mają podpis firmy Meta.
 
-Następnie jak zwykle [dodaj panel](/pl/install/installing-ha-paneld/) w Panel Assistant.
+Jeśli pulpit ma niewłaściwy rozmiar, zmień **Powiększenie (%)** w ustawieniach [wbudowanego renderera](/pl/manage/built-in-renderer/).
+
+<a id="before-you-buy"></a>
+
+## Przed zakupem
+
+- **Potrzebujesz konta na Facebooku.** Może to być nowe konto utworzone dla panelu. Logowanie przez WhatsApp u nas nie działało.
+- **Konto musi pozostać zalogowane.** Po wylogowaniu nie znaleźliśmy sposobu na ponowne włączenie ADB.
+- **ADB nie pozostaje włączone.** Według zgłoszeń wyłącza się przy każdym ponownym uruchomieniu urządzenia. W naszych testach po każdym ponownym uruchomieniu przestawało też działać debugowanie sieciowe. Zwykłe [aktualizacje](#updates) nie wymagają żadnej z tych funkcji.
+- **Meta wycofuje Portal.** Jej usługi, a być może również metody logowania, mogą przestać działać.
+
+Jeśli chcesz, aby debugowanie USB włączało się ponownie po każdym restarcie, włącz opcję **Pozostaw ADB przez USB włączone**. Znajdziesz ją na stronie **Konfiguruj** panelu, w zaawansowanych ustawieniach sekcji **System**.
+
+<a id="what-works"></a>
 
 ## Co działa
 
-- **Pulpit** działa płynnie we własnym WebView Meta (Chromium 131, a od aktualizacji Meta z listopada 2026 r. Chromium 138).
-- **Kamera.** Domyślnie wyłączona jak na każdym panelu, włączana z karty **Kamera** w Konfiguracji. Udostępnia wtedy strumień 1280×720 i obrazy nieruchome Home Assistant, a zielona lampka Portal świeci podczas użycia.
-- **Mikrofony, hasło wybudzania i odpowiedzi głosowe.** Hasło zostało rozpoznane, a potok głosowy Home Assistant odpowiedział przez głośnik Portal. Zobacz [asystenta głosowego](/pl/manage/voice-assistant/).
-- **Światło otoczenia**, z kolorem, jako zwykły czujnik Androida do adaptacyjnej jasności i Home Assistant.
-- **Rzeczywiste wyłączenie ekranu bez uprawnień roota.** Aplikacja panelu wyłącza ekran za pomocą systemowego limitu czasu uśpienia w systemie Android, dzięki czemu podświetlenie gaśnie całkowicie, zamiast przechodzić na najniższy poziom. Obniżenie jasności do zera nie wystarcza na urządzeniu Portal: obraz pozostaje widoczny. Jeśli limit czasu nie zadziała, aplikacja najpierw próbuje zablokować ekran za pomocą mechanizmu administratora urządzenia w systemie Android. Jeśli żadna z tych metod nie działa, przyciemnia ekran.
-- **Wybudzanie**: podwójne dotknięcie ekranu, a także własne wykrywanie ruchu Meta, gdy ktoś porusza się w pobliżu.
-- **Przycisk programu uruchamiającego** w nawigacji aplikacji otwiera jej własny ekran uruchamiania. Profil każe pominąć ekran Meta, będący tarczą zegara zamiast listą aplikacji.
+Przetestowaliśmy jeden egzemplarz urządzenia Portal z dystrybucji detalicznej, bez uprawnień roota, z oprogramowaniem układowym `QKQ1.210213.001.3051355900018050` (poprawka bezpieczeństwa 2020-08-05).
+
+- **Pulpit:** działa płynnie.
+- **Kamera:** domyślnie wyłączona. Włącz ją na karcie **Kamera** na stronie Konfiguruj.
+- **Obsługa głosowa:** mikrofony, hasło wybudzania i odpowiedzi głosowe działają z [asystentem głosowym](/pl/manage/voice-assistant/).
+- **Światło otoczenia:** jasność i barwa.
+- **Wyłączanie ekranu:** podświetlenie gaśnie całkowicie.
+- **Wybudzanie:** dotknij ekranu dwukrotnie. Ruch w pobliżu również wybudza ekran.
+
+<a id="current-limitations"></a>
 
 ## Bieżące ograniczenia
 
-- **Automatyczne usypianie jest domyślnie wyłączone i zalecamy tak je pozostawić.** Portal nie ma czujnika zbliżenia, więc aplikacja nie wie, czy ktoś przed nim jest. Usypianie po bezczynności dotyku wyłączało ekran osobie siedzącej przed panelem, po czym wykrywanie ruchu Meta znów go budziło, wielokrotnie. Wykrywa ono każdy ruch, w tym przechodzącą osobę, czasem wybudzało ekran w pustym pomieszczeniu i nie jest dostępne innym aplikacjom, więc aplikacja panelu nie może używać go jako sygnału obecności. Nadal można wyłączać i włączać ekran z Home Assistant.
-- **Dwa wskaźniki kamery.** Aplikacja rysuje własny wskaźnik na środku górnej krawędzi ekranu, a obiektyw i zielona lampka Portal są u góry po lewej. Wskaźnik ekranowy jest tu nadmiarowy i nie można go wyłączyć.
-- **Suwak głośności Meta nie zmienia głośności multimediów**, używanej przez odpowiedzi i komunikaty. Może ona początkowo wynosić zero, wyciszając pierwszą odpowiedź. Ustaw ją przez **Głośność panelu** lub encję głośności Home Assistant; suwak Meta jej nie zmieni.
-- **Ustawienia Androida są w większości niedostępne.** Meta zastępuje aplikację Ustawienia własną, ograniczoną. Panel Assistant ustawia potrzeby aplikacji podczas instalacji; reszty ustawień Androida nie można zmienić na samym panelu.
+- **Nie włączaj automatycznego usypiania. Domyślnie jest wyłączone.** Gdy jesteś przed ekranem, może się on wielokrotnie wyłączać i ponownie wybudzać.
+- **Pierwszej odpowiedzi głosowej może nie być słychać.** Początkowa głośność multimediów może wynosić zero. Ustaw ją za pomocą encji **Odtwarzacz multimediów** panelu w Home Assistant.
+- **Aplikacja Ustawienia firmy Meta ukrywa ustawienia Androida.** Aby je otworzyć, w menu nawigacyjnym aplikacji panelu dotknij **Program uruchamiający**, a następnie **Ustawienia**.
+- **Nie można wyłączyć ekranowego wskaźnika kamery w aplikacji.**
 
-:::danger
-**Nie wyłączaj aplikacji konfiguracji Meta (`com.facebook.alohaapps.devicesetup`) ani nie usuwaj konta Meta.** Po usunięciu konta i wyłączeniu aplikacji testowany Portal stracił przełącznik ADB i ekranowy reset fabryczny; odzyskał go dopiero [reset sprzętowy](#odzyskiwanie-reset-fabryczny). Pozostaw konto, ustawienia i aplikacje konfiguracji Meta w spokoju.
-:::
+<a id="updates"></a>
 
 ## Aktualizacje
 
-Portal nie potrafi samodzielnie instalować aktualizacji aplikacji, ponieważ wymaga to root. Panel Assistant aktualizuje go więc przez debugowanie sieciowe, które Portal wyłącza przy każdym restarcie, także po utracie zasilania. Panel działa wtedy dalej na posiadanej wersji, a Home Assistant pokazuje Naprawę, zgodnie z opisem [aktualizacji i odzyskiwania](/pl/manage/updates-and-recovery/#panel-którego-nie-można-zaktualizować).
+Rozpocznij aktualizację w Home Assistant. Jeśli na ekranie urządzenia Portal pozostanie monit Androida o instalację, dotknij **Zainstaluj**. Od wersji 1.0 aktualizacje działają po ponownym uruchomieniu bez uprawnień roota i debugowania sieciowego.
 
-Aby ponownie umożliwić aktualizacje, włącz [ADB](#włączanie-adb), podłącz Portal przez USB i uruchom instalator USB z Home Assistant, jak opisuje [panel, którego nie można zaktualizować](/pl/manage/updates-and-recovery/#panel-którego-nie-można-zaktualizować). Instalator niczego nie instaluje na Portal, który już ma aplikację; ponownie włącza debugowanie sieciowe, aby Panel Assistant mógł aktualizować. Po aktualizacji sprawdź, czy Portal nadal otwiera pulpit jako [ekran główny](#instalacja-panel-assistant).
+Jeśli aplikacja panelu nie ma uprawnień do instalowania aktualizacji, po ponownym uruchomieniu urządzenia Portal w Home Assistant pojawi się zgłoszenie w sekcji Naprawy. Aby zaktualizować aplikację:
+
+1. Włącz [ADB](#enabling-adb) i podłącz Portal do komputera przez USB.
+2. Uruchom instalator USB z Home Assistant zgodnie z instrukcją dla [panelu, którego nie można zaktualizować](/pl/manage/updates-and-recovery/#a-panel-that-cannot-be-updated). Instalator ponownie włączy debugowanie sieciowe, aby umożliwić aktualizację.
+3. Ponownie rozpocznij aktualizację, a następnie sprawdź, czy Portal nadal otwiera pulpit jako ekran główny.
+
+<a id="privacy"></a>
 
 ## Prywatność
 
-Portal pozostaje urządzeniem Meta z jej oprogramowaniem; aplikacja panelu tego nie zmienia. Poniżej podajemy pomiary testowanego egzemplarza, nie pełny audyt.
+Na urządzeniu Portal nadal działa oprogramowanie firmy Meta. Nie przeprowadziliśmy pełnego audytu.
 
-**Oprogramowanie Meta.** Przez około 25 minut po resecie fabrycznym wszystkie aplikacje Meta wysłały łącznie około 3 MB, a usługi analizy kamery i obecności Meta po mniej niż 0.05 MB. Ciągłe wysyłanie wideo byłoby znacznie większe, więc nie zaobserwowano go w tym okresie; to krótki test, który nie wyklucza sporadycznych wysyłek. Kilka usług utrzymuje połączenia z serwerami Meta, a system zapisuje zdarzenia analityczne, w tym każde użycie suwaka prywatności i stan lampki kamery.
+- **Analiza obrazu z kamery przez oprogramowanie firmy Meta działa bez zapalania zielonej lampki.** Mechanizm wykrywania ruchu i obecności stale obserwuje pomieszczenie za pomocą osobnego strumienia obrazu o obniżonej jakości.
+- **Zielona lampka świeci za każdym razem, gdy aplikacja panelu korzysta z kamery.** Aplikacja nie może otworzyć strumienia firmy Meta.
+- **Aplikacje firmy Meta łączą się z jej serwerami.** W ciągu około 25 minut po przywróceniu ustawień fabrycznych wysłały około 3 MB danych. Nie zaobserwowaliśmy wysyłania wideo, ale test był zbyt krótki, by to wykluczyć.
+- **Meta rejestruje aktywność,** w tym użycie suwaka prywatności i stan lampki kamery.
+- **Suwak prywatności działa w aplikacji panelu.** Po zasłonięciu kamery aplikacja nie otrzymuje z niej obrazu. W pozycji wyłączenia mikrofonów asystent głosowy niczego nie słyszał.
+- **Od wersji 1.0 aplikacja zgłasza w tej pozycji wyciszenie mikrofonu.** Nie sprawdziliśmy tego w Home Assistant.
+- **Gdy kamera jest włączona, strumień z kamery aplikacji panelu jest dostępny w sieci lokalnej.** Jeśli aplikacja ma dostęp do mikrofonu, strumień zawiera też dźwięk z pomieszczenia.
 
-**Analiza kamery Meta nie zapala zielonej lampki.** Własne wykrywanie ruchu i obecności Meta obserwuje pomieszczenie przez osobny, ograniczony strumień kamery działający stale bez lampki. Zielona lampka wskazuje tylko strumień używany przez inne aplikacje. Aplikacja panelu nie może otworzyć strumienia analizy Meta, więc przy każdym jej użyciu kamery lampka świeci.
+<a id="recovery-factory-reset"></a>
 
-**Suwak prywatności działa dla aplikacji panelu.** W pozycji kamery Android zgłasza kamerę jako niedostępną, a kamera aplikacji przestaje dostarczać obrazy. W pozycji wyłączonego mikrofonu asystent niczego nie słyszał. W 1.0 aplikacja śledzi zdarzenie prywatności Meta obok wyciszenia Androida i może pokazywać wyciszenie mikrofonu. Fizycznych zmian suwaka i uruchomienia z włączonym mikrofonem nie zakwalifikowano jeszcze dla tej ścieżki raportowania.
+## Odzyskiwanie: przywracanie ustawień fabrycznych
 
-**Aplikacja panelu.** Kamera jest wyłączona do włączenia. Po włączeniu jej strumień jest dostępny klientom sieci lokalnej, z dźwiękiem pomieszczenia, gdy dozwolony jest dostęp do mikrofonu. Assist i encje Home Assistant używają własnego połączenia z Home Assistant.
+Reset usuwa wszystko, w tym aplikację panelu i jej ustawienia. Działa bez aplikacji firmy Meta, sprawnego ekranu i ADB. Ponowna konfiguracja wymaga zalogowania się w usłudze Meta, więc nie resetuj sprawnego urządzenia Portal.
 
-## Odzyskiwanie: reset fabryczny
+1. Odłącz zasilanie i **odłącz wszystkie kable USB łączące urządzenie z komputerem**.
+2. Przytrzymaj **oba przyciski głośności** i ponownie podłącz zasilanie. Trzymaj przyciski, aż Portal wyświetli informację o kasowaniu danych.
+3. Ponownie przejdź przez konfigurację urządzenia Meta, [włącz ADB](#enabling-adb) i [zainstaluj Panel Assistant](#installing-panel-assistant).
 
-Sprzętowy reset Portal działa bez aplikacji Meta, sprawnego ekranu i ADB:
+Jeśli komputer wykryje Portal jako urządzenie USB Qualcomm, reset się nie rozpoczął. Nic się nie zmieniło. Zacznij ponownie od kroku 1.
 
-1. Odłącz zasilanie i **każdy kabel USB prowadzący do komputera**.
-2. Przytrzymaj **oba przyciski głośności** i ponownie podłącz zasilanie, trzymając je, aż Portal pokaże kasowanie.
+<a id="specifications"></a>
 
-Reset usuwa wszystko, w tym aplikację panelu i jej ustawienia. Potem ponownie przejdź konfigurację Meta, [włącz ADB](#włączanie-adb) i [zainstaluj Panel Assistant](#instalacja-panel-assistant).
+## Dane techniczne
 
-:::caution
-**Z podłączonym kablem USB do komputera ta sama kombinacja nie resetuje Portal.** Uruchamia awaryjny tryb pobierania Qualcomm, widoczny na komputerze jako urządzenie USB Qualcomm. Tryb niczego nie zmienia. Odłącz zasilanie, aby go opuścić, odłącz USB i spróbuj ponownie.
-:::
+Sprzedawany również jako Meta Portal, Facebook Portal, Portal (2. generacja) i Portal 10". Android zgłasza model `Portal` i urządzenie `omni`.
 
-## Firmware
+|            |                                                                                                                |
+| ---------- | -------------------------------------------------------------------------------------------------------------- |
+| SoC        | Qualcomm **QCS605**, 8 rdzeni                                                                                  |
+| RAM        | Około **3 GB**                                                                                                 |
+| Pamięć     | 6,7 GB na aplikacje i dane, około 3,9 GB wolnego miejsca po konfiguracji. Brak gniazda karty pamięci           |
+| Ekran      | **1280×800** w orientacji poziomej, 10,1 cala                                                                  |
+| Android    | 10 (API 29), arm64-v8a                                                                                         |
+| Czujniki   | Akcelerometr i czujnik nachylenia, czujnik światła otoczenia z pomiarem barwy. **Brak czujnika zbliżeniowego** |
+| Kamera     | **13 MP**. Aplikacje mają dostęp do obrazu 1280×720                                                            |
+| Dźwięk     | Dwa mikrofony, jeden głośnik                                                                                   |
+| Prywatność | Suwak z trzema pozycjami: wszystko włączone, kamera zasłonięta, kamera zasłonięta i mikrofony wyłączone        |
+| Przyciski  | Tylko regulacja głośności. Brak przycisku zasilania                                                            |
+| Łączność   | Wi-Fi, Bluetooth z obsługą Bluetooth Low Energy                                                                |
+| Root       | Brak. Nie jest znany sposób odblokowania bootloadera                                                           |
 
-[Katalog firmware Portal 10" (2. generacja)](/pl/hardware/firmware/builds/meta-portal-10-gen2/) zawiera indeksowane kompilacje, oryginalne URL Meta i kopie Internet Archive.
+<a id="firmware"></a>
 
-## Źródło
+## Oprogramowanie układowe
 
-[Meta for Developers: konfiguracja Portal dla aplikacji Androida](https://developers.meta.com/horizon/documentation/android-apps/portal-setup/): procedura ADB i lista obsługiwanych modeli.
+[Katalog oprogramowania układowego](/pl/hardware/firmware/builds/meta-portal-10-gen2/) zawiera listę kompilacji i pliki do pobrania. Bootloader jest zablokowany, więc nie można wgrać obrazu systemu. Informacje o badaniach społeczności nad tym oprogramowaniem znajdziesz w sekcji [CVE-2026-43499](/pl/hardware/panels/meta/#cve-2026-43499-and-community-provisioning). Zespół Panel Assistant nie sprawdzał wyników tych badań.

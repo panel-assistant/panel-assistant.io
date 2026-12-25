@@ -5,48 +5,68 @@ vendor: Sonoff
 model: NSPanel Pro 120P
 soc: Rockchip RK3326-S
 android: '8.1'
-screen: 4,7 hüvelyk, 750 × 1334, álló vagy fekvő tájolás
+screen: 4,7 hüvelyk, 750 × 1334, álló tájolás, fekvő tájolás is elérhető
 support: Teljes
 root: 'userdebug, adb-jelszó nélkül. A háttérvilágítás kikapcsolásához su kell.'
 webview_ships_with: 'Chromium 129.0.6668.70 a 4.0.12 firmware-en. Más firmware-eken nem ismert.'
 webview_can_reach: 'Chromium 138. Külső telepítés nyitott userdebug firmware-en ellenőrizve. Ez az Android 8/9 által támogatott legmagasabb főverzió.'
-released: '2024-08 (becslés)'
+released: '2024-08 (est.)'
 evidence: [bench, open, firmware, documented, owners]
 sidebar:
   label: NSPanel Pro 120P
   order: 2
-sourceCommit: e0363f58e1f5d1e1ef290e2bc3b240e3a89b015c
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-A **120P** a [Sonoff NSPanel Pro](/hu/hardware/panels/sonoff/) sorozat magasabb változata, amely az európai 120 mm-es fali szerelődobozról kapta a nevét. Ezen az oldalon a modell saját műszaki adatai és a [86P](/hu/hardware/panels/sonoff/nspanel-pro-86p/) modelltől eltérő részletek szerepelnek. A többi témát, köztük a rootjog megszerzését, a WebView frissítését, a LED-et, az érzékelőket, a Zigbee-átjárót és a firmware sajátosságait a [család áttekintő oldala](/hu/hardware/panels/sonoff/) ismerteti. Az alábbi részek a megfelelő szakaszokra hivatkoznak.
+A **120P** a [Sonoff NSPanel Pro](/hu/hardware/panels/sonoff/) sorozat magasabb változata, amely az európai 120 mm-es fali szerelődobozról kapta a nevét. Teljes körű támogatást élvez.
+
+Az [NSPanel Pro oldala](/hu/hardware/panels/sonoff/) ismerteti a rootjog megszerzését, a WebView frissítését és a Zigbee-t. A két méret közötti választáshoz [hasonlítsd össze a négyzet alakú 86P-vel](/hu/hardware/panels/sonoff/#variants-86p-and-120p).
+
+<a id="turn-on-debugging"></a>
+
+## A hibakeresés bekapcsolása
+
+Ha a számítógépedről szeretnél alkalmazásokat telepíteni, kövesd az [NSPanel Pro adb-beállítási lépéseit](/hu/hardware/panels/sonoff/#gaining-adb-and-root-access). Először a hálózati csatlakozást próbáld meg. A telepített firmware-től függ, hogy elérhető-e a hálózati adb az 5555-ös TCP-porton.
+
+:::caution
+Egy 120P-n az USB-porton keresztüli tápellátás gyári frissítést indított el, amely törölte az alkalmazásokat és a beállításokat. Csak akkor használj USB-t, ha nincs hálózati hozzáférés, és készen állsz a panel újbóli beállítására. A port a készülékház belsejében található.
+:::
+
+<a id="specification"></a>
+
+## Műszaki adatok
+
+|            |                                                                                                                                                                                                      |
+| ---------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| SoC        | Rockchip **RK3326-S** (`ro.board.platform=rk3326`, az eszközfában `rockchip,px30`)                                                                                                                   |
+| CPU        | 4× **Cortex-A35**, legfeljebb **1,512 GHz** (üresjáratban 408 MHz)                                                                                                                                   |
+| GPU        | **Mali-G31**                                                                                                                                                                                         |
+| Kijelző    | **750×1334** képpontos, álló tájolás, **240 dpi** (felülbírálva 250), fekvő tájolás is elérhető. Kb. 1 cm-rel keskenyebb és hosszabb az [86P](/hu/hardware/panels/sonoff/nspanel-pro-86p/)-nél.      |
+| RAM        | **2 GB** (kb. 1960 MB használható)                                                                                                                                                                   |
+| Tárhely    | eMMC, a `/data` kb. 3,5 GB                                                                                                                                                                           |
+| Android    | 8.1 (API 27)                                                                                                                                                                                         |
+| ABI        | arm64-v8a                                                                                                                                                                                            |
+| Rádiók     | **Zigbee 3.0** (Silicon Labs EFR32-koordinátor, lásd a [Zigbee-átjárót](/hu/hardware/panels/sonoff/#zigbee-gateway)), Wi-Fi és Bluetooth. NFC, infravörös kapcsolat, Ethernet és mobilhálózat nincs. |
+| Hang       | Beépített **mikrofon** és **hangszóró**. A mikrofon működik a [hangasszisztenssel](/hu/manage/voice-assistant/).                                                                                     |
+| Megjelenés | 2024. augusztus 14. körül (becslés, [haade.fr](https://haade.fr/en/blog/special-discount-new-sonoff-nspanel-pro-120-on-itead-site))                                                                  |
+
+Teljesítményét tekintve az NSPanel Pro sorozat a teljes mértékben támogatott panelek között **a belépőszintet képviseli**. Nézd meg, [mire számíthatsz az irányítópult használatakor](/hu/hardware/panels/sonoff/#performance-expectations), valamint a [teljesítmény-összehasonlítást](/hu/hardware/#performance-comparison).
+
+<a id="check-which-model-you-have"></a>
+
+## A modell azonosítása
+
+Futtasd az `adb shell getprop ro.product.version` parancsot. A 120P-n a válasz `NSPanel120P_` előtaggal kezdődik. A `ro.product.model` és a `ro.product.device` értékét hagyd figyelmen kívül, mert az 86P is ugyanazt a `px30_evb` értéket adja vissza.
+
+<a id="firmware-differences"></a>
+
+## A firmware-verziók közötti különbségek
+
+- **Közelségérzékelés:** a 4.x firmware-rel az érzékelő csak azt jelzi, hogy valami közel vagy távol van. Lásd az [Érzékelők](/hu/hardware/panels/sonoff/#sensors-light-and-proximity-are-app-direct) szakaszt.
+- **Teljes ROM:** a [firmware-oldalon](/hu/hardware/firmware/nspanel-pro/) csak a **4.0.12** szerepel teljes ROM-ként. Az ott felsorolt többi kiadás részleges (diff) vagy kizárólag az alkalmazást érintő frissítés.
 
 <a id="also-sold-as"></a>
 
 ## Más elnevezések
 
-NSPanel Pro 120, NSPanel Pro 120P, NSPanel120P, NSPanel Pro Gen1, SN_3326S, nspanel-pro-ver120. Az NSPanel Pro Gen2, valamint a Tuya S6E és T6E alaplapok külön hardverek.
-
-|            |                                                                                                                                                                                                                    |
-| ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| SoC        | Rockchip **RK3326-S** (a 86P-vel azonos PX30/RK3326-család, `ro.board.platform=rk3326`, az eszközfában `rockchip,px30`)                                                                                            |
-| CPU        | 4× **Cortex-A35**, legfeljebb **1,512 GHz** (üresjáratban 408 MHz)                                                                                                                                                 |
-| GPU        | **Mali-G31** (eszközön ellenőrizve)                                                                                                                                                                                |
-| Kijelző    | **750×1334** képpontos, álló tájolás, **240 dpi** (felülbírálva 250), fekvő tájolás is elérhető. Kb. 1 cm-rel keskenyebb és hosszabb a 86P-nél.                                                                    |
-| RAM        | **2 GB** (kb. 1960 MB használható)                                                                                                                                                                                 |
-| Tárhely    | eMMC, a `/data` kb. 3,5 GB                                                                                                                                                                                         |
-| Android    | 8.1 (API 27)                                                                                                                                                                                                       |
-| ABI        | arm64-v8a                                                                                                                                                                                                          |
-| Rádiók     | **Zigbee 3.0** (Silicon Labs EFR32-koordinátor, lásd a [család áttekintő oldalát](/hu/hardware/panels/sonoff/#zigbee-gateway)), Wi-Fi és Bluetooth. NFC, infravörös kapcsolat, Ethernet és mobilhálózat nincs.     |
-| Megjelenés | Kb. 2024. augusztus (becslés). A Sonoff webhelyén 2024. augusztus 14. körül indult az értékesítés. [haade.fr, 2024. augusztus](https://haade.fr/en/blog/special-discount-new-sonoff-nspanel-pro-120-on-itead-site) |
-
-A `ro.product.model` és a `ro.product.device` egyaránt a `px30_evb` nevet adja vissza. Ez egy közös Rockchip-alaplapnév, amely alapján a 120P és a 86P nem különböztethető meg megbízhatóan. A `ro.product.version` a 120P-re jellemző `NSPanel120P_x.y.z` alakot adja vissza (OTA-csatorna: `nspanel-pro-ver120`, teljes ROM: `SN_3326S_750X1334_…`). Az OTA-formátum egyébként egyezik a 86P-ével. Lásd a [firmware-oldalt](/hu/hardware/firmware/nspanel-pro/). A 120P közelségmérése **bináris maradt a 4.x ágon** (a 86P-n a 4.0.12 visszaállította a többértékű mérést, a modellek kernelei eltérnek). Lásd az [érzékelőkről szóló szakaszt](/hu/hardware/panels/sonoff/#sensors-light-and-proximity-are-app-direct). Működő 120P-n, `NSPanel120P_3.7.1` firmware-rel ellenőrizve: `wm size` 750×1334, sűrűség 240, `ro.board.platform=rk3326`.
-
-:::note
-Az energiahatékonyságra tervezett Cortex-A35 mag azonos órajelen számottevően kisebb teljesítményű, mint az A55 (TPA10) vagy az A72 (WF1589T). A 2 GB RAM-mal az NSPanel Pro a teljes mértékben támogatott panelek között **a belépőszintet képviseli**. Lásd a [teljesítmény-összehasonlítást](/hu/hardware/#performance-comparison).
-:::
-
-<a id="initial-debugging-access"></a>
-
-## A hibakeresési hozzáférés első beállítása
-
-A számítógép nélküli, 5555-ös TCP-porton működő hálózati ADB elérhetősége a telepített firmware-től függ. Általánosan használható kapcsoló nem ismert. Kövesd [az NSPanel Pro kezdeti ADB-lépéseit](/hu/hardware/panels/sonoff/#gaining-adb-and-root-access), hálózati hozzáférés hiányában a firmware-hez tartozó USB-s eljárást is. A későbbi rootlépésekhez már működő hibakeresési kapcsolat kell.
+NSPanel Pro 120, NSPanel Pro 120P, NSPanel120P, NSPanel Pro Gen1, SN_3326S, nspanel-pro-ver120. Az 86P-t is árulják Gen1 néven. Az [NSPanel Pro Gen2](/hu/hardware/panels/sonoff/nspanel-pro-gen2-86/), valamint a Tuya S6E és T6E alaplapok külön hardverek.

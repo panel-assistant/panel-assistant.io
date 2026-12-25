@@ -21,26 +21,61 @@ sold_as:
     name: T6E
     note: 4-tommers Android-variant
 evidence: [documented]
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-Android-varianten av T6E er et 4-tommers panel for innfelt veggmontering med 480 × 480 piksler. Smatek oppgir Rockchip PX30, Android 8.1, 1 GB RAM, 8 GB lagringsplass, Wi-Fi på 2,4 GHz, BLE og en Tuya Zigbee-gateway. [Smatek S6E](/nb/hardware/panels/smatek/s6e/) har en beslektet utforming og to kablede releer. [Tuyas panelsammenligning](https://pages.tuya.com/iot/Touch-Control-Panel), [Smateks produktside for T6E](https://smatek.com/product/4-inch-smart-control-panel-t6e/).
+Sjekk at det står **Rockchip PX30** og **Android 8.1** i produktoppføringen før du kjøper. Panel Assistant er ennå ikke verifisert på noen T6E.
 
-:::caution[Se opp for RK3308-paneler med Linux (`TPP01-Z`)]
-Under samme salgsoppføring kan du finne 4-tommers Tuya-paneler som ser like ut, men har Rockchip RK3308 (256 MB RAM, 256 MB SPI NAND, Linux 5.10). De er ofte merket `TPP01-Z` eller Smatek `P6EL` Linux. De kan ikke kjøre Android-apper eller Panel Assistant. Bare Rockchip PX30-enhetene med Android 8.1 (`T6E`, `S6E` og Sznaner `86M`, `FX` og `F7`, med 1–2 GB RAM og 8 GB eMMC) er kompatible.
-:::
+Noen 4-tommers Tuya-paneler ser helt like ut, men kjører Linux og kan ikke kjøre Panel Assistant. Forhandlere selger begge variantene under samme produktoppføring. Linux-variantene er vanligvis merket `TPP01-Z` eller Smatek `P6EL` og har Rockchip RK3308 og 256 MB RAM.
+
+<a id="hardware"></a>
+
+## Maskinvare
+
+Smatek oppgir følgende komponenter. Andre merker kan avvike.
+
+- 4-tommers skjerm med 480 × 480 piksler for innfelt veggmontering
+- 1 GB RAM og 8 GB lagringsplass
+- Wi-Fi på 2,4 GHz, Bluetooth Low Energy (BLE) og en Tuya Zigbee-gateway
+- To **mikrofoner** og en **høyttaler** på 1 W. Talefunksjonen er ikke testet
+
+Kilder: [Smatek](https://smatek.com/product/4-inch-smart-control-panel-t6e/), [Tuya](https://pages.tuya.com/iot/Touch-Control-Panel).
 
 <a id="also-sold-as"></a>
 
 ## Selges også som
 
-- Zemismart viser et 4-tommers T6E for EU i Tuya- og Alexa-utgaver. [Zemismarts produktoppføring for T6E](https://www.zemismart.com/products/t6e).
-- Bruksanvisningen for én Avatto T6E oppgir PX30 og Android 8.1. Avatto bruker også T6E om en variant med Linux og RK3308B-S, som heter Smart Control Panel S. Sjekk operativsystemet og prosessoren i den aktuelle produktoppføringen. [Bruksanvisning for T6E med Android (PDF)](https://www.a2t.ro/source/Manual_de_utilizare_T6E_Panel.pdf), [produktside for T6E med Linux](https://avattoeg.com/product/smart-control-panel-s/).
-- En forhandler har en produktoppføring for et 4-tommers MOES-panel med Android under navnet T6E. [Forhandlerens produktoppføring for MOES T6E](https://expert-smart1.odoo.com/shop/tuya-4-inch-moes-4-inch-smart-screen-thermostat-control-panel-25548).
+- [Zemismart](https://www.zemismart.com/products/t6e): 4-tommers EU-panel i Tuya- eller Alexa-utgave.
+- Avatto: Én T6E-variant har [PX30 og Android 8.1](https://www.a2t.ro/source/Manual_de_utilizare_T6E_Panel.pdf). En annen T6E-variant, [Smart Control Panel S](https://avattoeg.com/product/smart-control-panel-s/), kjører Linux på en RK3308B-S.
+- MOES: 4-tommers T6E med Android ifølge [en forhandlers produktoppføring](https://expert-smart1.odoo.com/shop/tuya-4-inch-moes-4-inch-smart-screen-thermostat-control-panel-25548).
 
 <a id="panel-assistant-profile"></a>
 
 ## Profil i Panel Assistant
 
-I dagens utgivelser kan en T6E eller S6E få Sonoff-navnet og innstillingene for Sonoff NSPanel Pro fordi profilvalget bare ser etter felles Android-identifikatorer. Det skjer hvis modell- eller enhetsnavnet inneholder `px30` eller `rk3326`, eller produktversjonen begynner med `s6_android_`. Sonoff-profilen forventer Sonoffs Zigbee-gatewaymappe og at det innebygde navigasjonsfeltet er skjult. Den kjenner igjen eWeLink-startappen og har ingen relétilordning for S6E. I Panel Assistant 1.1 dekkes panelene av de egne eksperimentelle profilene `smatek-t6e-s6e` (Smatek T6E/S6E) og `sznaner-px30` (Sznaner 86M 4 tommer, FX 6,8 tommer og F7 7 tommer). De skiller enhetene med `px30_evb` under kjøring og er ennå ikke verifisert på fysisk maskinvare. [Rapport om flashet avbildning på et mulig S6E-kort](https://github.com/seaky/nspanel_pro_tools_apk/issues/196#issuecomment-2614483736), [diskusjon blant T6E-eiere](https://github.com/seaky/nspanel_pro_tools_apk/discussions/201).
+Bruk Panel Assistant 1.1 eller nyere. Appen kjenner igjen disse panelene og bruker én av to eksperimentelle profiler som ennå ikke er verifisert på fysiske paneler:
 
-Analyse av fastvaren for begge familiene tyder på Android 8.1 (API 27, `arm64-v8a` + `armeabi-v7a`) med kun `com.android.webview` (høyst Chromium 138) og `ISRG Root X1`, uten `ISRG Root X2`. Nyere Home Assistant-dashbord på API 27-paneler krever en oppgradert `com.android.webview` (opp til Chromium 138) eller den innebygde visningen, samt en sertifikatkjede til X1 ved HTTPS. S6E-fastvaren og eierrapporter beskriver en Zigbee-radio på `/dev/ttyS5` (tjenestene i `/oem/ember-host/bin/*` og `ty_launcher` må stanses), en valgfri CHT8305-klimasensor på `twi.1` og valgfrie relélinjer på `gpio114` og `gpio115`. Sznaner-avbildningene for `86M`/`FX`/`F7` eksponerer `/proc/vendor/relay_{first..forth}` og Zigbee på `/dev/ttyS3`. Installasjon av Panel Assistant og styring av releer og radio på disse variantene er foreløpig ikke verifisert på fysisk maskinvare. [Rapport om Zigbee-serieporten](https://github.com/seaky/nspanel_pro_tools_apk/discussions/147), [rapport om gatewaymappen](https://github.com/seaky/nspanel_pro_tools_apk/discussions/164#discussioncomment-11735301), [rapport om S6E-releene](https://github.com/seaky/nspanel_pro_tools_apk/issues/95), [sammenligning av T6E-fastvare](https://github.com/seaky/nspanel_pro_tools_apk/issues/102#issuecomment-2654668918).
+- `smatek-t6e-s6e`: Smatek T6E og den beslektede modellen [S6E](/nb/hardware/panels/smatek/s6e/)
+- `sznaner-px30`: Sznaner 86M på 4 tommer, FX på 6,8 tommer og F7 på 7 tommer
+
+Profilene styrer ikke releene eller Zigbee-radioen.
+
+**Feil profil:** Versjoner før 1.1 kan gi en T6E eller S6E navnet og innstillingene til Sonoff NSPanel Pro. Det skjer fortsatt i versjon 1.1 hvis produktversjonen begynner med `s6_android_` eller eWeLink-programvare er installert. Rapporter: [panel med byttet fastvare, muligens en S6E](https://github.com/seaky/nspanel_pro_tools_apk/issues/196#issuecomment-2614483736), [T6E-eier](https://github.com/seaky/nspanel_pro_tools_apk/discussions/201).
+
+**WebView:** Dagens Home Assistant-dashbord krever en nyere versjon av `com.android.webview` enn den panelet leveres med. Den nyeste versjonen panelet støtter, er Chromium 138. Det er ikke bekreftet at [oppdateringen](/nb/hardware/guides/update-the-webview/) fungerer på dette panelet.
+
+**HTTPS:** Et Let's Encrypt-sertifikat må ha en sertifikatkjede som ender i `ISRG Root X1`, fordi fastvaren mangler `ISRG Root X2`. [Rett en sertifikatfeil](/nb/manage/troubleshooting/#https-and-lets-encrypt-certificate-errors).
+
+<a id="reported-wiring"></a>
+
+## Rapporterte tilkoblinger
+
+| Komponent    | S6E                               | Sznaner 86M, FX og F7               |
+| ------------ | --------------------------------- | ----------------------------------- |
+| Zigbee-radio | `/dev/ttyS5`                      | `/dev/ttyS3`                        |
+| Releer       | `gpio114` og `gpio115` (valgfrie) | `/proc/vendor/relay_{first..forth}` |
+| Klimasensor  | CHT8305 på `twi.1` (valgfri)      | Ikke registrert                     |
+
+På S6E må `/oem/ember-host/bin/*` og `ty_launcher` stoppes før annen programvare kan bruke Zigbee-radioen.
+
+Fra fastvareanalyse og eierrapporter: [Zigbee-serieporten](https://github.com/seaky/nspanel_pro_tools_apk/discussions/147), [gatewaymappen](https://github.com/seaky/nspanel_pro_tools_apk/discussions/164#discussioncomment-11735301), [S6E-releene](https://github.com/seaky/nspanel_pro_tools_apk/issues/95), [sammenligning av T6E-fastvare](https://github.com/seaky/nspanel_pro_tools_apk/issues/102#issuecomment-2654668918).

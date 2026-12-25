@@ -4,16 +4,25 @@ description: Hardwaredaten und Herstellerinformationen zur App-Installation für
 vendor: Akubela
 model: HyPanel Supreme
 android: '12'
-screen: 12.35 in, 2560 × 1600
-support: Untested
+screen: 12,35 Zoll, 2560 × 1600
+support: Nicht getestet
 sold_as:
   - brand: Akubela
     name: PHX1
     note: Modellreihe HyPanel Supreme
 evidence: [documented]
-sourceCommit: 0551cf94ff4c6a2a0712df07f29e36e00e5f7601
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-Das HyPanel Supreme (PHX1) läuft mit Android 12. Akubela nennt für das PHX1-ST einen 12,35-Zoll-Touchscreen mit 2560 × 1600 Pixeln, eine 5-MP-Kamera mit Sichtschutzblende, Ethernet, RS485 und sechs Ausgänge mit potenzialfreien Kontakten. [Produktseite des Akubela HyPanel Supreme](https://www.akubela.com/products/hypanel-supreme), [technische Daten](https://www.akubela.com/parameter?id=phx1-param).
+Panel Assistant wurde auf diesem Panel noch nicht getestet. Akubela beschreibt in seiner Anleitung, wie du über das Webportal des Panels [andere Apps (APK-Dateien) installierst](https://knowledge.akuvox.com/docs/install-third-party-app-on-akubela-panels). Dafür ist die Firmwareversion 1001.1.31.37 oder höher erforderlich.
 
-Akubela dokumentiert die Installation von Drittanbieter-APKs über das Webportal des Panels ab Firmwareversion 1001.1.31.37. Die Installation und Integration von Panel Assistant sind weiterhin nicht verifiziert. [Anleitung von Akubela zur APK-Installation](https://knowledge.akuvox.com/docs/install-third-party-app-on-akubela-panels).
+Das Panel läuft mit Android 12. Akubela nennt für das PHX1-ST folgende Ausstattung:
+
+- 12,35-Zoll-Touchscreen mit 2560 × 1600 Pixeln
+- 5-MP-Kamera mit Sichtschutzblende
+- Zwei **Mikrofone** und zwei **Lautsprecher**. Die Sprachfunktion wurde noch nicht getestet
+- Ethernet, RS485 und sechs Ausgänge mit potenzialfreien Kontakten
+
+Angaben zu Abmessungen, Montage, Stromversorgung und Belastbarkeit der Ausgänge findest du im [Datenblatt (PDF)](https://shop.cie-group.com/files/HyPanel-Supreme-PHX1-ST.pdf).
+
+Weitere Quellen: [Produktseite](https://www.akubela.com/products/hypanel-supreme), [technische Daten](https://www.akubela.com/parameter?id=phx1-param).

@@ -16,45 +16,48 @@ sold_as:
 evidence: [owners]
 sidebar:
   label: SMT97T
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-:::note
-Den här sidan och panelappens profil `zx-smt97` bygger på [en ägares hårdvarurapport](https://github.com/panel-assistant/ha-integration/issues/37). Profilen ingår från panelappens version 1.0.5. Relästödet bygger på ägarens beskrivning av tillverkarens relägränssnitt och har ännu inte bekräftats på en enhet som kör Panel Assistant.
-:::
+Fråga leverantören hur du aktiverar USB-felsökning för just din firmware. Be leverantören bekräfta att panelen har en USB-port för data. En laddningsport kan sakna stöd för dataöverföring.
 
-SMT97T är en väggpanel på 9,7 tum med Android 13 från **Electron** (ELC). Den rapporterar exakt samma modell- och enhetsnamn, `rk3566_t`, som [SMT156](/sv/hardware/panels/electron/smt156/). Panelappen skiljer dem därför åt med firmwarens byggsträng, `ro.build.display.id`, som börjar med `ZX-SMT97`.
+Om USB-felsökning är tillgänglig använder du [USB-installationsprogrammet](/sv/install/install-over-usb/) med en dator och en USB-datakabel.
+
+Den här panelen kräver version 1.0.5 eller senare av panelappen, som då fick stöd för profilen `zx-smt97`.
+
+Uppgifterna om panelen på 9,7 tum från **Electron** (ELC) kommer från [en ägares hårdvarurapport](https://github.com/panel-assistant/ha-integration/issues/37).
 
 <a id="initial-debugging-access"></a>
 
-## Felsökningsåtkomst första gången
+## Åtkomst till felsökning första gången
 
-**Nätverks-ADB på TCP-port 5555 utan dator har inte fastställts.** Ägarrapporten visar inte hur felsökning aktiveras första gången på en ny panel.
-
-**Det är inte heller fastställt hur USB-felsökning aktiveras första gången.** Be leverantören om felsökningsinstruktioner för just din firmware och en bekräftelse på att det finns en USB-port för data. Om panelen har USB-felsökning använder du [USB-installationsprogrammet](/sv/install/install-over-usb/).
-
-En fungerande ADB-anslutning krävs för att kontrollera rootåtkomst. Rootåtkomst och åtkomst till felsökning första gången är två olika frågor.
+- **Nätverks-ADB på TCP-port 5555 utan dator:** Inte fastställt. Ingen metod är känd ännu.
+- **Aktivering av USB-felsökning första gången:** Inte fastställt. Fråga leverantören.
+- **Root:** Inte fastställt. En fungerande ADB-anslutning krävs för att kontrollera rootåtkomst.
 
 <a id="what-the-owner-reported"></a>
 
 ## Uppgifter från ägaren
 
-|                         |                                                                                                                                             |
-| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
-| Profilens identifiering | Modell och enhet `rk3566_t`, firmware `ZX-SMT97-R128V1.2A-GG-9.7-J4.62-20250106`                                                            |
-| SoC                     | Rockchip rk3566                                                                                                                             |
-| Android                 | 13 (API 33), `userdebug`-version, SELinux i tillåtande läge                                                                                 |
-| Kontrollpanel           | Fungerar i stående läge, även med ett kort som visar kamerans liveström                                                                     |
-| Ljusstyrka och viloläge | Fungerar från Home Assistant. Den fysiska strömknappen rapporteras ännu inte till Home Assistant                                            |
-| RGB-lysdiod             | Fungerar, även med färg och effekter                                                                                                        |
-| Ljussensor              | Rapporterar bara värden i grova steg                                                                                                        |
-| Närhet                  | Inga mätvärden. Panelen vaknar inte av en handrörelse                                                                                       |
-| Högtalare och mikrofon  | Fungerar, inklusive väckningsordet som känns igen på enheten                                                                                |
-| Reläer                  | **Två**, GPIO 4 och 5 på tillverkarens enhet `/dev/gpio_control`, som kan användas av en vanlig app. Panelappen styr dem från version 1.0.5 |
+|                         |                                                                                  |
+| ----------------------- | -------------------------------------------------------------------------------- |
+| Profilens fingeravtryck | Modell och enhet `rk3566_t`, firmware `ZX-SMT97-R128V1.2A-GG-9.7-J4.62-20250106` |
+| SoC                     | Rockchip rk3566                                                                  |
+| Android                 | 13 (API 33), `userdebug`-version, SELinux i tillåtande läge                      |
+| Kontrollpanel           | Fungerar i stående läge, även med ett kort som visar kamerans liveström          |
+| Ljusstyrka och viloläge | Fungerar från Home Assistant. Strömknappen rapporteras ännu inte dit             |
+| RGB-lysdiod             | Fungerar, även med färg och effekter                                             |
+| Ljussensor              | Rapporterar bara värden i grova steg                                             |
+| Närhet                  | Inga mätvärden. Panelen vaknar inte av en handrörelse                            |
+| Högtalare och mikrofon  | Fungerar, inklusive väckningsordet som känns igen på enheten                     |
+| Reläer                  | **Två**, GPIO 4 (relä 1) och GPIO 5 (relä 2) på `/dev/gpio_control`              |
+
+[SMT156](/sv/hardware/panels/electron/smt156/) rapporterar samma modell- och enhetsnamn. På SMT97T börjar firmwarens namn (`ro.build.display.id`) med `ZX-SMT97`.
 
 <a id="relays"></a>
 
 ## Reläer
 
-Reläerna exponeras inte som en sysfs-klass, till skillnad från dem på [NSPanel Pro Gen2](/sv/hardware/panels/sonoff/nspanel-pro-gen2-86/). Tillverkarens reläapp växlar reläerna med ett ioctl-anrop till `/dev/gpio_control` och skickar GPIO-numret som argument. Relä 1 använder GPIO 4 och relä 2 använder GPIO 5. Alla användare har läs- och skrivåtkomst till enhetsnoden, så panelappen styr den med egen nativ kod, utan root eller hjälpprogram. Reläerna visas bara i Home Assistant när enhetsnoden finns, och SMT97-profilen kan inte väljas på annan hårdvara.
+Från version 1.0.5 kan panelappen växla båda reläerna utan root eller hjälpprogram. Ingen har ännu bekräftat detta på en SMT97T som kör Panel Assistant. Reläerna visas bara i Home Assistant när tillverkarens relägränssnitt `/dev/gpio_control` finns.
 
-Om du har en SMT97T får du gärna skicka en [felrapport eller supportrapport](https://github.com/panel-assistant/android/issues/new/choose). Det är särskilt värdefullt att få bekräftat att båda reläerna kan växlas och rapporterar sitt tillstånd.
+[Berätta gärna för oss](https://github.com/panel-assistant/android/issues/new/choose) om båda reläerna växlar och rapporterar sitt tillstånd.

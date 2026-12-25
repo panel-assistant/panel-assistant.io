@@ -11,8 +11,16 @@ sold_as:
     name: PH81
     note: HyPanel Ultra 系列
 evidence: [documented]
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-HyPanel Ultra（PH81）搭載 Android 12，配有 10.36 吋觸控螢幕，解析度為 2000 × 1200。PH81-ST 和 PH81-PoE-ST 都具備乙太網路及 RS485。PoE 版本支援乙太網路供電，並提供 2 個乾接點輸出。PH81-ST 提供 6 個乾接點輸出。[Akubela HyPanel Ultra 產品頁面](https://www.akubela.com/products/hypanel-ultra)、[規格](https://www.akubela.com/parameter?id=ph81-param)。
+尚未確認 Panel Assistant 能否在 HyPanel Ultra（PH81）上安裝或正常運作。
 
-Akubela 的文件指出，韌體 281.1.31.18 或更新版本可透過面板的網頁入口安裝第三方 APK。Panel Assistant 的安裝與整合仍未驗證。[Akubela APK 安裝指南](https://knowledge.akuvox.com/docs/install-third-party-app-on-akubela-panels)。
+Akubela 的[第三方 Android 應用程式（APK 檔案）安裝指南](https://knowledge.akuvox.com/docs/install-third-party-app-on-akubela-panels)說明如何透過面板的網頁入口安裝應用程式。韌體須為 281.1.31.18 或更新版本。
+
+此面板搭載 Android 12，配有 10.36 吋、解析度為 2000 × 1200 的觸控螢幕，並具備乙太網路及 RS485。
+
+- **PH81-ST：** 提供 6 個乾接點輸出。
+- **PH81-PoE-ST：** 提供 2 個乾接點輸出，可透過乙太網路線供電。
+
+資料來源：[產品頁面](https://www.akubela.com/products/hypanel-ultra)、[規格](https://www.akubela.com/parameter?id=ph81-param)。

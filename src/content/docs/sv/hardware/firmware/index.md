@@ -1,47 +1,39 @@
 ---
 title: Fast programvara
-description: Bläddra bland indexerade versioner av fast programvara för Sonoff, Shelly och Meta Portal efter modell och version, med registrerad tillgänglighet och arkivlänkar.
+description: Hitta fast programvara för Sonoff, Shelly och Meta Portal efter modell och version. Se uppgifter om tillgänglighet och länkar till arkiverade kopior.
 sidebar:
   label: Översikt
   order: 0
-sourceCommit: d065bdd77558dea8c6c28cb09dddd98e83118cf7
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-Tillverkare av väggpaneler publicerar nästan ingen information om sin fasta programvara. Nedladdningsadresser listas inte offentligt, ändras utan förvarning och försvinner när en nyare version släpps. Versionsanteckningar saknas ofta. Indexet över fast programvara registrerar det som har hittats, så att en känd version fortfarande kan hittas, verifieras och, om den har arkiverats, hämtas efter att tillverkaren har tagit bort den.
+[Hitta fast programvara efter modell och version](/sv/hardware/firmware/builds/). Om tillverkarens länk inte längre fungerar använder du den arkiverade kopian om en sådan finns angiven. Läs [Säkerhetskopiera och återställ fast programvara](/sv/hardware/guides/firmware-backup-and-restore/) innan du ändrar den fasta programvaran på någon panel.
 
-Vill du bidra till stöd för en panel som ännu inte stöds kan du följa [guiden för att skicka in en firmwaredump](/sv/hardware/firmware/submit/) för att samla in en ADB-dump utan att skriva till panelen och dela den med personliga identifierare borttagna enligt guiden.
+:::danger[Shelly Wall Display – behåll firmware 2.8.5 eller äldre]
+**Uppgradera inte X2i, XL, X1i, U1 eller D1 till firmware 2.8.6 eller 2.8.7 ännu.** I båda versionerna ersätter Shellys egen startskärm den du valt varje gång Shellys startskärm körs eller startappen ändras. Du kan inte ångra någon av uppgraderingarna via Shellys inställningsmeny eftersom alternativet **Avinstallera alla uppdateringar** togs bort i version 2.8.6.
 
-<a id="what-the-index-records"></a>
-
-## Vad indexet registrerar
-
-Indexet registrerar modell, version, nedladdningsadress och storlek för varje fil med fast programvara, samt tillgänglighetskontroller och Wayback-kopior där sådana har registrerats. [Bläddra bland alla indexerade versioner efter modell och version](/sv/hardware/firmware/builds/). [Källdatafilerna](https://github.com/panel-assistant/panel-assistant.io/tree/main/tools/firmware-index) kombinerar katalogdata från Sonoff och Shelly med manuellt kontrollerade paketmetadata för Meta Portal. Den dagliga URL-övervakningen ger tillgänglighetshistorik för Sonoff och Shelly.
-
-:::note
-Indexet listar bara versioner som har hittats. Att en post saknas avgör inte om tillverkaren har släppt den versionen.
+Den ursprungliga Wall Display och X2 (Gen 1, `WallDisplay`) har inte det här problemet med startskärmen. Se [firmwarevarningen för Shelly](/sv/hardware/panels/shelly/#current-firmware-and-compatibility).
 :::
 
 <a id="firmware-by-vendor"></a>
 
 ## Fast programvara per tillverkare
 
-:::danger[Shelly Wall Display – behåll firmware 2.8.5 eller äldre]
-**Uppgradera inte moderna Shelly Wall Display-modeller (X2i, XL, X1i, U1 eller D1) till firmware 2.8.6 eller 2.8.7 förrän kompatibiliteten har verifierats.** På WallDisplayV2-modeller tar firmware 2.8.6 bort kontrollen som gjorde det möjligt att undanta enskilda modeller från enhetsägarens låsning av startappen och lägger till en bevakare för `ACTION_PREFERRED_ACTIVITY_CHANGED` som ovillkorligen återställer Shellys Stargate som beständig föredragen HOME-app varje gång Stargates huvudaktivitet körs eller HOME-appen ändras (Gen 1 `WallDisplay` kompilerar en verkningslös `DeviceAdminBridge`-stubb och utelämnar `ShellyDeviceAdminReceiver` och `PreferredActivityReceiver`, så den tillämpar inte denna HOME-låsning). Firmware 2.8.6 tar också bort **Uninstall all updates**. Firmware 2.8.7 behåller samma låsning. Se [firmwarevarningen för Shelly Wall Display](/sv/hardware/panels/shelly/#current-firmware-and-compatibility).
-:::
+- **Sonoff NSPanel Pro:** [nedladdningsadresser, uppdateringsväg och steg för flashning](/sv/hardware/firmware/nspanel-pro/). Versionsindexet listar 86P och 120P separat.
+- **Shelly Wall Display:** [välj och installera en version](/sv/hardware/panels/shelly/#firmware-ota-mechanism). Versionsindexet visar vilka uppdateringsfiler varje dokumenterad modell använder.
+- **Meta Portal:** [versioner för varje modell](/sv/hardware/panels/meta/#firmware), med arkiverade nedladdningar från tillverkaren.
+- **Smatek S9E:** [de två versioner från tillverkaren som vi har analyserat](/sv/hardware/panels/smatek/s9e/#firmware-versions). De ursprungliga nedladdningslänkarna fungerar inte längre.
 
-- [Sonoff NSPanel Pro](/sv/hardware/firmware/nspanel-pro/): URL-mönstret för CoolKit CDN, hur en adress verifieras, uppdateringsvägen och den flashningsprocedur som har verifierats på hårdvaran. Dess [86P- och 120P-versioner](/sv/hardware/firmware/builds/) listas separat.
-- Shelly Wall Display: OTA-spåren, uppdateringsadresserna och filformatet beskrivs på [sidan för Shelly Wall Display-familjen](/sv/hardware/panels/shelly/#firmware-ota-mechanism). [Versionsindexet](/sv/hardware/firmware/builds/) kopplar gemensamma OTA-spår till varje dokumenterad modell.
-- [Meta Portal](/sv/hardware/panels/meta/): [versionsindexet](/sv/hardware/firmware/builds/) listar manuellt kontrollerade paketmetadata och länkar till arkiverade nedladdningar från tillverkaren.
-- Smatek S9E: de två analyserade originalavbildningarna och skillnaderna mellan dem finns på sidan [Smatek S9E](/sv/hardware/panels/smatek/s9e/#firmware-versions).
+Om din panel ännu inte finns med kan du [skicka oss en kopia av den fasta programvaran](/sv/hardware/firmware/submit/) för att hjälpa oss att lägga till stöd för den.
 
-Läs [Säkerhetskopiera och återställ fast programvara](/sv/hardware/guides/firmware-backup-and-restore/) innan du ändrar den fasta programvaran på någon panel.
+Indexet listar bara versioner som har hittats, så en version som saknas kan ändå finnas. Att en version finns med betyder inte att vi har bedömt den.
 
 <a id="firmware-updates-and-capabilities"></a>
 
-## Uppdateringar och funktioner
+## Uppdateringar av fast programvara och funktioner
 
-Panel Assistants bedömningar av nya panelfamiljer och tillverkarnas nya versioner av fast programvara tar hänsyn både till säkerhetskorrigeringar och användbar åtkomst för ägaren, däribland möjliga [vägar via CVE-2026-43499](/sv/hardware/guides/root-access/#potential-routes-on-other-firmware). Att en nedladdning är indexerad är inget bevis för att versionen har bedömts.
+En uppdatering kan åtgärda en säkerhetsbrist och samtidigt blockera åtkomst som funktioner i Panel Assistant behöver. Kontrollera din exakta modell och version på [panelens sida](/sv/hardware/#panels) innan du uppdaterar. Om du skjuter upp en uppdatering går du också miste om säkerhetskorrigeringarna. Väg dem därför mot den åtkomst du skulle förlora.
 
-När en uppdatering har verifierats stänga åtkomst som ger användbara funktioner i Panel Assistant, bör modellens vägledning ange exakt vilka versioner som fungerar respektive påverkas, vilken funktion som går förlorad, säkerhetskonsekvensen av att behålla den äldre versionen och vilken återställningsväg som finns. Då kan det vara motiverat att rekommendera att just den uppdateringen skjuts upp, om funktionens nytta väger upp säkerhetsavvägningen för den aktuella installationen. Detta är ingen rekommendation att behålla all sårbar fast programvara eller att nedgradera en panel.
+Ett råd att skjuta upp en viss uppdatering är ingen rekommendation att nedgradera eller att behålla alla äldre versioner av den fasta programvaran.
 
-Kontrollera din exakta modell och version mot den vägledningen innan du bestämmer dig. En korrigering i Linux uppströms bevisar inte att tillverkaren har levererat den; ett oförändrat versionsnummer för kärnan bevisar inte att den saknas. Utan verifierade belägg för den specifika versionen ska både bevarade funktioner och sårbarhetsstatus betraktas som okända.
+Om din version inte finns med på panelens sida ska du utgå från att det är oklart både vilken åtkomst du förlorar och om säkerhetsbristen har åtgärdats. [Enbart kärnans versionsnummer](/sv/hardware/guides/root-access/#potential-routes-on-other-firmware) visar inte om en brist har åtgärdats.

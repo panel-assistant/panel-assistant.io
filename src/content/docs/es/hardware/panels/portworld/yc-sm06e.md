@@ -5,12 +5,18 @@ vendor: Portworld
 model: YC-SM06E
 soc: Rockchip PX30
 android: '8'
-screen: 4 in, 480 × 480
-support: Untested
+screen: 4 pulgadas, 480 × 480
+support: Sin probar
 evidence: [documented]
-sourceCommit: 0551cf94ff4c6a2a0712df07f29e36e00e5f7601
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-La ficha de Wiren Board indica que el YC-SM06E lleva un Rockchip PX30, 2 GB de RAM, 8 GB de eMMC, Android 8, una pantalla táctil de 480 × 480, Ethernet con PoE, Wi-Fi, Bluetooth, RS485 y un relé. La ficha marca el modelo como descatalogado e indica que su sustituto es el YC-SM41P. [Ficha del YC-SM06E de Wiren Board](https://wirenboard.com/en/contents/product/YC-SM06E/).
+No se ha confirmado que Panel Assistant se pueda instalar en este panel ni que pueda controlar su relé. La función de voz no se ha probado. Antes de intentarlo, consulta [qué necesita un panel](/es/install/supported-panels/#what-a-panel-needs).
 
-Un propietario señala que su panel lleva Android 8.1. La instalación de Panel Assistant y el control del relé siguen sin verificarse. [Conversación con un propietario](https://github.com/seaky/nspanel_pro_tools_apk/discussions/242).
+[La ficha de Wiren Board](https://wirenboard.com/en/contents/product/YC-SM06E/) indica que el modelo está descatalogado, señala que su sustituto es el YC-SM41P y detalla las siguientes especificaciones:
+
+- Rockchip PX30, 2 GB de RAM y 8 GB de almacenamiento
+- Android 8; [un propietario señala que su panel lleva Android 8.1](https://github.com/seaky/nspanel_pro_tools_apk/discussions/242)
+- Pantalla táctil de 480 × 480
+- Ethernet con PoE (alimentación a través del cable de red), Wi-Fi, Bluetooth y RS485
+- Un relé, un **micrófono** y un **altavoz**

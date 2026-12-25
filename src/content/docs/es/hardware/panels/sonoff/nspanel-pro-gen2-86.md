@@ -18,9 +18,9 @@ ownerReports:
     observed: '2026-11-30'
     model:
       manufacturer: Sonoff
-      name: NSPanel Pro Gen2 86 (dos relés)
+      name: NSPanel Pro Gen2 86 (dual relay)
     firmware:
-      build: ns_relay_4.6.0 y ns_relay_4.7.0 (dos unidades), producto PX30_Android11, userdebug
+      build: ns_relay_4.6.0 and ns_relay_4.7.0 (two units), product PX30_Android11, userdebug
       android: '11'
     software:
       appVersion: 1.0.6
@@ -43,61 +43,63 @@ ownerReports:
 sidebar:
   label: NSPanel Pro Gen2 86
   order: 3
-sourceCommit: e0363f58e1f5d1e1ef290e2bc3b240e3a89b015c
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-:::note
-**Se vende como un producto nuevo y usa la misma plataforma.** El Gen2 86 es el modelo con dos relés de la [línea NSPanel Pro](/es/hardware/panels/sonoff/). Usa la misma línea de versiones de firmware que el [86P](/es/hardware/panels/sonoff/nspanel-pro-86p/), pero con Android 11 en lugar de 8.1. Desde la versión 1.0.5 de la app del panel, tiene su propio perfil NSPanel Pro Gen2, que reconoce el producto `PX30_Android11` de Gen2 y controla sus dos relés. El propietario fxsml tiene Panel Assistant 1.0.6 instalado en dos unidades Gen2 y nos facilitó los datos que siguen. Gracias, fxsml. Si tu Gen2 se comporta de otra forma, puedes ayudarnos con un [informe de error o de soporte](https://github.com/panel-assistant/android/issues/new/choose).
-:::
+<a id="initial-debugging-access"></a>
 
-Sonoff comercializa el NSPanel Pro Gen2 86 como un nuevo panel para la caja de pared europea de 86 mm, en negro (NSPanel86PB-Relay) y blanco (NSPanel86PW-Relay). Respecto al 86P, conserva la plataforma y cambia el hardware que la acompaña: dos relés, una radio Zigbee más reciente y la variante RK3326-S del chip Rockchip. Consulta primero la [página de la familia](/es/hardware/panels/sonoff/), que documenta desde el acceso root y las actualizaciones de WebView hasta la pasarela Zigbee. Conviene informar de cualquier diferencia que detectes en un Gen2.
+## Acceso inicial para depuración
 
-<a id="also-sold-as"></a>
+1. Activa el **modo desarrollador de eWeLink** en la app eWeLink del teléfono, no en el panel. Sigue los [pasos para el firmware 1.3.2 y posteriores](/es/hardware/panels/sonoff/#gaining-adb-and-root-access), ya que no está documentada la ubicación del puerto USB del Gen2.
+2. Así se habilitan **ADB por red en el puerto TCP 5555** y la depuración por USB. Ambos vuelven a activarse tras cada reinicio.
+3. [Instala la app por red](/es/install/installing-ha-paneld/#over-the-network).
 
-## Acceso inicial de depuración
+Este procedimiento se confirmó mediante el análisis del firmware internacional de `4.8.0` a `4.9.6`, sin probarlo en un panel. Las únicas comprobaciones en paneles reales proceden de informes de propietarios sobre las versiones `4.6.0` y `4.7.0`. Si el panel se bloquea, consulta [Recuperar un panel bloqueado](/es/hardware/guides/rescue-a-stuck-panel/).
 
-El firmware internacional examinado (de `4.8.0` a `4.9.6`) usa el mismo procedimiento de eWeLink para activar el modo desarrollador que los [86P y 120P originales con firmware 4.x](/es/hardware/panels/sonoff/#gaining-adb-and-root-access). Al activar el modo desarrollador, se habilitan **ADB por red en el puerto TCP 5555** y la depuración por USB. El ajuste se guarda en `vendor_storage` de Rockchip y vuelve a aplicarse en cada reinicio.
+<a id="what-works"></a>
 
-La verificación en hardware real sigue limitada a los informes de propietarios sobre las versiones `4.6.0` y `4.7.0`. El comportamiento de las versiones de `4.8.0` a `4.9.6` se ha comprobado mediante el análisis del firmware, sin pruebas en un dispositivo. Si el panel se bloquea, consulta [Recuperar un panel bloqueado](/es/hardware/guides/rescue-a-stuck-panel/).
+## Qué funciona
 
-## También se vende como
+- **Instalación:** un propietario indicó que, antes de la versión 1.0.5 de la app del panel, la instalación se completó sin problemas y la app funcionaba. Un propietario también tiene la versión 1.0.6 instalada en dos paneles.
+- **Relés:** la versión 1.0.5 o posterior de la app del panel de Panel Assistant reconoce el Gen2 y controla ambos relés. Aparecen como `switch.<panel>_relay_1` y `_relay_2`.
+- **Zigbee:** la app del panel no permite controlar Zigbee en el Gen2. Se pierde el [interruptor del router Zigbee](/es/hardware/panels/sonoff/#zigbee-gateway) del 86P, que permite ampliar una red Zigbee.
+- **Proximidad (activación al acercarte):** usa la versión 1.0.7 o posterior de la app del panel y ejecuta la [configuración guiada](/es/manage/adaptive-proximity/#guided-setup). Esa versión añade los sensores de luz y proximidad al perfil Gen2 y puede reutilizar una calibración compatible guardada.
+- **Proximidad en la versión 1.0.6:** un propietario no pudo completar la configuración en dos paneles tras pasar del perfil de primera generación al perfil Gen2. Ningún informe de propietario recogido aquí abarca la versión 1.0.7.
 
-NSPanel Pro Gen2, NSPanel86PB-Relay, NSPanel86PW-Relay, NSPanel Pro Gen2 dual-channel relay smart home control panel, 86 type.
+Si tu Gen2 se comporta de otra forma, envía un [informe de error o de soporte](https://github.com/panel-assistant/android/issues/new/choose).
 
-| Característica | Datos                                                                                                                                                |
-| -------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
-| SoC            | Rockchip **RK3326-S**, 4× Cortex-A35 hasta 1,5 GHz, Mali-G31 (según el fabricante)                                                                   |
-| Pantalla       | **Cuadrada de 480×480**, 3,95 pulgadas (según el fabricante)                                                                                         |
-| RAM            | 2 GB (según el fabricante)                                                                                                                           |
-| Almacenamiento | 32 GB eMMC (según el fabricante)                                                                                                                     |
-| Android        | **11** (API 30), compilación `userdebug` con `su`, SELinux en modo permisivo (según un propietario)                                                  |
-| Relés          | **Dos**, 5 A por canal y 10 A de carga resistiva total (según el fabricante). El perfil Gen2 los controla desde la versión 1.0.5 de la app del panel |
-| Radios         | **Zigbee 3.0** (Silicon Labs EFR32**MG24**, frente al MG21 del 86P), Wi-Fi de doble banda y Bluetooth LE                                             |
-| Sensores       | Luz y proximidad, altavoz y micrófono (según el fabricante)                                                                                          |
-| Fuente         | [Página del producto de Sonoff](https://sonoff.tech/products/sonoff-nspanel-pro-gen2-dual-channel-relay-smart-home-control-panel-86-type)            |
+<a id="specifications"></a>
+
+## Especificaciones
+
+Se vende para la caja de pared europea de 86 mm como NSPanel Pro Gen2 en negro (NSPanel86PB-Relay) y blanco (NSPanel86PW-Relay). El modelo anterior, el 86P, usa Android 8.1.
+
+|                |                                                                                                                                                         |
+| -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| SoC            | Rockchip **RK3326-S**, 4× Cortex-A35 hasta 1,5 GHz, Mali-G31 (según el fabricante)                                                                      |
+| Pantalla       | **Cuadrada de 480×480**, 3,95 pulgadas (según el fabricante)                                                                                            |
+| RAM            | 2 GB (según el fabricante)                                                                                                                              |
+| Almacenamiento | 32 GB eMMC (según el fabricante)                                                                                                                        |
+| Android        | **11** (API 30), compilación `userdebug` con `su`, SELinux en modo permisivo (según un propietario)                                                     |
+| Relés          | **Dos**, 5 A por canal y 10 A de carga resistiva total (según el fabricante)                                                                            |
+| Radios         | **Zigbee 3.0** (Silicon Labs EFR32**MG24**, frente al MG21 del [86P](/es/hardware/panels/sonoff/nspanel-pro-86p/)), Wi-Fi de doble banda y Bluetooth LE |
+| Audio          | **Micrófono** y **altavoz** (según el fabricante). El micrófono superó la prueba de voz en las dos unidades de un propietario                           |
+| Sensores       | Luz y proximidad (según el fabricante)                                                                                                                  |
+| Fuente         | [Página del producto de Sonoff](https://sonoff.tech/products/sonoff-nspanel-pro-gen2-dual-channel-relay-smart-home-control-panel-86-type)               |
 
 <a id="reported-by-an-owner"></a>
 
 ## Datos aportados por un propietario
 
-En [android #227](https://github.com/panel-assistant/android/issues/227), fxsml aportó estos datos de dos unidades Gen2 86 con relés, una con firmware `ns_relay_4.6.0` y otra con `ns_relay_4.7.0`. Los datos coinciden en ambas unidades y difieren del [NSPanel Pro original](/es/hardware/panels/sonoff/) en varios puntos.
+En [android #227](https://github.com/panel-assistant/android/issues/227), fxsml aportó estos datos de dos unidades.
 
-| Característica      | Gen2 86 (ambas unidades)                                                                                          |
-| ------------------- | ----------------------------------------------------------------------------------------------------------------- |
-| Firmware            | `ns_relay_4.6.0` y `ns_relay_4.7.0`                                                                               |
-| Android             | 11 (API 30), `userdebug`, `su` disponible, SELinux en modo permisivo                                              |
-| Producto            | `PX30_Android11`                                                                                                  |
-| Luz y proximidad    | `2-0048`: `ls_stk3acx` y `ps_stk3acx` (Sensortek). Los paneles originales usan `2-0046` `stk3a5x`                 |
-| Táctil              | `1-002e`: `chsc_cap_touch`                                                                                        |
-| Señal de proximidad | Valor binario 0 o 1 a través del sensor de Android. Valor bruto variable en `/sys/class/st_psensor/psensor_value` |
-| WebView del sistema | Versión 131.0.6778.200 instalada. No se ha establecido si viene de fábrica o se instaló como actualización        |
+|                                                                | Gen2 86 (ambas unidades)                                                                                          |
+| -------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| Firmware                                                       | `ns_relay_4.6.0` en una y `ns_relay_4.7.0` en la otra                                                             |
+| Producto                                                       | `PX30_Android11`                                                                                                  |
+| Luz y proximidad                                               | `2-0048`: `ls_stk3acx` y `ps_stk3acx` (Sensortek)                                                                 |
+| Táctil                                                         | `1-002e`: `chsc_cap_touch`                                                                                        |
+| Señal de proximidad                                            | Valor binario 0 o 1 a través del sensor de Android. Valor bruto variable en `/sys/class/st_psensor/psensor_value` |
+| [WebView del sistema](/es/hardware/guides/update-the-webview/) | Versión 131.0.6778.200 instalada. No se ha establecido si viene de fábrica o se instaló como actualización        |
 
-El valor de referencia de proximidad difiere entre las dos unidades, igual que en los paneles originales, así que solo importa la variación respecto al valor en reposo. En la unidad con 4.7.0, el valor bruto fue de unos 5.780 sin nadie delante, de unos 7.950 con alguien de pie a la distancia habitual de uso y de entre 28.000 y 36.000 con una mano a unos 10 cm.
-
-Con la versión 1.0.6 no se pudo completar la configuración guiada de proximidad en ninguna de las dos unidades tras pasar del perfil NSPanel Pro de primera generación al perfil Gen2. La versión 1.0.7 de la app del panel incluye la revisión 1.0.2 del perfil Gen2, que declara el micrófono y los sensores de luz y proximidad. La app también puede reutilizar una calibración de proximidad compatible que se haya guardado para el mismo sensor con el perfil anterior. El informe sobre las dos unidades es anterior a estos cambios.
-
-<a id="what-carries-over-from-the-86p"></a>
-
-## Qué se mantiene del 86P
-
-Sonoff distribuye el firmware del Gen2 y de los paneles originales en una sola línea de versiones. La versión 4.7.0 abarca ambos. <span lang="en">Before panel app 1.0.5 the panel app's NSPanel Pro profile matched on the RK3326 board name, so installation, the dashboard, screen control and the shared NSPanel Pro behaviour work as on the 86P, and an owner has confirmed this on a Gen2.</span> Desde la versión 1.0.5, el Gen2 tiene su propio perfil, que añade los relés. La versión de Android, el chip de los sensores y el controlador táctil difieren de los del 86P, como se indica arriba.
+El valor de proximidad en reposo difiere entre las unidades, así que solo importa la variación respecto al valor en reposo.

@@ -1,122 +1,120 @@
 ---
 title: 'Amazon Fire HD 10 (11.ª geração)'
-description: 'Dados de hardware e guia de configuração como painel de parede para o Amazon Fire HD 10 (11.ª geração, 2021, KFTRWI / trona) com Fire OS 7.3.3.1, abrangendo Smart Suspend, Doze, restrições do ecrã de bloqueio, Show Mode, posicionamento do sensor Hall, cuidados com a bateria e desativação segura de pacotes do fabricante.'
+description: 'Como configurar o Amazon Fire HD 10 (11.ª geração, 2021, KFTRWI / trona) com Fire OS 7.3.3.1 como painel de parede e quais as suas características de hardware.'
 vendor: Amazon
 model: 'Fire HD 10 (11.ª ger.), KFTRWI'
 soc: MediaTek MT8183
 android: '9'
 screen: '10,1 pol., 1200 × 1920'
 support: Não testado
-root: 'Nenhum no Fire OS de fábrica (bootloader bloqueado, SELinux em modo enforcing); USB ADB é suficiente para a configuração'
+root: 'Nenhum no Fire OS de fábrica (bootloader bloqueado, SELinux em modo enforcing). O ADB por USB é suficiente para a configuração'
 webview_ships_with: 'Amazon WebView (com.amazon.webview.chromium), Chromium 120 no Fire OS 7.3.3.1'
-webview_can_reach: 'Bloqueado a com.amazon.webview.chromium; as atualizações chegam apenas via Amazon OTA ou Amazon Appstore (abaixo do patamar moderno do Home Assistant 2026.12 de Chromium 132)'
+webview_can_reach: 'Limitado a com.amazon.webview.chromium. As atualizações chegam apenas por OTA da Amazon ou pela Amazon Appstore (abaixo do mínimo de Chromium 132 exigido pela versão moderna do Home Assistant 2026.12)'
 released: '2021'
 evidence: [firmware, documented]
 sidebar:
   label: 'Fire HD 10 (11.ª ger.)'
   order: 1
-sourceCommit: bd5ac5abbd7346dafdbce5edf7ef35db32473cc6
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-:::note
-**Não testado.** Tudo nesta página provém de análise estática do Fire OS 7.3.3.1 de fábrica (`PS7331.4494N`, Android 9 / API 28) e das especificações de hardware publicadas; ainda não foi testada nenhuma unidade física na nossa bancada. No Panel Assistant 1.1, o perfil incluído `amazon-fire-hd-10-trona` corresponde automaticamente ao modelo `KFTRWI` na placa `trona`. Não corresponde ao Fire HD 10 Plus de 11.ª geração (`KFTRPWI`) nem a outras gerações Fire.
-:::
+Siga estes passos antes de montar o tablet. **Não testado:** ainda não testámos este tablet. Estes dados provêm do firmware do Fire OS 7.3.3.1 de fábrica e das especificações publicadas.
 
-O Amazon Fire HD 10 (11.ª geração, 2021, modelo `KFTRWI`, nome de código `trona`) é um tablet de consumo de 10,1 polegadas e 1200×1920 baseado num MediaTek MT8183 com 3 GB de RAM, 32 GB de armazenamento interno eMMC, sensor de luz ambiente, acelerómetro, bateria de 6300 mAh, microfones duplos e câmaras frontal e traseira. Ao contrário das unidades Echo Show com Fire OS, o Fire OS de fábrica no Fire HD 10 disponibiliza Opções de programador e depuração USB, pelo que o Panel Assistant pode ser instalado diretamente por USB sem desbloquear nem reinstalar o firmware do tablet.
+O Panel Assistant 1.1 reconhece automaticamente o modelo `KFTRWI` e utiliza o perfil `amazon-fire-hd-10-trona`. Este perfil não corresponde ao Fire HD 10 Plus (`KFTRPWI`) nem a outras gerações Fire.
 
-Utilizar um tablet Fire como painel de parede Home Assistant 24/7 exige contornar várias predefinições do Fire OS relativas à gestão de energia, ao ecrã de bloqueio e ao launcher. Siga a lista de verificação da [configuração como painel de parede](#wall-panel-setup-on-fire-os-7331) abaixo antes de montar o tablet na parede.
+<a id="set-up-the-tablet"></a>
 
-## Resumo de hardware
+## Configurar o tablet
 
-|               |                                                                                                                                                                                                 |
-| ------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Modelo        | `KFTRWI` (`ro.product.device=trona`, `ro.product.board=trona`, pacote `com.amazon.trona.android.os`)                                                                                            |
-| SoC           | MediaTek **MT8183**, 8 núcleos (4× Arm Cortex-A73 + 4× Arm Cortex-A53)                                                                                                                          |
-| RAM           | **3 GB** (cerca de 2,86 GB utilizáveis, sem swap)                                                                                                                                               |
-| Armazenamento | **32 GB** eMMC (`24 GiB` `/data`, ext4 com `noatime`, sem `dirsync`, sem `discard`); o SELinux em modo enforcing bloqueia os nós sysfs de desgaste eMMC, pelo que a telemetria utiliza `StatFs` |
-| Ecrã          | **1200×1920** IPS LCD nativamente vertical, 10,1 pol., densidade base de 240 dpi, 60 Hz, rotação automática suportada; brilho via `Settings.System` (`3`–`255`, predefinição `77`)              |
-| Android       | **9** (API 28) / Fire OS **7.3.3.1** (`PS7331.4494N`), compilação `user` de produção, SELinux em modo enforcing, `arm64-v8a` + `armeabi-v7a`                                                    |
-| WebView       | **Apenas `com.amazon.webview.chromium`** (Chromium **120** na `PS7331.4494N`); Google Play e AOSP `com.android.webview` não podem ser selecionados                                              |
-| Raízes TLS    | 134 CAs de sistema, incluindo **ISRG Root X1** (`6187b673.0`); **ISRG Root X2** (`8794b4e3.0`) está ausente                                                                                     |
-| Sensores      | **Luz ambiente** (`TYPE_LIGHT`, MTK), **acelerómetro** (`TYPE_ACCELEROMETER`, MTK), **interruptor magnético Hall da capa**. **Sem sensor de proximidade, giroscópio nem bússola**               |
-| Câmaras       | **2 MP frontal** (`Camera2 FULL`, 1600×1200, fluxo de câmara opcional ou entrada de ativação por movimento) e **5 MP traseira** (`Camera2 FULL`, 2592×1944, obstruída em montagem embutida)     |
-| Áudio         | Microfones duplos integrados, altifalantes, tomada de 3,5 mm, áudio USB-C e Bluetooth; **25 níveis de volume multimédia** (`ro.config.media_vol_steps=25`) com volume seguro ativo              |
-| Bateria       | **6300 mAh** Li-ion exposta via `BatteryManager` (entidades de nível, estado, temperatura, saúde e alimentação externa no Home Assistant)                                                       |
-| Comunicações  | Wi-Fi de banda dupla (`wlan0`), Bluetooth / BLE; Ethernet com fios possível através de um divisor USB-C OTG Ethernet/PD                                                                         |
-| Ligações      | **USB-C** (ADB, carregamento, OTG, deteção de líquidos), ranhura microSD, tomada de áudio de 3,5 mm                                                                                             |
-| Botões        | Ligar/Desligar, Aumentar volume, Diminuir volume; sem motor de vibração háptica                                                                                                                 |
-| Root          | Nenhum no Fire OS de fábrica (bootloader bloqueado, `ro.adb.secure=1`, SELinux em modo enforcing)                                                                                               |
+<a id="1-install-panel-assistant-over-usb"></a>
 
-<a id="wall-panel-setup-on-fire-os-7331"></a>
+### 1. Instalar o Panel Assistant por USB
 
-## Configuração como painel de parede no Fire OS 7.3.3.1
+1. Abra **Definições › Opções do dispositivo › Acerca do tablet Fire** e toque sete vezes em **Número de série**.
+2. Abra **Definições › Opções do dispositivo › Opções de programador** e ative **Ativar ADB** (depuração USB).
+3. Ligue o tablet ao computador com um cabo de dados USB-C e aceite o pedido de depuração.
+4. Instale o Panel Assistant com o [instalador USB](/pt-pt/install/install-over-usb/).
 
-### 1. Ativar a depuração USB e instalar o Panel Assistant
+Reiniciar o tablet desativa a depuração pela rede. Se uma atualização da aplicação falhar depois disso, [volte a ligar por USB](/pt-pt/manage/updates-and-recovery/#a-panel-that-cannot-be-updated).
 
-1. Abra **Settings › Device Options › About Fire Tablet** e toque sete vezes em **Serial Number** para desbloquear as Developer Options (Opções de programador).
-2. Abra **Settings › Device Options › Developer Options** e ative **Enable ADB** (depuração USB).
-3. Ligue o tablet ao computador com um cabo de dados USB-C, aceite o pedido de depuração no ecrã e instale o Panel Assistant com o [instalador USB](/pt-pt/install/install-over-usb/).
+<a id="2-turn-off-smart-suspend"></a>
 
-Como o Fire OS de fábrica não tem root e limpa o ADB por rede a cada reinício, conte em voltar a ligar por USB se um reinício desativar a depuração de rede antes de uma atualização da aplicação (consulte [um painel que não pode ser atualizado](/pt-pt/manage/updates-and-recovery/#a-panel-that-cannot-be-updated)).
+### 2. Desativar o Smart Suspend
 
-### 2. Desativar o Fire OS Smart Suspend (evita o corte de Wi-Fi durante a noite)
+Desative **Definições › Bateria › Smart Suspend**. Esta função desliga o Wi-Fi quando o tablet está inativo e durante a noite.
 
-O Fire OS ativa o **Smart Suspend** por predefinição (`config_smartsuspend_enabled=1`, `config_smartsuspend_autowifiEnabled=1`, horário noturno predefinido). Quando fica ativo, o tablet desliga o Wi-Fi durante períodos de inatividade e durante a noite, deixando o painel offline no Home Assistant.
+<a id="3-exempt-panel-assistant-from-battery-optimisation"></a>
 
-Desative o Smart Suspend em **Settings › Battery › Smart Suspend**. Onde permitido por ADB, pode também confirmar `smartsuspend_enabled=0` e `smartsuspend_auto_wifi_enabled=0`, ou manter o tablet desperto quando ligado à corrente.
+### 3. Isentar o Panel Assistant da otimização da bateria
 
-### 3. Isentar o Panel Assistant do Doze (Fire OS Smart Idle)
-
-O Fire OS define `config_AmazonSmartIdle_bypass_motion=true`, o que permite que um tablet fixo numa parede entre rapidamente em Deep Doze mesmo sem atividade nos sensores de movimento. Isente o Panel Assistant da otimização da bateria nas definições do Fire OS ou adicione-o à lista de exceções do Doze por USB ADB:
+Caso contrário, o Fire OS pode colocar rapidamente o tablet em suspensão profunda. Altere esta opção nas definições do Fire OS ou execute este comando por USB. Primeiro, [instale o `adb` no computador](/pt-pt/hardware/guides/rescue-a-stuck-panel/#option-b-recover-over-adb).
 
 ```sh
 adb shell dumpsys deviceidle whitelist +io.panelassistant.android
 ```
 
-### 4. Restrição de sobreposição no ecrã de bloqueio e anúncios Special Offers
+<a id="4-remove-the-lock-screen-and-its-ads"></a>
 
-O Fire OS define `config_amazonwindowmanager_restrictAppsDisplayOverLockScreen=true`, impedindo aplicações de terceiros de se apresentarem sobre o ecrã de bloqueio (`FLAG_SHOW_WHEN_LOCKED`). Os tablets Fire com anúncios executam também o Special Offers (`com.amazon.kindle.kso`), que injeta anúncios no ecrã de bloqueio e não pode ser desativado com `pm disable-user` no Fire OS 7.3.2.2+.
+### 4. Remover o ecrã de bloqueio e os respetivos anúncios
 
-Para um comportamento fiável de despertar direto para o painel, utilize um ecrã de bloqueio sem anúncios (remova o Special Offers através da sua conta Amazon ou das definições do dispositivo) e defina **Screen Lock** como **None**. Se não puder remover os anúncios do ecrã de bloqueio, mantenha o ecrã desperto ligado à corrente e reduza o brilho para o mínimo do Panel Assistant (`3` na escala `3`–`255` de `Settings.System`), em vez de deixar o Android suspender para o ecrã de bloqueio.
+1. Remova as Ofertas especiais (os anúncios) através da sua conta Amazon ou das definições do dispositivo.
+2. Defina **Bloqueio do ecrã** como **Nenhum**. O Fire OS impede que outras aplicações apareçam sobre o ecrã de bloqueio.
 
-### 5. Desativar Show Mode, Alexa Hands-Free e Screen Saver (Dreams)
+Se não conseguir remover os anúncios, reduza o brilho para o mínimo (`3` em `255`) e mantenha o ecrã ligado. O [renderizador integrado](/pt-pt/manage/built-in-renderer/#setting-it-up) mantém o ecrã ligado enquanto **Impedir a redução do brilho por inatividade** estiver ativado e **Suspensão automática** estiver desativada, como acontece por predefinição.
 
-O Fire OS ativa o Screen Saver / Dreams por predefinição ao ligar ou desligar o tablet da base ou em transições de alimentação (`config_dreamsActivatedOnDockByDefault=true`), e o Show Mode (`com.amazon.alexa.multimodal.gemini`) pode retirar o foco de primeiro plano ao Home Assistant quando a alimentação é interrompida e restabelecida. Desative **Alexa Hands-Free**, **Show Mode** e **Screen Saver / Dreams** nas definições do Fire OS e, opcionalmente, desative `com.amazon.alexa.multimodal.gemini` utilizando a lista de [desativação segura de aplicações do fabricante](#safe-rootless-vendor-app-taming-fire-os-7322) abaixo.
+<a id="5-turn-off-show-mode-alexa-and-the-screen-saver"></a>
 
-### 6. Evitar suportes magnéticos perto do sensor Hall e portas USB-C em divisões húmidas
+### 5. Desativar o Show Mode, a Alexa e a proteção de ecrã
 
-O Fire HD 10 inclui um **sensor Hall** magnético para capas com `config_lidControlsSleep=true`. Um suporte de parede magnético colocado perto do sensor Hall provoca a suspensão imediata do ecrã e entra em conflito com as definições para o manter desperto. Teste as posições dos ímanes com o ecrã ligado antes da montagem final ou utilize uma moldura de parede não magnética.
+Nas definições do Fire OS, desative **Alexa em modo mãos-livres**, **Show Mode** e **Proteção de ecrã / Sonhos**. O Show Mode e a proteção de ecrã podem ocultar o painel quando a alimentação é ligada ou desligada.
 
-O Fire OS ativa também a **deteção de líquidos no USB-C** (`com.amazon.feature.liquiddetection`), que pode suspender o carregamento USB-C caso seja detetada humidade na porta. Tenha cuidado ao montar em casas de banho ou cozinhas húmidas e mantenha o conector USB-C seco e bem ventilado.
+<a id="6-limit-charging-to-80"></a>
 
-### 7. Proteger a bateria de 6300 mAh com uma tomada inteligente (20–80%)
+### 6. Limitar o carregamento a 80%
 
-O Fire OS de fábrica não oferece controlo sysfs de limite de carga por root, pelo que manter um tablet Li-ion de 6300 mAh ligado continuamente a 100% acelera o inchaço da bateria. No Panel Assistant 1.1, o perfil `amazon-fire-hd-10-trona` declara a bateria real e expõe as entidades **Nível da bateria**, **Estado da bateria**, **Temperatura da bateria**, **Saúde da bateria** e **Alimentação externa** no Home Assistant.
+Manter a bateria a 100% de carga faz com que inche mais cedo. O Panel Assistant não consegue limitar o carregamento no Fire OS de fábrica.
 
-Ligue o carregador do tablet através de uma tomada inteligente no Home Assistant e automatize-a para desligar o carregamento aos **80%** e voltar a ligá-lo aos **20%**. Vigie a entidade de temperatura da bateria dentro de molduras de parede fechadas.
+1. Ligue o carregador a uma tomada inteligente controlada pelo Home Assistant.
+2. No Panel Assistant 1.1, utilize a entidade **Nível da bateria** para desligar a tomada aos **80%** e voltar a ligá-la aos **20%**.
+3. Se utilizar uma moldura fechada, vigie a entidade **Temperatura da bateria**.
 
-## Ecrã, áudio, sensores, WebView e HTTPS
+<a id="7-check-the-mount"></a>
 
-- **Brilho (`3`–`255`, `Settings.System`):** O tablet não expõe nenhum nó `/sys/class/backlight`. O brilho funciona através de `Settings.System.SCREEN_BRIGHTNESS` do Android com mínimo de hardware `3` (predefinição `77`), pelo que o perfil define `min_brightness: 3` e `backlight.route: setting`.
-- **Volume multimédia (25 níveis):** O Fire OS configura `ro.config.media_vol_steps=25` em vez dos 15 do AOSP, com volume multimédia seguro ativo. O Panel Assistant consulta `AudioManager.getStreamMaxVolume()` dinamicamente para que as percentagens de volume do Home Assistant correspondam com precisão a todos os 25 níveis.
-- **Sensores e câmara frontal opcional:** A luz ambiente (`TYPE_LIGHT`) suporta brilho adaptativo e envio de lux para o Home Assistant, e o acelerómetro suporta montagem vertical ou horizontal. **Não existe sensor de proximidade de hardware**, giroscópio, magnetómetro nem motor de vibração; utilize o toque, acionadores de presença externos do Home Assistant ou a câmara frontal opcional de 2 MP (`Camera2 FULL`, desativada por predefinição em Configure) quando pretender visualização por câmara ou acionadores de movimento.
-- **Telemetria de armazenamento:** `/data` (`24 GiB`, ext4 sem `dirsync` nem `discard`) apresenta menor risco de desgaste da memória flash do que painéis de parede de 8 GB com `dirsync`. Como o SELinux em modo enforcing impede aplicações comuns de ler `/sys/block/mmcblk0/device/{life_time,pre_eol_info}`, o Panel Assistant recorre de forma limpa à margem livre e total de `StatFs("/data")` sem registos de erro repetidos. Note que `/cache` (`519 MiB`) pode permanecer perto dos 98% de ocupação devido a imagens OTA do Fire OS preparadas; isso é normal no firmware de fábrica.
-- **WebView (apenas `com.amazon.webview.chromium`) e TLS Let's Encrypt:** `config_webview_packages.xml` permite **apenas `com.amazon.webview.chromium`**. Nunca tente instalar manualmente `com.android.webview` ou `com.google.android.webview` — o Android ignora-os e o Panel Assistant recusa-os neste perfil. O Fire OS `7.3.3.1` inclui o Chromium **120**, que renderiza os painéis do Home Assistant hoje, mas fica abaixo do [patamar moderno de frontend](/pt-pt/hardware/guides/home-assistant-frontend-floor/) do Home Assistant (Chromium 132 na 2026.12), pelo que o Home Assistant serve a compilação legacy salvo se a Amazon distribuir um WebView mais recente por OTA ou Amazon Appstore. Para proxies inversos HTTPS, sirva um certificado padrão com cadeia **ISRG Root X1** (`6187b673.0` está presente); **ISRG Root X2** (`8794b4e3.0`) está ausente do repositório de CAs do Fire OS 7.3.3.1.
+### 7. Verificar o suporte
 
-<a id="safe-rootless-vendor-app-taming-fire-os-7322"></a>
+- Um íman perto do sensor da capa desliga o ecrã. Utilize uma moldura sem ímanes ou teste a posição dos ímanes com o ecrã ligado.
+- Mantenha a porta USB-C seca e bem ventilada. A humidade na porta pode interromper o carregamento.
 
-## Desativação segura de aplicações do fabricante sem root (Fire OS 7.3.2.2+)
+<a id="return-to-the-dashboard-automatically"></a>
 
-O Fire OS 7.3.2.2 e posteriores (incluindo 7.3.3.1) impõem `LauncherHijackPreventer` e `ControlProtectedPackagesCallback` em `system_server`. Tentar executar `pm disable-user --user 0` nos pacotes protegidos da Amazon falha propositadamente. O perfil Fire HD 10 do Panel Assistant exclui todos os pacotes protegidos das suas predefinições de desativação para que a configuração inicial nunca encontre falhas espúrias.
+## Voltar automaticamente ao painel
 
-- **Protegidos no Fire OS 7.3.2.2+ (não tente desativar):** `com.amazon.firelauncher`, `com.amazon.device.software.ota`, `com.amazon.device.software.ota.override`, `com.amazon.kindle.otter.oobe.forced.ota`, `com.amazon.kindle.kso`, `com.amazon.dcp`. Utilize o modo quiosque sempre desperto, a fixação de ecrã (Screen Pinning), o restauro em primeiro plano por Acessibilidade ou o aprovisionamento Device Owner (numa reposição de fábrica limpa antes de iniciar sessão numa conta Amazon) em vez de tentar desativar o Fire Launcher.
-- **Manter ativos (obrigatórios para a estabilidade do SO, WebView e interface):** `com.amazon.webview.chromium`, `com.amazon.settings`, `com.android.settings`, `com.android.systemui`, `com.android.launcher3` (Recentes/Vista geral), `com.amazon.platform` e `com.amazon.venezia` (se depender da Amazon Appstore para atualizações de `com.amazon.webview.chromium`).
-- **Seguros para desativar por USB ADB em utilização dedicada como painel de parede (reversível com `pm enable <pkg>`):**
-  - _Recomendados (Show Mode, Alexa, Retail Demo e telemetria):_ `com.amazon.alexa.multimodal.gemini`, `com.amazon.dee.app`, `com.amazon.kor.demo`, `com.amazon.advertisingidsettings`, `com.amazon.hybridadidservice`, `com.amazon.device.metrics`, `com.amazon.client.metrics`, `com.amazon.wirelessmetrics.service`.
-  - _Opcionais (multimédia de consumo, navegador, aplicações infantis e de produtividade):_ `com.amazon.kindle`, `com.amazon.mp3`, `com.amazon.cloud9`, `com.amazon.cloud9.kids`, `com.amazon.comms.kids`, `com.amazon.avod`, `com.audible.application.kindle`, `com.amazon.tahoe`, `com.amazon.imdb.tv.mobile.app`, `com.amazon.photos`, `com.amazon.ags.app`, `com.amazon.windowshop`, `com.amazon.weather`, `com.kingsoft.office.amz`.
+Utilize o [renderizador integrado](/pt-pt/manage/built-in-renderer/#setting-it-up), que apresenta o seu painel do Home Assistant. A respetiva página explica como iniciar sessão, escolher um painel e abrir **Configurar**.
+
+Na página **Configurar**, ative **Monitorização da aplicação** nas definições avançadas de **Comportamento**. Esta função volta ao painel cerca de cinco minutos depois de deixar outra aplicação aberta.
+
+A opção **Fixar o Android no painel** requer acesso root, que o Fire OS de fábrica não disponibiliza, pelo que não funciona neste tablet.
+
+<a id="webview-and-https"></a>
+
+## WebView e HTTPS
+
+Nunca instale manualmente `com.android.webview` ou `com.google.android.webview`. O Android ignora-os e o Panel Assistant recusa-os. As atualizações chegam apenas pelo Fire OS ou pela Amazon Appstore.
+
+O Fire OS 7.3.3.1 inclui o Chromium 120, que atualmente apresenta os painéis do Home Assistant. Esta versão fica abaixo do [mínimo de Chromium 132](/pt-pt/hardware/guides/home-assistant-frontend-floor/) exigido pelo Home Assistant 2026.12. A menos que a Amazon disponibilize uma versão mais recente, o Home Assistant fornece a versão para navegadores antigos, que é mais lenta.
+
+Se utilizar HTTPS com um certificado Let's Encrypt, a cadeia de certificação tem de terminar em **ISRG Root X1**. O Fire OS 7.3.3.1 não inclui **ISRG Root X2**.
+
+<a id="disable-amazon-apps-optional"></a>
+
+## Desativar aplicações da Amazon (opcional)
+
+Estes comandos funcionam por USB no Fire OS 7.3.2.2 e versões posteriores. Para reverter um deles, execute `adb shell pm enable <package>`.
+
+No Windows PowerShell, o bloco abaixo não funciona. Execute `.\adb.exe shell pm disable-user --user 0 <package>` uma vez para cada nome de pacote.
 
 ```sh
-# Example: disable the recommended Show Mode, demo and telemetry set over USB ADB
+# Disable the Show Mode, Alexa, demo and telemetry apps over USB ADB
 for pkg in \
   com.amazon.alexa.multimodal.gemini \
   com.amazon.dee.app \
@@ -129,3 +127,27 @@ for pkg in \
   adb shell pm disable-user --user 0 "$pkg"
 done
 ```
+
+Mantenha os seguintes pacotes ativos:
+
+- **Necessários para o tablet:** `com.amazon.webview.chromium`, `com.amazon.settings`, `com.android.settings`, `com.android.systemui`, `com.android.launcher3`, `com.amazon.platform`
+- **Necessário para atualizar o WebView pela Appstore:** `com.amazon.venezia`
+- **Protegidos pelo Fire OS:** `com.amazon.firelauncher`, `com.amazon.device.software.ota`, `com.amazon.device.software.ota.override`, `com.amazon.kindle.otter.oobe.forced.ota`, `com.amazon.kindle.kso`, `com.amazon.dcp`. Qualquer tentativa de os desativar falha.
+
+## Hardware
+
+|             |                                                                                                                                                                      |
+| ----------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Modelo      | `KFTRWI`, nome de código `trona`                                                                                                                                     |
+| Processador | MediaTek **MT8183**, 8 núcleos (4× Cortex-A73, 4× Cortex-A53), `arm64-v8a` e `armeabi-v7a`                                                                           |
+| Memória     | **3 GB** de RAM, **32 GB** de armazenamento eMMC (24 GiB para aplicações e dados), ranhura microSD                                                                   |
+| Ecrã        | LCD IPS de 10,1 pol., **1200×1920** na vertical, 240 dpi, 60 Hz, montagem vertical ou horizontal                                                                     |
+| Brilho      | Definição do Android, de `3` a `255`, predefinição `77`                                                                                                              |
+| Android     | **9** (API 28), Fire OS **7.3.3.1** (`PS7331.4494N`)                                                                                                                 |
+| Sensores    | Luz ambiente, acelerómetro, interruptor magnético Hall da capa. **Sem sensor de proximidade, giroscópio nem bússola**. Ative o ecrã por toque ou pelo Home Assistant |
+| Câmaras     | Frontal de 2 MP (transmissão opcional, desativada por predefinição, sem deteção de movimento) e traseira de 5 MP, obstruída na montagem embutida                     |
+| Áudio       | Dois microfones, altifalantes, tomada de 3,5 mm, áudio por USB-C e Bluetooth, 25 níveis de volume                                                                    |
+| Bateria     | 6300 mAh, iões de lítio                                                                                                                                              |
+| Rede        | Wi-Fi de banda dupla, Bluetooth / BLE. Ligação Ethernet por cabo possível através de um divisor USB-C com Ethernet e alimentação                                     |
+| Botões      | Ligar/desligar, aumentar volume, diminuir volume. Sem motor de vibração                                                                                              |
+| Root        | Nenhum no Fire OS de fábrica (bootloader bloqueado, SELinux em modo enforcing)                                                                                       |

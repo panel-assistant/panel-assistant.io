@@ -1,0 +1,56 @@
+---
+title: Kolmannen osapuolen työkalut
+description: Paneelien laitteistosivuilla käytetyt ulkoiset työkalut ja niiden latauspaikat.
+sidebar:
+  label: Kolmannen osapuolen työkalut
+  order: 2
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
+---
+
+Katso ensin tunnetut käyttöönottovaiheet [paneelisi laitteistosivulta](/fi/hardware/). Joissakin paneeleissa ja laiteohjelmistoversioissa virheenkorjaus on otettava käyttöön erillisellä työkalulla ennen kuin Panel Assistant voidaan asentaa.
+
+<a id="access-and-shell"></a>
+
+## Käyttöoikeudet ja komentotulkki
+
+| Työkalu                         | Käyttötarkoitus                                                                                                                                                                                                                                                                                                                                                                                                                                             | Mistä saa                                                                                      |
+| ------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| **adb** (Android Debug Bridge)  | Komentojen suorittaminen, sovellusten (APK) asentaminen ja [osioiden levykuvien kopiointi](/fi/hardware/guides/firmware-backup-and-restore/) USB:n tai verkon kautta (portti 5555). Home Assistantin SSH-lisäosat eivät sisällä adb:tä. Jos haluat käyttää sitä lisäosasta, lisää `android-tools` lisäosan asetuksiin. Terminal & SSH:ssa se kuuluu kohtaan `apks` ja Advanced SSH & Web Terminalissa kohtaan `packages`.                                   | [Android-kehittäjien ohjeet](https://developer.android.com/tools/adb)                          |
+| **SuperSU `su` 2.76**           | [Pääkäyttäjän oikeuksien myöntäminen paneelisovellukselle Sonoff NSPanel Prossa](/fi/hardware/panels/sonoff/#gaining-adb-and-root-access).                                                                                                                                                                                                                                                                                                                  | Ei linkkiä. Staattinen binaaritiedosto kopioidaan komennolla `adb push`                        |
+| **ultra-small-launcher**        | Kehittäjäasetusten avaaminen niissä NSPanel Pron laiteohjelmistoversioissa, joissa eWeLink-sovellus ei tarjoa kehittäjätilaa. Auttaa myös palauttamaan valmistajan QR-koodinäyttöön jumiutuneen paneelin toimintakuntoon. **Asennusta varten tehtävä käynnistys palautustilaan poistaa paneelin sovellukset ja asetukset.** Lue ensin [adb:n käyttöönotto ja pääkäyttäjän oikeuksien hankkiminen](/fi/hardware/panels/sonoff/#gaining-adb-and-root-access). | [Lataa blakadderin sivustolta](https://blakadder.com/nspanel-pro-sideload/#install-a-launcher) |
+| **Tuyan diagnostiikkasovellus** | [Ensimmäinen yhteys Tuya TPA10:een](/fi/hardware/panels/tuya/tpa10/#gaining-adb-and-root-access). Kun sovellus on auki, adb toimii USB:n kautta ilman salasanaa.                                                                                                                                                                                                                                                                                            | Paneelin kehittäjäasetuksissa                                                                  |
+
+<a id="webview-builds"></a>
+
+## WebView-versiot
+
+WebView näyttää koontinäyttösi. Ohjeesta [Järjestelmän WebView’n päivittäminen](/fi/hardware/guides/update-the-webview/) löydät kullekin paneelille sopivan version ja linkit tiedostoihin.
+
+| Työkalu                                      | Käyttötarkoitus                                                                                                                                                                                                                                                                                             | Mistä saa                                                                                                                                                                                |
+| -------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **LineageOS System WebView**                 | Suositeltu korvaava WebView (`com.android.webview`). Android 8.1:lle (NSPanel Pro) suositellaan versiota 138 ja Android 10:lle sekä uudemmille (TPA10) versiota 150. Home Assistantin kamerakuvat alkavat näkyä automaattisesti. Smatek S9E:ssä minkään korvaavan WebView’n toimivuutta ei ole vahvistettu. | [Panel WebView -peilipalvelimen julkaisu](https://github.com/panel-assistant/android/releases/tag/webview-mirror)                                                                        |
+| **Cromite SystemWebView**                    | Varavaihtoehto (TPA10:ssä Cromite 147). Se estää automaattisen toiston, joten kamerakuva käynnistyy napauttamalla. Käytä SystemWebView-versiota, älä Cromite-selainsovellusta.                                                                                                                              | [Panel WebView -peilipalvelimen julkaisu](https://github.com/panel-assistant/android/releases/tag/webview-mirror)                                                                        |
+| **APKMirror**                                | Toinen latauspaikka LineageOS WebView 138:n APK-tiedostolle.                                                                                                                                                                                                                                                | [APKMirror](https://www.apkmirror.com/apk/lineageos/android-system-webview-2/android-system-webview-138-0-7204-63-2-release/android-system-webview-138-0-7204-63-8-android-apk-download) |
+| **Magisk OpenWebView**                       | Yhteisön ilmoittama vaihtoehto Smatek S9E:lle.                                                                                                                                                                                                                                                              | Ei linkkiä                                                                                                                                                                               |
+| **Shellyn WebView-päivityksen ZIP-tiedosto** | Paketin `com.google.android.webview` version 119 asentaminen alkuperäiseen Wall Display -paneeliin (`SAWD-0A1XX10EU1`). Jotta `ISRG Root X2` -varmenne säilyy, asenna päivitys **ennen** laiteohjelmistoversiota `2.8.x` tai asenna `2.8.x` sen jälkeen uudelleen.                                          | [repo.shelly.cloud](https://repo.shelly.cloud/firmware/SAWD-0A1XX10EU1/stable/SAWD-0A1XX10EU1-WebViewUpdate.zip)                                                                         |
+
+<a id="rockchip-flashing-and-recovery"></a>
+
+## Rockchipin laiteohjelmiston kirjoittaminen ja palautus
+
+| Työkalu                          | Käyttötarkoitus                                                                                                                                                                                                                                                | Mistä saa                                                                                                                         |
+| -------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| **rkdeveloptool**                | Osion palauttaminen USB:n kautta vain malleissa TPA10 ja WF1589T. Ohje [rkdeveloptoolin käyttöönotto](/fi/hardware/guides/firmware-backup-and-restore/#setting-up-rkdeveloptool) kattaa macOS:n, Linuxin ja Windowsin.                                         | [rockchip-linux/rkdeveloptool](https://github.com/rockchip-linux/rkdeveloptool)                                                   |
+| **RKDevTool** ja **AndroidTool** | Vanhempia, vain Windowsissa toimivia Rockchip-työkaluja, jotka vaativat erikoisajurin. Yhteisön mukaan NSPanel Pron raakalevykuvan uudelleenkirjoittamiseen USB:n kautta on käytetty AndroidToolia Maskrom-tilassa yhdessä **RKDumperin** kanssa (ei linkkiä). | [Radxan yleiskatsaus Rockchipin laiteohjelmiston kirjoitustyökaluihin](https://wiki.radxa.com/Rock5/install/rockchip-flash-tools) |
+
+<a id="firmware-analysis"></a>
+
+## Laiteohjelmiston analysointi
+
+Näitä työkaluja ei tarvita paneelin käyttöönottoon.
+
+| Työkalu            | Käyttötarkoitus                                                                                             | Mistä saa                                                                                                         |
+| ------------------ | ----------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| **curl** ja **od** | [NSPanel Pron laiteohjelmiston osoitteen tarkistaminen](/fi/hardware/firmware/nspanel-pro/#cdn-url-scheme). | [curl](https://curl.se/)                                                                                          |
+| **brotli**         | `.new.dat.br`-muotoisten järjestelmälevykuvien purkaminen esimerkiksi Smatek S9E:n laiteohjelmistosta.      | [google/brotli](https://github.com/google/brotli)                                                                 |
+| **lpunpack**       | Androidin `super`-levykuvan purkaminen.                                                                     | [AOSP:n osiotyökalut](https://android.googlesource.com/platform/system/extras/+/refs/heads/main/partition_tools/) |

@@ -10,47 +10,53 @@ support: Teszteletlen
 root: Ezen a modellen nem igazolt
 webview_ships_with: 'Nem ismert'
 webview_can_reach: 'Nem ismert. Ezen a modellen nincs igazolt mód a WebView-szolgáltató frissítésére.'
-released: '2025-01 (becslés)'
+released: '2025-01 (est.)'
 evidence: [firmware, documented]
 sidebar:
   label: Wall Display X2
   order: 2
-sourceCommit: e0363f58e1f5d1e1ef290e2bc3b240e3a89b015c
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-:::note
-**Ebből a modellből még nem teszteltünk készüléket.** A Panel Assistant a beépített régi Shelly-profilhoz rendeli, amelyet még egyetlen X2-n sem futtattunk. Lásd a [Wall Display család áttekintő oldalát](/hu/hardware/panels/shelly/) a forrásokért és a teljes sorozatra érvényes OTA-frissítési eljárásért, a hozzáférési lehetőségekért és a biztonsági tudnivalókért.
-:::
-
-A Wall Display X2, a firmware-ben **Pegasus**, 6,9 hüvelykes, 1440×720 képpontos panel Spreadtrum/UNISOC SC7731E (Cortex-A7) rendszerchippel és Android 8.1-gyel. Az [eredeti modellel](/hu/hardware/panels/shelly/wall-display/) együtt a régi **WallDisplay** (armeabi-v7a) OTA-ághoz tartozik.
+**Ebből a modellből még nem teszteltünk készüléket.** Kérdezd meg a Shellytől, hogyan kapcsolhatod be az USB-hibakeresést a modelleden a jelenlegi firmware-rel. Ha bekapcsoltad, használd az [USB-s telepítőt](/hu/install/install-over-usb/) USB-adatkábellel.
 
 <a id="initial-debugging-access"></a>
 
 ## A hibakeresési hozzáférés első beállítása
 
-**Számítógép nélküli hálózati ADB az 5555-ös TCP-porton: ezen a modellen nem igazolt.** Az USB-hibakeresés első bekapcsolását és a gyártói menü feloldását sem ellenőriztük ezen a modellen. [Az X2i-eljárást](/hu/hardware/panels/shelly/wall-display-x2i/#unlocking-developer-mode) csak az X2i-n igazolták. A közös firmware önmagában nem igazolja, hogy ezen a modellen is működik. A modelledhez és firmware-edhez megfelelő eljárást a Shellytől kérd. Az [USB-s telepítőt](/hu/install/install-over-usb/) csak akkor használd, ha működik az USB-hibakeresés és van USB-adatkapcsolat. A rootjogot támogató build önmagában nem engedélyezi a hibakeresést.
+[Az X2i feloldási eljárását](/hu/hardware/panels/shelly/wall-display-x2i/#unlocking-developer-mode) csak az X2i-n igazolták. Az X2-n nem igazolt, hogy számítógép nélkül, hálózati ADB-n keresztül, az 5555-ös TCP-porton is lehet telepíteni.
 
-<a id="also-sold-as"></a>
+<a id="panel-profile"></a>
 
-## Más elnevezések
+## Panelprofil
 
-Shelly Wall Display X2, SAWD-2A1XX10EU1, firmware-kódnév Pegasus, eszközazonosító e500_7731e_32u_o.
+A panelalkalmazás 1.0.10-es verziójától az X2 saját profilt kapott, amely a Shelly firmware-én alapul, de valódi panelen még nem ellenőriztük. Az alkalmazás az alábbi kódnév vagy modellszám alapján választja ki a profilt. Ha a panel csak az alaplap nevét (`e500_7731e`) jelenti, a közös régi Shelly-profilt kapja.
 
-|            |                                                                                                                                                                                                                                                     |
-| ---------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| SoC        | Spreadtrum/UNISOC **SC7731E**, Cortex-A7                                                                                                                                                                                                            |
-| Kijelző    | **1440×720 képpontos**, 6,9 hüvelyk                                                                                                                                                                                                                 |
-| Android    | 8.1                                                                                                                                                                                                                                                 |
-| ABI        | armeabi-v7a                                                                                                                                                                                                                                         |
-| Érzékelők  | A dokumentáció szerint hőmérséklet-, páratartalom-, környezetifény- és közelségérzékelő. Az Android API-n keresztüli elérhetőség nincs ellenőrizve.                                                                                                 |
-| Relé       | 1 kimenet                                                                                                                                                                                                                                           |
-| Rootjog    | Ezen a modellen nem igazolt. Kifejezetten ehhez a modellhez az OTA buildtípusa sem ismert.                                                                                                                                                          |
-| Megjelenés | Kb. 2025. január (becslés). A Shelly a Gen4 sorozattal együtt jelentette be a CES 2025-ön. [A Shelly CES 2025 sajtóoldala](https://us.shelly.com/blogs/media-kit/shelly-is-set-to-launch-shelly-dimmer-gen3-and-shelly-wall-display-x2-at-ces-2025) |
+<a id="specifications"></a>
 
-A hozzáférési lehetőségek részletes indoklása, az OTA-frissítés végpontjai (`WallDisplay` ág) és a firmware-verziók előzményei a [Wall Display család áttekintő oldalán](/hu/hardware/panels/shelly/) olvashatók.
+## Műszaki adatok
+
+|                 |                                                                                                                                                                   |
+| --------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Modellszám      | SAWD-2A1XX10EU1                                                                                                                                                   |
+| Kódnév          | Pegasus                                                                                                                                                           |
+| Eszközazonosító | e500_7731e_32u_o                                                                                                                                                  |
+| SoC             | Spreadtrum/UNISOC **SC7731E**, Cortex-A7                                                                                                                          |
+| Kijelző         | **1440×720**, 6,9 hüvelyk                                                                                                                                         |
+| Android         | 8.1                                                                                                                                                               |
+| ABI             | armeabi-v7a                                                                                                                                                       |
+| Hang            | A dokumentáció szerint **mikrofon** és 0,8 W-os **hangszóró**. A hangfunkciókat nem teszteltük.                                                                   |
+| Érzékelők       | A dokumentáció szerint hőmérséklet-, páratartalom-, környezetifény- és közelségérzékelő. Nem ellenőriztük, hogy az alkalmazások ki tudják-e olvasni az adataikat. |
+| Relé            | 1 kimenet. Lásd a [relé vezérlését](/hu/hardware/panels/shelly/#built-in-sensors-and-relay).                                                                      |
+| Rootjog         | Nem igazolt                                                                                                                                                       |
+| Firmware-ág     | **WallDisplay** (régi)                                                                                                                                            |
+| Megjelenés      | 2025. január (becslés)                                                                                                                                            |
+
+Firmware-frissítések és hozzáférés: [Wall Display család](/hu/hardware/panels/shelly/).
 
 <a id="source"></a>
 
 ## Forrás
 
-[Shelly Wall Display X2 tudásbázis](https://kb.shelly.cloud/knowledge-base/shelly-wall-display-x2).
+- [Shelly X2 tudásbázis](https://kb.shelly.cloud/knowledge-base/shelly-wall-display-x2)
+- [A Shelly CES 2025 sajtóoldala](https://us.shelly.com/blogs/media-kit/shelly-is-set-to-launch-shelly-dimmer-gen3-and-shelly-wall-display-x2-at-ces-2025)

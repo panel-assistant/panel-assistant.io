@@ -4,16 +4,23 @@ description: Datos de hardware e información del fabricante sobre la instalaci�
 vendor: Akubela
 model: HyPanel Ultra
 android: '12'
-screen: 10.36 in, 2000 × 1200
-support: Untested
+screen: 10,36 pulgadas, 2000 × 1200
+support: Sin probar
 sold_as:
   - brand: Akubela
     name: PH81
     note: Familia de modelos HyPanel Ultra
 evidence: [documented]
-sourceCommit: 0551cf94ff4c6a2a0712df07f29e36e00e5f7601
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-El HyPanel Ultra (PH81) funciona con Android 12. Su pantalla táctil de 10,36 pulgadas tiene una resolución de 2000 × 1200. Tanto el PH81-ST como el PH81-PoE-ST disponen de Ethernet y RS485. La versión PoE admite alimentación por Ethernet y tiene dos salidas de contacto seco. El PH81-ST tiene seis salidas de contacto seco. [Página del Akubela HyPanel Ultra](https://www.akubela.com/products/hypanel-ultra), [especificaciones](https://www.akubela.com/parameter?id=ph81-param).
+No se ha confirmado que Panel Assistant se pueda instalar ni que funcione en el HyPanel Ultra (PH81).
 
-Akubela documenta cómo instalar archivos APK de terceros desde el portal web del panel con la versión de firmware 281.1.31.18 o posterior. La instalación y la integración de Panel Assistant siguen sin verificarse. [Guía de Akubela para instalar archivos APK](https://knowledge.akuvox.com/docs/install-third-party-app-on-akubela-panels).
+La [guía de Akubela para instalar aplicaciones Android de terceros (archivos APK)](https://knowledge.akuvox.com/docs/install-third-party-app-on-akubela-panels) utiliza el portal web del panel. Se necesita la versión de firmware 281.1.31.18 o posterior.
+
+El panel dispone de Android 12, una pantalla táctil de 10,36 pulgadas con una resolución de 2000 × 1200, Ethernet y RS485.
+
+- **PH81-ST:** seis salidas de contacto seco.
+- **PH81-PoE-ST:** dos salidas de contacto seco y posibilidad de alimentación a través del cable Ethernet.
+
+Fuentes: [página del producto](https://www.akubela.com/products/hypanel-ultra), [especificaciones](https://www.akubela.com/parameter?id=ph81-param).

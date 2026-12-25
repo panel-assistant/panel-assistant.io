@@ -1,63 +1,68 @@
 ---
 title: Meta Portal Mini
-description: A 8 hüvelykes, második generációs Meta Portal Mini műszaki adatai és a Panel Assistant várható működése. A tesztelt, 10 hüvelykes második generációs Portalhoz hasonlóan Qualcomm QCS605 platformra épül.
+description: A Panel Assistant beállítása a még nem tesztelt, 8 hüvelykes Meta Portal Mini készüléken és a készülék műszaki adatai.
 vendor: Meta
 model: Portal Mini
 soc: Qualcomm QCS605
 android: '10'
 screen: 8 hüvelyk, 1280 × 800
 support: Teszteletlen
-root: Nincs rootjog. A Meta ADB-kapcsolója várhatóan elegendő.
+root: Nem kell rootjog. A Meta ADB-kapcsolója várhatóan elegendő.
 webview_ships_with: 'Ezen a modellen nem ismert'
-webview_can_reach: 'Nem ismert. Azt, hogy gyári firmware-en csak a Meta WebView-ja használható, a 10 hüvelykes, második generációs Portalon ellenőriztük. Ezen a modellen nincs ilyen ellenőrzés.'
+webview_can_reach: 'Nem ismert. A firmware csak a Meta WebView-ját fogadja el, így csak a Meta frissítheti újabb verzióra. Ez a firmware-ből derül ki, készüléken még nem ellenőriztük.'
 released: '2019'
 evidence: [documented, platform]
 sidebar:
   label: Portal Mini
   order: 2
-sourceCommit: e0363f58e1f5d1e1ef290e2bc3b240e3a89b015c
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-:::note
-**Teszteletlen.** A Panel Assistant még nem futott Portal Mini készüléken. Egy tulajdonos szerint a készülék `omni` néven azonosítja magát, ugyanazon az androidos platformon, mint a [10 hüvelykes, második generációs Portal](/hu/hardware/panels/meta/portal-10-gen2/). Így a Meta Portal családprofilt kapja.
-:::
+**Teszteletlen.** A Panel Assistant még nem futott Portal Mini készüléken.
 
-A Portal Mini a második generáció legkisebb Portal modellje, 8 hüvelykes kijelzővel. Egy közzétett szétszerelés szerint ugyanaz a Qualcomm **QCS605** processzor van benne, mint a vizsgált 10 hüvelykes, második generációs modellben, ugyanannyi memóriával. A kijelzőtől eltekintve ezért hasonló működés várható.
+Kövesd a [10 hüvelykes, második generációs Portal](/hu/hardware/panels/meta/portal-10-gen2/) beállítási lépéseit. Várhatóan itt is működnek.
 
-|            | Portal Mini                                            | 10 hüvelykes Portal (2. generáció), mért adatok |
-| ---------- | ------------------------------------------------------ | ----------------------------------------------- |
-| Kijelző    | 8 hüvelyk, 1280×800                                    | 10,1 hüvelyk, 1280×800                          |
-| SoC        | Qualcomm QCS605 (a TechInsights szétszerelése alapján) | Qualcomm QCS605                                 |
-| RAM        | 3 GB LPDDR4X                                           | Kb. 3 GB                                        |
-| Tárhely    | 8 GB                                                   | 6,7 GB az alkalmazásokhoz és adatokhoz          |
-| Android    | 10                                                     | 10                                              |
-| Kapcsolat  | Wi-Fi 5, Bluetooth 5.0, USB-C a hangszórórács mögött   | Wi-Fi, Bluetooth LE, USB-C                      |
-| Megjelenés | 2019                                                   | 2019                                            |
+<a id="set-it-up"></a>
 
-<a id="setup-and-use"></a>
+## Beállítás
 
-## Beállítás és használat
+1. Olvasd el a [Vásárlás előtt](/hu/hardware/panels/meta/portal-10-gen2/#before-you-buy) szakaszt. Maradj bejelentkezve a Facebook-fiókodba, különben előfordulhat, hogy nem tudod újra bekapcsolni az ADB-t.
+2. [Kapcsold be az ADB-t](/hu/hardware/panels/meta/portal-10-gen2/#enabling-adb) (USB-hibakeresés). Alapértelmezés szerint újraindításkor kikapcsol.
+3. [Telepítsd a Panel Assistant alkalmazást](/hu/hardware/panels/meta/portal-10-gen2/#installing-panel-assistant). A **Nagyítás (%)** kezdőértéke a Portal Minin 100, nem 85. Csak akkor módosítsd, ha az irányítópult nem megfelelően jelenik meg.
+4. Igény szerint kapcsold be a panelalkalmazásban az **USB-s ADB bekapcsolva tartása** beállítást. Újraindítás után ez vissza tudja kapcsolni az USB-hibakeresést, a hálózati hibakeresést viszont nem.
 
-<span lang="en">Everything below was measured on the [Portal 10" (2nd gen)](/hu/hardware/panels/meta/portal-10-gen2/) and is expected to apply here, because this model runs the same Meta software on the same Android 10 platform.</span> Ezen a modellen ezt nem ellenőriztük. A részletek az alábbi szakaszokban olvashatók.
+A szokásos [frissítésekhez](/hu/hardware/panels/meta/portal-10-gen2/#updates) sem USB-s, sem hálózati hibakeresés nem szükséges.
 
-- [Vásárlás előtt](/hu/hardware/panels/meta/portal-10-gen2/#before-you-buy), a bejelentkezve hagyandó Meta-fiókról és az újraindítás után megszakadó ADB-hozzáférésről.
-- [Az ADB engedélyezése](/hu/hardware/panels/meta/portal-10-gen2/#enabling-adb) és [a Panel Assistant telepítése](/hu/hardware/panels/meta/portal-10-gen2/#installing-panel-assistant).
-- [Mi működik?](/hu/hardware/panels/meta/portal-10-gen2/#what-works) és [Jelenlegi korlátok](/hu/hardware/panels/meta/portal-10-gen2/#current-limitations).
-- [Frissítések](/hu/hardware/panels/meta/portal-10-gen2/#updates), [adatvédelem](/hu/hardware/panels/meta/portal-10-gen2/#privacy) és [gyári visszaállítás](/hu/hardware/panels/meta/portal-10-gen2/#recovery-factory-reset).
+Ezután nézd meg, [mi működik](/hu/hardware/panels/meta/portal-10-gen2/#what-works), mik a [jelenlegi korlátok](/hu/hardware/panels/meta/portal-10-gen2/#current-limitations), és mit érdemes tudni az [adatvédelemről](/hu/hardware/panels/meta/portal-10-gen2/#privacy).
 
-Az első indításkor a panelalkalmazás a Portal által jelentett adatok alapján választ profilt. Lásd, [hogyan ismeri fel a Portal modellt](/hu/hardware/panels/meta/#how-to-tell-which-model-you-have). A tulajdonosok a legtöbbet azzal segíthetnek, ha [beküldik](https://github.com/panel-assistant/android/issues) az adott modell által jelentett eszközkódnevet.
+Csak végső esetben használd a [gyári visszaállítást](/hu/hardware/panels/meta/portal-10-gen2/#recovery-factory-reset). Ez mindent töröl, a panelalkalmazást és a beállításait is. Az újbóli beállításhoz be kell jelentkezned a Metánál.
 
-<a id="firmware"></a>
+Egy tulajdonos szerint a Portal Mini `omni` néven azonosítja magát, így a [Meta Portal családprofilt](/hu/hardware/panels/meta/#how-to-tell-which-model-you-have) kapja. Ha van ilyen készüléked, kérjük, [küldd be az eszköz kódnevét](https://github.com/panel-assistant/ha-integration/issues/new?template=owner_hardware_report.md).
 
-## Firmware-verziók
+<a id="hardware"></a>
 
-A közösségi vizsgálat a Portal Mini `omni` eszközkódnevű, `3051355900018050` firmware-t és `4.9.227-perf+` kernelt futtató változatát a CVE-2026-43499 tesztelt célpontjaként említi. A lehetséges előnyökről, a korlátokról és a forrásról lásd [a család biztonsági és üzembe helyezési tudnivalóit](/hu/hardware/panels/meta/#cve-2026-43499-and-community-provisioning). A Panel Assistant saját vizsgálatban nem ellenőrizte a sérülékenység kihasználását.
+## Hardver
 
-A [Portal Mini firmware-katalógusában](/hu/hardware/firmware/builds/meta-portal-mini-8/) megtalálod az indexelt buildeket, az eredeti Meta-letöltési címeket és az Internet Archive másolatait.
+|            | Portal Mini                                          |
+| ---------- | ---------------------------------------------------- |
+| Kijelző    | 8 hüvelyk, 1280×800                                  |
+| SoC        | Qualcomm QCS605                                      |
+| RAM        | 3 GB LPDDR4X                                         |
+| Tárhely    | 8 GB                                                 |
+| Android    | 10                                                   |
+| Hang       | Hangszóró, a mikrofonok megléte nincs megerősítve    |
+| Kapcsolat  | Wi-Fi 5, Bluetooth 5.0, USB-C a hangszórórács mögött |
+| Megjelenés | 2019                                                 |
+
+## Firmware
+
+A [Portal Mini firmware-katalógusában](/hu/hardware/firmware/builds/meta-portal-mini-8/) megtalálod az egyes verziókat.
+
+A közösségi kutatások szerint a [CVE-2026-43499](/hu/hardware/panels/meta/#cve-2026-43499-and-community-provisioning) kihasználását a `3051355900018050` firmware-verzión tesztelték. A Panel Assistant működéséhez nincs szükség a sérülékenység kihasználására, és a Panel Assistant csapata ezt nem is tesztelte.
 
 <a id="sources"></a>
 
 ## Források
 
-- [TechInsights, a Facebook Portal Mini DT90GB szétszerelése](https://www.techinsights.com/products/ddt-2007-804) a QCS605 processzorról.
-- [Wikipédia, Meta Portal](https://en.wikipedia.org/wiki/Meta_Portal) a kijelzőről, memóriáról, tárhelyről, Android-verzióról, csatlakozásról és megjelenésről.
+- [TechInsights, a Facebook Portal Mini DT90GB szétszerelése](https://www.techinsights.com/products/ddt-2007-804): a QCS605 processzor.
+- [Wikipédia, Meta Portal](https://en.wikipedia.org/wiki/Meta_Portal): kijelző, memória, tárhely, Android-verzió, csatlakozási lehetőségek és megjelenés.

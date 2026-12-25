@@ -8,40 +8,65 @@ android: '8.1'
 screen: 4.7 pulgadas, 750 × 1334, vertical, horizontal disponible
 support: Completo
 root: userdebug, sin contraseña adb; su para apagar la retroiluminación
-webview: Chromium 107 en 3.5.1; instalación manual de LineageOS 138
-released: '2024-08 (estimado)'
+webview_ships_with: 'Chromium 129.0.6668.70 en el firmware 4.0.12; sin confirmar en otras versiones del firmware'
+webview_can_reach: 'Chromium 138 — instalación manual verificada en firmware userdebug abierto; versión principal máxima para Android 8/9'
+released: '2024-08 (est.)'
 evidence: [bench, open, firmware, documented, owners]
 sidebar:
   label: NSPanel Pro 120P
   order: 2
-sourceCommit: 2ef99e6f646c9c16596e51ebee3c239cce4ec471
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-El **120P** es la variante alargada de la línea [Sonoff NSPanel Pro](/es/hardware/panels/sonoff/), llamada así por la caja de pared europea de 120 mm. Esta página solo recoge sus especificaciones y las diferencias con el [86P](/es/hardware/panels/sonoff/nspanel-pro-86p/); el resto (proceso de root, actualización de WebView, LED, sensores, pasarela Zigbee y particularidades del firmware) se documenta una sola vez en la [página de la familia](/es/hardware/panels/sonoff/), a la que enlazan estas secciones.
+El **120P** es la variante alargada del [Sonoff NSPanel Pro](/es/hardware/panels/sonoff/), llamada así por la caja de pared europea de 120 mm. Cuenta con compatibilidad completa.
+
+La [página del NSPanel Pro](/es/hardware/panels/sonoff/) explica el acceso root, la actualización de WebView y Zigbee. Para elegir entre los dos tamaños, [compáralo con el 86P cuadrado](/es/hardware/panels/sonoff/#variants-86p-and-120p).
+
+<a id="turn-on-debugging"></a>
+
+## Activa la depuración
+
+Para instalar aplicaciones desde tu ordenador, sigue los [pasos para usar adb en el NSPanel Pro](/es/hardware/panels/sonoff/#gaining-adb-and-root-access). Prueba primero los pasos de conexión por red. La disponibilidad de adb por red (puerto TCP 5555) depende del firmware instalado.
+
+:::caution
+En un 120P, al alimentar el panel a través del puerto USB, se inició una actualización de fábrica que borró las aplicaciones y los ajustes. Usa el USB solo si no tienes acceso por red y estás preparado para volver a configurar el panel. El puerto está oculto dentro de la carcasa.
+:::
+
+<a id="specification"></a>
+
+## Especificaciones
+
+|                |                                                                                                                                                                                                 |
+| -------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| SoC            | Rockchip **RK3326-S** (`ro.board.platform=rk3326`, árbol de dispositivos `rockchip,px30`)                                                                                                       |
+| CPU            | 4× **Cortex-A35** hasta **1.512 GHz** (408 MHz en reposo)                                                                                                                                       |
+| GPU            | **Mali-G31**                                                                                                                                                                                    |
+| Pantalla       | **750×1334** vertical, **240 dpi** (ajuste alternativo 250); horizontal disponible; aproximadamente 1 cm más estrecha y más larga que la del [86P](/es/hardware/panels/sonoff/nspanel-pro-86p/) |
+| RAM            | **2 GB** (unos 1960 MB utilizables)                                                                                                                                                             |
+| Almacenamiento | eMMC; `/data` de unos 3.5 GB                                                                                                                                                                    |
+| Android        | 8.1 (API 27)                                                                                                                                                                                    |
+| ABI            | arm64-v8a                                                                                                                                                                                       |
+| Radios         | **Zigbee 3.0** (coordinador Silicon Labs EFR32, consulta [Pasarela Zigbee](/es/hardware/panels/sonoff/#zigbee-gateway)), Wi-Fi, Bluetooth. Sin NFC, IR, Ethernet ni conexión móvil.             |
+| Audio          | **Micrófono** y **altavoz** integrados; el micrófono funciona con el [asistente de voz](/es/manage/voice-assistant/)                                                                            |
+| Lanzamiento    | Alrededor del 14 de agosto de 2024 (estimado, [haade.fr](https://haade.fr/en/blog/special-discount-new-sonoff-nspanel-pro-120-on-itead-site))                                                   |
+
+La línea NSPanel Pro ofrece el **rendimiento más básico** entre los paneles con compatibilidad completa. Consulta [qué rendimiento puedes esperar de tu panel de control](/es/hardware/panels/sonoff/#performance-expectations) y la [comparación de rendimiento](/es/hardware/#performance-comparison).
+
+<a id="check-which-model-you-have"></a>
+
+## Comprueba qué modelo tienes
+
+Ejecuta `adb shell getprop ro.product.version`. En un 120P, la respuesta empieza por `NSPanel120P_`. Ignora `ro.product.model` y `ro.product.device`: el 86P devuelve el mismo valor `px30_evb`.
+
+<a id="firmware-differences"></a>
+
+## Diferencias de firmware
+
+- **Proximidad:** con el firmware 4.x, solo indica si el objeto está cerca o lejos. Consulta [Sensores](/es/hardware/panels/sonoff/#sensors-light-and-proximity-are-app-direct).
+- **ROM completa:** solo figura la versión **4.0.12** en la [página del firmware](/es/hardware/firmware/nspanel-pro/). Las demás versiones que aparecen allí son actualizaciones parciales (diferenciales) o solo de aplicaciones.
+
+<a id="also-sold-as"></a>
 
 ## También se vende como
 
-NSPanel Pro 120, NSPanel Pro 120P, NSPanel120P, NSPanel Pro Gen1, SN_3326S, nspanel-pro-ver120. No debe confundirse con el NSPanel Pro Gen2 ni con las placas Tuya S6E y T6E, que son hardware diferente.
-
-|                |                                                                                                                                                                                                                                                      |
-| -------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| SoC            | Rockchip **RK3326-S** (misma familia PX30/RK3326 que el 86P; `ro.board.platform=rk3326`, árbol de dispositivos `rockchip,px30`)                                                                                                                      |
-| CPU            | 4× **Cortex-A35** hasta **1.512 GHz** (408 MHz en reposo)                                                                                                                                                                                            |
-| GPU            | **Mali-G31** (confirmado en el dispositivo)                                                                                                                                                                                                          |
-| Pantalla       | **750×1334** vertical, **240 dpi** (ajuste alternativo 250); horizontal disponible; aproximadamente 1 cm más estrecho y más largo que el 86P                                                                                                         |
-| RAM            | **2 GB** (unos 1960 MB utilizables)                                                                                                                                                                                                                  |
-| Almacenamiento | eMMC; `/data` de unos 3.5 GB                                                                                                                                                                                                                         |
-| Android        | 8.1 (API 27)                                                                                                                                                                                                                                         |
-| ABI            | arm64-v8a                                                                                                                                                                                                                                            |
-| Radios         | **Zigbee 3.0** (coordinador Silicon Labs EFR32, consulta la [página de la familia](/es/hardware/panels/sonoff/#zigbee-gateway)), Wi-Fi, Bluetooth. Sin NFC, IR, Ethernet ni conexión móvil.                                                          |
-| Lanzamiento    | Hacia agosto de 2024 (estimado); salió a la venta en el sitio de Sonoff alrededor del 14 de agosto de 2024 ([noticia del lanzamiento, haade.fr, agosto de 2024](https://haade.fr/en/blog/special-discount-new-sonoff-nspanel-pro-120-on-itead-site)) |
-
-`ro.product.model` y `ro.product.device` indican ambos `px30_evb`, un nombre de placa Rockchip compartido que _no_ permite distinguir de forma fiable el 120P del 86P; `ro.product.version` utiliza el formato específico `NSPanel120P_x.y.z` (canal OTA `nspanel-pro-ver120`, ROM completa `SN_3326S_750X1334_…`). Por lo demás, el formato OTA sigue al 86P (consulta la [página del firmware](/es/hardware/firmware/nspanel-pro/)). El firmware de proximidad del 120P **siguió siendo binario en 4.x** (el 86P recuperó las lecturas de distancia en 4.0.12; los kernels divergen según el modelo); consulta [Sensores](/es/hardware/panels/sonoff/#sensors-light-and-proximity-are-app-direct) en la página de la familia. Verificado en vivo en un 120P (firmware `NSPanel120P_3.7.1`): `wm size` 750×1334, densidad 240, `ro.board.platform=rk3326`.
-
-:::note
-El Cortex-A35 es un núcleo de eficiencia con un rendimiento por ciclo notablemente inferior al A55 (TPA10) o al A72 (WF1589T). Con 2 GB de RAM, la línea NSPanel Pro ofrece el **rendimiento de entrada** entre los paneles con compatibilidad completa; consulta la [comparación de rendimiento](/es/hardware/#performance-comparison).
-:::
-
-## Acceso inicial de depuración
-
-El acceso a ADB por red en el puerto TCP 5555 sin ordenador depende del firmware instalado; no se ha establecido un interruptor universal. Sigue los [pasos de acceso inicial a ADB del NSPanel Pro](/es/hardware/panels/sonoff/#gaining-adb-and-root-access), incluido el procedimiento USB específico del firmware cuando no haya acceso por red. Los pasos posteriores de root requieren una conexión de depuración existente.
+NSPanel Pro 120, NSPanel Pro 120P, NSPanel120P, NSPanel Pro Gen1, SN_3326S, nspanel-pro-ver120. El 86P también se vende como Gen1. El [NSPanel Pro Gen2](/es/hardware/panels/sonoff/nspanel-pro-gen2-86/) y las placas Tuya S6E y T6E tienen un hardware distinto.

@@ -1,43 +1,39 @@
 ---
 title: Firmware
-description: Durchsuche indexierte Firmware-Builds von Sonoff, Shelly und Meta Portal nach Modell und Version, mit aufgezeichneter Verfügbarkeit und Archivlinks.
-sourceCommit: d065bdd77558dea8c6c28cb09dddd98e83118cf7
+description: Durchsuche indexierte Firmware-Builds von Sonoff, Shelly und Meta Portal nach Modell und Version, mit Angaben zur Verfügbarkeit und Archivlinks.
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 sidebar:
   label: Übersicht
   order: 0
 ---
 
-Hersteller von Wandpanels veröffentlichen fast nichts über ihre Firmware. Download-URLs sind nicht öffentlich aufgelistet, ändern sich ohne Ankündigung und verschwinden, wenn eine neuere Version erscheint. Auch Versionshinweise fehlen häufig. Der Firmware-Index erfasst die gefundenen Builds, damit ein bekannter Build weiterhin gefunden, überprüft und, sofern er archiviert wurde, wiederhergestellt werden kann, nachdem der Hersteller ihn entfernt hat.
+[Finde einen Firmware-Build nach Modell und Version](/de/hardware/firmware/builds/). Wenn der Link des Herstellers nicht mehr funktioniert, nutze die archivierte Kopie, sofern eine verzeichnet ist. Bevor du die Firmware auf einem Panel änderst, lies [Firmware sichern und wiederherstellen](/de/hardware/guides/firmware-backup-and-restore/).
 
-## Was der Index erfasst
+:::danger[Shelly Wall Display: Bei Firmware 2.8.5 oder älter bleiben]
+**Aktualisiere ein X2i, XL, X1i, U1 oder D1 vorerst nicht auf Firmware 2.8.6 oder 2.8.7.** In beiden Versionen ersetzt Shellys eigener Startbildschirm den von dir gewählten, jedes Mal, wenn Shellys Startbildschirm ausgeführt wird oder die Startbildschirm-App wechselt. Keines der beiden Updates lässt sich über das Einstellungsmenü von Shelly rückgängig machen, da mit Version 2.8.6 die Option **Alle Updates deinstallieren** entfallen ist.
 
-Für jedes Firmware-Objekt erfasst der Index das Modell, die Version, die Download-URL und die Größe sowie Verfügbarkeitsprüfungen und Wayback-Aufnahmen, sofern sie verzeichnet sind. [Durchsuche alle indexierten Builds nach Modell und Version](/de/hardware/firmware/builds/). Die [Quelldateien](https://github.com/panel-assistant/panel-assistant.io/tree/main/tools/firmware-index) kombinieren Katalogdaten von Sonoff und Shelly mit manuell geprüften Paketmetadaten von Meta Portal. Die tägliche URL-Überwachung liefert den Verfügbarkeitsverlauf für Sonoff und Shelly.
-
-:::note
-Der Index führt nur Builds auf, die gefunden wurden. Ein fehlender Eintrag lässt nicht erkennen, ob der Hersteller diesen Build veröffentlicht hat.
+Beim ursprünglichen Wall Display und beim X2 (Gen 1, `WallDisplay`) tritt dieses Problem mit dem Startbildschirm nicht auf. Siehe den [Firmwarehinweis zu Shelly](/de/hardware/panels/shelly/#current-firmware-and-compatibility).
 :::
+
+<a id="firmware-by-vendor"></a>
 
 ## Firmware nach Hersteller
 
-:::danger[Shelly Wall Display: Bei Firmware 2.8.5 oder älter bleiben]
-**Aktualisiere moderne Shelly Wall Display-Modelle (X2i, XL, X1i, U1 oder D1) bis zur Qualifizierung nicht auf Firmware 2.8.6 oder 2.8.7.** Auf WallDisplayV2-Modellen entfernt Firmware 2.8.6 die modellspezifische Ausnahmeregel der Gerätebesitzer-Sperre und fügt einen Watchdog für `ACTION_PREFERRED_ACTIVITY_CHANGED` hinzu. Dieser erzwingt erneut Shellys Stargate-Launcher als dauerhaft bevorzugte HOME-App, sobald die Hauptaktivität von Stargate ausgeführt wird oder die HOME-App wechselt (Gen 1 `WallDisplay` kompiliert einen No-Op-`DeviceAdminBridge`-Stub und lässt `ShellyDeviceAdminReceiver` sowie `PreferredActivityReceiver` weg, sodass diese HOME-Sperre dort nicht durchgesetzt wird). Außerdem entfällt **Alle Updates deinstallieren**. Firmware 2.8.7 behält dieselbe Sperre bei. Siehe [Firmwarehinweis zur Shelly Wall Display-Familie](/de/hardware/panels/shelly/#current-firmware-and-compatibility).
-:::
+- **Sonoff NSPanel Pro:** [Download-Adressen, Update-Pfad und Anleitung zum Flashen](/de/hardware/firmware/nspanel-pro/). Der Build-Index führt 86P und 120P separat auf.
+- **Shelly Wall Display:** [Einen Build auswählen und installieren](/de/hardware/panels/shelly/#firmware-ota-mechanism). Der Build-Index zeigt, welche Update-Dateien die einzelnen dokumentierten Modelle verwenden.
+- **Meta Portal:** [Builds für jedes Modell](/de/hardware/panels/meta/#firmware) mit archivierten Herstellerdownloads.
+- **Smatek S9E:** [Die beiden von uns analysierten Herstellerversionen](/de/hardware/panels/smatek/s9e/#firmware-versions). Die ursprünglichen Downloads funktionieren nicht mehr.
 
-- [Sonoff NSPanel Pro](/de/hardware/firmware/nspanel-pro/): das URL-Schema des CoolKit-CDN, die Überprüfung einer URL, der Update-Pfad und das an der Hardware verifizierte Flash-Verfahren. Seine [Builds für 86P und 120P](/de/hardware/firmware/builds/) sind separat aufgeführt.
-- Shelly Wall Display: Die OTA-Zweige, Update-Endpunkte und das Dateiformat sind auf der [Seite zur Shelly Wall Display-Produktfamilie](/de/hardware/panels/shelly/#firmware-ota-mechanismus) beschrieben. Der [Build-Index](/de/hardware/firmware/builds/) ordnet die gemeinsam genutzten OTA-Zweige den jeweiligen dokumentierten Modellen zu.
-- Smatek S9E: Die beiden analysierten Original-Firmware-Images und ihre Unterschiede sind auf der Seite [Smatek S9E](/de/hardware/panels/smatek/s9e/#firmwareversionen) beschrieben.
-- [Meta Portal](/de/hardware/panels/meta/): Der [Build-Index](/de/hardware/firmware/builds/) enthält manuell geprüfte Paketmetadaten und Links zu archivierten Herstellerdownloads.
+Falls dein Panel noch nicht aufgeführt ist, [sende uns eine Kopie seiner Firmware](/de/hardware/firmware/submit/). Damit hilfst du uns, die Unterstützung dafür hinzuzufügen.
 
-Bevor du die Firmware auf einem Panel änderst, lies [Firmware sichern und wiederherstellen](/de/hardware/guides/firmware-backup-and-restore/).
+Der Index führt nur Builds auf, die gefunden wurden. Ein fehlender Build kann also trotzdem existieren. Ein Eintrag bedeutet nicht, dass wir den Build bewertet haben.
 
-Um die Unterstützung für ein bisher nicht abgedecktes Panel zu erleichtern, kannst du nach der Anleitung [Einen Firmware-Dump einreichen](/de/hardware/firmware/submit/) einen ADB-Dump mit rein lesendem Zugriff erstellen, sensible Kennungen entfernen lassen und das Archiv teilen.
-
-<span id="firmware-updates-and-capabilities"></span>
+<a id="firmware-updates-and-capabilities"></a>
 
 ## Firmware-Updates und Funktionen
 
-Die Bewertungen neuer Panel-Produktfamilien und Firmware-Veröffentlichungen der Hersteller durch Panel Assistant berücksichtigen sowohl Sicherheitskorrekturen als auch nützliche Zugriffsmöglichkeiten für Eigentümer, einschließlich potenzieller [Zugangswege über CVE-2026-43499](/de/hardware/guides/root-access/#mögliche-zugangswege-auf-anderer-firmware). Ein indexierter Download ist kein Beleg dafür, dass ein Build bewertet wurde.
+Ein Update kann eine Sicherheitslücke schließen und zugleich den Zugriff sperren, den Funktionen von Panel Assistant benötigen. Prüfe vor dem Update die Angaben zu deinem genauen Modell und Build auf der [Seite deines Panels](/de/hardware/#panels). Wenn du ein Update aufschiebst, fehlen dir auch die darin enthaltenen Sicherheitskorrekturen. Wäge ihren Nutzen gegen den Zugriff ab, den du verlieren würdest.
 
-Wenn nachgewiesen ist, dass ein Update einen Zugang schließt, der nützliche Funktionen von Panel Assistant ermöglicht, sollten die Hinweise zum jeweiligen Modell die genauen funktionierenden und betroffenen Builds, die verlorene Funktion, die Sicherheitsfolgen des Beibehaltens des älteren Builds und den verfügbaren Wiederherstellungsweg nennen. Das Aufschieben dieses konkreten Updates kann dann empfohlen werden, wenn der Nutzen der Funktion die damit verbundenen Sicherheitsnachteile für diese Konfiguration rechtfertigt. Dies ist keine Empfehlung, jede verwundbare Firmware beizubehalten oder ein Panel auf eine ältere Firmware zurückzusetzen.
+Die Empfehlung, ein bestimmtes Update aufzuschieben, ist keine Empfehlung, zu einer älteren Firmware-Version zurückzukehren oder jede alte Firmware beizubehalten.
 
-Gleiche vor deiner Entscheidung dein genaues Modell und deinen Build mit diesen Hinweisen ab. Eine Korrektur im Upstream-Linux beweist nicht, dass ein Hersteller sie ausgeliefert hat; eine unveränderte Kernel-Version beweist nicht, dass sie fehlt. Ohne verifizierte, buildspezifische Belege solltest du sowohl den Erhalt der Funktionen als auch den Status der Verwundbarkeit als unbekannt betrachten.
+Wenn die Seite deines Panels deinen Build nicht abdeckt, betrachte es als ungeklärt, welchen Zugriff du verlieren würdest und ob die Sicherheitslücke behoben ist. An der [Kernel-Version allein](/de/hardware/guides/root-access/#potential-routes-on-other-firmware) lässt sich nicht erkennen, ob eine Sicherheitslücke behoben ist.

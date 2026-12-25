@@ -1,40 +1,41 @@
 ---
 title: A Home Assistant modern felületének verzióküszöbe
-description: A Home Assistant modern és régebbi változatban kínálja az irányítópultot. A panel böngészőmotorja dönti el, melyiket kapja meg. Itt találod a mai küszöböt, a változásait és a régebbi változat hátrányait.
+description: Melyik a legrégebbi böngészőmotor, amely még megkapja a Home Assistant modern irányítópultját, milyen hátrányokkal jár, ha a verzió nem éri el a küszöböt, és hogyan változott a küszöb?
 sidebar:
   label: A modern felület verzióküszöbe
   order: 2.5
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
 import FrontendFloor from '../../../../../components/FrontendFloor.astro';
 
-A Home Assistant két változatban adja ki az irányítópultot. Amikor egy panel megnyitja a Home Assistantot, az oldal ellenőrzi a böngészőmotort. A **modern felület verzióküszöbét** elérő vagy meghaladó motor a modern változatot kapja. A régebbi motoroknak szánt változat régebbi JavaScriptre van átalakítva, és kompatibilitási kódot is tartalmaz.
+Ellenőrizd, hogy a panel böngészőmotorjának verziója eléri-e a **modern felület** alább megadott **verzióküszöbét**. A régebbi motorok a Home Assistant irányítópultjának régi motorokhoz készült, lassabb változatát kapják.
+
+A legtöbb panelen az Android rendszer-WebView-ja a böngészőmotor, így annak Chromium-verzióját kell összehasonlítani a küszöbbel. [A rendszer-WebView frissítése](/hu/hardware/guides/update-the-webview/) bemutatja, hogyan állapíthatod meg és frissítheted a verziót.
 
 <FrontendFloor current />
 
-A legtöbb panelen az Android rendszer-WebView-ja a böngészőmotor, így annak Chromium-verzióját kell összehasonlítani a küszöbbel. [A rendszer-WebView frissítése](/hu/hardware/guides/update-the-webview/) bemutatja, hogyan állapíthatod meg és frissítheted a verziót.
+A küszöb minden Home Assistant-kiadással változhat. A Chromium küszöbe a 2026.9-es kiadás óta nagyjából havonta egy verzióval emelkedik, ezért tartsd naprakészen a WebView-t.
 
 <a id="what-the-legacy-build-costs"></a>
 
 ## A régebbi változat hátrányai
 
-Ha a motor nem annyira elavult, hogy egyáltalán ne tudja megjeleníteni az irányítópultot, a küszöb alatti panelen is látszik az irányítópult. Emiatt könnyű átsiklani a különbség felett.
+A küszöb alatti panelen is látszik az irányítópult, kivéve, ha a motor már túl régi ahhoz, hogy megjelenítse. A régebbi változat hátrányai:
 
-- **Sebesség.** A régebbi változat nagyobb, és több munkát ad a böngészőnek. Ez a panel lassú processzorán az irányítópult első betöltésekor a legfeltűnőbb.
-- **Tesztelés.** A Home Assistant fejlesztői és a felhasználók többsége a modern változatot futtatja. A csak a régebbi változatban jelentkező hibák így később derülnek ki.
-- **Egyéni kártyák.** A HACS-ból telepített kártyák és panelek saját, korszerű böngészőkre írt kódot hoznak magukkal. A Home Assistant ezt nem alakítja át a régebbi változathoz, ezért elavult motoron egyes kártyák és panelek nem töltődnek be.
-- **Biztonsági javítások.** A Chromium csak a jelenlegi verzióihoz ad ki biztonsági javításokat. Ezek a Home Assistant küszöbe felett vannak, így a küszöb alatti motor már nem kap ilyen javításokat.
+- **Sebesség.** A régebbi változat nagyobb, és jobban terheli a panel processzorát. Ez az irányítópult első betöltésekor a legfeltűnőbb.
+- **Tesztelés.** A Home Assistant felhasználóinak többsége a modern változatot futtatja, így később derülnek ki azok a hibák, amelyek csak a régebbi változatban jelentkeznek.
+- **Egyéni kártyák.** Régi böngészőmotoron egyes HACS-ból telepített kártyák és panelek nem töltődnek be.
+- **Biztonsági javítások.** A Chromium csak a jelenlegi verzióihoz ad ki biztonsági javításokat. Ezek a küszöb felett vannak, így a küszöb alatti motor már nem kap ilyen javításokat.
 
-## A küszöb változik
-
-A Home Assistant az egyes kiadások felületének összeállításakor használt böngészőverziókból határozza meg a küszöböt, így az kiadásonként változhat. A Chromium küszöbe 2025 és 2026 nagy részében 109 volt, amíg a Home Assistant 2026.9 nem emelte 129-re. Azóta nagyjából havonta egy verziót emelkedik. A ma megfelelő WebView frissítés nélkül később a küszöb alá kerülhet.
-
-A Panel Assistant egyik fő célja, hogy minden panel a küszöb felett maradjon.
+<a id="floor-history"></a>
 
 ## A küszöb változásai
 
-A táblázat azt a legkisebb motorverziót mutatja, amely az egyes Home Assistant-kiadásokkal a modern változatot kapja, a 2025.1-es kiadástól kezdve. Az Edge, az Opera és a Samsung Internet akkor kapja meg a modern változatot, ha a böngésző saját verziója eléri a neki megfelelő oszlopban megadott értéket, vagy a benne lévő Chromium verziója eléri a Chromium oszlopban szereplő értéket. Így egy Home Assistant-frissítés akkor is átválthatja őket a régebbi változatra, ha a Chromium oszlopa nem változik. A többi Chromium-alapú böngésző akkor kapja meg a modern változatot, ha a Chromium-verziója eléri a Chromium oszlopban megadott értéket. Ha az iPad asztali webhelyet kér, ami az alapértelmezett, a Home Assistant úgy látja, mintha Macen futó Safari lenne. Egyébként iPhone-ként jelenik meg.
+A táblázat a 2025.1-es kiadástól kezdve minden kiadáshoz megadja azokat a legkisebb motorverziókat, amelyek már megkapják a modern változatot.
+
+- Az Edge, az Opera és a Samsung Internet akkor kapja meg a modern változatot, ha a böngésző saját verziója eléri a neki megfelelő oszlopban megadott értéket, vagy a benne lévő Chromium verziója eléri a Chromium oszlopban szereplő értéket.
+- A többi Chromium-alapú böngészőre a Chromium oszlopban megadott érték vonatkozik.
+- Ha az iPad az alapértelmezett beállítás szerint a webhelyek asztali változatát kéri, akkor Macen futó Safarinak számít. Egyébként iPhone-nak számít.
 
 <FrontendFloor />
-
-A táblázat az egyes kiadások felületén futó `isModern` tesztből készül. A teszt a Home Assistant által rögzített verziójú `home-assistant-frontend` csomag `hass_frontend/index.html` fájljában található. A táblázat automatikusan frissül, amikor megjelenik egy új Home Assistant-kiadás.

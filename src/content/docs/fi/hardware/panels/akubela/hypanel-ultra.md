@@ -11,8 +11,16 @@ sold_as:
     name: PH81
     note: HyPanel Ultra -malliperhe
 evidence: [documented]
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-HyPanel Ultra (PH81) käyttää Android 12:ta. Sen 10,36 tuuman kosketusnäytön tarkkuus on 2000 × 1200. Sekä PH81-ST:ssä että PH81-PoE-ST:ssä on Ethernet ja RS485. PoE-versio tukee virransyöttöä Ethernetin kautta, ja siinä on kaksi potentiaalivapaata kosketinlähtöä. PH81-ST:ssä on kuusi potentiaalivapaata kosketinlähtöä. [Akubela HyPanel Ultran tuotesivu](https://www.akubela.com/products/hypanel-ultra), [tekniset tiedot](https://www.akubela.com/parameter?id=ph81-param).
+Ei ole varmistettu, voiko Panel Assistantin asentaa HyPanel Ultra (PH81) -paneeliin tai toimiiko se siinä.
 
-Akubelan ohjeen mukaan kolmannen osapuolen APK-paketteja voi asentaa paneelin verkkoportaalin kautta laiteohjelmistoversiosta 281.1.31.18 alkaen. Panel Assistantin asennusta ja integraatiota ei ole varmennettu. [Akubelan APK-asennusohje](https://knowledge.akuvox.com/docs/install-third-party-app-on-akubela-panels).
+Akubelan [ohjeessa kolmannen osapuolen Android-sovellusten (APK-tiedostojen) asentamiseen](https://knowledge.akuvox.com/docs/install-third-party-app-on-akubela-panels) käytetään paneelin verkkoportaalia. Asennus vaatii laiteohjelmistoversion 281.1.31.18 tai uudemman.
+
+Paneelissa on Android 12, 10,36 tuuman kosketusnäyttö, jonka tarkkuus on 2000 × 1200, sekä Ethernet ja RS485.
+
+- **PH81-ST:** kuusi potentiaalivapaata kosketinlähtöä.
+- **PH81-PoE-ST:** kaksi potentiaalivapaata kosketinlähtöä ja mahdollisuus virransyöttöön Ethernet-kaapelin kautta.
+
+Lähteet: [tuotesivu](https://www.akubela.com/products/hypanel-ultra), [tekniset tiedot](https://www.akubela.com/parameter?id=ph81-param).

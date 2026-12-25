@@ -1,64 +1,77 @@
 ---
 title: Meta Portal Go
-description: Характеристики Meta Portal Go, 10.1-дюймового Portal 2021 року з акумулятором, і чого очікувати від роботи Panel Assistant на ньому за результатами вимірювань на Portal 10 дюймів (2-ге покоління).
+description: Чого очікувати від роботи Panel Assistant на Meta Portal Go, 10,1-дюймовому Portal 2021 року з акумулятором. Поки що не перевірено.
 vendor: Meta
 model: Portal Go
 soc: Не оприлюднено
 android: '10'
-screen: 10.1 дюйма, 1280 × 800
+screen: 10,1 дюйма, 1280 × 800
 support: Не перевірено
 root: Root-доступ не потрібен; імовірно, достатньо перемикача ADB від Meta
-webview_ships_with: 'Для цієї моделі не встановлено'
-webview_can_reach: 'Для цієї моделі не встановлено. На Portal 10 дюймів (2-ге покоління) підтверджено, що штатна прошивка дозволяє використовувати лише WebView від Meta.'
+webview_ships_with: 'Для цієї моделі версія невідома'
+webview_can_reach: 'Версія невідома — прошивка приймає лише WebView від Meta, тому підвищити версію може лише Meta. Це з’ясовано з аналізу прошивки, але на пристрої ще не перевірено'
 released: '2021'
 evidence: [documented, platform]
 sidebar:
   label: Portal Go
   order: 4
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-<div lang="en">
+**Не перевірено:** Panel Assistant ще не запускали на жодному Portal Go. Посилання нижче ведуть до інструкцій для [Portal 10" (2-ге покоління)](/uk/hardware/panels/meta/portal-10-gen2/) — моделі, яку ми перевірили. Більшість інструкцій має підійти й тут, адже обидві моделі працюють на Android 10 з однаковим програмним забезпеченням Meta.
 
-:::note
-**Не перевірено.** Проєкт ще не запускав Panel Assistant на Portal Go й не отримував кодову назву, яку повідомляє Android. У Panel Assistant 1.1 Portal Go має власний профіль. Застосунок панелі вибирає його, коли Portal повідомляє `terry` — кодову назву цієї моделі за даними спільноти. Профіль ще не підтверджено на пристрої. Камера й мікрофон залишаються вимкненими до перевірки на цій моделі. Профіль декларує акумулятор, тож панель надає Home Assistant датчики рівня заряду, стану, температури та справності акумулятора, а також бінарний датчик підключення зовнішнього живлення.
-:::
+На Portal Go можливі дві відмінності:
 
-The Portal Go is the portable 2021 Portal: the same 10.1 in, 1280×800 screen size as the 10" (2nd gen), with a 44 Wh battery and a charging cradle. As a wall panel it would normally sit on its cradle; the battery mainly matters because a panel that is always on keeps it fully charged. Meta's ADB documentation covers it, with its USB-C port behind a rubber cover.
+- **Пристрій може відхиляти оновлення застосунку.** На пристроях із кодовою назвою `terry` Panel Assistant поки що не вимикає перевірку застосунків, яку виконує Meta, заставку та панель для проведення пальцем угору. За даними дослідників зі спільноти, саме таку кодову назву має ця модель.
+- **Скидання до заводських налаштувань може не спрацювати.** Спочатку потрібно від’єднати живлення, а ця модель має акумулятор. Скидання стирає всі дані, а для повторного налаштування потрібно ввійти в обліковий запис Meta.
 
-</div>
+<a id="setup"></a>
 
-|             | Portal Go                                                | Portal 10" (2-ге покоління), за вимірюваннями |
-| ----------- | -------------------------------------------------------- | --------------------------------------------- |
-| Екран       | 10.1 дюйма, 1280×800                                     | 10.1 дюйма, 1280×800                          |
-| SoC         | Не оприлюднено                                           | Qualcomm QCS605                               |
-| Камера      | 12 MP, надширококутна                                    | Сенсор 13 MP                                  |
-| Звук        | Чотири мікрофони, два динаміки й низькочастотний динамік | Два мікрофони й один динамік                  |
-| Живлення    | Акумулятор 44 Wh, зарядна підставка                      | Мережевий адаптер                             |
-| Android     | 10                                                       | 10                                            |
-| Рік випуску | 2021                                                     | 2019                                          |
+## Налаштування
 
-<div lang="en">
+1. Прочитайте розділ [Перед купівлею](/uk/hardware/panels/meta/portal-10-gen2/#before-you-buy). Не виходьте з облікового запису Meta, інакше ви можете втратити можливість знову ввімкнути ADB.
+2. [Увімкніть ADB](/uk/hardware/panels/meta/portal-10-gen2/#enabling-adb), щоб установити застосунок із комп’ютера через кабель USB-C для передавання даних. Порт USB-C розташований під гумовою заглушкою.
+3. [Установіть Panel Assistant](/uk/hardware/panels/meta/portal-10-gen2/#installing-panel-assistant).
+4. За бажанням увімкніть **Залишати ADB через USB увімкненим** у розширених налаштуваннях розділу **Система** на сторінці **Налаштувати** на панелі. Після перезапуску ця функція може знову ввімкнути налагодження через USB, але не через мережу.
 
-## Setup and use
+Див. також [що працює](/uk/hardware/panels/meta/portal-10-gen2/#what-works), [поточні обмеження](/uk/hardware/panels/meta/portal-10-gen2/#current-limitations), [оновлення](/uk/hardware/panels/meta/portal-10-gen2/#updates), [конфіденційність](/uk/hardware/panels/meta/portal-10-gen2/#privacy) і [скидання до заводських налаштувань](/uk/hardware/panels/meta/portal-10-gen2/#recovery-factory-reset).
 
-Everything below was measured on the [Portal 10" (2nd gen)](https://panel-assistant.io/hardware/panels/meta/portal-10-gen2/) and is expected to apply here, because this model runs the same Meta software on the same Android 10 platform. It has not been checked on this model. Read each section on that page:
+<a id="camera-voice-and-battery"></a>
 
-- [Before you buy](https://panel-assistant.io/hardware/panels/meta/portal-10-gen2/#before-you-buy): the Meta account that has to stay signed in, and ADB that does not survive a restart.
-- [Enabling ADB](https://panel-assistant.io/hardware/panels/meta/portal-10-gen2/#enabling-adb) and [installing Panel Assistant](https://panel-assistant.io/hardware/panels/meta/portal-10-gen2/#installing-panel-assistant).
-- [What works](https://panel-assistant.io/hardware/panels/meta/portal-10-gen2/#what-works) and [current limitations](https://panel-assistant.io/hardware/panels/meta/portal-10-gen2/#current-limitations).
-- [Updates](https://panel-assistant.io/hardware/panels/meta/portal-10-gen2/#updates), [privacy](https://panel-assistant.io/hardware/panels/meta/portal-10-gen2/#privacy) and the [factory reset](https://panel-assistant.io/hardware/panels/meta/portal-10-gen2/#recovery-factory-reset).
+## Камера, голосовий помічник і акумулятор
 
-On first start the panel app picks the profile from what the Portal reports about itself; see [how the panel app recognises a Portal](https://panel-assistant.io/hardware/panels/meta/#how-to-tell-which-model-you-have). The device codename this model reports is the most useful thing an owner can [send in](https://github.com/panel-assistant/android/issues).
+Нічого з наведеного нижче ще не перевірено на Portal Go.
 
-## Firmware
+- **Камера й голосовий помічник:** спочатку обидва вимкнені. Їх можна ввімкнути на сторінці **Налаштувати**, якщо Android повідомляє про наявність камери й мікрофона.
+- **Акумулятор:** у Home Assistant мають з’явитися датчики рівня заряду, стану, температури та справності акумулятора, а також бінарний датчик **Зовнішнє живлення підключено**. Для цього потрібні Panel Assistant 1.1 і панель, яка повідомляє кодову назву `terry`.
 
-Community research reports Portal Go on `terry`, firmware `5051355900018050`, kernel `4.9.227-perf+`, as a tested target for CVE-2026-43499. See [the family security and provisioning note](https://panel-assistant.io/hardware/panels/meta/#cve-2026-43499-and-community-provisioning) for possible benefits, limits and the source; Panel Assistant has not independently tested this exploit.
+Якщо у вас є Portal Go, будь ласка, [надішліть](https://github.com/panel-assistant/ha-integration/issues/new?template=owner_hardware_report.md) [кодову назву, яку повідомляє пристрій](/uk/hardware/panels/meta/#how-to-tell-which-model-you-have).
 
-See the [Portal Go firmware catalogue](https://panel-assistant.io/hardware/firmware/builds/meta-portal-go/) for indexed builds, original Meta download URLs and Internet Archive copies.
+<a id="hardware"></a>
 
-## Sources
+## Апаратні характеристики
 
-- [Tech Advisor, Portal Go](https://www.techadvisor.com/article/744754/portal-go-everything-you-need-to-know-about-the-portable-portal.html) and [Meta, Portal Go tech specs](https://www.meta.com/gb/portal/products/portal-go/tech-specs/): screen, camera, audio and battery.
-- [Meta for Developers: Portal setup for Android apps](https://developers.meta.com/horizon/documentation/android-apps/portal-setup/): Android version, the ADB procedure and the USB-C port.
+|             | Portal Go                                                |
+| ----------- | -------------------------------------------------------- |
+| Екран       | 10,1 дюйма, 1280×800                                     |
+| SoC         | Не оприлюднено                                           |
+| Камера      | 12 Мп, надширококутна                                    |
+| Звук        | Чотири мікрофони, два динаміки й низькочастотний динамік |
+| Живлення    | Акумулятор 44 Вт·год, зарядна підставка                  |
+| Android     | 10                                                       |
+| Рік випуску | 2021                                                     |
 
-</div>
+<a id="firmware"></a>
+
+## Прошивка
+
+[Збірки прошивки Portal Go та посилання для завантаження](/uk/hardware/firmware/builds/meta-portal-go/).
+
+Дослідники зі спільноти повідомляють, що перевірили вразливість CVE-2026-43499 на пристрої `terry` із прошивкою `5051355900018050` і ядром `4.9.227-perf+`. Panel Assistant не потребує цієї вразливості й не використовує її. Команда Panel Assistant її не перевіряла. Див. [примітку про безпеку](/uk/hardware/panels/meta/#cve-2026-43499-and-community-provisioning).
+
+<a id="sources"></a>
+
+## Джерела
+
+- [Tech Advisor](https://www.techadvisor.com/article/744754/portal-go-everything-you-need-to-know-about-the-portable-portal.html) і [технічні характеристики від Meta](https://www.meta.com/gb/portal/products/portal-go/tech-specs/): екран, камера, звук і акумулятор.
+- [Meta for Developers](https://developers.meta.com/horizon/documentation/android-apps/portal-setup/): версія Android, ADB і порт USB-C.

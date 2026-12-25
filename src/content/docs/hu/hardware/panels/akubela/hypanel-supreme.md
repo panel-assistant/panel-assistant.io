@@ -11,8 +11,18 @@ sold_as:
     name: PHX1
     note: HyPanel Supreme modellcsalád
 evidence: [documented]
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-A HyPanel Supreme (PHX1) Android 12-t futtat. Az Akubela adatlapja szerint a PHX1-ST 12,35 hüvelykes, 2560 × 1600 képpontos érintőkijelzővel, takarófedeles 5 MP-es kamerával, Ethernettel, RS485-tel és hat potenciálmentes kontaktuskimenettel rendelkezik. [Az Akubela HyPanel Supreme termékoldala](https://www.akubela.com/products/hypanel-supreme), [műszaki adatok](https://www.akubela.com/parameter?id=phx1-param).
+A Panel Assistant alkalmazást még nem tesztelték ezen a panelen. Az Akubela útmutatója bemutatja, hogyan telepíthetők [más alkalmazások (APK-fájlok)](https://knowledge.akuvox.com/docs/install-third-party-app-on-akubela-panels) a panel webes felületén keresztül. Ehhez 1001.1.31.37-es vagy újabb firmware szükséges.
 
-Az Akubela dokumentációja szerint a 1001.1.31.37-es vagy újabb firmware-rel a panel webes felületén keresztül telepíthetők a külső fejlesztőktől származó APK-k. A Panel Assistant telepítését és integrációját még nem ellenőrizték. [Az Akubela útmutatója az APK-k telepítéséhez](https://knowledge.akuvox.com/docs/install-third-party-app-on-akubela-panels).
+A panel Android 12-t futtat. Az Akubela a következő adatokat adja meg a PHX1-ST modellhez:
+
+- 12,35 hüvelykes, 2560 × 1600 képpontos érintőkijelző
+- 5 MP-es kamera takarófedéllel
+- Két **mikrofon** és két **hangszóró**; a hangalapú funkciókat még nem tesztelték
+- Ethernet, RS485 és hat potenciálmentes kontaktuskimenet
+
+A méretek, a rögzítés, a tápellátás és a kimenetek névleges értékei az [adatlapon (PDF)](https://shop.cie-group.com/files/HyPanel-Supreme-PHX1-ST.pdf) találhatók.
+
+További források: [termékoldal](https://www.akubela.com/products/hypanel-supreme), [műszaki adatok](https://www.akubela.com/parameter?id=phx1-param).

@@ -1,18 +1,19 @@
 ---
 title: Paneelien laitteisto
-description: Android-paneelien laitteistotiedot ja omistajien raportit sekä kunkin mallin tietolähteet ja asennusrajoitukset.
+description: Android-paneelien laitteistotiedot, omistajien raportit ja asennusrajoitukset.
 sidebar:
   label: Yleiskatsaus
   order: 0
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
 import HardwareTable from '../../../../components/HardwareTable.astro';
 
-Näillä sivuilla kerrotaan, mitä kuhunkin seinäpaneeliin kuuluu ja miten sen laitteistoa ohjataan. Tiedot kattavat järjestelmäpiirin (SoC), LED-valojen ohjauksen, anturit, painikkeet, NFC:n, Zigbeen, releet sekä tavat saada adb-yhteys ja root-oikeudet. Laitteista julkaistaan tuskin lainkaan dokumentaatiota. Tiedot perustuvat siksi oikeilla laitteilla tehtyihin tutkimuksiin, ilmoittajien lähettämiin diagnostiikkatietoihin ja laiteohjelmistojen analyysiin. Tutkituissa laitteissa on joko root-oikeudet, `userdebug`-koontiversio ja `adb root` tai adb-yhteys ilman root-oikeuksia. Kunkin paneelin sivulla kerrotaan, mihin näistä lähteistä sen tiedot perustuvat.
+Avaa paneelisi sivu [alla olevasta taulukosta](#panels). Tarkista laiteohjelmistovaatimukset ennen asennusta.
 
-Kun yhteensopiva paneeli on valmisteltu, Home Assistant asentaa, päivittää ja korjaa sovelluksen. Jotkin [Sonoff NSPanel Pro](/fi/hardware/panels/sonoff/#gaining-adb-and-root-access) -paneelin laiteohjelmistoversiot piilottavat virheenkorjauskytkimen. [Tuya TPA10](/fi/hardware/panels/tuya/tpa10/#webview-update-this-first) -paneelin testatussa laiteohjelmistoversiossa `2.6.8-beta.33` mukana toimitettu WebView on liian vanha nykyiselle Home Assistant -kojelaudalle ja täytyy päivittää käsin. Tarkista laiteohjelmistovaatimukset kunkin paneelin sivulta. [Echo Show 5:n omistajaraportti](/fi/hardware/panels/amazon/echo-show-5-gen2/) koskee yhtä laitetta, jossa oli jo käytössä LineageOS. Raportissa ei ole asennustapaa Fire OS:lle.
-
-Jos paneelisi ei ole luettelossa, tutustu ensin [laiteprofiileihin](/fi/reference/profiles/). Ne kuvaavat paneelin laitteiston ilman, että sinun tarvitsee koota mitään. Jos paneelissasi on kamera, jota ei voi valita kamerakortissa, katso [yhteisön profiilit](/fi/reference/profiles/community/). Merkitse varmentamattomat laitteistotiedot edelleen varmentamattomiksi.
+- **Sonoff NSPanel Pro:** jotkin laiteohjelmistoversiot piilottavat asennuksessa tarvittavan Androidin virheenkorjauskytkimen. [Ota virheenkorjaus käyttöön](/fi/hardware/panels/sonoff/#gaining-adb-and-root-access).
+- **Tuya TPA10:** testatussa laiteohjelmistoversiossa `2.6.8-beta.33` mukana toimitettu WebView (Androidin selainmoottori) on liian vanha nykyiselle kojelaudalle. [Päivitä se käsin](/fi/hardware/panels/tuya/tpa10/#webview-update-this-first).
+- **Puuttuuko paneelisi taulukosta?** Sitä tuetaan silti, jos se [täyttää vaatimukset](/fi/install/supported-panels/#every-other-android-panel).
 
 <a id="panels"></a>
 
@@ -20,88 +21,55 @@ Jos paneelisi ei ole luettelossa, tutustu ensin [laiteprofiileihin](/fi/referenc
 
 <HardwareTable />
 
-**Tuki**-sarakkeen (`support`) arvo **full** tarkoittaa, että projekti on varmentanut laitteistoprofiilin käyttämällään laitteella. **preliminary** tarkoittaa, että projekti on tutkinut käyttämäänsä laitetta ja profiili on edelleen kokeellinen. **community-tested** tarkoittaa, että omistajat käyttävät mallissa Panel Assistantia. **owner report only** tarkoittaa yhtä ilmoitettua kokoonpanoa koskevaa raporttia, jota projekti ei ole varmentanut. **untested** tarkoittaa, että mukana toimitettu profiili vastaa laitetta tai sen odotetaan vastaavan sitä, mutta laitetestaus on vielä tekemättä. **research** tarkoittaa laiteohjelmiston ja dokumentaation analyysia.
+`support`-sarakkeen arvot ovat täysi tuki (profiili varmennettu omalla laitteellamme) ja alustava tuki (oma laitteemme tutkittu, profiili kokeellinen). Muita arvoja ovat yhteisön testaama (omistajat käyttävät Panel Assistantia) ja vain omistajan raportti (yhden omistajan kokoonpano, jota emme ole varmentaneet). Loput arvot ovat testaamaton (laitetestaus vielä tekemättä, vain osalle toimitetaan profiili mukana) ja tutkimus (laiteohjelmiston ja dokumentaation analyysi).
 
-:::tip
-Lue [Laiteohjelmiston varmuuskopiointi ja palautus](/fi/hardware/guides/firmware-backup-and-restore/) ennen kuin muutat rootatun Tuya TPA10- tai Electron WF1589T -paneelin laiteohjelmistoa. Näissä Rockchip-paneeleissa käytetään tavallisen Android-painikeyhdistelmän sijaan komentoa `adb reboot loader` ja työkalua `rkdeveloptool`. Ohje ei koske Shelly-laitteita, paneeleita ilman root-oikeuksia tai laitteistoa, jonka ominaisuuksia ei ole selvitetty. Ohjeessa ei vielä kuvata Maskrom-palautustapaa, jolla voisi kirjoittaa takaisin laitteelle.
+:::caution
+Lue [Laiteohjelmiston varmuuskopiointi ja palautus](/fi/hardware/guides/firmware-backup-and-restore/) ennen kuin muutat rootatun Tuya TPA10 -paneelin tai rootatun Electron WF1589T -paneelin laiteohjelmistoa. Varmuuskopiointi- ja palautusohjeet eivät koske Shelly-paneeleita, paneeleita ilman root-oikeuksia tai laitteistoa, jonka ominaisuuksia emme ole selvittäneet. Oppaassa ei ole valmiita palautusohjeita Maskrom-tilaa varten.
 :::
 
 <a id="known-locked--unsupported-stock-panels"></a>
 
-## Tunnetut lukitut paneelit, joiden vakio-ohjelmistoa ei tueta
+## Tunnetut lukitut paneelit ja paneelit, joiden vakio-ohjelmistoa ei tueta
 
-Joidenkin Android-seinäpaneelien ja älynäyttöjen vakio-ohjelmisto on lukittu niin, että kehittäjäasetukset ja ADB on poistettu käytöstä. Panel Assistantin asentaminen edellyttää tavallista Androidin virheenkorjausyhteyttä, joten näitä laitteita ei tueta niiden vakio-ohjelmistolla. Projekti ei myöskään tarjoa ohjeita käynnistyslataimen lukituksen avaamiseen, laiteohjelmiston kirjoittamiseen tai korotettujen käyttöoikeuksien hankkimiseen. [Valitse paneeli](/fi/install/supported-panels/) erottaa omistajan valmistelemaa Androidia edellyttävät paneelit omaan osioonsa niistä paneeleista, joihin sovelluksen voi asentaa vakio-ohjelmistolla.
+Panel Assistantia ei voi asentaa näiden laitteiden vakio-ohjelmistoon, sillä se estää Androidin virheenkorjauksen. Emme tarjoa ohjeita lukituksen avaamiseen tai laiteohjelmiston kirjoittamiseen. Kaikissa näissä laitteissa toimivat vain 32-bittiset `armeabi-v7a`-sovellukset.
 
-- **[Aqara Panel Hub S1 Plus](/fi/hardware/panels/aqara/panel-hub-s1-plus/)** (`lumi.switch.agl003` / `lumi.switch.acn034`): lukittu käynnistyslatain ja Android 10:n tuotantokoonnos, tyyppiä `user` (`4.5.80_0016.0017`, `ro.secure=1`, `ro.adb.secure=1`, `ro.debuggable=0`, `persist.sys.usb.config=none`) `LumiSettings` ei tarjoa käyttäjälle kehittäjäasetuksia tai ADB-kytkintä; vain 32-bittinen `armeabi-v7a`. Sivulla on laitteistotiedot omistajan valmisteleman laitteen tukitasolla.
-- **[Amazon Echo Show 5 / 8 ja Echo Spot (MT8163)](/fi/hardware/panels/amazon/echo-show-5-gen2/)** (`checkers`, `cronos`, `crown`, `rook`): Tehdasversio Fire OS:stä ei ole tuettu. Vain 32-bittinen `armeabi-v7a`. LineageOS 18.1:n yhteisöprofiilit asennetaan tuomalla. Panel Assistant 1.1:ssä ne tarkistavat `ro.product.system.device`-arvon ja LineageOS-koontiversion tunnisteen, käyttävät `AccessibilityService`-palvelua ilman root-oikeuksia ja sammuttavat näytön oletuksena `brightness-zero`-toiminnolla (ei `bl_power`-solmua). Echo Spotilla (`rook`) on oma profiili, joka käyttää vain ympäristön valoanturia. Echo Show 5/8:n kameran fyysisen sulkimen kytkintä voi vain lukea. Aiempi 1.0:n `cronos`-luonnos käyttää `brightness-zero`-toimintoa, ja se edeltää LineageOS-tarkistuksia ja root-oikeuksista luopumista.
-- **[Lenovo ThinkSmart View](/fi/hardware/panels/lenovo/thinksmart-view/)** (`CD-18781Y` / `starfire`): Lenovon vakio-ohjelmisto (Microsoft Teams- tai Zoom-versio) on lukittu eikä sitä tueta; vain 32-bittinen `armeabi-v7a` (`com.android.webview` tukee Android 8.1:ssä enintään Chromium 138:aa). Saatavilla on pelkästään tuotava LineageOS 15.1 (Android 8.1) -yhteisöprofiili (profiilin versio `0.4.0` paneelisovellukselle 1.1.0+ lisää tarkistuksen `ro.lineage.device=starfire`; linkitetty `0.3.0`-luonnos on ajalta ennen sitä). Sivulla on laitteistotiedot omistajan valmisteleman laitteen tukitasolla.
+- **[Aqara Panel Hub S1 Plus](/fi/hardware/panels/aqara/panel-hub-s1-plus/)** (`lumi.switch.agl003`, `lumi.switch.acn034`): lukittu käynnistyslatain, ei virheenkorjauskytkintä.
+- **[Amazon Echo Show 5 / 8 ja Echo Spot (MT8163)](/fi/hardware/panels/amazon/echo-show-5-gen2/)** (`checkers`, `cronos`, `crown`, `rook`): Fire OS:ää ei tueta. Vain tuomalla käyttöön otettavat yhteisöprofiilit edellyttävät, että laitteessa on jo käytössä LineageOS 18.1. Omistajan raportti koskee yhtä Echo Show 5 -laitetta.
+- **[Lenovo ThinkSmart View](/fi/hardware/panels/lenovo/thinksmart-view/)** (`CD-18781Y`, `starfire`): vain tuomalla käyttöön otettava yhteisöprofiili edellyttää, että laitteessa on jo käytössä LineageOS 15.1 (Android 8.1). Nykyinen versio vaatii paneelisovelluksen version 1.1. Vanhempi `0.3.0`-luonnos on tarkoitettu versiolle 1.0. WebView’n voi päivittää enintään Chromium-versioon 138.
 
 <a id="guides-and-tools"></a>
 
 ## Oppaat ja työkalut
 
-- [Adb:n ja root-oikeuksien käyttöönotto](/fi/hardware/guides/root-access/) antaa yleiskuvan ja linkittää kunkin mallin ohjeeseen.
-- [Järjestelmän WebView’n päivittäminen](/fi/hardware/guides/update-the-webview/) käsittelee näiden paneelien yleisintä ensimmäisen käynnistyksen ongelmaa ja luettelee paneeleittain niiden tehdasversiot sekä toimiviksi todetut korvaavat versiot.
-- [Laiteohjelmiston varmuuskopiointi ja palautus](/fi/hardware/guides/firmware-backup-and-restore/) kuvaa osioiden varmuuskopioinnin verkon kautta ja palautuksen Loader-tilassa rootatuilla Rockchip-paneeleilla.
-- [Laiteohjelmistot](/fi/hardware/firmware/) sisältää Sonoff NSPanel Pro -paneelin laiteohjelmistoluettelon ja ohjeet laiteohjelmiston kirjoittamiseen.
-- [Kolmannen osapuolen työkalut](/fi/hardware/tools/) luettelee kaikki näiden sivujen käyttämät ulkoiset työkalut ja niiden käyttötarkoitukset.
-
-<a id="method"></a>
-
-## Menetelmä
-
-- **Laitteessa olevat piirit.** Ajureihin sidottujen I²C-laitteiden nimet luetaan polusta `/sys/bus/i2c/devices/*/name` eikä hakemistosta `…/drivers/`. Rockchipin piirilevyjen tukipaketteihin käännetään mukaan satoja valinnaisia ajureita, joten hakemiston `drivers/` luettelo antaisi laitteista selvästi liian suuren määrän.
-- **Tietoliikenne.** `pm list features` (`nfc`, `consumerir`, `bluetooth`, `ethernet` ja niin edelleen) sekä hakemiston `/dev` laitetiedostot.
-- **Androidin tarjoamat anturit.** `dumpsys sensorservice`.
-- **Ohjausrajapinnat.** `/sys/class/leds`, `/dev` ja kunkin LED-laitteen omat määritteet. Jotkin paneelit antavat itse tietoja laitteistostaan. Esimerkiksi TPA10:ssä näitä ovat `avsux_info` ja `avsux_firmware`.
-
-Muita paneeleita koskevat korjaukset ja täydennykset ovat tervetulleita.
-
-Navigointipalkin `Native`-tila (Alkuperäinen) otetaan käyttöön profiilikohtaisesti valmistajasta riippumatta. Mukana toimitettu WF1589T-profiili tarjoaa tämän tilan, koska kyseisen laiteohjelmiston Android-navigointipalkki on varmennettu. Muut profiilit voivat ottaa saman tilan käyttöön, kun niiden järjestelmäpalkki on varmennettu.
+- [adb-yhteyden ja root-oikeuksien käyttöönotto](/fi/hardware/guides/root-access/): yhteyden muodostaminen kuhunkin dokumentoimaamme malliin.
+- [Järjestelmän WebView’n päivittäminen](/fi/hardware/guides/update-the-webview/): jos kojelauta on tyhjä tai ei toimi oikein.
+- [Laiteohjelmistot](/fi/hardware/firmware/): sisältää Shellyn päivitystä koskevan varoituksen.
+- [Kolmannen osapuolen työkalut](/fi/hardware/tools/)
 
 <a id="performance-comparison"></a>
 
 ## Suorituskykyvertailu
 
-Kolmen täysin tuetun paneelin suorituskyky edustaa eri tasoja. **Sonoff NSPanel Pro (PX30)** on perustason malli, **Tuya TPA10 (rk3566)** on keskitasoa ja **Electron WF1589T (rk3576)** on suorituskykyisin. Suunnittelu lähtee näytön muodosta ja koosta. Kahden gigatavun paneeleissa suorituskykyä rajoittaa ennen kaikkea RAM-muisti. Luvut perustuvat paneelisovelluksen omaan suorituskykyraporttiin ja laitteiden teknisiin tietoihin.
+Kolme täysin tuettua paneelia hitaimmasta alkaen.
 
-<a id="specification-ladder"></a>
+|                   | NSPanel Pro (PX30)                               | TPA10 (rk3566)                                                              | WF1589T (rk3576)                                                                                                                                                             |
+| ----------------- | ------------------------------------------------ | --------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Luokka            | Perustaso                                        | Keskitaso                                                                   | Korkea                                                                                                                                                                       |
+| Suoritin          | 4× Cortex-A35, 1,5 GHz                           | 4× Cortex-A55, 1,8 GHz                                                      | 4× A72, 2,1 GHz ja 4× A53, 1,9 GHz                                                                                                                                           |
+| RAM               | 2 GB                                             | 2 GB                                                                        | 4 GB                                                                                                                                                                         |
+| Grafiikkasuoritin | Mali-G31                                         | Mali-G52 (2EE)                                                              | Mali-G52 (MC3)                                                                                                                                                               |
+| Näyttö            | 86P: 480×480, **neliönmuotoinen**, noin 4 tuumaa | 1920×1200, 16:10, noin 10,1 tuumaa                                          | 1920×1200, 16:10, noin 10,1 tuumaa                                                                                                                                           |
+| Virkistystaajuus  | 60 Hz                                            | 56 Hz                                                                       | 60 Hz                                                                                                                                                                        |
+| Asettelu          | Looginen perustiheys 160 dpi, 480×480 dp         | Looginen perustiheys 240 dpi, suositus 212                                  | Looginen perustiheys 160 dpi, 1920×1200 dp. Käyttöliittymä näkyy hyvin pienenä, kunnes [suurennat tiheyttä](/fi/hardware/panels/electron/wf1589t/#display-density-raise-it). |
+| Kamera            | Ei kameraa                                       | GC05A2, `Facing: Back`, H.264-koodaus koodekilla `OMX.rk.video_encoder.avc` | GC05A2, `Facing: Front`, H.264-koodaus koodekilla `c2.rk.avc.encoder`                                                                                                        |
 
-### Teknisten tietojen vertailu
+<a id="choosing-a-dashboard-for-your-panel"></a>
 
-|                   | NSPanel Pro (PX30)                          | TPA10 (rk3566)                                                      | WF1589T (rk3576)                                                                                                                                                                   |
-| ----------------- | ------------------------------------------- | ------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Suoritin          | 4× Cortex-A35, 1,5 GHz                      | 4× Cortex-A55, 1,8 GHz                                              | 4× A72, 2,1 GHz ja 4× A53, 1,9 GHz                                                                                                                                                 |
-| RAM               | 2 GB                                        | 2 GB                                                                | 4 GB                                                                                                                                                                               |
-| Grafiikkasuoritin | Mali-G31                                    | Mali-G52 (2EE)                                                      | Mali-G52 (MC3)                                                                                                                                                                     |
-| Näyttö            | 480×480, **neliönmuotoinen**, noin 4 tuumaa | 1920×1200, 16:10, noin 10,1 tuumaa, noin 226 ppi                    | 1920×1200, 16:10, noin 10,1 tuumaa, noin 226 ppi                                                                                                                                   |
-| Virkistystaajuus  | 60 Hz                                       | 56 Hz                                                               | 60 Hz                                                                                                                                                                              |
-| Asettelu          | Looginen perustiheys 160 dpi, 480×480 dp    | Looginen perustiheys 240 dpi, suositus 212                          | Looginen perustiheys 160 dpi, 1920×1200 dp. Käyttöliittymä näkyy siksi hyvin pienenä, kunnes [suurennat tiheyttä](/fi/hardware/panels/electron/wf1589t/#display-density-raise-it). |
-| Kamera            | Ei kameraa                                  | GC05A2, `Facing: Back`, H.264 koodekilla `OMX.rk.video_encoder.avc` | GC05A2, `Facing: Front`, H.264 koodekilla `c2.rk.avc.encoder`                                                                                                                      |
-| Luokka            | Perustaso                                   | Keskitaso                                                           | Korkea                                                                                                                                                                             |
+## Kojelaudan valinta paneelille
 
-<a id="live-snapshot"></a>
+- **Näyttö:** suunnittele kojelauta paneelin dp-yksikköinä mitatun näyttöalan ja näytön muodon mukaan pikselimäärän sijaan. NSPanel Pro 86P:hen sopii yksi kapea sarake. TPA10:ssä on tilaa usealle sarakkeelle.
+- **NSPanel Pro 120P:** sen 750×1334-näyttö on pystysuuntainen ja tukee myös vaakasuuntaa.
+- **2 GB:n paneelit:** suuri määrä kortteja, suuret kuvat, pitkät historiakaaviot tai kuormittavat mukautetut kortit aiheuttavat uudelleenlatauksia ja nykimistä. Pidä NSPanel Pron kojelaudat kaikkein kevyimpinä, sillä sen suoritin on näistä kolmesta hitain.
+- **WF1589T:** 4 GB:n muistin ansiosta näiltä ongelmilta vältytään pääosin.
 
-### Mittaus käytön aikana
-
-Mittaus havainnollistaa, miten kukin paneeli toimii omalla todellisella kuormallaan. Kyse ei ole kontrolloidusta suorituskykytestistä.
-
-|                      | PX30 (enimmäkseen joutilaana) | WF1589T (aktiivinen kojelauta)       |
-| -------------------- | ----------------------------- | ------------------------------------ |
-| Suoritin             | 9 %                           | 29 %                                 |
-| Kellotaajuus         | 408 MHz (enintään 1512)       | Isot ytimet 1608 MHz (enintään 2112) |
-| RAM-muistia käytössä | 508 / 1960 MB                 | 2265 / 3897 MB                       |
-| Lämpötila            | 49 °C                         | 63 °C                                |
-| Reagointi            | Sujuva, pääsäie 3,6 %         | Sujuva, pääsäie 25,9 %               |
-
-TPA10 sijoittuu suorittimen osalta näiden kahden väliin.
-
-<a id="practical-deployment"></a>
-
-## Käytännön ohjeita käyttöönottoon
-
-- **Suunnittelu lähtee näytön muodosta ja koosta.** NSPanel Pro 86P:n neliönmuotoiseen 480×480-näyttöön (480×480 dp tehdastiheydellä) sopii yksi kapea sarake. NSPanel Pro 120P:n näyttö on pystysuuntainen ja kooltaan 750×1334. Se tukee myös vaakasuuntaa. TPA10:n 10,1 tuuman 1920×1200-näytössä on tilaa monisarakkeisille kojelaudoille. WF1589T:n looginen perustiheys on tehtaalta pieni, joten käyttöliittymä näyttää hyvin pieneltä, kunnes tiheyttä suurennetaan. Suunnittele kojelauta paneelin dp-yksikköinä mitatun näyttöalan ja kuvasuhteen mukaan pikselimäärän sijaan. Androidissa looginen perustiheys eli DPI ohjaa asettelua, kun taas PPI kuvaa fyysistä pikselitiheyttä.
-- **Kahden gigatavun paneeleissa (PX30 ja TPA10) suorituskykyä rajoittaa ennen kaikkea RAM-muisti.** Kojelaudan WebView, Android ja mahdolliset taustasovellukset jakavat noin 2 GB muistia. Raskas kojelauta, jossa on paljon kortteja, suuria kuvia, pitkiä historiakaavioita tai kuormittavia mukautettuja kortteja, aiheuttaa WebView’n uudelleenlatauksia ja nykimistä. WF1589T:n 4 GB lievittää tätä muistipulaa huomattavasti.
-- **NSPanel Prossa on näistä kolmesta hitain suoritin** (Cortex-A35), joten siirtymät ja animaatiot ovat selvästi hitaampia kuin A55- tai A72-laitteilla. Pidä sen kojelaudat mahdollisimman kevyinä.
-- **Kun käytät sisäänrakennettua renderöijää, suodata Home Assistantin entiteettitilaus ennen kuin yksinkertaistat kojelautaa tai vaihdat paneelin.** Automaattinen entiteettien oppiminen estää asiaan kuulumattomia tilatietoja päätymästä WebView’hun. Paneelin tavallinen Home Assistant -yhteys säilyy ennallaan. Katso [suorituskyvyn optimointi](/fi/manage/performance/).
-- **Paneelisovellus mittaa jäljelle jäävät pullonkaulat.** Kojelaudan vasteaika, odottamattomat uudelleenlataukset, suorittimen kellotaajuus ja suorituskyvyn rajoittuminen, muistipaine, kuormittavimmat prosessit ja WebView’n renderöintimittarit auttavat erottamaan laitteiston rajat raskaan kojelaudan tai liiallisen datamäärän aiheuttamasta kuormasta.
+Jos kojelauta toimii hitaasti sisäänrakennetulla renderöijällä, [suodata ensin sen entiteetit](/fi/manage/performance/).

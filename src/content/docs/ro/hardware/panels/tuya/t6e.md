@@ -21,26 +21,59 @@ sold_as:
     name: T6E
     note: Versiunea de 4 inchi cu Android
 evidence: [documented]
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-T6E cu Android este un panou încastrat de 4 inchi, cu ecran de 480 × 480. Smatek indică un cip Rockchip PX30, Android 8.1, 1 GB RAM, 8 GB de stocare, Wi-Fi la 2,4 GHz, BLE și un gateway Zigbee Tuya. [Smatek S6E](/ro/hardware/panels/smatek/s6e/) are o construcție înrudită, cu două relee cablate. [Comparația panourilor Tuya](https://pages.tuya.com/iot/Touch-Control-Panel), [pagina produsului Smatek T6E](https://smatek.com/product/4-inch-smart-control-panel-t6e/).
+Înainte de a cumpăra, verifică dacă în ofertă apar **Rockchip PX30** și **Android 8.1**. Panel Assistant nu a fost încă verificat pe niciun T6E.
 
-:::caution[Atenție la variantele asemănătoare cu Linux pe RK3308, fără Android (TPP01-Z)]
-Comercianții vând în aceleași anunțuri panouri Tuya de 4 inchi cu aspect identic, pe Rockchip RK3308 (256 MB RAM, 256 MB SPI NAND, Linux 5.10), de obicei sub denumirile `TPP01-Z` sau Smatek `P6EL` Linux. Aceste unități nu pot rula aplicații Android sau Panel Assistant. Sunt compatibile doar unitățile cu Android 8.1 pe Rockchip PX30 (`T6E`, `S6E` și Sznaner `86M`, `FX`, `F7`, cu 1–2 GB RAM și 8 GB eMMC).
-:::
+Unele panouri Tuya de 4 inchi arată identic, dar rulează Linux și nu pot rula Panel Assistant. Comercianții vând ambele variante în aceleași anunțuri. Cele cu Linux sunt de obicei etichetate `TPP01-Z` sau Smatek `P6EL` și au un cip Rockchip RK3308 și 256 MB RAM.
+
+## Hardware
+
+Smatek indică următoarele componente. Acestea pot diferi la alte mărci.
+
+- Ecran de 4 inchi, 480 × 480, încastrat în perete
+- 1 GB RAM și 8 GB de stocare
+- Wi-Fi la 2,4 GHz, Bluetooth Low Energy (BLE) și un gateway Zigbee Tuya
+- Două **microfoane** și un **difuzor** de 1 W. Funcțiile vocale nu au fost testate
+
+Surse: [Smatek](https://smatek.com/product/4-inch-smart-control-panel-t6e/), [Tuya](https://pages.tuya.com/iot/Touch-Control-Panel).
 
 <a id="also-sold-as"></a>
 
 ## Alte denumiri comerciale
 
-- Zemismart listează un panou T6E de 4 inchi pentru UE, în ediții Tuya și Alexa. [Oferta Zemismart T6E](https://www.zemismart.com/products/t6e).
-- Manualul unui model Avatto T6E indică PX30 și Android 8.1. Avatto folosește denumirea T6E și pentru o versiune cu Linux și RK3308B-S, numită Smart Control Panel S. Verifică sistemul de operare și procesorul din oferta exactă. [Manualul T6E cu Android (PDF)](https://www.a2t.ro/source/Manual_de_utilizare_T6E_Panel.pdf), [pagina produsului T6E cu Linux](https://avattoeg.com/product/smart-control-panel-s/).
-- Un comerciant listează un panou MOES de 4 inchi cu Android sub denumirea T6E. [Oferta MOES T6E](https://expert-smart1.odoo.com/shop/tuya-4-inch-moes-4-inch-smart-screen-thermostat-control-panel-25548).
+- [Zemismart](https://www.zemismart.com/products/t6e): panou de 4 inchi pentru UE, ediția Tuya sau Alexa.
+- Avatto: un model T6E are [PX30 și Android 8.1](https://www.a2t.ro/source/Manual_de_utilizare_T6E_Panel.pdf). Un alt T6E, [Smart Control Panel S](https://avattoeg.com/product/smart-control-panel-s/), rulează Linux pe un RK3308B-S.
+- MOES: T6E de 4 inchi cu Android, conform [ofertei unui comerciant](https://expert-smart1.odoo.com/shop/tuya-4-inch-moes-4-inch-smart-screen-thermostat-control-panel-25548).
 
 <a id="panel-assistant-profile"></a>
 
 ## Profilul Panel Assistant
 
-În versiunile actuale care selectează profilul Sonoff NSPanel Pro doar pe baza identificatorilor Android comuni, un nume de model sau de dispozitiv care conține `px30` ori `rk3326` sau o versiune de produs care începe cu `s6_android_` poate face ca un T6E sau S6E să primească numele și setările Sonoff. Profilul Sonoff presupune directorul gateway-ului Zigbee Sonoff și ascunderea barei native de navigare. Recunoaște pachetul lansatorului eWeLink și nu definește linii pentru releele S6E. În Panel Assistant 1.1, aceste panouri au profiluri experimentale dedicate: `smatek-t6e-s6e` (Smatek T6E/S6E) și `sznaner-px30` (Sznaner 86M de 4 inchi, FX de 6,8 inchi și F7 de 7 inchi), cu distingerea la rulare a variantelor `px30_evb`. Acestea rămân neverificate pe hardware real. [Raportul despre imaginea instalată pe o posibilă placă S6E](https://github.com/seaky/nspanel_pro_tools_apk/issues/196#issuecomment-2614483736), [discuția cu un proprietar de T6E](https://github.com/seaky/nspanel_pro_tools_apk/discussions/201).
+Folosește Panel Assistant 1.1 sau o versiune mai nouă. Aplicația recunoaște aceste panouri și aplică unul dintre cele două profiluri experimentale, încă neverificate pe panouri reale:
 
-Analiza firmware-ului celor două familii indică Android 8.1 (API 27, `arm64-v8a` + `armeabi-v7a`), doar `com.android.webview` (până la Chromium 138) și `ISRG Root X1`, fără `ISRG Root X2`. Tablourile de bord Home Assistant moderne pe panouri API 27 necesită `com.android.webview` actualizat (până la Chromium 138) sau motorul de randare integrat, iar conexiunile HTTPS necesită un certificat cu lanț ancorat în X1. Firmware-ul S6E și rapoartele proprietarilor indică un radio Zigbee pe `/dev/ttyS5` (trebuie oprite procesele din `/oem/ember-host/bin/*` și `ty_launcher`), un senzor de climă CHT8305 opțional pe `twi.1` și linii opționale pentru relee la `gpio114` și `gpio115`. Imaginile Sznaner `86M`/`FX`/`F7` expun `/proc/vendor/relay_{first..forth}` și Zigbee pe `/dev/ttyS3`. Instalarea Panel Assistant și controlul releelor și al modulului radio rămân neverificate pe hardware real. [Raportul despre portul serial Zigbee](https://github.com/seaky/nspanel_pro_tools_apk/discussions/147), [raportul despre directorul gateway-ului](https://github.com/seaky/nspanel_pro_tools_apk/discussions/164#discussioncomment-11735301), [raportul despre releele S6E](https://github.com/seaky/nspanel_pro_tools_apk/issues/95), [comparația firmware-ului T6E](https://github.com/seaky/nspanel_pro_tools_apk/issues/102#issuecomment-2654668918).
+- `smatek-t6e-s6e`: Smatek T6E și modelul înrudit [S6E](/ro/hardware/panels/smatek/s6e/)
+- `sznaner-px30`: Sznaner 86M de 4 inchi, FX de 6,8 inchi și F7 de 7 inchi
+
+Aceste profiluri nu controlează releele sau modulul radio Zigbee.
+
+**Profil greșit:** versiunile anterioare versiunii 1.1 pot atribui unui T6E sau S6E numele și setările Sonoff NSPanel Pro. Versiunea 1.1 face în continuare acest lucru dacă versiunea produsului începe cu `s6_android_` sau dacă este instalat software-ul eWeLink. Rapoarte: [panou cu firmware înlocuit, posibil un S6E](https://github.com/seaky/nspanel_pro_tools_apk/issues/196#issuecomment-2614483736), [proprietar de T6E](https://github.com/seaky/nspanel_pro_tools_apk/discussions/201).
+
+**WebView:** tablourile de bord Home Assistant actuale necesită o versiune de `com.android.webview` mai nouă decât cea preinstalată pe panou. Cea mai nouă versiune compatibilă este Chromium 138. [Actualizarea WebView](/ro/hardware/guides/update-the-webview/) nu a fost confirmată pe acest panou.
+
+**HTTPS:** lanțul de certificare al unui certificat Let's Encrypt trebuie să se încheie la `ISRG Root X1`, deoarece firmware-ul nu include `ISRG Root X2`. [Remedierea unei erori de certificat](/ro/manage/troubleshooting/#https-and-lets-encrypt-certificate-errors).
+
+<a id="reported-wiring"></a>
+
+## Conexiuni raportate
+
+| Componentă         | S6E                                | Sznaner 86M, FX și F7               |
+| ------------------ | ---------------------------------- | ----------------------------------- |
+| Modul radio Zigbee | `/dev/ttyS5`                       | `/dev/ttyS3`                        |
+| Relee              | `gpio114` și `gpio115` (opționale) | `/proc/vendor/relay_{first..forth}` |
+| Senzor de climă    | CHT8305 pe `twi.1` (opțional)      | Fără date                           |
+
+Pe S6E, trebuie oprite procesele din `/oem/ember-host/bin/*` și `ty_launcher` înainte ca alte programe să poată folosi modulul radio Zigbee.
+
+Din analiza firmware-ului și rapoartele proprietarilor: [portul serial Zigbee](https://github.com/seaky/nspanel_pro_tools_apk/discussions/147), [directorul gateway-ului](https://github.com/seaky/nspanel_pro_tools_apk/discussions/164#discussioncomment-11735301), [releele S6E](https://github.com/seaky/nspanel_pro_tools_apk/issues/95), [comparația firmware-ului T6E](https://github.com/seaky/nspanel_pro_tools_apk/issues/102#issuecomment-2654668918).

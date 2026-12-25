@@ -4,16 +4,23 @@ description: Dane techniczne panelu Akubela HyPanel Ultra (PH81) i informacje pr
 vendor: Akubela
 model: HyPanel Ultra
 android: '12'
-screen: 10.36 in, 2000 × 1200
-support: Untested
+screen: 10,36 cala, 2000 × 1200
+support: Nie przetestowano
 sold_as:
   - brand: Akubela
     name: PH81
     note: Rodzina modeli HyPanel Ultra
 evidence: [documented]
-sourceCommit: 0551cf94ff4c6a2a0712df07f29e36e00e5f7601
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-HyPanel Ultra (PH81) działa na Androidzie 12. Jego ekran dotykowy o przekątnej 10,36 cala ma rozdzielczość 2000 × 1200. Zarówno PH81-ST, jak i PH81-PoE-ST mają interfejsy Ethernet i RS485. Wariant PoE obsługuje zasilanie przez Ethernet i ma dwa wyjścia bezpotencjałowe. PH81-ST ma sześć wyjść bezpotencjałowych. [Strona produktu Akubela HyPanel Ultra](https://www.akubela.com/products/hypanel-ultra), [specyfikacja](https://www.akubela.com/parameter?id=ph81-param).
+Nie potwierdzono, czy Panel Assistant da się zainstalować ani czy działa na panelu HyPanel Ultra (PH81).
 
-Akubela opisuje instalowanie aplikacji innych producentów z plików APK przez portal WWW panelu z oprogramowaniem układowym w wersji 281.1.31.18 lub nowszej. Instalacji ani integracji Panel Assistant na tym modelu jeszcze nie zweryfikowano. [Poradnik firmy Akubela dotyczący instalowania aplikacji innych producentów z plików APK](https://knowledge.akuvox.com/docs/install-third-party-app-on-akubela-panels).
+W [poradniku dotyczącym instalowania aplikacji innych producentów na Androida (pliki APK)](https://knowledge.akuvox.com/docs/install-third-party-app-on-akubela-panels) firma Akubela opisuje instalację przez portal WWW panelu. Wymaga ona oprogramowania układowego w wersji 281.1.31.18 lub nowszej.
+
+Panel ma system Android 12, ekran dotykowy o przekątnej 10,36 cala i rozdzielczości 2000 × 1200 oraz interfejsy Ethernet i RS485.
+
+- **PH81-ST:** sześć wyjść bezpotencjałowych.
+- **PH81-PoE-ST:** dwa wyjścia bezpotencjałowe i możliwość zasilania przez kabel Ethernet.
+
+Źródła: [strona produktu](https://www.akubela.com/products/hypanel-ultra), [specyfikacja](https://www.akubela.com/parameter?id=ph81-param).

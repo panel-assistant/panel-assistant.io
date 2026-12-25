@@ -10,50 +10,61 @@ support: Teszteletlen
 root: Ezen a modellen nem igazolt
 webview_ships_with: 'Nem ismert'
 webview_can_reach: 'Nem ismert. Ezen a modellen nincs igazolt mód a WebView-szolgáltató frissítésére.'
-released: '2026-07 (becslés)'
+released: '2026-07 (est.)'
 evidence: [firmware, documented, platform]
 sidebar:
   label: Wall Display X1i
   order: 3
-sourceCommit: d065bdd77558dea8c6c28cb09dddd98e83118cf7
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
 :::danger[Maradj a 2.8.5-ös vagy korábbi firmware-nél]
-**Ne frissítsd a Shelly Wall Display X1i panelt a 2.8.6-os vagy 2.8.7-es firmware-re, amíg a kompatibilitásukat nem igazolták.** A 2.8.6-os firmware megszünteti az eszköztulajdonosi zárolás modellfüggő kivételét, és az `ACTION_PREFERRED_ACTIVITY_CHANGED` eseményt figyelő mechanizmust vezet be. Valahányszor fut a Stargate fő tevékenysége vagy megváltozik a HOME alkalmazás, a figyelő mechanizmus feltétel nélkül visszaállítja a Shelly Stargate alkalmazásindítóját tartósan előnyben részesített HOME alkalmazásként. A 2.8.7-es firmware megtartja ezt a zárolást. A 2.8.6-os firmware eltávolítja az **Összes frissítés eltávolítása** menüpontot is. Lásd a [termékcsalád firmware-figyelmeztetését](/hu/hardware/panels/shelly/#current-firmware-and-compatibility).
+**Egyelőre ne frissíts a 2.8.6-os vagy újabb firmware-re.**
+
+A 2.8.6-os és a 2.8.7-es verzió a Panel Assistant helyére a Shelly kezdőképernyőjét állítja be. Ez minden alkalommal megtörténik, amikor elindul a Shelly alkalmazásindítója vagy megváltozik a kezdőképernyő alkalmazása. Ezek a verziók az **Összes frissítés eltávolítása** menüpontot is eltávolítják, így a Shelly beállításaiból nem tudsz visszatérni a korábbi verzióra.
+
+Lásd az [Aktuális firmware és kompatibilitás](/hu/hardware/panels/shelly/#current-firmware-and-compatibility) részt.
 :::
 
-:::note
-**Ebből a modellből még nem teszteltünk készüléket.** Lásd a [Wall Display család áttekintő oldalát](/hu/hardware/panels/shelly/) a forrásokért és a teljes sorozatra érvényes OTA-frissítési eljárásért, a hozzáférési lehetőségekért és a biztonsági tudnivalókért.
-:::
-
-A Wall Display X1i, a firmware-ben **Cally**, 4 hüvelykes, 720×720 képpontos panel Rockchip RK3326-S (Cortex-A35) rendszerchippel és Android 11-gyel. Az [X2i](/hu/hardware/panels/shelly/wall-display-x2i/), az [XL](/hu/hardware/panels/shelly/wall-display-xl/), a Maverick és a Dayna mellett az újabb **WallDisplayV2** (arm64-v8a) OTA-ághoz tartozik. Eléri a beépített AppStore-t.
+**Ebből a modellből még nem teszteltünk készüléket.**
 
 <a id="initial-debugging-access"></a>
 
 ## A hibakeresési hozzáférés első beállítása
 
-**Számítógép nélküli hálózati ADB az 5555-ös TCP-porton: ezen a modellen nem igazolt.** Az USB-hibakeresés első bekapcsolását és a gyártói menü feloldását sem ellenőriztük ezen a modellen. [Az X2i-eljárást](/hu/hardware/panels/shelly/wall-display-x2i/#unlocking-developer-mode) csak az X2i-n igazolták. A közös firmware önmagában nem igazolja, hogy ezen a modellen is működik. A modelledhez és firmware-edhez megfelelő eljárást a Shellytől kérd. Az [USB-s telepítőt](/hu/install/install-over-usb/) csak akkor használd, ha működik az USB-hibakeresés és van USB-adatkapcsolat. A rootjogot támogató build önmagában nem engedélyezi a hibakeresést.
+Az X1i-n még nem ellenőriztük, hogyan kapcsolható be az USB-hibakeresés.
 
-<a id="also-sold-as"></a>
+1. Kérdezd meg a Shellytől, hogyan kapcsolhatod be az USB-hibakeresést a modelleden a jelenlegi firmware-rel. [Az X2i feloldási eljárását](/hu/hardware/panels/shelly/wall-display-x2i/#unlocking-developer-mode) csak az X2i-n igazolták.
+2. Ha már működik az USB-hibakeresés és az USB-adatkapcsolat, használd az [USB-s telepítőt](/hu/install/install-over-usb/).
 
-## Más elnevezések
+**Számítógép nélküli hálózati ADB az 5555-ös TCP-porton: ezen a modellen nem igazolt.**
 
-Shelly Wall Display X1i, firmware-kódnév Cally.
+<a id="what-to-expect"></a>
 
-|            |                                                                                                                                                                                                                                                                                                                                                                            |
-| ---------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| SoC        | Rockchip **RK3326-S**, Cortex-A35                                                                                                                                                                                                                                                                                                                                          |
-| Kijelző    | **720×720 képpontos, négyzetes**, 4 hüvelyk                                                                                                                                                                                                                                                                                                                                |
-| Android    | 11                                                                                                                                                                                                                                                                                                                                                                         |
-| ABI        | arm64-v8a                                                                                                                                                                                                                                                                                                                                                                  |
-| Érzékelők  | A dokumentáció szerint környezetifény- és közelségérzékelő. Hőmérséklet- és páratartalom-érzékelő nincs. Az Android API-n keresztüli elérhetőség nincs ellenőrizve.                                                                                                                                                                                                        |
-| Relé       | Cserélhető talp, alapból egy kimenettel, opcionálisan kétkimenetes talppal.                                                                                                                                                                                                                                                                                                |
-| Rootjog    | Ezen a modellen nem igazolt. Az újabb OTA nem közöl buildtípust. Egy gyári 2.5.4 firmware-rel tesztelt [Wall Display X2i-n](/hu/hardware/panels/shelly/wall-display-x2i/) a Beállítások alkalmazásból bekapcsolhatók a fejlesztői beállítások és az USB-hibakeresés. Az adb ezután csatlakozik, továbbra is rootjog nélkül. Ezen a modellen még nem ellenőrizték ugyanezt. |
-| Megjelenés | Kb. 2026. július (becslés). A Shelly 2026. július 15-én jelentette be az X1i-t. [TechBuzz Ireland, 2026. július](https://techbuzzireland.com/2026/07/15/shelly-expands-its-smart-home-portfolio-with-wall-display-x1i-and-blu-motion-zb/)                                                                                                                                  |
+## Mire számíthatsz?
 
-A Panel Assistant 1.0-tól az X1i a közös Shelly-profilt használja, amely az [X2i-n](/hu/hardware/panels/shelly/wall-display-x2i/) megfigyelt firmware-viselkedésből indul ki: az X2i képernyője rootjog nélkül teljesen kikapcsolható, és elérhető rajta a Vissza és a Kezdőképernyő művelet a Legutóbbi appok nélkül. Az X1i saját érzékelőit a Panel Assistant induláskor ellenőrzi a panelen. Az X1i működését még nem igazoltuk, ezért szívesen fogadunk tulajdonosi beszámolót. Lásd [az X2i-n mért eredmények jelentőségét a többi modellre nézve](/hu/hardware/panels/shelly/#what-the-x2i-means-for-the-rest-of-the-line).
+A panelalkalmazás 1.0.10-es verziójától az X1i saját profilt kapott, amely az [X2i](/hu/hardware/panels/shelly/wall-display-x2i/) profilján alapul. Az alábbiak egyikét sem igazoltuk még X1i-n:
 
-A hozzáférési lehetőségek részletes indoklása, az OTA-frissítés végpontjai (`WallDisplayV2` ág) és a firmware-verziók előzményei a [Wall Display család áttekintő oldalán](/hu/hardware/panels/shelly/) olvashatók.
+- A képernyő rootjog nélkül teljesen kikapcsolható.
+- A Vissza és a Kezdőképernyő gomb működik. Nincs Legutóbbi appok gomb.
+- Legfeljebb két relé (kapcsolt kimenet) érhető el, ha az alkalmazás rootjog nélkül tudja olvasni és írni a relék fájljait. Ellenkező esetben használd a [Home Assistant Shelly-integrációját](/hu/hardware/panels/shelly/#built-in-sensors-and-relay).
+
+<a id="hardware"></a>
+
+## Hardver
+
+|                 |                                                                                                                                                                                   |
+| --------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Firmware-kódnév | **Cally**                                                                                                                                                                         |
+| SoC             | Rockchip **RK3326-S**, Cortex-A35                                                                                                                                                 |
+| Kijelző         | **720×720 képpontos, négyzetes**, 4 hüvelyk                                                                                                                                       |
+| Android         | 11                                                                                                                                                                                |
+| ABI             | arm64-v8a                                                                                                                                                                         |
+| Firmware-ág     | **WallDisplayV2**, beépített AppStore-ral                                                                                                                                         |
+| Hang            | A dokumentáció szerint **mikrofon** és 1 W-os **hangszóró**. A beszédfunkciókat nem teszteltük.                                                                                   |
+| Érzékelők       | A dokumentáció szerint környezetifény- és közelségérzékelő. Nem ellenőriztük, hogy az alkalmazások ki tudják-e olvasni az adataikat. Hőmérséklet- és páratartalom-érzékelő nincs. |
+| Relé            | Cserélhető talp: alapfelszereltségként 1 kimenetes, opcionálisan 2 kimenetes                                                                                                      |
+| Rootjog         | Nem igazolt                                                                                                                                                                       |
 
 <a id="source"></a>
 

@@ -1,175 +1,87 @@
 ---
 title: Shelly Wall Display
-description: Informații despre familia Shelly Wall Display, platformele modelelor, canalele de firmware, WebView, senzori și metodele de acces, cu măsurători pe banc pentru X2i și relatări ale proprietarilor de XL.
+description: Ce modele Shelly Wall Display funcționează cu Panel Assistant, ce versiune de firmware să păstrezi și ce dotări are fiecare model.
 vendor: Shelly
 panelIndex: true
-sourceCommit: 9ed23605515042202889b6c00a0373444df17a42
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 sidebar:
   label: Prezentare generală
   order: 0
 ---
 
+Pe un X2i, [activează modul dezvoltator](/ro/hardware/panels/shelly/wall-display-x2i/#unlocking-developer-mode), apoi [instalează aplicația panoului prin USB](/ro/install/install-over-usb/). X2i este singurul model pe care am confirmat acești pași. Un proprietar semnalează că pașii pentru activarea modului dezvoltator nu mai funcționează pe firmware-ul 2.8.4.
+
+Dacă nu funcționează, solicită de la Shelly procedura pentru modelul tău exact și versiunea de firmware instalată.
+
 :::danger[Păstrează firmware-ul 2.8.5 sau o versiune anterioară]
-**Nu actualiza panourile Shelly Wall Display X2i, XL, X1i, U1 sau D1 la firmware-ul 2.8.6 ori 2.8.7 până la confirmarea compatibilității acestor versiuni.** Firmware-ul 2.8.6 elimină excepția în funcție de model de la blocarea impusă prin rolul Device Owner și adaugă pe WallDisplayV2 (`X2i`, `X1i`, `U1`, `D1` și `XL`) un mecanism de supraveghere pentru `ACTION_PREFERRED_ACTIVITY_CHANGED`. Ori de câte ori rulează activitatea principală Stargate sau se schimbă aplicația HOME, Stargate apelează necondiționat `DevicePolicyManager.addPersistentPreferredActivity` pe aceste modele pentru a se impune din nou ca lansator HOME preferat permanent. Firmware-ul 2.8.7 păstrează această blocare. Versiunea pentru prima generație (`WallDisplay`) include o implementare `DeviceAdminBridge` fără efect și omite `ShellyDeviceAdminReceiver` și `PreferredActivityReceiver`, deci rolul Device Owner nu impune blocarea persistentă a aplicației HOME. Firmware-ul 2.8.6 elimină și opțiunea **Uninstall all updates** (`Shelly.UninstallAllUpdates`). Modelele moderne nu permit nici revenirea la o versiune anterioară prin OTA. Prin urmare, actualizarea nu poate fi anulată din meniul de setări Shelly. Vezi [Firmware-ul actual și compatibilitatea](#current-firmware-and-compatibility).
+**Deocamdată, nu actualiza modelele X2i, XL, X1i, U1 sau D1 la 2.8.6 sau la o versiune ulterioară.** În versiunile 2.8.6 și 2.8.7, lansatorul Shelly preia din nou de la Panel Assistant rolul de ecran de pornire. Nu poți anula actualizarea din meniul de setări Shelly, iar aceste modele refuză instalarea versiunilor anterioare.
+
+Modificarea lansatorului nu afectează modelul original sau X2.
 :::
 
-:::note
-**Am examinat modelul [X2i](/ro/hardware/panels/shelly/wall-display-x2i/) pe banc, iar [proprietarii de XL au furnizat date de diagnostic și înregistrări ale evenimentelor de intrare](/ro/hardware/panels/shelly/wall-display-xl/#owner-reported-hardware).** Paginile celor două modele disting caracteristicile hardware măsurate de funcțiile de control care încă trebuie validate. Informațiile despre celelalte modele provin din documentare. Specificațiile sunt preluate din paginile de produs și din baza de cunoștințe Shelly, iar datele despre comportamentul firmware-ului provin din analiza OTA, inclusiv a arborelui de dispozitive din imaginea de partiție pentru modelele moderne, și din [istoricul oficial al modificărilor pentru Wall Display](https://github.com/ShellyGroup/Wall-Display-Changelog). Începând cu Panel Assistant 1.0, X1i, XL și modelele ulterioare cu același firmware au în comun un profil bazat pe ce am aflat despre firmware-ul Shelly examinând X2i, după cum arată [secțiunea de mai jos](#what-the-x2i-means-for-the-rest-of-the-line). Componentele fiecărui model sunt verificate direct pe panou.
-:::
-
-Shelly vinde cinci modele Wall Display, bazate pe două platforme hardware distincte. Modelul **original** și **X2** folosesc canalul mai vechi, armeabi-v7a. Modelele **X1i**, **X2i** și **XL** folosesc canalul modern, arm64-v8a. Modelele de pe același canal au în comun firmware-ul, mecanismul OTA, metodele de acces și securitatea, iar majoritatea acestor caracteristici se regăsesc pe ambele canale. Sunt descrise aici o singură dată. Pagina fiecărui model conține specificațiile, denumirile alternative și fotografia sa.
-
-- [Wall Display (original)](/ro/hardware/panels/shelly/wall-display/), 4 inchi, 480×480, Android 7
-- [Wall Display X2](/ro/hardware/panels/shelly/wall-display-x2/), 6,9 inchi, 1440×720, Android 8.1
-- [Wall Display X1i](/ro/hardware/panels/shelly/wall-display-x1i/), 4 inchi, 720×720, Android 11
-- [Wall Display X2i](/ro/hardware/panels/shelly/wall-display-x2i/), 6,9 inchi, 1440×720, Android 11
-- [Wall Display XL](/ro/hardware/panels/shelly/wall-display-xl/), 10,1 inchi, Android 11
-
-:::caution
-**Wall Display original vine cu Android 7.0**, sub versiunea minimă acceptată de Panel Assistant. X2 rulează Android 8.1, iar X1i, X2i și XL rulează Android 11.
-:::
-
-<a id="also-sold-as"></a>
-
-## Alte denumiri comerciale
-
-Shelly Wall Display, Shelly Wall Display X2, Shelly Wall Display X1i, Shelly Wall Display X2i, Shelly Wall Display XL, SAWD-0A1XX10EU1, SAWD-2A1XX10EU1, numele de cod ale firmware-ului Stargate, Pegasus, Cally, Jenna, Blake, Maverick, Dayna și Atlantis, canalele OTA WallDisplay și WallDisplayV2, identificatorii de dispozitiv k400_mt6580_32_n și e500_7731e_32u_o, pachetul lansatorului cloud.shelly.stargate.
+- **X2, X1i, XL, U1 și D1:** nu avem o metodă confirmată de activare a depanării prin USB. Înainte de a încerca instalarea, solicită de la Shelly procedura pentru modelul tău exact și versiunea de firmware instalată.
+- **Wall Display original:** Panel Assistant nu acceptă acest model. Android 7.0 este o versiune mai veche decât cea minimă necesară.
 
 <a id="product-family"></a>
 
 ## Familia de produse
 
-Numele de cod ale firmware-ului sunt utile la examinarea unui pachet OTA. Pentru identificarea modelului din comerț, folosește denumirea comercială.
+| Model                                                               | Ecran               | Cip și Android                                                | Nume de cod al firmware-ului | Canal de firmware | Ieșiri de releu                     |
+| ------------------------------------------------------------------- | ------------------- | ------------------------------------------------------------- | ---------------------------- | ----------------- | ----------------------------------- |
+| [Wall Display (original)](/ro/hardware/panels/shelly/wall-display/) | 4 inchi, 480×480    | MT6580, Android 7.0                                           | Stargate                     | `WallDisplay`     | 1                                   |
+| [Wall Display X2](/ro/hardware/panels/shelly/wall-display-x2/)      | 6,9 inchi, 1440×720 | SC7731E, Android 8.1                                          | Pegasus                      | `WallDisplay`     | 1                                   |
+| [Wall Display X1i](/ro/hardware/panels/shelly/wall-display-x1i/)    | 4 inchi, 720×720    | RK3326-S, Android 11                                          | Cally                        | `WallDisplayV2`   | 1 sau, cu o bază vândută separat, 2 |
+| [Wall Display X2i](/ro/hardware/panels/shelly/wall-display-x2i/)    | 6,9 inchi, 1440×720 | RK3326-S conform Shelly (cipul raportează RK3326), Android 11 | Jenna                        | `WallDisplayV2`   | 1 sau, cu o bază vândută separat, 2 |
+| [Wall Display XL](/ro/hardware/panels/shelly/wall-display-xl/)      | 10,1 inchi          | RK3566, Android 11                                            | Blake                        | `WallDisplayV2`   | 1                                   |
+| Wall Display U1                                                     | Fără date           | Fără date                                                     | Maverick                     | `WallDisplayV2`   | Până la 2, neconfirmat              |
+| Wall Display D1                                                     | Fără date           | Fără date                                                     | Dayna                        | `WallDisplayV2`   | Fără date                           |
 
-| Nume de cod în firmware | Denumire comercială                                                 | Ecran               | Platformă                                                                                        | Relee                                                         |
-| ----------------------- | ------------------------------------------------------------------- | ------------------- | ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------- |
-| Stargate                | [Wall Display (original)](/ro/hardware/panels/shelly/wall-display/) | 4 inchi, 480×480    | MT6580, Android 7                                                                                | O ieșire                                                      |
-| Pegasus                 | [Wall Display X2](/ro/hardware/panels/shelly/wall-display-x2/)      | 6,9 inchi, 1440×720 | SC7731E, Cortex-A7, Android 8.1                                                                  | O ieșire                                                      |
-| Cally                   | [Wall Display X1i](/ro/hardware/panels/shelly/wall-display-x1i/)    | 4 inchi, 720×720    | RK3326-S, Cortex-A35, Android 11                                                                 | Bază interschimbabilă, standard cu o ieșire, opțional cu două |
-| Jenna                   | [Wall Display X2i](/ro/hardware/panels/shelly/wall-display-x2i/)    | 6,9 inchi, 1440×720 | RK3326-S conform specificațiilor Shelly. Cipul raportează familia RK3326, Cortex-A35, Android 11 | Bază interschimbabilă, standard cu o ieșire, opțional cu două |
-| Blake                   | [Wall Display XL](/ro/hardware/panels/shelly/wall-display-xl/)      | 10,1 inchi          | RK3566, Cortex-A55, Android 11                                                                   | O ieșire                                                      |
-
-:::note
-Firmware-ul Shelly mai menționează **Maverick**, **Dayna** și **Atlantis**, care nu corespund unor produse vândute de Shelly. Tratează-le ca modele nedocumentate până când un dispozitiv în funcțiune poate fi identificat drept unul dintre ele.
-:::
-
-:::caution
-O imagine de partiție arhivată sub un cod de produs asemănător celui pentru XL se identifică drept `Jenna` și descrie o altă platformă de afișare. Imaginea oferă informații despre propriul conținut. Pentru specificațiile produselor vândute în prezent, au prioritate paginile oficiale ale modelelor de mai sus. Pentru identificarea unui dispozitiv concret, folosește identificatorii raportați în timpul funcționării.
-:::
-
-<a id="hardware-platform"></a>
-
-## Platforma hardware
-
-Wall Display este un **dispozitiv Android**. Întrerupătoarele Gen1 și Gen2 de la Shelly sunt produse încorporate bazate pe ESP. Wall Display rulează un lansator Android personalizat, numit Stargate.
-
-Wall Display original, X2, X1i și X2i, respectiv XL, nu sunt interschimbabile ca hardware. Folosesc, în ordine, MT6580, SC7731E, RK3326-S și RK3566. Canalele OTA comune indică compatibilitatea pachetelor, nu un SoC comun. Imaginea pentru modelele mai vechi vizează o versiune de bază `userdebug`, așa că `adb root` ar putea funcționa _dacă_ se poate stabili o conexiune adb. Nu am verificat nicio metodă accesibilă utilizatorului. Imaginea pentru modelele moderne nu conține o amprentă în metadatele OTA și nu indică tipul compilării. Un X2i cu firmware din fabrică raportează tipul `user`, deci cel puțin acel exemplar nu oferă acces root printr-o metodă a producătorului. Vezi [Metode de acces](#access-model).
-
-Shelly documentează măsurarea temperaturii și a umidității pe modelele original și X2, iar măsurarea luminii ambientale pe modelele original, X2, X1i, X2i și XL. Pentru X2, X1i și X2i este documentată detectarea proximității. XL are un senzor de mișcare. Pe X2i, lumina și proximitatea sunt senzori standard Android, iar componentele sunt Sensortek STK3A5x. <span lang="en">on every other model the components and access paths are still unestablished.</span> Numărul de relee depinde de model și de bază. O interfață Android de control al releului, accesibilă aplicației, este stabilită doar pe X2i și, din versiunea 1.0.7 a aplicației panoului, pe X2.
-
-<a id="home-assistant-dashboards-on-the-vendor-firmware"></a>
-
-## Tablouri de bord Home Assistant pe firmware-ul producătorului
-
-<a id="two-modes-firmware-270-and-later"></a>
-
-### Două moduri (firmware 2.7.0 și ulterior)
-
-**Browserul WebView integrat** (toate modelele). Din Settings, deschide _Home Assistant_ (Settings, Network, Home Assistant pe firmware mai vechi). Se deschide un WebView la adresa Home Assistant configurată. Din versiunea 2.7.0 funcția este din nou pe deplin acceptată și include opțiunea _Clear WebView cache_.
-
-**Aplicație din AppStore integrat** (numai dispozitivele moderne cu AppStore: Blake, Jenna, Cally, Maverick, Dayna). Aplicațiile instalate astfel rulează în WebView de sistem și au afișat corect conținutul în situațiile în care browserul integrat întâmpina probleme.
-
-<a id="built-in-browser-by-firmware"></a>
-
-### Browserul integrat după versiunea de firmware
-
-| Firmware                   | Stare                                                                                       |
-| -------------------------- | ------------------------------------------------------------------------------------------- |
-| Înainte de 2.3.0           | Funcția nu există                                                                           |
-| Versiune preliminară 2.3.0 | Introdusă în Settings, Network, Home Assistant                                              |
-| 2.6.0                      | **Declarată învechită** pe dispozitivele cu AppStore, în favoarea aplicațiilor din AppStore |
-| 2.7.0                      | **Acceptată din nou**, alături de aplicațiile din AppStore                                  |
-
-<a id="known-compatibility-issues"></a>
-
-### Probleme de compatibilitate cunoscute
-
-Browserul integrat de pe Wall Display XL a avut probleme de afișare și de aranjare a elementelor cu interfața Home Assistant 2025.12 și cu o versiune preliminară 2026.1 (urmărite în [home-assistant/frontend#28755](https://github.com/home-assistant/frontend/issues/28755) și `#28746`, iar compatibilitatea cu Core în [home-assistant/core#162665](https://github.com/home-assistant/core/issues/162665)). Pe același dispozitiv, o aplicație care folosea WebView de sistem a afișat corect conținutul. Aceasta localizează problema în WebView al browserului integrat.
-
-### WebView
-
-**Wall Display original (`SAWD-0A1XX10EU1`, Android 7).** Pachetul OTA standard nu include WebView de sistem din fabrică. Shelly publică un ZIP separat care instalează `com.google.android.webview` **119.0.6045.194** (`armeabi-v7a`, plafon pentru API 24) și modifică `framework-res.apk` pentru a permite `com.android.webview`, `com.google.android.webview` și `org.bromite.webview`. Aplică `SAWD-0A1XX10EU1-WebViewUpdate.zip` **înainte de** `WallDisplay` `2.8.x` sau reaplică ulterior `2.8.x`. Arhiva ZIP șterge conținutul `/system/etc/security/cacerts` și instalează 135 de certificate rădăcină, fără Let's Encrypt `ISRG Root X2` (`8794b4e3.0`). Versiunea `2.8.x` instalează 186 de certificate, inclusiv `ISRG Root X2`. Nu am identificat un ZIP WebView echivalent pentru celelalte modele.
-
-**Canalul WallDisplayV2 (arm64, Android 11).** Pachetul OTA standard nu include un pachet WebView, așa că versiunea WebView din fabrică nu se poate afla din acel firmware. Un X2i cu firmware 2.5.4 din fabrică are Chromium 131.0.6778.200, mult peste minimul Panel Assistant, și nu are nevoie de actualizare. Nu am confirmat dacă și celelalte modele moderne sunt livrate cu aceeași versiune.
-
-Vezi [Actualizarea WebView de sistem](/ro/hardware/guides/update-the-webview/).
-
-<a id="access-model"></a>
-
-## Metode de acces
-
-:::caution
-**Shelly nu oferă acces root pe niciun Wall Display, dar adb poate fi disponibil.** Nu se cunoaște niciun model care să ofere `su` sau o metodă de obținere a accesului root pentru dezvoltatori. Pe versiuni mai vechi ale [firmware-ului X2i](/ro/hardware/panels/shelly/wall-display-x2i/#unlocking-developer-mode), am confirmat că opțiunile pentru dezvoltatori și depanarea USB pot fi activate din Settings. Panoul a acceptat apoi o conexiune adb fără solicitare de autorizare. Un proprietar semnalează că deblocarea nu este disponibilă pe 2.8.4. Vezi observația despre firmware de pe pagina modelului. Accesul acesta este suficient pentru instalarea și folosirea obișnuită a Panel Assistant. Funcțiile suplimentare cu privilegii, enumerate mai jos, rămân inaccesibile. Nu am testat dacă aceeași deblocare există pe celelalte modele moderne. Tipul `userdebug` al versiunii de bază pentru canalul mai vechi ridică o întrebare separată, discutată mai jos.
-:::
-
-Majoritatea informațiilor de mai jos au fost stabilite înainte de a examina vreun dispozitiv Shelly și descriu familia ca fiind închisă. Dacă X2i se comportă diferit, pagina sa are prioritate numai pentru acel model.
-
-**O posibilitate care merită verificată doar pe modelele mai vechi.** Pachetul OTA al acestora își declară versiunea țintă în `META-INF/com/android/metadata`. Pentru versiunea de firmware 2.7.3, aceasta este încă `alps/full_k400_mt6580_32_n/k400_mt6580_32_n:7.0/NRD90M/vXD100008:userdebug/test-keys`. Pe o versiune `userdebug`, comanda `adb root` _reușește_, deci **dacă** se poate stabili o conexiune adb, devin disponibile accesul root și serviciul auxiliar. Dovezile au două limite. Amprenta descrie **imaginea de bază a sistemului de operare**, datată 2022-11-14, pe care actualizarea OTA doar pentru aplicație nu o modifică. În plus, nu am verificat o metodă de conectare prin adb pe un dispozitiv.
-
-**Această posibilitate nu se extinde la canalul modern.** Pachetul WallDisplayV2 nu declară tipul versiunii. Nu are amprenta `META-INF/com/android/metadata`, iar indicatorii `userdebug`, `test-keys`, `release-keys` și `ro.build.fingerprint` nu apar în niciun fișier din afara APK-urilor incluse (verificare pe 2.7.3, fără căutare în conținutul APK-urilor). Scriptul de actualizare citește `ro.build.product` doar pentru a înregistra dispozitivul în jurnal și citește `ro.build.version.incremental` în `HW_VERSION` pentru a controla un singur pas condiționat. `Camera2.apk` se instalează numai dacă valoarea începe cu `vBlake` și nu este deja prezent niciun pachet pentru cameră. Scriptul nu impune o valoare pentru niciunul dintre câmpuri, <span lang="en">so one ZIP installs on every modern model</span>, iar **pachetul OTA modern distribuit către clienți** nu indică tipul de compilare. [Nota Shelly despre securitate](https://github.com/ShellyGroup/Wall-Display-Changelog/blob/main/SECURITY_POSTURE.md), publicată în același depozit ca istoricul oficial al modificărilor și aplicabilă generației actuale, afirmă că _„dispozitivele de producție sunt livrate cu tipul de compilare Android `user`, pe care ADB și facilitățile de dezvoltare și depanare sunt dezactivate implicit”_.
-
-Există o precizare care delimitează aceste dovezi. O imagine de **partiție** arhivată, din afara celor două canale OTA comerciale, se identifică drept Android 11 `userdebug`. Asocierea codului de produs cu numele de cod nu este fiabilă, iar platforma sa de afișare contrazice specificațiile produsului vândut în prezent. Prin urmare, aceasta este o dovadă despre imaginea respectivă. Tratează modelele moderne ca fiind închise până când verificarea unui dispozitiv în funcțiune arată altceva.
-
-**Ce înseamnă lipsa accesului root pentru aplicația panoului**
-
-- Serviciul auxiliar (`hapaneld-helper`) are nevoie de acces privilegiat la `/system`. Fără acces adb cu privilegii root nu există o asemenea cale, așa că fiecare profil declară `platform.app_can_su: false`. Pentru versiunea de bază mai veche `userdebug`, rămâne de verificat dacă situația diferă.
-- Acțiunile care necesită acces root sunt, așadar, indisponibile. Pe X2i, funcțiile obișnuite sunt disponibile. Luminozitatea se reglează prin setarea Android, senzorii sunt senzori Android obișnuiți, iar aplicația panoului stinge complet ecranul prin API-ul local Shelly, cu temporizatorul Android ca alternativă. Panel Assistant instalează, actualizează și configurează aplicația prin adb, inclusiv dimensiunile afișajului și ale textului. Rămân indisponibile câteva acțiuni privilegiate, precum repornirea sau revenirea la lansatorul producătorului de pe panou. Android 11 sau ulterior permite și capturi de ecran și atingeri prin serviciul de accesibilitate activat, fără root. Atingerile de la distanță rămân supuse setărilor de securitate.
-- AppStore integrat pe modelele moderne arată că Shelly poate distribui aplicații aprobate. Aplicația panoului nu este disponibilă acolo. Pe X2i, instaleaz-o manual după ce depanarea prin USB devine disponibilă prin deblocarea modului dezvoltator descrisă mai sus, care depinde de versiunea de firmware. Pe modelele vechi nu avem încă o metodă de instalare confirmată.
-- **Comportamentul rolului Device Owner depinde de firmware.** Pe X2i cu 2.5.4 din fabrică nu există nici Device Owner, nici administrator de dispozitiv. Actualizarea la 2.7.4 atribuie lansatorului Shelly rolul Device Owner. Pe exemplarul testat, funcțiile Panel Assistant au rămas disponibile. Stabilirea aplicației ca ecran de pornire a funcționat fără root și s-a păstrat pe ambele versiuni, iar pe firmware-ul testat rolul Device Owner nu impune restricții altor aplicații. Pe firmware modern **2.7.4 și ulterior**, lansatorul Shelly este un pachet protejat, iar comenzile obișnuite de dezactivare a pachetelor sunt refuzate. Versiunea 2.5.4 din fabrică se comporta diferit. Nu te baza pe acel comportament în timpul configurării. Pe versiunile de firmware de la **2.8.0 la 2.8.5**, inclusiv, modelele moderne pot reveni la versiunea aplicației cu care au fost livrate. Citește [limitele recuperării](#returning-to-the-shipped-version) de mai jos înainte de a alege opțiunea.
+Am testat X2i pe banc, iar [proprietarii de XL au trimis date de diagnostic](/ro/hardware/panels/shelly/wall-display-xl/#owner-reported-hardware). Detaliile despre celelalte modele nu sunt confirmate.
 
 <a id="connecting-a-panel-to-a-computer"></a>
 
 ## Conectarea unui panou la computer
 
-:::caution
-**Un cablu USB care alimentează un Wall Display poate să nu transporte date.** Această caracteristică ține de cablu. Panoul se aprinde oricum, așa că un cablu fără conexiune de date poate părea la fel ca unul funcțional. Dacă computerul nu detectează panoul, cablul este mult mai probabil cauza decât panoul, driverele sau browserul. Încearcă mai întâi alt cablu.
-:::
+Folosește un cablu USB care transmite date. Dacă panoul nu apare deloc pe computer, încearcă alt cablu.
 
-Modelul [X2i](/ro/hardware/panels/shelly/wall-display-x2i/) necesită și un cablu USB-A la USB-C, în locul unuia USB-C la USB-C. Pagina modelului explică de ce. Nu am testat aici dacă aceeași limitare se aplică și celorlalte modele.
+X2i necesită un cablu USB-A la USB-C, nu unul USB-C la USB-C. Nu am testat dacă aceeași limitare se aplică și celorlalte modele.
 
 <a id="built-in-sensors-and-relay"></a>
 
 ## Senzori și relee integrate
 
-Senzorii și releele diferă în funcție de model. Informațiile provin din firmware și din paginile produselor.
+| Componentă               | Modele care o au                                     | Ce am confirmat                                                                                              |
+| ------------------------ | ---------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| Temperatură și umiditate | Doar modelul original și X2                          | Nu am verificat dacă aplicațiile pot citi valorile                                                           |
+| Lumină ambientală        | Modelul original, X2, X1i, X2i și XL                 | Măsurată pe X2i. Datele de diagnostic trimise de proprietarii de XL arată că senzorul furnizează valori      |
+| Proximitate              | X2, X1i și X2i. XL are un senzor de mișcare          | Măsurată pe X2i. XL listează un senzor de proximitate, dar nu am verificat dacă acesta poate aprinde ecranul |
+| Microfon și difuzor      | X2, X1i, X2i și XL. Neconfirmate pe modelul original | Am testat funcția vocală pe X2i. Funcționează când ești aproape de panou                                     |
 
-| Componentă               | Observații                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
-| ------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Temperatură și umiditate | Documentate pe modelul original și pe X2. X1i, X2i și XL nu au senzor integrat de temperatură sau umiditate. Accesul prin API-ul Android rămâne neverificat.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
-| Lumină ambientală        | Documentată pe modelele original, X2, X1i, X2i și XL. Măsurată pe X2i. Datele de diagnostic ale proprietarilor de XL arată și ele un senzor obișnuit de lumină Android și citiri active. Neverificată pe celelalte modele.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
-| Mișcare și proximitate   | Proximitatea este documentată pe X2, X1i și X2i. XL are un senzor de mișcare documentat oficial. Măsurată pe X2i. Datele de diagnostic de pe XL enumeră un senzor de proximitate pe care Android îl clasifică drept senzor de trezire, dar comportamentul fizic de trezire rămâne neverificat.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
-| Releu                    | O ieșire pe modelul original, pe X2 și pe XL. X1i și X2i sunt livrate cu o bază cu o singură ieșire și acceptă o bază cu două ieșiri, vândută separat. Pe X2i a fost măsurată o metodă de control prin sysfs fără privilegii, cu control direct din aplicația panoului de la versiunea 1.0.1. Vezi [Relee](/ro/hardware/panels/shelly/wall-display-x2i/#relays). Pe X2, versiunea 1.0.7 a aplicației panoului comandă releul prin `/sys/devices/platform/leds/red_enable`, dacă aplicația poate deschide nodul pentru scriere. Metoda a fost raportată de un proprietar și nu a fost măsurată de proiect. În Panel Assistant 1.1, profilul propriu al modelului XL oferă un singur releu cu polaritate inversată prin `/sys/class/strelay/relay1`, dacă aplicația poate citi și scrie fișierul fără acces root. Acest lucru rămâne de confirmat pe un XL. |
+Niciunul dintre aceste panouri nu are modul radio Zigbee sau Thread.
 
-Releele X2i pot fi comandate direct din aplicația panoului de la versiunea 1.0.1 acolo unde profilul și firmware-ul permit acest lucru. Releul unic al X2 este disponibil de la versiunea 1.0.7 a aplicației panoului. În Panel Assistant 1.1, profilul propriu al modelului XL oferă acces la releul său unic. Celelalte modele pot folosi integrarea Shelly din Home Assistant. Datele de diagnostic ale proprietarilor de XL indică senzori Android de lumină și de proximitate. Comportamentul fizic al proximității rămâne neverificat. Celelalte modele trebuie încă verificate pe dispozitiv.
+Aplicația panoului poate comanda direct releele (ieșirile comutate ale panoului) numai dacă panoul permite acest lucru fără acces root:
+
+- **X2i:** de la versiunea 1.0.1 a aplicației panoului, [verificat prin măsurători pe un dispozitiv real](/ro/hardware/panels/shelly/wall-display-x2i/#relays).
+- **X2:** un releu de la versiunea 1.0.7 a aplicației panoului. Un proprietar a raportat acest lucru, dar noi nu am făcut măsurători.
+- **X1i și U1:** până la două relee de la versiunea 1.0.10 a aplicației panoului. Funcționarea nu a fost încă confirmată pe un dispozitiv real.
+- **XL:** un releu de la versiunea 1.1 a aplicației panoului. Funcționarea nu a fost încă confirmată pe un dispozitiv real.
+
+În celelalte cazuri, folosește integrarea Shelly din Home Assistant. Releele au nevoie de alimentare de la rețeaua electrică prin baza de alimentare.
 
 <a id="what-the-x2i-means-for-the-rest-of-the-line"></a>
 
 ## Ce ne spune X2i despre restul gamei
 
-Am examinat un [X2i](/ro/hardware/panels/shelly/wall-display-x2i/) pe banc. X1i, XL, Maverick și Dayna rulează același firmware Shelly prin același canal OTA, iar X1i are aceeași familie de procesoare. <span lang="en">**From Panel Assistant 1.0 they share one Shelly profile that carries what the X2i showed to be true of the firmware itself**</span>. Caracteristicile de mai jos țin de firmware, nu de placa X2i.
+X1i, XL, U1 și D1 rulează același firmware Shelly ca X2i. Aplicația panoului aplică și acestor modele rezultatele de mai jos, pe care le-am verificat doar pe X2i:
 
-- **Stingerea completă a ecranului fără root.** Aplicația panoului folosește API-ul local Shelly pentru a stinge iluminarea de fundal în timp ce Android rămâne activ. Dacă ai configurat o parolă Shelly, implementarea actuală folosește temporizatorul de ecran din Android, deoarece API-ul cere autentificare Digest. Am testat această funcționare doar pe X2i.
-- **Doar Înapoi și Ecran de pornire.** Profilul modern omite funcția Aplicații recente (Recents), pornind de la dovezile din firmware-ul X2i, extrapolate la celelalte modele moderne. Am verificat fizic doar X2i.
-- **Panel Assistant ca ecran de pornire.** Lansatorul Shelly rămâne instalat și <span lang="en">cannot be disabled</span>, dar nu preia din nou rolul de ecran de pornire.
-- **Tablou de bord fără suprapunerea Shelly.** Panel Assistant dezactivează elementul din colț pe care firmware-ul Shelly îl suprapune peste fiecare aplicație, iar interfața Shelly rămâne accesibilă din bara de navigare.
+- **Stingerea completă a ecranului fără root.** O parolă Shelly poate împiedica aplicația panoului să stingă ecranul.
+- **Doar Înapoi și Ecran de pornire.** Nu există butonul Aplicații recente.
+- **Panel Assistant ca ecran de pornire.** Funcționează pe firmware-ul 2.8.5 și pe versiunile anterioare.
+- **Tablou de bord fără suprapunerea Shelly.** Panel Assistant dezactivează elementul pe care Shelly îl suprapune în colțul ecranului.
 
-La pornire, Panel Assistant verifică direct pe fiecare panou funcțiile care depind de hardware-ul modelului. Rezultatele de pe X2i nu sunt extrapolate.
+Pe celelalte modele nu am confirmat aprinderea ecranului la atingere sau la un gest al mâinii.
 
-- **Trezirea la gestul mâinii** are nevoie de un senzor de proximitate. Pentru X1i este documentat un astfel de senzor, posibil aceeași componentă ca pe X2i. Înregistrările proprietarilor de XL arată evenimentele de mișcare F5/F6 prin `gpio_keys`. Interpretarea dedusă apropiere/îndepărtare și livrarea evenimentelor către aplicație trebuie încă validate pe un dispozitiv fizic.
-- **Trezirea la atingere** din ecranul complet stins a fost măsurată numai pe X2i.
-- **Releele** de pe X2i au o cale sysfs fără privilegii, măsurată pe dispozitiv. Pot fi comandate direct de la versiunea 1.0.1 a aplicației panoului, pentru profilul exact și dacă verificarea accesului în timpul funcționării reușește. Din versiunea 1.0.7 a aplicației panoului, profilul familiei mai vechi oferă un releu prin `/sys/devices/platform/leds/red_enable`, numai dacă aplicația poate deschide nodul pentru scriere. Un proprietar de X2 a raportat metoda. Wall Display original nu a fost testat. Profilul familiei moderne nu activează controlul releelor. În Panel Assistant 1.1, profilul propriu al modelului XL oferă un singur releu cu polaritate inversată, dacă aplicația poate citi și scrie `/sys/class/strelay/relay1` fără acces root. Comutarea rămâne de confirmat pe un XL. Releele au nevoie de alimentare de la rețeaua electrică prin baza de alimentare.
-
-**Relatările proprietarilor de XL stabilesc identificatorii hardware și evenimentele brute de intrare. Funcțiile respective rămân de validat complet.** Dacă ai un X1i sau XL pe care rulează Panel Assistant, cel mai rapid mod de a-i îmbunătăți evaluarea în [lista panourilor compatibile](/ro/install/supported-panels/) este să ne spui ce funcționează. Deblocarea ascunsă a modului dezvoltator a fost confirmată pe versiuni mai vechi ale firmware-ului X2i. Un proprietar o raportează ca indisponibilă pe 2.8.4. [Pagina X2i prezintă succesiunea exactă de pași și observația despre firmware](/ro/hardware/panels/shelly/wall-display-x2i/#unlocking-developer-mode). Dacă metoda nu este disponibilă, cere-i lui Shelly procedura acceptată pentru modelul și firmware-ul tău înainte de a încerca instalarea.
+Versiunea 1.0.1 a aplicației panoului a introdus setări specifice modelului XL. Versiunea 1.0.10 a adăugat setări pentru X2, X1i, U1 și D1 pe baza analizei firmware-ului.
 
 <a id="firmware-ota-mechanism"></a>
 
@@ -179,145 +91,128 @@ La pornire, Panel Assistant verifică direct pe fiecare panou funcțiile care de
 
 ### Alegerea și instalarea unei versiuni
 
-Folosește versiunea oferită pe canalul OTA exact al dispozitivului și consultă [istoricul oficial al modificărilor pentru Wall Display](https://github.com/ShellyGroup/Wall-Display-Changelog) înainte de a o schimba. [Catalogul de firmware](https://panel-assistant.io/go/firmware?device=shelly) consemnează pachetele descoperite și disponibilitatea lor. Consultă separat compatibilitatea versiunii cu modelul și instalarea ta. Pachetele `WallDisplay` și `WallDisplayV2` sunt incompatibile chiar dacă au același număr de versiune. Identifică pe dispozitiv canalul de actualizare înainte de a aplica un ZIP.
+1. Găsește canalul de firmware al modelului tău în [tabelul de mai sus](#product-family). Pachetele `WallDisplay` și `WallDisplayV2` sunt incompatibile chiar dacă au același număr de versiune.
+2. Verifică versiunea în secțiunea [Firmware-ul actual și compatibilitatea](#current-firmware-and-compatibility). **Nu instala 2.8.6 sau o versiune ulterioară pe un panou `WallDisplayV2`.**
+3. Salvează o [copie de rezervă Panel Assistant](/ro/manage/updates-and-recovery/#make-a-backup) și, separat, o copie de rezervă a configurației Shelly. Niciuna nu este o imagine completă a firmware-ului Android.
+4. Instalează actualizarea prin una dintre metodele următoare:
+   - **Versiunea oferită de Shelly:** în aplicația Shelly, deschide Wall Display și alege **Setări → Informații despre dispozitiv → Firmware → Actualizare**.
+   - **Aceeași versiune, din browser:** deschide `http://<device-ip>` și alege **Setări → Firmware → Actualizare**.
+   - **O anumită versiune:** descarcă fișierul ZIP pentru canalul tău din [catalogul de firmware](https://panel-assistant.io/go/firmware?device=shelly). Apoi alege **Firmware → Firmware personalizat** în browser. Pe panourile `WallDisplayV2`, deschide `http://<device-ip>/#/settings/firmware`.
 
-Pentru o actualizare obișnuită, fără computer, deschide aplicația Shelly, selectează Wall Display și alege **Settings → Device Information → Firmware → Update**. Alternativ, deschide interfața web locală la `http://<device-ip>` și alege **Settings → Firmware → Update**. Shelly distribuie actualizările treptat, așa că o versiune nou lansată poate să nu apară imediat pe toate dispozitivele. Pentru a aplica o anumită versiune, descarcă din catalog fișierul ZIP pentru canalul dispozitivului și folosește **Firmware → Custom firmware** în interfața web (`http://<device-ip>/#/settings/firmware` pe dispozitivele WallDisplayV2).
+Shelly distribuie actualizările treptat, așa că o versiune nouă poate să nu apară imediat.
 
-Linkul CDN Shelly pentru versiunea curentă poate să nu mai funcționeze după ce apare o versiune mai nouă. Pentru o versiune mai veche, folosește linkul Wayback din catalog **doar dacă este consemnată o captură**. O versiune fără captură poate să nu mai fie disponibilă.
+Modelele `WallDisplayV2` refuză instalarea versiunilor anterioare. Pentru o versiune mai veche de `WallDisplay`, folosește linkul Wayback din catalog, dacă există. Prezența unei versiuni în catalog nu garantează că este potrivită pentru modelul tău.
 
 <a id="current-firmware-and-compatibility"></a>
 
 ### Firmware-ul actual și compatibilitatea
 
-:::danger[Nu actualiza încă la 2.8.6 sau 2.8.7]
-**Păstrează firmware-ul 2.8.5 sau o versiune anterioară pe panourile moderne WallDisplayV2 (X2i, XL, X1i, U1 și D1) până la confirmarea compatibilității versiunilor mai noi.** În **2.8.6** (fără modificări în **2.8.7**), Shelly a eliminat excepția în funcție de model de la blocarea lansatorului prin rolul Device Owner și a adăugat pe WallDisplayV2 (`X2i`, `X1i`, `U1`, `D1` și `XL`) un mecanism de supraveghere pentru `ACTION_PREFERRED_ACTIVITY_CHANGED`. Ori de câte ori rulează activitatea principală Stargate sau se schimbă aplicația HOME, Stargate apelează necondiționat `DevicePolicyManager.addPersistentPreferredActivity` pe aceste modele pentru a se impune din nou ca lansator HOME preferat permanent și pentru a suprascrie alegerea obișnuită a aplicației implicite pentru ecranul de pornire. Versiunea pentru prima generație (`WallDisplay`) include o implementare `DeviceAdminBridge` fără efect și omite `ShellyDeviceAdminReceiver` și `PreferredActivityReceiver`, deci rolul Device Owner nu impune blocarea persistentă a aplicației HOME. Firmware-ul 2.8.6 elimină și opțiunea **Uninstall all updates** (`Shelly.UninstallAllUpdates`). Pe ambele ramuri elimină vechile rute `GET /settings` și `GET /status`.
-:::
+**Păstrează firmware-ul 2.8.5 sau o versiune anterioară pe X2i, XL, X1i, U1 sau D1.** Analiza firmware-ului arată următoarele modificări în 2.8.6 și 2.8.7:
 
-[Tabelul notelor de versiune de mai jos](#vendor-release-notes) enumeră lansările documentate de producător de la 2.4.0, inclusiv 2.8.5. Versiunea 2.8.4 a remediat probleme de securitate la restaurarea setărilor, la verificarea serverului Shelly Cloud și în interfața web locală. Versiunea 2.8.5 adaugă alegerea WebView și actualizări de securitate instalate prin modul de recuperare Android. Vezi [tabelul de mai jos](#firmware-versions-that-affect-third-party-apps). [Catalogul](https://panel-assistant.io/go/firmware?device=shelly) arată pachetele din index pentru fiecare canal OTA. Notele de versiune ale producătorului și testele de dezvoltare descrise aici sunt dovezi separate.
+- Lansatorul Shelly se impune din nou ca ecran de pornire ori de câte ori rulează sau se schimbă aplicația pentru ecranul de pornire. Acest lucru nu afectează modelul original sau X2.
+- Opțiunea **Dezinstalează toate actualizările** a fost eliminată.
+- Adresele vechi `GET /settings` și `GET /status` au fost eliminate de pe ambele canale.
 
-În timpul dezvoltării Panel Assistant **1.0**, X2i a rulat **2.8.2, 2.8.3 și 2.8.4**. Pentru 2.8.4, actualizarea Shelly s-a instalat peste versiunea existentă, iar panoul a revenit singur la tabloul de bord Home Assistant, atât după actualizare, cât și după o repornire completă separată. S-au păstrat instalarea Panel Assistant, setările, rolul de ecran de pornire și conexiunea la Home Assistant. Pe 2.8.4 am mai verificat actualizarea obișnuită a aplicației panoului peste versiunea existentă prin Panel Assistant, restaurarea setărilor, stingerea ecranului prin API, trezirea declanșată din software și metoda alternativă folosită când există o parolă Shelly. Luminozitatea la pornire a fost verificată pe 2.8.2 și 2.8.3. [Pagina X2i](/ro/hardware/panels/shelly/wall-display-x2i/#firmware-and-why-the-shipped-version-matters) consemnează limitele măsurate pe 2.8.2 și 2.8.3.
+Dacă unul dintre aceste modele are deja versiunea 2.8.6 sau 2.8.7, nu se cunoaște nicio metodă de revenire la o versiune anterioară. Resetarea la setările din fabrică nu readuce panoul la 2.8.5.
 
-**Compatibilitatea a fost validată parțial.** Pe 2.8.4 rămân de validat atingerea fizică și măsurătorile pereche ale proximității și luminii.
+Un X2i actualizat la 2.8.4 și apoi la 2.8.5 a revenit de fiecare dată la tabloul de bord. Și-a păstrat setările, rolul de ecran de pornire și conexiunea la Home Assistant. Pe 2.8.4 nu am finalizat verificările pentru atingere, proximitate și lumină.
 
-Pe 2.8.5, am verificat pe același X2i că actualizarea Shelly a repornit Android o dată, iar panoul a revenit singur la tabloul de bord Home Assistant. Instalarea și setările Panel Assistant, rolul de ecran de pornire și conexiunea la Home Assistant s-au păstrat. Stingerea ecranului prin API și trezirea declanșată din software funcționează în continuare. Am instalat apoi primul pachet de securitate al versiunii pe același X2i. Panoul a repornit prin modul de recuperare și a revenit la tabloul de bord cu aceleași setări. După aceea, adb a cerut acceptarea unei chei pe ecran înainte de a se conecta. Aceste rezultate rămân limitate la exemplarul testat și nu stabilesc comportamentul pe X1i, XL sau pe alt model Shelly.
-
-Când raportezi o problemă, notează modelul și versiunea de firmware, mai ales dacă problema a apărut după o actualizare a producătorului. Înainte de actualizare, păstrează o copie de rezervă Panel Assistant și, separat, o copie de rezervă a configurației Shelly. Niciuna dintre copiile setărilor nu reprezintă o imagine completă a firmware-ului Android.
+După instalarea primului pachet de securitate pentru 2.8.5, acel X2i a cerut acceptarea unei chei pe ecran. Până la acceptarea ei, adb (conexiunea de depanare prin USB) nu s-a putut conecta. Aceste rezultate nu acoperă alte modele Shelly.
 
 <a id="returning-to-the-shipped-version"></a>
 
 ### Revenirea la versiunea cu care a fost livrat panoul
 
-Între versiunile **2.8.0** și **2.8.5**, inclusiv, modelele moderne ofereau opțiunea **Settings → Reset device → Uninstall all updates**, disponibilă și prin `Shelly.UninstallAllUpdates`. **Firmware-ul 2.8.6 elimină această opțiune și apelul RPC**, iar modelele moderne nu permit revenirea la o versiune anterioară prin OTA. Potrivit Shelly, pe firmware de la 2.8.0 la 2.8.5 opțiunea readuce aplicația producătorului la **versiunea exactă cu care a fost livrat panoul**, care diferă în funcție de data fabricației. Nu poți selecta orice altă versiune mai veche din catalogul de firmware.
+Pe modelele `WallDisplayV2` cu firmware **de la 2.8.0 la 2.8.5**, poți reveni doar la versiunea cu care a fost livrat panoul. **Firmware-ul 2.8.6 elimină această opțiune.**
 
-Shelly spune că dispozitivele, camerele și setările se păstrează de obicei, dar Android le poate reseta. Un panou livrat cu firmware **anterior versiunii 2.6.2 revine la setările din fabrică** în timpul acestei operațiuni. Citește mesajul de confirmare și salvează mai întâi ambele copii de rezervă ale setărilor. Panel Assistant nu a verificat dacă instalarea și setările sale se păstrează în timpul operațiunii.
+**Această operațiune poate șterge datele de pe panou.** Shelly spune că setările se păstrează de obicei, dar Android le poate reseta. Un panou livrat cu firmware **anterior versiunii 2.6.2 revine la setările din fabrică**.
 
-Pachetele OTA semnate actualizează aplicațiile producătorului și fișierele asociate. Nu conțin imagini complete ale partițiilor Android (actualizările de securitate separate, disponibile din 2.8.5, scriu însă în partițiile Android). Păstrarea unui pachet OTA nu dovedește că poți restaura complet firmware-ul sau păstra calibrarea specifică dispozitivului. [Notele Shelly despre actualizare și recuperare](https://github.com/ShellyGroup/Wall-Display-Changelog#modern-devices-ota-updates) descriu opțiunea revenirii la versiunea din fabrică. Nu am testat această operațiune aici.
+Nu am testat această operațiune aici, așa că este posibil să pierzi Panel Assistant și setările sale.
 
-<a id="what-the-firmware-is"></a>
+1. Salvează o [copie de rezervă Panel Assistant](/ro/manage/updates-and-recovery/#make-a-backup) și o copie de rezervă a configurației Shelly.
+2. Alege **Setări → Resetează dispozitivul → Dezinstalează toate actualizările**.
+3. Citește mesajul de confirmare înainte de a accepta.
 
-### Ce conține firmware-ul
+Vezi [notele Shelly despre actualizare și recuperare](https://github.com/ShellyGroup/Wall-Display-Changelog#modern-devices-ota-updates).
 
-<div lang="en">
+<a id="update-addresses"></a>
 
-Wall Display firmware is an **Android APK** (the Stargate launcher app) packaged as a signed Android OTA ZIP. It is nothing like Shelly Gen1 firmware (ESP8266 `.zip`) or Gen2 switch firmware (EFR32 `.gbl`): it is an Android application update applied by Shelly's in-app OTA downloader, not a partition-level flash.
+### Adrese de actualizare
 
-</div>
-
-<a id="ota-api"></a>
-
-### API-ul OTA
-
-Dispozitivele Wall Display folosesc **API-ul Shelly Gen2 RPC** pentru gestionarea actualizărilor.
+Aceste adrese indică versiunea curentă pentru fiecare canal. Înainte de instalare, verific-o în secțiunea [Firmware-ul actual și compatibilitatea](#current-firmware-and-compatibility).
 
 ```
-Shelly.CheckForUpdate  →  { "stable": {"version": "2.7.1", "build_id": "..."}, ... }
-Shelly.Update { "stage": "stable" }    // pull from the update manifest
-Shelly.Update { "url": "..." }         // install from a custom URL
+https://updates.shelly.cloud/update/WallDisplay
+https://updates.shelly.cloud/update/WallDisplayV2
 ```
 
-Verificarea actualizărilor rulează automat la pornire și, de la 2.6.0, o dată pe oră. Verificarea disponibilității este separată de instalare. Începând cu 2.7.0, înainte de aplicarea actualizării, o verificare OTA confirmă că pachetul descărcat este construit pentru hardware-ul potrivit.
-
-<a id="update-manifest-endpoints-verified"></a>
-
-### Adresele manifestului de actualizare (verificate)
-
-Există **două canale de firmware**, separate după ABI-ul pachetului, fiecare putând acoperi hardware diferit.
-
-<a id="track-1-walldisplay-armeabi-v7a-original-and-x2"></a>
-
-#### Canalul 1: WallDisplay (armeabi-v7a, original și X2)
-
-```
-GET https://updates.shelly.cloud/update/WallDisplay
-```
-
-Acoperă SAWD-0A1XX10EU1 (Stargate) și SAWD-2A1XX10EU1 (Pegasus). Înainte de aplicarea pachetului, scriptul de actualizare OTA verifică dacă `ro.product.device` este `k400_mt6580_32_n` (Stargate) sau `e500_7731e_32u_o` (Pegasus).
-
-Exemplu de răspuns capturat la 2.7.1: `stable.version` `2.7.1`, `build_id` `20260609-205046/2.7.1-857d7175` și o adresă CDN către un obiect al cărui nume este amprenta sa SHA-256 (vezi nota de mai jos). Pentru versiunea curentă, consultă indexul.
-
-<a id="track-2-walldisplayv2-arm64-v8a-android-11-models"></a>
-
-#### Canalul 2: WallDisplayV2 (arm64-v8a, modele cu Android 11)
-
-```
-GET https://updates.shelly.cloud/update/WallDisplayV2
-```
-
-Acoperă Blake, Jenna, Cally, Maverick și Dayna. Scriptul de actualizare OTA citește `ro.build.product` doar pentru jurnal, fără o verificare specifică fiecărui produs, <span lang="en">so one ZIP installs on all modern models.</span>
-
-Răspunsul conține aceeași versiune și același identificator de compilare ca pe canalul 1 (`2.7.1` în exemplul de mai sus), pentru pachetul compilat pentru arm64-v8a. Cele două canale au aceleași numere de versiune și aceiași identificatori. Pachetele sunt compilate împreună din același cod sursă, pentru ABI-uri diferite.
-
-:::note
-**Adresa CDN este determinată de conținut.** Numele fișierului este amprenta sa SHA-256, fără numărul versiunii în cale. Adresa se schimbă la fiecare lansare și nu poate fi dedusă pentru versiunile mai vechi. Adresele anterioare pot returna 404 după o lansare nouă, așa că este important să păstrezi originalul cât timp este disponibil. Pentru fiecare versiune descoperită se **încearcă** arhivarea în Wayback Machine. Arhivarea este **confirmată** doar atunci când data și ora capturii sunt consemnate lângă adresa CDN a versiunii în [`tools/firmware-index/fw-shelly-walldisplay.dat`](https://github.com/panel-assistant/panel-assistant.io/blob/main/tools/firmware-index/fw-shelly-walldisplay.dat). Un câmp gol indică o arhivare în așteptare sau nereușită și nu garantează păstrarea fișierelor. Consultă indexul pentru a afla versiunile confirmate. O versiune fără captură confirmată poate să nu mai fie disponibilă pentru descărcare din catalog.
-:::
-
-<a id="static-legacy-cdn-sawd-0a1xx10eu1-only"></a>
-
-#### CDN static pentru modelul vechi (doar SAWD-0A1XX10EU1)
+Pentru Wall Display original există și o adresă fixă de descărcare, unde a rămas disponibilă versiunea 1.2.1 (2023-08-15), cea mai veche confirmată:
 
 ```
 https://repo.shelly.cloud/firmware/SAWD-0A1XX10EU1/stable/SAWD-0A1XX10EU1.zip
-https://repo.shelly.cloud/firmware/SAWD-0A1XX10EU1/stable/SAWD-0A1XX10EU1-WebViewUpdate.zip
 ```
 
-Pe acest CDN, firmware-ul a rămas la versiunea 1.2.1 (2023-08-15). Pachetul ZIP de actualizare WebView (107,5 MB) conține APK-ul WebView de sistem pentru dispozitivul vechi cu Android 7. Listarea directorului returnează 403.
+<a id="home-assistant-dashboards-on-the-vendor-firmware"></a>
 
-<a id="ota-file-format"></a>
+## Tablouri de bord Home Assistant pe firmware-ul producătorului
 
-### Formatul fișierelor OTA
+Fără Panel Assistant, poți folosi:
 
-Verificat pe ambele canale. Fiecare ZIP OTA conține:
+- **Browserul integrat, pe toate modelele:** deschide **Setări → Home Assistant** și introdu adresa instanței tale Home Assistant. Pe versiunile mai vechi de firmware, opțiunea se află în **Setări → Rețea → Home Assistant**. Este necesar firmware-ul 2.3.0 sau o versiune ulterioară, iar 2.7.0 adaugă opțiunea **Golește memoria cache WebView**.
+- **O aplicație din AppStore de la Shelly:** doar pe X1i, X2i, XL, U1 și D1.
 
-- `META-INF/com/google/android/updater-script`, un script shell personalizat care aplică actualizarea OTA, fără Edify
-- `manifest.json`: `{"name":"WallDisplay[V2]","version":"X.Y.Z","build_id":"...","build_timestamp":"..."}`
-- `system/priv-app/Stargate/Stargate.apk`, lansatorul Shelly (31 MB pentru arm64, circa 10 MB pentru armeabi-v7a)
-- `META-INF/MANIFEST.MF`, `CERT.SF` și `CERT.RSA`, semnate cu SignApk
+Browserul integrat de pe XL a avut probleme de aranjare a elementelor cu interfața Home Assistant 2025.12 și cu o versiune preliminară 2026.1. Vezi [home-assistant/frontend#28755](https://github.com/home-assistant/frontend/issues/28755) și [home-assistant/core#162665](https://github.com/home-assistant/core/issues/162665).
 
-Fișiere suplimentare pe canalul vechi: `scatter.txt` (structura partițiilor MediaTek MT6580) și `META-INF/com/android/metadata` (amprenta versiunii `alps/full_k400_mt6580_32_n/...`, Android 7.0). Scriptul verifică identificatorul dispozitivului înainte de a continua.
+### WebView
 
-Fișiere suplimentare pe canalul modern: `device_owner_2.xml`, `device_admins.xml` și actualizări pentru `tzdata/`. Nu include `scatter.txt`, deoarece pachetul nu rescrie partițiile.
+**X1i, X2i, XL, U1 și D1:** firmware-ul 2.8.5 îți permite să alegi WebView. Nu am verificat ce versiuni oferă pe X2i.
 
-Calea bibliotecii native din APK-ul Stargate confirmă ABI-ul: `lib/armeabi-v7a/libstargate_input.so` (canalul vechi) și `lib/arm64-v8a/libstargate_input.so` (canalul modern).
+- **X2i:** Chromium 131.0.6778.200 pe firmware-ul 2.5.4 din fabrică.
+- **XL:** Google WebView 131.0.6778.105, conform unui proprietar.
+- **Celelalte modele:** versiuni neconfirmate.
 
-<a id="known-firmware-files"></a>
+Începând cu Home Assistant 2026.11.2, versiunea WebView de pe X2i primește [un tablou de bord de generație mai veche, mai lent](/ro/hardware/guides/home-assistant-frontend-floor/).
 
-### Fișiere de firmware cunoscute
+**Wall Display original (`SAWD-0A1XX10EU1`):** [arhiva ZIP de actualizare WebView de la Shelly](https://repo.shelly.cloud/firmware/SAWD-0A1XX10EU1/stable/SAWD-0A1XX10EU1-WebViewUpdate.zip) instalează `com.google.android.webview` **119.0.6045.194**, cea mai nouă versiune pentru Android 7.
 
-| Fișier                                     | Canal                      | Versiune                 | ABI         | Dimensiune |
-| ------------------------------------------ | -------------------------- | ------------------------ | ----------- | ---------- |
-| `WallDisplay-2.7.1-stable.bin`             | `WallDisplay`              | 2.7.1                    | armeabi-v7a | 28,6 MB    |
-| `WallDisplayV2-2.7.1-stable.bin`           | `WallDisplayV2`            | 2.7.1                    | arm64-v8a   | 38 MB      |
-| `SAWD-0A1XX10EU1-stable-firmware.zip`      | repo.shelly.cloud (static) | 1.2.1 (2023-08-15)       | armeabi-v7a | 12,5 MB    |
-| `SAWD-0A1XX10EU1-stable-WebViewUpdate.zip` | repo.shelly.cloud (static) | WebView pentru Android 7 | armeabi-v7a | 107,5 MB   |
+Aplică actualizarea **înainte de** firmware-ul 2.8.x sau reinstalează ulterior 2.8.x. Arhiva ZIP elimină certificatul `ISRG Root X2`, pe care 2.8.x îl reinstalează.
 
-<a id="security"></a>
+Nu se cunoaște o astfel de arhivă ZIP pentru celelalte modele. Vezi [Actualizarea WebView de sistem](/ro/hardware/guides/update-the-webview/).
 
-## Securitate
+<a id="access-model"></a>
 
-Notele firmware-ului 2.6.0 au dezvăluit că RPC prin BLE era accesibil oricărei conexiuni BLE, fără autentificare (problemă raportată de [Pen Test Partners](https://www.pentestpartners.com/)). Remedierea s-a făcut în etape.
+## Metode de acces
 
-- **2.6.0:** dialog de confirmare a conexiunii BLE. Utilizatorul trebuie să accepte înainte să se deschidă o sesiune RPC.
-- **2.7.0:** serverul GATT nu mai acceptă conexiuni când _Enable Bluetooth RPC_ este dezactivată, iar potrivirea rezultatelor scanării BLE este mai strictă pentru a reduce conexiunile neintenționate.
+**Nu se cunoaște niciun model care să ofere acces root, iar X2i nu are nevoie de el.** Fără root pierzi câteva funcții suplimentare, precum repornirea panoului din aplicație.
+
+Pe Android 11, capturile de ecran și atingerile pot funcționa prin serviciul de accesibilitate.
+
+Nu am testat [metoda de deblocare a depanării prin USB de pe X2i](/ro/hardware/panels/shelly/wall-display-x2i/#unlocking-developer-mode) pe X1i, XL, U1 și D1. Shelly precizează că [panourile actuale sunt livrate cu adb și opțiunile pentru dezvoltatori dezactivate implicit](https://github.com/ShellyGroup/Wall-Display-Changelog/blob/main/SECURITY_POSTURE.md).
+
+Începând cu firmware-ul 2.7.4, lansatorul Shelly de pe X1i, X2i, XL, U1 și D1 este protejat și nu poate fi dezactivat. Pe exemplarul X2i testat, acest lucru nu a restricționat celelalte aplicații.
+
+<a id="firmware-versions-that-affect-third-party-apps"></a>
+
+## Versiuni de firmware care afectează aplicațiile terțe
+
+Începând cu versiunea 2.8.1, datele indică momentul compilării pachetelor Shelly.
+
+| Versiune | Dată                         | Modificare relevantă                                                                                                                                                                                                                                            |
+| -------- | ---------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 2.8.7    | 2026-12-15                   | **Nu actualiza încă panourile `WallDisplayV2`.** Aceeași problemă cu lansatorul ca în 2.8.6                                                                                                                                                                     |
+| 2.8.6    | 2026-12-08                   | **Nu actualiza încă panourile `WallDisplayV2`.** Vezi [ce s-a schimbat](#current-firmware-and-compatibility)                                                                                                                                                    |
+| 2.8.5    | 2026-11-08                   | Poți alege WebView pe modelele `WallDisplayV2`. Actualizări de securitate prin modul de recuperare Android. Testare parțială pe X2i                                                                                                                             |
+| 2.8.4    | 2026-10-19                   | Remedieri de securitate pentru restaurarea copiilor de rezervă, verificarea serverului Shelly Cloud și accesul web local. Testare parțială pe X2i                                                                                                               |
+| 2.8.3    | 2026-10-12                   | Remedieri pentru tabloul de bord Home Assistant și detectarea actualizărilor. Testare parțială pe X2i                                                                                                                                                           |
+| 2.8.2    | 2026-10-08                   | Remedieri pentru controlul în grup și reconectarea la Shelly Cloud. Testare parțială pe X2i                                                                                                                                                                     |
+| 2.8.0    | Vezi istoricul modificărilor | Modelele `WallDisplayV2` primesc funcții Matter și opțiunea de [revenire la versiunea cu care a fost livrat panoul](#returning-to-the-shipped-version), care poate reseta panoul                                                                                |
+| 2.7.3    | 2026-07-29                   | Pachetul `WallDisplay` indică o versiune de bază `userdebug`                                                                                                                                                                                                    |
+| 2.7.2    | 2026-07-16                   | Aplicațiile terțe sunt dezinstalate la resetarea la setările din fabrică                                                                                                                                                                                        |
+| 2.7.0    | 2026-06-03                   | Browserul Home Assistant integrat este din nou acceptat. Verificare hardware înainte de actualizare. Nu se permit conexiuni Bluetooth când opțiunea **Activează RPC prin Bluetooth** este dezactivată                                                           |
+| 2.6.0    | 2026-05-12                   | Pe modelele `WallDisplayV2` apare AppStore, iar browserul Home Assistant integrat este declarat învechit. Verificarea actualizărilor la fiecare oră. Dialog de confirmare Bluetooth după o sesizare de la [Pen Test Partners](https://www.pentestpartners.com/) |
+| 2.5.6    | 2026-02-04                   | WebView este suspendat în fundal pe tablourile de bord solicitante pentru a evita blocările. Acest lucru duce și la reîncărcarea fluxurilor WebRTC                                                                                                              |
+| 2.5.1    | 2025-10-27                   | Setările de accesibilitate Android au devenit disponibile                                                                                                                                                                                                       |
+| 2.3.4    | 2025-02-23                   | Remediere de urgență a unei erori de actualizare care lăsa panourile blocate pe versiuni vechi de firmware                                                                                                                                                      |
 
 <a id="vendor-release-notes"></a>
 
@@ -325,84 +220,12 @@ Notele firmware-ului 2.6.0 au dezvăluit că RPC prin BLE era accesibil oricăre
 
 import ShellyReleaseNotes from '../../../../../../components/ShellyReleaseNotes.astro';
 
-Aceste rezumate prezintă în cuvintele noastre subiectele din notele Shelly. Fiecare link către sursă indică versiunea fișierului producătorului la data consemnării. Modificările ulterioare nu schimbă versiunea indicată. Eticheta „Archived copy” (Copie arhivată) apare numai după ce API-ul Wayback pentru disponibilitate confirmă o captură. Fișierul sursă este păstrat separat. Pot exista note pentru versiuni ale căror pachete nu au fost găsite. Notele nu stabilesc compatibilitatea cu un anumit model.
+Rezumatele noastre pentru [istoricul modificărilor Shelly](https://github.com/ShellyGroup/Wall-Display-Changelog).
 
-<div lang="en">
-  <ShellyReleaseNotes />
-</div>
+<ShellyReleaseNotes />
 
-<a id="firmware-versions-that-affect-third-party-apps"></a>
+<a id="also-sold-as"></a>
 
-## Versiuni de firmware care afectează aplicațiile terțe
+## Alte denumiri comerciale
 
-Canalul stabil, începând cu cea mai recentă versiune. De la 2.8.1, datele sunt cele de compilare ale pachetelor producătorului. Pentru 2.8.5 este data pachetului `WallDisplayV2`. Istoricul complet al produsului, [ShellyGroup/Wall-Display-Changelog](https://github.com/ShellyGroup/Wall-Display-Changelog), acoperă versiunile de la 2.4.0. Versiunile mai vechi sunt pe `community.shelly.cloud`, unde este necesară autentificarea.
-
-| Versiune | Dată                         | Modificare relevantă                                                                                                                                                                                                                                                                                                                                                                                                                                            |
-| -------- | ---------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 2.8.7    | 2026-12-15                   | **Nu actualiza încă WallDisplayV2:** păstrează blocarea necondiționată a aplicației HOME prin rolul Device Owner și mecanismul de supraveghere pentru `ACTION_PREFERRED_ACTIVITY_CHANGED` din 2.8.6 pe WallDisplayV2 (X2i, X1i, U1, D1 și XL). Prima generație (`WallDisplay`) include o implementare `DeviceAdminBridge` fără efect, fără blocarea aplicației HOME prin rolul Device Owner                                                                     |
-| 2.8.6    | 2026-12-08                   | **Nu actualiza încă WallDisplayV2:** elimină excepția în funcție de model de la blocarea prin rolul Device Owner și adaugă pe WallDisplayV2 (X2i, X1i, U1, D1 și XL) un mecanism de supraveghere pentru `ACTION_PREFERRED_ACTIVITY_CHANGED` care impune aplicația HOME. Prima generație `WallDisplay` include o implementare `DeviceAdminBridge` fără efect. Versiunea elimină și `Shelly.UninstallAllUpdates` și vechile rute `GET /settings` și `GET /status` |
-| 2.8.5    | 2026-11-08                   | Proprietarul poate alege WebView pe modelele moderne. Se adaugă actualizări de securitate instalate prin modul de recuperare Android, care pot modifica partițiile Android. Primul pachet de securitate pentru X2i include o setare care activează autorizarea cheilor adb. Testare parțială de dezvoltare pe X2i, inclusiv a primului pachet de securitate                                                                                                     |
-| 2.8.4    | 2026-10-19                   | Remedieri de securitate ale producătorului pentru restaurarea copiilor de rezervă, verificarea serverului Cloud și accesul web local. Testare parțială de dezvoltare pe X2i, validarea completă rămâne în așteptare                                                                                                                                                                                                                                             |
-| 2.8.3    | 2026-10-12                   | Versiunea stabilă la verificarea din 2026-10-12. Remedieri pentru tabloul de bord Home Assistant și detectarea actualizărilor. Testare parțială pe X2i, validarea completă rămâne în așteptare                                                                                                                                                                                                                                                                  |
-| 2.8.2    | 2026-10-08                   | Remedieri pentru controlul în grup și reconectarea la Shelly Cloud. Testare parțială de dezvoltare pe X2i, validarea completă rămâne în așteptare                                                                                                                                                                                                                                                                                                               |
-| 2.8.1    | 2026-10-06                   | În funcția de răspuns vocal prin cameră a producătorului, microfonul înregistrează doar cât timp butonul este apăsat                                                                                                                                                                                                                                                                                                                                            |
-| 2.8.0    | Vezi istoricul modificărilor | Modelele moderne primesc funcții Matter și opțiunea de revenire la versiunea aplicației cu care au fost livrate, cu limite privind resetarea la setările din fabrică                                                                                                                                                                                                                                                                                            |
-| 2.7.3    | 2026-07-29                   | Analiză istorică: pachetul OTA pentru modelele vechi declară o versiune de bază `userdebug`                                                                                                                                                                                                                                                                                                                                                                     |
-| 2.7.2    | 2026-07-16                   | Aplicațiile terțe sunt dezinstalate la resetarea la setările din fabrică                                                                                                                                                                                                                                                                                                                                                                                        |
-| 2.7.0    | 2026-06-03                   | Browserul Home Assistant integrat este din nou acceptat și are opțiune de golire a memoriei cache. Verificarea compatibilității hardware la actualizarea OTA. GATT nu acceptă conexiuni când RPC prin BLE este dezactivat                                                                                                                                                                                                                                       |
-| 2.6.0    | 2026-05-12                   | AppStore (numai modele moderne). Verificare OTA la fiecare oră. Dialog de autentificare BLE. Browserul Home Assistant integrat a fost marcat pentru retragere pe modelele cu AppStore                                                                                                                                                                                                                                                                           |
-| 2.5.6    | 2026-02-04                   | WebView este suspendat în fundal pe tablourile de bord Home Assistant solicitante pentru a evita blocările. Acest lucru duce și la reîncărcarea fluxurilor WebRTC                                                                                                                                                                                                                                                                                               |
-| 2.5.3    | Aproximativ 2025-10          | Verificare a versiunii WebView pe vechiul X1                                                                                                                                                                                                                                                                                                                                                                                                                    |
-| 2.5.1    | 2025-10-27                   | Setările de accesibilitate Android au devenit disponibile                                                                                                                                                                                                                                                                                                                                                                                                       |
-| 2.3.4    | 2025-02-23                   | Remediere de urgență a unei defecțiuni a canalului OTA care lăsa dispozitivele blocate pe firmware vechi                                                                                                                                                                                                                                                                                                                                                        |
-| 1.2.1    | 2023-08-15                   | Cea mai veche versiune confirmată ca disponibilă pentru descărcare (CDN static)                                                                                                                                                                                                                                                                                                                                                                                 |
-
-<a id="device-profiles-known-and-unknown"></a>
-
-## Profiluri de dispozitiv: informații cunoscute și necunoscute
-
-Două profiluri de familie corespund celor două canale OTA, alături de suportul specific pentru XL începând cu versiunea 1.0.1 a aplicației panoului și de [profilul exact pentru X2i](https://github.com/panel-assistant/android/blob/main/app/src/main/assets/device-profiles/shelly-wall-display-x2i.yaml). Cele două profiluri de familie sunt [`shelly-wall-display.yaml`](https://github.com/panel-assistant/android/blob/main/app/src/main/assets/device-profiles/shelly-wall-display.yaml) și [`shelly-wall-display-v2.yaml`](https://github.com/panel-assistant/android/blob/main/app/src/main/assets/device-profiles/shelly-wall-display-v2.yaml). Un canal OTA acoperă prea multe modele pentru a descrie SoC-ul, ecranul și releele fiecăruia. Ambele profiluri rămân deliberat generice, cu câmpuri încă preliminare, descrise mai jos. Pentru datele raportate efectiv de X2i, consultă [pagina sa](/ro/hardware/panels/shelly/wall-display-x2i/).
-
-<a id="known-or-derivable-from-firmware"></a>
-
-### Date cunoscute sau deductibile din firmware
-
-| Câmp                              | `shelly-wall-display` (vechi)                                                                    | `shelly-wall-display-v2` (modern)                     | Sursă                                                                                                                                                                                                                                                                                                                                                      |
-| --------------------------------- | ------------------------------------------------------------------------------------------------ | ----------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `soc_class`                       | Depinde de model. Originalul are MT6580, iar X2 are SC7731E                                      | Depinde de model. X1i are RK3326-S, iar XL are RK3566 | Paginile oficiale ale modelelor, amprentele OTA                                                                                                                                                                                                                                                                                                            |
-| `platform.su_form` / `app_can_su` | `none` / `false`                                                                                 | `none` / `false`                                      | Fără acces root oferit utilizatorului (canalul vechi vizează o versiune de bază `userdebug`, iar cel modern nu indică tipul versiunii. Vezi [Metode de acces](#access-model))                                                                                                                                                                              |
-| `hardware.led.mechanism`          | `none`                                                                                           | `none`                                                | Declarația actuală a profilului, neverificată pe fiecare model                                                                                                                                                                                                                                                                                             |
-| `hardware.screen_off`             | `brightness-zero`                                                                                | `vendor-rpc`                                          | API-ul modern pentru ecran al Stargate, cu temporizatorul Android ca alternativă dacă API-ul este indisponibil sau protejat de parolă                                                                                                                                                                                                                      |
-| `platform.has_recents`            | `true`                                                                                           | `false`                                               | Declarația profilului modern derivă din măsurătorile firmware-ului pe X2i. Celelalte modele necesită confirmare în funcționare                                                                                                                                                                                                                             |
-| `hardware.relay_base`             | `/sys/devices/platform/leds`, un releu (`red_enable`), din versiunea 1.0.7 a aplicației panoului | Absent                                                | Relatarea unui proprietar de X2. Aplicația oferă releul doar dacă poate deschide nodul pentru scriere. Profilul modern nu declară niciun releu. Modelele acoperite de acest profil folosesc integrarea Shelly din Home Assistant (în Panel Assistant 1.1, profilul propriu al modelului XL oferă acces la releul său). Vezi mai sus metoda măsurată pe X2i |
-| `hardware.zigbee_gateway_dir`     | Absent                                                                                           | Absent                                                | Fără modul radio Zigbee sau Thread                                                                                                                                                                                                                                                                                                                         |
-| `sensors.proximity_technology`    | Absent                                                                                           | Absent                                                | Sunt necesare dovezi pe dispozitive funcționale pentru fiecare model rămas                                                                                                                                                                                                                                                                                 |
-| `sensors.light_technology`        | `Ambient light`                                                                                  | `Ambient light`                                       | Paginile oficiale ale modelelor. <span lang="en">Android API exposure unverified outside the X2i</span>                                                                                                                                                                                                                                                    |
-| Pachetul aplicației               | `cloud.shelly.stargate` (lansator)                                                               | La fel                                                | Manifestul APK Stargate. Pachetul 2.7.3 instalează și fișierele de politici Device Owner                                                                                                                                                                                                                                                                   |
-
-<a id="unknown-until-a-live-unit-is-examined"></a>
-
-### Întrebări care necesită examinarea unui dispozitiv în funcțiune
-
-- Ce identificatori raportați în timpul funcționării disting exact X2 și X1i, fără asocieri greșite cu profiluri. Datele de diagnostic X2i identifică Jenna, iar cele ale proprietarilor de XL identifică Blake.
-- Dacă `SensorManager` din Android expune fiecare senzor documentat pe X2 și X1i și dacă citirile de proximitate și comportamentul de trezire al XL corespund declarațiilor despre senzori.
-- Valoarea `platform.has_recents` pe modelele diferite de X2i. Profilul modern omite funcția Aplicații recente pe baza dovezilor din firmware-ul X2i, iar profilul vechi o declară disponibilă. Pe X2i, nici tasta Aplicații recente, nici acțiunea echivalentă din serviciul de accesibilitate Android nu fac nimic, deoarece firmware-ul nu are un director pentru sarcinile recente.
-- Densitatea implicită a ecranului și valoarea adecvată pentru `provisioning.display.density` pe fiecare model.
-- Dacă pe versiunea de bază `userdebug` pentru modelele mai vechi se poate stabili o conexiune adb și folosi `adb root`, ceea ce ar permite rularea serviciului auxiliar. Un X2i vine cu o versiune de tip `user`, deci producătorul nu oferă acces root pe acel exemplar. Nu am testat dacă și celelalte modele moderne se comportă la fel.
-- Dacă serviciul HTTP al aplicației panoului poate fi accesat din LAN pe portul pe care îl raportează (implicit 8888), ceea ce depinde de paravanul de protecție al dispozitivului.
-
-<a id="sources"></a>
-
-## Surse
-
-- [ShellyGroup/Wall-Display-Changelog](https://github.com/ShellyGroup/Wall-Display-Changelog), istoricul oficial al modificărilor firmware-ului.
-- [SECURITY_POSTURE.md](https://github.com/ShellyGroup/Wall-Display-Changelog/blob/main/SECURITY_POSTURE.md), declarația Shelly despre tipul versiunii Android, adb, instalarea manuală a aplicațiilor și semnarea actualizărilor pentru hardware-ul generației actuale.
-- [Baza de cunoștințe Shelly Wall Display](https://kb.shelly.cloud/knowledge-base/shelly-wall-display), pentru modelul original de 4 inchi.
-- [Baza de cunoștințe Shelly Wall Display X2](https://kb.shelly.cloud/knowledge-base/shelly-wall-display-x2)
-- [Baza de cunoștințe Shelly Wall Display X1i](https://kb.shelly.cloud/knowledge-base/shelly-wall-display-x1i)
-- [Baza de cunoștințe Shelly Wall Display X2i](https://kb.shelly.cloud/knowledge-base/shelly-wall-display-x2i)
-- [Baza de cunoștințe Shelly Wall Display XL](https://kb.shelly.cloud/knowledge-base/shelly-wall-display-xl)
-- [API-ul Shelly Gen2 RPC](https://shelly-api-docs.shelly.cloud/gen2/ComponentsAndServices/Shelly/), pentru `Shelly.CheckForUpdate` și `Shelly.Update`.
-- [home-assistant/frontend#28755](https://github.com/home-assistant/frontend/issues/28755), problema de afișare în browserul integrat al XL.
-- [home-assistant/core#162665](https://github.com/home-assistant/core/issues/162665), compatibilitatea cu integrarea Home Assistant.
-- [Pen Test Partners](https://www.pentestpartners.com/), problema de autentificare RPC prin BLE, remediată în 2.6.0 și 2.7.0.
+SAWD-0A1XX10EU1, SAWD-2A1XX10EU1, numele de cod al firmware-ului Atlantis, identificatorii de dispozitiv k400_mt6580_32_n și e500_7731e_32u_o, pachetul lansatorului cloud.shelly.stargate.

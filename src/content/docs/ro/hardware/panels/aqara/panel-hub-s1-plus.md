@@ -1,14 +1,14 @@
 ---
 title: Aqara Panel Hub S1 Plus
-description: Date hardware din analiza firmware-ului și limitele sistemului din fabrică/ADB pentru Aqara Panel Hub S1 Plus. Firmware-ul din fabrică este blocat și neacceptat; este necesar Android pregătit de proprietar.
+description: Aqara Panel Hub S1 Plus este blocat și nu este acceptat cu firmware-ul din fabrică. Date hardware pentru proprietarii care rulează deja propria versiune de Android pe panou.
 vendor: Aqara
 model: Panel Hub S1 Plus
 soc: Allwinner R818 / A133
 android: '10'
 support: Cercetare
-root: Fără root pe firmware-ul din fabrică; bootloader blocat și versiune de producție user
+root: Fără root pe firmware-ul din fabrică; bootloader blocat și versiune de producție de tip user
 webview_ships_with: 'AOSP System WebView Chromium 74.0.3729.186 (armeabi-v7a, firmware 4.5.80_0016.0017)'
-webview_can_reach: 'Necesită un WebView armeabi-v7a modern pe 32 de biți pe Android pregătit de proprietar'
+webview_can_reach: 'Pe versiunea de Android pregătită de proprietar, WebView trebuie actualizat la o versiune modernă armeabi-v7a pe 32 de biți'
 evidence: [firmware]
 requires_custom_os: true
 sold_as:
@@ -17,37 +17,91 @@ sold_as:
 sidebar:
   label: Panel Hub S1 Plus
   order: 1
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-:::note
-**Numai analiză firmware: proiectul nu a testat un dispozitiv real și nu livrează niciun profil inclus pentru acest panou.** Firmware-ul Aqara din fabrică nu este acceptat. Datele hardware de pe această pagină sunt înregistrate doar ca referință, inclusiv pentru proprietarii care își întrețin deja propriul mediu Android pregătit în afara domeniului de instalare Panel Assistant.
-:::
+Panel Assistant nu acceptă acest panou cu firmware-ul Aqara din fabrică. [Alege un panou acceptat](/ro/install/supported-panels/) dacă încă nu ai cumpărat unul.
 
-<a id="stock-firmware-limits"></a>
+Aceste date sunt pentru proprietarii care rulează deja propria versiune de Android pe panou. Provin din analiza firmware-ului `4.5.80_0016.0017`. Nu am testat un panou real. Nu există un profil inclus, așa că aplicația panoului ar folosi profilul Generic, fără a putea controla releele sau modulul radio Zigbee.
 
-## Limitele firmware-ului din fabrică
+<a id="stock-firmware"></a>
 
-Analiza versiunii din fabrică `4.5.80_0016.0017` confirmă că Aqara Panel Hub S1 Plus este livrat cu bootloader blocat și o versiune de producție Android 10 `user` blocată (API 29, `QP1A.191105.004`, `ro.secure=1`, `ro.adb.secure=1`, `ro.debuggable=0`, `persist.sys.usb.config=none`), fără Opțiuni pentru dezvoltatori sau comutator ADB accesibile utilizatorului în `LumiSettings`. Deoarece firmware-ul din fabrică nu expune o cale de instalare ADB fără root, panoul nu este acceptat pe firmware-ul din fabrică. Panel Assistant nu dezvoltă suport pentru sistemul din fabrică și nu oferă instrucțiuni de deblocare a bootloaderului, rescriere a firmware-ului sau acces cu privilegii sporite.
+## Firmware-ul din fabrică
 
-<a id="models-and-board-identity"></a>
+Panoul are un bootloader blocat și o versiune de producție blocată a sistemului Android 10. Aplicația de setări, `LumiSettings`, nu oferă utilizatorului acces la Opțiuni pentru dezvoltatori sau la un comutator ADB. Nu există nicio metodă de instalare prin ADB fără root. Nu oferim instrucțiuni pentru deblocare, rescrierea firmware-ului sau obținerea accesului cu privilegii sporite.
 
-## Modele și identitatea plăcii
+<a id="models"></a>
 
-- **Denumiri comerciale și ID-uri de model:** Aqara Panel Hub S1 Plus / MagicPad S1 Plus (`lumi.switch.agl003` global EU/US/AU/KR, `lumi.switch.acn034` CN; coduri de produs `JYMKP01LM` pentru Wi-Fi și `JYMKP02LM` pentru USB Ethernet `eth0`).
-- **Identitatea plăcii și a producătorului:** `Allwinner/peony_evb2/peony-perf1` (`QUAD-CORE R818 EVB2`, `ro.board.platform=peony`), împreună cu proprietățile `ro.sys.name=Aqara-Panel`, `ro.sys.model=lumi.switch.acn034` și `ro.sys.manufacturer=Aqara` din `/vendor/etc/build.prop`.
-- **Firmware examinat:** `4.5.80_0016.0017`.
+## Modele
 
-<a id="owner-provisioned-tier-hardware-reference"></a>
+| Detaliu                           | Valoare                                               |
+| --------------------------------- | ----------------------------------------------------- |
+| ID model, global (EU, US, AU, KR) | `lumi.switch.agl003`                                  |
+| ID model, China                   | `lumi.switch.acn034`                                  |
+| Cod produs, Wi-Fi                 | `JYMKP01LM`                                           |
+| Cod produs, USB Ethernet (`eth0`) | `JYMKP02LM`                                           |
+| Placă                             | `Allwinner/peony_evb2/peony-perf1`, platforma `peony` |
 
-## Referință hardware pentru dispozitive pregătite de proprietar
+<a id="apps-webview-and-https"></a>
 
-Interfețele de mai jos provin din analiza statică a firmware-ului `4.5.80_0016.0017` și nu au fost verificate pe un dispozitiv real.
+## Aplicații, WebView și HTTPS
 
-- **SoC, ABI, WebView și TLS:** Allwinner R818 / A133 (`sun50iw10p1`, `peony`), Android 10 (API 29), **numai spațiu utilizator `armeabi-v7a` pe 32 de biți** (`ro.product.cpu.abilist=armeabi-v7a,armeabi`; `abilist64` este gol). Orice APK sau System WebView (`product/app/webview`) instalat pe un dispozitiv pregătit de proprietar necesită binare `armeabi-v7a`. APK-urile pe 64 de biți (`arm64-v8a`) nu pot rula. WebView din fabrică, Chromium `74.0.3729.186` (`armeabi-v7a`), este prea vechi pentru tablourile de bord Home Assistant actuale. Actualizează la un WebView `armeabi-v7a` modern sau folosește motorul de randare integrat. `/system/etc/security/cacerts/` conține 138 de certificate rădăcină, inclusiv Let's Encrypt `ISRG Root X1` (`6187b673.0`), dar nu `ISRG Root X2` (`8794b4e3.0`). Lanțurile HTTPS Let's Encrypt trebuie să ajungă la `ISRG Root X1`, direct sau printr-un certificat cu semnătură încrucișată X1.
-- **Releele bazei de perete și măsurarea consumului:** Microcontrolerul bazei de perete detașabile (Huada HC32 / `UniverBase`) le gestionează prin UART `/dev/ttyS3` (`115200 8N1`, `0777`, `system:system`). Nu există GPIO direct sau noduri sysfs `/sys/class/strelay`. Comanda `/vendor/bin/bracket_cli /dev/ttyS3 115200 0 <res_id> [val]` permite accesul la trei canale de releu, `4.1.85`–`4.3.85` (CH1–CH3), puterea activă `0.12.85` (W), energia cumulată `0.13.85`, starea protecției `8.0.2014` (`0` normal, `1` supraîncălzire la `85 °C`, `2` suprasarcină la `2200 W`) și versiunea firmware-ului microcontrolerului bazei `8.0.2022`. Oprește serviciile producătorului `ha_*` (`sys.svc.gateway=100`) înainte de accesul direct la `/dev/ttyS3`, ca să eviți accesul concurent al `ha_master` la portul serial.
-- **Radio Zigbee / Thread:** Coprocesor radio Silicon Labs EFR32MG multiprotocol Zigbee/Thread, pentru mai multe PAN, prin SPI `/dev/spidev2.0` (`4 MHz` în funcționare, `2 MHz` în timpul actualizării OTA; IRQ `PH19` / `gpio243`, trezire `PB8` / `gpio40`, resetare `PB7` / `gpio39`). În firmware-ul din fabrică este folosit de `cpcd` și `zigbeed` / `Z3Gateway` / `ha_matter` (PTY `/dev/ttyZigbeeNCP`). Oprește serviciile producătorului `zigbee_*` (`sys.zigbee.ota=21`) înainte de accesul direct prin SPI.
-- **Senzor de proximitate și lumină ambientală:** Senzorul de proximitate VisionICs `VI5300` cu măsurarea timpului de zbor (ToF) (`twi1` `0x6c`, `"vi5300 Proximity Sensor"`) este expus prin Android `SensorManager` (`TYPE_PROXIMITY`), cu polaritate binară inversată (`1.0` = aproape, `0.0` = departe). Prin `/dev/vi5300` se poate citi distanța brută în milimetri și se poate seta pragul de declanșare (`ioctl` `0x8010700c` citește structura de 16 octeți pentru distanță, iar `0x4004700f` setează pragul în mm). Lumina ambientală este măsurată de `MK6212` (`twi1` `0x43`, `"mk6212 Ambient Light Sensor"`, `TYPE_LIGHT`). După repornire, `VI5300` rămâne inactiv până la lansarea `/system/bin/vi5300 -s` (`setprop sys.gateway.config 3`).
-- **Programele producătorului și inițializarea:** Pe un dispozitiv pregătit de proprietar, care înlocuiește interfața Aqara, `com.lumi.systemmanager` (`SystemManager.apk`) execută `setprop sys.gateway.config 3` la pornirea sistemului pentru a declanșa măsurarea cu `VI5300`. Păstrează `com.lumi.systemmanager` activ dacă nu ai asigurat declanșarea la pornire prin altă metodă. Altfel, `TYPE_PROXIMITY` va rămâne permanent inactiv. Păstrează și `com.lumi.settings` (`LumiSettings.apk`), deoarece `Settings.apk` din AOSP lipsește. Dacă înlocuiești interfața Aqara, analiza statică indică următoarele pachete din fabrică drept candidate la dezactivare. Lista, inclusiv aplicația OTA a producătorului, `com.lumi.ota`, nu este validată pe hardware real: `com.aqara.inhome.launcher`, `com.aqara.inhome.manager`, `com.aqara.inhome.vassistant`, `com.aqara.inhome.embedded_chat`, `com.aqara.music`, `com.lumi.siri`, `com.lumi.dream`, `com.lumi.ota`, `com.lumi.aging`, `com.goodix.rawdata`, `com.lumi.factory` și `com.android.gallery3d`.
-- **Microfoane și audio:** Rețea de microfoane digitale cu patru canale (`SUNXI-DMIC`), accesibilă prin Android `AudioRecord` (placa mixer ALSA `1`, comenzi `0..3` prin `tinymix`), și difuzor (`SUNXI-CODEC`, activarea amplificatorului `PF2`).
-- **Ecran, atingere, RTC și temperatură:** MIPI DSI cu patru linii `gc9702_lcd` (`720x1440` portret / `1440x720` peisaj, `ro.sf.lcd_density=240`). Iluminarea de fundal este controlată prin `Settings.System.screen_brightness` (`0`–`255`) sau `/sys/class/leds/lcd-backlight/brightness` (numai `system:system`, PWM hardware `pwm3` la `50 kHz`). Controler tactil capacitiv Goodix (`twi0` `0x5d`, `/sys/class/ctp/tp_version`), ceas RTC hardware `sd2059` (`twi1` `0x32`) și temperatura SoC în `/sys/class/thermal/thermal_zone0/temp` (miimi de grad Celsius).
-- **Indisponibile:** Opțiuni pentru dezvoltatori sau comutator ADB accesibile utilizatorului pe sistemul din fabrică, execuție pe 64 de biți (`arm64-v8a`), Let's Encrypt `ISRG Root X2` (`8794b4e3.0`) în depozitul de certificate din fabrică (`ISRG Root X1` este prezent), cameră fizică (deși există componente minimale HAL în `/vendor/etc/init`), accelerometru, giroscop, magnetometru, senzori de temperatură și umiditate, noduri sysfs GPIO directe pentru relee și `/dev/ttyS2`, `/dev/ttyS4` și `/dev/ttyS5` (dezactivate în DTS).
+- **Aplicații:** rulează numai versiunile `armeabi-v7a` pe 32 de biți, nu și cele `arm64-v8a`.
+- **WebView:** versiunea Chromium `74.0.3729.186` din fabrică este prea veche pentru tablourile de bord Home Assistant actuale. Înlocuiește-o cu versiunea modernă `armeabi-v7a` din [rândul acestui panou](/ro/hardware/guides/update-the-webview/#stock-versions-and-known-working-replacements), pe care nu am verificat-o pe acest model. Și motorul de randare integrat în Panel Assistant are nevoie de ea.
+- **HTTPS:** depozitul de certificate din fabrică include `ISRG Root X1`, dar nu și `ISRG Root X2`. Dacă folosești Let's Encrypt, lanțul de certificate trebuie să aibă ca rădăcină `ISRG Root X1`, direct sau printr-o semnătură încrucișată. [Remediază o eroare de certificat](/ro/manage/troubleshooting/#https-and-lets-encrypt-certificate-errors).
+
+<a id="replacing-the-aqara-apps"></a>
+
+## Înlocuirea aplicațiilor Aqara
+
+La fiecare pornire, `com.lumi.systemmanager` execută `setprop sys.gateway.config 3` pentru a porni senzorul de proximitate. Dezactivează aplicația numai dacă alt program execută această comandă la pornire. Altfel, senzorul nu va porni niciodată.
+
+Păstrează `com.lumi.settings`, deoarece aplicația standard Setări din Android lipsește.
+
+Analiza statică a firmware-ului indică următoarele aplicații pe care le-ai putea dezactiva. Nu am testat dezactivarea niciuneia pe un panou real. `com.lumi.ota` este aplicația de actualizare.
+
+- **Aqara:** `com.aqara.inhome.launcher`, `com.aqara.inhome.manager`, `com.aqara.inhome.vassistant`, `com.aqara.inhome.embedded_chat`, `com.aqara.music`
+- **Lumi:** `com.lumi.siri`, `com.lumi.dream`, `com.lumi.ota`, `com.lumi.aging`, `com.lumi.factory`
+- **Altele:** `com.goodix.rawdata`, `com.android.gallery3d`
+
+<a id="relays-and-power-metering"></a>
+
+## Relee și măsurarea puterii
+
+Oprește mai întâi serviciile `ha_*` ale producătorului (`sys.svc.gateway=100`), care concurează pentru accesul la portul serial. Baza de perete detașabilă controlează releele prin `/dev/ttyS3` la `115200 8N1`, fără acces direct prin GPIO sau noduri sysfs.
+
+Comandă: `/vendor/bin/bracket_cli /dev/ttyS3 115200 0 <res_id> [val]`
+
+| ID resursă                   | Funcție                                                                          |
+| ---------------------------- | -------------------------------------------------------------------------------- |
+| `4.1.85`, `4.2.85`, `4.3.85` | Releele de la 1 la 3                                                             |
+| `0.12.85`                    | Puterea sarcinii (W)                                                             |
+| `0.13.85`                    | Energia totală                                                                   |
+| `8.0.2014`                   | Protecție: `0` normal, `1` supraîncălzire (`85 °C`), `2` suprasarcină (`2200 W`) |
+| `8.0.2022`                   | Versiunea firmware-ului bazei de perete                                          |
+
+<a id="zigbee-and-thread-radio"></a>
+
+## Modul radio Zigbee și Thread
+
+Oprește serviciile `zigbee_*` ale producătorului (`sys.zigbee.ota=21`) înainte de a folosi direct modulul radio. Acesta este un coprocesor radio (RCP) Silicon Labs EFR32MG Multi-PAN.
+
+| Conexiune   | Valoare                                                          |
+| ----------- | ---------------------------------------------------------------- |
+| SPI         | `/dev/spidev2.0`, `4 MHz` în funcționare, `2 MHz` la actualizări |
+| Întrerupere | `PH19` / `gpio243`                                               |
+| Trezire     | `PB8` / `gpio40`                                                 |
+| Resetare    | `PB7` / `gpio39`                                                 |
+
+<a id="sensors-sound-and-screen"></a>
+
+## Senzori, sunet și ecran
+
+- **Proximitate:** `VI5300`, Android `TYPE_PROXIMITY`, **valori binare inversate** (`1.0` = aproape, `0.0` = departe). După repornire, senzorul rămâne inactiv până la executarea comenzii `/system/bin/vi5300 -s` (`setprop sys.gateway.config 3`).
+- **Distanță în milimetri:** `/dev/vi5300`. `ioctl` `0x8010700c` citește structura de 16 octeți pentru distanță, iar `0x4004700f` setează pragul de declanșare.
+- **Lumină ambientală:** `MK6212`, `TYPE_LIGHT`.
+- **Sunet:** difuzor și rețea de microfoane digitale cu 4 canale (`AudioRecord`, comenzile pentru microfon de la `0` la `3` pe placa ALSA `1`).
+- **Ecran:** `720x1440` în modul portret sau `1440x720` în modul peisaj, densitate `240`.
+- **Iluminare de fundal:** `Settings.System.screen_brightness`, de la `0` la `255`. Numai `system` are acces la `/sys/class/leds/lcd-backlight/brightness`.
+- **Temperatura procesorului:** `/sys/class/thermal/thermal_zone0/temp`, în miimi de °C.
+- **Componente absente:** cameră, accelerometru, giroscop, magnetometru, senzori de temperatură sau de umiditate.

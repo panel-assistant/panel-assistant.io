@@ -16,45 +16,48 @@ sold_as:
 evidence: [owners]
 sidebar:
   label: SMT97T
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-:::note
-Denne siden og panelappens `zx-smt97`-profil bygger på [en eiers maskinvarerapport](https://github.com/panel-assistant/ha-integration/issues/37). Profilen følger med fra panelapp 1.0.5. Reléstøtten bygger på eierens beskrivelse av leverandørens relégrensesnitt og er ennå ikke bekreftet på en enhet som kjører Panel Assistant.
-:::
+Spør leverandøren hvordan du slår på USB-feilsøking for akkurat din fastvare. Be leverandøren bekrefte at panelet har en USB-port for data. Det er ikke sikkert at en ladeport kan overføre data.
 
-SMT97T er et 9,7-tommers veggpanel med Android 13 fra **Electron** (ELC). Det rapporterer nøyaktig samme modell og enhet, `rk3566_t`, som [SMT156](/nb/hardware/panels/electron/smt156/). Panelappen skiller derfor modellene ved hjelp av fastvarens byggstreng, `ro.build.display.id`, som begynner med `ZX-SMT97`.
+Hvis USB-feilsøking er tilgjengelig, bruker du [USB-installasjonsprogrammet](/nb/install/install-over-usb/) med en datamaskin og en USB-datakabel.
+
+Dette panelet krever versjon 1.0.5 eller nyere av panelappen, som fra denne versjonen har profilen `zx-smt97`.
+
+Disse opplysningene om 9,7-tommerspanelet fra **Electron** (ELC) kommer fra [en eiers maskinvarerapport](https://github.com/panel-assistant/ha-integration/issues/37).
 
 <a id="initial-debugging-access"></a>
 
 ## Første tilgang til feilsøking
 
-**ADB over nettverket på TCP-port 5555 uten en datamaskin er ikke bekreftet.** Eierrapporten viser ikke hvordan feilsøking slås på første gang på et nytt panel.
-
-**Fremgangsmåten for å slå på USB-feilsøking første gang er heller ikke fastslått.** Be leverandøren om feilsøkingsinstruksjoner for akkurat din fastvare og en bekreftelse på at panelet har en USB-port for data. Hvis panelet har USB-feilsøking, bruker du [USB-installasjonsprogrammet](/nb/install/install-over-usb/).
-
-Kontroll av root-tilgang krever at ADB-forbindelsen allerede fungerer. Root-tilgang og første tilgang til feilsøking er to separate spørsmål.
+- **ADB over nettverket på TCP-port 5555 uten datamaskin:** Ikke fastslått. Ingen kjent fremgangsmåte ennå.
+- **Fremgangsmåte for å slå på USB-feilsøking første gang:** Ikke fastslått. Spør leverandøren.
+- **Root-tilgang:** Ikke fastslått. Kontroll av root-tilgang krever at ADB-forbindelsen allerede fungerer.
 
 <a id="what-the-owner-reported"></a>
 
 ## Dette rapporterte eieren
 
-|                         |                                                                                                                              |
-| ----------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
-| Profilens kjennetegn    | modell og enhet `rk3566_t`, fastvare `ZX-SMT97-R128V1.2A-GG-9.7-J4.62-20250106`                                              |
-| SoC                     | Rockchip rk3566                                                                                                              |
-| Android                 | 13 (API 33), `userdebug`-bygg, SELinux i permissiv modus                                                                     |
-| Dashbord                | fungerer i stående format, også med et kamerakort med direktevisning                                                         |
-| Lysstyrke og hvilemodus | fungerer fra Home Assistant. Trykk på den fysiske av/på-knappen rapporteres ennå ikke til Home Assistant                     |
-| RGB-lysdiode            | fungerer, inkludert farger og effekter                                                                                       |
-| Lyssensor               | rapporterer bare grove trinn                                                                                                 |
-| Nærhet                  | ingen målinger. Panelet våkner ikke når du vinker foran det                                                                  |
-| Høyttaler og mikrofon   | fungerer, også med lokalt vekkeord                                                                                           |
-| Releer                  | **to**, GPIO 4 og 5 på leverandørens enhet `/dev/gpio_control`, som en vanlig app kan bruke. Panelappen styrer dem fra 1.0.5 |
+|                         |                                                                                 |
+| ----------------------- | ------------------------------------------------------------------------------- |
+| Profilens kjennetegn    | modell og enhet `rk3566_t`, fastvare `ZX-SMT97-R128V1.2A-GG-9.7-J4.62-20250106` |
+| SoC                     | Rockchip rk3566                                                                 |
+| Android                 | 13 (API 33), `userdebug`-bygg, SELinux i permissiv modus                        |
+| Dashbord                | fungerer i stående format, også med et kamerakort med direktevisning            |
+| Lysstyrke og hvilemodus | fungerer fra Home Assistant. Av/på-knappen rapporteres ennå ikke der            |
+| RGB-lysdiode            | fungerer, inkludert farger og effekter                                          |
+| Lyssensor               | rapporterer bare grove trinn                                                    |
+| Nærhet                  | ingen målinger. Panelet våkner ikke når du vinker foran det                     |
+| Høyttaler og mikrofon   | fungerer, også med lokalt vekkeord                                              |
+| Releer                  | **to**, GPIO 4 (relé 1) og GPIO 5 (relé 2) på `/dev/gpio_control`               |
+
+[SMT156](/nb/hardware/panels/electron/smt156/) rapporterer samme modell og enhet. På SMT97T begynner fastvarenavnet (`ro.build.display.id`) med `ZX-SMT97`.
 
 <a id="relays"></a>
 
 ## Releer
 
-Releene bruker ikke en sysfs-klasse slik releene på [NSPanel Pro Gen2](/nb/hardware/panels/sonoff/nspanel-pro-gen2-86/) gjør. Leverandørens reléapp veksler dem med et ioctl-kall til `/dev/gpio_control`, med GPIO-nummeret som argument. Relé 1 er GPIO 4, og relé 2 er GPIO 5. Alle kan lese og skrive til enhetsnoden, så panelappen styrer releene med egen nativ kode, uten root eller et hjelpeprogram. Releene vises bare i Home Assistant når noden finnes, og SMT97-profilen kan ikke velges på annen maskinvare.
+Fra versjon 1.0.5 kan panelappen slå begge releene av og på uten root-tilgang eller et hjelpeprogram. Ingen har ennå bekreftet dette på en SMT97T som kjører Panel Assistant. Releene vises bare i Home Assistant når leverandørens relégrensesnitt, `/dev/gpio_control`, finnes.
 
-Har du en SMT97T, er en [feilrapport eller støtterapport](https://github.com/panel-assistant/android/issues/new/choose) nyttig, særlig hvis den bekrefter at begge releene veksler og rapporterer tilstanden.
+[Gi oss beskjed](https://github.com/panel-assistant/android/issues/new/choose) om begge releene slår seg av og på og rapporterer tilstanden sin.

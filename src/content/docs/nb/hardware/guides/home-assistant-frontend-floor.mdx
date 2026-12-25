@@ -1,40 +1,41 @@
 ---
 title: Minsteversjoner for det moderne grensesnittet i Home Assistant
-description: Home Assistant leverer en moderne og en eldre utgave av dashbordet. Nettlesermotoren på panelet avgjør hvilken det får. Se gjeldende minsteversjoner, hvordan de har endret seg, og hva det innebærer å ligge under dem.
+description: Se hvilke minsteversjoner av nettlesermotorene som kreves for det moderne dashbordet i Home Assistant, hva det innebærer å ligge under disse grensene, og hvordan grensene har endret seg.
 sidebar:
   label: Minsteversjoner for det moderne grensesnittet
   order: 2.5
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
 import FrontendFloor from '../../../../../components/FrontendFloor.astro';
 
-Home Assistant leverer dashbordet i to utgaver. Hver gang et panel åpner Home Assistant, sjekker siden nettlesermotoren. En motor som når **minsteversjonen for det moderne grensesnittet**, får den moderne utgaven. Eldre motorer får en utgave som er konvertert til eldre JavaScript og inneholder ekstra kompatibilitetskode.
+Sjekk at nettlesermotoren på panelet er minst like ny som **minsteversjonen for det moderne grensesnittet** nedenfor. En eldre motor får den eldre utgaven av dashbordet i Home Assistant, som er tregere.
+
+På de fleste paneler er nettlesermotoren Androids system-WebView. Sammenlign derfor Chromium-versjonen i WebView med minsteversjonen. [Oppdater systemets WebView](/nb/hardware/guides/update-the-webview/) viser hvordan du finner versjonen og oppdaterer WebView.
 
 <FrontendFloor current />
 
-På de fleste paneler er nettlesermotoren Androids system-WebView. Det er Chromium-versjonen der du skal sammenligne med minsteversjonen. [Oppdater systemets WebView](/nb/hardware/guides/update-the-webview/) viser hvordan du finner versjonen og oppdaterer WebView.
+Minsteversjonen kan endre seg med hver utgivelse av Home Assistant. For Chromium har den økt med rundt én versjon i måneden siden 2026.9, så hold WebView oppdatert.
 
 <a id="what-the-legacy-build-costs"></a>
 
 ## Ulemper med den eldre utgaven
 
-Så lenge motoren er ny nok til å vise dashbordet, kan et panel under minsteversjonen fremdeles vise det. Derfor er det lett å overse forskjellen. Den eldre utgaven har flere ulemper.
+Et panel under minsteversjonen viser fortsatt et dashbord, med mindre nettlesermotoren er for gammel til å vise det. Den eldre utgaven har flere ulemper:
 
-- **Hastighet.** Den eldre utgaven er større og krever mer arbeid i nettleseren. Det merkes særlig første gang dashbordet lastes på et panel med treg prosessor.
-- **Testing.** Utviklerne av Home Assistant og de fleste brukere kjører den moderne utgaven. Derfor oppdages feil som bare oppstår i den eldre utgaven, senere.
-- **Tilpassede kort.** Kort og paneler som installeres fra HACS, har egen kode skrevet for dagens nettlesere. Home Assistant konverterer ikke koden for den eldre utgaven, så enkelte av dem lastes ikke på en gammel nettlesermotor.
-- **Sikkerhetsrettelser.** Chromium får bare sikkerhetsrettelser i de gjeldende versjonene, som ligger over minsteversjonen for Home Assistant. En motor under minsteversjonen får dem derfor ikke lenger.
+- **Hastighet.** Den eldre utgaven er større og belaster prosessoren på panelet mer. Det merkes særlig når dashbordet lastes inn første gang.
+- **Testing.** De fleste som bruker Home Assistant, kjører den moderne utgaven. Derfor oppdages feil som bare oppstår i den eldre utgaven, senere.
+- **Tilpassede kort.** Enkelte kort og paneler som er installert fra HACS, lastes ikke inn på en gammel nettlesermotor.
+- **Sikkerhetsrettelser.** Chromium får bare sikkerhetsrettelser i de gjeldende versjonene, som ligger over minsteversjonen. En motor under minsteversjonen får dem ikke lenger.
 
-## Minsteversjonene øker
-
-Home Assistant fastsetter minsteversjonene ut fra nettleserversjonene som er i bruk når grensesnittet for hver utgivelse bygges. Minsteversjonene kan derfor endre seg fra én utgivelse til den neste. For Chromium var minsteversjonen 109 gjennom mesteparten av 2025 og 2026, fram til Home Assistant 2026.9 hevet den til 129. Siden har den økt med rundt én versjon i måneden. En WebView som når minsteversjonen i dag, kan havne under den senere hvis den ikke oppdateres.
-
-Et av hovedmålene til Panel Assistant er å holde alle paneler over minsteversjonen.
+<a id="floor-history"></a>
 
 ## Historikk for minsteversjoner
 
-Tabellen viser den laveste versjonen av hver nettlesermotor som får den moderne utgaven, for hver utgivelse av Home Assistant siden 2025.1. Edge, Opera og Samsung Internet får den moderne utgaven hvis enten deres egen versjon når verdien i deres kolonne, eller Chromium-versjonen deres når verdien i Chromium-kolonnen. En Home Assistant-oppdatering kan derfor flytte dem til den eldre utgaven selv om Chromium-kolonnen er uendret. Andre nettlesere som er bygd på Chromium, får den moderne utgaven når deres Chromium-versjon når verdien i Chromium-kolonnen. En iPad identifiserer seg som Safari på en Mac når den ber om skrivebordsversjoner av nettsteder. Det er standardinnstillingen. Ellers identifiserer den seg som en iPhone.
+Tabellen viser den laveste versjonen av hver nettlesermotor som får den moderne utgaven, for hver utgivelse av Home Assistant siden 2025.1.
+
+- Edge, Opera og Samsung Internet får den moderne utgaven hvis enten nettleserversjonen når minsteversjonen i sin kolonne eller Chromium-versjonen når minsteversjonen i Chromium-kolonnen.
+- Andre nettlesere som er bygd på Chromium, bruker Chromium-kolonnen.
+- En iPad regnes som Safari på en Mac når den ber om skrivebordsversjoner av nettsteder. Det er standardinnstillingen. Ellers regnes den som en iPhone.
 
 <FrontendFloor />
-
-Tabellen genereres fra `isModern`-testen i grensesnittet til hver utgivelse (`hass_frontend/index.html` i den versjonen av pakken `home-assistant-frontend` som Home Assistant har fastsatt). Den oppdateres automatisk når Home Assistant publiserer en utgivelse.

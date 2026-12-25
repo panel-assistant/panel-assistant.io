@@ -1,40 +1,41 @@
 ---
 title: Home Assistant 现代前端的最低版本要求
-description: Home Assistant 的仪表盘分为现代版和兼容版，面板的浏览器引擎决定它会收到哪个版本。这里列出了当前的最低要求、以往的变化，以及低于要求的影响。
+description: 使用 Home Assistant 现代版仪表盘所需的最低浏览器引擎版本、低于要求的影响，以及最低要求的变化。
 sidebar:
   label: 现代前端最低要求
   order: 2.5
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
 import FrontendFloor from '../../../../../components/FrontendFloor.astro';
 
-Home Assistant 提供两种仪表盘构建。每次面板打开 Home Assistant，网页都会检查浏览器引擎。达到 **现代版的最低要求** 就会收到现代版，更旧的引擎则收到兼容版。兼容版的代码已转换为较旧的 JavaScript，并加入了额外的兼容代码。
+检查面板的浏览器引擎版本是否达到下方列出的**现代版最低要求**。版本较旧的引擎会加载兼容版的 Home Assistant 仪表盘，运行速度较慢。
+
+大多数面板使用 Android 的系统 WebView，因此请对照其 Chromium 版本。[更新系统 WebView](/zh-hans/hardware/guides/update-the-webview/)介绍了如何查看和升级该版本。
 
 <FrontendFloor current />
 
-大多数面板使用 Android 的系统 WebView，因此要比较的是其中的 Chromium 版本。[更新系统 WebView](/zh-hans/hardware/guides/update-the-webview/)介绍了如何查询版本和更新。
+Home Assistant 每次发布新版本时，最低要求都可能变化。自 2026.9 起，Chromium 的最低要求大约每月提高一个版本，因此请及时更新 WebView。
 
 <a id="what-the-legacy-build-costs"></a>
 
 ## 使用兼容版的代价
 
-只要引擎还没旧到完全无法显示仪表盘，即使版本低于要求，面板仍会显示仪表盘，因此不容易察觉差异。
+即使引擎版本低于最低要求，面板仍会显示仪表盘，除非引擎太旧，无法显示仪表盘。使用兼容版有以下代价：
 
-- **速度。** 兼容版体积更大，需要浏览器做更多工作。面板处理器较慢时，首次加载仪表盘最容易感到这种差异。
-- **测试。** Home Assistant 的开发者和大多数用户都使用现代版，只在兼容版中出现的问题往往更晚才会被发现。
-- **自定义卡片。** 通过 HACS 安装的卡片和面板自带针对当前浏览器编写的代码。Home Assistant 不会为兼容版转换这些代码，因此有些卡片或面板在旧引擎上无法加载。
-- **安全修复。** Chromium 只为当前版本提供安全修复，而这些版本都高于 Home Assistant 的最低要求。因此，低于要求的引擎不会再收到这些修复。
+- **速度。** 兼容版体积更大，给面板处理器带来的负担更重，首次加载仪表盘时尤其明显。
+- **测试。** 大多数 Home Assistant 用户都使用现代版，因此只在兼容版中出现的问题往往更晚才会被发现。
+- **自定义卡片。** 通过 HACS 安装的部分卡片和面板在旧引擎上无法加载。
+- **安全修复。** Chromium 只为当前版本提供安全修复，而这些版本都高于最低要求。低于要求的引擎不会再收到这些修复。
 
-## 最低版本要求会提高
-
-Home Assistant 根据每个版本构建前端时正在使用的浏览器版本设定最低要求，因此不同发行版的要求可能不同。2025 年和 2026 年的大部分时间，Chromium 的最低版本是 109，直到 Home Assistant 2026.9 将它提高到 129。此后，最低要求大约每月提高一个版本。今天符合要求的 WebView，如果一直不更新，以后可能会低于要求。
-
-让每块面板都高于最低要求，是 Panel Assistant 的主要目标之一。
+<a id="floor-history"></a>
 
 ## 最低版本要求的历史记录
 
-下表列出 Home Assistant 自 2025.1 起每个发行版中，能获得现代版的各引擎最低版本。Edge、Opera 和 Samsung Internet 只要自身版本达到对应列的要求，或者其 Chromium 版本达到 Chromium 列的要求，就会收到现代版。因此，即使 Chromium 一列不变，更新 Home Assistant 也可能让这些浏览器改用兼容版。其他基于 Chromium 的浏览器只要自身的 Chromium 版本达到 Chromium 列的要求，就会收到现代版。iPad 在请求桌面版网站时会被识别为 Mac 上的 Safari，这也是默认模式。在其他情况下则会被识别为 iPhone。
+下表列出了自 2025.1 起，Home Assistant 各发行版的现代前端对各浏览器引擎的最低版本要求。
+
+- Edge、Opera 和 Samsung Internet 只要自身版本达到对应列的要求，或者其 Chromium 版本达到 Chromium 列的要求，就会加载现代版。
+- 其他基于 Chromium 的浏览器以 Chromium 列为准。
+- iPad 在请求桌面版网站时会被识别为 Mac 上的 Safari，这也是默认模式。在其他情况下则会被识别为 iPhone。
 
 <FrontendFloor />
-
-此表根据各发行版前端的 `isModern` 检查生成。检查位于 Home Assistant 固定使用的 `home-assistant-frontend` 软件包版本中的 `hass_frontend/index.html`。Home Assistant 每次发布新版本时，表格都会自动更新。

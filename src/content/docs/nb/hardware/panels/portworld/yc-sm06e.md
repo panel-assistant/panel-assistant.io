@@ -8,8 +8,15 @@ android: '8'
 screen: 4 tommer, 480 × 480
 support: Ikke testet
 evidence: [documented]
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-Wiren Board oppgir at YC-SM06E har en Rockchip PX30, 2 GB RAM, 8 GB eMMC, Android 8, en berøringsskjerm på 480 × 480, Ethernet med PoE, Wi-Fi, Bluetooth, RS485 og ett relé. Produktoppføringen angir at modellen er utgått og navngir YC-SM41P som erstatning. [Wiren Boards produktoppføring for YC-SM06E](https://wirenboard.com/en/contents/product/YC-SM06E/).
+Det er ikke bekreftet at Panel Assistant kan installeres på dette panelet eller styre releet. Talefunksjonen er ikke testet. Sjekk [hvilke krav panelet må oppfylle](/nb/install/supported-panels/#what-a-panel-needs) før du prøver.
 
-En eier oppgir at panelet kjører Android 8.1. Installasjon av Panel Assistant og reléstyring er fortsatt ikke bekreftet. [Diskusjon med eierrapporten](https://github.com/seaky/nspanel_pro_tools_apk/discussions/242).
+[Wiren Boards produktoppføring](https://wirenboard.com/en/contents/product/YC-SM06E/) viser at modellen er utgått, oppgir YC-SM41P som erstatning og angir følgende spesifikasjoner:
+
+- Rockchip PX30, 2 GB RAM og 8 GB lagringsplass
+- Android 8; [en eier oppgir at panelet kjører Android 8.1](https://github.com/seaky/nspanel_pro_tools_apk/discussions/242)
+- Berøringsskjerm på 480 × 480
+- Ethernet med PoE (strøm via nettverkskabelen), Wi-Fi, Bluetooth og RS485
+- Ett relé, en **mikrofon** og en **høyttaler**

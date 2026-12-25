@@ -1,16 +1,16 @@
 ---
 title: Portworld YC-SM10P
-description: Un proprietar descrie cum funcționează tabloul de bord și ce a testat pe Portworld YC-SM10P.
+description: Compatibilitatea raportată de proprietar și specificațiile panoului Portworld YC-SM10P.
 vendor: Portworld
 model: YC-SM10P
-soc: Rockchip RK3566. Varianta din 2026 cu Android 14 este anunțată cu RK3576
+soc: Rockchip RK3566; RK3576 pe varianta din 2026 cu Android 14
 android: '11'
 screen: 10,1 inchi, 1280 × 800
 sold_as:
   - brand: Sunworld
     name: 'YC-SM10P'
     note: 'Unii comercianți îl listează sub marca Sunworld'
-support: Community-tested
+support: Testat de comunitate
 evidence: []
 ownerReports:
   - schemaVersion: 1
@@ -35,9 +35,9 @@ ownerReports:
     results:
       - behavior: dashboard
         outcome: works
-        notes: Proprietarul a raportat că rendererul integrat funcționa bine cu profilul Generic. Comenzile tactile nu au fost verificate separat.
+        notes: Proprietarul a raportat că tabloul de bord funcționa bine cu motorul de redare integrat și profilul Generic. Funcționarea comenzilor tactile nu a fost confirmată separat.
     limitations:
-      - Raportul despre tabloul de bord precedă testele ulterioare cu profilul comunității. Consultă raportul ulterior pentru informațiile corectate despre senzori.
+      - Raportul despre tabloul de bord este anterior testelor cu profilul comunității. Consultă raportul ulterior pentru informațiile corectate despre senzori.
   - schemaVersion: 1
     id: android-138-corrected-hardware
     source: https://github.com/panel-assistant/android/issues/138#issuecomment-5570358840
@@ -80,18 +80,21 @@ ownerReports:
         outcome: not-fitted
         notes: Proprietarul nu a raportat relee.
     limitations:
-      - Profilul comunității activ era versiunea 0.1.1. Hashul reviziei exacte nu este cunoscut.
-      - Accesul direct prin su a funcționat. Persistența asistentului root a rămas neconfirmată.
+      - Era activă versiunea 0.1.1 a profilului comunității. Hashul exact al reviziei nu este cunoscut.
+      - Accesul direct prin su a funcționat. Problema persistenței utilitarului auxiliar a rămas nerezolvată.
       - Compatibilitatea cu tabloul de bord fusese raportată anterior cu profilul Generic. Acest raport nu a reconfirmat-o separat cu profilul comunității.
-sourceCommit: 161663cc1017c4c51696b7e49bd7749771910b78
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-Un proprietar a raportat că tabloul de bord funcționa cu profilul Generic. Mai jos găsești rezultate separate pentru comenzi și senzori. Ele provin din testele proprietarului, fără testare de laborator și fără a confirma compatibilitatea cu toate versiunile de firmware.
+Un proprietar raportează că funcțiile de bază ale tabloului de bord merg pe varianta cu RK3566 și Android 11, cu profilul Generic. Rapoartele de mai sus prezintă rezultate separate pentru fiecare comandă și senzor. Nu am efectuat noi aceste teste și ele nu acoperă toate versiunile de firmware.
 
 <a id="published-specifications"></a>
 
 ## Specificații publicate
 
-Anunțurile de pe AliExpress indică un ecran de 10,1 inchi, cu rezoluția de 1280 × 800. Două variante se vând sub același nume de model. Una dintre listări descrie varianta cu Rockchip RK3566 și Android 11, cea la care se referă rapoartele proprietarului de mai sus. Altă listare descrie o variantă din 2026, cu RK3576, Android 14, 4 GB de RAM, ecran IPS, RJ45, RS485 și USB Type-C. O a treia listare numește panoul Sunworld YC-SM10P.
+Două variante se vând sub același nume de model, așa că verifică procesorul (RK3566 sau RK3576) și versiunea de Android înainte de a cumpăra. Comercianții indică un ecran de 10,1 inchi, cu rezoluția de 1280 × 800.
 
-Informațiile provin din anunțurile comercianților consultate în noiembrie 2026, fără măsurători proprii. Marca trecută într-un anunț nu identifică comerciantul. Vezi [listarea cu RK3566](https://www.aliexpress.com/item/1005011952795896.html), [listarea cu RK3576](https://www.aliexpress.com/item/1005012371267912.html) și [listarea sub numele Sunworld](https://www.aliexpress.com/item/1005012467458518.html).
+- **[Listarea cu RK3566](https://www.aliexpress.com/item/1005011952795896.html):** Android 11, varianta din rapoartele proprietarului.
+- **[Listarea cu RK3576](https://www.aliexpress.com/item/1005012371267912.html):** o variantă din 2026 cu Android 14, 4 GB de RAM, ecran IPS, RJ45, RS485 și USB Type-C.
+
+Se vinde și sub numele [Sunworld YC-SM10P](https://www.aliexpress.com/item/1005012467458518.html). Aceste informații provin din anunțurile comercianților consultate în noiembrie 2026, nu din măsurători.
