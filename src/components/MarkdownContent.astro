@@ -1,5 +1,6 @@
 ---
 import Default from '@astrojs/starlight/components/MarkdownContent.astro';
+import PanelEvidence from './PanelEvidence.astro';
 import { localizeFirstUseLinks } from './first-use-links';
 
 const { isFallback, locale } = Astro.locals.starlightRoute;
@@ -10,6 +11,7 @@ const fallback =
 ---
 
 <Default>{fallback === undefined ? <slot /> : <Fragment set:html={fallback} />}</Default>
+<PanelEvidence />
 
 <script>
   // A table too wide for its column scrolls by itself, and Safari only lets the keyboard reach a

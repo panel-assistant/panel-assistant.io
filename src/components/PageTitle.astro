@@ -6,9 +6,7 @@
 import Default from '@astrojs/starlight/components/PageTitle.astro';
 import { getEntry } from 'astro:content';
 import TranslationNote from './TranslationNote.astro';
-import { soldAs, confidence } from '../hardware/catalogue.mjs';
-import ConfidenceBar from './ConfidenceBar.astro';
-import OwnerReports from './OwnerReports.astro';
+import { soldAs } from '../hardware/catalogue.mjs';
 import { panelIdentity } from '../product-images/gallery.mjs';
 import '../product-images/gallery.css';
 
@@ -24,7 +22,6 @@ const ownerThreads = new Map([
   ['tuya/tpa10', general],
 ]);
 const ownerThread = identity && ownerThreads.get(identity.id);
-const isPanel = identity !== null || entry.id.startsWith('hardware/panels/');
 const canonical =
   identity && entry.id !== `hardware/panels/${identity.id}`
     ? await getEntry('docs', `hardware/panels/${identity.id}`)
@@ -46,8 +43,6 @@ const ownNames = identity && !missingCanonicalCovers ? soldAs(entry.data) : [];
 const names = ownNames.length > 0 ? ownNames : canonical ? soldAs(canonical.data) : [];
 const soldAsFallback = ownNames.length === 0 && names.length > 0;
 const hasNameNotes = names.some((name: { note?: string }) => name.note?.trim());
-// Every panel shows its confidence, a panel with no evidence list yet included; a family page has none.
-const evidence = isPanel && !entry.data.panelIndex ? confidence(entry.data).reasons : null;
 const brands = new Set(names.map((n: { brand: string }) => n.brand)).size;
 ---
 
@@ -135,27 +130,6 @@ const brands = new Set(names.map((n: { brand: string }) => n.brand)).size;
     data-panel-locale={identity.locale}
   />
 )}
-{isPanel && entry.data.webview_can_reach && (
-  <div class="webview-facts">
-    <p>
-      <strong>{t('hardware.table.field.webview_ships_with', contentLanguage)}</strong>{' '}
-      {String(entry.data.webview_ships_with)}
-    </p>
-    <p>
-      <strong>{t('hardware.table.field.webview_can_reach', contentLanguage)}</strong>{' '}
-      {String(entry.data.webview_can_reach)}
-    </p>
-  </div>
-)}
-{evidence && (
-  <div class="confidence-line">
-    <span class="confidence-heading" lang={lang}>
-      {Astro.locals.t('confidence.title')}
-    </span>
-    <ConfidenceBar data={entry.data} wide open />
-  </div>
-)}
-{isPanel && entry.data.ownerReports && <OwnerReports reports={entry.data.ownerReports} />}
 {identity && (
   <div
     lang="en"
@@ -184,17 +158,6 @@ const brands = new Set(names.map((n: { brand: string }) => n.brand)).size;
   }
   .custom-os-banner-body {
     margin-top: 0.25rem;
-  }
-  .confidence-heading {
-    font-weight: 600;
-  }
-  .confidence-line {
-    display: flex;
-    flex-direction: column;
-    gap: 0.375rem;
-    margin: 0.75rem 0 0;
-    font-size: var(--sl-text-sm);
-    color: var(--sl-color-gray-2);
   }
   .sold-as {
     margin: 0.75rem 0 0;

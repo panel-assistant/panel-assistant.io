@@ -1,0 +1,53 @@
+---
+// What backs a panel page: its WebView range, confidence and owner reports. Shown after the steps,
+// so the first screen tells an owner what to do.
+import { confidence } from '../hardware/catalogue.mjs';
+import ConfidenceBar from './ConfidenceBar.astro';
+import OwnerReports from './OwnerReports.astro';
+import { panelIdentity } from '../product-images/gallery.mjs';
+
+const { entry, entryMeta, lang } = Astro.locals.starlightRoute;
+const t = Astro.locals.t;
+const contentLanguage = { lng: entryMeta.lang };
+const isPanel =
+  entry.id.startsWith('hardware/panels/') ||
+  Boolean(!entry.data.panelIndex && panelIdentity(entry.id));
+// Every panel shows its confidence, a panel with no evidence list yet included; a family page has none.
+const evidence = isPanel && !entry.data.panelIndex ? confidence(entry.data).reasons : null;
+---
+
+{isPanel && entry.data.webview_can_reach && (
+  <div class="webview-facts">
+    <p>
+      <strong>{t('hardware.table.field.webview_ships_with', contentLanguage)}</strong>{' '}
+      {String(entry.data.webview_ships_with)}
+    </p>
+    <p>
+      <strong>{t('hardware.table.field.webview_can_reach', contentLanguage)}</strong>{' '}
+      {String(entry.data.webview_can_reach)}
+    </p>
+  </div>
+)}
+{evidence && (
+  <div class="confidence-line">
+    <span class="confidence-heading" lang={lang}>
+      {Astro.locals.t('confidence.title')}
+    </span>
+    <ConfidenceBar data={entry.data} wide open />
+  </div>
+)}
+{isPanel && entry.data.ownerReports && <OwnerReports reports={entry.data.ownerReports} />}
+
+<style>
+  .confidence-heading {
+    font-weight: 600;
+  }
+  .confidence-line {
+    display: flex;
+    flex-direction: column;
+    gap: 0.375rem;
+    margin: 1.5rem 0 0;
+    font-size: var(--sl-text-sm);
+    color: var(--sl-color-gray-2);
+  }
+</style>
