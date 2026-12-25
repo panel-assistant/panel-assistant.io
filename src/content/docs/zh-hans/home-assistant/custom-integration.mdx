@@ -1,12 +1,16 @@
 ---
-sourceCommit: 45ad784a56e8c07917f0c76636d2b389a610b982
+sourceCommit: ddc350b75d2afec0254271654c0983d1ed5056ff
 title: 安装集成
 description: 在 Home Assistant 2026.11 或更新版本中通过内置 Marketplace 安装 Panel Assistant，或在受支持的较旧版本中通过 HACS 安装。
 ---
 
 import { LinkButton } from '@astrojs/starlight/components';
 
-Panel Assistant 是自定义集成。您需要 Home Assistant **2026.8.3 或更新版本**。在 **2026.11 或更新版本**中，请使用内置的 [Marketplace](https://www.home-assistant.io/integrations/marketplace/)。在 **2026.8.3 至 2026.10** 中，请使用 [HACS](https://hacs.xyz/)。
+您需要 Home Assistant **2026.8.3 或更新版本**。可在**设置**、**关于**中查看当前版本。在 **2026.11 或更新版本**中，请使用内置的 [Marketplace](https://www.home-assistant.io/integrations/marketplace/)。在 **2026.8.3 至 2026.10** 中，请使用 [HACS](https://hacs.xyz/)。
+
+<a id="home-assistant-202611-or-newer-marketplace"></a>
+
+## Home Assistant 2026.11 或更新版本：Marketplace
 
 <LinkButton
   href="https://my.home-assistant.io/redirect/marketplace_repository/?owner=panel-assistant&repository=ha-integration&category=integration"
@@ -15,39 +19,72 @@ Panel Assistant 是自定义集成。您需要 Home Assistant **2026.8.3 或更�
   在 Marketplace 中打开
 </LinkButton>
 
-此按钮会在 Marketplace 中打开 Panel Assistant 的下载页面。之后您仍需安装集成并添加 Panel Assistant。
+1. 以管理员身份登录。使用上方的按钮，或在**设置**、**Marketplace** 中搜索 **Panel Assistant**。
+2. 如果出现提示，请确认接受 Marketplace 的警告并关联您的 GitHub 账号。
+3. 选择**安装**，检查版本，然后确认**安装**。
+4. 如果出现提示，请重启 Home Assistant。
+5. 按照提示进行配置，或打开**设置**、**设备与服务**、**添加集成**，选择 **Panel Assistant**。
 
-## Home Assistant 2026.11 或更新版本：Marketplace
+如果您在升级到 2026.11 之前通过 HACS 安装了 Panel Assistant，Marketplace 会保留该集成。无需重新安装。
 
-1. 以管理员身份登录，打开 **设置**、**Marketplace**。出现警告时，请确认接受。如果 Marketplace 要求，请关联您的 GitHub 账号。
-2. 搜索并打开 **Panel Assistant**，或使用上方的按钮。
-3. 选择 **安装**，检查版本，然后确认 **安装**。
-4. 安装后按照提示进行配置。如果 Marketplace 要求重启 Home Assistant，请先完成重启。您也可以打开 **设置**、**设备与服务**、**添加集成**，选择 **Panel Assistant**。
-
-如果您在将 Home Assistant 升级到 2026.11 之前使用 HACS，Marketplace 会保留已安装的仓库和自定义仓库。无需为此移除并重新安装 Panel Assistant。
+<a id="home-assistant-202683-through-202610-hacs"></a>
 
 ## Home Assistant 2026.8.3 至 2026.10：HACS
 
 1. 如果尚未安装，请先安装 [HACS](https://hacs.xyz/docs/use/)。
-2. 在 HACS 中搜索并打开 **Panel Assistant**。
-3. 下载 **Panel Assistant**，然后重启 Home Assistant。
-4. 前往 **设置**、**设备与服务**、**添加集成**，选择 **Panel Assistant**。
+2. 在 HACS 中找到并下载 **Panel Assistant**。
+3. 重启 Home Assistant。
+4. 打开**设置**、**设备与服务**、**添加集成**，选择 **Panel Assistant**。
 
-<a id="updates-and-pre-releases"></a>
+<a id="add-your-panel"></a>
+
+## 添加面板
+
+按照引导步骤[添加面板](/zh-hans/start/getting-started/#3-add-the-panel)。如果面板已在运行该应用，系统会直接连接面板，无需重新安装应用。
 
 <a id="updates"></a>
 
 ## 更新
 
-默认提供稳定版。在 Home Assistant 2026.11 或更新版本中，集成更新会出现在 **设置**、**更新** 下。安装更新后，按照重启修复项的提示重启 Home Assistant，以加载更新。在受支持的较旧版本中，请在 HACS 中下载更新，并在提示时重启 Home Assistant。更新此集成与[更新面板应用](/zh-hans/manage/updates-and-recovery/)是独立的操作。 Home Assistant 会显示每次更新的简短摘要；[发行说明](/zh-hans/release-notes/)提供完整的变更列表。
+- **2026.11 或更新版本：** 在**设置**、**系统**、**更新**中安装更新。然后根据**设置**、**系统**、**修复**中的消息提示重启 Home Assistant。
+- **2026.8.3 至 2026.10：** 在 HACS 中下载更新，并在提示时重启 Home Assistant。
 
-## 您将获得什么
+请参阅[发行说明](/zh-hans/release-notes/)。[面板应用需单独更新](/zh-hans/manage/updates-and-recovery/)。
 
-- **安装程序。** 在 Home Assistant 内按照引导流程添加面板。它会检查面板，通过网络或 [USB](/zh-hans/install/install-over-usb/) 安装面板应用，启动应用，最后才创建设备。对于已运行该应用的面板，它会直接接管，而不重新安装。
-- **每块面板对应一个设备。** 每块面板都会出现在“设备与服务”中，并提供状态传感器和可下载的诊断信息。诊断信息经过脱敏，可在求助时分享。
-- **集中管理所有面板。** 管理员可以从 Panel Assistant 侧边栏中选择一块面板，在 Home Assistant 内使用面板自身的网页界面。 选择列表以**所有面板**开头，该项排在最前面并与各面板分开；打开侧边栏时会显示此项。
-- **所有面板的设置和日志。** 在 Panel Assistant 1.1 中，**所有面板**下方有一个类似面板自身页面的标签栏，包含**设置**和**日志**两个标签页。**设置**中的**面板日志**卡片为所有面板设置统一目标，包括以后添加的面板：关闭、Home Assistant 日志、Syslog (UDP)、Syslog (TCP) 或 HTTP。您也可以在此设置应用日志级别（默认为警告）和系统日志级别（默认为关闭）。使用 Syslog 时，请输入主机和端口。使用 HTTP 时，请输入 URL。如果 URL 中指定了端口，就使用该端口，否则使用**端口**字段中的值。您还可以在 Home Assistant 日志中保留一份副本。日志目标设为“关闭”时，只有在**日志**标签页打开期间才会实时显示日志行。尚未设置目标时，旧版应用保存在面板上的目标会作为选项提供。**日志**显示 Panel Assistant 从各已连接面板接收的日志行，最新的在前，并包含面板名称、时间、来源（应用、系统或浏览器控制台）、级别和标签。可按面板、来源和最低级别筛选。列表会实时更新。该标签页只将日志行保存在内存中，从 Home Assistant 启动起每块面板最多 500 行。配置的目标可以另存一份副本。此设置以前位于集成页面上每块面板的配置对话框中，名为**面板日志（所有面板）**；该条目现已移除。
+<a id="see-all-your-panels"></a>
+
+## 查看所有面板
+
+每块面板在**设置**、**设备与服务**下都有自己的设备页面，提供状态传感器和可下载的诊断信息。诊断信息经过脱敏，可在求助时分享。
+
+管理员可以在侧边栏中打开 **Panel Assistant**。选择一块面板即可打开其网页界面，也可以停留在**所有面板**页面。
+
+<a id="panel-logs"></a>
+
+### 面板日志
+
+在 Panel Assistant 1.1 中，**所有面板**页面有**日志**和**设置**两个标签页。[**日志**标签页](/zh-hans/manage/troubleshooting/#see-the-panels-live-log)为每块面板最多保留 500 行日志。重启 Home Assistant 会清空这些日志。
+
+要记录所有面板（包括以后添加的面板）的日志，请打开**设置**标签页，找到**面板日志**卡片。
+
+- **目标：** 关闭、Home Assistant 日志、Syslog（UDP 或 TCP）或 HTTP。设为“关闭”时，只有在**日志**标签页打开期间才会实时显示日志行。
+- **Syslog** 需要指定主机和端口。**HTTP** 需要指定 URL。如果 URL 中指定了端口，该端口会覆盖**端口**字段中的值。您还可以将日志行复制到 Home Assistant 日志中。
+- **日志级别：** 应用日志默认为“警告”，系统日志默认为“关闭”。
+
+<a id="reload-the-dashboard"></a>
+
+## 重新加载仪表盘
+
+在 Home Assistant 中打开面板的设备页面，选择**重新加载仪表盘**即可刷新内置仪表盘。
+
+<a id="when-home-assistant-restarts"></a>
+
+## Home Assistant 重启时
+
+面板上的卡片会显示 Home Assistant 预计何时恢复运行。首次重启时没有时间预估。如果重启耗时比平时长，超出的时间会带有加号。
+
+<a id="help-and-feedback"></a>
 
 ## 帮助与反馈
 
-Panel Assistant 刚刚起步，正在快速发展。已安装的面板通过 Home Assistant 中的更新实体进行更新，详见[更新与恢复](/zh-hans/manage/updates-and-recovery/)。欢迎通过 [issues](https://github.com/panel-assistant/ha-integration/issues) 和 [Discord](https://panel-assistant.io/go/discord) 反馈。
+[报告问题](https://github.com/panel-assistant/ha-integration/issues)或在 [Discord](https://panel-assistant.io/go/discord) 上提问。

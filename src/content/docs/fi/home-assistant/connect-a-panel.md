@@ -1,18 +1,34 @@
 ---
 title: Yhdistä paneeli
-description: Näin saat kojelaudan paneeliin ja löydät paneelin omat laitteisto-ominaisuudet Home Assistantista.
+description: Näin saat kojelaudan paneeliin ja näet, miten paneelin oma laitteisto näkyy Home Assistantissa.
+sourceCommit: ddc350b75d2afec0254271654c0983d1ed5056ff
 ---
 
-Home Assistantiin lisätty paneeli muodostaa siihen kahdenlaisia yhteyksiä. Toisella kojelauta näkyy näytöllä, toisella paneelin laitteisto näkyy entiteetteinä.
+<a id="choose-the-dashboard"></a>
 
-## Kojelauta näytöllä
+## Valitse kojelauta
 
-Valitset kojelaudan paneelin ohjatussa käyttöönotossa, kun lisäät paneelin. Voit vaihtaa kojelautaa myöhemmin avaamalla paneelin tilasivun Home Assistantin laitesivulta valitsemalla **Avaa (Visit)** ja valitsemalla sitten toisen kojelaudan. Paneeli lataa kojelaudan itse. Kun [entiteettisuodatus on käytössä](/fi/manage/performance/), paneeli oppii, mitä entiteettejä kojelauta käyttää, ja pyytää Home Assistantilta vain ne. Sivulla [Sisäinen renderöintimoottori](/fi/manage/built-in-renderer/) kerrotaan, miten kojelauta ladataan ja mitä paneeli tekee, jos lataus epäonnistuu.
+Voit vaihtaa käyttöönotossa valitsemasi kojelaudan näin:
 
-## Paneelin laitteisto Home Assistantissa
+1. Avaa Home Assistantissa **Asetukset → Laitteet ja palvelut → Panel Assistant** ja valitse paneelin laite.
+2. Valitse **Avaa**.
+3. Avaa **Määritä**-välilehti.
+4. Valitse toinen kojelauta kohdasta **Aloituskojelauta**.
 
-Mallisi näyttö, LED-valot, painikkeet, anturit ja releet näkyvät entiteetteinä paneelin laitesivulla Home Assistantissa. Fyysinen painike voi käynnistää automaation, ja LED-valo voi ilmaista minkä tahansa kohteen tilan. Entiteetit määräytyvät mallisi laitteistoprofiilin mukaan. [Laitesivuilla](/fi/hardware/) kerrotaan, mitkä ominaisuudet kukin paneeli tuo Home Assistantiin.
+Jos kojelauta ei lataudu, katso [Käynnistys ja palautuminen](/fi/manage/built-in-renderer/#startup-and-recovery). Jos se on hidas, katso [Suorituskyky](/fi/manage/performance/). Jos haluat vaihtaa paneelin käyttämää Home Assistant -tiliä, katso [Paneelin tili](/fi/manage/panel-security/).
 
-## Paneelin tilasivu
+<a id="use-the-panels-hardware"></a>
 
-Avaa paneelin tilasivu valitsemalla **Avaa (Visit)** paneelin laitesivulla Home Assistantissa. Kukin paneeli tarjoaa sivun lähiverkossasi oletuksena portissa **8888** (esimerkiksi `http://<panel>:8888/`). Sivulla voit valita kojelaudan, nähdä, mitä paneeli tekee, ja lukea sen vianmääritysraportin. Sivu on tarkoitettu luotettuun kotiverkkoon. Suhtaudu pääsyyn sivulle samoin kuin pääsyyn itse paneeliin. [API-viite](/fi/reference/api/) ja [Tietoturvaviite](/fi/reference/security/) kuvaavat sivun toimintoja ja luottamusmallia.
+## Käytä paneelin laitteistoa
+
+Mallisi näyttö, LED-valot, painikkeet, anturit ja releet näkyvät entiteetteinä paneelin laitesivulla. Voit käyttää niitä automaatioissa. [Laitesivuilla](/fi/hardware/) kerrotaan, mitä laitteistoa kussakin paneelissa on.
+
+<a id="open-the-status-page"></a>
+
+## Avaa tilasivu
+
+Valitsemalla **Avaa** saat tilasivun näkyviin Panel Assistantin sivupalkissa. Sivulla näet, mitä paneeli tekee, sekä paneelin vianmääritysraportin ja **Määritä**-välilehden.
+
+Kukin paneeli tarjoaa tämän sivun myös lähiverkossasi oletuksena osoitteessa `http://<panel>:8888/`. Korvaa `<panel>` paneelin osoitteella, jonka löydät reitittimesi laiteluettelosta. Kun Home Assistant ei saa yhteyttä paneeliin, **Avaa** vie sinut sen sijaan tälle paikalliselle sivulle.
+
+Sivu on tarkoitettu [luotettuun kotiverkkoon](/fi/reference/security/). Suhtaudu pääsyyn sivulle samoin kuin pääsyyn itse paneeliin.

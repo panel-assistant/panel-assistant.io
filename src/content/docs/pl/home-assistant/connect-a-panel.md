@@ -1,19 +1,34 @@
 ---
 title: Podłączanie panelu
-description: Wyświetlanie pulpitu nawigacyjnego na panelu oraz to, jak własny sprzęt panelu pojawia się w Home Assistant.
-sourceCommit: 1969c9acf0faa42c05410c5b96af34f9e6b10eb4
+description: Jak wyświetlić pulpit nawigacyjny na panelu i gdzie znaleźć elementy sprzętowe panelu w Home Assistant.
+sourceCommit: ddc350b75d2afec0254271654c0983d1ed5056ff
 ---
 
-Panel dodany do Home Assistant łączy się z nim na dwa sposoby. Pierwszy wyświetla pulpit nawigacyjny na ekranie. Drugi wprowadza własny sprzęt panelu jako encje.
+<a id="choose-the-dashboard"></a>
 
-## Pulpit nawigacyjny na ekranie
+## Wybierz pulpit nawigacyjny
 
-Pulpit nawigacyjny wybierasz w kreatorze konfiguracji panelu podczas jego dodawania. Aby zmienić go później, wybierz **Odwiedź** na stronie urządzenia panelu w Home Assistant, aby otworzyć jego stronę stanu, i wybierz inny. Panel sam ładuje ten pulpit. Przy [włączonym filtrowaniu encji](/pl/manage/performance/) uczy się, których encji używa pulpit, i prosi Home Assistant tylko o nie. Szczegóły tego, jak pulpit jest ładowany i co panel robi, gdy nie uda się go załadować, znajdziesz na stronie o [wbudowanym rendererze](/pl/manage/built-in-renderer/).
+Aby zmienić pulpit nawigacyjny wybrany podczas konfiguracji:
 
-## Sprzęt panelu w Home Assistant
+1. W Home Assistant otwórz **Ustawienia → Urządzenia i usługi → Panel Assistant** i wybierz urządzenie odpowiadające panelowi.
+2. Wybierz **Odwiedź**.
+3. Otwórz kartę **Konfiguracja**.
+4. W sekcji **Główny pulpit nawigacyjny** wybierz inny pulpit.
 
-Ekran, diody LED, przyciski, czujniki i przekaźniki, które ma twój model, pojawiają się w Home Assistant jako encje urządzenia panelu, więc fizyczny przycisk może uruchomić automatyzację, a dioda LED może pokazywać stan czegokolwiek. To, jakie encje otrzymasz, zależy od profilu sprzętowego danego modelu; [strony o sprzęcie](/pl/hardware/) opisują, co udostępnia każdy panel.
+Jeśli pulpit nawigacyjny się nie ładuje, zobacz [Uruchamianie i odzyskiwanie](/pl/manage/built-in-renderer/#startup-and-recovery). Jeśli działa wolno, zobacz [wydajność](/pl/manage/performance/). Aby zmienić konto Home Assistant używane przez panel, zobacz [Konto panelu](/pl/manage/panel-security/).
 
-## Strona stanu panelu
+<a id="use-the-panels-hardware"></a>
 
-Wybierz **Odwiedź** na stronie urządzenia panelu w Home Assistant, aby otworzyć jego stronę stanu. Każdy panel udostępnia tę stronę w twojej sieci lokalnej, domyślnie na porcie **8888** (na przykład `http://<panel>:8888/`). To na niej wybierasz pulpit nawigacyjny, sprawdzasz, co robi panel, i czytasz jego raport diagnostyczny. Jest przeznaczona dla zaufanej sieci domowej, więc traktuj dostęp do niej tak samo jak dostęp do samego panelu. [Dokumentacja API](/pl/reference/api/) i [dokumentacja bezpieczeństwa](/pl/reference/security/) opisują, co oferuje ta strona, oraz model zaufania.
+## Korzystaj ze sprzętu panelu
+
+Ekran, diody LED, przyciski, czujniki i przekaźniki, w które wyposażony jest twój model, pojawiają się jako encje na stronie urządzenia panelu. Możesz ich używać w automatyzacjach. Na [stronach o sprzęcie](/pl/hardware/) znajdziesz opis wyposażenia każdego panelu.
+
+<a id="open-the-status-page"></a>
+
+## Otwórz stronę stanu
+
+Opcja **Odwiedź** otwiera stronę stanu w sekcji Panel Assistant na pasku bocznym. Na stronie sprawdzisz, co robi panel, znajdziesz jego raport diagnostyczny i kartę **Konfiguracja**.
+
+Każdy panel udostępnia tę stronę również w twojej sieci lokalnej, domyślnie pod adresem `http://<panel>:8888/`. Zastąp `<panel>` adresem panelu z listy urządzeń na routerze. Gdy Home Assistant nie może połączyć się z panelem, opcja **Odwiedź** prowadzi do tej lokalnej strony.
+
+Strona jest przeznaczona do użytku w [zaufanej sieci domowej](/pl/reference/security/). Traktuj dostęp do niej tak samo jak dostęp do panelu.

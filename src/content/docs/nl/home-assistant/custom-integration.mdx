@@ -1,12 +1,16 @@
 ---
 title: De integratie installeren
 description: Installeer Panel Assistant via de ingebouwde Marketplace op Home Assistant 2026.11 of nieuwer, of via HACS op ondersteunde oudere versies.
-sourceCommit: 45ad784a56e8c07917f0c76636d2b389a610b982
+sourceCommit: ddc350b75d2afec0254271654c0983d1ed5056ff
 ---
 
 import { LinkButton } from '@astrojs/starlight/components';
 
-Panel Assistant is een aangepaste integratie. Je hebt Home Assistant **2026.8.3 of nieuwer** nodig. Gebruik op **2026.11 of nieuwer** de ingebouwde [Marketplace](https://www.home-assistant.io/integrations/marketplace/). Gebruik op **2026.8.3 tot en met 2026.10** [HACS](https://hacs.xyz/).
+Je hebt Home Assistant **2026.8.3 of nieuwer** nodig. Controleer je versie onder **Instellingen**, **Info**. Gebruik op **2026.11 of nieuwer** de ingebouwde [Marketplace](https://www.home-assistant.io/integrations/marketplace/). Gebruik op **2026.8.3 tot en met 2026.10** [HACS](https://hacs.xyz/).
+
+<a id="home-assistant-202611-or-newer-marketplace"></a>
+
+## Home Assistant 2026.11 of nieuwer: Marketplace
 
 <LinkButton
   href="https://my.home-assistant.io/redirect/marketplace_repository/?owner=panel-assistant&repository=ha-integration&category=integration"
@@ -15,41 +19,70 @@ Panel Assistant is een aangepaste integratie. Je hebt Home Assistant **2026.8.3 
   Openen in Marketplace
 </LinkButton>
 
-Deze knop opent Panel Assistant in Marketplace. Hij opent de downloadpagina. Daarna moet je de integratie nog installeren en Panel Assistant toevoegen.
-
-## Home Assistant 2026.11 of nieuwer: Marketplace
-
-1. Meld je aan als beheerder en open **Instellingen**, **Marketplace**. Accepteer de waarschuwing als daarom wordt gevraagd. Koppel je GitHub-account als Marketplace daarom vraagt.
-2. Zoek naar **Panel Assistant** en open het zoekresultaat, of gebruik de knop hierboven.
+1. Meld je aan als beheerder. Gebruik de knop hierboven of zoek naar **Panel Assistant** onder **Instellingen**, **Marketplace**.
+2. Accepteer de waarschuwing van Marketplace en koppel je GitHub-account als daarom wordt gevraagd.
 3. Kies **Installeren**, controleer de versie en bevestig met **Installeren**.
-4. Volg na de installatie de melding om de integratie in te stellen. Als Marketplace om een herstart van Home Assistant vraagt, doe dat dan eerst. Je kunt ook **Instellingen**, **Apparaten en diensten**, **Integratie toevoegen** openen en **Panel Assistant** kiezen.
+4. Herstart Home Assistant als daarom wordt gevraagd.
+5. Volg de instructies in de melding om de integratie in te stellen of ga naar **Instellingen**, **Apparaten en diensten**, **Integratie toevoegen** en kies **Panel Assistant**.
 
-Als je HACS gebruikte voordat je Home Assistant naar 2026.11 bijwerkte, behoudt Marketplace je geïnstalleerde en aangepaste repositories. Je hoeft Panel Assistant daarvoor niet te verwijderen en opnieuw te installeren.
+Als je Panel Assistant vóór de upgrade naar 2026.11 via HACS hebt geïnstalleerd, behoudt Marketplace de integratie. Je hoeft deze niet opnieuw te installeren.
+
+<a id="home-assistant-202683-through-202610-hacs"></a>
 
 ## Home Assistant 2026.8.3 tot en met 2026.10: HACS
 
 1. Installeer [HACS](https://hacs.xyz/docs/use/) als je het nog niet hebt.
-2. Zoek in HACS naar **Panel Assistant** en open het zoekresultaat.
-3. Download **Panel Assistant** en herstart daarna Home Assistant.
+2. Zoek in HACS naar **Panel Assistant** en download de integratie.
+3. Herstart Home Assistant.
 4. Ga naar **Instellingen**, **Apparaten en diensten**, **Integratie toevoegen** en kies **Panel Assistant**.
 
-<a id="updates-and-pre-releases"></a>
+<a id="add-your-panel"></a>
+
+## Je paneel toevoegen
+
+Volg de stappen om [het paneel toe te voegen](/nl/start/getting-started/#3-add-the-panel). Als de app al op het paneel draait, wordt het paneel verbonden zonder de app opnieuw te installeren.
 
 ## Updates
 
-Stabiele releases worden standaard aangeboden. Op Home Assistant 2026.11 of nieuwer verschijnen integratie-updates onder **Instellingen**, **Updates**. Installeer de update en herstart Home Assistant om hem te laden, volgens de reparatie voor de herstart. Download op ondersteunde oudere versies de update in HACS en herstart Home Assistant als daarom wordt gevraagd. Deze integratie bijwerken staat los van [de paneel-app bijwerken](/nl/manage/updates-and-recovery/). Home Assistant toont een korte samenvatting van elke update; de [releasenotities](/nl/release-notes/) bevatten de volledige lijst met wijzigingen.
+- **2026.11 of nieuwer:** installeer de update onder **Instellingen**, **Systeem**, **Updates**. Herstart Home Assistant daarna via de melding onder **Instellingen**, **Systeem**, **Reparaties**.
+- **2026.8.3 tot en met 2026.10:** download de update in HACS en herstart Home Assistant als daarom wordt gevraagd.
 
-## Wat je krijgt
+Bekijk de [releasenotities](/nl/release-notes/). De [paneel-app wordt apart bijgewerkt](/nl/manage/updates-and-recovery/).
 
-- **Het installatieprogramma.** Een paneel toevoegen is een begeleide procedure binnen Home Assistant. Die controleert het paneel, installeert de paneel-app via het netwerk of [via USB](/nl/install/install-over-usb/), start hem en maakt pas daarna het apparaat aan. Een paneel waarop de app al draait, wordt overgenomen in plaats van opnieuw geïnstalleerd.
-- **Eén apparaat per paneel.** Elk paneel verschijnt onder Apparaten en diensten met een statussensor en downloadbare diagnostische gegevens, waaruit gevoelige gegevens zijn weggelaten, zodat je ze kunt delen als je om hulp vraagt.
-- **Al je panelen op één plek.** Beheerders kunnen in de Panel Assistant-zijbalk een paneel kiezen en de eigen webinterface ervan binnen Home Assistant gebruiken. De kiezer begint met **Alle panelen**, als eerste en los van de panelen vermeld; als je de zijbalk opent, wordt dit getoond.
-- **Instellingen en logboeken voor elk paneel.** In Panel Assistant 1.1 stel je onder **Alle panelen** de logboeken centraal in en bekijk je ze voor alle panelen, ook voor panelen die je later toevoegt.
-  - Onder **Instellingen** vind je de kaart **Paneellogboeken**. Daar stel je één bestemming in voor alle panelen (**Uit**, **Home Assistant-logboek**, **Syslog (UDP)**, **Syslog (TCP)** of **HTTP**), het logniveau van de app (standaard **Waarschuwing**) en het logniveau van het systeem (standaard **Uit**). Vul voor Syslog de host en poort in. Vul voor HTTP de volledige URL in. Bevat de URL een poort, dan gebruikt Panel Assistant die. Anders gebruikt het de waarde uit het veld **Poort**. Je kunt de logregels ook naar het Home Assistant-logboek laten schrijven. Staat **Bestemming** op **Uit**, dan zie je live logregels alleen zolang **Logboeken** open is. Een bestemming die een oudere appversie op een paneel heeft opgeslagen, wordt aangeboden zolang je nog geen bestemming hebt ingesteld.
-  - **Logboeken** toont de logregels die van elk verbonden paneel zijn ontvangen, met de nieuwste bovenaan. Per regel zie je de paneelnaam, tijd, bron (**App**, **Systeem** of **Browserconsole**), niveau en tag. Je kunt filteren op paneel, bron en minimumniveau. De lijst wordt live bijgewerkt. Het tabblad bewaart de regels alleen in het geheugen, tot 500 regels per paneel sinds Home Assistant is gestart. Een ingestelde bestemming kan een eigen kopie bewaren.
+<a id="see-all-your-panels"></a>
 
-  Deze centrale instellingen vervangen de vroegere optie **Paneellogs (alle panelen)** in het dialoogvenster Configureren van elk paneel.
+## Al je panelen bekijken
+
+Elk paneel heeft een apparaatpagina onder **Instellingen**, **Apparaten en diensten**. Daar vind je een statussensor en kun je diagnostische gegevens downloaden. Gevoelige informatie is weggelaten, zodat je de gegevens kunt delen als je om hulp vraagt.
+
+Beheerders kunnen **Panel Assistant** in de zijbalk openen. Kies een paneel om de eigen webinterface ervan te openen of blijf op **Alle panelen**.
+
+<a id="panel-logs"></a>
+
+### Paneellogboeken
+
+In Panel Assistant 1.1 vind je onder **Alle panelen** de tabbladen **Logboeken** en **Instellingen**. [Het tabblad **Logboeken**](/nl/manage/troubleshooting/#see-the-panels-live-log) bewaart maximaal 500 regels per paneel. Als je Home Assistant herstart, worden deze regels gewist.
+
+Wil je logregels vastleggen van alle panelen, ook van panelen die je later toevoegt? Open dan het tabblad **Instellingen** en zoek de kaart **Paneellogboeken**.
+
+- **Bestemming:** Uit, Home Assistant-logboek, Syslog via UDP of TCP, of HTTP. Bij Uit zie je alleen live logregels zolang het tabblad **Logboeken** open is.
+- **Syslog** vereist een host en een poort. **HTTP** vereist een URL. Een poort in de URL heeft voorrang op het veld **Poort**. Je kunt de regels ook naar het Home Assistant-logboek kopiëren.
+- **Logniveaus:** het app-logboek staat standaard op Waarschuwing en het systeemlogboek op Uit.
+
+<a id="reload-the-dashboard"></a>
+
+## Het dashboard opnieuw laden
+
+Kies op de apparaatpagina van het paneel in Home Assistant **Dashboard opnieuw laden** om het ingebouwde dashboard te vernieuwen.
+
+<a id="when-home-assistant-restarts"></a>
+
+## Als Home Assistant opnieuw opstart
+
+Een kaart op het paneel geeft aan wanneer Home Assistant naar verwachting weer beschikbaar is. Bij de eerste herstart is er nog geen schatting. Duurt een herstart langer dan normaal, dan zie je de extra tijd met een plusteken ervoor.
+
+<a id="help-and-feedback"></a>
 
 ## Hulp en feedback
 
-Panel Assistant is nieuw en ontwikkelt zich snel. Een paneel dat al geïnstalleerd is, wordt bijgewerkt via zijn update-entiteit in Home Assistant, zoals beschreven in [Updates en herstel](/nl/manage/updates-and-recovery/). Feedback is welkom in de [issues](https://github.com/panel-assistant/ha-integration/issues) en op [Discord](https://panel-assistant.io/go/discord).
+[Meld een probleem](https://github.com/panel-assistant/ha-integration/issues) of stel je vraag op [Discord](https://panel-assistant.io/go/discord).

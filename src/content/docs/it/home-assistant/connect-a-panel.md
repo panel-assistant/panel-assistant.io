@@ -1,19 +1,34 @@
 ---
 title: Connetti un pannello
-description: Mostrare la tua plancia sul pannello e come l'hardware del pannello stesso appare in Home Assistant.
-sourceCommit: 1969c9acf0faa42c05410c5b96af34f9e6b10eb4
+description: Come mostrare la tua plancia sul pannello e come appare l'hardware del pannello in Home Assistant.
+sourceCommit: ddc350b75d2afec0254271654c0983d1ed5056ff
 ---
 
-Un pannello aggiunto a Home Assistant si connette in due modi. Uno mostra una plancia sullo schermo. L'altro porta l'hardware del pannello stesso al suo interno come entità.
+<a id="choose-the-dashboard"></a>
 
-## La plancia sullo schermo
+## Scegli la plancia
 
-Scegli la plancia nella procedura guidata di configurazione del pannello quando lo aggiungi. Per cambiarla in seguito, seleziona **Visita** nella pagina del dispositivo del pannello in Home Assistant per aprire la sua pagina di stato, e scegline un’altra. Il pannello carica autonomamente quella plancia. Con il [filtro delle entità abilitato](/it/manage/performance/), apprende quali entità usa la plancia e richiede a Home Assistant solo quelle. I dettagli su come viene caricata la plancia e su cosa fa il pannello se il caricamento non riesce si trovano nella pagina del [renderer integrato](/it/manage/built-in-renderer/).
+Per cambiare la plancia che hai scelto durante la configurazione:
 
-## L'hardware del pannello in Home Assistant
+1. In Home Assistant, apri **Impostazioni → Dispositivi e servizi → Panel Assistant** e scegli il dispositivo del pannello.
+2. Seleziona **Visita**.
+3. Apri la scheda **Configura**.
+4. Scegli un'altra plancia in **Plancia principale**.
 
-Lo schermo, i LED, i pulsanti, i sensori e i relè presenti nel tuo modello appaiono in Home Assistant come entità del dispositivo del pannello, così un pulsante fisico può attivare un'automazione e un LED può mostrare lo stato di qualsiasi cosa. Le entità disponibili dipendono dal profilo hardware del modello; le [pagine hardware](/it/hardware/) indicano cosa espone ciascun pannello.
+Se la plancia non si carica, consulta [Avvio e ripristino](/it/manage/built-in-renderer/#startup-and-recovery). Se è lenta, consulta [Prestazioni](/it/manage/performance/). Per cambiare l'account di Home Assistant usato dal pannello, consulta [Account del pannello](/it/manage/panel-security/).
 
-## La pagina di stato del pannello
+<a id="use-the-panels-hardware"></a>
 
-Seleziona **Visita** nella pagina del dispositivo del pannello in Home Assistant per aprire la sua pagina di stato. Ogni pannello fornisce questa pagina sulla tua rete locale, usando per impostazione predefinita la porta **8888** (ad esempio, `http://<panel>:8888/`). È dove scegli la plancia, vedi cosa sta facendo il pannello e leggi il suo rapporto diagnostico. È progettata per una rete domestica fidata, quindi tratta l'accesso a questa pagina come l'accesso al pannello stesso. Il [riferimento API](/it/reference/api/) e il [riferimento sulla sicurezza](/it/reference/security/) ne descrivono le funzionalità e il modello di fiducia.
+## Usa l'hardware del pannello
+
+Lo schermo, i LED, i pulsanti, i sensori e i relè presenti nel tuo modello appaiono come entità del dispositivo del pannello. Puoi usarli nelle automazioni. Le [pagine hardware](/it/hardware/) indicano di cosa dispone ciascun pannello.
+
+<a id="open-the-status-page"></a>
+
+## Apri la pagina di stato
+
+**Visita** apre la pagina di stato nella barra laterale di Panel Assistant. La pagina mostra cosa sta facendo il pannello, il suo rapporto diagnostico e la scheda **Configura**.
+
+Ogni pannello rende disponibile questa pagina anche sulla tua rete locale, per impostazione predefinita all'indirizzo `http://<panel>:8888/`. Sostituisci `<panel>` con l'indirizzo del pannello che trovi nell'elenco dei dispositivi del router. Quando Home Assistant non riesce a raggiungere il pannello, **Visita** rimanda invece a questa pagina locale.
+
+La pagina è progettata per una [rete domestica fidata](/it/reference/security/). Tratta l'accesso a questa pagina come l'accesso al pannello stesso.

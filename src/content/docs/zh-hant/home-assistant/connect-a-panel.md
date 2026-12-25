@@ -1,18 +1,34 @@
 ---
-title: 連線面板
-description: 在面板上顯示你的儀表板，並瞭解面板本身的硬體會如何出現在 Home Assistant。
+title: 連接面板
+description: 在面板上顯示儀表板，並瞭解面板本身的硬體在 Home Assistant 中如何呈現。
+sourceCommit: ddc350b75d2afec0254271654c0983d1ed5056ff
 ---
 
-面板加入 Home Assistant 後會用兩種方式連線。一種在面板螢幕上顯示儀表板，另一種將面板自己的硬體接入 Home Assistant，成為其中的實體。
+<a id="choose-the-dashboard"></a>
 
-## 在面板上顯示儀表板
+## 選擇儀表板
 
-新增面板時，請在面板的設定精靈中選擇儀表板。日後若要更換，請在 Home Assistant 的面板裝置頁面選擇 **造訪**（Visit），開啟面板的狀態頁面後再選另一個儀表板。儀表板由面板自行載入。[開啟實體篩選](/zh-hant/manage/performance/)後，面板會找出儀表板用到的實體，只向 Home Assistant 取得那些實體。儀表板如何載入，以及載入失敗時面板會怎麼處理，請見[內建繪製引擎](/zh-hant/manage/built-in-renderer/)。
+若要更換設定時選擇的儀表板：
 
-## Home Assistant 中的面板硬體
+1. 在 Home Assistant 中開啟 **設定 → 裝置與服務 → Panel Assistant**，然後選擇面板裝置。
+2. 選擇 **造訪**。
+3. 開啟 **設定** 分頁。
+4. 在 **首頁儀表板** 下選擇另一個儀表板。
 
-你的機型配備的螢幕、LED、按鈕、感應器和繼電器，都會顯示為 Home Assistant 中該面板裝置的實體。這樣一來，實體按鈕可以觸發自動化，LED 則可顯示任意狀態。可用的實體取決於該機型的硬體設定檔。[硬體頁面](/zh-hant/hardware/)會說明各面板提供哪些實體。
+如果儀表板無法載入，請見[啟動與復原](/zh-hant/manage/built-in-renderer/#startup-and-recovery)。如果儀表板運作緩慢，請見[效能](/zh-hant/manage/performance/)。若要更換面板使用的 Home Assistant 帳號，請見[面板帳號](/zh-hant/manage/panel-security/)。
 
-## 面板的狀態頁面
+<a id="use-the-panels-hardware"></a>
 
-在 Home Assistant 的面板裝置頁面選擇 **造訪**（Visit），即可開啟面板的狀態頁面。這個頁面由各面板在區域網路上提供，預設使用連接埠 **8888**，例如 `http://<panel>:8888/`。你可以在這裡選擇儀表板、查看面板目前的運作情況，並閱讀診斷報告。這個頁面是為受信任的家庭網路設計的，請比照你管理面板本身存取權的方式管理這個頁面。[API 參考資料](/zh-hant/reference/api/)和[安全性參考資料](/zh-hant/reference/security/)說明可用功能及信任模型。
+## 使用面板的硬體
+
+你的機型配備的螢幕、LED、按鈕、感應器和繼電器，都會顯示為面板裝置的實體。你可以在自動化中使用這些實體。[硬體頁面](/zh-hant/hardware/)會說明各面板配備哪些硬體。
+
+<a id="open-the-status-page"></a>
+
+## 開啟狀態頁面
+
+選擇 **造訪** 即可在 Panel Assistant 側邊欄開啟狀態頁面。這個頁面會顯示面板目前的運作情況、診斷報告和 **設定** 分頁。
+
+每個面板也會在你的區域網路上提供這個頁面，預設網址為 `http://<panel>:8888/`。請將 `<panel>` 替換成路由器裝置清單中的面板位址。當 Home Assistant 無法連上面板時，**造訪** 會改為連到這個區域網路上的頁面。
+
+這個頁面是為[受信任的家庭網路](/zh-hant/reference/security/)設計的。請將此頁面的存取權視同面板本身的存取權。

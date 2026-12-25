@@ -1,11 +1,16 @@
 ---
 title: Asenna integraatio
-description: Asenna Panel Assistant sisäisestä Markkinapaikasta Home Assistantin versiossa 2026.11 tai uudemmassa. Vanhemmissa tuetuissa versioissa käytä HACSia.
+description: Asenna Panel Assistant Home Assistantin versiossa 2026.11 tai uudemmassa sisäisen Markkinapaikan kautta. Vanhemmissa tuetuissa versioissa käytä HACSia.
+sourceCommit: ddc350b75d2afec0254271654c0983d1ed5056ff
 ---
 
 import { LinkButton } from '@astrojs/starlight/components';
 
-Panel Assistant on mukautettu integraatio. Tarvitset Home Assistantin **version 2026.8.3 tai uudemman**. Käytä **versiossa 2026.11 tai uudemmassa** sisäistä [Markkinapaikkaa](https://www.home-assistant.io/integrations/marketplace/) (Marketplace). Käytä **versioissa 2026.8.3–2026.10** [HACSia](https://hacs.xyz/).
+Tarvitset Home Assistantin **version 2026.8.3 tai uudemman**. Tarkista versiosi kohdasta **Asetukset**, **Tietoja**. Käytä **versiossa 2026.11 tai uudemmassa** sisäistä [Markkinapaikkaa](https://www.home-assistant.io/integrations/marketplace/). Käytä **versioissa 2026.8.3–2026.10** [HACSia](https://hacs.xyz/).
+
+<a id="home-assistant-202611-or-newer-marketplace"></a>
+
+## Home Assistant 2026.11 tai uudempi: Markkinapaikka
 
 <LinkButton
   href="https://my.home-assistant.io/redirect/marketplace_repository/?owner=panel-assistant&repository=ha-integration&category=integration"
@@ -14,44 +19,72 @@ Panel Assistant on mukautettu integraatio. Tarvitset Home Assistantin **version 
   Avaa Markkinapaikassa
 </LinkButton>
 
-Painike avaa Panel Assistantin lataussivun Markkinapaikassa. Asenna integraatio ja lisää Panel Assistant sen jälkeen.
+1. Kirjaudu järjestelmänvalvojana. Käytä yllä olevaa painiketta tai etsi **Panel Assistant** kohdasta **Asetukset**, **Markkinapaikka**.
+2. Hyväksy pyydettäessä Markkinapaikan varoitus ja yhdistä GitHub-tilisi.
+3. Valitse **Asenna**, tarkista versio ja vahvista valitsemalla **Asenna**.
+4. Käynnistä Home Assistant uudelleen pyydettäessä.
+5. Noudata käyttöönotto-ohjeita tai avaa **Asetukset**, **Laitteet ja palvelut**, **Lisää integraatio** ja valitse **Panel Assistant**.
 
-## Home Assistant 2026.11 tai uudempi, Markkinapaikka
+Jos asensit Panel Assistantin HACSista ennen päivittämistä versioon 2026.11, Markkinapaikka säilyttää asennuksen. Sinun ei tarvitse asentaa sitä uudelleen.
 
-1. Kirjaudu järjestelmänvalvojana. Avaa **Asetukset** ja **Markkinapaikka** (Marketplace). Hyväksy varoitus pyydettäessä, ja jos Markkinapaikka pyytää yhdistämään GitHub-tilisi, yhdistä se.
-2. Etsi **Panel Assistant** ja avaa se tai käytä yllä olevaa painiketta.
-3. Valitse **Asenna** (Install), tarkista versio ja vahvista valitsemalla **Asenna**.
-4. Noudata asennuksen jälkeen näytettäviä käyttöönotto-ohjeita. Jos Markkinapaikka pyytää käynnistämään Home Assistantin uudelleen, tee se ensin. Voit myös avata **Asetukset**, **Laitteet ja palvelut** (Devices and services) ja **Lisää integraatio** (Add integration) ja valita **Panel Assistant**.
+<a id="home-assistant-202683-through-202610-hacs"></a>
 
-Jos käytit HACSia ennen Home Assistantin päivittämistä versioon 2026.11, Markkinapaikka säilyttää asentamasi ja lisäämäsi mukautetut repositoriot. Panel Assistantia ei tarvitse poistaa ja asentaa uudelleen muutoksen takia.
-
-## Home Assistant 2026.8.3–2026.10, HACS
+## Home Assistant 2026.8.3–2026.10: HACS
 
 1. Asenna [HACS](https://hacs.xyz/docs/use/), jos sinulla ei vielä ole sitä.
-2. Etsi HACSista **Panel Assistant** ja avaa se.
-3. Lataa **Panel Assistant** ja käynnistä sitten Home Assistant uudelleen.
-4. Avaa **Asetukset**, **Laitteet ja palvelut** (Devices and services) ja **Lisää integraatio** (Add integration). Valitse **Panel Assistant**.
+2. Etsi HACSista **Panel Assistant** ja lataa se.
+3. Käynnistä Home Assistant uudelleen.
+4. Avaa **Asetukset**, **Laitteet ja palvelut**, **Lisää integraatio** ja valitse **Panel Assistant**.
+
+<a id="add-your-panel"></a>
+
+## Lisää paneeli
+
+[Lisää paneeli](/fi/start/getting-started/#3-add-the-panel) ohjeiden mukaan. Jos sovellus on jo käynnissä paneelissa, paneeli yhdistetään asentamatta sovellusta uudelleen.
+
+<a id="updates"></a>
 
 ## Päivitykset
 
-Oletuksena tarjotaan vakaita julkaisuja. Home Assistantin versiossa 2026.11 tai uudemmassa integraatiopäivitykset näkyvät kohdassa **Asetukset**, **Päivitykset** (Updates). Asenna päivitys ja ota se käyttöön käynnistämällä Home Assistant uudelleen Korjaukset-osion ohjeen mukaan. Lataa päivitys vanhemmissa tuetuissa versioissa HACSista ja käynnistä Home Assistant uudelleen pyydettäessä. Integraatio ja [paneelisovellus](/fi/manage/updates-and-recovery/) päivitetään erikseen. Home Assistant näyttää lyhyen yhteenvedon jokaisesta päivityksestä. Kaikki muutokset löytyvät [julkaisutiedoista](/fi/release-notes/).
+- **2026.11 tai uudempi:** asenna päivitys kohdasta **Asetukset**, **Järjestelmä**, **Päivitykset**. Käynnistä sitten Home Assistant uudelleen kohdassa **Asetukset**, **Järjestelmä**, **Korjaukset** näkyvästä ilmoituksesta.
+- **2026.8.3–2026.10:** lataa päivitys HACSista ja käynnistä Home Assistant uudelleen pyydettäessä.
 
-## Mitä integraatio tarjoaa
+Katso [julkaisutiedot](/fi/release-notes/). [Paneelisovellus päivitetään erikseen](/fi/manage/updates-and-recovery/).
 
-- <div lang="en">
-    **The installer.** Adding a panel is a guided flow inside Home Assistant. It checks the panel,
-    installs the panel app over the network or [over USB](/fi/install/install-over-usb/), starts it,
-    and only then creates the device. A panel already running the app is adopted rather than
-    reinstalled.
-  </div>
-- **Oma laite jokaiselle paneelille.** Jokainen paneeli näkyy Laitteet ja palvelut -näkymässä. Paneelilla on siellä tila-anturi ja ladattavat diagnostiikkatiedot, joista on peitetty arkaluonteiset tiedot, jotta ne voi jakaa apua pyydettäessä.
-- **Kaikki paneelisi samassa paikassa.** Järjestelmänvalvojat voivat valita paneelin Panel Assistantin sivupalkista ja käyttää sen omaa verkkokäyttöliittymää Home Assistantissa. **Kaikki paneelit** (All panels) on valitsimen ensimmäinen kohta, erillään yksittäisistä paneeleista. Se näkyy, kun avaat sivupalkin.
-- **Asetukset ja lokit jokaiselle paneelille.** Panel Assistant 1.1:ssä kohdassa **Kaikki paneelit** (All panels) on kaksi välilehteä, jotka kattavat kaikki paneelit, myös myöhemmin lisättävät.
-  - **Asetukset**-välilehdellä (Settings) on **Paneelien lokit** -kortti (Panel logs). Voit valita samat asetukset kaikille paneeleille, eli lokikohteen (Pois käytöstä, Home Assistantin loki, Syslog UDP- tai TCP-yhteydellä tai HTTP), sovelluksen lokitason (oletuksena Varoitus) ja järjestelmän lokitason (oletuksena Pois käytöstä). Anna Syslogia varten palvelimen nimi tai osoite sekä portti. Anna HTTP:tä varten URL-osoite. Jos osoitteessa on portti, sitä käytetään. Muuten käytetään **Portti**-kentän arvoa. Voit myös kopioida lokirivit Home Assistantin lokiin. Kun lokikohde on pois käytöstä, **Lokit**-välilehti näyttää saapuvat rivit reaaliajassa vain ollessaan auki. Vanhemmalla sovellusversiolla paneeliin tallennettu kohde näkyy vaihtoehtona, kunnes valitset kohteen.
-  - **Lokit**-välilehti (Logs) näyttää kaikista yhteydessä olevista paneeleista vastaanotetut rivit uusin ensin. Näet paneelin nimen, kellonajan, lähteen (Sovellus, Järjestelmä tai Selaimen konsoli), tason ja tunnisteen. Suodata paneelin, lähteen ja alimman lokitason mukaan. Luettelo päivittyy reaaliajassa. Välilehti säilyttää rivejä vain muistissa Home Assistantin käynnistyksestä alkaen, enintään 500 riviä paneelia kohti. Määritetty lokikohde voi tallentaa oman kopionsa.
+<a id="see-all-your-panels"></a>
 
-  Nämä asetukset korvaavat kunkin paneelin Määritä-valintaikkunan kohdan **Paneelien lokit (kaikki paneelit)** (Panel logs (all panels)).
+## Tarkastele kaikkia paneeleitasi
+
+Jokaisella paneelilla on oma laitesivu kohdassa **Asetukset**, **Laitteet ja palvelut**. Sivulla on tila-anturi ja ladattavat diagnostiikkatiedot, joista on peitetty arkaluonteiset tiedot, jotta voit jakaa ne apua pyytäessäsi.
+
+Järjestelmänvalvojat voivat avata **Panel Assistantin** sivupalkista. Avaa paneelin oma verkkokäyttöliittymä valitsemalla paneeli tai pysy **Kaikki paneelit** -näkymässä.
+
+<a id="panel-logs"></a>
+
+### Paneelien lokit
+
+Panel Assistantin versiossa 1.1 **Kaikki paneelit** -näkymässä on **Lokit**- ja **Asetukset**-välilehdet. [**Lokit**-välilehti](/fi/manage/troubleshooting/#see-the-panels-live-log) säilyttää enintään 500 riviä paneelia kohti. Home Assistantin uudelleenkäynnistys tyhjentää lokit.
+
+Jos haluat tallentaa lokit kaikista paneeleista, myös myöhemmin lisättävistä, avaa **Asetukset**-välilehti ja etsi **Paneelien lokit** -kortti.
+
+- **Kohde:** Pois käytöstä, Home Assistantin loki, Syslog UDP- tai TCP-yhteydellä tai HTTP. Kun kohde on Pois käytöstä, **Lokit**-välilehti näyttää saapuvat rivit reaaliajassa vain ollessaan auki.
+- **Syslog** tarvitsee palvelimen nimen tai osoitteen sekä portin. **HTTP** tarvitsee URL-osoitteen. Jos osoitteessa on portti, se ohittaa **Portti**-kentän arvon. Voit myös kopioida lokirivit Home Assistantin lokiin.
+- **Lokitasot:** sovelluksen lokin oletustaso on Varoitus ja järjestelmän lokin Pois käytöstä.
+
+<a id="reload-the-dashboard"></a>
+
+## Lataa kojelauta uudelleen
+
+Päivitä sisäinen kojelauta valitsemalla paneelin laitesivulla Home Assistantissa **Lataa kojelauta uudelleen**.
+
+<a id="when-home-assistant-restarts"></a>
+
+## Kun Home Assistant käynnistyy uudelleen
+
+Paneelin kortti näyttää arvion siitä, milloin Home Assistant on taas käytettävissä. Ensimmäisellä uudelleenkäynnistyskerralla arviota ei näytetä. Jos uudelleenkäynnistys kestää tavallista kauemmin, plusmerkki osoittaa ylimääräisen ajan.
+
+<a id="help-and-feedback"></a>
 
 ## Apua ja palautetta
 
-Panel Assistant on uusi projekti ja kehittyy nopeasti. Päivitä jo asennettu paneeli sen päivitysentiteetistä Home Assistantissa ohjeen [Päivitykset ja palautus](/fi/manage/updates-and-recovery/) mukaisesti. Palautetta voi antaa [GitHubin Issues-osiossa](https://github.com/panel-assistant/ha-integration/issues) ja [Discordissa](https://panel-assistant.io/go/discord).
+[Ilmoita ongelmasta](https://github.com/panel-assistant/ha-integration/issues) tai kysy [Discordissa](https://panel-assistant.io/go/discord).

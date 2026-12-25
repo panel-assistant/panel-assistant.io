@@ -1,19 +1,34 @@
 ---
 title: Een paneel verbinden
-description: Je dashboard op het paneel zetten, en hoe de hardware van het paneel zelf wordt weergegeven in Home Assistant.
-sourceCommit: 1969c9acf0faa42c05410c5b96af34f9e6b10eb4
+description: Je dashboard op het paneel zetten en hoe de hardware van het paneel zelf wordt weergegeven in Home Assistant.
+sourceCommit: ddc350b75d2afec0254271654c0983d1ed5056ff
 ---
 
-Een paneel dat aan Home Assistant is toegevoegd, is er op twee manieren mee verbonden. De ene zet een dashboard op het scherm. De andere brengt de eigen hardware van het paneel binnen als entiteiten.
+<a id="choose-the-dashboard"></a>
 
-## Het dashboard op het scherm
+## Het dashboard kiezen
 
-Je kiest het dashboard in de installatiewizard van het paneel wanneer het paneel wordt toegevoegd. Wil je het later wijzigen, kies dan **Bezoeken** op de apparaatpagina van het paneel in Home Assistant om de statuspagina te openen, en kies een ander dashboard. Het paneel laadt dat dashboard zelf. Als [entiteitsfiltering is ingeschakeld](/nl/manage/performance/), leert het welke entiteiten het dashboard gebruikt en vraagt het alleen die op bij Home Assistant. Hoe het dashboard wordt geladen en wat het paneel doet als het laden mislukt, lees je op de pagina over de [ingebouwde renderer](/nl/manage/built-in-renderer/).
+Zo wijzig je het dashboard dat je tijdens de installatie hebt gekozen:
 
-## De hardware van het paneel in Home Assistant
+1. Open in Home Assistant **Instellingen → Apparaten & diensten → Panel Assistant** en kies het apparaat van het paneel.
+2. Kies **Bezoeken**.
+3. Open het tabblad **Configureren**.
+4. Kies onder **Startdashboard** een ander dashboard.
 
-Het scherm, de leds, knoppen, sensoren en relais die jouw model heeft, verschijnen in Home Assistant als entiteiten op het apparaat van het paneel, zodat een fysieke knop een automatisering kan starten en een led de status van van alles kan tonen. Welke entiteiten je krijgt, hangt af van het hardwareprofiel van het model; op de [hardwarepagina’s](/nl/hardware/) staat wat elk paneel beschikbaar stelt.
+Als het dashboard niet laadt, zie [Opstarten en herstel](/nl/manage/built-in-renderer/#startup-and-recovery). Als het traag is, zie [prestaties](/nl/manage/performance/). Wil je het Home Assistant-account wijzigen dat het paneel gebruikt, zie dan [Paneelaccount](/nl/manage/panel-security/).
 
-## De statuspagina van het paneel
+<a id="use-the-panels-hardware"></a>
 
-Kies **Bezoeken** op de apparaatpagina van het paneel in Home Assistant om de statuspagina te openen. Elk paneel biedt deze pagina aan op je lokale netwerk, standaard op poort **8888** (bijvoorbeeld `http://<panel>:8888/`). Daar kies je het dashboard, zie je wat het paneel doet en lees je zijn diagnoserapport. De pagina is bedoeld voor een vertrouwd thuisnetwerk, dus ga met toegang ertoe om zoals met toegang tot het paneel zelf. De [API-referentie](/nl/reference/api/) en de [beveiligingsreferentie](/nl/reference/security/) beschrijven wat de pagina biedt en het vertrouwensmodel.
+## De hardware van het paneel gebruiken
+
+Het scherm, de leds, knoppen, sensoren en relais die jouw model heeft, verschijnen als entiteiten op het apparaat van het paneel. Je kunt ze gebruiken in automatiseringen. Op de [hardwarepagina’s](/nl/hardware/) staat welke hardware elk paneel heeft.
+
+<a id="open-the-status-page"></a>
+
+## De statuspagina openen
+
+Met **Bezoeken** open je de statuspagina in de zijbalk van Panel Assistant. Daar zie je wat het paneel doet, het diagnoserapport van het paneel en het tabblad **Configureren**.
+
+Elk paneel biedt deze pagina ook aan op je lokale netwerk, standaard op `http://<panel>:8888/`. Vervang `<panel>` door het adres van het paneel uit de apparatenlijst van je router. Als Home Assistant het paneel niet kan bereiken, verwijst **Bezoeken** naar deze lokale pagina.
+
+De pagina is bedoeld voor een [vertrouwd thuisnetwerk](/nl/reference/security/). Ga met toegang tot deze pagina net zo om als met toegang tot het paneel zelf.

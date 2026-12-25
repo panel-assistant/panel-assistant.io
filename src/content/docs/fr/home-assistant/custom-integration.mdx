@@ -1,12 +1,16 @@
 ---
 title: Installer l’intégration
-description: Installez Panel Assistant via Marketplace intégré à Home Assistant 2026.11 ou ultérieur, ou via HACS sur les versions antérieures compatibles.
-sourceCommit: 45ad784a56e8c07917f0c76636d2b389a610b982
+description: Installez Panel Assistant via le service Marketplace intégré à Home Assistant 2026.11 ou ultérieur, ou via HACS sur les versions antérieures compatibles.
+sourceCommit: ddc350b75d2afec0254271654c0983d1ed5056ff
 ---
 
 import { LinkButton } from '@astrojs/starlight/components';
 
-Panel Assistant est une intégration personnalisée. Il vous faut Home Assistant **2026.8.3 ou ultérieur**. À partir de **2026.11**, utilisez [Marketplace](https://www.home-assistant.io/integrations/marketplace/) intégré. De **2026.8.3 à 2026.10**, utilisez [HACS](https://hacs.xyz/).
+Il vous faut Home Assistant **2026.8.3 ou ultérieur**. Vérifiez votre version dans **Paramètres**, **À propos**. À partir de **2026.11**, utilisez le service [Marketplace](https://www.home-assistant.io/integrations/marketplace/) intégré. De **2026.8.3 à 2026.10**, utilisez [HACS](https://hacs.xyz/).
+
+<a id="home-assistant-202611-or-newer-marketplace"></a>
+
+## Home Assistant 2026.11 ou ultérieur : Marketplace
 
 <LinkButton
   href="https://my.home-assistant.io/redirect/marketplace_repository/?owner=panel-assistant&repository=ha-integration&category=integration"
@@ -15,42 +19,72 @@ Panel Assistant est une intégration personnalisée. Il vous faut Home Assistant
   Ouvrir dans Marketplace
 </LinkButton>
 
-Ce bouton ouvre Panel Assistant dans Marketplace. Il vous mène à la page de téléchargement. Vous devez ensuite installer l’intégration et ajouter Panel Assistant.
-
-## Home Assistant 2026.11 ou ultérieur : Marketplace
-
-1. Connectez-vous en tant qu’administrateur et ouvrez **Paramètres**, **Marketplace**. Acceptez l’avertissement lorsque cela vous est demandé. Connectez votre compte GitHub si Marketplace le demande.
-2. Recherchez **Panel Assistant** et ouvrez sa fiche, ou utilisez le bouton ci-dessus.
+1. Connectez-vous en tant qu’administrateur. Utilisez le bouton ci-dessus ou recherchez **Panel Assistant** dans **Paramètres**, **Marketplace**.
+2. Si vous y êtes invité, acceptez l’avertissement de Marketplace et connectez votre compte GitHub.
 3. Choisissez **Installer**, vérifiez la version et confirmez avec **Installer**.
-4. Suivez les instructions de configuration après l’installation. Si Marketplace demande de redémarrer Home Assistant, faites-le d’abord. Vous pouvez aussi ouvrir **Paramètres**, **Appareils et services**, **Ajouter une intégration** et choisir **Panel Assistant**.
+4. Redémarrez Home Assistant si vous y êtes invité.
+5. Suivez les instructions de configuration ou ouvrez **Paramètres**, **Appareils et services**, **Ajouter une intégration** et choisissez **Panel Assistant**.
 
-Si vous utilisiez HACS avant de passer Home Assistant à la version 2026.11, Marketplace conserve vos dépôts installés et personnalisés. Ce changement ne nécessite pas de supprimer puis de réinstaller Panel Assistant.
+Si vous avez installé Panel Assistant via HACS avant de passer à la version 2026.11, Marketplace conserve l’intégration. Vous n’avez pas besoin de la réinstaller.
+
+<a id="home-assistant-202683-through-202610-hacs"></a>
 
 ## Home Assistant de 2026.8.3 à 2026.10 : HACS
 
 1. Installez [HACS](https://hacs.xyz/docs/use/) si vous ne l’avez pas encore.
-2. Dans HACS, recherchez **Panel Assistant** et ouvrez sa fiche.
-3. Téléchargez **Panel Assistant**, puis redémarrez Home Assistant.
+2. Dans HACS, recherchez et téléchargez **Panel Assistant**.
+3. Redémarrez Home Assistant.
 4. Allez dans **Paramètres**, **Appareils et services**, **Ajouter une intégration** et choisissez **Panel Assistant**.
 
-<a id="updates-and-pre-releases"></a>
+<a id="add-your-panel"></a>
+
+## Ajouter votre panneau
+
+Suivez les étapes guidées pour [ajouter le panneau](/fr/start/getting-started/#3-add-the-panel). Si l’application fonctionne déjà sur le panneau, celui-ci se connecte sans qu’il soit nécessaire de réinstaller l’application.
+
 <a id="updates"></a>
 
 ## Mises à jour
 
-Les versions stables sont proposées par défaut. Sur Home Assistant 2026.11 ou ultérieur, les mises à jour de l’intégration apparaissent dans **Paramètres**, **Mises à jour**. Installez la mise à jour, puis redémarrez Home Assistant pour la charger, en suivant la Réparation de redémarrage. Sur les versions antérieures compatibles, téléchargez la mise à jour dans HACS et redémarrez Home Assistant lorsque cela vous est demandé. Mettre à jour cette intégration est distinct de [mettre à jour l’application du panneau](/fr/manage/updates-and-recovery/). Home Assistant affiche un bref résumé de chaque mise à jour ; les [notes de version](/fr/release-notes/) présentent la liste complète des changements.
+- **2026.11 ou ultérieur :** installez la mise à jour dans **Paramètres**, **Système**, **Mises à jour**. Redémarrez ensuite Home Assistant depuis le message dans **Paramètres**, **Système**, **Réparations**.
+- **De 2026.8.3 à 2026.10 :** téléchargez la mise à jour dans HACS et redémarrez Home Assistant lorsque vous y êtes invité.
 
-## Ce que vous obtenez
+Consultez les [notes de version](/fr/release-notes/). [L’application du panneau se met à jour séparément](/fr/manage/updates-and-recovery/).
 
-- **L’installateur.** L’ajout d’un panneau se fait dans un parcours guidé au sein de Home Assistant. Il vérifie le panneau, installe l’application du panneau par le réseau ou [par USB](/fr/install/install-over-usb/), la démarre, puis crée l’appareil. Un panneau qui exécute déjà l’application est adopté au lieu d’être réinstallé.
-- **Un appareil par panneau.** Chaque panneau apparaît dans Appareils et services avec un capteur d’état et des diagnostics téléchargeables, expurgés pour pouvoir être partagés lorsque vous demandez de l’aide.
-- **Tous vos panneaux au même endroit.** Les administrateurs peuvent choisir un panneau dans la barre latérale Panel Assistant et utiliser son interface web au sein de Home Assistant. Le sélecteur commence par **Tous les panneaux**, affiché en premier et à part des panneaux ; ouvrir la barre latérale affiche cette entrée.
-- **Paramètres et journaux pour tous les panneaux.** Dans Panel Assistant 1.1, sous **Tous les panneaux**, une barre d’onglets semblable à celle des pages d’un panneau propose **Paramètres** et **Journaux**. Ces deux onglets couvrent tous les panneaux, y compris ceux ajoutés ensuite.
-  - Dans **Paramètres**, la carte **Journaux des panneaux** permet de choisir une destination commune (**Désactivé**, **Journal de Home Assistant**, **Syslog (UDP)**, **Syslog (TCP)** ou **HTTP**) et de régler le niveau de journalisation de l’application (**Avertissement** par défaut) et du système (**Désactivé** par défaut). Pour Syslog, saisissez l’hôte et le port. Pour HTTP, saisissez l’URL. Si elle comporte un numéro de port, celui-ci est utilisé. Sinon, la valeur du champ **Port** s’applique. Vous pouvez aussi copier les lignes dans le journal de Home Assistant. Lorsque la destination est réglée sur **Désactivé**, **Journaux** affiche les lignes en direct uniquement tant que l’onglet est ouvert. Tant qu’aucune destination n’est définie, celle enregistrée sur un panneau par une ancienne version de l’application est proposée.
-  - **Journaux** affiche en premier les lignes les plus récentes reçues de tous les panneaux connectés. Chaque ligne indique le nom du panneau, l’heure, la source (**Application**, **Système** ou **Console du navigateur**), le niveau et l’étiquette. Vous pouvez filtrer par panneau, source et niveau minimal. La liste s’actualise en direct. L’onglet conserve les lignes uniquement en mémoire, jusqu’à 500 lignes par panneau depuis le démarrage de Home Assistant. Une destination configurée peut conserver sa propre copie.
+<a id="see-all-your-panels"></a>
 
-  Ce réglage s’appelait auparavant **Journaux des panneaux (tous les panneaux)** dans la boîte de dialogue Configurer de chaque panneau sur la page de l’intégration. Cette entrée a été supprimée.
+## Voir tous vos panneaux
+
+Chaque panneau dispose d’une page d’appareil dans **Paramètres**, **Appareils et services**. Vous y trouverez un capteur d’état et des diagnostics téléchargeables dont les données sensibles ont été masquées pour que vous puissiez les partager lorsque vous demandez de l’aide.
+
+Les administrateurs peuvent ouvrir **Panel Assistant** dans la barre latérale. Choisissez un panneau pour accéder à son interface web ou restez sur **Tous les panneaux**.
+
+<a id="panel-logs"></a>
+
+### Journaux des panneaux
+
+Dans Panel Assistant 1.1, **Tous les panneaux** propose les onglets **Journaux** et **Paramètres**. [L’onglet **Journaux**](/fr/manage/troubleshooting/#see-the-panels-live-log) conserve jusqu’à 500 lignes par panneau. Le redémarrage de Home Assistant les efface.
+
+Pour enregistrer les journaux de tous les panneaux, y compris ceux ajoutés par la suite, ouvrez l’onglet **Paramètres** et repérez la carte **Journaux des panneaux**.
+
+- **Destination :** Désactivé, Journal de Home Assistant, Syslog via UDP ou TCP, ou HTTP. Si vous choisissez Désactivé, l’onglet **Journaux** affiche les lignes en direct uniquement tant qu’il est ouvert.
+- **Syslog** nécessite un hôte et un port. **HTTP** nécessite une URL. Si elle comporte un numéro de port, celui-ci remplace la valeur du champ **Port**. Vous pouvez aussi copier les lignes dans le journal de Home Assistant.
+- **Niveaux de journalisation :** par défaut, le journal de l’application est réglé sur Avertissement et celui du système sur Désactivé.
+
+<a id="reload-the-dashboard"></a>
+
+## Recharger le tableau de bord
+
+Sur la page d’appareil du panneau dans Home Assistant, choisissez **Recharger le tableau de bord** pour actualiser le tableau de bord intégré.
+
+<a id="when-home-assistant-restarts"></a>
+
+## Lors du redémarrage de Home Assistant
+
+Une carte sur le panneau indique le délai estimé avant que Home Assistant soit de nouveau disponible. Aucune estimation n’est fournie au premier redémarrage. Si le redémarrage prend plus de temps que d’habitude, un signe plus indique le temps supplémentaire.
+
+<a id="help-and-feedback"></a>
 
 ## Aide et retours
 
-Panel Assistant est récent et évolue rapidement. Un panneau déjà installé se met à jour depuis son entité de mise à jour dans Home Assistant, comme décrit dans [Mises à jour et récupération](/fr/manage/updates-and-recovery/). Vos retours sont les bienvenus dans les [tickets](https://github.com/panel-assistant/ha-integration/issues) et sur [Discord](https://panel-assistant.io/go/discord).
+[Signalez un problème](https://github.com/panel-assistant/ha-integration/issues) ou posez votre question sur [Discord](https://panel-assistant.io/go/discord).

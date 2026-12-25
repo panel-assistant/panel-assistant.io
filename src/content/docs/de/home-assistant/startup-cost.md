@@ -1,34 +1,16 @@
 ---
 title: Zusätzliche Startzeit
-description: Wie viel Zeit Panel Assistant beim Start von Home Assistant beansprucht, wie diese Zeit kurz gehalten wird und wie sie gemessen wurde.
-sourceCommit: ec50b43619228092bc96b7b7df20595761b2a78c
+description: Wie viel Zeit Panel Assistant beim Start von Home Assistant beansprucht und wie du sie auf deinem eigenen System ablesen kannst.
+sourceCommit: ddc350b75d2afec0254271654c0983d1ed5056ff
 ---
 
-Home Assistant wartet, bis alle Integrationen ihre Einrichtung abgeschlossen haben, bevor es den Start als abgeschlossen meldet. Die Messungen auf dieser Seite zeigen, welcher Teil dieser Wartezeit auf Panel Assistant 1.1 entfällt und wie er kurz gehalten wird.
+In Tests, bei denen alle Panels antworteten, beanspruchte Panel Assistant 1.1 beim Start von Home Assistant 0,3 bis 0,4 s. Ein eingefrorenes Panel kann die Einrichtung um etwa 2,6 s verzögern, in Version 1.0 um 11,7 s. Zusätzliche Panels erhöhen die Wartezeit kaum.
 
-## Wie viel Zeit hinzukommt
+<a id="see-your-own-setup-time"></a>
 
-| Panels | Alle Panels antworten | Ausgeschaltete Panels | Panels, die eine Verbindung annehmen und nie antworten |
-| ------ | --------------------- | --------------------- | ------------------------------------------------------ |
-| 1      | 0.3 s                 | 0.1 s                 | 2.6 s (11.7 s in 1.0)                                  |
-| 10     | 0.3 s                 | 0.1 s                 | 2.6 s (11.7 s in 1.0)                                  |
-| 30     | 0.4 s                 | 0.2 s                 | 2.6 s (11.7 s in 1.0)                                  |
+## Deine Einrichtungszeit ablesen
 
-Jeder Wert ist die von Home Assistant gemeldete gesamte Einrichtungszeit von Panel Assistant, als Median aus drei Starts einer neuen Installation. Rund 0,14 s entfallen auf gemeinsame Arbeit, die unabhängig von der Zahl der Panels nur einmal anfällt. Den Rest bestimmt das langsamste Panel, weil die Panels parallel eingerichtet werden. Wenn die Panels antworten, entfällt fast die gesamte übrige Zeit auf die Antwortzeit des Panels selbst. Zusätzliche Panels erhöhen die Wartezeit daher kaum. Mit 30 Panels dauerte die Einrichtung 0,06 s länger als mit einem.
-
-In denselben Messungen blockierte keiner der eigenen Arbeitsschritte von Panel Assistant die Ereignisschleife von Home Assistant während der Einrichtung länger als 0,03 s am Stück. Andere Integrationen, die gleichzeitig starten, müssen deshalb nicht warten.
-
-In einer großen produktiven Home-Assistant-Installation mit etwa 200 Integrationen und zehn Panels meldete Home Assistant 8,3 s für einen Entwicklungsbuild von Panel Assistant 1.1 aus der Zeit vor diesen Änderungen. Bei diesem Start wurde gerade eines der Panels neu gestartet. Bei 29 Neustarts in einer Woche überschritt Panel Assistant einmal die Warnschwelle von Home Assistant bei 10 Sekunden.
-
-## Wie die Startzeit kurz bleibt
-
-- **Die Panels werden parallel abgefragt.** Die ersten Abfragen des Betriebszustands und des Update-Status laufen parallel zu denen aller anderen Panels. Auch die beiden Abfragen eines einzelnen Panels laufen gleichzeitig.
-- **Ein Panel ohne Antwort kann den Start nicht aufhalten.** Die Einrichtung wartet höchstens 2,5 s auf die erste Antwort eines Panels. Das ist ungefähr das Doppelte der längsten gemessenen Wartezeit auf eine erste Antwort eines realen Panels vom Home-Assistant-Host aus. In 1.0 verzögerte ein Panel, das die Verbindung annahm und nie antwortete, den Start von Home Assistant um 11,7 s. Die Abfrage läuft im Hintergrund weiter. Sobald das Panel antwortet, werden seine Entitäten aktualisiert.
-- **Ein verbundenes Panel wird nie als nicht verfügbar angezeigt.** Stellt ein Panel seine Verbindung zu Home Assistant her, während die erste Abfrage noch auf eine Antwort wartet, erscheint es sofort als verbunden.
-- **Die Suche nach neuen Versionen verzögert den Start nicht.** Sie läuft im Hintergrund außerhalb der Einrichtung.
-- **Ein Test sichert dieses Verhalten ab.** Die Testsuite von Panel Assistant richtet 30 Panels ein. Der Test schlägt fehl, wenn ein Panel ohne Antwort die Einrichtung aufhält oder wenn die Einrichtung die Home-Assistant-Warnschwelle für eine langsame Einrichtung von 10 Sekunden erreicht. Das gilt sowohl für antwortende Panels als auch für Panels, die nie antworten.
-
-Bei jedem Start von Home Assistant schreibt Panel Assistant eine Zeile mit der Stufe info ins Protokoll. Sie enthält die eigene Einrichtungszeit, die Anzahl der Panels, das langsamste Panel und die Anzahl der Panels, die innerhalb der Wartezeit nicht geantwortet haben. Home Assistant blendet Zeilen dieser Stufe standardmäßig aus. Um die Zeile zu sehen, füge diesen Eintrag zu `configuration.yaml` hinzu.
+Dafür brauchst du Panel Assistant 1.1. Füge diesen Eintrag zu `configuration.yaml` hinzu:
 
 ```yaml
 logger:
@@ -36,8 +18,31 @@ logger:
     custom_components.panel_assistant: info
 ```
 
-## Wie gemessen wurde
+Starte Home Assistant neu. Öffne **Einstellungen → System → Protokolle** und wähle im Menü **Rohprotokolle anzeigen**. Die Zeile mit `Panel Assistant set up in` zeigt:
 
-- **Produktivsystem, nur lesend.** Die Messung erfasste die von Home Assistant ermittelten Einrichtungszeiten über dessen WebSocket-API (`integration/setup_info`), das Core-Protokoll von 29 Neustarts über eine Woche und die Antwortzeit der lokalen API jedes Panels bei drei Abfragen vom Home-Assistant-Host aus.
-- **Entwicklungsumgebung.** Eine frische Home-Assistant-Installation mit derselben Home-Assistant-Version wie die Testsuite wurde mit 1, 10 und 30 Panel-Assistant-Einträgen jeweils dreimal gestartet. Die simulierten Panels liefen auf demselben Rechner. Sie antworteten entweder nach der vom Produktivhost aus gemessenen Wartezeit, lehnten die Verbindung ab (ausgeschaltetes Panel) oder nahmen sie an und antworteten nie (hängendes Panel). Eine kleine zusätzliche Integration zeichnete die Einrichtungsphasen von Panel Assistant, die Verzögerungen der Ereignisschleife und jede Anfrage an die simulierten Panels auf. Ein Lauf im Debug-Modus meldete jeden Callback der Ereignisschleife, der länger als 0,02 s dauerte.
-- **Importe.** Das Laden des Panel-Assistant-Codes dauert etwa 0,45 s. Den größten Teil beansprucht die Audiostreaming-Bibliothek für die Sprachfunktionen. Home Assistant lädt den Code in einem separaten Worker-Thread, sodass die Ereignisschleife frei bleibt. Der Ladevorgang findet weiterhin während der Einrichtung statt. Home Assistant nimmt schon vor dem Abschluss des Starts Panelverbindungen an. Verbindet sich ein Panel, bevor der Sprachserver bereitsteht, steht für diese Verbindung kein Sprachstreaming zur Verfügung.
+- die eigene Einrichtungszeit von Panel Assistant
+- die Anzahl der Panels
+- die Einrichtungszeit des langsamsten Panels
+- wie viele Panels nicht rechtzeitig geantwortet haben
+
+<a id="what-it-costs"></a>
+
+## Wie viel Zeit hinzukommt
+
+| Panels | Alle Panels antworten | Panels sind eingeschaltet, aber die App läuft nicht | Panels sind eingefroren |
+| ------ | --------------------- | --------------------------------------------------- | ----------------------- |
+| 1      | 0,3 s                 | 0,1 s                                               | 2,6 s                   |
+| 10     | 0,3 s                 | 0,1 s                                               | 2,6 s                   |
+| 30     | 0,4 s                 | 0,2 s                                               | 2,6 s                   |
+
+Diese Werte stammen aus Tests mit Panel Assistant 1.1 und simulierten Panels. Jeder Wert ist der Median aus drei Starts einer neuen Home-Assistant-Installation.
+
+Ausgeschaltete Panels wurden nicht getestet. Rechne wie bei einem eingefrorenen Panel mit einer Wartezeit von bis zu 2,5 s.
+
+Eine große Home-Assistant-Installation mit etwa 200 Integrationen und zehn Panels meldete 8,3 s, während eines der Panels neu startete. Dabei kam ein Entwicklungsbuild von 1.1 zum Einsatz, der vor den Arbeiten zur Verkürzung der Einrichtungszeit entstand.
+
+<a id="when-a-panel-does-not-answer"></a>
+
+## Wenn ein Panel nicht antwortet
+
+Panel Assistant 1.1 wartet höchstens 2,5 s auf die erste Antwort eines Panels und fährt dann ohne sie fort. Sobald das Panel antwortet, werden seine Entitäten aktualisiert.

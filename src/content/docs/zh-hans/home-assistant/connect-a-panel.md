@@ -1,19 +1,34 @@
 ---
-sourceCommit: 1969c9acf0faa42c05410c5b96af34f9e6b10eb4
+sourceCommit: ddc350b75d2afec0254271654c0983d1ed5056ff
 title: 连接面板
-description: 在面板上显示仪表盘，以及面板自身的硬件如何呈现在 Home Assistant 中。
+description: 了解如何在面板上显示仪表盘，以及面板硬件在 Home Assistant 中的显示方式。
 ---
 
-添加到 Home Assistant 后，面板通过两种方式与其连接：一种在屏幕上显示仪表盘，另一种将面板自身的硬件作为实体接入。
+<a id="choose-the-dashboard"></a>
 
-## 屏幕上的仪表盘
+## 选择仪表盘
 
-添加面板时，在面板的设置向导中选择仪表盘。以后如需更改，请在 Home Assistant 的面板设备页面选择 **访问**，打开其状态页面，然后选择另一个仪表盘。面板自行加载该仪表盘。[启用实体过滤](/zh-hans/manage/performance/)后，它会了解仪表盘使用哪些实体，并仅向 Home Assistant 请求这些实体。[内置渲染器](/zh-hans/manage/built-in-renderer/)页面介绍了仪表盘的加载方式以及加载失败时面板的处理方式。
+如需更改设置时选择的仪表盘：
 
-## Home Assistant 中的面板硬件
+1. 在 Home Assistant 中，打开 **设置 → 设备与服务 → Panel Assistant**，选择对应的面板设备。
+2. 选择 **访问**。
+3. 打开 **配置** 选项卡。
+4. 在 **主仪表盘** 下选择另一个仪表盘。
 
-您的型号配备的屏幕、LED、按钮、传感器和继电器会在 Home Assistant 中作为面板设备上的实体呈现。因此，实体按钮可以触发自动化，LED 也可以指示任何对象的状态。具体提供哪些实体取决于该型号的硬件配置文件；[硬件页面](/zh-hans/hardware/)说明了各款面板提供的实体。
+如果仪表盘无法加载，请参阅[启动与恢复](/zh-hans/manage/built-in-renderer/#startup-and-recovery)。如果仪表盘运行缓慢，请参阅[性能](/zh-hans/manage/performance/)。如需更改面板使用的 Home Assistant 账户，请参阅[面板账户](/zh-hans/manage/panel-security/)。
 
-## 面板的状态页面
+<a id="use-the-panels-hardware"></a>
 
-在 Home Assistant 的面板设备页面选择 **访问**，打开其状态页面。每块面板通过本地网络提供此页面，默认使用端口 **8888**（例如 `http://<panel>:8888/`）。您可以在这里选择仪表盘、查看面板正在执行的操作，以及阅读诊断报告。它面向受信任的家庭网络设计，因此应像对待面板本身一样管理此页面的访问权限。[API 参考](/zh-hans/reference/api/)和[安全参考](/zh-hans/reference/security/)介绍了它提供的功能及信任模型。
+## 使用面板硬件
+
+您的面板型号所配备的屏幕、LED、按钮、传感器和继电器会作为实体显示在面板设备下。您可以在自动化中使用这些实体。[硬件页面](/zh-hans/hardware/)介绍了各款面板配备的硬件。
+
+<a id="open-the-status-page"></a>
+
+## 打开状态页面
+
+选择 **访问** 即可在 Panel Assistant 侧边栏中打开状态页面。页面上会显示面板正在执行的操作、诊断报告和 **配置** 选项卡。
+
+每块面板也通过本地网络提供此页面，默认地址为 `http://<panel>:8888/`。请将 `<panel>` 替换为路由器设备列表中的面板地址。当 Home Assistant 无法连接到面板时，**访问** 会改为链接到此本地页面。
+
+此页面专为[受信任的家庭网络](/zh-hans/reference/security/)设计。请将访问此页面视为访问面板本身。

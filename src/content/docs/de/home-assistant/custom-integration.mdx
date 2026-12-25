@@ -1,52 +1,88 @@
 ---
 title: Integration installieren
 description: Installiere Panel Assistant über den integrierten Marketplace ab Home Assistant 2026.11 oder über HACS auf unterstützten älteren Versionen.
-sourceCommit: 45ad784a56e8c07917f0c76636d2b389a610b982
+sourceCommit: ddc350b75d2afec0254271654c0983d1ed5056ff
 ---
 
 import { LinkButton } from '@astrojs/starlight/components';
 
-Panel Assistant ist eine benutzerdefinierte Integration. Du benötigst Home Assistant **2026.8.3 oder neuer**. Ab **2026.11** verwendest du den integrierten [Marketplace](https://www.home-assistant.io/integrations/marketplace/). Von **2026.8.3 bis 2026.10** verwendest du [HACS](https://hacs.xyz/).
+Du benötigst Home Assistant **2026.8.3 oder neuer**. Deine Version findest du unter **Einstellungen**, **Info**. Ab **2026.11** verwendest du den integrierten [Marketplace](https://www.home-assistant.io/integrations/marketplace/). Von **2026.8.3 bis 2026.10** verwendest du [HACS](https://hacs.xyz/).
+
+<a id="home-assistant-202611-or-newer-marketplace"></a>
+
+## Home Assistant 2026.11 oder neuer: Marketplace
 
 <LinkButton
   href="https://my.home-assistant.io/redirect/marketplace_repository/?owner=panel-assistant&repository=ha-integration&category=integration"
   icon="external"
 >
-  In Marketplace öffnen
+  Im Marketplace öffnen
 </LinkButton>
 
-Diese Schaltfläche öffnet Panel Assistant in Marketplace. Du gelangst zur Downloadseite und musst danach noch die Integration installieren und Panel Assistant hinzufügen.
-
-## Home Assistant 2026.11 oder neuer: Marketplace
-
-1. Melde dich als Administrator an und öffne **Einstellungen**, **Marketplace**. Akzeptiere die Warnung, wenn du dazu aufgefordert wirst. Verbinde dein GitHub-Konto, falls Marketplace dich dazu auffordert.
-2. Suche nach **Panel Assistant** und öffne den Eintrag oder verwende die Schaltfläche oben.
+1. Melde dich als Administrator an. Verwende die Schaltfläche oben oder suche unter **Einstellungen**, **Marketplace** nach **Panel Assistant**.
+2. Wenn du dazu aufgefordert wirst, akzeptiere die Warnung des Marketplace und verbinde dein GitHub-Konto.
 3. Wähle **Installieren**, prüfe die Version und bestätige mit **Installieren**.
-4. Folge nach der Installation der Aufforderung zur Einrichtung. Falls Marketplace einen Neustart von Home Assistant verlangt, führe ihn zuerst aus. Du kannst auch **Einstellungen**, **Geräte & Dienste**, **Integration hinzufügen** öffnen und **Panel Assistant** wählen.
+4. Starte Home Assistant neu, wenn du dazu aufgefordert wirst.
+5. Folge der Aufforderung zur Einrichtung oder öffne **Einstellungen**, **Geräte & Dienste**, **Integration hinzufügen** und wähle **Panel Assistant**.
 
-Wenn du vor dem Upgrade auf Home Assistant 2026.11 HACS verwendet hast, behält Marketplace deine installierten und benutzerdefinierten Repositorys. Dafür musst du Panel Assistant nicht entfernen und neu installieren.
+Wenn du Panel Assistant vor dem Upgrade auf 2026.11 über HACS installiert hast, übernimmt der Marketplace die Installation. Du musst Panel Assistant nicht neu installieren.
+
+<a id="home-assistant-202683-through-202610-hacs"></a>
 
 ## Home Assistant 2026.8.3 bis 2026.10: HACS
 
 1. Installiere [HACS](https://hacs.xyz/docs/use/), falls du es noch nicht hast.
-2. Suche in HACS nach **Panel Assistant** und öffne den Eintrag.
-3. Lade **Panel Assistant** herunter und starte Home Assistant anschließend neu.
-4. Gehe zu **Einstellungen**, **Geräte & Dienste**, **Integration hinzufügen** und wähle **Panel Assistant**.
+2. Suche in HACS nach **Panel Assistant** und lade die Integration herunter.
+3. Starte Home Assistant neu.
+4. Öffne **Einstellungen**, **Geräte & Dienste**, **Integration hinzufügen** und wähle **Panel Assistant**.
 
-<a id="updates-and-pre-releases"></a>
-<a id="updates"></a>
+<a id="add-your-panel"></a>
+
+## Dein Panel hinzufügen
+
+Folge der Anleitung, um [das Panel hinzuzufügen](/de/start/getting-started/#3-add-the-panel). Läuft die App bereits auf dem Panel, wird es verbunden, ohne dass du die App neu installieren musst.
 
 ## Updates
 
-Standardmäßig werden stabile Versionen angeboten. Ab Home Assistant 2026.11 erscheinen Integrationsupdates unter **Einstellungen**, **Updates**. Installiere das Update und starte Home Assistant anschließend gemäß der Neustart-Reparatur neu, um es zu laden. Lade auf unterstützten älteren Versionen das Update in HACS herunter und starte Home Assistant neu, wenn du dazu aufgefordert wirst. Die Aktualisierung dieser Integration ist unabhängig von [Updates der Panel-App](/de/manage/updates-and-recovery/). Home Assistant zeigt für jedes Update eine kurze Zusammenfassung; die [Versionshinweise](/de/release-notes/) enthalten die vollständige Liste der Änderungen.
+- **2026.11 oder neuer:** Installiere das Update unter **Einstellungen**, **System**, **Updates**. Starte Home Assistant anschließend über die Meldung unter **Einstellungen**, **System**, **Reparaturen** neu.
+- **2026.8.3 bis 2026.10:** Lade das Update in HACS herunter und starte Home Assistant neu, wenn du dazu aufgefordert wirst.
 
-## Was du bekommst
+Sieh dir die [Versionshinweise](/de/release-notes/) an. Die [Panel-App wird separat aktualisiert](/de/manage/updates-and-recovery/).
 
-- **Den Installer.** Ein Panel fügst du über einen geführten Ablauf in Home Assistant hinzu. Er prüft das Panel, installiert die Panel-App über das Netzwerk oder [über USB](/de/install/install-over-usb/), startet sie und erstellt erst dann das Gerät. Ein Panel, auf dem die App bereits läuft, wird übernommen statt neu installiert.
-- **Ein Gerät pro Panel.** Jedes Panel erscheint unter Geräte & Dienste mit einem Statussensor und herunterladbaren Diagnosedaten. Diese sind bereinigt, damit du sie bei einer Hilfsanfrage teilen kannst.
-- **Alle deine Panels an einem Ort.** Administratoren können ein Panel in der Panel Assistant-Seitenleiste auswählen und seine eigene Weboberfläche in Home Assistant verwenden. Die Auswahl beginnt mit **Alle Panels**, getrennt von den Panels an erster Stelle; beim Öffnen der Seitenleiste wird dieser Eintrag angezeigt.
-- **Einstellungen und Protokolle für alle Panels.** In Panel Assistant 1.1 gibt es unter **Alle Panels** eine Registerleiste wie auf den eigenen Seiten eines Panels mit **Einstellungen** und **Protokolle**. **Einstellungen** enthält die Karte **Panel-Protokolle** mit einem Protokollziel für alle Panels, auch später hinzugefügte. Zur Auswahl stehen Aus, Home Assistant-Protokoll, Syslog (UDP), Syslog (TCP) oder HTTP. Dort legst du auch die Protokollstufe der App (standardmäßig Warnung) und des Systems (standardmäßig Aus) fest. Für Syslog gibst du Host und Port ein. Für HTTP gibst du die URL ein. Steht ein Port in der URL, gilt dieser. Andernfalls gilt der Wert im Feld **Port**. Du kannst die Zeilen zusätzlich ins Home Assistant-Protokoll schreiben. Steht das Protokollziel auf Aus, zeigt **Protokolle** nur dann neue Zeilen live an, wenn die Registerkarte geöffnet ist. Solange kein Ziel festgelegt ist, wird ein von einer älteren App-Version auf einem Panel gespeichertes Ziel als Auswahl angeboten. **Protokolle** zeigt die von allen verbundenen Panels empfangenen Zeilen, neueste zuerst, jeweils mit Panelname, Zeit, Quelle (App, System oder Browserkonsole), Stufe und Tag. Filtere nach Panel, Quelle und Mindeststufe. Die Liste aktualisiert sich live. Die Registerkarte hält die Zeilen nur im Arbeitsspeicher, bis zu 500 je Panel seit dem Start von Home Assistant. Ein eingerichtetes Ziel kann eine eigene Kopie speichern. Diese Einstellung hieß früher **Panelprotokolle (alle Panels)** im Konfigurationsdialog jedes Panels auf der Integrationsseite; dieser Eintrag wurde entfernt.
+<a id="see-all-your-panels"></a>
+
+## Alle deine Panels anzeigen
+
+Jedes Panel hat unter **Einstellungen**, **Geräte & Dienste** eine eigene Geräteseite. Dort findest du einen Statussensor und kannst Diagnosedaten herunterladen. Diese sind bereinigt, damit du sie bei einer Hilfsanfrage teilen kannst.
+
+Administratoren können **Panel Assistant** in der Seitenleiste öffnen. Wähle ein Panel, um seine eigene Weboberfläche zu öffnen, oder bleibe bei **Alle Panels**.
+
+<a id="panel-logs"></a>
+
+### Panel-Protokolle
+
+In Panel Assistant 1.1 gibt es unter **Alle Panels** die Registerkarten **Protokolle** und **Einstellungen**. Die [Registerkarte **Protokolle**](/de/manage/troubleshooting/#see-the-panels-live-log) speichert bis zu 500 Zeilen pro Panel. Ein Neustart von Home Assistant löscht sie.
+
+Um Protokolle aller Panels aufzuzeichnen, auch der später hinzugefügten, öffne die Registerkarte **Einstellungen** und suche die Karte **Panel-Protokolle**.
+
+- **Ziel:** Aus, Home Assistant-Protokoll, Syslog über UDP oder TCP oder HTTP. Bei der Einstellung „Aus“ zeigt die Registerkarte **Protokolle** nur Live-Einträge an, solange sie geöffnet ist.
+- **Syslog** benötigt einen Host und einen Port. **HTTP** benötigt eine URL. Ein Port in der URL hat Vorrang vor dem Wert im Feld **Port**. Du kannst die Zeilen zusätzlich ins Home Assistant-Protokoll schreiben.
+- **Protokollstufen:** Für das App-Protokoll ist standardmäßig Warnung eingestellt, für das Systemprotokoll Aus.
+
+<a id="reload-the-dashboard"></a>
+
+## Dashboard neu laden
+
+Wähle auf der Geräteseite des Panels in Home Assistant **Dashboard neu laden**, um das integrierte Dashboard zu aktualisieren.
+
+<a id="when-home-assistant-restarts"></a>
+
+## Wenn Home Assistant neu startet
+
+Eine Karte auf dem Panel zeigt an, wann Home Assistant voraussichtlich wieder verfügbar ist. Beim ersten Neustart gibt es noch keine Schätzung. Dauert ein Neustart länger als üblich, zeigt ein Pluszeichen die zusätzliche Zeit an.
+
+<a id="help-and-feedback"></a>
 
 ## Hilfe und Rückmeldungen
 
-Panel Assistant ist neu und entwickelt sich schnell weiter. Ein bereits installiertes Panel wird über seine Update-Entität in Home Assistant aktualisiert, wie unter [Updates und Wiederherstellung](/de/manage/updates-and-recovery/) beschrieben. Rückmeldungen sind in den [Issues](https://github.com/panel-assistant/ha-integration/issues) und auf [Discord](https://panel-assistant.io/go/discord) willkommen.
+[Melde ein Problem](https://github.com/panel-assistant/ha-integration/issues) oder frage auf [Discord](https://panel-assistant.io/go/discord) nach.

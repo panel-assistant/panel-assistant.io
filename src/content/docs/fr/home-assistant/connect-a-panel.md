@@ -1,19 +1,34 @@
 ---
 title: Connecter un panneau
 description: Afficher votre tableau de bord sur le panneau et comprendre comment le matériel du panneau apparaît dans Home Assistant.
-sourceCommit: 1969c9acf0faa42c05410c5b96af34f9e6b10eb4
+sourceCommit: ddc350b75d2afec0254271654c0983d1ed5056ff
 ---
 
-Un panneau ajouté à Home Assistant s’y connecte de deux façons. L’une affiche un tableau de bord à l’écran. L’autre intègre le matériel du panneau sous forme d’entités.
+<a id="choose-the-dashboard"></a>
 
-## Le tableau de bord à l’écran
+## Choisir le tableau de bord
 
-Vous choisissez le tableau de bord dans l’assistant de configuration du panneau lors de son ajout. Pour le changer ensuite, sélectionnez **Visiter** sur la page de l’appareil du panneau dans Home Assistant pour ouvrir sa page d’état, puis choisissez-en un autre. Le panneau charge lui-même ce tableau de bord. Lorsque le [filtrage des entités est activé](/fr/manage/performance/), il apprend quelles entités le tableau de bord utilise et ne demande que celles-ci à Home Assistant. La page consacrée au [moteur de rendu intégré](/fr/manage/built-in-renderer/) détaille le chargement du tableau de bord et le comportement du panneau si celui-ci ne se charge pas.
+Pour changer le tableau de bord choisi lors de la configuration :
 
-## Le matériel du panneau dans Home Assistant
+1. Dans Home Assistant, ouvrez **Paramètres → Appareils et services → Panel Assistant** et sélectionnez l’appareil correspondant au panneau.
+2. Sélectionnez **Visiter**.
+3. Ouvrez l’onglet **Configurer**.
+4. Choisissez un autre tableau de bord sous **Tableau de bord d’accueil**.
 
-L’écran, les LED, les boutons, les capteurs et les relais de votre modèle apparaissent dans Home Assistant comme des entités de l’appareil correspondant au panneau, afin qu’un bouton physique puisse déclencher une automatisation et qu’une LED puisse afficher l’état de n’importe quel élément. Les entités disponibles dépendent du profil matériel du modèle ; les [pages consacrées au matériel](/fr/hardware/) indiquent ce que chaque panneau expose.
+Si le tableau de bord ne se charge pas, consultez la section [Démarrage et récupération](/fr/manage/built-in-renderer/#startup-and-recovery). S’il est lent, consultez la page [Performances](/fr/manage/performance/). Pour changer le compte Home Assistant utilisé par le panneau, consultez la page [Compte du panneau](/fr/manage/panel-security/).
 
-## La page d’état du panneau
+<a id="use-the-panels-hardware"></a>
 
-Sélectionnez **Visiter** sur la page de l’appareil du panneau dans Home Assistant pour ouvrir sa page d’état. Chaque panneau sert cette page sur votre réseau local, sur le port **8888** par défaut (par exemple, `http://<panel>:8888/`). Vous y choisissez le tableau de bord, voyez ce que fait le panneau et lisez son rapport de diagnostic. Elle est conçue pour un réseau domestique de confiance : traitez donc l’accès à cette page de la même manière que l’accès au panneau lui-même. La [référence de l’API](/fr/reference/api/) et la [référence de sécurité](/fr/reference/security/) décrivent ses possibilités et son modèle de confiance.
+## Utiliser le matériel du panneau
+
+L’écran, les LED, les boutons, les capteurs et les relais dont votre modèle est équipé apparaissent comme des entités de l’appareil correspondant au panneau. Vous pouvez les utiliser dans vos automatisations. Les [pages consacrées au matériel](/fr/hardware/) indiquent les équipements de chaque panneau.
+
+<a id="open-the-status-page"></a>
+
+## Ouvrir la page d’état
+
+**Visiter** ouvre la page d’état dans la barre latérale de Panel Assistant. Vous y voyez ce que fait le panneau, son rapport de diagnostic et l’onglet **Configurer**.
+
+Chaque panneau propose aussi cette page sur votre réseau local, par défaut à l’adresse `http://<panel>:8888/`. Remplacez `<panel>` par l’adresse du panneau indiquée dans la liste des appareils de votre routeur. Lorsque Home Assistant ne parvient pas à joindre le panneau, **Visiter** renvoie vers cette page locale.
+
+La page est conçue pour un [réseau domestique de confiance](/fr/reference/security/). Traitez l’accès à cette page de la même manière que l’accès au panneau lui-même.

@@ -1,11 +1,16 @@
 ---
 title: 'Instalează integrarea'
 description: 'Instalează Panel Assistant din Marketplace, inclus în Home Assistant 2026.11 sau mai nou, ori prin HACS pe versiunile anterioare compatibile.'
+sourceCommit: ddc350b75d2afec0254271654c0983d1ed5056ff
 ---
 
 import { LinkButton } from '@astrojs/starlight/components';
 
-Panel Assistant este o integrare personalizată. Ai nevoie de Home Assistant **2026.8.3 sau mai nou**. Pe **2026.11 sau mai nou**, folosește [Marketplace](https://www.home-assistant.io/integrations/marketplace/), inclus în Home Assistant. De la **2026.8.3 până la 2026.10**, folosește [HACS](https://hacs.xyz/).
+Ai nevoie de Home Assistant **2026.8.3 sau mai nou**. Verifică versiunea în **Setări**, **Despre**. Pe **2026.11 sau mai nou**, folosește [Marketplace](https://www.home-assistant.io/integrations/marketplace/), inclus în Home Assistant. De la **2026.8.3 până la 2026.10**, folosește [HACS](https://hacs.xyz/).
+
+<a id="home-assistant-202611-or-newer-marketplace"></a>
+
+## Home Assistant 2026.11 sau mai nou: Marketplace
 
 <LinkButton
   href="https://my.home-assistant.io/redirect/marketplace_repository/?owner=panel-assistant&repository=ha-integration&category=integration"
@@ -14,39 +19,72 @@ Panel Assistant este o integrare personalizată. Ai nevoie de Home Assistant **2
   Deschide în Marketplace
 </LinkButton>
 
-Butonul deschide pagina de descărcare a Panel Assistant în Marketplace. Mai trebuie să instalezi integrarea și apoi să adaugi Panel Assistant.
-
-## Home Assistant 2026.11 sau mai nou (Marketplace)
-
-1. Autentifică-te ca administrator și deschide **Configurare** → **Marketplace**. Acceptă avertismentul când apare și conectează-ți contul GitHub dacă ți se cere în Marketplace.
-2. Caută **Panel Assistant** și deschide-l sau folosește butonul de mai sus.
+1. Autentifică-te ca administrator. Folosește butonul de mai sus sau caută **Panel Assistant** în **Setări**, **Marketplace**.
+2. Dacă ți se cere, acceptă avertismentul din Marketplace și conectează-ți contul GitHub.
 3. Alege **Instalează**, verifică versiunea și confirmă apăsând pe **Instalează**.
-4. Urmează indicațiile de configurare care apar după instalare. Dacă Marketplace îți cere să repornești Home Assistant, fă întâi acest lucru. Poți deschide și **Configurare** → **Dispozitive și servicii** → **Adaugă integrare**, apoi să alegi **Panel Assistant**.
+4. Repornește Home Assistant dacă ți se cere.
+5. Urmează indicațiile de configurare sau deschide **Setări**, **Dispozitive și servicii**, **Adaugă integrare** și alege **Panel Assistant**.
 
-Dacă ai folosit HACS înainte de a trece la Home Assistant 2026.11, în Marketplace se păstrează depozitele instalate și cele personalizate. Pentru această trecere nu trebuie să elimini și să reinstalezi Panel Assistant.
+Dacă ai instalat integrarea prin HACS înainte de a trece la 2026.11, Marketplace o păstrează. Nu trebuie să o reinstalezi.
 
-## Home Assistant de la 2026.8.3 până la 2026.10 (HACS)
+<a id="home-assistant-202683-through-202610-hacs"></a>
+
+## Home Assistant de la 2026.8.3 până la 2026.10: HACS
 
 1. Instalează [HACS](https://hacs.xyz/docs/use/) dacă nu îl ai deja.
-2. În HACS, caută **Panel Assistant** și deschide-l.
-3. Descarcă **Panel Assistant**, apoi repornește Home Assistant.
-4. Accesează **Configurare** → **Dispozitive și servicii** → **Adaugă integrare** și alege **Panel Assistant**.
+2. În HACS, caută și descarcă **Panel Assistant**.
+3. Repornește Home Assistant.
+4. Deschide **Setări**, **Dispozitive și servicii**, **Adaugă integrare** și alege **Panel Assistant**.
+
+<a id="add-your-panel"></a>
+
+## Adaugă panoul
+
+Urmează pașii indicați pentru a [adăuga panoul](/ro/start/getting-started/#3-add-the-panel). Dacă aplicația rulează deja pe panou, acesta se conectează fără reinstalarea aplicației.
+
+<a id="updates"></a>
 
 ## Actualizări
 
-Implicit, sunt oferite versiunile stabile. Pe Home Assistant 2026.11 sau mai nou, actualizările integrării apar în **Configurare** → **Actualizări**. Instalează actualizarea, apoi repornește Home Assistant pentru a o încărca, urmând indicația de repornire din **Remedieri**. Pe versiunile anterioare compatibile, descarcă actualizarea în HACS și repornește Home Assistant când ți se cere. Actualizarea acestei integrări este separată de [actualizarea aplicației de pe panou](/ro/manage/updates-and-recovery/). Home Assistant afișează un scurt rezumat al fiecărei actualizări. În [notele de versiune](/ro/release-notes/) găsești lista completă a modificărilor.
+- **2026.11 sau mai nou:** instalează actualizarea din **Setări**, **Sistem**, **Actualizări**. Apoi repornește Home Assistant din mesajul afișat în **Setări**, **Sistem**, **Remedieri**.
+- **De la 2026.8.3 până la 2026.10:** descarcă actualizarea în HACS și repornește Home Assistant când ți se cere.
 
-## Ce include integrarea
+Consultă [notele de versiune](/ro/release-notes/). [Aplicația de pe panou se actualizează separat](/ro/manage/updates-and-recovery/).
 
-- **Programul de instalare.** Adaugi un panou urmând pașii indicați în Home Assistant. Programul verifică panoul, instalează aplicația pe acesta prin rețea sau [prin USB](/ro/install/install-over-usb/), o pornește și abia apoi creează dispozitivul. Dacă aplicația rulează deja pe panou, programul preia panoul fără să o reinstaleze.
-- **Câte un dispozitiv pentru fiecare panou.** Fiecare panou apare în Dispozitive și servicii, cu un senzor de stare și date de diagnostic pe care le poți descărca. Datele sensibile sunt mascate, ca să le poți partaja când ceri ajutor.
-- **Toate panourile într-un singur loc.** Administratorii pot alege un panou din bara laterală Panel Assistant și îi pot folosi interfața web în Home Assistant. Prima opțiune din selector, afișată separat de panouri, este **Toate panourile**. Aceasta se afișează când deschizi bara laterală.
-- **Setări și jurnale pentru fiecare panou.** În Panel Assistant 1.1, sub **Toate panourile**, două file se aplică tuturor panourilor în același timp, inclusiv celor adăugate ulterior.
-  - În **Setări** găsești cardul **Jurnalele panourilor**, cu o singură destinație pentru jurnalele tuturor panourilor (Dezactivat, jurnalul Home Assistant, Syslog prin UDP sau TCP ori HTTP), nivelul jurnalului aplicației (implicit Avertisment) și nivelul jurnalului de sistem (implicit Dezactivat). Pentru Syslog, introdu gazda și portul. Pentru HTTP, introdu adresa URL. Dacă adresa URL include un port, se folosește acel port. În caz contrar, se folosește cel din câmpul **Port**. Poți copia înregistrările și în jurnalul Home Assistant. Când destinația este setată la **Dezactivat**, fila **Jurnale** afișează înregistrările în timp real doar cât timp este deschisă. O destinație salvată pe panou de o versiune anterioară a aplicației rămâne disponibilă ca opțiune până când configurezi o destinație.
-  - În **Jurnale** vezi înregistrările primite de la fiecare panou conectat, de la cele mai recente la cele mai vechi, cu numele panoului, ora, sursa (Aplicație, Sistem sau Consola browserului), nivelul și eticheta. Poți filtra după panou, sursă și nivel minim. Lista se actualizează în timp real. Fila păstrează doar în memorie până la 500 de înregistrări pentru fiecare panou de la pornirea Home Assistant. O destinație configurată își poate salva propria copie.
+<a id="see-all-your-panels"></a>
 
-  Aceste file înlocuiesc opțiunea **Jurnalele panourilor (toate panourile)** din fereastra Configurare a fiecărui panou.
+## Vezi toate panourile
+
+Fiecare panou are o pagină de dispozitiv în **Setări**, **Dispozitive și servicii**. Acolo găsești un senzor de stare și poți descărca datele de diagnostic. Datele sensibile sunt mascate, ca să le poți partaja când ceri ajutor.
+
+Administratorii pot deschide **Panel Assistant** din bara laterală. Alege un panou pentru a-i accesa interfața web sau rămâi la **Toate panourile**.
+
+<a id="panel-logs"></a>
+
+### Jurnalele panourilor
+
+În Panel Assistant 1.1, în **Toate panourile** găsești filele **Jurnale** și **Setări**. [Fila **Jurnale**](/ro/manage/troubleshooting/#see-the-panels-live-log) păstrează până la 500 de linii pentru fiecare panou. La repornirea Home Assistant, acestea se șterg.
+
+Pentru a salva jurnalele tuturor panourilor, inclusiv ale celor adăugate ulterior, deschide fila **Setări** și caută cardul **Jurnalele panourilor**.
+
+- **Destinație:** Dezactivat, jurnalul Home Assistant, Syslog prin UDP sau TCP ori HTTP. Când alegi Dezactivat, fila **Jurnale** afișează liniile în timp real doar cât timp este deschisă.
+- **Syslog** necesită o gazdă și un port. **HTTP** necesită o adresă URL. Dacă aceasta include un port, el are prioritate față de cel din câmpul **Port**. Poți copia liniile și în jurnalul Home Assistant.
+- **Nivelurile jurnalelor:** implicit, nivelul jurnalului aplicației este Avertisment, iar cel al jurnalului de sistem este Dezactivat.
+
+<a id="reload-the-dashboard"></a>
+
+## Reîncarcă tabloul de bord
+
+Pe pagina dispozitivului corespunzător panoului din Home Assistant, alege **Reîncarcă tabloul de bord** pentru a reîmprospăta tabloul de bord încorporat.
+
+<a id="when-home-assistant-restarts"></a>
+
+## Când repornește Home Assistant
+
+Un card de pe panou estimează când va fi din nou disponibil Home Assistant. La prima repornire nu există nicio estimare. Dacă repornirea durează mai mult decât de obicei, un semn plus indică timpul suplimentar.
+
+<a id="help-and-feedback"></a>
 
 ## Ajutor și sugestii
 
-Panel Assistant este nou și evoluează rapid. Actualizezi un panou deja instalat din entitatea sa de actualizare din Home Assistant, așa cum este descris în [Actualizări și recuperare](/ro/manage/updates-and-recovery/). Poți trimite observații în secțiunea [Issues](https://github.com/panel-assistant/ha-integration/issues) și pe [Discord](https://panel-assistant.io/go/discord).
+[Raportează o problemă](https://github.com/panel-assistant/ha-integration/issues) sau cere ajutor pe [Discord](https://panel-assistant.io/go/discord).

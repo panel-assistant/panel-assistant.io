@@ -1,19 +1,34 @@
 ---
 title: Conectar un panel
 description: Cómo mostrar el panel de control en la pantalla y cómo aparece el hardware del panel en Home Assistant.
-sourceCommit: 1969c9acf0faa42c05410c5b96af34f9e6b10eb4
+sourceCommit: ddc350b75d2afec0254271654c0983d1ed5056ff
 ---
 
-Un panel añadido a Home Assistant se conecta de dos formas. Una muestra un panel de control en la pantalla. La otra incorpora el hardware del propio panel como entidades.
+<a id="choose-the-dashboard"></a>
 
-## El panel de control en la pantalla
+## Elegir el panel de control
 
-Eliges el panel de control en el asistente de configuración al añadir el panel. Para cambiarlo más adelante, selecciona **Visitar** en la página del dispositivo del panel en Home Assistant para abrir su página de estado y elige otro. El propio panel carga ese panel de control. Con el [filtrado de entidades activado](/es/manage/performance/), aprende qué entidades utiliza y solicita a Home Assistant únicamente esas entidades. La página sobre el [renderizador integrado](/es/manage/built-in-renderer/) explica cómo se carga y qué hace el panel si la carga falla.
+Para cambiar el panel de control que elegiste durante la configuración:
 
-## El hardware del panel en Home Assistant
+1. En Home Assistant, abre **Ajustes → Dispositivos y servicios → Panel Assistant** y elige el dispositivo del panel.
+2. Selecciona **Visitar**.
+3. Abre la pestaña **Configurar**.
+4. Elige otro panel de control en **Panel de control de inicio**.
 
-La pantalla, los LED, los botones, los sensores y los relés de tu modelo aparecen en Home Assistant como entidades del dispositivo del panel, de modo que un botón físico puede activar una automatización y un LED puede mostrar cualquier estado. Las entidades disponibles dependen del perfil de hardware del modelo; las [páginas de hardware](/es/hardware/) indican qué expone cada panel.
+Si el panel de control no se carga, consulta [Inicio y recuperación](/es/manage/built-in-renderer/#startup-and-recovery). Si va lento, consulta la página sobre [rendimiento](/es/manage/performance/). Para cambiar la cuenta de Home Assistant que usa el panel, consulta [Cuenta del panel](/es/manage/panel-security/).
 
-## La página de estado del panel
+<a id="use-the-panels-hardware"></a>
 
-Selecciona **Visitar** en la página del dispositivo del panel en Home Assistant para abrir su página de estado. Cada panel sirve esta página en tu red local, en el puerto **8888** de forma predeterminada (por ejemplo, `http://<panel>:8888/`). Allí eliges el panel de control, ves qué está haciendo el panel y lees su informe de diagnóstico. Está diseñada para una red doméstica de confianza, así que trata el acceso a ella igual que el acceso al propio panel. La [referencia de la API](/es/reference/api/) y la [referencia de seguridad](/es/reference/security/) explican sus funciones y su modelo de confianza.
+## Usar el hardware del panel
+
+La pantalla, los LED, los botones, los sensores y los relés de tu modelo aparecen como entidades del dispositivo del panel. Puedes usarlos en automatizaciones. Las [páginas de hardware](/es/hardware/) indican qué incluye cada panel.
+
+<a id="open-the-status-page"></a>
+
+## Abrir la página de estado
+
+**Visitar** abre la página de estado en la barra lateral de Panel Assistant. Allí puedes ver qué está haciendo el panel, su informe de diagnóstico y la pestaña **Configurar**.
+
+Cada panel también sirve esta página en tu red local, de forma predeterminada en `http://<panel>:8888/`. Sustituye `<panel>` por la dirección del panel que aparece en la lista de dispositivos de tu router. Cuando Home Assistant no puede comunicarse con el panel, **Visitar** te lleva a esta página local.
+
+La página está diseñada para una [red doméstica de confianza](/es/reference/security/). Trata el acceso a ella igual que el acceso al propio panel.

@@ -1,18 +1,34 @@
 ---
 title: Koble til et panel
 description: Vis dashbordet på panelet og se hvordan panelets egen maskinvare vises i Home Assistant.
+sourceCommit: ddc350b75d2afec0254271654c0983d1ed5056ff
 ---
 
-Et panel du har lagt til, kobler seg til Home Assistant på to måter. Den ene viser dashbordet på skjermen. Den andre gjør panelets egen maskinvare tilgjengelig som entiteter.
+<a id="choose-the-dashboard"></a>
 
-## Dashbordet på skjermen
+## Velg dashbord
 
-Du velger dashbord i panelets oppsettsveiviser når du legger til panelet. Hvis du vil bytte senere, velger du **Besøk** (Visit) på panelets enhetsside i Home Assistant for å åpne statussiden og velge et annet dashbord. Panelet laster dashbordet selv. Når [entitetsfilteret er aktivert](/nb/manage/performance/), lærer panelet hvilke entiteter dashbordet bruker, og ber bare Home Assistant om disse. Se [den innebygde dashbordvisningen](/nb/manage/built-in-renderer/) for hvordan panelet laster dashbordet og hva det gjør hvis innlastingen mislykkes.
+Slik bytter du dashbordet du valgte under oppsettet:
 
-## Maskinvaren til panelet i Home Assistant
+1. Åpne **Innstillinger → Enheter og tjenester → Panel Assistant** i Home Assistant og velg panelets enhet.
+2. Velg **Besøk**.
+3. Åpne fanen **Konfigurer**.
+4. Velg et annet dashbord under **Hoveddashbord**.
 
-Skjermen, LED-lysene, knappene, sensorene og releene som finnes på modellen din, vises som entiteter på panelets enhet i Home Assistant. Da kan en fysisk knapp utløse en automasjon, og et LED-lys kan vise tilstanden du velger. Hvilke entiteter du får, avhenger av modellens maskinvareprofil. [Maskinvaresidene](/nb/hardware/) viser hva hvert panel gjør tilgjengelig.
+Hvis dashbordet ikke lastes inn, se [Oppstart og gjenoppretting](/nb/manage/built-in-renderer/#startup-and-recovery). Hvis det er tregt, se [ytelse](/nb/manage/performance/). Hvis du vil bytte Home Assistant-kontoen panelet bruker, se [Panelkonto](/nb/manage/panel-security/).
 
-## Statussiden til panelet
+<a id="use-the-panels-hardware"></a>
 
-Velg **Besøk** (Visit) på panelets enhetsside i Home Assistant for å åpne statussiden. Hvert panel leverer denne siden på lokalnettet, som standard på port **8888** (for eksempel `http://<panel>:8888/`). Her velger du dashbord, ser hva panelet gjør og leser diagnoserapporten. Siden er laget for et hjemmenettverk du stoler på, så behandle tilgangen til den som tilgangen til selve panelet. [API-referansen](/nb/reference/api/) og [sikkerhetsreferansen](/nb/reference/security/) beskriver funksjonene og tillitsmodellen.
+## Bruk panelets maskinvare
+
+Skjermen, LED-lysene, knappene, sensorene og releene som finnes på modellen din, vises som entiteter på panelets enhet. Du kan bruke dem i automasjoner. [Maskinvaresidene](/nb/hardware/) viser hvilken maskinvare hvert panel har.
+
+<a id="open-the-status-page"></a>
+
+## Åpne statussiden
+
+**Besøk** åpner statussiden i sidepanelet til Panel Assistant. Der ser du hva panelet gjør, diagnoserapporten og fanen **Konfigurer**.
+
+Hvert panel gjør også denne siden tilgjengelig på lokalnettet, som standard på `http://<panel>:8888/`. Erstatt `<panel>` med panelets adresse fra enhetslisten på ruteren. Når Home Assistant ikke får kontakt med panelet, lenker **Besøk** til denne lokale siden i stedet.
+
+Siden er laget for et [hjemmenettverk du stoler på](/nb/reference/security/). Behandle tilgang til siden som tilgang til selve panelet.

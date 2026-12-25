@@ -1,18 +1,34 @@
 ---
 title: Forbind et panel
 description: Sådan får du dit betjeningspanel vist på panelet, og sådan vises panelets egen hardware i Home Assistant.
+sourceCommit: ddc350b75d2afec0254271654c0983d1ed5056ff
 ---
 
-Et panel, som er tilføjet til Home Assistant, forbinder sig på to måder. Den ene viser et betjeningspanel på skærmen. Den anden gør panelets egen hardware tilgængelig som entiteter.
+<a id="choose-the-dashboard"></a>
 
-## Betjeningspanelet på skærmen
+## Vælg betjeningspanel
 
-Du vælger betjeningspanelet i panelets opsætningsguide, når du tilføjer panelet. Hvis du vil ændre det senere, skal du åbne panelets enhedsside i Home Assistant og vælge **Besøg**. Det åbner panelets statusside, hvor du kan vælge et andet betjeningspanel. Panelet indlæser selv det valgte betjeningspanel. Når [entitetsfilteret er slået til](/da/manage/performance/), lærer det, hvilke entiteter betjeningspanelet bruger, og beder kun Home Assistant om dem. På siden [Indbygget visningsmotor](/da/manage/built-in-renderer/) kan du læse, hvordan betjeningspanelet indlæses, og hvad panelet gør, hvis det ikke kan indlæses.
+Sådan ændrer du det betjeningspanel, du valgte under opsætningen:
 
-## Panelets hardware i Home Assistant
+1. Åbn **Indstillinger → Enheder og tjenester → Panel Assistant** i Home Assistant, og vælg panelets enhed.
+2. Vælg **Besøg**.
+3. Åbn fanen **Konfigurer**.
+4. Vælg et andet betjeningspanel under **Startbetjeningspanel**.
 
-Skærm, LED’er, knapper, sensorer og relæer på din model vises i Home Assistant som entiteter på panelets enhed. En fysisk knap kan dermed udløse en automatisering, og en LED kan vise en vilkårlig tilstand. Hvilke entiteter du får, afhænger af modellens hardwareprofil. [Hardwaresiderne](/da/hardware/) viser, hvad hvert panel gør tilgængeligt.
+Hvis betjeningspanelet ikke indlæses, kan du se [Opstart og gendannelse](/da/manage/built-in-renderer/#startup-and-recovery). Hvis det er langsomt, kan du se [Ydeevne](/da/manage/performance/). Hvis du vil ændre den Home Assistant-konto, panelet bruger, kan du se [Panelkonto](/da/manage/panel-security/).
 
-## Panelets statusside
+<a id="use-the-panels-hardware"></a>
 
-Vælg **Besøg** på panelets enhedsside i Home Assistant for at åbne panelets statusside. Hvert panel stiller siden til rådighed på dit lokale netværk, som standard på port **8888** (f.eks. `http://<panel>:8888/`). Her kan du vælge betjeningspanel, se hvad panelet laver og læse diagnoserapporten. Siden er beregnet til et hjemmenetværk, du har tillid til. Giv derfor adgang til den på samme vilkår som adgang til selve panelet. [API-opslagsværket](/da/reference/api/) og [sikkerhedsdokumentationen](/da/reference/security/) beskriver funktionerne og sikkerhedsmodellen.
+## Brug panelets hardware
+
+Skærm, LED’er, knapper, sensorer og relæer på din model vises som entiteter på panelets enhed. Du kan bruge dem i automatiseringer. [Hardwaresiderne](/da/hardware/) viser, hvilken hardware hvert panel har.
+
+<a id="open-the-status-page"></a>
+
+## Åbn statussiden
+
+**Besøg** åbner statussiden i sidepanelet i Panel Assistant. Her kan du se, hvad panelet laver, læse diagnoserapporten og finde fanen **Konfigurer**.
+
+Hvert panel stiller også siden til rådighed på dit lokale netværk, som standard på `http://<panel>:8888/`. Erstat `<panel>` med panelets adresse fra routerens enhedsliste. Når Home Assistant ikke kan få forbindelse til panelet, linker **Besøg** i stedet til denne lokale side.
+
+Siden er beregnet til et [hjemmenetværk, du har tillid til](/da/reference/security/). Betragt adgang til siden som adgang til selve panelet.

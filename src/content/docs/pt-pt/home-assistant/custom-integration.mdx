@@ -1,11 +1,16 @@
 ---
 title: Instalar a integração
 description: Instale o Panel Assistant pelo Marketplace integrado no Home Assistant 2026.11 ou posterior ou pelo HACS nas versões anteriores suportadas.
+sourceCommit: ddc350b75d2afec0254271654c0983d1ed5056ff
 ---
 
 import { LinkButton } from '@astrojs/starlight/components';
 
-O Panel Assistant é uma integração personalizada. Precisa do Home Assistant **2026.8.3 ou posterior**. Na versão **2026.11 ou posterior**, use o [Marketplace](https://www.home-assistant.io/integrations/marketplace/) integrado. Da versão **2026.8.3 à 2026.10**, use o [HACS](https://hacs.xyz/).
+Precisa do Home Assistant **2026.8.3 ou posterior**. Verifique a sua versão em **Configuração**, **Sobre**. Na versão **2026.11 ou posterior**, use o [Marketplace](https://www.home-assistant.io/integrations/marketplace/) integrado. Da versão **2026.8.3 à 2026.10**, use o [HACS](https://hacs.xyz/).
+
+<a id="home-assistant-202611-or-newer-marketplace"></a>
+
+## Home Assistant 2026.11 ou posterior: Marketplace
 
 <LinkButton
   href="https://my.home-assistant.io/redirect/marketplace_repository/?owner=panel-assistant&repository=ha-integration&category=integration"
@@ -14,39 +19,72 @@ O Panel Assistant é uma integração personalizada. Precisa do Home Assistant *
   Abrir no Marketplace
 </LinkButton>
 
-Este botão abre a página de transferência do Panel Assistant no Marketplace. Ainda terá de instalar a integração e, a seguir, adicionar o Panel Assistant.
-
-## Home Assistant 2026.11 ou posterior: Marketplace
-
-1. Inicie sessão como administrador e abra **Configuração** → **Marketplace**. Aceite o aviso quando aparecer e associe a sua conta do GitHub se o Marketplace o pedir.
-2. Procure **Panel Assistant** e abra-o ou use o botão acima.
+1. Inicie sessão como administrador. Use o botão acima ou procure **Panel Assistant** em **Configuração**, **Marketplace**.
+2. Se lhe for pedido, aceite o aviso do Marketplace e associe a sua conta do GitHub.
 3. Escolha **Instalar**, verifique a versão e confirme em **Instalar**.
-4. Após a instalação, siga o pedido de configuração. Se o Marketplace pedir para reiniciar o Home Assistant, reinicie-o primeiro. Também pode abrir **Configuração** → **Dispositivos e serviços** → **Adicionar integração** e escolher **Panel Assistant**.
+4. Reinicie o Home Assistant se lhe for pedido.
+5. Siga as instruções de configuração ou abra **Configuração**, **Dispositivos e serviços**, **Adicionar integração** e escolha **Panel Assistant**.
 
-Se já usava o HACS antes de atualizar o Home Assistant para a versão 2026.11, o Marketplace mantém os repositórios instalados e os repositórios personalizados. Essa mudança não exige que remova e volte a instalar o Panel Assistant.
+Se instalou a integração pelo HACS antes de atualizar para a versão 2026.11, o Marketplace mantém-na. Não precisa de a reinstalar.
+
+<a id="home-assistant-202683-through-202610-hacs"></a>
 
 ## Home Assistant 2026.8.3 a 2026.10: HACS
 
 1. Instale o [HACS](https://hacs.xyz/docs/use/) se ainda não o tiver.
-2. No HACS, procure **Panel Assistant** e abra-o.
-3. Descarregue o **Panel Assistant** e reinicie o Home Assistant.
-4. Abra **Configuração** → **Dispositivos e serviços** → **Adicionar integração** e escolha **Panel Assistant**.
+2. No HACS, procure e descarregue o **Panel Assistant**.
+3. Reinicie o Home Assistant.
+4. Abra **Configuração**, **Dispositivos e serviços**, **Adicionar integração** e escolha **Panel Assistant**.
+
+<a id="add-your-panel"></a>
+
+## Adicionar o seu painel
+
+Siga os passos indicados para [adicionar o painel](/pt-pt/start/getting-started/#3-add-the-panel). Se o painel já estiver a executar a aplicação, a ligação é feita sem a reinstalar.
+
+<a id="updates"></a>
 
 ## Atualizações
 
-Por defeito, são apresentadas versões estáveis. No Home Assistant 2026.11 ou posterior, as atualizações da integração aparecem em **Configuração** → **Atualizações**. Instale a atualização e depois reinicie o Home Assistant para a carregar, seguindo a Reparação que pede o reinício. Nas versões anteriores suportadas, descarregue a atualização no HACS e reinicie o Home Assistant quando lhe for pedido. Atualizar esta integração é um processo independente da [atualização da aplicação do painel](/pt-pt/manage/updates-and-recovery/). O Home Assistant mostra um breve resumo de cada atualização. As [notas de versão](/pt-pt/release-notes/) incluem todas as alterações.
+- **2026.11 ou posterior:** instale a atualização em **Configuração**, **Sistema**, **Atualizações**. Depois, reinicie o Home Assistant a partir da mensagem em **Configuração**, **Sistema**, **Reparações**.
+- **2026.8.3 a 2026.10:** descarregue a atualização no HACS e reinicie o Home Assistant quando lhe for pedido.
 
-## O que a integração inclui
+Consulte as [notas de versão](/pt-pt/release-notes/). A [aplicação do painel é atualizada separadamente](/pt-pt/manage/updates-and-recovery/).
 
-- **O instalador.** Para adicionar um painel, siga o processo guiado no Home Assistant. O instalador verifica o painel, instala a aplicação pela rede ou [por USB](/pt-pt/install/install-over-usb/), inicia-a e só então cria o dispositivo. Se o painel já estiver a executar a aplicação, adota-o sem a reinstalar.
-- **Um dispositivo por painel.** Cada painel aparece em Dispositivos e serviços com um sensor de estado e diagnósticos que pode descarregar. Os dados sensíveis são ocultados para poder partilhar os diagnósticos quando pedir ajuda.
-- **Todos os painéis no mesmo sítio.** Os administradores podem escolher um painel na página do Panel Assistant na barra lateral e usar a interface Web do painel no Home Assistant. A opção **Todos os painéis** (All panels) aparece em primeiro lugar no seletor, separada dos painéis individuais, e é apresentada assim que se abre essa página.
-- **Definições e registos de todos os painéis.** No Panel Assistant 1.1, em **Todos os painéis** (All panels), dois separadores abrangem todos os painéis de uma vez, incluindo os que adicionar mais tarde:
-  - **Definições** (Settings) inclui o cartão **Registos dos painéis** (Panel logs). Nele escolhe um destino comum para os registos de todos os painéis (Desativado, registo do Home Assistant, Syslog por UDP ou TCP, ou HTTP), o nível de registo da aplicação (por defeito, Aviso) e o nível de registo do sistema (por defeito, Desativado). Para Syslog, indique o anfitrião e a porta. Para HTTP, indique o URL. Se o URL incluir uma porta, é usada essa porta. Caso contrário, é usada a do campo **Porta**. Também pode copiar as linhas para o registo do Home Assistant. Quando o destino está definido como **Desativado**, o separador **Registos** só mostra as linhas em direto enquanto está aberto. Se uma versão anterior da aplicação tiver guardado um destino num painel, esse destino aparece como opção até definir um.
-  - **Registos** (Logs) mostra as linhas recebidas de todos os painéis ligados, das mais recentes para as mais antigas, com o nome do painel, a hora, a origem (Aplicação, Sistema ou Consola do navegador), o nível e a etiqueta. A lista é atualizada em tempo real e pode filtrá-la por painel, origem e nível mínimo. O separador mantém as linhas apenas em memória, até 500 por painel desde o arranque do Home Assistant. Um destino configurado pode guardar uma cópia própria.
+<a id="see-all-your-panels"></a>
 
-  Estes separadores substituem a opção **Registos dos painéis (todos os painéis)** (Panel logs (all panels)) na janela **Configurar** (Configure) de cada painel.
+## Ver todos os seus painéis
+
+Cada painel tem uma página de dispositivo em **Configuração**, **Dispositivos e serviços**. Nessa página, encontra um sensor de estado e pode descarregar os diagnósticos. Os dados sensíveis são ocultados para poder partilhar os diagnósticos quando pedir ajuda.
+
+Os administradores podem abrir o **Panel Assistant** na barra lateral. Escolha um painel para aceder à respetiva interface Web ou mantenha-se em **Todos os painéis**.
+
+<a id="panel-logs"></a>
+
+### Registos dos painéis
+
+No Panel Assistant 1.1, **Todos os painéis** inclui os separadores **Registos** e **Definições**. [O separador **Registos**](/pt-pt/manage/troubleshooting/#see-the-panels-live-log) guarda até 500 linhas por painel. Ao reiniciar o Home Assistant, estas linhas são apagadas.
+
+Para guardar os registos de todos os painéis, incluindo os que adicionar mais tarde, abra o separador **Definições** e procure o cartão **Registos dos painéis**.
+
+- **Destino:** Desativado, registo do Home Assistant, Syslog por UDP ou TCP, ou HTTP. Quando o destino está definido como Desativado, o separador **Registos** só mostra as linhas em direto enquanto está aberto.
+- **Syslog** requer um anfitrião e uma porta. **HTTP** requer um URL. Se o URL incluir uma porta, esta tem prioridade sobre a do campo **Porta**. Também pode copiar as linhas para o registo do Home Assistant.
+- **Níveis de registo:** por defeito, o nível de registo da aplicação é Aviso e o do sistema é Desativado.
+
+<a id="reload-the-dashboard"></a>
+
+## Recarregar o painel de controlo
+
+Na página do dispositivo do painel no Home Assistant, escolha **Recarregar painel de controlo** para atualizar o painel de controlo integrado.
+
+<a id="when-home-assistant-restarts"></a>
+
+## Quando o Home Assistant reinicia
+
+Um cartão no painel indica quando se prevê que o Home Assistant volte a estar disponível. No primeiro reinício, não há estimativa. Se o reinício demorar mais do que o habitual, um sinal de mais indica o tempo adicional.
+
+<a id="help-and-feedback"></a>
 
 ## Ajuda e comentários
 
-O Panel Assistant é um projeto recente e está a evoluir depressa. Para atualizar um painel já instalado, use a respetiva entidade de atualização no Home Assistant, como indicado em [Atualizações e recuperação](/pt-pt/manage/updates-and-recovery/). Pode enviar comentários através da [lista de problemas e pedidos](https://github.com/panel-assistant/ha-integration/issues) ou no [Discord](https://panel-assistant.io/go/discord).
+[Comunique um problema](https://github.com/panel-assistant/ha-integration/issues) ou peça ajuda no [Discord](https://panel-assistant.io/go/discord).

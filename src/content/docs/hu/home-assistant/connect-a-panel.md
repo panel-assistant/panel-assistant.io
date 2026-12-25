@@ -1,18 +1,34 @@
 ---
 title: Panel csatlakoztatása
-description: Az irányítópult megjelenítése a panelen és a panel saját hardverének megjelenése a Home Assistant felületén.
+description: Hogyan jelenítheti meg az irányítópultot a panelen, és hogyan jelenik meg a panel saját hardvere a Home Assistant felületén.
+sourceCommit: ddc350b75d2afec0254271654c0983d1ed5056ff
 ---
 
-A Home Assistant rendszeréhez hozzáadott panel kétféleképpen kapcsolódik hozzá. Az egyik kapcsolat az irányítópultot jeleníti meg a kijelzőn. A másik a panel saját hardverét teszi elérhetővé entitásként.
+<a id="choose-the-dashboard"></a>
 
-## Az irányítópult a kijelzőn
+## Az irányítópult kiválasztása
 
-A panel hozzáadásakor az irányítópultot a panel saját beállítási varázslójában választhatja ki. Ha később módosítaná, a Home Assistant felületén a panel eszközoldalán válassza az **Eszköz kezelőfelülete** (**Visit**) lehetőséget. A megnyíló állapotoldalon válasszon másik irányítópultot. Az irányítópultot a panel tölti be. A [bekapcsolt entitásszűréssel](/hu/manage/performance/) megtanulja, mely entitásokat használja az irányítópult, és csak ezeket kéri a Home Assistant rendszerétől. A [beépített megjelenítő](/hu/manage/built-in-renderer/) oldala ismerteti a betöltést és a panel viselkedését, ha a betöltés nem sikerül.
+Ha módosítani szeretné a beállításkor kiválasztott irányítópultot:
 
-## A panel hardvere a Home Assistant felületén
+1. A Home Assistant felületén nyissa meg a **Beállítások → Eszközök és szolgáltatások → Panel Assistant** menüpontot, és válassza ki a panel eszközét.
+2. Válassza a **Megnyitás** lehetőséget.
+3. Nyissa meg a **Beállítások** lapot.
+4. A **Kezdő irányítópult** alatt válasszon másik irányítópultot.
 
-A modell kijelzője, LED-jei, gombjai, érzékelői és reléi a panel eszközének entitásaiként jelennek meg a Home Assistant felületén. Így egy fizikai gombbal automatizálást indíthat, vagy egy LED-del tetszőleges állapotot jeleníthet meg. Az entitások köre a modell hardverprofiljától függ. A [hardveroldalak](/hu/hardware/) felsorolják, melyik panel mit tesz elérhetővé.
+Ha az irányítópult nem töltődik be, lásd az [Indítás és helyreállítás](/hu/manage/built-in-renderer/#startup-and-recovery) című részt. Ha lassú, lásd a [teljesítményről szóló oldalt](/hu/manage/performance/). A panel által használt Home Assistant-fiók módosításához lásd [A panel fiókja](/hu/manage/panel-security/) című oldalt.
 
-## A panel állapotoldala
+<a id="use-the-panels-hardware"></a>
 
-A panel állapotoldalát a Home Assistant eszközoldalán az **Eszköz kezelőfelülete** (**Visit**) lehetőséggel érheti el. A panelek ezt az oldalt a helyi hálózaton, alapértelmezés szerint a **8888**-as porton szolgálják ki, például a `http://<panel>:8888/` címen. Itt választhat irányítópultot, követheti a panel tevékenységét, és elolvashatja a diagnosztikai jelentését. Az állapotoldal megbízható otthoni hálózatra készült. A hozzáférést ugyanúgy kezelje, mint magához a panelhez. Az [API-referencia](/hu/reference/api/) és a [biztonsági referencia](/hu/reference/security/) ismerteti a lehetőségeket és a bizalmi modellt.
+## A panel hardverének használata
+
+A modell kijelzője, LED-jei, gombjai, érzékelői és reléi a panel eszközének entitásaiként jelennek meg. Ezeket automatizálásokban is használhatja. A [hardveroldalak](/hu/hardware/) felsorolják, melyik panel milyen hardverrel rendelkezik.
+
+<a id="open-the-status-page"></a>
+
+## Az állapotoldal megnyitása
+
+A **Megnyitás** lehetőség a Panel Assistant oldalsávjában nyitja meg az állapotoldalt. Itt láthatja, mit csinál éppen a panel, elolvashatja a diagnosztikai jelentését, és elérheti a **Beállítások** lapot.
+
+Minden panel a helyi hálózaton is elérhetővé teszi ezt az oldalt, alapértelmezés szerint a `http://<panel>:8888/` címen. A `<panel>` helyére írja be a panel címét, amelyet az útválasztó eszközlistájában talál. Ha a Home Assistant nem éri el a panelt, a **Megnyitás** hivatkozás erre a helyi oldalra mutat.
+
+Az oldal [megbízható otthoni hálózatra](/hu/reference/security/) készült. Az oldalhoz való hozzáférést ugyanúgy kezelje, mint a panelhez való hozzáférést.

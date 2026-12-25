@@ -1,52 +1,90 @@
 ---
 title: Installa l'integrazione
-description: Installa Panel Assistant tramite Marketplace integrato in Home Assistant 2026.11 o successivo, oppure HACS sulle versioni precedenti supportate.
-sourceCommit: 45ad784a56e8c07917f0c76636d2b389a610b982
+description: Installa Panel Assistant tramite il Marketplace integrato in Home Assistant 2026.11 o successivo oppure tramite HACS sulle versioni precedenti supportate.
+sourceCommit: ddc350b75d2afec0254271654c0983d1ed5056ff
 ---
 
 import { LinkButton } from '@astrojs/starlight/components';
 
-Panel Assistant è un’integrazione personalizzata. È necessario Home Assistant **2026.8.3 o successivo**. Con **2026.11 o successivo**, usa [Marketplace](https://www.home-assistant.io/integrations/marketplace/) integrato. Da **2026.8.3 a 2026.10**, usa [HACS](https://hacs.xyz/).
+È necessario Home Assistant **2026.8.3 o successivo**. Controlla la tua versione in **Impostazioni**, **Informazioni**. Con **2026.11 o successivo**, usa il [Marketplace](https://www.home-assistant.io/integrations/marketplace/) integrato. Da **2026.8.3 a 2026.10**, usa [HACS](https://hacs.xyz/).
+
+<a id="home-assistant-202611-or-newer-marketplace"></a>
+
+## Home Assistant 2026.11 o successivo: Marketplace
 
 <LinkButton
   href="https://my.home-assistant.io/redirect/marketplace_repository/?owner=panel-assistant&repository=ha-integration&category=integration"
   icon="external"
 >
-  Apri in Marketplace
+  Apri nel Marketplace
 </LinkButton>
 
-Questo pulsante apre Panel Assistant in Marketplace. Ti porta alla pagina di download, da cui devi ancora installare l’integrazione e poi aggiungere Panel Assistant.
-
-## Home Assistant 2026.11 o successivo: Marketplace
-
-1. Accedi come amministratore e apri **Impostazioni**, **Marketplace**. Accetta l’avviso quando richiesto. Collega il tuo account GitHub se Marketplace lo richiede.
-2. Cerca **Panel Assistant** e apri la sua scheda oppure usa il pulsante qui sopra.
+1. Accedi come amministratore. Usa il pulsante qui sopra oppure cerca **Panel Assistant** in **Impostazioni**, **Marketplace**.
+2. Se richiesto, accetta l’avviso del Marketplace e collega il tuo account GitHub.
 3. Scegli **Installa**, controlla la versione e conferma con **Installa**.
-4. Segui le istruzioni di configurazione dopo l’installazione. Se Marketplace richiede un riavvio di Home Assistant, eseguilo prima. Puoi anche aprire **Impostazioni**, **Dispositivi e servizi**, **Aggiungi integrazione** e scegliere **Panel Assistant**.
+4. Riavvia Home Assistant se richiesto.
+5. Segui le istruzioni di configurazione oppure apri **Impostazioni**, **Dispositivi e servizi**, **Aggiungi integrazione** e scegli **Panel Assistant**.
 
-Se usavi HACS prima di aggiornare Home Assistant alla 2026.11, Marketplace conserva i repository installati e personalizzati. Per questo cambiamento non devi rimuovere e reinstallare Panel Assistant.
+Se hai installato l’integrazione tramite HACS prima di passare alla versione 2026.11, il Marketplace la conserva. Non devi reinstallarla.
+
+<a id="home-assistant-202683-through-202610-hacs"></a>
 
 ## Home Assistant da 2026.8.3 a 2026.10: HACS
 
-1. Installa [HACS](https://hacs.xyz/docs/use/) se non lo hai già.
-2. In HACS, cerca **Panel Assistant** e apri la sua scheda.
-3. Scarica **Panel Assistant**, poi riavvia Home Assistant.
-4. Vai in **Impostazioni**, **Dispositivi e servizi**, **Aggiungi integrazione** e scegli **Panel Assistant**.
+1. Installa [HACS](https://hacs.xyz/docs/use/) se necessario.
+2. In HACS, cerca e scarica **Panel Assistant**.
+3. Riavvia Home Assistant.
+4. Apri **Impostazioni**, **Dispositivi e servizi**, **Aggiungi integrazione** e scegli **Panel Assistant**.
 
-<a id="updates-and-pre-releases"></a>
+<a id="add-your-panel"></a>
+
+## Aggiungi il tuo pannello
+
+Segui la procedura guidata per [aggiungere il pannello](/it/start/getting-started/#3-add-the-panel). Se l’app è già in esecuzione sul pannello, questo viene collegato senza dover reinstallare l’app.
+
 <a id="updates"></a>
 
 ## Aggiornamenti
 
-Per impostazione predefinita vengono proposte le versioni stabili. Su Home Assistant 2026.11 o successivo, gli aggiornamenti dell’integrazione compaiono in **Impostazioni**, **Aggiornamenti**. Installa l’aggiornamento, poi riavvia Home Assistant per caricarlo, seguendo la Riparazione di riavvio. Sulle versioni precedenti supportate, scarica l’aggiornamento in HACS e riavvia Home Assistant quando richiesto. L’aggiornamento di questa integrazione è separato dall’[aggiornamento dell’app del pannello](/it/manage/updates-and-recovery/). Home Assistant mostra un breve riepilogo di ogni aggiornamento; le [note di rilascio](/it/release-notes/) contengono l’elenco completo delle modifiche.
+- **2026.11 o successivo:** installa l’aggiornamento in **Impostazioni**, **Sistema**, **Aggiornamenti**. Poi riavvia Home Assistant dal messaggio in **Impostazioni**, **Sistema**, **Riparazioni**.
+- **Da 2026.8.3 a 2026.10:** scarica l’aggiornamento in HACS e riavvia Home Assistant quando richiesto.
 
-## Cosa ottieni
+Consulta le [note di rilascio](/it/release-notes/). L’[app del pannello si aggiorna separatamente](/it/manage/updates-and-recovery/).
 
-- **Il programma di installazione.** L'aggiunta di un pannello è una procedura guidata in Home Assistant. Controlla il pannello, installa l'app tramite la rete o [tramite USB](/it/install/install-over-usb/), la avvia e solo allora crea il dispositivo. Un pannello che esegue già l'app viene adottato invece di essere reinstallato.
-- **Un dispositivo per pannello.** Ogni pannello appare sotto Dispositivi e servizi con un sensore di stato e dati diagnostici scaricabili, oscurati per poterli condividere quando chiedi aiuto.
-- **Tutti i pannelli in un unico posto.** Gli amministratori possono scegliere un pannello dalla barra laterale Panel Assistant e usare la sua interfaccia web all'interno di Home Assistant. Il selettore inizia con **Tutti i pannelli**, primo e separato dai pannelli; aprendo la barra laterale viene mostrata questa voce.
-- **Impostazioni e registri per tutti i pannelli.** In Panel Assistant 1.1, in **Tutti i pannelli** una barra come nelle pagine del pannello contiene le schede **Impostazioni** e **Registri**. **Impostazioni** contiene il riquadro **Registri dei pannelli**, con una destinazione per tutti i pannelli, anche quelli aggiunti in seguito: Disattivato, Registro di Home Assistant, Syslog (UDP), Syslog (TCP) o HTTP. Per Syslog, inserisci l’host e la porta. Per HTTP, inserisci l’URL. Se l’URL contiene una porta, viene usata quella. Altrimenti viene usata quella del campo **Porta**. Se scegli un collettore, puoi anche copiare le righe nel registro di Home Assistant. Puoi impostare il livello dei registri dell’app (Avviso per impostazione predefinita) e del sistema (Disattivato per impostazione predefinita). Se la destinazione è impostata su Disattivato, la scheda **Registri** mostra le righe in tempo reale solo finché resta aperta. Finché non imposti una destinazione, quella salvata su un pannello da una versione precedente dell’app viene proposta come scelta. **Registri** mostra le righe ricevute da tutti i pannelli connessi, le più recenti prima, con nome del pannello, ora, origine (App, Sistema o Console del browser), livello e tag. Filtra per pannello, origine e livello minimo; l’elenco si aggiorna in diretta. La scheda conserva le righe solo in memoria, fino a 500 per pannello dall’avvio di Home Assistant. Una destinazione configurata può salvarne una propria copia. Questa impostazione si chiamava **Registri dei pannelli (tutti i pannelli)** nella finestra Configura di ogni pannello sulla pagina dell’integrazione; quella voce è stata rimossa.
+<a id="see-all-your-panels"></a>
 
-## Aiuto e riscontri
+## Visualizza tutti i tuoi pannelli
 
-Panel Assistant è nuovo e si evolve rapidamente. Un pannello già installato si aggiorna dalla sua entità di aggiornamento in Home Assistant, come descritto in [Aggiornamenti e ripristino](/it/manage/updates-and-recovery/). Il tuo riscontro è benvenuto nelle [segnalazioni](https://github.com/panel-assistant/ha-integration/issues) e su [Discord](https://panel-assistant.io/go/discord).
+Ogni pannello ha una pagina del dispositivo in **Impostazioni**, **Dispositivi e servizi**. La pagina contiene un sensore di stato e dati diagnostici scaricabili, con le informazioni sensibili oscurate per poterli condividere quando chiedi aiuto.
+
+Gli amministratori possono aprire **Panel Assistant** nella barra laterale. Scegli un pannello per aprire la sua interfaccia web oppure resta su **Tutti i pannelli**.
+
+<a id="panel-logs"></a>
+
+### Registri dei pannelli
+
+In Panel Assistant 1.1, **Tutti i pannelli** contiene le schede **Registri** e **Impostazioni**. [La scheda **Registri**](/it/manage/troubleshooting/#see-the-panels-live-log) conserva fino a 500 righe per pannello. Il riavvio di Home Assistant le cancella.
+
+Per salvare i registri di tutti i pannelli, anche quelli aggiunti in seguito, apri la scheda **Impostazioni** e cerca il riquadro **Registri dei pannelli**.
+
+- **Destinazione:** Disattivato, Registro di Home Assistant, Syslog tramite UDP o TCP oppure HTTP. Se scegli Disattivato, la scheda **Registri** mostra le righe in tempo reale solo finché resta aperta.
+- **Syslog** richiede un host e una porta. **HTTP** richiede un URL. Se l’URL contiene una porta, questa ha la precedenza sul campo **Porta**. Puoi anche copiare le righe nel registro di Home Assistant.
+- **Livelli dei registri:** il livello predefinito è Avviso per il registro dell’app e Disattivato per quello di sistema.
+
+<a id="reload-the-dashboard"></a>
+
+## Ricarica la plancia
+
+Nella pagina del dispositivo del pannello in Home Assistant, scegli **Ricarica plancia** per aggiornare la plancia integrata.
+
+<a id="when-home-assistant-restarts"></a>
+
+## Quando Home Assistant si riavvia
+
+Un riquadro sul pannello mostra una stima del tempo necessario perché Home Assistant torni disponibile. Al primo riavvio non c’è alcuna stima. Se un riavvio richiede più tempo del solito, un segno più indica il tempo aggiuntivo.
+
+<a id="help-and-feedback"></a>
+
+## Aiuto e feedback
+
+[Segnala un problema](https://github.com/panel-assistant/ha-integration/issues) oppure chiedi aiuto su [Discord](https://panel-assistant.io/go/discord).

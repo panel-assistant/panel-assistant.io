@@ -1,18 +1,34 @@
 ---
 title: Ligar um painel
 description: Apresente o painel de controlo no ecrã e veja como o hardware do painel aparece no Home Assistant.
+sourceCommit: ddc350b75d2afec0254271654c0983d1ed5056ff
 ---
 
-Depois de adicionar o painel ao Home Assistant, os dois comunicam de duas formas. Uma apresenta o painel de controlo no ecrã. A outra disponibiliza o hardware do painel como entidades.
+<a id="choose-the-dashboard"></a>
 
-## O painel de controlo no ecrã
+## Escolher o painel de controlo
 
-Escolha o painel de controlo no assistente de configuração enquanto adiciona o painel. Para mudar mais tarde, selecione **Visitar** (Visit) na página do dispositivo no Home Assistant. Abre-se a página de estado, onde pode escolher outro painel de controlo. O próprio painel carrega esse painel de controlo. Com o [filtro de entidades ativo](/pt-pt/manage/performance/), aprende a identificar as entidades usadas pelo painel de controlo e só pede essas entidades ao Home Assistant. A página sobre o [motor de apresentação integrado](/pt-pt/manage/built-in-renderer/) explica como é carregado o painel de controlo e o que o painel faz se o carregamento falhar.
+Para mudar o painel de controlo que escolheu durante a configuração:
 
-## O hardware do painel no Home Assistant
+1. No Home Assistant, abra **Definições → Dispositivos e serviços → Panel Assistant** e escolha o dispositivo do painel.
+2. Selecione **Visitar**.
+3. Abra o separador **Configurar**.
+4. Escolha outro painel de controlo em **Painel de controlo inicial**.
 
-O ecrã, os LED, os botões, os sensores e os relés do seu modelo aparecem no Home Assistant como entidades do dispositivo do painel. Assim, um botão físico pode acionar uma automação e um LED pode indicar qualquer estado. As entidades disponíveis dependem do perfil de hardware do modelo. As [páginas de hardware](/pt-pt/hardware/) indicam o que cada painel disponibiliza.
+Se o painel de controlo não carregar, consulte [Arranque e recuperação](/pt-pt/manage/built-in-renderer/#startup-and-recovery). Se estiver lento, consulte a página sobre o [desempenho](/pt-pt/manage/performance/). Para mudar a conta do Home Assistant que o painel utiliza, consulte [Conta do painel](/pt-pt/manage/panel-security/).
 
-## A página de estado do painel
+<a id="use-the-panels-hardware"></a>
 
-Selecione **Visitar** (Visit) na página do dispositivo no Home Assistant para abrir a página de estado. Cada painel aloja esta página na rede local, na porta **8888** por defeito, por exemplo em `http://<panel>:8888/`. Nesta página pode escolher o painel de controlo, acompanhar o que o painel está a fazer e ler o relatório de diagnóstico. A página foi concebida para uma rede doméstica de confiança. Trate o acesso à página da mesma forma que o acesso ao próprio painel. As referências da [API](/pt-pt/reference/api/) e da [segurança](/pt-pt/reference/security/) descrevem o que a página disponibiliza e o modelo de confiança.
+## Utilizar o hardware do painel
+
+O ecrã, os LED, os botões, os sensores e os relés do seu modelo aparecem como entidades do dispositivo do painel. Pode utilizar estas entidades em automações. As [páginas de hardware](/pt-pt/hardware/) indicam o que cada painel disponibiliza.
+
+<a id="open-the-status-page"></a>
+
+## Abrir a página de estado
+
+**Visitar** abre a página de estado na barra lateral do Panel Assistant. Esta página mostra o que o painel está a fazer, o relatório de diagnóstico e o separador **Configurar**.
+
+Cada painel também aloja esta página na rede local, por predefinição em `http://<panel>:8888/`. Substitua `<panel>` pelo endereço do painel que consta da lista de dispositivos do router. Quando o Home Assistant não consegue comunicar com o painel, **Visitar** passa a abrir esta página local.
+
+A página foi concebida para uma [rede doméstica de confiança](/pt-pt/reference/security/). Trate o acesso à página da mesma forma que o acesso ao próprio painel.

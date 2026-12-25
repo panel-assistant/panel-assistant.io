@@ -1,18 +1,34 @@
 ---
 title: 'Conectează un panou'
 description: 'Cum afișezi tabloul tău de bord pe panou și cum apar componentele panoului în Home Assistant.'
+sourceCommit: ddc350b75d2afec0254271654c0983d1ed5056ff
 ---
 
-După ce adaugi un panou în Home Assistant, acesta se conectează în două moduri. Prin primul afișează un tablou de bord pe ecran. Prin al doilea își pune la dispoziție componentele ca entități.
+<a id="choose-the-dashboard"></a>
 
-## Tabloul de bord de pe ecran
+## Alege tabloul de bord
 
-Alegi tabloul de bord din asistentul panoului când îl adaugi. Ca să schimbi alegerea mai târziu, selectează **Vizitează** pe pagina dispozitivului din Home Assistant. Acolo se deschide pagina de stare a panoului, unde poți alege alt tablou. Panoul încarcă singur tabloul ales. Dacă [filtrarea entităților este activată](/ro/manage/performance/), panoul află ce entități folosește tabloul și îi cere instanței Home Assistant doar pe acelea. Pagina despre [rendererul integrat](/ro/manage/built-in-renderer/) explică modul de încărcare și ce face panoul dacă tabloul de bord nu se încarcă.
+Ca să schimbi tabloul de bord ales în timpul configurării:
 
-## Componentele panoului în Home Assistant
+1. În Home Assistant, deschide **Setări → Dispozitive și servicii → Panel Assistant** și alege dispozitivul panoului.
+2. Selectează **Vizitează**.
+3. Deschide fila **Configurează**.
+4. Alege alt tablou de bord la **Tablou de bord principal**.
 
-Ecranul, LED-urile, butoanele, senzorii și releele modelului tău apar ca entități pe dispozitivul panoului din Home Assistant. Astfel, un buton fizic poate declanșa o automatizare, iar un LED poate indica orice stare. Entitățile disponibile depind de profilul hardware al modelului. [Paginile hardware](/ro/hardware/) descriu ce pune la dispoziție fiecare panou.
+Dacă tabloul de bord nu se încarcă, consultă [Pornire și recuperare](/ro/manage/built-in-renderer/#startup-and-recovery). Dacă funcționează lent, consultă pagina despre [performanță](/ro/manage/performance/). Ca să schimbi contul Home Assistant folosit de panou, consultă [Contul panoului](/ro/manage/panel-security/).
 
-## Pagina de stare a panoului
+<a id="use-the-panels-hardware"></a>
 
-Alege **Vizitează** pe pagina dispozitivului din Home Assistant ca să deschizi pagina de stare a panoului. Fiecare panou oferă această pagină în rețeaua locală, implicit pe portul **8888** (de exemplu `http://<panel>:8888/`). Aici alegi tabloul de bord, vezi ce face panoul și citești raportul de diagnosticare. Pagina este concepută pentru o rețea de acasă de încredere. Tratează accesul la pagină la fel ca accesul la panou. [Referința API](/ro/reference/api/) și [referința de securitate](/ro/reference/security/) descriu funcțiile disponibile și modelul de încredere.
+## Folosește componentele panoului
+
+Ecranul, LED-urile, butoanele, senzorii și releele modelului tău apar ca entități pe dispozitivul panoului. Le poți folosi în automatizări. [Paginile hardware](/ro/hardware/) descriu ce pune la dispoziție fiecare panou.
+
+<a id="open-the-status-page"></a>
+
+## Deschide pagina de stare
+
+**Vizitează** deschide pagina de stare în bara laterală Panel Assistant. Aici vezi ce face panoul, raportul de diagnosticare și fila **Configurează**.
+
+Fiecare panou oferă această pagină și în rețeaua locală, implicit la `http://<panel>:8888/`. Înlocuiește `<panel>` cu adresa panoului din lista de dispozitive a routerului. Când Home Assistant nu poate comunica cu panoul, **Vizitează** te duce la această pagină locală.
+
+Pagina este concepută pentru o [rețea de acasă de încredere](/ro/reference/security/). Tratează accesul la pagină la fel ca accesul la panou.
