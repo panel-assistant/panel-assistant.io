@@ -54,7 +54,7 @@ Panel Assistant 會保留原有的網路偵錯設定，也不會撤銷已安裝�
 你無法從 eWeLink 主畫面進入 Android 設定，因此恢復偵錯的難易度取決於韌體版本。
 
 - **韌體 4.0.0 或更新版本：** Sonoff 在面板選單中加入 F-Droid，可從該選單開啟透過 F-Droid 安裝的應用程式。移除 ha-paneld 前，請先從 F-Droid 安裝一個應用程式啟動器。這類應用程式會列出面板上的其他應用程式。開啟啟動器，確認可以從中開啟 Android 設定，以便日後重新開啟偵錯。如果無法開啟，請先試用其他啟動器，再移除 ha-paneld。
-- **韌體低於 4.0.0：** 面板沒有應用程式商店，也無法從面板進入 Android 設定。如果面板已連結至 eWeLink 帳號，可以從 eWeLink 手機應用程式重新開啟偵錯。在面板的裝置設定中連點 _Device ID_，直到出現 _Developer mode_，再從該處開啟 ADB。事後再將面板連結至帳號可能無法成功，曾有一台面板的配對碼一直呈灰色，停在等待狀態。如果沒有已連結的帳號，只能透過 USB 連接電腦並以復原模式啟動，詳見[取得 adb 和 root 權限](/zh-hant/hardware/panels/sonoff/#gaining-adb-and-root-access)。如果面板已連結至 eWeLink，請先在 eWeLink 將韌體更新至 4.0.0 或更新版本，再移除 ha-paneld。
+- **韌體低於 4.0.0：** 面板沒有應用程式商店，也無法從面板進入 Android 設定。如果面板已連結至 eWeLink 帳號，可以從 eWeLink 手機應用程式重新開啟偵錯。在面板的裝置設定中連點 _Device ID_，直到出現 _Developer mode_，再從該處開啟 ADB。事後再將面板連結至帳號可能無法成功，曾有一台面板的配對碼一直呈灰色，停在等待狀態。如果沒有已連結的帳號，或是始終未出現 _Developer mode_，就只能透過 USB 連接電腦並以復原模式啟動面板。**這會清除面板上的應用程式和設定**，並重新安裝面板復原分割區中的韌體，通常是面板出廠時的舊版本。詳見[取得 adb 和 root 權限](/zh-hant/hardware/panels/sonoff/#gaining-adb-and-root-access)。如果面板已連結至 eWeLink，請先在 eWeLink 將韌體更新至 4.0.0 或更新版本，再移除 ha-paneld。
 
 請以 eWeLink 應用程式和 Panel Assistant 顯示的韌體版本為準，例如 4.0.12。內部的 `ro.product.version` 是不同的值。請參閱[各韌體版本的特性](/zh-hant/hardware/panels/sonoff/#firmware-quirks-by-version)。
 
@@ -127,7 +127,7 @@ Panel Assistant 的部分設定檔與您保留的備份會留在 Home Assistant 
       verdict =
         major >= 4
           ? '此韌體的選單中有 F-Droid。移除 ha-paneld 前，請從中安裝一個應用程式啟動器，並確認能透過啟動器開啟 Android 設定。'
-          : '此韌體無法從面板進入 Android 設定。若要恢復偵錯，面板必須已連結至 eWeLink 帳號，才能使用 eWeLink 手機應用程式。否則須連接電腦並以復原模式啟動。如果已連結帳號，請先更新至 4.0.0 或更新版本。';
+          : '此韌體無法從面板進入 Android 設定。若要恢復偵錯，面板必須已連結至 eWeLink 帳號，才能使用 eWeLink 手機應用程式。否則須連接電腦並以復原模式啟動。以復原模式啟動會清除面板上的應用程式和設定。如果已連結帳號，請先更新至 4.0.0 或更新版本。';
     }
     document.getElementById('removal-this-panel-verdict').textContent = verdict;
     box.hidden = false;

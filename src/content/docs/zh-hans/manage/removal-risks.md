@@ -49,7 +49,7 @@ Panel Assistant 不会更改网络调试设置，也不会撤销已安装的浏�
 eWeLink 主屏幕没有进入 Android 设置的入口，因此重新开启调试的难度取决于固件版本。
 
 - **固件 4.0.0 及以后：** Sonoff 在面板菜单中加入了 F-Droid 入口，从中安装的应用可以从该菜单打开。移除 ha-paneld 之前，请从 F-Droid 安装一个应用启动器。这是一种列出面板上其他应用的应用。打开启动器，确认您能从中打开 Android 设置，以便日后重新开启调试。如果打不开，请先试用其他启动器，再移除 ha-paneld。
-- **低于 4.0.0 的固件：** 面板没有应用商店，也无法从面板进入 Android 设置。如果面板已关联 eWeLink 账号，可从 eWeLink 手机应用重新开启调试：在面板的设备设置中点按 _Device ID_，直到出现 _Developer mode_，然后在那里开启 ADB。以后再将面板关联到账号可能失败：有一块面板的配对码始终灰显，停留在等待状态。如果没有关联账号，剩下的方式是通过 USB 连接计算机并以恢复模式启动：参阅[获取 adb 和 root 访问权限](/zh-hans/hardware/panels/sonoff/#获取-adb-和-root-访问权限)。如果面板已关联 eWeLink，请在移除 ha-paneld 之前，在那里将其更新到 4.0.0 或更高版本。
+- **低于 4.0.0 的固件：** 面板没有应用商店，也无法从面板进入 Android 设置。如果面板已关联 eWeLink 账号，可从 eWeLink 手机应用重新开启调试：在面板的设备设置中点按 _Device ID_，直到出现 _Developer mode_，然后在那里开启 ADB。以后再将面板关联到账号可能失败：有一块面板的配对码始终灰显，停留在等待状态。如果没有关联账号，或者始终不显示 _Developer mode_，就只能通过 USB 连接计算机并以恢复模式启动面板。**这会清除面板上的应用和设置**，并重新安装面板恢复分区中的固件，通常是面板出厂时的旧版本。参阅[获取 adb 和 root 访问权限](/zh-hans/hardware/panels/sonoff/#获取-adb-和-root-访问权限)。如果面板已关联 eWeLink，请在移除 ha-paneld 之前，在那里将其更新到 4.0.0 或更高版本。
 
 应比较 eWeLink 应用和 Panel Assistant 显示的固件版本号（例如 4.0.12），而不是内部的 `ro.product.version`。参阅[各固件版本的特殊情况](/zh-hans/hardware/panels/sonoff/#各固件版本的特殊行为)。
 
@@ -118,7 +118,7 @@ Panel Assistant 的部分设置文件和您保留的备份会留在 Home Assista
       verdict =
         major >= 4
           ? '此固件的菜单中有 F-Droid。移除 ha-paneld 前，请从中安装一个应用启动器，并确认能通过该启动器打开 Android 设置。'
-          : '此固件无法从面板进入 Android 设置。重新开启调试需要使用 eWeLink 手机应用且面板已关联账号，或者连接计算机进行恢复启动。如果已关联，请先更新至 4.0.0 或更高版本。';
+          : '此固件无法从面板进入 Android 设置。重新开启调试需要使用 eWeLink 手机应用且面板已关联账号，或者连接计算机进行恢复启动。以恢复模式启动会清除面板上的应用和设置。如果已关联，请先更新至 4.0.0 或更高版本。';
     }
     document.getElementById('removal-this-panel-verdict').textContent = verdict;
     box.hidden = false;
