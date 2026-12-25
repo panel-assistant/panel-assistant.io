@@ -5,7 +5,9 @@ description: Install Panel Assistant through the built-in Marketplace on Home As
 
 import { LinkButton } from '@astrojs/starlight/components';
 
-Panel Assistant is a custom integration. You need Home Assistant **2026.8.3 or newer**. On **2026.11 or newer**, use the built-in [Marketplace](https://www.home-assistant.io/integrations/marketplace/). On **2026.8.3 through 2026.10**, use [HACS](https://hacs.xyz/).
+You need Home Assistant **2026.8.3 or newer**. On **2026.11 or newer**, use the built-in [Marketplace](https://www.home-assistant.io/integrations/marketplace/). On **2026.8.3 through 2026.10**, use [HACS](https://hacs.xyz/).
+
+## Home Assistant 2026.11 or newer: Marketplace
 
 <LinkButton
   href="https://my.home-assistant.io/redirect/marketplace_repository/?owner=panel-assistant&repository=ha-integration&category=integration"
@@ -14,53 +16,71 @@ Panel Assistant is a custom integration. You need Home Assistant **2026.8.3 or n
   Open in Marketplace
 </LinkButton>
 
-This button opens Panel Assistant in the Marketplace. It opens the download page; you still need to install the integration and add Panel Assistant afterwards.
-
-## Home Assistant 2026.11 or newer: Marketplace
-
-1. Sign in as an administrator and open **Settings**, **Marketplace**. Accept its warning when asked, and connect your GitHub account if Marketplace asks you to.
-2. Search for **Panel Assistant** and open it, or use the button above.
+1. Sign in as an administrator. Use the button above, or search for **Panel Assistant** in **Settings**, **Marketplace**.
+2. If asked, accept the Marketplace warning and connect your GitHub account.
 3. Choose **Install**, review the version, and confirm **Install**.
-4. Follow the setup prompt after installation. If Marketplace asks for a Home Assistant restart, complete it first. You can also open **Settings**, **Devices and services**, **Add integration**, and choose **Panel Assistant**.
+4. Restart Home Assistant if asked.
+5. Follow the setup prompt, or open **Settings**, **Devices and services**, **Add integration**, and choose **Panel Assistant**.
 
-If you used HACS before upgrading Home Assistant to 2026.11, Marketplace keeps your installed repositories and custom repositories. You do not need to remove and reinstall Panel Assistant for that change.
+If you installed through HACS before upgrading to 2026.11, Marketplace keeps it. You do not need to reinstall.
 
 ## Home Assistant 2026.8.3 through 2026.10: HACS
 
-1. Install [HACS](https://hacs.xyz/docs/use/) if you do not already have it.
-2. In HACS, search for **Panel Assistant** and open it.
-3. Download **Panel Assistant**, then restart Home Assistant.
-4. Go to **Settings**, **Devices and services**, **Add integration**, and choose **Panel Assistant**.
+1. Install [HACS](https://hacs.xyz/docs/use/) if needed.
+2. In HACS, find and download **Panel Assistant**.
+3. Restart Home Assistant.
+4. Open **Settings**, **Devices and services**, **Add integration**, and choose **Panel Assistant**.
+
+## Add your panel
+
+**The installer.** Follow the guided steps to [add the panel](/start/getting-started/#3-add-the-panel). A panel already running the app is adopted, not reinstalled.
 
 ## Updates
 
-Stable releases are offered by default. On Home Assistant 2026.11 or newer, integration updates appear under **Settings**, **Updates**. Install the update, then restart Home Assistant to load it, following the restart Repair. On supported older versions, download the update in HACS and restart Home Assistant when asked. Updating this integration is separate from [updating the panel app](/manage/updates-and-recovery/). Home Assistant shows a short summary of each update; the [release notes](/release-notes/) have the full list of changes.
+- **2026.11 or newer:** install the update under **Settings**, **Updates**. Then follow the restart Repair to load it.
+- **2026.8.3 through 2026.10:** download the update in HACS and restart Home Assistant when asked.
 
-## What you get
+See the [release notes](/release-notes/). The [panel app is updated separately](/manage/updates-and-recovery/).
 
-- **The installer.** Adding a panel is a guided flow inside Home Assistant. It checks the panel, installs the panel app over the network or [over USB](/install/install-over-usb/), starts it, and only then creates the device. A panel already running the app is adopted rather than reinstalled.
-- **A device per panel.** Each panel appears under Devices and services with a status sensor and downloadable diagnostics, redacted so they can be shared when you ask for help.
-- **All your panels in one place.** Administrators can choose a panel from the Panel Assistant sidebar and use its own web interface inside Home Assistant. The picker starts with **All panels**, listed first and apart from the panels, and opening the sidebar shows it.
-- **Settings and logs for every panel.** In Panel Assistant 1.1, **All panels** has six tabs: **Overview**, **Settings**, **Entity filter**, **Profiles**, **Backups** and **Logs**. Settings and Logs cover every panel at once, including panels added later:
-  - **Settings** holds the **Panel logs** card: one log destination for all panels (Off, Home Assistant log, Syslog over UDP or TCP, or HTTP), the app log level (default Warning) and the system log level (default Off). For Syslog, enter the host and port. For HTTP, enter the URL; a port written in the URL is used, otherwise the one in the Port field. You can also copy the lines to the Home Assistant log. While the destination is Off, the Logs tab shows live lines only while it is open. A destination saved on a panel by an older app version is offered as a choice until one is set.
-  - **Logs** shows the lines received from every connected panel, newest first, with the panel's name, time, source (App, System or Browser console), level and tag. Filter by panel, source and minimum level; the list updates live. The tab keeps lines in memory only, up to 500 a panel since Home Assistant started; a configured destination may save its own copy.
+## See all your panels
 
-  This replaces **Panel logs (all panels)** in each panel's Configure dialog.
+Each panel appears under **Devices and services** with a status sensor and redacted diagnostics to download.
+
+Administrators can open **Panel Assistant** in the sidebar. Choose a panel for its own web interface, or stay on **All panels**.
+
+### Panel logs
+
+In Panel Assistant 1.1, **All panels** has **Logs** and **Settings** tabs. [The **Logs** tab](/manage/troubleshooting/#see-the-panels-live-log) holds up to 500 lines a panel, in memory only.
+
+To send every panel's logs elsewhere, open the **Settings** tab and find the **Panel logs** card.
+
+- **Destination:** Off, Home Assistant log, Syslog over UDP or TCP, or HTTP. When Off, the **Logs** tab shows live lines only while open.
+- **Syslog** needs a host and port. **HTTP** needs a URL; a port in it overrides the **Port** field.
+- **Log levels:** the app log starts at Warning and the system log at Off.
 
 ## Reload the dashboard or restart the app
 
-On the panel's device page in Home Assistant, choose **Reload dashboard** to refresh the built-in dashboard.
+On the panel's device page, choose **Reload dashboard** to refresh the built-in dashboard.
 
-In Panel Assistant 1.1, if the page stays stuck, try **Restart dashboard app**. This button is disabled by default. Open the device's disabled entities, select **Restart dashboard app**, open its settings and enable it. Press the button to reopen the saved dashboard view. Android stays on and your settings stay in place.
+In Panel Assistant 1.1, if the page stays stuck, try **Restart dashboard app**. It is unavailable during app updates and needs:
 
-The button requires a configured built-in dashboard set as the default Home app on Android 10 through 14. The app needs permission to display over other apps, and the panel must have no secure screen lock. The button is unavailable during app updates.
+- Android 10 through 14.
+- A configured built-in dashboard, set as the default Home app.
+- Permission to display over other apps.
+- No secure screen lock.
+
+The button is disabled by default:
+
+1. Open the device's disabled entities and select **Restart dashboard app**.
+2. Enable it in its settings.
+3. Press it to reopen the saved dashboard view.
 
 ## When Home Assistant restarts
 
-In Panel Assistant 1.1, the restart card on the panel estimates how long it will take to use your dashboard again. On the first run, the card says the time has not been measured yet. After a measured restart, the card uses previous timings to count down. The countdown stops at **Reloading**. If the restart takes longer than usual, a plus sign shows how much time has passed beyond the estimate.
+In Panel Assistant 1.1, a card on the panel estimates when the dashboard will be usable. The first restart has no estimate. A plus sign means it is past the estimate.
 
-The dashboard can be ready before Home Assistant Core finishes starting. The panel looks for fresh, available states for the entities it can identify in the current view and checks that it can draw the page. If it cannot confirm readiness this way, it waits for Core to finish starting. **Still starting** lists integrations Home Assistant is still setting up, even when you can already use the dashboard.
+You may be able to use the dashboard while **Still starting** lists integrations.
 
 ## Help and feedback
 
-Panel Assistant is new and evolving quickly. A panel that is already installed is updated from its update entity in Home Assistant, as described in [Updates and recovery](/manage/updates-and-recovery/). Feedback is welcome in the [issues](https://github.com/panel-assistant/ha-integration/issues) and on [Discord](https://panel-assistant.io/go/discord).
+[Report a problem](https://github.com/panel-assistant/ha-integration/issues) or ask on [Discord](https://panel-assistant.io/go/discord).
