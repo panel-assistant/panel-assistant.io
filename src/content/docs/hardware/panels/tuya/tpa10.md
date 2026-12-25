@@ -182,13 +182,13 @@ Several live 720p camera cards can drop frames. Use lower-resolution streams or 
 
 No vendor firmware release notes were found for this panel. Except for `2.6.8-beta.33`, this table comes from owner reports.
 
-| Firmware | Root access and WebView |
-| --- | --- |
-| `2.6.8-beta.33` | Tested. `userdebug` build with shell `su`. |
-| `2.8.0beta9` | [One owner](https://github.com/seaky/nspanel_pro_tools_apk/discussions/205#discussioncomment-12430861) runs a rooted panel on it. [Another](https://github.com/seaky/nspanel_pro_tools_apk/discussions/205#discussioncomment-12431352) describes TPA10 `userdebug` firmware with `su` that blocks apps from using it. |
-| `2.9.604` | [The vendor update](https://github.com/seaky/nspanel_pro_tools_apk/issues/123#issuecomment-2773067222) removed `su`, disabled `adb root` and restored the older stock WebView. Magisk results are mixed: [root restored](https://github.com/seaky/nspanel_pro_tools_apk/issues/123#issuecomment-2899105346), [root lost on the second boot](https://github.com/seaky/nspanel_pro_tools_apk/issues/123#issuecomment-2899064250). |
-| `3.0.605` | [A TPA10-M3 owner](https://github.com/seaky/nspanel_pro_tools_apk/issues/123#issuecomment-3938109355) reports no `su`, rejected `adb disable-verity` and a WebView signature mismatch. |
-| Other `3.x` | [A TPA10-M2A owner](https://github.com/seaky/nspanel_pro_tools_apk/issues/123#issuecomment-3936701464) reports that the ADB password worked but gave no root. |
+| Firmware        | Root access and WebView                                                                                                                                                                                                                                                                                                                                                                                                         |
+| --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `2.6.8-beta.33` | Tested. `userdebug` build with shell `su`.                                                                                                                                                                                                                                                                                                                                                                                      |
+| `2.8.0beta9`    | [One owner](https://github.com/seaky/nspanel_pro_tools_apk/discussions/205#discussioncomment-12430861) runs a rooted panel on it. [Another](https://github.com/seaky/nspanel_pro_tools_apk/discussions/205#discussioncomment-12431352) describes TPA10 `userdebug` firmware with `su` that blocks apps from using it.                                                                                                           |
+| `2.9.604`       | [The vendor update](https://github.com/seaky/nspanel_pro_tools_apk/issues/123#issuecomment-2773067222) removed `su`, disabled `adb root` and restored the older stock WebView. Magisk results are mixed: [root restored](https://github.com/seaky/nspanel_pro_tools_apk/issues/123#issuecomment-2899105346), [root lost on the second boot](https://github.com/seaky/nspanel_pro_tools_apk/issues/123#issuecomment-2899064250). |
+| `3.0.605`       | [A TPA10-M3 owner](https://github.com/seaky/nspanel_pro_tools_apk/issues/123#issuecomment-3938109355) reports no `su`, rejected `adb disable-verity` and a WebView signature mismatch.                                                                                                                                                                                                                                          |
+| Other `3.x`     | [A TPA10-M2A owner](https://github.com/seaky/nspanel_pro_tools_apk/issues/123#issuecomment-3936701464) reports that the ADB password worked but gave no root.                                                                                                                                                                                                                                                                   |
 
 If you are on `2.8.x` and rely on root or a replacement WebView, [skip the vendor update](https://github.com/seaky/nspanel_pro_tools_apk/discussions/205#discussioncomment-12703540).
 
@@ -198,33 +198,33 @@ Before you change firmware, read the [TPA10 backup and recovery notes](/hardware
 
 The firmware must allow app installation and have a WebView that can show your dashboard. Newer builds may not offer every sensor or permission below.
 
-| Feature | Without root |
-| --- | --- |
-| Proximity and ambient light | Works |
-| Room temperature and humidity | Works from panel app 1.1 |
-| Screen brightness | Needs the **Modify system settings** permission |
-| Four side buttons and Back | Need Accessibility turned on |
-| Camera and microphones | Need Android permissions |
-| Turning the screen fully off | Dims only |
-| RGB LED and button backlight | Need the root helper |
-| Orange switch event (`KEYCODE_MUTE`) in Home Assistant | Needs the root helper |
+| Feature                                                | Without root                                    |
+| ------------------------------------------------------ | ----------------------------------------------- |
+| Proximity and ambient light                            | Works                                           |
+| Room temperature and humidity                          | Works from panel app 1.1                        |
+| Screen brightness                                      | Needs the **Modify system settings** permission |
+| Four side buttons and Back                             | Need Accessibility turned on                    |
+| Camera and microphones                                 | Need Android permissions                        |
+| Turning the screen fully off                           | Dims only                                       |
+| RGB LED and button backlight                           | Need the root helper                            |
+| Orange switch event (`KEYCODE_MUTE`) in Home Assistant | Needs the root helper                           |
 
 The root helper is [`hapaneld-helper`](https://github.com/panel-assistant/android/blob/main/helper/README.md), a small service that runs as root.
 
 ## Hardware
 
-| Part | Details |
-| --- | --- |
-| Processor | Rockchip **rk3566**, 32-bit apps (`armeabi-v7a`) |
-| Display | 10.1 in, **1920×1200** landscape, 56 Hz. Android density is **240 dpi**; 212 is recommended |
-| Audio | **Microphones** and **speaker**; works with the [voice assistant](/manage/voice-assistant/) at close range. Far-field pickup and listening over music are not verified |
-| Radios | Wi-Fi, Bluetooth and BLE. **No NFC, IR or cellular.** An owner reports [Zigbee on a MOES TPA10-M2E](https://github.com/seaky/nspanel_pro_tools_apk/issues/123#issuecomment-2691226695); Panel Assistant does not use it |
-| Wired network | Ethernet with PoE, through the vendor's `com.smartos.xinch.platform.ethernet` |
-| Proximity | Evisionics **VI5300** time-of-flight |
-| Temperature and humidity | **CHT8305** |
-| Ambient light | **CG5256** |
-| Camera | GalaxyCore **GC05A2 / GC5035**, 2592×1944, no flash or autofocus. H.264 hardware encoder, no hardware HEVC encoder |
-| Released | About August 2023 (est.), from the [FCC ID 2A789-TPA10 grant](https://fccid.io/2A789-TPA10) |
+| Part                     | Details                                                                                                                                                                                                                 |
+| ------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Processor                | Rockchip **rk3566**, 32-bit apps (`armeabi-v7a`)                                                                                                                                                                        |
+| Display                  | 10.1 in, **1920×1200** landscape, 56 Hz. Android density is **240 dpi**; 212 is recommended                                                                                                                             |
+| Audio                    | **Microphones** and **speaker**; works with the [voice assistant](/manage/voice-assistant/) at close range. Far-field pickup and listening over music are not verified                                                  |
+| Radios                   | Wi-Fi, Bluetooth and BLE. **No NFC, IR or cellular.** An owner reports [Zigbee on a MOES TPA10-M2E](https://github.com/seaky/nspanel_pro_tools_apk/issues/123#issuecomment-2691226695); Panel Assistant does not use it |
+| Wired network            | Ethernet with PoE, through the vendor's `com.smartos.xinch.platform.ethernet`                                                                                                                                           |
+| Proximity                | Evisionics **VI5300** time-of-flight                                                                                                                                                                                    |
+| Temperature and humidity | **CHT8305**                                                                                                                                                                                                             |
+| Ambient light            | **CG5256**                                                                                                                                                                                                              |
+| Camera                   | GalaxyCore **GC05A2 / GC5035**, 2592×1944, no flash or autofocus. H.264 hardware encoder, no hardware HEVC encoder                                                                                                      |
+| Released                 | About August 2023 (est.), from the [FCC ID 2A789-TPA10 grant](https://fccid.io/2A789-TPA10)                                                                                                                             |
 
 It is also sold as TPA10-M2 (M2A, M2E, M2U, M2X), Panel MAX and SmartOS Xinch.
 

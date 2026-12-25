@@ -39,7 +39,7 @@ From version 1.0, Panel Assistant sets the display and text size and switches of
 This hidden unlock worked on earlier firmware, including 2.5.4. An [owner reports that it no longer works on 2.8.4](https://github.com/RapierXbox/ShellyElevate/issues/125).
 
 1. Open **Settings → General → About Device**.
-2. Tap the **values** at the right of these two rows, in this order:
+2. Tap the **values** at the right of these two rows, in the order below. Keep a steady pace, because the screen returns to the home view after a few seconds without a tap.
 
    > **FW Version:**, **Hardware Revision:**, **FW Version:**, **FW Version:**, **Hardware Revision:**, **FW Version:**, **Hardware Revision:**, **Hardware Revision:**
 
@@ -47,8 +47,6 @@ This hidden unlock worked on earlier firmware, including 2.5.4. An [owner report
 
 3. If nothing opens, repeat the same sequence on the two **labels**, shown with dashed outlines.
 4. Turn on USB debugging in **Developer options**, now in Settings.
-
-The screen returns to the home view after a few seconds without a tap.
 
 If the unlock does not work, ask Shelly for the developer-mode procedure for your exact model and firmware. We know no way to turn on network ADB without a computer.
 
@@ -85,15 +83,15 @@ The community root method changes the boot partition, and we have no verified im
 
 We tested one X2i, which shipped with 2.5.4.
 
-| Firmware | What we found on that panel |
-| --- | --- |
-| 2.5.4 | No device owner or device administrator |
-| 2.7.4 | Shelly's launcher becomes the device owner and can no longer be disabled. Panel Assistant stayed the home screen and kept running |
-| 2.8.2 | An app update through Home Assistant kept the settings and home screen |
-| 2.8.3 | A new installation over the network completed. App updates through Home Assistant were not tested on this version |
-| 2.8.2 and 2.8.3 | Settings restore, brightness after a restart, and screen off worked. A restore skips boot-chime suppression and network ADB |
-| 2.8.4 and 2.8.5 | Partly tested; see the [family page](/hardware/panels/shelly/#current-firmware-and-compatibility) |
-| 2.8.5 security package | This separate download made adb ask for a key to be accepted on the screen |
+| Firmware               | What we found on that panel                                                                                                                               |
+| ---------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 2.5.4                  | No device owner or device administrator                                                                                                                   |
+| 2.7.4                  | Shelly's launcher becomes the device owner and can no longer be disabled. Panel Assistant stayed the home screen and kept running                         |
+| 2.8.2                  | An app update through Home Assistant kept the settings and home screen                                                                                    |
+| 2.8.3                  | A new installation over the network completed. App updates through Home Assistant were not tested on this version                                         |
+| 2.8.2 and 2.8.3        | Settings restore, brightness after a restart, and screen off (with no Shelly password set) worked. A restore skips boot-chime suppression and network ADB |
+| 2.8.4 and 2.8.5        | Partly tested; see the [family page](/hardware/panels/shelly/#current-firmware-and-compatibility)                                                         |
+| 2.8.5 security package | This separate download made adb ask for a key to be accepted on the screen                                                                                |
 
 On 2.8.2 and 2.8.3, we have not tested waking by a real finger, or measured the proximity and light sensors.
 
@@ -105,16 +103,16 @@ Save separate Panel Assistant and Shelly settings backups first. Neither is a co
 
 Firmware codename **Jenna**, on the **WallDisplayV2** update track. It can use Shelly's built-in AppStore.
 
-| | |
-| --- | --- |
-| SoC | RK3326-S per Shelly's specification; the chip reports the RK3326 family, four Cortex-A35 |
-| Display | **1440×720**, 6.9 in, 240 dpi |
-| Android | 11 (API 30), arm64-v8a, `user` build |
-| WebView | Chromium **131.0.6778.200** as shipped on 2.5.4, above Panel Assistant's minimum. Vendor only before 2.8.5. Firmware 2.8.5 added a selectable WebView, which has not been verified on this X2i. Chromium 131 no longer receives upstream Chromium security fixes |
-| Sensors | Proximity and ambient light (Sensortek STK3A5x); neither needs a permission |
-| Microphone | Built in; voice works close to the panel, but pickup across a room is weak |
-| Speaker | Built in |
-| Relay | Interchangeable base: 1 output as standard, optional 2-output base |
-| Released | Around 22 December 2025 in Europe (est.; [Notebookcheck](https://www.notebookcheck.net/Shelly-quietly-launches-new-Wall-Display-XL-smart-home-hub.1190942.0.html)) |
+|            |                                                                                                                                                                                                                                                                  |
+| ---------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| SoC        | RK3326-S per Shelly's specification; the chip reports the RK3326 family, four Cortex-A35                                                                                                                                                                         |
+| Display    | **1440×720**, 6.9 in, 240 dpi                                                                                                                                                                                                                                    |
+| Android    | 11 (API 30), arm64-v8a, `user` build                                                                                                                                                                                                                             |
+| WebView    | Chromium **131.0.6778.200** as shipped on 2.5.4, above Panel Assistant's minimum. Vendor only before 2.8.5. Firmware 2.8.5 added a selectable WebView, which has not been verified on this X2i. Chromium 131 no longer receives upstream Chromium security fixes |
+| Sensors    | Proximity and ambient light (Sensortek STK3A5x); neither needs a permission                                                                                                                                                                                      |
+| Microphone | Built in; voice works close to the panel, but pickup across a room is weak                                                                                                                                                                                       |
+| Speaker    | Built in                                                                                                                                                                                                                                                         |
+| Relay      | Interchangeable base: 1 output as standard, optional 2-output base                                                                                                                                                                                               |
+| Released   | Around 22 December 2025 in Europe (est.; [Notebookcheck](https://www.notebookcheck.net/Shelly-quietly-launches-new-Wall-Display-XL-smart-home-hub.1190942.0.html))                                                                                               |
 
 Source: [Shelly Wall Display X2i knowledge base](https://kb.shelly.cloud/knowledge-base/shelly-wall-display-x2i).

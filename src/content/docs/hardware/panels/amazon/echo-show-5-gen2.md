@@ -102,12 +102,12 @@ The other three models are untested on live hardware. Kids editions are not cove
 
 In Panel Assistant 1.1, the community profiles check `ro.product.system.device` and the LineageOS build identity. The earlier `cronos` draft for the 1.0 panel app has no LineageOS check.
 
-| Model | `ro.product.system.device` | Screen | LineageOS image analysed |
-| --- | --- | --- | --- |
-| Echo Show 5 (1st generation) | `checkers` | 5.5-inch 960×480 | `amazon-checkers-lineage-18.1-checkers-v0.9` |
-| Echo Show 5 (2nd generation) | `cronos` | 5.5-inch 960×480 | `amazon-cronos-lineage-18.1-cronos-v0.6` |
-| Echo Show 8 (1st generation) | `crown` | 8.0-inch 1280×800 | `amazon-crown-lineage-18.1-crown-v0.7` |
-| Echo Spot (1st generation) | `rook` | 2.5-inch 480×480 circular | `amazon-rook-lineage-18.1-rook-v0.3` |
+| Model                        | `ro.product.system.device` | Screen                    | LineageOS image analysed                     |
+| ---------------------------- | -------------------------- | ------------------------- | -------------------------------------------- |
+| Echo Show 5 (1st generation) | `checkers`                 | 5.5-inch 960×480          | `amazon-checkers-lineage-18.1-checkers-v0.9` |
+| Echo Show 5 (2nd generation) | `cronos`                   | 5.5-inch 960×480          | `amazon-cronos-lineage-18.1-cronos-v0.6`     |
+| Echo Show 8 (1st generation) | `crown`                    | 8.0-inch 1280×800         | `amazon-crown-lineage-18.1-crown-v0.7`       |
+| Echo Spot (1st generation)   | `rook`                     | 2.5-inch 480×480 circular | `amazon-rook-lineage-18.1-rook-v0.3`         |
 
 ## Hardware details
 

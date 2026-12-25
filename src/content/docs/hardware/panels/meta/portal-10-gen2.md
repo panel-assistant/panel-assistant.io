@@ -111,20 +111,20 @@ If the Portal appears on a computer as a Qualcomm USB device, the reset did not 
 
 Also sold as Meta Portal, Facebook Portal, Portal (2nd gen) and Portal 10". Android reports model `Portal`, device `omni`.
 
-|            |                                                                                   |
-| ---------- | --------------------------------------------------------------------------------- |
-| SoC        | Qualcomm **QCS605**, 8 cores                                                      |
-| RAM        | About **3 GB**                                                                    |
-| Storage    | 6.7 GB for apps and data, about 3.9 GB free after setup; no memory card slot      |
-| Display    | **1280×800** landscape, 10.1 in                                                   |
-| Android    | 10 (API 29), arm64-v8a                                                            |
-| Sensors    | Accelerometer and tilt; ambient light with colour. **No proximity sensor**        |
-| Camera     | **13 MP**. Apps are offered 1280×720                                              |
-| Audio      | Two microphones, one speaker                                                      |
-| Privacy    | Three-position slider: all on; camera covered; camera covered and microphones off |
-| Buttons    | Volume only. No power button                                                      |
-| Radios     | Wi-Fi, Bluetooth with Bluetooth Low Energy                                        |
-| Root       | None. No known bootloader unlock                                                  |
+|         |                                                                                   |
+| ------- | --------------------------------------------------------------------------------- |
+| SoC     | Qualcomm **QCS605**, 8 cores                                                      |
+| RAM     | About **3 GB**                                                                    |
+| Storage | 6.7 GB for apps and data, about 3.9 GB free after setup; no memory card slot      |
+| Display | **1280×800** landscape, 10.1 in                                                   |
+| Android | 10 (API 29), arm64-v8a                                                            |
+| Sensors | Accelerometer and tilt; ambient light with colour. **No proximity sensor**        |
+| Camera  | **13 MP**. Apps are offered 1280×720                                              |
+| Audio   | Two microphones, one speaker                                                      |
+| Privacy | Three-position slider: all on; camera covered; camera covered and microphones off |
+| Buttons | Volume only. No power button                                                      |
+| Radios  | Wi-Fi, Bluetooth with Bluetooth Low Energy                                        |
+| Root    | None. No known bootloader unlock                                                  |
 
 ## Firmware
 

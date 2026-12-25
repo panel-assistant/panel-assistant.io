@@ -35,14 +35,14 @@ If you get stuck, the 10" model's [factory reset](/hardware/panels/meta/portal-1
 
 ## Hardware
 
-|          | Portal+ (2nd gen)                                       |
-| -------- | ------------------------------------------------------- |
-| Screen   | 14 in, 2160×1440, landscape, tilting stand              |
-| SoC      | Not published                                           |
-| Camera   | 12 MP, 131° field of view                               |
-| Audio    | Four microphones, two speakers and a subwoofer          |
-| Privacy  | Camera and microphone off button, built-in camera cover |
-| Network  | Dual-band Wi-Fi, Bluetooth 5.1                          |
+|         | Portal+ (2nd gen)                                       |
+| ------- | ------------------------------------------------------- |
+| Screen  | 14 in, 2160×1440, landscape, tilting stand              |
+| SoC     | Not published                                           |
+| Camera  | 12 MP, 131° field of view                               |
+| Audio   | Four microphones, two speakers and a subwoofer          |
+| Privacy | Camera and microphone off button, built-in camera cover |
+| Network | Dual-band Wi-Fi, Bluetooth 5.1                          |
 
 The rotating 15.6 in model is the [Portal+ (1st gen)](/hardware/panels/meta/portal-gen1/).
 

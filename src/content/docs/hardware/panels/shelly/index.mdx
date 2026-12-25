@@ -21,15 +21,15 @@ If they fail, ask Shelly for the procedure for your exact model and firmware.
 
 ## Product family
 
-| Model                                                            | Display          | Chip and Android                                                   | Firmware codename | Firmware track  | Relay outputs                            |
-| ---------------------------------------------------------------- | ---------------- | ------------------------------------------------------------------ | ----------------- | --------------- | ---------------------------------------- |
-| [Wall Display (original)](/hardware/panels/shelly/wall-display/) | 4 in, 480×480    | MT6580, Android 7.0                                                | Stargate          | `WallDisplay`   | 1                                        |
-| [Wall Display X2](/hardware/panels/shelly/wall-display-x2/)      | 6.9 in, 1440×720 | SC7731E, Android 8.1                                               | Pegasus           | `WallDisplay`   | 1                                        |
-| [Wall Display X1i](/hardware/panels/shelly/wall-display-x1i/)    | 4 in, 720×720    | RK3326-S, Android 11                                               | Cally             | `WallDisplayV2` | 1, or 2 with a base sold separately      |
-| [Wall Display X2i](/hardware/panels/shelly/wall-display-x2i/)    | 6.9 in, 1440×720 | RK3326-S per Shelly (the chip reports RK3326), Android 11          | Jenna             | `WallDisplayV2` | 1, or 2 with a base sold separately      |
-| [Wall Display XL](/hardware/panels/shelly/wall-display-xl/)      | 10.1 in          | RK3566, Android 11                                                 | Blake             | `WallDisplayV2` | 1                                        |
-| Wall Display U1                                                  | Not recorded     | Not recorded                                                       | Maverick          | `WallDisplayV2` | Up to 2 in the panel app's profile       |
-| Wall Display D1                                                  | Not recorded     | Not recorded                                                       | Dayna             | `WallDisplayV2` | Not recorded                             |
+| Model                                                            | Display          | Chip and Android                                          | Firmware codename | Firmware track  | Relay outputs                       |
+| ---------------------------------------------------------------- | ---------------- | --------------------------------------------------------- | ----------------- | --------------- | ----------------------------------- |
+| [Wall Display (original)](/hardware/panels/shelly/wall-display/) | 4 in, 480×480    | MT6580, Android 7.0                                       | Stargate          | `WallDisplay`   | 1                                   |
+| [Wall Display X2](/hardware/panels/shelly/wall-display-x2/)      | 6.9 in, 1440×720 | SC7731E, Android 8.1                                      | Pegasus           | `WallDisplay`   | 1                                   |
+| [Wall Display X1i](/hardware/panels/shelly/wall-display-x1i/)    | 4 in, 720×720    | RK3326-S, Android 11                                      | Cally             | `WallDisplayV2` | 1, or 2 with a base sold separately |
+| [Wall Display X2i](/hardware/panels/shelly/wall-display-x2i/)    | 6.9 in, 1440×720 | RK3326-S per Shelly (the chip reports RK3326), Android 11 | Jenna             | `WallDisplayV2` | 1, or 2 with a base sold separately |
+| [Wall Display XL](/hardware/panels/shelly/wall-display-xl/)      | 10.1 in          | RK3566, Android 11                                        | Blake             | `WallDisplayV2` | 1                                   |
+| Wall Display U1                                                  | Not recorded     | Not recorded                                              | Maverick          | `WallDisplayV2` | Up to 2 in the panel app's profile  |
+| Wall Display D1                                                  | Not recorded     | Not recorded                                              | Dayna             | `WallDisplayV2` | Not recorded                        |
 
 The X2i has been bench-tested, and [XL owners have sent diagnostics](/hardware/panels/shelly/wall-display-xl/#owner-reported-hardware). Other models' details are unconfirmed.
 
@@ -41,12 +41,12 @@ The X2i needs a USB-A to USB-C cable, not USB-C to USB-C. Whether the other mode
 
 ## Built-in sensors and relay
 
-| Component                | Which models have it                                                       | What is confirmed                                                                                                     |
-| ------------------------ | -------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
-| Temperature and humidity | Original and X2 only                                                       | Whether apps can read them is unverified                                                                              |
-| Ambient light            | Original, X2, X1i, X2i and XL                                              | Measured on the X2i; working readings in XL owner diagnostics                                                         |
-| Proximity                | X2, X1i and X2i; the XL has a motion sensor                                | Measured on the X2i; the XL lists a proximity sensor, but waking the screen with it is unverified                     |
-| Microphone and speaker   | X2, X1i, X2i and XL; not established on the original                       | Voice tested on the X2i, where it works close to the panel                                                            |
+| Component                | Which models have it                                 | What is confirmed                                                                                 |
+| ------------------------ | ---------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| Temperature and humidity | Original and X2 only                                 | Whether apps can read them is unverified                                                          |
+| Ambient light            | Original, X2, X1i, X2i and XL                        | Measured on the X2i; working readings in XL owner diagnostics                                     |
+| Proximity                | X2, X1i and X2i; the XL has a motion sensor          | Measured on the X2i; the XL lists a proximity sensor, but waking the screen with it is unverified |
+| Microphone and speaker   | X2, X1i, X2i and XL; not established on the original | Voice tested on the X2i, where it works close to the panel                                        |
 
 None of these panels has a Zigbee or Thread radio.
 
@@ -166,22 +166,22 @@ From firmware 2.7.4, Shelly's launcher on the X1i, X2i, XL, U1 and D1 is protect
 
 From 2.8.1, dates are Shelly's package build dates.
 
-| Version | Date          | Relevant change                                                                                                                                                                                       |
-| ------- | ------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 2.8.7   | 2026-12-15    | **Do not upgrade `WallDisplayV2` panels yet.** Same launcher problem as 2.8.6                                                                                                                         |
-| 2.8.6   | 2026-12-08    | **Do not upgrade `WallDisplayV2` panels yet.** See [what changed](#current-firmware-and-compatibility)                                                                                                |
-| 2.8.5   | 2026-11-08    | Selectable WebView on `WallDisplayV2` models; security updates through Android recovery; partly tested on the X2i                                                                                     |
-| 2.8.4   | 2026-10-19    | Security fixes for backup restore, Shelly Cloud server verification and local web access; partly tested on the X2i                                                                                    |
-| 2.8.3   | 2026-10-12    | Home Assistant dashboard and update-detection fixes; partly tested on the X2i                                                                                                                         |
-| 2.8.2   | 2026-10-08    | Group-control and Shelly Cloud reconnection fixes; partly tested on the X2i                                                                                                                           |
-| 2.8.0   | See changelog | `WallDisplayV2` models gain Matter features and [a return to the shipped version](#returning-to-the-shipped-version), which can reset the panel                                                       |
-| 2.7.3   | 2026-07-29    | The `WallDisplay` package names a `userdebug` base build                                                                                                                                              |
-| 2.7.2   | 2026-07-16    | A factory reset uninstalls third-party apps                                                                                                                                                           |
-| 2.7.0   | 2026-06-03    | Built-in Home Assistant browser supported again; hardware check before an update; no Bluetooth connections when **Enable Bluetooth RPC** is off                                                       |
+| Version | Date          | Relevant change                                                                                                                                                                                                      |
+| ------- | ------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 2.8.7   | 2026-12-15    | **Do not upgrade `WallDisplayV2` panels yet.** Same launcher problem as 2.8.6                                                                                                                                        |
+| 2.8.6   | 2026-12-08    | **Do not upgrade `WallDisplayV2` panels yet.** See [what changed](#current-firmware-and-compatibility)                                                                                                               |
+| 2.8.5   | 2026-11-08    | Selectable WebView on `WallDisplayV2` models; security updates through Android recovery; partly tested on the X2i                                                                                                    |
+| 2.8.4   | 2026-10-19    | Security fixes for backup restore, Shelly Cloud server verification and local web access; partly tested on the X2i                                                                                                   |
+| 2.8.3   | 2026-10-12    | Home Assistant dashboard and update-detection fixes; partly tested on the X2i                                                                                                                                        |
+| 2.8.2   | 2026-10-08    | Group-control and Shelly Cloud reconnection fixes; partly tested on the X2i                                                                                                                                          |
+| 2.8.0   | See changelog | `WallDisplayV2` models gain Matter features and [a return to the shipped version](#returning-to-the-shipped-version), which can reset the panel                                                                      |
+| 2.7.3   | 2026-07-29    | The `WallDisplay` package names a `userdebug` base build                                                                                                                                                             |
+| 2.7.2   | 2026-07-16    | A factory reset uninstalls third-party apps                                                                                                                                                                          |
+| 2.7.0   | 2026-06-03    | Built-in Home Assistant browser supported again; hardware check before an update; no Bluetooth connections when **Enable Bluetooth RPC** is off                                                                      |
 | 2.6.0   | 2026-05-12    | AppStore, and the built-in Home Assistant browser deprecated, on `WallDisplayV2` models; hourly update check; Bluetooth confirmation dialog, after a report by [Pen Test Partners](https://www.pentestpartners.com/) |
-| 2.5.6   | 2026-02-04    | WebView pauses in the background on heavy dashboards to avoid crashes, which also reloads WebRTC streams                                                                                              |
-| 2.5.1   | 2025-10-27    | Android Accessibility settings exposed                                                                                                                                                                |
-| 2.3.4   | 2025-02-23    | Emergency fix for an update failure that left panels stuck on old firmware                                                                                                                            |
+| 2.5.6   | 2026-02-04    | WebView pauses in the background on heavy dashboards to avoid crashes, which also reloads WebRTC streams                                                                                                             |
+| 2.5.1   | 2025-10-27    | Android Accessibility settings exposed                                                                                                                                                                               |
+| 2.3.4   | 2025-02-23    | Emergency fix for an update failure that left panels stuck on old firmware                                                                                                                                           |
 
 ## Vendor release notes
 

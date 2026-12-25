@@ -66,16 +66,16 @@ The relays switch **mains loads**. Test them on your own S9E before relying on t
 
 ## Hardware
 
-|                 |                                                                                                                                      |
-| --------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
-| SoC             | Rockchip **RK3566** (quad Cortex-A55)                                                                                                |
-| RAM and storage | **2 GB** RAM, **16 GB** eMMC                                                                                                         |
-| Display         | **10.1 in**, **1920×1200** multi-touch                                                                                               |
-| Android         | 11                                                                                                                                   |
-| Connectivity    | Wi-Fi, Bluetooth, **Zigbee**, **RJ45 Ethernet**, **RS485**                                                                           |
-| Sensors         | Proximity **radar**, ambient **light**, **temperature and humidity**                                                                 |
-| Audio           | **Four microphones** and two 2 W **speakers**; no voice test is recorded                                                             |
-| Root            | An owner reports `su` working from the app on firmware 1.1.0; unverified on other firmware                                           |
+|                 |                                                                                            |
+| --------------- | ------------------------------------------------------------------------------------------ |
+| SoC             | Rockchip **RK3566** (quad Cortex-A55)                                                      |
+| RAM and storage | **2 GB** RAM, **16 GB** eMMC                                                               |
+| Display         | **10.1 in**, **1920×1200** multi-touch                                                     |
+| Android         | 11                                                                                         |
+| Connectivity    | Wi-Fi, Bluetooth, **Zigbee**, **RJ45 Ethernet**, **RS485**                                 |
+| Sensors         | Proximity **radar**, ambient **light**, **temperature and humidity**                       |
+| Audio           | **Four microphones** and two 2 W **speakers**; no voice test is recorded                   |
+| Root            | An owner reports `su` working from the app on firmware 1.1.0; unverified on other firmware |
 
 Specifications come from Smatek's listing.
 

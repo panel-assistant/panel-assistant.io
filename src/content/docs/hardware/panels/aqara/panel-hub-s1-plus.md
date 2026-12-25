@@ -29,13 +29,13 @@ The panel has a locked bootloader and a locked production build of Android 10. `
 
 ## Models
 
-| Detail | Value |
-| --- | --- |
-| Model ID, global (EU, US, AU, KR) | `lumi.switch.agl003` |
-| Model ID, China | `lumi.switch.acn034` |
-| Product code, Wi-Fi | `JYMKP01LM` |
-| Product code, USB Ethernet (`eth0`) | `JYMKP02LM` |
-| Board | `Allwinner/peony_evb2/peony-perf1`, platform `peony` |
+| Detail                              | Value                                                |
+| ----------------------------------- | ---------------------------------------------------- |
+| Model ID, global (EU, US, AU, KR)   | `lumi.switch.agl003`                                 |
+| Model ID, China                     | `lumi.switch.acn034`                                 |
+| Product code, Wi-Fi                 | `JYMKP01LM`                                          |
+| Product code, USB Ethernet (`eth0`) | `JYMKP02LM`                                          |
+| Board                               | `Allwinner/peony_evb2/peony-perf1`, platform `peony` |
 
 ## Apps, WebView and HTTPS
 
@@ -59,24 +59,24 @@ First stop the vendor `ha_*` daemons (`sys.svc.gateway=100`), which compete for 
 
 Command: `/vendor/bin/bracket_cli /dev/ttyS3 115200 0 <res_id> [val]`
 
-| Resource ID | Function |
-| --- | --- |
-| `4.1.85`, `4.2.85`, `4.3.85` | Relays 1 to 3 |
-| `0.12.85` | Load power (W) |
-| `0.13.85` | Total energy |
-| `8.0.2014` | Protection: `0` normal, `1` overheat (`85 °C`), `2` overload (`2200 W`) |
-| `8.0.2022` | Wall base firmware version |
+| Resource ID                  | Function                                                                |
+| ---------------------------- | ----------------------------------------------------------------------- |
+| `4.1.85`, `4.2.85`, `4.3.85` | Relays 1 to 3                                                           |
+| `0.12.85`                    | Load power (W)                                                          |
+| `0.13.85`                    | Total energy                                                            |
+| `8.0.2014`                   | Protection: `0` normal, `1` overheat (`85 °C`), `2` overload (`2200 W`) |
+| `8.0.2022`                   | Wall base firmware version                                              |
 
 ## Zigbee and Thread radio
 
 Stop the vendor `zigbee_*` daemons (`sys.zigbee.ota=21`) before you use the radio directly. It is a Silicon Labs EFR32MG Multi-PAN radio co-processor (RCP).
 
-| Connection | Value |
-| --- | --- |
-| SPI | `/dev/spidev2.0`, `4 MHz` running, `2 MHz` for updates |
-| Interrupt | `PH19` / `gpio243` |
-| Wake | `PB8` / `gpio40` |
-| Reset | `PB7` / `gpio39` |
+| Connection | Value                                                  |
+| ---------- | ------------------------------------------------------ |
+| SPI        | `/dev/spidev2.0`, `4 MHz` running, `2 MHz` for updates |
+| Interrupt  | `PH19` / `gpio243`                                     |
+| Wake       | `PB8` / `gpio40`                                       |
+| Reset      | `PB7` / `gpio39`                                       |
 
 ## Sensors, sound and screen
 
