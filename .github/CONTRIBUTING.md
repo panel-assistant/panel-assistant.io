@@ -33,6 +33,21 @@ The built site loads nothing from anywhere else and contains no analytics. Astro
 - Write prose as continuous paragraphs. Do not wrap lines at a fixed column.
 - Use British spelling.
 
+Keep pages short. These limits are a guide; break one when following it would make a step wrong or unsafe.
+
+1. Start with the action or the answer. Leave out the preamble and the closing summary.
+2. One idea a sentence, at most 20 words. At most 3 sentences a paragraph.
+3. If an owner can finish the task without it, delete it or move it behind one link.
+4. Write for the usual case. Mention an exception only if it is common or can do harm.
+5. At most one note or warning box a page, for damage, lost data or something that cannot be undone.
+6. Never guess. Write `TODO` with the question, and answer it or cut the sentence before the page is published.
+7. Leave out history, reasons for the design and hedging.
+8. Delete before you rephrase.
+
+Always keep every needed step, compatibility facts, and warnings about bricking, lost data or irreversible steps. Short text must stay true.
+
+`node src/content-checks/page-length.mjs` lists the words, boxes and sentences over 20 words on each page. It never fails a build.
+
 ## Commits
 
 Conventional commit subjects: `feat:`, `fix:`, `docs:`, `chore:`, `build:`, `ci:`. Keep the subject in the imperative and explain the reasoning in the body when it is not obvious.
