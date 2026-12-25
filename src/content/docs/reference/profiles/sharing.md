@@ -9,7 +9,7 @@ Runtime profiles make it possible to exchange panel support without asking every
 
 A **community profile** is authored and exchanged independently, then installed deliberately by a panel administrator. It can use the complete public profile schema and compiled driver catalogue, but its presence in an issue, forum post or third-party repository is not a project support or security endorsement.
 
-A **bundled/curated profile** ships with ha-paneld. It is immutable in the installed app and follows the project's release, review, testing and documentation standards. Users can export it or create a local fork, but local changes do not mutate the bundled source.
+A **bundled/curated profile** ships with ha-paneld. It is immutable in the installed app and follows the project's release, review, testing and documentation standards. Users can copy its YAML or create a local fork, but local changes do not mutate the bundled source.
 
 Promotion from community to bundled is a separate contribution decision. Popularity or a valid schema is not enough; the match, non-probeable hardware facts, privileged paths, firmware coverage and safe degradation all need reviewable evidence.
 
@@ -39,7 +39,7 @@ Profile links are navigation aids, not executable configuration or an endorsemen
 
 A useful community profile package is normally just:
 
-1. the exported YAML revision;
+1. the complete YAML of the revision: use **Export** on the 1.0 **Profile** page, or in Panel Assistant 1.1 open the profile under **All panels** → **Profiles** and copy all the text from the editor;
 2. a short README or post naming the tested hardware and firmware;
 3. redacted passive diagnostics;
 4. staged test results from [Testing and troubleshooting](/reference/profiles/testing/);

@@ -397,6 +397,47 @@ test('the active old-app Repair contains the manual route in every locale', () =
   );
 });
 
+test('the old-app Repair warns about lost Settings access before the home screen changes', () => {
+  const section = content('/home-assistant/repairs/').match(
+    /<a id="old-app-needs-090">[\s\S]*?<\/ol>/,
+  )[0];
+  const risks = section.indexOf('href="/manage/removal-risks/"');
+  const restore = section.indexOf('Restore the home screen');
+  const settings = section.indexOf(
+    'href="/manage/removal-risks/#opening-android-settings-from-ha-paneld"',
+  );
+  const uninstall = section.indexOf('Uninstall</strong>');
+  assert.ok(risks >= 0 && risks < settings && settings < restore && restore < uninstall);
+  assert.match(section, /If you cannot, stop here and keep using the old app/);
+  assert.match(section, /no other home app to choose, do not uninstall/);
+  assert.match(section, /Do not reset the panel/);
+  assert.doesNotMatch(section, /<code|adb (connect|uninstall)/);
+});
+
+test('the removal guide says a recovery boot erases the panel wherever it offers one', () => {
+  const offers = content('/manage/removal-risks/')
+    .split(/recovery boot with a computer/)
+    .slice(1);
+  assert.equal(offers.length, 2);
+  for (const after of offers) assert.match(plain(after.slice(0, 120)), /erases the panel/);
+});
+
+test('a shared wake word is removed only after its replacement works', () => {
+  const repairs = content('/home-assistant/repairs/');
+  const guide = content('/manage/custom-wake-words/');
+  const section = (body, id) => body.split(`id="${id}"`)[1].split(/<h[23]/)[0];
+  for (const id of ['wake-word-kept', 'wake-word-refused']) {
+    const repair = section(repairs, id);
+    assert.ok(repair.includes('/manage/custom-wake-words/#replacing-a-shared-wake-word'), id);
+    assert.doesNotMatch(plain(repair), /select Remove/, id);
+  }
+  assert.match(
+    plain(section(guide, 'replacing-a-shared-wake-word')),
+    /import both files.*Starts.*untick the old one.*works on.*Remove.*tick the old one again/,
+  );
+  assert.doesNotMatch(text('/manage/custom-wake-words/'), /remove the shared wake word first/);
+});
+
 // Installation, updates and Repairs happen in Home Assistant; hardware and reference pages may show
 // commands.
 test('install, update and repair guidance needs no command line', () => {
@@ -633,9 +674,9 @@ test('owner-prepared panels are separated on Choose a panel and Aqara Panel Hub 
   assert.match(thinkSmartPlain, /CD-18781Y/);
   assert.match(
     thinkSmartPlain,
-    /Profile revision 0\.4\.0 \(for panel app 1\.1\.0\+\)[\s\S]{0,80}ro\.lineage\.device=starfire/,
+    /revision 0\.4\.1\. It needs panel app 1\.1\.0-rc1 or newer[\s\S]{0,120}ro\.lineage\.device=starfire/,
   );
-  assert.match(thinkSmartPlain, /linked 0\.3\.0 draft/);
+  assert.match(thinkSmartPlain, /earlier 0\.3\.0 revision[\s\S]{0,80}no LineageOS check/);
   assert.doesNotMatch(thinkSmartPlain, /earlier 1\.0 draft/i);
   assert.match(
     thinkSmartPlain,
@@ -670,16 +711,22 @@ test('owner-prepared panels are separated on Choose a panel and Aqara Panel Hub 
 
   const communityIndex = plain(content('/reference/profiles/community/'));
   assert.match(communityIndex, /community-amazon-echo-spot-lineageos18\.yaml/);
-  assert.match(communityIndex, /linked 1\.0 cronos draft uses brightness-zero/i);
+  assert.match(
+    communityIndex,
+    /linked cronos draft needs the 1\.1 panel app[\s\S]{0,60}1\.0 version of the cronos draft, which uses brightness-zero/i,
+  );
   assert.match(communityIndex, /Panel Assistant 1\.1[\s\S]{0,140}ro\.product\.system\.device/);
   assert.match(communityIndex, /zero-root posture[\s\S]{0,160}brightness-zero/i);
   assert.match(
     communityIndex,
-    /linked 0\.3\.0 draft matches lenovo starview[\s\S]{0,200}profile revision 0\.4\.0 \(for panel app 1\.1\.0\+\)[\s\S]{0,80}ro\.lineage\.device=starfire/i,
+    /matches lenovo starview[\s\S]{0,600}linked draft \(0\.4\.1\) needs the 1\.1 panel app[\s\S]{0,40}ro\.lineage\.device=starfire[\s\S]{0,100}On 1\.0, use the 0\.3\.0 draft/i,
   );
 
   const echoGuide = plain(content('/reference/profiles/community/echo-show-5-gen2/'));
-  assert.match(echoGuide, /linked 1\.0 cronos draft already uses brightness-zero/i);
+  assert.match(
+    echoGuide,
+    /linked file is the 1\.1 draft[\s\S]{0,100}older 1\.0 draft also uses brightness-zero/i,
+  );
   assert.match(echoGuide, /community-amazon-echo-spot-lineageos18\.yaml/);
   assert.match(echoGuide, /dashboard_zoom: 85/);
   assert.match(
@@ -694,7 +741,7 @@ test('owner-prepared panels are separated on Choose a panel and Aqara Panel Hub 
   assert.doesNotMatch(thinkSmartGuideHtml, /LineageOS 8\.1/i);
   assert.match(
     thinkSmartGuide,
-    /linked 0\.3\.0 draft matches lenovo starview[\s\S]{0,160}profile revision 0\.4\.0 \(for panel app 1\.1\.0\+\)[\s\S]{0,80}ro\.lineage\.device=starfire/i,
+    /linked profile is for panel app 1\.1 or newer and matches lenovo starview[\s\S]{0,40}only when ro\.lineage\.device=starfire[\s\S]{0,100}older 0\.3\.0 draft for panel app 1\.0 has no such check/i,
   );
   assert.doesNotMatch(thinkSmartGuide, /linked 1\.0 draft|1\.1\.0\+ revision/i);
 

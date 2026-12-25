@@ -80,7 +80,7 @@ ownerReports:
         notes: Android reports a proximity sensor; a response was not reported.
       - behavior: microphone
         outcome: untested
-        notes: Not proved on this firmware; the profile leaves it disabled.
+        notes: Not proved on this firmware. The profile does not declare a microphone, so panel app 1.0 and later offer the voice assistant only if Android reports a built-in one, and check that it picks up sound before listening.
     limitations:
       - One owner's panel and firmware build. The profile is import-only and is not selected automatically.
       - Do not set a PIN, pattern or password on the panel; the screen-off route dims a secured panel instead of sleeping it.
@@ -90,7 +90,9 @@ The ThinkSmart View was sold in Microsoft Teams and Zoom editions; they are the 
 
 ## Stock firmware limits
 
-Stock Lenovo ThinkSmart View firmware ships locked to its dedicated meeting client (Microsoft Teams on the Teams edition, or Zoom on the Zoom edition) and exposes no normal Android installation path. Stock firmware is unsupported on both editions. Panel Assistant does not provide bootloader-unlocking, flashing or custom operating-system installation instructions. Profile revision `0.4.0` (for panel app 1.1.0+) adds the `ro.lineage.device=starfire` guard so stock Lenovo firmware never matches it (the linked `0.3.0` draft on `main` matches model and device without that LineageOS guard).
+Stock Lenovo ThinkSmart View firmware ships locked to its dedicated meeting client (Microsoft Teams on the Teams edition, or Zoom on the Zoom edition) and exposes no normal Android installation path. Stock firmware is unsupported on both editions. Panel Assistant does not provide bootloader-unlocking, flashing or custom operating-system installation instructions.
+
+The community profile is now revision `0.4.1`. It needs panel app 1.1.0-rc1 or newer, and panel app 1.0 refuses it. It matches only LineageOS builds that report `ro.lineage.device=starfire`, so stock Lenovo firmware never matches it. If you imported the earlier `0.3.0` revision, it stays active when you update the app, but it has no LineageOS check; import and activate the newer file to replace it.
 
 ## Models and board identity
 

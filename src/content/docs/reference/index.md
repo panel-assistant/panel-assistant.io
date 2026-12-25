@@ -16,7 +16,7 @@ These pages document how the panel app works underneath: the interfaces it expos
 ## Device profiles
 
 - [Runtime panel profiles](/reference/profiles/): what a profile is and how to write, test and activate one.
-- [Profile format and compatibility](/reference/profiles/format/): the complete schema-2 field reference.
+- [Profile format and compatibility](/reference/profiles/format/): an annotated overview of schema-2 profiles and the rules the panel app enforces.
 - [Testing and troubleshooting profiles](/reference/profiles/testing/): a staged hardware test sequence and recovery steps.
 - [Sharing and contributing profiles](/reference/profiles/sharing/): provenance, safe exchange and bundling requirements.
 - [Device-profile architecture](/reference/profiles/architecture/): how the app resolves, matches and activates profiles.

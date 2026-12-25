@@ -11,14 +11,14 @@ A common cause is the number of Home Assistant entity states and updates reachin
 
 ## Measure before changing anything
 
-**Visit** on the panel’s device page in Home Assistant normally opens the panel in the Panel Assistant sidebar. If you can reach the panel directly, you can also open its web interface at the configured address (for example, `http://<panel-ip>:8888/` with the default port). Open the panel app’s **Dashboard** tab and record the same dashboard view for a similar period before and after each change, so the comparison means something.
+**Visit** on the panel’s device page in Home Assistant normally opens the panel in the Panel Assistant sidebar. If you can reach the panel directly, you can also open its web interface at the configured address (for example, `http://<panel-ip>:8888/` with the default port). Once Panel Assistant 1.1 manages the panel, the **Dashboard responsiveness**, **Home Assistant state stream**, **Performance** and **Top processes** cards show no live figures at that address unless the panel’s **REST API** setting is on, so use **Visit** to measure. Open the panel app’s **Dashboard** tab and record the same dashboard view for a similar period before and after each change, so the comparison means something.
 
 - **Dashboard responsiveness**: time to interactive and unexpected renderer reloads, plus measured tap latency, the slowest measured interaction broken down into input, handler and presentation time, and main-thread blocking where WebView measurements are available.
 - **Home Assistant state stream**: state updates per second, the uncompressed JSON payload rate, the initial hydration count, and a sampled estimate of main-thread delay. When automatic entity learning has collected per-entity traffic, the card also shows up to three entities with the largest observed state payload totals over roughly the last hour, with their update counts for the same period.
 - **Performance** and **Top processes**: CPU, RAM, GPU, clock speed, temperature and the busiest processes, as available on the panel.
 - **Camera stream**, on a panel with an offered camera: the subscribers holding the session open, the encoder in use, the requested frame rate beside the delivered one, and the delivered bitrate beside the encoder's cap. A rate well below the one requested is reported as such, with no cause attached: capture pacing in a dim room, the encode path and contention for the video hardware are all candidates, and the card does not guess between them. The request is never quietly reduced; when the session cannot give a stream the rate it asked for, the card shows the request beside the rate the encoder was given. The card deliberately quotes no CPU figure, because a hardware encode runs in the codec hardware and the compositor as well as in the app, and no single process is the camera's cost. Read the panel's whole load from Performance and Top processes.
 - **Entities page**, on panels with local entity-filter controls: what the built-in renderer is currently subscribed to, what automatic learning found, and which dashboard rules still need a decision.
-- **Diagnostics report** (`/diag`): a report to copy into a bug report when the cause is still unclear.
+- **Diagnostics dump** (`/diag`), on the **Capabilities** card: a report to copy into a bug report when the cause is still unclear.
 
 The built-in renderer collects these browser measurements directly and needs neither root nor WebView debugging. With a separate dashboard app, the panel app can show renderer CPU and Android rendering figures when root or the helper is available, but it cannot measure that app's real interaction latency.
 
@@ -36,7 +36,11 @@ If the unfiltered dashboard overloads its own WebView, the in-page figures may s
 
 The built-in performance cards do not need DevTools. Use the **Remote WebView debugging** card only when you need to inspect the page source in depth.
 
-For a separate dashboard app, turn on that app's own WebView remote debugging setting first and relaunch the dashboard; without it the relay cannot find the app's WebView. The network relay itself needs root.
+For a separate dashboard app, turn on that app's own WebView remote debugging setting first and relaunch the dashboard; without it the relay cannot find the app's WebView.
+
+For the built-in renderer, the relay needs **Network ADB**, an advanced setting under **System** on the panel’s **Configure** page. While Network ADB is on, anyone on your network may be able to control the panel. Turn it on, then restart the panel. When you have finished, press **Stop** on the card and turn **Network ADB** off again.
+
+The network relay itself needs root.
 
 ### Rule out the stock NSPanel Pro Zigbee watchdog defect
 
@@ -60,10 +64,10 @@ Home Assistant's frontend normally subscribes to the state of every entity the s
 
 The entity filter applies only to the built-in renderer. On panels with local entity-filter controls, guided setup asks whether to turn it on before the first dashboard load. On a panel that is already set up, open its pages and look for an **Entities** tab. If there is no such tab, Panel Assistant 1.1 manages the filter in Home Assistant: skip these steps and see the end of this section. If there is one:
 
-1. Open the panel’s **Configure** page and find the **Dashboard** section. Under **Dashboard app**, select **Built-in renderer (Panel Assistant)** and turn on **Entity filtering**.
-2. Open the **Entities** tab and select **Scan dashboard now**. If the button says **Scanning…**, wait for that scan to finish. Leave **Entity filtering** on for the remaining steps, because this tab only works while it is on.
+1. Open the panel’s **Configure** page and turn on **Entity filtering** on the **Built-in renderer** card. If the panel uses another dashboard app, first show the advanced settings on the **Dashboard** card and select **Built-in renderer (Panel Assistant)** under **Dashboard app**.
+2. Open the **Entities** tab and select **Scan dashboard now**. If the button says **Scanning…**, wait for that scan to finish. Leave **Entity filtering** on for the remaining steps, because this tab only works while it is on. If the tab disappears, Panel Assistant 1.1 has taken over the filter: skip the remaining steps and see the end of this section.
 3. Visit every dashboard tab and use its controls, pop-ups and conditional content, so dependencies at run time have a chance to be observed.
-4. Review the current, suggested and excluded entities. Pin anything a custom card or template needs indirectly.
+4. Review the current, suggested, and stale or noisy lists. Pin anything a custom card or template needs indirectly.
 5. Resolve any entity-filter checks. Narrow a broad or dynamic dashboard rule where you can, or make an explicit choice and accept the warning the panel shows.
 6. Look at the button next to **Scan dashboard now**. If it says **Apply policy set** or **Enable automatic updates**, select it and confirm. If it says **Subscription up to date**, the filter is already in use. Then compare the same views using the performance cards on the Dashboard tab.
 
@@ -71,13 +75,15 @@ Automatic learning can miss an entity that a custom card or dynamic template nee
 
 If old learned evidence or manual choices no longer describe the dashboard, use **Reset learned data** on the Entities page. After you confirm, it clears learned membership, pins, exclusions and ignored safety decisions, keeps the known-good active filter and starts a new scan. The current filter stays in place while the new list is built.
 
-In Panel Assistant 1.1, with the 1.1 panel app, Panel Assistant manages the filter from Home Assistant, and the panel’s own **Entities** tab and **Entity filtering** setting go away. Open **Panel Assistant** in the sidebar, then **All panels → Entity filter**, and choose the dashboard. If a card stops updating, pin its entity there. Panel Assistant sends the change to the panels that use that dashboard, which can take a few minutes.
+In Panel Assistant 1.1, with the 1.1 panel app, Panel Assistant can manage the filter from Home Assistant, but only for a panel that has **Entity filtering** turned on. Once it takes over, the panel’s own **Entities** tab and **Entity filtering** setting go away. If the panel’s **Configure** page still shows **Entity filtering** turned off, turn it on there first.
+
+To manage the filter from Home Assistant, open **Panel Assistant** in the sidebar, then **All panels → Entity filter**, and choose the dashboard. If a card stops updating, pin its entity there. Panel Assistant sends the change to the panels that use that dashboard, which can take a few minutes.
 
 ### 2. Lighten the dashboard itself
 
 - Split a dense dashboard into focused views, and avoid loading cards the panel never needs.
 - Prefer built-in cards when a custom card animates constantly, builds a large document tree or does frequent JavaScript work.
-- Watch interaction processing, long animation frames and renderer reloads. If one view dominates them, simplify it, or use the panel’s reload button as a temporary recovery while you find the expensive card. If the native reload entity is available in Home Assistant, its ID can look like `button.<panel>_reload`.
+- Watch interaction processing, long animation frames and renderer reloads. If one view dominates them, simplify it, or use the panel’s reload button as a temporary recovery while you find the expensive card. In Home Assistant, the matching button is **Reload dashboard** on the panel’s device page.
 - Test camera and graph cards on their own. Their decoding, history queries and rendering can dominate even when entity filtering is working properly.
 
 ### 3. Reduce unnecessary updates at the source

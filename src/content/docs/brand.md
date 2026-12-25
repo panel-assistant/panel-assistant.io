@@ -27,7 +27,7 @@ The tight icon at width `N` is `N` by `0.75 N`. The wordmark at mark height `N` 
 
 The name is set in [Sora](https://fonts.google.com/specimen/Sora) at weight 500 with tight tracking (-1.5 px at 40 px), and sits to the right of the mark with its baseline on the bottom edge of the house. Beside a mark `H` high:
 
-- the name is `0.71 H` high (40 beside 56);
+- the name is set at a font size of `0.71 H` (40 beside 56), which makes its capitals about `0.53 H` high;
 - the gap between the mark and the name is `0.18 H` (10 at 56);
 - the mark hangs `0.233 H` below the baseline, which is the part of the frame under the house, so in CSS the mark takes `vertical-align: -0.233 × H` beside the name.
 

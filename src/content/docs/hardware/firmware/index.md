@@ -29,7 +29,7 @@ The index lists only builds that have been found. A missing entry does not estab
 
 Before changing firmware on any panel, read [Firmware backup and restore](/hardware/guides/firmware-backup-and-restore/).
 
-To help add support for a panel that is not covered yet, follow [Submit a firmware dump](/hardware/firmware/submit/) to collect and share a read-only, privacy-scrubbed ADB dump.
+To help add support for a panel that is not covered yet, follow [Submit a firmware dump](/hardware/firmware/submit/) to collect and share a read-only ADB dump.
 
 ## Firmware updates and capabilities
 

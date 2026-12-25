@@ -9,7 +9,7 @@ Adaptive brightness is an optional controller on the panel that learns the norma
 
 ## Choose the light source
 
-Open **Configure**, then **Display**, and choose **Ambient light source**:
+Open **Configure** and find the **Display** card. If **Ambient light source** is not there, use the button in the card that shows its advanced settings, or choose **Advanced** at the top of the page. Then choose **Ambient light source**:
 
 - Leave it blank to use the panel's own light sensor, when the active hardware profile and the panel's live capability check both expose one.
 - Select one Home Assistant illuminance entity when the panel has no suitable sensor of its own, or when a sensor elsewhere in the room better represents the light people actually see.
@@ -20,15 +20,15 @@ When a Home Assistant illuminance entity is the source, the panel can seed its l
 
 ## Turn it on and tune it
 
-Turn on **Auto-brightness** in the same Display card. The controller keeps up to seven days of ambient history on the panel and learns the normal pattern for each time of day. A short rise above that pattern, such as a room light being switched on, can raise the proposed level above the baseline.
+Turn on **Auto-brightness** in the same Display card. The controller keeps up to seven days of ambient history on the panel and learns the normal pattern for each time of day. A short rise above that pattern, such as a room light being switched on, can raise the proposed level above the baseline. **Minimum level**, **Maximum level** and **Sensitivity** are advanced settings too, and appear once **Auto-brightness** is on.
 
-**Minimum level** sets the lowest level automatic control will propose, and rescales the learned range between **Minimum level** and **Maximum level**. It ranges from 4% to 99%. The 4% floor is where the backlight's own minimum sits (it never blanks), so anything lower would move the control without changing the screen. It does not limit manual brightness, which can still be set lower.
+**Minimum level** sets the lowest level automatic control will propose, and rescales the learned range between **Minimum level** and **Maximum level**. It ranges from 4% to 99%. On most panels the 4% floor is where the backlight's own minimum sits (it never blanks), so anything lower would move the control without changing the screen. In Panel Assistant 1.1, some panels can be set dimmer than that by hand, but **Minimum level** still starts at 4%. It does not limit manual brightness, which can still be set lower.
 
 **Maximum level** caps automatic brightness, from 5% to 100%, above the selected minimum. It does not limit manual brightness.
 
 **Sensitivity** is how much of a difference from the learned pattern is applied to the screen, once the controller has decided the difference is real. At 0% it ignores the difference and uses the learned pattern alone. Lower values give a steadier response, and the default of 50% leaves equal room to tune either way. It is not a raw follow-the-light control: a brief brightening is acted on only once it has lasted, or risen sharply enough to count. During the initial warm-up the screen follows smoothed measured light regardless of Sensitivity; the setting takes effect while the model continues learning.
 
-The seven-day chart previews the observed range, the learned baseline and the proposed level, before or while the controller is active. Unsaved changes to Minimum level, Maximum level and Sensitivity show in the preview without rewriting the stored history.
+The seven-day chart appears once **Auto-brightness** is on. It shows the observed range, the learned baseline and the proposed level. Changes to Minimum level, Maximum level and Sensitivity show in the chart as you make them, without rewriting the stored history. There is no Save button: a number you type is applied when you press Enter or leave the field, and one you change with the arrows is applied about a second later.
 
 The history belongs to the selected source and to a coarse room and time context taken from the Home Assistant location and time zone. A material change of location, time zone or source starts a separate history, rather than quietly applying what was learned in another context.
 

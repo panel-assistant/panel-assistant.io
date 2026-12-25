@@ -9,7 +9,7 @@ screen: 14 in, 2160 × 1440
 support: Untested
 root: No root; Meta's ADB switch is expected to be enough
 webview_ships_with: 'Not established for this model'
-webview_can_reach: 'Not established — the stock Meta-only restriction is verified on the Portal 10-inch (2nd gen), not this model'
+webview_can_reach: 'Not established — the firmware accepts only Meta’s WebView, so only Meta can raise it. This is read from the firmware and not yet checked on a unit'
 released: '2021'
 evidence: [documented, platform]
 sidebar:
@@ -38,7 +38,7 @@ The Portal+ (2nd gen) is the 2021 large-screen Portal: a 14 in landscape screen 
 
 Everything below was measured on the [Portal 10" (2nd gen)](/hardware/panels/meta/portal-10-gen2/) and is expected to apply here, because this model runs the same Meta software on the same Android 10 platform. It has not been checked on this model. Read each section on that page:
 
-- [Before you buy](/hardware/panels/meta/portal-10-gen2/#before-you-buy): the Meta account that has to stay signed in, and ADB that does not survive a restart.
+- [Before you buy](/hardware/panels/meta/portal-10-gen2/#before-you-buy): the Meta account that has to stay signed in, and ADB that does not survive a restart by default. Once the panel app is installed, its optional **Keep USB ADB on** setting can turn USB debugging back on after a restart. Network debugging is still lost.
 - [Enabling ADB](/hardware/panels/meta/portal-10-gen2/#enabling-adb) and [installing Panel Assistant](/hardware/panels/meta/portal-10-gen2/#installing-panel-assistant).
 - [What works](/hardware/panels/meta/portal-10-gen2/#what-works) and [current limitations](/hardware/panels/meta/portal-10-gen2/#current-limitations).
 - [Updates](/hardware/panels/meta/portal-10-gen2/#updates), [privacy](/hardware/panels/meta/portal-10-gen2/#privacy) and the [factory reset](/hardware/panels/meta/portal-10-gen2/#recovery-factory-reset).

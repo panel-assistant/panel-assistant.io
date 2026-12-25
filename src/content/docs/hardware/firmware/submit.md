@@ -1,6 +1,6 @@
 ---
 title: Submit a firmware dump
-description: Collect a read-only, privacy-scrubbed Android firmware dump over ADB and upload it privately to help add support for a new wall panel.
+description: Collect a read-only Android firmware dump over ADB and upload it privately to help add support for a new wall panel.
 ---
 
 If you have an Android wall panel that Panel Assistant does not yet support cleanly — or whose sensors, relays, buttons, LEDs or brightness controls are not mapped yet — sharing a read-only firmware dump lets us add a hardware profile or driver without needing your physical panel.
@@ -14,12 +14,14 @@ The script only reads from your panel over ADB. It does not write to the panel, 
 ### Collected
 
 - **Diagnostic probes (`probe/`):** kernel, SoC, sysfs, `/dev`, input, audio and storage topology, `pm list packages -s` (system packages only), `pm list features`, `cmd overlay list`, redacted `getprop`, `/proc/cmdline` and `/proc/cpuinfo`, filtered `/sys/firmware/devicetree/base`, and raw `dumpsys` output for `sensorservice`, `display`, `audio`, `media.camera`, `power`, `battery`, `input` and `webviewupdate`. Raw `dumpsys` output (especially `dumpsys input` and `dumpsys display`) reflects live system state and can include currently focused app package or window names.
-- **Firmware trees and partitions (`fs/`, `raw_partitions/`):** read-only system firmware trees from a strict allowlist (`/system`, `/vendor`, `/product`, `/system_ext`, `/odm`, `/oem` — HAL libraries, framework files and core system APKs). When root access is already available (`uid=0` or `su`), the script also captures a strict allowlist of boot-chain partitions (`boot`, `init_boot`, `vendor_boot`, `dtbo`, `dtb`, `vbmeta`, `vbmeta_system`, `vbmeta_vendor`, `recovery`, `lk`, `uboot`, `tee`, `tee1`, `trust` and their `_a` slot variants, plus `resource` and `logo`, and raw `super` only when `--include-super` is explicitly passed); without root it falls back to what standard ADB `shell` (`uid=2000`) can read and never calls `adb root`.
+- **Firmware trees and partitions (`fs/`, `raw_partitions/`):** read-only system firmware trees from a strict allowlist (`/system`, `/vendor`, `/product`, `/system_ext`, `/odm`, `/oem`, including HAL libraries, framework files and core system APKs).
+- **Boot partitions:** When root access is already available (`uid=0` or `su`), the script also captures a strict allowlist of boot-chain partitions (`boot`, `init_boot`, `vendor_boot`, `dtbo`, `dtb`, `vbmeta`, `vbmeta_system`, `vbmeta_vendor`, `recovery`, `lk`, `uboot`, `tee`, `tee1`, `trust` and their `_a` slot variants except for `tee1`, plus `resource` and `logo`, and raw `super` only when `--include-super` is explicitly passed); without root it falls back to what standard ADB `shell` (`uid=2000`) can read and never calls `adb root`.
 
 ### Excluded storage and redaction
 
 - **Excluded storage and partitions:** firmware collection only reads the allowlisted system trees and boot-chain partitions above (plus `super` only with `--include-super`), so `/data`, `/sdcard`, `/storage`, `/cache`, user-app APKs and app data, accounts, Wi-Fi passwords, Home Assistant credentials and vendor device-unique/DRM/calibration partitions (such as `userdata`, `idme`, `nvram`, `nvdata`, `modemst1`/`modemst2`, `efs`, `proinfo`, `persist`, `frp`, `sec1`, `seccfg`, `vendor_storage`, `misc` and `metadata`) are not read from storage. As noted under Diagnostic probes above, live `dumpsys` text can still mention currently focused app or window names.
-- **Redacted identifiers:** serial numbers (`ro.serialno`, `dsn`, `usid`, `imei`, `meid`), MAC addresses, and IP, gateway and DNS addresses are replaced with redaction placeholders in `getprop` and `/proc/cmdline` before packaging, the `Serial` value in `/proc/cpuinfo` is replaced with `<REDACTED>` (the redacted line itself remains), and device-tree captures omit files whose names match `serial-number`, `bootargs`, `*serial*`/`*SERIAL*`, `*imei*`/`*IMEI*`, `*meid*`/`*MEID*`, `*dsn*`/`*DSN*`, `*mac*`/`*MAC*` or `*ethaddr*`/`*ETHADDR*`.
+- **Redacted identifiers:** the script looks for serial numbers (`ro.serialno`, `dsn`, `usid`, `imei`, `meid`), MAC addresses, and IP, gateway and DNS addresses in `getprop` and `/proc/cmdline`. It replaces matches with placeholders. Embedded addresses and unfamiliar property names can escape filtering. [Inspect the archive locally](#inspect-locally-before-uploading) before sharing it.
+- **CPU and device tree:** the `Serial` value in `/proc/cpuinfo` is replaced with `<REDACTED>` (the redacted line itself remains), and device-tree captures omit files whose names match `serial-number`, `bootargs`, `*serial*`/`*SERIAL*`, `*imei*`/`*IMEI*`, `*meid*`/`*MEID*`, `*dsn*`/`*DSN*`, `*mac*`/`*MAC*` or `*ethaddr*`/`*ETHADDR*`.
 - **Private staging and archive retention:** uploaded archives land in private staging storage accessible only to the Panel Assistant developer (automatically deleted from staging after 60 days) and may be kept privately in the project's firmware archive to maintain hardware support for your panel.
 - **No upload by default:** without `--upload-key` or `--upload-url`, the script writes only a local `.tar` file on your computer.
 
@@ -27,7 +29,7 @@ The script only reads from your panel over ADB. It does not write to the panel, 
 
 To upload directly without wrestling with file-sharing size limits, send a direct message to the Panel Assistant developer on [Discord](https://panel-assistant.io/go/discord) naming your panel brand and model. You will receive a temporary submission key (for example `PA-XXXX-XXXX`).
 
-- Each key is valid for **7 days** and allows up to **5 upload attempts**, so you can safely retry with the same key if your connection drops.
+- By default, each key is valid for **7 days** and allows up to **5 upload attempts**, so you can safely retry with the same key if your connection drops.
 - The script creates and hashes the local `.tar` archive before requesting an upload URL, so a failed ADB connection never consumes a key attempt.
 
 ## 2. Connect your panel over ADB
@@ -74,7 +76,7 @@ When you are happy with its contents, upload that exact `.tar` file without re-d
 curl -fsSL https://panel-assistant.io/go/dump-firmware | bash -s -- --retry-upload "./fw-example-panel-full.tar" --upload-key "<KEY>"
 ```
 
-The same `--retry-upload` command restarts the upload from your existing local archive without dumping the panel again if a previous transfer failed (each retry uses one of the key's 5 attempts).
+The same `--retry-upload` command restarts the upload from your existing local archive without dumping the panel again if a previous transfer failed (each retry uses one of the key's upload attempts).
 
 ## Windows setup (Git Bash)
 

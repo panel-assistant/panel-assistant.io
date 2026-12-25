@@ -11,7 +11,7 @@ On a new Sonoff NSPanel Pro, open the built-in eWeLink app on the panel at least
 
 ## Over the network
 
-For a panel that is already on your network. Go to **Settings**, **Devices and services**, add **Panel Assistant**, and give it the panel's address, which your router's list of connected devices shows. The integration checks what is on the panel, asks you to approve a debugging prompt on the panel's own screen if required, asks you to confirm the install, installs the panel app, starts it, and only then creates the device. If the panel is already running the app, it adopts it instead, which is quicker. If Panel Assistant says the panel still runs the old app, [replace that first](/home-assistant/repairs/#old-app-needs-090). If this panel takes the place of a broken one, read [Replace a broken panel](/manage/replace-a-panel/) first.
+For a panel that is already on your network. Go to **Settings**, **Devices and services**, add **Panel Assistant**, and give it the panel's address, which your router's list of connected devices shows. The integration checks what is on the panel, asks you to approve a debugging prompt on the panel's own screen if required, asks you to confirm the install, installs the panel app, starts it, waits while you finish the panel's own setup wizard, and only then creates the device. If the panel is already running the app, it adopts it instead, which is quicker. If Panel Assistant says the panel still runs the old app, [replace that first](/home-assistant/repairs/#old-app-needs-090). Replacing a broken panel? Read [Replace a broken panel](/manage/replace-a-panel/) first.
 
 ## Over USB
 
@@ -33,7 +33,7 @@ Panel Assistant makes these changes only during an install or update you start, 
 - **Permissions.** The camera and microphone where the panel has them, notifications on Android 13 or later, and the rights to modify system settings, display over other apps, install its own updates and change secure settings. A permission you turned off is left off. On many panels with a microphone, the voice assistant starts on and listens for a wake word. If you do not want that, turn off **Voice assistant** on the **Voice** card of the panel's **Configure** page; see [Voice assistant](/manage/voice-assistant/#turn-it-on).
 - **Network debugging.** Panel Assistant updates the app over network debugging (ADB on port 5555). A fresh USB install tries to turn it on. Whether network debugging stays on after a restart depends on the panel’s firmware and how it was enabled. From panel app 1.0.5, a rooted panel leaves network debugging as its firmware has it. Turning on the panel's own **Keep ADB off** setting (off by default) closes the port once the panel connects to Home Assistant and keeps it closed, because Panel Assistant works over the app's own connection.
 - **Device administrator.** After setup, Panel Assistant can give the panel app permission to lock the screen. The app needs this permission only if the panel can use Android's screen lock to turn off the screen, even as a fallback.
-- **Accessibility service.** Turned on, and turned back on each time the app starts. The app uses it to:
+- **Accessibility service.** Turned on, and turned back on each time the app starts. If it is turned off while the app is running, the app usually turns it back on within seconds. The app uses it to:
   - send hardware button presses to Home Assistant
   - show Back and Recents on panels without navigation keys
   - take screenshots (on Android 11 or later) and taps from the panel page on panels without root access
@@ -45,17 +45,17 @@ Panel Assistant makes these changes only during an install or update you start, 
 - **Meta Portal.** Meta's screensaver is turned off, Meta's control centre stops drawing its swipe-up bar over other apps, and Android's package verifier is turned off so the app can update itself. That last one is a security change: the Portal stops checking that new apps were signed by Meta before installing them.
 - **Shelly Wall Display.** Shelly's launcher stops drawing its corner overlay over other apps.
 
-Two things run on their own. After a rooted panel restarts, Home Assistant starts the app's root helper again if it has stopped; the helper looks after network debugging. Each time a Shelly Wall Display reconnects, Home Assistant checks the panel over network debugging and, if Shelly's firmware has stopped the app, presses Home once to bring it back.
+Two things run on their own. After a rooted panel restarts, Home Assistant starts the app's root helper again if it has stopped; the helper looks after network debugging. If Shelly's firmware stops the app on a Wall Display X2i, Home Assistant checks the panel over network debugging and presses Home once to bring the app back. It does not do this on other Shelly models.
 
-On its first start, the app also mutes the ring and notification volumes, which silences the boot chime, and sets Android's screen timeout to its longest so the firmware does not dim the screen. Both can be turned off in the app's settings.
+On its first start, the app also sets Android's screen timeout to its longest so the firmware does not dim the screen. You can turn this off in the app's settings with **Prevent idle dim**. On a rooted panel, the app also mutes the ring and notification volumes, which silences the boot chime; to turn that off, use **Silence boot chime**. Without root, Android does not let the app finish this change, so the chime may still sound, and the setting is not shown.
 
 To undo setup, choose **Remove from this panel** in Panel Assistant's options for the panel. It puts back the home screen, display and text size, and vendor settings it changed; network debugging and the updated browser engine stay as they are.
 
 ### On your network and online
 
-- **Devices that announce network debugging.** Any Android device that announces it is offered as a panel you can install onto.
-- **Panels other apps know.** Panels that Fully Kiosk, Shelly, ESPHome or the Companion app already know are looked for only when you open Add panel, which briefly checks their network debugging and app ports.
-  - In Panel Assistant 1.1, you can also turn on _Look for them after Home Assistant starts_ (sidebar, **All panels**, **Settings**, under _Panels other apps know_; off by default). Panel Assistant then makes the same check once in the background:
+- **Devices that announce themselves.** Any Android device that announces network debugging is offered as a panel you can install onto. So is a Shelly Wall Display that announces itself on your network, even with network debugging off.
+- **Panels other apps know.** Panels that Fully Kiosk, Shelly, ESPHome or the Companion app already know are looked for when you open Add panel, which briefly checks their network debugging and app ports.
+  - From version 1.1, Panel Assistant also makes this check by itself in the background, once each time Home Assistant starts. This is on by default; to turn it off, use _Look for them after Home Assistant starts_ (sidebar, **All panels**, **Settings**, under _Panels other apps know_). The background check runs:
     - at least 15 minutes after Home Assistant has started, and only once it is not busy; if it stays busy for an hour after that, the check is skipped until Home Assistant next starts
     - four devices at a time, for at most seven seconds each
     - never contacting an address you have already added
@@ -64,6 +64,6 @@ To undo setup, choose **Remove from this panel** in Panel Assistant's options fo
 
 ## After it is installed
 
-The panel appears as a device with a status sensor and diagnostics, and on the Panel Assistant page in the sidebar. Next you finish in the panel's own setup wizard, where you name the panel and choose its dashboard. Until setup is finished, the panel's own screen shows a QR code and a **Set up** button, so you can also finish from a phone or on the panel itself. To change the dashboard later, open the panel's device page in Home Assistant and select **Visit**. If you open the panel's address directly, use its reported HTTP port; the default is 8888.
+Next you finish in the panel's own setup wizard, where you name the panel and choose its dashboard. Once that is done, Home Assistant adds the panel as a device with a status sensor and diagnostics, and it appears on the Panel Assistant page in the sidebar. Until setup is finished, the panel's own screen shows a QR code and a **Set up** button, so you can also finish from a phone or on the panel itself. To change the dashboard later, open the panel's device page in Home Assistant and select **Visit**. If you open the panel's address directly, use its reported HTTP port; the default is 8888.
 
 Continue with [Connect a panel](/home-assistant/connect-a-panel/).

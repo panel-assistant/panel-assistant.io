@@ -74,7 +74,7 @@ Getting an Android panel going usually means developer tools on your laptop, a t
     {
       icon: 'wave',
       title: 'Panel and house, working together',
-      text: 'Dims with the room and wakes as you approach. Where the panel lacks a sensor, Home Assistant drives the screen instead.',
+      text: 'Can dim with the room and wake at a wave of your hand. Where the panel lacks a sensor, Home Assistant drives the screen instead.',
     },
     {
       icon: 'grid',
@@ -111,8 +111,9 @@ It is the difference between a panel that lags and one that answers the moment y
   name="filter"
   alt="Of the 4,118 entities changing state in one home, Panel Assistant lets through the 54 that this panel's dashboard uses."
 >
-  Measured on one Sonoff NSPanel Pro: a dashboard page fed everything draws 5 frames a second. Fed
-  what it uses, 59.
+  Measured on two Sonoff NSPanel Pro 86 panels. In the Companion app, on the panel's own web engine
+  and fed everything, a dashboard page draws 5 frames a second. In Panel Assistant, on a newer web
+  engine and fed only what it uses, it draws 59.
 </Figure>
 
 </Spotlight>
@@ -139,7 +140,7 @@ Hardware support in Panel Assistant is data, not code. Every model is described 
 
 <Split title="Performance you can measure">
 
-Cheap panels are slow for reasons, and Panel Assistant shows you the reasons. The panel's status page measures tap latency, time to interactive, main-thread blocking, unexpected reloads and state updates per second, and shows the three entities with the largest state payload totals over the past hour, alongside CPU, memory and temperature. A likely-cause row reads all of that and tells you what is holding the panel back.
+Cheap panels are slow for reasons, and Panel Assistant shows you the reasons. The panel's status page measures tap latency, time to interactive, main-thread blocking, unexpected reloads and state updates per second, and shows the three entities with the largest state payload totals over the past hour, alongside CPU, memory and temperature. A likely-cause row weighs the tap, state-update, main-thread, reload and processor figures, along with the network path to Home Assistant, and names what is holding the panel back when one cause stands out.
 
 <Figure
   slot="figure"
@@ -156,7 +157,7 @@ Cheap panels are slow for reasons, and Panel Assistant shows you the reasons. Th
 
 <Split title="Fit it, forget it">
 
-A wall panel should behave like a light switch: always there, never needing you. Panel Assistant learns the normal light in the room and dims with it, uses calibrated proximity so the selected hand gesture wakes the screen, releases memory overnight while the screen is off, and reopens the last good dashboard by itself after a restart.
+A wall panel should behave like a light switch: always there, never needing you. Once you turn them on, [adaptive brightness](/manage/adaptive-brightness/) learns the normal light in the room and dims the screen with it, and [wake on wave](/manage/adaptive-proximity/) wakes the screen with a hand gesture on a panel with a usable proximity sensor. Panel Assistant also releases memory overnight while the screen is off, and reopens the last good dashboard by itself after a restart.
 
 </Split>
 
@@ -168,7 +169,7 @@ A panel with a microphone can act as a voice assistant for Home Assistant Assist
 
 <Split title="Vendor software, tamed">
 
-Panel Assistant takes over the home screen and gives a button-less panel an on-screen way to get around. It keeps a vendor's control widget from drawing over your dashboard, while refusing by design to touch anything the panel needs to stay alive.
+Panel Assistant takes over the home screen and gives a button-less panel an on-screen way to get around. On a panel with root or the root helper, it can also stop a vendor's control widget from drawing over your dashboard [once you choose that app](/manage/vendor-packages/), while refusing by design to touch anything the panel needs to stay alive.
 
 </Split>
 
@@ -194,7 +195,7 @@ Panel Assistant takes over the home screen and gives a button-less panel an on-s
   ]}
 >
 
-Three panel families have full hardware support today, owners have confirmed three more, one Shelly Wall Display X2i has been tested, and the rest of the Shelly Wall Display family is documented. Getting every Android wall panel worth mounting onto that list takes real hardware in real houses, which is where you come in.
+The Sonoff NSPanel Pro 86P and 120P, Tuya TPA10, Electron WF1589T and Shelly Wall Display X2i have full hardware support today, owners run Panel Assistant on six more models, and the rest of the Shelly Wall Display family is documented. Getting every Android wall panel worth mounting onto that list takes real hardware in real houses, which is where you come in.
 
 </Tiles>
 

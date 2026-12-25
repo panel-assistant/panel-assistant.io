@@ -18,7 +18,7 @@ If your panel is not listed, start with [device profiles](/reference/profiles/),
 
 <HardwareTable />
 
-The `support` column uses full (the project verified a hardware profile on a device it runs), preliminary (the project inspected a device it runs and the profile is still experimental), community-tested (owners run Panel Assistant on the model), owner report only (one report about the stated configuration, with no project validation), untested (a bundled profile matches or is expected to match, and device testing is pending), and research (firmware and documentation analysis).
+The `support` column uses full (the project verified a hardware profile on a device it runs), preliminary (the project inspected a device it runs and the profile is still experimental), community-tested (owners run Panel Assistant on the model), owner report only (one report about the stated configuration, with no project validation), untested (device testing is pending, and only some of these models have a bundled profile), and research (firmware and documentation analysis).
 
 :::tip
 Before modifying firmware on a rooted Tuya TPA10 or Electron WF1589T, read [Firmware backup and restore](/hardware/guides/firmware-backup-and-restore/). Those Rockchip panels use `adb reboot loader` and `rkdeveloptool` rather than the usual Android button combination. The guide does not apply to the Shelly family, an unrooted panel or uncharacterised hardware, and it does not yet document a write-ready Maskrom recovery path.
@@ -30,14 +30,14 @@ Some Android-based wall panels and smart displays ship with locked stock firmwar
 
 - **[Aqara Panel Hub S1 Plus](/hardware/panels/aqara/panel-hub-s1-plus/)** (`lumi.switch.agl003` / `lumi.switch.acn034`): locked bootloader and production Android 10 `user` build (`4.5.80_0016.0017`, `ro.secure=1`, `ro.adb.secure=1`, `ro.debuggable=0`, `persist.sys.usb.config=none`) with no user-facing Developer Options or ADB toggle in `LumiSettings`; 32-bit `armeabi-v7a` only, with owner-provisioned-tier hardware facts recorded on its page.
 - **[Amazon Echo Show 5 / 8 & Echo Spot (MT8163)](/hardware/panels/amazon/echo-show-5-gen2/)** (`checkers`, `cronos`, `crown`, `rook`): stock Fire OS is unsupported; 32-bit `armeabi-v7a` only, with import-only LineageOS 18.1 community profiles that, in Panel Assistant 1.1, add `ro.product.system.device` plus LineageOS build-identity guards, zero-root `AccessibilityService` posture, `brightness-zero` default screen-off (no `bl_power`), a dedicated ambient-light-only Echo Spot (`rook`) profile, and read-only camera-shutter handling (the earlier 1.0 `cronos` draft uses `brightness-zero` and predates the LineageOS guards and zero-root posture).
-- **[Lenovo ThinkSmart View](/hardware/panels/lenovo/thinksmart-view/)** (`CD-18781Y` / `starfire`): stock Lenovo firmware (Microsoft Teams or Zoom edition) is locked and unsupported; 32-bit `armeabi-v7a` only (`com.android.webview` ceiling Chromium 138 on Android 8.1), with an import-only LineageOS 15.1 (Android 8.1) community profile (profile revision `0.4.0` for panel app 1.1.0+ adds the `ro.lineage.device=starfire` guard; the linked `0.3.0` draft predates it) and owner-provisioned-tier hardware facts recorded on its page.
+- **[Lenovo ThinkSmart View](/hardware/panels/lenovo/thinksmart-view/)** (`CD-18781Y` / `starfire`): stock Lenovo firmware (Microsoft Teams or Zoom edition) is locked and unsupported; 32-bit `armeabi-v7a` only (`com.android.webview` ceiling Chromium 138 on Android 8.1), with an import-only LineageOS 15.1 (Android 8.1) community profile (the linked profile, revision `0.4.1`, needs panel app 1.1 and matches only LineageOS builds that report `ro.lineage.device=starfire`; the older `0.3.0` draft from panel app 1.0 has no such guard) and owner-provisioned-tier hardware facts recorded on its page.
 
 ## Guides and tools
 
 - [Gaining adb and root access](/hardware/guides/root-access/): the general picture, with links to each model's route.
 - [Updating the system WebView](/hardware/guides/update-the-webview/): the most common first-run failure on these panels, with per-panel stock versions and known-working replacements.
 - [Firmware backup and restore](/hardware/guides/firmware-backup-and-restore/): partition backup over the network and Loader-mode restore for rooted Rockchip panels.
-- [Firmware](/hardware/firmware/): the Sonoff NSPanel Pro firmware index and the flashing procedure.
+- [Firmware](/hardware/firmware/): the index of known Sonoff, Shelly and Meta Portal firmware builds, a Shelly update warning, and a link to the Sonoff NSPanel Pro flashing procedure.
 - [Third-party tools](/hardware/tools/): every external tool these pages rely on, and what each is for.
 
 ## Method
@@ -49,7 +49,7 @@ Some Android-based wall panels and smart displays ship with locked stock firmwar
 
 Corrections and additions for other panels are welcome.
 
-The `Native` navbar mode is enabled per profile, not tied to one manufacturer. The bundled WF1589T profile declares it because that firmware's Android navigation bar has been verified. Other profiles can enable the same mode once their system bar has been confirmed.
+The `Native` navbar mode is not tied to one manufacturer. A profile can declare whether the panel has its own Android navigation bar; where it says nothing, the panel app checks the firmware and offers `Native` if Android reports a bar. The bundled WF1589T profile declares it because that firmware's Android navigation bar has been verified.
 
 ## Performance comparison
 

@@ -27,7 +27,7 @@ The Lenovo Smart Clock 2 (`LenovoCD-24502F`, board `Helios`) is a 4.0-inch count
 
 With 1 GB RAM and Android 10 Go low-RAM restrictions, heavy Home Assistant dashboards or simultaneous WebView and camera streaming can trigger out-of-memory kills. Keep dashboards lightweight, such as a bedside clock or compact tile cards sized for the 480×800 screen.
 
-All APKs, Built-in Renderer bundles and native helpers must provide `armeabi-v7a` binaries because 64-bit `arm64-v8a` binaries cannot run. Stock AOSP `com.android.webview` on API 29 is outdated, and the system CA store includes `ISRG Root X1` (`6187b673.0`) but lacks `ISRG Root X2` (`8794b4e3.0`). Upgrade `armeabi-v7a` `com.android.webview` (avoid older Bromite builds with reverse-proxy regressions) or use the `armeabi-v7a` Built-in Renderer.
+All APKs, Built-in Renderer bundles and native helpers must provide `armeabi-v7a` binaries because 64-bit `arm64-v8a` binaries cannot run. Stock AOSP `com.android.webview` on API 29 is outdated, and the system CA store includes `ISRG Root X1` (`6187b673.0`) but lacks `ISRG Root X2` (`8794b4e3.0`). Upgrade `armeabi-v7a` `com.android.webview` (avoid older Bromite builds with reverse-proxy regressions). The built-in renderer draws with this same system WebView, so it needs the upgrade too.
 
 ## Vendor packages
 
@@ -36,9 +36,9 @@ When Panel Assistant is the owner-selected launcher, the following stock package
 - `com.google.assistant.launcher`
 - `com.google.android.apps.mediashell` (Cast receiver)
 - `com.google.assistant.core`
-- `com.google.android.updater`
+- `com.google.assistant.display.android.updater`
 - `com.google.android.marvin.talkback`
-- `lenovoAdminAgent` and `AsseccoryOTA` (dock OTA)
+- `com.lenovo.mdm.admin.agent` (`lenovoAdminAgent`) and `com.tonly.helios.ota` (`AsseccoryOTA`, dock OTA)
 
 Keep `com.google.oem` enabled unless verified unused on the target unit.
 
@@ -49,4 +49,4 @@ Follow the [community catalogue procedure](/reference/profiles/community/) to im
 1. Confirm that the Profiles page shows `Unofficial Lenovo Smart Clock 2 (CD-24502F)` as active and does not roll back to Generic.
 2. Check brightness dimming, screen off and wake from both the panel UI and Home Assistant.
 3. Verify that ambient light and proximity readings respond to real changes, and check the volume keys and rear mic-mute slider.
-4. Exercise **Roll back** before relying on the profile unattended.
+4. Before relying on the profile unattended, practise going back. On the Profiles page, under **Your panels**, change the clock to **Automatic**, check that its profile changes, then choose this profile again. **Roll back to last working profile**, under **Recovery**, is not available while a profile is chosen for the clock.

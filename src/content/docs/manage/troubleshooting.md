@@ -3,9 +3,9 @@ title: Troubleshooting
 description: The things that usually go wrong with a wall panel, and where to look first.
 ---
 
-Start with the panel's device in Home Assistant, which has a status sensor and a diagnostics download, and with the panel's own status page: use **Visit** on its device page in Home Assistant. Its `/diag` report answers most of the questions below without guesswork.
+Start with the panel's device in Home Assistant, which has a status sensor and a diagnostics download. Then select **Visit** on its device page to open the panel in the Panel Assistant sidebar. The **Diagnostics dump** (`/diag`) on its **Capabilities** card answers most of the questions below without guesswork. If Home Assistant cannot reach the panel, open the report in a browser at the panel's own address (`http://<panel>:8888/diag` with the default port).
 
-When you need to see what the panel is doing as it happens, the **Logs** tab on that page streams the panel app's own log live, with tokens and passwords redacted. In Panel Assistant 1.1, to see lines from every connected panel in one list, open **All panels** in the Panel Assistant sidebar and choose its **Logs** tab; it can be filtered by panel, source (App, System or Browser console) and minimum level. While the destination under **Settings** on the same page is Off, the tab shows live lines only while it is open. The tab keeps lines in memory only, so a Home Assistant restart clears them; a destination you choose may keep its own copy.
+When you need to see what the panel is doing as it happens, open the panel app's live log, which has tokens and passwords redacted. In Panel Assistant 1.0, use the **Logs** tab on the panel's own page. In Panel Assistant 1.1 that tab is gone: open **All panels** in the Panel Assistant sidebar and choose its **Logs** tab, which lists lines from every connected panel and can be filtered by panel, source (App, System or Browser console) and minimum level. While the destination under **Settings** on the same page is Off, the tab shows live lines only while it is open. The tab keeps lines in memory only, so a Home Assistant restart clears them; a destination you choose may keep its own copy.
 
 ![The Logs tab of the panel's web interface, streaming the panel app's live log with a filter box and Follow and Pause controls](/screenshots/ui-logs-dark.png)
 
@@ -42,11 +42,13 @@ Where the steps below tell you to add the integration again, if the panel is alr
 
 ### No APK was installed
 
-If the message says that nothing was installed, that the app was not installed, or that no APK was installed, the install stopped before it changed anything. Check that the panel is switched on and on your network at the same address, then add the Panel Assistant integration again and enter the same address. Home Assistant checks the panel again before it changes anything. If the install stops at the same place a second time, look at the panel and follow the next section if Panel Assistant is on it.
+If the message says that nothing was installed, that the app was not installed, that no APK was installed, or that no panel change was made, the install stopped before it changed anything. Check that the panel is switched on and on your network at the same address, then add the Panel Assistant integration again and enter the same address. Home Assistant checks the panel again before it changes anything. If the install stops at the same place a second time, look at the panel and follow the next section if Panel Assistant is on it.
 
 ### Installed but not started or checked
 
-If the message says that Panel Assistant is installed but Home Assistant could not start, reach or finish checking it, the app is on the panel and only the last step is missing. Open Panel Assistant from the panel's app list and wait for its setup screen. Then add the Panel Assistant integration again with the same address: when the app answers, Home Assistant offers to connect it ("Panel Assistant is installed but not connected") and installs nothing. If Home Assistant says the panel already has a different build from the one you chose, it leaves that build in place: once the app is open on the panel, close the dialog and add the panel again to connect it. If Panel Assistant does not open, or its setup screen never appears, do not retry the automatic install: ask for help as the next section describes.
+If the message says that Panel Assistant is installed but Home Assistant could not start, reach or finish checking it, the app is on the panel and only the last step is missing. Open Panel Assistant from the panel's app list and wait for its setup screen. Then add the Panel Assistant integration again with the same address: when the app answers, Home Assistant installs nothing and offers to connect the panel. If it shows "Finish setting up this panel", choose **Open the setup wizard**, and the panel is connected as soon as its setup is done. If the panel's setup is already complete, it shows "Panel Assistant is installed but not connected" instead: choose **Connect to Home Assistant**.
+
+If Home Assistant says the panel already has a different build from the one you chose, it leaves that build in place: once the app is open on the panel, close the dialog and add the panel again to connect it. If Panel Assistant does not open, or its setup screen never appears, do not retry the automatic install: ask for help as the next section describes.
 
 ### The install may have changed the panel
 
