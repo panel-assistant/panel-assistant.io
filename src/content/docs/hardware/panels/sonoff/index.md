@@ -33,7 +33,7 @@ On some firmware this also turns on network adb, so the case can stay closed.
 
 To check, run `adb connect <panel-ip>:5555` on your computer. Your router's list of connected devices shows the panel's address.
 
-If it connects, skip the commands in step 2. If not, follow the USB steps for older firmware.
+If it connects, skip the commands in step 2. If not, use the USB steps for older firmware. On a 120P, those steps can erase its apps and settings.
 
 **Older firmware:** use the USB port inside the case.
 

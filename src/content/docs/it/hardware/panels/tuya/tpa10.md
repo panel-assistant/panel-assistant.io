@@ -133,19 +133,19 @@ adb -s $IP shell su root id                           # confirm it prints uid=0(
 
 # 1. push the new WebView, and back up the current WebView + package database first:
 adb -s $IP push lineageos-webview-150.0.7871.63-arm.apk /data/local/tmp/wv-new.apk
-adb -s $IP shell su root sh -c 'cp /product/app/webview/webview.apk /data/local/tmp/webview.bak;
-                                cp /data/system/packages.xml /data/local/tmp/packages.xml.bak'
+adb -s $IP shell "su root sh -c 'cp /product/app/webview/webview.apk /data/local/tmp/webview.bak;
+                                cp /data/system/packages.xml /data/local/tmp/packages.xml.bak'"
 
 # 2. replace the system WebView APK (remount /product read-write first — verity must already be off;
 #    a never-modified panel needs a one-time `adb root && adb disable-verity && adb reboot` beforehand):
-adb -s $IP shell su root sh -c 'mount -o rw,remount /product;
+adb -s $IP shell "su root sh -c 'mount -o rw,remount /product;
     cp /data/local/tmp/wv-new.apk /product/app/webview/webview.apk;
     chmod 644 /product/app/webview/webview.apk; chown root:root /product/app/webview/webview.apk;
-    restorecon /product/app/webview/webview.apk'
+    restorecon /product/app/webview/webview.apk'"
 
 # 3. remove the single <package name="com.android.webview" …>…</package> element from packages.xml.
 #    Do NOT hand-edit it — pull it, let a parser remove exactly that element, then push it back:
-adb -s $IP shell su root sh -c 'cp /data/system/packages.xml /data/local/tmp/pkgs.xml; chmod 644 /data/local/tmp/pkgs.xml'
+adb -s $IP shell "su root sh -c 'cp /data/system/packages.xml /data/local/tmp/pkgs.xml; chmod 644 /data/local/tmp/pkgs.xml'"
 adb -s $IP pull /data/local/tmp/pkgs.xml packages.xml
 python3 - <<'PY'
 import xml.etree.ElementTree as ET
@@ -160,9 +160,9 @@ open('packages.xml', 'w', encoding='utf-8').write(new)
 print('removed com.android.webview; XML still valid')
 PY
 adb -s $IP push packages.xml /data/local/tmp/pkgs.new
-adb -s $IP shell su root sh -c 'cp /data/local/tmp/pkgs.new /data/system/packages.xml;
+adb -s $IP shell "su root sh -c 'cp /data/local/tmp/pkgs.new /data/system/packages.xml;
     chown system:system /data/system/packages.xml; chmod 660 /data/system/packages.xml;
-    restorecon /data/system/packages.xml'
+    restorecon /data/system/packages.xml'"
 
 # 4. reboot — PackageManager registers the new WebView fresh:
 adb -s $IP reboot

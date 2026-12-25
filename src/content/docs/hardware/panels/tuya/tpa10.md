@@ -103,6 +103,8 @@ The stock WebView on `2.6.8-beta.33` is **Chrome 83**. These steps replace it wi
 
 A plain `adb install -r` fails the first time with `INSTALL_FAILED_UPDATE_INCOMPATIBLE`. A `com.google.android.webview` build installs but is never selected.
 
+Before you start, [back up the firmware](/hardware/guides/firmware-backup-and-restore/).
+
 **1. Download the WebView** to your computer:
 
 ```
@@ -129,23 +131,23 @@ adb -d root && adb -d disable-verity && adb -d reboot   # -d uses the USB connec
 
 ```bash
 adb -s $IP push lineageos-webview-150.0.7871.63-arm.apk /data/local/tmp/wv-new.apk
-adb -s $IP shell su root sh -c 'cp /product/app/webview/webview.apk /data/local/tmp/webview.bak;
-                                cp /data/system/packages.xml /data/local/tmp/packages.xml.bak'
+adb -s $IP shell "su root sh -c 'cp /product/app/webview/webview.apk /data/local/tmp/webview.bak;
+                                cp /data/system/packages.xml /data/local/tmp/packages.xml.bak'"
 ```
 
 **5. Replace the WebView file.**
 
 ```bash
-adb -s $IP shell su root sh -c 'mount -o rw,remount /product;
+adb -s $IP shell "su root sh -c 'mount -o rw,remount /product;
     cp /data/local/tmp/wv-new.apk /product/app/webview/webview.apk;
     chmod 644 /product/app/webview/webview.apk; chown root:root /product/app/webview/webview.apk;
-    restorecon /product/app/webview/webview.apk'
+    restorecon /product/app/webview/webview.apk'"
 ```
 
 **6. Remove the old WebView's entry from `packages.xml`.** Do not edit the file by hand, and stop if the script reports an error.
 
 ```bash
-adb -s $IP shell su root sh -c 'cp /data/system/packages.xml /data/local/tmp/pkgs.xml; chmod 644 /data/local/tmp/pkgs.xml'
+adb -s $IP shell "su root sh -c 'cp /data/system/packages.xml /data/local/tmp/pkgs.xml; chmod 644 /data/local/tmp/pkgs.xml'"
 adb -s $IP pull /data/local/tmp/pkgs.xml packages.xml
 python3 - <<'PY'
 import xml.etree.ElementTree as ET
@@ -165,9 +167,9 @@ PY
 
 ```bash
 adb -s $IP push packages.xml /data/local/tmp/pkgs.new
-adb -s $IP shell su root sh -c 'cp /data/local/tmp/pkgs.new /data/system/packages.xml;
+adb -s $IP shell "su root sh -c 'cp /data/local/tmp/pkgs.new /data/system/packages.xml;
     chown system:system /data/system/packages.xml; chmod 660 /data/system/packages.xml;
-    restorecon /data/system/packages.xml'
+    restorecon /data/system/packages.xml'"
 adb -s $IP reboot
 ```
 
@@ -180,7 +182,7 @@ Android's own WebView settings may still show `83.0.4103.120` after a successful
 - `/data/local/tmp/webview.bak` to `/product/app/webview/webview.apk`
 - `/data/local/tmp/packages.xml.bak` to `/data/system/packages.xml`
 
-Use the same `mount`, `chown`, `chmod` and `restorecon` commands as in steps 5 and 7.
+Use the same `mount`, `chown`, `chmod` and `restorecon` commands as in steps 5 and 7. If the panel does not answer, see [Rescue a stuck panel](/hardware/guides/rescue-a-stuck-panel/).
 
 Later LineageOS versions install with `adb install -r`. The update to **156.0.8078.47** worked on the tested build. [Cromite 147](/hardware/tools/) is a fallback, but camera streams then need a tap to start.
 

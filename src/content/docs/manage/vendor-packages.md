@@ -15,6 +15,8 @@ Only tame vendor software you recognise. When in doubt, leave it alone. Disablin
 If that happens and you can still open the **Vendor packages** card, use **Re-enable** there.
 :::
 
+On a Tuya TPA10, [get adb working and replace its hardware buttons first](/hardware/panels/tuya/tpa10/#gaining-adb-and-root-access), or you can be locked out.
+
 1. In Home Assistant, open **Panel Assistant** in the sidebar and choose the panel.
 2. Open **Install** and find the **Vendor packages** card.
 3. Press **Find a package…** and look under **Recommended for this panel** first. A short note on each app explains why it is listed.

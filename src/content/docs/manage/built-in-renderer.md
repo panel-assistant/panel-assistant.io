@@ -23,6 +23,8 @@ On a panel that is already set up:
 
 If the dashboard is the wrong size, change **Zoom (%)**, an advanced setting that starts at 100%, or see [display sizing](/manage/display-sizing/).
 
+To return to the main dashboard when nobody touches the panel, set **Idle return to home (min)** in the **Dashboard** card. `0` turns it off. **Home dashboard** chooses where it returns.
+
 ## Entity filter
 
 The filter makes Home Assistant send the panel only the entities its dashboard uses. This is usually the [biggest improvement on a slow panel](/manage/performance/). It works only with the built-in renderer.

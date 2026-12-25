@@ -17,7 +17,9 @@ Send the Panel Assistant developer a direct message on [Discord](https://panel-a
 
 ## 2. Connect your panel over ADB
 
-[Turn on ADB debugging](/install/prepare-a-panel/), then connect over USB or the network.
+[Turn on ADB debugging](/install/prepare-a-panel/), then [connect over USB or the network](/hardware/guides/rescue-a-stuck-panel/#option-b-recover-over-adb).
+
+**Before you open the panel or plug in a USB cable, switch off its mains breaker.** Never connect mains power and computer USB together. On a Sonoff NSPanel Pro 120P, use the network, because USB can erase its apps and settings.
 
 On macOS or Linux, [install `adb`](/hardware/guides/rescue-a-stuck-panel/#option-b-recover-over-adb) first.
 
