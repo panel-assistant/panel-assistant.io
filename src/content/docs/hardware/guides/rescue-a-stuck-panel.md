@@ -1,55 +1,56 @@
 ---
 title: Rescue a stuck panel
-description: Plain-English recovery steps for buttonless Android wall panels, starting with electrical safety and non-destructive fixes before vendor recovery routes.
+description: Recovery steps for a stuck Android wall panel, starting with electrical safety and fixes that keep your data.
 sidebar:
   label: Rescue a stuck panel
   order: 4
 ---
 
-Most Android recovery guides start with "hold Volume Down and Power". Wall panels rarely have those buttons, so when a screen goes black, a launcher freezes or an update stalls, it is easy to assume the hardware is ruined.
+Black screen, frozen launcher or stalled update? Read the safety steps below first.
 
-In most cases it is not. Start with the safety checks below, try the non-destructive fixes first, and only use destructive app removal or a vendor recovery route if the panel cannot be reached any other way.
-
-:::caution
-This guide covers owner recovery using standard Android tools, a USB keyboard and the maker's own recovery modes. It does not cover unlocking bootloaders, gaining root access or bypassing vendor security.
-:::
+Plug in a USB keyboard and try [Option A](#option-a-plug-in-a-usb-keyboard). If that fails, use [Option B](#option-b-recover-over-adb) with a computer.
 
 ## Safety and cables first
 
-Check power safety and your USB cable before you touch any recovery tool.
-
 :::danger
-**Switch off the mains breaker** and remove the panel from its wall backbox before opening any rear cover or plugging a USB cable into a computer. Never connect mains power and computer USB at the same time on a panel whose USB port sits behind the mains backplate.
+**Switch off the mains breaker** and take the panel off its wall backbox. Do this before you open a rear cover or plug in a computer USB cable. If the USB port sits behind the mains backplate, never connect mains power and computer USB together.
 :::
 
-- **Use a data-capable USB cable.** Charge-only cables are the most common reason a computer never detects a panel. If you are unsure, test the cable with a phone first and confirm it transfers data.
-- **Use the OTG port.** Many wall panels have one USB port for peripherals (host-only) and a separate **OTG** port (often USB-C or recessed micro-USB) for talking to a computer. Connect your computer to the OTG port.
+- **Use a data-capable USB cable.** A computer cannot detect a panel through a charge-only cable.
+- **Use the OTG port for a computer.** It is often USB-C or a recessed micro-USB.
 
 ## Stage 1: rescue without wiping
 
-Most stuck wall panels are software stalls rather than hardware failures: a frozen third-party launcher, a broken WebView update, a disabled home app or a bad display size setting. Android is often still running underneath, so try these reversible fixes first without deleting app data or flashing firmware.
+### Option A: plug in a USB keyboard
 
-### Option A: plug in a USB keyboard (no computer needed)
+Plug any standard USB keyboard into the panel's USB or OTG port, with an adapter if needed.
 
-If the touchscreen is frozen or ADB is turned off, plug any standard USB keyboard into the panel's USB or OTG port (using a USB-A to USB-C adapter if needed).
-
-- **`Win + I`**: opens Android Settings directly (Android 14 and newer). On older panels use `Win + N` below.
-- **`Win + N`**: pulls down the notification shade so you can click the gear icon for Settings.
-- **`Alt + Tab`**: switches away from a stuck foreground app.
+- **`Win + I`**: open Android Settings (Android 14 and newer).
+- **`Win + N`**: on older panels, open the notification shade, then click the gear icon for Settings.
+- **`Alt + Tab`**: switch away from a stuck app.
 - **`Win + Backspace`** and **`Win + Enter`**: Back and Home.
-- **Inside Android Recovery**: use the **Up and Down arrow keys** and **Enter** to move through menus when the panel has no Volume or Power buttons.
+- **Up and Down arrow keys** and **Enter**: move through the Android Recovery menus.
 
-### Option B: recover over ADB from a computer
+### Option B: recover over ADB
 
-Install Google's free Android Platform Tools (`adb`) on your computer:
+Install Android Platform Tools (`adb`) on your computer:
 
-- **Windows**: download the official [Android SDK Platform Tools ZIP](https://developer.android.com/tools/releases/platform-tools), extract it to a simple folder such as `C:\platform-tools`, and open **PowerShell** in that folder.
+- **Windows**: download the [Platform Tools ZIP](https://developer.android.com/tools/releases/platform-tools). Extract it to `C:\platform-tools`, then open **PowerShell** in that folder.
 - **macOS**: run `brew install --cask android-platform-tools` in Terminal.
 - **Linux (Debian/Ubuntu)**: run `sudo apt install adb fastboot`.
 
-Next, connect to the panel and save its exact target ID in `TARGET` (or `$TARGET` in PowerShell) so every command reaches only that panel even if another Android device is connected. Use **either** the network block **or** the USB-OTG block for your computer.
+If you turned on **Keep ADB off** for this panel, turn it off on the panel's own settings page.
 
-**macOS and Linux (Terminal), over the network** (network ADB is already on at boot on Smatek S9E, Sunworld YC-SM55P on Android 14 V0.02, ZHICAI SMT1019 V2.0, and Sonoff NSPanel Pro with Developer Mode enabled):
+Run **one** block below, for your computer and connection. It sets `TARGET`, which later commands use.
+
+Network ADB is already on at boot on these panels:
+
+- Smatek S9E on `1.0.2` and `1.1.0`
+- Sunworld YC-SM55P on Android 14 `V0.02` (USB ADB is on too)
+- ZHICAI SMT1019 V2.0
+- Sonoff NSPanel Pro with Developer Mode enabled
+
+**macOS and Linux, network:**
 
 ```bash
 PANEL_IP=192.168.1.50        # replace with your panel's IP address
@@ -58,14 +59,14 @@ adb connect "$TARGET"
 adb devices
 ```
 
-**macOS and Linux (Terminal), over USB-OTG** (run `adb devices` first to read the panel's USB serial, then set `TARGET`):
+**macOS and Linux, USB-OTG:**
 
 ```bash
 adb devices
 TARGET=YOUR_USB_SERIAL       # replace with the serial printed by adb devices
 ```
 
-**Windows (PowerShell, inside `C:\platform-tools`), over the network:**
+**Windows PowerShell, network:**
 
 ```powershell
 $PANEL_IP = "192.168.1.50"   # replace with your panel's IP address
@@ -74,18 +75,16 @@ $TARGET = "${PANEL_IP}:5555"
 .\adb.exe devices
 ```
 
-**Windows (PowerShell, inside `C:\platform-tools`), over USB-OTG** (run `.\adb.exe devices` first to read the panel's USB serial, then set `$TARGET`):
+**Windows PowerShell, USB-OTG:**
 
 ```powershell
 .\adb.exe devices
 $TARGET = "YOUR_USB_SERIAL"  # replace with the serial printed by adb devices
 ```
 
-Look for your target listed as `device` (not `unauthorized`). If it says `unauthorized`, look at the panel's screen and tap **Allow**. If the list is empty, recheck your cable and OTG port.
+Your panel should be listed as `device`. If it says `unauthorized`, tap **Allow** on the panel's screen. If the list is empty, recheck your cable and OTG port.
 
-If you turned on **Keep ADB off** for this panel, turn it off on the panel's own settings page first. While the panel is connected to Home Assistant, that setting closes ADB over both the network and USB.
-
-Once the panel answers, run only the reversible command that matches your symptom. On Windows PowerShell, use `.\adb.exe -s $TARGET` and `$VAR = "value"` in place of `adb -s "$TARGET"` and `VAR=value`. None of these commands erase app data:
+Run only the command that matches your symptom. On Windows, use `.\adb.exe -s $TARGET` in place of `adb -s "$TARGET"`, and `$VAR = "value"` in place of `VAR=value`.
 
 ```bash
 # Wake a stuck black screen and raise brightness
@@ -114,11 +113,11 @@ adb -s "$TARGET" shell cmd package set-home-activity "$HOME_ACTIVITY"
 adb -s "$TARGET" shell pm enable com.android.webview
 ```
 
-## Removing a broken app or standalone WebView update (deletes that app's data)
+## Removing a broken app or standalone WebView update
 
-:::caution
-`adb uninstall` **permanently deletes that app's local settings and data**. Try `pm disable-user` above first. Use uninstall only for a broken third-party app or standalone WebView update whose data you do not need to keep. To remove Panel Assistant itself, use **Remove from this panel** in Home Assistant instead (see [Before you remove ha-paneld](/manage/removal-risks/)).
-:::
+Uninstalling **permanently deletes that app's local settings and data**. Try `pm disable-user` above first. Uninstall only a broken third-party app or standalone WebView update whose data you do not need.
+
+To remove Panel Assistant itself, use **Remove from this panel** in Home Assistant instead. See [Before you remove ha-paneld](/manage/removal-risks/).
 
 ```bash
 # Permanently remove a broken third-party app or standalone WebView update and its data
@@ -128,30 +127,95 @@ adb -s "$TARGET" uninstall "$BROKEN_PKG"
 
 ## Stage 2: vendor recovery routes
 
-Use these routes only when Stage 1 cannot reach the panel. A factory restore or full image flash erases user data on the panel.
+Use these only when Stage 1 cannot reach the panel. **A factory restore or full image flash erases user data on the panel.**
+
+If ADB answers on a Sonoff, Smatek S9E or Tuya TPA10, run `adb -s "$TARGET" reboot recovery` or `adb -s "$TARGET" reboot loader`. Otherwise, find your panel below.
+
+After a firmware restore, wait **3 to 5 minutes** for the first Android boot without cutting power. Interrupting it can re-trigger recovery loops on Sonoff and Smatek boards. Disconnect the computer USB cable before you put the panel back on its wall backbox.
+
+### Sonoff NSPanel Pro 86P, 120P and Gen2 86
+
+- **If ADB does not answer:** use **5 interrupted power cycles** to start a factory restore. **This erases the panel.** It returns to the firmware in its recovery partition, often the older version it shipped with.
+  1. Switch power off during the boot logo, before Android finishes loading.
+  2. Wait 5 seconds, then switch power back on.
+  3. Repeat 5 times.
+- **USB recovery (86P or 120P only):** disconnect mains, connect USB-OTG and follow the [per-panel firmware notes](/hardware/guides/firmware-backup-and-restore/#per-panel-notes). Do not use `rkdeveloptool` on any of these panels.
+- **Never erase** `STSN`, `keypart`, `smatek`, `security`, `trust`, `vendor_storage` or `misc`.
+- **Never flash** Gen 1 MG21 `.gbl` radio files onto a Gen2 MG24 panel.
+
+More: [Sonoff panels](/hardware/panels/sonoff/).
+
+### Smatek S9E
+
+- **On `1.0.2` only:** switching power off during boot 5 times starts recovery. **`1.1.0` removes this.**
+- **Check your power type** before connecting USB-OTG: mains (`100–240 V`) or PoE/DC (`S9PE-NZ`).
+- **If ADB does not answer:** disconnect mains and restore a full factory `.img` over USB-OTG with [`RKDevTool` on Windows](#setting-up-rockchip-tools-rockchip-panels-only). Ask Smatek support for your exact model's image.
+- **On `1.1.0`, keep at least 100 MB free on `/data`.** With less, `storage_detection.sh` can wipe `/data` automatically.
+- **Never erase** `vendor_storage`, `security`, `trust` or `baseparameter`.
+
+More: [Smatek S9E](/hardware/panels/smatek/s9e/).
+
+### ZHICAI SMT1019, Electron WF2489T and SMT156
+
+**Never wipe or format the `updatekey` partition.**
+
+1. Set up the [Rockchip tools](#setting-up-rockchip-tools-rockchip-panels-only).
+2. If ADB still answers, click **Switch** in `RKDevTool` or run `adb -s "$TARGET" reboot loader`.
+3. If not, press the recessed **pinhole upgrade button** with a SIM ejector tool or paperclip. Hold it while plugging USB-OTG into the computer. Release it when `RKDevTool` shows `Found One LOADER Device`, or `rkdeveloptool ld` shows `Loader`.
+4. Flash the full factory `.img` with `RKDevTool` (`Upgrade Firmware`) on Windows.
+
+More: [Electron WF2489T](/hardware/panels/electron/wf2489t/).
+
+### Sunworld / Portworld YC-SM55P
+
+- **If ADB does not answer:** disconnect power and open the rear cover. Hold the internal `RECOVERY` switch while powering over USB-OTG to enter Loader/Recovery. The `MASKROM` switch is for low-level Rockchip rescue.
+- **32-bit APKs will not install.** Android 14 `V0.02` is `arm64-v8a` only.
+
+More: [Sunworld YC-SM55P](/hardware/panels/sunworld/yc-sm55p/).
+
+### Tuya TPA10
+
+- **For Android Recovery:** hold the **bottom-right physical button** while powering on from the **wall backplate**.
+- **For Rockchip Loader mode:** take the panel off the wall backplate. Hold the same button while connecting **USB-C power only**. Then use `RKDevTool` or `rkdeveloptool` over USB-C OTG.
+- **Do not press the recessed pin-hole.**
+- **Never erase `vendor_storage`.** Never mix `boot`, `dtbo` and `vbmeta` images from different hardware revisions.
+- **Before accepting a vendor update**, check the [TPA10 page](/hardware/panels/tuya/tpa10/). Vendor `2.9.604` and `3.x` updates replace the `2.6.8` build.
+
+### Shelly Wall Display family
+
+- **If the panel is on the network:** use Shelly's on-device reset or local HTTP `POST /rpc/Shelly.FactoryReset`.
+- **If ADB answers:** disable or remove the broken app and re-enable `cloud.shelly.stargate`.
+- **On firmware `2.8.6` and `2.8.7`:** a factory reset does **not** downgrade `/system/priv-app` to `2.8.5`. `Shelly.UninstallAllUpdates` is removed.
+- Shelly publishes no official full Rockchip or MediaTek factory recovery images.
+- **V2 / X2i:** five interrupted power cycles do **not** start recovery.
+- **Never copy** `security` or `trust` partitions between units.
+
+More: [Shelly Wall Displays](/hardware/panels/shelly/).
+
+### Meta Portal family
+
+**Do not factory reset a working Meta Portal** unless you have verified that Meta's sign-in servers still activate your account. A reset wipes provisioning and traps the panel at online Meta sign-in.
+
+Restart the panel, or recover it over USB-C ADB (`Settings → Debug → ADB enabled`). The bootloader is locked, so you cannot flash an image.
+
+More: [Meta Portal](/hardware/panels/meta/).
+
+### Lenovo ThinkSmart View and Amazon Echo Show (LineageOS)
+
+Only for units already running LineageOS.
+
+1. Hold **Volume Up** (or **Volume Down**, depending on the model) at power-on to enter LineageOS Recovery.
+2. Choose **Apply update → Apply from ADB**.
+3. Run `adb -s "$TARGET" sideload lineage.zip`. This repairs the system without wiping your data.
+
+More: [Lenovo ThinkSmart View](/hardware/panels/lenovo/thinksmart-view/) and [Amazon Echo Show](/hardware/panels/amazon/echo-show-5-gen2/).
 
 ### Setting up Rockchip tools (Rockchip panels only)
 
-Most wall panels below use a Rockchip processor. You only need these tools if ADB cannot reach the panel and you are restoring an official factory firmware image over USB-OTG.
+- **Windows**: install Rockchip `DriverAssitant_v5.1.1` (`DriverInstall.exe`), then **reboot Windows**. Open `RKDevTool` (`v3.30`) and look for `Found One LOADER Device` or `Found One MASKROM Device`.
+- **Debian or Ubuntu**: run `sudo apt install rkdeveloptool`.
+- **macOS**: build it as described in [Setting up rkdeveloptool](/hardware/guides/firmware-backup-and-restore/#setting-up-rkdeveloptool).
 
-- **Windows**: install Rockchip `DriverAssitant_v5.1.1` (`DriverInstall.exe`), then **reboot Windows**. Windows will not bind the Rockchip USB device reliably until you restart. After rebooting, launch `RKDevTool` (`v3.30`) and look for `Found One LOADER Device` (or `Found One MASKROM Device`) in the bottom status bar.
-- **macOS and Linux**: install `rkdeveloptool` with `sudo apt install rkdeveloptool` on Debian or Ubuntu, or build it on a Mac as described in [Setting up rkdeveloptool](/hardware/guides/firmware-backup-and-restore/#setting-up-rkdeveloptool). Check detection with `rkdeveloptool ld`, which prints `Loader` or `Maskrom` when connected. It can write single partitions but cannot install a full factory image; use `RKDevTool` on Windows for that.
+On macOS and Linux, `rkdeveloptool ld` prints `Loader` or `Maskrom` when the panel is connected. It cannot install a full factory image. Use `RKDevTool` on Windows for that.
 
-After a firmware restore completes, wait **3 to 5 minutes** for the first Android boot without cutting power. Interrupting power during first boot can re-trigger recovery loops on Sonoff and Smatek boards. Disconnect the computer USB cable before remounting the panel on its wall backbox.
-
-### Per-panel recovery table
-
-| Panel family                                                                                                                                         | Buttons or switches                                                                                                           | Buttonless recovery entry                                                                                                                                                                                                                                                                                                                                                        | Bootloader or factory restore                                                                                                                                                                                                                                                                                                                                       | Critical warnings                                                                                                                                                                                                                                                                                      |
-| ---------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| **[Sonoff NSPanel Pro 86P, 120P and Gen2 86](/hardware/panels/sonoff/)**                                                                             | None on the front bezel                                                                                                       | **5 interrupted power cycles** start a factory restore. **This erases the panel:** it goes back to the firmware kept in its recovery partition, often the older version it shipped with, and Panel Assistant and its settings are removed. To start it, switch power off during the boot logo before Android finishes loading, wait 5 seconds and power back on. Repeat 5 times. | If ADB answers: `adb -s "$TARGET" reboot recovery` or `adb -s "$TARGET" reboot loader`. Otherwise, on an 86P or 120P, disconnect mains, connect USB-OTG and follow the [per-panel firmware notes](/hardware/guides/firmware-backup-and-restore/#per-panel-notes). They give no USB recovery tool for the Gen2 86. `rkdeveloptool` is not the route for any of them. | Never erase `STSN`, `keypart`, `smatek`, `security`, `trust`, `vendor_storage` or `misc` (they hold serials, keys, MAC addresses and Gen2 relay persistence). Never flash Gen 1 MG21 `.gbl` radio files onto a Gen2 MG24 panel.                                                                        |
-| **[Smatek S9E](/hardware/panels/smatek/s9e/)**                                                                                                       | Four front function buttons (no Volume/Power recovery combo)                                                                  | **Network ADB (`:5555`) is on at every boot** on both `1.0.2` and `1.1.0`, so try `adb connect "$TARGET"` first. `1.0.2` also keeps the 5-power-cycle recovery trigger; **`1.1.0` removes it**.                                                                                                                                                                                  | If ADB answers: `adb -s "$TARGET" reboot recovery` or `adb -s "$TARGET" reboot loader`. Otherwise disconnect mains and restore a full factory `.img` over USB-OTG with `RKDevTool` on Windows; `rkdeveloptool` cannot install one. The original Smatek download links no longer work, so ask Smatek support for the image for your exact model.                     | Check whether your unit is mains (`100–240 V`) or PoE/DC (`S9PE-NZ`) and disconnect mains before USB-OTG. On `1.1.0`, keep at least 100 MB free on `/data` so `storage_detection.sh` does not trigger an automatic `/data` wipe. Never erase `vendor_storage`, `security`, `trust` or `baseparameter`. |
-| **[ZHICAI SMT1019, Electron WF2489T and SMT156](/hardware/panels/electron/wf2489t/)**                                                                | Recessed **pinhole upgrade button**                                                                                           | Hold the pinhole button with a SIM ejector tool or paperclip while plugging USB-OTG into the computer until `RKDevTool` shows `Found One LOADER Device` (or `rkdeveloptool ld` shows `Loader`), then release.                                                                                                                                                                    | From Loader mode, flash the full factory `.img` with `RKDevTool` (`Upgrade Firmware`) on Windows; `rkdeveloptool` cannot install one. If ADB still answers, click **Switch** in `RKDevTool` or run `adb -s "$TARGET" reboot loader`.                                                                                                                                | **Never wipe or format the `updatekey` partition.** It holds factory proximity calibration and microphone DSP licence files. On Windows, reboot after installing `DriverAssitant_v5.1.1`.                                                                                                              |
-| **[Sunworld / Portworld YC-SM55P](/hardware/panels/sunworld/yc-sm55p/)**                                                                             | Internal PCB switches (`RECOVERY`, `MASKROM`, `RESET`)                                                                        | **USB ADB and network ADB (`:5555`) are on at boot** on Android 14 `V0.02`, so try Stage 1 first.                                                                                                                                                                                                                                                                                | Disconnect power, open the rear cover and hold the PCB `RECOVERY` switch while powering over USB-OTG for Loader/Recovery (or `MASKROM` for low-level Rockchip rescue).                                                                                                                                                                                              | Android 14 `V0.02` is pure 64-bit (`arm64-v8a` only). A 32-bit APK failing to install is normal and not a brick.                                                                                                                                                                                       |
-| **[Tuya TPA10](/hardware/panels/tuya/tpa10/)**                                                                                                       | Four side buttons, an orange microphone switch and a recessed pin-hole (no Volume or Power button; do not press the pin-hole) | Hold the **bottom-right physical button** while powering on from the **wall backplate** for Android Recovery, or while connecting **USB-C power only** (detached from the wall backplate) for Rockchip Loader mode.                                                                                                                                                              | Use `adb -s "$TARGET" reboot recovery` or `adb -s "$TARGET" reboot loader` when ADB answers, or `RKDevTool` / `rkdeveloptool` over USB-C OTG.                                                                                                                                                                                                                       | Never erase `vendor_storage` or mix mismatched `boot`, `dtbo` and `vbmeta` images across hardware revisions. Note that vendor `2.9.604` and `3.x` updates replace the `2.6.8` build; check the [TPA10 page](/hardware/panels/tuya/tpa10/) before accepting vendor updates.                             |
-| **[Shelly Wall Display family](/hardware/panels/shelly/)**                                                                                           | None (except four front buttons and a screen power button on the XL)                                                          | If the panel is reachable on the network, use Shelly's on-device reset flow or local HTTP `POST /rpc/Shelly.FactoryReset`. If ADB answers, disable or remove the broken app and re-enable `cloud.shelly.stargate`.                                                                                                                                                               | Shelly does not publish official full Rockchip or MediaTek factory recovery images. V2 / X2i firmware does **not** include the 5-power-cycle recovery trigger.                                                                                                                                                                                                      | **Firmware `2.8.6` and `2.8.7` warning:** `Shelly.UninstallAllUpdates` is removed and a factory reset does **not** downgrade `/system/priv-app` back to `2.8.5`. Never copy `security` or `trust` partitions between units.                                                                            |
-| **[Meta Portal family](/hardware/panels/meta/)**                                                                                                     | Physical Volume Up, Volume Down and Power/Mute                                                                                | Recover soft stalls over USB-C ADB (`Settings → Debug → ADB enabled`) or physical reboot.                                                                                                                                                                                                                                                                                        | Locked bootloader; no owner-usable image flashing exists.                                                                                                                                                                                                                                                                                                           | **Do not factory reset a working Meta Portal** unless you have verified Meta's online sign-in servers still activate your account. A factory reset wipes provisioning and traps the panel at online Meta sign-in.                                                                                      |
-| **[Lenovo ThinkSmart View](/hardware/panels/lenovo/thinksmart-view/) and [Amazon Echo Show](/hardware/panels/amazon/echo-show-5-gen2/) (LineageOS)** | Physical Volume Up and Volume Down                                                                                            | Hold **Volume Up** (or **Volume Down**, depending on the model) at power-on to enter LineageOS Recovery.                                                                                                                                                                                                                                                                         | Choose **Apply update → Apply from ADB** and run `adb -s "$TARGET" sideload lineage.zip` to repair the system without wiping your data.                                                                                                                                                                                                                             | Applies only to units already running owner-prepared LineageOS, not locked stock firmware.                                                                                                                                                                                                             |
-
-## Partition-level backup and restore
-
-If you are planning to back up or restore individual partitions on a supported Rockchip panel that already boots, read [Firmware backup and restore](/hardware/guides/firmware-backup-and-restore/) first. When restoring individual partitions instead of a full factory image, never erase or cross-flash `vendor_storage`, `misc`, `baseparameter`, `security`, `trust` or `updatekey`.
+Before you write a single partition, read [Firmware backup and restore](/hardware/guides/firmware-backup-and-restore/). Never erase `vendor_storage`, `misc`, `baseparameter`, `security`, `trust` or `updatekey`, or flash them from another panel.

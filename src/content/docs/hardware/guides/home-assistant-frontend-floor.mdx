@@ -1,6 +1,6 @@
 ---
 title: Home Assistant's modern frontend floor
-description: Home Assistant serves a modern and a legacy build of its dashboard, and the panel's browser engine decides which one it gets. The current floor, how it has moved, and what falling below it costs.
+description: The oldest browser engine that gets Home Assistant's modern dashboard, what falling below it costs, and how the floor has moved.
 sidebar:
   label: Modern frontend floor
   order: 2.5
@@ -8,31 +8,27 @@ sidebar:
 
 import FrontendFloor from '../../../../components/FrontendFloor.astro';
 
-Home Assistant ships its dashboard in two builds. Each time a panel opens Home Assistant, the page checks the browser engine: an engine at or above the **modern floor** gets the modern build, and anything older gets the legacy build, converted to older JavaScript with extra compatibility code.
+Check that your panel's browser engine is at or above the **modern floor** below. An older engine gets Home Assistant's legacy dashboard build.
+
+On most panels the engine is Android's system WebView, so compare its Chromium version. [Updating the system WebView](/hardware/guides/update-the-webview/) explains how to find and raise it. The floor can change with each Home Assistant release, so keep the WebView updated.
 
 <FrontendFloor current />
 
-On most panels the engine is Android's system WebView, so the number to compare is its Chromium version. [Updating the system WebView](/hardware/guides/update-the-webview/) explains how to find and raise it.
-
 ## What the legacy build costs
 
-Unless its engine is too old to draw the dashboard at all, a panel below the floor still shows one, so the difference is easy to miss. It costs:
+A panel below the floor still shows a dashboard, unless its engine is too old to draw one. The legacy build costs:
 
-- **Speed.** The legacy build is larger and does more work in the browser, which a panel's slow processor feels most when the dashboard first loads.
-- **Testing.** Home Assistant's developers and most of its users run the modern build, so problems that only appear in the legacy build are found later.
-- **Custom cards.** Cards and panels installed from HACS bring their own code, written for current browsers. Home Assistant does not convert it for the legacy build, so on an old engine some of them do not load.
-- **Security fixes.** Chromium's security fixes go only to its current versions, which are above Home Assistant's floor, so an engine below the floor no longer receives them.
-
-## The floor moves
-
-Home Assistant sets the floor from the browser versions in use when each release's frontend is built, so it can change between releases. For Chromium it was 109 through most of 2025 and 2026, until Home Assistant 2026.9 raised it to 129, and it has risen by about one version a month since. A WebView that clears the floor today can fall below it later unless it is updated.
-
-Keeping every panel above the floor is one of Panel Assistant's main aims.
+- **Speed.** It is larger and works the panel's processor harder, most noticeably when the dashboard first loads.
+- **Testing.** Problems only in the legacy build are found later.
+- **Custom cards.** Some cards and panels installed from HACS do not load on an old engine.
+- **Security fixes.** An engine below the floor no longer receives Chromium's security fixes.
 
 ## Floor history
 
-The lowest version of each engine that gets the modern build, for each Home Assistant release since 2025.1. Edge, Opera and Samsung Internet get the modern build when either their own version reaches their column or their Chromium version reaches the Chromium column, so a Home Assistant update can move them to the legacy build even when the Chromium column does not change. Other browsers built on Chromium get it once their Chromium version reaches the Chromium column. An iPad shows as Safari on a Mac when it asks for desktop websites, which is its default, and as an iPhone otherwise.
+The table shows the lowest engine versions that get the modern build, for each release since 2025.1.
+
+- Edge, Opera and Samsung Internet qualify when their own version reaches their column or their Chromium reaches the Chromium column.
+- Other browsers built on Chromium use the Chromium column.
+- An iPad counts as Safari on a Mac when it asks for desktop websites, which is its default. Otherwise it counts as an iPhone.
 
 <FrontendFloor />
-
-This table is generated from the `isModern` test in each release's frontend (`hass_frontend/index.html` in the `home-assistant-frontend` package that Home Assistant pins), and it is updated automatically when Home Assistant publishes a release.
