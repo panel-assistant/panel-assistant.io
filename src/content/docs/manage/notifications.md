@@ -7,7 +7,7 @@ This feature comes with Panel Assistant 1.1.
 
 1. On the panel's **Configure** page, open the advanced settings and turn on **Panel notifications** in the System section.
 2. In Home Assistant, open **Tools → Actions** and type `panel_assistant`. Find your panel's action: `notify.panel_assistant_`, then the panel's name and a code.
-3. Use that action in an automation. You can reuse the message and options from a Companion app automation. A video, an attachment or a reply button makes the action fail.
+3. Use that action in an automation. You can reuse the message and options from a Companion app automation. Unsupported options, such as a video, an attachment or a reply button, make the action fail.
 
 <img class="light:sl-hidden" src="/screenshots/notification-garage-dark.png" width="480" height="480" alt="A time-sensitive notification card, Garage door open, with Close it, Leave open and Dismiss buttons, over a dark dashboard">
 <img class="dark:sl-hidden" src="/screenshots/notification-garage-light.png" width="480" height="480" alt="A time-sensitive notification card, Garage door open, with Close it, Leave open and Dismiss buttons, over a light dashboard">

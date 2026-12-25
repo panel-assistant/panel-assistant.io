@@ -9,7 +9,7 @@ The community profile below is imported by hand, and the project has not validat
 
 ## Try the community profile
 
-Confirm that your panel is the 5.5-inch YC-SM55P before you import. The profile can also match a different P76S01 panel.
+Try the bundled profile first. Confirm that your panel is the 5.5-inch YC-SM55P before you import. The community profile can also match a different P76S01 panel.
 
 1. Download the file for your version:
    - Panel app 1.1: [`community-sunworld-yc-sm55p-p76s01.yaml`](https://github.com/panel-assistant/android/blob/main/docs/profiles/unofficial/community-sunworld-yc-sm55p-p76s01.yaml).
@@ -25,6 +25,8 @@ Confirm that your panel is the 5.5-inch YC-SM55P before you import. The profile 
 ## Motion sensor
 
 In Panel Assistant 1.1, the bundled profile reads the motion input. The community profile does not. Live readings come from a YC-SM08P.
+
+To choose when the screen sleeps, see [Screen sleep](/manage/adaptive-proximity/#screen-sleep).
 
 Portworld's `com.portworld.humansensor` app can also control the screen. With `persist.sys.humansensor.switch=true`, it puts the screen to sleep 30 seconds after motion clears. When Panel Assistant controls the screen, keep that property `false` or disable the app.
 

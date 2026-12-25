@@ -14,7 +14,7 @@ The panel app never selects these profiles automatically. A profile may describe
 
 Do this only while somebody can see and touch the panel. Follow the [profile testing checklist](/reference/profiles/testing/).
 
-Read the YAML before you import it. Its firmware, modifications and every rule in one complete match group must agree with your panel.
+Read the YAML before you import it. Its firmware, modifications and every rule in one complete [match group](/reference/profiles/format/#match) must agree with your panel.
 
 ### Released panel app 1.0
 
@@ -24,27 +24,31 @@ Read the YAML before you import it. Its firmware, modifications and every rule i
 4. Select **Save revision**.
 5. Select **Activate**. The panel app restarts.
 6. Check the active revision, then test the controls and the Home Assistant entities. A successful activation does not prove that they all work.
-7. Test **Rollback** before you leave the panel unattended.
+7. Test **Rollback** before you leave the panel unattended. If the app does not start properly, it can return to the last working profile by itself.
 
-**Use automatic** returns the panel to bundled matching or Generic.
+**Use automatic** returns the panel to its built-in profile, or to Generic if none matches.
 
 ### Panel Assistant 1.1 with the 1.1 panel app
 
-1. Make a full panel backup. Keep a copy of both the active YAML and the new YAML.
-2. In Home Assistant, open **All panels** → **Profiles**. Select **New profile** and replace the editor text with the new YAML.
+1. Make a full panel backup. In Home Assistant, open **All panels** → **Profiles**. Open the active profile, copy all its text and keep it with the new YAML.
+2. Select **New profile** and replace the editor text with the new YAML.
 3. Choose the panel under **Check on** and select **Check**. Stop if a required driver is missing or an unsafe input mapping is reported. **Check** does not warn you when the profile is for different hardware, so compare the match rules yourself.
 4. Select **Save profile**. Editing a shared profile instead can update every panel assigned to it.
 5. Use the **Try on** button that names your panel. The panel app restarts.
 6. Check the running revision, then test the controls and the Home Assistant entities. A successful activation does not prove that they all work.
 7. Test going back before you leave the panel unattended. Under **Your panels**, choose **Automatic** or the panel's previous profile.
 
+In either version, if the screen goes dark or stops responding, follow [these recovery steps](/reference/profiles/testing/#the-panel-is-dark-or-unresponsive).
+
 ## Enabling the camera on a panel whose profile does not declare one
 
 Most panels with a working camera need no profile change. If the camera is not offered, the Camera card in **Configure** names one of these reasons:
 
 - **The profile suppresses it.** `hardware.camera: false` marks a device that is not a usable room camera, such as HDMI capture. To offer it, remove the line or set it to `true`.
-- **Android enumerated no camera.** If the panel has one, set `hardware.camera: true` in its profile.
-- **The enumeration has not answered yet.** Wait a few seconds and reload **Configure**.
+- **Android found no camera.** If the panel has one, set `hardware.camera: true` in its profile.
+- **Android has not answered yet.** Wait a few seconds and reload **Configure**.
+
+To change the profile, make an edited copy and use it on the panel: [1.1 steps](/reference/profiles/#panel-assistant-11) or [1.0 steps](/reference/profiles/#panel-app-10). The [format reference](/reference/profiles/format/#platform-and-hardware) covers `hardware.camera`.
 
 If you declare a camera the panel lacks, opening it fails with `no_camera_id`. With the screen off, the camera works only if the panel has a working LED indicator.
 
@@ -52,13 +56,13 @@ The camera is off until you enable it. Turning it on through its Home Assistant 
 
 ## Catalogue
 
-All of these are drafts. Files without their own link are in [`docs/profiles/unofficial/`](https://github.com/panel-assistant/android/tree/main/docs/profiles/unofficial) and need Panel Assistant 1.1.
+All of these are drafts. Files without their own link are in [`docs/profiles/unofficial/`](https://github.com/panel-assistant/android/tree/main/docs/profiles/unofficial) and need Panel Assistant 1.1 with the 1.1 panel app.
 
 Unlocking, flashing and ROM maintenance are out of scope.
 
 ### Amazon Echo Show 5 / 8 and Echo Spot
 
-For MT8163 units with owner-installed LineageOS 18.1. Stock Fire OS is unsupported. Read the [evidence notes](/reference/profiles/community/echo-show-5-gen2/) first.
+For MT8163 units with owner-installed LineageOS 18.1. Stock Fire OS is unsupported. Find your codename in the [model table](/hardware/panels/amazon/echo-show-5-gen2/#models), then read the [evidence notes](/reference/profiles/community/echo-show-5-gen2/).
 
 - [`community-cronos-lineageos18.yaml`](https://github.com/panel-assistant/android/blob/main/docs/profiles/unofficial/community-cronos-lineageos18.yaml): `cronos`.
 - `community-amazon-echo-show-lineageos18.yaml`: `checkers`, `cronos` and `crown`.
@@ -73,9 +77,10 @@ In Panel Assistant 1.1, all three drafts:
 - require `ro.product.system.device` plus a LineageOS build identity;
 - run in zero-root posture, using Android `AccessibilityService` without app-level `su`;
 - turn the screen off with `brightness-zero` by default;
-- set `dashboard_zoom: 85` on `cronos`;
 - expect no proximity sensor on `rook`; its `OPT3001` senses ambient light only;
 - keep the Show 5/8 camera privacy shutter switch read-only.
+
+The linked `cronos` draft also sets `dashboard_zoom: 85`.
 
 ### Aqara MagicPad S1 and S1 Pro
 
@@ -108,8 +113,9 @@ For owner-prepared units. Stock units have no ADB setting an owner can reach. Pr
 
 - `community-lenovo-smart-display-8-10.yaml`: owner-prepared 8 (`amber`) and 10 (`blueberry`) units running Android Things `OIMK`.
 - `community-lenovo-smart-display-7.yaml`: owner-prepared 7 (`ivy`) units running `OIMC` only. It does not match the community `ivy-aosp81` system.
+- Check your model number and firmware against the [evidence notes](/reference/profiles/community/lenovo-smart-display/).
 - Both are 32-bit `armeabi-v7a` only and turn the screen off with `brightness-zero`.
-- Keep `com.google.android.things.sparrow.oem` enabled. See the [evidence notes](/reference/profiles/community/lenovo-smart-display/).
+- Keep `com.google.android.things.sparrow.oem` enabled.
 
 ### Lenovo ThinkSmart View
 

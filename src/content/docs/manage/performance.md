@@ -65,14 +65,14 @@ Always use **Visit** once Panel Assistant 1.1 manages the panel. At the panel’
 - **Performance** and **Top processes**: CPU, RAM, temperature and the busiest processes, where available.
 - **Camera stream**, on a panel with an offered camera: viewers, bitrate and frame rate.
 
-With a separate dashboard app, the panel app cannot measure tap delay. Renderer CPU and Android rendering figures need root or the helper.
+With a separate dashboard app, the panel app cannot measure tap delay. It shows renderer CPU and Android rendering figures only with root or the helper.
 
 The **Likely cause** row names a cause and its confidence, when one stands out.
 
 | What you see                                                                                    | Likely cause                                                        |
 | ----------------------------------------------------------------------------------------------- | ------------------------------------------------------------------- |
-| Delayed taps or stuttering scroll while updates per second are high                             | A large entity stream                                               |
-| Delayed taps or stuttering scroll while updates are few                                         | Heavy cards, animations or cameras                                  |
+| Delayed taps or stuttering scroll while updates per second are high                             | A large entity stream, sometimes with heavy cards too               |
+| Delayed taps or stuttering scroll while updates are few                                         | Heavy cards                                                         |
 | One view is much worse than the others                                                          | Heavy cards, cameras or history graphs                              |
 | The view goes blank, or the renderer reloads repeatedly                                         | WebView memory pressure or renderer failure                         |
 | Entities stop updating, then arrive in a burst                                                  | A dropped connection, or a renderer that cannot keep up             |
