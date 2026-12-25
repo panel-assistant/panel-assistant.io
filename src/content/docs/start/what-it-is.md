@@ -1,41 +1,36 @@
 ---
 title: How it works
-description: What Panel Assistant puts on a panel, what stays in Home Assistant, and why it can be fully open source.
+description: What Panel Assistant puts on a panel and what stays in Home Assistant.
 ---
 
-Panel Assistant has two parts. One lives in Home Assistant and is what you see and use. The other lives on each panel and is what makes the panel fast.
+Panel Assistant has two parts: an integration in Home Assistant and an app on each panel. The integration installs the app for you. To begin, follow [Getting started](/start/getting-started/).
 
 ## In Home Assistant: the integration
 
-The integration is what you install from the Marketplace. It is where a panel gets added, where every panel appears as a device with its own status and diagnostics, and where administrators can choose a panel in the Panel Assistant sidebar and use its own web interface inside Home Assistant.
+You install the integration from the Marketplace. Give it a new panel's address, or plug the panel into your laptop. It checks the panel, installs the app, starts it and then creates the device.
 
-It is also the installer. Give it a new panel's address, or plug a new panel into your laptop, and it checks what is there, installs the panel app, starts it, and only then creates the device. If a panel is already running the app, it adopts it instead.
+If a panel already runs the app, the integration adopts it instead.
+
+Every panel appears as a device with its own status and diagnostics. Administrators can also open a panel's own web interface from the Panel Assistant sidebar.
 
 ## On the panel: the app
 
-A wall panel is a small Android computer, and the reason most of them feel slow is the software that came with them. Panel Assistant replaces the part of that software that matters with its own app, which does three things.
+- **Shows your existing Home Assistant dashboard.** With entity filtering, it asks for only the entities the dashboard uses. On a cheap panel that is most of the difference between lag and no lag.
+- **Runs the hardware.** The screen, LEDs, buttons, relays and sensors your model has appear in Home Assistant as entities. A feature that is missing is left out, or shown as unavailable with the reason.
+- **Looks after itself.** The app replaces the vendor launcher and adds on-screen navigation to a panel without buttons. It serves a status page on your network and recovers on its own when something goes wrong.
 
-- **Renders your dashboard.** The app loads your existing Home Assistant dashboard itself. With entity filtering, it asks Home Assistant for only the entities the dashboard uses. On a cheap panel that is most of the difference between lag and no lag.
-- **Runs the panel's hardware.** The screen, its brightness and sleep, the LEDs, buttons, relays, proximity and light sensors and whatever else the model has are driven directly and appear in Home Assistant as entities on the panel's device. Each model is described by a hardware profile: plain text you can read, edit and validate in your browser, with no development tools. A compatible ARM Android panel the project has never met starts on the conservative Generic profile, which gives it the dashboard, sensors, brightness, audio and navigation that any Android device can provide, and gains the rest as its profile is filled in. The running panel checks every declared capability before using it, so a missing feature is left out, or shown as unavailable with the reason, rather than left broken, and a profile that fails at startup rolls back to the last one that worked.
-- **Behaves like an appliance.** The app takes the place of the vendor launcher, gives a button-less panel an on-screen way to get around, serves its own status page on your network, and recovers on its own when something goes wrong, so a panel can be fitted once and left alone.
+Each model has a [hardware profile](/reference/profiles/), a plain text file you can edit in your browser.
 
-That app is called ha-paneld. The name comes from its history as a background helper that other dashboard software relied on, and it has since grown into the whole panel side of the product. You will meet the name in the reference documentation and elsewhere on this site, while the panel's own status page calls the app Panel Assistant. It is worth knowing so that nothing surprises you, but you never have to type it or think about it to use Panel Assistant.
+A compatible ARM Android panel without one starts on the Generic profile. That covers the dashboard, sensors, brightness, audio and navigation that any Android device can provide. The panel gains its other hardware only as its profile is filled in.
 
-## Why it can be open source
-
-Most panel makers ship their hardware support as closed libraries that only their own app is allowed to use. ha-paneld does not use them. It drives each panel's hardware directly, through its own per-model profiles, which took a lot of work and is why the project has hardware support at all. It is also why the whole thing can be given away: there is no vendor code inside it, so there is nothing to stop it being free and open source under permissive licences, for every make of panel.
-
-For the same reason, hardware support is where the project most needs help. Every panel that reports in, working or not, makes the next profile better. See [Choose a panel](/install/supported-panels/) for where support stands today.
+Some pages on this site call the app ha-paneld.
 
 ## Where the pieces live
 
-| Piece                   | What it is                                                                         | Where                                                                               |
-| ----------------------- | ---------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
-| Panel Assistant         | The Home Assistant integration: installer, devices, and the all-panels page.       | [panel-assistant/ha-integration](https://github.com/panel-assistant/ha-integration) |
-| ha-paneld               | The app on the panel: dashboard, hardware, launcher, status page.                  | [panel-assistant/android](https://github.com/panel-assistant/android)               |
-| Hardware profiles       | The per-model descriptions that tell the app what a panel has and how to drive it. | [Panel profiles](/reference/profiles/)                                              |
-| Reference documentation | The API, hardware profiles and security model in detail.                           | [Reference](/reference/api/)                                                        |
+The [integration](https://github.com/panel-assistant/ha-integration) and the [app](https://github.com/panel-assistant/android) are free and open source, with no vendor code inside.
 
 ## What it is not
 
-It is for dedicated wall panels. Tablets and phones can run it, but anything with a battery has a cable, and the design assumes a mains-powered panel that is set up once and left alone. It is not a dashboard builder; it runs the dashboards you already have. And it is not finished: the direction is universal hardware support and hands-off management of every panel.
+Panel Assistant is for dedicated, mains-powered wall panels. Tablets and phones can run it, but it is not designed for them. It does not build new dashboards.
+
+Panel Assistant is not finished, and hardware support varies by model. Check yours in [Choose a panel](/install/supported-panels/).

@@ -3,27 +3,31 @@ title: Getting started
 description: From a bare Android wall panel to your Home Assistant dashboard in minutes, with Home Assistant guiding you through every step.
 ---
 
-If you have set up a wall panel or kiosk before, you probably remember how it went: sideloading apps, hunting for a browser engine that could draw a dashboard, guessing at settings, and never quite trusting the next reboot. Setting up a panel with Panel Assistant will come as a pleasant shock. You can be done in minutes, and even with the panel on the wall you won't have to get up from your chair. OK, maybe once ;-)
-
-The hard part of any panel is the first hour. Panel Assistant does that hour for you, from inside Home Assistant. If the panel is already on your network, give the integration its address and it does the rest. If it is still in the box, plug it into your laptop with a USB cable and install straight from your browser, before it ever goes on the wall. If the panel asks you to authorise debugging, accept the prompt on its screen, then watch the installation through.
+You need Home Assistant 2026.8.3 or newer, and an ARM wall panel running Android 8.0 or newer with debugging access. Check your model in the [panel guide](/install/supported-panels/) first.
 
 ## 1. Install the integration
 
-On Home Assistant **2026.11 or newer**, install Panel Assistant from **Settings**, **Marketplace**. On supported older versions, **2026.8.3 through 2026.10**, install it through HACS and restart Home Assistant. Marketplace may let you set it up immediately; follow any restart prompt first. This is the only thing you install by hand. See [Install the integration](/home-assistant/custom-integration/) for both routes and updates.
+- **2026.11 or newer:** open **Settings**, **Marketplace** and install Panel Assistant. Follow any restart prompt.
+- **2026.8.3 through 2026.10:** [install it through HACS](/home-assistant/custom-integration/), then restart Home Assistant.
 
-## 2. Switch on debugging on the panel
+## 2. Switch on debugging
 
-Open developer options on the panel: on most panels, open **Settings**, then **About**, and tap **Build number** seven times. Then turn on **USB debugging** if you are plugging the panel in, or **network ADB on TCP port 5555** for the network route. Not every panel has a network ADB switch; the [hardware pages](/hardware/) list known routes and say when initial access is unverified. If network access is unavailable, use USB once USB debugging and a USB data port are confirmed for your model. [Prepare the panel](/install/prepare-a-panel/) has the details.
+1. On most panels, open **Settings**, then **About**, and tap **Build number** seven times.
+2. For USB, turn on **USB debugging** in developer options.
+3. For a network install, turn on **network ADB on TCP port 5555**.
+4. On a new Sonoff NSPanel Pro, open the built-in eWeLink app at least once.
 
-On a new Sonoff NSPanel Pro, also open the built-in eWeLink app on the panel at least once before you install.
+Not every panel has a network ADB switch. Without one, use USB once USB debugging and a USB data port are confirmed for your model. See its [hardware page](/hardware/) and [Prepare the panel](/install/prepare-a-panel/).
 
 ## 3. Add the panel
 
-In Home Assistant, go to **Settings**, **Devices and services**, **Add integration**, and choose **Panel Assistant**. Then pick how the panel is connected.
+In Home Assistant, go to **Settings**, **Devices and services**, **Add integration**, and choose **Panel Assistant**.
 
-### Plugged into your computer
+### Over USB
 
-A brand-new panel can be set up before it ever goes on the wall. Plug it into your computer with a USB cable and install straight from your browser. You need Chrome or Edge for this. After you choose **Install using USB on this computer**, select **Open the USB installer**, keep the recommended version and press **Continue**; the installer opens in a new window. The panel still needs Wi-Fi to finish setting up, so join it to your network in its own Settings app, before or after the install.
+Use a computer with Chrome, Edge or another Chromium-based browser, and a USB data cable. To finish setup, join the panel to Wi-Fi in its Settings app.
+
+Choose **Install using USB on this computer**, then **Open the USB installer**. Keep the recommended version and press **Continue**.
 
 <div class="pa-steps" role="region" aria-label="Installing over USB, step by step" tabindex="0">
 <figure>
@@ -32,7 +36,7 @@ A brand-new panel can be set up before it ever goes on the wall. Plug it into yo
 <img class="dark:sl-hidden" src="/screenshots/ha-menu-light.png" width="580" height="330" alt="The Set up a panel step in Home Assistant, offering Add a panel on your network or Install using USB on this computer">
 </figure>
 <figure>
-<figcaption><span>2</span> Plug the panel in, press Find my panel and choose the panel in your browser's list</figcaption>
+<figcaption><span>2</span> Plug the panel in, press Find my panel and choose it in your browser's list</figcaption>
 <img class="light:sl-hidden" src="/screenshots/usb-connect-dark.png" width="520" height="375" alt="The USB installer asking you to plug the panel in and press Find my panel">
 <img class="dark:sl-hidden" src="/screenshots/usb-connect-light.png" width="520" height="375" alt="The USB installer asking you to plug the panel in and press Find my panel">
 </figure>
@@ -47,12 +51,7 @@ A brand-new panel can be set up before it ever goes on the wall. Plug it into yo
 <img class="dark:sl-hidden" src="/screenshots/usb-confirm-light.png" width="520" height="323" alt="The USB installer ready to install, with a single Install button">
 </figure>
 <figure>
-<figcaption><span>5</span> Watch it install</figcaption>
-<img class="light:sl-hidden" src="/screenshots/usb-progress-dark.png" width="520" height="309" alt="The USB installer's progress bar while the app installs">
-<img class="dark:sl-hidden" src="/screenshots/usb-progress-light.png" width="520" height="309" alt="The USB installer's progress bar while the app installs">
-</figure>
-<figure>
-<figcaption><span>6</span> Done</figcaption>
+<figcaption><span>5</span> Done</figcaption>
 <img class="light:sl-hidden" src="/screenshots/usb-done-dark.png" width="520" height="308" alt="The USB installer confirming the install and opening the panel's setup">
 <img class="dark:sl-hidden" src="/screenshots/usb-done-light.png" width="520" height="308" alt="The USB installer confirming the install and opening the panel's setup">
 </figure>
@@ -60,7 +59,7 @@ A brand-new panel can be set up before it ever goes on the wall. Plug it into yo
 
 ### On your network
 
-If the panel is already on the wall, all Home Assistant needs is its address. If the panel is not on your network yet, join it in the panel's own Settings app first. To find the address, look for the panel in your router's list of connected devices. On some panels, the Settings app shows it too.
+Join the panel to your network in its Settings app. Find its address there, if shown, or in your router's list of connected devices.
 
 <div class="pa-steps" role="region" aria-label="Adding a panel on your network, step by step" tabindex="0">
 <figure>
@@ -69,33 +68,31 @@ If the panel is already on the wall, all Home Assistant needs is its address. If
 <img class="dark:sl-hidden" src="/screenshots/ha-menu-light.png" width="580" height="330" alt="The Set up a panel step in Home Assistant, offering Add a panel on your network or Install using USB on this computer">
 </figure>
 <figure>
-<figcaption><span>2</span> Give it the panel's address</figcaption>
+<figcaption><span>2</span> Enter the panel's address</figcaption>
 <img class="light:sl-hidden" src="/screenshots/ha-address-dark.png" width="580" height="377" alt="The Add a panel step, with the panel's IP address entered">
 <img class="dark:sl-hidden" src="/screenshots/ha-address-light.png" width="580" height="377" alt="The Add a panel step, with the panel's IP address entered">
 </figure>
 <figure>
-<figcaption><span>3</span> Pick a version if more than one is offered</figcaption>
+<figcaption><span>3</span> Pick a version, if asked</figcaption>
 <img class="light:sl-hidden" src="/screenshots/ha-version-dark.png" width="580" height="304" alt="The Choose a version step, with the recommended release at the top of the list">
 <img class="dark:sl-hidden" src="/screenshots/ha-version-light.png" width="580" height="304" alt="The Choose a version step, with the recommended release at the top of the list">
 </figure>
 <figure>
-<figcaption><span>4</span> Allow debugging on the panel if it asks</figcaption>
+<figcaption><span>4</span> Allow debugging, if asked</figcaption>
 <img class="light:sl-hidden" src="/screenshots/ha-authorize-dark.png" width="580" height="354" alt="Home Assistant waiting for you to tick Always allow from this computer and tap Allow on the panel; it carries on automatically">
 <img class="dark:sl-hidden" src="/screenshots/ha-authorize-light.png" width="580" height="354" alt="Home Assistant waiting for you to tick Always allow from this computer and tap Allow on the panel; it carries on automatically">
 </figure>
 </div>
 
-If the panel asks whether to allow debugging, tick **Always allow from this computer** and tap **Allow** on the panel; Home Assistant carries on by itself. Then confirm the install.
+If the panel asks to allow debugging, tick **Always allow from this computer** and tap **Allow**. Then confirm the install.
 
-Both installers check what is already on the panel. On a fresh install, the installer installs the selected release, starts the app and checks that it responds. The network installer can connect a panel that already runs the app without reinstalling it. When the app recognises the model, it can load a matching hardware profile. See [Add a panel](/install/installing-ha-paneld/).
+## 4. Finish the setup wizard
 
-## 4. Finish in the panel's setup wizard
+After a network install, finish on the panel or open the setup link in a browser on the panel's network. If Home Assistant asks you to check again, finish setup, then select **Submit** there.
 
-If the panel still needs setup, finish it on the panel's screen or open its setup page in a browser on the same network as the panel. After a network install, Home Assistant offers a setup link and usually continues when the panel reports that setup is complete. If Home Assistant asks you to check again, select **Submit** there after you finish. After a USB install, follow the setup instructions in the installer window.
+After a USB install, follow the installer window.
 
-The wizard asks for a name for the panel, signs the panel in to Home Assistant, and asks which dashboard to show and which area the panel is in. The panel connects as whichever Home Assistant account you sign in with, so if your browser is signed in as you, the panel may connect as you; to keep the panel on its own account, sign in as that account instead. With entity filtering on, the panel loads only the entities that dashboard uses, which is what keeps it fast. See [Connect a panel](/home-assistant/connect-a-panel/).
-
-Setup can finish even when the panel's browser engine is too old to show a current Home Assistant dashboard with the built-in renderer. The wizard warns when this needs attention. Follow the [WebView guide](/hardware/guides/update-the-webview/) before relying on the dashboard; finishing setup alone does not confirm that the dashboard can load.
+The panel connects as the Home Assistant account you sign in with. If your browser is signed in as you, that may be yours. To give the panel its own account, sign in as that.
 
 <div class="pa-steps pa-steps--panel" role="region" aria-label="The panel setup wizard, step by step" tabindex="0">
 <figure>
@@ -119,23 +116,10 @@ Setup can finish even when the panel's browser engine is too old to show a curre
 <img class="dark:sl-hidden" src="/screenshots/panel-setup-filter-light.png" width="524" height="636" alt="The wizard recommending the entity filter for this panel, with the Home Assistant entity count">
 </figure>
 <figure>
-<figcaption><span>5</span> Almost there</figcaption>
-<img class="light:sl-hidden" src="/screenshots/panel-setup-almost-there-dark.png" width="524" height="339" alt="The wizard waiting while the panel builds its filtered entity set and loads the dashboard">
-<img class="dark:sl-hidden" src="/screenshots/panel-setup-almost-there-light.png" width="524" height="339" alt="The wizard waiting while the panel builds its filtered entity set and loads the dashboard">
-</figure>
-<figure>
-<figcaption><span>6</span> All set</figcaption>
+<figcaption><span>5</span> All set</figcaption>
 <img class="light:sl-hidden" src="/screenshots/panel-setup-done-dark.png" width="524" height="526" alt="The wizard confirming the panel is set up and showing the dashboard">
 <img class="dark:sl-hidden" src="/screenshots/panel-setup-done-light.png" width="524" height="526" alt="The wizard confirming the panel is set up and showing the dashboard">
 </figure>
 </div>
 
-## What you need
-
-- Home Assistant 2026.8.3 or newer. Use the built-in Marketplace on 2026.11 or newer, or HACS on supported older versions.
-- An ARM wall panel running Android 8.0 or newer, with debugging access. The [panel guide](/install/supported-panels/) lists firmware requirements and available evidence for each model.
-- For the USB option, a computer with a Chromium-based browser such as Chrome or Edge.
-
-## Where the detail lives
-
-The pages under **Features** cover each feature of the panel app in depth, and those under **Keep it running** cover updates, performance and troubleshooting. The reference section documents the [API](/reference/api/), [hardware profiles](/reference/profiles/) and the [security model](/reference/security/), and the [hardware pages](/hardware/) cover each supported panel.
+If the wizard warns about the panel's browser engine, follow the [WebView guide](/hardware/guides/update-the-webview/). Setup can finish even when the engine is too old to show your dashboard.
