@@ -8,63 +8,48 @@ description: What removing ha-paneld from a panel does, which panels and firmwar
 <p id="removal-this-panel-verdict"></p>
 </div>
 
-To remove ha-paneld, open the panel’s **Configure** menu in Home Assistant, choose **Remove from this panel** and read the warning before you submit the form. Panel Assistant 0.9 calls this option **Remove ha-paneld from this panel**. On some panels, removal leaves no way back to Android Settings or to network debugging from the panel’s home screen. You may need the vendor’s recovery route before you can reinstall Panel Assistant, such as signing in to a vendor account or connecting a computer by USB.
+:::caution
+On some panels, removal leaves no way back to Android Settings or network debugging from the panel’s home screen. Reinstalling may then need a recovery route, such as a vendor account or a computer connected by USB.
+:::
 
-Successful removal deletes the panel from Home Assistant. The panel’s device page also has a **Remove from this panel** button. Pressing it creates a pending removal request under **Settings → System → Repairs** and leaves the panel as it is. In Panel Assistant 1.0.7, the Repair is titled **Remove Panel Assistant from &lt;panel&gt;**. In the 1.1 prerelease, it is titled **Confirm removal of Panel Assistant from &lt;panel&gt;**. To withdraw the request, choose **Keep Panel Assistant** in the Repair menu. To proceed, choose **Remove Panel Assistant**, read the warning and select **Submit**. If the Repair asks you to allow Home Assistant on the panel, follow the prompts and confirm removal again when the confirmation form returns.
+1. Read the section for your panel: [Sonoff NSPanel Pro](#sonoff-nspanel-pro), [Shelly Wall Display](#shelly-wall-display), [Tuya TPA10](#tuya-tpa10) or [other panels](#other-panels).
+2. [Download a backup](/manage/install-safety/#backed-up-before-app-updates). Uninstalling deletes ha-paneld’s settings from the panel.
+3. In Home Assistant, open the panel’s **Configure** menu and choose **Remove from this panel**. In 0.9 it is **Remove ha-paneld from this panel**.
+4. Read the warning, then submit the form.
+
+Successful removal deletes the panel from Home Assistant. Do not restart the panel after removal while you still need debugging.
+
+The panel’s device page also has a **Remove from this panel** button. Nothing changes until you [confirm the Repair](/home-assistant/repairs/#remove-panel-assistant-from-panel) under **Settings → System → Repairs**.
+
+In 1.0.7 the Repair is titled **Remove Panel Assistant from &lt;panel&gt;**. In the 1.1 prerelease it is **Confirm removal of Panel Assistant from &lt;panel&gt;**.
 
 Deleting the panel’s entry in Home Assistant leaves ha-paneld installed. Before deleting the entry, use the removal option described above to remove the app.
 
 If you have already deleted the entry, add the panel again in Home Assistant, then use the removal option described above.
 
-Read the section for your panel before you confirm.
+## Find your firmware version
 
-## What removal does
-
-1. Panel Assistant tries to give the home screen back to the panel’s own launcher and re-enable the vendor apps it switched off.
-2. Before uninstalling, Panel Assistant checks that another launcher holds the home screen. If hand-back fails, Panel Assistant stops before uninstalling. Some vendor apps or settings may already have changed.
-3. Panel Assistant tries to restore the vendor and display settings it applied during installation. If it cannot restore those settings, it logs a warning and can still uninstall ha-paneld. Panel Assistant checks again that another launcher holds the home screen immediately before uninstalling. Uninstalling deletes ha-paneld’s settings from the panel.
-4. Successful removal also deletes the panel’s entry from Home Assistant.
-
-Panel Assistant leaves network debugging and any browser engine update as they are, but the panel’s own firmware may turn debugging off later. To remove Panel Assistant from Home Assistant as well, see [Removing the integration](#removing-the-integration).
-
-If removal stops partway through, follow the error’s instructions before trying again. Panel Assistant checks the panel’s current state on the next attempt.
-
-## Reinstalling this panel
-
-First get debugging back using the section for your panel below and [Prepare a panel](/install/prepare-a-panel/#1-developer-options-and-debugging-are-on). Then follow [Add a panel](/install/installing-ha-paneld/) to install Panel Assistant again. Removal deletes the app’s settings, and reinstalling does not bring them back by itself. Before you remove the app, [download a backup yourself](/manage/install-safety/#backed-up-before-app-updates).
-
-Panel Assistant 1.1 also keeps any backups it holds for a removed panel for 30 days. After you add the panel again, an administrator can open **All panels**, **Backups** in the Panel Assistant sidebar and choose one under **Restore from another panel**. Panel Assistant 1.0 deletes its backups when the panel is removed.
-
-## Why a panel can get stuck
-
-If Network ADB persistence is enabled and supported, ha-paneld can restore it after a restart. After removal that support is gone, and the vendor firmware may turn debugging off, including after a restart.
-
-If network debugging turns off, the way to restore it depends on your panel and firmware. Opening Android Settings can be part of that route. Some panels need a vendor app or a USB connection.
-
-## Opening Android Settings from ha-paneld
-
-While ha-paneld is installed, it can open Android Settings even if the vendor’s home screen cannot. This still works after you give the home screen back, and stops working once ha-paneld is removed.
-
-1. On the panel, find ha-paneld’s navigation bar at the bottom of the screen, swiping up from the bottom edge if it is hidden. If there is no bar, or it has no **Launcher** button, open **Configure** on ha-paneld’s own page and set **Navbar mode** to **Always on**.
-2. Tap **Launcher**, the button with the Android robot.
-3. Tap **Settings**. If another app launcher opened instead, look for Settings there. If the vendor’s home screen opened, set **Launcher app** on **Configure** back to its automatic choice and try again.
-
-If the dashboard comes back by itself, turn off **Lock Android to dashboard** in the advanced settings on **Configure** and try again. Versions before 0.9.6 call it **Kiosk lock**.
-
-On a Shelly Wall Display this needs ha-paneld 0.9.9 or later, because earlier versions open Shelly’s own app. We have checked it on an X2i, not on the other models. If you cannot reach Android Settings this way, do not uninstall ha-paneld by hand.
+Select **Visit** on the panel’s device page in Home Assistant, then open **Dashboard** and look for _Firmware_. On a Sonoff, use that number, such as 4.0.12, not _Product version_.
 
 ## Sonoff NSPanel Pro
 
 <div class="removal-make" data-make="sonoff">
 
-The eWeLink home screen has no way into Android Settings, so the firmware version decides how hard it is to get debugging back.
+The eWeLink home screen has no way into Android Settings. What to do depends on the [firmware version](/hardware/panels/sonoff/#firmware-quirks-by-version).
 
-- **Firmware 4.0.0 and later:** Sonoff added an F-Droid entry to the panel's menu, and apps installed from it open from that menu. Before removing ha-paneld, install an app launcher from F-Droid: an app that lists the other apps on the panel. Open it and check that you can open Android Settings from it, so you can switch debugging back on later. If you cannot, try another launcher before you remove ha-paneld.
-- **Firmware below 4.0.0:** there is no app store and no way into Android Settings from the panel. If the panel is already linked to an eWeLink account, debugging is switched back on from the eWeLink phone app: tap _Device ID_ in the panel's device settings until _Developer mode_ appears, then turn on ADB there. Linking a panel to an account later may not work: on one panel the pairing code stayed greyed out, waiting.
+**Firmware 4.0.0 and later**
 
-  Without a linked account, or if _Developer mode_ never appears, the remaining route is a recovery boot with a computer connected by USB. **This erases the panel’s apps and settings** and puts back the firmware in its recovery partition, often the older version it shipped with: see [Gaining adb and root access](/hardware/panels/sonoff/#gaining-adb-and-root-access). If the panel is linked to eWeLink, update it there to 4.0.0 or later before removing ha-paneld.
+1. Open F-Droid from the panel’s menu and install an app launcher.
+2. Open the launcher from the same menu and check that it opens Android Settings. If not, try another before you remove ha-paneld.
 
-The firmware number to compare is the one the eWeLink app and Panel Assistant show, such as 4.0.12, not the internal `ro.product.version`. See [firmware quirks by version](/hardware/panels/sonoff/#firmware-quirks-by-version).
+**Firmware below 4.0.0**
+
+There is no app store and no way into Android Settings from the panel.
+
+- **Linked to an eWeLink account:** update the panel in eWeLink to 4.0.0 or later before you remove ha-paneld. Without the update, use the eWeLink phone app to turn debugging back on. Tap _Device ID_ in the panel’s device settings until _Developer mode_ appears, then turn on ADB there.
+- **Not linked, or _Developer mode_ never appears:** the remaining route is a recovery boot with a computer connected by USB. **This erases the panel’s apps and settings.** It also puts back the recovery partition’s firmware, often an older version.
+
+Linking a panel later may not work. For recovery steps, see [Gaining adb and root access](/hardware/panels/sonoff/#gaining-adb-and-root-access).
 
 </div>
 
@@ -72,7 +57,10 @@ The firmware number to compare is the one the eWeLink app and Panel Assistant sh
 
 <div class="removal-make" data-make="shelly">
 
-The Shelly home screen has no way into Android Settings. On the X2i, developer options unlocked from the Shelly Settings app on earlier firmware, but an owner reports that this no longer works on 2.8.4: see [unlocking developer mode](/hardware/panels/shelly/wall-display-x2i/#unlocking-developer-mode). On other Wall Display models no such route has been confirmed, so treat removal as one way unless you know how to turn debugging back on.
+The Shelly home screen has no way into Android Settings.
+
+- **X2i:** developer options unlocked from the Shelly Settings app on earlier firmware. An owner reports that this no longer works on 2.8.4: see [unlocking developer mode](/hardware/panels/shelly/wall-display-x2i/#unlocking-developer-mode).
+- **Other Wall Display models:** no such route has been confirmed. Treat removal as one way unless you know how to turn debugging back on.
 
 </div>
 
@@ -80,7 +68,7 @@ The Shelly home screen has no way into Android Settings. On the X2i, developer o
 
 <div class="removal-make" data-make="tuya">
 
-Developer options open from the panel's Settings app (tap the version number seven times), and debugging over USB works through the diagnostics app: see [Gaining adb and root access](/hardware/panels/tuya/tpa10/#gaining-adb-and-root-access). Network debugging needs that USB step again if it was switched off.
+To open developer options, tap the version number seven times in the panel’s Settings app. Debugging over USB works through the diagnostics app: see [Gaining adb and root access](/hardware/panels/tuya/tpa10/#gaining-adb-and-root-access). Network debugging needs that USB step again if it was switched off.
 
 </div>
 
@@ -88,25 +76,54 @@ Developer options open from the panel's Settings app (tap the version number sev
 
 <div class="removal-make" data-make="other">
 
-Before you remove ha-paneld, confirm how to turn debugging back on for your panel and firmware. If that route uses Android Settings, make sure you can still open Settings from the panel’s own home screen or from another launcher.
+Before you remove ha-paneld, confirm how to turn debugging back on. If that needs Android Settings, check that the panel’s own home screen or another launcher can open it.
 
 </div>
 
-## Check before you remove
+## Opening Android Settings from ha-paneld
 
-- **Find your firmware version.** Panel Assistant shows it at the top of this page when it links here. Use **Visit** on the panel's device page in Home Assistant to open ha-paneld's own page (for example, `http://<panel>:8888` with the default port), which lists it as _Firmware_.
-- **Know your way back to debugging** for your panel and firmware, from the section above.
-- **Keep a launcher that opens Android Settings** if the vendor's home screen has none.
-- **Do not restart the panel** between removing ha-paneld and anything you still need debugging for.
+While ha-paneld is installed, it can open Android Settings even if the vendor’s home screen cannot. This stops once ha-paneld is removed.
+
+1. Swipe up from the bottom edge to show ha-paneld’s navigation bar, if it is hidden.
+2. If there is no bar or no **Launcher** button, open **Configure** on ha-paneld’s own page. Set **Navbar mode** to **Always on**.
+3. Tap **Launcher**, the button with the Android robot.
+4. Tap **Settings**. If another launcher opened, look for Settings there.
+
+If the vendor’s home screen opens, set **Launcher app** on **Configure** back to its automatic choice.
+
+If the dashboard comes back by itself, turn off **Lock Android to dashboard** (**Kiosk lock** before 0.9.6) in the advanced settings on **Configure**.
+
+On a Shelly Wall Display this needs ha-paneld 0.9.9 or later. It is checked only on an X2i.
+
+If you cannot reach Android Settings this way, do not uninstall ha-paneld by hand.
+
+## What removal does
+
+1. Panel Assistant tries to restore the panel’s own launcher and re-enable the vendor apps it switched off.
+2. If no other launcher holds the home screen, it stops before uninstalling. Some vendor apps or settings may already have changed.
+3. It tries to restore the vendor and display settings it changed during installation. If that fails, it can still uninstall ha-paneld.
+4. It checks the home screen again, then uninstalls ha-paneld.
+
+Any browser engine update stays on the panel. The panel’s own firmware may turn network debugging off later, including after a restart.
+
+If removal stops partway through, follow the error’s instructions before trying again.
+
+## Reinstalling this panel
+
+1. Get debugging back: see your panel’s section above and [Prepare a panel](/install/prepare-a-panel/#1-developer-options-and-debugging-are-on).
+2. Follow [Add a panel](/install/installing-ha-paneld/).
+3. Restore your settings from your backup.
+
+Panel Assistant 1.1 keeps its backups of a removed panel for 30 days. An administrator can restore one from **All panels**, **Backups**, **Restore from another panel** in the Panel Assistant sidebar. Panel Assistant 1.0 deletes them on removal.
 
 ## Removing the integration
 
-1. Remove ha-paneld from every panel first, as described at the top of this page. Uninstalling the integration does not remove the app from a panel.
-2. In Panel Assistant 1.1, open **Backups** in the Panel Assistant sidebar and delete any backups you do not want to keep. Do this before you restart Home Assistant: with no panels left, the sidebar entry does not come back after a restart. Once the integration is uninstalled, it can no longer delete old backups for you.
-3. On Home Assistant 2026.11 or newer, open Panel Assistant in **Settings**, **Marketplace** and choose **Uninstall** from its three-dot menu. On older versions, open HACS and choose **Remove** from Panel Assistant’s three-dot menu.
+1. Remove ha-paneld from every panel first. Uninstalling the integration leaves the app on panels.
+2. In Panel Assistant 1.1, open **Backups** in the Panel Assistant sidebar and delete any you do not want. With no panels left, this sidebar entry disappears after a restart.
+3. On Home Assistant 2026.11 or newer, open Panel Assistant in **Settings**, **Marketplace** and choose **Uninstall** from its three-dot menu. On older versions, open it in HACS and choose **Remove** from that menu.
 4. Restart Home Assistant.
 
-Some of Panel Assistant’s settings files stay in Home Assistant’s configuration folder, along with any backups you kept. Panel Assistant 1.1 may also have created a Home Assistant user named **Panel Assistant**. That user stays, and you can delete it.
+Some settings files and any backups you kept stay in Home Assistant’s configuration folder. You can delete the **Panel Assistant** user that version 1.1 may have created.
 
 <script>
   // Panel Assistant links here with the panel's make, model and firmware
