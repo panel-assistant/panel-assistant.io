@@ -197,6 +197,7 @@ export default defineConfig({
             {
               ...label('sidebar.firmware_root'),
               items: [
+                { ...label('sidebar.overview'), slug: 'hardware/firmware' },
                 { ...label('sidebar.firmware_versions'), slug: 'hardware/firmware/builds' },
                 { label: 'NSPanel Pro guide', slug: 'hardware/firmware/nspanel-pro' },
                 { ...label('sidebar.root_access'), slug: 'hardware/guides/root-access' },
@@ -204,7 +205,6 @@ export default defineConfig({
                   ...label('sidebar.firmware_backup'),
                   slug: 'hardware/guides/firmware-backup-and-restore',
                 },
-                { ...label('sidebar.firmware'), slug: 'hardware/firmware' },
                 { ...label('sidebar.submit_firmware'), slug: 'hardware/firmware/submit' },
                 { ...label('sidebar.third_party_tools'), slug: 'hardware/tools' },
               ],

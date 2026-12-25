@@ -42,7 +42,9 @@ Over USB:
 
 Do not uninstall Panel Assistant, clear its data or reset the panel.
 
-Find your message below and follow its steps. Were you allowing updates in **Configure** or a Repair, for a panel already added? Then where a step says to add the integration again, retry in **Configure** or the Repair instead.
+Find your message below and follow its steps.
+
+Is the panel already added, and were you allowing updates in **Configure** or a Repair? Then retry there. Do not add the integration again, even where a step says so.
 
 ### No APK was installed
 

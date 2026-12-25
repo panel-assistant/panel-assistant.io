@@ -198,7 +198,7 @@ test('the install-recovery topic Panel Assistant links from its install failures
   const context = plain(section.split('<h3')[0]);
   assert.match(
     context,
-    /steps below tell you to add[^.]*already added[^.]*allowing updates[^.]*Configure[^.]*Repair[^.]*retry there[^.]*do not add[^.]*again/,
+    /already added[^?]*allowing updates[^?]*Configure[^?]*Repair\? Then retry there\. Do not add the integration again, even where a step says so/,
   );
 });
 
