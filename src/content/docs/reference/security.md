@@ -1,71 +1,80 @@
 ---
 title: Security posture
-description: The panel app's trust model, attack surface, browser guards and the security decisions behind them.
+description: How to limit access to a panel, what the panel app opens on your network and how each part is protected.
 ---
 
-ha-paneld runs a foreground agent on a wall panel exposing a local web service (port `8888` by default), a root helper daemon, and an opt-in CDP/DevTools relay. The Panel Assistant sidebar shows the panel's own pages and sends management requests over the panel's authenticated Home Assistant connection. Those requests use Home Assistant administrator permissions and need no separate integration credential. Direct access to the panel's web service relies on a trusted local network.
+Keep the panel on a trusted network, and [limit which devices can reach it](/manage/panel-security/#put-the-panel-on-a-separate-network) with your router or firewall.
 
-## Trust model
+The panel's web service uses cleartext HTTP. A device on your network can reach it without signing in.
 
-The panel and Home Assistant normally sit on a **trusted LAN**, and the app pairs with Home Assistant without a separate panel API token. A root or file-level attacker on the panel itself is out of scope (they already own the device). This model also trusts software already running on the panel because loopback requests cannot be reliably attributed to a specific Android app.
+Then check:
 
-:::caution
-A device on the LAN can reach the panel's unauthenticated local web service. Use network segmentation to limit which devices can connect ([decision 2](#decisions)). With the 1.1 panel app and Panel Assistant 1.1 managing the panel, the [legacy REST API](/reference/api/#the-rest-api-is-deprecated) is off by default.
-:::
+- **[Legacy REST API](/reference/api/#the-rest-api-is-deprecated)**: off by default with the 1.1 panel app and Panel Assistant 1.1 managing the panel.
+- **Enable APK install on this panel**: on by default. Clear it to switch off **Install an APK**.
+- **Network ADB**: off by default. ADB that the panel's own firmware opens stays open.
+- **Keep ADB off**: off by default, for supported rooted panels. It closes ADB while the panel is connected to Home Assistant. ADB can reopen if that connection is lost.
 
-## Attack surface
+## Who the panel trusts
 
-| Surface                                                          | Exposure                                                                                                                                                                                                                                                                                                                                             | Notes                                                                                                                                                                                                                                                                                                                                                                                                                 |
-| ---------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Local web service (default `:8888`)**                          | unauthenticated; binds dual-stack (`::`)                                                                                                                                                                                                                                                                                                             | Trusts LAN callers. With the 1.1 panel app and Panel Assistant 1.1 managing the panel, the legacy REST API is off by default.                                                                                                                                                                                                                                                                                         |
-| **Runtime profile import/activation**                            | trusted-LAN HTTP workflow with explicit activation                                                                                                                                                                                                                                                                                                   | untrusted YAML is previewed, validated, stored as immutable revisions and explicitly activated; it can select only compiled drivers and cannot grant authority                                                                                                                                                                                                                                                        |
-| **CDP / WebView DevTools relay `:9222`**                         | opt-in (started on request from the panel's pages), binds `0.0.0.0`, unauthenticated                                                                                                                                                                                                                                                                 | full dashboard-session access if started                                                                                                                                                                                                                                                                                                                                                                              |
-| **Camera RTSP `:8554`**                                          | off by default; while enabled, binds every interface without authentication                                                                                                                                                                                                                                                                          | H.264 video and optional room audio where microphone access is permitted. Capture requires a visible camera-in-use indicator. Home Assistant camera entity enable asks for approval on the panel; Configure is a separate owner configuration path.                                                                                                                                                                   |
-| **Root helper daemon** (abstract UNIX socket `@hapaneld-helper`) | mutually peer-uid authenticated (`SO_PEERCRED`: server must be root; client must be the current ha-paneld uid or root); ordinary commands are allowlisted and character-sanitised, with bounded parsing and connection caps; one administrative command, open only to those same two callers, runs any program as root within time and output limits | The app rejects a non-root process that claims the abstract name, and the generic Android shell uid is excluded so an ordinary ADB shell cannot become root through the helper. Its dedicated private-app operation is an explicit Home Assistant mobile app login backup/restore confined to an allowlisted package and fixed descriptor-relative files, with size bounds, staged validation and a recovery journal. |
-| **Network ADB**                                                  | opt-in switch; opens `5555` to the LAN when enabled; Android may separately expose paired Wireless debugging on a dynamic TLS port                                                                                                                                                                                                                   | off by default, but ADB that the panel's own firmware opens stays open. On supported rooted panels, the optional **Keep ADB off** setting, also off by default, closes ADB while the panel is connected to Home Assistant. A recovery fallback can reopen it if that connection is lost                                                                                                                               |
-| **Accessibility service**                                        | locally enabled Android service with window-content and gesture access                                                                                                                                                                                                                                                                               | Captures keys, dispatches taps, takes screenshots on Android 11 or newer, and handles bounded HOME selection and the app's own update confirmation.                                                                                                                                                                                                                                                                   |
-| **su call-sites**                                                | CPU governor regex-sanitised; Zigbee role allowlisted before shell interpolation                                                                                                                                                                                                                                                                     | These controls constrain the listed shell call sites.                                                                                                                                                                                                                                                                                                                                                                 |
+- **Panel Assistant**: requests use the panel's authenticated Home Assistant connection and need administrator permissions there.
+- **Your local network**: the web service has no API token and no list of allowed devices. Home Assistant's IP allowlist and `ip_ban` do not cover it.
+- **Software on the panel**: apps already there are trusted. Attackers with root or file access are out of scope, and so is encrypting stored credentials.
 
-The state-changing routes on the panel's HTTP port are where the exposure concentrates:
+## What the panel opens
 
-- Changing the Home Assistant origin clears the previous endpoint's stored credential unless the same save supplies a replacement. Repointing can still interrupt the connection to Home Assistant.
-- Remote media playback downloads and plays an arbitrary HTTP(S) URL; HTTPS uses the platform trust store and normal hostname verification, while cleartext HTTP remains available for LAN sources.
-- Profile save/activate/rollback routes can change which compiled hardware drivers and capability candidates the panel uses after a controlled service restart. Preview tokens bind save to the exact inspected YAML, activation pins an exact revision/hash, risky declarations are highlighted, and startup falls back to the last-known-good revision.
-- `GET /diag` returns device and capability information (useful for reconnaissance). It is intentionally a support tool.
-- Screenshots and input injection view and inject input on the panel. Root/helper routes already expose these; the locally enabled Accessibility service can also supply taps and, on Android 11 or newer, screenshots without root.
-- Component installation can install signer-pinned ha-paneld or minimal Home Assistant mobile app builds. Separately, **Install an APK** can install other apps, with no signer pin, from an uploaded file or an `https` link after a review step. It needs root or the helper and is on by default; clear **Enable APK install on this panel** to switch it off.
-- Full backup export and restore routes can carry configuration secrets and, when explicitly selected on a rooted or helper-backed panel, the allowlisted Home Assistant mobile app login files. Encrypted `.hpb` archives remain the recommended portable format. The mobile app login transfer is descriptor-confined, size-bounded and transactionally restored.
+| Surface                                                   | Exposure                                                                  | Limits                                                                                                                                                                                                                                                          |
+| --------------------------------------------------------- | ------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Web service** (default `:8888`)                         | Every interface (`::`, IPv4 and IPv6), unauthenticated, cleartext HTTP    | See [browser checks](#browser-checks).                                                                                                                                                                                                                          |
+| **WebView DevTools relay (CDP)** `:9222`                  | Off until started from the panel's pages; then `0.0.0.0`, unauthenticated | Full access to the dashboard session while it runs.                                                                                                                                                                                                             |
+| **Camera RTSP** `:8554`                                   | Off by default; while enabled, every interface, unauthenticated           | H.264 video, with optional room audio where microphone access is permitted. Capture requires a visible camera-in-use indicator. Enabling the Home Assistant camera entity asks for approval on the panel. **Configure** is a separate way to enable the camera. |
+| **Network ADB** `5555`                                    | Off by default; then open to the local network                            | Android may also open paired Wireless debugging on a dynamic TLS port.                                                                                                                                                                                          |
+| **Root helper** (abstract UNIX socket `@hapaneld-helper`) | Only the ha-paneld app and root                                           | See [root helper](#root-helper).                                                                                                                                                                                                                                |
+| **Accessibility service**                                 | Enabled locally on the panel                                              | Reads window content, captures keys and sends taps. Takes screenshots on Android 11 or newer. Handles limited HOME selection and the app's own update confirmation.                                                                                             |
+| **`su` calls**                                            | Inside the app                                                            | The CPU governor is checked against a pattern, the Zigbee role against an allowlist.                                                                                                                                                                            |
 
-The management service uses cleartext HTTP. Keep it on a trusted, segmented network.
+## What the web service can do
 
-### Browser-mediated attacks
+- **Change the Home Assistant address**: this clears the stored credential unless the same save supplies a new one. It can interrupt the connection.
+- **Play media**: any HTTP or HTTPS URL. HTTPS uses the platform trust store and normal hostname checks.
+- **Change the profile**: saving, activating or rolling back can change hardware drivers and capabilities after a service restart.
+- **Report diagnostics**: `GET /diag` returns device and capability information.
+- **View and control the screen**: through root, the helper or the Accessibility service. Accessibility screenshots need Android 11 or newer.
+- **Install components**: signer-pinned builds of ha-paneld or the minimal Home Assistant mobile app.
+- **Install an APK**: other apps, from an uploaded file or an `https` link. It needs root or the helper. These apps have no signer pin, so check the signer shown before you install.
+- **Back up and restore**: a full backup can carry configuration secrets. With root or the helper, it can include the Home Assistant mobile app login if you select it. Use the encrypted `.hpb` format.
 
-Browser-mediated attacks are guarded by [`OriginGuard`](https://github.com/panel-assistant/android/blob/main/app/src/main/kotlin/io/panelassistant/android/http/OriginGuard.kt):
+## Browser checks
 
-- **CSRF**: OriginGuard refuses a state-changing request (`POST`/`PUT`/`PATCH`/`DELETE`) if its nonblank `Origin` or fallback `Referer` does not match the request `Host`. Same-origin UI requests and header-less API clients such as curl and Home Assistant `rest_command` pass this check.
-- **DNS rebinding**: the Host check refuses hostnames outside `localhost`, `*.local` (mDNS), the panel's own host name and device name (alone or with your network's search domain) and operator-configured names (`http_allowed_hosts`). It applies across HTTP methods. IP literals pass this check without relying on DNS resolution.
+[`OriginGuard`](https://github.com/panel-assistant/android/blob/main/app/src/main/kotlin/io/panelassistant/android/http/OriginGuard.kt) guards against cross-site requests (CSRF) and DNS rebinding.
 
-When both checks apply, the HTTP service checks the write origin before it checks the Host. Active reads have their own route-level check.
+- **Changes** (`POST`, `PUT`, `PATCH`, `DELETE`): a nonblank `Origin`, or `Referer` as the fallback, must match the request `Host`. A missing `Host` or an unreadable origin is then refused. Requests with neither header pass, such as curl and Home Assistant `rest_command`.
+- **Host check**: covers every HTTP method. Requests with no `Host` header pass, and so do these names. Others are refused.
+  - IP addresses, `localhost` and `*.local` (mDNS).
+  - The panel's own host name and device name, alone or with your network's search domain.
+  - Names listed in `http_allowed_hosts`.
+- **Active `GET`s** (capture, a subprocess, sampling or a network refresh): a `Sec-Fetch-Site` of `cross-site` or `same-site` is refused.
+  - Otherwise, a supplied `Origin` or `Referer` must match.
+  - Browser-shaped requests with none of those headers are refused. Automation without headers passes.
+- **Ordinary `GET`s**: only the Host check applies.
 
-1. **State-changing methods** (`POST`, `PUT`, `PATCH`, `DELETE`). A request with neither a nonblank `Origin` nor a nonblank `Referer` passes this check. Otherwise, the supplied origin must have an authority that matches the `Host`. A missing `Host` or an origin with no readable authority is refused.
-2. **Host check.** A request with no `Host` header passes this check. An IP literal, `localhost`, `*.local`, the panel's own host name or device name (alone or with your network's search domain), or a name listed in `http_allowed_hosts` can pass it.
-3. **Active `GET`s** (those that start capture, a subprocess, sampling or a network refresh). A `Sec-Fetch-Site` of `cross-site` or `same-site` is refused. Otherwise, a supplied `Origin` or fallback `Referer` goes through the same authority check as a write. The active-read routes refuse browser-shaped requests without any of those headers and admit header-less automation through this check.
-4. **Ordinary `GET`s** skip the origin check. The Host check still applies to routed reads. The browser's same-origin policy blocks other origins from reading the response.
+## Root helper
 
-The scope of caller authentication is described in [decision 3](#decisions).
+- **Callers**: both ends check user IDs (`SO_PEERCRED`). The server must be root, and the client ha-paneld or root. An ordinary ADB shell is refused.
+- **Commands**: ordinary commands are allowlisted and character-sanitised. One administrative command, open only to those callers, runs any program as root, within time and output limits.
+- **Home Assistant mobile app login**: backup and restore are limited to an allowlisted package and fixed files.
 
-APK-installer downloads through [`AppInstaller`](https://github.com/panel-assistant/android/blob/main/app/src/main/kotlin/io/panelassistant/android/util/AppInstaller.kt) are HTTPS-only: the initial URL and every redirect hop must be `https`, as defence in depth on top of the post-download signer and package pin, which already blocks installing a substituted APK. Another app's APK fetched from a link you paste under **Install an APK** has no such pin, so check the signer shown before you install it.
+## Downloads
 
-Runtime profile files are treated as untrusted data, not plugins. The closed schema can select only drivers compiled into ha-paneld; it carries no shell commands, helper verbs, native code or general scripting. Privileged paths are restricted to core allowlists, and WebView artifact metadata selects only core-owned IDs whose HTTPS URL, version, artifact checksum and signer hash are compiled into the app. An owner-started update uses those verified artifacts only when the installed provider, signer, Android version, ABI and installation route are compatible. Security-sensitive driver parameters are validated by the owning driver, and declarations never substitute for live root/helper or hardware probes.
+[`AppInstaller`](https://github.com/panel-assistant/android/blob/main/app/src/main/kotlin/io/panelassistant/android/util/AppInstaller.kt) downloads APKs over HTTPS only, including every redirect. A signer and package check then blocks a substituted APK, except with **Install an APK**.
 
-## Decisions
+For WebView updates, the HTTPS URL, version, checksum and signer hash are compiled into the app. An update you start runs only when the installed provider, signer, Android version, ABI and installation route are compatible.
 
-1. **No bespoke API token.** A per-panel secret is throwaway and breaks the easy setup. (Rejected.)
-2. **No in-app network allowlist.** Restricting _who_ can reach the panel's HTTP port is delegated to the network layer (router, VLAN or firewall segmentation) rather than reinvented in the app, consistent with leaning on existing platform and infrastructure capabilities. Home Assistant's own IP allowlist and `ip_ban` secure Home Assistant's HTTP server, not the panel's separate HTTP service, so they do not apply here; network segmentation is the existing control. The in-app path, when warranted, is the Home Assistant authentication model (decision 3).
-3. **No general caller authentication.** The local web service relies on LAN trust and network segmentation. Panel Assistant authenticates management requests through Home Assistant.
-4. **Credential-at-rest encryption is out of scope.** A root or file-level attacker on the panel already owns the device.
-5. **Media playback keeps standard HTTPS verification while allowing cleartext HTTP** for LAN audio sources under the LAN-trust model.
+## Profiles
 
-:::note
-For how the device-specific su call-sites and helper-daemon paths are organised per platform, see the [device-profile architecture](/reference/profiles/architecture/).
-:::
+Profile files are untrusted data. They can select only drivers compiled into ha-paneld. They cannot grant authority or carry shell commands, helper verbs, native code or scripting.
+
+- **Import**: each file is validated and previewed, with risky declarations highlighted. A save must match the exact YAML you previewed, and is stored as an immutable revision.
+- **Activation**: you activate an exact revision and hash. Startup falls back to the last-known-good revision.
+- **Hardware**: each driver validates its security-sensitive parameters. Declarations never replace live root, helper or hardware checks.
+
+See [profile architecture](/reference/profiles/architecture/).

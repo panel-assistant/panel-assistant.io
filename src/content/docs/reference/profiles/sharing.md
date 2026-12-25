@@ -1,100 +1,96 @@
 ---
 title: Sharing and contributing profiles
-description: How to package, review and exchange a community panel profile safely, and what a profile needs before it can be bundled with the panel app.
+description: How to share a panel profile, check one before you use it, and propose one for the panel app.
 ---
 
-Runtime profiles make it possible to exchange panel support without asking every user to build ha-paneld. That does not make every exchanged file an officially supported profile. Keep community experimentation easy while making provenance, evidence and maturity visible.
+## Share your profile
 
-## Community and curated profiles
+1. Get the complete YAML of the revision:
+   - In 1.0, use **Export** on the **Profile** page.
+   - In Panel Assistant 1.1, open it under **All panels** → **Profiles** and copy all the text.
+2. [Fill in the metadata](#metadata-to-fill-in).
+3. Write a short README or post naming the tested hardware and firmware.
+4. Add your [staged test results](/reference/profiles/testing/) and redacted passive diagnostics.
+5. [Remove private details](#privacy-and-redaction) from every file before you post.
 
-A **community profile** is authored and exchanged independently, then installed deliberately by a panel administrator. It can use the complete public profile schema and compiled driver catalogue, but its presence in an issue, forum post or third-party repository is not a project support or security endorsement.
-
-A **bundled/curated profile** ships with ha-paneld. It is immutable in the installed app and follows the project's release, review, testing and documentation standards. Users can copy its YAML or create a local fork, but local changes do not mutate the bundled source.
-
-Promotion from community to bundled is a separate contribution decision. Popularity or a valid schema is not enough; the match, non-probeable hardware facts, privileged paths, firmware coverage and safe degradation all need reviewable evidence.
-
-## Metadata and provenance
-
-Complete the profile's metadata before sharing it:
-
-- stable profile ID and profile content version;
-- human-readable panel family/model;
-- author or maintaining organisation;
-- source/homepage where updates and evidence live;
-- optional product, vendor, community or reference links shown with their destination hostname;
-- a licence that permits redistribution;
-- maturity such as draft, experimental or verified;
-- exact models, Android builds and firmware versions tested;
-- important untested variants;
-- limitations, reduced capabilities and recovery notes;
-- source citations for hardware facts that cannot be runtime-probed.
-
-Use **draft** when the file is primarily generated from Generic or firmware/retail evidence, **experimental** when it has been activated on hardware but important controls or firmware variants remain unverified, and **verified** only when the claimed behaviour has been exercised on the stated hardware with rollback/recovery evidence. These labels describe evidence, not code-signing trust.
-
-Record speculation as a limitation, not as a positive capability. For example, a kernel configuration containing a sensor driver does not prove that the sensor is fitted, wired, Android-exposed or accessible to ha-paneld.
-
-Profile links are navigation aids, not executable configuration or an endorsement. They must use HTTPS and are opened only when the administrator selects them; ha-paneld does not fetch remote images, metadata, scripts or profile updates from those URLs. Use `metadata.source` for the canonical profile home and `metadata.links` for additional product, vendor, Wikipedia, repository or technical-reference pages.
-
-## What to share
-
-A useful community profile package is normally just:
-
-1. the complete YAML of the revision: use **Export** on the 1.0 **Profile** page, or in Panel Assistant 1.1 open the profile under **All panels** → **Profiles** and copy all the text from the editor;
-2. a short README or post naming the tested hardware and firmware;
-3. redacted passive diagnostics;
-4. staged test results from [Testing and troubleshooting](/reference/profiles/testing/);
-5. source links for non-obvious facts;
-6. known recovery steps and limitations.
-
-Do not embed APKs, native libraries, shell scripts, firmware blobs, credentials or private diagnostic archives in a profile. If a new driver is required, contribute it to ha-paneld separately; the profile can require it after the implementation is available in a released core.
-
-## Safe exchange
-
-Review a profile as configuration with hardware consequences:
-
-- read the match rules and ensure they identify your product rather than only its SoC;
-- inspect every driver and authority requirement;
-- review filesystem/device paths, package recommendations and core-owned update artifact IDs;
-- verify author/source/licence and the file hash obtained from the publisher;
-- preview, validate and compare with the active revision on the target panel before saving or assigning;
-- in the released 1.0 **Profile** page, save locally and activate only the exact inspected revision;
-- in Panel Assistant 1.1, with the 1.1 panel app, use **All panels** → **Profiles**, choose the target under **Check on**, then select **Check**. **Save profile** stores library content. Saving an update to a shared profile can update its assigned panels automatically, including offline panels when they reconnect. Use an independent profile and an explicit one-panel assignment for an attended first test;
-- keep a known-good rollback revision and make sure a managed assignment or default will allow the desired recovery.
-
-A signature published separately by the author can help establish origin, but ha-paneld does not interpret it as authority and it does not bypass validation, live authority probes or activation confirmation. Unsigned does not necessarily mean malicious, and signed does not mean suitable for your exact hardware.
+Do not embed APKs, native libraries, shell scripts, firmware blobs, credentials or private diagnostic archives in a profile. Contribute a new driver to ha-paneld separately; a profile can require it once a released core includes it.
 
 ## Privacy and redaction
 
-Before attaching a profile or diagnostic report publicly, remove:
+Remove:
 
 - panel names, panel IDs and room names;
 - IP, MAC and globally routable IPv6 addresses;
 - Wi-Fi SSIDs or credentials;
 - MQTT hostnames, usernames and passwords;
 - Home Assistant URLs, tokens, entity state and dashboard content;
-- private package/application data;
-- serial numbers or vendor identifiers that are unique to one device unless strictly required and knowingly disclosed.
+- private package or application data;
+- serial numbers or vendor identifiers unique to one device, unless strictly required and knowingly disclosed.
 
-Build model, build device, Android version, ABI, vendor product-version and bounded hardware paths are usually the useful matching evidence. Review even a sanitised generated report before posting it.
+Keep the build model, build device, Android version, ABI, vendor product-version and hardware paths. They usually help matching. Review even a sanitised report before posting.
 
-## Requirements for a bundled contribution
+## Check a profile before you use it
 
-A proposal to bundle a profile should include all community-profile material plus:
+The project does not support or endorse a profile just because someone posted it. A signature does not show that it suits your panel. A maturity label such as `verified` describes test evidence, not a trusted signature.
+
+1. Check that the match rules identify your product, not only its SoC.
+2. Check drivers, authority requirements, filesystem and device paths, package recommendations and core-owned update artifact IDs.
+3. Verify the author, source, licence and the publisher's file hash.
+4. Keep a known-good revision, and make sure a managed assignment or default will allow rolling back to it.
+5. Preview, validate and compare it with the active revision on the target panel.
+6. Save and activate it as below, with someone at the panel for the first test.
+
+**In 1.0:** on the **Profile** page, save locally and activate only the exact revision you inspected.
+
+**In Panel Assistant 1.1, with the 1.1 panel app:**
+
+1. Open **All panels** → **Profiles**, choose the target under **Check on**, then select **Check**.
+2. For a first test, use an independent profile. Saving an update to a shared profile can update its assigned panels automatically, including offline panels when they reconnect.
+3. Select **Save profile**, then assign the profile to that one panel.
+
+## Metadata to fill in
+
+- stable profile ID and profile content version;
+- panel family and model in plain words;
+- author or maintaining organisation;
+- `metadata.source`: the profile's home page;
+- `metadata.links`: optional product, vendor, community or reference pages;
+- a licence that permits redistribution;
+- maturity, from the table below;
+- exact models, Android builds and firmware versions tested, and important untested variants;
+- limitations, reduced capabilities and recovery notes;
+- sources for hardware facts that are not obvious or cannot be probed at runtime.
+
+Links must use HTTPS. The [format reference](/reference/profiles/format/#metadata-and-requires) lists the exact fields.
+
+| Maturity       | Use it when                                                                                      |
+| -------------- | ------------------------------------------------------------------------------------------------ |
+| `draft`        | The file comes mainly from Generic, or from firmware or retail evidence.                         |
+| `experimental` | It has run on hardware, but important controls or firmware variants are unverified.              |
+| `verified`     | The claimed behaviour was exercised on the stated hardware, with rollback and recovery evidence. |
+
+Record a guess as a limitation, never as a capability.
+
+## Propose a profile for the panel app
+
+A bundled profile ships with ha-paneld and cannot be edited in the installed app. Include everything above, plus:
 
 - an exact-before-broad matching corpus with positive and near-miss fixtures;
 - schema and cross-profile capability-invariant coverage;
 - evidence for every privileged path, selected core-owned update artifact and non-probeable hardware fact;
-- validation on each claimed firmware family, or explicit variants/limitations where coverage is incomplete;
-- attended testing of user-visible hardware plus rollback and never-blank behaviour;
-- a public hardware page covering SoC/ABI, display, sensors, LEDs/relays/buttons/radios, authority and deployment method;
+- validation on each claimed firmware family, or explicit variants or limitations where coverage is incomplete;
+- attended testing of user-visible hardware, rollback and never-blank behaviour;
+- a public hardware page covering SoC/ABI, display, sensors, LEDs, relays, buttons, radios, authority and deployment method;
 - updates to the supported-hardware index and both panel-hardware issue-template lists;
-- public firmware acquisition/archival information where legally redistributable, without adding firmware blobs to the repository;
-- release notes that state setup impact and whether existing installations need action.
+- public firmware download or archive information where legally redistributable, but no firmware blobs;
+- release notes stating setup impact and any action for existing installations.
 
-The project may keep a useful profile at community or experimental maturity until physical evidence exists. Conservative Generic behaviour is preferable to bundling confident-looking guesses.
+A profile may stay at community or experimental maturity until physical evidence exists.
 
-## Maintaining a shared profile
+## Maintain a shared profile
 
-Keep releases immutable. Publish a new profile content version for changes and preserve old files/hashes so users can reproduce a working installation. Describe matching, driver, authority and default changes prominently; metadata-only corrections should remain distinguishable from behavioural revisions.
-
-Test against the oldest claimed compatible ha-paneld version and revalidate after core schema or driver changes. If maintenance stops, say so in the source metadata and narrow the tested firmware range rather than implying ongoing compatibility.
+- Publish every change under a [new content version](/reference/profiles/format/#identity-and-versions). Never alter a published release.
+- Keep old files and hashes.
+- State matching, driver, authority and default changes prominently.
+- Test on the oldest ha-paneld version you claim, and again after core schema or driver changes.
+- If you stop maintaining it, say so in the source metadata and narrow the tested firmware range.

@@ -3,15 +3,15 @@ title: Development environment
 description: The toolchain that builds the panel app, the Docker and devcontainer routes, and what a fork needs to know about signing.
 ---
 
-You do not need to build ha-paneld to use it: installing a panel fetches a signed release. This page is for contributors and anyone maintaining a fork. For a guided tour of the source, see the [code tour on DeepWiki](https://deepwiki.com/panel-assistant/android).
+Build ha-paneld yourself only to contribute or to run a fork. To explore the source, see the [code tour on DeepWiki](https://deepwiki.com/panel-assistant/android).
 
 ## Toolchain
 
-The panel app is an Android app written in Kotlin and built with Gradle. It needs **JDK 17** and an Android SDK with **platform 37.0, Build-Tools 36.0.0, NDK 27.0.12077973 and CMake 3.22.1** (CMake and the NDK build the native LED driver). The Gradle wrapper pins the Gradle version, and dependency versions live in [`gradle/libs.versions.toml`](https://github.com/panel-assistant/android/blob/main/gradle/libs.versions.toml).
+On macOS or Windows, use a container. To build without one, use a Linux computer with a 64-bit Intel or AMD processor. Install:
 
-A local build also needs Python 3 and a Linux computer with a 64-bit Intel or AMD processor. On macOS or Windows, use a container as described below.
-
-With that toolchain installed locally:
+- **JDK 17**
+- Python 3
+- An Android SDK with **platform 37.0, Build-Tools 36.0.0, NDK 27.0.12077973 and CMake 3.22.1**
 
 ```sh
 ./gradlew :app:assembleDebug      # debug APK -> app/build/outputs/apk/debug/
@@ -20,85 +20,105 @@ With that toolchain installed locally:
 
 ## Docker
 
-If you would rather not install anything but Docker, [`tools/build/`](https://github.com/panel-assistant/android/tree/main/tools/build) builds a Docker image and runs Gradle inside it. Its Dockerfile lists the SDK packages included in the image. The APK lands in your working tree, the image is cached after the first build, and Gradle caches persist in a named Docker volume.
-
-On an ARM computer, such as an Apple silicon Mac, use the devcontainer below instead, because this image lacks the Intel libraries that the Android build tools need there. Your container software must also be able to run Intel (x86-64) programs, for example through Rosetta.
+With Docker installed, the script in [`tools/build/`](https://github.com/panel-assistant/android/tree/main/tools/build) runs the build in a container.
 
 ```sh
 ./tools/build/build.sh                       # debug APK -> app/build/outputs/apk/debug/
 ./tools/build/build.sh :app:assembleRelease  # any Gradle task(s) instead
 ```
 
-If you run the script from inside a container that talks to an outer Docker daemon, read the `HOST_WORKDIR` note in `build.sh`.
+To run the script inside a container that uses an outer Docker daemon, first read the `HOST_WORKDIR` note in `build.sh`.
+
+On an ARM computer, such as an Apple silicon Mac, use the devcontainer instead. Your container software must be able to run Intel (x86-64) programs, for example through Rosetta.
 
 ## Devcontainer
 
-[`.devcontainer/`](https://github.com/panel-assistant/android/tree/main/.devcontainer) pins the same Android toolchain for VS Code, so the SDK and NDK never touch your own machine. Open the repository in VS Code, choose **Reopen in Container**, then run the Gradle commands above. On the main branch, the devcontainer uses JDK 17, the same version as CI.
-
-## The root helper
-
-Gradle builds and verifies both ABI-specific root helpers automatically before building the app. The app and helpers embed the same identity, derived from every helper source file, header and command definition, so a local app build cannot silently depend on stale privileged code.
+Open the repository in VS Code, choose **Reopen in Container**, then run the Gradle commands above.
 
 ## Measuring dashboard performance from a computer
 
-The panel's own status page covers performance for everyday use; see [Performance](/manage/performance/). For a recorded comparison of a dashboard with and without the entity filter, measured from outside the panel, the repository has a collector script.
+For everyday use, see [Performance](/manage/performance/). To compare a dashboard with and without the entity filter, use a checkout of the [ha-paneld repository](https://github.com/panel-assistant/android).
 
-If the unfiltered dashboard overloads its own WebView, the in-page figures may stop changing. A collector script run from a computer polls the panel app's own performance interface instead, which belongs to the deprecated REST API (see the [control reference](/reference/api/#the-rest-api-is-deprecated)), so whole-panel CPU stays observable and, where root or the helper is available, so does a native probe of the Chromium renderer thread. It also records how old the last batch of browser measurements is; anything over 15 seconds is reported as stalled rather than treated as current.
+You cannot do this if **Entity filtering** is missing from the panel's **Configure** page. Panel Assistant 1.1 then manages the filter, with no off switch.
 
-The collector does not change your configuration. It never turns the entity filter on or off or rewrites it; its first request may create one private installation key in the panel app's internal state.
+A panel with the 1.1 app that Panel Assistant 1.1 manages needs **REST API** on. Otherwise the script gets an HTTP 403 error. While **REST API** is on, anyone on your network can use the API without a password.
 
-If **Entity filtering** is missing from the panel's **Configure** page, Panel Assistant 1.1 manages the filter from Home Assistant and has no switch to turn it off, so you cannot make this comparison on that panel.
+1. If your panel needs **REST API**, turn it on under **Configure**, **System**. Use the panel itself or Panel Assistant. The panel's web page on another computer cannot change it.
+2. Turn on **Entity filtering** on the **Configure** page and wait for the dashboard to reload. Open the view to measure, then run this with your panel's address:
 
-With the 1.1 panel app, a panel that Panel Assistant 1.1 manages refuses the script with an HTTP 403 error unless **REST API** is on. While it is on, anyone on your network can use the API without a password, so turn it off again afterwards. The setting is under **Configure**, **System**, on the panel itself or on that panel's **Configure** page in Panel Assistant; the panel's web page opened from another computer cannot change it.
+   ```bash
+   python3 tools/measure-dashboard-performance.py collect --panel http://192.168.1.50:8888 --expect filtered --label filtered --output filtered.json
+   ```
 
-Select the same dashboard view and workload for both runs, change **Entity filtering** on the panel's **Configure** page, wait for the dashboard to reload, then run one command from a checkout of the [ha-paneld repository](https://github.com/panel-assistant/android) for each state:
+3. Turn off **Entity filtering** and wait for the dashboard to reload. The script cannot detect a different view, so keep the same view and workload, then run:
 
-```bash
-python3 tools/measure-dashboard-performance.py collect --panel http://192.168.1.50:8888 --expect filtered --label filtered --output filtered.json
-```
+   ```bash
+   python3 tools/measure-dashboard-performance.py collect --panel http://192.168.1.50:8888 --expect unfiltered --label unfiltered --pair-with filtered.json --output unfiltered.json
+   ```
 
-```bash
-python3 tools/measure-dashboard-performance.py collect --panel http://192.168.1.50:8888 --expect unfiltered --label unfiltered --pair-with filtered.json --output unfiltered.json
-```
+4. Compare the two results:
 
-Compare the two results:
+   ```bash
+   python3 tools/measure-dashboard-performance.py compare filtered.json unfiltered.json --output comparison.json
+   ```
 
-```bash
-python3 tools/measure-dashboard-performance.py compare filtered.json unfiltered.json --output comparison.json
-```
+5. If you turned on **REST API** for this, turn it off again.
 
-Each run defaults to three minutes, with a 30-second warm-up and polling every 10 seconds. `--pair-with` reuses an opaque comparison ID from the first result, so the comparison can reject a different physical panel, a different configured Home Assistant or dashboard, or a changed setting that affects the measurement, without recording those private values. It cannot detect a different view chosen by hand within the same dashboard, so keep the visible view and workload the same.
+Each run defaults to three minutes, with a 30-second warm-up and polling every 10 seconds. The script never overwrites an existing output file. Its first request may create a private installation key in the panel app.
 
-The collector rejects a run if the expected mode is not active, the filter revision or renderer generation changes, the build or configuration changes during collection, filtering falls back, or it keeps fewer than three samples, fewer than three whole-panel CPU samples or fewer than three native renderer CPU samples. It still writes the rejected result with the exact reasons, and it never overwrites an existing output file.
+A run is rejected if:
 
-The JSON leaves out the panel's URL and ID, the Home Assistant URL and dashboard path, entity IDs, process names and the filter hash. The panel computes the opaque fingerprints with a private random 256-bit installation key that never leaves it, and the fingerprints are unique to one comparison pair, so separate measurements cannot be linked through them or used to guess a panel's name. A panel that cannot store the key refuses the measurement. The unfiltered entity count is the last synchronised count from the catalogue, not a live count recovered from the overloaded WebView, and is reported as unavailable when the catalogue is empty. Network and browser traffic counters are normalised to the intervals actually observed, so a missed poll cannot skew the comparison. Browser timing and traffic rates are left out of the summaries when stale, while CPU, memory, network and renderer figures from the panel app itself keep being collected.
+- the expected filter mode is not active, or filtering falls back;
+- the filter revision, renderer generation, build or configuration changes during the run;
+- it keeps fewer than three samples, three whole-panel CPU samples or three native renderer CPU samples.
+
+The result file gives the exact reasons. The comparison can also reject a different panel, Home Assistant, dashboard or relevant setting.
+
+Browser measurements more than 15 seconds old are reported as stalled and left out of the summaries.
+
+The unfiltered entity count is the last synchronised count, not a live one.
+
+The JSON leaves out panel and Home Assistant URLs, the panel ID, dashboard path and entity IDs.
 
 ## Signing
 
-You do not need to configure signing to build and run ha-paneld. A checkout without signing configuration uses the committed `debug.keystore` for debug builds. If `keystore.properties` supplies signing configuration, debug builds use that key instead. Official releases are signed with the project's private release key, which is never in the repository.
+Debug builds need no signing setup. They use the committed `debug.keystore`, or your own key if `keystore.properties` supplies one. Official releases use the project's private key.
 
-Android refuses to update an installed app with an APK signed by a different key. Moving a panel between an official release, your own release key and a debug build therefore means uninstalling first. Before you do, make a full encrypted `.hpb` backup with **Download backup** under **Install → Backup & restore** and check the file was saved; uninstalling otherwise removes profiles, learned state and history.
+### Switch a panel to a build with a different key
 
-In the 1.1 development builds, Panel Assistant checks how the panel turns off its screen. If it can identify the method, it activates the panel app as a device administrator only if that method can use Android's screen lock, even as a fallback.
+Android refuses an update signed with a different key. Moving between an official release, your own release key and a debug build means uninstalling first.
 
-Android blocks uninstallation while the app is an active device administrator. Older installations can still have this access even when the panel doesn't need it.
+1. Make a full encrypted `.hpb` backup with **Download backup** under **Install → Backup & restore**. Check the file was saved: uninstalling removes profiles, learned state and history.
+2. In Home Assistant, choose **Configure → Remove from this panel**. To uninstall over ADB instead, run both commands:
 
-In Home Assistant, choose **Configure → Remove from this panel**. To uninstall over ADB instead, run the first command to release device administrator access, then the second to uninstall the app. Skip the first command if the app isn't an active device administrator.
+   ```sh
+   adb shell am broadcast --include-stopped-packages -n io.panelassistant.android/io.panelassistant.android.platform.ReleaseDeviceAdminReceiver
+   adb shell pm uninstall io.panelassistant.android
+   ```
 
-```sh
-adb shell am broadcast --include-stopped-packages -n io.panelassistant.android/io.panelassistant.android.platform.ReleaseDeviceAdminReceiver
-adb shell pm uninstall io.panelassistant.android
-```
+   The first releases device administrator access, which blocks uninstallation. Skip it if the app isn't an active device administrator. If `pm uninstall` returns `DELETE_FAILED_DEVICE_POLICY_MANAGER`, run the first command, wait a second, then retry.
 
-If `pm uninstall` returns `DELETE_FAILED_DEVICE_POLICY_MANAGER`, run the first command if you skipped it. Wait a second after the broadcast, then retry `pm uninstall`. Install the other build, then restore the backup from **Install → Restore**. See [Updates and recovery](/manage/updates-and-recovery/).
+3. Install the other build, then restore the backup from **Install → Restore**. See [Updates and recovery](/manage/updates-and-recovery/).
 
-To sign your own builds consistently, copy [`keystore.properties.example`](https://github.com/panel-assistant/android/blob/main/keystore.properties.example) to `keystore.properties` and fill it in; with the file present, `assembleRelease` is release-signed. A fork that publishes tagged releases through GitHub Actions supplies the same key as repository secrets instead. It must also replace the official signing certificate's SHA-256 fingerprint with its own wherever the repository contains it, and change `RELEASE_REPOSITORY` in `.github/workflows/release.yml` to its own repository. The release workflow rejects an APK signed with any other key.
+### Sign your own builds
 
-```sh
-keytool -genkeypair -storetype PKCS12 -keystore release.jks -alias ha-paneld \
-  -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=ha-paneld"
-```
+1. Create a key:
+
+   ```sh
+   keytool -genkeypair -storetype PKCS12 -keystore release.jks -alias ha-paneld \
+     -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=ha-paneld"
+   ```
+
+2. Copy [`keystore.properties.example`](https://github.com/panel-assistant/android/blob/main/keystore.properties.example) to `keystore.properties` and fill it in. `assembleRelease` is then release-signed.
+
+A fork that publishes tagged releases through GitHub Actions must also:
+
+- supply the same key as repository secrets;
+- replace the official signing certificate's SHA-256 fingerprint with its own wherever the repository contains it;
+- change `RELEASE_REPOSITORY` in `.github/workflows/release.yml` to its own repository.
+
+The release workflow rejects an APK signed with any other key.
 
 :::danger
-Never commit `keystore.properties` or the `.jks` file (both are gitignored). Back up the keystore and its password: lose them and you can never publish an in-place update to your own builds again.
+Never commit `keystore.properties` or the `.jks` file (both are gitignored). Back up the keystore and its password. Without them you can never update your own builds in place again.
 :::

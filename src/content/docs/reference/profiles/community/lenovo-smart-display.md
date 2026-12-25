@@ -1,52 +1,63 @@
 ---
 title: Lenovo Smart Display 7, 8 and 10
-description: Evidence notes for the cordoned-off community profiles covering owner-provisioned Lenovo Smart Display 7 (ivy), 8 (amber) and 10 (blueberry) units.
+description: Community profiles for owner-provisioned Lenovo Smart Display 7 (ivy), 8 (amber) and 10 (blueberry) units.
 ---
 
-:::caution
-These are import-only community profiles derived from static firmware analysis of owner-provisioned Android Things 8.1 (`OIMK` / `OIMC`) `userdebug` builds. They belong strictly to the cordoned-off community tier and are not bundled, automatically selected or validated on hardware by the project. Panel Assistant ships zero bootloader-unlock, EDL or flashing tooling; provisioning, recovery and ROM maintenance remain outside the project.
-:::
+These profiles work only on displays already running a `userdebug` Android Things 8.1 build. Locked retail firmware is unsupported. Panel Assistant does not unlock or flash these displays.
 
-Cloud-abandoned Lenovo Android Things smart displays fall into two hardware families that share pure 32-bit `armeabi-v7a` Android 8.1 (API 27) userspace and Android Things peripheral behaviour: the Qualcomm Snapdragon 624 8-inch and 10-inch models (`amber` and `blueberry`) and the MediaTek MT8167S 7-inch model (`ivy`).
+The profiles come from firmware analysis and are untested on hardware. The panel app never selects them automatically.
 
-|                     | Smart Display 8 (`amber`) & 10 (`blueberry`)                                                                                                                                                                                  | Smart Display 7 (`ivy`)                                                                                                                                                              |
-| ------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Profile file        | `community-lenovo-smart-display-8-10.yaml` (in Panel Assistant 1.1, under [`docs/profiles/unofficial/`](https://github.com/panel-assistant/android/tree/main/docs/profiles/unofficial))                                       | `community-lenovo-smart-display-7.yaml` (in Panel Assistant 1.1, under [`docs/profiles/unofficial/`](https://github.com/panel-assistant/android/tree/main/docs/profiles/unofficial)) |
-| Model numbers       | `SD-8501F` (8"), `SD-X701B` / `SD-X701F` (10"); not `SD-X501F` (M10 Japan), which this profile does not match                                                                                                                 | `CD-17302F` (7")                                                                                                                                                                     |
-| Profile fingerprint | `model: iot_msm8x53_som` + `device: msm8x53_som` + `oem_product_brand: lenovo` + `oem_product_name: sd-8501f`, `sd-x701b` or `sd-x701f` + `build_display` starting `oimk` + `build_type: userdebug` or `eng` (all must match) | `model: iot_mt8167s_xl` + `device: mt8167s_xl` + `oem_product_name: cd-17302f` + `build_display` starting `oimc` + `build_type: userdebug` or `eng` (all must match)                 |
-| SoC                 | Qualcomm Snapdragon 624 (`APQ8053` / `MSM8953`), 8× Cortex-A53                                                                                                                                                                | MediaTek `MT8167S` (`mt8516` board)                                                                                                                                                  |
-| Android / ABI       | Android Things 8.1 (`OIMK`, API 27, `userdebug`); `armeabi-v7a` only                                                                                                                                                          | Android Things 8.1 (`OIMC`, API 27, `userdebug`) or community `ivy-aosp81`; `armeabi-v7a` only                                                                                       |
-| Display             | 800×1280 (8.0", `amber`) or 1200×1920 (10.1", `blueberry`)                                                                                                                                                                    | 600×1024 (7.0", `ivy`)                                                                                                                                                               |
-| Ambient light       | Android `TYPE_LIGHT` via `com.google.android.things.sparrow.oem`                                                                                                                                                              | VCNL4200 `TYPE_LIGHT` via `com.google.android.things.sparrow.oem` (`OIMC`) or `ivy-aosp81` driver                                                                                    |
-| Screen off          | `brightness-zero` (backlight 0 + transparent full-screen tap-to-wake layer)                                                                                                                                                   | `brightness-zero` on `OIMC`; standard Android sleep available on `ivy-aosp81`                                                                                                        |
-| WebView / TLS       | `com.android.webview` only (`armeabi-v7a`, capped at Chromium 138); `ISRG Root X1` present, `ISRG Root X2` absent                                                                                                             | `com.android.webview` only (`armeabi-v7a`, capped at Chromium 138); `ISRG Root X1` present, `ISRG Root X2` absent                                                                    |
+## Import the profile
 
-## Scope and owner-provisioned boundary
+Both profiles need Panel Assistant 1.1.
 
-Panel Assistant never unlocks bootloaders, runs EDL loaders or flashes system partitions. These profiles apply only after an owner has already provisioned a `userdebug` Android Things 8.1 (`OIMK` / `OIMC`) system on their own hardware. The Smart Display 7 profile does not match the community full-AOSP (`ivy-aosp81`) system, so the panel app refuses to activate it there. Retail locked firmware is unsupported, and neither profile matches it.
+1. Compare your panel's device facts with **Must all match** below. **Check** does not test this.
+2. Download the file for your model from [`docs/profiles/unofficial/`](https://github.com/panel-assistant/android/tree/main/docs/profiles/unofficial).
+3. Follow the [community profile steps](/reference/profiles/community/#trying-a-community-profile-safely) to import it.
+4. Activate it only while you can see and touch the panel.
 
-## Screen-off and wake behaviour
+## Models and match rules
 
-On Android Things `OIMK` and `OIMC` builds, `PowerManagerService` rejects all sleep requests (`goToSleep()` and `lockNow()`). Powering off the Himax MIPI-DSI panel on `amber` and `blueberry` also disables touch wake. Both community profiles therefore use `brightness-zero`: setting backlight brightness to `0` turns the backlight completely dark while a transparent full-screen layer catches the tap to wake.
+|                | Smart Display 8 (`amber`) and 10 (`blueberry`)                                                                                                                                                               | Smart Display 7 (`ivy`)                                                                                                                             |
+| -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Profile file   | `community-lenovo-smart-display-8-10.yaml`                                                                                                                                                                   | `community-lenovo-smart-display-7.yaml`                                                                                                             |
+| Model numbers  | `SD-8501F` (8"), `SD-X701B` / `SD-X701F` (10")                                                                                                                                                               | `CD-17302F` (7")                                                                                                                                    |
+| Must all match | `model: iot_msm8x53_som` + `device: msm8x53_som` + `oem_product_brand: lenovo` + `oem_product_name: sd-8501f`, `sd-x701b` or `sd-x701f` + `build_display` starting `oimk` + `build_type: userdebug` or `eng` | `model: iot_mt8167s_xl` + `device: mt8167s_xl` + `oem_product_name: cd-17302f` + `build_display` starting `oimc` + `build_type: userdebug` or `eng` |
+| Chip           | Qualcomm Snapdragon 624 (`APQ8053` / `MSM8953`), 8× Cortex-A53                                                                                                                                               | MediaTek `MT8167S` (`mt8516` board)                                                                                                                 |
+| Android        | Android Things 8.1 (`OIMK`, API 27)                                                                                                                                                                          | Android Things 8.1 (`OIMC`, API 27)                                                                                                                 |
+| Display        | 800×1280 (8.0") or 1200×1920 (10.1")                                                                                                                                                                         | 600×1024 (7.0")                                                                                                                                     |
 
-The community full-AOSP (`ivy-aosp81`) system on the 7-inch model supports standard Android sleep, but the Smart Display 7 profile does not match it. Owners running it need their own copy of the profile, with the match rules, screen-off route, package advice and WebView limit changed to suit their build.
+All three models:
 
-## Keep-list and package disable recommendations
+- **Apps:** 32-bit `armeabi-v7a` only.
+- **Light sensor:** `TYPE_LIGHT` via `com.google.android.things.sparrow.oem` (VCNL4200 on the 7).
+- **Screen off:** `brightness-zero`; tap to wake. On the 8 and 10, powering the screen off instead also disables touch wake.
+- **WebView:** `com.android.webview` only, up to Chromium 138.
 
-Both profiles include optional and recommended disable entries for unused Google and Android Things shell and telemetry packages, while keeping the OEM peripheral daemon intact:
+Two versions do not match:
 
-- **Never disable `com.google.android.things.sparrow.oem`:** on Android Things `OIMK` and `OIMC` builds, `sparrow.oem` hosts the user-space Android Things PIO driver for the ambient light sensor (including the VCNL4200 sensor on `ivy`) and the physical volume buttons. Disabling it kills ambient light sensing and physical volume keys. On `OIMK`, also keep `com.google.assistant.gallium.client.androidthingshost` enabled.
-- **Safe-to-disable on `amber` / `blueberry` (`OIMK`):** `com.google.assistant.gallium.dragonglass.platform.androidthings.system`, `com.google.android.apps.mediashell`, `com.google.android.things.checkin` and `com.google.android.things.customcheckin`.
-- **Safe-to-disable on `ivy` (`OIMC`):** `com.google.android.apps.quartz`, `com.google.assistant.core`, `com.google.android.apps.mediashell`, `com.google.android.things.checkin` and `com.google.android.things.customcheckin`.
+- **Japanese M10 (`SD-X501F`):** cannot play sound through a loudspeaker.
+- **Smart Display 7 with `ivy-aosp81`:** you need your own copy of the profile. Change its match rules, screen-off route, package advice and WebView limit to suit. This build supports standard Android sleep.
 
-## Hardware notes and known quirks
+## Packages you can disable
 
-- **8-inch (`amber`) vs 10-inch (`blueberry`) disambiguation:** owners frequently run the 10-inch `blueberry` `OIMK` image on 8-inch `amber` units, so `ro.oem.product.model` reports `Lenovo Smart Display 10` on both. The profile matches on `ro.product.model=iot_msm8x53_som`, `ro.product.device=msm8x53_som` and `ro.oem.product.brand=Lenovo` (excluding non-Lenovo `iot_msm8x53_som` devices). It also needs `ro.oem.product.name` to be `SD-8501F`, `SD-X701B` or `SD-X701F`, a build display ID starting `OIMK`, and a `userdebug` or `eng` build. It distinguishes 8-inch vs 10-inch geometry by physical display resolution (`800×1280` vs `1200×1920`).
-- **Speakerless Japan M10 variant:** the `SD-X501F` (Japan M10) combines the `blueberry` board with an 8-inch panel and omits the speaker amplifier, so loudspeaker playback is not available on that variant. The profile does not match it.
-- **Microphone gain on `amber` / `blueberry` (`mixer_paths.xml`):** stock `/system/etc/mixer_paths.xml` leaves `DEC1 Volume` and `DEC2 Volume` unset on `speaker-dmic-endfire-TERT_MI2S_TX` (0 dB default, too quiet for wake-word or Assist voice capture). Owners who want voice capture on `userdebug` builds need to add `DEC1 Volume=108` and `DEC2 Volume=108` in `/system/etc/mixer_paths.xml`.
-- **Pure 32-bit `armeabi-v7a` userspace and TLS trust:** `ro.product.cpu.abilist64` is empty on all three models, so 64-bit `arm64-v8a` APKs and native bundles cannot run. System WebView upgrades are limited to `armeabi-v7a` `com.android.webview` builds up to Chromium 138 on Android 8.1 (API 27). The built-in renderer draws with this same system WebView, so it needs the upgrade too. The system CA store includes `ISRG Root X1` (`6187b673.0`) and lacks `ISRG Root X2` (`8794b4e3.0`), so reverse proxies serving Let's Encrypt certificates should serve the default `ISRG Root X1`-chained certificate.
-- **IME and timezone database:** on 10-inch `SD-X701B` units running `OIMK`, Lenovo's on-screen keyboard may fail to appear; use an alternative IME or ADB Wi-Fi setup. Stock `OIMK` (2021) and `OIMC` (2019) builds carry frozen `/system/usr/share/zoneinfo/tzdata` files that can cause 1-hour DST drift unless refreshed by the owner.
+Never disable `com.google.android.things.sparrow.oem`. The light sensor and the volume buttons stop working without it. On the 8 and 10, also keep `com.google.assistant.gallium.client.androidthingshost`.
 
-## First activation
+Safe to disable on all three models:
 
-Follow the [community catalogue procedure](/reference/profiles/community/) to import either `community-lenovo-smart-display-8-10.yaml` or `community-lenovo-smart-display-7.yaml` from [`docs/profiles/unofficial/`](https://github.com/panel-assistant/android/tree/main/docs/profiles/unofficial) (available in Panel Assistant 1.1). **Check** does not show whether the profile matches your panel, so compare the profile fingerprint above with your device facts yourself. Then activate it while you can see and touch the panel.
+- `com.google.android.apps.mediashell`
+- `com.google.android.things.checkin`
+- `com.google.android.things.customcheckin`
+
+Safe on some models only:
+
+- **Smart Display 8 and 10:** `com.google.assistant.gallium.dragonglass.platform.androidthings.system`
+- **Smart Display 7:** `com.google.android.apps.quartz` and `com.google.assistant.core`
+
+## Known problems
+
+- **Old WebView:** [update the WebView](/hardware/guides/update-the-webview/) whichever renderer you choose.
+- **Let's Encrypt certificates:** the system lacks `ISRG Root X2`. A reverse proxy should serve the default certificate chained to `ISRG Root X1`.
+- **Microphone too quiet on the 8 and 10:** edit `/system/etc/mixer_paths.xml`. Add `DEC1 Volume=108` and `DEC2 Volume=108` to `speaker-dmic-endfire-TERT_MI2S_TX`.
+- **No on-screen keyboard:** Lenovo's keyboard may fail to appear on the 10-inch `SD-X701B` with `OIMK`. Use another keyboard app or ADB Wi-Fi setup.
+- **Clock one hour out:** daylight saving can be wrong until you update `/system/usr/share/zoneinfo/tzdata`.
