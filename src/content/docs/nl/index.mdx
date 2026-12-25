@@ -1,6 +1,6 @@
 ---
 title: Panel Assistant
-description: Home Assistant aan de muur, en dan goed. Panel Assistant maakt van Android-wandpanelen snelle, betrouwbare plekken voor je dashboards van Home Assistant, geïnstalleerd en beheerd vanuit Home Assistant zelf.
+description: Home Assistant aan de muur, en dan goed. Panel Assistant maakt van Android-wandpanelen een snelle, betrouwbare plek voor je Home Assistant-dashboards. Je installeert en beheert de panelen vanuit Home Assistant zelf.
 template: splash
 # Starlight renders "<page title> | <site title>", which on this page is the same
 # string twice. This sets the tag outright.
@@ -21,65 +21,42 @@ hero:
     - text: Wordt mijn paneel ondersteund?
       link: /nl/install/supported-panels/
       variant: secondary
-sourceCommit: 1969c9acf0faa42c05410c5b96af34f9e6b10eb4
+sourceCommit: ddc350b75d2afec0254271654c0983d1ed5056ff
 ---
 
 import Features from '../../../components/home/Features.astro';
+import Figure from '../../../components/home/Figure.astro';
 import Split from '../../../components/home/Split.astro';
 import Spotlight from '../../../components/home/Spotlight.astro';
 import Tiles from '../../../components/home/Tiles.astro';
 
-<Split title="Prima hardware, in de steek gelaten door de software">
-
-Android-wandpanelen zijn echt goede hardware, verpakt in echt slechte software. Het dashboard hapert, tikken verdwijnen, de eigen app van de fabrikant wringt zich op het scherm, en elke fabrikant eist een andere app en een ander ritueel om het in te stellen. De meeste mensen nemen het gewoon voor lief, want een paneel zonder knoppen en zonder betrouwbare reset is een duur ding om kapot te maken.
-
-Panel Assistant is het gratis en open-source medicijn. Het doet één ding: je dashboards van Home Assistant snel en zonder gedoe aan de muur draaien. Elk paneel dat je hebt, wordt op dezelfde manier ingesteld en beheerd, vanuit Home Assistant, zonder dat je iets met de hand hoeft te vertroetelen, af te stellen of bij te schaven.
-
-</Split>
-
 <Split title="Alles gebeurt in Home Assistant">
 
-Een Android-paneel werkend krijgen betekent meestal ontwikkeltools op je laptop, een terminalvenster en een pagina met opdrachten die je van een forum kopieert. Panel Assistant heeft dat allemaal niet nodig. Je installeert, actualiseert en herstelt elk paneel vanuit Home Assistant, in de browser die je daar al voor gebruikt.
+[Volg vier stappen](/nl/start/getting-started/) van een leeg paneel naar je dashboard.
 
-**Installeren, actualiseren en herstellen, alles op één plek.** Voeg een paneel toe via Instellingen, net zoals elk ander apparaat. Installeer elke update via de update-entiteit van het paneel. Als iets je aandacht nodig heeft, maakt Home Assistant een reparatiemelding aan die het paneel noemt en vertelt wat je moet doen.
+**Bereid het paneel voor.** De [hardwarepagina voor jouw model](/nl/hardware/) laat zien hoe je foutopsporing in Android inschakelt en wat je verder moet voorbereiden. Voor deze voorbereidingen kan een computer nodig zijn.
 
-**Installeren vanuit je browser.** Een USB-installatie start vanuit Home Assistant in Chrome of Edge. Voor een netwerkinstallatie gebruik je het adres van het paneel. De [hardwarepagina voor jouw model](/nl/hardware/) laat zien hoe je foutopsporing inschakelt en wat je verder moet voorbereiden. Sommige firmwareversies voor de [Sonoff NSPanel Pro](/nl/hardware/panels/sonoff/#adb--en-roottoegang-verkrijgen) verbergen de schakelaar voor foutopsporing. In de geteste firmwareversie `2.6.8-beta.33` voor de [Tuya TPA10](/nl/hardware/panels/tuya/tpa10/#webview-werk-deze-eerst-bij) is de ingebouwde WebView te oud voor een actueel Home Assistant-dashboard en moet je die handmatig bijwerken. Voor deze voorbereidingen kan een computer nodig zijn.
+Sommige firmwareversies voor de [Sonoff NSPanel Pro](/nl/hardware/panels/sonoff/#gaining-adb-and-root-access) verbergen de schakelaar voor foutopsporing. In de geteste firmwareversie `2.6.8-beta.33` voor de [Tuya TPA10](/nl/hardware/panels/tuya/tpa10/#webview-update-this-first) moet je de ingebouwde WebView (de browserengine van Android) handmatig bijwerken. Die is te oud voor een actueel Home Assistant-dashboard.
 
-**Controles vóór installatie en updates.** Panel Assistant controleert vóór de installatie of er al een app op het paneel staat. Vóór een update probeert Panel Assistant een back-up van de paneelinstellingen te maken. Na de update controleert het of het paneel opnieuw verbinding maakt met de gekozen versie.
+**Installeer vanuit je browser.** Een USB-installatie voer je uit vanuit Home Assistant in Chrome of Edge, met het paneel aangesloten op je computer. Voor een netwerkinstallatie gebruik je het netwerkadres van het paneel.
+
+**Werk bij en herstel.** Installeer elke update via de update-entiteit van het paneel. Als iets je aandacht nodig heeft, vertelt een reparatiemelding in Home Assistant je wat je moet doen.
+
+Vóór een update probeert Panel Assistant [een back-up van de paneelinstellingen te maken](/nl/manage/install-safety/#backed-up-before-app-updates). Na de update controleert het of het paneel opnieuw verbinding maakt met de gekozen versie.
 
 </Split>
 
 <Features
   items={[
     {
-      icon: 'gauge',
-      title: 'Prestaties die je echt voelt',
-      text: 'Je bestaande dashboards, gevoed met alleen de gegevens die ze echt gebruiken, zodat het paneel reageert op het moment dat je het aanraakt.',
-    },
-    {
-      icon: 'screen',
-      title: 'Ingesteld vanuit Home Assistant',
-      text: 'Voeg een paneel toe zoals je elk ander apparaat toevoegt: via Instellingen, in je browser, zonder een opdrachtregel in zicht.',
-    },
-    {
-      icon: 'shield',
-      title: 'Veilig te installeren',
-      text: 'Kan een app overnemen die al op een netwerkpaneel draait, en controleert vóór een USB-installatie welke build er al staat.',
-    },
-    {
       icon: 'chip',
       title: 'De hardware van het paneel, in Home Assistant',
       text: 'Scherm, leds, knoppen, relais, licht- en nabijheidssensoren verschijnen automatisch als entiteiten en worden rechtstreeks aangestuurd, zonder bibliotheken van de fabrikant ertussen.',
     },
     {
-      icon: 'wave',
-      title: 'Paneel en huis, samen aan het werk',
-      text: 'Dimt mee met de kamer en wordt wakker als je dichterbij komt. Waar het paneel een sensor mist, stuurt Home Assistant het scherm aan.',
-    },
-    {
       icon: 'grid',
       title: 'Elk paneel, één systeem',
-      text: 'Verschillende merken en modellen zien er in Home Assistant hetzelfde uit en gedragen zich hetzelfde. Een extra paneel sluit aan bij dezelfde opstelling, niet bij een tweede app.',
+      text: 'Verschillende merken en modellen zien er in Home Assistant hetzelfde uit en gedragen zich hetzelfde. Een extra paneel voeg je toe aan hetzelfde systeem, zonder tweede app.',
     },
     {
       icon: 'wall',
@@ -88,8 +65,8 @@ Een Android-paneel werkend krijgen betekent meestal ontwikkeltools op je laptop,
     },
     {
       icon: 'search',
-      title: 'Weet het voordat je koopt',
-      text: 'De hardwarepagina’s vertellen wat er op elk model werkt, hoe ver dat gaat en wat je kunt verwachten, voordat je er het geld of de avonden aan kwijt bent.',
+      title: 'Weet wat je koopt',
+      text: 'Op de hardwarepagina’s lees je per model wat werkt, wat de beperkingen zijn en wat je kunt verwachten, voordat je er geld of avonden aan besteedt.',
     },
   ]}
 />
@@ -100,55 +77,83 @@ Een Android-paneel werkend krijgen betekent meestal ontwikkeltools op je laptop,
   caption="minder statusverkeer van Home Assistant dat het paneel bereikt, gemeten in echte huizen"
 >
 
-Een dashboard op een wandpaneel ontvangt normaal gesproken elke statuswijziging in huis, of het die entiteit nu toont of niet. Bij een grote installatie is een paneel met weinig rekenkracht de hele tijd bezig met het decoderen van duizenden entiteiten die het nooit toont, en dat is meestal waarom het hapert.
+Een dashboard op een wandpaneel ontvangt normaal gesproken elke statuswijziging in huis. Bij een grote installatie is dat meestal de reden dat een paneel met weinig rekenkracht hapert.
 
-Het entiteitsfilter van Panel Assistant leert van welke entiteiten je dashboard echt afhankelijk is, door de configuratie te lezen en het dashboard te volgen terwijl het draait, en vraagt Home Assistant daarna om alleen die te sturen. Home Assistant filtert voordat er iets wordt verstuurd, dus de rest bereikt het paneel nooit.
+Het entiteitsfilter van Panel Assistant leert welke entiteiten je dashboard gebruikt. Home Assistant stuurt daarna alleen die entiteiten door. [Schakel het filter in](/nl/manage/performance/).
 
-Het is het verschil tussen een paneel dat hapert en een paneel dat reageert op het moment dat je het aanraakt. [Bekijk hoe het werkt en hoe je het inschakelt](/nl/manage/performance/).
+<Figure
+  slot="picture"
+  name="filter"
+  alt="Van de 4.118 entiteiten die in één huis van status veranderen, laat Panel Assistant alleen de 54 door die het dashboard op dit paneel gebruikt."
+>
+  Gemeten met dezelfde dashboardpagina op twee Sonoff NSPanel Pro 86-panelen. De Home Assistant
+  Companion-app gebruikt de eigen webengine van het paneel, ontvangt alle gegevens en toont 5
+  beelden per seconde. Panel Assistant gebruikt een nieuwere webengine, ontvangt alleen de benodigde
+  gegevens en toont er 59.
+</Figure>
 
 </Spotlight>
 
-<Split title="Een paneel aan de praat krijgen, in welke staat de firmware ook is">
+<Split title="Staat je paneel niet op de lijst? Beschrijf het en het staat erbij">
 
-De meeste panelen komen van een buitenlandse marktplaats met een dunne handleiding en geen enkele belofte dat er ooit iets anders op zal draaien dan de eigen app van de fabrikant. Pas als het geld en de avonden op zijn, ontdek je of het werkt. [Controleer je model](/nl/install/supported-panels/) voordat je het koopt. De gids vermeldt welke modellen een geteste installatiemethode hebben en welke firmware ze vereisen.
+Een paneel zonder eigen profiel gebruikt het profiel Generic. Als het paneel [aan de vereisten voldoet](/nl/install/supported-panels/#what-a-panel-needs), kun je nog steeds het dashboard gebruiken, de helderheid en het geluid regelen en navigeren.
 
-Het lastigste aan elk paneel is het eerste uur. Panel Assistant doet dat uur voor je, vanuit Home Assistant. Zit het paneel al op je netwerk, geef de integratie dan het adres en die doet de rest. Zit het nog in de doos, sluit het dan met een USB-kabel aan op je laptop en installeer rechtstreeks vanuit je browser, nog voordat het aan de muur hangt. Als het paneel je vraagt foutopsporing te autoriseren, keur de melding dan op het scherm goed en kijk hoe de installatie verder loopt.
+Een [profiel](/nl/reference/profiles/) is platte tekst die de hardware van het paneel beschrijft. Je kunt zelf een profiel schrijven en delen.
 
-</Split>
-
-<Split title="Staat je paneel niet op de lijst? Beschrijf het, en dan wel">
-
-Hardware-ondersteuning in Panel Assistant is data, geen code. Elk model wordt beschreven door een profiel: hoe je het paneel herkent, welke hardware het heeft en welke routes veilig zijn om het scherm, de leds, relais en sensoren aan te sturen. Profielen zijn platte tekst, die je in je browser bewerkt en valideert, zonder ontwikkeltools en zonder iets opnieuw te bouwen. Een paneel dat het project nog nooit heeft gezien, krijgt toch de basis van het voorzichtige generieke profiel, en jij kunt het de rest leren en het resultaat delen.
+<Figure
+  slot="figure"
+  name="lineup"
+  alt="Hetzelfde Home Assistant-dashboard op wandpanelen van verschillende fabrikanten, waaronder een Tuya TPA10, een Sonoff NSPanel Pro 86P en een Shelly Wall Display X2i."
+/>
 
 </Split>
 
 <Split title="Prestaties die je kunt meten">
 
-Goedkope panelen zijn niet zonder reden traag, en Panel Assistant laat je die redenen zien. De statuspagina van het paneel meet de tikvertraging, de tijd tot interactief, blokkering van de hoofdthread, onverwachte herlaadbeurten, statusupdates per seconde en de drie entiteiten die voor de meeste daarvan verantwoordelijk zijn, naast CPU, geheugen en temperatuur. Een rij met de waarschijnlijke oorzaak leest dat allemaal en vertelt je wat het paneel ophoudt.
+Op de statuspagina van het paneel zie je hoe snel het op een tik reageert, naast de processorbelasting, het geheugengebruik en de temperatuur. [Meet de prestaties van je paneel](/nl/manage/performance/#find-what-is-still-slow).
+
+<Figure
+  slot="figure"
+  name="race"
+  film
+  alt="Twee panelen van hetzelfde model krijgen tegelijk dezelfde zeven tikken. Elk paneel heeft een klok die stopt zodra het scherm heeft gereageerd. De Home Assistant Companion-app is klaar in 14,3 seconden, Panel Assistant in 6,1."
+>
+  Zeven tikken, telkens tegelijk op twee Sonoff NSPanel Pro 86-panelen: 14,3 seconden met de Home
+  Assistant Companion-app, 6,1 seconden met Panel Assistant. [Zo is het
+  gemeten](/nl/manage/drag-race/).
+</Figure>
 
 </Split>
 
 <Split title="Ophangen en vergeten">
 
-Een wandpaneel hoort zich te gedragen als een lichtschakelaar: altijd aanwezig, nooit afhankelijk van jou. Panel Assistant leert het normale licht in de kamer kennen en dimt mee, gebruikt gekalibreerde nabijheidsdetectie zodat het gekozen handgebaar het scherm wekt, geeft ’s nachts geheugen vrij terwijl het scherm uit is, en opent na een herstart vanzelf weer het laatste goed werkende dashboard.
+Met een lichtsensor in het paneel of in Home Assistant kun je [adaptieve helderheid](/nl/manage/adaptive-brightness/) inschakelen. Het paneel leert dan de normale lichtsterkte in de kamer kennen en dimt het scherm mee.
+
+Met een bruikbare nabijheidssensor kun je ook [het scherm wekken door te zwaaien](/nl/manage/adaptive-proximity/) inschakelen.
+
+Na een herstart opent Panel Assistant vanzelf weer het laatste goed werkende dashboard.
 
 </Split>
 
 <Split title="Praat ermee">
 
-Een paneel met een microfoon kan als spraakassistent voor Home Assistant Assist dienen, zonder extra apparaat. Schakel dit in op de pagina Configureren van het paneel. Het luistert op het paneel zelf naar Okay Nabu, Hey Jarvis, Hey Mycroft of Alexa, stuurt je opdracht pas naar Home Assistant nadat het er een hoort en spreekt het antwoord uit via de luidspreker van het paneel. Elk activeringswoord kan zijn eigen Assist-pijplijn gebruiken, je kunt zelf een activeringswoord trainen en elke tekst-naar-spraakstem van Home Assistant kan aankondigingen via de luidspreker doen. [De spraakassistent instellen](/nl/manage/voice-assistant/).
+Een paneel met een microfoon kan als spraakassistent voor Home Assistant Assist dienen.
+
+Het luistert op het paneel zelf naar Okay Nabu, Hey Jarvis, Hey Mycroft of Alexa. Pas als het een van die activeringswoorden hoort, stuurt het je opdracht naar Home Assistant. [De spraakassistent instellen](/nl/manage/voice-assistant/).
 
 </Split>
 
 <Split title="Software van de fabrikant, getemd">
 
-Panel Assistant neemt het startscherm over en geeft een paneel zonder knoppen een manier om op het scherm te navigeren. Het voorkomt dat de bedieningswidget van een fabrikant over je dashboard heen tekent, terwijl het bewust weigert iets aan te raken wat het paneel nodig heeft om in leven te blijven.
+Panel Assistant neemt het startscherm over en biedt op panelen zonder knoppen navigatie op het scherm.
+
+Met roottoegang of de roothelper kan het ook voorkomen dat de bedieningswidget van de fabrikant over je dashboard verschijnt. [Kies welke app je wilt stoppen](/nl/manage/vendor-packages/).
 
 </Split>
 
 <Tiles
   boxed
-  title="Nieuw, en het gaat snel"
+  title="Nieuw en volop in ontwikkeling"
   links={[
     {
       title: 'Geef het project een sterretje op GitHub',
@@ -157,29 +162,24 @@ Panel Assistant neemt het startscherm over en geeft een paneel zonder knoppen ee
     },
     {
       title: 'Meld je paneel',
-      href: 'https://github.com/panel-assistant/android/issues',
-      text: 'Modelnaam en wat er werkte, of deel het profiel dat je het hebt geleerd.',
+      href: 'https://github.com/panel-assistant/ha-integration/issues/new?template=owner_hardware_report.md',
+      text: 'Vermeld de modelnaam en wat er werkte, of deel het profiel dat je ervoor hebt gemaakt.',
     },
     {
       title: 'Chat op Discord',
       href: 'https://panel-assistant.io/go/discord',
-      text: 'Vragen, panelen in het wild, en wat we hierna bouwen.',
+      text: 'Vragen, panelen in de praktijk en wat we hierna bouwen.',
     },
   ]}
 >
 
-Drie paneelfamilies hebben vandaag volledige hardware-ondersteuning, eigenaren hebben er nog drie bevestigd, één Shelly Wall Display X2i is getest en de rest van de Shelly Wall Display-familie is gedocumenteerd. Om elk Android-wandpaneel dat het ophangen waard is op die lijst te krijgen, is echte hardware in echte huizen nodig, en daar kom jij in beeld.
+De volgende modellen hebben nu volledige hardware-ondersteuning: Sonoff NSPanel Pro 86P en 120P, Tuya TPA10, Electron WF1589T en Shelly Wall Display X2i. Eigenaren gebruiken Panel Assistant op [nog zes modellen](/nl/install/supported-panels/#panel-support-and-owner-reports) en de rest van de Shelly Wall Display-familie is gedocumenteerd.
 
 </Tiles>
 
 <Tiles
   title="Verder lezen"
   links={[
-    {
-      title: 'Aan de slag',
-      href: '/nl/start/getting-started/',
-      text: 'Vier stappen van een leeg paneel naar je dashboard aan de muur.',
-    },
     {
       title: 'Hoe het werkt',
       href: '/nl/start/what-it-is/',
@@ -191,16 +191,6 @@ Drie paneelfamilies hebben vandaag volledige hardware-ondersteuning, eigenaren h
       text: 'Elk gedocumenteerd paneel, de firmware en de eigenaardigheden.',
     },
     {
-      title: 'De integratie installeren',
-      href: '/nl/home-assistant/custom-integration/',
-      text: 'Voeg Panel Assistant toe via de Marketplace.',
-    },
-    {
-      title: 'Installeren via USB',
-      href: '/nl/install/install-over-usb/',
-      text: 'Een nieuw paneel, een kabel en je browser.',
-    },
-    {
       title: 'Problemen oplossen',
       href: '/nl/manage/troubleshooting/',
       text: 'Wat er meestal misgaat, en waar je eerst moet kijken.',
@@ -210,16 +200,14 @@ Drie paneelfamilies hebben vandaag volledige hardware-ondersteuning, eigenaren h
 
 <Split title="Gratis, open en helemaal van jou">
 
-Alles hier is gratis en open-source software onder ruime licenties, zonder account, zonder clouddienst en zonder abonnement. Het is gemaakt door een gebruiker van Home Assistant die wilde dat wandpanelen zouden werken zoals de hardware altijd beloofde, en het wordt gedeeld zodat die van jou dat ook kunnen.
-
-Het is bedoeld om toe te behoren aan de community die het gebruikt en verbetert. Bijdragen worden onder de naam van hun auteurs samengevoegd en aan hen toegeschreven.
+Alle software hier is gratis en open source en valt onder permissieve licenties. Er is geen account, clouddienst of abonnement.
 
 </Split>
 
 <div class="not-content pa-legal">
-  Het pictogram bevat het merkteken van Home Assistant, dat eigendom blijft van het Home Assistant
-  project en niet onder de licentie van dit project valt. Panel Assistant is een onafhankelijk
-  project en is niet gelieerd aan of goedgekeurd door Home Assistant of de Open Home Foundation.
-  Alle productnamen, handelsmerken en geregistreerde handelsmerken zijn eigendom van hun
+  Het pictogram bevat het merkteken van Home Assistant, dat eigendom blijft van het Home
+  Assistant-project en niet onder de licentie van dit project valt. Panel Assistant is een
+  onafhankelijk project en is niet gelieerd aan of goedgekeurd door Home Assistant of de Open Home
+  Foundation. Alle productnamen, handelsmerken en geregistreerde handelsmerken zijn eigendom van hun
   respectievelijke eigenaren.
 </div>

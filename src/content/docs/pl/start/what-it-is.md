@@ -1,42 +1,48 @@
 ---
 title: Jak to działa
-description: Co Panel Assistant umieszcza na panelu, co zostaje w Home Assistant i dlaczego całość może być w pełni open source.
-sourceCommit: 8eeaa5fae655155d6bdca33322869afe356ca542
+description: Co Panel Assistant umieszcza na panelu, a co zostaje w Home Assistant.
+sourceCommit: ddc350b75d2afec0254271654c0983d1ed5056ff
 ---
 
-Panel Assistant składa się z dwóch części. Jedna działa w Home Assistant i to ją widzisz i z niej korzystasz. Druga działa na każdym panelu i to ona sprawia, że panel jest szybki.
+Panel Assistant składa się z dwóch części: integracji w Home Assistant i aplikacji na każdym panelu. Integracja instaluje aplikację za ciebie. Na początek postępuj zgodnie z instrukcjami w sekcji [Pierwsze kroki](/pl/start/getting-started/).
+
+<a id="in-home-assistant-the-integration"></a>
 
 ## W Home Assistant: integracja
 
-Integrację instalujesz przez Marketplace. To w niej dodaje się panele, w niej każdy panel pojawia się jako urządzenie z własnym stanem i diagnostyką, a administratorzy mogą wybrać panel na pasku bocznym Panel Assistant i korzystać z jego własnego interfejsu WWW wewnątrz Home Assistant.
+W Home Assistant w wersji 2026.11 lub nowszej zainstaluj integrację z Marketplace. W wersjach od 2026.8.3 do 2026.10 [użyj HACS](/pl/home-assistant/custom-integration/).
 
-Jest to też instalator. Podaj jej adres nowego panelu albo podłącz nowy panel do laptopa, a integracja sprawdzi, co na nim jest, zainstaluje aplikację panelu, uruchomi ją i dopiero wtedy utworzy urządzenie. Jeśli na panelu aplikacja już działa, integracja zamiast tego go przejmie.
+Podaj integracji adres sieciowy nowego panelu albo podłącz panel do laptopa. Integracja sprawdzi panel, zainstaluje aplikację, uruchomi ją, a następnie utworzy urządzenie.
+
+Jeśli na panelu aplikacja już działa, integracja doda panel bez ponownej instalacji aplikacji.
+
+Każdy panel pojawia się jako urządzenie z własnym stanem i diagnostyką. Administratorzy mogą też otworzyć interfejs WWW danego panelu z paska bocznego Panel Assistant.
+
+<a id="on-the-panel-the-app"></a>
 
 ## Na panelu: aplikacja
 
-Panel ścienny to mały komputer z Androidem, a większość z nich wydaje się wolna z powodu oprogramowania, z którym przyszły. Panel Assistant zastępuje tę część oprogramowania, która ma znaczenie, własną aplikacją, która robi trzy rzeczy.
+- **Wyświetla twój istniejący pulpit nawigacyjny Home Assistant.** Podczas konfiguracji może pojawić się opcja filtrowania encji. Po jej włączeniu aplikacja prosi tylko o encje, których używa pulpit. Na tanim panelu to w dużej mierze decyduje o tym, czy występują opóźnienia.
+- **Obsługuje sprzęt panelu.** Ekran, diody LED, przyciski, przekaźniki i czujniki, w które wyposażony jest twój model, pojawiają się w Home Assistant jako encje. Jeśli jakiejś funkcji brakuje, aplikacja ją pomija lub oznacza jako niedostępną i podaje przyczynę.
+- **Obsługuje ekran główny.** Aplikacja zastępuje ekran główny producenta, który [procedura usuwania](/pl/manage/removal-risks/#what-removal-does) próbuje przywrócić. Na panelu bez przycisków dodaje nawigację ekranową. Udostępnia też w twojej sieci stronę stanu panelu.
+- **Sama przywraca prawidłowe działanie**, gdy coś pójdzie nie tak.
 
-- **Wyświetla twój pulpit nawigacyjny.** Aplikacja sama ładuje twój istniejący pulpit nawigacyjny Home Assistant. Przy włączonym filtrowaniu encji uczy się, których encji używa pulpit, i prosi Home Assistant tylko o nie. Na tanim panelu to właśnie w dużej mierze różnica między opóźnieniem a jego brakiem.
-- **Obsługuje sprzęt panelu.** Ekran, jego jasność i uśpienie, diody LED, przyciski, przekaźniki, czujniki zbliżeniowe i czujniki światła oraz wszystko inne, co ma dany model, są sterowane bezpośrednio i pojawiają się w Home Assistant jako encje urządzenia panelu. Każdy model jest opisany profilem sprzętowym: zwykłym tekstem, który możesz czytać, edytować i sprawdzać w przeglądarce na panelu, bez narzędzi programistycznych. Zgodny panel z Androidem i procesorem ARM, którego projekt jeszcze nie spotkał, zaczyna od ostrożnego profilu Generic, który daje mu pulpit nawigacyjny, czujniki, jasność, dźwięk i nawigację, jakie może zapewnić każde urządzenie z Androidem, a resztę zyskuje w miarę uzupełniania jego profilu. Działający panel sprawdza każdą zadeklarowaną możliwość, zanim jej użyje, więc brakująca funkcja jest pokazana jako zablokowana i objaśniona, a nie zostawiona zepsuta, a profil, który zawiedzie przy starcie, zostaje wycofany do ostatniego, który działał.
-- **Zachowuje się jak zwykłe urządzenie domowe.** Aplikacja zastępuje launcher producenta, daje panelowi bez przycisków sposób poruszania się po ekranie, udostępnia w twojej sieci własną stronę stanu i sama się naprawia, gdy coś pójdzie nie tak, więc panel można zamontować raz i zostawić w spokoju.
+Niektóre modele mają własny [profil sprzętowy](/pl/reference/profiles/). To zwykły plik tekstowy, który możesz edytować w przeglądarce.
 
-Ta aplikacja nazywa się ha-paneld. Nazwa pochodzi z jej historii jako pomocnika działającego w tle, na którym polegało inne oprogramowanie do pulpitów nawigacyjnych, a od tego czasu rozrosła się w całą panelową część produktu. Spotkasz tę nazwę w dokumentacji referencyjnej i na stronie stanu samego panelu i warto ją znać, żeby nic cię nie zaskoczyło, ale nigdy nie musisz jej wpisywać ani o niej myśleć, żeby korzystać z Panel Assistant.
+[Zgodny panel](/pl/install/supported-panels/#what-a-panel-needs) bez własnego profilu uruchamia się z profilem Generic. Obejmuje on pulpit nawigacyjny, jasność, dźwięk, nawigację i standardowe czujniki systemu Android, takie jak czujniki światła i zbliżeniowe. Diody LED, przyciski i przekaźniki wymagają profilu dla twojego modelu. Możesz [poprosić o taki profil lub napisać go samodzielnie](/pl/install/supported-panels/#every-other-android-panel).
 
-## Dlaczego może być open source
+Na niektórych stronach tej witryny aplikacja występuje pod nazwą ha-paneld. To ta sama aplikacja, więc nie musisz instalować niczego więcej.
 
-Większość producentów paneli dostarcza obsługę sprzętu jako zamknięte biblioteki, z których wolno korzystać tylko ich własnej aplikacji. ha-paneld ich nie używa. Steruje sprzętem każdego panelu bezpośrednio, przez własne profile dla poszczególnych modeli, co kosztowało dużo pracy i jest powodem, dla którego projekt w ogóle ma obsługę sprzętu. To także powód, dla którego całość można rozdawać: nie ma w niej kodu producenta, więc nic nie stoi na przeszkodzie, żeby była darmowa i open source na liberalnych licencjach, dla każdej marki panelu.
+<a id="where-the-pieces-live"></a>
 
-Z tego samego powodu obsługa sprzętu to miejsce, w którym projekt najbardziej potrzebuje pomocy. Każdy panel, który zostanie zgłoszony, działający czy nie, ulepsza kolejny profil. Zobacz [Wybór panelu](/pl/install/supported-panels/), żeby sprawdzić, jak dziś wygląda obsługa.
+## Gdzie znaleźć integrację i aplikację
 
-## Gdzie są poszczególne części
+[Integracja](https://github.com/panel-assistant/ha-integration) i [aplikacja](https://github.com/panel-assistant/android) są bezpłatne, mają otwarty kod źródłowy i nie zawierają kodu producentów paneli.
 
-| Część                     | Co to jest                                                                          | Gdzie                                                                               |
-| ------------------------- | ----------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
-| Panel Assistant           | Integracja Home Assistant: instalator, urządzenia i strona wszystkich paneli.       | [panel-assistant/ha-integration](https://github.com/panel-assistant/ha-integration) |
-| ha-paneld                 | Aplikacja na panelu: pulpit nawigacyjny, sprzęt, launcher, strona stanu.            | [panel-assistant/android](https://github.com/panel-assistant/android)               |
-| Profile sprzętowe         | Opisy poszczególnych modeli, które mówią aplikacji, co ma panel i jak nim sterować. | [Dokumentacja sprzętu](/pl/hardware/)                                               |
-| Dokumentacja referencyjna | Szczegóły API, profili sprzętowych i modelu bezpieczeństwa.                         | [Dokumentacja referencyjna](/pl/reference/api/)                                     |
+<a id="what-it-is-not"></a>
 
 ## Czym to nie jest
 
-Jest przeznaczony do dedykowanych paneli ściennych. Tablety i telefony mogą go uruchomić, ale wszystko, co ma baterię, ma też kabel, a projekt zakłada panel zasilany z sieci, który konfiguruje się raz i zostawia w spokoju. Nie służy do budowania pulpitów nawigacyjnych; uruchamia te, które już masz. I nie jest skończony: kierunek to uniwersalna obsługa sprzętu i bezobsługowe zarządzanie każdym panelem.
+Panel Assistant jest przeznaczony do dedykowanych paneli ściennych zasilanych z sieci elektrycznej. Działa też na tabletach i telefonach, ale nie został zaprojektowany z myślą o nich. Uruchamia pulpity nawigacyjne, które już masz, i nie tworzy nowych.
+
+Panel Assistant nie jest jeszcze ukończony, a zakres obsługi sprzętu zależy od modelu. Sprawdź swój model w sekcji [Czy mój panel jest obsługiwany?](/pl/install/supported-panels/)

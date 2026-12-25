@@ -1,6 +1,6 @@
 ---
 title: Panel Assistant
-description: Home Assistant 搬上墙，就该这么好用。Panel Assistant 将 Android 墙面面板变成快速、可靠的 Home Assistant 仪表盘载体，直接从 Home Assistant 安装和管理。
+description: Home Assistant 搬上墙，就该这么好用。Panel Assistant 让 Android 壁挂面板快速、稳定地显示 Home Assistant 仪表盘。你可以直接在 Home Assistant 中安装和管理面板。
 template: splash
 # Starlight renders "<page title> | <site title>", which on this page is the same
 # string twice. This sets the tag outright.
@@ -9,7 +9,7 @@ head:
     content: Panel Assistant
 hero:
   title: Home Assistant 搬上墙，<span>就该这么好用。</span>
-  tagline: Panel Assistant 将 Android 壁挂面板变成快速、可靠的 Home Assistant 仪表盘载体；如果面板配有麦克风，还能将它变成语音助手。每台面板都直接从 Home Assistant 安装和管理。
+  tagline: Panel Assistant 让 Android 壁挂面板快速、稳定地显示 Home Assistant 仪表盘。如果面板配有麦克风，还能用作语音助手。你可以直接在 Home Assistant 中安装和管理每台面板。
   actions:
     - text: 开始使用
       link: /zh-hans/start/getting-started/
@@ -21,75 +21,52 @@ hero:
     - text: 我的面板受支持吗？
       link: /zh-hans/install/supported-panels/
       variant: secondary
-sourceCommit: 1969c9acf0faa42c05410c5b96af34f9e6b10eb4
+sourceCommit: ddc350b75d2afec0254271654c0983d1ed5056ff
 ---
 
 import Features from '../../../components/home/Features.astro';
+import Figure from '../../../components/home/Figure.astro';
 import Split from '../../../components/home/Split.astro';
 import Spotlight from '../../../components/home/Spotlight.astro';
 import Tiles from '../../../components/home/Tiles.astro';
 
-<Split title="好硬件，却被软件拖了后腿">
-
-Android 墙面面板的硬件确实不错，配套软件却确实糟糕。仪表盘卡顿，点击没反应，厂商自带应用抢占屏幕，而且每家厂商都要求使用不同的应用、按不同的步骤设置。大多数人只能忍受，因为一块没有按钮、也无法可靠重置的面板，一旦弄坏，代价不小。
-
-Panel Assistant 是免费且开源的解决办法。它只做一件事：让 Home Assistant 仪表盘在墙上快速运行，省心好用。你拥有的每一块面板，都能以相同的方式从 Home Assistant 设置和管理，无需手动维护、调校或微调。
-
-</Split>
-
 <Split title="一切都在 Home Assistant 中完成">
 
-让 Android 面板运行起来，通常意味着要在笔记本电脑上准备开发工具、打开终端窗口，再从论坛复制一整页命令。Panel Assistant 无需这些。你可以在平时使用 Home Assistant 的浏览器中，直接从 Home Assistant 安装、更新和修复每台面板。
+[只需四步](/zh-hans/start/getting-started/)，就能让尚未配置的面板显示你的仪表盘。
 
-**安装、更新和修复，都在同一个地方。** 在“设置”中添加面板，就像添加任何其他设备一样。通过面板的更新实体安装每次更新。需要你关注时，Home Assistant 会发出修复提示，指出是哪台面板，并告诉你该怎么做。
+**准备面板。** [对应型号的硬件页面](/zh-hans/hardware/)会说明如何开启 Android 调试设置，以及还需要做哪些准备。这些准备工作可能需要用到计算机。
 
-**在浏览器中安装。** USB 安装可在 Chrome 或 Edge 中从 Home Assistant 启动，网络安装则使用面板的地址。[对应型号的硬件页面](/zh-hans/hardware/)会说明如何开启调试，以及还需要做哪些准备。部分 [Sonoff NSPanel Pro](/zh-hans/hardware/panels/sonoff/#获取-adb-和-root-访问权限) 固件隐藏了调试开关。在测试过的 [Tuya TPA10](/zh-hans/hardware/panels/tuya/tpa10/#webview请先更新) `2.6.8-beta.33` 固件上，出厂自带的 WebView 版本过旧，无法显示当前的 Home Assistant 仪表盘，需要手动更新。这些准备工作可能需要用到计算机。
+部分 [Sonoff NSPanel Pro](/zh-hans/hardware/panels/sonoff/#gaining-adb-and-root-access) 固件隐藏了调试开关。在测试过的 [Tuya TPA10](/zh-hans/hardware/panels/tuya/tpa10/#webview-update-this-first) `2.6.8-beta.33` 固件上，出厂自带的 WebView（Android 的浏览器引擎）需要手动更新。它的版本过旧，无法显示当前的 Home Assistant 仪表盘。
 
-**安装和更新前的检查。** Panel Assistant 会在安装前检查面板上是否已有应用。更新前，它会尝试备份面板设置；更新后，它会检查面板是否已使用所选版本重新连上线。
+**在浏览器中安装。** 通过 USB 安装时，将面板连接到计算机，在 Chrome 或 Edge 中从 Home Assistant 启动安装。通过网络安装时，使用面板的网络地址。
+
+**更新和修复。** 每次更新都通过面板的更新实体安装。需要你关注时，Home Assistant 会发出修复提示，告诉你该怎么做。
+
+更新前，Panel Assistant 会尝试[备份面板设置](/zh-hans/manage/install-safety/#backed-up-before-app-updates)。更新后，它会检查面板是否已使用所选版本重新上线。
 
 </Split>
 
 <Features
   items={[
     {
-      icon: 'gauge',
-      title: '感受得到的性能',
-      text: '沿用现有仪表盘，只接收它真正用到的数据，让面板在你触碰的瞬间就响应。',
-    },
-    {
-      icon: 'screen',
-      title: '从 Home Assistant 设置',
-      text: '像添加其他设备一样添加面板：在浏览器中打开“设置”即可，全程无需命令行。',
-    },
-    {
-      icon: 'shield',
-      title: '安心安装',
-      text: '可以接管网络面板上已在运行的应用，并在通过 USB 安装前检查已安装的构建版本。',
-    },
-    {
       icon: 'chip',
       title: '面板硬件，尽在 Home Assistant',
-      text: '屏幕、LED、按钮、继电器、光线和接近传感器会自动以实体形式出现，由系统直接驱动，不受厂商库阻碍。',
-    },
-    {
-      icon: 'wave',
-      title: '面板与家，协同工作',
-      text: '随室内光线调暗，靠近时唤醒。如果面板缺少传感器，则由 Home Assistant 控制屏幕。',
+      text: '屏幕、LED、按钮、继电器、光线传感器和接近传感器会自动显示为实体，由系统直接驱动，无需厂商提供的软件库。',
     },
     {
       icon: 'grid',
       title: '所有面板，同一个系统',
-      text: '不同品牌和型号在 Home Assistant 中有相同的外观和行为。再添一块面板，加入的还是同一套系统，无需第二个应用。',
+      text: '不同品牌和型号的面板在 Home Assistant 中看起来一样，用起来也一样。新增面板接入同一套系统，无需另装应用。',
     },
     {
       icon: 'wall',
       title: '为墙面而生',
-      text: '专为使用市电的专用面板打造，让它像房屋的一部分一样工作，而非需要充电和照看的平板电脑。',
+      text: '专为市电供电的固定用途面板设计。面板就像家里的一部分，不像平板电脑那样需要充电和照看。',
     },
     {
       icon: 'search',
       title: '买之前，先了解',
-      text: '硬件页面会在你花钱、投入夜晚的时间之前，说明各型号有哪些功能可用、支持到什么程度，以及可以期待什么。',
+      text: '花钱或花上几个晚上折腾之前，先看看硬件页面，了解各型号支持哪些功能、支持到什么程度，以及实际使用时会遇到什么。',
     },
   ]}
 />
@@ -97,52 +74,78 @@ Panel Assistant 是免费且开源的解决办法。它只做一件事：让 Hom
 <Spotlight
   title="只接收仪表盘用到的实体"
   figure="10–100×"
-  caption="到达面板的 Home Assistant 状态数据流量降幅，测量来自真实家庭"
+  caption="面板接收的 Home Assistant 状态数据流量降幅，来自家庭实际环境中的测量结果"
 >
 
-墙面面板上的仪表盘通常会接收家中每一次状态变化，无论是否显示对应实体。在规模较大的系统中，性能较弱的面板会花时间解析数千个从不显示的实体，这通常就是卡顿的原因。
+壁挂面板上的仪表盘通常会接收家中每一次状态变化。在规模较大的系统中，这通常就是性能较弱的面板卡顿的原因。
 
-Panel Assistant 的实体筛选器会读取仪表盘配置，并观察运行中的仪表盘，了解它真正依赖哪些实体，然后要求 Home Assistant 只发送这些实体。Home Assistant 会在发送数据之前完成筛选，其余数据根本不会到达面板。
+Panel Assistant 的实体筛选器会学习你的仪表盘用到了哪些实体。随后，Home Assistant 只发送这些实体的状态。[启用实体筛选器](/zh-hans/manage/performance/)。
 
-这就决定了面板是迟迟没有反应，还是一触即应。[了解工作原理及启用方法](/zh-hans/manage/performance/)。
+<Figure
+  slot="picture"
+  name="filter"
+  alt="一个家庭中有 4,118 个实体的状态发生变化，Panel Assistant 只放行了这台面板的仪表盘用到的 54 个实体。"
+>
+  在两台 Sonoff NSPanel Pro 86 面板上使用同一个仪表盘页面进行测量。Home Assistant Companion
+  应用使用面板自带的浏览器引擎，接收全部数据，每秒绘制 5 帧。Panel Assistant
+  使用较新的浏览器引擎，只接收用到的数据，每秒绘制 59 帧。
+</Figure>
 
 </Spotlight>
 
-<Split title="无论固件状况如何，都让面板运行起来">
+<Split title="面板不在列表中？写份硬件描述就能加入">
 
-大多数面板从海外电商平台寄来时，只附有简薄的说明书，厂商也不保证它能运行自带应用以外的软件。等你花了钱、搭上几个夜晚，才知道能不能用。购买前请先[查看你的型号](/zh-hans/install/supported-panels/)。指南列出了哪些型号的安装方法经过测试，以及所需的固件。
+没有专属配置文件的面板会使用 Generic（通用）配置文件。只要面板[符合要求](/zh-hans/install/supported-panels/#what-a-panel-needs)，你仍可使用仪表盘、亮度调节、音频和导航功能。
 
-任何面板最难的都是最初一小时的设置。Panel Assistant 在 Home Assistant 内替你完成这一步。如果面板已接入你的网络，只需向集成提供面板地址，剩下的交给它。如果面板还未拆箱安装，用 USB 线将它接到笔记本电脑，即可在上墙之前直接从浏览器安装。如果面板要求授权调试，请在面板屏幕上接受提示，然后等待安装完成。
+[配置文件](/zh-hans/reference/profiles/)是描述面板硬件的纯文本文件。你可以自己编写并分享。
+
+<Figure
+  slot="figure"
+  name="lineup"
+  alt="多家厂商的壁挂面板显示着同一个 Home Assistant 仪表盘，其中包括 Tuya TPA10、Sonoff NSPanel Pro 86P 和 Shelly Wall Display X2i。"
+/>
 
 </Split>
 
-<Split title="面板不在列表中？描述它，就能加入">
+<Split title="性能可以实测">
 
-Panel Assistant 的硬件支持靠数据，而非代码。每个型号都由配置文件描述：如何识别面板、它有哪些硬件，以及通过哪些安全途径驱动屏幕、LED、继电器和传感器。配置文件是纯文本，在浏览器中即可编辑和验证，无需开发工具，也无需重新构建。即使项目从未见过的面板，也能通过保守的通用配置文件获得基本功能；你可以继续补充它的能力，并分享成果。
+面板的状态页面会显示点击响应速度、处理器负载、内存使用情况和温度。[测量你的面板性能](/zh-hans/manage/performance/#find-what-is-still-slow)。
 
-</Split>
-
-<Split title="测量得出的性能">
-
-廉价面板运行缓慢有其原因，Panel Assistant 会把原因展示出来。面板状态页面会测量点击延迟、达到可交互状态所需时间、主线程阻塞、意外重新加载、每秒状态更新次数，以及造成最多更新的三个实体，同时显示 CPU、内存和温度。“可能原因”一行会综合这些数据，告诉你是什么拖慢了面板。
+<Figure
+  slot="figure"
+  name="race"
+  film
+  alt="两台同型号面板同时接受相同的七次触控，各自的计时器在屏幕响应后停止。Home Assistant Companion 应用用时 14.3 秒，Panel Assistant 用时 6.1 秒。"
+>
+  在两台 Sonoff NSPanel Pro 86 上同步进行七次触控，Home Assistant Companion 应用用时 14.3 秒，Panel
+  Assistant 用时 6.1 秒。[了解测量方法](/zh-hans/manage/drag-race/)。
+</Figure>
 
 </Split>
 
 <Split title="装好，就放心用">
 
-壁挂面板应该像电灯开关一样：随时可用，无需你操心。Panel Assistant 会学习房间里的正常光照，并随之调暗屏幕；利用经过校准的距离感应，让选定的手势唤醒屏幕；在夜间屏幕关闭时释放内存；并在重启后自行重新打开上次正常运行的仪表盘。
+如果面板或 Home Assistant 中有光线传感器，你可以开启[自适应亮度](/zh-hans/manage/adaptive-brightness/)。面板会学习房间里的正常光照，并随光线变暗而调暗屏幕。
+
+如果有可用的接近传感器，你还可以开启[挥手唤醒](/zh-hans/manage/adaptive-proximity/)。
+
+重启后，Panel Assistant 会重新打开上次正常运行的仪表盘。
 
 </Split>
 
 <Split title="和它说话">
 
-配有麦克风的面板可用作 Home Assistant Assist 的语音助手，无需添加单独的设备。在面板的设置页面中启用即可。面板会在本机监听 Okay Nabu、Hey Jarvis、Hey Mycroft 或 Alexa，只有听到唤醒词后才会将你的指令发送给 Home Assistant，并通过面板扬声器读出回答。每个唤醒词都可以使用自己的 Assist 管道，你也可以训练自己的唤醒词；任何 Home Assistant 文本转语音声音都可以通过扬声器播报通知。[设置语音助手](/zh-hans/manage/voice-assistant/)。
+配有麦克风的面板可用作 Home Assistant Assist 的语音助手。
+
+面板会在本机监听 Okay Nabu、Hey Jarvis、Hey Mycroft 或 Alexa。只有听到其中一个唤醒词后，它才会将你的指令发送给 Home Assistant。[设置语音助手](/zh-hans/manage/voice-assistant/)。
 
 </Split>
 
-<Split title="让厂商软件服帖">
+<Split title="管好厂商软件">
 
-Panel Assistant 接管主屏幕，为没有按键的面板提供屏幕上的导航方式。它会阻止厂商的控制小组件覆盖仪表盘，同时按设计拒绝改动面板维持正常运行所必需的任何组件。
+Panel Assistant 接管主屏幕，为没有按键的面板提供屏幕导航。
+
+有了 root 权限或 root 辅助工具，它还能阻止厂商的控制小组件覆盖仪表盘。[选择要停止的应用](/zh-hans/manage/vendor-packages/)。
 
 </Split>
 
@@ -153,11 +156,11 @@ Panel Assistant 接管主屏幕，为没有按键的面板提供屏幕上的导�
     {
       title: '在 GitHub 上为项目加星',
       href: 'https://github.com/panel-assistant/ha-integration',
-      text: '这是让其他 Home Assistant 用户知道本项目存在的最简单方式。',
+      text: '这是让其他 Home Assistant 用户了解本项目的最简单方式。',
     },
     {
       title: '报告你的面板情况',
-      href: 'https://github.com/panel-assistant/android/issues',
+      href: 'https://github.com/panel-assistant/ha-integration/issues/new?template=owner_hardware_report.md',
       text: '告诉我们型号和哪些功能可用，或分享你为它编写的配置文件。',
     },
     {
@@ -168,7 +171,7 @@ Panel Assistant 接管主屏幕，为没有按键的面板提供屏幕上的导�
   ]}
 >
 
-目前三个面板系列拥有完整硬件支持，用户已确认另外三个系列可用，一块 Shelly Wall Display X2i 已经过测试，Shelly Wall Display 系列的其余型号也已记录在文档中。要把所有值得上墙的 Android 面板纳入列表，需要真实家庭中的真实硬件，这正是你能参与的地方。
+目前拥有完整硬件支持的型号有 Sonoff NSPanel Pro 86P 和 120P、Tuya TPA10、Electron WF1589T 和 Shelly Wall Display X2i。用户还在[另外六款面板](/zh-hans/install/supported-panels/#panel-support-and-owner-reports)上运行 Panel Assistant，Shelly Wall Display 系列的其余型号也已记录在文档中。
 
 </Tiles>
 
@@ -176,29 +179,14 @@ Panel Assistant 接管主屏幕，为没有按键的面板提供屏幕上的导�
   title="深入了解"
   links={[
     {
-      title: '入门',
-      href: '/zh-hans/start/getting-started/',
-      text: '四步，把尚未配置的面板变成墙上的仪表盘。',
-    },
-    {
       title: '工作原理',
       href: '/zh-hans/start/what-it-is/',
-      text: '哪些东西运行在面板上，哪些保留在 Home Assistant 中。',
+      text: '哪些部分安装在面板上，哪些留在 Home Assistant 中。',
     },
     {
       title: '硬件',
       href: '/zh-hans/hardware/',
       text: '每一款已记录的面板、它的固件及其特殊之处。',
-    },
-    {
-      title: '安装集成',
-      href: '/zh-hans/home-assistant/custom-integration/',
-      text: '从 Marketplace 添加 Panel Assistant。',
-    },
-    {
-      title: '通过 USB 安装',
-      href: '/zh-hans/install/install-over-usb/',
-      text: '一块新面板、一根线，再加上你的浏览器。',
     },
     {
       title: '故障排查',
@@ -210,14 +198,12 @@ Panel Assistant 接管主屏幕，为没有按键的面板提供屏幕上的导�
 
 <Split title="免费、开放，由你掌握">
 
-这里的一切都是采用宽松许可证的免费开源软件，没有账号、云服务或订阅。它的作者是一位 Home Assistant 用户，希望墙面面板能实现硬件一直以来承诺的体验；如今分享出来，让你的面板也能做到。
-
-它应属于使用并改进它的社区。贡献会以作者的姓名合并，并注明作者。
+这里的所有软件均免费开源，采用宽松的开源许可证。没有账号、云服务或订阅。
 
 </Split>
 
 <div class="not-content pa-legal">
-  图标包含 Home Assistant 标志，该标志仍属于 Home Assistant 项目，不在本项目的许可证范围内。Panel
-  Assistant 是独立项目， 与 Home Assistant 或 Open Home Foundation
-  没有关联，也未获得它们的背书。所有产品 名称、商标和注册商标均为各自所有者的财产。
+  图标中的 Home Assistant 标志仍属于 Home Assistant 项目，不在本项目的许可证范围内。Panel Assistant
+  是独立项目，与 Home Assistant 或 Open Home Foundation
+  没有关联，也未获得它们的背书。所有产品名称、商标和注册商标均为各自所有者的财产。
 </div>

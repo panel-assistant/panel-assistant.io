@@ -1,37 +1,55 @@
 ---
 title: Premiers pas
-description: En quelques minutes, passez d’un panneau mural Android non configuré à votre tableau de bord Home Assistant, avec Home Assistant pour vous guider à chaque étape.
-sourceCommit: e919a9dd655eb7095993ae5e1e3b5dbe7af600c4
+description: En quelques minutes, passez d’un panneau mural Android non configuré à votre tableau de bord Home Assistant, guidé à chaque étape par Home Assistant.
+sourceCommit: ddc350b75d2afec0254271654c0983d1ed5056ff
 ---
 
-Si vous avez déjà configuré un panneau mural ou un kiosque, vous vous souvenez sans doute du déroulement : installer des applications manuellement, chercher un moteur de navigateur capable d’afficher un tableau de bord, tâtonner dans les réglages et ne jamais vraiment faire confiance au prochain redémarrage. Configurer un panneau avec Panel Assistant sera une agréable surprise. Vous pouvez terminer en quelques minutes et, même si le panneau est au mur, vous n’aurez pas à vous lever de votre chaise. Bon, peut-être une fois ;-)
+Il vous faut Home Assistant 2026.8.3 ou ultérieur et un panneau mural ARM sous Android 8.0 ou une version plus récente, avec un accès au débogage. Vérifiez d’abord votre modèle dans le [guide des panneaux](/fr/install/supported-panels/).
 
-La première heure est la partie difficile de la mise en route de tout panneau. Panel Assistant s’en charge pour vous, depuis Home Assistant. Si le panneau est déjà sur votre réseau, donnez son adresse à l’intégration et elle fait le reste. S’il est encore dans sa boîte, branchez-le à votre ordinateur portable avec un câble USB et installez l’application directement depuis votre navigateur, avant même de le fixer au mur. Si le panneau vous demande d’autoriser le débogage, acceptez la demande sur son écran, puis suivez l’installation jusqu’à la fin.
+<a id="1-install-the-integration"></a>
 
 ## 1. Installer l’intégration
 
-Sur Home Assistant **2026.11 ou ultérieur**, installez Panel Assistant depuis **Paramètres**, **Marketplace**. Sur les versions antérieures compatibles, de **2026.8.3 à 2026.10**, installez-le via HACS et redémarrez Home Assistant. Marketplace peut permettre de le configurer immédiatement ; suivez d’abord toute demande de redémarrage. C’est la seule chose que vous installez manuellement. [Installer l’intégration](/fr/home-assistant/custom-integration/) explique les deux méthodes et les mises à jour.
+- **2026.11 ou ultérieur :** ouvrez **Paramètres**, puis **Marketplace** et installez Panel Assistant. Redémarrez si vous y êtes invité.
+- **2026.8.3 à 2026.10 :** [installez l’intégration via HACS](/fr/home-assistant/custom-integration/), puis redémarrez Home Assistant.
 
-## 2. Activer le débogage sur le panneau
+<a id="2-switch-on-debugging"></a>
 
-Ouvrez les options pour les développeurs sur le panneau : sur la plupart des panneaux, ouvrez **Paramètres**, puis **À propos**, et appuyez sept fois sur **Numéro de build**. Activez ensuite le **débogage USB** si vous branchez le panneau par câble, ou **ADB sur le réseau, sur le port TCP 5555** pour la méthode réseau. Tous les panneaux ne disposent pas d’un commutateur ADB réseau ; les [pages consacrées au matériel](/fr/hardware/) répertorient les méthodes connues et indiquent quand l’accès initial n’est pas vérifié. Si l’accès réseau est indisponible, utilisez l’USB une fois le débogage USB et la présence d’un port USB de données confirmés pour votre modèle. [Préparer le panneau](/fr/install/prepare-a-panel/) fournit les détails.
+## 2. Activer le débogage
+
+1. Sur la plupart des panneaux, ouvrez **Paramètres**, puis **À propos**, et appuyez sept fois sur **Numéro de build**.
+2. Dans **Paramètres**, ouvrez **Options pour les développeurs**.
+3. Pour l’USB, activez le **débogage USB**. Pour une installation sur le réseau, activez plutôt **ADB via le réseau sur le port TCP 5555**.
+4. Sur un Sonoff NSPanel Pro neuf, ouvrez au moins une fois l’application eWeLink intégrée au panneau avant l’installation.
+
+Certains panneaux n’ont pas d’option pour activer ADB via le réseau. Consultez la [fiche technique de votre modèle](/fr/hardware/) pour trouver une autre méthode. Si l’accès réseau est impossible, utilisez l’USB après avoir vérifié que votre modèle prend en charge le débogage USB et dispose d’un port USB de données. Voir [Préparer le panneau](/fr/install/prepare-a-panel/).
+
+<a id="3-add-the-panel"></a>
 
 ## 3. Ajouter le panneau
 
-Dans Home Assistant, allez dans **Paramètres**, **Appareils et services**, **Ajouter une intégration**, puis choisissez **Panel Assistant**. Choisissez ensuite la façon dont le panneau est connecté.
+Dans Home Assistant, allez dans **Paramètres**, **Appareils et services**, **Ajouter une intégration**, puis choisissez **Panel Assistant**.
 
-### Branché à votre ordinateur
+<a id="over-usb"></a>
 
-Un panneau neuf peut être configuré avant même d’être fixé au mur. Branchez-le à votre ordinateur avec un câble USB et installez directement depuis votre navigateur. Il vous faut Chrome ou Edge pour cela. Après avoir choisi **Installer par USB sur cet ordinateur**, sélectionnez **Ouvrir l’installateur USB**, conservez la version recommandée et appuyez sur **Continuer** ; l’installateur s’ouvre dans une nouvelle fenêtre. Le panneau a toujours besoin du Wi-Fi pour terminer sa configuration : connectez-le à votre réseau depuis sa propre application Paramètres, avant ou après l’installation.
+### Par USB
+
+Vous pouvez configurer un panneau neuf avant de le fixer au mur. Si le panneau est raccordé au secteur, coupez le courant au disjoncteur avant de le décrocher du mur. Laissez le disjoncteur coupé tant que le panneau est connecté à un ordinateur.
+
+Utilisez un ordinateur équipé de Chrome, d’Edge ou d’un autre navigateur basé sur Chromium, ainsi qu’un câble USB de données. Sur un Sonoff NSPanel Pro 120P, l’installation par USB peut effacer les applications et les paramètres du panneau. [Essayez d’abord l’installation sur le réseau](/fr/hardware/panels/sonoff/#gaining-adb-and-root-access).
+
+Avant ou après l’installation, connectez le panneau au Wi-Fi depuis son application Paramètres. Pour obtenir de l’aide, consultez [Installer par USB](/fr/install/install-over-usb/).
+
+Choisissez **Installer par USB sur cet ordinateur**, puis **Ouvrir l’installateur USB**. Conservez la version recommandée et appuyez sur **Continuer**.
 
 <div class="pa-steps" role="region" aria-label="Installer par USB, étape par étape" tabindex="0">
 <figure>
 <figcaption><span>1</span> Choisissez Installer par USB</figcaption>
-<img class="light:sl-hidden" src="/screenshots/ha-menu-dark.png" width="580" height="330" alt="L’étape Configurer un panneau dans Home Assistant propose Ajouter un panneau de votre réseau ou Installer par USB sur cet ordinateur">
-<img class="dark:sl-hidden" src="/screenshots/ha-menu-light.png" width="580" height="330" alt="L’étape Configurer un panneau dans Home Assistant propose Ajouter un panneau de votre réseau ou Installer par USB sur cet ordinateur">
+<img class="light:sl-hidden" src="/screenshots/ha-menu-dark.png" width="580" height="330" alt="L’étape Configurer un panneau dans Home Assistant propose Ajouter un panneau sur votre réseau ou Installer par USB sur cet ordinateur">
+<img class="dark:sl-hidden" src="/screenshots/ha-menu-light.png" width="580" height="330" alt="L’étape Configurer un panneau dans Home Assistant propose Ajouter un panneau sur votre réseau ou Installer par USB sur cet ordinateur">
 </figure>
 <figure>
-<figcaption><span>2</span> Branchez le panneau, appuyez sur Trouver mon panneau et choisissez le panneau dans la liste du navigateur</figcaption>
+<figcaption><span>2</span> Branchez le panneau, appuyez sur Trouver mon panneau et sélectionnez-le dans la liste du navigateur</figcaption>
 <img class="light:sl-hidden" src="/screenshots/usb-connect-dark.png" width="520" height="375" alt="L’installateur USB vous demande de brancher le panneau et d’appuyer sur Trouver mon panneau">
 <img class="dark:sl-hidden" src="/screenshots/usb-connect-light.png" width="520" height="375" alt="L’installateur USB vous demande de brancher le panneau et d’appuyer sur Trouver mon panneau">
 </figure>
@@ -46,26 +64,23 @@ Un panneau neuf peut être configuré avant même d’être fixé au mur. Branch
 <img class="dark:sl-hidden" src="/screenshots/usb-confirm-light.png" width="520" height="323" alt="L’installateur USB prêt à lancer l’installation, avec un seul bouton Installer">
 </figure>
 <figure>
-<figcaption><span>5</span> Suivez l’installation</figcaption>
-<img class="light:sl-hidden" src="/screenshots/usb-progress-dark.png" width="520" height="309" alt="La barre de progression de l’installateur USB pendant l’installation de l’application">
-<img class="dark:sl-hidden" src="/screenshots/usb-progress-light.png" width="520" height="309" alt="La barre de progression de l’installateur USB pendant l’installation de l’application">
-</figure>
-<figure>
-<figcaption><span>6</span> Terminé</figcaption>
+<figcaption><span>5</span> Terminé</figcaption>
 <img class="light:sl-hidden" src="/screenshots/usb-done-dark.png" width="520" height="308" alt="L’installateur USB confirme l’installation et ouvre la configuration du panneau">
 <img class="dark:sl-hidden" src="/screenshots/usb-done-light.png" width="520" height="308" alt="L’installateur USB confirme l’installation et ouvre la configuration du panneau">
 </figure>
 </div>
 
+<a id="on-your-network"></a>
+
 ### Sur votre réseau
 
-Si le panneau est déjà au mur, Home Assistant n’a besoin que de son adresse.
+Utilisez cette méthode si le panneau est déjà au mur. Connectez-le à votre réseau depuis son application Paramètres. Relevez son adresse dans cette application si elle y figure, ou dans la liste des appareils connectés à votre routeur.
 
 <div class="pa-steps" role="region" aria-label="Ajouter un panneau sur votre réseau, étape par étape" tabindex="0">
 <figure>
-<figcaption><span>1</span> Choisissez Ajouter un panneau de votre réseau</figcaption>
-<img class="light:sl-hidden" src="/screenshots/ha-menu-dark.png" width="580" height="330" alt="L’étape Configurer un panneau dans Home Assistant propose Ajouter un panneau de votre réseau ou Installer par USB sur cet ordinateur">
-<img class="dark:sl-hidden" src="/screenshots/ha-menu-light.png" width="580" height="330" alt="L’étape Configurer un panneau dans Home Assistant propose Ajouter un panneau de votre réseau ou Installer par USB sur cet ordinateur">
+<figcaption><span>1</span> Choisissez Ajouter un panneau sur votre réseau</figcaption>
+<img class="light:sl-hidden" src="/screenshots/ha-menu-dark.png" width="580" height="330" alt="L’étape Configurer un panneau dans Home Assistant propose Ajouter un panneau sur votre réseau ou Installer par USB sur cet ordinateur">
+<img class="dark:sl-hidden" src="/screenshots/ha-menu-light.png" width="580" height="330" alt="L’étape Configurer un panneau dans Home Assistant propose Ajouter un panneau sur votre réseau ou Installer par USB sur cet ordinateur">
 </figure>
 <figure>
 <figcaption><span>2</span> Indiquez l’adresse du panneau</figcaption>
@@ -73,28 +88,28 @@ Si le panneau est déjà au mur, Home Assistant n’a besoin que de son adresse.
 <img class="dark:sl-hidden" src="/screenshots/ha-address-light.png" width="580" height="377" alt="L’étape Ajouter un panneau, avec l’adresse IP du panneau renseignée">
 </figure>
 <figure>
-<figcaption><span>3</span> Choisissez une version si plusieurs sont proposées</figcaption>
+<figcaption><span>3</span> Choisissez une version si cela vous est demandé</figcaption>
 <img class="light:sl-hidden" src="/screenshots/ha-version-dark.png" width="580" height="304" alt="L’étape Choisir une version, avec la version recommandée en tête de liste">
 <img class="dark:sl-hidden" src="/screenshots/ha-version-light.png" width="580" height="304" alt="L’étape Choisir une version, avec la version recommandée en tête de liste">
 </figure>
 <figure>
-<figcaption><span>4</span> Autorisez le débogage sur le panneau s’il le demande</figcaption>
-<img class="light:sl-hidden" src="/screenshots/ha-authorize-dark.png" width="580" height="354" alt="Home Assistant attend que vous cochiez Toujours autoriser depuis cet ordinateur et appuyiez sur Autoriser sur le panneau ; il poursuit automatiquement">
-<img class="dark:sl-hidden" src="/screenshots/ha-authorize-light.png" width="580" height="354" alt="Home Assistant attend que vous cochiez Toujours autoriser depuis cet ordinateur et appuyiez sur Autoriser sur le panneau ; il poursuit automatiquement">
+<figcaption><span>4</span> Autorisez le débogage si cela vous est demandé</figcaption>
+<img class="light:sl-hidden" src="/screenshots/ha-authorize-dark.png" width="580" height="354" alt="Home Assistant attend que vous cochiez Toujours autoriser depuis cet ordinateur et appuyiez sur Autoriser sur le panneau. La procédure se poursuit automatiquement.">
+<img class="dark:sl-hidden" src="/screenshots/ha-authorize-light.png" width="580" height="354" alt="Home Assistant attend que vous cochiez Toujours autoriser depuis cet ordinateur et appuyiez sur Autoriser sur le panneau. La procédure se poursuit automatiquement.">
 </figure>
 </div>
 
-Si le panneau demande s’il faut autoriser le débogage, cochez **Toujours autoriser depuis cet ordinateur** et appuyez sur **Autoriser** sur le panneau ; Home Assistant poursuit tout seul. Confirmez ensuite l’installation.
+Si le panneau vous demande d’autoriser le débogage, cochez **Toujours autoriser depuis cet ordinateur** et appuyez sur **Autoriser**. Confirmez ensuite l’installation.
 
-Les deux installateurs vérifient ce qui est déjà présent sur le panneau. Lors d’une première installation, l’installateur installe la version sélectionnée, démarre l’application et vérifie qu’elle répond. L’installateur réseau peut connecter un panneau sur lequel l’application tourne déjà sans la réinstaller. Si l’application reconnaît le modèle, elle peut charger un profil matériel correspondant. Voir [Ajouter un panneau](/fr/install/installing-ha-paneld/).
+<a id="4-finish-the-setup-wizard"></a>
 
-## 4. Terminer dans l’assistant de configuration du panneau
+## 4. Terminer la configuration dans l’assistant
 
-S’il reste à configurer le panneau, terminez la configuration sur son écran ou ouvrez sa page de configuration dans un navigateur connecté au même réseau. Après une installation réseau, Home Assistant propose un lien vers la configuration et poursuit généralement lorsque le panneau signale qu’elle est terminée. Si Home Assistant vous demande de vérifier à nouveau, sélectionnez **Valider** dans Home Assistant une fois la configuration terminée. Après une installation USB, suivez les instructions de configuration dans la fenêtre de l’installateur.
+Après une installation sur le réseau, terminez la configuration sur le panneau ou ouvrez le lien de configuration proposé par Home Assistant. Pour ouvrir ce lien, utilisez un navigateur connecté au même réseau que le panneau. Si Home Assistant vous demande de vérifier à nouveau, terminez la configuration, puis sélectionnez **Valider** dans Home Assistant.
 
-L’assistant demande un nom pour le panneau, le connecte à Home Assistant et demande quel tableau de bord afficher et dans quelle pièce se trouve le panneau. Le panneau se connecte avec le compte Home Assistant utilisé pour cette connexion : si votre navigateur est connecté avec votre compte, le panneau peut donc utiliser le vôtre ; pour lui réserver un compte distinct, connectez-vous plutôt avec ce compte. Lorsque le filtrage des entités est activé, le panneau ne charge que les entités utilisées par ce tableau de bord, ce qui lui permet de rester rapide. Voir [Connecter un panneau](/fr/home-assistant/connect-a-panel/).
+Après une installation par USB, suivez les instructions dans la fenêtre de l’installateur.
 
-La configuration peut se terminer même si le moteur de navigateur du panneau est trop ancien pour afficher un tableau de bord Home Assistant actuel avec le moteur de rendu intégré. L’assistant avertit lorsqu’une intervention est nécessaire. Suivez le [guide WebView](/fr/hardware/guides/update-the-webview/) avant de vous fier au tableau de bord ; terminer la configuration ne confirme pas à lui seul que le tableau de bord peut se charger.
+Le panneau utilise le compte Home Assistant avec lequel vous vous connectez. Si vous êtes déjà connecté à votre compte dans le navigateur, le panneau peut se connecter avec ce même compte. Pour que le panneau ait son propre compte, connectez-vous plutôt avec celui-ci.
 
 <div class="pa-steps pa-steps--panel" role="region" aria-label="L’assistant de configuration du panneau, étape par étape" tabindex="0">
 <figure>
@@ -118,23 +133,10 @@ La configuration peut se terminer même si le moteur de navigateur du panneau es
 <img class="dark:sl-hidden" src="/screenshots/panel-setup-filter-light.png" width="524" height="636" alt="L’assistant recommande le filtre d’entités pour ce panneau et affiche le nombre d’entités Home Assistant">
 </figure>
 <figure>
-<figcaption><span>5</span> Presque terminé</figcaption>
-<img class="light:sl-hidden" src="/screenshots/panel-setup-almost-there-dark.png" width="524" height="339" alt="L’assistant attend pendant que le panneau constitue son ensemble d’entités filtrées et charge le tableau de bord">
-<img class="dark:sl-hidden" src="/screenshots/panel-setup-almost-there-light.png" width="524" height="339" alt="L’assistant attend pendant que le panneau constitue son ensemble d’entités filtrées et charge le tableau de bord">
-</figure>
-<figure>
-<figcaption><span>6</span> Tout est prêt</figcaption>
+<figcaption><span>5</span> Tout est prêt</figcaption>
 <img class="light:sl-hidden" src="/screenshots/panel-setup-done-dark.png" width="524" height="526" alt="L’assistant confirme que le panneau est configuré et affiche le tableau de bord">
 <img class="dark:sl-hidden" src="/screenshots/panel-setup-done-light.png" width="524" height="526" alt="L’assistant confirme que le panneau est configuré et affiche le tableau de bord">
 </figure>
 </div>
 
-## Ce qu’il vous faut
-
-- Home Assistant 2026.8.3 ou ultérieur. Utilisez Marketplace intégré à partir de 2026.11, ou HACS sur les versions antérieures compatibles.
-- Un panneau mural ARM sous Android 8.0 ou une version plus récente, avec un accès au débogage. Le [guide des panneaux](/fr/install/supported-panels/) indique les exigences de micrologiciel et les résultats disponibles pour chaque modèle.
-- Pour l’option USB, un navigateur basé sur Chromium, comme Chrome ou Edge.
-
-## Où trouver les détails
-
-Les pages de la rubrique **Au quotidien** expliquent en détail chaque fonction de l’application du panneau. La rubrique Référence documente l’[API](/fr/reference/api/), les [profils matériels](/fr/reference/profiles/) et le [modèle de sécurité](/fr/reference/security/), tandis que les [pages consacrées au matériel](/fr/hardware/) présentent chaque panneau pris en charge.
+Si l’assistant affiche un avertissement concernant le moteur du navigateur du panneau, suivez le [guide WebView](/fr/hardware/guides/update-the-webview/). La configuration peut se terminer même si le moteur est trop ancien pour afficher votre tableau de bord.

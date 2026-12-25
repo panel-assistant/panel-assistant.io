@@ -1,42 +1,48 @@
 ---
 title: Hoe het werkt
-description: Wat Panel Assistant op een paneel zet, wat in Home Assistant blijft, en waarom het volledig open source kan zijn.
-sourceCommit: 8eeaa5fae655155d6bdca33322869afe356ca542
+description: Wat Panel Assistant op een paneel zet en wat in Home Assistant blijft.
+sourceCommit: ddc350b75d2afec0254271654c0983d1ed5056ff
 ---
 
-Panel Assistant bestaat uit twee delen. Het ene deel woont in Home Assistant en is wat je ziet en gebruikt. Het andere deel woont op elk paneel en is wat het paneel snel maakt.
+Panel Assistant bestaat uit twee delen: een integratie in Home Assistant en een app op elk paneel. De integratie installeert de app voor je. Volg [Aan de slag](/nl/start/getting-started/) om te beginnen.
+
+<a id="in-home-assistant-the-integration"></a>
 
 ## In Home Assistant: de integratie
 
-De integratie is wat je via Marketplace installeert. Hier voeg je een paneel toe, hier verschijnt elk paneel als apparaat met zijn eigen status en diagnostische gegevens, en hier kunnen beheerders in de Panel Assistant-zijbalk een paneel kiezen en de eigen webinterface ervan binnen Home Assistant gebruiken.
+In Home Assistant 2026.11 of nieuwer installeer je de integratie via de Marketplace. In versie 2026.8.3 tot en met 2026.10 [gebruik je HACS](/nl/home-assistant/custom-integration/).
 
-Het is ook het installatieprogramma. Geef het het adres van een nieuw paneel, of sluit een nieuw paneel aan op je laptop, en het controleert wat er op staat, installeert de paneel-app, start die, en maakt pas daarna het apparaat aan. Draait er op een paneel al de app, dan neemt het dat paneel in plaats daarvan over.
+Geef de integratie het netwerkadres van een nieuw paneel of sluit het paneel aan op je laptop. De integratie controleert het paneel, installeert de app, start die en maakt daarna het apparaat aan.
+
+Als de app al op een paneel draait, voegt de integratie het paneel toe zonder de app opnieuw te installeren.
+
+Elk paneel verschijnt als apparaat met zijn eigen status en diagnostische gegevens. Beheerders kunnen ook vanuit de Panel Assistant-zijbalk de eigen webinterface van een paneel openen.
+
+<a id="on-the-panel-the-app"></a>
 
 ## Op het paneel: de app
 
-Een wandpaneel is een kleine Android-computer, en dat de meeste traag aanvoelen, komt door de software die erbij geleverd werd. Panel Assistant vervangt het deel van die software dat ertoe doet door zijn eigen app, die drie dingen doet.
+- **Geeft je bestaande Home Assistant-dashboard weer.** Tijdens het instellen krijg je mogelijk de optie om entiteiten te filteren. Met die optie ingeschakeld vraagt de app alleen de entiteiten op die het dashboard gebruikt. Op een goedkoop paneel maakt dat grotendeels het verschil tussen haperen en niet haperen.
+- **Bestuurt de hardware.** Het scherm, de LED’s, knoppen, relais en sensoren die je model heeft, verschijnen in Home Assistant als entiteiten. Een ontbrekende functie wordt weggelaten of als niet beschikbaar weergegeven, met de reden erbij.
+- **Beheert het startscherm.** De app vervangt het startscherm van de fabrikant. Bij het [verwijderen](/nl/manage/removal-risks/#what-removal-does) wordt geprobeerd dat te herstellen. De app voegt navigatie op het scherm toe aan een paneel zonder knoppen en biedt een statuspagina op je netwerk.
+- **Herstelt zichzelf** als er iets misgaat.
 
-- **Geeft je dashboard weer.** De app laadt zelf je bestaande Home Assistant-dashboard. Als entiteitsfiltering is ingeschakeld, leert hij welke entiteiten dat dashboard gebruikt en vraagt Home Assistant alleen om die. Op een goedkoop paneel is dat het grootste deel van het verschil tussen haperen en niet haperen.
-- **Bestuurt de hardware van het paneel.** Het scherm, de helderheid en slaapstand ervan, de LED’s, knoppen, relais, nabijheids- en lichtsensoren en wat het model verder nog heeft, worden rechtstreeks aangestuurd en verschijnen in Home Assistant als entiteiten op het apparaat van het paneel. Elk model wordt beschreven door een hardwareprofiel: platte tekst die je in je browser op het paneel kunt lezen, bewerken en valideren, zonder ontwikkeltools. Een compatibel ARM Android-paneel dat het project nog nooit heeft gezien, begint op het voorzichtige generieke profiel, dat het het dashboard, de sensoren, helderheid, audio en navigatie geeft die elk Android-apparaat kan bieden, en het paneel krijgt de rest erbij naarmate zijn profiel wordt ingevuld. Het draaiende paneel controleert elke opgegeven mogelijkheid voordat het die gebruikt, zodat een ontbrekende functie vergrendeld en met uitleg wordt getoond in plaats van kapot te blijven, en een profiel dat bij het opstarten faalt, valt terug op het laatste profiel dat wel werkte.
-- **Gedraagt zich als een huishoudapparaat.** De app neemt de plaats in van de launcher van de fabrikant, geeft een paneel zonder knoppen een manier om op het scherm te navigeren, biedt een eigen statuspagina op je netwerk en herstelt zichzelf als er iets misgaat, zodat je een paneel één keer ophangt en het daarna met rust kunt laten.
+Sommige modellen hebben een eigen [hardwareprofiel](/nl/reference/profiles/), een bestand met platte tekst dat je in je browser kunt bewerken.
 
-Die app heet ha-paneld. De naam komt uit zijn verleden als achtergrondhulpprogramma waar andere dashboardsoftware op leunde, en de app is sindsdien uitgegroeid tot de hele paneelkant van het product. Je komt de naam tegen in de referentiedocumentatie en op de eigen statuspagina van het paneel, en het is goed om hem te kennen zodat niets je verrast, maar je hoeft hem nooit te typen of eraan te denken om Panel Assistant te gebruiken.
+Een [compatibel paneel](/nl/install/supported-panels/#what-a-panel-needs) zonder eigen profiel start met het profiel Generic. Dat ondersteunt het dashboard, helderheid, audio, navigatie en standaard Android-sensoren, zoals licht- en nabijheidssensoren. Voor LED’s, knoppen en relais heb je een profiel voor je model nodig. Je kunt dat [aanvragen of zelf schrijven](/nl/install/supported-panels/#every-other-android-panel).
 
-## Waarom het open source kan zijn
+Op sommige pagina’s van deze site heet de app ha-paneld. Het is dezelfde app, dus je hoeft niets extra’s te installeren.
 
-De meeste paneelfabrikanten leveren hun hardware-ondersteuning als gesloten bibliotheken die alleen hun eigen app mag gebruiken. ha-paneld gebruikt die niet. Het stuurt de hardware van elk paneel rechtstreeks aan, via eigen profielen per model, wat veel werk heeft gekost en de reden is dat het project überhaupt hardware-ondersteuning heeft. Het is ook de reden dat het geheel weggegeven kan worden: er zit geen code van fabrikanten in, dus niets houdt tegen dat het gratis en open source is onder ruime licenties, voor elk merk paneel.
-
-Om dezelfde reden heeft het project juist bij hardware-ondersteuning de meeste hulp nodig. Elk paneel dat zich meldt, of het nu werkt of niet, maakt het volgende profiel beter. Zie [Een paneel kiezen](/nl/install/supported-panels/) voor hoe de ondersteuning er vandaag voor staat.
+<a id="where-the-pieces-live"></a>
 
 ## Waar de onderdelen staan
 
-| Onderdeel              | Wat het is                                                                                      | Waar                                                                                |
-| ---------------------- | ----------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
-| Panel Assistant        | De Home Assistant-integratie: installatieprogramma, apparaten en de pagina met alle panelen.    | [panel-assistant/ha-integration](https://github.com/panel-assistant/ha-integration) |
-| ha-paneld              | De app op het paneel: dashboard, hardware, launcher, statuspagina.                              | [panel-assistant/android](https://github.com/panel-assistant/android)               |
-| Hardwareprofielen      | De beschrijvingen per model die de app vertellen wat een paneel heeft en hoe het aan te sturen. | [Hardware-referentie](/nl/hardware/)                                                |
-| Referentiedocumentatie | De API, hardwareprofielen en het beveiligingsmodel in detail.                                   | [Referentie](/nl/reference/api/)                                                    |
+De [integratie](https://github.com/panel-assistant/ha-integration) en de [app](https://github.com/panel-assistant/android) zijn gratis en open source en bevatten geen code van fabrikanten.
+
+<a id="what-it-is-not"></a>
 
 ## Wat het niet is
 
-Het is bedoeld voor vaste wandpanelen. Tablets en telefoons kunnen het draaien, maar alles met een accu hangt aan een kabel, en het ontwerp gaat uit van een paneel op netstroom dat één keer wordt ingericht en daarna met rust wordt gelaten. Het is geen dashboardbouwer; het draait de dashboards die je al hebt. En het is niet af: de richting is universele hardware-ondersteuning en beheer van elk paneel zonder omkijken.
+Panel Assistant is bedoeld voor wandpanelen op netstroom die uitsluitend als bedieningspaneel dienen. Het kan op tablets en telefoons draaien, maar is daar niet voor ontworpen. Het draait de dashboards die je al hebt en maakt geen nieuwe.
+
+Panel Assistant is nog niet af en de hardwareondersteuning verschilt per model. Kijk voor jouw model bij [Wordt mijn paneel ondersteund?](/nl/install/supported-panels/)

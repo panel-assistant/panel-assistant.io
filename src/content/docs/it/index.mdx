@@ -1,15 +1,15 @@
 ---
 title: Panel Assistant
-description: Home Assistant, sulla parete, come si deve. Panel Assistant trasforma i pannelli Android a parete in una casa veloce e affidabile per le tue plance di Home Assistant, installata e gestita direttamente da Home Assistant.
+description: Home Assistant, sulla parete, come si deve. Con Panel Assistant, i pannelli Android a parete mostrano le tue plance di Home Assistant in modo rapido e affidabile. Li installi e gestisci direttamente da Home Assistant.
 template: splash
-# Starlight renders "<page title> | <site title>", which on this page is the same
-# string twice. This sets the tag outright.
+# Starlight mostra "<titolo della pagina> | <titolo del sito>", che in questa pagina
+# ripete due volte la stessa stringa. Qui il tag viene impostato direttamente.
 head:
   - tag: title
     content: Panel Assistant
 hero:
   title: Home Assistant, sulla parete, <span>come si deve.</span>
-  tagline: Panel Assistant trasforma un pannello Android a parete in una casa veloce e affidabile per le tue plance di Home Assistant e, se il pannello ha un microfono, in un assistente vocale. Installi e gestisci ogni pannello direttamente da Home Assistant.
+  tagline: Con Panel Assistant, un pannello Android a parete mostra le tue plance di Home Assistant in modo rapido e affidabile e, se ha un microfono, diventa anche un assistente vocale. Installi e gestisci ogni pannello direttamente da Home Assistant.
   actions:
     - text: Inizia
       link: /it/start/getting-started/
@@ -21,60 +21,37 @@ hero:
     - text: Il mio pannello è supportato?
       link: /it/install/supported-panels/
       variant: secondary
-sourceCommit: 1969c9acf0faa42c05410c5b96af34f9e6b10eb4
+sourceCommit: ddc350b75d2afec0254271654c0983d1ed5056ff
 ---
 
 import Features from '../../../components/home/Features.astro';
+import Figure from '../../../components/home/Figure.astro';
 import Split from '../../../components/home/Split.astro';
 import Spotlight from '../../../components/home/Spotlight.astro';
 import Tiles from '../../../components/home/Tiles.astro';
 
-<Split title="Hardware capace, frenato dal software">
-
-I pannelli Android a parete hanno un hardware davvero valido, ma un software davvero scadente. La plancia è lenta, i tocchi si perdono, l’app del produttore si impone sullo schermo e ogni produttore richiede un’app diversa e una procedura diversa per configurarlo. La maggior parte delle persone si limita a sopportarlo, perché danneggiare un pannello senza pulsanti e senza un ripristino affidabile può costare caro.
-
-Panel Assistant è la soluzione gratuita e open source. Fa una cosa sola: mostra le tue plance di Home Assistant sulla parete, in modo rapido e senza complicazioni. Tutti i tuoi pannelli si configurano e si gestiscono allo stesso modo, da Home Assistant, senza nulla da seguire, regolare o ritoccare a mano.
-
-</Split>
-
 <Split title="Tutto avviene in Home Assistant">
 
-Mettere in funzione un pannello Android di solito significa usare strumenti di sviluppo sul portatile, una finestra del terminale e una pagina di comandi copiati da un forum. Panel Assistant non richiede nulla di tutto questo. Installi, aggiorni e ripari ogni pannello da Home Assistant, nel browser che usi già per accedervi.
+[Segui quattro passaggi](/it/start/getting-started/) per passare da un pannello non configurato alla tua plancia.
 
-**Installazione, aggiornamenti e riparazioni, tutto nello stesso posto.** Aggiungi un pannello dalle Impostazioni, come qualsiasi altro dispositivo. Installa ogni aggiornamento dall’entità di aggiornamento del pannello. Quando qualcosa richiede la tua attenzione, Home Assistant crea una riparazione che identifica il pannello e ti dice cosa fare.
+**Prepara il pannello.** La [pagina hardware del tuo modello](/it/hardware/) spiega come attivare il debug di Android e quali altri preparativi servono. Per questi preparativi può servire un computer.
 
-**Installa dal browser.** L’installazione tramite USB si esegue da Home Assistant in Chrome o Edge. L’installazione via rete usa l’indirizzo del pannello. La [pagina hardware del tuo modello](/it/hardware/) spiega come attivare il debug e quali altri preparativi servono. Alcuni firmware del [Sonoff NSPanel Pro](/it/hardware/panels/sonoff/#ottenere-accesso-adb-e-root) nascondono l’interruttore del debug. Con il firmware `2.6.8-beta.33` provato sul [Tuya TPA10](/it/hardware/panels/tuya/tpa10/#webview-aggiorna-prima-questo), la WebView di serie è troppo vecchia per una plancia Home Assistant attuale e va aggiornata manualmente. Per questi preparativi può servire un computer.
+Alcuni firmware del [Sonoff NSPanel Pro](/it/hardware/panels/sonoff/#gaining-adb-and-root-access) nascondono l’interruttore del debug. Con il firmware `2.6.8-beta.33` provato sul [Tuya TPA10](/it/hardware/panels/tuya/tpa10/#webview-update-this-first), la WebView di serie (il motore del browser di Android) va aggiornata manualmente. È troppo vecchia per una plancia Home Assistant attuale.
 
-**Controlli prima dell’installazione e degli aggiornamenti.** Prima di installare, Panel Assistant controlla se è già presente un’app. Prima di un aggiornamento, prova a salvare una copia delle impostazioni del pannello. Poi controlla se il pannello torna raggiungibile con la versione selezionata.
+**Installa dal browser.** L’installazione tramite USB si esegue da Home Assistant in Chrome o Edge, con il pannello collegato al computer. L’installazione via rete usa l’indirizzo di rete del pannello.
+
+**Aggiorna e ripara.** Installa ogni aggiornamento dall’entità di aggiornamento del pannello. Quando qualcosa richiede la tua attenzione, una riparazione di Home Assistant ti dice cosa fare.
+
+Prima di un aggiornamento, Panel Assistant prova a [salvare una copia delle impostazioni del pannello](/it/manage/install-safety/#backed-up-before-app-updates). Poi controlla se il pannello torna raggiungibile con la versione selezionata.
 
 </Split>
 
 <Features
   items={[
     {
-      icon: 'gauge',
-      title: 'Prestazioni che senti',
-      text: 'Le plance che già usi ricevono solo i dati di cui hanno davvero bisogno, così il pannello risponde appena lo tocchi.',
-    },
-    {
-      icon: 'screen',
-      title: 'Configurazione da Home Assistant',
-      text: 'Aggiungi un pannello come qualsiasi altro dispositivo: dalle Impostazioni, nel browser, senza dover usare la riga di comando.',
-    },
-    {
-      icon: 'shield',
-      title: 'Installazione sicura',
-      text: 'Può adottare via rete un’app già in esecuzione sul pannello e controlla la build installata prima di un’installazione tramite USB.',
-    },
-    {
       icon: 'chip',
       title: 'L’hardware del pannello, in Home Assistant',
-      text: 'Schermo, LED, pulsanti, relè, sensori di luce e di prossimità compaiono automaticamente come entità, controllati direttamente senza librerie del produttore di mezzo.',
-    },
-    {
-      icon: 'wave',
-      title: 'Pannello e casa, insieme',
-      text: 'Riduce la luminosità con quella della stanza e si risveglia quando ti avvicini. Se il pannello non ha un sensore, è Home Assistant a controllare lo schermo.',
+      text: 'Schermo, LED, pulsanti, relè, sensori di luce e di prossimità compaiono automaticamente come entità, controllati direttamente senza passare dalle librerie del produttore.',
     },
     {
       icon: 'grid',
@@ -84,12 +61,12 @@ Mettere in funzione un pannello Android di solito significa usare strumenti di s
     {
       icon: 'wall',
       title: 'Fatto per la parete',
-      text: 'Pensato per pannelli dedicati e alimentati dalla rete elettrica, che si comportano come parte della casa, non come un tablet da ricaricare e accudire.',
+      text: 'Pensato per pannelli dedicati e alimentati dalla rete elettrica, che si comportano come parte della casa, non come un tablet da ricaricare e tenere d’occhio.',
     },
     {
       icon: 'search',
       title: 'Informati prima di comprare',
-      text: 'Le pagine hardware indicano cosa funziona su ogni modello, fino a che punto e cosa aspettarti, prima di spendere soldi o serate.',
+      text: 'Le pagine hardware spiegano cosa funziona su ogni modello, con quali limiti e cosa aspettarti, prima di investirci soldi o intere serate.',
     },
   ]}
 />
@@ -97,58 +74,86 @@ Mettere in funzione un pannello Android di solito significa usare strumenti di s
 <Spotlight
   title="Solo le entità che usa la tua plancia"
   figure="10–100×"
-  caption="meno traffico degli stati di Home Assistant verso il pannello, misurato in case reali"
+  caption="meno traffico verso il pannello per gli aggiornamenti di stato di Home Assistant, secondo le misurazioni effettuate in abitazioni reali"
 >
 
-Di solito una plancia su un pannello a parete riceve ogni cambiamento di stato della casa, che mostri o meno quell’entità. In un’installazione grande, un pannello poco potente passa il tempo a decodificare migliaia di entità che non mostra mai, ed è spesso questo a renderlo lento.
+Di solito una plancia su un pannello a parete riceve ogni cambiamento di stato della casa. Nelle installazioni di grandi dimensioni, di solito è questo a rallentare i pannelli poco potenti.
 
-Il filtro delle entità di Panel Assistant impara da quali entità dipende davvero la tua plancia, leggendone la configurazione e osservandola mentre è in uso, poi chiede a Home Assistant di inviare solo quelle. Home Assistant filtra i dati prima di inviarli, così tutto il resto non raggiunge mai il pannello.
+Il filtro delle entità di Panel Assistant impara quali entità usa la tua plancia. Home Assistant invia quindi solo quelle. [Attiva il filtro](/it/manage/performance/).
 
-È la differenza tra un pannello lento e uno che risponde appena lo tocchi. [Scopri come funziona e come attivarlo](/it/manage/performance/).
+<Figure
+  slot="picture"
+  name="filter"
+  alt="Delle 4.118 entità che cambiano stato in una casa, Panel Assistant lascia passare le 54 usate dalla plancia di questo pannello."
+>
+  Misurazioni sulla stessa pagina della plancia su due pannelli Sonoff NSPanel Pro 86. L’app Home
+  Assistant Companion, con il motore web di serie del pannello e tutti i dati in ingresso,
+  visualizza 5 fotogrammi al secondo. Panel Assistant, con un motore web più recente e solo i dati
+  che usa, ne visualizza 59.
+</Figure>
 
 </Spotlight>
 
-<Split title="Mettere in funzione un pannello, qualunque sia lo stato del firmware">
+<Split title="Il pannello non è nell’elenco? Descrivilo per aggiungerlo">
 
-La maggior parte dei pannelli arriva da un mercato online estero, con un manuale scarno e nessuna garanzia che possa eseguire qualcosa oltre all’app del produttore. Scopri se funziona solo dopo aver speso soldi e serate. [Controlla il tuo modello](/it/install/supported-panels/) prima dell’acquisto. La guida indica per quali modelli è stata provata una procedura d’installazione e quale firmware serve.
+Un pannello senza un profilo specifico usa il profilo Generic. Se il pannello [soddisfa i requisiti](/it/install/supported-panels/#what-a-panel-needs), hai comunque a disposizione la plancia, il controllo della luminosità, l’audio e la navigazione.
 
-La parte difficile di qualsiasi pannello è la prima ora. Panel Assistant se ne occupa per te, dall'interno di Home Assistant. Se il pannello è già sulla tua rete, fornisci il suo indirizzo all'integrazione e questa fa il resto. Se è ancora nella scatola, collegalo al portatile con un cavo USB e installa direttamente dal browser, prima ancora di montarlo sulla parete. Se il pannello chiede di autorizzare il debug, accetta la richiesta sul suo schermo, poi segui l'installazione fino alla fine.
+Un [profilo](/it/reference/profiles/) descrive l’hardware del pannello in formato testo semplice. Puoi scriverne uno e condividerlo.
 
-</Split>
-
-<Split title="Il pannello non è nell’elenco? Descrivilo, e ci sarà">
-
-Il supporto hardware di Panel Assistant si basa sui dati, non sul codice. Ogni modello è descritto da un profilo: come riconoscere il pannello, quale hardware ha e quali metodi sono sicuri per controllare schermo, LED, relè e sensori. I profili sono testo semplice, modificabile e validabile nel browser, senza strumenti di sviluppo e senza ricompilare. Anche un pannello mai visto dal progetto riceve le funzioni essenziali dal prudente profilo Generic; puoi insegnargli il resto e condividere il risultato.
+<Figure
+  slot="figure"
+  name="lineup"
+  alt="La stessa plancia di Home Assistant su pannelli a parete di diversi produttori, tra cui un Tuya TPA10, un Sonoff NSPanel Pro 86P e uno Shelly Wall Display X2i."
+/>
 
 </Split>
 
 <Split title="Prestazioni che puoi misurare">
 
-I pannelli economici sono lenti per motivi precisi, e Panel Assistant te li mostra. La pagina di stato del pannello misura il ritardo dei tocchi, il tempo prima che la plancia sia utilizzabile, i blocchi del thread principale, i ricaricamenti inattesi e gli aggiornamenti di stato al secondo, e mostra le tre entità con il maggior volume totale di payload di stato nell'ultima ora, insieme a CPU, memoria e temperatura. Una riga dedicata alla causa probabile interpreta tutti questi dati e ti dice cosa frena il pannello.
+La pagina di stato del pannello mostra quanto tempo impiega a rispondere a un tocco, il carico del processore, l’uso della memoria e la temperatura. [Misura le prestazioni del tuo pannello](/it/manage/performance/#find-what-is-still-slow).
+
+<Figure
+  slot="figure"
+  name="race"
+  film
+  alt="Due pannelli dello stesso modello ricevono gli stessi sette tocchi in contemporanea. Ciascuno ha un cronometro che si ferma quando lo schermo ha risposto: l’app Home Assistant Companion termina in 14,3 secondi, Panel Assistant in 6,1."
+>
+  Sette tocchi in contemporanea su due Sonoff NSPanel Pro 86: 14,3 secondi con l’app Home Assistant
+  Companion, 6,1 secondi con Panel Assistant. [Come sono stati misurati i
+  tempi](/it/manage/drag-race/).
+</Figure>
 
 </Split>
 
 <Split title="Montalo e dimenticatene">
 
-Un pannello a parete dovrebbe comportarsi come un interruttore della luce: sempre presente, senza mai richiedere il tuo intervento. Panel Assistant apprende la luce normale della stanza e regola la luminosità di conseguenza, usa il rilevamento di prossimità calibrato affinché il gesto della mano selezionato risvegli lo schermo, libera memoria durante la notte mentre lo schermo è spento e riapre autonomamente l'ultima plancia funzionante dopo un riavvio.
+Se hai un sensore di luce nel pannello o in Home Assistant, puoi attivare la [luminosità adattiva](/it/manage/adaptive-brightness/). Il pannello impara a riconoscere la luce abituale della stanza e riduce la luminosità dello schermo quando la luce diminuisce.
+
+Se hai un sensore di prossimità utilizzabile, puoi anche attivare la [riattivazione con un gesto della mano](/it/manage/adaptive-proximity/).
+
+Dopo un riavvio, Panel Assistant riapre l’ultima plancia funzionante.
 
 </Split>
 
 <Split title="Parlagli">
 
-Un pannello con microfono può funzionare come assistente vocale per Assist in Home Assistant senza dover aggiungere un altro dispositivo. Attivalo dalla pagina Configura del pannello. Ascolta Okay Nabu, Hey Jarvis, Hey Mycroft o Alexa direttamente sul pannello, invia il tuo comando a Home Assistant solo dopo aver sentito una di queste parole di attivazione e pronuncia la risposta tramite l’altoparlante del pannello. Ogni parola di attivazione può usare una propria pipeline Assist, puoi addestrare una tua parola di attivazione e qualsiasi voce di sintesi vocale di Home Assistant può fare annunci tramite l’altoparlante. [Configura l’assistente vocale](/it/manage/voice-assistant/).
+Un pannello con microfono può funzionare come assistente vocale per Assist in Home Assistant.
+
+Il riconoscimento delle parole di attivazione Okay Nabu, Hey Jarvis, Hey Mycroft o Alexa avviene direttamente sul pannello. Invia il tuo comando a Home Assistant solo dopo aver sentito una di queste parole di attivazione. [Configura l’assistente vocale](/it/manage/voice-assistant/).
 
 </Split>
 
 <Split title="Il software del produttore, sotto controllo">
 
-Panel Assistant assume il controllo della schermata iniziale e offre un modo per navigare sullo schermo anche su un pannello privo di pulsanti. Impedisce al widget di controllo del produttore di sovrapporsi alla tua plancia, rifiutandosi per progettazione di intervenire su qualsiasi componente necessario a mantenere in funzione il pannello.
+Panel Assistant assume il controllo della schermata iniziale e offre comandi di navigazione sullo schermo ai pannelli senza pulsanti.
+
+Con l’accesso root o il root helper, può anche impedire al widget di controllo del produttore di sovrapporsi alla tua plancia. [Scegli l’app da arrestare](/it/manage/vendor-packages/).
 
 </Split>
 
 <Tiles
   boxed
-  title="Nuovo, e in rapida evoluzione"
+  title="Nuovo e in rapida evoluzione"
   links={[
     {
       title: 'Metti una stella al progetto su GitHub',
@@ -157,29 +162,24 @@ Panel Assistant assume il controllo della schermata iniziale e offre un modo per
     },
     {
       title: 'Segnala il tuo pannello',
-      href: 'https://github.com/panel-assistant/android/issues',
-      text: 'Il nome del modello e ciò che ha funzionato, oppure il profilo che gli hai insegnato.',
+      href: 'https://github.com/panel-assistant/ha-integration/issues/new?template=owner_hardware_report.md',
+      text: 'Indica il nome del modello e cosa ha funzionato, oppure condividi il profilo che hai creato per il pannello.',
     },
     {
       title: 'Partecipa alla chat su Discord',
       href: 'https://panel-assistant.io/go/discord',
-      text: 'Domande, pannelli nelle case e cosa costruire dopo.',
+      text: 'Domande, pannelli in uso e idee per i prossimi sviluppi.',
     },
   ]}
 >
 
-Oggi tre famiglie di pannelli hanno il supporto hardware completo, i proprietari ne hanno confermate altre tre, un Shelly Wall Display X2i è stato testato e il resto della famiglia Shelly Wall Display è documentato. Per aggiungere all’elenco ogni pannello Android a parete che meriti di essere montato servono dispositivi reali in case reali: ed è qui che puoi aiutare.
+Oggi il supporto hardware è completo per Sonoff NSPanel Pro 86P e 120P, Tuya TPA10, Electron WF1589T e Shelly Wall Display X2i. I proprietari usano Panel Assistant su [altri sei modelli](/it/install/supported-panels/#panel-support-and-owner-reports) e il resto della famiglia Shelly Wall Display è documentato.
 
 </Tiles>
 
 <Tiles
   title="Approfondisci"
   links={[
-    {
-      title: 'Primi passi',
-      href: '/it/start/getting-started/',
-      text: 'Quattro passaggi da un pannello non configurato alla tua plancia sulla parete.',
-    },
     {
       title: 'Come funziona',
       href: '/it/start/what-it-is/',
@@ -191,16 +191,6 @@ Oggi tre famiglie di pannelli hanno il supporto hardware completo, i proprietari
       text: 'Ogni pannello documentato, il suo firmware e le sue particolarità.',
     },
     {
-      title: 'Installa l’integrazione',
-      href: '/it/home-assistant/custom-integration/',
-      text: 'Aggiungi Panel Assistant dal Marketplace.',
-    },
-    {
-      title: 'Installa tramite USB',
-      href: '/it/install/install-over-usb/',
-      text: 'Un pannello nuovo, un cavo e il tuo browser.',
-    },
-    {
       title: 'Risoluzione dei problemi',
       href: '/it/manage/troubleshooting/',
       text: 'Cosa tende ad andare storto e dove guardare prima.',
@@ -208,11 +198,9 @@ Oggi tre famiglie di pannelli hanno il supporto hardware completo, i proprietari
   ]}
 />
 
-<Split title="Libero, aperto e tuo">
+<Split title="Gratuito, open source e tuo">
 
-Tutto qui è software gratuito e open source con licenze permissive, senza account, servizi cloud o abbonamenti. È stato realizzato da un utente di Home Assistant che voleva pannelli a parete capaci di mantenere le promesse del loro hardware, ed è condiviso perché anche i tuoi possano farlo.
-
-È pensato per appartenere alla comunità che lo usa e lo migliora. I contributi vengono integrati a nome dei rispettivi autori, ai quali viene riconosciuto il merito.
+Tutto il software è gratuito e open source, con licenze permissive. Non ci sono account, servizi cloud o abbonamenti.
 
 </Split>
 

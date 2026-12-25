@@ -225,5 +225,11 @@
   "floor.ios": "iPhone, mobilnettsteder på iPad",
   "sidebar.choose_install": "Velg og installer",
   "sidebar.which_panel_to_buy": "Hvilket panel bør du kjøpe?",
-  "sidebar.is_my_panel_supported": "Støttes panelet mitt?"
+  "sidebar.is_my_panel_supported": "Støttes panelet mitt?",
+  "hero.stage.pause": "Sett animasjonen på pause",
+  "hero.stage.play": "Spill av animasjonen",
+  "hero.stage.a": "Seks korte scener: raske dashbord, en taleassistent, varsler, en skjerm som dimmes og går i dvale, oppdateringer fra Home Assistant og til slutt sikkerhetskopier, entiteter og logger.",
+  "hero.stage.b": "Et panel blir funnet på nettverket eller installert via USB fra nettleseren. Deretter fullfører en veiviser oppsettet.",
+  "hero.stage.c": "Et veggpanel og Home Assistant-vinduet som styrer det, er synkronisert. Panelet legges til fra Home Assistant, reagerer på berøring, går i dvale, våkner og svarer på en muntlig forespørsel.",
+  "hero.stage.d": "Fem ulike veggpaneler viser det samme Home Assistant-dashbordet, lyser opp, dimmes og våkner samtidig."
 }

@@ -1,33 +1,52 @@
 ---
 title: Első lépések
-description: Néhány perc alatt eljuthatsz a még beállítatlan androidos falipaneltől a Home Assistant-irányítópultig. A Home Assistant végigvezet a lépéseken.
+description: Néhány perc alatt beállíthatod a Home Assistant irányítópultját egy még beállítatlan androidos falipanelen. A Home Assistant minden lépésen végigvezet.
+sourceCommit: ddc350b75d2afec0254271654c0983d1ed5056ff
 ---
 
-Ha már állítottál be falipanelt vagy kioszkot, valószínűleg emlékszel az alkalmazások kézi telepítésére, az irányítópultot megjeleníteni képes böngészőmotor keresésére, a beállítások találgatására és arra, hogy sosem bíztál egészen a következő újraindításban. A Panel Assistanttal kellemes meglepetés lesz a beállítás. Pár perc alatt végezhetsz, és még akkor sem kell felállnod a székből, ha a panel már a falon van. Na jó, talán egyszer ;-)
+A Home Assistant 2026.8.3-as vagy újabb verziójára és egy Android 8.0-t vagy újabb verziót futtató ARM-alapú falipanelre van szükséged, amelyen elérhető a hibakeresés. Először nézd meg a modelledet a [panelútmutatóban](/hu/install/supported-panels/).
 
-Egy panel beüzemelésében az első óra a nehéz. Ezt a munkát a Panel Assistant elvégzi a Home Assistanton belül. Ha a panel már a hálózatodon van, add meg a címét az integrációnak, a többit az intézi. Ha még a dobozban van, csatlakoztasd a laptopodhoz USB-kábellel, és telepítsd közvetlenül a böngészőből, mielőtt a falra szerelnéd. Ha a panel a hibakeresés engedélyezését kéri, hagyd jóvá a saját képernyőjén, majd várd meg a telepítés végét.
+<a id="1-install-the-integration"></a>
 
 ## 1. Telepítsd az integrációt
 
-A Home Assistant **2026.11-es vagy újabb verzióján** a **Beállítások** → **Közösségi tár** (**Marketplace**) alatt telepítsd a Panel Assistantot. A támogatott régebbi verziókon, **2026.8.3-tól 2026.10-ig**, a HACS-ból telepítsd, majd indítsd újra a Home Assistantot. Előfordulhat, hogy a Közösségi tár rögtön felajánlja a beállítást. Ha újraindítást kér, előbb azt végezd el. Csak ezt kell kézzel telepítened. Mindkét eljárást és a frissítés menetét [az integráció telepítéséről](/hu/home-assistant/custom-integration/) szóló oldalon találod.
+- **2026.11 vagy újabb:** nyisd meg a **Beállítások**, majd a **Piactér** menüpontot, és telepítsd a Panel Assistantot. Ha a rendszer újraindítást kér, indítsd újra.
+- **2026.8.3-tól 2026.10-ig:** [telepítsd a HACS-ból](/hu/home-assistant/custom-integration/), majd indítsd újra a Home Assistantot.
 
-## 2. Kapcsold be a hibakeresést a panelen
+<a id="2-switch-on-debugging"></a>
 
-Nyisd meg a fejlesztői beállításokat a panelen. A legtöbb panelen nyisd meg a **Beállítások**, majd a **Névjegy** részt, és koppints hétszer a **Buildszám** elemre. Ezután kábeles csatlakoztatáshoz kapcsold be az **USB-hibakeresést**, hálózati telepítéshez pedig a **hálózati ADB-t az 5555-ös TCP-porton**. Nem minden panelen van kapcsoló a hálózati ADB-hez. A [hardveroldalak](/hu/hardware/) ismertetik az ismert eljárásokat, és jelzik, ha a kezdeti hozzáférés még nincs igazolva. Ha hálózaton nem éred el a panelt, használd az USB-t, miután ellenőrizted, hogy a modellen működik az USB-hibakeresés, és van USB-adatportja. Részletek [a panel előkészítéséről](/hu/install/prepare-a-panel/) szóló oldalon.
+## 2. Kapcsold be a hibakeresést
+
+1. A legtöbb panelen nyisd meg a **Beállítások**, majd a **Névjegy** részt, és koppints hétszer a **Buildszám** elemre.
+2. A **Beállítások** alatt nyisd meg a **Fejlesztői beállítások** menüpontot.
+3. USB-s csatlakoztatáshoz kapcsold be az **USB-hibakeresést**. Hálózati telepítéshez ehelyett kapcsold be a **hálózati ADB-t az 5555-ös TCP-porton**.
+4. Új Sonoff NSPanel Pro esetén a telepítés előtt legalább egyszer nyisd meg a panelen a beépített eWeLink alkalmazást.
+
+Nem minden panelen van kapcsoló a hálózati ADB-hez, ezért nézd meg a modelled [hardveroldalán](/hu/hardware/), milyen más lehetőség van. Ha hálózaton nem éred el a panelt, használd az USB-t, miután ellenőrizted, hogy a modellen működik az USB-hibakeresés, és van USB-adatportja. Részletek [a panel előkészítéséről](/hu/install/prepare-a-panel/) szóló oldalon.
+
+<a id="3-add-the-panel"></a>
 
 ## 3. Add hozzá a panelt
 
-A Home Assistantban a **Beállítások** → **Eszközök és szolgáltatások** → **Integráció hozzáadása** útvonalon válaszd a **Panel Assistant** integrációt. Ezután válaszd ki, hogyan csatlakozik a panel.
+A Home Assistantban a **Beállítások** → **Eszközök és szolgáltatások** → **Integráció hozzáadása** útvonalon válaszd a **Panel Assistant** integrációt.
 
-### Számítógéphez csatlakoztatva
+<a id="over-usb"></a>
 
-Az új panelt még a felszerelése előtt beállíthatod. Csatlakoztasd USB-kábellel a számítógépedhez, és telepítsd az alkalmazást közvetlenül a böngészőből. Ehhez Chrome vagy Edge kell. A **Telepítés USB-n erről a számítógépről** menüpont után válaszd **Az USB-telepítő megnyitása** lehetőséget, hagyd kiválasztva az ajánlott verziót, majd kattints a **Tovább** gombra. A telepítő új ablakban nyílik meg. A beállítás befejezéséhez a panelnek továbbra is Wi-Fi-re van szüksége. Csatlakoztasd a saját hálózatodhoz a panel **Beállítások** alkalmazásában a telepítés előtt vagy után.
+### USB-n keresztül
+
+Az új panelt még a felszerelése előtt beállíthatod. Ha a panel be van kötve az elektromos hálózatba, kapcsold le a kismegszakítót, mielőtt leveszed a falról. Hagyd lekapcsolva, amíg a panel számítógéphez csatlakozik.
+
+Használj Chrome, Edge vagy más Chromium-alapú böngészővel ellátott számítógépet és USB-adatkábelt. A Sonoff NSPanel Pro 120P esetén az USB-s telepítés törölheti a panel alkalmazásait és beállításait, ezért [először próbálkozz hálózaton keresztül](/hu/hardware/panels/sonoff/#gaining-adb-and-root-access).
+
+A telepítés előtt vagy után csatlakoztasd a panelt Wi-Fi-re a Beállítások alkalmazásában. Segítséget a [Telepítés USB-n keresztül](/hu/install/install-over-usb/) oldalon találsz.
+
+Válaszd a **Telepítés USB-n erről a számítógépről**, majd az **USB-telepítő megnyitása** lehetőséget. Hagyd kiválasztva az ajánlott verziót, majd kattints a **Tovább** gombra.
 
 <div class="pa-steps" role="region" aria-label="Telepítés USB-n, lépésről lépésre" tabindex="0">
 <figure>
 <figcaption><span>1</span> Válaszd a Telepítés USB-n lehetőséget</figcaption>
-<img class="light:sl-hidden" src="/screenshots/ha-menu-dark.png" width="580" height="330" alt="A Home Assistant Panel beállítása lépése a Hálózati panel hozzáadása és a Telepítés USB-n erről a számítógépről lehetőséggel">
-<img class="dark:sl-hidden" src="/screenshots/ha-menu-light.png" width="580" height="330" alt="A Home Assistant Panel beállítása lépése a Hálózati panel hozzáadása és a Telepítés USB-n erről a számítógépről lehetőséggel">
+<img class="light:sl-hidden" src="/screenshots/ha-menu-dark.png" width="580" height="330" alt="A Home Assistant „Panel beállítása” lépésében a „Panel hozzáadása a hálózaton” és a „Telepítés USB-n erről a számítógépről” lehetőség közül választhatsz">
+<img class="dark:sl-hidden" src="/screenshots/ha-menu-light.png" width="580" height="330" alt="A Home Assistant „Panel beállítása” lépésében a „Panel hozzáadása a hálózaton” és a „Telepítés USB-n erről a számítógépről” lehetőség közül választhatsz">
 </figure>
 <figure>
 <figcaption><span>2</span> Csatlakoztasd a panelt, kattints a Panel keresése gombra, majd válaszd ki a böngésző listájából</figcaption>
@@ -45,26 +64,23 @@ Az új panelt még a felszerelése előtt beállíthatod. Csatlakoztasd USB-káb
 <img class="dark:sl-hidden" src="/screenshots/usb-confirm-light.png" width="520" height="323" alt="A telepítésre kész USB-telepítő egyetlen Telepítés gombbal">
 </figure>
 <figure>
-<figcaption><span>5</span> Kövesd a telepítés menetét</figcaption>
-<img class="light:sl-hidden" src="/screenshots/usb-progress-dark.png" width="520" height="309" alt="Az USB-telepítő folyamatjelzője az alkalmazás telepítése közben">
-<img class="dark:sl-hidden" src="/screenshots/usb-progress-light.png" width="520" height="309" alt="Az USB-telepítő folyamatjelzője az alkalmazás telepítése közben">
-</figure>
-<figure>
-<figcaption><span>6</span> Kész</figcaption>
+<figcaption><span>5</span> Kész</figcaption>
 <img class="light:sl-hidden" src="/screenshots/usb-done-dark.png" width="520" height="308" alt="Az USB-telepítő megerősíti a telepítést, és megnyitja a panel beállítását">
 <img class="dark:sl-hidden" src="/screenshots/usb-done-light.png" width="520" height="308" alt="Az USB-telepítő megerősíti a telepítést, és megnyitja a panel beállítását">
 </figure>
 </div>
 
+<a id="on-your-network"></a>
+
 ### A hálózatodon
 
-Ha a panel már a falon van, a Home Assistantnak csak a címére van szüksége.
+Ezt a módszert használd, ha a panel már a falon van. Csatlakoztasd a hálózatodhoz a panel Beállítások alkalmazásában. A címét is ott találod, ha megjelenik, vagy az útválasztódon a csatlakoztatott eszközök listájában.
 
-<div class="pa-steps" role="region" aria-label="Hálózati panel hozzáadása, lépésről lépésre" tabindex="0">
+<div class="pa-steps" role="region" aria-label="Panel hozzáadása a hálózaton, lépésről lépésre" tabindex="0">
 <figure>
-<figcaption><span>1</span> Válaszd a Hálózati panel hozzáadása lehetőséget</figcaption>
-<img class="light:sl-hidden" src="/screenshots/ha-menu-dark.png" width="580" height="330" alt="A Home Assistant Panel beállítása lépése a Hálózati panel hozzáadása és a Telepítés USB-n erről a számítógépről lehetőséggel">
-<img class="dark:sl-hidden" src="/screenshots/ha-menu-light.png" width="580" height="330" alt="A Home Assistant Panel beállítása lépése a Hálózati panel hozzáadása és a Telepítés USB-n erről a számítógépről lehetőséggel">
+<figcaption><span>1</span> Válaszd a Panel hozzáadása a hálózaton lehetőséget</figcaption>
+<img class="light:sl-hidden" src="/screenshots/ha-menu-dark.png" width="580" height="330" alt="A Home Assistant „Panel beállítása” lépésében a „Panel hozzáadása a hálózaton” és a „Telepítés USB-n erről a számítógépről” lehetőség közül választhatsz">
+<img class="dark:sl-hidden" src="/screenshots/ha-menu-light.png" width="580" height="330" alt="A Home Assistant „Panel beállítása” lépésében a „Panel hozzáadása a hálózaton” és a „Telepítés USB-n erről a számítógépről” lehetőség közül választhatsz">
 </figure>
 <figure>
 <figcaption><span>2</span> Add meg a panel címét</figcaption>
@@ -72,7 +88,7 @@ Ha a panel már a falon van, a Home Assistantnak csak a címére van szüksége.
 <img class="dark:sl-hidden" src="/screenshots/ha-address-light.png" width="580" height="377" alt="A Panel hozzáadása lépés a panel beírt IP-címével">
 </figure>
 <figure>
-<figcaption><span>3</span> Ha több verzió jelenik meg, válassz közülük</figcaption>
+<figcaption><span>3</span> Ha a rendszer kéri, válassz verziót</figcaption>
 <img class="light:sl-hidden" src="/screenshots/ha-version-dark.png" width="580" height="304" alt="A Verzió kiválasztása lépés, a lista élén az ajánlott kiadással">
 <img class="dark:sl-hidden" src="/screenshots/ha-version-light.png" width="580" height="304" alt="A Verzió kiválasztása lépés, a lista élén az ajánlott kiadással">
 </figure>
@@ -83,23 +99,23 @@ Ha a panel már a falon van, a Home Assistantnak csak a címére van szüksége.
 </figure>
 </div>
 
-Ha a panel a hibakeresés engedélyezését kéri, jelöld be a **Mindig engedélyezze erről a számítógépről** (**Always allow from this computer**) lehetőséget, majd koppints az **Engedélyezés** (**Allow**) gombra a panelen. A Home Assistant magától továbblép. Ezután hagyd jóvá a telepítést.
+Ha a panel a hibakeresés engedélyezését kéri, jelöld be a **Mindig engedélyezze erről a számítógépről** lehetőséget, majd koppints az **Engedélyezés** gombra. Ezután hagyd jóvá a telepítést.
 
-Mindkét telepítő ellenőrzi, mi van már a panelen. Új telepítésnél telepíti a kiválasztott kiadást, elindítja az alkalmazást, és ellenőrzi, hogy válaszol-e. A hálózati telepítő újratelepítés nélkül is csatlakoztathat olyan panelt, amelyen már fut az alkalmazás. Ha az alkalmazás felismeri a modellt, betöltheti a hozzá illő hardverprofilt. Részletek [a panel hozzáadásáról](/hu/install/installing-ha-paneld/) szóló oldalon.
+<a id="4-finish-the-setup-wizard"></a>
 
-## 4. Fejezd be a panel beállítóvarázslójában
+## 4. Fejezd be a beállítást a varázslóban
 
-Ha a panelt még be kell állítani, fejezd be a beállítást a panel képernyőjén, vagy nyisd meg a beállítási oldalát egy böngészőben, a panellel azonos hálózaton. Hálózati telepítés után a Home Assistant hivatkozást ad a beállításhoz, és általában továbblép, amikor a panel jelzi, hogy elkészült. Ha a Home Assistant újabb ellenőrzést kér, a beállítás befejezése után válaszd ott a **Mehet** (**Submit**) gombot. USB-s telepítés után kövesd a telepítőablak beállítási útmutatását.
+Hálózati telepítés után fejezd be a beállítást a panelen, vagy nyisd meg a Home Assistant által felajánlott beállítási hivatkozást. A hivatkozást a panellel azonos hálózaton lévő böngészőben nyisd meg. Ha a Home Assistant újabb ellenőrzést kér, a beállítás befejezése után válaszd ott a **Mehet** gombot.
 
-A varázsló nevet kér a panelnek, bejelentkezteti a Home Assistantba, majd megkérdezi, melyik irányítópultot jelenítse meg, és melyik területhez tartozik a panel. A panel azzal a Home Assistant-fiókkal csatlakozik, amellyel bejelentkezel. Ha a böngészőben már be vagy jelentkezve, a panel a te fiókoddal is csatlakozhat. Ha külön fiókot szánsz a panelnek, azzal jelentkezz be. Bekapcsolt entitásszűrésnél a panel csak az irányítópult által használt entitásokat tölti be, így gyors marad. Részletek [a panel csatlakoztatásáról](/hu/home-assistant/connect-a-panel/) szóló oldalon.
+USB-s telepítés után kövesd a telepítőablak útmutatását.
 
-A beállítás akkor is befejeződhet, ha a panel böngészőmotorja túl régi ahhoz, hogy a beépített megjelenítő egy aktuális Home Assistant-irányítópultot megjelenítsen. A varázsló figyelmeztet, ha ezzel foglalkozni kell. Az irányítópult használata előtt kövesd a [WebView-útmutatót](/hu/hardware/guides/update-the-webview/). A beállítás befejezése önmagában nem igazolja, hogy az irányítópult betölthető.
+A panel azzal a Home Assistant-fiókkal csatlakozik, amellyel bejelentkezel. Ha a böngészőben a saját fiókoddal vagy bejelentkezve, a panel a te fiókoddal is csatlakozhat. Ha külön fiókot szánsz a panelnek, azzal jelentkezz be.
 
 <div class="pa-steps pa-steps--panel" role="region" aria-label="A panel beállítóvarázslója, lépésről lépésre" tabindex="0">
 <figure>
 <figcaption><span>1</span> Adj nevet a panelnek</figcaption>
-<img class="light:sl-hidden" src="/screenshots/panel-setup-name-dark.png" width="524" height="702" alt="Az Adjon nevet a panelnek lépés Panel ID és Megjelenített név mezőkkel, valamint példa-entitásazonosítókkal">
-<img class="dark:sl-hidden" src="/screenshots/panel-setup-name-light.png" width="524" height="702" alt="Az Adjon nevet a panelnek lépés Panel ID és Megjelenített név mezőkkel, valamint példa-entitásazonosítókkal">
+<img class="light:sl-hidden" src="/screenshots/panel-setup-name-dark.png" width="524" height="702" alt="Az „Adj nevet a panelnek” lépés a „Panelazonosító” és a „Megjelenített név” mezővel, valamint néhány példa-entitásazonosítóval">
+<img class="dark:sl-hidden" src="/screenshots/panel-setup-name-light.png" width="524" height="702" alt="Az „Adj nevet a panelnek” lépés a „Panelazonosító” és a „Megjelenített név” mezővel, valamint néhány példa-entitásazonosítóval">
 </figure>
 <figure>
 <figcaption><span>2</span> Jelentkezz be a Home Assistantba</figcaption>
@@ -117,23 +133,10 @@ A beállítás akkor is befejeződhet, ha a panel böngészőmotorja túl régi 
 <img class="dark:sl-hidden" src="/screenshots/panel-setup-filter-light.png" width="524" height="636" alt="A varázsló entitásszűrőt ajánl ehhez a panelhez, és megmutatja a Home Assistant-entitások számát">
 </figure>
 <figure>
-<figcaption><span>5</span> Már majdnem kész</figcaption>
-<img class="light:sl-hidden" src="/screenshots/panel-setup-almost-there-dark.png" width="524" height="339" alt="A varázsló arra vár, hogy a panel elkészítse a szűrt entitáslistát, és betöltse az irányítópultot">
-<img class="dark:sl-hidden" src="/screenshots/panel-setup-almost-there-light.png" width="524" height="339" alt="A varázsló arra vár, hogy a panel elkészítse a szűrt entitáslistát, és betöltse az irányítópultot">
-</figure>
-<figure>
-<figcaption><span>6</span> Elkészültél</figcaption>
+<figcaption><span>5</span> Elkészültél</figcaption>
 <img class="light:sl-hidden" src="/screenshots/panel-setup-done-dark.png" width="524" height="526" alt="A varázsló visszajelzést ad arról, hogy a panel beállítása kész, és megmutatja az irányítópultot">
 <img class="dark:sl-hidden" src="/screenshots/panel-setup-done-light.png" width="524" height="526" alt="A varázsló visszajelzést ad arról, hogy a panel beállítása kész, és megmutatja az irányítópultot">
 </figure>
 </div>
 
-## Amire szükséged lesz
-
-- Home Assistant 2026.8.3 vagy újabb. A 2026.11-es vagy újabb verziókon használd a beépített Közösségi tárat, a támogatott régebbi verziókon pedig a HACS-ot.
-- ARM-alapú falipanel Android 8.0-val vagy újabb verzióval és elérhető hibakereséssel. A [panelútmutatóban](/hu/install/supported-panels/) megtalálod a firmware-követelményeket és a modellenként rendelkezésre álló ellenőrzési eredményeket.
-- Az USB-s telepítéshez Chromium-alapú böngésző, például Chrome vagy Edge.
-
-## Hol találsz további részleteket?
-
-Az **Üzemeltetés** oldalai részletesen bemutatják a panelalkalmazás funkcióit. A referenciarészben az [API](/hu/reference/api/), a [hardverprofilok](/hu/reference/profiles/) és a [biztonsági modell](/hu/reference/security/) leírását találod. A [hardveroldalak](/hu/hardware/) az egyes támogatott paneleket mutatják be.
+Ha a varázsló figyelmeztetést jelenít meg a panel böngészőmotorjáról, kövesd a [WebView-útmutatót](/hu/hardware/guides/update-the-webview/). A beállítás akkor is befejeződhet, ha a böngészőmotor túl régi az irányítópultod megjelenítéséhez.

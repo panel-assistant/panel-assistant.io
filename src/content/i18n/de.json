@@ -221,5 +221,11 @@
   "floor.ios": "iPhone, mobile Websites auf dem iPad",
   "sidebar.choose_install": "Auswählen und installieren",
   "sidebar.which_panel_to_buy": "Welches Panel kaufen?",
-  "sidebar.is_my_panel_supported": "Wird mein Panel unterstützt?"
+  "sidebar.is_my_panel_supported": "Wird mein Panel unterstützt?",
+  "hero.stage.pause": "Animation pausieren",
+  "hero.stage.play": "Animation abspielen",
+  "hero.stage.a": "Sechs kurze Szenen: schnelle Dashboards, ein Sprachassistent, Benachrichtigungen, ein Bildschirm, der sich abdunkelt und in den Ruhezustand wechselt, Updates von Home Assistant sowie Backups, Entitäten und Protokolle.",
+  "hero.stage.b": "Ein Panel wird im Netzwerk gefunden oder über den Browser per USB installiert. Anschließend schließt ein Assistent die Einrichtung ab.",
+  "hero.stage.c": "Ein Wandpanel und das Home Assistant-Fenster, das es steuert, bleiben synchron: Das Panel wird über Home Assistant hinzugefügt, reagiert auf Berührung, wechselt in den Ruhezustand, wacht auf und beantwortet eine Sprachanfrage.",
+  "hero.stage.d": "Fünf verschiedene Wandpanels zeigen dasselbe Home Assistant-Dashboard. Sie leuchten gleichzeitig auf, werden dunkler und wachen gemeinsam auf."
 }

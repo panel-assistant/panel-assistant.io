@@ -1,15 +1,15 @@
 ---
 title: Panel Assistant
-description: Home Assistant an der Wand – so, wie es sein sollte. Panel Assistant macht Android-Wandpanels zu einem schnellen, zuverlässigen Zuhause für deine Home Assistant-Dashboards, installiert und verwaltet direkt aus Home Assistant.
+description: Home Assistant an der Wand – so, wie es sein sollte. Panel Assistant macht Android-Wandpanels zu einem schnellen, zuverlässigen Zuhause für deine Home Assistant-Dashboards, die du direkt in Home Assistant installierst und verwaltest.
 template: splash
-# Starlight renders "<page title> | <site title>", which on this page is the same
-# string twice. This sets the tag outright.
+# Starlight rendert "<Seitentitel> | <Websitetitel>", auf dieser Seite also zweimal
+# denselben Text. Hier wird der Tag direkt festgelegt.
 head:
   - tag: title
     content: Panel Assistant
 hero:
   title: Home Assistant an der Wand – <span>so, wie es sein sollte.</span>
-  tagline: Panel Assistant macht ein Android-Wandpanel zu einem schnellen, zuverlässigen Zuhause für deine Home Assistant-Dashboards und zu einem Sprachassistenten, wenn das Panel ein Mikrofon hat. Du installierst und verwaltest jedes Panel direkt aus Home Assistant.
+  tagline: Panel Assistant macht ein Android-Wandpanel zu einem schnellen, zuverlässigen Zuhause für deine Home Assistant-Dashboards und zu einem Sprachassistenten, wenn das Panel ein Mikrofon hat. Du installierst und verwaltest jedes Panel direkt in Home Assistant.
   actions:
     - text: Loslegen
       link: /de/start/getting-started/
@@ -21,75 +21,52 @@ hero:
     - text: Wird mein Panel unterstützt?
       link: /de/install/supported-panels/
       variant: secondary
-sourceCommit: 1969c9acf0faa42c05410c5b96af34f9e6b10eb4
+sourceCommit: ddc350b75d2afec0254271654c0983d1ed5056ff
 ---
 
 import Features from '../../../components/home/Features.astro';
+import Figure from '../../../components/home/Figure.astro';
 import Split from '../../../components/home/Split.astro';
 import Spotlight from '../../../components/home/Spotlight.astro';
 import Tiles from '../../../components/home/Tiles.astro';
 
-<Split title="Gute Hardware, ausgebremst von ihrer Software">
-
-Android-Wandpanels bestehen aus wirklich guter Hardware mit wirklich schlechter Software. Das Dashboard ruckelt, Berührungen gehen verloren, die Hersteller-App drängt sich auf den Bildschirm, und jeder Hersteller verlangt eine andere App und einen anderen Ablauf für die Einrichtung. Die meisten nehmen das einfach hin, denn ein Panel ohne Tasten und ohne zuverlässige Möglichkeit zum Zurücksetzen ist teuer, wenn man es unbrauchbar macht.
-
-Panel Assistant ist die kostenlose Open-Source-Lösung. Es erfüllt eine Aufgabe: deine Home Assistant-Dashboards schnell und unkompliziert an der Wand anzeigen. Alle deine Panels werden auf dieselbe Weise eingerichtet und verwaltet, direkt aus Home Assistant. Du musst nichts von Hand pflegen, abstimmen oder nachjustieren.
-
-</Split>
-
 <Split title="Alles geschieht in Home Assistant">
 
-Ein Android-Panel einzurichten bedeutet meist Entwicklerwerkzeuge auf deinem Laptop, ein Terminalfenster und eine Seite voller Befehle aus einem Forum. Panel Assistant braucht nichts davon. Du installierst, aktualisierst und reparierst jedes Panel aus Home Assistant heraus, in dem Browser, den du ohnehin dafür nutzt.
+[In vier Schritten](/de/start/getting-started/) vom noch nicht eingerichteten Panel zu deinem Dashboard.
 
-**Installieren, aktualisieren und reparieren, alles an einem Ort.** Füge ein Panel über die Einstellungen hinzu, wie jedes andere Gerät. Installiere jedes Update über die Update-Entität des Panels. Wenn etwas deine Aufmerksamkeit braucht, erstellt Home Assistant eine Reparaturmeldung, die das Panel nennt und dir sagt, was zu tun ist.
+**Panel vorbereiten.** Auf der [Hardware-Seite für dein Modell](/de/hardware/) steht, wie du das Debugging in Android einschaltest und was du sonst vorbereiten musst. Für diese Vorbereitungen kann ein Computer erforderlich sein.
 
-**Im Browser installieren.** Die USB-Installation läuft aus Home Assistant heraus in Chrome oder Edge. Die Netzwerkinstallation nutzt die Adresse des Panels. Auf der [Hardware-Seite für dein Modell](/de/hardware/) steht, wie du das Debugging einschaltest und was du sonst vorbereiten musst. Manche Firmware für den [Sonoff NSPanel Pro](/de/hardware/panels/sonoff/#adb--und-root-zugriff-erhalten) versteckt den Schalter für das Debugging. Beim [Tuya TPA10](/de/hardware/panels/tuya/tpa10/#webview-zuerst-aktualisieren) ist die mitgelieferte WebView unter der getesteten Firmware `2.6.8-beta.33` für ein aktuelles Home-Assistant-Dashboard zu alt und muss manuell aktualisiert werden. Für diese Vorbereitungen kann ein Computer erforderlich sein.
+Bei manchen Firmware-Versionen des [Sonoff NSPanel Pro](/de/hardware/panels/sonoff/#gaining-adb-and-root-access) ist der Schalter für das Debugging versteckt. Beim [Tuya TPA10](/de/hardware/panels/tuya/tpa10/#webview-update-this-first) musst du unter der getesteten Firmware `2.6.8-beta.33` die mitgelieferte WebView (die Browser-Engine von Android) manuell aktualisieren. Sie ist für ein aktuelles Home Assistant-Dashboard zu alt.
 
-**Prüfungen vor der Installation und vor Updates.** Vor der Installation prüft Panel Assistant, ob die App bereits vorhanden ist. Vor einem Update versucht es, die Einstellungen des Panels zu sichern. Nach dem Update prüft es, ob das Panel mit der ausgewählten Version wieder erreichbar ist.
+**Im Browser installieren.** Die USB-Installation läuft aus Home Assistant heraus in Chrome oder Edge. Dazu schließt du das Panel an deinen Computer an. Die Netzwerkinstallation nutzt die Netzwerkadresse des Panels.
+
+**Aktualisieren und reparieren.** Installiere jedes Update über die Update-Entität des Panels. Wenn etwas deine Aufmerksamkeit braucht, sagt dir eine Reparaturmeldung in Home Assistant, was zu tun ist.
+
+Vor einem Update versucht Panel Assistant, [die Einstellungen des Panels zu sichern](/de/manage/install-safety/#backed-up-before-app-updates). Danach prüft Panel Assistant, ob das Panel mit der ausgewählten Version wieder erreichbar ist.
 
 </Split>
 
 <Features
   items={[
     {
-      icon: 'gauge',
-      title: 'Geschwindigkeit, die du spürst',
-      text: 'Deine vorhandenen Dashboards erhalten nur die Daten, die sie tatsächlich nutzen. So reagiert das Panel sofort, wenn du es berührst.',
-    },
-    {
-      icon: 'screen',
-      title: 'Einrichtung aus Home Assistant',
-      text: 'Füge ein Panel wie jedes andere Gerät hinzu: über die Einstellungen in deinem Browser, ganz ohne Befehlszeile.',
-    },
-    {
-      icon: 'shield',
-      title: 'Sicher installieren',
-      text: 'Kann über das Netzwerk eine bereits laufende App auf einem Panel übernehmen und prüft vor einer USB-Installation den installierten Build.',
-    },
-    {
       icon: 'chip',
       title: 'Die Panel-Hardware in Home Assistant',
-      text: 'Bildschirm, LEDs, Tasten, Relais sowie Licht- und Näherungssensoren erscheinen automatisch als Entitäten und werden direkt angesteuert, ohne Herstellerbibliotheken dazwischen.',
-    },
-    {
-      icon: 'wave',
-      title: 'Panel und Haus arbeiten zusammen',
-      text: 'Dimmt mit dem Raumlicht und wacht auf, wenn du dich näherst. Fehlt dem Panel ein Sensor, übernimmt Home Assistant die Steuerung des Bildschirms.',
+      text: 'Bildschirm, LEDs, Tasten, Relais sowie Licht- und Näherungssensoren erscheinen automatisch als Entitäten und werden direkt angesteuert, ohne den Umweg über Herstellerbibliotheken.',
     },
     {
       icon: 'grid',
       title: 'Alle Panels, ein System',
-      text: 'Verschiedene Marken und Modelle sehen in Home Assistant gleich aus und verhalten sich gleich. Ein weiteres Panel ergänzt dieselbe Einrichtung, statt eine zweite App mitzubringen.',
+      text: 'Verschiedene Marken und Modelle sehen in Home Assistant gleich aus und verhalten sich gleich. Jedes weitere Panel fügt sich in dasselbe System ein. Eine zweite App brauchst du dafür nicht.',
     },
     {
       icon: 'wall',
       title: 'Für die Wand gemacht',
-      text: 'Entwickelt für fest installierte Panels mit Netzstrom, die sich wie ein Teil des Hauses verhalten, statt wie ein Tablet, das geladen und betreut werden muss.',
+      text: 'Entwickelt für netzbetriebene Panels, die als fester Bestandteil des Hauses dienen – anders als ein Tablet, das du aufladen und im Blick behalten musst.',
     },
     {
       icon: 'search',
       title: 'Vor dem Kauf Bescheid wissen',
-      text: 'Die Hardware-Seiten zeigen, was bei jedem Modell funktioniert, wie weit die Unterstützung reicht und was dich erwartet, bevor du Geld oder Abende investierst.',
+      text: 'Die Hardware-Seiten zeigen, was bei jedem Modell funktioniert, wie weit die Unterstützung reicht und was dich erwartet, bevor du Geld ausgibst oder ganze Abende investierst.',
     },
   ]}
 />
@@ -100,55 +77,83 @@ Ein Android-Panel einzurichten bedeutet meist Entwicklerwerkzeuge auf deinem Lap
   caption="weniger Home Assistant-Zustandsdaten erreichen das Panel, gemessen in echten Haushalten"
 >
 
-Ein Dashboard auf einem Wandpanel erhält normalerweise jede Zustandsänderung im Haus, auch wenn es die betreffende Entität gar nicht anzeigt. In einer großen Installation verbringt ein leistungsschwaches Panel seine Zeit damit, Tausende von Entitäten zu dekodieren, die es nie anzeigt. Das ist meist der Grund für die Verzögerungen.
+Ein Dashboard auf einem Wandpanel erhält normalerweise jede Zustandsänderung im Haus. Bei einer großen Installation ist das meist der Grund, warum ein leistungsschwaches Panel verzögert reagiert.
 
-Der Entitätenfilter von Panel Assistant ermittelt, von welchen Entitäten dein Dashboard tatsächlich abhängt: Er liest dessen Konfiguration und beobachtet es im Betrieb. Dann fordert er Home Assistant auf, nur diese Entitäten zu senden. Home Assistant filtert, bevor etwas gesendet wird. Der Rest erreicht das Panel also gar nicht.
+Der Entitätenfilter von Panel Assistant lernt, welche Entitäten dein Dashboard nutzt. Home Assistant sendet dann nur diese. [Filter einschalten](/de/manage/performance/).
 
-Das macht den Unterschied zwischen einem trägen Panel und einem, das sofort auf deine Berührung reagiert. [So funktioniert es, und so schaltest du es ein](/de/manage/performance/).
+<Figure
+  slot="picture"
+  name="filter"
+  alt="Von den 4.118 Entitäten, die in einem Haus ihren Zustand ändern, lässt Panel Assistant die 54 durch, die das Dashboard dieses Panels nutzt."
+>
+  Gemessen mit derselben Dashboard-Seite auf zwei Sonoff NSPanel Pro 86. Die Home Assistant
+  Companion App nutzt die Web-Engine des Panels, erhält alle Daten und zeigt 5 Bilder pro Sekunde
+  an. Panel Assistant nutzt eine neuere Web-Engine, erhält nur die benötigten Daten und zeigt 59
+  Bilder pro Sekunde an.
+</Figure>
 
 </Spotlight>
 
-<Split title="Ein Panel zum Laufen bringen, egal in welchem Zustand seine Firmware ist">
-
-Die meisten Panels kommen von einem Marktplatz im Ausland, mit einer knappen Anleitung und ohne Zusage, dass jemals etwas anderes als die Hersteller-App darauf laufen wird. Ob es funktioniert, erfährst du erst, wenn Geld und Abende schon investiert sind. [Prüfe dein Modell](/de/install/supported-panels/) vor dem Kauf. Der Leitfaden zeigt, für welche Modelle der Installationsweg getestet wurde und welche Firmware sie benötigen.
-
-Bei jedem Panel ist die erste Stunde der schwierige Teil. Panel Assistant übernimmt diese Stunde für dich, direkt aus Home Assistant heraus. Wenn das Panel bereits in deinem Netzwerk ist, gib der Integration seine Adresse, und sie erledigt den Rest. Wenn es noch in der Verpackung liegt, schließe es mit einem USB-Kabel an deinen Laptop an und installiere direkt aus deinem Browser, bevor es überhaupt an die Wand kommt. Wenn das Panel dich auffordert, das Debugging zu autorisieren, bestätige die Aufforderung auf seinem Bildschirm und verfolge anschließend die Installation bis zum Ende.
-
-</Split>
-
 <Split title="Dein Panel steht nicht auf der Liste? Beschreibe es, dann steht es drauf">
 
-Die Hardware-Unterstützung in Panel Assistant besteht aus Daten, nicht aus Code. Jedes Modell wird durch ein Profil beschrieben: woran das Panel zu erkennen ist, welche Hardware es hat und auf welchen Wegen sich Bildschirm, LEDs, Relais und Sensoren sicher steuern lassen. Profile sind einfacher Text. Du bearbeitest und prüfst sie in deinem Browser, ohne Entwicklungswerkzeuge und ohne Neubau der App. Auch ein Panel, das das Projekt noch nie gesehen hat, erhält die Grundfunktionen über das vorsichtige generische Profil. Den Rest kannst du ihm beibringen und das Ergebnis teilen.
+Ein Panel ohne eigenes Profil nutzt das Profil Generic. Wenn das Panel [die Voraussetzungen erfüllt](/de/install/supported-panels/#what-a-panel-needs), stehen dir trotzdem Dashboard, Helligkeitssteuerung, Audio und Navigation zur Verfügung.
+
+Ein [Profil](/de/reference/profiles/) beschreibt die Hardware des Panels in einfachem Text. Du kannst selbst eines schreiben und teilen.
+
+<Figure
+  slot="figure"
+  name="lineup"
+  alt="Dasselbe Home Assistant-Dashboard auf Wandpanels verschiedener Hersteller, darunter ein Tuya TPA10, ein Sonoff NSPanel Pro 86P und ein Shelly Wall Display X2i."
+/>
 
 </Split>
 
-<Split title="Geschwindigkeit, die du messen kannst">
+<Split title="Leistung, die du messen kannst">
 
-Günstige Panels sind aus bestimmten Gründen langsam, und Panel Assistant zeigt dir diese Gründe. Die Statusseite des Panels misst die Verzögerung nach Berührungen, die Zeit bis zur Bedienbarkeit, Blockaden des Hauptthreads, unerwartetes Neuladen und Zustandsaktualisierungen pro Sekunde und zeigt die drei Entitäten mit dem größten gesamten Zustandsdatenvolumen in der letzten Stunde. Dazu kommen CPU, Speicher und Temperatur. Eine Zeile zur wahrscheinlichen Ursache wertet all das aus und sagt dir, was das Panel ausbremst.
+Die Statusseite des Panels zeigt, wie schnell es auf ein Antippen reagiert, sowie Prozessorauslastung, Speicherbelegung und Temperatur. [Leistung deines Panels messen](/de/manage/performance/#find-what-is-still-slow).
+
+<Figure
+  slot="figure"
+  name="race"
+  film
+  alt="Zwei Panels desselben Modells werden siebenmal gleichzeitig an denselben Stellen angetippt. Auf jedem läuft eine Uhr, die stoppt, sobald der Bildschirm reagiert hat. Die Home Assistant Companion App braucht 14,3 Sekunden, Panel Assistant 6,1."
+>
+  Zwei Sonoff NSPanel Pro 86 werden jeweils siebenmal zeitgleich angetippt: 14,3 Sekunden mit der
+  Home Assistant Companion App, 6,1 Sekunden mit Panel Assistant. [So wurde
+  gemessen](/de/manage/drag-race/).
+</Figure>
 
 </Split>
 
 <Split title="Anbringen und vergessen">
 
-Ein Wandpanel sollte sich wie ein Lichtschalter verhalten: immer da, ohne dich zu brauchen. Panel Assistant lernt die normale Beleuchtung im Raum und dimmt entsprechend, nutzt eine kalibrierte Näherungserkennung, damit die ausgewählte Handgeste den Bildschirm aufweckt, gibt über Nacht bei ausgeschaltetem Bildschirm Arbeitsspeicher frei und öffnet nach einem Neustart selbstständig das letzte funktionierende Dashboard wieder.
+Mit einem Lichtsensor im Panel oder in Home Assistant kannst du die [adaptive Helligkeit](/de/manage/adaptive-brightness/) einschalten. Das Panel lernt dann die üblichen Lichtverhältnisse im Raum kennen und dimmt den Bildschirm entsprechend.
+
+Mit einem nutzbaren Näherungssensor kannst du auch das [Aufwecken per Handbewegung](/de/manage/adaptive-proximity/) einschalten.
+
+Nach einem Neustart öffnet Panel Assistant das letzte funktionierende Dashboard wieder.
 
 </Split>
 
 <Split title="Sprich mit ihm">
 
-Ein Panel mit Mikrofon kann als Sprachassistent für Assist in Home Assistant dienen. Du brauchst dafür kein zusätzliches Gerät. Schalte ihn auf der Seite „Konfiguration“ des Panels ein. Das Panel lauscht selbst auf Okay Nabu, Hey Jarvis, Hey Mycroft oder Alexa, sendet deinen Befehl erst an Home Assistant, nachdem es eines dieser Aktivierungswörter gehört hat, und spricht die Antwort über den Lautsprecher des Panels. Jedes Aktivierungswort kann seine eigene Assist-Pipeline verwenden, du kannst ein eigenes Aktivierungswort trainieren, und jede Text-to-Speech-Stimme von Home Assistant kann Durchsagen über den Lautsprecher machen. [Sprachassistent einrichten](/de/manage/voice-assistant/).
+Ein Panel mit Mikrofon kann als Sprachassistent für Home Assistant Assist dienen.
+
+Das Panel erkennt die Aktivierungswörter Okay Nabu, Hey Jarvis, Hey Mycroft oder Alexa direkt auf dem Gerät. Es sendet deinen Befehl erst an Home Assistant, nachdem es eines dieser Aktivierungswörter gehört hat. [Sprachassistent einrichten](/de/manage/voice-assistant/).
 
 </Split>
 
 <Split title="Hersteller-Software im Griff">
 
-Panel Assistant übernimmt den Startbildschirm und ermöglicht die Navigation auf einem Panel ohne Tasten über den Bildschirm. Es verhindert, dass das Steuerungswidget eines Herstellers dein Dashboard überlagert, und weigert sich dabei bewusst, irgendetwas anzutasten, das das Panel zum Weiterbetrieb braucht.
+Panel Assistant übernimmt den Startbildschirm und ermöglicht die Navigation auf einem Panel ohne Tasten über den Bildschirm.
+
+Mit Root-Zugriff oder dem Root-Helfer kann Panel Assistant auch verhindern, dass das Steuerungswidget eines Herstellers dein Dashboard überlagert. [App auswählen, die gestoppt werden soll](/de/manage/vendor-packages/).
 
 </Split>
 
 <Tiles
   boxed
-  title="Neu und schnell in Bewegung"
+  title="Neu und in rasanter Entwicklung"
   links={[
     {
       title: 'Gib dem Projekt einen Stern auf GitHub',
@@ -157,8 +162,8 @@ Panel Assistant übernimmt den Startbildschirm und ermöglicht die Navigation au
     },
     {
       title: 'Berichte über dein Panel',
-      href: 'https://github.com/panel-assistant/android/issues',
-      text: 'Nenne das Modell und was funktioniert hat, oder teile das Profil, das du ihm beigebracht hast.',
+      href: 'https://github.com/panel-assistant/ha-integration/issues/new?template=owner_hardware_report.md',
+      text: 'Nenne dein Modell und beschreibe, was funktioniert hat, oder teile das Profil, das du für dein Panel erstellt hast.',
     },
     {
       title: 'Auf Discord austauschen',
@@ -168,18 +173,13 @@ Panel Assistant übernimmt den Startbildschirm und ermöglicht die Navigation au
   ]}
 >
 
-Drei Panel-Familien haben heute volle Hardware-Unterstützung, Besitzer haben drei weitere bestätigt, ein Shelly Wall Display X2i wurde getestet, und der Rest der Shelly Wall Display-Familie ist dokumentiert. Damit jedes Android-Wandpanel, dessen Montage sich lohnt, auf diese Liste kommt, braucht es echte Hardware in echten Häusern. Hier kommst du ins Spiel.
+Volle Hardware-Unterstützung gibt es derzeit für Sonoff NSPanel Pro 86P und 120P, Tuya TPA10, Electron WF1589T und Shelly Wall Display X2i. Besitzer nutzen Panel Assistant auf [sechs weiteren Modellen](/de/install/supported-panels/#panel-support-and-owner-reports). Auch der Rest der Shelly Wall Display-Familie ist dokumentiert.
 
 </Tiles>
 
 <Tiles
   title="Mehr erfahren"
   links={[
-    {
-      title: 'Erste Schritte',
-      href: '/de/start/getting-started/',
-      text: 'In vier Schritten vom uneingerichteten Panel zum Dashboard an der Wand.',
-    },
     {
       title: 'So funktioniert es',
       href: '/de/start/what-it-is/',
@@ -191,16 +191,6 @@ Drei Panel-Familien haben heute volle Hardware-Unterstützung, Besitzer haben dr
       text: 'Alle dokumentierten Panels, ihre Firmware und ihre Besonderheiten.',
     },
     {
-      title: 'Die Integration installieren',
-      href: '/de/home-assistant/custom-integration/',
-      text: 'Füge Panel Assistant aus dem Marketplace hinzu.',
-    },
-    {
-      title: 'Über USB installieren',
-      href: '/de/install/install-over-usb/',
-      text: 'Ein neues Panel, ein Kabel und dein Browser.',
-    },
-    {
       title: 'Fehler beheben',
       href: '/de/manage/troubleshooting/',
       text: 'Was häufig schiefläuft und wo du zuerst nachsehen solltest.',
@@ -210,15 +200,14 @@ Drei Panel-Familien haben heute volle Hardware-Unterstützung, Besitzer haben dr
 
 <Split title="Kostenlos, offen und deins">
 
-Alles hier ist kostenlose Open-Source-Software unter freizügigen Lizenzen, ohne Konto, Cloud-Dienst oder Abo. Entwickelt wurde sie von jemandem, der Home Assistant nutzt und wollte, dass Wandpanels so funktionieren, wie es die Hardware immer versprochen hat. Geteilt wird sie, damit deine Panels das auch können.
-
-Das Projekt soll der Community gehören, die es nutzt und verbessert. Beiträge werden unter den Namen ihrer Autoren übernommen und ihnen zugeschrieben.
+Alles hier ist kostenlose Open-Source-Software unter freizügigen Lizenzen. Es gibt kein Konto, keinen Cloud-Dienst und kein Abo.
 
 </Split>
 
 <div class="not-content pa-legal">
-  Das Symbol enthält die Marke von Home Assistant, die Eigentum des Home Assistant Projekts bleibt
-  und nicht unter die Lizenz dieses Projekts fällt. Panel Assistant ist ein unabhängiges Projekt und
-  ist weder mit Home Assistant noch mit der Open Home Foundation verbunden oder von ihnen empfohlen.
-  Alle Produktnamen, Marken und eingetragenen Marken sind Eigentum ihrer jeweiligen Inhaber.
+  Das Symbol enthält die Marke von Home Assistant, die Eigentum des Home Assistant-Projekts bleibt
+  und nicht unter die Lizenz dieses Projekts fällt. Panel Assistant ist unabhängig und weder mit
+  Home Assistant noch mit der Open Home Foundation verbunden. Weder Home Assistant noch die Open
+  Home Foundation sprechen eine Empfehlung für Panel Assistant aus. Alle Produktnamen, Marken und
+  eingetragenen Marken sind Eigentum ihrer jeweiligen Inhaber.
 </div>

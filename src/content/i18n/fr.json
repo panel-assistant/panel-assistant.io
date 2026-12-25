@@ -221,5 +221,11 @@
   "floor.ios": "iPhone, sites mobiles sur iPad",
   "sidebar.choose_install": "Choisir et installer",
   "sidebar.which_panel_to_buy": "Quel panneau acheter ?",
-  "sidebar.is_my_panel_supported": "Mon panneau est-il pris en charge ?"
+  "sidebar.is_my_panel_supported": "Mon panneau est-il pris en charge ?",
+  "hero.stage.pause": "Mettre l’animation en pause",
+  "hero.stage.play": "Lire l’animation",
+  "hero.stage.a": "Six courtes scènes : des tableaux de bord rapides, un assistant vocal, des notifications, un écran qui s’assombrit et se met en veille, des mises à jour de Home Assistant ainsi que des sauvegardes, des entités et des journaux.",
+  "hero.stage.b": "Un panneau est détecté sur le réseau ou installé par USB depuis le navigateur. Un assistant termine ensuite la configuration.",
+  "hero.stage.c": "Un panneau mural et la fenêtre de Home Assistant qui le gère restent synchronisés : le panneau est ajouté depuis Home Assistant, réagit au toucher, se met en veille, se réveille et répond à une demande vocale.",
+  "hero.stage.d": "Cinq panneaux muraux différents affichent le même tableau de bord Home Assistant, s’éclairent, s’assombrissent et se réveillent en même temps."
 }

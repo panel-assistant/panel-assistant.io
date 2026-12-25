@@ -221,5 +221,11 @@
   "floor.ios": "iPhone, siti per dispositivi mobili su iPad",
   "sidebar.choose_install": "Scegli e installa",
   "sidebar.which_panel_to_buy": "Quale pannello acquistare",
-  "sidebar.is_my_panel_supported": "Il mio pannello è supportato?"
+  "sidebar.is_my_panel_supported": "Il mio pannello è supportato?",
+  "hero.stage.pause": "Metti in pausa l’animazione",
+  "hero.stage.play": "Riproduci l’animazione",
+  "hero.stage.a": "Sei brevi scene: dashboard rapide, un assistente vocale, notifiche, uno schermo che si attenua e va in standby, aggiornamenti da Home Assistant e infine backup, entità e registri.",
+  "hero.stage.b": "Un pannello viene rilevato in rete o installato tramite USB dal browser. Poi una procedura guidata completa la configurazione.",
+  "hero.stage.c": "Un pannello a parete e la finestra di Home Assistant che lo gestisce sono in sincronia. Il pannello viene aggiunto da Home Assistant, risponde a un tocco, va in standby, si riattiva e risponde a una richiesta vocale.",
+  "hero.stage.d": "Cinque diversi pannelli a parete mostrano la stessa dashboard di Home Assistant, si illuminano, riducono la luminosità e si riattivano insieme."
 }

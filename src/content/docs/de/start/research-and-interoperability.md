@@ -1,21 +1,17 @@
 ---
-title: 'Forschung und Interoperabilität'
-description: 'Panel Assistant soll dafür sorgen, dass leistungsfähige Hardware sicher weitergenutzt werden kann. Zugleich bietet das Projekt Herstellern eine Möglichkeit, Home Assistant zu unterstützen, ohne dafür selbst eine Lösung entwickeln zu müssen.'
-sourceCommit: cc85f9d0a3bdc5a3eda1ab6e10a6fd72766afdb6
+title: Forschung und Interoperabilität
+description: Panel Assistant soll dafür sorgen, dass leistungsfähige Hardware sicher weitergenutzt werden kann. Zugleich bietet das Projekt Herstellern eine Möglichkeit, Home Assistant zu unterstützen, ohne dafür selbst eine Lösung entwickeln zu müssen.
+sourceCommit: ddc350b75d2afec0254271654c0983d1ed5056ff
 ---
 
-Panel Assistant soll dafür sorgen, dass leistungsfähige Hardware sicher weitergenutzt werden kann. Zugleich bietet das Projekt Herstellern eine Möglichkeit, Home Assistant zu unterstützen, ohne dafür selbst eine Lösung entwickeln zu müssen.
+Mit Panel Assistant können Sie Ihr eigenes Home Assistant-Dashboard auf einem Wandpanel betreiben, das für den Dienst eines einzigen Herstellers verkauft wurde. Ziel ist es, leistungsfähige Hardware auch nach Einstellung dieses Dienstes sicher weiterzunutzen. Suchen Sie zunächst [Ihr Panel](/de/hardware/).
 
-Viele Wandpanels werden für den Dienst eines einzigen Herstellers verkauft. Stellt der Hersteller diesen Dienst ein oder gibt er das Produkt auf, bleiben die Panels ohne Einsatzzweck zurück. Die Hardware funktioniert weiterhin. Ohne neue Verwendung landet sie auf der Deponie. Mit Panel Assistant können Besitzer stattdessen ihr eigenes Home Assistant-Dashboard darauf betreiben.
+**Unsere Grundsätze:**
 
-Langfristig wollen wir eine Lösung für alle Hersteller schaffen. Jeder Hersteller soll dieselbe offene Integration übernehmen können, damit seine Panels mit Home Assistant funktionieren, ohne dass er eigenen Code schreiben oder pflegen muss. Das Projekt nutzt einfache Textprofile, um Geräte zu beschreiben und ihren Besitzern angemessenen Zugriff auf die Hardware zu geben, für die sie bezahlt haben. Der Code ist offen, die Profile sind lesbar, und die Besitzer können nachvollziehen, was ihr Panel kann.
+- **Eigene Hardware.** Verwenden Sie Panel Assistant nur auf Geräten, die Ihnen gehören oder die Sie ausdrücklich verändern dürfen.
+- **Funktionen, für die Sie bezahlt haben.** Wir respektieren die Sicherheitsentscheidungen der Hersteller, es sei denn, sie entziehen Ihnen eine Funktion, für die Sie in gutem Glauben bezahlt haben und die Sie vernünftigerweise erwarten durften. Sie sollten diese Funktion auf Ihrer eigenen Hardware wiederherstellen können. Das gilt insbesondere dann, wenn der Hersteller das Produkt aufgegeben hat.
+- **Sicherheit zuerst.** Ein Gerät soll nach der Umnutzung besser geschützt sein als zuvor. Deshalb pflegen wir die App und die Integration und beheben Sicherheitslücken. Sie bestimmen über den Zugriff auf [Kamera](/de/reference/security/#what-the-panel-opens) und [Mikrofon](/de/manage/voice-assistant/).
+- **Open Source.** Der [Code](/de/start/what-it-is/#where-the-pieces-live), die [Geräteprofile](/de/reference/profiles/) und die Anleitungen sind öffentlich zugänglich. Panel Assistant steht unter der Lizenz Apache 2.0. Beiträge sind willkommen.
+- **Nur für rechtmäßige Zwecke.** Verwenden Sie Panel Assistant für Interoperabilität, Reparatur, den Erhalt von Geräten und Bildung. Verwenden Sie Panel Assistant niemals, um sich unbefugt Zugang zu verschaffen, Schutzmechanismen auf Hardware zu umgehen, die Ihnen nicht gehört, oder Schlüssel oder Zugangsdaten von Herstellern weiterzugeben.
 
-**Unsere Grundsätze**
-
-- **Eigene Hardware.** Wir arbeiten mit Geräten, die der Person gehören, die sie betreibt, oder die diese Person ausdrücklich verändern darf. Das Projekt dient nicht dazu, auf fremde Geräte oder Konten zuzugreifen.
-- **Herstellerentscheidungen im Rahmen berechtigter Käufererwartungen respektieren.** Wir respektieren die Sicherheitsentscheidungen der Hersteller. Wenn eine Vorgabe jedoch eine Funktion entzieht, für die ein Endnutzer in gutem Glauben bezahlt hat und deren Nutzung er vernünftigerweise erwarten durfte, sollte der Eigentümer diese Funktion auf seiner eigenen Hardware wiederherstellen können. Am deutlichsten zeigt sich das bei einem Produkt, das der Hersteller aufgegeben hat.
-- **Sicherheit zuerst.** Sicherheit hat für das Projekt Vorrang vor zusätzlichen Funktionen. Ein Gerät soll nach der Umnutzung besser geschützt sein als zuvor. Wir wollen einen besseren Schutz bieten als ältere Firmware, die keine Aktualisierungen mehr erhält. Deshalb halten wir das Projekt aktuell und offen. Wir pflegen die App und die Integration und beheben Sicherheitslücken. Der Zugriff auf jeden Sensor, über den personenbezogene oder sensible Informationen nach außen gelangen könnten, ist beschränkt. Ein Profil gibt nur das frei, was das Dashboard benötigt. Bei Wandpanels bergen Mikrofone das unmittelbarste Risiko. Deshalb gilt diese Sorgfalt zuerst ihnen, dann den Kameras. Genauso zurückhaltend gehen wir mit jedem Sensor um, über den Daten mit Personenbezug oder private Daten unbefugt vom Gerät abfließen könnten. Unser Maßstab für jede Veröffentlichung ist ein besserer Schutz als im bisherigen Zustand.
-- **Öffentlich dokumentiert.** Wir veröffentlichen unsere Methoden, Profile, Erkenntnisse und Einschränkungen. Wir halten keine Techniken geheim. So können Besitzer eine fundierte Entscheidung treffen und Hersteller sowie die Community unsere Arbeit prüfen.
-- **Nur für konstruktive Zwecke.** Das Projekt dient der rechtmäßigen Interoperabilität, der Reparatur, dem Erhalt von Geräten und der Bildung. Es dient weder dazu, sich unbefugt Zugang zu verschaffen oder Schutzmechanismen auf fremder Hardware zu umgehen, noch dazu, Schlüssel oder Zugangsdaten von Herstellern weiterzugeben.
-
-Panel Assistant ist Open Source und steht unter der Lizenz Apache 2.0. Beiträge sind willkommen.
+**Für Hersteller:** Langfristig wollen wir eine gemeinsame offene Integration schaffen, die jeder Hersteller übernehmen kann. Ihr Panel würde mit Home Assistant funktionieren, ohne dass Sie selbst Code schreiben oder pflegen müssten.

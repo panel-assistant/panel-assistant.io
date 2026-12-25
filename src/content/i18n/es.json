@@ -221,5 +221,11 @@
   "floor.ios": "iPhone y sitios móviles en iPad",
   "sidebar.choose_install": "Elegir e instalar",
   "sidebar.which_panel_to_buy": "Qué panel comprar",
-  "sidebar.is_my_panel_supported": "¿Es compatible mi panel?"
+  "sidebar.is_my_panel_supported": "¿Es compatible mi panel?",
+  "hero.stage.pause": "Pausar la animación",
+  "hero.stage.play": "Reproducir la animación",
+  "hero.stage.a": "Seis escenas breves: paneles de control rápidos, un asistente de voz, notificaciones, una pantalla que se atenúa y entra en reposo, actualizaciones de Home Assistant y copias de seguridad, entidades y registros.",
+  "hero.stage.b": "Se detecta un panel en la red o se instala por USB desde el navegador. Después, un asistente completa la configuración.",
+  "hero.stage.c": "Un panel de pared y la ventana de Home Assistant que lo gestiona funcionan en sincronía: el panel se añade desde Home Assistant, responde a un toque, entra en reposo, se reactiva y responde a una petición de voz.",
+  "hero.stage.d": "Cinco paneles de pared distintos muestran el mismo panel de control de Home Assistant, se iluminan, se atenúan y se reactivan a la vez."
 }

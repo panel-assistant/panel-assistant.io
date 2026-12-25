@@ -1,15 +1,15 @@
 ---
 title: Panel Assistant
-description: Home Assistant na ścianie, zrobiony porządnie. Panel Assistant zamienia panele ścienne z Androidem w szybki i niezawodny dom dla twoich pulpitów nawigacyjnych Home Assistant, instalowany i zarządzany bezpośrednio z Home Assistant.
+description: Home Assistant na ścianie, jak należy. Dzięki Panel Assistant pulpity nawigacyjne Home Assistant działają szybko i niezawodnie na panelach ściennych z Androidem. Instalacją i zarządzaniem zajmujesz się bezpośrednio w Home Assistant.
 template: splash
-# Starlight renders "<page title> | <site title>", which on this page is the same
-# string twice. This sets the tag outright.
+# Starlight wyświetla "<page title> | <site title>", co na tej stronie oznacza dwa razy
+# ten sam tekst. Tutaj ustawiamy znacznik bezpośrednio.
 head:
   - tag: title
     content: Panel Assistant
 hero:
-  title: Home Assistant na ścianie, <span>zrobiony porządnie.</span>
-  tagline: Panel Assistant zamienia panel ścienny z Androidem w szybki i niezawodny dom dla twoich pulpitów nawigacyjnych Home Assistant, a jeśli panel ma mikrofon — także w asystenta głosowego. Każdy panel instalujesz i zarządzasz nim z samego Home Assistant.
+  title: Home Assistant na ścianie, <span>jak należy.</span>
+  tagline: Dzięki Panel Assistant twoje pulpity nawigacyjne Home Assistant działają szybko i niezawodnie na panelu ściennym z Androidem. Jeśli panel ma mikrofon, może też służyć jako asystent głosowy. Z poziomu Home Assistant instalujesz każdy panel i nim zarządzasz.
   actions:
     - text: Zacznij
       link: /pl/start/getting-started/
@@ -21,75 +21,52 @@ hero:
     - text: Czy mój panel jest obsługiwany?
       link: /pl/install/supported-panels/
       variant: secondary
-sourceCommit: 1969c9acf0faa42c05410c5b96af34f9e6b10eb4
+sourceCommit: ddc350b75d2afec0254271654c0983d1ed5056ff
 ---
 
 import Features from '../../../components/home/Features.astro';
+import Figure from '../../../components/home/Figure.astro';
 import Split from '../../../components/home/Split.astro';
 import Spotlight from '../../../components/home/Spotlight.astro';
 import Tiles from '../../../components/home/Tiles.astro';
 
-<Split title="Zdolny sprzęt, zawiedziony przez oprogramowanie">
-
-Panele ścienne z Androidem to naprawdę dobry sprzęt opakowany w naprawdę kiepskie oprogramowanie. Pulpit się przycina, dotknięcia giną, aplikacja producenta rozpycha się łokciami na ekranie, a każdy producent wymaga innej aplikacji i innego rytuału konfiguracji. Większość ludzi po prostu to znosi, bo panel bez przycisków i bez niezawodnego resetu to drogi przedmiot do zepsucia.
-
-Panel Assistant to darmowe lekarstwo o otwartym kodzie źródłowym. Ma jedno zadanie: uruchamiać twoje pulpity nawigacyjne Home Assistant na ścianie, szybko i bez zamieszania. Każdy twój panel konfigurujesz i zarządzasz nim w ten sam sposób, z Home Assistant, bez niczego, czego trzeba by ręcznie doglądać, stroić czy poprawiać.
-
-</Split>
-
 <Split title="Wszystko odbywa się w Home Assistant">
 
-Uruchomienie panelu z Androidem zwykle oznacza narzędzia programistyczne na laptopie, okno terminala i stronę poleceń skopiowanych z forum. Panel Assistant nie potrzebuje żadnej z tych rzeczy. Każdy panel instalujesz, aktualizujesz i naprawiasz z Home Assistant, w przeglądarce, której już do niego używasz.
+[Wykonaj cztery kroki](/pl/start/getting-started/), by na nieskonfigurowanym panelu uruchomić swój pulpit nawigacyjny.
 
-**Instalacja, aktualizacja i naprawa w jednym miejscu.** Dodaj panel w Ustawieniach, tak jak każde inne urządzenie. Każdą aktualizację instaluj przez encję aktualizacji panelu. Gdy coś wymaga Twojej uwagi, Home Assistant zgłasza naprawę, wskazując panel i opisując, co zrobić.
+**Przygotuj panel.** Na [stronie poświęconej twojemu modelowi](/pl/hardware/) znajdziesz instrukcje włączania debugowania w systemie Android i informacje o pozostałych przygotowaniach. Do tych przygotowań może być potrzebny komputer.
 
-**Instalacja z przeglądarki.** Instalację przez USB uruchomisz z Home Assistant w Chrome lub Edge. Do instalacji sieciowej użyj adresu panelu. [Strona sprzętu dla Twojego modelu](/pl/hardware/) pokazuje, jak włączyć debugowanie i co jeszcze trzeba przygotować. Niektóre wersje oprogramowania układowego [Sonoff NSPanel Pro](/pl/hardware/panels/sonoff/#uzyskiwanie-dostępu-adb-i-root) ukrywają przełącznik debugowania. W testowanej wersji `2.6.8-beta.33` oprogramowania układowego [Tuya TPA10](/pl/hardware/panels/tuya/tpa10/#webview-najpierw-zaktualizuj) fabryczny WebView jest zbyt stary dla aktualnego pulpitu nawigacyjnego Home Assistant i wymaga ręcznej aktualizacji. Do tych przygotowań może być potrzebny komputer.
+Niektóre wersje oprogramowania układowego [Sonoff NSPanel Pro](/pl/hardware/panels/sonoff/#gaining-adb-and-root-access) ukrywają przełącznik debugowania. W testowanej wersji `2.6.8-beta.33` oprogramowania układowego [Tuya TPA10](/pl/hardware/panels/tuya/tpa10/#webview-update-this-first) fabryczny WebView (silnik przeglądarki systemu Android) wymaga ręcznej aktualizacji. Jest zbyt stary dla aktualnego pulpitu nawigacyjnego Home Assistant.
 
-**Sprawdzanie przed instalacją i aktualizacją.** Przed instalacją Panel Assistant sprawdza, czy na panelu jest już aplikacja. Przed aktualizacją próbuje utworzyć kopię zapasową ustawień panelu, a po aktualizacji sprawdza, czy panel połączył się ponownie z wybraną wersją.
+**Zainstaluj z przeglądarki.** Instalację przez USB uruchomisz z Home Assistant w Chrome lub Edge po podłączeniu panelu do komputera. Do instalacji przez sieć użyj adresu sieciowego panelu.
+
+**Aktualizuj i naprawiaj.** Każdą aktualizację instaluj przez encję aktualizacji panelu. Gdy coś wymaga twojej uwagi, Home Assistant zgłasza naprawę i podpowiada, co zrobić.
+
+Przed aktualizacją Panel Assistant próbuje [utworzyć kopię zapasową ustawień panelu](/pl/manage/install-safety/#backed-up-before-app-updates). Po aktualizacji sprawdza, czy panel ponownie nawiązał połączenie i działa na wybranej wersji.
 
 </Split>
 
 <Features
   items={[
     {
-      icon: 'gauge',
-      title: 'Wydajność, którą czuć',
-      text: 'Twoje istniejące pulpity nawigacyjne dostają tylko dane, których faktycznie używają, więc panel reaguje w chwili dotknięcia.',
-    },
-    {
-      icon: 'screen',
-      title: 'Konfiguracja z Home Assistant',
-      text: 'Dodajesz panel tak, jak każde inne urządzenie: w Ustawieniach, w przeglądarce, bez wiersza poleceń w zasięgu wzroku.',
-    },
-    {
-      icon: 'shield',
-      title: 'Bezpieczna instalacja',
-      text: 'Może przejąć aplikację działającą już na panelu w sieci i sprawdza zainstalowaną kompilację przed instalacją przez USB.',
-    },
-    {
       icon: 'chip',
       title: 'Sprzęt panelu w Home Assistant',
-      text: 'Ekran, diody LED, przyciski, przekaźniki, czujniki światła i zbliżeniowe pojawiają się automatycznie jako encje, sterowane bezpośrednio, bez bibliotek producenta po drodze.',
-    },
-    {
-      icon: 'wave',
-      title: 'Panel i dom, razem',
-      text: 'Przygasa razem z pomieszczeniem i budzi się, gdy podchodzisz. Tam, gdzie panelowi brakuje czujnika, ekranem steruje Home Assistant.',
+      text: 'Ekran, diody LED, przyciski, przekaźniki, czujniki światła i czujniki zbliżeniowe pojawiają się automatycznie jako encje. Sterowanie odbywa się bezpośrednio, bez pośrednictwa bibliotek producenta.',
     },
     {
       icon: 'grid',
       title: 'Każdy panel, jeden system',
-      text: 'Różne marki i modele wyglądają i zachowują się w Home Assistant identycznie. Kolejny panel dołącza do tej samej konfiguracji, a nie do drugiej aplikacji.',
+      text: 'Panele różnych marek i modeli wyglądają i działają w Home Assistant identycznie. Kolejny panel dodajesz do tej samej konfiguracji, bez drugiej aplikacji.',
     },
     {
       icon: 'wall',
       title: 'Stworzony na ścianę',
-      text: 'Zbudowany dla dedykowanych paneli zasilanych z sieci, które zachowują się jak część domu, a nie jak tablet, który trzeba ładować i pilnować.',
+      text: 'Zaprojektowany z myślą o dedykowanych panelach zasilanych z sieci, które działają jak część domu, a nie jak tablet, który trzeba ładować i którego trzeba doglądać.',
     },
     {
       icon: 'search',
-      title: 'Wiedz przed zakupem',
-      text: 'Strony o sprzęcie mówią, co działa na każdym modelu, w jakim stopniu i czego się spodziewać, zanim wydasz pieniądze albo poświęcisz wieczory.',
+      title: 'Sprawdź przed zakupem',
+      text: 'Na stronach o sprzęcie sprawdzisz, co działa na każdym modelu, w jakim zakresie i czego się spodziewać, zanim wydasz pieniądze lub poświęcisz na to wieczory.',
     },
   ]}
 />
@@ -97,89 +74,112 @@ Uruchomienie panelu z Androidem zwykle oznacza narzędzia programistyczne na lap
 <Spotlight
   title="Tylko encje, których używa twój pulpit nawigacyjny"
   figure="10–100×"
-  caption="mniej ruchu stanów z Home Assistant docierającego do panelu, zmierzone w prawdziwych domach"
+  caption="mniej danych o stanach dociera z Home Assistant do panelu według pomiarów w rzeczywistych domach"
 >
 
-Pulpit nawigacyjny na panelu ściennym zwykle odbiera każdą zmianę stanu w domu, niezależnie od tego, czy wyświetla daną encję. W dużej instalacji słaby panel spędza czas na dekodowaniu tysięcy encji, których nigdy nie pokazuje, i zwykle właśnie dlatego się przycina.
+Pulpit nawigacyjny na panelu ściennym zwykle odbiera każdą zmianę stanu w domu. W dużych instalacjach to zwykle główna przyczyna opóźnień na mniej wydajnych panelach.
 
-Filtr encji Panel Assistant uczy się, od których encji twój pulpit nawigacyjny naprawdę zależy, czytając jego konfigurację i obserwując pulpit podczas działania, a potem prosi Home Assistant o wysyłanie tylko tych. Home Assistant filtruje, zanim cokolwiek zostanie wysłane, więc reszta nigdy nie trafia do panelu.
+Filtr encji Panel Assistant uczy się, których encji używa twój pulpit nawigacyjny. Home Assistant wysyła wtedy tylko te encje. [Włącz filtr](/pl/manage/performance/).
 
-To różnica między panelem, który się przycina, a takim, który reaguje w chwili dotknięcia. [Zobacz, jak to działa i jak to włączyć](/pl/manage/performance/).
+<Figure
+  slot="picture"
+  name="filter"
+  alt="Spośród 4 118 encji zmieniających stan w jednym domu Panel Assistant przepuszcza 54, których używa pulpit nawigacyjny tego panelu."
+>
+  Pomiary wykonano na tej samej stronie pulpitu nawigacyjnego na dwóch panelach Sonoff NSPanel Pro
+  86. Aplikacja Home Assistant Companion korzysta z wbudowanego silnika przeglądarki panelu, odbiera
+  wszystkie dane i wyświetla 5 klatek na sekundę. Panel Assistant korzysta z nowszego silnika,
+  odbiera tylko potrzebne dane i wyświetla 59 klatek na sekundę.
+</Figure>
 
 </Spotlight>
 
-<Split title="Uruchomienie panelu, w jakimkolwiek stanie jest jego oprogramowanie">
+<Split title="Twojego panelu nie ma na liście? Opisz go, a trafi na listę">
 
-Większość paneli przychodzi z zagranicznych platform handlowych z cienką instrukcją i bez żadnej obietnicy, że uruchomi się na nich cokolwiek poza aplikacją producenta. Czy to działa, dowiadujesz się dopiero, gdy pieniądze i wieczory są już wydane. [Sprawdź swój model](/pl/install/supported-panels/) przed zakupem. Poradnik podaje, które modele mają sprawdzoną metodę instalacji i jakiego oprogramowania sprzętowego wymagają.
+Panel bez własnego profilu korzysta z profilu Generic. Jeśli panel [spełnia wymagania](/pl/install/supported-panels/#what-a-panel-needs), nadal możesz korzystać z pulpitu nawigacyjnego, regulacji jasności, dźwięku i nawigacji.
 
-Najtrudniejsza w każdym panelu jest pierwsza godzina. Panel Assistant przejdzie ją za ciebie, z poziomu Home Assistant. Jeśli panel jest już w twojej sieci, podaj integracji jego adres, a ona zrobi resztę. Jeśli wciąż leży w pudełku, podłącz go kablem USB do laptopa i zainstaluj prosto z przeglądarki, zanim w ogóle trafi na ścianę. Jeśli panel poprosi o autoryzację debugowania, zaakceptuj prośbę na jego ekranie, a następnie obserwuj instalację do końca.
+[Profil](/pl/reference/profiles/) to zwykły tekst opisujący sprzęt panelu. Możesz napisać własny profil i go udostępnić.
 
-</Split>
-
-<Split title="Twojego panelu nie ma na liście? Opisz go, a będzie">
-
-Obsługa sprzętu w Panel Assistant to dane, nie kod. Każdy model jest opisany profilem: jak rozpoznać panel, jaki sprzęt ma na pokładzie i które ścieżki są bezpieczne do sterowania jego ekranem, diodami LED, przekaźnikami i czujnikami. Profile to zwykły tekst, edytowany i sprawdzany w przeglądarce, bez narzędzi programistycznych i bez przebudowy. Panel, którego projekt nigdy nie widział, i tak dostaje podstawy z zachowawczego profilu ogólnego, a resztę możesz go nauczyć sam i podzielić się wynikiem.
+<Figure
+  slot="figure"
+  name="lineup"
+  alt="Ten sam pulpit nawigacyjny Home Assistant na panelach ściennych kilku producentów, w tym Tuya TPA10, Sonoff NSPanel Pro 86P i Shelly Wall Display X2i."
+/>
 
 </Split>
 
 <Split title="Wydajność, którą możesz zmierzyć">
 
-Tanie panele są wolne z konkretnych powodów, a Panel Assistant pokazuje ci te powody. Strona stanu panelu mierzy opóźnienie dotyku, czas do interaktywności, blokowanie głównego wątku, nieoczekiwane przeładowania, liczbę aktualizacji stanu na sekundę i trzy encje odpowiedzialne za większość z nich, a obok tego procesor, pamięć i temperaturę. Wiersz z prawdopodobną przyczyną analizuje to wszystko i mówi ci, co hamuje panel.
+Strona stanu panelu pokazuje, jak szybko panel reaguje na dotyk, a także obciążenie procesora, zużycie pamięci i temperaturę. [Zmierz wydajność swojego panelu](/pl/manage/performance/#find-what-is-still-slow).
+
+<Figure
+  slot="figure"
+  name="race"
+  film
+  alt="Dwa panele tego samego modelu poddano tej samej serii siedmiu dotknięć, za każdym razem dotykając obu ekranów jednocześnie. Przy każdym panelu jest zegar, który zatrzymuje się po reakcji ekranu. Aplikacja Home Assistant Companion kończy test w 14,3 sekundy, a Panel Assistant w 6,1 sekundy."
+>
+  Seria siedmiu dotknięć wykonywanych równocześnie na dwóch panelach Sonoff NSPanel Pro 86. Wynik
+  aplikacji Home Assistant Companion to 14,3 sekundy, a Panel Assistant — 6,1 sekundy. [Jak wykonano
+  pomiar](/pl/manage/drag-race/).
+</Figure>
 
 </Split>
 
 <Split title="Zamontuj i zapomnij">
 
-Panel ścienny powinien zachowywać się jak włącznik światła: zawsze na miejscu, nigdy cię nie potrzebuje. Panel Assistant uczy się normalnego światła w pomieszczeniu i przygasa razem z nim, korzysta ze skalibrowanego czujnika zbliżeniowego, aby wybrany gest dłoni budził ekran, zwalnia pamięć w nocy, gdy ekran jest wyłączony, i po ponownym uruchomieniu sam otwiera ostatni dobrze działający pulpit.
+Jeśli masz czujnik światła w panelu lub w Home Assistant, możesz włączyć [adaptacyjną jasność](/pl/manage/adaptive-brightness/). Panel uczy się wtedy typowego poziomu oświetlenia w pomieszczeniu i przyciemnia ekran, gdy robi się ciemniej.
+
+Jeśli masz czujnik zbliżeniowy, z którego panel może korzystać, możesz też włączyć [wybudzanie machnięciem dłoni](/pl/manage/adaptive-proximity/).
+
+Po ponownym uruchomieniu Panel Assistant otwiera ostatni prawidłowo działający pulpit nawigacyjny.
 
 </Split>
 
 <Split title="Porozmawiaj z nim">
 
-Panel z mikrofonem może działać jako asystent głosowy dla Assist w Home Assistant, bez dodawania osobnego urządzenia. Włącz go na stronie konfiguracji panelu. Nasłuchuje słów Okay Nabu, Hey Jarvis, Hey Mycroft lub Alexa na samym panelu, wysyła twoje polecenie do Home Assistant dopiero po usłyszeniu jednego z nich i wypowiada odpowiedź przez głośnik panelu. Każde hasło wybudzające może korzystać z własnego potoku Assist, możesz wytrenować własne hasło, a dowolny głos syntezy mowy Home Assistant może odtwarzać komunikaty przez głośnik. [Skonfiguruj asystenta głosowego](/pl/manage/voice-assistant/).
+Panel z mikrofonem może działać jako asystent głosowy dla Assist w Home Assistant.
+
+Panel lokalnie nasłuchuje fraz wybudzających Okay Nabu, Hey Jarvis, Hey Mycroft lub Alexa. Wysyła twoje polecenie do Home Assistant dopiero po usłyszeniu jednego z nich. [Skonfiguruj asystenta głosowego](/pl/manage/voice-assistant/).
 
 </Split>
 
-<Split title="Oprogramowanie producenta, okiełznane">
+<Split title="Oprogramowanie producenta pod kontrolą">
 
-Panel Assistant przejmuje ekran główny i daje panelowi bez przycisków ekranowy sposób poruszania się. Nie pozwala widżetowi sterującemu producenta rysować się na twoim pulpicie nawigacyjnym, a przy tym z założenia odmawia dotykania czegokolwiek, czego panel potrzebuje, żeby działać.
+Panel Assistant przejmuje ekran główny i zapewnia nawigację ekranową na panelach bez przycisków.
+
+Dzięki uprawnieniom root lub aplikacji pomocniczej root może też zapobiec wyświetlaniu widżetu sterującego producenta na twoim pulpicie nawigacyjnym. [Wybierz aplikację do zatrzymania](/pl/manage/vendor-packages/).
 
 </Split>
 
 <Tiles
   boxed
-  title="Nowy i szybko się rozwija"
+  title="Nowy projekt, który szybko się rozwija"
   links={[
     {
       title: 'Oznacz ten projekt gwiazdką na GitHubie',
       href: 'https://github.com/panel-assistant/ha-integration',
-      text: 'Najprostszy sposób, żeby dać znać innym użytkownikom Home Assistant, że to istnieje.',
+      text: 'Najprostszy sposób, żeby dać znać innym użytkownikom Home Assistant o tym projekcie.',
     },
     {
       title: 'Zgłoś swój panel',
-      href: 'https://github.com/panel-assistant/android/issues',
-      text: 'Nazwa modelu i co zadziałało, albo udostępnij profil, którego go nauczyłeś.',
+      href: 'https://github.com/panel-assistant/ha-integration/issues/new?template=owner_hardware_report.md',
+      text: 'Podaj nazwę modelu i opisz, co zadziałało, albo udostępnij utworzony przez siebie profil.',
     },
     {
       title: 'Czatuj na Discordzie',
       href: 'https://panel-assistant.io/go/discord',
-      text: 'Pytania, panele w prawdziwych domach i co budować dalej.',
+      text: 'Pytania, panele w codziennym użyciu i pomysły na dalszy rozwój.',
     },
   ]}
 >
 
-Trzy rodziny paneli mają dziś pełną obsługę sprzętu, właściciele potwierdzili trzy kolejne, jeden Shelly Wall Display X2i został przetestowany, a reszta rodziny Shelly Wall Display jest udokumentowana. Wpisanie na tę listę każdego panelu ściennego z Androidem, który warto zamontować, wymaga prawdziwego sprzętu w prawdziwych domach, i tu wkraczasz ty.
+Pełną obsługę sprzętu mają dziś Sonoff NSPanel Pro 86P i 120P, Tuya TPA10, Electron WF1589T i Shelly Wall Display X2i. Właściciele korzystają z Panel Assistant na [sześciu kolejnych modelach](/pl/install/supported-panels/#panel-support-and-owner-reports), a pozostałe modele z rodziny Shelly Wall Display są opisane w dokumentacji.
 
 </Tiles>
 
 <Tiles
   title="Dowiedz się więcej"
   links={[
-    {
-      title: 'Pierwsze kroki',
-      href: '/pl/start/getting-started/',
-      text: 'Cztery kroki od gołego panelu do twojego pulpitu na ścianie.',
-    },
     {
       title: 'Jak to działa',
       href: '/pl/start/what-it-is/',
@@ -188,17 +188,7 @@ Trzy rodziny paneli mają dziś pełną obsługę sprzętu, właściciele potwie
     {
       title: 'Sprzęt',
       href: '/pl/hardware/',
-      text: 'Każdy opisany panel, jego oprogramowanie układowe i jego dziwactwa.',
-    },
-    {
-      title: 'Instalacja integracji',
-      href: '/pl/home-assistant/custom-integration/',
-      text: 'Dodaj Panel Assistant z Marketplace.',
-    },
-    {
-      title: 'Instalacja przez USB',
-      href: '/pl/install/install-over-usb/',
-      text: 'Nowy panel, kabel i twoja przeglądarka.',
+      text: 'Każdy opisany panel, jego oprogramowanie układowe i cechy szczególne.',
     },
     {
       title: 'Rozwiązywanie problemów',
@@ -210,15 +200,13 @@ Trzy rodziny paneli mają dziś pełną obsługę sprzętu, właściciele potwie
 
 <Split title="Darmowe, otwarte i twoje">
 
-Wszystko tutaj to darmowe oprogramowanie o otwartym kodzie źródłowym na liberalnych licencjach, bez konta, bez usługi w chmurze i bez subskrypcji. Tworzy je użytkownik Home Assistant, który chciał, żeby panele ścienne działały tak, jak sprzęt zawsze obiecywał, i udostępnia je, żeby twoje też mogły.
-
-Ma należeć do społeczności, która z niego korzysta i go ulepsza. Wkład jest scalany pod nazwiskami autorów i im przypisywany.
+Wszystko tutaj to darmowe oprogramowanie o otwartym kodzie źródłowym na liberalnych licencjach. Nie ma konta, usługi w chmurze ani subskrypcji.
 
 </Split>
 
 <div class="not-content pa-legal">
-  Ikona zawiera znak Home Assistant, który pozostaje własnością projektu Home Assistant i nie jest
-  objęty licencją tego projektu. Panel Assistant to niezależny projekt i nie jest powiązany z Home
-  Assistant ani z Open Home Foundation, ani przez nie popierany. Wszystkie nazwy produktów, znaki
-  towarowe i zastrzeżone znaki towarowe są własnością ich odpowiednich właścicieli.
+  Znak Home Assistant w ikonie pozostaje własnością projektu Home Assistant i nie jest objęty
+  licencją Panel Assistant. Panel Assistant jest niezależnym projektem. Nie jest powiązany z Home
+  Assistant ani z Open Home Foundation i nie ma poparcia żadnego z nich. Wszystkie nazwy produktów,
+  znaki towarowe i zastrzeżone znaki towarowe są własnością ich odpowiednich właścicieli.
 </div>

@@ -222,5 +222,11 @@
   "floor.ios": "iPhone、iPad 行動版網站",
   "sidebar.choose_install": "選擇與安裝",
   "sidebar.which_panel_to_buy": "該買哪款面板",
-  "sidebar.is_my_panel_supported": "我的面板受支援嗎？"
+  "sidebar.is_my_panel_supported": "我的面板受支援嗎？",
+  "hero.stage.pause": "暫停動畫",
+  "hero.stage.play": "播放動畫",
+  "hero.stage.a": "六個簡短場景：反應快速的儀表板、語音助理、通知、逐漸變暗並進入睡眠模式的螢幕、來自 Home Assistant 的更新，以及備份、實體和記錄。",
+  "hero.stage.b": "在網路上找到面板，或在瀏覽器中透過 USB 安裝面板，再由設定精靈完成設定。",
+  "hero.stage.c": "壁掛式面板與管理它的 Home Assistant 視窗保持同步：從 Home Assistant 新增面板後，面板回應觸控、進入睡眠模式、被喚醒並回應語音要求。",
+  "hero.stage.d": "五款不同的壁掛式面板顯示同一個 Home Assistant 儀表板，同步亮起、變暗並從睡眠模式中喚醒。"
 }

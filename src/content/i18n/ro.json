@@ -224,5 +224,11 @@
   "floor.ios": "iPhone, site-uri în mod mobil pe iPad",
   "sidebar.choose_install": "Alege și instalează",
   "sidebar.which_panel_to_buy": "Ce panou să cumperi",
-  "sidebar.is_my_panel_supported": "Este compatibil panoul meu?"
+  "sidebar.is_my_panel_supported": "Este compatibil panoul meu?",
+  "hero.stage.pause": "Pune animația pe pauză",
+  "hero.stage.play": "Redă animația",
+  "hero.stage.a": "Șase scene scurte: tablouri de bord rapide, un asistent vocal, notificări, un ecran care se întunecă și intră în repaus, actualizări din Home Assistant și, la final, copii de siguranță, entități și jurnale.",
+  "hero.stage.b": "Un panou este detectat în rețea sau instalat prin USB din browser, apoi un asistent finalizează configurarea.",
+  "hero.stage.c": "Un panou de perete și fereastra Home Assistant din care este gestionat funcționează sincronizat. Panoul este adăugat din Home Assistant, reacționează la atingere, intră în repaus, se reactivează și răspunde la o solicitare vocală.",
+  "hero.stage.d": "Cinci panouri de perete diferite afișează același tablou de bord Home Assistant, se luminează, se întunecă și se reactivează simultan."
 }

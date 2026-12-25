@@ -1,42 +1,48 @@
 ---
 title: Cómo funciona
-description: Qué pone Panel Assistant en un panel, qué se queda en Home Assistant y por qué puede ser completamente de código abierto.
-sourceCommit: 9d098839121f176fd5c9e1c6a182c752fd4cfba5
+description: Qué pone Panel Assistant en un panel y qué se queda en Home Assistant.
+sourceCommit: ddc350b75d2afec0254271654c0983d1ed5056ff
 ---
 
-Panel Assistant tiene dos partes. Una está en Home Assistant y es lo que ves y usas. La otra está en cada panel y es lo que hace que el panel sea rápido.
+Panel Assistant tiene dos partes: una integración en Home Assistant y una app en cada panel. La integración instala la app por ti. Para empezar, sigue la guía [Primeros pasos](/es/start/getting-started/).
+
+<a id="in-home-assistant-the-integration"></a>
 
 ## En Home Assistant: la integración
 
-La integración es lo que instalas a través de Marketplace. En ella se añaden los paneles, cada panel aparece como un dispositivo con su propio estado y diagnóstico, y los administradores pueden elegir un panel en la barra lateral de Panel Assistant y utilizar su propia interfaz web dentro de Home Assistant.
+En Home Assistant 2026.11 o posterior, instala la integración desde Marketplace. Desde la versión 2026.8.3 hasta la 2026.10, [usa HACS](/es/home-assistant/custom-integration/).
 
-También es el instalador. Dale la dirección de un panel nuevo, o conecta un panel nuevo a tu portátil, y comprueba qué hay, instala la app del panel, la inicia y solo entonces crea el dispositivo. Si un panel ya está ejecutando la app, lo adopta en su lugar.
+Dale la dirección de red de un panel nuevo o conecta el panel a tu portátil. La integración comprueba el panel, instala la app, la inicia y luego crea el dispositivo.
+
+Si el panel ya ejecuta la app, la integración lo añade sin volver a instalarla.
+
+Cada panel aparece como un dispositivo con su propio estado y diagnóstico. Los administradores también pueden abrir la interfaz web de cada panel desde la barra lateral de Panel Assistant.
+
+<a id="on-the-panel-the-app"></a>
 
 ## En el panel: la app
 
-Un panel de pared es un pequeño ordenador Android, y la razón por la que la mayoría parecen lentos es el software que traían. Panel Assistant sustituye la parte de ese software que importa por su propia app, que hace tres cosas.
+- **Muestra el panel de control que ya tienes en Home Assistant.** Con el filtrado de entidades, una opción que puede aparecer durante la configuración, solo solicita las entidades que utiliza el panel de control. En un panel económico, de eso depende en gran medida que haya retrasos o no.
+- **Controla el hardware.** La pantalla, los LED, los botones, los relés y los sensores de tu modelo aparecen en Home Assistant como entidades. Si falta una función, se omite o se muestra como no disponible y se indica el motivo.
+- **Gestiona la pantalla de inicio.** La app sustituye la pantalla de inicio del fabricante, que se intenta restaurar durante la [desinstalación](/es/manage/removal-risks/#what-removal-does). Añade navegación en pantalla a los paneles sin botones y ofrece una página de estado en tu red.
+- **Se recupera por sí sola** cuando algo va mal.
 
-- **Muestra tu panel de control.** La aplicación carga por sí misma tu panel de control existente de Home Assistant. Con el filtrado de entidades habilitado, aprende qué entidades utiliza el panel de control y solicita a Home Assistant solo esas. En un panel económico, eso marca gran parte de la diferencia entre tener retrasos y no tenerlos.
-- **Controla el hardware del panel.** La pantalla, su brillo y suspensión, los LED, botones, relés, sensores de proximidad y luz y cualquier otro elemento del modelo se controlan directamente y aparecen en Home Assistant como entidades del dispositivo del panel. Cada modelo se describe mediante un perfil de hardware: texto sin formato que puedes leer, editar y validar en tu navegador, en el panel, sin herramientas de desarrollo. Un panel ARM Android compatible que el proyecto nunca haya encontrado empieza con el perfil conservador Generic, que le proporciona el panel de control, los sensores, el brillo, el audio y la navegación que puede ofrecer cualquier dispositivo Android, y obtiene el resto a medida que se completa su perfil. El panel en funcionamiento comprueba cada capacidad declarada antes de utilizarla, por lo que una función ausente se muestra bloqueada y con una explicación, en lugar de quedar averiada; si un perfil falla al iniciar, se vuelve al último que funcionó.
-- **Se comporta como un electrodoméstico.** La app sustituye el lanzador del fabricante, ofrece navegación en pantalla a un panel sin botones, sirve su propia página de estado en tu red y se recupera por sí sola cuando algo va mal, de modo que puedes instalar un panel una vez y dejarlo funcionando sin intervenir.
+Algunos modelos tienen su propio [perfil de hardware](/es/reference/profiles/), un archivo de texto sin formato que puedes editar en el navegador.
 
-Esa app se denomina ha-paneld. El nombre viene de su historia como un asistente en segundo plano del que dependía otro software de paneles de control, y desde entonces ha crecido hasta abarcar toda la parte del producto que se ejecuta en el panel. Encontrarás el nombre en la documentación de referencia y en la propia página de estado del panel, y conviene conocerlo para que nada te sorprenda, pero nunca tienes que escribirlo ni pensar en él para usar Panel Assistant.
+Un [panel compatible](/es/install/supported-panels/#what-a-panel-needs) sin perfil propio empieza con el perfil Generic. Este cubre el panel de control, el brillo, el audio, la navegación y los sensores estándar de Android, como los de luz y proximidad. Los LED, los botones y los relés necesitan un perfil para tu modelo, que puedes [solicitar o escribir](/es/install/supported-panels/#every-other-android-panel).
 
-## Por qué puede ser de código abierto
+En algunas páginas de este sitio, la app se llama ha-paneld. Es la misma app, así que no tienes que instalar nada más.
 
-La mayoría de los fabricantes de paneles distribuyen su soporte de hardware como bibliotecas cerradas que solo su propia app tiene permiso para usar. ha-paneld no las usa. Controla directamente el hardware de cada panel mediante sus propios perfiles por modelo, algo que ha requerido mucho trabajo y que es la razón por la que el proyecto cuenta con soporte de hardware. También es la razón por la que todo puede ofrecerse gratuitamente: no contiene código del fabricante, así que nada impide que sea gratuito y de código abierto bajo licencias permisivas, para paneles de cualquier marca.
+<a id="where-the-pieces-live"></a>
 
-Por la misma razón, el soporte de hardware es donde el proyecto más necesita ayuda. Cada panel que se comunica con el proyecto, funcione o no, mejora el siguiente perfil. Consulta [Elegir un panel](/es/install/supported-panels/) para ver el estado actual del soporte.
+## Dónde encontrar los componentes
 
-## Dónde están las piezas
+La [integración](https://github.com/panel-assistant/ha-integration) y la [app](https://github.com/panel-assistant/android) son gratuitas y de código abierto, y no contienen código del fabricante.
 
-| Pieza                       | Qué es                                                                                       | Dónde                                                                               |
-| --------------------------- | -------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
-| Panel Assistant             | La integración de Home Assistant: instalador, dispositivos y la página de todos los paneles. | [panel-assistant/ha-integration](https://github.com/panel-assistant/ha-integration) |
-| ha-paneld                   | La app del panel: panel de control, hardware, lanzador y página de estado.                   | [panel-assistant/android](https://github.com/panel-assistant/android)               |
-| Perfiles de hardware        | Las descripciones por modelo que indican a la app qué tiene un panel y cómo controlarlo.     | [Referencia de hardware](/es/hardware/)                                             |
-| Documentación de referencia | La API, los perfiles de hardware y el modelo de seguridad en detalle.                        | [Referencia](/es/reference/api/)                                                    |
+<a id="what-it-is-not"></a>
 
 ## Qué no es
 
-Está pensado para paneles de pared dedicados. Las tabletas y los teléfonos pueden ejecutarlo, pero cualquier dispositivo con batería necesita un cable, y el diseño presupone un panel alimentado por la red eléctrica que se configura una vez y se deja funcionando sin intervenir. No es una herramienta para crear paneles de control; muestra los que ya tienes. Y no está terminado: el rumbo es ofrecer soporte universal de hardware y gestionar todos los paneles sin intervención.
+Panel Assistant está pensado para paneles de pared dedicados y alimentados por la red eléctrica. Las tabletas y los teléfonos pueden ejecutarlo, pero no está diseñado para ellos. Muestra los paneles de control que ya tienes y no crea otros nuevos.
+
+Panel Assistant aún no está terminado y el soporte de hardware varía según el modelo. Consulta el tuyo en [¿Es compatible mi panel?](/es/install/supported-panels/)

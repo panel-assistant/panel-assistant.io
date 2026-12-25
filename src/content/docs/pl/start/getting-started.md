@@ -1,32 +1,50 @@
 ---
 title: Pierwsze kroki
-description: W kilka minut od gołego panelu ściennego z Androidem do twojego pulpitu nawigacyjnego Home Assistant, a Home Assistant prowadzi cię przez każdy krok.
-sourceCommit: e919a9dd655eb7095993ae5e1e3b5dbe7af600c4
+description: W kilka minut skonfigurujesz panel ścienny z Androidem od podstaw, by wyświetlał twój pulpit nawigacyjny Home Assistant. Home Assistant poprowadzi cię krok po kroku.
+sourceCommit: ddc350b75d2afec0254271654c0983d1ed5056ff
 ---
 
-Jeśli kiedyś konfigurowałeś panel ścienny lub kiosk, pewnie pamiętasz, jak to wyglądało: instalowanie aplikacji z innych źródeł, szukanie silnika przeglądarki, który potrafiłby wyświetlić pulpit nawigacyjny, zgadywanie ustawień i nigdy do końca pewności, co będzie po następnym restarcie. Konfiguracja panelu z Panel Assistant będzie dla ciebie miłym szokiem. Możesz skończyć w kilka minut, a nawet gdy panel wisi już na ścianie, nie musisz wstawać z krzesła. No dobrze, może raz ;-)
+Potrzebujesz Home Assistant w wersji 2026.8.3 lub nowszej oraz panelu ściennego z procesorem ARM, Androidem 8.0 lub nowszym i dostępem do debugowania. Najpierw sprawdź swój model w [poradniku wyboru panelu](/pl/install/supported-panels/).
 
-Najtrudniejsza przy każdym panelu jest pierwsza godzina. Panel Assistant przejdzie ją za ciebie, z poziomu Home Assistant. Jeśli panel jest już w twojej sieci, podaj integracji jego adres, a ona zajmie się resztą. Jeśli panel jest jeszcze w pudełku, podłącz go do laptopa kablem USB i zainstaluj aplikację prosto z przeglądarki, zanim w ogóle trafi na ścianę. Jeśli panel poprosi o autoryzację debugowania, zaakceptuj prośbę na jego ekranie, a następnie obserwuj instalację do końca.
+<a id="1-install-the-integration"></a>
 
-## 1. Instalacja integracji
+## 1. Zainstaluj integrację
 
-W Home Assistant **2026.11 lub nowszym** zainstaluj Panel Assistant przez **Ustawienia**, **Marketplace**. W obsługiwanych starszych wersjach, **od 2026.8.3 do 2026.10**, zainstaluj go przez HACS i uruchom ponownie Home Assistant. Marketplace może pozwolić na natychmiastową konfigurację; najpierw wykonaj ewentualne polecenie ponownego uruchomienia. To jedyna rzecz, którą instalujesz ręcznie. Zobacz [Instalacja integracji](/pl/home-assistant/custom-integration/), aby poznać obie ścieżki i aktualizacje.
+- **2026.11 lub nowsza:** otwórz **Ustawienia**, następnie **Marketplace** i zainstaluj Panel Assistant. Jeśli pojawi się prośba o ponowne uruchomienie, uruchom ponownie Home Assistant.
+- **Od 2026.8.3 do 2026.10:** [zainstaluj integrację przez HACS](/pl/home-assistant/custom-integration/), a następnie uruchom ponownie Home Assistant.
 
-## 2. Włącz debugowanie na panelu
+<a id="2-switch-on-debugging"></a>
 
-Otwórz opcje programisty na panelu: na większości paneli otwórz **Ustawienia**, następnie **Informacje** i dotknij **Numer kompilacji** siedem razy. Następnie włącz **debugowanie USB**, jeśli podłączasz panel kablem, albo **sieciowe ADB na porcie TCP 5555** dla ścieżki sieciowej. Nie każdy panel ma przełącznik sieciowego ADB; [strony o sprzęcie](/pl/hardware/) podają znane drogi i wskazują, kiedy początkowy dostęp nie jest zweryfikowany. Jeśli dostęp sieciowy jest niedostępny, użyj USB po potwierdzeniu debugowania USB i portu danych USB dla twojego modelu. Szczegóły znajdziesz w [Przygotowaniu panelu](/pl/install/prepare-a-panel/).
+## 2. Włącz debugowanie
+
+1. Na większości paneli otwórz **Ustawienia**, następnie **Informacje** i siedem razy dotknij pozycji **Numer kompilacji**.
+2. W **Ustawieniach** otwórz **Opcje programisty**.
+3. Jeśli korzystasz z USB, włącz **Debugowanie USB**. Jeśli instalujesz przez sieć, włącz zamiast tego **sieciowe ADB na porcie TCP 5555**.
+4. Na nowym panelu Sonoff NSPanel Pro przed instalacją otwórz co najmniej raz wbudowaną aplikację eWeLink.
+
+Nie każdy panel ma przełącznik sieciowego ADB, więc sprawdź na [stronie swojego modelu w sekcji sprzętu](/pl/hardware/), czy jest inny sposób. Jeśli dostęp przez sieć jest niemożliwy, użyj USB po upewnieniu się, że twój model obsługuje debugowanie USB i ma port USB do przesyłania danych. Zobacz [Przygotowanie panelu](/pl/install/prepare-a-panel/).
+
+<a id="3-add-the-panel"></a>
 
 ## 3. Dodaj panel
 
-W Home Assistant przejdź do **Ustawienia**, **Urządzenia i usługi**, **Dodaj integrację** i wybierz **Panel Assistant**. Następnie wybierz, jak panel jest podłączony.
+W Home Assistant wybierz kolejno **Ustawienia**, **Urządzenia i usługi**, **Dodaj integrację**, a następnie **Panel Assistant**.
 
-### Podłączony do komputera
+<a id="over-usb"></a>
 
-Zupełnie nowy panel możesz skonfigurować, zanim w ogóle zawiśnie na ścianie. Podłącz go do komputera kablem USB i zainstaluj aplikację prosto z przeglądarki. Potrzebujesz do tego przeglądarki Chrome lub Edge. Po wybraniu **Zainstaluj przez USB na tym komputerze** wybierz **Otwórz instalator USB**, pozostaw zalecaną wersję i naciśnij **Dalej**; instalator otworzy się w nowym oknie. Panel nadal potrzebuje Wi-Fi do ukończenia konfiguracji, więc połącz go ze swoją siecią w jego własnej aplikacji Ustawienia, przed instalacją lub po niej.
+### Przez USB
+
+Nowy panel możesz skonfigurować, zanim zawiśnie na ścianie. Jeśli panel jest podłączony na stałe do sieci elektrycznej, przed zdjęciem go ze ściany wyłącz wyłącznik nadprądowy w rozdzielnicy. Nie włączaj go, dopóki panel jest podłączony do komputera.
+
+Użyj komputera z przeglądarką Chrome, Edge lub inną opartą na Chromium oraz kabla USB do przesyłania danych. W przypadku Sonoff NSPanel Pro 120P instalacja przez USB może usunąć aplikacje i ustawienia panelu, więc [najpierw spróbuj instalacji przez sieć](/pl/hardware/panels/sonoff/#gaining-adb-and-root-access).
+
+Przed instalacją lub po niej połącz panel z Wi-Fi w aplikacji Ustawienia na panelu. Wskazówki znajdziesz na stronie [Instalacja przez USB](/pl/install/install-over-usb/).
+
+Wybierz **Zainstaluj przez USB na tym komputerze**, a następnie **Otwórz instalator USB**. Pozostaw zalecaną wersję i naciśnij **Dalej**.
 
 <div class="pa-steps" role="region" aria-label="Instalacja przez USB – krok po kroku" tabindex="0">
 <figure>
-<figcaption><span>1</span> Wybierz Zainstaluj przez USB na tym komputerze</figcaption>
+<figcaption><span>1</span> Wybierz Zainstaluj przez USB</figcaption>
 <img class="light:sl-hidden" src="/screenshots/ha-menu-dark.png" width="580" height="330" alt="Krok Skonfiguruj panel w Home Assistant z opcjami Dodaj panel w swojej sieci i Zainstaluj przez USB na tym komputerze">
 <img class="dark:sl-hidden" src="/screenshots/ha-menu-light.png" width="580" height="330" alt="Krok Skonfiguruj panel w Home Assistant z opcjami Dodaj panel w swojej sieci i Zainstaluj przez USB na tym komputerze">
 </figure>
@@ -46,22 +64,19 @@ Zupełnie nowy panel możesz skonfigurować, zanim w ogóle zawiśnie na ściani
 <img class="dark:sl-hidden" src="/screenshots/usb-confirm-light.png" width="520" height="323" alt="Instalator USB gotowy do instalacji, z jednym przyciskiem Zainstaluj">
 </figure>
 <figure>
-<figcaption><span>5</span> Obserwuj instalację</figcaption>
-<img class="light:sl-hidden" src="/screenshots/usb-progress-dark.png" width="520" height="309" alt="Pasek postępu instalatora USB podczas instalowania aplikacji">
-<img class="dark:sl-hidden" src="/screenshots/usb-progress-light.png" width="520" height="309" alt="Pasek postępu instalatora USB podczas instalowania aplikacji">
-</figure>
-<figure>
-<figcaption><span>6</span> Gotowe</figcaption>
+<figcaption><span>5</span> Gotowe</figcaption>
 <img class="light:sl-hidden" src="/screenshots/usb-done-dark.png" width="520" height="308" alt="Instalator USB potwierdza instalację i otwiera konfigurację panelu">
 <img class="dark:sl-hidden" src="/screenshots/usb-done-light.png" width="520" height="308" alt="Instalator USB potwierdza instalację i otwiera konfigurację panelu">
 </figure>
 </div>
 
+<a id="on-your-network"></a>
+
 ### W twojej sieci
 
-Jeśli panel wisi już na ścianie, Home Assistant potrzebuje tylko jego adresu.
+Wybierz tę opcję, jeśli panel wisi już na ścianie. Połącz go ze swoją siecią w aplikacji Ustawienia na panelu. Sprawdź tam jego adres, jeśli jest widoczny, lub znajdź go na liście podłączonych urządzeń w routerze.
 
-<div class="pa-steps" role="region" aria-label="Jak dodać panel do swojej sieci – krok po kroku" tabindex="0">
+<div class="pa-steps" role="region" aria-label="Dodawanie panelu w swojej sieci – krok po kroku" tabindex="0">
 <figure>
 <figcaption><span>1</span> Wybierz Dodaj panel w swojej sieci</figcaption>
 <img class="light:sl-hidden" src="/screenshots/ha-menu-dark.png" width="580" height="330" alt="Krok Skonfiguruj panel w Home Assistant z opcjami Dodaj panel w swojej sieci i Zainstaluj przez USB na tym komputerze">
@@ -73,28 +88,28 @@ Jeśli panel wisi już na ścianie, Home Assistant potrzebuje tylko jego adresu.
 <img class="dark:sl-hidden" src="/screenshots/ha-address-light.png" width="580" height="377" alt="Krok Dodaj panel z wpisanym adresem IP panelu">
 </figure>
 <figure>
-<figcaption><span>3</span> Wybierz wersję, jeśli dostępnych jest kilka</figcaption>
+<figcaption><span>3</span> Wybierz wersję, jeśli pojawi się taka prośba</figcaption>
 <img class="light:sl-hidden" src="/screenshots/ha-version-dark.png" width="580" height="304" alt="Krok Wybierz wersję z zalecanym wydaniem na górze listy">
 <img class="dark:sl-hidden" src="/screenshots/ha-version-light.png" width="580" height="304" alt="Krok Wybierz wersję z zalecanym wydaniem na górze listy">
 </figure>
 <figure>
-<figcaption><span>4</span> Zezwól na debugowanie na panelu, jeśli o to poprosi</figcaption>
-<img class="light:sl-hidden" src="/screenshots/ha-authorize-dark.png" width="580" height="354" alt="Home Assistant czeka, aż zaznaczysz Zawsze zezwalaj z tego komputera i dotkniesz Zezwól na panelu; potem kontynuuje automatycznie">
-<img class="dark:sl-hidden" src="/screenshots/ha-authorize-light.png" width="580" height="354" alt="Home Assistant czeka, aż zaznaczysz Zawsze zezwalaj z tego komputera i dotkniesz Zezwól na panelu; potem kontynuuje automatycznie">
+<figcaption><span>4</span> Zezwól na debugowanie, jeśli pojawi się taka prośba</figcaption>
+<img class="light:sl-hidden" src="/screenshots/ha-authorize-dark.png" width="580" height="354" alt="Home Assistant czeka, aż zaznaczysz Zawsze zezwalaj z tego komputera i dotkniesz Zezwól na panelu. Potem automatycznie przejdzie dalej">
+<img class="dark:sl-hidden" src="/screenshots/ha-authorize-light.png" width="580" height="354" alt="Home Assistant czeka, aż zaznaczysz Zawsze zezwalaj z tego komputera i dotkniesz Zezwól na panelu. Potem automatycznie przejdzie dalej">
 </figure>
 </div>
 
-Jeśli panel zapyta, czy zezwolić na debugowanie, zaznacz **Zawsze zezwalaj z tego komputera** i dotknij **Zezwól** na panelu; Home Assistant sam przejdzie dalej. Następnie potwierdź instalację.
+Jeśli panel zapyta, czy zezwolić na debugowanie, zaznacz **Zawsze zezwalaj z tego komputera** i dotknij **Zezwól**. Następnie potwierdź instalację.
 
-Oba instalatory sprawdzają, co już jest na panelu. Przy pierwszej instalacji instalator wgrywa wybrane wydanie, uruchamia aplikację i sprawdza, czy odpowiada. Instalator sieciowy może podłączyć panel, na którym aplikacja już działa, bez jej ponownej instalacji. Jeśli aplikacja rozpozna model, może wczytać pasujący profil sprzętowy. Zobacz [Dodawanie panelu](/pl/install/installing-ha-paneld/).
+<a id="4-finish-the-setup-wizard"></a>
 
-## 4. Dokończ w kreatorze na panelu
+## 4. Dokończ konfigurację w kreatorze
 
-Jeśli panel nadal wymaga konfiguracji, dokończ ją na jego ekranie lub otwórz jego stronę konfiguracji w przeglądarce w tej samej sieci co panel. Po instalacji sieciowej Home Assistant wyświetla link do konfiguracji i zazwyczaj przechodzi dalej, gdy panel zgłosi jej zakończenie. Jeśli Home Assistant poprosi o ponowne sprawdzenie, po zakończeniu konfiguracji wybierz w nim **Zatwierdź**. Po instalacji przez USB postępuj zgodnie z instrukcjami konfiguracji wyświetlanymi w oknie instalatora.
+Po instalacji przez sieć dokończ konfigurację na panelu lub otwórz link do konfiguracji podany przez Home Assistant. Otwórz go w przeglądarce na urządzeniu w tej samej sieci co panel. Jeśli Home Assistant poprosi o ponowne sprawdzenie, dokończ konfigurację, a następnie wybierz w nim **Zatwierdź**.
 
-Kreator prosi o nazwę panelu, loguje go do Home Assistant i pyta, który pulpit nawigacyjny wyświetlać oraz w którym obszarze znajduje się panel. Panel łączy się jako konto Home Assistant, którym się zalogujesz, więc jeśli twoja przeglądarka jest zalogowana jako ty, panel może połączyć się jako ty; aby panel korzystał z własnego konta, zaloguj się zamiast tego na to konto. Przy włączonym filtrowaniu encji panel ładuje tylko encje używane przez ten pulpit, dzięki czemu działa szybko. Zobacz [Podłączanie panelu](/pl/home-assistant/connect-a-panel/).
+Po instalacji przez USB postępuj zgodnie z instrukcjami w oknie instalatora.
 
-Konfiguracja może się zakończyć nawet wtedy, gdy silnik przeglądarki panelu jest za stary, aby wyświetlić aktualny pulpit Home Assistant we wbudowanym rendererze. Kreator ostrzega, gdy wymaga to uwagi. Wykonaj instrukcje [przewodnika WebView](/pl/hardware/guides/update-the-webview/), zanim zaczniesz polegać na pulpicie; samo ukończenie konfiguracji nie potwierdza, że pulpit może się załadować.
+Panel łączy się z Home Assistant przy użyciu konta, na które się zalogujesz. Jeśli w przeglądarce jesteś zalogowany na swoje konto, panel również może użyć tego konta. Aby panel korzystał z własnego konta, zaloguj się na konto panelu.
 
 <div class="pa-steps pa-steps--panel" role="region" aria-label="Kreator konfiguracji panelu – krok po kroku" tabindex="0">
 <figure>
@@ -104,8 +119,8 @@ Konfiguracja może się zakończyć nawet wtedy, gdy silnik przeglądarki panelu
 </figure>
 <figure>
 <figcaption><span>2</span> Zaloguj się do Home Assistant</figcaption>
-<img class="light:sl-hidden" src="/screenshots/panel-setup-sign-in-dark.png" width="524" height="688" alt="Kreator proponuje zalogowanie z tej przeglądarki lub na panelu, przy użyciu konta Home Assistant, z którym panel ma się łączyć">
-<img class="dark:sl-hidden" src="/screenshots/panel-setup-sign-in-light.png" width="524" height="688" alt="Kreator proponuje zalogowanie z tej przeglądarki lub na panelu, przy użyciu konta Home Assistant, z którym panel ma się łączyć">
+<img class="light:sl-hidden" src="/screenshots/panel-setup-sign-in-dark.png" width="524" height="688" alt="Kreator umożliwia zalogowanie się w tej przeglądarce lub na panelu na konto Home Assistant, z którego ma korzystać panel">
+<img class="dark:sl-hidden" src="/screenshots/panel-setup-sign-in-light.png" width="524" height="688" alt="Kreator umożliwia zalogowanie się w tej przeglądarce lub na panelu na konto Home Assistant, z którego ma korzystać panel">
 </figure>
 <figure>
 <figcaption><span>3</span> Wybierz pulpit nawigacyjny i obszar</figcaption>
@@ -118,23 +133,10 @@ Konfiguracja może się zakończyć nawet wtedy, gdy silnik przeglądarki panelu
 <img class="dark:sl-hidden" src="/screenshots/panel-setup-filter-light.png" width="524" height="636" alt="Kreator zaleca filtr encji dla tego panelu i pokazuje liczbę encji w Home Assistant">
 </figure>
 <figure>
-<figcaption><span>5</span> Już prawie gotowe</figcaption>
-<img class="light:sl-hidden" src="/screenshots/panel-setup-almost-there-dark.png" width="524" height="339" alt="Kreator czeka, aż panel zbuduje przefiltrowany zestaw encji i załaduje pulpit nawigacyjny">
-<img class="dark:sl-hidden" src="/screenshots/panel-setup-almost-there-light.png" width="524" height="339" alt="Kreator czeka, aż panel zbuduje przefiltrowany zestaw encji i załaduje pulpit nawigacyjny">
-</figure>
-<figure>
-<figcaption><span>6</span> Wszystko gotowe</figcaption>
+<figcaption><span>5</span> Wszystko gotowe</figcaption>
 <img class="light:sl-hidden" src="/screenshots/panel-setup-done-dark.png" width="524" height="526" alt="Kreator potwierdza, że panel jest skonfigurowany, i pokazuje pulpit nawigacyjny">
 <img class="dark:sl-hidden" src="/screenshots/panel-setup-done-light.png" width="524" height="526" alt="Kreator potwierdza, że panel jest skonfigurowany, i pokazuje pulpit nawigacyjny">
 </figure>
 </div>
 
-## Czego potrzebujesz
-
-- Home Assistant w wersji 2026.8.3 lub nowszej. Użyj wbudowanego Marketplace w wersji 2026.11 lub nowszej albo HACS w obsługiwanych starszych wersjach.
-- Panel ścienny z procesorem ARM, Androidem 8.0 lub nowszym i dostępem do debugowania. [Poradnik wyboru panelu](/pl/install/supported-panels/) zawiera wymagania dotyczące oprogramowania sprzętowego i dostępne wyniki dla każdego modelu.
-- Przy opcji USB przeglądarka oparta na Chromium, np. Chrome lub Edge.
-
-## Gdzie znajdziesz szczegóły
-
-Strony w sekcji **Utrzymanie działania** szczegółowo opisują każdą funkcję aplikacji panelu. Sekcja referencyjna dokumentuje [API](/pl/reference/api/), [profile sprzętowe](/pl/reference/profiles/) i [model bezpieczeństwa](/pl/reference/security/), a [strony o sprzęcie](/pl/hardware/) opisują każdy obsługiwany panel.
+Jeśli kreator wyświetli ostrzeżenie dotyczące silnika przeglądarki panelu, postępuj zgodnie z instrukcjami w [przewodniku WebView](/pl/hardware/guides/update-the-webview/). Konfiguracja może się zakończyć nawet wtedy, gdy silnik jest za stary, aby wyświetlić twój pulpit nawigacyjny.

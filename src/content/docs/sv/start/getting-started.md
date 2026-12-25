@@ -1,68 +1,84 @@
 ---
 title: Kom igång
-description: Från en tom Android-panel till din kontrollpanel på väggen på några minuter. Home Assistant guidar dig genom varje steg.
+description: Från en tom Android-panel på väggen till din kontrollpanel i Home Assistant på några minuter. Home Assistant guidar dig genom varje steg.
+sourceCommit: ddc350b75d2afec0254271654c0983d1ed5056ff
 ---
 
-Om du har konfigurerat en väggpanel eller kiosk förut känner du säkert igen arbetet. Du installerade appar manuellt, letade efter en webbläsarmotor som kunde visa en kontrollpanel, försökte gissa vilka inställningar som behövdes och hoppades att allt skulle fungera efter nästa omstart. Med Panel Assistant går det lättare. Du kan vara klar på några minuter även om panelen redan sitter på väggen, utan att behöva resa dig. Okej, kanske en gång ;-)
+Du behöver Home Assistant 2026.8.3 eller senare och en väggpanel med ARM-processor, Android 8.0 eller senare och åtkomst till felsökning. Kontrollera först din modell i [panelguiden](/sv/install/supported-panels/).
 
-Den första timmen med en panel är den svåraste. Panel Assistant sköter det jobbet åt dig i Home Assistant. Om panelen redan finns på nätverket anger du dess adress i integrationen, så sköter den resten. Om panelen fortfarande ligger i kartongen ansluter du den till den bärbara datorn med en USB-kabel och installerar direkt i webbläsaren innan panelen hamnar på väggen. Om panelen ber dig godkänna felsökning, godkänn det på panelens skärm och låt installationen slutföras.
+<a id="1-install-the-integration"></a>
 
 ## 1. Installera integrationen
 
-I Home Assistant **2026.11 eller senare** installerar du Panel Assistant från **Inställningar**, **Marketplace**. I de äldre versioner som stöds, **2026.8.3 till och med 2026.10**, installerar du via HACS och startar sedan om Home Assistant. Marketplace kan låta dig börja konfigurera direkt. Om du uppmanas att starta om gör du det först. Det här är det enda du behöver installera för hand. Se [Installera integrationen](/sv/home-assistant/custom-integration/) för båda sätten och för uppdateringar.
+- **2026.11 eller senare:** öppna **Inställningar**, välj **Marknadsplats** och installera Panel Assistant. Starta om när du uppmanas till det.
+- **2026.8.3 till och med 2026.10:** [installera via HACS](/sv/home-assistant/custom-integration/) och starta sedan om Home Assistant.
 
-## 2. Aktivera felsökning på panelen
+<a id="2-switch-on-debugging"></a>
 
-Öppna utvecklaralternativen på panelen. På de flesta paneler öppnar du **Inställningar** (Settings), sedan **Om** (About), och trycker sju gånger på **Versionsnummer** (Build number). Aktivera sedan **USB-felsökning** om du ska ansluta panelen med kabel eller **ADB via nätverket på TCP-port 5555** om du ska installera via nätverket. Alla paneler har inte ett reglage för ADB via nätverket. På [hårdvarusidorna](/sv/hardware/) finns kända vägar och information om när den första åtkomsten är obekräftad. Om nätverksåtkomst saknas kan du använda USB när USB-felsökning och en USB-port med dataöverföring har bekräftats för din modell. Läs mer i [Förbered panelen](/sv/install/prepare-a-panel/).
+## 2. Aktivera felsökning
+
+1. På de flesta paneler öppnar du **Inställningar**, sedan **Om** och trycker sju gånger på **Versionsnummer**.
+2. Öppna **Utvecklaralternativ** i **Inställningar**.
+3. För USB aktiverar du **USB-felsökning**. För installation via nätverket aktiverar du i stället **ADB via nätverket på TCP-port 5555**.
+4. På en ny Sonoff NSPanel Pro öppnar du den inbyggda eWeLink-appen på panelen minst en gång före installationen.
+
+Alla paneler har inte ett reglage för ADB via nätverket. Se modellens [hårdvarusida](/sv/hardware/) för andra sätt att aktivera ADB. Om nätverksåtkomst saknas använder du USB när du har kontrollerat att din modell har stöd för USB-felsökning och en USB-port för dataöverföring. Se [Förbered panelen](/sv/install/prepare-a-panel/).
+
+<a id="3-add-the-panel"></a>
 
 ## 3. Lägg till panelen
 
-Öppna **Inställningar** i Home Assistant, välj **Enheter och tjänster** och sedan **Lägg till integration**. Välj **Panel Assistant** och välj sedan hur panelen är ansluten.
+Öppna **Inställningar** i Home Assistant, välj **Enheter och tjänster** och sedan **Lägg till integration**. Välj **Panel Assistant**.
 
-### Ansluten till datorn
+<a id="over-usb"></a>
 
-Du kan konfigurera en helt ny panel innan den monteras på väggen. Anslut den till datorn med en USB-kabel och installera direkt i webbläsaren. Det här kräver Chrome eller Edge. När du har valt **Installera via USB på den här datorn** (Install using USB on this computer), välj **Öppna USB-installationsprogrammet** (Open the USB installer), behåll den rekommenderade versionen och tryck på **Fortsätt** (Continue). Installationsprogrammet öppnas i ett nytt fönster. Panelen behöver fortfarande wifi för att slutföra konfigureringen. Anslut den till nätverket i panelens egen inställningsapp före eller efter installationen.
+### Via USB
+
+Du kan konfigurera en ny panel innan den monteras på väggen. Om panelen är fast ansluten till elnätet ska du slå av säkringen innan du tar ner panelen från väggen. Låt säkringen vara avstängd så länge panelen är ansluten till en dator.
+
+Använd en dator med Chrome, Edge eller en annan Chromium-baserad webbläsare och en USB-kabel för dataöverföring. På en Sonoff NSPanel Pro 120P kan USB-anslutningen radera panelens appar och inställningar, så [prova via nätverket först](/sv/hardware/panels/sonoff/#gaining-adb-and-root-access).
+
+Anslut panelen till wifi i appen Inställningar på panelen före eller efter installationen. Se [Installera via USB](/sv/install/install-over-usb/) om du behöver hjälp.
+
+Välj **Installera via USB på den här datorn** och sedan **Öppna USB-installationsprogrammet**. Behåll den rekommenderade versionen och tryck på **Fortsätt**.
 
 <div class="pa-steps" role="region" aria-label="Installation via USB steg för steg" tabindex="0">
 <figure>
-<figcaption><span>1</span> Välj Installera via USB på den här datorn (Install using USB on this computer)</figcaption>
+<figcaption><span>1</span> Välj Installera via USB</figcaption>
 <img class="light:sl-hidden" src="/screenshots/ha-menu-dark.png" width="580" height="330" alt="Konfigurera en panel i Home Assistant med alternativen Lägg till en panel i nätverket och Installera via USB på den här datorn">
 <img class="dark:sl-hidden" src="/screenshots/ha-menu-light.png" width="580" height="330" alt="Konfigurera en panel i Home Assistant med alternativen Lägg till en panel i nätverket och Installera via USB på den här datorn">
 </figure>
 <figure>
-<figcaption><span>2</span> Anslut panelen, klicka på Hitta min panel (Find my panel) och välj panelen i webbläsarens lista</figcaption>
+<figcaption><span>2</span> Anslut panelen, klicka på Hitta min panel och välj panelen i webbläsarens lista</figcaption>
 <img class="light:sl-hidden" src="/screenshots/usb-connect-dark.png" width="520" height="375" alt="USB-installationsprogrammet ber dig ansluta panelen och klicka på Hitta min panel">
 <img class="dark:sl-hidden" src="/screenshots/usb-connect-light.png" width="520" height="375" alt="USB-installationsprogrammet ber dig ansluta panelen och klicka på Hitta min panel">
 </figure>
 <figure>
 <figcaption><span>3</span> Tillåt felsökning på panelen om du får frågan</figcaption>
-<img class="light:sl-hidden" src="/screenshots/usb-allow-dark.png" width="520" height="263" alt="USB-installationsprogrammet väntar på att du trycker på Allow på panelens skärm">
-<img class="dark:sl-hidden" src="/screenshots/usb-allow-light.png" width="520" height="263" alt="USB-installationsprogrammet väntar på att du trycker på Allow på panelens skärm">
+<img class="light:sl-hidden" src="/screenshots/usb-allow-dark.png" width="520" height="263" alt="USB-installationsprogrammet väntar på att du trycker på Tillåt på panelens skärm">
+<img class="dark:sl-hidden" src="/screenshots/usb-allow-light.png" width="520" height="263" alt="USB-installationsprogrammet väntar på att du trycker på Tillåt på panelens skärm">
 </figure>
 <figure>
-<figcaption><span>4</span> Klicka på Installera (Install)</figcaption>
-<img class="light:sl-hidden" src="/screenshots/usb-confirm-dark.png" width="520" height="323" alt="USB-installationsprogrammet är redo och visar en enda knapp för att installera">
-<img class="dark:sl-hidden" src="/screenshots/usb-confirm-light.png" width="520" height="323" alt="USB-installationsprogrammet är redo och visar en enda knapp för att installera">
+<figcaption><span>4</span> Klicka på Installera</figcaption>
+<img class="light:sl-hidden" src="/screenshots/usb-confirm-dark.png" width="520" height="323" alt="USB-installationsprogrammet är redo och visar en enda knapp med texten Installera">
+<img class="dark:sl-hidden" src="/screenshots/usb-confirm-light.png" width="520" height="323" alt="USB-installationsprogrammet är redo och visar en enda knapp med texten Installera">
 </figure>
 <figure>
-<figcaption><span>5</span> Följ installationen</figcaption>
-<img class="light:sl-hidden" src="/screenshots/usb-progress-dark.png" width="520" height="309" alt="Förloppsindikatorn i USB-installationsprogrammet medan appen installeras">
-<img class="dark:sl-hidden" src="/screenshots/usb-progress-light.png" width="520" height="309" alt="Förloppsindikatorn i USB-installationsprogrammet medan appen installeras">
-</figure>
-<figure>
-<figcaption><span>6</span> Klart</figcaption>
+<figcaption><span>5</span> Klart</figcaption>
 <img class="light:sl-hidden" src="/screenshots/usb-done-dark.png" width="520" height="308" alt="USB-installationsprogrammet bekräftar installationen och öppnar panelens konfiguration">
 <img class="dark:sl-hidden" src="/screenshots/usb-done-light.png" width="520" height="308" alt="USB-installationsprogrammet bekräftar installationen och öppnar panelens konfiguration">
 </figure>
 </div>
 
+<a id="on-your-network"></a>
+
 ### I nätverket
 
-Om panelen redan sitter på väggen behöver Home Assistant bara panelens adress.
+Använd det här alternativet om panelen redan sitter på väggen. Anslut den till ditt nätverk i appen Inställningar på panelen. Leta efter panelens adress där om den visas, eller i routerns lista över anslutna enheter.
 
 <div class="pa-steps" role="region" aria-label="Lägg till en panel i nätverket steg för steg" tabindex="0">
 <figure>
-<figcaption><span>1</span> Välj Lägg till en panel i nätverket (Add a panel on your network)</figcaption>
+<figcaption><span>1</span> Välj Lägg till en panel i nätverket</figcaption>
 <img class="light:sl-hidden" src="/screenshots/ha-menu-dark.png" width="580" height="330" alt="Konfigurera en panel i Home Assistant med alternativen Lägg till en panel i nätverket och Installera via USB på den här datorn">
 <img class="dark:sl-hidden" src="/screenshots/ha-menu-light.png" width="580" height="330" alt="Konfigurera en panel i Home Assistant med alternativen Lägg till en panel i nätverket och Installera via USB på den här datorn">
 </figure>
@@ -72,34 +88,34 @@ Om panelen redan sitter på väggen behöver Home Assistant bara panelens adress
 <img class="dark:sl-hidden" src="/screenshots/ha-address-light.png" width="580" height="377" alt="Steget Lägg till en panel med panelens IP-adress ifylld">
 </figure>
 <figure>
-<figcaption><span>3</span> Välj en version om det finns flera att välja på</figcaption>
+<figcaption><span>3</span> Välj en version om du får frågan</figcaption>
 <img class="light:sl-hidden" src="/screenshots/ha-version-dark.png" width="580" height="304" alt="Steget Välj en version med den rekommenderade utgåvan högst upp i listan">
 <img class="dark:sl-hidden" src="/screenshots/ha-version-light.png" width="580" height="304" alt="Steget Välj en version med den rekommenderade utgåvan högst upp i listan">
 </figure>
 <figure>
-<figcaption><span>4</span> Tillåt felsökning på panelen om du får frågan</figcaption>
-<img class="light:sl-hidden" src="/screenshots/ha-authorize-dark.png" width="580" height="354" alt="Home Assistant väntar på att du markerar Always allow from this computer och trycker på Allow på panelen. Sedan fortsätter det automatiskt.">
-<img class="dark:sl-hidden" src="/screenshots/ha-authorize-light.png" width="580" height="354" alt="Home Assistant väntar på att du markerar Always allow from this computer och trycker på Allow på panelen. Sedan fortsätter det automatiskt.">
+<figcaption><span>4</span> Tillåt felsökning om du får frågan</figcaption>
+<img class="light:sl-hidden" src="/screenshots/ha-authorize-dark.png" width="580" height="354" alt="Home Assistant väntar på att du markerar Tillåt alltid från den här datorn och trycker på Tillåt på panelen. Sedan fortsätter Home Assistant automatiskt.">
+<img class="dark:sl-hidden" src="/screenshots/ha-authorize-light.png" width="580" height="354" alt="Home Assistant väntar på att du markerar Tillåt alltid från den här datorn och trycker på Tillåt på panelen. Sedan fortsätter Home Assistant automatiskt.">
 </figure>
 </div>
 
-Om panelen frågar om felsökning ska tillåtas, markera **Always allow from this computer** och tryck på **Allow** på panelen. Home Assistant fortsätter automatiskt. Bekräfta sedan installationen.
+Om panelen frågar om felsökning ska tillåtas, markera **Tillåt alltid från den här datorn** och tryck på **Tillåt**. Bekräfta sedan installationen.
 
-Båda installationsprogrammen kontrollerar vad som redan finns på panelen. Vid en ny installation installerar programmet den valda versionen, startar appen och kontrollerar att den svarar. Installationsprogrammet för nätverksinstallation kan ansluta en panel som redan kör appen utan att installera om den. När appen känner igen modellen kan den läsa in en matchande hårdvaruprofil. Se [Lägg till en panel](/sv/install/installing-ha-paneld/).
+<a id="4-finish-the-setup-wizard"></a>
 
 ## 4. Slutför konfigureringen i panelens guide
 
-Om panelen fortfarande behöver konfigureras slutför du konfigurationen på panelens skärm eller öppnar konfigurationssidan i en webbläsare på samma nätverk som panelen. Efter en nätverksinstallation visar Home Assistant en länk till konfigurationen och fortsätter vanligtvis när panelen rapporterar att den är klar. Om Home Assistant ber dig göra en ny kontroll väljer du **Bekräfta** där när du är klar. Efter en USB-installation följer du konfigurationsanvisningarna i installationsfönstret.
+Efter en nätverksinstallation slutför du konfigureringen på panelen eller öppnar konfigurationslänken som Home Assistant visar. Öppna länken i en webbläsare på samma nätverk som panelen. Om Home Assistant ber dig göra en ny kontroll slutför du konfigureringen och väljer sedan **Skicka** i Home Assistant.
 
-Guiden ber dig namnge panelen, logga in panelen i Home Assistant och välja vilken kontrollpanel som ska visas och i vilket område panelen finns. Panelen använder det Home Assistant-konto du loggar in med. Om webbläsaren är inloggad med ditt konto kan panelen därför ansluta med det kontot. Vill du ha ett eget konto för panelen loggar du in med det i stället. Med entitetsfiltret aktiverat läser panelen bara in de entiteter kontrollpanelen använder. Det gör den snabb. Se [Anslut en panel](/sv/home-assistant/connect-a-panel/).
+Efter en USB-installation följer du anvisningarna i installationsfönstret.
 
-Konfigureringen kan slutföras även om panelens webbläsarmotor är för gammal för att visa en aktuell kontrollpanel i Home Assistant med den inbyggda visningen. Guiden varnar när det behöver åtgärdas. Följ [WebView-guiden](/sv/hardware/guides/update-the-webview/) innan du förlitar dig på kontrollpanelen. Att konfigureringen är klar är ingen bekräftelse på att kontrollpanelen kan läsas in.
+Panelen ansluter med det Home Assistant-konto du loggar in med. Om webbläsaren är inloggad med ditt konto kan panelen därför ansluta med det kontot. Vill du ha ett eget konto för panelen loggar du in med det i stället.
 
 <div class="pa-steps pa-steps--panel" role="region" aria-label="Panelens konfigurationsguide steg för steg" tabindex="0">
 <figure>
 <figcaption><span>1</span> Ge panelen ett namn</figcaption>
-<img class="light:sl-hidden" src="/screenshots/panel-setup-name-dark.png" width="524" height="702" alt="Steget Ge panelen ett namn, med fälten Panel ID och Friendly Name samt exempel på entitets-ID:n">
-<img class="dark:sl-hidden" src="/screenshots/panel-setup-name-light.png" width="524" height="702" alt="Steget Ge panelen ett namn, med fälten Panel ID och Friendly Name samt exempel på entitets-ID:n">
+<img class="light:sl-hidden" src="/screenshots/panel-setup-name-dark.png" width="524" height="702" alt="Steget Ge panelen ett namn, med fälten Panel-ID och Visningsnamn samt exempel på entitets-ID:n">
+<img class="dark:sl-hidden" src="/screenshots/panel-setup-name-light.png" width="524" height="702" alt="Steget Ge panelen ett namn, med fälten Panel-ID och Visningsnamn samt exempel på entitets-ID:n">
 </figure>
 <figure>
 <figcaption><span>2</span> Logga in i Home Assistant</figcaption>
@@ -117,23 +133,10 @@ Konfigureringen kan slutföras även om panelens webbläsarmotor är för gammal
 <img class="dark:sl-hidden" src="/screenshots/panel-setup-filter-light.png" width="524" height="636" alt="Guiden rekommenderar entitetsfiltret för den här panelen och visar antalet entiteter i Home Assistant">
 </figure>
 <figure>
-<figcaption><span>5</span> Snart klart</figcaption>
-<img class="light:sl-hidden" src="/screenshots/panel-setup-almost-there-dark.png" width="524" height="339" alt="Guiden väntar medan panelen tar fram sin filtrerade lista över entiteter och läser in kontrollpanelen">
-<img class="dark:sl-hidden" src="/screenshots/panel-setup-almost-there-light.png" width="524" height="339" alt="Guiden väntar medan panelen tar fram sin filtrerade lista över entiteter och läser in kontrollpanelen">
-</figure>
-<figure>
-<figcaption><span>6</span> Klart</figcaption>
+<figcaption><span>5</span> Klart</figcaption>
 <img class="light:sl-hidden" src="/screenshots/panel-setup-done-dark.png" width="524" height="526" alt="Guiden bekräftar att panelen har konfigurerats och visar kontrollpanelen">
 <img class="dark:sl-hidden" src="/screenshots/panel-setup-done-light.png" width="524" height="526" alt="Guiden bekräftar att panelen har konfigurerats och visar kontrollpanelen">
 </figure>
 </div>
 
-## Det här behöver du
-
-- Home Assistant 2026.8.3 eller senare. Använd inbyggda Marketplace i 2026.11 eller senare, eller HACS i äldre versioner som stöds.
-- En väggpanel med ARM-processor, Android 8.0 eller senare och åtkomst till felsökning. I [panelguiden](/sv/install/supported-panels/) står det vilka firmwarekrav som gäller för varje modell och vad som har kunnat bekräftas.
-- För installation via USB behöver du en Chromium-baserad webbläsare som Chrome eller Edge.
-
-## Här finns fler detaljer
-
-På sidorna under **Drift och underhåll** kan du läsa mer om varje funktion i panelappen. I referensavsnittet finns dokumentation om [API:et](/sv/reference/api/), [hårdvaruprofilerna](/sv/reference/profiles/) och [säkerhetsmodellen](/sv/reference/security/). På [hårdvarusidorna](/sv/hardware/) beskrivs varje panel som stöds.
+Om guiden varnar för panelens webbläsarmotor följer du [WebView-guiden](/sv/hardware/guides/update-the-webview/). Konfigureringen kan slutföras även om webbläsarmotorn är för gammal för att visa din kontrollpanel.

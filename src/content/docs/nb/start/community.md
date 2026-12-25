@@ -1,16 +1,24 @@
 ---
 title: Fellesskap
 description: Her kan du stille spørsmål, melde fra om problemer og snakke om Panel Assistant.
+sourceCommit: ddc350b75d2afec0254271654c0983d1ed5056ff
 ---
 
-## Kommentarer på disse sidene
+<a id="problems"></a>
 
-Nederst på dokumentasjonssidene finner du et kommentarfelt. Hvis kommentarene er skjult og det vises en knapp i delen **Kommentarer**, bruker du den til å laste dem inn først. Med en GitHub-konto kan du kommentere og svare direkte der. Hvis du ikke har konto, åpner du **Kommenter uten en GitHub-konto** under kommentarene og sender inn kommentaren via skjemaet. I begge tilfeller havner kommentaren i samme tråd. Slik blir en rettelse eller et tips knyttet til siden det gjelder.
+## Problemer
 
-## Problemer og feil
-
-Meld fra om problemer med Panel Assistant i [sakssystemet](https://panel-assistant.io/go/issues).
+[Meld fra om et problem med Panel Assistant](https://panel-assistant.io/go/issues). Du trenger en GitHub-konto for å gjøre dette. Hvis du ikke har en, kan du spørre på [Discord](https://panel-assistant.io/go/discord).
 
 ## Chat
 
-Bli med på [Discord-serveren](https://panel-assistant.io/go/discord) hvis du har et kjapt spørsmål eller vil slå av en prat. Har du et lengre spørsmål eller en idé, kan du starte en tråd i [GitHub Discussions](https://github.com/panel-assistant/ha-integration/discussions).
+- Kjapt spørsmål: Bli med på [Discord-serveren](https://panel-assistant.io/go/discord).
+- Lengre spørsmål eller en idé: Start en tråd i [GitHub Discussions](https://github.com/panel-assistant/ha-integration/discussions).
+
+<a id="comments-on-these-pages"></a>
+
+## Kommentarer på disse sidene
+
+Vil du rette noe på en side eller legge til et tips, kan du kommentere nederst på siden. Hvis kommentarene er skjult, trykker du på knappen under **Kommentarer** for å laste dem inn.
+
+Med en GitHub-konto kan du kommentere og svare direkte på siden. Hvis du ikke har en, åpner du **Kommenter uten en GitHub-konto** under kommentarene og sender inn kommentaren via skjemaet.

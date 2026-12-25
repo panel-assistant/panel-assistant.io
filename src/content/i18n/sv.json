@@ -226,5 +226,11 @@
   "floor.ios": "iPhone, iPad i mobilläge",
   "sidebar.choose_install": "Välj och installera",
   "sidebar.which_panel_to_buy": "Vilken panel ska jag köpa?",
-  "sidebar.is_my_panel_supported": "Stöds min panel?"
+  "sidebar.is_my_panel_supported": "Stöds min panel?",
+  "hero.stage.pause": "Pausa animationen",
+  "hero.stage.play": "Spela upp animationen",
+  "hero.stage.a": "Sex korta scener: snabba kontrollpaneler, en röstassistent, aviseringar, en skärm som dimmas och går i viloläge, uppdateringar från Home Assistant samt säkerhetskopior, entiteter och loggar.",
+  "hero.stage.b": "En panel hittas i nätverket eller installeras via USB från webbläsaren. Sedan slutför en installationsguide konfigurationen.",
+  "hero.stage.c": "En väggpanel och Home Assistant-fönstret som styr den är i synk: panelen läggs till från Home Assistant, reagerar på beröring, går i viloläge, vaknar och svarar på en röstförfrågan.",
+  "hero.stage.d": "Fem olika väggpaneler visar samma kontrollpanel i Home Assistant. De tänds, dimmas och vaknar samtidigt."
 }

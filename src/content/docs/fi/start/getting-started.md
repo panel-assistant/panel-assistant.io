@@ -1,139 +1,142 @@
 ---
 title: Aloitusopas
-description: Tyhjästä Android-seinäpaneelista Home Assistant -kojelaudaksi muutamassa minuutissa. Home Assistant opastaa jokaisessa vaiheessa.
+description: Saat Home Assistant -kojelaudan tyhjälle Android-seinäpaneelille muutamassa minuutissa. Home Assistant opastaa jokaisessa vaiheessa.
+sourceCommit: ddc350b75d2afec0254271654c0983d1ed5056ff
 ---
 
-Jos olet ottanut käyttöön seinäpaneelin tai kioskilaitteen aiemmin, muistat ehkä, miten se sujui. Sovelluksia piti asentaa sovelluskaupan ohi, sopivaa selainmoottoria etsiä ja asetuksia arvailla. Seuraavasta uudelleenkäynnistyksestä ei voinut olla varma. Panel Assistantin käyttöönotto voi yllättää iloisesti. Valmista voi tulla muutamassa minuutissa, eikä seinällä olevan paneelin takia tarvitse nousta tuolista. No, ehkä kerran ;-)
+Tarvitset Home Assistantin version 2026.8.3 tai uudemman sekä ARM-seinäpaneelin, jossa on Android 8.0 tai uudempi ja mahdollisuus virheenkorjaukseen. Tarkista ensin mallisi tiedot [paneelioppaasta](/fi/install/supported-panels/).
 
-<span lang="en">The hard part of any panel is the first hour. Panel Assistant does that hour for you, from inside Home Assistant. If the panel is already on your network, give the integration its address and it does the rest. If it is still in the box, plug it into your laptop with a USB cable and install straight from your browser, before it ever goes on the wall. If the panel asks you to authorise debugging, accept the prompt on its screen, then watch the installation through.</span>
+<a id="1-install-the-integration"></a>
 
 ## 1. Asenna integraatio
 
-Asenna Panel Assistant Home Assistantin **versiossa 2026.11 tai uudemmassa** valitsemalla **Asetukset** ja sitten **Markkinapaikka** (Marketplace). Vanhemmissa tuetuissa versioissa **2026.8.3–2026.10** tee asennus HACSissa ja käynnistä Home Assistant uudelleen. Markkinapaikka voi tarjota käyttöönottoa heti. Jos se pyytää käynnistämään Home Assistantin uudelleen, tee se ensin. Tämä on ainoa käsin tehtävä asennus. Oppaassa [Asenna integraatio](/fi/home-assistant/custom-integration/) käsitellään molemmat asennustavat ja päivitykset.
+- **2026.11 tai uudempi:** avaa **Asetukset** ja sitten **Markkinapaikka** ja asenna Panel Assistant. Käynnistä Home Assistant uudelleen, jos sitä pyydetään.
+- **2026.8.3–2026.10:** [asenna integraatio HACSin kautta](/fi/home-assistant/custom-integration/) ja käynnistä sitten Home Assistant uudelleen.
 
-## 2. Ota virheenkorjaus käyttöön paneelissa
+<a id="2-switch-on-debugging"></a>
 
-Avaa paneelin kehittäjäasetukset. Useimmissa paneeleissa avataan **Asetukset** (Settings) ja **Tietoja** (About) ja napautetaan **Koontiversio**-kohtaa (Build number) seitsemän kertaa. Ota sitten käyttöön **USB-virheenkorjaus** (USB debugging) kaapeliasennusta varten tai **ADB verkossa TCP-portissa 5555** verkkoasennusta varten. Kaikissa paneeleissa ei ole asetusta ADB:n verkkokäyttöön. [Laitesivuilla](/fi/hardware/) luetellaan tunnetut tavat ja kerrotaan, jos ensimmäistä yhteyden muodostamista ei ole varmistettu. Jos verkkoyhteys ei onnistu, käytä USB:tä, kun mallisi USB-virheenkorjaus ja tiedonsiirtoa tukeva USB-portti on varmistettu. Katso tarkemmat ohjeet sivulta [Valmistele paneeli](/fi/install/prepare-a-panel/).
+## 2. Ota virheenkorjaus käyttöön
+
+1. Useimmissa paneeleissa voit avata **Asetukset**, valita **Tietoja** ja napauttaa kohtaa **Koontiversion numero** seitsemän kertaa.
+2. Avaa **Asetuksista** **Kehittäjäasetukset**.
+3. Ota USB-asennusta varten käyttöön **USB-virheenkorjaus**. Ota verkkoasennusta varten sen sijaan käyttöön **ADB verkossa TCP-portissa 5555**.
+4. Jos sinulla on uusi Sonoff NSPanel Pro, avaa paneelin sisäänrakennettu eWeLink-sovellus vähintään kerran ennen asennusta.
+
+Kaikissa paneeleissa ei ole asetusta ADB:n verkkokäyttöön. Tarkista mallisi [laitesivulta](/fi/hardware/), miten voit ottaa sen käyttöön muulla tavalla. Jos verkkoyhteyttä ei ole käytettävissä, käytä USB:tä vasta, kun olet varmistanut, että mallisi tukee USB-virheenkorjausta ja siinä on tiedonsiirtoon sopiva USB-portti. Katso [Valmistele paneeli](/fi/install/prepare-a-panel/).
+
+<a id="3-add-the-panel"></a>
 
 ## 3. Lisää paneeli
 
-Avaa Home Assistantissa **Asetukset**, **Laitteet ja palvelut** (Devices and services) ja **Lisää integraatio** (Add integration). Valitse **Panel Assistant**. Valitse sitten paneelin yhteystapa.
+Avaa Home Assistantissa **Asetukset**, **Laitteet ja palvelut** ja **Lisää integraatio**. Valitse **Panel Assistant**.
 
-### Paneeli on liitetty tietokoneeseen
+<a id="over-usb"></a>
 
-Uuden paneelin voi ottaa käyttöön ennen seinälle kiinnittämistä. Liitä paneeli tietokoneeseen USB-kaapelilla ja tee asennus suoraan selaimessa. Tarvitset Chromen tai Edgen. Valitse **Asenna USB-yhteydellä tällä tietokoneella** (Install using USB on this computer) ja **Avaa USB-asennusohjelma** (Open the USB installer). Säilytä suositeltu versio ja paina **Jatka** (Continue). Asennusohjelma avautuu uuteen ikkunaan. Paneeli tarvitsee Wi-Fi-yhteyden käyttöönoton viimeistelyyn. Liitä paneeli verkkoon sen omasta Asetukset-sovelluksesta ennen asennusta tai sen jälkeen.
+### USB-yhteydellä
+
+Uuden paneelin voi ottaa käyttöön ennen seinälle kiinnittämistä. Jos paneeli on kytketty kiinteästi sähköverkkoon, katkaise virta johdonsuojakatkaisimesta ennen kuin irrotat paneelin seinästä. Pidä virta katkaistuna niin kauan kuin paneeli on liitettynä tietokoneeseen.
+
+Tarvitset tietokoneen, jossa on Chrome, Edge tai muu Chromium-pohjainen selain, sekä tiedonsiirtoon sopivan USB-kaapelin. Sonoff NSPanel Pro 120P -mallissa USB-asennus voi poistaa paneelin sovellukset ja asetukset, joten [kokeile ensin verkkoasennusta](/fi/hardware/panels/sonoff/#gaining-adb-and-root-access).
+
+Liitä paneeli Wi-Fi-verkkoon sen Asetukset-sovelluksessa ennen asennusta tai sen jälkeen. Katso ohjeet sivulta [Asenna USB-yhteydellä](/fi/install/install-over-usb/).
+
+Valitse **Asenna USB-yhteydellä tällä tietokoneella** ja sitten **Avaa USB-asennusohjelma**. Pidä suositeltu versio valittuna ja paina **Jatka**.
 
 <div class="pa-steps" role="region" aria-label="USB-asennus vaihe vaiheelta" tabindex="0">
 <figure>
-<figcaption><span>1</span> Valitse Asenna USB-yhteydellä (Install using USB)</figcaption>
-<img class="light:sl-hidden" src="/screenshots/ha-menu-dark.png" width="580" height="330" alt="Home Assistantin Ota paneeli käyttöön -vaihe (Set up a panel) tarjoaa vaihtoehdot Lisää verkossa oleva paneeli (Add a panel on your network) ja Asenna USB-yhteydellä tällä tietokoneella (Install using USB on this computer).">
-<img class="dark:sl-hidden" src="/screenshots/ha-menu-light.png" width="580" height="330" alt="Home Assistantin Ota paneeli käyttöön -vaihe (Set up a panel) tarjoaa vaihtoehdot Lisää verkossa oleva paneeli (Add a panel on your network) ja Asenna USB-yhteydellä tällä tietokoneella (Install using USB on this computer).">
+<figcaption><span>1</span> Valitse Asenna USB-yhteydellä</figcaption>
+<img class="light:sl-hidden" src="/screenshots/ha-menu-dark.png" width="580" height="330" alt="Home Assistantin Ota paneeli käyttöön -vaihe tarjoaa vaihtoehdot Lisää verkossa oleva paneeli ja Asenna USB-yhteydellä tällä tietokoneella.">
+<img class="dark:sl-hidden" src="/screenshots/ha-menu-light.png" width="580" height="330" alt="Home Assistantin Ota paneeli käyttöön -vaihe tarjoaa vaihtoehdot Lisää verkossa oleva paneeli ja Asenna USB-yhteydellä tällä tietokoneella.">
 </figure>
 <figure>
-<figcaption><span>2</span> Liitä paneeli, paina Etsi paneelini (Find my panel) ja valitse paneeli selaimen luettelosta.</figcaption>
-<img class="light:sl-hidden" src="/screenshots/usb-connect-dark.png" width="520" height="375" alt="USB-asennusohjelma pyytää liittämään paneelin ja painamaan Etsi paneelini (Find my panel).">
-<img class="dark:sl-hidden" src="/screenshots/usb-connect-light.png" width="520" height="375" alt="USB-asennusohjelma pyytää liittämään paneelin ja painamaan Etsi paneelini (Find my panel).">
+<figcaption><span>2</span> Liitä paneeli, paina Etsi paneelini ja valitse paneeli selaimen luettelosta.</figcaption>
+<img class="light:sl-hidden" src="/screenshots/usb-connect-dark.png" width="520" height="375" alt="USB-asennusohjelma pyytää liittämään paneelin ja painamaan Etsi paneelini.">
+<img class="dark:sl-hidden" src="/screenshots/usb-connect-light.png" width="520" height="375" alt="USB-asennusohjelma pyytää liittämään paneelin ja painamaan Etsi paneelini.">
 </figure>
 <figure>
 <figcaption><span>3</span> Salli virheenkorjaus paneelissa pyydettäessä.</figcaption>
-<img class="light:sl-hidden" src="/screenshots/usb-allow-dark.png" width="520" height="263" alt="USB-asennusohjelma odottaa, että napautat paneelin näytöllä Salli (Allow).">
-<img class="dark:sl-hidden" src="/screenshots/usb-allow-light.png" width="520" height="263" alt="USB-asennusohjelma odottaa, että napautat paneelin näytöllä Salli (Allow).">
+<img class="light:sl-hidden" src="/screenshots/usb-allow-dark.png" width="520" height="263" alt="USB-asennusohjelma odottaa, että napautat paneelin näytöllä Salli.">
+<img class="dark:sl-hidden" src="/screenshots/usb-allow-light.png" width="520" height="263" alt="USB-asennusohjelma odottaa, että napautat paneelin näytöllä Salli.">
 </figure>
 <figure>
-<figcaption><span>4</span> Paina Asenna (Install).</figcaption>
-<img class="light:sl-hidden" src="/screenshots/usb-confirm-dark.png" width="520" height="323" alt="USB-asennusohjelma on valmis asentamaan. Siinä näkyy yksi painike, Asenna (Install).">
-<img class="dark:sl-hidden" src="/screenshots/usb-confirm-light.png" width="520" height="323" alt="USB-asennusohjelma on valmis asentamaan. Siinä näkyy yksi painike, Asenna (Install).">
+<figcaption><span>4</span> Paina Asenna.</figcaption>
+<img class="light:sl-hidden" src="/screenshots/usb-confirm-dark.png" width="520" height="323" alt="USB-asennusohjelma on valmis asentamaan. Siinä näkyy yksi painike, Asenna.">
+<img class="dark:sl-hidden" src="/screenshots/usb-confirm-light.png" width="520" height="323" alt="USB-asennusohjelma on valmis asentamaan. Siinä näkyy yksi painike, Asenna.">
 </figure>
 <figure>
-<figcaption><span>5</span> Seuraa asennuksen etenemistä.</figcaption>
-<img class="light:sl-hidden" src="/screenshots/usb-progress-dark.png" width="520" height="309" alt="USB-asennusohjelman edistymispalkki sovelluksen asentuessa.">
-<img class="dark:sl-hidden" src="/screenshots/usb-progress-light.png" width="520" height="309" alt="USB-asennusohjelman edistymispalkki sovelluksen asentuessa.">
-</figure>
-<figure>
-<figcaption><span>6</span> Valmis</figcaption>
+<figcaption><span>5</span> Valmis</figcaption>
 <img class="light:sl-hidden" src="/screenshots/usb-done-dark.png" width="520" height="308" alt="USB-asennusohjelma vahvistaa asennuksen valmistuneen ja avaa paneelin käyttöönoton.">
 <img class="dark:sl-hidden" src="/screenshots/usb-done-light.png" width="520" height="308" alt="USB-asennusohjelma vahvistaa asennuksen valmistuneen ja avaa paneelin käyttöönoton.">
 </figure>
 </div>
 
-### Paneeli on verkossa
+<a id="on-your-network"></a>
 
-<span lang="en">If the panel is already on the wall, all Home Assistant needs is its address.</span>
+### Verkon kautta
+
+Käytä tätä tapaa, jos paneeli on jo seinällä. Liitä paneeli verkkoosi sen Asetukset-sovelluksessa. Tarkista paneelin osoite samasta paikasta, jos se näkyy siellä, tai reitittimen yhdistettyjen laitteiden luettelosta.
 
 <div class="pa-steps" role="region" aria-label="Verkossa olevan paneelin lisääminen vaihe vaiheelta" tabindex="0">
 <figure>
-<figcaption><span>1</span> Valitse Lisää verkossa oleva paneeli (Add a panel on your network).</figcaption>
-<img class="light:sl-hidden" src="/screenshots/ha-menu-dark.png" width="580" height="330" alt="Home Assistantin Ota paneeli käyttöön -vaihe (Set up a panel) tarjoaa vaihtoehdot Lisää verkossa oleva paneeli (Add a panel on your network) ja Asenna USB-yhteydellä tällä tietokoneella (Install using USB on this computer).">
-<img class="dark:sl-hidden" src="/screenshots/ha-menu-light.png" width="580" height="330" alt="Home Assistantin Ota paneeli käyttöön -vaihe (Set up a panel) tarjoaa vaihtoehdot Lisää verkossa oleva paneeli (Add a panel on your network) ja Asenna USB-yhteydellä tällä tietokoneella (Install using USB on this computer).">
+<figcaption><span>1</span> Valitse Lisää verkossa oleva paneeli.</figcaption>
+<img class="light:sl-hidden" src="/screenshots/ha-menu-dark.png" width="580" height="330" alt="Home Assistantin Ota paneeli käyttöön -vaihe tarjoaa vaihtoehdot Lisää verkossa oleva paneeli ja Asenna USB-yhteydellä tällä tietokoneella.">
+<img class="dark:sl-hidden" src="/screenshots/ha-menu-light.png" width="580" height="330" alt="Home Assistantin Ota paneeli käyttöön -vaihe tarjoaa vaihtoehdot Lisää verkossa oleva paneeli ja Asenna USB-yhteydellä tällä tietokoneella.">
 </figure>
 <figure>
 <figcaption><span>2</span> Anna paneelin osoite.</figcaption>
-<img class="light:sl-hidden" src="/screenshots/ha-address-dark.png" width="580" height="377" alt="Lisää paneeli -vaihe (Add a panel), jossa on annettu paneelin IP-osoite.">
-<img class="dark:sl-hidden" src="/screenshots/ha-address-light.png" width="580" height="377" alt="Lisää paneeli -vaihe (Add a panel), jossa on annettu paneelin IP-osoite.">
+<img class="light:sl-hidden" src="/screenshots/ha-address-dark.png" width="580" height="377" alt="Lisää paneeli -vaihe, jossa on annettu paneelin IP-osoite.">
+<img class="dark:sl-hidden" src="/screenshots/ha-address-light.png" width="580" height="377" alt="Lisää paneeli -vaihe, jossa on annettu paneelin IP-osoite.">
 </figure>
 <figure>
-<figcaption><span>3</span> Valitse versio, jos vaihtoehtoja on useita.</figcaption>
-<img class="light:sl-hidden" src="/screenshots/ha-version-dark.png" width="580" height="304" alt="Valitse versio -vaihe (Choose a version), jossa suositeltu julkaisu on luettelon ensimmäisenä.">
-<img class="dark:sl-hidden" src="/screenshots/ha-version-light.png" width="580" height="304" alt="Valitse versio -vaihe (Choose a version), jossa suositeltu julkaisu on luettelon ensimmäisenä.">
+<figcaption><span>3</span> Valitse versio pyydettäessä.</figcaption>
+<img class="light:sl-hidden" src="/screenshots/ha-version-dark.png" width="580" height="304" alt="Valitse versio -vaihe, jossa suositeltu julkaisu on luettelon ensimmäisenä.">
+<img class="dark:sl-hidden" src="/screenshots/ha-version-light.png" width="580" height="304" alt="Valitse versio -vaihe, jossa suositeltu julkaisu on luettelon ensimmäisenä.">
 </figure>
 <figure>
 <figcaption><span>4</span> Salli virheenkorjaus paneelissa, jos paneeli pyytää lupaa.</figcaption>
-<img class="light:sl-hidden" src="/screenshots/ha-authorize-dark.png" width="580" height="354" alt="Home Assistant odottaa, että valitset paneelissa Salli aina tältä tietokoneelta (Always allow from this computer) ja napautat Salli (Allow). Se jatkaa automaattisesti.">
-<img class="dark:sl-hidden" src="/screenshots/ha-authorize-light.png" width="580" height="354" alt="Home Assistant odottaa, että valitset paneelissa Salli aina tältä tietokoneelta (Always allow from this computer) ja napautat Salli (Allow). Se jatkaa automaattisesti.">
+<img class="light:sl-hidden" src="/screenshots/ha-authorize-dark.png" width="580" height="354" alt="Home Assistant odottaa, että valitset paneelissa Salli aina tältä tietokoneelta ja napautat Salli. Se jatkaa automaattisesti.">
+<img class="dark:sl-hidden" src="/screenshots/ha-authorize-light.png" width="580" height="354" alt="Home Assistant odottaa, että valitset paneelissa Salli aina tältä tietokoneelta ja napautat Salli. Se jatkaa automaattisesti.">
 </figure>
 </div>
 
-Jos paneeli pyytää lupaa virheenkorjaukseen, valitse paneelissa **Salli aina tältä tietokoneelta** (Always allow from this computer) ja napauta **Salli** (Allow). Home Assistant jatkaa automaattisesti. Vahvista sitten asennus.
+Jos paneeli pyytää lupaa virheenkorjaukseen, valitse paneelissa **Salli aina tältä tietokoneelta** ja napauta **Salli**. Vahvista sitten asennus.
 
-Kumpikin asennusohjelma tarkistaa, mitä paneelissa jo on. Uudessa asennuksessa asennusohjelma asentaa valitun julkaisun, käynnistää sovelluksen ja tarkistaa, että se vastaa. Verkkoasennusohjelma voi yhdistää paneelin, jossa sovellus on jo käynnissä, asentamatta sitä uudelleen. Kun sovellus tunnistaa mallin, se voi ladata sille sopivan laitteistoprofiilin. Katso [Lisää paneeli](/fi/install/installing-ha-paneld/).
+<a id="4-finish-the-setup-wizard"></a>
 
 ## 4. Viimeistele paneelin ohjattu käyttöönotto
 
-Jos paneeli pitää vielä ottaa käyttöön, viimeistele käyttöönotto paneelin näytöllä tai avaa paneelin käyttöönottosivu selaimessa, joka on samassa verkossa kuin paneeli. Verkkoasennuksen jälkeen Home Assistant tarjoaa käyttöönottolinkin ja jatkaa yleensä, kun paneeli ilmoittaa käyttöönoton valmistuneen. Jos Home Assistant pyytää tarkistamaan uudelleen, valitse siinä **Lähetä (Submit)** käyttöönoton valmistuttua. Noudata USB-asennuksen jälkeen asennusohjelman ikkunan käyttöönotto-ohjeita.
+Viimeistele käyttöönotto verkkoasennuksen jälkeen paneelissa tai avaa Home Assistantin tarjoama käyttöönottolinkki. Avaa linkki selaimessa, joka on samassa verkossa kuin paneeli. Jos Home Assistant pyytää tarkistamaan uudelleen, viimeistele käyttöönotto ja valitse sitten Home Assistantissa **Lähetä**.
 
-Ohjattu käyttöönotto pyytää paneelin nimeä, ohjaa paneelin kirjautumisen Home Assistantiin ja kysyy, mikä kojelauta näytetään ja missä huoneessa paneeli sijaitsee. Paneeli käyttää sitä Home Assistant -tiliä, jolla kirjaudut. Jos selaimesi on jo kirjautunut tilillesi, paneeli voi käyttää sitä. Jos haluat paneelin käyttävän omaa tiliään, kirjaudu sillä. Kun entiteettisuodatus on käytössä, paneeli lataa vain valitun kojelaudan käyttämät entiteetit. Se pitää paneelin nopeana. Katso [Yhdistä paneeli](/fi/home-assistant/connect-a-panel/).
+Noudata USB-asennuksen jälkeen asennusohjelman ikkunassa näkyviä ohjeita.
 
-Käyttöönotto voi valmistua, vaikka paneelin selainmoottori olisi liian vanha näyttämään ajantasaista Home Assistant -kojelautaa sisäisellä hahmontimella. Ohjattu käyttöönotto varoittaa, jos asia vaatii huomiota. Noudata [WebView-opasta](/fi/hardware/guides/update-the-webview/) ennen kuin luotat kojelaudan toimintaan. Pelkkä käyttöönoton valmistuminen ei vahvista, että kojelauta latautuu.
+Paneeli käyttää sitä Home Assistant -tiliä, jolla kirjaudut. Jos olet kirjautunut selaimessa omalle tilillesi, paneeli voi käyttää samaa tiliä. Jos haluat paneelin käyttävän omaa tiliään, kirjaudu sillä.
 
 <div class="pa-steps pa-steps--panel" role="region" aria-label="Paneelin ohjattu käyttöönotto vaihe vaiheelta" tabindex="0">
 <figure>
 <figcaption><span>1</span> Nimeä paneeli.</figcaption>
-<img class="light:sl-hidden" src="/screenshots/panel-setup-name-dark.png" width="524" height="702" alt="Vaihe Nimeä paneeli (Name this panel), jossa näkyvät Paneelin tunniste (Panel ID) ja Näyttönimi (Friendly Name) -kentät sekä esimerkkejä entiteettitunnuksista">
-<img class="dark:sl-hidden" src="/screenshots/panel-setup-name-light.png" width="524" height="702" alt="Vaihe Nimeä paneeli (Name this panel), jossa näkyvät Paneelin tunniste (Panel ID) ja Näyttönimi (Friendly Name) -kentät sekä esimerkkejä entiteettitunnuksista">
+<img class="light:sl-hidden" src="/screenshots/panel-setup-name-dark.png" width="524" height="702" alt="Nimeä paneeli -vaihe, jossa näkyvät kentät Paneelin tunniste ja Näyttönimi sekä esimerkkejä entiteettitunnuksista.">
+<img class="dark:sl-hidden" src="/screenshots/panel-setup-name-light.png" width="524" height="702" alt="Nimeä paneeli -vaihe, jossa näkyvät kentät Paneelin tunniste ja Näyttönimi sekä esimerkkejä entiteettitunnuksista.">
 </figure>
 <figure>
-<figcaption><span>2</span> Kirjaudu Home Assistant -palveluun.</figcaption>
-<img class="light:sl-hidden" src="/screenshots/panel-setup-sign-in-dark.png" width="524" height="688" alt="Ohjattu käyttöönotto tarjoaa kirjautumisen tässä selaimessa tai paneelissa sillä Home Assistant -tilillä, jolla paneelin kuuluu yhdistyä.">
-<img class="dark:sl-hidden" src="/screenshots/panel-setup-sign-in-light.png" width="524" height="688" alt="Ohjattu käyttöönotto tarjoaa kirjautumisen tässä selaimessa tai paneelissa sillä Home Assistant -tilillä, jolla paneelin kuuluu yhdistyä.">
+<figcaption><span>2</span> Kirjaudu Home Assistantiin.</figcaption>
+<img class="light:sl-hidden" src="/screenshots/panel-setup-sign-in-dark.png" width="524" height="688" alt="Ohjattu käyttöönotto tarjoaa mahdollisuuden kirjautua tässä selaimessa tai paneelissa sillä Home Assistant -tilillä, jota paneelin on tarkoitus käyttää.">
+<img class="dark:sl-hidden" src="/screenshots/panel-setup-sign-in-light.png" width="524" height="688" alt="Ohjattu käyttöönotto tarjoaa mahdollisuuden kirjautua tässä selaimessa tai paneelissa sillä Home Assistant -tilillä, jota paneelin on tarkoitus käyttää.">
 </figure>
 <figure>
-<figcaption><span>3</span> Valitse kojelauta ja huone.</figcaption>
-<img class="light:sl-hidden" src="/screenshots/panel-setup-dashboard-dark.png" width="524" height="485" alt="Ohjattu käyttöönotto, jossa paneelille on valittu kojelauta ja Home Assistant -huone.">
-<img class="dark:sl-hidden" src="/screenshots/panel-setup-dashboard-light.png" width="524" height="485" alt="Ohjattu käyttöönotto, jossa paneelille on valittu kojelauta ja Home Assistant -huone.">
+<figcaption><span>3</span> Valitse kojelauta ja alue.</figcaption>
+<img class="light:sl-hidden" src="/screenshots/panel-setup-dashboard-dark.png" width="524" height="485" alt="Ohjattu käyttöönotto, jossa paneelille on valittu kojelauta ja Home Assistantin alue.">
+<img class="dark:sl-hidden" src="/screenshots/panel-setup-dashboard-light.png" width="524" height="485" alt="Ohjattu käyttöönotto, jossa paneelille on valittu kojelauta ja Home Assistantin alue.">
 </figure>
 <figure>
-<figcaption><span>4</span> Ota entiteettisuodatus käyttöön, jos sitä ehdotetaan.</figcaption>
+<figcaption><span>4</span> Ota entiteettisuodatus käyttöön pyydettäessä.</figcaption>
 <img class="light:sl-hidden" src="/screenshots/panel-setup-filter-dark.png" width="524" height="636" alt="Ohjattu käyttöönotto suosittelee paneelille entiteettisuodatusta ja näyttää Home Assistantin entiteettien määrän.">
 <img class="dark:sl-hidden" src="/screenshots/panel-setup-filter-light.png" width="524" height="636" alt="Ohjattu käyttöönotto suosittelee paneelille entiteettisuodatusta ja näyttää Home Assistantin entiteettien määrän.">
 </figure>
 <figure>
-<figcaption><span>5</span> Melkein valmista</figcaption>
-<img class="light:sl-hidden" src="/screenshots/panel-setup-almost-there-dark.png" width="524" height="339" alt="Ohjattu käyttöönotto odottaa, kun paneeli luo suodatetun entiteettijoukon ja lataa kojelaudan.">
-<img class="dark:sl-hidden" src="/screenshots/panel-setup-almost-there-light.png" width="524" height="339" alt="Ohjattu käyttöönotto odottaa, kun paneeli luo suodatetun entiteettijoukon ja lataa kojelaudan.">
-</figure>
-<figure>
-<figcaption><span>6</span> Kaikki valmista</figcaption>
-<img class="light:sl-hidden" src="/screenshots/panel-setup-done-dark.png" width="524" height="526" alt="Ohjattu käyttöönotto vahvistaa, että paneeli on valmis ja näyttää kojelaudan.">
-<img class="dark:sl-hidden" src="/screenshots/panel-setup-done-light.png" width="524" height="526" alt="Ohjattu käyttöönotto vahvistaa, että paneeli on valmis ja näyttää kojelaudan.">
+<figcaption><span>5</span> Kaikki valmista</figcaption>
+<img class="light:sl-hidden" src="/screenshots/panel-setup-done-dark.png" width="524" height="526" alt="Ohjattu käyttöönotto vahvistaa, että paneeli on valmis, ja näyttää kojelaudan.">
+<img class="dark:sl-hidden" src="/screenshots/panel-setup-done-light.png" width="524" height="526" alt="Ohjattu käyttöönotto vahvistaa, että paneeli on valmis, ja näyttää kojelaudan.">
 </figure>
 </div>
 
-## Mitä tarvitset
-
-- Home Assistant 2026.8.3 tai uudempi. Käytä sisäistä Markkinapaikkaa (Marketplace) versiossa 2026.11 tai uudemmassa ja HACSia vanhemmissa tuetuissa versioissa.
-- ARM-seinäpaneeli, jossa on Android 8.0 tai uudempi ja mahdollisuus virheenkorjaukseen. [Paneeliopas](/fi/install/supported-panels/) kertoo laiteohjelmiston vaatimukset ja saatavilla olevat todisteet kullekin mallille.
-- USB-asennukseen Chromium-pohjainen selain, kuten Chrome tai Edge.
-
-## Tarkemmat ohjeet
-
-**Ylläpito**-osion sivuilla kerrotaan tarkemmin paneelisovelluksen ominaisuuksista. Viitetiedoissa käsitellään [APIa](/fi/reference/api/), [laitteistoprofiileja](/fi/reference/profiles/) ja [turvallisuusmallia](/fi/reference/security/). [Laitesivut](/fi/hardware/) kattavat kaikki tuetut paneelit.
+Jos ohjattu käyttöönotto varoittaa paneelin selainmoottorista, noudata [WebView-oppaan](/fi/hardware/guides/update-the-webview/) ohjeita. Käyttöönotto voi valmistua, vaikka selainmoottori olisi liian vanha näyttämään kojelautaasi.

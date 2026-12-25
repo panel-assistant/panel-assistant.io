@@ -1,42 +1,48 @@
 ---
 title: Comment ça fonctionne
-description: Ce que Panel Assistant apporte à un panneau, ce qui reste dans Home Assistant et pourquoi tout peut être open source.
-sourceCommit: 9d098839121f176fd5c9e1c6a182c752fd4cfba5
+description: Ce que Panel Assistant apporte à un panneau et ce qui reste dans Home Assistant.
+sourceCommit: ddc350b75d2afec0254271654c0983d1ed5056ff
 ---
 
-Panel Assistant comporte deux parties. L’une se trouve dans Home Assistant et correspond à ce que vous voyez et utilisez. L’autre se trouve sur chaque panneau et le rend rapide.
+Panel Assistant comporte deux parties : une intégration dans Home Assistant et une application sur chaque panneau. L’intégration installe l’application pour vous. Pour commencer, suivez le guide [Premiers pas](/fr/start/getting-started/).
 
-## Dans Home Assistant: l’intégration
+<a id="in-home-assistant-the-integration"></a>
 
-L’intégration est ce que vous installez via Marketplace. C’est là que vous ajoutez un panneau, que chaque panneau apparaît comme un appareil avec son propre état et ses diagnostics, et que les administrateurs peuvent choisir un panneau dans la barre latérale Panel Assistant et utiliser sa propre interface web au sein de Home Assistant.
+## Dans Home Assistant : l’intégration
 
-Elle sert aussi de programme d’installation. Indiquez-lui l’adresse d’un panneau neuf, ou branchez un panneau neuf à votre ordinateur portable, et elle vérifie ce qui est présent, installe l’application du panneau, la lance et crée l’appareil seulement ensuite. Si un panneau exécute déjà l’application, elle l’adopte à la place.
+Avec Home Assistant 2026.11 ou une version plus récente, installez l’intégration depuis Marketplace. Pour les versions 2026.8.3 à 2026.10, [utilisez HACS](/fr/home-assistant/custom-integration/).
 
-## Sur le panneau: l’application
+Indiquez-lui l’adresse réseau d’un nouveau panneau ou branchez le panneau à votre ordinateur portable. L’intégration vérifie le panneau, installe l’application, la lance, puis crée l’appareil.
 
-Un panneau mural est un petit ordinateur Android, et si la plupart semblent lents, c’est à cause du logiciel fourni avec eux. Panel Assistant remplace la partie de ce logiciel qui compte par sa propre application, qui fait trois choses.
+Si un panneau exécute déjà l’application, l’intégration l’ajoute sans réinstaller l’application.
 
-- **Affiche votre tableau de bord.** L’application charge elle-même votre tableau de bord Home Assistant existant. Lorsque le filtrage des entités est activé, elle apprend quelles entités le tableau de bord utilise et ne demande que celles-ci à Home Assistant. Sur un panneau bon marché, c’est ce qui fait l’essentiel de la différence entre une interface lente et une interface réactive.
-- **Pilote le matériel du panneau.** L’écran, sa luminosité et sa mise en veille, les LED, les boutons, les relais, les capteurs de proximité et de luminosité ainsi que les autres composants du modèle sont pilotés directement et apparaissent dans Home Assistant comme des entités de l’appareil correspondant au panneau. Chaque modèle est décrit par un profil matériel : du texte brut que vous pouvez lire, modifier et valider dans votre navigateur sur le panneau, sans outils de développement. Un panneau Android ARM compatible que le projet n’a jamais rencontré démarre avec le profil Générique prudent, qui lui fournit le tableau de bord, les capteurs, la luminosité, l’audio et la navigation que tout appareil Android peut offrir, puis acquiert les autres fonctions à mesure que son profil est complété. Le panneau en fonctionnement vérifie chaque capacité déclarée avant de l’utiliser : une fonction manquante apparaît donc verrouillée et accompagnée d’une explication au lieu de rester défaillante, et un profil qui échoue au démarrage est remplacé par le dernier qui fonctionnait.
-- **Se comporte comme un appareil ménager.** L’application remplace le lanceur du fabricant, permet de naviguer à l’écran sur un panneau sans boutons, propose sa propre page d’état sur votre réseau et se rétablit toute seule quand quelque chose va mal. Vous pouvez ainsi installer un panneau une fois et le laisser fonctionner sans intervenir.
+Chaque panneau apparaît comme un appareil avec son propre état et ses diagnostics. Les administrateurs peuvent aussi ouvrir l’interface web de chaque panneau depuis la barre latérale de Panel Assistant.
 
-Cette application s’appelle ha-paneld. Ce nom vient de son histoire comme service d’assistance en arrière-plan dont dépendaient d’autres logiciels de tableaux de bord. Elle a depuis évolué pour prendre en charge toute la partie du produit qui se trouve sur le panneau. Vous rencontrerez ce nom dans la documentation de référence et sur la propre page d’état du panneau. Il est utile de le connaître pour éviter les surprises, mais vous n’avez jamais à le saisir ni à y penser pour utiliser Panel Assistant.
+<a id="on-the-panel-the-app"></a>
 
-## Pourquoi tout peut être open source
+## Sur le panneau : l’application
 
-La plupart des fabricants de panneaux fournissent leur prise en charge du matériel sous forme de bibliothèques fermées que seule leur propre application est autorisée à utiliser. ha-paneld ne les utilise pas. Il pilote directement le matériel de chaque panneau grâce à ses propres profils par modèle, ce qui a demandé beaucoup de travail et explique pourquoi le projet prend en charge le matériel. C’est aussi ce qui permet de tout distribuer gratuitement: aucun code de fabricant n’est inclus, donc rien n’empêche de proposer l’ensemble gratuitement et en open source sous des licences permissives, pour toutes les marques de panneaux.
+- **Affiche votre tableau de bord Home Assistant existant.** Avec le filtrage des entités, qui peut vous être proposé lors de la configuration, l’application ne demande que les entités utilisées par le tableau de bord. Sur un panneau bon marché, c’est ce qui fait l’essentiel de la différence entre une interface lente et une interface réactive.
+- **Pilote le matériel du panneau.** L’écran, les LED, les boutons, les relais et les capteurs dont dispose votre modèle apparaissent dans Home Assistant comme des entités. Une fonction absente est omise ou signalée comme indisponible avec une explication.
+- **Gère l’écran d’accueil.** L’application remplace l’écran d’accueil du fabricant, que la [désinstallation](/fr/manage/removal-risks/#what-removal-does) tente de rétablir. Elle ajoute des commandes de navigation à l’écran sur les panneaux sans boutons et met une page d’état à disposition sur votre réseau.
+- **Se rétablit toute seule** en cas de problème.
 
-Pour la même raison, c’est pour la prise en charge du matériel que le projet a le plus besoin d’aide. Chaque panneau qui se manifeste, qu’il fonctionne ou non, améliore le profil suivant. Voir [Choisir un panneau](/fr/install/supported-panels/) pour connaître l’état actuel de la prise en charge.
+Certains modèles ont leur propre [profil matériel](/fr/reference/profiles/), un fichier texte brut que vous pouvez modifier dans votre navigateur.
+
+Un [panneau compatible](/fr/install/supported-panels/#what-a-panel-needs) sans profil dédié démarre avec le profil Generic. Celui-ci prend en charge le tableau de bord, la luminosité, l’audio, la navigation et les capteurs Android standard, comme les capteurs de luminosité et de proximité. Les LED, les boutons et les relais nécessitent un profil propre à votre modèle. Vous pouvez [en demander un ou le rédiger vous-même](/fr/install/supported-panels/#every-other-android-panel).
+
+Sur certaines pages de ce site, l’application est appelée ha-paneld. C’est la même application, vous n’avez donc rien de plus à installer.
+
+<a id="where-the-pieces-live"></a>
 
 ## Où se trouvent les éléments
 
-| Élément                    | Ce que c’est                                                                                              | Où                                                                                  |
-| -------------------------- | --------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
-| Panel Assistant            | L’intégration Home Assistant: programme d’installation, appareils et page regroupant tous les panneaux.   | [panel-assistant/ha-integration](https://github.com/panel-assistant/ha-integration) |
-| ha-paneld                  | L’application sur le panneau: tableau de bord, matériel, lanceur et page d’état.                          | [panel-assistant/android](https://github.com/panel-assistant/android)               |
-| Profils matériels          | Les descriptions par modèle qui indiquent à l’application ce qu’un panneau possède et comment le piloter. | [Référence du matériel](/fr/hardware/)                                              |
-| Documentation de référence | L’API, les profils matériels et le modèle de sécurité en détail.                                          | [Référence](/fr/reference/api/)                                                     |
+L’[intégration](https://github.com/panel-assistant/ha-integration) et l’[application](https://github.com/panel-assistant/android) sont gratuites et open source. Elles ne contiennent aucun code des fabricants.
+
+<a id="what-it-is-not"></a>
 
 ## Ce que ce n’est pas
 
-Le produit est destiné aux panneaux muraux dédiés. Les tablettes et les téléphones peuvent l’exécuter, mais tout appareil avec une batterie a besoin d’un câble, et la conception suppose un panneau alimenté sur secteur, configuré une fois puis laissé fonctionner sans intervention. Ce n’est pas un outil de création de tableaux de bord; il affiche ceux que vous avez déjà. Et il n’est pas terminé: l’objectif est une prise en charge universelle du matériel et la gestion de tous les panneaux sans intervention.
+Panel Assistant est destiné aux panneaux muraux dédiés alimentés sur secteur. Les tablettes et les téléphones peuvent l’exécuter, mais il n’est pas conçu pour ces appareils. Il affiche les tableaux de bord que vous avez déjà et n’en crée pas de nouveaux.
+
+Panel Assistant n’est pas encore terminé et la prise en charge du matériel varie selon le modèle. Vérifiez le vôtre dans [Mon panneau est-il pris en charge ?](/fr/install/supported-panels/)

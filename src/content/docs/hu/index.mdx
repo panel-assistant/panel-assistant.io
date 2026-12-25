@@ -1,9 +1,10 @@
 ---
 title: Panel Assistant
 description: A Home Assistant a falon, ahogy kell. A Panel Assistant gyors és megbízható felületet biztosít az Android-alapú fali paneleken a Home Assistant-irányítópultokhoz. Telepítése és kezelése közvetlenül a Home Assistant rendszeréből történik.
+sourceCommit: ddc350b75d2afec0254271654c0983d1ed5056ff
 template: splash
-# Starlight renders "<page title> | <site title>", which on this page is the same
-# string twice. This sets the tag outright.
+# A Starlight a „<oldalcím> | <webhely címe>” formátumot használja, így ezen az oldalon
+# kétszer jelenne meg ugyanaz a szöveg. Itt közvetlenül beállítjuk a címkét.
 head:
   - tag: title
     content: Panel Assistant
@@ -24,56 +25,33 @@ hero:
 ---
 
 import Features from '../../../components/home/Features.astro';
+import Figure from '../../../components/home/Figure.astro';
 import Split from '../../../components/home/Split.astro';
 import Spotlight from '../../../components/home/Spotlight.astro';
 import Tiles from '../../../components/home/Tiles.astro';
 
-<Split title="Jó hardver, amit visszafog a szoftver">
-
-Az Android-alapú fali panelek hardvere valóban jó, a hozzá adott szoftver viszont valóban rossz. Az irányítópult akadozik, az érintések elvesznek, a gyártó alkalmazása rátelepszik a kijelzőre, és minden gyártó más alkalmazást, más beállítási lépéseket követel. A legtöbben ezt eltűrik, mert gombok és megbízható visszaállítás nélkül drága mulatság elrontani egy panelt.
-
-Erre kínál ingyenes, nyílt forráskódú megoldást a Panel Assistant. Egyetlen feladata, hogy gyorsan és egyszerűen futtassa a Home Assistant-irányítópultokat a falon. Minden panel ugyanúgy állítható be és kezelhető a Home Assistant felületén, kézi finomhangolás és állandó felügyelet nélkül.
-
-</Split>
-
 <Split title="Minden a Home Assistant felületén történik">
 
-Egy Android-panel beüzemeléséhez rendszerint fejlesztői eszközök kellenek a laptopon, egy terminálablak és egy oldalnyi, fórumról másolt parancs. A Panel Assistant ezek nélkül működik. A paneleket abból a böngészőből telepítheti, frissítheti és javíthatja a Home Assistant felületén, amelyet már most is használ hozzá.
+[Négy lépésben](/hu/start/getting-started/) eljuthat az üres paneltől a saját irányítópultjáig.
 
-**Telepítés, frissítés és javítás egy helyen.** A Beállításokban ugyanúgy adhat hozzá panelt, mint bármely más eszközt. A frissítéseket a panel frissítési entitásából telepítheti. Ha valami beavatkozást igényel, a Home Assistant a Javítások között megnevezi a panelt, és leírja a teendőt.
+**A panel előkészítése.** A [modell hardveroldala](/hu/hardware/) megmutatja, hogyan kapcsolható be az Android hibakeresési funkciója, és milyen további előkészületek szükségesek. Az előkészületekhez számítógépre is szükség lehet.
 
-**Telepítés a böngészőből.** Az USB-s telepítés a Home Assistantból indul Chrome vagy Edge böngészőben. A hálózati telepítés a panel címét használja. A [modell hardveroldala](/hu/hardware/) megmutatja, hogyan kapcsolható be a hibakeresés, és milyen további előkészületek szükségesek. A [Sonoff NSPanel Pro](/hu/hardware/panels/sonoff/#gaining-adb-and-root-access) egyes firmware-verziói elrejtik a hibakeresési kapcsolót. A [Tuya TPA10](/hu/hardware/panels/tuya/tpa10/#webview-update-this-first) tesztelt `2.6.8-beta.33` firmware-verziójában a gyári WebView túl régi egy aktuális Home Assistant-irányítópulthoz, ezért kézzel kell frissíteni. Az előkészületekhez számítógépre is szükség lehet.
+A [Sonoff NSPanel Pro](/hu/hardware/panels/sonoff/#gaining-adb-and-root-access) egyes firmware-verziói elrejtik a hibakeresési kapcsolót. A [Tuya TPA10](/hu/hardware/panels/tuya/tpa10/#webview-update-this-first) tesztelt `2.6.8-beta.33` firmware-verziójában a gyári WebView (az Android böngészőmotorja) kézi frissítést igényel. Túl régi egy mai Home Assistant-irányítópulthoz.
 
-**Ellenőrzések telepítés és frissítés előtt.** A Panel Assistant telepítés előtt ellenőrzi, hogy az alkalmazás már telepítve van-e. Frissítés előtt megpróbál biztonsági mentést készíteni a panel beállításairól, majd ellenőrzi, hogy a panel a kiválasztott verzióval válik-e újra elérhetővé.
+**Telepítés a böngészőből.** Az USB-s telepítés a Home Assistantból indul Chrome vagy Edge böngészőben, miközben a panel a számítógéphez csatlakozik. A hálózati telepítés a panel hálózati címét használja.
+
+**Frissítés és javítás.** A frissítéseket a panel frissítési entitásából telepítheti. Ha valami beavatkozást igényel, a Home Assistant a Javítások között leírja a teendőt.
+
+Frissítés előtt a Panel Assistant megpróbál [biztonsági mentést készíteni a panel beállításairól](/hu/manage/install-safety/#backed-up-before-app-updates). Utána ellenőrzi, hogy a panel a kiválasztott verzióval válik-e újra elérhetővé.
 
 </Split>
 
 <Features
   items={[
     {
-      icon: 'gauge',
-      title: 'Érezhetően gyorsabb',
-      text: 'Az irányítópult csak a ténylegesen használt adatokat kapja meg, így a panel azonnal reagál az érintésre.',
-    },
-    {
-      icon: 'screen',
-      title: 'Beállítás a Home Assistant felületéről',
-      text: 'A panelt ugyanúgy adhatja hozzá a böngészőben a Beállításokból, mint bármely más eszközt. Parancssorra nincs szükség.',
-    },
-    {
-      icon: 'shield',
-      title: 'Biztonságos telepítés',
-      text: 'Át tudja venni a hálózaton elérhető panelen már futó alkalmazást, USB-s telepítés előtt pedig ellenőrzi a telepített buildet.',
-    },
-    {
       icon: 'chip',
       title: 'A panel hardvere a Home Assistant felületén',
       text: 'A kijelző, a LED-ek, a gombok, a relék, valamint a fény- és közelségérzékelők automatikusan entitásként jelennek meg. A Panel Assistant a gyártó könyvtárai nélkül, közvetlenül vezérli őket.',
-    },
-    {
-      icon: 'wave',
-      title: 'A panel és az otthon együtt működik',
-      text: 'A panel a szoba fényéhez igazítja a fényerőt, és közeledésre felébred. Ha a panelen nincs érzékelő, a Home Assistant vezérli a kijelzőt.',
     },
     {
       icon: 'grid',
@@ -88,7 +66,7 @@ Egy Android-panel beüzemeléséhez rendszerint fejlesztői eszközök kellenek 
     {
       icon: 'search',
       title: 'Tudja meg vásárlás előtt',
-      text: 'A hardveroldalakon már a vásárlás és az esti szerelés előtt láthatja, melyik modellen mi működik, milyen korlátokkal és mire számíthat.',
+      text: 'A hardveroldalakon még azelőtt megtudhatja, melyik modellen mi működik, milyen korlátokkal és mire számíthat, hogy pénzt vagy időt áldozna rá.',
     },
   ]}
 />
@@ -96,52 +74,80 @@ Egy Android-panel beüzemeléséhez rendszerint fejlesztői eszközök kellenek 
 <Spotlight
   title="Csak az irányítópult által használt entitások"
   figure="10–100×"
-  caption="kevesebb Home Assistant-állapotadat jut a panelre, valós otthonokban mért érték"
+  caption="kevesebb állapotadat jut el a Home Assistantból a panelre valódi otthonokban végzett mérések szerint"
 >
 
-A fali panel irányítópultja alapértelmezésben az otthon összes állapotváltozását megkapja, akkor is, ha az érintett entitás nem jelenik meg rajta. Nagy rendszereknél a lassabb panel több ezer olyan entitás adatát dolgozza fel, amelyet sosem jelenít meg. Ez okozza rendszerint az akadozást.
+A fali panel irányítópultja alapértelmezésben az otthon összes állapotváltozását megkapja. Nagy rendszereknél általában emiatt akadozik a kisebb teljesítményű panel.
 
-A Panel Assistant entitásszűrője az irányítópult konfigurációjának beolvasásával és működés közbeni megfigyelésével megtanulja, mely entitásoktól függ ténylegesen az irányítópult. Ezután csak ezek adatait kéri a Home Assistant rendszerétől. A Home Assistant küldés előtt szűr, így a többi adat el sem jut a panelre.
+A Panel Assistant entitásszűrője megtanulja, mely entitásokat használja az irányítópult. Ezután a Home Assistant csak ezek adatait küldi el. [Kapcsolja be a szűrőt](/hu/manage/performance/).
 
-Ettől reagálhat akadozás helyett azonnal a panel az érintésre. [Így működik, és így kapcsolható be](/hu/manage/performance/).
+<Figure
+  slot="picture"
+  name="filter"
+  alt="Egy otthonban 4118 entitás állapota változik. A Panel Assistant csak annak az 54-nek az adatait engedi át, amelyet a panel irányítópultja használ."
+>
+  Két Sonoff NSPanel Pro 86 panelen, ugyanazon az irányítópultoldalon mértük. A Home Assistant
+  Companion alkalmazás a panel saját böngészőmotorját használja, minden adatot megkap, és
+  másodpercenként 5 képkockát jelenít meg. A Panel Assistant újabb böngészőmotort használ, csak a
+  szükséges adatokat kapja meg, és másodpercenként 59 képkockát jelenít meg.
+</Figure>
 
 </Spotlight>
 
-<Split title="A panel beüzemelése a firmware állapotától függetlenül">
+<Split title="Nincs a listán a panel? Írja le egy profilban, és felkerül.">
 
-A legtöbb panel külföldi piactérről érkezik, szűkszavú kézikönyvvel és annak ígérete nélkül, hogy a gyártó saját alkalmazásán kívül bármi elindul rajta. Ez gyakran csak a vásárlás és hosszú próbálkozás után derül ki. A [panelválasztási útmutató](/hu/install/supported-panels/) vásárlás előtt megmutatja, mely modellekhez van kipróbált telepítési mód, és mit igényel a firmware-ük.
+A saját profillal nem rendelkező panel a Generic profilt használja. Ha a panel [megfelel a követelményeknek](/hu/install/supported-panels/#what-a-panel-needs), az irányítópult, a fényerő-szabályozás, a hang és a navigáció így is elérhető.
 
-A panel beüzemelésében az első óra a nehéz. Ezt veszi át a Panel Assistant a Home Assistant felületén belül. Ha a panel már a hálózaton van, adja meg a címét az integrációnak, amely elvégzi a többit. Ha még a dobozában van, USB-kábellel csatlakoztassa a laptophoz, és telepítse közvetlenül a böngészőből, még a felszerelés előtt. Ha a panel engedélyt kér a hibakeresésre, hagyja jóvá a saját kijelzőjén, majd várja meg a telepítés végét.
+A [profil](/hu/reference/profiles/) egyszerű szöveg, amely leírja a panel hardverét. Ön is írhat és megoszthat egyet.
 
-</Split>
-
-<Split title="Nincs a listán a panel? Írja le egy profilban.">
-
-A Panel Assistant hardvertámogatását adatok írják le. Minden modellhez profil tartozik, amely megadja a felismerés módját, a benne lévő hardvert, valamint a kijelző, a LED-ek, a relék és az érzékelők biztonságos vezérlési módjait. A profil egyszerű szöveg, amelyet a böngészőben szerkeszthet és ellenőrizhet fejlesztői eszközök vagy újrafordítás nélkül. Az ismeretlen panelek alapfunkcióit az óvatos Generic profil biztosítja. A többi funkciót hozzáadhatja a profilhoz, majd megoszthatja az eredményt.
+<Figure
+  slot="figure"
+  name="lineup"
+  alt="Ugyanaz a Home Assistant-irányítópult több gyártó fali paneljén, köztük egy Tuya TPA10, egy Sonoff NSPanel Pro 86P és egy Shelly Wall Display X2i modellen."
+/>
 
 </Split>
 
 <Split title="Mérhető teljesítmény">
 
-Az olcsó panelek lassúságának oka van, és a Panel Assistant megmutatja, mi az. A panel állapotoldala méri az érintés és a válasz közötti késést, a használhatóságig eltelt időt, a fő szál blokkolását, a váratlan újratöltéseket és a másodpercenkénti állapotfrissítések számát. A processzor-, memória- és hőmérsékletadatok mellett azt a három entitást is megmutatja, amely az elmúlt órában összesen a legtöbb állapotadatot küldte. Ezek alapján külön sorban jelzi, mi lassíthatja a panelt.
+A panel állapotoldalán láthatja, milyen gyorsan reagál a panel az érintésre, mekkora a processzor terhelése, mennyi memóriát használ a panel, és milyen a hőmérséklete. [Mérje meg a panel teljesítményét](/hu/manage/performance/#find-what-is-still-slow).
+
+<Figure
+  slot="figure"
+  name="race"
+  film
+  alt="Két azonos modellű panel egyszerre kapja ugyanazt a hét érintést. Mindkét panel órája akkor áll meg, amikor a kijelző reagál. A Home Assistant Companion alkalmazás 14,3 másodperc, a Panel Assistant 6,1 másodperc alatt végez."
+>
+  Két Sonoff NSPanel Pro 86 panelen egyszerre végeztük el ugyanazt a hét érintést. A Home Assistant
+  Companion alkalmazásban 14,3 másodperc, a Panel Assistantban 6,1 másodperc. [Így
+  mértük](/hu/manage/drag-race/).
+</Figure>
 
 </Split>
 
 <Split title="Felszereli, és teszi a dolgát">
 
-A fali panel úgy működjön, mint egy villanykapcsoló. Mindig kéznél van, és nem igényel figyelmet. A Panel Assistant megtanulja a szoba szokásos fényviszonyait, és hozzájuk igazítja a fényerőt. A kalibrált közelségérzékelésnek köszönhetően a kiválasztott kézmozdulatra felébred a kijelző. Éjszaka, kikapcsolt kijelző mellett memóriát szabadít fel, újraindítás után pedig magától megnyitja a legutóbbi működő irányítópultot.
+Ha a panelen vagy a Home Assistant rendszerében van fényérzékelő, bekapcsolhatja az [adaptív fényerőt](/hu/manage/adaptive-brightness/). A panel ekkor megtanulja a szoba szokásos fényviszonyait, és ahogy sötétedik, csökkenti a kijelző fényerejét.
+
+Ha van használható közelségérzékelő, a [kézmozdulatra ébresztést](/hu/manage/adaptive-proximity/) is bekapcsolhatja.
+
+Újraindítás után a Panel Assistant ismét megnyitja a legutóbbi működő irányítópultot.
 
 </Split>
 
 <Split title="Beszéljen hozzá">
 
-A mikrofonos panel a Home Assistant Assist hangasszisztenseként is működhet, külön eszköz nélkül. A panel Beállítás lapján kapcsolhatja be. A panel helyben figyeli az Okay Nabu, Hey Jarvis, Hey Mycroft vagy Alexa ébresztőszót. Csak az ébresztőszó után küldi a parancsot a Home Assistant rendszerének, és a panel hangszóróján mondja el a választ. Minden ébresztőszóhoz külön Assist-folyamat tartozhat, saját ébresztőszót is betaníthat, és a Home Assistant bármely beszédszintetizáló hangja megszólalhat a hangszórón. [A hangasszisztens beállítása](/hu/manage/voice-assistant/).
+A mikrofonos panel a Home Assistant Assist hangasszisztenseként is működhet.
+
+A panel helyben figyeli az Okay Nabu, a Hey Jarvis, a Hey Mycroft és az Alexa ébresztőszavakat. Csak akkor küldi el a parancsot a Home Assistant rendszerének, ha meghallotta valamelyiket. [A hangasszisztens beállítása](/hu/manage/voice-assistant/).
 
 </Split>
 
 <Split title="A gyári szoftver megfékezése">
 
-A Panel Assistant átveszi a kezdőképernyőt, és a gomb nélküli panelre képernyős navigációt ad. Megakadályozza, hogy a gyártó vezérlőmodulja eltakarja az irányítópultot, miközben szándékosan érintetlenül hagyja a panel működéséhez szükséges elemeket.
+A Panel Assistant átveszi a kezdőképernyőt, és a gomb nélküli panelen képernyős navigációt biztosít.
+
+Rootjogosultsággal vagy a root segédprogrammal azt is megakadályozhatja, hogy a gyártó vezérlőmodulja eltakarja az irányítópultot. [Válassza ki a leállítandó alkalmazást](/hu/manage/vendor-packages/).
 
 </Split>
 
@@ -156,7 +162,7 @@ A Panel Assistant átveszi a kezdőképernyőt, és a gomb nélküli panelre ké
     },
     {
       title: 'Számoljon be a paneljéről',
-      href: 'https://github.com/panel-assistant/android/issues',
+      href: 'https://github.com/panel-assistant/ha-integration/issues/new?template=owner_hardware_report.md',
       text: 'Írja meg a modell nevét és azt, hogy mi működött, vagy ossza meg az elkészített profilt.',
     },
     {
@@ -167,18 +173,13 @@ A Panel Assistant átveszi a kezdőképernyőt, és a gomb nélküli panelre ké
   ]}
 >
 
-Jelenleg három panelcsalád teljes hardvertámogatást kap, további háromról a tulajdonosok számoltak be, egy Shelly Wall Display X2i modellt teszteltünk, a Shelly Wall Display család többi tagjához pedig dokumentáció áll rendelkezésre. Ha minden felszerelésre érdemes Android-alapú fali panelt fel szeretnénk venni a listára, valódi eszközökre és valódi otthonokra van szükség. Ebben Ön is segíthet.
+Jelenleg a Sonoff NSPanel Pro 86P és 120P, a Tuya TPA10, az Electron WF1589T és a Shelly Wall Display X2i teljes hardvertámogatást élvez. A tulajdonosok [további hat modellen](/hu/install/supported-panels/#panel-support-and-owner-reports) használják a Panel Assistantot, a Shelly Wall Display család többi tagjához pedig dokumentáció áll rendelkezésre.
 
 </Tiles>
 
 <Tiles
   title="További tudnivalók"
   links={[
-    {
-      title: 'Első lépések',
-      href: '/hu/start/getting-started/',
-      text: 'Négy lépés a még üres paneltől a falon megjelenő irányítópultig.',
-    },
     {
       title: 'Hogyan működik?',
       href: '/hu/start/what-it-is/',
@@ -187,31 +188,19 @@ Jelenleg három panelcsalád teljes hardvertámogatást kap, további háromról
     {
       title: 'Hardver',
       href: '/hu/hardware/',
-      text: 'Az összes dokumentált panel, a firmware-ük és sajátosságaik.',
-    },
-    {
-      title: 'Az integráció telepítése',
-      href: '/hu/home-assistant/custom-integration/',
-      text: 'Adja hozzá a Panel Assistant integrációt a Marketplace-ről.',
-    },
-    {
-      title: 'Telepítés USB-n keresztül',
-      href: '/hu/install/install-over-usb/',
-      text: 'Egy új panel, egy kábel és a böngésző.',
+      text: 'A dokumentált panelek, firmware-verzióik és sajátosságaik.',
     },
     {
       title: 'Hibaelhárítás',
       href: '/hu/manage/troubleshooting/',
-      text: 'Gyakori hibák és a legjobb kiindulópontok a kereséshez.',
+      text: 'Gyakori hibák és a hibaelhárítás első lépései.',
     },
   ]}
 />
 
 <Split title="Ingyenes, nyílt és az Öné">
 
-Az itt található szoftverek ingyenesek és nyílt forráskódúak, megengedő licencekkel, fiók, felhőszolgáltatás és előfizetés nélkül. Egy Home Assistant-felhasználó készítette, aki szerette volna, hogy a fali panelek azt nyújtsák, amire a hardverük képes. Azért osztotta meg, hogy az Ön paneljei is így működhessenek.
-
-A projekt az azt használó és fejlesztő közösségé. A hozzájárulások a szerzőik neve alatt kerülnek be, és az elismerés is őket illeti.
+Az itt található összes szoftver ingyenes, nyílt forráskódú és megengedő licencű. Nincs fiók, felhőszolgáltatás vagy előfizetés.
 
 </Split>
 
@@ -219,6 +208,6 @@ A projekt az azt használó és fejlesztő közösségé. A hozzájárulások a 
   Az ikon a Home Assistant jelzését tartalmazza, amely továbbra is a Home Assistant projekt
   tulajdona, és amelyre e projekt licence nem terjed ki. A Panel Assistant független projekt, amely
   nem áll kapcsolatban a Home Assistant projekttel vagy az Open Home Foundation szervezettel, és
-  egyik sem támogatja hivatalosan. Minden terméknév, védjegy és bejegyzett védjegy a megfelelő
-  tulajdonosé.
+  egyik sem támogatja hivatalosan. Minden terméknév, védjegy és bejegyzett védjegy a mindenkori
+  jogosult tulajdona.
 </div>

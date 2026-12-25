@@ -223,5 +223,11 @@
   "floor.ios": "iPhone, witryny mobilne na iPadzie",
   "sidebar.choose_install": "Wybór i instalacja",
   "sidebar.which_panel_to_buy": "Który panel kupić",
-  "sidebar.is_my_panel_supported": "Czy mój panel jest obsługiwany?"
+  "sidebar.is_my_panel_supported": "Czy mój panel jest obsługiwany?",
+  "hero.stage.pause": "Wstrzymaj animację",
+  "hero.stage.play": "Odtwórz animację",
+  "hero.stage.a": "Sześć krótkich scen: szybkie pulpity, asystent głosowy, powiadomienia, ekran, który przygasa i przechodzi w tryb uśpienia, aktualizacje z Home Assistant, a na koniec kopie zapasowe, encje i dzienniki.",
+  "hero.stage.b": "Panel zostaje wykryty w sieci lub zainstalowany przez USB z poziomu przeglądarki. Następnie kreator kończy konfigurację.",
+  "hero.stage.c": "Panel ścienny i okno Home Assistant służące do zarządzania nim działają synchronicznie. Panel zostaje dodany z poziomu Home Assistant, reaguje na dotyk, przechodzi w tryb uśpienia, wybudza się i odpowiada na polecenie głosowe.",
+  "hero.stage.d": "Pięć różnych paneli ściennych wyświetla ten sam pulpit Home Assistant. Wszystkie jednocześnie się rozświetlają, przygasają i wybudzają."
 }

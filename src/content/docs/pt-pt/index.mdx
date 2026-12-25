@@ -1,9 +1,10 @@
 ---
 title: Panel Assistant
 description: Home Assistant na parede, como deve ser. O Panel Assistant transforma painéis de parede Android em ecrãs rápidos e fiáveis para os seus painéis de controlo do Home Assistant, com instalação e gestão a partir do próprio Home Assistant.
+sourceCommit: ddc350b75d2afec0254271654c0983d1ed5056ff
 template: splash
-# Starlight renders "<page title> | <site title>", which on this page is the same
-# string twice. This sets the tag outright.
+# O Starlight apresenta "<título da página> | <título do site>", o que nesta página
+# repete o mesmo texto. Aqui define-se diretamente a etiqueta.
 head:
   - tag: title
     content: Panel Assistant
@@ -24,56 +25,33 @@ hero:
 ---
 
 import Features from '../../../components/home/Features.astro';
+import Figure from '../../../components/home/Figure.astro';
 import Split from '../../../components/home/Split.astro';
 import Spotlight from '../../../components/home/Spotlight.astro';
 import Tiles from '../../../components/home/Tiles.astro';
 
-<Split title="Bom hardware, limitado pelo software">
-
-Os painéis de parede Android têm bom hardware, mas o software deixa muito a desejar. O painel de controlo arrasta-se, há toques que não são registados, a aplicação do fabricante impõe-se no ecrã e cada fabricante exige uma aplicação e um ritual de configuração diferentes. A maioria das pessoas conforma-se, porque avariar um painel sem botões e sem um método fiável de reposição sai caro.
-
-O Panel Assistant resolve o problema com software gratuito e de código aberto. Tem uma função: apresentar os seus painéis de controlo do Home Assistant na parede, com rapidez e sem complicações. Todos os seus painéis são configurados e geridos da mesma forma, a partir do Home Assistant, sem afinações nem manutenção manual.
-
-</Split>
-
 <Split title="Tudo acontece no Home Assistant">
 
-Normalmente, para pôr um painel Android a funcionar, precisa de ferramentas de programador no portátil, de um terminal e de uma página de comandos copiados de um fórum. O Panel Assistant dispensa tudo isso. Pode instalar, atualizar e reparar cada painel a partir do Home Assistant, no navegador que já usa para lhe aceder.
+[Siga quatro passos](/pt-pt/start/getting-started/) para passar de um painel sem configuração ao seu painel de controlo.
 
-**Instale, atualize e repare no mesmo sítio.** Adicione um painel na área de Configuração, tal como adiciona qualquer outro dispositivo. Instale cada atualização através da entidade de atualização do painel. Quando for necessária a sua intervenção, o Home Assistant cria uma Reparação que identifica o painel e indica o que fazer.
+**Prepare o painel.** A [página de hardware do seu modelo](/pt-pt/hardware/) indica como ativar a depuração do Android e o que mais é preciso preparar. Estes preparativos podem exigir um computador.
 
-**Instale a partir do navegador.** A instalação por USB decorre no Home Assistant, no Chrome ou no Edge. A instalação pela rede usa o endereço do painel. A [página de hardware do seu modelo](/pt-pt/hardware/) indica como ativar a depuração e o que mais é preciso preparar. Algumas versões de firmware do [Sonoff NSPanel Pro](/pt-pt/hardware/panels/sonoff/#gaining-adb-and-root-access) escondem a opção de depuração. No firmware testado `2.6.8-beta.33` do [Tuya TPA10](/pt-pt/hardware/panels/tuya/tpa10/#webview-update-this-first), o WebView de fábrica é demasiado antigo para um painel de controlo atual do Home Assistant e precisa de uma atualização manual. Estes preparativos podem exigir um computador.
+Algumas versões de firmware do [Sonoff NSPanel Pro](/pt-pt/hardware/panels/sonoff/#gaining-adb-and-root-access) escondem a opção de depuração. No firmware testado `2.6.8-beta.33` do [Tuya TPA10](/pt-pt/hardware/panels/tuya/tpa10/#webview-update-this-first), o WebView de fábrica (o motor do navegador do Android) precisa de uma atualização manual. É demasiado antigo para um painel de controlo atual do Home Assistant.
 
-**Verificações antes de instalar e atualizar.** O Panel Assistant verifica se já existe uma aplicação instalada antes de iniciar a instalação. Antes de atualizar, tenta criar uma cópia de segurança das definições do painel. Depois da atualização, verifica se o painel volta a estar disponível com a versão selecionada.
+**Instale a partir do navegador.** A instalação por USB decorre no Home Assistant, no Chrome ou no Edge, com o painel ligado ao computador. A instalação pela rede usa o endereço de rede do painel.
+
+**Atualize e repare.** Instale cada atualização através da entidade de atualização do painel. Quando for necessária a sua intervenção, uma Reparação do Home Assistant indica o que fazer.
+
+Antes de atualizar, o Panel Assistant tenta [criar uma cópia de segurança das definições do painel](/pt-pt/manage/install-safety/#backed-up-before-app-updates). Depois da atualização, verifica se o painel volta a estar disponível com a versão selecionada.
 
 </Split>
 
 <Features
   items={[
     {
-      icon: 'gauge',
-      title: 'Rapidez que se nota',
-      text: 'Os seus painéis de controlo recebem apenas os dados de que precisam, para que o painel responda assim que toca no ecrã.',
-    },
-    {
-      icon: 'screen',
-      title: 'Configuração pelo Home Assistant',
-      text: 'Adicione um painel como qualquer outro dispositivo, na área de Configuração, no navegador e sem recorrer à linha de comandos.',
-    },
-    {
-      icon: 'shield',
-      title: 'Instalação segura',
-      text: 'Pode adotar uma aplicação que já esteja em execução num painel ligado à rede e verifica a versão instalada antes de uma instalação por USB.',
-    },
-    {
       icon: 'chip',
       title: 'O hardware do painel no Home Assistant',
       text: 'O ecrã, os LED, os botões, os relés e os sensores de luz e de proximidade aparecem automaticamente como entidades, controlados diretamente, sem bibliotecas do fabricante.',
-    },
-    {
-      icon: 'wave',
-      title: 'Painel e casa em sintonia',
-      text: 'O brilho baixa quando a divisão escurece e o ecrã liga-se quando se aproxima. Quando falta um sensor no painel, o Home Assistant controla o ecrã.',
     },
     {
       icon: 'grid',
@@ -83,7 +61,7 @@ Normalmente, para pôr um painel Android a funcionar, precisa de ferramentas de 
     {
       icon: 'wall',
       title: 'Feito para a parede',
-      text: 'Concebido para painéis dedicados ligados à corrente, que funcionam como parte da casa e dispensam a carga e os cuidados de um tablet.',
+      text: 'Concebido para painéis dedicados ligados à corrente, que funcionam como parte da casa e não precisam de ser carregados e de receber os cuidados que um tablet exige.',
     },
     {
       icon: 'search',
@@ -99,49 +77,77 @@ Normalmente, para pôr um painel Android a funcionar, precisa de ferramentas de 
   caption="menos tráfego de estados do Home Assistant a chegar ao painel, medido em casas reais"
 >
 
-Normalmente, um painel de controlo num painel de parede recebe todas as alterações de estado da casa, mesmo que não mostre as entidades em causa. Numa instalação grande, um painel pouco potente passa o tempo a descodificar milhares de entidades que nunca mostra. É geralmente por isso que responde devagar.
+Normalmente, o painel de controlo apresentado no ecrã de parede recebe todas as alterações de estado da casa. Numa instalação grande, é geralmente por isso que um painel pouco potente responde devagar.
 
-O filtro de entidades do Panel Assistant aprende de que entidades o painel de controlo realmente depende. Lê a configuração, observa o painel de controlo enquanto este funciona e pede ao Home Assistant que envie apenas essas entidades. O Home Assistant aplica o filtro antes de enviar os dados, por isso o resto nunca chega ao painel.
+O filtro de entidades do Panel Assistant aprende quais as entidades que o seu painel de controlo usa. O Home Assistant passa a enviar apenas essas entidades. [Ative o filtro](/pt-pt/manage/performance/).
 
-É a diferença entre um painel lento e um que responde assim que toca no ecrã. [Veja como funciona e como ativar esta opção](/pt-pt/manage/performance/).
+<Figure
+  slot="picture"
+  name="filter"
+  alt="Das 4 118 entidades que mudam de estado numa casa, o Panel Assistant deixa passar as 54 usadas pelo painel de controlo apresentado neste ecrã."
+>
+  A medição foi feita com a mesma página do painel de controlo em dois painéis Sonoff NSPanel Pro
+  86. A aplicação Home Assistant Companion, com o motor Web do próprio painel e a receber todos os
+  dados, apresenta 5 fotogramas por segundo. O Panel Assistant, com um motor Web mais recente e a
+  receber apenas os dados que usa, apresenta 59.
+</Figure>
 
 </Spotlight>
 
-<Split title="Pôr o painel a funcionar, seja qual for o estado do firmware">
-
-A maioria dos painéis vem de um marketplace estrangeiro, com um manual escasso e sem garantia de que funcione com algo além da aplicação do fabricante. Só descobre se funciona depois de gastar dinheiro e perder alguns serões. Antes de comprar, consulte o [guia de painéis](/pt-pt/install/supported-panels/) para saber quais os modelos com um método de instalação testado e o que o firmware de cada um exige.
-
-A primeira hora é a mais difícil. O Panel Assistant trata dela a partir do Home Assistant. Se o painel já estiver na sua rede, indique o endereço à integração e deixe-a fazer o resto. Se ainda estiver na caixa, ligue-o ao portátil com um cabo USB e instale diretamente no navegador, antes de o montar na parede. Se o painel pedir autorização para a depuração, aceite o pedido no ecrã e acompanhe a instalação até ao fim.
-
-</Split>
-
 <Split title="O painel não está na lista? Descreva-o e passa a estar">
 
-O suporte de hardware no Panel Assistant é definido por dados, sem alterar código. Um perfil descreve cada modelo: como reconhecer o painel, que hardware inclui e que métodos são seguros para controlar o ecrã, os LED, os relés e os sensores. Os perfis são ficheiros de texto simples, editados e validados no navegador, sem ferramentas de desenvolvimento nem necessidade de recompilar. Mesmo um painel que o projeto nunca viu recebe as funções essenciais através do perfil conservador Generic. Pode ensinar-lhe o resto e partilhar o resultado.
+Um painel sem perfil próprio usa o perfil Generic. Se o painel [cumprir os requisitos](/pt-pt/install/supported-panels/#what-a-panel-needs), continua a ter acesso ao painel de controlo, ao ajuste do brilho, ao áudio e à navegação.
+
+Um [perfil](/pt-pt/reference/profiles/) é um texto simples que descreve o hardware do painel. Pode criar e partilhar um perfil.
+
+<Figure
+  slot="figure"
+  name="lineup"
+  alt="O mesmo painel de controlo do Home Assistant em vários painéis de parede de diferentes fabricantes, incluindo um Tuya TPA10, um Sonoff NSPanel Pro 86P e um Shelly Wall Display X2i."
+/>
 
 </Split>
 
 <Split title="Desempenho que pode medir">
 
-Os painéis baratos respondem devagar por motivos que o Panel Assistant ajuda a identificar. A página de estado do painel mede a latência dos toques, o tempo até ser possível interagir, os bloqueios da thread principal, os recarregamentos inesperados e as atualizações de estado por segundo. Mostra as três entidades com o maior volume acumulado de dados de estado na última hora, bem como a utilização do processador, a memória e a temperatura. Um campo apresenta a causa provável da lentidão com base nesses dados.
+A página de estado do painel mostra a rapidez com que responde a um toque, a carga do processador, a utilização da memória e a temperatura. [Meça o desempenho do seu painel](/pt-pt/manage/performance/#find-what-is-still-slow).
+
+<Figure
+  slot="figure"
+  name="race"
+  film
+  alt="Dois painéis do mesmo modelo recebem os mesmos sete toques em simultâneo, cada um com um cronómetro que para quando o ecrã responde. A aplicação Home Assistant Companion termina em 14,3 segundos e o Panel Assistant em 6,1."
+>
+  Sete toques em simultâneo em dois Sonoff NSPanel Pro 86. A aplicação Home Assistant Companion
+  demorou 14,3 segundos e o Panel Assistant 6,1 segundos. [Como foi feita a
+  medição](/pt-pt/manage/drag-race/).
+</Figure>
 
 </Split>
 
 <Split title="Instale-o e esqueça-o">
 
-Um painel de parede deve funcionar como um interruptor de luz, sempre disponível e sem exigir atenção. O Panel Assistant aprende a iluminação habitual da divisão e ajusta o brilho em função dela. Usa a proximidade calibrada para ligar o ecrã com o gesto de mão escolhido, liberta memória de noite enquanto o ecrã está desligado e, depois de um reinício, volta a abrir o último painel de controlo que funcionava.
+Se tiver um sensor de luz no painel ou no Home Assistant, pode ativar o [brilho adaptativo](/pt-pt/manage/adaptive-brightness/). O painel aprende a iluminação habitual da divisão e reduz o brilho do ecrã à medida que a divisão escurece.
+
+Se tiver um sensor de proximidade que possa usar, também pode ativar a opção de [ligar o ecrã com um gesto da mão](/pt-pt/manage/adaptive-proximity/).
+
+Depois de um reinício, o Panel Assistant volta a abrir o último painel de controlo que funcionava.
 
 </Split>
 
 <Split title="Fale com o painel">
 
-Um painel com microfone pode funcionar como assistente de voz para o Assist do Home Assistant no dispositivo que já tem, sem precisar de acrescentar outro. Ative-o na página Configurar do painel. O próprio painel deteta Okay Nabu, Hey Jarvis, Hey Mycroft ou Alexa. Só depois de detetar uma destas palavras de ativação envia o comando ao Home Assistant e reproduz a resposta no altifalante do painel. Cada palavra de ativação pode usar o seu próprio fluxo do Assist. Pode treinar uma palavra de ativação à sua escolha e usar qualquer voz de síntese de fala do Home Assistant para fazer anúncios pelo altifalante. [Configure o assistente de voz](/pt-pt/manage/voice-assistant/).
+Um painel com microfone pode funcionar como assistente de voz para o Assist do Home Assistant.
+
+O próprio painel deteta Okay Nabu, Hey Jarvis, Hey Mycroft ou Alexa. Só depois de detetar uma destas palavras de ativação envia o comando ao Home Assistant. [Configure o assistente de voz](/pt-pt/manage/voice-assistant/).
 
 </Split>
 
 <Split title="O software do fabricante sob controlo">
 
-O Panel Assistant assume o controlo do ecrã inicial e permite navegar pelo ecrã num painel sem botões. Impede que o widget de controlo do fabricante se sobreponha ao painel de controlo, sem interferir com o que o painel precisa para se manter em funcionamento.
+O Panel Assistant assume o controlo do ecrã inicial e disponibiliza controlos de navegação no ecrã dos painéis sem botões.
+
+Com acesso root ou com o auxiliar de root, também pode impedir que o widget de controlo do fabricante se sobreponha ao painel de controlo. [Escolha a aplicação a parar](/pt-pt/manage/vendor-packages/).
 
 </Split>
 
@@ -156,7 +162,7 @@ O Panel Assistant assume o controlo do ecrã inicial e permite navegar pelo ecr�
     },
     {
       title: 'Partilhe a experiência com o seu painel',
-      href: 'https://github.com/panel-assistant/android/issues',
+      href: 'https://github.com/panel-assistant/ha-integration/issues/new?template=owner_hardware_report.md',
       text: 'Indique o modelo e o que funcionou ou partilhe o perfil que criou para o painel.',
     },
     {
@@ -167,18 +173,13 @@ O Panel Assistant assume o controlo do ecrã inicial e permite navegar pelo ecr�
   ]}
 >
 
-Atualmente, três famílias de painéis têm suporte de hardware completo, os proprietários confirmaram mais três, foi testado um Shelly Wall Display X2i e os restantes modelos da família Shelly Wall Display estão documentados. Para incluir na lista todos os painéis de parede Android que vale a pena montar, precisamos de testar hardware real em casas reais. É aqui que pode ajudar.
+Atualmente, os modelos Sonoff NSPanel Pro 86P e 120P, Tuya TPA10, Electron WF1589T e Shelly Wall Display X2i têm suporte de hardware completo. Os proprietários usam o Panel Assistant em [mais seis modelos](/pt-pt/install/supported-panels/#panel-support-and-owner-reports) e os restantes modelos da família Shelly Wall Display estão documentados.
 
 </Tiles>
 
 <Tiles
   title="Saiba mais"
   links={[
-    {
-      title: 'Primeiros passos',
-      href: '/pt-pt/start/getting-started/',
-      text: 'Quatro passos, do painel sem configuração ao painel de controlo na parede.',
-    },
     {
       title: 'Como funciona',
       href: '/pt-pt/start/what-it-is/',
@@ -190,16 +191,6 @@ Atualmente, três famílias de painéis têm suporte de hardware completo, os pr
       text: 'Todos os painéis documentados, o firmware e as particularidades de cada um.',
     },
     {
-      title: 'Instalar a integração',
-      href: '/pt-pt/home-assistant/custom-integration/',
-      text: 'Adicione o Panel Assistant a partir do Marketplace.',
-    },
-    {
-      title: 'Instalar por USB',
-      href: '/pt-pt/install/install-over-usb/',
-      text: 'Um painel novo, um cabo e o seu navegador.',
-    },
-    {
       title: 'Resolução de problemas',
       href: '/pt-pt/manage/troubleshooting/',
       text: 'O que costuma correr mal e onde procurar primeiro.',
@@ -209,9 +200,7 @@ Atualmente, três famílias de painéis têm suporte de hardware completo, os pr
 
 <Split title="Gratuito, aberto e seu">
 
-Todo o software aqui apresentado é gratuito e de código aberto, com licenças permissivas, sem conta, serviço na nuvem ou subscrição. Foi criado por um utilizador do Home Assistant que queria que os seus painéis de parede correspondessem ao potencial do hardware. Partilhou-o para que os seus também o possam fazer.
-
-Destina-se à comunidade que o utiliza e melhora. Os contributos são integrados em nome dos respetivos autores, a quem é dado o devido crédito.
+Todo o software aqui apresentado é gratuito e de código aberto, com licenças permissivas. Não há conta, serviço na nuvem nem subscrição.
 
 </Split>
 

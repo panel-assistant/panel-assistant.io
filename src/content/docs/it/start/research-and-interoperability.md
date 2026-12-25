@@ -1,21 +1,17 @@
 ---
-title: 'Ricerca e interoperabilità'
+title: Ricerca e interoperabilità
 description: 'Panel Assistant nasce per mantenere in uso in modo sicuro hardware ancora valido e offrire ai produttori un’alternativa allo sviluppo di un proprio supporto per Home Assistant.'
-sourceCommit: cc85f9d0a3bdc5a3eda1ab6e10a6fd72766afdb6
+sourceCommit: ddc350b75d2afec0254271654c0983d1ed5056ff
 ---
 
-Panel Assistant nasce per mantenere in uso in modo sicuro hardware ancora valido e offrire ai produttori un’alternativa allo sviluppo di un proprio supporto per Home Assistant.
+Panel Assistant ti permette di usare la tua plancia di Home Assistant su un pannello a parete venduto per funzionare con il servizio di un solo produttore. L'obiettivo è continuare a usare in sicurezza hardware ancora valido anche dopo la dismissione del servizio. Per iniziare, [trova il tuo pannello](/it/hardware/).
 
-Molti pannelli a parete sono venduti per funzionare con il servizio di un solo produttore e restano inutilizzati quando il servizio viene dismesso o il prodotto viene abbandonato. L'hardware funziona ancora. Senza un modo per riutilizzarlo, finisce in discarica. Panel Assistant permette a chi possiede uno di questi dispositivi di usarvi la propria plancia di Home Assistant.
+**I nostri principi:**
 
-L'obiettivo a lungo termine è offrire una soluzione universale con un'unica integrazione aperta che qualsiasi produttore possa adottare per far funzionare il proprio pannello con Home Assistant senza dover scrivere o mantenere codice proprio. Il progetto usa semplici profili di testo per descrivere il dispositivo e offrire a chi lo possiede un accesso ragionevole all'hardware per cui ha pagato. Il codice è aperto, i profili sono leggibili e chi possiede il pannello può vedere che cosa è in grado di fare.
+- **Hardware di tua proprietà.** Usa Panel Assistant solo su dispositivi di tua proprietà o che hai l'autorizzazione esplicita a modificare.
+- **Funzionalità per cui hai pagato.** Rispettiamo le decisioni dei produttori in materia di sicurezza, a meno che non eliminino una funzionalità per cui hai pagato in buona fede e che potevi ragionevolmente aspettarti di usare. Dovresti poterla recuperare sull'hardware di tua proprietà, soprattutto se il produttore ha abbandonato il prodotto.
+- **La sicurezza viene prima.** Un dispositivo riutilizzato dovrebbe essere più sicuro di prima. Per questo manteniamo l'app e l'integrazione e applichiamo le patch. Sei tu a controllare la [fotocamera](/it/reference/security/#what-the-panel-opens) e il [microfono](/it/manage/voice-assistant/).
+- **Open source.** Il [codice](/it/start/what-it-is/#where-the-pieces-live), i [profili dei dispositivi](/it/reference/profiles/) e le guide sono pubblici. Panel Assistant usa la licenza Apache 2.0 e accoglie volentieri i contributi.
+- **Solo per usi leciti.** Usa Panel Assistant per l'interoperabilità, la riparazione, la conservazione e la formazione. Non usarlo mai per ottenere accessi non autorizzati, aggirare le protezioni su hardware che non ti appartiene o distribuire chiavi o credenziali dei produttori.
 
-**I nostri principi**
-
-- **Hardware di proprietà.** Il lavoro riguarda i dispositivi che l'operatore possiede o che è esplicitamente autorizzato a modificare. L'accesso a dispositivi o account di altre persone è escluso.
-- **Rispetto delle scelte del produttore entro i limiti delle aspettative dell'acquirente.** Seguiamo le decisioni del produttore in materia di sicurezza con una sola eccezione. Se una politica elimina una funzionalità per cui l'utente finale ha pagato in buona fede e che poteva ragionevolmente aspettarsi di usare, il proprietario dovrebbe poterla recuperare su hardware di sua proprietà. Il caso più evidente è quello di un prodotto abbandonato dal produttore.
-- **La sicurezza viene prima.** La sicurezza guida il progetto e ha la priorità sulle funzionalità. Un dispositivo riutilizzato dovrebbe essere più sicuro di prima. Vogliamo offrire una protezione superiore a quella del firmware precedente mantenendo il progetto aggiornato e aperto laddove quel firmware non viene più aggiornato. Manteniamo l'app e l'integrazione e applichiamo le patch. Limitiamo l'accesso a ogni sensore in grado di trasmettere informazioni personali o sensibili fuori dal dispositivo, così che un profilo conceda solo l'accesso necessario alla plancia. Diamo la precedenza ai microfoni, che rappresentano il rischio di esposizione più immediato su un dispositivo a parete, seguiti dalle fotocamere. Applichiamo le stesse restrizioni a qualunque sensore in grado di inviare all'esterno dati identificabili o privati. A ogni rilascio ci imponiamo di superare il livello di protezione di partenza.
-- **Documentazione aperta.** Pubblichiamo metodi, profili, risultati e limiti. Rendiamo pubbliche tutte le tecniche che usiamo. Questa trasparenza permette ai proprietari di fare scelte informate e ai produttori e alla comunità di esaminare il nostro lavoro.
-- **Solo per usi costruttivi.** Il progetto è destinato a scopi leciti di interoperabilità, riparazione, conservazione e formazione. Sono esclusi l'accesso non autorizzato, l'elusione delle protezioni su hardware che non si possiede e la distribuzione di chiavi o credenziali dei produttori.
-
-Panel Assistant è un progetto open source con licenza Apache 2.0. Accogliamo volentieri i contributi.
+**Per i produttori:** l'obiettivo a lungo termine è offrire un'unica integrazione aperta che qualsiasi produttore possa adottare. Il vostro pannello funzionerebbe con Home Assistant senza che dobbiate scrivere o mantenere codice.

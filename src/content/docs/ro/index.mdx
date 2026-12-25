@@ -1,79 +1,57 @@
 ---
-title: 'Panel Assistant'
-description: 'Home Assistant pe perete, așa cum trebuie. Panel Assistant transformă panourile de perete cu Android în ecrane rapide și fiabile pentru tablourile tale de bord. Le instalezi și le administrezi direct din Home Assistant.'
+title: Panel Assistant
+description: Home Assistant pe perete, așa cum trebuie. Panel Assistant transformă panourile de perete cu Android în ecrane rapide și fiabile pentru tablourile tale de bord Home Assistant. Le instalezi și le administrezi direct din Home Assistant.
 template: splash
-# Starlight renders "<page title> | <site title>", which on this page is the same
-# string twice. This sets the tag outright.
+sourceCommit: ddc350b75d2afec0254271654c0983d1ed5056ff
+# Starlight afișează „<titlul paginii> | <titlul site-ului>”, ceea ce pe această pagină
+# înseamnă același text de două ori. Aici stabilim direct conținutul etichetei.
 head:
   - tag: title
-    content: 'Panel Assistant'
+    content: Panel Assistant
 hero:
-  title: 'Home Assistant pe perete, <span>așa cum trebuie.</span>'
-  tagline: 'Panel Assistant transformă un panou de perete cu Android într-un ecran rapid și fiabil pentru tablourile tale de bord Home Assistant. Dacă panoul are microfon, îl poți folosi și ca asistent vocal. Instalezi și administrezi fiecare panou direct din Home Assistant.'
+  title: Home Assistant pe perete, <span>așa cum trebuie.</span>
+  tagline: Panel Assistant transformă un panou de perete cu Android într-un ecran rapid și fiabil pentru tablourile tale de bord Home Assistant. Dacă panoul are microfon, îl poți folosi și ca asistent vocal. Instalezi și administrezi fiecare panou direct din Home Assistant.
   actions:
-    - text: 'Primii pași'
+    - text: Primii pași
       link: /ro/start/getting-started/
-    - text: 'Instalează în'
+    - text: Instalează în
       link: https://my.home-assistant.io/redirect/marketplace_repository/?owner=panel-assistant&repository=ha-integration&category=integration
       variant: secondary
       attrs:
         data-badge: my-home-assistant
-    - text: 'Este compatibil panoul meu?'
+    - text: Este compatibil panoul meu?
       link: /ro/install/supported-panels/
       variant: secondary
 ---
 
 import Features from '../../../components/home/Features.astro';
+import Figure from '../../../components/home/Figure.astro';
 import Split from '../../../components/home/Split.astro';
 import Spotlight from '../../../components/home/Spotlight.astro';
 import Tiles from '../../../components/home/Tiles.astro';
 
-<Split title="Hardware bun, software care îl ține pe loc">
-
-Panourile de perete cu Android au hardware bun, dar software-ul lasă de dorit. Tabloul de bord răspunde cu întârziere, unele atingeri se pierd, aplicația producătorului se impune pe ecran, iar fiecare marcă vine cu altă aplicație și altă procedură de configurare. Majoritatea utilizatorilor se împacă cu situația. Dacă strici un panou fără butoane și fără o metodă fiabilă de resetare, înlocuirea lui costă.
-
-Panel Assistant oferă o soluție gratuită și cu sursă deschisă. Are un scop simplu, să afișeze rapid și fără complicații tablourile de bord Home Assistant pe perete. Configurezi și administrezi toate panourile la fel, din Home Assistant, fără să le îngrijești sau să le reglezi manual.
-
-</Split>
-
 <Split title="Totul se face în Home Assistant">
 
-Configurarea unui panou Android implică de obicei instrumente de dezvoltare pe laptop, o fereastră de terminal și o pagină de comenzi copiate de pe un forum. Cu Panel Assistant nu ai nevoie de ele. Instalezi, actualizezi și repari fiecare panou din Home Assistant, direct din browserul pe care îl folosești deja.
+[Urmează patru pași](/ro/start/getting-started/) de la un panou neconfigurat la tabloul tău de bord.
 
-**Instalezi, actualizezi și repari din același loc.** Adaugi un panou din Configurare, la fel ca orice alt dispozitiv. Instalezi actualizările din entitatea de actualizare a panoului. Când trebuie să intervii, Home Assistant afișează o remediere care identifică panoul și îți spune ce ai de făcut.
+**Pregătește panoul.** [Pagina hardware a modelului tău](/ro/hardware/) îți arată cum să activezi depanarea în Android și ce alte pregătiri sunt necesare. Pentru aceste pregătiri poate fi nevoie de un computer.
 
-**Instalează din browser.** Instalarea prin USB pornește din Home Assistant, în Chrome sau Edge. Pentru instalarea prin rețea, folosești adresa panoului. [Pagina hardware a modelului tău](/ro/hardware/) îți arată cum să activezi depanarea și ce alte pregătiri sunt necesare. Unele versiuni de firmware pentru [Sonoff NSPanel Pro](/ro/hardware/panels/sonoff/#gaining-adb-and-root-access) ascund comutatorul de depanare. Pe versiunea de firmware testată, `2.6.8-beta.33`, pentru [Tuya TPA10](/ro/hardware/panels/tuya/tpa10/#webview-update-this-first), WebView-ul livrat din fabrică este prea vechi pentru un tablou de bord Home Assistant actual și trebuie actualizat manual. Pentru aceste pregătiri poate fi nevoie de un computer.
+Unele versiuni de firmware pentru [Sonoff NSPanel Pro](/ro/hardware/panels/sonoff/#gaining-adb-and-root-access) ascund comutatorul de depanare. Pe versiunea de firmware testată, `2.6.8-beta.33`, pentru [Tuya TPA10](/ro/hardware/panels/tuya/tpa10/#webview-update-this-first), WebView-ul livrat din fabrică (motorul de navigare web din Android) trebuie actualizat manual. Este prea vechi pentru un tablou de bord Home Assistant actual.
 
-**Verificări înainte de instalare și actualizare.** Panel Assistant verifică dacă aplicația este deja pe panou înainte de instalare. Înainte de actualizare, încearcă să facă o copie de rezervă a setărilor panoului, apoi verifică dacă panoul revine în funcțiune cu versiunea selectată.
+**Instalează din browser.** Instalarea prin USB pornește din Home Assistant, în Chrome sau Edge, cu panoul conectat la computer. Pentru instalarea prin rețea, folosești adresa de rețea a panoului.
+
+**Actualizează și repară.** Instalează fiecare actualizare din entitatea de actualizare a panoului. Când trebuie să intervii, o notificare din secțiunea Reparații din Home Assistant îți spune ce ai de făcut.
+
+Înainte de actualizare, Panel Assistant încearcă să [facă o copie de rezervă a setărilor panoului](/ro/manage/install-safety/#backed-up-before-app-updates). Apoi verifică dacă panoul revine în funcțiune cu versiunea selectată.
 
 </Split>
 
 <Features
   items={[
     {
-      icon: 'gauge',
-      title: 'Performanță pe care o simți',
-      text: 'Tablourile tale de bord primesc doar datele pe care le folosesc, astfel încât panoul răspunde de îndată ce îl atingi.',
-    },
-    {
-      icon: 'screen',
-      title: 'Configurare din Home Assistant',
-      text: 'Adaugi panoul ca pe orice alt dispozitiv, din Configurare, direct în browser, fără să deschizi linia de comandă.',
-    },
-    {
-      icon: 'shield',
-      title: 'Instalare în siguranță',
-      text: 'Poate prelua o aplicație care rulează deja pe un panou din rețea și verifică versiunea instalată înaintea unei instalări prin USB.',
-    },
-    {
       icon: 'chip',
       title: 'Componentele panoului în Home Assistant',
-      text: 'Ecranul, LED-urile, butoanele, releele și senzorii de lumină sau de proximitate apar automat ca entități. Sunt comandate direct, fără biblioteci ale producătorilor.',
-    },
-    {
-      icon: 'wave',
-      title: 'Panoul se adaptează casei',
-      text: 'Ecranul se întunecă odată cu încăperea și se aprinde când te apropii. Dacă panoul nu are senzor, Home Assistant comandă ecranul în locul lui.',
+      text: 'Ecranul, LED-urile, butoanele, releele și senzorii de lumină și de proximitate apar automat ca entități. Sunt comandate direct, fără biblioteci ale producătorilor.',
     },
     {
       icon: 'grid',
@@ -96,52 +74,80 @@ Configurarea unui panou Android implică de obicei instrumente de dezvoltare pe 
 <Spotlight
   title="Doar entitățile folosite de tabloul de bord"
   figure="10–100×"
-  caption="mai puțin trafic cu stările din Home Assistant către panou, măsurat în locuințe reale"
+  caption="mai puțin trafic de date despre stări de la Home Assistant către panou, conform măsurătorilor din locuințe reale"
 >
 
-În mod obișnuit, tabloul de bord de pe un panou de perete primește toate schimbările de stare din casă, chiar dacă nu afișează entitatea respectivă. Într-o instalație mare, un panou cu putere de calcul redusă își petrece timpul decodând datele a mii de entități pe care nu le afișează. De aici vine, de obicei, întârzierea.
+În mod obișnuit, tabloul de bord de pe un panou de perete primește toate schimbările de stare din casă. Într-o instalație mare, aceasta este de obicei cauza întârzierilor pe un panou cu putere de calcul redusă.
 
-Filtrul de entități din Panel Assistant află de ce entități depinde tabloul tău de bord analizându-i configurația și urmărindu-l în funcțiune. Apoi îi cere instanței Home Assistant să le trimită doar pe acelea. Home Assistant filtrează datele înainte să le trimită, așa că restul nu ajung niciodată la panou.
+Filtrul de entități din Panel Assistant învață ce entități folosește tabloul tău de bord. Apoi Home Assistant trimite doar datele acelor entități. [Activează filtrul](/ro/manage/performance/).
 
-Asta face diferența între un panou lent și unul care răspunde de îndată ce îl atingi. [Află cum funcționează și cum activezi filtrul](/ro/manage/performance/).
+<Figure
+  slot="picture"
+  name="filter"
+  alt="Dintre cele 4.118 entități care își schimbă starea într-o locuință, Panel Assistant le lasă să treacă pe cele 54 pe care le folosește tabloul de bord al acestui panou."
+>
+  Măsurători pe aceeași pagină a tabloului de bord, pe două panouri Sonoff NSPanel Pro 86. Aplicația
+  Home Assistant Companion folosește motorul web al panoului, primește toate datele și afișează 5
+  cadre pe secundă. Panel Assistant folosește un motor web mai nou, primește doar datele pe care le
+  folosește și afișează 59.
+</Figure>
 
 </Spotlight>
 
-<Split title="Cum pui panoul în funcțiune, indiferent de firmware">
+<Split title="Panoul tău nu e în listă? Descrie-l și îl poți adăuga">
 
-Cele mai multe panouri vin de pe platforme comerciale din străinătate, cu un manual sumar și fără vreo garanție că vor rula și alte aplicații în afară de cea a producătorului. Afli dacă funcționează abia după ce ai cheltuit bani și ai petrecut seri încercând. Consultă [ghidul panourilor](/ro/install/supported-panels/) înainte să cumperi și vezi ce modele au o metodă de instalare testată și ce cerințe are firmware-ul lor.
+Un panou fără profil propriu folosește profilul Generic. Dacă panoul [îndeplinește cerințele](/ro/install/supported-panels/#what-a-panel-needs), ai în continuare acces la tabloul de bord, la reglarea luminozității, la funcțiile audio și la navigare.
 
-Prima oră e cea mai grea cu orice panou. Panel Assistant se ocupă de ea pentru tine din Home Assistant. Dacă panoul este deja în rețea, introdu adresa în integrare, iar aceasta se ocupă de restul. Dacă este încă în cutie, conectează-l la laptop cu un cablu USB și instalează direct din browser, înainte de a-l monta pe perete. Dacă panoul cere autorizarea depanării, acceptă cererea pe ecranul lui și urmărește instalarea până la capăt.
+Un [profil](/ro/reference/profiles/) este un text simplu care descrie componentele hardware ale panoului. Poți scrie un profil și îl poți da mai departe.
 
-</Split>
-
-<Split title="Panoul tău nu e în listă? Îi poți descrie componentele">
-
-Panel Assistant descrie suportul hardware prin date, fără să schimbe codul. Fiecare model are un profil care arată cum este identificat panoul, ce componente are și prin ce metode pot fi comandate în siguranță ecranul, LED-urile, releele și senzorii. Profilurile sunt fișiere text simple pe care le editezi și le validezi în browser, fără instrumente de dezvoltare și fără recompilare. Un panou încă necunoscut proiectului primește funcțiile de bază din profilul prudent Generic. Îl poți învăța restul și poți da mai departe rezultatul.
+<Figure
+  slot="figure"
+  name="lineup"
+  alt="Același tablou de bord Home Assistant pe panouri de perete de la mai mulți producători, printre care un Tuya TPA10, un Sonoff NSPanel Pro 86P și un Shelly Wall Display X2i."
+/>
 
 </Split>
 
 <Split title="Performanță pe care o poți măsura">
 
-Panourile ieftine sunt lente din motive pe care Panel Assistant ți le arată. Pagina de stare măsoară latența atingerilor, timpul până când poți interacționa, blocajele firului principal de execuție, reîncărcările neașteptate și actualizările de stare pe secundă. Afișează cele trei entități cu cel mai mare volum total de date de stare din ultima oră, împreună cu date despre procesor, memorie și temperatură. Un rând sintetizează măsurătorile și indică cea mai probabilă cauză a încetinirii.
+Pagina de stare a panoului îți arată cât de repede răspunde la o atingere, gradul de utilizare a procesorului și a memoriei și temperatura panoului. [Măsoară performanța panoului tău](/ro/manage/performance/#find-what-is-still-slow).
+
+<Figure
+  slot="figure"
+  name="race"
+  film
+  alt="Două panouri de același model primesc simultan aceleași șapte atingeri. Fiecare are un cronometru care se oprește când ecranul răspunde. Aplicația Home Assistant Companion termină în 14,3 secunde, iar Panel Assistant în 6,1."
+>
+  Aceleași șapte atingeri simultan pe două panouri Sonoff NSPanel Pro 86. Aplicația Home Assistant
+  Companion răspunde în 14,3 secunde, iar Panel Assistant în 6,1 secunde. [Cum s-au făcut
+  măsurătorile](/ro/manage/drag-race/).
+</Figure>
 
 </Split>
 
 <Split title="Îl montezi și își vede de treabă">
 
-Un panou de perete ar trebui să fie ca un întrerupător, mereu la îndemână și fără să-ți ceară atenție. Panel Assistant învață lumina obișnuită din cameră și reduce luminozitatea odată cu ea. Folosește proximitatea calibrată pentru ca gestul ales al mâinii să aprindă ecranul. Eliberează memorie noaptea când ecranul e stins și, după repornire, redeschide singur ultimul tablou de bord care a funcționat.
+Dacă ai un senzor de lumină în panou sau în Home Assistant, poți activa [luminozitatea adaptivă](/ro/manage/adaptive-brightness/). Panoul învață apoi nivelul obișnuit de lumină din cameră și reduce luminozitatea ecranului pe măsură ce se întunecă.
+
+Dacă ai un senzor de proximitate pe care îl poți folosi, poți activa și [aprinderea ecranului la o mișcare a mâinii](/ro/manage/adaptive-proximity/).
+
+După repornire, Panel Assistant redeschide ultimul tablou de bord care a funcționat.
 
 </Split>
 
 <Split title="Vorbește-i panoului">
 
-Un panou cu microfon poate servi ca asistent vocal pentru Assist din Home Assistant, fără să adaugi un dispozitiv separat. Activează funcția din pagina Configurare a panoului. Panoul ascultă local după Okay Nabu, Hey Jarvis, Hey Mycroft sau Alexa și trimite comanda către Home Assistant abia după ce aude una dintre expresii. Apoi redă răspunsul prin difuzor. Fiecare expresie de activare poate folosi propriul flux Assist. Poți antrena și o expresie proprie, iar orice voce de sinteză vocală din Home Assistant poate reda anunțuri prin difuzor. [Configurează asistentul vocal](/ro/manage/voice-assistant/).
+Un panou cu microfon poate servi ca asistent vocal pentru Assist din Home Assistant.
+
+Panoul detectează local expresiile de activare Okay Nabu, Hey Jarvis, Hey Mycroft sau Alexa. Trimite comanda către Home Assistant abia după ce aude una dintre aceste expresii. [Configurează asistentul vocal](/ro/manage/voice-assistant/).
 
 </Split>
 
 <Split title="Software-ul producătorului, sub control">
 
-Panel Assistant preia ecranul de pornire și oferă comenzi pe ecran pentru navigarea pe panourile fără butoane. Împiedică widgetul de control al producătorului să apară peste tabloul tău de bord și este conceput să lase în pace componentele de care depinde funcționarea panoului.
+Panel Assistant preia ecranul de pornire și oferă comenzi pe ecran pentru navigarea pe panourile fără butoane.
+
+Cu acces root sau cu ajutorul utilitarului root, poate împiedica și widgetul de control al producătorului să apară peste tabloul tău de bord. [Alege aplicația de oprit](/ro/manage/vendor-packages/).
 
 </Split>
 
@@ -156,7 +162,7 @@ Panel Assistant preia ecranul de pornire și oferă comenzi pe ecran pentru navi
     },
     {
       title: 'Spune-ne despre panoul tău',
-      href: 'https://github.com/panel-assistant/android/issues',
+      href: 'https://github.com/panel-assistant/ha-integration/issues/new?template=owner_hardware_report.md',
       text: 'Spune-ne ce model ai și ce a funcționat sau trimite profilul pe care l-ai creat.',
     },
     {
@@ -167,18 +173,13 @@ Panel Assistant preia ecranul de pornire și oferă comenzi pe ecran pentru navi
   ]}
 >
 
-În prezent, trei familii de panouri au suport hardware complet, iar proprietarii au confirmat încă trei. Un Shelly Wall Display X2i a fost testat, iar restul familiei Shelly Wall Display este documentat. Ca să adăugăm pe listă fiecare panou Android de perete care merită montat, avem nevoie de dispozitive reale în case reale. Aici ne poți ajuta.
+În prezent, modelele Sonoff NSPanel Pro 86P și 120P, Tuya TPA10, Electron WF1589T și Shelly Wall Display X2i au suport hardware complet. Proprietarii folosesc Panel Assistant pe [încă șase modele](/ro/install/supported-panels/#panel-support-and-owner-reports), iar restul familiei Shelly Wall Display este documentat.
 
 </Tiles>
 
 <Tiles
   title="Află mai multe"
   links={[
-    {
-      title: 'Primii pași',
-      href: '/ro/start/getting-started/',
-      text: 'Patru pași de la un panou neconfigurat la tabloul tău de bord pe perete.',
-    },
     {
       title: 'Cum funcționează',
       href: '/ro/start/what-it-is/',
@@ -190,16 +191,6 @@ Panel Assistant preia ecranul de pornire și oferă comenzi pe ecran pentru navi
       text: 'Panourile documentate, firmware-ul lor și particularitățile fiecărui model.',
     },
     {
-      title: 'Instalează integrarea',
-      href: '/ro/home-assistant/custom-integration/',
-      text: 'Adaugă Panel Assistant din Marketplace.',
-    },
-    {
-      title: 'Instalare prin USB',
-      href: '/ro/install/install-over-usb/',
-      text: 'Un panou nou, un cablu și browserul tău.',
-    },
-    {
       title: 'Depanare',
       href: '/ro/manage/troubleshooting/',
       text: 'Ce probleme apar de obicei și unde să verifici mai întâi.',
@@ -209,15 +200,14 @@ Panel Assistant preia ecranul de pornire și oferă comenzi pe ecran pentru navi
 
 <Split title="Gratuit, deschis și al tău">
 
-Tot ce găsești aici este software gratuit, cu sursă deschisă și licențe permisive. Nu ai nevoie de cont, serviciu cloud sau abonament. Proiectul a fost creat de un utilizator Home Assistant care voia ca panourile de perete să funcționeze pe măsura posibilităților lor. L-a pus la dispoziția tuturor ca să funcționeze și ale tale.
-
-Proiectul este al comunității care îl folosește și îl îmbunătățește. Contribuțiile sunt integrate sub numele autorilor, care sunt creditați pentru ele.
+Tot ce găsești aici este software gratuit, cu sursă deschisă și licențe permisive. Nu există conturi, servicii cloud sau abonamente.
 
 </Split>
 
 <div class="not-content pa-legal">
   Pictograma include marca Home Assistant, care rămâne proprietatea proiectului Home Assistant și nu
-  intră sub incidența licenței acestui proiect. Panel Assistant este un proiect independent, fără
-  afiliere la Home Assistant sau Open Home Foundation și fără aprobarea lor. Toate denumirile de
-  produse, mărcile comerciale și mărcile înregistrate aparțin proprietarilor lor.
+  intră sub incidența licenței acestui proiect. Panel Assistant este un proiect independent, nu este
+  afiliat la Home Assistant sau la Open Home Foundation și nu beneficiază de susținerea oficială a
+  acestora. Toate denumirile de produse, mărcile comerciale și mărcile înregistrate aparțin
+  proprietarilor lor.
 </div>

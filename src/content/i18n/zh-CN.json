@@ -221,5 +221,11 @@
   "floor.ios": "iPhone、iPad 移动版网站",
   "sidebar.choose_install": "选择和安装",
   "sidebar.which_panel_to_buy": "该买哪款面板",
-  "sidebar.is_my_panel_supported": "我的面板受支持吗？"
+  "sidebar.is_my_panel_supported": "我的面板受支持吗？",
+  "hero.stage.pause": "暂停动画",
+  "hero.stage.play": "播放动画",
+  "hero.stage.a": "六个简短场景：响应迅速的仪表盘、语音助手、通知、逐渐变暗并进入休眠的屏幕、来自 Home Assistant 的更新，以及备份、实体和日志。",
+  "hero.stage.b": "在网络中发现面板，或在浏览器中通过 USB 安装面板，然后由设置向导完成配置。",
+  "hero.stage.c": "壁挂式面板与管理它的 Home Assistant 窗口保持同步：从 Home Assistant 添加面板后，面板响应触摸、进入休眠、被唤醒并回应语音请求。",
+  "hero.stage.d": "五款不同的壁挂式面板显示同一个 Home Assistant 仪表盘，同步亮起、变暗并从休眠中唤醒。"
 }

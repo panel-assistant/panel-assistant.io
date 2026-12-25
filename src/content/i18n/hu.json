@@ -221,5 +221,11 @@
   "floor.ios": "iPhone, mobilwebhelyek iPaden",
   "sidebar.choose_install": "Kiválasztás és telepítés",
   "sidebar.which_panel_to_buy": "Melyik panelt érdemes megvenni?",
-  "sidebar.is_my_panel_supported": "Támogatott a panelem?"
+  "sidebar.is_my_panel_supported": "Támogatott a panelem?",
+  "hero.stage.pause": "Animáció szüneteltetése",
+  "hero.stage.play": "Animáció lejátszása",
+  "hero.stage.a": "Hat rövid jelenet: gyors irányítópultok, hangasszisztens, értesítések, egy elsötétülő és alvó módba lépő képernyő, frissítések a Home Assistantból, valamint biztonsági mentések, entitások és naplók.",
+  "hero.stage.b": "A rendszer észlel egy panelt a hálózaton, vagy a böngészőből USB-n keresztül telepíti. Ezután egy varázsló befejezi a beállítást.",
+  "hero.stage.c": "Egy fali panel és az azt kezelő Home Assistant-ablak összhangban működik: a panelt a Home Assistantból adják hozzá, majd reagál egy érintésre, alvó módba lép, felébred és válaszol egy szóbeli kérésre.",
+  "hero.stage.d": "Öt különböző fali panel ugyanazt a Home Assistant-irányítópultot mutatja. Egyszerre világosodnak ki, halványulnak el és ébrednek fel."
 }

@@ -1,16 +1,26 @@
 ---
 title: Yhteisö
 description: Täällä voit kysyä, ilmoittaa ongelmista ja keskustella Panel Assistantista.
+sourceCommit: ddc350b75d2afec0254271654c0983d1ed5056ff
 ---
 
-## Näiden sivujen kommentit
+<a id="problems"></a>
 
-Ohjesivujen alareunassa on kommenttiosio. Jos kommentit ovat piilossa ja **Kommentit**-osiossa näkyy painike, lataa kommentit ensin painikkeella. Jos sinulla on GitHub-tili, voit kommentoida ja vastata suoraan siellä. Ilman tiliä voit avata kommenttien alta kohdan **Kommentoi ilman GitHub-tiliä** ja lähettää kommenttisi lomakkeella. Kummallakin tavalla kommentti päätyy samaan keskusteluun. Näin korjaus tai vinkki pysyy sen sivun yhteydessä, jota se koskee.
+## Ongelmat
 
-## Ongelmat ja virheet
+[Ilmoita Panel Assistantin ongelmasta](https://panel-assistant.io/go/issues). Tarvitset siihen GitHub-tilin. Jos sinulla ei ole tiliä, kysy [Discordissa](https://panel-assistant.io/go/discord).
 
-Ilmoita Panel Assistantin ongelmista [virheseurannassa](https://panel-assistant.io/go/issues).
+<a id="chat"></a>
 
 ## Keskustelu
 
-Jos sinulla on lyhyt kysymys tai haluat vain jutella, liity [Discord-palvelimelle](https://panel-assistant.io/go/discord). Jos kysymyksesi on pidempi tai sinulla on idea, aloita ketju [GitHub-keskusteluissa](https://github.com/panel-assistant/ha-integration/discussions).
+- Lyhyt kysymys: liity [Discord-palvelimelle](https://panel-assistant.io/go/discord).
+- Pidempi kysymys tai idea: kirjoita [GitHub Discussions](https://github.com/panel-assistant/ha-integration/discussions) -osioon.
+
+<a id="comments-on-these-pages"></a>
+
+## Näiden sivujen kommentit
+
+Jos haluat ehdottaa korjausta tai lisätä vinkin, kirjoita kommentti kyseisen sivun alareunaan. Jos kommentit ovat piilossa, lataa ne painamalla **Kommentit**-otsikon alla olevaa painiketta.
+
+Jos sinulla on GitHub-tili, voit kommentoida ja vastata suoraan sivulla. Ilman tiliä voit avata kommenttien alta kohdan **Kommentoi ilman GitHub-tiliä** ja lähettää kommenttisi lomakkeella.

@@ -1,51 +1,48 @@
 ---
 title: Hogyan működik?
-description: Mit telepít a Panel Assistant a panelre, mi marad a Home Assistantban, és miért lehet a teljes projekt nyílt forráskódú.
+description: Mit telepít a Panel Assistant a panelre, és mi marad a Home Assistantban?
+sourceCommit: ddc350b75d2afec0254271654c0983d1ed5056ff
 ---
 
-A Panel Assistant két részből áll. Az egyik a Home Assistantban működik. Ezt látod és használod. A másik minden panelen fut, és ez gondoskodik arról, hogy a panel gyorsan reagáljon.
+A Panel Assistant két részből áll: egy integrációból a Home Assistantban és egy alkalmazásból minden panelen. Az alkalmazást az integráció telepíti helyetted. Kezdésként kövesd az [Első lépések](/hu/start/getting-started/) útmutatót.
 
 <a id="in-home-assistant-the-integration"></a>
 
 ## Az integráció a Home Assistantban
 
-Az integrációt a Közösségi tárból (Marketplace) telepítheted. Itt adhatsz hozzá panelt. Minden panel önálló eszközként jelenik meg, saját állapottal és diagnosztikai adatokkal. A rendszergazdák a Panel Assistant oldalsávjában kiválaszthatják a panelt, és a panel saját webes felületét közvetlenül a Home Assistantban használhatják.
+Ha a Home Assistant 2026.11-es vagy újabb verzióját használod, telepítsd az integrációt a Marketplace-ről. A 2026.8.3-as verziótól a 2026.10-esig [használd a HACS-t](/hu/home-assistant/custom-integration/).
 
-Az integráció egyben a telepítő is. Add meg egy új panel címét, vagy csatlakoztasd az új panelt a laptopodhoz. A telepítő ellenőrzi, mi van már a panelen, telepíti és elindítja a panelalkalmazást, és csak ezután hozza létre az eszközt. <span lang="en">If a panel is already running the app, it adopts it instead.</span>
+Add meg az integrációnak az új panel hálózati címét, vagy csatlakoztasd a panelt a laptopodhoz. Az integráció ellenőrzi a panelt, telepíti és elindítja az alkalmazást, majd létrehozza az eszközt.
+
+Ha a panelen már fut az alkalmazás, az integráció újratelepítés nélkül hozzáadja a panelt.
+
+Minden panel önálló eszközként jelenik meg, saját állapottal és diagnosztikai adatokkal. A rendszergazdák a Panel Assistant oldalsávjából a panel saját webes felületét is megnyithatják.
 
 <a id="on-the-panel-the-app"></a>
 
 ## Az alkalmazás a panelen
 
-A fali panel egy kis, Androidot futtató számítógép. A legtöbb ilyen panel a hozzá mellékelt szoftver miatt tűnik lassúnak. A Panel Assistant ennek a szoftvernek a lényeges részét a saját alkalmazásával váltja ki, amely három feladatot lát el.
+- **Megjeleníti a meglévő Home Assistant-irányítópultodat.** Ha a beállítás során felkínált lehetőségek között szerepel az entitásszűrés, és bekapcsolod, az alkalmazás csak az irányítópult által használt entitásokat kéri le. Egy olcsó panelnél leginkább ezen múlik, hogy akadozik-e a felület, vagy késés nélkül reagál.
+- **Vezérli a panel hardverét.** A modelled kijelzője, LED-jei, gombjai, reléi és érzékelői entitásokként jelennek meg a Home Assistantban. Ha egy funkció hiányzik, az alkalmazás kihagyja, vagy elérhetetlenként jeleníti meg, és megadja az okát.
+- **A kezdőképernyőt is kezeli.** Az alkalmazás átveszi a gyári kezdőképernyő helyét, amelyet [eltávolításkor](/hu/manage/removal-risks/#what-removal-does) a rendszer megpróbál visszaállítani. A gomb nélküli paneleken képernyőn megjelenő navigációs elemeket biztosít, a hálózatodon pedig elérhetővé tesz egy állapotoldalt.
+- **Magától helyreáll**, ha valami elromlik.
 
-- **Megjeleníti az irányítópultot.** Az alkalmazás maga tölti be a meglévő Home Assistant-irányítópultot. Bekapcsolt entitásszűrésnél megtanulja, mely entitásokat használja az irányítópult, és csak ezeket kéri le a Home Assistanttól. Egy olcsó panelnél leginkább ezen múlik, hogy akadozik-e a felület vagy késés nélkül reagál.
-- **Vezérli a panel hardverét.** Az alkalmazás közvetlenül vezérli a kijelzőt, annak fényerejét és alvó állapotát, valamint a LED-eket, a gombokat, a reléket, a közelség- és fényérzékelőket és a modell egyéb hardverelemeit. Ezek a Home Assistantban a panel eszközéhez tartozó entitásokként jelennek meg. Minden modellt hardverprofil ír le. Ez egy egyszerű szöveges leírás, amelyet fejlesztőeszközök nélkül, a panel böngészőből elérhető felületén olvashatsz, szerkeszthetsz és ellenőrizhetsz. Egy kompatibilis, ARM-alapú, Androidot futtató panel, amellyel a projekt még nem találkozott, az óvatosan összeállított Generic profillal indul. Ez azokat a funkciókat adja, amelyeket bármely Android-eszköz biztosíthat, így az irányítópultot, az érzékelőket, a fényerő-szabályozást, a hangot és a navigációt. A többi funkció a profil bővítésével válik elérhetővé. Működés közben a panel minden megadott képességet ellenőriz, mielőtt használná. A felületen látszik, melyik funkció nem érhető el és miért. Ha egy profil induláskor hibát okoz, a panel visszaáll az utolsó működő profilra.
-- **Célkészülékként működik.** Az alkalmazás átveszi a gyári indítóprogram helyét, a gomb nélküli paneleken képernyőn elérhető navigációt ad, a hálózatodon elérhetővé teszi a saját állapotoldalát, és <span lang="en">recovers on its own when something goes wrong, so a panel can be fitted once and left alone.</span>
+Egyes modellekhez saját [hardverprofil](/hu/reference/profiles/) tartozik. Ez egy egyszerű szövegfájl, amelyet a böngésződben szerkeszthetsz.
 
-Az alkalmazás neve ha-paneld. A név abból az időből származik, amikor más irányítópult-alkalmazások támaszkodtak rá háttérszolgáltatásként. Azóta a termék teljes paneloldali része lett belőle. Találkozni fogsz ezzel a névvel a referenciadokumentációban és a panel saját állapotoldalán. Elég, ha felismered. A Panel Assistant használatához nem kell beírnod vagy fejben tartanod.
+A saját profil nélküli [kompatibilis panel](/hu/install/supported-panels/#what-a-panel-needs) a Generic profillal indul. Ez támogatja az irányítópultot, a fényerő-szabályozást, a hangot, a navigációt és a szabványos Android-érzékelőket, például a fény- és közelségérzékelőt. A LED-ekhez, a gombokhoz és a relékhez a modelledhez készült profil kell, amelyet [kérhetsz vagy magad is megírhatsz](/hu/install/supported-panels/#every-other-android-panel).
 
-<a id="why-it-can-be-open-source"></a>
-
-## Miért lehet nyílt forráskódú?
-
-A legtöbb panelgyártó zárt forráskódú programkönyvtárakat mellékel a hardver kezeléséhez, amelyeket kizárólag a saját alkalmazásuk használhat. A ha-paneld ezeket nem használja. Minden panel hardverét közvetlenül, a saját, modellenként összeállított profiljaival vezérli. Sok munka volt ezek elkészítésével, és ezek teszik egyáltalán lehetővé, hogy a projekt kezelje a panelhardvert. A projekt ezért tehető ingyenesen hozzáférhetővé. Mivel nem tartalmaz gyártói kódot, a panelek márkájától függetlenül lehet szabad és nyílt forráskódú, megengedő licencekkel.
-
-Ezért a projektnek a hardvertámogatáshoz van a legnagyobb szüksége segítségre. Minden panelről érkező beszámoló segít jobbá tenni a következő profilt, akár működik a panel, akár nem. A támogatás aktuális állapotát a [Panel kiválasztása](/hu/install/supported-panels/) oldalon találod.
+A webhely egyes oldalain az alkalmazás ha-paneld néven szerepel. Ez ugyanaz az alkalmazás, így semmi mást nem kell telepítened.
 
 <a id="where-the-pieces-live"></a>
 
 ## Hol találhatók az egyes részek?
 
-| Rész                   | Feladata                                                                                                    | Hol található?                                                                      |
-| ---------------------- | ----------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
-| Panel Assistant        | A Home Assistant-integráció részei a telepítő, az eszközök, <span lang="en">and the all-panels page.</span> | [panel-assistant/ha-integration](https://github.com/panel-assistant/ha-integration) |
-| ha-paneld              | A panelen futó alkalmazás, benne az irányítópult, a hardvervezérlés, az indítóprogram és az állapotoldal.   | [panel-assistant/android](https://github.com/panel-assistant/android)               |
-| Hardverprofilok        | Modellenként megadják az alkalmazásnak, milyen hardverelemek vannak a panelben, és hogyan vezérelje őket.   | [Hardverreferencia](/hu/hardware/)                                                  |
-| Referenciadokumentáció | Az API, a hardverprofilok és a biztonsági modell részletes leírása.                                         | [Referencia](/hu/reference/api/)                                                    |
+Az [integráció](https://github.com/panel-assistant/ha-integration) és az [alkalmazás](https://github.com/panel-assistant/android) egyaránt ingyenes és nyílt forráskódú. Egyik sem tartalmaz gyártói kódot.
 
 <a id="what-it-is-not"></a>
 
 ## A projekt határai
 
-A Panel Assistant külön erre a célra használt fali panelekhez készült. Tableten és telefonon is futhat, de az akkumulátoros készülékekhez ilyen használatnál kábel kell. A kialakítás alapja egy hálózati áramról működő panel, amelyet egyszer beállítasz, aztán magára hagyhatsz. Az alkalmazás a meglévő irányítópultjaidat futtatja. Új irányítópultot nem lehet vele létrehozni. A fejlesztés még tart. A cél minden paneltípus hardverének támogatása és minden panel beavatkozás nélküli felügyelete.
+A Panel Assistant külön erre a célra használt, hálózati áramról működő fali panelekhez készült. Tableten és telefonon is futhat, de nem ezekre az eszközökre tervezték. A meglévő irányítópultjaidat futtatja. Új irányítópultot nem lehet vele létrehozni.
+
+A Panel Assistant még nincs kész, és a hardvertámogatás modellenként eltér. A saját modelledet a [Támogatott a panelem?](/hu/install/supported-panels/) oldalon ellenőrizheted.

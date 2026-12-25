@@ -224,5 +224,11 @@
   "floor.ios": "iPhone, mobilwebsteder på iPad",
   "sidebar.choose_install": "Vælg og installér",
   "sidebar.which_panel_to_buy": "Hvilket panel skal du købe?",
-  "sidebar.is_my_panel_supported": "Er mit panel understøttet?"
+  "sidebar.is_my_panel_supported": "Er mit panel understøttet?",
+  "hero.stage.pause": "Sæt animationen på pause",
+  "hero.stage.play": "Afspil animationen",
+  "hero.stage.a": "Seks korte scener: hurtige dashboards, en stemmeassistent, notifikationer, en skærm, der dæmpes og går i dvale, opdateringer fra Home Assistant samt sikkerhedskopier, entiteter og logfiler.",
+  "hero.stage.b": "Et panel findes på netværket eller installeres via USB fra browseren. Derefter fuldfører en guide opsætningen.",
+  "hero.stage.c": "Et vægpanel og det Home Assistant-vindue, der styrer det, følges ad: Panelet tilføjes fra Home Assistant, reagerer på berøring, går i dvale, vågner og besvarer en mundtlig forespørgsel.",
+  "hero.stage.d": "Fem forskellige vægpaneler viser det samme Home Assistant-dashboard, lyser op, dæmpes og vågner samtidig."
 }

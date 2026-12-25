@@ -1,17 +1,24 @@
 ---
 title: Comunità
 description: Dove fare domande, segnalare problemi e parlare di Panel Assistant.
-sourceCommit: f84c3d3fbf79006c96fdb0539ba346aaa9ff6435
+sourceCommit: ddc350b75d2afec0254271654c0983d1ed5056ff
 ---
 
-## Commenti su queste pagine
+<a id="problems"></a>
 
-Le pagine della documentazione hanno una sezione commenti in fondo. Se i commenti sono nascosti e nella sezione **Commenti** compare un pulsante, usalo per caricarli prima di proseguire. Con un account GitHub puoi commentare e rispondere direttamente lì. Senza un account, apri **Commenta senza un account GitHub** sotto i commenti e pubblica dal modulo. In entrambi i casi il commento finisce nella stessa discussione, così una correzione o un consiglio rimane accanto alla pagina a cui si riferisce.
+## Problemi
 
-## Problemi e bug
-
-Segnala un problema con Panel Assistant nel [tracker delle segnalazioni](https://panel-assistant.io/go/issues).
+[Segnala un problema con Panel Assistant](https://panel-assistant.io/go/issues). Serve un account GitHub. Se non ne hai uno, chiedi su [Discord](https://panel-assistant.io/go/discord).
 
 ## Chat
 
-Per una domanda veloce o una conversazione, unisciti al [server Discord](https://panel-assistant.io/go/discord). Per una domanda più lunga o un’idea, apri una discussione nelle [GitHub Discussions](https://github.com/panel-assistant/ha-integration/discussions).
+- Domanda veloce: unisciti al [server Discord](https://panel-assistant.io/go/discord).
+- Domanda più lunga o un’idea: scrivi su [GitHub Discussions](https://github.com/panel-assistant/ha-integration/discussions).
+
+<a id="comments-on-these-pages"></a>
+
+## Commenti su queste pagine
+
+Per correggere una pagina o aggiungere un consiglio, lascia un commento in fondo alla pagina. Se i commenti sono nascosti, premi il pulsante sotto **Commenti** per caricarli.
+
+Con un account GitHub puoi commentare e rispondere direttamente sulla pagina. Se non ne hai uno, apri **Commenta senza un account GitHub** sotto i commenti e pubblica dal modulo.

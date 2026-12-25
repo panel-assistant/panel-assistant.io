@@ -1,51 +1,48 @@
 ---
 title: Toimintaperiaate
-description: Mitä Panel Assistant tuo paneeliin, mikä jää Home Assistantiin ja miksi koko ohjelmisto voi olla avointa lähdekoodia.
+description: Mitä Panel Assistant tuo paneeliin ja mikä jää Home Assistantiin.
+sourceCommit: ddc350b75d2afec0254271654c0983d1ed5056ff
 ---
 
-Panel Assistant koostuu kahdesta osasta. Näet ja käytät ensimmäistä Home Assistantissa. Toinen toimii jokaisessa paneelissa ja saa paneelin reagoimaan nopeasti.
+Panel Assistant koostuu kahdesta osasta. Home Assistantissa toimii integraatio ja jokaisessa paneelissa sovellus. Integraatio asentaa sovelluksen puolestasi. Aloita seuraamalla [aloitusohjeita](/fi/start/getting-started/).
 
 <a id="in-home-assistant-the-integration"></a>
 
 ## Integraatio Home Assistantissa
 
-Integraatio asennetaan Markkinapaikalta (Marketplace). Paneelit lisätään integraatioon, ja kukin paneeli näkyy laitteena, jolla on omat tila- ja diagnostiikkatiedot. Ylläpitäjä voi valita paneelin sivupalkin Panel Assistant -kohdasta ja käyttää paneelin omaa verkkokäyttöliittymää Home Assistantissa.
+Jos käytössäsi on Home Assistant 2026.11 tai uudempi, asenna integraatio Marketplacesta. Versioissa 2026.8.3–2026.10 [käytä HACSia](/fi/home-assistant/custom-integration/).
 
-Integraatio toimii myös asennusohjelmana. Anna uuden paneelin osoite tai liitä paneeli kannettavaan tietokoneeseen. Asennusohjelma tarkistaa, mitä paneelissa jo on, asentaa paneelisovelluksen, käynnistää sen ja luo laitteen vasta sen jälkeen. <span lang="en">If a panel is already running the app, it adopts it instead.</span>
+Anna integraatiolle uuden paneelin verkko-osoite tai liitä paneeli kannettavaan tietokoneeseesi. Integraatio tarkistaa paneelin, asentaa sovelluksen, käynnistää sen ja luo sitten laitteen.
+
+Jos sovellus on jo käynnissä paneelissa, integraatio lisää paneelin asentamatta sovellusta uudelleen.
+
+Kukin paneeli näkyy laitteena, jolla on omat tila- ja diagnostiikkatiedot. Ylläpitäjät voivat myös avata paneelin oman verkkokäyttöliittymän Panel Assistantin sivupalkista.
 
 <a id="on-the-panel-the-app"></a>
 
 ## Sovellus paneelissa
 
-Seinäpaneeli on pieni Android-tietokone. Useimmat paneelit tuntuvat hitailta niiden mukana tulleen ohjelmiston takia. Panel Assistant korvaa olennaisen osan siitä omalla sovelluksellaan, jolla on kolme tehtävää.
+- **Näyttää nykyisen Home Assistant -kojelautasi.** Käyttöönotto saattaa tarjota mahdollisuuden suodattaa entiteettejä. Silloin sovellus pyytää vain kojelaudan käyttämät entiteetit. Edullisessa paneelissa juuri tämä ratkaisee pitkälti, toimiiko kojelauta sujuvasti vai takkuileeko se.
+- **Ohjaa paneelin laitteistoa.** Mallisi näyttö, LED-valot, painikkeet, releet ja anturit näkyvät Home Assistantissa entiteetteinä. Jos jokin toiminto puuttuu, se jätetään pois tai merkitään poissa käytöstä olevaksi ja kerrotaan syy.
+- **Hallitsee aloitusnäyttöä.** Sovellus korvaa valmistajan aloitusnäytön, jonka [asennuksen poisto](/fi/manage/removal-risks/#what-removal-does) yrittää palauttaa. Sovellus tuo painikkeettoman paneelin näytölle navigointitoiminnot ja tarjoaa tilasivun lähiverkossasi.
+- **Palautuu itsestään**, kun jokin menee vikaan.
 
-- **Näyttää kojelautasi.** Sovellus lataa itse nykyisen Home Assistant -kojelautasi. Kun entiteettisuodatus on käytössä, sovellus oppii, mitä entiteettejä kojelauta käyttää, ja pyytää Home Assistantilta vain ne. Edullisessa paneelissa juuri tämä ratkaisee pitkälti, toimiiko kojelauta sujuvasti vai takkuileeko se.
-- **Ohjaa paneelin laitteistoa.** Sovellus ohjaa suoraan näyttöä, näytön kirkkautta ja lepotilaa, LED-valoja, painikkeita, releitä, lähestymis- ja valoantureita sekä mallin muuta laitteistoa. Nämä toiminnot näkyvät entiteetteinä paneelin omalla laitteella Home Assistantissa. Jokaisen mallin kuvaus on pelkkää tekstiä sisältävä laitteistoprofiili, jota voit lukea, muokata ja validoida paneelissa selaimella ilman kehittäjätyökaluja. Jos projekti ei vielä tunne yhteensopivaa ARM-pohjaista Android-paneelia, se käynnistyy varovaisella Generic-profiililla. Se tarjoaa Android-laitteen yleiset kojelauta-, anturi-, kirkkaus-, ääni- ja navigointitoiminnot. Muut toiminnot tulevat käyttöön, kun profiilia täydennetään. Paneeli tarkistaa käytön aikana jokaisen profiilissa määritellyn toiminnon ennen sen käyttämistä. Jos jokin toiminto puuttuu, se näkyy lukittuna ja syy kerrotaan. Jos paneeli ei käynnisty profiililla, se palaa viimeksi toimineeseen profiiliin.
-- **Toimii kuin kodinkone.** Sovellus korvaa valmistajan käynnistyssovelluksen, tuo napittoman paneelin näytölle navigointitoiminnot ja tarjoaa lähiverkossasi oman tilasivun ja <span lang="en">recovers on its own when something goes wrong, so a panel can be fitted once and left alone.</span>
+Joillakin malleilla on oma [laitteistoprofiili](/fi/reference/profiles/). Se on pelkkää tekstiä sisältävä tiedosto, jota voit muokata selaimessa.
 
-Sovelluksen nimi on ha-paneld. Nimi juontaa juurensa siihen, että sovellus oli aluksi muiden kojelautaohjelmistojen taustalla toimiva apuohjelma. Sittemmin siitä on kasvanut koko paneelissa toimiva osa tuotteesta. Nimi tulee vastaan viiteohjeissa ja paneelin omalla tilasivulla. Se on hyvä tunnistaa, mutta sinun ei tarvitse kirjoittaa tai edes ajatella sitä, kun käytät Panel Assistantia.
+Jos [yhteensopivalle paneelille](/fi/install/supported-panels/#what-a-panel-needs) ei ole omaa profiilia, se käynnistyy Generic-profiililla. Se kattaa kojelaudan, kirkkauden, äänen, navigoinnin ja Androidin vakioanturit, kuten valo- ja lähestymisanturit. LED-valot, painikkeet ja releet tarvitsevat mallikohtaisen profiilin, jonka voit [pyytää tai kirjoittaa itse](/fi/install/supported-panels/#every-other-android-panel).
 
-<a id="why-it-can-be-open-source"></a>
-
-## Miksi lähdekoodi voi olla avointa
-
-Useimmat paneelivalmistajat toteuttavat laitteistotuen suljetuilla kirjastoilla, jotka on tarkoitettu vain niiden omien sovellusten käyttöön. ha-paneld ei käytä näitä kirjastoja. Se ohjaa paneelin laitteistoa suoraan mallikohtaisten profiiliensa avulla. Profiilit ovat vaatineet paljon työtä ja mahdollistavat koko projektin laitteistotuen. Koska ohjelmistossa ei ole valmistajien koodia, koko ohjelmisto voidaan tarjota maksutta avoimena lähdekoodina sallivilla lisensseillä ja paneelin merkistä riippumatta.
-
-Samasta syystä projekti tarvitsee eniten apua juuri laitteistotuessa. Jokainen paneelista saatu raportti auttaa parantamaan seuraavaa profiilia riippumatta siitä, toimiko paneeli vai ei. Nykyisen tukitilanteen näet sivulta [Valitse paneeli](/fi/install/supported-panels/).
+Joillakin tämän sivuston sivuilla sovelluksesta käytetään nimeä ha-paneld. Kyseessä on sama sovellus, joten mitään ylimääräistä ei tarvitse asentaa.
 
 <a id="where-the-pieces-live"></a>
 
 ## Mistä osat löytyvät
 
-| Osa                 | Tehtävä                                                                                                              | Sijainti                                                                            |
-| ------------------- | -------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
-| Panel Assistant     | Home Assistant -integraatio, johon kuuluvat asennusohjelma, laitteet <span lang="en">and the all-panels page.</span> | [panel-assistant/ha-integration](https://github.com/panel-assistant/ha-integration) |
-| ha-paneld           | Paneelisovellus, joka hoitaa kojelaudan, laitteiston ohjauksen, käynnistyssovelluksen ja tilasivun.                  | [panel-assistant/android](https://github.com/panel-assistant/android)               |
-| Laitteistoprofiilit | Mallikohtaiset kuvaukset kertovat sovellukselle, mitä paneelissa on ja miten laitteistoa ohjataan.                   | [Laitteiston viitetiedot](/fi/hardware/)                                            |
-| Viiteohjeet         | Tarkat tiedot rajapinnasta, laitteistoprofiileista ja tietoturvamallista.                                            | [Viitetiedot](/fi/reference/api/)                                                   |
+[Integraatio](https://github.com/panel-assistant/ha-integration) ja [sovellus](https://github.com/panel-assistant/android) ovat maksuttomia ja niiden lähdekoodi on avoin. Kumpikaan ei sisällä laitevalmistajien koodia.
 
 <a id="what-it-is-not"></a>
 
 ## Käyttötarkoitus ja rajat
 
-Panel Assistant on tehty siihen käyttöön varatuille seinäpaneeleille. Se toimii myös tableteissa ja puhelimissa, mutta akkulaitekin tarvitsee virtajohdon. Lähtökohtana on verkkovirralla toimiva paneeli, joka otetaan käyttöön kerran ja toimii sen jälkeen ilman jatkuvaa huolenpitoa. Panel Assistant näyttää nykyiset kojelautasi eikä tarjoa työkalua niiden rakentamiseen. Kehitys jatkuu. Tavoitteena on tukea kaikenlaisia laitteistoja ja hallita jokaista paneelia ilman käsin tehtävää työtä.
+Panel Assistant on tarkoitettu verkkovirralla toimiville seinäpaneeleille, jotka on varattu tähän käyttöön. Se toimii myös tableteissa ja puhelimissa, mutta sitä ei ole suunniteltu niille. Panel Assistant näyttää nykyiset kojelautasi eikä luo uusia.
+
+Panel Assistant ei ole vielä valmis, ja laitteistotuki vaihtelee malleittain. Tarkista oman mallisi tuki sivulta [Onko paneelini tuettu?](/fi/install/supported-panels/)

@@ -1,17 +1,26 @@
 ---
 title: Społeczność
 description: Gdzie zadawać pytania, zgłaszać problemy i rozmawiać o Panel Assistant.
-sourceCommit: a6e17b469e044c9ae7e6bd6de31c8d0b08550738
+sourceCommit: ddc350b75d2afec0254271654c0983d1ed5056ff
 ---
 
-## Komentarze na tych stronach
+<a id="problems"></a>
 
-Strony dokumentacji mają na dole sekcję komentarzy. Jeśli komentarze są ukryte, a w sekcji **Komentarze** widać przycisk, użyj go, aby je najpierw załadować. Jeśli masz konto GitHub, możesz tam bezpośrednio komentować i odpowiadać. Jeśli go nie masz, otwórz **Skomentuj bez konta na GitHubie** pod komentarzami i wyślij wpis przez formularz. Tak czy inaczej komentarz trafia do tej samej dyskusji, więc poprawka czy wskazówka zostaje obok strony, której dotyczy.
+## Problemy
 
-## Problemy i błędy
+[Zgłoś problem z Panel Assistant](https://panel-assistant.io/go/issues). Do tego potrzebujesz konta na GitHubie. Jeśli go nie masz, zapytaj na [Discordzie](https://panel-assistant.io/go/discord).
 
-Zgłoś problem z Panel Assistant w [systemie zgłoszeń](https://panel-assistant.io/go/issues).
+<a id="chat"></a>
 
 ## Czat
 
-Jeśli masz szybkie pytanie lub chcesz pogadać, dołącz do [serwera na Discordzie](https://panel-assistant.io/go/discord). Jeśli masz dłuższe pytanie lub pomysł, załóż wątek w [GitHub Discussions](https://github.com/panel-assistant/ha-integration/discussions).
+- Krótkie pytanie: dołącz do [serwera na Discordzie](https://panel-assistant.io/go/discord).
+- Dłuższe pytanie lub pomysł: załóż wątek w [GitHub Discussions](https://github.com/panel-assistant/ha-integration/discussions).
+
+<a id="comments-on-these-pages"></a>
+
+## Komentarze na tych stronach
+
+Aby zaproponować poprawkę lub dodać wskazówkę, zostaw komentarz na dole danej strony. Jeśli komentarze są ukryte, naciśnij przycisk pod nagłówkiem **Komentarze**, aby je załadować.
+
+Jeśli masz konto na GitHubie, możesz komentować i odpowiadać bezpośrednio na stronie. Jeśli go nie masz, otwórz **Skomentuj bez konta na GitHubie** pod komentarzami i wyślij komentarz przez formularz.

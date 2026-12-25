@@ -1,116 +1,131 @@
 ---
 title: Erste Schritte
-description: In wenigen Minuten vom uneingerichteten Android-Wandpanel zum Home Assistant-Dashboard, mit Home Assistant als Begleiter bei jedem Schritt.
-sourceCommit: e919a9dd655eb7095993ae5e1e3b5dbe7af600c4
+description: In wenigen Minuten vom noch nicht eingerichteten Android-Wandpanel zu deinem Home Assistant-Dashboard. Home Assistant führt dich durch jeden Schritt.
+sourceCommit: ddc350b75d2afec0254271654c0983d1ed5056ff
 ---
 
-Wenn du schon einmal ein Wandpanel oder einen Kiosk eingerichtet hast, erinnerst du dich wahrscheinlich an den Ablauf: Apps manuell installieren, nach einer Browser-Engine suchen, die ein Dashboard darstellen kann, Einstellungen erraten und dem nächsten Neustart nie ganz trauen. Die Einrichtung mit Panel Assistant wird dich angenehm überraschen. Du kannst in wenigen Minuten fertig sein, und selbst wenn das Panel schon an der Wand hängt, musst du nicht von deinem Stuhl aufstehen. Na gut, vielleicht einmal ;-)
+Du brauchst Home Assistant 2026.8.3 oder neuer und ein ARM-Wandpanel mit Android 8.0 oder neuer und Debugging-Zugang. Prüfe zuerst dein Modell im [Panel-Leitfaden](/de/install/supported-panels/).
 
-Bei jedem Panel ist die erste Stunde der schwierige Teil. Panel Assistant übernimmt diese Stunde für dich, direkt aus Home Assistant heraus. Wenn das Panel bereits in deinem Netzwerk ist, gib der Integration seine Adresse, und sie erledigt den Rest. Wenn es noch in der Verpackung liegt, schließe es mit einem USB-Kabel an deinen Laptop an und installiere direkt aus deinem Browser, bevor es überhaupt an die Wand kommt. Wenn das Panel dich auffordert, das Debugging zu autorisieren, bestätige die Aufforderung auf seinem Bildschirm und verfolge anschließend die Installation bis zum Ende.
+<a id="1-install-the-integration"></a>
 
 ## 1. Die Integration installieren
 
-Ab Home Assistant **2026.11** installierst du Panel Assistant unter **Einstellungen**, **Marketplace**. Auf unterstützten älteren Versionen, **2026.8.3 bis 2026.10**, installierst du es über HACS und startest Home Assistant neu. Marketplace ermöglicht die Einrichtung unter Umständen sofort; befolge zuerst jede Aufforderung zum Neustart. Dies ist das Einzige, was du von Hand installierst. [Integration installieren](/de/home-assistant/custom-integration/) erklärt beide Wege und Updates.
+- **2026.11 oder neuer:** Öffne **Einstellungen**, dann **Marketplace** und installiere Panel Assistant. Starte Home Assistant neu, wenn du dazu aufgefordert wirst.
+- **2026.8.3 bis 2026.10:** [Installiere Panel Assistant über HACS](/de/home-assistant/custom-integration/) und starte anschließend Home Assistant neu.
 
-## 2. Debugging auf dem Panel einschalten
+<a id="2-switch-on-debugging"></a>
 
-Öffne die Entwickleroptionen auf dem Panel: Öffne bei den meisten Panels **Einstellungen**, dann **Über das Gerät** und tippe siebenmal auf **Build-Nummer**. Aktiviere dann **USB-Debugging**, wenn du das Panel per Kabel anschließt, oder **Netzwerk-ADB auf TCP-Port 5555** für den Netzwerkweg. Nicht jedes Panel hat einen Schalter für Netzwerk-ADB; die [Hardwareseiten](/de/hardware/) nennen bekannte Zugangswege und weisen darauf hin, wenn der erste Zugang nicht verifiziert ist. Wenn kein Netzwerkzugang verfügbar ist, nutze USB, sobald USB-Debugging und ein USB-Datenanschluss für dein Modell bestätigt sind. [Panel vorbereiten](/de/install/prepare-a-panel/) enthält die Einzelheiten.
+## 2. Debugging einschalten
+
+1. Bei den meisten Panels öffnest du **Einstellungen**, dann **Über das Gerät** und tippst siebenmal auf **Build-Nummer**.
+2. Öffne unter **Einstellungen** die **Entwickleroptionen**.
+3. Aktiviere für USB das **USB-Debugging**. Aktiviere für eine Netzwerkinstallation stattdessen **Netzwerk-ADB auf TCP-Port 5555**.
+4. Öffne bei einem neuen Sonoff NSPanel Pro vor der Installation mindestens einmal die integrierte eWeLink-App auf dem Panel.
+
+Nicht jedes Panel hat einen Schalter für Netzwerk-ADB. Schau auf der [Hardwareseite](/de/hardware/) deines Modells nach einer anderen Möglichkeit. Wenn kein Netzwerkzugang verfügbar ist, nutze USB, sobald USB-Debugging und ein USB-Datenanschluss für dein Modell bestätigt sind. Siehe [Panel vorbereiten](/de/install/prepare-a-panel/).
+
+<a id="3-add-the-panel"></a>
 
 ## 3. Das Panel hinzufügen
 
-Gehe in Home Assistant zu **Einstellungen**, **Geräte & Dienste**, **Integration hinzufügen** und wähle **Panel Assistant**. Wähle dann aus, wie das Panel verbunden ist.
+Gehe in Home Assistant zu **Einstellungen**, **Geräte & Dienste**, **Integration hinzufügen** und wähle **Panel Assistant**.
 
-### An deinen Computer angeschlossen
+<a id="over-usb"></a>
 
-Ein neues Panel kannst du einrichten, bevor es an die Wand kommt. Schließe es mit einem USB-Kabel an deinen Computer an und installiere direkt aus deinem Browser. Dafür brauchst du Chrome oder Edge. Nachdem du **Über USB an diesem Computer installieren** gewählt hast, wähle **USB-Installationsprogramm öffnen**, behalte die empfohlene Version bei und drücke **Weiter**. Das Installationsprogramm öffnet sich in einem neuen Fenster. Das Panel benötigt weiterhin WLAN, um die Einrichtung abzuschließen. Verbinde es deshalb vor oder nach der Installation über seine eigene Einstellungen-App mit deinem Netzwerk.
+### Über USB
+
+Ein neues Panel kannst du einrichten, bevor es an die Wand kommt. Wenn das Panel fest ans Stromnetz angeschlossen ist, schalte die Sicherung aus, bevor du es von der Wand nimmst. Lass die Sicherung ausgeschaltet, solange das Panel mit einem Computer verbunden ist.
+
+Verwende einen Computer mit Chrome, Edge oder einem anderen Chromium-basierten Browser und ein USB-Datenkabel. Beim Sonoff NSPanel Pro 120P kann die Installation über USB die Apps und Einstellungen des Panels löschen. [Versuche es deshalb zuerst über das Netzwerk](/de/hardware/panels/sonoff/#gaining-adb-and-root-access).
+
+Verbinde das Panel vor oder nach der Installation über seine Einstellungen-App mit dem WLAN. Hilfe findest du unter [Über USB installieren](/de/install/install-over-usb/).
+
+Wähle **Über USB an diesem Computer installieren** und dann **USB-Installationsprogramm öffnen**. Behalte die empfohlene Version bei und drücke **Weiter**.
 
 <div class="pa-steps" role="region" aria-label="Über USB installieren, Schritt für Schritt" tabindex="0">
 <figure>
-<figcaption><span>1</span> Wähle Über USB installieren</figcaption>
-<img class="light:sl-hidden" src="/screenshots/ha-menu-dark.png" width="580" height="330" alt="Der Schritt Panel einrichten in Home Assistant bietet Panel im Netzwerk hinzufügen oder Über USB an diesem Computer installieren an">
-<img class="dark:sl-hidden" src="/screenshots/ha-menu-light.png" width="580" height="330" alt="Der Schritt Panel einrichten in Home Assistant bietet Panel im Netzwerk hinzufügen oder Über USB an diesem Computer installieren an">
+<figcaption><span>1</span> Wähle „Über USB installieren“</figcaption>
+<img class="light:sl-hidden" src="/screenshots/ha-menu-dark.png" width="580" height="330" alt="Im Schritt „Panel einrichten“ in Home Assistant kannst du „Panel im Netzwerk hinzufügen“ oder „Über USB an diesem Computer installieren“ wählen">
+<img class="dark:sl-hidden" src="/screenshots/ha-menu-light.png" width="580" height="330" alt="Im Schritt „Panel einrichten“ in Home Assistant kannst du „Panel im Netzwerk hinzufügen“ oder „Über USB an diesem Computer installieren“ wählen">
 </figure>
 <figure>
-<figcaption><span>2</span> Schließe das Panel an, drücke Mein Panel finden und wähle das Panel aus der Liste deines Browsers</figcaption>
-<img class="light:sl-hidden" src="/screenshots/usb-connect-dark.png" width="520" height="375" alt="Das USB-Installationsprogramm fordert dich auf, das Panel anzuschließen und Mein Panel finden zu drücken">
-<img class="dark:sl-hidden" src="/screenshots/usb-connect-light.png" width="520" height="375" alt="Das USB-Installationsprogramm fordert dich auf, das Panel anzuschließen und Mein Panel finden zu drücken">
+<figcaption><span>2</span> Schließe das Panel an, drücke „Mein Panel finden“ und wähle das Panel in der Liste deines Browsers aus</figcaption>
+<img class="light:sl-hidden" src="/screenshots/usb-connect-dark.png" width="520" height="375" alt="Das USB-Installationsprogramm fordert dich auf, das Panel anzuschließen und auf „Mein Panel finden“ zu drücken">
+<img class="dark:sl-hidden" src="/screenshots/usb-connect-light.png" width="520" height="375" alt="Das USB-Installationsprogramm fordert dich auf, das Panel anzuschließen und auf „Mein Panel finden“ zu drücken">
 </figure>
 <figure>
 <figcaption><span>3</span> Erlaube Debugging auf dem Panel, wenn du dazu aufgefordert wirst</figcaption>
-<img class="light:sl-hidden" src="/screenshots/usb-allow-dark.png" width="520" height="263" alt="Das USB-Installationsprogramm wartet, während du auf dem Bildschirm des Panels auf Zulassen tippst">
-<img class="dark:sl-hidden" src="/screenshots/usb-allow-light.png" width="520" height="263" alt="Das USB-Installationsprogramm wartet, während du auf dem Bildschirm des Panels auf Zulassen tippst">
+<img class="light:sl-hidden" src="/screenshots/usb-allow-dark.png" width="520" height="263" alt="Das USB-Installationsprogramm wartet, während du auf dem Bildschirm des Panels auf „Zulassen“ tippst">
+<img class="dark:sl-hidden" src="/screenshots/usb-allow-light.png" width="520" height="263" alt="Das USB-Installationsprogramm wartet, während du auf dem Bildschirm des Panels auf „Zulassen“ tippst">
 </figure>
 <figure>
-<figcaption><span>4</span> Drücke Installieren</figcaption>
-<img class="light:sl-hidden" src="/screenshots/usb-confirm-dark.png" width="520" height="323" alt="Das USB-Installationsprogramm ist bereit zur Installation und zeigt eine einzelne Schaltfläche Installieren">
-<img class="dark:sl-hidden" src="/screenshots/usb-confirm-light.png" width="520" height="323" alt="Das USB-Installationsprogramm ist bereit zur Installation und zeigt eine einzelne Schaltfläche Installieren">
+<figcaption><span>4</span> Drücke „Installieren“</figcaption>
+<img class="light:sl-hidden" src="/screenshots/usb-confirm-dark.png" width="520" height="323" alt="Das USB-Installationsprogramm ist bereit zur Installation und zeigt nur die Schaltfläche „Installieren“">
+<img class="dark:sl-hidden" src="/screenshots/usb-confirm-light.png" width="520" height="323" alt="Das USB-Installationsprogramm ist bereit zur Installation und zeigt nur die Schaltfläche „Installieren“">
 </figure>
 <figure>
-<figcaption><span>5</span> Verfolge die Installation</figcaption>
-<img class="light:sl-hidden" src="/screenshots/usb-progress-dark.png" width="520" height="309" alt="Der Fortschrittsbalken des USB-Installationsprogramms während der Installation der App">
-<img class="dark:sl-hidden" src="/screenshots/usb-progress-light.png" width="520" height="309" alt="Der Fortschrittsbalken des USB-Installationsprogramms während der Installation der App">
-</figure>
-<figure>
-<figcaption><span>6</span> Fertig</figcaption>
+<figcaption><span>5</span> Fertig</figcaption>
 <img class="light:sl-hidden" src="/screenshots/usb-done-dark.png" width="520" height="308" alt="Das USB-Installationsprogramm bestätigt die Installation und öffnet die Einrichtung des Panels">
 <img class="dark:sl-hidden" src="/screenshots/usb-done-light.png" width="520" height="308" alt="Das USB-Installationsprogramm bestätigt die Installation und öffnet die Einrichtung des Panels">
 </figure>
 </div>
 
+<a id="on-your-network"></a>
+
 ### In deinem Netzwerk
 
-Wenn das Panel schon an der Wand hängt, braucht Home Assistant nur seine Adresse.
+Wähle diesen Weg, wenn das Panel schon an der Wand hängt. Verbinde es über seine Einstellungen-App mit deinem Netzwerk. Dort findest du auch seine Adresse, sofern sie angezeigt wird. Andernfalls findest du sie in der Liste der verbundenen Geräte deines Routers.
 
 <div class="pa-steps" role="region" aria-label="Ein Panel im Netzwerk hinzufügen, Schritt für Schritt" tabindex="0">
 <figure>
-<figcaption><span>1</span> Wähle Panel im Netzwerk hinzufügen</figcaption>
-<img class="light:sl-hidden" src="/screenshots/ha-menu-dark.png" width="580" height="330" alt="Der Schritt Panel einrichten in Home Assistant bietet Panel im Netzwerk hinzufügen oder Über USB an diesem Computer installieren an">
-<img class="dark:sl-hidden" src="/screenshots/ha-menu-light.png" width="580" height="330" alt="Der Schritt Panel einrichten in Home Assistant bietet Panel im Netzwerk hinzufügen oder Über USB an diesem Computer installieren an">
+<figcaption><span>1</span> Wähle „Panel im Netzwerk hinzufügen“</figcaption>
+<img class="light:sl-hidden" src="/screenshots/ha-menu-dark.png" width="580" height="330" alt="Im Schritt „Panel einrichten“ in Home Assistant kannst du „Panel im Netzwerk hinzufügen“ oder „Über USB an diesem Computer installieren“ wählen">
+<img class="dark:sl-hidden" src="/screenshots/ha-menu-light.png" width="580" height="330" alt="Im Schritt „Panel einrichten“ in Home Assistant kannst du „Panel im Netzwerk hinzufügen“ oder „Über USB an diesem Computer installieren“ wählen">
 </figure>
 <figure>
 <figcaption><span>2</span> Gib die Adresse des Panels an</figcaption>
-<img class="light:sl-hidden" src="/screenshots/ha-address-dark.png" width="580" height="377" alt="Der Schritt Panel hinzufügen mit eingetragener IP-Adresse des Panels">
-<img class="dark:sl-hidden" src="/screenshots/ha-address-light.png" width="580" height="377" alt="Der Schritt Panel hinzufügen mit eingetragener IP-Adresse des Panels">
+<img class="light:sl-hidden" src="/screenshots/ha-address-dark.png" width="580" height="377" alt="Der Schritt „Panel hinzufügen“ mit eingetragener IP-Adresse des Panels">
+<img class="dark:sl-hidden" src="/screenshots/ha-address-light.png" width="580" height="377" alt="Der Schritt „Panel hinzufügen“ mit eingetragener IP-Adresse des Panels">
 </figure>
 <figure>
-<figcaption><span>3</span> Wähle eine Version, wenn mehrere angeboten werden</figcaption>
-<img class="light:sl-hidden" src="/screenshots/ha-version-dark.png" width="580" height="304" alt="Der Schritt Version wählen mit der empfohlenen Version oben in der Liste">
-<img class="dark:sl-hidden" src="/screenshots/ha-version-light.png" width="580" height="304" alt="Der Schritt Version wählen mit der empfohlenen Version oben in der Liste">
+<figcaption><span>3</span> Wähle eine Version, wenn du dazu aufgefordert wirst</figcaption>
+<img class="light:sl-hidden" src="/screenshots/ha-version-dark.png" width="580" height="304" alt="Der Schritt „Version wählen“ mit der empfohlenen Version oben in der Liste">
+<img class="dark:sl-hidden" src="/screenshots/ha-version-light.png" width="580" height="304" alt="Der Schritt „Version wählen“ mit der empfohlenen Version oben in der Liste">
 </figure>
 <figure>
 <figcaption><span>4</span> Erlaube Debugging auf dem Panel, wenn es danach fragt</figcaption>
-<img class="light:sl-hidden" src="/screenshots/ha-authorize-dark.png" width="580" height="354" alt="Home Assistant wartet, bis du auf dem Panel Von diesem Computer immer zulassen aktivierst und auf Zulassen tippst; danach fährt es automatisch fort">
-<img class="dark:sl-hidden" src="/screenshots/ha-authorize-light.png" width="580" height="354" alt="Home Assistant wartet, bis du auf dem Panel Von diesem Computer immer zulassen aktivierst und auf Zulassen tippst; danach fährt es automatisch fort">
+<img class="light:sl-hidden" src="/screenshots/ha-authorize-dark.png" width="580" height="354" alt="Home Assistant wartet, bis du auf dem Panel „Von diesem Computer immer zulassen“ aktivierst und auf „Zulassen“ tippst. Danach fährt Home Assistant automatisch fort">
+<img class="dark:sl-hidden" src="/screenshots/ha-authorize-light.png" width="580" height="354" alt="Home Assistant wartet, bis du auf dem Panel „Von diesem Computer immer zulassen“ aktivierst und auf „Zulassen“ tippst. Danach fährt Home Assistant automatisch fort">
 </figure>
 </div>
 
-Wenn das Panel fragt, ob Debugging erlaubt werden soll, aktiviere **Von diesem Computer immer zulassen** und tippe auf dem Panel auf **Zulassen**. Home Assistant fährt selbstständig fort. Bestätige dann die Installation.
+Wenn das Panel fragt, ob Debugging erlaubt werden soll, aktiviere **Von diesem Computer immer zulassen** und tippe auf **Zulassen**. Bestätige dann die Installation.
 
-Beide Installer prüfen, was bereits auf dem Panel vorhanden ist. Bei einer Neuinstallation installiert der Installer die ausgewählte Version, startet die App und prüft, ob sie antwortet. Der Installer für die Netzwerkinstallation kann ein Panel, auf dem die App bereits läuft, ohne Neuinstallation verbinden. Wenn die App das Modell erkennt, kann sie das passende Hardware-Profil laden. Siehe [Ein Panel hinzufügen](/de/install/installing-ha-paneld/).
+<a id="4-finish-the-setup-wizard"></a>
 
-## 4. Im Einrichtungsassistenten des Panels abschließen
+## 4. Den Einrichtungsassistenten abschließen
 
-Wenn das Panel noch eingerichtet werden muss, schließe die Einrichtung auf dem Bildschirm des Panels ab oder öffne die Einrichtungsseite in einem Browser im selben Netzwerk. Nach einer Netzwerkinstallation bietet Home Assistant einen Link zur Einrichtung an und fährt normalerweise fort, sobald das Panel die Einrichtung als abgeschlossen meldet. Wenn Home Assistant dich zu einer erneuten Prüfung auffordert, wähle dort nach Abschluss der Einrichtung **OK**. Folge nach einer USB-Installation den Einrichtungsanweisungen im Fenster des Installers.
+Schließe die Einrichtung nach einer Netzwerkinstallation auf dem Panel ab oder öffne den Einrichtungslink, den Home Assistant anbietet. Öffne den Link in einem Browser im selben Netzwerk wie das Panel. Wenn Home Assistant dich zu einer erneuten Prüfung auffordert, schließe die Einrichtung ab und wähle dort anschließend **Absenden**.
 
-Der Assistent fragt nach einem Namen für das Panel, meldet es bei Home Assistant an und fragt, welches Dashboard angezeigt werden soll und in welchem Bereich sich das Panel befindet. Das Panel verbindet sich als das Home Assistant-Konto, mit dem du dich anmeldest. Wenn dein Browser als du angemeldet ist, verbindet sich das Panel daher möglicherweise als du. Damit das Panel sein eigenes Konto verwendet, melde dich stattdessen als dieses Konto an. Bei aktiviertem Entitätenfilter lädt das Panel nur die Entitäten, die dieses Dashboard verwendet. Dadurch bleibt es schnell. Siehe [Panel verbinden](/de/home-assistant/connect-a-panel/).
+Folge nach einer USB-Installation den Anweisungen im Fenster des Installationsprogramms.
 
-Die Einrichtung kann auch dann abgeschlossen werden, wenn die Browser-Engine des Panels zu alt ist, um ein aktuelles Home Assistant-Dashboard mit dem integrierten Renderer anzuzeigen. Der Assistent warnt, wenn dies Aufmerksamkeit erfordert. Folge der [WebView-Anleitung](/de/hardware/guides/update-the-webview/), bevor du dich auf das Dashboard verlässt; der Abschluss der Einrichtung allein bestätigt nicht, dass das Dashboard geladen werden kann.
+Das Panel verbindet sich mit dem Home Assistant-Konto, mit dem du dich anmeldest. Wenn du im Browser mit deinem eigenen Konto angemeldet bist, verwendet das Panel möglicherweise dein Konto. Soll das Panel ein eigenes Konto verwenden, melde dich stattdessen mit diesem Konto an.
 
 <div class="pa-steps pa-steps--panel" role="region" aria-label="Der Einrichtungsassistent des Panels, Schritt für Schritt" tabindex="0">
 <figure>
 <figcaption><span>1</span> Gib dem Panel einen Namen</figcaption>
-<img class="light:sl-hidden" src="/screenshots/panel-setup-name-dark.png" width="524" height="702" alt="Der Schritt Panel benennen mit den Feldern Panel-ID und Anzeigename sowie Beispielen für Entitäts-IDs">
-<img class="dark:sl-hidden" src="/screenshots/panel-setup-name-light.png" width="524" height="702" alt="Der Schritt Panel benennen mit den Feldern Panel-ID und Anzeigename sowie Beispielen für Entitäts-IDs">
+<img class="light:sl-hidden" src="/screenshots/panel-setup-name-dark.png" width="524" height="702" alt="Der Schritt „Panel benennen“ mit den Feldern „Panel-ID“ und „Anzeigename“ sowie Beispielen für Entitäts-IDs">
+<img class="dark:sl-hidden" src="/screenshots/panel-setup-name-light.png" width="524" height="702" alt="Der Schritt „Panel benennen“ mit den Feldern „Panel-ID“ und „Anzeigename“ sowie Beispielen für Entitäts-IDs">
 </figure>
 <figure>
 <figcaption><span>2</span> Melde dich bei Home Assistant an</figcaption>
-<img class="light:sl-hidden" src="/screenshots/panel-setup-sign-in-dark.png" width="524" height="688" alt="Der Assistent bietet die Anmeldung aus diesem Browser oder auf dem Panel mit dem Home Assistant-Konto an, als das sich das Panel verbinden soll">
-<img class="dark:sl-hidden" src="/screenshots/panel-setup-sign-in-light.png" width="524" height="688" alt="Der Assistent bietet die Anmeldung aus diesem Browser oder auf dem Panel mit dem Home Assistant-Konto an, als das sich das Panel verbinden soll">
+<img class="light:sl-hidden" src="/screenshots/panel-setup-sign-in-dark.png" width="524" height="688" alt="Der Assistent bietet die Anmeldung in diesem Browser oder auf dem Panel mit dem Home Assistant-Konto an, das das Panel verwenden soll">
+<img class="dark:sl-hidden" src="/screenshots/panel-setup-sign-in-light.png" width="524" height="688" alt="Der Assistent bietet die Anmeldung in diesem Browser oder auf dem Panel mit dem Home Assistant-Konto an, das das Panel verwenden soll">
 </figure>
 <figure>
 <figcaption><span>3</span> Wähle Dashboard und Bereich</figcaption>
-<img class="light:sl-hidden" src="/screenshots/panel-setup-dashboard-dark.png" width="524" height="485" alt="Der Assistent mit einem für das Panel ausgewählten Dashboard und einem Home Assistant-Bereich">
-<img class="dark:sl-hidden" src="/screenshots/panel-setup-dashboard-light.png" width="524" height="485" alt="Der Assistent mit einem für das Panel ausgewählten Dashboard und einem Home Assistant-Bereich">
+<img class="light:sl-hidden" src="/screenshots/panel-setup-dashboard-dark.png" width="524" height="485" alt="Im Assistenten sind ein Dashboard und ein Home Assistant-Bereich für das Panel ausgewählt">
+<img class="dark:sl-hidden" src="/screenshots/panel-setup-dashboard-light.png" width="524" height="485" alt="Im Assistenten sind ein Dashboard und ein Home Assistant-Bereich für das Panel ausgewählt">
 </figure>
 <figure>
 <figcaption><span>4</span> Schalte den Entitätenfilter ein, wenn du dazu aufgefordert wirst</figcaption>
@@ -118,23 +133,10 @@ Die Einrichtung kann auch dann abgeschlossen werden, wenn die Browser-Engine des
 <img class="dark:sl-hidden" src="/screenshots/panel-setup-filter-light.png" width="524" height="636" alt="Der Assistent empfiehlt den Entitätenfilter für dieses Panel und zeigt die Anzahl der Home Assistant-Entitäten">
 </figure>
 <figure>
-<figcaption><span>5</span> Fast geschafft</figcaption>
-<img class="light:sl-hidden" src="/screenshots/panel-setup-almost-there-dark.png" width="524" height="339" alt="Der Assistent wartet, während das Panel seine gefilterte Entitätsauswahl zusammenstellt und das Dashboard lädt">
-<img class="dark:sl-hidden" src="/screenshots/panel-setup-almost-there-light.png" width="524" height="339" alt="Der Assistent wartet, während das Panel seine gefilterte Entitätsauswahl zusammenstellt und das Dashboard lädt">
-</figure>
-<figure>
-<figcaption><span>6</span> Alles bereit</figcaption>
+<figcaption><span>5</span> Alles bereit</figcaption>
 <img class="light:sl-hidden" src="/screenshots/panel-setup-done-dark.png" width="524" height="526" alt="Der Assistent bestätigt, dass das Panel eingerichtet ist, und zeigt das Dashboard">
 <img class="dark:sl-hidden" src="/screenshots/panel-setup-done-light.png" width="524" height="526" alt="Der Assistent bestätigt, dass das Panel eingerichtet ist, und zeigt das Dashboard">
 </figure>
 </div>
 
-## Was du brauchst
-
-- Home Assistant 2026.8.3 oder neuer. Verwende ab 2026.11 den integrierten Marketplace oder auf unterstützten älteren Versionen HACS.
-- Ein ARM-Wandpanel mit Android 8.0 oder neuer und Debugging-Zugang. [Der Panel-Leitfaden](/de/install/supported-panels/) nennt die Firmware-Anforderungen und die verfügbaren Nachweise für jedes Modell.
-- Für die USB-Option einen Chromium-basierten Browser wie Chrome oder Edge.
-
-## Wo du die Details findest
-
-Die Seiten unter **Im Alltag betreiben** erklären jede Funktion der Panel-App ausführlich. Der Referenzbereich dokumentiert die [API](/de/reference/api/), [Hardware-Profile](/de/reference/profiles/) und das [Sicherheitsmodell](/de/reference/security/). Die [Hardware-Seiten](/de/hardware/) behandeln jedes unterstützte Panel.
+Wenn der Assistent vor der Browser-Engine des Panels warnt, folge der [WebView-Anleitung](/de/hardware/guides/update-the-webview/). Die Einrichtung kann auch dann abgeschlossen werden, wenn die Browser-Engine zu alt ist, um dein Dashboard anzuzeigen.

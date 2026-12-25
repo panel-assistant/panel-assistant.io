@@ -225,5 +225,11 @@
   "floor.ios": "iPhone, mobiele websites op iPad",
   "sidebar.choose_install": "Kiezen en installeren",
   "sidebar.which_panel_to_buy": "Welk paneel kun je het beste kopen?",
-  "sidebar.is_my_panel_supported": "Wordt mijn paneel ondersteund?"
+  "sidebar.is_my_panel_supported": "Wordt mijn paneel ondersteund?",
+  "hero.stage.pause": "Animatie pauzeren",
+  "hero.stage.play": "Animatie afspelen",
+  "hero.stage.a": "Zes korte scènes: snelle dashboards, een spraakassistent, meldingen, een scherm dat dimt en in de slaapstand gaat, updates vanuit Home Assistant en tot slot back-ups, entiteiten en logboeken.",
+  "hero.stage.b": "Een paneel wordt op het netwerk gevonden of vanuit de browser via USB geïnstalleerd. Daarna voltooit een wizard de configuratie.",
+  "hero.stage.c": "Een wandpaneel en het Home Assistant-venster waarmee het wordt beheerd, lopen synchroon. Het paneel wordt vanuit Home Assistant toegevoegd, reageert op een aanraking, gaat in de slaapstand, wordt wakker en beantwoordt een gesproken verzoek.",
+  "hero.stage.d": "Vijf verschillende wandpanelen tonen hetzelfde Home Assistant-dashboard. Ze lichten tegelijk op, dimmen tegelijk en worden tegelijk wakker."
 }

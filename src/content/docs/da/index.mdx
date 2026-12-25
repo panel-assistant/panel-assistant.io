@@ -2,6 +2,7 @@
 title: Panel Assistant
 description: Home Assistant på væggen, som det skal være. Panel Assistant gør Android-vægpaneler til hurtige og stabile skærme til dine betjeningspaneler i Home Assistant. Du installerer og administrerer dem direkte fra Home Assistant.
 template: splash
+sourceCommit: ddc350b75d2afec0254271654c0983d1ed5056ff
 # Starlight renders "<page title> | <site title>", which on this page is the same
 # string twice. This sets the tag outright.
 head:
@@ -24,56 +25,33 @@ hero:
 ---
 
 import Features from '../../../components/home/Features.astro';
+import Figure from '../../../components/home/Figure.astro';
 import Split from '../../../components/home/Split.astro';
 import Spotlight from '../../../components/home/Spotlight.astro';
 import Tiles from '../../../components/home/Tiles.astro';
 
-<Split title="God hardware med software, der ikke lever op til den">
-
-Android-vægpaneler har rigtig god hardware og rigtig dårlig software. Betjeningspanelet hakker, tryk bliver overset, og producentens egen app maser sig ind på skærmen. Hver producent kræver sin egen app og sin egen fremgangsmåde til opsætningen. De fleste finder sig i det. Det er dyrt at ødelægge et panel uden knapper og uden en pålidelig måde at nulstille det på.
-
-Panel Assistant løser det med gratis software med åben kildekode. Den viser dine betjeningspaneler fra Home Assistant på væggen, hurtigt og uden besvær. Du konfigurerer og administrerer alle dine paneler på samme måde fra Home Assistant, uden løbende pleje eller manuel finjustering.
-
-</Split>
-
 <Split title="Det hele foregår i Home Assistant">
 
-Normalt skal du bruge udviklerværktøjer på din bærbare, et terminalvindue og en side med kommandoer fra et forum for at få et Android-panel i gang. Panel Assistant klarer sig uden. Du installerer, opdaterer og reparerer alle paneler fra Home Assistant i den browser, du allerede bruger til det.
+[Følg fire trin](/da/start/getting-started/) fra et tomt panel til dit betjeningspanel.
 
-**Installér, opdatér, og reparér fra ét sted.** Tilføj et panel under Indstillinger, ligesom når du tilføjer en anden enhed. Installér hver opdatering fra panelets opdateringsentitet. Når noget kræver din opmærksomhed, vises en reparation under Reparationer i Home Assistant med panelets navn og anvisninger til, hvad du skal gøre.
+**Klargør panelet.** På [hardwaresiden for din model](/da/hardware/) kan du se, hvordan du slår fejlretning til i Android, og hvad du ellers skal klargøre. Klargøringen kan kræve en computer.
 
-**Installér fra browseren.** Installation via USB kører fra Home Assistant i Chrome eller Edge, og installation via netværket bruger panelets adresse. På [hardwaresiden for din model](/da/hardware/) kan du se, hvordan du slår fejlretning til, og hvad du ellers skal klargøre. På visse firmwareversioner til [Sonoff NSPanel Pro](/da/hardware/panels/sonoff/#gaining-adb-and-root-access) er indstillingen til fejlretning skjult. Med den afprøvede firmware `2.6.8-beta.33` til [Tuya TPA10](/da/hardware/panels/tuya/tpa10/#webview-update-this-first) er panelets oprindelige WebView for gammel til et aktuelt betjeningspanel i Home Assistant og skal opdateres manuelt. Klargøringen kan kræve en computer.
+På visse firmwareversioner til [Sonoff NSPanel Pro](/da/hardware/panels/sonoff/#gaining-adb-and-root-access) er indstillingen til fejlretning skjult. Med den afprøvede firmware `2.6.8-beta.33` til [Tuya TPA10](/da/hardware/panels/tuya/tpa10/#webview-update-this-first) skal panelets oprindelige WebView (Androids browsermotor) opdateres manuelt. Den er for gammel til et aktuelt betjeningspanel i Home Assistant.
 
-**Kontrol før installation og opdatering.** Panel Assistant kontrollerer før installation, om appen allerede ligger på panelet. Før en opdatering forsøger integrationen at sikkerhedskopiere panelets indstillinger. Bagefter kontrollerer den, om panelet kommer tilbage med den valgte version.
+**Installér fra browseren.** Installation via USB kører fra Home Assistant i Chrome eller Edge, mens panelet er tilsluttet din computer. Installation via netværket bruger panelets netværksadresse.
+
+**Opdatér og reparér.** Installér hver opdatering fra panelets opdateringsentitet. Når noget kræver din opmærksomhed, kan du se under Reparationer i Home Assistant, hvad du skal gøre.
+
+Før en opdatering forsøger Panel Assistant at [sikkerhedskopiere panelets indstillinger](/da/manage/install-safety/#backed-up-before-app-updates). Bagefter kontrollerer den, om panelet kommer tilbage med den valgte version.
 
 </Split>
 
 <Features
   items={[
     {
-      icon: 'gauge',
-      title: 'Ydeevne, du kan mærke',
-      text: 'Dine eksisterende betjeningspaneler får kun de data, de faktisk bruger. Så reagerer panelet, så snart du trykker.',
-    },
-    {
-      icon: 'screen',
-      title: 'Konfigurér fra Home Assistant',
-      text: 'Tilføj et panel som enhver anden enhed under Indstillinger i din browser. Du skal ikke bruge en kommandolinje.',
-    },
-    {
-      icon: 'shield',
-      title: 'Sikker installation',
-      text: 'Kan overtage en app, der allerede kører på et netværkstilsluttet panel, og kontrollerer det installerede build før installation via USB.',
-    },
-    {
       icon: 'chip',
       title: 'Panelets hardware i Home Assistant',
       text: 'Skærm, LED’er, knapper, relæer, lyssensorer og nærhedssensorer vises automatisk som entiteter. Hardwaren styres direkte uden producentens biblioteker.',
-    },
-    {
-      icon: 'wave',
-      title: 'Panelet arbejder sammen med huset',
-      text: 'Skærmen dæmpes sammen med lyset i rummet og vågner, når du nærmer dig. Hvis panelet mangler en sensor, kan Home Assistant styre skærmen i stedet.',
     },
     {
       icon: 'grid',
@@ -83,12 +61,12 @@ Normalt skal du bruge udviklerværktøjer på din bærbare, et terminalvindue og
     {
       icon: 'wall',
       title: 'Bygget til væggen',
-      text: 'Lavet til fastmonterede paneler med fast strømforsyning, som fungerer som en del af huset og ikke skal oplades og passes som en tablet.',
+      text: 'Lavet til dedikerede paneler med netstrøm, der fungerer som en del af huset og ikke skal oplades og passes som en tablet.',
     },
     {
       icon: 'search',
       title: 'Det skal du vide før køb',
-      text: 'Hardwaresiderne viser, hvad der virker på hver model, hvor langt understøttelsen rækker, og hvad du kan forvente, inden du bruger penge og aftener på det.',
+      text: 'Hardwaresiderne viser, hvad der virker på hver model, hvor langt understøttelsen rækker, og hvad du kan forvente, inden du bruger penge eller aftener på det.',
     },
   ]}
 />
@@ -99,49 +77,77 @@ Normalt skal du bruge udviklerværktøjer på din bærbare, et terminalvindue og
   caption="mindre trafik med tilstandsdata fra Home Assistant til panelet, målt i rigtige hjem"
 >
 
-Et betjeningspanel på en vægskærm modtager normalt alle tilstandsændringer i huset, uanset om det viser den pågældende entitet. I en stor installation bruger et panel med begrænsede ressourcer sin tid på at afkode tusindvis af entiteter, det aldrig viser. Det er ofte derfor, det reagerer langsomt.
+Et betjeningspanel på en vægskærm modtager normalt alle tilstandsændringer i huset. I en stor installation er det som regel derfor, et panel med begrænsede ressourcer reagerer langsomt.
 
-Entitetsfilteret i Panel Assistant finder ud af, hvilke entiteter dit betjeningspanel faktisk bruger. Det læser konfigurationen og følger, hvad betjeningspanelet bruger, mens det kører. Derefter beder det Home Assistant om kun at sende de entiteter. Home Assistant filtrerer, inden noget sendes, så resten aldrig når panelet.
+Entitetsfilteret i Panel Assistant finder ud af, hvilke entiteter dit betjeningspanel bruger. Derefter sender Home Assistant kun disse entiteter. [Slå filteret til](/da/manage/performance/).
 
-Det gør forskellen mellem et panel, der hakker, og et, der reagerer, så snart du trykker. [Se, hvordan det virker, og hvordan du slår det til](/da/manage/performance/).
+<Figure
+  slot="picture"
+  name="filter"
+  alt="Af de 4.118 entiteter, der skifter tilstand i et hjem, lader Panel Assistant kun de 54 slippe igennem, som betjeningspanelet på dette panel bruger."
+>
+  Målt med samme side af betjeningspanelet på to Sonoff NSPanel Pro 86-paneler. Home Assistant
+  Companion-appen bruger panelets egen browsermotor, modtager alle data og viser 5 billeder i
+  sekundet. Panel Assistant bruger en nyere browsermotor, modtager kun de data, den bruger, og viser
+  59.
+</Figure>
 
 </Spotlight>
 
-<Split title="Få panelet i gang med den firmware, det har">
+<Split title="Mangler dit panel på listen? Beskriv det, så er det med">
 
-De fleste paneler kommer fra en udenlandsk markedsplads med en tynd manual og uden garanti for, at de kan køre andet end producentens egen app. Du opdager først, om det virker, efter du har brugt både penge og aftener på det. Se [panelvejledningen](/da/install/supported-panels/) før køb. Den viser, hvilke modeller der har en afprøvet installationsmetode, og hvad deres firmware kræver.
+Et panel uden egen profil bruger Generic-profilen. Hvis panelet [opfylder kravene](/da/install/supported-panels/#what-a-panel-needs), får du stadig betjeningspanelet, justering af lysstyrke, lyd og navigation.
 
-Den første time er den sværeste med et nyt panel. Panel Assistant klarer den for dig fra Home Assistant. Er panelet allerede på netværket, giver du integrationen adressen, og så klarer den resten. Er panelet stadig i æsken, kan du tilslutte det til din bærbare med et USB-kabel og installere direkte fra browseren, før du monterer det på væggen. Beder panelet om tilladelse til fejlretning, skal du godkende på dets skærm og følge installationen til ende.
+En [profil](/da/reference/profiles/) er almindelig tekst, der beskriver panelets hardware. Du kan selv skrive og dele en profil.
 
-</Split>
-
-<Split title="Mangler dit panel på listen? Beskriv det, så det kan komme med">
-
-I Panel Assistant er hardwareunderstøttelsen beskrevet med data. Det kræver ingen ændring af koden. En profil beskriver, hvordan en model genkendes, hvilken hardware den har, og hvordan skærm, LED’er, relæer og sensorer kan styres sikkert. Profiler er almindelig tekst, som du kan redigere og validere i browseren uden udviklerværktøjer og uden at bygge softwaren igen. Selv et panel, projektet aldrig har set før, får de grundlæggende funktioner med den forsigtige Generic-profil. Du kan lære det resten og dele resultatet.
+<Figure
+  slot="figure"
+  name="lineup"
+  alt="Det samme betjeningspanel i Home Assistant på vægpaneler fra flere producenter, blandt andet en Tuya TPA10, en Sonoff NSPanel Pro 86P og en Shelly Wall Display X2i."
+/>
 
 </Split>
 
 <Split title="Ydeevne, du kan måle">
 
-Billige paneler er langsomme af en grund, og Panel Assistant viser dig årsagerne. Panelets statusside måler forsinkelsen fra tryk til respons, tiden til betjeningspanelet kan bruges, blokering af hovedtråden, uventede genindlæsninger og tilstandsopdateringer pr. sekund. Den viser også de tre entiteter med størst samlet mængde tilstandsdata i den seneste time, sammen med CPU, hukommelse og temperatur. En linje samler oplysningerne og viser, hvad der sandsynligvis sinker panelet.
+Panelets statusside viser, hvor hurtigt det reagerer på et tryk, samt processorbelastning, hukommelsesforbrug og temperatur. [Mål dit panels ydeevne](/da/manage/performance/#find-what-is-still-slow).
+
+<Figure
+  slot="figure"
+  name="race"
+  film
+  alt="To paneler af samme model får de samme syv tryk samtidig. Hvert panel har et ur, der stopper, når skærmen har reageret. Home Assistant Companion-appen er færdig på 14,3 sekunder og Panel Assistant på 6,1."
+>
+  De samme syv tryk på to Sonoff NSPanel Pro 86-paneler på samme tid: 14,3 sekunder med Home
+  Assistant Companion-appen og 6,1 sekunder med Panel Assistant. [Sådan målte
+  vi](/da/manage/drag-race/).
+</Figure>
 
 </Split>
 
 <Split title="Montér det, og lad det passe sig selv">
 
-Et vægpanel skal fungere som en lyskontakt. Det er altid klar og kræver ingen opmærksomhed. Panel Assistant lærer rummets sædvanlige lysniveau og dæmper skærmen efter det. Med kalibreret nærhedsregistrering vækker den valgte håndbevægelse skærmen. Om natten frigør appen hukommelse, mens skærmen er slukket. Efter en genstart åbner den automatisk det sidst fungerende betjeningspanel.
+Med en lyssensor i panelet eller i Home Assistant kan du slå [automatisk tilpasning af lysstyrken](/da/manage/adaptive-brightness/) til. Panelet lærer så rummets sædvanlige lysniveau og dæmper skærmen i takt med lyset.
+
+Har du en nærhedssensor, der kan bruges, kan du også slå [vækning med en håndbevægelse](/da/manage/adaptive-proximity/) til.
+
+Efter en genstart åbner Panel Assistant det sidst fungerende betjeningspanel igen.
 
 </Split>
 
 <Split title="Tal til panelet">
 
-Et panel med mikrofon kan fungere som stemmeassistent for Assist i Home Assistant, uden at du skal tilføje en ekstra enhed. Slå funktionen til på panelets side Konfigurér. Panelet lytter selv efter Okay Nabu, Hey Jarvis, Hey Mycroft eller Alexa. Først når panelet hører et af ordene, sender det din kommando til Home Assistant. Svaret afspilles gennem panelets højttaler. Hvert aktiveringsord kan bruge sin egen Assist-pipeline, du kan træne dit eget aktiveringsord, og enhver tekst-til-tale-stemme i Home Assistant kan afspille meddelelser gennem højttaleren. [Konfigurér stemmeassistenten](/da/manage/voice-assistant/).
+Et panel med mikrofon kan fungere som stemmeassistent for Assist i Home Assistant.
+
+Panelet lytter lokalt efter Okay Nabu, Hey Jarvis, Hey Mycroft eller Alexa. Først når det hører et af disse aktiveringsudtryk, sender det din kommando til Home Assistant. [Konfigurér stemmeassistenten](/da/manage/voice-assistant/).
 
 </Split>
 
 <Split title="Producentens software under kontrol">
 
-Panel Assistant overtager startskærmen og giver dig navigation på skærmen, også på paneler uden knapper. Den forhindrer producentens kontrolwidget i at lægge sig oven på betjeningspanelet og er bygget til at lade det, panelet behøver for at fungere, være i fred.
+Panel Assistant overtager startskærmen og giver paneler uden knapper navigation på skærmen.
+
+Med root eller root-hjælperen kan Panel Assistant også forhindre producentens kontrolwidget i at lægge sig oven på betjeningspanelet. [Vælg den app, der skal stoppes](/da/manage/vendor-packages/).
 
 </Split>
 
@@ -156,7 +162,7 @@ Panel Assistant overtager startskærmen og giver dig navigation på skærmen, og
     },
     {
       title: 'Fortæl om dit panel',
-      href: 'https://github.com/panel-assistant/android/issues',
+      href: 'https://github.com/panel-assistant/ha-integration/issues/new?template=owner_hardware_report.md',
       text: 'Fortæl, hvilken model du har, og hvad der virkede, eller del den profil, du har lært panelet at bruge.',
     },
     {
@@ -167,18 +173,13 @@ Panel Assistant overtager startskærmen og giver dig navigation på skærmen, og
   ]}
 >
 
-Tre panelfamilier har i dag fuld hardwareunderstøttelse, og ejere har bekræftet tre andre. Ét Shelly Wall Display X2i er blevet afprøvet, og resten af Shelly Wall Display-familien er dokumenteret. Hvis alle Android-vægpaneler, der er værd at montere, skal med på listen, kræver det rigtig hardware i rigtige hjem. Her kan du hjælpe.
+Disse modeller har i dag fuld hardwareunderstøttelse: Sonoff NSPanel Pro 86P og 120P, Tuya TPA10, Electron WF1589T og Shelly Wall Display X2i. Ejere bruger Panel Assistant på [seks andre modeller](/da/install/supported-panels/#panel-support-and-owner-reports), og resten af Shelly Wall Display-familien er dokumenteret.
 
 </Tiles>
 
 <Tiles
   title="Læs mere"
   links={[
-    {
-      title: 'Kom i gang',
-      href: '/da/start/getting-started/',
-      text: 'Fire trin fra et nyt panel til dit betjeningspanel på væggen.',
-    },
     {
       title: 'Sådan fungerer det',
       href: '/da/start/what-it-is/',
@@ -190,16 +191,6 @@ Tre panelfamilier har i dag fuld hardwareunderstøttelse, og ejere har bekræfte
       text: 'Alle dokumenterede paneler, deres firmware og særlige kendetegn.',
     },
     {
-      title: 'Installér integrationen',
-      href: '/da/home-assistant/custom-integration/',
-      text: 'Tilføj Panel Assistant fra Marketplace.',
-    },
-    {
-      title: 'Installér via USB',
-      href: '/da/install/install-over-usb/',
-      text: 'Et nyt panel, et kabel og din browser.',
-    },
-    {
       title: 'Fejlfinding',
       href: '/da/manage/troubleshooting/',
       text: 'Hvad der typisk går galt, og hvor du skal lede først.',
@@ -209,15 +200,13 @@ Tre panelfamilier har i dag fuld hardwareunderstøttelse, og ejere har bekræfte
 
 <Split title="Gratis, åben og din">
 
-Al softwaren her er gratis og har åben kildekode under tilladende licenser. Du behøver ingen konto, cloudtjeneste eller abonnement. En bruger af Home Assistant byggede den for at få sine vægpaneler til at fungere, som hardwaren altid havde lovet, og deler den, så dine paneler også kan det.
-
-Projektet skal tilhøre det fællesskab, der bruger og forbedrer det. Bidrag flettes ind under ophavspersonernes navne, og de krediteres for dem.
+Al softwaren her er gratis og har åben kildekode under tilladende licenser. Der er hverken konto, cloudtjeneste eller abonnement.
 
 </Split>
 
 <div class="not-content pa-legal">
   Ikonet indeholder Home Assistant-mærket, som fortsat tilhører Home Assistant-projektet og ikke er
-  omfattet af denne licens. Panel Assistant er et uafhængigt projekt uden tilknytning til eller
-  godkendelse fra Home Assistant eller Open Home Foundation. Alle produktnavne, varemærker og
+  omfattet af dette projekts licens. Panel Assistant er et uafhængigt projekt uden tilknytning til
+  eller godkendelse fra Home Assistant eller Open Home Foundation. Alle produktnavne, varemærker og
   registrerede varemærker tilhører deres respektive ejere.
 </div>

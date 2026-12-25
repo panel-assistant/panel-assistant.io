@@ -1,20 +1,17 @@
 ---
 title: Forskning og interoperabilitet
 description: Panel Assistant gjør det mulig å fortsette å bruke velfungerende maskinvare på en sikker måte og gir produsenter et alternativ til å utvikle egen Home Assistant-støtte.
+sourceCommit: ddc350b75d2afec0254271654c0983d1ed5056ff
 ---
 
-Panel Assistant gjør det mulig å fortsette å bruke velfungerende maskinvare på en sikker måte og gir produsenter et alternativ til å utvikle egen Home Assistant-støtte.
+Med Panel Assistant kan du kjøre ditt eget Home Assistant-dashbord på et veggpanel som er solgt for bruk med én produsents tjeneste. Målet er at du skal kunne fortsette å bruke velfungerende maskinvare på en sikker måte etter at tjenesten er lagt ned. Start med å [finne panelet ditt](/nb/hardware/).
 
-Mange veggpaneler selges for bruk med én produsents tjeneste. Når tjenesten legges ned eller produktet forlates, står eieren igjen med et panel som fortsatt fungerer. Uten en måte å bruke det til noe annet på ender det som avfall. Med Panel Assistant kan eieren i stedet vise sitt eget Home Assistant-dashbord på panelet.
+**Prinsippene våre:**
 
-På lengre sikt er målet en felles løsning: én åpen integrasjon som enhver produsent kan ta i bruk, slik at produsentens panel fungerer med Home Assistant uten at produsenten selv må skrive eller vedlikeholde kode. Prosjektet bruker enkle tekstbaserte profiler til å beskrive enheten og gi eieren rimelig tilgang til maskinvaren de har betalt for. Koden er åpen, profilene kan leses, og eieren kan se hva panelet kan gjøre.
+- **Din egen maskinvare.** Bruk Panel Assistant bare på enheter du eier eller uttrykkelig har fått tillatelse til å endre.
+- **Funksjoner du har betalt for.** Vi følger produsentens sikkerhetsvalg med mindre de fjerner en funksjon du i god tro har betalt for og med rimelighet kunne forvente å bruke. Du bør kunne få tilbake funksjonen på maskinvare du eier, særlig når produsenten har sluttet å følge opp produktet.
+- **Sikkerhet først.** En enhet som får et nytt bruksområde, bør bli sikrere enn før. Derfor vedlikeholder vi appen og integrasjonen og retter sikkerhetsfeil. Du styrer [kameraet](/nb/reference/security/#what-the-panel-opens) og [mikrofonen](/nb/manage/voice-assistant/).
+- **Åpen kildekode.** [Koden](/nb/start/what-it-is/#where-the-pieces-live), [enhetsprofilene](/nb/reference/profiles/) og veiledningene er offentlig tilgjengelige. Panel Assistant bruker Apache 2.0-lisensen. Bidrag er velkomne.
+- **Kun lovlig bruk.** Bruk Panel Assistant til interoperabilitet, reparasjon, bevaring og opplæring. Bruk det aldri til å få uautorisert tilgang, omgå beskyttelsen på maskinvare du ikke eier, eller distribuere produsentens nøkler eller tilgangsopplysninger.
 
-**Prinsippene vi arbeider etter:**
-
-- **Eierens egen maskinvare.** Arbeidet gjelder enheter som den som utfører arbeidet eier eller uttrykkelig har fått tillatelse til å endre. Formålet er aldri å få tilgang til andres enheter eller kontoer.
-- **Respekter produsentens valg innenfor det kjøperen med rimelighet kan forvente.** Vi følger produsentens sikkerhetsvalg, med én grense: Hvis en regel fjerner en funksjon som sluttbrukeren i god tro har betalt for og med rimelighet kunne forvente å bruke, bør eieren kunne få tilbake den funksjonen på sin egen maskinvare. Det tydeligste eksemplet er et produkt produsenten har forlatt.
-- **Sikkerhet først.** Prosjektet lar sikkerheten styre hvilke funksjoner vi tilbyr. En enhet som får et nytt bruksområde, bør bli sikrere enn før. Målet vårt er å gi bedre beskyttelse enn eldre fastvare ved å holde løsningen oppdatert og åpen der fastvaren ikke lenger oppdateres. Vi vedlikeholder appen og integrasjonen og retter sikkerhetsfeil. Vi begrenser tilgangen til alle sensorer som kan sende personopplysninger eller sensitiv informasjon ut av enheten, slik at en profil bare gir den tilgangen dashbordet trenger. Vi prioriterer mikrofoner, siden de utgjør den mest umiddelbare risikoen på et veggmontert panel, og deretter kameraer. Vi begrenser på samme måte alle sensorer som kan lekke private data eller data som kan identifisere noen. For hver utgivelse er målet å gi bedre beskyttelse enn utgangspunktet.
-- **Åpen dokumentasjon.** Vi publiserer metoder, profiler, funn og begrensninger. Vi holder ingen metoder tilbake. Åpenheten lar eiere ta et informert valg og lar produsenter og fellesskapet ettergå arbeidet.
-- **Bare konstruktiv bruk.** Prosjektet gjelder lovlig interoperabilitet, reparasjon, bevaring og opplæring. Det skal ikke brukes til å få uautorisert tilgang, omgå beskyttelsen på maskinvare du ikke eier eller distribuere produsentens nøkler eller tilgangsopplysninger.
-
-Panel Assistant har åpen kildekode under Apache 2.0-lisensen. Bidrag er velkomne.
+**For produsenter:** På lengre sikt er målet én åpen integrasjon som alle produsenter kan ta i bruk. Da vil panelet deres fungere med Home Assistant uten at dere trenger å skrive eller vedlikeholde kode.

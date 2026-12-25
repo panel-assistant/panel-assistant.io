@@ -1,21 +1,17 @@
 ---
-title: 'Recherche et interopérabilité'
-description: 'Panel Assistant a pour but de prolonger l’utilisation de matériel encore opérationnel dans de bonnes conditions de sécurité et d’offrir aux fabricants une solution qui leur évite de développer eux-mêmes la prise en charge de Home Assistant.'
-sourceCommit: cc85f9d0a3bdc5a3eda1ab6e10a6fd72766afdb6
+title: Recherche et interopérabilité
+description: Panel Assistant vise à prolonger en toute sécurité l’utilisation de matériel encore opérationnel et à éviter aux fabricants de développer eux-mêmes la prise en charge de Home Assistant.
+sourceCommit: ddc350b75d2afec0254271654c0983d1ed5056ff
 ---
 
-Panel Assistant a pour but de prolonger l’utilisation de matériel encore opérationnel dans de bonnes conditions de sécurité et d’offrir aux fabricants une solution qui leur évite de développer eux-mêmes la prise en charge de Home Assistant.
+Panel Assistant vous permet de utiliser votre propre tableau de bord Home Assistant sur un panneau mural commercialisé pour le service d’un seul fabricant. L’objectif est de continuer à utiliser en toute sécurité du matériel encore opérationnel après l’arrêt de ce service. Pour commencer, [trouvez votre panneau](/fr/hardware/).
 
-De nombreux panneaux muraux sont vendus pour fonctionner avec le service d’un seul fabricant. Ils se retrouvent sans usage lorsque le service disparaît ou que le produit est abandonné. Le matériel fonctionne encore. Sans moyen de lui donner un nouvel usage, il finit en décharge. Panel Assistant permet à son propriétaire d’y faire fonctionner son propre tableau de bord Home Assistant.
+**Nos principes :**
 
-À plus long terme, nous visons une solution universelle qui repose sur une seule intégration ouverte. Tout fabricant pourrait l’adopter pour rendre son panneau compatible avec Home Assistant sans avoir à écrire ni à maintenir son propre code. Le projet utilise des profils au format texte simple pour décrire chaque appareil et donner à son propriétaire un accès raisonnable au matériel qu’il a payé. Le code est ouvert, les profils sont lisibles et chaque propriétaire peut voir de quoi son panneau est capable.
+- **Votre propre matériel.** Utilisez Panel Assistant uniquement sur des appareils qui vous appartiennent ou que vous êtes expressément autorisé à modifier.
+- **Les fonctionnalités que vous avez payées.** Nous respectons les décisions des fabricants en matière de sécurité, sauf si elles vous privent d’une fonctionnalité que vous avez achetée de bonne foi et que vous pouviez raisonnablement vous attendre à utiliser. Vous devriez pouvoir la rétablir sur le matériel qui vous appartient, en particulier si le fabricant a abandonné le produit.
+- **La sécurité d’abord.** Un appareil réaffecté devrait être plus sûr qu’avant. C’est pourquoi nous maintenons l’application et l’intégration et y appliquons des correctifs. Vous contrôlez la [caméra](/fr/reference/security/#what-the-panel-opens) et le [microphone](/fr/manage/voice-assistant/).
+- **Open source.** Le [code](/fr/start/what-it-is/#where-the-pieces-live), les [profils des appareils](/fr/reference/profiles/) et les guides sont publics. Panel Assistant est sous licence Apache 2.0. Les contributions sont les bienvenues.
+- **Usages légaux uniquement.** Utilisez Panel Assistant à des fins d’interopérabilité, de réparation, de préservation et d’éducation. Ne l’utilisez jamais pour obtenir un accès non autorisé, contourner les protections d’un matériel qui ne vous appartient pas ou distribuer des clés ou des identifiants d’accès de fabricants.
 
-**Nos principes de travail**
-
-- **Intervenir sur son propre matériel.** Nous travaillons sur les appareils que l’opérateur possède ou qu’il est expressément autorisé à modifier. Ce travail ne sert pas à accéder aux appareils ou aux comptes d’autrui.
-- **Respecter les choix du fabricant dans les limites des attentes de l’acheteur.** Nous suivons les décisions du fabricant en matière de sécurité. Lorsqu’une règle retire une fonctionnalité que l’utilisateur final a payée de bonne foi et qu’il pouvait raisonnablement s’attendre à utiliser, le propriétaire devrait pouvoir la rétablir sur le matériel qu’il possède. Le cas le plus clair est celui d’un produit abandonné par son fabricant.
-- **La sécurité d’abord.** Dans ce projet, la sécurité prime sur l’ajout de fonctionnalités. Un appareil réaffecté doit gagner en sécurité. Nous cherchons à offrir une meilleure protection que les anciens micrologiciels en maintenant notre logiciel à jour et ouvert là où ces micrologiciels n’évoluent plus. L’application et l’intégration sont maintenues et reçoivent des correctifs. L’accès à chaque capteur susceptible de transmettre des informations personnelles ou sensibles hors de l’appareil est contrôlé afin qu’un profil n’accorde que les accès nécessaires au tableau de bord. Nous protégeons d’abord les microphones, qui présentent le risque le plus immédiat sur un panneau mural, puis les caméras. La même retenue s’applique à tout capteur susceptible de servir à exfiltrer des données permettant d’identifier une personne ou des données privées. À chaque version, nous nous fixons pour objectif de faire mieux que la situation existante.
-- **Une documentation publique.** Nous publions nos méthodes, profils, résultats et limites. Nous ne gardons aucune technique secrète. Cette transparence permet aux propriétaires de faire un choix éclairé et aux fabricants comme à la communauté d’examiner notre travail.
-- **Réserver le projet aux usages constructifs.** Le projet est destiné à l’interopérabilité dans un cadre légal, à la réparation, à la préservation et à l’éducation. Il ne sert ni à obtenir un accès non autorisé, ni à contourner les protections d’un matériel qui ne vous appartient pas, ni à distribuer des clés ou des identifiants d’accès de fabricants.
-
-Panel Assistant est un projet open source sous licence Apache 2.0. Les contributions sont les bienvenues.
+**Pour les fabricants :** à plus long terme, nous visons une intégration ouverte unique que tout fabricant pourra adopter. Votre panneau fonctionnerait avec Home Assistant sans que vous ayez à écrire ni à maintenir de code.

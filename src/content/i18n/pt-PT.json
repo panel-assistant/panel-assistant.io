@@ -234,5 +234,11 @@
   "floor.ios": "iPhone, sites para dispositivos móveis no iPad",
   "sidebar.choose_install": "Escolher e instalar",
   "sidebar.which_panel_to_buy": "Que painel comprar",
-  "sidebar.is_my_panel_supported": "O meu painel é suportado?"
+  "sidebar.is_my_panel_supported": "O meu painel é suportado?",
+  "hero.stage.pause": "Pausar a animação",
+  "hero.stage.play": "Reproduzir a animação",
+  "hero.stage.a": "Seis cenas curtas: painéis de controlo rápidos, um assistente de voz, notificações, um ecrã que escurece e entra em suspensão, atualizações do Home Assistant e, por fim, cópias de segurança, entidades e registos.",
+  "hero.stage.b": "Um painel é detetado na rede ou instalado por USB a partir do navegador. Em seguida, um assistente conclui a configuração.",
+  "hero.stage.c": "Um painel de parede e a janela do Home Assistant que o gere funcionam em sincronia. O painel é adicionado a partir do Home Assistant, reage a um toque, entra em suspensão, volta a ativar-se e responde a um pedido de voz.",
+  "hero.stage.d": "Cinco painéis de parede diferentes mostram o mesmo painel de controlo do Home Assistant, iluminam-se, escurecem e voltam a ativar-se em simultâneo."
 }

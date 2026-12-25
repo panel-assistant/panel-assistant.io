@@ -1,16 +1,26 @@
 ---
 title: Közösség
 description: Itt kérdezhet, jelezheti a problémákat és beszélgethet a Panel Assistantról.
+sourceCommit: ddc350b75d2afec0254271654c0983d1ed5056ff
 ---
 
-## Hozzászólások ezeken az oldalakon
+<a id="problems"></a>
 
-A dokumentációs oldalak alján hozzászólási lehetőség található. Ha a hozzászólások rejtve vannak, és a **Hozzászólások** szakaszban látható egy gomb, először azzal töltse be őket. GitHub-fiókkal közvetlenül ott szólhat hozzá és válaszolhat. Fiók nélkül nyissa meg a hozzászólások alatt a **Hozzászólás GitHub-fiók nélkül** lehetőséget, és küldje el üzenetét az űrlapon. A hozzászólás mindkét esetben ugyanabba a beszélgetésbe kerül. Így a javítás vagy a tipp annál az oldalnál marad, amelyikhez tartozik.
+## Problémák
 
-## Problémák és hibák
+[Jelezze a Panel Assistant használata során tapasztalt problémát](https://panel-assistant.io/go/issues). Ehhez GitHub-fiók szükséges. Ha nincs fiókja, kérdezzen a [Discordon](https://panel-assistant.io/go/discord).
 
-Ha hibát vagy más problémát tapasztal a Panel Assistant használata közben, jelezze a [hibakövetőben](https://panel-assistant.io/go/issues).
+<a id="chat"></a>
 
 ## Csevegés
 
-Ha rövid kérdése van, vagy beszélgetni szeretne, csatlakozzon a [Discord-szerverhez](https://panel-assistant.io/go/discord). Hosszabb kérdéssel vagy ötlettel nyisson témát a [GitHub Discussions](https://github.com/panel-assistant/ha-integration/discussions) felületén.
+- Rövid kérdés: csatlakozzon a [Discord-szerverhez](https://panel-assistant.io/go/discord).
+- Hosszabb kérdés vagy ötlet: nyisson témát a [GitHub Discussions](https://github.com/panel-assistant/ha-integration/discussions) felületén.
+
+<a id="comments-on-these-pages"></a>
+
+## Hozzászólások ezeken az oldalakon
+
+Ha javítást javasolna vagy tippet adna, írjon hozzászólást az adott oldal alján. Ha a hozzászólások rejtve vannak, a betöltésükhöz nyomja meg a **Hozzászólások** alatti gombot.
+
+GitHub-fiókkal közvetlenül az oldalon szólhat hozzá és válaszolhat. Fiók nélkül nyissa meg a hozzászólások alatt a **Hozzászólás GitHub-fiók nélkül** lehetőséget, és küldje el üzenetét az űrlapon.

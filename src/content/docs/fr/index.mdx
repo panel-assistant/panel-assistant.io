@@ -1,6 +1,6 @@
 ---
 title: Panel Assistant
-description: Home Assistant au mur, comme il se doit. Panel Assistant transforme les panneaux muraux Android en supports rapides et fiables pour vos tableaux de bord Home Assistant, installés et gérés directement depuis Home Assistant.
+description: Home Assistant au mur, comme il se doit. Panel Assistant transforme les panneaux muraux Android en supports rapides et fiables pour vos tableaux de bord Home Assistant. Vous installez et gérez ces panneaux directement depuis Home Assistant.
 template: splash
 # Starlight renders "<page title> | <site title>", which on this page is the same
 # string twice. This sets the tag outright.
@@ -21,65 +21,42 @@ hero:
     - text: Mon panneau est-il pris en charge ?
       link: /fr/install/supported-panels/
       variant: secondary
-sourceCommit: 1969c9acf0faa42c05410c5b96af34f9e6b10eb4
+sourceCommit: ddc350b75d2afec0254271654c0983d1ed5056ff
 ---
 
 import Features from '../../../components/home/Features.astro';
+import Figure from '../../../components/home/Figure.astro';
 import Split from '../../../components/home/Split.astro';
 import Spotlight from '../../../components/home/Spotlight.astro';
 import Tiles from '../../../components/home/Tiles.astro';
 
-<Split title="Un matériel capable, desservi par son logiciel">
-
-Les panneaux muraux Android associent un très bon matériel à un très mauvais logiciel. Le tableau de bord ralentit, les pressions ne sont pas prises en compte, l’application du fabricant s’impose à l’écran, et chaque fabricant exige une application et un rituel de configuration différents. La plupart des gens s’en accommodent, car rendre inutilisable un panneau sans boutons ni moyen fiable de réinitialisation coûte cher.
-
-Panel Assistant est la solution gratuite et open source. Il fait une seule chose : afficher vos tableaux de bord Home Assistant au mur, rapidement et sans complication. Tous vos panneaux se configurent et se gèrent de la même façon, depuis Home Assistant, sans entretien, réglage ou ajustement manuel.
-
-</Split>
-
 <Split title="Tout se passe dans Home Assistant">
 
-Mettre en service un panneau Android demande généralement des outils de développement sur votre ordinateur portable, un terminal et une page de commandes copiées depuis un forum. Panel Assistant n’a besoin de rien de tout cela. Vous installez, mettez à jour et réparez chaque panneau depuis Home Assistant, dans le navigateur que vous utilisez déjà pour y accéder.
+[Suivez quatre étapes](/fr/start/getting-started/) pour passer d’un panneau non configuré à votre tableau de bord.
 
-**Installer, mettre à jour et réparer, au même endroit.** Ajoutez un panneau depuis les paramètres, comme n’importe quel autre appareil. Installez chaque mise à jour depuis l’entité de mise à jour du panneau. Lorsqu’une intervention est nécessaire, Home Assistant crée une réparation qui nomme le panneau et vous indique quoi faire.
+**Préparez le panneau.** La [fiche technique de votre modèle](/fr/hardware/) explique comment activer le débogage d’Android et ce qu’il faut préparer d’autre. Ces préparatifs peuvent nécessiter un ordinateur.
 
-**Installez depuis votre navigateur.** L’installation USB se fait depuis Home Assistant dans Chrome ou Edge. L’installation réseau utilise l’adresse du panneau. La [page matériel de votre modèle](/fr/hardware/) explique comment activer le débogage et quelles autres préparations sont nécessaires. Certaines versions du micrologiciel du [Sonoff NSPanel Pro](/fr/hardware/panels/sonoff/#obtenir-laccès-adb-et-root) masquent le réglage de débogage. Avec le micrologiciel `2.6.8-beta.33` testé sur le [Tuya TPA10](/fr/hardware/panels/tuya/tpa10/#webview--commencer-par-sa-mise-à-jour), la WebView d’origine est trop ancienne pour un tableau de bord Home Assistant actuel et doit être mise à jour manuellement. Ces préparatifs peuvent nécessiter un ordinateur.
+Certaines versions du micrologiciel du [Sonoff NSPanel Pro](/fr/hardware/panels/sonoff/#gaining-adb-and-root-access) masquent le réglage de débogage. Avec le micrologiciel `2.6.8-beta.33` testé sur le [Tuya TPA10](/fr/hardware/panels/tuya/tpa10/#webview-update-this-first), la WebView d’origine (le moteur de navigation d’Android) doit être mise à jour manuellement. Elle est trop ancienne pour un tableau de bord Home Assistant actuel.
 
-**Vérifications avant l’installation et la mise à jour.** Avant l’installation, Panel Assistant vérifie si une application est déjà présente. Avant une mise à jour, il tente de sauvegarder les paramètres du panneau, puis vérifie si le panneau est de nouveau accessible avec la version sélectionnée.
+**Installez depuis votre navigateur.** L’installation par USB se fait depuis Home Assistant dans Chrome ou Edge, le panneau branché à votre ordinateur. L’installation par le réseau utilise l’adresse réseau du panneau.
+
+**Mettez à jour et réparez.** Installez chaque mise à jour depuis l’entité de mise à jour du panneau. Lorsqu’une intervention est nécessaire, une réparation dans Home Assistant vous indique quoi faire.
+
+Avant une mise à jour, Panel Assistant tente de [sauvegarder les paramètres du panneau](/fr/manage/install-safety/#backed-up-before-app-updates). Ensuite, il vérifie si le panneau est de nouveau accessible avec la version sélectionnée.
 
 </Split>
 
 <Features
   items={[
     {
-      icon: 'gauge',
-      title: 'Une rapidité qui se ressent',
-      text: 'Vos tableaux de bord existants ne reçoivent que les données qu’ils utilisent vraiment : le panneau répond dès que vous le touchez.',
-    },
-    {
-      icon: 'screen',
-      title: 'Configuration depuis Home Assistant',
-      text: 'Ajoutez un panneau comme n’importe quel autre appareil : depuis les paramètres, dans votre navigateur, sans ligne de commande.',
-    },
-    {
-      icon: 'shield',
-      title: 'Une installation sûre',
-      text: 'Peut prendre en charge une application déjà en cours d’exécution sur un panneau via le réseau et vérifie le build installé avant une installation USB.',
-    },
-    {
       icon: 'chip',
       title: 'Le matériel du panneau, dans Home Assistant',
-      text: 'L’écran, les LED, les boutons, les relais et les capteurs de luminosité et de proximité apparaissent automatiquement comme des entités, pilotées directement sans bibliothèques du fabricant pour s’interposer.',
-    },
-    {
-      icon: 'wave',
-      title: 'Le panneau et la maison travaillent ensemble',
-      text: 'Réduit la luminosité avec celle de la pièce et se réveille à votre approche. Si le panneau n’a pas de capteur, Home Assistant pilote l’écran à sa place.',
+      text: 'L’écran, les LED, les boutons, les relais et les capteurs de luminosité et de proximité apparaissent automatiquement comme des entités, pilotées directement sans passer par les bibliothèques du fabricant.',
     },
     {
       icon: 'grid',
       title: 'Tous les panneaux, un seul système',
-      text: 'Les différentes marques et modèles ont la même apparence et le même comportement dans Home Assistant. Un autre panneau rejoint la même configuration, sans deuxième application.',
+      text: 'Quels que soient leur marque et leur modèle, les panneaux ont la même apparence et fonctionnent de la même façon dans Home Assistant. Chaque nouveau panneau s’intègre à la configuration existante, sans application supplémentaire.',
     },
     {
       icon: 'wall',
@@ -97,52 +74,80 @@ Mettre en service un panneau Android demande généralement des outils de dével
 <Spotlight
   title="Seulement les entités utilisées par votre tableau de bord"
   figure="10–100×"
-  caption="moins de données d’état Home Assistant parviennent au panneau, mesure effectuée dans de vrais foyers"
+  caption="moins de données d’état envoyées au panneau par Home Assistant, d’après des mesures réalisées dans des logements réels"
 >
 
-Un tableau de bord sur un panneau mural reçoit normalement chaque changement d’état de la maison, qu’il affiche ou non l’entité concernée. Dans une grande installation, un panneau peu puissant passe son temps à décoder des milliers d’entités qu’il n’affiche jamais, et c’est généralement ce qui le ralentit.
+Le tableau de bord d’un panneau mural reçoit normalement chaque changement d’état de la maison. Dans une grande installation, c’est généralement ce qui ralentit un panneau peu puissant.
 
-Le filtre d’entités de Panel Assistant détermine de quelles entités votre tableau de bord dépend vraiment en lisant sa configuration et en l’observant pendant son fonctionnement. Il demande ensuite à Home Assistant de n’envoyer que celles-ci. Home Assistant filtre avant d’envoyer quoi que ce soit : le reste ne parvient donc jamais au panneau.
+Le filtre d’entités de Panel Assistant apprend quelles entités votre tableau de bord utilise. Home Assistant n’envoie alors que celles-ci. [Activez le filtre](/fr/manage/performance/).
 
-C’est ce qui fait la différence entre un panneau lent et un panneau qui répond dès que vous le touchez. [Découvrez le fonctionnement et comment l’activer](/fr/manage/performance/).
+<Figure
+  slot="picture"
+  name="filter"
+  alt="Sur les 4 118 entités qui changent d’état dans une maison, Panel Assistant ne laisse passer que les 54 utilisées par le tableau de bord de ce panneau."
+>
+  Mesures effectuées avec la même page de tableau de bord sur deux panneaux Sonoff NSPanel Pro 86.
+  L’application Home Assistant Companion, qui utilise le moteur web d’origine du panneau et reçoit
+  toutes les données, affiche 5 images par seconde. Panel Assistant, qui utilise un moteur web plus
+  récent et ne reçoit que les données dont il a besoin, en affiche 59.
+</Figure>
 
 </Spotlight>
 
-<Split title="Mettre un panneau en service, quel que soit l’état de son firmware">
-
-La plupart des panneaux arrivent d’une place de marché à l’étranger avec un manuel succinct et sans garantie de pouvoir exécuter autre chose que l’application du fabricant. Vous découvrez si cela fonctionne une fois votre argent et vos soirées dépensés. [Vérifiez votre modèle](/fr/install/supported-panels/) avant l’achat. Le guide indique quels modèles ont une méthode d’installation testée et quel micrologiciel ils nécessitent.
-
-La première heure est la partie difficile de la mise en route de tout panneau. Panel Assistant s’en charge pour vous, depuis Home Assistant. Si le panneau est déjà sur votre réseau, donnez son adresse à l’intégration et elle fait le reste. S’il est encore dans sa boîte, branchez-le à votre ordinateur portable avec un câble USB et installez l’application directement depuis votre navigateur, avant même de le fixer au mur. Si le panneau vous demande d’autoriser le débogage, acceptez la demande sur son écran, puis suivez l’installation jusqu’à la fin.
-
-</Split>
-
 <Split title="Votre panneau n’est pas dans la liste ? Décrivez-le, il y sera">
 
-La prise en charge du matériel dans Panel Assistant repose sur des données, pas sur du code. Chaque modèle est décrit par un profil : comment reconnaître le panneau, quel matériel il possède et quelles méthodes permettent de piloter son écran, ses LED, ses relais et ses capteurs en toute sécurité. Les profils sont du texte brut, modifié et validé dans votre navigateur, sans outils de développement ni recompilation. Un panneau que le projet n’a jamais rencontré bénéficie tout de même des fonctions essentielles grâce au profil générique prudent. Vous pouvez lui apprendre le reste et partager le résultat.
+Un panneau sans profil propre utilise le profil Generic. Si le panneau [remplit les conditions requises](/fr/install/supported-panels/#what-a-panel-needs), vous disposez tout de même du tableau de bord, du réglage de la luminosité, du son et de la navigation.
+
+Un [profil](/fr/reference/profiles/) est un fichier en texte brut qui décrit le matériel du panneau. Vous pouvez en créer un et le partager.
+
+<Figure
+  slot="figure"
+  name="lineup"
+  alt="Le même tableau de bord Home Assistant sur des panneaux muraux de plusieurs fabricants, dont un Tuya TPA10, un Sonoff NSPanel Pro 86P et un Shelly Wall Display X2i."
+/>
 
 </Split>
 
-<Split title="Une rapidité que vous pouvez mesurer">
+<Split title="Des performances que vous pouvez mesurer">
 
-Les panneaux bon marché sont lents pour des raisons précises, et Panel Assistant vous les montre. La page d’état du panneau mesure la latence des pressions, le temps avant de pouvoir interagir, les blocages du thread principal, les rechargements inattendus et les mises à jour d’état par seconde, et affiche les trois entités ayant le plus grand volume total de données d’état sur la dernière heure, ainsi que le processeur, la mémoire et la température. Une ligne consacrée à la cause probable analyse le tout et vous indique ce qui freine le panneau.
+La page d’état du panneau indique son temps de réponse au toucher, la charge du processeur, l’utilisation de la mémoire et la température. [Mesurez les performances de votre panneau](/fr/manage/performance/#find-what-is-still-slow).
+
+<Figure
+  slot="figure"
+  name="race"
+  film
+  alt="Deux panneaux du même modèle reçoivent la même série de sept touches, en parallèle. Chacun dispose d’un chronomètre qui s’arrête lorsque son écran a répondu. L’application Home Assistant Companion termine en 14,3 secondes, Panel Assistant en 6,1."
+>
+  Même série de sept touches effectuées en parallèle sur deux Sonoff NSPanel Pro 86 : 14,3 secondes
+  avec l’application Home Assistant Companion et 6,1 secondes avec Panel Assistant. [Méthode de
+  mesure](/fr/manage/drag-race/).
+</Figure>
 
 </Split>
 
 <Split title="Installez-le, puis oubliez-le">
 
-Un panneau mural devrait se comporter comme un interrupteur : toujours disponible, sans jamais avoir besoin de votre intervention. Panel Assistant apprend la luminosité habituelle de la pièce et atténue l’écran en conséquence, utilise un capteur de proximité étalonné pour que le geste de la main choisi réveille l’écran, libère de la mémoire pendant la nuit lorsque l’écran est éteint et rouvre tout seul le dernier tableau de bord qui fonctionnait après un redémarrage.
+Avec un capteur de luminosité sur le panneau ou dans Home Assistant, vous pouvez activer la [luminosité adaptative](/fr/manage/adaptive-brightness/). Le panneau apprend alors à reconnaître la luminosité habituelle de la pièce et réduit celle de l’écran quand la pièce s’assombrit.
+
+Avec un capteur de proximité utilisable, vous pouvez aussi activer le [réveil d’un geste de la main](/fr/manage/adaptive-proximity/).
+
+Après un redémarrage, Panel Assistant rouvre le dernier tableau de bord qui fonctionnait.
 
 </Split>
 
 <Split title="Parlez-lui">
 
-Un panneau équipé d’un microphone peut servir d’assistant vocal pour Assist dans Home Assistant, sans appareil supplémentaire. Activez cette fonction depuis la page Configurer du panneau. Il écoute Okay Nabu, Hey Jarvis, Hey Mycroft ou Alexa sur le panneau lui-même, n’envoie votre commande à Home Assistant qu’après avoir entendu l’un de ces mots d’activation et énonce la réponse par le haut-parleur du panneau. Chaque mot d’activation peut utiliser son propre pipeline Assist, vous pouvez entraîner votre propre mot d’activation et toute voix de synthèse vocale Home Assistant peut diffuser des annonces par le haut-parleur. [Configurer l’assistant vocal](/fr/manage/voice-assistant/).
+Un panneau équipé d’un microphone peut servir d’assistant vocal pour Assist dans Home Assistant.
+
+Il détecte Okay Nabu, Hey Jarvis, Hey Mycroft ou Alexa sur le panneau lui-même. Il n’envoie votre commande à Home Assistant qu’après avoir entendu l’un de ces mots d’activation. [Configurer l’assistant vocal](/fr/manage/voice-assistant/).
 
 </Split>
 
 <Split title="Le logiciel du fabricant, maîtrisé">
 
-Panel Assistant prend le contrôle de l’écran d’accueil et fournit une navigation à l’écran aux panneaux sans boutons. Il empêche le widget de commande du fabricant de se superposer à votre tableau de bord, tout en refusant, par conception, de toucher à tout ce dont le panneau a besoin pour continuer à fonctionner.
+Panel Assistant prend le contrôle de l’écran d’accueil et fournit une navigation à l’écran aux panneaux sans boutons.
+
+Avec l’accès root ou l’utilitaire root, il peut aussi empêcher le widget de commande du fabricant de se superposer à votre tableau de bord. [Choisissez l’application à arrêter](/fr/manage/vendor-packages/).
 
 </Split>
 
@@ -157,29 +162,24 @@ Panel Assistant prend le contrôle de l’écran d’accueil et fournit une navi
     },
     {
       title: 'Parlez-nous de votre panneau',
-      href: 'https://github.com/panel-assistant/android/issues',
-      text: 'Indiquez le modèle et ce qui a fonctionné, ou partagez le profil que vous lui avez appris.',
+      href: 'https://github.com/panel-assistant/ha-integration/issues/new?template=owner_hardware_report.md',
+      text: 'Indiquez le modèle et ce qui a fonctionné, ou partagez le profil que vous avez créé pour ce panneau.',
     },
     {
       title: 'Échangez sur Discord',
       href: 'https://panel-assistant.io/go/discord',
-      text: 'Des questions, des panneaux au quotidien et les prochaines idées à réaliser.',
+      text: 'Posez vos questions, partagez vos expériences avec les panneaux et discutez des prochaines fonctionnalités à développer.',
     },
   ]}
 >
 
-Trois familles de panneaux bénéficient aujourd’hui d’une prise en charge matérielle complète, les propriétaires en ont confirmé trois autres, un Shelly Wall Display X2i a été testé et le reste de la famille Shelly Wall Display est documenté. Pour ajouter à cette liste chaque panneau mural Android qui mérite d’être installé, il faut du vrai matériel dans de vraies maisons : c’est là que vous intervenez.
+Les Sonoff NSPanel Pro 86P et 120P, Tuya TPA10, Electron WF1589T et Shelly Wall Display X2i bénéficient aujourd’hui d’une prise en charge matérielle complète. Des propriétaires utilisent Panel Assistant sur [six autres modèles](/fr/install/supported-panels/#panel-support-and-owner-reports), et le reste de la famille Shelly Wall Display est documenté.
 
 </Tiles>
 
 <Tiles
   title="Pour aller plus loin"
   links={[
-    {
-      title: 'Premiers pas',
-      href: '/fr/start/getting-started/',
-      text: 'Quatre étapes pour passer d’un panneau non configuré à votre tableau de bord au mur.',
-    },
     {
       title: 'Fonctionnement',
       href: '/fr/start/what-it-is/',
@@ -188,17 +188,7 @@ Trois familles de panneaux bénéficient aujourd’hui d’une prise en charge m
     {
       title: 'Matériel',
       href: '/fr/hardware/',
-      text: 'Tous les panneaux documentés, leur firmware et leurs particularités.',
-    },
-    {
-      title: 'Installer l’intégration',
-      href: '/fr/home-assistant/custom-integration/',
-      text: 'Ajoutez Panel Assistant depuis le Marketplace.',
-    },
-    {
-      title: 'Installer par USB',
-      href: '/fr/install/install-over-usb/',
-      text: 'Un nouveau panneau, un câble et votre navigateur.',
+      text: 'Tous les panneaux documentés, leur micrologiciel et leurs particularités.',
     },
     {
       title: 'Dépannage',
@@ -210,16 +200,14 @@ Trois familles de panneaux bénéficient aujourd’hui d’une prise en charge m
 
 <Split title="Gratuit, ouvert et à vous">
 
-Tout ce qui est proposé ici est un logiciel gratuit et open source sous licences permissives, sans compte, service cloud ni abonnement. Le projet est créé par un utilisateur de Home Assistant qui souhaitait que les panneaux muraux tiennent enfin les promesses de leur matériel. Il est partagé pour que les vôtres en fassent autant.
-
-Le projet est destiné à appartenir à la communauté qui l’utilise et l’améliore. Les contributions sont intégrées sous le nom de leurs auteurs et leur sont attribuées.
+Tous les logiciels proposés ici sont gratuits et open source, sous licences permissives. Il n’y a ni compte, ni service cloud, ni abonnement.
 
 </Split>
 
 <div class="not-content pa-legal">
   L’icône comprend la marque Home Assistant, qui reste la propriété du projet Home Assistant et
-  n’est pas couverte par la licence de ce projet. Panel Assistant est un projet indépendant qui
-  n’est ni affilié à Home Assistant ou à l’Open Home Foundation, ni approuvé par ces organisations.
-  Tous les noms de produits, marques et marques déposées appartiennent à leurs propriétaires
+  n’est pas couverte par la licence de Panel Assistant. Panel Assistant est un projet indépendant.
+  Il n’est affilié ni à Home Assistant ni à l’Open Home Foundation et n’est approuvé par aucun des
+  deux. Tous les noms de produits, marques et marques déposées appartiennent à leurs propriétaires
   respectifs.
 </div>
