@@ -23,12 +23,12 @@ sidebar:
 See the [firmware advisory](/hardware/panels/shelly/#current-firmware-and-compatibility).
 :::
 
-## Installing Panel Assistant
+## Initial debugging access
+
+Turning on network ADB (TCP port 5555) without a computer is not established.
 
 1. Ask Shelly how to turn on USB debugging for your model and firmware. The [X2i procedure](/hardware/panels/shelly/wall-display-x2i/#unlocking-developer-mode) is confirmed only on the X2i.
 2. Once USB debugging works over a USB data connection, use the [USB installer](/install/install-over-usb/).
-
-Turning on network ADB (TCP port 5555) without a computer is not established.
 
 ## What to expect
 

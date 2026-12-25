@@ -18,7 +18,7 @@ If your panel has **Google Play**, update _Android System WebView_ from the Play
 
 Below Home Assistant's [modern frontend floor](/hardware/guides/home-assistant-frontend-floor/), the dashboard is older and slower, or may not display.
 
-## Find your panel
+## Stock versions and known-working replacements
 
 If Home Assistant offers no WebView, use the route in this table. We have not confirmed entries marked "unconfirmed" on a panel.
 
@@ -46,11 +46,23 @@ If Home Assistant offers no WebView, use the route in this table. We have not co
 
 Chromium 138 is the last major version for Android 8 and 9, and no longer receives security fixes. Android version alone does not establish whether a panel accepts a newer WebView. Where no route is established, do not sideload one.
 
+## Provider regimes
+
+Android ignores or refuses a WebView your firmware does not accept. Install only the package named in your panel's row.
+
+### Vendor-locked panels
+
+Meta Portal and Fire HD 10 accept only their vendor's own WebView. Only a vendor update can replace it.
+
+### Shelly Wall Display V2
+
 On Shelly Wall Display V2 panels with firmware 2.8.5 or later, use the firmware's WebView settings.
 
 ## Manual fallback
 
 Follow these steps only if the table says **Sideload**. You need a computer with Android's `adb` tool, connected to the panel.
+
+## Sideload and verify
 
 1. Download the build linked in your panel's row.
 
