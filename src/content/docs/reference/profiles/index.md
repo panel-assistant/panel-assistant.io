@@ -78,14 +78,14 @@ The panel never picks an imported or community profile automatically. On a stand
 
 ## Profile states on the panel
 
-| State | Meaning |
-| --- | --- |
-| **Bundled** | Shipped with ha-paneld and read-only. You can export or fork it. |
-| **Local inactive revision** | Saved on this panel, but not in use. |
-| **Pending** | Accepted for activation while the service restarts. |
-| **Active** | In use by the panel. |
-| **Last-known-good** | The previous proven selection, kept for recovery and manual rollback. |
-| **Auto-rolled-back** | Failed activation and was replaced by the last-known-good revision. |
+| State                       | Meaning                                                               |
+| --------------------------- | --------------------------------------------------------------------- |
+| **Bundled**                 | Shipped with ha-paneld and read-only. You can export or fork it.      |
+| **Local inactive revision** | Saved on this panel, but not in use.                                  |
+| **Pending**                 | Accepted for activation while the service restarts.                   |
+| **Active**                  | In use by the panel.                                                  |
+| **Last-known-good**         | The previous proven selection, kept for recovery and manual rollback. |
+| **Auto-rolled-back**        | Failed activation and was replaced by the last-known-good revision.   |
 
 **Use automatic** returns a pinned panel to bundled matching at the next controlled restart.
 

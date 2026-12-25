@@ -36,11 +36,11 @@ Read the owner's [first report](https://github.com/panel-assistant/android/issue
 
 Three import-only profiles cover the MT8163 family:
 
-| Profile | Revision | Models | Notes |
-| --- | --- | --- | --- |
-| `community-cronos-lineageos18.yaml` | `1.2.0` | `cronos` | `setting_defaults.dashboard_zoom: 85` for the 960×480 display |
-| `community-amazon-echo-show-lineageos18.yaml` | `1.1.0` | Echo Show 5/8 models `checkers`, `cronos` and `crown` | Solteam `JSA1214` sensor |
-| `community-amazon-echo-spot-lineageos18.yaml` | `1.0.0` | 1st-generation Echo Spot `rook`, 2.5-inch 480×480 circular display | TI `OPT3001` ambient-light-only sensor, `sensors.proximity: false`, no camera shutter service |
+| Profile                                       | Revision | Models                                                             | Notes                                                                                         |
+| --------------------------------------------- | -------- | ------------------------------------------------------------------ | --------------------------------------------------------------------------------------------- |
+| `community-cronos-lineageos18.yaml`           | `1.2.0`  | `cronos`                                                           | `setting_defaults.dashboard_zoom: 85` for the 960×480 display                                 |
+| `community-amazon-echo-show-lineageos18.yaml` | `1.1.0`  | Echo Show 5/8 models `checkers`, `cronos` and `crown`              | Solteam `JSA1214` sensor                                                                      |
+| `community-amazon-echo-spot-lineageos18.yaml` | `1.0.0`  | 1st-generation Echo Spot `rook`, 2.5-inch 480×480 circular display | TI `OPT3001` ambient-light-only sensor, `sensors.proximity: false`, no camera shutter service |
 
 `rook` is not the Echo Show 8 (2nd generation). All three profiles share these rules:
 

@@ -38,23 +38,23 @@ The owner says the panel has no camera or proximity sensor. The vendor firmware 
 
 ## Panel facts
 
-|                         |                                                                                                                                   |
-| ----------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
-| Community profile match | Model `rk3576s_u`, device `rk3576s_u` and product version `1.0.0`                                                                 |
-| Board                   | Portworld YC-P76S01                                                                                                               |
-| Variants                | 5.5-inch `YC-SM55P` (`P76S01-…-55P-…`) and 8-inch `YC-SM08P` (`P76S01-…-SM08P-…`)                                                 |
-| YC-SM08P also sold as   | Wiren Board "Wall panel 8 inches Portworld", ALLNET "Touch Display Tablet 8 Zoll" and herry-24 "Android Panel 8 Zoll POR-Serie"   |
-| SoC                     | Rockchip RK3576S, four Cortex-A72 plus four Cortex-A53 cores                                                                      |
-| Android                 | Android 14 (API 34), userdebug, `arm64-v8a` only                                                                                  |
-| WebView                 | `com.google.android.webview` only                                                                                                 |
-| Reported firmware       | `P76S01-A14-SM55P-JD9365-720x1280-20260612-V0.01`                                                                                 |
-| Inspected vendor image  | `P76S01-A14-55P-MIPI-720x1280-20260722-V0.02`                                                                                     |
-| Display                 | 720×1280, 5.5 inches; logical 240 dpi on the reported panel                                                                       |
-| RAM / storage           | 3.8 GB / 62.5 GB on the reported panel                                                                                            |
-| Root                    | Magisk, installed by the owner; app-accessible `su` and the ha-paneld root helper were active in the report                       |
-| Touch / keys            | CHSC capacitive touch, standard Android volume keys                                                                               |
-| Motion input            | `/sys/ex_ctl/human`: `"0"` = motion, `"1"` = clear. Raw reads end in `\n\0`; trim both                                            |
-| LED                     | No panel RGB LED                                                                                                                  |
-| Screen off              | `brightness-zero`; PWM backlight confirmed, panel power-off untested                                                              |
+|                         |                                                                                                                                 |
+| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| Community profile match | Model `rk3576s_u`, device `rk3576s_u` and product version `1.0.0`                                                               |
+| Board                   | Portworld YC-P76S01                                                                                                             |
+| Variants                | 5.5-inch `YC-SM55P` (`P76S01-…-55P-…`) and 8-inch `YC-SM08P` (`P76S01-…-SM08P-…`)                                               |
+| YC-SM08P also sold as   | Wiren Board "Wall panel 8 inches Portworld", ALLNET "Touch Display Tablet 8 Zoll" and herry-24 "Android Panel 8 Zoll POR-Serie" |
+| SoC                     | Rockchip RK3576S, four Cortex-A72 plus four Cortex-A53 cores                                                                    |
+| Android                 | Android 14 (API 34), userdebug, `arm64-v8a` only                                                                                |
+| WebView                 | `com.google.android.webview` only                                                                                               |
+| Reported firmware       | `P76S01-A14-SM55P-JD9365-720x1280-20260612-V0.01`                                                                               |
+| Inspected vendor image  | `P76S01-A14-55P-MIPI-720x1280-20260722-V0.02`                                                                                   |
+| Display                 | 720×1280, 5.5 inches; logical 240 dpi on the reported panel                                                                     |
+| RAM / storage           | 3.8 GB / 62.5 GB on the reported panel                                                                                          |
+| Root                    | Magisk, installed by the owner; app-accessible `su` and the ha-paneld root helper were active in the report                     |
+| Touch / keys            | CHSC capacitive touch, standard Android volume keys                                                                             |
+| Motion input            | `/sys/ex_ctl/human`: `"0"` = motion, `"1"` = clear. Raw reads end in `\n\0`; trim both                                          |
+| LED                     | No panel RGB LED                                                                                                                |
+| Screen off              | `brightness-zero`; PWM backlight confirmed, panel power-off untested                                                            |
 
 To report your results, follow [What to record](/reference/profiles/testing/#what-to-record).
