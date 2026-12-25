@@ -27,7 +27,9 @@ If there is one, follow these steps. If the tab disappears partway, Panel Assist
 
 Leave the filter on. Search for the card’s entity on the **Entities** tab and set it to **Pinned**. If there is no such tab, [pin it in Panel Assistant](#if-panel-assistant-manages-the-filter).
 
-To receive every entity again, turn off **Entity filtering** on the **Configure** page and reload the dashboard. If the lists no longer match the dashboard, [reset the learned data](/manage/built-in-renderer/#reset-learned-data), which also clears your pins.
+To receive every entity again, turn off **Entity filtering** on the **Configure** page, if shown, and reload the dashboard. If Panel Assistant 1.1 manages the filter, pin the missing entity instead.
+
+If the lists no longer match the dashboard, [reset the learned data](/manage/built-in-renderer/#reset-learned-data), which also clears your pins.
 
 ### If Panel Assistant manages the filter
 
@@ -67,7 +69,7 @@ Always use **Visit** once Panel Assistant 1.1 manages the panel. At the panel’
 
 With a separate dashboard app, the panel app cannot measure tap delay. It shows renderer CPU and Android rendering figures only with root or the helper.
 
-The **Likely cause** row names a cause and its confidence, when one stands out.
+With the built-in renderer, **Likely cause** in **Dashboard responsiveness** names a cause and its confidence, when one stands out.
 
 | What you see                                                                                    | Likely cause                                                        |
 | ----------------------------------------------------------------------------------------------- | ------------------------------------------------------------------- |

@@ -51,6 +51,6 @@ The masters are `src/brand/icon.svg` and `src/brand/name.svg`.
 
 ## Licences
 
-The icon includes the Home Assistant mark, which remains the property of the Home Assistant project. This project's licence does not cover that mark.
+The icon includes the Home Assistant mark, which remains the property of the Home Assistant project. This project's [Apache 2.0 licence](https://github.com/panel-assistant/panel-assistant.io/blob/main/LICENSE) does not cover that mark.
 
 Sora is published under the SIL Open Font Licence 1.1. The wordmark files hold the name as outlines, not the font.

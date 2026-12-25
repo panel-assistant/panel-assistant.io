@@ -20,8 +20,8 @@ If you already own a 2021 Echo Show 5 (2nd generation, `cronos`), check what it 
 
 1. Download the `cronos` draft for your panel app version:
    - **1.1.0-rc1 or newer:** this [linked file](https://github.com/panel-assistant/android/blob/main/docs/profiles/unofficial/community-cronos-lineageos18.yaml) is the 1.1 draft. Panel app 1.0 refuses it.
-   - **1.0:** the older [1.0 draft](https://github.com/panel-assistant/android/blob/v1.0.11/docs/profiles/unofficial/community-cronos-lineageos18.yaml) also uses `brightness-zero` screen-off, but does not check for LineageOS and expects root that apps can use. It matches only if Android reports the model as `AMZN Echo Show 5 (2nd Generation)`, including `AMZN`.
-2. Follow the [manual import steps](/reference/profiles/community/).
+   - **1.0:** the older [1.0 draft](https://github.com/panel-assistant/android/blob/v1.0.11/docs/profiles/unofficial/community-cronos-lineageos18.yaml) also uses `brightness-zero` screen-off. It does not check for LineageOS and expects root that apps can use. It matches only if Android reports the model as `AMZN Echo Show 5 (2nd Generation)`, including `AMZN`.
+2. Follow the [manual import steps](/reference/profiles/community/#trying-a-community-profile-safely).
 3. After the panel app restarts, check the active profile and the Home Assistant connection. Test each display feature you need before leaving the panel unattended.
 
 ## What is unverified
@@ -40,13 +40,13 @@ Read the owner's [first report](https://github.com/panel-assistant/android/issue
 
 ## Profiles in Panel Assistant 1.1
 
-Three import-only profiles cover the MT8163 family:
+Three import-only profiles cover the MT8163 family. Get the last two from the [profiles folder](https://github.com/panel-assistant/android/tree/main/docs/profiles/unofficial), then follow the same import steps:
 
-| Profile                                       | Revision | Models                                                             | Notes                                                                                         |
-| --------------------------------------------- | -------- | ------------------------------------------------------------------ | --------------------------------------------------------------------------------------------- |
-| `community-cronos-lineageos18.yaml`           | `1.2.0`  | `cronos`                                                           | `setting_defaults.dashboard_zoom: 85` for the 960×480 display                                 |
-| `community-amazon-echo-show-lineageos18.yaml` | `1.1.0`  | Echo Show 5/8 models `checkers`, `cronos` and `crown`              | Solteam `JSA1214` sensor                                                                      |
-| `community-amazon-echo-spot-lineageos18.yaml` | `1.0.0`  | 1st-generation Echo Spot `rook`, 2.5-inch 480×480 circular display | TI `OPT3001` ambient-light-only sensor, `sensors.proximity: false`, no camera shutter service |
+| Profile                                       | Revision | Models                                                                                          | Notes                                                                                         |
+| --------------------------------------------- | -------- | ----------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
+| `community-cronos-lineageos18.yaml`           | `1.2.0`  | `cronos`                                                                                        | `setting_defaults.dashboard_zoom: 85` for the 960×480 display                                 |
+| `community-amazon-echo-show-lineageos18.yaml` | `1.1.0`  | Echo Show 5: `checkers` (1st generation), `cronos` (2nd); Echo Show 8: `crown` (1st generation) | Solteam `JSA1214` sensor                                                                      |
+| `community-amazon-echo-spot-lineageos18.yaml` | `1.0.0`  | 1st-generation Echo Spot `rook`, 2.5-inch 480×480 circular display                              | TI `OPT3001` ambient-light-only sensor, `sensors.proximity: false`, no camera shutter service |
 
 `rook` is not the Echo Show 8 (2nd generation). All three profiles share these rules:
 

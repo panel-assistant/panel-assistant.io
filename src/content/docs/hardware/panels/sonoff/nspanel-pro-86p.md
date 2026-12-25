@@ -45,12 +45,12 @@ The NSPanel Pro line is the entry-level performer of the fully supported panels.
 
 The **86P** is the square, first-generation NSPanel Pro, named for the EU 86 mm wall box. The [120P](/hardware/panels/sonoff/nspanel-pro-120p/) is the tall one. The [NSPanel Pro Gen2 86](/hardware/panels/sonoff/nspanel-pro-gen2-86/) is also square, but it has two relays and runs Android 11.
 
-- **86P or 120P, in software:** on an 86P, `ro.product.version` reads `NSPanel86P_x.y.z`, or `s6_android_x.y.z` on some firmware. `ro.product.model` and `ro.product.device` cannot tell them apart: both panels report `px30_evb`.
+- **86P or 120P, in software:** run `adb shell getprop ro.product.version`. An 86P shows `NSPanel86P_x.y.z`, or `s6_android_x.y.z` on some firmware. Ignore `ro.product.model` and `ro.product.device`: both panels report `px30_evb`.
 - **Sonoff model numbers:** **NSPanel86PW** is white and **NSPanel86PB** is dim gray ([Sonoff model list](https://sonoff.tech/en-us/pages/eu-data-act)).
-- **Also sold as:** NSPanel Pro 86 and NSPanel Pro Gen1.
+- **Also sold as:** NSPanel Pro 86 and NSPanel Pro Gen1. The 120P is sold as Gen1 too.
 - **Other names:** SN-RKPX30-NSP-01 and nspanel-pro. 86P listings occasionally say NSPanel120P, so check that the screen is square.
 
-The Tuya S6E and T6E boards are different hardware.
+The Tuya S6E and T6E boards are different hardware. A suspected S6E [also showed `s6_android_1.0.2`](https://github.com/seaky/nspanel_pro_tools_apk/issues/196#issuecomment-2614483736) after its firmware was replaced.
 
 ## Firmware
 

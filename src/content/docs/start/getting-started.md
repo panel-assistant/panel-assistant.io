@@ -27,7 +27,9 @@ In Home Assistant, go to **Settings**, **Devices and services**, **Add integrati
 
 You can set up a new panel before it goes on the wall. If the panel is wired into the mains, switch off the breaker before you take it off the wall. Keep it off while the panel is connected to a computer.
 
-Use a computer with Chrome, Edge or another Chromium-based browser, and a USB data cable. Before or after the install, join the panel to Wi-Fi in its Settings app. See [Install over USB](/install/install-over-usb/) for help.
+Use a computer with Chrome, Edge or another Chromium-based browser, and a USB data cable. On a Sonoff NSPanel Pro 120P, USB can erase the panel's apps and settings, so [try the network first](/hardware/panels/sonoff/#gaining-adb-and-root-access).
+
+Before or after the install, join the panel to Wi-Fi in its Settings app. See [Install over USB](/install/install-over-usb/) for help.
 
 Choose **Install using USB on this computer**, then **Open the USB installer**. Keep the recommended version and press **Continue**.
 

@@ -15,7 +15,7 @@ A profile is a YAML file of facts about one kind of panel. A panel runs one prof
 If the panel runs the wrong profile, or a new one works badly, choose another:
 
 - **Panel Assistant 1.1 with the 1.1 panel app:** in Home Assistant, open **All panels** → **Profiles**. Find the panel under **Your panels**, then choose **Automatic** or [another profile](/reference/profiles/#panel-assistant-11).
-- **Panel app 1.0:** open the panel's [**Profile** page](/reference/profiles/#panel-app-10). **Rollback** returns to the previous working profile.
+- **Panel app 1.0:** open the panel's [**Profile** page](/reference/profiles/#panel-app-10), choose another profile and select **Activate**. **Rollback** returns to the previous working profile.
 
 ## Before you save or activate
 
@@ -75,7 +75,7 @@ Several boards report `px30_evb`, so 1.1 also checks installed packages, certain
 
 Exact product matches come before bundled platform fallbacks such as `px30`, `rk3326`, `rk3566` and `rk3576`. The app compares the highest matched group priority, then the profile priority.
 
-You must activate or assign local and community profiles, and the panel refuses one whose rules do not match it. A pinned panel keeps its exact revision when you import a later one.
+You must activate or assign local and community profiles, and the panel refuses one whose rules do not match it. In 1.1 it can accept a bundled profile for another model, so check the model first. A pinned panel keeps its exact revision when you import a later one.
 
 Named strategies built into the app can set a few values from these facts, such as model label or density.
 
@@ -101,7 +101,9 @@ A profile can also carry measured proximity calibration. The app checks the live
 
 ## Generic passive draft
 
-On the 1.0 **Profile** page of a panel running Generic, **Generate device draft** creates a starting profile for an unsupported panel. It does not write to or actively probe hardware, change settings, run `su` or call the helper. Unknown values are marked; see [Starting from Generic](/reference/profiles/#starting-from-generic).
+On the 1.0 **Profile** page of a panel running Generic, **Generate device draft** creates a starting profile. It does not write to or actively probe hardware. It also does not change settings, run `su` or call the helper.
+
+Unknown values are marked; see [Starting from Generic](/reference/profiles/#starting-from-generic).
 
 The Panel Assistant 1.1 editor has no such button. Start from the [minimal community example](https://github.com/panel-assistant/android/blob/main/docs/profiles/examples/minimal-community.yaml).
 

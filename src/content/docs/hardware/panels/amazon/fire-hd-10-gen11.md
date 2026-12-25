@@ -49,7 +49,7 @@ adb shell dumpsys deviceidle whitelist +io.panelassistant.android
 1. Remove Special Offers (the ads) through your Amazon account or the device settings.
 2. Set **Screen Lock** to **None**. Fire OS stops other apps from showing over the lock screen.
 
-If you cannot remove the ads, keep the screen awake on wall power at minimum brightness (`3` of `255`).
+If you cannot remove the ads, set minimum brightness (`3` of `255`) and keep the screen on. The [built-in renderer](/manage/built-in-renderer/#setting-it-up) keeps it on while **Prevent idle dim** is on and **Auto-sleep** is off, their defaults.
 
 ### 5. Turn off Show Mode, Alexa and the screen saver
 
@@ -87,6 +87,8 @@ If you use HTTPS with a Let's Encrypt certificate, it must chain to **ISRG Root 
 ## Disable Amazon apps (optional)
 
 These commands run over USB on Fire OS 7.3.2.2 and later. To undo one, run `adb shell pm enable <package>`.
+
+In Windows PowerShell, the block below does not work. Run `.\adb.exe shell pm disable-user --user 0 <package>` once for each name instead.
 
 ```sh
 # Disable the Show Mode, Alexa, demo and telemetry apps over USB ADB

@@ -12,6 +12,7 @@ Then check:
 - **[Legacy REST API](/reference/api/#the-rest-api-is-deprecated)**: off by default with the 1.1 panel app and Panel Assistant 1.1 managing the panel.
 - **Enable APK install on this panel**: on by default. Clear it to switch off **Install an APK**.
 - **Network ADB**: this setting is off by default, but a fresh USB install tries to open ADB on port 5555. ADB that the panel's own firmware opens stays open.
+- **[Voice assistant](/manage/voice-assistant/#turn-it-on)**: on many panels with a microphone, it starts on and listens for a wake word.
 - **Keep ADB off**: off by default, for supported rooted panels. It closes ADB while the panel is connected to Home Assistant. ADB can reopen if that connection is lost.
 
 ## Who the panel trusts
@@ -34,6 +35,8 @@ Then check:
 
 ## What the web service can do
 
+While **REST API** is off, the web pages are read-only from another device.
+
 - **Change the Home Assistant address**: this clears the stored credential unless the same save supplies a new one. It can interrupt the connection.
 - **Play media**: any HTTP or HTTPS URL. HTTPS uses the platform trust store and normal hostname checks. With Panel Assistant 1.1 and the 1.1 panel app, the panel also trusts your own Home Assistant's certificate.
 - **Change the profile**: saving, activating or rolling back can change hardware drivers and capabilities after a service restart.
@@ -48,7 +51,7 @@ Then check:
 [`OriginGuard`](https://github.com/panel-assistant/android/blob/main/app/src/main/kotlin/io/panelassistant/android/http/OriginGuard.kt) guards against cross-site requests (CSRF) and DNS rebinding.
 
 - **Changes** (`POST`, `PUT`, `PATCH`, `DELETE`): a nonblank `Origin`, or `Referer` as the fallback, must match the request `Host`. If either is sent, a missing `Host` or an unreadable origin is refused. Requests with neither header pass, such as curl and Home Assistant `rest_command`.
-- **Host check**: covers every HTTP method. Requests with no `Host` header pass, and so do these names. Others are refused.
+- **Host check**: covers every HTTP method. Requests with no `Host` header pass, and so do these names. Others are refused, so use the panel's IP address instead.
   - IP addresses, `localhost` and `*.local` (mDNS).
   - The panel's own host name and device name, alone or with your network's search domain.
   - Names listed in `http_allowed_hosts`.

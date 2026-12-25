@@ -14,11 +14,13 @@ You need an Assist pipeline with both speech-to-text and text-to-speech. Home As
 3. Choose the wake words:
    - **If the Voice card shows Change in All panels**, open **All panels → Settings** in the Panel Assistant sidebar. Tick the wake words on the **Voice assistant** card.
    - **Otherwise**, tick them under **Wake words** on the panel's **Voice** card.
-4. To give a wake word its own pipeline, such as one in another language, expand the advanced settings on that same card. On the panel's **Voice** card, use **Wake word pipelines**.
+4. To give a wake word its own pipeline, such as another language, expand that card's advanced settings. On the panel's **Voice** card, use **Wake word pipelines**.
 
 If there is no **Voice assistant** switch, the panel does not report a microphone. Your panel's [hardware page](/hardware/) may list its microphone and speaker.
 
-Turn **Voice assistant** off to stop the panel listening for a wake word. Another feature, such as camera room audio, may still use the microphone. To stop all listening, use [**Microphone mute**](#settings) (Panel Assistant 1.1 with the 1.1 panel app).
+Turn **Voice assistant** off to stop the panel listening for a wake word. Another feature, such as camera room audio, may still use the microphone.
+
+To stop all listening, use [**Microphone mute**](#settings) (Panel Assistant 1.1 with the 1.1 panel app). With panel app 1.0, turn off **Voice assistant** and, if shown, **Camera** on the **Configure** page.
 
 ## Wake words and pipelines
 
@@ -73,7 +75,9 @@ Panel Assistant 1.1 and the 1.1 panel app add these to the Voice card:
 
 ## Wake clips
 
-**Keep wake clips** lets you hear what set the panel off. It sends Home Assistant the 3 seconds of sound before each wake that starts a conversation. It needs Panel Assistant 1.1 and the 1.1 panel app, and appears only while the panel is connected to Panel Assistant.
+**Keep wake clips** lets you hear what set the panel off. It sends Home Assistant the 3 seconds of sound before each wake that starts a conversation.
+
+It needs Panel Assistant 1.1 and the 1.1 panel app. It appears only while the panel is connected to Panel Assistant.
 
 1. On the panel itself, or on its Configure page in Panel Assistant, expand the **Voice** card's advanced settings.
 2. Choose to keep clips for 1 hour, 1 day or 7 days. Collection then stops by itself.

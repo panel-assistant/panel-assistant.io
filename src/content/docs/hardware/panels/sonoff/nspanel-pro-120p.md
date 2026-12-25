@@ -49,7 +49,7 @@ The NSPanel Pro line is the **entry-level performer** of the fully supported pan
 
 ## Check which model you have
 
-`ro.product.version` starts with `NSPanel120P_`. Ignore `ro.product.model` and `ro.product.device`: the 86P reports the same `px30_evb`.
+Run `adb shell getprop ro.product.version`. On a 120P the answer starts with `NSPanel120P_`. Ignore `ro.product.model` and `ro.product.device`: the 86P reports the same `px30_evb`.
 
 ## Firmware differences
 
@@ -58,4 +58,4 @@ The NSPanel Pro line is the **entry-level performer** of the fully supported pan
 
 ## Also sold as
 
-NSPanel Pro 120, NSPanel Pro 120P, NSPanel120P, NSPanel Pro Gen1, SN_3326S, nspanel-pro-ver120. The [NSPanel Pro Gen2](/hardware/panels/sonoff/nspanel-pro-gen2-86/) and the Tuya S6E and T6E boards are separate hardware.
+NSPanel Pro 120, NSPanel Pro 120P, NSPanel120P, NSPanel Pro Gen1, SN_3326S, nspanel-pro-ver120. The 86P is sold as Gen1 too. The [NSPanel Pro Gen2](/hardware/panels/sonoff/nspanel-pro-gen2-86/) and the Tuya S6E and T6E boards are separate hardware.

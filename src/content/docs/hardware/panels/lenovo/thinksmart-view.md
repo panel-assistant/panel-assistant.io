@@ -91,13 +91,15 @@ Before you can use Panel Assistant, Lenovo's software must be replaced with Line
 [One owner reports](https://github.com/panel-assistant/android/issues/130) that basic dashboard use works on LineageOS 15.1.
 
 1. Do not set a PIN, pattern or password. With one set, the panel only dims when it should turn off.
-2. Grant the panel app the **Modify system settings** permission so it can dim the screen.
+2. Grant the panel app the [**Modify system settings** permission](/home-assistant/repairs/#panel-permissions) so it can dim the screen.
 3. [Import and activate the community profile](/reference/profiles/community/lenovo-thinksmart-view/#first-activation) so the screen can turn fully off. Brightness zero alone leaves it lit.
-4. Turn **Screen** off or on from Home Assistant. To wake the panel by hand, press either volume button. Touch does not wake it.
+4. Turn **Screen** off or on from Home Assistant. Touch does not wake the panel, but either volume button does.
 
 ## Community profile version
 
 The community profile is revision `0.4.1`. It needs panel app 1.1.0-rc1 or newer. It matches only LineageOS builds that report `ro.lineage.device=starfire`.
+
+To check yours, run `adb shell getprop ro.lineage.device`.
 
 The earlier `0.3.0` revision has no LineageOS check. If you imported it, it stays active after an app update until you import and activate the newer file.
 

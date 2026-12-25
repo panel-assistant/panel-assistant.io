@@ -31,7 +31,7 @@ To ask for a profile, send an [owner hardware report](https://github.com/panel-a
 
 ## What a panel needs
 
-- **Android 8.0 or newer on an ARM processor.** Released builds support `arm64-v8a` and `armeabi-v7a`.
-- **Developer options.** The installer needs debugging access, which almost every panel lets you turn on. [Prepare the panel](/install/prepare-a-panel/) shows how. Some stock firmware locks it: those panels are under **Requires owner-prepared Android** above and [Known locked / unsupported stock panels](/hardware/#known-locked--unsupported-stock-panels).
+- **Android 8.0 or newer on an ARM processor.** Released builds support `arm64-v8a` and `armeabi-v7a`. The installer checks both, and installs nothing if the panel does not fit.
+- **Developer options.** The installer needs debugging access, which almost every panel lets you [turn on](/install/prepare-a-panel/). Some stock firmware locks it: those panels are under **Requires owner-prepared Android** above and [Known locked / unsupported stock panels](/hardware/#known-locked--unsupported-stock-panels).
 - **Any system WebView.** This is Android's browser engine, and vendors often ship an old one. The panel app checks it, and [Prepare the panel](/install/prepare-a-panel/) shows how to update it.
 - **Root, only for a few extras.** Some features on some models need [root access](/hardware/guides/root-access/). Your model's hardware page gives the steps, if we have them.

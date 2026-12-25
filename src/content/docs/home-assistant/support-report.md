@@ -25,6 +25,8 @@ You can also send from the panel's status page:
 2. On the **Capabilities** card, press **Send to the developer**, then **Send**.
 3. If sending fails, download the diagnostics from the same card. Read them and remove anything you do not want public, then attach them to an issue.
 
+Both ways show a reference. Quote it in an issue or on Discord.
+
 ## Copy the report instead
 
 1. Open the Repair and choose **Support report**.
@@ -35,27 +37,27 @@ You can also send from the panel's status page:
 
 ## How to read the fields
 
-| Field                                                                        | Meaning                                                                          |
-| ---------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
-| `panel_assistant.version`, `panel_assistant.build`, `home_assistant.version` | Software versions                                                                |
-| `repair.issue_id`                                                            | Repair ID                                                                        |
-| `events[N]`                                                                  | Saved events in order. A later one may be a paused retry, not the first failure  |
-| `events[*]`                                                                  | Values shared between events                                                     |
-| `events.count`                                                               | Number of events                                                                 |
-| `kind`                                                                       | `install`, `update` or `retry_hold`                                              |
-| `at`                                                                         | Recorded time, when present                                                      |
-| `panel`                                                                      | Panel name or address                                                            |
-| `address`                                                                    | Address Home Assistant used for the panel                                        |
-| `entry_id`                                                                   | Integration entry                                                                |
-| `job_id`                                                                     | Installation attempt                                                             |
-| `reason`                                                                     | Saved result or error message                                                    |
-| `target_version`, `artifact.*`                                               | Release selected for an update                                                   |
-| `receipt.*`                                                                  | Installation target and step details                                             |
-| `receipt.result_code`                                                        | Broad outcome                                                                    |
-| `receipt.failure_stage`                                                      | Step active at the failure                                                       |
-| `receipt.result_subcode`                                                     | Narrower diagnosis. Values can change between releases                           |
-| `exception`                                                                  | Technical error details. The last lines often show the immediate failure         |
-| `note:`                                                                      | How much was trimmed to fit one GitHub issue                                     |
+| Field                                                                        | Meaning                                                                         |
+| ---------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
+| `panel_assistant.version`, `panel_assistant.build`, `home_assistant.version` | Software versions                                                               |
+| `repair.issue_id`                                                            | Repair ID                                                                       |
+| `events[N]`                                                                  | Saved events in order. A later one may be a paused retry, not the first failure |
+| `events[*]`                                                                  | Values shared between events                                                    |
+| `events.count`                                                               | Number of events                                                                |
+| `kind`                                                                       | `install`, `update` or `retry_hold`                                             |
+| `at`                                                                         | Recorded time, when present                                                     |
+| `panel`                                                                      | Panel name or address                                                           |
+| `address`                                                                    | Address Home Assistant used for the panel                                       |
+| `entry_id`                                                                   | Integration entry                                                               |
+| `job_id`                                                                     | Installation attempt                                                            |
+| `reason`                                                                     | Saved result or error message                                                   |
+| `target_version`, `artifact.*`                                               | Release selected for an update                                                  |
+| `receipt.*`                                                                  | Installation target and step details                                            |
+| `receipt.result_code`                                                        | Broad outcome                                                                   |
+| `receipt.failure_stage`                                                      | Step active at the failure                                                      |
+| `receipt.result_subcode`                                                     | Narrower diagnosis. Values can change between releases                          |
+| `exception`                                                                  | Technical error details. The last lines often show the immediate failure        |
+| `note:`                                                                      | How much was trimmed to fit one GitHub issue                                    |
 
 ### Installation results
 

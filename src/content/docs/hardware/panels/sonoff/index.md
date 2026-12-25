@@ -22,16 +22,18 @@ adb lets a computer or Home Assistant install apps on the panel. There is **no a
 
 ### 1. Turn on adb
 
-**Firmware 1.3.2 and later:**
+**Firmware 1.3.2 and later, or if you do not know your version:**
 
 1. Link the panel to your eWeLink account.
 2. In the **eWeLink app** on your phone, not on the panel, open the panel's _Device Settings_.
 3. Tap the **Device ID** eight times, or until _Developer mode_ appears.
 4. Turn on adb there.
 
-This may turn on network adb, so the case can stay closed.
+On some firmware this also turns on network adb, so the case can stay closed.
 
-To check, run `adb connect <panel-ip>:5555` on your computer. Your router's list of connected devices shows the panel's address. If it connects, skip the commands in step 2. If not, follow the USB steps for older firmware.
+To check, run `adb connect <panel-ip>:5555` on your computer. Your router's list of connected devices shows the panel's address.
+
+If it connects, skip the commands in step 2. If not, follow the USB steps for older firmware.
 
 **Older firmware:** use the USB port inside the case.
 
@@ -43,11 +45,12 @@ The 120P's port is also inside the case, but step 2 describes only the 86P.
 
 **Only if the eWeLink app does not offer developer mode** (reported on some firmware from 1.4): force a recovery boot. **This erases the panel's apps and settings.** It also restores the recovery partition's firmware, often the older version the panel shipped with.
 
-1. Switch off the mains at the breaker, then open the case and connect a computer by USB. Keep the mains off while it is connected.
-2. Power-cycle the panel **five times** during the Sonoff boot animation. Never use the mains breaker for this while the case is open.
-3. While it is in the recovery boot, run `adb install ultra-small-launcher.apk`.
-4. After the reboot, set that launcher (home screen app) as default.
-5. Tap _Settings, System, About tablet, Build number_ seven times, then turn on USB debugging.
+1. Download [Ultra Small Launcher](https://blakadder.com/nspanel-pro-sideload/#install-a-launcher) to your computer.
+2. Switch off the mains at the breaker, then open the case and connect a computer by USB. Keep the mains off while it is connected.
+3. Power-cycle the panel **five times** during the Sonoff boot animation. Never use the mains breaker for this while the case is open.
+4. While it is in the recovery boot, run `adb install ultra-small-launcher.apk`.
+5. After the reboot, set that launcher (home screen app) as default.
+6. Tap _Settings, System, About tablet, Build number_ seven times, then turn on USB debugging.
 
 ### 2. Switch to network adb
 
@@ -84,7 +87,9 @@ Sources: blakadder's [sideload](https://blakadder.com/nspanel-pro-sideload/) and
 
 ## WebView: update this first
 
-The system WebView draws your dashboard. Installation and panel-app updates started from Home Assistant can install a verified compatible WebView. If that update stays unfinished, choose **Try again** in the panel's update Repair. The [manual fallback](/hardware/guides/update-the-webview/#manual-fallback) is an adb update.
+The system WebView draws your dashboard. Installation and panel-app updates started from Home Assistant can install a verified compatible WebView.
+
+If that update stays unfinished, choose **Try again** in the panel's update Repair. The [manual fallback](/hardware/guides/update-the-webview/#manual-fallback) is an adb update.
 
 An 86P on firmware 3.5.1 came with Chromium 107 (`107.0.5304.105`), too old for a current Home Assistant dashboard. It runs Chromium 138 after an adb update. Check the installed version first.
 
@@ -103,7 +108,7 @@ Both have:
 - Zigbee 3.0, Wi-Fi and Bluetooth, but no NFC, IR, Ethernet or cellular
 - a microphone and speaker that work with the [voice assistant](/manage/voice-assistant/)
 
-Both report the model as `px30_evb`. Use `ro.product.version` or the display size to tell them apart.
+Both report the model as `px30_evb`. Tell them apart by the display size, or run `adb shell getprop ro.product.version`.
 
 ### Firmware quirks by version
 
@@ -128,7 +133,7 @@ Use firmware for the exact model. The Tuya S6E and T6E are different hardware, a
 
 ## Zigbee gateway
 
-With the panel app installed, the panel can work as a Zigbee **router** that extends your existing ZHA or Zigbee2MQTT network. This needs firmware **2.2.0 or later**, which includes Sonoff's own Zigbee gateway software. Without it, the switch below does not appear.
+With the panel app installed, the panel can be a Zigbee **router**, extending your existing ZHA or Zigbee2MQTT network. This needs firmware **2.2.0 or later**, which includes Sonoff's own Zigbee gateway software. Without it, the switch below does not appear.
 
 1. Permit joining in ZHA or Zigbee2MQTT.
 2. Turn on `switch.<panel>_zigbee_router`.
@@ -136,7 +141,7 @@ With the panel app installed, the panel can work as a Zigbee **router** that ext
 
 The panel then appears as a router in ZHA or Zigbee2MQTT. If it has not joined after 15 minutes, try again or turn the switch off. Repeated join attempts can use a lot of CPU.
 
-On firmware 3.x and earlier, the panel app can turn the switch off if the gateway misbehaves. `sensor.<panel>_zigbee_gateway_health` shows the gateway's state. An unrecognised 4.x layout reads `unknown`.
+On firmware 3.x and earlier, the panel app can turn the switch off if the gateway misbehaves. The sensor `sensor.<panel>_zigbee_gateway_health` shows the gateway's state. An unrecognised 4.x layout reads `unknown`.
 
 The panel app supports the gateway layout found on 4.0.12. A later 4.x release may need an app update.
 
@@ -144,7 +149,7 @@ No Thread Border Router is documented for this panel.
 
 **High CPU on stock firmware 3.8.0:** an owner [confirmed a fault in the vendor's Zigbee watchdog](https://github.com/panel-assistant/android/issues/34) on a 120P. It can use a whole CPU core and stop Zigbee recovering, and a reboot helps only for a while.
 
-Community checks did not find the fault in 4.0.12 or 4.6.0. See [Performance tuning](/manage/performance/) before trying a repair.
+Community checks did not find the fault in 4.0.12 or 4.6.0. The panel app can warn you when it finds this fault. See [Performance tuning](/manage/performance/) before trying a repair.
 
 **Coming from NSPanelTools:** remove it before turning on Panel Assistant's screen and sensor controls. A gateway it installed in `/vendor` stays, and Panel Assistant can use it.
 
@@ -156,8 +161,8 @@ The panel app reads light and proximity without root. There is also an accelerom
 
 Run guided proximity setup, because readings differ between units, models and firmware. A high reading at rest is normal.
 
-- **Up to about firmware 3.3:** ranged readings.
-- **After that, until 4.0.12:** near or far only. The change came at about 3.3 to 3.4.
+- **Older firmware:** ranged readings.
+- **From about 3.0.0 to 3.4 (reports differ), until 4.0.12:** mostly near or far only. One 86P owner still had ranged readings on 3.7.0.
 - **4.0.12:** ranged again on the 86P; the 120P stays near or far only.
 
 Sources: seaky's tools issues [142](https://github.com/seaky/nspanel_pro_tools_apk/issues/142), [144](https://github.com/seaky/nspanel_pro_tools_apk/issues/144), [171](https://github.com/seaky/nspanel_pro_tools_apk/issues/171) and [262](https://github.com/seaky/nspanel_pro_tools_apk/issues/262).

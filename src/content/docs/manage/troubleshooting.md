@@ -5,15 +5,15 @@ description: The things that usually go wrong with a wall panel, and where to lo
 
 If no section below matches your problem, open the panel's own report:
 
-1. In Home Assistant, open the panel's device page and check its status sensor.
+1. In Home Assistant, open **Settings → Devices & services → Panel Assistant**. Open the panel's device page and check its status sensor.
 2. Select **Visit**.
 3. On the **Capabilities** card, open **Diagnostics dump** (`/diag`).
 
-If Home Assistant cannot reach the panel, open `http://<panel-address>:8888/diag` in a browser.
+If Home Assistant cannot reach the panel, check the panel's power and network. Then open `http://<panel-address>:8888/diag` in a browser.
 
 ## The dashboard is blank, half-drawn, or full of script errors
 
-1. Check the system WebView, which draws the dashboard. An old one is the most common cause. [Update the WebView](/hardware/guides/update-the-webview/) shows your panel's update route.
+1. Check the system WebView, which draws the dashboard; an old one is the most common cause. [Update the WebView](/hardware/guides/update-the-webview/) shows your panel's update route.
 2. Press **Reload dashboard** on the panel's device page.
 3. In Panel Assistant 1.1, [enable and press **Restart dashboard app**](/home-assistant/custom-integration/#reload-the-dashboard-or-restart-the-app) if the built-in dashboard stays stuck. Only supported panels have it.
 
@@ -34,7 +34,7 @@ Over the network:
 Over USB:
 
 1. Use Chrome, Edge or another Chromium-based browser on the computer the cable is connected to.
-2. Check that USB debugging is on.
+2. Check that USB debugging is on, then try another cable.
 
 [Prepare the panel](/install/prepare-a-panel/) and the [hardware pages](/hardware/) explain how to turn debugging on. If the panel will not accept a network connection, [install over USB](/install/install-over-usb/).
 
@@ -46,11 +46,11 @@ Find your message below and follow its steps. Were you allowing updates in **Con
 
 ### No APK was installed
 
-The message says that nothing was installed, the app or APK (its install file) was not installed, or no panel change was made.
+The message says that nothing was installed, or that the app or APK (its install file) was not. Or it says that no panel change was made.
 
 1. Check that the panel is on, and on your network at the same address.
 2. Add the Panel Assistant integration again and enter that address.
-3. If it stops there again and Panel Assistant is on the panel, follow the next section.
+3. If it stops there again and Panel Assistant is on the panel, follow the next section. If not, [ask for help](#the-install-may-have-changed-the-panel).
 
 ### Installed but not started or checked
 
@@ -67,7 +67,7 @@ Home Assistant may say the panel already has a different build. If so, open the 
 
 The message says that the installation stopped partway, may not have finished, or could not be confirmed as finished. In older versions, the installer "stopped with an unrecognised result" or cannot prove it is safe to continue.
 
-Do not retry the automatic install yet. Look at the panel:
+Do not retry the automatic install yet. In a Repair, choose **Try again** only after checking the panel and the **Support report**. Look at the panel:
 
 - **Panel Assistant is showing, or opens from the app list:** follow [the section above](#installed-but-not-started-or-checked) to connect it.
 - **Panel Assistant is not on the panel:** ask in the [integration issues](https://github.com/panel-assistant/ha-integration/issues). Include the panel model, the version you chose, the full message and the Home Assistant log lines containing `panel_assistant`.

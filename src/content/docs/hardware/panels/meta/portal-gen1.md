@@ -25,7 +25,7 @@ sidebar:
 
 ## If you want to try one
 
-1. Before you buy, check the [release year and screen](/hardware/panels/meta/#models-and-support). Sellers often list every generation as "Portal". A label with **WD50JM** means the 10" (2nd gen).
+1. Before you buy, check the [release year and screen](/hardware/panels/meta/#models-and-support). The 10" (2nd gen) has the same screen size, but a **WD50JM** label and a three-position privacy slider.
 2. Read [before you buy](/hardware/panels/meta/portal-10-gen2/#before-you-buy) for the Meta account and ADB after a restart, and the [factory reset](/hardware/panels/meta/portal-10-gen2/#recovery-factory-reset) steps. Those notes cover the 10" (2nd gen), which has different hardware, so check each on yours.
 3. To let your computer install the app, turn on **Settings › Debug › ADB Enabled**, which Meta documents for both models. Follow the [ADB steps](/hardware/panels/meta/portal-10-gen2/#enabling-adb), checked on a 2nd-generation unit.
 4. Try the [USB installation](/hardware/panels/meta/portal-10-gen2/#installing-panel-assistant), untested on these models.

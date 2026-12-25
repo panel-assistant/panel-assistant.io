@@ -21,7 +21,7 @@ sidebar:
 
 Panel Assistant does not support this panel on its stock Aqara firmware. [Choose a supported panel](/install/supported-panels/) if you are still shopping.
 
-These facts are for owners already running their own Android on it. They come from firmware `4.5.80_0016.0017`; we have not tested a live panel. There is no bundled profile.
+These facts are for owners already running their own Android on it. They come from firmware `4.5.80_0016.0017`; we have not tested a live panel. There is no bundled profile, so the panel app would use Generic, without relay or Zigbee radio control.
 
 ## Stock firmware
 

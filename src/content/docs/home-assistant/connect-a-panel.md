@@ -7,11 +7,12 @@ description: Putting your dashboard on the panel, and how the panel's own hardwa
 
 To change the dashboard you chose during setup:
 
-1. In Home Assistant, open the panel's device page and select **Visit**.
-2. Open the **Configure** tab.
-3. Pick another dashboard under **Home dashboard**.
+1. In Home Assistant, open **Settings → Devices & services → Panel Assistant** and choose the panel's device.
+2. Select **Visit**.
+3. Open the **Configure** tab.
+4. Pick another dashboard under **Home dashboard**.
 
-If the dashboard does not load, see [Startup and recovery](/manage/built-in-renderer/#startup-and-recovery). If it is slow, see [performance](/manage/performance/).
+If the dashboard does not load, see [Startup and recovery](/manage/built-in-renderer/#startup-and-recovery). If it is slow, see [performance](/manage/performance/). To change the Home Assistant account the panel uses, see [Panel account](/manage/panel-security/).
 
 ## Use the panel's hardware
 

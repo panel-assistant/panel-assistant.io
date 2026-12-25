@@ -10,7 +10,7 @@ Automate and monitor a panel with its Home Assistant entities and services. [The
 - **Play audio or announce.** Call `media_player.play_media` on the Media player entity with a URL or media source. Set `announce: true` to speak over whatever is playing.
 - **Control playback.** Use `media_player.media_pause`, `media_player.media_play`, `media_player.media_stop` and `media_player.volume_mute`.
 - **Set the volume.** On a panel with a speaker, use `media_player.volume_set`. On a panel without a speaker, use `number.set_value` on the Volume number.
-- **Control the screen and dashboard.** Use the Screen light, the Navigate and Home dashboard text entities, and the Reload dashboard button.
+- **Control the screen and dashboard.** Use the Screen light, the Navigate and Home dashboard text entities, and the Reload dashboard button. To open a dashboard, call `text.set_value` on Navigate with its path, such as `/lovelace/cameras`.
 - **Monitor a panel.** Watch the Status sensor and the [diagnostic sensors](#diagnostic-sensors) instead of polling the panel from a script.
 
 ```yaml
@@ -22,6 +22,8 @@ data:
   media_content_id: https://example.com/doorbell.mp3
   announce: true
 ```
+
+To play on several panels, list each Media player entity under `entity_id`.
 
 An HTTPS audio address needs a certificate that matches the address and that Android on the panel trusts. A self-signed certificate is rejected unless its certificate authority (CA) is installed on the panel. Plain HTTP works for trusted sources on your own network.
 
@@ -170,7 +172,7 @@ With the 1.1 panel app, **REST API** is off by default once Panel Assistant 1.1 
 
 While **REST API** is off, the built-in pages are read-only from another device. Make changes on the panel itself or in the Panel Assistant sidebar.
 
-A backup restore that does not complete turns **REST API** on. A completed one leaves it unchanged. See [what an update protects](/manage/updates-and-recovery/#what-an-update-protects).
+A backup restore that does not complete turns **REST API** on. A completed one leaves it unchanged. See [If a restore does not complete](/manage/updates-and-recovery/#if-a-restore-does-not-complete).
 
 ## Pairing and discovery
 

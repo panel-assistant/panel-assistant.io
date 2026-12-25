@@ -37,7 +37,7 @@ Check the panel's firmware version before you start. These steps were tested on 
 
 On any other build, read [Firmware and root access](#firmware-and-root-access) first. Newer builds may have no root, and the WebView steps need it.
 
-The TPA10 is also sold as TPA10-M2 (M2A, M2E, M2U, M2X), Panel MAX and SmartOS Xinch.
+The TPA10 is also sold as TPA10-M2 (M2A, M2E, M2U, M2X), Panel MAX and SmartOS Xinch. Its FCC ID is [2A789-TPA10](https://fccid.io/2A789-TPA10), listed as "Control Panel MAX". Its vendor apps have package names starting `com.smartos.xinch`.
 
 ## Gaining adb and root access
 
@@ -45,7 +45,7 @@ These steps were verified on `2.6.8-beta.33`. You need a computer with [`adb`](/
 
 **1. Turn on Developer options.** Open Settings, _About_, and tap the build or version number seven times.
 
-**2. Open Tuya's diagnostics app** from Developer options. Its text is only in Chinese. While it is open, ADB over USB needs no password.
+**2. Open Tuya's diagnostics app** from Developer options (its text is only in Chinese). While it is open, ADB over USB works without the panel's ADB password.
 
 **3. Connect USB and check root.** Do not press the recessed pin-hole button beside the USB-C port.
 
@@ -93,9 +93,11 @@ The community "Enable ADB" password recipe [did not work](https://github.com/sea
 Disabling the vendor `com.smartos.xinch.*` packages too early can lock you out of the panel. Do it last, once ADB is reliable and you have a replacement for the hardware buttons. The panel app has **Back** and **Dashboard** actions, and button backlight and LED entities.
 :::
 
+If ADB still works, you can [turn a disabled package back on](/hardware/guides/rescue-a-stuck-panel/#option-b-recover-over-adb) with `pm enable`.
+
 ## WebView: update this first
 
-The stock WebView on `2.6.8-beta.33` is **Chrome 83**. These steps replace it with **LineageOS System WebView 150** and need root. No replacement without root has been verified.
+The stock WebView on `2.6.8-beta.33` is **Chrome 83**. These steps replace it with **LineageOS System WebView 150** and need root. No replacement without root has been verified, and Panel Assistant cannot make this first swap for you.
 
 A plain `adb install -r` fails the first time with `INSTALL_FAILED_UPDATE_INCOMPATIBLE`. A `com.google.android.webview` build installs but is never selected.
 
@@ -138,7 +140,7 @@ adb -s $IP shell su root sh -c 'mount -o rw,remount /product;
     restorecon /product/app/webview/webview.apk'
 ```
 
-**6. Remove the old WebView's entry from `packages.xml`.** Do not edit the file by hand. If the script reports an error, stop before the next step.
+**6. Remove the old WebView's entry from `packages.xml`.** Do not edit the file by hand, and stop if the script reports an error.
 
 ```bash
 adb -s $IP shell su root sh -c 'cp /data/system/packages.xml /data/local/tmp/pkgs.xml; chmod 644 /data/local/tmp/pkgs.xml'
@@ -194,15 +196,15 @@ No vendor firmware release notes were found for this panel. Except for `2.6.8-be
 | `3.0.605`       | [A TPA10-M3 owner](https://github.com/seaky/nspanel_pro_tools_apk/issues/123#issuecomment-3938109355) reports no `su`, rejected `adb disable-verity` and a WebView signature mismatch.                                                                                                                                                                                                                                          |
 | Other `3.x`     | [A TPA10-M2A owner](https://github.com/seaky/nspanel_pro_tools_apk/issues/123#issuecomment-3936701464) reports that the ADB password worked but gave no root.                                                                                                                                                                                                                                                                   |
 
-If you are on `2.8.x` and rely on root or a replacement WebView, [skip the vendor update](https://github.com/seaky/nspanel_pro_tools_apk/discussions/205#discussioncomment-12703540).
+If you rely on root or a replacement WebView, [skip the vendor update](https://github.com/seaky/nspanel_pro_tools_apk/discussions/205#discussioncomment-12703540) unless you can confirm it keeps them.
 
-Before you change firmware, read the [TPA10 backup and recovery notes](/hardware/guides/firmware-backup-and-restore/#per-panel-notes). Never erase `vendor_storage`, and never mix `boot`, `dtbo` and `vbmeta` files from different hardware revisions.
+Before you change firmware, read the [TPA10 backup and recovery notes](/hardware/guides/firmware-backup-and-restore/#per-panel-notes). Never erase `vendor_storage`, and never mix `boot`, `dtbo` and `vbmeta` files from different hardware revisions, such as M2E and M3.
 
 A supplier lists the TPA10-M2E and TPA10-M2U as [compatible with building intercoms](https://www.tuyaexpo.com/store/zh/product/Paiyao8dgfls2/1141007). An owner reports that the video intercom bundled with their panel [stops working after a firmware change or reset](https://github.com/seaky/nspanel_pro_tools_apk/issues/123#issuecomment-3950120695).
 
 ### Using Panel Assistant without root
 
-The firmware must allow app installation and have a [WebView new enough for your dashboard](/hardware/guides/home-assistant-frontend-floor/). Newer builds may not offer every sensor or permission below.
+The firmware must allow app installation and have a [WebView new enough for your dashboard](/hardware/guides/home-assistant-frontend-floor/). The tested stock WebView is too old, and no replacement without root has been verified. Newer builds may not offer every sensor or permission below.
 
 | Feature                                                | Without root                                    |
 | ------------------------------------------------------ | ----------------------------------------------- |

@@ -12,7 +12,7 @@ Some panels wake as one hand approaches. Others need a double wave. The sensor p
 ## Guided setup
 
 1. Open **Configure**, then **Presence & wake**.
-2. Start the guided proximity setup, where offered.
+2. If offered, choose **Set up proximity on panel**.
 3. Follow the instructions on the panel's own screen.
 4. Review the result and save it on the panel.
 
@@ -24,7 +24,7 @@ Setup is optional when **Presence** is **Automatic** and the sensor reports dist
 
 ## Screen sleep
 
-With **Auto-sleep** on, the panel turns its screen off when nobody is around. **Presence** chooses how it tells:
+On **Configure**, find the **Auto-sleep** card. With **Auto-sleep** on, the panel turns its screen off when nobody is around. **Presence** chooses how it tells:
 
 - **Automatic** learns a distance sensor from your touches. Other sensors use profile defaults or guided setup.
 - **Home Assistant device** uses presence devices in the panel's area.
@@ -50,6 +50,6 @@ A panel with a working proximity sensor that it has learned adds:
 - `binary_sensor.<panel>_proximity`: near or far.
 - `sensor.<panel>_proximity_level`: from 0 (far) to 100 (near). A sensor that reports only near or far gives only 0 or 100.
 
-While the panel is connected, both show **Unknown** if there is not enough evidence or the sensor is not working properly.
+While the panel is connected, both show **Unknown** without enough evidence or when the sensor is not working properly.
 
 Panel Assistant 1.1 also adds a Touch inactivity delay number entity, created disabled.

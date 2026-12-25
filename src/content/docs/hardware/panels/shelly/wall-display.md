@@ -17,13 +17,13 @@ sidebar:
   order: 1
 ---
 
-**Panel Assistant cannot be installed on this model.** Its Android 7.0 is below the minimum supported version. On firmware 2.3.0 or later, you can still use Shelly's [built-in Home Assistant browser](/hardware/panels/shelly/#home-assistant-dashboards-on-the-vendor-firmware).
+**Panel Assistant cannot be installed on this model.** Its Android 7.0 is below the minimum, Android 8.0. On firmware 2.3.0 or later, you can still use Shelly's [built-in Home Assistant browser](/hardware/panels/shelly/#home-assistant-dashboards-on-the-vendor-firmware).
 
 No unit of this model has been tested. Firmware and updates are on the [Wall Display family page](/hardware/panels/shelly/).
 
 ## Initial debugging access
 
-No way in is confirmed on this model. That covers USB debugging, the vendor-menu unlock, and network ADB on TCP port 5555 without a computer.
+No way to turn on USB debugging is confirmed on this model. Network ADB on TCP port 5555 without a computer is not established either.
 
 The [X2i procedure](/hardware/panels/shelly/wall-display-x2i/#unlocking-developer-mode) is confirmed on the X2i only. Shared firmware does not prove it works here. Ask Shelly for the procedure for your model and firmware.
 

@@ -5,7 +5,7 @@ description: Where to ask questions, report problems and talk about Panel Assist
 
 ## Problems
 
-[Report a problem with Panel Assistant](https://panel-assistant.io/go/issues).
+[Report a problem with Panel Assistant](https://panel-assistant.io/go/issues). This needs a GitHub account; without one, ask on [Discord](https://panel-assistant.io/go/discord).
 
 ## Chat
 

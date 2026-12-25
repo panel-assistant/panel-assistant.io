@@ -21,7 +21,7 @@ On a panel that is already set up:
 3. Show the advanced settings in the **Dashboard** card.
 4. Under **Dashboard app**, select **Built-in renderer (Panel Assistant)**.
 
-If the dashboard is the wrong size, change **Zoom (%)** or see [display sizing](/manage/display-sizing/).
+If the dashboard is the wrong size, change **Zoom (%)**, an advanced setting that starts at 100%, or see [display sizing](/manage/display-sizing/).
 
 ## Entity filter
 
@@ -31,17 +31,17 @@ The filter can miss entities that custom cards or templates need, which leaves c
 
 ### Automatic workflow
 
-1. Select **Visit** on the panel's device page, then open **Configure**. On the **Built-in renderer** card, turn on **Entity filtering**. If the setting is missing, follow the Panel Assistant 1.1 steps below.
+1. Select **Visit** on the panel's device page, then open **Configure**. On the **Built-in renderer** card, turn on **Entity filtering**; if it is missing, follow the Panel Assistant 1.1 steps below.
 2. Open the **Entities** tab and select **Scan dashboard now**. If there is no such tab, follow the same 1.1 steps.
 3. Visit every dashboard tab and use its controls, pop-ups and conditional content.
 4. Review the current, suggested, and stale or noisy lists. Resolve any entity-filter checks shown above the tables.
 5. Search for each entity that custom cards or templates use indirectly, and set it to **Pinned**.
 6. If the button next to **Scan dashboard now** says **Enable automatic updates** or **Apply policy set**, select it and confirm. **Subscription up to date** means the filter is already in use.
-7. Test every dashboard tab. If anything is missing, pin its entity. Review the lists again whenever you change the dashboard.
+7. Test every dashboard tab, and pin the entity of anything missing. Review the lists again whenever you change the dashboard.
 
 ![The Entities tab of the panel's web interface, showing the entity subscription filter, the currently subscribed entities and the suggested entities](/screenshots/ui-entities-dark.png)
 
-In Panel Assistant 1.1, with the 1.1 panel app, Panel Assistant can take over the filter once **Entity filtering** is on. The **Entities** tab and the **Entity filtering** setting then go away.
+With Panel Assistant 1.1 and the 1.1 panel app, Panel Assistant can take over once **Entity filtering** is on. The **Entities** tab and the **Entity filtering** setting then go away.
 
 Open **Panel Assistant** in the sidebar, then **All panels → Entity filter**, and choose the dashboard. If a card goes missing or stops updating, [pin its entity there](/manage/performance/#if-panel-assistant-manages-the-filter).
 
@@ -90,7 +90,7 @@ Before you turn on **Lock Android to dashboard**, test the ways out:
 - the Configure page;
 - the **Android dashboard lock** switch on the panel's device in Home Assistant, which is created disabled, so enable it first;
 - `adb`;
-- seven rapid taps in the top-left corner;
+- seven rapid taps in the top-left corner, which turn the lock off;
 - the 60-second unlocked window after a reboot, before the lock applies again.
 
 With the 1.1 panel app and integration, **All panels → Settings → Built-in renderer** sets shared values. They cover dashboard theme, idle return, Android system bars and Home Assistant navigation. A panel can keep its own value.
@@ -142,4 +142,4 @@ Home Assistant can still override the panel's choice, for example with a theme t
 Use one if you need several Home Assistant servers or Companion push notifications.
 
 1. Open the Configure page and show the advanced settings on the **Dashboard** card.
-2. Under **Dashboard app**, select the other installed app. The change applies at once. Do not choose **Auto**, which uses the built-in renderer whenever it is ready.
+2. Under **Dashboard app**, select the other installed app, which applies at once. Do not choose **Auto**, which uses the built-in renderer whenever it is ready.

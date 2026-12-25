@@ -19,7 +19,8 @@ Every panel appears as a device with its own status and diagnostics. Administrat
 
 - **Shows your existing Home Assistant dashboard.** With entity filtering, which setup may offer, it asks for only the entities the dashboard uses. On a cheap panel that is most of the difference between lag and no lag.
 - **Runs the hardware.** The screen, LEDs, buttons, relays and sensors your model has appear in Home Assistant as entities. A feature that is missing is left out, or shown as unavailable with the reason.
-- **Looks after itself.** The app replaces the vendor's home screen and adds on-screen navigation to a panel without buttons. It serves a status page on your network and recovers on its own when something goes wrong.
+- **Runs the home screen.** The app replaces the vendor's home screen, which [removal](/manage/removal-risks/#what-removal-does) tries to restore. It adds on-screen navigation to a panel without buttons and serves a status page on your network.
+- **Recovers on its own** when something goes wrong.
 
 Some models have their own [hardware profile](/reference/profiles/), a plain text file you can edit in your browser.
 

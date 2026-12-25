@@ -22,7 +22,9 @@ It starts on for new installations, and off if you had panels before 1.1.
 
 ### Panels that need ADB
 
-Some panels cannot install app updates themselves. Panel Assistant updates those over ADB, Android's debugging connection. If a panel needs approval, Home Assistant shows a Repair that names it. Follow the Repair and approve the prompt on that panel.
+Some panels cannot install app updates themselves. Panel Assistant updates those over ADB, Android's debugging connection.
+
+If a panel needs approval, Home Assistant shows a Repair that names it. Follow the Repair and approve the prompt on that panel.
 
 You can [withdraw the approval](/install/prepare-a-panel/#1-developer-options-and-debugging-are-on) later.
 
@@ -32,7 +34,9 @@ If ADB stops working on a panel that needs it, the panel keeps running its curre
 
 A vendor firmware update, a factory reset or a vendor option that restores the shipped software can switch ADB off. On most panels, turning developer options and USB debugging back on restores updates; see [prepare a panel](/install/prepare-a-panel/#1-developer-options-and-debugging-are-on).
 
-Use a USB cable if the Repair stays, or the panel switches network debugging (ADB over your network) off by itself. Examples are a Meta Portal after a restart and a Shelly Wall Display after a reset.
+Use a USB cable if the Repair stays, or if the panel turns network debugging off by itself. Examples are a Meta Portal after a restart and a Shelly Wall Display after a reset.
+
+On a Sonoff NSPanel Pro 120P, USB can erase the panel's apps and settings, so [try the network first](/hardware/panels/sonoff/nspanel-pro-120p/#turn-on-debugging).
 
 1. If the panel is wired into the mains, switch off the breaker before you take it off the wall. Keep it off while the panel is connected to a computer.
 2. Plug the panel into your computer by USB.
@@ -59,7 +63,7 @@ See [what the backups contain and how to restore one](/manage/install-safety/#ba
 Do this before any change you are unsure about.
 
 1. In the Panel Assistant sidebar, choose the panel and open **Install**.
-2. Under **Backup & restore**, choose **Download backup**. Enter a passphrase for an encrypted `.hpb` file, or choose an unencrypted `.zip` file. Keep the downloaded file.
+2. Under **Backup & restore**, choose **Download backup**. Enter a passphrase for an encrypted `.hpb` file, or choose an unencrypted `.zip` file, and keep the download.
 
 ### If a restore does not complete
 

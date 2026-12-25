@@ -9,7 +9,7 @@ Adaptive brightness learns the normal light around the panel and adjusts the scr
 
 1. Select **Visit** on the panel's device page in Home Assistant, then open **Configure**.
 2. Find the **Display** card. If **Ambient light source** is not there, choose **Advanced** at the top of the page.
-3. Leave **Ambient light source** blank to use the panel's own light sensor. If it has no suitable one, or another sensor in the room is better placed, select that sensor's illuminance entity from Home Assistant.
+3. Leave **Ambient light source** blank to use the panel's own light sensor. If that is missing or unsuitable, or another is better placed, select a different sensor's illuminance entity from Home Assistant.
 4. Turn on **Auto-brightness**.
 
 Without a working light source, adaptive brightness is unavailable. Changing the screen brightness does not need root, but reading the panel's own light sensor can depend on the model.
@@ -36,7 +36,9 @@ After a manual change, automatic control has only a small effect at first and re
 
 ## Start learning again
 
-Select **Reset learned history** after moving the panel, or when the last week no longer represents the room. After you confirm, it deletes the seven days of light history for the current light source, location and time zone. Your light source and **Auto-brightness** setting stay the same.
+Select **Reset learned history**, beside **Resume full auto**, after moving the panel. Do the same when the last week no longer represents the room.
+
+After you confirm, it deletes the seven days of light history for the current light source, location and time zone. Your light source and **Auto-brightness** setting stay the same.
 
 Changing the light source starts a separate history. So does a significant change to the location or time zone in Home Assistant.
 

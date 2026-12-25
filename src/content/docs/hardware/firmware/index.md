@@ -19,7 +19,7 @@ The original Wall Display and X2 (Gen 1, `WallDisplay`) do not have this home sc
 - **Sonoff NSPanel Pro:** [download addresses, update path and flashing steps](/hardware/firmware/nspanel-pro/). The build index lists the 86P and 120P separately.
 - **Shelly Wall Display:** [choosing and installing a build](/hardware/panels/shelly/#firmware-ota-mechanism). The build index shows which update files each documented model uses.
 - **Meta Portal:** [builds for each model](/hardware/panels/meta/#firmware), with archived vendor downloads.
-- **Smatek S9E:** [the two vendor versions we analysed](/hardware/panels/smatek/s9e/#firmware-versions).
+- **Smatek S9E:** [the two vendor versions we analysed](/hardware/panels/smatek/s9e/#firmware-versions). The original downloads no longer work.
 
 If your panel is not covered yet, [send us a copy of its firmware](/hardware/firmware/submit/) to help add support.
 

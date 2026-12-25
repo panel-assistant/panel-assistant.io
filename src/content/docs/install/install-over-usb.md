@@ -7,6 +7,8 @@ Install the panel app from your browser with a USB cable. You do not need to tur
 
 If the panel is wired into the mains, switch off the breaker before you take it off the wall. Keep it off while the panel is connected to a computer.
 
+On a Sonoff NSPanel Pro 120P, USB can erase the panel's apps and settings, so [try the network first](/hardware/panels/sonoff/#gaining-adb-and-root-access).
+
 ## What you need
 
 - The [Panel Assistant integration](/home-assistant/custom-integration/) and a Home Assistant administrator account.
@@ -17,7 +19,7 @@ If the panel is wired into the mains, switch off the breaker before you take it 
 
 ## It starts inside Home Assistant
 
-1. Connect the panel to the computer running your browser, not to the Home Assistant server.
+1. If the panel is wired into the mains, check the breaker is off. Connect the panel to the computer running your browser, not to the Home Assistant server.
 2. In Home Assistant, go to **Settings**, **Devices and services**, **Add integration** and choose **Panel Assistant**.
 3. Choose **Install using USB on this computer**, then **Open the USB installer**.
 4. Keep the recommended version and press **Continue**.
@@ -31,7 +33,8 @@ When the computer and the panel are on the same network, the installer opens the
 
 ## If something goes wrong
 
-- **The panel is not in the list:** check that USB debugging is on, then try another cable. Press **Find my panel** again. On Windows, a missing USB driver can also keep the panel off the list.
+- **The panel is not in the list:** check that USB debugging is on, then try another cable. Press **Find my panel** again.
+  - On Windows, a missing USB driver can also keep the panel off the list. Mac and Linux computers do not normally need one.
 - **The cable came out:** plug it back in and wait for the panel to start. If asked to retry, press **Try again**, then **Find my panel**.
 - **The installer window closed:** reopen it from Home Assistant in the same browser and choose the same version. If its checks pass, it resumes the saved progress.
 

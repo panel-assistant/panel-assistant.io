@@ -19,6 +19,8 @@ Send the Panel Assistant developer a direct message on [Discord](https://panel-a
 
 [Turn on ADB debugging](/install/prepare-a-panel/), then connect over USB or the network.
 
+On macOS or Linux, [install `adb`](/hardware/guides/rescue-a-stuck-panel/#option-b-recover-over-adb) first.
+
 On Windows, first run these in PowerShell:
 
 ```powershell
@@ -36,7 +38,7 @@ adb devices
 
 ## 3. Run the script
 
-Replace `<KEY>` with your key. This saves the firmware as a `.tar` file on your computer, then uploads it:
+Replace `<KEY>` with your key. This saves a `.tar` file in the folder you run it from, prints its full path, then uploads it:
 
 ```bash
 curl -fsSL https://panel-assistant.io/go/dump-firmware | bash -s -- --upload-key "<KEY>"

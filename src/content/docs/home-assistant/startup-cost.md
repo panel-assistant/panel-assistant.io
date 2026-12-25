@@ -7,7 +7,7 @@ In tests with every panel answering, Panel Assistant 1.1 took 0.3 to 0.4 s of a 
 
 ## See your own setup time
 
-Add this to `configuration.yaml`:
+This needs Panel Assistant 1.1. Add this to `configuration.yaml`:
 
 ```yaml
 logger:
@@ -15,7 +15,7 @@ logger:
     custom_components.panel_assistant: info
 ```
 
-Restart Home Assistant. One line in its log then shows:
+Restart Home Assistant. Open **Settings → System → Logs** and choose **Show raw logs** in the menu. The line with `Panel Assistant set up in` shows:
 
 - Panel Assistant's own setup time
 - the number of panels
@@ -30,7 +30,7 @@ Restart Home Assistant. One line in its log then shows:
 | 10     | 0.3 s               | 0.1 s                                       | 2.6 s              |
 | 30     | 0.4 s               | 0.2 s                                       | 2.6 s              |
 
-Each figure is the middle one of three starts of a new Home Assistant with Panel Assistant 1.1 and simulated panels.
+These figures are for Panel Assistant 1.1 with simulated panels. Each is the middle one of three starts of a new Home Assistant.
 
 Switched-off panels were not measured. Expect a wait of up to 2.5 s, like a frozen panel.
 

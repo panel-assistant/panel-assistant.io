@@ -41,7 +41,7 @@ ADB sends commands from a computer to the panel. Install Android Platform Tools 
 
 If **Keep ADB off** is on in the panel's own settings, turn that setting off. While the panel is connected to Home Assistant, it blocks ADB over both the network and USB.
 
-Run **one** block below, for your computer and connection. It sets `TARGET`, which later commands use.
+Run **one** block below, for your computer and connection. It sets `TARGET`, which later commands use. Your router's device list shows its IP address.
 
 Network ADB is already on at boot on these panels:
 
@@ -101,6 +101,10 @@ adb -s "$TARGET" shell am start -a android.settings.SETTINGS
 # Undo a bad display size or density override
 adb -s "$TARGET" shell wm size reset && adb -s "$TARGET" shell wm density reset
 
+# Find a package name: apps added to the panel, then disabled apps
+adb -s "$TARGET" shell pm list packages -3
+adb -s "$TARGET" shell pm list packages -d
+
 # Temporarily disable a misbehaving third-party app or launcher (keeps its data; reversible with pm enable)
 BROKEN_PKG=com.example.launcher   # replace with the misbehaving package name
 adb -s "$TARGET" shell pm disable-user --user 0 "$BROKEN_PKG"
@@ -133,14 +137,14 @@ adb -s "$TARGET" uninstall "$BROKEN_PKG"
 
 Use these only when Stage 1 cannot reach the panel. **A factory restore or full image flash erases user data on the panel.**
 
-If ADB answers on a Sonoff, Smatek S9E or Tuya TPA10, run `adb -s "$TARGET" reboot recovery` or `adb -s "$TARGET" reboot loader`. Otherwise, find your panel below.
+On a Sonoff, Smatek S9E or Tuya TPA10, ADB may still answer. If so, run `adb -s "$TARGET" reboot recovery` or `adb -s "$TARGET" reboot loader`. Otherwise, find your panel below.
 
 After a firmware restore, wait **3 to 5 minutes** for the first Android boot without cutting power. Interrupting it can re-trigger recovery loops on Sonoff and Smatek boards. Disconnect the computer USB cable before you put the panel back on its wall backbox.
 
 ### Sonoff NSPanel Pro 86P, 120P and Gen2 86
 
 - **If ADB does not answer:** use **5 interrupted power cycles** to start a factory restore. **This erases the panel, including Panel Assistant and its settings.** It returns to the firmware in its recovery partition, often the older version it shipped with.
-  1. Switch power off during the boot logo, before Android finishes loading.
+  1. Keep the case closed and USB unplugged. Switch power off during the boot logo, before Android finishes loading.
   2. Wait 5 seconds, then switch power back on.
   3. Repeat 5 times.
 - **USB recovery (86P or 120P only):** disconnect mains, connect USB-OTG and follow the [per-panel firmware notes](/hardware/guides/firmware-backup-and-restore/#per-panel-notes). Do not use `rkdeveloptool` on any of these panels.
@@ -154,7 +158,7 @@ More: [Sonoff panels](/hardware/panels/sonoff/).
 - **On `1.0.2` only:** switching power off during boot 5 times starts recovery. **`1.1.0` removes this.**
 - **Check your power type** before connecting USB-OTG: mains (`100–240 V`) or PoE/DC (`S9PE-NZ`).
 - **If ADB does not answer:** disconnect mains and restore a full factory `.img` over USB-OTG with [`RKDevTool` on Windows](#setting-up-rockchip-tools-rockchip-panels-only). Ask Smatek support for your exact model's image.
-- **On `1.1.0`, keep at least 100 MB free on `/data`.** With less, `storage_detection.sh` can wipe `/data` automatically.
+- **On `1.1.0`, keep at least 100 MB free on `/data`.** With less, `storage_detection.sh` can wipe `/data` if start-up does not finish within 180 seconds.
 - **Never erase** `vendor_storage`, `security`, `trust` or `baseparameter`.
 
 More: [Smatek S9E](/hardware/panels/smatek/s9e/).
@@ -165,10 +169,14 @@ More: [Smatek S9E](/hardware/panels/smatek/s9e/).
 
 1. Set up the [Rockchip tools](#setting-up-rockchip-tools-rockchip-panels-only).
 2. If ADB still answers, click **Switch** in `RKDevTool` or run `adb -s "$TARGET" reboot loader`.
-3. If not, press the recessed **pinhole upgrade button** with a SIM ejector tool or paperclip. Hold it while plugging USB-OTG into the computer. Release it when `RKDevTool` shows `Found One LOADER Device`, or `rkdeveloptool ld` shows `Loader`.
-4. Flash the full factory `.img` with `RKDevTool` (`Upgrade Firmware`) on Windows.
+3. If not, hold the recessed **pinhole upgrade button** with a paperclip or SIM tool while plugging USB-OTG into the computer. Release it when `RKDevTool` shows `Found One LOADER Device`, or `rkdeveloptool ld` shows `Loader`.
+4. Flash your supplier's full factory `.img` for this exact model with `RKDevTool` (`Upgrade Firmware`) on Windows.
 
 More: [Electron WF2489T](/hardware/panels/electron/wf2489t/).
+
+### Electron WF1589T
+
+If ADB answers, you can [restore your own backup](/hardware/guides/firmware-backup-and-restore/#if-you-ever-need-to-restore). If not, no recovery route is known.
 
 ### Sunworld / Portworld YC-SM55P
 
@@ -181,7 +189,7 @@ More: [Sunworld YC-SM55P](/hardware/panels/sunworld/yc-sm55p/).
 
 - **Do not press the recessed pin-hole.**
 - **For Android Recovery:** hold the **bottom-right physical button** while powering on from the **wall backplate**.
-- **For Rockchip Loader mode:** take the panel off the wall backplate. Hold the same button while connecting **USB-C power only**. Then use `RKDevTool` or `rkdeveloptool` over USB-C OTG.
+- **For Rockchip Loader mode:** take the panel off the wall backplate. Hold the same button while connecting **USB-C power only**. Then use `RKDevTool` over USB-C OTG, or [restore your own backup](/hardware/guides/firmware-backup-and-restore/#if-you-ever-need-to-restore).
 - **Never erase `vendor_storage`.** Never mix `boot`, `dtbo` and `vbmeta` images from different hardware revisions.
 - **Before accepting a vendor update**, check the [TPA10 page](/hardware/panels/tuya/tpa10/). Vendor `2.9.604` and `3.x` updates replace the `2.6.8` build.
 
@@ -216,7 +224,7 @@ More: [Lenovo ThinkSmart View](/hardware/panels/lenovo/thinksmart-view/) and [Am
 
 ### Setting up Rockchip tools (Rockchip panels only)
 
-- **Windows**: install Rockchip `DriverAssitant_v5.1.1` (`DriverInstall.exe`), then **reboot Windows**. Open `RKDevTool` (`v3.30`) and look for `Found One LOADER Device` or `Found One MASKROM Device`.
+- **Windows**: install Rockchip `DriverAssitant_v5.1.1` (`DriverInstall.exe`), then **reboot Windows**. Open [`RKDevTool`](/hardware/tools/#rockchip-flashing-and-recovery) (`v3.30`) and look for `Found One LOADER Device` or `Found One MASKROM Device`.
 - **Debian or Ubuntu**: run `sudo apt install rkdeveloptool`.
 - **macOS**: build it as described in [Setting up rkdeveloptool](/hardware/guides/firmware-backup-and-restore/#setting-up-rkdeveloptool).
 

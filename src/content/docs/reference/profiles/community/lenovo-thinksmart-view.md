@@ -12,7 +12,7 @@ The project has not validated this profile, and the panel app never selects it a
 Stay in front of the panel throughout.
 
 1. Remove any PIN, pattern or password and do not set one later. With one set, **Screen** off only dims the panel, because it could get stuck at the lock screen on waking.
-2. Download [`community-lenovo-thinksmart-view-lineageos.yaml`](https://github.com/panel-assistant/android/blob/main/docs/profiles/unofficial/community-lenovo-thinksmart-view-lineageos.yaml) for panel app 1.1 or newer. On panel app 1.0, download the [older `0.3.0` draft](https://github.com/panel-assistant/android/blob/v1.0.11/docs/profiles/unofficial/community-lenovo-thinksmart-view-lineageos.yaml), which does not check for LineageOS.
+2. Download [`community-lenovo-thinksmart-view-lineageos.yaml`](https://github.com/panel-assistant/android/blob/main/docs/profiles/unofficial/community-lenovo-thinksmart-view-lineageos.yaml) for panel app 1.1.0-rc1 or newer. On panel app 1.0, download the [older `0.3.0` draft](https://github.com/panel-assistant/android/blob/v1.0.11/docs/profiles/unofficial/community-lenovo-thinksmart-view-lineageos.yaml), which does not check for LineageOS.
 3. Import, check and activate the file with the [community profile steps](/reference/profiles/community/#trying-a-community-profile-safely).
 4. After the restart, confirm that the active profile is `Unofficial Lenovo ThinkSmart View (LineageOS)`, not Generic. Dimming works only if the panel app has the [**Modify system settings** permission](/home-assistant/repairs/#panel-permissions).
 5. Turn **Screen** off from Home Assistant and confirm that the panel sleeps fully. Touch should not wake it.
@@ -24,19 +24,21 @@ Stay in front of the panel throughout.
 
 The linked profile is for panel app 1.1 or newer and matches `lenovo starview` / `starfire` only when `ro.lineage.device=starfire` is set. Stock Lenovo firmware never matches it. The older `0.3.0` draft for panel app 1.0 has no such check.
 
+To check your build, run `adb shell getprop ro.lineage.device`. It must print `starfire`.
+
 ## Hardware details
 
-|                       |                                                                                                                                 |
-| --------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
-| Android identity      | model `lenovo starview`, device `starfire`                                                                                      |
-| SoC                   | Qualcomm Snapdragon 624 / MSM8953, eight Cortex-A53 cores (32-bit `armeabi-v7a` userspace only)                                 |
-| Android               | LineageOS 15.1 (Android 8.1, API 27), userdebug, permissive SELinux                                                             |
-| Reported firmware     | `lineage_starfire-userdebug 8.1.0 OPM7.181205.001 d41d2fdda0 test-keys`                                                         |
-| Display               | 1280×800, 8.0 inches (`ro.sf.lcd_density=260`), about 189 ppi                                                                   |
-| RAM / storage         | 1.8 GB / 7.8 GB on the reported panel                                                                                           |
-| Root                  | App-accessible `su` and the ha-paneld root helper were active in the report                                                     |
-| Sensors               | Ambient light and proximity, with no device-specific calibration or thresholds; response to real changes not confirmed          |
-| LED                   | None supported                                                                                                                  |
-| Screen off            | `keyevent`: `KEYCODE_SLEEP` enters real Android sleep. `brightness-zero` (zero brightness) leaves the screen visibly lit        |
-| Wake                  | Home Assistant or either volume button, not touch or `KEYCODE_WAKEUP` alone                                                     |
-| Camera and microphone | Listed by Lenovo, unproved here, not in the profile. **Camera** and **Voice assistant** settings, if offered, start off         |
+|                       |                                                                                                                          |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| Android identity      | model `lenovo starview`, device `starfire`                                                                               |
+| SoC                   | Qualcomm Snapdragon 624 / MSM8953, eight Cortex-A53 cores (32-bit `armeabi-v7a` userspace only)                          |
+| Android               | LineageOS 15.1 (Android 8.1, API 27), userdebug, permissive SELinux                                                      |
+| Reported firmware     | `lineage_starfire-userdebug 8.1.0 OPM7.181205.001 d41d2fdda0 test-keys`                                                  |
+| Display               | 1280×800, 8.0 inches (`ro.sf.lcd_density=260`), about 189 ppi                                                            |
+| RAM / storage         | 1.8 GB / 7.8 GB on the reported panel                                                                                    |
+| Root                  | App-accessible `su` and the ha-paneld root helper were active in the report                                              |
+| Sensors               | Ambient light and proximity, with no device-specific calibration or thresholds; response to real changes not confirmed   |
+| LED                   | None supported                                                                                                           |
+| Screen off            | `keyevent`: `KEYCODE_SLEEP` enters real Android sleep. `brightness-zero` (zero brightness) leaves the screen visibly lit |
+| Wake                  | Home Assistant or either volume button, not touch or `KEYCODE_WAKEUP` alone                                              |
+| Camera and microphone | Listed by Lenovo, unproved here, not in the profile. **Camera** and **Voice assistant** settings, if offered, start off  |

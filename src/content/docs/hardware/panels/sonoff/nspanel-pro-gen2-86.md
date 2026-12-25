@@ -47,7 +47,7 @@ sidebar:
 
 ## Initial debugging access
 
-1. Turn on **eWeLink Developer Mode** in the eWeLink app on your phone, not on the panel. Follow the [steps for firmware 1.3.2 and later](/hardware/panels/sonoff/#gaining-adb-and-root-access). Start with this network route, because where the USB port is on the Gen2 is not recorded.
+1. Turn on **eWeLink Developer Mode** in the eWeLink phone app, not on the panel. Use the [steps for firmware 1.3.2 and later](/hardware/panels/sonoff/#gaining-adb-and-root-access), because the Gen2's USB port location is not recorded.
 2. This turns on **network ADB on TCP port 5555** and USB debugging. Both come back after every reboot.
 3. [Install over the network](/install/installing-ha-paneld/#over-the-network).
 
@@ -56,7 +56,7 @@ This route was confirmed by inspecting international firmware `4.8.0` to `4.9.6`
 ## What works
 
 - **Installing:** one owner reported a smooth, working install before panel app 1.0.5. An owner also has 1.0.6 installed on two panels.
-- **Relays:** Panel Assistant's panel app 1.0.5 or later recognises the Gen2 and switches both.
+- **Relays:** Panel Assistant's panel app 1.0.5 or later recognises the Gen2 and switches both. They appear as `switch.<panel>_relay_1` and `_relay_2`.
 - **Zigbee:** the panel app has no Zigbee control on the Gen2. You lose the 86P's [Zigbee router switch](/hardware/panels/sonoff/#zigbee-gateway), which extends a Zigbee network.
 - **Proximity (waking as you approach):** use panel app 1.0.7 or later, then run [guided setup](/manage/adaptive-proximity/#guided-setup). That version adds the light and proximity sensors to the Gen2 profile and can reuse a compatible saved calibration.
 - **Proximity on 1.0.6:** an owner could not complete setup on two panels after they moved from the first-generation profile. No owner report here covers 1.0.7.

@@ -11,10 +11,12 @@ Always make a full backup before removing the app or clearing its data. Make one
 
 1. In Home Assistant, choose the panel in the Panel Assistant sidebar.
 2. Open **Install**. Under **Backup & restore**, choose **Download backup**.
-3. Set a passphrase to get an encrypted `.hpb` file. An unencrypted backup is a `.zip` file.
+3. Set a passphrase to get an encrypted `.hpb` file; a lost passphrase cannot be recovered. An unencrypted backup is a `.zip` file.
 4. Check that the downloaded file is not empty, and store it securely. Both formats can contain credentials.
 
-To restore it, open **Install**, then **Restore**.
+To restore it, open **Install**, then **Restore**. The result appears in the same card.
+
+In Panel Assistant 1.1, you can also restore an automatic backup from **All panels → Backups** in the sidebar.
 
 The backup holds settings, saved panel state and the profile catalogue. It also holds the Home Assistant Companion login if **Include Home Assistant Companion login** is available and checked. After a restore, the panel learns its entity catalogue and its proximity and ambient histories again.
 

@@ -33,7 +33,7 @@ You need a computer with Chrome, Edge or another Chromium-based browser, and a U
 2. On the Portal, open **Settings › Debug**.
 3. Tap **ADB Enabled** once. When asked, enter the PIN of the Meta account you signed in with.
 4. Connect the Portal to the computer over USB-C.
-5. The first time, tap **Allow** on the Portal.
+5. The first time, tap **Allow** on the Portal. With the USB installer, the message appears after you press **Find my panel**.
 
 **ADB Enabled looks the same on and off, and every tap switches it.** To check, start the [USB installer](/install/install-over-usb/) and press **Find my panel**. If the Portal is not in the list, tap **ADB Enabled** once more and check again.
 
@@ -86,7 +86,7 @@ Start the update from Home Assistant. If Android's install prompt stays on the P
 If the panel app is not allowed to install updates, Home Assistant shows a Repair after the Portal restarts. To update it:
 
 1. Turn on [ADB](#enabling-adb) and connect the Portal to your computer by USB.
-2. Start the USB installer from Home Assistant. It turns network debugging back on so the update can run. See [a panel that cannot be updated](/manage/updates-and-recovery/#a-panel-that-cannot-be-updated).
+2. Start the USB installer from Home Assistant, as in [a panel that cannot be updated](/manage/updates-and-recovery/#a-panel-that-cannot-be-updated). It turns network debugging back on so the update can run.
 3. Start the update again, then check that the Portal still opens the dashboard as its home screen.
 
 ## Privacy
@@ -103,13 +103,13 @@ A Portal still runs Meta's software. This was not a full audit.
 
 ## Recovery: factory reset
 
-This erases everything, including the panel app and its settings. It works without Meta's apps, a working screen or ADB.
+This erases everything, including the panel app and its settings. It works without Meta's apps, a working screen or ADB. Setting up again needs Meta's sign-in, so do not reset a Portal that works.
 
 1. Unplug power, and **disconnect any USB cable to a computer**.
 2. Hold **both volume buttons** and plug power back in. Keep holding until the Portal shows that it is erasing.
 3. Go through Meta's setup again, [enable ADB](#enabling-adb) and [install Panel Assistant](#installing-panel-assistant).
 
-If the Portal appears on a computer as a Qualcomm USB device, the reset did not start and nothing has changed. Start again from step 1.
+If the Portal appears on a computer as a Qualcomm USB device, the reset did not start. Nothing has changed. Start again from step 1.
 
 ## Specifications
 
@@ -132,4 +132,4 @@ Also sold as Meta Portal, Facebook Portal, Portal (2nd gen) and Portal 10". Andr
 
 ## Firmware
 
-The [firmware catalogue](/hardware/firmware/builds/meta-portal-10-gen2/) lists builds and downloads. For community research on this firmware, see [CVE-2026-43499](/hardware/panels/meta/#cve-2026-43499-and-community-provisioning); Panel Assistant has not tested it.
+The [firmware catalogue](/hardware/firmware/builds/meta-portal-10-gen2/) lists builds and downloads. The bootloader is locked, so you cannot flash an image. For community research on this firmware, see [CVE-2026-43499](/hardware/panels/meta/#cve-2026-43499-and-community-provisioning); Panel Assistant has not tested it.

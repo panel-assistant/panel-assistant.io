@@ -11,12 +11,14 @@ If your dashboard is blank or broken, misses cards or says "browser not supporte
 ## Update from Home Assistant
 
 1. Open **Settings → Updates** and choose the panel's update. If it shows **+ WebView** after the version number, only the WebView will change.
-2. Install the update. On supported panels, a panel-app update can also install a compatible WebView.
-3. If the update does not finish, choose **Try again** in the panel's update [Repair](/home-assistant/repairs/).
+2. Install the update. On an NSPanel Pro 86P or 120P, it can include the WebView; a TPA10 needs its root swap first.
+3. If the update does not finish, open **Settings → System → Repairs**. Choose **Try again** in the panel's update [Repair](/home-assistant/repairs/).
 
 If your panel has **Google Play**, update _Android System WebView_ from the Play Store.
 
-Aim for a WebView above Home Assistant's [modern frontend floor](/hardware/guides/home-assistant-frontend-floor/), which rises over time. Below it, the dashboard is older and slower, or may not display.
+To see your version, select **Visit** on the panel's Home Assistant device page. Open **Dashboard** and find _System WebView_.
+
+Aim for a WebView above Home Assistant's [modern frontend floor](/hardware/guides/home-assistant-frontend-floor/). Below it, the dashboard is older and slower, or may not display.
 
 ## Stock versions and known-working replacements
 
@@ -25,10 +27,10 @@ If Home Assistant offers no WebView, use the route in this table. We have not co
 | Panel                                           | ABI                     | Stock WebView                                                                                          | How to update                                                                                                                                                                                                                                                                                                                                                |
 | ----------------------------------------------- | ----------------------- | ------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | NSPanel Pro 86P (PX30)                          | arm64-v8a               | Chromium **107.0.5304.105** on firmware 1.5.0 and 3.5.1; **131.0.6778.200** on 4.0.12                  | **Sideload** [LineageOS 138.0.7204.63](https://github.com/panel-assistant/android/releases/download/webview-mirror/lineageos-webview-138.0.7204.63.apk) ([APKMirror](https://www.apkmirror.com/apk/lineageos/android-system-webview-2/android-system-webview-138-0-7204-63-2-release/android-system-webview-138-0-7204-63-8-android-apk-download)), verified |
-| NSPanel Pro 120P (PX30)                         | arm64-v8a               | Chromium **129.0.6668.70** on firmware 4.0.12; other firmware not established                          | **Sideload** [LineageOS 138.0.7204.63](https://github.com/panel-assistant/android/releases/download/webview-mirror/lineageos-webview-138.0.7204.63.apk), verified                                                                                                                                                                                            |
+| NSPanel Pro 120P (RK3326-S)                     | arm64-v8a               | Chromium **129.0.6668.70** on firmware 4.0.12; other firmware not established                          | **Sideload** [LineageOS 138.0.7204.63](https://github.com/panel-assistant/android/releases/download/webview-mirror/lineageos-webview-138.0.7204.63.apk), verified                                                                                                                                                                                            |
 | Smatek T6E / S6E and Sznaner 86M (PX30)         | arm64-v8a + armeabi-v7a | `com.android.webview` on Android 8.1                                                                   | **Sideload** [LineageOS 138.0.7204.63](https://github.com/panel-assistant/android/releases/download/webview-mirror/lineageos-webview-138.0.7204.63.apk) (unconfirmed)                                                                                                                                                                                        |
 | Lenovo ThinkSmart View (LineageOS 15.1)         | **armeabi-v7a only**    | `com.android.webview` on Android 8.1                                                                   | **Sideload** [LineageOS 138.0.7204.63](https://github.com/panel-assistant/android/releases/download/webview-mirror/lineageos-webview-138.0.7204.63.apk) (unconfirmed)                                                                                                                                                                                        |
-| Aqara Panel Hub S1 Plus (R818)                  | **armeabi-v7a only**    | Chromium **74.0.3729.186** (too old)                                                                   | **Sideload** [LineageOS 150.0.7871.63](https://github.com/panel-assistant/android/releases/download/webview-mirror/lineageos-webview-150.0.7871.63-arm.apk) on owner-provisioned units (unconfirmed)                                                                                                                                                         |
+| Aqara Panel Hub S1 Plus (R818)                  | **armeabi-v7a only**    | Chromium **74.0.3729.186** (too old)                                                                   | **Sideload** [LineageOS 150.0.7871.63](https://github.com/panel-assistant/android/releases/download/webview-mirror/lineageos-webview-150.0.7871.63-arm.apk) only if you already run your own Android on it (unconfirmed)                                                                                                                                     |
 | Amazon Echo Show 5/8 Gen 1 & 2 (LineageOS 18.1) | **armeabi-v7a only**    | `com.android.webview` on Android 11                                                                    | **Sideload** [LineageOS 150.0.7871.63](https://github.com/panel-assistant/android/releases/download/webview-mirror/lineageos-webview-150.0.7871.63-arm.apk); mind the 1 GB of RAM (unconfirmed)                                                                                                                                                              |
 | Tuya TPA10 (rk3566)                             | armeabi-v7a             | **Chrome 83** (too old)                                                                                | [One-time root swap](/hardware/panels/tuya/tpa10/#webview-update-this-first) to [LineageOS 150.0.7871.63](https://github.com/panel-assistant/android/releases/download/webview-mirror/lineageos-webview-150.0.7871.63-arm.apk); a plain sideload is rejected. A same-signer update then reached 156.0.8078.47                                                |
 | Electron WF1589T (rk3576)                       | arm64-v8a               | Google Play WebView                                                                                    | **Google Play**                                                                                                                                                                                                                                                                                                                                              |
@@ -45,6 +47,8 @@ If Home Assistant offers no WebView, use the route in this table. We have not co
 | Amazon Fire HD 10 (11th Gen, `KFTRWI`)          | arm64-v8a + armeabi-v7a | `com.amazon.webview.chromium`, Chromium **120** on Fire OS 7.3.3.1 (`PS7331.4494N`)                    | **Amazon OTA or Appstore only**. Do not sideload `com.android.webview` or `com.google.android.webview`                                                                                                                                                                                                                                                       |
 
 Chromium 138 is the last major version for Android 8 and 9, and no longer receives security fixes. Android version alone does not establish whether a panel accepts a newer WebView. If your row says **Not established**, we know of no working replacement, so do not sideload one.
+
+If your panel is not listed, we have no confirmed replacement.
 
 ## Provider regimes
 
@@ -79,10 +83,10 @@ Follow these steps only if the table says **Sideload**. You need a computer with
    - `signatures do not match`: the panel cannot accept this build. Stop here. The TPA10 root swap is not a general route for other panels.
    - `INSTALL_FAILED_NO_MATCHING_ABIS`: the file has the wrong ABI.
 
-3. Check the active WebView and its version:
+3. Check the active WebView and its version on the `Current WebView package` line:
 
    ```sh
-   adb shell dumpsys webviewupdate | grep "Current WebView package"
+   adb shell dumpsys webviewupdate
    ```
 
 4. If the old WebView is still active, open **Developer options → WebView implementation**. If it lists more than one, select the new one there or run:

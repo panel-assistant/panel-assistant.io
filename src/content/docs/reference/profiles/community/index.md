@@ -1,14 +1,14 @@
 ---
 title: Community panel profiles
-description: Import a community profile for a panel the app does not bundle, or enable a camera a profile does not declare.
+description: Import a community profile, mostly for panels without a built-in one, or enable a camera a profile does not declare.
 sidebar:
   label: Overview
   order: 0
 ---
 
-Find your panel in the [catalogue](#catalogue), download its YAML file, then follow the steps for your version.
+Find your panel in the [catalogue](#catalogue), download its YAML file, then follow the steps for your version. If it is not listed, you can [write a profile](/reference/profiles/).
 
-The panel app never selects these profiles automatically. A profile may describe a modified panel or a single reported installation. A listing does not mean ha-paneld runs on the panel as sold.
+The panel app never selects these profiles automatically. A profile may describe a modified panel or a single reported installation. A listing does not mean the panel app, ha-paneld, runs on the panel as sold.
 
 ## Trying a community profile safely
 
@@ -16,10 +16,12 @@ Do this only while somebody can see and touch the panel. Follow the [profile tes
 
 Read the YAML before you import it. Its firmware, modifications and every rule in one complete [match group](/reference/profiles/format/#match) must agree with your panel.
 
+To see your panel's values, open `http://<panel-ip>:8888/diag`. `Device` ends with the model, then the device in brackets. `Firmware` is `build_display`, and `ha-paneld` is the app version. For a value named `ro.…` in the catalogue, run `adb shell getprop` followed by that name.
+
 ### Released panel app 1.0
 
 1. In Home Assistant, open the panel's device page, select **Visit**, then open **Profile**. Or open `http://<panel-ip>:8888/profiles` (default port).
-2. Export the active revision and make a full panel backup.
+2. Export the active revision and [make a full panel backup](/manage/updates-and-recovery/#make-a-backup).
 3. Select **Import**, then **Validate YAML**. Stop if the identity match is incomplete, a required driver is missing or an unsafe input mapping is reported.
 4. Select **Save revision**.
 5. Select **Activate**. The panel app restarts.
@@ -30,9 +32,15 @@ Read the YAML before you import it. Its firmware, modifications and every rule i
 
 ### Panel Assistant 1.1 with the 1.1 panel app
 
-1. Make a full panel backup. In Home Assistant, open **All panels** → **Profiles**. Open the active profile, copy all its text and keep it with the new YAML.
+1. [Make a full panel backup](/manage/updates-and-recovery/#make-a-backup).
+
+   In Home Assistant, open **All panels** → **Profiles**, then the active profile. Copy all its text and keep it with the new YAML.
+
 2. Select **New profile** and replace the editor text with the new YAML.
-3. Choose the panel under **Check on** and select **Check**. Stop if a required driver is missing or an unsafe input mapping is reported. **Check** does not warn you when the profile is for different hardware, so compare the match rules yourself.
+3. Choose the panel under **Check on** and select **Check**. Stop if a required driver is missing or an unsafe input mapping is reported.
+
+   **Check** does not warn you when the profile is for different hardware, so compare the match rules yourself.
+
 4. Select **Save profile**. Editing a shared profile instead can update every panel assigned to it.
 5. Use the **Try on** button that names your panel. The panel app restarts.
 6. Check the running revision, then test the controls and the Home Assistant entities. A successful activation does not prove that they all work.
@@ -42,7 +50,7 @@ In either version, if the screen goes dark or stops responding, follow [these re
 
 ## Enabling the camera on a panel whose profile does not declare one
 
-Most panels with a working camera need no profile change. If the camera is not offered, the Camera card in **Configure** names one of these reasons:
+Most panels with a working camera need no profile change. If the camera is not offered, open the panel's device page in Home Assistant, select **Visit**, then **Configure**. The Camera card names one of these reasons:
 
 - **The profile suppresses it.** `hardware.camera: false` marks a device that is not a usable room camera, such as HDMI capture. To offer it, remove the line or set it to `true`.
 - **Android found no camera.** If the panel has one, set `hardware.camera: true` in its profile.
@@ -100,7 +108,7 @@ For owner-prepared units. Stock units have no ADB setting an owner can reach. Pr
 ### JBL Link View
 
 - `community-jbl-link-view.yaml`: owner-prepared `opal` units running Android Things 8.1 (`OIMK.211005.001`).
-- It requires `ro.oem.product.brand=JBL`, so it never matches a Lenovo Smart Display 8/10.
+- It requires `ro.oem.product.brand` to be `jbl`, in capitals or not, so it never matches a Lenovo Smart Display 8/10.
 - It turns the screen off with `brightness-zero`.
 - Keep `com.google.android.things.sparrow.oem` enabled. See the [evidence notes](/reference/profiles/community/jbl-link-view/).
 
@@ -123,17 +131,17 @@ For owner-prepared units. Stock units have no ADB setting an owner can reach. Pr
 
 - It turns the screen off with `KEYCODE_SLEEP`.
 - Touch does not wake the panel; a volume button does.
-- The contributor confirmed dimming, screen-off and wake from Home Assistant. See the [evidence notes](/reference/profiles/community/lenovo-thinksmart-view/).
+- The contributor confirmed dimming, screen-off and wake from Home Assistant. See the [set-up steps](/reference/profiles/community/lenovo-thinksmart-view/).
 
 The linked draft (`0.4.1`) needs the 1.1 panel app and requires `ro.lineage.device=starfire`. On 1.0, use the [`0.3.0` draft](https://github.com/panel-assistant/android/blob/v1.0.11/docs/profiles/unofficial/community-lenovo-thinksmart-view-lineageos.yaml).
 
 ### Portworld YC-SM10P
 
-[`community-yc-sm10p.yaml`](https://github.com/panel-assistant/android/blob/main/docs/profiles/unofficial/community-yc-sm10p.yaml) is for the RK3566, Android 11 version of the [Portworld YC-SM10P](/hardware/panels/portworld/yc-sm10p/). It needs root that apps can use.
+[`community-yc-sm10p.yaml`](https://github.com/panel-assistant/android/blob/main/docs/profiles/unofficial/community-yc-sm10p.yaml) is for the RK3566, Android 11 version of the [Portworld YC-SM10P](/hardware/panels/portworld/yc-sm10p/). It needs root that apps can use. Use the same file on 1.0 and 1.1.
 
 ### Raspberry Pi 4
 
-[`community-rpi4-konstakang-lineageos.yaml`](https://github.com/panel-assistant/android/blob/main/docs/profiles/unofficial/community-rpi4-konstakang-lineageos.yaml) is for KonstaKANG LineageOS (Android 16) with a separately bought touchscreen. Touch wakes the screen only after you add an Android input configuration file for it.
+[`community-rpi4-konstakang-lineageos.yaml`](https://github.com/panel-assistant/android/blob/main/docs/profiles/unofficial/community-rpi4-konstakang-lineageos.yaml) is for KonstaKANG LineageOS (Android 16) with a separately bought touchscreen. Touch wakes the screen only after you add an Android input configuration file for it. Use the same file on 1.0 and 1.1.
 
 ### Sunworld YC-SM55P
 

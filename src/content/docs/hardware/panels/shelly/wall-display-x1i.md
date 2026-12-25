@@ -18,9 +18,11 @@ sidebar:
 ---
 
 :::danger[Hold firmware at 2.8.5 or earlier]
-**Do not upgrade to firmware 2.8.6 or 2.8.7 yet.**
+**Do not upgrade to firmware 2.8.6 or later yet.**
 
-They put Shelly's home screen back in place of Panel Assistant whenever Shelly's launcher runs or the home app changes. They also remove **Uninstall all updates**, so you cannot go back from Shelly's settings. See [Current firmware and compatibility](/hardware/panels/shelly/#current-firmware-and-compatibility).
+Versions 2.8.6 and 2.8.7 replace Panel Assistant with Shelly's home screen. This happens whenever Shelly's launcher runs or the home app changes. They also remove **Uninstall all updates**, so you cannot go back from Shelly's settings.
+
+See [Current firmware and compatibility](/hardware/panels/shelly/#current-firmware-and-compatibility).
 :::
 
 **No unit of this model has been tested.**

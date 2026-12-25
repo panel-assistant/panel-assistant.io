@@ -45,7 +45,7 @@ You cannot do this if **Entity filtering** is missing from the panel's **Configu
 
 A panel with the 1.1 app that Panel Assistant 1.1 manages needs **REST API** on. Otherwise the script gets an HTTP 403 error. While **REST API** is on, anyone on your network can use the API without a password.
 
-1. If your panel needs **REST API**, turn it on under **Configure**, **System**. Use the panel itself or Panel Assistant. The panel's web page on another computer cannot change it.
+1. If your panel needs **REST API**, turn it on under **Configure**, **System**. Use the panel itself or Panel Assistant, not the panel's web page on another computer.
 2. Turn on **Entity filtering** on the **Configure** page and wait for the dashboard to reload. Open the view to measure, then run this with your panel's address:
 
    ```bash
@@ -91,8 +91,13 @@ Debug builds need no signing setup. They use the committed `debug.keystore`, or 
 Android refuses an update signed with a different key. Moving between an official release, your own release key and a debug build means uninstalling first.
 
 1. Make a full encrypted `.hpb` backup with **Download backup** under **Install → Backup & restore**. Check the file was saved: uninstalling removes profiles, learned state and history.
-2. Read your panel's section in [Before you remove ha-paneld](/manage/removal-risks/). On some panels, removal leaves no way back to Android Settings or network debugging. Reinstalling may then need a recovery route.
-3. In Home Assistant, choose **Configure → Remove from this panel**. Do not restart the panel until the other build is installed. To uninstall over ADB instead, run both commands:
+2. Read your panel's section in [Before you remove ha-paneld](/manage/removal-risks/).
+
+   On some panels, removal leaves no way back to Android Settings or network debugging. Reinstalling may then need a recovery route.
+
+3. In Home Assistant, choose **Configure → Remove from this panel**. Do not restart the panel until the other build is installed.
+
+   To uninstall over ADB instead, run both commands:
 
    ```sh
    adb shell am broadcast --include-stopped-packages -n io.panelassistant.android/io.panelassistant.android.platform.ReleaseDeviceAdminReceiver
@@ -101,7 +106,7 @@ Android refuses an update signed with a different key. Moving between an officia
 
    The first releases device administrator access, which blocks uninstallation. Skip it if the app isn't an active device administrator. If `pm uninstall` returns `DELETE_FAILED_DEVICE_POLICY_MANAGER`, run the first command, wait a second, then retry.
 
-4. Install the other build, then restore the backup from **Install → Restore**. See [Updates and recovery](/manage/updates-and-recovery/).
+4. Install the other build, then [restore the backup](/manage/updates-and-recovery/) from **Install → Restore**. The panel learns its entity catalogue and its proximity and ambient histories again.
 
 To go back, repeat these steps with a new backup. For the official app, see [Reinstalling this panel](/manage/removal-risks/#reinstalling-this-panel).
 
@@ -118,8 +123,8 @@ To go back, repeat these steps with a new backup. For the official app, see [Rei
 
 A fork that publishes tagged releases through GitHub Actions must also:
 
-- supply the same key as repository secrets instead of `keystore.properties`;
-- replace the official signing certificate's SHA-256 fingerprint with its own wherever the repository contains it;
+- supply the same key as repository secrets instead of `keystore.properties`: `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS` and `ANDROID_KEY_PASSWORD`;
+- replace the official signing certificate's SHA-256 fingerprint with its own wherever the repository contains it (search for `ac619330`);
 - change `RELEASE_REPOSITORY` in `.github/workflows/release.yml` to its own repository.
 
 The release workflow rejects an APK signed with any other key.

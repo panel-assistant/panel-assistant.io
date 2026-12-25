@@ -11,7 +11,7 @@ The profile comes from static analysis of firmware `OIMK.211005.001`, and the pr
 
 Do this while somebody can see and touch the display.
 
-1. Follow the [community catalogue procedure](/reference/profiles/community/#trying-a-community-profile-safely) to import, validate and activate `community-jbl-link-view.yaml`. Download it from [`docs/profiles/unofficial/`](https://github.com/panel-assistant/android/tree/main/docs/profiles/unofficial). It needs Panel Assistant 1.1.
+1. Follow the [community catalogue procedure](/reference/profiles/community/#trying-a-community-profile-safely) to import, validate and activate `community-jbl-link-view.yaml`. Download it from [`docs/profiles/unofficial/`](https://github.com/panel-assistant/android/tree/main/docs/profiles/unofficial); it needs Panel Assistant 1.1.
 2. The panel app restarts. Confirm that the Profiles page shows `Unofficial JBL Link View (opal)` as active and has not gone back to Generic.
 3. Check dimming, screen off and tap-to-wake from both the panel UI and Home Assistant.
 4. Confirm that light readings change with the light. Never disable `com.google.android.things.sparrow.oem`: it runs the light sensor and physical buttons.

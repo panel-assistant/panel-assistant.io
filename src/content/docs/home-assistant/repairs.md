@@ -5,6 +5,8 @@ description: How to resolve each Panel Assistant Repair in Home Assistant.
 
 Open **Settings → System → Repairs** in Home Assistant and choose the Panel Assistant message. **Learn more** opens the matching section below. If there is none, follow the instructions in the Repair.
 
+If no Repair explains the problem, see [Troubleshooting](/manage/troubleshooting/).
+
 ## Remove Panel Assistant from &lt;panel&gt;
 
 Nothing on the panel changes until you confirm.
@@ -16,7 +18,7 @@ Successful removal also deletes the panel from Home Assistant. If the Repair ask
 
 ## Panel app too old
 
-Open Home Assistant Updates, install the app update for this panel and wait for it to reconnect. If none is offered, follow the [guide for a panel that cannot be updated](/manage/updates-and-recovery/#a-panel-that-cannot-be-updated). Do not guess by installing an older version.
+Open **Settings → System → Updates** in Home Assistant, install the app update for this panel and wait for it to reconnect. If none is offered, follow the [guide for a panel that cannot be updated](/manage/updates-and-recovery/#a-panel-that-cannot-be-updated). Do not guess by installing an older version.
 
 <a id="old-app-needs-090"></a>
 
@@ -80,7 +82,7 @@ To leave the panel as it is, choose **Stop asking** if offered. The next install
 
 ## Panel proximity setup
 
-The panel cannot wake on a wave until its proximity sensor is set up. Touching the screen always wakes it.
+The panel cannot wake on a wave until its proximity sensor is set up. Touch still wakes panels that support it.
 
 1. Open this panel’s **Configure** page at **Presence & wake** and choose **Set up proximity on panel**.
 2. Stand at the panel and follow its instructions.
@@ -217,13 +219,17 @@ Home Assistant got no answer from the app on TCP port 8888.
 
 Panel Assistant cannot tell whether the failed attempt changed the panel. Do not uninstall, clear app data or reset the panel to clear the message.
 
-Check whether Panel Assistant is on the panel, and read the Repair’s Support report. Choose **Try again** only after checking both.
+Read the Repair’s Support report.
+
+If Panel Assistant is on the panel and opens, choose **Try again**. Otherwise, [ask for help](/manage/troubleshooting/#the-install-may-have-changed-the-panel) before you try again.
 
 ## Installer failure: verification required
 
 Panel Assistant must check the panel before it installs anything else.
 
-Do not uninstall, clear app data or reset the panel to clear the message. Look at the panel and its Support report, then choose **Try again**.
+Do not uninstall, clear app data or reset the panel to clear the message. Read the Support report.
+
+If Panel Assistant is on the panel and opens, choose **Try again**. Otherwise, [ask for help](/manage/troubleshooting/#the-install-may-have-changed-the-panel) before you try again.
 
 ## Installer failure: update
 
@@ -305,8 +311,6 @@ The panel still works, but its next app update may not fit.
 2. If the Repair is still there ten minutes later, remove apps you do not use in the panel’s Android settings.
 
 Keep Panel Assistant and its data on the panel. Clearing the app’s data removes its settings and pairing.
-
-From 1.1.0-rc2, Panel Assistant does not send an update until the panel has room for it.
 
 ## Another Home Assistant
 

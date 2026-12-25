@@ -50,7 +50,7 @@ ownerReports:
 
 Or use a data-capable USB cable and the [USB installer](/install/install-over-usb/). Where the USB port is on the case is not recorded here.
 
-The examined Android 14 build, `P76S01-A14-55P-MIPI-720x1280-20260722-V0.02`, has USB debugging and network ADB on TCP port 5555 enabled out of the box.
+The examined build runs Android 14: `P76S01-A14-55P-MIPI-720x1280-20260722-V0.02`. It has USB debugging and network ADB on TCP port 5555 enabled out of the box.
 
 If debugging is off on yours, tap **Settings → About tablet → Build number** seven times. Then open **System → Developer options** and [turn it on](/install/prepare-a-panel/#1-developer-options-and-debugging-are-on).
 

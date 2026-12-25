@@ -23,14 +23,16 @@ Follow the steps for the [Portal 10" (2nd gen)](/hardware/panels/meta/portal-10-
 
 ## Set it up
 
-1. Read [Before you buy](/hardware/panels/meta/portal-10-gen2/#before-you-buy). You need a Facebook account, and it must stay signed in. Without it, you may not be able to turn ADB back on.
+1. Read [Before you buy](/hardware/panels/meta/portal-10-gen2/#before-you-buy). Your Facebook account must stay signed in, or you may not be able to turn ADB back on.
 2. [Turn on ADB](/hardware/panels/meta/portal-10-gen2/#enabling-adb) (USB debugging). By default it does not survive a restart.
-3. [Install Panel Assistant](/hardware/panels/meta/portal-10-gen2/#installing-panel-assistant). **Zoom (%)** starts at 100 on a Portal Mini, not 85. Change it only if the dashboard is the wrong size.
-4. Optional: turn on the panel app's **Keep USB ADB on** setting. It can restore USB debugging after a restart, but not network debugging. Normal [updates](/hardware/panels/meta/portal-10-gen2/#updates) need neither.
+3. [Install Panel Assistant](/hardware/panels/meta/portal-10-gen2/#installing-panel-assistant). **Zoom (%)** starts at 100 on a Portal Mini, not 85. Change it only if the dashboard looks wrong.
+4. Optional: turn on the panel app's **Keep USB ADB on** setting. After a restart it can restore USB debugging, not network debugging.
+
+Normal [updates](/hardware/panels/meta/portal-10-gen2/#updates) need neither USB nor network debugging.
 
 Then see [what works](/hardware/panels/meta/portal-10-gen2/#what-works), [current limitations](/hardware/panels/meta/portal-10-gen2/#current-limitations) and [privacy](/hardware/panels/meta/portal-10-gen2/#privacy).
 
-If the Portal misbehaves, try a [factory reset](/hardware/panels/meta/portal-10-gen2/#recovery-factory-reset). It erases everything, including the panel app and its settings.
+Use a [factory reset](/hardware/panels/meta/portal-10-gen2/#recovery-factory-reset) only as a last resort. It erases everything, including the panel app and its settings. Setting up again needs Meta's sign-in.
 
 One owner reports that the Portal Mini identifies as `omni`, so it gets the [Meta Portal family profile](/hardware/panels/meta/#how-to-tell-which-model-you-have). If you own one, please [report its device codename](https://github.com/panel-assistant/ha-integration/issues/new?template=owner_hardware_report.md).
 

@@ -6,12 +6,12 @@ sidebar:
   order: 1
 ---
 
-The panel app installs and runs without root. For the [extras that need root](#what-root-is-for), read the checks below, then follow [your panel's page](#routes-by-panel).
+The panel app installs and runs without root, the full control of Android that ordinary apps lack. For the [extras that need root](#what-root-is-for), read the checks below, then follow [your panel's page](#routes-by-panel).
 
 ## Before you change anything
 
 :::caution
-Get adb working reliably before disabling any vendor home screen (launcher), settings or other app, or you can be locked out.
+Get adb working reliably before you disable any vendor home screen (launcher), settings or other app. Otherwise you can be locked out.
 :::
 
 - **Authorise your computer's adb key**, ideally with adb over the network.
@@ -39,6 +39,7 @@ The dashboard, standard sensors, brightness and supported navigation work withou
 - **LED, button backlight and climate sensors**, where Android keeps them from ordinary apps.
 - **Turning the backlight fully off.** Without root, some panels only dim to zero brightness.
 - **Restarting the panel from the app and changing the CPU governor.** Neither works without root.
+- **Lock Android to dashboard**, a setting in Configure.
 - **Relays and GPIO lines**, where the panel exposes them only to root.
 
 Without root, some of these controls may still show but fail.

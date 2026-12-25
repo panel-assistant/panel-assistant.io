@@ -3,11 +3,11 @@ title: Notifications
 description: Show Home Assistant notifications on a panel as cards with pictures, buttons and a countdown, using the same options as the Companion app.
 ---
 
-This feature comes with Panel Assistant 1.1.
+This needs Panel Assistant 1.1, the 1.1 panel app and the [built-in renderer](/manage/built-in-renderer/).
 
 1. On the panel's **Configure** page, open the advanced settings and turn on **Panel notifications** in the System section.
 2. In Home Assistant, open **Tools → Actions** and type `panel_assistant`. Find your panel's action: `notify.panel_assistant_`, then the panel's name and a code.
-3. Use that action in an automation. You can reuse the message and options from a Companion app automation. Unsupported options, such as a video, an attachment or a reply button, make the action fail.
+3. Use that action in an automation, with the message and options from a Companion app automation if you have one. Unsupported options, such as a video, an attachment or a reply button, make the action fail.
 
 <img class="light:sl-hidden" src="/screenshots/notification-garage-dark.png" width="480" height="480" alt="A time-sensitive notification card, Garage door open, with Close it, Leave open and Dismiss buttons, over a dark dashboard">
 <img class="dark:sl-hidden" src="/screenshots/notification-garage-light.png" width="480" height="480" alt="A time-sensitive notification card, Garage door open, with Close it, Leave open and Dismiss buttons, over a light dashboard">
@@ -63,7 +63,7 @@ Set `interruption-level` under `push`.
 
 Every message lights a dark screen. The card stays until someone deals with it, its `timeout` passes or Home Assistant removes the message. For an everyday message that should leave by itself, set `timeout`.
 
-Notifications do not light an LED. Only panels that support notification audio can play the chime. It needs version 1.1 of both the panel app and the integration.
+Notifications do not light an LED. Only panels that support notification audio can play the chime.
 
 ## Options
 
@@ -77,7 +77,7 @@ Put these beside `tag` in the example.
 | `tag`          | A new message with the same tag replaces the card.                                                                                                                                  |
 | `image`        | Shows a picture beside the title, such as `/api/image_proxy/image.north_camera_fox`.                                                                                                |
 
-The picture must come from your own Home Assistant, at most 1024 pixels on each side and 2 MiB. A larger picture is skipped.
+The picture must be a JPEG or PNG from your own Home Assistant. It is skipped if it is over 1024 pixels on either side or over 2 MiB.
 
 The card shows text as written, without Markdown. Long text may be shortened on the card, but not in the Notifications list.
 

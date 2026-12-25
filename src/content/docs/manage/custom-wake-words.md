@@ -16,7 +16,7 @@ On a panel with a microphone, open **Configure**. If the **Voice** card shows **
 1. In the Panel Assistant sidebar, open **All panels → Settings**.
 2. Expand the advanced settings of the **Voice assistant** card. Under **Add a wake word**, choose **Import a trained wake word…** and press **Add**.
 3. Select the `.json` and `.tflite` files together.
-4. Check that the new word is ticked under **Wake words**, then choose its [pipeline](/manage/voice-assistant/#wake-words-and-pipelines) in the same card.
+4. Check that the new word is ticked under **Wake words**, then choose its [pipeline](/manage/voice-assistant/#wake-words-and-pipelines) under **Starts** in the same card.
 
 Panel Assistant sends the model to compatible microphone panels that follow the shared voice settings, as they connect.
 
@@ -51,7 +51,7 @@ In Panel Assistant 1.1:
 
 1. In Panel Assistant 1.1, open **All panels → Logs** and filter to the panel's **App** log. In 1.0, open `http://<panel>:8888/logs`.
 2. Show **Info** messages, then say the wake word while the voice assistant is listening.
-3. Look for a near miss, a score below the cutoff, such as `wake word my_wake_word heard at 0.86, short of its cutoff`.
+3. Look for a near miss, which is a score below the cutoff. An example is `wake word my_wake_word heard at 0.86, short of its cutoff`.
 
 **Scores often fall just short:** raise **Wake sensitivity** on the **Voice** card. Or slightly lower `probability_cutoff` in the manifest.
 
@@ -65,7 +65,7 @@ After changing the manifest or model, import both files again. For a shared wake
 
 ## Training a model
 
-Follow the [microWakeWord training notebook](https://github.com/kahrendt/microWakeWord/blob/main/notebooks/basic_training_notebook.ipynb) by Kevin Ahrendt. You set your phrase, and the notebook makes the spoken samples. It then trains the model and exports a `.tflite` file. Then [write its manifest](#writing-the-manifest).
+Follow the [microWakeWord training notebook](https://github.com/kahrendt/microWakeWord/blob/main/notebooks/basic_training_notebook.ipynb) by Kevin Ahrendt. You set your phrase, and the notebook makes spoken samples, trains the model and exports a `.tflite` file. Then [write its manifest](#writing-the-manifest).
 
 The notebook describes models trained with its example datasets as suitable for personal, non-commercial use.
 

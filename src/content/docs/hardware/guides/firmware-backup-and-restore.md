@@ -1,6 +1,6 @@
 ---
 title: Firmware backup and restore
-description: Back up every partition except userdata from a rooted Rockchip wall panel over the network, and restore a partition in Loader mode with rkdeveloptool.
+description: Back up every partition except userdata from a rooted Tuya TPA10 or Electron WF1589T over the network, and restore a partition with rkdeveloptool.
 sidebar:
   label: Firmware backup and restore
   order: 3
@@ -8,16 +8,16 @@ sidebar:
 
 Back up a rooted **Tuya TPA10** or **Electron WF1589T** over your network, with no USB cable. Do not use these commands on any other panel.
 
-This page has no full backup steps for an NSPanel Pro, Smatek S9E or Shelly. See [Per-panel notes](#per-panel-notes) for what is known. If the panel is stuck, first try [Rescue a stuck panel](/hardware/guides/rescue-a-stuck-panel/).
+This page has no full backup steps for other panels. The [per-panel notes](#per-panel-notes) say what is known about the NSPanel Pro, Smatek S9E and Shelly. If the panel is stuck, first try [Rescue a stuck panel](/hardware/guides/rescue-a-stuck-panel/).
 
 ## Back up now
 
 The backup does not save `userdata`, which holds your apps, settings and files.
 
 1. [Install adb and connect to the panel](/hardware/guides/rescue-a-stuck-panel/#option-b-recover-over-adb) over the network, on TCP port 5555. The firmware or the panel's **Keep ADB off** setting can block this.
-2. Run `adb shell su 0 id`. It must show `uid=0`, which means you have root. If it does not, see the [TPA10](/hardware/panels/tuya/tpa10/#gaining-adb-and-root-access) or [WF1589T](/hardware/panels/electron/wf1589t/#gaining-adb-and-root-access) page.
+2. Run `adb shell su 0 id`. It must show `uid=0`, which means you have root; if not, see the [TPA10](/hardware/panels/tuya/tpa10/#gaining-adb-and-root-access) or [WF1589T](/hardware/panels/electron/wf1589t/#gaining-adb-and-root-access) page.
 3. Check that the panel has free space for its largest partition other than `userdata`.
-4. Put your panel's address in the first line, then run the script:
+4. Put your panel's address in the first line. Then run the script in `bash` on Linux or macOS (type `bash` first on a Mac); Windows is untested:
 
    ```bash
    IP=192.168.1.50         # replace with your panel's IP address
@@ -60,9 +60,9 @@ If the script stops, read its last message. A failed copy can leave an `.img` fi
 
 ## Stop unwanted updates
 
-Check the [firmware update guidance](/hardware/firmware/#firmware-updates-and-capabilities) before you pause updates. A backup does not prove that you can downgrade or get access back.
+Pausing updates also leaves out their security fixes. [Weigh those against the access you could lose](/hardware/firmware/#firmware-updates-and-capabilities). A backup does not prove that you can downgrade or get access back.
 
-To pause updates on a **WF1589T**, turn off its updater:
+To pause updates on a **WF1589T**, first [install adb and connect to the panel](/hardware/guides/rescue-a-stuck-panel/#option-b-recover-over-adb). Then turn off its updater:
 
 ```bash
 IP=192.168.1.50         # replace with your panel's IP address
@@ -75,17 +75,21 @@ To undo this, set `IP` again if the terminal window is new, then run:
 adb -s "$IP:5555" shell 'pm enable com.elclcd.otaupdater'   # WF1589T
 ```
 
-**TPA10** updates come through `com.smartos.xinch.hardware` and `com.smartos.xinch.setting`, which also run other panel functions. Disabling them too early can lock you out of the panel. Before you disable either one, read the warning in [Gaining adb and root access](/hardware/panels/tuya/tpa10/#gaining-adb-and-root-access).
+**TPA10** updates come through `com.smartos.xinch.hardware` and `com.smartos.xinch.setting`, which also run other panel functions, including the hardware buttons. Leave both on unless adb is reliable and you have [a replacement for the buttons](/hardware/panels/tuya/tpa10/#gaining-adb-and-root-access). Otherwise you can lock yourself out.
+
+On an **NSPanel Pro 86P or 120P** running `4.0.12`, use **Settings → About → Block Firmware Updates** on the panel.
+
+This site has no steps for pausing updates on the NSPanel Pro Gen2 86, Smatek S9E or Shelly Wall Display.
 
 ## If you ever need to restore
 
 These steps are for a TPA10 or WF1589T only. You need a laptop and a USB cable.
 
 :::danger
-Restoring is experimental: nobody has yet proved a full recovery on a spare panel. Do not write `uboot` or `trust`, even from your own backup. Do not write a loader or a partition table.
+Restoring is experimental: nobody has yet proved a full recovery on a spare panel. If you can, try it on a spare panel first. Never write `uboot`, `trust`, a loader or a partition table, even from your own backup.
 :::
 
-1. Check that you have a complete backup from this same panel. Without one, stop. If Android still starts, [take one](#back-up-now) first. If you can, try the restore on a spare panel first.
+1. Check that you have a complete backup from this same panel. Without one, [take one](#back-up-now) if Android still starts; otherwise stop.
 2. [Set up rkdeveloptool](#setting-up-rkdeveloptool) on the laptop.
 3. Put the panel into Loader mode:
    - **Android starts and network ADB works:** run this. In a new terminal window, set `IP` to the panel's address first.
@@ -94,7 +98,7 @@ Restoring is experimental: nobody has yet proved a full recovery on a spare pane
      adb -s "$IP:5555" reboot loader     # software entry — no buttons
      ```
 
-   - **A TPA10 does not start, or network ADB does not work:** off its wall backplate, hold the **bottom-right physical button** while connecting **USB-C power only**. A weak USB port can start Maskrom mode with a blank screen instead. Do not rely on the recessed pin-hole.
+   - **A TPA10 does not start, or network ADB does not work:** take it off its wall backplate. Hold the **bottom-right physical button** while connecting **USB-C power only**, and do not press the recessed pin-hole. A weak USB port can start Maskrom mode with a blank screen instead.
    - **A WF1589T does not start, or network ADB does not work:** stop here. This guide cannot put it into Loader mode.
 
 4. With the panel connected to the laptop by USB, check the mode:
@@ -105,7 +109,9 @@ Restoring is experimental: nobody has yet proved a full recovery on a spare pane
 
    Stop unless it lists only this panel, in `Loader` mode. If it says `Maskrom`, do not run `db`, `wl`, `wlx`, `gpt`, `ul` or `ef`. Writing in that mode needs a loader file that has not been found and tested for these panels.
 
-5. Read your panel's [notes](#per-panel-notes). Check the partition name, and that the image is this panel's own backup of that partition. This example, run in the backup folder, restores `boot`:
+5. Read your panel's [notes](#per-panel-notes). Check the partition name, and that the image is this panel's own backup of that partition.
+
+   This example, run in the backup folder, restores `boot`:
 
    ```bash
    if rkdeveloptool wlx boot boot.img; then   # restore a partition by name
@@ -155,7 +161,7 @@ Restoring is experimental: nobody has yet proved a full recovery on a spare pane
 - Disconnect mains power before you connect USB.
 - Never erase `vendor_storage`, `security`, `trust` or `baseparameter`. `vendor_storage` holds the saved relay state.
 
-**Shelly Wall Display V2** (X2i, X1i, XL, Maverick and Dayna; Android 11)
+**Shelly Wall Display V2** (X2i, X1i, XL, U1 and D1; Android 11)
 
 - Shelly publishes no full recovery images, and five power cycles do not open recovery on the X2i.
 - Do not trust an X2i backup read over USB in Loader mode. Everything past the first 32 MiB comes back as filler, with no error.

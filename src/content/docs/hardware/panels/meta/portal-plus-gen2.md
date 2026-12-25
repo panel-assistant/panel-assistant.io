@@ -26,12 +26,14 @@ Follow the steps for the tested [Portal 10" (2nd gen)](/hardware/panels/meta/por
 1. Read [Before you buy](/hardware/panels/meta/portal-10-gen2/#before-you-buy). The Meta account must stay signed in, and by default ADB is lost on restart.
 2. [Enable ADB](/hardware/panels/meta/portal-10-gen2/#enabling-adb).
 3. [Install Panel Assistant](/hardware/panels/meta/portal-10-gen2/#installing-panel-assistant).
-4. Optional: turn on **Keep USB ADB on**, on the panel's **Configure** page under advanced **System** settings. It needs the Meta Portal family profile. After a restart it can turn USB debugging back on, but not network debugging.
+4. Optional, with the Meta Portal family profile: turn on **Keep USB ADB on**, on **Configure** under advanced **System** settings. After a restart it can turn USB debugging back on, but not network debugging.
 5. [Send in the device codename](https://github.com/panel-assistant/ha-integration/issues/new?template=owner_hardware_report.md) your Portal reports. We have not seen one from this model ourselves.
 
-The app [picks its profile](/hardware/panels/meta/#how-to-tell-which-model-you-have) by itself. If your Portal+ reports `cipher` or `omni`, it uses the Meta Portal family profile. Otherwise it uses the Generic profile. Community research reports `cipher` for this model.
+The app [picks its profile](/hardware/panels/meta/#how-to-tell-which-model-you-have) by itself. If your Portal+ reports `cipher` or `omni`, it uses the Meta Portal family profile. Otherwise it uses the Generic profile.
 
-If you get stuck, the 10" model's [factory reset](/hardware/panels/meta/portal-10-gen2/#recovery-factory-reset) is expected to work here too. It erases everything.
+Community research reports `cipher` for this model. Panel Assistant does not yet turn off Meta's app check on `cipher`, so app updates may be refused.
+
+As a last resort, the 10" model's [factory reset](/hardware/panels/meta/portal-10-gen2/#recovery-factory-reset) is expected to work here too. It erases everything, and setting up again needs Meta's sign-in.
 
 ## Hardware
 

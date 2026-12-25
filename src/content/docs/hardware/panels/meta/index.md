@@ -8,7 +8,7 @@ sidebar:
   order: 0
 ---
 
-If you are buying, look for the **Portal 10" (2nd gen)**, model **WD50JM**, the only Portal we have tested. You must keep a Meta account signed in. The debugging connection used for setup (ADB) does not survive a restart by default. Read [Before you buy](/hardware/panels/meta/portal-10-gen2/#before-you-buy) first.
+If you are buying, look for the **Portal 10" (2nd gen)**, model **WD50JM**, the only Portal we have tested. You must keep a Meta account signed in. Read [Before you buy](/hardware/panels/meta/portal-10-gen2/#before-you-buy) first: the debugging connection used for setup (ADB) does not survive a restart by default.
 
 ## Models and support
 
@@ -32,17 +32,21 @@ Portal profiles need version 1.0 or later of the panel app. The 1.1 profiles hav
 
 These steps worked on the 10" (2nd gen) and are unproven on other models. [Meta documents the ADB switch](https://developers.meta.com/horizon/documentation/android-apps/portal-setup/) for every model.
 
-In step 3, Panel Assistant tries to turn off Android's package verifier on Portals reporting `omni` or `aloha`. Android then skips Meta's signature check on apps and updates. **Remove from this panel** tries to restore the setting over network ADB, but removal can continue if that fails.
+In step 3, Panel Assistant tries to turn off Android's package verifier on Portals reporting `omni` or `aloha`. Android then skips Meta's signature check on apps and updates. On other codenames, such as `cipher` and `terry`, app updates may be refused.
 
-1. Sign in to Meta with Facebook during setup. WhatsApp did not work for us. Decline the firmware download if you can: Meta publishes no way back.
+**Remove from this panel** tries to restore the setting over network ADB, but removal can continue if that fails.
+
+1. Sign in to Meta with Facebook during setup, because WhatsApp did not work for us. Decline the firmware download if you can, because Meta publishes no way back.
 2. Open **Settings › Debug** and tap [**ADB Enabled**](/hardware/panels/meta/portal-10-gen2/#enabling-adb). If asked, enter the PIN you set for the Meta account during setup.
 3. Install the panel app from Home Assistant with the [USB installer](/install/install-over-usb/).
 
 ## How to tell which model you have
 
-Look for **WD50JM** on the label of the 10" (2nd gen). Sellers often list every generation as "Portal", but the 1st gen is a different, older platform. For any other model, compare the screen with [the table above](#models-and-support).
+Look for **WD50JM** on the label of the 10" (2nd gen). Sellers often list every generation as "Portal". The older Portal (1st gen) has the same screen size, but not the three-position privacy slider.
 
-Once installed, the panel app's [diagnostics](/manage/troubleshooting/) show which profile it chose. Owners report that both 1st gen models use the codename `aloha`, so the app also checks the hardware name.
+For any other model, compare the screen with [the table above](#models-and-support).
+
+Once installed, the panel app's [diagnostics](/manage/troubleshooting/) show which profile it chose. The codename is in brackets at the end of the `Device=` line. Owners report that both 1st gen models use the codename `aloha`, so the app also checks the hardware name.
 
 | What Android reports                              | Profile                                                         |
 | ------------------------------------------------- | --------------------------------------------------------------- |
@@ -63,7 +67,8 @@ If you own an untested model, [send in](https://github.com/panel-assistant/ha-in
 - **Remote view:** from version 1.1, you can see and tap the built-in dashboard from Home Assistant while it is showing. Other screens need root or Android 11, and the tested Portal has neither.
 - **Only Meta can update the WebView** on verified stock firmware. The tested Portal shipped with Chromium **131**, and Meta updated it to **138** in November 2026.
 - **Chromium 138 no longer receives Chromium security fixes.** We know of no dashboard failure caused by it. WebView versions on other models are unverified.
-- [Meta stopped selling Portals in 2022](https://mobilesyrup.com/2022/06/10/meta-is-discontinuing-all-consumer-versions-of-its-portal-smart-display/). Expect more of Meta's services, and possibly sign-in, to stop working. The panel app does not depend on those services. Only Meta controls the account, and the ADB switch depends on it.
+- [Meta stopped selling Portals in 2022](https://mobilesyrup.com/2022/06/10/meta-is-discontinuing-all-consumer-versions-of-its-portal-smart-display/). Expect more of Meta's services, and possibly sign-in, to stop working. The panel app does not depend on those services.
+- **Only Meta controls the account**, and the ADB switch depends on it. Setup after a factory reset does too.
 
 ## CVE-2026-43499 and community provisioning
 

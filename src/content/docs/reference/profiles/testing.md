@@ -57,11 +57,13 @@ Test a root or helper route only once everything above works. Check that the rou
 
 ### Stage 6: restart, upgrade and recovery
 
-1. Restart ha-paneld through profile activation. Reboot only if you are beside the panel and it is otherwise safe.
+1. Restart ha-paneld by switching to the previous profile and back. Reboot only if you are beside the panel and it is otherwise safe.
 2. Confirm that the selected revision returns, lost authority is reported, and the panel's local page survives a failed driver probe.
 3. Confirm that changed capabilities add new Home Assistant entities and remove old ones.
 
 ## What to record
+
+The diagnostics at `http://<panel-ip>:8888/diag` give the panel's identity, versions and capabilities.
 
 - panel manufacturer, model and exact Android product-version string;
 - profile ID, version, revision and content hash;
@@ -99,7 +101,7 @@ The panel never picks a local or community profile by match priority. On a stand
 
 ### The profile validates but a capability is unavailable
 
-Check the live probe result and authority state. The firmware may lack the node, Android security (SELinux) may deny the app, or a privileged route may be unavailable. Your model may lack the hardware.
+Check the **Capabilities** card on the [status page](/home-assistant/connect-a-panel/#open-the-status-page). The firmware may lack the node, Android security (SELinux) may deny the app, or a privileged route may be unavailable. Your model may lack the hardware.
 
 ### Activation returns pending and the page disconnects
 

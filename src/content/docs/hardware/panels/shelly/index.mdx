@@ -13,7 +13,7 @@ On an X2i, [turn on developer mode](/hardware/panels/shelly/wall-display-x2i/#un
 If they fail, ask Shelly for the procedure for your exact model and firmware.
 
 :::danger[Hold firmware at 2.8.5 or earlier]
-**Do not upgrade an X2i, XL, X1i, U1 or D1 to 2.8.6 or 2.8.7 yet.** Those versions make Shelly's launcher take the home screen back from Panel Assistant. You cannot undo the upgrade from Shelly's Settings menu, and these models refuse downgrades.
+**Do not upgrade an X2i, XL, X1i, U1 or D1 to 2.8.6 or later yet.** Versions 2.8.6 and 2.8.7 make Shelly's launcher take the home screen back from Panel Assistant. You cannot undo the upgrade from Shelly's Settings menu, and these models refuse downgrades.
 
 The launcher change does not affect the original or X2.
 :::
@@ -57,7 +57,7 @@ The panel app can switch relays (its switched outputs) itself only when the pane
 - **X2i:** from panel app 1.0.1, [measured on a real unit](/hardware/panels/shelly/wall-display-x2i/#relays).
 - **X2:** one relay from panel app 1.0.7. Reported by an owner, not measured by us.
 - **X1i and U1:** up to two relays from panel app 1.0.10, not yet confirmed on a real unit.
-- **XL:** one relay in Panel Assistant 1.1, not yet confirmed on a real unit.
+- **XL:** one relay from panel app 1.1, not yet confirmed on a real unit.
 
 Otherwise, use Home Assistant's Shelly integration. The relays need mains power through the power base.
 
@@ -79,7 +79,7 @@ Panel app 1.0.1 added settings made for the XL. Version 1.0.10 added them for th
 ### Choosing and installing a build
 
 1. Find your model's firmware track in [the table above](#product-family). `WallDisplay` and `WallDisplayV2` packages are incompatible, even when their version numbers match.
-2. Check the version against [Current firmware and compatibility](#current-firmware-and-compatibility). **Do not install 2.8.6 or 2.8.7 on a `WallDisplayV2` panel.**
+2. Check the version against [Current firmware and compatibility](#current-firmware-and-compatibility). **Do not install 2.8.6 or later on a `WallDisplayV2` panel.**
 3. Save a [Panel Assistant backup](/manage/updates-and-recovery/#make-a-backup) and a separate Shelly configuration backup. Neither is a full Android firmware image.
 4. Install the update in one of these ways:
    - **The version Shelly offers:** in the Shelly app, open the Wall Display and choose **Settings → Device Information → Firmware → Update**.
@@ -97,6 +97,8 @@ Shelly rolls updates out gradually, so a new version may not appear at once.
 - Shelly's launcher makes itself the home screen again whenever it runs or the home screen app changes. This does not affect the original or X2.
 - **Uninstall all updates** is gone.
 - The older `GET /settings` and `GET /status` addresses are gone on both tracks.
+
+If one of these models already has 2.8.6 or 2.8.7, there is no known way back. A factory reset does not return it to 2.8.5.
 
 One X2i, updated to 2.8.4 and then 2.8.5, returned to its dashboard each time. It kept its settings, home-screen role and Home Assistant connection. Touch, proximity and light checks were not completed on 2.8.4.
 

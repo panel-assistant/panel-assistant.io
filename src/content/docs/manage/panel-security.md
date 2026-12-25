@@ -3,7 +3,7 @@ title: Panel account and network security
 description: Choose the Home Assistant account your panel uses and plan its network access.
 ---
 
-To give a panel dashboards without access to Home Assistant settings, sign it in as a non-administrator user. Hiding a sidebar item does not restrict access to it.
+To give a panel dashboards without access to Home Assistant settings, sign it in as a non-administrator user. [Create that user first](https://www.home-assistant.io/docs/configuration/user-configuration/) if needed. Hiding a sidebar item does not restrict access to it.
 
 ## Change the panel's sign-in
 
@@ -13,7 +13,7 @@ To give a panel dashboards without access to Home Assistant settings, sign it in
 4. Sign in as the existing Home Assistant user the panel should use. Let the browser return to the panel.
 5. If **Settings → System → Repairs** shows **Confirm the Home Assistant user for &lt;panel&gt;**, choose **Review and confirm**. Submit only if it names the user you chose.
 
-If your browser cannot reach the panel, join the panel's network, or open **Configure** on the panel itself and sign in there.
+If your browser cannot reach the panel, join the panel's network. Or open **Configure** on the panel itself and sign in there.
 
 ## Which account a new panel uses
 

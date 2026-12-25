@@ -20,7 +20,7 @@ evidence: [documented]
 
 Nobody has confirmed installing Panel Assistant on this panel or switching its relays with it.
 
-Before you buy, [check for lookalikes](/hardware/panels/tuya/t6e/). `TPP01-Z` panels (RK3308) run Linux and cannot run Panel Assistant.
+Before you buy, [check for lookalikes](/hardware/panels/tuya/t6e/). `TPP01-Z` panels (RK3308) run Linux and cannot run Panel Assistant. Ignore that page's Android 8.1 check for the S6EPro-NZ and S6PE-NZ, which run Android 11.
 
 [Smatek lists the S6E](https://smatek.com/product/4-inch-smart-control-panel-s6e/) with:
 

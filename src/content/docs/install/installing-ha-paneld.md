@@ -53,7 +53,7 @@ A setting you change back stays that way until the next update. The accessibilit
 - **Meta Portal.**
   - Meta's screensaver is turned off.
   - Meta's control centre stops drawing its swipe-up bar over other apps.
-  - Android's package verifier is turned off so the app can update itself. The Portal then stops checking that new apps were signed by Meta before installing them.
+  - Panel Assistant tries to turn off Android's package verifier so the app can update itself. If that works, the Portal stops checking that new apps were signed by Meta before installing them.
 - **Shelly Wall Display.** Shelly's launcher stops drawing its corner overlay over other apps.
 
 Home Assistant also acts on its own:
@@ -63,7 +63,9 @@ Home Assistant also acts on its own:
 
 Before you undo setup, read [Before you remove ha-paneld](/manage/removal-risks/). Removal deletes the app and its settings. Some panels are left with no way back to Android Settings.
 
-Then choose **Remove from this panel** in Panel Assistant's options for the panel. It tries to put back the home screen, display and text size, and vendor settings it changed. Network debugging and the updated browser engine stay as they are.
+Then open the panel's **Configure** menu in Home Assistant and choose **Remove from this panel**. It tries to put back the home screen, display and text size, and vendor settings it changed.
+
+Removal does not turn off network debugging, and the updated browser engine stays.
 
 ### On your network and online
 

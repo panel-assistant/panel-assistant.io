@@ -19,7 +19,7 @@ The seven touches are three page changes, a return home and three taps on a ligh
 | Dashboard frame rate when idle          | 5 frames a second                  | 59 frames a second                  |
 | Entities the page tracked               | 4,118                              | 54                                  |
 
-Under Panel Assistant, the page tracked only the entities it showed. The web engine and dashboard renderer differed too, so the times compare whole setups, not the apps alone.
+Panel Assistant's [entity filter](/manage/performance/) was on, so the page tracked only the entities it showed. The web engine and dashboard renderer differed too, so the times compare whole setups, not the apps alone.
 
 The panels then swapped roles for the second film.
 
@@ -27,7 +27,7 @@ The panels then swapped roles for the second film.
 
 ## The first tap
 
-When a panel reacts slowly, you think you missed and tap again. Both taps then count, so the light comes on and goes straight off again. On Panel Assistant, the light showed on 0.3 s after one tap in all three takes. No second tap was needed.
+When a panel reacts slowly, you think you missed and tap again. Both taps then count, so the light comes on and goes straight off again. On Panel Assistant, the light showed on 0.3 s after one tap in all three takes.
 
 ![The double press: the same tap on the same light on both panels, with the human rule of tapping again after a second with no reaction](/screenshots/drag-race-double-press.gif)
 

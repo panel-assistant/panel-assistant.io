@@ -12,6 +12,9 @@ The profiles come from firmware analysis and are untested on hardware. The panel
 Both profiles need Panel Assistant 1.1.
 
 1. Compare your panel's device facts with **Must all match** below, ignoring capital letters. The **Check** button in step 3 does not test this.
+
+   The [community page](/reference/profiles/community/#trying-a-community-profile-safely) shows where to find the main ones. For `oem_product_name`, run `adb shell getprop ro.oem.product.name`.
+
 2. Download the file for your model from [`docs/profiles/unofficial/`](https://github.com/panel-assistant/android/tree/main/docs/profiles/unofficial).
 3. Follow the [community profile steps](/reference/profiles/community/#trying-a-community-profile-safely) to import it.
 4. Activate it only while you can see and touch the panel.
@@ -58,7 +61,7 @@ Safe on some models only:
 
 ## Known problems
 
-- **Old WebView:** [update the WebView](/hardware/guides/update-the-webview/). The app's built-in renderer uses it too.
+- **Old WebView:** [update the WebView](/hardware/guides/update-the-webview/). The app's built-in renderer uses it too. That guide has no confirmed build for these displays.
 - **Let's Encrypt certificates:** the system lacks `ISRG Root X2`. A reverse proxy should serve the default certificate chained to `ISRG Root X1`.
 - **Microphone too quiet for voice control on the 8 and 10:** edit `/system/etc/mixer_paths.xml`. Add `DEC1 Volume=108` and `DEC2 Volume=108` to `speaker-dmic-endfire-TERT_MI2S_TX`.
 - **No on-screen keyboard:** Lenovo's keyboard may fail to appear on the 10-inch `SD-X701B` with `OIMK`. Use another keyboard app or ADB Wi-Fi setup.

@@ -6,8 +6,8 @@ description: Match the size of a Home Assistant dashboard on a panel to your des
 If cards on your panel are too large, clipped or too small, change the density and text size.
 
 1. Open the same dashboard in a desktop browser.
-2. In the panel app, open **Install**, then **Display sizing**.
-3. Lower **Logical density (dpi)** until the layout matches. A higher density makes everything larger.
+2. In Home Assistant, choose the panel in the Panel Assistant sidebar. Open **Install**, then **Display sizing**.
+3. Change **Logical density (dpi)** until the layout matches. A higher density makes everything larger; a lower one makes it smaller.
 4. Adjust **Text size** until the text matches. This control changes the text in the dashboard; density changes the whole layout.
 
 Changes apply live and survive a reboot. **Reset** returns the density to Android's factory base and the text size to 1.0.
@@ -20,4 +20,4 @@ Display sizing normally needs the vendor's root access (`su`) or the [root helpe
 
 ## Recommended values
 
-Some supported models come with a recommended density, and most of those a text size. If a panel without `su` or the root helper reports these values during ADB setup, Panel Assistant tries to apply them. It tries to restore the previous values during removal.
+Some supported models come with a recommended density, and most of those a text size. Panel Assistant tries to apply them during ADB setup if a panel without `su` or the root helper reports them. It tries to restore the previous values when it [removes the app](/manage/removal-risks/).

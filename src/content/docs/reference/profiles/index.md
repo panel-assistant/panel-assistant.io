@@ -11,6 +11,8 @@ A profile is a YAML text file. It tells the panel app, ha-paneld, how to recogni
 - **Panel Assistant 1.1 with the 1.1 panel app:** [use the Profiles editor in Home Assistant](#panel-assistant-11).
 - **Panel app 1.0:** [use the panel's Profile page](#panel-app-10).
 
+To see your panel app version, open `http://<panel-ip>:8888/diag` and read the `ha-paneld` line.
+
 Read the [testing checklist](/reference/profiles/testing/) first. Someone must be at the panel for every hardware or package test.
 
 ## Panel Assistant 1.1
@@ -18,9 +20,12 @@ Read the [testing checklist](/reference/profiles/testing/) first. Someone must b
 1. In Home Assistant, open **All panels** → **Profiles**.
 2. Start your profile. Do not paste over the profile shown when the page opens; it may be in use.
    - **New:** select **New profile**, then replace the starter text with your YAML or an [example](#examples).
-   - **Changing an existing one:** open it, select **Edit a copy**, then change the copy.
+   - **Changing an existing one:** open it, select **Edit a copy**, then change the copy. Find the setting to change in the [format reference](/reference/profiles/format/#fields).
 3. Under **Check on**, choose the panel, then select **Check**. Review the validation and comparison; nothing changes yet.
-4. Saving a change to a shared profile can update every panel assigned to it, including offline ones when they reconnect. Select **Save profile** to store it in Home Assistant. A new or copied profile needs an assignment before a panel uses it.
+4. Saving a change to a shared profile can update every panel assigned to it, including offline ones when they reconnect.
+
+   Select **Save profile** to store it in Home Assistant. A new or copied profile needs an assignment before a panel uses it.
+
 5. With someone at the panel, use the **Try on** button that names it to test your new or copied profile.
 6. When the app returns, check the running revision and capabilities.
 
@@ -43,9 +48,9 @@ To go back, find the panel under **Your panels** and choose **Automatic**, or th
 1. On the 1.0 **Profile** page, select **Generate device draft**. It records the panel's fingerprint and marks unknown values.
 2. The draft opens read-only. Select **Copy draft to edit**.
 3. Add an ID with an author or organisation prefix, such as `org.example.wallpanel-x1`. Add the version, author, source, licence, maturity level, tested firmware range and known limitations.
-4. Match the exact vendor model or product version. Avoid chip names such as `px30`, `rk3326`, `rk3566` or `rk3576`, which unrelated panels may share. See [match rules](/reference/profiles/format/#match-rules).
+4. [Match](/reference/profiles/format/#match-rules) the exact vendor model or product version. Avoid chip names such as `px30`, `rk3326`, `rk3566` or `rk3576`, which unrelated panels may share.
 5. Leave unknown hardware absent or marked unknown. A filename, shop listing or kernel driver does not prove the hardware exists.
-6. Add one capability at a time, with evidence. The [test stages](/reference/profiles/testing/#staged-test-sequence) say what to check. Take each through steps 4 to 7 of [Panel app 1.0](#panel-app-10) before adding the next.
+6. Add one capability at a time, with evidence from the [test stages](/reference/profiles/testing/#staged-test-sequence). Take each through steps 4 to 7 of [Panel app 1.0](#panel-app-10) before adding the next.
 
 Before sharing a draft or report, remove panel names, addresses, Home Assistant details, credentials and dashboard content. See [privacy and redaction](/reference/profiles/sharing/#privacy-and-redaction).
 
@@ -97,6 +102,8 @@ Do not remove an active or last-known-good revision until another valid recovery
 
 1. Increase the profile version when hardware knowledge or behaviour changes.
 2. Compare the update with the active revision and read the compatibility report before saving. In Panel Assistant 1.1, saving a shared profile can update its assigned panels automatically.
-3. Repeat the relevant [testing stages](/reference/profiles/testing/#staged-test-sequence) after any change to matching, privileged drivers, paths, firmware variants, packages, recipes or update artifacts, however small.
+3. Repeat the relevant [testing stages](/reference/profiles/testing/#staged-test-sequence) after even a small change to any of these:
+   - matching, privileged drivers or paths;
+   - firmware variants, packages, recipes or update artifacts.
 
 ha-paneld checks installed profiles again after an app update. A profile cannot become active if it needs a newer app, an unavailable driver or an unsupported schema.

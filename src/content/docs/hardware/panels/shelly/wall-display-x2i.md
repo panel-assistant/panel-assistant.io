@@ -18,7 +18,9 @@ sidebar:
 ---
 
 :::danger[Hold firmware at 2.8.5 or earlier]
-**Do not upgrade your X2i to firmware 2.8.6 or later yet.** Versions 2.8.6 and 2.8.7 make Shelly's launcher, its own home screen app, replace Panel Assistant as the home screen. You cannot roll them back from Settings. See the [firmware advisory](/hardware/panels/shelly/#current-firmware-and-compatibility).
+**Do not upgrade your X2i to firmware 2.8.6 or later yet.** Versions 2.8.6 and 2.8.7 make Shelly's launcher, its own home screen app, replace Panel Assistant as the home screen. You cannot roll them back from Settings, and the X2i refuses downgrades.
+
+See the [firmware advisory](/hardware/panels/shelly/#current-firmware-and-compatibility).
 :::
 
 ## Install Panel Assistant
@@ -32,7 +34,9 @@ sidebar:
 
 If the installer cannot find the panel, [try another cable](/hardware/panels/shelly/#connecting-a-panel-to-a-computer).
 
-From version 1.0, Panel Assistant sets the display and text size. It also switches off the small Shelly control that sits over every app. To open Shelly's own app, show the navigation bar with its launcher set to **Auto**. Then open **Launcher** and select Shelly's app if it is listed.
+From version 1.0, Panel Assistant sets the display and text size. It also switches off the small Shelly control that sits over every app.
+
+To open Shelly's own app, show the navigation bar and leave **Launcher app** on **Configure** on its automatic choice. Then open **Launcher** and select Shelly's app if it is listed.
 
 ## Unlocking developer mode
 

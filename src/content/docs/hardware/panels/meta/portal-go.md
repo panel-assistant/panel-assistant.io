@@ -21,15 +21,15 @@ sidebar:
 
 Two things may differ on the Portal Go:
 
-- **App updates may be refused.** Panel Assistant does not yet turn off Meta's app check, screensaver or swipe-up bar on a Portal that reports the codename `terry`. Community research reports that codename for this model.
-- **The factory reset may not work.** It starts by unplugging the power, and this model has a battery.
+- **App updates may be refused.** Panel Assistant does not yet turn off Meta's app check, screensaver or swipe-up bar on codename `terry`. Community research reports that codename for this model.
+- **The factory reset may not work.** It starts by unplugging the power, and this model has a battery. A reset erases everything, and setting up again needs Meta's sign-in.
 
 ## Setup
 
 1. Read [Before you buy](/hardware/panels/meta/portal-10-gen2/#before-you-buy). The Meta account must stay signed in, or you may be unable to turn ADB back on.
-2. [Turn on ADB](/hardware/panels/meta/portal-10-gen2/#enabling-adb), which lets your computer install the app. You need a computer and a USB-C data cable. The USB-C port is behind a rubber cover.
+2. [Turn on ADB](/hardware/panels/meta/portal-10-gen2/#enabling-adb), which lets your computer install the app over a USB-C data cable. The USB-C port is behind a rubber cover.
 3. [Install Panel Assistant](/hardware/panels/meta/portal-10-gen2/#installing-panel-assistant).
-4. Optional: turn on **Keep USB ADB on**, under advanced **System** settings on the panel's **Configure** page. It can turn ADB over USB back on after a restart. ADB over your network is still lost.
+4. Optional: turn on **Keep USB ADB on**, under advanced **System** settings on the panel's **Configure** page. After a restart it can turn USB debugging back on, but not network debugging.
 
 See also [what works](/hardware/panels/meta/portal-10-gen2/#what-works), [current limitations](/hardware/panels/meta/portal-10-gen2/#current-limitations), [updates](/hardware/panels/meta/portal-10-gen2/#updates), [privacy](/hardware/panels/meta/portal-10-gen2/#privacy) and the [factory reset](/hardware/panels/meta/portal-10-gen2/#recovery-factory-reset).
 
@@ -40,7 +40,7 @@ None of this has been checked on a Portal Go.
 - **Camera and voice assistant:** both start switched off. You can turn them on in **Configure** if Android reports a camera and a microphone.
 - **Battery:** Home Assistant should get battery level, status, temperature and health sensors, and an **External power connected** binary sensor. This needs Panel Assistant 1.1 and a panel that reports `terry`.
 
-If you own one, please [send in the codename it reports](https://github.com/panel-assistant/ha-integration/issues/new?template=owner_hardware_report.md).
+If you own one, please [send in](https://github.com/panel-assistant/ha-integration/issues/new?template=owner_hardware_report.md) the [codename it reports](/hardware/panels/meta/#how-to-tell-which-model-you-have).
 
 ## Hardware
 

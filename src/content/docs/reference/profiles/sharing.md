@@ -47,7 +47,7 @@ The [community profile steps](/reference/profiles/community/#trying-a-community-
 **In Panel Assistant 1.1, with the 1.1 panel app:**
 
 1. Open **All panels** → **Profiles**, choose the target under **Check on**, then select **Check**.
-2. For a first test, use an independent profile. Saving an update to a shared profile can update its assigned panels automatically, including offline panels when they reconnect.
+2. For a first test, use **New profile** or **Edit a copy**. Saving an update to a shared profile can update its assigned panels automatically, including offline panels when they reconnect.
 3. Select **Save profile**, then assign the profile to that one panel.
 
 ## Metadata to fill in
@@ -88,7 +88,7 @@ A bundled profile ships with ha-paneld and cannot be edited in the installed app
 - public firmware download or archive information where legally redistributable, but no firmware blobs;
 - release notes stating setup impact and any action for existing installations.
 
-A profile may stay at community or experimental maturity until physical evidence exists.
+A profile may stay at `draft` or `experimental` maturity until physical evidence exists.
 
 ## Maintain a shared profile
 

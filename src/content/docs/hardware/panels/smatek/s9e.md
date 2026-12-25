@@ -58,7 +58,7 @@ The relays switch **mains loads**. Test them on your own S9E before relying on t
 | Button LEDs                   | `light.<panel>_button_led_1` to `_button_led_4`, on or off                          |
 | Proximity                     | `binary_sensor.<panel>_proximity` and `sensor.<panel>_proximity_level`              |
 | Light                         | `sensor.<panel>_illuminance`                                                        |
-| Room temperature and humidity | Read by the root helper                                                             |
+| Room temperature and humidity | `sensor.<panel>_room_temperature` and `_room_humidity`, read by the root helper     |
 | Screen off                    | Backlight off, Android stays on                                                     |
 
 - Everything here except the light sensor uses root access.
@@ -91,7 +91,7 @@ Smatek S9, S9E-NZ (without the Zigbee gateway), S9PE and S9PE-NZ (PoE). Android 
 
 ## Firmware versions
 
-No vendor firmware release notes were found for these two versions.
+No vendor firmware release notes were found for these two versions. To see yours, run `adb shell getprop ro.product.version`.
 
 | Image                              | `ro.product.version` | Build                        | Relay class           |
 | ---------------------------------- | -------------------- | ---------------------------- | --------------------- |

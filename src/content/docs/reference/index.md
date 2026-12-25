@@ -15,7 +15,7 @@ You do not need these pages to install Panel Assistant.
 
 ## Device profiles
 
-- [Community panel profiles](/reference/profiles/community/): drafts you import by hand, mostly for panels without a built-in profile.
+- [Community panel profiles](/reference/profiles/community/): drafts you import by hand, mostly for panels without a built-in profile. First check the [supported panels](/install/supported-panels/).
   - [Echo Show 5 Gen 2 (LineageOS)](/reference/profiles/community/echo-show-5-gen2/)
   - [JBL Link View (opal)](/reference/profiles/community/jbl-link-view/)
   - [Lenovo Smart Clock 2 (CD-24502F)](/reference/profiles/community/lenovo-smart-clock-2/)

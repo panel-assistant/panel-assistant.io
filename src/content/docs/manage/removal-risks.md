@@ -14,7 +14,7 @@ On some panels, removal leaves no way back to Android Settings or network debugg
 
 1. Read the section for your panel: [Sonoff NSPanel Pro](#sonoff-nspanel-pro), [Shelly Wall Display](#shelly-wall-display), [Tuya TPA10](#tuya-tpa10) or [other panels](#other-panels).
 2. [Download a backup](/manage/install-safety/#backed-up-before-app-updates). Uninstalling deletes ha-paneld’s settings from the panel.
-3. In Home Assistant, open the panel’s **Configure** menu and choose **Remove from this panel**. In 0.9 it is **Remove ha-paneld from this panel**.
+3. In Home Assistant, open **Settings → Devices & services → Panel Assistant** and select **Configure** for the panel. Choose **Remove from this panel** (**Remove ha-paneld from this panel** in 0.9).
 4. Read the warning, then submit the form.
 
 Successful removal deletes the panel from Home Assistant. To remove Panel Assistant as well, see [Removing the integration](#removing-the-integration).
@@ -50,7 +50,7 @@ The eWeLink home screen has no way into Android Settings. What to do depends on 
 
 There is no app store and no way into Android Settings from the panel.
 
-- **Linked to an eWeLink account:** update the panel in eWeLink to 4.0.0 or later, then follow the steps above before you remove ha-paneld. If you removed it without updating, use the eWeLink phone app to turn debugging back on. Tap _Device ID_ in the panel’s device settings until _Developer mode_ appears, then turn on ADB there.
+- **Linked to eWeLink:** before removal, update the panel in eWeLink to 4.0.0 or later, then follow the steps above. If you removed ha-paneld without updating, use the eWeLink phone app to turn debugging back on. Tap _Device ID_ in the panel’s device settings until _Developer mode_ appears, then turn on ADB there.
 - **Not linked, or _Developer mode_ never appears:** the remaining route is a recovery boot with a computer connected by USB. **This erases the panel’s apps and settings.** It also puts back the recovery partition’s firmware, often an older version.
 
 Linking a panel to an account later may not work. For recovery steps, see [Gaining adb and root access](/hardware/panels/sonoff/#gaining-adb-and-root-access).
@@ -95,7 +95,7 @@ While ha-paneld is installed, it can open Android Settings even if the vendor’
 
 If the vendor’s home screen opens, set **Launcher app** on **Configure** back to its automatic choice.
 
-If the dashboard comes back by itself, turn off **Lock Android to dashboard** (**Kiosk lock** before 0.9.6) in the advanced settings on **Configure**.
+If the dashboard comes back by itself, open the advanced settings on **Configure**. Turn off **Lock Android to dashboard** (**Kiosk lock** before 0.9.6).
 
 On a Shelly Wall Display this needs ha-paneld 0.9.9 or later. It is checked only on an X2i.
 
@@ -118,7 +118,9 @@ If removal stops partway through, follow the error’s instructions before tryin
 2. Follow [Add a panel](/install/installing-ha-paneld/).
 3. [Restore your settings](/manage/install-safety/#backed-up-before-app-updates) from the backup you downloaded.
 
-Panel Assistant 1.1 keeps its backups of a removed panel for 30 days. After you add the panel again, an administrator can restore one from **All panels**, **Backups**, **Restore from another panel** in the Panel Assistant sidebar. Panel Assistant 1.0 deletes its backups on removal.
+Panel Assistant 1.0 deletes its backups on removal. Panel Assistant 1.1 keeps its backups of a removed panel for 30 days.
+
+In 1.1, an administrator can restore one after you add the panel again. In the Panel Assistant sidebar, open **All panels**, **Backups**, **Restore from another panel**.
 
 ## Removing the integration
 
