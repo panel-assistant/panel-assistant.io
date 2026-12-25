@@ -1,5 +1,5 @@
 ---
-title: Find a good panel
+title: Which panel to buy
 description: What to check before you buy a wall panel, and which panels run Panel Assistant on their own firmware.
 ---
 
@@ -7,7 +7,7 @@ description: What to check before you buy a wall panel, and which panels run Pan
 
 ## Check before you buy
 
-1. **Look it up on [Choose a panel](/install/supported-panels/)** under any of its names. Read which firmware its hardware page was checked on; a later update can change what the panel allows. Panels under **Requires owner-prepared Android** will not install on their stock firmware.
+1. **Look it up on [Is my panel supported?](/install/supported-panels/)** under any of its names. Read which firmware its hardware page was checked on; a later update can change what the panel allows. Panels under **Requires owner-prepared Android** will not install on their stock firmware.
 2. **Check the listing says Android 8.0 or newer, on ARM.**
 3. **If the panel is not listed, ask the seller about debugging.** Ask whether USB or network debugging (ADB) can be turned on with the firmware it ships with. Seeing Developer options in Settings is not enough.
 4. **Check the wall box.** Sizes differ, such as 86 mm and 120 mm. Check the panel's back fits yours.
