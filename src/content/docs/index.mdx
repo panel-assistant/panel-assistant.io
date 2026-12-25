@@ -29,52 +29,28 @@ import Split from '../../components/home/Split.astro';
 import Spotlight from '../../components/home/Spotlight.astro';
 import Tiles from '../../components/home/Tiles.astro';
 
-<Split title="Capable hardware, let down by its software">
-
-Android wall panels are genuinely good hardware wrapped in genuinely bad software. The dashboard lags, taps vanish, the vendor's own app elbows its way onto the screen, and every vendor demands a different app and a different ritual to set it up. Most people simply endure it, because a panel with no buttons and no dependable reset is an expensive thing to break.
-
-Panel Assistant is the free and open-source cure. It does one job: run your Home Assistant dashboards on the wall, quickly and without fuss. Every panel you own is set up and managed the same way, from Home Assistant, with nothing to nurse, tune or tweak by hand.
-
-</Split>
-
 <Split title="Everything happens in Home Assistant">
 
-Getting an Android panel going usually means developer tools on your laptop, a terminal window and a page of commands copied from a forum. Panel Assistant needs none of it. You install, update and repair every panel from Home Assistant, in the browser you already use for it.
+[Follow four steps](/start/getting-started/) from a bare panel to your dashboard.
 
-**Install, update and repair, all in one place.** Add a panel from Settings, the way you add any other device. Install each update from the panel's update entity. When something needs your attention, Home Assistant raises a Repair that names the panel and tells you what to do.
+**Prepare the panel.** The [hardware page for your model](/hardware/) shows how to switch on debugging and what else to prepare. These preparations can require a computer.
 
-**Install from your browser.** A USB install runs from Home Assistant in Chrome or Edge, and a network install uses the panel's address. The [hardware page for your model](/hardware/) shows how to switch on debugging and what else you need to prepare. Some [Sonoff NSPanel Pro](/hardware/panels/sonoff/#gaining-adb-and-root-access) firmware hides the debugging switch. On the tested `2.6.8-beta.33` firmware for the [Tuya TPA10](/hardware/panels/tuya/tpa10/#webview-update-this-first), the stock WebView is too old for a current Home Assistant dashboard and needs a manual update. These preparations can require a computer.
+Some [Sonoff NSPanel Pro](/hardware/panels/sonoff/#gaining-adb-and-root-access) firmware hides the debugging switch. On the tested `2.6.8-beta.33` firmware for the [Tuya TPA10](/hardware/panels/tuya/tpa10/#webview-update-this-first), the stock WebView needs a manual update. It is too old for a current Home Assistant dashboard.
 
-**Checks before installing and updating.** Panel Assistant checks for an existing app before installing. Before updating, it tries to back up the panel's settings, then checks whether the panel returns on the selected version.
+**Install from your browser.** A USB install runs from Home Assistant in Chrome or Edge. A network install uses the panel's address.
+
+**Update and repair.** Install each update from the panel's update entity. When something needs attention, a Home Assistant Repair tells you what to do.
+
+Before updating, Panel Assistant tries to back up the panel's settings. Afterwards, it checks whether the panel returns on the selected version.
 
 </Split>
 
 <Features
   items={[
     {
-      icon: 'gauge',
-      title: 'Performance you can feel',
-      text: 'Your existing dashboards, fed only the data they actually use, so the panel answers the moment you touch it.',
-    },
-    {
-      icon: 'screen',
-      title: 'Set up from Home Assistant',
-      text: 'Add a panel the way you add any other device: from Settings, in your browser, without a command line in sight.',
-    },
-    {
-      icon: 'shield',
-      title: 'Safe to install',
-      text: 'Can adopt an app already running on a network panel, and checks the installed build before a USB install.',
-    },
-    {
       icon: 'chip',
       title: "The panel's hardware, in Home Assistant",
       text: 'Screen, LEDs, buttons, relays, light and proximity sensors appear as entities automatically, driven directly with no vendor libraries in the way.',
-    },
-    {
-      icon: 'wave',
-      title: 'Panel and house, working together',
-      text: 'Can dim with the room and wake at a wave of your hand. Where the panel lacks a sensor, Home Assistant drives the screen instead.',
     },
     {
       icon: 'grid',
@@ -100,35 +76,23 @@ Getting an Android panel going usually means developer tools on your laptop, a t
   caption="less Home Assistant state traffic reaching the panel, measured in real homes"
 >
 
-A dashboard on a wall panel normally receives every state change in the house, whether it shows that entity or not. On a large installation a low-powered panel spends its time decoding thousands of entities it never displays, and that is usually why it lags.
+A wall panel's dashboard normally receives every state change in the house. On a large installation, that is usually why a low-powered panel lags.
 
-Panel Assistant's entity filter learns which entities your dashboard really depends on, by reading its configuration and by watching the dashboard while it runs, then asks Home Assistant to send only those. Home Assistant does the filtering before anything is sent, so the rest never reaches the panel.
-
-It is the difference between a panel that lags and one that answers the moment you touch it. [See how it works and how to turn it on](/manage/performance/).
+Panel Assistant's entity filter learns which entities your dashboard uses. Home Assistant then sends only those. [Turn it on](/manage/performance/).
 
 <Figure
   slot="picture"
   name="filter"
   alt="Of the 4,118 entities changing state in one home, Panel Assistant lets through the 54 that this panel's dashboard uses."
 >
-  Measured on two Sonoff NSPanel Pro 86 panels. In the Companion app, on the panel's own web engine
-  and fed everything, a dashboard page draws 5 frames a second. In Panel Assistant, on a newer web
-  engine and fed only what it uses, it draws 59.
+  Measured with the same dashboard page on two Sonoff NSPanel Pro 86 panels. The Companion app, on the panel's own web engine and fed everything, draws 5 frames a second. Panel Assistant, on a newer web engine and fed only what it uses, draws 59.
 </Figure>
 
 </Spotlight>
 
-<Split title="Getting a panel up, whatever shape its firmware is in">
-
-Most panels arrive from an overseas marketplace with a thin manual and no promise that anything beyond the vendor's own app will ever run on them. You discover whether it works only after the money and the evenings are spent. Check the [panel guide](/install/supported-panels/) before buying to see which models have a tested installation route and what their firmware requires.
-
-The hard part of any panel is the first hour. Panel Assistant does that hour for you, from inside Home Assistant. If the panel is already on your network, give the integration its address and it does the rest. If it is still in the box, plug it into your laptop with a USB cable and install straight from your browser, before it ever goes on the wall. If the panel asks you to authorise debugging, accept the prompt on its screen, then watch the installation through.
-
-</Split>
-
 <Split title="Panel not on the list? Describe it, and it is">
 
-Hardware support in Panel Assistant is data, not code. Every model is described by a profile: how to recognise the panel, what hardware it carries, and which routes are safe for driving its screen, LEDs, relays and sensors. Profiles are plain text, edited and validated in your browser, with no development tools and no rebuild. A panel the project has never seen still gets the essentials from the conservative Generic profile, and you can teach it the rest and share the result.
+A panel without its own profile still gets the essentials from the Generic profile. A [profile](/reference/profiles/) is plain text that describes the panel's hardware. You can write and share one.
 
 <Figure
   slot="figure"
@@ -140,7 +104,7 @@ Hardware support in Panel Assistant is data, not code. Every model is described 
 
 <Split title="Performance you can measure">
 
-Cheap panels are slow for reasons, and Panel Assistant shows you the reasons. The panel's status page measures tap latency, time to interactive, main-thread blocking, unexpected reloads and state updates per second, and shows the three entities with the largest state payload totals over the past hour, alongside CPU, memory and temperature. A likely-cause row weighs the tap, state-update, main-thread, reload and processor figures, along with the network path to Home Assistant, and names what is holding the panel back when one cause stands out.
+The panel's status page shows how quickly it answers a tap, and its processor load, memory and temperature. [Measure your panel](/manage/performance/#find-what-is-still-slow).
 
 <Figure
   slot="figure"
@@ -148,28 +112,32 @@ Cheap panels are slow for reasons, and Panel Assistant shows you the reasons. Th
   film
   alt="Two panels of one model given the same seven touches at the same moment, each with a clock that stops when its screen has answered: the Home Assistant Companion app finishes in 14.3 seconds, Panel Assistant in 6.1."
 >
-  Seven touches on two Sonoff NSPanel Pro 86 at the same moment: 14.3 seconds on the Home Assistant
-  Companion app, 6.1 seconds on Panel Assistant. [How the drag race was
-  measured](/manage/drag-race/).
+  Seven touches on two Sonoff NSPanel Pro 86 at the same moment: 14.3 seconds on the Home Assistant Companion app, 6.1 seconds on Panel Assistant. [How it was measured](/manage/drag-race/).
 </Figure>
 
 </Split>
 
 <Split title="Fit it, forget it">
 
-A wall panel should behave like a light switch: always there, never needing you. Once you turn them on, [adaptive brightness](/manage/adaptive-brightness/) learns the normal light in the room and dims the screen with it, and [wake on wave](/manage/adaptive-proximity/) wakes the screen with a hand gesture on a panel with a usable proximity sensor. Panel Assistant also releases memory overnight while the screen is off, and reopens the last good dashboard by itself after a restart.
+Turn on [adaptive brightness](/manage/adaptive-brightness/) and the panel learns the room's normal light and dims the screen with it. With a usable proximity sensor, you can also turn on [wake on wave](/manage/adaptive-proximity/).
+
+After a restart, Panel Assistant reopens the last good dashboard.
 
 </Split>
 
 <Split title="Talk to it">
 
-A panel with a microphone can act as a voice assistant for Home Assistant Assist on the device it already has, with no separate device to add. Turn it on from the panel's Configure page. It listens for Okay Nabu, Hey Jarvis, Hey Mycroft or Alexa on the panel itself, sends your command to Home Assistant only after it hears one, and speaks the answer through the panel's speaker. Each wake word can use its own Assist pipeline, you can train a wake word of your own, and any Home Assistant text-to-speech voice can make announcements through the speaker. [Set up the voice assistant](/manage/voice-assistant/).
+A panel with a microphone can act as a voice assistant for Home Assistant Assist.
+
+It listens on the panel itself for Okay Nabu, Hey Jarvis, Hey Mycroft or Alexa. It sends your command to Home Assistant only after it hears one. [Set up the voice assistant](/manage/voice-assistant/).
 
 </Split>
 
 <Split title="Vendor software, tamed">
 
-Panel Assistant takes over the home screen and gives a button-less panel an on-screen way to get around. On a panel with root or the root helper, it can also stop a vendor's control widget from drawing over your dashboard [once you choose that app](/manage/vendor-packages/), while refusing by design to touch anything the panel needs to stay alive.
+Panel Assistant takes over the home screen and gives a button-less panel on-screen navigation.
+
+With root or the root helper, it can also stop a vendor's control widget from drawing over your dashboard. [Choose the app to stop](/manage/vendor-packages/).
 
 </Split>
 
@@ -195,18 +163,13 @@ Panel Assistant takes over the home screen and gives a button-less panel an on-s
   ]}
 >
 
-The Sonoff NSPanel Pro 86P and 120P, Tuya TPA10, Electron WF1589T and Shelly Wall Display X2i have full hardware support today, owners run Panel Assistant on six more models, and the rest of the Shelly Wall Display family is documented. Getting every Android wall panel worth mounting onto that list takes real hardware in real houses, which is where you come in.
+Full hardware support today: Sonoff NSPanel Pro 86P and 120P, Tuya TPA10, Electron WF1589T and Shelly Wall Display X2i. Owners run it on six more models, and the rest of the Shelly Wall Display family is documented.
 
 </Tiles>
 
 <Tiles
   title="Go deeper"
   links={[
-    {
-      title: 'Getting started',
-      href: '/start/getting-started/',
-      text: 'Four steps from a bare panel to your dashboard on the wall.',
-    },
     {
       title: 'How it works',
       href: '/start/what-it-is/',
@@ -218,16 +181,6 @@ The Sonoff NSPanel Pro 86P and 120P, Tuya TPA10, Electron WF1589T and Shelly Wal
       text: 'Every documented panel, its firmware and its quirks.',
     },
     {
-      title: 'Install the integration',
-      href: '/home-assistant/custom-integration/',
-      text: 'Add Panel Assistant from the Marketplace.',
-    },
-    {
-      title: 'Install over USB',
-      href: '/install/install-over-usb/',
-      text: 'A new panel, a cable, and your browser.',
-    },
-    {
       title: 'Troubleshooting',
       href: '/manage/troubleshooting/',
       text: 'What usually goes wrong, and where to look first.',
@@ -237,15 +190,10 @@ The Sonoff NSPanel Pro 86P and 120P, Tuya TPA10, Electron WF1589T and Shelly Wal
 
 <Split title="Free, open, and yours">
 
-Everything here is free and open-source software under permissive licences, with no account, no cloud service and no subscription. It is built by a Home Assistant user who wanted wall panels to work the way the hardware always promised, and it is shared so that yours can too.
-
-It is meant to belong to the community that uses and improves it. Contributions are merged under their authors' names and credited to them.
+Everything here is free and open-source software under permissive licences. There is no account, cloud service or subscription.
 
 </Split>
 
 <div class="not-content pa-legal">
-  The icon includes the Home Assistant mark, which remains the property of the Home Assistant
-  project and is not covered by this project's licence. Panel Assistant is an independent project
-  and is not affiliated with or endorsed by Home Assistant or the Open Home Foundation. All product
-  names, trademarks and registered trademarks are the property of their respective owners.
+  The icon's Home Assistant mark remains the Home Assistant project's property and is not covered by this project's licence. Panel Assistant is independent, and not affiliated with or endorsed by Home Assistant or the Open Home Foundation. All product names, trademarks and registered trademarks are the property of their respective owners.
 </div>
