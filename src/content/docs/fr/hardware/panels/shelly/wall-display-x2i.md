@@ -91,7 +91,7 @@ L’[installateur dans le navigateur](/fr/install/install-over-usb/) a terminé 
 
 Deux détails sont à connaître avant de commencer :
 
-- **La connexion au Wi-Fi se fait sur le panneau pendant l’installation.** Un panneau neuf n’a pas encore de réseau. Une fois l’application installée, l’installateur USB ouvre les paramètres Wi-Fi sur le X2i via le câble, attend pendant que vous l’y connectez, puis passe directement à la configuration dans le même onglet du navigateur. Si vous ignorez cette étape, vous pouvez rejoindre le Wi-Fi plus tard depuis **Paramètres réseau** sur l’écran du panneau.
+- **Il ne configure pas le Wi-Fi.** Un panneau neuf n’a pas de réseau, et la configuration se poursuit sur l’écran du panneau, qui en a besoin. Connectez-le au Wi-Fi dans les paramètres avant ou après l’installation.
 - **La configuration essaie de faire de Panel Assistant l’application d’accueil et vérifie le résultat.** Suivez les éventuelles instructions restantes du sélecteur. Cela fonctionne sans root et conserve ensuite l’accueil de manière fiable. Le mécanisme de retour à l’accueil de Shelly ne le reprend pas.
 
 <a id="screen-off-and-waking"></a>

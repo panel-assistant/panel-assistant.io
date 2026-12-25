@@ -54,7 +54,6 @@ Denumirile localizate ale opțiunilor Panel Assistant de mai jos se referă la v
 - [Actualizare blocată până la autorizarea ADB](#installer-failure-adb-authorization)
 - [Autorizare ADB pentru actualizare](#adb-update-authorization)
 - [Certificatul Home Assistant](#home-assistant-certificate)
-- [Spațiu de stocare redus pe panou](#panel-storage-low)
 - [Altă instanță Home Assistant](#another-home-assistant)
 
 <a id="remove-panel-assistant-from-panel"></a>
@@ -464,16 +463,6 @@ panel_assistant:
 ```
 
 Panel Assistant folosește portul TCP 8124 la adresa privată detectată a Home Assistant. Home Assistant își păstrează portul HTTP actual, iar clienții existenți și panourile configurate își păstrează adresele URL. Un panou nou compatibil poate primi adresa HTTPS și certificatul în timpul configurării. Finalizează autentificarea pe panou ca acesta să poată folosi certificatul primit.
-
-<a id="panel-storage-low"></a>
-
-## Spațiu de stocare redus pe panou
-
-**Ce înseamnă:** Panoul funcționează în continuare, dar este posibil să nu aibă loc pentru următoarea actualizare a aplicației. Începând cu versiunea 1.1.0-rc2, Panel Assistant trimite actualizarea doar dacă panoul are suficient spațiu. Actualizările automate așteaptă până când există suficient spațiu.
-
-**De ce apare:** Instalarea necesită spațiu pentru mai multe copii ale aplicației simultan. Android rezervă și el o parte din spațiu. Pe Android 11, versiunile anterioare puteau lăsa o copie veche după fiecare actualizare până la repornirea panoului. Versiunea 1.1.0-rc2 previne acest lucru, dar instalarea ei poate lăsa o ultimă copie.
-
-**Cum rezolvi:** Repornește panoul și deblochează-l dacă ți se cere. Dacă remedierea apare și după zece minute, elimină aplicațiile nefolosite din setările Android ale panoului. Păstrează Panel Assistant și datele sale. Ștergerea datelor aplicației elimină setările și asocierea. Remedierea dispare automat când există suficient spațiu.
 
 <a id="another-home-assistant"></a>
 

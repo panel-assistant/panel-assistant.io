@@ -52,7 +52,6 @@ Valitse korjausilmoituksen **Yritä uudelleen** (**Try again**) vasta, kun olet 
 - [Asennus epäonnistui, ADB-valtuutus](#installer-failure-adb-authorization)
 - [Päivityksen ADB-valtuutus](#adb-update-authorization)
 - [Home Assistantin varmenne](#home-assistant-certificate)
-- [Paneelissa on vähän tallennustilaa](#panel-storage-low)
 - [Toinen Home Assistant](#another-home-assistant)
 
 <a id="remove-panel-assistant-from-panel"></a>
@@ -462,16 +461,6 @@ panel_assistant:
 ```
 
 Panel Assistant käyttää TCP-porttia 8124 Home Assistantin yksityisessä osoitteessa, jonka Panel Assistant tunnistaa. Home Assistant säilyttää nykyisen HTTP-porttinsa, ja nykyiset asiakasohjelmat ja määritetyt paneelit säilyttävät URL-osoitteensa. Yhteensopiva uusi paneeli voi saada HTTPS-osoitteen ja varmenteen käyttöönotossa. Viimeistele kirjautuminen paneelissa, jotta se voi käyttää toimitettua varmennetta.
-
-<a id="panel-storage-low"></a>
-
-## Paneelissa on vähän tallennustilaa
-
-**Mitä tämä tarkoittaa?** Paneeli toimii edelleen, mutta seuraavalle sovelluspäivitykselle ei ehkä ole riittävästi tilaa. Versiosta 1.1.0-rc2 alkaen Panel Assistant lähettää päivityksen vain, jos se mahtuu paneeliin. Automaattiset päivitykset odottavat, kunnes tilaa on tarpeeksi.
-
-**Miksi näin käy?** Asennus vaatii tilaa usealle sovelluksen kopiolle yhtä aikaa. Android varaa myös osan tilasta itselleen. Android 11:ssä vanhemmat versiot saattoivat jättää jokaisen päivityksen jälkeen vanhan kopion paneelin seuraavaan uudelleenkäynnistykseen asti. Versio 1.1.0-rc2 estää tämän, mutta sen asennuksesta voi jäädä vielä yksi kopio.
-
-**Miten korjaan ongelman?** Käynnistä paneeli uudelleen ja avaa lukitus pyydettäessä. Jos korjausilmoitus näkyy vielä kymmenen minuutin kuluttua, poista käyttämättömät sovellukset paneelin Android-asetuksista. Säilytä Panel Assistant ja sen tiedot. Sovellustietojen tyhjentäminen poistaa asetukset ja pariliitoksen. Korjausilmoitus poistuu itsestään, kun tilaa on tarpeeksi.
 
 <a id="another-home-assistant"></a>
 

@@ -54,7 +54,6 @@ A Panel Assistant alább megadott magyar feliratai az 1.1-es előzetes verzióba
 - [Telepítési hiba – ADB-jóváhagyás](#installer-failure-adb-authorization)
 - [ADB-jóváhagyás a frissítéshez](#adb-update-authorization)
 - [A Home Assistant tanúsítványa](#home-assistant-certificate)
-- [Kevés a szabad tárhely a panelen](#panel-storage-low)
 - [Másik Home Assistant](#another-home-assistant)
 
 <a id="remove-panel-assistant-from-panel"></a>
@@ -464,16 +463,6 @@ panel_assistant:
 ```
 
 A Panel Assistant a Home Assistant észlelt privát címén a 8124-es TCP-portot használja. A Home Assistant jelenlegi HTTP-portja, valamint a meglévő kliensek és a már konfigurált panelek URL-je változatlan marad. Egy kompatibilis új panel beállításkor megkaphatja a HTTPS-címet és a tanúsítványt. Fejezd be a bejelentkezést a panelen, hogy használni tudja a kapott tanúsítványt.
-
-<a id="panel-storage-low"></a>
-
-## Kevés a szabad tárhely a panelen
-
-**Mit jelent?** A panel továbbra is működik, de a következő alkalmazásfrissítéshez kevés lehet a hely. Az 1.1.0-rc2 verziótól a Panel Assistant csak akkor küldi el a frissítést, ha az elfér a panelen. Az automatikus frissítések megvárják, amíg lesz elég hely.
-
-**Miért jelenik meg?** A telepítéshez egyszerre több alkalmazáspéldánynak kell elférnie. Az Android is fenntart magának tárhelyet. Android 11 alatt a régebbi verziók minden frissítés után hátrahagyhattak egy régi példányt a panel újraindításáig. Az 1.1.0-rc2 ezt megakadályozza, de a telepítésekor még maradhat egy utolsó példány.
-
-**Mit tehetsz?** Indítsd újra a panelt, és kérésre oldd fel a zárolását. Ha tíz perc múlva még látható a javítás, távolítsd el a nem használt alkalmazásokat a panel Android-beállításaiban. Tartsd meg a Panel Assistant alkalmazást és adatait. Az alkalmazásadatok törlése a beállításokat és a párosítást is eltávolítja. A javítás magától eltűnik, ha van elég hely.
 
 <a id="another-home-assistant"></a>
 

@@ -303,15 +303,6 @@ The address uses TCP port 8124 on Home Assistant’s detected private address. Y
 
 Complete sign-in on a new panel so it can use the address and certificate.
 
-## Panel storage low
-
-The panel still works, but its next app update may not fit.
-
-1. Restart the panel, and unlock it if it asks.
-2. If the Repair is still there ten minutes later, remove apps you do not use in the panel’s Android settings.
-
-Keep Panel Assistant and its data on the panel. Clearing the app’s data removes its settings and pairing.
-
 ## Another Home Assistant
 
 This panel is set up for a different Home Assistant. Adding it here does not change its saved server or account.

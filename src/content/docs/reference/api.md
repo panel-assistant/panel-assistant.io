@@ -82,11 +82,6 @@ They include:
 - CPU usage, Memory usage and SoC temperature
 - IP address, Wi-Fi network, Wi-Fi signal strength and Wi-Fi outages (24 h)
 
-Panel Assistant 1.1, with the 1.1 panel app, adds two more. To share them, open **Configure**, show advanced settings, select the icons under **Diagnostics**, then save.
-
-- **App start time** changes each time the panel app starts. If **Last boot time** stays the same, Android kept running.
-- **Last app exit reason** needs Android 11 or newer. It can show **Crash**, **Low memory** or **Not responding**, and on Android 14 or newer **App update**. **Unknown** means the record is missing, ambiguous or unmatched.
-
 ### Added in Panel Assistant 1.1
 
 These also need the 1.1 panel app.

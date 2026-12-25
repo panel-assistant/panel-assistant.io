@@ -119,7 +119,6 @@
     "adb_update_authorization": "/home-assistant/repairs/#adb-update-authorization",
     "ha_certificate_untrusted": "/home-assistant/repairs/#home-assistant-certificate",
     "ha_certificate_untrusted_owner": "/home-assistant/repairs/#home-assistant-certificate",
-    "panel_storage_low": "/home-assistant/repairs/#panel-storage-low",
     "another_home_assistant": "/home-assistant/repairs/#another-home-assistant",
     "entity_filter_not_converged": "/home-assistant/repairs/#entity-filter-not-converged",
     "entity_filter_analysis_unavailable": "/home-assistant/repairs/#entity-filter-analysis-unavailable",

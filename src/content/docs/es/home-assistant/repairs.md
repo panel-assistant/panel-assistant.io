@@ -53,7 +53,6 @@ Usa **Reintentar** en la reparación existente, con sus comprobaciones de seguri
 - [Fallo del instalador: autorización ADB](#installer-failure-adb-authorization)
 - [Autorización de actualización ADB](#adb-update-authorization)
 - [Certificado de Home Assistant](#home-assistant-certificate)
-- [Poco espacio de almacenamiento en el panel](#panel-storage-low)
 - [Otro Home Assistant](#another-home-assistant)
 
 ## Quitar Panel Assistant de &lt;panel&gt;
@@ -458,16 +457,6 @@ panel_assistant:
 ```
 
 Panel Assistant usa el puerto TCP 8124 en la dirección privada detectada de Home Assistant. Home Assistant conserva su puerto HTTP actual. Los clientes existentes y los paneles ya configurados mantienen sus URL. Un panel nuevo compatible puede recibir la dirección HTTPS y el certificado durante la configuración. Completa el inicio de sesión en el panel para que pueda usar el certificado recibido.
-
-<a id="panel-storage-low"></a>
-
-## Poco espacio de almacenamiento en el panel
-
-**Qué significa:** El panel sigue funcionando, pero puede que no haya espacio para la próxima actualización de la aplicación. Desde la versión 1.1.0-rc2, Panel Assistant solo envía una actualización si hay espacio suficiente en el panel. Las actualizaciones automáticas esperan hasta que lo haya.
-
-**Por qué ocurre:** La instalación requiere espacio para varias copias de la aplicación a la vez. Android también reserva parte del almacenamiento. En Android 11, las versiones anteriores podían dejar una copia antigua tras cada actualización hasta que se reiniciara el panel. La versión 1.1.0-rc2 lo evita, pero al instalarla puede quedar una última copia.
-
-**Cómo resolverlo:** Reinicia el panel y desbloquéalo si te lo pide. Si la reparación sigue apareciendo diez minutos después, desinstala las aplicaciones que no uses desde los ajustes de Android del panel. Conserva Panel Assistant y sus datos. Borrar los datos de la aplicación elimina su configuración y su vinculación. La reparación desaparece sola cuando hay espacio suficiente.
 
 <a id="another-home-assistant"></a>
 

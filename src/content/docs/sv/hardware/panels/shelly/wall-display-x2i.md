@@ -91,7 +91,7 @@ Observera också att **reläanslutningarna är inaktiva medan panelen drivs via 
 
 Två installationsdetaljer är bra att känna till innan du börjar:
 
-- **Wi-Fi ansluts på panelen under installationen.** En ny panel har ännu inget nätverk. När appen har installerats öppnar USB-installationsprogrammet Wi-Fi-inställningarna på X2i via kabeln, väntar medan du ansluter den där och fortsätter sedan direkt in i konfigurationen i samma webbläsarflik. Om du hoppar över det steget kan du ansluta till Wi-Fi senare från **Nätverksinställningar** på panelens skärm.
+- **Det konfigurerar inte Wi-Fi.** En ny panel saknar nätverk, och installationen fortsätter på panelens egen skärm som behöver nätverk. Anslut panelen till Wi-Fi i inställningarna före eller efter installationen.
 - **Installationen försöker göra Panel Assistant till hemapp och kontrollerar resultatet.** Följ eventuella kvarvarande instruktioner i appväljaren. Det fungerar utan root att ange den som hemapp, och därefter behåller den hemskärmen tillförlitligt. Shellys övervakning för återgång till hem tar inte tillbaka den.
 
 <a id="screen-off-and-waking"></a>

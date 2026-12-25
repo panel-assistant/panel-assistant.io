@@ -52,7 +52,6 @@ description: 說明各個 Panel Assistant 修復項目的含義、出現原因�
 - [安裝失敗：需要 ADB 授權](#installer-failure-adb-authorization)
 - [授權使用 ADB 更新](#adb-update-authorization)
 - [Home Assistant 憑證](#home-assistant-certificate)
-- [面板儲存空間不足](#panel-storage-low)
 - [另一個 Home Assistant](#another-home-assistant)
 
 <a id="remove-panel-assistant-from-panel"></a>
@@ -461,16 +460,6 @@ panel_assistant:
 ```
 
 Panel Assistant 會使用偵測到的 Home Assistant 私有位址及 TCP 連接埠 8124。Home Assistant 會保留原有的 HTTP 連接埠，現有用戶端及已設定的面板也會保留原有網址。相容的新面板可在設定期間接收 HTTPS 位址和憑證。請在面板上完成登入，才能使用收到的憑證。
-
-<a id="panel-storage-low"></a>
-
-## 面板儲存空間不足
-
-**含義：** 面板仍可正常運作，但剩餘空間可能不足以安裝下一次應用程式更新。從 1.1.0-rc2 開始，Panel Assistant 只會在面板有足夠空間時傳送更新。自動更新會等到空間足夠後才進行。
-
-**原因：** 安裝更新時需要同時存放多份應用程式副本，Android 也會保留部分儲存空間。在 Android 11 上，早期版本的應用程式每次更新後都可能留下舊副本，直到面板重新啟動才釋放空間。1.1.0-rc2 修正了這個問題，但升級到此版本時仍可能留下最後一份舊副本。
-
-**處理方式：** 重新啟動面板，如有提示請解鎖。十分鐘後若修復提示仍在，請在面板的 Android 設定中移除不使用的應用程式。請保留面板上的 Panel Assistant 及其資料。清除應用程式資料會刪除設定和配對資訊。空間足夠時，修復提示會自動消失。
 
 <a id="another-home-assistant"></a>
 

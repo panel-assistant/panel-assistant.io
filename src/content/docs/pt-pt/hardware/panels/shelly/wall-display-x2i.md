@@ -91,7 +91,7 @@ O [instalador no navegador](/pt-pt/install/install-over-usb/) concluiu a instala
 
 Há dois pormenores de configuração que convém conhecer antes de começar:
 
-- **A ligação ao Wi-Fi faz-se no painel durante a instalação.** Um painel acabado de sair da caixa ainda não tem rede. Assim que a aplicação fica instalada, o instalador USB abre as definições de Wi-Fi no X2i através do cabo, aguarda enquanto o liga aí e prossegue diretamente para a configuração no mesmo separador do navegador. Se ignorar este passo, pode ligar ao Wi-Fi mais tarde a partir de **Definições de rede** no ecrã do painel.
+- **Não configura o Wi-Fi.** Um painel acabado de sair da caixa não tem rede, e a configuração continua no próprio ecrã do painel, que precisa de uma. Ligue o painel ao Wi-Fi em <span lang="en">Settings</span> (Definições) antes ou depois da instalação.
 - **A configuração tenta definir o Panel Assistant como aplicação inicial e verifica o resultado.** Siga qualquer instrução de seleção que ainda seja apresentada, se necessário. Defini-lo como aplicação inicial funciona sem root e, depois, mantém essa função de forma fiável. O mecanismo de regresso ao ecrã inicial da Shelly não a retoma.
 
 <span id="screen-off-and-waking"></span>

@@ -71,8 +71,8 @@ Removal does not turn off network debugging, and the updated browser engine stay
 
 - **Devices that announce themselves.** Any Android device announcing network debugging is offered as a panel. So is any Shelly Wall Display that announces itself.
 - **Panels other apps know.** Opening Add panel looks for panels known to Fully Kiosk, Shelly, ESPHome or the Companion app. It briefly checks their network debugging and app ports.
-- **Background check.** From version 1.1, that check also runs at least 15 minutes after Home Assistant starts, unless it stays busy. Panels it finds appear under Discovered.
-  - To stop it, open **All panels**, **Settings** in the sidebar. Under _Panels other apps know_, turn off _Look for them after Home Assistant starts_.
+- **Background check.** From version 1.1, that check can also run once after Home Assistant starts. It is off unless you turn it on. Panels it finds appear under Discovered.
+  - To turn it on, open **All panels**, **Settings** in the sidebar. Under _Panels other apps know_, turn on _Look for them after Home Assistant starts_.
 - **Online.**
   - The USB installer page loads from install.panel-assistant.io.
   - Home Assistant checks panel-assistant.io, or GitHub if that fails, for app releases every six hours.

@@ -91,7 +91,7 @@ Merk også at **reléterminalene er inaktive når panelet får strøm over USB**
 
 To oppsettsdetaljer er greie å kjenne til før du starter:
 
-- **Wi-Fi kobles til på panelet under installasjonen.** Et panel rett fra esken har ikke nettverk ennå. Når appen er installert, åpner USB-installasjonsprogrammet Wi-Fi-innstillingene på X2i over kabelen, venter mens du kobler til der, og går deretter rett videre til oppsettet i samme nettleserfane. Hvis du hopper over dette trinnet, kan du koble til Wi-Fi senere fra **Nettverksinnstillinger** på skjermen til panelet.
+- **Det setter ikke opp Wi-Fi.** Et panel rett fra esken har ikke nettverk, og oppsettet fortsetter på panelets egen skjerm, som trenger det. Koble panelet til Wi-Fi i Innstillinger før eller etter installasjonen.
 - **Oppsettet prøver å gjøre Panel Assistant til startapp og sjekker resultatet.** Følg eventuelle gjenværende instruksjoner i appvelgeren. Det å angi den som startapp virker uten root, og den beholder startskjermen pålitelig etterpå. Shellys overvåking for retur til startskjermen tar den ikke tilbake.
 
 <a id="screen-off-and-waking"></a>

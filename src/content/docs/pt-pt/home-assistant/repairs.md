@@ -52,7 +52,6 @@ Só depois de verificar o relatório e o painel use a opção **Tentar novamente
 - [Falha do instalador: autorização ADB](#installer-failure-adb-authorization)
 - [Autorizar atualizações por ADB](#adb-update-authorization)
 - [Certificado do Home Assistant](#home-assistant-certificate)
-- [Pouco espaço de armazenamento no painel](#panel-storage-low)
 - [Outra instância do Home Assistant](#another-home-assistant)
 
 <a id="remove-panel-assistant-from-panel"></a>
@@ -462,16 +461,6 @@ panel_assistant:
 ```
 
 O Panel Assistant usa a porta TCP 8124 no endereço privado do Home Assistant que detetou. O Home Assistant mantém a porta HTTP atual. Os clientes e os painéis já configurados mantêm os respetivos URL. Um painel novo compatível pode receber o endereço HTTPS e o certificado durante a configuração. Termine o início de sessão no painel para que possa usar o certificado recebido.
-
-<a id="panel-storage-low"></a>
-
-## Pouco espaço de armazenamento no painel
-
-**O que significa:** O painel continua a funcionar, mas pode não ter espaço para a próxima atualização da aplicação. A partir da versão 1.1.0-rc2, o Panel Assistant só envia atualizações que caibam no painel. As atualizações automáticas aguardam até haver espaço suficiente.
-
-**Porque acontece:** A instalação requer espaço para várias cópias da aplicação em simultâneo. O Android também reserva parte do armazenamento. No Android 11, as versões anteriores podiam deixar uma cópia antiga após cada atualização até o painel ser reiniciado. A versão 1.1.0-rc2 evita este problema, mas a sua instalação pode deixar uma última cópia.
-
-**Como resolver:** Reinicie o painel e desbloqueie-o se lhe for pedido. Se a Reparação ainda aparecer dez minutos depois, remova as aplicações que não utiliza nas definições do Android do painel. Mantenha o Panel Assistant e os respetivos dados. Limpar os dados da aplicação apaga as definições e o emparelhamento. A Reparação desaparece automaticamente quando há espaço suficiente.
 
 <a id="another-home-assistant"></a>
 

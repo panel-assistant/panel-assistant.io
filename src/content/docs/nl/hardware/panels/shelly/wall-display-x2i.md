@@ -91,7 +91,7 @@ Het [browserinstallatieprogramma](/nl/install/install-over-usb/) voltooide de in
 
 Twee installatiedetails zijn vooraf goed om te weten:
 
-- **Wifi wordt tijdens de installatie op het paneel verbonden.** Een paneel uit de doos heeft nog geen netwerk. Zodra de app is geïnstalleerd, opent het USB-installatieprogramma via de kabel de wifi-instellingen op de X2i, wacht het terwijl je daar verbinding maakt en gaat het daarna in hetzelfde browsertabblad direct verder met de configuratie. Sla je die stap over, dan kun je later verbinding maken met wifi via **Netwerkinstellingen** op het scherm van het paneel.
+- **Het configureert geen wifi.** Een paneel uit de doos heeft geen netwerk en het instellen gaat verder op het eigen scherm van het paneel, dat een netwerk nodig heeft. Verbind het paneel vóór of na de installatie in Instellingen met wifi.
 - **Het instellen probeert Panel Assistant de startscherm-app te maken en controleert het resultaat.** Volg zo nodig de resterende aanwijzing van de appkiezer. Startscherm-app worden werkt zonder root en het blijft daarna betrouwbaar het startscherm. Shelly's terug-naar-startbewaking neemt dit niet over.
 
 <a id="screen-off-and-waking"></a>

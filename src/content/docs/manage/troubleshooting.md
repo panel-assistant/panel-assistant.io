@@ -15,7 +15,6 @@ If Home Assistant cannot reach the panel, check the panel's power and network. T
 
 1. Check the system WebView, which draws the dashboard; an old one is the most common cause. [Update the WebView](/hardware/guides/update-the-webview/) shows your panel's update route.
 2. Press **Reload dashboard** on the panel's device page.
-3. In Panel Assistant 1.1, [enable and press **Restart dashboard app**](/home-assistant/custom-integration/#reload-the-dashboard-or-restart-the-app) if the built-in dashboard stays stuck. Only supported panels have it.
 
 If the WebView is current, see [startup and recovery](/manage/built-in-renderer/#startup-and-recovery).
 
@@ -67,7 +66,7 @@ Home Assistant may say the panel already has a different build. If so, open the 
 
 ### The install may have changed the panel
 
-The message says that the installation stopped partway, may not have finished, or could not be confirmed as finished. In older versions, the installer "stopped with an unrecognised result" or cannot prove it is safe to continue.
+The message says that the install may have changed the panel, did not finish, or could not be confirmed or verified. Or it says that the installer "stopped with an unrecognised result", or that Home Assistant cannot prove it is safe to continue.
 
 Do not retry the automatic install yet. In a Repair, choose **Try again** only after checking the panel and the **Support report**. Look at the panel:
 
