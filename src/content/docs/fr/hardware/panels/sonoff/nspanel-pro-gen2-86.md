@@ -92,7 +92,7 @@ Dans [android #227](https://github.com/panel-assistant/android/issues/227), fxsm
 | Signal de proximité  | Valeur binaire 0 ou 1 via le capteur Android. Valeur brute variable dans `/sys/class/st_psensor/psensor_value` |
 | WebView système      | Version 131.0.6778.200 installée. On ne sait pas s’il s’agit de la version d’origine ou d’une mise à jour      |
 
-La valeur de référence du capteur de proximité diffère entre les deux appareils, comme sur les panneaux d’origine. Seul compte donc l’écart par rapport à la valeur au repos. Sur l’appareil sous 4.7.0, la valeur brute était d’environ 5 780 sans personne devant, d’environ 7 950 avec une personne debout à distance d’utilisation et de 28 000 à 36 000 avec une main à environ 10 cm.
+La valeur de référence du capteur de proximité diffère entre les deux appareils, comme sur les panneaux d’origine. Seul compte donc l’écart par rapport à la valeur au repos. Sur l’appareil sous 4.7.0, la valeur brute était d’environ 5 780 sans personne devant, d’environ 7 950 avec une personne debout à distance d’utilisation et de 28 000 à 36 000 avec une main à environ 10 cm.
 
 Avec la version 1.0.6, la configuration guidée de la proximité n’a abouti sur aucun des deux appareils après le passage du profil NSPanel Pro de première génération au profil Gen2. La version 1.0.7 de l’application du panneau inclut la révision 1.0.2 du profil Gen2, qui déclare le microphone ainsi que les capteurs de luminosité et de proximité. L’application peut également réutiliser un étalonnage de proximité compatible enregistré pour le même capteur sous le profil précédent. Le rapport sur les deux appareils est antérieur à ces changements.
 
