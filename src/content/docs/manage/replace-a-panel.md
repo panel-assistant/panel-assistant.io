@@ -19,7 +19,7 @@ On the old panel's device page in Home Assistant, note:
 - the automations, scripts and scenes listed there
 - the entities you renamed, hid or turned on, relays shown as a light, lock or fan, and helpers
 
-Already deleted it? Open your automations, scripts and dashboard cards to find its entity IDs. Note any that show an unknown device.
+Already deleted it? Edit your automations, scripts and dashboard cards to find its entity IDs. Note any that show an unknown device.
 
 ## 2. Save its last backup
 
@@ -53,7 +53,7 @@ If they differ from your notes, open the new panel's device page:
 
 Skip this if the new panel is a different model and you chose the old one's hardware profile by hand.
 
-- **1.1:** in the Panel Assistant sidebar, open **All panels**, **Backups**. On the new panel's card, choose **Restore from another panel**. If the old panel is not listed, choose the settings by hand.
+- **1.1:** in the Panel Assistant sidebar, open **All panels**, **Backups**. On the new panel's card, choose **Restore from another panel**. If that choice or the old panel is missing, choose the settings by hand.
 - **1.0:** choose the new panel in the Panel Assistant sidebar, then **Install**. Under **Backup & restore**, pick the newest file whose preview shows the old panel, then **Restore this bundle now**.
 
 ## 7. Redo the rest
