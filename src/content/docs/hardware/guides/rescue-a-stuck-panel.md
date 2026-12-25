@@ -231,3 +231,5 @@ More: [Lenovo ThinkSmart View](/hardware/panels/lenovo/thinksmart-view/) and [Am
 On macOS and Linux, `rkdeveloptool ld` prints `Loader` or `Maskrom` when the panel is connected. It cannot install a full factory image. Use `RKDevTool` on Windows for that.
 
 Before you write a single partition, read [Firmware backup and restore](/hardware/guides/firmware-backup-and-restore/). Never erase `vendor_storage`, `misc`, `baseparameter`, `security`, `trust` or `updatekey`, or flash them from another panel.
+
+If none of these routes works, see [Replace a broken panel](/manage/replace-a-panel/).

@@ -79,7 +79,7 @@ The [hardware pages](/hardware/) say what each panel exposes.
 
 ## The panel is stuck on a black screen or frozen app
 
-Follow [Rescue a stuck panel](/hardware/guides/rescue-a-stuck-panel/). Read its electrical safety advice first.
+Follow [Rescue a stuck panel](/hardware/guides/rescue-a-stuck-panel/). Read its electrical safety advice first. If the panel cannot be rescued, see [Replace a broken panel](/manage/replace-a-panel/).
 
 ## HTTPS and Let's Encrypt certificate errors
 

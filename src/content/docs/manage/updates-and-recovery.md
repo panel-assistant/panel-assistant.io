@@ -65,6 +65,8 @@ Do this before any change you are unsure about.
 1. In the Panel Assistant sidebar, choose the panel and open **Install**.
 2. Under **Backup & restore**, choose **Download backup**. Enter a passphrase for an encrypted `.hpb` file, or choose an unencrypted `.zip` file, and keep the download.
 
+To use a backup on a different panel, see [Replace a broken panel](/manage/replace-a-panel/).
+
 ### If a restore does not complete
 
 In Panel Assistant 1.1, a failed, partial or interrupted restore turns the panel's **REST API** setting on. You can then still reach the panel over your network to try again.

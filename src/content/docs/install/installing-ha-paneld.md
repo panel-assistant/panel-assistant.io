@@ -3,6 +3,8 @@ title: Add a panel
 description: Adding a panel from Home Assistant, over the network or over a USB cable.
 ---
 
+Replacing a broken panel? Read [Replace a broken panel](/manage/replace-a-panel/) first.
+
 First, [prepare the panel](/install/prepare-a-panel/). On a new Sonoff NSPanel Pro, also open the built-in eWeLink app on the panel at least once.
 
 If the panel is still in the box, or its vendor software makes network access awkward, [install over USB](/install/install-over-usb/).

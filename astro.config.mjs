@@ -187,6 +187,7 @@ export default defineConfig({
             { ...label('sidebar.updates_recovery'), slug: 'manage/updates-and-recovery' },
             { ...label('sidebar.send_support_report'), slug: 'home-assistant/support-report' },
             { ...label('sidebar.community'), slug: 'start/community' },
+            { ...label('sidebar.replace_panel'), slug: 'manage/replace-a-panel' },
             { ...label('sidebar.remove_panel_assistant'), slug: 'manage/removal-risks' },
           ],
         },

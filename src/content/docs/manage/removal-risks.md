@@ -3,6 +3,8 @@ title: Before you remove ha-paneld
 description: What removing ha-paneld from a panel does, which panels and firmware can be left without a way back to Android settings, and what to check first.
 ---
 
+Is the panel dead? This removal needs a working panel. See [Replace a broken panel](/manage/replace-a-panel/) before you delete its entry.
+
 <div id="removal-this-panel" class="removal-this-panel" hidden>
 <p><strong>Your panel:</strong> <span id="removal-this-panel-name"></span></p>
 <p id="removal-this-panel-verdict"></p>
