@@ -24,7 +24,7 @@ Une fois le retrait terminé, le panneau disparaît de Home Assistant. Pour reti
 
 Après le retrait, ne redémarrez pas le panneau tant que vous avez encore besoin du débogage, par exemple pour réinstaller ha-paneld. Le micrologiciel du panneau risque de le désactiver.
 
-La page de l’appareil correspondant au panneau comporte également un bouton **Retirer de ce panneau**. Rien ne change tant que vous n’avez pas [confirmé la correction](/fr/home-assistant/repairs/#remove-panel-assistant-from-panel) sous **Paramètres → Système → Corrections**.
+La page de l’appareil correspondant au panneau comporte également un bouton **Retirer de ce panneau**. Rien ne change tant que vous n’avez pas [confirmé la correction](/fr/home-assistant/repairs/#retirer-panel-assistant-de-panneau) sous **Paramètres → Système → Corrections**.
 
 Dans la version 1.0.7, la correction s’intitule **Retirer Panel Assistant de &lt;panel&gt;**. Dans la version préliminaire 1.1, elle s’intitule **Confirmer le retrait de Panel Assistant de &lt;panel&gt;**.
 

@@ -24,7 +24,7 @@ Als het verwijderen slaagt, verdwijnt het paneel ook uit Home Assistant. Wil je 
 
 Start het paneel na het verwijderen niet opnieuw op zolang je foutopsporing nog nodig hebt, bijvoorbeeld om ha-paneld opnieuw te installeren. De firmware van het paneel kan foutopsporing uitschakelen.
 
-Op de apparaatpagina van het paneel staat ook een knop **Van dit paneel verwijderen**. Er verandert niets totdat je onder **Instellingen → Systeem → Reparaties** [de reparatie bevestigt](/nl/home-assistant/repairs/#remove-panel-assistant-from-panel).
+Op de apparaatpagina van het paneel staat ook een knop **Van dit paneel verwijderen**. Er verandert niets totdat je onder **Instellingen → Systeem → Reparaties** [de reparatie bevestigt](/nl/home-assistant/repairs/#panel-assistant-van-panel-halen).
 
 In 1.0.7 heet de reparatie **Panel Assistant van &lt;panel&gt; verwijderen**. In de voorlopige versie 1.1 heet die **Bevestig het verwijderen van Panel Assistant van &lt;panel&gt;**.
 

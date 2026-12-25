@@ -24,7 +24,7 @@ Se la rimozione riesce, il pannello viene eliminato da Home Assistant. Per rimuo
 
 Dopo la rimozione, non riavviare il pannello finché ti serve ancora il debug, per esempio per reinstallare ha-paneld. Il firmware del pannello potrebbe disattivarlo.
 
-Nella pagina del pannello in Home Assistant trovi anche il pulsante **Rimuovi da questo pannello**. Non cambia nulla finché non [confermi la Riparazione](/it/home-assistant/repairs/#remove-panel-assistant-from-panel) in **Impostazioni → Sistema → Riparazioni**.
+Nella pagina del pannello in Home Assistant trovi anche il pulsante **Rimuovi da questo pannello**. Non cambia nulla finché non [confermi la Riparazione](/it/home-assistant/repairs/#rimuovi-panel-assistant-da-pannello) in **Impostazioni → Sistema → Riparazioni**.
 
 In Panel Assistant 1.0.7 la Riparazione si intitola **Rimuovi Panel Assistant da &lt;panel&gt;**. Nella versione preliminare 1.1 si intitola **Conferma la rimozione di Panel Assistant da &lt;panel&gt;**.
 

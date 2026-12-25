@@ -24,7 +24,7 @@ Nach erfolgreicher Entfernung verschwindet das Panel auch aus Home Assistant. We
 
 Starte das Panel nach dem Entfernen nicht neu, solange du das Debugging noch brauchst, etwa für eine Neuinstallation. Die Firmware des Panels kann es ausschalten.
 
-Auf der Geräteseite des Panels gibt es ebenfalls eine Schaltfläche **Von diesem Panel entfernen**. Es ändert sich erst etwas, wenn du unter **Einstellungen → System → Reparaturen** [die Reparatur bestätigst](/de/home-assistant/repairs/#remove-panel-assistant-from-panel).
+Auf der Geräteseite des Panels gibt es ebenfalls eine Schaltfläche **Von diesem Panel entfernen**. Es ändert sich erst etwas, wenn du unter **Einstellungen → System → Reparaturen** [die Reparatur bestätigst](/de/home-assistant/repairs/#panel-assistant-von-panel-entfernen).
 
 In 1.0.7 heißt die Reparatur **Panel Assistant von &lt;panel&gt; entfernen**. In der Vorabversion 1.1 heißt sie **Entfernen von Panel Assistant von &lt;panel&gt; bestätigen**.
 

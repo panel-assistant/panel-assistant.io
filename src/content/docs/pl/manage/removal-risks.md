@@ -24,7 +24,7 @@ Po pomyślnym usunięciu panel znika także z Home Assistant. Aby usunąć równ
 
 Po usunięciu ha-paneld nie uruchamiaj ponownie panelu, dopóki potrzebujesz debugowania, na przykład do ponownej instalacji. Oprogramowanie układowe panelu może je wyłączyć.
 
-Na stronie panelu w Home Assistant znajduje się także przycisk **Usuń z tego panelu**. Nic się nie zmieni, dopóki nie [potwierdzisz naprawy](/pl/home-assistant/repairs/#remove-panel-assistant-from-panel) w sekcji **Ustawienia → System → Naprawy**.
+Na stronie panelu w Home Assistant znajduje się także przycisk **Usuń z tego panelu**. Nic się nie zmieni, dopóki nie [potwierdzisz naprawy](/pl/home-assistant/repairs/#usuń-panel-assistant-z-panelu-panel) w sekcji **Ustawienia → System → Naprawy**.
 
 W wersji 1.0.7 naprawa ma tytuł **Usuń Panel Assistant z panelu &lt;panel&gt;**. W wersji przedpremierowej 1.1 jej tytuł to **Potwierdź usunięcie Panel Assistant z panelu &lt;panel&gt;**.
 

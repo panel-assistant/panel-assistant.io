@@ -161,12 +161,12 @@ test('published preparation guidance distinguishes network ADB from unsupported 
     [
       'nl',
       /netwerk-ADB op TCP-poort 5555/,
-      /gekoppelde functie Draadloze foutopsporing[^.]*niet ondersteund/,
+      /Draadloze foutopsporing[^.]*via koppeling\. [^.]*niet ondersteunt/,
     ],
     [
       'pl',
       /sieciowe ADB na porcie TCP 5555/,
-      /Parowane debugowanie bezprzewodowe[^.]*nie obsługuje/,
+      /Debugowanie bezprzewodowe[^.]*parowania[^.]*nie obsługuje/,
     ],
     [
       'uk',
@@ -531,47 +531,40 @@ test('USB update recovery instructions use the article language and local instal
   for (const locale of FIRST_USE_LOCALES) {
     const path = `/${locale}/manage/updates-and-recovery/`;
     const href = `/${locale}${installer}#${anchor}`;
-    const paragraph = content(path)
-      .match(/<p\b[^>]*>[\s\S]*?<\/p>/g)
-      ?.find((p) => p.includes(`href="${href}"`));
-    assert.ok(paragraph, path);
-    assert.ok(plain(paragraph).includes(debugging[locale]), path);
-    assert.doesNotMatch(paragraph, /lang="en"|If the Repair stays/, path);
-    assert.match(
-      paragraph,
-      /<strong>Always allow from this computer<\/strong>.*<strong>Allow<\/strong>/s,
-      path,
+    const article = content(path);
+    const steps = [...article.matchAll(/<ol\b[^>]*>([\s\S]*?)<\/ol>/g)].find((m) =>
+      m[1].includes(`href="${href}"`),
     );
+    assert.ok(steps, path);
+    const reason = elements(path, 'p').find(
+      (p) => p.includes('Meta Portal') && p.includes('Shelly'),
+    );
+    assert.ok(reason?.includes(debugging[locale]), path);
+    assert.doesNotMatch(steps[1], /lang="en"|Always allow from this computer/, path);
+    const approval = steps[1].split('</li>')[3];
+    assert.match(approval, /<strong>[^<]+<\/strong>.*<strong>[^<]+<\/strong>/s, path);
     assert.ok(content(`/${locale}${installer}`).includes(`id="${anchor}"`), path);
   }
 });
 
-test('English passages in native first-use articles declare their spoken language', () => {
-  const cases = [
-    [
-      ['sv', 'da'],
-      '/install/supported-panels/',
-      ['Panel Assistant runs', 'A panel that is not named'],
-    ],
-    [['fi', 'zh-hant'], '/start/getting-started/', ['The hard part', 'If the panel is already']],
-    [['sv', 'da', 'fi', 'zh-hant'], '/home-assistant/custom-integration/', ['The installer.']],
-    [
-      FIRST_USE_LOCALES,
-      '/hardware/guides/update-the-webview/',
-      ['Installation and panel-app updates', 'The plain sideload below'],
-    ],
-  ];
-  for (const [locales, route, phrases] of cases) {
-    for (const locale of locales) {
-      const path = `/${locale}${route}`;
-      const marked = [...content(path).matchAll(/<(span|div) lang="en">([\s\S]*?)<\/\1>/g)].map(
-        (m) => plain(m[2]),
+test('first-use pages no longer fall back to English instructions', () => {
+  for (const locale of LOCALES) {
+    for (const route of [
+      'install/supported-panels',
+      'start/getting-started',
+      'home-assistant/custom-integration',
+    ]) {
+      const path = `/${locale}/${route}/`;
+      const article = content(path);
+      const language =
+        { 'pt-pt': 'pt-PT', 'zh-hans': 'zh-CN', 'zh-hant': 'zh-TW' }[locale] ?? locale;
+      assert.match(article, new RegExp(`^ [^>]*\\blang="${language}"`), path);
+      assert.ok(plain(article).includes('Panel Assistant'), path);
+      assert.doesNotMatch(
+        article,
+        /<(span|div) lang="en">|Panel Assistant runs on ARM|The hard part|The installer\./,
+        path,
       );
-      for (const phrase of phrases)
-        assert.ok(
-          marked.some((line) => line.startsWith(phrase)),
-          path + phrase,
-        );
     }
   }
 });

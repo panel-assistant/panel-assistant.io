@@ -24,7 +24,7 @@ Si la eliminación se completa correctamente, también se elimina el panel de Ho
 
 No reinicies el panel después de la eliminación mientras sigas necesitando la depuración, por ejemplo, para volver a instalar ha-paneld. El firmware del panel podría desactivarla.
 
-La página del dispositivo del panel también tiene un botón **Quitar de este panel**. Nada cambia hasta que [confirmes la reparación](/es/home-assistant/repairs/#remove-panel-assistant-from-panel) en **Configuración → Sistema → Reparaciones**.
+La página del dispositivo del panel también tiene un botón **Quitar de este panel**. Nada cambia hasta que [confirmes la reparación](/es/home-assistant/repairs/#quitar-panel-assistant-de-panel) en **Configuración → Sistema → Reparaciones**.
 
 En 1.0.7, la reparación se titula **Quitar Panel Assistant de &lt;panel&gt;**. En la versión preliminar 1.1, se titula **Confirma la eliminación de Panel Assistant de &lt;panel&gt;**.
 

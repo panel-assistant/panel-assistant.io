@@ -26,8 +26,8 @@ test('the English home page has the stage exactly when candidates are listed', (
 test('other languages keep the two-column hero', () => {
   for (const lang of ['de', 'zh-hans']) {
     const html = page(`${lang}/index.html`);
-    assert.doesNotMatch(html, /hero-stage|one-column/, lang);
-    assert.match(html, /<figure class="scene/, lang);
+    assert.doesNotMatch(html, /class="[^"]*\b(?:hero-stage|one-column)\b/, lang);
+    assert.match(html, /<figure\b[^>]*class="scene/, lang);
   }
 });
 

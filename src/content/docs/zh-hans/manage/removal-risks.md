@@ -24,7 +24,7 @@ description: 了解从面板移除 ha-paneld 的影响、哪些面板和固件�
 
 移除后，如果仍需使用调试功能（例如要重新安装），请勿重启面板。面板固件可能会关闭调试。
 
-面板的设备页面上也有一个**从此面板移除**按钮。在您前往**设置 → 系统 → 修复**并[确认修复项](/zh-hans/home-assistant/repairs/#remove-panel-assistant-from-panel)之前，不会发生任何更改。
+面板的设备页面上也有一个**从此面板移除**按钮。在您前往**设置 → 系统 → 修复**并[确认修复项](/zh-hans/home-assistant/repairs/#从-面板-移除-panel-assistant)之前，不会发生任何更改。
 
 在 1.0.7 中，此修复项名为**从 &lt;面板&gt; 移除 Panel Assistant**。在 1.1 预发行版中，名为**确认从 &lt;面板&gt; 移除 Panel Assistant**。
 
