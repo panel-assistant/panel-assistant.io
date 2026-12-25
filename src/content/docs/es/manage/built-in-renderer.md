@@ -1,133 +1,172 @@
 ---
 title: El renderizador integrado
-description: Cómo dibuja la app del panel tu panel de control de Home Assistant, se recupera de los fallos y filtra las entidades que recibe.
-sourceCommit: 1969c9acf0faa42c05410c5b96af34f9e6b10eb4
+description: Configura la visualización del panel de control en la propia app del panel, filtra sus entidades y aprende a recuperarlo si falla.
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-La app del panel dibuja tu panel de control de Home Assistant en su propio WebView en lugar de entregárselo a otra app. Así puede volver rápidamente al panel de control después de reiniciarse: abre el último que Home Assistant verificó para el mismo servidor, cuenta y ajuste de panel de control de inicio mientras consulta en segundo plano la lista actual. Si Home Assistant indica que se eliminó ese panel de control o cambió el predeterminado de la cuenta, el panel pasa a la opción actual.
+La propia app del panel dibuja tu panel de control de Home Assistant, así que no necesitas otra app para mostrarlo. La configuración guiada elige por ti este renderizador integrado.
 
-Una vez en marcha, la app puede detectar una conexión bloqueada, liberar memoria acumulada de WebView y contener los fallos del renderizador. Esta conexión integrada también permite filtrar las entidades del panel de control. El panel sigue siendo un dispositivo de una sola app, con una única app que instalar y actualizar.
-
-El renderizador integrado es, con diferencia, la opción preferida para mostrar el panel de control y la que elige la configuración guiada. También se admite una app independiente, por ejemplo si necesitas más de un servidor de Home Assistant o las notificaciones push de Android de la app Companion (consulta [Límites](#límites)). El control por voz de Assist no depende de ninguna de las dos: en un panel con micrófono lo proporciona el [asistente de voz](/es/manage/voice-assistant/) del propio panel, independientemente de la app activa.
-
-## Inicio y recuperación
-
-El renderizador usa la interfaz documentada `?external_auth=1` de Home Assistant, por lo que la app sabe cuándo se ha conectado el panel de control en vez de tratar la página como una caja negra. Hace lo siguiente:
-
-- Tras reiniciarse la app, vuelve a abrir el último panel de control verificado mientras actualiza en segundo plano la lista de Home Assistant. Primero ejecuta una breve comprobación de compatibilidad. El panel de control recordado está vinculado al servidor, la cuenta y el panel de control configurado; se usa el panel de control o la pestaña que hayas elegido explícitamente cuando está disponible.
-- Pausa el panel de control mientras la pantalla está apagada y lo reanuda al activarla. Si la página aún se está cargando cuando se apaga la pantalla, sigue activa brevemente antes de pausarse.
-- Recarga un panel de control que se abrió pero nunca se conectó. Los reintentos se espacian tras varios fallos y el panel muestra **Volviendo a conectar con Home Assistant…** en lugar de una página de error del navegador.
-- Reintenta las comprobaciones recuperables con esperas crecientes. Si el inicio de sesión se rechaza de forma permanente, detiene los reintentos y muestra instrucciones para Inicio de sesión en el navegador. Si la versión de Home Assistant no es compatible o WebView es incompatible, indica qué actualización hace falta y espera a que se instale.
-- Libera memoria acumulada mediante recargas invisibles mientras la pantalla está apagada.
-- Contiene los fallos del renderizador y limita su frecuencia. Una página que falla repetidamente vuelve al lanzador de administración en vez de reiniciarse toda la noche.
-- Si Home Assistant anuncia que se está deteniendo o se desconecta, muestra un aviso nativo en el panel y lo retira solo cuando se ha demostrado que Home Assistant vuelve a estar disponible.
-
-Con el gesto predeterminado, desliza hacia abajo desde el borde superior de la pantalla para actualizar, o hazlo dos veces seguidas rápidamente para una recarga completa. El renderizador también admite el retorno opcional al panel de control de inicio tras un periodo de inactividad, la reproducción automática de cámaras y HTTPS con una autoridad de certificación privada instalada por el usuario. **Ocultar barras del sistema Android** permite ocupar toda la pantalla; desliza desde un borde para volver a mostrar las barras. En los paneles que usan la barra de navegación por software de la app, **Panel de control** lleva el renderizador al primer plano sin recargarlo y **Recargar panel de control** es una acción de recuperación independiente.
-
-En Panel Assistant 1.1, con la app del panel 1.1, la tarjeta **Gestos** de **Todos los paneles → Ajustes** permite elegir qué hace cada gesto en todos los paneles. Puedes configurar el deslizamiento hacia abajo desde el borde superior, el deslizamiento hacia dentro desde el borde izquierdo o derecho, el deslizamiento con dos dedos en cualquier dirección, el doble toque con dos dedos, la pulsación prolongada en cualquier esquina y el gesto de pasar la mano. Las acciones incluyen retroceder, ir a la vista siguiente o anterior, abrir un panel de control, recargar, activar o apagar la pantalla, cambiar el brillo e iniciar Assist. Otras acciones se ejecutan en Home Assistant, como encender o apagar las luces del área del panel, ejecutar un script o una automatización, o enviar un evento de gesto. Panel Assistant ejecuta estas acciones con el nombre y el área del panel, de modo que el mismo ajuste sirve en todas las habitaciones. Los gestos con una de estas acciones también se notifican en la entidad de evento **Gesto** del panel, lo que permite usarlos en automatizaciones. Por defecto, solo el deslizamiento desde el borde superior tiene una acción asignada. En la página Configurar de cada panel, **Gestos en este panel** permite elegir una acción propia para cualquier gesto. Los demás siguen el ajuste de **Todos los paneles**. El deslizamiento hacia arriba desde el borde inferior, los siete toques en la esquina superior izquierda y la activación por toque funcionan igual en todos los paneles.
-
-**Nivel de zoom (%)** ajusta el tamaño con el que el renderizador dibuja el panel de control; el valor predeterminado es 100 %. El renderizador añade **Configuración de la aplicación** a la barra lateral de Home Assistant para abrir la configuración del panel. En el primer inicio oculta la barra lateral anclada y mantiene la conexión durante la inactividad; después puedes abrirla o cambiar estos valores. La opción independiente **Ocultar navegación de Home Assistant (nativa)** pide al frontend que retire su navegación mientras está activo el modo quiosco nativo. Si solo falla el tamaño del panel de control, consulta [el tamaño de la pantalla](/es/manage/display-sizing/).
-
-## Requisitos y compatibilidad
-
-El renderizador integrado necesita ambas cosas:
-
-- **Home Assistant 2026.4.2 o posterior**; y
-- un Android System WebView que admita receptores WebMessage y scripts al inicio del documento para la interfaz de host nativo de Home Assistant.
-
-La mayoría de las personas solo necesita un Android System WebView actualizado. Antes de cargar el panel de control, la app comprueba estas capacidades de WebView y consulta la versión de Home Assistant. Si Home Assistant no está accesible temporalmente, la app puede reutilizar una versión compatible que ya haya verificado en esa misma dirección de Home Assistant.
-
-Si el panel muestra **Es necesario actualizar Home Assistant**, actualiza Home Assistant y selecciona **Reintentar**. Ninguna acción en el panel puede sustituir esa actualización.
-
-Si muestra **El visor web de este panel es demasiado antiguo**, sigue [la guía para actualizar WebView](/es/hardware/guides/update-the-webview/). Una actualización de la app iniciada desde Home Assistant también puede instalar un WebView compatible verificado si el panel lo permite. Los demás paneles necesitan el método de la guía. Después de actualizar WebView, selecciona **Reintentar**.
-
-El renderizador integrado mantiene el mismo puente aislado cuando falla una comprobación de compatibilidad. Otra app de panel de control puede servir si no puedes actualizar Home Assistant. Las apps que usan el mismo WebView del sistema siguen dependiendo de sus capacidades.
+<a id="setting-it-up"></a>
 
 ## Configuración
 
-En un panel nuevo o restablecido, selecciona **Configurar** en el propio panel o abre su página de configuración desde un portátil o teléfono (por ejemplo, `http://<panel>:8888/setup` con el puerto predeterminado). El asistente elige el renderizador, inicia sesión en Home Assistant y selecciona el valor predeterminado de la cuenta, un panel de control o una pestaña concreta. En los paneles con controles locales de filtrado de entidades, también pregunta por el filtro antes de la primera carga. La autorización ocurre en el navegador del administrador, sin escribir credenciales en el panel.
+En un panel nuevo o restablecido:
 
-En un panel ya configurado, usa **Visitar** en su página de dispositivo de Home Assistant y abre **Configurar**. En **Conexión con Home Assistant**, introduce la URL de Home Assistant y elige **Inicio de sesión en el navegador**; después selecciona **Renderizador integrado (Panel Assistant)** en **Aplicación del panel de control**.
+1. Selecciona **Configurar** en el panel o abre su página de configuración desde un portátil o teléfono. Con el puerto predeterminado, la dirección es `http://<panel>:8888/setup`.
+2. Inicia sesión en Home Assistant desde la pantalla del panel o el navegador del portátil o teléfono.
+3. Elige el valor predeterminado de la cuenta, un panel de control o una pestaña concreta de un panel de control.
+4. Si durante la configuración se te pregunta por el filtrado de entidades, elige si quieres usar el [filtro de entidades](#entity-filter).
 
-## Aspecto del panel de control y bloqueo de Android
+En un panel ya configurado:
 
-Los ajustes avanzados de Configurar incluyen tres controles independientes que afectan a capas distintas:
+1. Selecciona **Visitar** en la página de dispositivo del panel en Home Assistant y abre **Configurar**.
+2. En **Conexión con Home Assistant**, introduce la URL de Home Assistant y elige **Inicio de sesión en el navegador**. Funciona sin root.
+3. Muestra los ajustes avanzados de la tarjeta **Panel de control**.
+4. En **Aplicación del panel de control**, selecciona **Renderizador integrado (Panel Assistant)**.
 
-| Opción de Configurar                                                        | Qué cambia                                                                                                                                                                                                                                                | Qué **no** cambia                                                                                                                                                         |
-| --------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Ocultar navegación de Home Assistant (nativa)** (desactivada por defecto) | Cuando Home Assistant se conecta, pide a su frontend que oculte la navegación. Solo para el renderizador integrado.                                                                                                                                       | No bloquea Android, no oculta sus barras ni inyecta o cambia CSS. Si Home Assistant rechaza la petición o no la admite, el panel de control queda igual.                  |
-| **Ocultar barras del sistema Android** (activada por defecto)               | Oculta las barras de estado y navegación de Android para ocupar toda la pantalla. Desliza desde un borde para mostrarlas. Solo para el renderizador integrado.                                                                                            | No impide salir de la app ni oculta los menús y la navegación propios de Home Assistant.                                                                                  |
-| **Bloquear Android en el panel de control** (desactivada por defecto)       | Con root y la depuración por red disponibles, oculta las barras de Android y vuelve al panel de control elegido en unos tres segundos si se abre otra app o Recents. Disuade el uso casual; no es una barrera de seguridad frente a una persona decidida. | No cambia el aspecto del panel de control. Sin root no tiene efecto. Tras reiniciar hay 60 segundos sin bloqueo para recuperarlo y después se aplica el bloqueo guardado. |
+Si el tamaño del panel de control no es el adecuado, cambia **Nivel de zoom (%)**, un ajuste avanzado cuyo valor inicial es del 100 %, o consulta [el tamaño de la pantalla](/es/manage/display-sizing/).
 
-Para despejar la pantalla, activa **Ocultar navegación de Home Assistant (nativa)** cuando nadie necesite esa navegación en el panel; **Ocultar barras del sistema Android** ya está activada. Activa **Bloquear Android en el panel de control** solo si necesitas disuadir la salida casual de la app y después de probar las salidas: Configurar, el interruptor de Home Assistant, `adb`, siete toques rápidos en la esquina superior izquierda o el intervalo sin bloqueo después de reiniciar.
+Para volver al panel de control principal cuando nadie toque el panel, configura **Volver al inicio tras inactividad (min)** en la tarjeta **Renderizador integrado**. El valor `0` desactiva esta función. **Panel de control de inicio**, en la tarjeta **Panel de control**, determina adónde vuelve.
 
-Con la app del panel 1.1 y la integración 1.1, **Todos los paneles → Ajustes → Renderizador integrado** en Panel Assistant permite configurar valores compartidos para el tema del panel de control, el retorno tras un periodo de inactividad, las barras del sistema Android y la navegación de Home Assistant. Cada panel puede conservar un valor propio para cualquiera de estos ajustes y restablecerlo al valor compartido. En Panel Assistant 1.1, **Ocultar barras del sistema Android** también aparece como entidad de configuración en el dispositivo del panel en Home Assistant y se crea deshabilitada.
+<a id="entity-filter"></a>
 
 ## Filtro de entidades
 
-:::caution
-El aprendizaje automático no puede demostrar todas las dependencias de una tarjeta personalizada o plantilla dinámica. Un conjunto incompleto puede dejar tarjetas ausentes o sin actualizar. Revisa el conjunto aprendido después de cambiar el panel de control y ten a mano cómo desactivar el filtro.
-:::
+El filtro hace que Home Assistant envíe al panel solo las entidades que usa su panel de control. Suele ser [la mejora más importante en un panel lento](/es/manage/performance/). Solo funciona con el renderizador integrado.
 
-El filtro solo afecta al renderizador integrado. Cambia la suscripción del frontend a Home Assistant para que Home Assistant filtre los estados antes de serializarlos y enviarlos al panel. No afecta a otras apps. [Rendimiento](/es/manage/performance/) explica por qué suele ser la mejora más importante en un panel lento.
+El filtro puede pasar por alto entidades que necesitan las tarjetas personalizadas o las plantillas, por lo que algunas tarjetas pueden desaparecer o dejar de actualizarse. Para volver a recibir todas las entidades, desactiva **Filtrado de entidades** en la página Configurar, si aparece, y recarga el panel de control. Si Panel Assistant 1.1 gestiona el filtro, ancla la entidad que falta en vez de desactivar el filtrado.
+
+<a id="automatic-workflow"></a>
 
 ### Flujo automático
 
-En los paneles que gestionan localmente el filtrado de entidades, sigue estos pasos.
+1. Selecciona **Visitar** en la página de dispositivo del panel y abre **Configurar**. En la tarjeta **Renderizador integrado**, activa **Filtrado de entidades**. Si no aparece, sigue los pasos para Panel Assistant 1.1 que se indican más abajo.
+2. Abre la pestaña **Entidades** y selecciona **Analizar el panel de control ahora**. Si no aparece esa pestaña, sigue los mismos pasos para la versión 1.1.
+3. Visita todas las pestañas del panel de control y usa sus controles, ventanas emergentes y contenido condicional.
+4. Revisa las listas de entidades actuales, sugeridas y obsoletas o con demasiadas actualizaciones. Resuelve las comprobaciones del filtro de entidades que aparezcan encima de las tablas.
+5. Busca cada entidad que las tarjetas personalizadas o las plantillas usen indirectamente y márcala como **Anclada**.
+6. Si el botón junto a **Analizar el panel de control ahora** dice **Activar actualizaciones automáticas** o **Aplicar conjunto de políticas**, selecciónalo y confirma. **Suscripción al día** significa que el filtro ya está en uso.
+7. Prueba todas las pestañas del panel de control y ancla la entidad de cada elemento que falte. Vuelve a revisar las listas cada vez que cambies el panel de control.
 
-1. Usa **Visitar** en la página de dispositivo del panel en Home Assistant, abre **Configurar**, después **Panel de control**, selecciona **Renderizador integrado (Panel Assistant)** y activa **Filtrado de entidades**.
-2. Abre **Entidades** y selecciona **Analizar el panel de control ahora**.
-3. Visita todas las pestañas y usa sus controles, ventanas emergentes y contenido condicional para que el panel observe sus dependencias durante la ejecución.
-4. Revisa las listas de entidades actuales, sugeridas y excluidas. Fija las que usen indirectamente las tarjetas personalizadas o plantillas y resuelve las comprobaciones del filtro que aparezcan encima de las tablas.
-5. Selecciona **Aplicar conjunto de políticas** cuando el candidato esté listo. El panel muestra los recuentos anterior y nuevo antes de pedir confirmación y después recarga con la suscripción filtrada.
+![Pestaña Entidades de la interfaz web del panel, con el filtro de suscripción de entidades, las entidades suscritas actualmente y las sugeridas](/screenshots/ui-entities-dark.png)
 
-![Pestaña Entidades de la interfaz web del panel, con el filtro de suscripción, las entidades suscritas actualmente y las sugeridas](/screenshots/ui-entities-dark.png)
+Con Panel Assistant 1.1 y la app del panel 1.1, Panel Assistant puede hacerse cargo del filtro una vez activado **Filtrado de entidades**. Entonces desaparecen la pestaña **Entidades** y el ajuste **Filtrado de entidades**.
 
-Entidades explica por qué se encontró cada entidad, registra tus fijaciones y exclusiones manuales y mantiene visibles las reglas amplias o dinámicas que reconoce hasta que las corrijas o decidas explícitamente cómo continuar. Puede haber comportamientos que no reconozca; prueba todas las pestañas después de activar el filtro. Si falta algo, desactiva **Filtrado de entidades** en Configurar y recarga antes de revisar el candidato.
+Abre **Panel Assistant** en la barra lateral, luego **Todos los paneles → Filtro de entidades** y elige el panel de control. Si una tarjeta desaparece o deja de actualizarse, [ancla allí su entidad](/es/manage/performance/#if-panel-assistant-manages-the-filter).
 
-### Cuando el panel retiene el panel de control
+<a id="templates-and-manual-pins"></a>
 
-Con el filtrado automático activo, si el filtro aún no está listo, el renderizador integrado puede mostrar una pantalla nativa de espera antes de abrir el panel de control. Si la espera continúa después de unos 90 segundos, el renderizador puede abrirlo sin filtrar mientras comprueba el filtro en segundo plano. Siguen aplicándose los requisitos de inicio de sesión y compatibilidad de Home Assistant. En los paneles con filtrado de entidades local, si el primer análisis aún no ha concluido o ha fallado, se reintenta con intervalos crecientes. Si Home Assistant rechaza las credenciales del panel, este muestra instrucciones de inicio de sesión. Si un análisis encuentra una regla que no puede acotar, como un panel de control generado por una estrategia o un selector sin límites, el panel puede pedirte que ignores las reglas que lo permitan y continúes, que desactives el filtro o que las revises en Entidades. Puedes decidir en el panel o desde cualquier dispositivo de la red: usa **Visitar** en su página de dispositivo de Home Assistant y abre **Entidades** (por ejemplo, `http://<panel>:8888/entities` con el puerto predeterminado). La pantalla de espera también muestra la dirección.
+### Plantillas y anclajes manuales
 
-Mientras el análisis de entidades espera una decisión, el panel evita volver a analizar repetidamente el catálogo. Comprueba por primera vez si cambió el panel de control al cabo de cinco minutos y luego alarga el intervalo hasta una hora. Puede volver a analizar cuando cambie la configuración del panel de control o el predeterminado de la cuenta, cuando tomes la decisión o cuando cambien los ajustes de Home Assistant del panel.
+Ancla cada entidad que una plantilla devuelva como tarjeta. El panel no puede encontrarlas por sí solo y continuar tras una comprobación del filtro de entidades tampoco las añade. No hace falta anclar las entidades que una plantilla solo lee.
 
-Una actualización de la app puede requerir un nuevo análisis de un panel de control que ya usa un filtro. Si el análisis encuentra reglas que pueden ignorarse, el panel puede registrarlas como ignoradas y reanudar la visualización con filtro si conserva todas las entidades del conjunto aceptado anteriormente y no queda ninguna regla que impida continuar. Las reglas ignoradas siguen visibles en Entidades y pueden volver a habilitarse allí. Esto solo se aplica a un análisis requerido por la actualización. Las reglas que no se pueden ignorar, como un panel de control demasiado grande para analizar, aún pueden provocar la espera descrita arriba.
+<a id="when-the-panel-holds-the-dashboard"></a>
 
-### Plantillas y fijaciones manuales
+### Cuando el panel retrasa la apertura del panel de control
 
-La app no ejecuta las plantillas que Home Assistant procesa en el servidor para el panel de control, por lo que no sabe qué entidades devuelven y no lo adivina. Trata de manera distinta los dos tipos de entidad que usa una plantilla.
+El panel puede mostrar una pantalla de espera mientras el filtro no esté listo. Al cabo de unos 90 segundos, puede abrir el panel de control sin filtrar y seguir comprobando el filtro en segundo plano.
 
-Las entidades que una plantilla solo **lee**, como un estado comprobado en una condición, no necesitan nada. Home Assistant procesa la plantilla y envía el resultado por una suscripción independiente que el filtro no toca. Es normal que esas entidades no aparezcan en las listas de Entidades; añadirlas solo ampliaría la suscripción sin beneficio.
+El panel puede pedirte que tomes una decisión. Puedes ignorar las reglas que lo permitan y continuar, desactivar el filtrado o revisar las reglas. Para revisarlas, selecciona **Abrir ajustes de entidades** o abre `http://<panel>:8888/entities` desde otro dispositivo.
 
-Las entidades que una plantilla **devuelve** son distintas. Se convierten en tarjetas que leen su estado mediante la suscripción filtrada, así que deben estar en ella. El panel no puede descubrirlas sin ejecutar la plantilla. Continuar tras una comprobación de descubrimiento tampoco las añade: esa decisión solo permite continuar las actualizaciones automáticas sin ellas.
+Puedes volver a habilitar las reglas ignoradas en la página Entidades. Tras una actualización de la app del panel, el propio panel puede ignorar algunas reglas.
 
-Para añadir una, escribe parte de su nombre o ID en el buscador de la parte superior de Entidades. Busca en el catálogo de Home Assistant sincronizado con el panel, no solo en las entidades encontradas, y muestra cuántas coincidencias contiene cada tabla. Pon cada entidad necesaria en **Anclada**. La fijación manual permanece hasta que la retires, incluso tras cambios del panel de control y nuevos análisis.
+<a id="reset-learned-data"></a>
 
 ### Restablecer los datos aprendidos
 
-Usa **Restablecer datos aprendidos** en Entidades si las pruebas de un panel de control anterior o decisiones manuales previas hacen engañoso el candidato. Tras confirmar, borra la pertenencia y las pruebas aprendidas, las fijaciones y exclusiones manuales y las decisiones de seguridad ignoradas. Conserva el filtro activo conocido como correcto y el catálogo de Home Assistant usado para los nombres del candidato, e inicia otro análisis si el aprendizaje está activo. El restablecimiento reconstruye el candidato sin ampliar inmediatamente la suscripción a todos los estados de Home Assistant.
+Si las sugerencias son engañosas, usa **Restablecer datos aprendidos** en la página Entidades. Se borran los anclajes y las exclusiones manuales, las decisiones de seguridad ignoradas y todo lo aprendido sobre el panel de control. El filtro activo se mantiene.
+
+<a id="startup-and-recovery"></a>
+
+## Inicio y recuperación
+
+Desliza hacia abajo desde el borde superior de la pantalla para recargar el panel de control. En la app del panel 1.0, hazlo dos veces seguidas rápidamente para una recarga completa.
+
+| Qué ves                                                                                               | Qué hacer                                                                                                                                                                               |
+| ----------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Volviendo a conectar con Home Assistant…** o un aviso de que se está deteniendo o está sin conexión | Espera. El panel sigue intentando conectarse.                                                                                                                                           |
+| Instrucciones de inicio de sesión                                                                     | Home Assistant ha rechazado el inicio de sesión. Sigue las instrucciones.                                                                                                               |
+| **Es necesario actualizar Home Assistant**                                                            | Actualiza Home Assistant a la versión 2026.4.2 o posterior y selecciona **Reintentar**.                                                                                                 |
+| **El visor web de este panel es demasiado antiguo**                                                   | [Actualiza WebView](/es/hardware/guides/update-the-webview/). Si el mensaje persiste, reinicia el panel. No basta con pulsar **Reintentar** para que el panel detecte el nuevo WebView. |
+| El lanzador de administración en lugar del panel de control                                           | La página del panel de control ha fallado repetidamente. Consulta [Solución de problemas](/es/manage/troubleshooting/#the-dashboard-is-blank-half-drawn-or-full-of-script-errors).      |
+
+<a id="dashboard-appearance-and-the-android-lock"></a>
+
+## Aspecto del panel de control y bloqueo de Android
+
+Estos controles están en los ajustes avanzados de la página Configurar:
+
+| Opción de Configurar                                                        | Qué hace                                                                                                                                                                                                                                                                                                                                            |
+| --------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Ocultar navegación de Home Assistant (nativa)** (desactivada por defecto) | Pide a Home Assistant que oculte su navegación. Solo para el renderizador integrado. No bloquea Android.                                                                                                                                                                                                                                            |
+| **Ocultar barras del sistema Android** (activada por defecto)               | Oculta las barras de estado y navegación de Android. Desliza desde un borde para mostrarlas. Solo para el renderizador integrado. No impide salir de la app.                                                                                                                                                                                        |
+| **Bloquear Android en el panel de control** (desactivada por defecto)       | Oculta las barras del sistema Android y vuelve al panel de control en unos tres segundos si se abre otra app o la vista de aplicaciones recientes. Requiere [root y depuración por red](/es/hardware/guides/root-access/) y no tiene efecto sin root. Disuade del uso ocasional, pero no es una barrera de seguridad frente a una persona decidida. |
+
+Activa **Ocultar navegación de Home Assistant (nativa)** solo cuando nadie necesite esa navegación en el panel.
+
+Antes de activar **Bloquear Android en el panel de control**, prueba las formas de salir del bloqueo:
+
+- la página Configurar;
+- el interruptor **Bloqueo de Android en el panel de control** del dispositivo del panel en Home Assistant, que se crea deshabilitado, así que habilítalo primero;
+- `adb`;
+- siete toques rápidos en la esquina superior izquierda, que desactivan el bloqueo;
+- el intervalo de 60 segundos sin bloqueo tras reiniciar, antes de que vuelva a aplicarse.
+
+Con la app del panel 1.1 y la integración 1.1, **Todos los paneles → Ajustes → Renderizador integrado** permite configurar valores compartidos para el tema del panel de control, el retorno tras un periodo de inactividad, las barras del sistema Android y la navegación de Home Assistant. Cada panel puede conservar un valor propio.
+
+<a id="gestures"></a>
+
+## Gestos
+
+En Panel Assistant 1.1, con la app del panel 1.1, usa la tarjeta **Gestos** de **Todos los paneles → Ajustes**. Permite elegir qué hace cada gesto en todos los paneles. Para cambiar un solo panel, usa **Configurar para este panel** en la tarjeta **Gestos** de su página Configurar.
+
+Al principio, solo el deslizamiento desde el borde superior tiene una acción asignada. Puedes configurar:
+
+- un deslizamiento hacia abajo desde el borde superior o hacia dentro desde el borde izquierdo o derecho;
+- un deslizamiento con dos dedos en cualquier dirección o un doble toque con dos dedos;
+- una pulsación prolongada en cualquier esquina;
+- el gesto de pasar la mano.
+
+Un gesto puede cambiar la vista del panel de control, abrir o recargar un panel de control, controlar la pantalla o el brillo, o iniciar Assist. También puede encender o apagar las luces del área del panel, ejecutar un script o una automatización de Home Assistant o enviar un evento de gesto.
+
+No se pueden cambiar el deslizamiento hacia arriba desde el borde inferior, los siete toques en la esquina superior izquierda ni la activación por toque.
+
+<a id="theming"></a>
 
 ## Temas
 
-**Tema del panel de control** (Configurar y después Renderizador integrado) decide quién elige entre claro y oscuro:
+Configura **Tema del panel de control** en la página Configurar, en **Renderizador integrado**:
 
-- **Seguir Home Assistant** (predeterminado) deja la decisión a Home Assistant. El panel solo aporta un punto de partida: en Android 13 y posteriores sigue el ajuste del sistema en tiempo real; en Android 10 a 12 lo sigue al cargar; en Android 9 y anteriores lo determina **Modo oscuro** (Configurar y después Pantalla). Un tema elegido en Home Assistant tiene prioridad.
-- **Ambiente** elige claro u oscuro a partir del modelo de la habitación usado por Brillo automático. Esta debe estar activa; hasta recibir lecturas útiles sigue Home Assistant. El cambio requiere un minuto completo de luz u oscuridad sostenida.
-- **Oscuro** y **Claro** dejan la elección al panel. Sirven para mantener un aspecto fijo en un panel de pared.
+- **Seguir Home Assistant** (predeterminado) deja que Home Assistant elija entre claro y oscuro.
+- **Ambiente** se adapta a la luz de la habitación y requiere que esté activado el brillo automático. Para que cambie el tema, la luz o la oscuridad debe mantenerse durante un minuto completo.
+- **Oscuro** y **Claro** mantienen un aspecto fijo.
 
-Forzar un tema cambia el modo claro u oscuro y conserva el nombre del tema seleccionado y sus ajustes de color personalizados. Volver a **Seguir Home Assistant** restaura el modo anterior o el automático si no se había elegido ninguno. El modo que fuerza el panel nunca se guarda en la cuenta de Home Assistant.
+Con **Seguir Home Assistant**, el punto de partida depende de la versión de Android:
 
-Un tema con nombre de Home Assistant que solo define un modo aún puede determinar el aspecto. Si Home Assistant prevalece sobre el modo solicitado por el panel, la tarjeta **Diagnóstico en tiempo de ejecución** de la interfaz web lo indica y la línea `[renderer]` del informe `/diag` incluye `theme_overridden=true`.
+- **Android 13 y posteriores:** sigue el ajuste del sistema en tiempo real.
+- **Android 10 a 12:** sigue el ajuste del sistema al cargar el panel de control.
+- **Android 9 y anteriores:** sigue el interruptor **Modo oscuro** de la página Configurar, en **Pantalla**.
 
-La interfaz web del panel es independiente de todo esto y siempre sigue el navegador desde el que la miras.
+Home Assistant aún puede imponer su elección sobre la del panel, por ejemplo, con un tema que solo tenga un modo.
 
-## Usar una app de panel de control independiente
-
-Si necesitas alguna capacidad de [Límites](#límites), abre Configurar y selecciona la otra app instalada en **Aplicación del panel de control**. Guarda el cambio para cambiar de app. No elijas **automático** para ello: esa opción usa el renderizador integrado siempre que está listo.
+<a id="limits"></a>
 
 ## Límites
 
-- **Un servidor de Home Assistant por panel de control.** El renderizador integrado no recibe las notificaciones push de Android de la app Companion. Con la app del panel 1.1 y la integración 1.1, admite [tarjetas de notificación en el panel](/es/manage/notifications/), con un sonido local en los paneles compatibles. Para usar varios servidores o recibir notificaciones push de Companion, utiliza una app independiente que lo admita. El control por voz de Assist lo proporciona el [asistente de voz](/es/manage/voice-assistant/) del propio panel con micrófono, sea cual sea la app activa.
-- **Sin selector de archivos ni reproducción de tipo casting.** El renderizador integrado admite vídeo del panel de control a pantalla completa.
-- Sigue haciendo falta un **WebView del sistema compatible** para dibujar el frontend de Home Assistant. Uno obsoleto genera un aviso de salud en la interfaz web; actualízalo con el [método de tu panel](/es/hardware/guides/update-the-webview/).
-- Inicio de sesión en el navegador y la instalación avanzada no interactiva funcionan sin root.
+- Requiere **Home Assistant 2026.4.2 o posterior**.
+- Requiere un [Android System WebView actualizado](/es/hardware/guides/update-the-webview/) que admita receptores WebMessage y scripts al inicio del documento.
+- Muestra un servidor de Home Assistant por panel de control.
+- No recibe las notificaciones push de Android de la app Companion. Con la app del panel 1.1 y la integración 1.1, admite [tarjetas de notificación en el panel](/es/manage/notifications/).
+- No tiene selector de archivos ni reproducción de tipo casting. El vídeo del panel de control funciona a pantalla completa.
+- HTTPS con una autoridad de certificación privada funciona una vez que instalas la autoridad en el panel.
+
+El [control por voz de Assist](/es/manage/voice-assistant/) funciona con cualquier app de panel de control en un panel con micrófono.
+
+<a id="using-a-separate-dashboard-app-instead"></a>
+
+## Usar una app de panel de control independiente
+
+Usa una si necesitas varios servidores de Home Assistant o las notificaciones push de Companion.
+
+1. Abre la página Configurar y muestra los ajustes avanzados de la tarjeta **Panel de control**.
+2. En **Aplicación del panel de control**, selecciona la otra app instalada. El cambio se aplica de inmediato. No elijas **Automático**, que usa el renderizador integrado siempre que está listo.

@@ -1,35 +1,53 @@
 ---
 title: Sicurezza dell'installazione
-description: Cosa controlla Panel Assistant prima di modificare un pannello, perché è sicuro ripetere un’installazione interrotta e cosa salva prima di un aggiornamento.
-sourceCommit: 761d6a72fee28ab8639a6dca9fa60452d2cb5ff7
+description: Come eseguire il backup di un pannello, cosa viene salvato prima di un aggiornamento e cosa fare se un’installazione si interrompe a metà.
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
-
-Panel Assistant installa e aggiorna i pannelli da Home Assistant ed è progettato perché un’installazione dia lo stesso risultato sia eseguendola una sola volta sia ripetendola dopo un’interruzione. Questa pagina descrive cosa controlla e cosa conserva.
-
-## Controlli prima di qualsiasi modifica
-
-Entrambi i programmi di installazione esaminano il pannello prima di modificarlo. Quello di rete controlla cosa è già presente e ti chiede di confermare l’installazione; un pannello che esegue già l’app del pannello viene adottato anziché reinstallato. Il programma di installazione USB non sovrascrive un’altra installazione esistente: se è già installata esattamente la build selezionata, ne completa la configurazione; se è installata un’altra build, la ricollega a Panel Assistant senza installare un aggiornamento.
-
-La versione proviene dal tuo Home Assistant. Home Assistant la controlla prima di passarla al programma di installazione: al pannello non arriva nulla che Home Assistant non abbia verificato. [Installare via USB](/it/install/install-over-usb/) e [Aggiungere un pannello](/it/install/installing-ha-paneld/) descrivono i due percorsi.
-
-## Si può ripetere in sicurezza
-
-Un’installazione che si ferma a metà può essere ripetuta. Via USB, il programma di installazione conserva l’avanzamento nel browser, controlla il passaggio interrotto prima di fare altro e riprende da lì anziché ricominciare. Via rete, aggiungere di nuovo il pannello con lo stesso indirizzo fa sì che Home Assistant lo ricontrolli prima di modificare qualsiasi cosa; se l’app del pannello è già installata, Home Assistant la collega senza installare nulla.
-
-Quando Home Assistant non riesce a stabilire fin dove sia arrivata l’installazione, si ferma anziché tirare a indovinare e lo indica nel messaggio. La [risoluzione dei problemi](/it/manage/troubleshooting/#uninstallazione-di-rete-si-è-interrotta) spiega ogni messaggio e cosa fare dopo.
 
 <span id="backed-up-before-every-update"></span>
 
 <a id="backed-up-before-app-updates"></a>
 
-<a id="backup-prima-di-ogni-aggiornamento"></a>
-
 ## Backup prima degli aggiornamenti dell’app
 
-Prima di aggiornare l’app del pannello da Home Assistant, Panel Assistant verifica una copia di backup delle impostazioni del pannello. Panel Assistant 1.0.3 conserva fino a cinque backup per pannello. Panel Assistant 1.1 conserva i backup in base a quanto sono recenti e mantiene anche fino a cinque delle istantanee più recenti acquisite prima degli aggiornamenti per ciascun pannello. Dopo aver aggiornato l’app, controlla che il pannello sia tornato a funzionare correttamente.
+Esegui sempre un backup completo prima di rimuovere l’app o cancellarne i dati. Fallo anche prima di aggiornare l’app, perché il backup automatico può non riuscire.
 
-Prima di una modifica di cui non sei sicuro, e sempre prima di rimuovere l’app o cancellarne i dati, esegui tu stesso un backup completo. Nell’interfaccia web del pannello, apri **Installa**, poi scegli **Scarica backup** in **Backup e ripristino**. Verifica che il file scaricato non sia vuoto. Con una passphrase viene creato un file `.hpb` cifrato. Se scegli esplicitamente un backup non cifrato, ottieni un file `.zip`. Il backup contiene le impostazioni, lo stato persistente del pannello e il catalogo dei profili. Se la casella **Con accesso a Home Assistant Companion** o **Credenziali Home Assistant Companion**, a seconda della versione, è disponibile e selezionata, il backup include anche quell’accesso. Entrambi i formati possono contenere credenziali. Conserva il backup in un luogo sicuro. Il pannello apprende di nuovo il catalogo delle entità e le cronologie di prossimità e ambientali, che non vengono ripristinati dal backup. Per ripristinare il backup, usa **Ripristino** sulla stessa pagina **Installa**.
+1. In Home Assistant, scegli il pannello nella barra laterale di Panel Assistant.
+2. Apri **Installa**. In **Backup e ripristino**, scegli **Scarica backup**.
+3. Imposta una passphrase per ottenere un file `.hpb` cifrato. Se perdi la passphrase, non puoi recuperarla. Un backup non cifrato è un file `.zip`.
+4. Verifica che il file scaricato non sia vuoto e conservalo in un luogo sicuro. Entrambi i formati possono contenere credenziali.
 
-## Cosa Panel Assistant lascia intatto
+Per ripristinare il backup, apri **Installa**, poi **Ripristino**. Il risultato appare nella stessa scheda.
 
-Panel Assistant non riscrive il firmware di un pannello né gli dà accesso root, e non tocca mai il suo firmware. Il backup e il ripristino del firmware su alcuni pannelli con root sono un’operazione manuale separata, descritta in [backup e ripristino del firmware](/it/hardware/guides/firmware-backup-and-restore/). [Aggiornamenti e ripristino](/it/manage/updates-and-recovery/) descrive cosa si può recuperare quando qualcosa va storto.
+In Panel Assistant 1.1 puoi anche ripristinare un backup automatico da **Tutti i pannelli → Backup** nella barra laterale.
+
+Il backup contiene le impostazioni, lo stato salvato del pannello e il catalogo dei profili. Include anche le credenziali di accesso a Home Assistant Companion se la casella **Includi le credenziali di accesso a Home Assistant Companion** è disponibile e selezionata. Dopo un ripristino, il pannello ricostruisce il catalogo delle entità e la cronologia dei dati di prossimità e quella dei dati ambientali.
+
+Prima di ogni aggiornamento dell’app da Home Assistant, Panel Assistant tenta di eseguire un backup delle impostazioni. Se il backup non riesce:
+
+- **Panel Assistant 1.0** interrompe l’aggiornamento. Conserva fino a cinque backup per pannello.
+- **Panel Assistant 1.1** si ferma se il pannello rimane occupato. Nella maggior parte degli altri casi, aggiorna l’app senza un nuovo backup e mostra la notifica **Backup prima dell’aggiornamento non riuscito**. Conserva i backup in base alla loro età e mantiene anche fino a cinque delle istantanee più recenti acquisite prima degli aggiornamenti per ciascun pannello.
+
+<a id="if-an-install-stops-part-way"></a>
+
+## Se un’installazione si interrompe a metà
+
+Puoi ripetere l’installazione, ma prima controlla se c’è un messaggio.
+
+- **Via rete:** se Home Assistant mostra un messaggio, [cercalo nella sezione Risoluzione dei problemi](/it/manage/troubleshooting/#a-network-install-stopped-partway) e segui le istruzioni. Altrimenti, aggiungi di nuovo il pannello con lo stesso indirizzo. Home Assistant controlla il pannello prima di modificare qualsiasi cosa.
+- **Via USB:** segui le eventuali istruzioni del programma di installazione. Se l’hai chiuso, riaprilo da Home Assistant nello stesso browser. Il programma controlla il passaggio interrotto, poi riprende l’installazione.
+
+<a id="if-the-panel-app-is-already-installed"></a>
+
+## Se l’app del pannello è già installata
+
+- **Via rete:** Home Assistant collega il pannello senza installare nulla.
+- **Via USB:** se sul pannello è installata esattamente la versione che hai selezionato, il programma di installazione completa la configurazione. Se è installata un’altra versione, ricollega il pannello senza [aggiornare l’app](/it/manage/updates-and-recovery/).
+
+<a id="what-panel-assistant-leaves-alone"></a>
+
+## Cosa non modifica Panel Assistant
+
+L’installazione imposta l’app come schermata Home del pannello e modifica alcune impostazioni di Android. Prima di iniziare, leggi [cosa cambia con la configurazione](/it/install/installing-ha-paneld/#on-the-panel).
+
+Panel Assistant non esegue mai il root di un pannello né ne modifica il firmware. Su alcuni pannelli con root puoi [eseguire tu stesso il backup del firmware](/it/hardware/guides/firmware-backup-and-restore/).

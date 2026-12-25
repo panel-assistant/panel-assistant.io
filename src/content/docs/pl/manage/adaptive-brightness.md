@@ -1,46 +1,58 @@
 ---
 title: Jasność adaptacyjna
 description: Pozwól panelowi nauczyć się warunków oświetlenia w pomieszczeniu i samodzielnie ustawiać jasność ekranu, bez automatyzacji w Home Assistant.
-sourceCommit: 8fecd1a461bf69f6e831d11b1f9f01993c603b1f
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-Jasność adaptacyjna to opcjonalny regulator działający na panelu, który uczy się typowego wzorca oświetlenia otoczenia i dostosowuje jasność ekranu bez automatyzacji w Home Assistant. Domyślnie jest wyłączony, a zwykłe sterowanie jasnością ręcznie lub przez Home Assistant jest dostępne niezależnie od tego, czy regulator jest włączony, czy wyłączony.
+Jasność adaptacyjna uczy się typowych warunków oświetlenia wokół panelu i dostosowuje do nich jasność ekranu. Domyślnie jest wyłączona.
+
+<a id="turn-it-on"></a>
+
+## Włącz jasność adaptacyjną
+
+1. Na stronie urządzenia panelu w Home Assistant wybierz **Odwiedź**, a następnie otwórz zakładkę **Konfiguracja**.
+2. Znajdź kartę **Wyświetlacz**. Jeśli nie ma na niej pola **Źródło światła otoczenia**, wybierz **Zaawansowane** u góry strony.
+3. Pozostaw pole **Źródło światła otoczenia** puste, aby używać własnego czujnika światła panelu. Jeśli panel nie ma takiego czujnika, czujnik się nie nadaje lub inny jest lepiej umiejscowiony, wybierz encję natężenia oświetlenia innego czujnika z Home Assistant.
+4. Włącz opcję **Automatyczna jasność**.
+
+Bez działającego źródła danych o oświetleniu jasność adaptacyjna jest niedostępna. Zmiana jasności ekranu nie wymaga uprawnień root, ale możliwość odczytu własnego czujnika światła panelu może zależeć od modelu.
 
 ![Zakładka Konfiguracja w interfejsie internetowym panelu, z kartą Wyświetlacz pokazującą Źródło światła otoczenia, Automatyczną jasność, Poziom minimalny, Czułość oraz wykres uczenia się dobowego wzorca oświetlenia otoczenia](/screenshots/ui-configure-dark.png)
 
-## Wybierz źródło danych o oświetleniu
+Panel uczy się typowych warunków oświetlenia dla każdej pory dnia na podstawie odczytów z maksymalnie siedmiu dni. Jeśli korzysta z encji Home Assistant, może zacząć od zapisanej historii tej encji z maksymalnie siedmiu dni.
 
-Otwórz **Konfiguracja**, następnie **Wyświetlacz** i wybierz **Źródło światła otoczenia**:
+<a id="tune-it"></a>
 
-- Pozostaw to pole puste, aby używać własnego czujnika światła panelu, gdy zarówno aktywny profil sprzętowy, jak i bieżące sprawdzenie możliwości panelu udostępniają taki czujnik.
-- Wybierz jedną encję natężenia oświetlenia z Home Assistant, gdy panel nie ma odpowiedniego własnego czujnika lub gdy czujnik w innym miejscu pomieszczenia lepiej odzwierciedla oświetlenie rzeczywiście widziane przez ludzi.
+## Dostosuj ustawienia
 
-Dane ze źródła w Home Assistant są odczytywane przez pojedynczą subskrypcję tej jednej encji, a nie przez pełny strumień stanów. Jeśli żadne ze źródeł nie jest dostępne, aplikacja panelu pozostawia sterowanie adaptacyjne niedostępne, zamiast zgadywać na podstawie pory dnia.
+Te zaawansowane ustawienia pojawiają się po włączeniu opcji **Automatyczna jasność**. Jeśli ich nie widzisz, wybierz **Zaawansowane** u góry strony.
 
-Gdy źródłem jest encja natężenia oświetlenia z Home Assistant, panel może wstępnie zasilić wyuczony wzorzec istniejącą historią tej encji z maksymalnie siedmiu dni. Daje to automatycznej jasności przydatny punkt wyjścia, bez czekania na zgromadzenie nowych odczytów. Wymaga to zapisywania historii encji oraz dostępności usługi historii Home Assistant; jeśli nie zostanie zwrócona żadna użyteczna historia, uczenie rozpocznie się po prostu od nowych odczytów.
+- **Poziom minimalny** określa najniższą jasność, jaką może wybrać sterowanie automatyczne, w zakresie od 4% do 99%. Podnieś go, jeśli ekran jest zbyt ciemny.
+- **Poziom maksymalny** wyznacza górną granicę automatycznej jasności w zakresie od 5% do 100%, powyżej wybranego minimum. Obniż go, jeśli ekran jest zbyt jasny.
+- **Czułość**, domyślnie 50%, określa, jak silnie ekran reaguje na utrzymujące się lub gwałtowne odchylenie od typowego oświetlenia. Zmniejsz ją, jeśli po włączeniu lampy jasność ekranu gwałtownie się zmienia. Przy 0% ekran korzysta wyłącznie z wyuczonego wzorca.
 
-## Włącz i dostosuj
+Żaden z tych poziomów nie ogranicza jasności ustawianej ręcznie. W początkowej fazie uczenia ekran dostosowuje jasność do zmierzonego oświetlenia niezależnie od ustawienia **Czułość**.
 
-Włącz opcję **Automatyczna jasność** na tej samej karcie Wyświetlacz. Regulator przechowuje na panelu historię oświetlenia otoczenia z maksymalnie siedmiu dni i uczy się typowego wzorca dla każdej pory dnia. Krótkotrwały wzrost ponad ten wzorzec, na przykład po włączeniu światła w pomieszczeniu, może podnieść proponowany poziom powyżej poziomu bazowego.
+Siedmiodniowy wykres pokazuje zaobserwowany zakres, wyuczony poziom bazowy i proponowany poziom.
 
-**Poziom minimalny** określa najniższy poziom proponowany przez sterowanie automatyczne i przeskalowuje wyuczony zakres między wartościami **Poziom minimalny** i **Poziom maksymalny**. Można go ustawić od 4% do 99%. Dolna granica 4% odpowiada minimalnemu poziomowi samego podświetlenia (nigdy nie gaśnie), więc niższa wartość zmieniałaby tylko ustawienie, bez żadnej zmiany na ekranie. Nie ogranicza to jasności ustawianej ręcznie, którą nadal można ustawić niżej.
+<a id="change-brightness-by-hand"></a>
 
-**Poziom maksymalny** wyznacza górną granicę automatycznej jasności w zakresie od 5% do 100%, powyżej wybranego minimum. Nie ogranicza jasności ustawianej ręcznie.
+## Zmień jasność ręcznie
 
-**Czułość** określa, w jakim stopniu różnica względem wyuczonego wzorca wpływa na jasność ekranu, gdy regulator uzna tę różnicę za rzeczywistą. Przy 0% ignoruje różnicę i korzysta wyłącznie z wyuczonego wzorca. Niższe wartości zapewniają stabilniejszą reakcję, a domyślne 50% pozostawia taki sam zakres regulacji w obu kierunkach. Nie jest to bezpośrednie sterowanie podążające za oświetleniem: krótkotrwałe rozjaśnienie wywołuje reakcję dopiero wtedy, gdy utrzymuje się wystarczająco długo lub jest wystarczająco gwałtowne, by zostać uwzględnione, w początkowej fazie rozgrzewania ekran podąża za wygładzonym pomiarem oświetlenia niezależnie od Czułości; ustawienie zaczyna działać, gdy model nadal się uczy.
+Po ręcznej zmianie jasności sterowanie automatyczne ma początkowo niewielki wpływ i stopniowo odzyskuje pełną kontrolę w ciągu czterech godzin. Aby od razu przywrócić pełną kontrolę, w zakładce **Konfiguracja** wybierz **Przywróć pełne sterowanie automatyczne**.
 
-Siedmiodniowy wykres pokazuje podgląd zaobserwowanego zakresu, wyuczonego poziomu bazowego i proponowanego poziomu przed uruchomieniem regulatora lub podczas jego działania. Niezapisane zmiany ustawień Poziom minimalny, Poziom maksymalny i Czułość są widoczne w podglądzie bez nadpisywania zapisanej historii.
+<a id="start-learning-again"></a>
 
-Historia jest przypisana do wybranego źródła oraz ogólnego kontekstu pomieszczenia i czasu, określanego na podstawie lokalizacji i strefy czasowej w Home Assistant. Istotna zmiana lokalizacji, strefy czasowej lub źródła rozpoczyna osobną historię, zamiast po cichu stosować to, czego regulator nauczył się w innym kontekście.
+## Rozpocznij uczenie od nowa
 
-## Ręczne zmiany i przywracanie
+Po przeniesieniu panelu wybierz **Wyczyść historię uczenia** obok opcji **Przywróć pełne sterowanie automatyczne**. Zrób to samo, gdy ostatni tydzień nie odzwierciedla już warunków w pomieszczeniu.
 
-Ręczna zmiana jasności zapisuje tymczasową preferencję na cztery godziny, aby regulator nie zaczął od razu działać wbrew osobie, która dokonała zmiany. Automatyczne zmiany początkowo mają 20% wpływu i odzyskują pełną kontrolę w miarę płynnego wygaszania preferencji przez cztery godziny. Wybierz **Wróć do trybu automatycznego**, aby natychmiast zakończyć obowiązywanie preferencji, zamiast czekać na jej wygaśnięcie.
+Po potwierdzeniu panel usunie historię oświetlenia z siedmiu dni dla bieżącego źródła danych o oświetleniu, lokalizacji i strefy czasowej. Wybrane źródło i ustawienie **Automatyczna jasność** pozostaną bez zmian.
 
-Wybierz **Wyczyść wyuczoną historię** po przeniesieniu panelu, zmianie jego źródła danych o oświetleniu lub gdy ostatni tydzień nie odzwierciedla już warunków w pomieszczeniu. Po potwierdzeniu usuwa to siedem dni historii oświetlenia otoczenia dla bieżącego źródła i kontekstu oraz rozpoczyna uczenie od nowa. Nie zmienia wybranego źródła ani ustawienia Automatyczna jasność.
+Po zmianie źródła danych o oświetleniu panel zaczyna zapisywać osobną historię. To samo dzieje się po istotnej zmianie lokalizacji lub strefy czasowej w Home Assistant.
 
-Jasność adaptacyjna korzysta ze standardowego ustawienia jasności ekranu w systemie Android i nie wymaga uprawnień root. Odczyt czujnika światła danego panelu nadal może zależeć od sposobu dostępu do tego czujnika na danym sprzęcie; decydują o tym aktywny profil i bieżące sprawdzenie możliwości.
+<a id="use-it-from-home-assistant"></a>
 
 ## Sterowanie przez Home Assistant
 
-Jeśli panel udostępnia encję `switch.<panel>_auto_brightness`, włącza ona i wyłącza ten sam regulator. Jasność ekranu pozostaje obsługiwana przez `light.<panel>_screen`, więc zmiana jasności z Home Assistant tworzy taką samą tymczasową preferencję jak zmiana na panelu. Użyj **Wróć do trybu automatycznego** na stronie Konfiguracja, aby od razu wrócić do wyuczonego poziomu.
+Jeśli panel udostępnia encję `switch.<panel>_auto_brightness`, włącza ona i wyłącza jasność adaptacyjną. Zmiana `light.<panel>_screen` jest traktowana jak zmiana ręczna.

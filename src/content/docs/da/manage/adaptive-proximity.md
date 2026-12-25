@@ -1,42 +1,64 @@
 ---
-title: 'Adaptiv nærhedsregistrering og vækning med en håndbevægelse'
-description: 'Sådan lærer panelet at tolke sin nærhedssensor, rapporterer værdier til Home Assistant og tænder skærmen ved en håndbevægelse.'
-sourceCommit: e0363f58e1f5d1e1ef290e2bc3b240e3a89b015c
+title: Adaptiv nærhedsregistrering og vækning med en håndbevægelse
+description: Konfigurér panelets nærhedssensor, væk skærmen med en håndbevægelse, og vælg, hvornår den skal gå i dvale.
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-Nærhedssensorer på Android-vægpaneler bruger forskellige skalaer. Nogle rapporterer en afstand, andre kun to værdier. Polariteten kan være omvendt, og værdien i hvile kan variere fra enhed til enhed og mellem firmwareversioner. Panelappen bruger den aktive sensorprofils kalibrerede model eller en model, som du gemmer under den guidede opsætning. Den bruger modellen til at tolke grundniveauet, referenceværdien for nærhed og polariteten.
+For at vække skærmen med en håndbevægelse skal du åbne **Konfigurér** i [panelets webgrænseflade](/da/home-assistant/custom-integration/). Åbn **Adfærd**, og slå **Væk ved håndbevægelse** til. Funktionen er slået fra som standard.
 
-![Trin 3 af 7 i panelets guidede nærhedsopsætning. Panelet tæller ned og beder dig gå hen imod det, som du normalt ville gøre](/screenshots/proximity-setup-screen-480.gif)
+Funktionen kræver en fungerende nærhedssensor, som panelet har lært at tolke. Hvis webgrænsefladen ikke viser, at sensoren er klar, skal du køre den guidede opsætning.
+
+Nogle paneler vågner, når en hånd nærmer sig. Andre kræver to vink. Det afgør sensorprofilen eller den guidede opsætning.
 
 <a id="guided-setup"></a>
 
 ## Guidet opsætning
 
-Åbn **Konfigurér**, og gå til **Tilstedeværelse og vækning** for at se, om den aktive sensorprofil har en brugbar model. Hvis den guidede nærhedsopsætning tilbydes, kan du starte den her og følge vejledningen på panelets egen skærm. Opsætningen måler signalet med frit felt foran sensoren og under bevidste håndbevægelser. Gennemgå resultatet, og gem det på panelet.
+1. Åbn **Konfigurér** og derefter **Tilstedeværelse og vækning**.
+2. Vælg **Konfigurér nærhedsregistrering på panelet**, hvis du får muligheden.
+3. Følg vejledningen på panelets egen skærm.
+4. Gennemgå resultatet, og gem det på panelet.
 
-**Gendan profilens standardværdier** erstatter din gemte kalibrering med sensorprofilens standardværdier, hvis de findes. En sensor uden en brugbar model skal gennem den guidede opsætning, før den kan vække skærmen. Paneler med en verificeret metode til vækning ved berøring kan stadig bruge den.
+![Trin 3 af 7 i panelets guidede nærhedsopsætning. Panelet tæller ned og beder dig gå hen imod det, som du normalt ville gøre](/screenshots/proximity-setup-screen-480.gif)
+
+Opsætningen er valgfri, når **Tilstedeværelse** er indstillet til **Automatisk**, og sensoren rapporterer afstand. En sensor, der kun rapporterer tæt på eller langt væk, kræver opsætning, medmindre dens profil har standardværdier.
+
+**Gendan profilens standardværdier** erstatter din gemte kalibrering med sensorprofilens standardværdier, hvis de findes.
+
+<a id="screen-sleep"></a>
+
+## Skærmdvale
+
+Find kortet **Automatisk dvale** under **Konfigurér**. Når **Automatisk dvale** er slået til, slukker panelet skærmen, når der ikke er nogen i nærheden. **Tilstedeværelse** bestemmer, hvordan panelet registrerer det:
+
+- **Automatisk** lærer at tolke en afstandssensor ud fra dine berøringer. Andre sensorer bruger profilens standardværdier eller den guidede opsætning.
+- **Home Assistant-enhed** bruger tilstedeværelsesenheder i panelets område.
+- **Manuel** bruger målingerne fra den guidede opsætning.
+- **Hybrid** tager udgangspunkt i de målinger og fortsætter med at lære.
+
+Når panelet bruger en tilstedeværelsessensor, venter det mindst 10 minutter efter seneste registrerede tilstedeværelse eller berøring. Det kan lære at vente længere, op til en time.
+
+Hvis Tilstedeværelse er indstillet til **Fra**, eller **Home Assistant-enhed** ikke har en brugbar enhed, slukker skærmen efter den tid, der er angivet i **Forsinkelse efter sidste berøring**. Standarden er 30 sekunder uden berøring.
+
+<a id="room-lights"></a>
+
+### Lys i rummet
+
+**Lys i rummet tæller som tilstedeværelse** kræver Panel Assistant 1.1 og panelapp 1.1. Indstillingen er slået fra som standard. Den virker i alle tilstande under Tilstedeværelse, men kun når Automatisk dvale er slået til.
+
+Indstillingen medregner lysene i panelets område eller de lys, du selv vælger. Når et af lysene tændes, vågner skærmen. Så længe et af lysene er tændt, tæller det som tilstedeværelse.
+
+Når alle lysene er slukket, og panelet ikke registrerer nogen, slukker skærmen, når ventetiden ovenfor er gået.
 
 <a id="home-assistant-entities"></a>
 
 ## Entiteter i Home Assistant
 
-Når den lærte model er pålidelig, og den aktive hardwareprofil giver adgang til en brugbar nærhedskilde, får panelets enhed i Home Assistant følgende entiteter.
+Et panel med en fungerende nærhedssensor, som det har lært at tolke, tilføjer følgende entiteter:
 
-- `binary_sensor.<panel>_proximity` angiver, om den lærte model registrerer tilstedeværelse tæt på eller langt væk.
-- `sensor.<panel>_proximity_level` angiver en normaliseret værdi fra 0 (langt væk) til 100 (tæt på) på samme skala for alle paneler.
+- `binary_sensor.<panel>_proximity`: tæt på eller langt væk.
+- `sensor.<panel>_proximity_level`: fra 0 (langt væk) til 100 (tæt på). En sensor, der kun rapporterer tæt på eller langt væk, giver kun værdierne 0 eller 100.
 
-Begge entiteter er utilgængelige, indtil der er tilstrækkeligt med målinger, og når sensoren ikke fungerer korrekt. Panelet viser ingen tilsyneladende sikker værdi fra en model, det ikke stoler på. En sensor med kun to værdier kan stadig registrere tilstedeværelse og håndbevægelser til vækning. Panelet rapporterer kun et nærhedsniveau, når signalet understøtter det.
+Mens panelet er tilsluttet, viser begge entiteter **Ukendt**, hvis der ikke er nok data til at afgøre det, eller hvis sensoren ikke fungerer korrekt.
 
-## Skærmdvale
-
-Med **Automatisk dvale** slukker panelet skærmen, når der ikke er nogen i nærheden. **Tilstedeværelse** bestemmer, hvordan panelet registrerer det. **Automatisk** lærer at tolke nærhedssensoren ud fra dine berøringer. **Home Assistant-enhed** bruger tilstedeværelsesenheder i panelets område. **Manuel (konfigurationsguide)** bruger målingerne fra guiden, og **Hybrid** tager udgangspunkt i dem og fortsætter med at lære. Berøring af skærmen tæller altid som tilstedeværelse. Med **Fra**, eller hvis **Home Assistant-enhed** ikke har en brugbar enhed, slukker skærmen efter den tid uden berøring, der er angivet i **Forsinkelse efter sidste berøring**. Standarden er 30 sekunder.
-
-I Panel Assistant 1.1 med panelapp 1.1 kan **Lys i rummet tæller som tilstedeværelse** bruges i alle tilstande under **Tilstedeværelse**. Indstillingen er slået fra som standard. Lys i panelets område eller lys, som du selv vælger, tæller som tilstedeværelse, når de er tændt. Skærmen vågner, når et af lysene tændes. Når alle lys, der tæller med, er slukket, og ingen andre kilder registrerer tilstedeværelse, slukker skærmen tidligst efter forsinkelsen siden sidste berøring. Indstillingen har ingen virkning, når **Automatisk dvale** er slået fra. I Panel Assistant 1.1 findes **Forsinkelse efter sidste berøring** også som en talentitet på panelets enhed i Home Assistant, deaktiveret ved oprettelse.
-
-<a id="wake-on-wave"></a>
-
-## Væk ved håndbevægelse
-
-**Væk ved håndbevægelse** bruger det mønster for en hånd, der nærmer sig eller vinker, som sensorprofilen eller den guidede opsætning har verificeret. Ved en enkelt håndbevægelse reagerer panelet, når hånden nærmer sig. Ved to vink kontrollerer panelet begge bevægelser, før det tænder skærmen. Opsætningen og kortvarige udsving i hvile får ikke panelet til at tænde.
-
-Funktionen kræver en aktiv nærhedskilde og en indlært model, der er klar. Kilden kan være en almindelig Android-sensor eller en anden metode, som hardwareprofilen vælger. Panelets webgrænseflade og diagnostik viser, hvilken metode der faktisk er i brug, og om den er klar. En sensor er ikke nødvendigvis tilgængelig, blot fordi den er angivet i en profil.
+Panel Assistant 1.1 tilføjer også en numerisk entitet med navnet Forsinkelse efter sidste berøring. Den er deaktiveret ved oprettelsen.

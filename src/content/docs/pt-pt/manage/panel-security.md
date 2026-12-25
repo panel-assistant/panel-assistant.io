@@ -1,36 +1,60 @@
 ---
 title: Segurança da conta do painel e da rede
 description: Escolha a conta do Home Assistant que o painel usa e planeie o acesso do painel à rede.
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-<a id="which-home-assistant-account-does-the-panel-use"></a>
-
-## Que conta do Home Assistant usa o painel?
-
-Ao adicionar um painel novo através do Panel Assistant, o início de sessão no navegador começa normalmente com a conta do Home Assistant que já tem sessão iniciada no computador. Essa conta pode carregar painéis de controlo e comunicar com o Home Assistant de acordo com as suas permissões.
-
-Numa primeira instalação pela rede com o Panel Assistant 1.1 e uma aplicação do painel compatível, o painel pode passar a usar a conta partilhada do Panel Assistant, que só pode ser usada na rede local. Para isso, tem de configurar o painel como administrador do Home Assistant e o painel tem de aceder ao Home Assistant por HTTPS de confiança. O Panel Assistant cria este utilizador sem privilégios de administrador quando é preciso. As instalações por USB e os painéis que usam HTTP mantêm a sessão usada na configuração. Os painéis existentes mantêm a sessão atual até decidir alterá-la. Pode usar outro utilizador já existente sem privilégios de administrador se quiser ter acesso aos painéis de controlo sem acesso às definições do Home Assistant.
-
-O Home Assistant também guarda um painel de controlo predefinido e um tema para cada utilizador. O utilizador do painel pode ter um painel de controlo e uma aparência próprios para o painel de parede, sem alterar as suas escolhas no telemóvel ou no computador. O renderizador integrado usa esse painel de controlo predefinido quando **Painel de controlo inicial** (**Home dashboard**) está definido como **Automático** (**Auto**). Um painel de controlo escolhido nas definições do painel tem prioridade. Na opção **Tema do painel de controlo** (**Dashboard theme**), pode escolher **Seguir o Home Assistant** (**Follow Home Assistant**), **Claro** (**Light**) ou **Escuro** (**Dark**) para este painel sem alterar o modo claro ou escuro guardado no perfil do Home Assistant. Um tema do Home Assistant identificado pelo nome e com um único modo continua a usar o seu próprio modo.
-
-Em **Home Assistant → Perfil do utilizador → Geral**, pode definir, para o utilizador do painel, os elementos da barra lateral e a respetiva ordem, o idioma, o fuso horário e os formatos de números, datas e horas. As preferências da barra lateral aplicam-se quando esta está visível. Na primeira execução, o renderizador integrado oculta a barra lateral fixa. Ocultar um elemento da barra lateral não restringe o acesso a esse elemento. Consulte o [guia do perfil de utilizador do Home Assistant](https://www.home-assistant.io/docs/configuration/user-configuration/) para saber mais sobre estas definições da conta.
+Para dar ao painel acesso aos painéis de controlo sem acesso às definições do Home Assistant, inicie sessão no painel com um utilizador sem privilégios de administrador. Se necessário, [crie primeiro esse utilizador](https://www.home-assistant.io/docs/configuration/user-configuration/). Ocultar um elemento da barra lateral não restringe o acesso a esse elemento.
 
 <a id="change-the-panels-sign-in"></a>
 
-### Alterar a conta usada pelo painel
+## Alterar a conta usada pelo painel
 
-No Home Assistant, abra o **Panel Assistant**, selecione o painel e abra o separador **Configurar** (**Configure**). Em **Iniciar sessão no navegador** (**Browser sign-in**), escolha **Voltar a ligar** (**Reconnect**) e **Copiar ligação** (**Copy link**). Abra a ligação numa janela privada do navegador, inicie sessão no Home Assistant com a conta existente que quer usar no painel e deixe o navegador regressar ao painel. Uma janela privada ajuda se já tiver sessão iniciada como administrador no navegador habitual. Também pode abrir **Configurar** (**Configure**) diretamente no painel e iniciar sessão no navegador a partir daí. Se o Home Assistant indicar em **Configuração → Reparações** que o utilizador do painel é diferente do esperado, confirme que o novo utilizador indicado é o que escolheu.
+1. No Home Assistant, abra o **Panel Assistant**, selecione o painel e abra o separador **Configurar**.
+2. Em **Iniciar sessão no navegador**, escolha **Voltar a ligar** e **Copiar ligação**.
+3. Abra a ligação numa janela privada do navegador.
+4. Inicie sessão com a conta de utilizador existente do Home Assistant que quer usar no painel. Deixe o navegador regressar ao painel.
+5. Se em **Definições → Sistema → Reparações** aparecer **Confirmar o utilizador do Home Assistant para &lt;painel&gt;**, escolha **Rever e confirmar**. Só envie a confirmação se o utilizador indicado for o que escolheu.
 
-Para concluir o início de sessão, o navegador tem de conseguir aceder ao Home Assistant e ao endereço local do painel. O painel também tem de conseguir aceder ao Home Assistant. Se abriu **Configurar** remotamente através do Home Assistant, mas o navegador não consegue aceder ao endereço local do painel, conclua o início de sessão enquanto estiver ligado à rede do painel ou diretamente no próprio painel.
+Se o navegador não conseguir aceder ao painel, ligue-se à rede do painel. Também pode abrir **Configurar** no próprio painel e iniciar sessão aí.
+
+<a id="which-account-a-new-panel-uses"></a>
+
+## Que conta usa um painel novo?
+
+Um painel novo começa normalmente por usar a conta do Home Assistant com sessão iniciada no computador e as respetivas permissões. Nas instalações por USB e nos painéis que usam HTTP, a sessão mantém-se iniciada com a conta usada na configuração. Os painéis existentes mantêm a conta atual até a alterar.
+
+Um painel novo pode passar a usar a conta partilhada do Panel Assistant, de uso exclusivo na rede local e sem privilégios de administrador, se todas as condições seguintes se verificarem:
+
+- faz a instalação pela rede com o Panel Assistant 1.1 e uma aplicação do painel compatível;
+- usa uma conta de administrador do Home Assistant para configurar o painel;
+- o painel liga-se ao Home Assistant através de uma ligação HTTPS de confiança.
+
+<a id="give-the-panel-its-own-dashboard"></a>
+
+## Dar ao painel o seu próprio painel de controlo
+
+O Home Assistant guarda um painel de controlo predefinido e um tema para cada utilizador. Se o painel tiver um utilizador próprio, pode alterar estas definições sem afetar o telemóvel.
+
+Com o [renderizador integrado](/pt-pt/manage/built-in-renderer/), também pode definir estas opções para este painel no separador **Configurar**:
+
+- **Painel de controlo inicial**: escolha um painel de controlo ou selecione **Automático** para usar o painel de controlo predefinido do utilizador do painel.
+- **Tema do painel de controlo**: escolha **Claro**, **Escuro** ou **Seguir o Home Assistant**. Um tema com um único modo [mantém esse modo](/pt-pt/manage/built-in-renderer/#theming).
 
 <a id="put-the-panel-on-a-separate-network"></a>
 
 ## Colocar o painel numa rede separada
 
-O painel pode usar uma VLAN sem acesso à Internet se a firewall permitir que o painel e o Home Assistant comuniquem entre si e que um navegador na sua rede aceda ao painel quando for preciso iniciar sessão. O painel usa o endereço local do Home Assistant para iniciar sessão e carregar o painel de controlo. O Home Assistant também precisa de aceder ao painel para o gerir e atualizar.
+O painel pode usar uma VLAN sem acesso à Internet se a firewall continuar a permitir que:
 
-O Panel Assistant pode descarregar uma atualização verificada da aplicação do painel na máquina onde corre o Home Assistant e enviá-la para o painel pela rede local. O Home Assistant continua a precisar de acesso à origem da atualização. Nos painéis suportados, o Panel Assistant também pode descarregar uma atualização verificada do WebView e enviá-la através da ligação autenticada do painel, inclusive durante uma atualização da aplicação do painel. Este método funciona mesmo que o painel não tenha acesso à Internet. Se o Home Assistant não conseguir fornecer o ficheiro do WebView, o painel tenta descarregá-lo diretamente. Numa primeira instalação pela rede, a etapa de instalação gerida do WebView também descarrega o ficheiro diretamente no painel. Estas transferências diretas exigem que o painel tenha acesso à Internet. Tenha também em conta o [método de atualização do WebView](/pt-pt/hardware/guides/update-the-webview/) suportado pelo seu painel.
+- o painel e o Home Assistant comuniquem entre si;
+- um navegador na sua rede aceda ao painel para iniciar sessão;
+- o Home Assistant aceda à origem das atualizações.
 
-Separar as redes limita os dispositivos que conseguem aceder à interface web e à API do painel. Isso não reduz os privilégios de uma conta do Home Assistant que já tenha sessão iniciada no painel. Se o painel usar uma conta de administrador, a sessão mantém os privilégios de administrador mesmo numa VLAN isolada. Escolha a conta e as regras da firewall em função do acesso que considera adequado no painel de parede e na rede local.
+A referência de segurança indica as [portas que o painel pode abrir](/pt-pt/reference/security/#what-the-panel-opens).
 
-A interface web e os controlos habituais do painel pressupõem uma rede local de confiança. Consulte a [referência de segurança](/pt-pt/reference/security/) para saber mais sobre o acesso pela rede e o modelo de confiança do painel.
+Com este acesso, o Panel Assistant pode enviar atualizações da aplicação do painel e, nos painéis suportados, atualizações do WebView.
+
+O painel precisa de acesso à Internet para descarregar o WebView durante uma primeira instalação pela rede ou quando o Home Assistant [não o consegue fornecer](/pt-pt/hardware/guides/update-the-webview/).
+
+Uma rede separada não reduz os privilégios da conta do painel. A interface web e os controlos habituais do painel pressupõem uma [rede local de confiança](/pt-pt/reference/security/).

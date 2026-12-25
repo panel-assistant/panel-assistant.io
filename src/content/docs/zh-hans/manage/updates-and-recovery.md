@@ -1,51 +1,103 @@
 ---
 title: 更新与恢复
-description: 让面板上的应用保持最新，以及出问题时可以恢复哪些内容。
-sourceCommit: c767698ee466b6058bbede6cc7674de3040b2854
+description: 如何让面板上的应用保持最新，以及出现问题时可以恢复哪些内容。
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
+
+<a id="updating-a-panel"></a>
 
 ## 更新面板
 
-**通过 Home Assistant。**每台面板都有一个更新实体。新版本发布后，该实体会提供更新，只需按一下按钮即可安装；Panel Assistant 会安装更新，并确认面板已恢复正常运行。应使用这一途径。 [发行说明](/zh-hans/release-notes/)列出了每个版本的变化。
+1. 为确保有备份，请先[创建备份](#make-a-backup)。
+2. 在 Home Assistant 中，打开**设置 → 系统 → 更新**，找到面板的更新实体。
+3. 如果有新版本，请安装。Panel Assistant 会确认面板已恢复正常运行。
 
-只有在 Panel Assistant 或你明确请求时，更新才会开始。面板应用不会按计划安装更新。请通过 Home Assistant 安装面板应用更新。面板的**安装**标签页不再提供单独的应用版本选择器。
+在受支持的面板上，更新还可以安装兼容的 System WebView，用于显示仪表盘。如果这一步一直未完成，请在面板更新的[修复条目](/zh-hans/home-assistant/repairs/)中选择**重试**。其他面板请参阅[更新系统 WebView](/zh-hans/hardware/guides/update-the-webview/)。
 
-从 Home Assistant 启动的面板应用更新还可以在受支持的面板上安装经过验证且兼容的 System WebView。如果浏览器引擎阶段尚未完成，请使用更新修复项的 **重试** 操作。它会先检查已有进度，再请求再次尝试；不会定时重试。其他面板仍需使用 Play Store、厂商固件，或[更新系统 WebView](/zh-hans/hardware/guides/update-the-webview/)介绍的手动方式。
+<a id="automatic-updates"></a>
 
-从面板应用 1.0.5 开始，受支持且已获取 root 的面板会保留固件设定的网络 ADB 状态，设备所有者可在面板自身的设置页面开启 **Keep ADB off**，让网络 ADB 保持关闭，而无论采用哪种设置，Panel Assistant 都会通过经过身份验证的应用连接管理面板。应用更新和受支持的维护使用该连接及面板的特权安装程序。如果应用连接不再续期，或恢复操作需要，本地恢复服务可以重新开启网络 ADB。
+### 自动更新
+
+Panel Assistant 1.0 仅在你请求时更新面板。在 Panel Assistant 1.1 中，打开**所有面板 → 设置**，在**系统**下找到**自动更新面板**。
+
+- **开启：** 更新 Panel Assistant 时，也会逐台为所有面板安装对应版本的面板应用。已关机的面板会在重新开机后安装更新。
+- **关闭：** 仅在你请求时才开始更新。
+
+全新安装时默认开启。如果你在 1.1 之前就已有面板，则默认关闭。
+
+<a id="panels-that-need-adb"></a>
 
 ### 需要 ADB 的面板
 
-从 Home Assistant 安装更新时，对于无法自行安装更新的面板，Panel Assistant 会自动使用 ADB。如果面板接受连接时无需在屏幕上点击，你最初同意安装 Panel Assistant 的授权也涵盖了创建和保存 ADB 密钥，以供今后更新使用。如果面板要求在屏幕上批准，Home Assistant 会创建一个注明该面板名称并启动授权的修复条目。请按照该修复条目的指引，在对应面板上批准提示。
+有些面板无法自行安装应用更新。Panel Assistant 会通过 Android 的调试连接 ADB 更新这些面板。
+
+如果面板需要授权，Home Assistant 会显示一个注明该面板名称的修复条目。请按照修复条目的指引，在该面板上确认授权提示。
+
+你可以稍后[撤销授权](/zh-hans/install/prepare-a-panel/#1-developer-options-and-debugging-are-on)。
+
+<a id="a-panel-that-cannot-be-updated"></a>
 
 ### 无法更新的面板
 
-有些面板无法自行安装应用，只能通过 ADB 更新。对于这些面板，ADB 并非只是方便之选，而是唯一的更新途径。如果它停止工作，面板仍会正常运行，却会悄然停留在当前版本。发生这种情况时，Home Assistant 会显示一个注明面板名称的修复条目。
+如果面板需要 ADB，但 ADB 无法正常工作，面板会继续运行当前版本。Home Assistant 发现这一情况时，会显示一个注明面板名称的修复条目。在 Panel Assistant 1.1 中，如果面板已连接，通常要等到更新失败后才会发现这一情况。
 
-通常是面板上的改动导致，而不是 Home Assistant 中的改动。厂商固件更新、恢复出厂设置，或恢复出厂软件的厂商选项，都可能重新关闭 Android 的开发者选项，连带关闭 ADB。当时不会出现任何警告，因为从面板的角度看，一切正常。
+厂商固件更新、恢复出厂设置或厂商提供的恢复出厂软件选项都可能关闭 ADB。对于大多数面板，重新开启开发者选项和 USB 调试即可恢复更新，具体请参阅[准备面板](/zh-hans/install/prepare-a-panel/#1-developer-options-and-debugging-are-on)。
 
-对于大多数面板，重新开启开发者选项和 USB 调试即可恢复更新途径，步骤与首次准备该面板时相同：请参阅 [准备面板](/zh-hans/install/prepare-a-panel/#1-开启开发者选项和调试)。不同面板进入这些设置的方式不同，有些厂商会将它们隐藏在“关于”页面的一连串点击操作之后。
+如果修复条目仍然存在，或面板会自行关闭网络调试，请使用 USB 数据线。例如，Meta Portal 重启后或 Shelly Wall Display 重置后就可能出现这种情况。
 
-如果修复条目仍然存在，或面板会自行关闭网络调试，例如 Meta Portal 重启后或 Shelly Wall Display 重置后，请用 USB 将面板连接到计算机，并从 Home Assistant 启动 USB 安装程序，具体参见 [通过 USB 安装](/zh-hans/install/install-over-usb/#从-home-assistant-中开始)。无需先移除任何内容：对于已有应用的面板，安装程序不会安装任何内容。如果面板询问，请勾选**始终允许使用这台计算机进行调试**，并点按**允许**；安装程序随后会重新开启网络调试，并提示 Panel Assistant 已能再次访问面板。之后 Home Assistant 会提供该面板的更新，更新会保留设置和历史记录。
+在 Sonoff NSPanel Pro 120P 上，使用 USB 可能会清除面板上的应用和设置，因此请[先尝试通过网络连接](/zh-hans/hardware/panels/sonoff/nspanel-pro-120p/#turn-on-debugging)。
 
-如果 Home Assistant 还为该面板显示**允许更新……**，表示可以访问面板，但面板尚未接受此 Home Assistant。请打开该修复条目，或依次打开**设置**、**设备与服务**、**Panel Assistant**，选择面板的**配置**，再选择**允许更新**，然后在面板询问时点按**允许**。
+1. 如果面板直接接入市电，请先断开断路器，再将面板从墙上取下。面板连接到计算机期间，断路器必须保持断开。
+2. 通过 USB 将面板连接到计算机。
+3. 按照[通过 USB 安装](/zh-hans/install/install-over-usb/#it-starts-inside-home-assistant)中的说明，从 Home Assistant 启动 USB 安装程序。无需先卸载应用。
+4. 如果面板询问，请勾选**始终允许使用这台计算机进行调试**，并点按**允许**。等待安装程序提示 Panel Assistant 已能再次访问面板。
+5. 从 Home Assistant 安装面板更新。面板的设置和历史记录会保留。
 
-## 更新会保护什么
+如果 Home Assistant 还显示**允许在……上更新**，说明面板尚未授权此 Home Assistant 进行更新：
 
-Panel Assistant 在做出任何改动前都会检查面板。从 Home Assistant 更新面板应用之前，Panel Assistant 会验证面板设置的备份。Panel Assistant 1.0.3 为每台面板保留最多五份备份。Panel Assistant 1.1 根据备份的存放时间决定保留哪些备份，同时为每台面板另外保留最多五份最新的更新前快照。
+1. 打开该修复条目。也可以依次打开**设置**、**设备与服务**、**Panel Assistant**，选择面板的**配置**，再选择**允许更新**。
+2. 面板询问时，勾选**始终允许使用这台计算机进行调试**，并点按**允许**。
 
-在进行没有把握的改动之前，请自行备份。在面板的网页界面中打开 **安装**，再在 **备份与恢复** 中选择 **下载备份**，并保留下载的文件。输入密码会创建加密的 `.hpb` 文件。如果明确选择不加密的备份，就会得到一个 `.zip` 文件。
+<a id="what-an-update-protects"></a>
 
-在 Panel Assistant 1.1 中，如果恢复未完成，面板会开启 **REST API**。这样，您在检查恢复结果并重试时，仍可通过网络访问面板。恢复失败或只恢复了部分备份内容时都会开启此设置。如果恢复中断，面板应用会在下次启动时开启此设置。要重新关闭它，请打开面板的设置页面，在 **设置** → **系统** 下关闭 **REST API**。恢复成功后，REST API 的当前设置保持不变。如果面板无法保存更改，恢复结果中会说明这一点，面板应用会在下次启动时再次尝试保存。
+## 更新时会保护哪些内容
+
+从 Home Assistant 更新面板应用之前，Panel Assistant 会尝试创建并验证面板设置的备份。如果备份失败：
+
+- **Panel Assistant 1.0** 会停止更新。
+- **Panel Assistant 1.1** 会在面板持续忙碌时停止更新。在其他大多数情况下，即使没有新备份，也会继续更新，并显示**更新前备份失败**通知。
+
+请参阅[备份包含哪些内容以及如何恢复备份](/zh-hans/manage/install-safety/#backed-up-before-app-updates)。
+
+<a id="make-a-backup"></a>
+
+### 创建备份
+
+在进行任何没有把握的改动之前，请先备份。
+
+1. 在 Panel Assistant 侧边栏中，选择面板并打开**安装**。
+2. 在**备份与恢复**下，选择**下载备份**。输入密码以创建加密的 `.hpb` 文件，或选择未加密的 `.zip` 文件。请保留下载的文件。
+
+如需在另一台面板上使用备份，请参阅[更换损坏的面板](/zh-hans/manage/replace-a-panel/)。
+
+<a id="if-a-restore-does-not-complete"></a>
+
+### 如果恢复未完成
+
+在 Panel Assistant 1.1 中，如果恢复失败、仅恢复了部分内容或恢复中断，面板会开启 **REST API**。这样你仍可通过网络访问面板并重试。
+
+如果恢复中断，应用会在下次启动时开启此设置。如果面板无法保存更改，恢复结果中会说明这一点。应用会在下次启动时再次尝试保存。
+
+要关闭此设置，请在面板上或 Panel Assistant 侧边栏中该面板的页面上打开**配置**。**REST API** 位于**系统**下的高级设置中。如果在其他设备上通过面板地址打开页面，则无法在该页面上更改此设置。
+
+<a id="recovery"></a>
 
 ## 恢复
 
-更新后仪表盘无法加载，通常是系统 WebView 或仪表盘自身的问题。面板为此提供了自身的 [启动与恢复](/zh-hans/manage/built-in-renderer/#启动与恢复)机制。[故障排查](/zh-hans/manage/troubleshooting/)介绍了常见原因。
-
-如果没有恢复组合键的壁挂面板出现黑屏、启动器卡死或反复重启，请先参阅[恢复卡住的面板](/zh-hans/hardware/guides/rescue-a-stuck-panel/)，其中介绍了安全检查、不清除数据的恢复方法以及各面板的厂商恢复方式。
-
-应用以下层级的恢复是另一回事。Panel Assistant 从不改动面板固件，但部分已取得 root 权限的面板可以手动备份和恢复固件分区，相关步骤见 [固件备份与恢复](/zh-hans/hardware/guides/firmware-backup-and-restore/)。
+- **更新后仪表盘无法加载：** 请参阅[故障排查](/zh-hans/manage/troubleshooting/)。
+- **无按键的壁挂面板出现黑屏、启动器卡死或反复重启：** 请参阅[解救卡死的面板](/zh-hans/hardware/guides/rescue-a-stuck-panel/)。
+- **固件：** Panel Assistant 从不改动固件。在部分已取得 root 权限的面板上，你可以手动[备份和恢复固件](/zh-hans/hardware/guides/firmware-backup-and-restore/)。
 
 :::danger
-固件恢复属于实验性功能，尚未在已变砖的设备上测试。对面板分区进行操作可能导致面板无法使用，请在开始前完整阅读该文档。
+固件恢复属于实验性功能，尚未在已变砖的设备上测试。任何分区级操作都可能导致面板无法使用。请在开始前完整阅读该指南。
 :::

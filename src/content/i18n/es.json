@@ -227,5 +227,20 @@
   "hero.stage.a": "Seis escenas breves: paneles de control rápidos, un asistente de voz, notificaciones, una pantalla que se atenúa y entra en reposo, actualizaciones de Home Assistant y copias de seguridad, entidades y registros.",
   "hero.stage.b": "Se detecta un panel en la red o se instala por USB desde el navegador. Después, un asistente completa la configuración.",
   "hero.stage.c": "Un panel de pared y la ventana de Home Assistant que lo gestiona funcionan en sincronía: el panel se añade desde Home Assistant, responde a un toque, entra en reposo, se reactiva y responde a una petición de voz.",
-  "hero.stage.d": "Cinco paneles de pared distintos muestran el mismo panel de control de Home Assistant, se iluminan, se atenúan y se reactivan a la vez."
+  "hero.stage.d": "Cinco paneles de pared distintos muestran el mismo panel de control de Home Assistant, se iluminan, se atenúan y se reactivan a la vez.",
+  "sidebar.change_dashboard": "Cambiar el panel de control",
+  "sidebar.dashboard_kiosk_lock": "Panel de control y bloqueo en modo quiosco",
+  "sidebar.fix_maintain": "Solución de problemas y mantenimiento",
+  "sidebar.rescue_panel": "Recuperar un panel bloqueado",
+  "sidebar.slow_dashboard": "Panel de control lento",
+  "sidebar.update_webview": "Actualizar WebView",
+  "sidebar.send_support_report": "Enviar un informe al servicio técnico",
+  "sidebar.remove_panel_assistant": "Eliminar Panel Assistant",
+  "sidebar.firmware_root": "Firmware y acceso root",
+  "sidebar.firmware_versions": "Versiones de firmware",
+  "sidebar.root_access": "adb y acceso root",
+  "sidebar.firmware_backup": "Copia de seguridad y restauración del firmware",
+  "sidebar.entities_services": "Entidades y servicios",
+  "sidebar.frontend_floor": "Requisitos mínimos de la interfaz moderna",
+  "sidebar.replace_panel": "Sustituir un panel averiado"
 }

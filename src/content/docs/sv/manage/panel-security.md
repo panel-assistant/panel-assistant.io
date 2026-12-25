@@ -1,36 +1,60 @@
 ---
 title: Panelens konto och nätverkssäkerhet
 description: Välj vilket Home Assistant-konto panelen ska använda och planera panelens nätverksåtkomst.
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-<a id="which-home-assistant-account-does-the-panel-use"></a>
-
-## Vilket Home Assistant-konto använder panelen?
-
-När du lägger till en ny panel från Panel Assistant börjar inloggningen via webbläsaren normalt med det Home Assistant-konto som redan är inloggat på datorn. Kontot kan läsa in kontrollpaneler och kommunicera med Home Assistant enligt sina behörigheter.
-
-Vid en ny nätverksinstallation med Panel Assistant 1.1 och en kompatibel panelapp kan panelen byta till det delade Panel Assistant-kontot, som bara får användas lokalt. Det kräver att du konfigurerar panelen som administratör i Home Assistant och att panelen ansluter till Home Assistant över betrodd HTTPS. Panel Assistant skapar vid behov användaren, som saknar administratörsbehörighet. USB-installationer och paneler som använder HTTP behåller inloggningen från konfigurationen. Befintliga paneler behåller sin nuvarande inloggning tills du väljer att ändra den. Du kan använda en separat, befintlig användare utan administratörsbehörighet om du vill ha tillgång till kontrollpaneler utan åtkomst till inställningarna i Home Assistant.
-
-Home Assistant sparar också en standardkontrollpanel och ett tema för varje användare. Panelens användare kan ha en egen kontrollpanel och ett eget utseende på väggen utan att valen på din telefon eller dator ändras. Den inbyggda renderaren använder standardkontrollpanelen när **Startinstrumentpanel** (**Home dashboard**) är inställd på **Automatiskt** (**Auto**). En kontrollpanel som valts i panelens inställningar har företräde. Under **Tema för instrumentpanelen** (**Dashboard theme**) kan du välja **Följ Home Assistant** (**Follow Home Assistant**), **Ljust** (**Light**) eller **Mörkt** (**Dark**) för den här panelen utan att ändra valet av ljust eller mörkt läge i Home Assistant-profilen. Ett namngivet Home Assistant-tema med bara ett läge använder fortfarande sitt eget läge.
-
-Under **Home Assistant → Användarprofil → Allmänt** kan du välja vilka objekt som visas i panelanvändarens sidofält och i vilken ordning, samt ställa in språk, tidszon och format för tal, datum och tid. Inställningarna för sidofältet gäller när det visas. Den inbyggda renderaren döljer det dockade sidofältet vid första starten. Om du döljer ett objekt i sidofältet begränsas inte åtkomsten till objektet. Läs mer om kontoinställningarna i [Home Assistants guide till användarprofilen](https://www.home-assistant.io/docs/configuration/user-configuration/).
+Om du vill ge panelen tillgång till instrumentpaneler utan åtkomst till inställningarna i Home Assistant loggar du in på panelen som en användare utan administratörsbehörighet. [Skapa användaren först](https://www.home-assistant.io/docs/configuration/user-configuration/) om det behövs. Om du döljer ett objekt i sidofältet begränsas inte åtkomsten till objektet.
 
 <a id="change-the-panels-sign-in"></a>
 
-### Byt konto för panelens inloggning
+## Byt konto för panelens inloggning
 
-Öppna **Panel Assistant** i Home Assistant, välj panelen och öppna fliken **Konfigurera** (**Configure**). Under **Logga in via webbläsaren** (**Browser sign-in**) väljer du **Anslut igen** (**Reconnect**) och **Kopiera länk** (**Copy link**). Öppna länken i ett privat webbläsarfönster, logga in i Home Assistant som den befintliga användare du vill att panelen ska använda och låt webbläsaren återgå till panelen. Ett privat fönster är praktiskt om din vanliga webbläsare redan är inloggad som administratör. Du kan också öppna **Konfigurera** (**Configure**) direkt på panelen och starta inloggningen via webbläsaren där. Om Home Assistant sedan visar en lagning under **Inställningar → Lagningar** om att panelens användare har ändrats, bekräfta att den nya användaren som anges är den du valde.
+1. Öppna **Panel Assistant** i Home Assistant, välj panelen och öppna fliken **Konfigurera**.
+2. Under **Logga in via webbläsaren** väljer du **Anslut igen** och **Kopiera länk**.
+3. Öppna länken i ett privat webbläsarfönster.
+4. Logga in som den befintliga Home Assistant-användare som panelen ska använda. Låt webbläsaren återgå till panelen.
+5. Om **Bekräfta Home Assistant-användaren för &lt;panel&gt;** visas under **Inställningar → System → Reparationer** väljer du **Granska och bekräfta**. Skicka bara in bekräftelsen om den angivna användaren är den du valde.
 
-Webbläsaren måste kunna nå både Home Assistant och panelens lokala adress för att slutföra inloggningen. Panelen måste också kunna nå Home Assistant. Om du har öppnat Konfigurera på distans via Home Assistant och webbläsaren inte når panelens lokala adress, slutför inloggningen när du är ansluten till panelens nätverk eller gör det direkt på panelen.
+Om webbläsaren inte når panelen ansluter du till panelens nätverk. Du kan också öppna **Konfigurera** direkt på panelen och logga in där.
+
+<a id="which-account-a-new-panel-uses"></a>
+
+## Vilket konto en ny panel använder
+
+En ny panel börjar normalt med det Home Assistant-konto som du är inloggad med på datorn och får samma behörigheter som kontot. USB-installationer och paneler som använder HTTP förblir inloggade med det konto som användes vid konfigurationen. Befintliga paneler behåller sitt konto tills du byter det.
+
+En ny panel kan byta till det delade Panel Assistant-kontot, som bara får användas lokalt och saknar administratörsbehörighet, om alla dessa villkor är uppfyllda:
+
+- du installerar via nätverket med Panel Assistant 1.1 och en kompatibel panelapp;
+- du är administratör i Home Assistant när du konfigurerar panelen;
+- panelen ansluter till Home Assistant över betrodd HTTPS.
+
+<a id="give-the-panel-its-own-dashboard"></a>
+
+## Ge panelen en egen instrumentpanel
+
+Home Assistant sparar en standardinstrumentpanel och ett tema för varje användare. Om panelen har en egen användare kan du ändra dessa inställningar utan att det påverkar din telefon.
+
+Med den [inbyggda renderaren](/sv/manage/built-in-renderer/) kan du också göra dessa inställningar för just den här panelen på fliken **Konfigurera**:
+
+- **Startinstrumentpanel**: välj en instrumentpanel eller välj **Automatiskt** för att använda panelanvändarens standardinstrumentpanel.
+- **Tema för instrumentpanelen**: välj **Ljust**, **Mörkt** eller **Följ Home Assistant**. Ett tema med bara ett läge [behåller det läget](/sv/manage/built-in-renderer/#theming).
 
 <a id="put-the-panel-on-a-separate-network"></a>
 
 ## Anslut panelen till ett separat nätverk
 
-En panel kan använda ett VLAN utan internetåtkomst om brandväggen fortfarande låter panelen och Home Assistant nå varandra, och en webbläsare i ditt nätverk kan nå panelen när någon behöver logga in. Panelen använder Home Assistants lokala adress för inloggningen och kontrollpanelen. Home Assistant behöver också kunna nå panelen för hantering och uppdateringar.
+En panel kan använda ett VLAN utan internetåtkomst om brandväggen fortfarande låter:
 
-Panel Assistant kan hämta en verifierad uppdatering av panelappen på datorn där Home Assistant körs och skicka den till panelen över det lokala nätverket. Home Assistant behöver fortfarande kunna nå uppdateringskällan. På paneler som stöds kan Panel Assistant också hämta en verifierad WebView-uppdatering och skicka den via panelens autentiserade anslutning, även vid en uppdatering av panelappen. Den vägen fungerar utan internetåtkomst på själva panelen. Om Home Assistant inte kan leverera WebView-filen försöker panelen hämta den direkt. Vid en första nätverksinstallation hämtar även det hanterade WebView-steget filen direkt på panelen. Sådana direkta hämtningar kräver internetåtkomst på panelen. Planera även för den [uppdateringsväg för WebView](/sv/hardware/guides/update-the-webview/) som din panel stöder.
+- panelen och Home Assistant nå varandra;
+- en webbläsare i ditt nätverk nå panelen för inloggning;
+- Home Assistant nå uppdateringskällan.
 
-Nätverksseparering begränsar vilka enheter som kan nå panelens webbgränssnitt och API. Den begränsar inte behörigheten för ett Home Assistant-konto som redan är inloggat på panelen. Om panelen använder ett administratörskonto har den fortfarande administratörsbehörighet även på ett isolerat VLAN. Välj konto och brandväggsregler utifrån vad du litar på när det gäller panelen på väggen och enheterna i det lokala nätverket.
+I säkerhetsreferensen finns en lista över [vilka portar panelen kan öppna](/sv/reference/security/#what-the-panel-opens).
 
-Panelens webbgränssnitt och vanliga kontroller är avsedda för ett betrott lokalt nätverk. Se [säkerhetsreferensen](/sv/reference/security/) för detaljer om nätverksåtkomst och vilka enheter och anslutningar panelen förutsätter att du litar på.
+Med den här åtkomsten kan Panel Assistant skicka uppdateringar av panelappen och, på paneler som stöds, även uppdateringar av WebView.
+
+Panelen behöver internetåtkomst för att hämta WebView vid en första nätverksinstallation eller när Home Assistant [inte kan leverera WebView](/sv/hardware/guides/update-the-webview/).
+
+Ett separat nätverk begränsar inte behörigheterna för panelens konto. Panelens webbgränssnitt och vanliga kontroller förutsätter ett [betrott lokalt nätverk](/sv/reference/security/).

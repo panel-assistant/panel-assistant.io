@@ -1,28 +1,32 @@
 ---
 title: Tekst-naar-spraak
-description: Tekst-naar-spraakstemmen van Home Assistant en Assist-aankondigingen laten horen via de luidspreker van een paneel.
-sourceCommit: 8fecd1a461bf69f6e831d11b1f9f01993c603b1f
+description: Laat berichten van Home Assistant uitspreken via de luidspreker van een paneel.
+verifiedAppVersion: 1.0.8
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-Elke tekst-naar-spraakstem van Home Assistant, zoals Piper of Home Assistant Cloud, kan spreken via de mediaspeler van het paneel. Je hebt geen microfoon of ingeschakelde spraakassistent nodig om de luidspreker te gebruiken.
-
-## Een aankondiging afspelen met de spraakassistent ingeschakeld
-
-Als het paneel een microfoon heeft en zijn [spraakassistent](/nl/manage/voice-assistant/) is ingeschakeld, spreekt `assist_satellite.announce` een bericht rechtstreeks op het paneel uit, eventueel voorafgegaan door een kort belsignaal.
+<a id="use-a-text-to-speech-voice"></a>
 
 ## Een tekst-naar-spraakstem gebruiken
 
-Kies een geconfigureerde engine voor tekst-naar-spraak en de `media_player`-entiteit van het paneel. Bijvoorbeeld:
+Elke tekst-naar-spraakstem van Home Assistant, zoals Piper, kan via het paneel spreken. Je hebt geen microfoon of spraakassistent nodig. Er moet wel een werkende audioverbinding zijn tussen Home Assistant en het paneel.
 
-```yaml
-action: tts.speak
-target:
-  entity_id: tts.piper
-data:
-  media_player_entity_id: media_player.living_room_panel
-  message: 'The washing machine has finished'
-```
+1. Stel zo nodig [het volume](/nl/reference/api/#automating-a-panel-from-home-assistant) van de mediaspeler van het paneel in.
+2. Voeg deze actie toe aan je automatisering. Vervang `tts.piper` door de entiteits-ID van je stem en `media_player.living_room_panel` door de mediaspeler van je paneel:
 
-Vervang beide entiteits-ID's door die in je Home Assistant. De engine zet de zin om in spraak en Panel Assistant stuurt de weergave naar het paneel via de bestaande native verbinding. Home Assistant en het paneel hebben nog steeds een werkende route voor de audio nodig.
+   ```yaml
+   action: tts.speak
+   target:
+     entity_id: tts.piper
+   data:
+     media_player_entity_id: media_player.living_room_panel
+     message: 'The washing machine has finished'
+   ```
 
-Stel zo nodig vooraf het volume van de mediaspeler van het paneel in. Om in meerdere ruimtes te spreken, geef je in `media_player_entity_id` een lijst met mediaspelerentiteiten van panelen op.
+Om in meerdere ruimtes te spreken, geef je in `media_player_entity_id` een lijst met mediaspelers van panelen op.
+
+<a id="announce-with-the-voice-assistant"></a>
+
+## Een aankondiging doen met de spraakassistent
+
+Als de [spraakassistent](/nl/manage/voice-assistant/) is ingeschakeld, kan `assist_satellite.announce` ook een bericht uitspreken, eventueel voorafgegaan door een belsignaal. Hiervoor heb je een paneel met een microfoon nodig.

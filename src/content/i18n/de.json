@@ -227,5 +227,20 @@
   "hero.stage.a": "Sechs kurze Szenen: schnelle Dashboards, ein Sprachassistent, Benachrichtigungen, ein Bildschirm, der sich abdunkelt und in den Ruhezustand wechselt, Updates von Home Assistant sowie Backups, Entitäten und Protokolle.",
   "hero.stage.b": "Ein Panel wird im Netzwerk gefunden oder über den Browser per USB installiert. Anschließend schließt ein Assistent die Einrichtung ab.",
   "hero.stage.c": "Ein Wandpanel und das Home Assistant-Fenster, das es steuert, bleiben synchron: Das Panel wird über Home Assistant hinzugefügt, reagiert auf Berührung, wechselt in den Ruhezustand, wacht auf und beantwortet eine Sprachanfrage.",
-  "hero.stage.d": "Fünf verschiedene Wandpanels zeigen dasselbe Home Assistant-Dashboard. Sie leuchten gleichzeitig auf, werden dunkler und wachen gemeinsam auf."
+  "hero.stage.d": "Fünf verschiedene Wandpanels zeigen dasselbe Home Assistant-Dashboard. Sie leuchten gleichzeitig auf, werden dunkler und wachen gemeinsam auf.",
+  "sidebar.change_dashboard": "Das Dashboard ändern",
+  "sidebar.dashboard_kiosk_lock": "Dashboard und Kiosksperre",
+  "sidebar.fix_maintain": "Fehlerbehebung und Wartung",
+  "sidebar.rescue_panel": "Ein festgefahrenes Panel retten",
+  "sidebar.slow_dashboard": "Langsames Dashboard",
+  "sidebar.update_webview": "WebView aktualisieren",
+  "sidebar.send_support_report": "Einen Supportbericht senden",
+  "sidebar.remove_panel_assistant": "Panel Assistant entfernen",
+  "sidebar.firmware_root": "Firmware und Root-Zugriff",
+  "sidebar.firmware_versions": "Firmwareversionen",
+  "sidebar.root_access": "adb und Root-Zugriff",
+  "sidebar.firmware_backup": "Firmware sichern und wiederherstellen",
+  "sidebar.entities_services": "Entitäten und Dienste",
+  "sidebar.frontend_floor": "Mindestanforderungen für das moderne Frontend",
+  "sidebar.replace_panel": "Ein defektes Panel ersetzen"
 }

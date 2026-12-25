@@ -240,5 +240,20 @@
   "hero.stage.a": "Seis cenas curtas: painéis de controlo rápidos, um assistente de voz, notificações, um ecrã que escurece e entra em suspensão, atualizações do Home Assistant e, por fim, cópias de segurança, entidades e registos.",
   "hero.stage.b": "Um painel é detetado na rede ou instalado por USB a partir do navegador. Em seguida, um assistente conclui a configuração.",
   "hero.stage.c": "Um painel de parede e a janela do Home Assistant que o gere funcionam em sincronia. O painel é adicionado a partir do Home Assistant, reage a um toque, entra em suspensão, volta a ativar-se e responde a um pedido de voz.",
-  "hero.stage.d": "Cinco painéis de parede diferentes mostram o mesmo painel de controlo do Home Assistant, iluminam-se, escurecem e voltam a ativar-se em simultâneo."
+  "hero.stage.d": "Cinco painéis de parede diferentes mostram o mesmo painel de controlo do Home Assistant, iluminam-se, escurecem e voltam a ativar-se em simultâneo.",
+  "sidebar.change_dashboard": "Alterar o painel de controlo",
+  "sidebar.dashboard_kiosk_lock": "Painel de controlo e bloqueio em modo quiosque",
+  "sidebar.fix_maintain": "Resolução de problemas e manutenção",
+  "sidebar.rescue_panel": "Recuperar um painel bloqueado",
+  "sidebar.slow_dashboard": "Painel de controlo lento",
+  "sidebar.update_webview": "Atualizar o WebView",
+  "sidebar.send_support_report": "Enviar um relatório ao apoio técnico",
+  "sidebar.remove_panel_assistant": "Remover o Panel Assistant",
+  "sidebar.firmware_root": "Firmware e acesso root",
+  "sidebar.firmware_versions": "Versões do firmware",
+  "sidebar.root_access": "adb e acesso root",
+  "sidebar.firmware_backup": "Cópia de segurança e restauro do firmware",
+  "sidebar.entities_services": "Entidades e serviços",
+  "sidebar.frontend_floor": "Requisitos mínimos da interface moderna",
+  "sidebar.replace_panel": "Substituir um painel avariado"
 }

@@ -1,24 +1,25 @@
 ---
 title: Kända problem
 description: Kända begränsningar i Panel Assistant och den tillhörande panelappen, och vad du kan göra åt dem.
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-Här finns kända begränsningar och vad du kan göra åt dem. Rapportera andra problem i [ärendehanteraren](https://github.com/panel-assistant/ha-integration/issues). Ange panelmodell och vad du såg.
+Rapportera andra problem i [ärendehanteraren](https://github.com/panel-assistant/ha-integration/issues). Ange panelmodell och vad du såg.
 
-<a id="voice-starts-on-where-the-device-profile-declares-a-microphone"></a>
+<a id="voice-can-start-switched-on"></a>
 
-## Röst är aktiverat från början när enhetsprofilen anger en mikrofon
+## Röstassistenten kan vara aktiverad från början
 
-Röst är aktiverat som standard om panelens enhetsprofil anger en mikrofon och du inte redan har stängt av funktionen. Om du inte vill att panelen ska lyssna efter ett väckningsord stänger du av **Röstassistent** under **Röst** på panelens sida **Konfigurera**.
+Om du inte vill att panelen ska lyssna efter ett väckningsord öppnar du panelens [sida **Konfigurera**](/sv/manage/voice-assistant/#turn-it-on) och stänger av **Röstassistent** under **Röst**. Röstassistenten är aktiverad från början om Panel Assistant redan vet att panelen har en mikrofon och du inte redan har stängt av funktionen.
 
-<a id="a-screen-lock-pin-may-be-needed-after-a-full-screen-off"></a>
+<a id="the-panel-may-ask-for-its-pin-when-it-wakes"></a>
 
-## När skärmen varit helt avstängd kan skärmlåsets PIN-kod behövas
+## Panelen kan be om PIN-koden när den väcks
 
-På paneler som släcker skärmen via Androids tidsgräns för skärmen eller via enhetsadministration kan du behöva ange en PIN-kod som du har ställt in för skärmlåset när skärmen väcks. Ta bort PIN-koden om du vill att panelen ska visa kontrollpanelen direkt när skärmen väcks.
+Ta bort skärmlåsets PIN-kod om du vill att panelen ska visa kontrollpanelen direkt när den väcks. Vissa paneler kan låsas när skärmen släcks.
 
-<a id="restoring-a-backup-onto-a-panel-without-root-can-skip-settings"></a>
+<a id="a-panel-without-root-can-skip-restored-settings"></a>
 
-## Vid återställning till en panel utan rootåtkomst kan inställningar hoppas över
+## En panel utan rootåtkomst kan hoppa över inställningar vid återställning
 
-En säkerhetskopia av inställningarna från en rootad panel kan innehålla inställningar som en panel utan rootåtkomst inte kan tillämpa. Återställningen listar de otillgängliga inställningar som hoppas över och tillämpar de inställningar som stöds. Kontrollera om några inställningar har hoppats över eller om något steg har misslyckats.
+Kontrollera i resultatet av återställningen om några inställningar har hoppats över eller om något har misslyckats. En säkerhetskopia från en rootad panel kan innehålla inställningar som en [panel utan rootåtkomst](/sv/hardware/guides/root-access/#routes-by-panel) inte kan tillämpa. Återställningen listar de inställningar som hoppas över och tillämpar de som stöds.

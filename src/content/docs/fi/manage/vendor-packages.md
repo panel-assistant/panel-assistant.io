@@ -1,50 +1,47 @@
 ---
 title: Valmistajan paketit
-description: Estä häiritsevää valmistajan sovellusta käynnistymästä automaattisesti ja piirtämästä kojelaudan päälle. Valitse paketit itse ja peru muutos tarvittaessa.
+description: Estä valmistajan sovellusta käynnistymästä paneelin käynnistyessä ja piirtämästä kojelaudan päälle. Valitse paketit itse ja peru muutos tarvittaessa.
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-Laiteohjelmiston päivityksen jälkeen valmistajan sovellus voi käynnistyä itsestään ja näyttää kelluvan pienoisohjelman kojelaudan päällä. Esimerkiksi Sonoff NSPanel Pro 120:ssa eräs laiteohjelmiston päivitys sai paketin `com.eWeLinkControlPanel` käynnistymään automaattisesti ja lisäämään ohjauspienoisohjelman paneelin muun sisällön päälle. Paneelisovellus voi rajoittaa tällaisia paketteja, mutta ainoastaan itse valitsemiasi.
+Jos valmistajan sovellus käynnistyy paneelin käynnistyessä tai näyttää kelluvan pienoisohjelman kojelaudan päällä, rajoita sovellusta. Yksi esimerkki on `com.eWeLinkControlPanel` Sonoff NSPanel Pro 120 -paneelissa laiteohjelmiston päivityksen jälkeen.
 
-<a id="what-it-does"></a>
+Paneeli tarvitsee **root-oikeudet tai [root-apuohjelman](https://github.com/panel-assistant/android/blob/main/helper/README.md)**. Ilman niitä **Valmistajan paketit** -kortti pysyy lukittuna ja kertoo, mikä käyttöoikeus puuttuu.
 
-## Miten rajoitus toimii
+<a id="tame-a-package"></a>
 
-Paneelisovellus suorittaa taustalla kolme korotettuja käyttöoikeuksia vaativaa toimintoa. Se soveltaa valintoja vasta, kun ensimmäinen käyttöönotto on valmis. Käynnistyessään sovellus ottaa tallennetut valinnat uudelleen käyttöön sallituissa paketeissa, jos root-oikeudet tai root-aputaustapalvelu ovat käytettävissä.
-
-| Toiminto                      | Komento                                     | Vaikutus                                                                                                                    |
-| ----------------------------- | ------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
-| Pakota pysäytys               | `am force-stop <pkg>`                       | Pysäyttää sovelluksen ja poistaa sen näyttämät kelluvat pienoisohjelmat.                                                    |
-| Estä automaattinen käynnistys | `pm disable-user --user 0 <pkg>`            | Estää sovellusta käynnistymästä, kun paneeli seuraavan kerran käynnistyy. Muutoksen voi perua komennolla `pm enable <pkg>`. |
-| Estä piirtäminen päälle       | `appops set <pkg> SYSTEM_ALERT_WINDOW deny` | Poistaa sovelluksen oikeuden piirtää kelluvan ikkunan kojelaudan päälle.                                                    |
-
-Kaikki kolme toimintoa vaativat korotetut käyttöoikeudet. Toiminto tarvitsee siis **root-oikeudet tai [root-aputaustapalvelun](https://github.com/panel-assistant/android/blob/main/helper/README.md)**. Esimerkiksi [Tuya TPA10](/fi/hardware/panels/tuya/tpa10/) -paneelissa sovellus ei pääse käyttämään root-oikeuksia suoraan, joten toimiva aputaustapalvelu suorittaa komennot `STOP`, `DISABLE` ja `OVERLAY`.
-
-<a id="using-it"></a>
-
-## Valmistajan pakettien hallinta
-
-Hallitse valmistajan paketteja paneelin oman verkkokäyttöliittymän **Asenna**-välilehdellä. Sitä voi tarvita, kun otat paneelin käyttöön tai päivität laiteohjelmiston.
-
-Avaa paneelin osoite suoraan, esimerkiksi `http://<panel-ip>:8888/install` oletusportilla. Paneelin Home Assistant -laitesivun **Vieraile**-painike voi avata paneelin verkkokäyttöliittymän tai sen sivun Panel Assistantin sivupalkissa. Avaa paneelin verkkokäyttöliittymässä **Asenna** ja etsi **Valmistajan paketit** -kortti. Paneelisovelluksen versiossa 1.0.7 niiden nimet ovat **<span lang="en">Install</span>** ja **<span lang="en">Vendor packages</span>**.
-
-Avaa hallittavissa olevien sovellusten luettelo painamalla **Etsi paketti…**. Versiossa 1.0.7 painikkeen teksti on **<span lang="en">Find a package…</span>**. Sovellukset on ryhmitelty valinnan helpottamiseksi:
-
-- **Suositukset tälle paneelille**: laiteprofiilissa merkityt laiteohjelmiston sovellukset. NSPanel Pro -profiili sisältää paketin `com.eWeLinkControlPanel`, joka näkyy, jos se on asennettu ja sitä saa rajoittaa. Kullakin rivillä on **tunnisteita**, kuten `vendor` (**valmistajan**) paneelin valmistajan sovelluksille, `chipset` piirivalmistajan tehdas- ja testisovelluksille, `overlay` (**voi näkyä päällä**) tai `boot`. Profiilin lyhyt **huomautus** kertoo, miksi paketti näkyy luettelossa.
-- **Muut sovellukset**: paneelin sovellukset, jotka eivät kuulu Androidin ydinosiin. Jos paneelilla ei ole tunnettua profiilia, etsi täältä valmistajan lisäsovelluksia, joilla on kuvake käynnistimessä tai lupa piirtää muun sisällön päälle. Jos pakettia ei näy, voit syöttää sen nimen suoraan.
-- **Suurin CPU-käyttö**: tällä hetkellä eniten suoritinaikaa käyttävät paketit. Suojatut paketit näkyvät vertailun vuoksi ilman toimintopainiketta. Rajoita vain paketteja, jotka tunnistat.
-
-Valitse **Rajoita** paketille, jota voi rajoittaa, tai kirjoita paketin nimi, jos tiedät sen. Jos **Rajoita kaikkia suositeltuja** näkyy, se valitsee paneeliin asennetut suositellut paketit, joita saa rajoittaa. Valinta tallentuu heti. Kortissa näkyvät valitut paketit, ja jokaisella on **Ota uudelleen käyttöön** -painike. Pakettivalitsimessa on sama toiminto myös sallituille paketeille, jotka on jo poistettu käytöstä.
-
-Uudessa asennuksessa ei ole valittu yhtään pakettia. Ilman root-oikeuksia tai aputaustapalvelua kortti näkyy lukittuna ja kertoo, mikä käyttöoikeus puuttuu. Jos paneelisovelluksen versiossa 1.0.7 on käytössä <span lang="en">Hardened</span>-tila ja avaat paneelin verkko-osoitteen toiselta laitteelta, hyväksy **<span lang="en">Tame</span>**, **<span lang="en">Tame all recommended</span>** tai **<span lang="en">Re-enable</span>** itse paneelissa.
-
-<a id="safety"></a>
-
-## Turvallisuus
-
-- **Muutoksen voi perua.** Valitse **Ota uudelleen käyttöön**. Rajoitus jättää paketin asennetuksi ja sovelluksen tiedot tallelle. Sovelluksen tai laiteohjelmiston päivitys voi muuttaa käytettävissä olevia paketteja. Jos paneelisovelluksen asetukset säilyvät, myös valintasi säilyvät.
-- **Kriittisiä paketteja ei saa rajoittaa.** Sovellus suojaa järjestelmän käyttöliittymän, Asetukset, puhelintoiminnot, Androidin sovelluskehyksen ja Panel Assistantin. Myös root-aputaustapalvelu kieltäytyy pysäyttämästä tai poistamasta näitä paketteja käytöstä.
-- **Palautus yrittää palauttaa tallennetun käyttöoikeuden.** Kun otat uudelleen käyttöön paneelisovelluksen rajoittaman paketin, sovellus yrittää palauttaa oikeuden piirtää muun sisällön päälle sen tiedon perusteella, jonka se tallensi ennen rajoittamista. Jos palautus epäonnistuu, se säilyttää tiedon uutta yritystä varten. Jos paketti poistettiin käytöstä paneelisovelluksen ulkopuolella eikä kyseistä käyttöoikeutta ole tallennettu, **Ota uudelleen käyttöön** yrittää vain ottaa paketin käyttöön.
+## Rajoita pakettia
 
 :::caution
-Valitset käytöstä poistettavia paketteja. Valitse vain tunnistamaasi valmistajan ohjelmistoa. Jos poistat käytöstä käyttämäsi valmistajan sovelluskäynnistimen, paneelia voi olla vaikea käyttää sen omalta näytöltä. Jos pääset edelleen paneelin verkkokäyttöliittymään, valitse **Valmistajan paketit** -kortista **Ota uudelleen käyttöön**. Jos olet epävarma, jätä paketti ennalleen.
+Rajoita vain valmistajan ohjelmistoja, jotka tunnistat. Jos olet epävarma, jätä paketti ennalleen. Jos poistat käytöstä käyttämäsi valmistajan sovelluskäynnistimen (aloitusnäyttösovelluksen), paneelin käyttö voi vaikeutua.
+
+Jos näin käy ja pääset edelleen avaamaan **Valmistajan paketit** -kortin, valitse siinä **Ota uudelleen käyttöön**.
 :::
+
+Jos käytät Tuya TPA10 -paneelia, [varmista ensin, että adb toimii, ja korvaa paneelin fyysiset painikkeet](/fi/hardware/panels/tuya/tpa10/#gaining-adb-and-root-access). Muuten saatat menettää pääsyn paneeliin.
+
+1. Avaa Home Assistantin sivupalkista **Panel Assistant** ja valitse paneeli.
+2. Avaa **Asenna** ja etsi **Valmistajan paketit** -kortti.
+3. Paina **Etsi paketti…** ja katso ensin kohdasta **Suositukset tälle paneelille**. Kunkin sovelluksen kohdalla on lyhyt huomautus, joka kertoo, miksi sovellus on luettelossa.
+4. Jos sovellusta ei löydy sieltä, katso kohdasta **Muut sovellukset** tai **Eniten suoritinta käyttävät** tai kirjoita sovelluksen paketin nimi.
+5. Paina sovelluksen vierestä **Rajoita**. Jos **Rajoita kaikkia suositeltuja** näkyy, se rajoittaa vain sovelluksia, joilla on **suositeltu**-tunniste ja joita saa rajoittaa.
+
+Valintasi tulevat voimaan, kun ensimmäinen käyttöönotto on valmis. Aina käynnistyessään paneelisovellus ottaa valinnat uudelleen käyttöön sovelluksissa, joita saa rajoittaa.
+
+Rajoitus pysäyttää sovelluksen ja estää sitä käynnistymästä paneelin käynnistyessä ja piirtämästä kojelaudan päälle. Sovellus ja sen tiedot säilyvät paneelissa.
+
+Et voi rajoittaa järjestelmän käyttöliittymää, Asetukset-sovellusta, puhelintoimintoja, Androidin sovelluskehystä tai itse Panel Assistantia.
+
+<a id="undo-it"></a>
+
+## Peru rajoitus
+
+Paina **Valmistajan paketit** -kortissa sovelluksen vierestä **Ota uudelleen käyttöön**. Toiminto yrittää myös palauttaa sovelluksen oikeuden piirtää kojelaudan päälle, jos sillä oli tämä oikeus ennen rajoittamista.
+
+<a id="open-the-panels-address-directly"></a>
+
+## Avaa paneelin osoite suoraan
+
+Jos käytät paneelisovelluksen versiota 1.0, voit käyttää myös osoitetta `http://<panel-ip>:8888/install` (oletusportti). Jos tehostettu suojaustila on käytössä ja käytät toista laitetta, hyväksy jokainen muutos paneelissa.
+
+Kun Panel Assistant 1.1 hallitsee paneelia, jossa on sovelluksen versio 1.1, käytä jatkossa sivupalkkia. Toiselta laitteelta et voi tämän osoitteen kautta luetella paketteja, rajoittaa niitä tai ottaa niitä uudelleen käyttöön, ellei paneelin **REST API** -asetus ole käytössä.

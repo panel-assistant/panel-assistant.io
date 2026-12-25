@@ -1,28 +1,32 @@
 ---
 title: Перетворення тексту на мовлення
-description: Озвучення тексту голосами синтезу мовлення Home Assistant та відтворення оголошень Assist через динамік панелі.
-sourceCommit: 8fecd1a461bf69f6e831d11b1f9f01993c603b1f
+description: Озвучуйте повідомлення Home Assistant через динамік панелі.
+verifiedAppVersion: 1.0.8
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-Будь-який голос синтезу мовлення Home Assistant, як-от Piper або Home Assistant Cloud, може звучати через медіаплеєр панелі. Для використання динаміка вам не потрібні ні мікрофон, ні ввімкнений голосовий асистент.
-
-## Відтворити оголошення з увімкненим голосовим асистентом
-
-Якщо панель має мікрофон і її [голосовий асистент](/uk/manage/voice-assistant/) увімкнений, `assist_satellite.announce` озвучує повідомлення безпосередньо на панелі, за бажанням відтворюючи перед ним короткий звуковий сигнал.
+<a id="use-a-text-to-speech-voice"></a>
 
 ## Використати голос синтезу мовлення
 
-Виберіть налаштований рушій синтезу мовлення та сутність `media_player` панелі. Наприклад:
+Будь-який голос синтезу мовлення Home Assistant, як-от Piper, може звучати через панель. Для цього вам не потрібні ні мікрофон, ні голосовий асистент. Home Assistant і панель усе одно потребують робочого маршруту для передавання аудіо.
 
-```yaml
-action: tts.speak
-target:
-  entity_id: tts.piper
-data:
-  media_player_entity_id: media_player.living_room_panel
-  message: 'The washing machine has finished'
-```
+1. За потреби [установіть гучність](/uk/reference/api/#automating-a-panel-from-home-assistant) медіаплеєра панелі.
+2. Додайте цю дію до автоматизації. Замініть `tts.piper` на ідентифікатор сутності вашого голосу, а `media_player.living_room_panel` — на ідентифікатор медіаплеєра вашої панелі:
 
-Замініть обидва ідентифікатори сутностей на ті, що є у вашому Home Assistant. Рушій синтезує фразу, а Panel Assistant передає її для відтворення на панель через наявне нативне з'єднання. Home Assistant і панель усе одно потребують робочого маршруту для передавання аудіо.
+   ```yaml
+   action: tts.speak
+   target:
+     entity_id: tts.piper
+   data:
+     media_player_entity_id: media_player.living_room_panel
+     message: 'The washing machine has finished'
+   ```
 
-За потреби заздалегідь установіть гучність медіаплеєра панелі. Щоб озвучити текст у кількох кімнатах, укажіть список сутностей медіаплеєрів панелей у `media_player_entity_id`.
+Щоб озвучити текст у кількох кімнатах, укажіть список медіаплеєрів панелей у `media_player_entity_id`.
+
+<a id="announce-with-the-voice-assistant"></a>
+
+## Озвучити оголошення за допомогою голосового асистента
+
+Якщо [голосовий асистент](/uk/manage/voice-assistant/) увімкнений, `assist_satellite.announce` також може озвучувати повідомлення й за бажанням відтворювати перед ними короткий звуковий сигнал. Для цього потрібна панель із мікрофоном.

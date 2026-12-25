@@ -1,36 +1,60 @@
 ---
 title: A panel fiókjának és hálózatának biztonsága
 description: Válaszd ki, melyik Home Assistant-fiókot használja a panel, és tervezd meg a hálózati hozzáférését.
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-<a id="which-home-assistant-account-does-the-panel-use"></a>
-
-## Melyik Home Assistant-fiókot használja a panel?
-
-Amikor új panelt adsz hozzá a Panel Assistantból, a böngészős bejelentkezés általában azzal a Home Assistant-fiókkal indul, amellyel már bejelentkeztél a számítógépeden. A fiók a jogosultságainak megfelelően tölthet be irányítópultokat és kommunikálhat a Home Assistanttal.
-
-Új hálózati telepítésnél a Panel Assistant 1.1 és egy kompatibilis panelalkalmazás használata esetén a panel átválthat a közös, csak helyben használható Panel Assistant-fiókra, ha Home Assistant-rendszergazdaként végzed a beállítást, és a panel megbízható tanúsítvánnyal védett HTTPS-kapcsolaton éri el a Home Assistantot. A Panel Assistant szükség esetén létrehozza ezt a rendszergazdai jogosultság nélküli felhasználót. Az USB-n telepített és a HTTP-t használó panelek megtartják a beállításkor használt bejelentkezést. A meglévő panelek bejelentkezése addig marad érvényben, amíg meg nem változtatod. Ha az irányítópultokhoz hozzáférést szeretnél adni a Home Assistant beállításaihoz való hozzáférés nélkül, használhatsz külön, már létező, rendszergazdai jogosultság nélküli felhasználót.
-
-A Home Assistant felhasználónként menti az alapértelmezett irányítópultot és témát is. A panel felhasználójának saját irányítópultja és megjelenése lehet a falra szerelt panelen anélkül, hogy a telefonodon vagy a számítógépeden megadott beállítások változnának. A beépített megjelenítő akkor használja az alapértelmezett irányítópultot, ha a **Home dashboard** (Kezdő irányítópult) beállítása **Auto** (Automatikus). A panel beállításaiban kiválasztott irányítópult elsőbbséget élvez. Az **Dashboard theme** (Irányítópult témája) beállításnál a **Follow Home Assistant** (Home Assistant követése), a **Light** (Világos) vagy a **Dark** (Sötét) lehetőséget választhatod ehhez a panelhez, a Home Assistant-profilban mentett világos vagy sötét mód módosítása nélkül. Ha egy névvel ellátott Home Assistant-témának csak egy módja van, továbbra is a saját módját használja.
-
-A **Home Assistant → Felhasználói profil → Általános** részen megadhatod a panel felhasználójának oldalsávmenüpontjait és azok sorrendjét, valamint a nyelvét, az időzónáját és a szám-, dátum- és időformátumát. Az oldalsáv beállításai akkor számítanak, amikor az oldalsáv látható. A beépített megjelenítő az első indításkor elrejti a rögzített oldalsávot. Egy oldalsávmenüpont elrejtése nem korlátozza a hozzáférést az adott menüponthoz. A fiók beállításairól a [Home Assistant felhasználói profilról szóló útmutatója](https://www.home-assistant.io/docs/configuration/user-configuration/) ad részleteket.
+Ha azt szeretnéd, hogy a panel hozzáférjen az irányítópultokhoz, de a Home Assistant beállításaihoz ne, jelentkezz be rajta rendszergazdai jogosultság nélküli felhasználóként. Ha szükséges, [előbb hozd létre ezt a felhasználót](https://www.home-assistant.io/docs/configuration/user-configuration/). Ha elrejtesz egy menüpontot az oldalsávon, azzal nem korlátozod a hozzáférést.
 
 <a id="change-the-panels-sign-in"></a>
 
-### Válts fiókot a panelen
+## Válts fiókot a panelen
 
-A Home Assistantban nyisd meg a **Panel Assistant** oldalt, válaszd ki a panelt, majd nyisd meg a **Configure** (Beállítás) lapot. A **Browser sign-in** (Bejelentkezés böngészőben) szakaszban válaszd a **Reconnect** (Újracsatlakozás), majd a **Copy link** (Hivatkozás másolása) lehetőséget. Nyisd meg a hivatkozást egy privát böngészőablakban, jelentkezz be a Home Assistantba azzal a meglévő felhasználóval, amelyet a panelhez szeretnél használni, majd hagyd, hogy a böngésző visszatérjen a panelhez. A privát ablak akkor hasznos, ha a szokásos böngészőben már rendszergazdaként vagy bejelentkezve. A **Configure** (Beállítás) lapot közvetlenül a panelen is megnyithatod, és onnan indíthatod a böngészős bejelentkezést. Ha ezután a Home Assistant a **Beállítások → Javítások** alatt eltérést jelez a panel felhasználójánál, erősítsd meg, hogy a megnevezett új felhasználó az, akit kiválasztottál.
+1. A Home Assistantban nyisd meg a **Panel Assistant** oldalt, válaszd ki a panelt, majd nyisd meg a **Beállítás** lapot.
+2. A **Bejelentkezés böngészőben** szakaszban válaszd az **Újracsatlakozás**, majd a **Hivatkozás másolása** lehetőséget.
+3. Nyisd meg a hivatkozást egy privát böngészőablakban.
+4. Jelentkezz be azzal a meglévő Home Assistant-felhasználóval, amelyet a panelhez szeretnél használni. Hagyd, hogy a böngésző visszatérjen a panelhez.
+5. Ha a **Beállítások → Rendszer → Javítások** alatt megjelenik a **Home Assistant-felhasználó megerősítése ehhez a panelhez: &lt;panel&gt;** üzenet, válaszd az **Ellenőrzés és megerősítés** lehetőséget. Csak akkor küldd el az űrlapot, ha az általad kiválasztott felhasználó szerepel rajta.
 
-A bejelentkezés befejezéséhez a böngészőnek a Home Assistantot és a panel helyi címét is el kell érnie. A panelnek is el kell érnie a Home Assistantot. Ha a **Configure** (Beállítás) lapot távolról, a Home Assistanton keresztül nyitottad meg, de a böngésző nem éri el a panel helyi címét, a panel hálózatához csatlakozva vagy közvetlenül a panelen fejezd be a bejelentkezést.
+Ha a böngésző nem éri el a panelt, csatlakozz a panel hálózatához. Vagy nyisd meg a **Beállítás** lapot közvetlenül a panelen, és jelentkezz be ott.
+
+<a id="which-account-a-new-panel-uses"></a>
+
+## Melyik fiókot használja az új panel?
+
+Az új panel általában azzal a Home Assistant-fiókkal indul, amellyel be vagy jelentkezve a számítógépeden, és annak a jogosultságait használja. Az USB-n telepített és a HTTP-t használó panelek a beállításkor használt fiókkal maradnak bejelentkezve. A meglévő panelek megtartják a fiókjukat, amíg meg nem változtatod.
+
+Az új panel átválthat a közös, csak helyben használható, rendszergazdai jogosultság nélküli Panel Assistant-fiókra, ha az alábbi feltételek mindegyike teljesül:
+
+- hálózaton keresztül telepítesz a Panel Assistant 1.1 és egy kompatibilis panelalkalmazás használatával;
+- Home Assistant-rendszergazdaként végzed a beállítást;
+- a panel megbízható HTTPS-kapcsolaton keresztül éri el a Home Assistantot.
+
+<a id="give-the-panel-its-own-dashboard"></a>
+
+## Állíts be saját irányítópultot a panelnek
+
+A Home Assistant felhasználónként menti az alapértelmezett irányítópultot és témát. Ha a panelnek saját felhasználója van, ezeket a telefonod beállításainak módosítása nélkül változtathatod meg.
+
+A [beépített megjelenítővel](/hu/manage/built-in-renderer/) a panel **Beállítás** lapján is megadhatod ezeket az adott panelhez:
+
+- **Kezdő irányítópult**: válassz egy irányítópultot, vagy válaszd az **Automatikus** lehetőséget a panel felhasználójának alapértelmezett irányítópultjához.
+- **Irányítópult témája**: válaszd a **Világos**, a **Sötét** vagy a **Home Assistant követése** lehetőséget. Ha egy témának csak egy módja van, [továbbra is azt használja](/hu/manage/built-in-renderer/#theming).
 
 <a id="put-the-panel-on-a-separate-network"></a>
 
 ## Csatlakoztasd a panelt külön hálózathoz
 
-A panel internetelérés nélküli VLAN-on is működhet, ha a tűzfal továbbra is engedi, hogy a panel és a Home Assistant elérjék egymást, és a hálózatodon futó böngészőből elérhető a panel, amikor valakinek be kell jelentkeznie. A panel a Home Assistant helyi címét használja a bejelentkezéshez és az irányítópulthoz. A kezeléshez és frissítéshez a Home Assistantnak is el kell érnie a panelt.
+A panel internetelérés nélküli VLAN-on is működhet, ha a tűzfal továbbra is engedi, hogy:
 
-A Panel Assistant letöltheti a panelalkalmazás ellenőrzött frissítését a Home Assistantot futtató gépre, majd a helyi hálózaton elküldheti a panelnek. A Home Assistantnak továbbra is el kell érnie a frissítés forrását. Támogatott paneleknél a Panel Assistant ellenőrzött WebView-frissítést is letölthet, majd a panel hitelesített kapcsolatán küldheti el, akár a panelalkalmazás frissítése közben is. Ehhez a panelnek nincs szüksége internetelérésre. Ha a Home Assistant nem tudja átadni a WebView-fájlt, a panel közvetlenül próbálja letölteni. Az első hálózati telepítés felügyelt WebView-lépése szintén közvetlenül a panelre tölti le a fájlt. A közvetlen letöltéshez a panelnek internetelérésre van szüksége. A hálózat tervezésekor vedd figyelembe a panel által támogatott [WebView-frissítési módot](/hu/hardware/guides/update-the-webview/) is.
+- a panel és a Home Assistant elérjék egymást;
+- a hálózatodon futó böngésző elérje a panelt a bejelentkezéshez;
+- a Home Assistant elérje a frissítés forrását.
 
-A hálózati elkülönítés korlátozza, hogy mely eszközök érhetik el a panel webes felületét és API-ját. A panelen már bejelentkezett Home Assistant-fiók jogosultságait nem csökkenti. Ha a panel rendszergazdai fiókot használ, a bejelentkezés elkülönített VLAN-on is rendszergazdai jogosultságú marad. A fiókot és a tűzfalszabályokat annak megfelelően válaszd meg, hogy mennyire bízol a falra szerelt panelben és a helyi hálózat eszközeiben.
+A biztonsági dokumentáció felsorolja [a panel által megnyitható portokat](/hu/reference/security/#what-the-panel-opens).
 
-A panel webes felülete és mindennapi vezérlői megbízható helyi hálózatot feltételeznek. A hálózati hozzáférésről és a panel bizalmi modelljéről a [biztonsági dokumentációban](/hu/reference/security/) olvashatsz.
+Ezzel a hozzáféréssel a Panel Assistant elküldheti a panelalkalmazás frissítéseit, támogatott panelek esetén pedig a WebView-frissítéseket is.
+
+A panelnek internetelérésre van szüksége a WebView letöltéséhez az első hálózati telepítéskor, illetve akkor, ha a Home Assistant [nem tudja biztosítani a WebView-t](/hu/hardware/guides/update-the-webview/).
+
+A külön hálózat nem csökkenti a panel fiókjának jogosultságait. A panel webes felülete és a szokásos vezérlési funkciók [megbízható helyi hálózatot](/hu/reference/security/) feltételeznek.

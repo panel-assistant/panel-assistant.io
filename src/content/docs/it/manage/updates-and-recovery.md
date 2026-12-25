@@ -1,51 +1,103 @@
 ---
 title: Aggiornamenti e ripristino
-description: Mantenere aggiornata l'app su un pannello e cosa è possibile ripristinare quando qualcosa va storto.
-sourceCommit: c767698ee466b6058bbede6cc7674de3040b2854
+description: Come mantenere aggiornata l'app del pannello e cosa puoi ripristinare se qualcosa va storto.
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
+
+<a id="updating-a-panel"></a>
 
 ## Aggiornare un pannello
 
-**Da Home Assistant.** Ogni pannello ha un'entità di aggiornamento. Quando viene pubblicata una versione più recente, l'entità la propone e basta premere un pulsante per installarla; Panel Assistant installa l'aggiornamento e conferma che il pannello sia tornato a funzionare correttamente. Questa è la procedura da usare. Le [note di rilascio](/it/release-notes/) indicano cosa è cambiato in ogni versione.
+1. Per assicurarti di avere un backup, [creane uno](#make-a-backup) prima di iniziare.
+2. In Home Assistant, apri **Impostazioni → Sistema → Aggiornamenti** e cerca l'entità di aggiornamento del pannello.
+3. Se propone una versione più recente, installala. Panel Assistant conferma che il pannello è tornato a funzionare correttamente.
 
-Un aggiornamento inizia quando Panel Assistant o tu lo richiedete esplicitamente. L'app del pannello non installa aggiornamenti pianificati. Installa gli aggiornamenti dell'app del pannello tramite Home Assistant. La scheda **Installa** del pannello non offre più un selettore separato della versione dell'app.
+Sui pannelli supportati, l'aggiornamento può anche installare una versione compatibile di System WebView, il componente che visualizza la plancia. Se questa fase rimane incompleta, usa **Riprova** nella [Riparazione](/it/home-assistant/repairs/) relativa all'aggiornamento del pannello. Per gli altri pannelli, vedi [Aggiornare il WebView di sistema](/it/hardware/guides/update-the-webview/).
 
-Un aggiornamento dell'app del pannello avviato da Home Assistant può anche installare un System WebView verificato e compatibile sui pannelli supportati. Se la fase relativa al motore del browser rimane incompleta, usa l'azione **Riprova** della Riparazione relativa all'aggiornamento. Controlla il lavoro esistente prima di richiedere un nuovo tentativo; non esiste alcun tentativo pianificato. Gli altri pannelli necessitano ancora del Play Store, del firmware del produttore o del percorso manuale descritto in [Aggiornare il WebView di sistema](/it/hardware/guides/update-the-webview/).
+<a id="automatic-updates"></a>
 
-Dalla versione 1.0.5 dell’app del pannello, un pannello supportato con root lascia ADB di rete nello stato impostato dal firmware, e il proprietario può attivare **Keep ADB off** nella pagina delle impostazioni del pannello per mantenerlo disattivato, mentre in entrambi i casi Panel Assistant gestisce il pannello tramite la connessione autenticata dell’app. Gli aggiornamenti dell'app e la manutenzione supportata usano quella connessione e il programma di installazione privilegiato del pannello. Il servizio di ripristino locale può riaprire ADB di rete se la connessione dell'app smette di essere rinnovata o il ripristino lo richiede.
+### Aggiornamenti automatici
+
+Panel Assistant 1.0 aggiorna un pannello solo quando lo richiedi. In Panel Assistant 1.1, apri **Tutti i pannelli → Impostazioni** e cerca **Aggiorna automaticamente i pannelli** in **Sistema**.
+
+- **Attivato:** quando aggiorni Panel Assistant, viene installata anche la versione corrispondente dell'app su tutti i pannelli, uno alla volta. Se un pannello è spento, riceve l'aggiornamento quando si riaccende.
+- **Disattivato:** gli aggiornamenti si avviano solo quando lo richiedi.
+
+Per le nuove installazioni, l'opzione è attivata per impostazione predefinita. Se avevi già dei pannelli prima della versione 1.1, è disattivata.
+
+<a id="panels-that-need-adb"></a>
 
 ### Pannelli che necessitano di ADB
 
-Quando installi un aggiornamento da Home Assistant, Panel Assistant usa automaticamente ADB per i pannelli che non possono installare l'aggiornamento da soli. Se il pannello accetta la connessione senza un tocco sullo schermo, il tuo consenso iniziale a installare Panel Assistant comprende anche la creazione e la memorizzazione di una chiave ADB per gli aggiornamenti futuri. Se il pannello richiede l'approvazione sul suo schermo, Home Assistant crea una Riparazione che indica il pannello e avvia l'autorizzazione. Segui la Riparazione per approvare la richiesta su quel pannello.
+Alcuni pannelli non possono installare autonomamente gli aggiornamenti dell'app. Panel Assistant li aggiorna tramite ADB, la connessione di debug di Android.
+
+Se un pannello richiede l'autorizzazione, Home Assistant mostra una Riparazione che indica il nome del pannello. Segui le istruzioni della Riparazione e approva la richiesta su quel pannello.
+
+Puoi [revocare l'autorizzazione](/it/install/prepare-a-panel/#1-developer-options-and-debugging-are-on) in seguito.
+
+<a id="a-panel-that-cannot-be-updated"></a>
 
 ### Un pannello che non può essere aggiornato
 
-Alcuni pannelli possono essere aggiornati solo tramite ADB, perché non hanno modo di installare un'app da soli. Su questi pannelli, ADB non è una comodità: è l'unica via per aggiornarli e, se smette di funzionare, il pannello continua a funzionare normalmente rimanendo silenziosamente alla versione attuale. Quando accade, Home Assistant mostra una Riparazione che indica il pannello.
+Se ADB smette di funzionare su un pannello che ne ha bisogno, il pannello continua a usare la versione attuale. Quando Home Assistant rileva il problema, mostra una Riparazione che indica il nome del pannello. In Panel Assistant 1.1, se il pannello è connesso, di solito il problema viene rilevato dopo un aggiornamento non riuscito.
 
-La causa abituale è una modifica effettuata sul pannello, anziché in Home Assistant. Un aggiornamento del firmware del produttore, un ripristino alle impostazioni di fabbrica o un'opzione del produttore che ripristina il software originale possono tutti disattivare le opzioni sviluppatore di Android, disattivando così anche ADB. Nulla ti avvisa in quel momento, perché dal punto di vista del pannello non c'è alcun problema.
+Un aggiornamento del firmware del produttore, un ripristino alle impostazioni di fabbrica o un'opzione del produttore che ripristina il software originale possono disattivare ADB. Sulla maggior parte dei pannelli, basta riattivare le opzioni sviluppatore e il debug USB per poterli aggiornare di nuovo. Vedi [Preparare un pannello](/it/install/prepare-a-panel/#1-developer-options-and-debugging-are-on).
 
-Riattivare le opzioni sviluppatore e il debug USB ripristina la possibilità di aggiornamento sulla maggior parte dei pannelli e i passaggi sono gli stessi usati durante la preparazione iniziale del pannello: vedi [prepara un pannello](/it/install/prepare-a-panel/#1-opzioni-sviluppatore-e-debug-sono-attivi). I pannelli differiscono nel modo di raggiungere queste impostazioni e alcuni produttori le nascondono dietro una sequenza di tocchi in una schermata Informazioni.
+Usa un cavo USB se la Riparazione rimane visibile o se il pannello disattiva da solo il debug di rete. Può succedere, ad esempio, su un Meta Portal dopo un riavvio o su uno Shelly Wall Display dopo un ripristino.
 
-Se la Riparazione rimane, o il pannello disattiva autonomamente il debug di rete, come un Meta Portal dopo un riavvio o un Shelly Wall Display dopo un ripristino, collega il pannello al computer tramite USB e avvia il programma di installazione USB da Home Assistant, come descritto in [installare tramite USB](/it/install/install-over-usb/#si-comincia-dentro-home-assistant). Non occorre rimuovere nulla: su un pannello che ha già l’app, il programma di installazione non installa nulla. Se il pannello lo chiede, seleziona **Consenti sempre da questo computer** e tocca **Consenti**; il programma di installazione riattiva quindi il debug di rete e indica che Panel Assistant può nuovamente raggiungere il pannello. Da lì Home Assistant propone l’aggiornamento del pannello, che conserva impostazioni e cronologia.
+Su un Sonoff NSPanel Pro 120P, la connessione USB può cancellare le app e le impostazioni del pannello, quindi [prova prima tramite la rete](/it/hardware/panels/sonoff/nspanel-pro-120p/#turn-on-debugging).
 
-Se Home Assistant mostra anche **Consenti aggiornamenti su …** per il pannello, questo è raggiungibile ma non ha ancora accettato questo Home Assistant. Apri quella Riparazione, oppure vai su **Impostazioni**, **Dispositivi e servizi**, **Panel Assistant**, seleziona **Configura** per il pannello e scegli **Consenti aggiornamenti**, poi tocca **Consenti** sul pannello quando lo chiede.
+1. Se il pannello è collegato direttamente alla rete elettrica, disattiva l'interruttore automatico prima di staccarlo dalla parete. Lascialo disattivato finché il pannello è collegato a un computer.
+2. Collega il pannello al computer tramite USB.
+3. Avvia il programma di installazione USB da Home Assistant, come descritto in [Installare tramite USB](/it/install/install-over-usb/#it-starts-inside-home-assistant). Non occorre rimuovere prima l'app.
+4. Se il pannello lo chiede, seleziona **Consenti sempre da questo computer** e tocca **Consenti**. Attendi che il programma di installazione indichi che Panel Assistant può nuovamente raggiungere il pannello.
+5. Installa l'aggiornamento del pannello da Home Assistant. Le impostazioni e la cronologia vengono conservate.
+
+Se Home Assistant mostra anche **Consenti aggiornamenti su …**, il pannello non ha ancora autorizzato questa istanza di Home Assistant:
+
+1. Apri quella Riparazione. In alternativa, vai su **Impostazioni**, **Dispositivi e servizi**, **Panel Assistant**, seleziona **Configura** per il pannello e scegli **Consenti aggiornamenti**.
+2. Quando il pannello lo chiede, seleziona **Consenti sempre da questo computer** e tocca **Consenti**.
+
+<a id="what-an-update-protects"></a>
 
 ## Cosa protegge un aggiornamento
 
-Panel Assistant controlla il pannello prima di apportare modifiche. Prima di aggiornare l’app del pannello da Home Assistant, Panel Assistant verifica una copia di backup delle impostazioni del pannello. Panel Assistant 1.0.3 conserva fino a cinque backup per pannello. Panel Assistant 1.1 conserva i backup in base a quanto sono recenti e mantiene anche fino a cinque delle istantanee più recenti acquisite prima degli aggiornamenti per ciascun pannello.
+Prima di aggiornare l'app del pannello da Home Assistant, Panel Assistant prova a creare e verificare un backup delle impostazioni del pannello. Se il backup non riesce:
 
-Prima di una modifica di cui non sei sicuro, crea tu stesso un backup. Nell’interfaccia web del pannello, apri **Installa**, poi scegli **Scarica backup** in **Backup e ripristino**. Conserva il file scaricato. Con una passphrase viene creato un file `.hpb` cifrato. Se scegli esplicitamente un backup non cifrato, ottieni un file `.zip`.
+- **Panel Assistant 1.0** interrompe l'aggiornamento.
+- **Panel Assistant 1.1** interrompe l'aggiornamento se il pannello rimane occupato. Nella maggior parte degli altri casi, procede senza un nuovo backup e mostra la notifica **Backup prima dell'aggiornamento non riuscito**.
 
-In Panel Assistant 1.1, se un ripristino non viene completato, sul pannello si attiva **REST API**. Il pannello resta così raggiungibile tramite la rete mentre controlli l’esito del ripristino e riprovi. Questo vale se il ripristino non riesce o se viene ripristinata solo una parte del backup. Se il ripristino si interrompe, l’app del pannello attiva l’impostazione al successivo avvio. Per disattivarla di nuovo, apri le impostazioni del pannello e vai a **Configura** → **Sistema** → **REST API**. Un ripristino completato mantiene l’impostazione corrente dell’API REST. Se il pannello non riesce a salvare la modifica, l’esito del ripristino lo segnala e l’app del pannello riprova al successivo avvio.
+Vedi [cosa contengono i backup e come ripristinarne uno](/it/manage/install-safety/#backed-up-before-app-updates).
+
+<a id="make-a-backup"></a>
+
+### Creare un backup
+
+Fallo prima di qualsiasi modifica di cui non sei sicuro.
+
+1. Nella barra laterale di Panel Assistant, scegli il pannello e apri **Installa**.
+2. In **Backup e ripristino**, scegli **Scarica backup**. Inserisci una passphrase per ottenere un file `.hpb` cifrato oppure scegli un file `.zip` non cifrato. Conserva il file scaricato.
+
+Per usare un backup su un altro pannello, vedi [Sostituire un pannello guasto](/it/manage/replace-a-panel/).
+
+<a id="if-a-restore-does-not-complete"></a>
+
+### Se un ripristino non viene completato
+
+In Panel Assistant 1.1, se un ripristino non riesce, è parziale o si interrompe, sul pannello si attiva l'impostazione **REST API**. Puoi così continuare a raggiungere il pannello tramite la rete per riprovare.
+
+Dopo un'interruzione, l'impostazione si attiva al successivo avvio dell'app. Se il pannello non riesce a salvare la modifica, l'esito del ripristino lo segnala. L'app riprova al successivo avvio.
+
+Per disattivarla, apri **Configura** sul pannello o nella sua pagina nella barra laterale di Panel Assistant. Trovi **REST API** in **Sistema**, nelle impostazioni avanzate. Non puoi modificarla da una pagina aperta all'indirizzo del pannello su un altro dispositivo.
+
+<a id="recovery"></a>
 
 ## Ripristino
 
-Una plancia che non si carica dopo un aggiornamento dipende solitamente dalla WebView di sistema o dalla plancia stessa e il pannello ha un proprio comportamento di [avvio e ripristino](/it/manage/built-in-renderer/#avvio-e-recupero) per questo caso. [Risoluzione dei problemi](/it/manage/troubleshooting/) descrive le cause abituali.
-
-Se un pannello da parete senza pulsanti è bloccato su uno schermo nero, un launcher che non risponde o un ciclo di riavvii, parti da [Recuperare un pannello bloccato](/it/hardware/guides/rescue-a-stuck-panel/), che descrive i controlli di sicurezza, i rimedi che preservano i dati e le procedure di ripristino del produttore per ciascun pannello.
-
-Il ripristino a un livello inferiore all'app è un'altra questione. Panel Assistant non interviene mai sul firmware di un pannello, ma su alcuni pannelli con root è possibile eseguire manualmente il backup e il ripristino delle partizioni del firmware, come descritto in [backup e ripristino del firmware](/it/hardware/guides/firmware-backup-and-restore/).
+- **La plancia non si carica dopo un aggiornamento:** vedi [Risoluzione dei problemi](/it/manage/troubleshooting/).
+- **Schermo nero, launcher bloccato o ciclo di riavvii su un pannello da parete senza pulsanti:** vedi [Recuperare un pannello bloccato](/it/hardware/guides/rescue-a-stuck-panel/).
+- **Firmware:** Panel Assistant non interviene mai sul firmware. Su alcuni pannelli con root puoi [eseguire il backup e il ripristino del firmware](/it/hardware/guides/firmware-backup-and-restore/) manualmente.
 
 :::danger
-Il ripristino del firmware è sperimentale e non è stato testato su un dispositivo reso inutilizzabile. Considera il lavoro sulle partizioni di un pannello come qualcosa che può renderlo inutilizzabile e leggi quel documento per intero prima di iniziare.
+Il ripristino del firmware è sperimentale e non è stato testato su un dispositivo reso inutilizzabile. Qualsiasi intervento sulle partizioni può rendere inutilizzabile il pannello. Leggi la guida per intero prima di iniziare.
 :::

@@ -1,24 +1,25 @@
 ---
 title: Tunnetut ongelmat
 description: Panel Assistantin ja siihen kuuluvan paneelisovelluksen tunnetut rajoitukset ja toimintaohjeet.
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-Tällä sivulla luetellaan tunnetut rajoitukset ja kerrotaan, miten niiden kanssa voi toimia. Ilmoita muista ongelmista [ongelmaseurannassa](https://github.com/panel-assistant/ha-integration/issues). Kerro paneelin malli ja mitä havaitsit.
+Ilmoita muista ongelmista [ongelmaseurannassa](https://github.com/panel-assistant/ha-integration/issues). Kerro paneelin malli ja mitä havaitsit.
 
-<a id="voice-starts-on-where-the-device-profile-declares-a-microphone"></a>
+<a id="voice-can-start-switched-on"></a>
 
-## Puhetoiminnot ovat aluksi käytössä, jos laiteprofiili määrittää mikrofonin
+## Puhetoiminnot voivat olla aluksi käytössä
 
-Puhetoiminnot ovat oletusarvoisesti käytössä, kun paneelin laiteprofiili määrittää mikrofonin, ellet ole jo poistanut toimintoja käytöstä. Jos et halua paneelin kuuntelevan herätesanaa, poista **Puheavustaja** käytöstä paneelin **Määritä**-sivun **Puhe**-kohdassa.
+Jos et halua paneelin kuuntelevan herätesanaa, avaa paneelin [**Määritä**-sivu](/fi/manage/voice-assistant/#turn-it-on) ja poista **Puheavustaja** käytöstä kohdassa **Puhe**. Puhetoiminnot ovat aluksi käytössä, jos Panel Assistant tietää jo, että paneelissa on mikrofoni, ellet ole jo poistanut niitä käytöstä.
 
-<a id="a-screen-lock-pin-may-be-needed-after-a-full-screen-off"></a>
+<a id="the-panel-may-ask-for-its-pin-when-it-wakes"></a>
 
-## Näyttölukon PIN-koodia saatetaan tarvita, kun näyttö on ollut kokonaan sammuksissa
+## Paneeli saattaa pyytää PIN-koodia herätessään
 
-Jos paneeli sammuttaa näytön Androidin näytön aikakatkaisun tai laitteen ylläpitäjän oikeuksien avulla, näyttölukolle määritettyä PIN-koodia saatetaan pyytää, kun näyttö herää. Poista PIN-koodi, jos haluat paneelin näyttävän kojelaudan heti näytön herätessä.
+Poista näyttölukon PIN-koodi, jos haluat paneelin näyttävän kojelaudan heti herätessään. Jotkin paneelit voivat lukittua, kun näyttö sammuu.
 
-<a id="restoring-a-backup-onto-a-panel-without-root-can-skip-settings"></a>
+<a id="a-panel-without-root-can-skip-restored-settings"></a>
 
-## Palautus paneeliin ilman root-oikeuksia voi ohittaa asetuksia
+## Paneeli ilman root-oikeuksia voi ohittaa asetuksia palautuksen aikana
 
-Rootatulla paneelilla tehty asetusten varmuuskopio voi sisältää asetuksia, joita paneeli ilman root-oikeuksia ei voi ottaa käyttöön. Palautus luettelee ohittamansa asetukset, jotka eivät ole käytettävissä, ja ottaa käyttöön tuetut asetukset. Tarkista palautuksen tuloksesta, ohitettiinko asetuksia tai epäonnistuiko jokin vaihe.
+Tarkista palautuksen tuloksesta, ohitettiinko asetuksia tai epäonnistuiko jokin vaihe. Rootatulla paneelilla tehty varmuuskopio voi sisältää asetuksia, joita [paneeli ilman root-oikeuksia](/fi/hardware/guides/root-access/#routes-by-panel) ei voi ottaa käyttöön. Palautus luettelee ohittamansa asetukset ja ottaa käyttöön tuetut asetukset.

@@ -1,50 +1,47 @@
 ---
 title: Leverandørpakker
-description: Sådan forhindrer du udvalgte leverandørapps i at starte, når panelet tændes, og lægge et vindue oven på dit betjeningspanel. Ændringerne kan fortrydes.
+description: Sådan forhindrer du udvalgte leverandørapps i at starte automatisk ved opstart og vise indhold oven på dit betjeningspanel. Ændringerne kan fortrydes.
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-Efter en firmwareopdatering kan en leverandørapp starte automatisk og lægge en svævende widget oven på dit betjeningspanel. På Sonoff NSPanel Pro 120 medførte en firmwareopdatering f.eks., at `com.eWeLinkControlPanel` startede automatisk og lagde en betjeningswidget oven på alt andet, panelet viste. Panelappen kan begrænse den slags pakker, men kun dem, du vælger.
+Hvis en leverandørapp starter automatisk ved opstart eller lægger en svævende widget oven på dit betjeningspanel, kan du begrænse den. Et eksempel er `com.eWeLinkControlPanel` på Sonoff NSPanel Pro 120 efter en firmwareopdatering.
 
-<a id="what-it-does"></a>
+Panelet skal have **root eller [root-hjælperen](https://github.com/panel-assistant/android/blob/main/helper/README.md)**. Ellers forbliver kortet **Leverandørpakker** låst og forklarer, hvilken adgang der mangler.
 
-## Sådan virker det
+<a id="tame-a-package"></a>
 
-Panelappen udfører tre handlinger i baggrunden, som kræver udvidede rettigheder. Den venter med at anvende dine valg, til førstegangsopsætningen er færdig. Ved opstart anvender appen de gemte valg igen for de pakker, der kan begrænses, hvis root eller root-hjælperen er tilgængelig.
-
-| Trin                       | Mekanisme                                   | Virkning                                                                                        |
-| -------------------------- | ------------------------------------------- | ----------------------------------------------------------------------------------------------- |
-| Gennemtving stop           | `am force-stop <pkg>`                       | Stopper appen og fjerner en eventuel svævende widget fra den.                                   |
-| Slå automatisk start fra   | `pm disable-user --user 0 <pkg>`            | Forhindrer appen i at starte ved næste opstart af panelet. Kan fortrydes med `pm enable <pkg>`. |
-| Blokér overlejrede vinduer | `appops set <pkg> SYSTEM_ALERT_WINDOW deny` | Fjerner appens tilladelse til at vise et svævende vindue oven på betjeningspanelet.             |
-
-Alle tre handlinger kræver **root eller [root-hjælperen](https://github.com/panel-assistant/android/blob/main/helper/README.md)**. På paneler som [Tuya TPA10](/da/hardware/panels/tuya/tpa10/) (vejledning på engelsk), hvor appen ikke har direkte root-adgang, kører en fungerende hjælper kommandoerne `STOP`, `DISABLE` og `OVERLAY`.
-
-<a id="using-it"></a>
-
-## Brug funktionen
-
-Administrér leverandørpakker på fanen **Installér** i panelets egen webgrænseflade. Det kan være relevant, når du sætter et panel op eller efter en firmwareopdatering.
-
-Åbn panelets adresse direkte, f.eks. `http://<panel-ip>:8888/install` med standardporten. **Besøg** på panelets enhedsside i Home Assistant kan åbne panelets webgrænseflade eller dets side i Panel Assistants sidebjælke. Åbn **Installér** i panelets webgrænseflade, og find kortet **Leverandørpakker**.
-
-Tryk på **Find en pakke …** for at se panelets apps i grupper, som gør det lettere at vælge:
-
-- **Anbefalet til dette panel** viser firmwareapps, som hardwareprofilen har markeret. NSPanel Pro-profilen omfatter `com.eWeLinkControlPanel`, som vises, hvis pakken er installeret og kan begrænses. Hvert punkt har mærkater, f.eks. **producent** (`vendor`) for panelproducentens apps, `chipset` for chipproducentens fabriks- og testapps, **overlejring** (`overlay`) eller `boot`. En kort note fra profilen forklarer, hvorfor pakken er med.
-- **Andre apps** viser apps på panelet uden for Androids kerne. På et panel uden en kendt profil kan du her finde leverandørapps, der har en genvej i appmenuen eller tilladelse til at vise overlejrede vinduer. Hvis en pakke ikke står på listen, kan du indtaste navnet direkte.
-- **Bruger mest CPU** viser de pakker, der i øjeblikket bruger mest CPU. Beskyttede pakker vises til orientering uden handlingsknap. Begræns kun en pakke, du genkender.
-
-Vælg **Begræns** for en pakke, der kan begrænses, eller indtast pakkenavnet, hvis du kender det. Hvis **Begræns alle anbefalede apps** vises, vælger knappen de anbefalede pakker, der er installeret og kan begrænses på dit panel. Valgene gemmes med det samme. Kortet viser de valgte pakker med en **Genaktivér**-knap ud for hver. Pakkevælgeren tilbyder også **Genaktivér** for pakker, der allerede er deaktiveret, og som funktionen må håndtere.
-
-Ved en ny opsætning er ingen pakker valgt. Uden root eller hjælperen er kortet synligt, men låst, og det forklarer, hvilken adgang der mangler. I panelapp 1.0.7 skal du godkende handlingerne <span lang="en">**Tame**, **Tame all recommended**</span> og <span lang="en">**Re-enable**</span> på selve panelet, hvis tilstanden <span lang="en">**Hardened**</span> er slået til, og du åbner panelets webadresse fra en anden enhed. I den version hedder fanen og kortet <span lang="en">**Install**</span> og <span lang="en">**Vendor packages**</span>.
-
-<a id="safety"></a>
-
-## Sikkerhed
-
-- **Ændringen kan fortrydes.** Brug **Genaktivér**. En begrænset pakke forbliver installeret med sine data. App- og firmwareopdateringer kan ændre, hvilke pakker der findes. Når panelappen bevarer sine indstillinger, bevarer den også dine valg.
-- **Kritiske pakker afvises.** Appen beskytter systemets brugerflade, Indstillinger, telefoni, Androids grundsystem og selve Panel Assistant. Root-hjælperen afviser også at stoppe eller deaktivere disse pakker.
-- **Genaktivering bevarer den gemte tilladelse.** Når du genaktiverer en pakke, som panelappen har begrænset, forsøger appen at gendanne den tilladelse til overlejrede vinduer, som den registrerede, før pakken blev begrænset. Hvis gendannelsen mislykkes, beholder appen den gemte tilladelse til næste forsøg. Hvis pakken er deaktiveret på anden måde og ikke har en gemt tilladelse, forsøger **Genaktivér** kun at aktivere pakken.
+## Begræns en pakke
 
 :::caution
-Du vælger selv, hvilke pakker der skal deaktiveres. Hold dig til leverandørsoftware, du genkender. Hvis du deaktiverer den app, du bruger som startskærm, kan panelet blive svært at betjene på selve skærmen. Hvis du stadig kan åbne panelets webgrænseflade, kan du vælge **Genaktivér** på kortet **Leverandørpakker**. Lad pakken være, hvis du er i tvivl.
+Begræns kun leverandørsoftware, du genkender. Lad den være, hvis du er i tvivl. Hvis du deaktiverer en leverandørapp, du bruger som startskærm, kan panelet blive svært at betjene.
+
+Hvis det sker, og du stadig kan åbne kortet **Leverandørpakker**, skal du vælge **Genaktivér** på kortet.
 :::
+
+På en Tuya TPA10 skal du [først få adb til at virke og erstatte panelets fysiske knapper](/da/hardware/panels/tuya/tpa10/#gaining-adb-and-root-access), ellers kan du miste adgangen til panelet.
+
+1. Åbn **Panel Assistant** i sidebjælken i Home Assistant, og vælg panelet.
+2. Åbn **Installér**, og find kortet **Leverandørpakker**.
+3. Tryk på **Find en pakke …**, og kig først under **Anbefalet til dette panel**. En kort note ved hver app forklarer, hvorfor den er med på listen.
+4. Hvis appen ikke er der, kan du kigge under **Andre apps** eller **Bruger mest CPU** eller indtaste appens pakkenavn.
+5. Tryk på **Begræns** ud for appen. Hvis knappen **Begræns alle anbefalede apps** vises, begrænser den kun apps, der kan begrænses og har mærket **anbefalet**.
+
+Dine valg træder i kraft, når førstegangsopsætningen er færdig. Hver gang panelappen starter, anvender den dine valg igen på de apps, der kan begrænses.
+
+Når du begrænser en app, stoppes den og kan hverken starte automatisk ved opstart eller vise indhold oven på betjeningspanelet. Appen og dens data bliver på panelet.
+
+Du kan ikke begrænse systemets brugerflade, Indstillinger, telefoni, Android-frameworket eller selve Panel Assistant.
+
+<a id="undo-it"></a>
+
+## Fortryd ændringen
+
+Tryk på **Genaktivér** ud for appen på kortet **Leverandørpakker**. Panelappen forsøger også at gendanne den tilladelse til at vise indhold oven på betjeningspanelet, som appen eventuelt havde, før du begrænsede den.
+
+<a id="open-the-panels-address-directly"></a>
+
+## Åbn panelets adresse direkte
+
+Med panelapp 1.0 kan du også bruge `http://<panel-ip>:8888/install` (standardporten). Hvis tilstanden Hærdet er slået til, og du bruger en anden enhed, skal du godkende hver ændring på panelet.
+
+Når Panel Assistant 1.1 administrerer et panel med panelapp 1.1, skal du i stedet bruge sidebjælken. Fra en anden enhed kan du kun bruge adressen til at få vist, begrænse eller genaktivere pakker, hvis indstillingen **REST API** er slået til på panelet.

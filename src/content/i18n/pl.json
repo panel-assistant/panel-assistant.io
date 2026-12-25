@@ -229,5 +229,20 @@
   "hero.stage.a": "Sześć krótkich scen: szybkie pulpity, asystent głosowy, powiadomienia, ekran, który przygasa i przechodzi w tryb uśpienia, aktualizacje z Home Assistant, a na koniec kopie zapasowe, encje i dzienniki.",
   "hero.stage.b": "Panel zostaje wykryty w sieci lub zainstalowany przez USB z poziomu przeglądarki. Następnie kreator kończy konfigurację.",
   "hero.stage.c": "Panel ścienny i okno Home Assistant służące do zarządzania nim działają synchronicznie. Panel zostaje dodany z poziomu Home Assistant, reaguje na dotyk, przechodzi w tryb uśpienia, wybudza się i odpowiada na polecenie głosowe.",
-  "hero.stage.d": "Pięć różnych paneli ściennych wyświetla ten sam pulpit Home Assistant. Wszystkie jednocześnie się rozświetlają, przygasają i wybudzają."
+  "hero.stage.d": "Pięć różnych paneli ściennych wyświetla ten sam pulpit Home Assistant. Wszystkie jednocześnie się rozświetlają, przygasają i wybudzają.",
+  "sidebar.change_dashboard": "Zmiana pulpitu",
+  "sidebar.dashboard_kiosk_lock": "Pulpit i blokada w trybie kiosku",
+  "sidebar.fix_maintain": "Rozwiązywanie problemów i konserwacja",
+  "sidebar.rescue_panel": "Przywracanie działania zawieszonego panelu",
+  "sidebar.slow_dashboard": "Wolne działanie pulpitu",
+  "sidebar.update_webview": "Aktualizacja WebView",
+  "sidebar.send_support_report": "Wysyłanie raportu do pomocy technicznej",
+  "sidebar.remove_panel_assistant": "Usuwanie Panel Assistant",
+  "sidebar.firmware_root": "Oprogramowanie układowe i uprawnienia roota",
+  "sidebar.firmware_versions": "Wersje oprogramowania układowego",
+  "sidebar.root_access": "adb i uprawnienia roota",
+  "sidebar.firmware_backup": "Tworzenie kopii zapasowej i przywracanie oprogramowania układowego",
+  "sidebar.entities_services": "Encje i usługi",
+  "sidebar.frontend_floor": "Minimalne wymagania nowoczesnego interfejsu",
+  "sidebar.replace_panel": "Wymiana uszkodzonego panelu"
 }

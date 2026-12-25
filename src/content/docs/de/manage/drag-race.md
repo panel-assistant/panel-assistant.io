@@ -1,52 +1,58 @@
 ---
 title: Das Wettrennen
-description: Zwei identische Wandpanels, dasselbe Dashboard und dieselben Berührungen im selben Moment. Auf einem läuft die Home Assistant Companion-App mit der Web-Engine der Panel-Firmware, auf dem anderen Panel Assistant. Gemessen und gefilmt, mit einem Blick darauf, warum die Reaktionszeit wichtiger ist als die Stoppuhr.
-sourceCommit: 1969c9acf0faa42c05410c5b96af34f9e6b10eb4
+description: Zwei identische Wandpanels, dasselbe Dashboard und dieselben Berührungen im selben Moment. Auf einem läuft die Home Assistant Companion-App mit der Web-Engine der Panel-Firmware, auf dem anderen Panel Assistant.
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-Am 25. Oktober 2026 liefen zwei Sonoff NSPanel Pro 86 nebeneinander an derselben Home-Assistant-Instanz und zeigten identische Kopien desselben Dashboards. Ein Skript tippt Seite für Seite gleichzeitig auf beide Bildschirme. Eine Uhr unter jedem Panel stoppt, sobald dessen Bildschirm reagiert. Links läuft die Home Assistant Companion-App mit der Web-Engine der Panel-Firmware. Rechts läuft Panel Assistant mit einer kompatiblen Chromium-138-WebView. Danach tauschen die Panels die Rollen und der Test läuft erneut, damit die Geschwindigkeit des einzelnen Geräts das Ergebnis nicht verzerrt.
+Panel Assistant brauchte für sieben Berührungen etwa halb so lange wie die Home Assistant Companion-App. Getestet wurde mit zwei Sonoff NSPanel Pro 86. Sobald Panel Assistant auf deinem eigenen Panel läuft, kannst du dessen Leistung wie unter [Leistung](/de/manage/performance/) beschrieben messen.
 
-## Darstellung: etwa doppelt so schnell
+<a id="rendering"></a>
+
+## Darstellung
 
 ![Film A: Das erste Panel mit der Companion-App und das zweite mit Panel Assistant treten gleichzeitig gegeneinander an](/screenshots/drag-race-film-a.gif)
 
-Sieben Berührungen: drei Seitenwechsel, eine Rückkehr zur Startseite und drei Berührungen einer Lichtkarte. Drei Durchläufe je Zuordnung. Die Filme zeigen den mittleren Durchlauf, und zwischen den beiden Filmen tauschen die Panels die Rollen.
+Die sieben Berührungen umfassen drei Seitenwechsel, eine Rückkehr zur Startseite und dreimaliges Tippen auf eine Lichtkarte. Jeder Film zeigt das mittlere Ergebnis aus drei Durchläufen.
 
-|                                              | Companion-App, Web-Engine der Firmware | Panel Assistant, eigene Web-Engine |
-| -------------------------------------------- | -------------------------------------- | ---------------------------------- |
-| Erste Zuordnung, Median aus drei Durchläufen | 11.7 s                                 | 6.4 s                              |
-| Zweite Zuordnung, Panels vertauscht          | 14.3 s                                 | 6.1 s                              |
-| CPU-Nutzung der Darstellungsprozesse         | 1.3 bis 1.5 Kerne                      | 0.4 bis 0.6 Kerne                  |
-| Bildrate der Dashboardseite im Leerlauf      | 5 Bilder pro Sekunde                   | 59 Bilder pro Sekunde              |
-| Von der Seite verfolgte Entitäten            | 4,118                                  | 54                                 |
+|                                                 | Companion-App, Web-Engine der Firmware | Panel Assistant, eigene Web-Engine |
+| ----------------------------------------------- | -------------------------------------- | ---------------------------------- |
+| Sieben Berührungen, Median aus drei Durchläufen | 11,7 s                                 | 6,4 s                              |
+| Sieben Berührungen, Panels vertauscht           | 14,3 s                                 | 6,1 s                              |
+| CPU-Nutzung der Darstellungsprozesse            | 1,3 bis 1,5 Kerne                      | 0,4 bis 0,6 Kerne                  |
+| Bildrate des Dashboards im Leerlauf             | 5 Bilder pro Sekunde                   | 59 Bilder pro Sekunde              |
+| Von der Seite verfolgte Entitäten               | 4.118                                  | 54                                 |
 
-In diesen Testläufen verfolgte die Seite unter Panel Assistant nur die angezeigten Entitäten. Unter der Companion-App erhielt sie Zustandsänderungen für Tausende von Entitäten. Im Vergleich änderten sich auch der Renderer und die WebView-Engine. Die Messwerte zeigen daher den Unterschied zwischen den beiden Konfigurationen insgesamt.
+Der [Entitätsfilter](/de/manage/performance/) von Panel Assistant war aktiviert. Daher verfolgte die Seite nur die angezeigten Entitäten. Auch die Web-Engine und der Dashboard-Renderer unterschieden sich. Die Zeiten vergleichen also die gesamten Konfigurationen, nicht nur die Apps.
+
+Für den zweiten Film tauschten die Panels dann die Rollen.
 
 ![Film B: Die Panels haben getauscht, das zweite mit der Companion-App und das erste mit Panel Assistant](/screenshots/drag-race-film-b.gif)
 
-## Latenz: das eigentliche Problem
+<a id="the-first-tap"></a>
 
-Doppelt so schnell auf der Stoppuhr ist eine mäßige Verbesserung. Das ist nicht das, was du an der Wand bemerkst. Du bemerkst den Moment, in dem du eine Schaltfläche drückst und nichts passiert.
+## Das erste Tippen
 
-Du drückst und erwartest eine Änderung. Nach mehr als einer halben Sekunde ohne Reaktion denkst du, du hättest nicht getroffen, und drückst erneut. Jetzt kommen beide Berührungen an: Das Licht geht an und sofort wieder aus, oder die angeforderte Seite erscheint und wird durch die Seite deiner zweiten Berührung ersetzt. Du hast alles richtig gemacht und das Gegenteil des Gewünschten erhalten. So ein Panel ist nicht langsam, sondern unbrauchbar. Nach einer Woche vertraut ihm niemand im Haus mehr.
+Wenn ein Panel langsam reagiert, denkst du, du hättest nicht getroffen, und tippst erneut. Dann zählen beide Berührungen, und das Licht geht an und sofort wieder aus. Bei Panel Assistant wurde das Licht in allen drei Aufnahmen 0,3 s nach einmaligem Tippen als eingeschaltet angezeigt.
 
-![Der Doppeldruck: Dieselbe Berührung desselben Lichts auf beiden Panels, nach der menschlichen Regel, nach einer Sekunde ohne Reaktion erneut zu tippen](/screenshots/drag-race-double-press.gif)
+![Doppeltes Tippen: Auf beiden Panels wird dasselbe Licht angetippt. Wie man es üblicherweise macht, wird nach einer Sekunde ohne Reaktion erneut getippt.](/screenshots/drag-race-double-press.gif)
 
-Dieselben beiden Panels, dieselbe Lichtkarte, das Licht auf beiden ausgeschaltet. Ein Finger tippt auf das Licht und folgt der Regel, der jeder folgt: Wenn sich nach einer Sekunde nichts geändert hat, erneut tippen, bis zu dreimal.
+Auf beiden Panels wird dasselbe Licht angetippt. Wenn sich nach einer Sekunde nichts geändert hat, wird erneut getippt, insgesamt bis zu dreimal.
 
-|                                             | Companion-App, Web-Engine der Firmware                              | Panel Assistant, eigene Web-Engine   |
-| ------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------ |
-| Licht nach der ersten Berührung sichtbar an | 15.2 s, nach drei Berührungen                                       | 0.3 s, nach einer Berührung          |
-| Die beiden anderen Aufnahmen                | 7 s nach einer Berührung; Seite lädt noch, drei Berührungen, nichts | Jedes Mal 0.3 s nach einer Berührung |
+| Zeit, bis das Licht als eingeschaltet angezeigt wurde | Companion-App                                              | Panel Assistant              |
+| ----------------------------------------------------- | ---------------------------------------------------------- | ---------------------------- |
+| Gezeigte Aufnahme                                     | 15,2 s nach dreimaligem Tippen                             | 0,3 s nach einmaligem Tippen |
+| Weitere Aufnahme                                      | 7 s nach einmaligem Tippen                                 | 0,3 s nach einmaligem Tippen |
+| Weitere Aufnahme                                      | Nach dreimaligem Tippen noch nicht an, die Seite lädt noch | 0,3 s nach einmaligem Tippen |
 
-Fünfzehn Sekunden sind mehr als nur eine langsame Reaktion. Da hast du das Panel längst aufgegeben und bist weggegangen, und das Licht geht hinter dir an. In der gefilmten Aufnahme reagierte die Companion-App-Konfiguration sichtbar erst nach wiederholtem Tippen. Bei Panel Assistant führte schon der erste Tipp nach 0,3 s zu einer sichtbaren Reaktion.
+<a id="how-it-was-measured"></a>
 
 ## Wie gemessen wurde
 
-- Zwei Sonoff NSPanel Pro 86 (Vierkern-Rockchip PX30, Bildschirme mit 480 mal 480 Pixeln) an einem produktiven Home Assistant mit etwa 4,100 Entitäten und rund 20 Zustandsänderungen pro Sekunde.
-- Zwei Kopien eines Dashboards, identisch bis auf das Licht hinter einer Karte, damit die beiden Panels nie um dieselbe Entität konkurrieren.
-- Die Companion-App 2026.6.5 mit der Firmware-Web-Engine der Testpanels, Chromium 107. Panel Assistant mit Chromium 138, der für diese Testläufe verwendeten kompatiblen Web-Engine.
-- Berührungen werden als rohe Bildschirmereignisse im selben Moment auf beiden Panels eingespeist. Jeder Schritt wird vom Panel selbst aufgezeichnet. Die Uhr läuft von der Berührung bis zum Stillstand der Bildschirmänderungen. Ändert sich ein Schritt beim Ende seines Clips noch, ist der Durchlauf ungültig.
-- Drei Durchläufe je Zuordnung, der mittlere Durchlauf wird gefilmt. Eine Musikkarte, die Liedtexte aus dem Internet lud, wurde entfernt, da keine Panel-App einen externen Dienst beschleunigen kann. Die Live-Kameraseite blieb außen vor, weil ihre Zeit auf den Streamaufbau und nicht auf Dashboardarbeit entfällt.
-
-Du kannst die CPU-Auslastung, die Reaktionsfähigkeit des Dashboards und den Home Assistant-Zustandsdatenstrom deines eigenen Panels unter **Leistung** in seiner Weboberfläche prüfen. [Leistung](/de/manage/performance/) erklärt, wie du diese Messungen liest.
+- **Datum:** 25. Oktober 2026.
+- **Panels:** zwei Sonoff NSPanel Pro 86 mit je einem Vierkernprozessor Rockchip PX30 und einem Bildschirm mit 480 mal 480 Pixeln.
+- **Home Assistant:** ein Produktivsystem mit etwa 4.100 Entitäten und rund 20 Zustandsänderungen pro Sekunde.
+- **Dashboard:** zwei Kopien, identisch bis auf das Licht hinter einer Karte.
+- **Companion-App:** Version 2026.6.5 mit der Web-Engine der Firmware, Chromium 107.
+- **Panel Assistant:** eine kompatible Web-Engine, Chromium 138.
+- **Zeitmessung:** von der gleichzeitigen Berührung beider Panels bis zu dem Moment, in dem sich die Bildschirmanzeige nicht mehr ändert.
+- **Ausgelassen:** eine Musikkarte, die Liedtexte aus dem Internet lud, und die Live-Kameraseite.

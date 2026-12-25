@@ -1,19 +1,25 @@
 ---
 title: Problemi noti
-description: Limitazioni note di Panel Assistant e della corrispondente app del pannello, e come affrontarle.
-sourceCommit: 1969c9acf0faa42c05410c5b96af34f9e6b10eb4
+description: Limitazioni note di Panel Assistant e dell'app del pannello e come affrontarle.
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-Questa pagina elenca le limitazioni note e come affrontarle. Segnala qualsiasi altro problema nel [registro delle segnalazioni](https://github.com/panel-assistant/ha-integration/issues), indicando il modello del pannello e cosa hai osservato.
+Segnala qualsiasi altro problema nel [registro delle segnalazioni](https://github.com/panel-assistant/ha-integration/issues), indicando il modello del pannello e cosa hai osservato.
 
-## La voce è attiva all'avvio quando il profilo del dispositivo dichiara un microfono
+<a id="voice-can-start-switched-on"></a>
 
-La voce è attiva per impostazione predefinita quando il profilo del dispositivo del pannello dichiara un microfono, a meno che tu non l'abbia già disattivata. Se non vuoi che il pannello ascolti una parola di attivazione, disattiva **Assistente vocale** sotto **Voce** nella pagina **Configura** del pannello.
+## La voce può essere attiva all'avvio
 
-## Un PIN di blocco schermo potrebbe essere necessario dopo lo spegnimento completo dello schermo
+Se non vuoi che il pannello ascolti una parola di attivazione, apri la [pagina **Configura**](/it/manage/voice-assistant/#turn-it-on) del pannello e disattiva **Assistente vocale** sotto **Voce**. La voce è attiva all'avvio se Panel Assistant sa già che il pannello ha un microfono, a meno che tu non l'abbia già disattivata.
 
-Sui pannelli il cui percorso di spegnimento dello schermo usa il timeout dello schermo di Android o l'amministrazione del dispositivo, un PIN di blocco schermo configurato potrebbe essere richiesto al risveglio dello schermo. Rimuovi il PIN se il pannello deve tornare direttamente alla propria plancia.
+<a id="the-panel-may-ask-for-its-pin-when-it-wakes"></a>
 
-## Ripristinare un backup su un pannello senza root può saltare alcune impostazioni
+## Il pannello potrebbe chiedere il PIN al risveglio
 
-Un backup delle impostazioni creato su un pannello con root può contenere impostazioni che un pannello senza root non può applicare. Il ripristino elenca le impostazioni non disponibili che salta e applica quelle supportate. Controlla il risultato del ripristino per individuare impostazioni saltate o errori.
+Rimuovi il PIN di blocco schermo se il pannello deve tornare direttamente alla propria plancia al risveglio. Alcuni pannelli possono bloccarsi quando lo schermo si spegne.
+
+<a id="a-panel-without-root-can-skip-restored-settings"></a>
+
+## Un pannello senza root può saltare alcune impostazioni durante il ripristino
+
+Controlla il risultato del ripristino per individuare impostazioni saltate o errori. Il backup di un pannello con root può contenere impostazioni che un [pannello senza root](/it/hardware/guides/root-access/#routes-by-panel) non può applicare. Il ripristino elenca le impostazioni che salta e applica quelle supportate.

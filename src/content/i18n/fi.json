@@ -230,5 +230,20 @@
   "hero.stage.a": "Kuusi lyhyttä kohtausta: nopeat koontinäytöt, puheavustaja, ilmoitukset, himmenevä ja lepotilaan siirtyvä näyttö, päivitykset Home Assistantista sekä varmuuskopiot, entiteetit ja lokit.",
   "hero.stage.b": "Paneeli löytyy verkosta tai se asennetaan selaimesta USB:n kautta. Sen jälkeen ohjattu toiminto viimeistelee käyttöönoton.",
   "hero.stage.c": "Seinäpaneeli ja sitä hallitseva Home Assistantin ikkuna toimivat samassa tahdissa: paneeli lisätään Home Assistantista, se reagoi kosketukseen, siirtyy lepotilaan, herää ja vastaa suulliseen pyyntöön.",
-  "hero.stage.d": "Viisi erilaista seinäpaneelia näyttää saman Home Assistantin koontinäytön. Ne kirkastuvat, himmenevät ja heräävät yhtä aikaa."
+  "hero.stage.d": "Viisi erilaista seinäpaneelia näyttää saman Home Assistantin koontinäytön. Ne kirkastuvat, himmenevät ja heräävät yhtä aikaa.",
+  "sidebar.change_dashboard": "Vaihda koontinäyttö",
+  "sidebar.dashboard_kiosk_lock": "Koontinäyttö ja kioskilukitus",
+  "sidebar.fix_maintain": "Vianmääritys ja ylläpito",
+  "sidebar.rescue_panel": "Pelasta jumiutunut paneeli",
+  "sidebar.slow_dashboard": "Hidas koontinäyttö",
+  "sidebar.update_webview": "Päivitä WebView",
+  "sidebar.send_support_report": "Lähetä tukiraportti",
+  "sidebar.remove_panel_assistant": "Poista Panel Assistant",
+  "sidebar.firmware_root": "Laiteohjelmisto ja pääkäyttäjän oikeudet",
+  "sidebar.firmware_versions": "Laiteohjelmistoversiot",
+  "sidebar.root_access": "adb ja pääkäyttäjän oikeudet",
+  "sidebar.firmware_backup": "Laiteohjelmiston varmuuskopiointi ja palautus",
+  "sidebar.entities_services": "Entiteetit ja palvelut",
+  "sidebar.frontend_floor": "Modernin käyttöliittymän vähimmäisvaatimukset",
+  "sidebar.replace_panel": "Vaihda rikkoutunut paneeli"
 }

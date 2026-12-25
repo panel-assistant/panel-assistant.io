@@ -227,5 +227,20 @@
   "hero.stage.a": "六个简短场景：响应迅速的仪表盘、语音助手、通知、逐渐变暗并进入休眠的屏幕、来自 Home Assistant 的更新，以及备份、实体和日志。",
   "hero.stage.b": "在网络中发现面板，或在浏览器中通过 USB 安装面板，然后由设置向导完成配置。",
   "hero.stage.c": "壁挂式面板与管理它的 Home Assistant 窗口保持同步：从 Home Assistant 添加面板后，面板响应触摸、进入休眠、被唤醒并回应语音请求。",
-  "hero.stage.d": "五款不同的壁挂式面板显示同一个 Home Assistant 仪表盘，同步亮起、变暗并从休眠中唤醒。"
+  "hero.stage.d": "五款不同的壁挂式面板显示同一个 Home Assistant 仪表盘，同步亮起、变暗并从休眠中唤醒。",
+  "sidebar.change_dashboard": "更换仪表盘",
+  "sidebar.dashboard_kiosk_lock": "仪表盘和自助终端模式锁定",
+  "sidebar.fix_maintain": "故障排除与维护",
+  "sidebar.rescue_panel": "恢复卡死的面板",
+  "sidebar.slow_dashboard": "仪表盘运行缓慢",
+  "sidebar.update_webview": "更新 WebView",
+  "sidebar.send_support_report": "发送支持报告",
+  "sidebar.remove_panel_assistant": "卸载 Panel Assistant",
+  "sidebar.firmware_root": "固件和 root 权限",
+  "sidebar.firmware_versions": "固件版本",
+  "sidebar.root_access": "adb 和 root 权限",
+  "sidebar.firmware_backup": "备份和恢复固件",
+  "sidebar.entities_services": "实体和服务",
+  "sidebar.frontend_floor": "现代前端的最低要求",
+  "sidebar.replace_panel": "更换损坏的面板"
 }

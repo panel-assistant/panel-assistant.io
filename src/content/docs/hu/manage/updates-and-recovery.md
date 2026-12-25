@@ -1,52 +1,103 @@
 ---
 title: Frissítés és helyreállítás
 description: A panelen futó alkalmazás frissítése és a helyreállítási lehetőségek, ha valami elromlik.
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
+
+<a id="updating-a-panel"></a>
 
 ## A panel frissítése
 
-**A Home Assistantból.** Minden panelhez tartozik egy frissítési entitás. Amikor újabb verzió jelenik meg, az entitás felkínálja, és egy gombnyomással telepítheted. A Panel Assistant telepíti a frissítést, és ellenőrzi, hogy a panel ismét rendben működik-e. Ezt a módszert használd. A [kiadási megjegyzések](/hu/release-notes/) felsorolják az egyes verziók változásait.
+1. Hogy biztosan legyen biztonsági mentésed, először [készíts egyet](#make-a-backup).
+2. A Home Assistantban nyisd meg a **Beállítások → Rendszer → Frissítések** menüpontot, és keresd meg a panel frissítési entitását.
+3. Ha újabb verziót kínál fel, telepítsd. A Panel Assistant ellenőrzi, hogy a panel ismét rendben működik-e.
 
-A frissítés akkor indul el, amikor a Panel Assistant vagy te külön kéred. A panelalkalmazás nem telepít ütemezett frissítéseket. A panelalkalmazás frissítéseit a Home Assistantból telepítsd. A panel **Install** (Telepítés) lapján már nem lehet külön verziót választani az alkalmazáshoz.
+A támogatott paneleken a frissítés az irányítópultot megjelenítő System WebView kompatibilis verzióját is telepítheti. Ha ez a lépés nem fejeződik be, válaszd a panel frissítéséhez tartozó [javításban](/hu/home-assistant/repairs/) az **Újrapróbálkozás** lehetőséget. Más panelek esetén lásd [a rendszer WebView-jának frissítését](/hu/hardware/guides/update-the-webview/).
 
-A Home Assistantból indított alkalmazásfrissítés a támogatott paneleken egy ellenőrzött, kompatibilis System WebView-verziót is telepíthet. Ha a böngészőmotor frissítése nem fejeződött be, válaszd a frissítéshez tartozó javítás **Try again** (Újrapróbálkozás) műveletét. Ez újabb próbálkozás kérése előtt ellenőrzi az eddig elvégzett műveleteket. Nincs ütemezett újrapróbálkozás. Más paneleken továbbra is a Play Store-on, a gyártói firmware-en vagy a [rendszer WebView frissítése](/hu/hardware/guides/update-the-webview/) útmutatóban leírt kézi módszerrel lehet frissíteni.
+<a id="automatic-updates"></a>
 
-A panelalkalmazás 1.0.5-ös verziójától a támogatott, rootolt panelek a firmware által beállított állapotban hagyják a hálózati ADB-t. A tulajdonos a panel saját beállítási oldalán bekapcsolhatja a **Keep ADB off** (ADB kikapcsolva tartása) beállítást, hogy az ADB kikapcsolva maradjon. A Panel Assistant mindkét esetben az alkalmazás hitelesített kapcsolatán keresztül kezeli a panelt. Az alkalmazásfrissítések és a támogatott karbantartási műveletek ezt a kapcsolatot és a panel emelt jogosultságú telepítőjét használják. A helyi helyreállító szolgáltatás újra megnyithatja a hálózati ADB-t, ha az alkalmazás kapcsolata már nem újul meg, vagy ha ez a helyreállításhoz szükséges.
+### Automatikus frissítések
+
+A Panel Assistant 1.0 csak akkor frissíti a panelt, ha kéred. A Panel Assistant 1.1-ben nyisd meg az **Összes panel → Beállítások** menüpontot, és a **Rendszer** szakaszban keresd meg a **Panelek automatikus frissítése** beállítást.
+
+- **Bekapcsolva:** a Panel Assistant frissítésekor a panelalkalmazás megfelelő verziója is települ minden panelre, egyenként. A kikapcsolt panelek a következő bekapcsoláskor kapják meg a frissítést.
+- **Kikapcsolva:** a frissítések csak akkor indulnak el, ha kéred.
+
+Új telepítéskor ez a beállítás alapértelmezés szerint be van kapcsolva. Ha már az 1.1 előtt is voltak paneljeid, ki van kapcsolva.
+
+<a id="panels-that-need-adb"></a>
 
 ### ADB-t igénylő panelek
 
-Ha a Home Assistantból telepítesz egy frissítést, a Panel Assistant automatikusan ADB-t használ azoknál a paneleknél, amelyek egyedül nem tudják telepíteni a frissítést. Ha a panel a képernyő megérintése nélkül elfogadja a kapcsolatot, a Panel Assistant telepítéséhez adott eredeti hozzájárulás kiterjed a későbbi frissítésekhez használt ADB-kulcs létrehozására és tárolására is. Ha a panel jóváhagyást kér a képernyőjén, a Home Assistant megjelenít egy javítást, amely megnevezi a panelt, és elindítja az engedélyezést. Kövesd a javítás utasításait, és hagyd jóvá a kérést az adott panelen.
+Egyes panelek önállóan nem tudják telepíteni az alkalmazásfrissítéseket. Ezeket a Panel Assistant az Android hibakeresési kapcsolatán, az ADB-n keresztül frissíti.
+
+Ha egy panel jóváhagyást igényel, a Home Assistant megjelenít egy javítást, amely megnevezi a panelt. Kövesd a javítás utasításait, és hagyd jóvá a kérést az adott panelen.
+
+Az [engedélyt később visszavonhatod](/hu/install/prepare-a-panel/#1-developer-options-and-debugging-are-on).
 
 <a id="a-panel-that-cannot-be-updated"></a>
 
 ### Ha egy panel nem frissíthető
 
-Egyes panelek csak ADB-n keresztül frissíthetők, mert önállóan nem tudnak alkalmazást telepíteni. Ezeknél az ADB az egyetlen frissítési lehetőség. Ha az ADB nem működik, a panel továbbra is rendben működik, de észrevétlenül a jelenlegi verzión marad. Ilyenkor a Home Assistant megjelenít egy javítást, amely megnevezi a panelt.
+Ha az ADB leáll egy olyan panelen, amelynek szüksége van rá, a panel továbbra is a jelenlegi verziót futtatja. Amikor a Home Assistant ezt észleli, megjelenít egy javítást, amely megnevezi a panelt. A Panel Assistant 1.1-ben csatlakoztatott panel esetén ez általában egy sikertelen frissítés után történik.
 
-A hibát rendszerint a panelen végzett módosítás okozza, nem a Home Assistantban végzett változtatás. A gyártói firmware frissítése, a gyári visszaállítás vagy az eredetileg mellékelt szoftvert visszaállító gyártói beállítás egyaránt kikapcsolhatja az Android fejlesztői beállításait, és velük együtt az ADB-t is. Ilyenkor nem jelenik meg figyelmeztetés, mert a panel szempontjából minden rendben működik.
+A gyártói firmware frissítése, a gyári visszaállítás vagy az eredetileg mellékelt szoftvert visszaállító gyártói beállítás egyaránt kikapcsolhatja az ADB-t. A legtöbb panelen a fejlesztői beállítások és az USB-hibakeresés újbóli bekapcsolása helyreállítja a frissítési lehetőséget. Lásd [a panel előkészítését](/hu/install/prepare-a-panel/#1-developer-options-and-debugging-are-on).
 
-A legtöbb panelen a fejlesztői beállítások és az USB-hibakeresés újbóli bekapcsolása helyreállítja a frissítési lehetőséget. Ugyanazokat a lépéseket kövesd, mint a panel első előkészítésekor. Lásd [a panel előkészítését](/hu/install/prepare-a-panel/#1-developer-options-and-debugging-are-on). Ezek a beállítások panelenként eltérő helyen érhetők el. Egyes gyártóknál az eszköz névjegyét megjelenítő képernyőn kell egymás után többször koppintani.
+Ha a javítás továbbra is látható, vagy a panel magától kikapcsolja a hálózati hibakeresést, használj USB-kábelt. Ez például a Meta Portal újraindítása vagy a Shelly Wall Display alaphelyzetbe állítása után fordulhat elő.
 
-Ha a javítás továbbra is látható, vagy a panel magától kikapcsolja a hálózati hibakeresést, csatlakoztasd a panelt USB-kábellel a számítógépedhez. Ez például a Meta Portal újraindítása vagy a Shelly Wall Display alaphelyzetbe állítása után fordulhat elő. Indítsd el az USB-s telepítőt a Home Assistantból az [USB-s telepítés](/hu/install/install-over-usb/#it-starts-inside-home-assistant) útmutatója szerint. Előtte semmit sem kell eltávolítanod. Ha az alkalmazás már rajta van a panelen, a telepítő semmit sem telepít. Ha a panel engedélyt kér, jelöld be az **Always allow from this computer** (Mindig engedélyezze erről a számítógépről) négyzetet, majd koppints az **Allow** (Engedélyezés) gombra. A telepítő ezután újra bekapcsolja a hálózati hibakeresést, és jelzi, hogy a Panel Assistant ismét eléri a panelt. A Home Assistant ekkor felajánlja a panel frissítését. A frissítés megőrzi a panel beállításait és előzményeit.
+A Sonoff NSPanel Pro 120P esetén az USB-s csatlakozás törölheti a panel alkalmazásait és beállításait, ezért [először próbálkozz a hálózaton keresztül](/hu/hardware/panels/sonoff/nspanel-pro-120p/#turn-on-debugging).
 
-Ha a Home Assistant a panelhez az **Allow updates on …** (Frissítések engedélyezése ezen a panelen: …) javítást is megjeleníti, a panel elérhető, de ennek a Home Assistant-példánynak még nem adott engedélyt. Nyisd meg a javítást, vagy lépj a **Beállítások** → **Eszközök és szolgáltatások** → **Panel Assistant** menüpontra, válaszd a panel **Konfigurálás** műveletét, majd az **Allow updates** (Frissítések engedélyezése) lehetőséget. Amikor a panel rákérdez, koppints az **Allow** (Engedélyezés) gombra.
+1. Ha a panel közvetlenül az elektromos hálózatba van bekötve, kapcsold le a kismegszakítót, mielőtt leveszed a panelt a falról. Hagyd lekapcsolva, amíg a panel számítógéphez csatlakozik.
+2. Csatlakoztasd a panelt USB-kábellel a számítógépedhez.
+3. Indítsd el az USB-s telepítőt a Home Assistantból az [USB-s telepítés](/hu/install/install-over-usb/#it-starts-inside-home-assistant) útmutatója szerint. Előtte nem kell eltávolítanod az alkalmazást.
+4. Ha a panel engedélyt kér, jelöld be a **Mindig engedélyezze erről a számítógépről** négyzetet, majd koppints az **Engedélyezés** gombra. Várd meg, amíg a telepítő jelzi, hogy a Panel Assistant ismét eléri a panelt.
+5. Telepítsd a panel frissítését a Home Assistantból. A panel beállításai és előzményei megmaradnak.
+
+Ha a Home Assistant a **Frissítések engedélyezése ezen a panelen: …** javítást is megjeleníti, a panel még nem adott engedélyt ennek a Home Assistant-példánynak:
+
+1. Nyisd meg a javítást. Vagy lépj a **Beállítások**, **Eszközök és szolgáltatások**, **Panel Assistant** menüpontra, válaszd a panelnél a **Konfigurálás** lehetőséget, majd a **Frissítések engedélyezése** lehetőséget.
+2. Amikor a panel engedélyt kér, jelöld be a **Mindig engedélyezze erről a számítógépről** négyzetet, majd koppints az **Engedélyezés** gombra.
+
+<a id="what-an-update-protects"></a>
 
 ## Mit véd a frissítés?
 
-A Panel Assistant ellenőrzi a panelt, mielőtt bármit módosítana. Mielőtt a Home Assistantból frissíti a panelalkalmazást, a Panel Assistant ellenőrzi a panel beállításairól készült biztonsági mentést. A Panel Assistant 1.0.3 panelenként legfeljebb öt biztonsági mentést tart meg. Az 1.1 a mentéseket a koruk alapján őrzi meg, és panelenként a frissítés előtt készült legutóbbi pillanatképekből is megtart legfeljebb ötöt.
+Mielőtt a Home Assistantból frissíti a panelalkalmazást, a Panel Assistant megpróbál biztonsági mentést készíteni a panel beállításairól, és ellenőrizni a mentést. Ha a mentés sikertelen:
 
-Ha nem vagy biztos egy módosítás hatásában, készíts kézzel biztonsági mentést. A panel webes felületén nyisd meg az **Install** (Telepítés) lapot, a **Backup & restore** (Biztonsági mentés és visszaállítás) szakaszban válaszd a **Download backup** (Biztonsági mentés letöltése) lehetőséget, és őrizd meg a letöltött fájlt. Ha jelmondatot adsz meg, titkosított `.hpb` fájl készül. Ha kifejezetten titkosítatlan mentést választasz, `.zip` fájlt kapsz.
+- A **Panel Assistant 1.0** leállítja a frissítést.
+- A **Panel Assistant 1.1** leállítja a frissítést, ha a panel továbbra is foglalt. A legtöbb más esetben friss biztonsági mentés nélkül folytatja a frissítést, és megjeleníti a **Sikertelen biztonsági mentés a frissítés előtt** értesítést.
 
-A Panel Assistant 1.1-ben a panelen bekapcsol a **REST API**, ha a visszaállítás nem fejeződik be. Így a hálózaton keresztül továbbra is eléred a panelt, amíg ellenőrzöd az eredményt, és újra próbálkozol. Ez akkor is érvényes, ha a visszaállítás sikertelen, vagy csak a biztonsági mentés egy része áll vissza. Ha a visszaállítás megszakad, a panelalkalmazás a következő indításakor kapcsolja be a beállítást. A panel beállítási oldalán a **Beállítás** → **Rendszer** → **REST API** menüpontban ismét kikapcsolhatod. A sikeres visszaállítás megőrzi a REST API aktuális beállítását. Ha a panel nem tudja menteni a módosítást, ez megjelenik a visszaállítás eredményében, és a panelalkalmazás a következő indításakor újra megpróbálja a mentést.
+Lásd, [mit tartalmaznak a biztonsági mentések, és hogyan állíthatod vissza őket](/hu/manage/install-safety/#backed-up-before-app-updates).
+
+<a id="make-a-backup"></a>
+
+### Biztonsági mentés készítése
+
+Minden olyan módosítás előtt készíts biztonsági mentést, amelynek a hatásában nem vagy biztos.
+
+1. A Panel Assistant oldalsávján válaszd ki a panelt, és nyisd meg a **Telepítés** lapot.
+2. A **Biztonsági mentés és visszaállítás** szakaszban válaszd a **Biztonsági mentés letöltése** lehetőséget. Titkosított `.hpb` fájlhoz adj meg egy jelmondatot, vagy válassz titkosítatlan `.zip` fájlt. Őrizd meg a letöltött fájlt.
+
+Ha egy másik panelen szeretnéd használni a biztonsági mentést, lásd a [Meghibásodott panel cseréje](/hu/manage/replace-a-panel/) útmutatót.
+
+<a id="if-a-restore-does-not-complete"></a>
+
+### Ha a visszaállítás nem fejeződik be
+
+A Panel Assistant 1.1-ben a panelen bekapcsol a **REST API**, ha a visszaállítás sikertelen, csak részben sikerül vagy megszakad. Így a hálózaton keresztül továbbra is eléred a panelt, és újra próbálkozhatsz.
+
+Ha a visszaállítás megszakad, a beállítás az alkalmazás következő indításakor kapcsol be. Ha a panel nem tudja menteni a módosítást, ez megjelenik a visszaállítás eredményében. Az alkalmazás a következő indításakor újra megpróbálja a mentést.
+
+A kikapcsoláshoz nyisd meg a **Konfigurálás** menüpontot a panelen vagy a Panel Assistant oldalsávjáról elérhető paneloldalon. A **REST API** a **Rendszer** szakasz speciális beállításai között található. Ha egy másik eszközön nyitod meg a panel címét, az így megnyitott oldalon nem módosíthatod ezt a beállítást.
+
+<a id="recovery"></a>
 
 ## Helyreállítás
 
-Ha egy irányítópult a frissítés után nem töltődik be, a hiba oka általában a rendszer WebView-ja vagy maga az irányítópult. A panel ilyenkor a saját [indítási és helyreállítási eljárását](/hu/manage/built-in-renderer/#startup-and-recovery) követi. A gyakoribb okokat a [Hibaelhárítás](/hu/manage/troubleshooting/) oldalon találod.
-
-Ha egy gomb nélküli falipanel képernyője elsötétült, lefagyott az indítóalkalmazása vagy a panel újraindítási ciklusba került, kezdd az [Elakadt panel helyreállítása](/hu/hardware/guides/rescue-a-stuck-panel/) útmutatóval. Ez ismerteti a biztonsági ellenőrzéseket, az adatvesztés nélküli helyreállítást és az egyes panelek gyártói eljárását.
-
-Az alkalmazásnál mélyebb szintű helyreállítás külön művelet. A Panel Assistant soha nem módosítja a panel firmware-ét, de egyes rootolt paneleken kézzel menthetők és visszaállíthatók a firmware-partíciók. A lépéseket a [firmware mentésének és visszaállításának útmutatója](/hu/hardware/guides/firmware-backup-and-restore/) ismerteti.
+- **Az irányítópult frissítés után nem töltődik be:** lásd a [Hibaelhárítás](/hu/manage/troubleshooting/) oldalt.
+- **Fekete képernyő, lefagyott indítóalkalmazás vagy újraindítási ciklus egy gomb nélküli fali panelen:** lásd az [Elakadt panel helyreállítása](/hu/hardware/guides/rescue-a-stuck-panel/) útmutatót.
+- **Firmware:** a Panel Assistant soha nem nyúl hozzá. Egyes rootolt paneleken kézzel is [készíthetsz biztonsági mentést a firmware-ről, és visszaállíthatod](/hu/hardware/guides/firmware-backup-and-restore/).
 
 :::danger
-A firmware visszaállítása kísérleti eljárás, amelyet még nem teszteltek működésképtelenné vált eszközön. A partíciókon végzett műveletek használhatatlanná tehetik a panelt. Mielőtt nekilátnál, olvasd el a teljes útmutatót.
+A firmware visszaállítása kísérleti eljárás, amelyet még nem teszteltek működésképtelenné vált eszközön. A partíciókon végzett bármilyen művelet használhatatlanná teheti a panelt. Mielőtt nekilátnál, olvasd el a teljes útmutatót.
 :::

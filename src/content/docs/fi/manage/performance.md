@@ -1,153 +1,144 @@
 ---
 title: Suorituskyky
-description: Miksi puhelimessa toimiva kojelauta voi tuntua hitaalta seinäpaneelissa, miten hitautta mitataan ja mitkä korjaukset vaikuttavat eniten.
+description: Nopeuta hidasta seinäpaneelia suodattamalla entiteetit ja selvitä sitten, mikä on yhä hidasta.
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-Edullinen Android-seinäpaneeli voi tuntua hitaalta, nykiä vieritettäessä, näyttää tyhjää tai lakata päivittymästä, vaikka sama kojelauta toimisi hyvin puhelimessa tai tietokoneella. Selvitä ensin, kuinka paljon käsiteltävää Home Assistant lähettää paneelille. Mittaa sitten, kuinka paljon kojelauta ja laitteisto vielä rajoittavat suorituskykyä, ennen kuin harkitset paneelin vaihtamista.
+Jos paneelisi on hidas, ota ensin käyttöön **Entiteettisuodatus**. Home Assistant lähettää silloin paneelille vain ne entiteetit, joita se on oppinut kojelaudan käyttävän. Jos haluat mitata suorituskyvyn ensin, siirry kohtaan [Selvitä, mikä on yhä hidasta](#find-what-is-still-slow).
 
-:::tip
-Yleinen syy on kojelaudalle tulevien Home Assistant -entiteettien tilojen ja päivitysten määrä. [Suorituskykyvertailussa](/fi/manage/drag-race/) kuvataan rinnakkain kaksi samanlaista paneelia, joiden renderöintimoottorit, WebView-moottorit ja entiteettitilaukset eroavat toisistaan. Suuri asennus voi kuormittaa vähätehoista paneelia tuhansilla entiteeteillä, joita se ei koskaan näytä. Jos käytät [sisäistä renderöintimoottoria](/fi/manage/built-in-renderer/), kokeile ensimmäiseksi entiteettisuodatusta.
-:::
+<a id="1-filter-the-entities"></a>
 
-<a id="measure-before-changing-anything"></a>
+## 1. Suodata entiteetit
 
-## Mittaa ennen muutoksia
+Suodatin toimii vain [sisäisen renderöintimoottorin](/fi/manage/built-in-renderer/) kanssa. Jos tarvitset Companion Androidin push-ilmoituksia, jatka nykyisen erillisen kojelautasovelluksesi käyttöä.
 
-Paneelin Home Assistant -laitesivun **Vieraile**-painike avaa paneelin yleensä Panel Assistantin sivupalkissa. Jos paneeli on tavoitettavissa suoraan, voit avata sen verkkokäyttöliittymän myös määritetyssä osoitteessa (oletusportilla esimerkiksi `http://<panel-ip>:8888/`). Avaa paneelisovelluksen **Kojelauta**-välilehti (versiossa 1.0.7 **<span lang="en">Dashboard</span>**) ja mittaa samaa kojelautanäkymää suunnilleen yhtä pitkään ennen jokaista muutosta ja sen jälkeen.
+Automaattisessa oppimisessa voi jäädä huomaamatta entiteetti, jota mukautettu kortti tai dynaaminen malline tarvitsee. Jos kortti lakkaa tämän vuoksi päivittymästä tai näkyy tilassa Ei käytettävissä, [kiinnitä sen entiteetti](#if-a-card-stops-updating). Jos sinulla on useita paneeleita, aloita paneelista, josta et ole riippuvainen.
 
-- **Kojelaudan vaste**: aika siihen, että kojelautaa voi käyttää, ja renderöintimoottorin odottamattomat uudelleenlataukset. Kortissa näkyy myös mitattu napautusviive sekä hitain mitattu toiminto eriteltynä syötteen, tapahtumakäsittelijän ja esittämisen aikaosuuksiin. Jos WebView-mittaukset ovat käytettävissä, kortti näyttää myös pääsäikeen estymisen.
-- **Home Assistantin tilatietovirta**: tilapäivitysten määrä sekunnissa, pakkaamattoman JSON-datan siirtonopeus, ensimmäisessä latauksessa saatujen tilojen määrä sekä näytteisiin perustuva arvio pääsäikeen viiveestä. Kun automaattinen entiteettien oppiminen on kerännyt entiteettikohtaisia liikennetietoja, kortissa näkyy lisäksi enintään kolme entiteettiä, joiden havaittu tilatietojen kokonaismäärä on suurin suunnilleen viimeisen tunnin ajalta. Kortti näyttää samalta ajalta myös niiden päivitysmäärät.
-- **Suorituskyky** ja **Eniten kuormittavat prosessit**: suorittimen, muistin ja grafiikkasuorittimen tiedot, kellotaajuus, lämpötila sekä kuormittavimmat prosessit sen mukaan, mitä paneelista saadaan mitattua.
-- **Kameran kuvavirta**, kun paneelissa on käytettävissä kamera: istunnon auki pitävät tilaajat, käytetty koodain, pyydetty ja toteutunut kuvataajuus sekä toteutunut bittinopeus ja koodaimen asettama yläraja. Jos toteutunut kuvataajuus on selvästi pyydettyä pienempi, kortti ilmoittaa siitä nimeämättä syytä. Mahdollisia syitä ovat kuvanoton tahdistus hämärässä, käytetty koodausreitti ja kilpailu videolaitteiston resursseista. Sovellus ei pienennä pyydettyä kuvataajuutta huomaamatta. Jos istunto ei pysty tarjoamaan pyydettyä nopeutta, kortissa näkyvät pyyntö ja koodaimelle annettu nopeus rinnakkain. Kortti jättää CPU-luvun pois, sillä laitteistokoodaus käyttää koodekkilaitteistoa, kuvan koostajaa ja sovellusta. Kameraa ei voi laskea yhden prosessin kuormaksi. Katso paneelin kokonaiskuormaa korteista **Suorituskyky** ja **Eniten kuormittavat prosessit**.
-- **Entiteetit**-sivu, kun paneelissa on paikalliset entiteettisuodatuksen valinnat: mitä sisäinen renderöintimoottori tällä hetkellä tilaa, mitä automaattinen oppiminen löysi ja mitkä kojelaudan säännöt odottavat päätöstä.
-- **Vianmääritysraportti** (`/diag`): voit kopioida raportin vikailmoitukseen, jos syy on edelleen epäselvä.
+Valitse Home Assistantissa paneelin laitesivulla **Vieraile** ja etsi **Entiteetit**-välilehti. Jos välilehteä ei ole, [Panel Assistant 1.1 hallitsee suodatinta](#if-panel-assistant-manages-the-filter).
 
-Sisäinen renderöintimoottori kerää selaimen mittaukset suoraan ilman root-oikeuksia tai WebView’n virheenkorjausta. Jos käytössä on erillinen kojelautasovellus, paneelisovellus voi näyttää renderöintimoottorin CPU-kuorman ja Androidin renderöintiluvut, kun root-oikeudet tai aputaustapalvelu ovat käytettävissä. Se ei kuitenkaan voi mitata erillisen sovelluksen todellista käyttöviivettä.
+Jos välilehti löytyy, noudata seuraavia ohjeita. Jos välilehti katoaa kesken suorituksen, Panel Assistant 1.1 on ottanut suodattimen hallintaansa ja voit ohittaa loput vaiheet.
 
-Tilatapahtumien pääsäieluku arvioi, kuinka kauan aikaa kuluu olennaisesta Home Assistant -viestinkuuntelijasta myöhempään tehtävään ajoitettuun takaisinkutsuun. Aikaan voi sisältyä paneelisovelluksen tarkkailijan, muiden käsittelijöiden ja mikrotehtävien työ sekä takaisinkutsun odotus. Siirtonopeus mittaa havaittujen WebSocket-viestien pakkaamatonta JSON-dataa.
+1. Jos paneeli käyttää toista kojelautasovellusta, avaa **Määritä**-sivu ja tuo **Kojelauta**-kortin lisäasetukset näkyviin. Valitse kohdassa **Kojelautasovellus** vaihtoehto **Sisäinen renderöintimoottori (Panel Assistant)**.
+2. Ota **Määritä**-sivun **Sisäinen renderöintimoottori** -kortissa käyttöön **Entiteettisuodatus** ja jätä se päälle.
+3. Avaa **Entiteetit**-välilehti ja valitse **Tarkista kojelauta nyt**. Jos painikkeessa lukee **Tarkistetaan…**, odota tarkistuksen valmistumista.
+4. Käy jokaisella kojelaudan välilehdellä ja käytä sen säätimiä, ponnahdusikkunoita ja ehdollista sisältöä.
+5. Käy läpi nykyisten, ehdotettujen sekä vanhentuneiden tai tiheästi päivittyvien entiteettien luettelot. Aseta tilaan **Kiinnitetty** kaikki luetteloista puuttuvat entiteetit, joita [mukautettu kortti tai malline tarvitsee](/fi/manage/built-in-renderer/#templates-and-manual-pins).
+6. Korjaa entiteettisuodattimen tarkistuksissa havaitut ongelmat, jotka näkyvät luetteloiden yläpuolella. Rajaa laajaa tai dynaamista kojelautasääntöä tai tee valinta erikseen ja hyväksy varoitus.
+7. Jos **Tarkista kojelauta nyt** -painikkeen viereisessä painikkeessa lukee **Ota sääntöjoukko käyttöön** tai **Ota automaattiset päivitykset käyttöön**, valitse kyseinen painike ja vahvista valinta. Jos painikkeessa lukee **Tilaus on ajan tasalla**, suodatin on jo käytössä.
 
-Etsi yhteyksiä kaaviosta, jonka mittauksilla on yhteinen aikajana. Jos käyttöviiveen piikit osuvat runsaan tilaliikenteen ja pääsäiettä kuormittavien tilatapahtumien kohdalle, syy voi olla tilatietovirran koko. Pitkä käsittelyaika hiljaisen tilavirran aikana viittaa kojelaudan JavaScriptiin. Esitysviive ja pitkät renderöintiruudut viittaavat asetteluun, animaatioihin, kameraan tai muuhun mediaan. Renderöintimoottorin toistuvat uudelleenlataukset viittaavat muistin tai renderöintimoottorin vakauden ongelmaan. Tarkastele mittauksia yhdessä. Yhdestä CPU-lukemasta ei voi päätellä syytä.
+<a id="if-a-card-stops-updating"></a>
 
-**Todennäköinen syy** -rivi soveltaa näitä sääntöjä varovasti ja ilmoittaa arvion varmuuden. Rivillä kerrotaan myös, jos näyttö ei riitä osoittamaan yhtä hallitsevaa syytä.
+### Jos kortti lakkaa päivittymästä
 
-<a id="comparing-filtered-and-unfiltered-from-outside-the-panel"></a>
+Jätä suodatin päälle. Etsi kortin entiteetti **Entiteetit**-välilehdeltä ja aseta sen tilaksi **Kiinnitetty**. Jos välilehteä ei ole, [kiinnitä entiteetti Panel Assistantissa](#if-panel-assistant-manages-the-filter).
 
-### Suodatetun ja suodattamattoman näkymän vertailu paneelin ulkopuolelta
+Jos haluat taas vastaanottaa kaikki entiteetit, poista **Entiteettisuodatus** käytöstä **Määritä**-sivulla, jos asetus on näkyvissä, ja lataa kojelauta uudelleen. Jos Panel Assistant 1.1 hallitsee suodatinta, kiinnitä sen sijaan puuttuva entiteetti.
 
-Jos suodattamaton kojelauta kuormittaa WebView’ta liikaa, sivun luvut voivat lakata päivittymästä. Jos osallistut kehitykseen ja haluat tallentaa paneelin ulkopuolelta mitatun vertailun kummastakin tilasta, käytä [kehitysympäristön ohjeessa](/fi/reference/development-environment/#measuring-dashboard-performance-from-a-computer) kuvattua keräyskomentosarjaa.
+Jos luettelot eivät enää vastaa kojelautaa, [nollaa opitut tiedot](/fi/manage/built-in-renderer/#reset-learned-data). Tämä poistaa myös kiinnityksesi.
 
-<a id="optional-remote-webview-debugging"></a>
+<a id="if-panel-assistant-manages-the-filter"></a>
 
-### Valinnainen WebView’n etävirheenkorjaus
+### Jos Panel Assistant hallitsee suodatinta
 
-Sisäiset suorituskykykortit eivät tarvitse DevToolsia. Käytä **WebView’n etävirheenkorjaus** -korttia (versiossa 1.0.7 **<span lang="en">Remote WebView debugging</span>**) vain, jos sinun pitää tutkia sivun lähdekoodia tarkemmin.
+Tähän tarvitaan Panel Assistant 1.1 ja paneelisovelluksen versio 1.1. Panel Assistant ottaa suodattimen hallintaansa vasta, kun **Entiteettisuodatus** on käytössä. Paneelin oma **Entiteetit**-välilehti ja **Entiteettisuodatus**-asetus katoavat silloin näkyvistä.
 
-Jos käytät erillistä kojelautasovellusta, ota ensin käyttöön sovelluksen oma WebView-etävirheenkorjaus ja käynnistä kojelauta uudelleen. Muuten välityspalvelu ei löydä sovelluksen WebView’ta. Verkkovälitys tarvitsee root-oikeudet.
+1. Jos paneelin **Määritä**-sivulla näkyvä **Entiteettisuodatus** on vielä pois päältä, ota se käyttöön.
+2. Avaa Home Assistantin sivupalkista **Panel Assistant**, valitse sitten **Kaikki paneelit → Entiteettisuodatin** ja valitse kojelauta.
+3. Jos kortti lakkaa päivittymästä, kiinnitä sen entiteetti siellä. Muutos välittyy kaikkiin kyseistä kojelautaa käyttäviin paneeleihin. Siihen voi kulua muutama minuutti.
 
-<a id="rule-out-the-stock-nspanel-pro-zigbee-watchdog-defect"></a>
+<a id="2-lighten-the-dashboard"></a>
 
-### Tarkista NSPanel Pron alkuperäisen Zigbee-valvonnan vika
+## 2. Kevennä kojelautaa
 
-Sonoff NSPanel Pron vanhassa alkuperäisessä laiteohjelmistossa rekursiivinen asetus `export LD_LIBRARY_PATH=/vendor/bin/siliconlabs_host/:${LD_LIBRARY_PATH}` voi tehdä valmistajan `guard_process.sh`-valvontaskriptistä suorituskykyongelman. [Yhteisön tutkimuksessa](https://github.com/panel-assistant/android/issues/34) vika vahvistettiin NSPanel Pro 120 -paneelissa, jossa oli alkuperäinen laiteohjelmisto 3.8.0. Ilmoittaja havaitsi vian kaikissa 16 paneelissaan. Skripti lisää hakemistonsa polun alkuun viiden sekunnin välein. Noin kymmenen tunnin kuluttua ympäristömuuttujan merkkijono ylittää Linuxin yhden merkkijonon pituusrajan ohjelmaa käynnistettäessä. Ulkoiset komennot alkavat epäonnistua virheellä `E2BIG`, `sleep` ei enää hidasta silmukkaa ja valvonta voi kuormittaa yhtä suoritinydintä täydellä teholla. Se ei välttämättä enää pysty käynnistämään pysähtynyttä `zgateway`-prosessia uudelleen, jolloin Zigbee lakkaa toimimasta. Vika voi koskea versioita 1.x–3.x aina, kun sama rivi on mukana. Sitä ei ole varmennettu riippumattomasti.
+- Jaa tiivis kojelauta rajattuihin näkymiin ja poista kortit, joita paneelissa ei koskaan tarvita.
+- Suosi sisäisiä kortteja sellaisten mukautettujen korttien sijaan, joissa animaatiot pyörivät jatkuvasti tai jotka suorittavat paljon JavaScriptiä.
+- Testaa kamera- ja kaaviokortit erikseen. Ne voivat olla hitaita, vaikka suodatin toimisi.
+- Yksinkertaista näkymiä, jotka ovat selvästi muita hitaampia. Paneelin laitesivun **Lataa kojelauta uudelleen** -painike auttaa tilapäisesti.
 
-Etsi näitä merkkejä, jos muuten jouten oleva NSPanel Pro, jossa on alkuperäinen laiteohjelmisto, ilmoittaa toistuvasta järjestelmäkuormasta:
+<a id="3-slow-down-noisy-entities"></a>
 
-- `guard_process.sh` pysyy lähellä 100 %:a yhden ytimen suorituskyvystä ja prosessin koko kasvaa selvästi tavanomaisen noin 9 Mt:n yli.
-- `zgateway` puuttuu tai ei enää palaudu.
+## 3. Harvenna tiheästi päivittyvien entiteettien päivityksiä
+
+Suodatin ei harvenna kojelaudalla näkyvien entiteettien päivityksiä. Tehomittarit, Bluetooth-etäisyysanturit ja nopeasti muuttuvat mallineet voivat päivittyä hyvin usein.
+
+Harvenna päivityksiä, jos integraatio sallii sen. Käytä ESPHomen throttle- ja delta-suodattimia, Zigbeen raportointivälejä tai `scan_interval`-asetusta tai harvenna mallineiden päivityksiä. Tarkista ennen muita muutoksia, että automaatiot ja historianäkymät toimivat edelleen.
+
+<a id="4-match-the-dashboard-to-the-hardware"></a>
+
+## 4. Sovita kojelauta laitteistoon
+
+PX30- ja RK3566-paneelit voivat käyttää rajattua kojelautaa sujuvasti, mutta niissä on yleensä vain 2 Gt RAM-muistia. Vältä raskaita kameravirtoja, monimutkaisia animaatioita ja hyvin suuria historiakaavioita. [Laitteistosivuilla](/fi/hardware/) vertaillaan tuettuja paneeleita.
+
+<a id="find-what-is-still-slow"></a>
+
+## Selvitä, mikä on yhä hidasta
+
+Valitse **Vieraile** ja avaa paneelisovelluksen **Kojelauta**-välilehti. Käytä samaa kojelautanäkymää suunnilleen yhtä pitkään ennen jokaista muutosta ja sen jälkeen. Vertaa sitten lukemia.
+
+Kun Panel Assistant 1.1 hallitsee paneelia, käytä aina **Vieraile**-painiketta. Paneelin omassa osoitteessa alla olevan luettelon kolmessa ensimmäisessä kohdassa ei näy reaaliaikaisia lukemia, ellei **REST API** ole käytössä.
+
+- **Kojelaudan vaste**: latausaika, odottamattomat uudelleenlataukset ja napautusviive, jos WebView-mittaukset ovat käytettävissä.
+- **Home Assistantin tilatietovirta**: päivitysten määrä sekunnissa ja entiteettien määrä. Kortissa voi näkyä myös enintään kolme eniten liikennettä aiheuttavaa entiteettiä.
+- **Suorituskyky** ja **Eniten kuormittavat prosessit**: suorittimen ja RAM-muistin käyttö, lämpötila sekä kuormittavimmat prosessit sen mukaan, mitä tietoja on saatavilla.
+- **Kameran kuvavirta**, jos paneeli tarjoaa kameran käyttöön: katsojat, bittinopeus ja kuvataajuus.
+
+Jos käytössä on erillinen kojelautasovellus, paneelisovellus ei voi mitata napautusviivettä. Se näyttää renderöintimoottorin CPU-kuorman ja Androidin renderöintiluvut vain, jos root-oikeudet tai aputaustapalvelu ovat käytettävissä.
+
+Kun käytössä on sisäinen renderöintimoottori ja yksi syy erottuu selvästi, **Kojelaudan vaste** -kortin **Todennäköinen syy** -kohta kertoo syyn ja arvion varmuuden.
+
+| Oire                                                                                                                                                     | Todennäköinen syy                                               |
+| -------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------- |
+| Napautukset viivästyvät tai vieritys nykii, kun päivityksiä tulee paljon sekunnissa                                                                      | Suuri entiteettivirta, joskus myös raskaat kortit               |
+| Napautukset viivästyvät tai vieritys nykii, vaikka päivityksiä tulee vähän                                                                               | Raskaat kortit                                                  |
+| Yksi näkymä toimii selvästi muita huonommin                                                                                                              | Raskaat kortit, kamerat tai historiakaaviot                     |
+| Näkymä tyhjenee tai renderöintimoottori lataa sivua toistuvasti uudelleen                                                                                | WebView’n muistipaine tai renderöintimoottorin häiriö           |
+| Entiteettien päivitykset pysähtyvät ja saapuvat sitten ryöppynä                                                                                          | Yhteyskatkos tai renderöintimoottori, joka ei pysy mukana       |
+| Alkuperäistä laiteohjelmistoa käyttävä NSPanel Pro hidastuu noin kymmenen tuntia käynnistyksen jälkeen ja `guard_process.sh` käyttää yhtä suoritinydintä | [Zigbee-valvonnan vika](#nspanel-pro-check-the-zigbee-watchdog) |
+
+Jos lukemat lakkaavat päivittymästä kojelaudan ylikuormituksen vuoksi, [mittaa suorituskyky tietokoneelta](/fi/reference/development-environment/#measuring-dashboard-performance-from-a-computer). Jos syy on edelleen epäselvä, kopioi **Ominaisuudet**-kortin **Vianmääritysraportti** (`/diag`) vikailmoitukseen.
+
+<a id="nspanel-pro-check-the-zigbee-watchdog"></a>
+
+## NSPanel Pro: tarkista Zigbee-valvonta
+
+Sonoff NSPanel Pron vanhemmissa alkuperäisissä laiteohjelmistoissa voi olla vika valmistajan `guard_process.sh`-skriptissä. Tarkkaile seuraavia merkkejä, kun paneeli on muuten joutilaana:
+
+- `guard_process.sh` käyttää jatkuvasti lähes 100 % yhden suoritinytimen kapasiteetista. Prosessin koko kasvaa selvästi tavanomaisen noin 9 Mt:n yli.
+- `zgateway` puuttuu tai ei enää palaudu, joten Zigbee ei ole käytettävissä.
 - Uudelleenkäynnistys auttaa, mutta kuormitus palaa noin kymmenen tunnin kuluttua.
 
-Uudelleenkäynnistys nollaa kertyvän ympäristömuuttujan vain hetkeksi. Linkitetyssä vikailmoituksessa on ilmoittajan tarjoama root-oikeuksia ja ADB:tä käyttävä kiertotapa, jota projekti ei ole riippumattomasti varmistanut. Käytä sitä vain, jos valmistajan skriptissä on täsmälleen yksi esiintymä kyseisestä rekursiivisesta asetuksesta. Varmista ennen korjausta, että varmuuskopio ei ole tyhjä, ja säilytä omistajuus, tiedoston käyttöoikeudet ja SELinux-metatiedot. Pysähdy ennen muutoksia, jos osuma poikkeaa odotetusta. Peru muutos, jos uudelleenkäynnistys tai tarkistus epäonnistuu. Palauta `/vendor` vain luku -tilaan ja tarkista sekä `zgateway` että sen saatavuus Home Assistantissa. Paikallinen paikkaus katoaa, jos laiteohjelmiston päivitys kirjoittaa `/vendor`-osion uudelleen. Vika palaa vain, jos asetus on yhä uudessa laiteohjelmistossa. Yhteisön tarkistuksessa asetusta ei löytynyt versioista 4.0.12 ja 4.6.0.
+Viallinen skripti suorittaa komennon `export LD_LIBRARY_PATH=/vendor/bin/siliconlabs_host/:${LD_LIBRARY_PATH}` viiden sekunnin välein.
 
-Tämä vika eroaa tilanteesta, jossa muuten vakaa `zgateway` jää kuormittamaan suoritinta yrittäessään jatkuvasti saada vastausta radiolta. Paneelin Zigbee-terveysanturi näyttää valvonnan ja yhdyskäytävän CPU-kuormat erikseen sekä tiedot verkkoliittymisestä ja uudelleenkäynnistyksistä. Se varoittaa juuri kyseisestä rekursiivisesta asetuksesta muuttamatta valmistajan skriptejä. Sovellus voi 15 minuutin odotusajan jälkeen yrittää rajata häiriötä, jos se on määritetty ajamaan yhdyskäytävää, tunnistaa sen rakenteen ja tietää, onko se liittynyt verkkoon. Verkkoon liittymättömässä yhdyskäytävässä yritys käynnistyy, jos valvonnan tai yhdyskäytävän kuorma ylittää 50 % yhden ytimen kapasiteetista viidessä peräkkäisessä näytteessä. Näytteet otetaan tavallisesti minuutin välein. Verkkoon liittyneessä reitittimessä pelkkä jatkuva korkea CPU-kuorma aiheuttaa varoituksen. Toistuvat yhdyskäytävän uudelleenkäynnistykset voivat laukaista häiriön rajauksen myös verkkoon liittyneessä yhdyskäytävässä. Anturi ilmoittaa, onnistuiko rajaus.
+[Yhteisön tutkimuksessa](https://github.com/panel-assistant/android/issues/34) vika vahvistettiin NSPanel Pro 120 -paneelissa, jossa oli alkuperäinen laiteohjelmisto 3.8.0.
 
-<a id="fixes-in-order-of-impact"></a>
+Vika voi koskea muitakin laiteohjelmistoversioita välillä 1.x–3.x, mutta tätä ei ole vahvistettu. Yhteisön tarkistuksessa vikaa ei löytynyt versioista 4.0.12 ja 4.6.0.
 
-## Korjaukset vaikutuksen mukaan
+Paneelin [Zigbee-terveysanturi](/fi/hardware/panels/sonoff/#zigbee-gateway) varoittaa juuri tästä rivistä.
 
-<a id="1-filter-the-built-in-renderers-entity-subscription"></a>
+:::caution
+Linkitetyssä vikailmoituksessa on ilmoittajan tarjoama kiertotapa, jossa valmistajan skriptiä muutetaan root-oikeuksien ja ADB:n avulla. Projekti ei ole itsenäisesti varmistanut kiertotavan toimivuutta. Älä käytä kiertotapaa, ellei kyseinen rivi esiinny skriptissä täsmälleen samassa muodossa tasan kerran.
+:::
 
-### 1. Suodata sisäisen renderöintimoottorin entiteettitilaus
+Jos korjaat skriptin:
 
-Home Assistantin käyttöliittymä tilaa yleensä kaikkien kirjautuneelle käyttäjälle näkyvien entiteettien tilat. Paneelin on vastaanotettava ja käsiteltävä kaikki tilat, vaikka sen kojelauta käyttäisi vain muutamaa. Sisäinen renderöintimoottori voi rajata tilauksen kojelaudasta opittuihin entiteetteihin. Home Assistant suodattaa silloin tilatietovirran ennen sarjallistamista ja lähettämistä. Paneeli säilyttää tavallisen todennetun Home Assistant -yhteytensä. Välityspalvelinta tai ylimääräistä palvelinta ei tarvita.
+1. Tarkista ensin varmuuskopio ja varmista, ettei se ole tyhjä. Pysähdy ennen muutoksia, jos osuma poikkeaa odotetusta.
+2. Säilytä tiedoston omistajuus, käyttöoikeudet ja SELinux-metatiedot.
+3. Peru muutos, jos uudelleenkäynnistys tai tarkistus epäonnistuu.
+4. Palauta `/vendor` vain luku -tilaan.
+5. Tarkista `zgateway` ja sen saatavuus Home Assistantissa.
 
-Entiteettisuodatus koskee vain sisäistä renderöintimoottoria. Jos paneelissa on paikalliset suodatusasetukset, ohjattu käyttöönotto kysyy suodatuksen käyttöönotosta ennen kojelaudan ensimmäistä latausta. Versiossa 1.0.7 valintojen nimet näkyvät englanniksi (**<span lang="en">Configure</span>**, **<span lang="en">Dashboard</span>**, **<span lang="en">Dashboard app</span>**, **<span lang="en">Built-in renderer (Panel Assistant)</span>**, **<span lang="en">Entity filtering</span>**, **<span lang="en">Entities</span>**, **<span lang="en">Scan dashboard now</span>**). Jos paneeli on jo otettu käyttöön ja asetukset ovat yhä käytettävissä:
+Laiteohjelmiston päivitys poistaa korjauksen, jos se kirjoittaa `/vendor`-osion uudelleen. Vika palaa vain, jos rivi on yhä uudessa laiteohjelmistossa.
 
-1. Avaa paneelin **Määritä**-sivu ja etsi **Kojelauta**-osio. Valitse kohdassa **Kojelautasovellus** vaihtoehto **Sisäinen hahmonnin (Panel Assistant)** ja ota käyttöön **Entiteettisuodatus**.
-2. Avaa **Entiteetit**-välilehti ja valitse **Tarkista kojelauta nyt**.
-3. Käy jokaisella kojelaudan välilehdellä ja käytä sen säätimiä, ponnahdusikkunoita ja ehdollista sisältöä, jotta paneeli voi havaita riippuvuudet käytön aikana.
-4. Tarkista nykyiset, ehdotetut ja poissuljetut entiteetit. Kiinnitä entiteetit, joita mukautettu kortti tai malline tarvitsee epäsuorasti.
-5. Ratkaise entiteettisuodattimen tarkistuksissa ilmenneet ongelmat. Rajaa laajaa tai dynaamista kojelautasääntöä, jos mahdollista. Muussa tapauksessa tee valinta tietoisesti ja hyväksy paneelin näyttämä varoitus.
-6. Ota joukko käyttöön, anna kojelaudan latautua uudelleen ja vertaa samoja näkymiä **Kojelauta**-välilehden suorituskykykorteilla.
+<a id="remote-webview-debugging"></a>
 
-Automaattinen oppiminen ei pysty varmistamaan kaikkia mukautetun kortin tai dynaamisen mallineen riippuvuuksia. Puuttuva entiteetti voi jättää korttiin vanhentunutta tietoa tai estää sen toiminnan. Tarkista tulos ensin paneelissa, josta et ole riippuvainen, ja pidä suodatus pois päältä, kunnes ehdotus vaikuttaa luotettavalta. Pääset takaisin suodattamattomaan tilaukseen poistamalla **Entiteettisuodatus**-asetuksen käytöstä ja lataamalla kojelaudan uudelleen.
+## WebView’n etävirheenkorjaus
 
-Jos vanhat opitut tiedot tai manuaaliset valinnat eivät enää vastaa kojelautaa, valitse **Entiteetit**-sivulla **Nollaa opitut tiedot** (versiossa 1.0.7 **<span lang="en">Reset learned data</span>**). Vahvistuksen jälkeen toiminto poistaa opitut tiedot kojelautaan kuuluvista entiteeteistä, kiinnitykset, poissulut ja päätökset ohittaa turvallisuustarkistuksia. Se säilyttää toimivaksi todetun aktiivisen suodattimen ja aloittaa uuden tarkistuksen. Suodatin säilyy varalla ehdotuksen uudelleenrakentamisen ajan.
+Käytä **WebView’n etävirheenkorjaus** -korttia vain sivun lähdekoodin tutkimiseen. Verkkovälitys tarvitsee root-oikeudet. Kojelautatyypistä riippumatta paina kortin **Pysäytä**-painiketta, kun olet valmis.
 
-Panel Assistant 1.1:ssä voit kohdassa **Kaikki paneelit → Entiteettisuodatin** tarkistaa kojelaudasta tehdyt havainnot ja tallentaa päätöksiä palvelimelle. Valinnan tallentaminen siellä ei muuta paneelin aktiivista suodatinta.
+Jos käytät erillistä kojelautasovellusta, ota ensin käyttöön sovelluksen oma WebView’n etävirheenkorjausasetus ja käynnistä sitten kojelauta uudelleen.
 
-<a id="2-lighten-the-dashboard-itself"></a>
+Sisäistä renderöintimoottoria käytettäessä välitys tarvitsee **Verkko-ADB**-asetuksen. Kun asetus on käytössä, kuka tahansa verkossasi saattaa pystyä hallitsemaan paneelia.
 
-### 2. Kevennä kojelautaa
-
-- Jaa tiivis kojelauta rajattuihin näkymiin ja vältä kortteja, joita paneelissa ei tarvita.
-- Suosi sisäisiä kortteja, jos mukautettu kortti animoi jatkuvasti, rakentaa suuren dokumenttipuun tai suorittaa JavaScriptiä usein.
-- Seuraa toimintojen käsittelyä, pitkiä animaatioruutuja ja renderöintimoottorin uudelleenlatauksia. Jos yksi näkymä aiheuttaa suurimman osan ongelmista, yksinkertaista sitä tai käytä paneelin uudelleenlatauspainiketta tilapäisesti kuormittavan kortin etsimisen ajan. Jos sisäinen uudelleenlatausentiteetti on saatavilla Home Assistantissa, sen tunnus voi olla muotoa `button.<panel>_reload`.
-- Testaa kamera- ja kaaviokortit erikseen. Videon purku, historiakyselyt ja renderöinti voivat aiheuttaa suurimman kuorman, vaikka entiteettisuodatus toimisi oikein.
-
-<a id="3-reduce-unnecessary-updates-at-the-source"></a>
-
-### 3. Vähennä tarpeettomia päivityksiä lähteessä
-
-Entiteettisuodatus suojaa paneelia entiteeteiltä, joita ei näytetä. Se ei vähennä tarvittavan entiteetin aiheuttamaa kuormaa. Jos kojelauta näyttää tehomittarin, Bluetooth-etäisyysanturin, nopeasti muuttuvan mallineen tai tiheästi päivittyvän vianmääritysentiteetin, harvenna päivityksiä lähteessä, jos integraatio sallii sen. Tämä voi vähentää myös koko Home Assistant -asennuksen historiatallennuksen ja tietokannan kuormaa.
-
-Hyödyllisiä säätöjä ovat esimerkiksi ESPHomen throttle- ja delta-suodattimet, Zigbeen raportointivälit, integraation `scan_interval`-asetukset ja mallineiden harvemmat päivitykset. Tarkista ennen muutoksen laajaa käyttöönottoa, ettei automaatio tai historianäkymä muutu vähemmän hyödylliseksi.
-
-<a id="4-match-the-remaining-dashboard-to-the-hardware"></a>
-
-### 4. Sovita kojelauta laitteistoon
-
-PX30- ja RK3566-paneelit voivat käyttää hyvin rajattua kojelautaa sujuvasti. Niiden yhden säikeen suorituskyky on rajallinen, ja RAM-muistia on yleensä vain 2 Gt. Entiteettisuodatus poistaa tarpeetonta tilatietojen käsittelyä, mutta liian raskas kameravirta, monimutkainen animaatio tai hyvin suuri historiakaavio kuormittaa edelleen paneelia. Suunnittele paneelin loogisen näyttökoon mukaan ja testaa raskainta näkymää aloitusvälilehden lisäksi. [Laitteistosivuilla](/fi/hardware/) vertaillaan tuettuja paneeleita.
-
-<a id="checklist"></a>
-
-## Tarkistuslista
-
-- [ ] Renderöintimoottori vastaa kojelaudan tarpeita, myös Companionin Android-push-ilmoituksia, jos niitä tarvitaan.
-- [ ] Paneeleissa, joissa suodatusta voi hallita paikallisesti, automaattinen entiteettisuodatus on käytössä. Tarkistus on ajettu, tulos katsottu ja suodatus otettu käyttöön erikseen.
-- [ ] Oppimisen aikana käytiin läpi kaikki kojelaudan välilehdet, ponnahdusikkunat ja ehdolliset polut.
-- [ ] Mukautettujen korttien ja mallineiden riippuvuudet on kiinnitetty tai otettu muuten huomioon.
-- [ ] Entiteettisuodattimen tarkistukset on ratkaistu tietoisesti.
-- [ ] Samoja näkymiä on verrattu ennen suodatusta ja sen jälkeen **Kojelauta**-välilehden suorituskykykorteilla.
-- [ ] Jos suodattamaton sivu jumittuu, molempien ajojen mittaustulokset on kerätty ja varmennettu mittauskomentosarjalla.
-- [ ] Raskaat kortit, kameravirrat ja kaaviot on testattu erikseen.
-- [ ] Tiheästi päivittyvät tarvittavat entiteetit on säädetty lähteessä tarvittaessa.
-- [ ] Alkuperäistä Zigbee-ohjelmistoa käyttävässä NSPanel Prossa on tarkistettu `guard_process.sh`.
-- [ ] Uudelleenlatausta on kokeiltu, samoin suodatuksen poistamista käytöstä, jos paikalliset asetukset ovat käytettävissä.
-
-<a id="reference"></a>
-
-## Taustatietoa
-
-<a id="why-a-large-home-assistant-installation-can-slow-a-panel"></a>
-
-### Miksi suuri Home Assistant -asennus voi hidastaa paneelia
-
-Home Assistantin käyttöliittymä pitää auki WebSocket-tilauksen, josta se saa käyttäjän käytettävissä olevien entiteettien nykyiset tilat ja kaikki myöhemmät päivitykset. Ilman rajattua entiteettijoukkoa renderöintimoottori vastaanottaa paljon enemmän tietoa kuin seinäpaneelin rajattu kojelauta tarvitsee. JavaScriptin pääsäikeen täytyy tulkita viestit, päivittää käyttöliittymän tilamalli ja selvittää, muuttuiko jotain näkyvää.
-
-Edulliset paneelit ovat erityisen herkkiä tälle kuormalle, koska JavaScript, asettelu ja piirtäminen riippuvat pitkälti yhdestä renderöintisäikeestä. Lisäytimet auttavat muissa tehtävissä, mutta eivät poista sen viivettä. Jos RAM-muistia on vähän, roskienkeruu häiritsee yhä enemmän WebView’n muistinkäytön kasvaessa.
-
-<a id="common-symptoms"></a>
-
-### Tavallisia oireita
-
-| Oire                                                                                                                                                | Todennäköinen syy                                                                                     |
-| --------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
-| Napautukset viivästyvät, navigointi on hidasta tai vieritys nykii                                                                                   | Suuri entiteettivirta, raskaat kortit tai molemmat kuormittavat renderöinnin pääsäiettä.              |
-| Yksi kojelautanäkymä toimii selvästi muita huonommin                                                                                                | Tässä näkymässä on raskaita kortteja, kamerakuvan purkua, historiatietoja tai suuri dokumenttipuu.    |
-| Koko näkymä tyhjenee, mutta ympäröivä käyttöliittymä jää näkyviin                                                                                   | WebView’n muistipaine tai renderöintimoottorin häiriö.                                                |
-| Kojelauta hidastuu vähitellen päivien kuluessa                                                                                                      | Muistinkäytön kasvu, muistin pirstoutuminen tai kortti, jolle kertyy tehtäviä.                        |
-| Entiteettien päivitykset pysähtyvät ja saapuvat sitten ryöppynä                                                                                     | WebSocket-katkos, uudelleenyhdistäminen tai renderöintimoottori, joka ei pysy mukana.                 |
-| Samanlaiset paneelit toimivat eri tavalla                                                                                                           | Eroja kojelaudan sisällössä, entiteettitilauksessa, WebView-versiossa, käyttöajassa tai lämpötilassa. |
-| Alkuperäistä laiteohjelmistoa käyttävä NSPanel Pro alkaa nykiä noin kymmenen tuntia käynnistyksen jälkeen ja `guard_process.sh` käyttää koko ydintä | Valmistajan Zigbee-valvonnan rekursiivinen asetus, joka aiheuttaa virheen `E2BIG`.                    |
-
-Roskienkeruu keskeyttää JavaScriptin ajoittain vapauttaakseen käyttämätöntä muistia. Lähellä muistin ylärajaa tauot pitenevät ja tihenevät. Renderöinnille voi silloin jäädä liian vähän aikaa, vaikka itse Android-prosessi ei olisi kaatunut.
+1. Ota paneelin **Määritä**-sivulla käyttöön **Verkko-ADB**, joka löytyy **Järjestelmä**-osion lisäasetuksista.
+2. Käynnistä paneeli uudelleen.
+3. Kun olet valmis, poista **Verkko-ADB** taas käytöstä.

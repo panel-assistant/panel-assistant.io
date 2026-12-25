@@ -1,30 +1,28 @@
 ---
 title: Weergavegrootte
 description: De grootte van een Home Assistant-dashboard op een paneel afstemmen op de weergave in een desktopbrowser, met dichtheid en tekstgrootte.
-sourceCommit: 33ce23572aefb327319703efb255e5129b71ecbf
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-Een Home Assistant-dashboard dat in een desktopbrowser is ontworpen, wordt op een Android-wandpaneel vaak op de verkeerde grootte weergegeven: kaarten zijn te groot met afgesneden randen, of te klein. Op een telefoon komt de weergave meestal redelijk overeen met die op de desktop, maar op panelen vaak niet, omdat hun fabrikanten ze leveren met een systeemdichtheid en lettertypeschaal die slecht bij het fysieke scherm passen. De paneelapp biedt je twee instellingen, **Logische dichtheid (dpi)** en **Tekstgrootte**, onder **Installeren** en vervolgens **Weergavegrootte**, om de indeling en de tekst weer in lijn te brengen. Meestal heb je ze allebei nodig.
+Als kaarten op je paneel te groot zijn, worden afgesneden of te klein zijn, pas je de dichtheid en tekstgrootte aan.
 
-## Gebruik
+1. Open hetzelfde dashboard in een desktopbrowser.
+2. Kies in Home Assistant het paneel in de zijbalk van Panel Assistant. Open **Installeren** en vervolgens **Weergavegrootte**.
+3. Pas **Logische dichtheid (dpi)** aan totdat de indeling overeenkomt. Bij een hogere dichtheid wordt alles groter, bij een lagere kleiner.
+4. Pas **Tekstgrootte** aan totdat de tekst overeenkomt. Met deze instelling wijzig je de tekstgrootte in het dashboard. De dichtheid verandert de hele indeling.
 
-Met de kaart **Weergavegrootte** op het tabblad **Installeren** van het paneel stel je een aangepaste logische dichtheid en tekstgrootte in, pas je ze direct toe of herstel je de fabrieksbasisdichtheid van Android. Beide blijven na een herstart behouden, omdat het systeeminstellingen van Android zijn.
+Wijzigingen worden direct toegepast en blijven na een herstart behouden. Met **Resetten** zet je de dichtheid terug op de fabriekswaarde van Android en de tekstgrootte op 1.0.
 
-:::note
-Hiervoor is een goedgekeurde toegangsmethode met verhoogde rechten nodig: doorgaans de `su` van de fabrikant of de [roothelper](https://github.com/panel-assistant/android/blob/main/helper/README.md). Een compatibel paneel zonder root waarop de optionele uitgebreide toegang al is goedgekeurd, kan ook precies deze weergavewijzigingen doorvoeren. Als er geen ondersteunde toegangsmethode gereed is, blijft de kaart zichtbaar maar vergrendeld.
-:::
+<a id="if-display-sizing-is-locked"></a>
 
-Open hetzelfde dashboard ter vergelijking in een desktopbrowser om de instellingen af te stemmen. Verlaag de dichtheid totdat de indeling overeenkomt (er passen meer kaarten op het scherm) en pas daarna de tekstgrootte in kleine stappen aan totdat de tekst overeenkomt. Goede waarden hangen zowel van de installatie als van het model af: de resolutie van het paneel, hoe ver mensen ervan af staan en hoe het dashboard is ontworpen.
+## Als Weergavegrootte is vergrendeld
 
-Voor sommige ondersteunde modellen wordt een aanbevolen dichtheid meegeleverd, en voor de meeste daarvan ook een tekstgrootte. Als een paneel zonder toegangsmethode met verhoogde rechten bij het instellen via ADB aanbevolen waarden meldt, probeert Panel Assistant die via ADB toe te passen. Het slaat de vorige waarden op voordat het ze wijzigt en probeert ze bij het verwijderen te herstellen. Mislukt het herstel, dan wordt dat gelogd en kan het verwijderen toch worden voltooid.
+De app kan deze instellingen momenteel niet wijzigen op dit paneel. Als het paneel de [ingebouwde renderer](/nl/manage/built-in-renderer/) gebruikt, pas je in plaats daarvan **Zoom (%)** aan op het tabblad **Configureren**.
 
-## De twee instellingen
+Voor Weergavegrootte is doorgaans roottoegang van de fabrikant (`su`) of de [roothelper](https://github.com/panel-assistant/android/blob/main/helper/README.md) nodig. Zonder beide kan het toch werken als de firmware van het paneel dit toestaat.
 
-| Instelling                   | Wat deze verandert                                                                                                                                                                                                                          | Mechanisme                           |
-| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------ |
-| **Logische dichtheid (dpi)** | De volledige indeling. De effectieve viewport in dp is `physical px ÷ (density / 160)`. Bij een lagere dichtheid past er meer op het scherm, wat de bredere viewport van een desktop benadert; bij een hogere dichtheid wordt alles groter. | `wm density <n>`                     |
-| **Tekstgrootte**             | Tekst in het dashboard. De systeemlettertypeschaal van Android wordt de `textZoom` van de WebView (`textZoom = scale × 100`).                                                                                                               | `settings put system font_scale <f>` |
+<a id="recommended-values"></a>
 
-De uitvoer van `wm density` in Android noemt de fabrieksbasiswaarde `Physical density`. Dat label is misleidend: het is de dichtheid die Android voor de indeling gebruikt zodra een aangepaste waarde is gereset, geen meting van het aantal pixels per inch van het scherm. De paneelapp geeft deze waarde weer als de **fabrieksbasis** en toont een fysieke PPI alleen voor hardwareprofielen waarvan de schermafmetingen onafhankelijk zijn gecontroleerd.
+## Aanbevolen waarden
 
-Alleen de dichtheid wijzigen schaalt de indeling, maar kan ervoor zorgen dat de tekst vergeleken met de desktop de verkeerde grootte houdt; de lettertypeschaal corrigeert de tekst. Door beide samen af te stemmen, laat je de weergave op een paneel overeenkomen met die in de browser waarin het dashboard is ontworpen.
+Voor sommige ondersteunde modellen is er een aanbevolen dichtheid en voor de meeste daarvan ook een aanbevolen tekstgrootte. Als een paneel zonder `su` of de roothelper deze waarden meldt, probeert Panel Assistant ze tijdens het instellen via ADB toe te passen. Panel Assistant probeert de vorige waarden te herstellen wanneer het [de app verwijdert](/nl/manage/removal-risks/).

@@ -1,36 +1,64 @@
 ---
 title: Adaptive Näherungserkennung und Wecken per Winken
-description: Wie das Panel seinen Näherungssensor einlernt, was es an Home Assistant meldet und wie eine Winkbewegung den Bildschirm aufweckt.
-sourceCommit: 8fecd1a461bf69f6e831d11b1f9f01993c603b1f
+description: Richte den Näherungssensor des Panels ein, wecke den Bildschirm per Winken und lege fest, wann er sich ausschaltet.
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-Näherungssensoren in Android-Wandpanels haben keine gemeinsame brauchbare Skala. Manche melden eine Entfernung, andere nur zwei Werte, die Polarität kann umgekehrt sein, und Ruhemesswerte können sich zwischen Geräten und Firmwareversionen verschieben. Die Panel-App verwendet das kalibrierte Modell des aktiven Sensorprofils oder ein Modell, das du über die geführte Einrichtung speicherst, um Basiswert, Nahreferenz und Polarität des Sensors zu interpretieren.
+Um den Bildschirm per Winken zu wecken, öffne **Konfiguration** in der [Weboberfläche des Panels](/de/home-assistant/custom-integration/). Öffne **Verhalten** und schalte **Wecken per Winken** ein. Die Funktion ist standardmäßig ausgeschaltet.
 
-![Die geführte Einrichtung der Näherungserkennung des Panels bei Schritt 3 von 7: Du wirst aufgefordert, wie gewohnt auf das Panel zuzugehen, während ein Countdown läuft](/screenshots/proximity-setup-screen-480.gif)
+Dafür muss das Panel einen funktionierenden Näherungssensor eingelernt haben. Wird er in der Weboberfläche nicht als einsatzbereit angezeigt, starte die geführte Einrichtung.
+
+Bei manchen Panels reicht es, wenn sich eine Hand nähert. Bei anderen musst du zweimal winken. Das legt das Sensorprofil oder die geführte Einrichtung fest.
+
+<a id="guided-setup"></a>
 
 ## Geführte Einrichtung
 
-Öffne **Konfiguration** und dann **Anwesenheit & Aufwecken**, um zu sehen, ob das aktive Sensorprofil ein brauchbares Modell hat. Wenn dort eine Einrichtung angeboten wird, starte die geführte Einrichtung der Näherungserkennung und folge den Anweisungen auf dem Bildschirm des Panels selbst. Dabei werden das Signal bei freiem Erfassungsbereich und gezielte Handbewegungen gemessen; prüfe das Ergebnis und speichere es auf dem Panel.
+1. Öffne **Konfiguration** und dann **Anwesenheit & Aufwecken**.
+2. Wähle **Näherungserkennung auf dem Panel einrichten**, falls diese Option angeboten wird.
+3. Folge den Anweisungen auf dem Bildschirm des Panels selbst.
+4. Prüfe das Ergebnis und speichere es auf dem Panel.
 
-**Profil-Standardwerte wiederherstellen** ersetzt deine gespeicherte Kalibrierung durch die Standardwerte des Sensorprofils, sofern diese verfügbar sind. Ein Sensor ohne brauchbares Modell benötigt eine geführte Einrichtung, bevor das Aufwecken durch Annäherung bereit ist. Aufwecken durch Berührung bleibt auf Panels mit einem validierten Pfad zum Aufwecken durch Berührung verfügbar.
+![Die geführte Einrichtung der Näherungserkennung des Panels bei Schritt 3 von 7: Du wirst aufgefordert, wie gewohnt auf das Panel zuzugehen, während ein Countdown läuft](/screenshots/proximity-setup-screen-480.gif)
 
-## Entitäten in Home Assistant
+Die Einrichtung ist optional, wenn **Anwesenheit** auf **Automatisch** steht und der Sensor eine Entfernung meldet. Meldet der Sensor nur nah oder fern, ist die Einrichtung erforderlich, sofern sein Profil keine Standardwerte enthält.
 
-Wenn das eingelernte Modell vertrauenswürdig ist und das aktive Hardwareprofil eine brauchbare Näherungsquelle bereitstellt, erhält das Gerät des Panels in Home Assistant:
+**Profil-Standardwerte wiederherstellen** ersetzt deine gespeicherte Kalibrierung durch die Standardwerte des Sensorprofils, sofern diese verfügbar sind.
 
-- `binary_sensor.<panel>_proximity`, eingelernte Anwesenheit im Nah- oder Fernbereich; und
-- `sensor.<panel>_proximity_level`, einen normalisierten Wert von 0 (fern) bis 100 (nah) auf derselben Skala für jedes Panel.
-
-Beide Entitäten bleiben nicht verfügbar, solange nicht genügend Anhaltspunkte vorliegen oder der Sensor nicht ordnungsgemäß funktioniert. Das Panel meldet keinen zuverlässig wirkenden Wert aus einem Modell, dem es nicht vertraut. Ein Sensor, der nur zwei Werte meldet, kann dennoch Anwesenheit und Aufweckgesten liefern, und der Näherungswert wird nur gemeldet, wenn das Signal einen solchen tatsächlich unterstützt.
-
-## Aufwecken durch Winken
-
-**Wecken per Winken** verwendet das vom Sensorprofil oder von der geführten Einrichtung validierte Muster einer Handannäherung oder Winkbewegung. Ein Muster mit einer Hand löst aus, sobald sich die Hand nähert; ein Muster mit zweimaligem Winken prüft die zusammengehörigen Bewegungen vor dem Aufwecken. Die Einrichtung und kurze Signalschwankungen im Ruhezustand erzeugen keine Aufweckanforderungen.
-
-Dafür werden eine Näherungsquelle, die aktuell Daten liefert, und ein einsatzbereites eingelerntes Modell benötigt. Die Quelle kann ein gewöhnlicher Android-Sensor oder ein vom Hardwareprofil gewählter Pfad sein. Die Weboberfläche und die Diagnose des Panels zeigen den tatsächlich verwendeten Pfad und ob er einsatzbereit ist; allein die Angabe eines Sensors in einem Profil macht noch keinen Sensor verfügbar.
+<a id="screen-sleep"></a>
 
 ## Bildschirm ausschalten
 
-Ist **Automatischer Ruhemodus** eingeschaltet, schaltet das Panel den Bildschirm aus, wenn niemand in der Nähe ist. Unter **Anwesenheit** legst du fest, wie das Panel dies erkennt. **Automatisch** lernt anhand deiner Berührungen, den Näherungssensor zu interpretieren. **Home Assistant-Gerät** verwendet Anwesenheitsgeräte im Bereich des Panels. **Manuell** verwendet die Messwerte aus der geführten Einrichtung, und **Hybridmodus** beginnt mit diesen Messwerten und lernt weiter. Eine Berührung des Bildschirms zählt immer als Anwesenheit. Steht **Anwesenheit** auf **Aus** oder ist für **Home Assistant-Gerät** kein geeignetes Gerät verfügbar, schaltet sich der Bildschirm nach der **Verzögerung bei Berührungsinaktivität** aus, standardmäßig nach 30 Sekunden ohne Berührung.
+Unter **Konfiguration** findest du die Karte **Automatischer Ruhemodus**. Ist **Automatischer Ruhemodus** eingeschaltet, schaltet das Panel den Bildschirm aus, wenn niemand in der Nähe ist. Unter **Anwesenheit** legst du fest, wie das Panel dies erkennt:
 
-In Panel Assistant 1.1 mit der Panel-App 1.1 zählt bei aktivierter Option **Raumbeleuchtung zählt als Anwesenheit** (standardmäßig aus) jedes berücksichtigte eingeschaltete Licht in allen Anwesenheitsmodi als Anwesenheit. Berücksichtigt werden die Lichter im Bereich des Panels oder die Lichter, die du auswählst. Geht eines davon an, wacht der Bildschirm auf. Sind alle berücksichtigten Lichter aus und wird auch sonst niemand erkannt, schaltet sich der Bildschirm frühestens nach der Verzögerung seit der letzten Berührung aus. Bei ausgeschaltetem automatischem Ruhemodus hat die Option keine Wirkung. Die **Verzögerung bei Berührungsinaktivität** gibt es in Panel Assistant 1.1 auch als Zahlenentität am Gerät des Panels in Home Assistant. Sie ist standardmäßig deaktiviert.
+- **Automatisch** lernt anhand deiner Berührungen, die Messwerte eines Entfernungssensors zu interpretieren. Andere Sensoren verwenden die Standardwerte des Profils oder die geführte Einrichtung.
+- **Home Assistant-Gerät** verwendet Anwesenheitsgeräte im Bereich des Panels.
+- **Manuell** verwendet die Messwerte aus der geführten Einrichtung.
+- **Hybridmodus** beginnt mit diesen Messwerten und lernt weiter.
+
+Wenn das Panel einen Anwesenheitssensor verwendet, wartet es nach der letzten erkannten Anwesenheit oder Berührung mindestens 10 Minuten. Es kann lernen, länger zu warten, bis zu einer Stunde.
+
+Steht Anwesenheit auf **Aus** oder ist für **Home Assistant-Gerät** kein geeignetes Gerät verfügbar, schaltet sich der Bildschirm nach der **Verzögerung bei Berührungsinaktivität** aus. Standardmäßig sind das 30 Sekunden ohne Berührung.
+
+<a id="room-lights"></a>
+
+### Raumbeleuchtung
+
+**Raumbeleuchtung zählt als Anwesenheit** erfordert Panel Assistant 1.1 und die Panel-App 1.1. Die Option ist standardmäßig ausgeschaltet. Sie funktioniert in allen Anwesenheitsmodi, aber nur bei eingeschaltetem automatischem Ruhemodus.
+
+Berücksichtigt werden die Lichter im Bereich des Panels oder die Lichter, die du auswählst. Geht eines davon an, wacht der Bildschirm auf. Bleibt eines eingeschaltet, zählt das als Anwesenheit.
+
+Sind alle Lichter aus und wird niemand erkannt, schaltet sich der Bildschirm nach Ablauf der oben genannten Wartezeit aus.
+
+<a id="home-assistant-entities"></a>
+
+## Entitäten in Home Assistant
+
+Ein Panel mit einem funktionierenden Näherungssensor, den es eingelernt hat, fügt folgende Entitäten hinzu:
+
+- `binary_sensor.<panel>_proximity`: nah oder fern.
+- `sensor.<panel>_proximity_level`: von 0 (fern) bis 100 (nah). Ein Sensor, der nur nah oder fern meldet, liefert nur 0 oder 100.
+
+Solange das Panel verbunden ist, zeigen beide Entitäten **Unbekannt** an, wenn nicht genügend Anhaltspunkte vorliegen oder der Sensor nicht ordnungsgemäß funktioniert.
+
+Panel Assistant 1.1 fügt außerdem eine Zahlenentität für die Verzögerung bei Berührungsinaktivität hinzu. Sie ist bei der Erstellung deaktiviert.

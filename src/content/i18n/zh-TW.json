@@ -228,5 +228,20 @@
   "hero.stage.a": "六個簡短場景：反應快速的儀表板、語音助理、通知、逐漸變暗並進入睡眠模式的螢幕、來自 Home Assistant 的更新，以及備份、實體和記錄。",
   "hero.stage.b": "在網路上找到面板，或在瀏覽器中透過 USB 安裝面板，再由設定精靈完成設定。",
   "hero.stage.c": "壁掛式面板與管理它的 Home Assistant 視窗保持同步：從 Home Assistant 新增面板後，面板回應觸控、進入睡眠模式、被喚醒並回應語音要求。",
-  "hero.stage.d": "五款不同的壁掛式面板顯示同一個 Home Assistant 儀表板，同步亮起、變暗並從睡眠模式中喚醒。"
+  "hero.stage.d": "五款不同的壁掛式面板顯示同一個 Home Assistant 儀表板，同步亮起、變暗並從睡眠模式中喚醒。",
+  "sidebar.change_dashboard": "更換儀表板",
+  "sidebar.dashboard_kiosk_lock": "儀表板與自助服務機模式鎖定",
+  "sidebar.fix_maintain": "疑難排解與維護",
+  "sidebar.rescue_panel": "救回當機的面板",
+  "sidebar.slow_dashboard": "儀表板運作緩慢",
+  "sidebar.update_webview": "更新 WebView",
+  "sidebar.send_support_report": "傳送支援報告",
+  "sidebar.remove_panel_assistant": "解除安裝 Panel Assistant",
+  "sidebar.firmware_root": "韌體與 root 權限",
+  "sidebar.firmware_versions": "韌體版本",
+  "sidebar.root_access": "adb 與 root 權限",
+  "sidebar.firmware_backup": "備份與還原韌體",
+  "sidebar.entities_services": "實體與服務",
+  "sidebar.frontend_floor": "現代前端的最低需求",
+  "sidebar.replace_panel": "更換故障的面板"
 }

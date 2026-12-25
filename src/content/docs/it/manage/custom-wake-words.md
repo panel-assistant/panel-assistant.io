@@ -1,33 +1,94 @@
 ---
 title: Parole di attivazione personalizzate
-description: Addestrare la tua parola di attivazione con microWakeWord, importarla su un pannello, distribuirla a più pannelli e regolarla.
-sourceCommit: 1969c9acf0faa42c05410c5b96af34f9e6b10eb4
+description: Importa un modello microWakeWord sui tuoi pannelli, provalo, regolalo o addestra un modello tutto tuo.
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-Le quattro parole di attivazione incluse sono modelli [microWakeWord](https://github.com/kahrendt/microWakeWord). L'[assistente vocale](/it/manage/voice-assistant/) del pannello può usare anche modelli microWakeWord compatibili, quantizzati e in streaming. Questa pagina descrive l'addestramento, il manifesto, l'importazione dei file e il test.
+Ti servono due file. Uno è il manifesto, un piccolo file `.json` che descrive il modello. L'altro è il corrispondente modello [microWakeWord](https://github.com/kahrendt/microWakeWord) quantizzato e in streaming, un file `.tflite`.
+
+Scarica una coppia di file corrispondenti da una fonte di cui ti fidi, come `models/v2/` nel [repository dei modelli per parole di attivazione di ESPHome](https://github.com/esphome/micro-wake-word-models). Oppure [addestra un modello tutto tuo](#training-a-model).
+
+<a id="importing-the-model"></a>
+
+## Importare il modello
+
+Su un pannello con microfono, apri **Configura**. Se nella scheda **Voce** compare **Modifica in “Tutti i pannelli”**, importa il modello per tutti i pannelli. Altrimenti, importalo su un solo pannello.
+
+<a id="on-all-panels-panel-assistant-11"></a>
+
+### Su tutti i pannelli (Panel Assistant 1.1)
+
+1. Nella barra laterale di Panel Assistant, apri **Tutti i pannelli → Impostazioni**.
+2. Espandi le impostazioni avanzate della scheda **Assistente vocale**. Sotto **Aggiungi una parola di attivazione**, scegli **Importa una parola di attivazione addestrata…** e premi **Aggiungi**.
+3. Seleziona insieme i file `.json` e `.tflite`.
+4. Verifica che la nuova parola sia selezionata in **Parole di attivazione**, poi scegli la sua [pipeline](/it/manage/voice-assistant/#wake-words-and-pipelines) in **Avvia** nella stessa scheda.
+
+Panel Assistant invia il modello ai pannelli compatibili con microfono che seguono le impostazioni vocali condivise man mano che si connettono.
+
+L'ID della parola di attivazione deriva dal nome del file `.json`. Se a quell'ID sono già associati file diversi, segui le istruzioni in [Sostituire una parola di attivazione condivisa](#replacing-a-shared-wake-word).
+
+<a id="on-one-panel"></a>
+
+### Su un solo pannello
+
+L'importazione dalla barra laterale di Panel Assistant condivide il modello anche con gli altri pannelli compatibili con microfono. Può sostituire un modello condiviso con lo stesso ID. Per importare il modello solo su questo pannello, apri il pannello direttamente all'indirizzo `http://<panel>:8888`.
+
+1. Nella pagina **Configura** del pannello, cerca **Importa parola di attivazione addestrata** nelle impostazioni avanzate della scheda **Voce**.
+2. Seleziona insieme i file `.json` e `.tflite`, poi premi **Importa**. Se hai aperto direttamente da un altro dispositivo un pannello in modalità protetta, approva l'importazione sul pannello stesso.
+3. Seleziona la parola in **Parole di attivazione** e scegli la sua pipeline in **Pipeline per parole di attivazione**. Nella versione 1.0, ripeti l'operazione su ogni pannello che deve usarla.
+
+Qui l'ID deriva dal nome del file `.tflite`. Deve iniziare con una lettera e non può coincidere con l'ID di una parola di attivazione inclusa. Una nuova importazione con lo stesso ID sostituisce la copia precedente, tranne quando il pannello non può eseguire il nuovo modello.
+
+Il limite è di 16 KiB per il manifesto e di 2 MiB per il modello.
+
+<a id="if-a-panel-does-not-take-the-model"></a>
+
+### Se un pannello non accetta il modello
+
+Nella sezione Riparazioni di Home Assistant, cerca [Parola di attivazione conservata](/it/home-assistant/repairs/#wake-word-kept) o [Parola di attivazione rifiutata](/it/home-assistant/repairs/#wake-word-refused). Per un pannello non connesso potrebbe non comparire alcuna riparazione.
+
+<a id="replacing-a-shared-wake-word"></a>
+
+### Sostituire una parola di attivazione condivisa
+
+In Panel Assistant 1.1:
+
+1. Rinomina il file `.json`. Non basta rinominare solo il file `.tflite`.
+2. Apri **Tutti i pannelli → Impostazioni**, poi importa entrambi i file nelle impostazioni avanzate della scheda **Assistente vocale**.
+3. In **Avvia**, scegli per la nuova parola la stessa opzione della vecchia, poi deseleziona la vecchia. Se entrambe hanno lo stesso nome, la vecchia compare sopra la nuova.
+4. Quando la nuova parola funziona sui tuoi pannelli, scegli **Rimuovi** per la vecchia. Verrà rimossa da tutti i pannelli. Se la nuova non funziona, seleziona di nuovo la vecchia e reimposta la sua opzione in **Avvia**.
+
+<a id="testing-and-tuning"></a>
+
+## Test e regolazione
+
+1. In Panel Assistant 1.1, apri **Tutti i pannelli → Registri** e filtra i registri per mostrare solo quello dell'**App** del pannello. Nella versione 1.0, apri `http://<panel>:8888/logs`.
+2. Mostra i messaggi **Info**, poi pronuncia la parola di attivazione mentre l'assistente vocale è in ascolto.
+3. Cerca un tentativo di riconoscimento con un punteggio appena sotto la soglia. Un esempio è `wake word my_wake_word heard at 0.86, short of its cutoff`.
+
+**I punteggi sono spesso appena sotto la soglia:** aumenta la **Sensibilità di attivazione** nella scheda **Voce**. Oppure abbassa leggermente `probability_cutoff` nel manifesto.
+
+**L'assistente si attiva per errore:** riduci la **Sensibilità di attivazione** o aumenta `probability_cutoff`. In Panel Assistant 1.1, usa le [clip di attivazione](/it/manage/voice-assistant/#wake-clips) per ascoltare cosa ha causato l'attivazione.
+
+**Non compaiono punteggi appena sotto la soglia:** controlla che il microfono funzioni e che la parola di attivazione sia selezionata. I punteggi molto bassi non vengono registrati.
+
+**Il riconoscimento resta scarso:** ripeti l'addestramento con campioni più vari.
+
+Dopo aver modificato il manifesto o il modello, importa di nuovo entrambi i file. Per una parola di attivazione condivisa nella versione 1.1, segui le istruzioni in [Sostituire una parola di attivazione condivisa](#replacing-a-shared-wake-word).
+
+<a id="training-a-model"></a>
 
 ## Addestrare un modello
 
-microWakeWord è un progetto open source separato di Kevin Ahrendt con licenza Apache-2.0; il suo [notebook di addestramento](https://github.com/kahrendt/microWakeWord/blob/main/notebooks/basic_training_notebook.ipynb) descrive l'intero processo ed è il riferimento autorevole. In sintesi:
+Segui il [notebook di addestramento di microWakeWord](https://github.com/kahrendt/microWakeWord/blob/main/notebooks/basic_training_notebook.ipynb) di Kevin Ahrendt. Imposti la frase e il notebook genera campioni vocali, addestra il modello ed esporta un file `.tflite`. Poi [scrivi il manifesto](#writing-the-manifest).
 
-1. **Scegli una frase e genera campioni sintetici.** Imposti la frase desiderata e il notebook usa [piper-sample-generator](https://github.com/rhasspy/piper-sample-generator) per sintetizzare fino a 1.000 esempi pronunciati con voci diverse.
-2. **Arricchisci i campioni.** Il notebook applica effetti all'audio sintetico (equalizzazione, distorsione, variazione dell'altezza, convoluzione con risposte all'impulso ambientali e aggiunta di rumore di fondo e musica da dataset audio di esempio), così il modello non impara a riconoscere soltanto una registrazione pulita.
-3. **Addestra.** Il modello viene addestrato per un numero configurabile di passaggi, poi viene convertito da un modello non streaming alla forma streaming effettivamente eseguita dal pannello. Il notebook stesso indica che l'addestramento in Google Colab è fattibile ma sensibilmente più lento rispetto a una GPU locale.
-4. **Esporta.** Il modello addestrato viene esportato come file TensorFlow Lite quantizzato e streaming. Questo è il file `.tflite` da importare.
+Il notebook indica che i modelli addestrati con i suoi dataset di esempio sono adatti all'uso personale e non commerciale.
 
-Se un modello già pronto copre la tua frase, scarica il manifesto JSON e il modello corrispondente da una fonte di cui ti fidi. Il [repository dei modelli per parole di attivazione di ESPHome](https://github.com/esphome/micro-wake-word-models), con licenza Apache-2.0, pubblica coppie di file in `models/v2/`. Il pannello controlla comunque che il suo motore possa eseguire il modello. Il notebook indica che i modelli addestrati su questi dataset di esempio sono adatti all'uso personale e non commerciale.
+<a id="writing-the-manifest"></a>
 
 ## Scrivere il manifesto
 
-A ogni parola di attivazione serve un piccolo manifesto JSON insieme al suo file `.tflite`. Parti dal formato microWakeWord versione 2 di ESPHome. Anche un manifesto in questo formato deve rispettare i limiti del pannello.
-
-- `"type"`: sempre `"micro"`.
-- `"model"`: il nome del file `.tflite` (senza barre).
-- `"micro"` contiene `probability_cutoff` (da 0 a 1), `feature_step_size` (un intero positivo in millisecondi) e `sliding_window_size` (un intero positivo). L'app del pannello e l'integrazione in versione 1.1 impongono agli ultimi due parametri rispettivamente un intervallo tra 1 e 30 ms e tra 1 e 1.000 punteggi. I modelli inclusi usano un passo di 10 ms.
-
-Campi facoltativi: `wake_word` (la frase mostrata nell'interfaccia; se omessa, viene usato l'ID della parola di attivazione), `author`, `website`, `trained_languages`, `version` e `micro.tensor_arena_size` (fino a 1 MiB). Nell'esempio, `minimum_esphome_version` è un metadato di ESPHome.
-
-Questo è il manifesto Hey Jarvis incluso, come esempio della struttura:
+Adatta al tuo modello questo esempio, il manifesto di Hey Jarvis incluso:
 
 ```json
 {
@@ -48,35 +109,14 @@ Questo è il manifesto Hey Jarvis incluso, come esempio della struttura:
 }
 ```
 
-### Scegliere `probability_cutoff` e `sliding_window_size`
+| Campo                 | Valore                                                                                                                                                                          |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `type`                | `micro`                                                                                                                                                                         |
+| `model`               | Il nome del file `.tflite`, senza il percorso della cartella                                                                                                                    |
+| `probability_cutoff`  | Da 0 a 1. Un valore più alto riduce le false attivazioni ma aumenta quelle mancate. I modelli inclusi usano valori da `0.9` a `0.97`.                                           |
+| `feature_step_size`   | Un numero intero di millisecondi, da 1 a 30 nella versione 1.1. I modelli inclusi usano 10.                                                                                     |
+| `sliding_window_size` | Il numero di punteggi di cui si calcola la media, da 1 a 1.000 nella versione 1.1. Un valore più basso rende la risposta più rapida. Uno più alto filtra meglio i rumori brevi. |
+| `wake_word`           | Facoltativo. Il nome mostrato nelle impostazioni. Il valore predefinito è l'ID.                                                                                                 |
+| `tensor_arena_size`   | Facoltativo, fino a 1 MiB                                                                                                                                                       |
 
-Entrambi bilanciano false attivazioni e attivazioni mancate, e nessuno dei due ha un unico valore corretto per ogni modello:
-
-- **`probability_cutoff`** è la soglia di confidenza che il modello deve superare per segnalare un rilevamento. Aumentandola, il pannello si attiva meno spesso per suoni solo simili alla tua frase, ma diventa anche più probabile perdere una pronuncia reale più bassa o più informale. Abbassala per il compromesso opposto. I modelli inclusi si attestano intorno a `0.97`; il consiglio del notebook di addestramento è regolare la soglia dopo aver osservato le prestazioni effettive del modello addestrato, invece di presumere che un numero sia adatto.
-- **`sliding_window_size`** controlla quanti punteggi consecutivi del modello vengono mediati prima che il pannello confermi un'attivazione. Una finestra più piccola reagisce più velocemente ma risente maggiormente di un singolo picco di rumore; una più grande lo attenua, al costo di un'attivazione leggermente più lenta.
-
-Parti dai valori suggeriti dalla documentazione del modello o dall'esecuzione del notebook, importalo e poi regolalo usando il registro dei quasi rilevamenti del pannello descritto in [Test e regolazione](#test-e-regolazione).
-
-## Importare il modello
-
-### Dalla pagina Configura del pannello
-
-Usa questa procedura su un pannello con microfono di cui gestisci localmente le parole di attivazione. Apri **Configura** e cerca **Importa parola di attivazione addestrata** nella scheda **Voce**. Espandi le impostazioni avanzate, se sono chiuse. Se in **Configura** compare **Modifica in “All panels”**, esegui l'importazione da **Tutti i pannelli → Impostazioni**. Seleziona insieme il manifesto `.json` e il file `.tflite`, poi premi **Importa**. Con la versione 1.0.7 dell'app del pannello, un'importazione aperta da remoto direttamente su un pannello in modalità protetta richiede approvazione sul pannello stesso. Il pannello convalida il modello con il proprio motore. Se la convalida fallisce, l'eventuale copia importata in precedenza con lo stesso ID rimane al suo posto. Il limite è di 16 KiB per il manifesto e di 2 MiB per il modello.
-
-Questa procedura ricava l'ID dal nome del file `.tflite`. Prende il nome senza estensione in minuscolo, sostituisce con trattini bassi i gruppi di caratteri diversi da a–z e 0–9, rimuove i trattini bassi iniziali e finali e usa fino a 64 caratteri. L'ID deve iniziare con una lettera. Non può riutilizzare un ID incluso. Se l'importazione con lo stesso ID riesce, sostituisce la copia importata in precedenza sul pannello.
-
-L'importazione locale rende la parola di attivazione selezionabile. Per usarla, selezionala in **Parole di attivazione** e scegli la sua pipeline in **Pipeline per parole di attivazione**. Quando Home Assistant riceve la configurazione vocale aggiornata del pannello, il modello compare anche nel selettore delle parole di attivazione dell’entità Assist del pannello.
-
-### Su più pannelli
-
-**Con l'integrazione alla versione 1.1 e app del pannello compatibili.** Nella barra laterale di Panel Assistant, apri **Tutti i pannelli → Impostazioni** e cerca la scheda **Assistente vocale**. Espandi le impostazioni avanzate. Sotto **Aggiungi una parola di attivazione**, scegli **Importa un modello già addestrato per una parola di attivazione…**, premi **Aggiungi** e seleziona insieme i file `.json` e `.tflite`. Questa procedura ricava l'ID dal nome del file `.json`. Assegna ai due file lo stesso nome prima dell'estensione se usi anche l'importazione locale.
-
-Panel Assistant controlla i file caricati e conserva la copia condivisa in Home Assistant. Invia il modello quando si connettono i pannelli compatibili con microfono che seguono le impostazioni vocali condivise. Ogni pannello controlla il modello con il proprio motore. Panel Assistant seleziona anche la parola di attivazione a livello centrale se c'è ancora posto nella selezione. Verifica che sia selezionata in **Parole di attivazione** e scegli la sua pipeline nella stessa scheda. Se Panel Assistant conserva già file diversi con lo stesso ID, rimuovi prima la parola di attivazione condivisa oppure importa una coppia di file con un nuovo ID.
-
-**Con l'app del pannello e l'integrazione alla versione 1.0.7.** Un'importazione eseguita direttamente su un pannello rimane su quel pannello. Per condividere il modello, seleziona un pannello nella barra laterale di Panel Assistant e apri **Configura**. Dopo che il pannello ha convalidato il modello, Panel Assistant conserva una copia condivisa e la invia agli altri pannelli compatibili con microfono. Un'importazione più recente dalla barra laterale con lo stesso ID può sostituire una copia condivisa in precedenza. Seleziona la parola di attivazione e la pipeline su ciascun pannello per usarle.
-
-Se Panel Assistant trova un modello diverso con l'ID condiviso e non lo riconosce come copia condivisa in precedenza, lo conserva e segnala la [riparazione per la parola di attivazione conservata](/it/home-assistant/repairs/#parola-di-attivazione-conservata). Se il pannello rifiuta il modello durante l'installazione, cerca la [riparazione per la parola di attivazione rifiutata](/it/home-assistant/repairs/#parola-di-attivazione-rifiutata) e leggi il motivo. Se manca la connessione o il comando di installazione non è supportato, può comparire solo un avviso.
-
-## Test e regolazione
-
-Usa **Visita** nella pagina del dispositivo del pannello in Home Assistant e apri **Registri**. Se puoi raggiungere il pannello direttamente sulla porta predefinita, usa `http://<panel>:8888/logs`. In Panel Assistant 1.1 puoi anche aprire **Tutti i pannelli → Registri** e filtrare per pannello e per sorgente **App**. Assicurati che il registro mostri i messaggi **Info**. Pronuncia una parola di attivazione selezionata mentre l'assistente vocale è in ascolto. L'app può registrare un quasi rilevamento, per esempio `wake word my_wake_word heard at 0.86, short of its cutoff`, con il punteggio medio più alto del tentativo. Se i punteggi sono ripetutamente poco sotto la soglia, prova un `probability_cutoff` leggermente più basso nel manifesto o aumenta la **Sensibilità di attivazione** nella scheda **Voce** del pannello. Se non compare alcun quasi rilevamento, controlla che il microfono funzioni e che la parola sia selezionata. I punteggi inferiori alla soglia diagnostica non producono una riga di quasi rilevamento. Se il riconoscimento resta scarso, prova campioni di addestramento più vari. In Panel Assistant 1.1, le [clip di attivazione](/it/manage/voice-assistant/#clip-di-attivazione) permettono di ascoltare l'audio che ha preceduto un'attivazione e di scaricare le clip in formato WAV con la parola di attivazione e il punteggio.
+Anche `author`, `website`, `trained_languages` e `version` sono facoltativi. `minimum_esphome_version` è un metadato di ESPHome. Parti dai valori di soglia e di dimensione della finestra suggeriti dalla documentazione del modello o dall'esecuzione del notebook.

@@ -1,90 +1,111 @@
 ---
 title: Spraakassistent
-description: Gebruik de microfoon van je paneel als spraakassistent voor Home Assistant Assist. Activeringswoorden, pipelines, aankondigingen en problemen oplossen.
-sourceCommit: 1969c9acf0faa42c05410c5b96af34f9e6b10eb4
+description: Schakel de spraakassistent van je paneel in voor Home Assistant Assist, kies activeringswoorden en pipelines en los veelvoorkomende problemen op.
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-Een paneel met microfoon kan dienen als spraakassistent voor Home Assistant [Assist](https://www.home-assistant.io/voice_control/). Het luistert naar een activeringswoord, streamt je opdracht naar Home Assistant en spreekt het antwoord uit via de luidspreker. Je hoeft geen afzonderlijk apparaat toe te voegen. De spraakassistent verschijnt als entiteit `assist_satellite.<panel>` op het bestaande Home Assistant-apparaat van het paneel en de audio gaat via dezelfde verbinding die het paneel al gebruikt.
+Een paneel met microfoon kan gesproken opdrachten voor Home Assistant [Assist](https://www.home-assistant.io/voice_control/) ontvangen en de antwoorden uitspreken.
 
-:::note
-De kaart Spraak wordt aangeboden als het apparaatprofiel een microfoon vermeldt, of als Android een ingebouwde microfoon meldt op een paneel waarvan het profiel dit niet specificeert. Een ongeverifieerde microfoon moet door de opnamecontrole van het paneel komen voordat het luisteren begint. Een profiel dat expliciet geen microfoon aangeeft, biedt Spraak niet aan.
-:::
+<a id="turn-it-on"></a>
 
 ## Inschakelen
 
-Spraak staat bij een nieuwe installatie standaard aan als het apparaatprofiel een microfoon vermeldt. Bestaande opgeslagen instellingen blijven behouden. Op andere panelen waar de kaart Spraak wordt aangeboden, zet je **Spraakassistent** aan om hem te gebruiken. Zet hem uit als het paneel niet naar een activeringswoord moet luisteren.
+Je hebt een Assist-pipeline nodig met zowel spraak-naar-tekst als tekst-naar-spraak. Home Assistant noemt een pipeline een assistent. De assistent die Home Assistant voor je aanmaakt, heeft mogelijk geen van beide functies. Volg de [Assist-documentatie van Home Assistant](https://www.home-assistant.io/voice_control/) om ze toe te voegen.
 
-1. Kies **Bezoeken** op de apparaatpagina van het paneel in Home Assistant en open **Configureren** (bijvoorbeeld `http://<panel>:8888/` met de standaardpoort).
-2. Zet op de kaart **Spraak** de **Spraakassistent** aan.
-3. Vink onder **Activeringswoorden** elk woord aan waarnaar het paneel moet luisteren.
-4. Kies onder **Pipelines voor activeringswoorden** welke Assist-pipeline elk aangevinkt woord moet gebruiken.
+1. Kies **Bezoeken** op de apparaatpagina van het paneel in Home Assistant en open **Configureren**.
+2. Zet op de kaart **Spraak** de **Spraakassistent** aan. Na een nieuwe installatie staat die mogelijk al aan.
+3. Kies de activeringswoorden:
+   - **Als op de kaart Spraak de optie Wijzigen in Alle panelen staat**, open je **Alle panelen → Instellingen** in de zijbalk van Panel Assistant. Vink de activeringswoorden aan op de kaart **Spraakassistent**.
+   - **Anders** vink je ze aan onder **Activeringswoorden** op de kaart **Spraak** van het paneel.
+4. Wil je een activeringswoord een eigen pipeline geven, bijvoorbeeld voor een andere taal, klap dan de geavanceerde instellingen van die kaart uit. Gebruik op de kaart **Spraak** van het paneel de optie **Pipelines voor activeringswoorden**.
 
-Als de spraakassistent uit staat, geeft hij zijn microfoontoegang vrij. Meldt een verbonden, compatibel paneel dat de spraakassistent uit staat, dan schakelt de Panel Assistant-integratie de Assist-entiteit van dat paneel in Home Assistant uit. Een andere ingeschakelde functie, zoals kamergeluid van de camera, kan de microfoon nog gebruiken.
+Ontbreekt de schakelaar **Spraakassistent**, dan meldt het paneel geen microfoon. Op de [hardwarepagina](/nl/hardware/) van je paneel staan mogelijk de microfoon en luidspreker vermeld.
+
+Zet **Spraakassistent** uit als het paneel niet meer naar een activeringswoord moet luisteren. Een andere functie, zoals kamergeluid van de camera, kan de microfoon nog gebruiken.
+
+Gebruik [**Microfoon dempen**](#settings) om het paneel helemaal te laten stoppen met luisteren (Panel Assistant 1.1 met versie 1.1 van de paneel-app). Zet bij versie 1.0 van de paneel-app op de pagina **Configureren** de **Spraakassistent** uit en, indien zichtbaar, ook de **Camera**.
+
+<a id="wake-words-and-pipelines"></a>
 
 ## Activeringswoorden en pipelines
 
-Het paneel wordt geleverd met vier activeringswoorden: **Okay Nabu**, **Hey Jarvis**, **Hey Mycroft** en **Alexa**. Meerdere kunnen tegelijk actief zijn, elk met een andere Assist-pipeline. Zo kan het ene activeringswoord in een andere taal antwoorden of een andere gespreksagent gebruiken dan het andere. Laat je een activeringswoord op de standaardinstelling staan, dan gebruikt het de pipeline die Home Assistant op dat moment als voorkeursinstelling behandelt. Wordt een toegewezen pipeline later verwijderd, dan valt dat activeringswoord ook terug op de voorkeurspipeline.
+Het paneel wordt geleverd met **Okay Nabu**, **Hey Jarvis**, **Hey Mycroft** en **Alexa**. Je kunt er meerdere tegelijk gebruiken of [eigen activeringswoorden](/nl/manage/custom-wake-words/) toevoegen en [afstellen](/nl/manage/custom-wake-words/#testing-and-tuning). Een activeringswoord gebruikt de voorkeurspipeline van Home Assistant, tenzij je een andere kiest.
 
-Je kunt actieve activeringswoorden ook vanuit Home Assistant wijzigen: de instellingen van de Assist-entiteit, onder **Instellingen > Spraakassistenten** of op de apparaatpagina, tonen dezelfde lijst en schrijven wijzigingen terug naar het paneel. Welke pipeline elk woord gebruikt, stel je op de pagina Configureren van het paneel in.
+- **Panel Assistant 1.1 met versie 1.1 van de paneel-app:** panelen met een microfoon delen één lijst met activeringswoorden en pipelines. De lijst begint met de woorden die deze panelen al gebruiken. Daardoor kan een paneel naar een nieuw woord gaan luisteren. Zodra de lijst bestaat, kun je de activeringswoorden niet meer wijzigen via de instellingen van de Assist-entiteit.
+- **Paneel-app 1.0:** elk paneel behoudt zijn eigen activeringswoorden en pipelines op de pagina Configureren.
+- **Panel Assistant 1.0:** je kunt de activeringswoorden ook wijzigen onder **Instellingen > Spraakassistenten**, maar hun pipelines niet.
 
-De detectie van activeringswoorden draait op het paneel zelf, niet in de cloud of op je Home Assistant-server. Het paneel stuurt pas audio naar Home Assistant zodra het een activeringswoord hoort, en alleen zolang spraak-naar-tekst je opdracht nog ontvangt; het stopt zodra Home Assistant meldt dat de opdracht is afgelopen. Zolang **Opnamen vóór activering bewaren** aanstaat, stuurt het paneel ook de 3 seconden geluid vóór elke activering die een gesprek start. Zo kun je horen waarop het paneel reageerde. Zie [Opnamen vóór activering](#opnamen-vóór-activering).
+Het paneel detecteert activeringswoorden zelf. Zolang de spraakassistent op een activeringswoord wacht, stuurt het paneel geen audio naar Home Assistant.
 
-Wil je een activeringswoord dat niet in de lijst staat? Zie [Eigen activeringswoorden](/nl/manage/custom-wake-words/).
+Na activering stuurt het paneel audio totdat je opdracht is afgelopen. Als [**Opnamen vóór activering bewaren**](#wake-clips) aanstaat, stuurt het ook de 3 seconden geluid vóór de activering.
 
-## Wat het paneel toont
+Voor vervolgvragen, gesprekken die een automatisering start en de Assist-knop van het dashboard is geen activeringswoord nodig. Ook dashboardopnamen en kamergeluid van de camera kunnen de microfoon gebruiken.
 
-Een kort geluid en een rimpeling markeren het moment waarop het paneel een activeringswoord hoort. Terwijl het luistert, nadenkt of antwoordt, krijgen de schermranden een zachte, langzaam pulserende tint. De kleur geeft aan welke pipeline antwoordt: Panel Assistant kent elke pipeline een kleur toe zodra een paneel die voor het eerst gebruikt en bewaart die koppeling, zodat dezelfde pipeline op elk paneel in huis hetzelfde oogt. Je hoeft hier niets in te stellen.
+<a id="during-a-conversation"></a>
 
-Stelt de gespreksagent van de pipeline een vervolgvraag, dan begint het paneel vanzelf weer te luisteren, zonder dat je het activeringswoord hoeft te herhalen.
+## Tijdens een gesprek
 
-In Panel Assistant 1.1 kan het paneel bij een gestreamd antwoord van Home Assistant al beginnen te spreken zodra de eerste audio binnenkomt. Stelt de gespreksagent een vervolgvraag, dan luistert het paneel opnieuw zodra het antwoord is uitgesproken.
+Het paneel laat een kort geluid horen en toont een rimpeling als het een activeringswoord hoort. De schermranden pulseren in een kleur die aangeeft welke pipeline actief is. Stelt de gespreksagent een vervolgvraag, dan luistert het paneel opnieuw zonder dat je het activeringswoord hoeft te herhalen.
+
+In Panel Assistant 1.1 worden mediaspelers die iets afspelen in de ruimte van het paneel zachter gezet of gedempt. Daarna wordt het oorspronkelijke volume hersteld. Wil je dit uitschakelen, open dan de stap **Spraak** in de paneelopties in Home Assistant. Zet **Andere mediaspelers in deze ruimte zachter zetten terwijl het paneel luistert** uit.
+
+Als twee apparaten binnen twee seconden hetzelfde activeringswoord melden, negeert Assist de tweede melding, ook als de apparaten in verschillende ruimtes staan. Geef de apparaten verschillende activeringswoorden om te kiezen welk apparaat antwoordt. Delen ze de lijst van **Alle panelen**, zet dan **Spraakassistent** uit op het paneel dat niet moet antwoorden.
+
+<a id="announcements-and-starting-a-conversation"></a>
 
 ## Aankondigingen en een gesprek starten
 
-Als de spraakassistent aan staat, spreekt `assist_satellite.announce` vanuit elke automatisering of elk script een bericht op het paneel uit, eventueel voorafgegaan door een kort geluid. `assist_satellite.start_conversation` spreekt een openingsbericht uit en luistert vervolgens naar het antwoord; Home Assistant staat dit alleen toe met een gespreksagent die zelf een gesprek kan beginnen, wat de ingebouwde Home Assistant-agent niet kan. Beide diensten vereisen een ingeschakelde spraakassistent. Op een paneel zonder microfoon of met uitgeschakelde spraakassistent kun je via de mediaspeler van het paneel elke tekst-naar-spraakstem gebruiken. Zie [Tekst-naar-spraak](/nl/manage/text-to-speech/#een-tekst-naar-spraakstem-gebruiken).
+Voor deze acties moet **Spraakassistent** aanstaan:
 
-## Andere mediaspelers in de ruimte
+- **`assist_satellite.announce`** spreekt een bericht uit, eventueel voorafgegaan door een kort geluid.
+- **`assist_satellite.start_conversation`** spreekt een openingsbericht uit en luistert vervolgens naar het antwoord. De gespreksagent moet dit ondersteunen. De ingebouwde gespreksagent van Home Assistant ondersteunt dit niet.
 
-In Panel Assistant 1.1 bevatten de paneelopties in Home Assistant de stap **Spraak**. Daar staat **Andere mediaspelers in deze ruimte zachter zetten terwijl het paneel luistert** standaard aan. Tijdens het gesprek worden spelende mediaspelers in de ruimte van het paneel zachter gezet of gedempt, ongeacht hun integratie. Daarna wordt hun vorige toestand hersteld. Alleen het paneel dat na de detectie van het activeringswoord is gekozen, zet de mediaspelers in de ruimte zachter.
-
-## Meerdere assistenten in één kamer
-
-Als twee apparaten binnen twee seconden hetzelfde activeringswoord melden aan Assist op dezelfde Home Assistant-installatie, negeert Assist de tweede melding. Dat geldt ook als de apparaten aan verschillende ruimtes zijn toegewezen. Geef de apparaten verschillende activeringswoorden om met je stem te kiezen welk apparaat antwoordt.
+Gebruik zonder microfoon of spraakassistent [tekst-naar-spraak](/nl/manage/text-to-speech/#use-a-text-to-speech-voice).
 
 <a id="the-dashboards-own-assist-button"></a>
 
 ## De eigen Assist-knop van het dashboard
 
-Vanaf versie 1.1 van de paneel-app kun je met de eigen Assist-knop van Home Assistant de spraakassistent van het paneel starten. Dat kan via HTTP of HTTPS als **Spraakassistent** aanstaat en de microfoon bruikbaar is. Als het paneel geen native Assist aanbiedt, opent Home Assistant zijn eigen Assist-dialoogvenster.
+Vanaf versie 1.1 van de paneel-app kun je met de eigen Assist-knop van Home Assistant de spraakassistent van het paneel starten via HTTP of HTTPS. **Spraakassistent** moet aanstaan en de microfoon moet bruikbaar zijn. Anders opent Home Assistant zijn eigen Assist-dialoogvenster. Als de microfoon gedempt is, meldt het paneel dat het niet kan luisteren.
 
-Voor opnamen in de browser moet Home Assistant via HTTPS worden geladen. Alleen pagina's met dezelfde oorsprong (origin) als Home Assistant kunnen de microfoon gebruiken. Sites met een andere oorsprong kunnen geen opnamen maken, zelfs als ze in het dashboard zijn ingesloten. Zolang een pagina opneemt, wordt de detectie van het activeringswoord gepauzeerd. Na afloop van de opname wordt de detectie hervat.
+Vanaf versie 1.1 van de paneel-app kan een dashboardpagina opnamen maken als Home Assistant via HTTPS is geladen. Zolang een pagina opneemt, wordt de detectie van het activeringswoord gepauzeerd. Wil je dashboardopnamen uitschakelen, zet dan **Dashboardmicrofoon** uit onder Configureren → Dashboard.
 
-Wil je opnemen in de browser uitschakelen, zet dan **Dashboardmicrofoon** uit onder Configureren → Dashboard. Deze instelling geldt alleen voor opnamen in de browser.
+<a id="settings"></a>
 
 ## Instellingen
 
-De kaart Spraak heeft naast de woordenlijst enkele afstelopties:
+Klap de geavanceerde instellingen van de kaart **Spraak** uit om deze opties te zien:
 
-- **Activeringsgevoeligheid:** Laag, Normaal of Hoog. Hoog verlaagt de drempel van het model, zodat het paneel gemakkelijker ontwaakt maar ook vaker onterecht reageert; Laag vereist een duidelijkere overeenkomst.
-- **Microfoonversterking (dB):** versterkt alleen de audio die voor transcriptie naar Home Assistant wordt gestuurd, nooit de audio die de activeringswoorddetectie zelf analyseert. Verhoog dit als het activeringswoord betrouwbaar werkt maar opdrachten van de andere kant van de kamer worden gemist of verkeerd verstaan.
-- **Audiobron:** de Android-audiobron voor het opnemen met de microfoon. Laat deze op de standaardinstelling (`voice_recognition`) staan, tenzij je ander advies hebt gekregen.
+- **Activeringsgevoeligheid:** Laag, Normaal of Hoog. Bij Hoog reageert het paneel gemakkelijker op een activeringswoord, maar ook vaker ten onrechte.
+- **Microfoonversterking (dB):** verhoog deze als het paneel wel reageert op het activeringswoord maar opdrachten van de andere kant van de kamer verkeerd verstaat.
+- **Audiobron:** laat deze op `voice_recognition` staan, tenzij je ander advies hebt gekregen.
 
-Panel Assistant 1.1 en versie 1.1 van de paneel-app voegen deze instellingen toe aan de kaart **Spraak**:
+Panel Assistant 1.1 en versie 1.1 van de paneel-app voegen deze instellingen toe aan de kaart Spraak:
 
-- Met **Microfoon dempen** stopt het paneel met luisteren naar het activeringswoord en opdrachten voor Assist. Het dempt ook kamergeluid van de camera en de microfoon voor dashboardpagina’s. Een oproep op het dashboard, bijvoorbeeld via een intercomkaart, blijft verbonden maar stuurt alleen stilte. Android kan daarom blijven aangeven dat de microfoon in gebruik is. Bij het paneelapparaat in Home Assistant staat ook een schakelaar waarmee een automatisering het paneel kan dempen. Heeft het paneel een eigen Android-instelling voor microfoondemping, dan werkt die onafhankelijk.
-- **Sensor voor omgevingsgeluid** (standaard uit) geeft het geluidsniveau van de ruimte door aan Home Assistant via de sensor **Omgevingsgeluidsniveau**. De waarde is het aantal decibels boven het eigen rustniveau van het paneel. Alleen de meetwaarde verlaat het paneel. Er wordt geen geluid opgenomen of verstuurd. Zet je de sensor aan terwijl de spraakassistent uitstaat, dan gebruikt het paneel de microfoon uitsluitend voor deze meting.
-- **Adaptief spraakvolume** (standaard uit) gebruikt de meting van het omgevingsgeluid om antwoorden en aankondigingen in een stille ruimte zachter uit te spreken. In een rumoerige ruimte loopt het volume op tot het ingestelde paneelvolume. Hiervoor moet de sensor voor omgevingsgeluid aanstaan. Muziek en andere media blijven op het paneelvolume. Met **Adaptief volume in een stille ruimte (%)** bepaal je hoe zacht de spraak klinkt. De standaard is 40% van het paneelvolume.
+- **Microfoon dempen:** stopt al het luisteren op het paneel, zowel voor het activeringswoord en Assist als voor kamergeluid van de camera en dashboardpagina’s. Deze optie is ook beschikbaar als schakelaar op de apparaatpagina van het paneel in Home Assistant.
+- **Sensor voor omgevingsgeluid** (standaard uit): geeft via de sensor Omgevingsgeluidsniveau het aantal decibels boven het eigen rustniveau van het paneel door. Er wordt geen geluid opgenomen of verstuurd. De sensor gebruikt de microfoon ook als de spraakassistent uitstaat.
+- **Adaptief spraakvolume** (standaard uit): spreekt antwoorden en aankondigingen in een stille ruimte zachter uit. Hiervoor moet de sensor voor omgevingsgeluid aanstaan. Met **Adaptief volume in een stille ruimte (%)** bepaal je hoe zacht de spraak klinkt. De standaard is 40% van het paneelvolume.
+
+<a id="wake-clips"></a>
 
 ## Opnamen vóór activering
 
-**Opnamen vóór activering bewaren** legt de 3 seconden geluid vóór elke activering die een gesprek start vast en stuurt die opname naar Home Assistant. Zo kun je horen waarop het paneel reageerde, bijvoorbeeld bij een onterechte activering of tijdens het [trainen van een activeringswoord](/nl/manage/custom-wake-words/#testen-en-afstellen). Dit vereist Panel Assistant 1.1 en versie 1.1 van de paneel-app en is alleen beschikbaar zolang het paneel met Panel Assistant verbonden is.
+Met **Opnamen vóór activering bewaren** kun je horen waarop het paneel reageerde. Het paneel stuurt de 3 seconden geluid vóór elke activering die een gesprek start naar Home Assistant.
 
-Op de kaart **Spraak** kies je wanneer het verzamelen stopt: na 1 uur, 1 dag of 7 dagen. Op het gekozen eindtijdstip stopt het automatisch. Home Assistant wist elke opname 30 dagen nadat die is gemaakt en neemt de opnamen niet op in Home Assistant-back-ups. Op de pagina **Configureren** van het paneel in Panel Assistant kun je afzonderlijke opnamen beluisteren of wissen of alle opnamen tegelijk downloaden of wissen. Elke opname toont het activeringswoord, de score en of er een opdracht volgde. Alleen de eigenaar van het paneel kan het verzamelen van opnamen inschakelen. Panel Assistant, profielen en geïmporteerde instellingen kunnen het niet inschakelen.
+Hiervoor heb je Panel Assistant 1.1 en versie 1.1 van de paneel-app nodig. De optie verschijnt alleen zolang het paneel met Panel Assistant verbonden is.
+
+1. Klap op het paneel zelf of op de pagina Configureren van het paneel in Panel Assistant de geavanceerde instellingen van de kaart **Spraak** uit.
+2. Kies of je 1 uur, 1 dag of 7 dagen lang opnamen wilt verzamelen. Daarna stopt het verzamelen vanzelf.
+3. Op de pagina Configureren in Panel Assistant kun je de opnamen afspelen, downloaden of wissen.
+
+Home Assistant wist elke opname ongeveer 30 dagen na ontvangst. De opnamen maken geen deel uit van Home Assistant-back-ups.
+
+<a id="troubleshooting"></a>
 
 ## Problemen oplossen
 
-**Het paneel reageert nooit.** Controleer of **Spraakassistent** aan staat en het uitgesproken woord onder **Activeringswoorden** is aangevinkt. Probeer **Activeringsgevoeligheid: Hoog** en spreek vanaf de plek waar je het paneel gewoonlijk gebruikt, niet vlak naast de microfoon.
+**Het paneel reageert nooit op het activeringswoord.** Controleer of **Spraakassistent** aanstaat en je activeringswoord is aangevinkt. Zet vervolgens [**Activeringsgevoeligheid**](#settings) op Hoog.
 
-**Het reageert maar begrijpt de opdracht niet.** Verhoog **Microfoonversterking (dB)** een beetje en probeer opnieuw; dit beïnvloedt alleen de voor transcriptie verstuurde audio en laat het paneel op zichzelf niet gemakkelijker ontwaken. Train je een eigen activeringswoord, dan registreert het paneellogboek ook bijna-treffers met hun score. Daarmee zie je het duidelijkst of een gemist woord dichtbij kwam of helemaal niet. Zie [Eigen activeringswoorden](/nl/manage/custom-wake-words/#testen-en-afstellen).
+**Het paneel reageert op het activeringswoord, maar begrijpt de opdracht niet of toont ‘Dat heb ik niet verstaan’.** Controleer of de pipeline van het activeringswoord zowel spraak-naar-tekst als tekst-naar-spraak heeft. Verhoog vervolgens [**Microfoonversterking (dB)**](#settings) een beetje.
 
-**De Assist-entiteit is niet beschikbaar of is uitgeschakeld.** Controleer of het paneel met Home Assistant verbonden is en of **Spraakassistent** aan staat. Als zowel de paneelapp als de integratie versie 1.0.0 of hoger hebben, kun je de spraakassistent op een verbonden, compatibel paneel mogelijk inschakelen door de Assist-entiteit in Home Assistant weer in te schakelen. Dit werkt als de integratie de entiteit had uitgeschakeld omdat de spraakassistent uit stond. Je kunt **Spraakassistent** ook inschakelen op de pagina **Configureren** van het paneel als de optie daar beschikbaar is.
+**De Assist-entiteit is niet beschikbaar of is uitgeschakeld.** Controleer of het paneel met Home Assistant verbonden is en of **Spraakassistent** aanstaat. Panel Assistant schakelt de entiteit uit als een verbonden, compatibel paneel meldt dat de spraakassistent uitstaat.

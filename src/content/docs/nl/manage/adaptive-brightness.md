@@ -1,46 +1,58 @@
 ---
 title: Adaptieve helderheid
-description: Laat het paneel het licht in zijn ruimte leren kennen en zelf de schermhelderheid instellen, zonder automatisering in Home Assistant.
-sourceCommit: 8fecd1a461bf69f6e831d11b1f9f01993c603b1f
+description: Laat het paneel het lichtpatroon in de ruimte leren kennen en zelf de schermhelderheid instellen, zonder automatisering in Home Assistant.
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-Adaptieve helderheid is een optionele regeling op het paneel die het normale patroon van het omgevingslicht leert kennen en het scherm aanpast zonder automatisering in Home Assistant. Deze staat standaard uit. De gebruikelijke helderheidsregeling, handmatig of via Home Assistant, is beschikbaar ongeacht of de adaptieve regeling aan of uit staat.
+Adaptieve helderheid leert het normale patroon van het omgevingslicht rond het paneel kennen en past de schermhelderheid daarop aan. Deze functie staat standaard uit.
 
-![Het tabblad Configureren van de webinterface van het paneel, met de kaart Weergave waarop de omgevingslichtbron, Automatische helderheid, Minimumniveau, Gevoeligheid en de grafiek voor het leren van het dagelijkse omgevingslicht worden getoond](/screenshots/ui-configure-dark.png)
+<a id="turn-it-on"></a>
 
-## Kies de lichtbron
+## Schakel adaptieve helderheid in
 
-Open **Configureren**, vervolgens **Weergave**, en kies **Omgevingslichtbron**:
+1. Selecteer **Bezoeken** op de apparaatpagina van het paneel in Home Assistant en open vervolgens **Configureren**.
+2. Zoek de kaart **Weergave**. Zie je daar geen **Omgevingslichtbron**, kies dan bovenaan de pagina **Geavanceerd**.
+3. Laat **Omgevingslichtbron** leeg om de eigen lichtsensor van het paneel te gebruiken. Ontbreekt die sensor, is hij ongeschikt of staat een andere sensor op een betere plek, kies dan de verlichtingssterkte-entiteit van een andere sensor uit Home Assistant.
+4. Schakel **Automatische helderheid** in.
 
-- Laat dit leeg om de eigen lichtsensor van het paneel te gebruiken, wanneer zowel het actieve hardwareprofiel als de live controle van de mogelijkheden van het paneel zo'n sensor beschikbaar stellen.
-- Selecteer één entiteit voor verlichtingssterkte in Home Assistant wanneer het paneel zelf geen geschikte sensor heeft, of wanneer een sensor elders in de ruimte het licht dat mensen daadwerkelijk zien beter weergeeft.
+Zonder werkende lichtbron is adaptieve helderheid niet beschikbaar. Voor het wijzigen van de schermhelderheid is geen roottoegang nodig, maar of het paneel de eigen lichtsensor kan uitlezen, kan per model verschillen.
 
-Een bron in Home Assistant wordt uitgelezen via één abonnement op die ene entiteit, in plaats van via de volledige stroom van toestanden. Als geen van beide bronnen beschikbaar is, laat de paneelapp de adaptieve regeling onbeschikbaar in plaats van een schatting te maken op basis van het tijdstip.
+![Het tabblad Configureren van de webinterface van het paneel, met de kaart Weergave waarop de omgevingslichtbron, Automatische helderheid, Minimumniveau, Gevoeligheid en de grafiek met het aangeleerde dagelijkse lichtpatroon worden getoond](/screenshots/ui-configure-dark.png)
 
-Wanneer een entiteit voor verlichtingssterkte in Home Assistant de bron is, kan het paneel zijn aangeleerde patroon een beginbasis geven met maximaal zeven dagen aan bestaande geschiedenis van die entiteit. Dit geeft de automatische helderheid een bruikbaar startpunt, zonder te hoeven wachten tot er voldoende nieuwe metingen zijn verzameld. Hiervoor moet de geschiedenis van de entiteit worden vastgelegd en moet de geschiedenisservice van Home Assistant beschikbaar zijn; als er geen bruikbare geschiedenis wordt teruggegeven, begint het leren gewoon met nieuwe metingen.
+Het paneel leert aan de hand van maximaal zeven dagen aan metingen hoeveel licht er op elk tijdstip van de dag normaal is. Bij een Home Assistant-entiteit kan het paneel starten met maximaal zeven dagen aan meetgegevens uit de geschiedenis van die entiteit.
 
-## Schakel de regeling in en stel deze af
+<a id="tune-it"></a>
 
-Schakel **Automatische helderheid** in op dezelfde kaart Weergave. De regeling bewaart maximaal zeven dagen aan geschiedenis van het omgevingslicht op het paneel en leert het normale patroon voor elk tijdstip van de dag. Een korte stijging boven dat patroon, bijvoorbeeld wanneer een lamp in de ruimte wordt aangezet, kan het voorgestelde niveau boven het basisniveau verhogen.
+## Stel de regeling af
 
-**Minimumniveau** bepaalt het laagste niveau dat de automatische regeling zal voorstellen en schaalt het aangeleerde bereik opnieuw tussen **Minimumniveau** en **Maximaal niveau**. Het is instelbaar van 4% tot 99%. De ondergrens van 4% komt overeen met het eigen minimum van de achtergrondverlichting (deze gaat nooit helemaal uit), dus een lagere waarde zou de bediening wel verplaatsen, maar niets aan het scherm veranderen. Dit beperkt de handmatige helderheid niet; die kan nog steeds lager worden ingesteld.
+Deze geavanceerde instellingen verschijnen zodra **Automatische helderheid** is ingeschakeld. Zie je ze niet, kies dan bovenaan de pagina **Geavanceerd**.
 
-**Maximaal niveau** begrenst de automatische helderheid, van 5% tot 100%, boven het geselecteerde minimum. Dit beperkt de handmatige helderheid niet.
+- **Minimumniveau** bepaalt het laagste niveau dat de automatische regeling kiest, van 4% tot 99%. Verhoog het als het scherm te donker wordt.
+- **Maximumniveau** begrenst de automatische helderheid. Kies een waarde van 5% tot 100% die hoger is dan het ingestelde minimum. Verlaag het als het scherm te helder wordt.
+- **Gevoeligheid** staat standaard op 50% en bepaalt hoe sterk het scherm reageert als het licht langdurig of plotseling afwijkt van het gebruikelijke niveau. Verlaag de gevoeligheid als de schermhelderheid plotseling verandert wanneer een lamp aangaat. Bij 0% volgt het scherm alleen het aangeleerde patroon.
 
-**Gevoeligheid** bepaalt hoeveel van een afwijking van het aangeleerde patroon op het scherm wordt toegepast, zodra de regeling heeft vastgesteld dat de afwijking echt is. Bij 0% negeert de regeling de afwijking en gebruikt deze alleen het aangeleerde patroon. Lagere waarden geven een stabielere reactie, en de standaardwaarde van 50% laat evenveel ruimte om in beide richtingen bij te stellen. Dit is geen regeling die het licht direct volgt: op een korte toename van het licht wordt pas gereageerd als deze lang genoeg heeft aangehouden of sterk genoeg is gestegen om mee te tellen. Tijdens de eerste opwarmfase volgt het scherm het afgevlakte gemeten licht, ongeacht Gevoeligheid; de instelling wordt van kracht terwijl het model verder leert.
+Geen van beide niveaus beperkt de handmatige helderheid. Tijdens de eerste opwarmfase volgt het scherm het gemeten licht, ongeacht de instelling **Gevoeligheid**.
 
-De grafiek over zeven dagen toont een voorbeeld van het waargenomen bereik, het aangeleerde basisniveau en het voorgestelde niveau, voordat of terwijl de regeling actief is. Niet-opgeslagen wijzigingen in Minimumniveau, Maximaal niveau en Gevoeligheid worden in het voorbeeld weergegeven zonder de opgeslagen geschiedenis te herschrijven.
+De grafiek over zeven dagen toont het waargenomen bereik, het aangeleerde basisniveau en het voorgestelde niveau.
 
-De geschiedenis hoort bij de geselecteerde bron en bij een globale context van ruimte en tijd die is afgeleid van de locatie en tijdzone in Home Assistant. Een wezenlijke wijziging van locatie, tijdzone of bron begint een afzonderlijke geschiedenis, in plaats van stilzwijgend toe te passen wat in een andere context is aangeleerd.
+<a id="change-brightness-by-hand"></a>
 
-## Handmatige wijzigingen en herstel
+## Wijzig de helderheid handmatig
 
-Een handmatige wijziging van de helderheid legt voor vier uur een tijdelijke voorkeur vast, zodat de regeling niet meteen ingaat tegen degene die de helderheid heeft gewijzigd. Automatische wijzigingen beginnen met 20% invloed en krijgen gedurende een geleidelijke overgang van vier uur de volledige controle terug. Selecteer **Volledig automatisch hervatten** om de voorkeur direct te beëindigen in plaats van op de overgang te wachten.
+Na een handmatige wijziging heeft de automatische regeling eerst weinig invloed. Na vier uur heeft de regeling geleidelijk de volledige controle terug. Selecteer **Volledig automatisch hervatten** in **Configureren** om de automatische regeling meteen volledig te herstellen.
 
-Selecteer **Geleerde geschiedenis resetten** nadat je het paneel hebt verplaatst of de lichtbron hebt gewijzigd, of wanneer de afgelopen week niet langer representatief is voor de ruimte. Na bevestiging verwijdert dit de zeven dagen aan geschiedenis van het omgevingslicht voor de huidige bron en context en begint het leren opnieuw. Dit verandert de geselecteerde bron of de instelling Automatische helderheid niet.
+<a id="start-learning-again"></a>
 
-Adaptieve helderheid gebruikt de normale instelling voor schermhelderheid van Android en heeft geen roottoegang nodig. Het uitlezen van de lichtsensor van een bepaald paneel kan nog steeds afhangen van de manier waarop die sensor op die hardware wordt benaderd; het actieve profiel en de live controle van de mogelijkheden bepalen dit.
+## Laat het paneel opnieuw leren
+
+Selecteer **Geleerde geschiedenis resetten** naast **Volledig automatisch hervatten** nadat je het paneel hebt verplaatst. Doe hetzelfde als de afgelopen week niet meer representatief is voor de ruimte.
+
+Na je bevestiging verwijdert het paneel de zeven dagen aan lichtmetingen voor de huidige lichtbron, locatie en tijdzone. De lichtbron en de instelling **Automatische helderheid** blijven ongewijzigd.
+
+Als je de lichtbron wijzigt, begint het paneel een afzonderlijke geschiedenis. Dat gebeurt ook bij een wezenlijke wijziging van de locatie of tijdzone in Home Assistant.
+
+<a id="use-it-from-home-assistant"></a>
 
 ## Bediening via Home Assistant
 
-Waar het paneel deze beschikbaar stelt, schakelt `switch.<panel>_auto_brightness` dezelfde regeling in en uit. De schermhelderheid blijft op `light.<panel>_screen`, zodat een helderheidswijziging vanuit Home Assistant dezelfde tijdelijke voorkeur vastlegt als een wijziging op het paneel. Gebruik **Volledig automatisch hervatten** op de pagina Configureren om direct terug te keren naar het aangeleerde niveau.
+Als je paneel `switch.<panel>_auto_brightness` beschikbaar stelt, schakel je daarmee adaptieve helderheid in en uit. Een wijziging van `light.<panel>_screen` telt als een handmatige wijziging.

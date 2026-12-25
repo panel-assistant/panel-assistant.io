@@ -1,46 +1,58 @@
 ---
 title: Luminosité adaptative
-description: Laissez le panneau apprendre la luminosité de sa pièce et régler lui-même la luminosité de son écran, sans automatisation Home Assistant.
-sourceCommit: 8fecd1a461bf69f6e831d11b1f9f01993c603b1f
+description: Laissez le panneau apprendre les conditions d’éclairage de la pièce et régler lui-même la luminosité de son écran, sans automatisation dans Home Assistant.
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-La luminosité adaptative est un régulateur facultatif intégré au panneau qui apprend le profil normal de luminosité ambiante autour de lui et ajuste l'écran sans automatisation Home Assistant. Elle est désactivée par défaut, et le réglage habituel de la luminosité, manuel ou via Home Assistant, reste disponible qu'elle soit activée ou désactivée.
+La luminosité adaptative apprend à reconnaître les conditions d'éclairage habituelles autour du panneau et ajuste la luminosité de l'écran en conséquence. Elle est désactivée par défaut.
+
+<a id="turn-it-on"></a>
+
+## Activer la luminosité adaptative
+
+1. Sélectionnez **Visiter** sur la page du panneau dans Home Assistant, puis ouvrez **Configurer**.
+2. Repérez la carte **Affichage**. Si **Source de lumière ambiante** n'y figure pas, choisissez **Avancé** en haut de la page.
+3. Laissez **Source de lumière ambiante** vide pour utiliser le capteur de luminosité du panneau. Si ce capteur est absent ou inadapté, ou si un autre est mieux placé, sélectionnez l'entité d'éclairement d'un autre capteur dans Home Assistant.
+4. Activez **Luminosité auto**.
+
+Sans source de lumière fonctionnelle, la luminosité adaptative est indisponible. Le réglage de la luminosité de l'écran ne nécessite pas d'accès root, mais la lecture du capteur de luminosité du panneau peut dépendre du modèle.
 
 ![L'onglet Configurer de l'interface web du panneau, avec la carte Affichage présentant la Source de lumière ambiante, la Luminosité auto, le Niveau minimal, la Sensibilité et le graphique d'apprentissage quotidien de la lumière ambiante](/screenshots/ui-configure-dark.png)
 
-## Choisir la source de lumière
+Le panneau apprend la luminosité habituelle à chaque moment de la journée à partir de sept jours de mesures au maximum. Avec une entité Home Assistant, il peut commencer l'apprentissage en utilisant jusqu'à sept jours d'historique de cette entité.
 
-Ouvrez **Configurer**, puis **Affichage**, et choisissez **Source de lumière ambiante** :
+<a id="tune-it"></a>
 
-- Laissez ce champ vide pour utiliser le capteur de luminosité propre au panneau, lorsque le profil matériel actif et la vérification en temps réel des capacités du panneau l'exposent tous les deux.
-- Sélectionnez une seule entité d'éclairement Home Assistant lorsque le panneau ne possède pas lui-même de capteur adapté, ou lorsqu'un capteur situé ailleurs dans la pièce représente mieux la lumière que les personnes voient réellement.
+## Ajuster les réglages
 
-Une source Home Assistant est lue au moyen d'un abonnement unique à cette seule entité plutôt qu'au flux complet des états. Si aucune des deux sources n'est disponible, l'application du panneau laisse la régulation adaptative indisponible plutôt que de faire une estimation à partir de l'heure de la journée.
+Ces réglages avancés apparaissent une fois **Luminosité auto** activée. S'ils n'apparaissent pas, choisissez **Avancé** en haut de la page.
 
-Lorsqu'une entité d'éclairement Home Assistant sert de source, le panneau peut initialiser son profil appris avec jusqu'à sept jours de l'historique existant de cette entité. Cela donne à la luminosité automatique un point de départ utile au lieu d'attendre que de nouvelles mesures s'accumulent. Il faut pour cela que les états de l'entité soient enregistrés dans l'historique et que le service d'historique de Home Assistant soit disponible ; si aucun historique exploitable n'est renvoyé, l'apprentissage commence simplement à partir des nouvelles mesures.
+- **Niveau minimal** définit le niveau le plus bas que la régulation automatique choisira, de 4 % à 99 %. Augmentez-le si l'écran devient trop sombre.
+- **Niveau maximal** plafonne la luminosité automatique, de 5 % à 100 %, au-dessus du minimum sélectionné. Abaissez-le si l'écran devient trop lumineux.
+- **Sensibilité**, réglée à 50 % par défaut, détermine dans quelle mesure l'écran réagit à un écart durable ou brusque par rapport à la luminosité habituelle. Réduisez-la si la luminosité de l'écran change brusquement à l'allumage d'une lampe. À 0 %, l'écran suit uniquement le profil appris.
 
-## L'activer et l'ajuster
+Aucun de ces deux niveaux ne limite la luminosité manuelle. Pendant la phase initiale de stabilisation, l'écran suit la lumière mesurée quelle que soit la **Sensibilité**.
 
-Activez **Luminosité auto** dans la même carte Affichage. Le régulateur conserve jusqu'à sept jours d'historique de luminosité ambiante sur le panneau et apprend le profil normal pour chaque moment de la journée. Une brève hausse au-dessus de ce profil, comme l'allumage d'une lampe dans la pièce, peut faire monter le niveau proposé au-dessus du niveau de référence.
+Le graphique sur sept jours montre la plage observée, le niveau de référence appris et le niveau proposé.
 
-**Niveau minimal** définit le niveau le plus bas que la régulation automatique proposera et redimensionne la plage apprise entre **Niveau minimal** et **Niveau maximal**. Il va de 4 % à 99 %. Le seuil de 4 % correspond au minimum propre au rétroéclairage (il ne s'éteint jamais), donc toute valeur inférieure déplacerait la commande sans modifier l'écran. Ce réglage ne limite pas la luminosité manuelle, qui peut toujours être réglée plus bas.
+<a id="change-brightness-by-hand"></a>
 
-**Niveau maximal** plafonne la luminosité automatique, de 5 % à 100 %, au-dessus du minimum sélectionné. Ce réglage ne limite pas la luminosité manuelle.
+## Régler la luminosité manuellement
 
-**Sensibilité** détermine la part de l'écart par rapport au profil appris qui est appliquée à l'écran, une fois que le régulateur a jugé cet écart réel. À 0 %, il ignore l'écart et utilise uniquement le profil appris. Des valeurs plus faibles donnent une réponse plus stable, et la valeur par défaut de 50 % laisse autant de marge de réglage dans les deux sens. Il ne s'agit pas d'une commande suivant directement la lumière : une brève augmentation de luminosité n'est prise en compte qu'une fois qu'elle a duré assez longtemps ou qu'elle a augmenté assez brusquement pour être significative. Pendant la phase initiale de stabilisation, l'écran suit la lumière mesurée lissée quelle que soit la Sensibilité ; le réglage prend effet tandis que le modèle continue d'apprendre.
+Après un réglage manuel, la régulation automatique a d'abord peu d'effet, puis reprend progressivement le contrôle en quatre heures. Sélectionnez **Reprendre le mode entièrement automatique** dans **Configurer** pour rétablir immédiatement la régulation automatique complète.
 
-Le graphique sur sept jours donne un aperçu de la plage observée, du niveau de référence appris et du niveau proposé, avant l'activation du régulateur ou pendant qu'il est actif. Les modifications non enregistrées de Niveau minimal, Niveau maximal et Sensibilité apparaissent dans l'aperçu sans réécrire l'historique stocké.
+<a id="start-learning-again"></a>
 
-L'historique est associé à la source sélectionnée et à un contexte approximatif de pièce et de temps, issu de la localisation et du fuseau horaire de Home Assistant. Un changement significatif de localisation, de fuseau horaire ou de source démarre un historique distinct, plutôt que d'appliquer discrètement ce qui a été appris dans un autre contexte.
+## Relancer l'apprentissage
 
-## Modifications manuelles et reprise
+Après avoir déplacé le panneau, sélectionnez **Réinitialiser l'historique d'apprentissage**, à côté de **Reprendre le mode entièrement automatique**. Faites de même lorsque la semaine écoulée ne reflète plus les conditions de luminosité de la pièce.
 
-Une modification manuelle de la luminosité enregistre une préférence temporaire pour quatre heures, afin que le régulateur ne s'oppose pas immédiatement à la personne qui l'a modifiée. Les modifications automatiques commencent avec une influence de 20 % et reprennent pleinement le contrôle au fil d'une transition progressive de quatre heures. Sélectionnez **Reprendre le mode auto** pour mettre fin immédiatement à la préférence au lieu d'attendre la fin de la transition.
+Après confirmation, cette action supprime les sept jours d'historique de luminosité pour la source de lumière, la localisation et le fuseau horaire actuels. La source de lumière et le réglage **Luminosité auto** restent inchangés.
 
-Sélectionnez **Réinitialiser l’historique appris** après avoir déplacé le panneau, changé sa source de lumière, ou lorsque la semaine écoulée ne représente plus la pièce. Après confirmation, cette action supprime les sept jours d'historique de luminosité ambiante pour la source et le contexte actuels, puis relance l'apprentissage. Elle ne modifie ni la source sélectionnée ni le réglage Luminosité auto.
+Un changement de source de lumière démarre un historique distinct. Il en va de même pour un changement important de localisation ou de fuseau horaire dans Home Assistant.
 
-La luminosité adaptative utilise le réglage normal de luminosité de l'écran d'Android et ne nécessite pas d'accès root. La lecture du capteur de luminosité d'un panneau donné peut toutefois dépendre de la manière dont ce capteur est accessible sur ce matériel ; le profil actif et la vérification en temps réel des capacités le déterminent.
+<a id="use-it-from-home-assistant"></a>
 
-## Commande via Home Assistant
+## Utiliser la luminosité adaptative depuis Home Assistant
 
-Lorsque le panneau l'expose, `switch.<panel>_auto_brightness` active et désactive le même régulateur. La luminosité de l'écran reste pilotée par `light.<panel>_screen`, de sorte qu'une modification de luminosité depuis Home Assistant crée la même préférence temporaire qu'une modification sur le panneau. Utilisez **Reprendre le mode auto** sur la page Configurer pour revenir directement au niveau appris.
+Si votre panneau en dispose, `switch.<panel>_auto_brightness` permet d'activer et de désactiver la luminosité adaptative. Toute modification de `light.<panel>_screen` est considérée comme un réglage manuel.

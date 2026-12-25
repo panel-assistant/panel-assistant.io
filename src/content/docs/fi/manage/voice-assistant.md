@@ -1,103 +1,111 @@
 ---
 title: Puheavustaja
-description: Käytä paneelin mikrofonia Home Assistantin Assistin puheavustajana. Herätesanat, puheputket, kuulutukset ja vianmääritys.
+description: Ota paneelin puheavustaja käyttöön Home Assistantin Assistia varten, valitse herätesanat ja puheputket sekä ratkaise yleisiä ongelmia.
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-Mikrofonilla varustettu paneeli voi toimia Home Assistantin [Assistin](https://www.home-assistant.io/voice_control/) puheavustajana. Se kuuntelee herätesanaa, välittää komentosi Home Assistantiin ja lukee vastauksen paneelin kaiuttimesta. Erillistä laitetta ei tarvitse lisätä. Puheavustaja on paneelin nykyisen Home Assistant -laitteen `assist_satellite.<panel>`-entiteetti, ja ääni kulkee paneelin nykyisen yhteyden kautta.
-
-:::note
-**Puhe**-kortti näkyy, jos laiteprofiili ilmoittaa paneelissa olevan mikrofonin. Kortti näkyy myös, jos Android ilmoittaa sisäisestä mikrofonista eikä profiili määritä sitä. Varmistamattoman mikrofonin on läpäistävä paneelin tallennustesti ennen kuuntelun aloittamista. Jos profiilissa on erikseen määritetty, ettei mikrofonia ole, korttia ei näytetä.
-:::
+Mikrofonilla varustettu paneeli voi vastaanottaa Home Assistantin [Assistille](https://www.home-assistant.io/voice_control/) annettuja puhekomentoja ja lukea vastaukset ääneen.
 
 <a id="turn-it-on"></a>
 
 ## Ota puheavustaja käyttöön
 
-Puheavustaja on oletuksena käytössä uudessa asennuksessa, jos paneelin laiteprofiili ilmoittaa mikrofonista. Tallennetut asetukset säilyvät. Muissa paneeleissa, joissa **Puhe**-kortti näkyy, ota **Puheavustaja** käyttöön kortista. Poista asetus käytöstä, jos haluat, että paneeli lakkaa kuuntelemasta herätesanaa.
+Tarvitset Assist-putken, jossa on sekä puheentunnistus että puhesynteesi. Home Assistant kutsuu putkea avustajaksi, ja sen sinulle luomasta avustajasta saattavat puuttua molemmat. Lisää ne [Home Assistantin Assist-ohjeiden](https://www.home-assistant.io/voice_control/) mukaan.
 
-1. Valitse paneelin laitesivulla Home Assistantissa **Vieraile** ja avaa sitten **Määritä** (oletusportilla esimerkiksi osoitteesta `http://<panel>:8888/`).
-2. Ota **Puheavustaja** käyttöön **Puhe**-kortissa.
-3. Merkitse kohdassa **Herätesanat** sanat, joita paneelin tulee kuunnella.
-4. Valitse kohdassa **Herätesanojen putket**, mitä Assist-putkea kukin merkitty herätesana käyttää.
+1. Valitse paneelin laitesivulla Home Assistantissa **Vieraile** ja avaa sitten **Määritä**.
+2. Ota **Puheavustaja** käyttöön **Puhe**-kortissa. Se voi olla jo käytössä uuden asennuksen jälkeen.
+3. Valitse herätesanat:
+   - **Jos Puhe-kortissa näkyy Muuta kohdassa Kaikki paneelit**, avaa Panel Assistantin sivupalkista **Kaikki paneelit → Asetukset**. Merkitse herätesanat **Puheavustaja**-kortissa.
+   - **Muussa tapauksessa** merkitse ne paneelin **Puhe**-kortin kohdassa **Herätesanat**.
+4. Jos haluat määrittää herätesanalle oman putken esimerkiksi toista kieltä varten, avaa kyseisen kortin lisäasetukset. Valitse paneelin **Puhe**-kortissa **Herätesanojen putket**.
 
-Kun puheavustaja on pois käytöstä, se vapauttaa omat mikrofonivarauksensa. Kun yhdistetty ja yhteensopiva paneeli ilmoittaa, että puheavustaja on pois käytöstä, Panel Assistant -integraatio poistaa paneelin Assist-entiteetin käytöstä Home Assistantissa. Jokin muu käytössä oleva toiminto, kuten kameran huoneääni, voi yhä käyttää mikrofonia.
+Jos **Puheavustaja**-kytkintä ei näy, paneeli ei ilmoita mikrofonista. Paneelin [laitteistosivulla](/fi/hardware/) voi olla tietoja sen mikrofonista ja kaiuttimesta.
+
+Poista **Puheavustaja** käytöstä, jos haluat, että paneeli lakkaa kuuntelemasta herätesanaa. Jokin muu toiminto, kuten kameran huoneääni, voi yhä käyttää mikrofonia.
+
+Voit lopettaa kaiken kuuntelun ottamalla käyttöön [**Mikrofonin mykistys**](#settings) -asetuksen (Panel Assistant 1.1 ja paneelisovellus 1.1). Jos käytössä on paneelisovellus 1.0, poista **Määritä**-sivulla käytöstä **Puheavustaja** ja myös **Kamera**, jos se näkyy.
 
 <a id="wake-words-and-pipelines"></a>
 
 ## Herätesanat ja puheputket
 
-Paneelissa on valmiiksi neljä herätesanaa: **Okay Nabu**, **Hey Jarvis**, **Hey Mycroft** ja **Alexa**. Useita herätesanoja voi käyttää samanaikaisesti, ja ne voi liittää eri Assist-putkiin. Paneeli voi siten vastata eri kielellä tai käyttää eri keskusteluagenttia sen mukaan, minkä sanan sanot. Oletusvalinta käyttää Home Assistantin kulloinkin ensisijaista putkea. Jos valitsemasi putki poistetaan myöhemmin, herätesana palaa käyttämään ensisijaista putkea.
+Paneelissa on valmiiksi neljä herätesanaa: **Okay Nabu**, **Hey Jarvis**, **Hey Mycroft** ja **Alexa**. Voit käyttää useita herätesanoja samanaikaisesti tai lisätä ja [hienosäätää](/fi/manage/custom-wake-words/#testing-and-tuning) [omia herätesanoja](/fi/manage/custom-wake-words/). Herätesana käyttää Home Assistantin ensisijaista putkea, ellet valitse toista.
 
-Voit vaihtaa käytössä olevia herätesanoja myös Home Assistantissa. Assist-entiteetin omat asetukset kohdassa **Asetukset → Ääniavustajat** tai paneelin laitesivulla näyttävät saman luettelon ja tallentavat muutokset paneeliin. Valitse kunkin herätesanan käyttämä putki paneelin määrityssivulla.
+- **Panel Assistant 1.1 ja paneelisovellus 1.1:** Mikrofonilla varustetuilla paneeleilla on yhteinen herätesana- ja putkiluettelo. Aluksi luetteloon kootaan näissä paneeleissa jo käytössä olevat sanat, joten paneeli saattaa alkaa kuunnella uutta sanaa. Kun luettelo on luotu, herätesanoja ei voi enää muuttaa Assist-entiteetin asetuksissa.
+- **Paneelisovellus 1.0:** Kullakin paneelilla on omat herätesanansa ja putkensa Määritä-sivulla.
+- **Panel Assistant 1.0:** Voit muuttaa herätesanoja myös kohdassa **Asetukset > Ääniavustajat**, mutta et niiden putkia.
 
-Paneeli tunnistaa herätesanat itse ilman pilvipalvelua tai Home Assistant -palvelinta. Se alkaa lähettää ääntä Home Assistantiin vasta kuultuaan herätesanan ja jatkaa vain niin kauan kuin puheentunnistus vastaanottaa komentoa. Lähetys päättyy heti, kun Home Assistant ilmoittaa komennon päättyneen. Kun **Säilytä herätysäänitteet** on käytössä, paneeli lähettää lisäksi äänitteen niistä kolmesta sekunnista, jotka edelsivät kutakin keskustelun aloittavaa herätystä. Näin voit kuunnella, mikä herätti paneelin. Katso [Herätysäänitteet](#herätysäänitteet).
+Paneeli tunnistaa herätesanat itse. Kun puheavustaja odottaa herätesanaa, paneeli ei lähetä ääntä Home Assistantiin.
 
-Haluatko käyttää jotakin muuta herätesanaa? Katso [omat herätesanat](/fi/manage/custom-wake-words/).
+Herättyään paneeli lähettää ääntä, kunnes komento päättyy. Jos [**Säilytä herätysäänitteet**](#wake-clips) on käytössä, paneeli lähettää myös herätystä edeltävät 3 sekuntia ääntä.
 
-<a id="what-the-panel-shows"></a>
+Jatkokysymykset, automaation aloittamat keskustelut ja kojelaudan Assist-painike eivät vaadi herätesanaa. Myös kojelaudan äänentallennus ja kameran huoneääni voivat käyttää mikrofonia.
 
-## Mitä paneeli näyttää
+<a id="during-a-conversation"></a>
 
-Lyhyt merkkiääni ja leviävä rengas kertovat, että paneeli kuuli herätesanan. Näytön reunoilla näkyy himmeä, hitaasti sykkivä sävy, kun paneeli kuuntelee, käsittelee pyyntöä tai vastaa. Väri kertoo, mikä putki vastaa. Panel Assistant antaa kullekin putkelle värin, kun jokin paneeli käyttää sitä ensimmäisen kerran, ja säilyttää valinnan. Sama putki näkyy siis samanvärisenä kodin kaikissa paneeleissa. Asetuksia ei tarvitse muuttaa.
+## Keskustelun aikana
 
-Jos putken keskusteluagentti esittää jatkokysymyksen, paneeli alkaa jälleen kuunnella automaattisesti. Herätesanaa ei tarvitse toistaa.
+Lyhyt merkkiääni ja leviävä rengas kertovat, että paneeli kuuli herätesanan. Näytön reunat sykkivät värillä, joka kertoo käytössä olevan putken. Jos keskusteluagentti esittää jatkokysymyksen, paneeli alkaa jälleen kuunnella ilman herätesanaa.
 
-Panel Assistant 1.1:ssä paneeli voi alkaa puhua heti ensimmäisen äänen saavuttua, kun Home Assistant suoratoistaa vastauksen. Jos agentti esittää jatkokysymyksen, paneeli alkaa jälleen kuunnella, kun vastaus on toistettu loppuun.
+Panel Assistant 1.1:ssä paneelin alueella parhaillaan mediaa toistavien soittimien äänenvoimakkuutta lasketaan tai ne mykistetään keskustelun ajaksi. Sen jälkeen niiden aiempi tila palautetaan. Jos haluat estää tämän, avaa paneelin asetusten **Puhe**-vaihe Home Assistantissa. Poista käytöstä **Hiljennä tämän alueen muut soittimet paneelin kuunnellessa**.
+
+Jos kaksi laitetta ilmoittaa saman herätesanan kahden sekunnin sisällä, Assist jättää toisen ilmoituksen huomiotta, vaikka laitteet olisivat eri alueilla. Määritä laitteille eri herätesanat, jotta voit valita, kumpi vastaa. Jos ne käyttävät yhteistä **Kaikki paneelit** -luetteloa, poista **Puheavustaja** käytöstä siinä paneelissa, jonka ei pidä vastata.
 
 <a id="announcements-and-starting-a-conversation"></a>
 
 ## Kuulutukset ja keskustelun aloittaminen
 
-Kun puheavustaja on käytössä, `assist_satellite.announce` lukee paneelissa automaation tai komentosarjan lähettämän viestin. Alkuun voi lisätä lyhyen merkkiäänen. `assist_satellite.start_conversation` lukee kehotteen ja jää kuuntelemaan vastausta. Home Assistant sallii tämän vain keskusteluagentille, joka pystyy itse aloittamaan keskustelun. Home Assistantin sisäinen agentti ei tue sitä. Kumpikin toiminto edellyttää, että puheavustaja on käytössä. Jos paneelissa ei ole mikrofonia tai puheavustaja on pois käytöstä, käytä paneelin mediasoitinta ja haluamaasi tekstistä puheeksi -ääntä. Katso [Tekstistä puheeksi](/fi/manage/text-to-speech/#use-a-text-to-speech-voice).
+Seuraavat toiminnot edellyttävät, että **Puheavustaja** on käytössä:
 
-## Huoneen muut soittimet
+- **`assist_satellite.announce`** lukee viestin ääneen. Alkuun voi lisätä merkkiäänen.
+- **`assist_satellite.start_conversation`** lukee kehotteen ja jää kuuntelemaan vastausta. Keskusteluagentin on tuettava tätä toimintoa. Home Assistantin sisäinen agentti ei tue sitä.
 
-Panel Assistant 1.1:ssä paneelin Home Assistant -asetusten **Puhe**-vaiheessa on oletuksena käytössä **Hiljennä tämän alueen muut soittimet paneelin kuunnellessa**. Paneelin alueella toistavien mediasoittimien äänenvoimakkuutta lasketaan tai ne mykistetään keskustelun ajaksi integraatiosta riippumatta. Keskustelun jälkeen niiden aiempi äänenvoimakkuus tai mykistystila palautetaan. Vain herätesanan perusteella vastaamaan valittu paneeli hiljentää muut soittimet.
-
-<a id="several-assistants-in-one-room"></a>
-
-## Useita avustajia samassa huoneessa
-
-Jos kaksi laitetta ilmoittaa saman herätesanan saman Home Assistant -instanssin Assistille enintään kahden sekunnin välein, Assist jättää toisen ilmoituksen huomiotta. Tämä pätee myös silloin, kun laitteet ovat eri alueilla. Määritä laitteille eri herätesanat, jotta voit valita, kumpi vastaa.
+Jos paneelissa ei ole mikrofonia tai puheavustaja ei ole käytössä, käytä [puhesynteesiä](/fi/manage/text-to-speech/#use-a-text-to-speech-voice).
 
 <a id="the-dashboards-own-assist-button"></a>
 
 ## Kojelaudan oma Assist-painike
 
-Paneelisovelluksen versiosta 1.1 lähtien voit käynnistää paneelin puheavustajan Home Assistantin omasta Assist-painikkeesta HTTP- tai HTTPS-yhteydellä, kun **Puheavustaja** on käytössä ja mikrofonia voi käyttää. Jos paneeli ei tarjoa natiivia Assistia, Home Assistant avaa oman Assist-valintaikkunansa.
+Paneelisovelluksen versiosta 1.1 lähtien voit käynnistää paneelin puheavustajan Home Assistantin omasta Assist-painikkeesta HTTP- tai HTTPS-yhteydellä. **Puheavustaja**-asetuksen on oltava käytössä ja mikrofonin käytettävissä. Muussa tapauksessa Home Assistant avaa oman Assist-valintaikkunansa. Jos mikrofoni on mykistetty, paneeli ilmoittaa, ettei se voi kuunnella.
 
-Selaimella tallentaminen edellyttää, että Home Assistant avataan HTTPS-yhteydellä. Mikrofonia voivat käyttää vain Home Assistantin kanssa samasta alkuperästä ladatut sivut. Muusta alkuperästä ladattu sivu ei voi tallentaa ääntä edes kojelautaan upotettuna. Herätesanan kuuntelu keskeytyy tallennuksen ajaksi ja jatkuu tallennuksen päätyttyä.
-
-Jos haluat estää selaintallennuksen, poista **Kojelaudan mikrofoni** käytöstä kohdassa **Määritä → Kojelauta**. Asetus koskee vain selaimella tallentamista.
+Paneelisovelluksen versiosta 1.1 lähtien kojelaudan sivu voi tallentaa ääntä, jos Home Assistant on ladattu HTTPS-yhteydellä. Herätesanan kuuntelu keskeytyy tallennuksen ajaksi. Jos haluat estää kojelaudan äänentallennuksen, poista **Kojelaudan mikrofoni** käytöstä kohdassa Määritä → Kojelauta.
 
 <a id="settings"></a>
 
 ## Asetukset
 
-**Puhe**-kortissa on herätesanaluettelon lisäksi säätöasetuksia.
+Avaa **Puhe**-kortin lisäasetukset, niin näet seuraavat asetukset:
 
-- **Herätesanan herkkyys:** Matala, Normaali tai Korkea. Korkea laskee herätesanamallin kynnystä, joten paneeli herää helpommin, mutta myös aiheeton herääminen on todennäköisempää. Matala edellyttää selvempää osumaa.
-- **Mikrofonin vahvistus (dB):** Vahvistaa vain Home Assistantiin puheentunnistusta varten lähetettävää ääntä. Se ei vaikuta herätesanan tunnistukseen. Suurenna arvoa, jos herätesana toimii luotettavasti, mutta paneeli ei kuule tai tulkitsee väärin huoneen toiselta puolelta annetut komennot.
-- **Äänilähde:** Androidin äänilähde, jota käytetään mikrofonilla tallentamiseen. Säilytä oletusarvo `voice_recognition`, ellet ole saanut muuta ohjetta.
+- **Herätesanan herkkyys:** Matala, Normaali tai Korkea. Korkea-asetuksella paneeli herää helpommin, mutta myös useammin aiheettomasti.
+- **Mikrofonin vahvistus (dB):** Suurenna arvoa, jos paneeli herää, mutta kuulee huoneen toiselta puolelta annetut komennot väärin.
+- **Äänilähde:** Säilytä arvo `voice_recognition`, ellet ole saanut muuta ohjetta.
 
-Panel Assistant 1.1 ja paneelisovellus 1.1 lisäävät **Puhe**-korttiin seuraavat asetukset.
+Panel Assistant 1.1 ja paneelisovellus 1.1 lisäävät Puhe-korttiin seuraavat asetukset:
 
-- **Mikrofonin mykistys** estää mikrofonin käytön herätesanan tunnistuksessa, Assistissa, kameran huoneäänessä ja kojelaudan sivuilla. Kojelaudan kautta soitettu puhelu, esimerkiksi ovipuhelukortilla, pysyy yhdistettynä mutta välittää pelkkää hiljaisuutta. Android saattaa siksi yhä näyttää mikrofonin olevan käytössä. Asetus näkyy myös kytkimenä paneelin Home Assistant -laitesivulla, joten automaatio voi mykistää paneelin. Androidin oma mikrofonin mykistys on erillinen asetus, jos paneelissa on sellainen.
-- **Huoneen melutason anturi** (oletuksena pois käytöstä) ilmoittaa Home Assistantiin **Huoneen melutaso** -anturin lukeman desibeleinä paneelin oman hiljaisen vertailutason yläpuolella. Paneeli lähettää vain lukeman. Ääntä ei tallenneta eikä lähetetä. Jos puheavustaja on pois käytöstä, asetus avaa mikrofonin vain mittausta varten.
-- **Mukautuva puheen äänenvoimakkuus** (oletuksena pois käytöstä) käyttää huoneen melutasoa. Vastaukset ja kuulutukset kuuluvat hiljaisessa huoneessa vaimeammin, ja meluisassa huoneessa niiden äänenvoimakkuus nousee paneelin äänenvoimakkuuteen saakka. Toiminto edellyttää huoneen melutason anturia. Musiikki ja muu media toistetaan edelleen paneelin äänenvoimakkuudella. **Mukautuva äänenvoimakkuus hiljaisessa huoneessa (%)** määrittää hiljaisen huoneen tason, oletuksena 40 % paneelin äänenvoimakkuudesta.
+- **Mikrofonin mykistys:** Lopettaa kaiken kuuntelun paneelissa. Herätesanan tunnistus, Assist, kameran huoneääni ja kojelaudan sivut eivät enää käytä mikrofonia. Asetus näkyy myös kytkimenä paneelin laitesivulla Home Assistantissa.
+- **Huoneen melutason anturi** (oletuksena pois käytöstä): Ilmoittaa Huoneen melutaso -anturin lukeman desibeleinä paneelin oman hiljaisen vertailutason yläpuolella. Ääntä ei tallenneta eikä lähetetä. Anturi käyttää mikrofonia myös silloin, kun puheavustaja on pois käytöstä.
+- **Mukautuva puheen äänenvoimakkuus** (oletuksena pois käytöstä): Vastaukset ja kuulutukset kuuluvat hiljaisessa huoneessa vaimeammin. Toiminto edellyttää, että huoneen melutason anturi on käytössä. **Mukautuva äänenvoimakkuus hiljaisessa huoneessa (%)** määrittää hiljaisen huoneen äänenvoimakkuuden, joka on oletuksena 40 % paneelin äänenvoimakkuudesta.
+
+<a id="wake-clips"></a>
 
 ## Herätysäänitteet
 
-**Säilytä herätysäänitteet** tallentaa kolme sekuntia ääntä juuri ennen jokaista keskustelun aloittavaa herätystä ja lähettää äänitteen Home Assistantiin. Voit kuunnella, mikä herätti paneelin. Tästä on apua, jos paneeli herää aiheettomasti tai jos [koulutat omaa herätesanaa](/fi/manage/custom-wake-words/#testing-and-tuning). Toiminto vaatii Panel Assistant 1.1:n ja paneelisovelluksen 1.1. Se on tarjolla vain, kun paneeli on yhteydessä Panel Assistantiin.
+**Säilytä herätysäänitteet** -asetuksen avulla voit kuunnella, mikä herätti paneelin. Paneeli lähettää Home Assistantiin jokaista keskustelun aloittavaa herätystä edeltävät 3 sekuntia ääntä.
 
-Valitse **Puhe**-kortista, kerätäänkö äänitteitä 1 tunti, 1 päivä vai 7 päivää. Valitsemasi kesto määrää, milloin keruu päättyy automaattisesti. Home Assistant poistaa kunkin äänitteen 30 päivän kuluttua sen tallentamisesta, ja äänitteet jätetään pois Home Assistantin varmuuskopioista. Panel Assistantin paneelikohtaisella **Määritä**-sivulla voit kuunnella tai poistaa yksittäisiä äänitteitä sekä ladata tai poistaa ne kaikki. Joka äänitteestä näet herätesanan, sen pistemäärän ja tiedon siitä, seurasiko herätystä komento. Keruun voi aloittaa vain paneelin omistaja. Panel Assistant, profiilit ja tuodut asetukset eivät voi ottaa sitä käyttöön.
+Toiminto vaatii Panel Assistant 1.1:n ja paneelisovelluksen 1.1. Se näkyy vain, kun paneeli on yhteydessä Panel Assistantiin.
+
+1. Avaa **Puhe**-kortin lisäasetukset itse paneelissa tai sen Määritä-sivulla Panel Assistantissa.
+2. Valitse, kerätäänkö äänitteitä 1 tunti, 1 päivä vai 7 päivää. Keruu päättyy sen jälkeen automaattisesti.
+3. Voit kuunnella, ladata tai poistaa äänitteitä Panel Assistantin Määritä-sivulla.
+
+Home Assistant poistaa kunkin äänitteen noin 30 päivän kuluttua sen vastaanottamisesta. Äänitteet eivät sisälly Home Assistantin varmuuskopioihin.
 
 <a id="troubleshooting"></a>
 
 ## Vianmääritys
 
-**Paneeli ei herää.** Varmista, että **Puheavustaja** on käytössä ja sanomasi sana on valittu kohdassa **Herätesanat**. Kokeile **Korkea**-valintaa kohdassa **Herätesanan herkkyys** ja puhu paikasta, josta tavallisesti käytät paneelia, normaalilla etäisyydellä mikrofonista.
+**Paneeli ei herää lainkaan.** Varmista, että **Puheavustaja** on käytössä ja herätesanasi on valittu. Valitse sitten [**Herätesanan herkkyys**](#settings) -asetukseksi Korkea.
 
-**Paneeli herää, mutta ei ymmärrä komentoa.** Suurenna hieman arvoa **Mikrofonin vahvistus (dB)** ja yritä uudelleen. Tämä vaikuttaa vain puheentunnistukseen välitettävään ääneen eikä itsessään helpota heräämistä. Kun opetat omaa herätesanaa, näet paneelin lokista myös läheltä piti -havainnot ja niiden pisteet. Niistä näet, kuinka lähellä sana oli laukaista herätyksen. Katso [omat herätesanat](/fi/manage/custom-wake-words/#testing-and-tuning).
+**Paneeli herää, mutta ei ymmärrä komentoa tai näyttää ilmoituksen ”En saanut selvää”.** Tarkista, että herätesanan putkessa on sekä puheentunnistus että puhesynteesi. Suurenna sitten hieman [**Mikrofonin vahvistus (dB)**](#settings) -arvoa.
 
-**Assist-entiteetti ei ole saatavilla tai on poistettu käytöstä.** Tarkista, että paneeli on yhdistetty Home Assistantiin ja **Puheavustaja** on käytössä. Kun sekä paneelisovelluksen että integraation versio on vähintään 1.0.0, voit ottaa puheavustajan käyttöön yhdistetyssä, yhteensopivassa paneelissa ottamalla Assist-entiteetin uudelleen käyttöön Home Assistantissa. Tämä toimii, kun integraatio poisti entiteetin käytöstä puheavustajan ollessa pois päältä. Voit myös ottaa **Puheavustaja**-asetuksen käyttöön paneelin **Määritä**-sivulla, jos asetus näkyy siellä.
+**Assist-entiteetti ei ole saatavilla tai on poistettu käytöstä.** Tarkista, että paneeli on yhdistetty Home Assistantiin ja **Puheavustaja** on käytössä. Panel Assistant poistaa entiteetin käytöstä, kun yhdistetty ja yhteensopiva paneeli ilmoittaa, että puheavustaja on pois käytöstä.

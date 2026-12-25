@@ -227,5 +227,20 @@
   "hero.stage.a": "Hat rövid jelenet: gyors irányítópultok, hangasszisztens, értesítések, egy elsötétülő és alvó módba lépő képernyő, frissítések a Home Assistantból, valamint biztonsági mentések, entitások és naplók.",
   "hero.stage.b": "A rendszer észlel egy panelt a hálózaton, vagy a böngészőből USB-n keresztül telepíti. Ezután egy varázsló befejezi a beállítást.",
   "hero.stage.c": "Egy fali panel és az azt kezelő Home Assistant-ablak összhangban működik: a panelt a Home Assistantból adják hozzá, majd reagál egy érintésre, alvó módba lép, felébred és válaszol egy szóbeli kérésre.",
-  "hero.stage.d": "Öt különböző fali panel ugyanazt a Home Assistant-irányítópultot mutatja. Egyszerre világosodnak ki, halványulnak el és ébrednek fel."
+  "hero.stage.d": "Öt különböző fali panel ugyanazt a Home Assistant-irányítópultot mutatja. Egyszerre világosodnak ki, halványulnak el és ébrednek fel.",
+  "sidebar.change_dashboard": "Az irányítópult módosítása",
+  "sidebar.dashboard_kiosk_lock": "Irányítópult és kioszkzár",
+  "sidebar.fix_maintain": "Hibaelhárítás és karbantartás",
+  "sidebar.rescue_panel": "Lefagyott panel helyreállítása",
+  "sidebar.slow_dashboard": "Lassú irányítópult",
+  "sidebar.update_webview": "A WebView frissítése",
+  "sidebar.send_support_report": "Jelentés küldése az ügyfélszolgálatnak",
+  "sidebar.remove_panel_assistant": "A Panel Assistant eltávolítása",
+  "sidebar.firmware_root": "Firmware és root-hozzáférés",
+  "sidebar.firmware_versions": "Firmware-verziók",
+  "sidebar.root_access": "adb és root-hozzáférés",
+  "sidebar.firmware_backup": "A firmware biztonsági mentése és visszaállítása",
+  "sidebar.entities_services": "Entitások és szolgáltatások",
+  "sidebar.frontend_floor": "A modern kezelőfelület minimális követelményei",
+  "sidebar.replace_panel": "Hibás panel cseréje"
 }

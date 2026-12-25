@@ -230,5 +230,20 @@
   "hero.stage.a": "Seks korte scener: hurtige dashboards, en stemmeassistent, notifikationer, en skærm, der dæmpes og går i dvale, opdateringer fra Home Assistant samt sikkerhedskopier, entiteter og logfiler.",
   "hero.stage.b": "Et panel findes på netværket eller installeres via USB fra browseren. Derefter fuldfører en guide opsætningen.",
   "hero.stage.c": "Et vægpanel og det Home Assistant-vindue, der styrer det, følges ad: Panelet tilføjes fra Home Assistant, reagerer på berøring, går i dvale, vågner og besvarer en mundtlig forespørgsel.",
-  "hero.stage.d": "Fem forskellige vægpaneler viser det samme Home Assistant-dashboard, lyser op, dæmpes og vågner samtidig."
+  "hero.stage.d": "Fem forskellige vægpaneler viser det samme Home Assistant-dashboard, lyser op, dæmpes og vågner samtidig.",
+  "sidebar.change_dashboard": "Skift dashboard",
+  "sidebar.dashboard_kiosk_lock": "Dashboard og kiosklås",
+  "sidebar.fix_maintain": "Fejlfinding og vedligeholdelse",
+  "sidebar.rescue_panel": "Red et fastlåst panel",
+  "sidebar.slow_dashboard": "Langsomt dashboard",
+  "sidebar.update_webview": "Opdatér WebView",
+  "sidebar.send_support_report": "Send en supportrapport",
+  "sidebar.remove_panel_assistant": "Fjern Panel Assistant",
+  "sidebar.firmware_root": "Firmware og root-adgang",
+  "sidebar.firmware_versions": "Firmwareversioner",
+  "sidebar.root_access": "adb og root-adgang",
+  "sidebar.firmware_backup": "Sikkerhedskopiér og gendan firmware",
+  "sidebar.entities_services": "Entiteter og tjenester",
+  "sidebar.frontend_floor": "Minimumskrav til den moderne frontend",
+  "sidebar.replace_panel": "Udskift et defekt panel"
 }

@@ -1,128 +1,144 @@
 ---
 title: Prestaties
-description: Waarom een wandpaneel traag kan aanvoelen met een dashboard dat prima op een telefoon werkt, hoe je het meet en de oplossingen op volgorde van effect.
-sourceCommit: 396e908e6370b88a9fd555abcb67b0816c4cd6f4
+description: Maak een traag wandpaneel sneller door de entiteiten te filteren en ga daarna na wat nog traag is.
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-Een goedkoop Android-wandpaneel kan traag aanvoelen, haperen bij scrollen, leeg worden of niet meer bijwerken, terwijl hetzelfde dashboard goed op een telefoon of computer werkt. Begin bij het werk dat Home Assistant naar het paneel stuurt en meet daarna de resterende dashboard- en hardwarebeperkingen, voordat je aanneemt dat het paneel vervangen moet worden.
+Is je paneel traag, schakel dan eerst **Entiteitsfiltering** in. Home Assistant stuurt het paneel dan alleen de entiteiten waarvan het heeft geleerd dat het dashboard ze gebruikt. Wil je eerst meten, ga dan naar [Nagaan wat nog traag is](#find-what-is-still-slow).
 
-:::tip
-Een veelvoorkomende oorzaak is het aantal Home Assistant-entiteitstoestanden en -updates dat het dashboard bereikt. [De snelheidsrace](/nl/manage/drag-race/) vergelijkt twee identieke panelen die naast elkaar zijn gefilmd, met verschillende renderers, WebView-engines en entiteitsabonnementen. Een grote installatie kan een zwak paneel duizenden entiteiten laten verwerken die het nooit toont. Met de [ingebouwde renderer](/nl/manage/built-in-renderer/) is entiteitsfiltering de eerste oplossing om te proberen.
+<a id="1-filter-the-entities"></a>
+
+## 1. De entiteiten filteren
+
+Het filter werkt alleen met de [ingebouwde renderer](/nl/manage/built-in-renderer/). Blijf je andere dashboardapp gebruiken als je Android-pushmeldingen van de Companion-app nodig hebt.
+
+Bij het automatisch leren kan een entiteit worden gemist die een aangepaste kaart of dynamische template nodig heeft. Wordt die kaart dan niet meer bijgewerkt of wordt ze als niet beschikbaar weergegeven, [zet dan de entiteit vast](#if-a-card-stops-updating). Heb je meerdere panelen, begin dan met een paneel waarvan je niet afhankelijk bent.
+
+Selecteer **Bezoeken** op de apparaatpagina van het paneel in Home Assistant en kijk of er een tabblad **Entiteiten** is. Ontbreekt dat tabblad, dan [beheert Panel Assistant 1.1 het filter](#if-panel-assistant-manages-the-filter).
+
+Is het tabblad er wel, volg dan deze stappen. Verdwijnt het tabblad tussendoor, dan heeft Panel Assistant 1.1 het beheer overgenomen en kun je de rest overslaan.
+
+1. Gebruikt het paneel een andere dashboardapp, open dan **Configureren** en toon de geavanceerde instellingen op de kaart **Dashboard**. Selecteer onder **Dashboard-app** de optie **Ingebouwde renderer (Panel Assistant)**.
+2. Schakel op de pagina **Configureren** op de kaart **Ingebouwde renderer** de optie **Entiteitsfiltering** in en laat die aanstaan.
+3. Open het tabblad **Entiteiten** en selecteer **Dashboard nu scannen**. Staat er **Bezig met scannen…** op de knop, wacht dan tot die scan klaar is.
+4. Bezoek elk dashboardtabblad en gebruik de bedieningselementen, pop-ups en voorwaardelijke inhoud.
+5. Controleer de lijsten met huidige, voorgestelde en verouderde of veelvuldig bijgewerkte entiteiten. Stel elke entiteit die [een aangepaste kaart of template nodig heeft](/nl/manage/built-in-renderer/#templates-and-manual-pins) maar die in de lijsten ontbreekt, in op **Vastgezet**.
+6. Los eventuele problemen op die de entiteitsfiltercontroles boven de lijsten melden. Perk een brede of dynamische dashboardregel in of maak een expliciete keuze en accepteer de waarschuwing.
+7. Staat er **Beleidsset toepassen** of **Automatische updates inschakelen** op de knop naast **Dashboard nu scannen**, selecteer die knop dan en bevestig je keuze. Staat er **Abonnement is up-to-date**, dan is het filter al in gebruik.
+
+<a id="if-a-card-stops-updating"></a>
+
+### Als een kaart niet meer wordt bijgewerkt
+
+Laat het filter aanstaan. Zoek de entiteit van de kaart op het tabblad **Entiteiten** en stel die in op **Vastgezet**. Ontbreekt dat tabblad, [zet de entiteit dan vast in Panel Assistant](#if-panel-assistant-manages-the-filter).
+
+Wil je weer alle entiteiten ontvangen, schakel dan **Entiteitsfiltering** uit op de pagina **Configureren** als die optie er staat en herlaad het dashboard. Beheert Panel Assistant 1.1 het filter, zet dan de ontbrekende entiteit vast.
+
+Komen de lijsten niet meer overeen met het dashboard, [reset dan de geleerde gegevens](/nl/manage/built-in-renderer/#reset-learned-data). Daarmee maak je ook alle vastgezette entiteiten los.
+
+<a id="if-panel-assistant-manages-the-filter"></a>
+
+### Als Panel Assistant het filter beheert
+
+Hiervoor heb je Panel Assistant 1.1 en versie 1.1 van de paneel-app nodig. Panel Assistant neemt het beheer pas over als **Entiteitsfiltering** aanstaat. Het tabblad **Entiteiten** en de instelling **Entiteitsfiltering** van het paneel zelf verdwijnen dan.
+
+1. Staat **Entiteitsfiltering** op de pagina **Configureren** van het paneel nog uit, schakel die optie dan in.
+2. Open **Panel Assistant** in de zijbalk van Home Assistant, ga naar **Alle panelen → Entiteitsfilter** en kies het dashboard.
+3. Wordt een kaart niet meer bijgewerkt, zet dan daar de entiteit van die kaart vast. De wijziging wordt doorgevoerd op elk paneel dat dit dashboard gebruikt. Dat kan een paar minuten duren.
+
+<a id="2-lighten-the-dashboard"></a>
+
+## 2. Het dashboard lichter maken
+
+- Splits een vol dashboard in gerichte weergaven en verwijder kaarten die het paneel nooit nodig heeft.
+- Geef ingebouwde kaarten de voorkeur boven aangepaste kaarten die voortdurend animaties tonen of veel JavaScript uitvoeren.
+- Test camera- en grafiekkaarten afzonderlijk. Ze kunnen traag zijn, ook als het filter werkt.
+- Vereenvoudig elke weergave die veel trager is dan de rest. **Dashboard herladen** op de apparaatpagina van het paneel biedt tijdelijk uitkomst.
+
+<a id="3-slow-down-noisy-entities"></a>
+
+## 3. Entiteiten met veel updates minder vaak laten bijwerken
+
+Het filter heeft geen invloed op hoe vaak de entiteiten op je dashboard worden bijgewerkt. Vermogensmeters, Bluetooth-afstandssensoren en snel veranderende templates kunnen heel vaak updates sturen.
+
+Verlaag de updatefrequentie waar de integratie dat toelaat. Gebruik de throttle- en deltafilters van ESPHome, Zigbee-rapportage-intervallen, `scan_interval` of minder frequente template-updates. Controleer of je automatiseringen en geschiedenisweergaven nog werken voordat je meer verandert.
+
+<a id="4-match-the-dashboard-to-the-hardware"></a>
+
+## 4. Het dashboard afstemmen op de hardware
+
+PX30- en RK3566-panelen kunnen een gericht dashboard goed draaien, maar hebben meestal maar 2 GB RAM. Vermijd grote camerastreams, complexe animaties en zeer grote geschiedenisgrafieken. De [hardwarepagina’s](/nl/hardware/) vergelijken de ondersteunde panelen.
+
+<a id="find-what-is-still-slow"></a>
+
+## Nagaan wat nog traag is
+
+Selecteer **Bezoeken** en open het tabblad **Dashboard** van de paneel-app. Gebruik vóór en na elke wijziging ongeveer even lang dezelfde dashboardweergave. Vergelijk daarna de cijfers.
+
+Gebruik altijd **Bezoeken** zodra Panel Assistant 1.1 het paneel beheert. Op het eigen adres van het paneel tonen de eerste drie onderdelen hieronder geen livecijfers, tenzij **REST API** aanstaat.
+
+- **Reactiesnelheid dashboard**: laadtijd, onverwachte herladingen en tikvertraging, voor zover WebView-metingen beschikbaar zijn.
+- **Home Assistant-statusstream**: updates per seconde en het aantal entiteiten. De kaart kan ook maximaal drie entiteiten met het meeste verkeer tonen.
+- **Prestaties** en **Topprocessen**: CPU, RAM, temperatuur en de drukste processen, voor zover beschikbaar.
+- **Camerastream**, op een paneel dat een camera aanbiedt: kijkers, bitrate en beeldsnelheid.
+
+Bij een afzonderlijke dashboardapp kan de paneel-app de tikvertraging niet meten. Alleen met root of de helper toont de paneel-app het CPU-gebruik van de renderer en de Android-rendercijfers.
+
+Als er bij de ingebouwde renderer één oorzaak uitspringt, zie je onder **Reactiesnelheid dashboard** bij **Waarschijnlijke oorzaak** welke dat is en hoe zeker die inschatting is.
+
+| Wat je ziet                                                                                                                   | Waarschijnlijke oorzaak                                                    |
+| ----------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
+| Vertraagde tikken of haperend scrollen bij veel updates per seconde                                                           | Een grote entiteitenstroom, soms ook zware kaarten                         |
+| Vertraagde tikken of haperend scrollen bij weinig updates                                                                     | Zware kaarten                                                              |
+| Eén weergave is veel trager dan de rest                                                                                       | Zware kaarten, camera’s of geschiedenisgrafieken                           |
+| De weergave wordt leeg of de renderer herlaadt steeds opnieuw                                                                 | Geheugendruk in WebView of een rendererfout                                |
+| Entiteiten worden niet meer bijgewerkt en daarna komen veel updates tegelijk binnen                                           | Een verbroken verbinding of een renderer die het niet kan bijhouden        |
+| Een NSPanel Pro met originele firmware wordt ongeveer tien uur na het opstarten traag en `guard_process.sh` gebruikt één kern | [Het defect in de Zigbee-watchdog](#nspanel-pro-check-the-zigbee-watchdog) |
+
+Veranderen de cijfers niet meer doordat het dashboard overbelast is, [meet dan vanaf een computer](/nl/reference/development-environment/#measuring-dashboard-performance-from-a-computer). Blijft de oorzaak onduidelijk, kopieer dan het **Diagnoserapport** (`/diag`) op de kaart **Mogelijkheden** naar een bugrapport.
+
+<a id="nspanel-pro-check-the-zigbee-watchdog"></a>
+
+## NSPanel Pro: de Zigbee-watchdog controleren
+
+Oudere originele firmware voor de Sonoff NSPanel Pro kan een fout bevatten in het script `guard_process.sh` van de fabrikant. Let op de volgende signalen op een paneel dat verder niets doet:
+
+- `guard_process.sh` blijft rond 100% van één CPU-kern gebruiken. Het proces groeit tot ver boven de normale grootte van ongeveer 9 MB.
+- `zgateway` ontbreekt of herstelt niet meer, waardoor Zigbee niet beschikbaar is.
+- Herstarten helpt, maar de belasting komt ongeveer tien uur later terug.
+
+Het defecte script voert elke vijf seconden `export LD_LIBRARY_PATH=/vendor/bin/siliconlabs_host/:${LD_LIBRARY_PATH}` uit.
+
+Een [onderzoek door de community](https://github.com/panel-assistant/android/issues/34) bevestigde het defect op een NSPanel Pro 120 met originele firmware 3.8.0.
+
+Ook andere firmwareversies van 1.x tot en met 3.x kunnen getroffen zijn, maar dat is niet geverifieerd. Bij onderzoek van firmware 4.0.12 en 4.6.0 vond de community het defect niet.
+
+De [Zigbee-statussensor](/nl/hardware/panels/sonoff/#zigbee-gateway) van het paneel waarschuwt voor precies deze regel.
+
+:::caution
+In het gekoppelde issue beschrijft de melder een tijdelijke oplossing die met root en ADB het script van de fabrikant wijzigt. Het project heeft deze oplossing niet onafhankelijk gevalideerd. Pas de oplossing niet toe tenzij deze exacte regel precies één keer in dat script voorkomt.
 :::
 
-## Meten voordat je iets verandert
+Als je het script toch repareert:
 
-Met **Bezoeken** op de apparaatpagina in Home Assistant open je het paneel doorgaans in de Panel Assistant-zijbalk. Kun je het paneel rechtstreeks bereiken, dan kun je de eigen webinterface ook openen op het ingestelde adres (bijvoorbeeld `http://<panel-ip>:8888/` met de standaardpoort). Open het tabblad **Dashboard** van de paneel-app en meet vóór en na elke wijziging gedurende een vergelijkbare periode dezelfde dashboardweergave.
+1. Controleer eerst of je een geldige, niet-lege back-up hebt. Stop voordat je iets wijzigt als de gevonden regel niet overeenkomt met wat je verwacht.
+2. Behoud de eigenaar, modus en SELinux-metadata van het bestand.
+3. Draai de wijziging terug als het herstarten of de verificatie mislukt.
+4. Zet `/vendor` weer op alleen-lezen.
+5. Controleer `zgateway` en de beschikbaarheid ervan in Home Assistant.
 
-- **Reactiesnelheid dashboard**: tijd tot het dashboard bedienbaar is en onverwachte rendererherladingen. Als er WebView-metingen zijn, toont de kaart ook de gemeten tikvertraging, de traagste gemeten interactie opgesplitst in invoer-, afhandelings- en weergavetijd, en blokkering van de hoofdthread.
-- **Home Assistant-statusstream**: toestandsupdates per seconde, de ongecomprimeerde JSON-gegevenssnelheid, het aantal aanvankelijk geladen toestanden en een schatting van de vertraging op de hoofdthread op basis van steekproeven. Heeft automatisch leren het verkeer per entiteit verzameld, dan toont de kaart ook maximaal drie entiteiten met het grootste waargenomen totale volume aan toestandsgegevens over ongeveer het afgelopen uur, met hun aantal updates in dezelfde periode.
-- **Prestaties** en **Topprocessen**: CPU, RAM, GPU, kloksnelheid, temperatuur en de drukste processen, voor zover beschikbaar op het paneel.
-- **Camerastream**, op een paneel waar een camera wordt aangeboden: abonnees die de sessie openhouden, de gebruikte encoder, de gevraagde naast de geleverde beeldsnelheid en de geleverde bitrate naast de encoderlimiet. Een duidelijk lagere snelheid dan gevraagd wordt als zodanig gemeld, zonder oorzaak: opnametempo in een donkere kamer, het encoderpad en concurrentie om videohardware zijn allemaal kandidaten en de kaart gokt niet. De aanvraag wordt nooit stilzwijgend verlaagd; kan een sessie de gevraagde snelheid niet leveren, dan toont de kaart de aanvraag naast de aan de encoder gegeven snelheid. De kaart noemt bewust geen CPU-cijfer, omdat hardwarecodering in de codec-hardware en compositor én de app draait, en geen enkel proces de camerakosten weergeeft. Lees de totale paneelbelasting bij Prestaties en Topprocessen.
-- Pagina **Entiteiten**, op panelen met lokale bediening voor het entiteitsfilter: waarop de ingebouwde renderer nu is geabonneerd, wat automatisch leren vond en welke dashboardregels nog een besluit vereisen.
-- **Diagnoserapport** (`/diag`): een rapport om in een foutmelding te kopiëren als de oorzaak onduidelijk blijft.
+Een firmware-update die `/vendor` herschrijft, maakt de reparatie ongedaan. Het defect keert alleen terug als de nieuwe firmware de regel nog bevat.
 
-De ingebouwde renderer verzamelt deze browsermetingen rechtstreeks en vereist geen root of WebView-foutopsporing. Bij een afzonderlijke dashboardapp kan de paneel-app met root of helper renderer-CPU en Android-rendercijfers tonen, maar niet de werkelijke interactievertraging van die app meten.
+<a id="remote-webview-debugging"></a>
 
-De meting van de hoofdthread bij toestandsgebeurtenissen schat de tijd tussen een listener voor een relevant Home Assistant-bericht en een callback die voor een latere taak is ingepland. Die tijd kan bestaan uit werk van de observer van de paneel-app, andere handlers en microtaken, en wachten op de callback. De gegevenssnelheid meet ongecomprimeerde JSON in de waargenomen WebSocket-berichten.
+## WebView-foutopsporing op afstand
 
-Gebruik de uitgelijnde grafiek om verbanden te zoeken. Interactiepieken tegelijk met zwaar toestandsverkeer en hoge bezetting door toestandsgebeurtenissen wijzen op de omvang van de toestandsstroom. Trage afhandeling bij een rustige stroom wijst op dashboard-JavaScript. Presentatievertraging en lange renderframes wijzen op lay-out, animatie, camera- of mediawerk. Herhaald herladen wijst op geheugen- of rendererinstabiliteit. Lees metingen samen; één CPU-momentopname kan de oorzaak niet alleen vaststellen.
+Gebruik de kaart **WebView-foutopsporing op afstand** alleen om de paginabron te bekijken. De netwerkrelay vereist root. Druk bij beide soorten dashboards op **Stoppen** op de kaart als je klaar bent.
 
-De rij **Waarschijnlijke oorzaak** past deze regels voorzichtig toe en vermeldt de zekerheid. Ondersteunt het bewijs niet één overheersende oorzaak, dan zegt de rij dat.
+Schakel bij een afzonderlijke dashboardapp eerst de eigen instelling voor WebView-foutopsporing op afstand van die app in en start het dashboard daarna opnieuw.
 
-### Gefilterd en ongefilterd van buiten het paneel vergelijken
+Bij de ingebouwde renderer heeft de relay **Netwerk-ADB** nodig. Zolang die optie aanstaat, kan mogelijk iedereen op je netwerk het paneel bedienen.
 
-Als het ongefilterde dashboard zijn eigen WebView overbelast, kunnen de cijfers op de pagina stoppen met veranderen. Bijdragers die een vastgelegde vergelijking van beide toestanden naast elkaar willen, gemeten van buiten het paneel, kunnen het verzamelscript gebruiken dat wordt beschreven onder [Ontwikkelomgeving](/nl/reference/development-environment/#dashboardprestaties-meten-vanaf-een-computer).
-
-### Optionele externe WebView-foutopsporing
-
-De ingebouwde prestatiekaarten vereisen geen DevTools. Gebruik **WebView-foutopsporing op afstand** alleen voor diepgaand onderzoek van de paginabron.
-
-Zet bij een afzonderlijke dashboardapp eerst de eigen instelling voor externe WebView-foutopsporing aan en herstart het dashboard; anders kan de relay de WebView niet vinden. De netwerkrelay zelf vereist root.
-
-### Het Zigbee-watchdogdefect in originele NSPanel Pro-firmware uitsluiten
-
-Oudere originele Sonoff NSPanel Pro-firmware met een recursieve toewijzing `export LD_LIBRARY_PATH=/vendor/bin/siliconlabs_host/:${LD_LIBRARY_PATH}` kan het fabrieksscript `guard_process.sh` zelf tot het prestatieprobleem maken. Een [onderzoek uit de gemeenschap](https://github.com/panel-assistant/android/issues/34) bevestigde het defect op een NSPanel Pro 120 met originele firmware 3.8.0 en meldde het op alle 16 panelen van die melder. Het script zet zijn map elke vijf seconden vooraan. Na ongeveer tien uur overschrijdt de omgevingsstring de Linux-limiet per string voor het starten van programma’s. Externe opdrachten mislukken met `E2BIG`, `sleep` vertraagt de lus niet meer en de watchdog kan één CPU-kern volledig bezetten. Ook kan hij een gestopte `zgateway` dan niet herstarten, waardoor Zigbee niet beschikbaar is. Firmware 1.x tot 3.x kan getroffen zijn waar dezelfde regel voorkomt, maar dat is niet onafhankelijk geverifieerd.
-
-Zoek dit patroon bij periodieke systeembelasting op een verder rustige NSPanel Pro met originele firmware:
-
-- `guard_process.sh` blijft rond 100% van één kern en groeit ver boven de gezonde procesgrootte van ongeveer 9 MB;
-- `zgateway` ontbreekt of herstelt niet meer; en
-- herstarten helpt, maar de belasting komt ongeveer tien uur later terug.
-
-Herstarten reset alleen tijdelijk de groeiende omgeving. Het gekoppelde issue bevat een door de melder aangeleverde root- en ADB-oplossing, die het project niet onafhankelijk heeft gevalideerd. Pas die niet toe tenzij de exacte recursieve toewijzing één keer in het fabrieksscript voorkomt. Elke reparatie moet eerst een niet-lege back-up verifiëren en eigenaar, modus en SELinux-metadata behouden. Stop vóór wijzigingen bij een onverwachte overeenkomst; draai terug als herstart of verificatie na de wijziging mislukt, zet `/vendor` weer alleen-lezen en controleer `zgateway` en beschikbaarheid in Home Assistant. Een firmware-update die `/vendor` herschrijft, verwijdert de lokale patch. Het defect keert alleen terug als de nieuwe firmware de toewijzing nog bevat. Gemeenschapsinspectie vond die niet in firmware 4.0.12 en 4.6.0.
-
-Dit defect verschilt van een stabiele `zgateway` die in een lus blijft draaien terwijl de radio niet reageert. De Zigbee-statussensor van het paneel onderscheidt de CPU-belasting van bewaker en gateway, aanwijzingen dat de gateway lid is van het netwerk en de herstartgeschiedenis. De sensor waarschuwt voor de specifieke recursieve toewijzing zonder scripts van de fabrikant te wijzigen. Na de respijtperiode van 15 minuten kan de app ingrijpen als ze is ingesteld om de gateway te draaien, de indeling ervan herkent en weet of de gateway lid is van het netwerk. Bij een gateway die niet is toegetreden starten vijf opeenvolgende metingen boven 50% van één kern bij de bewaker of gateway een poging. De metingen liggen normaal één minuut uit elkaar. Bij een toegetreden router geeft langdurig hoog CPU-gebruik op zichzelf alleen een waarschuwing. Herhaalde herstarts kunnen ook bij een toegetreden gateway tot een poging leiden. De sensor meldt of die is geslaagd.
-
-## Oplossingen op volgorde van effect
-
-### 1. Het entiteitsabonnement van de ingebouwde renderer filteren
-
-De Home Assistant-frontend abonneert zich normaal op elke entiteit die de aangemelde gebruiker kan zien. Het paneel ontvangt en verwerkt al die toestanden, ook als het dashboard er maar enkele gebruikt. De ingebouwde renderer kan de geleerde dashboardset aan dat abonnement toevoegen, zodat Home Assistant vóór serialisatie en verzending filtert. Het paneel behoudt zijn gewone geauthenticeerde verbinding; er is geen proxy of extra server.
-
-Het entiteitsfilter geldt alleen voor de ingebouwde renderer. Op panelen met lokale bediening voor het filter vraagt de begeleide installatie vóór het eerste laden van het dashboard of je het wilt inschakelen. Op een al ingesteld paneel dat die bediening nog heeft:
-
-1. Open de pagina **Configureren** van het paneel en zoek de sectie **Dashboard**. Selecteer onder **Dashboard-app** de optie **Ingebouwde renderer (Panel Assistant)** en schakel **Entiteitsfiltering** in.
-2. Open **Entiteiten** en kies **Dashboard nu scannen**.
-3. Bezoek elk dashboardtabblad en gebruik bediening, pop-ups en voorwaardelijke inhoud, zodat runtime-afhankelijkheden kunnen worden waargenomen.
-4. Controleer huidige, voorgestelde en uitgesloten entiteiten. Zet alles vast wat een aangepaste kaart of template indirect nodig heeft.
-5. Los entiteitsfiltercontroles op. Maak brede of dynamische dashboardregels waar mogelijk smaller, of kies expliciet en accepteer de getoonde waarschuwing.
-6. Pas de set toe, laat het dashboard herladen en vergelijk dezelfde weergaven met de prestatiekaarten op Dashboard.
-
-Automatisch leren bewijst niet elke afhankelijkheid van een aangepaste kaart of dynamische template. Een ontbrekende entiteit kan een kaart verouderd of niet beschikbaar maken. Controleer het resultaat daarom eerst op een paneel waarvan je niet afhankelijk bent en houd filtering uit totdat de kandidaat geloofwaardig is. Het ongefilterde abonnement blijft de terugweg: zet **Entiteitsfiltering** uit en herlaad.
-
-Beschrijven oude geleerde gegevens of handmatige keuzes het dashboard niet meer, gebruik dan **Geleerde gegevens resetten** op Entiteiten. Na bevestiging wist dit geleerde lidmaatschappen, vastzettingen, uitsluitingen en genegeerde veiligheidsbesluiten, behoudt het bekende goede actieve filter en start een nieuwe scan. Het filter blijft als terugvaloptie actief terwijl de kandidaat opnieuw wordt opgebouwd.
-
-Gebruik in Panel Assistant 1.1 **Alle panelen → Entiteitsfilter** om dashboardbevindingen te bekijken en keuzes op de server op te slaan. Een daar opgeslagen keuze wordt niet toegepast op het actieve filter van een paneel.
-
-### 2. Het dashboard zelf lichter maken
-
-- Splits een vol dashboard in gerichte weergaven en laad geen kaarten die het paneel nooit nodig heeft.
-- Geef ingebouwde kaarten de voorkeur wanneer een aangepaste kaart voortdurend animeert, een grote documentboom bouwt of vaak JavaScript uitvoert.
-- Houd de verwerking van interacties, lange animatieframes en rendererherladingen in de gaten. Veroorzaakt één weergave de meeste vertraging, vereenvoudig die dan of gebruik tijdelijk de herlaadknop van het paneel terwijl je de zware kaart opspoort. Is de ingebouwde entiteit voor herladen beschikbaar in Home Assistant, dan kan de ID eruitzien als `button.<panel>_reload`.
-- Test camera- en grafiekkaarten afzonderlijk. Decodering, geschiedenisvragen en tekenen kunnen overheersen, ook als filtering goed werkt.
-
-### 3. Onnodige updates bij de bron verminderen
-
-Entiteitsfiltering beschermt tegen niet-getoonde entiteiten, maar maakt een benodigde entiteit niet goedkoper. Toont het dashboard echt een vermogensmeter, Bluetooth-afstandssensor, snel veranderende template of drukke diagnostische entiteit, verlaag dan waar de integratie dat toelaat de updatefrequentie bij de bron. Dit kan ook recorder- en databasewerk voor de hele Home Assistant-installatie verminderen.
-
-Bruikbare middelen zijn ESPHome-throttle- en deltafilters, Zigbee-rapportage-intervallen, `scan_interval`-instellingen en minder frequente template-updates. Controleer vóór brede toepassing of een automatisering of geschiedenisweergave daardoor minder bruikbaar wordt.
-
-### 4. Het resterende dashboard op de hardware afstemmen
-
-PX30- en RK3566-panelen kunnen een gericht dashboard goed draaien, maar hebben beperkte prestaties per thread en meestal maar 2 GB RAM. Filtering verwijdert onnodig toestandswerk; het maakt een te grote camerastream, complexe animatie of zeer grote geschiedenisgrafiek niet gratis. Ontwerp voor de logische schermgrootte en test de zwaarste weergave in plaats van alleen de starttab. De [hardwarepagina’s](/nl/hardware/) vergelijken ondersteunde panelen.
-
-## Controlelijst
-
-- [ ] De renderer past bij wat het dashboard nodig heeft, inclusief Android-pushmeldingen van de Companion-app indien nodig
-- [ ] Op panelen met lokale filtering is automatische entiteitsfiltering ingeschakeld, is het dashboard gescand en is het filter gecontroleerd en uitdrukkelijk toegepast
-- [ ] Elk dashboardtabblad, elke pop-up en elk voorwaardelijk pad is tijdens leren gebruikt
-- [ ] Afhankelijkheden van aangepaste kaarten en templates zijn vastgezet of anders afgedekt
-- [ ] Entiteitsfiltercontroles zijn bewust opgelost, niet per ongeluk genegeerd
-- [ ] Dezelfde weergaven zijn vóór en na filtering met de prestatiekaarten op Dashboard vergeleken
-- [ ] Loopt de ongefilterde pagina vast, dan zijn beide runs met het meetscript verzameld en gevalideerd
-- [ ] Zware kaarten, camerastreams en grafieken zijn afzonderlijk getest
-- [ ] Benodigde hoogfrequente entiteiten zijn waar passend bij de bron afgesteld
-- [ ] Bij de originele NSPanel Pro-Zigbeesoftware is `guard_process.sh` gecontroleerd
-- [ ] Herladen is geprobeerd, evenals het uitschakelen van het filter waar lokale bediening beschikbaar is
-
-## Referentie
-
-### Waarom een grote Home Assistant-installatie een paneel kan vertragen
-
-De Home Assistant-frontend houdt een WebSocket-abonnement bij met de huidige toestand en elke volgende update van de voor de gebruiker beschikbare entiteiten. Zonder beperkte set ontvangt de renderer veel meer gegevens dan een gericht wanddashboard gebruikt. Zijn JavaScript-hoofdthread moet berichten ontleden, het frontendtoestandsmodel bijwerken en bepalen of iets zichtbaars verandert.
-
-Goedkope panelen zijn extra gevoelig, omdat JavaScript, lay-out en tekenen sterk van één renderthread afhangen. Extra CPU-kernen helpen ander werk maar verwijderen die vertraging niet. Beperkt RAM maakt geheugenopruiming steeds verstorender naarmate de WebView groeit.
-
-### Gebruikelijke verschijnselen
-
-| Verschijnsel                                                                                                 | Waarschijnlijke oorzaak                                                         |
-| ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------- |
-| Vertraagde tikken, trage navigatie of haperend scrollen                                                      | Hoofdthreadwerk door een grote entiteitenstroom, zware kaarten of beide         |
-| Eén dashboardweergave is veel slechter dan de rest                                                           | Dure kaarten, cameradecodering, geschiedenisgegevens of een grote documentboom  |
-| De hele weergave wordt leeg terwijl de omliggende interface blijft                                           | WebView-geheugendruk of rendererfout                                            |
-| Het dashboard wordt over dagen langzaam slechter                                                             | Geheugengroei, fragmentatie of een kaart die werk ophoopt                       |
-| Entiteiten stoppen met bijwerken en komen daarna in een uitbarsting                                          | WebSocket-onderbreking, opnieuw verbinden of een renderer die het niet bijhoudt |
-| Vergelijkbare panelen gedragen zich anders                                                                   | Andere inhoud, abonnement, WebView-versie, draaitijd of warmte                  |
-| Een originele NSPanel Pro wordt ongeveer tien uur na starten haperig en `guard_process.sh` gebruikt één kern | De recursieve toewijzing in de Zigbee-watchdog, met `E2BIG` als gevolg          |
-
-Geheugenopruiming pauzeert JavaScript af en toe om ongebruikt geheugen terug te winnen. Dicht bij de geheugengrens worden die pauzes langer en frequenter, wat tekenen kan blokkeren ook zonder crash van het Android-proces.
+1. Schakel op de pagina **Configureren** van het paneel **Netwerk-ADB** in, een geavanceerde instelling onder **Systeem**.
+2. Start het paneel opnieuw op.
+3. Schakel **Netwerk-ADB** weer uit als je klaar bent.

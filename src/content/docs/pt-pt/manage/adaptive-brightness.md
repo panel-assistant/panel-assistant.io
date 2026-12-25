@@ -1,54 +1,58 @@
 ---
 title: Brilho adaptativo
 description: O painel aprende a iluminação da divisão e ajusta o brilho do próprio ecrã sem precisar de uma automação do Home Assistant.
-sourceCommit: e0363f58e1f5d1e1ef290e2bc3b240e3a89b015c
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-O brilho adaptativo é uma função opcional do painel que aprende o padrão habitual de luz ambiente e ajusta o ecrã sem precisar de uma automação do Home Assistant. Está desativado por predefinição. Tanto o controlo manual como o controlo pelo Home Assistant continuam disponíveis, esteja a função ativa ou não.
+O brilho adaptativo aprende o padrão habitual de luz ambiente à volta do painel e ajusta o brilho do ecrã em conformidade. Está desativado por predefinição.
+
+<a id="turn-it-on"></a>
+
+## Ativar o brilho adaptativo
+
+1. Selecione **Visitar** na página do dispositivo do painel no Home Assistant e abra **Configurar**.
+2. Procure o cartão **Ecrã**. Se a **Fonte de luz ambiente** não aparecer, selecione **Avançado** no topo da página.
+3. Deixe a **Fonte de luz ambiente** em branco para utilizar o sensor de luz do próprio painel. Se o painel não tiver esse sensor, se este não for adequado ou se outro estiver mais bem posicionado, selecione a entidade de iluminância de outro sensor no Home Assistant.
+4. Ative o **Brilho automático**.
+
+Sem uma fonte de luz a funcionar, o brilho adaptativo fica indisponível. Alterar o brilho do ecrã não requer acesso root, mas a possibilidade de ler o sensor de luz do próprio painel pode depender do modelo.
 
 ![O separador Configurar da interface web do painel, com o cartão Ecrã a mostrar a fonte de luz ambiente, o brilho automático, o nível mínimo, a sensibilidade e o gráfico diário de aprendizagem da luz ambiente](/screenshots/ui-configure-dark.png)
 
-<a id="choose-the-light-source"></a>
+O painel aprende o padrão habitual de luz para cada hora do dia com base em até sete dias de leituras. Com uma entidade do Home Assistant, pode começar por usar até sete dias do histórico registado dessa entidade.
 
-## Escolher a fonte de luz
+<a id="tune-it"></a>
 
-Abra **Configurar**, depois **Ecrã**, e escolha a **Fonte de luz ambiente**:
+## Ajustar o brilho adaptativo
 
-- Deixe o campo em branco para utilizar o sensor de luz do painel, se tanto o perfil de hardware ativo como a verificação de capacidades do painel em funcionamento o disponibilizarem.
-- Selecione uma entidade de iluminância do Home Assistant se o painel não tiver um sensor adequado ou se um sensor noutro ponto da divisão refletir melhor a luz que as pessoas veem.
+Estas definições avançadas aparecem assim que ativa o **Brilho automático**. Se não aparecerem, selecione **Avançado** no topo da página.
 
-Para uma fonte do Home Assistant, o painel subscreve apenas essa entidade, sem receber o fluxo completo de estados. Se nenhuma das fontes estiver disponível, a aplicação do painel mantém o controlo adaptativo indisponível e não tenta estimar a luz pela hora do dia.
+- O **Nível mínimo** define o valor mais baixo que o controlo automático pode escolher, entre 4% e 99%. Aumente-o se o ecrã ficar demasiado escuro.
+- O **Nível máximo** limita o brilho automático a um valor entre 5% e 100%, acima do mínimo escolhido. Reduza-o se o ecrã ficar demasiado claro.
+- A **Sensibilidade**, com um valor predefinido de 50%, determina a intensidade com que o ecrã reage a uma alteração duradoura ou brusca da luz habitual. Reduza-a se o brilho do ecrã mudar bruscamente quando acende um candeeiro. A 0%, o brilho segue apenas o padrão aprendido.
 
-Quando a fonte é uma entidade de iluminância do Home Assistant, o painel pode usar até sete dias do histórico dessa entidade para iniciar a aprendizagem. Assim, o brilho automático tem um ponto de partida sem ter de esperar por novas leituras. Para tal, a entidade tem de estar a ser registada e o serviço de histórico do Home Assistant tem de estar disponível. Se não receber histórico utilizável, o painel começa a aprender a partir das novas leituras.
+Nenhum dos níveis limita o brilho manual. Durante a fase inicial de aprendizagem, o brilho do ecrã segue a luz medida, independentemente da **Sensibilidade**.
 
-<a id="turn-it-on-and-tune-it"></a>
+O gráfico de sete dias mostra o intervalo observado, o valor de referência aprendido e o nível proposto.
 
-## Ativar e ajustar
+<a id="change-brightness-by-hand"></a>
 
-Ative o **Brilho automático** no mesmo cartão Ecrã. O controlador guarda até sete dias de histórico de luz ambiente no painel e aprende o padrão habitual para cada hora do dia. Um aumento breve acima desse padrão, como quando se acende uma luz na divisão, pode elevar o nível proposto acima do valor de referência.
+## Alterar o brilho manualmente
 
-O **Nível mínimo** define o valor mais baixo que o controlo automático propõe e reajusta o intervalo aprendido entre o **Nível mínimo** e o **Nível máximo**. Pode variar entre 4% e 99%. O limite de 4% corresponde ao mínimo da própria retroiluminação, que nunca se apaga. Abaixo desse valor, o controlo mudaria sem efeito no ecrã. O mínimo não se aplica ao brilho manual, que pode ser definido abaixo desse valor.
+Após uma alteração manual, o controlo automático tem pouca influência no início e recupera gradualmente o controlo total ao longo de quatro horas. Selecione **Retomar o modo totalmente automático** em **Configurar** para voltar de imediato ao controlo automático total.
 
-O **Nível máximo** limita o brilho automático a um valor entre 5% e 100%, acima do mínimo escolhido. Não limita o brilho manual.
+<a id="start-learning-again"></a>
 
-A **Sensibilidade** determina quanto da diferença em relação ao padrão aprendido se aplica ao ecrã, depois de o controlador concluir que a diferença é real. A 0%, ignora a diferença e usa apenas o padrão aprendido. Valores mais baixos dão uma resposta mais estável. O valor predefinido de 50% deixa a mesma margem para ajustar em ambos os sentidos. O controlo só reage a um aumento breve de luz depois de este durar tempo suficiente ou de subir com rapidez suficiente. Durante a fase inicial, o brilho segue as leituras de luz suavizadas, independentemente da Sensibilidade. A definição começa a produzir efeito enquanto o modelo continua a aprender.
+## Reiniciar a aprendizagem
 
-O gráfico de sete dias mostra o intervalo observado, a referência aprendida e o nível proposto, antes ou durante a utilização do controlo automático. As alterações não guardadas ao Nível mínimo, ao Nível máximo e à Sensibilidade aparecem na pré-visualização sem reescrever o histórico guardado.
+Depois de mudar o painel de sítio, selecione **Limpar o histórico aprendido**, junto a **Retomar o modo totalmente automático**. Faça o mesmo quando a última semana já não for representativa da iluminação da divisão.
 
-O histórico está associado à fonte escolhida e a um contexto aproximado de local e hora, com base na localização e no fuso horário do Home Assistant. Uma alteração significativa da localização, do fuso horário ou da fonte inicia um histórico separado para que o painel não aplique o que aprendeu noutro contexto.
+Após a confirmação, o painel apaga os sete dias de histórico de luz ambiente correspondentes à fonte de luz, à localização e ao fuso horário atuais. A fonte de luz e a definição de **Brilho automático** mantêm-se.
 
-<a id="manual-changes-and-recovery"></a>
+Mudar a fonte de luz inicia um histórico separado. O mesmo acontece se a localização ou o fuso horário mudar significativamente no Home Assistant.
 
-## Alterações manuais e reposição
+<a id="use-it-from-home-assistant"></a>
 
-O ajuste manual do brilho regista uma preferência temporária durante quatro horas, para que o controlador não contrarie imediatamente quem fez a alteração. Os ajustes automáticos começam com 20% de influência e recuperam todo o controlo de forma gradual ao longo de quatro horas. Selecione **Retomar o modo totalmente automático** para terminar logo a preferência.
+## Utilizar o brilho adaptativo no Home Assistant
 
-Selecione **Limpar o histórico aprendido** se mudar o painel de sítio, alterar a fonte de luz ou se a última semana já não for representativa da divisão. Após confirmação, esta opção apaga os sete dias de histórico de luz ambiente para a fonte e o contexto atuais e reinicia a aprendizagem. A fonte escolhida e a definição do Brilho automático mantêm-se.
-
-O brilho adaptativo usa a definição normal de brilho do ecrã do Android e dispensa acesso root. A leitura do sensor de luz depende ainda da forma como se acede ao sensor no hardware em questão. O perfil ativo e a verificação de capacidades do painel em funcionamento determinam se o sensor está disponível.
-
-<a id="home-assistant-control"></a>
-
-## Controlo pelo Home Assistant
-
-Nos painéis em que está disponível, `switch.<panel>_auto_brightness` ativa ou desativa o mesmo controlador. O brilho do ecrã continua em `light.<panel>_screen`, pelo que uma alteração de brilho feita no Home Assistant cria a mesma preferência temporária que uma alteração no painel. Use **Retomar o modo totalmente automático** na página Configurar para voltar diretamente ao nível aprendido.
+Se estiver disponível no seu painel, `switch.<panel>_auto_brightness` ativa ou desativa o brilho adaptativo. Alterar `light.<panel>_screen` conta como uma alteração manual.

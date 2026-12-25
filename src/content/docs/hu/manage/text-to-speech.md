@@ -1,33 +1,32 @@
 ---
 title: Szövegfelolvasás
-description: Home Assistant-szövegfelolvasás és Assist-közlemények lejátszása a panel hangszóróján.
+description: A Home Assistant üzeneteinek felolvasása a panel hangszóróján.
 verifiedAppVersion: 1.0.8
-sourceCommit: e0363f58e1f5d1e1ef290e2bc3b240e3a89b015c
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
-
-Bármely Home Assistant-szövegfelolvasó hang, például a Piper vagy a Home Assistant Cloud hangja, megszólalhat a panel médialejátszóján. A hangszóró használatához nem kell mikrofon, és a hangasszisztenst sem kell bekapcsolni.
-
-<a id="play-an-announcement-with-the-voice-assistant-on"></a>
-
-## Közlemény lejátszása bekapcsolt hangasszisztenssel
-
-Ha a panelnek van mikrofonja, és a [hangasszisztense](/hu/manage/voice-assistant/) be van kapcsolva, az `assist_satellite.announce` közvetlenül a panelen olvassa fel az üzenetet, igény szerint rövid jelzőhang után.
 
 <a id="use-a-text-to-speech-voice"></a>
 
 ## Szövegfelolvasó hang használata
 
-Válassz egy beállított szövegfelolvasó motort és a panel `media_player` entitását. Például így olvastathatsz fel egy üzenetet:
+A panelen a Home Assistant bármely szövegfelolvasó hangja megszólalhat, például a Piper. Ehhez sem mikrofonra, sem hangasszisztensre nincs szükség. A hang továbbításához továbbra is működő útvonal szükséges a Home Assistant és a panel között.
 
-```yaml
-action: tts.speak
-target:
-  entity_id: tts.piper
-data:
-  media_player_entity_id: media_player.living_room_panel
-  message: 'A mosógép végzett'
-```
+1. Ha szükséges, [állítsd be a hangerőt](/hu/reference/api/#automating-a-panel-from-home-assistant) a panel médialejátszóján.
+2. Add hozzá ezt a műveletet az automatizálásodhoz. A `tts.piper` helyére írd a szövegfelolvasó hang entitásazonosítóját, a `media_player.living_room_panel` helyére pedig a panel médialejátszójának entitásazonosítóját:
 
-Cseréld ki mindkét entitásazonosítót a saját Home Assistantodban szereplő azonosítóra. A motor előállítja a hangot, a Panel Assistant pedig a panel meglévő natív kapcsolatán küldi el a lejátszási utasítást. A hang továbbításához a Home Assistant és a panel között működő hálózati útvonal szükséges.
+   ```yaml
+   action: tts.speak
+   target:
+     entity_id: tts.piper
+   data:
+     media_player_entity_id: media_player.living_room_panel
+     message: 'The washing machine has finished'
+   ```
 
-Ha szükséges, előre állítsd be a panel médialejátszójának hangerejét. Ha több helyiségben szeretnéd felolvasni az üzenetet, add meg a panelek médialejátszó-entitásainak listáját a `media_player_entity_id` mezőben.
+Ha több helyiségben szeretnéd felolvastatni az üzenetet, add meg a panelek médialejátszóinak listáját a `media_player_entity_id` mezőben.
+
+<a id="announce-with-the-voice-assistant"></a>
+
+## Közlemény lejátszása a hangasszisztenssel
+
+Ha a [hangasszisztens](/hu/manage/voice-assistant/) be van kapcsolva, az `assist_satellite.announce` is felolvashatja az üzenetet, igény szerint rövid jelzőhang után. Ehhez mikrofonnal rendelkező panel szükséges.

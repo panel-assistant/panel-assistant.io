@@ -1,31 +1,60 @@
 ---
 title: Paneelaccount en netwerkbeveiliging
 description: Kies het Home Assistant-account van je paneel en plan de netwerktoegang.
-sourceCommit: 1969c9acf0faa42c05410c5b96af34f9e6b10eb4
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-## Welk Home Assistant-account gebruikt het paneel?
+Wil je een paneel toegang geven tot dashboards zonder toegang tot de instellingen van Home Assistant, meld het dan aan als gebruiker zonder beheerdersrechten. [Maak die gebruiker eerst aan](https://www.home-assistant.io/docs/configuration/user-configuration/) als dat nodig is. Een zijbalkitem verbergen beperkt de toegang ertoe niet.
 
-Wanneer je vanuit Panel Assistant een nieuw paneel toevoegt, begint de browseraanmelding doorgaans met het Home Assistant-account waarmee je al op je computer bent aangemeld. Dat account kan dashboards laden en met Home Assistant communiceren volgens zijn rechten.
+<a id="change-the-panels-sign-in"></a>
 
-Bij een nieuwe netwerkinstallatie met Panel Assistant 1.1 en een compatibele paneelapp kan het paneel overschakelen naar het gedeelde Panel Assistant-account dat alleen lokaal bruikbaar is. Daarvoor moet je het paneel als Home Assistant-beheerder instellen en moet het paneel via een vertrouwde HTTPS-verbinding met Home Assistant verbinden. Panel Assistant maakt deze gebruiker zonder beheerdersrechten zo nodig aan. USB-installaties en panelen die HTTP gebruiken, houden de aanmelding uit de configuratie. Bestaande panelen houden hun huidige aanmelding totdat je die zelf wijzigt. Je kunt een aparte bestaande gebruiker zonder beheerdersrechten gebruiken als je toegang tot dashboards wilt geven zonder toegang tot de instellingen van Home Assistant.
+## De aanmelding van het paneel wijzigen
 
-Home Assistant bewaart ook een standaarddashboard en thema per gebruiker. Een paneelgebruiker kan een wanddashboard en uiterlijk hebben zonder de keuzes op je telefoon of computer te veranderen. De ingebouwde renderer gebruikt dat standaarddashboard wanneer **Startdashboard** op **Auto** staat. Een dashboard dat in de paneelinstellingen is gekozen, heeft voorrang. Kies bij **Dashboard-thema** voor dit paneel **Home Assistant volgen**, **Licht** of **Donker**, zonder de keuze voor een lichte of donkere modus in het Home Assistant-profiel te veranderen. Een Home Assistant-thema met een eigen naam en slechts één modus blijft die modus gebruiken.
+1. Open **Panel Assistant** in Home Assistant, selecteer het paneel en open het tabblad **Configureren**.
+2. Kies onder **Inloggen via de browser** voor **Opnieuw verbinden** en **Link kopiëren**.
+3. Open de link in een privévenster van je browser.
+4. Meld je aan als de bestaande Home Assistant-gebruiker die het paneel moet gebruiken. Laat de browser terugkeren naar het paneel.
+5. Zie je onder **Instellingen → Systeem → Reparaties** de melding **Bevestig de Home Assistant-gebruiker voor &lt;panel&gt;**, kies dan **Controleren en bevestigen**. Verstuur het formulier alleen als de genoemde gebruiker degene is die je hebt gekozen.
 
-Je kunt de paneelgebruiker eigen zijbalkitems en een eigen volgorde, taal, tijdzone en getal-, datum- en tijdnotatie geven onder **Home Assistant → Gebruikersprofiel → Algemeen**. Zijbalkvoorkeuren doen ertoe wanneer de zijbalk zichtbaar is; de ingebouwde renderer verbergt de vastgezette zijbalk bij de eerste start. Een zijbalkitem verbergen beperkt de toegang ertoe niet. Zie de [Home Assistant-handleiding voor gebruikersprofielen](https://www.home-assistant.io/docs/configuration/user-configuration/) voor deze accountinstellingen.
+Kan je browser het paneel niet bereiken, maak dan verbinding met het netwerk van het paneel. Of open **Configureren** op het paneel zelf en meld je daar aan.
 
-### De aanmelding van het paneel wijzigen
+<a id="which-account-a-new-panel-uses"></a>
 
-Open **Panel Assistant** in Home Assistant, selecteer het paneel en open het tabblad **Configureren**. Kies onder **Inloggen via de browser** voor **Opnieuw verbinden** en **Link kopiëren**. Open die link in een privévenster, meld je bij Home Assistant aan als de bestaande gebruiker die het paneel moet gebruiken en laat de browser terugkeren naar het paneel. Een privévenster helpt als je gewone browser al als beheerder is aangemeld. Je kunt ook **Configureren** rechtstreeks op het paneel openen en daar browseraanmelding starten. Meldt Home Assistant daarna een afwijkende paneelgebruiker onder **Instellingen → Reparaties**, bevestig dan dat de genoemde nieuwe gebruiker degene is die je hebt gekozen.
+## Welk account een nieuw paneel gebruikt
 
-De browser moet zowel Home Assistant als het lokale adres van het paneel kunnen bereiken om de aanmelding af te ronden. Ook het paneel moet Home Assistant kunnen bereiken. Heb je Configureren op afstand via Home Assistant geopend maar kan je browser het lokale paneeladres niet bereiken, rond de aanmelding dan af terwijl je op het netwerk van het paneel zit of rechtstreeks op het paneel.
+Een nieuw paneel gebruikt doorgaans eerst het Home Assistant-account waarmee je op je computer bent aangemeld, met de rechten van dat account. Bij USB-installaties en op panelen die HTTP gebruiken, blijft het paneel aangemeld met het account dat je bij de configuratie hebt gebruikt. Bestaande panelen houden hun huidige account totdat je het wijzigt.
+
+Als aan alle volgende voorwaarden is voldaan, kan een nieuw paneel overschakelen naar het gedeelde Panel Assistant-account. Dit account is alleen lokaal te gebruiken en heeft geen beheerdersrechten:
+
+- je installeert via het netwerk met Panel Assistant 1.1 en een compatibele paneelapp;
+- je bent Home Assistant-beheerder wanneer je het paneel instelt;
+- het paneel maakt via een vertrouwde HTTPS-verbinding contact met Home Assistant.
+
+<a id="give-the-panel-its-own-dashboard"></a>
+
+## Geef het paneel een eigen dashboard
+
+Home Assistant bewaart een standaarddashboard en thema per gebruiker. Heeft het paneel een eigen gebruiker, dan kun je beide wijzigen zonder dat dit gevolgen heeft voor je telefoon.
+
+Met de [ingebouwde renderer](/nl/manage/built-in-renderer/) kun je ze ook voor dit paneel instellen op het tabblad **Configureren**:
+
+- **Startdashboard**: kies een dashboard of kies **Auto** om het standaarddashboard van de paneelgebruiker te gebruiken.
+- **Dashboardthema**: kies **Licht**, **Donker** of **Home Assistant volgen**. Een thema met slechts één modus [blijft die modus gebruiken](/nl/manage/built-in-renderer/#theming).
+
+<a id="put-the-panel-on-a-separate-network"></a>
 
 ## Zet het paneel op een afzonderlijk netwerk
 
-Een paneel kan een VLAN zonder internettoegang gebruiken als je firewall het paneel en Home Assistant elkaar laat bereiken en een browser op je netwerk het paneel kan bereiken wanneer iemand moet aanmelden. Het paneel gebruikt het lokale adres van Home Assistant voor de aanmelding en het dashboard. Home Assistant moet het paneel ook kunnen bereiken voor beheer en updates.
+Een paneel kan een VLAN zonder internettoegang gebruiken als je firewall nog steeds toestaat dat:
 
-Panel Assistant kan een geverifieerde update voor de paneelapp ophalen op de machine waarop Home Assistant draait en die via het lokale netwerk naar het paneel sturen. Home Assistant heeft nog steeds toegang tot de updatebron nodig. Op ondersteunde panelen kan Panel Assistant ook een geverifieerde WebView-update ophalen en via de geauthenticeerde verbinding van het paneel sturen, ook tijdens een update van de paneelapp. Die route werkt zonder internettoegang op het paneel zelf. Als Home Assistant het WebView-bestand niet kan leveren, probeert het paneel het rechtstreeks te downloaden. Bij een eerste netwerkinstallatie downloadt het paneel het bestand tijdens de beheerde WebView-stap ook rechtstreeks. Voor zulke rechtstreekse downloads heeft het paneel internettoegang nodig. Houd ook rekening met de [WebView-updateroute](/nl/hardware/guides/update-the-webview/) die je paneel ondersteunt.
+- het paneel en Home Assistant elkaar bereiken;
+- een browser op je netwerk het paneel bereikt voor de aanmelding;
+- Home Assistant de updatebron bereikt.
 
-Netwerkscheiding beperkt welke apparaten de webinterface en API van het paneel kunnen bereiken. Ze vermindert niet de rechten van een Home Assistant-account dat al op het paneel is aangemeld. Gebruikt het paneel een beheerdersaccount, dan blijft dat een beheerdersaanmelding, ook op een geïsoleerd VLAN. Kies het account en de firewallregels passend bij wat je aan de muur en op het lokale netwerk vertrouwt.
+In de beveiligingsreferentie staat [welke poorten het paneel kan openen](/nl/reference/security/#what-the-panel-opens).
 
-De webinterface en gewone bediening van het paneel gaan uit van een vertrouwd lokaal netwerk. Zie de [beveiligingsreferentie](/nl/reference/security/) voor het vertrouwensmodel.
+Met deze toegang kan Panel Assistant updates voor de paneelapp versturen en op ondersteunde panelen ook updates voor WebView.
+
+Het paneel heeft internettoegang nodig om WebView te downloaden bij een eerste netwerkinstallatie of wanneer Home Assistant [WebView niet kan leveren](/nl/hardware/guides/update-the-webview/).
+
+Een afzonderlijk netwerk beperkt de rechten van het paneelaccount niet. De webinterface en gewone bediening van het paneel gaan uit van een [vertrouwd lokaal netwerk](/nl/reference/security/).

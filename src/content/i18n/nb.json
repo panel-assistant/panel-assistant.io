@@ -231,5 +231,20 @@
   "hero.stage.a": "Seks korte scener: raske dashbord, en taleassistent, varsler, en skjerm som dimmes og går i dvale, oppdateringer fra Home Assistant og til slutt sikkerhetskopier, entiteter og logger.",
   "hero.stage.b": "Et panel blir funnet på nettverket eller installert via USB fra nettleseren. Deretter fullfører en veiviser oppsettet.",
   "hero.stage.c": "Et veggpanel og Home Assistant-vinduet som styrer det, er synkronisert. Panelet legges til fra Home Assistant, reagerer på berøring, går i dvale, våkner og svarer på en muntlig forespørsel.",
-  "hero.stage.d": "Fem ulike veggpaneler viser det samme Home Assistant-dashbordet, lyser opp, dimmes og våkner samtidig."
+  "hero.stage.d": "Fem ulike veggpaneler viser det samme Home Assistant-dashbordet, lyser opp, dimmes og våkner samtidig.",
+  "sidebar.change_dashboard": "Bytt dashbord",
+  "sidebar.dashboard_kiosk_lock": "Dashbord og kiosklås",
+  "sidebar.fix_maintain": "Feilsøking og vedlikehold",
+  "sidebar.rescue_panel": "Få liv i et panel som har låst seg",
+  "sidebar.slow_dashboard": "Tregt dashbord",
+  "sidebar.update_webview": "Oppdater WebView",
+  "sidebar.send_support_report": "Send en rapport til kundestøtte",
+  "sidebar.remove_panel_assistant": "Fjern Panel Assistant",
+  "sidebar.firmware_root": "Fastvare og root-tilgang",
+  "sidebar.firmware_versions": "Fastvareversjoner",
+  "sidebar.root_access": "adb og root-tilgang",
+  "sidebar.firmware_backup": "Sikkerhetskopiering og gjenoppretting av fastvare",
+  "sidebar.entities_services": "Entiteter og tjenester",
+  "sidebar.frontend_floor": "Minstekrav for det moderne brukergrensesnittet",
+  "sidebar.replace_panel": "Bytt ut et defekt panel"
 }

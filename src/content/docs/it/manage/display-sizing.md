@@ -1,30 +1,28 @@
 ---
-title: Dimensionamento del display
-description: Adattare le dimensioni di una plancia Home Assistant su un pannello al suo aspetto in un browser desktop, regolando densità e dimensione del testo.
-sourceCommit: 33ce23572aefb327319703efb255e5129b71ecbf
+title: Dimensioni dello schermo
+description: Regola la densità e le dimensioni del testo per far corrispondere le dimensioni di una plancia di Home Assistant sul pannello a quelle nel browser desktop.
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-Una plancia di Home Assistant progettata in un browser desktop viene spesso visualizzata con dimensioni errate su un pannello a parete con Android: le schede sono troppo grandi e hanno i bordi tagliati, oppure sono troppo piccole. Su un telefono la visualizzazione rimane di solito sostanzialmente in linea con quella desktop, ma sui pannelli spesso non è così, perché i produttori li forniscono con una densità di sistema e un fattore di scala dei caratteri poco adatti allo schermo fisico. L'app del pannello ti offre due controlli, **Densità logica (dpi)** e **Dimensioni del testo**, in **Installa** e poi in **Dimensioni dello schermo**, per riportare in linea la disposizione e il testo. Di solito servono entrambi.
+Se le schede sul pannello sono troppo grandi, tagliate o troppo piccole, modifica la densità e le dimensioni del testo.
 
-## Come usarlo
+1. Apri la stessa plancia in un browser desktop.
+2. In Home Assistant, scegli il pannello nella barra laterale di Panel Assistant. Apri **Installa**, poi **Dimensioni dello schermo**.
+3. Modifica **Densità logica (dpi)** finché la disposizione corrisponde a quella nel browser. Una densità più alta ingrandisce tutto, una più bassa rimpicciolisce tutto.
+4. Regola **Dimensioni del testo** finché anche il testo ha le stesse dimensioni. Questo controllo modifica il testo nella plancia, mentre la densità modifica l'intera disposizione.
 
-Il riquadro **Dimensioni dello schermo** nella scheda **Installa** del pannello imposta una densità logica e dimensioni del testo personalizzate, le applica in tempo reale oppure ripristina la densità di base di fabbrica di Android. Entrambe le impostazioni vengono mantenute dopo un riavvio, perché sono impostazioni di sistema di Android.
+Le modifiche si applicano in tempo reale e vengono mantenute dopo un riavvio. **Ripristina** riporta la densità al valore di base di fabbrica di Android e le dimensioni del testo a 1.0.
 
-:::note
-Questo richiede un metodo di accesso privilegiato approvato: normalmente il `su` del produttore o l'[helper root](https://github.com/panel-assistant/android/blob/main/helper/README.md). Anche un pannello compatibile senza root, il cui accesso avanzato facoltativo sia già stato approvato sul pannello, può effettuare queste precise modifiche al display. Quando nessun metodo supportato è pronto, la scheda rimane visibile ma bloccata.
-:::
+<a id="if-display-sizing-is-locked"></a>
 
-Per regolarlo, apri la stessa plancia in un browser desktop come riferimento. Riduci la densità finché la disposizione corrisponde (entrano più schede), poi ritocca la dimensione del testo finché anche il testo corrisponde. I valori adatti dipendono dall’installazione oltre che dal modello: dalla risoluzione del pannello, dalla distanza a cui si trovano le persone e da come è progettata la plancia.
+## Se la funzione Dimensioni dello schermo è bloccata
 
-Alcuni modelli supportati includono una densità consigliata e, nella maggior parte di questi casi, anche una dimensione del testo. Quando un pannello privo di un metodo di accesso privilegiato comunica i valori consigliati durante la configurazione tramite ADB, Panel Assistant prova ad applicarli tramite ADB. Registra i valori precedenti prima di modificarli e prova a ripristinarli durante la rimozione. Se il ripristino non riesce, l’errore viene registrato e la rimozione può comunque concludersi.
+Al momento l'app non può modificare queste impostazioni su questo pannello. Se il pannello usa il [motore di rendering integrato](/it/manage/built-in-renderer/), modifica invece **Zoom (%)** nella scheda **Configura**.
 
-## I due controlli
+Per modificare le dimensioni dello schermo di solito serve l'accesso root del produttore (`su`) o l'[helper root](https://github.com/panel-assistant/android/blob/main/helper/README.md). Anche senza questi due strumenti, la funzione può funzionare se il firmware del pannello lo consente.
 
-| Controllo                | Cosa modifica                                                                                                                                                                                                                                                    | Meccanismo                           |
-| ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------ |
-| **Densità logica (dpi)** | L'intera disposizione. L'area di visualizzazione effettiva in dp è `physical px ÷ (density / 160)`. Una densità più bassa permette di visualizzare più elementi, avvicinandosi all'area di visualizzazione più ampia di un desktop; una più alta li ingrandisce. | `wm density <n>`                     |
-| **Dimensioni del testo** | Il testo nella plancia. La scala del carattere di sistema di Android diventa il `textZoom` della WebView (`textZoom = scale × 100`).                                                                                                                             | `settings put system font_scale <f>` |
+<a id="recommended-values"></a>
 
-L'output di `wm density` di Android chiama il valore di base di fabbrica `Physical density`. Questa etichetta è fuorviante: è la densità usata da Android per la disposizione quando si rimuove un'impostazione personalizzata, non una misura dei pixel per pollice del display. L'app del pannello la indica come **base di fabbrica** e mostra un PPI fisico solo per i profili hardware le cui dimensioni dello schermo sono state verificate indipendentemente.
+## Valori consigliati
 
-Modificare soltanto la densità ridimensiona la disposizione, ma può lasciare il testo di dimensioni errate rispetto al desktop; la scala del carattere corregge il testo. Regolare entrambi i valori insieme è ciò che allinea un pannello al browser in cui è stata progettata la plancia.
+Alcuni modelli supportati includono una densità consigliata e, nella maggior parte di questi casi, anche una dimensione del testo. Se un pannello privo sia di `su` sia dell'helper root comunica questi valori, Panel Assistant prova ad applicarli durante la configurazione tramite ADB. Prova a ripristinare i valori precedenti quando [rimuove l'app](/it/manage/removal-risks/).

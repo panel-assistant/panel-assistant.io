@@ -1,51 +1,103 @@
 ---
 title: Aktualizacje i odzyskiwanie
-description: Utrzymywanie aktualnej aplikacji na panelu i możliwości odzyskiwania po problemach.
-sourceCommit: c767698ee466b6058bbede6cc7674de3040b2854
+description: Jak aktualizować aplikację na panelu i co można odzyskać w razie problemów.
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
+
+<a id="updating-a-panel"></a>
 
 ## Aktualizowanie panelu
 
-**Z Home Assistant.** Każdy panel ma encję aktualizacji. Gdy opublikowana zostaje nowsza wersja, encja ją oferuje, a instalację uruchamia się przyciskiem; Panel Assistant instaluje aktualizację i potwierdza, że panel wrócił do prawidłowego działania. Używaj tej drogi. [Informacje o wydaniu](/pl/release-notes/) opisują zmiany w każdej wersji.
+1. Aby mieć pewność, że masz kopię zapasową, najpierw [ją utwórz](#make-a-backup).
+2. W Home Assistant otwórz **Ustawienia → System → Aktualizacje** i znajdź encję aktualizacji panelu.
+3. Jeśli dostępna jest nowsza wersja, zainstaluj ją. Panel Assistant potwierdzi, że panel znów działa prawidłowo.
 
-Aktualizacja rozpoczyna się, gdy Panel Assistant lub ty jawnie jej zażądacie. Aplikacja panelu nie instaluje zaplanowanych aktualizacji. Instaluj aktualizacje aplikacji panelu przez Home Assistant. Karta **Instalacja** panelu nie oferuje już osobnego wyboru wersji aplikacji.
+Na obsługiwanych panelach aktualizacja może też zainstalować zgodny System WebView, który wyświetla pulpit. Jeśli ten etap nie zostanie ukończony, wybierz **Spróbuj ponownie** w [naprawie](/pl/home-assistant/repairs/) dotyczącej aktualizacji panelu. W przypadku pozostałych paneli zobacz [aktualizowanie systemowego WebView](/pl/hardware/guides/update-the-webview/).
 
-Aktualizacja aplikacji panelu uruchomiona z Home Assistant może też zainstalować zweryfikowany, zgodny System WebView na obsługiwanych panelach. Jeśli etap silnika przeglądarki pozostaje niedokończony, użyj działania **Spróbuj ponownie** w naprawie aktualizacji. Przed zażądaniem kolejnej próby sprawdza ono dotychczasową pracę; nie ma zaplanowanego ponawiania. Pozostałe panele nadal wymagają Sklepu Play, firmware producenta lub ręcznej metody opisanej w [aktualizowaniu systemowego WebView](/pl/hardware/guides/update-the-webview/).
+<a id="automatic-updates"></a>
 
-Od wersji 1.0.5 aplikacji panelu obsługiwany panel z rootem pozostawia sieciowe ADB w stanie określonym przez firmware, a właściciel może włączyć **Keep ADB off** na stronie ustawień samego panelu, aby sieciowe ADB pozostało wyłączone, przy czym w obu przypadkach Panel Assistant zarządza panelem przez uwierzytelnione połączenie aplikacji. Aktualizacje aplikacji i obsługiwane czynności konserwacyjne używają tego połączenia i uprzywilejowanego instalatora panelu. Lokalna usługa odzyskiwania może ponownie otworzyć sieciowe ADB, jeśli połączenie aplikacji przestanie być odnawiane lub wymaga tego odzyskiwanie.
+### Automatyczne aktualizacje
+
+Panel Assistant 1.0 aktualizuje panel tylko na żądanie. W Panel Assistant 1.1 otwórz **Wszystkie panele → Ustawienia** i w sekcji **System** znajdź opcję **Aktualizuj panele automatycznie**.
+
+- **Włączona:** aktualizacja Panel Assistant instaluje też odpowiednią wersję aplikacji kolejno na każdym panelu. Jeśli panel jest wyłączony, otrzyma aktualizację po ponownym włączeniu.
+- **Wyłączona:** aktualizacje rozpoczynają się tylko na żądanie.
+
+W nowych instalacjach opcja jest domyślnie włączona. Jeśli panele były już dodane przed wersją 1.1, jest domyślnie wyłączona.
+
+<a id="panels-that-need-adb"></a>
 
 ### Panele wymagające ADB
 
-Gdy instalujesz aktualizację z Home Assistant, Panel Assistant automatycznie używa ADB dla paneli, które nie mogą same jej zainstalować. Jeśli panel przyjmuje połączenie bez dotknięcia ekranu, pierwotna zgoda na instalację Panel Assistant obejmuje też utworzenie i zapisanie klucza ADB do przyszłych aktualizacji. Jeśli panel wymaga zatwierdzenia na ekranie, Home Assistant zgłasza naprawę wskazującą panel i rozpoczynającą autoryzację. Wykonaj naprawę, aby zatwierdzić monit na tym panelu.
+Niektóre panele nie mogą samodzielnie instalować aktualizacji aplikacji. Panel Assistant aktualizuje je przez ADB, czyli połączenie służące do debugowania systemu Android.
+
+Jeśli panel wymaga zgody, Home Assistant wyświetla naprawę z nazwą panelu. Postępuj zgodnie z instrukcjami naprawy i zatwierdź monit na tym panelu.
+
+Później możesz [wycofać zgodę](/pl/install/prepare-a-panel/#1-developer-options-and-debugging-are-on).
+
+<a id="a-panel-that-cannot-be-updated"></a>
 
 ### Panel, którego nie można zaktualizować
 
-Niektóre panele można aktualizować tylko przez ADB, ponieważ nie mają sposobu samodzielnej instalacji aplikacji. Na nich ADB nie jest udogodnieniem: stanowi całą drogę aktualizacji. Gdy przestanie działać, panel nadal działa normalnie, ale bez ostrzeżenia pozostaje przy posiadanej wersji. Home Assistant pokazuje wtedy naprawę wskazującą panel.
+Jeśli ADB przestanie działać na panelu, który go wymaga, panel nadal działa w bieżącej wersji. Gdy Home Assistant wykryje problem, wyświetli naprawę z nazwą panelu. W Panel Assistant 1.1 w przypadku podłączonego panelu zwykle następuje to po nieudanej aktualizacji.
 
-Zwykle przyczyną jest zmiana na panelu, a nie w Home Assistant. Aktualizacja firmware producenta, przywrócenie ustawień fabrycznych lub opcja producenta przywracająca fabryczne oprogramowanie mogą wyłączyć opcje programistyczne Androida, a wraz z nimi ADB. Nic wtedy nie ostrzega, ponieważ z punktu widzenia panelu wszystko jest w porządku.
+Aktualizacja oprogramowania układowego od producenta, przywrócenie ustawień fabrycznych lub opcja producenta przywracająca fabryczne oprogramowanie mogą wyłączyć ADB. Na większości paneli ponowne włączenie opcji programistycznych i debugowania USB przywraca możliwość aktualizacji. Zobacz [przygotowanie panelu](/pl/install/prepare-a-panel/#1-developer-options-and-debugging-are-on).
 
-Ponowne włączenie opcji programistycznych i debugowania USB przywraca drogę aktualizacji na większości paneli. Kroki są takie same jak przy pierwszym przygotowaniu panelu: zobacz [przygotowanie panelu](/pl/install/prepare-a-panel/#1-opcje-programisty-i-debugowanie-są-włączone). Dostęp do tych ustawień różni się między panelami, a niektórzy producenci ukrywają je za sekwencją dotknięć na ekranie Informacje.
+Użyj kabla USB, jeśli naprawa nadal się wyświetla lub panel sam wyłącza debugowanie sieciowe. Tak dzieje się na przykład w Meta Portal po ponownym uruchomieniu i w Shelly Wall Display po resecie.
 
-Jeśli naprawa pozostaje lub panel sam wyłącza debugowanie sieciowe, jak Meta Portal po ponownym uruchomieniu albo Shelly Wall Display po resecie, podłącz panel do komputera przez USB i uruchom instalator USB z Home Assistant, zgodnie z [instalacją przez USB](/pl/install/install-over-usb/#zaczyna-się-w-home-assistant). Nie trzeba najpierw niczego usuwać: na panelu, który ma już aplikację, instalator niczego nie instaluje. Jeśli panel zapyta, zaznacz **Zawsze zezwalaj z tego komputera** i dotknij **Zezwól**; instalator ponownie włączy debugowanie sieciowe i poinformuje, że Panel Assistant znów może dotrzeć do panelu. Od tej chwili Home Assistant oferuje aktualizację panelu, która zachowuje jego ustawienia i historię.
+W Sonoff NSPanel Pro 120P połączenie przez USB może spowodować usunięcie aplikacji i ustawień panelu, więc [najpierw spróbuj przez sieć](/pl/hardware/panels/sonoff/nspanel-pro-120p/#turn-on-debugging).
 
-Jeśli Home Assistant pokazuje też **Zezwól na aktualizacje na …** dla panelu, jest on osiągalny, ale nie zaakceptował jeszcze tego Home Assistant. Otwórz tę naprawę albo przejdź do **Ustawienia**, **Urządzenia i usługi**, **Panel Assistant**, wybierz **Konfiguruj** dla panelu i **Zezwól na aktualizacje**, a następnie dotknij **Zezwól** na panelu, gdy zapyta.
+1. Jeśli panel jest podłączony na stałe do sieci elektrycznej, przed zdjęciem go ze ściany wyłącz zasilanie wyłącznikiem w rozdzielnicy. Nie włączaj go, dopóki panel jest podłączony do komputera.
+2. Podłącz panel do komputera przez USB.
+3. Uruchom instalator USB z Home Assistant zgodnie z instrukcją [instalacji przez USB](/pl/install/install-over-usb/#it-starts-inside-home-assistant). Nie musisz najpierw usuwać aplikacji.
+4. Jeśli panel zapyta, zaznacz **Zawsze zezwalaj z tego komputera** i dotknij **Zezwól**. Poczekaj, aż instalator poinformuje, że Panel Assistant znów może połączyć się z panelem.
+5. Zainstaluj aktualizację panelu z Home Assistant. Ustawienia i historia panelu zostaną zachowane.
+
+Jeśli Home Assistant pokazuje też **Zezwól na aktualizacje na …**, panel nie zaakceptował jeszcze tej instancji Home Assistant:
+
+1. Otwórz tę naprawę. Możesz też przejść do **Ustawienia**, **Urządzenia i usługi**, **Panel Assistant**, wybrać **Konfiguruj** dla panelu, a następnie **Zezwól na aktualizacje**.
+2. Gdy panel zapyta, zaznacz **Zawsze zezwalaj z tego komputera** i dotknij **Zezwól**.
+
+<a id="what-an-update-protects"></a>
 
 ## Co chroni aktualizacja
 
-Panel Assistant sprawdza panel przed wprowadzeniem jakichkolwiek zmian. Przed aktualizacją aplikacji panelu z Home Assistant Panel Assistant weryfikuje kopię zapasową ustawień panelu. W wersji 1.0.3 Panel Assistant przechowuje do pięciu kopii zapasowych na panel. W wersji 1.1 kopie zapasowe są przechowywane według wieku, a dla każdego panelu pozostaje też do pięciu najnowszych migawek zapisanych przed aktualizacją.
+Przed aktualizacją aplikacji panelu za pośrednictwem Home Assistant aplikacja Panel Assistant próbuje utworzyć i sprawdzić kopię zapasową ustawień panelu. Jeśli nie uda się utworzyć lub sprawdzić kopii:
 
-Przed zmianą, której nie jesteś pewien, samodzielnie utwórz kopię zapasową. W interfejsie internetowym panelu otwórz kartę **Instalacja**, wybierz **Pobierz kopię zapasową** w sekcji **Kopia zapasowa i przywracanie** i zachowaj pobrany plik. Podanie frazy hasłowej tworzy zaszyfrowany plik `.hpb`. Jeśli wyraźnie wybierzesz kopię bez szyfrowania, otrzymasz plik `.zip`.
+- **Panel Assistant 1.0** zatrzymuje aktualizację.
+- **Panel Assistant 1.1** zatrzymuje aktualizację, jeśli panel pozostaje zajęty. W większości pozostałych przypadków kontynuuje aktualizację bez nowej kopii zapasowej i wyświetla powiadomienie **Nie udało się utworzyć kopii zapasowej przed aktualizacją**.
 
-W Panel Assistant 1.1 nieukończone przywracanie włącza opcję **REST API** na panelu. Dzięki temu panel pozostaje dostępny przez sieć, gdy sprawdzasz wynik przywracania i ponawiasz próbę. Dotyczy to zarówno niepowodzenia, jak i przywrócenia tylko części kopii zapasowej. Jeśli przywracanie zostanie przerwane, aplikacja panelu włączy tę opcję przy następnym uruchomieniu. Aby ponownie ją wyłączyć, otwórz stronę ustawień panelu i wybierz **Konfiguracja** → **System** → **REST API**. Pomyślne przywrócenie zachowuje bieżące ustawienie REST API. Jeśli panel nie może zapisać zmiany, w wyniku przywracania pojawi się taka informacja, a aplikacja panelu ponowi próbę zapisu przy następnym uruchomieniu.
+Zobacz, [co zawierają kopie zapasowe i jak przywrócić dane z kopii](/pl/manage/install-safety/#backed-up-before-app-updates).
+
+<a id="make-a-backup"></a>
+
+### Tworzenie kopii zapasowej
+
+Zrób to przed każdą zmianą, co do której masz wątpliwości.
+
+1. Na pasku bocznym Panel Assistant wybierz panel i otwórz **Instalacja**.
+2. W sekcji **Kopia zapasowa i przywracanie** wybierz **Pobierz kopię zapasową**. Podaj hasło, aby otrzymać zaszyfrowany plik `.hpb`, lub wybierz niezaszyfrowany plik `.zip`. Zachowaj pobrany plik.
+
+Aby użyć kopii zapasowej na innym panelu, zobacz [Wymiana uszkodzonego panelu](/pl/manage/replace-a-panel/).
+
+<a id="if-a-restore-does-not-complete"></a>
+
+### Gdy przywracanie nie zostanie ukończone
+
+W Panel Assistant 1.1 nieudane, częściowe lub przerwane przywracanie włącza opcję **REST API** na panelu. Dzięki temu nadal możesz połączyć się z panelem przez sieć i ponowić próbę.
+
+Po przerwaniu przywracania aplikacja włącza tę opcję przy następnym uruchomieniu. Jeśli panel nie może zapisać zmiany, w wyniku przywracania pojawi się taka informacja. Aplikacja ponowi wtedy próbę przy następnym uruchomieniu.
+
+Aby wyłączyć tę opcję, otwórz **Konfiguruj** na panelu lub na jego stronie na pasku bocznym Panel Assistant. Opcję **REST API** znajdziesz w ustawieniach zaawansowanych w sekcji **System**. Nie możesz jej zmienić na stronie otwartej pod adresem panelu na innym urządzeniu.
+
+<a id="recovery"></a>
 
 ## Odzyskiwanie
 
-Pulpit, który nie ładuje się po aktualizacji, zwykle wskazuje na systemowy WebView lub sam pulpit. Panel ma własne zachowanie [uruchamiania i odzyskiwania](/pl/manage/built-in-renderer/#uruchamianie-i-odzyskiwanie) dla takiej sytuacji. [Rozwiązywanie problemów](/pl/manage/troubleshooting/) opisuje typowe przyczyny.
-
-Jeśli panel ścienny bez przycisków ma czarny ekran, zawieszony launcher lub zapętla się przy rozruchu, zacznij od poradnika [Odzyskiwanie dostępu do zawieszonego panelu](/pl/hardware/guides/rescue-a-stuck-panel/). Opisuje on zasady bezpieczeństwa, metody bez kasowania danych i sposoby odzyskiwania przewidziane przez producentów poszczególnych paneli.
-
-Odzyskiwanie poniżej poziomu aplikacji to inna sprawa. Panel Assistant nigdy nie zmienia firmware panelu, ale na niektórych panelach z rootem można ręcznie tworzyć i przywracać kopie partycji firmware. Opisuje to [kopia zapasowa i przywracanie firmware](/pl/hardware/guides/firmware-backup-and-restore/).
+- **Pulpit nie ładuje się po aktualizacji:** zobacz [Rozwiązywanie problemów](/pl/manage/troubleshooting/).
+- **Czarny ekran, zawieszona aplikacja startowa lub pętla rozruchowa na panelu ściennym bez przycisków:** zobacz [Odzyskiwanie dostępu do zawieszonego panelu](/pl/hardware/guides/rescue-a-stuck-panel/).
+- **Oprogramowanie układowe:** Panel Assistant nigdy go nie modyfikuje. Na niektórych panelach z rootem można ręcznie [utworzyć kopię zapasową oprogramowania układowego i przywrócić je z kopii](/pl/hardware/guides/firmware-backup-and-restore/).
 
 :::danger
-Przywracanie firmware jest eksperymentalne i nie zostało przetestowane na urządzeniu, które przestało działać. Traktuj pracę na partycjach panelu jako czynność mogącą pozostawić go niezdatnym do użytku i przed rozpoczęciem przeczytaj cały dokument.
+Przywracanie oprogramowania układowego jest eksperymentalne i nie zostało przetestowane na urządzeniu, którego nie da się uruchomić. Każda operacja na partycjach może sprawić, że panel stanie się niezdatny do użytku. Przed rozpoczęciem przeczytaj cały poradnik.
 :::

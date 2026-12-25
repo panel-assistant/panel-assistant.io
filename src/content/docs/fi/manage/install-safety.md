@@ -1,25 +1,8 @@
 ---
 title: Asennuksen turvallisuus
-description: Mitä Panel Assistant tarkistaa ennen paneelin muuttamista, miksi keskeytyneen asennuksen voi suorittaa uudelleen ja mitä ennen päivitystä varmuuskopioidaan.
+description: Miten paneeli varmuuskopioidaan, mitä ennen päivitystä varmuuskopioidaan ja miten toimia, jos asennus jää kesken.
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
-
-Panel Assistant asentaa ja päivittää paneeleja Home Assistantista. Asennus tuottaa saman tuloksen, suoritetaanko se kerran vai uudelleen keskeytyksen jälkeen. Tällä sivulla kerrotaan, mitä tarkistetaan ja mitä säilytetään.
-
-<a id="checked-before-anything-changes"></a>
-
-## Tarkistukset ennen muutoksia
-
-Molemmat asennustavat tarkistavat paneelin ennen sen muuttamista. Verkkoasennus tarkistaa, mitä paneelissa jo on, ja pyytää sinua vahvistamaan asennuksen. Jos paneelisovellus on jo käytössä paneelissa, paneeli otetaan käyttöön asentamatta sovellusta uudelleen. USB-asennus ei korvaa toista olemassa olevaa asennusta. Jos täsmälleen valittu koontiversio on jo asennettu, asennusohjelma viimeistelee sen käyttöönoton. Jos asennettuna on jokin toinen koontiversio, se yhdistetään uudelleen Panel Assistantiin asentamatta päivitystä.
-
-Julkaisu tulee omasta Home Assistantistasi. Home Assistant varmentaa sen ennen luovuttamista asennusohjelmalle, joten paneeliin päätyy vain Home Assistantin varmentama julkaisu. [Asennus USB:n kautta](/fi/install/install-over-usb/) ja [Paneelin lisääminen](/fi/install/installing-ha-paneld/) kuvaavat asennustavat.
-
-<a id="safe-to-run-again"></a>
-
-## Keskeytyneen asennuksen voi suorittaa uudelleen
-
-Kesken jääneen asennuksen voi suorittaa uudelleen. USB-asennusohjelma tallentaa edistymisensä selaimeesi, tarkistaa ensin vaiheen, jossa se keskeytyi, ja jatkaa siitä. Verkkoasennuksessa voit lisätä paneelin uudelleen samalla osoitteella. Home Assistant tarkistaa silloin paneelin uudelleen ennen muutoksia. Jos paneelisovellus on jo asennettu, Home Assistant yhdistää sen asentamatta mitään.
-
-Jos Home Assistant ei pysty selvittämään, miten pitkälle asennus eteni, se pysähtyy ja kertoo siitä ilmoituksessa. [Vianmääritysohjeessa](/fi/manage/troubleshooting/#a-network-install-stopped-partway) selitetään ilmoitukset ja kerrotaan, miten voit jatkaa.
 
 <span id="backed-up-before-every-update"></span>
 
@@ -27,12 +10,44 @@ Jos Home Assistant ei pysty selvittämään, miten pitkälle asennus eteni, se p
 
 ## Varmuuskopiointi ennen sovelluspäivityksiä
 
-Ennen kuin paneelisovellus päivitetään Home Assistantista, Panel Assistant varmentaa paneelin asetusten varmuuskopion. Panel Assistant 1.0.3 säilyttää enintään viisi varmuuskopiota paneelia kohti. Panel Assistant 1.1 säilyttää varmuuskopioita niiden iän perusteella ja lisäksi enintään viisi uusinta ennen päivitystä otettua tilannekuvaa paneelia kohti. Sovelluksen päivityksen jälkeen Panel Assistant tarkistaa, että paneeli toimii taas normaalisti.
+Tee täydellinen varmuuskopio aina ennen sovelluksen poistamista tai sen tietojen tyhjentämistä. Tee täydellinen varmuuskopio myös ennen sovelluksen päivittämistä, sillä automaattinen varmuuskopiointi voi epäonnistua.
 
-Tee täydellinen varmuuskopio aina ennen sovelluksen poistamista tai sen tietojen tyhjentämistä sekä ennen muutosta, josta olet epävarma. Avaa paneelin verkkokäyttöliittymästä **Asenna** (**Install**), valitse **Lataa varmuuskopio** (**Download backup**) ja tarkista, ettei ladattu tiedosto ole tyhjä. Salalauseella luodaan salattu `.hpb`-tiedosto. Jos valitset nimenomaisesti salaamattoman varmuuskopion, saat `.zip`-tiedoston. Varmuuskopio sisältää asetukset, paneelin pysyvän tilan ja profiililuettelon. Jos **Home Assistant Companion -tunnukset** (**Include Home Assistant Companion login**) on käytettävissä ja valittuna, varmuuskopio sisältää myös kyseisen kirjautumisen tiedot. Molemmat tiedostomuodot voivat sisältää kirjautumistietoja, joten säilytä varmuuskopio turvallisessa paikassa. Entiteettiluettelo sekä läheisyys- ja ympäristön valohistoria opitaan uudelleen. Palauta varmuuskopio samalta sivulta kohdasta **Asenna** (**Install**), **Palautus** (**Restore**).
+1. Valitse paneeli Home Assistantissa Panel Assistantin sivupalkista.
+2. Avaa **Asenna**. Valitse kohdasta **Varmuuskopiointi ja palautus** vaihtoehto **Lataa varmuuskopio**.
+3. Aseta salalause, niin saat salatun `.hpb`-tiedoston. Kadonnutta salalausetta ei voi palauttaa. Salaamaton varmuuskopio on `.zip`-tiedosto.
+4. Tarkista, ettei ladattu tiedosto ole tyhjä, ja säilytä se turvallisessa paikassa. Molemmat tiedostomuodot voivat sisältää kirjautumistietoja.
+
+Palauta varmuuskopio avaamalla ensin **Asenna** ja sitten **Palautus**. Tulos näkyy samassa kortissa.
+
+Panel Assistant 1.1:ssä voit palauttaa automaattisen varmuuskopion myös sivupalkin kohdasta **Kaikki paneelit → Varmuuskopiot**.
+
+Varmuuskopio sisältää asetukset, paneelin tallennetun tilan ja profiililuettelon. Se sisältää myös Home Assistant Companionin kirjautumistiedot, jos **Sisällytä Home Assistant Companionin kirjautumistiedot** on käytettävissä ja valittuna. Palautuksen jälkeen paneeli muodostaa entiteettiluettelonsa uudelleen ja alkaa taas kerätä historiatietoja läheisyydestä ja ympäristön olosuhteista.
+
+Panel Assistant yrittää varmuuskopioida asetukset ennen jokaista Home Assistantista käynnistettyä sovelluspäivitystä. Jos varmuuskopiointi epäonnistuu:
+
+- **Panel Assistant 1.0** keskeyttää päivityksen. Se säilyttää enintään viisi varmuuskopiota paneelia kohti.
+- **Panel Assistant 1.1** keskeyttää päivityksen, jos paneeli pysyy varattuna. Useimmissa muissa tapauksissa se päivittää sovelluksen ilman uutta varmuuskopiota ja näyttää ilmoituksen **Päivitystä edeltävä varmuuskopiointi epäonnistui**. Se säilyttää varmuuskopioita niiden iän perusteella ja lisäksi enintään viisi uusinta ennen päivitystä otettua tilannekuvaa paneelia kohti.
+
+<a id="if-an-install-stops-part-way"></a>
+
+## Jos asennus jää kesken
+
+Voit suorittaa asennuksen uudelleen, mutta tarkista ensin, näkyykö jokin ilmoitus.
+
+- **Verkon kautta:** Jos Home Assistant näyttää ilmoituksen, [etsi se vianmääritysohjeesta](/fi/manage/troubleshooting/#a-network-install-stopped-partway) ja noudata sen ohjeita. Muussa tapauksessa lisää paneeli uudelleen samalla osoitteella. Home Assistant tarkistaa paneelin ennen kuin se muuttaa mitään.
+- **USB:n kautta:** Noudata asennusohjelman mahdollisesti näyttämiä ohjeita. Jos suljit asennusohjelman, avaa se uudelleen Home Assistantista samassa selaimessa. Asennusohjelma tarkistaa kesken jääneen vaiheen ja jatkaa sitten asennusta.
+
+<a id="if-the-panel-app-is-already-installed"></a>
+
+## Jos paneelisovellus on jo asennettu
+
+- **Verkon kautta:** Home Assistant yhdistää paneelin asentamatta mitään.
+- **USB:n kautta:** Jos paneelissa on täsmälleen valitsemasi versio, asennusohjelma viimeistelee käyttöönoton. Jos versio on jokin muu, asennusohjelma yhdistää paneelin uudelleen [päivittämättä sovellusta](/fi/manage/updates-and-recovery/).
 
 <a id="what-panel-assistant-leaves-alone"></a>
 
 ## Mihin Panel Assistant ei koske
 
-Panel Assistant ei kirjoita paneelin laiteohjelmistoa uudelleen, hanki paneelille root-oikeuksia eikä koskaan muuta sen laiteohjelmistoa. Joidenkin rootattujen paneelien laiteohjelmiston varmuuskopiointi ja palauttaminen tehdään erikseen käsin. Katso [laiteohjelmiston varmuuskopiointi ja palautus](/fi/hardware/guides/firmware-backup-and-restore/). [Päivitykset ja palautus](/fi/manage/updates-and-recovery/) kertoo, mitä voi palauttaa, jos jokin menee vikaan.
+Asennus asettaa sovelluksen paneelin aloitusnäytöksi ja muuttaa joitakin Androidin asetuksia. Lue ennen aloittamista, [mitä käyttöönotto muuttaa](/fi/install/installing-ha-paneld/#on-the-panel).
+
+Panel Assistant ei koskaan roottaa paneelia eikä muuta sen laiteohjelmistoa. Joissakin rootatuissa paneeleissa voit [varmuuskopioida laiteohjelmiston itse](/fi/hardware/guides/firmware-backup-and-restore/).

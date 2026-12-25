@@ -1,51 +1,102 @@
 ---
 title: Päivitykset ja palautus
 description: Pidä paneelin sovellus ajan tasalla ja katso, mitä voit palauttaa, jos jokin menee vikaan.
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
+
+<a id="updating-a-panel"></a>
 
 ## Paneelin päivittäminen
 
-**Home Assistantista.** Jokaisella paneelilla on päivitysentiteetti. Kun uudempi versio julkaistaan, entiteetti tarjoaa sen asennettavaksi painikkeella. Panel Assistant asentaa päivityksen ja tarkistaa, että paneeli toimii sen jälkeen normaalisti. Päivitä paneeli tätä kautta. Kunkin version muutokset löydät [julkaisutiedoista](/fi/release-notes/).
+1. [Tee ensin varmuuskopio](#make-a-backup), jotta sinulla on varmasti sellainen.
+2. Avaa Home Assistantissa **Asetukset → Järjestelmä → Päivitykset** ja etsi paneelin päivitysentiteetti.
+3. Jos se tarjoaa uudempaa versiota, asenna se. Panel Assistant tarkistaa, että paneeli toimii taas normaalisti.
 
-Päivitys alkaa, kun sinä tai Panel Assistant pyydät sitä erikseen. Paneelisovellus ei asenna päivityksiä ajastetusti. Asenna paneelisovelluksen päivitykset Home Assistantista. Paneelin **Install**-välilehdellä ei enää ole erillistä sovellusversion valitsinta.
+Tuetuissa paneeleissa päivitys voi asentaa myös yhteensopivan System WebView -komponentin, joka näyttää kojelaudan. Jos sen asennus jää kesken, valitse paneelin päivitystä koskevasta [korjauksesta](/fi/home-assistant/repairs/) **Yritä uudelleen**. Jos käytät muuta paneelia, katso [järjestelmän WebView-komponentin päivitysohje](/fi/hardware/guides/update-the-webview/).
 
-Home Assistantista aloitettu paneelisovelluksen päivitys voi tuetuissa paneeleissa asentaa myös varmennetun, yhteensopivan System WebView -komponentin. Jos selainmoottorin päivitys jää kesken, valitse päivitystä koskevasta Korjaukset-merkinnästä **Try again** (Yritä uudelleen). Toiminto tarkistaa, mitä on jo tehty, ennen kuin se pyytää uutta yritystä. Uutta yritystä ei ajasteta. Muissa paneeleissa tarvitaan edelleen Play Kauppaa, valmistajan laiteohjelmistoa tai [järjestelmän WebView'n päivitysohjeessa](/fi/hardware/guides/update-the-webview/) kuvattua manuaalista päivitystä.
+<a id="automatic-updates"></a>
 
-Paneelisovelluksen versiosta 1.0.5 lähtien tuettu rootattu paneeli jättää verkko-ADB:n laiteohjelmiston määrittämään tilaan. Paneelin omistaja voi pitää sen pois käytöstä ottamalla paneelin omissa asetuksissa käyttöön **Keep ADB off** -asetuksen (Pidä ADB poissa käytöstä). Panel Assistant hallitsee paneelia kummassakin tapauksessa sovelluksen todennetun yhteyden kautta. Sovelluspäivitykset ja tuetut ylläpitotoimet käyttävät tätä yhteyttä ja paneelin asennusohjelmaa, jolla on korotetut käyttöoikeudet. Paikallinen palautuspalvelu voi avata verkko-ADB:n uudelleen, jos sovelluksen yhteyttä ei enää uusita tai palautus edellyttää sitä.
+### Automaattiset päivitykset
+
+Panel Assistant 1.0 päivittää paneelin vain pyynnöstäsi. Avaa Panel Assistant 1.1:ssä **Kaikki paneelit → Asetukset** ja etsi kohdasta **Järjestelmä** asetus **Päivitä paneelit automaattisesti**.
+
+- **Käytössä:** kun päivität Panel Assistantin, myös vastaava paneelisovelluksen versio asennetaan kaikkiin paneeleihin yksi kerrallaan. Sammutettu paneeli saa päivityksen, kun se käynnistyy uudelleen.
+- **Pois käytöstä:** päivitykset alkavat vain pyynnöstäsi.
+
+Uusissa asennuksissa asetus on oletuksena käytössä. Jos sinulla oli paneeleita jo ennen versiota 1.1, se on oletuksena pois käytöstä.
+
+<a id="panels-that-need-adb"></a>
 
 ### ADB:tä tarvitsevat paneelit
 
-Kun asennat päivityksen Home Assistantista, Panel Assistant käyttää automaattisesti ADB:tä paneeleissa, jotka eivät voi asentaa päivitystä itse. Jos paneeli hyväksyy yhteyden ilman näytöllä annettavaa vahvistusta, alkuperäinen suostumuksesi Panel Assistantin asennukseen kattaa myös ADB-avaimen luomisen ja tallentamisen tulevia päivityksiä varten. Jos hyväksyntä tarvitaan paneelin näytöllä, Home Assistant näyttää Korjaukset-osiossa paneelin nimellä merkinnän ja käynnistää valtuutuksen. Noudata korjauksen ohjeita ja hyväksy pyyntö kyseisessä paneelissa.
+Jotkin paneelit eivät voi asentaa sovelluspäivityksiä itse. Panel Assistant päivittää ne Androidin virheenkorjausyhteyden eli ADB:n kautta.
+
+Jos paneeli vaatii hyväksynnän, Home Assistant näyttää Korjaukset-osiossa merkinnän, jossa paneeli nimetään. Noudata korjauksen ohjeita ja hyväksy pyyntö kyseisessä paneelissa.
+
+Voit myöhemmin [perua hyväksynnän](/fi/install/prepare-a-panel/#1-developer-options-and-debugging-are-on).
 
 <a id="a-panel-that-cannot-be-updated"></a>
 
 ### Paneeli, jota ei voi päivittää
 
-Osa paneeleista voidaan päivittää vain ADB:n kautta, koska ne eivät voi asentaa sovellusta itse. ADB on niille ainoa päivitystapa. Jos ADB lakkaa toimimasta, paneeli jatkaa normaalisti toimintaansa nykyisellä versiolla ilman erillistä ilmoitusta. Home Assistant näyttää silloin Korjaukset-osiossa merkinnän, jossa paneeli nimetään.
+Jos ADB lakkaa toimimasta sitä tarvitsevassa paneelissa, paneeli jatkaa toimintaansa nykyisellä versiolla. Kun Home Assistant havaitsee ongelman, se näyttää Korjaukset-osiossa merkinnän, jossa paneeli nimetään. Panel Assistant 1.1:ssä ongelma havaitaan yleensä päivityksen epäonnistuttua, jos paneeliin on yhteys.
 
-Tavallisin syy on paneelissa tehty muutos. Valmistajan laiteohjelmistopäivitys, tehdasasetusten palautus tai valmistajan toiminto alkuperäisen ohjelmiston palauttamiseksi voi poistaa Androidin kehittäjäasetukset ja samalla ADB:n käytöstä. Muutoksen hetkellä ei näy varoitusta, koska paneeli toimii omasta näkökulmastaan normaalisti.
+Valmistajan laiteohjelmistopäivitys, tehdasasetusten palautus tai valmistajan toiminto, joka palauttaa alkuperäisen ohjelmiston, voi poistaa ADB:n käytöstä. Useimmissa paneeleissa päivitykset toimivat taas, kun otat kehittäjäasetukset ja USB-virheenkorjauksen uudelleen käyttöön. Katso [paneelin valmistelu](/fi/install/prepare-a-panel/#1-developer-options-and-debugging-are-on).
 
-Useimmissa paneeleissa päivitystapa palautuu, kun otat kehittäjäasetukset ja USB-virheenkorjauksen uudelleen käyttöön. Toimi kuten paneelia alun perin valmisteltaessa. Katso [paneelin valmistelu](/fi/install/prepare-a-panel/#1-developer-options-and-debugging-are-on). Asetusten sijainti vaihtelee paneeleittain. Jotkin valmistajat piilottavat ne Tietoja-näytössä tehtävän napautussarjan taakse.
+Käytä USB-kaapelia, jos korjaus näkyy edelleen tai paneeli poistaa verkkovirheenkorjauksen itsestään käytöstä. Näin voi käydä esimerkiksi Meta Portalissa uudelleenkäynnistyksen jälkeen tai Shelly Wall Display -paneelissa asetusten palauttamisen jälkeen.
 
-Jos korjaus näkyy edelleen tai paneeli poistaa verkkovirheenkorjauksen itsestään käytöstä, liitä paneeli tietokoneeseen USB-kaapelilla. Näin voi käydä esimerkiksi Meta Portalissa uudelleenkäynnistyksen jälkeen tai Shelly Wall Displayssa asetusten palauttamisen jälkeen. Käynnistä USB-asennusohjelma Home Assistantista [USB-asennusohjeen](/fi/install/install-over-usb/#it-starts-inside-home-assistant) mukaisesti. Mitään ei tarvitse poistaa ensin. Jos sovellus on jo paneelissa, asennusohjelma ei asenna mitään. Jos paneeli pyytää lupaa, valitse **Always allow from this computer** (Salli aina tältä tietokoneelta) ja napauta **Allow** (Salli). Asennusohjelma ottaa verkkovirheenkorjauksen uudelleen käyttöön ja ilmoittaa, että Panel Assistant saa taas yhteyden paneeliin. Tämän jälkeen Home Assistant tarjoaa paneelille päivitystä. Paneelin asetukset ja historia säilyvät päivityksessä.
+Sonoff NSPanel Pro 120P -paneelissa USB-yhteyden käyttö voi poistaa paneelin sovellukset ja asetukset, joten [kokeile ensin verkkoyhteyttä](/fi/hardware/panels/sonoff/nspanel-pro-120p/#turn-on-debugging).
 
-Jos Home Assistant näyttää paneelille myös merkinnän **Allow updates on …** (Salli päivitykset paneelissa …), paneeli on tavoitettavissa, mutta se ei ole vielä hyväksynyt tätä Home Assistantia. Avaa kyseinen merkintä Korjaukset-osiosta tai valitse **Asetukset** → **Laitteet & palvelut** → **Panel Assistant**. Valitse paneelille **Määrittele** ja sitten **Allow updates** (Salli päivitykset). Kun paneeli pyytää lupaa, hyväksy pyyntö painamalla paneelissa **Allow** (Salli).
+1. Jos paneeli on kytketty kiinteästi sähköverkkoon, katkaise virta johdonsuojakatkaisijasta ennen kuin irrotat paneelin seinästä. Pidä virta katkaistuna niin kauan kuin paneeli on kytketty tietokoneeseen.
+2. Liitä paneeli tietokoneeseen USB-kaapelilla.
+3. Käynnistä USB-asennusohjelma Home Assistantista [USB-asennusohjeen](/fi/install/install-over-usb/#it-starts-inside-home-assistant) mukaisesti. Sovellusta ei tarvitse poistaa ensin.
+4. Jos paneeli pyytää lupaa, valitse **Salli aina tältä tietokoneelta** ja napauta **Salli**. Odota, kunnes asennusohjelma ilmoittaa, että Panel Assistant saa taas yhteyden paneeliin.
+5. Asenna paneelin päivitys Home Assistantista. Paneelin asetukset ja historia säilyvät.
+
+Jos Home Assistant näyttää myös merkinnän **Salli päivitykset paneelissa …**, paneeli ei ole vielä hyväksynyt tätä Home Assistantia:
+
+1. Avaa kyseinen korjaus. Voit myös valita **Asetukset**, **Laitteet & palvelut**, **Panel Assistant**, sitten paneelin kohdalla **Määrittele** ja lopuksi **Salli päivitykset**.
+2. Kun paneeli pyytää lupaa, valitse **Salli aina tältä tietokoneelta** ja napauta **Salli**.
+
+<a id="what-an-update-protects"></a>
 
 ## Mitä päivitys suojaa
 
-Panel Assistant tarkistaa paneelin ennen muutosten tekemistä. Ennen kuin paneelisovellus päivitetään Home Assistantista, Panel Assistant varmentaa paneelin asetusten varmuuskopion. Panel Assistant 1.0.3 säilyttää enintään viisi varmuuskopiota paneelia kohti. Panel Assistant 1.1 säilyttää varmuuskopioita niiden iän perusteella ja lisäksi enintään viisi uusinta ennen päivitystä otettua tilannekuvaa paneelia kohti.
+Ennen kuin paneelisovellus päivitetään Home Assistantista, Panel Assistant yrittää varmuuskopioida paneelin asetukset ja tarkistaa varmuuskopion. Jos varmuuskopiointi epäonnistuu:
 
-Jos olet epävarma muutoksesta, tee ensin oma varmuuskopio. Avaa paneelin verkkokäyttöliittymästä **Asenna** (**Install**), valitse **Lataa varmuuskopio** (**Download backup**) ja säilytä ladattu tiedosto. Salalauseella luodaan salattu `.hpb`-tiedosto. Jos valitset nimenomaisesti salaamattoman varmuuskopion, saat `.zip`-tiedoston.
+- **Panel Assistant 1.0** keskeyttää päivityksen.
+- **Panel Assistant 1.1** keskeyttää päivityksen, jos paneeli pysyy varattuna. Useimmissa muissa tapauksissa se jatkaa päivitystä ilman uutta varmuuskopiota ja näyttää ilmoituksen **Päivitystä edeltävä varmuuskopiointi epäonnistui**.
 
-Panel Assistant 1.1:ssä paneelin **REST API** otetaan käyttöön, jos palautus jää kesken. Näin saat paneeliin edelleen yhteyden verkon kautta, kun tarkistat palautuksen tuloksen ja yrität uudelleen. Tämä koskee sekä epäonnistunutta palautusta että tilannetta, jossa vain osa varmuuskopiosta palautuu. Jos palautus keskeytyy, paneelisovellus ottaa asetuksen käyttöön seuraavan kerran käynnistyessään. Voit poistaa sen taas käytöstä paneelin asetussivulla kohdassa **Määritä** → **Järjestelmä** → **REST API**. Onnistunut palautus säilyttää REST API -asetuksen nykyisen arvon. Jos paneeli ei voi tallentaa muutosta, siitä ilmoitetaan palautuksen tuloksessa ja paneelisovellus yrittää uudelleen seuraavan kerran käynnistyessään.
+Katso, [mitä varmuuskopiot sisältävät ja miten varmuuskopio palautetaan](/fi/manage/install-safety/#backed-up-before-app-updates).
+
+<a id="make-a-backup"></a>
+
+### Varmuuskopion tekeminen
+
+Tee varmuuskopio ennen muutoksia, joista olet epävarma.
+
+1. Valitse paneeli Panel Assistantin sivupalkista ja avaa **Asenna**.
+2. Valitse kohdasta **Varmuuskopiointi ja palautus** toiminto **Lataa varmuuskopio**. Anna salalause salattua `.hpb`-tiedostoa varten tai valitse salaamaton `.zip`-tiedosto. Säilytä ladattu tiedosto.
+
+Jos haluat käyttää varmuuskopiota toisessa paneelissa, katso [Rikkoutuneen paneelin vaihtaminen](/fi/manage/replace-a-panel/).
+
+<a id="if-a-restore-does-not-complete"></a>
+
+### Jos palautus jää kesken
+
+Panel Assistant 1.1:ssä paneelin **REST API** -asetus otetaan käyttöön, jos palautus epäonnistuu, onnistuu vain osittain tai keskeytyy. Näin saat paneeliin edelleen yhteyden verkon kautta ja voit yrittää uudelleen.
+
+Jos palautus keskeytyy, asetus otetaan käyttöön sovelluksen käynnistyessä seuraavan kerran. Jos paneeli ei voi tallentaa muutosta, siitä ilmoitetaan palautuksen tuloksessa. Sovellus yrittää tällöin uudelleen seuraavan kerran käynnistyessään.
+
+Voit poistaa asetuksen käytöstä avaamalla **Määritä**-näkymän paneelissa tai paneelin omalla sivulla Panel Assistantin sivupalkin kautta. **REST API** löytyy **Järjestelmä**-osion lisäasetuksista. Et voi muuttaa asetusta sivulta, jonka olet avannut paneelin osoitteessa toisella laitteella.
+
+<a id="recovery"></a>
 
 ## Palautus
 
-Jos kojelauta ei lataudu päivityksen jälkeen, syynä on yleensä järjestelmän WebView tai itse kojelauta. Paneelilla on näitä tilanteita varten oma [käynnistys- ja palautustoimintonsa](/fi/manage/built-in-renderer/#startup-and-recovery). [Vianmääritysohjeessa](/fi/manage/troubleshooting/) käydään läpi yleisimmät syyt.
-
-Jos painikkeettoman seinäpaneelin näyttö on musta, käynnistyssovellus jumittuu tai paneeli jää käynnistyssilmukkaan, aloita oppaasta [Jumittuneen paneelin palauttaminen](/fi/hardware/guides/rescue-a-stuck-panel/). Siinä käsitellään turvallisuustarkistukset, tiedot säilyttävä palautus ja paneelikohtaiset valmistajan palautusmenetelmät.
-
-Sovelluksen alapuolisten järjestelmäosien palautus on eri asia. Panel Assistant ei muuta paneelin laiteohjelmistoa. Joissakin rootatuissa paneeleissa laiteohjelmiston osiot voi varmuuskopioida ja palauttaa käsin. Katso [laiteohjelmiston varmuuskopiointi ja palautus](/fi/hardware/guides/firmware-backup-and-restore/).
+- **Kojelauta ei lataudu päivityksen jälkeen:** katso [Vianmääritys](/fi/manage/troubleshooting/).
+- **Painikkeettoman seinäpaneelin näyttö on musta, käynnistyssovellus jumittuu tai paneeli jää käynnistyssilmukkaan:** katso [Jumittuneen paneelin palauttaminen](/fi/hardware/guides/rescue-a-stuck-panel/).
+- **Laiteohjelmisto:** Panel Assistant ei koskaan koske siihen. Joissakin rootatuissa paneeleissa voit [varmuuskopioida ja palauttaa laiteohjelmiston](/fi/hardware/guides/firmware-backup-and-restore/) käsin.
 
 :::danger
 Laiteohjelmiston palautus on kokeellinen, eikä sitä ole testattu käyttökelvottomaksi menneellä laitteella. Osioihin kohdistuvat toimet voivat tehdä paneelista käyttökelvottoman. Lue koko ohje ennen aloittamista.

@@ -1,36 +1,94 @@
 ---
 title: Egne aktiveringsord
-description: Træn en microWakeWord-model, importér den på et panel eller via Panel Assistant, og tilpas genkendelsen.
+description: Importér en microWakeWord-model på dine paneler, test den, finjustér den, eller træn din egen.
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-De fire medfølgende aktiveringsord er [microWakeWord](https://github.com/kahrendt/microWakeWord)-modeller. Panelets [stemmeassistent](/da/manage/voice-assistant/) kan også bruge kompatible, kvantiserede microWakeWord-modeller, der behandler lyd løbende. Her kan du se, hvordan du træner modellen, skriver manifestet, importerer filerne og tester resultatet.
+Du skal bruge to filer. Den ene er manifestet, en lille `.json`-fil, der beskriver modellen. Den anden er den tilhørende kvantiserede [microWakeWord](https://github.com/kahrendt/microWakeWord)-model, der behandler lyd løbende. Det er en `.tflite`-fil.
+
+Hent et filpar, der hører sammen, fra en kilde, du har tillid til, f.eks. `models/v2/` i [ESPHome-lageret med modeller til aktiveringsord](https://github.com/esphome/micro-wake-word-models). Eller [træn din egen model](#training-a-model).
+
+<a id="importing-the-model"></a>
+
+## Importér modellen
+
+Åbn **Konfigurér** på et panel med mikrofon. Hvis kortet **Stemme** viser **Skift i Alle paneler**, skal du importere for alle paneler. Ellers skal du importere på ét panel.
+
+<a id="on-all-panels-panel-assistant-11"></a>
+
+### På alle paneler (Panel Assistant 1.1)
+
+1. Åbn **Alle paneler → Indstillinger** i Panel Assistants sidebjælke.
+2. Fold de avancerede indstillinger på kortet **Stemmeassistent** ud. Under **Tilføj et aktiveringsord** skal du vælge **Importér et trænet aktiveringsord…** og trykke på **Tilføj**.
+3. Vælg `.json`- og `.tflite`-filen sammen.
+4. Kontrollér, at det nye ord er markeret under **Aktiveringsord**, og vælg derefter dets [pipeline](/da/manage/voice-assistant/#wake-words-and-pipelines) under **Starter** på samme kort.
+
+Panel Assistant sender modellen til kompatible paneler med mikrofon, der følger de fælles stemmeindstillinger, når de opretter forbindelse.
+
+Aktiveringsordets id dannes ud fra `.json`-filens navn. Hvis der allerede er andre filer med dette id, skal du følge vejledningen i [Udskift et fælles aktiveringsord](#replacing-a-shared-wake-word).
+
+<a id="on-one-panel"></a>
+
+### På ét panel
+
+Når du importerer via Panel Assistants sidebjælke, deles modellen også med andre kompatible paneler med mikrofon. Importen kan erstatte en fælles model med samme id. Hvis du kun vil importere på dette panel, skal du åbne panelet direkte på `http://<panel>:8888`.
+
+1. På panelets side **Konfigurér** skal du finde **Importér et trænet aktiveringsord** i de avancerede indstillinger på kortet **Stemme**.
+2. Vælg `.json`- og `.tflite`-filen sammen, og tryk derefter på **Importér**. Hvis du har åbnet et panel i tilstanden Hardened direkte fra en anden enhed, skal du godkende importen på selve panelet.
+3. Markér aktiveringsordet under **Aktiveringsord**, og vælg dets pipeline under **Pipelines til aktiveringsord**. I 1.0 skal du gøre dette på hvert panel, der skal bruge ordet.
+
+Her dannes id'et ud fra `.tflite`-filens navn. Det skal begynde med et bogstav og må ikke være det samme som id'et for et medfølgende aktiveringsord. Hvis du importerer samme id igen, erstattes den tidligere kopi, medmindre panelet ikke kan køre den nye model.
+
+Manifestet må højst fylde 16 KiB og modellen 2 MiB.
+
+<a id="if-a-panel-does-not-take-the-model"></a>
+
+### Hvis et panel ikke tager imod modellen
+
+Se efter [Panelet beholdt sit aktiveringsord](/da/home-assistant/repairs/#wake-word-kept) eller [Panelet afviste aktiveringsordet](/da/home-assistant/repairs/#wake-word-refused) under Reparationer i Home Assistant. Hvis et panel ikke har forbindelse, vises der muligvis ingen reparation.
+
+<a id="replacing-a-shared-wake-word"></a>
+
+### Udskift et fælles aktiveringsord
+
+I Panel Assistant 1.1:
+
+1. Omdøb `.json`-filen. Det er ikke nok kun at omdøbe `.tflite`-filen.
+2. Åbn **Alle paneler → Indstillinger**, og importér derefter begge filer i de avancerede indstillinger på kortet **Stemmeassistent**.
+3. Vælg det samme under **Starter** for det nye ord som for det gamle, og fjern derefter markeringen af det gamle. Hvis begge vises med samme navn, står det gamle over det nye.
+4. Når det nye ord virker på dine paneler, skal du vælge **Fjern** for det gamle ord. Det fjerner det fra alle paneler. Hvis det nye ord ikke virker, skal du markere det gamle igen og vælge indstillingen under **Starter** igen.
+
+<a id="testing-and-tuning"></a>
+
+## Test og finjustering
+
+1. I Panel Assistant 1.1 skal du åbne **Alle paneler → Logfiler** og filtrere på panelets **App**-log. I 1.0 skal du åbne `http://<panel>:8888/logs`.
+2. Vis meddelelser på niveauet **Info**, og sig derefter aktiveringsordet, mens stemmeassistenten lytter.
+3. Se efter et næsten genkendt aktiveringsord, hvor scoren ligger under tærsklen. Et eksempel er `wake word my_wake_word heard at 0.86, short of its cutoff`.
+
+**Scorerne ligger ofte lige under tærsklen:** Øg **Følsomhed for aktiveringsord** på kortet **Stemme**. Eller sænk `probability_cutoff` lidt i manifestet.
+
+**Assistenten aktiveres ved en fejl:** Sænk **Følsomhed for aktiveringsord**, eller hæv `probability_cutoff`. I Panel Assistant 1.1 kan du bruge [lydklip fra aktiveringer](/da/manage/voice-assistant/#wake-clips) til at høre, hvad der udløste aktiveringen.
+
+**Der vises ingen næsten genkendte aktiveringsord:** Kontrollér, at mikrofonen virker, og at aktiveringsordet er valgt. Meget lave scorer logges ikke.
+
+**Genkendelsen er stadig dårlig:** Træn modellen igen med mere varierede lydeksempler.
+
+Når du har ændret manifestet eller modellen, skal du importere begge filer igen. For et fælles aktiveringsord i 1.1 skal du følge vejledningen i [Udskift et fælles aktiveringsord](#replacing-a-shared-wake-word).
 
 <a id="training-a-model"></a>
 
 ## Træn en model
 
-microWakeWord er et selvstændigt open source-projekt af Kevin Ahrendt under Apache-2.0-licensen. Projektets [træningsnotebook](https://github.com/kahrendt/microWakeWord/blob/main/notebooks/basic_training_notebook.ipynb) gennemgår hele processen og er den primære reference. Her er trinnene i korte træk:
+Følg Kevin Ahrendts [træningsnotebook til microWakeWord](https://github.com/kahrendt/microWakeWord/blob/main/notebooks/basic_training_notebook.ipynb). Du angiver din sætning, og notebooken genererer indtalte eksempler, træner modellen og eksporterer en `.tflite`-fil. [Skriv derefter modellens manifest](#writing-the-manifest).
 
-1. **Vælg en sætning, og generér syntetiske lydeksempler.** Indtast den ønskede sætning. Notebooken bruger [piper-sample-generator](https://github.com/rhasspy/piper-sample-generator) til at syntetisere op til 1.000 indtalte eksempler med forskellige stemmer.
-2. **Variér lydeksemplerne.** Notebooken tilføjer effekter til den syntetiske lyd. Den justerer frekvenser og tonehøjde, tilføjer forvrængning, simulerer rumklang med impulsresponser og blander baggrundsstøj og musik fra eksempeldatasæt i lyden. Det gør, at modellen lærer mere end at genkende én ren optagelse.
-3. **Træn modellen.** Den trænes med et antal trin, du kan indstille. Derefter konverteres den fra en model uden løbende lydbehandling til den form, som panelet bruger til at behandle lyd løbende. Ifølge notebooken kan Google Colab bruges, men det er mærkbart langsommere end en lokal GPU.
-4. **Eksportér modellen.** Den trænede model eksporteres som en kvantiseret TensorFlow Lite-model, der behandler lyd løbende. Det er den `.tflite`-fil, du skal importere.
-
-Hvis der allerede findes en model til din sætning, kan du hente dens JSON-manifest og den tilhørende model fra en kilde, du har tillid til. [ESPHome-lageret med modeller til aktiveringsord](https://github.com/esphome/micro-wake-word-models) udgiver filpar under `models/v2/` på Apache-2.0-licensen. Panelet kontrollerer stadig, om det kan køre modellen i sin egen motor. Notebooken beskriver modeller trænet på dens eksempeldatasæt som egnede til personlig, ikke-kommerciel brug.
+Notebooken beskriver modeller trænet på dens eksempeldatasæt som egnede til personlig, ikke-kommerciel brug.
 
 <a id="writing-the-manifest"></a>
 
 ## Skriv manifestet
 
-Hvert aktiveringsord skal have et lille JSON-manifest ved siden af sin `.tflite`-fil. Brug ESPHomes microWakeWord-format, version 2, som udgangspunkt. Manifestet skal stadig overholde panelets grænser.
-
-- `"type"` skal være `"micro"`.
-- `"model"` er navnet på `.tflite`-filen uden mappesti.
-- `"micro"` indeholder `probability_cutoff` (0 til 1), `feature_step_size` (et positivt heltal i millisekunder) og `sliding_window_size` (et positivt heltal). Med panelappen og integrationen i version 1.1 er grænserne henholdsvis 1 til 30 ms og 1 til 1.000 scorer for de sidste to felter. De medfølgende modeller bruger et trin på 10 ms.
-
-Valgfrie felter omfatter `wake_word` (navnet i brugerfladen, der som standard er aktiveringsordets id), `author`, `website`, `trained_languages`, `version` og `micro.tensor_arena_size` (op til 1 MiB). Feltet `minimum_esphome_version` i eksemplet er ESPHome-metadata.
-
-Her er manifestet til det medfølgende Hey Jarvis som eksempel på formatet:
+Tilpas dette eksempel, det medfølgende manifest til Hey Jarvis, til din model:
 
 ```json
 {
@@ -51,47 +109,14 @@ Her er manifestet til det medfølgende Hey Jarvis som eksempel på formatet:
 }
 ```
 
-<a id="choosing-probability_cutoff-and-sliding_window_size"></a>
+| Felt                  | Værdi                                                                                                                                                                             |
+| --------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `type`                | `micro`                                                                                                                                                                           |
+| `model`               | Navnet på `.tflite`-filen uden mappesti                                                                                                                                           |
+| `probability_cutoff`  | 0 til 1. En højere værdi giver færre falske aktiveringer, men flere oversete aktiveringer. De medfølgende modeller bruger `0.9` til `0.97`.                                       |
+| `feature_step_size`   | Hele millisekunder, 1 til 30 i version 1.1. De medfølgende modeller bruger 10.                                                                                                    |
+| `sliding_window_size` | Antallet af scorer, der beregnes et gennemsnit af, 1 til 1.000 i version 1.1. Et mindre vindue giver hurtigere respons. Et større vindue er bedre til at ignorere kortvarig støj. |
+| `wake_word`           | Valgfrit. Navnet, der vises i indstillingerne. Som standard bruges id'et.                                                                                                         |
+| `tensor_arena_size`   | Valgfrit, op til 1 MiB                                                                                                                                                            |
 
-### Vælg `probability_cutoff` og `sliding_window_size`
-
-Begge valg afvejer falske aktiveringer mod aktiveringer, panelet overser. De rette værdier afhænger af modellen.
-
-- **`probability_cutoff`** er den tærskel, modelscoren skal overstige, før modellen melder, at den har genkendt ordet. Med en højere tærskel reagerer panelet sjældnere på noget, der bare lyder som din sætning. Til gengæld kan det lettere overse den rigtige sætning, hvis du siger den mere stille eller uformelt. En lavere tærskel har den modsatte virkning. De medfølgende modeller ligger omkring `0.97`. Notebooken anbefaler at justere tærsklen efter at have undersøgt, hvordan din trænede model faktisk fungerer.
-- **`sliding_window_size`** bestemmer, hvor mange på hinanden følgende modelscorer panelet tager gennemsnittet af, før det aktiverer. Et mindre vindue reagerer hurtigere, men er mere følsomt over for en enkelt støjspids. Et større vindue udjævner spidsen, men kan gøre aktiveringen lidt langsommere.
-
-Start med værdierne fra modellens dokumentation eller din træningskørsel. Importér modellen, og finjustér den ved hjælp af panelets log over næsten genkendte aktiveringsord, som beskrevet under [Test og finjustering](#testing-and-tuning).
-
-<a id="importing-the-model"></a>
-
-## Importér modellen
-
-<a id="from-the-panels-configure-page"></a>
-
-### Fra panelets konfigurationsside
-
-Brug denne metode på et panel med mikrofon, hvor aktiveringsordene administreres på selve panelet. Åbn **Konfigurér**, og find **Importér et trænet vækkeord** på kortet **Stemme**. Fold de avancerede indstillinger ud, hvis de er skjult. Hvis **Konfigurér** viser **Skift i All panels (Alle paneler)**, skal du i stedet importere under **Alle paneler → Indstillinger**. Vælg `.json`-manifestet og `.tflite`-filen sammen, og tryk på **Importér**. I panelapp 1.0.7 skal fjernimport direkte på et panel i tilstanden <span lang="en">**Hardened**</span> godkendes på selve panelet. Panelet validerer modellen med sin egen motor. Hvis valideringen mislykkes, bevares en tidligere importeret kopi med samme id. Manifestet må højst fylde 16 KiB og modellen 2 MiB.
-
-I panelapp 1.0.7 vises de engelske navne <span lang="en">**Configure**, **Voice**, **Import trained wake word**, **Import**, **Wake words** og **Wake word pipelines**</span>.
-
-Denne metode danner id'et ud fra `.tflite`-filens navn. Den tager filnavnet uden endelsen, ændrer det til små bogstaver, erstatter grupper af tegn uden for a–z og 0–9 med understregninger, fjerner understregninger først og sidst og bruger højst 64 tegn. Id'et skal begynde med et bogstav. En import må ikke bruge id'et for et medfølgende aktiveringsord. En vellykket import med samme id erstatter den tidligere importerede kopi på panelet.
-
-Efter en lokal import kan du vælge ordet. Markér det under **Aktiveringsord**, og vælg en pipeline til det under **Pipelines til aktiveringsord**. Når Home Assistant modtager panelets opdaterede stemmeindstillinger, vises modellen også blandt aktiveringsordene i panelets Assist-entitet.
-
-<a id="on-several-panels"></a>
-
-### På flere paneler
-
-**Med integrationen i version 1.1 og kompatible panelapps.** Åbn **Alle paneler → Indstillinger** i Panel Assistants sidebjælke, og find kortet **Stemmeassistent**. Fold de avancerede indstillinger ud. Under **Tilføj et aktiveringsord** vælger du **Importér et trænet aktiveringsord…**, trykker **Tilføj** og vælger `.json`- og `.tflite`-filen sammen. På denne måde dannes id'et ud fra `.json`-filens navn. Giv de to filer samme navn før endelsen, hvis du også importerer direkte på et panel.
-
-Panel Assistant kontrollerer de uploadede filer og gemmer en fælles kopi i Home Assistant. Modellen sendes til kompatible paneler med mikrofon, der følger fælles stemmeindstillinger, når de opretter forbindelse. Hvert panel kontrollerer modellen med sin egen motor. Panel Assistant markerer også aktiveringsordet centralt, hvis der er plads på listen over valgte ord. Kontrollér, at ordet er valgt under **Aktiveringsord**, og vælg dets pipeline på samme kort. Hvis Panel Assistant allerede har andre filer med samme id, skal du først fjerne det fælles aktiveringsord eller importere et filpar med et nyt id.
-
-**Med panelappen og integrationen i version 1.0.7.** En import direkte på et panel bliver på det panel. Du kan dele et ord ved at vælge et panel i Panel Assistants sidebjælke og åbne <span lang="en">**Configure**</span> der. Når panelet har valideret modellen, beholder Panel Assistant en fælles kopi og sender den til andre kompatible paneler med mikrofon. En nyere import fra sidebjælken med samme id kan erstatte en tidligere fælles kopi. Vælg aktiveringsord og pipeline på hvert panel for at bruge ordet.
-
-Hvis Panel Assistant finder en anden model med det fælles id og ikke genkender den som en tidligere fælles kopi, bevares modellen, og [Panelet beholdt sit aktiveringsord](/da/home-assistant/repairs/#wake-word-kept) vises under reparationer. Hvis panelet afviser modellen under installationen, kan du finde årsagen under [Panelet afviste aktiveringsordet](/da/home-assistant/repairs/#wake-word-refused). En manglende forbindelse eller en installationskommando, panelet ikke understøtter, kan nøjes med at udløse en advarsel.
-
-<a id="testing-and-tuning"></a>
-
-## Test og finjustering
-
-Vælg **Besøg** på panelets enhedsside i Home Assistant, og åbn **Logfiler**. Hvis du kan tilgå panelet direkte på standardporten, kan du bruge `http://<panel>:8888/logs`. I Panel Assistant 1.1 kan du også åbne **Alle paneler → Logfiler** og filtrere på panelets **App**-log. Sørg for, at loggen viser meddelelser på niveauet **Info**. Sig et valgt aktiveringsord, mens stemmeassistenten lytter. Appen kan logge en næsten genkendt aktivering som `wake word my_wake_word heard at 0.86, short of its cutoff`. Tallet er det højeste gennemsnit af scorerne under forsøget. Hvis det gentagne gange ligger lige under tærsklen, kan du prøve en lidt lavere `probability_cutoff` i manifestet eller øge **Følsomhed for aktiveringsord** på panelets kort **Stemme**. Hvis der ikke vises en sådan loglinje, skal du kontrollere, at mikrofonen virker, og at ordet er valgt. I panelapp 1.0.7 hedder de tilsvarende valg <span lang="en">**Logs**</span> og <span lang="en">**Wake sensitivity**</span>. Scorer under diagnosetærsklen giver ingen loglinje om næsten genkendte ord. Hvis genkendelsen stadig er dårlig, kan du prøve mere varierede træningseksempler. I Panel Assistant 1.1 kan [lydklip før aktivering](/da/manage/voice-assistant/#lydklip-før-aktivering) gemme lyden før en aktivering, så du kan høre, hvad panelet reagerede på, og hente klippene som WAV-filer med aktiveringsord og scorer.
+`author`, `website`, `trained_languages` og `version` er også valgfrie. `minimum_esphome_version` er ESPHome-metadata. Start med de værdier for tærskel og vinduesstørrelse, som modellens dokumentation eller din træningskørsel i notebooken anbefaler.

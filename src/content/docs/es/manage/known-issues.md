@@ -1,19 +1,25 @@
 ---
 title: Problemas conocidos
-description: Limitaciones conocidas de Panel Assistant y la aplicación del panel correspondiente, y qué hacer en cada caso.
-sourceCommit: 1969c9acf0faa42c05410c5b96af34f9e6b10eb4
+description: Limitaciones conocidas de Panel Assistant y la aplicación del panel, y qué hacer en cada caso.
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-Esta página enumera las limitaciones conocidas y qué hacer en cada caso. Informa de cualquier otro problema en el [seguimiento de incidencias](https://github.com/panel-assistant/ha-integration/issues), indicando el modelo del panel y qué has observado.
+Informa de cualquier otro problema en el [seguimiento de incidencias](https://github.com/panel-assistant/ha-integration/issues), indicando el modelo del panel y qué has observado.
 
-## La voz se activa cuando el perfil del dispositivo declara un micrófono
+<a id="voice-can-start-switched-on"></a>
 
-La voz se activa de forma predeterminada si el perfil del dispositivo del panel declara un micrófono, salvo que ya la hubieras desactivado. Si no quieres que el panel escuche una palabra de activación, desactiva **Asistente de voz** en **Voz**, dentro de la página **Configurar** del panel.
+## La voz puede estar activada al iniciar
 
-## Puede necesitarse el PIN de bloqueo después de apagar completamente la pantalla
+Si no quieres que el panel escuche una palabra de activación, abre su [página **Configurar**](/es/manage/voice-assistant/#turn-it-on) y desactiva **Asistente de voz** en **Voz**. La voz se activa al iniciar si Panel Assistant ya sabe que el panel tiene micrófono, salvo que ya la hubieras desactivado.
 
-En los paneles cuya vía de apagado de pantalla utiliza el tiempo de espera de Android o la administración del dispositivo, puede ser necesario introducir el PIN de bloqueo configurado al encenderse la pantalla. Elimina el PIN si quieres que el panel muestre directamente el panel de control al activarse.
+<a id="the-panel-may-ask-for-its-pin-when-it-wakes"></a>
 
-## Restaurar una copia de seguridad en un panel sin root puede omitir ajustes
+## El panel puede pedir el PIN al activarse
 
-Una copia de ajustes tomada en un panel con root puede contener ajustes que un panel sin root no puede aplicar. La restauración enumera los ajustes no disponibles que omite y aplica los compatibles. Comprueba el resultado de la restauración para detectar ajustes omitidos o fallos.
+Elimina el PIN de bloqueo de pantalla si quieres que el panel muestre directamente el panel de control al activarse. Algunos paneles pueden bloquearse cuando se apaga la pantalla.
+
+<a id="a-panel-without-root-can-skip-restored-settings"></a>
+
+## Un panel sin root puede omitir ajustes al restaurar una copia de seguridad
+
+Comprueba el resultado de la restauración para detectar ajustes omitidos o fallos. La copia de seguridad de un panel con root puede contener ajustes que un [panel sin root](/es/hardware/guides/root-access/#routes-by-panel) no puede aplicar. La restauración enumera los ajustes que omite y aplica los compatibles.

@@ -1,25 +1,8 @@
 ---
 title: Säker installation
-description: Det Panel Assistant kontrollerar innan en panel ändras, varför en avbruten installation kan köras igen och vad som säkerhetskopieras före en uppdatering.
+description: Så säkerhetskopierar du en panel, vad som säkerhetskopieras före en uppdatering och vad du kan göra om en installation avbryts.
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
-
-Panel Assistant installerar och uppdaterar paneler från Home Assistant. En installation ger samma resultat om den körs en gång eller körs igen efter ett avbrott. Här beskrivs vilka kontroller som utförs och vilka uppgifter som sparas.
-
-<a id="checked-before-anything-changes"></a>
-
-## Kontroller före ändringar
-
-Båda installationsprogrammen undersöker panelen innan de ändrar något. Nätverksinstallationen kontrollerar vad som redan finns på panelen och ber dig bekräfta installationen. En panel som redan kör panelappen tas över utan ominstallation. USB-installationen skriver inte över en annan befintlig installation. Om precis det valda bygget redan är installerat slutför installationsprogrammet konfigureringen av det. Om ett annat bygge är installerat återansluts det till Panel Assistant utan att någon uppdatering installeras.
-
-Utgåvan kommer från din egen Home Assistant. Home Assistant verifierar den innan den lämnas till installationsprogrammet. Panelen får därför bara en utgåva som Home Assistant har verifierat. [Installera via USB](/sv/install/install-over-usb/) och [Lägg till en panel](/sv/install/installing-ha-paneld/) beskriver de båda sätten.
-
-<a id="safe-to-run-again"></a>
-
-## Kör en avbruten installation på nytt
-
-En installation som avbryts kan köras igen. Vid USB-installation sparar installationsprogrammet förloppet i webbläsaren. När installationen återupptas kontrollerar det först steget som avbröts och fortsätter sedan därifrån. Vid nätverksinstallation kan du lägga till panelen igen med samma adress. Då kontrollerar Home Assistant panelen på nytt innan något ändras. Om panelappen redan finns ansluter Home Assistant den utan att installera något.
-
-Om Home Assistant inte kan avgöra hur långt installationen kom, avbryter det och förklarar detta i sitt meddelande. [Felsökning](/sv/manage/troubleshooting/#a-network-install-stopped-partway) beskriver de olika meddelandena och vad du kan göra.
 
 <span id="backed-up-before-every-update"></span>
 
@@ -27,12 +10,44 @@ Om Home Assistant inte kan avgöra hur långt installationen kom, avbryter det o
 
 ## Säkerhetskopiering före appuppdateringar
 
-Innan panelappen uppdateras från Home Assistant verifierar Panel Assistant en säkerhetskopia av panelens inställningar. I Panel Assistant 1.0.3 sparas upp till fem säkerhetskopior per panel. I Panel Assistant 1.1 sparas säkerhetskopior efter ålder, och dessutom behålls upp till fem av de senaste ögonblicksbilderna som tagits före uppdateringar för varje panel. Efter appuppdateringen kontrollerar Panel Assistant att panelen fungerar som den ska igen.
+Gör alltid en fullständig säkerhetskopia innan du tar bort appen eller rensar dess data. Gör det även före en appuppdatering, eftersom den automatiska säkerhetskopieringen kan misslyckas.
 
-Gör alltid en fullständig säkerhetskopia innan du tar bort appen eller rensar dess data, och även före en ändring som du känner dig osäker på. Öppna **Installera** (**Install**) i panelens webbgränssnitt, välj **Hämta säkerhetskopian** (**Download backup**) och kontrollera att den hämtade filen inte är tom. Med en lösenfras skapas en krypterad `.hpb`-fil. Om du uttryckligen väljer en okrypterad säkerhetskopia får du en `.zip`-fil. Säkerhetskopian innehåller inställningar, panelens beständiga tillstånd och profilkatalogen. Om **Med Home Assistant Companion-inloggning** (**Include Home Assistant Companion login**) visas och är markerat ingår även den inloggningen. Båda formaten kan innehålla inloggningsuppgifter, så förvara säkerhetskopian säkert. Panelen lär sig entitetskatalogen samt historiken för närhet och omgivningsljus på nytt. Återställ säkerhetskopian på samma sida under **Installera** (**Install**), **Återställning** (**Restore**).
+1. I Home Assistant väljer du panelen i sidofältet i Panel Assistant.
+2. Öppna **Installera**. Under **Säkerhetskopiering och återställning** väljer du **Hämta säkerhetskopian**.
+3. Ange en lösenfras för att få en krypterad `.hpb`-fil. En förlorad lösenfras går inte att återställa. En okrypterad säkerhetskopia är en `.zip`-fil.
+4. Kontrollera att den hämtade filen inte är tom och förvara den säkert. Båda formaten kan innehålla inloggningsuppgifter.
+
+För att återställa säkerhetskopian öppnar du **Installera** och sedan **Återställ**. Resultatet visas i samma kort.
+
+I Panel Assistant 1.1 kan du även återställa en automatisk säkerhetskopia från **Alla paneler → Säkerhetskopior** i sidofältet.
+
+Säkerhetskopian innehåller inställningar, panelens sparade tillstånd och profilkatalogen. Om alternativet **Inkludera inloggning till Home Assistant Companion** visas och är markerat ingår även inloggningen till Home Assistant Companion. Efter en återställning bygger panelen upp sin entitetskatalog och sin historik för närhet och omgivningsljus på nytt.
+
+Panel Assistant försöker säkerhetskopiera inställningarna före varje appuppdatering från Home Assistant. Om säkerhetskopieringen misslyckas gäller följande:
+
+- **Panel Assistant 1.0** avbryter uppdateringen. Upp till fem säkerhetskopior sparas per panel.
+- **Panel Assistant 1.1** avbryter uppdateringen om panelen förblir upptagen. I de flesta andra fall fortsätter uppdateringen utan en ny säkerhetskopia och meddelandet **Säkerhetskopieringen före uppdateringen misslyckades** visas. Säkerhetskopior sparas efter ålder. Dessutom behålls upp till fem av de senaste ögonblicksbilderna som tagits före uppdateringar för varje panel.
+
+<a id="if-an-install-stops-part-way"></a>
+
+## Om en installation avbryts
+
+Du kan köra installationen igen, men kontrollera först om det finns ett meddelande.
+
+- **Via nätverket:** Om Home Assistant visar ett meddelande, [leta upp det i Felsökning](/sv/manage/troubleshooting/#a-network-install-stopped-partway) och följ anvisningarna. Lägg annars till panelen igen med samma adress. Home Assistant kontrollerar panelen innan något ändras.
+- **Via USB:** Följ de anvisningar som installationsprogrammet visar. Om du har stängt det öppnar du det igen från Home Assistant i samma webbläsare. Installationsprogrammet kontrollerar steget som avbröts och fortsätter sedan därifrån.
+
+<a id="if-the-panel-app-is-already-installed"></a>
+
+## Om panelappen redan är installerad
+
+- **Via nätverket:** Home Assistant ansluter panelen utan att installera något.
+- **Via USB:** Om panelen har exakt den version du valde slutför installationsprogrammet konfigureringen. Om panelen har en annan version återansluter installationsprogrammet den utan att [uppdatera den](/sv/manage/updates-and-recovery/).
 
 <a id="what-panel-assistant-leaves-alone"></a>
 
 ## Vad Panel Assistant lämnar orört
 
-Panel Assistant varken flashar om panelen eller ger den rootåtkomst. Panelens firmware ändras aldrig. På vissa rootade paneler går det att säkerhetskopiera och återställa firmware separat och för hand. Det beskrivs i [Säkerhetskopiera och återställ firmware](/sv/hardware/guides/firmware-backup-and-restore/). [Uppdateringar och återställning](/sv/manage/updates-and-recovery/) beskriver vad som går att återställa om något går fel.
+Vid installationen blir appen panelens startskärm och vissa Android-inställningar ändras. Läs [vad som ändras vid konfigureringen](/sv/install/installing-ha-paneld/#on-the-panel) innan du börjar.
+
+Panel Assistant rootar aldrig en panel och ändrar aldrig dess firmware. På vissa rootade paneler kan du [själv säkerhetskopiera panelens firmware](/sv/hardware/guides/firmware-backup-and-restore/).

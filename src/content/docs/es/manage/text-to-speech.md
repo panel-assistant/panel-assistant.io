@@ -1,28 +1,32 @@
 ---
 title: Texto a voz
-description: Reproducción de voces de texto a voz de Home Assistant y anuncios de Assist a través del altavoz de un panel.
-sourceCommit: 8fecd1a461bf69f6e831d11b1f9f01993c603b1f
+description: Reproduce mensajes de Home Assistant en voz alta a través del altavoz de un panel.
+verifiedAppVersion: 1.0.8
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-Cualquier voz de texto a voz de Home Assistant, como Piper o Home Assistant Cloud, puede hablar a través del reproductor multimedia del panel. No necesitas un micrófono ni tener habilitado el asistente de voz para usar el altavoz.
+<a id="use-a-text-to-speech-voice"></a>
 
-## Reproducir un anuncio con el asistente de voz habilitado
+## Usar una voz sintética
 
-Si el panel tiene un micrófono y su [asistente de voz](/es/manage/voice-assistant/) está habilitado, `assist_satellite.announce` pronuncia directamente en el panel un mensaje, opcionalmente precedido de un breve tono de aviso.
+El panel puede reproducir cualquier voz sintética de Home Assistant, como Piper. No necesitas un micrófono ni el asistente de voz. El audio debe poder llegar de Home Assistant al panel.
 
-## Usar una voz de texto a voz
+1. Si es necesario, [ajusta el volumen](/es/reference/api/#automating-a-panel-from-home-assistant) del reproductor multimedia del panel.
+2. Añade esta acción a tu automatización. Sustituye `tts.piper` por el ID de entidad de tu voz y `media_player.living_room_panel` por el reproductor multimedia de tu panel:
 
-Elige un motor de texto a voz configurado y la entidad `media_player` del panel. Por ejemplo:
+   ```yaml
+   action: tts.speak
+   target:
+     entity_id: tts.piper
+   data:
+     media_player_entity_id: media_player.living_room_panel
+     message: 'The washing machine has finished'
+   ```
 
-```yaml
-action: tts.speak
-target:
-  entity_id: tts.piper
-data:
-  media_player_entity_id: media_player.living_room_panel
-  message: 'The washing machine has finished'
-```
+Para hablar en varias habitaciones, proporciona una lista de reproductores multimedia de los paneles en `media_player_entity_id`.
 
-Sustituye ambos ID de entidad por los de tu Home Assistant. El motor sintetiza la frase y Panel Assistant envía la reproducción al panel a través de su conexión nativa existente. Home Assistant y el panel siguen necesitando una ruta funcional para el audio.
+<a id="announce-with-the-voice-assistant"></a>
 
-Ajusta previamente el volumen del reproductor multimedia del panel si es necesario. Para hablar en varias habitaciones, proporciona una lista de entidades de reproductores multimedia de los paneles en `media_player_entity_id`.
+## Hacer anuncios con el asistente de voz
+
+Si el [asistente de voz](/es/manage/voice-assistant/) está activado, `assist_satellite.announce` también puede reproducir mensajes en voz alta, con un tono de aviso previo opcional. Para ello necesitas un panel con micrófono.

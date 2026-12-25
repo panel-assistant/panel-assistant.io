@@ -1,19 +1,25 @@
 ---
 title: Problèmes connus
-description: Limites connues de Panel Assistant et de l’application du panneau correspondante, et mesures à prendre.
-sourceCommit: 1969c9acf0faa42c05410c5b96af34f9e6b10eb4
+description: Limites connues de Panel Assistant et de l’application du panneau, et mesures à prendre pour chacune.
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-Cette page répertorie les limites connues et les mesures à prendre pour chacune. Signalez tout autre problème dans le [suivi des tickets](https://github.com/panel-assistant/ha-integration/issues), avec le modèle du panneau et ce que vous avez observé.
+Signalez tout autre problème dans le [suivi des tickets](https://github.com/panel-assistant/ha-integration/issues), avec le modèle du panneau et ce que vous avez observé.
 
-## La voix est activée au départ lorsque le profil de l’appareil déclare un microphone
+<a id="voice-can-start-switched-on"></a>
 
-La voix est activée par défaut lorsque le profil de l’appareil du panneau déclare un microphone, sauf si vous l’aviez déjà désactivée. Si vous ne souhaitez pas que le panneau écoute un mot de réveil, désactivez **Assistant vocal** sous **Voix** sur la page **Configurer** du panneau.
+## La voix peut être activée au démarrage
 
-## Un code PIN de verrouillage peut être nécessaire après une extinction complète de l’écran
+Pour que le panneau cesse d’écouter un mot de réveil, ouvrez sa [page **Configurer**](/fr/manage/voice-assistant/#turn-it-on) et désactivez **Assistant vocal** sous **Voix**. La voix est activée au démarrage si Panel Assistant sait déjà que le panneau dispose d’un microphone, sauf si vous l’aviez déjà désactivée.
 
-Sur les panneaux dont la méthode d’extinction de l’écran utilise le délai de mise en veille d’Android ou l’administration de l’appareil, un code PIN de verrouillage configuré peut être demandé au réveil de l’écran. Supprimez le code PIN si le panneau doit afficher directement son tableau de bord au réveil.
+<a id="the-panel-may-ask-for-its-pin-when-it-wakes"></a>
 
-## Restaurer une sauvegarde sur un panneau sans root peut ignorer certains réglages
+## Le panneau peut demander son code PIN au réveil
 
-Une sauvegarde de réglages créée sur un panneau rooté peut contenir des réglages qu’un panneau sans root ne peut pas appliquer. La restauration répertorie les réglages indisponibles qu’elle ignore et applique ceux qui sont pris en charge. Vérifiez le résultat de la restauration pour repérer les réglages ignorés ou les échecs.
+Supprimez le code PIN de verrouillage de l’écran si le panneau doit afficher directement son tableau de bord au réveil. Certains panneaux peuvent se verrouiller lorsque leur écran s’éteint.
+
+<a id="a-panel-without-root-can-skip-restored-settings"></a>
+
+## Un panneau sans root peut ignorer certains réglages lors de la restauration
+
+Vérifiez le résultat de la restauration pour repérer les réglages ignorés ou les échecs. La sauvegarde d’un panneau rooté peut contenir des réglages qu’un [panneau sans root](/fr/hardware/guides/root-access/#routes-by-panel) ne peut pas appliquer. La restauration répertorie les réglages qu’elle ignore et applique ceux qui sont pris en charge.

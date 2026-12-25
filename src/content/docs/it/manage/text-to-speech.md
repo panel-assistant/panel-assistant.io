@@ -1,28 +1,32 @@
 ---
 title: Sintesi vocale
-description: Riproduzione delle voci di sintesi vocale di Home Assistant e degli annunci di Assist tramite l'altoparlante di un pannello.
-sourceCommit: 8fecd1a461bf69f6e831d11b1f9f01993c603b1f
+description: Fai leggere ad alta voce i messaggi di Home Assistant tramite l'altoparlante di un pannello.
+verifiedAppVersion: 1.0.8
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-Qualsiasi voce di sintesi vocale di Home Assistant, come Piper o Home Assistant Cloud, può parlare tramite il lettore multimediale del pannello. Per usare l'altoparlante non è necessario disporre di un microfono né avere l'assistente vocale abilitato.
+<a id="use-a-text-to-speech-voice"></a>
 
-## Riproduci un annuncio con l'assistente vocale attivo
+## Usa una voce sintetica
 
-Se il pannello ha un microfono e il suo [assistente vocale](/it/manage/voice-assistant/) è attivo, `assist_satellite.announce` pronuncia un messaggio direttamente sul pannello, facoltativamente preceduto da un breve segnale acustico.
+Puoi usare qualsiasi voce sintetica di Home Assistant, come Piper, per far parlare il pannello. Non servono né un microfono né l'assistente vocale. L'audio deve comunque poter passare da Home Assistant al pannello.
 
-## Usa una voce di sintesi vocale
+1. Se necessario, [imposta il volume](/it/reference/api/#automating-a-panel-from-home-assistant) del lettore multimediale del pannello.
+2. Aggiungi questa azione alla tua automazione. Sostituisci `tts.piper` con l'ID dell'entità della voce scelta e `media_player.living_room_panel` con quello del lettore multimediale del pannello:
 
-Scegli un motore di sintesi vocale configurato e l'entità `media_player` del pannello. Ad esempio:
+   ```yaml
+   action: tts.speak
+   target:
+     entity_id: tts.piper
+   data:
+     media_player_entity_id: media_player.living_room_panel
+     message: 'The washing machine has finished'
+   ```
 
-```yaml
-action: tts.speak
-target:
-  entity_id: tts.piper
-data:
-  media_player_entity_id: media_player.living_room_panel
-  message: 'The washing machine has finished'
-```
+Per far leggere il messaggio in più stanze, specifica in `media_player_entity_id` un elenco di lettori multimediali dei pannelli.
 
-Sostituisci entrambi gli ID delle entità con quelli presenti nel tuo Home Assistant. Il motore sintetizza la frase e Panel Assistant invia la riproduzione al pannello tramite la sua connessione nativa esistente. Home Assistant e il pannello hanno comunque bisogno di un percorso funzionante per l'audio.
+<a id="announce-with-the-voice-assistant"></a>
 
-Imposta prima il volume del lettore multimediale del pannello, se necessario. Per parlare in più stanze, fornisci un elenco di entità dei lettori multimediali dei pannelli in `media_player_entity_id`.
+## Fai un annuncio con l'assistente vocale
+
+Se l'[assistente vocale](/it/manage/voice-assistant/) è attivo, anche `assist_satellite.announce` può pronunciare un messaggio, facoltativamente preceduto da un breve segnale acustico. Per questa funzione serve un pannello con microfono.

@@ -1,24 +1,25 @@
 ---
 title: Ismert problémák
 description: A Panel Assistant és a hozzá tartozó panelalkalmazás ismert korlátai, valamint a teendők az egyes esetekben.
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-Itt találod az ismert korlátokat és a hozzájuk tartozó teendőket. Minden egyéb problémát a [hibakövetőben](https://github.com/panel-assistant/ha-integration/issues) jelents be a panel modelljével és a tapasztalt jelenség leírásával együtt.
+Minden egyéb problémát a [hibakövetőben](https://github.com/panel-assistant/ha-integration/issues) jelents be a panel modelljével és a tapasztalt jelenség leírásával együtt.
 
-<a id="voice-starts-on-where-the-device-profile-declares-a-microphone"></a>
+<a id="voice-can-start-switched-on"></a>
 
-## A hangvezérlés induláskor be van kapcsolva, ha az eszközprofil mikrofont ad meg
+## A hangvezérlés induláskor be lehet kapcsolva
 
-Ha a panel eszközprofilja mikrofont ad meg, a hangvezérlés alapértelmezés szerint be van kapcsolva, kivéve, ha korábban már kikapcsoltad. Ha azt szeretnéd, hogy a panel ne figyelje az ébresztőszót, kapcsold ki a **Hangasszisztens** beállítást a panel **Beállítás** oldalának **Hangvezérlés** szakaszában.
+Ha azt szeretnéd, hogy a panel ne figyelje az ébresztőszót, nyisd meg a panel [**Beállítás** oldalát](/hu/manage/voice-assistant/#turn-it-on), és a **Hangvezérlés** szakaszban kapcsold ki a **Hangasszisztens** beállítást. Ha a Panel Assistant már tudja, hogy a panelnek van mikrofonja, a hangvezérlés induláskor be van kapcsolva, kivéve, ha korábban már kikapcsoltad.
 
-<a id="a-screen-lock-pin-may-be-needed-after-a-full-screen-off"></a>
+<a id="the-panel-may-ask-for-its-pin-when-it-wakes"></a>
 
-## A kijelző teljes kikapcsolása után szükség lehet a feloldó PIN-kódra
+## A panel ébresztéskor kérheti a PIN-kódját
 
-Ha a panel az Android képernyő-időtúllépését vagy az eszközadminisztrációt használja a kijelző kikapcsolásához, ébresztéskor kérheti a beállított képernyőzár PIN-kódját. Ha azt szeretnéd, hogy a panel ébredéskor rögtön az irányítópultot mutassa, távolítsd el a PIN-kódot.
+Ha azt szeretnéd, hogy a panel ébredéskor rögtön az irányítópultot mutassa, távolítsd el a képernyőzár PIN-kódját. Egyes panelek a kijelző kikapcsolásakor zárolhatják magukat.
 
-<a id="restoring-a-backup-onto-a-panel-without-root-can-skip-settings"></a>
+<a id="a-panel-without-root-can-skip-restored-settings"></a>
 
 ## Rootolatlan panelen a visszaállítás kihagyhat egyes beállításokat
 
-A rootolt panel beállításairól készült biztonsági mentés olyan beállításokat is tartalmazhat, amelyeket egy rootolatlan panel nem tud alkalmazni. A visszaállítás felsorolja és kihagyja a nem elérhető beállításokat, a támogatottakat pedig alkalmazza. Ellenőrizd a visszaállítás eredményében, hogy voltak-e kihagyott beállítások vagy hibák.
+Ellenőrizd a visszaállítás eredményében, hogy voltak-e kihagyott beállítások vagy hibák. A rootolt panelről készült biztonsági mentés olyan beállításokat is tartalmazhat, amelyeket egy [rootolatlan panel](/hu/hardware/guides/root-access/#routes-by-panel) nem tud alkalmazni. A visszaállítás felsorolja a kihagyott beállításokat, a támogatottakat pedig alkalmazza.

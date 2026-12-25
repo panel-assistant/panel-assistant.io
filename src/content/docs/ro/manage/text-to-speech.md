@@ -1,33 +1,32 @@
 ---
 title: Sinteză vocală
-description: Redarea vocilor de sinteză din Home Assistant și a anunțurilor Assist prin difuzorul panoului.
+description: Redă mesajele din Home Assistant prin difuzorul panoului.
 verifiedAppVersion: 1.0.8
-sourceCommit: e0363f58e1f5d1e1ef290e2bc3b240e3a89b015c
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
-
-Orice voce de sinteză din Home Assistant, de exemplu Piper sau Home Assistant Cloud, poate reda mesaje prin playerul media al panoului. Poți folosi difuzorul fără microfon și fără să activezi asistentul vocal.
-
-<a id="play-an-announcement-with-the-voice-assistant-on"></a>
-
-## Redă un anunț cu asistentul vocal activat
-
-Dacă panoul are microfon și [asistentul vocal](/ro/manage/voice-assistant/) este activat, acțiunea `assist_satellite.announce` redă un mesaj direct pe panou, opțional cu un semnal sonor scurt înainte.
 
 <a id="use-a-text-to-speech-voice"></a>
 
 ## Folosește o voce de sinteză
 
-Alege un motor de sinteză vocală configurat și entitatea `media_player` a panoului. De exemplu:
+Orice voce de sinteză din Home Assistant, de exemplu Piper, poate reda mesaje prin panou. Nu ai nevoie de microfon sau de asistentul vocal. Home Assistant și panoul au în continuare nevoie de o cale funcțională pentru transmiterea sunetului.
 
-```yaml
-action: tts.speak
-target:
-  entity_id: tts.piper
-data:
-  media_player_entity_id: media_player.living_room_panel
-  message: 'Mașina de spălat a terminat'
-```
+1. Dacă este nevoie, [reglează volumul](/ro/reference/api/#automating-a-panel-from-home-assistant) playerului media al panoului.
+2. Adaugă această acțiune la automatizarea ta. Înlocuiește `tts.piper` cu ID-ul entității vocii tale și `media_player.living_room_panel` cu ID-ul entității playerului media al panoului:
 
-Înlocuiește ambele ID-uri de entitate cu cele din Home Assistant. Motorul generează sunetul, iar Panel Assistant trimite panoului cererea de redare prin conexiunea nativă existentă. Home Assistant și panoul au în continuare nevoie de o cale funcțională pentru transmiterea sunetului.
+   ```yaml
+   action: tts.speak
+   target:
+     entity_id: tts.piper
+   data:
+     media_player_entity_id: media_player.living_room_panel
+     message: 'The washing machine has finished'
+   ```
 
-Dacă este nevoie, reglează mai întâi volumul playerului media al panoului. Pentru a reda mesajul în mai multe încăperi, specifică în `media_player_entity_id` o listă de entități ale playerelor media de pe panouri.
+Pentru a reda mesajul în mai multe încăperi, specifică în `media_player_entity_id` o listă de entități ale playerelor media de pe panouri.
+
+<a id="announce-with-the-voice-assistant"></a>
+
+## Redă un anunț cu asistentul vocal
+
+Dacă [asistentul vocal](/ro/manage/voice-assistant/) este activat, poți reda mesaje și cu `assist_satellite.announce`, opțional cu un semnal sonor înainte. Pentru aceasta ai nevoie de un panou cu microfon.

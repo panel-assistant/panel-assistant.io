@@ -1,24 +1,8 @@
 ---
 title: Installationssicherheit
-description: Was Panel Assistant vor Änderungen an einem Panel prüft, warum du eine unterbrochene Installation sicher erneut ausführen kannst und was vor einem Update gesichert wird.
-sourceCommit: 761d6a72fee28ab8639a6dca9fa60452d2cb5ff7
+description: Wie du ein Panel sicherst, was vor einem Update gesichert wird und was du tun kannst, wenn eine Installation unterbrochen wird.
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
-
-Panel Assistant installiert und aktualisiert Panels aus Home Assistant heraus. Eine Installation ist so ausgelegt, dass sie beim ersten Durchlauf und nach einer Unterbrechung dasselbe Ergebnis liefert. Diese Seite beschreibt die Prüfungen und die gesicherten Daten.
-
-## Prüfungen vor jeder Änderung
-
-Beide Installationswege prüfen das Panel, bevor sie es ändern. Die Netzwerkinstallation prüft, was bereits auf dem Panel vorhanden ist, und bittet dich, die Installation zu bestätigen. Ein Panel, auf dem die Panel-App bereits läuft, wird übernommen statt neu installiert. Die USB-Installation überschreibt keine andere vorhandene Installation: Ist genau der ausgewählte Build bereits installiert, schließt sie dessen Einrichtung ab. Ist ein anderer Build installiert, verbindet sie diesen wieder mit Panel Assistant, ohne ein Update zu installieren.
-
-Die Veröffentlichung kommt aus deinem eigenen Home Assistant. Home Assistant prüft sie, bevor es sie an das Installationsprogramm übergibt. So erreicht das Panel nichts, was Home Assistant nicht überprüft hat. [Über USB installieren](/de/install/install-over-usb/) und [Ein Panel hinzufügen](/de/install/installing-ha-paneld/) beschreiben die beiden Wege.
-
-## Sicher erneut ausführbar
-
-Eine abgebrochene Installation kannst du erneut ausführen. Bei USB speichert das Installationsprogramm den Fortschritt in deinem Browser, prüft zuerst den unterbrochenen Schritt und setzt dort fort, statt von vorn zu beginnen. Wenn du bei einer Netzwerkinstallation das Panel mit derselben Adresse erneut hinzufügst, prüft Home Assistant es vor jeder Änderung erneut. Ist die Panel-App bereits installiert, verbindet Home Assistant sie und installiert nichts.
-
-Kann Home Assistant nicht feststellen, wie weit die Installation gekommen ist, stoppt es, statt zu raten, und weist in seiner Meldung darauf hin. Die [Fehlerbehebung](/de/manage/troubleshooting/#eine-netzwerkinstallation-wurde-unterbrochen) erklärt die einzelnen Meldungen und die nächsten Schritte.
-
-<a id="sicherung-vor-jedem-update"></a>
 
 <span id="backed-up-before-every-update"></span>
 
@@ -26,10 +10,44 @@ Kann Home Assistant nicht feststellen, wie weit die Installation gekommen ist, s
 
 ## Sicherung vor App-Updates
 
-Vor einem Update der Panel-App aus Home Assistant prüft Panel Assistant eine Sicherung der Paneleinstellungen. In Panel Assistant 1.0.3 werden bis zu fünf Sicherungen pro Panel aufbewahrt. In Panel Assistant 1.1 werden Sicherungen nach ihrem Alter aufbewahrt. Zusätzlich bleiben pro Panel bis zu fünf der neuesten vor Updates erstellten Momentaufnahmen erhalten. Nach dem App-Update prüft Panel Assistant, ob das Panel wieder ordnungsgemäß läuft.
+Erstelle immer eine vollständige Sicherung, bevor du die App entfernst oder ihre Daten löschst. Erstelle auch vor einem App-Update eine vollständige Sicherung, da die automatische Sicherung fehlschlagen kann.
 
-Erstelle vor einer Änderung, bei der du unsicher bist, und immer vor dem Entfernen der App oder dem Löschen ihrer Daten selbst eine vollständige Sicherung. Öffne in der Weboberfläche des Panels **Installation**, wähle **Sicherung herunterladen** und prüfe, dass die heruntergeladene Datei nicht leer ist. Mit einer Passphrase wird eine verschlüsselte `.hpb`-Datei erstellt. Wenn du ausdrücklich eine unverschlüsselte Sicherung wählst, erhältst du eine `.zip`-Datei. Die Sicherung enthält Einstellungen, den dauerhaften Panelzustand und den Profilkatalog. Wenn **Mit Home Assistant Companion-Login** verfügbar und ausgewählt ist, enthält die Sicherung auch diese Anmeldung. Beide Formate können Zugangsdaten enthalten. Bewahre die Sicherung daher sicher auf. Das Panel erlernt den Entitätenkatalog sowie die Verläufe für Näherung und Umgebungslicht neu. Stelle die Sicherung auf derselben Seite über **Installation** und **Wiederherstellen** wieder her.
+1. Wähle in Home Assistant in der Seitenleiste von Panel Assistant das Panel aus.
+2. Öffne **Installation**. Wähle unter **Sicherung und Wiederherstellung** die Option **Sicherung herunterladen**.
+3. Lege eine Passphrase fest, um eine verschlüsselte `.hpb`-Datei zu erhalten. Eine verlorene Passphrase lässt sich nicht wiederherstellen. Eine unverschlüsselte Sicherung ist eine `.zip`-Datei.
+4. Stelle sicher, dass die heruntergeladene Datei nicht leer ist, und bewahre sie sicher auf. Beide Formate können Zugangsdaten enthalten.
+
+Um die Sicherung wiederherzustellen, öffne **Installation** und dann **Wiederherstellen**. Das Ergebnis erscheint auf derselben Karte.
+
+In Panel Assistant 1.1 kannst du eine automatische Sicherung auch über **Alle Panels → Sicherungen** in der Seitenleiste wiederherstellen.
+
+Die Sicherung enthält die Einstellungen, den gespeicherten Panelzustand und den Profilkatalog. Wenn die Option **Anmeldung bei Home Assistant Companion einschließen** verfügbar und aktiviert ist, enthält die Sicherung auch diese Anmeldung. Nach einer Wiederherstellung baut das Panel seinen Entitätenkatalog und die Verläufe für Näherung und Umgebungslicht neu auf.
+
+Panel Assistant versucht, vor jedem App-Update aus Home Assistant die Einstellungen zu sichern. Wenn diese Sicherung fehlschlägt:
+
+- **Panel Assistant 1.0** stoppt das Update. Es bewahrt bis zu fünf Sicherungen pro Panel auf.
+- **Panel Assistant 1.1** stoppt das Update, wenn das Panel weiterhin beschäftigt ist. In den meisten anderen Fällen führt es das Update ohne neue Sicherung durch und zeigt die Benachrichtigung **Sicherung vor dem Update fehlgeschlagen** an. Es bewahrt Sicherungen nach ihrem Alter auf. Zusätzlich bleiben pro Panel bis zu fünf der neuesten vor Updates erstellten Momentaufnahmen erhalten.
+
+<a id="if-an-install-stops-part-way"></a>
+
+## Wenn eine Installation unterbrochen wird
+
+Du kannst die Installation erneut ausführen. Prüfe aber zuerst, ob eine Meldung vorliegt.
+
+- **Über das Netzwerk:** Wenn Home Assistant eine Meldung anzeigt, [schlage sie in der Fehlerbehebung nach](/de/manage/troubleshooting/#a-network-install-stopped-partway) und folge den dort beschriebenen Schritten. Andernfalls füge das Panel mit derselben Adresse erneut hinzu. Home Assistant prüft das Panel, bevor es etwas ändert.
+- **Über USB:** Folge den Anweisungen des Installationsprogramms. Wenn du es geschlossen hast, öffne es über Home Assistant im selben Browser erneut. Es prüft den unterbrochenen Schritt und setzt dann die Installation fort.
+
+<a id="if-the-panel-app-is-already-installed"></a>
+
+## Wenn die Panel-App bereits installiert ist
+
+- **Über das Netzwerk:** Home Assistant verbindet das Panel und installiert nichts.
+- **Über USB:** Ist auf dem Panel genau die ausgewählte Version installiert, schließt das Installationsprogramm die Einrichtung ab. Bei jeder anderen Version stellt es die Verbindung wieder her, ohne [die App zu aktualisieren](/de/manage/updates-and-recovery/).
+
+<a id="what-panel-assistant-leaves-alone"></a>
 
 ## Was Panel Assistant unberührt lässt
 
-Panel Assistant flasht ein Panel nicht neu, verschafft ihm keinen Root-Zugriff und verändert niemals seine Firmware. Sicherung und Wiederherstellung auf Firmware-Ebene sind bei einigen gerooteten Panels eine separate, manuelle Aufgabe, beschrieben unter [Firmware-Sicherung und -Wiederherstellung](/de/hardware/guides/firmware-backup-and-restore/). [Updates und Wiederherstellung](/de/manage/updates-and-recovery/) beschreibt, was sich wiederherstellen lässt, wenn etwas schiefgeht.
+Bei der Installation wird die App zum Startbildschirm des Panels und einige Android-Einstellungen werden geändert. Lies vor dem Start, [was sich bei der Einrichtung ändert](/de/install/installing-ha-paneld/#on-the-panel).
+
+Panel Assistant rootet ein Panel niemals und ändert auch nie seine Firmware. Auf einigen gerooteten Panels kannst du [die Firmware selbst sichern](/de/hardware/guides/firmware-backup-and-restore/).

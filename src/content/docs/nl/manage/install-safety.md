@@ -1,24 +1,8 @@
 ---
-title: Installatieveiligheid
-description: Wat Panel Assistant controleert voordat het een paneel wijzigt, waarom je een onderbroken installatie veilig opnieuw kunt uitvoeren en wat het vóór een update bewaart.
-sourceCommit: 761d6a72fee28ab8639a6dca9fa60452d2cb5ff7
+title: Veilig installeren
+description: Hoe je een back-up van een paneel maakt, wat er vóór een update wordt bewaard en wat je kunt doen als een installatie halverwege stopt.
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
-
-Panel Assistant installeert en actualiseert panelen vanuit Home Assistant en is zo gebouwd dat een installatie hetzelfde resultaat geeft, of je die nu eenmaal uitvoert of na een onderbreking opnieuw start. Deze pagina beschrijft wat het controleert en bewaart.
-
-## Gecontroleerd voordat er iets verandert
-
-Beide installatieprogramma's bekijken het paneel voordat ze het wijzigen. Het netwerkinstallatieprogramma controleert wat er al op het paneel staat en vraagt je de installatie te bevestigen. Een paneel waarop de paneelapp al draait, wordt gekoppeld in plaats van opnieuw geïnstalleerd. Het USB-installatieprogramma overschrijft geen andere bestaande installatie: als exact de geselecteerde build al is geïnstalleerd, voltooit het de configuratie van die build. Als er een andere build staat, verbindt het die opnieuw met Panel Assistant zonder een update te installeren.
-
-De release komt uit je eigen Home Assistant. Home Assistant controleert die voordat het deze aan het installatieprogramma doorgeeft, zodat niets het paneel bereikt dat Home Assistant niet heeft geverifieerd. [Installeren via USB](/nl/install/install-over-usb/) en [Een paneel toevoegen](/nl/install/installing-ha-paneld/) beschrijven beide routes.
-
-## Veilig opnieuw uitvoeren
-
-Een installatie die halverwege stopt, kun je opnieuw uitvoeren. Via USB bewaart het installatieprogramma de voortgang in je browser, controleert het eerst elke stap waarbij het werd onderbroken en gaat het van daaruit verder in plaats van opnieuw te beginnen. Via het netwerk zorgt het opnieuw toevoegen van het paneel met hetzelfde adres ervoor dat Home Assistant het paneel opnieuw controleert voordat het iets wijzigt. Als de paneelapp al is geïnstalleerd, koppelt Home Assistant die en installeert het niets.
-
-Als Home Assistant niet kan vaststellen hoe ver een installatie is gekomen, stopt het in plaats van te gokken, en vermeldt het bericht dat ook. [Probleemoplossing](/nl/manage/troubleshooting/#een-netwerkinstallatie-stopte-halverwege) legt elk bericht uit en beschrijft wat je vervolgens moet doen.
-
-<a id="een-back-up-vóór-elke-update"></a>
 
 <span id="backed-up-before-every-update"></span>
 
@@ -26,10 +10,44 @@ Als Home Assistant niet kan vaststellen hoe ver een installatie is gekomen, stop
 
 ## Een back-up vóór app-updates
 
-Voordat de paneelapp vanuit Home Assistant wordt bijgewerkt, verifieert Panel Assistant een back-up van de paneelinstellingen. Panel Assistant 1.0.3 bewaart maximaal vijf back-ups per paneel. Panel Assistant 1.1 bewaart back-ups op basis van hun ouderdom en houdt daarnaast per paneel maximaal vijf van de meest recente momentopnamen van vóór updates bij. Na de app-update controleert Panel Assistant of het paneel weer goed werkt.
+Maak altijd een volledige back-up voordat je de app verwijdert of de appgegevens wist. Doe dat ook vóór een app-update, want de automatische back-up kan mislukken.
 
-Maak zelf een volledige back-up vóór een wijziging waarover je twijfelt, en altijd voordat je de app verwijdert of de appgegevens wist. Open **Installeren** in de webinterface van het paneel, kies **Back-up downloaden** en controleer of het gedownloade bestand niet leeg is. Met een wachtwoordzin wordt een versleuteld `.hpb`-bestand gemaakt. Als je uitdrukkelijk voor een onversleutelde back-up kiest, krijg je een `.zip`-bestand. De back-up bevat instellingen, blijvende paneelstatus en de profielcatalogus. Als **Home Assistant Companion-login opnemen** beschikbaar en aangevinkt is, bevat de back-up ook die aanmelding. Beide formaten kunnen inloggegevens bevatten, dus bewaar de back-up op een veilige plek. Het paneel leert de entiteitencatalogus en de geschiedenis van nabijheid en omgevingslicht opnieuw. Zet de back-up op dezelfde pagina terug via **Installeren** en **Herstellen**.
+1. Kies in Home Assistant het paneel in de zijbalk van Panel Assistant.
+2. Open **Installeren**. Kies onder **Back-up en herstel** voor **Back-up downloaden**.
+3. Stel een wachtwoordzin in om een versleuteld `.hpb`-bestand te krijgen. Als je de wachtwoordzin kwijtraakt, kun je die niet herstellen. Een onversleutelde back-up is een `.zip`-bestand.
+4. Controleer of het gedownloade bestand niet leeg is en bewaar het op een veilige plek. Beide formaten kunnen inloggegevens bevatten.
+
+Open **Installeren** en vervolgens **Herstellen** om de back-up terug te zetten. Het resultaat verschijnt in dezelfde kaart.
+
+In Panel Assistant 1.1 kun je ook een automatische back-up terugzetten via **Alle panelen → Back-ups** in de zijbalk.
+
+De back-up bevat de instellingen, de opgeslagen paneelstatus en de profielcatalogus. Als **Home Assistant Companion-login opnemen** beschikbaar en aangevinkt is, bevat de back-up ook die aanmelding. Na het terugzetten bouwt het paneel de entiteitencatalogus en de geschiedenis van nabijheid en omgevingslicht opnieuw op.
+
+Panel Assistant probeert vóór elke app-update vanuit Home Assistant een back-up van de instellingen te maken. Als die back-up mislukt:
+
+- **Panel Assistant 1.0** stopt de update. Het bewaart maximaal vijf back-ups per paneel.
+- **Panel Assistant 1.1** stopt de update als het paneel bezet blijft. In de meeste andere gevallen voert het de update uit zonder nieuwe back-up en toont het de melding **Back-up vóór update mislukt**. Het bewaart back-ups op basis van hun ouderdom en houdt daarnaast per paneel maximaal vijf van de meest recente momentopnamen van vóór updates bij.
+
+<a id="if-an-install-stops-part-way"></a>
+
+## Als een installatie halverwege stopt
+
+Je kunt de installatie opnieuw uitvoeren, maar kijk eerst of er een melding is.
+
+- **Via het netwerk:** als Home Assistant een melding toont, [zoek die dan op bij Probleemoplossing](/nl/manage/troubleshooting/#a-network-install-stopped-partway) en volg de stappen. Voeg anders het paneel opnieuw toe met hetzelfde adres. Home Assistant controleert het paneel voordat het iets wijzigt.
+- **Via USB:** volg de instructies die het installatieprogramma toont. Als je het hebt gesloten, open het dan opnieuw vanuit Home Assistant in dezelfde browser. Het installatieprogramma controleert de onderbroken stap en gaat dan verder.
+
+<a id="if-the-panel-app-is-already-installed"></a>
+
+## Als de paneelapp al is geïnstalleerd
+
+- **Via het netwerk:** Home Assistant koppelt het paneel en installeert niets.
+- **Via USB:** als op het paneel exact de geselecteerde versie staat, voltooit het installatieprogramma de configuratie. Bij elke andere versie koppelt het installatieprogramma het paneel opnieuw zonder [de app bij te werken](/nl/manage/updates-and-recovery/).
+
+<a id="what-panel-assistant-leaves-alone"></a>
 
 ## Wat Panel Assistant ongemoeid laat
 
-Panel Assistant flasht een paneel niet opnieuw, geeft het geen roottoegang en raakt de firmware van het paneel nooit aan. Back-up en herstel op firmwareniveau zijn op sommige geroote panelen een afzonderlijke, handmatige taak, beschreven in [firmwareback-up en -herstel](/nl/hardware/guides/firmware-backup-and-restore/). [Updates en herstel](/nl/manage/updates-and-recovery/) beschrijft wat je kunt herstellen als er iets misgaat.
+Bij de installatie wordt de app het startscherm van het paneel en worden enkele Android-instellingen gewijzigd. Lees voordat je begint [wat er bij de configuratie verandert](/nl/install/installing-ha-paneld/#on-the-panel).
+
+Panel Assistant zal een paneel nooit rooten en de firmware nooit wijzigen. Op sommige geroote panelen kun je [zelf een back-up van de firmware maken](/nl/hardware/guides/firmware-backup-and-restore/).

@@ -1,33 +1,94 @@
 ---
 title: Eigene Aktivierungswörter
-description: Ein eigenes Aktivierungswort mit microWakeWord trainieren, auf einem Panel importieren, auf mehreren Panels verteilen und abstimmen.
-sourceCommit: 1969c9acf0faa42c05410c5b96af34f9e6b10eb4
+description: Importiere ein microWakeWord-Modell auf deinen Panels, teste es, stimme es ab oder trainiere ein eigenes Modell.
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-Die vier mitgelieferten Aktivierungswörter sind [microWakeWord](https://github.com/kahrendt/microWakeWord)-Modelle. Der [Sprachassistent](/de/manage/voice-assistant/) eines Panels kann auch kompatible quantisierte microWakeWord-Streamingmodelle verwenden. Diese Seite beschreibt das Training, das Manifest, den Import der Dateien und das Testen.
+Du brauchst zwei Dateien. Die eine ist das Manifest, eine kleine `.json`-Datei, die das Modell beschreibt. Die andere ist das zugehörige quantisierte [microWakeWord](https://github.com/kahrendt/microWakeWord)-Streamingmodell, eine `.tflite`-Datei.
+
+Lade ein zusammengehöriges Dateipaar aus einer vertrauenswürdigen Quelle herunter, etwa aus `models/v2/` im [ESPHome-Repository mit Aktivierungswortmodellen](https://github.com/esphome/micro-wake-word-models). Oder [trainiere ein eigenes Modell](#training-a-model).
+
+<a id="importing-the-model"></a>
+
+## Das Modell importieren
+
+Öffne auf einem Panel mit Mikrofon die **Konfiguration**. Wenn auf der Karte **Sprache** die Option **Unter „Alle Panels“ ändern** angezeigt wird, importiere das Modell für alle Panels. Andernfalls importiere es auf einem einzelnen Panel.
+
+<a id="on-all-panels-panel-assistant-11"></a>
+
+### Auf allen Panels (Panel Assistant 1.1)
+
+1. Öffne in der Panel Assistant-Seitenleiste **Alle Panels → Einstellungen**.
+2. Klappe die erweiterten Einstellungen der Karte **Sprachassistent** auf. Wähle unter **Aktivierungswort hinzufügen** die Option **Trainiertes Aktivierungswort importieren…** und dann **Hinzufügen**.
+3. Wähle die `.json`- und die `.tflite`-Datei zusammen aus.
+4. Prüfe, ob das neue Wort unter **Aktivierungswörter** angehakt ist, und wähle dann auf derselben Karte unter **Startet** seine [Pipeline](/de/manage/voice-assistant/#wake-words-and-pipelines).
+
+Panel Assistant sendet das Modell beim Verbindungsaufbau an kompatible Panels mit Mikrofon, die den gemeinsamen Spracheinstellungen folgen.
+
+Die ID des Aktivierungsworts stammt aus dem Namen der `.json`-Datei. Sind unter dieser ID bereits andere Dateien gespeichert, folge der Anleitung unter [Ein gemeinsames Aktivierungswort ersetzen](#replacing-a-shared-wake-word).
+
+<a id="on-one-panel"></a>
+
+### Auf einem einzelnen Panel
+
+Beim Import über die Panel Assistant-Seitenleiste wird das Modell auch mit anderen kompatiblen Panels mit Mikrofon geteilt. Dabei kann es ein gemeinsames Modell mit derselben ID ersetzen. Um das Modell nur auf diesem Panel zu importieren, öffne das Panel direkt unter `http://<panel>:8888`.
+
+1. Suche auf der Seite **Konfiguration** des Panels in den erweiterten Einstellungen der Karte **Sprache** nach **Trainiertes Aktivierungswort importieren**.
+2. Wähle die `.json`- und die `.tflite`-Datei zusammen aus und drücke dann auf **Importieren**. Wenn du ein Panel im Hardened-Modus direkt von einem anderen Gerät aus geöffnet hast, bestätige den Import auf diesem Panel.
+3. Hake das Aktivierungswort unter **Aktivierungswörter** an und wähle unter **Aktivierungswort-Pipelines** seine Pipeline. Wiederhole dies in Version 1.0 auf jedem Panel, das das Aktivierungswort verwenden soll.
+
+Hier stammt die ID aus dem Namen der `.tflite`-Datei. Sie muss mit einem Buchstaben beginnen und darf nicht mit der ID eines mitgelieferten Aktivierungsworts übereinstimmen. Ein erneuter Import mit derselben ID ersetzt die frühere Kopie, es sei denn, das Panel kann das neue Modell nicht ausführen.
+
+Das Manifest darf bis zu 16 KiB groß sein, das Modell bis zu 2 MiB.
+
+<a id="if-a-panel-does-not-take-the-model"></a>
+
+### Wenn ein Panel das Modell nicht übernimmt
+
+Suche in Home Assistant unter „Reparaturen“ nach [Aktivierungswort beibehalten](/de/home-assistant/repairs/#wake-word-kept) oder [Aktivierungswort abgelehnt](/de/home-assistant/repairs/#wake-word-refused). Für ein nicht verbundenes Panel wird möglicherweise keine Reparatur angezeigt.
+
+<a id="replacing-a-shared-wake-word"></a>
+
+### Ein gemeinsames Aktivierungswort ersetzen
+
+In Panel Assistant 1.1:
+
+1. Benenne die `.json`-Datei um. Es reicht nicht, nur die `.tflite`-Datei umzubenennen.
+2. Öffne **Alle Panels → Einstellungen** und importiere dann beide Dateien in den erweiterten Einstellungen der Karte **Sprachassistent**.
+3. Wähle für das neue Aktivierungswort unter **Startet** dieselbe Option wie für das alte und entferne dann das Häkchen beim alten. Haben beide denselben Namen, steht das alte über dem neuen.
+4. Wenn das neue Aktivierungswort auf deinen Panels funktioniert, wähle beim alten **Entfernen**. Dadurch wird es von allen Panels entfernt. Funktioniert das neue nicht, hake das alte wieder an und stelle unter **Startet** erneut die bisherige Option ein.
+
+<a id="testing-and-tuning"></a>
+
+## Testen und abstimmen
+
+1. Öffne in Panel Assistant 1.1 **Alle Panels → Protokolle** und filtere nach dem **App**-Protokoll des Panels. Öffne in Version 1.0 `http://<panel>:8888/logs`.
+2. Blende **Info**-Meldungen ein und sprich dann das Aktivierungswort, während der Sprachassistent zuhört.
+3. Suche nach einer knapp verfehlten Erkennung, also einer Bewertung unter dem Schwellenwert. Ein Beispiel ist `wake word my_wake_word heard at 0.86, short of its cutoff`.
+
+**Die Bewertungen liegen oft knapp unter dem Schwellenwert:** Erhöhe die **Aktivierungsempfindlichkeit** auf der Karte **Sprache**. Oder senke `probability_cutoff` im Manifest leicht.
+
+**Das Panel wird versehentlich aktiviert:** Senke die **Aktivierungsempfindlichkeit** oder erhöhe `probability_cutoff`. In Panel Assistant 1.1 kannst du dir mit den [Aktivierungsaufnahmen](/de/manage/voice-assistant/#wake-clips) anhören, was die Aktivierung ausgelöst hat.
+
+**Es erscheint kein Eintrag für eine knapp verfehlte Erkennung:** Prüfe, ob das Mikrofon funktioniert und das Aktivierungswort ausgewählt ist. Sehr niedrige Bewertungen werden nicht protokolliert.
+
+**Die Erkennung ist weiterhin schlecht:** Trainiere das Modell erneut mit abwechslungsreicheren Beispielen.
+
+Wenn du das Manifest oder das Modell geändert hast, importiere beide Dateien erneut. Bei einem gemeinsamen Aktivierungswort in Version 1.1 folge der Anleitung unter [Ein gemeinsames Aktivierungswort ersetzen](#replacing-a-shared-wake-word).
+
+<a id="training-a-model"></a>
 
 ## Ein Modell trainieren
 
-microWakeWord ist ein eigenständiges Open-Source-Projekt von Kevin Ahrendt unter der Apache-2.0-Lizenz. Sein [Trainingsnotebook](https://github.com/kahrendt/microWakeWord/blob/main/notebooks/basic_training_notebook.ipynb) führt durch den gesamten Ablauf und ist die maßgebliche Referenz. Im Überblick:
+Folge dem [microWakeWord-Trainingsnotebook](https://github.com/kahrendt/microWakeWord/blob/main/notebooks/basic_training_notebook.ipynb) von Kevin Ahrendt. Du legst deine Phrase fest und das Notebook erzeugt gesprochene Beispiele, trainiert das Modell und exportiert eine `.tflite`-Datei. [Schreibe anschließend das zugehörige Manifest](#writing-the-manifest).
 
-1. **Phrase auswählen und synthetische Beispiele erzeugen.** Du legst die Zielphrase fest. Das Notebook verwendet [piper-sample-generator](https://github.com/rhasspy/piper-sample-generator), um bis zu 1.000 gesprochene Beispiele mit unterschiedlichen Stimmen zu erzeugen.
-2. **Beispiele erweitern.** Das Notebook versieht das synthetische Audio mit Effekten (Entzerrung, Verzerrung, Tonhöhenänderung, Faltung mit Raumimpulsantworten sowie Beimischen von Hintergrundgeräuschen und Musik aus Beispieldatensätzen mit Audio). So lernt das Modell nicht nur, eine einzige saubere Aufnahme zu erkennen.
-3. **Trainieren.** Das Modell wird für eine konfigurierbare Anzahl von Schritten trainiert und dann von einem nicht streamenden Modell in die Streaming-Form umgewandelt, die das Panel tatsächlich ausführt. Laut Notebook ist das Training in Google Colab möglich, aber deutlich langsamer als mit einer lokalen GPU.
-4. **Exportieren.** Das trainierte Modell wird als quantisierte, streamende TensorFlow Lite-Datei exportiert. Diese `.tflite`-Datei importierst du später.
+Laut Notebook eignen sich Modelle, die mit seinen Beispieldatensätzen trainiert wurden, für die persönliche, nicht kommerzielle Nutzung.
 
-Gibt es bereits ein fertiges Modell für deine Phrase, lade das JSON-Manifest und das passende Modell aus einer vertrauenswürdigen Quelle herunter. Das [ESPHome-Repository mit Aktivierungswortmodellen](https://github.com/esphome/micro-wake-word-models) unter der Apache-2.0-Lizenz veröffentlicht solche Paare unter `models/v2/`. Das Panel prüft weiterhin, ob seine Engine das Modell ausführen kann. Laut Notebook eignen sich Modelle, die mit seinen Beispieldatensätzen trainiert wurden, für die persönliche, nicht kommerzielle Nutzung.
+<a id="writing-the-manifest"></a>
 
 ## Das Manifest schreiben
 
-Jedes Aktivierungswort benötigt neben seiner `.tflite`-Datei ein kleines JSON-Manifest. Verwende das microWakeWord-Format Version 2 von ESPHome als Ausgangspunkt. Auch ein Manifest in diesem Format muss die Grenzen des Panels einhalten.
-
-- `"type"`: immer `"micro"`.
-- `"model"`: der Name der `.tflite`-Datei (ohne Schrägstriche).
-- `"micro"` enthält `probability_cutoff` (0 bis 1), `feature_step_size` (positive Ganzzahl in Millisekunden) und `sliding_window_size` (positive Ganzzahl). Panel-App und Integration in Version 1.1 begrenzen die Schrittweite auf 1 bis 30 ms und die Fenstergröße auf 1 bis 1.000 Bewertungen. Die mitgelieferten Modelle verwenden eine Schrittweite von 10 ms.
-
-Optionale Felder: `wake_word` (die in der Oberfläche angezeigte Phrase; ohne Angabe wird die ID des Aktivierungsworts verwendet), `author`, `website`, `trained_languages`, `version` und `micro.tensor_arena_size` (bis zu 1 MiB). `minimum_esphome_version` im Beispiel enthält eine ESPHome-Metadatenangabe.
-
-Als Beispiel für die Struktur dient das mitgelieferte Hey Jarvis-Manifest:
+Passe dieses Beispiel, das mitgelieferte Manifest für Hey Jarvis, an dein Modell an:
 
 ```json
 {
@@ -48,35 +109,14 @@ Als Beispiel für die Struktur dient das mitgelieferte Hey Jarvis-Manifest:
 }
 ```
 
-### `probability_cutoff` und `sliding_window_size` wählen
+| Feld                  | Wert                                                                                                                                                                                                      |
+| --------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `type`                | `micro`                                                                                                                                                                                                   |
+| `model`               | Name der `.tflite`-Datei ohne Verzeichnispfad                                                                                                                                                             |
+| `probability_cutoff`  | 0 bis 1. Höhere Werte führen zu weniger Fehlaktivierungen, aber mehr verpassten Aktivierungen. Die mitgelieferten Modelle verwenden `0.9` bis `0.97`.                                                     |
+| `feature_step_size`   | Ganze Millisekunden, in Version 1.1 von 1 bis 30. Die mitgelieferten Modelle verwenden 10.                                                                                                                |
+| `sliding_window_size` | Anzahl der Bewertungen, aus denen der Mittelwert gebildet wird, in Version 1.1 von 1 bis 1.000. Bei kleineren Werten reagiert das Modell schneller, bei größeren ignoriert es kurze Störgeräusche besser. |
+| `wake_word`           | Optional. Der in den Einstellungen angezeigte Name. Standardmäßig wird die ID verwendet.                                                                                                                  |
+| `tensor_arena_size`   | Optional, bis zu 1 MiB                                                                                                                                                                                    |
 
-Beide wägen Fehlaktivierungen gegen verpasste Aktivierungen ab. Für keinen gibt es einen für alle Modelle richtigen Wert:
-
-- **`probability_cutoff`** ist der Konfidenzschwellenwert, den das Modell für eine Erkennung überschreiten muss. Erhöhst du ihn, reagiert das Panel seltener auf Dinge, die deiner Phrase nur ähnlich klingen. Es übersieht aber auch eher eine echte, leiser oder beiläufiger gesprochene Phrase. Senkst du ihn, gilt das Gegenteil. Die mitgelieferten Modelle liegen ungefähr bei `0.97`. Das Trainingsnotebook empfiehlt, den Schwellenwert anhand der tatsächlichen Leistung des trainierten Modells anzupassen, statt einen universell passenden Wert anzunehmen.
-- **`sliding_window_size`** bestimmt, über wie viele aufeinanderfolgende Modellbewertungen gemittelt wird, bevor das Panel eine Aktivierung auslöst. Ein kleineres Fenster reagiert schneller, ist aber anfälliger für einzelne Störspitzen. Ein größeres glättet diese, aktiviert jedoch etwas langsamer.
-
-Beginne mit den Werten aus der Dokumentation deines Modells oder deinem Notebook-Durchlauf, importiere es und stimme es anhand des unter [Testen und abstimmen](#testen-und-abstimmen) beschriebenen Protokolls knapp verfehlter Erkennungen ab.
-
-## Das Modell importieren
-
-### Über die Seite „Konfiguration“ des Panels
-
-Verwende diesen Weg auf einem Panel mit Mikrofon, auf dem du Aktivierungswörter lokal verwaltest. Öffne **Konfiguration** und suche auf der Karte **Sprachassistent** nach **Trainiertes Aktivierungswort importieren**. Klappe bei Bedarf die erweiterten Einstellungen auf. Wenn unter **Konfiguration** **Unter „All panels“ ändern** angezeigt wird, importiere stattdessen unter **Alle Panels → Einstellungen**. Wähle das `.json`-Manifest und die `.tflite`-Datei zusammen aus und wähle **Importieren**. Bei Version 1.0.7 der Panel-App musst du einen aus der Ferne direkt am Panel im Hardened-Modus gestarteten Import am Panel bestätigen. Das Panel prüft das Modell mit seiner eigenen Engine. Schlägt die Prüfung fehl, bleibt eine zuvor importierte Kopie mit derselben ID erhalten. Das Manifest darf höchstens 16 KiB groß sein, das Modell 2 MiB.
-
-Auf diesem Weg wird die ID aus dem Namen der `.tflite`-Datei abgeleitet. Das Panel verwendet den Dateinamen ohne Endung in Kleinbuchstaben, ersetzt Gruppen von Zeichen außerhalb von a–z und 0–9 durch Unterstriche, entfernt führende und abschließende Unterstriche und verwendet bis zu 64 Zeichen. Die ID muss mit einem Buchstaben beginnen. Die ID eines mitgelieferten Aktivierungsworts ist nicht zulässig. Ein erfolgreicher Import mit derselben ID ersetzt die zuvor importierte Kopie auf diesem Panel.
-
-Ein lokaler Import stellt das Aktivierungswort zur Auswahl. Aktiviere es unter **Aktivierungswörter** und wähle unter **Aktivierungswort-Pipelines** seine Pipeline. Sobald Home Assistant die aktualisierte Sprachkonfiguration des Panels erhält, erscheint das Modell auch in der Aktivierungswortauswahl der Assist-Entität des Panels.
-
-### Auf mehreren Panels
-
-**Mit der Integration in Version 1.1 und kompatiblen Panel-Apps.** Öffne in der Panel Assistant-Seitenleiste **Alle Panels → Einstellungen** und suche die Karte **Sprachassistent**. Klappe die erweiterten Einstellungen auf. Wähle unter **Aktivierungswort hinzufügen** die Option **Trainiertes Aktivierungswort importieren…** und dann **Hinzufügen**. Wähle die `.json`- und die `.tflite`-Datei zusammen aus. Auf diesem Weg stammt die ID aus dem Namen der `.json`-Datei. Gib beiden Dateien denselben Namen vor der Endung, wenn du auch lokal auf dem Panel importierst.
-
-Panel Assistant prüft den Upload und speichert die gemeinsame Kopie in Home Assistant. Beim Verbindungsaufbau sendet es das Modell an kompatible Panels mit Mikrofon, die den gemeinsamen Spracheinstellungen folgen. Jedes Panel prüft das Modell mit seiner eigenen Engine. Wenn in der zentralen Auswahl noch Platz ist, wählt Panel Assistant das Aktivierungswort dort aus. Prüfe unter **Aktivierungswörter**, ob es ausgewählt ist, und wähle seine Pipeline auf derselben Karte. Bewahrt Panel Assistant bereits andere Dateien unter derselben ID auf, entferne zunächst das gemeinsame Aktivierungswort oder importiere ein Paar mit neuer ID.
-
-**Mit der Panel-App und der Integration in Version 1.0.7.** Ein direkter Import bleibt auf dem jeweiligen Panel. Wähle zum Teilen in der Panel Assistant-Seitenleiste ein Panel und öffne dort **Konfiguration**. Nachdem dieses Panel das Modell geprüft hat, speichert Panel Assistant eine gemeinsame Kopie und sendet sie an andere kompatible Panels mit Mikrofon. Ein neuerer Import über die Seitenleiste kann mit derselben ID eine zuvor geteilte Kopie ersetzen. Wähle zur Verwendung das Aktivierungswort und die Pipeline auf jedem Panel einzeln aus.
-
-Findet Panel Assistant unter der geteilten ID ein anderes Modell, das es nicht als frühere geteilte Kopie erkennt, lässt es das Modell installiert und meldet die [Aktivierungswort-Reparatur zum beibehaltenen Modell](/de/home-assistant/repairs/#wake-word-kept). Lehnt das Panel das Modell bei der Installation ab, lies den Grund in der [Reparatur zum abgelehnten Modell](/de/home-assistant/repairs/#wake-word-refused). Fehlt die Verbindung oder unterstützt das Panel den Installationsbefehl nicht, kann es bei einer Warnung bleiben.
-
-## Testen und abstimmen
-
-Wähle auf der Geräteseite des Panels in Home Assistant **Besuchen** und öffne **Protokolle**. Ist das Panel direkt über den Standardport erreichbar, verwende `http://<panel>:8888/logs`. In Panel Assistant 1.1 kannst du auch **Alle Panels → Protokolle** öffnen und nach dem Panel und der Quelle **App** filtern. Stelle sicher, dass das Protokoll **Info**-Meldungen anzeigt. Sprich ein ausgewähltes Aktivierungswort, während der Sprachassistent zuhört. Die App kann eine knapp verfehlte Erkennung wie `wake word my_wake_word heard at 0.86, short of its cutoff` mit der höchsten gemittelten Bewertung des Versuchs protokollieren. Bleiben die Bewertungen wiederholt knapp unter der Schwelle, versuche einen etwas niedrigeren `probability_cutoff` im Manifest oder erhöhe die **Aktivierungsempfindlichkeit** auf der Karte **Sprachassistent** des Panels. Erscheint kein solcher Eintrag, prüfe das Mikrofon und die Auswahl des Aktivierungsworts. Bewertungen unter der Diagnoseschwelle erzeugen keinen Eintrag für knapp verfehlte Erkennungen. Ist die Erkennung weiterhin schlecht, versuche abwechslungsreichere Trainingsbeispiele. In Panel Assistant 1.1 speichern [Aufnahmen vor der Aktivierung](/de/manage/voice-assistant/#aufnahmen-vor-der-aktivierung) den Ton vor der Aktivierung. Du kannst hören, worauf das Panel reagiert hat, und die Aufnahmen als WAV-Dateien mit Aktivierungswort und Bewertung herunterladen.
+`author`, `website`, `trained_languages` und `version` sind ebenfalls optional. `minimum_esphome_version` ist eine ESPHome-Metadatenangabe. Beginne mit dem Schwellenwert und der Fenstergröße, die in der Dokumentation deines Modells oder bei deinem Notebook-Durchlauf empfohlen werden.

@@ -1,30 +1,28 @@
 ---
 title: Dimensionnement de l’affichage
-description: Faire correspondre la taille d’un tableau de bord Home Assistant sur un panneau à son apparence dans un navigateur d’ordinateur, à l’aide de la densité et de la taille du texte.
-sourceCommit: 33ce23572aefb327319703efb255e5129b71ecbf
+description: Réglez la densité et la taille du texte pour que votre tableau de bord Home Assistant s’affiche à la même taille sur le panneau que dans le navigateur de votre ordinateur.
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-Un tableau de bord Home Assistant conçu dans un navigateur d’ordinateur s’affiche souvent à la mauvaise taille sur un panneau mural Android : les cartes sont trop grandes et leurs bords sont coupés, ou elles sont trop petites. Un téléphone reste généralement assez proche de l’affichage sur ordinateur, mais les panneaux s’en écartent souvent, car leurs fabricants définissent une densité système et une échelle de police mal adaptées à l’écran physique. L’application du panneau vous propose deux réglages, **Densité logique (dpi)** et **Taille du texte**, sous **Installer**, puis **Dimensionnement de l’affichage**, pour rétablir les proportions de la disposition et du texte. Vous avez généralement besoin des deux.
+Si les cartes de votre panneau sont trop grandes, tronquées ou trop petites, modifiez la densité et la taille du texte.
 
-## Utilisation
+1. Ouvrez le même tableau de bord dans le navigateur de votre ordinateur.
+2. Dans Home Assistant, sélectionnez le panneau dans la barre latérale de Panel Assistant. Ouvrez **Installer**, puis **Dimensionnement de l’affichage**.
+3. Modifiez la **Densité logique (dpi)** jusqu’à obtenir la même disposition. Une densité plus élevée agrandit tous les éléments, une densité plus faible les réduit.
+4. Ajustez la **Taille du texte** pour qu’elle corresponde à celle du navigateur de votre ordinateur. Ce réglage modifie le texte du tableau de bord, tandis que la densité modifie toute la disposition.
 
-La carte **Dimensionnement de l’affichage** de l’onglet **Installer** du panneau définit une densité logique et une taille de texte personnalisées, les applique immédiatement ou rétablit la densité de base d’usine d’Android. Les deux réglages sont conservés après un redémarrage, car il s’agit de paramètres du système Android.
+Les modifications s’appliquent immédiatement et sont conservées après un redémarrage. **Réinitialiser** rétablit la densité de base définie en usine pour Android et ramène la taille du texte à 1.0.
 
-:::note
-Cela nécessite un moyen d’accès privilégié approuvé : normalement le `su` du fabricant ou l’[assistant root](https://github.com/panel-assistant/android/blob/main/helper/README.md). Un panneau compatible sans accès root, dont l’accès renforcé facultatif a déjà été approuvé sur le panneau, peut également effectuer ces modifications précises de l’affichage. Lorsqu’aucun moyen pris en charge n’est prêt, la carte reste visible mais verrouillée.
-:::
+<a id="if-display-sizing-is-locked"></a>
 
-Pour régler l’affichage, ouvrez le même tableau de bord dans un navigateur d’ordinateur comme référence. Réduisez la densité jusqu’à ce que la disposition corresponde, avec davantage de cartes à l’écran, puis ajustez légèrement la taille du texte jusqu’à ce qu’il corresponde. Les bonnes valeurs dépendent de l’installation autant que du modèle : la résolution du panneau, la distance à laquelle les personnes se tiennent et la conception du tableau de bord.
+## Si le dimensionnement de l’affichage est verrouillé
 
-Certains modèles pris en charge fournissent une densité recommandée, et la plupart d’entre eux une taille de texte également. Lorsqu’un panneau dépourvu de moyen d’accès privilégié indique des valeurs recommandées pendant sa configuration via ADB, Panel Assistant tente de les appliquer via ADB. Il enregistre les valeurs précédentes avant de les modifier et tente de les rétablir lors de la suppression. Si le rétablissement échoue, l’échec est consigné dans le journal et la suppression peut tout de même aboutir.
+L’application ne peut pas modifier ces réglages sur ce panneau pour le moment. Si le panneau utilise le [moteur de rendu intégré](/fr/manage/built-in-renderer/), modifiez plutôt le **Zoom (%)** dans l’onglet **Configurer**.
 
-## Les deux réglages
+Le dimensionnement de l’affichage nécessite généralement l’accès root fourni par le fabricant (`su`) ou l’[assistant root](https://github.com/panel-assistant/android/blob/main/helper/README.md). Même sans l’un ni l’autre, il peut fonctionner si le micrologiciel du panneau le permet.
 
-| Réglage                   | Ce qu’il modifie                                                                                                                                                                                                                                                             | Mécanisme                            |
-| ------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------ |
-| **Densité logique (dpi)** | La disposition entière. La zone d’affichage effective en dp est `physical px ÷ (density / 160)`. Une densité plus faible permet d’afficher davantage de contenu, plus près de la zone d’affichage plus large d’un ordinateur ; une densité plus élevée agrandit l’affichage. | `wm density <n>`                     |
-| **Taille du texte**       | Le texte du tableau de bord. L’échelle de police du système Android devient le `textZoom` du WebView (`textZoom = scale × 100`).                                                                                                                                             | `settings put system font_scale <f>` |
+<a id="recommended-values"></a>
 
-La sortie de la commande Android `wm density` appelle la valeur de base d’usine `Physical density`. Ce libellé est trompeur : il s’agit de la densité qu’Android utilise pour la disposition après la réinitialisation d’un réglage personnalisé, et non d’une mesure des pixels par pouce de l’écran. L’application du panneau l’indique comme **base d’usine** et n’affiche une valeur physique en PPI que pour les profils matériels dont les dimensions de l’écran ont été vérifiées indépendamment.
+## Valeurs recommandées
 
-Modifier uniquement la densité redimensionne la disposition, mais peut laisser le texte à une taille incorrecte par rapport à l’ordinateur ; l’échelle de police corrige le texte. Régler les deux ensemble permet de faire correspondre l’affichage du panneau à celui du navigateur dans lequel le tableau de bord a été conçu.
+Certains modèles pris en charge ont une densité recommandée et, pour la plupart d’entre eux, une taille de texte recommandée. Si un panneau sans `su` ni assistant root indique ces valeurs, Panel Assistant tente de les appliquer lors de la configuration via ADB. Il tente de rétablir les valeurs précédentes lorsqu’il [supprime l’application](/fr/manage/removal-risks/).

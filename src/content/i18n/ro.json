@@ -230,5 +230,20 @@
   "hero.stage.a": "Șase scene scurte: tablouri de bord rapide, un asistent vocal, notificări, un ecran care se întunecă și intră în repaus, actualizări din Home Assistant și, la final, copii de siguranță, entități și jurnale.",
   "hero.stage.b": "Un panou este detectat în rețea sau instalat prin USB din browser, apoi un asistent finalizează configurarea.",
   "hero.stage.c": "Un panou de perete și fereastra Home Assistant din care este gestionat funcționează sincronizat. Panoul este adăugat din Home Assistant, reacționează la atingere, intră în repaus, se reactivează și răspunde la o solicitare vocală.",
-  "hero.stage.d": "Cinci panouri de perete diferite afișează același tablou de bord Home Assistant, se luminează, se întunecă și se reactivează simultan."
+  "hero.stage.d": "Cinci panouri de perete diferite afișează același tablou de bord Home Assistant, se luminează, se întunecă și se reactivează simultan.",
+  "sidebar.change_dashboard": "Schimbă tabloul de bord",
+  "sidebar.dashboard_kiosk_lock": "Tabloul de bord și blocarea în modul chioșc",
+  "sidebar.fix_maintain": "Depanare și întreținere",
+  "sidebar.rescue_panel": "Recuperează un panou blocat",
+  "sidebar.slow_dashboard": "Tablou de bord lent",
+  "sidebar.update_webview": "Actualizează WebView",
+  "sidebar.send_support_report": "Trimite un raport echipei de asistență",
+  "sidebar.remove_panel_assistant": "Elimină Panel Assistant",
+  "sidebar.firmware_root": "Firmware și acces root",
+  "sidebar.firmware_versions": "Versiuni de firmware",
+  "sidebar.root_access": "adb și acces root",
+  "sidebar.firmware_backup": "Copierea de rezervă și restaurarea firmware-ului",
+  "sidebar.entities_services": "Entități și servicii",
+  "sidebar.frontend_floor": "Cerințe minime pentru interfața modernă",
+  "sidebar.replace_panel": "Înlocuiește un panou defect"
 }

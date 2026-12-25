@@ -1,36 +1,94 @@
 ---
 title: Cuvinte de activare personalizate
-description: Cum antrenezi un model microWakeWord, îl imporți pe panou sau prin Panel Assistant și îi ajustezi parametrii.
+description: Importă un model microWakeWord pe panouri, testează-l, ajustează-l sau antrenează-ți propriul model.
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-Cele patru cuvinte de activare incluse folosesc modele [microWakeWord](https://github.com/kahrendt/microWakeWord). [Asistentul vocal](/ro/manage/voice-assistant/) al panoului poate folosi și modele microWakeWord compatibile, cuantizate și cu procesare în flux. Aici găsești pașii pentru antrenare, pregătirea manifestului, import și testare.
+Ai nevoie de două fișiere. Unul este manifestul, un mic fișier `.json` care descrie modelul. Celălalt este modelul [microWakeWord](https://github.com/kahrendt/microWakeWord) corespunzător, cuantizat și cu procesare în flux, într-un fișier `.tflite`.
+
+Descarcă o pereche de fișiere corespunzătoare dintr-o sursă de încredere, de exemplu din `models/v2/` din [depozitul ESPHome cu modele pentru cuvinte de activare](https://github.com/esphome/micro-wake-word-models). Sau [antrenează-ți propriul model](#training-a-model).
+
+<a id="importing-the-model"></a>
+
+## Importul modelului
+
+Pe un panou cu microfon, deschide **Configurare**. Dacă pe cardul **Voce** apare **Modifică în Toate panourile**, fă importul pentru toate panourile. În caz contrar, fă importul pe un singur panou.
+
+<a id="on-all-panels-panel-assistant-11"></a>
+
+### Pe toate panourile (Panel Assistant 1.1)
+
+1. În bara laterală Panel Assistant, deschide **Toate panourile → Setări**.
+2. Extinde setările avansate ale cardului **Asistent vocal**. În **Adaugă un cuvânt de activare**, alege **Importă un cuvânt de activare antrenat…** și apasă **Adaugă**.
+3. Selectează împreună fișierele `.json` și `.tflite`.
+4. Verifică dacă noul cuvânt este bifat în **Cuvinte de activare**, apoi alege-i [fluxul](/ro/manage/voice-assistant/#wake-words-and-pipelines) în **Pornește** pe același card.
+
+Panel Assistant trimite modelul panourilor compatibile cu microfon care folosesc setările vocale partajate, pe măsură ce se conectează.
+
+ID-ul cuvântului de activare provine din numele fișierului `.json`. Dacă există deja alte fișiere cu acel ID, urmează pașii din [Înlocuirea unui cuvânt de activare partajat](#replacing-a-shared-wake-word).
+
+<a id="on-one-panel"></a>
+
+### Pe un singur panou
+
+Dacă faci importul din bara laterală Panel Assistant, modelul este partajat și cu alte panouri compatibile cu microfon. Importul poate înlocui un model partajat cu același ID. Pentru a importa modelul doar pe acest panou, deschide panoul direct la `http://<panel>:8888`.
+
+1. Pe pagina **Configurare** a panoului, caută **Importă un cuvânt de activare antrenat** în setările avansate ale cardului **Voce**.
+2. Selectează împreună fișierele `.json` și `.tflite`, apoi apasă **Importă**. Dacă ai deschis direct de pe alt dispozitiv un panou în modul Hardened, aprobă importul pe panoul respectiv.
+3. Bifează cuvântul de activare în **Cuvinte de activare** și alege-i fluxul în **Fluxuri pentru cuvintele de activare**. În versiunea 1.0, fă acest lucru pe fiecare panou care trebuie să folosească acel cuvânt.
+
+Aici, ID-ul provine din numele fișierului `.tflite`. Trebuie să înceapă cu o literă și nu poate fi identic cu ID-ul unui cuvânt de activare inclus. Dacă imporți din nou un model cu același ID, acesta înlocuiește copia anterioară, cu excepția cazului în care panoul nu poate rula noul model.
+
+Manifestul poate avea cel mult 16 KiB, iar modelul cel mult 2 MiB.
+
+<a id="if-a-panel-does-not-take-the-model"></a>
+
+### Dacă un panou nu acceptă modelul
+
+În secțiunea Remedieri din Home Assistant, caută [Cuvânt de activare păstrat](/ro/home-assistant/repairs/#wake-word-kept) sau [Cuvânt de activare refuzat](/ro/home-assistant/repairs/#wake-word-refused). Pentru un panou care nu este conectat, este posibil să nu apară nicio remediere.
+
+<a id="replacing-a-shared-wake-word"></a>
+
+### Înlocuirea unui cuvânt de activare partajat
+
+În Panel Assistant 1.1:
+
+1. Redenumește fișierul `.json`. Nu este suficient să redenumești doar fișierul `.tflite`.
+2. Deschide **Toate panourile → Setări**, apoi importă ambele fișiere în setările avansate ale cardului **Asistent vocal**.
+3. În **Pornește**, alege pentru noul cuvânt aceeași opțiune ca pentru cel vechi, apoi debifează cuvântul vechi. Dacă ambele apar cu același nume, cel vechi este deasupra celui nou.
+4. După ce noul cuvânt funcționează pe panouri, selectează **Elimină** pentru cel vechi. Acesta va fi eliminat de pe toate panourile. Dacă noul cuvânt nu funcționează, bifează din nou cuvântul vechi și alege-i din nou opțiunea din **Pornește**.
+
+<a id="testing-and-tuning"></a>
+
+## Testare și ajustare
+
+1. În Panel Assistant 1.1, deschide **Toate panourile → Jurnale** și filtrează după jurnalul **Aplicație** al panoului. În versiunea 1.0, deschide `http://<panel>:8888/logs`.
+2. Afișează mesajele de nivel **Informare**, apoi rostește cuvântul de activare în timp ce asistentul vocal ascultă.
+3. Caută o detecție aproape reușită, adică un scor sub prag. Un exemplu este `wake word my_wake_word heard at 0.86, short of its cutoff`.
+
+**Scorurile rămân adesea puțin sub prag:** mărește valoarea setării **Sensibilitate la activare** pe cardul **Voce**. Sau redu puțin valoarea `probability_cutoff` din manifest.
+
+**Asistentul se activează din greșeală:** redu valoarea setării **Sensibilitate la activare** sau mărește valoarea `probability_cutoff`. În Panel Assistant 1.1, ascultă [înregistrările de activare](/ro/manage/voice-assistant/#wake-clips) ca să auzi ce a declanșat activarea.
+
+**Nu apare nicio detecție aproape reușită:** verifică dacă microfonul funcționează și dacă ai selectat cuvântul de activare. Scorurile foarte mici nu apar în jurnal.
+
+**Recunoașterea este în continuare slabă:** antrenează din nou modelul cu exemple mai variate.
+
+După ce modifici manifestul sau modelul, importă din nou ambele fișiere. Pentru un cuvânt de activare partajat în versiunea 1.1, urmează pașii din [Înlocuirea unui cuvânt de activare partajat](#replacing-a-shared-wake-word).
 
 <a id="training-a-model"></a>
 
 ## Antrenarea unui model
 
-microWakeWord este un proiect open-source independent, creat de Kevin Ahrendt și distribuit sub licența Apache-2.0. [Notebookul de antrenare](https://github.com/kahrendt/microWakeWord/blob/main/notebooks/basic_training_notebook.ipynb) este referința oficială și explică întregul proces. Pe scurt:
+Urmează instrucțiunile din [notebookul de antrenare microWakeWord](https://github.com/kahrendt/microWakeWord/blob/main/notebooks/basic_training_notebook.ipynb) creat de Kevin Ahrendt. Tu alegi expresia, iar notebookul generează exemple de rostire, antrenează modelul și exportă un fișier `.tflite`. Apoi [scrie manifestul modelului](#writing-the-manifest).
 
-1. **Alege o expresie și generează exemple sintetice.** Specifici expresia țintă, iar notebookul folosește [piper-sample-generator](https://github.com/rhasspy/piper-sample-generator) pentru a sintetiza până la 1.000 de rostiri cu voci diferite.
-2. **Diversifică exemplele.** Notebookul aplică egalizare, distorsiune, modificări de înălțime a vocii și convoluție cu răspunsul la impuls al unei încăperi. Adaugă și zgomot de fond și muzică din seturile audio de exemplu, astfel încât modelul să nu învețe doar să recunoască o singură înregistrare curată.
-3. **Antrenează modelul.** Modelul se antrenează pentru un număr configurabil de pași. Apoi este convertit din forma fără procesare în flux în cea pe care o rulează panoul. Conform notebookului, antrenarea în Google Colab este posibilă, dar vizibil mai lentă decât pe un GPU local.
-4. **Exportă modelul.** Modelul antrenat se exportă ca fișier TensorFlow Lite cuantizat, cu procesare în flux. Acesta este fișierul `.tflite` pe care îl vei importa.
-
-Dacă există deja un model pentru expresia ta, descarcă manifestul JSON și modelul corespunzător dintr-o sursă de încredere. [Depozitul ESPHome cu modele pentru cuvinte de activare](https://github.com/esphome/micro-wake-word-models), sub licența Apache-2.0, publică perechi în `models/v2/`. Panoul verifică în continuare dacă motorul său poate rula modelul. Notebookul descrie modelele antrenate cu seturile de date de exemplu ca fiind potrivite pentru uz personal, necomercial.
+Potrivit notebookului, modelele antrenate cu seturile de date oferite ca exemplu sunt potrivite pentru uz personal, necomercial.
 
 <a id="writing-the-manifest"></a>
 
 ## Scrierea manifestului
 
-Fiecare cuvânt de activare are nevoie de un mic manifest JSON lângă fișierul `.tflite`. Pornește de la formatul ESPHome microWakeWord versiunea 2. Manifestul trebuie să respecte și limitele panoului.
-
-- `"type"` are valoarea `"micro"`.
-- `"model"` este numele fișierului `.tflite`, fără cale de director.
-- `"micro"` conține `probability_cutoff` (între 0 și 1), `feature_step_size` (număr întreg pozitiv, în milisecunde) și `sliding_window_size` (număr întreg pozitiv). Aplicația de panou și integrarea 1.1 impun limite de 1–30 ms, respectiv 1–1.000 de scoruri. Modelele incluse folosesc un pas de 10 ms pentru extragerea caracteristicilor.
-
-Printre câmpurile opționale se numără `wake_word` (eticheta din interfață, implicit ID-ul cuvântului de activare), `author`, `website`, `trained_languages`, `version` și `micro.tensor_arena_size` (cel mult 1 MiB). Câmpul `minimum_esphome_version` din exemplu conține metadate ESPHome.
-
-Iată manifestul inclus pentru Hey Jarvis, ca exemplu de structură:
+Adaptează acest exemplu, manifestul inclus pentru Hey Jarvis, la modelul tău:
 
 ```json
 {
@@ -51,47 +109,14 @@ Iată manifestul inclus pentru Hey Jarvis, ca exemplu de structură:
 }
 ```
 
-<a id="choosing-probability_cutoff-and-sliding_window_size"></a>
+| Câmp                  | Valoare                                                                                                                                                                                       |
+| --------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `type`                | `micro`                                                                                                                                                                                       |
+| `model`               | Numele fișierului `.tflite`, fără calea directorului                                                                                                                                          |
+| `probability_cutoff`  | Între 0 și 1. O valoare mai mare înseamnă mai puține activări false, dar mai multe activări ratate. Modelele incluse folosesc valori între `0.9` și `0.97`.                                   |
+| `feature_step_size`   | Număr întreg de milisecunde, între 1 și 30 în versiunea 1.1. Modelele incluse folosesc 10.                                                                                                    |
+| `sliding_window_size` | Numărul de scoruri pentru care se calculează media, între 1 și 1.000 în versiunea 1.1. O valoare mai mică permite o reacție mai rapidă, iar una mai mare filtrează mai bine zgomotele scurte. |
+| `wake_word`           | Opțional. Numele afișat în setări. Implicit, se afișează ID-ul.                                                                                                                               |
+| `tensor_arena_size`   | Opțional, cel mult 1 MiB                                                                                                                                                                      |
 
-### Alegerea valorilor pentru `probability_cutoff` și `sliding_window_size`
-
-Ambele valori influențează compromisurile dintre activările false și cele ratate. Nu există o valoare potrivită pentru toate modelele.
-
-- **`probability_cutoff`** este pragul de încredere pe care modelul trebuie să-l depășească pentru a semnala o detecție. Dacă îl ridici, panoul reacționează mai rar la sunete asemănătoare expresiei, dar poate rata o rostire reală, mai slabă sau mai puțin articulată. Dacă îl cobori, efectul este invers. Modelele incluse folosesc valori în jur de `0.97`. Notebookul recomandă să ajustezi pragul după ce observi cum se comportă modelul antrenat.
-- **`sliding_window_size`** stabilește câte scoruri consecutive ale modelului intră în medie înainte ca panoul să confirme activarea. O fereastră mai mică reacționează mai repede, dar este mai sensibilă la un vârf izolat de zgomot. O fereastră mai mare netezește vârfurile, cu prețul unei activări puțin mai lente.
-
-Pornește de la valorile recomandate în documentația modelului sau de cele obținute la rularea notebookului. După import, ajustează-le folosind jurnalul panoului pentru detecțiile aproape reușite, descris la [Testare și ajustare](#testing-and-tuning).
-
-<a id="importing-the-model"></a>
-
-## Importul modelului
-
-<a id="from-the-panels-configure-page"></a>
-
-### Din pagina Configurare a panoului
-
-Folosește această metodă pe un panou cu microfon ale cărui cuvinte de activare le gestionezi local. În **Configurare**, caută **Importă un cuvânt de activare antrenat** pe cardul **Voce**. Extinde setările avansate dacă sunt restrânse. Dacă în **Configurare** apare **Editare Toate panourile (All panels)**, fă importul din **Toate panourile → Setări**. Selectează împreună manifestul `.json` și fișierul `.tflite`, apoi apasă **Importă**. În aplicația de panou 1.0.7, un import la distanță deschis direct pe un panou în modul **Hardened** necesită aprobarea pe panoul respectiv. Panoul validează modelul cu propriul motor. Dacă validarea eșuează, copia importată anterior cu același ID rămâne în vigoare. Limitele sunt de 16 KiB pentru manifest și 2 MiB pentru model.
-
-Această metodă stabilește ID-ul după numele fișierului `.tflite`. Transformă numele fără extensie în litere mici, înlocuiește grupurile de caractere din afara intervalelor a–z și 0–9 cu liniuțe de subliniere, elimină liniuțele de subliniere de la capete și păstrează cel mult 64 de caractere. ID-ul trebuie să înceapă cu o literă. Un import nu poate folosi ID-ul unui model inclus. Dacă importul reușește și folosește același ID, înlocuiește copia importată anterior pe acel panou.
-
-În aplicația 1.0.7, dacă interfața este în engleză, caută **Configure → Voice → Import trained wake word**, apasă **Import** și folosește **Wake words** și **Wake word pipelines** pentru selecție.
-
-După importul local, poți selecta cuvântul de activare. Bifează-l în **Cuvinte de activare** și alege-i fluxul în **Fluxuri pentru activarea vocală**. Când Home Assistant primește configurația vocală actualizată a panoului, modelul apare și în lista de cuvinte de activare a entității Assist a panoului.
-
-<a id="on-several-panels"></a>
-
-### Pe mai multe panouri
-
-**Cu integrarea 1.1 și aplicații de panou compatibile.** În bara laterală Panel Assistant, deschide **Toate panourile → Setări** și caută cardul **Asistent vocal**. Extinde-i setările avansate. În **Adaugă un cuvânt de activare**, selectează **Importă un cuvânt de activare antrenat…**, apasă **Adaugă**, apoi selectează fișierele `.json` și `.tflite` împreună. Această metodă stabilește ID-ul după numele fișierului `.json`. Dacă folosești și importul local, dă-le ambelor fișiere același nume înainte de extensie.
-
-Panel Assistant verifică fișierele încărcate și păstrează copia partajată în Home Assistant. Trimite modelul, la conectare, panourilor compatibile cu microfon care urmează setările vocale partajate. Fiecare panou verifică modelul cu propriul motor. Panel Assistant selectează cuvântul și la nivel central, dacă mai este loc în lista de cuvinte selectate. Verifică selecția în **Cuvinte de activare** și alege fluxul în același card. Dacă Panel Assistant păstrează deja alte fișiere cu acel ID, elimină mai întâi cuvântul partajat sau importă o pereche cu un ID nou.
-
-**Cu aplicația de panou și integrarea la versiunea 1.0.7.** Un import făcut direct pe panou rămâne pe acel panou. Pentru a partaja modelul, selectează un panou din bara laterală Panel Assistant și deschide **Configure** de acolo. După ce panoul validează modelul, Panel Assistant păstrează o copie partajată și o trimite altor panouri compatibile cu microfon. Un import mai nou din bara laterală, cu același ID, poate înlocui copia partajată anterior. Pentru a folosi cuvântul de activare, selectează-l pe fiecare panou și alege fluxul pe fiecare în parte.
-
-Dacă Panel Assistant găsește un model diferit cu ID-ul partajat și nu îl recunoaște drept o copie partajată anterior, păstrează acel model și semnalează remedierea [Cuvânt de activare păstrat](/ro/home-assistant/repairs/#wake-word-kept). Dacă panoul respinge modelul la instalare, caută [Cuvânt de activare refuzat](/ro/home-assistant/repairs/#wake-word-refused) și citește motivul. Lipsa conexiunii sau o comandă de instalare neacceptată poate produce doar un avertisment.
-
-<a id="testing-and-tuning"></a>
-
-## Testare și ajustare
-
-În Home Assistant, alege **Vizitează** pe pagina dispozitivului panoului și deschide **Jurnale** (**Logs** în interfața în engleză). Dacă poți accesa direct panoul pe portul implicit, folosește `http://<panel>:8888/logs`. În Panel Assistant 1.1 poți deschide și **Toate panourile → Jurnale** și filtra după jurnalul **Aplicație** al panoului. Asigură-te că jurnalul afișează mesajele informative. În jurnalul local în engleză, filtrul este **Info+**. În bara laterală 1.1, nivelul este **Informare**. Rostește un cuvânt de activare selectat în timp ce asistentul vocal ascultă. Aplicația poate înregistra o detecție aproape reușită, de exemplu `wake word my_wake_word heard at 0.86, short of its cutoff`. Mesajul arată cel mai mare scor mediu din acea încercare. Dacă scorurile rămân în repetate rânduri puțin sub prag, încearcă o valoare `probability_cutoff` ceva mai mică în manifest sau mărește **Sensibilitate la activare** pe cardul **Voce** al panoului (**Wake sensitivity** pe cardul **Voice** în interfața în engleză). Dacă nu apare nicio detecție aproape reușită, verifică dacă microfonul funcționează și dacă ai selectat cuvântul de activare. Pentru scoruri sub pragul de diagnosticare, aplicația nu scrie o astfel de linie în jurnal. Dacă recunoașterea tot nu funcționează bine, folosește exemple de antrenare mai variate. În Panel Assistant 1.1, [înregistrările dinaintea activării](/ro/manage/voice-assistant/#înregistrări-dinaintea-activării) păstrează sunetul dinaintea activărilor care inițiază o conversație. Poți auzi ce a declanșat panoul și poți descărca înregistrările ca fișiere WAV împreună cu cuvintele de activare și scorurile lor.
+Câmpurile `author`, `website`, `trained_languages` și `version` sunt și ele opționale. Câmpul `minimum_esphome_version` conține metadate ESPHome. Pornește de la valorile pentru prag și dimensiunea ferestrei recomandate în documentația modelului sau la rularea notebookului.

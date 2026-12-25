@@ -1,128 +1,144 @@
 ---
 title: Prestazioni
-description: Perché un pannello a parete può sembrare lento con una plancia che funziona bene su un telefono, come misurarlo e i rimedi in ordine di impatto.
-sourceCommit: 396e908e6370b88a9fd555abcb67b0816c4cd6f4
+description: Velocizza un pannello a parete lento filtrando le entità, poi individua cosa lo rallenta ancora.
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-Un pannello Android economico può sembrare lento, scattare durante lo scorrimento, diventare vuoto o smettere di aggiornarsi anche se la stessa plancia funziona bene su telefono o computer. Parti dal lavoro che Home Assistant invia al pannello, poi misura ciò che resta dei limiti della plancia e dell'hardware prima di presumere che il pannello debba essere sostituito.
+Se il pannello è lento, attiva prima **Filtro entità**. Home Assistant invia quindi al pannello solo le entità che ha identificato come utilizzate dalla plancia durante l'apprendimento. Se preferisci prima misurare le prestazioni, vai a [Individua cosa rallenta ancora il pannello](#find-what-is-still-slow).
 
-:::tip
-Una causa comune è il numero di stati e aggiornamenti delle entità Home Assistant che raggiungono la plancia. [La gara](/it/manage/drag-race/) confronta due pannelli identici, filmati affiancati, con renderer, motori WebView e sottoscrizioni alle entità diversi. Un'installazione grande può costringere un pannello poco potente a elaborare migliaia di entità che non visualizza mai. Con il [renderer integrato](/it/manage/built-in-renderer/), il primo rimedio da provare è il filtro entità.
+<a id="1-filter-the-entities"></a>
+
+## 1. Filtra le entità
+
+Il filtro funziona solo con il [renderer integrato](/it/manage/built-in-renderer/). Se ti servono le notifiche push dell'app Companion per Android, continua a usare l'altra app della plancia.
+
+L'apprendimento automatico può non rilevare un'entità necessaria a una scheda personalizzata o a un modello dinamico. Se la scheda smette di aggiornarsi o risulta non disponibile, [fissa la sua entità](#if-a-card-stops-updating). Se hai più pannelli, inizia con uno da cui non dipendi.
+
+Seleziona **Visita** nella pagina del dispositivo del pannello in Home Assistant e cerca la scheda **Entità**. Se non c'è, [il filtro è gestito da Panel Assistant 1.1](#if-panel-assistant-manages-the-filter).
+
+Se la scheda è presente, segui questi passaggi. Se scompare durante la procedura, Panel Assistant 1.1 ha assunto la gestione del filtro e puoi saltare i passaggi rimanenti.
+
+1. Se il pannello usa un'altra app della plancia, apri **Configura** e mostra le impostazioni avanzate nella scheda **Plancia**. In **App della plancia**, seleziona **Renderer integrato (Panel Assistant)**.
+2. Nella scheda **Renderer integrato** della pagina **Configura**, attiva **Filtro entità** e lascialo attivo.
+3. Apri la scheda **Entità** e seleziona **Esegui ora la scansione della plancia**. Se il pulsante mostra **Scansione in corso…**, attendi che la scansione termini.
+4. Visita ogni scheda della plancia e usa i controlli, le finestre a comparsa e i contenuti condizionali.
+5. Controlla gli elenchi delle entità attuali, suggerite e obsolete o con aggiornamenti troppo frequenti. Imposta su **Fissata** ogni entità che [serve a una scheda personalizzata o a un modello](/it/manage/built-in-renderer/#templates-and-manual-pins) ma non compare negli elenchi.
+6. Risolvi gli eventuali problemi segnalati dai controlli del filtro entità sopra gli elenchi. Restringi una regola della plancia troppo ampia o dinamica, oppure fai una scelta esplicita e accetta l'avviso.
+7. Se il pulsante accanto a **Esegui ora la scansione della plancia** mostra **Applica insieme di criteri** o **Attiva aggiornamenti automatici**, selezionalo e conferma. Se mostra **Sottoscrizione aggiornata**, il filtro è già in uso.
+
+<a id="if-a-card-stops-updating"></a>
+
+### Se una scheda smette di aggiornarsi
+
+Lascia attivo il filtro. Nella scheda **Entità**, cerca l'entità usata dalla scheda della plancia e impostala su **Fissata**. Se la scheda **Entità** non c'è, [fissa l'entità in Panel Assistant](#if-panel-assistant-manages-the-filter).
+
+Per ricevere di nuovo tutte le entità, disattiva **Filtro entità** nella pagina **Configura**, se l'opzione è presente, e ricarica la plancia. Se il filtro è gestito da Panel Assistant 1.1, fissa invece l'entità mancante.
+
+Se gli elenchi non corrispondono più alla plancia, [reimposta i dati appresi](/it/manage/built-in-renderer/#reset-learned-data). Questa operazione rimuove anche tutte le impostazioni di fissaggio delle entità.
+
+<a id="if-panel-assistant-manages-the-filter"></a>
+
+### Se Panel Assistant gestisce il filtro
+
+Servono Panel Assistant 1.1 e la versione 1.1 dell'app del pannello. Panel Assistant assume la gestione del filtro solo dopo l'attivazione di **Filtro entità**. A quel punto la scheda **Entità** e l'impostazione **Filtro entità** scompaiono dall'interfaccia del pannello.
+
+1. Se nella pagina **Configura** del pannello l'opzione **Filtro entità** è ancora visibile e disattivata, attivala.
+2. Apri **Panel Assistant** nella barra laterale di Home Assistant, poi **Tutti i pannelli → Filtro delle entità** e scegli la plancia.
+3. Se una scheda smette di aggiornarsi, fissa lì la sua entità. La modifica si applica a tutti i pannelli che usano quella plancia e può richiedere alcuni minuti.
+
+<a id="2-lighten-the-dashboard"></a>
+
+## 2. Alleggerisci la plancia
+
+- Dividi una plancia affollata in viste mirate e rimuovi le schede che non servono mai al pannello.
+- Preferisci le schede integrate alle schede personalizzate che eseguono animazioni continue o molto codice JavaScript.
+- Prova separatamente le schede delle telecamere e dei grafici. Possono essere lente anche quando il filtro funziona.
+- Semplifica le viste molto più lente delle altre. **Ricarica plancia** nella pagina del dispositivo del pannello è un rimedio temporaneo.
+
+<a id="3-slow-down-noisy-entities"></a>
+
+## 3. Rallenta le entità che si aggiornano troppo spesso
+
+Il filtro non riduce la frequenza di aggiornamento delle entità mostrate dalla plancia. I misuratori di potenza, i sensori di distanza Bluetooth e i modelli che cambiano rapidamente possono aggiornarsi molto spesso.
+
+Riduci la frequenza dove l'integrazione lo consente. Usa i filtri throttle e delta di ESPHome, gli intervalli di segnalazione Zigbee, `scan_interval` o aggiornamenti meno frequenti dei modelli. Prima di apportare altre modifiche, verifica che le automazioni e le viste della cronologia funzionino ancora.
+
+<a id="4-match-the-dashboard-to-the-hardware"></a>
+
+## 4. Adatta la plancia all'hardware
+
+I pannelli PX30 e RK3566 possono eseguire bene una plancia mirata, ma di solito hanno solo 2 GB di RAM. Evita flussi video di grandi dimensioni dalle telecamere, animazioni complesse e grafici della cronologia molto grandi. Le [pagine hardware](/it/hardware/) confrontano i pannelli supportati.
+
+<a id="find-what-is-still-slow"></a>
+
+## Individua cosa rallenta ancora il pannello
+
+Seleziona **Visita**, poi apri la scheda **Plancia** dell'app del pannello. Prima e dopo ogni modifica, usa la stessa vista della plancia per un periodo di tempo simile. Poi confronta i valori.
+
+Quando Panel Assistant 1.1 gestisce il pannello, usa sempre **Visita**. Se accedi direttamente all'indirizzo del pannello, le prime tre voci qui sotto non mostrano dati in tempo reale a meno che **API REST** non sia attiva.
+
+- **Reattività della plancia**: tempo di caricamento, ricaricamenti inattesi e latenza dei tocchi, quando sono disponibili le misurazioni della WebView.
+- **Flusso degli stati di Home Assistant**: aggiornamenti al secondo e numero di entità. Può mostrare anche fino a tre entità con il maggior volume di traffico.
+- **Prestazioni** e **Processi principali**: CPU, RAM, temperatura e processi più attivi, secondo i dati disponibili.
+- **Flusso fotocamera**, su un pannello che mette a disposizione una fotocamera: spettatori, bitrate e frequenza dei fotogrammi.
+
+Con un'app della plancia separata, l'app del pannello non può misurare la latenza dei tocchi. Mostra l'uso della CPU da parte del renderer e i dati di rendering di Android solo se dispone dei privilegi di root o dell'helper.
+
+Con il renderer integrato, quando emerge una causa chiara, la voce **Causa probabile** in **Reattività della plancia** la indica insieme al grado di certezza.
+
+| Cosa osservi                                                                                                 | Causa probabile                                                          |
+| ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------ |
+| Tocchi ritardati o scorrimento a scatti con molti aggiornamenti al secondo                                   | Un flusso di entità elevato, a volte insieme a schede pesanti            |
+| Tocchi ritardati o scorrimento a scatti con pochi aggiornamenti                                              | Schede pesanti                                                           |
+| Una vista è molto più lenta delle altre                                                                      | Schede pesanti, telecamere o grafici della cronologia                    |
+| La vista diventa vuota o il renderer si ricarica ripetutamente                                               | Pressione sulla memoria della WebView o guasto del renderer              |
+| Le entità smettono di aggiornarsi, poi gli aggiornamenti arrivano tutti insieme                              | Connessione interrotta o renderer che non riesce a tenere il passo       |
+| Un NSPanel Pro con firmware originale rallenta circa dieci ore dopo l'avvio e `guard_process.sh` usa un core | [Il difetto del watchdog Zigbee](#nspanel-pro-check-the-zigbee-watchdog) |
+
+Se i valori smettono di cambiare perché la plancia è sovraccarica, [misura le prestazioni da un computer](/it/reference/development-environment/#measuring-dashboard-performance-from-a-computer). Se la causa rimane poco chiara, copia il **Rapporto diagnostico** (`/diag`) dalla scheda **Funzionalità** in una segnalazione di errore.
+
+<a id="nspanel-pro-check-the-zigbee-watchdog"></a>
+
+## NSPanel Pro: controlla il watchdog Zigbee
+
+Le versioni meno recenti del firmware originale di Sonoff NSPanel Pro possono avere un difetto nello script `guard_process.sh` del produttore. Cerca questi segnali su un pannello altrimenti inattivo:
+
+- `guard_process.sh` rimane vicino al 100% di un core della CPU. La memoria usata dal processo supera di molto il valore normale di circa 9 MB.
+- `zgateway` è assente o non si ripristina più, lasciando Zigbee non disponibile.
+- Il riavvio aiuta, ma il carico ritorna circa dieci ore dopo.
+
+Lo script difettoso esegue `export LD_LIBRARY_PATH=/vendor/bin/siliconlabs_host/:${LD_LIBRARY_PATH}` ogni cinque secondi.
+
+Un'[indagine della comunità](https://github.com/panel-assistant/android/issues/34) ha confermato il difetto su un NSPanel Pro 120 con firmware originale 3.8.0.
+
+Anche altre versioni del firmware dalla 1.x alla 3.x potrebbero essere interessate, ma non è stato verificato. La comunità ha esaminato i firmware 4.0.12 e 4.6.0 senza trovare il difetto.
+
+Il [sensore di stato Zigbee](/it/hardware/panels/sonoff/#zigbee-gateway) del pannello segnala la presenza di questa specifica riga.
+
+:::caution
+Nella segnalazione collegata, l'autore propone una soluzione alternativa che usa i privilegi di root e ADB per modificare lo script del produttore. Il progetto non l'ha convalidata in modo indipendente. Non applicarla a meno che quella riga esatta non compaia una sola volta nello script.
 :::
 
-## Misura prima di modificare qualsiasi cosa
+Se decidi di correggere lo script:
 
-**Visita** nella pagina del dispositivo in Home Assistant normalmente apre il pannello nella barra laterale di Panel Assistant. Se puoi raggiungere il pannello direttamente, puoi anche aprire l'interfaccia web al suo indirizzo configurato (per esempio `http://<panel-ip>:8888/` con la porta predefinita). Apri la scheda **Dashboard** dell'app del pannello e registra la stessa vista per un periodo simile prima e dopo ogni modifica.
+1. Verifica prima la copia di backup e assicurati che non sia vuota. Se la corrispondenza non è quella prevista, fermati prima di modificare qualsiasi cosa.
+2. Conserva proprietario, modalità e metadati SELinux del file.
+3. Ripristina la versione precedente se il riavvio o la verifica non riescono.
+4. Riporta `/vendor` in sola lettura.
+5. Controlla `zgateway` e la sua disponibilità in Home Assistant.
 
-- **Reattività della plancia**: tempo prima che la plancia diventi interattiva e ricaricamenti inattesi del renderer. Quando sono disponibili le misurazioni della WebView, la scheda mostra anche la latenza misurata dei tocchi, l'interazione misurata più lenta suddivisa in tempo di input, gestione e presentazione, e i blocchi del thread principale.
-- **Flusso degli stati di Home Assistant**: aggiornamenti di stato al secondo, velocità del payload JSON non compresso, numero di stati caricati inizialmente e stima del ritardo del thread principale basata su un campione di misurazioni. Se l'apprendimento automatico ha raccolto il traffico per entità, la scheda mostra anche fino a tre entità con il maggior volume totale di dati di stato osservato nell'ultima ora circa, con il numero dei loro aggiornamenti nello stesso periodo.
-- **Prestazioni** e **Processi principali**: CPU, RAM, GPU, frequenza, temperatura e processi più occupati, secondo i dati disponibili sul pannello.
-- **Flusso fotocamera**, su un pannello che offre una fotocamera: sottoscrittori che mantengono aperta la sessione, codificatore usato, frequenza fotogrammi richiesta accanto a quella fornita e bitrate fornito accanto al limite del codificatore. Una frequenza molto inferiore alla richiesta viene riportata senza attribuirne la causa: ritmo di acquisizione in una stanza buia, percorso di codifica e contesa dell'hardware video sono tutti candidati e la scheda non sceglie arbitrariamente. La richiesta non viene mai ridotta in silenzio; quando la sessione non può fornire al flusso la frequenza richiesta, la scheda mostra la richiesta accanto alla frequenza assegnata al codificatore. La scheda non indica deliberatamente un valore CPU, perché una codifica hardware lavora nell'hardware codec e nel compositore oltre che nell'app e nessun singolo processo rappresenta il costo della fotocamera. Leggi il carico complessivo in Prestazioni e Processi principali.
-- Pagina **Entità**, sui pannelli con controlli locali del filtro: ciò a cui il renderer integrato è attualmente sottoscritto, ciò che l'apprendimento automatico ha trovato e quali regole della plancia richiedono ancora una decisione.
-- **Rapporto diagnostico** (`/diag`): rapporto da copiare in una segnalazione quando la causa rimane poco chiara.
+Un aggiornamento del firmware che riscrive `/vendor` rimuove la correzione. Il difetto ritorna solo se il nuovo firmware contiene ancora quella riga.
 
-Il renderer integrato raccoglie direttamente queste misure del browser e non richiede root né debug WebView. Con un'app plancia separata, l'app del pannello può mostrare CPU del renderer e dati di rendering Android quando root o helper sono disponibili, ma non può misurare la latenza reale delle interazioni di quell'app.
+<a id="remote-webview-debugging"></a>
 
-La misura del thread principale per gli eventi di stato stima il tempo che passa tra il listener di un messaggio Home Assistant pertinente e una callback pianificata per un'attività successiva. Può includere il lavoro dell'osservatore dell'app del pannello, di altri gestori e microtask, e l'attesa della callback. La velocità dei dati misura il JSON non compresso nei messaggi WebSocket osservati.
+## Debug remoto WebView
 
-Usa il grafico allineato per cercare correlazioni. Picchi delle interazioni coincidenti con molto traffico di stato e occupazione degli eventi di stato indicano la dimensione del flusso. Un gestore lento con flusso tranquillo indica JavaScript della plancia. Ritardo di presentazione e frame di rendering lunghi indicano layout, animazioni, fotocamera o lavoro multimediale. Ricaricamenti ripetuti indicano memoria o instabilità del renderer. Leggi insieme le misure: una singola istantanea CPU non può identificare da sola la causa.
+Usa la scheda **Debug remoto WebView** solo per esaminare il codice sorgente della pagina. Il relay di rete richiede i privilegi di root. Con entrambi i tipi di plancia, premi **Arresta** nella scheda quando hai finito.
 
-La riga **Causa probabile** applica queste regole con prudenza e riporta il proprio grado di certezza. Quando le evidenze non supportano una causa dominante, lo dichiara.
+Se usi un'app della plancia separata, attiva prima l'impostazione di debug remoto WebView dell'app, poi riavvia la plancia.
 
-### Confrontare filtrato e non filtrato dall'esterno del pannello
+Per il renderer integrato, il relay richiede **ADB di rete**. Finché questa opzione è attiva, chiunque sulla tua rete potrebbe riuscire a controllare il pannello.
 
-Se la plancia senza filtro sovraccarica la propria WebView, i valori nella pagina possono smettere di cambiare. I contributori che desiderano un confronto registrato affiancato dei due stati, misurato dall’esterno del pannello, possono usare lo script di raccolta descritto nell’[ambiente di sviluppo](/it/reference/development-environment/#misurare-le-prestazioni-della-plancia-da-un-computer).
-
-### Debug remoto WebView facoltativo
-
-Le schede prestazioni integrate non richiedono DevTools. Usa la scheda **Debug remoto WebView** soltanto quando devi ispezionare in profondità il codice della pagina.
-
-Per un'app plancia separata, attiva prima la sua impostazione di debug remoto WebView e riavvia la plancia; senza di essa il relay non trova la WebView dell'app. Il relay di rete richiede root.
-
-### Escludere il difetto del watchdog Zigbee originale NSPanel Pro
-
-Il vecchio firmware Sonoff NSPanel Pro originale contenente un'assegnazione ricorsiva `export LD_LIBRARY_PATH=/vendor/bin/siliconlabs_host/:${LD_LIBRARY_PATH}` può rendere lo stesso `guard_process.sh` del produttore il problema di prestazioni. Un'[indagine della comunità](https://github.com/panel-assistant/android/issues/34) ha confermato il difetto su un NSPanel Pro 120 con firmware originale 3.8.0 e lo ha segnalato su tutti i 16 pannelli del segnalante. Lo script antepone la propria directory ogni cinque secondi. Dopo circa dieci ore la stringa di ambiente supera il limite Linux per stringa nell'avvio di un programma, i comandi esterni iniziano a fallire con `E2BIG`, `sleep` smette di ritardare il ciclo e il watchdog può saturare un core CPU. A quel punto può anche non riuscire a riavviare un `zgateway` morto, lasciando Zigbee non disponibile. I firmware da 1.x a 3.x potrebbero essere coinvolti ovunque esista la stessa riga, ma non è stato verificato indipendentemente.
-
-Cerca questo schema quando il pannello segnala carico di sistema periodico su un NSPanel Pro originale altrimenti inattivo:
-
-- `guard_process.sh` rimane vicino al 100% di un core CPU e la dimensione del processo cresce molto oltre il valore sano di circa 9 MB;
-- `zgateway` manca o non recupera più; e
-- riavviare aiuta, ma il carico ritorna circa dieci ore dopo.
-
-Un riavvio reimposta soltanto per un po' l'ambiente che si accumula. La segnalazione collegata contiene una soluzione con root e ADB fornita dal segnalante, che il progetto non ha convalidato indipendentemente. Non applicarla salvo che l'assegnazione ricorsiva esatta compaia una volta nello script del produttore. Qualsiasi riparazione deve prima verificare un backup non vuoto e conservare proprietario, modalità e metadati SELinux. Fermati prima di modificare qualsiasi cosa in caso di corrispondenza inattesa; dopo la modifica annulla se riavvio o verifica falliscono, riporta `/vendor` in sola lettura e controlla sia `zgateway` sia la sua disponibilità in Home Assistant. Un aggiornamento firmware che riscrive `/vendor` rimuove la modifica locale; il difetto ritorna soltanto se il nuovo firmware contiene ancora l'assegnazione. L'ispezione della comunità dei firmware 4.0.12 e 4.6.0 non l'ha trovata.
-
-Il difetto è distinto da un processo `zgateway` stabile che continua a interrogare una radio che non risponde. Il sensore di stato Zigbee del pannello distingue la CPU usata dal watchdog e dal gateway, le evidenze di adesione alla rete e la cronologia dei riavvii. Segnala l'assegnazione ricorsiva specifica senza modificare gli script del produttore. Dopo un periodo di tolleranza di 15 minuti, l'app può tentare di contenere il problema se è configurata per eseguire il gateway, ne riconosce la struttura e sa se ha aderito alla rete. Se il gateway non ha aderito alla rete, cinque misurazioni consecutive oltre il 50% di un core per il watchdog o il gateway fanno partire il tentativo. Normalmente le misurazioni sono distanziate di un minuto. Per un router che ha aderito alla rete, un uso elevato e prolungato della CPU da solo genera soltanto un avviso. Riavvii ripetuti del gateway possono far partire un tentativo di contenimento anche se il gateway ha aderito alla rete. Il sensore indica se il tentativo è riuscito.
-
-## Rimedi, in ordine di impatto
-
-### 1. Filtrare la sottoscrizione alle entità del renderer integrato
-
-Il frontend Home Assistant si sottoscrive normalmente allo stato di ogni entità visibile all'utente connesso. Il pannello deve ricevere ed elaborare tutti quegli stati anche quando la plancia ne usa soltanto pochi. Il renderer integrato può aggiungere l'insieme appreso della plancia alla sottoscrizione, così Home Assistant filtra il flusso prima di serializzarlo e inviarlo. Il pannello mantiene la normale connessione autenticata a Home Assistant; non sono coinvolti proxy o server aggiuntivi.
-
-Il filtro delle entità si applica solo al renderer integrato. Sui pannelli con controlli locali del filtro, la configurazione guidata chiede se attivarlo prima del primo caricamento della plancia. Su un pannello già configurato che dispone ancora di quei controlli:
-
-1. Apri la pagina **Configura** del pannello e trova la sezione **Dashboard**. In **App della plancia**, seleziona **Renderer integrato (Panel Assistant)** e attiva **Filtro entità**.
-2. Apri la scheda **Entità** e seleziona **Esegui ora la scansione della plancia**.
-3. Visita ogni scheda della plancia e usa controlli, finestre a comparsa e contenuti condizionali, così le dipendenze durante l'esecuzione possono essere osservate.
-4. Controlla le entità attuali, suggerite ed escluse. Fissa tutto ciò che serve indirettamente a una scheda personalizzata o a un modello.
-5. Risolvi i controlli del filtro. Restringi dove possibile una regola ampia o dinamica, oppure scegli esplicitamente e accetta l'avviso mostrato.
-6. Applica l'insieme, lascia ricaricare la plancia e confronta le stesse viste con le schede prestazioni della scheda Dashboard.
-
-L'apprendimento automatico non può dimostrare ogni dipendenza di una scheda personalizzata o modello dinamico. Un'entità mancante può lasciare una scheda non aggiornata o non disponibile: controlla quindi prima il risultato su un pannello da cui non dipendi e lascia disattivato il filtro finché il candidato non è credibile. La sottoscrizione senza filtro rimane disponibile come via di ritorno: disattiva **Filtro entità** e ricarica la plancia.
-
-Se vecchie evidenze apprese o scelte manuali non descrivono più la plancia, usa **Reimposta dati appresi** nella pagina Entità. Dopo la conferma cancella appartenenza appresa, elementi fissati, esclusioni e decisioni di sicurezza ignorate, conserva il filtro attivo noto come funzionante e avvia una nuova scansione. Il filtro rimane come alternativa mentre il candidato viene ricostruito.
-
-In Panel Assistant 1.1, usa **Tutti i pannelli → Filtro delle entità** per esaminare i risultati dell'analisi della plancia e salvare le scelte sul server. Una scelta salvata qui non viene applicata al filtro attivo del pannello.
-
-### 2. Alleggerire la plancia stessa
-
-- Dividi una plancia densa in viste mirate ed evita di caricare schede che il pannello non richiede mai.
-- Preferisci schede integrate quando una scheda personalizzata anima continuamente, costruisce un albero del documento grande o esegue spesso JavaScript.
-- Osserva l'elaborazione delle interazioni, i frame di animazione lunghi e i ricaricamenti del renderer. Se una vista è responsabile della maggior parte dei rallentamenti, semplificala o usa il pulsante di ricaricamento del pannello per ripristinare temporaneamente la plancia mentre cerchi la scheda che pesa sulle prestazioni. Se l'entità nativa di ricaricamento è disponibile in Home Assistant, il suo ID può essere simile a `button.<panel>_reload`.
-- Prova separatamente schede di telecamere e grafici. Decodifica, interrogazioni della cronologia e rendering possono dominare anche quando il filtro funziona correttamente.
-
-### 3. Ridurre gli aggiornamenti inutili alla sorgente
-
-Il filtro protegge il pannello dalle entità che non mostra, ma non rende meno costosa un'entità necessaria. Se la plancia mostra davvero un misuratore di potenza, un sensore di distanza Bluetooth, un modello che cambia rapidamente o un'entità diagnostica rumorosa, riduci la frequenza di aggiornamento della sorgente dove l'integrazione lo consente. Può ridurre anche il lavoro di recorder e database per l'intera installazione Home Assistant.
-
-Tra i controlli utili ci sono filtri throttle e delta ESPHome, intervalli di segnalazione Zigbee, impostazioni `scan_interval` delle integrazioni e aggiornamenti meno frequenti dei modelli. Verifica che la modifica non renda meno utile un'automazione o una vista della cronologia prima di applicarla ovunque.
-
-### 4. Adattare la plancia restante all'hardware
-
-I pannelli PX30 e RK3566 possono eseguire bene una plancia mirata, ma hanno prestazioni a thread singolo limitate e solitamente soltanto 2 GB di RAM. Il filtro elimina lavoro di stato inutile; non può rendere gratuiti un flusso video troppo grande, un'animazione complessa o un grafico della cronologia enorme. Progetta per le dimensioni logiche dello schermo e prova la vista più pesante anziché giudicare soltanto la scheda iniziale. Le [pagine hardware](/it/hardware/) confrontano i pannelli supportati.
-
-## Lista di controllo
-
-- [ ] Il renderer risponde alle esigenze della plancia, comprese le notifiche push Android dell'app Companion se servono
-- [ ] Sui pannelli con filtro locale, il filtro automatico delle entità è attivo, la plancia è stata analizzata e il filtro è stato esaminato e applicato esplicitamente
-- [ ] Ogni scheda, finestra a comparsa e percorso condizionale è stato usato durante l'apprendimento
-- [ ] Le dipendenze di schede personalizzate e modelli sono fissate o altrimenti considerate
-- [ ] I controlli del filtro sono stati risolti deliberatamente, non ignorati per errore
-- [ ] Le stesse viste sono state confrontate prima e dopo il filtro con le schede prestazioni di Dashboard
-- [ ] Se la pagina si blocca senza filtro, entrambe le esecuzioni sono state raccolte e convalidate con lo script di misura
-- [ ] Schede pesanti, flussi video e grafici sono stati provati separatamente
-- [ ] Le entità necessarie ad alta frequenza sono state regolate alla sorgente dove appropriato
-- [ ] Su uno stack Zigbee NSPanel Pro originale è stato controllato `guard_process.sh`
-- [ ] È stato provato il ricaricamento, insieme alla disattivazione del filtro dove sono disponibili i controlli locali
-
-## Riferimento
-
-### Perché un'installazione Home Assistant grande può rallentare un pannello
-
-Il frontend Home Assistant mantiene una sottoscrizione WebSocket con lo stato attuale e ogni aggiornamento successivo delle entità disponibili all'utente. Senza un insieme ristretto, il renderer riceve molti più dati di quelli usati da una plancia a parete mirata. Il thread principale JavaScript deve analizzare i messaggi, aggiornare il modello di stato del frontend e capire se qualcosa di visibile è cambiato.
-
-I pannelli economici sono particolarmente sensibili perché JavaScript, layout e disegno dipendono molto da un solo thread del renderer. Core CPU aggiuntivi aiutano con altro lavoro ma non eliminano quel ritardo, e la RAM limitata rende la garbage collection sempre più invasiva mentre cresce la memoria della WebView.
-
-### Sintomi comuni
-
-| Sintomo                                                                                       | Causa probabile                                                                                    |
-| --------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
-| Tocchi ritardati, navigazione lenta o scorrimento a scatti                                    | Lavoro del thread principale del renderer da un flusso di entità grande, schede pesanti o entrambi |
-| Una vista è molto peggiore delle altre                                                        | Schede costose, decodifica video, cronologia o albero del documento grande in quella vista         |
-| L'intera vista diventa vuota mentre l'interfaccia circostante rimane                          | Pressione sulla memoria WebView o errore del renderer                                              |
-| La plancia peggiora gradualmente nel corso dei giorni                                         | Crescita della memoria, frammentazione o una scheda che accumula lavoro                            |
-| Le entità smettono di aggiornarsi e poi arrivano tutte insieme                                | Interruzione WebSocket, riconnessione o renderer che non riesce a tenere il passo                  |
-| Pannelli simili si comportano diversamente                                                    | Diversi contenuti, sottoscrizione alle entità, versione WebView, tempo di attività o calore        |
-| Un NSPanel Pro originale scatta circa dieci ore dopo l'avvio e `guard_process.sh` usa un core | L'assegnazione ricorsiva nel watchdog Zigbee del produttore, che porta a `E2BIG`                   |
-
-La garbage collection sospende di tanto in tanto JavaScript per recuperare memoria inutilizzata. Vicino al limite di memoria, le pause diventano più lunghe e frequenti, privando il rendering delle risorse anche quando il processo Android stesso non si è arrestato.
+1. Nella pagina **Configura** del pannello, attiva **ADB di rete**, un'impostazione avanzata in **Sistema**.
+2. Riavvia il pannello.
+3. Quando hai finito, disattiva di nuovo **ADB di rete**.

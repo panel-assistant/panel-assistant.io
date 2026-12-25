@@ -1,58 +1,58 @@
 ---
-title: Paneelien suorituskykyvertailu
-description: Kaksi samanlaista seinäpaneelia, sama kojelauta ja samanaikaiset kosketukset. Toisessa Home Assistant Companion käyttää paneelin laiteohjelmiston selainmoottoria, toisessa on Panel Assistant. Videot ja mittaukset näyttävät, miksi vasteaika on kokonaisaikaa tärkeämpi.
-sourceCommit: faf4749b709b6d8fed83947ab1c421315c48c77d
+title: Paneelien nopeuskilpailu
+description: Kaksi samanlaista seinäpaneelia, sama kojelauta ja samat kosketukset samalla hetkellä. Toisessa Home Assistant Companion -sovellus käyttää paneelin laiteohjelmiston selainmoottoria, toisessa on Panel Assistant.
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-25. lokakuuta 2026 kaksi Sonoff NSPanel Pro 86 -paneelia käytti rinnakkain samaa Home Assistantia. Kumpikin näytti saman kojelaudan identtistä kopiota. Komentosarja napautti molempia näyttöjä samalla hetkellä sivu sivulta. Kunkin paneelin alla näkyvä kello pysähtyi, kun näyttö oli vastannut. Vasemmassa paneelissa Home Assistant Companion käytti paneelin laiteohjelmiston mukana toimitettua selainmoottoria. Oikeassa paneelissa Panel Assistant käytti yhteensopivaa Chromium 138 -WebView’ta. Sen jälkeen paneelit vaihtoivat rooleja ja koe toistettiin, jotta yksittäisen paneelin suorituskyky ei vääristäisi tulosta.
+Panel Assistant käsitteli seitsemän kosketusta noin puolessa siitä ajasta, joka Home Assistant Companion -sovellukselta kului. Testissä käytettiin kahta Sonoff NSPanel Pro 86 -paneelia. Kun olet ottanut Panel Assistantin käyttöön omassa paneelissasi, voit mitata sen suorituskykyä [Suorituskyky-sivun](/fi/manage/performance/) ohjeilla.
 
-<a id="rendering-about-twice-as-fast"></a>
+<a id="rendering"></a>
 
-## Renderöinti noin kaksi kertaa nopeammin
+## Renderöinti
 
 ![Video A: ensimmäinen paneeli käyttää Companion-sovellusta ja toinen Panel Assistantia. Molemmat saavat samat kosketukset samaan aikaan.](/screenshots/drag-race-film-a.gif)
 
-Seitsemän kosketusta: kolme sivunvaihtoa, paluu aloitusnäkymään ja kolme valokortin napautusta. Koe toistettiin kolme kertaa kummallakin roolijaolla, ja kummankin videon otos on oman sarjansa mediaani.
+Seitsemän kosketusta ovat kolme sivunvaihtoa, paluu aloitusnäkymään ja kolme valokortin napautusta. Kummassakin videossa näkyy tulokseltaan keskimmäinen kolmesta ajosta.
 
-|                                                    | Companion, laiteohjelmiston selainmoottori | Panel Assistant, oma selainmoottori |
-| -------------------------------------------------- | ------------------------------------------ | ----------------------------------- |
-| Ensimmäinen roolijako, kolmen ajon mediaani        | 11,7 s                                     | 6,4 s                               |
-| Toinen roolijako, paneelit vaihtaneet rooleja      | 14,3 s                                     | 6,1 s                               |
-| Piirtämisestä vastaavien prosessien suoritinkäyttö | 1,3–1,5 ydintä                             | 0,4–0,6 ydintä                      |
-| Kojelautasivun kuvataajuus käyttötauolla           | 5 kuvaa sekunnissa                         | 59 kuvaa sekunnissa                 |
-| Sivun seuraamia entiteettejä                       | 4 118                                      | 54                                  |
+|                                                    | Companion-sovellus, laiteohjelmiston selainmoottori | Panel Assistant, oma selainmoottori |
+| -------------------------------------------------- | --------------------------------------------------- | ----------------------------------- |
+| Seitsemän kosketusta, kolmen ajon mediaani         | 11,7 s                                              | 6,4 s                               |
+| Seitsemän kosketusta, paneelit vaihtaneet rooleja  | 14,3 s                                              | 6,1 s                               |
+| Piirtämisestä vastaavien prosessien suoritinkäyttö | 1,3–1,5 ydintä                                      | 0,4–0,6 ydintä                      |
+| Kojelaudan kuvataajuus lepotilassa                 | 5 kuvaa sekunnissa                                  | 59 kuvaa sekunnissa                 |
+| Sivun seuraamia entiteettejä                       | 4 118                                               | 54                                  |
 
-Näissä ajoissa Panel Assistantin sivu seurasi vain näyttämiään entiteettejä. Companion-sovellus sai tuhansien entiteettien tilamuutoksia. Vertailussa vaihtuivat myös renderöintimoottori ja WebView-moottori, joten mittaukset kuvaavat kokoonpanojen kokonaiseroa.
+Panel Assistantin [entiteettisuodatin](/fi/manage/performance/) oli käytössä, joten sivu seurasi vain näyttämiään entiteettejä. Myös selainmoottori ja kojelaudan renderöintimoottori olivat erilaiset, joten ajat vertaavat kokonaisia kokoonpanoja, eivät pelkkiä sovelluksia.
 
-![Video B: paneelit vaihtavat rooleja. Toinen käyttää Companion-sovellusta, ensimmäinen Panel Assistantia.](/screenshots/drag-race-film-b.gif)
+Toista videota varten paneelit vaihtoivat rooleja.
 
-<a id="latency-the-real-killer"></a>
+![Video B: paneelit ovat vaihtaneet rooleja. Toinen käyttää Companion-sovellusta, ensimmäinen Panel Assistantia.](/screenshots/drag-race-film-b.gif)
 
-## Vasteaika ratkaisee käytettävyyden
+<a id="the-first-tap"></a>
 
-Sekuntikellolla kaksinkertainen nopeus on kohtalainen parannus. Seinäpaneelia käyttäessä huomaat ennen kaikkea hetken, jolloin painat painiketta eikä mitään tapahdu.
+## Ensimmäinen napautus
 
-Painat painiketta ja odotat muutosta. Kun yli puoleen sekuntiin ei tapahdu mitään, luulet osuneesi ohi ja painat uudelleen. Sitten molemmat painallukset menevät läpi: valo syttyy ja sammuu saman tien, tai pyytämäsi sivu avautuu ja vaihtuu heti toisen painalluksen pyytämään sivuun. Teit kaiken oikein, mutta sait päinvastaisen tuloksen. Tällainen paneeli on käytännössä käyttökelvoton, ja viikon päästä kukaan kotona ei enää luota siihen.
+Kun paneeli reagoi hitaasti, luulet napauttaneesi ohi ja napautat uudelleen. Sitten molemmat napautukset menevät läpi, joten valo syttyy ja sammuu saman tien. Panel Assistantissa valo näkyi syttyneenä 0,3 sekuntia yhden napautuksen jälkeen kaikissa kolmessa otoksessa.
 
-![Uusi painallus: samaa valoa napautetaan molemmissa paneeleissa uudelleen, jos mitään ei tapahdu sekunnissa.](/screenshots/drag-race-double-press.gif)
+![Kaksoisnapautus: samaa valoa napautetaan samalla tavalla molemmissa paneeleissa. Kuten käyttäjäkin tekisi, valoa napautetaan uudelleen, jos paneeli ei reagoi sekunnissa.](/screenshots/drag-race-double-press.gif)
 
-Samat kaksi paneelia ja sama valokortti. Valo on aluksi pois päältä kummassakin. Napauta valoa. Jos sekunnissa ei näy muutosta, napauta uudelleen, yhteensä enintään kolme kertaa.
+Samaa valoa napautetaan molemmissa paneeleissa. Jos sekunnissa ei näy muutosta, valoa napautetaan uudelleen, yhteensä enintään kolme kertaa.
 
-|                                                           | Companion, laiteohjelmiston selainmoottori                                                                    | Panel Assistant, oma selainmoottori    |
-| --------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- | -------------------------------------- |
-| Valo näkyi syttyneenä ensimmäisestä napautuksesta laskien | 15,2 s, kolme napautusta                                                                                      | 0,3 s, yksi napautus                   |
-| Kaksi muuta otosta                                        | 7 s yhdellä napautuksella. Toisessa otoksessa sivu latautui edelleen eikä kolme napautusta tuottanut tulosta. | Joka kerta 0,3 s yhdellä napautuksella |
-
-Viidessätoista sekunnissa olet jo luovuttanut ja lähtenyt pois. Sitten valo syttyy selkäsi takana. Videoidussa otoksessa Companion-kokoonpano reagoi näkyvästi vasta uusien napautusten jälkeen. Panel Assistant -kokoonpanossa ensimmäinen napautus näkyi 0,3 sekunnissa.
+| Aika siihen, että valo näkyi syttyneenä | Companion-sovellus                                                       | Panel Assistant                 |
+| --------------------------------------- | ------------------------------------------------------------------------ | ------------------------------- |
+| Videolla näkyvä otos                    | 15,2 s kolmen napautuksen jälkeen                                        | 0,3 s yhden napautuksen jälkeen |
+| Toinen otos                             | 7 s yhden napautuksen jälkeen                                            | 0,3 s yhden napautuksen jälkeen |
+| Kolmas otos                             | Valo ei näkynyt syttyneenä kolmen napautuksen jälkeen, sivu latautui yhä | 0,3 s yhden napautuksen jälkeen |
 
 <a id="how-it-was-measured"></a>
 
 ## Mittaustapa
 
-- Kaksi Sonoff NSPanel Pro 86 -paneelia (neliytiminen Rockchip PX30, 480 × 480 pikselin näyttö) samassa tuotantokäytössä olevassa Home Assistantissa, jossa oli noin 4 100 entiteettiä ja noin 20 tilamuutosta sekunnissa.
-- Kaksi muuten samanlaista kopiota yhdestä kojelaudasta. Yhden kortin taustalla oleva valo vaihdettiin, jotta paneelit eivät ohjaisi samaa entiteettiä kilpaa.
-- Companion 2026.6.5 käytti testipaneelien laiteohjelmiston Chromium 107 -selainmoottoria. Panel Assistant käytti ajojen yhteensopivaa Chromium 138 -selainmoottoria.
-- Kosketukset lähetettiin raakoina näyttötapahtumina molempiin paneeleihin samalla hetkellä. Paneelit tallensivat jokaisen vaiheen itse. Aika mitattiin kosketuksesta siihen, kunnes näyttö lakkasi muuttumasta. Jos vaihe näkyi vielä muuttuvan videoleikkeen päättyessä, ajo hylättiin.
-- Kolme ajoa kummallakin roolijaolla. Mediaaniajo kuvattiin. Verkosta laulunsanoja hakeva musiikkikortti poistettiin, koska paneelisovellus ei voi nopeuttaa ulkoista palvelua. Suora kamerasivu jätettiin pois, koska siinä mitattaisiin kuvavirran avaamista eikä kojelaudan työtä.
-
-Voit seurata oman paneelisi suoritinkäyttöä, kojelaudan vasteaikaa ja Home Assistantin tilapäivityksiä paneelin verkkokäyttöliittymän **Suorituskyky**-kortilla (<span lang="en">**Performance**</span> englanniksi). Katso mittausten tulkinta sivulta [Suorituskyky](/fi/manage/performance/).
+- **Päivämäärä:** 25. lokakuuta 2026.
+- **Paneelit:** kaksi Sonoff NSPanel Pro 86 -paneelia, joissa on neliytiminen Rockchip PX30 ja 480 × 480 pikselin näyttö.
+- **Home Assistant:** yksi tuotantokäytössä oleva järjestelmä, jossa oli noin 4 100 entiteettiä ja noin 20 tilanmuutosta sekunnissa.
+- **Kojelauta:** kaksi samanlaista kopiota, joissa vain yhden kortin ohjaama valo oli eri.
+- **Companion-sovellus:** versio 2026.6.5, joka käytti laiteohjelmiston Chromium 107 -selainmoottoria.
+- **Panel Assistant:** yhteensopiva Chromium 138 -selainmoottori.
+- **Ajanotto:** molempien paneelien samanaikaisesta kosketuksesta siihen, kunnes näyttö lakkasi muuttumasta.
+- **Pois jätettiin:** internetistä laulunsanoja hakeva musiikkikortti ja suoraa kamerakuvaa näyttävä sivu.

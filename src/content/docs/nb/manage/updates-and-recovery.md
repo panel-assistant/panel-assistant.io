@@ -1,52 +1,103 @@
 ---
 title: Oppdateringer og gjenoppretting
 description: Slik holder du appen på panelet oppdatert, og dette kan du gjenopprette hvis noe går galt.
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
+
+<a id="updating-a-panel"></a>
 
 ## Oppdater et panel
 
-**Fra Home Assistant.** Hvert panel har en oppdateringsentitet. Når en nyere versjon blir publisert, tilbys den i entiteten. Du starter installasjonen med ett trykk. Panel Assistant installerer oppdateringen og bekrefter at panelet fungerer som det skal igjen. Bruk denne fremgangsmåten. I [versjonsnotatene](/nb/release-notes/) kan du se hva som er endret i hver versjon.
+1. [Ta en sikkerhetskopi](#make-a-backup) først for å være sikker på at du har en.
+2. Åpne **Innstillinger → System → Oppdateringer** i Home Assistant og finn panelets oppdateringsentitet.
+3. Hvis entiteten tilbyr en nyere versjon, installerer du den. Panel Assistant bekrefter at panelet fungerer som det skal igjen.
 
-En oppdatering starter når Panel Assistant eller du selv uttrykkelig ber om den. Panelappen installerer ikke planlagte oppdateringer. Oppdater panelappen via Home Assistant. Fanen **Install** på panelet har ikke lenger en egen versjonsvelger for appen.
+På støttede paneler kan oppdateringen også installere en kompatibel versjon av systemets WebView, som viser dashbordet ditt. Hvis dette trinnet ikke blir fullført, velger du **Prøv på nytt** i [reparasjonen](/nb/home-assistant/repairs/) for paneloppdateringen. For andre paneler kan du se hvordan du [oppdaterer systemets WebView](/nb/hardware/guides/update-the-webview/).
 
-En oppdatering av panelappen som startes fra Home Assistant, kan også installere en verifisert, kompatibel system-WebView på støttede paneler. Hvis trinnet for nettlesermotoren ikke blir fullført, velger du **Try again** i reparasjonen for oppdateringen. Handlingen sjekker hva som allerede er gjort før den ber om et nytt forsøk. Det er ingen planlagte nye forsøk. Andre paneler trenger fortsatt Play Butikk, fastvare fra produsenten eller den manuelle fremgangsmåten i veiledningen for å [oppdatere systemets WebView](/nb/hardware/guides/update-the-webview/).
+<a id="automatic-updates"></a>
 
-Fra versjon 1.0.5 lar panelappen nettverks-ADB på et støttet rootet panel være slik fastvaren har satt det opp. Eieren kan slå på **Keep ADB off** i panelets egne innstillinger for å holde det av. Panel Assistant administrerer panelet via appens autentiserte tilkobling i begge tilfeller. Appoppdateringer og støttet vedlikehold bruker denne tilkoblingen og panelets installasjonsprogram med utvidede rettigheter. Den lokale gjenopprettingstjenesten kan åpne nettverks-ADB igjen hvis appens tilkobling ikke lenger fornyes, eller hvis gjenoppretting krever det.
+### Automatiske oppdateringer
+
+Panel Assistant 1.0 oppdaterer bare et panel når du ber om det. I Panel Assistant 1.1 åpner du **Alle paneler → Innstillinger** og finner **Oppdater paneler automatisk** under **System**.
+
+- **På:** Når du oppdaterer Panel Assistant, installeres også den tilsvarende versjonen av panelappen på alle panelene, ett om gangen. Et panel som er slått av, får oppdateringen når det slås på igjen.
+- **Av:** Oppdateringer starter bare når du ber om det.
+
+Innstillingen er som standard på ved nye installasjoner og av hvis du hadde paneler før 1.1.
+
+<a id="panels-that-need-adb"></a>
 
 ### Paneler som trenger ADB
 
-Når du installerer en oppdatering fra Home Assistant, bruker Panel Assistant ADB automatisk på paneler som ikke kan installere oppdateringen selv. Hvis panelet godtar tilkoblingen uten at noen må trykke på skjermen, dekker det opprinnelige samtykket ditt til installasjon av Panel Assistant også opprettelse og lagring av en ADB-nøkkel for fremtidige oppdateringer. Hvis panelet krever godkjenning på skjermen, viser Home Assistant en reparasjon som navngir panelet og starter godkjenningen. Følg reparasjonen for å godkjenne forespørselen på det panelet.
+Noen paneler kan ikke installere appoppdateringer selv. Panel Assistant oppdaterer dem via ADB, feilsøkingstilkoblingen i Android.
+
+Hvis et panel krever godkjenning, viser Home Assistant en reparasjon som navngir panelet. Følg instruksjonene i reparasjonen og godkjenn forespørselen på det panelet.
+
+Du kan [trekke tilbake godkjenningen](/nb/install/prepare-a-panel/#1-developer-options-and-debugging-are-on) senere.
 
 <a id="a-panel-that-cannot-be-updated"></a>
 
 ### Et panel som ikke kan oppdateres
 
-Noen paneler kan bare oppdateres via ADB fordi de ikke kan installere en app selv. På slike paneler er ADB den eneste måten å oppdatere på. Hvis ADB slutter å virke, fortsetter panelet å fungere som vanlig med den versjonen det har. Home Assistant viser da en reparasjon som navngir panelet.
+Hvis ADB slutter å virke på et panel som trenger det, fortsetter panelet å kjøre den gjeldende versjonen. Når Home Assistant oppdager dette, vises en reparasjon som navngir panelet. I Panel Assistant 1.1 skjer dette vanligvis etter at en oppdatering har mislyktes, hvis panelet er tilkoblet.
 
-Årsaken er som regel en endring på panelet, ikke i Home Assistant. En fastvareoppdatering fra produsenten, en tilbakestilling til fabrikkinnstillingene eller et valg som gjenoppretter programvaren panelet ble levert med, kan slå av utvikleralternativene i Android igjen. Da blir ADB også slått av. Det kommer ikke noe varsel når dette skjer, fordi panelet selv ikke registrerer noen feil.
+En fastvareoppdatering fra produsenten, en tilbakestilling til fabrikkinnstillingene eller et valg fra produsenten som gjenoppretter programvaren panelet ble levert med, kan slå av ADB. På de fleste paneler fungerer oppdateringene igjen når du slår på utvikleralternativer og USB-feilsøking på nytt. Se [Klargjør panelet](/nb/install/prepare-a-panel/#1-developer-options-and-debugging-are-on).
 
-På de fleste paneler kan du få oppdateringene til å virke igjen ved å slå på utvikleralternativer og USB-feilsøking. Bruk de samme trinnene som da du klargjorde panelet første gang. Se [Klargjør panelet](/nb/install/prepare-a-panel/#1-developer-options-and-debugging-are-on). Hvordan du finner innstillingene, varierer fra panel til panel. Noen produsenter gjør dem først synlige etter en serie trykk på en skjerm med informasjon om enheten.
+Bruk en USB-kabel hvis reparasjonen fortsatt vises, eller hvis panelet slår av nettverksfeilsøking av seg selv. Dette kan for eksempel skje på en Meta Portal etter en omstart eller på en Shelly Wall Display etter en tilbakestilling.
 
-Hvis reparasjonen fortsatt vises, eller hvis panelet slår av nettverksfeilsøking av seg selv, kobler du panelet til datamaskinen med en USB-kabel. Dette kan for eksempel skje på en Meta Portal etter en omstart eller på en Shelly Wall Display etter en tilbakestilling. Start USB-installasjonsprogrammet fra Home Assistant som beskrevet i [Installer via USB](/nb/install/install-over-usb/#it-starts-inside-home-assistant). Du trenger ikke å fjerne noe først. Hvis appen allerede er på panelet, installerer programmet ingenting. Hvis panelet spør, merker du av for **Always allow from this computer** og trykker på **Allow**. Installasjonsprogrammet slår deretter på nettverksfeilsøking igjen og gir beskjed om at Panel Assistant kan nå panelet igjen. Home Assistant tilbyr da en oppdatering for panelet. Oppdateringen beholder panelets innstillinger og historikk.
+På en Sonoff NSPanel Pro 120P kan bruk av USB slette panelets apper og innstillinger, så [prøv nettverket først](/nb/hardware/panels/sonoff/nspanel-pro-120p/#turn-on-debugging).
 
-Hvis Home Assistant også viser **Allow updates on …** for panelet, kan Home Assistant nå panelet, men panelet har ennå ikke godkjent denne Home Assistant-instansen. Åpne reparasjonen, eller gå til **Innstillinger**, **Enheter og tjenester**, **Panel Assistant**, velg **Konfigurer** for panelet og velg **Allow updates**. Trykk deretter på **Allow** på panelet når du blir bedt om det.
+1. Hvis panelet er fast tilkoblet strømnettet, slår du av sikringen før du tar panelet ned fra veggen. La sikringen være av så lenge panelet er koblet til en datamaskin.
+2. Koble panelet til datamaskinen med en USB-kabel.
+3. Start USB-installasjonsprogrammet fra Home Assistant som beskrevet i [Installer via USB](/nb/install/install-over-usb/#it-starts-inside-home-assistant). Du trenger ikke å fjerne appen først.
+4. Hvis panelet spør, merker du av for **Tillat alltid fra denne datamaskinen** og trykker på **Tillat**. Vent til installasjonsprogrammet gir beskjed om at Panel Assistant kan nå panelet igjen.
+5. Installer oppdateringen for panelet fra Home Assistant. Panelets innstillinger og historikk beholdes.
+
+Hvis Home Assistant også viser **Tillat oppdateringer på …**, har panelet ennå ikke godkjent denne Home Assistant-instansen:
+
+1. Åpne reparasjonen. Du kan også gå til **Innstillinger**, **Enheter og tjenester**, **Panel Assistant**, velge **Konfigurer** for panelet og deretter **Tillat oppdateringer**.
+2. Når panelet spør, merker du av for **Tillat alltid fra denne datamaskinen** og trykker på **Tillat**.
+
+<a id="what-an-update-protects"></a>
 
 ## Hva en oppdatering beskytter
 
-Panel Assistant kontrollerer panelet før den endrer noe. Før Panel Assistant oppdaterer panelappen fra Home Assistant, kontrollerer den at sikkerhetskopien av panelinnstillingene er gyldig. Panel Assistant 1.0.3 beholder opptil fem sikkerhetskopier per panel. Panel Assistant 1.1 beholder sikkerhetskopier etter alder og beholder i tillegg opptil fem av de nyeste øyeblikksbildene fra før oppdateringer per panel.
+Før panelappen oppdateres fra Home Assistant, prøver Panel Assistant å ta og kontrollere en sikkerhetskopi av panelets innstillinger. Hvis sikkerhetskopieringen mislykkes:
 
-Ta en egen sikkerhetskopi før en endring du er usikker på. Åpne **Installer** (**Install**) i panelets nettgrensesnitt og velg **Last ned sikkerhetskopi** (**Download backup**) under **Sikkerhetskopi og gjenoppretting** (**Backup & restore**). Ta vare på filen du laster ned. Med en passfrase opprettes en kryptert `.hpb`-fil. Hvis du uttrykkelig velger en ukryptert sikkerhetskopi, får du en `.zip`-fil.
+- **Panel Assistant 1.0** stopper oppdateringen.
+- **Panel Assistant 1.1** stopper oppdateringen hvis panelet fortsatt er opptatt. I de fleste andre tilfeller fortsetter oppdateringen uten en ny sikkerhetskopi, og du får varselet **Sikkerhetskopiering før oppdatering mislyktes**.
 
-I Panel Assistant 1.1 slås **REST API** på for panelet hvis en gjenoppretting ikke fullføres. Da kan du fortsatt nå panelet over nettverket mens du sjekker resultatet og prøver på nytt. Dette gjelder hvis gjenopprettingen mislykkes eller bare deler av sikkerhetskopien gjenopprettes. Hvis gjenopprettingen avbrytes, slår panelappen på innstillingen neste gang den starter. Du kan slå den av igjen på innstillingssiden til panelet under **Konfigurer** → **System** → **REST API**. En fullført gjenoppretting beholder den gjeldende REST API-innstillingen. Hvis panelet ikke kan lagre endringen, står det i resultatet av gjenopprettingen, og panelappen prøver på nytt neste gang den starter.
+Se [hva sikkerhetskopiene inneholder, og hvordan du gjenoppretter en sikkerhetskopi](/nb/manage/install-safety/#backed-up-before-app-updates).
+
+<a id="make-a-backup"></a>
+
+### Ta en sikkerhetskopi
+
+Ta en sikkerhetskopi før du gjør endringer du er usikker på.
+
+1. Velg panelet i sidepanelet i Panel Assistant og åpne **Installer**.
+2. Under **Sikkerhetskopi og gjenoppretting** velger du **Last ned sikkerhetskopi**. Skriv inn en passfrase for å få en kryptert `.hpb`-fil, eller velg en ukryptert `.zip`-fil. Ta vare på filen du laster ned.
+
+Hvis du vil bruke en sikkerhetskopi på et annet panel, kan du se [Bytt ut et ødelagt panel](/nb/manage/replace-a-panel/).
+
+<a id="if-a-restore-does-not-complete"></a>
+
+### Hvis en gjenoppretting ikke fullføres
+
+I Panel Assistant 1.1 slås innstillingen **REST API** på for panelet hvis en gjenoppretting mislykkes, bare delvis fullføres eller avbrytes. Da kan du fortsatt nå panelet over nettverket for å prøve på nytt.
+
+Etter et avbrudd skjer dette neste gang appen starter. Hvis panelet ikke kan lagre endringen, står det i resultatet av gjenopprettingen. Appen prøver da på nytt neste gang den starter.
+
+For å slå av innstillingen åpner du **Konfigurer** på selve panelet eller på panelets side i sidepanelet i Panel Assistant. Du finner **REST API** under **System** i de avanserte innstillingene. Du kan ikke endre innstillingen fra en side du har åpnet på panelets adresse på en annen enhet.
+
+<a id="recovery"></a>
 
 ## Gjenoppretting
 
-Hvis et dashbord ikke lastes inn etter en oppdatering, skyldes det som regel systemets WebView eller selve dashbordet. Panelet har sin egen fremgangsmåte for [oppstart og gjenoppretting](/nb/manage/built-in-renderer/#startup-and-recovery) i en slik situasjon. Se [Feilsøking](/nb/manage/troubleshooting/) for vanlige årsaker.
-
-Hvis et veggpanel uten knapper har stoppet på en svart skjerm, i en startapp som har låst seg eller i en oppstartssløyfe, begynn med [Få i gang et panel som har låst seg](/nb/hardware/guides/rescue-a-stuck-panel/). Der finner du sikkerhetssjekker, gjenoppretting uten sletting av data og produsentens gjenopprettingsmetode for hvert panel.
-
-Gjenoppretting av systemet under appen er en annen sak. Panel Assistant endrer aldri fastvaren på panelet. På noen rootede paneler kan du sikkerhetskopiere og gjenopprette fastvarepartisjonene manuelt. Se [Sikkerhetskopiering og gjenoppretting av fastvare](/nb/hardware/guides/firmware-backup-and-restore/).
+- **Dashbordet lastes ikke inn etter en oppdatering:** Se [Feilsøking](/nb/manage/troubleshooting/).
+- **Svart skjerm, en startapp som har låst seg, eller en oppstartssløyfe på et veggpanel uten knapper:** Se [Få i gang et panel som har låst seg](/nb/hardware/guides/rescue-a-stuck-panel/).
+- **Fastvare:** Panel Assistant endrer aldri fastvaren. På noen rootede paneler kan du [sikkerhetskopiere og gjenopprette fastvaren](/nb/hardware/guides/firmware-backup-and-restore/) manuelt.
 
 :::danger
-Gjenoppretting av fastvare er eksperimentell og har ikke blitt testet på en enhet som er blitt ubrukelig. Arbeid med panelets partisjoner kan gjøre det ubrukelig. Les hele veiledningen før du begynner.
+Gjenoppretting av fastvare er eksperimentell og har ikke blitt testet på en enhet som er blitt ubrukelig. Alt arbeid med panelets partisjoner kan gjøre det ubrukelig. Les hele veiledningen før du begynner.
 :::

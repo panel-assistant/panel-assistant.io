@@ -1,38 +1,53 @@
 ---
 title: Instalarea în siguranță
-description: Ce verifică Panel Assistant înainte de a modifica un panou, de ce poți relua o instalare întreruptă în siguranță și ce salvează înainte de actualizare.
+description: Cum faci o copie de rezervă a panoului, ce se salvează înainte de actualizare și ce faci dacă instalarea se întrerupe.
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-Panel Assistant instalează și actualizează panouri din Home Assistant. Instalarea este concepută să dea același rezultat dacă o rulezi o singură dată sau dacă o reiei după o întrerupere. Aici găsești ce verifică și ce păstrează.
-
-<a id="checked-before-anything-changes"></a>
-
-## Verificări înainte de orice modificare
-
-Ambele programe de instalare verifică panoul înainte să-l modifice. Programul de instalare prin rețea verifică ce se află deja pe panou și îți cere să confirmi instalarea. Dacă aplicația panoului rulează deja, programul conectează instalarea existentă fără să reinstaleze aplicația. Programul de instalare prin USB nu suprascrie o altă instalare existentă. Dacă pe panou este instalat exact buildul selectat, finalizează configurarea acelui build. Dacă este instalat un alt build, îl reconectează la Panel Assistant fără să instaleze o actualizare.
-
-Versiunea vine de la propria ta instanță Home Assistant. Aceasta o verifică înainte să o trimită programului de instalare, astfel încât pe panou ajunge doar ce a verificat Home Assistant. Cele două metode sunt descrise în [Instalează prin USB](/ro/install/install-over-usb/) și [Adaugă un panou](/ro/install/installing-ha-paneld/).
-
-<a id="safe-to-run-again"></a>
-
-## Poți relua instalarea în siguranță
-
-Dacă instalarea s-a oprit înainte de final, o poți porni din nou. Prin USB, programul de instalare păstrează progresul în browser, verifică mai întâi pasul la care s-a întrerupt și continuă de acolo. Prin rețea, adaugă din nou panoul cu aceeași adresă. Home Assistant îl va verifica din nou înainte să facă vreo modificare. Dacă aplicația este deja instalată pe panou, Home Assistant o conectează fără să instaleze nimic.
-
-Dacă Home Assistant nu poate stabili până unde a ajuns instalarea, oprește procesul și îți spune asta în mesaj. În [Depanare](/ro/manage/troubleshooting/#a-network-install-stopped-partway) găsești semnificația fiecărui mesaj și pașii următori.
-
-<a id="backed-up-before-every-update"></a>
+<span id="backed-up-before-every-update"></span>
 
 <a id="backed-up-before-app-updates"></a>
 
 ## Copii de rezervă înainte de actualizarea aplicației
 
-Înainte de a actualiza aplicația panoului din Home Assistant, Panel Assistant verifică o copie de rezervă a setărilor panoului. În Panel Assistant 1.0.3 se păstrează până la cinci copii de rezervă pe panou. În Panel Assistant 1.1, copiile se păstrează în funcție de vechime, iar pentru fiecare panou se păstrează și până la cinci dintre cele mai recente instantanee făcute înainte de actualizare. După actualizarea aplicației, verifică dacă panoul funcționează din nou normal.
+Fă întotdeauna o copie de rezervă completă înainte de a elimina aplicația sau a-i șterge datele. Fă una și înainte de a actualiza aplicația, deoarece crearea automată a copiei de rezervă poate eșua.
 
-Înaintea unei modificări de care nu ești sigur și întotdeauna înainte de a elimina aplicația sau a-i șterge datele, fă manual o copie de rezervă completă. În interfața web a panoului, deschide fila **Install** (Instalare), alege **Download backup** (Descarcă copia de rezervă) în secțiunea **Backup & restore** (Copii de rezervă și restaurare) și verifică dacă fișierul descărcat are conținut. Dacă folosești o frază de acces, se creează un fișier `.hpb` criptat. Dacă alegi explicit o copie necriptată, primești un fișier `.zip`. Copia conține setările, starea persistentă a panoului și catalogul de profiluri. Dacă opțiunea **Include Home Assistant Companion login** (Acreditări Home Assistant Companion) este disponibilă și bifată, copia include și datele respective de autentificare. Ambele formate pot conține date de autentificare, așa că păstrează copia într-un loc sigur. Catalogul de entități învățat și istoricul de proximitate și de lumină ambientală se reconstruiesc prin învățare și nu sunt restaurate din copie. Pentru a restaura copia, folosește **Restore** (Restaurarea) pe aceeași pagină, în fila **Install** (Instalare).
+1. În Home Assistant, alege panoul din bara laterală Panel Assistant.
+2. Deschide **Instalare**. În secțiunea **Copii de rezervă și restaurare**, alege **Descarcă copia de rezervă**.
+3. Setează o frază de acces pentru a obține un fișier `.hpb` criptat. Dacă pierzi fraza de acces, nu o poți recupera. O copie de rezervă necriptată este un fișier `.zip`.
+4. Verifică dacă fișierul descărcat are conținut și păstrează-l într-un loc sigur. Ambele formate pot conține date de autentificare.
+
+Pentru a restaura copia, deschide **Instalare**, apoi **Restaurare**. Rezultatul apare în același card.
+
+În Panel Assistant 1.1, poți restaura o copie de rezervă automată și din **Toate panourile → Copii de rezervă** din bara laterală.
+
+Copia de rezervă conține setările, starea salvată a panoului și catalogul de profiluri. Include și datele de autentificare în Home Assistant Companion dacă opțiunea **Include datele de autentificare în Home Assistant Companion** este disponibilă și bifată. După restaurare, panoul își reface catalogul de entități și începe din nou să înregistreze istoricul datelor de proximitate și al datelor ambientale.
+
+Panel Assistant încearcă să facă o copie de rezervă a setărilor înainte de fiecare actualizare a aplicației din Home Assistant. Dacă nu reușește:
+
+- **Panel Assistant 1.0** oprește actualizarea. Păstrează până la cinci copii de rezervă pe panou.
+- **Panel Assistant 1.1** se oprește dacă panoul rămâne ocupat. În majoritatea celorlalte cazuri, actualizează aplicația fără o copie de rezervă nouă și afișează notificarea **Crearea copiei de rezervă înainte de actualizare a eșuat**. Păstrează copiile de rezervă în funcție de vechime și, pentru fiecare panou, până la cinci dintre cele mai recente instantanee făcute înainte de actualizare.
+
+<a id="if-an-install-stops-part-way"></a>
+
+## Dacă instalarea se întrerupe
+
+Poți porni din nou instalarea, dar verifică mai întâi dacă a apărut vreun mesaj.
+
+- **Prin rețea:** dacă Home Assistant afișează un mesaj, [caută-l în Depanare](/ro/manage/troubleshooting/#a-network-install-stopped-partway) și urmează pașii indicați. În caz contrar, adaugă din nou panoul cu aceeași adresă. Home Assistant verifică panoul înainte să facă vreo modificare.
+- **Prin USB:** urmează instrucțiunile afișate de programul de instalare. Dacă l-ai închis, redeschide-l din Home Assistant în același browser. Programul verifică pasul la care s-a întrerupt instalarea, apoi continuă.
+
+<a id="if-the-panel-app-is-already-installed"></a>
+
+## Dacă aplicația panoului este deja instalată
+
+- **Prin rețea:** Home Assistant conectează panoul fără să instaleze nimic.
+- **Prin USB:** dacă pe panou este instalată exact versiunea selectată, programul de instalare finalizează configurarea. Dacă este instalată orice altă versiune, o reconectează fără [să o actualizeze](/ro/manage/updates-and-recovery/).
 
 <a id="what-panel-assistant-leaves-alone"></a>
 
 ## Ce lasă Panel Assistant nemodificat
 
-Panel Assistant nu scrie din nou firmware-ul, nu obține acces root pe panou și nu modifică niciodată firmware-ul panoului. Pe unele panouri cu acces root, poți face manual o copie de rezervă la nivel de firmware și o poți restaura separat, după cum arată ghidul de [copiere de rezervă și restaurare a firmware-ului](/ro/hardware/guides/firmware-backup-and-restore/). În [Actualizări și recuperare](/ro/manage/updates-and-recovery/) vezi ce poți recupera când apare o problemă.
+La instalare, aplicația devine ecranul de pornire al panoului și se modifică unele setări Android. Înainte de a începe, citește [ce se modifică la configurare](/ro/install/installing-ha-paneld/#on-the-panel).
+
+Panel Assistant nu face niciodată root pe panou și nu îi modifică niciodată firmware-ul. Pe unele panouri cu acces root, poți [face singur o copie de rezervă a firmware-ului](/ro/hardware/guides/firmware-backup-and-restore/).

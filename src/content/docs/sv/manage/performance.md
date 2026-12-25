@@ -1,153 +1,144 @@
 ---
 title: Prestanda
-description: Varför en kontrollpanel som fungerar bra på telefonen kan kännas långsam på väggpanelen, hur du mäter det och vilka åtgärder som ger störst effekt.
+description: Gör en långsam väggpanel snabbare genom att filtrera entiteterna och ta sedan reda på vad som fortfarande går långsamt.
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-En billig Android-väggpanel kan kännas trög, hacka när du rullar, bli tom eller sluta uppdateras, även när samma kontrollpanel fungerar bra på telefonen eller datorn. Börja med att granska hur mycket Home Assistant skickar till panelen och mät sedan hur själva kontrollpanelen och hårdvaran begränsar prestandan. Då kan du avgöra om panelen behöver bytas.
+Om panelen är långsam, börja med att slå på **Entitetsfiltrering**. Då skickar Home Assistant bara de entiteter som det har lärt sig att kontrollpanelen använder till panelen. Vill du mäta först, gå till [Ta reda på vad som fortfarande går långsamt](#find-what-is-still-slow).
 
-:::tip
-En vanlig orsak är mängden entitetstillstånd och uppdateringar som Home Assistant skickar till kontrollpanelen. [Prestandajämförelsen](/sv/manage/drag-race/) visar två identiska paneler sida vid sida, med olika renderare, WebView-motorer och entitetsprenumerationer. En stor installation kan tvinga en svag panel att bearbeta tusentals entiteter som aldrig visas. Med den [inbyggda renderaren](/sv/manage/built-in-renderer/) är entitetsfiltrering den första åtgärden att prova.
-:::
+<a id="1-filter-the-entities"></a>
 
-<a id="measure-before-changing-anything"></a>
+## 1. Filtrera entiteterna
 
-## Mät innan du ändrar något
+Filtret fungerar bara med den [inbyggda renderaren](/sv/manage/built-in-renderer/). Behåll din andra app för kontrollpanelen om du behöver pushnotiser från Companion för Android.
 
-**Besök** på panelens enhetssida i Home Assistant öppnar normalt panelen i Panel Assistant-sidofältet. Om du kan nå panelen direkt kan du även öppna dess webbgränssnitt på den inställda adressen, till exempel `http://<panel-ip>:8888/` med standardporten. Öppna panelappens flik **Kontrollpanel** (**<span lang="en">Dashboard</span>** i version 1.0.7) och mät samma vy under ungefär lika lång tid före och efter varje ändring.
+Den automatiska inlärningen kan missa en entitet som ett anpassat kort eller en dynamisk mall behöver. Om kortet då slutar uppdateras eller visas som otillgängligt, [fäst entiteten](#if-a-card-stops-updating). Om du har flera paneler, börja med en som du inte är beroende av.
 
-- **Kontrollpanelens svarstid**: tid tills kontrollpanelen går att använda och oväntade omladdningar av renderaren. Här visas också uppmätt fördröjning vid tryck och den långsammaste uppmätta interaktionen, uppdelad i tid för inmatning, händelsehantering och visning. När WebView-mätvärden är tillgängliga visas även blockering av huvudtråden.
-- **Tillståndsflöde från Home Assistant**: tillståndsuppdateringar per sekund, mängd okomprimerad JSON per tidsenhet, antal tillstånd vid den första inläsningen och en uppskattning av huvudtrådens fördröjning baserad på stickprov. När automatisk entitetsinlärning har samlat in trafik per entitet visas också upp till tre entiteter med störst observerad datamängd för tillstånd under ungefär den senaste timmen, med antalet uppdateringar under samma period.
-- **Prestanda** och **Processer med högst belastning**: CPU, RAM, GPU, klockfrekvens, temperatur och de mest belastade processerna, i den mån panelen har uppgifterna.
-- **Kameraström**, på en panel som erbjuder en kamera: vilka prenumeranter som håller sessionen öppen, vilken kodare som används, jämförelsen mellan begärd och levererad bildfrekvens samt levererad bithastighet jämfört med kodarens gräns. Om bildfrekvensen ligger långt under den begärda visas det utan att något pekas ut som orsak. Kamerans bildtagningstakt i svagt ljus, kodningsvägen och konkurrens om videohårdvaran kan alla spela in. Appen sänker aldrig begäran i tysthet. Om sessionen inte kan ge strömmen den bildfrekvens den bad om visar kortet den begärda frekvensen bredvid den som kodaren fick. Kortet utelämnar CPU-siffran eftersom maskinvarukodning använder både kodekens maskinvara, bildkompositionen och appen. Ingen enskild process visar kamerans totala kostnad. Läs av hela panelens belastning under **Prestanda** och **Processer med högst belastning**.
-- Sidan **Entiteter**, på paneler där filtreringen kan styras lokalt: vad den inbyggda renderaren prenumererar på, vad den automatiska inlärningen hittade och vilka regler som fortfarande kräver ett beslut.
-- **Diagnostikrapport** (`/diag`): en rapport som du kan kopiera till en felanmälan om orsaken fortfarande är oklar.
+Välj **Besök** på panelens enhetssida i Home Assistant och leta efter fliken **Entiteter**. Om fliken saknas [hanterar Panel Assistant 1.1 filtret](#if-panel-assistant-manages-the-filter).
 
-Den inbyggda renderaren samlar in webbläsarmätningarna direkt utan rootåtkomst eller WebView-felsökning. Med en separat app för kontrollpanelen kan panelappen visa renderarens CPU-användning och Androids renderingsvärden när rootåtkomst eller hjälpprogrammet finns, men den kan inte mäta den appens faktiska svarstid vid interaktion.
+Följ stegen nedan om fliken finns. Om fliken försvinner under tiden har Panel Assistant 1.1 tagit över och du kan hoppa över resten.
 
-Huvudtrådsmåttet för tillståndshändelser uppskattar tiden från en relevant Home Assistant-meddelandelyssnare till ett återanrop som schemalagts i en senare uppgift. Tiden kan omfatta panelappens observatör, andra händelsehanterare och mikrouppgifter samt väntan på återanropet. Datamängden mäts som okomprimerad JSON i de observerade WebSocket-meddelandena.
+1. Om panelen använder en annan app för kontrollpanelen, öppna **Konfigurera** och visa de avancerade inställningarna på kortet **Kontrollpanel**. Välj **Inbyggd renderare (Panel Assistant)** under **App för kontrollpanelen**.
+2. Slå på **Entitetsfiltrering** på kortet **Inbyggd renderare** på sidan **Konfigurera** och låt den vara på.
+3. Öppna fliken **Entiteter** och välj **Genomsök kontrollpanelen nu**. Om det står **Genomsöker…** på knappen, vänta tills genomsökningen är klar.
+4. Besök alla kontrollpanelens flikar och använd deras reglage, popupfönster och villkorsstyrda innehåll.
+5. Granska listorna över aktuella, föreslagna samt inaktuella eller alltför ofta uppdaterade entiteter. Välj **Fäst** för varje entitet som [ett anpassat kort eller en mall behöver](/sv/manage/built-in-renderer/#templates-and-manual-pins) men som saknas i listorna.
+6. Åtgärda eventuella anmärkningar från entitetsfiltret ovanför listorna. Begränsa en bred eller dynamisk regel för kontrollpanelen eller gör ett uttryckligt val och godkänn varningen.
+7. Om det står **Tillämpa regeluppsättningen** eller **Aktivera automatiska uppdateringar** på knappen bredvid **Genomsök kontrollpanelen nu**, välj den och bekräfta. Om det står **Prenumerationen är aktuell** används filtret redan.
 
-Använd diagrammet med gemensam tidsaxel för att leta efter samband. Om interaktionsfördröjningen stiger samtidigt som tillståndstrafiken är tung och tillståndshändelser upptar huvudtråden kan det vara flödets storlek som bromsar. Lång tid i händelsehanteraren när tillståndsflödet är lugnt pekar på kontrollpanelens JavaScript. Fördröjd visning och långa renderingsbildrutor pekar på layout, animationer, kamera eller uppspelning. Upprepade omladdningar av renderaren pekar på minnesproblem eller instabilitet. Läs mätvärdena tillsammans. Ett enda CPU-värde räcker inte för att fastställa orsaken.
+<a id="if-a-card-stops-updating"></a>
 
-Raden **Trolig orsak** använder de här reglerna försiktigt och anger hur säker bedömningen är. Om underlaget inte räcker för att peka ut en dominerande orsak står det där.
+### Om ett kort slutar uppdateras
 
-<a id="comparing-filtered-and-unfiltered-from-outside-the-panel"></a>
+Låt filtret vara på. Sök efter kortets entitet på fliken **Entiteter** och välj **Fäst**. Om fliken saknas, [fäst entiteten i Panel Assistant](#if-panel-assistant-manages-the-filter).
 
-### Jämför med och utan filter från en annan dator
+För att ta emot alla entiteter igen, stäng av **Entitetsfiltrering** på sidan **Konfigurera** om inställningen visas och läs in kontrollpanelen på nytt. Om Panel Assistant 1.1 hanterar filtret, fäst den saknade entiteten i stället.
 
-Om en ofiltrerad kontrollpanel överbelastar sin egen WebView kan mätvärdena på sidan sluta uppdateras. Bidragsgivare som vill spela in båda lägena för jämförelse med mätning utanför panelen kan använda insamlingsskriptet i [utvecklingsmiljön](/sv/reference/development-environment/#measuring-dashboard-performance-from-a-computer).
+Om listorna inte längre stämmer med kontrollpanelen, [rensa inlärda data](/sv/manage/built-in-renderer/#reset-learned-data). Då tas även alla markeringar som **Fäst** bort.
 
-<a id="optional-remote-webview-debugging"></a>
+<a id="if-panel-assistant-manages-the-filter"></a>
 
-### Valfri fjärrfelsökning av WebView
+### Om Panel Assistant hanterar filtret
 
-De inbyggda prestandakorten behöver inte DevTools. Använd kortet **Fjärrfelsökning av WebView** (**<span lang="en">Remote WebView debugging</span>** i version 1.0.7) bara om du behöver granska sidans källkod på djupet.
+Det här kräver Panel Assistant 1.1 och version 1.1 av panelappen. Panel Assistant tar över först när **Entitetsfiltrering** är på. Då försvinner panelens egen flik **Entiteter** och inställningen **Entitetsfiltrering**.
 
-Om du använder en separat app för kontrollpanelen måste du först slå på WebView-fjärrfelsökning i den appen och starta om kontrollpanelen. Annars hittar nätverksreläet inte appens WebView. Själva nätverksreläet kräver rootåtkomst.
+1. Om **Entitetsfiltrering** fortfarande visas som avstängd på panelens sida **Konfigurera**, slå på den.
+2. Öppna **Panel Assistant** i sidofältet i Home Assistant, gå till **Alla paneler → Entitetsfilter** och välj kontrollpanelen.
+3. Om ett kort slutar uppdateras, fäst dess entitet där. Ändringen gäller alla paneler som använder den kontrollpanelen. Det kan ta några minuter innan den slår igenom.
 
-<a id="rule-out-the-stock-nspanel-pro-zigbee-watchdog-defect"></a>
+<a id="2-lighten-the-dashboard"></a>
 
-### Uteslut felet i NSPanel Pros Zigbee-övervakning i originalprogramvaran
+## 2. Gör kontrollpanelen lättare
 
-I äldre originalfirmware för Sonoff NSPanel Pro med den rekursiva tilldelningen `export LD_LIBRARY_PATH=/vendor/bin/siliconlabs_host/:${LD_LIBRARY_PATH}` kan tillverkarens `guard_process.sh` själv vara prestandaproblemet. En [undersökning från användargemenskapen](https://github.com/panel-assistant/android/issues/34) bekräftade felet på en NSPanel Pro 120 med originalfirmware 3.8.0. Rapportören såg det på alla sina 16 paneler. Skriptet lägger sin katalog först i sökvägen var femte sekund. Efter ungefär tio timmar överskrider miljövariabelns sträng den längdgräns Linux har för en enskild sträng när ett program startas. Externa kommandon börjar då misslyckas med `E2BIG`, `sleep` fördröjer inte längre loopen och övervakningen kan belasta en hel CPU-kärna. Den kan då också misslyckas med att starta om en stoppad `zgateway`, så att Zigbee slutar fungera. Firmware från 1.x till 3.x kan vara drabbad där samma rad finns, men det har inte verifierats oberoende.
+- Dela upp en innehållsrik kontrollpanel i vyer med tydligt fokus och ta bort kort som panelen aldrig behöver.
+- Föredra inbyggda kort framför anpassade kort som ständigt visar animationer eller kör mycket JavaScript.
+- Testa kamera- och diagramkort för sig. De kan vara långsamma även när filtret fungerar.
+- Förenkla vyer som är mycket långsammare än övriga. **Läs in kontrollpanelen på nytt** på panelens enhetssida ger tillfällig hjälp.
 
-Leta efter det här mönstret när en i övrigt inaktiv NSPanel Pro med originalfirmware återkommande rapporterar hög systembelastning:
+<a id="3-slow-down-noisy-entities"></a>
 
-- `guard_process.sh` ligger nära 100 % av en CPU-kärna och processens storlek växer långt över det normala värdet på omkring 9 MB.
-- `zgateway` saknas eller går inte längre att få igång igen.
+## 3. Sänk uppdateringsfrekvensen för entiteter som uppdateras ofta
+
+Filtret sänker inte uppdateringsfrekvensen för entiteter som kontrollpanelen visar. Effektmätare, Bluetooth-avståndssensorer och mallar som ändras snabbt kan uppdateras mycket ofta.
+
+Sänk uppdateringsfrekvensen där integrationen tillåter det. Använd ESPHomes throttle- och deltafilter, rapporteringsintervall för Zigbee, `scan_interval` eller mindre täta malluppdateringar. Kontrollera att dina automationer och historikvyer fortfarande fungerar innan du gör fler ändringar.
+
+<a id="4-match-the-dashboard-to-the-hardware"></a>
+
+## 4. Anpassa kontrollpanelen till hårdvaran
+
+Paneler med PX30 och RK3566 kan köra en väl avgränsad kontrollpanel utan problem, men har vanligtvis bara 2 GB RAM. Undvik stora kameraströmmar, komplicerade animationer och mycket stora historikdiagram. [Hårdvarusidorna](/sv/hardware/) jämför de paneler som stöds.
+
+<a id="find-what-is-still-slow"></a>
+
+## Ta reda på vad som fortfarande går långsamt
+
+Välj **Besök** och öppna sedan panelappens flik **Kontrollpanel**. Använd samma kontrollpanelsvy under ungefär lika lång tid före och efter varje ändring. Jämför sedan mätvärdena.
+
+Använd alltid **Besök** när Panel Assistant 1.1 har tagit över hanteringen av panelen. På panelens egen adress visas inga realtidsvärden för de tre första posterna nedan om inte **REST API** är på.
+
+- **Kontrollpanelens svarstid**: inläsningstid, oväntade omladdningar och fördröjning vid tryck när WebView-mätvärden är tillgängliga.
+- **Tillståndsflöde från Home Assistant**: uppdateringar per sekund och antal entiteter. Här kan även upp till tre entiteter med mest trafik visas.
+- **Prestanda** och **Processer med högst belastning**: CPU, RAM, temperatur och de mest belastade processerna, i den mån uppgifterna finns.
+- **Kameraström**, på en panel som erbjuder en kamera: tittare, bithastighet och bildfrekvens.
+
+Med en separat app för kontrollpanelen kan panelappen inte mäta fördröjningen vid tryck. Den visar renderarens CPU-användning och Androids renderingsvärden bara med rootåtkomst eller hjälpprogrammet.
+
+Med den inbyggda renderaren visar **Trolig orsak** under **Kontrollpanelens svarstid** vilken orsak som är mest sannolik och hur säker bedömningen är, om någon orsak tydligt utmärker sig.
+
+| Vad du ser                                                                                                                 | Trolig orsak                                                           |
+| -------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------- |
+| Fördröjda tryck eller hackig rullning vid många uppdateringar per sekund                                                   | Ett stort entitetsflöde, ibland i kombination med tunga kort           |
+| Fördröjda tryck eller hackig rullning vid få uppdateringar                                                                 | Tunga kort                                                             |
+| En vy fungerar mycket sämre än övriga                                                                                      | Tunga kort, kameror eller historikdiagram                              |
+| Vyn blir tom eller renderaren laddas om gång på gång                                                                       | Minnesbrist i WebView eller renderarfel                                |
+| Entiteter slutar uppdateras och sedan kommer många uppdateringar på en gång                                                | Ett anslutningsavbrott eller en renderare som inte hinner med          |
+| En NSPanel Pro med originalfirmware blir långsam cirka tio timmar efter start och `guard_process.sh` använder en hel kärna | [Felet i Zigbee-övervakningen](#nspanel-pro-check-the-zigbee-watchdog) |
+
+Om mätvärdena slutar ändras för att kontrollpanelen är överbelastad, [mät från en dator](/sv/reference/development-environment/#measuring-dashboard-performance-from-a-computer). Om orsaken fortfarande är oklar, kopiera **Diagnostikrapport** (`/diag`) från kortet **Funktioner** till en felanmälan.
+
+<a id="nspanel-pro-check-the-zigbee-watchdog"></a>
+
+## NSPanel Pro: kontrollera Zigbee-övervakningen
+
+Äldre originalfirmware för Sonoff NSPanel Pro kan ha ett fel i tillverkarens skript `guard_process.sh`. Leta efter följande tecken när panelen i övrigt är inaktiv:
+
+- `guard_process.sh` ligger nära 100 % av en CPU-kärna. Processens storlek växer långt över det normala värdet på omkring 9 MB.
+- `zgateway` saknas eller återhämtar sig inte längre, så Zigbee är otillgängligt.
 - En omstart hjälper, men belastningen återkommer omkring tio timmar senare.
 
-En omstart nollställer bara den växande miljövariabeln för stunden. Det länkade ärendet innehåller en lösning från rapportören som använder rootåtkomst och ADB. Projektet har inte verifierat den oberoende. Använd den bara om den exakta rekursiva tilldelningen finns exakt en gång i leverantörens skript. Innan en reparation måste du verifiera en säkerhetskopia som inte är tom och bevara ägare, filrättigheter och SELinux-metadata. Avbryt före alla ändringar om träffen ser annorlunda ut än väntat. Återställ ändringen om omstarten eller verifieringen misslyckas. Återställ `/vendor` till skrivskyddat läge och kontrollera både `zgateway` och att den är tillgänglig i Home Assistant. En firmwareuppdatering som skriver över `/vendor` tar bort den lokala rättningen. Felet återkommer då bara om den nya firmwaren fortfarande innehåller tilldelningen. Användargemenskapens granskning av firmware 4.0.12 och 4.6.0 hittade inte tilldelningen.
+Det felaktiga skriptet kör `export LD_LIBRARY_PATH=/vendor/bin/siliconlabs_host/:${LD_LIBRARY_PATH}` var femte sekund.
 
-Det här felet skiljer sig från när en i övrigt stabil `zgateway` kör i en tät loop vid en radio som inte svarar. Panelens Zigbee-statussensor skiljer övervakarens och gatewayens CPU-användning åt och visar anslutningsunderlag och omstartshistorik. Den varnar för just den rekursiva tilldelningen utan att redigera tillverkarens skript. Efter en startfrist på 15 minuter kan appen försöka begränsa problemet om den är inställd på att köra gatewayen, känner igen dess uppbyggnad och vet om den har anslutit till Zigbee-nätet. För en oansluten gateway utlöses försöket när antingen övervakaren eller gatewayen överskrider 50 % av en kärna vid fem mätningar i rad. Mätningarna sker normalt med en minuts mellanrum. För en ansluten router ger enbart ihållande hög CPU-belastning en varning. Upprepade gatewayomstarter kan utlösa en begränsningsåtgärd även när gatewayen är ansluten. Sensorn visar om åtgärden lyckades.
+En [undersökning från användargemenskapen](https://github.com/panel-assistant/android/issues/34) bekräftade felet på en NSPanel Pro 120 med originalfirmware 3.8.0.
 
-<a id="fixes-in-order-of-impact"></a>
+Andra firmwareversioner från 1.x till 3.x kan vara drabbade, men det har inte verifierats. Användargemenskapen hittade inte felet vid granskningen av firmware 4.0.12 och 4.6.0.
 
-## Åtgärder i ordning efter effekt
+Panelens [Zigbee-statussensor](/sv/hardware/panels/sonoff/#zigbee-gateway) varnar för just den här raden.
 
-<a id="1-filter-the-built-in-renderers-entity-subscription"></a>
+:::caution
+Det länkade ärendet innehåller en tillfällig lösning från rapportören som använder rootåtkomst och ADB för att ändra tillverkarens skript. Projektet har inte gjort någon oberoende verifiering av lösningen. Använd den bara om den exakta raden förekommer en enda gång i skriptet.
+:::
 
-### 1. Filtrera den inbyggda renderarens entitetsprenumeration
+Om du reparerar skriptet:
 
-Home Assistants gränssnitt prenumererar normalt på tillståndet för varje entitet som den inloggade användaren kan se. Panelen måste ta emot och bearbeta alla tillstånd även när kontrollpanelen bara använder några få. Den inbyggda renderaren kan begränsa prenumerationen till de entiteter som inlärningen hittat för kontrollpanelen. Då filtrerar Home Assistant flödet innan det serialiseras och skickas. Panelen behåller sin vanliga autentiserade anslutning till Home Assistant. Ingen proxy eller extra server används.
+1. Verifiera först säkerhetskopian och kontrollera att den inte är tom. Avbryt innan du ändrar något om träffen ser annorlunda ut än väntat.
+2. Bevara filens ägare, filrättigheter och SELinux-metadata.
+3. Ångra ändringen om omstarten eller verifieringen misslyckas.
+4. Återställ `/vendor` till skrivskyddat läge.
+5. Kontrollera både `zgateway` och att den är tillgänglig i Home Assistant.
 
-Entitetsfiltret gäller bara den inbyggda renderaren. På paneler där filtret kan styras lokalt frågar den guidade konfigurationen om du vill aktivera det innan kontrollpanelen läses in första gången. I version 1.0.7 visas kontrollerna på engelska (**<span lang="en">Configure</span>**, **<span lang="en">Dashboard</span>**, **<span lang="en">Dashboard app</span>**, **<span lang="en">Built-in renderer (Panel Assistant)</span>**, **<span lang="en">Entity filtering</span>**, **<span lang="en">Entities</span>**, **<span lang="en">Scan dashboard now</span>**). Om panelen redan är konfigurerad och har kvar de lokala reglagen:
+En firmwareuppdatering som skriver över `/vendor` tar bort rättningen. Felet återkommer bara om den nya firmwaren fortfarande innehåller raden.
 
-1. Öppna panelens sida **Konfigurera** och leta upp avsnittet **Kontrollpanel**. Under **Instrumentpanelens app** väljer du **Inbyggd renderare (Panel Assistant)** och slår på **Entitetsfiltrering**.
-2. Öppna fliken **Entiteter** och välj **Genomsök instrumentpanelen nu**.
-3. Besök alla kontrollpanelsflikar och använd deras reglage, popupfönster och villkorsstyrda innehåll så att beroendena kan upptäckas under körning.
-4. Granska aktuella, föreslagna och uteslutna entiteter. Fäst alla som anpassade kort eller mallar behöver indirekt.
-5. Åtgärda eventuella anmärkningar från entitetsfiltret. Begränsa breda eller dynamiska kontrollpanelregler där det går. I annat fall gör du ett uttryckligt val och bekräftar varningen från panelen.
-6. Tillämpa entitetsuppsättningen, låt kontrollpanelen läsa in på nytt och jämför samma vyer med prestandakorten på fliken **Kontrollpanel**.
+<a id="remote-webview-debugging"></a>
 
-Automatisk inlärning kan inte fastställa alla beroenden som ett anpassat kort eller en dynamisk mall har. Om en entitet saknas kan ett kort bli otillgängligt eller visa inaktuella värden. Granska resultatet först på en panel som du inte är beroende av och låt filtreringen vara avstängd tills förslaget verkar tillförlitligt. Du kan alltid återgå till den ofiltrerade prenumerationen genom att stänga av **Entitetsfiltrering** och läsa in kontrollpanelen på nytt.
+## Fjärrfelsökning av WebView
 
-Om tidigare observationer eller manuella val inte längre stämmer för kontrollpanelen, välj **Rensa inlärda data** (**<span lang="en">Reset learned data</span>** i version 1.0.7) på sidan **Entiteter**. När du bekräftar rensas uppgifterna om vilka entiteter kontrollpanelen använder, vilka som har fästs eller uteslutits och vilka säkerhetskontroller du valt att ignorera. Det aktiva filtret som redan fungerar behålls och en ny genomsökning startar. Filtret finns kvar som reserv medan förslaget byggs om.
+Använd kortet **Fjärrfelsökning av WebView** bara för att granska sidans källkod. Nätverksreläet kräver rootåtkomst. Oavsett vilken typ av kontrollpanel du använder, tryck på **Stopp** på kortet när du är klar.
 
-I Panel Assistant 1.1 kan du använda **Alla paneler → Entitetsfilter** för att granska vad som hittats på kontrollpanelen och spara val på servern. Att spara ett val där ändrar inte något aktivt filter på panelen.
+Om du använder en separat app för kontrollpanelen, slå först på appens egen inställning för fjärrfelsökning av WebView och starta sedan om kontrollpanelen.
 
-<a id="2-lighten-the-dashboard-itself"></a>
+Med den inbyggda renderaren kräver reläet **ADB via nätverket**. När inställningen är på finns det risk att vem som helst i ditt nätverk kan styra panelen.
 
-### 2. Gör själva kontrollpanelen lättare
-
-- Dela upp en tät kontrollpanel i vyer med tydliga uppgifter och undvik att läsa in kort som panelen aldrig behöver.
-- Föredra inbyggda kort om ett anpassat kort ständigt animerar, bygger ett stort dokumentträd eller ofta kör JavaScript.
-- Följ hur interaktioner bearbetas, långa animationsbildrutor och renderarens omladdningar. Om en vy står för det mesta, förenkla den eller använd panelens omladdningsknapp för att tillfälligt komma vidare medan du letar efter kortet som drar resurser. Om den inbyggda omladdningsentiteten är tillgänglig i Home Assistant kan dess ID se ut som `button.<panel>_reload`.
-- Testa kamera- och diagramkort för sig. Avkodning, historikfrågor och rendering kan dominera även om entitetsfiltreringen fungerar.
-
-<a id="3-reduce-unnecessary-updates-at-the-source"></a>
-
-### 3. Minska onödiga uppdateringar vid källan
-
-Entitetsfiltrering skyddar panelen mot entiteter som den inte visar, men minskar inte arbetet för en entitet som behövs. Om kontrollpanelen visar en effektmätare, en Bluetooth-avståndssensor, en mall som ändras snabbt eller en diagnostikentitet som uppdateras ofta kan du sänka uppdateringsfrekvensen vid källan om integrationen tillåter det. Det kan även minska belastningen på Home Assistants historikinspelning och databas.
-
-Användbara reglage är bland annat ESPHomes throttle- och deltafilter, rapporteringsintervall för Zigbee, integrationens `scan_interval` och mindre täta malluppdateringar. Kontrollera att ändringen inte gör en automation eller historikvy mindre användbar innan du inför den överallt.
-
-<a id="4-match-the-remaining-dashboard-to-the-hardware"></a>
-
-### 4. Anpassa kontrollpanelen till hårdvaran
-
-Paneler med PX30 och RK3566 kan köra en väl avgränsad kontrollpanel, men prestandan för en enskild tråd är begränsad och de har vanligtvis bara 2 GB RAM. Entitetsfiltrering tar bort onödigt arbete med tillstånd, men en för stor kameraström, en komplicerad animation eller ett stort historikdiagram kräver fortfarande resurser. Utforma kontrollpanelen efter panelens logiska visningsstorlek och testa den mest krävande vyn. Låt inte den första fliken avgöra bedömningen. [Hårdvarusidorna](/sv/hardware/) jämför de paneler som stöds.
-
-<a id="checklist"></a>
-
-## Checklista
-
-- [ ] Renderaren uppfyller kontrollpanelens krav, även Android-pushnotiser från Companion om de behövs.
-- [ ] På paneler med lokala reglage är automatisk entitetsfiltrering aktiverad. Genomsökningen har körts, granskats och uttryckligen tillämpats.
-- [ ] Alla kontrollpanelens flikar, popupfönster och villkorsstyrda vägar användes under inlärningen.
-- [ ] Beroenden i anpassade kort och mallar är fästa eller hanterade på annat sätt.
-- [ ] Entitetsfiltrets kontroller har hanterats medvetet.
-- [ ] Samma vyer har jämförts före och efter filtrering med prestandakorten på fliken **Kontrollpanel**.
-- [ ] Om den ofiltrerade sidan fastnar har båda körningarna samlats in och kontrollerats med mätskriptet.
-- [ ] Tunga kort, kameraströmmar och diagram har testats för sig.
-- [ ] Nödvändiga entiteter med hög uppdateringsfrekvens har justerats vid källan där det passar.
-- [ ] På en NSPanel Pro med tillverkarens Zigbee-programvara har `guard_process.sh` kontrollerats.
-- [ ] Omladdning har provats, liksom att stänga av filtret där lokala reglage finns.
-
-<a id="reference"></a>
-
-## Referens
-
-<a id="why-a-large-home-assistant-installation-can-slow-a-panel"></a>
-
-### Varför en stor Home Assistant-installation kan göra panelen långsam
-
-Home Assistants gränssnitt använder en WebSocket-prenumeration för det aktuella tillståndet och alla senare uppdateringar för entiteterna som användaren har åtkomst till. Utan en begränsad entitetsuppsättning får renderaren mycket mer data än en avskalad väggkontrollpanel använder. JavaScripts huvudtråd måste tolka meddelandena, uppdatera gränssnittets tillståndsmodell och avgöra om något synligt ändrades.
-
-Billiga paneler är särskilt känsliga eftersom JavaScript, layout och uppritning till stor del är beroende av en enda renderartråd. Fler CPU-kärnor hjälper till med annat arbete men tar inte bort fördröjningen. Begränsat RAM gör dessutom att skräpinsamlingen stör allt mer när WebViews minnesanvändning växer.
-
-<a id="common-symptoms"></a>
-
-### Vanliga symtom
-
-| Symtom                                                                                                                     | Trolig orsak                                                                            |
-| -------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
-| Fördröjda tryck, trög navigering eller hackig rullning                                                                     | Arbete på renderarens huvudtråd från ett stort entitetsflöde, tunga kort eller båda.    |
-| En kontrollpanelsvy fungerar mycket sämre än övriga                                                                        | Tunga kort, kameraavkodning, historikdata eller ett stort dokumentträd i den vyn.       |
-| Hela vyn blir tom medan gränssnittet runtom finns kvar                                                                     | Minnesbrist i WebView eller renderarfel.                                                |
-| Kontrollpanelen försämras gradvis under flera dagar                                                                        | Växande minnesanvändning, fragmentering eller ett kort som samlar på sig arbete.        |
-| Entiteter slutar uppdateras och kommer sedan i en skur                                                                     | Avbrott eller återanslutning i WebSocket, eller en renderare som inte hinner med.       |
-| Liknande paneler beter sig olika                                                                                           | Skillnader i innehåll, entitetsprenumeration, WebView-version, drifttid eller värme.    |
-| En NSPanel Pro med originalfirmware börjar hacka cirka tio timmar efter start och `guard_process.sh` använder en hel kärna | Den rekursiva tilldelningen i leverantörens Zigbee-övervakning, som leder till `E2BIG`. |
-
-Skräpinsamlingen pausar JavaScript då och då för att frigöra oanvänt minne. Nära minnesgränsen blir pauserna längre och tätare. Då kan det bli för lite tid kvar för rendering även om själva Android-processen inte har kraschat.
+1. Slå på **ADB via nätverket** på panelens sida **Konfigurera**. Det är en avancerad inställning under **System**.
+2. Starta om panelen.
+3. Stäng av **ADB via nätverket** igen när du är klar.

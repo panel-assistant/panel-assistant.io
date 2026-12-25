@@ -1,28 +1,32 @@
 ---
 title: Synthèse vocale
-description: Diffusion des voix de synthèse vocale de Home Assistant et des annonces d’Assist par le haut-parleur d’un panneau.
-sourceCommit: 8fecd1a461bf69f6e831d11b1f9f01993c603b1f
+description: Diffusez les messages de Home Assistant par le haut-parleur d’un panneau.
+verifiedAppVersion: 1.0.8
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-Toute voix de synthèse vocale de Home Assistant, comme Piper ou Home Assistant Cloud, peut parler via le lecteur multimédia du panneau. Vous n’avez besoin ni d’un microphone ni de l’activation de l’assistant vocal pour utiliser le haut-parleur.
-
-## Diffuser une annonce lorsque l’assistant vocal est activé
-
-Si le panneau dispose d’un microphone et que son [assistant vocal](/fr/manage/voice-assistant/) est activé, `assist_satellite.announce` énonce un message directement sur le panneau, éventuellement précédé d’un bref carillon.
+<a id="use-a-text-to-speech-voice"></a>
 
 ## Utiliser une voix de synthèse vocale
 
-Choisissez un moteur de synthèse vocale configuré et l’entité `media_player` du panneau. Par exemple :
+Toute voix de synthèse vocale de Home Assistant, comme Piper, peut parler via le haut-parleur du panneau. Vous n’avez besoin ni d’un microphone ni de l’assistant vocal. La transmission audio entre Home Assistant et le panneau doit toutefois fonctionner.
 
-```yaml
-action: tts.speak
-target:
-  entity_id: tts.piper
-data:
-  media_player_entity_id: media_player.living_room_panel
-  message: 'The washing machine has finished'
-```
+1. Si nécessaire, [réglez le volume](/fr/reference/api/#automating-a-panel-from-home-assistant) du lecteur multimédia du panneau.
+2. Ajoutez cette action à votre automatisation. Remplacez `tts.piper` par l’identifiant d’entité de votre voix et `media_player.living_room_panel` par celui du lecteur multimédia de votre panneau :
 
-Remplacez les deux identifiants d’entité par ceux de votre Home Assistant. Le moteur synthétise la phrase et Panel Assistant envoie la lecture au panneau via sa connexion native existante. Home Assistant et le panneau ont toujours besoin d’un chemin fonctionnel pour l’audio.
+   ```yaml
+   action: tts.speak
+   target:
+     entity_id: tts.piper
+   data:
+     media_player_entity_id: media_player.living_room_panel
+     message: 'The washing machine has finished'
+   ```
 
-Réglez au préalable le volume du lecteur multimédia du panneau si nécessaire. Pour diffuser la voix dans plusieurs pièces, fournissez une liste d’entités de lecteurs multimédias de panneaux dans `media_player_entity_id`.
+Pour diffuser le message dans plusieurs pièces, indiquez dans `media_player_entity_id` la liste des lecteurs multimédias des panneaux.
+
+<a id="announce-with-the-voice-assistant"></a>
+
+## Diffuser une annonce avec l’assistant vocal
+
+Si l’[assistant vocal](/fr/manage/voice-assistant/) est activé, `assist_satellite.announce` peut aussi énoncer un message, éventuellement précédé d’un carillon. Le panneau doit disposer d’un microphone.

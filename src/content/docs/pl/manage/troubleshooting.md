@@ -1,70 +1,139 @@
 ---
 title: Rozwiązywanie problemów
-description: Typowe problemy z panelem ściennym i miejsca, od których warto zacząć.
-sourceCommit: 03a4ef94d2f13624feee19f2a8df41935d3bc2ac
+description: Typowe problemy z panelem ściennym i co warto sprawdzić najpierw.
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-Zacznij od urządzenia panelu w Home Assistant, które ma czujnik stanu i możliwość pobrania diagnostyki, oraz od strony stanu samego panelu: użyj **Odwiedź** na stronie jego urządzenia w Home Assistant. Raport `/diag` odpowiada na większość poniższych pytań bez zgadywania.
+Jeśli żadna z poniższych sekcji nie opisuje twojego problemu, otwórz raport samego panelu:
 
-Gdy potrzebujesz obserwować bieżące działanie panelu, karta **Logi** na tej stronie przesyła na żywo dziennik aplikacji panelu, z ukrytymi tokenami i hasłami. Aby w Panel Assistant 1.1 zobaczyć wpisy ze wszystkich połączonych paneli na jednej liście, otwórz **Wszystkie panele** na pasku bocznym Panel Assistant i wybierz kartę **Dzienniki**. Wpisy można filtrować według panelu, źródła (Aplikacja, System lub Konsola przeglądarki) i minimalnego poziomu. Gdy w **Ustawieniach** na tej samej stronie jako miejsce docelowe wybrano „Wyłączone”, karta pokazuje nowe wpisy na żywo tylko wtedy, gdy jest otwarta. Karta przechowuje wpisy tylko w pamięci, więc ponowne uruchomienie Home Assistant je usuwa. Wybrane miejsce docelowe może zachować własną kopię.
+1. W Home Assistant otwórz **Ustawienia → Urządzenia i usługi → Panel Assistant**. Otwórz stronę urządzenia panelu i sprawdź jego czujnik stanu.
+2. Wybierz **Odwiedź**.
+3. Na karcie **Możliwości** otwórz **Zrzut danych diagnostycznych** (`/diag`).
 
-![Karta Logi interfejsu internetowego panelu przesyłająca dziennik aplikacji na żywo, z polem filtrowania i przyciskami Śledź oraz Wstrzymaj](/screenshots/ui-logs-dark.png)
+Jeśli Home Assistant nie może połączyć się z panelem, sprawdź zasilanie panelu i połączenie z siecią. Następnie otwórz `http://<panel-address>:8888/diag` w przeglądarce.
 
-## Pulpit jest pusty, częściowo narysowany lub pełen błędów skryptów
+<a id="the-dashboard-is-blank-half-drawn-or-full-of-script-errors"></a>
 
-Najpierw sprawdź systemowy WebView. To zdecydowanie najczęstszy problem przy pierwszym uruchomieniu, a stary WebView daje dokładnie te objawy, wyglądające jak usterka aplikacji panelu. [Aktualizacja systemowego WebView](/pl/hardware/guides/update-the-webview/) opisuje dostępne metody aktualizacji dla poszczególnych paneli.
+## Pulpit jest pusty, wyświetla się częściowo lub jest pełen błędów skryptów
 
-Jeśli WebView jest aktualny, sekcja [uruchamiania i odzyskiwania](/pl/manage/built-in-renderer/#uruchamianie-i-odzyskiwanie) opisuje, co panel robi, gdy pulpit się nie ładuje, i jak ustalić przyczynę.
+1. Sprawdź systemowy WebView, który wyświetla pulpit. Jego przestarzała wersja to najczęstsza przyczyna problemu. Poradnik [Aktualizacja systemowego WebView](/pl/hardware/guides/update-the-webview/) opisuje sposób aktualizacji na twoim panelu.
+2. Na stronie urządzenia panelu naciśnij **Załaduj ponownie pulpit**.
 
-<a id="https-and-lets-encrypt-certificate-errors"></a>
+Jeśli WebView jest aktualny, zobacz sekcję [Uruchamianie i odzyskiwanie](/pl/manage/built-in-renderer/#startup-and-recovery).
 
-## HTTPS i błędy certyfikatów Let's Encrypt
-
-Jeśli Home Assistant wczytuje się przez HTTPS w przeglądarce na komputerze, ale panel ścienny zgłasza błąd niezaufanego certyfikatu, sprawdź, jaki łańcuch certyfikatów Let's Encrypt udostępnia serwer odwrotnego proxy, i porównaj jego certyfikat główny z poniższymi. W Panel Assistant 1.1 wiersz `[tls-trust]` w raporcie `/diag` panelu pokazuje, którym z nich panel ufa.
-
-- **ISRG Root X1 (`6187b673.0`):** obecny w systemowym magazynie zaufanych CA Androida we wszystkich zarchiwizowanych pełnych obrazach ROM paneli ściennych. Standardowe łańcuchy Let's Encrypt RSA i domyślne certyfikaty ECDSA z łańcuchem do X1 są domyślnie akceptowane na tych panelach.
-- **ISRG Root X2 (`8794b4e3.0`):** wśród zarchiwizowanych pełnych obrazów ROM paneli ściennych obecny w systemowym magazynie zaufania tylko na panelach z Androidem 14 (takich jak Sunworld P76S01 i ZHICAI SMT1019) oraz w firmware Shelly Wall Display 2.8.5 i nowszym. Nie ma go w pozostałych zarchiwizowanych obrazach paneli z Androidem 8.1, 9, 10 i 11.
-
-Jeśli panel bez `ISRG Root X2` odrzuca połączenie TLS z odwrotnym proxy używającym Let's Encrypt, choć przeglądarka na komputerze je akceptuje, sprawdź, czy proxy udostępnia łańcuch ECDSA prowadzący wyłącznie do `ISRG Root X2` bez podpisu krzyżowego `ISRG Root X1`. Skonfiguruj odwrotne proxy lub klienta ACME, aby udostępniał domyślny certyfikat z łańcuchem prowadzącym do `ISRG Root X1`. Dzięki temu każdy panel będzie mógł zweryfikować łańcuch bez osłabiania weryfikacji TLS.
+<a id="the-dashboard-is-slow"></a>
 
 ## Pulpit działa wolno
 
-Częściowo odpowiada za to panel, a częściowo pulpit. [Wydajność](/pl/manage/performance/) opisuje pomiary dostępne na stronie stanu panelu i działania, które zwykle pomagają, a [dokumentacja sprzętu](/pl/hardware/) szereguje obsługiwane panele, aby można było ocenić, czy nie wymagasz zbyt wiele od sprzętu.
+Na stronie [Wydajność](/pl/manage/performance/) znajdziesz informacje o tym, co mierzyć i co zwykle pomaga.
 
-## Instalator nie może dotrzeć do panelu
+<a id="the-installer-cannot-reach-the-panel"></a>
 
-Przez sieć: potwierdź adres panelu i to, że debugowanie sieciowe (sieciowe ADB na porcie TCP 5555) nadal jest włączone w Ustawieniach samego panelu, ponieważ niektóre panele wyłączają je po ponownym uruchomieniu. Jeśli panel wyświetla monit autoryzacji, zaakceptuj go na ekranie panelu. Przez USB: upewnij się, że używasz przeglądarki opartej na Chromium, kabel prowadzi do komputera uruchamiającego przeglądarkę, a debugowanie USB jest włączone. Dostęp do opcji programisty i włączanie debugowania różnią się między modelami; opisują je [Przygotowanie panelu](/pl/install/prepare-a-panel/) i [strony sprzętu](/pl/hardware/). Jeśli panel po prostu nie przyjmuje połączenia sieciowego, zamiast tego [zainstaluj przez USB](/pl/install/install-over-usb/): panel nie potrzebuje sieciowego ADB, a przeglądarka pozostaje połączona z Home Assistant w celu pobrania zweryfikowanego wydania.
+## Instalator nie może połączyć się z panelem
 
-## Instalacja sieciowa zatrzymała się w trakcie
+Przez sieć:
 
-Gdy Home Assistant zatrzyma instalację sieciową, komunikat podaje, jak daleko dotarła. Znajdź poniżej zdanie odpowiadające twojemu. W każdym przypadku nie odinstalowuj Panel Assistant, nie czyść jego danych ani nie resetuj panelu: stan panelu wskazuje, gdzie zatrzymała się instalacja.
+1. Sprawdź adres panelu na liście urządzeń w routerze.
+2. W Ustawieniach panelu sprawdź, czy debugowanie sieciowe (sieciowe ADB na porcie TCP 5555) jest nadal włączone. Niektóre panele wyłączają je po ponownym uruchomieniu.
+3. Jeśli panel poprosi o autoryzację połączenia, zaakceptuj ją.
 
-Tam, gdzie poniższe kroki każą ponownie dodać integrację, jeśli panel jest już dodany, a komunikat pojawił się podczas zezwalania na aktualizacje w **Konfiguruj** lub naprawie, ponów próbę tam i nie dodawaj ponownie integracji.
+Przez USB:
+
+1. Użyj Chrome, Edge lub innej przeglądarki opartej na Chromium na komputerze, do którego podłączony jest kabel.
+2. Sprawdź, czy debugowanie USB jest włączone, a następnie wypróbuj inny kabel.
+
+[Przygotowanie panelu](/pl/install/prepare-a-panel/) i [strony poświęcone sprzętowi](/pl/hardware/) opisują, jak włączyć debugowanie. Jeśli panel nie przyjmuje połączenia sieciowego, [zainstaluj przez USB](/pl/install/install-over-usb/).
+
+<a id="a-network-install-stopped-partway"></a>
+
+## Instalacja przez sieć została przerwana
+
+Nie odinstalowuj Panel Assistant, nie czyść jego danych ani nie resetuj panelu.
+
+Znajdź poniżej swój komunikat i wykonaj opisane kroki.
+
+Czy panel jest już dodany, a komunikat pojawił się podczas zezwalania na aktualizacje w opcji **Konfiguruj** lub w ramach naprawy? Jeśli tak, ponów próbę w tym samym miejscu. Nie dodawaj integracji ponownie, nawet jeśli któryś z kroków to zaleca.
+
+<a id="no-apk-was-installed"></a>
 
 ### Nie zainstalowano APK
 
-Jeśli komunikat mówi, że nie zainstalowano APK lub nie zmieniono panelu, instalacja zatrzymała się przed wprowadzeniem zmian. Sprawdź, czy panel jest włączony i dostępny w sieci pod tym samym adresem, a następnie ponownie dodaj integrację Panel Assistant i wpisz ten sam adres. Home Assistant ponownie sprawdza panel przed wprowadzeniem zmian. Jeśli instalacja zatrzyma się w tym samym miejscu drugi raz, obejrzyj panel i wykonaj następną sekcję, jeśli Panel Assistant jest na nim obecny.
+Komunikat informuje, że niczego nie zainstalowano, nie zainstalowano aplikacji lub APK (jej pliku instalacyjnego) albo nie wprowadzono żadnych zmian na panelu.
+
+1. Sprawdź, czy panel jest włączony i dostępny w twojej sieci pod tym samym adresem.
+2. Ponownie dodaj integrację Panel Assistant i wpisz ten adres.
+3. Jeśli instalacja ponownie zatrzyma się w tym samym miejscu, a Panel Assistant jest na panelu, wykonaj kroki z następnej sekcji. Jeśli nie ma go na panelu, [poproś o pomoc](#the-install-may-have-changed-the-panel).
+
+<a id="installed-but-not-started-or-checked"></a>
 
 ### Zainstalowano, ale nie uruchomiono lub nie sprawdzono
 
-Jeśli komunikat mówi, że APK jest zainstalowane, ale Panel Assistant nie uruchomił się lub nie przeszedł kontroli, aplikacja jest na panelu i brakuje tylko ostatniego kroku. Otwórz Panel Assistant z listy aplikacji panelu i poczekaj na ekran konfiguracji. Następnie ponownie dodaj integrację Panel Assistant z tym samym adresem: gdy aplikacja odpowie, Home Assistant zaproponuje jej połączenie („Panel Assistant jest zainstalowany, ale niepołączony”) i niczego nie zainstaluje. Jeśli Home Assistant informuje, że zainstalowana aplikacja nie jest wybranym wydaniem, wybierz zainstalowaną wersję, którą Ustawienia Androida na panelu pokazują w Aplikacje › Panel Assistant. Jeśli Panel Assistant się nie otwiera lub jego ekran konfiguracji nigdy się nie pojawia, nie ponawiaj automatycznej instalacji: poproś o pomoc zgodnie z następną sekcją.
+Komunikat informuje, że Panel Assistant jest zainstalowany, ale Home Assistant nie mógł go uruchomić, połączyć się z nim lub dokończyć sprawdzania.
 
-### Instalacja mogła zmienić panel
+1. Otwórz Panel Assistant z listy aplikacji panelu i poczekaj na ekran konfiguracji lub pulpit. Jeśli nie pojawi się żaden z nich, nie ponawiaj automatycznej instalacji: [poproś o pomoc](#the-install-may-have-changed-the-panel).
+2. Ponownie dodaj integrację Panel Assistant z tym samym adresem. Gdy aplikacja odpowie, Home Assistant niczego nie zainstaluje.
+3. Jeśli zobaczysz komunikat „Dokończ konfigurację tego panelu”, wybierz **Otwórz kreator konfiguracji** i przejdź przez wszystkie kroki.
+4. Jeśli zobaczysz komunikat „Panel Assistant jest zainstalowany, ale niepołączony”, wybierz **Połącz z Home Assistant**.
 
-Jeśli komunikat mówi, że instalator „zatrzymał się z nierozpoznanym wynikiem”, że instalacja mogła zmienić panel, Home Assistant nie mógł zweryfikować wyniku lub nie może dowieść, że kontynuacja jest bezpieczna, nie zdołał ustalić, jak daleko dotarł panel, więc zatrzymuje się zamiast zgadywać. Nie ponawiaj jeszcze automatycznej instalacji. Najpierw obejrzyj panel: jeśli widoczny jest ekran konfiguracji Panel Assistant lub pulpit albo aplikacja otwiera się z listy aplikacji panelu, wykonaj powyższą sekcję, aby ją połączyć. Jeśli Panel Assistant nie ma na panelu, zapytaj w [zgłoszeniach integracji](https://github.com/panel-assistant/ha-integration/issues) i dołącz model panelu, wybraną wersję, pełny komunikat oraz wiersze dziennika Home Assistant z instalacji (wyszukaj w dzienniku `panel_assistant`).
+Home Assistant może poinformować, że na panelu jest już inna kompilacja. Jeśli tak, otwórz aplikację na panelu, zamknij okno dialogowe i ponownie dodaj panel.
 
-## Sprzętu panelu brakuje w Home Assistant
+<a id="the-install-may-have-changed-the-panel"></a>
 
-Jeśli część encji się pojawia, a inne nie, zwykle odpowiada za to profil sprzętowy modelu, a nie problem połączenia. [Strony sprzętu](/pl/hardware/) opisują, co udostępnia każdy panel.
+### Instalacja mogła wprowadzić zmiany na panelu
 
-## Panel ma czarny ekran lub zawieszoną aplikację
+Komunikat informuje, że instalacja mogła wprowadzić zmiany na panelu, nie zakończyła się lub nie udało się jej potwierdzić albo zweryfikować. Może też informować, że instalator „zatrzymał się z nierozpoznanym wynikiem” lub że Home Assistant nie może potwierdzić, że kontynuowanie jest bezpieczne.
 
-Większość paneli ściennych nie ma fizycznych przycisków głośności ani zasilania, więc typowe instrukcje odzyskiwania Androida się nie sprawdzą. Poradnik [Odzyskiwanie dostępu do zawieszonego panelu](/pl/hardware/guides/rescue-a-stuck-panel/) zaczyna się od zasad bezpieczeństwa elektrycznego i metod bez kasowania danych, a potem opisuje metody odzyskiwania udostępniane przez producentów poszczególnych paneli.
+Nie ponawiaj jeszcze automatycznej instalacji. W ramach naprawy wybierz **Spróbuj ponownie** dopiero po sprawdzeniu panelu i **Raportu dla pomocy technicznej**. Spójrz na panel:
+
+- **Panel Assistant jest widoczny na ekranie lub otwiera się z listy aplikacji:** aby go połączyć, wykonaj kroki z [poprzedniej sekcji](#installed-but-not-started-or-checked).
+- **Na panelu nie ma Panel Assistant:** poproś o pomoc w [zgłoszeniach integracji](https://github.com/panel-assistant/ha-integration/issues). Podaj model panelu, wybraną wersję, pełny komunikat oraz wiersze dziennika Home Assistant zawierające `panel_assistant`.
+
+<a id="the-panels-hardware-is-missing-from-home-assistant"></a>
+
+## W Home Assistant brakuje sprzętu panelu
+
+[Strony poświęcone sprzętowi](/pl/hardware/) opisują, co udostępnia każdy panel.
+
+<a id="the-panel-is-stuck-on-a-black-screen-or-frozen-app"></a>
+
+## Panel utknął na czarnym ekranie lub aplikacja się zawiesiła
+
+Postępuj zgodnie z poradnikiem [Odzyskiwanie dostępu do zawieszonego panelu](/pl/hardware/guides/rescue-a-stuck-panel/). Najpierw przeczytaj zawarte w nim zasady bezpieczeństwa elektrycznego. Jeśli nie uda się przywrócić panelu do działania, zobacz [Wymiana uszkodzonego panelu](/pl/manage/replace-a-panel/).
+
+<a id="https-and-lets-encrypt-certificate-errors"></a>
+
+## Błędy certyfikatów HTTPS i Let's Encrypt
+
+Ta sekcja dotyczy sytuacji, gdy tylko panel zgłasza błąd niezaufanego certyfikatu. Sprawdź, czy odwrotne proxy udostępnia łańcuch oparty wyłącznie na ECDSA, prowadzący do `ISRG Root X2` bez podpisu krzyżowego `ISRG Root X1`. Jeśli tak, skonfiguruj proxy lub klienta ACME, aby udostępniał domyślny certyfikat z łańcuchem prowadzącym do `ISRG Root X1`.
+
+W zarchiwizowanych pełnych obrazach ROM paneli ściennych występują następujące certyfikaty główne:
+
+- **ISRG Root X1 (`6187b673.0`):** obecny we wszystkich obrazach.
+- **ISRG Root X2 (`8794b4e3.0`):** obecny na panelach z Androidem 14, takich jak Sunworld P76S01 i ZHICAI SMT1019. Obecny również w oprogramowaniu układowym Shelly Wall Display w wersji 2.8.5 i nowszych. Nie ma go w pozostałych zarchiwizowanych obrazach paneli z Androidem 8.1, 9, 10 i 11.
+
+W Panel Assistant 1.1 wiersz `[tls-trust]` w raporcie `/diag` panelu pokazuje, którym z tych certyfikatów panel ufa.
+
+<a id="the-panels-clock-or-timezone-is-wrong"></a>
 
 ## Zegar lub strefa czasowa panelu są nieprawidłowe
 
-W Panel Assistant 1.1 z aplikacją panelu 1.1 opcja **Używaj czasu i strefy czasowej Home Assistant** jest domyślnie włączona. Co pięć minut panel sprawdza czas Home Assistant przez istniejące połączenie i aktualizuje czas oraz strefę czasową, o ile na to pozwala. Gdy różnica czasu jest duża lub panel nie może skorygować strefy czasowej, pojawia się ostrzeżenie. Ustawienia automatycznego czasu w Androidzie i wybrany serwer NTP zostają zachowane. Wyłącz tę opcję, aby za czas odpowiadał Android. Jeśli różnica czasu uniemożliwia bezpieczne połączenie, może być konieczne ręczne ustawienie zegara.
+W Panel Assistant 1.1 z aplikacją panelu w wersji 1.1 sprawdź, czy opcja **Używaj czasu i strefy czasowej Home Assistant** jest włączona. Co pięć minut panel sprawdza czas w Home Assistant.
+
+Jeśli różnica czasu uniemożliwia bezpieczne połączenie, może być konieczne ręczne ustawienie zegara.
+
+<a id="see-the-panels-live-log"></a>
+
+## Podgląd dziennika panelu na żywo
+
+- **Panel Assistant 1.1:** otwórz **Wszystkie panele** na pasku bocznym Panel Assistant i wybierz **Dzienniki**.
+- **Panel Assistant 1.0:** użyj karty **Dzienniki** na stronie samego panelu.
+
+W wersji 1.1 pozostaw kartę otwartą. Jeśli nie ustawisz miejsca docelowego dziennika, karta pokazuje wpisy tylko wtedy, gdy jest otwarta. Ponowne uruchomienie Home Assistant usuwa wpisy z karty.
+
+<a id="something-else"></a>
 
 ## Coś innego
 
-Jeśli odpowiedzi nie ma na tej stronie ani w podlinkowanej dokumentacji technicznej, zapytaj w [zgłoszeniach integracji](https://github.com/panel-assistant/ha-integration/issues) lub, w sprawach samej aplikacji panelu, w [zgłoszeniach ha-paneld](https://github.com/panel-assistant/android/issues). Podaj model panelu, wersję ze strony urządzenia panelu i pobraną diagnostykę, ponieważ każda odpowiedź zacznie się od tych trzech rzeczy. Diagnostyka ma już ukryte dane wrażliwe, ale przed publicznym opublikowaniem przeczytaj ją i usuń pozostałe informacje identyfikujące panel, sieć lub konfigurację Home Assistant.
+Zapytaj w [zgłoszeniach integracji](https://github.com/panel-assistant/ha-integration/issues) lub, w sprawach samej aplikacji panelu, w [zgłoszeniach ha-paneld](https://github.com/panel-assistant/android/issues). Podaj model panelu oraz wersję widoczną na stronie urządzenia i dołącz pobrany z tej strony plik diagnostyczny.
+
+Przed opublikowaniem przeczytaj dane diagnostyczne. Usuń wszystko, co pozwala zidentyfikować twój panel, sieć lub konfigurację Home Assistant.

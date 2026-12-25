@@ -1,34 +1,28 @@
 ---
-title: Dimensionarea afișajului
+title: Dimensiuni de afișare
 description: Potrivește dimensiunea tabloului de bord Home Assistant de pe panou cu cea din browserul de pe computer, reglând densitatea și dimensiunea textului.
-sourceCommit: e0363f58e1f5d1e1ef290e2bc3b240e3a89b015c
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-Un tablou de bord Home Assistant proiectat într-un browser pe computer se afișează adesea la altă scară pe un panou de perete cu Android. Cardurile pot fi prea mari, cu margini tăiate, sau prea mici. Pe telefon, aspectul este de obicei apropiat de cel de pe computer. Pe panouri apar mai des diferențe, deoarece densitatea și scara textului stabilite de producător nu se potrivesc mereu cu ecranul fizic. În aplicația panoului, deschide **Instalare**, apoi **Dimensiuni de afișare**, unde poți regla **Densitate logică (dpi)** și **Dimensiunea textului**. De obicei trebuie să le reglezi pe amândouă.
+Dacă pe panou cardurile sunt prea mari, au marginile tăiate sau sunt prea mici, modifică densitatea și dimensiunea textului.
 
-<a id="using-it"></a>
+1. Deschide același tablou de bord într-un browser pe computer.
+2. În Home Assistant, alege panoul din bara laterală Panel Assistant. Deschide **Instalare**, apoi **Dimensiuni de afișare**.
+3. Modifică valoarea pentru **Densitate logică (dpi)** până când aspectul corespunde celui de pe computer. O densitate mai mare mărește toate elementele, iar una mai mică le micșorează.
+4. Reglează **Dimensiunea textului** până când textul are aceeași dimensiune ca pe computer. Această comandă modifică textul din tabloul de bord, iar densitatea modifică întregul aspect.
 
-## Cum folosești comenzile
+Modificările se aplică imediat și se păstrează după repornire. **Resetare** readuce densitatea la valoarea de bază din fabrică a sistemului Android și dimensiunea textului la 1.0.
 
-Cardul **Dimensiuni de afișare** din fila **Instalare** îți permite să setezi și să aplici imediat o densitate logică și o dimensiune a textului personalizate sau să revii la densitatea de bază Android din fabrică. Ambele valori se păstrează după repornire, deoarece sunt setări de sistem Android.
+<a id="if-display-sizing-is-locked"></a>
 
-:::note
-Ai nevoie de o metodă aprobată de acces privilegiat, de obicei comanda `su` a producătorului sau [utilitarul de acces root](https://github.com/panel-assistant/android/blob/main/helper/README.md). Un panou compatibil fără root poate aplica aceste modificări dacă accesul extins opțional a fost deja aprobat pe panou. Dacă nicio metodă compatibilă nu este disponibilă, cardul rămâne vizibil, dar blocat.
-:::
+## Dacă opțiunea Dimensiuni de afișare este blocată
 
-Pentru reglaj, deschide același tablou de bord într-un browser pe computer, ca reper. Redu densitatea până când aspectul se potrivește și încap mai multe carduri, apoi ajustează dimensiunea textului. Valorile potrivite depind de model și de locul în care este montat panoul, inclusiv de rezoluție, de distanța de la care este privit și de aspectul tabloului de bord.
+Aplicația nu poate modifica momentan aceste setări pe acest panou. Dacă panoul folosește [motorul de redare integrat](/ro/manage/built-in-renderer/), modifică în schimb **Zoom (%)** în fila **Configurare**.
 
-Unele modele compatibile au o valoare recomandată pentru densitate, iar majoritatea acestora au și o dimensiune recomandată pentru text. Dacă un panou fără o metodă de acces privilegiat raportează valori recomandate în timpul configurării prin ADB, Panel Assistant încearcă să le aplice prin ADB. Salvează valorile anterioare înainte de a le modifica și încearcă să le restaureze când elimini aplicația. Dacă restaurarea eșuează, eroarea este înregistrată în jurnal, iar eliminarea se poate totuși încheia.
+În mod normal, dimensionarea afișajului necesită acces root oferit de producător (`su`) sau [utilitarul de acces root](https://github.com/panel-assistant/android/blob/main/helper/README.md). Chiar și fără niciuna dintre aceste metode, funcția poate fi disponibilă dacă firmware-ul panoului o permite.
 
-<a id="the-two-controls"></a>
+<a id="recommended-values"></a>
 
-## Cele două comenzi
+## Valori recomandate
 
-| Comandă                    | Ce modifică                                                                                                                                                                                                                                       | Mecanism                             |
-| -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------ |
-| **Densitate logică (dpi)** | Întregul aspect. Suprafața de afișare efectivă în dp se calculează ca `physical px ÷ (density / 160)`. La densitate mai mică încap mai multe elemente, ca în fereastra mai largă de pe computer. La densitate mai mare, elementele apar mai mari. | `wm density <n>`                     |
-| **Dimensiunea textului**   | Textul din tabloul de bord. Scara textului din setările de sistem Android devine `textZoom` în WebView (`textZoom = scale × 100`).                                                                                                                | `settings put system font_scale <f>` |
-
-Comanda Android `wm density` afișează valoarea de bază din fabrică drept `Physical density`. În acest context, este densitatea pe care Android o folosește pentru aspect după ce elimini valoarea personalizată. Nu reprezintă o măsurare a pixelilor pe inch ai ecranului. Aplicația panoului o afișează ca **valoare din fabrică** și afișează densitatea fizică în PPI numai pentru profiluri hardware ale căror dimensiuni de ecran au fost verificate independent.
-
-Schimbarea densității redimensionează aspectul, dar textul poate rămâne la altă dimensiune față de cea de pe computer. Poți corecta textul din setarea pentru dimensiunea lui. Reglând ambele valori, poți obține pe panou aspectul din browserul în care ai proiectat tabloul de bord.
+Unele modele compatibile au o valoare recomandată pentru densitate, iar majoritatea acestora au și o dimensiune recomandată pentru text. Dacă un panou care nu are nici `su`, nici utilitarul de acces root raportează aceste valori, Panel Assistant încearcă să le aplice în timpul configurării prin ADB. Încearcă să restaureze valorile anterioare când [elimină aplicația](/ro/manage/removal-risks/).

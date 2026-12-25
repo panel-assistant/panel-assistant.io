@@ -1,31 +1,60 @@
 ---
 title: Konto panelu i bezpieczeństwo sieci
 description: Wybierz konto Home Assistant używane przez panel i zaplanuj jego dostęp do sieci.
-sourceCommit: 1969c9acf0faa42c05410c5b96af34f9e6b10eb4
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-## Którego konta Home Assistant używa panel?
+Aby panel miał dostęp do pulpitów bez dostępu do ustawień Home Assistant, zaloguj się na nim jako użytkownik bez uprawnień administratora. W razie potrzeby [najpierw utwórz tego użytkownika](https://www.home-assistant.io/docs/configuration/user-configuration/). Ukrycie elementu paska bocznego nie ogranicza dostępu do niego.
 
-Gdy dodajesz nowy panel przez Panel Assistant, logowanie w przeglądarce zwykle rozpoczyna się od konta Home Assistant, na którym jesteś już zalogowany na komputerze. To konto może wczytywać pulpity i komunikować się z Home Assistant w granicach swoich uprawnień.
+<a id="change-the-panels-sign-in"></a>
 
-Podczas nowej instalacji przez sieć, z Panel Assistant 1.1 i zgodną aplikacją panelu, panel może przełączyć się na wspólne konto Panel Assistant działające tylko lokalnie, jeśli konfigurujesz go jako administrator Home Assistant, a panel łączy się z Home Assistant przez HTTPS z zaufanym certyfikatem. Panel Assistant tworzy w razie potrzeby tego użytkownika bez uprawnień administratora. Panele instalowane przez USB oraz panele korzystające z HTTP zachowują dane logowania użyte przy konfiguracji. Istniejące panele korzystają z bieżącego logowania, dopóki go nie zmienisz. Możesz użyć osobnego, istniejącego użytkownika bez uprawnień administratora, jeśli chcesz mieć dostęp do pulpitów bez dostępu do ustawień Home Assistant.
+## Zmiana logowania panelu
 
-Home Assistant zapisuje też domyślny pulpit i motyw dla każdego użytkownika. Użytkownik panelu może mieć własny pulpit i wygląd na panelu ściennym, bez zmieniania ustawień na telefonie lub komputerze. Wbudowany renderer używa domyślnego pulpitu, gdy **Pulpit główny** jest ustawiony na **Auto**. Pulpit wybrany w ustawieniach panelu ma pierwszeństwo. Ustawienie **Motyw pulpitu** pozwala wybrać dla tego panelu opcję **Zgodnie z Home Assistant**, **Jasny** lub **Ciemny**, bez zmieniania trybu jasnego lub ciemnego zapisanego w profilu Home Assistant. Motyw Home Assistant o określonej nazwie, który ma tylko jeden tryb, nadal go używa.
+1. W Home Assistant otwórz **Panel Assistant**, wybierz panel, a następnie otwórz jego kartę **Konfiguracja**.
+2. W sekcji **Logowanie przez przeglądarkę** wybierz **Połącz się ponownie** i **Skopiuj link**.
+3. Otwórz link w prywatnym oknie przeglądarki.
+4. Zaloguj się na istniejące konto użytkownika Home Assistant, z którego ma korzystać panel. Pozwól przeglądarce wrócić do panelu.
+5. Jeśli w sekcji **Ustawienia → System → Naprawy** pojawi się komunikat **Potwierdź użytkownika Home Assistant dla panelu &lt;panel&gt;**, wybierz **Sprawdź i potwierdź**. Zatwierdź tylko wtedy, gdy widnieje tam wybrany przez Ciebie użytkownik.
 
-W **Home Assistant → Profil użytkownika → Ogólne** możesz nadać użytkownikowi panelu własne elementy paska bocznego i ich kolejność, język, strefę czasową oraz formaty liczb, daty i czasu. Preferencje paska bocznego mają znaczenie, gdy jest on widoczny; wbudowany renderer przy pierwszym uruchomieniu ukrywa zadokowany pasek boczny. Ukrycie elementu paska bocznego nie ogranicza dostępu do niego. Te ustawienia konta opisuje [przewodnik po profilu użytkownika Home Assistant](https://www.home-assistant.io/docs/configuration/user-configuration/).
+Jeśli przeglądarka nie może połączyć się z panelem, połącz się z siecią panelu. Możesz też otworzyć kartę **Konfiguracja** bezpośrednio na panelu i tam się zalogować.
 
-### Zmiana logowania panelu
+<a id="which-account-a-new-panel-uses"></a>
 
-W Home Assistant otwórz **Panel Assistant**, wybierz panel, a następnie otwórz jego kartę **Konfiguracja**. W sekcji **Logowanie przez przeglądarkę** wybierz **Połącz się ponownie** i **Skopiuj link**. Otwórz ten link w prywatnym oknie przeglądarki, zaloguj się do Home Assistant jako istniejący użytkownik, którego ma używać panel, i pozwól przeglądarce wrócić do panelu. Prywatne okno pomaga, gdy zwykła przeglądarka jest już zalogowana jako administrator. Możesz też otworzyć **Konfiguracja** bezpośrednio na panelu i tam rozpocząć logowanie w przeglądarce. Jeśli Home Assistant zgłosi następnie niezgodność użytkownika panelu w **Ustawienia → Naprawy**, potwierdź, że wskazany nowy użytkownik jest tym, którego wybrano.
+## Z którego konta korzysta nowy panel
 
-Aby ukończyć logowanie, przeglądarka musi mieć dostęp zarówno do Home Assistant, jak i do lokalnego adresu panelu. Panel także musi mieć dostęp do Home Assistant. Jeśli otwarto Konfiguracja zdalnie przez Home Assistant, ale przeglądarka nie może połączyć się z lokalnym adresem panelu, dokończ logowanie po połączeniu z siecią panelu lub bezpośrednio na panelu.
+Nowy panel zwykle zaczyna korzystać z konta Home Assistant, na którym jesteś zalogowany na komputerze, i ma uprawnienia tego konta. Panele instalowane przez USB oraz panele korzystające z HTTP pozostają zalogowane na koncie użytym podczas konfiguracji. Istniejące panele zachowują swoje konta, dopóki ich nie zmienisz.
+
+Nowy panel może przełączyć się na wspólne konto Panel Assistant, które działa tylko lokalnie i nie ma uprawnień administratora, jeśli spełnione są wszystkie poniższe warunki:
+
+- instalujesz panel przez sieć przy użyciu Panel Assistant 1.1 i zgodnej aplikacji panelu;
+- konfigurujesz go jako administrator Home Assistant;
+- panel łączy się z Home Assistant przez HTTPS z zaufanym certyfikatem.
+
+<a id="give-the-panel-its-own-dashboard"></a>
+
+## Ustawienie własnego pulpitu panelu
+
+Home Assistant zapisuje domyślny pulpit i motyw dla każdego użytkownika. Jeśli panel ma własne konto użytkownika, możesz zmienić te ustawienia bez wpływu na telefon.
+
+Jeśli korzystasz z [wbudowanego renderera](/pl/manage/built-in-renderer/), możesz też ustawić pulpit i motyw dla tego panelu na jego karcie **Konfiguracja**:
+
+- **Pulpit główny**: wybierz pulpit lub opcję **Auto**, aby użyć domyślnego pulpitu użytkownika panelu.
+- **Motyw pulpitu**: wybierz **Jasny**, **Ciemny** lub **Zgodnie z Home Assistant**. Motyw, który ma tylko jeden tryb, [zachowuje ten tryb](/pl/manage/built-in-renderer/#theming).
+
+<a id="put-the-panel-on-a-separate-network"></a>
 
 ## Umieszczenie panelu w osobnej sieci
 
-Panel może korzystać z sieci VLAN bez dostępu do internetu, jeśli zapora nadal pozwala panelowi i Home Assistant komunikować się ze sobą, a przeglądarka w twojej sieci może dotrzeć do panelu, gdy ktoś musi się zalogować. Panel używa lokalnego adresu Home Assistant do logowania i wyświetlania pulpitu. Home Assistant także musi mieć dostęp do panelu w celu zarządzania i aktualizacji.
+Panel może korzystać z sieci VLAN bez dostępu do internetu, jeśli zapora nadal pozwala:
 
-Panel Assistant może pobrać zweryfikowaną aktualizację aplikacji panelu na maszynę, na której działa Home Assistant, i wysłać ją do panelu przez sieć lokalną. Home Assistant nadal potrzebuje dostępu do źródła aktualizacji. Na obsługiwanych panelach Panel Assistant może też pobrać zweryfikowaną aktualizację WebView i wysłać ją przez uwierzytelnione połączenie z panelem, również w trakcie aktualizacji aplikacji panelu. Ten sposób aktualizacji działa, nawet gdy sam panel nie ma dostępu do internetu. Jeśli Home Assistant nie może dostarczyć pliku WebView, panel próbuje pobrać go bezpośrednio. Podczas pierwszej instalacji przez sieć etap zarządzanej instalacji WebView również pobiera plik bezpośrednio na panel. Bezpośrednie pobieranie wymaga dostępu panelu do internetu. Uwzględnij też [sposób aktualizacji WebView](/pl/hardware/guides/update-the-webview/) obsługiwany przez twój panel.
+- panelowi i Home Assistant komunikować się ze sobą;
+- przeglądarce w Twojej sieci łączyć się z panelem w celu zalogowania;
+- Home Assistant łączyć się ze źródłem aktualizacji.
 
-Oddzielenie sieci ogranicza urządzenia, które mogą dotrzeć do interfejsu internetowego i API panelu. Nie ogranicza uprawnień konta Home Assistant już zalogowanego na panelu. Jeśli panel używa konta administratora, ta sesja pozostaje sesją administratora nawet w odizolowanej sieci VLAN. Wybierz konto i reguły zapory zgodnie z poziomem zaufania do urządzenia na ścianie i sieci lokalnej.
+Dokumentacja bezpieczeństwa zawiera listę [portów, które panel może otwierać](/pl/reference/security/#what-the-panel-opens).
 
-Interfejs internetowy panelu i zwykłe sterowanie zakładają zaufaną sieć lokalną. Model zaufania opisuje [dokumentacja bezpieczeństwa](/pl/reference/security/).
+Przy takim dostępie Panel Assistant może wysyłać aktualizacje aplikacji panelu, a na obsługiwanych panelach także aktualizacje WebView.
+
+Panel potrzebuje dostępu do internetu, aby pobrać WebView podczas pierwszej instalacji przez sieć lub gdy Home Assistant [nie może dostarczyć WebView](/pl/hardware/guides/update-the-webview/).
+
+Osobna sieć nie ogranicza uprawnień konta panelu. Interfejs internetowy panelu i zwykłe sterowanie zakładają korzystanie z [zaufanej sieci lokalnej](/pl/reference/security/).

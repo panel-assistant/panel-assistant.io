@@ -1,52 +1,58 @@
 ---
 title: La course de vitesse
-description: Deux panneaux muraux identiques, le même tableau de bord, les mêmes appuis au même instant. L’un utilise l’application Home Assistant Companion sur le moteur web du micrologiciel des panneaux. L’autre utilise Panel Assistant. Les mesures, la vidéo et les raisons pour lesquelles le temps de réponse compte davantage que le chronomètre.
-sourceCommit: 1969c9acf0faa42c05410c5b96af34f9e6b10eb4
+description: Deux panneaux muraux identiques, le même tableau de bord, les mêmes appuis au même instant. L’un utilise l’application Home Assistant Companion sur le moteur web du micrologiciel des panneaux. L’autre utilise Panel Assistant.
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-Le 25 octobre 2026, deux panneaux Sonoff NSPanel Pro 86 ont fonctionné côte à côte sur la même instance Home Assistant, chacun affichant une copie identique du même tableau de bord. Un script touche les deux écrans au même instant, page après page, et une horloge sous chaque panneau s’arrête lorsque l’écran a répondu. Le panneau de gauche utilise l’application Home Assistant Companion sur le moteur web fourni par son micrologiciel. Celui de droite utilise Panel Assistant sur un WebView Chromium 138 compatible. Les panneaux échangent ensuite leurs rôles et recommencent la course pour que la vitesse propre à un appareil ne fausse pas le résultat.
+Panel Assistant a traité sept appuis en environ deux fois moins de temps que l’application Home Assistant Companion. Le test a été réalisé sur deux panneaux Sonoff NSPanel Pro 86. Pour mesurer les performances de votre propre panneau une fois que votre panneau utilise Panel Assistant, consultez [Performances](/fr/manage/performance/).
 
-## Rendu : environ deux fois plus rapide
+<a id="rendering"></a>
 
-![Film A : le premier panneau sous l’application Companion, le second sous Panel Assistant, en course au même instant](/screenshots/drag-race-film-a.gif)
+## Rendu
 
-Sept appuis : trois changements de page, un retour à l’accueil et trois appuis sur une carte de lumière. Trois passages dans chaque sens ; les films montrent le passage médian, et les panneaux échangent leurs rôles entre les deux films.
+![Film A : les deux panneaux en compétition simultanée, le premier avec l’application Companion, le second avec Panel Assistant](/screenshots/drag-race-film-a.gif)
 
-|                                                           | Application Companion, moteur web du micrologiciel | Panel Assistant, son propre moteur web |
-| --------------------------------------------------------- | -------------------------------------------------- | -------------------------------------- |
-| Première disposition, médiane de trois passages           | 11.7 s                                             | 6.4 s                                  |
-| Seconde disposition, panneaux intervertis                 | 14.3 s                                             | 6.1 s                                  |
-| Processeur utilisé par les processus de rendu             | 1.3 à 1.5 cœurs                                    | 0.4 à 0.6 cœur                         |
-| Fréquence d’images au repos de la page du tableau de bord | 5 images par seconde                               | 59 images par seconde                  |
-| Entités suivies par la page                               | 4,118                                              | 54                                     |
+Les sept appuis se répartissent en trois changements de page, un retour à l’accueil et trois appuis sur une carte d’éclairage. Chaque film montre l’essai dont le temps est médian sur les trois essais.
 
-Pendant ces essais, la page sous Panel Assistant suivait uniquement les entités affichées. Sous l’application Companion, elle recevait les changements d’état de milliers d’entités. Le moteur de rendu et le moteur WebView différaient également. Les mesures comparent donc les deux configurations dans leur ensemble.
+|                                                      | Application Companion, moteur web du micrologiciel | Panel Assistant, son propre moteur web |
+| ---------------------------------------------------- | -------------------------------------------------- | -------------------------------------- |
+| Sept appuis, temps médian sur trois essais           | 11,7 s                                             | 6,4 s                                  |
+| Sept appuis, panneaux intervertis                    | 14,3 s                                             | 6,1 s                                  |
+| Utilisation du processeur par les processus de rendu | 1,3 à 1,5 cœur                                     | 0,4 à 0,6 cœur                         |
+| Fréquence d’images du tableau de bord au repos       | 5 images par seconde                               | 59 images par seconde                  |
+| Entités suivies par la page                          | 4 118                                              | 54                                     |
+
+Le [filtre d’entités](/fr/manage/performance/) de Panel Assistant était activé. La page ne suivait donc que les entités qu’elle affichait. Le moteur web et le moteur de rendu du tableau de bord différaient également. Les temps mesurés comparent donc les configurations dans leur ensemble, et pas seulement les applications.
+
+Les panneaux ont ensuite échangé leurs rôles pour le second film.
 
 ![Film B : les panneaux intervertis, le second sous l’application Companion et le premier sous Panel Assistant](/screenshots/drag-race-film-b.gif)
 
-## Latence : le vrai problème
+<a id="the-first-tap"></a>
 
-Être deux fois plus rapide au chronomètre est une amélioration modeste. Ce n’est pas ce que vous remarquez au mur. Ce que vous remarquez, c’est le moment où vous appuyez sur un bouton et où rien ne se passe.
+## Le premier appui
 
-Vous appuyez. Vous attendez un changement. Après plus d’une demi-seconde sans réaction, vous pensez avoir manqué votre appui et vous recommencez. Les deux appuis arrivent alors : la lumière s’allume puis s’éteint aussitôt, ou la page demandée apparaît puis est remplacée par celle de votre second appui. Vous avez tout fait correctement et obtenu l’inverse de ce que vous vouliez. Un tel panneau n’est pas lent ; il est inutilisable, et après une semaine personne dans la maison ne lui fait confiance.
+Quand un panneau réagit lentement, vous pensez avoir raté votre cible et vous appuyez à nouveau. Les deux appuis sont alors pris en compte et la lumière s’allume puis s’éteint aussitôt. Avec Panel Assistant, l’écran a indiqué que la lumière était allumée 0,3 s après un seul appui à chacune des trois prises.
 
-![Le double appui : le même appui sur la même lumière sur les deux panneaux, avec la règle humaine consistant à appuyer de nouveau après une seconde sans réaction](/screenshots/drag-race-double-press.gif)
+![Le double appui : le même appui sur la même lumière sur les deux panneaux, avec le réflexe d’appuyer à nouveau après une seconde sans réaction](/screenshots/drag-race-double-press.gif)
 
-Les deux mêmes panneaux, la même carte de lumière, la lumière éteinte des deux côtés. Un doigt appuie sur la lumière et suit la règle que chacun suit : si rien n’a changé après une seconde, appuyer à nouveau, jusqu’à trois fois.
+On appuie sur la même lumière sur les deux panneaux. Si rien n’a changé après une seconde, on appuie à nouveau, jusqu’à trois appuis au total.
 
-|                                                    | Application Companion, moteur web du micrologiciel                            | Panel Assistant, son propre moteur web |
-| -------------------------------------------------- | ----------------------------------------------------------------------------- | -------------------------------------- |
-| Lumière visiblement allumée après le premier appui | 15.2 s, après trois appuis                                                    | 0.3 s, après un appui                  |
-| Les deux autres prises                             | 7 s après un appui ; page toujours en cours de chargement, trois appuis, rien | 0.3 s après un appui, à chaque fois    |
+| Délai avant que la lumière s’affiche comme allumée | Application Companion                                                                      | Panel Assistant      |
+| -------------------------------------------------- | ------------------------------------------------------------------------------------------ | -------------------- |
+| Prise filmée                                       | 15,2 s après trois appuis                                                                  | 0,3 s après un appui |
+| Autre prise                                        | 7 s après un appui                                                                         | 0,3 s après un appui |
+| Autre prise                                        | Toujours pas indiquée comme allumée après trois appuis, page encore en cours de chargement | 0,3 s après un appui |
 
-Quinze secondes, ce n’est pas un panneau lent. C’est un panneau auquel vous avez renoncé et dont vous vous êtes éloigné, avant que la lumière s’allume derrière vous. Dans la prise filmée, la réponse visible du panneau sous l’application Companion est arrivée après les appuis répétés. Sous Panel Assistant, le premier appui a produit une réponse visible en 0,3 s.
+<a id="how-it-was-measured"></a>
 
 ## Méthode de mesure
 
-- Deux panneaux Sonoff NSPanel Pro 86 (Rockchip PX30 à quatre cœurs, écrans de 480 par 480) sur une même instance Home Assistant de production avec environ 4,100 entités et quelque 20 changements d’état par seconde.
-- Deux copies d’un tableau de bord, identiques à l’exception de la lumière associée à une carte, afin que les deux panneaux n’agissent jamais en concurrence sur une même entité.
-- L’application Companion 2026.6.5 sur Chromium 107, le moteur web du micrologiciel des panneaux d’essai. Panel Assistant sur Chromium 138, le moteur web compatible utilisé pour ces essais.
-- Des appuis injectés sous forme d’événements bruts d’écran au même instant sur les deux panneaux. Chaque étape est enregistrée par le panneau lui-même ; le chronomètre va de l’appui jusqu’à l’arrêt des changements à l’écran. Une étape dont l’écran change encore à la fin de son clip invalide le passage.
-- Trois passages dans chaque sens, avec le passage médian filmé. Une carte musicale qui récupérait des paroles sur Internet a été retirée de la course, car aucune application de panneau ne peut accélérer un service externe ; la page de caméra en direct a été exclue parce que sa durée correspond à l’établissement du flux plutôt qu’au travail du tableau de bord.
-
-Vous pouvez consulter l’utilisation du processeur, la réactivité du tableau de bord et le flux d’état Home Assistant de votre propre panneau sous **Performances** dans son interface web ; voir [Performances](/fr/manage/performance/) pour savoir comment lire ces mesures.
+- **Date :** 25 octobre 2026.
+- **Panneaux :** deux Sonoff NSPanel Pro 86, chacun équipé d’un Rockchip PX30 à quatre cœurs et d’un écran de 480 par 480.
+- **Home Assistant :** une instance en production avec environ 4 100 entités et quelque 20 changements d’état par seconde.
+- **Tableau de bord :** deux copies identiques à l’exception de la lumière associée à une carte.
+- **Application Companion :** version 2026.6.5 sur le moteur web du micrologiciel, Chromium 107.
+- **Panel Assistant :** un moteur web compatible, Chromium 138.
+- **Chronométrage :** de l’appui simultané sur les deux panneaux jusqu’à ce que l’écran cesse de changer.
+- **Éléments exclus :** une carte musicale qui récupérait des paroles sur Internet et la page de la caméra en direct.

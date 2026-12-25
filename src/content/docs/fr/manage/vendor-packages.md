@@ -1,45 +1,47 @@
 ---
 title: Paquets du fabricant
-description: Empêcher une application intrusive du fabricant de se relancer au démarrage et de recouvrir votre tableau de bord, de façon réversible et uniquement pour les paquets choisis.
-sourceCommit: c767698ee466b6058bbede6cc7674de3040b2854
+description: Empêcher une application du fabricant de se relancer au démarrage et de recouvrir votre tableau de bord, de façon réversible et uniquement pour les paquets choisis.
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-Une mise à jour du micrologiciel peut laisser sur le panneau une application du fabricant qui se relance au démarrage et affiche un widget flottant par-dessus votre tableau de bord. Sur le Sonoff NSPanel Pro 120, par exemple, une mise à jour du micrologiciel a laissé `com.eWeLinkControlPanel` démarrer au lancement et superposer un widget de commande à tout ce qu’affichait le panneau. L’application du panneau peut neutraliser de tels paquets, mais uniquement ceux que vous nommez.
+Si une application du fabricant se lance au démarrage ou affiche un widget flottant par-dessus votre tableau de bord, neutralisez-la. C’est par exemple le cas de `com.eWeLinkControlPanel` sur le Sonoff NSPanel Pro 120 après une mise à jour du micrologiciel.
 
-## Son fonctionnement
+Le panneau nécessite **un accès root ou l’[assistant root](https://github.com/panel-assistant/android/blob/main/helper/README.md)**. Sans cet accès, la carte **Paquets du fabricant** reste verrouillée et indique quel accès manque.
 
-L’application du panneau exécute trois actions privilégiées en arrière-plan. Elle attend la fin de la configuration initiale avant d’appliquer vos choix. Au démarrage, elle applique à nouveau les choix enregistrés pour les paquets admissibles si l’accès root ou l’assistant root est disponible.
+<a id="tame-a-package"></a>
 
-| Étape                              | Mécanisme                                   | Effet                                                                                 |
-| ---------------------------------- | ------------------------------------------- | ------------------------------------------------------------------------------------- |
-| Forcer l’arrêt                     | `am force-stop <pkg>`                       | Arrête l’application et retire tout widget flottant qu’elle affichait.                |
-| Désactiver la relance au démarrage | `pm disable-user --user 0 <pkg>`            | Empêche son redémarrage au prochain démarrage. Réversible avec `pm enable <pkg>`.     |
-| Bloquer les superpositions         | `appops set <pkg> SYSTEM_ALERT_WINDOW deny` | Retire sa permission de dessiner une fenêtre flottante par-dessus le tableau de bord. |
-
-Ces trois actions sont privilégiées. La fonction nécessite donc **root ou l’[assistant root](https://github.com/panel-assistant/android/blob/main/helper/README.md)**. Sur les panneaux comme le [Tuya TPA10](/fr/hardware/panels/tuya/tpa10/), où l’application ne peut pas accéder directement à root, un assistant fonctionnel exécute les commandes `STOP`, `DISABLE` et `OVERLAY`.
-
-## Utilisation
-
-Gérez les paquets du fabricant dans l’onglet **Installer** de l’interface web du panneau. Vous pourriez en avoir besoin lors de la configuration du panneau ou après une mise à jour du micrologiciel.
-
-Ouvrez directement l’adresse du panneau, par exemple `http://<panel-ip>:8888/install` avec le port par défaut. Le bouton **Visiter** sur la page de l’appareil dans Home Assistant peut ouvrir l’interface web du panneau ou sa page dans la barre latérale Panel Assistant. Dans l’interface web du panneau, ouvrez **Installer** et cherchez la carte **Paquets du fabricant**.
-
-Appuyez sur **Rechercher un paquet…** pour ouvrir une liste des applications du panneau que vous pourriez vouloir contrôler, regroupées pour faciliter le choix :
-
-- **Recommandées pour ce panneau** : applications du micrologiciel signalées par le profil matériel. Le profil NSPanel Pro comprend `com.eWeLinkControlPanel`, qui apparaît si ce paquet est installé et peut être neutralisé. Chaque entrée comporte des **étiquettes** (par exemple `vendor` pour les applications du fabricant, `chipset` pour les applications d’usine et de test du fabricant de la puce, `overlay` ou `boot`) et une courte **note** du profil expliquant pourquoi elle figure dans la liste.
-- **Autres applications** : les applications du panneau qui ne font pas partie du système Android de base. Sur un panneau sans profil connu, c’est ici qu’il faut chercher les ajouts du fabricant disposant d’une entrée dans le lanceur ou d’une permission de superposition. Si un paquet ne figure pas dans la liste, vous pouvez saisir son nom directement.
-- **Utilisant le plus le CPU** : les paquets qui utilisent actuellement le plus le processeur. Les paquets protégés sont affichés à titre indicatif, sans bouton d’action. Neutralisez uniquement un paquet que vous reconnaissez.
-
-Choisissez **Neutraliser** pour un paquet admissible, ou saisissez son nom si vous le connaissez. Si **Tout neutraliser selon les recommandations** (ou **Neutraliser toutes les applications recommandées** en 1.0.7) apparaît, ce bouton sélectionne les paquets recommandés, installés sur le panneau et admissibles. Aucun enregistrement séparé n’est nécessaire. La carte liste les paquets sélectionnés, chacun avec un bouton **Réactiver**. Le sélecteur propose aussi **Réactiver** pour les paquets admissibles déjà désactivés.
-
-Aucun paquet n’est sélectionné lors d’une nouvelle configuration. Sans accès root ni assistant root, la carte reste visible mais verrouillée, avec une explication de l’accès manquant. Avec l’application du panneau en version 1.0.7, si le mode **Renforcé** est actif et que vous ouvrez l’adresse web depuis un autre appareil, approuvez **Neutraliser**, **Neutraliser toutes les applications recommandées** ou **Réactiver** sur le panneau lui-même.
-
-## Sécurité
-
-- **Réversible.** Utilisez **Réactiver** pour annuler la modification. La neutralisation laisse le paquet installé et conserve les données de l’application. Une mise à jour d’application ou du micrologiciel peut modifier la liste des paquets présents. Lorsque l’application du panneau conserve ses réglages, elle conserve aussi vos sélections.
-- **Les paquets critiques sont refusés.** L’application protège l’interface système, les paramètres, la téléphonie, le framework Android et Panel Assistant lui-même. L’assistant root refuse également d’arrêter ou de désactiver ces paquets.
-- **La restauration conserve les permissions enregistrées.** Lorsque vous réactivez un paquet neutralisé par l’application du panneau, celle-ci tente de restaurer la permission de superposition enregistrée avant la neutralisation. Si la restauration échoue, elle garde la permission enregistrée pour pouvoir réessayer. Si un paquet a été désactivé hors de l’application du panneau et que sa permission de superposition n’a pas été enregistrée, **Réactiver** tente seulement de le réactiver.
+## Neutraliser un paquet
 
 :::caution
-Vous choisissez les paquets à désactiver. Limitez-vous aux logiciels du fabricant que vous reconnaissez. Si vous désactivez un lanceur du fabricant que vous utilisez, le panneau peut devenir difficile à utiliser depuis son propre écran. Si l’interface web du panneau est toujours accessible, utilisez **Réactiver** dans la carte **Paquets du fabricant**. En cas de doute, laissez le paquet en place.
+Neutralisez uniquement les logiciels du fabricant que vous reconnaissez. En cas de doute, n’y touchez pas. Si vous désactivez un lanceur du fabricant (application d’écran d’accueil) que vous utilisez, la navigation sur le panneau peut devenir difficile.
+
+Si cela se produit et que vous pouvez toujours ouvrir la carte **Paquets du fabricant**, utilisez **Réactiver** dans cette carte.
 :::
+
+Sur un Tuya TPA10, [faites d’abord fonctionner adb et remplacez les boutons physiques du panneau](/fr/hardware/panels/tuya/tpa10/#gaining-adb-and-root-access), sinon vous risquez de perdre l’accès au panneau.
+
+1. Dans Home Assistant, ouvrez **Panel Assistant** dans la barre latérale et choisissez le panneau.
+2. Ouvrez **Installer** et cherchez la carte **Paquets du fabricant**.
+3. Appuyez sur **Rechercher un paquet…** et consultez d’abord **Recommandées pour ce panneau**. Une courte note explique pourquoi chaque application figure dans la liste.
+4. Si l’application n’y figure pas, cherchez dans **Autres applications** ou **Applications les plus gourmandes en CPU**, ou saisissez le nom de son paquet.
+5. Appuyez sur **Neutraliser** à côté de l’application. Le bouton **Neutraliser toutes les applications recommandées**, s’il apparaît, neutralise uniquement les applications admissibles portant le badge **recommandée**.
+
+Vos choix s’appliquent une fois la configuration initiale terminée. L’application du panneau les applique à nouveau aux applications admissibles chaque fois qu’elle démarre.
+
+La neutralisation arrête l’application, l’empêche de se lancer au démarrage et l’empêche de s’afficher par-dessus le tableau de bord. L’application et ses données restent sur le panneau.
+
+Vous ne pouvez pas neutraliser l’interface système, l’application Paramètres, la téléphonie, le framework Android ni Panel Assistant lui-même.
+
+<a id="undo-it"></a>
+
+## Annuler la neutralisation
+
+Appuyez sur **Réactiver** à côté de l’application dans la carte **Paquets du fabricant**. Cette action tente aussi de rétablir la permission de superposition sur le tableau de bord si l’application en disposait avant sa neutralisation.
+
+<a id="open-the-panels-address-directly"></a>
+
+## Ouvrir directement l’adresse du panneau
+
+Avec la version 1.0 de l’application du panneau, vous pouvez aussi utiliser `http://<panel-ip>:8888/install` (port par défaut). Si le mode Renforcé est activé et que vous utilisez un autre appareil, approuvez chaque modification sur le panneau.
+
+Une fois que Panel Assistant 1.1 gère un panneau équipé de la version 1.1 de l’application, utilisez plutôt la barre latérale. Depuis un autre appareil, cette adresse ne permet de lister, de neutraliser ou de réactiver les paquets que si le réglage **API REST** du panneau est activé.

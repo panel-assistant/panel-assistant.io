@@ -1,135 +1,172 @@
 ---
 title: Le moteur de rendu intégré
-description: Comment l’application du panneau affiche elle-même votre tableau de bord Home Assistant, récupère en cas d’échec et filtre les entités reçues.
-sourceCommit: 1969c9acf0faa42c05410c5b96af34f9e6b10eb4
+description: Configurez l’affichage du tableau de bord dans l’application du panneau, filtrez ses entités et rétablissez l’affichage en cas de panne.
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-L’application du panneau affiche votre tableau de bord Home Assistant dans son propre WebView au lieu de le confier à une application distincte. Cela lui permet de revenir rapidement au tableau de bord après un redémarrage de l’application : elle peut rouvrir le dernier tableau de bord vérifié par Home Assistant pour le même serveur, compte et réglage de tableau de bord d’accueil, tout en vérifiant la liste actuelle en arrière-plan. Si Home Assistant indique que le tableau de bord a été supprimé ou que le choix par défaut du compte a changé, le panneau adopte le choix actuel.
+L’application du panneau affiche elle-même votre tableau de bord Home Assistant. Vous n’avez donc pas besoin d’une application de tableau de bord distincte. La configuration guidée choisit ce moteur de rendu intégré pour vous.
 
-Une fois le tableau de bord actif, l’application du panneau peut détecter une connexion bloquée, libérer la mémoire accumulée par WebView et contenir les plantages du moteur de rendu. La connexion intégrée rend aussi possible le filtrage des entités du tableau de bord. Le panneau reste un appareil à application unique, avec une seule application à installer et à mettre à jour.
+<a id="setting-it-up"></a>
 
-Le moteur de rendu intégré est de loin la méthode recommandée pour afficher votre tableau de bord, et celle choisie par la configuration guidée. Une application de tableau de bord distincte reste une option prise en charge, par exemple pour plusieurs serveurs Home Assistant ou les notifications push Android de l’application Companion (voir [Limites](#limites)). La commande vocale Assist ne dépend d’aucune de ces applications : sur un panneau avec microphone, son propre [assistant vocal](/fr/manage/voice-assistant/) la fournit quelle que soit l’application active.
+## Configuration
+
+Sur un panneau neuf ou réinitialisé :
+
+1. Sélectionnez **Mise en route** sur le panneau ou ouvrez sa page de configuration depuis un ordinateur portable ou un téléphone. Avec le port par défaut, l’adresse est `http://<panel>:8888/setup`.
+2. Connectez-vous à Home Assistant sur l’écran du panneau ou dans le navigateur de l’ordinateur portable ou du téléphone.
+3. Choisissez le réglage par défaut du compte, un tableau de bord ou un onglet précis d’un tableau de bord.
+4. Si la configuration vous interroge sur le filtrage des entités, choisissez d’utiliser ou non le [filtre d’entités](#entity-filter).
+
+Sur un panneau déjà configuré :
+
+1. Sélectionnez **Visiter** sur la fiche du panneau dans Home Assistant, puis ouvrez **Configurer**.
+2. Sous **Connexion à Home Assistant**, saisissez l’URL de Home Assistant et choisissez **Connexion par navigateur**. Cette méthode fonctionne sans root.
+3. Affichez les paramètres avancés de la carte **Tableau de bord**.
+4. Sous **Appli du tableau de bord**, sélectionnez **Moteur de rendu intégré (Panel Assistant)**.
+
+Si le tableau de bord n’a pas la bonne taille, modifiez **Zoom (%)**, un paramètre avancé réglé par défaut sur 100 %, ou consultez [Dimensionnement de l’affichage](/fr/manage/display-sizing/).
+
+Pour revenir au tableau de bord principal lorsque personne ne touche le panneau, réglez **Retour à l’accueil après inactivité (min)** dans la carte **Moteur de rendu intégré**. La valeur `0` désactive ce retour. **Tableau de bord d’accueil**, dans la carte **Tableau de bord**, définit la destination du retour.
+
+<a id="entity-filter"></a>
+
+## Filtre d’entités
+
+Grâce au filtre, Home Assistant envoie au panneau uniquement les entités utilisées par son tableau de bord. C’est généralement [l’amélioration la plus efficace sur un panneau lent](/fr/manage/performance/). Le filtre fonctionne uniquement avec le moteur de rendu intégré.
+
+Le filtre peut omettre des entités nécessaires aux cartes personnalisées ou aux modèles. Certaines cartes peuvent alors disparaître ou ne plus être à jour. Pour recevoir à nouveau toutes les entités, désactivez **Filtrage des entités** sur la page Configurer si cette option est visible, puis rechargez le tableau de bord. Si Panel Assistant 1.1 gère le filtre, épinglez plutôt l’entité manquante.
+
+<a id="automatic-workflow"></a>
+
+### Procédure automatique
+
+1. Sélectionnez **Visiter** sur la fiche du panneau, puis ouvrez **Configurer**. Dans la carte **Moteur de rendu intégré**, activez **Filtrage des entités**. Si cette option est absente, suivez les étapes ci-dessous pour Panel Assistant 1.1.
+2. Ouvrez l’onglet **Entités** et sélectionnez **Analyser le tableau de bord maintenant**. Si cet onglet est absent, suivez les mêmes étapes pour la version 1.1.
+3. Visitez chaque onglet du tableau de bord et utilisez ses commandes, ses fenêtres contextuelles et ses contenus conditionnels.
+4. Examinez les listes des entités actuelles, suggérées, obsolètes ou trop bavardes. Résolvez les problèmes signalés par les vérifications du filtre d’entités au-dessus des tableaux.
+5. Recherchez chaque entité utilisée indirectement par des cartes personnalisées ou des modèles et définissez-la sur **Épinglée**.
+6. Si le bouton à côté de **Analyser le tableau de bord maintenant** indique **Activer les mises à jour automatiques** ou **Appliquer l’ensemble de règles**, sélectionnez-le et confirmez. **Abonnement à jour** signifie que le filtre est déjà utilisé.
+7. Testez chaque onglet du tableau de bord et épinglez l’entité de tout élément manquant. Réexaminez les listes à chaque modification du tableau de bord.
+
+![L’onglet Entités de l’interface web du panneau, montrant le filtre d’abonnement aux entités, les entités actuellement suivies et les entités suggérées](/screenshots/ui-entities-dark.png)
+
+Avec Panel Assistant 1.1 et la version 1.1 de l’application du panneau, Panel Assistant peut prendre le relais une fois **Filtrage des entités** activé. L’onglet **Entités** et le réglage **Filtrage des entités** disparaissent alors.
+
+Ouvrez **Panel Assistant** dans la barre latérale, puis **Tous les panneaux → Filtre d’entités** et choisissez le tableau de bord. Si une carte disparaît ou ne se met plus à jour, [épinglez son entité à cet endroit](/fr/manage/performance/#if-panel-assistant-manages-the-filter).
+
+<a id="templates-and-manual-pins"></a>
+
+### Modèles et épinglages manuels
+
+Épinglez toutes les entités qu’un modèle renvoie sous forme de carte. Le panneau ne peut pas les détecter lui-même. Poursuivre malgré une vérification du filtre d’entités ne les ajoute pas. Les entités qu’un modèle se contente de lire n’ont pas besoin d’être épinglées.
+
+<a id="when-the-panel-holds-the-dashboard"></a>
+
+### Quand le panneau retarde l’ouverture du tableau de bord
+
+Le panneau peut afficher un écran d’attente tant que le filtre n’est pas prêt. Après environ 90 secondes, il peut ouvrir le tableau de bord sans filtre et poursuivre les vérifications en arrière-plan.
+
+Le panneau peut vous demander de prendre une décision. Vous pouvez ignorer les règles qui le permettent et continuer, désactiver le filtrage ou examiner les règles. Pour les examiner, sélectionnez **Ouvrir les paramètres des entités** ou ouvrez `http://<panel>:8888/entities` depuis un autre appareil.
+
+Vous pouvez réactiver les règles ignorées sur la page Entités. Après une mise à jour de l’application du panneau, le panneau peut lui-même ignorer certaines règles.
+
+<a id="reset-learned-data"></a>
+
+### Réinitialiser les données apprises
+
+Si les suggestions sont trompeuses, utilisez **Réinitialiser les données apprises** sur la page Entités. Cette action efface vos épinglages et exclusions manuels, les décisions de sécurité ignorées et toutes les données apprises sur le tableau de bord. Le filtre actif reste en place.
 
 <a id="startup-and-recovery"></a>
 
 ## Démarrage et récupération
 
-Le moteur de rendu utilise l’interface documentée `?external_auth=1` de Home Assistant : l’application du panneau peut donc savoir quand le tableau de bord est connecté au lieu de traiter la page comme une boîte noire. Il :
+Tirez vers le bas depuis le bord supérieur de l’écran pour recharger le tableau de bord. Avec la version 1.0 de l’application du panneau, faites-le deux fois rapidement pour un rechargement complet.
 
-- Rouvre le dernier tableau de bord vérifié après un redémarrage de l’application tout en actualisant la liste Home Assistant en arrière-plan. Une brève vérification de compatibilité s’exécute d’abord. Le tableau de bord mémorisé est lié au serveur Home Assistant, au compte et au tableau de bord configuré ; le panneau utilise le tableau de bord ou l’onglet explicitement choisi s’il est disponible.
-- Met le tableau de bord en pause lorsque l’écran est éteint et le reprend au réveil. Si la page est encore en cours de chargement quand l’écran s’éteint, elle continue brièvement avant la mise en pause.
-- Recharge un tableau de bord ouvert mais jamais connecté. Les tentatives s’espacent après des échecs répétés, et le panneau affiche un écran clair **Reconnexion à Home Assistant…** au lieu d’une page d’erreur du navigateur.
-- Réessaie les vérifications récupérables avec des délais croissants. Une connexion définitivement rejetée arrête les tentatives et affiche les instructions de connexion par navigateur. Une version Home Assistant non prise en charge ou un WebView incompatible indique la mise à jour nécessaire et l’attend.
-- Libère la mémoire accumulée avec des rechargements invisibles lorsque l’écran est éteint.
-- Contient et limite la fréquence des plantages du moteur de rendu. Une page qui plante sans cesse revient au lanceur d’administration au lieu de redémarrer toute la nuit.
-- Lorsque Home Assistant annonce son arrêt ou devient indisponible, affiche une notification native sur le panneau et ne l’efface qu’une fois son retour démontré.
+| Ce que vous voyez                                                                                            | Que faire                                                                                                                                                                                            |
+| ------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Reconnexion à Home Assistant…** ou un avis indiquant que Home Assistant est en cours d’arrêt ou hors ligne | Attendez. Le panneau continue de réessayer.                                                                                                                                                          |
+| Instructions de connexion                                                                                    | Home Assistant a rejeté la connexion. Suivez les instructions.                                                                                                                                       |
+| **Mise à niveau de Home Assistant requise**                                                                  | Mettez Home Assistant à jour vers la version 2026.4.2 ou ultérieure, puis sélectionnez **Réessayer**.                                                                                                |
+| **Le moteur Web de ce panneau est trop ancien**                                                              | [Mettez à jour WebView](/fr/hardware/guides/update-the-webview/). Si le message persiste, redémarrez le panneau. Sélectionner **Réessayer** ne suffit pas pour prendre en compte le nouveau WebView. |
+| Le lanceur d’administration à la place du tableau de bord                                                    | La page du tableau de bord a planté à plusieurs reprises. Consultez le [guide de dépannage](/fr/manage/troubleshooting/#the-dashboard-is-blank-half-drawn-or-full-of-script-errors).                 |
 
-Avec le geste par défaut, tirez vers le bas depuis le bord supérieur de l’écran pour actualiser, ou faites-le deux fois rapidement pour un rechargement complet. Le moteur de rendu prend aussi en charge un retour facultatif au tableau de bord d’accueil après inactivité, la lecture automatique des flux de caméra et HTTPS avec une autorité de certification privée installée par l’utilisateur. **Masquer les barres système Android** donne un tableau de bord bord à bord ; balayez depuis un bord pour faire réapparaître les barres. Sur les panneaux utilisant la barre de navigation logicielle de l’application, **Tableau de bord** ramène le moteur de rendu au premier plan sans le recharger, et **Recharger le tableau de bord** est une action de récupération distincte.
-
-Dans Panel Assistant 1.1, avec la version 1.1 de l’application du panneau, la carte **Gestes** sous **Tous les panneaux → Paramètres** définit les actions communes à tous les panneaux. Les gestes configurables sont le balayage vers le bas depuis le bord supérieur, le balayage vers l’intérieur depuis un bord latéral, le balayage à deux doigts dans n’importe quelle direction, le double appui à deux doigts, l’appui prolongé dans un coin et le geste de la main. Vous pouvez notamment revenir en arrière, passer à la vue suivante ou précédente, ouvrir ou recharger un tableau de bord, réveiller ou éteindre l’écran, modifier la luminosité ou lancer Assist. D’autres actions s’exécutent dans Home Assistant. Elles permettent d’allumer ou d’éteindre les lumières de la zone, d’exécuter un script ou une automatisation, ou d’envoyer un événement **Geste**. Panel Assistant les exécute avec le nom et la zone du panneau, de sorte qu’un même réglage peut servir dans toutes les pièces. Tout geste associé à l’une de ces actions apparaît aussi sur l’entité d’événement **Geste** du panneau et peut déclencher une automatisation. Par défaut, seul le balayage depuis le bord supérieur est associé à une action. Sur la page Configurer, **Gestes sur ce panneau** permet de choisir une action propre au panneau pour chaque geste. Les autres gestes suivent les réglages de **Tous les panneaux**. Le balayage vers le haut depuis le bord inférieur, les sept appuis dans le coin supérieur gauche et le réveil par appui restent identiques sur tous les panneaux.
-
-**Zoom (%)** ajuste la taille à laquelle le moteur de rendu dessine le tableau de bord, avec 100% par défaut. Le moteur de rendu ajoute une entrée **Paramètres de l'application** à la barre latérale Home Assistant, qui ouvre la page de configuration du panneau. Au premier lancement, il masque la barre latérale ancrée et maintient la connexion pendant l’inactivité ; vous pouvez rouvrir la barre ou changer ces réglages ensuite. L’option distincte **Masquer la navigation Home Assistant (native)** demande au frontend de retirer sa navigation lorsque le mode kiosque natif est actif. Si le tableau de bord n’a simplement pas la bonne taille, voir [Dimensionnement de l’affichage](/fr/manage/display-sizing/).
-
-## Prérequis et compatibilité
-
-Le moteur de rendu intégré nécessite les deux éléments suivants :
-
-- **Home Assistant 2026.4.2 ou version ultérieure** ; et
-- un Android System WebView prenant en charge l’écouteur WebMessage et les scripts exécutés au démarrage du document pour l’interface d’hôte natif de Home Assistant.
-
-La plupart des utilisateurs ont seulement besoin d’un Android System WebView à jour. L’application du panneau vérifie ces fonctionnalités de WebView et la version de Home Assistant avant de charger le tableau de bord. Si Home Assistant est momentanément inaccessible, l’application peut réutiliser une version compatible qu’elle a déjà vérifiée à la même adresse Home Assistant.
-
-Si le panneau affiche **Mise à niveau de Home Assistant requise**, mettez Home Assistant à jour puis sélectionnez **Réessayer**. Rien sur le panneau ne peut remplacer cette mise à jour.
-
-S’il affiche **Le moteur Web de ce panneau est trop ancien**, suivez [Mettre à jour WebView](/fr/hardware/guides/update-the-webview/). Une mise à jour de l’application lancée depuis Home Assistant peut aussi installer un WebView vérifié et compatible lorsque le panneau le permet. Les autres panneaux nécessitent la méthode décrite dans le guide. Après la mise à jour de WebView, sélectionnez **Réessayer**.
-
-Le moteur de rendu intégré conserve le même pont isolé en cas d’échec d’un contrôle de compatibilité. Une autre application de tableau de bord peut être utile si Home Assistant ne peut pas être mis à jour. Les applications qui utilisent le même WebView système restent tributaires des fonctionnalités de ce WebView.
-
-## Configuration
-
-Sur un panneau neuf ou réinitialisé, sélectionnez **Mise en route** sur le panneau lui-même, ou ouvrez sa page de configuration depuis un ordinateur portable ou un téléphone (par exemple, `http://<panel>:8888/setup` avec le port par défaut). La configuration guidée choisit le moteur de rendu, connecte le panneau à Home Assistant, sélectionne le choix par défaut du compte, un tableau de bord ou un onglet précis. Sur les panneaux dotés de commandes locales de filtrage des entités, la configuration vous interroge aussi sur le filtre avant le premier chargement. L’autorisation se fait dans le navigateur de l’administrateur : aucun identifiant n’est saisi sur le panneau.
-
-Sur un panneau déjà configuré, sélectionnez **Visiter** sur sa page d’appareil dans Home Assistant, puis ouvrez **Configurer**. Sous **Connexion à Home Assistant**, saisissez l’URL Home Assistant et choisissez **Connexion par navigateur**, puis sélectionnez **Moteur de rendu intégré (Panel Assistant)** sous **Appli du tableau de bord**.
+<a id="dashboard-appearance-and-the-android-lock"></a>
 
 ## Apparence du tableau de bord et verrouillage Android
 
-Les paramètres avancés de la page Configurer comprennent trois commandes indépendantes, chacune agissant sur une couche différente :
+Ces commandes se trouvent dans les paramètres avancés de la page Configurer :
 
-| Option de Configurer                                                      | Ce qu’elle modifie                                                                                                                                                                                                                                                                                                                                               | Ce qu’elle **ne modifie pas**                                                                                                                                                                                        |
-| ------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Masquer la navigation Home Assistant (native)** (désactivée par défaut) | Une fois Home Assistant connecté, demande à son frontend de masquer sa navigation. Moteur de rendu intégré uniquement.                                                                                                                                                                                                                                           | Ne verrouille pas Android, ne masque pas ses barres système et n’injecte ni ne modifie le CSS du tableau de bord. Si Home Assistant rejette ou ne prend pas en charge la demande, le tableau de bord reste inchangé. |
-| **Masquer les barres système Android** (activée par défaut)               | Masque les barres d’état et de navigation Android pour un tableau de bord bord à bord. Balayez depuis un bord pour les afficher. Moteur de rendu intégré uniquement.                                                                                                                                                                                             | N’empêche pas de quitter l’application et ne masque pas les menus et la navigation de Home Assistant.                                                                                                                |
-| **Verrouiller Android sur le tableau de bord** (désactivée par défaut)    | Lorsque l’accès root et le débogage réseau sont disponibles, masque les barres système Android et revient au tableau de bord sélectionné en environ trois secondes si une autre application ou Applications récentes s’ouvre. Cela dissuade de quitter le tableau de bord par curiosité ; ce n’est pas une frontière de sécurité contre une personne déterminée. | Ne change pas l’apparence du tableau de bord. Aucun effet sans root. Après un redémarrage, une fenêtre déverrouillée de 60 secondes permet la récupération, puis le verrouillage enregistré s’applique à nouveau.    |
+| Option de la page Configurer                                              | Effet                                                                                                                                                                                                                                                                                                                                                                              |
+| ------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Masquer la navigation Home Assistant (native)** (désactivée par défaut) | Demande à Home Assistant de masquer sa navigation. Moteur de rendu intégré uniquement. Ne verrouille pas Android.                                                                                                                                                                                                                                                                  |
+| **Masquer les barres système Android** (activée par défaut)               | Masque les barres d’état et de navigation Android. Balayez depuis un bord pour les afficher. Moteur de rendu intégré uniquement. N’empêche pas de quitter l’application.                                                                                                                                                                                                           |
+| **Verrouiller Android sur le tableau de bord** (désactivée par défaut)    | Masque les barres système Android et revient au tableau de bord en environ trois secondes si une autre application ou la vue Applications récentes s’ouvre. Nécessite [l’accès root et le débogage réseau](/fr/hardware/guides/root-access/) et n’a aucun effet sans root. Décourage les usages occasionnels, mais ne constitue pas une protection contre une personne déterminée. |
 
-Pour un tableau de bord plus épuré, activez **Masquer la navigation Home Assistant (native)** une fois que personne n’a besoin de cette navigation sur le panneau ; **Masquer les barres système Android** est déjà activé. Activez **Verrouiller Android sur le tableau de bord** uniquement pour décourager une sortie occasionnelle de l’application, et après avoir testé les issues : la page Configurer, l’interrupteur Home Assistant, `adb`, sept appuis rapides dans le coin supérieur gauche ou la fenêtre déverrouillée après un redémarrage.
+N’activez **Masquer la navigation Home Assistant (native)** que lorsque plus personne n’a besoin de cette navigation sur le panneau.
 
-Avec l’application du panneau et l’intégration en version 1.1, **Tous les panneaux → Paramètres → Moteur de rendu intégré** dans Panel Assistant permet de définir des valeurs communes pour le thème du tableau de bord, le retour après inactivité, les barres système Android et la navigation Home Assistant. Chaque panneau peut conserver sa propre valeur pour chacun de ces réglages et revenir à la valeur commune. Dans Panel Assistant 1.1, **Masquer les barres système Android** est aussi une entité de configuration sur l’appareil du panneau dans Home Assistant, créée désactivée.
+Avant d’activer **Verrouiller Android sur le tableau de bord**, testez les moyens de sortir du verrouillage :
 
-## Filtre d’entités
+- la page Configurer ;
+- l’interrupteur **Verrouillage Android sur le tableau de bord** sur la fiche du panneau dans Home Assistant, à activer d’abord car il est désactivé à sa création ;
+- `adb` ;
+- sept appuis rapides dans le coin supérieur gauche, qui désactivent le verrouillage ;
+- les 60 secondes après un redémarrage pendant lesquelles le panneau reste déverrouillé avant que le verrouillage ne s’applique à nouveau.
 
-:::caution
-L’apprentissage automatique ne peut pas prouver toutes les dépendances d’une carte personnalisée ou d’un modèle dynamique, et un ensemble d’entités incomplet peut rendre des cartes absentes ou obsolètes. Examinez l’ensemble appris après toute modification d’un tableau de bord et gardez à portée de main le moyen de désactiver le filtre.
-:::
+Avec l’application du panneau et l’intégration en version 1.1, **Tous les panneaux → Paramètres → Moteur de rendu intégré** permet de définir des valeurs communes pour le thème du tableau de bord, le retour après inactivité, les barres système Android et la navigation Home Assistant. Chaque panneau peut conserver sa propre valeur.
 
-Le filtre s’applique uniquement au moteur de rendu intégré. Il modifie l’abonnement du frontend à Home Assistant : Home Assistant filtre donc les états avant de les sérialiser et de les envoyer au panneau. Les autres applications de tableau de bord ne sont pas affectées. [Performances](/fr/manage/performance/) explique pourquoi c’est généralement la plus grande amélioration sur un panneau lent.
+<a id="gestures"></a>
 
-Suivez ces étapes sur les panneaux qui gèrent le filtrage des entités localement.
+## Gestes
 
-### Procédure automatique
+Dans Panel Assistant 1.1, avec la version 1.1 de l’application du panneau, utilisez la carte **Gestes** sous **Tous les panneaux → Paramètres**. Elle définit l’action de chaque geste pour tous les panneaux. Pour modifier les gestes d’un seul panneau, utilisez **Définir pour ce panneau** dans la carte **Gestes** de sa page Configurer.
 
-1. Sélectionnez **Visiter** sur la page de l’appareil du panneau dans Home Assistant, puis ouvrez **Configurer**, **Tableau de bord**, sélectionnez **Moteur de rendu intégré (Panel Assistant)** et activez **Filtrage des entités**.
-2. Ouvrez l’onglet **Entités** et sélectionnez **Analyser le tableau de bord maintenant**.
-3. Visitez chaque onglet du tableau de bord et utilisez ses commandes, fenêtres contextuelles et contenus conditionnels pour que le panneau puisse observer leurs dépendances pendant l’exécution.
-4. Examinez les listes actuelles, suggérées et exclues. Épinglez les entités utilisées indirectement par des cartes personnalisées ou des modèles, et résolvez les vérifications du filtre affichées au-dessus des tableaux.
-5. Sélectionnez **Appliquer l’ensemble de règles** lorsque le candidat est prêt. Le panneau affiche les nombres d’entités avant et après, demande confirmation, puis recharge le tableau de bord avec l’abonnement filtré.
+Par défaut, seul le balayage depuis le bord supérieur déclenche une action. Vous pouvez configurer :
 
-![L’onglet Entités de l’interface web du panneau, montrant le filtre d’abonnement, les entités actuellement suivies et les entités suggérées](/screenshots/ui-entities-dark.png)
+- un balayage vers le bas depuis le bord supérieur ou vers l’intérieur depuis le bord gauche ou droit ;
+- un balayage à deux doigts dans n’importe quelle direction ou un double appui à deux doigts ;
+- un appui prolongé dans n’importe quel coin ;
+- un signe de la main.
 
-La page Entités explique pourquoi chaque entité a été trouvée, consigne vos épinglages et exclusions manuels et garde visibles les règles larges ou dynamiques reconnues jusqu’à leur correction ou votre décision explicite. Des comportements non reconnus peuvent néanmoins exister : testez donc chaque onglet après l’activation du filtre. Si un élément manque, désactivez **Filtrage des entités** sur la page Configurer et rechargez avant de revoir le candidat.
+Un geste peut changer la vue du tableau de bord, ouvrir ou recharger un tableau de bord, contrôler l’écran ou la luminosité, ou lancer Assist. Il peut aussi allumer ou éteindre les lumières de la zone du panneau, exécuter un script ou une automatisation Home Assistant, ou envoyer un événement Geste.
 
-### Quand le panneau retient le tableau de bord
+Le balayage vers le haut depuis le bord inférieur, les sept appuis dans le coin supérieur gauche et le réveil par appui ne sont pas modifiables.
 
-Si le filtrage automatique est activé et que le filtre n’est pas prêt, le moteur de rendu intégré peut afficher un écran d’attente natif avant d’ouvrir le tableau de bord. Si l’attente se poursuit après environ 90 secondes, le moteur peut ouvrir le tableau de bord sans filtre tout en vérifiant le filtre en arrière-plan. Les conditions de connexion et de compatibilité de Home Assistant continuent de s’appliquer. Sur les panneaux qui filtrent les entités localement, si la première analyse n’est pas terminée ou a échoué, le panneau réessaie à intervalles croissants. Si Home Assistant rejette les identifiants du panneau, le panneau affiche des instructions de connexion. Si une analyse trouve une règle qu’elle ne peut pas borner, comme un tableau de bord généré par une stratégie ou un sélecteur non borné, le panneau peut vous proposer d’ignorer les règles qui le permettent et de continuer, de désactiver le filtre ou d’examiner ces règles sur la page Entités. Vous pouvez prendre cette décision sur le panneau ou depuis tout appareil du réseau. Sélectionnez **Visiter** sur la page de l’appareil dans Home Assistant, puis ouvrez **Entités** (par exemple, `http://<panel>:8888/entities` avec le port par défaut). L’écran d’attente affiche aussi l’adresse.
-
-Tant que l’analyse des entités attend une décision, le panneau évite d’analyser le catalogue à répétition. Il vérifie pour la première fois au bout de cinq minutes si le tableau de bord a changé, puis augmente l’intervalle jusqu’à une heure. Il peut relancer une analyse si la configuration du tableau de bord ou le choix par défaut du compte change, si vous prenez la décision ou si les réglages Home Assistant du panneau changent.
-
-Une mise à jour de l’application du panneau peut nécessiter une nouvelle analyse d’un tableau de bord déjà filtré. Si elle trouve des règles qui peuvent être ignorées, le panneau peut les enregistrer comme ignorées et reprendre l’affichage filtré s’il peut conserver toutes les entités de l’ensemble précédemment accepté et qu’aucune règle bloquante ne subsiste. Les règles ignorées restent visibles sur la page Entités et peuvent y être réactivées. Cette récupération s’applique uniquement à une analyse rendue nécessaire par la mise à jour. Les règles qui ne peuvent pas être ignorées, comme un tableau de bord trop volumineux pour être analysé, peuvent toujours déclencher l’attente décrite ci-dessus.
-
-### Modèles et épinglages manuels
-
-L’application du panneau n’exécute pas les modèles du tableau de bord rendus côté serveur par Home Assistant : elle ne peut donc pas savoir quelles entités un modèle renvoie et ne le devine pas. Elle traite différemment les deux sortes d’entités utilisées par un modèle.
-
-Les entités qu’un modèle **lit** seulement, comme un état testé dans une condition, n’exigent rien. Home Assistant exécute lui-même le modèle et envoie le résultat au panneau via un abonnement distinct que le filtre ne touche pas. Ces entités sont censées être absentes des listes de la page Entités ; les ajouter ne ferait qu’élargir l’abonnement sans avantage.
-
-Les entités qu’un modèle **renvoie** sont différentes. Elles deviennent des cartes du tableau de bord qui lisent leur état via l’abonnement filtré : elles doivent donc y figurer. Le panneau ne peut pas les découvrir sans exécuter le modèle ; choisir de continuer malgré une vérification de découverte d’entités ne les ajoute pas non plus. Ce choix permet seulement aux mises à jour automatiques de continuer sans elles.
-
-Pour en ajouter une, saisissez une partie de son nom ou de son identifiant dans le champ de recherche en haut de la page Entités. La recherche couvre le catalogue Home Assistant synchronisé avec le panneau, et non seulement les entités déjà trouvées, et indique le nombre de correspondances de chaque tableau. Définissez chaque entité nécessaire sur **Épinglée**. Un épinglage manuel reste jusqu’à son retrait, y compris après modification du tableau de bord et nouvelles analyses.
-
-### Réinitialiser les données apprises
-
-Utilisez **Réinitialiser les données apprises** sur la page Entités lorsque d’anciennes observations du tableau de bord ou décisions manuelles rendent le candidat trompeur. Après confirmation, cette action efface les appartenances et observations apprises, les épinglages et exclusions manuels et les décisions de sécurité ignorées. Elle conserve le filtre actif connu comme fonctionnel et le catalogue Home Assistant utilisé pour les noms du candidat, et lance une nouvelle analyse si l’apprentissage est activé. La réinitialisation reconstruit donc le candidat au lieu d’élargir immédiatement l’abonnement à tous les états Home Assistant.
+<a id="theming"></a>
 
 ## Thèmes
 
-**Thème du tableau de bord** (Configurer, puis Moteur de rendu intégré) détermine qui choisit entre clair et sombre :
+Réglez **Thème du tableau de bord** sur la page Configurer, sous **Moteur de rendu intégré** :
 
-- **Comme dans Home Assistant** (par défaut) laisse le choix à Home Assistant. Le panneau ne fournit qu’un point de départ : sur Android 13 et ultérieur, il suit en direct le réglage système ; sur Android 10 à 12, il suit ce réglage au chargement ; sur Android 9 et antérieur, l’interrupteur **Mode sombre** (Configurer, puis Affichage) le définit. Un thème choisi dans Home Assistant prime sur ce point de départ.
-- **Lumière ambiante** choisit clair ou sombre à partir du modèle de pièce utilisé par la luminosité automatique. Celle-ci doit être activée ; avant l’arrivée de mesures utilisables, le choix suit Home Assistant. Un changement exige une minute entière de lumière ou d’obscurité soutenue.
-- **Sombre** et **Clair** laissent le panneau choisir. C’est utile pour donner une apparence fixe à un panneau mural.
+- **Comme dans Home Assistant** (par défaut) laisse Home Assistant choisir entre clair et sombre.
+- **Lumière ambiante** suit la luminosité de la pièce et nécessite l’activation de la luminosité automatique. Pour que le thème change, la pièce doit rester éclairée ou sombre pendant une minute entière.
+- **Sombre** et **Clair** fixent l’apparence.
 
-Forcer un thème change le mode clair ou sombre tout en conservant le nom du thème sélectionné et les couleurs personnalisées. Revenir à **Comme dans Home Assistant** rétablit le mode précédent, ou Auto si aucun mode n’avait été défini. Le mode forcé par le panneau n’est jamais enregistré dans le compte Home Assistant.
+Avec **Comme dans Home Assistant**, le réglage initial dépend de la version d’Android :
 
-Un thème Home Assistant nommé qui ne définit qu’un seul mode peut encore déterminer l’apparence. Si Home Assistant prend le pas sur le mode demandé par le panneau, la carte **Diagnostics d’exécution** de l’interface web du panneau le signale et la ligne `[renderer]` du rapport `/diag` contient `theme_overridden=true`.
+- **Android 13 et versions ultérieures :** le panneau suit le réglage système en temps réel.
+- **Android 10 à 12 :** le panneau suit le réglage système au chargement du tableau de bord.
+- **Android 9 et versions antérieures :** le panneau suit le réglage **Mode sombre** sur la page Configurer, sous **Affichage**.
 
-L’interface web du panneau est indépendante de tout cela et suit toujours le navigateur dans lequel vous la consultez.
+Home Assistant peut tout de même remplacer le choix du panneau, par exemple avec un thème qui ne propose qu’un seul mode.
 
-## Utiliser plutôt une application de tableau de bord distincte
-
-Si un panneau a besoin d’une capacité citée dans [Limites](#limites), ouvrez Configurer et sélectionnez l’autre application installée sous **Appli du tableau de bord**. Enregistrez la modification pour changer d’application de tableau de bord. Ne choisissez pas **automatique** pour cela, car « automatique » utilise le moteur de rendu intégré dès qu’il est prêt.
+<a id="limits"></a>
 
 ## Limites
 
-- **Un serveur Home Assistant par tableau de bord.** Le moteur de rendu intégré ne reçoit pas les notifications push Android de l’application Companion. Avec l’application du panneau et l’intégration en version 1.1, il prend en charge les [cartes de notification sur le panneau](/fr/manage/notifications/), avec un signal sonore local sur les panneaux compatibles. Pour utiliser plusieurs serveurs ou les notifications push de Companion, choisissez une application de tableau de bord distincte qui les prend en charge. Sur un panneau doté d’un microphone, son propre [assistant vocal](/fr/manage/voice-assistant/) assure la commande vocale Assist, quelle que soit l’application de tableau de bord active.
-- **Pas de sélecteur de fichiers ni de lecture de type Cast.** Le moteur de rendu intégré prend en charge la vidéo du tableau de bord en plein écran.
-- Un **WebView système compatible** reste nécessaire pour afficher le frontend Home Assistant. Un WebView obsolète déclenche un avertissement de santé dans l’interface web ; mettez-le à jour avec la [méthode adaptée à votre panneau](/fr/hardware/guides/update-the-webview/).
-- La connexion par navigateur et l’installation avancée non interactive fonctionnent toutes deux sans root.
+- Le moteur de rendu nécessite **Home Assistant 2026.4.2 ou version ultérieure**.
+- Il nécessite un [Android System WebView à jour](/fr/hardware/guides/update-the-webview/) prenant en charge l’écouteur WebMessage et les scripts exécutés au démarrage du document.
+- Il affiche un seul serveur Home Assistant par tableau de bord.
+- Il ne reçoit pas les notifications push Android de l’application Companion. Avec l’application du panneau et l’intégration en version 1.1, il prend en charge les [cartes de notification sur le panneau](/fr/manage/notifications/).
+- Il ne propose ni sélecteur de fichiers ni lecture de type Cast. La vidéo du tableau de bord fonctionne en plein écran.
+- HTTPS avec une autorité de certification privée fonctionne une fois cette autorité installée sur le panneau.
+
+La [commande vocale Assist](/fr/manage/voice-assistant/) fonctionne avec n’importe quelle application de tableau de bord sur un panneau doté d’un microphone.
+
+<a id="using-a-separate-dashboard-app-instead"></a>
+
+## Utiliser plutôt une application de tableau de bord distincte
+
+Utilisez une application distincte si vous avez besoin de plusieurs serveurs Home Assistant ou des notifications push de Companion.
+
+1. Ouvrez la page Configurer et affichez les paramètres avancés de la carte **Tableau de bord**.
+2. Sous **Appli du tableau de bord**, sélectionnez l’autre application installée. Le changement est immédiat. Ne choisissez pas **Auto**, qui utilise le moteur de rendu intégré dès qu’il est prêt.

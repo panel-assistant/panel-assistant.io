@@ -1,28 +1,32 @@
 ---
 title: Sprachausgabe
-description: Wiedergabe von Text-to-Speech-Stimmen von Home Assistant und Assist-Ankündigungen über den Lautsprecher eines Panels.
-sourceCommit: 8fecd1a461bf69f6e831d11b1f9f01993c603b1f
+description: Lass Nachrichten von Home Assistant über den Lautsprecher eines Panels vorlesen.
+verifiedAppVersion: 1.0.8
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-Jede Text-to-Speech-Stimme von Home Assistant, etwa Piper oder Home Assistant Cloud, kann über den Mediaplayer des Panels sprechen. Du brauchst weder ein Mikrofon noch einen aktivierten Sprachassistenten, um den Lautsprecher zu verwenden.
+<a id="use-a-text-to-speech-voice"></a>
 
-## Eine Ankündigung bei eingeschaltetem Sprachassistenten wiedergeben
+## Eine Stimme für die Sprachausgabe verwenden
 
-Wenn das Panel ein Mikrofon hat und sein [Sprachassistent](/de/manage/voice-assistant/) eingeschaltet ist, gibt `assist_satellite.announce` eine Nachricht direkt auf dem Panel aus, auf Wunsch mit einem kurzen Signalton davor.
+Das Panel kann jede Stimme für die Sprachausgabe von Home Assistant verwenden, etwa Piper. Du brauchst weder ein Mikrofon noch den Sprachassistenten. Home Assistant und das Panel benötigen weiterhin einen funktionierenden Übertragungsweg für die Audiodaten.
 
-## Eine Text-to-Speech-Stimme verwenden
+1. Stelle bei Bedarf am Mediaplayer des Panels [die Lautstärke ein](/de/reference/api/#automating-a-panel-from-home-assistant).
+2. Füge diese Aktion zu deiner Automatisierung hinzu. Ersetze `tts.piper` durch die Entitäts-ID deiner Stimme und `media_player.living_room_panel` durch die Entitäts-ID des Mediaplayers deines Panels:
 
-Wähle eine konfigurierte Text-to-Speech-Engine und die `media_player`-Entität des Panels aus. Zum Beispiel:
+   ```yaml
+   action: tts.speak
+   target:
+     entity_id: tts.piper
+   data:
+     media_player_entity_id: media_player.living_room_panel
+     message: 'The washing machine has finished'
+   ```
 
-```yaml
-action: tts.speak
-target:
-  entity_id: tts.piper
-data:
-  media_player_entity_id: media_player.living_room_panel
-  message: 'The washing machine has finished'
-```
+Um in mehreren Räumen zu sprechen, gib in `media_player_entity_id` eine Liste der Mediaplayer der Panels an.
 
-Ersetze beide Entitäts-IDs durch die aus deinem Home Assistant. Die Engine wandelt den Satz in Sprache um und Panel Assistant sendet die Wiedergabe über die bestehende native Verbindung des Panels an das Panel. Home Assistant und das Panel benötigen weiterhin einen funktionierenden Übertragungsweg für die Audiodaten.
+<a id="announce-with-the-voice-assistant"></a>
 
-Stelle bei Bedarf vorher die Lautstärke des Mediaplayers des Panels ein. Um in mehreren Räumen zu sprechen, gib in `media_player_entity_id` eine Liste von Mediaplayer-Entitäten der Panels an.
+## Ankündigungen mit dem Sprachassistenten wiedergeben
+
+Wenn der [Sprachassistent](/de/manage/voice-assistant/) eingeschaltet ist, kann auch `assist_satellite.announce` Nachrichten vorlesen, auf Wunsch mit einem Signalton davor. Dafür brauchst du ein Panel mit Mikrofon.

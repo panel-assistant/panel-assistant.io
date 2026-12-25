@@ -1,58 +1,58 @@
 ---
 title: Két falipanel gyorsasági próbája
-description: Két egyforma falipanel ugyanazt az irányítópultot mutatja, és egyszerre kapja ugyanazokat az érintéseket. Az egyiken a Home Assistant Companion fut a gyári webmotoron, a másikon a Panel Assistant. Mérések és felvételek arról, miért fontosabb a reakcióidő a stoppernél.
-sourceCommit: faf4749b709b6d8fed83947ab1c421315c48c77d
+description: Két egyforma falipanel ugyanazt az irányítópultot mutatja, és egyszerre kapja ugyanazokat az érintéseket. Az egyiken a Home Assistant Companion alkalmazás fut a panel firmware-ének webmotorján, a másikon a Panel Assistant.
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-2026. október 25-én két Sonoff NSPanel Pro 86 panel működött egymás mellett ugyanazzal a Home Assistanttal, ugyanannak az irányítópultnak egy-egy azonos másolatával. Egy szkript oldalról oldalra egyszerre érinti meg a két képernyőt. A panel alatt látható időmérő akkor áll meg, amikor az adott képernyő reagált. A bal oldali panelen a Home Assistant Companion alkalmazás fut a firmware-rel szállított webmotoron. A jobb oldalin a Panel Assistant fut egy kompatibilis, Chromium 138-alapú WebView-val. Ezután a panelek szerepet cserélnek, és a próba megismétlődik, hogy az egyes készülékek saját sebessége ne torzítsa az eredményt.
+A Panel Assistant nagyjából feleannyi idő alatt dolgozta fel a hét érintést, mint a Home Assistant Companion alkalmazás. A próbához két Sonoff NSPanel Pro 86 panelt használtunk. Ha a saját paneleden már fut a Panel Assistant, a [Teljesítmény](/hu/manage/performance/) útmutató alapján te is elvégezheted a mérést.
 
-<a id="rendering-about-twice-as-fast"></a>
+<a id="rendering"></a>
 
-## Megjelenítés nagyjából kétszer gyorsabban
+## Megjelenítés
 
-![A felvétel. Az első panelen a Companion alkalmazás, a másodikon a Panel Assistant fut. A próba egyszerre zajlik.](/screenshots/drag-race-film-a.gif)
+![Az A jelű felvétel. Az első panelen a Companion alkalmazás, a másodikon a Panel Assistant fut. A próba egyszerre zajlik.](/screenshots/drag-race-film-a.gif)
 
-Hét érintés: három oldalváltás, visszatérés a kezdőlapra és három koppintás egy világításkártyán. Mindkét kiosztásban három futás készült. A felvételeken a középső idejű futás látható. A két felvétel között a panelek szerepet cserélnek.
+Hét érintés: három oldalváltás, visszatérés a kezdőlapra és három koppintás egy világításkártyán. Mindkét felvételen a három próba közül a középső időeredményt adó próba látható.
 
-|                                            | Companion alkalmazás a gyári webmotorral | Panel Assistant a saját webmotorjával |
-| ------------------------------------------ | ---------------------------------------- | ------------------------------------- |
-| Első kiosztás, három futás mediánja        | 11,7 mp                                  | 6,4 mp                                |
-| Második kiosztás, felcserélt panelek       | 14,3 mp                                  | 6,1 mp                                |
-| A megjelenítő folyamatok CPU-használata    | 1,3–1,5 mag                              | 0,4–0,6 mag                           |
-| Az irányítópult képkockasebessége tétlenül | 5 képkocka másodpercenként               | 59 képkocka másodpercenként           |
-| Az oldal által követett entitások          | 4 118                                    | 54                                    |
+|                                            | Companion alkalmazás a firmware webmotorjával | Panel Assistant a saját webmotorjával |
+| ------------------------------------------ | --------------------------------------------- | ------------------------------------- |
+| Hét érintés, három futás mediánja          | 11,7 mp                                       | 6,4 mp                                |
+| Hét érintés, felcserélt panelek            | 14,3 mp                                       | 6,1 mp                                |
+| A megjelenítő folyamatok CPU-használata    | 1,3–1,5 mag                                   | 0,4–0,6 mag                           |
+| Az irányítópult képkockasebessége tétlenül | 5 képkocka másodpercenként                    | 59 képkocka másodpercenként           |
+| Az oldal által követett entitások          | 4 118                                         | 54                                    |
 
-Ezekben a futásokban a Panel Assistant alatt az oldal csak a megjelenített entitásokat követte. A Companion alkalmazás alatt több ezer entitás állapotváltozásait kapta meg. A megjelenítő és a WebView-motor is különbözött, így a mérések a két teljes összeállítás közötti különbséget mutatják.
+A Panel Assistant [entitásszűrője](/hu/manage/performance/) be volt kapcsolva, így az oldal csak a megjelenített entitásokat követte. A webmotor és az irányítópult megjelenítője is különbözött, így a mért idők a teljes összeállításokat hasonlítják össze, nem csupán az alkalmazásokat.
 
-![B felvétel. A panelek szerepe felcserélődött. A másodikon a Companion alkalmazás, az elsőn a Panel Assistant fut.](/screenshots/drag-race-film-b.gif)
+A második felvételhez a panelek szerepet cseréltek.
 
-<a id="latency-the-real-killer"></a>
+![A B jelű felvétel. A panelek szerepe felcserélődött. A másodikon a Companion alkalmazás, az elsőn a Panel Assistant fut.](/screenshots/drag-race-film-b.gif)
 
-## A késleltetés a döntő
+<a id="the-first-tap"></a>
 
-Stopperrel mérve a kétszeres sebesség mérsékelt javulás. A falon azt veszed észre, hogy megnyomsz egy gombot, és nem történik semmi.
+## Az első koppintás
 
-Megnyomod, és várod a változást. Több mint fél másodpercig nincs reakció, ezért azt hiszed, mellényúltál, és újra megnyomod. Aztán mindkét érintés célba ér. A lámpa felkapcsol, majd azonnal lekapcsol, vagy megjelenik a kért oldal, és rögtön átadja a helyét a második koppintással kért oldalnak. Mindent jól csináltál, mégis az ellenkezője történt annak, amit szerettél volna. Egy ilyen panelt nem lehet megbízhatóan használni. Egy hét múlva a házban már senki nem bízik benne.
+Ha a panel lassan reagál, azt hiszed, mellényúltál, és újra koppintasz. Aztán mindkét koppintás számít, így a lámpa felkapcsol, majd azonnal lekapcsol. A Panel Assistantban mindhárom próbánál egyetlen koppintás után 0,3 másodperccel már látszott, hogy a lámpa be van kapcsolva.
 
 ![Ismételt érintés. Mindkét panelen ugyanarra a lámpára koppintunk. Ha egy másodperc múlva sincs reakció, újra megérintjük.](/screenshots/drag-race-double-press.gif)
 
-Ugyanaz a két panel, ugyanaz a lámpakártya, és a lámpa mindkettőn ki van kapcsolva. Egy ujj rákoppint a lámpára. Ha egy másodperc után sincs változás, újra koppint, összesen legfeljebb háromszor.
+Mindkét panelen ugyanarra a lámpára koppintunk. Ha egy másodperc után sincs változás, újra koppintunk, összesen legfeljebb háromszor.
 
-|                                                           | Companion alkalmazás a gyári webmotorral                                                      | Panel Assistant a saját webmotorjával |
-| --------------------------------------------------------- | --------------------------------------------------------------------------------------------- | ------------------------------------- |
-| A lámpa láthatóan bekapcsol az első koppintástól számítva | 15,2 mp, három koppintás után                                                                 | 0,3 mp, egy koppintás után            |
-| A másik két felvétel                                      | 7 mp egy koppintás után, illetve még töltött az oldal, és három koppintásra sem történt semmi | Mindkétszer 0,3 mp egy koppintás után |
-
-Tizenöt másodperc után már feladtad, és elsétáltál, mire mögötted felkapcsol a lámpa. A felvételen a Companion alkalmazással működő összeállítás csak az ismételt koppintások után adott látható választ. A Panel Assistanttal működő összeállításban már az első koppintásra, 0,3 másodperc alatt látszott a reakció.
+| Mennyi idő múlva látszott, hogy a lámpa be van kapcsolva? | Companion alkalmazás                                                    | Panel Assistant            |
+| --------------------------------------------------------- | ----------------------------------------------------------------------- | -------------------------- |
+| A felvételen látható próba                                | 15,2 mp, három koppintás után                                           | 0,3 mp, egy koppintás után |
+| Másik próba                                               | 7 mp, egy koppintás után                                                | 0,3 mp, egy koppintás után |
+| Másik próba                                               | Három koppintás után sem látszott bekapcsoltnak, az oldal még töltődött | 0,3 mp, egy koppintás után |
 
 <a id="how-it-was-measured"></a>
 
 ## Hogyan mértük?
 
-- Két Sonoff NSPanel Pro 86 panel (négymagos Rockchip PX30, 480 × 480 képpontos képernyő) egy éles Home Assistanton, mintegy 4 100 entitással és másodpercenként hozzávetőleg 20 állapotváltozással.
-- Ugyanannak az irányítópultnak két másolata, egyetlen kártya mögötti lámpát kivéve azonos tartalommal. A két panel így nem versengett egy entitásért.
-- A Companion alkalmazás 2026.6.5-ös verziója a tesztpanelek gyári Chromium 107-es webmotorján futott. A Panel Assistant a próbákhoz használt kompatibilis Chromium 138-on futott.
-- A rendszer a nyers képernyőeseményeket egyszerre küldte mindkét panelnek. Minden lépést maga a panel rögzített. Az idő az érintéstől a képernyő változásainak megszűnéséig telt. Ha egy lépés képe a felvétel végén még változott, a futás érvénytelen volt.
-- Mindkét kiosztásban három futás készült. A felvétel a középső idejű futást mutatja. Az internetről dalszöveget letöltő zenekártyát kivettük a próbából, mert a panelalkalmazás nem gyorsíthatja fel a külső szolgáltatást. Az élő kameraképet is kihagytuk, mert annak ideje a videókapcsolat felépítését méri.
-
-A panel webes felületének <span lang="en">**Performance**</span> (az 1.1-es fejlesztői panelalkalmazásban **Teljesítmény**) részében megnézheted a CPU-használatot, az irányítópult válaszkészségét és a Home Assistant állapotváltozásait. A mérések értelmezéséről lásd a [Teljesítmény](/hu/manage/performance/) útmutatót.
+- **Dátum:** 2026. október 25.
+- **Panelek:** két Sonoff NSPanel Pro 86, négymagos Rockchip PX30 processzorral és 480 × 480 képpontos képernyővel.
+- **Home Assistant:** egy éles rendszer mintegy 4 100 entitással és másodpercenként hozzávetőleg 20 állapotváltozással.
+- **Irányítópult:** két azonos másolat, csak az egyik kártyához tartozó lámpa különbözött.
+- **Companion alkalmazás:** a 2026.6.5-ös verzió a firmware gyári Chromium 107-es webmotorján.
+- **Panel Assistant:** kompatibilis Chromium 138-as webmotor.
+- **Időmérés:** a két panel egyidejű megérintésétől addig, amíg a képernyő már nem változik.
+- **Kihagytuk:** az internetről dalszöveget letöltő zenekártyát és az élő kameraképet mutató oldalt.

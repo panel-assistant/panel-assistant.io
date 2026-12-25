@@ -1,36 +1,64 @@
 ---
 title: Adaptacyjne wykrywanie zbliżenia i wybudzanie machnięciem
-description: Jak panel uczy się charakterystyki swojego czujnika zbliżeniowego, co zgłasza do Home Assistant i jak machnięcie wybudza ekran.
-sourceCommit: 8fecd1a461bf69f6e831d11b1f9f01993c603b1f
+description: Skonfiguruj czujnik zbliżeniowy panelu, wybudzaj ekran machnięciem i wybierz, kiedy ma się wyłączać.
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-Czujniki zbliżeniowe w panelach ściennych z systemem Android nie mają jednej wspólnej, użytecznej skali. Niektóre zgłaszają odległość, inne tylko dwie wartości, biegunowość może być odwrócona, a odczyty w stanie bezczynności mogą wykazywać dryft zależny od egzemplarza i wersji oprogramowania układowego. Aplikacja panelu korzysta ze skalibrowanego modelu aktywnego profilu czujnika lub z modelu zapisanego przez ciebie podczas konfiguracji z przewodnikiem, aby interpretować poziom bazowy, wartość odniesienia dla bliskości i biegunowość czujnika.
+Aby wybudzać ekran machnięciem, otwórz sekcję **Konfiguracja** w [interfejsie internetowym panelu](/pl/home-assistant/custom-integration/). Otwórz **Zachowanie** i włącz **Wybudzanie machnięciem**. Domyślnie ta opcja jest wyłączona.
 
-![Konfiguracja czujnika zbliżeniowego panelu z przewodnikiem, w kroku 3 z 7, z prośbą o podejście do panelu w zwykły sposób podczas odliczania](/screenshots/proximity-setup-screen-480.gif)
+Ta funkcja wymaga działającego czujnika zbliżeniowego, którego odczyty panel nauczył się już interpretować. Jeśli interfejs internetowy nie pokazuje, że czujnik jest gotowy do działania, uruchom konfigurację z przewodnikiem.
+
+Niektóre panele wybudzają się, gdy zbliżysz jedną dłoń. Inne wymagają podwójnego machnięcia. Decyduje o tym profil czujnika lub wynik konfiguracji z przewodnikiem.
+
+<a id="guided-setup"></a>
 
 ## Konfiguracja z przewodnikiem
 
-Otwórz **Konfiguracja**, a następnie **Obecność i wybudzanie**, aby sprawdzić, czy aktywny profil czujnika ma model nadający się do użycia. Jeśli konfiguracja jest dostępna, uruchom tam konfigurację czujnika zbliżeniowego z przewodnikiem i postępuj zgodnie z instrukcjami na ekranie samego panelu. Podczas konfiguracji mierzony jest sygnał przy braku obiektów w pobliżu oraz celowe ruchy dłoni; sprawdź wynik i zapisz go na panelu.
+1. Otwórz sekcję **Konfiguracja**, a następnie wybierz **Obecność i wybudzanie**.
+2. Jeśli opcja jest dostępna, wybierz **Skonfiguruj czujnik zbliżeniowy na panelu**.
+3. Postępuj zgodnie z instrukcjami na ekranie samego panelu.
+4. Sprawdź wynik i zapisz go na panelu.
 
-Opcja **Przywróć wartości domyślne profilu** zastępuje zapisaną przez ciebie kalibrację wartościami domyślnymi profilu czujnika, o ile są dostępne. Czujnik bez modelu nadającego się do użycia wymaga konfiguracji z przewodnikiem, zanim wybudzanie zbliżeniem będzie gotowe do działania. Wybudzanie dotykiem pozostaje dostępne na panelach ze zweryfikowaną ścieżką wybudzania dotykiem.
+![Krok 3 z 7 konfiguracji czujnika zbliżeniowego z przewodnikiem. Podczas odliczania panel prosi o podejście do niego tak jak zwykle.](/screenshots/proximity-setup-screen-480.gif)
 
-## Encje w Home Assistant
+Konfiguracja jest opcjonalna, gdy dla ustawienia **Obecność** wybrano tryb **Automatyczny**, a czujnik zgłasza odległość. Czujnik, który zgłasza tylko stan blisko lub daleko, wymaga konfiguracji, chyba że jego profil zawiera wartości domyślne.
 
-Gdy wyuczony model jest wiarygodny, a aktywny profil sprzętowy udostępnia źródło danych o zbliżeniu nadające się do użycia, urządzenie panelu w Home Assistant otrzymuje:
+Opcja **Przywróć wartości domyślne profilu** zastępuje zapisaną przez ciebie kalibrację wartościami domyślnymi profilu czujnika, o ile są dostępne.
 
-- `binary_sensor.<panel>_proximity`, wyuczony stan obecności blisko lub daleko; oraz
-- `sensor.<panel>_proximity_level`, znormalizowaną wartość od 0 (daleko) do 100 (blisko), na tej samej skali dla każdego panelu.
-
-Obie encje pozostają niedostępne, dopóki brakuje wystarczających danych lub czujnik nie działa prawidłowo. Panel nie zgłasza pozornie wiarygodnej wartości z modelu, któremu nie ufa. Czujnik zgłaszający tylko dwie wartości nadal może dostarczać informacje o obecności i obsługiwać gesty wybudzania, a poziom jest zgłaszany tylko wtedy, gdy sygnał rzeczywiście pozwala go określić.
-
-## Wybudzanie machnięciem
-
-**Wybudzanie machnięciem** wykorzystuje wzorzec zbliżenia dłoni lub machnięcia zweryfikowany przez profil czujnika albo podczas konfiguracji z przewodnikiem. Wzorzec z jedną dłonią wyzwala wybudzanie, gdy dłoń się zbliża; wzorzec podwójnego machnięcia sprawdza parę ruchów przed wybudzeniem. Konfiguracja i krótkotrwałe wahania sygnału w stanie bezczynności nie generują żądań wybudzenia.
-
-Ta funkcja wymaga działającego źródła danych o zbliżeniu i wyuczonego modelu gotowego do działania. Źródłem może być zwykły czujnik systemu Android lub ścieżka wybrana przez profil sprzętowy. Interfejs internetowy panelu i diagnostyka pokazują faktycznie używaną ścieżkę oraz to, czy jest gotowa do działania; samo zadeklarowanie czujnika w profilu nie sprawia, że staje się on dostępny.
+<a id="screen-sleep"></a>
 
 ## Usypianie ekranu
 
-Po włączeniu opcji **Automatyczne usypianie** panel wyłącza ekran, gdy nikogo nie ma w pobliżu. Ustawienie **Obecność** określa sposób wykrywania obecności. Tryb **Automatyczny** uczy się odczytów czujnika zbliżeniowego na podstawie dotknięć, **Urządzenie Home Assistant** korzysta z urządzeń wykrywających obecność w obszarze panelu, **Ręczny** używa odczytów z konfiguracji z przewodnikiem, a **Hybrydowy** zaczyna od tych odczytów i uczy się dalej. Dotknięcie ekranu zawsze jest traktowane jako obecność. Gdy ustawienie **Obecność** ma wartość **Wył.** lub tryb **Urządzenie Home Assistant** nie ma dostępnego urządzenia, ekran wyłącza się po upływie czasu określonego w opcji **Czas bez dotyku** (domyślnie 30 sekund).
+W sekcji **Konfiguracja** znajdź kartę **Automatyczne usypianie**. Po włączeniu opcji **Automatyczne usypianie** panel wyłącza ekran, gdy nikogo nie ma w pobliżu. Ustawienie **Obecność** określa sposób wykrywania obecności:
 
-W Panel Assistant 1.1 z aplikacją panelu 1.1 opcja **Światła w pomieszczeniu oznaczają obecność** (domyślnie wyłączona) uznaje włączone światło za obecność w każdym trybie ustawienia **Obecność**. Liczą się światła w obszarze panelu lub te, które wybierzesz. Włączenie jednego z nich wybudza ekran. Gdy wszystkie są wyłączone i nic innego nie wykrywa obecności, ekran się wyłącza najwcześniej po upływie czasu bez dotyku od ostatniego dotknięcia. Opcja działa tylko przy włączonym automatycznym usypianiu. Od wersji Panel Assistant 1.1 **Czas bez dotyku** jest także encją liczbową urządzenia panelu w Home Assistant, domyślnie wyłączoną.
+- **Automatyczny** uczy się interpretować odczyty czujnika odległości na podstawie dotknięć ekranu. W przypadku innych czujników korzysta z wartości domyślnych profilu lub konfiguracji z przewodnikiem.
+- **Urządzenie Home Assistant** korzysta z urządzeń wykrywających obecność w obszarze panelu.
+- **Ręczny** używa odczytów z konfiguracji z przewodnikiem.
+- **Hybrydowy** zaczyna od tych odczytów i uczy się dalej.
+
+Gdy panel korzysta z czujnika obecności, czeka co najmniej 10 minut od ostatniego wykrycia obecności lub dotknięcia ekranu. Może nauczyć się czekać dłużej, nawet do godziny.
+
+Gdy ustawienie Obecność ma wartość **Wył.** lub tryb **Urządzenie Home Assistant** nie ma urządzenia, z którego może skorzystać, ekran wyłącza się po upływie czasu określonego w opcji **Czas bez dotyku**. Domyślnie jest to 30 sekund bez dotknięcia ekranu.
+
+<a id="room-lights"></a>
+
+### Światła w pomieszczeniu
+
+Opcja **Światła w pomieszczeniu oznaczają obecność** wymaga Panel Assistant 1.1 i aplikacji panelu w wersji 1.1. Domyślnie jest wyłączona. Działa w każdym trybie ustawienia Obecność, tylko przy włączonym automatycznym usypianiu.
+
+Liczą się światła w obszarze panelu lub te, które wybierzesz. Włączenie jednego z nich wybudza ekran. Dopóki choć jedno światło pozostaje włączone, panel uznaje, że ktoś jest w pobliżu.
+
+Gdy wszystkie światła są wyłączone i panel nie wykrywa niczyjej obecności, ekran wyłącza się po upływie opisanego wyżej czasu oczekiwania.
+
+<a id="home-assistant-entities"></a>
+
+## Encje w Home Assistant
+
+Panel z działającym czujnikiem zbliżeniowym, którego odczyty nauczył się już interpretować, dodaje następujące encje:
+
+- `binary_sensor.<panel>_proximity`: blisko lub daleko.
+- `sensor.<panel>_proximity_level`: od 0 (daleko) do 100 (blisko). Czujnik, który zgłasza tylko stan blisko lub daleko, podaje wyłącznie 0 lub 100.
+
+Gdy panel jest połączony, obie encje pokazują stan **Nieznany**, jeśli brakuje wystarczających danych lub czujnik nie działa prawidłowo.
+
+Panel Assistant 1.1 dodaje też encję liczbową Czas bez dotyku, która w chwili utworzenia jest wyłączona.

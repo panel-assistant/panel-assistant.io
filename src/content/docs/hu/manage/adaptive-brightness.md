@@ -1,54 +1,58 @@
 ---
 title: Adaptív fényerő
 description: A panel megtanulja a helyiség fényviszonyait, és Home Assistant-automatizálás nélkül állítja be a képernyő fényerejét.
-sourceCommit: e0363f58e1f5d1e1ef290e2bc3b240e3a89b015c
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-Az adaptív fényerő a panel opcionális funkciója. Megtanulja, hogyan változik általában a környezeti fény, és ennek megfelelően állítja be a képernyőt, Home Assistant-automatizálás nélkül. Alapértelmezés szerint ki van kapcsolva. A fényerőt ettől függetlenül kézzel vagy a Home Assistantból is beállíthatod.
+Az adaptív fényerő megtanulja a panel környezetére jellemző fényviszonyokat, és ezekhez igazítja a képernyő fényerejét. Alapértelmezés szerint ki van kapcsolva.
 
-![A panel webes felületének Beállítás lapja. A Kijelző kártyán a környezeti fényforrás, az automatikus fényerő, a legkisebb fényerő, az érzékenység és a napi fényviszonyokat mutató grafikon látható.](/screenshots/ui-configure-dark.png)
+<a id="turn-it-on"></a>
 
-<a id="choose-the-light-source"></a>
+## Bekapcsolás
 
-## A fényforrás kiválasztása
+1. A Home Assistantban a panel eszközoldalán válaszd a **Felkeresés** lehetőséget, majd nyisd meg a **Beállítás** lapot.
+2. Keresd meg a **Kijelző** kártyát. Ha nem látod rajta a **Környezeti fényadatok forrása** mezőt, válaszd a **Haladó** lehetőséget az oldal tetején.
+3. Hagyd üresen a **Környezeti fényadatok forrása** mezőt a panel saját fényérzékelőjének használatához. Ha nincs ilyen érzékelő, nem megfelelő, vagy egy másik jobb helyen van, válaszd ki a Home Assistantból egy másik érzékelő megvilágítást mérő entitását.
+4. Kapcsold be az **Automatikus fényerő** beállítást.
 
-A **Beállítás** lapon nyisd meg a **Kijelző** kártyát, és állítsd be a **Környezeti fény forrása** mezőt.
+Működő fényadatforrás nélkül az adaptív fényerő nem érhető el. A képernyő fényerejének módosításához nincs szükség rootjogra, de a panel saját fényérzékelőjének leolvasása a modelltől függhet.
 
-- Hagyd üresen, ha a panel saját fényérzékelőjét szeretnéd használni. Ehhez az aktív hardverprofilnak és a panel futásidejű képességellenőrzésének is elérhetőnek kell jeleznie az érzékelőt.
-- Válassz egy Home Assistant-entitást, amely a megvilágítást méri, ha a panelnek nincs alkalmas érzékelője, vagy ha a helyiség más pontján lévő érzékelő pontosabban tükrözi az emberek által érzékelt fényt.
+![A panel webes felületének Beállítás lapja. A Kijelző kártyán a környezeti fényadatok forrása, az automatikus fényerő, a legkisebb fényerő, az érzékenység és a napi fényviszonyok tanulását mutató grafikon látható.](/screenshots/ui-configure-dark.png)
 
-A panel csak a kiválasztott Home Assistant-entitás változásaira iratkozik fel, így nem kell a teljes állapotfolyamot fogadnia. Ha egyik forrás sem érhető el, a panelalkalmazás nem kínál adaptív vezérlést, és a napszakból sem próbál következtetni a fényviszonyokra.
+A panel legfeljebb hét nap mérési adataiból tanulja meg az egyes napszakokra jellemző fényviszonyokat. Home Assistant-entitás használatakor a panel az entitás akár hét napra visszamenőleg rögzített adataiból is elkezdheti a tanulást.
 
-Ha a fényforrás egy Home Assistant-entitás, a panel az entitás meglévő előzményeiből legfeljebb hét nap adatait használhatja fel a tanulás indításához. Így az automatikus fényerő már az új mérések felgyűlése előtt használható mintát kap. Ehhez a Home Assistantnak naplóznia kell az entitást, és elérhetőnek kell lennie az előzményszolgáltatásnak. Ha nem érkeznek használható előzmények, a panel az új mérésekből kezd tanulni.
+<a id="tune-it"></a>
 
-<a id="turn-it-on-and-tune-it"></a>
+## Finomhangolás
 
-## Bekapcsolás és finomhangolás
+Ezek a haladó beállítások az **Automatikus fényerő** bekapcsolása után jelennek meg. Ha nem látod őket, válaszd a **Haladó** lehetőséget az oldal tetején.
 
-Kapcsold be az **Automatikus fényerő** beállítást ugyanezen a Kijelző kártyán. A vezérlő legfeljebb hét napnyi fényadatot tárol a panelen, és megtanulja az egyes napszakokra jellemző mintát. A fény átmeneti erősödése, például ha felkapcsolsz egy lámpát, a jellemző érték fölé emelheti a javasolt fényerőt.
+- A **Legkisebb fényerő** az automatikus vezérlés által választható legalacsonyabb fényerő. 4% és 99% között állítható. Növeld, ha a képernyő túl sötét lesz.
+- A **Legnagyobb fényerő** az automatikus fényerő felső határa. 5% és 100% között állítható, a kiválasztott minimumnál magasabbra. Csökkentsd, ha a képernyő túl világos lesz.
+- Az **Érzékenység** alapértelmezett értéke 50%. Azt szabályozza, hogy a képernyő fényereje milyen mértékben kövesse a környezeti fény tartós vagy hirtelen eltérését a megszokottól. Csökkentsd, ha egy lámpa felkapcsolásakor megugrik a képernyő fényereje. 0%-nál kizárólag a megtanult mintát követi.
 
-A **Legkisebb fényerő** az automatikus vezérlés által javasolható legalacsonyabb fényerő. A vezérlő a megtanult értéktartományt a **Legkisebb fényerő** és a **Legnagyobb fényerő** közé skálázza. A legkisebb fényerő 4% és 99% között állítható. A 4% a háttérvilágítás saját alsó határa, ahol a képernyő továbbra is világít. Ennél alacsonyabb határ csak a vezérlő értékét módosítaná, a kijelző fényerejét már nem. Kézzel továbbra is beállíthatsz kisebb értéket.
+Egyik határérték sem korlátozza a kézi fényerő-beállítást. A kezdeti tanulási szakaszban a képernyő az **Érzékenység** beállításától függetlenül a mért fényviszonyokat követi.
 
-A **Legnagyobb fényerő** az automatikus fényerő felső határa. 5% és 100% között állítható, a kiválasztott minimumnál magasabbra. A kézi beállítást nem korlátozza.
+A hétnapos grafikon a mért tartományt, a megtanult alapértéket és a javasolt fényerőt mutatja.
 
-Az **Érzékenység** azt szabályozza, hogy a vezérlő a megtanult mintától való eltérés mekkora részét érvényesítse a képernyőn, miután az eltérést valósnak ítélte. 0%-nál kizárólag a megtanult mintát használja. Alacsonyabb értéknél egyenletesebb a reakció, az alapértelmezett 50% pedig mindkét irányban ugyanannyi mozgásteret hagy. A vezérlő csak akkor reagál az átmeneti fényerősödésre, ha az elég sokáig tart vagy elég meredeken emelkedik. A kezdeti tanulási szakaszban a képernyő a simított mérési értéket követi az érzékenységtől függetlenül. Ahogy a modell tovább tanul, a beállítás érvénybe lép.
+<a id="change-brightness-by-hand"></a>
 
-A hétnapos grafikon a vezérlő bekapcsolása előtt és működés közben is megmutatja a mért tartományt, a megtanult alapértéket és a javasolt fényerőt. A legkisebb fényerő, a legnagyobb fényerő és az érzékenység mentetlen módosításai megjelennek az előnézetben, a tárolt előzmények pedig megmaradnak.
+## A fényerő kézi módosítása
 
-Az előzmények a kiválasztott forráshoz, valamint a Home Assistant helyadatai és időzónája alapján meghatározott hozzávetőleges hely- és időkörnyezethez tartoznak. A hely, az időzóna vagy a forrás érdemi változásakor a panel külön előzményt indít, így nem alkalmazza automatikusan a más körülmények között tanultakat.
+Kézi módosítás után az automatikus vezérlés eleinte csak kismértékben érvényesül, majd négy óra alatt fokozatosan visszatér a teljesen automatikus működéshez. Ha azonnal vissza szeretnél térni, a **Beállítás** lapon válaszd a **Vissza a teljesen automatikus módba** lehetőséget.
 
-<a id="manual-changes-and-recovery"></a>
+<a id="start-learning-again"></a>
 
-## Kézi módosítás és visszaállítás
+## A tanulás újrakezdése
 
-Ha kézzel módosítod a fényerőt, a vezérlő négy órára megjegyzi az átmeneti beállítást, így nem írja felül azonnal a választásodat. Az automatikus vezérlés eleinte 20%-os súllyal érvényesül, majd négy óra alatt fokozatosan visszanyeri a teljes befolyását. A **Vissza teljesen automatikus módba** lehetőséggel azonnal megszüntetheted az átmeneti beállítást.
+A panel áthelyezése után válaszd a **Vissza a teljesen automatikus módba** mellett található **Tanulási előzmények törlése** lehetőséget. Tedd ugyanezt, ha az elmúlt hét fényviszonyai már nem jellemzőek a helyiségre.
 
-Válaszd **A megtanult előzmények törlése** lehetőséget, ha áthelyezted a panelt, megváltoztattad a fényforrást, vagy az elmúlt hét már nem jellemző a helyiségre. Megerősítés után a panel törli az aktuális forráshoz és környezethez tartozó hétnapos fényelőzményeket, és újrakezdi a tanulást. A kiválasztott forrás és az Automatikus fényerő beállítása megmarad.
+Megerősítés után a panel törli az aktuális adatforráshoz, helyhez és időzónához tartozó hétnapi fényadatokat. A kiválasztott adatforrás és az **Automatikus fényerő** beállítása megmarad.
 
-Az adaptív fényerő az Android szokásos képernyőfényerő-beállítását használja, és rootjog nélkül működik. A fényérzékelő leolvasása az adott hardver hozzáférési módjától függhet. Erről az aktív profil és a futásidejű képességellenőrzés dönt.
+A fényadatok forrásának módosításakor a panel külön előzményeket kezd gyűjteni. Ugyanez történik, ha a Home Assistantban jelentősen megváltozik a hely vagy az időzóna.
 
-<a id="home-assistant-control"></a>
+<a id="use-it-from-home-assistant"></a>
 
 ## Vezérlés a Home Assistantból
 
-Ha a panel elérhetővé teszi, a `switch.<panel>_auto_brightness` ugyanezt a vezérlőt kapcsolja be vagy ki. A képernyő fényerejét továbbra is a `light.<panel>_screen` entitás kezeli. A Home Assistantból végzett fényerő-módosítás ezért ugyanúgy átmeneti beállítást hoz létre, mint a panelen végzett módosítás. A Beállítás lapon a **Vissza teljesen automatikus módba** lehetőséggel azonnal visszatérhetsz a megtanult szinthez.
+Ha a panel elérhetővé teszi, a `switch.<panel>_auto_brightness` kapcsolja be és ki az adaptív fényerőt. A `light.<panel>_screen` módosítása kézi módosításnak számít.

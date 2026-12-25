@@ -1,33 +1,32 @@
 ---
-title: 'Tekst til tale'
-description: 'Afspil tekst til tale og Assist-meddelelser fra Home Assistant via panelets højttaler.'
+title: Tekst til tale
+description: Få læst meddelelser fra Home Assistant op via panelets højttaler.
 verifiedAppVersion: 1.0.8
-sourceCommit: e0363f58e1f5d1e1ef290e2bc3b240e3a89b015c
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
-
-Alle stemmer til tekst til tale i Home Assistant, f.eks. Piper eller Home Assistant Cloud, kan tale gennem panelets medieafspiller. Du kan bruge højttaleren uden mikrofon og uden at slå stemmeassistenten til.
-
-<a id="play-an-announcement-with-the-voice-assistant-on"></a>
-
-## Afspil en meddelelse med stemmeassistenten slået til
-
-Hvis panelet har en mikrofon, og dets [stemmeassistent](/da/manage/voice-assistant/) er slået til, læser `assist_satellite.announce` en meddelelse op direkte på panelet, eventuelt efter en kort lyd.
 
 <a id="use-a-text-to-speech-voice"></a>
 
-## Brug en stemme til tekst til tale
+## Brug en oplæsningsstemme
 
-Vælg en konfigureret motor til tekst til tale og panelets `media_player`-entitet, som i dette eksempel.
+Alle oplæsningsstemmer i Home Assistant, f.eks. Piper, kan tale gennem panelet. Du behøver hverken en mikrofon eller stemmeassistenten. Der skal stadig være en fungerende lydforbindelse mellem Home Assistant og panelet.
 
-```yaml
-action: tts.speak
-target:
-  entity_id: tts.piper
-data:
-  media_player_entity_id: media_player.living_room_panel
-  message: 'Vaskemaskinen er færdig'
-```
+1. [Indstil om nødvendigt lydstyrken](/da/reference/api/#automating-a-panel-from-home-assistant) på panelets medieafspiller.
+2. Føj denne handling til din automatisering. Erstat `tts.piper` med stemmens entitets-id og `media_player.living_room_panel` med panelets medieafspiller:
 
-Erstat begge entitets-id'er med dem, du bruger i Home Assistant. Motoren omdanner teksten til lyd, og Panel Assistant sender afspilningen til panelet via den eksisterende direkte forbindelse. Der skal stadig være en fungerende forbindelse til lyd mellem Home Assistant og panelet.
+   ```yaml
+   action: tts.speak
+   target:
+     entity_id: tts.piper
+   data:
+     media_player_entity_id: media_player.living_room_panel
+     message: 'The washing machine has finished'
+   ```
 
-Indstil om nødvendigt først lydstyrken på panelets medieafspiller. Hvis meddelelsen skal afspilles i flere rum, skal du angive en liste over panelernes medieafspillere i `media_player_entity_id`.
+Hvis meddelelsen skal læses op i flere rum, skal du angive en liste over panelernes medieafspillere i `media_player_entity_id`.
+
+<a id="announce-with-the-voice-assistant"></a>
+
+## Afspil en meddelelse med stemmeassistenten
+
+Hvis [stemmeassistenten](/da/manage/voice-assistant/) er slået til, kan `assist_satellite.announce` også læse en meddelelse op, eventuelt efter en signaltone. Det kræver et panel med en mikrofon.

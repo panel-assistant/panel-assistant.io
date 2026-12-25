@@ -232,5 +232,20 @@
   "hero.stage.a": "Sex korta scener: snabba kontrollpaneler, en röstassistent, aviseringar, en skärm som dimmas och går i viloläge, uppdateringar från Home Assistant samt säkerhetskopior, entiteter och loggar.",
   "hero.stage.b": "En panel hittas i nätverket eller installeras via USB från webbläsaren. Sedan slutför en installationsguide konfigurationen.",
   "hero.stage.c": "En väggpanel och Home Assistant-fönstret som styr den är i synk: panelen läggs till från Home Assistant, reagerar på beröring, går i viloläge, vaknar och svarar på en röstförfrågan.",
-  "hero.stage.d": "Fem olika väggpaneler visar samma kontrollpanel i Home Assistant. De tänds, dimmas och vaknar samtidigt."
+  "hero.stage.d": "Fem olika väggpaneler visar samma kontrollpanel i Home Assistant. De tänds, dimmas och vaknar samtidigt.",
+  "sidebar.change_dashboard": "Byt instrumentpanel",
+  "sidebar.dashboard_kiosk_lock": "Instrumentpanel och kiosklås",
+  "sidebar.fix_maintain": "Felsökning och underhåll",
+  "sidebar.rescue_panel": "Rädda en panel som har hängt sig",
+  "sidebar.slow_dashboard": "Långsam instrumentpanel",
+  "sidebar.update_webview": "Uppdatera WebView",
+  "sidebar.send_support_report": "Skicka en supportrapport",
+  "sidebar.remove_panel_assistant": "Ta bort Panel Assistant",
+  "sidebar.firmware_root": "Fast programvara och rootåtkomst",
+  "sidebar.firmware_versions": "Versioner av fast programvara",
+  "sidebar.root_access": "adb och rootåtkomst",
+  "sidebar.firmware_backup": "Säkerhetskopiera och återställ fast programvara",
+  "sidebar.entities_services": "Entiteter och tjänster",
+  "sidebar.frontend_floor": "Minimikrav för moderna webbgränssnitt",
+  "sidebar.replace_panel": "Byt ut en trasig panel"
 }

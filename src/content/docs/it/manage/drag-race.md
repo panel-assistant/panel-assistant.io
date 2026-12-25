@@ -1,52 +1,56 @@
 ---
 title: La gara di velocità
-description: Due pannelli a parete identici, la stessa plancia, gli stessi tocchi nello stesso istante. Uno esegue l'app Home Assistant Companion sul motore web del firmware dei pannelli. L'altro esegue Panel Assistant. Misure, filmati e perché la latenza conta più del cronometro.
-sourceCommit: 1969c9acf0faa42c05410c5b96af34f9e6b10eb4
+description: Due pannelli a parete identici, la stessa plancia, gli stessi tocchi nello stesso istante. Uno esegue l'app Home Assistant Companion sul motore web del firmware dei pannelli. L'altro esegue Panel Assistant.
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-Il 25 ottobre 2026, due pannelli Sonoff NSPanel Pro 86 hanno funzionato fianco a fianco sulla stessa istanza di Home Assistant, ognuno con una copia identica della stessa plancia. Uno script tocca entrambi gli schermi nello stesso istante, pagina dopo pagina, e un orologio sotto ogni pannello si ferma quando quello schermo ha risposto. Il pannello a sinistra esegue l'app Home Assistant Companion sul motore web fornito dal firmware del pannello. Quello a destra esegue Panel Assistant su una WebView compatibile basata su Chromium 138. Poi i pannelli si scambiano i ruoli e la gara viene ripetuta, così la velocità propria di nessun pannello può influenzare il risultato.
+Panel Assistant ha completato i sette tocchi in circa metà del tempo impiegato dall'app Home Assistant Companion. Per la prova sono stati usati due pannelli Sonoff NSPanel Pro 86. Per misurare le prestazioni del tuo pannello quando esegue Panel Assistant, segui le istruzioni in [Prestazioni](/it/manage/performance/).
 
-## Rendering: circa il doppio della velocità
+## Rendering
 
 ![Filmato A: il primo pannello con l'app Companion, il secondo con Panel Assistant, in gara nello stesso istante](/screenshots/drag-race-film-a.gif)
 
-Sette tocchi: tre cambi di pagina, un ritorno alla pagina iniziale e tre tocchi su una scheda luce. Tre prove per ciascuna disposizione; i filmati mostrano la prova mediana e i pannelli si scambiano i ruoli tra i due filmati.
+I sette tocchi comprendono tre cambi di pagina, un ritorno alla pagina iniziale e tre tocchi su una scheda luce. Ogni filmato mostra il tempo mediano di tre prove.
 
-|                                                              | App Companion, motore web del firmware | Panel Assistant, il proprio motore web |
-| ------------------------------------------------------------ | -------------------------------------- | -------------------------------------- |
-| Prima disposizione, mediana di tre prove                     | 11.7 s                                 | 6.4 s                                  |
-| Seconda disposizione, pannelli scambiati                     | 14.3 s                                 | 6.1 s                                  |
-| Processore usato dai processi di disegno                     | Da 1.3 a 1.5 core                      | Da 0.4 a 0.6 core                      |
-| Frequenza dei fotogrammi della pagina della plancia a riposo | 5 fotogrammi al secondo                | 59 fotogrammi al secondo               |
-| Entità monitorate dalla pagina                               | 4,118                                  | 54                                     |
+|                                                 | App Companion, motore web del firmware | Panel Assistant, motore web proprio |
+| ----------------------------------------------- | -------------------------------------- | ----------------------------------- |
+| Sette tocchi, mediana di tre prove              | 11,7 s                                 | 6,4 s                               |
+| Sette tocchi, pannelli scambiati                | 14,3 s                                 | 6,1 s                               |
+| CPU usata dai processi di disegno               | Da 1,3 a 1,5 core                      | Da 0,4 a 0,6 core                   |
+| Frequenza dei fotogrammi della plancia a riposo | 5 fotogrammi al secondo                | 59 fotogrammi al secondo            |
+| Entità monitorate dalla pagina                  | 4.118                                  | 54                                  |
 
-In queste prove, la pagina della plancia con Panel Assistant monitorava solo le entità che mostrava. Con l’app Companion riceveva le variazioni di stato di migliaia di entità. Nel confronto cambiavano anche il renderer e il motore WebView, quindi le misure mostrano la differenza complessiva tra le due configurazioni.
+Il [filtro delle entità](/it/manage/performance/) di Panel Assistant era attivo, quindi la pagina monitorava solo le entità che mostrava. Anche il motore web e il renderer della plancia erano diversi, quindi i tempi confrontano le configurazioni complete, non solo le app.
+
+Per il secondo filmato, i pannelli si sono scambiati i ruoli.
 
 ![Filmato B: i pannelli scambiati, il secondo con l'app Companion, il primo con Panel Assistant](/screenshots/drag-race-film-b.gif)
 
-## Latenza: il vero problema
+<a id="the-first-tap"></a>
 
-Il doppio della velocità sul cronometro è un miglioramento modesto. Non è ciò che noti sulla parete. Quello che noti è il momento in cui premi un pulsante e non succede nulla.
+## Il primo tocco
 
-Premi. Ti aspetti che qualcosa cambi. Dopo oltre mezzo secondo senza reazione pensi di aver mancato il pulsante e premi di nuovo. Ora arrivano entrambe le pressioni: la luce si accende e si spegne subito, oppure arriva la pagina che avevi chiesto e viene sostituita da quella richiesta dalla seconda pressione. Hai fatto tutto correttamente e hai ottenuto l'opposto di ciò che volevi. Un pannello così non è lento: è inutilizzabile e, dopo una settimana, nessuno in casa si fida più.
+Quando un pannello reagisce lentamente, pensi di aver toccato nel punto sbagliato e tocchi di nuovo. Il pannello registra entrambi i tocchi, quindi la luce si accende e si spegne subito. Con Panel Assistant, in tutte e tre le prove la luce risultava accesa 0,3 s dopo un solo tocco.
 
-![La doppia pressione: lo stesso tocco sulla stessa luce su entrambi i pannelli, con la regola umana di toccare nuovamente dopo un secondo senza reazione](/screenshots/drag-race-double-press.gif)
+![Il doppio tocco: lo stesso tocco sulla stessa luce su entrambi i pannelli, seguendo la regola intuitiva di toccare di nuovo dopo un secondo senza risposta](/screenshots/drag-race-double-press.gif)
 
-Gli stessi due pannelli, la stessa scheda luce, la luce spenta su entrambi. Un dito tocca la luce e segue la regola che segue chiunque: se dopo un secondo non è cambiato nulla, tocca di nuovo, fino a tre volte.
+Si tocca la stessa luce su entrambi i pannelli. Se dopo un secondo non è cambiato nulla, si tocca di nuovo, fino a un massimo di tre tocchi.
 
-|                                              | App Companion, motore web del firmware                                        | Panel Assistant, il proprio motore web |
-| -------------------------------------------- | ----------------------------------------------------------------------------- | -------------------------------------- |
-| Luce visibilmente accesa dopo il primo tocco | 15.2 s, dopo tre tocchi                                                       | 0.3 s, dopo un tocco                   |
-| Le altre due riprese                         | 7 s dopo un tocco; pagina ancora in caricamento, tre tocchi, nessun risultato | 0.3 s dopo un tocco, ogni volta        |
+| Tempo prima che la luce risultasse accesa | App Companion                                                 | Panel Assistant      |
+| ----------------------------------------- | ------------------------------------------------------------- | -------------------- |
+| Prova filmata                             | 15,2 s, dopo tre tocchi                                       | 0,3 s, dopo un tocco |
+| Altra prova                               | 7 s, dopo un tocco                                            | 0,3 s, dopo un tocco |
+| Altra prova                               | Luce non accesa dopo tre tocchi, pagina ancora in caricamento | 0,3 s, dopo un tocco |
 
-Quindici secondi non sono un pannello lento. Sono un pannello a cui hai rinunciato e da cui ti sei allontanato, e la luce si accende alle tue spalle. Nella prova filmata, nella configurazione con l’app Companion la risposta visibile è arrivata dopo i tocchi ripetuti. Nella configurazione con Panel Assistant il primo tocco ha prodotto una risposta visibile in 0,3 s.
+<a id="how-it-was-measured"></a>
 
 ## Come sono state effettuate le misure
 
-- Due pannelli Sonoff NSPanel Pro 86 (Rockchip PX30 a quattro core, schermi 480 per 480) su un'unica istanza Home Assistant di produzione con circa 4,100 entità e circa 20 cambiamenti di stato al secondo.
-- Due copie di una plancia, identiche tranne per la luce associata a una scheda, così che i due pannelli non si contendano mai una singola entità.
-- L'app Companion 2026.6.5 sul motore web del firmware dei pannelli usati per le prove, Chromium 107. Panel Assistant su Chromium 138, il motore web compatibile usato per queste prove.
-- Tocchi iniettati come eventi grezzi dello schermo nello stesso istante su entrambi i pannelli. Ogni passaggio registrato dal pannello stesso; il cronometro parte dal tocco e si ferma quando lo schermo smette di cambiare. Un passaggio che sta ancora cambiando quando termina il suo filmato invalida la prova.
-- Tre prove per ciascuna disposizione, con la prova mediana filmata. Una scheda musicale che scaricava testi da internet è stata rimossa dalla gara, poiché nessuna app del pannello può velocizzare un servizio esterno, e la pagina della fotocamera dal vivo è stata esclusa perché il suo tempo riguarda l'avvio dello streaming invece del lavoro sulla plancia.
-
-Puoi esaminare l'utilizzo della CPU, la reattività della dashboard e il flusso degli stati di Home Assistant del tuo pannello in **Prestazioni** nella sua interfaccia web; vedi [Prestazioni](/it/manage/performance/) per come leggere queste misure.
+- **Data:** 25 ottobre 2026.
+- **Pannelli:** due Sonoff NSPanel Pro 86, con un Rockchip PX30 a quattro core e uno schermo da 480 × 480.
+- **Home Assistant:** un sistema in produzione con circa 4.100 entità e circa 20 cambiamenti di stato al secondo.
+- **Plancia:** due copie identiche tranne che per la luce associata a una scheda.
+- **App Companion:** versione 2026.6.5 sul motore web del firmware, Chromium 107.
+- **Panel Assistant:** un motore web compatibile, Chromium 138.
+- **Cronometraggio:** dal tocco simultaneo su entrambi i pannelli fino a quando lo schermo smette di cambiare.
+- **Elementi esclusi:** una scheda musicale che scaricava i testi delle canzoni da internet e la pagina della telecamera in diretta.

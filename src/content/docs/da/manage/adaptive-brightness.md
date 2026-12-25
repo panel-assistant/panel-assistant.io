@@ -1,54 +1,58 @@
 ---
-title: 'Adaptiv lysstyrke'
-description: 'Lad panelet lære lysforholdene i rummet at kende og selv justere skærmens lysstyrke uden en automatisering i Home Assistant.'
-sourceCommit: e0363f58e1f5d1e1ef290e2bc3b240e3a89b015c
+title: Adaptiv lysstyrke
+description: Lad panelet lære lysforholdene i rummet at kende og selv justere skærmens lysstyrke uden en automatisering i Home Assistant.
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-Adaptiv lysstyrke er en valgfri funktion på panelet. Den lærer det normale mønster for det omgivende lys og justerer skærmen uden en automatisering i Home Assistant. Funktionen er slået fra som standard. Du kan altid styre lysstyrken manuelt eller fra Home Assistant.
+Adaptiv lysstyrke lærer de normale lysforhold omkring panelet at kende og tilpasser skærmens lysstyrke efter dem. Funktionen er slået fra som standard.
+
+<a id="turn-it-on"></a>
+
+## Slå funktionen til
+
+1. Vælg **Besøg** på panelets enhedsside i Home Assistant, og åbn derefter **Konfigurér**.
+2. Find kortet **Skærm**. Hvis du ikke kan se **Kilde til måling af lys**, skal du vælge **Avanceret** øverst på siden.
+3. Lad **Kilde til måling af lys** stå tomt for at bruge panelets egen lyssensor. Hvis sensoren mangler eller er uegnet, eller hvis en anden sensor er bedre placeret, skal du vælge en anden sensors entitet for belysningsstyrke i Home Assistant.
+4. Slå **Automatisk lysstyrke** til.
+
+Uden en fungerende kilde til lysmålinger er adaptiv lysstyrke ikke tilgængelig. Det kræver ikke root at ændre skærmens lysstyrke, men det kan afhænge af modellen, om panelets egen lyssensor kan aflæses.
 
 ![Fanen Konfigurér i panelets webgrænseflade. Kortet Skærm viser kilden til måling af lys, automatisk lysstyrke, minimumniveau, følsomhed og diagrammet over det lærte lysmønster i løbet af dagen](/screenshots/ui-configure-dark.png)
 
-<a id="choose-the-light-source"></a>
+Panelet bruger op til syv dages målinger til at lære de normale lysforhold på hvert tidspunkt af dagen at kende. Med en entitet fra Home Assistant kan panelet tage udgangspunkt i op til syv dages registreret historik for entiteten.
 
-## Vælg lyskilde
+<a id="tune-it"></a>
 
-Åbn **Konfigurér**, vælg **Skærm**, og vælg **Kilde til måling af lys**.
+## Tilpas funktionen
 
-- Lad feltet stå tomt for at bruge panelets egen lyssensor, hvis både den aktive hardwareprofil og panelets aktuelle kontrol af tilgængelige funktioner viser, at sensoren er tilgængelig.
-- Vælg én belysningsstyrkeentitet i Home Assistant, hvis panelet mangler en egnet sensor, eller hvis en sensor et andet sted i rummet bedre afspejler det lys, folk oplever.
+Disse avancerede indstillinger vises, når **Automatisk lysstyrke** er slået til. Hvis de mangler, skal du vælge **Avanceret** øverst på siden.
 
-Panelet abonnerer kun på den valgte entitet i Home Assistant frem for på hele strømmen af tilstandsopdateringer. Hvis ingen af kilderne er tilgængelige, forbliver den adaptive regulering utilgængelig. Panelappen gætter ikke ud fra tidspunktet på dagen.
+- **Minimumniveau** er den laveste lysstyrke, som den automatiske regulering kan vælge. Du kan indstille den fra 4 % til 99 %. Hæv niveauet, hvis skærmen bliver for mørk.
+- **Maksimumniveau** sætter den øvre grænse for den automatiske lysstyrke fra 5 % til 100 %. Det skal ligge over det valgte minimum. Sænk niveauet, hvis skærmen bliver for lys.
+- **Følsomhed** bestemmer, hvor kraftigt skærmen reagerer på en vedvarende eller markant afvigelse fra de normale lysforhold. Standardværdien er 50 %. Sænk følsomheden, hvis skærmens lysstyrke ændrer sig brat, når en lampe tændes. Ved 0 % følger skærmen kun det lærte mønster.
 
-Når kilden er en belysningsstyrkeentitet i Home Assistant, kan panelet bruge op til syv dages eksisterende historik for entiteten som udgangspunkt for lysmønstret. Det giver den automatiske lysstyrke et udgangspunkt, mens panelet samler nye målinger. Det kræver, at entitetens tilstande registreres, og at historiktjenesten i Home Assistant er tilgængelig. Hvis den ikke leverer brugbar historik, begynder panelet at lære ud fra nye målinger.
+Ingen af niveauerne begrænser den manuelle indstilling af lysstyrken. I den indledende periode følger skærmen det målte lys uanset indstillingen for **Følsomhed**.
 
-<a id="turn-it-on-and-tune-it"></a>
+Diagrammet for de seneste syv dage viser det observerede interval, det lærte grundniveau og det foreslåede niveau.
 
-## Slå funktionen til, og tilpas den
+<a id="change-brightness-by-hand"></a>
 
-Slå **Automatisk lysstyrke** til på samme kort. Panelet gemmer op til syv dages historik over det omgivende lys og lærer det normale mønster for hvert tidspunkt på dagen. En kort stigning over det normale niveau, f.eks. når nogen tænder lyset i rummet, kan få panelet til at foreslå en lysstyrke over det lærte grundniveau.
+## Juster lysstyrken manuelt
 
-**Minimumniveau** angiver den laveste lysstyrke, som den automatiske regulering kan foreslå. Det lærte interval skaleres mellem **Minimumniveau** og **Maksimumniveau**. Minimum kan sættes fra 4 % til 99 %. Ved 4 % er bagbelysningen allerede på sit laveste niveau uden at slukke. En lavere grænse ville derfor ændre reguleringens værdi uden at ændre skærmen. Du kan stadig indstille et lavere niveau manuelt.
+Efter en manuel ændring har den automatiske regulering kun lidt indflydelse i starten og overtager gradvist helt i løbet af fire timer. Vælg **Genoptag fuld automatik** under **Konfigurér** for at vende tilbage til fuld automatisk regulering med det samme.
 
-**Maksimumniveau** sætter den øvre grænse for den automatiske lysstyrke fra 5 % til 100 %. Det skal ligge over det valgte minimum. Grænsen gælder kun automatisk regulering.
+<a id="start-learning-again"></a>
 
-**Følsomhed** bestemmer, hvor meget en afvigelse fra det lærte mønster skal påvirke skærmen, når panelet har vurderet, at afvigelsen er reel. Ved 0 % bruger panelet kun det lærte mønster. Lavere værdier giver roligere regulering. Standardværdien på 50 % giver lige meget plads til at justere i begge retninger. Panelet reagerer først på en kort stigning i lyset, når den har varet længe nok eller er steget kraftigt nok. I den indledende periode følger skærmen de udjævnede lysmålinger uanset følsomheden. Derefter træder indstillingen i kraft, mens modellen fortsat lærer.
+## Start indlæringen forfra
 
-Diagrammet for de seneste syv dage viser det observerede interval, det lærte grundniveau og det foreslåede niveau, både før og mens reguleringen er aktiv. Du kan se virkningen af ændringer i minimumniveau, maksimumniveau og følsomhed, inden du gemmer. Den gemte historik ændres ikke.
+Vælg **Nulstil indlært historik** ved siden af **Genoptag fuld automatik**, når du har flyttet panelet. Gør det samme, hvis den seneste uge ikke længere afspejler lysforholdene i rummet.
 
-Historikken er knyttet til den valgte kilde og til en overordnet rum- og tidskontekst, der bygger på placeringen og tidszonen i Home Assistant. En væsentlig ændring af placeringen, tidszonen eller kilden starter en særskilt historik, så panelet ikke bruger det mønster, det har lært under andre forhold.
+Når du bekræfter, sletter panelet de syv dages lysmålinger for den aktuelle kilde, placering og tidszone. Den valgte kilde og indstillingen for **Automatisk lysstyrke** bevares.
 
-<a id="manual-changes-and-recovery"></a>
+Hvis du skifter kilde til lysmålingerne, starter panelet en særskilt historik. Det samme sker ved en væsentlig ændring af placeringen eller tidszonen i Home Assistant.
 
-## Manuelle ændringer og nulstilling
-
-En manuel ændring af lysstyrken gælder som en midlertidig præference i fire timer, så panelet ikke straks modarbejder ændringen. Automatisk regulering starter med 20 % indflydelse og overtager gradvist helt i løbet af de fire timer. Vælg **Genoptag fuld automatik** for at ophæve præferencen med det samme.
-
-Vælg **Nulstil indlært historik**, hvis du har flyttet panelet eller skiftet lyskilden, eller hvis den seneste uge ikke længere afspejler lyset i rummet. Når du bekræfter, sletter panelet de syv dages historik for den aktuelle kilde og kontekst og begynder at lære på ny. Den valgte kilde og indstillingen for automatisk lysstyrke bevares.
-
-Adaptiv lysstyrke bruger Androids almindelige indstilling for skærmens lysstyrke og kræver ikke root. Adgangen til et bestemt panels lyssensor kan stadig afhænge af hardwaren. Den aktive profil og panelets aktuelle kontrol afgør, om sensoren er tilgængelig.
-
-<a id="home-assistant-control"></a>
+<a id="use-it-from-home-assistant"></a>
 
 ## Styring fra Home Assistant
 
-Hvis panelet stiller `switch.<panel>_auto_brightness` til rådighed, kan du slå samme regulering til og fra der. Skærmens lysstyrke styres stadig via `light.<panel>_screen`. En ændring fra Home Assistant giver derfor samme midlertidige præference som en ændring på panelet. Brug **Genoptag fuld automatik** på siden Konfigurér for straks at vende tilbage til det lærte niveau.
+Hvis panelet stiller `switch.<panel>_auto_brightness` til rådighed, kan du bruge den til at slå adaptiv lysstyrke til og fra. En ændring af `light.<panel>_screen` tæller som en manuel ændring.

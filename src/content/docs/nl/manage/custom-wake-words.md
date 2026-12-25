@@ -1,33 +1,94 @@
 ---
 title: Eigen activeringswoorden
-description: Een eigen activeringswoord trainen met microWakeWord, op een paneel importeren, over meerdere panelen verspreiden en afstellen.
-sourceCommit: 1969c9acf0faa42c05410c5b96af34f9e6b10eb4
+description: Importeer een microWakeWord-model op je panelen, test het, stel het af of train je eigen model.
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-De vier meegeleverde activeringswoorden zijn [microWakeWord](https://github.com/kahrendt/microWakeWord)-modellen. De [spraakassistent](/nl/manage/voice-assistant/) van een paneel kan ook compatibele, gekwantiseerde microWakeWord-streamingmodellen gebruiken. Deze pagina gaat over trainen, het manifest, het importeren van de bestanden en het testen.
+Je hebt twee bestanden nodig. Het ene is het manifest, een klein `.json`-bestand dat het model beschrijft. Het andere is het bijbehorende gekwantiseerde [microWakeWord](https://github.com/kahrendt/microWakeWord)-streamingmodel, een `.tflite`-bestand.
+
+Download twee bij elkaar horende bestanden uit een bron die je vertrouwt, zoals `models/v2/` in de [ESPHome-repository met activeringswoordmodellen](https://github.com/esphome/micro-wake-word-models). Of [train je eigen model](#training-a-model).
+
+<a id="importing-the-model"></a>
+
+## Het model importeren
+
+Open **Configureren** op een paneel met een microfoon. Staat op de kaart **Spraak** de tekst **Wijzigen in Alle panelen**, importeer het model dan voor alle panelen. Importeer het anders op één paneel.
+
+<a id="on-all-panels-panel-assistant-11"></a>
+
+### Op alle panelen (Panel Assistant 1.1)
+
+1. Open in de Panel Assistant-zijbalk **Alle panelen → Instellingen**.
+2. Klap de geavanceerde instellingen van de kaart **Spraakassistent** open. Kies onder **Activeringswoord toevoegen** de optie **Getraind activeringswoord importeren…** en druk op **Toevoegen**.
+3. Selecteer het `.json`- en `.tflite`-bestand samen.
+4. Controleer of het nieuwe woord onder **Activeringswoorden** is aangevinkt en kies op dezelfde kaart onder **Start** de bijbehorende [pipeline](/nl/manage/voice-assistant/#wake-words-and-pipelines).
+
+Zodra compatibele panelen met een microfoon die de gedeelde spraakinstellingen volgen verbinding maken, stuurt Panel Assistant het model ernaartoe.
+
+De ID van het activeringswoord is gebaseerd op de naam van het `.json`-bestand. Zijn er al andere bestanden met die ID, volg dan de stappen onder [Een gedeeld activeringswoord vervangen](#replacing-a-shared-wake-word).
+
+<a id="on-one-panel"></a>
+
+### Op één paneel
+
+Als je via de Panel Assistant-zijbalk importeert, deel je het model ook met andere compatibele panelen met een microfoon. Daarbij kan een gedeeld model met dezelfde ID worden vervangen. Wil je alleen op dit paneel importeren, open het paneel dan rechtstreeks via `http://<panel>:8888`.
+
+1. Open op het paneel de pagina **Configureren** en zoek **Getraind activeringswoord importeren** in de geavanceerde instellingen van de kaart **Spraak**.
+2. Selecteer het `.json`- en `.tflite`-bestand samen en druk op **Importeren**. Heb je een paneel in de Hardened-modus rechtstreeks vanaf een ander apparaat geopend, geef dan op dat paneel toestemming voor de import.
+3. Vink het activeringswoord aan onder **Activeringswoorden** en kies de bijbehorende pipeline onder **Pipelines voor activeringswoorden**. Doe dit in 1.0 op elk paneel dat het woord moet gebruiken.
+
+Hier is de ID gebaseerd op de naam van het `.tflite`-bestand. De ID moet met een letter beginnen en mag niet overeenkomen met die van een meegeleverd activeringswoord. Als je dezelfde ID opnieuw importeert, vervangt de nieuwe kopie de vorige, tenzij het paneel het nieuwe model niet kan uitvoeren.
+
+Het manifest mag maximaal 16 KiB groot zijn, het model maximaal 2 MiB.
+
+<a id="if-a-panel-does-not-take-the-model"></a>
+
+### Als een paneel het model niet accepteert
+
+Zoek in Home Assistant onder Reparaties naar [Activeringswoord behouden](/nl/home-assistant/repairs/#wake-word-kept) of [Activeringswoord geweigerd](/nl/home-assistant/repairs/#wake-word-refused). Voor een paneel dat niet verbonden is, verschijnt mogelijk geen reparatie.
+
+<a id="replacing-a-shared-wake-word"></a>
+
+### Een gedeeld activeringswoord vervangen
+
+In Panel Assistant 1.1:
+
+1. Geef het `.json`-bestand een andere naam. Alleen het `.tflite`-bestand hernoemen is niet genoeg.
+2. Open **Alle panelen → Instellingen** en importeer beide bestanden in de geavanceerde instellingen van de kaart **Spraakassistent**.
+3. Kies voor het nieuwe woord onder **Start** dezelfde optie als voor het oude en vink het oude woord uit. Hebben beide woorden dezelfde naam, dan staat het oude boven het nieuwe.
+4. Werkt het nieuwe woord op je panelen, kies dan **Verwijderen** bij het oude woord. Daarmee verwijder je het van alle panelen. Werkt het nieuwe woord niet, vink dan het oude weer aan en stel de optie onder **Start** opnieuw in.
+
+<a id="testing-and-tuning"></a>
+
+## Testen en afstellen
+
+1. Open in Panel Assistant 1.1 **Alle panelen → Logboeken** en filter op het logboek **App** van het paneel. Open in 1.0 `http://<panel>:8888/logs`.
+2. Laat **Info**-berichten zien en spreek het activeringswoord uit terwijl de spraakassistent luistert.
+3. Zoek naar een bijna-treffer, een score onder de drempel. Een voorbeeld is `wake word my_wake_word heard at 0.86, short of its cutoff`.
+
+**De scores blijven vaak net onder de drempel:** verhoog **Activeringsgevoeligheid** op de kaart **Spraak**. Of verlaag `probability_cutoff` in het manifest een beetje.
+
+**De spraakassistent wordt onterecht geactiveerd:** verlaag **Activeringsgevoeligheid** of verhoog `probability_cutoff`. Gebruik in Panel Assistant 1.1 de [activeringsopnamen](/nl/manage/voice-assistant/#wake-clips) om te horen waarop de spraakassistent reageerde.
+
+**Er verschijnt geen bijna-treffer:** controleer of de microfoon werkt en het activeringswoord is geselecteerd. Zeer lage scores komen niet in het logboek.
+
+**De herkenning blijft slecht:** train het model opnieuw met gevarieerdere voorbeelden.
+
+Importeer beide bestanden opnieuw nadat je het manifest of het model hebt gewijzigd. Volg voor een gedeeld activeringswoord in 1.1 de stappen onder [Een gedeeld activeringswoord vervangen](#replacing-a-shared-wake-word).
+
+<a id="training-a-model"></a>
 
 ## Een model trainen
 
-microWakeWord is een afzonderlijk opensourceproject van Kevin Ahrendt met een Apache-2.0-licentie. Het [trainingsnotebook](https://github.com/kahrendt/microWakeWord/blob/main/notebooks/basic_training_notebook.ipynb) doorloopt het hele proces en is de gezaghebbende referentie. In grote lijnen:
+Volg het [microWakeWord-trainingsnotebook](https://github.com/kahrendt/microWakeWord/blob/main/notebooks/basic_training_notebook.ipynb) van Kevin Ahrendt. Je kiest je activeringszin en het notebook maakt gesproken voorbeelden, traint het model en exporteert een `.tflite`-bestand. [Schrijf daarna het bijbehorende manifest](#writing-the-manifest).
 
-1. **Kies een zin en genereer synthetische voorbeelden.** Je stelt de doelzin in en het notebook gebruikt [piper-sample-generator](https://github.com/rhasspy/piper-sample-generator) om tot 1.000 uitgesproken voorbeelden met verschillende stemmen te synthetiseren.
-2. **Breid de voorbeelden uit.** Het notebook voegt effecten aan de synthetische audio toe (equalisatie, vervorming, toonhoogteverschuiving, convolutie met ruimte-impulsresponsen en achtergrondgeluid en muziek uit voorbeelddatasets met audio), zodat het model niet alleen één schone opname leert herkennen.
-3. **Train.** Het model traint een instelbaar aantal stappen en wordt daarna van een niet-streamend model omgezet naar de streamende vorm die het paneel werkelijk uitvoert. Volgens het notebook is trainen in Google Colab bruikbaar, maar merkbaar trager dan met een lokale GPU.
-4. **Exporteer.** Het getrainde model wordt geëxporteerd als een gekwantiseerd, streamend TensorFlow Lite-bestand. Dit is het `.tflite`-bestand dat je importeert.
+Volgens het notebook zijn modellen die met de bijbehorende voorbeelddatasets zijn getraind, geschikt voor persoonlijk, niet-commercieel gebruik.
 
-Is er al een kant-en-klaar model voor je zin, download dan het JSON-manifest en het bijbehorende model uit een bron die je vertrouwt. De [ESPHome-repository met activeringswoordmodellen](https://github.com/esphome/micro-wake-word-models) met Apache-2.0-licentie publiceert zulke paren onder `models/v2/`. Het paneel controleert nog steeds of zijn engine het model kan uitvoeren. Volgens het notebook zijn modellen die met zijn voorbeelddatasets zijn getraind geschikt voor persoonlijk, niet-commercieel gebruik.
+<a id="writing-the-manifest"></a>
 
 ## Het manifest schrijven
 
-Elk activeringswoord heeft naast het `.tflite`-bestand een klein JSON-manifest nodig. Gebruik de microWakeWord-indeling versie 2 van ESPHome als uitgangspunt. Ook een manifest in die indeling moet binnen de limieten van het paneel blijven.
-
-- `"type"`: altijd `"micro"`.
-- `"model"`: de naam van het `.tflite`-bestand (zonder schuine strepen).
-- `"micro"` bevat `probability_cutoff` (0 tot 1), `feature_step_size` (een positief geheel getal in milliseconden) en `sliding_window_size` (een positief geheel getal). In versie 1.1 beperken de paneel-app en integratie deze laatste twee waarden respectievelijk tot 1–30 ms en 1–1.000 scores. De meegeleverde modellen gebruiken een stap van 10 ms.
-
-Optionele velden: `wake_word` (de zin die in de interface wordt getoond; standaard de id van het activeringswoord als het ontbreekt), `author`, `website`, `trained_languages`, `version` en `micro.tensor_arena_size` (tot 1 MiB). `minimum_esphome_version` in het voorbeeld is ESPHome-metadata.
-
-Dit is het meegeleverde Hey Jarvis-manifest als voorbeeld van de structuur:
+Pas dit voorbeeld, het meegeleverde Hey Jarvis-manifest, aan je model aan:
 
 ```json
 {
@@ -48,35 +109,14 @@ Dit is het meegeleverde Hey Jarvis-manifest als voorbeeld van de structuur:
 }
 ```
 
-### `probability_cutoff` en `sliding_window_size` kiezen
+| Veld                  | Waarde                                                                                                                                                                             |
+| --------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `type`                | `micro`                                                                                                                                                                            |
+| `model`               | De naam van het `.tflite`-bestand, zonder pad naar de map                                                                                                                          |
+| `probability_cutoff`  | 0 tot 1. Een hogere waarde geeft minder onterechte activeringen, maar ook meer gemiste activeringen. De meegeleverde modellen gebruiken `0.9` tot `0.97`.                          |
+| `feature_step_size`   | Hele milliseconden, 1 tot 30 in versie 1.1. De meegeleverde modellen gebruiken 10.                                                                                                 |
+| `sliding_window_size` | Het aantal scores waarover het gemiddelde wordt berekend, 1 tot 1.000 in versie 1.1. Een kleiner venster reageert sneller, een groter venster filtert kortstondige ruis beter weg. |
+| `wake_word`           | Optioneel. De naam die in de instellingen verschijnt. Standaard is dit de ID.                                                                                                      |
+| `tensor_arena_size`   | Optioneel, maximaal 1 MiB                                                                                                                                                          |
 
-Beide wegen onterechte tegen gemiste activeringen af. Geen van beide heeft één juiste waarde voor elk model:
-
-- **`probability_cutoff`** is de betrouwbaarheidsdrempel die het model moet overschrijden om een detectie te melden. Verhoog je die, dan reageert het paneel minder vaak op iets wat alleen op de zin lijkt, maar mist het ook eerder een echte, zachtere of losser uitgesproken versie. Verlagen geeft de omgekeerde afweging. De meegeleverde modellen zitten rond `0.97`; het trainingsnotebook adviseert de drempel aan te passen op basis van de werkelijke prestaties van je model, in plaats van te veronderstellen dat één getal past.
-- **`sliding_window_size`** bepaalt hoeveel opeenvolgende modelscores worden gemiddeld voordat het paneel beslist te reageren. Een kleiner venster reageert sneller maar is gevoeliger voor één ruispiek; een groter venster vlakt die af ten koste van een iets tragere reactie.
-
-Begin met de waarden die de documentatie van je model of je notebookrun voorstelt, importeer het en stel het daarna af met het eigen logboek van bijna-treffers, zoals beschreven bij [Testen en afstellen](#testen-en-afstellen).
-
-## Het model importeren
-
-### Via de pagina Configureren van het paneel
-
-Gebruik deze methode op een paneel met een microfoon waarvan je de activeringswoorden op het paneel beheert. Open **Configureren** en zoek op de kaart **Spraak** naar **Getraind activeringswoord importeren**. Klap de geavanceerde instellingen zo nodig open. Toont **Configureren** de tekst **Wijzigen in All panels**, importeer dan via **Alle panelen → Instellingen**. Selecteer het `.json`-manifest en het `.tflite`-bestand samen en klik op **Importeren**. In versie 1.0.7 van de paneel-app moet je op het paneel toestemming geven als je de import op afstand rechtstreeks op een paneel in de Hardened-modus opent. Het paneel valideert het model met zijn eigen engine. Mislukt de controle, dan blijft een eerder geïmporteerde kopie met dezelfde ID behouden. Het manifest mag maximaal 16 KiB groot zijn, het model 2 MiB.
-
-Deze methode leidt de ID af van de naam van het `.tflite`-bestand. Het paneel maakt de bestandsnaam zonder extensie klein, vervangt reeksen tekens buiten a–z en 0–9 door underscores, verwijdert underscores aan het begin en einde en gebruikt maximaal 64 tekens. De ID moet met een letter beginnen. De ID van een meegeleverd activeringswoord hergebruiken kan niet. Een geslaagde import met dezelfde ID vervangt de eerder geïmporteerde kopie op dat paneel.
-
-Na een lokale import kun je het activeringswoord kiezen. Vink het aan onder **Activeringswoorden** en kies de pipeline onder **Pipelines voor activeringswoorden**. Als Home Assistant de bijgewerkte spraakconfiguratie van het paneel ontvangt, verschijnt het model ook in de lijst met activeringswoorden van de Assist-entiteit van het paneel.
-
-### Op meerdere panelen
-
-**Met versie 1.1 van de integratie en compatibele paneel-apps.** Open in de Panel Assistant-zijbalk **Alle panelen → Instellingen** en zoek de kaart **Spraakassistent**. Klap de geavanceerde instellingen open. Kies onder **Activeringswoord toevoegen** de optie **Getraind model voor een activeringswoord importeren…**, klik op **Toevoegen** en selecteer het `.json`- en `.tflite`-bestand samen. Bij deze methode is de ID gebaseerd op de naam van het `.json`-bestand. Geef beide bestanden dezelfde naam vóór de extensie als je ook lokaal op een paneel importeert.
-
-Panel Assistant controleert de upload en bewaart de gedeelde kopie in Home Assistant. Het stuurt het model bij verbinding naar compatibele panelen met een microfoon die de gedeelde spraakinstellingen volgen. Elk paneel controleert het model met zijn eigen engine. Panel Assistant selecteert het activeringswoord ook centraal als er nog plaats is. Controleer of het onder **Activeringswoorden** is geselecteerd en kies de pipeline op dezelfde kaart. Bewaart Panel Assistant al andere bestanden onder die ID, verwijder dan eerst het gedeelde activeringswoord of importeer een paar met een nieuwe ID.
-
-**Met versie 1.0.7 van de paneel-app en de integratie.** Een import rechtstreeks op een paneel blijft op dat paneel. Selecteer in de Panel Assistant-zijbalk een paneel en kies **Configureren** om het model te delen. Zodra dat paneel het model heeft gevalideerd, bewaart Panel Assistant een gedeelde kopie en stuurt het die naar andere compatibele panelen met een microfoon. Een nieuwere import via de zijbalk kan een eerder gedeelde kopie met dezelfde ID vervangen. Selecteer het activeringswoord en de pipeline afzonderlijk op elk paneel om het te gebruiken.
-
-Vindt Panel Assistant onder de gedeelde ID een ander model dat het niet herkent als een eerdere gedeelde kopie, dan laat het dat model staan en meldt het een [reparatie voor het behouden activeringswoord](/nl/home-assistant/repairs/#wake-word-kept). Weigert het paneel het model tijdens de installatie, zoek dan de [reparatie voor het geweigerde activeringswoord](/nl/home-assistant/repairs/#wake-word-refused) en lees de reden. Bij een ontbrekende verbinding of een niet-ondersteunde installatieopdracht kan het bij een waarschuwing blijven.
-
-## Testen en afstellen
-
-Kies **Bezoeken** op de apparaatpagina van het paneel in Home Assistant en open **Logs**. Kun je het paneel direct bereiken op de standaardpoort, gebruik dan `http://<panel>:8888/logs`. In Panel Assistant 1.1 kun je ook **Alle panelen → Logboeken** openen en filteren op het paneel en de bron **App**. Zorg dat het logboek **Info**-berichten toont. Spreek een geselecteerd activeringswoord uit terwijl de spraakassistent luistert. De app kan een bijna-treffer vastleggen, bijvoorbeeld `wake word my_wake_word heard at 0.86, short of its cutoff`, met de hoogste gemiddelde score van die poging. Blijven de scores net onder de drempel, probeer dan een iets lagere `probability_cutoff` in het manifest of verhoog **Activeringsgevoeligheid** op de kaart **Spraak** van het paneel. Zie je geen bijna-treffer, controleer dan de microfoon en de selectie van het activeringswoord. Scores onder de diagnosedrempel leveren geen regel voor een bijna-treffer op. Blijft de herkenning slecht, probeer dan gevarieerdere trainingsvoorbeelden. In Panel Assistant 1.1 bewaren [opnamen vóór activering](/nl/manage/voice-assistant/#opnamen-vóór-activering) het geluid vóór de activering. Zo kun je horen waarop het paneel reageerde en de opnamen als WAV-bestanden downloaden met het activeringswoord en de score.
+`author`, `website`, `trained_languages` en `version` zijn ook optioneel. `minimum_esphome_version` is ESPHome-metadata. Begin met de drempelwaarde en venstergrootte die in de documentatie van je model of in de uitvoer van je notebook worden aanbevolen.

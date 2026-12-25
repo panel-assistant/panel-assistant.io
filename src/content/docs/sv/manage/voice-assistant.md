@@ -1,103 +1,111 @@
 ---
 title: Röstassistent
-description: Använd panelens mikrofon som röstassistent för Assist i Home Assistant. Väckningsord, röstflöden, utrop och felsökning.
+description: Slå på panelens röstassistent för Assist i Home Assistant, välj väckningsord och röstflöden och lös vanliga problem.
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-En panel med mikrofon kan fungera som röstassistent för [Assist](https://www.home-assistant.io/voice_control/) i Home Assistant. Den lyssnar efter ett väckningsord, strömmar ditt kommando till Home Assistant och läser upp svaret i panelens högtalare. Du behöver inte lägga till en separat enhet. Röstassistenten är en `assist_satellite.<panel>`-entitet på panelens befintliga enhet i Home Assistant och använder samma anslutning för ljudet.
-
-:::note
-Kortet **Röst** visas om enhetsprofilen anger att det finns en mikrofon. Det visas också om Android rapporterar en inbyggd mikrofon och profilen inte anger något om den. En mikrofon som inte har verifierats måste klara panelens inspelningstest innan den börjar lyssna. Om profilen uttryckligen anger att mikrofon saknas visas inte kortet.
-:::
+En panel med mikrofon kan ta emot talade kommandon för [Assist](https://www.home-assistant.io/voice_control/) i Home Assistant och läsa upp svaren.
 
 <a id="turn-it-on"></a>
 
 ## Slå på röstassistenten
 
-Röstassistenten är på som standard vid en ny installation om enhetsprofilen anger att panelen har en mikrofon. Sparade inställningar behålls. Om kortet **Röst** visas på en annan panel kan du slå på **Röstassistent** där. Stäng av inställningen om du vill att panelen ska sluta lyssna efter väckningsord.
+Du behöver ett Assist-flöde med både tal till text och talsyntes. Home Assistant kallar ett flöde för en assistent, och den assistent som skapas åt dig kan sakna båda funktionerna. Följ [Home Assistants dokumentation för Assist](https://www.home-assistant.io/voice_control/) för att lägga till dem.
 
-1. Välj **Besök** på panelens enhetssida i Home Assistant och öppna sedan **Konfigurera** (till exempel från `http://<panel>:8888/` med standardporten).
-2. Slå på **Röstassistent** på kortet **Röst**.
-3. Markera de väckningsord som panelen ska lyssna efter under **Väckningsord**.
-4. Välj vilket Assist-flöde varje markerat väckningsord ska använda under **Röstflöden per väckningsord**.
+1. Välj **Besök** på panelens enhetssida i Home Assistant och öppna sedan **Konfigurera**.
+2. Slå på **Röstassistent** på kortet **Röst**. Den kan redan vara på efter en ny installation.
+3. Välj väckningsord:
+   - **Om kortet Röst visar Ändra i Alla paneler**, öppna **Alla paneler → Inställningar** i sidofältet i Panel Assistant. Markera väckningsorden på kortet **Röstassistent**.
+   - **Annars** markerar du dem under **Väckningsord** på panelens kort **Röst**.
+4. Om du vill ge ett väckningsord ett eget röstflöde, till exempel för ett annat språk, öppnar du kortets avancerade inställningar. På panelens kort **Röst** väljer du **Röstflöden per väckningsord**.
 
-När röstassistenten är av släpper den sina reservationer av mikrofonen. När en ansluten, kompatibel panel rapporterar att röstassistenten är av inaktiverar Panel Assistant-integrationen panelens Assist-entitet i Home Assistant. En annan aktiv funktion, till exempel rumsljudet från en kamera, kan fortfarande använda mikrofonen.
+Om reglaget **Röstassistent** saknas rapporterar panelen ingen mikrofon. Information om panelens mikrofon och högtalare kan finnas på dess [hårdvarusida](/sv/hardware/).
+
+Stäng av **Röstassistent** om du vill att panelen ska sluta lyssna efter väckningsord. En annan funktion, till exempel kamerans rumsljud, kan fortfarande använda mikrofonen.
+
+Använd [**Tysta mikrofonen**](#settings) för att stoppa all lyssning (Panel Assistant 1.1 med panelappen 1.1). Med panelappen 1.0 stänger du av **Röstassistent** och, om alternativet visas, **Kamera** på sidan **Konfigurera**.
 
 <a id="wake-words-and-pipelines"></a>
 
 ## Väckningsord och röstflöden
 
-Panelen har fyra väckningsord från början: **Okay Nabu**, **Hey Jarvis**, **Hey Mycroft** och **Alexa**. Flera kan vara aktiva samtidigt. Du kan koppla dem till olika Assist-flöden, så att panelen till exempel svarar på olika språk eller använder olika konversationsagenter beroende på ordet. Med standardvalet används det flöde som Home Assistant för närvarande föredrar. Om ett valt flöde senare tas bort återgår ordet också till det föredragna flödet.
+Panelen har fyra väckningsord från början: **Okay Nabu**, **Hey Jarvis**, **Hey Mycroft** och **Alexa**. Du kan använda flera samtidigt eller lägga till och [finjustera](/sv/manage/custom-wake-words/#testing-and-tuning) [egna väckningsord](/sv/manage/custom-wake-words/). Ett väckningsord använder Home Assistants föredragna röstflöde om du inte väljer ett annat.
 
-Du kan även ändra aktiva väckningsord i Home Assistant. Assist-entitetens egna inställningar, under **Inställningar → Röstassistenter** eller på panelens enhetssida, visar samma lista och sparar ändringar på panelen. Välj vilket flöde varje väckningsord ska använda på panelens konfigurationssida.
+- **Panel Assistant 1.1 med panelappen 1.1:** Paneler med mikrofon delar en lista med väckningsord och röstflöden. Från början innehåller listan de ord som panelerna redan använder, så en panel kan börja lyssna efter ett nytt ord. När listan har skapats går det inte längre att ändra väckningsorden i Assist-entitetens inställningar.
+- **Panelappen 1.0:** Varje panel har kvar sina egna väckningsord och röstflöden på sidan Konfigurera.
+- **Panel Assistant 1.0:** Du kan också ändra väckningsorden, men inte deras röstflöden, under **Inställningar > Röstassistenter**.
 
-Panelen känner själv igen väckningsorden, utan hjälp från molnet eller Home Assistant-servern. Den börjar skicka ljud till Home Assistant först när den hör ett väckningsord och fortsätter bara medan taligenkänningen tar emot ditt kommando. Överföringen upphör så snart Home Assistant meddelar att kommandot är slut. Undantaget är **Spara ljudklipp före väckning**. Med funktionen på skickar panelen också de 3 sekunderna med ljud före varje väckning som startar ett samtal, så att du kan höra vad panelen reagerade på ([Ljudklipp före väckning](#ljudklipp-före-väckning)).
+Panelen känner själv igen väckningsorden. Medan röstassistenten väntar på ett väckningsord skickar panelen inget ljud till Home Assistant.
 
-Vill du använda ett annat väckningsord? Se [egna väckningsord](/sv/manage/custom-wake-words/).
+Efter väckningen skickar panelen ljud tills ditt kommando är slut. Om [**Spara ljudklipp före väckning**](#wake-clips) är på skickar panelen också de 3 sekunderna med ljud före väckningen.
 
-<a id="what-the-panel-shows"></a>
+Följdfrågor, samtal som startas av en automation och kontrollpanelens Assist-knapp kräver inget väckningsord. Inspelning på kontrollpanelen och kamerans rumsljud kan också använda mikrofonen.
 
-## Det här visar panelen
+<a id="during-a-conversation"></a>
 
-En kort ljudsignal och en ring som breder ut sig visar när panelen hör ett väckningsord. Medan panelen lyssnar, tänker eller svarar får skärmens kanter en svag färg som pulserar långsamt. Färgen visar vilket röstflöde som svarar. Panel Assistant tilldelar varje flöde en färg första gången någon panel använder det och behåller den, så att samma flöde har samma färg på alla paneler i hemmet. Du behöver inte ställa in något.
+## Under ett samtal
 
-Om flödets konversationsagent ställer en följdfråga börjar panelen lyssna igen automatiskt. Du behöver inte upprepa väckningsordet.
+En kort ljudsignal och en ring som breder ut sig visar när panelen hör ett väckningsord. Skärmens kanter pulserar i en färg som visar vilket röstflöde som används. Om agenten ställer en följdfråga börjar panelen lyssna igen utan att du behöver upprepa väckningsordet.
 
-I Panel Assistant 1.1 kan panelen börja läsa upp svaret så fort det första ljudet kommer, när Home Assistant strömmar det. Om konversationsagenten ställer en följdfråga börjar panelen lyssna igen när svaret har spelats upp.
+I Panel Assistant 1.1 sänks eller stängs ljudet av på mediespelare som spelar i panelens område under samtalet. Därefter återställs ljudet. Om du vill förhindra detta öppnar du steget **Röst** i panelens inställningar i Home Assistant. Stäng av **Sänk volymen för andra spelare i området medan panelen lyssnar**.
+
+Om två enheter rapporterar samma väckningsord inom två sekunder ignorerar Assist den andra rapporten, även om enheterna tillhör olika områden. Ge dem olika väckningsord för att välja vilken enhet som svarar. Om de delar listan **Alla paneler** stänger du av **Röstassistent** på den enhet som inte ska svara.
 
 <a id="announcements-and-starting-a-conversation"></a>
 
 ## Gör ett utrop eller starta ett samtal
 
-När röstassistenten är på läser `assist_satellite.announce` upp ett meddelande på panelen från valfri automation eller valfritt skript, vid behov med en kort ljudsignal först. `assist_satellite.start_conversation` läser upp en fråga och lyssnar sedan efter svaret. Home Assistant tillåter det bara med en konversationsagent som själv kan starta ett samtal. Den inbyggda Home Assistant-agenten har inget sådant stöd. Båda åtgärderna kräver att röstassistenten är på. På paneler utan mikrofon, eller när röstassistenten är av, kan du använda panelens mediaspelare med valfri talsyntesröst. Se [talsyntes](/sv/manage/text-to-speech/#use-a-text-to-speech-voice).
+De här åtgärderna kräver att **Röstassistent** är på:
 
-## Andra spelare i rummet
+- **`assist_satellite.announce`** läser upp ett meddelande, med en valfri ljudsignal först.
+- **`assist_satellite.start_conversation`** läser upp en uppmaning och lyssnar sedan efter svaret. Konversationsagenten måste ha stöd för detta. Home Assistants inbyggda agent har inget sådant stöd.
 
-I Panel Assistant 1.1 finns **Sänk volymen för andra spelare i området medan panelen lyssnar** i steget **Röst** i panelens inställningar i Home Assistant. Inställningen är på som standard. Mediaspelare från alla integreringar som spelar i panelens område får sänkt volym eller tystas under samtalet. Därefter återställs ljudet. Bara panelen som vann väckningen sänker ljudet för de andra spelarna.
-
-<a id="several-assistants-in-one-room"></a>
-
-## Flera assistenter i samma rum
-
-Om två enheter rapporterar samma väckningsord till Assist på samma Home Assistant-instans inom två sekunder ignorerar Assist den andra rapporten. Det gäller även om enheterna tillhör olika områden. Ge dem olika väckningsord för att välja vilken enhet som svarar.
+Om panelen saknar mikrofon eller röstassistenten är av kan du använda [talsyntes](/sv/manage/text-to-speech/#use-a-text-to-speech-voice).
 
 <a id="the-dashboards-own-assist-button"></a>
 
 ## Kontrollpanelens egen Assist-knapp
 
-Från och med panelappen 1.1 kan du starta panelens röstassistent via antingen HTTP eller HTTPS med Home Assistants egen Assist-knapp, när **Röstassistent** är på och mikrofonen går att använda. Om panelen saknar inbyggt stöd för Assist visar Home Assistant sin egen Assist-dialog.
+Från och med panelappen 1.1 kan du starta panelens röstassistent via HTTP eller HTTPS med Home Assistants egen Assist-knapp. **Röstassistent** måste vara på och mikrofonen måste gå att använda. Annars öppnar Home Assistant sin egen Assist-dialog. Om mikrofonen är tystad säger panelen att den inte kan lyssna.
 
-Inspelning i webbläsaren kräver att Home Assistant laddas via HTTPS. Endast sidor från samma webbursprung som Home Assistant får använda mikrofonen. Sidor från andra ursprung kan inte spela in ljud ens om de är inbäddade i kontrollpanelen. Lyssningen efter väckningsord pausas medan en sida spelar in och återupptas när den slutar.
-
-Stäng av **Instrumentpanelens mikrofon** under **Konfigurera → Kontrollpanel** för att stoppa inspelning i webbläsaren. Inställningen styr bara webbläsarens inspelning.
+Från och med panelappen 1.1 kan en sida på kontrollpanelen spela in ljud om Home Assistant laddas via HTTPS. Lyssningen efter väckningsord pausas medan en sida spelar in. Stäng av **Kontrollpanelens mikrofon** under Konfigurera → Kontrollpanel för att förhindra inspelning på kontrollpanelen.
 
 <a id="settings"></a>
 
 ## Inställningar
 
-Kortet **Röst** har fler inställningar än listan med väckningsord.
+Öppna de avancerade inställningarna på kortet **Röst** för att se följande:
 
-- **Känslighet för väckningsord:** Låg, Normal eller Hög. Hög sänker modellens tröskel, så att panelen reagerar lättare men också oftare kan väckas av misstag. Låg kräver en tydligare träff.
-- **Mikrofonförstärkning (dB):** Förstärker bara ljudet som skickas till Home Assistant för transkribering. Ljudet som analyseras för väckningsord påverkas inte. Höj värdet om väckningsordet fungerar men panelen missar eller missuppfattar kommandon från andra sidan rummet.
-- **Ljudkälla:** Den ljudkälla i Android som används för mikrofoninspelningen. Behåll standardvärdet `voice_recognition` om du inte har fått andra instruktioner.
+- **Känslighet för väckningsord:** Låg, Normal eller Hög. Med Hög vaknar panelen lättare, men också oftare av misstag.
+- **Mikrofonförstärkning (dB):** Höj värdet om panelen vaknar men missuppfattar kommandon från andra sidan rummet.
+- **Ljudkälla:** Behåll `voice_recognition` om du inte har fått andra instruktioner.
 
-Panel Assistant 1.1 och panelappen 1.1 lägger till de här inställningarna på kortet **Röst**:
+Panel Assistant 1.1 och panelappen 1.1 lägger till de här inställningarna på kortet Röst:
 
-- **Tysta mikrofonen** stoppar all lyssning på panelen, inklusive väckningsord, Assist, kamerans rumsljud och sidor på kontrollpanelen. Ett pågående samtal på kontrollpanelen, till exempel via ett porttelefonkort, förblir anslutet men skickar bara tystnad. Android kan därför fortfarande visa att mikrofonen används. Inställningen finns också som ett reglage på panelens enhet i Home Assistant, så att en automation kan tysta mikrofonen. På paneler med egen mikrofonavstängning i Android fungerar den separat.
-- **Sensor för ljudnivå i rummet** är av som standard. Sensorn **Ljudnivå i rummet** rapporterar ljudnivån till Home Assistant i decibel över panelens nivå i ett tyst rum. Bara mätvärdet lämnar panelen. Funktionen spelar inte in eller skickar ljud. När röstassistenten är av aktiverar den här inställningen mikrofonen enbart för mätningen.
-- **Anpassad röstvolym** är av som standard. Den använder ljudnivån för att spela upp svar och utrop svagare i ett tyst rum och upp till panelens volym i ett bullrigt rum. Sensorn för ljudnivå i rummet måste vara på. Musik och andra medier behåller panelens volym. **Adaptiv volym i ett tyst rum (%)** anger den lägre volymen. Standardvärdet är 40 % av panelens volym.
+- **Tysta mikrofonen:** Stoppar all lyssning på panelen, inklusive väckningsord, Assist, kamerans rumsljud och sidor på kontrollpanelen. Inställningen finns också som ett reglage på panelens enhet i Home Assistant.
+- **Sensor för ljudnivå i rummet** (av som standard): Sensorn Ljudnivå i rummet rapporterar ljudnivån i decibel över panelens egen nivå i ett tyst rum. Inget ljud spelas in eller skickas. Sensorn använder mikrofonen även när röstassistenten är av.
+- **Adaptiv röstvolym** (av som standard): Spelar upp svar och utrop med lägre volym i ett tyst rum. Sensorn för ljudnivå i rummet måste vara på. **Adaptiv volym i ett tyst rum (%)** anger den lägre volymen. Standardvärdet är 40 % av panelens volym.
+
+<a id="wake-clips"></a>
 
 ## Ljudklipp före väckning
 
-**Spara ljudklipp före väckning** sparar de 3 sekunderna med ljud före varje väckning som startar ett samtal och skickar klippet till Home Assistant. Du kan höra vad panelen reagerade på, till exempel om den vaknade av misstag eller om du [tränar ett väckningsord](/sv/manage/custom-wake-words/#testing-and-tuning). Funktionen kräver Panel Assistant 1.1 och panelappen 1.1 och är bara tillgänglig medan panelen är ansluten till Panel Assistant.
+Med **Spara ljudklipp före väckning** kan du höra vad panelen reagerade på. Vid varje väckning som startar ett samtal skickar funktionen ljudet från de 3 föregående sekunderna till Home Assistant.
 
-På kortet **Röst** anger du en sluttid för insamlingen genom att välja 1 timme, 1 dag eller 7 dagar. Insamlingen slutar automatiskt när tiden är ute. Home Assistant raderar varje klipp 30 dagar efter inspelningen. Klippen ingår inte i Home Assistants säkerhetskopior. På panelens sida **Konfigurera** i Panel Assistant kan du spela upp eller radera enskilda klipp och ladda ned eller radera alla klipp på en gång. Varje klipp visar väckningsordet, dess poäng och om ett kommando följde. Bara panelens ägare kan slå på funktionen. Varken Panel Assistant, profiler eller importerade inställningar kan aktivera den.
+Funktionen kräver Panel Assistant 1.1 och panelappen 1.1. Den visas bara medan panelen är ansluten till Panel Assistant.
+
+1. Öppna de avancerade inställningarna på kortet **Röst** på själva panelen eller på panelens sida Konfigurera i Panel Assistant.
+2. Välj att spara klipp i 1 timme, 1 dag eller 7 dagar. Därefter slutar insamlingen automatiskt.
+3. På sidan Konfigurera i Panel Assistant kan du spela upp, ladda ned eller radera klippen.
+
+Home Assistant raderar varje klipp cirka 30 dagar efter att ha tagit emot det. Klippen ingår inte i Home Assistants säkerhetskopior.
 
 <a id="troubleshooting"></a>
 
 ## Felsökning
 
-**Panelen vaknar aldrig.** Kontrollera att **Röstassistent** är på och att ordet du säger är markerat under **Väckningsord**. Prova **Hög** under **Känslighet för väckningsord** och tala från platsen där du normalt använder panelen, på normalt avstånd från mikrofonen.
+**Panelen vaknar aldrig.** Kontrollera att **Röstassistent** är på och att ditt väckningsord är markerat. Ställ sedan in [**Känslighet för väckningsord**](#settings) på Hög.
 
-**Panelen vaknar men förstår inte kommandot.** Höj **Mikrofonförstärkning (dB)** lite och försök igen. Det påverkar bara ljudet som skickas för transkribering och gör inte i sig att panelen vaknar lättare. När du tränar ett eget väckningsord kan du också se nära träffar och deras poäng i panelloggen. På så sätt ser du hur nära ett missat väckningsord var att utlösa panelen. Se [egna väckningsord](/sv/manage/custom-wake-words/#testing-and-tuning).
+**Panelen vaknar men förstår inte kommandot eller visar Uppfattade inte det.** Kontrollera att väckningsordets röstflöde har både tal till text och talsyntes. Höj sedan [**Mikrofonförstärkning (dB)**](#settings) lite.
 
-**Assist-entiteten är otillgänglig eller inaktiverad.** Kontrollera att panelen är ansluten till Home Assistant och att **Röstassistent** är på. Från och med version 1.0.0 av både panelappen och integrationen kan du slå på röstassistenten på en ansluten, kompatibel panel genom att aktivera Assist-entiteten igen i Home Assistant. Det fungerar när integrationen inaktiverade entiteten för att röstassistenten var av. Du kan också slå på **Röstassistent** på panelens sida **Konfigurera** om alternativet finns där.
+**Assist-entiteten är otillgänglig eller inaktiverad.** Kontrollera att panelen är ansluten till Home Assistant och att **Röstassistent** är på. Panel Assistant inaktiverar entiteten när en ansluten, kompatibel panel rapporterar att röstassistenten är av.

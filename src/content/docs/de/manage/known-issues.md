@@ -1,19 +1,25 @@
 ---
 title: Bekannte Probleme
-description: Bekannte Einschränkungen von Panel Assistant und der passenden Panel-App und was du jeweils tun kannst.
-sourceCommit: 1969c9acf0faa42c05410c5b96af34f9e6b10eb4
+description: Bekannte Einschränkungen von Panel Assistant und der Panel-App und was du jeweils tun kannst.
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-Diese Seite nennt bekannte Einschränkungen und was du jeweils tun kannst. Melde alles Weitere im [Issue-Tracker](https://github.com/panel-assistant/ha-integration/issues) mit dem Panelmodell und deiner Beobachtung.
+Melde weitere Probleme im [Issue-Tracker](https://github.com/panel-assistant/ha-integration/issues). Gib das Panelmodell an und beschreibe, was du beobachtet hast.
 
-## Sprachsteuerung ist anfangs eingeschaltet, wenn das Geräteprofil ein Mikrofon angibt
+<a id="voice-can-start-switched-on"></a>
 
-Sprachsteuerung ist standardmäßig eingeschaltet, wenn das Geräteprofil des Panels ein Mikrofon angibt, sofern du sie nicht bereits ausgeschaltet hattest. Wenn das Panel nicht auf ein Aktivierungswort lauschen soll, schalte **Sprachassistent** unter **Sprachassistent** auf der Seite **Konfiguration** des Panels aus.
+## Die Sprachsteuerung kann anfangs eingeschaltet sein
 
-## Nach vollständigem Ausschalten des Bildschirms kann eine Bildschirmsperr-PIN nötig sein
+Wenn das Panel nicht auf ein Aktivierungswort lauschen soll, öffne die [Seite **Konfigurieren**](/de/manage/voice-assistant/#turn-it-on) des Panels und deaktiviere unter **Sprache** die Option **Sprachassistent**. Wenn Panel Assistant bereits weiß, dass das Panel ein Mikrofon hat, ist die Sprachsteuerung anfangs eingeschaltet, es sei denn, du hast sie zuvor ausgeschaltet.
 
-Auf Panels, deren Weg zum Ausschalten des Bildschirms das Android-Bildschirmzeitlimit oder die Geräteadministration nutzt, kann beim Aufwecken eine eingerichtete Bildschirmsperr-PIN erforderlich sein. Entferne die PIN, wenn das Panel direkt mit seinem Dashboard aufwachen soll.
+<a id="the-panel-may-ask-for-its-pin-when-it-wakes"></a>
 
-## Beim Wiederherstellen einer Sicherung auf einem Panel ohne Root können Einstellungen übersprungen werden
+## Beim Aufwachen kann das Panel nach seiner PIN fragen
 
-Eine Einstellungssicherung von einem gerooteten Panel kann Einstellungen enthalten, die ein Panel ohne Root nicht anwenden kann. Die Wiederherstellung listet übersprungene, nicht verfügbare Einstellungen auf und wendet die unterstützten Einstellungen an. Prüfe das Ergebnis auf übersprungene Einstellungen oder Fehler.
+Entferne die PIN der Bildschirmsperre, wenn das Panel direkt mit seinem Dashboard aufwachen soll. Manche Panels können sich sperren, wenn sich der Bildschirm ausschaltet.
+
+<a id="a-panel-without-root-can-skip-restored-settings"></a>
+
+## Ein Panel ohne Root kann beim Wiederherstellen Einstellungen überspringen
+
+Prüfe das Ergebnis der Wiederherstellung auf übersprungene Einstellungen oder Fehler. Die Sicherung eines gerooteten Panels kann Einstellungen enthalten, die ein [Panel ohne Root](/de/hardware/guides/root-access/#routes-by-panel) nicht anwenden kann. Die Wiederherstellung listet die übersprungenen Einstellungen auf und wendet die unterstützten an.

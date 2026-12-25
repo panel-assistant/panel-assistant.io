@@ -231,5 +231,20 @@
   "hero.stage.a": "Zes korte scènes: snelle dashboards, een spraakassistent, meldingen, een scherm dat dimt en in de slaapstand gaat, updates vanuit Home Assistant en tot slot back-ups, entiteiten en logboeken.",
   "hero.stage.b": "Een paneel wordt op het netwerk gevonden of vanuit de browser via USB geïnstalleerd. Daarna voltooit een wizard de configuratie.",
   "hero.stage.c": "Een wandpaneel en het Home Assistant-venster waarmee het wordt beheerd, lopen synchroon. Het paneel wordt vanuit Home Assistant toegevoegd, reageert op een aanraking, gaat in de slaapstand, wordt wakker en beantwoordt een gesproken verzoek.",
-  "hero.stage.d": "Vijf verschillende wandpanelen tonen hetzelfde Home Assistant-dashboard. Ze lichten tegelijk op, dimmen tegelijk en worden tegelijk wakker."
+  "hero.stage.d": "Vijf verschillende wandpanelen tonen hetzelfde Home Assistant-dashboard. Ze lichten tegelijk op, dimmen tegelijk en worden tegelijk wakker.",
+  "sidebar.change_dashboard": "Het dashboard wijzigen",
+  "sidebar.dashboard_kiosk_lock": "Dashboard en kioskvergrendeling",
+  "sidebar.fix_maintain": "Probleemoplossing en onderhoud",
+  "sidebar.rescue_panel": "Een vastgelopen paneel herstellen",
+  "sidebar.slow_dashboard": "Traag dashboard",
+  "sidebar.update_webview": "WebView bijwerken",
+  "sidebar.send_support_report": "Een rapport naar de helpdesk sturen",
+  "sidebar.remove_panel_assistant": "Panel Assistant verwijderen",
+  "sidebar.firmware_root": "Firmware en roottoegang",
+  "sidebar.firmware_versions": "Firmwareversies",
+  "sidebar.root_access": "adb en roottoegang",
+  "sidebar.firmware_backup": "Firmware back-uppen en herstellen",
+  "sidebar.entities_services": "Entiteiten en diensten",
+  "sidebar.frontend_floor": "Minimumvereisten voor de moderne frontend",
+  "sidebar.replace_panel": "Een defect paneel vervangen"
 }

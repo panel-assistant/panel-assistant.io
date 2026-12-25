@@ -1,33 +1,32 @@
 ---
 title: 文字轉語音
-description: 透過面板喇叭播放 Home Assistant 的文字轉語音和 Assist 廣播。
+description: 透過面板喇叭朗讀 Home Assistant 的訊息。
 verifiedAppVersion: 1.0.8
-sourceCommit: e0363f58e1f5d1e1ef290e2bc3b240e3a89b015c
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
-
-Home Assistant 文字轉語音的各種語音，包括 Piper 或 Home Assistant Cloud 提供的語音，都可以透過面板的媒體播放器播放。使用喇叭無需麥克風，也無需啟用語音助理。
-
-<a id="play-an-announcement-with-the-voice-assistant-on"></a>
-
-## 啟用語音助理時播放廣播
-
-如果面板有麥克風，而且已啟用[語音助理](/zh-hant/manage/voice-assistant/)，`assist_satellite.announce` 就能直接在面板上朗讀訊息，也可以先播放一聲簡短的提示音。
 
 <a id="use-a-text-to-speech-voice"></a>
 
 ## 使用文字轉語音
 
-選擇已設定的文字轉語音引擎和面板的 `media_player` 實體。例如：
+Home Assistant 的任何文字轉語音服務（例如 Piper）都可以透過面板朗讀訊息。無需麥克風，也無需啟用語音助理。Home Assistant 和面板之間仍須有可用的音訊傳輸途徑。
 
-```yaml
-action: tts.speak
-target:
-  entity_id: tts.piper
-data:
-  media_player_entity_id: media_player.living_room_panel
-  message: '洗衣機已洗完衣服'
-```
+1. 如有需要，請在面板的媒體播放器上[調整音量](/zh-hant/reference/api/#automating-a-panel-from-home-assistant)。
+2. 將以下動作加入自動化。將 `tts.piper` 換成你使用的文字轉語音實體 ID，並將 `media_player.living_room_panel` 換成面板媒體播放器的實體 ID：
 
-將兩個實體 ID 換成你在 Home Assistant 使用的 ID。引擎會合成這句話的音訊，Panel Assistant 會利用既有的原生連線讓面板播放。Home Assistant 和面板之間仍須有可用的音訊傳輸途徑。
+   ```yaml
+   action: tts.speak
+   target:
+     entity_id: tts.piper
+   data:
+     media_player_entity_id: media_player.living_room_panel
+     message: 'The washing machine has finished'
+   ```
 
-如有需要，可以事先調整面板媒體播放器的音量。若要在多個房間播放，請在 `media_player_entity_id` 提供面板媒體播放器的實體清單。
+若要在多個房間朗讀訊息，請將 `media_player_entity_id` 設為面板媒體播放器的實體 ID 清單。
+
+<a id="announce-with-the-voice-assistant"></a>
+
+## 使用語音助理廣播
+
+如果已啟用[語音助理](/zh-hant/manage/voice-assistant/)，也可以使用 `assist_satellite.announce` 朗讀訊息，並可選擇先播放一聲提示音。這項功能需要配備麥克風的面板。

@@ -227,5 +227,20 @@
   "hero.stage.a": "Sei brevi scene: dashboard rapide, un assistente vocale, notifiche, uno schermo che si attenua e va in standby, aggiornamenti da Home Assistant e infine backup, entità e registri.",
   "hero.stage.b": "Un pannello viene rilevato in rete o installato tramite USB dal browser. Poi una procedura guidata completa la configurazione.",
   "hero.stage.c": "Un pannello a parete e la finestra di Home Assistant che lo gestisce sono in sincronia. Il pannello viene aggiunto da Home Assistant, risponde a un tocco, va in standby, si riattiva e risponde a una richiesta vocale.",
-  "hero.stage.d": "Cinque diversi pannelli a parete mostrano la stessa dashboard di Home Assistant, si illuminano, riducono la luminosità e si riattivano insieme."
+  "hero.stage.d": "Cinque diversi pannelli a parete mostrano la stessa dashboard di Home Assistant, si illuminano, riducono la luminosità e si riattivano insieme.",
+  "sidebar.change_dashboard": "Cambia la dashboard",
+  "sidebar.dashboard_kiosk_lock": "Dashboard e blocco in modalità kiosk",
+  "sidebar.fix_maintain": "Risoluzione dei problemi e manutenzione",
+  "sidebar.rescue_panel": "Ripristina un pannello bloccato",
+  "sidebar.slow_dashboard": "Dashboard lenta",
+  "sidebar.update_webview": "Aggiorna WebView",
+  "sidebar.send_support_report": "Invia un rapporto all’assistenza",
+  "sidebar.remove_panel_assistant": "Rimuovi Panel Assistant",
+  "sidebar.firmware_root": "Firmware e accesso root",
+  "sidebar.firmware_versions": "Versioni del firmware",
+  "sidebar.root_access": "adb e accesso root",
+  "sidebar.firmware_backup": "Backup e ripristino del firmware",
+  "sidebar.entities_services": "Entità e servizi",
+  "sidebar.frontend_floor": "Requisiti minimi per il frontend moderno",
+  "sidebar.replace_panel": "Sostituisci un pannello guasto"
 }

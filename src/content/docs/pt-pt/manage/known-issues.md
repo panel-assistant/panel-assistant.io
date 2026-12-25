@@ -1,24 +1,25 @@
 ---
 title: Problemas conhecidos
-description: Limitações conhecidas do Panel Assistant e da aplicação de painel correspondente, e o que fazer em cada caso.
+description: Limitações conhecidas do Panel Assistant e da aplicação do painel, e o que fazer em cada caso.
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-Esta página reúne as limitações conhecidas e indica o que fazer em cada caso. Comunique outros problemas no [registo de problemas](https://github.com/panel-assistant/ha-integration/issues), indicando o modelo do painel e o que observou.
+Comunique outros problemas no [registo de problemas](https://github.com/panel-assistant/ha-integration/issues), indicando o modelo do painel e o que observou.
 
-<a id="voice-starts-on-where-the-device-profile-declares-a-microphone"></a>
+<a id="voice-can-start-switched-on"></a>
 
-## A função de voz está ativa por defeito quando o perfil do dispositivo declara um microfone
+## A função de voz pode estar ativa por defeito
 
-A função de voz está ativa por defeito quando o perfil do dispositivo declara um microfone, exceto se já a tiver desativado. Se não quiser que o painel fique à escuta da palavra de ativação, desative **Assistente de voz** na secção **Voz** da página **Configurar** do painel.
+Para que o painel deixe de estar à escuta da palavra de ativação, abra a [página **Configurar**](/pt-pt/manage/voice-assistant/#turn-it-on) do painel e desative **Assistente de voz** na secção **Voz**. A função de voz está ativa por defeito se o Panel Assistant já souber que o painel tem um microfone, exceto se já a tiver desativado.
 
-<a id="a-screen-lock-pin-may-be-needed-after-a-full-screen-off"></a>
+<a id="the-panel-may-ask-for-its-pin-when-it-wakes"></a>
 
-## Pode ser necessário o PIN de bloqueio depois de o ecrã se desligar por completo
+## O painel pode pedir o PIN ao reativar o ecrã
 
-Nos painéis que desligam o ecrã através do tempo limite do ecrã ou da administração do dispositivo no Android, o PIN de bloqueio, se estiver configurado, pode ser pedido ao reativar o ecrã. Remova o PIN se quiser que o painel apresente diretamente o painel de controlo ao reativar o ecrã.
+Remova o PIN de bloqueio do ecrã se quiser que o painel apresente diretamente o painel de controlo ao reativar o ecrã. Alguns painéis podem bloquear quando o ecrã se desliga.
 
-<a id="restoring-a-backup-onto-a-panel-without-root-can-skip-settings"></a>
+<a id="a-panel-without-root-can-skip-restored-settings"></a>
 
-## Restaurar uma cópia de segurança num painel sem root pode ignorar algumas definições
+## Um painel sem root pode ignorar algumas definições durante o restauro
 
-Uma cópia de segurança das definições feita num painel com acesso root pode conter definições que um painel sem root não consegue aplicar. O restauro indica as definições indisponíveis que ignorou e aplica as definições suportadas. Consulte o resultado do restauro para verificar se houve definições ignoradas ou falhas.
+Consulte o resultado do restauro para verificar se houve definições ignoradas ou falhas. Uma cópia de segurança de um painel com acesso root pode conter definições que um [painel sem root](/pt-pt/hardware/guides/root-access/#routes-by-panel) não consegue aplicar. O restauro indica as definições que ignorou e aplica as definições suportadas.

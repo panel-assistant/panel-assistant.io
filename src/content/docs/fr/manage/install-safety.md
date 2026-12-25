@@ -1,35 +1,53 @@
 ---
 title: Sécurité de l’installation
-description: Ce que Panel Assistant vérifie avant de modifier un panneau, pourquoi une installation interrompue peut être relancée sans risque et ce qu’il sauvegarde avant une mise à jour.
-sourceCommit: 761d6a72fee28ab8639a6dca9fa60452d2cb5ff7
+description: Comment sauvegarder un panneau, quelles données sont sauvegardées avant une mise à jour et que faire si l’installation s’interrompt.
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
-
-Panel Assistant installe et met à jour les panneaux depuis Home Assistant. Il est conçu pour qu’une installation donne le même résultat, qu’elle s’exécute une seule fois ou qu’elle soit relancée après une interruption. Cette page décrit ses vérifications et les données qu’il conserve.
-
-## Des vérifications avant toute modification
-
-Les deux installateurs examinent le panneau avant de le modifier. L’installateur réseau vérifie ce qui est déjà présent et vous demande de confirmer l’installation. Un panneau qui exécute déjà l’application du panneau est adopté plutôt que réinstallé. L’installateur USB n’écrase pas une autre installation existante : si la compilation sélectionnée est déjà installée à l’identique, il termine sa configuration ; si une autre compilation est installée, il la reconnecte à Panel Assistant sans installer de mise à jour.
-
-La version provient de votre propre Home Assistant. Home Assistant la vérifie avant de la transmettre à l’installateur : rien n’atteint donc le panneau sans avoir été vérifié par Home Assistant. [Installer par USB](/fr/install/install-over-usb/) et [Ajouter un panneau](/fr/install/installing-ha-paneld/) décrivent chaque méthode.
-
-## Une installation peut être relancée sans risque
-
-Une installation arrêtée en cours de route peut être relancée. Par USB, l’installateur conserve sa progression dans votre navigateur, vérifie d’abord l’étape interrompue, puis reprend à cet endroit au lieu de tout recommencer. Par le réseau, ajouter de nouveau le panneau avec la même adresse demande à Home Assistant de le vérifier à nouveau avant toute modification ; si l’application du panneau est déjà installée, Home Assistant la connecte sans rien installer.
-
-Lorsque Home Assistant ne peut pas déterminer jusqu’où l’installation est allée, il s’arrête plutôt que de deviner, et son message le précise. Le [dépannage](/fr/manage/troubleshooting/#une-installation-réseau-sest-arrêtée-en-cours-de-route) explique chaque message et la marche à suivre.
 
 <span id="backed-up-before-every-update"></span>
 
 <a id="backed-up-before-app-updates"></a>
 
-<a id="une-sauvegarde-avant-chaque-mise-à-jour"></a>
-
 ## Une sauvegarde avant les mises à jour de l’application
 
-Avant de mettre à jour l’application du panneau depuis Home Assistant, Panel Assistant vérifie une sauvegarde des paramètres du panneau. Panel Assistant 1.0.3 conserve jusqu’à cinq sauvegardes par panneau. Panel Assistant 1.1 conserve les sauvegardes selon leur ancienneté et garde aussi jusqu’à cinq des instantanés les plus récents pris avant une mise à jour pour chaque panneau. Après la mise à jour de l’application, il vérifie que le panneau fonctionne de nouveau correctement.
+Faites toujours une sauvegarde complète avant de supprimer l’application ou d’effacer ses données. Faites-en aussi une avant de mettre à jour l’application, car la sauvegarde automatique peut échouer.
 
-Avant une modification dont vous n’êtes pas sûr, et toujours avant de supprimer l’application ou d’effacer ses données, faites vous-même une sauvegarde complète. Dans l’interface web du panneau, ouvrez **Installer**, puis choisissez **Télécharger la sauvegarde** dans **Sauvegarde et restauration**. Vérifiez que le fichier téléchargé n’est pas vide. Une phrase secrète permet de créer un fichier `.hpb` chiffré. Si vous choisissez explicitement une sauvegarde non chiffrée, vous obtenez un fichier `.zip`. La sauvegarde contient les paramètres, l’état persistant du panneau et le catalogue des profils. Si la case **Inclure l’accès Home Assistant Companion** ou **Identifiants Home Assistant Companion**, selon la version, est disponible et cochée, la sauvegarde inclut aussi cette connexion. Les deux formats peuvent contenir des identifiants de connexion. Conservez la sauvegarde en lieu sûr. Le panneau réapprend le catalogue des entités et les historiques de proximité et d’ambiance, qui ne sont pas restaurés depuis la sauvegarde. Pour restaurer la sauvegarde, utilisez **Restaurer** sur la même page **Installer**.
+1. Dans Home Assistant, choisissez le panneau dans la barre latérale de Panel Assistant.
+2. Ouvrez **Installer**. Sous **Sauvegarde et restauration**, choisissez **Télécharger la sauvegarde**.
+3. Définissez une phrase secrète pour obtenir un fichier `.hpb` chiffré. Si vous perdez cette phrase, vous ne pourrez pas la récupérer. Une sauvegarde non chiffrée est un fichier `.zip`.
+4. Vérifiez que le fichier téléchargé n’est pas vide et conservez-le en lieu sûr. Les deux formats peuvent contenir des identifiants de connexion.
+
+Pour restaurer la sauvegarde, ouvrez **Installer**, puis **Restaurer**. Le résultat s’affiche dans la même carte.
+
+Dans Panel Assistant 1.1, vous pouvez aussi restaurer une sauvegarde automatique depuis **Tous les panneaux → Sauvegardes** dans la barre latérale.
+
+La sauvegarde contient les paramètres, l’état enregistré du panneau et le catalogue des profils. Elle contient aussi les identifiants de connexion à Home Assistant Companion si la case **Inclure les identifiants de connexion à Home Assistant Companion** est disponible et cochée. Après une restauration, le panneau reconstitue son catalogue d’entités et ses historiques de proximité et d’ambiance.
+
+Panel Assistant tente de sauvegarder les paramètres avant chaque mise à jour de l’application depuis Home Assistant. Si cette sauvegarde échoue :
+
+- **Panel Assistant 1.0** arrête la mise à jour. Il conserve jusqu’à cinq sauvegardes par panneau.
+- **Panel Assistant 1.1** arrête la mise à jour si le panneau reste occupé. Dans la plupart des autres cas, il effectue la mise à jour sans nouvelle sauvegarde et affiche la notification **Échec de la sauvegarde avant la mise à jour**. Il conserve les sauvegardes selon leur ancienneté et garde aussi jusqu’à cinq des instantanés les plus récents pris avant une mise à jour pour chaque panneau.
+
+<a id="if-an-install-stops-part-way"></a>
+
+## Si une installation s’interrompt en cours de route
+
+Vous pouvez la relancer, mais vérifiez d’abord si un message s’affiche.
+
+- **Par le réseau :** si Home Assistant affiche un message, [retrouvez-le dans la rubrique Dépannage](/fr/manage/troubleshooting/#a-network-install-stopped-partway) et suivez les étapes indiquées. Sinon, ajoutez de nouveau le panneau avec la même adresse. Home Assistant vérifie le panneau avant toute modification.
+- **Par USB :** suivez les instructions éventuelles de l’installateur. Si vous l’avez fermé, rouvrez-le depuis Home Assistant dans le même navigateur. Il vérifie l’étape interrompue, puis reprend l’installation.
+
+<a id="if-the-panel-app-is-already-installed"></a>
+
+## Si l’application du panneau est déjà installée
+
+- **Par le réseau :** Home Assistant connecte le panneau sans rien installer.
+- **Par USB :** si la version installée sur le panneau correspond exactement à celle que vous avez sélectionnée, l’installateur termine la configuration. Si une autre version est installée, il reconnecte le panneau sans [mettre à jour l’application](/fr/manage/updates-and-recovery/).
+
+<a id="what-panel-assistant-leaves-alone"></a>
 
 ## Ce que Panel Assistant laisse intact
 
-Panel Assistant ne reflashe pas un panneau, ne lui donne pas l’accès root et ne touche jamais à son firmware. Sur certains panneaux disposant de l’accès root, la sauvegarde et la restauration du firmware constituent une opération manuelle distincte, décrite dans [sauvegarde et restauration du firmware](/fr/hardware/guides/firmware-backup-and-restore/). [Mises à jour et récupération](/fr/manage/updates-and-recovery/) explique ce qui peut être récupéré en cas de problème.
+L’installation fait de l’application l’écran d’accueil du panneau et modifie certains paramètres Android. Avant de commencer, consultez [les modifications apportées par la configuration](/fr/install/installing-ha-paneld/#on-the-panel).
+
+Panel Assistant ne roote jamais un panneau et ne modifie jamais son firmware. Sur certains panneaux disposant de l’accès root, vous pouvez [sauvegarder vous-même le firmware](/fr/hardware/guides/firmware-backup-and-restore/).

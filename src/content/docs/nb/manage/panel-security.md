@@ -1,36 +1,60 @@
 ---
 title: Brukerkonto og nettverkssikkerhet for panelet
 description: Velg hvilken Home Assistant-konto panelet skal bruke, og planlegg nettverkstilgangen.
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-<a id="which-home-assistant-account-does-the-panel-use"></a>
-
-## Hvilken Home Assistant-konto bruker panelet?
-
-Når du legger til et nytt panel fra Panel Assistant, starter nettleserpåloggingen på panelet vanligvis med Home Assistant-kontoen du allerede er logget på med på datamaskinen. Kontoen kan laste inn dashbord og kommunisere med Home Assistant i den grad tillatelsene gir adgang til det.
-
-Ved en førstegangsinstallasjon over nettverket med Panel Assistant 1.1 og en kompatibel panelapp kan panelet bytte til den delte Panel Assistant-kontoen, som bare kan brukes lokalt. Du må sette opp panelet som administrator i Home Assistant, og panelet må koble seg til Home Assistant over en HTTPS-forbindelse som panelet stoler på. Panel Assistant oppretter denne brukeren uten administratorrettigheter ved behov. USB-installasjoner og paneler som bruker HTTP, beholder påloggingen fra oppsettet. Eksisterende paneler beholder gjeldende pålogging til du velger å endre den. Du kan bruke en egen, eksisterende bruker uten administratorrettigheter hvis du vil gi tilgang til dashbord uten å gi tilgang til innstillingene i Home Assistant.
-
-Home Assistant lagrer også et standarddashbord og et tema for hver bruker. Brukeren på panelet kan ha sitt eget dashbord og utseende på veggen uten at det endrer valgene på telefonen eller datamaskinen din. Den innebygde visningen bruker standarddashbordet når **Startdashbord** står på **Automatisk**. Et dashbord som er valgt i panelinnstillingene, har forrang. Under **Dashbordtema** kan du velge **Følg Home Assistant**, **Lyst** eller **Mørkt** for dette panelet uten å endre valget mellom lyst og mørkt i Home Assistant-profilen. Et navngitt Home Assistant-tema med bare én modus bruker fortsatt sin egen modus.
-
-Under **Home Assistant → Brukerprofil → Generelt** kan du velge hvilke elementer som vises i sidepanelet og i hvilken rekkefølge, i tillegg til språk, tidssone og formater for tall, dato og klokkeslett for panelbrukeren. Innstillingene for sidepanelet har betydning når det vises. Den innebygde visningen skjuler det festede sidepanelet ved første oppstart. Å skjule et element i sidepanelet begrenser ikke tilgangen til det. Se [Home Assistants veiledning for brukerprofiler](https://www.home-assistant.io/docs/configuration/user-configuration/) for mer om disse kontoinnstillingene.
+Hvis panelet skal ha tilgang til dashbord uten å ha tilgang til innstillingene i Home Assistant, logger du på som en bruker uten administratorrettigheter. [Opprett brukeren først](https://www.home-assistant.io/docs/configuration/user-configuration/) ved behov. Å skjule et element i sidepanelet begrenser ikke tilgangen til det.
 
 <a id="change-the-panels-sign-in"></a>
 
-### Bytt kontoen panelet logger på med
+## Bytt konto på panelet
 
-Åpne **Panel Assistant** i Home Assistant, velg panelet og åpne fanen **Konfigurer**. Under **Logg på i nettleseren** velger du **Koble til på nytt** og deretter **Kopier lenke**. Åpne lenken i et privat nettleservindu, logg på Home Assistant som den eksisterende brukeren panelet skal bruke, og la nettleseren gå tilbake til panelet. Et privat vindu er nyttig hvis den vanlige nettleseren allerede er logget på som administrator. Du kan også åpne **Konfigurer** direkte på panelet og starte nettleserpåloggingen der. Hvis Home Assistant deretter melder under **Innstillinger → Reparasjoner** at brukeren på panelet ikke stemmer med den forventede, bekrefter du at den oppgitte nye brukeren er den du valgte.
+1. Åpne **Panel Assistant** i Home Assistant, velg panelet og åpne fanen **Konfigurer**.
+2. Under **Logg på i nettleseren** velger du **Koble til på nytt** og deretter **Kopier lenke**.
+3. Åpne lenken i et privat nettleservindu.
+4. Logg på som den eksisterende Home Assistant-brukeren panelet skal bruke. La nettleseren gå tilbake til panelet.
+5. Hvis **Bekreft Home Assistant-brukeren for &lt;panel&gt;** vises under **Innstillinger → System → Reparasjoner**, velger du **Se gjennom og bekreft**. Send bare inn hvis brukeren som er oppgitt, er den du valgte.
 
-Nettleseren må kunne nå både Home Assistant og panelets lokale adresse for å fullføre påloggingen. Panelet må også kunne nå Home Assistant. Hvis du åpnet **Konfigurer** eksternt via Home Assistant og nettleseren ikke kan nå panelets lokale adresse, fullfører du påloggingen mens du er koblet til panelets nettverk, eller direkte på panelet.
+Hvis nettleseren ikke kan nå panelet, kobler du deg til panelets nettverk. Du kan også åpne **Konfigurer** direkte på panelet og logge på der.
+
+<a id="which-account-a-new-panel-uses"></a>
+
+## Hvilken konto et nytt panel bruker
+
+Et nytt panel starter vanligvis med Home Assistant-kontoen du er logget på med på datamaskinen, og får de samme rettighetene som kontoen. USB-installasjoner og paneler som bruker HTTP, forblir pålogget med kontoen som ble brukt under oppsettet. Eksisterende paneler beholder kontoen sin til du endrer den.
+
+Et nytt panel kan bytte til den delte Panel Assistant-kontoen uten administratorrettigheter, som bare kan brukes lokalt, hvis alle disse vilkårene er oppfylt:
+
+- du installerer over nettverket med Panel Assistant 1.1 og en kompatibel panelapp;
+- du er administrator i Home Assistant når du setter opp panelet;
+- panelet kobler seg til Home Assistant over en HTTPS-forbindelse som panelet stoler på.
+
+<a id="give-the-panel-its-own-dashboard"></a>
+
+## Gi panelet et eget dashbord
+
+Home Assistant lagrer et standarddashbord og et tema for hver bruker. Hvis panelet har en egen bruker, kan du endre disse uten at det påvirker telefonen din.
+
+Med [den innebygde visningen](/nb/manage/built-in-renderer/) kan du også velge dashbord og tema for dette panelet i fanen **Konfigurer**:
+
+- **Startdashbord**: Velg et dashbord, eller velg **Automatisk** for å bruke panelbrukerens standarddashbord.
+- **Dashbordtema**: Velg **Lyst**, **Mørkt** eller **Følg Home Assistant**. Et tema med bare én modus [beholder den modusen](/nb/manage/built-in-renderer/#theming).
 
 <a id="put-the-panel-on-a-separate-network"></a>
 
 ## Sett panelet på et eget nettverk
 
-Panelet kan bruke et VLAN uten internettilgang hvis brannmuren fortsatt lar panelet og Home Assistant nå hverandre, og en nettleser på nettverket ditt kan nå panelet når noen skal logge på. Panelet bruker den lokale adressen til Home Assistant for pålogging og for å vise dashbordet. Home Assistant må også kunne nå panelet for å administrere og oppdatere det.
+Panelet kan bruke et VLAN uten internettilgang hvis brannmuren fortsatt lar:
 
-Panel Assistant kan hente en verifisert oppdatering av panelappen på maskinen som kjører Home Assistant, og sende den til panelet over det lokale nettverket. Home Assistant trenger fortsatt tilgang til oppdateringskilden. På paneler som støtter det, kan Panel Assistant også hente en verifisert WebView-oppdatering og sende den over panelets autentiserte forbindelse, også under en oppdatering av panelappen. Det fungerer selv om panelet ikke har internettilgang. Hvis Home Assistant ikke kan levere WebView-filen, prøver panelet å laste den ned direkte. Ved første nettverksinstallasjon laster panelet også ned filen direkte i den administrerte WebView-fasen. De direkte nedlastingene krever internettilgang på panelet. Ta også høyde for [fremgangsmåten for å oppdatere WebView](/nb/hardware/guides/update-the-webview/) som panelet ditt støtter.
+- panelet og Home Assistant nå hverandre;
+- en nettleser på nettverket ditt nå panelet for pålogging;
+- Home Assistant nå oppdateringskilden.
 
-Å skille nettverkene begrenser hvilke enheter som kan nå panelets nettgrensesnitt og API. Det endrer ikke rettighetene til en Home Assistant-konto som allerede er logget på panelet. Bruker panelet en administratorkonto, har det fortsatt administratorrettigheter på et isolert VLAN. Velg kontoen og brannmurreglene ut fra hvor mye du stoler på panelet på veggen og på det lokale nettverket.
+Sikkerhetsreferansen viser [hvilke porter panelet kan åpne](/nb/reference/security/#what-the-panel-opens).
 
-Panelets nettgrensesnitt og vanlige betjening forutsetter et lokalt nettverk du stoler på. Se [sikkerhetsreferansen](/nb/reference/security/) for detaljer om nettverkstilgang og panelets tillitsmodell.
+Med denne tilgangen kan Panel Assistant sende oppdateringer til panelappen og også til WebView på paneler som støtter det.
+
+Panelet trenger internettilgang for å laste ned WebView ved første installasjon over nettverket eller når Home Assistant [ikke kan levere WebView](/nb/hardware/guides/update-the-webview/).
+
+Et eget nettverk begrenser ikke rettighetene til panelets konto. Panelets nettgrensesnitt og vanlige betjening forutsetter et [lokalt nettverk du stoler på](/nb/reference/security/).

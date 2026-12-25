@@ -1,24 +1,25 @@
 ---
 title: Kjente problemer
-description: Kjente begrensninger i Panel Assistant og den tilhørende panelappen, og hva du kan gjøre med hver av dem.
+description: Kjente begrensninger i Panel Assistant og panelappen, og hva du kan gjøre med hver av dem.
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-Her finner du kjente begrensninger og hva du kan gjøre med dem. Meld andre problemer i [feilsporeren](https://github.com/panel-assistant/ha-integration/issues), og ta med panelmodellen og det du observerte.
+Meld andre problemer i [feilsporeren](https://github.com/panel-assistant/ha-integration/issues), og ta med panelmodellen og det du observerte.
 
-<a id="voice-starts-on-where-the-device-profile-declares-a-microphone"></a>
+<a id="voice-can-start-switched-on"></a>
 
-## Stemme er på fra start når enhetsprofilen angir en mikrofon
+## Stemme kan være på fra start
 
-Stemme er på som standard når panelets enhetsprofil angir en mikrofon, med mindre du allerede har slått av funksjonen. Hvis du ikke vil at panelet skal lytte etter et aktiveringsord, slår du av **Taleassistent** under **Stemme** på siden **Konfigurer** på panelet.
+Hvis du ikke vil at panelet skal lytte etter et aktiveringsord, åpner du [siden **Konfigurer**](/nb/manage/voice-assistant/#turn-it-on) for panelet og slår av **Taleassistent** under **Stemme**. Stemme er på fra start hvis Panel Assistant allerede vet at panelet har en mikrofon, med mindre du allerede har slått av funksjonen.
 
-<a id="a-screen-lock-pin-may-be-needed-after-a-full-screen-off"></a>
+<a id="the-panel-may-ask-for-its-pin-when-it-wakes"></a>
 
-## Du kan trenge skjermlåsens PIN-kode når skjermen har vært helt av
+## Panelet kan be om PIN-koden når det våkner
 
-På paneler som slår av skjermen via Androids tidsavbrudd eller enhetsadministrasjon, kan du bli bedt om PIN-koden for skjermlåsen når skjermen våkner, hvis du har satt en slik kode. Fjern PIN-koden hvis panelet skal vise dashbordet med én gang skjermen våkner.
+Fjern PIN-koden for skjermlåsen hvis panelet skal vise dashbordet med én gang det våkner. Noen paneler kan låse seg når skjermen slås av.
 
-<a id="restoring-a-backup-onto-a-panel-without-root-can-skip-settings"></a>
+<a id="a-panel-without-root-can-skip-restored-settings"></a>
 
-## Gjenoppretting på et panel uten root kan hoppe over innstillinger
+## Et panel uten root kan hoppe over innstillinger ved gjenoppretting
 
-En sikkerhetskopi fra et rootet panel kan inneholde innstillinger som et panel uten root ikke kan ta i bruk. Under gjenopprettingen vises de innstillingene som ikke er tilgjengelige, og som derfor hoppes over. Innstillingene som støttes, tas i bruk. Sjekk resultatet for å se om innstillinger ble hoppet over eller om det oppsto feil.
+Sjekk resultatet av gjenopprettingen for å se om innstillinger ble hoppet over eller om det oppsto feil. En sikkerhetskopi fra et rootet panel kan inneholde innstillinger som et [panel uten root](/nb/hardware/guides/root-access/#routes-by-panel) ikke kan ta i bruk. Under gjenopprettingen vises en liste over innstillingene som hoppes over, og innstillingene som støttes, tas i bruk.

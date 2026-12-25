@@ -1,35 +1,53 @@
 ---
 title: Bezpieczeństwo instalacji
-description: Co Panel Assistant sprawdza przed zmianą panelu, dlaczego przerwaną instalację można bezpiecznie uruchomić ponownie i co zapisuje przed aktualizacją.
-sourceCommit: 761d6a72fee28ab8639a6dca9fa60452d2cb5ff7
+description: Jak utworzyć kopię zapasową panelu, co jest zapisywane przed aktualizacją i co zrobić, gdy instalacja zostanie przerwana.
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-Panel Assistant instaluje i aktualizuje panele z Home Assistant. Zaprojektowano go tak, aby instalacja dawała ten sam wynik zarówno przy pierwszym uruchomieniu, jak i po ponownym uruchomieniu po przerwie. Ta strona opisuje, co sprawdza i co zachowuje.
-
-## Kontrola przed wprowadzeniem zmian
-
-Oba instalatory sprawdzają panel przed jego zmianą. Instalator sieciowy sprawdza, co jest już na panelu, i prosi o potwierdzenie instalacji. Panel, na którym działa już aplikacja panelu, zostaje podłączony zamiast ponownie instalowany. Instalator USB nie nadpisuje innej istniejącej instalacji: jeśli zainstalowana jest już dokładnie wybrana kompilacja, kończy jej konfigurację, a jeśli zainstalowana jest inna kompilacja, ponownie łączy ją z Panel Assistant bez instalowania aktualizacji.
-
-Wydanie pochodzi z Twojego własnego Home Assistant. Home Assistant sprawdza je przed przekazaniem instalatorowi, więc do panelu nie trafia nic, czego Home Assistant nie zweryfikował. [Instalacja przez USB](/pl/install/install-over-usb/) i [Dodawanie panelu](/pl/install/installing-ha-paneld/) opisują obie metody.
-
-## Bezpieczne ponowne uruchomienie
-
-Instalację, która zatrzymała się w połowie, można uruchomić ponownie. Przez USB instalator zapisuje postęp w przeglądarce, przed jakimkolwiek dalszym działaniem sprawdza krok, na którym został przerwany, i kontynuuje od tego miejsca zamiast zaczynać od nowa. W sieci ponowne dodanie panelu pod tym samym adresem sprawia, że Home Assistant jeszcze raz sprawdza panel przed wprowadzeniem zmian. Jeśli aplikacja panelu jest już zainstalowana, Home Assistant ją podłącza i niczego nie instaluje.
-
-Gdy Home Assistant nie potrafi ustalić, jak daleko zaszła instalacja, zatrzymuje się zamiast zgadywać i informuje o tym w komunikacie. [Rozwiązywanie problemów](/pl/manage/troubleshooting/#instalacja-sieciowa-zatrzymała-się-w-trakcie) wyjaśnia poszczególne komunikaty i dalsze kroki.
-
-<a id="backed-up-before-every-update"></a>
+<span id="backed-up-before-every-update"></span>
 
 <a id="backed-up-before-app-updates"></a>
 
-<a id="kopia-zapasowa-przed-każdą-aktualizacją"></a>
-
 ## Kopia zapasowa przed aktualizacjami aplikacji
 
-Przed aktualizacją aplikacji panelu z Home Assistant Panel Assistant weryfikuje kopię zapasową ustawień panelu. W wersji 1.0.3 Panel Assistant przechowuje do pięciu kopii zapasowych na panel. W wersji 1.1 kopie zapasowe są przechowywane według wieku, a dla każdego panelu pozostaje też do pięciu najnowszych migawek zapisanych przed aktualizacją. Po aktualizacji aplikacji sprawdza, czy panel znów działa prawidłowo.
+Przed usunięciem aplikacji lub wyczyszczeniem jej danych zawsze utwórz pełną kopię zapasową. Zrób to też przed aktualizacją aplikacji, bo automatyczne tworzenie kopii może się nie udać.
 
-Przed zmianą, której nie jesteś pewien, a także zawsze przed usunięciem aplikacji lub wyczyszczeniem jej danych, samodzielnie utwórz pełną kopię zapasową. W interfejsie internetowym panelu otwórz kartę **Instalacja**, wybierz **Pobierz kopię zapasową** w sekcji **Kopia zapasowa i przywracanie** i sprawdź, czy pobrany plik nie jest pusty. Podanie frazy hasłowej tworzy zaszyfrowany plik `.hpb`. Jeśli wyraźnie wybierzesz kopię bez szyfrowania, otrzymasz plik `.zip`. Kopia zawiera ustawienia, trwały stan panelu i katalog profili. Jeśli opcja **Z logowaniem Home Assistant Companion** jest dostępna i zaznaczona, kopia obejmuje też te dane logowania. Oba formaty mogą zawierać dane uwierzytelniające, więc przechowuj kopię w bezpiecznym miejscu. Wyuczony katalog encji i historia pomiarów zbliżenia oraz oświetlenia otoczenia powstają ponownie w miarę uczenia się panelu i nie są odtwarzane z kopii. Aby odtworzyć kopię, na tej samej stronie na karcie **Instalacja** wybierz **Przywróć**.
+1. W Home Assistant wybierz panel na pasku bocznym Panel Assistant.
+2. Otwórz kartę **Instalacja**. W sekcji **Kopia zapasowa i przywracanie** wybierz **Pobierz kopię zapasową**.
+3. Ustaw frazę hasłową, aby otrzymać zaszyfrowany plik `.hpb`. Utraconej frazy hasłowej nie można odzyskać. Niezaszyfrowana kopia zapasowa to plik `.zip`.
+4. Sprawdź, czy pobrany plik nie jest pusty, i przechowuj go w bezpiecznym miejscu. Oba formaty mogą zawierać dane uwierzytelniające.
+
+Aby przywrócić kopię, otwórz kartę **Instalacja**, a następnie wybierz **Przywróć**. Wynik pojawi się na tej samej karcie.
+
+W Panel Assistant 1.1 możesz też przywrócić automatyczną kopię zapasową, wybierając **Wszystkie panele → Kopie zapasowe** na pasku bocznym.
+
+Kopia zawiera ustawienia, zapisany stan panelu i katalog profili. Jeśli opcja **Uwzględnij dane logowania do Home Assistant Companion** jest dostępna i zaznaczona, kopia zawiera też dane logowania do Home Assistant Companion. Po przywróceniu kopii panel od nowa tworzy katalog encji i gromadzi historię pomiarów zbliżenia oraz oświetlenia otoczenia.
+
+Panel Assistant próbuje utworzyć kopię zapasową ustawień przed każdą aktualizacją aplikacji z poziomu Home Assistant. Jeśli to się nie uda:
+
+- **Panel Assistant 1.0** zatrzymuje aktualizację. Przechowuje do pięciu kopii zapasowych na panel.
+- **Panel Assistant 1.1** zatrzymuje aktualizację, jeśli panel pozostaje zajęty. W większości pozostałych przypadków przeprowadza aktualizację bez nowej kopii zapasowej i wyświetla powiadomienie **Nie udało się utworzyć kopii zapasowej przed aktualizacją**. Przechowuje kopie zapasowe według wieku, a dla każdego panelu zachowuje też do pięciu najnowszych migawek zapisanych przed aktualizacją.
+
+<a id="if-an-install-stops-part-way"></a>
+
+## Jeśli instalacja zostanie przerwana
+
+Możesz uruchomić ją ponownie, ale najpierw sprawdź, czy pojawił się komunikat.
+
+- **Przez sieć:** jeśli Home Assistant wyświetla komunikat, [znajdź go w sekcji Rozwiązywanie problemów](/pl/manage/troubleshooting/#a-network-install-stopped-partway) i wykonaj opisane kroki. W przeciwnym razie dodaj panel ponownie pod tym samym adresem. Home Assistant sprawdza panel przed wprowadzeniem jakichkolwiek zmian.
+- **Przez USB:** postępuj zgodnie z instrukcjami instalatora. Jeśli instalator został zamknięty, otwórz go ponownie z Home Assistant w tej samej przeglądarce. Instalator sprawdzi krok, na którym przerwano instalację, a następnie ją wznowi.
+
+<a id="if-the-panel-app-is-already-installed"></a>
+
+## Jeśli aplikacja panelu jest już zainstalowana
+
+- **Przez sieć:** Home Assistant łączy się z panelem i niczego nie instaluje.
+- **Przez USB:** jeśli na panelu jest dokładnie wybrana wersja aplikacji, instalator kończy konfigurację. W przypadku każdej innej wersji ponownie nawiązuje połączenie bez [aktualizowania aplikacji](/pl/manage/updates-and-recovery/).
+
+<a id="what-panel-assistant-leaves-alone"></a>
 
 ## Czego Panel Assistant nie zmienia
 
-Panel Assistant nie wgrywa ponownie oprogramowania układowego panelu, nie nadaje mu uprawnień root i nigdy nie ingeruje w jego firmware. Kopia zapasowa i przywracanie na poziomie firmware na niektórych panelach z rootem to osobna, ręczna czynność, opisana w [kopii zapasowej i przywracaniu firmware](/pl/hardware/guides/firmware-backup-and-restore/). [Aktualizacje i odzyskiwanie](/pl/manage/updates-and-recovery/) opisują, co można odzyskać w razie problemów.
+Podczas instalacji aplikacja staje się ekranem głównym panelu, a niektóre ustawienia systemu Android ulegają zmianie. Zanim zaczniesz, przeczytaj, [co zmienia konfiguracja](/pl/install/installing-ha-paneld/#on-the-panel).
+
+Panel Assistant nigdy nie rootuje panelu ani nie zmienia jego oprogramowania układowego. Na niektórych panelach z uprawnieniami root możesz [samodzielnie utworzyć kopię zapasową oprogramowania układowego](/pl/hardware/guides/firmware-backup-and-restore/).

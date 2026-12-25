@@ -1,57 +1,64 @@
 ---
 title: Zanim usuniesz ha-paneld
-description: Skutki usunięcia ha-paneld z panelu, panele i firmware mogące utracić drogę powrotu do ustawień Androida oraz co najpierw sprawdzić.
-sourceCommit: 8fecd1a461bf69f6e831d11b1f9f01993c603b1f
+description: Co się stanie po usunięciu ha-paneld z panelu, na których panelach i wersjach oprogramowania układowego możesz stracić dostęp do Ustawień Androida i co najpierw sprawdzić.
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
+
+Panel nie działa? Ta metoda usuwania wymaga działającego panelu. Zanim usuniesz jego wpis, zobacz [Wymiana uszkodzonego panelu](/pl/manage/replace-a-panel/).
 
 <div id="removal-this-panel" class="removal-this-panel" hidden>
 <p><strong>Twój panel:</strong> <span id="removal-this-panel-name"></span></p>
 <p id="removal-this-panel-verdict"></p>
 </div>
 
-Aby usunąć ha-paneld, otwórz menu **Konfiguruj** panelu w Home Assistant, wybierz **Usuń z tego panelu** i przeczytaj ostrzeżenie przed zatwierdzeniem formularza. W Panel Assistant 0.9 ta opcja nazywa się **Usuń ha-paneld z tego panelu**. Na niektórych panelach po usunięciu nie można wrócić z ekranu głównego panelu do Ustawień Androida ani do debugowania sieciowego. Przed ponowną instalacją Panel Assistant może być konieczne skorzystanie z metody odzyskiwania dostępu przewidzianej przez producenta, na przykład zalogowanie się na konto producenta lub podłączenie komputera przez USB.
+:::caution
+Na niektórych panelach po usunięciu ha-paneld nie można wrócić z ekranu głównego panelu do Ustawień Androida ani do debugowania sieciowego. Ponowna instalacja może wtedy wymagać odzyskania dostępu, na przykład za pomocą konta producenta lub komputera podłączonego przez USB.
+:::
 
-Po pomyślnym usunięciu panel znika także z Home Assistant. Na stronie urządzenia panelu znajduje się także przycisk **Usuń z tego panelu**. Jego naciśnięcie tworzy oczekujące żądanie usunięcia w sekcji **Ustawienia → System → Problemy** i pozostawia panel w dotychczasowym stanie. W Panel Assistant 1.0.7 zgłoszenie ma tytuł **Usuń Panel Assistant z panelu &lt;panel&gt;**. W wersji przedpremierowej 1.1 jego tytuł to **Potwierdź usunięcie Panel Assistant z panelu &lt;panel&gt;**. Aby wycofać żądanie, wybierz **Zachowaj Panel Assistant** w menu zgłoszenia. Aby kontynuować, wybierz **Usuń Panel Assistant**, przeczytaj ostrzeżenie i wybierz **Zatwierdź**. Jeśli zgłoszenie poprosi, aby na panelu zezwolić Home Assistant na połączenie, postępuj zgodnie z instrukcjami i ponownie potwierdź usunięcie, gdy formularz potwierdzenia znów się pojawi.
+1. Przeczytaj sekcję dotyczącą swojego panelu: [Sonoff NSPanel Pro](#sonoff-nspanel-pro), [Shelly Wall Display](#shelly-wall-display), [Tuya TPA10](#tuya-tpa10) lub [Inne panele](#other-panels).
+2. [Pobierz kopię zapasową](/pl/manage/install-safety/#backed-up-before-app-updates). Odinstalowanie usuwa ustawienia ha-paneld z panelu.
+3. W Home Assistant otwórz **Ustawienia → Urządzenia i usługi → Panel Assistant** i wybierz **Konfiguruj** przy swoim panelu. Wybierz **Usuń z tego panelu** (**Usuń ha-paneld z tego panelu** w wersji 0.9).
+4. Przeczytaj ostrzeżenie, a następnie zatwierdź formularz.
 
-Usunięcie wpisu panelu w Home Assistant pozostawia ha-paneld zainstalowane. Przed usunięciem wpisu użyj opisanej powyżej opcji usuwania, aby usunąć aplikację.
+Po pomyślnym usunięciu panel znika także z Home Assistant. Aby usunąć również Panel Assistant, zobacz sekcję [Usuwanie integracji](#removing-the-integration).
+
+Po usunięciu ha-paneld nie uruchamiaj ponownie panelu, dopóki potrzebujesz debugowania, na przykład do ponownej instalacji. Oprogramowanie układowe panelu może je wyłączyć.
+
+Na stronie panelu w Home Assistant znajduje się także przycisk **Usuń z tego panelu**. Nic się nie zmieni, dopóki nie [potwierdzisz naprawy](/pl/home-assistant/repairs/#remove-panel-assistant-from-panel) w sekcji **Ustawienia → System → Naprawy**.
+
+W wersji 1.0.7 naprawa ma tytuł **Usuń Panel Assistant z panelu &lt;panel&gt;**. W wersji przedpremierowej 1.1 jej tytuł to **Potwierdź usunięcie Panel Assistant z panelu &lt;panel&gt;**.
+
+Usunięcie wpisu panelu w Home Assistant nie odinstalowuje ha-paneld. Zanim usuniesz wpis, odinstaluj aplikację za pomocą opisanej powyżej opcji.
 
 Jeśli wpis został już usunięty, dodaj panel ponownie w Home Assistant, a następnie użyj opisanej powyżej opcji usuwania.
 
-Przed potwierdzeniem przeczytaj sekcję dla swojego panelu.
+<a id="find-your-firmware-version"></a>
 
-## Co robi usuwanie
+## Sprawdź wersję oprogramowania układowego
 
-1. Panel Assistant próbuje oddać ekran główny własnemu programowi uruchamiającemu panelu i ponownie włączyć aplikacje producenta, które wyłączył.
-2. Przed odinstalowaniem ha-paneld Panel Assistant sprawdza, czy ekran główny obsługuje inny program uruchamiający. Jeśli przekazanie ekranu się nie powiedzie, Panel Assistant zatrzymuje się przed odinstalowaniem. Niektóre aplikacje lub ustawienia producenta mogły już ulec zmianie.
-3. Panel Assistant próbuje przywrócić ustawienia producenta i ekranu, które zastosował podczas instalacji. Jeśli nie może ich przywrócić, zapisuje ostrzeżenie w logach i nadal może odinstalować ha-paneld. Bezpośrednio przed odinstalowaniem ponownie sprawdza, czy ekran główny obsługuje inny program uruchamiający. Odinstalowanie usuwa ustawienia ha-paneld z panelu.
-4. Pomyślne usunięcie usuwa również wpis panelu z Home Assistant.
+Na stronie panelu w Home Assistant wybierz **Odwiedź**, a następnie otwórz **Pulpit** i znajdź pole _Oprogramowanie układowe_. Na panelu Sonoff użyj numeru z tego pola, na przykład 4.0.12, a nie z pola _Wersja produktu_.
 
-Panel Assistant pozostawia bez zmian debugowanie przez sieć i ewentualne aktualizacje silnika przeglądarki. Oprogramowanie układowe panelu może jednak później wyłączyć debugowanie. Aby usunąć również Panel Assistant z Home Assistant, zobacz sekcję [Usuwanie integracji](#usuwanie-integracji).
-
-Jeśli usuwanie zatrzyma się w trakcie, przed ponowną próbą postępuj zgodnie z instrukcjami w komunikacie o błędzie. Przy następnej próbie Panel Assistant sprawdza bieżący stan panelu.
-
-## Ponowna instalacja na tym panelu
-
-Najpierw przywróć debugowanie, korzystając z poniższej sekcji dotyczącej twojego panelu oraz instrukcji [Przygotuj panel](/pl/install/prepare-a-panel/#1-opcje-programisty-i-debugowanie-są-włączone). Następnie postępuj zgodnie z instrukcją [Dodaj panel](/pl/install/installing-ha-paneld/), aby ponownie zainstalować Panel Assistant. Usunięcie aplikacji kasuje jej ustawienia. Sama ponowna instalacja ich nie przywraca. Przed usunięciem aplikacji [pobierz samodzielnie kopię zapasową](/pl/manage/install-safety/#backed-up-before-app-updates).
-
-Panel Assistant 1.1 przechowuje też istniejące kopie zapasowe panelu przez 30 dni po jego usunięciu. Po ponownym dodaniu panelu administrator może otworzyć **Wszystkie panele** → **Kopie zapasowe** na pasku bocznym Panel Assistant i wybrać kopię w sekcji **Przywróć z kopii innego panelu**. Panel Assistant 1.0 kasuje swoje kopie zapasowe przy usuwaniu panelu.
-
-## Dlaczego panel może utknąć
-
-Jeśli utrwalanie sieciowego ADB jest włączone i obsługiwane, ha-paneld może przywrócić je po restarcie. Po usunięciu ta pomoc znika, a firmware producenta może wyłączyć debugowanie, także po restarcie.
-
-Jeśli debugowanie sieciowe zostanie wyłączone, sposób jego przywrócenia zależy od panelu i oprogramowania układowego. Może to wymagać otwarcia Ustawień Androida. Niektóre panele wymagają aplikacji producenta lub połączenia USB.
+Na panelu Shelly Wall Display pole _Oprogramowanie układowe_ nie podaje numeru wersji Shelly. Na X2i w aplikacji Ustawienia firmy Shelly otwórz **Ustawienia → Ogólne → Informacje o urządzeniu** i odczytaj wartość pola **Wersja FW**.
 
 ## Sonoff NSPanel Pro
 
 <div class="removal-make" data-make="sonoff">
 
-Ekran główny eWeLink nie pozwala wejść do Ustawień Androida, więc wersja firmware decyduje o trudności przywrócenia debugowania.
+Ekran główny eWeLink nie pozwala wejść do Ustawień Androida. Dalsze kroki zależą od [wersji oprogramowania układowego](/pl/hardware/panels/sonoff/#firmware-quirks-by-version).
 
-- **Firmware 4.0.0 i nowsze:** Sonoff dodał pozycję F-Droid do menu panelu, a zainstalowane z niego aplikacje otwierają się z tego menu. Przed usunięciem ha-paneld zainstaluj z F-Droid program uruchamiający aplikacje. To aplikacja wyświetlająca listę pozostałych aplikacji na panelu. Otwórz ją i sprawdź, czy można z niej otworzyć Ustawienia Androida, aby później ponownie włączyć debugowanie. Jeśli to niemożliwe, przed usunięciem ha-paneld wypróbuj inny program uruchamiający.
-- **Firmware poniżej 4.0.0:** nie ma sklepu aplikacji ani dostępu do Ustawień Androida z panelu. Jeśli panel jest już powiązany z kontem eWeLink, debugowanie włącza się ponownie z aplikacji eWeLink w telefonie: dotykaj _Identyfikator urządzenia_ w ustawieniach urządzenia panelu aż pojawi się _Tryb programisty_, a następnie włącz tam ADB. Późniejsze powiązanie panelu z kontem może nie działać: na jednym panelu kod parowania pozostawał wyszarzony w oczekiwaniu. Jeśli panel nie jest powiązany z kontem lub _Tryb programisty_ w ogóle się nie pojawia, pozostaje tylko uruchomienie panelu w trybie odzyskiwania z komputerem podłączonym przez USB. **Spowoduje to usunięcie aplikacji i ustawień panelu** oraz ponowne zainstalowanie oprogramowania układowego z partycji odzyskiwania panelu. Często jest to starsza wersja, z którą dostarczono panel. Zobacz [Uzyskiwanie dostępu adb i root](/pl/hardware/panels/sonoff/#uzyskiwanie-dostępu-adb-i-root). Jeśli panel jest powiązany z eWeLink, przed usunięciem ha-paneld zaktualizuj go tam do 4.0.0 lub nowszej.
+**Oprogramowanie układowe w wersji 4.0.0 lub nowszej**
 
-Porównuj numer firmware pokazywany przez aplikację eWeLink i Panel Assistant, na przykład 4.0.12, a nie wewnętrzny `ro.product.version`. Zobacz [osobliwości firmware według wersji](/pl/hardware/panels/sonoff/#osobliwości-firmware-według-wersji).
+1. Otwórz F-Droid z menu panelu i zainstaluj program uruchamiający aplikacje. To aplikacja wyświetlająca listę pozostałych aplikacji na panelu.
+2. Otwórz program uruchamiający z tego samego menu i sprawdź, czy pozwala otworzyć Ustawienia Androida. Jeśli nie, przed usunięciem ha-paneld wypróbuj inny.
+
+**Oprogramowanie układowe w wersji starszej niż 4.0.0**
+
+Na panelu nie ma sklepu z aplikacjami ani dostępu do Ustawień Androida.
+
+- **Panel powiązany z eWeLink:** przed usunięciem ha-paneld zaktualizuj panel w eWeLink do wersji 4.0.0 lub nowszej, a następnie wykonaj powyższe kroki. Jeśli ha-paneld został usunięty bez aktualizacji, użyj aplikacji eWeLink na telefonie, aby ponownie włączyć debugowanie. W ustawieniach panelu w aplikacji eWeLink dotykaj pozycji _Identyfikator urządzenia_, aż pojawi się _Tryb programisty_, a następnie włącz tam ADB.
+- **Panel nie jest powiązany lub _Tryb programisty_ w ogóle się nie pojawia:** pozostaje tylko uruchomienie panelu w trybie odzyskiwania z komputerem podłączonym przez USB. **Spowoduje to usunięcie aplikacji i ustawień panelu.** Przywróci też oprogramowanie układowe z partycji odzyskiwania, często w starszej wersji.
+
+Późniejsze powiązanie panelu z kontem może się nie udać. Instrukcje odzyskiwania znajdziesz w sekcji [Uzyskiwanie dostępu przez adb i uprawnień root](/pl/hardware/panels/sonoff/#gaining-adb-and-root-access).
 
 </div>
 
@@ -59,7 +66,10 @@ Porównuj numer firmware pokazywany przez aplikację eWeLink i Panel Assistant, 
 
 <div class="removal-make" data-make="shelly">
 
-Ekran główny Shelly nie pozwala wejść do Ustawień Androida. Na X2i opcje programisty odblokowuje się z aplikacji Ustawienia Shelly: zobacz [odblokowanie trybu programisty](/pl/hardware/panels/shelly/wall-display-x2i/#unlocking-developer-mode). Na pozostałych modelach Wall Display nie potwierdzono takiej drogi, więc traktuj usunięcie jako nieodwracalne, chyba że wiesz, jak ponownie włączyć debugowanie.
+Ekran główny Shelly nie pozwala wejść do Ustawień Androida.
+
+- **X2i:** we wcześniejszych wersjach oprogramowania układowego można było odblokować opcje programisty w aplikacji Ustawienia firmy Shelly. Według jednego z właścicieli ta metoda nie działa już w wersji 2.8.4. Zobacz [Odblokowanie trybu programisty](/pl/hardware/panels/shelly/wall-display-x2i/#unlocking-developer-mode).
+- **Pozostałe modele Wall Display:** nie potwierdzono takiej możliwości. Traktuj usunięcie jako nieodwracalne, chyba że wiesz, jak ponownie włączyć debugowanie.
 
 </div>
 
@@ -67,33 +77,74 @@ Ekran główny Shelly nie pozwala wejść do Ustawień Androida. Na X2i opcje pr
 
 <div class="removal-make" data-make="tuya">
 
-Opcje programisty otwierają się z aplikacji Ustawienia panelu (dotknij numeru wersji siedem razy), a debugowanie przez USB działa przez aplikację diagnostyczną: zobacz [Uzyskiwanie dostępu adb i root](/pl/hardware/panels/tuya/tpa10/#uzyskiwanie-dostępu-adb-i-root). Debugowanie sieciowe wymaga ponownego wykonania tego kroku USB, jeśli zostało wyłączone.
+Aby otworzyć opcje programisty, w aplikacji Ustawienia panelu dotknij numeru wersji siedem razy. Debugowanie przez USB działa za pośrednictwem aplikacji diagnostycznej. Zobacz [Uzyskiwanie dostępu przez adb i uprawnień root](/pl/hardware/panels/tuya/tpa10/#gaining-adb-and-root-access). Aby ponownie włączyć debugowanie sieciowe po jego wyłączeniu, trzeba powtórzyć ten krok z użyciem USB.
 
 </div>
+
+<a id="other-panels"></a>
 
 ## Inne panele
 
 <div class="removal-make" data-make="other">
 
-Przed usunięciem ha-paneld sprawdź, jak ponownie włączyć debugowanie na swoim panelu z daną wersją oprogramowania układowego. Jeśli ta metoda wymaga Ustawień Androida, upewnij się, że nadal otworzysz je z własnego ekranu głównego panelu lub za pomocą innego programu uruchamiającego.
+Przed usunięciem ha-paneld sprawdź, jak ponownie włączyć debugowanie. Jeśli wymaga to Ustawień Androida, upewnij się, że możesz je otworzyć z własnego ekranu głównego panelu lub za pomocą innego programu uruchamiającego.
 
 </div>
 
-## Sprawdź przed usunięciem
+<a id="opening-android-settings-from-ha-paneld"></a>
 
-- **Znajdź wersję firmware.** Panel Assistant pokazuje ją u góry tej strony, gdy kieruje tutaj linkiem. Użyj **Odwiedź** na stronie urządzenia panelu w Home Assistant, aby otworzyć stronę ha-paneld (na przykład `http://<panel>:8888` przy domyślnym porcie), która pokazuje ją jako _Firmware_.
-- **Znaj drogę powrotu do debugowania** dla twojego panelu i firmware z powyższej sekcji.
-- **Zachowaj program uruchamiający otwierający Ustawienia Androida**, jeśli ekran główny producenta nie ma tej możliwości.
-- **Nie uruchamiaj ponownie panelu** między usunięciem ha-paneld a czynnościami, do których nadal potrzebujesz debugowania.
+## Otwieranie Ustawień Androida z ha-paneld
+
+Dopóki ha-paneld jest zainstalowany, możesz z niego otworzyć Ustawienia Androida, nawet jeśli ekran główny producenta na to nie pozwala. Po usunięciu ha-paneld ta możliwość znika.
+
+1. Jeśli pasek nawigacyjny ha-paneld jest ukryty, przesuń palcem w górę od dolnej krawędzi ekranu, aby go wyświetlić.
+2. Jeśli nie ma paska lub przycisku **Program uruchamiający**, otwórz **Konfiguruj** na stronie ha-paneld. Ustaw **Tryb paska nawigacyjnego** na **Zawsze włączony**.
+3. Dotknij przycisku **Program uruchamiający** z robotem Androida.
+4. Dotknij pozycji **Ustawienia**. Jeśli otworzył się inny program uruchamiający, poszukaj w nim Ustawień.
+
+Jeśli otworzy się ekran główny producenta, w sekcji **Konfiguruj** przywróć automatyczny wybór w polu **Aplikacja uruchamiająca**.
+
+Jeśli pulpit sam się ponownie otwiera, w sekcji **Konfiguruj** otwórz ustawienia zaawansowane. Wyłącz opcję **Zablokuj Androida na pulpicie** (**Blokada trybu kiosku** w wersjach starszych niż 0.9.6).
+
+Na panelu Shelly Wall Display wymaga to ha-paneld w wersji 0.9.9 lub nowszej. Sprawdzono to tylko na X2i.
+
+Jeśli nie możesz w ten sposób otworzyć Ustawień Androida, nie odinstalowuj ha-paneld ręcznie.
+
+<a id="what-removal-does"></a>
+
+## Co się dzieje podczas usuwania
+
+1. Panel Assistant próbuje przywrócić oryginalny program uruchamiający panelu i ponownie włączyć aplikacje producenta, które wyłączył.
+2. Jeśli inny program uruchamiający nie przejął obsługi ekranu głównego, Panel Assistant zatrzymuje się przed odinstalowaniem. Niektóre aplikacje lub ustawienia producenta mogły już ulec zmianie.
+3. Panel Assistant próbuje przywrócić ustawienia producenta i ekranu, które zmienił podczas instalacji. Jeśli to się nie uda, nadal może odinstalować ha-paneld.
+4. Ponownie sprawdza ekran główny, a następnie odinstalowuje ha-paneld.
+
+Wszystkie aktualizacje silnika przeglądarki pozostają na panelu. Oprogramowanie układowe panelu może później wyłączyć debugowanie sieciowe, także po ponownym uruchomieniu.
+
+Jeśli usuwanie zatrzyma się w trakcie, przed ponowną próbą postępuj zgodnie z instrukcjami w komunikacie o błędzie.
+
+<a id="reinstalling-this-panel"></a>
+
+## Ponowna instalacja na tym panelu
+
+1. Przywróć debugowanie. Zobacz powyższą sekcję dotyczącą swojego panelu oraz instrukcję [Przygotuj panel](/pl/install/prepare-a-panel/#1-developer-options-and-debugging-are-on).
+2. Postępuj zgodnie z instrukcją [Dodaj panel](/pl/install/installing-ha-paneld/).
+3. [Przywróć ustawienia](/pl/manage/install-safety/#backed-up-before-app-updates) z pobranej kopii zapasowej.
+
+Panel Assistant 1.0 kasuje swoje kopie zapasowe przy usuwaniu panelu. Panel Assistant 1.1 przechowuje kopie zapasowe usuniętego panelu przez 30 dni.
+
+W wersji 1.1 administrator może przywrócić jedną z nich po ponownym dodaniu panelu. Na pasku bocznym Panel Assistant otwórz kolejno **Wszystkie panele**, **Kopie zapasowe**, **Przywróć z kopii innego panelu**.
+
+<a id="removing-the-integration"></a>
 
 ## Usuwanie integracji
 
-1. Najpierw usuń ha-paneld ze wszystkich paneli zgodnie z opisem na początku strony. Odinstalowanie integracji nie usuwa aplikacji z paneli.
-2. W Panel Assistant 1.1 otwórz **Kopie zapasowe** na pasku bocznym Panel Assistant i usuń kopie, których nie chcesz zachować. Zrób to przed ponownym uruchomieniem Home Assistant. Jeśli nie ma już żadnych paneli, po ponownym uruchomieniu pozycja na pasku bocznym już się nie pojawi. Po odinstalowaniu integracja nie może już usuwać starych kopii za Ciebie.
-3. W Home Assistant 2026.11 lub nowszym otwórz Panel Assistant w sekcji **Ustawienia** → **Marketplace** i wybierz **Odinstaluj** z menu z trzema kropkami. W starszych wersjach otwórz HACS i wybierz **Usuń** z menu z trzema kropkami przy Panel Assistant.
+1. Najpierw usuń ha-paneld ze wszystkich paneli. Odinstalowanie integracji nie usuwa aplikacji z paneli.
+2. W Panel Assistant 1.1 otwórz **Kopie zapasowe** na pasku bocznym Panel Assistant i usuń kopie, których nie chcesz zachować. Jeśli nie ma już żadnych paneli, po ponownym uruchomieniu ta pozycja zniknie z paska bocznego.
+3. W Home Assistant 2026.11 lub nowszym otwórz Panel Assistant w sekcji **Ustawienia**, **Marketplace** i wybierz **Odinstaluj** z menu z trzema kropkami. W starszych wersjach otwórz Panel Assistant w HACS i wybierz **Usuń** z tego menu.
 4. Uruchom ponownie Home Assistant.
 
-Niektóre pliki ustawień Panel Assistant pozostają w folderze konfiguracji Home Assistant wraz z zachowanymi kopiami zapasowymi. Panel Assistant 1.1 mógł również utworzyć w Home Assistant użytkownika o nazwie **Panel Assistant**. To konto pozostaje i możesz je usunąć.
+Niektóre pliki ustawień i wszystkie zachowane kopie zapasowe pozostają w folderze konfiguracji Home Assistant. Możesz usunąć użytkownika **Panel Assistant**, którego mogła utworzyć wersja 1.1.
 
 <script>
   // Panel Assistant links here with the panel's make, model and firmware
@@ -111,14 +162,14 @@ Niektóre pliki ustawień Panel Assistant pozostają w folderze konfiguracji Hom
     const box = document.getElementById('removal-this-panel');
     const name = [make, model].filter(Boolean).join(' ') || 'Nieznany panel';
     document.getElementById('removal-this-panel-name').textContent =
-      fw ? `${name}, firmware ${fw}` : name;
+      fw ? `${name}, oprogramowanie układowe ${fw}` : name;
     let verdict = 'Zobacz poniżej sekcję dotyczącą twojego panelu.';
     if (key === 'sonoff' && fw && /^\d+(\.\d+)*$/.test(fw)) {
       const major = Number(fw.split('.')[0]);
       verdict =
         major >= 4
           ? 'W menu tej wersji oprogramowania jest F-Droid. Przed usunięciem ha-paneld zainstaluj z niego program uruchamiający aplikacje i sprawdź, czy można za jego pomocą otworzyć Ustawienia Androida.'
-          : 'To firmware nie pozwala wejść do Ustawień Androida z panelu. Przywrócenie debugowania wymaga aplikacji eWeLink w telefonie z panelem już powiązanym z kontem albo uruchomienia odzyskiwania z komputerem. Uruchomienie w trybie odzyskiwania usuwa aplikacje i ustawienia panelu. Jeśli panel jest powiązany, najpierw zaktualizuj go do 4.0.0 lub nowszej.';
+          : 'Ta wersja oprogramowania układowego nie pozwala otworzyć Ustawień Androida z panelu. Przywrócenie debugowania wymaga aplikacji eWeLink na telefonie i wcześniejszego powiązania panelu z kontem albo uruchomienia panelu w trybie odzyskiwania za pomocą komputera, co usuwa wszystkie dane z panelu. Jeśli panel jest powiązany z kontem, najpierw zaktualizuj go do wersji 4.0.0 lub nowszej.';
     }
     document.getElementById('removal-this-panel-verdict').textContent = verdict;
     box.hidden = false;

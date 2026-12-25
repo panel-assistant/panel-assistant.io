@@ -1,34 +1,28 @@
 ---
 title: Visningsstorlek
-description: Anpassa en Home Assistant-kontrollpanel till väggpanelens skärm med logisk täthet och textstorlek, så att den liknar vyn i datorns webbläsare.
-sourceCommit: e0363f58e1f5d1e1ef290e2bc3b240e3a89b015c
+description: Justera täthet och textstorlek så att Home Assistant-kontrollpanelen visas i samma storlek på panelen som i datorns webbläsare.
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-En Home Assistant-kontrollpanel som utformats i en webbläsare på datorn visas ofta i fel storlek på en Android-väggpanel. Korten kan bli för stora och kapas i kanterna eller bli för små. På en telefon liknar vyn oftast den på datorn, men på många väggpaneler har tillverkaren valt systemvärden för densitet och teckensnittsskala som passar den fysiska skärmen dåligt. I panelappen finns två reglage under **Installera** och **Visningsstorlek**, **Logisk täthet (dpi)** och **Textstorlek**. Du behöver oftast justera båda.
+Om korten på panelen är för stora, kapas i kanterna eller är för små kan du ändra tätheten och textstorleken.
 
-<a id="using-it"></a>
+1. Öppna samma kontrollpanel i datorns webbläsare.
+2. I Home Assistant väljer du panelen i sidofältet i Panel Assistant. Öppna **Installera** och sedan **Visningsstorlek**.
+3. Ändra **Logisk täthet (dpi)** tills layouten stämmer överens med den på datorn. Högre täthet gör allt större och lägre täthet gör allt mindre.
+4. Justera **Textstorlek** tills texten är lika stor som på datorn. Det här reglaget ändrar texten på kontrollpanelen medan tätheten ändrar hela layouten.
 
-## Använd reglagen
+Ändringarna gäller direkt och finns kvar efter en omstart. **Återställ** återställer tätheten till Androids fabriksinställning och textstorleken till 1.0.
 
-På kortet **Visningsstorlek** på panelens flik **Installera** kan du ställa in och tillämpa en egen logisk täthet och textstorlek direkt, eller återställa Androids grunddensitet från fabriken. Båda inställningarna sparas vid omstart eftersom de är systeminställningar i Android.
+<a id="if-display-sizing-is-locked"></a>
 
-:::note
-Funktionen kräver en godkänd väg med förhöjd behörighet, normalt tillverkarens `su` eller [root-hjälpprogrammet](https://github.com/panel-assistant/android/blob/main/helper/README.md). En kompatibel panel utan rootåtkomst kan också göra just de här visningsändringarna om den valfria utökade åtkomsten redan har godkänts på själva panelen. Om ingen väg som stöds är redo visas kortet fortfarande, men det är låst.
-:::
+## Om Visningsstorlek är låst
 
-Öppna samma kontrollpanel i datorns webbläsare som referens. Sänk densiteten tills layouten stämmer överens och fler kort får plats. Finjustera sedan textstorleken tills även texten stämmer. Lämpliga värden beror både på modellen och installationen, bland annat på panelens upplösning, hur långt ifrån den man brukar stå och hur kontrollpanelen har utformats.
+Appen kan för närvarande inte ändra de här inställningarna på panelen. Om panelen använder den [inbyggda renderaren](/sv/manage/built-in-renderer/) ändrar du i stället **Zoom (%)** på fliken **Konfigurera**.
 
-Vissa modeller som stöds levereras med en rekommenderad densitet. De flesta av dem har också en rekommenderad textstorlek. Om en panel utan en väg med förhöjd behörighet rapporterar rekommenderade värden under ADB-konfigurationen försöker Panel Assistant tillämpa dem via ADB. Den sparar de tidigare värdena innan den ändrar dem och försöker återställa dem när appen tas bort. Om återställningen misslyckas loggas det, och borttagningen kan ändå slutföras.
+Visningsstorlek kräver normalt rootåtkomst från tillverkaren (`su`) eller [root-hjälpprogrammet](https://github.com/panel-assistant/android/blob/main/helper/README.md). Även om båda saknas kan det gå att ändra visningsstorleken om panelens inbyggda programvara tillåter det.
 
-<a id="the-two-controls"></a>
+<a id="recommended-values"></a>
 
-## De två reglagen
+## Rekommenderade värden
 
-| Reglage                 | Vad det ändrar                                                                                                                                                                                                   | Mekanism                             |
-| ----------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------ |
-| **Logisk täthet (dpi)** | Hela layouten. Den effektiva visningsytan i dp är `physical px ÷ (density / 160)`. En lägre densitet ger plats för mer innehåll och liknar datorns bredare visningsyta. En högre densitet gör innehållet större. | `wm density <n>`                     |
-| **Textstorlek**         | Texten på kontrollpanelen. Androids systemomfattande teckensnittsskala används som WebViews `textZoom` (`textZoom = scale × 100`).                                                                               | `settings put system font_scale <f>` |
-
-Androids `wm density` kallar fabrikens grundvärde för `Physical density`. Värdet är den densitet Android använder för layouten när en egen inställning återställs. Skärmens pixlar per tum mäts separat. Panelappen visar värdet som **fabriksinställning** och visar bara fysisk ppi för hårdvaruprofiler där skärmens mått har kontrollerats oberoende.
-
-Om du bara ändrar densiteten skalas layouten, men texten kan fortfarande ha fel storlek jämfört med datorn. Justera då teckensnittsskalan. Med båda reglagen kan du få kontrollpanelen att likna vyn i webbläsaren där den utformades.
+Vissa modeller som stöds levereras med en rekommenderad täthet. De flesta av dem har också en rekommenderad textstorlek. Om en panel som saknar både `su` och root-hjälpprogrammet rapporterar de rekommenderade värdena försöker Panel Assistant tillämpa dem under ADB-konfigurationen. Panel Assistant försöker återställa de tidigare värdena när den [tar bort appen](/sv/manage/removal-risks/).

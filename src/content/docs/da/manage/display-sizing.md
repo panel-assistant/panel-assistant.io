@@ -1,34 +1,28 @@
 ---
-title: 'Skalering og tekststørrelse'
-description: 'Tilpas skærmtæthed og tekststørrelse, så et Home Assistant-betjeningspanel ser ud som i en browser på en computer.'
-sourceCommit: e0363f58e1f5d1e1ef290e2bc3b240e3a89b015c
+title: Skalering og tekststørrelse
+description: Tilpas skærmtæthed og tekststørrelse, så et Home Assistant-betjeningspanel har samme størrelse på panelet som i en browser på en computer.
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-Et Home Assistant-betjeningspanel designet i en browser på en computer vises ofte i en forkert størrelse på et Android-vægpanel. Kortene kan være for store og blive beskåret eller være for små. På en telefon ligger visningen som regel tættere på computerens. Vægpaneler afviger oftere, fordi producentens indstillinger for systemets skærmtæthed og tekstskalering passer dårligt til den fysiske skærm. Panelappen har to indstillinger under **Installér** og derefter **Skalering og tekststørrelse**. Med **Logisk tæthed (dpi)** tilpasser du layoutet, og med **Tekststørrelse** tilpasser du teksten. Du har normalt brug for begge.
+Hvis kortene på panelet er for store, bliver beskåret eller er for små, kan du ændre tætheden og tekststørrelsen.
 
-<a id="using-it"></a>
+1. Åbn det samme betjeningspanel i en browser på en computer.
+2. Vælg panelet i Panel Assistants sidepanel i Home Assistant. Åbn **Installér** og derefter **Skalering og tekststørrelse**.
+3. Justér **Logisk tæthed (dpi)**, indtil layoutet svarer til det på computeren. En højere tæthed gør alt større, mens en lavere tæthed gør alt mindre.
+4. Justér **Tekststørrelse**, indtil teksten har samme størrelse som på computeren. Denne indstilling ændrer teksten på betjeningspanelet, mens tætheden ændrer hele layoutet.
 
-## Sådan bruger du indstillingerne
+Ændringerne træder i kraft med det samme og bevares efter genstart. **Nulstil** gendanner Androids grundtæthed fra fabrikken og sætter tekststørrelsen tilbage til 1.0.
 
-På kortet **Skalering og tekststørrelse** under fanen **Installér** kan du angive en logisk skærmtæthed og en tekststørrelse, anvende dem med det samme eller vende tilbage til Androids grundtæthed fra fabrikken. Begge værdier bevares efter genstart, fordi de er Android-systemindstillinger.
+<a id="if-display-sizing-is-locked"></a>
 
-:::note
-Det kræver en godkendt metode med udvidede rettigheder, normalt producentens `su` eller [root-hjælperen](https://github.com/panel-assistant/android/blob/main/helper/README.md). Et kompatibelt panel uden root kan også foretage netop disse skærmændringer, hvis den valgfrie udvidede adgang allerede er godkendt på panelet. Uden en understøttet metode, der er klar til brug, forbliver kortet synligt, men låst.
-:::
+## Hvis Skalering og tekststørrelse er låst
 
-Åbn det samme betjeningspanel i en browser på en computer som reference. Sænk tætheden, indtil layoutet passer, så der bliver plads til flere kort. Finjustér derefter tekststørrelsen, indtil teksten passer. De rette værdier afhænger både af panelets model og af, hvordan det bruges. Opløsningen, afstanden til skærmen og betjeningspanelets design spiller alle en rolle.
+Appen kan i øjeblikket ikke ændre disse indstillinger på dette panel. Hvis panelet bruger den [indbyggede renderer](/da/manage/built-in-renderer/), kan du i stedet ændre **Zoom (%)** under fanen **Konfigurér**.
 
-Nogle understøttede modeller har en anbefalet tæthed, og de fleste af dem har også en anbefalet tekststørrelse. Hvis et panel uden adgang med udvidede rettigheder rapporterer anbefalede værdier under ADB-klargøringen, forsøger Panel Assistant at anvende dem via ADB. Den gemmer de tidligere værdier, før den ændrer dem, og forsøger at gendanne dem, når appen fjernes. Hvis gendannelsen mislykkes, logges det, og fjernelsen kan stadig gennemføres.
+Skalering og tekststørrelse kræver normalt producentens root-adgang (`su`) eller [root-hjælperen](https://github.com/panel-assistant/android/blob/main/helper/README.md). Uden nogen af delene kan det stadig fungere, hvis panelets firmware tillader det.
 
-<a id="the-two-controls"></a>
+<a id="recommended-values"></a>
 
-## De to indstillinger
+## Anbefalede værdier
 
-| Indstilling             | Hvad der ændres                                                                                                                                                                                                       | Mekanisme                            |
-| ----------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------ |
-| **Logisk tæthed (dpi)** | Hele layoutet. Det effektive visningsområde i dp er `physical px ÷ (density / 160)`. Ved en lavere tæthed er der plads til mere, som i en bredere browser på en computer. Ved en højere tæthed er elementerne større. | `wm density <n>`                     |
-| **Tekststørrelse**      | Teksten på betjeningspanelet. Androids systemindstilling for tekstskalering bliver til WebViews `textZoom` (`textZoom = scale × 100`).                                                                                | `settings put system font_scale <f>` |
-
-Androids `wm density` kalder værdien fra fabrikken `Physical density`. Værdien er den tæthed, Android bruger til layout, når en tilsidesættelse nulstilles. Den måler ikke skærmens pixels pr. tomme. Panelappen viser den som **fabriksgrundværdi** og viser kun fysisk PPI for hardwareprofiler, hvor skærmens mål er kontrolleret uafhængigt.
-
-Tæthed alene skalerer layoutet, men teksten kan stadig have en anden størrelse end på en computer. Det retter tekstskaleringen. Justér begge værdier, så visningen på panelet svarer til browseren, hvor betjeningspanelet blev designet.
+Nogle understøttede modeller har en anbefalet tæthed, og de fleste af dem har også en anbefalet tekststørrelse. Hvis et panel uden `su` eller root-hjælperen rapporterer disse værdier, forsøger Panel Assistant at anvende dem under ADB-klargøringen. Panel Assistant forsøger at gendanne de tidligere værdier, når den [fjerner appen](/da/manage/removal-risks/).
