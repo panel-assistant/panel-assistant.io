@@ -13,6 +13,13 @@ sold_as:
 evidence: [documented]
 ---
 
-The HyPanel Ultra (PH81) runs Android 12. Its 10.36-inch touchscreen has a resolution of 2000 × 1200. The PH81-ST and PH81-PoE-ST both have Ethernet and RS485. The PoE version supports Ethernet power and has two dry-contact outputs. The PH81-ST has six dry-contact outputs. [Akubela HyPanel Ultra product page](https://www.akubela.com/products/hypanel-ultra), [specifications](https://www.akubela.com/parameter?id=ph81-param).
+Panel Assistant is unverified on the HyPanel Ultra (PH81), for installation and integration.
 
-Akubela documents third-party APK installation through the panel's web portal on firmware 281.1.31.18 or later. Panel Assistant installation and integration remain unverified. [Akubela APK installation guide](https://knowledge.akuvox.com/docs/install-third-party-app-on-akubela-panels).
+Akubela's [third-party APK installation guide](https://knowledge.akuvox.com/docs/install-third-party-app-on-akubela-panels) uses the panel's web portal. It needs firmware 281.1.31.18 or later.
+
+The panel has Android 12, a 10.36-inch, 2000 × 1200 touchscreen, Ethernet and RS485.
+
+- **PH81-ST:** six dry-contact outputs.
+- **PH81-PoE-ST:** two dry-contact outputs, and can be powered over Ethernet.
+
+Sources: [product page](https://www.akubela.com/products/hypanel-ultra), [specifications](https://www.akubela.com/parameter?id=ph81-param).

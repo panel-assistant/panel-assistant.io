@@ -18,16 +18,24 @@ sold_as:
 evidence: [documented]
 ---
 
-Smatek lists the S6E as a 4-inch Android 8.1 panel with 2 GB RAM, 8 GB storage, a Tuya Zigbee gateway and two wired relays. [Smatek S6E product page](https://smatek.com/product/4-inch-smart-control-panel-s6e/). Smatek also lists two **microphones** and a 1 W **speaker**; voice has not been tested.
+Installing Panel Assistant and controlling the relays are unverified. Before you buy, [check that the panel runs Android](/hardware/panels/tuya/t6e/): `TPP01-Z` lookalikes run Linux on an RK3308 and cannot run Panel Assistant.
+
+[Smatek lists the S6E](https://smatek.com/product/4-inch-smart-control-panel-s6e/) with:
+
+- a 4-inch screen, Android 8.1, 2 GB RAM and 8 GB storage
+- a Tuya Zigbee gateway and two wired relays
+- two **microphones** and a 1 W **speaker**; voice is untested
 
 ## Related models
 
-The S6EPro-NZ is a PX30 panel with Android 11, mains power, Ethernet, RS485 and two relays. [Smatek S6EPro-NZ product page](https://smatek.com/product/4-inch-android-panel-s6epro-nz/).
+- [S6EPro-NZ](https://smatek.com/product/4-inch-android-panel-s6epro-nz/): PX30, Android 11, mains power, Ethernet, RS485 and two relays.
+- [S6PE-NZ](https://smatek.com/product/4-inch-poe-android-wall-panel-s6pe-nz/): Android 11, powered over Ethernet.
 
-Smatek lists the Android 11 S6PE-NZ for installations powered over Ethernet. [Smatek S6PE-NZ product page](https://smatek.com/product/4-inch-poe-android-wall-panel-s6pe-nz/).
+## Panel Assistant profile
+
+Panel Assistant 1.1 adds the `smatek-t6e-s6e` profile. In 1.1, automatic detection still selects [the wrong profile](/hardware/panels/tuya/t6e/#panel-assistant-profile), Sonoff, for a `px30_evb` panel whose product version begins with `s6_android_`. Version 1.0 can also do this for a `px30_evb` panel.
 
 ## Owner reports
 
-One owner suspected their panel used an S6E board and reported Android identifiers `px30_evb` and `s6_android_1.0.2` after flashing a firmware image. A separate S6E owner reports two relay lines at `gpio114` and `gpio115`. Relay control and installation with Panel Assistant are unverified. [Flashed-image report](https://github.com/seaky/nspanel_pro_tools_apk/issues/196#issuecomment-2614483736), [relay report](https://github.com/seaky/nspanel_pro_tools_apk/issues/95).
-
-See the [T6E family page](/hardware/panels/tuya/t6e/#panel-assistant-profile) for how shared `px30_evb` Android identifiers can select the Sonoff profile in Panel Assistant 1.0, the `smatek-t6e-s6e` profile added in Panel Assistant 1.1, and the warning about non-Android RK3308 Linux `TPP01-Z` lookalikes. In 1.1, automatic detection still selects the Sonoff profile for a `px30_evb` panel whose product version begins with `s6_android_`, as in the first report above.
+- One owner, who suspected an S6E board, [reported `px30_evb` and `s6_android_1.0.2`](https://github.com/seaky/nspanel_pro_tools_apk/issues/196#issuecomment-2614483736) after flashing a firmware image.
+- An S6E owner [reported relay lines](https://github.com/seaky/nspanel_pro_tools_apk/issues/95) at `gpio114` and `gpio115`.

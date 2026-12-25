@@ -1,6 +1,6 @@
 ---
 title: Sunworld YC-SM55P
-description: Owner-reported dashboard compatibility and scoped test evidence for the Sunworld YC-SM55P.
+description: Connect a Sunworld YC-SM55P to Panel Assistant, and see what an owner reported working.
 vendor: Sunworld
 model: YC-SM55P
 android: '14'
@@ -43,14 +43,30 @@ ownerReports:
       - The owner confirmed no camera was fitted. Firmware declarations alone do not establish physical hardware.
 ---
 
-Basic dashboard compatibility is reported by an owner on Generic. Individual controls and sensors have separate results in the owner report above; this is not a bench inspection or a claim about every firmware version.
-
 ## Initial debugging access
 
-On the examined Android 14 build (`P76S01-A14-55P-MIPI-720x1280-20260722-V0.02`), the panel ships stock Android 14 (`Launcher3QuickStep` and stock Settings, with no vendor kiosk lock-in) with **both USB debugging and network ADB on TCP port 5555 enabled out of the box**. Connect the panel to Wi-Fi or Ethernet, read its IP address in Settings, then choose **Add a panel on your network** in Panel Assistant and enter that address without a port (it tries port 5555 by itself), or connect a data-capable USB cable and use the [USB installer](/install/install-over-usb/). Standard Android 14 **Settings → About tablet → Build number** (tap seven times) → **System → Developer options** is also available. Where the USB port is on the case is not recorded here; the network route does not need it.
+1. Connect the panel to Wi-Fi or Ethernet and read its IP address in Settings.
+2. In Panel Assistant, choose **Add a panel on your network** and enter that address without a port.
 
-Seller listings also advertise Android 11 or 13 variants that have not been verified from firmware, so confirm which Android version you are buying before ordering. If a panel becomes stuck, see [Rescue a stuck panel](/hardware/guides/rescue-a-stuck-panel/).
+Or use a data-capable USB cable and the [USB installer](/install/install-over-usb/).
 
-## Published specifications
+Android 14 build `P76S01-A14-55P-MIPI-720x1280-20260722-V0.02` has USB debugging and network ADB on TCP port 5555 enabled out of the box.
 
-An AliExpress listing with the brand given as Sunworld describes a 5.5 inch IPS screen at 1280 × 720, two microphones, a 1 W speaker and no camera, with RJ45, powered from 12 V DC or over Ethernet; its title also names RS485. Sellers list the panel with Android 11 or 13; the owner report above is from a unit on Android 14. These are a seller's statements read in November 2026, not measurements: [listing](https://www.aliexpress.com/item/1005012430488902.html).
+To show **Developer options** under **Settings → System**, tap **Settings → About tablet → Build number** seven times.
+
+If the panel gets stuck, see [Rescue a stuck panel](/hardware/guides/rescue-a-stuck-panel/).
+
+## What works
+
+One owner reported the dashboard working on the Generic profile. Other firmware versions may differ.
+
+## Before you buy
+
+Ask the seller for the Android version. Claims of Android 11 or 13 are unverified.
+
+[One AliExpress listing](https://www.aliexpress.com/item/1005012430488902.html), read in November 2026, claims:
+
+- IPS screen, no camera
+- two microphones, 1 W speaker
+- RJ45, and RS485 in the title
+- 12 V DC or Ethernet power

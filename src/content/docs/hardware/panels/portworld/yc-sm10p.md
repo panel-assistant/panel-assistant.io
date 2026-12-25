@@ -1,6 +1,6 @@
 ---
 title: Portworld YC-SM10P
-description: Owner-reported dashboard compatibility and scoped test evidence for the Portworld YC-SM10P.
+description: Owner-reported compatibility and specifications for the Portworld YC-SM10P.
 vendor: Portworld
 model: YC-SM10P
 soc: Rockchip RK3566; RK3576 on the 2026 Android 14 version
@@ -85,10 +85,13 @@ ownerReports:
       - Dashboard compatibility was reported earlier on Generic and was not separately re-established with this profile in this record.
 ---
 
-Basic dashboard compatibility is reported by an owner on Generic. Individual controls and sensors have separate results in the owner reports above; this is not a bench inspection or a claim about every firmware version.
+An owner reports basic dashboard compatibility on the RK3566 version with the Generic profile. The reports above are not a bench inspection and do not cover every firmware version.
 
 ## Published specifications
 
-AliExpress listings for the panel give a 10.1 inch screen at 1280 × 800. Two versions are on sale under the same model name. One listing describes a Rockchip RK3566 with Android 11, which is the version the owner reports above come from. Another describes a 2026 version on an RK3576 with Android 14 and 4 GB of RAM, an IPS screen, and RJ45, RS485 and USB Type-C. A third listing sells the panel as the Sunworld YC-SM10P.
+Check which version you buy: both use the same model name. Sellers list a 10.1 inch, 1280 × 800 screen.
 
-These are sellers' statements read in November 2026, not measurements, and a listing's brand field does not show who the seller is: [RK3566 listing](https://www.aliexpress.com/item/1005011952795896.html), [RK3576 listing](https://www.aliexpress.com/item/1005012371267912.html), [Sunworld-named listing](https://www.aliexpress.com/item/1005012467458518.html).
+- **[RK3566 listing](https://www.aliexpress.com/item/1005011952795896.html):** Android 11, the version in the owner reports.
+- **[RK3576 listing](https://www.aliexpress.com/item/1005012371267912.html):** Android 14 (2026), 4 GB of RAM, IPS screen, RJ45, RS485 and USB Type-C.
+
+Also sold as the [Sunworld YC-SM10P](https://www.aliexpress.com/item/1005012467458518.html). These are sellers' statements read in November 2026, not measurements.

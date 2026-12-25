@@ -1,6 +1,6 @@
 ---
 title: Lenovo ThinkSmart View
-description: Owner-reported dashboard compatibility and scoped test evidence for the Lenovo ThinkSmart View running LineageOS 15.1 (Android 8.1).
+description: What one owner reports working on a Lenovo ThinkSmart View running LineageOS 15.1 (Android 8.1), and its hardware details.
 vendor: Lenovo
 model: ThinkSmart View
 soc: Qualcomm Snapdragon 624 / APQ8053
@@ -86,28 +86,32 @@ ownerReports:
       - Do not set a PIN, pattern or password on the panel; the screen-off route dims a secured panel instead of sleeping it.
 ---
 
-The ThinkSmart View was sold in Microsoft Teams and Zoom editions; they are the same hardware with different meeting software, so this page covers both. Basic dashboard compatibility is reported by one owner on a ThinkSmart View running LineageOS 15.1 (Android 8.1). Screen off and wake need the import-only [community profile](/reference/profiles/community/lenovo-thinksmart-view/); its page has the activation steps and the full evidence. Individual controls and sensors have separate results in the owner reports; this is not a bench inspection or a claim about Lenovo's own firmware.
+Use Panel Assistant only on a ThinkSmart View that already runs LineageOS 15.1 (Android 8.1). [One owner reports](https://github.com/panel-assistant/android/issues/130) that basic dashboard use works there. Stock firmware is unsupported on both editions, Teams and Zoom.
+
+1. Do not set a PIN, pattern or password. A secured panel only dims when it should turn off.
+2. Grant **Modify system settings** so Panel Assistant can dim the screen.
+3. [Import and activate the community profile](/reference/profiles/community/lenovo-thinksmart-view/#first-activation) so the screen can turn fully off and wake.
+4. To wake the panel by hand, press either volume button. Touch does not wake it.
+
+## Community profile version
+
+The community profile is revision `0.4.1`. It needs panel app 1.1.0-rc1 or newer. It matches only LineageOS builds that report `ro.lineage.device=starfire`.
+
+The earlier `0.3.0` revision has no LineageOS check. If you imported it, it stays active after an app update until you import and activate the newer file.
 
 ## Stock firmware limits
 
-Stock Lenovo ThinkSmart View firmware ships locked to its dedicated meeting client (Microsoft Teams on the Teams edition, or Zoom on the Zoom edition) and exposes no normal Android installation path. Stock firmware is unsupported on both editions. Panel Assistant does not provide bootloader-unlocking, flashing or custom operating-system installation instructions.
+Stock firmware is locked to its meeting app (Microsoft Teams on the Teams edition, or Zoom on the Zoom edition). Panel Assistant has no instructions for unlocking or reflashing it.
 
-The community profile is now revision `0.4.1`. It needs panel app 1.1.0-rc1 or newer, and panel app 1.0 refuses it. It matches only LineageOS builds that report `ro.lineage.device=starfire`, so stock Lenovo firmware never matches it. If you imported the earlier `0.3.0` revision, it stays active when you update the app, but it has no LineageOS check; import and activate the newer file to replace it.
+## Hardware details
 
-## Models and board identity
+These details come from the owner report and static analysis of the image `lenovo-thinksmart-view-lineage-15.1-20240531`. Anything the owner did not report working is unverified.
 
-- **Marketing names and model ID:** Lenovo ThinkSmart View (`CD-18781Y`, sold in Microsoft Teams and Zoom editions).
-- **LineageOS board identity:** `ro.product.model=Lenovo StarView`, `ro.product.device=starfire`, `ro.lineage.device=starfire`.
-- **Community firmware analysed:** `lenovo-thinksmart-view-lineage-15.1-20240531` (`OPM7.181205.001`, `lineage_starfire-userdebug`).
-
-## Owner-provisioned-tier hardware reference
-
-The hardware details below come from static analysis of the community LineageOS 15.1 image alongside the single owner report above; items not marked as working in the owner reports have not been verified on live hardware.
-
-- **SoC and ABI:** Qualcomm Snapdragon 624 / APQ8053 (`msm8953`), Android 8.1.0 (API 27, permissive SELinux), **32-bit `armeabi-v7a` userspace only** (`ro.product.cpu.abilist=armeabi-v7a`; `abilist64` is empty). 64-bit (`arm64-v8a`) binaries cannot run.
-- **WebView runtime ceiling:** Android 8.1 framework configuration permits `com.android.webview` only (`com.google.android.webview` is rejected by the system whitelist), with a Chromium 138 ceiling on API 27.
-- **Display, backlight and screen-off:** 8.0-inch 1280×800 (`ro.sf.lcd_density=260`) Goodix (`gt9xx-i2c@14`) capacitive touchscreen. Brightness uses standard `Settings.System.screen_brightness` (`0`–`255`) with **Modify system settings**. Because Android brightness zero remains visibly lit, true screen-off uses `KEYCODE_SLEEP` through the community profile's `keyevent` route; touch does not wake it locally, while a physical volume button does. Do not set a lock-screen PIN, pattern or password.
-- **Sensors:** Ambient light, proximity and IMU sensors are exposed through Android `SensorManager` (`sensors.qcom` and `/sys/devices/iio:device*`), though live readings have not been characterised in owner reports.
-- **Buttons, camera and audio:** Physical buttons map through standard keylayouts (`VOLUME_UP`, `HOMEPAGE`, `POWER`, `VOLUME_DOWN`); 5 MP front camera with a physical sliding shutter via Android `Camera2`; dual-microphone array with a hardware mute switch and 10 W speaker via standard Android audio APIs (camera and microphone capture remain unverified on the community build).
-- **Thermal and debugging:** Standard Linux thermal zones at `/sys/class/thermal/thermal_zone*/temp` (millidegrees C); LineageOS 15.1 includes network ADB (`service.adb.tcp.port=5555`) when enabled by the owner in Developer Options.
-- **Not available:** Stock-OS installation, 64-bit (`arm64-v8a`) execution, on-board relays, and Zigbee or Thread radio hardware.
+- **Model:** `CD-18781Y`. The Teams and Zoom editions are the same hardware.
+- **Processor:** Qualcomm Snapdragon 624 / APQ8053 (`msm8953`). It runs 32-bit `armeabi-v7a` apps only.
+- **WebView:** Android 8.1 (API 27) accepts only `com.android.webview`, up to Chromium 138.
+- **Screen:** 8.0-inch 1280×800 capacitive touchscreen. Brightness zero stays lit, so the profile uses `KEYCODE_SLEEP`.
+- **Sensors:** Ambient light, proximity and motion. Live readings are unverified.
+- **Camera:** 5 MP front camera with a sliding shutter.
+- **Audio:** Two microphones with a hardware mute switch, and a 10 W speaker. Camera and microphone capture are unverified.
+- **Not available:** On-board relays, Zigbee or Thread radios.

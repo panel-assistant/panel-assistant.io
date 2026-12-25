@@ -86,30 +86,40 @@ ownerReports:
       - Both reports came from the same owner, 2021 second-generation unit and LineageOS image.
 ---
 
-One owner reported running ha-paneld on an Echo Show 5 (2nd generation, 2021, `cronos`) with LineageOS 18.1. The project has yet to confirm this on a device. Stock Fire OS is unsupported. Static analysis of the community LineageOS 18.1 images also documents the sibling MediaTek MT8163 models (`checkers`, `crown` and `rook`, listed above), which remain untested on live hardware; Kids editions and newer generations (such as Echo Show 8 Gen 2 or Echo Show 5 Gen 3) are not covered.
+Buying a panel for Home Assistant? Choose a different one from the [panel guide](/install/supported-panels/).
 
-We recommend choosing a different panel for a Home Assistant dashboard. If you already own one of these MT8163 Echo models running LineageOS 18.1, see the [community profile and buying guide](/reference/profiles/community/echo-show-5-gen2/) for what the owner reported, the limits of the draft profiles and better-supported options.
+If your Echo is listed below and already runs LineageOS 18.1, follow the [community profile guide](/reference/profiles/community/echo-show-5-gen2/).
 
-## Stock firmware limits
+Stock Fire OS is unsupported. It has no usable Developer Mode or normal way to install third-party Android apps. Panel Assistant has no instructions for unlocking the bootloader or installing a custom operating system.
 
-Stock Amazon Fire OS on Echo Show and Echo Spot devices does not provide a usable Developer Mode or normal third-party Android installation route, so stock firmware is unsupported. Panel Assistant does not provide bootloader-unlocking, flashing or custom operating-system installation instructions. In Panel Assistant 1.1, the import-only community profiles require owner-installed LineageOS 18.1 builds (`ro.product.system.device` in `checkers`, `cronos`, `crown` or `rook`, paired with a LineageOS build identity), so stock Fire OS never matches them (the earlier `cronos` draft published with the 1.0 panel app predates those LineageOS guards).
+## What has been tested
 
-## Models and board identity
+[One owner reported](https://github.com/panel-assistant/android/issues/28) running ha-paneld on an Echo Show 5 (2nd generation, `cronos`) with LineageOS 18.1. The project has yet to confirm this on a device.
 
-- **Echo Show 5 (1st generation):** `ro.product.system.device=checkers`, `ro.product.system.model=Echo Show 5`, 5.5-inch 960×480 landscape (`amazon-checkers-lineage-18.1-checkers-v0.9`).
-- **Echo Show 5 (2nd generation):** `ro.product.system.device=cronos`, `ro.product.system.model=Echo Show 5 (2nd Generation)`, 5.5-inch 960×480 landscape (`amazon-cronos-lineage-18.1-cronos-v0.6`).
-- **Echo Show 8 (1st generation):** `ro.product.system.device=crown`, `ro.product.system.model=Echo Show 8`, 8.0-inch 1280×800 landscape (`amazon-crown-lineage-18.1-crown-v0.7`).
-- **Echo Spot (1st generation):** `ro.product.system.device=rook`, `ro.product.system.model=Echo Spot`, 2.5-inch 480×480 circular display (`amazon-rook-lineage-18.1-rook-v0.3`). Codename `rook` is the 1st-generation Echo Spot and does not cover the Echo Show 8 (2nd generation).
+The other three models are untested on live hardware. Kids editions are not covered. Newer generations, such as Echo Show 8 (2nd generation) or Echo Show 5 (3rd generation), are not covered either.
 
-## Owner-provisioned-tier hardware reference
+## Models
 
-The hardware details below come from static analysis of the four community LineageOS 18.1 images and have not been verified on a live bench unit.
+In Panel Assistant 1.1, the community profiles check `ro.product.system.device` and the LineageOS build identity. The earlier `cronos` draft for the 1.0 panel app has no LineageOS check.
 
-- **SoC and ABI:** MediaTek MT8163, Android 11 (API 30, `RQ3A.211001.001`, `userdebug`, permissive SELinux), **32-bit `armeabi-v7a` userspace only** (`ro.product.cpu.abilist=armeabi-v7a,armeabi`; `abilist64` is empty). 64-bit (`arm64-v8a`) binaries cannot run. Android 11 framework configuration whitelists both `com.android.webview` and `com.google.android.webview` (`armeabi-v7a`).
-- **Display backlight and screen-off:** Brightness uses standard `Settings.System.screen_brightness` (`0`–`255`) over `mediatek,lcd-backlight`. Because `mediatek,lcd-backlight` uses the MediaTek LED class rather than a Linux backlight `bl_power` node and `goodix-ts.idc` on the images with a confirmed Goodix touch controller (`checkers`, `cronos` and `rook`; the `crown` touch controller is unconfirmed in static analysis) does not declare `touch.wake = 1`, in Panel Assistant 1.1 the community profiles default to `brightness-zero` (zero-root, intended to keep touch-wake available pending live bench evidence) until live bench testing confirms whether Android 11 `accessibility-lock` (`GLOBAL_ACTION_LOCK_SCREEN`) wakes on touch or requires a physical volume button.
-- **Zero-root posture:** Stock LineageOS 18.1 provides `/system/bin/adb_root` for ADB debugging only, not app-callable `su`. In Panel Assistant 1.1, the community profiles run in zero-root posture (`platform.su_form: none`, `platform.app_can_su: false`), using Android `AccessibilityService` (once enabled on the panel) for remote tap, screenshots and navigation bar control without app-level `su`.
-- **Viewport defaults:** `community-cronos-lineageos18.yaml` sets `setting_defaults.dashboard_zoom: 85` for the wide, short 5.5-inch 960×480 viewport; Echo Show 8 (`1280×800`) fits standard dashboards at 100%, and Echo Spot (`480×480` circular) requires a dedicated glance or clock card layout.
-- **Camera privacy shutter (read-only):** On `checkers`, `cronos` and `crown`, `EchoParts` manages hardware switch `9` (`SW_CAMERA_LENS_COVER`). Panel Assistant treats the physical shutter switch as strictly read-only and never grabs or writes to it. The Echo Spot (`rook`) has no `EchoParts` camera shutter service.
-- **Sensors:** On Echo Show 5/8 (`checkers`, `cronos`, `crown`), ambient light and proximity are exposed via Android `SensorManager` (Solteam `JSA1214`, I2C `0x44`). On Echo Spot (`rook`), the board fits a TI `OPT3001` ambient-light-only sensor (I2C `0x44`) with no optical proximity sensor, so its dedicated profile suppresses proximity probing. Live readings remain uncharacterised.
-- **Buttons, audio and thermal:** Volume keys and physical microphone mute button via `gpio-keys` / `mute-gpio`; standard Android `AudioRecord` / `AudioTrack` (`amazon_wrapper`, with TI TAS5805M speaker amplifier on `cronos`); standard MediaTek thermal zones at `/sys/class/thermal/thermal_zone*/temp` (millidegrees C); standard LineageOS 18.1 rooted debugging (`/system/bin/adb_root`) when enabled by the owner in Developer Options.
-- **Not available:** Stock Fire OS installation, built-in app-callable `su` on stock LineageOS 18.1, optical proximity sensor on Echo Spot (`rook`), 64-bit (`arm64-v8a`) execution, and on-board relays, Ethernet/PoE or Zigbee/Thread radio hardware.
+| Model | `ro.product.system.device` | Screen | LineageOS image analysed |
+| --- | --- | --- | --- |
+| Echo Show 5 (1st generation) | `checkers` | 5.5-inch 960×480 | `amazon-checkers-lineage-18.1-checkers-v0.9` |
+| Echo Show 5 (2nd generation) | `cronos` | 5.5-inch 960×480 | `amazon-cronos-lineage-18.1-cronos-v0.6` |
+| Echo Show 8 (1st generation) | `crown` | 8.0-inch 1280×800 | `amazon-crown-lineage-18.1-crown-v0.7` |
+| Echo Spot (1st generation) | `rook` | 2.5-inch 480×480 circular | `amazon-rook-lineage-18.1-rook-v0.3` |
+
+## Hardware details
+
+From static analysis of the four images, not a live device:
+
+- **Processor:** MediaTek MT8163, Android 11. Only 32-bit `armeabi-v7a` apps run.
+- **WebView:** `com.android.webview` or `com.google.android.webview`.
+- **Screen off:** The 1.1 profiles default to `brightness-zero`, intended to keep touch-wake available pending live bench evidence. Whether `accessibility-lock` wakes on touch or needs a volume button is untested.
+- **Touch:** `goodix-ts.idc` does not declare `touch.wake = 1` on `checkers`, `cronos` and `rook`. The `crown` touch controller is unconfirmed.
+- **Root:** The 1.1 profiles run in zero-root posture. Enable Android `AccessibilityService` for remote tap, screenshots and navigation bar control. `/system/bin/adb_root` is for ADB debugging only.
+- **Dashboard size:** `community-cronos-lineageos18.yaml` sets `dashboard_zoom: 85`. Echo Show 8 fits standard dashboards at 100%; Echo Spot needs a glance or clock card layout.
+- **Camera shutter:** Panel Assistant treats the physical switch as read-only on `checkers`, `cronos` and `crown`. Echo Spot has no camera shutter service.
+- **Sensors (live readings unverified):** Echo Show 5 and 8 expose ambient light and proximity (`JSA1214`). Echo Spot has an `OPT3001` light sensor and no optical proximity sensor.
+- **Buttons and audio:** Volume keys, microphone mute button and standard Android audio.
+- **Not fitted:** Relays, Ethernet, PoE, Zigbee and Thread.

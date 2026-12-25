@@ -17,34 +17,43 @@ sidebar:
   order: 1
 ---
 
-The **86P** is the square variant of the [Sonoff NSPanel Pro](/hardware/panels/sonoff/) line, named for the EU 86 mm wall box. This page carries only its own specification and the facts that differ from the [120P](/hardware/panels/sonoff/nspanel-pro-120p/); everything else (root process, WebView update, LED, sensors, Zigbee gateway, firmware quirks) is documented once on the [family page](/hardware/panels/sonoff/), which this page's sections link back to.
+## Turn on debugging
 
-## Also sold as
+Follow the [NSPanel Pro debugging steps](/hardware/panels/sonoff/#gaining-adb-and-root-access) for your firmware. Try the network steps first, because the USB port is inside the case. If network access is unavailable, use the USB steps.
 
-Sonoff lists the white 86P as **NSPanel86PW** and the dim gray 86P as **NSPanel86PB**. [Sonoff model list](https://sonoff.tech/en-us/pages/eu-data-act).
+The [NSPanel Pro page](/hardware/panels/sonoff/) also covers the WebView update, LED, sensors, Zigbee and firmware quirks.
 
-NSPanel Pro 86, NSPanel Pro 86P, NSPanel120P (86P listings occasionally reuse this string), NSPanel Pro Gen1, px30_evb, SN-RKPX30-NSP-01, nspanel-pro. The [NSPanel Pro Gen2 86](/hardware/panels/sonoff/nspanel-pro-gen2-86/) has its own page; not to be confused with the Tuya S6E and T6E boards, which are separate hardware.
+## Specifications
 
-|          |                                                                                                                                                                                                                                                                                             |
-| -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| SoC      | Rockchip **PX30**                                                                                                                                                                                                                                                                           |
-| CPU      | 4× **Cortex-A35** at up to **1.512 GHz** (idles at 408 MHz)                                                                                                                                                                                                                                 |
-| GPU      | **Mali-G31** (device-confirmed)                                                                                                                                                                                                                                                             |
-| Display  | **480×480 square** (1:1), about 4 in, 160 dpi (mdpi, well matched to about 170 physical ppi), 60 Hz, a **480×480 dp** canvas                                                                                                                                                                |
-| RAM      | **2 GB** (about 1960 MB usable)                                                                                                                                                                                                                                                             |
-| Storage  | eMMC; `/data` about 3.5 GB                                                                                                                                                                                                                                                                  |
-| Android  | 8.1 (API 27)                                                                                                                                                                                                                                                                                |
-| ABI      | arm64-v8a                                                                                                                                                                                                                                                                                   |
-| Radios   | **Zigbee 3.0** (Silicon Labs EFR32 coordinator, see the [family page](/hardware/panels/sonoff/#zigbee-gateway)), Wi-Fi, Bluetooth. No NFC, IR, Ethernet or cellular.                                                                                                                        |
-| Audio    | Built-in **microphone** and **speaker**; the microphone is tested on this model and works with the [voice assistant](/manage/voice-assistant/)                                                                                                                                              |
-| Released | About September 2022 (est.); pre-orders opened in August 2022 with shipping scheduled from 20 September 2022 ([pre-order coverage, CNX Software, August 2022](https://www.cnx-software.com/2022/08/12/sonoff-nspanel-pro-android-control-panel-doubles-as-wifi-zigbee-smart-home-gateway/)) |
+|          |                                                                                                                                                                                             |
+| -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| SoC      | Rockchip **PX30**                                                                                                                                                                           |
+| CPU      | 4× **Cortex-A35** at up to **1.512 GHz**                                                                                                                                                    |
+| GPU      | **Mali-G31**                                                                                                                                                                                |
+| Display  | **480×480 square** (1:1), about 4 in, 160 dpi (mdpi; about 170 physical ppi), 60 Hz, a **480×480 dp** canvas                                                                                |
+| RAM      | **2 GB** (about 1960 MB usable)                                                                                                                                                             |
+| Storage  | eMMC; `/data` about 3.5 GB                                                                                                                                                                  |
+| Android  | 8.1 (API 27)                                                                                                                                                                                |
+| ABI      | arm64-v8a                                                                                                                                                                                   |
+| Radios   | **Zigbee 3.0** ([Silicon Labs EFR32 coordinator](/hardware/panels/sonoff/#zigbee-gateway)), Wi-Fi, Bluetooth. No NFC, IR, Ethernet or cellular.                                             |
+| Audio    | Built-in **microphone** and **speaker**; the microphone works with the [voice assistant](/manage/voice-assistant/)                                                                          |
+| Released | Shipping was scheduled from 20 September 2022 ([CNX Software](https://www.cnx-software.com/2022/08/12/sonoff-nspanel-pro-android-control-panel-doubles-as-wifi-zigbee-smart-home-gateway/)) |
 
-`ro.product.model` and `ro.product.device` both report `px30_evb`, a shared Rockchip board name and _not_ a reliable way to tell the 86P from the 120P; `ro.product.version` reports the 86P-specific `NSPanel86P_x.y.z` form, or `s6_android_x.y.z` on some firmware. Full ROMs are indexed up to **3.0.0** and for **4.0.12**; the other indexed releases are diffs or app-only updates (see the [firmware page](/hardware/firmware/nspanel-pro/)). The 86P's proximity firmware **restored ranged readings at 4.0.12** (the 120P stayed binary on 4.x); see [Sensors](/hardware/panels/sonoff/#sensors-light-and-proximity-are-app-direct) on the family page.
+The NSPanel Pro line is the entry-level performer of the fully supported panels. See the [performance comparison](/hardware/#performance-comparison).
 
-:::note
-The Cortex-A35 is an efficiency core with markedly lower per-clock throughput than the A55 (TPA10) or A72 (WF1589T). With 2 GB RAM, the NSPanel Pro line is the **entry-level performer** of the fully supported panels; see the [performance comparison](/hardware/#performance-comparison).
-:::
+## Check which model you have
 
-## Initial debugging access
+The **86P** is the square NSPanel Pro, named for the EU 86 mm wall box. The [120P](/hardware/panels/sonoff/nspanel-pro-120p/) is the tall one.
 
-Network ADB on TCP port 5555 without a computer depends on the installed firmware; no universal switch is established. Follow the [NSPanel Pro initial ADB steps](/hardware/panels/sonoff/#gaining-adb-and-root-access), including the firmware-specific USB procedure when network access is unavailable. The USB port is inside the case, so try the network steps first. The later root steps require an existing debugging connection.
+- **In software:** `ro.product.version` reads `NSPanel86P_x.y.z`, which is specific to the 86P, or `s6_android_x.y.z` on some firmware. Ignore `ro.product.model` and `ro.product.device`: the 120P reports the same `px30_evb`.
+- **Sonoff model numbers:** **NSPanel86PW** is white and **NSPanel86PB** is dim gray ([Sonoff model list](https://sonoff.tech/en-us/pages/eu-data-act)).
+- **Also sold as:** NSPanel Pro 86 and NSPanel Pro Gen1.
+- **Other names:** SN-RKPX30-NSP-01 and nspanel-pro. 86P listings occasionally say NSPanel120P.
+
+The [NSPanel Pro Gen2 86](/hardware/panels/sonoff/nspanel-pro-gen2-86/) and the Tuya S6E and T6E boards are different hardware.
+
+## Firmware
+
+Full ROMs are indexed up to **3.0.0** and for **4.0.12**. Other releases on the [firmware page](/hardware/firmware/nspanel-pro/) are diffs or app-only updates.
+
+Firmware **4.0.12** restored ranged [proximity readings](/hardware/panels/sonoff/#sensors-light-and-proximity-are-app-direct) on the 86P.

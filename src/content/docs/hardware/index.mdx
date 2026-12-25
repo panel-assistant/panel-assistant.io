@@ -1,6 +1,6 @@
 ---
 title: Panel hardware
-description: Hardware fact sheets and owner reports for Android panels, with the evidence and installation limits for each model.
+description: Hardware facts, owner reports and installation limits for each Android panel.
 sidebar:
   label: Overview
   order: 0
@@ -8,84 +8,55 @@ sidebar:
 
 import HardwareTable from '../../../components/HardwareTable.astro';
 
-These pages record what is physically on each wall panel and how to drive it: SoC, LED control, sensors, buttons, NFC, Zigbee, relays and the route to adb and root. The devices ship with almost no public documentation, so the facts come from live units (rooted, `userdebug` builds with `adb root`, or unrooted units over adb), from reporter diagnostics, and from firmware analysis. Each panel page says which of those its facts rest on.
+Open your panel's page from the [table below](#panels). Check its firmware requirements before you install.
 
-Home Assistant installs, updates and repairs the app once a compatible panel is prepared. Some [Sonoff NSPanel Pro](/hardware/panels/sonoff/#gaining-adb-and-root-access) firmware hides the debugging switch. On the tested `2.6.8-beta.33` firmware for the [Tuya TPA10](/hardware/panels/tuya/tpa10/#webview-update-this-first), the stock WebView is too old for a current Home Assistant dashboard and needs a manual update. Check each hardware page for its firmware requirements. The [Echo Show 5 owner report](/hardware/panels/amazon/echo-show-5-gen2/) covers one unit already running LineageOS and offers no installation route for Fire OS.
-
-If your panel is not listed, start with [device profiles](/reference/profiles/), which describe a panel's hardware without building anything. If your panel has a camera that the Camera card does not offer, see [community profiles](/reference/profiles/community/), and keep any unverified hardware fact marked as such.
+- **Sonoff NSPanel Pro:** some firmware hides the debugging switch. [Turn on debugging](/hardware/panels/sonoff/#gaining-adb-and-root-access).
+- **Tuya TPA10:** on the tested `2.6.8-beta.33` firmware, the stock WebView is too old for a current dashboard. [Update it by hand](/hardware/panels/tuya/tpa10/#webview-update-this-first).
+- **Not in the table?** See [device profiles](/reference/profiles/).
 
 ## Panels
 
 <HardwareTable />
 
-The `support` column uses full (the project verified a hardware profile on a device it runs), preliminary (the project inspected a device it runs and the profile is still experimental), community-tested (owners run Panel Assistant on the model), owner report only (one report about the stated configuration, with no project validation), untested (device testing is pending, and only some of these models have a bundled profile), and research (firmware and documentation analysis).
+The `support` column uses full (profile verified on our device) and preliminary (our device inspected, profile experimental). Others are community-tested (owners run Panel Assistant) and owner report only (one owner's setup, not validated by us). The rest are untested (only some have a bundled profile) and research (firmware and documentation analysis).
 
-:::tip
-Before modifying firmware on a rooted Tuya TPA10 or Electron WF1589T, read [Firmware backup and restore](/hardware/guides/firmware-backup-and-restore/). Those Rockchip panels use `adb reboot loader` and `rkdeveloptool` rather than the usual Android button combination. The guide does not apply to the Shelly family, an unrooted panel or uncharacterised hardware, and it does not yet document a write-ready Maskrom recovery path.
+:::caution
+Before changing firmware on a rooted Tuya TPA10 or Electron WF1589T, read [Firmware backup and restore](/hardware/guides/firmware-backup-and-restore/). That guide does not cover Shelly panels, unrooted panels, hardware we have not characterised or restoring in Maskrom mode.
 :::
 
 ## Known locked / unsupported stock panels
 
-Some Android-based wall panels and smart displays ship with locked stock firmware that disables Developer Options and ADB. Panel Assistant requires standard Android debugging access to install, so it does not support these devices on their stock firmware and does not provide bootloader-unlocking, flashing or elevated-access instructions. On [Choose a panel](/install/supported-panels/), panels that require owner-prepared Android are listed in their own section separate from stock-installable panels.
+Panel Assistant cannot install on these devices' stock firmware, which blocks Android debugging. We give no unlocking or flashing instructions. They all run 32-bit `armeabi-v7a` apps only.
 
-- **[Aqara Panel Hub S1 Plus](/hardware/panels/aqara/panel-hub-s1-plus/)** (`lumi.switch.agl003` / `lumi.switch.acn034`): locked bootloader and production Android 10 `user` build (`4.5.80_0016.0017`, `ro.secure=1`, `ro.adb.secure=1`, `ro.debuggable=0`, `persist.sys.usb.config=none`) with no user-facing Developer Options or ADB toggle in `LumiSettings`; 32-bit `armeabi-v7a` only, with owner-provisioned-tier hardware facts recorded on its page.
-- **[Amazon Echo Show 5 / 8 & Echo Spot (MT8163)](/hardware/panels/amazon/echo-show-5-gen2/)** (`checkers`, `cronos`, `crown`, `rook`): stock Fire OS is unsupported; 32-bit `armeabi-v7a` only, with import-only LineageOS 18.1 community profiles that, in Panel Assistant 1.1, add `ro.product.system.device` plus LineageOS build-identity guards, zero-root `AccessibilityService` posture, `brightness-zero` default screen-off (no `bl_power`), a dedicated ambient-light-only Echo Spot (`rook`) profile, and read-only camera-shutter handling (the earlier 1.0 `cronos` draft uses `brightness-zero` and predates the LineageOS guards and zero-root posture).
-- **[Lenovo ThinkSmart View](/hardware/panels/lenovo/thinksmart-view/)** (`CD-18781Y` / `starfire`): stock Lenovo firmware (Microsoft Teams or Zoom edition) is locked and unsupported; 32-bit `armeabi-v7a` only (`com.android.webview` ceiling Chromium 138 on Android 8.1), with an import-only LineageOS 15.1 (Android 8.1) community profile (the linked profile, revision `0.4.1`, needs panel app 1.1 and matches only LineageOS builds that report `ro.lineage.device=starfire`; the older `0.3.0` draft from panel app 1.0 has no such guard) and owner-provisioned-tier hardware facts recorded on its page.
+- **[Aqara Panel Hub S1 Plus](/hardware/panels/aqara/panel-hub-s1-plus/)** (`lumi.switch.agl003`, `lumi.switch.acn034`): locked bootloader, no debugging switch.
+- **[Amazon Echo Show 5 / 8 and Echo Spot (MT8163)](/hardware/panels/amazon/echo-show-5-gen2/)** (`checkers`, `cronos`, `crown`, `rook`): Fire OS is unsupported. The import-only community profiles need LineageOS 18.1 already running; the owner report covers one Echo Show 5.
+- **[Lenovo ThinkSmart View](/hardware/panels/lenovo/thinksmart-view/)** (`CD-18781Y`, `starfire`): the import-only community profile needs LineageOS 15.1 (Android 8.1) and panel app 1.1. WebView can go no higher than Chromium 138.
 
 ## Guides and tools
 
-- [Gaining adb and root access](/hardware/guides/root-access/): the general picture, with links to each model's route.
-- [Updating the system WebView](/hardware/guides/update-the-webview/): the most common first-run failure on these panels, with per-panel stock versions and known-working replacements.
-- [Firmware backup and restore](/hardware/guides/firmware-backup-and-restore/): partition backup over the network and Loader-mode restore for rooted Rockchip panels.
-- [Firmware](/hardware/firmware/): the index of known Sonoff, Shelly and Meta Portal firmware builds, a Shelly update warning, and a link to the Sonoff NSPanel Pro flashing procedure.
-- [Third-party tools](/hardware/tools/): every external tool these pages rely on, and what each is for.
-
-## Method
-
-- **Real silicon.** Bound I²C devices are read from `/sys/bus/i2c/devices/*/name`, not from `…/drivers/`. Rockchip board support packages compile in hundreds of optional drivers, so the `drivers/` listing over-reports badly.
-- **Radios.** `pm list features` (`nfc`, `consumerir`, `bluetooth`, `ethernet` and so on) plus the nodes under `/dev`.
-- **Android-exposed sensors.** `dumpsys sensorservice`.
-- **Control surfaces.** `/sys/class/leds`, `/dev`, and each LED node's own attributes. Some panels document themselves, for example the TPA10's `avsux_info` and `avsux_firmware`.
-
-Corrections and additions for other panels are welcome.
-
-The `Native` navbar mode is not tied to one manufacturer. A profile can declare whether the panel has its own Android navigation bar; where it says nothing, the panel app checks the firmware and offers `Native` if Android reports a bar. The bundled WF1589T profile declares it because that firmware's Android navigation bar has been verified.
+- [Gaining adb and root access](/hardware/guides/root-access/)
+- [Updating the system WebView](/hardware/guides/update-the-webview/)
+- [Firmware](/hardware/firmware/): includes a Shelly update warning.
+- [Third-party tools](/hardware/tools/)
 
 ## Performance comparison
 
-Three of the fully supported panels form a clear ladder: the **Sonoff NSPanel Pro (PX30)** is entry level, the **Tuya TPA10 (rk3566)** is mid-range and the **Electron WF1589T (rk3576)** is the most capable. Screen geometry is the first design constraint, and on the 2 GB panels RAM is the binding one. Figures come from the panel app's own performance report and the device specifications.
+Three fully supported panels, from entry level to most capable.
 
-### Specification ladder
+|         | NSPanel Pro (PX30)               | TPA10 (rk3566)                                               | WF1589T (rk3576)                                                                                                                          |
+| ------- | -------------------------------- | ------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| CPU     | 4× Cortex-A35 at 1.5 GHz         | 4× Cortex-A55 at 1.8 GHz                                     | 4× A72 at 2.1 GHz plus 4× A53 at 1.9 GHz                                                                                                  |
+| RAM     | 2 GB                             | 2 GB                                                         | 4 GB                                                                                                                                      |
+| GPU     | Mali-G31                         | Mali-G52 (2EE)                                               | Mali-G52 (MC3)                                                                                                                            |
+| Display | 480×480 **square**, about 4 in   | 1920×1200 16:10, about 10.1 in                               | 1920×1200 16:10, about 10.1 in                                                                                                            |
+| Refresh | 60 Hz                            | 56 Hz                                                        | 60 Hz                                                                                                                                     |
+| Layout  | base logical 160 dpi, 480×480 dp | base logical 240 dpi; 212 recommended                        | base logical 160 dpi, 1920×1200 dp; UI is tiny until you [raise the density](/hardware/panels/electron/wf1589t/#display-density-raise-it) |
+| Camera  | none                             | GC05A2, `Facing: Back`; H.264 via `OMX.rk.video_encoder.avc` | GC05A2, `Facing: Front`; H.264 via `c2.rk.avc.encoder`                                                                                    |
 
-|         | NSPanel Pro (PX30)               | TPA10 (rk3566)                                               | WF1589T (rk3576)                                                                                                                                 |
-| ------- | -------------------------------- | ------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------ |
-| CPU     | 4× Cortex-A35 at 1.5 GHz         | 4× Cortex-A55 at 1.8 GHz                                     | 4× A72 at 2.1 GHz plus 4× A53 at 1.9 GHz                                                                                                         |
-| RAM     | 2 GB                             | 2 GB                                                         | 4 GB                                                                                                                                             |
-| GPU     | Mali-G31                         | Mali-G52 (2EE)                                               | Mali-G52 (MC3)                                                                                                                                   |
-| Display | 480×480 **square**, about 4 in   | 1920×1200 16:10, about 10.1 in, about 226 ppi                | 1920×1200 16:10, about 10.1 in, about 226 ppi                                                                                                    |
-| Refresh | 60 Hz                            | 56 Hz                                                        | 60 Hz                                                                                                                                            |
-| Layout  | base logical 160 dpi, 480×480 dp | base logical 240 dpi; 212 recommended                        | base logical 160 dpi, 1920×1200 dp, so the UI is tiny until you [raise the density](/hardware/panels/electron/wf1589t/#display-density-raise-it) |
-| Camera  | none                             | GC05A2, `Facing: Back`; H.264 via `OMX.rk.video_encoder.avc` | GC05A2, `Facing: Front`; H.264 via `c2.rk.avc.encoder`                                                                                           |
-| Class   | entry level                      | mid-range                                                    | high                                                                                                                                             |
+## Choosing a dashboard for your panel
 
-### Live snapshot
+- **Screen:** design for the panel's dp size and shape, not its pixel count. The NSPanel Pro 86P suits one narrow column; the TPA10 has room for several.
+- **NSPanel Pro 120P:** its 750×1334 display is portrait and also supports landscape.
+- **2 GB panels:** many cards, large images, long history graphs or heavy custom cards cause reloads and stutter. Keep NSPanel Pro dashboards leanest.
 
-This is illustrative, not a controlled benchmark: each panel under its own real workload.
-
-|                | PX30 (mostly idle)        | WF1589T (active dashboard)   |
-| -------------- | ------------------------- | ---------------------------- |
-| CPU            | 9 %                       | 29 %                         |
-| Clock          | 408 MHz (of 1512)         | big cores 1608 MHz (of 2112) |
-| RAM used       | 508 / 1960 MB             | 2265 / 3897 MB               |
-| Temperature    | 49 °C                     | 63 °C                        |
-| Responsiveness | smooth, main thread 3.6 % | smooth, main thread 25.9 %   |
-
-The TPA10 sits between the two on CPU.
-
-## Practical deployment
-
-- **Screen geometry is the first design constraint.** The NSPanel Pro 86P's 480×480 square display (480×480 dp at the factory density) suits a single narrow column. The NSPanel Pro 120P has a 750×1334 portrait display and also supports landscape. The TPA10's 10.1 in 1920×1200 display is roomy enough for multi-column dashboards. The WF1589T ships at a low base logical density, so its UI is tiny until raised. Design the dashboard to the panel's dp canvas and aspect ratio, not its raw pixel count. Android's base logical DPI is a layout setting, not physical PPI.
-- **On the 2 GB panels (PX30, TPA10), RAM is the binding constraint.** The dashboard WebView, Android and any background apps share about 2 GB. Heavy dashboards with many cards, large images, long history graphs or expensive custom cards trigger WebView reloads and jank. The WF1589T's 4 GB largely removes this pressure.
-- **The NSPanel Pro has the slowest CPU of the three** (Cortex-A35), so transitions and animations are visibly slower than on A55 or A72 units. Keep its dashboards the leanest.
-- **With the built-in renderer, filter the Home Assistant entity subscription before simplifying a dashboard or replacing the panel.** Automatic entity learning keeps unrelated states from reaching the WebView while the panel's normal Home Assistant connection stays as it is. See [Performance tuning](/manage/performance/).
-- **The panel app measures the remaining bottlenecks.** Dashboard response time, unexpected reloads, CPU clock and throttling, memory pressure, the busiest processes and WebView rendering metrics help separate hardware limits from an expensive dashboard or excessive data.
+If a dashboard is slow in the built-in renderer, [filter its entities](/manage/performance/) first.
