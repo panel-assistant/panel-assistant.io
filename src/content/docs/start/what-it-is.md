@@ -33,4 +33,4 @@ The [integration](https://github.com/panel-assistant/ha-integration) and the [ap
 
 Panel Assistant is for dedicated, mains-powered wall panels. Tablets and phones can run it, but it is not designed for them. It does not build new dashboards.
 
-Panel Assistant is not finished, and hardware support varies by model. Check yours in [Choose a panel](/install/supported-panels/).
+Panel Assistant is not finished, and hardware support varies by model. Check yours in [Is my panel supported?](/install/supported-panels/)
