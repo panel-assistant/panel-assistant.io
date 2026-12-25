@@ -129,7 +129,7 @@ This table uses the version numbers in the eWeLink app, not `ro.product.version`
 
 See [Sonoff's changelog](https://sonoff.tech/en-us/blogs/news/sonoff-nspanel-pro-version-update-information-and-faq) for release notes and [NSPanel Pro firmware](/hardware/firmware/nspanel-pro/) for downloads and flashing. Before changing firmware, read [Firmware backup and restore](/hardware/guides/firmware-backup-and-restore/#per-panel-notes); do not use `rkdeveloptool` on this panel.
 
-Use firmware for the exact model. The Tuya S6E and T6E are different hardware, and compatibility with them is unverified. Seaky warns that a Sonoff update [may leave a different T6E variant unable to boot](https://github.com/seaky/nspanel_pro_tools_apk/discussions/92#discussioncomment-9375643).
+Use firmware for the exact model. The Tuya S6E and T6E are different hardware, and compatibility with them is unverified. Seaky warns that a Sonoff update [may leave a different T6E variant unable to boot](https://github.com/seaky/nspanel_pro_tools_apk/discussions/92#discussioncomment-9375643). Owner reports: [S6E](https://github.com/seaky/nspanel_pro_tools_apk/issues/196#issuecomment-2614475852) and [S6](https://github.com/seaky/nspanel_pro_roottool_apk/issues/3#issuecomment-2141513944).
 
 ## Zigbee gateway
 
@@ -143,7 +143,7 @@ The panel then appears as a router in ZHA or Zigbee2MQTT. If it has not joined a
 
 On firmware 3.x and earlier, the panel app can turn the switch off if the gateway misbehaves. The sensor `sensor.<panel>_zigbee_gateway_health` shows the gateway's state. An unrecognised 4.x layout reads `unknown`.
 
-The panel app supports the gateway layout found on 4.0.12. A later 4.x release may need an app update.
+The panel app supports the gateway layout found on 4.0.12. A later 4.x release may need an app update. Community sources: seaky's tools issues [241](https://github.com/seaky/nspanel_pro_tools_apk/issues/241), [244](https://github.com/seaky/nspanel_pro_tools_apk/issues/244) and [255](https://github.com/seaky/nspanel_pro_tools_apk/issues/255).
 
 No Thread Border Router is documented for this panel.
 
