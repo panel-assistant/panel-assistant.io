@@ -29,17 +29,19 @@ sidebar:
   label: TPA10
 ---
 
-Check the panel's firmware version before you start. These steps were tested on a rooted Android 11 unit running `2.6.8-beta.33`.
+Check the panel's firmware version before you start. These steps were tested on a [rooted](/hardware/guides/root-access/) Android 11 unit running `2.6.8-beta.33`.
 
 1. On that build, [open ADB over USB](#gaining-adb-and-root-access).
-2. [Replace the WebView](#webview-update-this-first). The stock one is too old for a current Home Assistant dashboard.
+2. [Replace the WebView](#webview-update-this-first), the browser engine that draws your dashboard. The stock one is too old for a current Home Assistant dashboard.
 3. [Install the panel app](/install/installing-ha-paneld/).
 
 On any other build, read [Firmware and root access](#firmware-and-root-access) first. Newer builds may have no root, and the WebView steps need it.
 
+The TPA10 is also sold as TPA10-M2 (M2A, M2E, M2U, M2X), Panel MAX and SmartOS Xinch.
+
 ## Gaining adb and root access
 
-These steps were verified on `2.6.8-beta.33`. You need a computer with `adb` and a USB cable. The USB-C port can power the panel while it is off its wall backplate.
+These steps were verified on `2.6.8-beta.33`. You need a computer with [`adb`](/hardware/tools/) and a USB cable. The USB-C port can power the panel while it is off its wall backplate.
 
 **1. Turn on Developer options.** Open Settings, _About_, and tap the build or version number seven times.
 
@@ -111,10 +113,12 @@ adb connect $IP
 adb -s $IP shell su root id                           # confirm it prints uid=0(root)
 ```
 
-**3. Turn off verity**, once, if the panel's system was never modified. `adb root` is more dependable over USB than over the network. This restarts the panel, so repeat step 2 afterwards.
+**3. Turn off verity**, once, if the panel's system was never modified.
+
+Connect the USB cable first. `adb root` is more dependable over USB than over the network. The command below restarts the panel, so repeat step 2 afterwards.
 
 ```bash
-adb root && adb disable-verity && adb reboot
+adb -d root && adb -d disable-verity && adb -d reboot   # -d uses the USB connection
 ```
 
 **4. Copy the new WebView over and back up the old files.** Do not continue unless both backups succeed.
@@ -174,7 +178,7 @@ Android's own WebView settings may still show `83.0.4103.120` after a successful
 
 Use the same `mount`, `chown`, `chmod` and `restorecon` commands as in steps 5 and 7.
 
-Later LineageOS versions install with `adb install -r`. The update to **156.0.8078.47** worked on the tested build. Cromite 147 is a fallback, but camera streams then need a tap to start.
+Later LineageOS versions install with `adb install -r`. The update to **156.0.8078.47** worked on the tested build. [Cromite 147](/hardware/tools/) is a fallback, but camera streams then need a tap to start.
 
 Several live 720p camera cards can drop frames. Use lower-resolution streams or fewer autoplay cards.
 
@@ -192,11 +196,13 @@ No vendor firmware release notes were found for this panel. Except for `2.6.8-be
 
 If you are on `2.8.x` and rely on root or a replacement WebView, [skip the vendor update](https://github.com/seaky/nspanel_pro_tools_apk/discussions/205#discussioncomment-12703540).
 
-Before you change firmware, read the [TPA10 backup and recovery notes](/hardware/guides/firmware-backup-and-restore/#per-panel-notes). Never erase `vendor_storage`, and never mix `boot`, `dtbo` and `vbmeta` files from different hardware revisions. An owner reports that the video intercom on the TPA10-M2E and TPA10-M2U [stops working after a firmware change or reset](https://github.com/seaky/nspanel_pro_tools_apk/issues/123#issuecomment-3950120695).
+Before you change firmware, read the [TPA10 backup and recovery notes](/hardware/guides/firmware-backup-and-restore/#per-panel-notes). Never erase `vendor_storage`, and never mix `boot`, `dtbo` and `vbmeta` files from different hardware revisions.
+
+A supplier lists the TPA10-M2E and TPA10-M2U as [compatible with building intercoms](https://www.tuyaexpo.com/store/zh/product/Paiyao8dgfls2/1141007). An owner reports that the video intercom bundled with their panel [stops working after a firmware change or reset](https://github.com/seaky/nspanel_pro_tools_apk/issues/123#issuecomment-3950120695).
 
 ### Using Panel Assistant without root
 
-The firmware must allow app installation and have a WebView that can show your dashboard. Newer builds may not offer every sensor or permission below.
+The firmware must allow app installation and have a [WebView new enough for your dashboard](/hardware/guides/home-assistant-frontend-floor/). Newer builds may not offer every sensor or permission below.
 
 | Feature                                                | Without root                                    |
 | ------------------------------------------------------ | ----------------------------------------------- |
@@ -225,8 +231,6 @@ The root helper is [`hapaneld-helper`](https://github.com/panel-assistant/androi
 | Ambient light            | **CG5256**                                                                                                                                                                                                              |
 | Camera                   | GalaxyCore **GC05A2 / GC5035**, 2592×1944, no flash or autofocus. H.264 hardware encoder, no hardware HEVC encoder                                                                                                      |
 | Released                 | About August 2023 (est.), from the [FCC ID 2A789-TPA10 grant](https://fccid.io/2A789-TPA10)                                                                                                                             |
-
-It is also sold as TPA10-M2 (M2A, M2E, M2U, M2X), Panel MAX and SmartOS Xinch.
 
 ## LED
 

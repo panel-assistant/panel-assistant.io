@@ -27,7 +27,7 @@ You need a computer with `adb` and a [rooted panel](/hardware/panels/sonoff/#gai
 A full ROM is the complete firmware. A diff updates one exact version to another.
 
 - **From 3.x or an early 4.0.x:** flash the 4.0.12 full ROM first. For a newer build, then flash the diff from 4.0.12 to it.
-- **To another 3.x build:** use diffs. The only full ROMs found are 4.0.12 for both models and, for the 86P, versions up to 3.0.0. Do not count on the panel refusing a wrong or older file.
+- **To another 3.x build:** use diffs. No full ROM was found for 3.x builds after 3.0.0.
 - **From 4.0.12 or later:** look in the [build index](/hardware/firmware/builds/) for a diff from your installed version to your target.
 - **App-only releases** have no ROM diff, such as 4.5.3 on the 86P and 4.6.2 on both models.
 
@@ -42,7 +42,7 @@ Never use firmware for the other model. Never downgrade from 3.5.0 or later to b
    - `getprop ro.product.version` starts with `NSPanel120P` on a 120P. On an 86P it starts with `NSPanel86P` or `s6_android`. The number after it is not the firmware version.
    - `getprop ro.build.display.id` shows the firmware version.
    - `getprop ro.crypto.state` must return `unsupported`.
-   - `su 0 id` must show `uid=0`, which means you have root.
+   - `su` works.
 
 2. **Back up each partition except `userdata`.** Include `STSN`, `keypart` and `smatek`, which hold the panel's identity.
 

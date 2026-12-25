@@ -52,7 +52,7 @@ The X2i needs a USB-A to USB-C cable, not USB-C to USB-C. Whether the other mode
 
 None of these panels has a Zigbee or Thread radio.
 
-The panel app can switch the relays (the panel's wired outputs) itself only when the panel allows it without root:
+The panel app can switch relays (its switched outputs) itself only when the panel allows it without root:
 
 - **X2i:** from panel app 1.0.1, [measured on a real unit](/hardware/panels/shelly/wall-display-x2i/#relays).
 - **X2:** one relay from panel app 1.0.7. Reported by an owner, not measured by us.
@@ -86,7 +86,9 @@ Panel app 1.0.1 added settings made for the XL. Version 1.0.10 added them for th
    - **The same, in a browser:** open `http://<device-ip>` and choose **Settings → Firmware → Update**.
    - **A specific version:** download the ZIP for your track from the [firmware catalogue](https://panel-assistant.io/go/firmware?device=shelly). Then use **Firmware → Custom firmware** in the browser. On `WallDisplayV2` panels, open `http://<device-ip>/#/settings/firmware`.
 
-Shelly rolls updates out gradually, so a new version may not appear at once. `WallDisplayV2` models refuse downgrades. For an older `WallDisplay` build, use the catalogue's Wayback link where one is recorded. A build in the catalogue is not proof that it suits your model.
+Shelly rolls updates out gradually, so a new version may not appear at once.
+
+`WallDisplayV2` models refuse downgrades. For an older `WallDisplay` build, use the catalogue's Wayback link where one is recorded. A build in the catalogue is not proof that it suits your model.
 
 ### Current firmware and compatibility
 
@@ -98,7 +100,7 @@ Shelly rolls updates out gradually, so a new version may not appear at once. `Wa
 
 One X2i, updated to 2.8.4 and then 2.8.5, returned to its dashboard each time. It kept its settings, home-screen role and Home Assistant connection. Touch, proximity and light checks were not completed on 2.8.4.
 
-After the first 2.8.5 security package, that X2i asked for a key to be accepted on its screen before adb (the USB debugging connection) would connect. These results do not cover other Shelly models.
+After the first 2.8.5 security package, that X2i asked for a key to be accepted on its screen. Until then, adb (the USB debugging connection) would not connect. These results do not cover other Shelly models.
 
 ### Returning to the shipped version
 
