@@ -397,6 +397,47 @@ test('the active old-app Repair contains the manual route in every locale', () =
   );
 });
 
+test('the old-app Repair warns about lost Settings access before the home screen changes', () => {
+  const section = content('/home-assistant/repairs/').match(
+    /<a id="old-app-needs-090">[\s\S]*?<\/ol>/,
+  )[0];
+  const risks = section.indexOf('href="/manage/removal-risks/"');
+  const restore = section.indexOf('Restore the home screen');
+  const settings = section.indexOf(
+    'href="/manage/removal-risks/#opening-android-settings-from-ha-paneld"',
+  );
+  const uninstall = section.indexOf('Uninstall</strong>');
+  assert.ok(risks >= 0 && risks < settings && settings < restore && restore < uninstall);
+  assert.match(section, /If you cannot, stop here and keep using the old app/);
+  assert.match(section, /no other home app to choose, do not uninstall/);
+  assert.match(section, /Do not reset the panel/);
+  assert.doesNotMatch(section, /<code|adb (connect|uninstall)/);
+});
+
+test('the removal guide says a recovery boot erases the panel wherever it offers one', () => {
+  const offers = content('/manage/removal-risks/')
+    .split(/recovery boot with a computer/)
+    .slice(1);
+  assert.equal(offers.length, 2);
+  for (const after of offers) assert.match(plain(after.slice(0, 120)), /erases the panel/);
+});
+
+test('a shared wake word is removed only after its replacement works', () => {
+  const repairs = content('/home-assistant/repairs/');
+  const guide = content('/manage/custom-wake-words/');
+  const section = (body, id) => body.split(`id="${id}"`)[1].split(/<h[23]/)[0];
+  for (const id of ['wake-word-kept', 'wake-word-refused']) {
+    const repair = section(repairs, id);
+    assert.ok(repair.includes('/manage/custom-wake-words/#replacing-a-shared-wake-word'), id);
+    assert.doesNotMatch(plain(repair), /select Remove/, id);
+  }
+  assert.match(
+    plain(section(guide, 'replacing-a-shared-wake-word')),
+    /import both files.*Starts.*untick the old one.*works on.*Remove.*tick the old one again/,
+  );
+  assert.doesNotMatch(text('/manage/custom-wake-words/'), /remove the shared wake word first/);
+});
+
 // Installation, updates and Repairs happen in Home Assistant; hardware and reference pages may show
 // commands.
 test('install, update and repair guidance needs no command line', () => {

@@ -41,6 +41,18 @@ If Network ADB persistence is enabled and supported, ha-paneld can restore it af
 
 If network debugging turns off, the way to restore it depends on your panel and firmware. Opening Android Settings can be part of that route. Some panels need a vendor app or a USB connection.
 
+## Opening Android Settings from ha-paneld
+
+While ha-paneld is installed, it can open Android Settings even if the vendor’s home screen cannot. This still works after you give the home screen back, and stops working once ha-paneld is removed.
+
+1. On the panel, find ha-paneld’s navigation bar at the bottom of the screen, swiping up from the bottom edge if it is hidden. If there is no bar, or it has no **Launcher** button, open **Configure** on ha-paneld’s own page and set **Navbar mode** to **Always on**.
+2. Tap **Launcher**, the button with the Android robot.
+3. Tap **Settings**. If another app launcher opened instead, look for Settings there. If the vendor’s home screen opened, set **Launcher app** on **Configure** back to its automatic choice and try again.
+
+If the dashboard comes back by itself, turn off **Lock Android to dashboard** in the advanced settings on **Configure** and try again. Versions before 0.9.6 call it **Kiosk lock**.
+
+On a Shelly Wall Display this needs ha-paneld 0.9.9 or later, because earlier versions open Shelly’s own app. We have checked it on an X2i, not on the other models. If you cannot reach Android Settings this way, do not uninstall ha-paneld by hand.
+
 ## Sonoff NSPanel Pro
 
 <div class="removal-make" data-make="sonoff">
@@ -48,7 +60,9 @@ If network debugging turns off, the way to restore it depends on your panel and 
 The eWeLink home screen has no way into Android Settings, so the firmware version decides how hard it is to get debugging back.
 
 - **Firmware 4.0.0 and later:** Sonoff added an F-Droid entry to the panel's menu, and apps installed from it open from that menu. Before removing ha-paneld, install an app launcher from F-Droid: an app that lists the other apps on the panel. Open it and check that you can open Android Settings from it, so you can switch debugging back on later. If you cannot, try another launcher before you remove ha-paneld.
-- **Firmware below 4.0.0:** there is no app store and no way into Android Settings from the panel. If the panel is already linked to an eWeLink account, debugging is switched back on from the eWeLink phone app: tap _Device ID_ in the panel's device settings until _Developer mode_ appears, then turn on ADB there. Linking a panel to an account later may not work: on one panel the pairing code stayed greyed out, waiting. Without a linked account, the remaining route is a recovery boot with a computer connected by USB: see [Gaining adb and root access](/hardware/panels/sonoff/#gaining-adb-and-root-access). If the panel is linked to eWeLink, update it there to 4.0.0 or later before removing ha-paneld.
+- **Firmware below 4.0.0:** there is no app store and no way into Android Settings from the panel. If the panel is already linked to an eWeLink account, debugging is switched back on from the eWeLink phone app: tap _Device ID_ in the panel's device settings until _Developer mode_ appears, then turn on ADB there. Linking a panel to an account later may not work: on one panel the pairing code stayed greyed out, waiting.
+
+  Without a linked account, or if _Developer mode_ never appears, the remaining route is a recovery boot with a computer connected by USB. **This erases the panel’s apps and settings** and puts back the firmware in its recovery partition, often the older version it shipped with: see [Gaining adb and root access](/hardware/panels/sonoff/#gaining-adb-and-root-access). If the panel is linked to eWeLink, update it there to 4.0.0 or later before removing ha-paneld.
 
 The firmware number to compare is the one the eWeLink app and Panel Assistant show, such as 4.0.12, not the internal `ro.product.version`. See [firmware quirks by version](/hardware/panels/sonoff/#firmware-quirks-by-version).
 
@@ -58,7 +72,7 @@ The firmware number to compare is the one the eWeLink app and Panel Assistant sh
 
 <div class="removal-make" data-make="shelly">
 
-The Shelly home screen has no way into Android Settings. On the X2i, developer options unlock from the Shelly Settings app: see [unlocking developer mode](/hardware/panels/shelly/wall-display-x2i/#unlocking-developer-mode). On other Wall Display models no such route has been confirmed, so treat removal as one way unless you know how to turn debugging back on.
+The Shelly home screen has no way into Android Settings. On the X2i, developer options unlocked from the Shelly Settings app on earlier firmware, but an owner reports that this no longer works on 2.8.4: see [unlocking developer mode](/hardware/panels/shelly/wall-display-x2i/#unlocking-developer-mode). On other Wall Display models no such route has been confirmed, so treat removal as one way unless you know how to turn debugging back on.
 
 </div>
 
@@ -117,7 +131,7 @@ Some of Panel Assistant’s settings files stay in Home Assistant’s configurat
       verdict =
         major >= 4
           ? 'This firmware has F-Droid in its menu: before you remove ha-paneld, install an app launcher from it and check that the launcher opens Android Settings.'
-          : 'This firmware has no way into Android Settings from the panel. Getting debugging back needs the eWeLink phone app with the panel already linked to an account, or a recovery boot with a computer. If it is linked, update it to 4.0.0 or later first.';
+          : 'This firmware has no way into Android Settings from the panel. Getting debugging back needs the eWeLink phone app with the panel already linked to an account, or a recovery boot with a computer, which erases the panel. If it is linked, update it to 4.0.0 or later first.';
     }
     document.getElementById('removal-this-panel-verdict').textContent = verdict;
     box.hidden = false;
