@@ -15,10 +15,11 @@ Not sure it is dead? Try [Rescue a stuck panel](/hardware/guides/rescue-a-stuck-
 
 On the old panel's device page in Home Assistant, note:
 
-- its area
-- the entity IDs you use
+- its name, its area and the entity IDs you use
 - the automations, scripts and scenes listed there
 - the entities you renamed, hid or turned on, relays shown as a light, lock or fan, and helpers
+
+Already deleted it? Find its entity IDs in your automations and dashboards.
 
 ## 2. Save its last backup
 
@@ -37,21 +38,22 @@ Go to **Settings**, **Devices and services**, **Panel Assistant**. Open the old 
 If it is wired to the mains, switch off the breaker before you swap the panels. Then [add the new panel](/install/installing-ha-paneld/). In its setup wizard:
 
 - **Friendly name:** use the name in the old entity IDs. `sensor.hallway_wall_panel_temperature` is the area Hallway and the name Wall Panel.
-- **Area:** choose the old one only if the old IDs have it in front of the full name. `sensor.porch_panel_temperature` is just the name Porch Panel. Otherwise leave it empty, here and in Home Assistant's closing window, and set it after step 6.
+- **Area:** choose the old one only if the old IDs have it in front of the full name. `sensor.porch_panel_temperature` is the name Porch Panel with no area. Otherwise leave it empty, here and in Home Assistant's closing window, and set it after step 6.
 
 ## 5. Check the entity IDs
 
 If they differ from your notes, open the new panel's device page:
 
-1. Open the three-dot menu and choose **Recreate entity IDs**. It shows the new IDs before it changes anything.
-2. If this brings back more of your old IDs, choose **Update**. If not, choose **Cancel**.
-3. Change any that still differ in the entity's own settings.
+1. Set the area if it is missing, unless step 4 told you to leave it empty.
+2. Open the three-dot menu and choose **Recreate entity IDs**. It shows the new IDs before it changes anything.
+3. If this brings back more of your old IDs, choose **Update**. If not, choose **Cancel**.
+4. Change any that still differ in the entity's own settings.
 
 ## 6. Restore the settings
 
 Skip this if the new panel is a different model and you chose the old one's hardware profile by hand.
 
-- **1.1:** in the Panel Assistant sidebar, open **All panels**, **Backups**. On the new panel's card, choose **Restore from another panel**.
+- **1.1:** in the Panel Assistant sidebar, open **All panels**, **Backups**. On the new panel's card, choose **Restore from another panel**. It offers only backups from the same model.
 - **1.0:** choose the new panel in the Panel Assistant sidebar, then **Install**. Under **Backup & restore**, pick the newest file whose preview shows the old panel, then **Restore this bundle now**.
 
 ## 7. Redo the rest
