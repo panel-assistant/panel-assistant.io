@@ -18,7 +18,7 @@ sidebar:
 ---
 
 :::note
-**No unit of this model has been tested.** Panel Assistant matches it to the bundled legacy Shelly profile, which no X2 has run yet. See the [Wall Display family page](/hardware/panels/shelly/) for sourcing, the firmware OTA mechanism, access model and security notes shared across the whole line.
+**No unit of this model has been tested.** From panel app 1.0.10 the X2 has its own profile, based on analysis of Shelly's firmware and still to be confirmed on a real panel. It applies when the panel reports the codename Pegasus or the model number SAWD-2A1XX10EU1; one that reports only its board name, `e500_7731e`, gets the shared legacy Shelly profile instead. See the [Wall Display family page](/hardware/panels/shelly/) for sourcing, the firmware OTA mechanism, access model and security notes shared across the whole line.
 :::
 
 The Wall Display X2, firmware codename **Pegasus**, is a 6.9 in 1440×720 panel on a Spreadtrum/UNISOC SC7731E (Cortex-A7), Android 8.1. It is on the legacy **WallDisplay** (armeabi-v7a) OTA track, alongside the [original](/hardware/panels/shelly/wall-display/).

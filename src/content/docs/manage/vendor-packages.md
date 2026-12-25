@@ -21,7 +21,9 @@ All three are privileged, so the feature needs **root or the [root helper](https
 
 Manage vendor packages in the **Install** tab on the panel’s own web interface. You might need it when setting up a panel or after a firmware update.
 
-Open the panel’s address directly, for example `http://<panel-ip>:8888/install` with the default port. **Visit** on the panel’s device page in Home Assistant may open the panel’s web interface or its page in the Panel Assistant sidebar. In the panel’s web interface, open **Install** and find the **Vendor packages** card.
+In Home Assistant, open **Panel Assistant** in the sidebar, choose the panel, then open **Install** and find the **Vendor packages** card. **Visit** on the panel’s device page normally opens the panel in the same sidebar.
+
+With panel app 1.0, you can also open the panel’s address directly, for example `http://<panel-ip>:8888/install` with the default port. Once Panel Assistant 1.1 manages a panel running the 1.1 app, that address still opens the page from another device, but you cannot list, tame or re-enable packages there unless the panel’s **REST API** setting is on. Use the sidebar instead.
 
 Press **Find a package…** to open a list of the apps on the panel you might want to control, grouped to make the choice easier:
 
@@ -31,7 +33,7 @@ Press **Find a package…** to open a list of the apps on the panel you might wa
 
 Choose **Tame** for an eligible package, or type the package name if you know it. If **Tame all recommended** appears, it selects the eligible recommendations installed on your panel. There’s no separate save. The card lists the selected packages, each with a **Re-enable** button. The picker also offers **Re-enable** for eligible packages that were already disabled.
 
-A fresh setup starts with no packages selected. Without root or the helper, the card stays visible but locked, with the missing access explained. On panel app 1.0.7, if Hardened mode is on and you open the panel’s web address from another device, approve **Tame**, **Tame all recommended** or **Re-enable** on the panel itself.
+A fresh setup starts with no packages selected. Without root or the helper, the card stays visible but locked, with the missing access explained. On panel app 1.0, if Hardened mode is on and you open the panel’s web address from another device, approve **Tame**, **Tame all recommended** or **Re-enable** on the panel itself.
 
 ## Safety
 

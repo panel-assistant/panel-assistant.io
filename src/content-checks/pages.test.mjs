@@ -633,9 +633,9 @@ test('owner-prepared panels are separated on Choose a panel and Aqara Panel Hub 
   assert.match(thinkSmartPlain, /CD-18781Y/);
   assert.match(
     thinkSmartPlain,
-    /Profile revision 0\.4\.0 \(for panel app 1\.1\.0\+\)[\s\S]{0,80}ro\.lineage\.device=starfire/,
+    /revision 0\.4\.1\. It needs panel app 1\.1\.0-rc1 or newer[\s\S]{0,120}ro\.lineage\.device=starfire/,
   );
-  assert.match(thinkSmartPlain, /linked 0\.3\.0 draft/);
+  assert.match(thinkSmartPlain, /earlier 0\.3\.0 revision[\s\S]{0,80}no LineageOS check/);
   assert.doesNotMatch(thinkSmartPlain, /earlier 1\.0 draft/i);
   assert.match(
     thinkSmartPlain,
@@ -670,16 +670,22 @@ test('owner-prepared panels are separated on Choose a panel and Aqara Panel Hub 
 
   const communityIndex = plain(content('/reference/profiles/community/'));
   assert.match(communityIndex, /community-amazon-echo-spot-lineageos18\.yaml/);
-  assert.match(communityIndex, /linked 1\.0 cronos draft uses brightness-zero/i);
+  assert.match(
+    communityIndex,
+    /linked cronos draft needs the 1\.1 panel app[\s\S]{0,60}1\.0 version of the cronos draft, which uses brightness-zero/i,
+  );
   assert.match(communityIndex, /Panel Assistant 1\.1[\s\S]{0,140}ro\.product\.system\.device/);
   assert.match(communityIndex, /zero-root posture[\s\S]{0,160}brightness-zero/i);
   assert.match(
     communityIndex,
-    /linked 0\.3\.0 draft matches lenovo starview[\s\S]{0,200}profile revision 0\.4\.0 \(for panel app 1\.1\.0\+\)[\s\S]{0,80}ro\.lineage\.device=starfire/i,
+    /matches lenovo starview[\s\S]{0,600}linked draft \(0\.4\.1\) needs the 1\.1 panel app[\s\S]{0,40}ro\.lineage\.device=starfire[\s\S]{0,100}On 1\.0, use the 0\.3\.0 draft/i,
   );
 
   const echoGuide = plain(content('/reference/profiles/community/echo-show-5-gen2/'));
-  assert.match(echoGuide, /linked 1\.0 cronos draft already uses brightness-zero/i);
+  assert.match(
+    echoGuide,
+    /linked file is the 1\.1 draft[\s\S]{0,100}older 1\.0 draft also uses brightness-zero/i,
+  );
   assert.match(echoGuide, /community-amazon-echo-spot-lineageos18\.yaml/);
   assert.match(echoGuide, /dashboard_zoom: 85/);
   assert.match(
@@ -694,7 +700,7 @@ test('owner-prepared panels are separated on Choose a panel and Aqara Panel Hub 
   assert.doesNotMatch(thinkSmartGuideHtml, /LineageOS 8\.1/i);
   assert.match(
     thinkSmartGuide,
-    /linked 0\.3\.0 draft matches lenovo starview[\s\S]{0,160}profile revision 0\.4\.0 \(for panel app 1\.1\.0\+\)[\s\S]{0,80}ro\.lineage\.device=starfire/i,
+    /linked profile is for panel app 1\.1 or newer and matches lenovo starview[\s\S]{0,40}only when ro\.lineage\.device=starfire[\s\S]{0,100}older 0\.3\.0 draft for panel app 1\.0 has no such check/i,
   );
   assert.doesNotMatch(thinkSmartGuide, /linked 1\.0 draft|1\.1\.0\+ revision/i);
 

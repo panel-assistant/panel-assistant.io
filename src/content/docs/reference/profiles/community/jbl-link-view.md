@@ -20,7 +20,7 @@ The JBL Link View (`opal`) is an 8.0-inch countertop smart display with dual 10 
 | Sensors             | Android ambient light (`TYPE_LIGHT`) via `ro.hardware.sensors=iot` (`com.google.android.things.sparrow.oem`)                       |
 | Camera / audio      | 5 MP front camera with bezel privacy shutter, dual DMIC array and dual 10 W stereo speakers (capture undeclared until live-tested) |
 | Relays / radios     | No on-board relays and no Zigbee or Thread radio                                                                                   |
-| Screen off          | `brightness-zero` (brightness `0` plus full-screen black tap-to-wake overlay)                                                      |
+| Screen off          | `brightness-zero` (brightness `0` plus a transparent full-screen tap-to-wake layer)                                                |
 
 ## Brand disambiguation on `iot_msm8x53_som`
 
@@ -28,14 +28,14 @@ JBL Link View shares `ro.product.model=iot_msm8x53_som` and `ro.product.device=m
 
 ## Android Things `OIMK` quirks and keep-list
 
-- **Screen off:** `OIMK.211005.001` refuses standard Android `PowerManager.goToSleep()` and `lockNow()` calls. Screen off uses backlight brightness `0` with a full-screen black overlay and tap-to-wake (`brightness-zero`).
+- **Screen off:** `OIMK.211005.001` refuses standard Android `PowerManager.goToSleep()` and `lockNow()` calls. Screen off sets the backlight brightness to `0` and adds a transparent full-screen layer that catches the tap to wake (`brightness-zero`).
 - **Keep `com.google.android.things.sparrow.oem`:** That package hosts the Android Things user-space PIO driver for ambient light sensing and physical buttons. Never disable it; disabling `sparrow.oem` breaks ALS.
 - **Dual-DMIC gain in `mixer_paths.xml`:** Stock `/system/etc/mixer_paths.xml` omits `DEC1 Volume` and `DEC2 Volume` on `speaker-dmic-endfire-TERT_MI2S_TX`, leaving capture at 0 dB (too quiet for wake word or Assist voice control). Owner-provisioned `userdebug` installations need `DEC1 Volume=108` and `DEC2 Volume=108` added to restore usable gain.
 - **Frozen 2021 `tzdata`:** Stock `/system/usr/share/zoneinfo/tzdata` uses 2021 rules and can drift by one hour in regions with post-2021 daylight-saving changes unless updated by the owner.
 
 ## WebView and TLS trust
 
-Userspace is pure 32-bit `armeabi-v7a` only, and `config_webview_packages.xml` allows `com.android.webview` only on API 27. Stock AOSP `com.android.webview` is outdated, and the system CA store includes `ISRG Root X1` (`6187b673.0`) but lacks `ISRG Root X2` (`8794b4e3.0`). Upgrade `armeabi-v7a` API-27 `com.android.webview` (capped at Chromium 138) or use the `armeabi-v7a` Built-in Renderer.
+Userspace is pure 32-bit `armeabi-v7a` only, and `config_webview_packages.xml` allows `com.android.webview` only on API 27. Stock AOSP `com.android.webview` is outdated, and the system CA store includes `ISRG Root X1` (`6187b673.0`) but lacks `ISRG Root X2` (`8794b4e3.0`). Upgrade `com.android.webview` with an `armeabi-v7a` build for API 27 (Chromium 138 is the newest this profile allows). The built-in renderer draws with this same system WebView, so it needs the upgrade too.
 
 ## First activation
 
@@ -44,4 +44,4 @@ Follow the [community catalogue procedure](/reference/profiles/community/) to im
 1. Confirm that the Profiles page shows `Unofficial JBL Link View (opal)` as active and does not roll back to Generic.
 2. Check brightness dimming, brightness-zero screen off and tap-to-wake from both the panel UI and Home Assistant.
 3. Confirm that ambient light readings respond to light changes (verifying `com.google.android.things.sparrow.oem` remains enabled).
-4. Exercise **Roll back** before relying on the profile unattended.
+4. Test the way back before relying on the profile unattended: on the Profiles page, under **Your panels**, change this panel to **Automatic**, confirm that its profile changes, then choose this profile again.

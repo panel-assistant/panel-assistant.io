@@ -34,9 +34,9 @@ A 10.1 in **1920×1200** RK3566 in-wall panel, the same SoC family as the TPA10,
 
 ## Initial debugging access
 
-Both examined stock firmware builds (`S9_Android_1.0.2` / `20240712` and `S9_Android_1.1.0` / `20251202`) ship stock Android 11 (`Launcher3QuickStep` and stock Settings, with no vendor kiosk lock-in) and start **network ADB on TCP port 5555 automatically at every boot**. Connect the panel to Wi-Fi or Ethernet, read its IP address in Android Settings, and point Panel Assistant at `<ip>:5555`.
+Both examined stock firmware builds (`S9_Android_1.0.2` / `20240712` and `S9_Android_1.1.0` / `20251202`) ship stock Android 11 (`Launcher3QuickStep` and stock Settings, with no vendor kiosk lock-in) and start **network ADB on TCP port 5555 automatically at every boot**. Connect the panel to Wi-Fi or Ethernet, read its IP address in Android Settings, then choose **Add a panel on your network** in Panel Assistant and enter that address without a port. Panel Assistant tries port 5555 by itself.
 
-If you prefer USB, standard Android 11 **Settings → About tablet → Build number** (tap seven times) → **System → Developer options → USB debugging** also works with a data-capable cable and the [USB installer](/install/install-over-usb/). Where the USB port is, and whether USB alone powers the panel, is not recorded here; disconnect mains power before connecting a computer. Root access and initial debugging access are separate questions. If a panel becomes stuck, see [Rescue a stuck panel](/hardware/guides/rescue-a-stuck-panel/).
+If you prefer USB, standard Android 11 **Settings → About tablet → Build number** (tap seven times) → **System → Developer options → USB debugging** is the usual way to turn it on, for use with a data-capable cable and the [USB installer](/install/install-over-usb/). USB debugging has not been confirmed on a real S9E, so try the network route first. Where the USB port is, and whether USB alone powers the panel, is not recorded here; disconnect mains power before connecting a computer. Root access and initial debugging access are separate questions. If a panel becomes stuck, see [Rescue a stuck panel](/hardware/guides/rescue-a-stuck-panel/).
 
 ## Also sold as
 
@@ -74,7 +74,7 @@ The S9E has four front function buttons and no documented power-and-volume recov
 
 ## Firmware versions
 
-Two stock images have been analysed. They are block-based OTA `.zip` files in AOSP dynamic-partition format: decompress the `.new.dat.br` with `brotli -d`, unpack the super image with `lpunpack`, then search `build.prop` and the init `.rc` files with `strings`. Both report `Build.MODEL` **`S9`** and `Build.DEVICE` **`rk3566_r`**, Android 11; the vendor build code is in **`ro.product.version`**:
+Two stock images have been analysed. They are block-based OTA `.zip` files in AOSP dynamic-partition format: decompress each partition's `.new.dat.br` with `brotli -d`, turn the result into an image with `sdat2img` and its `.transfer.list`, open the image with `debugfs`, then search `build.prop` and the init `.rc` files with `strings`. Both report `Build.MODEL` **`S9`** and `Build.DEVICE` **`rk3566_r`**, Android 11; the vendor build code is in **`ro.product.version`**:
 
 | Image                              | `ro.product.version` | Build                        | Relay class           |
 | ---------------------------------- | -------------------- | ---------------------------- | --------------------- |
@@ -91,7 +91,7 @@ Both images have an S9-prefixed product version. The bundled profile uses that p
 
 ## Relays: `strelay` or `st_relay` class (root)
 
-The panel app exposes the two mains relays as `switch.<panel>_relay1` and `switch.<panel>_relay2`, only on a panel that has the relay sysfs class.
+The panel app exposes the two mains relays as `switch.<panel>_relay_1` and `switch.<panel>_relay_2`, only on a panel that has the relay sysfs class.
 
 :::note
 **The class name depends on firmware** (see [Firmware versions](#firmware-versions)): `st_relay` in the documented 1.0.2 image and `strelay` in the documented 1.1.0 image. Factory image inspection confirms both versions share the identical Linux 4.19.232 `st_relay`/`st-relay-timer` driver in `boot.img` and U-Boot `ralaysave` `vendor_storage` power-on restore in `uboot.img`, and the panel app probes **both** names. Live operation on 1.0.2 hardware remains unverified.
@@ -111,14 +111,14 @@ echo 1 > /sys/class/st_relay/relay1
 
 ## Buttons: `F1` to `F4` through the root helper
 
-From panel app 1.0.8, with the bundled experimental S9E profile, the root helper reads the four keys through evdev. Home Assistant receives `KEYCODE_F1` to `KEYCODE_F4` on `event.<panel>_button`, with a corresponding `_RELEASED` event when each key is released. The profile grabs the keys to avoid reporting each press twice through Android accessibility.
+From panel app 1.0.0, with the bundled experimental S9E profile, the root helper reads the four keys through evdev. Home Assistant receives `KEYCODE_F1` to `KEYCODE_F4` on `event.<panel>_button`, with a corresponding `_RELEASED` event when each key is released. The profile grabs the keys to avoid reporting each press twice through Android accessibility.
 
 ## LED: per-button GPIO backlight
 
-Each button has an LED at `/sys/class/gpio/gpio<16+keycode>/value`, which is GPIO **147 to 150** for buttons F1 to F4. Each is on or off, monochrome. The panel app exposes them as `light.<panel>_button_led1` to `light.<panel>_button_led4` (switched through `su`), counted from the profile's `hardware.button_led_gpio_base`. The LEDs are **not** under `/sys/class/leds`, which holds only the `mmc2::` SD card LED on the S9E; they are raw GPIOs.
+Each button has an LED at `/sys/class/gpio/gpio<16+keycode>/value`, which is GPIO **147 to 150** for buttons F1 to F4. Each is on or off, monochrome. The panel app exposes them as `light.<panel>_button_led_1` to `light.<panel>_button_led_4` (switched through `su`), counted from the profile's `hardware.button_led_gpio_base`. The LEDs are **not** under `/sys/class/leds`, which holds only the `mmc2::` SD card LED on the S9E; they are raw GPIOs.
 
 :::note
-**Firmware analysis:** the init scripts export **only `gpio113`**. The button LED pins **gpio147 to gpio150 are not exported at boot**, so their `/sys/class/gpio/gpioNNN/value` nodes do not exist until exported. The panel app exports each pin on demand, and sets it to output, before the first write, which is why the LEDs work despite not being exported at boot.
+**Firmware analysis:** a start-up script in both documented images exports the button LED pins, **gpio147 to gpio150**. On one real panel, though, **only `gpio113`** was found exported after a boot, so the LED pins' `/sys/class/gpio/gpioNNN/value` nodes may not exist until exported. The panel app exports each pin on demand, and sets it to output, before the first write, which is why the LEDs work even when they are not exported at boot.
 :::
 
 ```bash
@@ -146,9 +146,9 @@ The S9E profile declares `sensors.proximity_gpio: 18`. The root helper holds the
 
 ## Access model summary
 
-- **Relays:** `switch.<panel>_relay1` and `switch.<panel>_relay2` through the relay sysfs class (root); both `strelay` and `st_relay` are probed.
+- **Relays:** `switch.<panel>_relay_1` and `switch.<panel>_relay_2` through the relay sysfs class (root); both `strelay` and `st_relay` are probed.
 - **Buttons:** `event.<panel>_button` with `KEYCODE_F1` to `KEYCODE_F4` and corresponding `_RELEASED` events through the root helper.
-- **Button LEDs:** `light.<panel>_button_led1` to `light.<panel>_button_led4` through `su` (GPIO 147 to 150, exported on demand).
+- **Button LEDs:** `light.<panel>_button_led_1` to `light.<panel>_button_led_4` through `su` (GPIO 147 to 150, exported on demand).
 - **Proximity:** a calibrated `binary_sensor.<panel>_proximity` and a normalised `sensor.<panel>_proximity_level` from the root helper's held `gpio18` event stream.
 - **Light:** `sensor.<panel>_illuminance` through `SensorManager`, as reported working.
 - **Room temperature and humidity:** read by the root helper through the profiled direct I²C path.

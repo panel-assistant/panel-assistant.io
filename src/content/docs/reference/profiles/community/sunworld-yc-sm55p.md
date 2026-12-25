@@ -11,7 +11,7 @@ The reported panel is sold as a 5.5-inch Sunworld YC-SM55P and uses the Portworl
 
 |                        |                                                                                                                                                                       |
 | ---------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Profile fingerprint    | model `rk3576s_u`, device `rk3576s_u` and product version `1.0.0` (in Panel Assistant 1.1, the bundled `sunworld-p76s01` profile matches `P76S01-*`)                  |
+| Profile fingerprint    | model `rk3576s_u`, device `rk3576s_u` and product version `1.0.0` (since panel app 1.0.10, the bundled `sunworld-p76s01` profile matches `P76S01-*`)                  |
 | Variants               | 5.5-inch `YC-SM55P` (`P76S01-…-55P-…`) and 8-inch `YC-SM08P` (`P76S01-…-SM08P-…`)                                                                                     |
 | SoC                    | Rockchip RK3576S, four Cortex-A72 plus four Cortex-A53 cores                                                                                                          |
 | Android                | Android 14 (API 34), userdebug                                                                                                                                        |
@@ -27,7 +27,7 @@ The reported panel is sold as a 5.5-inch Sunworld YC-SM55P and uses the Portworl
 
 ## Why it is import-only
 
-The firmware identifies itself as `rk3576s_u` with product version `1.0.0`. Those are generic Rockchip build values rather than a unique retail-product fingerprint, so bundling this profile would risk selecting it on a different P76S01 panel. Manual import keeps that choice with an owner who can confirm the product in front of them. In Panel Assistant 1.1, the bundled `sunworld-p76s01` profile matches the board-specific `P76S01-` build display prefix across both `YC-SM55P` and `YC-SM08P`.
+The firmware identifies itself as `rk3576s_u` with product version `1.0.0`. Those are generic Rockchip build values rather than a unique retail-product fingerprint, so bundling this profile would risk selecting it on a different P76S01 panel. Manual import keeps that choice with an owner who can confirm the product in front of them. Since panel app 1.0.10, the bundled `sunworld-p76s01` profile matches the board-specific `P76S01-` build display prefix across both `YC-SM55P` and `YC-SM08P`, so a panel reporting that prefix is recognised without an import.
 
 The profile deliberately does not declare a physical display density. The retail listing gives a 5.5-inch diagonal, but the firmware's panel dimensions appear to be generic board data rather than a reliable measurement of the finished product.
 
@@ -35,16 +35,16 @@ The profile deliberately does not declare a physical display density. The retail
 
 The vendor image contains device-tree entries for AHT20 temperature and humidity, EM3071x light and proximity, and a GC2145 camera. Matching entries also appear on the running I2C buses, but a device-tree node does not prove that a component is fitted, exposed to Android or usable by ha-paneld. The reporter says the finished product has no camera or proximity sensor, so this draft declares none of those optional devices.
 
-The firmware also includes Portworld's `com.portworld.humansensor` (`BodyInductionService`) utility, which polls `/sys/ex_ctl/human` every 2 seconds and puts the screen to sleep 30 seconds after motion clears when `persist.sys.humansensor.switch=true`. Live hardware on `YC-SM08P` confirms `/sys/ex_ctl/human` returns active-low `"0\n\0"` (motion detected) or `"1\n\0"` (clear) with a trailing NUL byte (`0x00`). In Panel Assistant 1.1, the panel app trims that byte alongside ASCII whitespace. Keep `persist.sys.humansensor.switch=false` or disable `com.portworld.humansensor` when Panel Assistant owns screen wake and sleep.
+The firmware also includes Portworld's `com.portworld.humansensor` (`BodyInductionService`) utility, which polls `/sys/ex_ctl/human` every 2 seconds and puts the screen to sleep 30 seconds after motion clears when `persist.sys.humansensor.switch=true`. Live hardware on `YC-SM08P` confirms `/sys/ex_ctl/human` returns active-low `"0\n\0"` (motion detected) or `"1\n\0"` (clear) with a trailing NUL byte (`0x00`). In Panel Assistant 1.1, the panel app reads this motion input, and trims that byte alongside ASCII whitespace, when the bundled `sunworld-p76s01` profile is running. The community profile on this page does not turn the motion input on. Keep `persist.sys.humansensor.switch=false` or disable `com.portworld.humansensor` when Panel Assistant owns screen wake and sleep.
 
 ## First activation
 
-Follow the [community catalogue procedure](/reference/profiles/community/) for your installed version to check and try [`community-sunworld-yc-sm55p-p76s01.yaml`](https://github.com/panel-assistant/android/blob/main/docs/profiles/unofficial/community-sunworld-yc-sm55p-p76s01.yaml). Have someone at the panel who can see and touch it. When the panel app returns:
+Follow the [community catalogue procedure](/reference/profiles/community/) for your installed version to check and try [`community-sunworld-yc-sm55p-p76s01.yaml`](https://github.com/panel-assistant/android/blob/main/docs/profiles/unofficial/community-sunworld-yc-sm55p-p76s01.yaml). That file needs panel app 1.1. On the released panel app 1.0, use the [earlier revision `0.1.0`](https://github.com/panel-assistant/android/blob/v1.0.11/docs/profiles/unofficial/community-sunworld-yc-sm55p-p76s01.yaml) instead. Have someone at the panel who can see and touch it. When the panel app returns:
 
 1. Confirm that the running profile is `Unofficial Sunworld YC-SM55P (P76S01)` at the revision you tried. Verify that the app has not restored the previous profile.
 2. Check brightness, screen off and touch wake from both the panel UI and Home Assistant.
 3. Check the volume keys, audio playback and microphone if the retail unit includes one.
 4. Record whether ambient light, proximity, temperature, humidity or camera data is physically available. A device entry on the I2C bus does not establish that it is fitted.
-5. While someone is still at the panel, verify and test recovery before relying on the profile unattended. In the released panel app 1.0, use **Rollback** on the **Profile** tab when available. In Panel Assistant 1.1 with the 1.1 panel app, choose the test panel under **Panel tools** and check **Recovery**. A central assignment or default profile policy can override or prevent recovery.
+5. While someone is still at the panel, verify and test recovery before relying on the profile unattended. In the released panel app 1.0, use **Rollback** on the **Profile** tab when available. In Panel Assistant 1.1 with the 1.1 panel app, find the test panel under **Your panels** and choose **Automatic**, or the profile it used before. **Roll back to last working profile**, under **Recovery**, stays off while the panel has a profile you chose for it.
 
 Add a firmware build to `tested_firmware` only after testing the exact revision on that build and recording the outcome. Declare an optional device only when a live test confirms that it is fitted and usable.

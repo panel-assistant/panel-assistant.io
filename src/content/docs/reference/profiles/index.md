@@ -30,7 +30,7 @@ You need a profile-capable ha-paneld installation and a web browser. You do not 
 
 1. Open the panel's device page in Home Assistant, select **Visit**, then open **Profile**. If you connect directly, use the panel's reported HTTP port (`http://<panel-ip>:8888/profiles` with the default port).
 2. If ha-paneld already recognises the panel, use **Export** to keep the exact active profile revision. Bundled profiles are immutable. **Fork** creates a self-contained local copy for editing.
-3. If the panel uses **Generic**, select **Generate device draft**. The draft includes the panel fingerprint and explicit unknown/TODO values. It does not guess privileged hardware or run an active probe.
+3. If the panel uses **Generic**, select **Generate device draft**. The draft includes the panel fingerprint and explicit unknown/TODO values. It does not guess privileged hardware or run an active probe. The draft opens read-only, so select **Copy draft to edit** before changing it.
 4. Give the profile a stable lowercase ID and version, complete its provenance and compatibility metadata, and begin with exact matching rules. Use the [example below](#examples) and the [format reference](/reference/profiles/format/).
 5. Use **Import** and **Validate YAML** to preview the candidate. Review the fingerprint, driver and hardware paths, Home Assistant entity changes, and authority requirements.
 6. Select **Save revision** to store an immutable, inactive local revision.
@@ -39,11 +39,11 @@ You need a profile-capable ha-paneld installation and a web browser. You do not 
 
 **Panel Assistant 1.1 with the 1.1 panel app:** open **All panels** → **Profiles** in Home Assistant. The compatible 1.1 panel app directs older integrations to guidance in the embedded page.
 
-1. Paste the YAML into the editor. Under **Check on**, choose the target panel, then select **Check**. Review the panel's validation and comparison before saving. This check leaves both the library and the running panel unchanged.
+1. Select **New profile**, then replace the starter text in the editor with your YAML. Do not paste over the profile shown when the page opens, which your panels may already use: a supplied profile is read-only, and saving changes to a custom one updates every panel that follows it. Under **Check on**, choose the target panel, then select **Check**. Review the panel's validation and comparison before saving. This check leaves both the library and the running panel unchanged.
 2. Select **Save profile** to store the revision in Home Assistant. A new independent profile needs an assignment before a panel uses it. Saving an update to a shared profile can update its assigned panels automatically, including offline panels when they reconnect.
-3. With someone physically present, use the **Try on** button that names the selected panel to test an independent profile. Check the running revision and capabilities after the app returns. Choose the panel under **Panel tools**, then open **Recovery** to review the available actions. A central assignment or default policy can override or prevent a recovery action.
+3. With someone physically present, use the **Try on** button that names the selected panel to test an independent profile. Check the running revision and capabilities after the app returns. To go back, find the panel under **Your panels** and choose **Automatic**, or the profile it used before. **Roll back to last working profile**, under **Recovery**, stays off while the panel has a profile you chose for it.
 
-Keep the exported YAML as the exchangeable source, along with its provenance and staged hardware results.
+Keep the profile's YAML as the exchangeable source, along with its provenance and staged hardware results.
 
 ## Examples
 
@@ -51,7 +51,7 @@ The [`minimal-community.yaml`](https://github.com/panel-assistant/android/blob/m
 
 Change the ID, provenance, exact fingerprint, tested firmware and limitations before checking it on a real panel. For testing, save as an inactive revision in the 1.0 **Profile** page or an independent profile in the Panel Assistant 1.1 **Profiles** editor. A match alone does not assign a community profile.
 
-For complete production examples, export one of the immutable bundled profiles from a running panel, or read the [bundled YAML files](https://github.com/panel-assistant/android/tree/main/app/src/main/assets/device-profiles). Those profiles exercise the same schema but may select privileged compiled drivers and core-owned artifacts that should not be copied without hardware evidence.
+For complete production examples, read the [bundled YAML files](https://github.com/panel-assistant/android/tree/main/app/src/main/assets/device-profiles), or export one from the 1.0 **Profile** page. Those profiles exercise the same schema but may select privileged compiled drivers and core-owned artifacts that should not be copied without hardware evidence.
 
 ## The profile lifecycle
 

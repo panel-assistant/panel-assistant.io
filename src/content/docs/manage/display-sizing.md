@@ -7,10 +7,10 @@ A Home Assistant dashboard designed in a desktop browser often renders at the wr
 
 ## Using it
 
-The **Display sizing** card on the panel's **Install** tab sets a custom logical density and text size, applies them live, or resets to Android's factory base density. Both survive a reboot, because they are Android system settings.
+The **Display sizing** card on the panel's **Install** tab sets a custom logical density and text size and applies them live. Both survive a reboot, because they are Android system settings. **Reset** puts the density back to Android's factory base and the text size back to 1.0.
 
 :::note
-This needs an approved privileged route: normally the vendor's `su` or the [root helper](https://github.com/panel-assistant/android/blob/main/helper/README.md). A compatible unrooted panel whose optional enhanced access has already been approved on the panel can also make these exact display changes. Where no supported route is ready, the card stays visible but locked.
+This normally uses the vendor's `su` or the [root helper](https://github.com/panel-assistant/android/blob/main/helper/README.md). On a panel without either, the app can make the same changes itself if the panel's firmware allows it, using permissions Panel Assistant gives the app during installation; there is nothing extra to approve on the panel. Where no supported route is ready, the card stays visible but locked. If the panel uses the built-in renderer, you can size the dashboard with **Zoom (%)** on the **Configure** tab instead.
 :::
 
 To tune it, open the same dashboard in a desktop browser for reference. Lower the density until the layout matches (more cards fit), then nudge the text size until the text matches. Good values depend on the installation as well as the model: the panel's resolution, how far away people stand and how the dashboard is designed.

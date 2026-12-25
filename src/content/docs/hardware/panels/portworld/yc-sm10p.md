@@ -85,7 +85,7 @@ ownerReports:
       - Dashboard compatibility was reported earlier on Generic and was not separately re-established with this profile in this record.
 ---
 
-Basic dashboard compatibility is reported by an owner on Generic. Individual controls and sensors have separate results below; this is not a bench inspection or a claim about every firmware version.
+Basic dashboard compatibility is reported by an owner on Generic. Individual controls and sensors have separate results in the owner reports above; this is not a bench inspection or a claim about every firmware version.
 
 ## Published specifications
 

@@ -92,7 +92,7 @@ We recommend choosing a different panel for a Home Assistant dashboard. If you a
 
 ## Stock firmware limits
 
-Stock Amazon Fire OS on Echo Show and Echo Spot devices does not provide a usable Developer Mode or normal third-party Android installation route, so stock firmware is unsupported. Panel Assistant does not provide bootloader-unlocking, flashing or custom operating-system installation instructions. In Panel Assistant 1.1, the import-only community profiles require owner-installed LineageOS 18.1 builds (`ro.product.system.device` in `checkers`, `cronos`, `crown` or `rook`, paired with a LineageOS build identity), so stock Fire OS never matches them (the earlier 1.0 `cronos` draft on `main` predates those LineageOS guards).
+Stock Amazon Fire OS on Echo Show and Echo Spot devices does not provide a usable Developer Mode or normal third-party Android installation route, so stock firmware is unsupported. Panel Assistant does not provide bootloader-unlocking, flashing or custom operating-system installation instructions. In Panel Assistant 1.1, the import-only community profiles require owner-installed LineageOS 18.1 builds (`ro.product.system.device` in `checkers`, `cronos`, `crown` or `rook`, paired with a LineageOS build identity), so stock Fire OS never matches them (the earlier `cronos` draft published with the 1.0 panel app predates those LineageOS guards).
 
 ## Models and board identity
 
