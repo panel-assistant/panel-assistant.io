@@ -231,5 +231,8 @@
   "floor.chromium": "Chromium e Android WebView",
   "floor.firefox": "Firefox e GeckoView",
   "floor.safari": "Safari no Mac, sites para computador no iPad",
-  "floor.ios": "iPhone, sites para dispositivos móveis no iPad"
+  "floor.ios": "iPhone, sites para dispositivos móveis no iPad",
+  "sidebar.choose_install": "Escolher e instalar",
+  "sidebar.which_panel_to_buy": "Que painel comprar",
+  "sidebar.is_my_panel_supported": "O meu painel é suportado?"
 }

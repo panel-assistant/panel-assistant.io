@@ -1,29 +1,50 @@
 ---
 title: Préparer le panneau
-description: Ce dont un panneau a besoin avant l’installation de Panel Assistant, et la mise à jour de WebView qui détermine si le premier tableau de bord s’affiche correctement.
-sourceCommit: 909b9380c8cfacc743c099e74e56e8ef2524d3b8
+description: Activez le débogage avant d’ajouter un panneau et vérifiez que son WebView peut afficher votre tableau de bord.
+sourceCommit: ddc350b75d2afec0254271654c0983d1ed5056ff
 ---
 
-Une condition doit être remplie avant d’ajouter un panneau, et une seconde détermine si le premier tableau de bord s’affiche correctement. La méthode dépend de votre modèle et de votre micrologiciel.
+Consultez d’abord la [page consacrée au matériel](/fr/hardware/) de votre panneau. Les étapes dépendent du modèle et du micrologiciel.
+
+<a id="1-developer-options-and-debugging-are-on"></a>
 
 ## 1. Les options pour les développeurs et le débogage sont activés
 
-L’installateur communique avec le panneau via l’interface de débogage d’Android, que les fabricants peuvent désactiver ou restreindre. Son activation se fait sur le panneau lui-même, dans ses paramètres ; rien n’est à installer sur votre ordinateur. Sur la plupart des panneaux, ouvrez **Paramètres**, puis **À propos**, et appuyez sept fois sur **Numéro de build** jusqu’à ce que le panneau indique que vous êtes développeur ; **Options pour les développeurs** apparaît alors dans les paramètres. Certains fabricants masquent ou renomment ces éléments ; les [pages consacrées au matériel](/fr/hardware/) donnent les étapes connues et signalent les procédures non vérifiées. Dans les options pour les développeurs, activez **Débogage USB** pour la [méthode USB](/fr/install/install-over-usb/), ou **ADB réseau sur le port TCP 5555** pour la méthode réseau. Tous les panneaux ne disposent pas d’un interrupteur ADB réseau ; la page matérielle de votre modèle l’indique. S’il n’y en a pas, utilisez la méthode USB une fois le débogage USB disponible. Si l’accès USB n’est pas non plus vérifié, demandez au fournisseur les instructions pour votre modèle et votre micrologiciel avant de choisir un installateur. L’accès root est une question distincte, et Panel Assistant n’en a pas besoin pour s’installer. La fonction Débogage sans fil d’Android avec association est un autre mode de connexion, que cet installateur ne prend pas en charge.
+1. Sur la plupart des panneaux, ouvrez **Paramètres**, puis **À propos**. Appuyez sept fois sur **Numéro de build** jusqu’à ce que le panneau indique que vous êtes développeur.
+2. Dans les paramètres, ouvrez **Options pour les développeurs**.
+3. Pour installer avec un câble (la [méthode USB](/fr/install/install-over-usb/)), activez **Débogage USB**. Pour installer via votre réseau, activez **ADB réseau sur le port TCP 5555**.
+4. Si l’écran du panneau vous demande d’autoriser la connexion, cochez **Toujours autoriser depuis cet ordinateur**, puis appuyez sur **Autoriser**. Home Assistant pourra ainsi installer et mettre à jour l’application du panneau.
 
-Si le panneau vous demande d’autoriser la connexion, quelqu’un doit accepter cette invite sur l’écran du panneau ; elle ne peut pas être acceptée à distance. Cochez **Toujours autoriser depuis cet ordinateur**, puis appuyez sur **Autoriser**. Home Assistant pourra ainsi installer et mettre à jour l’application du panneau.
+Certains fabricants masquent ou renomment ces paramètres. Certaines versions du micrologiciel du Sonoff NSPanel Pro nécessitent d’abord [l’application mobile eWeLink ou un ordinateur avec adb](/fr/hardware/panels/sonoff/#gaining-adb-and-root-access).
 
-Le panneau conserve l’autorisation jusqu’à ce que vous la révoquiez, même si vous supprimez l’application. Les versions récentes d’Android peuvent aussi la supprimer après sept jours sans utilisation. Pour la révoquer sur la plupart des panneaux, ouvrez les **Options pour les développeurs** et sélectionnez **Révoquer les autorisations de débogage USB**. Cette action révoque les autorisations de tous les ordinateurs que le panneau a autorisés. Si Home Assistant a de nouveau besoin de cette autorisation, il vous la demandera.
+La page consacrée au matériel de votre modèle indique s’il dispose d’un interrupteur ADB réseau. Si l’accès réseau est indisponible, utilisez la méthode USB. Si la page indique que l’accès USB n’a pas non plus été vérifié, demandez des instructions au fournisseur avant l’installation.
 
-Le panneau n’a pas besoin d’une adresse fixe : Panel Assistant suit un panneau dont l’adresse change.
+Sur un Sonoff NSPanel Pro 120P, l’utilisation de l’USB peut effacer les applications et les paramètres du panneau. [Essayez donc d’abord la méthode réseau](/fr/hardware/panels/sonoff/#gaining-adb-and-root-access).
+
+La fonction Débogage sans fil d’Android avec association est un autre mode de connexion, que cet installateur ne prend pas en charge.
+
+Vous n’avez besoin ni d’un accès root ni d’une adresse fixe pour l’installation. Panel Assistant suit le panneau même si son adresse change.
+
+<a id="withdraw-the-approval"></a>
+
+### Révoquer l’autorisation
+
+Le panneau conserve l’autorisation même si vous supprimez l’application. Les versions récentes d’Android peuvent la supprimer après sept jours sans utilisation. Si Home Assistant a de nouveau besoin de cette autorisation, il vous la demandera.
+
+Pour la révoquer sur la plupart des panneaux, ouvrez les **Options pour les développeurs** et sélectionnez **Révoquer les autorisations de débogage USB**. Cette action révoque les autorisations de tous les ordinateurs.
+
+<a id="2-the-system-webview-is-current"></a>
 
 ## 2. Le WebView système est à jour
 
-Le tableau de bord est dessiné par le WebView système du panneau, aussi appelé moteur de navigateur. Un ancien WebView peut laisser le tableau de bord vide ou partiellement affiché.
+Le WebView système affiche votre tableau de bord. Une ancienne version peut laisser le tableau de bord vide ou partiellement affiché. L’assistant de configuration vous avertit si la version est trop ancienne.
 
-Les installateurs réseau et USB peuvent demander une mise à jour vérifiée et compatible du moteur de navigateur sur les panneaux pris en charge. Si cette mise à jour n’aboutit pas, la configuration et l’association restent disponibles. Une tentative inachevée peut être poursuivie depuis la Réparation de mise à jour du panneau dans Home Assistant : choisissez **Réessayer**. Elle vérifie le travail existant avant de demander une nouvelle tentative ; les mises à jour en échec ne sont pas relancées automatiquement selon un calendrier.
+Les installateurs réseau et USB peuvent tous deux demander une mise à jour vérifiée et compatible sur les panneaux pris en charge. Si la mise à jour n’aboutit pas, vous pouvez tout de même terminer la configuration, mais le tableau de bord risque de ne pas s’afficher. Pour réessayer, dans Home Assistant, accédez à **Paramètres**, **Système**, **Réparations**, ouvrez la réparation liée à la mise à jour du panneau et choisissez **Réessayer**.
 
-L’assistant de configuration avertit lorsque le moteur de navigateur intégré est trop ancien. Vous pouvez terminer la configuration et l’association, mais le tableau de bord peut toujours ne pas s’afficher. Si le panneau ne peut pas installer la mise à jour, suivez [Mettre à jour le WebView système](/fr/hardware/guides/update-the-webview/).
+Si la mise à jour ne peut pas s’installer, suivez le guide [Mettre à jour le WebView système](/fr/hardware/guides/update-the-webview/).
 
-## Avant toute modification irréversible
+<a id="before-you-root-or-reflash-a-panel"></a>
 
-Panel Assistant ne reflashe rien et n’accorde pas d’accès root. Certains panneaux peuvent être rootés ou reflashés manuellement, avec des modifications parfois réversibles, parfois non. Si vous envisagez cette voie, lisez d’abord [Sauvegarde et restauration du micrologiciel](/fr/hardware/guides/firmware-backup-and-restore/), puis [Mises à jour et récupération](/fr/manage/updates-and-recovery/) pour savoir ce qui peut être sauvegardé et ce qui ne peut pas l’être.
+## Avant de rooter ou de reflasher un panneau
+
+Panel Assistant ne roote ni ne reflashe les panneaux. Si vous le faites manuellement, certaines modifications sont irréversibles. Lisez d’abord les pages sur la [sauvegarde et la restauration du micrologiciel](/fr/hardware/guides/firmware-backup-and-restore/) et sur [ce qui peut être sauvegardé](/fr/manage/updates-and-recovery/).

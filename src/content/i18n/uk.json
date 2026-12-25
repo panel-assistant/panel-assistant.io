@@ -224,5 +224,8 @@
   "floor.chromium": "Chromium і Android WebView",
   "floor.firefox": "Firefox і GeckoView",
   "floor.safari": "Safari на Mac, iPad у режимі для комп’ютера",
-  "floor.ios": "iPhone, iPad у мобільному режимі"
+  "floor.ios": "iPhone, iPad у мобільному режимі",
+  "sidebar.choose_install": "Вибір і встановлення",
+  "sidebar.which_panel_to_buy": "Яку панель купити",
+  "sidebar.is_my_panel_supported": "Чи підтримується моя панель?"
 }

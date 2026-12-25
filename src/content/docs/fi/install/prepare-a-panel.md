@@ -1,30 +1,50 @@
 ---
 title: Valmistele paneeli
-description: Mitä paneeli tarvitsee, jotta Panel Assistant voidaan asentaa, ja miten WebView-päivitys vaikuttaa ensimmäisen kojelaudan näkymään.
+description: Ota virheenkorjaus käyttöön ennen paneelin lisäämistä ja tarkista, että paneelin WebView pystyy näyttämään kojelaudan.
+sourceCommit: ddc350b75d2afec0254271654c0983d1ed5056ff
 ---
 
-Yhden asian on oltava kunnossa ennen paneelin lisäämistä. Toinen ratkaisee, näkyykö ensimmäinen kojelauta oikein. Toimi paneelisi mallin ja laiteohjelmiston mukaan.
+Tarkista ensin paneelisi [laitesivu](/fi/hardware/). Vaiheet riippuvat mallista ja laiteohjelmistosta.
 
 <a id="1-developer-options-and-debugging-are-on"></a>
 
-## 1. Ota kehittäjäasetukset ja virheenkorjaus käyttöön
+## 1. Kehittäjäasetukset ja virheenkorjaus ovat käytössä
 
-Asennusohjelma käyttää Androidin virheenkorjausliitäntää, jonka valmistaja voi poistaa käytöstä tai jonka käyttöä se voi rajoittaa. Ota virheenkorjaus käyttöön paneelin omissa asetuksissa. Tietokoneelle ei tarvitse asentaa mitään. Useimmissa paneeleissa voit avata **Asetukset (Settings)** ja sitten **Tietoja (About)** ja napauttaa kohtaa **Koontiversion numero (Build number)** seitsemän kertaa, kunnes paneeli ilmoittaa kehittäjätilan olevan käytössä. Asetuksiin ilmestyy sen jälkeen kohta **Kehittäjäasetukset (Developer options)**. Jotkin valmistajat piilottavat asetuksen tai käyttävät sille toista nimeä. [Laitesivuilla](/fi/hardware/) kerrotaan tunnetut vaiheet ja merkitään ohjeet, joita ei ole vahvistettu. Ota kehittäjäasetuksista käyttöön **USB-virheenkorjaus** [USB-asennusta](/fi/install/install-over-usb/) varten tai **verkko-ADB TCP-portissa 5555** verkkoasennusta varten. Kaikissa paneeleissa ei ole verkko-ADB:n kytkintä. Tarkista mallisi laitesivulta, onko kytkintä. Jos sitä ei ole, käytä USB-asennusta, kun USB-virheenkorjaus on käytettävissä. Jos USB-yhteyttäkään ei ole vahvistettu, pyydä toimittajalta ohjeet paneelisi mallille ja laiteohjelmistolle ennen asennustavan valintaa. Root-oikeudet ovat eri asia, eikä Panel Assistant tarvitse niitä asennukseen. Androidin pariliitosta vaativa langaton virheenkorjaus (Wireless debugging) on eri yhteystapa, jota tämä asennusohjelma ei tue.
+1. Avaa useimmissa paneeleissa **Asetukset** ja sitten **Tietoja**. Napauta kohtaa **Koontiversion numero** seitsemän kertaa, kunnes paneeli ilmoittaa, että olet kehittäjä.
+2. Avaa asetuksista **Kehittäjäasetukset**.
+3. Jos asennat kaapelilla ([USB-asennus](/fi/install/install-over-usb/)), ota käyttöön **USB-virheenkorjaus**. Jos asennat verkon kautta, ota käyttöön **verkko-ADB TCP-portissa 5555**.
+4. Jos paneelin oma näyttö pyytää sallimaan yhteyden, valitse **Salli aina tältä tietokoneelta** ja napauta sitten **Salli**. Näin Home Assistant voi asentaa paneelin sovelluksen ja päivittää sen.
 
-Jos paneeli pyytää sallimaan yhteyden, jonkun on hyväksyttävä pyyntö paneelin omalla näytöllä. Sitä ei voi hyväksyä etänä. Valitse **Salli aina tältä tietokoneelta** ja napauta sitten **Salli**. Näin Home Assistant voi asentaa paneelin sovelluksen ja päivittää sen.
+Jotkin valmistajat piilottavat nämä asetukset tai käyttävät niille muita nimiä. Joissakin Sonoff NSPanel Pro -laiteohjelmistoversioissa tarvitset ensin [eWeLink-puhelinsovelluksen tai tietokoneen, jossa on adb](/fi/hardware/panels/sonoff/#gaining-adb-and-root-access).
 
-Paneeli muistaa luvan, kunnes peruutat sen, vaikka poistaisit sovelluksen. Uudemmat Android-versiot voivat myös poistaa luvan, jos sitä ei käytetä seitsemään päivään. Useimmissa paneeleissa voit peruuttaa luvan avaamalla **Kehittäjäasetukset (Developer options)** ja valitsemalla **Peruuta USB-virheenkorjauksen valtuutukset**. Tämä peruuttaa kaikkien paneelin hyväksymien tietokoneiden luvat. Jos Home Assistant tarvitsee luvan uudelleen, se pyytää sitä sinulta.
+Mallisi laitesivulta näet, onko paneelissa verkko-ADB:n kytkin. Jos verkkoyhteys ei ole käytettävissä, käytä USB-asennusta. Jos sivun mukaan USB-yhteyttäkään ei ole vahvistettu, pyydä toimittajalta ohjeet ennen asennusta.
 
-Paneeli ei tarvitse kiinteää osoitetta. Panel Assistant seuraa paneelia myös osoitteen vaihtuessa.
+Sonoff NSPanel Pro 120P -paneelissa USB-asennus voi poistaa paneelin sovellukset ja asetukset, joten [kokeile ensin verkkoasennusta](/fi/hardware/panels/sonoff/#gaining-adb-and-root-access).
 
-## 2. Päivitä järjestelmän WebView ajan tasalle
+Androidin pariliitosta vaativa langaton virheenkorjaus on eri yhteystapa, jota tämä asennusohjelma ei tue.
 
-Kojelaudan piirtää paneelin järjestelmän WebView, jota kutsutaan myös selainmoottoriksi. Jos WebView on vanha, kojelauta voi jäädä tyhjäksi tai näkyä vain osittain.
+Et tarvitse asennukseen root-oikeuksia etkä kiinteää osoitetta. Panel Assistant seuraa paneelia myös osoitteen vaihtuessa.
 
-Sekä verkko- että USB-asennusohjelma voi pyytää tuetuille paneeleille varmennetun ja yhteensopivan selainmoottoripäivityksen. Jos päivitys ei valmistu, käyttöönotto ja pariliitos ovat edelleen käytettävissä. Voit jatkaa kesken jäänyttä yritystä Home Assistantin paneelikohtaisesta päivityksen korjaustoiminnosta valitsemalla **Yritä uudelleen (Try again)**. Toiminto tarkistaa, mitä on jo tehty, ennen kuin se pyytää uutta yritystä. Epäonnistuneita päivityksiä ei yritetä uudelleen ajastetusti.
+<a id="withdraw-the-approval"></a>
 
-Ohjattu käyttöönotto varoittaa, jos sisäinen selainmoottori on liian vanha. Voit viimeistellä käyttöönoton ja pariliitoksen, mutta kojelauta ei ehkä silti näy. Jos päivitys ei onnistu paneelissa, noudata ohjetta [Järjestelmän WebView’n päivittäminen](/fi/hardware/guides/update-the-webview/).
+### Peruuta lupa
 
-## Ennen peruuttamattomia muutoksia
+Paneeli muistaa luvan, vaikka poistaisit sovelluksen. Uudemmat Android-versiot voivat poistaa luvan, jos sitä ei käytetä seitsemään päivään. Jos Home Assistant tarvitsee luvan uudelleen, se pyytää sitä sinulta.
 
-Panel Assistant ei kirjoita laiteohjelmistoa uudelleen eikä hanki root-oikeuksia. Jotkin paneelit voi rootata tai niiden laiteohjelmiston voi kirjoittaa uudelleen käsin. Osa näistä muutoksista on palautettavissa, osa ei. Jos aiot tehdä näin, lue ensin ohje [Laiteohjelmiston varmuuskopiointi ja palautus](/fi/hardware/guides/firmware-backup-and-restore/). Ohjeessa [Päivitykset ja palautus](/fi/manage/updates-and-recovery/) kerrotaan, mitä voi varmuuskopioida ja mitä ei.
+Useimmissa paneeleissa voit peruuttaa luvan avaamalla **Kehittäjäasetukset** ja valitsemalla **Peruuta USB-virheenkorjauksen valtuutukset**. Tämä peruuttaa kaikkien tietokoneiden luvat.
+
+<a id="2-the-system-webview-is-current"></a>
+
+## 2. Järjestelmän WebView on ajan tasalla
+
+Järjestelmän WebView piirtää kojelaudan. Jos WebView on vanha, kojelauta voi jäädä tyhjäksi tai näkyä vain osittain. Ohjattu käyttöönotto varoittaa, jos WebView on liian vanha.
+
+Sekä verkko- että USB-asennusohjelma voivat pyytää tuetuille paneeleille päivitystä, jonka yhteensopivuus on varmistettu. Jos päivitys jää kesken, voit silti viimeistellä käyttöönoton, mutta kojelauta ei ehkä näy. Voit yrittää uudelleen avaamalla Home Assistantissa kohdasta **Asetukset**, **Järjestelmä**, **Korjaukset** paneelin päivityksen korjaustoiminnon ja valitsemalla **Yritä uudelleen**.
+
+Jos päivityksen asennus ei onnistu, noudata ohjetta [Järjestelmän WebView’n päivittäminen](/fi/hardware/guides/update-the-webview/).
+
+<a id="before-you-root-or-reflash-a-panel"></a>
+
+## Ennen kuin roottaat paneelin tai kirjoitat sen laiteohjelmiston uudelleen
+
+Panel Assistant ei roottaa paneeleita eikä kirjoita niiden laiteohjelmistoa uudelleen. Jos teet tämän käsin, joitakin muutoksia ei voi perua. Lue ensin ohjeet [laiteohjelmiston varmuuskopioinnista ja palautuksesta](/fi/hardware/guides/firmware-backup-and-restore/) ja [siitä, mitä voi varmuuskopioida](/fi/manage/updates-and-recovery/).

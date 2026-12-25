@@ -221,5 +221,8 @@
   "floor.chromium": "Chromium și Android WebView",
   "floor.firefox": "Firefox și GeckoView",
   "floor.safari": "Safari pe Mac, site-uri în mod desktop pe iPad",
-  "floor.ios": "iPhone, site-uri în mod mobil pe iPad"
+  "floor.ios": "iPhone, site-uri în mod mobil pe iPad",
+  "sidebar.choose_install": "Alege și instalează",
+  "sidebar.which_panel_to_buy": "Ce panou să cumperi",
+  "sidebar.is_my_panel_supported": "Este compatibil panoul meu?"
 }

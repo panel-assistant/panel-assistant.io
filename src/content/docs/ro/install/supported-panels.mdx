@@ -1,41 +1,44 @@
 ---
-title: 'Alege un panou'
-description: 'Verifică cerințele hardware și compară compatibilitatea panourilor, de la modelele testate de proiect până la cele descrise de proprietari.'
+title: Este compatibil panoul meu?
+description: Verifică cerințele hardware și compară compatibilitatea panourilor, de la modelele testate de echipa proiectului până la cele descrise de proprietari în rapoarte individuale.
+sourceCommit: ddc350b75d2afec0254271654c0983d1ed5056ff
 ---
 
 import SupportedPanels from '../../../../components/SupportedPanels.astro';
 
-**Panel Assistant rulează pe panouri de perete cu procesor ARM, Android 8.0 sau mai nou și acces la depanare.** Nu trebuie să găsești mai întâi modelul într-o listă. După instalare ai imediat acces la tabloul de bord Home Assistant, la luminozitate și la stingerea ecranului, la funcțiile audio și la senzorii standard ai panoului din Home Assistant.
+**Panel Assistant rulează pe panouri de perete cu procesor ARM, Android 8.0 sau mai nou și acces la depanare.** Nu este obligatoriu ca modelul tău să apară în listă. Verifică [cerințele pentru panou](#what-a-panel-needs), apoi [instalează Panel Assistant](/ro/install/installing-ha-paneld/).
 
-Fiecare model de mai jos are propria [pagină hardware](/ro/hardware/), cu informații de verificat înainte de cumpărare. Dacă există un profil pentru model sau familie, acesta permite folosirea componentelor specifice panoului, cum ar fi LED-urile, butoanele, releele, camera, microfoanele și senzorii de climă.
+Înainte de a cumpăra, citește [Ce panou să alegi](/ro/install/find-a-good-panel/).
 
-## Nu am încă un panou, ajută-mă să aleg
-
-Începe cu [Găsește un panou bun](/ro/install/find-a-good-panel/). Pagina explică de ce un panou de la un producător puțin cunoscut este adesea o achiziție mai bună decât un ecran inteligent al unei mărci mari, care dintre poveștile pe care le-ai citit sunt reale și ce să verifici înainte de a plăti.
+<a id="panel-support-and-owner-reports"></a>
 
 ## Compatibilitatea panourilor și rapoarte de la proprietari
 
 <SupportedPanels />
 
-Fiecare bară arată câtă încredere avem în compatibilitatea panoului. Pe măsură ce nivelul crește, bara se umple și devine verde. Avem cea mai mare certitudine pentru un exemplar pe care l-am examinat direct, mai ales când firmware-ul producătorului lasă componentele accesibile pentru Panel Assistant. Pentru celelalte panouri contează dacă am examinat firmware-ul, dacă există documentație de la producător, dacă folosesc aceeași platformă ca un panou pe care l-am examinat și dacă există proprietari care rulează Panel Assistant pe model. O versiune mai veche de Android pe care nu am examinat-o scade nivelul de încredere. Treci cu indicatorul peste un panou sau deschide-l pentru a vedea pe ce se bazează evaluarea.
-
-Mai multe panouri folosesc același hardware, vândut sub mărci diferite. Fiecare marcă este în listă și duce la aceeași pagină pentru hardware-ul respectiv.
+Cu cât bara este mai plină și mai verde, cu atât avem mai multă încredere în compatibilitatea panoului. Panourile pe care le-am examinat direct au cel mai înalt nivel de încredere. Treci cu indicatorul peste un panou sau deschide-l pentru a vedea pe ce se bazează evaluarea.
 
 <a id="every-other-android-panel"></a>
 
 ## Celelalte panouri cu Android
 
-**Și un panou care nu apare în listă este acceptat dacă îndeplinește cerințele de mai jos.** Panel Assistant nu trebuie să recunoască hardware-ul ca să ruleze pe el. Orice panou care îndeplinește cerințele de mai jos pornește cu profilul Generic. Ai astfel tabloul de bord pe ecran, reglarea luminozității și stingerea ecranului, funcții audio, navigare și senzorii standard Android, cum ar fi cei de lumină și proximitate, toate ca entități pe dispozitivul panoului din Home Assistant.
+**Și un panou care nu apare în listă este acceptat** dacă îndeplinește cerințele de mai jos. Pornește cu profilul Generic, care îți oferă:
 
-Profilul unui model adaugă funcțiile specifice componentelor sale. Multe panouri nu au asemenea componente și mulți proprietari nu au nevoie de ele. Pentru aceștia, profilul Generic oferă toate funcțiile de care au nevoie.
+- tabloul de bord pe ecranul panoului
+- reglarea luminozității și stingerea ecranului
+- funcții audio
+- navigare
+- senzori standard Android, cum ar fi cei de lumină și proximitate
+
+Unele modele au propriul profil. Acesta permite folosirea componentelor specifice panoului, cum ar fi LED-urile, butoanele, releele, camera, microfoanele și senzorii de climă.
+
+Pentru a solicita un profil, trimite un [raport hardware din partea proprietarului](https://github.com/panel-assistant/ha-integration/issues/new?template=owner_hardware_report.md). Spune ce model ai și ce s-a întâmplat, indiferent dacă a funcționat sau nu. Poți și să [scrii singur un profil](/ro/reference/profiles/).
+
+<a id="what-a-panel-needs"></a>
 
 ## Cerințe pentru panou
 
-- **Android 8.0 sau mai nou pe ARM.** Versiunile publicate acceptă `arm64-v8a` și `armeabi-v7a`.
-- **Opțiuni pentru dezvoltatori.** Programul de instalare folosește interfața de depanare Android, care poate fi activată pe aproape toate panourile. Panourile al căror firmware din fabrică blochează acest acces sunt separate mai sus în secțiunea **Necesită Android pregătit de proprietar** și rezumate la [Panouri cunoscute cu firmware din fabrică blocat sau neacceptat](/ro/hardware/#known-locked--unsupported-stock-panels).
-- **Un WebView de sistem, indiferent de versiune.** Producătorii livrează adesea panourile cu un motor de browser învechit. Aplicația panoului îl verifică, iar [Pregătește panoul](/ro/install/prepare-a-panel/) îți arată cum să îl actualizezi.
-- **Acces root, doar pentru unele funcții suplimentare.** Anumite funcții de pe anumite modele necesită root. Fiecare pagină hardware precizează care sunt și cum se obține accesul.
-
-## Panoul tău încă nu e în listă?
-
-În Panel Assistant, suportul hardware este descris de date. Adăugarea unui panou presupune scrierea unui profil, fără să fie necesară o versiune nouă a aplicației. Cel mai rapid mod de a obține un profil pentru modelul tău este să ne spui în [secțiunea de tichete](https://github.com/panel-assistant/android/issues) ce model ai și ce s-a întâmplat. Dacă vrei să scrii un profil, [documentația profilurilor](/ro/reference/profiles/) explică ce trebuie să conțină. Fiecare raport, indiferent dacă instalarea a reușit, ajută la adăugarea mai multor panouri pe această pagină.
+- **Android 8.0 sau mai nou pe un procesor ARM.** Versiunile publicate acceptă `arm64-v8a` și `armeabi-v7a`. Programul de instalare verifică ambele cerințe și nu instalează nimic dacă panoul nu le îndeplinește.
+- **Opțiuni pentru dezvoltatori.** Programul de instalare are nevoie de acces la depanare, pe care îl poți [activa](/ro/install/prepare-a-panel/) pe aproape toate panourile. Unele versiuni de firmware din fabrică blochează acest acces. Găsești panourile respective mai sus, în secțiunea **Necesită Android pregătit de proprietar**, și la [Panouri cunoscute cu firmware din fabrică blocat sau neacceptat](/ro/hardware/#known-locked--unsupported-stock-panels).
+- **Un WebView de sistem, indiferent de versiune.** Acesta este motorul de navigare folosit de Android, iar producătorii livrează adesea o versiune veche. Aplicația panoului îl verifică, iar [Pregătește panoul](/ro/install/prepare-a-panel/) îți arată cum să îl actualizezi.
+- **Acces root, doar pentru câteva funcții suplimentare.** Anumite funcții de pe unele modele necesită [acces root](/ro/hardware/guides/root-access/). Dacă avem instrucțiuni, le găsești pe pagina hardware a modelului tău.

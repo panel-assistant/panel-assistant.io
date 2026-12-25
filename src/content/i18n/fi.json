@@ -221,5 +221,8 @@
   "floor.chromium": "Chromium ja Androidin WebView",
   "floor.firefox": "Firefox ja GeckoView",
   "floor.safari": "Safari Macissa, sivustojen työpöytäversiot iPadissa",
-  "floor.ios": "iPhone, sivustojen mobiiliversiot iPadissa"
+  "floor.ios": "iPhone, sivustojen mobiiliversiot iPadissa",
+  "sidebar.choose_install": "Valitse ja asenna",
+  "sidebar.which_panel_to_buy": "Mikä paneeli kannattaa ostaa?",
+  "sidebar.is_my_panel_supported": "Onko paneelini tuettu?"
 }

@@ -1,40 +1,44 @@
 ---
-title: Wähle ein Panel
-description: Prüfe die Hardware-Anforderungen und vergleiche vom Projekt getestete Modelle mit einzelnen Erfahrungsberichten.
-sourceCommit: 8fecd1a461bf69f6e831d11b1f9f01993c603b1f
+title: Wird mein Panel unterstützt?
+description: Prüfe die Hardware-Anforderungen und vergleiche die Panel-Unterstützung anhand von Projekttests und einzelnen Erfahrungsberichten von Besitzern.
+sourceCommit: ddc350b75d2afec0254271654c0983d1ed5056ff
 ---
 
 import SupportedPanels from '../../../../components/SupportedPanels.astro';
 
-**Panel Assistant läuft auf Android-Wandpanels mit ARM, Android 8.0 oder neuer und Debugging-Zugriff.** Du musst dein Modell nicht erst auf einer Liste finden: Installiere die App, und das Home Assistant-Dashboard, Bildschirmhelligkeit und Bildschirmabschaltung, Audio und die Standardsensoren des Panels stehen sofort in Home Assistant zur Verfügung.
+**Panel Assistant läuft auf Android-Wandpanels mit ARM, Android 8.0 oder neuer und Debugging-Zugriff.** Dein Modell muss nicht auf der Liste stehen. Prüfe, [was ein Panel braucht](#what-a-panel-needs), und [installiere dann Panel Assistant](/de/install/installing-ha-paneld/).
 
-Die unten aufgeführten Modelle haben jeweils eine eigene [Hardware-Seite](/de/hardware/) mit den Fakten, die du vor dem Kauf prüfen solltest. Wenn ein Profil für das Modell oder die Modellfamilie verfügbar ist, ermöglicht es den Zugriff auf die Besonderheiten dieses Panels, etwa seine LEDs, Tasten, Relais, Kamera, Mikrofone und Klimasensoren.
+Lies vor dem Kauf [Welches Panel soll ich kaufen?](/de/install/find-a-good-panel/).
 
-## Ich habe noch kein Panel – helft mir bei der Auswahl
+<a id="panel-support-and-owner-reports"></a>
 
-Beginne mit [Ein gutes Panel finden](/de/install/find-a-good-panel/). Dort erfährst du, warum ein Panel eines wenig bekannten Herstellers oft der bessere Kauf ist als ein Smart-Display einer großen Marke, welche der Geschichten, die du vielleicht gelesen hast, stimmen und was du vor dem Bezahlen prüfen solltest.
-
-## Panel-Unterstützung und Erfahrungsberichte
+## Panel-Unterstützung und Berichte von Besitzern
 
 <SupportedPanels />
 
-Jeder Balken zeigt, wie viel Vertrauen wir in ein Panel haben. Mit wachsendem Vertrauen füllt er sich und wird grün. Am sichersten sind wir bei einem Panel, das wir an einem eigenen Exemplar untersucht haben, und noch sicherer, wenn die Firmware des Herstellers es für Panel Assistant offen lässt. Bei anderen Panels entsteht Vertrauen durch die Untersuchung der Hersteller-Firmware, die Dokumentation des Herstellers, eine gemeinsame Plattform mit einem von uns untersuchten Panel und Besitzer, die Panel Assistant auf einem solchen Panel betreiben. Eine ältere Android-Version, die wir nicht untersucht haben, wirkt sich dagegen negativ aus. Bewege den Mauszeiger über ein Panel oder öffne es, um zu sehen, welche dieser Punkte darauf zutreffen.
+Je voller und grüner der Balken, desto mehr Vertrauen haben wir in das Panel. Panels, die wir selbst untersucht haben, stehen ganz oben. Bewege den Mauszeiger über ein Panel oder öffne es, um zu sehen, worauf unsere Einschätzung beruht.
 
-Bei mehreren dieser Panels handelt es sich um dieselbe Hardware, die unter verschiedenen Marken verkauft wird. Jeder Markenname ist aufgeführt und verweist auf die eine Seite für diese Hardware.
+<a id="every-other-android-panel"></a>
 
 ## Jedes andere Android-Panel
 
-**Auch ein Panel, das hier nicht genannt wird, ist ein unterstütztes Panel.** Panel Assistant muss deine Hardware nicht erkennen, um darauf zu laufen. Jedes Panel, das die folgenden Anforderungen erfüllt, startet mit dem Profil Generic. Damit erhältst du das Dashboard auf dem Bildschirm, Helligkeit und das Ausschalten des Bildschirms, Audio, Navigation und die standardmäßigen Android-Sensoren wie Licht und Näherung – alles als Entitäten am eigenen Gerät des Panels in Home Assistant.
+**Auch ein hier nicht aufgeführtes Panel wird unterstützt**, wenn es die folgenden Anforderungen erfüllt. Es startet mit dem Profil Generic. Damit erhältst du:
 
-Das eigene Profil eines Modells ergänzt die Unterstützung für die modellspezifische Hardware. Viele Panels haben keine solche Hardware, und viele Besitzer brauchen sie nie. Für sie ist Generic der vollständige Funktionsumfang, kein geringerer.
+- das Dashboard auf dem Bildschirm des Panels
+- Steuerung der Helligkeit und Bildschirmabschaltung
+- Audio
+- Navigation
+- standardmäßige Android-Sensoren wie Licht- und Näherungssensoren
+
+Einige Modelle haben ein eigenes Profil. Es ergänzt die Unterstützung für spezielle Hardware wie LEDs, Tasten, Relais, Kamera, Mikrofone und Klimasensoren.
+
+Um ein Profil anzufragen, sende uns als Besitzer einen [Hardware-Bericht](https://github.com/panel-assistant/ha-integration/issues/new?template=owner_hardware_report.md). Nenne das Modell und beschreibe, was passiert ist – ob es funktioniert hat oder nicht. Du kannst auch [selbst ein Profil schreiben](/de/reference/profiles/).
+
+<a id="what-a-panel-needs"></a>
 
 ## Was ein Panel braucht
 
-- **Android 8.0 oder neuer auf ARM.** Veröffentlichte Builds unterstützen `arm64-v8a` und `armeabi-v7a`.
-- **Entwickleroptionen.** Das Installationsprogramm verwendet die Debugging-Schnittstelle von Android, die du bei fast jedem Panel aktivieren kannst. Panels, deren Originalfirmware dies sperrt, sind oben unter **Erfordert ein vom Besitzer vorbereitetes Android** getrennt aufgeführt und unter [Bekannte gesperrte / mit Originalfirmware nicht unterstützte Panels](/de/hardware/#known-locked--unsupported-stock-panels) zusammengefasst.
-- **Eine beliebige System-WebView.** Anbieter liefern oft eine veraltete Browser-Engine aus. Die Panel-App prüft sie, und [Panel vorbereiten](/de/install/prepare-a-panel/) zeigt dir, wie du sie auf deinem Panel aktualisierst.
-- **Root, nur für wenige Extras.** Einige Funktionen auf einigen Modellen benötigen Root. Jede Hardware-Seite nennt diese Funktionen und erklärt, wie du Root erhältst.
-
-## Noch nicht auf der Liste?
-
-Hardware-Unterstützung besteht aus Daten, nicht aus Code. Ein Panel hinzuzufügen bedeutet daher, ein Profil zu schreiben, nicht eine neue Version der App. Am schnellsten bekommt dein Modell ein eigenes Profil, wenn du uns davon erzählst: Gib in den [Issues](https://github.com/panel-assistant/android/issues) an, um welches Modell es sich handelt und was passiert ist. Die [Profildokumentation](/de/reference/profiles/) beschreibt, was ein Profil enthält, falls du eines schreiben möchtest. Jede Rückmeldung, ob es funktioniert oder nicht, bringt weitere Panels auf diese Seite.
+- **Android 8.0 oder neuer auf einem ARM-Prozessor.** Veröffentlichte Builds unterstützen `arm64-v8a` und `armeabi-v7a`. Das Installationsprogramm prüft beides und installiert nichts, wenn das Panel die Anforderungen nicht erfüllt.
+- **Entwickleroptionen.** Das Installationsprogramm benötigt Debugging-Zugriff, den du bei fast jedem Panel [aktivieren kannst](/de/install/prepare-a-panel/). Bei manchen Panels sperrt die Originalfirmware diesen Zugriff. Diese Panels findest du oben unter **Erfordert ein vom Besitzer vorbereitetes Android** und unter [Bekannte gesperrte / mit Originalfirmware nicht unterstützte Panels](/de/hardware/#known-locked--unsupported-stock-panels).
+- **Eine beliebige System-WebView.** Das ist die Browser-Engine von Android. Hersteller liefern oft eine veraltete Version aus. Die Panel-App prüft sie, und [Panel vorbereiten](/de/install/prepare-a-panel/) zeigt dir, wie du sie aktualisierst.
+- **Root, nur für wenige Extras.** Einige Funktionen benötigen auf manchen Modellen [Root-Zugriff](/de/hardware/guides/root-access/). Wenn uns die Schritte bekannt sind, findest du sie auf der Hardware-Seite deines Modells.

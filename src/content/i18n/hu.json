@@ -218,5 +218,8 @@
   "floor.chromium": "Chromium és Android WebView",
   "floor.firefox": "Firefox és GeckoView",
   "floor.safari": "Safari Macen, asztali webhelyek iPaden",
-  "floor.ios": "iPhone, mobilwebhelyek iPaden"
+  "floor.ios": "iPhone, mobilwebhelyek iPaden",
+  "sidebar.choose_install": "Kiválasztás és telepítés",
+  "sidebar.which_panel_to_buy": "Melyik panelt érdemes megvenni?",
+  "sidebar.is_my_panel_supported": "Támogatott a panelem?"
 }

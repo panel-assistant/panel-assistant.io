@@ -1,30 +1,50 @@
 ---
 title: Klargjør panelet
-description: Dette trenger panelet før Panel Assistant kan installeres, og slik oppdaterer du WebView for at det første dashbordet skal vises riktig.
+description: Slå på feilsøking før du legger til et panel, og sjekk at WebView kan vise dashbordet ditt.
+sourceCommit: ddc350b75d2afec0254271654c0983d1ed5056ff
 ---
 
-Før du legger til panelet, må du klargjøre det for installasjon. En egen sjekk avgjør om det første dashbordet vises riktig. Fremgangsmåten avhenger av modell og fastvare.
+Sjekk [maskinvaresiden](/nb/hardware/) for panelet ditt først. Fremgangsmåten avhenger av modell og fastvare.
 
 <a id="1-developer-options-and-debugging-are-on"></a>
 
-## 1. Slå på utvikleralternativer og feilsøking
+## 1. Utvikleralternativer og feilsøking er slått på
 
-Installasjonsprogrammet snakker med panelet gjennom Androids grensesnitt for feilsøking. Produsenten kan ha slått det av eller begrenset tilgangen. Du slår på feilsøking i Innstillinger på selve panelet. Du trenger ikke installere noe på datamaskinen. På de fleste paneler åpner du **Innstillinger** (Settings), deretter **Om** (About), og trykker sju ganger på **Byggnummer** (Build number) til panelet sier at du er utvikler. Da vises **Utvikleralternativer** (Developer options) i Innstillinger. Noen produsenter skjuler dette valget eller gir det et annet navn. [Maskinvaresidene](/nb/hardware/) beskriver kjente fremgangsmåter og merker dem som er ubekreftet. Under utvikleralternativene aktiverer du **USB-feilsøking** (USB debugging) ved [installasjon via USB](/nb/install/install-over-usb/) eller **ADB over nettverket på TCP-port 5555** ved installasjon over nettverket. Ikke alle paneler har en bryter for ADB over nettverket. Maskinvaresiden for modellen din sier om den har det. Hvis den mangler bryteren, kan du bruke USB så snart du har USB-feilsøking. Hvis USB-tilgangen også er ubekreftet, ber du leverandøren om veiledning for modellen og fastvaren før du velger et installasjonsprogram. Root-tilgang er en egen sak. Panel Assistant kan installeres uten den. Androids trådløse feilsøking med sammenkobling er en egen tilkoblingsmetode som dette installasjonsprogrammet ikke støtter.
+1. På de fleste paneler åpner du **Innstillinger**, deretter **Om**. Trykk sju ganger på **Byggnummer** til panelet sier at du er utvikler.
+2. Åpne **Utvikleralternativer** i Innstillinger.
+3. Hvis du skal installere med kabel ([via USB](/nb/install/install-over-usb/)), slår du på **USB-feilsøking**. Hvis du skal installere over nettverket, slår du på **ADB over nettverket på TCP-port 5555**.
+4. Hvis panelets egen skjerm ber deg godkjenne tilkoblingen, merker du av for **Tillat alltid fra denne datamaskinen** og trykker deretter på **Tillat**. Da kan Home Assistant installere og oppdatere appen på panelet.
 
-Hvis panelet ber om tillatelse til tilkoblingen, må noen godkjenne forespørselen på panelets egen skjerm. Det kan ikke godkjennes eksternt. Merk av for **Tillat alltid fra denne datamaskinen**, og trykk deretter på **Tillat**. Da kan Home Assistant installere og oppdatere appen på panelet.
+Noen produsenter skjuler disse innstillingene eller gir dem andre navn. Med enkelte fastvareversjoner på Sonoff NSPanel Pro må du først bruke [eWeLink-appen på telefonen eller en datamaskin med adb](/nb/hardware/panels/sonoff/#gaining-adb-and-root-access).
 
-Panelet husker godkjenningen til du trekker den tilbake, selv om du fjerner appen. Nyere Android-versjoner kan også fjerne godkjenningen hvis den ikke brukes på sju dager. På de fleste paneler kan du trekke den tilbake ved å åpne **Utvikleralternativer** og velge **Tilbakekall godkjenninger for USB-feilsøking**. Dette trekker tilbake godkjenningen for alle datamaskiner som panelet har godkjent. Hvis Home Assistant trenger godkjenningen igjen, ber det deg om den.
+Maskinvaresiden for modellen din sier om den har en bryter for ADB over nettverket. Hvis du ikke får tilgang over nettverket, bruker du USB. Hvis det står på siden at USB-tilgangen også er ubekreftet, ber du leverandøren om veiledning før du installerer.
 
-Panelet trenger ingen fast adresse. Panel Assistant finner panelet igjen hvis adressen endres.
+På Sonoff NSPanel Pro 120P kan bruk av USB slette appene og innstillingene på panelet, så [prøv nettverket først](/nb/hardware/panels/sonoff/#gaining-adb-and-root-access).
 
-## 2. Oppdater systemets WebView
+Androids trådløse feilsøking med sammenkobling er en egen tilkoblingsmetode som dette installasjonsprogrammet ikke støtter.
 
-Panelet bruker systemets WebView, også kalt nettlesermotoren, til å vise dashbordet. En gammel WebView-versjon kan gi et tomt dashbord eller skjule deler av det.
+Du trenger verken root-tilgang eller fast adresse for å installere. Panel Assistant finner panelet igjen hvis adressen endres.
 
-Både installasjonsprogrammet over nettverket og det via USB kan be om en verifisert, kompatibel oppdatering av nettlesermotoren på støttede paneler. Hvis oppdateringen ikke kan fullføres, kan du fortsatt sette opp og koble til panelet. Du kan fortsette et ufullført forsøk fra reparasjonen for paneloppdateringen i Home Assistant. Velg **Prøv på nytt** (Try again). Den sjekker hva som allerede er gjort før den ber om et nytt forsøk. Mislykkede oppdateringer prøves ikke på nytt etter en tidsplan.
+<a id="withdraw-the-approval"></a>
 
-Oppsettsveiviseren varsler når den innebygde nettlesermotoren er for gammel. Du kan fullføre oppsettet og koble til panelet, men det kan hende dashbordet fortsatt ikke vises. Hvis panelet ikke kan installere oppdateringen, følger du [Oppdater systemets WebView](/nb/hardware/guides/update-the-webview/).
+### Trekk tilbake godkjenningen
 
-## Før du gjør endringer som ikke kan angres
+Panelet husker godkjenningen selv om du fjerner appen. Nyere Android-versjoner kan fjerne godkjenningen hvis den ikke brukes på sju dager. Hvis Home Assistant trenger godkjenningen igjen, blir du bedt om å godkjenne på nytt.
 
-Panel Assistant endrer ikke fastvaren og skaffer ikke root-tilgang. På enkelte paneler kan du gjøre dette manuelt. Noen endringer kan angres, andre kan ikke. Hvis du vurderer det, les [Sikkerhetskopiering og gjenoppretting av fastvare](/nb/hardware/guides/firmware-backup-and-restore/) først. Se [Oppdateringer og gjenoppretting](/nb/manage/updates-and-recovery/) for hva som kan sikkerhetskopieres.
+På de fleste paneler kan du trekke den tilbake ved å åpne **Utvikleralternativer** og velge **Tilbakekall godkjenninger for USB-feilsøking**. Dette trekker tilbake godkjenningen for alle datamaskiner.
+
+<a id="2-the-system-webview-is-current"></a>
+
+## 2. Systemets WebView er oppdatert
+
+Systemets WebView viser dashbordet ditt. Med en gammel WebView-versjon kan dashbordet bli helt eller delvis tomt. Oppsettsveiviseren varsler deg hvis versjonen er for gammel.
+
+Både ved installasjon over nettverket og via USB kan installasjonsprogrammet be om en oppdatering som er bekreftet kompatibel med panelet, hvis panelet støtter dette. Hvis oppdateringen ikke fullføres, kan du fortsatt fullføre oppsettet, men det kan hende dashbordet ikke vises. For å prøve på nytt åpner du reparasjonen for paneloppdateringen under **Innstillinger**, **System**, **Reparasjoner** i Home Assistant og velger **Prøv på nytt**.
+
+Hvis oppdateringen ikke kan installeres, følger du [Oppdater systemets WebView](/nb/hardware/guides/update-the-webview/).
+
+<a id="before-you-root-or-reflash-a-panel"></a>
+
+## Før du skaffer deg root-tilgang eller installerer fastvaren på nytt på et panel
+
+Panel Assistant skaffer ikke root-tilgang og installerer ikke fastvaren på nytt. Hvis du gjør dette manuelt, kan enkelte endringer ikke angres. Les først om [sikkerhetskopiering og gjenoppretting av fastvare](/nb/hardware/guides/firmware-backup-and-restore/) og [hva som kan sikkerhetskopieres](/nb/manage/updates-and-recovery/).

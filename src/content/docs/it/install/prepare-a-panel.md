@@ -1,29 +1,50 @@
 ---
 title: Prepara il pannello
-description: Cosa serve a un pannello prima che Panel Assistant possa installarsi, e l'aggiornamento WebView che determina se la prima plancia viene visualizzata correttamente.
-sourceCommit: 909b9380c8cfacc743c099e74e56e8ef2524d3b8
+description: Attiva il debug prima di aggiungere un pannello e verifica che il WebView possa visualizzare la plancia.
+sourceCommit: ddc350b75d2afec0254271654c0983d1ed5056ff
 ---
 
-Una condizione deve essere soddisfatta prima di aggiungere un pannello, e una seconda determina se la prima plancia viene visualizzata correttamente. Il percorso dipende dal modello e dal firmware.
+Consulta prima la [pagina hardware](/it/hardware/) del pannello. I passaggi dipendono dal modello e dal firmware.
+
+<a id="1-developer-options-and-debugging-are-on"></a>
 
 ## 1. Opzioni sviluppatore e debug sono attivi
 
-Il programma di installazione comunica con il pannello tramite l'interfaccia di debug di Android, che i produttori possono disabilitare o limitare. Si attiva sul pannello stesso, nelle sue Impostazioni; non occorre installare nulla sul computer. Sulla maggior parte dei pannelli, apri **Impostazioni**, poi **Informazioni**, e tocca **Numero build** sette volte finché il pannello non indica che sei uno sviluppatore; **Opzioni sviluppatore** appare quindi nelle Impostazioni. Alcuni produttori nascondono o rinominano queste voci: le [pagine hardware](/it/hardware/) indicano i passaggi noti e segnalano le procedure non verificate. Nelle opzioni sviluppatore, attiva **Debug USB** per il [percorso USB](/it/install/install-over-usb/), oppure **ADB di rete sulla porta TCP 5555** per il percorso di rete. Non tutti i pannelli hanno un interruttore per ADB di rete; la pagina hardware del tuo modello indica se è presente e, se non lo è, usa il percorso USB una volta disponibile il debug USB. Se anche l’accesso USB non è verificato, chiedi al fornitore le istruzioni per il tuo modello e firmware prima di scegliere un programma di installazione. L’accesso root è una questione separata e Panel Assistant non ne ha bisogno per l’installazione. La funzione Debug wireless di Android con associazione è un metodo di connessione diverso e non è supportata da questo programma di installazione.
+1. Sulla maggior parte dei pannelli, apri **Impostazioni**, poi **Informazioni**. Tocca **Numero build** sette volte finché il pannello non indica che sei uno sviluppatore.
+2. In Impostazioni, apri **Opzioni sviluppatore**.
+3. Per installare con un cavo (il [percorso USB](/it/install/install-over-usb/)), attiva **Debug USB**. Per installare tramite la rete, attiva **ADB di rete sulla porta TCP 5555**.
+4. Se sullo schermo del pannello ti viene chiesto di autorizzare la connessione, seleziona **Consenti sempre da questo computer**, poi tocca **Consenti**. In questo modo Home Assistant può installare e aggiornare l’app del pannello.
 
-Se il pannello chiede di autorizzare la connessione, qualcuno deve accettare la richiesta sullo schermo del pannello stesso; non può essere accettata da remoto. Seleziona **Consenti sempre da questo computer**, poi tocca **Consenti**. In questo modo Home Assistant può installare e aggiornare l’app del pannello.
+Alcuni produttori nascondono o rinominano queste impostazioni. Con alcune versioni del firmware di Sonoff NSPanel Pro, devi prima usare [l’app eWeLink sul telefono o un computer con adb](/it/hardware/panels/sonoff/#gaining-adb-and-root-access).
 
-Il pannello conserva l’autorizzazione finché non la revochi, anche se rimuovi l’app. Le versioni più recenti di Android possono anche eliminarla dopo sette giorni di inutilizzo. Per revocarla sulla maggior parte dei pannelli, apri **Opzioni sviluppatore** e seleziona **Revoca autorizzazioni debug USB**. Questa operazione revoca l’autorizzazione di tutti i computer autorizzati dal pannello. Se Home Assistant ha di nuovo bisogno dell’autorizzazione, te la chiederà.
+La pagina hardware del tuo modello indica se è presente un interruttore per ADB di rete. Se l’accesso tramite rete non è disponibile, usa il percorso USB. Se la pagina indica che anche l’accesso USB non è verificato, chiedi istruzioni al fornitore prima dell’installazione.
 
-Il pannello non necessita di un indirizzo fisso: Panel Assistant segue il pannello quando cambia indirizzo.
+Su Sonoff NSPanel Pro 120P, l’uso di USB può cancellare le app e le impostazioni del pannello, quindi [prova prima tramite la rete](/it/hardware/panels/sonoff/#gaining-adb-and-root-access).
+
+La funzione Debug wireless di Android con associazione è un metodo di connessione diverso e non è supportata da questo programma di installazione.
+
+Per l’installazione non servono né l’accesso root né un indirizzo fisso. Panel Assistant segue il pannello quando cambia indirizzo.
+
+<a id="withdraw-the-approval"></a>
+
+### Revoca l’autorizzazione
+
+Il pannello conserva l’autorizzazione anche se rimuovi l’app. Le versioni più recenti di Android possono revocarla dopo sette giorni di inutilizzo. Se Home Assistant ha di nuovo bisogno dell’autorizzazione, te la chiederà.
+
+Per revocarla sulla maggior parte dei pannelli, apri **Opzioni sviluppatore** e seleziona **Revoca autorizzazioni debug USB**. Questa operazione revoca l’autorizzazione di tutti i computer.
+
+<a id="2-the-system-webview-is-current"></a>
 
 ## 2. Il WebView di sistema è aggiornato
 
-La plancia viene disegnata dal WebView di sistema del pannello, chiamato anche motore del browser. Un WebView vecchio può lasciare la plancia vuota o disegnata solo in parte.
+Il WebView di sistema visualizza la plancia. Se è obsoleto, la plancia può rimanere vuota o essere visualizzata solo in parte. La procedura guidata di configurazione ti avvisa se il WebView è troppo vecchio.
 
-Sia il programma di installazione di rete sia quello USB possono richiedere un aggiornamento verificato e compatibile del motore del browser sui pannelli supportati. Se l'aggiornamento non riesce a completarsi, la configurazione e l'associazione rimangono disponibili. Un tentativo incompleto può essere proseguito dalla Riparazione relativa all'aggiornamento del pannello in Home Assistant: scegli **Riprova**. Controlla il lavoro esistente prima di richiedere un nuovo tentativo; gli aggiornamenti non riusciti non vengono ritentati in modo pianificato.
+Sia il programma di installazione di rete sia quello USB possono richiedere un aggiornamento verificato e compatibile sui pannelli supportati. Se l’aggiornamento non si completa, puoi comunque terminare la configurazione, ma la plancia potrebbe non essere visualizzata. Per riprovare, in Home Assistant vai in **Impostazioni**, **Sistema**, **Riparazioni**, apri la riparazione relativa all’aggiornamento del pannello e scegli **Riprova**.
 
-La procedura guidata avvisa quando il motore del browser integrato è troppo vecchio. Puoi completare la configurazione e l'associazione, ma la plancia potrebbe comunque non essere visualizzata. Se il pannello non riesce a installare l'aggiornamento, segui [Aggiornare il WebView di sistema](/it/hardware/guides/update-the-webview/).
+Se non è possibile installare l’aggiornamento, segui [Aggiornare il WebView di sistema](/it/hardware/guides/update-the-webview/).
 
-## Prima di modificare qualcosa di irreversibile
+<a id="before-you-root-or-reflash-a-panel"></a>
 
-Panel Assistant non esegue di per sé il flashing né ottiene il root. Su alcuni pannelli è possibile ottenere il root o eseguire il flashing manualmente; alcune di queste operazioni sono recuperabili e altre no. Se intendi seguire quel percorso, leggi prima [Backup e ripristino del firmware](/it/hardware/guides/firmware-backup-and-restore/) e consulta [Aggiornamenti e ripristino](/it/manage/updates-and-recovery/) per sapere cosa può essere salvato in un backup e cosa no.
+## Prima di ottenere l’accesso root o reinstallare il firmware di un pannello
+
+Panel Assistant non ottiene l’accesso root né reinstalla il firmware dei pannelli. Se esegui queste operazioni manualmente, alcune modifiche sono irreversibili. Leggi prima [Backup e ripristino del firmware](/it/hardware/guides/firmware-backup-and-restore/) e [Cosa puoi salvare in un backup](/it/manage/updates-and-recovery/).

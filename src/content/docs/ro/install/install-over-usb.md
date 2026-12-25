@@ -1,36 +1,55 @@
 ---
-title: 'Instalează prin USB'
-description: 'Pune în funcțiune un panou nou din browser, cu un cablu USB, înainte de a-l monta pe perete.'
+title: Instalează prin USB
+description: Instalează aplicația panoului din browser, cu un cablu USB, înainte de a monta panoul pe perete.
+sourceCommit: ddc350b75d2afec0254271654c0983d1ed5056ff
 ---
 
-Instalarea prin USB este potrivită pentru un panou încă nemontat sau pentru unul al cărui software de la producător îngreunează accesul prin rețea. Conectează panoul la computerul pe care îl folosești. Browserul instalează aplicația pe panou direct prin cablu. Panoul nu are nevoie de ADB prin rețea. Browserul trebuie să rămână conectat la Home Assistant, care îi furnizează versiunea verificată. De obicei, e nevoie de această operațiune o singură dată, înainte de montarea panoului.
+Instalează aplicația panoului din browser, cu un cablu USB. Nu trebuie să activezi depanarea prin rețea (ADB) pe panou.
+
+Dacă panoul este legat direct la rețeaua electrică, oprește siguranța automată a circuitului înainte de a desprinde panoul de pe perete. Lasă siguranța oprită cât timp panoul este conectat la un computer.
+
+Pe un Sonoff NSPanel Pro 120P, instalarea prin USB poate șterge aplicațiile și setările panoului, așa că [încearcă mai întâi prin rețea](/ro/hardware/panels/sonoff/#gaining-adb-and-root-access).
+
+<a id="what-you-need"></a>
+
+## De ce ai nevoie
+
+- [Integrarea Panel Assistant](/ro/home-assistant/custom-integration/) și un cont de administrator Home Assistant.
+- Chrome, Edge sau alt browser bazat pe Chromium. Firefox și Safari nu funcționează.
+- Un cablu USB care transmite date. Unele cabluri asigură doar alimentarea.
+- [**Depanarea USB** activată](/ro/install/prepare-a-panel/#1-developer-options-and-debugging-are-on) în opțiunile pentru dezvoltatori ale panoului.
+- Acces la portul USB, care poate fi în interiorul carcasei. Consultă [pagina de hardware](/ro/hardware/) a modelului tău sau întreabă vânzătorul. Dacă pagina indică faptul că accesul prin USB nu a fost verificat, cere instrucțiuni furnizorului înainte de instalare.
 
 <a id="it-starts-inside-home-assistant"></a>
 
 ## Pornești din Home Assistant
 
-Un administrator pornește programul de instalare USB din Home Assistant. Accesează **Configurare** → **Dispozitive și servicii** → **Adaugă integrare**, alege **Panel Assistant**, apoi **Instalează prin USB folosind acest computer**. Linkul **Adaugă panou** de pe pagina Panel Assistant din bara laterală deschide aceeași opțiune. Home Assistant verifică versiunea și o transmite programului de instalare, care se deschide într-o fereastră securizată separată. De aceea, acest site nu are un buton de instalare. Pagina care face instalarea acceptă doar o versiune de la propria instanță Home Assistant, astfel încât pe panou ajunge doar ce a fost verificat de aceasta.
+1. Dacă panoul este legat direct la rețeaua electrică, verifică dacă siguranța automată este oprită. Conectează panoul la computerul pe care rulează browserul, nu la serverul Home Assistant.
+2. În Home Assistant, accesează **Setări**, **Dispozitive și servicii**, **Adaugă integrare** și alege **Panel Assistant**.
+3. Alege **Instalează prin USB folosind acest computer**, apoi **Deschide programul de instalare prin USB**.
+4. Păstrează versiunea recomandată și apasă pe **Continuă**.
+5. Se deschide o fereastră nouă. Lasă fereastra deschisă și cablul conectat și asigură-te că Home Assistant rămâne accesibil până când programul de instalare confirmă că instalarea s-a terminat.
+6. Apasă pe **Găsește panoul** și alege panoul din listă.
+7. Dacă panoul îți cere să permiți depanarea USB, bifează **Permite întotdeauna de pe acest computer** și aprobă cererea.
+8. Confirmă instalarea când ți se cere.
 
-## De ce ai nevoie
+Când computerul și panoul sunt în aceeași rețea, programul de instalare deschide automat ghidul de configurare al panoului. Dacă programul de instalare se oprește sau îți spune că panoul este autentificat într-o altă instanță Home Assistant, urmează indicațiile afișate. Dacă ți se cere, termină configurarea pe ecranul panoului.
 
-- [Integrarea](/ro/home-assistant/custom-integration/) instalată și un cont de administrator.
-- Un browser bazat pe Chromium, cum ar fi Chrome sau Edge. Firefox și Safari nu pot comunica cu dispozitivele USB.
-- Un cablu USB de date care leagă panoul de computerul pe care rulează browserul. Nu conecta cablul la serverul Home Assistant.
-- Acces la portul USB al panoului. La un panou de perete, portul poate fi pe spate sau în interiorul carcasei. Verifică mai întâi [pagina de hardware](/ro/hardware/) a modelului tău. Dacă pagina nu indică unde se află portul, întreabă vânzătorul. Dacă panoul este legat direct la rețeaua electrică, oprește siguranța automată a circuitului înainte de a desprinde panoul de pe perete. Lasă siguranța oprită cât timp panoul este conectat la un computer.
-- Depanarea USB activată în opțiunile pentru dezvoltatori ale panoului. Dacă la conectare apare o cerere de autorizare pe panou, cineva aflat lângă panou trebuie să o accepte. Unele panouri nu cer autorizare. În [paginile despre hardware](/ro/hardware/) găsești procedurile cunoscute de activare a depanării și modelele pentru care accesul inițial prin USB nu a fost încă verificat.
+<a id="if-something-goes-wrong"></a>
 
-## Pașii instalării
+## Dacă apar probleme
 
-1. Alege **Deschide programul de instalare prin USB**. În pagina care se deschide, păstrează versiunea recomandată și apasă pe **Continuă**. Home Assistant oferă cele mai noi versiuni compatibile pe care le poate verifica. Versiunile de test sunt marcate și apar dacă integrarea în funcțiune le permite.
-2. Programul de instalare se deschide într-o fereastră nouă și verifică versiunea. Apasă pe **Găsește panoul** și alege panoul din lista browserului.
-3. Dacă panoul îți cere să permiți depanarea USB, bifează **Permite întotdeauna de pe acest computer** (Always allow from this computer) și aprobă cererea pe ecranul panoului. Unele panouri nu afișează cererea, iar programul de instalare continuă direct.
-4. La o instalare nouă, confirmă înainte ca aplicația să fie copiată sau instalată. Dacă versiunea exactă selectată este deja instalată, apasă pe **Continuă** pentru a-i finaliza configurarea. Dacă este deja instalată altă versiune a aplicației, programul de instalare o reconectează la Panel Assistant, activând ADB prin rețea dacă este necesar. Programul de instalare nu aplică o actualizare.
-5. Lasă cablul conectat și fereastra programului de instalare deschisă până când acesta confirmă că instalarea s-a terminat. Programul de instalare poate deschide ghidul de configurare al panoului dacă computerul este în aceeași rețea cu panoul. Dacă programul de instalare îți cere să termini pe ecranul panoului sau îți spune că panoul este autentificat într-o altă instanță Home Assistant, urmează indicațiile afișate.
+- **Panoul nu apare în listă:** verifică dacă depanarea USB este activată, apoi încearcă alt cablu. Apasă din nou pe **Găsește panoul**.
+  - În Windows, lipsa unui driver USB poate, de asemenea, să împiedice apariția panoului în listă. De obicei, computerele Mac și cele cu Linux nu au nevoie de un astfel de driver.
+- **Cablul s-a deconectat:** reconectează-l și așteaptă să pornească panoul. Dacă ți se cere să încerci din nou, apasă pe **Încearcă din nou**, apoi pe **Găsește panoul**.
+- **Fereastra programului de instalare s-a închis:** redeschide-o din Home Assistant în același browser și alege aceeași versiune. Dacă verificările reușesc, programul de instalare reia instalarea de unde a rămas.
 
-Dacă panoul nu apare în lista din browser, verifică dacă depanarea prin USB este activată, apoi încearcă alt cablu. Unele cabluri alimentează panoul, dar nu transmit date. În Windows, lipsa unui driver USB poate, de asemenea, să împiedice apariția panoului în listă. De obicei, computerele Mac și cele cu Linux nu au nevoie de un driver suplimentar.
-
-Dacă se deconectează cablul în timpul instalării, reconectează-l și așteaptă să pornească panoul. Dacă mesajul de eroare îți cere să încerci din nou, apasă pe **Încearcă din nou**, apoi pe **Găsește panoul**. Dacă fereastra programului de instalare a fost închisă, redeschide-o din Home Assistant în același browser și alege aceeași versiune. Programul de instalare USB poate relua progresul salvat pentru același panou și aceeași versiune dacă verificările reușesc. Dacă instalarea se oprește, urmează indicațiile de pe ecran.
+<a id="afterwards"></a>
 
 ## După instalare
 
-Aplicația rulează acum pe panou. Un panou abia scos din cutie nu face încă parte din rețeaua ta. Conectează-l la rețeaua Wi-Fi din aplicația Setări a panoului, înainte sau după instalare. Atât ghidul de configurare, cât și conexiunea cu Home Assistant au nevoie de rețea. Dacă panoul nu apare în Home Assistant după ce termini configurarea, accesează **Configurare** → **Dispozitive și servicii** → **Adaugă integrare**, alege **Panel Assistant**, apoi **Adaugă un panou din rețea** și introdu adresa panoului. Programul de instalare USB nu actualizează un panou pe care aplicația este deja instalată. Consultă [Actualizări și recuperare](/ro/manage/updates-and-recovery/).
+Dacă panoul nu este conectat la rețeaua ta, deschide **Setări de rețea** pe ecranul panoului sau aplicația Setări a panoului. Conectează-te de acolo la rețeaua ta.
+
+Dacă panoul nu apare în Home Assistant după configurare, alege din nou **Adaugă integrare** și **Panel Assistant**. Apoi alege **Adaugă un panou din rețeaua ta** și introdu [adresa panoului](/ro/install/installing-ha-paneld/#over-the-network).
+
+Poți rula din nou programul de instalare prin USB pe un panou pe care aplicația este deja instalată, dar acesta nu actualizează aplicația. Pentru actualizare, consultă [Actualizări și recuperare](/ro/manage/updates-and-recovery/).

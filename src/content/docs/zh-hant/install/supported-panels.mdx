@@ -1,41 +1,44 @@
 ---
-title: 選擇面板
+title: 我的面板受支援嗎？
 description: 查看硬體需求，並比較各機型的支援情況，從專案實測到使用者的個別回報。
+sourceCommit: ddc350b75d2afec0254271654c0983d1ed5056ff
 ---
 
 import SupportedPanels from '../../../../components/SupportedPanels.astro';
 
-**Panel Assistant 可在採用 ARM、執行 Android 8.0 以上版本且可開啟偵錯的 Android 壁掛面板上運作。** 即使清單上沒有你的機型，也可以直接安裝。完成後即可使用 Home Assistant 儀表板，並在 Home Assistant 操作螢幕亮度和關閉螢幕，使用音訊及面板的標準感應器。
+**Panel Assistant 可在採用 ARM 處理器、執行 Android 8.0 以上版本且具備偵錯權限的 Android 壁掛面板上運作。** 你的機型不必列在清單上。請先查看[面板需求](#what-a-panel-needs)，再[安裝 Panel Assistant](/zh-hant/install/installing-ha-paneld/)。
 
-下列機型都有各自的[硬體頁面](/zh-hant/hardware/)，可在購買前確認規格和限制。有機型或系列專用的設定檔時，就能使用該面板特有的硬體，例如 LED、按鈕、繼電器、攝影機、麥克風和環境感應器。
+購買前，請先閱讀[該買哪款面板](/zh-hant/install/find-a-good-panel/)。
 
-## 我還沒有面板，請幫我挑選
-
-請先閱讀[尋找合適的面板](/zh-hant/install/find-a-good-panel/)。這篇指南說明為什麼知名度較低的廠商所生產的面板，通常比大品牌智慧顯示器更值得購買、你可能讀過的哪些說法屬實，以及付款前應確認哪些事項。
+<a id="panel-support-and-owner-reports"></a>
 
 ## 面板支援情況與使用者回報
 
 <SupportedPanels />
 
-每個量表代表我們對面板支援情況的信心。信心越高，量表越滿，顏色也會轉為綠色。我們最有把握的是團隊持有且檢查過實機的面板。如果廠商的韌體也允許 Panel Assistant 連線，就更有把握。其他面板的信心來自多種依據，包括檢查廠商韌體、查閱廠商文件、與檢查過的面板採用相同平台，或有使用者回報已在該機型運作。如果是團隊尚未檢查過的舊版 Android，信心會降低。將游標移到面板項目上或開啟它，即可查看該機型有哪些依據。
+量表越滿、顏色越綠，代表我們對該面板的支援越有信心。我們親自檢查過的面板排名最高。將游標移到面板項目上或開啟它，即可查看評估依據。
 
-有些面板其實是相同的硬體，由不同品牌販售。清單會列出各品牌名稱，連結都會前往該硬體的同一個頁面。
-
-<span id="every-other-android-panel"></span>
+<a id="every-other-android-panel"></a>
 
 ## 其他 Android 面板
 
-**清單上沒有列出名稱的面板也可能符合支援條件。** Panel Assistant 無須辨識機型也能運作。只要面板符合下列需求，就會先使用 Generic（通用）設定檔。你可以在螢幕上顯示儀表板，使用亮度調整、關閉螢幕、音訊、導覽及光線與接近感應器等標準 Android 功能。這些功能會成為 Home Assistant 中該面板裝置的實體。
+只要符合下列需求，**即使這裡沒有列出你的面板，也一樣受支援。** 面板一開始會使用 Generic（通用）設定檔，提供以下功能：
 
-機型專用設定檔會增加該機型特有的硬體功能。許多面板沒有這類硬體，許多使用者也用不到。對他們來說，Generic（通用）設定檔已提供所需的完整功能。
+- 在面板螢幕上顯示儀表板
+- 調整亮度和關閉螢幕
+- 音訊
+- 導覽
+- 標準 Android 感應器，例如光線與接近感應器
+
+有些機型有專用設定檔，可額外支援該機型特有的硬體，例如 LED、按鈕、繼電器、攝影機、麥克風和環境感應器。
+
+如需專用設定檔，請提交[使用者硬體回報](https://github.com/panel-assistant/ha-integration/issues/new?template=owner_hardware_report.md)。請註明機型，並說明實際使用情況，無論能否正常運作都可以回報。你也可以[自行撰寫設定檔](/zh-hant/reference/profiles/)。
+
+<a id="what-a-panel-needs"></a>
 
 ## 面板需求
 
-- **採用 ARM，並執行 Android 8.0 以上版本。** 發行版本支援 `arm64-v8a` 和 `armeabi-v7a`。
-- **開發人員選項。** 安裝程式使用 Android 的偵錯介面。幾乎所有面板都能開啟這項功能。原廠韌體鎖住此功能的面板，已在上方 **需由擁有者自行準備 Android** 區段分開列出，並於[已知原廠系統鎖定或不受支援的面板](/zh-hant/hardware/#known-locked--unsupported-stock-panels)彙整。
-- **系統 WebView。** 可使用任一版本。廠商出廠時常搭載較舊的瀏覽器引擎，面板應用程式會檢查版本。[準備面板](/zh-hant/install/prepare-a-panel/)會說明如何更新。
-- **僅有少數額外功能需要 Root 權限。** 部分機型的某些功能需要 Root 權限。各機型的硬體頁面會說明哪些功能需要它，以及如何取得。
-
-## 找不到你的機型？
-
-硬體支援是由設定資料定義的。新增機型只需撰寫設定檔，無須推出新版應用程式。要讓你的機型早一點有專用設定檔，最快的方式是到 [GitHub 問題追蹤區](https://github.com/panel-assistant/android/issues)告訴我們機型及實際結果。如果你想自己撰寫，[設定檔說明](/zh-hant/reference/profiles/)會介紹需要哪些內容。回報不論成功或失敗，都有助於在此頁補上更多機型。
+- **採用 ARM 處理器，並執行 Android 8.0 以上版本。** 發行版本支援 `arm64-v8a` 和 `armeabi-v7a`。安裝程式會檢查 Android 版本和處理器架構。如果面板不符合需求，就不會安裝任何東西。
+- **開發人員選項。** 安裝程式需要偵錯權限，幾乎所有面板都能[開啟偵錯功能](/zh-hant/install/prepare-a-panel/)。部分原廠韌體會鎖住這項功能。這些面板列在上方的 **需由擁有者自行準備 Android** 區段和[已知原廠系統鎖定或不受支援的面板](/zh-hant/hardware/#known-locked--unsupported-stock-panels)中。
+- **任一版本的系統 WebView。** 這是 Android 的瀏覽器引擎，面板出廠時常搭載較舊的版本。面板應用程式會檢查版本，[準備面板](/zh-hant/install/prepare-a-panel/)會說明如何更新。
+- **僅有少數額外功能需要 Root 權限。** 部分機型的某些功能需要 [Root 權限](/zh-hant/hardware/guides/root-access/)。如果我們有相關操作步驟，會列在該機型的硬體頁面上。

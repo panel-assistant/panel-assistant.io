@@ -1,52 +1,44 @@
 ---
-title: Vælg et panel
-description: Tjek hardwarekravene, og sammenlign understøttelsen af paneler med oplysninger fra modeller, projektet har testet, og rapporter fra enkelte ejere.
+title: 'Er mit panel understøttet?'
+description: 'Tjek hardwarekravene, og sammenlign understøttelsen af paneler ud fra projektets egne test og rapporter fra enkelte ejere.'
+sourceCommit: 'ddc350b75d2afec0254271654c0983d1ed5056ff'
 ---
 
 import SupportedPanels from '../../../../components/SupportedPanels.astro';
 
-<div lang="en">
-  **Panel Assistant runs on ARM Android wall panels with Android 8.0 or newer and debugging
-  access.** You do not need to find your model on a list first: install it, and the Home Assistant
-  dashboard, screen brightness and screen-off, audio and the panel's standard sensors arrive in Home
-  Assistant straight away.
-</div>
+**Panel Assistant kører på ARM-baserede Android-vægpaneler med Android 8.0 eller nyere og adgang til fejlretning.** Din model behøver ikke at stå på listen. Tjek [kravene til panelet](#what-a-panel-needs), og [installer derefter Panel Assistant](/da/install/installing-ha-paneld/).
 
-Hver af modellerne nedenfor har sin egen [hardwareside](/da/hardware/) med de oplysninger, du bør tjekke, før du køber. Hvor der findes en profil til modellen eller produktfamilien, giver den adgang til panelets særlige funktioner, f.eks. lysdioder, knapper, relæer, kamera, mikrofoner og klimasensorer.
+Læs [Hvilket panel skal jeg købe?](/da/install/find-a-good-panel/), før du køber.
 
-## Jeg har ikke et panel endnu – hjælp mig med at vælge
+<a id="panel-support-and-owner-reports"></a>
 
-Start med [Find et godt panel](/da/install/find-a-good-panel/). Her forklares, hvorfor et panel fra en mindre kendt producent ofte er et bedre køb end en smartskærm fra et stort mærke, hvilke historier du måske har læst der er rigtige, og hvad du skal tjekke, før du betaler.
-
-## Understøttede paneler og ejerrapporter
+## Panelunderstøttelse og rapporter fra ejere
 
 <SupportedPanels />
 
-Hver bjælke viser, hvor sikkert vi kan udtale os om panelet. Den fyldes op og bliver grøn, efterhånden som grundlaget bliver stærkere. Vores vurdering er sikrest, når vi har undersøgt et eksemplar, vi selv bruger. Den styrkes yderligere, hvis producentens firmware giver Panel Assistant adgang. For andre paneler bygger vurderingen på undersøgelser af producentens firmware, producentens dokumentation, en fælles platform med et panel, vi har undersøgt, eller ejere, der bruger Panel Assistant på modellen. En ældre Android-version, vi ikke har undersøgt, trækker ned. Hold markøren over et panel, eller åbn det, for at se, hvilke punkter der gælder.
-
-Flere af panelerne har samme hardware, men sælges under forskellige mærker. Hvert mærke er vist med navn og fører til den fælles side for den hardware.
+Jo mere fyldt og jo grønnere bjælken er, desto sikrere er vi på, at panelet fungerer. Paneler, vi selv har undersøgt, ligger øverst. Hold markøren over et panel, eller åbn det for at se grundlaget for vurderingen.
 
 <a id="every-other-android-panel"></a>
 
 ## Alle andre Android-paneler
 
-<div lang="en">
-  **A panel that is not named here is still a supported panel.** Panel Assistant does not need to
-  recognise your hardware to run on it. Any panel that meets the requirements below starts on the
-  Generic profile, which gives you the dashboard on the screen, brightness and screen-off, audio,
-  navigation, and the standard Android sensors such as light and proximity, all as entities on the
-  panel's own device in Home Assistant.
-</div>
+**Et panel, der ikke står på listen, er stadig understøttet**, hvis det opfylder kravene nedenfor. Det starter med profilen Generic, som giver dig:
 
-En models egen profil tilføjer adgang til den hardware, der er særlig for modellen. Mange paneler har slet ingen af den slags hardware, og mange ejere har aldrig brug for den. For dem dækker Generic alle funktioner.
+- dashboardet på panelets skærm
+- justering af lysstyrken og mulighed for at slukke skærmen
+- lyd
+- navigation
+- almindelige Android-sensorer, f.eks. lys- og nærhedssensorer
+
+Nogle modeller har deres egen profil. Den tilføjer understøttelse af særlig hardware som LED'er, knapper, relæer, kamera, mikrofoner og klimasensorer.
+
+Hvis du ønsker en profil, kan du sende en [hardwarerapport som ejer](https://github.com/panel-assistant/ha-integration/issues/new?template=owner_hardware_report.md). Angiv modellen, og beskriv, hvad der virkede, og hvad der ikke gjorde. Du kan også [selv skrive en profil](/da/reference/profiles/).
+
+<a id="what-a-panel-needs"></a>
 
 ## Krav til panelet
 
-- **Android 8.0 eller nyere på ARM.** De udgivne builds understøtter `arm64-v8a` og `armeabi-v7a`.
-- **Udviklerindstillinger.** Installationsprogrammet bruger Androids fejlfindingsgrænseflade, som kan slås til på næsten alle paneler. Paneler, hvis fabriksfirmware låser denne adgang, er opført særskilt under **Kræver, at du selv klargør Android** ovenfor og opsummeret under [Kendte paneler med låst eller ikke-understøttet fabriksfirmware](/da/hardware/#known-locked--unsupported-stock-panels).
-- **Systemets WebView i en vilkårlig version.** Producenter leverer ofte en forældet browsermotor. Panelappen tjekker den, og [Klargør panelet](/da/install/prepare-a-panel/) viser, hvordan du kan opdatere den på dit panel.
-- **Root, kun til enkelte ekstrafunktioner.** Nogle funktioner kræver root på visse modeller. På hver hardwareside står der, hvilke funktioner det gælder, og hvordan du får root-adgang.
-
-## Står dit panel ikke på listen endnu?
-
-Understøttelsen af hardware ligger i profilerne. Et nyt panel kan derfor tilføjes ved at skrive en profil uden at udgive en ny appversion. Den hurtigste vej til en profil for din model er at fortælle os om den. Skriv modelnavnet, og hvad der skete, i en [sag](https://github.com/panel-assistant/android/issues). Hvis du selv vil skrive en profil, beskriver [profildokumentationen](/da/reference/profiles/), hvad den indeholder. Alle rapporter hjælper med at få flere paneler på siden, uanset om panelet virkede.
+- **Android 8.0 eller nyere på en ARM-processor.** De udgivne versioner understøtter `arm64-v8a` og `armeabi-v7a`. Installationsprogrammet tjekker begge dele og installerer intet, hvis panelet ikke opfylder kravene.
+- **Udviklerindstillinger.** Installationsprogrammet kræver adgang til fejlretning, som du kan [slå til](/da/install/prepare-a-panel/) på næsten alle paneler. På nogle paneler blokerer den originale firmware for adgangen. De står under **Kræver, at ejeren klargør Android** ovenfor og [Kendte paneler med låst eller ikke-understøttet original firmware](/da/hardware/#known-locked--unsupported-stock-panels).
+- **En hvilken som helst version af systemets WebView.** Det er Androids browsermotor, og producenterne leverer ofte en gammel version. Panelappen tjekker versionen, og [Klargør panelet](/da/install/prepare-a-panel/) viser, hvordan du opdaterer den.
+- **Rootadgang kun til enkelte ekstrafunktioner.** Visse funktioner på nogle modeller kræver [rootadgang](/da/hardware/guides/root-access/). Du finder vejledningen på din models hardwareside, hvis vi har en.

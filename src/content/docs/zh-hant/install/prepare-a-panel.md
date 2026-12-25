@@ -1,30 +1,50 @@
 ---
 title: 準備面板
-description: 瞭解安裝 Panel Assistant 前要做的準備，以及如何更新 WebView，讓首次開啟的儀表板能正常顯示。
+description: 新增面板前，請先開啟偵錯功能，並確認面板的 WebView 能顯示儀表板。
+sourceCommit: ddc350b75d2afec0254271654c0983d1ed5056ff
 ---
 
-新增面板前要先確認偵錯功能。首次開啟的儀表板能否正常顯示，則取決於瀏覽器引擎的版本。準備方式因機型和韌體而異。
+請先查看面板的[硬體頁面](/zh-hant/hardware/)。操作步驟因機型和韌體而異。
 
-<span id="1-developer-options-and-debugging-are-on"></span>
+<a id="1-developer-options-and-debugging-are-on"></a>
 
 ## 1. 開啟開發人員選項與偵錯功能
 
-安裝程式透過 Android 的偵錯介面連線到面板。有些廠商會停用或限制這項功能。請在面板自己的「設定」中開啟，電腦無須安裝其他程式。多數面板可以開啟 **設定**，前往 **關於**，連點 **版本號碼**七下，直到面板提示你已成為開發人員。**開發人員選項**隨後會出現在設定中。有些廠商會隱藏這個選項或使用別的名稱。[硬體頁面](/zh-hant/hardware/)會列出已知步驟，並標明哪些尚未驗證。若採用 [USB 安裝](/zh-hant/install/install-over-usb/)，請在開發人員選項中開啟 **USB 偵錯**。若採用區域網路安裝，請開啟使用 **TCP 連接埠 5555 的網路 ADB**。各機型的硬體頁面會說明是否有網路 ADB 開關。如果沒有，請在確認可用 USB 偵錯後改用 USB。若 USB 連線也尚未驗證，請先向供應商確認你的機型及韌體該怎麼操作，再選擇安裝方式。Root 權限是另一回事，安裝 Panel Assistant 不需要 Root。Android 需要配對的「無線偵錯」採用不同的連線方式，此安裝程式不支援。
+1. 在大多數面板上，開啟 **設定**，再前往 **關於**。連點 **版本號碼** 七下，直到面板提示你已成為開發人員。
+2. 在設定中開啟 **開發人員選項**。
+3. 若要使用傳輸線安裝（[USB 安裝](/zh-hant/install/install-over-usb/)），請開啟 **USB 偵錯**。若要透過網路安裝，請開啟 **使用 TCP 連接埠 5555 的網路 ADB**。
+4. 如果面板自己的螢幕詢問是否授權連線，請勾選 **一律允許透過這部電腦進行偵錯**，再輕觸 **允許**。這樣 Home Assistant 就能安裝及更新面板應用程式。
 
-如果面板詢問是否授權連線，必須有人在面板自己的螢幕上允許，無法遠端確認。勾選 **一律允許透過這部電腦進行偵錯**，再輕觸 **允許**。這樣 Home Assistant 就能安裝及更新面板應用程式。
+有些廠商會隱藏這些設定或使用別的名稱。部分 Sonoff NSPanel Pro 韌體需要先使用 [eWeLink 手機應用程式或裝有 adb 的電腦](/zh-hant/hardware/panels/sonoff/#gaining-adb-and-root-access)。
 
-即使你移除了應用程式，面板仍會保留授權，直到你撤銷為止。如果連續七天未使用這項授權，較新版的 Android 也可能取消授權。在大多數面板上，若要撤銷授權，請開啟 **開發人員選項**，選取 **撤銷 USB 偵錯授權**。這會撤銷面板曾授權給所有電腦的 USB 偵錯權限。如果 Home Assistant 再次需要授權，會向你提出要求。
+各機型的硬體頁面會說明是否有網路 ADB 開關。如果無法透過網路連線，請改用 USB 安裝。若頁面標明 USB 連線也尚未驗證，請先向供應商詢問操作方式，再進行安裝。
 
-面板可以使用變動的位址。位址變更時，Panel Assistant 會追蹤新的位址。
+在 Sonoff NSPanel Pro 120P 上，使用 USB 可能會清除面板的應用程式和設定，因此請[先試試網路連線](/zh-hant/hardware/panels/sonoff/#gaining-adb-and-root-access)。
 
-## 2. 確認系統 WebView 版本
+Android 需要配對的「無線偵錯」採用不同的連線方式，此安裝程式不支援。
 
-面板會用系統 WebView 顯示儀表板。WebView 也稱為瀏覽器引擎。版本太舊可能會讓儀表板空白，或只能顯示一部分。
+安裝時不需要 Root 權限，也不需要固定位址。面板位址變更時，Panel Assistant 會追蹤新的位址。
 
-在支援的面板上，區域網路和 USB 安裝程式都能請求已驗證相容的瀏覽器引擎更新。如果更新無法完成，仍可設定及配對面板。若要繼續未完成的更新，請在 Home Assistant 在「修復」中開啟該面板的更新項目，再選擇 **再試一次**。系統會先檢查已完成的工作，再請求重試。更新失敗後不會按排程重試。
+<a id="withdraw-the-approval"></a>
 
-內建瀏覽器引擎太舊時，設定精靈會顯示警告。你仍可以完成設定及配對，但儀表板可能仍無法顯示。如果面板無法安裝更新，請依照[更新系統 WebView](/zh-hant/hardware/guides/update-the-webview/)的說明處理。
+### 撤銷授權
 
-## 進行無法復原的變更前
+即使你移除了應用程式，面板仍會保留授權。如果連續七天未使用這項授權，較新版的 Android 可能會取消授權。如果 Home Assistant 再次需要授權，會向你提出要求。
 
-Panel Assistant 本身不會刷寫韌體，也不會取得 Root 權限。部分面板可以手動刷寫韌體或取得 Root 權限，但有些操作無法復原。如果要這麼做，請先閱讀[韌體備份與還原](/zh-hant/hardware/guides/firmware-backup-and-restore/)，並參閱[更新與復原](/zh-hant/manage/updates-and-recovery/)，確認哪些內容可以備份。
+在大多數面板上，若要撤銷授權，請開啟 **開發人員選項**，選取 **撤銷 USB 偵錯授權**。這會撤銷所有電腦的授權。
+
+<a id="2-the-system-webview-is-current"></a>
+
+## 2. 確認系統 WebView 為最新版本
+
+面板會用系統 WebView 顯示儀表板。版本太舊可能會讓儀表板空白，或只能顯示一部分。如果版本太舊，設定精靈會顯示警告。
+
+在支援的面板上，網路和 USB 安裝程式都能請求已驗證相容的 WebView 更新。如果更新未完成，你仍可完成設定，但儀表板可能無法顯示。若要重試，請在 Home Assistant 中依序前往 **設定**、**系統**、**修復**，開啟該面板的更新修復項目，再選擇 **再試一次**。
+
+如果無法安裝更新，請依照[更新系統 WebView](/zh-hant/hardware/guides/update-the-webview/)的說明操作。
+
+<a id="before-you-root-or-reflash-a-panel"></a>
+
+## 取得面板的 Root 權限或重新刷寫韌體前
+
+Panel Assistant 不會取得面板的 Root 權限，也不會重新刷寫韌體。如果你手動進行這些操作，有些變更將無法復原。請先閱讀[韌體備份與還原](/zh-hant/hardware/guides/firmware-backup-and-restore/)和[哪些內容可以備份](/zh-hant/manage/updates-and-recovery/)。

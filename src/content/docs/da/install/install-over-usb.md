@@ -1,36 +1,55 @@
 ---
 title: Installér via USB
-description: Sådan får du et helt nyt panel i gang fra din browser med et USB-kabel, før panelet kommer op på væggen.
+description: Installér panelappen fra din browser med et USB-kabel, før panelet kommer op på væggen.
+sourceCommit: ddc350b75d2afec0254271654c0983d1ed5056ff
 ---
 
-Installation via USB er beregnet til paneler, der stadig ligger i æsken, eller hvor producentens software gør det besværligt at få adgang via netværket. Slut panelet til den computer, du sidder ved. Browseren installerer panelappen direkte gennem kablet. Panelet behøver ikke ADB via netværk. Browseren skal bevare forbindelsen til Home Assistant, som leverer den verificerede udgivelse. De fleste bruger kun metoden én gang, før panelet bliver monteret.
+Installér panelappen fra din browser med et USB-kabel. Du behøver ikke at slå fejlretning via netværk (ADB) til på panelet.
+
+Hvis panelet er fast tilsluttet elnettet, skal du slå gruppen fra i eltavlen, før du tager panelet ned fra væggen. Lad gruppen være slået fra, så længe panelet er sluttet til en computer.
+
+På en Sonoff NSPanel Pro 120P kan brug af USB slette panelets apps og indstillinger, så [prøv først via netværket](/da/hardware/panels/sonoff/#gaining-adb-and-root-access).
+
+<a id="what-you-need"></a>
+
+## Det skal du bruge
+
+- [Panel Assistant-integrationen](/da/home-assistant/custom-integration/) og en administratorkonto i Home Assistant.
+- Chrome, Edge eller en anden Chromium-baseret browser. Firefox og Safari virker ikke.
+- Et USB-kabel, der kan overføre data. Nogle kabler leverer kun strøm.
+- [**USB-fejlretning** slået til](/da/install/prepare-a-panel/#1-developer-options-and-debugging-are-on) i panelets udviklerindstillinger.
+- Adgang til USB-porten, som kan sidde inde i kabinettet. Se [hardwaresiden](/da/hardware/) for din model, eller spørg sælgeren. Hvis der står på siden, at adgang via USB ikke er bekræftet, skal du bede leverandøren om en vejledning, før du installerer.
 
 <a id="it-starts-inside-home-assistant"></a>
 
 ## Det starter i Home Assistant
 
-En administrator starter USB-installationsprogrammet fra Home Assistant. Gå til **Indstillinger** → **Enheder & tjenester** → **Tilføj integration**, vælg **Panel Assistant** og derefter **Installér via USB på denne computer**. Linket **Tilføj panel** på Panel Assistant-siden i sidepanelet åbner det samme valg. Home Assistant kontrollerer udgivelsen og afleverer den til installationsprogrammet, som åbner i sit eget sikre vindue. Derfor er der ingen installationsknap på dette websted. Siden, der udfører installationen, tager kun imod en udgivelse fra din egen instans af Home Assistant, så kun det, Home Assistant har verificeret, bliver lagt på panelet.
+1. Hvis panelet er fast tilsluttet elnettet, skal du kontrollere, at gruppen er slået fra i eltavlen. Slut panelet til den computer, hvor browseren kører, ikke til Home Assistant-serveren.
+2. Gå til **Indstillinger**, **Enheder & tjenester**, **Tilføj integration** i Home Assistant, og vælg **Panel Assistant**.
+3. Vælg **Installér via USB på denne computer** og derefter **Åbn USB-installationsprogrammet**.
+4. Behold den anbefalede version, og tryk på **Fortsæt**.
+5. Et nyt vindue åbnes. Hold vinduet åbent, lad kablet være tilsluttet, og sørg for, at der er adgang til Home Assistant, indtil installationsprogrammet melder, at installationen er færdig.
+6. Tryk på **Find mit panel**, og vælg panelet på listen.
+7. Hvis panelet beder om tilladelse til USB-fejlretning, skal du markere **Tillad altid fra denne computer** og godkende anmodningen.
+8. Bekræft installationen, når du bliver bedt om det.
 
-## Det skal du bruge
+Når computeren og panelet er på samme netværk, åbner installationsprogrammet automatisk panelets opsætningsguide. Hvis installationsprogrammet stopper eller melder, at panelet er logget ind på en anden Home Assistant, skal du følge de viste anvisninger. Afslut opsætningen på panelets skærm, hvis du bliver bedt om det.
 
-- Den installerede [integration](/da/home-assistant/custom-integration/) og en administratorkonto.
-- En Chromium-baseret browser som Chrome eller Edge. Firefox og Safari kan ikke kommunikere med USB-enheder.
-- Et USB-datakabel fra panelet til den computer, hvor browseren kører. Kablet skal ikke sluttes til Home Assistant-serveren.
-- Adgang til panelets USB-port. På et vægpanel kan porten sidde på bagsiden eller inde i kabinettet. Se først [hardwaresiden](/da/hardware/) for din model. Spørg sælgeren, hvis siden ikke viser, hvor porten sidder. Hvis panelet er fast tilsluttet elnettet, skal du slå gruppen fra i eltavlen, før du tager panelet ned fra væggen. Lad gruppen være slået fra, så længe panelet er sluttet til en computer.
-- USB-fejlretning slået til i panelets udviklerindstillinger. Viser panelet en anmodning om tilladelse, når du tilslutter det, skal en person ved panelet godkende den. Nogle paneler spørger aldrig. [Hardwaresiderne](/da/hardware/) beskriver de kendte fremgangsmåder til fejlretning og angiver, hvilke modellers indledende adgang via USB endnu ikke er bekræftet.
+<a id="if-something-goes-wrong"></a>
 
-## Sådan foregår installationen
+## Hvis noget går galt
 
-1. Vælg **Åbn USB-installationsprogrammet**. Behold den anbefalede version på siden, der åbner, og tryk på **Fortsæt**. Home Assistant tilbyder de nyeste kompatible versioner, den kan verificere. Testversioner er markeret og tilbydes, når den kørende integration tillader dem.
-2. Installationsprogrammet åbner i et nyt vindue og verificerer udgivelsen. Tryk på **Find mit panel**, og vælg panelet på listen i browseren.
-3. Hvis panelet beder om tilladelse til USB-fejlretning, skal du markere **Always allow from this computer** (Tillad altid fra denne computer) og godkende på panelets skærm. Nogle paneler spørger ikke, og så fortsætter installationsprogrammet med det samme.
-4. Ved en ny installation skal du bekræfte, før appen kopieres eller installeres. Hvis netop det valgte build allerede er installeret, gør Fortsæt opsætningen færdig. Hvis et andet build af appen allerede er installeret, forbinder installationsprogrammet det igen med Panel Assistant ved at slå ADB via netværk til efter behov. Det installerer ingen opdatering.
-5. Lad kablet være tilsluttet, og hold installationsvinduet åbent, indtil installationsprogrammet melder, at installationen er færdig. Det kan åbne panelets konfigurationsguide, hvis computeren er på samme netværk. Hvis installationsprogrammet beder dig om at afslutte på panelets skærm eller melder, at panelet er logget ind på en anden Home Assistant, skal du følge de viste anvisninger.
+- **Panelet er ikke på listen:** Kontrollér, at USB-fejlretning er slået til, og prøv derefter et andet kabel. Tryk på **Find mit panel** igen.
+  - I Windows kan en manglende USB-driver også forhindre panelet i at blive vist på listen. Mac- og Linux-computere behøver normalt ikke en særskilt driver.
+- **Kablet blev trukket ud:** Sæt det i igen, og vent, til panelet er startet. Hvis du bliver bedt om at prøve igen, skal du trykke på **Prøv igen** og derefter **Find mit panel**.
+- **Installationsvinduet blev lukket:** Åbn det igen fra Home Assistant i samme browser, og vælg samme version. Hvis installationsprogrammets kontroller lykkes, fortsætter installationen fra det senest gemte trin.
 
-Hvis panelet ikke vises på browserens liste, skal du kontrollere, at USB-fejlretning er slået til, og derefter prøve et andet kabel. Nogle kabler leverer strøm til panelet uden at overføre data. I Windows kan en manglende USB-driver også forhindre panelet i at blive vist på listen. Mac- og Linux-computere behøver normalt ikke en særskilt driver.
-
-Hvis kablet trækkes ud undervejs, skal du sætte det i igen og vente, til panelet er startet. Hvis fejlmeddelelsen beder dig om at prøve igen, skal du trykke på **Prøv igen** og derefter **Find mit panel**. Hvis installationsvinduet blev lukket, skal du åbne det igen fra Home Assistant i samme browser og vælge samme version. USB-installationsprogrammet kan fortsætte fra gemt status for samme panel og udgivelse, hvis dets tjek lykkes. Følg anvisningerne på skærmen, hvis programmet stopper.
+<a id="afterwards"></a>
 
 ## Bagefter
 
-Appen kører nu på panelet. Et panel direkte fra æsken er endnu ikke på dit netværk. Slut det derfor til dit Wi-Fi i panelets egen app Indstillinger, før eller efter installationen. Både opsætningsguiden og forbindelsen til Home Assistant kræver det. Hvis panelet ikke vises i Home Assistant efter opsætningen, skal du gå til **Indstillinger** → **Enheder & tjenester** → **Tilføj integration**, vælge **Panel Assistant** og derefter **Tilføj et panel på dit netværk** og indtaste panelets adresse. USB-installationsprogrammet opdaterer ikke et panel, hvor appen allerede er installeret. Se [Opdateringer og gendannelse](/da/manage/updates-and-recovery/) for at opdatere.
+Hvis panelet ikke er på dit netværk, skal du åbne **Netværksindstillinger** på panelets skærm eller panelets egen app Indstillinger. Opret forbindelse til dit netværk der.
+
+Hvis panelet ikke vises i Home Assistant efter opsætningen, skal du vælge **Tilføj integration** og **Panel Assistant** igen. Vælg derefter **Tilføj et panel på dit netværk**, og indtast [panelets adresse](/da/install/installing-ha-paneld/#over-the-network).
+
+Du kan køre USB-installationsprogrammet igen på et panel, hvor appen allerede er installeret, men det opdaterer ikke appen. Se [Opdateringer og gendannelse](/da/manage/updates-and-recovery/) for at opdatere.

@@ -1,29 +1,50 @@
 ---
 title: Przygotowanie panelu
-description: Co panel musi spełniać, zanim Panel Assistant będzie mógł zainstalować na nim aplikację, oraz aktualizacja WebView, od której zależy, czy pierwszy pulpit nawigacyjny będzie wyglądał dobrze.
-sourceCommit: 909b9380c8cfacc743c099e74e56e8ef2524d3b8
+description: Zanim dodasz panel, włącz debugowanie i sprawdź, czy WebView może wyświetlić pulpit nawigacyjny.
+sourceCommit: ddc350b75d2afec0254271654c0983d1ed5056ff
 ---
 
-Zanim dodasz panel, musi być spełniony jeden warunek, a drugi decyduje o tym, czy pierwszy pulpit nawigacyjny będzie wyglądał dobrze. Sposób postępowania zależy od modelu i firmware.
+Najpierw zajrzyj na [stronę sprzętową panelu](/pl/hardware/). Kroki zależą od modelu i wersji oprogramowania układowego.
+
+<a id="1-developer-options-and-debugging-are-on"></a>
 
 ## 1. Opcje programisty i debugowanie są włączone
 
-Instalator komunikuje się z panelem przez interfejs debugowania Androida, który producenci mogą wyłączać lub ograniczać. Włącza się go na samym panelu, w jego Ustawieniach; na komputerze nie trzeba niczego instalować. Na większości paneli otwórz **Ustawienia**, następnie **Informacje** i dotknij **Numer kompilacji** siedem razy, aż panel poinformuje, że jesteś programistą; w Ustawieniach pojawią się wtedy **Opcje programisty**. Niektórzy producenci ukrywają tę opcję lub zmieniają jej nazwę, a [strony o sprzęcie](/pl/hardware/) podają znane kroki i oznaczają niezweryfikowane procedury. W opcjach programisty włącz **debugowanie USB** dla [ścieżki USB](/pl/install/install-over-usb/) albo **sieciowe ADB na porcie TCP 5555** dla ścieżki sieciowej. Nie każdy panel ma przełącznik sieciowego ADB; strona sprzętu twojego modelu mówi, czy go ma, a jeśli nie, użyj ścieżki USB, gdy debugowanie USB będzie dostępne. Jeśli dostęp USB także nie jest zweryfikowany, przed wybraniem któregokolwiek instalatora poproś dostawcę o instrukcje dla twojego modelu i firmware. Dostęp root jest osobną kwestią i Panel Assistant nie potrzebuje go do instalacji. Parowane debugowanie bezprzewodowe Androida to inna metoda połączenia, której ten instalator nie obsługuje.
+1. Na większości paneli otwórz **Ustawienia**, a następnie **Informacje**. Siedem razy dotknij pozycji **Numer kompilacji**, aż panel poinformuje, że jesteś programistą.
+2. W Ustawieniach otwórz **Opcje programisty**.
+3. Aby zainstalować aplikację za pomocą kabla ([instalacja przez USB](/pl/install/install-over-usb/)), włącz **debugowanie USB**. Aby zainstalować ją przez sieć, włącz **sieciowe ADB na porcie TCP 5555**.
+4. Jeśli na ekranie samego panelu pojawi się prośba o autoryzację połączenia, zaznacz **Zawsze zezwalaj z tego komputera**, a następnie dotknij **Zezwól**. Dzięki temu Home Assistant może instalować i aktualizować aplikację na panelu.
 
-Jeśli panel poprosi o autoryzację połączenia, ktoś musi zaakceptować tę prośbę na ekranie samego panelu; nie da się tego zrobić zdalnie. Zaznacz **Zawsze zezwalaj z tego komputera**, a następnie dotknij **Zezwól**. Dzięki temu Home Assistant może instalować i aktualizować aplikację na panelu.
+Niektórzy producenci ukrywają te ustawienia lub zmieniają ich nazwy. Niektóre wersje oprogramowania układowego Sonoff NSPanel Pro wymagają najpierw użycia [aplikacji eWeLink na telefonie lub komputera z adb](/pl/hardware/panels/sonoff/#gaining-adb-and-root-access).
 
-Panel pamięta autoryzację do chwili jej cofnięcia, nawet jeśli usuniesz aplikację. Nowsze wersje Androida mogą też usunąć autoryzację po siedmiu dniach, jeśli nie była używana. Aby ją cofnąć, na większości paneli otwórz **Opcje programisty** i wybierz **Cofnij autoryzacje debugowania USB**. Spowoduje to cofnięcie autoryzacji wszystkich komputerów, którym panel zezwolił na połączenie. Jeśli Home Assistant znów będzie potrzebować autoryzacji, poprosi cię o nią.
+Na stronie sprzętowej swojego modelu sprawdzisz, czy ma on przełącznik sieciowego ADB. Jeśli nie ma dostępu przez sieć, użyj USB. Jeśli według tej strony dostęp przez USB również nie został zweryfikowany, przed instalacją poproś dostawcę o instrukcje.
 
-Panel nie potrzebuje stałego adresu: Panel Assistant podąża za panelem, którego adres się zmienia.
+W przypadku Sonoff NSPanel Pro 120P użycie USB może spowodować usunięcie aplikacji i ustawień panelu, więc [najpierw spróbuj połączenia przez sieć](/pl/hardware/panels/sonoff/#gaining-adb-and-root-access).
+
+Debugowanie bezprzewodowe Androida wymagające parowania to inna metoda połączenia, której ten instalator nie obsługuje.
+
+Do instalacji nie potrzebujesz uprawnień roota ani stałego adresu. Panel Assistant odnajduje panel po zmianie adresu.
+
+<a id="withdraw-the-approval"></a>
+
+### Cofanie autoryzacji
+
+Panel pamięta autoryzację, nawet jeśli usuniesz aplikację. Nowsze wersje Androida mogą cofnąć autoryzację po siedmiu dniach bezczynności. Jeśli Home Assistant ponownie będzie potrzebował autoryzacji, poprosi cię o nią.
+
+Aby ją cofnąć, na większości paneli otwórz **Opcje programisty** i wybierz **Cofnij autoryzacje debugowania USB**. Spowoduje to cofnięcie autoryzacji wszystkich komputerów.
+
+<a id="2-the-system-webview-is-current"></a>
 
 ## 2. Systemowy WebView jest aktualny
 
-Pulpit nawigacyjny rysuje systemowy WebView panelu, nazywany też jego silnikiem przeglądarki. Stary WebView może pozostawić pusty lub częściowo narysowany pulpit.
+Systemowy WebView wyświetla pulpit nawigacyjny. W starszej wersji WebView pulpit może być pusty lub wyświetlać się tylko częściowo. Kreator konfiguracji ostrzeże cię, jeśli wersja WebView jest zbyt stara.
 
-Zarówno instalator sieciowy, jak i USB mogą zażądać zweryfikowanej, zgodnej aktualizacji silnika przeglądarki na obsługiwanych panelach. Jeśli nie uda się dokończyć aktualizacji, konfiguracja i parowanie pozostają dostępne. Niedokończoną próbę można kontynuować z naprawy aktualizacji panelu w Home Assistant: wybierz **Spróbuj ponownie**. Przed zażądaniem kolejnej próby sprawdza ona dotychczasową pracę; nieudane aktualizacje nie są ponawiane według harmonogramu.
+Zarówno instalator sieciowy, jak i instalator USB mogą na obsługiwanych panelach poprosić o aktualizację, której zgodność zweryfikowano. Jeśli aktualizacja się nie zakończy, nadal możesz ukończyć konfigurację, ale pulpit może się nie wyświetlać. Aby ponowić próbę, w Home Assistant wybierz kolejno **Ustawienia**, **System**, **Naprawy**, otwórz naprawę dotyczącą aktualizacji panelu i wybierz **Spróbuj ponownie**.
 
-Kreator konfiguracji ostrzega, gdy wbudowany silnik przeglądarki jest za stary. Możesz ukończyć konfigurację i parowanie, ale pulpit nadal może się nie wyświetlać. Jeśli panel nie może zainstalować aktualizacji, wykonaj [Aktualizację systemowego WebView](/pl/hardware/guides/update-the-webview/).
+Jeśli nie można zainstalować aktualizacji, postępuj zgodnie z instrukcjami w sekcji [Aktualizacja systemowego WebView](/pl/hardware/guides/update-the-webview/).
 
-## Zanim zmienisz coś nieodwracalnie
+<a id="before-you-root-or-reflash-a-panel"></a>
 
-Panel Assistant sam niczego nie flashuje ponownie ani nie rootuje. Niektóre panele można zrootować lub ponownie sflashować ręcznie; część takich zmian da się cofnąć, a części nie. Jeśli idziesz tą drogą, najpierw przeczytaj [tworzenie kopii zapasowej i przywracanie firmware](/pl/hardware/guides/firmware-backup-and-restore/), a w [Aktualizacjach i odzyskiwaniu](/pl/manage/updates-and-recovery/) sprawdź, co można zarchiwizować, a czego nie.
+## Zanim zrootujesz panel lub ponownie wgrasz oprogramowanie układowe
+
+Panel Assistant nie rootuje paneli ani nie wgrywa ponownie ich oprogramowania układowego. Jeśli zrobisz to ręcznie, niektórych zmian nie da się cofnąć. Najpierw przeczytaj, [jak utworzyć kopię zapasową oprogramowania układowego i je przywrócić](/pl/hardware/guides/firmware-backup-and-restore/) oraz [co można uwzględnić w kopii zapasowej](/pl/manage/updates-and-recovery/).

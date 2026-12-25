@@ -218,5 +218,8 @@
   "floor.chromium": "Chromium 和 Android WebView",
   "floor.firefox": "Firefox 和 GeckoView",
   "floor.safari": "Mac 上的 Safari、iPad 桌面版网站",
-  "floor.ios": "iPhone、iPad 移动版网站"
+  "floor.ios": "iPhone、iPad 移动版网站",
+  "sidebar.choose_install": "选择和安装",
+  "sidebar.which_panel_to_buy": "该买哪款面板",
+  "sidebar.is_my_panel_supported": "我的面板受支持吗？"
 }

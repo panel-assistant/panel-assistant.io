@@ -1,41 +1,44 @@
 ---
-title: Panel kiválasztása
+title: Támogatott a panelem?
 description: Ellenőrizze a hardverkövetelményeket, és hasonlítsa össze a panelek támogatását a projektben tesztelt modellektől az egyéni tulajdonosi beszámolókig.
+sourceCommit: ddc350b75d2afec0254271654c0983d1ed5056ff
 ---
 
 import SupportedPanels from '../../../../components/SupportedPanels.astro';
 
-**A Panel Assistant hibakeresési hozzáféréssel rendelkező, ARM-alapú, Android 8.0 vagy újabb rendszert futtató fali paneleken működik.** Telepítés előtt nem kell a listán keresnie a modelljét. Telepítés után rögtön elérhető a Home Assistant-irányítópult, valamint a Home Assistant felületén a kijelző fényereje és kikapcsolása, a hang és a panel szabványos érzékelői.
+**A Panel Assistant hibakeresési hozzáféréssel rendelkező, ARM-alapú, Android 8.0 vagy újabb rendszert futtató fali paneleken működik.** A modelljének nem kell szerepelnie a listán. Ellenőrizze [a panel követelményeit](#what-a-panel-needs), majd [telepítse a Panel Assistant alkalmazást](/hu/install/installing-ha-paneld/).
 
-Az alábbi modellek mindegyikének van [hardveroldala](/hu/hardware/) a vásárlás előtt ellenőrizendő adatokkal. A típushoz vagy a családhoz tartozó profil a modell sajátos hardverelemeit is kezeli, például a LED-eket, a gombokat, a reléket, a kamerát, a mikrofonokat és a környezeti érzékelőket.
+Vásárlás előtt olvassa el a [Melyik panelt válasszam?](/hu/install/find-a-good-panel/) című útmutatót.
 
-## Még nincs panelem, segítsen választani
-
-Kezdje a [Jó panel keresése](/hu/install/find-a-good-panel/) oldallal. Ez elmagyarázza, miért jobb vétel gyakran egy kevéssé ismert gyártó panelje, mint egy nagy márka okoskijelzője, mely olvasott történetek valósak, és mit ellenőrizzen fizetés előtt.
+<a id="panel-support-and-owner-reports"></a>
 
 ## Paneltámogatás és tulajdonosi beszámolók
 
 <SupportedPanels />
 
-A sáv azt mutatja, mennyire biztos a panel támogatása. Ahogy nő a bizonyosság, a sáv megtelik és zöldre vált. A legbiztosabb támogatást azoknál a paneleknél jelöljük, amelyeket saját készüléken vizsgáltunk, különösen, ha a gyártó firmware-e hozzáférést enged a panel hardverelemeihez a Panel Assistant számára. A többi panelnél a gyártói firmware vizsgálata, a gyártói dokumentáció, egy már megvizsgált panellel közös platform és a Panel Assistant alkalmazást futtató tulajdonosok beszámolói növelik a bizonyosságot. A nem vizsgált, régebbi Android-verzió csökkenti. Mutasson a panelre vagy nyissa meg, hogy lássa, mely tényezők vonatkoznak rá.
-
-A felsorolt panelek közül több ugyanaz a hardver, más márkanéven. A listában minden márkanév szerepel, és az adott hardver közös oldalára mutat.
+Minél teltebb és zöldebb a sáv, annál biztosabbak vagyunk a panel támogatásában. A legjobb értékelést azok a panelek kapják, amelyeket magunk vizsgáltunk meg. Mutasson a panelre, vagy nyissa meg, hogy lássa, mire alapozzuk az értékelést.
 
 <a id="every-other-android-panel"></a>
 
 ## Minden más Android-panel
 
-**A név szerint fel nem sorolt panelek is támogatottak.** A Panel Assistant akkor is fut, ha nem ismeri fel a modell hardverét. Az alábbi követelményeknek megfelelő panelek a Generic profillal indulnak. Ez megjeleníti a kijelzőn az irányítópultot, és biztosítja a fényerőt, a kijelző kikapcsolását, a hangot, a navigációt és a szabványos Android-érzékelőket, például a fény- és közelségérzékelőt. Ezek mind a panel saját eszközének entitásaiként jelennek meg a Home Assistant felületén.
+**Az itt név szerint fel nem sorolt panelek is támogatottak**, ha megfelelnek az alábbi követelményeknek. A Generic profillal indulnak, amely a következőket biztosítja:
 
-A modellspecifikus profil a csak az adott modellre jellemző hardvert kezeli. Sok panelben nincs ilyen, és sok tulajdonosnak nincs is rá szüksége. Számukra a Generic profil a teljes funkciókészletet biztosítja.
+- irányítópult a panel kijelzőjén
+- a fényerő szabályozása és a kijelző kikapcsolása
+- hang
+- navigáció
+- szabványos Android-érzékelők, például fény- és közelségérzékelő
+
+Egyes modelleknek saját profiljuk van. Ez a speciális hardverelemeket is kezeli, például a LED-eket, a gombokat, a reléket, a kamerát, a mikrofonokat és a környezeti érzékelőket.
+
+Ha profilt szeretne kérni, küldjön [tulajdonosi hardverbeszámolót](https://github.com/panel-assistant/ha-integration/issues/new?template=owner_hardware_report.md). Írja meg, milyen modellről van szó, és mit tapasztalt, akár működött a panel, akár nem. [Saját profilt is írhat](/hu/reference/profiles/).
+
+<a id="what-a-panel-needs"></a>
 
 ## A panel követelményei
 
-- **Android 8.0 vagy újabb rendszer ARM-on.** A kiadott verziók az `arm64-v8a` és az `armeabi-v7a` architektúrát támogatják.
-- **Fejlesztői beállítások.** A telepítő az Android hibakeresési felületét használja, amely szinte minden panelen bekapcsolható. Azok a panelek, amelyek gyári rendszere ezt letiltja, fent a **A tulajdonos által előkészített Android szükséges** szakaszban külön szerepelnek, összefoglalójuk pedig az [Ismert, zárolt vagy gyári rendszerrel nem támogatott panelek](/hu/hardware/#known-locked--unsupported-stock-panels) alatt található.
-- **Bármilyen rendszer-WebView.** A gyártók gyakran elavult böngészőmotort mellékelnek. A panelalkalmazás ellenőrzi a verziót. [A panel előkészítése](/hu/install/prepare-a-panel/) leírja a frissítés menetét.
-- **Root hozzáférés néhány kiegészítő funkcióhoz.** Bizonyos modelleken egyes funkciókhoz root hozzáférés kell. A hardveroldalon megtalálja ezeket és a hozzáférés megszerzésének lépéseit.
-
-## Még nincs a listán?
-
-A hardvertámogatást adatok írják le, ezért egy új panel felvételéhez profilt kell írni, és nincs szükség az alkalmazás új verziójára. Úgy kaphat a modellje a leggyorsabban saját profilt, ha a [hibajegyek között](https://github.com/panel-assistant/android/issues) megírja, milyen modellről van szó és mit tapasztalt. A [profilok dokumentációja](/hu/reference/profiles/) leírja a profil tartalmát, ha sajátot szeretne írni. Minden beszámoló segít bővíteni a listát, akkor is, ha a modell nem működött.
+- **Android 8.0 vagy újabb rendszer ARM-processzoron.** A kiadott verziók az `arm64-v8a` és az `armeabi-v7a` architektúrát támogatják. A telepítő ellenőrzi az Android verzióját és a processzor architektúráját, és semmit sem telepít, ha a panel nem felel meg a követelményeknek.
+- **Fejlesztői beállítások.** A telepítőnek hibakeresési hozzáférésre van szüksége, amely szinte minden panelen [bekapcsolható](/hu/install/prepare-a-panel/). Egyes gyári firmware-ek ezt letiltják. Ezek a panelek fent az **A tulajdonos által előkészített Android szükséges** című szakaszban és az [Ismert, zárolt vagy gyári rendszerrel nem támogatott panelek](/hu/hardware/#known-locked--unsupported-stock-panels) között szerepelnek.
+- **Bármilyen rendszer-WebView.** Ez az Android böngészőmotorja, amelyből a gyártók gyakran régi verziót mellékelnek. A panelalkalmazás ellenőrzi a verziót. [A panel előkészítése](/hu/install/prepare-a-panel/) leírja a frissítés menetét.
+- **Root-hozzáférés csak néhány kiegészítő funkcióhoz.** Bizonyos modelleken egyes funkciókhoz [root-hozzáférés](/hu/hardware/guides/root-access/) kell. Ha ismerjük a hozzáférés megszerzésének lépéseit, a modell hardveroldalán megtalálja őket.

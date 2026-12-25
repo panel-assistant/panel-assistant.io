@@ -1,29 +1,50 @@
 ---
 title: Het paneel voorbereiden
-description: Wat een paneel nodig heeft voordat Panel Assistant erop kan installeren, en de WebView-update die bepaalt of het eerste dashboard er goed uitziet.
-sourceCommit: 909b9380c8cfacc743c099e74e56e8ef2524d3b8
+description: Schakel foutopsporing in voordat je een paneel toevoegt en controleer of de WebView je dashboard kan weergeven.
+sourceCommit: ddc350b75d2afec0254271654c0983d1ed5056ff
 ---
 
-Eén ding moet kloppen voordat je een paneel toevoegt, en een tweede bepaalt of het eerste dashboard er goed uitziet. De route hangt af van je model en firmware.
+Bekijk eerst de [hardwarepagina](/nl/hardware/) van je paneel. De stappen hangen af van je model en firmware.
+
+<a id="1-developer-options-and-debugging-are-on"></a>
 
 ## 1. Ontwikkelaarsopties en foutopsporing staan aan
 
-Het installatieprogramma praat met het paneel via de foutopsporingsinterface van Android, die fabrikanten kunnen uitschakelen of beperken. Je schakelt dit op het paneel zelf in, in de eigen Instellingen; op je computer hoeft niets te worden geïnstalleerd. Open op de meeste panelen **Instellingen**, dan **Over**, en tik zeven keer op **Buildnummer** totdat het paneel zegt dat je ontwikkelaar bent; **Ontwikkelaarsopties** verschijnt dan in Instellingen. Sommige fabrikanten verbergen dit of geven het een andere naam. De [hardwarepagina’s](/nl/hardware/) beschrijven de bekende stappen en geven aan welke procedures niet zijn geverifieerd. Schakel in de ontwikkelaarsopties **USB-foutopsporing** in voor de [USB-route](/nl/install/install-over-usb/), of **netwerk-ADB op TCP-poort 5555** voor de netwerkroute. Niet elk paneel heeft een schakelaar voor netwerk-ADB; de hardwarepagina van je model vermeldt of die er is. Als die ontbreekt, gebruik dan de USB-route zodra USB-foutopsporing beschikbaar is. Is ook USB-toegang niet geverifieerd, vraag dan de leverancier om instructies voor je model en firmware voordat je een installatieprogramma kiest. Roottoegang staat hier los van en Panel Assistant heeft die niet nodig om te installeren. De gekoppelde functie Draadloze foutopsporing van Android is een andere verbindingsmethode en wordt niet ondersteund door dit installatieprogramma.
+1. Open op de meeste panelen **Instellingen** en dan **Over**. Tik zeven keer op **Buildnummer** totdat het paneel zegt dat je ontwikkelaar bent.
+2. Open in Instellingen de **Ontwikkelaarsopties**.
+3. Schakel **USB-foutopsporing** in om met een kabel te installeren (de [USB-route](/nl/install/install-over-usb/)). Schakel **netwerk-ADB op TCP-poort 5555** in om via je netwerk te installeren.
+4. Als je op het scherm van het paneel zelf wordt gevraagd de verbinding te autoriseren, vink dan **Altijd toestaan vanaf deze computer** aan en tik daarna op **Toestaan**. Zo kan Home Assistant de app op het paneel installeren en bijwerken.
 
-Als het paneel vraagt de verbinding te autoriseren, moet iemand die melding op het scherm van het paneel zelf goedkeuren; dat kan niet op afstand. Vink **Altijd toestaan vanaf deze computer** aan en tik daarna op **Toestaan**. Zo kan Home Assistant de app op het paneel installeren en bijwerken.
+Sommige fabrikanten verbergen deze instellingen of geven ze een andere naam. Bij sommige firmwareversies van de Sonoff NSPanel Pro heb je eerst [de eWeLink-app op je telefoon of een computer met adb](/nl/hardware/panels/sonoff/#gaining-adb-and-root-access) nodig.
 
-Het paneel onthoudt de toestemming totdat je die intrekt, ook als je de app verwijdert. Nieuwere Android-versies kunnen de toestemming ook verwijderen als die zeven dagen niet is gebruikt. Op de meeste panelen trek je de toestemming in door **Ontwikkelaarsopties** te openen en **Autorisaties voor USB-foutopsporing intrekken** te kiezen. Hiermee trek je de toestemming in voor alle computers die het paneel heeft toegelaten. Als Home Assistant opnieuw toestemming nodig heeft, vraagt het je daarom.
+Op de hardwarepagina van je model staat of het paneel een schakelaar voor netwerk-ADB heeft. Als netwerktoegang niet beschikbaar is, gebruik dan de USB-route. Staat er op de pagina dat ook USB-toegang niet is geverifieerd, vraag dan de leverancier om instructies voordat je installeert.
 
-Het paneel heeft geen vast adres nodig: Panel Assistant volgt een paneel waarvan het adres verandert.
+Op een Sonoff NSPanel Pro 120P kan installatie via USB de apps en instellingen van het paneel wissen. [Probeer daarom eerst de netwerkroute](/nl/hardware/panels/sonoff/#gaining-adb-and-root-access).
+
+De functie Draadloze foutopsporing van Android werkt via koppeling. Dit is een andere verbindingsmethode die dit installatieprogramma niet ondersteunt.
+
+Je hebt geen roottoegang of vast adres nodig om te installeren. Panel Assistant volgt een paneel waarvan het adres verandert.
+
+<a id="withdraw-the-approval"></a>
+
+### De toestemming intrekken
+
+Het paneel onthoudt de toestemming, ook als je de app verwijdert. Nieuwere Android-versies kunnen de toestemming intrekken als die zeven dagen niet is gebruikt. Als Home Assistant opnieuw toestemming nodig heeft, vraagt het je daar weer om.
+
+Op de meeste panelen trek je de toestemming in door **Ontwikkelaarsopties** te openen en **Autorisaties voor USB-foutopsporing intrekken** te kiezen. Hiermee trek je de toestemming in voor alle computers.
+
+<a id="2-the-system-webview-is-current"></a>
 
 ## 2. De systeem-WebView is actueel
 
-Het dashboard wordt getekend door de systeem-WebView van het paneel, ook wel de browser-engine genoemd. Een oude WebView kan een leeg of gedeeltelijk getekend dashboard opleveren.
+De systeem-WebView geeft je dashboard weer. Met een oude WebView kan het dashboard leeg blijven of slechts gedeeltelijk worden weergegeven. De installatiewizard waarschuwt je als de WebView te oud is.
 
-Zowel het netwerk- als het USB-installatieprogramma kunnen een geverifieerde, compatibele update van de browser-engine aanvragen op ondersteunde panelen. Als die update niet kan worden afgerond, blijven instellen en koppelen beschikbaar. Een onafgeronde poging kun je voortzetten via de update-reparatie van het paneel in Home Assistant: kies **Opnieuw proberen**. Er wordt gecontroleerd welk werk al is gedaan voordat een nieuwe poging wordt aangevraagd; mislukte updates worden niet volgens een schema opnieuw geprobeerd.
+Zowel het netwerk- als het USB-installatieprogramma kunnen op ondersteunde panelen een geverifieerde, compatibele update aanvragen. Als de update niet wordt voltooid, kun je het instellen nog steeds afronden, maar het dashboard wordt mogelijk niet weergegeven. Om het opnieuw te proberen, open je in Home Assistant onder **Instellingen**, **Systeem**, **Reparaties** de reparatie voor de update van het paneel en kies je **Opnieuw proberen**.
 
-De installatiewizard waarschuwt wanneer de ingebouwde browser-engine te oud is. Je kunt het instellen en koppelen afronden, maar het dashboard wordt mogelijk nog steeds niet weergegeven. Als het paneel de update niet kan installeren, volg dan [De systeem-WebView bijwerken](/nl/hardware/guides/update-the-webview/).
+Als de update niet kan worden geïnstalleerd, volg dan [De systeem-WebView bijwerken](/nl/hardware/guides/update-the-webview/).
 
-## Voordat je iets onomkeerbaars verandert
+<a id="before-you-root-or-reflash-a-panel"></a>
 
-Panel Assistant zelf flasht of root niets. Sommige panelen kun je met de hand rooten of opnieuw flashen, en een deel daarvan is terug te draaien en een deel niet. Als je die weg inslaat, lees dan eerst [firmwareback-up en -herstel](/nl/hardware/guides/firmware-backup-and-restore/), en kijk bij [Updates en herstel](/nl/manage/updates-and-recovery/) waarvan je een back-up kunt maken en waarvan niet.
+## Voordat je een paneel root of opnieuw flasht
+
+Panel Assistant root geen panelen en flasht ze ook niet opnieuw. Als je dit zelf doet, kun je sommige wijzigingen niet ongedaan maken. Lees eerst [Firmwareback-up en -herstel](/nl/hardware/guides/firmware-backup-and-restore/) en [waarvan je een back-up kunt maken](/nl/manage/updates-and-recovery/).

@@ -1,29 +1,50 @@
 ---
-sourceCommit: 909b9380c8cfacc743c099e74e56e8ef2524d3b8
+sourceCommit: ddc350b75d2afec0254271654c0983d1ed5056ff
 title: 准备面板
-description: Panel Assistant 安装前面板需要具备的条件，以及决定首个仪表盘是否正常显示的 WebView 更新。
+description: 添加面板前，请开启调试，并检查面板的 WebView 能否显示您的仪表盘。
 ---
 
-添加面板前必须满足一个条件，另一个条件则决定首个仪表盘能否正常显示。具体途径取决于您的型号和固件。
+请先查看面板的[硬件页面](/zh-hans/hardware/)。具体步骤取决于型号和固件。
+
+<a id="1-developer-options-and-debugging-are-on"></a>
 
 ## 1. 开启开发者选项和调试
 
-安装程序通过 Android 的调试接口与面板通信。厂商可能禁用或限制此接口。 请在面板自身的 **设置** 中开启调试；电脑上无需安装任何东西。在大多数面板上，打开 **设置**，进入 **关于**，连续点按 **版本号** 七次，直到面板提示您已成为开发者；此后 **开发者选项** 会出现在设置中。有些厂商会隐藏或重命名这些选项，[硬件页面](/zh-hans/hardware/)提供了已知步骤，并标明尚未验证的操作。在开发者选项中，为 [USB 方式](/zh-hans/install/install-over-usb/)开启 **USB 调试**，或为网络方式开启 **TCP 端口 5555 上的网络 ADB**。并非每款面板都有网络 ADB 开关；您型号的硬件页面会说明是否具备。如果没有，请在 USB 调试可用后使用 USB 方式。如果 USB 访问也尚未验证，请在选择任一安装程序之前，向供应商询问适用于您型号和固件的说明。root 权限是另一回事，Panel Assistant 安装时并不需要它。Android 通过配对使用的“无线调试”是另一种连接方式，此安装程序不支持。
+1. 在大多数面板上，打开 **设置**，进入 **关于**。连续点按 **版本号** 七次，直到面板提示您已成为开发者。
+2. 在设置中打开 **开发者选项**。
+3. 如果使用数据线安装（[USB 方式](/zh-hans/install/install-over-usb/)），请开启 **USB 调试**。如果通过网络安装，请开启 **TCP 端口 5555 上的网络 ADB**。
+4. 如果面板自身的屏幕提示您授权连接，请勾选 **一律允许使用这台计算机进行调试**，然后点按 **允许**。这样，Home Assistant 就可以安装和更新面板应用。
 
-如果面板要求授权连接，必须有人在面板自己的屏幕上接受该提示；无法远程接受。勾选 **一律允许使用这台计算机进行调试**，然后点按 **允许**。这样，Home Assistant 就可以安装和更新面板应用。
+有些厂商会隐藏或重命名这些设置。部分版本的 Sonoff NSPanel Pro 固件需要先使用 [eWeLink 手机应用或装有 adb 的电脑](/zh-hans/hardware/panels/sonoff/#gaining-adb-and-root-access)。
 
-即使您移除了应用，面板也会保留授权，直到您主动撤销。如果连续七天未使用该授权，较新版本的 Android 也可能将其取消。在大多数面板上，要撤销授权，请打开 **开发者选项**，选择 **撤销 USB 调试授权**。此操作会撤销面板授予所有电脑的 USB 调试权限。如果 Home Assistant 再次需要授权，会向您提出请求。
+您所用型号的硬件页面会说明是否有网络 ADB 开关。如果无法通过网络访问，请使用 USB 方式。如果页面说明 USB 访问也尚未验证，请在安装前向供应商询问操作方法。
 
-面板无需固定地址：Panel Assistant 会跟随地址变化的面板。
+在 Sonoff NSPanel Pro 120P 上，使用 USB 可能会清除面板上的应用和设置，因此请[先尝试网络方式](/zh-hans/hardware/panels/sonoff/#gaining-adb-and-root-access)。
 
-## 2. 系统 WebView 已更新
+Android 通过配对使用的“无线调试”是另一种连接方式，此安装程序不支持。
 
-仪表盘由面板的系统 WebView（也称浏览器引擎）绘制。旧版 WebView 可能导致仪表盘空白或显示不完整。
+安装无需 root 权限，也无需固定地址。即使面板地址发生变化，Panel Assistant 也能找到它。
 
-网络和 USB 安装程序均可在受支持的面板上请求安装经过验证且兼容的浏览器引擎更新。即使更新未能完成，仍可进行设置和配对。未完成的尝试可以从 Home Assistant 中的面板更新修复项继续：选择 **重试**。它会先检查已有进度，再请求再次尝试；更新失败后不会定时自动重试。
+<a id="withdraw-the-approval"></a>
 
-如果内置浏览器引擎过旧，设置向导会显示警告。您可以完成设置和配对，但仪表盘仍可能无法显示。如果面板无法安装更新，请按照[更新系统 WebView](/zh-hans/hardware/guides/update-the-webview/)中的说明操作。
+### 撤销授权
 
-## 在进行不可逆更改之前
+即使您移除了应用，面板也会保留授权。如果连续七天未使用该授权，较新版本的 Android 可能会将其取消。如果 Home Assistant 再次需要授权，会向您提出请求。
 
-Panel Assistant 本身不会刷写固件或获取 root 权限。某些面板可以手动获取 root 权限或刷写固件，其中有些操作可以恢复，有些则不能。如果您准备这样做，请先阅读[固件备份与恢复](/zh-hans/hardware/guides/firmware-backup-and-restore/)；有关可以备份和无法备份的内容，请参阅[更新与恢复](/zh-hans/manage/updates-and-recovery/)。
+在大多数面板上，要撤销授权，请打开 **开发者选项**，选择 **撤销 USB 调试授权**。此操作会撤销对所有电脑的授权。
+
+<a id="2-the-system-webview-is-current"></a>
+
+## 2. 系统 WebView 已是最新版本
+
+系统 WebView 负责绘制仪表盘。旧版 WebView 可能导致仪表盘空白或显示不完整。如果版本过旧，设置向导会显示警告。
+
+在受支持的面板上，网络和 USB 安装程序均可请求安装经验证兼容的更新。如果更新未能完成，您仍可完成设置，但仪表盘可能无法显示。要重试，请在 Home Assistant 中依次进入 **设置**、**系统**、**修复**，打开面板更新的修复项，选择 **重试**。
+
+如果无法安装更新，请按照[更新系统 WebView](/zh-hans/hardware/guides/update-the-webview/)中的说明操作。
+
+<a id="before-you-root-or-reflash-a-panel"></a>
+
+## 在获取面板 root 权限或重新刷写固件之前
+
+Panel Assistant 不会获取面板的 root 权限或重新刷写固件。如果您手动执行这些操作，某些更改将无法撤销。请先阅读[固件备份与恢复](/zh-hans/hardware/guides/firmware-backup-and-restore/)和[可以备份哪些内容](/zh-hans/manage/updates-and-recovery/)。

@@ -1,40 +1,44 @@
 ---
-title: Een paneel kiezen
-description: Bekijk de hardwarevereisten en vergelijk door het project geteste modellen met ervaringen van afzonderlijke eigenaren.
-sourceCommit: 8eeaa5fae655155d6bdca33322869afe356ca542
+title: Wordt mijn paneel ondersteund?
+description: Bekijk de hardwarevereisten en vergelijk de ondersteuning voor panelen, van door het project geteste modellen tot ervaringen van afzonderlijke eigenaren.
+sourceCommit: ddc350b75d2afec0254271654c0983d1ed5056ff
 ---
 
 import SupportedPanels from '../../../../components/SupportedPanels.astro';
 
-**Panel Assistant draait op ARM Android-wandpanelen met Android 8.0 of nieuwer en toegang tot foutopsporing.** Je hoeft je model niet eerst op een lijst te vinden: installeer het, en het Home Assistant-dashboard, de schermhelderheid en het uitschakelen van het scherm, audio en de standaardsensoren van het paneel verschijnen meteen in Home Assistant.
+**Panel Assistant draait op Android-wandpanelen met een ARM-processor, Android 8.0 of nieuwer en toegang tot foutopsporing.** Je model hoeft niet op de lijst te staan. Bekijk [wat een paneel nodig heeft](#what-a-panel-needs) en [installeer daarna Panel Assistant](/nl/install/installing-ha-paneld/).
 
-De modellen hieronder hebben elk een eigen [hardwarepagina](/nl/hardware/) met de feiten die je vóór aankoop moet controleren. Als er een model- of familieprofiel beschikbaar is, bereikt dat wat speciaal is aan dat paneel, zoals de leds, knoppen, relais, camera, microfoons en klimaatsensoren.
+Lees vóór aankoop [Welk paneel kun je het beste kopen?](/nl/install/find-a-good-panel/).
 
-## Ik heb nog geen paneel, help me er een te kiezen
-
-Begin bij [Een goed paneel vinden](/nl/install/find-a-good-panel/). Daar lees je waarom een paneel van een weinig bekende fabrikant vaak een betere koop is dan een slim scherm van een groot merk, welke verhalen die je misschien hebt gelezen kloppen en wat je moet controleren voordat je betaalt.
+<a id="panel-support-and-owner-reports"></a>
 
 ## Paneelondersteuning en ervaringen van eigenaren
 
 <SupportedPanels />
 
-Elke balk laat zien hoeveel vertrouwen we in een paneel hebben, en vult zich en wordt groener naarmate dat groeit. Een paneel dat we op een eigen exemplaar hebben onderzocht, biedt de meeste zekerheid, en nog meer als de firmware van de fabrikant het openlaat voor Panel Assistant. Voor andere panelen komt het vertrouwen uit onderzoek van de firmware van de fabrikant, de documentatie van de fabrikant, een gedeeld platform met een paneel dat we hebben onderzocht en eigenaren die er Panel Assistant op draaien. Een oudere Android-versie die we niet hebben onderzocht, telt juist tegen. Beweeg over een paneel of open het om te zien welke van deze vormen van bewijs er zijn.
+Hoe voller en groener de balk, hoe meer vertrouwen we in dat paneel hebben. Panelen die we zelf hebben onderzocht, scoren het hoogst. Beweeg de muis over een paneel of open het om te zien waarop we dat vertrouwen baseren.
 
-Verschillende van deze panelen zijn dezelfde hardware die onder andere merknamen wordt verkocht. Elke merknaam staat vermeld en leidt naar de ene pagina voor die hardware.
+<a id="every-other-android-panel"></a>
 
 ## Elk ander Android-paneel
 
-**Een paneel dat hier niet wordt genoemd, is nog steeds een ondersteund paneel.** Panel Assistant hoeft je hardware niet te herkennen om erop te draaien. Elk paneel dat aan de vereisten hieronder voldoet, start met het generieke profiel. Dat geeft je het dashboard op het scherm, helderheid en het uitschakelen van het scherm, audio, navigatie en de standaard Android-sensoren zoals licht en nabijheid, allemaal als entiteiten op het eigen apparaat van het paneel in Home Assistant.
+**Ook een paneel dat hier niet wordt genoemd, wordt ondersteund** als het aan de onderstaande vereisten voldoet. Het start met het profiel Generic. Daarmee krijg je:
 
-Wat het eigen profiel van een model toevoegt, is de hardware die specifiek is voor dat model. Veel panelen hebben daar niets van, en veel eigenaren hebben het nooit nodig. Voor hen is het generieke profiel de volledige set functies, geen mindere.
+- het dashboard op het scherm van het paneel
+- de mogelijkheid om de helderheid te regelen en het scherm uit te schakelen
+- audio
+- navigatie
+- standaard Android-sensoren, zoals licht- en nabijheidssensoren
+
+Sommige modellen hebben een eigen profiel. Dat voegt ondersteuning toe voor specifieke hardware, zoals leds, knoppen, relais, een camera, microfoons en klimaatsensoren.
+
+Dien als eigenaar een [hardwarerapport](https://github.com/panel-assistant/ha-integration/issues/new?template=owner_hardware_report.md) in om een profiel aan te vragen. Vermeld welk model je hebt en wat er gebeurde, of het nu werkte of niet. Je kunt ook [zelf een profiel schrijven](/nl/reference/profiles/).
+
+<a id="what-a-panel-needs"></a>
 
 ## Wat een paneel nodig heeft
 
-- **Android 8.0 of nieuwer op ARM.** Uitgebrachte builds ondersteunen `arm64-v8a` en `armeabi-v7a`.
-- **Ontwikkelaarsopties.** Het installatieprogramma gebruikt de foutopsporingsinterface van Android, die je op bijna elk paneel kunt inschakelen. Panelen waarvan de fabrieksfirmware dit blokkeert, staan hierboven apart onder **De eigenaar moet Android zelf voorbereiden** en worden samengevat onder [Bekende vergrendelde / met fabrieksfirmware niet ondersteunde panelen](/nl/hardware/#known-locked--unsupported-stock-panels).
-- **Elke systeem-WebView.** Fabrikanten leveren vaak een verouderde browser-engine. De paneel-app controleert die, en [Het paneel voorbereiden](/nl/install/prepare-a-panel/) laat zien hoe je die op je paneel bijwerkt.
-- **Root, alleen voor een paar extra’s.** Sommige functies op sommige modellen hebben root nodig. Op elke hardwarepagina staat welke, en hoe je root krijgt.
-
-## Staat je paneel er niet bij?
-
-Hardwareondersteuning is data, geen code, dus een paneel toevoegen betekent een profiel schrijven in plaats van een nieuwe versie van de app. De snelste manier om je model een eigen profiel te geven, is ons erover te vertellen: vermeld in de [issues](https://github.com/panel-assistant/android/issues) welk model het is en wat er gebeurde. De [profieldocumentatie](/nl/reference/profiles/) beschrijft wat een profiel bevat, als je er zelf een wilt schrijven. Elke melding, of het nu werkt of niet, brengt meer panelen op deze pagina.
+- **Android 8.0 of nieuwer op een ARM-processor.** Uitgebrachte builds ondersteunen `arm64-v8a` en `armeabi-v7a`. Het installatieprogramma controleert beide vereisten en installeert niets als het paneel er niet aan voldoet.
+- **Ontwikkelaarsopties.** Het installatieprogramma heeft toegang tot foutopsporing nodig. Die kun je op bijna elk paneel [inschakelen](/nl/install/prepare-a-panel/). Bij sommige panelen blokkeert de fabrieksfirmware die toegang. Die panelen staan hierboven onder **De eigenaar moet Android zelf voorbereiden** en onder [Bekende panelen die met de fabrieksfirmware vergrendeld zijn of niet worden ondersteund](/nl/hardware/#known-locked--unsupported-stock-panels).
+- **Elke systeem-WebView.** Dit is de browser-engine van Android. Fabrikanten leveren vaak een oude versie mee. De paneel-app controleert die en [Het paneel voorbereiden](/nl/install/prepare-a-panel/) laat zien hoe je die bijwerkt.
+- **Root, alleen voor een paar extra’s.** Sommige functies op sommige modellen hebben [roottoegang](/nl/hardware/guides/root-access/) nodig. Als we de stappen kennen, vind je ze op de hardwarepagina van je model.

@@ -1,30 +1,50 @@
 ---
 title: Preparar o painel
-description: O que o painel precisa para poder instalar o Panel Assistant e a atualização do WebView que determina se o primeiro painel de controlo é apresentado corretamente.
+description: Ative a depuração antes de adicionar um painel e verifique se o WebView consegue apresentar o painel de controlo.
+sourceCommit: ddc350b75d2afec0254271654c0983d1ed5056ff
 ---
 
-Há um requisito a cumprir antes de acrescentar o painel e outro que determina se o primeiro painel de controlo é apresentado corretamente. O procedimento depende do modelo e do firmware.
+Consulte primeiro a [página de hardware](/pt-pt/hardware/) do seu painel. O procedimento depende do modelo e do firmware.
 
 <a id="1-developer-options-and-debugging-are-on"></a>
 
-## 1. Ativar as opções de programador e a depuração
+## 1. As opções de programador e a depuração estão ativadas
 
-O instalador comunica com o painel pela interface de depuração do Android, que o fabricante pode desativar ou limitar. Ative-a nas Definições do próprio painel. Não precisa de instalar nada no computador. Na maioria dos painéis, abra **Definições** (Settings) → **Acerca do dispositivo** (About) e toque sete vezes em **Número da compilação** (Build number), até o painel indicar que passou a ser programador. Aparecem então as **Opções de programador** (Developer options) nas Definições. Alguns fabricantes escondem esta opção ou dão-lhe outro nome. As [páginas de hardware](/pt-pt/hardware/) indicam os passos conhecidos e assinalam os procedimentos ainda por verificar. Nas opções de programador, ative a **Depuração USB** (USB debugging) para [instalar por USB](/pt-pt/install/install-over-usb/) ou o **ADB pela rede na porta TCP 5555** para instalar pela rede. Nem todos os painéis têm uma opção para ativar o ADB pela rede. Consulte a página de hardware do seu modelo e, se a opção não existir, use USB assim que a depuração USB estiver disponível. Se ainda não houver confirmação do acesso por USB, peça instruções ao fornecedor para o seu modelo e firmware antes de escolher um dos instaladores. O acesso root é independente da depuração e não é necessário para instalar o Panel Assistant. A função de depuração sem fios do Android com emparelhamento (Wireless debugging) usa outro método de ligação e não é suportada por este instalador.
+1. Na maioria dos painéis, abra **Definições** e depois **Acerca do dispositivo**. Toque sete vezes em **Número da compilação** até o painel indicar que passou a ser programador.
+2. Nas Definições, abra **Opções de programador**.
+3. Para instalar com um cabo (a [instalação por USB](/pt-pt/install/install-over-usb/)), ative a **Depuração USB**. Para instalar pela rede, ative o **ADB pela rede na porta TCP 5555**.
+4. Se surgir um pedido de autorização da ligação no ecrã do próprio painel, marque a opção **Permitir sempre a partir deste computador** e toque em **Permitir**. Assim, o Home Assistant pode instalar e atualizar a aplicação do painel.
 
-Se o painel pedir autorização para a ligação, alguém tem de aceitar o pedido no ecrã do painel. Não é possível aceitá-lo à distância. Marque a opção **Permitir sempre a partir deste computador** e toque em **Permitir**. Assim, o Home Assistant pode instalar e atualizar a aplicação do painel.
+Alguns fabricantes ocultam estas definições ou dão-lhes outros nomes. Em algumas versões do firmware do Sonoff NSPanel Pro, é preciso usar primeiro [a aplicação eWeLink para telemóvel ou um computador com adb](/pt-pt/hardware/panels/sonoff/#gaining-adb-and-root-access).
 
-O painel mantém a autorização até que a revogue, mesmo que remova a aplicação. As versões mais recentes do Android também podem eliminar a autorização após sete dias sem utilização. Para a revogar na maioria dos painéis, abra **Opções de programador** e selecione **Revogar autorizações de depuração USB**. Esta ação revoga a autorização de todos os computadores que o painel autorizou. Se o Home Assistant voltar a precisar da autorização, irá pedi-la.
+A página de hardware do seu modelo indica se existe uma opção para ativar o ADB pela rede. Se o acesso pela rede não estiver disponível, use a instalação por USB. Se a página indicar que o acesso por USB também está por verificar, peça instruções ao fornecedor antes de instalar.
 
-O painel não precisa de um endereço fixo. O Panel Assistant acompanha as alterações de endereço do painel.
+No Sonoff NSPanel Pro 120P, a instalação por USB pode apagar as aplicações e as definições do painel, por isso [tente primeiro pela rede](/pt-pt/hardware/panels/sonoff/#gaining-adb-and-root-access).
 
-## 2. Atualizar o WebView do sistema
+A depuração sem fios do Android com emparelhamento usa outro método de ligação e não é suportada por este instalador.
 
-O WebView do sistema, também chamado motor do navegador, apresenta o painel de controlo. Com um WebView antigo, o painel de controlo pode ficar em branco ou aparecer incompleto.
+Não precisa de acesso root para instalar, nem de um endereço fixo. O Panel Assistant acompanha as alterações de endereço do painel.
 
-Nos painéis suportados, tanto o instalador pela rede como o instalador por USB podem pedir uma atualização verificada e compatível do motor do navegador. Se a atualização não terminar, continua a poder configurar e emparelhar o painel. Para retomar uma tentativa que ficou por concluir, abra no Home Assistant a Reparação relativa à atualização do painel e selecione **Tentar novamente** (Try again). O sistema verifica o que já foi feito antes de pedir uma nova tentativa. As atualizações que falham não são repetidas de forma programada.
+<a id="withdraw-the-approval"></a>
 
-O assistente de configuração avisa quando o motor do navegador integrado é demasiado antigo. Pode concluir a configuração e o emparelhamento, mas pode continuar sem conseguir ver o painel de controlo. Se o painel não conseguir instalar a atualização, siga o guia [Atualizar o WebView do sistema](/pt-pt/hardware/guides/update-the-webview/).
+### Revogar a autorização
 
-## Antes de fazer alterações irreversíveis
+O painel mantém a autorização mesmo que remova a aplicação. As versões mais recentes do Android podem eliminar a autorização após sete dias sem utilização. Se o Home Assistant voltar a precisar da autorização, irá pedi-la.
 
-O Panel Assistant não regrava firmware nem obtém acesso root. É possível obter root ou regravar manualmente o firmware de alguns painéis, mas nem todas essas alterações podem ser revertidas. Se seguir por esse caminho, leia primeiro [Cópia de segurança e restauro do firmware](/pt-pt/hardware/guides/firmware-backup-and-restore/) e consulte [Atualizações e recuperação](/pt-pt/manage/updates-and-recovery/) para saber de que dados pode fazer cópias de segurança.
+Para a revogar na maioria dos painéis, abra **Opções de programador** e selecione **Revogar autorizações de depuração USB**. Esta ação revoga a autorização de todos os computadores.
+
+<a id="2-the-system-webview-is-current"></a>
+
+## 2. O WebView do sistema está atualizado
+
+O WebView do sistema apresenta o painel de controlo. Com um WebView antigo, o painel de controlo pode ficar em branco ou aparecer incompleto. O assistente de configuração avisa se o WebView for demasiado antigo.
+
+Nos painéis suportados, tanto o instalador pela rede como o instalador por USB podem pedir uma atualização verificada e compatível. Se a atualização não terminar, pode concluir a configuração, mas o painel de controlo pode não aparecer. Para tentar novamente, no Home Assistant, aceda a **Definições**, **Sistema**, **Reparações**, abra a reparação relativa à atualização do painel e selecione **Tentar novamente**.
+
+Se não for possível instalar a atualização, siga o guia [Atualizar o WebView do sistema](/pt-pt/hardware/guides/update-the-webview/).
+
+<a id="before-you-root-or-reflash-a-panel"></a>
+
+## Antes de obter acesso root ou regravar o firmware de um painel
+
+O Panel Assistant não obtém acesso root nem regrava o firmware dos painéis. Se o fizer manualmente, algumas alterações não podem ser revertidas. Leia primeiro [Cópia de segurança e restauro do firmware](/pt-pt/hardware/guides/firmware-backup-and-restore/) e consulte [o que pode incluir numa cópia de segurança](/pt-pt/manage/updates-and-recovery/).

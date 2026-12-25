@@ -1,30 +1,50 @@
 ---
 title: A panel előkészítése
-description: Mire van szükség a Panel Assistant telepítéséhez, és melyik WebView-frissítésen múlik az első irányítópult helyes megjelenítése.
+description: A panel hozzáadása előtt kapcsolja be a hibakeresést, és ellenőrizze, hogy a WebView meg tudja-e jeleníteni az irányítópultot.
+sourceCommit: ddc350b75d2afec0254271654c0983d1ed5056ff
 ---
 
-A panel hozzáadásának van egy előfeltétele, és egy másik feltételen múlik az első irányítópult helyes megjelenítése. A lépések a modelltől és a firmware-től függenek.
+Először nézze meg a panel [hardveroldalát](/hu/hardware/). A lépések a modelltől és a firmware-től függenek.
 
 <a id="1-developer-options-and-debugging-are-on"></a>
 
 ## 1. A fejlesztői beállítások és a hibakeresés bekapcsolása
 
-A telepítő az Android hibakeresési felületén kommunikál a panellel. A gyártó ezt letilthatja vagy korlátozhatja. A panel saját beállításaiban kapcsolhatja be, a számítógépre nem kell semmit telepítenie. A legtöbb panelen nyissa meg a **Beállítások** (**Settings**), majd a **Névjegy** (**About**) menüt. Koppintson hétszer a **Buildszám** (**Build number**) elemre, amíg a panel nem jelzi, hogy Ön fejlesztő. Ekkor a **Fejlesztői beállítások** (**Developer options**) megjelennek a Beállításokban. Egyes gyártók elrejtik vagy átnevezik ezt. A [hardveroldalakon](/hu/hardware/) megtalálja az ismert lépéseket és az ellenőrizetlen eljárások jelölését. A fejlesztői beállításokban kapcsolja be az **USB-hibakeresést** (**USB debugging**) az [USB-s telepítéshez](/hu/install/install-over-usb/), illetve a **hálózati ADB-t az 5555-ös TCP-porton** a hálózati telepítéshez. A modell hardveroldalán ellenőrizheti, van-e külön kapcsoló a hálózati ADB-hez. Ha nincs, válassza az USB-s utat, amikor elérhető az USB-hibakeresés. Ha az USB-hozzáférés sem ellenőrzött, a telepítési mód kiválasztása előtt kérjen útmutatót az eladótól az adott modellhez és firmware-hez. A root hozzáférés ettől független, és a Panel Assistant telepítéséhez nincs rá szükség. Az Android párosítást igénylő **Vezeték nélküli hibakeresés** (**Wireless debugging**) funkciója külön csatlakozási mód, amelyet ez a telepítő nem támogat.
+1. A legtöbb panelen nyissa meg a **Beállítások**, majd a **Névjegy** menüt. Koppintson hétszer a **Buildszám** elemre, amíg a panel nem jelzi, hogy Ön fejlesztő.
+2. A Beállításokban nyissa meg a **Fejlesztői beállítások** menüt.
+3. Ha kábellel telepít (az [USB-s telepítést](/hu/install/install-over-usb/) választja), kapcsolja be az **USB-hibakeresést**. Ha hálózaton keresztül telepít, kapcsolja be a **hálózati ADB-t az 5555-ös TCP-porton**.
+4. Ha a panel a saját kijelzőjén engedélyt kér a kapcsolathoz, jelölje be a **Mindig engedélyezze erről a számítógépről** jelölőnégyzetet, majd koppintson az **Engedélyezés** gombra. Így a Home Assistant telepítheti és frissítheti a panel alkalmazását.
 
-Ha a panel engedélyt kér a kapcsolathoz, azt a panel saját kijelzőjén kell jóváhagyni. Távolról nem engedélyezhető. Jelölje be a **Mindig engedélyezze erről a számítógépről** (**Always allow from this computer**) jelölőnégyzetet, majd koppintson az **Engedélyezés** (**Allow**) gombra. Így a Home Assistant telepítheti és frissítheti a panel alkalmazását.
+Egyes gyártók elrejtik vagy átnevezik ezeket a beállításokat. A Sonoff NSPanel Pro egyes firmware-verzióinál először [az eWeLink telefonos alkalmazásra vagy egy adb-vel felszerelt számítógépre](/hu/hardware/panels/sonoff/#gaining-adb-and-root-access) van szükség.
 
-A panel a visszavonásig megjegyzi az engedélyt, akkor is, ha eltávolítja az alkalmazást. Az Android újabb verziói akkor is törölhetik az engedélyt, ha hét napig nem használják. A legtöbb panelen a visszavonáshoz nyissa meg a **Fejlesztői beállítások** (**Developer options**) menüt, majd válassza az **USB-hibakeresési engedélyek visszavonása** (**Revoke USB debugging authorizations**) lehetőséget. Ezzel minden olyan számítógép engedélyét visszavonja, amelyet a panel korábban jóváhagyott. Ha a Home Assistantnak újra szüksége lesz az engedélyre, kérni fogja Öntől.
+A modell hardveroldalán ellenőrizheti, van-e külön kapcsoló a hálózati ADB-hez. Ha a hálózati hozzáférés nem érhető el, válassza az USB-s telepítést. Ha az oldal szerint az USB-hozzáférést sem ellenőrizték, telepítés előtt kérjen útmutatást a szállítótól.
 
-Nincs szükség fix címre. A Panel Assistant akkor is követi a panelt, ha megváltozik a címe.
+A Sonoff NSPanel Pro 120P esetében az USB használata törölheti a panel alkalmazásait és beállításait, ezért [először hálózaton keresztül próbálkozzon](/hu/hardware/panels/sonoff/#gaining-adb-and-root-access).
+
+Az Android párosítást igénylő Vezeték nélküli hibakeresés funkciója külön csatlakozási mód, amelyet ez a telepítő nem támogat.
+
+A telepítéshez nincs szükség root hozzáférésre vagy fix címre. A Panel Assistant akkor is követi a panelt, ha megváltozik a címe.
+
+<a id="withdraw-the-approval"></a>
+
+### Az engedély visszavonása
+
+A panel akkor is megjegyzi az engedélyt, ha eltávolítja az alkalmazást. Az Android újabb verziói törölhetik az engedélyt, ha hét napig nem használják. Ha a Home Assistantnak újra szüksége lesz az engedélyre, kérni fogja Öntől.
+
+A legtöbb panelen a visszavonáshoz nyissa meg a **Fejlesztői beállítások** menüt, majd válassza az **USB-hibakeresési engedélyek visszavonása** lehetőséget. Ezzel minden számítógép engedélyét visszavonja.
+
+<a id="2-the-system-webview-is-current"></a>
 
 ## 2. Naprakész rendszer-WebView
 
-Az irányítópultot a panel rendszer-WebView-ja, más néven böngészőmotorja rajzolja ki. Elavult WebView esetén az irányítópult üres maradhat, vagy csak részben jelenik meg.
+Az irányítópultot a rendszer-WebView rajzolja ki. Elavult WebView esetén az irányítópult üres maradhat, vagy csak részben jelenik meg. A beállítási varázsló figyelmezteti, ha a WebView túl régi.
 
-A hálózati és az USB-s telepítő egyaránt kérhet ellenőrzött, kompatibilis böngészőmotor-frissítést a támogatott paneleken. Ha a frissítés nem tud befejeződni, továbbra is elvégezhető a beállítás és a párosítás. Befejezetlen frissítés folytatásához nyissa meg a panel frissítési javítását a Home Assistant felületén, és válassza a **Próbálja újra** (**Try again**) lehetőséget. A rendszer újabb próbálkozás előtt ellenőrzi az addigi eredményt. A sikertelen frissítéseket nem ismétli meg ütemezetten.
+A hálózati és az USB-s telepítő egyaránt kérhet ellenőrzött, kompatibilis frissítést a támogatott paneleken. Ha a frissítés nem fejeződik be, a beállítást akkor is befejezheti, de előfordulhat, hogy az irányítópult nem jelenik meg. Az újrapróbálkozáshoz a Home Assistantban a **Beállítások**, **Rendszer**, **Javítások** menüpont alatt nyissa meg a panel frissítéséhez tartozó javítást, majd válassza a **Próbálja újra** lehetőséget.
 
-A beállítási varázsló jelzi, ha a beépített böngészőmotor túl régi. A beállítás és a párosítás befejezhető, de előfordulhat, hogy az irányítópult így sem jelenik meg. Ha a panel nem tudja telepíteni a frissítést, kövesse [a rendszer-WebView frissítésének útmutatóját](/hu/hardware/guides/update-the-webview/).
+Ha a frissítés nem telepíthető, kövesse [a rendszer-WebView frissítésének útmutatóját](/hu/hardware/guides/update-the-webview/).
 
-## Visszafordíthatatlan változtatások előtt
+<a id="before-you-root-or-reflash-a-panel"></a>
 
-A Panel Assistant nem írja újra a firmware-t, és nem szerez root hozzáférést. Egyes modelleken ez kézzel megtehető, de a művelet nem minden esetben fordítható vissza. Ha erre készül, először olvassa el a [firmware mentésének és visszaállításának útmutatóját](/hu/hardware/guides/firmware-backup-and-restore/). A [Frissítések és helyreállítás](/hu/manage/updates-and-recovery/) leírja, mely adatok menthetők és melyek nem.
+## Mielőtt root hozzáférést szerez vagy újraírja a panel firmware-ét
+
+A Panel Assistant nem szerez root hozzáférést a paneleken, és nem írja újra a firmware-üket. Ha ezt kézzel végzi el, egyes változtatások nem vonhatók vissza. Először olvassa el a [firmware mentésének és visszaállításának útmutatóját](/hu/hardware/guides/firmware-backup-and-restore/), és nézze meg, [miről készíthető biztonsági mentés](/hu/manage/updates-and-recovery/).

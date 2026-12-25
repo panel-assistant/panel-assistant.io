@@ -1,35 +1,55 @@
 ---
 title: Installeren via USB
-description: Een gloednieuw paneel vanuit je browser met een USB-kabel aan de praat krijgen, voordat het aan de muur gaat.
-sourceCommit: 2ef99e6f646c9c16596e51ebee3c239cce4ec471
+description: Installeer de paneel-app vanuit je browser met een USB-kabel voordat je het paneel aan de muur hangt.
+sourceCommit: ddc350b75d2afec0254271654c0983d1ed5056ff
 ---
 
-De USB-route is voor een paneel dat nog in de doos zit, of een paneel waarvan de software van de fabrikant netwerktoegang lastig maakt. Sluit het paneel aan op de computer waar je achter zit, en je browser installeert de paneel-app rechtstreeks via de kabel. Het paneel heeft geen netwerk-ADB nodig. Je browser moet verbonden blijven met Home Assistant, dat de geverifieerde release levert. De meeste mensen gebruiken dit precies één keer, voordat het paneel wordt opgehangen.
+Installeer de paneel-app vanuit je browser met een USB-kabel. Je hoeft foutopsporing via het netwerk (ADB) niet in te schakelen op het paneel.
 
-## Het begint in Home Assistant
+Is het paneel vast op het lichtnet aangesloten, schakel dan de bijbehorende groep in de meterkast uit voordat je het paneel van de muur haalt. Laat de groep uitgeschakeld zolang het paneel op een computer is aangesloten.
 
-Een beheerder start het USB-installatieprogramma vanuit Home Assistant: ga naar **Instellingen**, **Apparaten en diensten**, **Integratie toevoegen**, kies **Panel Assistant** en vervolgens **Installeer via USB op deze computer**. De link **Paneel toevoegen** op de Panel Assistant-pagina in de zijbalk opent dezelfde keuze. Home Assistant controleert de release en geeft die aan het installatieprogramma, dat in een eigen beveiligd venster opent. Daarom staat er op deze site geen installatieknop: de pagina die het werk doet, accepteert alleen een release van je eigen Home Assistant, zodat er niets op je paneel komt dat Home Assistant niet heeft geverifieerd.
+Op een Sonoff NSPanel Pro 120P kan installatie via USB de apps en instellingen van het paneel wissen. [Probeer het daarom eerst via het netwerk](/nl/hardware/panels/sonoff/#gaining-adb-and-root-access).
+
+<a id="what-you-need"></a>
 
 ## Wat je nodig hebt
 
-- De [integratie](/nl/home-assistant/custom-integration/) geïnstalleerd, en een beheerdersaccount.
-- Een op Chromium gebaseerde browser zoals Chrome of Edge. Firefox en Safari kunnen niet met USB-apparaten praten.
-- Een USB-datakabel van het paneel naar de computer waarop die browser draait. Sluit de kabel niet aan op de Home Assistant-server.
-- Toegang tot de USB-poort van het paneel. Bij een wandpaneel kan de poort aan de achterkant of in de behuizing zitten. Kijk eerst op de [hardwarepagina](/nl/hardware/) van je model. Vraag de verkoper waar de poort zit als dat niet op de pagina staat. Is het paneel vast op het lichtnet aangesloten, schakel dan de bijbehorende groep in de meterkast uit voordat je het paneel van de muur haalt. Laat de groep uitgeschakeld zolang het paneel op een computer is aangesloten.
-- USB-foutopsporing ingeschakeld in de ontwikkelaarsopties van het paneel. Als het paneel bij het verbinden een autorisatievraag toont, moet iemand bij het paneel die goedkeuren; sommige panelen vragen er nooit om. De [hardwarepagina's](/nl/hardware/) beschrijven de bekende foutopsporingsprocedures en geven aan bij welke modellen de eerste USB-toegang nog niet is geverifieerd.
+- De [Panel Assistant-integratie](/nl/home-assistant/custom-integration/) en een beheerdersaccount voor Home Assistant.
+- Chrome, Edge of een andere op Chromium gebaseerde browser. Firefox en Safari werken niet.
+- Een USB-datakabel. Sommige kabels leveren alleen stroom.
+- [**USB-foutopsporing** ingeschakeld](/nl/install/prepare-a-panel/#1-developer-options-and-debugging-are-on) in de ontwikkelaarsopties van het paneel.
+- Toegang tot de USB-poort, die in de behuizing kan zitten. Kijk op de [hardwarepagina](/nl/hardware/) van je model of vraag het de verkoper. Staat er op die pagina dat USB-toegang niet is geverifieerd, vraag dan vóór de installatie de leverancier om instructies.
 
-## Wat er gebeurt
+<a id="it-starts-inside-home-assistant"></a>
 
-1. Kies **Open het USB-installatieprogramma**. Houd op de geopende pagina de aanbevolen versie aan en druk op **Doorgaan**. Home Assistant biedt de nieuwste compatibele versies aan die het kan verifiëren. Testversies zijn gemarkeerd en worden aangeboden als de draaiende integratie ze toestaat.
-2. Het installatieprogramma opent in een nieuw venster en verifieert de release. Druk op **Mijn paneel zoeken** en kies het paneel in de lijst van je browser.
-3. Als het paneel vraagt USB-foutopsporing toe te staan, vink dan **Altijd toestaan vanaf deze computer** aan en keur dit goed op het scherm van het paneel. Sommige panelen vragen er niet om en het installatieprogramma gaat meteen verder.
-4. Bevestig bij een nieuwe installatie voordat de app wordt gekopieerd of geïnstalleerd. Als exact de geselecteerde build al is geïnstalleerd, rondt Doorgaan het instellen ervan af. Als al een andere build van de app is geïnstalleerd, verbindt het installatieprogramma die opnieuw met Panel Assistant door waar nodig ADB via het netwerk in te schakelen; het installeert geen update.
-5. Houd de kabel aangesloten en laat het installatievenster open totdat het meldt dat de installatie is voltooid. Het installatieprogramma kan de configuratiewizard van het paneel openen als de computer op hetzelfde netwerk zit. Als het installatieprogramma vraagt de configuratie op het scherm van het paneel af te ronden of meldt dat het paneel bij een andere Home Assistant is aangemeld, volg dan de aanwijzingen in het venster.
+## Het begint in Home Assistant
 
-Als het paneel niet in de lijst van je browser staat, controleer dan of USB-foutopsporing is ingeschakeld en probeer daarna een andere kabel. Sommige kabels voorzien het paneel van stroom, maar dragen geen gegevens over. Onder Windows kan het paneel ook in de lijst ontbreken als er een USB-stuurprogramma ontbreekt. Mac- en Linux-computers hebben meestal geen extra stuurprogramma nodig.
+1. Is het paneel vast op het lichtnet aangesloten, controleer dan of de bijbehorende groep is uitgeschakeld. Sluit het paneel aan op de computer waarop je browser draait, niet op de Home Assistant-server.
+2. Ga in Home Assistant naar **Instellingen**, **Apparaten en diensten**, **Integratie toevoegen** en kies **Panel Assistant**.
+3. Kies **Installeer via USB op deze computer** en vervolgens **Open het USB-installatieprogramma**.
+4. Houd de aanbevolen versie aan en druk op **Doorgaan**.
+5. Er opent een nieuw venster. Laat het open, houd de kabel aangesloten en zorg dat Home Assistant bereikbaar blijft totdat het installatieprogramma meldt dat de installatie is voltooid.
+6. Druk op **Mijn paneel zoeken** en kies het paneel uit de lijst.
+7. Als het paneel vraagt USB-foutopsporing toe te staan, vink dan **Altijd toestaan vanaf deze computer** aan en geef toestemming.
+8. Bevestig de installatie als daarom wordt gevraagd.
 
-Raakt de kabel tijdens de installatie los, sluit hem dan opnieuw aan en wacht totdat het paneel is opgestart. Als de foutmelding vraagt om het opnieuw te proberen, kies dan **Opnieuw proberen** en daarna **Mijn paneel zoeken**. Was het installatievenster gesloten, open het dan opnieuw vanuit Home Assistant in dezelfde browser en kies dezelfde versie. Het USB-installatieprogramma kan de opgeslagen voortgang voor hetzelfde paneel en dezelfde release hervatten als de controles slagen. Volg de aanwijzingen op het scherm als het installatieprogramma stopt.
+Als de computer en het paneel op hetzelfde netwerk zitten, opent het installatieprogramma automatisch de configuratiewizard van het paneel. Als het installatieprogramma stopt of meldt dat het paneel bij een andere Home Assistant is aangemeld, volg dan de aanwijzingen. Rond de configuratie op het scherm van het paneel af als daarom wordt gevraagd.
+
+<a id="if-something-goes-wrong"></a>
+
+## Als er iets misgaat
+
+- **Het paneel staat niet in de lijst:** controleer of USB-foutopsporing is ingeschakeld en probeer daarna een andere kabel. Druk opnieuw op **Mijn paneel zoeken**.
+  - Onder Windows kan het paneel ook in de lijst ontbreken als er een USB-stuurprogramma ontbreekt. Mac- en Linux-computers hebben er meestal geen nodig.
+- **De kabel is losgeraakt:** sluit hem opnieuw aan en wacht tot het paneel is opgestart. Als je wordt gevraagd het opnieuw te proberen, druk dan op **Opnieuw proberen** en daarna op **Mijn paneel zoeken**.
+- **Het installatievenster is gesloten:** open het opnieuw vanuit Home Assistant in dezelfde browser en kies dezelfde versie. Als de controles slagen, gaat het installatieprogramma verder waar het gebleven was.
+
+<a id="afterwards"></a>
 
 ## Daarna
 
-Het paneel draait nu de app. Een paneel dat net uit de doos komt, zit nog niet op je netwerk. Verbind het daarom vóór of na de installatie met je wifi via de eigen app Instellingen van het paneel: zowel de installatiewizard als de verbinding met Home Assistant hebben dat nodig. Als het paneel na het afronden van de configuratie niet in Home Assistant verschijnt, ga dan naar **Instellingen**, **Apparaten en diensten**, **Integratie toevoegen**, kies **Panel Assistant** en daarna **Voeg een paneel op je netwerk toe**, en voer het adres van het paneel in. Het USB-installatieprogramma werkt geen paneel bij waarop de app al staat; zie daarvoor [Updates en herstel](/nl/manage/updates-and-recovery/).
+Als het paneel niet op je netwerk zit, open dan **Netwerkinstellingen** op het scherm van het paneel of de eigen app Instellingen van het paneel. Maak daar verbinding met je netwerk.
+
+Als het paneel na de configuratie niet in Home Assistant verschijnt, kies dan opnieuw **Integratie toevoegen** en **Panel Assistant**. Kies vervolgens **Voeg een paneel op je netwerk toe** en voer het [adres van het paneel](/nl/install/installing-ha-paneld/#over-the-network) in.
+
+Je kunt het USB-installatieprogramma opnieuw uitvoeren op een paneel waarop de app al staat, maar het werkt de app niet bij. Zie [Updates en herstel](/nl/manage/updates-and-recovery/) om de app bij te werken.

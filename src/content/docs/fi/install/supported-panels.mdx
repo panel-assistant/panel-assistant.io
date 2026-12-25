@@ -1,41 +1,44 @@
 ---
-title: Valitse paneeli
+title: Onko paneelini tuettu?
 description: Tarkista laitteistovaatimukset ja vertaile paneelien tukea projektin testaamista malleista yksittäisten omistajien raportteihin.
+sourceCommit: ddc350b75d2afec0254271654c0983d1ed5056ff
 ---
 
 import SupportedPanels from '../../../../components/SupportedPanels.astro';
 
-**Panel Assistant toimii ARM-pohjaisissa Android-seinäpaneeleissa, joissa on Android 8.0 tai uudempi ja virheenkorjaus käytettävissä.** Mallisi ei tarvitse olla luettelossa. Kun asennat Panel Assistantin, Home Assistant -kojelauta, näytön kirkkaus ja sammutus, ääni sekä paneelin vakioanturit ovat heti käytettävissä Home Assistantissa.
+**Panel Assistant toimii ARM-pohjaisissa Android-seinäpaneeleissa, joissa on Android 8.0 tai uudempi ja virheenkorjaus käytettävissä.** Mallisi ei tarvitse olla luettelossa. Tarkista [paneelin vaatimukset](#what-a-panel-needs) ja [asenna sitten Panel Assistant](/fi/install/installing-ha-paneld/).
 
-Jokaisella alla olevalla mallilla on oma [laitesivunsa](/fi/hardware/), josta voit tarkistaa tiedot ennen ostamista. Jos mallille tai malliperheelle on tarjolla profiili, se mahdollistaa paneelin erikoislaitteiden käytön. Näitä voivat olla LED-valot, painikkeet, releet, kamera, mikrofonit ja ilmastoanturit.
+Lue ennen ostamista [Mikä paneeli kannattaa ostaa?](/fi/install/find-a-good-panel/).
 
-## Minulla ei ole vielä paneelia – auta valitsemaan
-
-Aloita sivulta [Löydä hyvä paneeli](/fi/install/find-a-good-panel/). Siinä kerrotaan, miksi vähän tunnetun valmistajan paneeli on usein parempi ostos kuin suuren tuotemerkin älynäyttö, mitkä lukemistasi kertomuksista pitävät paikkansa ja mitä kannattaa tarkistaa ennen maksamista.
+<a id="panel-support-and-owner-reports"></a>
 
 ## Paneelien tuki ja omistajien raportit
 
 <SupportedPanels />
 
-Palkki kertoo, kuinka varmaa tietoa paneelista on. Varmuuden kasvaessa palkki täyttyy ja muuttuu vihreäksi. Varminta tietoa saamme paneeleista, joita olemme tutkineet omalla laitteellamme, varsinkin jos valmistajan laiteohjelmisto tarjoaa Panel Assistantille avoimen pääsyn. Muiden paneelien kohdalla tietoa saadaan valmistajan laiteohjelmistoa tutkimalla, valmistajan dokumentaatiosta, samalla alustalla toimivasta tutkitusta paneelista ja omistajilta, jotka käyttävät paneelissa Panel Assistantia. Tutkimaton vanha Android-versio heikentää varmuutta. Vie osoitin paneelin kohdalle tai avaa sen tiedot nähdäksesi, mitkä näistä koskevat sitä.
-
-Moni luettelon paneeli on sama laite, jota myydään eri tuotemerkeillä. Kaikki nimet näkyvät luettelossa, ja ne vievät samalle laitesivulle.
+Mitä täydempi ja vihreämpi palkki on, sitä varmempaa tietoa meillä on paneelista. Korkeimmalle sijoittuvat paneelit, joita olemme tutkineet itse. Vie osoitin paneelin kohdalle tai avaa sen tiedot nähdäksesi, mihin arvio perustuu.
 
 <a id="every-other-android-panel"></a>
 
 ## Muut Android-paneelit
 
-**Myös luettelosta puuttuva paneeli on tuettu.** Panel Assistantin ei tarvitse tunnistaa laitteistoa toimiakseen. Alla olevat vaatimukset täyttävä paneeli aloittaa Generic-profiililla. Sillä saat kojelaudan näytölle sekä kirkkauden ja näytön sammutuksen, äänen, navigoinnin ja tavalliset Android-anturit, kuten valo- ja lähestymisanturin. Toiminnot näkyvät entiteetteinä paneelin omalla laitteella Home Assistantissa.
+**Myös luettelosta puuttuva paneeli on tuettu**, jos se täyttää alla olevat vaatimukset. Paneeli käyttää aluksi Generic-profiilia, jolla saat käyttöösi:
 
-Mallikohtainen profiili mahdollistaa juuri sen mallin erikoislaitteiden käytön. Monessa paneelissa niitä ei ole, ja moni omistaja pärjää ilman niitä. Generic tarjoaa näissä tapauksissa kaikki toiminnot.
+- kojelaudan paneelin näytölle
+- näytön kirkkauden säädön ja sammutuksen
+- äänen
+- navigoinnin
+- tavalliset Android-anturit, kuten valo- ja lähestymisanturin
+
+Joillakin malleilla on oma profiili. Se mahdollistaa erikoislaitteiden, kuten LED-valojen, painikkeiden, releiden, kameran, mikrofonien ja ilmastoanturien, käytön.
+
+Voit pyytää profiilia lähettämällä [omistajan laitteistoraportin](https://github.com/panel-assistant/ha-integration/issues/new?template=owner_hardware_report.md). Ilmoita malli ja kerro, miten kävi, onnistuipa kokeilu tai ei. Voit myös [kirjoittaa profiilin itse](/fi/reference/profiles/).
+
+<a id="what-a-panel-needs"></a>
 
 ## Paneelin vaatimukset
 
-- **Android 8.0 tai uudempi ARM-laitteessa.** Julkaistut koonnit tukevat arkkitehtuureja `arm64-v8a` ja `armeabi-v7a`.
-- **Kehittäjäasetukset.** Asennusohjelma käyttää Androidin virheenkorjausrajapintaa, jonka voi ottaa käyttöön lähes kaikissa paneeleissa. Paneelit, joiden vakio-ohjelmisto estää tämän, on erotettu yllä osioon **Vaatii omistajan valmisteleman Androidin** ja koottu kohtaan [Tunnetut lukitut paneelit, joiden vakio-ohjelmistoa ei tueta](/fi/hardware/#known-locked--unsupported-stock-panels).
-- **Järjestelmän WebView, versiosta riippumatta.** Valmistajan selainmoottori on usein vanhentunut. Paneelisovellus tarkistaa sen. Ohje [Valmistele paneeli](/fi/install/prepare-a-panel/) kertoo, miten päivität sen paneelissasi.
-- **Juurioikeudet vain joihinkin lisätoimintoihin.** Jotkin toiminnot tarvitsevat tietyillä malleilla juurioikeudet. Kunkin mallin laitesivulta selviää, mitkä toiminnot niitä tarvitsevat ja miten ne saa.
-
-## Puuttuuko paneelisi luettelosta?
-
-Laitteistotuki määritellään tiedoilla. Paneelin lisäämiseen riittää profiilin kirjoittaminen, eikä sovelluksesta tarvita uutta versiota. Nopein tapa saada mallillesi oma profiili on kertoa meille paneelista. Ilmoita malli ja kerro, miten kävi [GitHubin Issues-osiossa](https://github.com/panel-assistant/android/issues). Jos haluat kirjoittaa profiilin, [profiilidokumentaatio](/fi/reference/profiles/) kertoo, mitä profiili sisältää. Jokainen raportti auttaa lisäämään uusia paneeleita tälle sivulle, onnistuipa kokeilu tai ei.
+- **Android 8.0 tai uudempi ja ARM-suoritin.** Julkaistut koonnit tukevat arkkitehtuureja `arm64-v8a` ja `armeabi-v7a`. Asennusohjelma tarkistaa sekä Android-version että suoritinarkkitehtuurin eikä asenna mitään, jos paneeli ei täytä vaatimuksia.
+- **Kehittäjäasetukset.** Asennusohjelma tarvitsee pääsyn virheenkorjaukseen, jonka voi [ottaa käyttöön](/fi/install/prepare-a-panel/) lähes kaikissa paneeleissa. Joissakin paneeleissa vakio-ohjelmisto estää tämän. Nämä paneelit on lueteltu yllä kohdassa **Vaatii omistajan valmisteleman Androidin** ja kohdassa [Tunnetut paneelit, joiden vakio-ohjelmisto on lukittu tai joita ei tueta vakio-ohjelmistolla](/fi/hardware/#known-locked--unsupported-stock-panels).
+- **Järjestelmän WebView, versiosta riippumatta.** WebView on Androidin selainmoottori, ja valmistajat toimittavat paneelin usein vanhalla versiolla. Paneelisovellus tarkistaa version. Ohje [Valmistele paneeli](/fi/install/prepare-a-panel/) kertoo, miten päivität sen.
+- **Juurioikeudet vain joihinkin lisätoimintoihin.** Jotkin toiminnot tarvitsevat tietyillä malleilla [juurioikeudet](/fi/hardware/guides/root-access/). Jos meillä on ohjeet juurioikeuksien hankkimiseen, löydät ne mallisi laitesivulta.

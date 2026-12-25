@@ -221,5 +221,8 @@
   "floor.chromium": "Chromium og Android WebView",
   "floor.firefox": "Firefox og GeckoView",
   "floor.safari": "Safari på Mac, computerwebsteder på iPad",
-  "floor.ios": "iPhone, mobilwebsteder på iPad"
+  "floor.ios": "iPhone, mobilwebsteder på iPad",
+  "sidebar.choose_install": "Vælg og installér",
+  "sidebar.which_panel_to_buy": "Hvilket panel skal du købe?",
+  "sidebar.is_my_panel_supported": "Er mit panel understøttet?"
 }

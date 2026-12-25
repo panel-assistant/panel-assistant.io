@@ -1,36 +1,55 @@
 ---
 title: Installera via USB
-description: Kom igång med en helt ny panel via webbläsaren och en USB-kabel innan du monterar panelen på väggen.
+description: Installera panelappen från webbläsaren med en USB-kabel innan du monterar panelen på väggen.
+sourceCommit: ddc350b75d2afec0254271654c0983d1ed5056ff
 ---
 
-USB-installation passar en panel som fortfarande ligger i kartongen eller en panel där tillverkarens programvara gör det svårt att komma åt den över nätverket. Anslut panelen till datorn där du sitter. Webbläsaren installerar panelappen direkt via kabeln. Panelen behöver inte ha nätverks-ADB aktiverat. Webbläsaren måste hela tiden vara ansluten till Home Assistant, som tillhandahåller den verifierade versionen. De flesta gör det här en enda gång, innan panelen monteras.
+Installera panelappen från webbläsaren med en USB-kabel. Du behöver inte aktivera nätverksfelsökning (ADB) på panelen.
+
+Om panelen är fast ansluten till elnätet ska du slå av säkringen innan du tar ned panelen från väggen. Låt säkringen vara avstängd så länge panelen är ansluten till en dator.
+
+På en Sonoff NSPanel Pro 120P kan USB-installationen radera panelens appar och inställningar, så [prova via nätverket först](/sv/hardware/panels/sonoff/#gaining-adb-and-root-access).
+
+<a id="what-you-need"></a>
+
+## Det här behöver du
+
+- [Integrationen Panel Assistant](/sv/home-assistant/custom-integration/) och ett administratörskonto i Home Assistant.
+- Chrome, Edge eller en annan Chromium-baserad webbläsare. Firefox och Safari fungerar inte.
+- En USB-kabel som kan överföra data. Vissa kablar ger bara ström.
+- [**USB-felsökning** aktiverad](/sv/install/prepare-a-panel/#1-developer-options-and-debugging-are-on) i panelens utvecklaralternativ.
+- Åtkomst till USB-porten, som kan sitta inuti höljet. Titta på [hårdvarusidan](/sv/hardware/) för din modell eller fråga säljaren. Om det står på sidan att USB-åtkomsten inte är verifierad ska du be leverantören om anvisningar innan du installerar appen.
 
 <a id="it-starts-inside-home-assistant"></a>
 
 ## Starta i Home Assistant
 
-En administratör startar USB-installationen i Home Assistant. Gå till **Inställningar**, **Enheter och tjänster**, **Lägg till integration**. Välj **Panel Assistant** och sedan **Installera via USB på den här datorn**. Länken **Lägg till panel** på sidan Panel Assistant i sidofältet öppnar samma val. Home Assistant kontrollerar versionen och lämnar över den till installationsprogrammet, som öppnas i ett eget säkert fönster. Därför finns det ingen installationsknapp på den här webbplatsen. Installationssidan tar bara emot en version från din egen Home Assistant-installation, så inget som Home Assistant inte har verifierat hamnar på panelen.
+1. Om panelen är fast ansluten till elnätet ska du kontrollera att säkringen är avstängd. Anslut panelen till datorn där webbläsaren körs, inte till Home Assistant-servern.
+2. Gå till **Inställningar**, **Enheter och tjänster**, **Lägg till integration** i Home Assistant och välj **Panel Assistant**.
+3. Välj **Installera via USB på den här datorn** och sedan **Öppna USB-installationsprogrammet**.
+4. Behåll den rekommenderade versionen och tryck på **Fortsätt**.
+5. Ett nytt fönster öppnas. Låt fönstret vara öppet och kabeln sitta kvar. Se till att Home Assistant går att nå tills installationsprogrammet visar att installationen är klar.
+6. Tryck på **Hitta min panel** och välj panelen i listan.
+7. Om panelen frågar om USB-felsökning ska tillåtas markerar du **Tillåt alltid från den här datorn** och godkänner.
+8. Bekräfta installationen när du uppmanas att göra det.
 
-## Det här behöver du
+När datorn och panelen är anslutna till samma nätverk öppnar installationsprogrammet automatiskt panelens konfigurationsguide. Om installationsprogrammet stannar eller säger att panelen är inloggad i en annan Home Assistant-instans följer du anvisningarna som visas. Slutför konfigurationen på panelens skärm om installationsprogrammet ber dig att göra det.
 
-- [Integrationen](/sv/home-assistant/custom-integration/) installerad och ett administratörskonto.
-- En Chromium-baserad webbläsare som Chrome eller Edge. Firefox och Safari kan inte kommunicera med USB-enheter.
-- En USB-kabel som kan överföra data mellan panelen och datorn där webbläsaren körs. Anslut inte kabeln till Home Assistant-servern.
-- Åtkomst till panelens USB-port. På en väggpanel kan porten sitta på baksidan eller inuti höljet. Titta först på [hårdvarusidan](/sv/hardware/) för din modell. Fråga säljaren om det inte står på sidan var porten sitter. Om panelen är fast ansluten till elnätet ska du slå av säkringen innan du tar ned panelen från väggen. Låt säkringen vara avstängd så länge panelen är ansluten till en dator.
-- USB-felsökning aktiverad i panelens utvecklaralternativ. Om panelen ber om tillstånd när du ansluter den måste någon vid panelen godkänna det. Vissa paneler frågar aldrig. [Hårdvarusidorna](/sv/hardware/) beskriver kända sätt att aktivera felsökning och anger vilka modeller där den första USB-åtkomsten ännu inte är verifierad.
+<a id="if-something-goes-wrong"></a>
 
-## Så går installationen till
+## Om något går fel
 
-1. Välj **Öppna USB-installationsprogrammet**. Behåll den rekommenderade versionen på sidan som öppnas och välj **Fortsätt**. Home Assistant erbjuder de senaste kompatibla versionerna som den kan verifiera. Testversioner är markerade och visas när den integration som körs tillåter dem.
-2. Installationsprogrammet öppnas i ett nytt fönster och verifierar versionen. Välj **Hitta min panel** och välj panelen i webbläsarens lista.
-3. Om panelen frågar om USB-felsökning ska tillåtas markerar du **Always allow from this computer** och godkänner på panelens skärm. Vissa paneler frågar inte, och då fortsätter installationen direkt.
-4. Vid en ny installation behöver du bekräfta innan appen kopieras eller installeras. Om exakt det valda bygget redan är installerat slutför du konfigurationen genom att välja Fortsätt. Om ett annat bygge redan är installerat återansluter installationsprogrammet det till Panel Assistant genom att vid behov aktivera nätverks-ADB. Det installerar ingen uppdatering.
-5. Låt kabeln sitta kvar och håll installationsfönstret öppet tills installationsprogrammet visar att installationen är klar. Installationsprogrammet kan öppna panelens konfigurationsguide när datorn är ansluten till samma nätverk. Om installationsprogrammet ber dig att slutföra konfigurationen på panelens skärm eller säger att panelen är inloggad i ett annat Home Assistant följer du anvisningarna som visas.
+- **Panelen visas inte i listan:** Kontrollera att USB-felsökning är aktiverad och prova sedan en annan kabel. Tryck på **Hitta min panel** igen.
+  - I Windows kan även en saknad USB-drivrutin göra att panelen inte visas i listan. Mac- och Linux-datorer behöver normalt ingen sådan drivrutin.
+- **Kabeln lossnade:** Anslut den igen och vänta på att panelen ska starta. Om du uppmanas att försöka igen trycker du på **Försök igen** och sedan på **Hitta min panel**.
+- **Installationsfönstret stängdes:** Öppna det igen från Home Assistant i samma webbläsare och välj samma version. Om kontrollerna lyckas fortsätter installationsprogrammet där det slutade.
 
-Om panelen inte visas i webbläsarens lista kontrollerar du att USB-felsökning är aktiverad och provar sedan en annan kabel. Vissa kablar ger panelen ström men överför inga data. I Windows kan även en saknad USB-drivrutin göra att panelen inte visas i listan. Mac- och Linux-datorer behöver normalt ingen extra drivrutin.
-
-Om kabeln lossnar under installationen ansluter du den igen och väntar på att panelen ska starta. Om felmeddelandet uppmanar dig att försöka igen väljer du **Försök igen** och sedan **Hitta min panel**. Om installationsfönstret har stängts öppnar du det igen från Home Assistant i samma webbläsare och väljer samma version. USB-installationsprogrammet kan använda sparade uppgifter för att fortsätta installationen för samma panel och version om kontrollerna lyckas. Följ anvisningarna på skärmen om installationsprogrammet stannar.
+<a id="afterwards"></a>
 
 ## Efter installationen
 
-Panelen kör nu appen. En panel som precis tagits ur kartongen finns ännu inte på ditt nätverk. Anslut den till ditt Wi-Fi i panelens egen app Inställningar före eller efter installationen. Både panelens konfigurationsguide och anslutningen till Home Assistant behöver nätverket. Om panelen inte visas i Home Assistant när konfigurationen är klar går du till **Inställningar**, **Enheter och tjänster**, **Lägg till integration**. Välj **Panel Assistant**, sedan **Lägg till en panel i nätverket**, och ange panelens adress. USB-installationsprogrammet uppdaterar inte en panel som redan har appen. Läs [Uppdateringar och återställning](/sv/manage/updates-and-recovery/) för det.
+Om panelen inte är ansluten till ditt nätverk öppnar du **Nätverksinställningar** på panelens skärm eller panelens egen app Inställningar. Anslut till ditt nätverk där.
+
+Om panelen inte visas i Home Assistant när konfigurationen är klar väljer du **Lägg till integration** och **Panel Assistant** igen. Välj sedan **Lägg till en panel i ditt nätverk** och ange [panelens adress](/sv/install/installing-ha-paneld/#over-the-network).
+
+Du kan köra USB-installationsprogrammet igen på en panel som redan har appen, men det uppdaterar inte appen. Läs [Uppdateringar och återställning](/sv/manage/updates-and-recovery/) om du vill uppdatera den.
