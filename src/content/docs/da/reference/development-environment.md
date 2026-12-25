@@ -1,18 +1,22 @@
 ---
 title: Udviklingsmiljø
 description: Værktøjerne til at bygge panelappen, brug af Docker eller devcontainer og det, du skal vide om signering i en fork.
-sourceCommit: faf4749b709b6d8fed83947ab1c421315c48c77d
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-Du behøver ikke bygge ha-paneld for at bruge det. Når du installerer et panel, hentes en signeret udgivelse. Denne side er til bidragydere og dem, der vedligeholder en fork. Se [gennemgangen af kildekoden på DeepWiki](https://deepwiki.com/panel-assistant/android) for at få et overblik.
+Byg kun selv ha-paneld, hvis du vil bidrage til projektet eller køre en fork. Se [gennemgangen af kildekoden på DeepWiki](https://deepwiki.com/panel-assistant/android) for at få et overblik.
+
+Hvis dit panel har den officielle app, skal du [skifte app](#switch-between-the-official-app-and-your-own-build) for at installere dit eget build.
 
 <a id="toolchain"></a>
 
 ## Byggeværktøjer
 
-Panelappen er en Android-app skrevet i Kotlin og bygget med Gradle. Den kræver **JDK 17** og et Android SDK med **platform 37.0, Build-Tools 36.0.0, NDK 27.0.12077973 og CMake 3.22.1**. CMake og NDK bruges til at bygge den native LED-driver. Gradle-wrapperen fastlægger Gradle-versionen. Afhængighedernes versioner findes i [`gradle/libs.versions.toml`](https://github.com/panel-assistant/android/blob/main/gradle/libs.versions.toml).
+På macOS eller Windows skal du bruge [Docker](#docker) eller [devcontaineren](#devcontainer). Hvis du vil bygge uden nogen af delene, skal du bruge en Linux-computer med en 64-bit Intel- eller AMD-processor. Installér:
 
-Når værktøjerne er installeret lokalt:
+- **JDK 17**
+- Python 3
+- Et Android SDK med **platform 37.0, Build-Tools 36.0.0, NDK 27.0.12077973 og CMake 3.22.1**
 
 ```sh
 ./gradlew :app:assembleDebug      # debug APK -> app/build/outputs/apk/debug/
@@ -21,83 +25,121 @@ Når værktøjerne er installeret lokalt:
 
 ## Docker
 
-Hvis du helst kun vil installere Docker, bygger [`tools/build/`](https://github.com/panel-assistant/android/tree/main/tools/build) et Docker-image og kører Gradle i det. Dockerfilen viser de SDK-pakker, der følger med. APK-filen placeres i dit arbejdstræ. Docker gemmer imaget efter det første build, og Gradles cache bevares i en navngiven Docker-diskenhed.
+Når Docker er installeret, kører scriptet i [`tools/build/`](https://github.com/panel-assistant/android/tree/main/tools/build) buildet i en container.
 
 ```sh
 ./tools/build/build.sh                       # debug APK -> app/build/outputs/apk/debug/
 ./tools/build/build.sh :app:assembleRelease  # any Gradle task(s) instead
 ```
 
-Hvis du kører scriptet i en container, der kommunikerer med en ekstern Docker-daemon, skal du læse bemærkningen om `HOST_WORKDIR` i `build.sh`.
+Hvis du vil køre scriptet i en container, der bruger en ekstern Docker-daemon, skal du først læse bemærkningen om `HOST_WORKDIR` i `build.sh`.
+
+På en ARM-computer, f.eks. en Mac med Apple silicon, skal du i stedet bruge devcontaineren. Din containersoftware skal kunne køre Intel-programmer (x86-64), f.eks. via Rosetta.
 
 ## Devcontainer
 
-[`.devcontainer/`](https://github.com/panel-assistant/android/tree/main/.devcontainer) fastlægger samme Android-værktøjer til VS Code, så hverken SDK eller NDK skal installeres på værtsmaskinen. Åbn repositoryet i VS Code, vælg <span lang="en">**Reopen in Container**</span>, og kør Gradle-kommandoerne ovenfor. Devcontaineren på hovedgrenen for den udgivne app bruger JDK 23. På udviklingsgrenen til 1.1 bruger den JDK 17, samme version som CI dér.
-
-<a id="the-root-helper"></a>
-
-## Root-hjælpeprocessen
-
-Gradle bygger og kontrollerer automatisk begge ABI-specifikke root-hjælpeprocesser, før appen bygges. Appen og hjælpeprocesserne får indbygget samme identitet, afledt af samtlige kildefiler, headerfiler og kommandodefinitioner for hjælpeprocessen. Et lokalt app-build kan derfor ikke ubemærket bruge forældet kode med forhøjede rettigheder.
+Åbn repositoryet i VS Code, vælg **Åbn igen i container**, og kør kommandoerne under [Byggeværktøjer](#toolchain).
 
 <a id="measuring-dashboard-performance-from-a-computer"></a>
 
 ## Mål betjeningspanelets ydelse fra en computer
 
-Panelets egen statusside viser ydelsen til daglig. Se [Ydeevne](/da/manage/performance/). Repositoryet har et indsamlingsscript til at registrere og sammenligne betjeningspanelets ydelse med og uden entitetsfilter, målt uden for panelet.
+Til daglig brug kan du se [Ydeevne](/da/manage/performance/). Hvis du vil sammenligne et betjeningspanel med og uden entitetsfilter, skal du bruge en lokal kopi af [ha-panelds repository](https://github.com/panel-assistant/android).
 
-Hvis betjeningspanelet overbelaster sin WebView uden filter, kan tallene på siden holde op med at ændre sig. Kør i stedet indsamlingsscriptet fra en computer. Det aflæser panelappens egen ydelsesgrænseflade, der hører til det udfasede REST API. Se [referencen for panelstyring](/da/reference/api/#the-rest-api-is-deprecated). Dermed kan hele panelets CPU-forbrug stadig måles, og med root eller hjælpeprocessen kan Chromiums visningstråd også måles direkte. Scriptet registrerer også alderen på den seneste serie browsermålinger. Er den mere end 15 sekunder gammel, rapporteres målingen som gået i stå.
+Det kan du ikke gøre, hvis **Entitetsfiltrering** mangler på panelets side **Konfigurer**. I så fald styrer Panel Assistant 1.1 filteret, og du kan ikke slå det fra.
 
-Indsamleren ændrer ikke din konfiguration. Den slår aldrig entitetsfilteret til eller fra og skriver det aldrig om. Den første forespørgsel kan oprette én privat installationsnøgle i panelappens interne tilstand. Vælg samme visning og arbejdsbelastning til begge forsøg, skift filteret i panelets webgrænseflade, og vent på, at betjeningspanelet indlæses igen. Kør så én kommando for hver tilstand fra en lokal kopi af [ha-panelds repository](https://github.com/panel-assistant/android):
+På et panel med appversion 1.1, der administreres af Panel Assistant 1.1, skal **REST API** være slået til. Ellers får scriptet en HTTP 403-fejl. Mens **REST API** er slået til, kan alle på dit netværk bruge API'et uden adgangskode.
 
-```bash
-python3 tools/measure-dashboard-performance.py collect --panel http://192.168.1.50:8888 --expect filtered --label filtered --output filtered.json
-```
+1. Hvis dit panel kræver **REST API**, skal du slå det til under **Konfigurer**, **System**. Brug selve panelet eller Panel Assistant, ikke panelets webside på en anden computer.
+2. Slå **Entitetsfiltrering** til på siden **Konfigurer**, og vent på, at betjeningspanelet indlæses igen. Åbn den visning, du vil måle, og kør så denne kommando med panelets adresse:
 
-```bash
-python3 tools/measure-dashboard-performance.py collect --panel http://192.168.1.50:8888 --expect unfiltered --label unfiltered --pair-with filtered.json --output unfiltered.json
-```
+   ```bash
+   python3 tools/measure-dashboard-performance.py collect --panel http://192.168.1.50:8888 --expect filtered --label filtered --output filtered.json
+   ```
 
-Sammenlign de to resultater:
+3. Slå **Entitetsfiltrering** fra, og vent på, at betjeningspanelet indlæses igen. Scriptet kan ikke registrere et skift til en anden visning, så behold samme visning og arbejdsbelastning, og kør så:
 
-```bash
-python3 tools/measure-dashboard-performance.py compare filtered.json unfiltered.json --output comparison.json
-```
+   ```bash
+   python3 tools/measure-dashboard-performance.py collect --panel http://192.168.1.50:8888 --expect unfiltered --label unfiltered --pair-with filtered.json --output unfiltered.json
+   ```
 
-Hvert forsøg varer som standard tre minutter, med 30 sekunders opvarmning og aflæsning hvert 10. sekund. `--pair-with` genbruger et uigennemsigtigt sammenlignings-id fra første resultat. Sammenligningen kan dermed afvise et andet fysisk panel, en anden konfigureret Home Assistant eller et andet betjeningspanel samt ændrede indstillinger med betydning for målingen, uden at gemme de private værdier. Den kan ikke registrere et manuelt skift til en anden visning på samme betjeningspanel, så behold samme synlige visning og arbejdsbelastning.
+4. Sammenlign de to resultater:
 
-Indsamleren afviser et forsøg, hvis den forventede tilstand ikke er aktiv, hvis filterrevisionen, visningsmotorens generation, buildet eller konfigurationen ændres under indsamlingen, eller hvis filteret falder tilbage til sin reservetilstand. Det samme sker ved færre end tre bevarede målinger, tre CPU-målinger af hele panelet eller tre native CPU-målinger af visningsmotoren. Det afviste resultat gemmes stadig med de præcise årsager. Indsamleren overskriver aldrig en eksisterende outputfil.
+   ```bash
+   python3 tools/measure-dashboard-performance.py compare filtered.json unfiltered.json --output comparison.json
+   ```
 
-JSON-filen udelader panelets URL og id, Home Assistants URL, betjeningspanelets sti, entitets-id'er, procesnavne og filterets hash. Panelet beregner de uigennemsigtige fingeraftryk med en privat, tilfældig installationsnøgle på 256 bit, der aldrig forlader panelet. Fingeraftrykkene er unikke for hvert sammenligningspar. Separate målinger kan derfor ikke kobles sammen gennem dem, og de kan ikke bruges til at gætte panelets navn. Et panel, som ikke kan gemme nøglen, afviser målingen. Antallet af ufiltrerede entiteter er det senest synkroniserede antal fra kataloget. Det aflæses ikke direkte fra den overbelastede WebView, og hvis kataloget er tomt, rapporteres det som utilgængeligt. Tællere for netværks- og browsertrafik normaliseres efter de faktisk observerede intervaller, så en udeblevet aflæsning ikke skævvrider sammenligningen. Forældede browsertider og trafikmålinger udelades fra oversigterne, mens panelappens egne målinger af CPU, hukommelse, netværk og visningsmotor fortsat indsamles.
+5. Sæt **Entitetsfiltrering** tilbage til den oprindelige indstilling. Hvis du slog **REST API** til for at måle ydelsen, skal du slå det fra igen.
+
+Hvert forsøg varer som standard tre minutter med 30 sekunders opvarmning og aflæsning hvert 10. sekund. Scriptet overskriver aldrig en eksisterende outputfil. Den første forespørgsel kan oprette en privat installationsnøgle i panelappen.
+
+Et forsøg afvises, hvis:
+
+- den forventede filtertilstand ikke er aktiv, eller filteret falder tilbage til sin reservetilstand
+- filterrevisionen, visningsmotorens generation, buildet eller konfigurationen ændres under forsøget
+- der gemmes færre end tre målinger, tre CPU-målinger af hele panelet eller tre CPU-målinger af den native visningsmotor.
+
+Resultatfilen angiver de præcise årsager. Sammenligningen kan også afvises, hvis panelet, Home Assistant, betjeningspanelet eller en relevant indstilling er forskellig fra det ene forsøg til det andet.
+
+Browsermålinger, der er mere end 15 sekunder gamle, rapporteres som gået i stå og udelades fra oversigterne.
+
+Antallet af ufiltrerede entiteter er det senest synkroniserede antal og opdateres ikke i realtid.
+
+JSON-filen udelader panelets URL og id, Home Assistants URL, betjeningspanelets sti og entitets-id'er.
 
 <a id="signing"></a>
 
 ## Signering
 
-Du behøver ikke konfigurere signering for at bygge og køre ha-paneld. En lokal kopi uden signeringskonfiguration bruger den medfølgende `debug.keystore` til debug-builds. Hvis `keystore.properties` angiver en signeringskonfiguration, bruges den pågældende nøgle i stedet til debug-builds. Officielle udgivelser signeres med projektets private udgivelsesnøgle, som aldrig ligger i repositoryet.
+Debug-builds kræver ingen opsætning af signering. De bruger repositoryets `debug.keystore` eller din egen nøgle, hvis den er angivet i `keystore.properties`. Officielle udgivelser signeres med projektets private nøgle.
 
-Android afviser en opdatering af en installeret app med en APK signeret med en anden nøgle. Når du skifter mellem en officiel udgivelse, en udgivelse signeret med din egen nøgle eller et debug-build, skal du derfor først afinstallere appen. Lav inden da en fuld krypteret `.hpb`-sikkerhedskopi under <span lang="en">**Install → Backup & restore → Download backup**</span> i den udgivne 1.0-app eller **Installér → Backup og gendannelse → Hent sikkerhedskopi** i udviklingsversionen 1.1, og kontrollér, at filen er gemt. Afinstallationen fjerner profiler, indlært tilstand og historik.
+<a id="switch-between-the-official-app-and-your-own-build"></a>
 
-I udviklingsversionerne af 1.1 kontrollerer Panel Assistant, hvordan panelet slukker skærmen. Hvis Panel Assistant kan identificere metoden, aktiveres panelappen kun som enhedsadministrator, hvis metoden kan bruge Androids skærmlås, også som reserveløsning.
+### Skift mellem den officielle app og dit eget build
 
-Android blokerer afinstallation, mens appen er aktiv som enhedsadministrator. På ældre installationer kan appen stadig have denne adgang, selv om panelet ikke har brug for den.
+Android afviser en opdatering, der er signeret med en anden nøgle. Når du skifter mellem en officiel udgivelse, en udgivelse signeret med din egen nøgle og et debug-build, skal du derfor først afinstallere appen.
 
-Vælg **Konfigurer → Fjern fra dette panel** i Home Assistant. Hvis du i stedet vil afinstallere via ADB, skal du køre den første kommando for at fjerne adgangen som enhedsadministrator og derefter den anden for at afinstallere appen. Spring den første kommando over, hvis appen ikke er aktiv som enhedsadministrator.
+1. Lav en fuld krypteret `.hpb`-sikkerhedskopi med **Hent sikkerhedskopi** under **Installér → Backup og gendannelse**. Kontrollér, at filen er gemt. Afinstallationen fjerner profiler, indlært tilstand og historik.
+2. Læs afsnittet om dit panel i [Før du fjerner ha-paneld](/da/manage/removal-risks/).
 
-```sh
-adb shell am broadcast --include-stopped-packages -n io.panelassistant.android/io.panelassistant.android.platform.ReleaseDeviceAdminReceiver
-adb shell pm uninstall io.panelassistant.android
-```
+   På nogle paneler kan du efter afinstallationen ikke længere få adgang til Android-indstillingerne eller fejlfinding via netværket. Det kan så være nødvendigt at bruge en gendannelsesmetode for at geninstallere appen.
 
-Hvis `pm uninstall` returnerer `DELETE_FAILED_DEVICE_POLICY_MANAGER`, skal du køre den første kommando, hvis du sprang den over. Vent et sekund efter udsendelsen, og prøv derefter `pm uninstall` igen. Installér det andet build, og gendan sikkerhedskopien under <span lang="en">**Install → Backup & restore → Restore**</span> i 1.0 eller **Installér → Backup og gendannelse → Gendannelse** i 1.1-udviklingsversionen. Se [Opdateringer og gendannelse](/da/manage/updates-and-recovery/).
+3. Vælg **Konfigurer → Fjern fra dette panel** i Home Assistant. Genstart ikke panelet, før det andet build er installeret.
 
-Kopiér [`keystore.properties.example`](https://github.com/panel-assistant/android/blob/main/keystore.properties.example) til `keystore.properties`, og udfyld filen, hvis du vil signere dine builds med samme nøgle. Når filen findes, signerer `assembleRelease` buildet med udgivelsesnøglen. En fork, der offentliggør taggede udgivelser via GitHub Actions, angiver den samme nøgle som repository-hemmeligheder i stedet.
+   Hvis du i stedet vil afinstallere via ADB, skal du køre begge kommandoer:
 
-```sh
-keytool -genkeypair -storetype PKCS12 -keystore release.jks -alias ha-paneld \
-  -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=ha-paneld"
-```
+   ```sh
+   adb shell am broadcast --include-stopped-packages -n io.panelassistant.android/io.panelassistant.android.platform.ReleaseDeviceAdminReceiver
+   adb shell pm uninstall io.panelassistant.android
+   ```
+
+   Den første kommando fjerner adgangen som enhedsadministrator, der blokerer for afinstallationen. Spring den over, hvis appen ikke er aktiv som enhedsadministrator. Hvis `pm uninstall` returnerer `DELETE_FAILED_DEVICE_POLICY_MANAGER`, skal du køre den første kommando, vente et sekund og prøve igen.
+
+4. Installér det andet build, og [gendan sikkerhedskopien](/da/manage/updates-and-recovery/) under **Installér → Gendan**. Panelet opbygger sit entitetskatalog og sin historik for nærhed og omgivelseslys på ny.
+
+Hvis du vil skifte tilbage, skal du gentage trinnene med en ny sikkerhedskopi. Se [Geninstallation på dette panel](/da/manage/removal-risks/#reinstalling-this-panel) for den officielle app.
+
+<a id="sign-your-own-builds"></a>
+
+### Signér dine egne builds
+
+1. Opret en nøgle:
+
+   ```sh
+   keytool -genkeypair -storetype PKCS12 -keystore release.jks -alias ha-paneld \
+     -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=ha-paneld"
+   ```
+
+2. Kopiér [`keystore.properties.example`](https://github.com/panel-assistant/android/blob/main/keystore.properties.example) til `keystore.properties`, og udfyld filen. Derefter signerer `assembleRelease` buildet med udgivelsesnøglen.
+
+En fork, der offentliggør taggede udgivelser via GitHub Actions, skal også:
+
+- angive den samme nøgle som repository-hemmeligheder i stedet for i `keystore.properties`: `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS` og `ANDROID_KEY_PASSWORD`
+- erstatte det officielle signeringscertifikats SHA-256-fingeraftryk med sit eget alle steder i repositoryet (søg efter `ac619330`)
+- ændre `RELEASE_REPOSITORY` i `.github/workflows/release.yml`, så det peger på forkens eget repository.
+
+Udgivelsesworkflowet afviser en APK, der er signeret med en anden nøgle.
 
 :::danger
-Commit aldrig `keystore.properties` eller `.jks`-filen. Begge ignoreres af Git. Sikkerhedskopiér nøglelageret og dets adgangskode. Mister du dem, kan du aldrig udgive en opdatering, der erstatter dine egne eksisterende builds på stedet.
+Commit aldrig `keystore.properties` eller `.jks`-filen. Begge ignoreres af Git. Sikkerhedskopiér nøglelageret og dets adgangskode. Uden dem kan du aldrig igen opdatere dine egne builds uden først at afinstallere dem.
 :::

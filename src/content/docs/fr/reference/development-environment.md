@@ -1,16 +1,22 @@
 ---
 title: Environnement de développement
-description: La chaîne d’outils qui compile l’application du panneau, les méthodes Docker et devcontainer, et ce qu’un fork doit savoir sur la signature.
-sourceCommit: 396e908e6370b88a9fd555abcb67b0816c4cd6f4
+description: La chaîne d’outils pour compiler l’application du panneau, les options Docker et devcontainer et les règles de signature pour les forks.
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-Vous n’avez pas besoin de compiler ha-paneld pour l’utiliser : l’installation d’un panneau récupère une version signée. Cette page s’adresse aux contributeurs et aux personnes qui maintiennent un fork. Pour une visite guidée du code source, consultez la [visite du code sur DeepWiki](https://deepwiki.com/panel-assistant/android).
+Ne compilez vous-même ha-paneld que pour contribuer au projet ou utiliser un fork. Pour explorer le code source, consultez la [visite du code sur DeepWiki](https://deepwiki.com/panel-assistant/android).
+
+Si votre panneau dispose de l’application officielle, [remplacez-la](#switch-between-the-official-app-and-your-own-build) pour installer votre propre compilation.
+
+<a id="toolchain"></a>
 
 ## Chaîne d’outils
 
-L’application du panneau est une application Android écrite en Kotlin et compilée avec Gradle. Elle nécessite **JDK 17** et un SDK Android avec **platform 37.0, Build-Tools 36.0.0, NDK 27.0.12077973 et CMake 3.22.1** (CMake et le NDK compilent le pilote natif des LED). Le wrapper Gradle fixe la version de Gradle, et les versions des dépendances figurent dans [`gradle/libs.versions.toml`](https://github.com/panel-assistant/android/blob/main/gradle/libs.versions.toml).
+Sous macOS ou Windows, utilisez [Docker](#docker) ou le [devcontainer](#devcontainer). Pour compiler sans l’un ni l’autre, utilisez un ordinateur sous Linux équipé d’un processeur Intel ou AMD 64 bits. Installez :
 
-Avec cette chaîne d’outils installée localement :
+- **JDK 17**
+- Python 3
+- Un SDK Android avec **plateforme 37.0, Build-Tools 36.0.0, NDK 27.0.12077973 et CMake 3.22.1**
 
 ```sh
 ./gradlew :app:assembleDebug      # debug APK -> app/build/outputs/apk/debug/
@@ -19,77 +25,121 @@ Avec cette chaîne d’outils installée localement :
 
 ## Docker
 
-Si vous préférez n’installer que Docker, [`tools/build/`](https://github.com/panel-assistant/android/tree/main/tools/build) construit une image Docker et y exécute Gradle. Son Dockerfile répertorie les paquets du SDK inclus dans l’image. L’APK est créé dans votre arbre de travail, l’image est mise en cache après la première compilation, et les caches Gradle persistent dans un volume Docker nommé.
+Une fois Docker installé, le script dans [`tools/build/`](https://github.com/panel-assistant/android/tree/main/tools/build) exécute la compilation dans un conteneur.
 
 ```sh
 ./tools/build/build.sh                       # debug APK -> app/build/outputs/apk/debug/
 ./tools/build/build.sh :app:assembleRelease  # any Gradle task(s) instead
 ```
 
-Si vous exécutez le script depuis un conteneur qui communique avec un démon Docker externe, lisez la note sur `HOST_WORKDIR` dans `build.sh`.
+Pour exécuter le script depuis un conteneur qui utilise un démon Docker externe, lisez d’abord la note sur `HOST_WORKDIR` dans `build.sh`.
+
+Sur un ordinateur ARM, comme un Mac avec puce Apple, utilisez plutôt le devcontainer. Votre logiciel de conteneurisation doit pouvoir exécuter des programmes Intel (x86-64), par exemple via Rosetta.
 
 ## Devcontainer
 
-[`.devcontainer/`](https://github.com/panel-assistant/android/tree/main/.devcontainer) fixe la même chaîne d’outils Android pour VS Code : le SDK et le NDK ne sont donc jamais installés sur votre machine. Ouvrez le dépôt dans VS Code, choisissez **Reopen in Container** (rouvrir dans le conteneur), puis exécutez les commandes Gradle ci-dessus. Le devcontainer de la branche principale de l’application publiée utilise JDK 23. Sur la branche de développement 1.1, le devcontainer utilise JDK 17, la même version que l’intégration continue de cette branche.
+Ouvrez le dépôt dans VS Code, choisissez **Rouvrir dans le conteneur**, puis exécutez les commandes de la section [Chaîne d’outils](#toolchain).
 
-## L’assistant root
-
-Gradle compile et vérifie automatiquement les deux assistants root propres aux ABI avant de compiler l’application. L’application et les assistants intègrent la même identité, dérivée de chaque fichier source, en-tête et définition de commande de l’assistant : une compilation locale de l’application ne peut donc pas dépendre silencieusement d’un ancien code privilégié.
+<a id="measuring-dashboard-performance-from-a-computer"></a>
 
 ## Mesurer les performances du tableau de bord depuis un ordinateur
 
-La page d’état du panneau couvre les performances au quotidien ; voir [Performances](/fr/manage/performance/). Pour comparer de façon enregistrée un tableau de bord avec et sans filtre d’entités, depuis l’extérieur du panneau, le dépôt fournit un script de collecte.
+Pour l’utilisation au quotidien, consultez [Performances](/fr/manage/performance/). Pour comparer un tableau de bord avec et sans filtre d’entités, utilisez une copie locale du [dépôt ha-paneld](https://github.com/panel-assistant/android).
 
-Si le tableau de bord non filtré surcharge son propre WebView, les chiffres dans la page peuvent se figer. Un collecteur lancé sur ordinateur interroge plutôt l’interface de performances propre à l’application, appartenant à l’API REST obsolète (voir la [référence des commandes](/fr/reference/api/#the-rest-api-is-deprecated)). Le CPU du panneau reste ainsi observable, ainsi qu’une sonde native du fil du moteur Chromium si root ou l’auxiliaire est disponible. Il consigne aussi l’âge du dernier lot de mesures navigateur ; au-delà de 15 secondes, il le signale bloqué au lieu de le considérer comme actuel.
+Cette comparaison est impossible si l’option **Filtrage des entités** ne figure pas sur la page **Configurer** du panneau. Dans ce cas, Panel Assistant 1.1 gère le filtre sans possibilité de le désactiver.
 
-Le collecteur ne change pas la configuration. Il n’active ni ne désactive ou réécrit le filtre ; sa première requête peut créer une clé privée d’installation dans l’état interne de l’application. Sélectionnez la même vue et la même charge pour les deux essais, changez le filtre dans l’interface web, attendez le rechargement, puis exécutez une commande depuis une copie du [dépôt ha-paneld](https://github.com/panel-assistant/android) pour chaque état :
+Sur un panneau équipé de la version 1.1 de l’application et géré par Panel Assistant 1.1, l’**API REST** doit être activée. Sinon, le script reçoit une erreur HTTP 403. Tant que l’**API REST** est activée, toute personne sur votre réseau peut utiliser l’API sans mot de passe.
 
-```bash
-python3 tools/measure-dashboard-performance.py collect --panel http://192.168.1.50:8888 --expect filtered --label filtered --output filtered.json
-```
+1. Si votre panneau nécessite l’**API REST**, activez-la dans **Configurer**, **Système**. Utilisez le panneau lui-même ou Panel Assistant, pas la page web du panneau sur un autre ordinateur.
+2. Activez le **Filtrage des entités** sur la page **Configurer** et attendez que le tableau de bord se recharge. Ouvrez la vue à mesurer, puis exécutez cette commande avec l’adresse de votre panneau :
 
-```bash
-python3 tools/measure-dashboard-performance.py collect --panel http://192.168.1.50:8888 --expect unfiltered --label unfiltered --pair-with filtered.json --output unfiltered.json
-```
+   ```bash
+   python3 tools/measure-dashboard-performance.py collect --panel http://192.168.1.50:8888 --expect filtered --label filtered --output filtered.json
+   ```
 
-Comparez les deux résultats :
+3. Désactivez le **Filtrage des entités** et attendez que le tableau de bord se recharge. Le script ne détecte pas les changements de vue. Gardez donc la même vue et la même charge de travail, puis exécutez :
 
-```bash
-python3 tools/measure-dashboard-performance.py compare filtered.json unfiltered.json --output comparison.json
-```
+   ```bash
+   python3 tools/measure-dashboard-performance.py collect --panel http://192.168.1.50:8888 --expect unfiltered --label unfiltered --pair-with filtered.json --output unfiltered.json
+   ```
 
-Chaque essai dure par défaut trois minutes, avec 30 secondes de préchauffage et une interrogation toutes les 10 secondes. `--pair-with` réutilise un identifiant opaque du premier résultat afin de refuser un panneau physique différent, une autre configuration Home Assistant ou de tableau de bord, ou un réglage influençant la mesure modifié, sans enregistrer ces valeurs privées. Il ne détecte pas une autre vue choisie manuellement dans le même tableau de bord : gardez donc la même vue et la même charge.
+4. Comparez les deux résultats :
 
-Le collecteur refuse un essai si le mode attendu est inactif, si la révision du filtre ou la génération du moteur change, si la version ou la configuration change pendant la collecte, si le filtrage revient au repli ou s’il conserve moins de trois échantillons, moins de trois mesures CPU du panneau ou moins de trois mesures CPU natives du moteur. Il écrit tout de même le résultat refusé avec les raisons exactes et n’écrase jamais un fichier existant.
+   ```bash
+   python3 tools/measure-dashboard-performance.py compare filtered.json unfiltered.json --output comparison.json
+   ```
 
-Le JSON omet URL et identifiant du panneau, URL Home Assistant et chemin du tableau de bord, identifiants d’entités, noms de processus et empreinte du filtre. Le panneau calcule les empreintes opaques avec une clé aléatoire privée de 256 bits qui ne le quitte jamais ; elles sont propres à une paire de comparaison, donc on ne peut ni relier des mesures distinctes ni deviner le nom du panneau grâce à elles. Un panneau incapable de stocker la clé refuse la mesure. Le nombre d’entités non filtrées est le dernier nombre synchronisé du catalogue, pas un nombre récupéré en direct du WebView surchargé ; il est indisponible si le catalogue est vide. Les compteurs réseau et navigateur sont normalisés aux intervalles réellement observés, pour qu’une interrogation manquée ne fausse pas la comparaison. Délais et débits navigateur sont exclus des résumés lorsqu’ils sont périmés, tandis que CPU, mémoire, réseau et chiffres du moteur fournis par l’application continuent d’être collectés.
+5. Remettez le **Filtrage des entités** dans son état initial. Si vous avez activé l’**API REST** pour cette comparaison, désactivez-la à nouveau.
+
+Chaque essai dure par défaut trois minutes, avec 30 secondes de préchauffage et une interrogation toutes les 10 secondes. Le script n’écrase jamais un fichier de sortie existant. Sa première requête peut créer une clé privée d’installation dans l’application du panneau.
+
+Un essai est rejeté si :
+
+- le mode de filtrage attendu n’est pas actif ou le filtrage passe en mode de repli ;
+- la révision du filtre, la génération du moteur de rendu, la compilation ou la configuration change pendant l’essai ;
+- le script conserve moins de trois échantillons, moins de trois mesures CPU de l’ensemble du panneau ou moins de trois mesures CPU du moteur de rendu natif.
+
+Le fichier de résultats indique les raisons exactes. La comparaison peut aussi être refusée si le panneau, l’instance Home Assistant, le tableau de bord ou un réglage influant sur la mesure diffère.
+
+Les mesures du navigateur datant de plus de 15 secondes sont signalées comme bloquées et exclues des résumés.
+
+Le nombre d’entités non filtrées est celui de la dernière synchronisation, pas une valeur en temps réel.
+
+Le JSON omet les URL du panneau et de Home Assistant, l’identifiant du panneau, le chemin du tableau de bord et les identifiants des entités.
+
+<a id="signing"></a>
 
 ## Signature
 
-Vous n’avez pas besoin de configurer la signature pour compiler et exécuter ha-paneld. Un dépôt sans configuration de signature utilise le `debug.keystore` versionné pour les compilations de débogage. Si `keystore.properties` fournit une configuration de signature, les compilations de débogage utilisent cette clé à la place. Les versions officielles sont signées avec la clé de publication privée du projet, qui ne figure jamais dans le dépôt.
+Les compilations de débogage ne nécessitent aucune configuration de signature. Elles utilisent le fichier `debug.keystore` versionné ou votre propre clé si `keystore.properties` en fournit une. Les versions officielles utilisent la clé privée du projet.
 
-Android refuse de mettre à jour une application installée avec un APK signé par une autre clé. Passer un panneau d’une version officielle à votre propre clé de publication ou à une compilation de débogage nécessite donc une désinstallation préalable. Avant cela, créez une sauvegarde chiffrée complète `.hpb` depuis **Installer → Sauvegarde** et vérifiez que le fichier a été enregistré ; sinon, la désinstallation supprime profils, état appris et historique.
+<a id="switch-between-the-official-app-and-your-own-build"></a>
 
-Dans les versions de développement de la branche 1.1, Panel Assistant vérifie comment le panneau éteint l’écran. S’il identifie la méthode, il n’active l’application du panneau comme administrateur de l’appareil que si cette méthode peut utiliser le verrouillage d’écran d’Android, même en dernier recours.
+### Passer de l’application officielle à votre propre compilation et inversement
 
-Android empêche la désinstallation tant que l’application est active en tant qu’administrateur de l’appareil. Sur les installations plus anciennes, elle peut conserver ces droits même si le panneau n’en a pas besoin.
+Android refuse toute mise à jour signée avec une clé différente. Vous devez d’abord désinstaller l’application pour passer de l’une de ces trois versions à une autre : version officielle, version signée avec votre propre clé de publication ou version de débogage.
 
-Dans Home Assistant, choisissez **Configurer → Retirer de ce panneau**. Si vous préférez désinstaller l’application via ADB, exécutez la première commande pour révoquer les droits d’administrateur de l’appareil, puis la seconde pour désinstaller l’application. Ignorez la première commande si l’application n’est pas active en tant qu’administrateur de l’appareil.
+1. Créez une sauvegarde chiffrée complète `.hpb` avec **Télécharger la sauvegarde** dans **Installer → Sauvegarde et restauration**. Vérifiez que le fichier a bien été enregistré : la désinstallation supprime les profils, l’état appris et l’historique.
+2. Lisez la section consacrée à votre panneau dans [Avant de supprimer ha-paneld](/fr/manage/removal-risks/).
 
-```sh
-adb shell am broadcast --include-stopped-packages -n io.panelassistant.android/io.panelassistant.android.platform.ReleaseDeviceAdminReceiver
-adb shell pm uninstall io.panelassistant.android
-```
+   Sur certains panneaux, la désinstallation empêche tout nouvel accès aux paramètres Android ou au débogage réseau. La réinstallation peut alors nécessiter une procédure de récupération.
 
-Si `pm uninstall` renvoie `DELETE_FAILED_DEVICE_POLICY_MANAGER`, exécutez la première commande si vous l’avez ignorée. Attendez une seconde après la diffusion, puis réessayez `pm uninstall`. Installez l’autre compilation, puis restaurez la sauvegarde depuis **Installer → Restaurer**. Voir [Mises à jour et récupération](/fr/manage/updates-and-recovery/).
+3. Dans Home Assistant, choisissez **Configurer → Retirer de ce panneau**. Ne redémarrez pas le panneau avant d’avoir installé l’autre compilation.
 
-Pour signer systématiquement vos propres compilations avec la même clé, copiez [`keystore.properties.example`](https://github.com/panel-assistant/android/blob/main/keystore.properties.example) vers `keystore.properties` et renseignez-le ; lorsque ce fichier est présent, `assembleRelease` utilise la signature de publication. Un fork qui publie des versions balisées via GitHub Actions fournit plutôt cette même clé sous forme de secrets du dépôt.
+   Si vous préférez désinstaller l’application via ADB, exécutez les deux commandes :
 
-```sh
-keytool -genkeypair -storetype PKCS12 -keystore release.jks -alias ha-paneld \
-  -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=ha-paneld"
-```
+   ```sh
+   adb shell am broadcast --include-stopped-packages -n io.panelassistant.android/io.panelassistant.android.platform.ReleaseDeviceAdminReceiver
+   adb shell pm uninstall io.panelassistant.android
+   ```
+
+   La première révoque les droits d’administrateur de l’appareil qui bloquent la désinstallation. Ignorez-la si l’application n’est pas active en tant qu’administrateur de l’appareil. Si `pm uninstall` renvoie `DELETE_FAILED_DEVICE_POLICY_MANAGER`, exécutez la première commande, attendez une seconde, puis réessayez.
+
+4. Installez l’autre compilation, puis [restaurez la sauvegarde](/fr/manage/updates-and-recovery/) depuis **Installer → Restaurer**. Le panneau reconstitue son catalogue d’entités et ses historiques de proximité et de luminosité ambiante.
+
+Pour revenir à la version précédente, répétez ces étapes avec une nouvelle sauvegarde. Pour l’application officielle, consultez [Réinstaller ce panneau](/fr/manage/removal-risks/#reinstalling-this-panel).
+
+<a id="sign-your-own-builds"></a>
+
+### Signer vos propres compilations
+
+1. Créez une clé :
+
+   ```sh
+   keytool -genkeypair -storetype PKCS12 -keystore release.jks -alias ha-paneld \
+     -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=ha-paneld"
+   ```
+
+2. Copiez [`keystore.properties.example`](https://github.com/panel-assistant/android/blob/main/keystore.properties.example) vers `keystore.properties` et renseignez-le. `assembleRelease` utilise alors la signature de publication.
+
+Un fork qui publie des versions identifiées par un tag Git via GitHub Actions doit aussi :
+
+- fournir cette même clé sous forme de secrets du dépôt à la place de `keystore.properties` : `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS` et `ANDROID_KEY_PASSWORD` ;
+- remplacer l’empreinte SHA-256 du certificat de signature officiel par la sienne partout où elle figure dans le dépôt (recherchez `ac619330`) ;
+- modifier `RELEASE_REPOSITORY` dans `.github/workflows/release.yml` pour indiquer son propre dépôt.
+
+Le processus de publication rejette tout APK signé avec une autre clé.
 
 :::danger
-Ne versionnez jamais `keystore.properties` ni le fichier `.jks` (tous deux sont ignorés par Git). Sauvegardez le keystore et son mot de passe : si vous les perdez, vous ne pourrez plus jamais publier une mise à jour sur place de vos propres compilations.
+Ne versionnez jamais `keystore.properties` ni le fichier `.jks` (tous deux sont ignorés par Git). Sauvegardez le magasin de clés et son mot de passe. Sans eux, vous ne pourrez plus jamais mettre à jour vos propres compilations sans les désinstaller.
 :::

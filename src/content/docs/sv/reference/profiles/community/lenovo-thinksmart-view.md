@@ -1,57 +1,51 @@
 ---
 title: Lenovo ThinkSmart View (LineageOS)
-description: Underlag för gemenskapsprofilen för en bidragsgivares Lenovo ThinkSmart View som fått LineageOS 15.1 (Android 8.1) installerat.
-sourceCommit: 34b88776010eed59748deb0e3401eff345549535
+description: Konfigurera gemenskapsprofilen för en Lenovo ThinkSmart View som har flashats om med LineageOS 15.1 (Android 8.1).
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-:::caution
-Den här gemenskapsprofilen finns endast för import och bygger på en bidragsgivares diagnostikrapport och övervakade skärmtester i GitHub-ärende [#130](https://github.com/panel-assistant/android/issues/130). Den beskriver en Lenovo ThinkSmart View som fått LineageOS 15.1 (Android 8.1) installerat i stället för Lenovos fabriksfirmware. Profilen medföljer inte appen, väljs inte automatiskt och har inte validerats av projektet.
-:::
+Importera den här gemenskapsprofilen så att Home Assistant kan släcka skärmen helt och tända den igen. Skärmen lyser fortfarande när ljusstyrkan är noll. Profilen är endast avsedd för en ThinkSmart View som redan kör LineageOS 15.1 (Android 8.1), inte Lenovos originalfirmware.
 
-Den rapporterade panelen är en Lenovo ThinkSmart View med Android-identiteten `lenovo starview` / `starfire`. Den kör en LineageOS 15.1 (Android 8.1)-avbild från gemenskapen med rootåtkomst. Generic-profilen kan dimma skärmen efter att behörigheten <span lang="en">**Modify system settings**</span> (behörigheten att ändra systeminställningar) har beviljats. Skärmen lyser ändå synligt när Androids ljusstyrka är noll, eftersom firmwaren inte exponerar någon enhet i Linux-klassen för bakgrundsbelysning. Ett övervakat test bekräftade att `KEYCODE_SLEEP` försätter Android helt i vila.
-
-|                         |                                                                                                                                                                                                                    |
-| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Profilens identifiering | modell `lenovo starview` och enhet `starfire` i det länkade `0.3.0`-utkastet; profilrevision `0.4.0` (för panelappen 1.1.0+) kräver också `ro.lineage.device=starfire`, så Lenovos originalfirmware matchar aldrig |
-| SoC                     | Qualcomm Snapdragon 624 / MSM8953, åtta Cortex-A53-kärnor (endast 32-bitars `armeabi-v7a` i användarutrymmet)                                                                                                      |
-| Android                 | LineageOS 15.1 (Android 8.1, API 27), userdebug, SELinux i permissive-läge                                                                                                                                         |
-| Rapporterad firmware    | `lineage_starfire-userdebug 8.1.0 OPM7.181205.001 d41d2fdda0 test-keys`                                                                                                                                            |
-| Skärm                   | 1280×800, 8,0 tum (`ro.sf.lcd_density=260`), cirka 189 ppi                                                                                                                                                         |
-| RAM och lagring         | 1,8 GB / 7,8 GB på den rapporterade panelen                                                                                                                                                                        |
-| Root                    | Androids variant av `su` var tillgänglig för appen och root-hjälpprogrammet för ha-paneld var aktivt enligt rapporten                                                                                              |
-| Sensorer                | Androids sensorer för omgivningsljus och närhet finns med i det exporterade profilutkastet. Lenovo anger båda för den här produkten                                                                                |
-| Lysdiod                 | Ingen RGB-lysdiod på panelen stöds. Linux-posterna för lysdioder i diagnostikrapporten deklareras inte som någon användarstyrd lampa                                                                               |
-| Skärm av                | `keyevent`. Det har bekräftats att `KEYCODE_SLEEP` försätter Android i verkligt viloläge                                                                                                                           |
-
-<a id="screen-and-wake-behaviour"></a>
-
-## Skärmstyrning och väckning
-
-Profilen [`community-lenovo-thinksmart-view-lineageos.yaml`](https://github.com/panel-assistant/android/blob/main/docs/profiles/unofficial/community-lenovo-thinksmart-view-lineageos.yaml) ändrar metoden för att släcka skärmen från `brightness-zero` till `keyevent`. Då begär reglaget **Skärm** (**Screen**) i Home Assistant att Android ska gå i vila i stället för att sänka ljusstyrkan till firmwarens lägsta nivå, där skärmen fortfarande lyser. Det länkade `0.3.0`-utkastet matchar `lenovo starview` / `starfire` utan ett LineageOS-egenskapsvillkor. Profilrevision `0.4.0` (för panelappen 1.1.0+) lägger till `ro.lineage.device=starfire`, så Lenovos originalfirmware matchar aldrig.
-
-Vad som händer på själva panelen bekräftades i hårdvarutestet. Pekskärmen väcker inte panelen när den är i vila, men var och en av de fysiska volymknapparna gör det. Med profilen aktiv bekräftade bidragsgivaren sedan att Home Assistant kan dimma panelen, släcka den helt och väcka den igen ([#130](https://github.com/panel-assistant/android/issues/130#issuecomment-5606586655)). Kommandot `KEYCODE_WAKEUP` väckte inte panelen med den här firmwaren. När ha-paneld använder `keyevent` för väckning tar appen också kortvarigt ett wakelock som inte kräver förhöjd behörighet.
-
-Ingen PIN-kod, inget mönster och inget lösenord får vara inställt. Metoden med `keyevent` dimmar en låsskyddad panel i stället för att försätta den i vila, eftersom en väggmonterad panel annars kan fastna på en skärm som kräver att användaren låser upp den.
-
-<a id="sensors-and-other-hardware"></a>
-
-## Sensorer och annan hårdvara
-
-Det exporterade enhetsutkastet innehöll observationer från Android om både omgivningsljus och närhet, och Lenovos produktspecifikation anger samma sensorer. Profilen anger därför Androids vanliga sensordrivrutin utan enhetsspecifika tröskelvärden eller kalibrering. Kontrollera efter aktivering att båda värdena reagerar på fysiska förändringar.
-
-Lenovo anger kamera och mikrofon i specifikationerna för ThinkSmart View-varianterna. Ingen av funktionerna för bild- eller ljudupptagning har bekräftats på den här firmwaren från gemenskapen. De förblir inaktiverade i den här profilrevisionen. Profilen lämnar också GPIO- och Linux-namnen för lysdioder i diagnostikrapporten orörda, eftersom ingen stödd metod för att låta användaren styra en lysdiod har påvisats.
+Projektet har inte validerat profilen och panelappen väljer den aldrig automatiskt. En bidragsgivare [rapporterade profilen](https://github.com/panel-assistant/android/issues/130) och [bekräftade](https://github.com/panel-assistant/android/issues/130#issuecomment-5606586655) att Home Assistant kan dimma panelen, släcka den helt och väcka den igen. Det gällde den firmware som anges i [Hårdvarudetaljer](#hardware-details).
 
 <a id="first-activation"></a>
 
 ## Första aktiveringen
 
-Följ [anvisningarna i gemenskapens profilkatalog](/sv/reference/profiles/community/) för att importera [`community-lenovo-thinksmart-view-lineageos.yaml`](https://github.com/panel-assistant/android/blob/main/docs/profiles/unofficial/community-lenovo-thinksmart-view-lineageos.yaml) (det länkade `0.3.0`-utkastet saknar villkoret `ro.lineage.device=starfire` som lades till i profilrevision `0.4.0` för panelappen 1.1.0+), validera profilen och aktivera den medan någon står vid panelen. Efter omstarten:
+Stå kvar framför panelen under hela processen.
 
-1. Kontrollera att `Unofficial Lenovo ThinkSmart View (LineageOS)` är den aktiva profilen och att panelen inte har fallit tillbaka till Generic.
-2. Stäng av **Skärm** i Home Assistant och kontrollera att Android går helt i vila.
-3. Slå på **Skärm** i Home Assistant och kontrollera att kontrollpanelen visas igen utan låsskärm. Om detta misslyckas använder du en fysisk volymknapp för att återfå åtkomst.
-4. Kontrollera att enbart beröring inte väcker panelen, som i det ursprungliga hårdvarutestet.
-5. Kontrollera att värdena för omgivningsljus och närhet reagerar på fysiska förändringar.
-6. Prova återställningsförfarandet i gemenskapens anvisningar medan någon fortfarande är vid panelen, innan du förlitar dig på profilen i obevakad drift.
+1. Ta bort eventuell PIN-kod, eventuellt låsmönster eller lösenord och ställ inte in något sådant senare. Om ett skärmlås är inställt dimmas panelen bara när du stänger av **Skärm**, eftersom den annars kan fastna på låsskärmen när den väcks.
+2. Ladda ned [`community-lenovo-thinksmart-view-lineageos.yaml`](https://github.com/panel-assistant/android/blob/main/docs/profiles/unofficial/community-lenovo-thinksmart-view-lineageos.yaml) för panelappen 1.1.0-rc1 eller senare. Om du har panelappen 1.0 laddar du ned det [äldre utkastet `0.3.0`](https://github.com/panel-assistant/android/blob/v1.0.11/docs/profiles/unofficial/community-lenovo-thinksmart-view-lineageos.yaml), som inte kontrollerar om enheten kör LineageOS.
+3. Följ [anvisningarna för gemenskapsprofiler](/sv/reference/profiles/community/#trying-a-community-profile-safely) för att importera, kontrollera och aktivera filen.
+4. Efter omstarten kontrollerar du att den aktiva profilen är `Unofficial Lenovo ThinkSmart View (LineageOS)` och inte Generic. Dimning fungerar bara om panelappen har [behörigheten **Ändra systeminställningar**](/sv/home-assistant/repairs/#panel-permissions).
+5. Stäng av **Skärm** i Home Assistant och kontrollera att panelen går helt i vila. Beröring ska inte väcka den.
+6. Slå på **Skärm** och kontrollera att kontrollpanelen visas igen utan låsskärm. Om skärmen förblir släckt trycker du på någon av volymknapparna.
+7. Kontrollera att värdena för omgivningsljus och närhet reagerar på fysiska förändringar.
+8. Prova att gå tillbaka till den tidigare profilen innan du lämnar panelen utan uppsikt. Det är det sista steget i anvisningarna för gemenskapsprofiler.
 
-Bidragsgivarens rapport gäller steg 2 och 3 på den rapporterade firmwaren. Det är vad `tested_firmware` dokumenterar.
+<a id="which-firmware-matches"></a>
+
+## Vilken firmware profilen matchar
+
+Den länkade profilen är avsedd för panelappen 1.1 eller senare och matchar `lenovo starview` / `starfire` endast om `ro.lineage.device=starfire` är inställt. Lenovos originalfirmware matchar aldrig profilen. Det äldre utkastet `0.3.0` för panelappen 1.0 saknar den kontrollen.
+
+Kör `adb shell getprop ro.lineage.device` för att kontrollera din version. Kommandot måste skriva ut `starfire`.
+
+<a id="hardware-details"></a>
+
+## Hårdvarudetaljer
+
+|                      |                                                                                                                                                                |
+| -------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Android-identitet    | modell `lenovo starview`, enhet `starfire`                                                                                                                     |
+| SoC                  | Qualcomm Snapdragon 624 / MSM8953, åtta Cortex-A53-kärnor (endast 32-bitars `armeabi-v7a` i användarutrymmet)                                                  |
+| Android              | LineageOS 15.1 (Android 8.1, API 27), userdebug, SELinux i permissive-läge                                                                                     |
+| Rapporterad firmware | `lineage_starfire-userdebug 8.1.0 OPM7.181205.001 d41d2fdda0 test-keys`                                                                                        |
+| Skärm                | 1280×800, 8,0 tum (`ro.sf.lcd_density=260`), cirka 189 ppi                                                                                                     |
+| RAM och lagring      | 1,8 GB / 7,8 GB på den rapporterade panelen                                                                                                                    |
+| Root                 | Enligt rapporten var både `su` med åtkomst för appen och root-hjälpprogrammet ha-paneld aktiva                                                                 |
+| Sensorer             | Omgivningsljus och närhet, utan enhetsspecifik kalibrering eller enhetsspecifika tröskelvärden. Reaktion på fysiska förändringar har inte bekräftats           |
+| Lysdiod              | Inga lysdioder stöds                                                                                                                                           |
+| Skärm av             | `keyevent`: `KEYCODE_SLEEP` försätter Android i verkligt viloläge. Med `brightness-zero` (ljusstyrka noll) lyser skärmen fortfarande                           |
+| Väckning             | Home Assistant eller någon av volymknapparna, inte beröring eller enbart `KEYCODE_WAKEUP`                                                                      |
+| Kamera och mikrofon  | Anges av Lenovo, men har inte verifierats här och ingår inte i profilen. Inställningarna **Kamera** och **Röstassistent** är avstängda från början om de finns |

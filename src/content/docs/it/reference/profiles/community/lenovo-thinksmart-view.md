@@ -1,51 +1,51 @@
 ---
 title: Lenovo ThinkSmart View (LineageOS)
-description: Note sulle evidenze relative al profilo della community per il Lenovo ThinkSmart View di un collaboratore, su cui è stato installato LineageOS 15.1 (Android 8.1) tramite flashing.
-sourceCommit: cb91a53b7fe4ae129274b56dae846d3dcc4a9eff
+description: Configura il profilo della community per un Lenovo ThinkSmart View su cui è stato installato LineageOS 15.1 (Android 8.1) tramite flashing.
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-:::caution
-Questo è un profilo della community utilizzabile solo tramite importazione, basato sul rapporto diagnostico di un collaboratore e su test dello schermo eseguiti con una persona presente, documentati su GitHub [#130](https://github.com/panel-assistant/android/issues/130). Descrive un Lenovo ThinkSmart View su cui è stato installato LineageOS 15.1 (Android 8.1) tramite flashing, non il firmware Lenovo di fabbrica. Non è incluso, selezionato automaticamente o convalidato dal progetto.
-:::
+Importa questo profilo della community per consentire a Home Assistant di spegnere completamente lo schermo e riaccenderlo. Con la sola luminosità a zero, lo schermo resta visibilmente illuminato. Il profilo è destinato solo a un ThinkSmart View che esegue già LineageOS 15.1 (Android 8.1), non al firmware Lenovo di fabbrica.
 
-Il pannello segnalato è un Lenovo ThinkSmart View con identità Android `lenovo starview` / `starfire`, che esegue un'immagine LineageOS 15.1 (Android 8.1) della community con accesso root. Il profilo Generic può ridurne la luminosità dopo che è stata concessa l'autorizzazione **Modifica impostazioni di sistema**, ma con la luminosità Android a zero lo schermo resta visibilmente illuminato perché questo firmware non espone alcun dispositivo Linux della classe backlight. Un test eseguito con una persona presente ha confermato che `KEYCODE_SLEEP` mette Android completamente in sospensione.
+Il progetto non ha convalidato questo profilo e l’app del pannello non lo seleziona mai automaticamente. Un collaboratore [lo ha segnalato](https://github.com/panel-assistant/android/issues/130) e ha [confermato](https://github.com/panel-assistant/android/issues/130#issuecomment-5606586655) che Home Assistant può ridurre la luminosità del pannello, spegnerlo completamente e risvegliarlo. La prova è stata eseguita con il firmware segnalato nei [dettagli hardware](#hardware-details).
 
-|                           |                                                                                                                                                                                                                                                               |
-| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Impronta del profilo      | modello `lenovo starview` e dispositivo `starfire` nella bozza `0.3.0` collegata; la revisione `0.4.0` del profilo (per l’app del pannello 1.1.0+) richiede anche `ro.lineage.device=starfire` in modo che il firmware Lenovo di fabbrica non corrisponda mai |
-| SoC                       | Qualcomm Snapdragon 624 / MSM8953, otto core Cortex-A53 (solo spazio utente `armeabi-v7a` a 32 bit)                                                                                                                                                           |
-| Android                   | LineageOS 15.1 (Android 8.1, API 27), userdebug, SELinux permissivo                                                                                                                                                                                           |
-| Firmware segnalato        | `lineage_starfire-userdebug 8.1.0 OPM7.181205.001 d41d2fdda0 test-keys`                                                                                                                                                                                       |
-| Display                   | 1280×800, 8,0 pollici (`ro.sf.lcd_density=260`), circa 189 ppi                                                                                                                                                                                                |
-| RAM / archiviazione       | 1.8 GB / 7.8 GB sul pannello segnalato                                                                                                                                                                                                                        |
-| Root                      | Nel rapporto risultavano attivi `su` di tipo Android accessibile alle app e l'helper root di ha-paneld                                                                                                                                                        |
-| Sensori                   | I sensori Android di luce ambientale e prossimità compaiono nella bozza del profilo esportata; Lenovo li elenca entrambi per questo prodotto                                                                                                                  |
-| LED                       | Nessun LED RGB del pannello supportato. Le voci LED di Linux nel rapporto diagnostico non sono dichiarate come luce destinata all'utente                                                                                                                      |
-| Spegnimento dello schermo | `keyevent`; è stato dimostrato che `KEYCODE_SLEEP` attiva una vera sospensione di Android                                                                                                                                                                     |
-
-## Comportamento dello schermo e del risveglio
-
-Il profilo [`community-lenovo-thinksmart-view-lineageos.yaml`](https://github.com/panel-assistant/android/blob/main/docs/profiles/unofficial/community-lenovo-thinksmart-view-lineageos.yaml) cambia il metodo di spegnimento dello schermo da `brightness-zero` a `keyevent`. In questo modo il controllo **Schermo** di Home Assistant richiede la sospensione di Android anziché portare la luminosità al minimo ancora visibile del firmware. La bozza `0.3.0` collegata confronta `lenovo starview` / `starfire` senza un controllo delle proprietà LineageOS; la revisione `0.4.0` del profilo (per l’app del pannello 1.1.0+) aggiunge `ro.lineage.device=starfire` in modo che il firmware Lenovo di fabbrica non corrisponda mai.
-
-Il test hardware ha stabilito il comportamento locale: il tocco non risveglia il pannello in sospensione, mentre uno qualsiasi dei due pulsanti fisici del volume lo risveglia. Con il profilo in uso, il collaboratore ha poi confermato che Home Assistant può ridurre la luminosità del pannello, spegnerlo completamente e risvegliarlo di nuovo ([#130](https://github.com/panel-assistant/android/issues/130#issuecomment-5606586655)). Un comando diretto `KEYCODE_WAKEUP` non ha risvegliato questo firmware, ma il percorso di risveglio keyevent di ha-paneld non si basa soltanto su quel comando; usa anche un impulso wakelock senza privilegi.
-
-Non deve essere configurato alcun PIN, sequenza o password. Il percorso keyevent rifiuta di mettere in sospensione un pannello protetto e ne riduce invece la luminosità, perché risvegliarlo su una schermata di inserimento delle credenziali può lasciare bloccato un dispositivo montato a parete.
-
-## Sensori e altro hardware
-
-La bozza del dispositivo esportata conteneva sia rilevazioni Android della luce ambientale sia rilevazioni di prossimità, e le specifiche del prodotto Lenovo elencano gli stessi sensori. Il profilo dichiara quindi il normale driver dei sensori Android, senza soglie o calibrazioni specifiche per il dispositivo. Dopo l'attivazione, conferma che entrambi i valori rispondano a cambiamenti reali.
-
-Lenovo elenca fotocamera e microfono tra i componenti hardware delle configurazioni ThinkSmart View, ma nessuno dei due percorsi di acquisizione è stato verificato su questo firmware della community. Restano disabilitati in questa revisione. Anche i nomi GPIO e LED di Linux presenti nel rapporto diagnostico vengono lasciati invariati, perché non è stato accertato alcun percorso supportato per un LED destinato all'utente.
+<a id="first-activation"></a>
 
 ## Prima attivazione
 
-Segui la [procedura del catalogo della community](/it/reference/profiles/community/) per importare [`community-lenovo-thinksmart-view-lineageos.yaml`](https://github.com/panel-assistant/android/blob/main/docs/profiles/unofficial/community-lenovo-thinksmart-view-lineageos.yaml) (la bozza `0.3.0` collegata non contiene il controllo `ro.lineage.device=starfire` aggiunto nella revisione `0.4.0` del profilo per l’app del pannello 1.1.0+), convalidarlo e attivarlo mentre qualcuno si trova davanti al pannello. Dopo il riavvio:
+Resta davanti al pannello per tutta la procedura.
 
-1. Conferma che il profilo attivo sia `Unofficial Lenovo ThinkSmart View (LineageOS)` e che il pannello non sia tornato a Generic.
-2. Disattiva **Schermo** da Home Assistant e conferma che Android entri completamente in sospensione.
-3. Attiva **Schermo** da Home Assistant e conferma che la plancia ricompaia senza una schermata di blocco. Se ciò non avviene, usa un pulsante fisico del volume per ripristinare il funzionamento.
-4. Conferma che il solo tocco non risvegli il pannello, in accordo con il test hardware originale.
-5. Verifica che i valori di luce ambientale e prossimità rispondano a cambiamenti fisici.
-6. Mentre qualcuno è ancora davanti al pannello, prova la procedura di ripristino descritta nella guida della community prima di affidarti al profilo senza supervisione.
+1. Rimuovi eventuali PIN, sequenze o password e non impostarne in seguito. Se è impostata una di queste protezioni, disattivando **Schermo** si riduce solo la luminosità del pannello, perché al risveglio potrebbe restare bloccato sulla schermata di blocco.
+2. Per l’app del pannello 1.1.0-rc1 o successiva, scarica [`community-lenovo-thinksmart-view-lineageos.yaml`](https://github.com/panel-assistant/android/blob/main/docs/profiles/unofficial/community-lenovo-thinksmart-view-lineageos.yaml). Se usi l’app del pannello 1.0, scarica la [bozza precedente `0.3.0`](https://github.com/panel-assistant/android/blob/v1.0.11/docs/profiles/unofficial/community-lenovo-thinksmart-view-lineageos.yaml), che non verifica la presenza di LineageOS.
+3. Importa, verifica e attiva il file seguendo la [procedura per i profili della community](/it/reference/profiles/community/#trying-a-community-profile-safely).
+4. Dopo il riavvio, conferma che il profilo attivo sia `Unofficial Lenovo ThinkSmart View (LineageOS)` e non Generic. La riduzione della luminosità funziona solo se l’app del pannello dispone dell’[autorizzazione **Modifica impostazioni di sistema**](/it/home-assistant/repairs/#panel-permissions).
+5. Disattiva **Schermo** da Home Assistant e conferma che il pannello entri completamente in sospensione. Il tocco non dovrebbe risvegliarlo.
+6. Attiva **Schermo** e conferma che la plancia ricompaia senza una schermata di blocco. Se lo schermo resta spento, premi uno dei due pulsanti del volume.
+7. Verifica che i valori di luce ambientale e prossimità rispondano a cambiamenti reali.
+8. Prima di lasciare il pannello incustodito, prova a ripristinare il profilo precedente. È l’ultimo passaggio della procedura per i profili della community.
 
-Il rapporto del collaboratore copre i passaggi 2 e 3 sul firmware segnalato, ed è questo che `tested_firmware` registra.
+<a id="which-firmware-matches"></a>
+
+## Firmware compatibili
+
+Il profilo collegato è destinato all’app del pannello 1.1 o successiva e riconosce `lenovo starview` / `starfire` solo se è impostata la proprietà `ro.lineage.device=starfire`. Il firmware Lenovo di fabbrica non soddisfa mai questo requisito. La bozza precedente `0.3.0` per l’app del pannello 1.0 non esegue questo controllo.
+
+Per verificare la tua build, esegui `adb shell getprop ro.lineage.device`. Il comando deve restituire `starfire`.
+
+<a id="hardware-details"></a>
+
+## Dettagli hardware
+
+|                           |                                                                                                                                                                         |
+| ------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Identità Android          | modello `lenovo starview`, dispositivo `starfire`                                                                                                                       |
+| SoC                       | Qualcomm Snapdragon 624 / MSM8953, otto core Cortex-A53 (solo spazio utente `armeabi-v7a` a 32 bit)                                                                     |
+| Android                   | LineageOS 15.1 (Android 8.1, API 27), userdebug, SELinux permissivo                                                                                                     |
+| Firmware segnalato        | `lineage_starfire-userdebug 8.1.0 OPM7.181205.001 d41d2fdda0 test-keys`                                                                                                 |
+| Display                   | 1280×800, 8,0 pollici (`ro.sf.lcd_density=260`), circa 189 ppi                                                                                                          |
+| RAM / archiviazione       | 1,8 GB / 7,8 GB sul pannello segnalato                                                                                                                                  |
+| Root                      | Nella segnalazione risultavano attivi `su`, accessibile alle app, e l’helper root ha-paneld                                                                             |
+| Sensori                   | Luce ambientale e prossimità, senza calibrazione o soglie specifiche per il dispositivo. Risposta a cambiamenti reali non confermata                                    |
+| LED                       | Nessun LED supportato                                                                                                                                                   |
+| Spegnimento dello schermo | `keyevent`: `KEYCODE_SLEEP` mette Android completamente in sospensione. `brightness-zero` (luminosità a zero) lascia lo schermo visibilmente illuminato                 |
+| Risveglio                 | Tramite Home Assistant o uno dei due pulsanti del volume, non con il tocco o con il solo `KEYCODE_WAKEUP`                                                               |
+| Fotocamera e microfono    | Elencati da Lenovo, non verificati qui e non inclusi nel profilo. Le impostazioni **Fotocamera** e **Assistente vocale**, se disponibili, sono inizialmente disattivate |

@@ -1,115 +1,133 @@
 ---
 title: Architektur der Geräteprofile
-description: Wie die Panel-App pro Dienstlaufzeit ein unveränderliches Profil ermittelt, Panels zuordnet und Hardwarewissen von kompilierten Treibern trennt.
-sourceCommit: e0363f58e1f5d1e1ef290e2bc3b240e3a89b015c
+description: Wie die Panel-App ein Profil auswählt, welche Möglichkeiten und Grenzen ein Profil hat und was passiert, wenn es versagt.
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-Jedes unterstützte Panel hat genau ein maßgebliches Profil. Darin steht, was ha-paneld für diese Hardware gesondert behandelt. Allgemeine Funktionsmodule nutzen das ermittelte Profil, sodass hardwarespezifische Pfade und Besonderheiten zentral hinterlegt sind. Damit lässt sich an einer Stelle nachlesen, was ha-paneld für das jeweilige Panel tut.
+Wie du ein Profil erstellst, testest oder änderst, erfährst du unter [Laufzeitprofile für Panels](/de/reference/profiles/).
 
-Profile sind versionierte YAML-Dokumente, die zur Laufzeit geladen werden. ha-paneld liefert unveränderliche Profile für die vom Projekt betreute Hardware mit. Administratoren können lokale Revisionen einsehen, abspalten, importieren und aktivieren, ohne die Android-App neu zu bauen. Beide Quellen durchlaufen denselben Parser, dieselbe Validierung und Zuordnung und nutzen denselben Katalog kompilierter Treiber. Das zur Laufzeit geladene YAML bündelt die Hardwarekenntnisse zu einem Panel unabhängig vom Veröffentlichungszyklus der App. Die kompilierten Treiber setzen die einzelnen Funktionen um.
+Ein Profil ist eine YAML-Datei mit Angaben zu einem bestimmten Paneltyp. Ein Panel verwendet immer nur ein Profil gleichzeitig. Die App trifft ihre Auswahl in dieser Reihenfolge:
 
-Die Anleitung zum Erstellen findest du unter [Laufzeitprofile für Panels](/de/reference/profiles/). Das Dokumentmodell beschreibt [Profilformat und Kompatibilität](/de/reference/profiles/format/).
+1. Die genaue Profilrevision, die du für das Panel ausgewählt hast. Das ist ein fixiertes Profil.
+2. Das mitgelieferte Profil, das am besten zum Panel passt.
+3. Die mitgelieferte Datei `generic.yaml`, wenn nichts passt oder die besten Treffer exakt gleichauf liegen.
+4. Ein Notfallmodus ohne Hardwarefunktionen, wenn `generic.yaml` fehlt oder ungültig ist. Du kannst das Panel weiterhin lokal verwalten.
+
+Wenn das Panel das falsche Profil verwendet oder ein neues Profil schlecht funktioniert, wähle ein anderes aus:
+
+- **Panel Assistant 1.1 mit der Panel-App 1.1:** Öffne in Home Assistant **Alle Panels** → **Profile**. Suche das Panel unter **Deine Panels** und wähle **Automatisch** oder [ein anderes Profil](/de/reference/profiles/#panel-assistant-11).
+- **Panel-App 1.0:** Öffne auf dem Panel die [Seite **Profil**](/de/reference/profiles/#panel-app-10), wähle ein anderes Profil und dann **Aktivieren**. Mit **Zurücksetzen** kehrst du zum vorherigen funktionsfähigen Profil zurück.
+
+<a id="before-you-save-or-activate"></a>
+
+## Vor dem Speichern oder Aktivieren
+
+In Panel Assistant 1.1 zeigt **Prüfen** Validierungsprobleme und Unterschiede zum aktiven Profil des ausgewählten Panels an. Die Funktion warnt nicht vor den folgenden riskanten Einstellungen. Prüfe das YAML vor dem Speichern darauf, denn beim Speichern können auch die Panels aktualisiert werden, die diesem Profil folgen:
+
+- von Root kontrollierte Pfade;
+- Schreibzugriffe auf Relais oder GPIO;
+- Lesezugriffe und exklusive Zugriffe auf evdev;
+- empfohlene Intents zum Deaktivieren von Paketen;
+- Metadaten zu älteren WebView-Artefakten;
+- ein lokales Profil, das die ID eines mitgelieferten Profils wiederverwendet.
+
+Die Vorschau auf der Seite **Profil** in Version 1.0 weist auf diese Risiken hin.
 
 <a id="profile-versus-driver"></a>
 
 ## Aufgaben von Profilen und Treibern
 
-Ein Profil beschreibt Hardwaredaten und wählt Mechanismen aus. Ein Treiber setzt einen solchen Mechanismus um.
+- **Profil**: Enthält die Panel-Identität, Zuordnungsregeln, benannte Strategien, mögliche Funktionen, Treibereinstellungen und [weitere Felder](/de/reference/profiles/format/).
+- **Treiber**: In die App integrierter Code, der einen Hardwaremechanismus prüft oder steuert.
 
-- **Profil**. Panel-Identität, Regeln für den Gerätefingerabdruck, benannte Strategien für Firmware und Modell, mögliche Funktionen, typisierte Treiberparameter, Metadaten zu Display, Sensoren und SoC, passive Referenzlinks, Update-Empfehlungen und Hinweise zum Zugriff.
-- **Treiber**. Kompilierter Code, der eine Android-API, einen Geräteknoten, eine sysfs-Klasse, einen Helper-Befehl oder einen anderen Mechanismus mit begrenztem Umfang prüft oder nutzt.
+Ein Profil kann nur Treiber auswählen, die in der laufenden App bereits vorhanden sind. Es darf weder Code, Skripte, Ausdrücke, bedingte Patches, Shell-Befehle, Helper-Verben, native Bibliotheken, ioctl-Nutzdaten noch ein neues Protokoll enthalten. Ein neuer Mechanismus muss zuerst mit einer neuen App-Version eingeführt werden.
 
-Diese Trennung dient der Sicherheit und Wartbarkeit. Ein importiertes Profil kann nur Treiber auswählen, die der laufende Kern kennt. Es kann weder ausführbaren Code noch Shell-Befehle, Helper-Verben, native Bibliotheken, ioctl-Nutzdaten oder ein neues Protokoll enthalten. HTTPS-Produkt- und Referenzlinks werden ausschließlich angezeigt. ha-paneld ruft diese Links nie ab und wertet sie nie als Eingabe für die Provisionierung aus. Ein neuer Mechanismus erfordert die übliche Implementierung und Veröffentlichung in ha-paneld. Sobald er im Katalog steht, können weitere Panels ihn in YAML auswählen.
+Auf der Seite **Profil** in Version 1.0 meldet **YAML validieren**, wenn der App ein Treiber fehlt. Im Editor von Version 1.1 validiert das ausgewählte Panel das YAML.
 
-<a id="one-resolved-profile-per-service-lifetime"></a>
+Produkt- und Referenzlinks verwenden HTTPS und dienen nur zur Anzeige. Die App ruft sie nie ab.
 
-## Ein ermitteltes Profil pro Dienstlaufzeit
+<a id="activation"></a>
 
-Der Vordergrunddienst ermittelt das Profil einmal beim Start. Er gibt dasselbe unveränderliche Ergebnis an Sensoren, Hardware-Controller, die HTTP-Oberfläche und die Entitäten von Panel Assistant weiter. Deshalb erfordert ein Profilwechsel einen Neustart des Dienstes. Änderten sich einzelne Felder im laufenden Betrieb, könnten langlebige Controller, evdev-Listener und Home-Assistant-Entitäten unterschiedliche Annahmen über das Panel treffen.
+## Aktivierung
 
-Die panelinterne Aktivierung, wie sie die eigenständige Seite **Profil** der veröffentlichten App 1.0 anbietet, läuft so ab:
+Bei einem Profilwechsel startet der Dienst der App neu. Auf der Seite **Profil** in Version 1.0 läuft das so ab:
 
-1. Nicht vertrauenswürdiges YAML einlesen und prüfen, ohne den Laufzeitzustand zu ändern.
-2. Den exakten Hash des Kandidaten, das Ergebnis der Kompatibilitätsprüfung und der Zuordnung, die Risiken und die Unterschiede zur aktiven Revision anzeigen.
-3. Eine unveränderliche, inaktive Revision speichern. Speichern und Importieren allein ändern die Auswahl nie.
-4. Bei ausdrücklicher Aktivierung die gewünschte exakte Revision und Generation vermerken, die HTTP-Antwort zurückgeben und danach den Dienst neu starten.
-5. Jeden Controller anhand dieser Revision ermitteln und erstellen.
-6. Die Aktivierung erst dann als erfolgreich markieren, wenn der Start den vorgeschriebenen Prüfpunkt erreicht.
-7. Wenn die Auflösung oder der Start fehlschlägt oder der Dienst nicht hochkommt, die letzte als funktionsfähig bekannte Revision auswählen und den Dienst vorsichtig neu starten.
+1. Die App validiert das YAML, ohne den laufenden Betrieb des Panels zu ändern.
+2. Sie zeigt den Hash der vorgeschlagenen Revision, die Kompatibilität, das Zuordnungsergebnis, die Risiken und die Unterschiede zur aktiven Revision an.
+3. Beim Speichern oder Importieren wird eine inaktive Revision abgelegt, die sich nicht bearbeiten lässt.
+4. Wenn du genau diese Revision aktivierst, speichert die App deine Auswahl und startet den Dienst neu.
+5. Die App stuft die Aktivierung erst als erfolgreich ein, wenn beim Start der erforderliche Prüfpunkt für die Funktionsfähigkeit erreicht ist.
+6. Wenn sich das Profil nicht laden lässt oder der Start fehlschlägt, wählt die App die letzte als funktionsfähig bekannte Revision aus und startet neu.
 
-In Schritt 4 kommt die HTTP-Antwort _vor_ dem Neustart. So erfährt der Aufrufer das Ergebnis, bevor die Verbindung abbricht.
+### Panel Assistant 1.1
 
-Die Panel-App hält die lokale Verwaltung auch bei einem Profilfehler verfügbar. Kann kein installiertes panelspezifisches Profil ausgeführt werden, greift ha-paneld normalerweise auf das mitgelieferte `generic.yaml` zurück. Fehlt auch dieses Profil oder ist es beschädigt, bleibt die lokale Verwaltung über einen Notfallmodus ohne Hardwarefähigkeiten zugänglich.
+Mit der Panel-App 1.1 liegt die Profilbibliothek in Home Assistant:
 
-In Panel Assistant 1.1 mit der Panel-App 1.1 liegt die verwaltete Profilbibliothek in Home Assistant. **Prüfen** prüft nicht gespeichertes YAML auf einem ausgewählten Panel. **Profil speichern** legt eine Bibliotheksrevision ab und kann die Revision der zugewiesenen Panels aktualisieren. Eine Zuweisung für ein einzelnes Panel hat Vorrang vor einem gemeinsamen Standard für den Gerätetyp. Bei der Übertragung prüft das Panel das Profil weiterhin selbst und aktiviert es mit einem Neustart. Die **Wiederherstellung** ist von der Bibliothek getrennt. Eine zentrale Zuweisung oder Standardregel kann eine Wiederherstellung übersteuern oder verhindern.
+- **Profil speichern** legt eine Bibliotheksrevision ab und kann die Panels aktualisieren, denen dieses Profil zugewiesen ist.
+- Ein für ein einzelnes Panel festgelegtes Profil hat Vorrang vor dem Standardprofil für seinen Typ.
+- Das Panel validiert das Profil weiterhin selbst und startet zur Aktivierung neu.
+- Die **Wiederherstellung** ist von der Bibliothek getrennt. Eine zentrale Zuweisung oder Standardregel kann eine Wiederherstellung übersteuern oder verhindern.
 
-<a id="sources-and-immutability"></a>
+<a id="sources"></a>
 
-## Quellen und unveränderliche Revisionen
+## Quellen
 
-Mitgelieferte Revisionen liegen im APK und lassen sich weder bearbeiten noch löschen. Beim Bearbeiten entsteht eine vollständige lokale Abspaltung, sodass die lokale Datei nie von verborgenem, veränderlichem Zustand in der mitgelieferten Kopie abhängt. Die mitgelieferten Dateien stehen im ha-paneld-Repository unter [`app/src/main/assets/device-profiles`](https://github.com/panel-assistant/android/tree/main/app/src/main/assets/device-profiles).
+[Mitgelieferte Profile](https://github.com/panel-assistant/android/tree/main/app/src/main/assets/device-profiles) sind im APK enthalten und lassen sich weder bearbeiten noch löschen. Beim Bearbeiten entsteht eine lokale Kopie.
 
-Das Panel speichert importierte Revisionen anhand der stabilen Profil-ID und des kleingeschriebenen SHA-256-Hashes des exakten YAML-Inhalts. Vorschau-Token binden den panelinternen Import an die zuvor geprüften Bytes. Die Kataloggenerationen des Panels verhindern, dass eine veraltete Aktion nach einer Änderung durch einen anderen Administrator eine andere Revision auswählt.
-
-Das Panel verwendet entweder eine ausdrücklich fixierte Revision oder die automatische Profilauswahl. Das Speichern einer inaktiven Revision auf dem Panel ändert diese Auswahl nicht.
+Das Panel speichert jede importierte Revision anhand der Profil-ID und des kleingeschriebenen SHA-256-Hashes des exakten YAML-Inhalts. Beim Import auf dem Panel wird nur genau das YAML gespeichert, das du in der Vorschau gesehen hast.
 
 <a id="matching"></a>
 
 ## Profilzuordnung
 
-Die automatische Zuordnung hat keine Seiteneffekte. Sie nutzt nur unveränderliche Build-Daten: Android-Build-Modell, Build-Gerät, Produktversionseigenschaft des Herstellers und Android-Build-Anzeige-ID (`ro.build.display.id`, im Profil-YAML als `build_display` abgeglichen). Sie prüft kein sysfs und führt keine privilegierten Befehle aus.
+Für die Zuordnung liest die App das Android-Build-Modell, das Build-Gerät, die Produktversion des Herstellers und die Build-Anzeige-ID aus. `ro.build.display.id` heißt im YAML `build_display`. Die Panel-App 1.1 berücksichtigt weitere Angaben wie Board, Hardware und OEM-Marke. Siehe die [vollständige Liste](/de/reference/profiles/format/#match).
 
-Mitgelieferte exakte Produktkennungen werden vor allgemeinen Regeln für Referenzplattformen wie `px30`, `rk3326`, `rk3566` und `rk3576` ausgewertet, da Geräte unterschiedlicher Hersteller denselben SoC verwenden können. Die Auswahl vergleicht zuerst die höchste Priorität einer passenden Gruppe und dann die Profilpriorität. Bei exaktem Gleichstand fällt sie sicher auf das mitgelieferte Generic-Profil zurück. Ist die Datei nicht verfügbar, greift die Ausweichkonfiguration ohne Hardwarefunktionen. Dank der zweistufigen Reihenfolge kann ein Profil sowohl eine exakte Kennung als auch eine Kompatibilitätsregel mit niedrigerer Priorität enthalten, ohne dass die breitere Regel die exakte Regel eines anderen Produkts verdrängt. Lokale Zuordnungsregeln und solche aus der Community erscheinen nur in der Vorschau und fließen nie in die automatische Auswahl ein. Eine lokale Revision kann die mitgelieferte Erkennung nur durch ausdrückliche Aktivierung übergehen. Nach dem Fixieren behält das Panel genau diese Revision bei, auch wenn später weitere Profile importiert werden.
+Mehrere Boards melden `px30_evb`. Deshalb prüft Version 1.1 zusätzlich die installierten Pakete, bestimmte Systemdateien sowie Größe und Pixeldichte des Bildschirms. Bei der Zuordnung schreibt die App weder auf die Hardware noch führt sie privilegierte Befehle aus.
 
-Die Profilauswahl läuft in dieser Reihenfolge ab.
+Exakte Produkttreffer haben Vorrang vor mitgelieferten Ausweichprofilen für Plattformen wie `px30`, `rk3326`, `rk3566` und `rk3576`. Die App vergleicht zuerst die höchste Priorität einer passenden Gruppe und dann die Profilpriorität.
 
-1. Eine ausdrücklich fixierte Revision verwenden, falls vorhanden.
-2. Andernfalls unveränderliche Build-Daten lesen und mitgelieferte Profile sammeln, auf die die exakte Produktkennung oder eine Regel für die Referenzplattform zutrifft.
-3. Die Kandidaten zuerst nach der höchsten Priorität einer passenden Gruppe und dann nach der Profilpriorität ordnen.
-4. Auf das mitgelieferte `generic.yaml` zurückfallen, wenn nichts passt oder die besten Kandidaten exakt gleichauf liegen.
-5. Auf die Ausweichkonfiguration ohne Hardwarefunktionen zurückfallen, wenn das mitgelieferte Generic-Profil fehlt oder ungültig ist.
+Lokale Profile und Community-Profile musst du aktivieren oder zuweisen. Das Panel lehnt solche Profile ab, wenn ihre Regeln nicht zum Panel passen. In Version 1.1 kann es ein mitgeliefertes Profil für ein anderes Modell akzeptieren. Prüfe deshalb zuerst das Modell. Bei einem fixierten Profil behält das Panel genau die gewählte Revision bei, auch wenn du eine neuere importierst.
 
-Bei einem uneindeutigen Ergebnis verwendet das Panel zunächst Generic und nötigenfalls die Ausweichkonfiguration. So muss ha-paneld keine Hardwareeigenschaften erraten.
+Benannte, in die App integrierte Strategien können aus diesen Angaben einige Werte ableiten, etwa die Modellbezeichnung oder die Pixeldichte.
 
-Benannte, im Kern implementierte Strategien können aus denselben Daten wenige, klar begrenzte Werte ableiten. Eine Produktvariante kann etwa die lokale Modellbezeichnung oder die empfohlene Displaydichte ändern. Das Schema bietet weder allgemeines Scripting noch beliebige Ausdrücke oder bedingte Änderungen am Profil. Profile können eine gemessene Näherungskalibrierung enthalten, darunter Messwerte für den freien Sensor und für Nähe sowie ein validiertes Winkmuster. Die Laufzeit prüft vor der Verwendung weiterhin die tatsächliche Datenquelle.
+<a id="live-checks"></a>
 
-<a id="the-rule-that-keeps-profiles-from-being-brittle"></a>
+## Prüfungen zur Laufzeit
 
-## Laufzeitprüfungen machen Profile robuster
+Wo Android eine zuverlässige Prüfung ermöglicht, prüft der Treiber, ob die Hardware vorhanden und erreichbar ist.
 
-Ein Profil nennt **mögliche Funktionen und Besonderheiten**. Der zuständige Treiber prüft sie weiterhin zur Laufzeit, wenn die Plattform eine zuverlässige Prüfung erlaubt. Das Profil gibt an, wo oder wie gesucht wird. Die Prüfung zeigt, ob die Schnittstelle tatsächlich vorhanden und erreichbar ist.
+- **Generic ist zurückhaltend.** Es kann zum Beispiel Standard-Android-Sensoren und verfügbare CPU-Governors nutzen. Relais, evdev-Tasten, herstellerspezifische Funkmodule, Klimasteuerchips und Update-Artefakte bleiben außen vor.
+- **Generic kann Root nutzen.** Wenn das Panel das übliche Android-`su` bereitstellt, versucht Generic, es etwa für Screenshots und die Einstellung der CPU-Geschwindigkeit zu nutzen.
+- **Ein Profil gewährt keinen Root-Zugriff.** Ein Root-Treiber ist nicht verfügbar, wenn die Laufzeitprüfungen für `su` oder den Helper fehlschlagen.
+- **Fehlende Funktionen werden gemeldet.** Oberfläche und Diagnose zeigen, was funktioniert und wo der Zugriff fehlt.
 
-Einige Angaben lassen sich nicht allgemein ermitteln und bleiben deshalb ausdrücklich im Profil hinterlegt. Dazu gehören das SoC-Modell und die CPU-Kernklasse, ein eigener Knoten für die Tastenbeleuchtung, eine evdev-Tastenzuordnung, firmwareabhängiges Sensorverhalten, die physische Pixeldichte des Bildschirms und die ID eines als funktionsfähig bekannten, vom Kern bereitgestellten Update-Artefakts. URL, Version und Signaturgeber-Hash dieses Artefakts sind fest in den Kern einkompiliert. Beim Teilen eines Profils müssen solche Angaben belegt und auf ihre Kompatibilität geprüft werden.
+Einige Angaben lassen sich nicht automatisch ermitteln und müssen deshalb aus dem Profil stammen:
 
-Das hat folgende Auswirkungen.
+- SoC-Modell und CPU-Kernklasse;
+- ein eigener Knoten für die Tastenbeleuchtung;
+- evdev-Tastenzuordnung;
+- firmwareabhängiges Sensorverhalten;
+- physische Pixeldichte des Bildschirms in PPI;
+- die ID eines als funktionsfähig bekannten Update-Artefakts. Seine URL, seine Version und der Hash des Signaturgebers sind fest in die App integriert.
 
-- **Generic ist zurückhaltend.** Standard-Android-Sensoren, verfügbare CPU-Governors und andere sichere Schnittstellen können beobachtet werden. Relais, evdev-Tasten, Herstellerfunkmodule, Klimasteuerchips, Update-Artefakte und privilegierte Pfade bleiben außen vor, bis ein geprüftes Profil sie deklariert.
-- **Eine Deklaration erteilt keine Berechtigung.** Ein Root-Treiber ist nicht verfügbar, wenn die Laufzeitprüfungen für `su` oder den Helper fehlschlagen.
-- **Funktionen richten sich nach dem tatsächlich verfügbaren Zugriff.** Oberfläche und Diagnose unterscheiden zwischen einer Deklaration, tatsächlicher Verfügbarkeit und einem fehlenden Berechtigungsweg.
-- **Profile erweitern das Helper-Protokoll nie.** Root- und Helper-Befehle bleiben unabhängig vom YAML kompiliert, authentifiziert, auf eine Positivliste beschränkt und im Umfang begrenzt.
+Ein Profil kann auch Messwerte zur Kalibrierung des Näherungssensors enthalten. Vor der Verwendung prüft die App den Sensor zur Laufzeit.
 
 <a id="generic-passive-draft"></a>
 
 ## Passiver Generic-Entwurf
 
-Für ein nicht erkanntes Panel lässt sich ein Entwurf exportieren, der nur auf passiv ermittelten Daten beruht. Die Entwurfserstellung liest den unveränderlichen Fingerabdruck und klar begrenzte Android-Daten. Sie darf weder auf Hardware schreiben noch Einstellungen ändern, `su` ausführen, den Helper aufrufen oder auf Verdacht aktive Prüfungen vornehmen.
+Wenn ein Panel Generic verwendet, kannst du auf der Seite **Profil** in Version 1.0 mit **Geräteentwurf erstellen** ein Ausgangsprofil erzeugen. Dabei schreibt die App weder auf die Hardware noch prüft sie diese aktiv. Sie ändert auch keine Einstellungen, führt `su` nicht aus und ruft den Helper nicht auf.
 
-Der Entwurf enthält absichtlich unbekannte Werte und TODO-Einträge. Er gibt der Community einen sicheren und reproduzierbaren Ausgangspunkt zum Erstellen eines Profils. Dateinamen und Angaben von Händlern reichen als Belege für Hardwarefunktionen nicht aus. Siehe [Mit Generic beginnen](/de/reference/profiles/#mit-generic-beginnen).
+Unbekannte Werte sind gekennzeichnet. Siehe [Mit Generic beginnen](/de/reference/profiles/#starting-from-generic).
+
+Der Editor von Panel Assistant 1.1 hat keine solche Schaltfläche. Verwende als Ausgangspunkt das [minimale Community-Beispiel](https://github.com/panel-assistant/android/blob/main/docs/profiles/examples/minimal-community.yaml).
 
 <a id="schema-and-compatibility"></a>
 
 ## Schema und Kompatibilität
 
-Das laufende System stellt die typisierte Schemabeschreibung und den Treiberkatalog für die Validierung bereit. In der veröffentlichten App 1.0 findest du diese Informationen auf der eigenständigen Seite **Profil**. Im Editor von Panel Assistant 1.1 liefert das ausgewählte Panel sein Schema und prüft das YAML. Gewöhnliche unbekannte Felder führen zu einem Validierungsfehler. Erforderliche Treiber- und Rezept-IDs müssen im laufenden Kern verfügbar sein, und nur Schema 2 wird als Dokumentformat angenommen. Gespeicherte Schema-1-Revisionen auf dem Panel lassen sich weiterhin erkennen, exportieren und löschen, aber weder aktivieren noch zur Wiederherstellung auswählen.
+- Nur Schema 2 wird als Format akzeptiert. Gespeicherte Schema-1-Revisionen lassen sich erkennen, exportieren und löschen, aber weder aktivieren noch zum Zurücksetzen verwenden.
+- Unbekannte Felder führen zu einem Validierungsfehler. Erforderliche Treiber- und Rezept-IDs müssen in der laufenden App vorhanden sein.
+- Nach einem Update validiert die App installierte Profile erneut. Eine inkompatible lokale Revision kann ein funktionsfähiges aktives Profil nicht ersetzen.
 
-Die Inhaltsversion eines Profils ist vom Dokumentschema unabhängig. Installierte Profile werden nach einem App-Update erneut validiert. Eine inkompatible lokale Revision kann ein funktionsfähiges aktives Profil nicht ersetzen.
-
-<a id="risks-highlighted-before-import"></a>
-
-## Risikohinweise vor dem Import
-
-Die Validierung trennt Verhalten mit besonders weitreichenden Folgen von gewöhnlichen Metadaten. Die Vorschau weist auf von Root kontrollierte Pfade, Schreibzugriffe für Relais oder GPIO, Lesezugriffe und exklusive Zugriffe auf evdev, Empfehlungen zum Deaktivieren von Paketen, ältere Metadaten zu WebView-Artefakten und lokale Profile hin, die eine mitgelieferte Zuordnung übergehen. Diese Hinweise dienen der Prüfung und erteilen keine Berechtigungen. Die Aktivierung erfordert weiterhin die Bestätigung der exakten Revision. Jeder Treiber erzwingt seine eigene Parameterprüfung und seine Laufzeitprüfungen.
-
-:::note
-Die Vertrauensgrenzen zur Laufzeit für den Profilimport, den Root-Helper, `su` und den HTTP-Zugriff im LAN beschreibt das [Sicherheitskonzept](/de/reference/security/).
-:::
+Informationen zum Root-, Helper- und Netzwerkzugriff findest du im [Sicherheitskonzept](/de/reference/security/).

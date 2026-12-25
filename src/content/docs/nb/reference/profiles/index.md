@@ -1,155 +1,124 @@
 ---
-title: Panelprofiler i drift
-description: Slik beskriver panelprofiler en modell av Android-veggpanel, og slik skriver, tester og aktiverer du en profil.
+title: Panelprofiler ved kjøring
+description: Slik skriver, tester og aktiverer du en profil for en bestemt modell av et Android-veggpanel.
 sidebar:
   label: Oversikt
   order: 0
-sourceCommit: faf4749b709b6d8fed83947ab1c421315c48c77d
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-Panelprofiler beskriver det som er spesielt for en bestemt modell av Android-veggpanel: hvordan ha-paneld gjenkjenner modellen, hvilke kompilerte maskinvaredrivere den kan bruke, kjente skjerm- og sensoregenskaper og eventuelle fastvareavhengige varianter. Profiler er YAML-filer som kan leses av mennesker. Du kan se gjennom, eksportere, redigere, importere og aktivere dem fra en kjørende ha-paneld-installasjon uten å bygge Android-appen på nytt.
+En profil er en tekstfil i YAML-format. Den forteller panelappen ha-paneld hvordan den skal gjenkjenne en panelmodell, og hvilke innebygde drivere den skal tillate.
 
-Denne siden viser hvordan du lager en profil. Se [referansen for format og kompatibilitet](/nb/reference/profiles/format/) for dokumentmodellen, [testing og feilsøking](/nb/reference/profiles/testing/) før du aktiverer maskinvarekontroller, og [veiledningen for deling og bidrag](/nb/reference/profiles/sharing/) før du publiserer en profil. Det finnes også en egen katalog med [fellesskapsprofiler](/nb/reference/profiles/community/). Du importerer disse filene manuelt, og de er ikke en del av den innebygde støtten.
+- **Panel Assistant 1.1 med panelapp 1.1:** [Bruk profilredigeringen i Home Assistant](#panel-assistant-11).
+- **Panelapp 1.0:** [Bruk profilsiden på panelet](#panel-app-10).
 
-Profilene som følger med appen, ligger i ha-paneld-repositoriet under [`app/src/main/assets/device-profiles`](https://github.com/panel-assistant/android/tree/main/app/src/main/assets/device-profiles).
+Åpne `http://<panel-ip>:8888/diag` og les linjen med `ha-paneld` for å se hvilken versjon av panelappen du har.
 
-![Panelets Profile-side i 1.0 med YAML for en medfølgende revisjon i redigeringsfeltet, merker for gjennomgang av anbefalinger om å deaktivere pakker, root-baner og metadata for WebView-artefakter, samt observerte enhetsopplysninger nedenfor](/screenshots/ui-profile-dark.png)
+Les [sjekklisten for testing](/nb/reference/profiles/testing/) først. Noen må være ved panelet hver gang du tester maskinvare eller pakker.
 
-<a id="what-a-profile-can-do"></a>
+## Panel Assistant 1.1
 
-## Hva en profil kan gjøre
+1. Åpne **Alle paneler** → **Profiler** i Home Assistant.
+2. Begynn på profilen. Ikke lim inn tekst over profilen som vises når siden åpnes. Den kan være i bruk.
+   - **Ny profil:** Velg **Ny profil**, og erstatt startteksten med din egen YAML-kode eller et [eksempel](#examples).
+   - **Endre en eksisterende profil:** Åpne profilen, velg **Rediger en kopi**, og endre kopien. Finn innstillingen du vil endre, i [formatreferansen](/nb/reference/profiles/format/#fields).
+3. Under **Kontroller på** velger du panelet og deretter **Kontroller**. Gå gjennom valideringen og sammenligningen. Ingenting er endret ennå.
+4. Når du lagrer en endring i en delt profil, kan alle panelene som er tilordnet profilen, bli oppdatert. Dette gjelder også frakoblede paneler når de kobler seg til igjen.
 
-En profil kan velge blant drivere og transformasjoner som ha-paneld allerede leverer, og angi parametere med definerte typer. Den kan beskrive maskinvareopplysninger, samsvarsregler, fastvarevarianter, skjermanbefalinger, mulige funksjoner og hvilket nivå av Android-rettigheter som kan være nyttig på panelet.
+   Velg **Lagre profil** for å lagre profilen i Home Assistant. Du må tilordne en ny eller kopiert profil før et panel bruker den.
 
-En profil kan ikke legge til kjørbar kode, skallkommandoer, kommandoer for hjelpetjenesten, ioctl-kall til kjernen, native biblioteker eller en ny maskinvareprotokoll. Hvis et panel trenger en mekanisme som ikke finnes i profilredigeringen eller formatreferansen, må den først implementeres og gjennomgås i selve ha-paneld. Denne avgrensningen gjør at en delt YAML-fil kan gjennomgås, og hindrer at profilen fungerer som et vilkårlig root-skript.
+5. Sørg for at noen er ved panelet, og bruk knappen **Prøv på** med panelets navn for å teste den nye eller kopierte profilen.
+6. Når appen er tilbake, kontrollerer du hvilken revisjon som kjører, og hvilke funksjoner som er tilgjengelige.
 
-Profiler gir heller ingen rettigheter. En privilegert driver forblir utilgjengelig med mindre tilgangsveien den krever, faktisk fungerer. Se [Rettigheter: standard Android og privilegerte tilgangsveier](#authority-standard-android-and-privileged-routes).
+For å gå tilbake finner du panelet under **Dine paneler** og velger **Automatisk** eller profilen panelet brukte før. **Rull tilbake til sist fungerende profil** under **Gjenoppretting** er deaktivert så lenge panelet har en profil du har valgt for det.
 
-<a id="quick-start-without-a-development-environment"></a>
+<a id="panel-app-10"></a>
 
-## Kom i gang uten et utviklingsmiljø
+## Panelapp 1.0
 
-Du trenger en ha-paneld-installasjon med profilstøtte og en nettleser. Android Studio, Gradle, Android SDK og en lokal kopi av repositoriet er ikke nødvendig.
-
-**Utgitt panelapp 1.0:** Bruk panelets frittstående side <span lang="en">**Profile**</span>.
-
-1. Åpne panelets enhetsside i Home Assistant, velg **Besøk** (<span lang="en">**Visit**</span> på engelsk), og åpne deretter <span lang="en">**Profile**</span>. Hvis du kobler til direkte, bruker du HTTP-porten som panelet rapporterer (`http://<panel-ip>:8888/profiles` med standardporten).
-2. Hvis ha-paneld allerede gjenkjenner panelet, bruker du <span lang="en">**Export**</span> til å ta vare på den nøyaktige aktive profilrevisjonen. Medfølgende profiler kan ikke endres. <span lang="en">**Fork**</span> lager en selvstendig lokal kopi for redigering.
-3. Hvis panelet bruker **Generic**, velger du <span lang="en">**Generate device draft**</span>. Utkastet inneholder panelets fingeravtrykk og eksplisitte verdier for det som er ukjent eller gjenstår å gjøre. Det gjetter ikke hvilken maskinvare som trenger privilegier, og kjører ingen aktiv sondering.
-4. Gi profilen en stabil ID med små bokstaver og en versjon, fyll ut opphavs- og kompatibilitetsmetadataene, og begynn med presise samsvarsregler. Bruk [eksemplet nedenfor](#examples) og [formatreferansen](/nb/reference/profiles/format/).
-5. Bruk <span lang="en">**Import**</span> og <span lang="en">**Validate YAML**</span> til å forhåndsvise kandidaten. Gå gjennom fingeravtrykket, driverne og maskinvarebanene, endringene i Home Assistant-entiteter og rettighetskravene.
-6. Velg <span lang="en">**Save revision**</span> for å lagre en uforanderlig, inaktiv lokal revisjon.
-7. Følg [sjekklisten for testing](/nb/reference/profiles/testing/). Sørg for at noen er fysisk til stede ved endringer i skjerm, inndata, LED, reléer, pakker eller annen privilegert funksjonalitet. <span lang="en">**Activate**</span> krever at du bekrefter den nøyaktige revisjonen, og starter panelappen på nytt.
-8. Etter omstart kontrollerer du at forventet revisjon, funksjoner og Home Assistant-entiteter er aktive, og tester <span lang="en">**Rollback**</span>. Hvis en aktivering mislykkes, kan panelet gå tilbake til den siste fungerende revisjonen.
-
-**Panel Assistant 1.1 med panelapp 1.1:** Åpne **Alle paneler** → **Profiler** i Home Assistant. Ved bruk av eldre integrasjoner viser den kompatible 1.1-panelappen til veiledning på den innebygde siden.
-
-1. Lim inn YAML-koden i redigeringsfeltet. Under **Kontroller på** velger du målpanelet og deretter **Kontroller**. Gå gjennom panelets validering og sammenligning før du lagrer. Kontrollen endrer verken biblioteket eller det kjørende panelet.
-2. Velg **Lagre profil** for å lagre revisjonen i Home Assistant. Du må tilordne en ny, uavhengig profil før et panel bruker den. Når du lagrer en oppdatering av en delt profil, kan panelene den er tilordnet, oppdateres automatisk. Dette gjelder også frakoblede paneler når de kobler seg til igjen.
-3. Sørg for at noen er fysisk til stede, og bruk knappen **Prøv på…** med navnet på det valgte panelet for å teste en uavhengig profil. Kontroller den kjørende revisjonen og funksjonene når appen er tilbake. Velg panelet under **Panelverktøy**, og åpne **Gjenoppretting** for å se hvilke handlinger som er tilgjengelige. En sentral tilordning eller standardregel kan overstyre eller hindre en gjenopprettingshandling.
-
-Behold den eksporterte YAML-filen som kilde for utveksling, sammen med opphavsopplysningene og resultatene fra de ulike fasene i maskinvaretestingen.
-
-<a id="examples"></a>
-
-## Eksempler
-
-Eksemplet [`minimal-community.yaml`](https://github.com/panel-assistant/android/blob/main/docs/profiles/examples/minimal-community.yaml) bruker det offentlige profilskjemaet. Det er et læreeksempel med fiktiv maskinvare. Eksemplet er et forsiktig utgangspunkt for standard Android uten aktivering av leverandørprotokoller, root- eller hjelpetilgang, reléer, evdev-inndata, oppdateringsartefakter, ønsket pakketilstand eller klargjøringsoppskrifter.
-
-Endre ID, opphav, nøyaktig fingeravtrykk, testet fastvare og begrensninger før du kontrollerer profilen på et virkelig panel. For testing kan du lagre den som en inaktiv revisjon på <span lang="en">**Profile**</span>-siden i 1.0, eller som en uavhengig profil i **Profiler**-redigeringen i Panel Assistant 1.1. Samsvar alene tilordner ingen fellesskapsprofil.
-
-Hvis du vil se komplette eksempler fra produksjon, kan du eksportere en uforanderlig, medfølgende profil fra et kjørende panel eller lese [de medfølgende YAML-filene](https://github.com/panel-assistant/android/tree/main/app/src/main/assets/device-profiles). Disse profilene bruker det samme skjemaet, men kan velge kompilerte, privilegerte drivere og artefakter som ha-paneld-kjernen forvalter. Kopier slike valg bare når du har dokumentasjon fra maskinvaren.
-
-<a id="the-profile-lifecycle"></a>
-
-## Profilens livsløp
-
-ha-paneld behandler profilinnhold som uforanderlige revisjoner. Livsløpet nedenfor beskriver panelets egen katalog og oppstartstilstand, inkludert den frittstående arbeidsflyten i den utgitte versjonen 1.0.
-
-- **Medfølgende (Bundled):** Leveres med ha-paneld og kan ikke endres. Du kan eksportere profilen eller lage en egen kopi.
-- **Inaktiv lokal revisjon (Local inactive revision):** Importert eller opprettet på dette panelet, validert og lagret, men ubrukt av kjørende kontrollere.
-- **Venter (Pending):** Den nøyaktige revisjonen er godkjent for aktivering, og tjenesten starter på nytt.
-- **Aktiv (Active):** Revisjonen som brukes til å opprette gjeldende sensorer, maskinvarekontrollere, funksjonsmodell for brukergrensesnittet og det som gjøres tilgjengelig for automatisk oppdagelse i Home Assistant.
-- **Sist fungerende (Last-known-good):** Det forrige, fungerende valget som beholdes for gjenoppretting og manuell tilbakerulling etter at en ny revisjon har fullført oppstarten.
-- **Automatisk rullet tilbake (Auto-rolled-back):** Kandidaten kunne ikke aktiveres og ble automatisk erstattet av den sist fungerende revisjonen.
-
-Lagringen binder en uforanderlig revisjon til den nøyaktige YAML-koden fra forhåndsvisningen av valideringen. Både aktivering og sletting kontrollerer også katalogens versjon. Hvis en annen nettleser eller administrator har endret katalogen, blir handlinger som bygger på en utdatert versjon, avvist. Last inn på nytt og sammenlign før du gjør noe med den nye tilstanden.
-
-Hvis du sletter en inaktiv lokal revisjon, endres ikke det aktive panelet. En aktiv eller sist fungerende revisjon må bli liggende til en annen gyldig gjenopprettingsvei er tilgjengelig.
-
-<span lang="en">**Use automatic**</span> lar et panel som er låst til en revisjon, gå tilbake til automatisk valg blant medfølgende profiler ut fra fingeravtrykket ved neste kontrollerte omstart. Importerte revisjoner og fellesskapsrevisjoner deltar aldri i dette automatiske valget. De kan bare aktiveres ved et eksplisitt valg av revisjon.
+1. Åpne panelets enhetsside i Home Assistant, velg **Besøk**, og åpne deretter **Profil**. Du kan også bruke HTTP-porten som panelet rapporterer, som standard `http://<panel-ip>:8888/profiles`.
+2. Hvis ha-paneld gjenkjenner panelet, velger du **Eksporter** for å ta vare på den aktive profilen og deretter **Lag en egen kopi** for å få en redigerbar kopi. Hvis panelet bruker **Generic**, følger du veiledningen i [Begynn med Generic](#starting-from-generic).
+3. Bruk [formatreferansen](/nb/reference/profiles/format/) til å legge til en stabil ID med små bokstaver, en versjon og opplysninger om opphav og kompatibilitet. Begynn med presise [samsvarsregler](#matching).
+4. Bruk **Importer** og **Valider YAML** for å forhåndsvise profilen. Gå gjennom valideringsproblemene, risikomerkingen og forskjellene fra den aktive profilen, inkludert samsvarsregler, drivere og maskinvarebaner.
+5. Velg **Lagre revisjon**. Den lagrede revisjonen forblir inaktiv og kan ikke redigeres.
+6. Sørg for at noen er ved panelet, velg **Aktiver**, og bekreft den nøyaktige revisjonen. Panelappen starter på nytt.
+7. Kontroller den aktive revisjonen, funksjonene og Home Assistant-entitetene, og test deretter **Rull tilbake**. Hvis en aktivering mislykkes, kan panelet gå tilbake til den sist fungerende revisjonen.
 
 <a id="starting-from-generic"></a>
 
 ## Begynn med Generic
 
-`Generic` er det forsiktige reservevalget for et ukjent panel. Det bruker vanlige kontroller av Android-funksjoner og sikre sonderinger mens appen kjører. Det antar aldri at det finnes leverandørspesifikk maskinvare, evdev-knapper, reléer, radioer, klimakretser, oppdateringsartefakter eller pakkehandlinger.
+`Generic` er reservevalget for et panel som ha-paneld ikke gjenkjenner. Det bruker vanlige Android-kontroller og sikre sonderinger. Det forutsetter ikke at panelet har leverandørspesifikk maskinvare som reléer, knapper eller radioer.
 
-Derfor er Generic et godt utgangspunkt for fellesskapsprofiler:
+1. Velg **Generer enhetsutkast** på siden **Profil** i 1.0. Utkastet registrerer panelets fingeravtrykk og markerer ukjente verdier.
+2. Utkastet åpnes skrivebeskyttet. Velg **Kopier utkast for redigering**.
+3. Legg til en ID med et prefiks for forfatteren eller organisasjonen, for eksempel `org.example.wallpanel-x1`. Legg til versjon, forfatter, kilde, lisens, modenhetsnivå, hvilke fastvareversjoner som er testet og kjente begrensninger.
+4. [Angi samsvarsregler](/nb/reference/profiles/format/#match-rules) for den nøyaktige leverandørmodellen eller produktversjonen. Unngå brikkenavn som `px30`, `rk3326`, `rk3566` eller `rk3576`, som også kan brukes av helt andre paneler.
+5. Utelat ukjent maskinvare, eller merk den som ukjent. Et filnavn, en produktannonse eller en kjernedriver beviser ikke at maskinvaren finnes.
+6. Legg til én funksjon om gangen med dokumentasjon fra [testfasene](/nb/reference/profiles/testing/#staged-test-sequence). Gå gjennom trinn 4 til 7 i [Panelapp 1.0](#panel-app-10) for hver funksjon før du legger til den neste.
 
-1. Bruk <span lang="en">**Generate device draft**</span> på <span lang="en">**Profile**</span>-siden i den utgitte versjonen 1.0 for å hente nøyaktig byggmodell, byggenhet og opplysninger om produktversjon som er tilgjengelige for ha-paneld, samt utvalgte passive observasjoner. Gå gjennom den separate, avgrensede og rensede passive rapporten før du deler dokumentasjonen.
-2. Fjern følsomme opplysninger og gjennomgå rapporten før du deler den. Rapporten er beregnet på brukerstøtte. Forfatteren er fortsatt ansvarlig for å fjerne panelnavn, adresser, opplysninger om Home Assistant, innloggingsopplysninger og dashbordinnhold.
-3. Legg først til identitet og opphav. Bruk en stabil ID med små bokstaver og et prefiks for forfatteren eller organisasjonen, for eksempel `org.example.wallpanel-x1`. Angi også en første profilversjon, opplysninger om forfatter, kilde og lisens, modenhetsnivå, testet fastvareområde og kjente begrensninger.
-4. Legg til snevre, presise fingeravtrykksregler. En leverandørmodell eller et produktversjonsprefiks er som regel sikrere enn et bredt SoC-alias som `px30`, `rk3326`, `rk3566` eller `rk3576`, som også kan brukes av helt andre paneler.
-5. Utelat ukjente funksjonsdeler, eller merk dem eksplisitt som ukjente. Et filnavn, en produktannonse eller en kjernedriver som er kompilert inn i fastvaren, beviser verken at maskinvaren finnes, eller at en Android-app får tilgang til den.
-6. Legg til én dokumentert funksjon om gangen. Valider, sammenlign og test før du går videre.
+Før du deler et utkast eller en rapport, må du fjerne panelnavn, adresser, opplysninger om Home Assistant, innloggingsopplysninger og dashbordinnhold. Se [personvern og sladding](/nb/reference/profiles/sharing/#privacy-and-redaction).
 
-Utkastet er bevisst skrivebeskyttet og passivt. Ikke gjør utforskende skallkommandoer eller enkeltstående root-eksperimenter om til profilfelt. Hvis du faktisk trenger en ny aktiv sondering eller driver, foreslår du en avgrenset implementasjon i ha-paneld med egen validering og egne tester.
+<a id="examples"></a>
 
-<a id="matching-a-panel-safely"></a>
+## Eksempler
 
-## Finn riktig panel på en sikker måte
+- [`minimal-community.yaml`](https://github.com/panel-assistant/android/blob/main/docs/profiles/examples/minimal-community.yaml) er et utgangspunkt for et fiktivt panel. Endre ID, opphav, fingeravtrykk, testet fastvare og begrensninger før du kontrollerer profilen.
+- [Medfølgende profiler](https://github.com/panel-assistant/android/tree/main/app/src/main/assets/device-profiles) er komplette eksempler. Ikke kopier privilegerte drivere eller oppdateringsartefakter fra dem uten dokumentasjon fra maskinvaren.
+- [Fellesskapsprofiler](/nb/reference/profiles/community/) er filer du importerer selv. På den siden ser du hva du bør kontrollere før du bruker en slik profil.
 
-Samsvar påvirker sikkerheten. Et feilaktig treff kan velge en uegnet driver eller oppgi funksjoner som tilhører et annet produkt med samme referansekort.
+<a id="what-a-profile-can-do"></a>
 
-Foretrekk presis produktidentitet i denne rekkefølgen:
+## Hva en profil kan gjøre
 
-1. en leverandørmodell eller et enhetskodenavn som er unikt for produktet
+En profil kan angi samsvarsregler, maskinvareopplysninger, fastvarevarianter, skjermanbefalinger og parametere for drivere som allerede finnes i ha-paneld.
+
+En profil kan ikke legge til kjørbar kode, skallkommandoer, kommandoer for hjelpetjenesten, ioctl-kall til kjernen, plattformspesifikke biblioteker eller en ny maskinvareprotokoll.
+
+En profil gir ikke root-tilgang og installerer ikke root-hjelperen. En privilegert driver er bare tilgjengelig hvis den nødvendige tilgangen fungerer på panelet mens det kjører.
+
+Ikke skaff root-tilgang på et panel bare for å oppfylle et profilkrav. Dashbord, sammenkobling og vanlige Android-kontroller fungerer uten [root-tilgang](/nb/hardware/guides/root-access/).
+
+<a id="matching"></a>
+
+## Samsvar
+
+Et feilaktig treff kan føre til at en uegnet driver blir valgt. Bruk den mest presise regelen du kan:
+
+1. en leverandørmodell eller et kodenavn som er unikt for produktet
 2. et eksakt format for produktversjonen eller et snevert, forankret prefiks
 3. en kombinasjon av uavhengige byggfelt
-4. et bredt SoC- eller referanseplattformalias som et bevisst reservevalg for kompatibilitet
+4. et generelt navn på en brikke eller referanseplattform, bare som et bevisst reservevalg
 
-Gi hver presise gruppe høyere grenprioritet enn det brede reservevalget. ha-paneld sammenligner først prioriteten til gruppen med treff og deretter profilprioriteten. Hvis to medfølgende profiler står helt likt, går ha-paneld tilbake til Generic som sikker standard. Prioriteter gjengir en bevisst grenrekkefølge. Et snevert fingeravtrykk er fortsatt nødvendig.
+Gi hver presise gruppe høyere prioritet enn det brede reservevalget. Gruppeprioriteten sammenlignes først, deretter profilprioriteten. Hvis medfølgende profiler står likt, brukes Generic som reservevalg.
 
-Fellesskapsrevisjoner og importerte revisjoner deltar aldri i panelets egen automatiske samsvarskontroll, selv ved et eksakt treff. Et treff hjelper administratoren med å vurdere filen. I den frittstående arbeidsflyten må du aktivere profilen eksplisitt for å låse panelet til den nøyaktige lokale revisjonen og hashverdien. Et administrert panel følger bibliotekprofilen det er tilordnet, eller den delte standardprofilen som gjelder.
+Panelet velger aldri en importert profil eller en fellesskapsprofil automatisk. På et frittstående panel må du aktivere profilen selv. Et administrert panel følger profilen det er tilordnet, eller den delte standardprofilen som gjelder for det.
 
-Bruk et navngitt strategifelt som ha-paneld-kjernen forvalter, for en støttet forskjell innen samme maskinvarefamilie, for eksempel en produktetikett eller en regel for pikseltetthet. Formatet har ikke et generelt uttrykksspråk og tillater ikke vilkårlig endring av varianter. Skala, polaritet og binær oppførsel eller målinger over et verdiområde for nærhetssensorer er bevisst utelatt fra profilstrategiene. En profil kan inneholde målt kalibrering i `sensors.proximity_calibration`, med forbehold om kontrollene av den aktive kilden mens appen kjører. Bruk separate profiler når de tilgjengelige navngitte strategiene ikke kan beskrive en reell forskjell i datainnhenting, driver, rettighetsgrense eller gjenoppretting.
+<a id="profile-states-on-the-panel"></a>
 
-<a id="authority-standard-android-and-privileged-routes"></a>
+## Profiltilstander på panelet
 
-## Rettigheter: standard Android og privilegerte tilgangsveier
+| Tilstand                      | Betydning                                                                                        |
+| ----------------------------- | ------------------------------------------------------------------------------------------------ |
+| **Medfølgende**               | Leveres med ha-paneld og er skrivebeskyttet. Du kan eksportere profilen eller lage en egen kopi. |
+| **Inaktiv lokal revisjon**    | Lagret på dette panelet, men ikke i bruk.                                                        |
+| **Venter**                    | Godkjent for aktivering mens tjenesten starter på nytt.                                          |
+| **Aktiv**                     | I bruk på panelet.                                                                               |
+| **Sist fungerende**           | Det forrige fungerende valget, som beholdes for gjenoppretting og manuell tilbakerulling.        |
+| **Automatisk rullet tilbake** | Aktiveringen mislyktes, og revisjonen ble erstattet av den sist fungerende revisjonen.           |
 
-Profiler beskriver mulige mekanismer. Kontroller mens appen kjører, avgjør om panelet faktisk kan bruke dem.
+**Bruk automatisk valg** lar et panel som er låst til en profil, gå tilbake til automatisk valg blant medfølgende profiler ved neste kontrollerte omstart.
 
-### Standard Android
-
-Begynn her. Visning av dashbord, sammenkobling med Panel Assistant, vanlige Android-sensorer, lysstyrke, lyd, navigasjon og det lokale webgrensesnittet krever ikke root. En ny profil bør bekrefte identiteten og oppførselen under standard Android før en privilegert driver legges til.
-
-<a id="vendor-root-or-the-ha-paneld-helper"></a>
-
-### Leverandørens root-tilgang eller ha-paneld-hjelperen
-
-En kompilert driver kan kreve en fungerende `su`-tilgang fra leverandøren eller den separat installerte root-hjelperen til ha-paneld. Å deklarere kravet oppretter ingen tilgangsvei, installerer ingen hjelper og utvider ikke listen over tillatte handlinger. Hjelperen autentiserer motparten og godtar bare kompilerte, avgrensede kommandoer. En profil gir disse kommandoene validerte parametere og kan ikke gi dem kommandotekst.
-
-Ikke anbefal root på en enhet som ble levert uten root, bare for å oppfylle et profilkrav. Dokumenter funksjonene som faktisk er tilgjengelige. Se [Root-tilgang](/nb/hardware/guides/root-access/) (på engelsk) for maskinvaredelen.
+Ikke fjern en aktiv eller sist fungerende revisjon før det finnes en annen gyldig måte å gjenopprette panelet på.
 
 <a id="updating-an-installed-profile"></a>
 
 ## Oppdater en installert profil
 
-Profilversjonen og dokumentets skjemaversjon har ulike formål. Øk profilversjonen når kunnskapen om maskinvaren eller oppførselen endres. Skjemaversjonen endres bare når ha-paneld endrer dokumentspråket.
+1. Øk profilversjonen når kunnskapen om maskinvaren eller oppførselen endres.
+2. Sammenlign oppdateringen med den aktive revisjonen og les kompatibilitetsrapporten før du lagrer. Når du lagrer en delt profil i Panel Assistant 1.1, kan panelene som er tilordnet profilen, oppdateres automatisk.
+3. Gjenta de relevante [testfasene](/nb/reference/profiles/testing/#staged-test-sequence) selv etter en liten endring i noe av dette:
+   - samsvarsregler, privilegerte drivere eller baner
+   - fastvarevarianter, pakker, oppskrifter eller oppdateringsartefakter
 
-Før du lagrer en oppdatering, sammenligner du den med den aktive revisjonen og leser kompatibilitetsrapporten. Kontroller endringen før lagring av en delt profil i redigeringen i Panel Assistant 1.1, fordi tilordnede paneler kan følge den nye revisjonen automatisk. En ha-paneld-oppdatering validerer installerte profiler på nytt før bruk. En fil som krever en nyere kjerne, en utilgjengelig driver eller et framtidig skjema uten støtte, kan ikke aktiveres.
-
-Regn endringer i samsvarsregler, privilegert driver, bane, fastvarevariant, ønsket pakketilstand, valg av oppskrift eller oppdateringsartefakt som ha-paneld-kjernen forvalter, som vesentlige for oppførselen. Dette gjelder også ved små YAML-endringer. Gjenta de relevante testfasene og øk profilversjonen.
-
-<a id="next-steps"></a>
-
-## Neste steg
-
-- [Profilformat og kompatibilitet](/nb/reference/profiles/format/)
-- [Testing og feilsøking](/nb/reference/profiles/testing/)
-- [Deling og bidrag av profiler](/nb/reference/profiles/sharing/)
-- [Arkitektur for enhetsprofiler](/nb/reference/profiles/architecture/)
-- [Sikkerhetsmodell](/nb/reference/security/)
-- [Panelmaskinvare](/nb/hardware/)
+ha-paneld kontrollerer installerte profiler på nytt etter en appoppdatering. En profil kan ikke aktiveres hvis den krever en nyere app, en utilgjengelig driver eller et skjema som ikke støttes.

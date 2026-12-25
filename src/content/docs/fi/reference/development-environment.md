@@ -1,18 +1,22 @@
 ---
 title: Kehitysympäristö
-description: Paneelisovelluksen koontityökalut, Docker ja kehityssäilö sekä sovelluksen haaran allekirjoittaminen.
-sourceCommit: faf4749b709b6d8fed83947ab1c421315c48c77d
+description: Paneelisovelluksen koontityökalut, koonti Dockerilla tai kehityssäilössä sekä ohjeet oman projektikopion koontiversioiden allekirjoittamiseen.
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-ha-paneldia ei tarvitse kääntää käyttöä varten. Paneelin asennus noutaa allekirjoitetun julkaisun. Tämä sivu on tarkoitettu osallistujille ja oman haaran ylläpitäjille. Lähdekoodiin voi tutustua [DeepWikin koodikierroksella](https://deepwiki.com/panel-assistant/android).
+Käännä ha-paneld itse vain, jos osallistut kehitykseen tai käytät omaa projektikopiota. Lähdekoodiin voit tutustua [DeepWikin koodikierroksella](https://deepwiki.com/panel-assistant/android).
+
+Jos paneelissasi on virallinen sovellus, [vaihda se omaan koontiversioosi](#switch-between-the-official-app-and-your-own-build).
 
 <a id="toolchain"></a>
 
 ## Koontityökalut
 
-Paneelisovellus on Kotlinilla kirjoitettu Android-sovellus, joka kootaan Gradlella. Se tarvitsee **JDK 17:n** ja Android SDK:n, jossa ovat **platform 37.0, Build-Tools 36.0.0, NDK 27.0.12077973 ja CMake 3.22.1**. CMake ja NDK kääntävät natiivin lediajurin. Gradle Wrapper kiinnittää Gradlen version. Riippuvuuksien versiot ovat tiedostossa [`gradle/libs.versions.toml`](https://github.com/panel-assistant/android/blob/main/gradle/libs.versions.toml).
+Käytä macOS:ssä tai Windowsissa [Dockeria](#docker) tai [kehityssäilöä](#devcontainer). Jos haluat kääntää sovelluksen ilman niitä, käytä Linux-tietokonetta, jossa on 64-bittinen Intel- tai AMD-suoritin. Asenna:
 
-Kun koontityökalut on asennettu paikallisesti:
+- **JDK 17**
+- Python 3
+- Android SDK, jossa ovat **platform 37.0, Build-Tools 36.0.0, NDK 27.0.12077973 ja CMake 3.22.1**
 
 ```sh
 ./gradlew :app:assembleDebug      # debug APK -> app/build/outputs/apk/debug/
@@ -21,85 +25,123 @@ Kun koontityökalut on asennettu paikallisesti:
 
 ## Docker
 
-Jos haluat asentaa vain Dockerin, [`tools/build/`](https://github.com/panel-assistant/android/tree/main/tools/build) rakentaa Docker-levykuvan ja ajaa Gradlea sen sisällä. Hakemiston Dockerfile luettelee kuvaan sisältyvät SDK-paketit. APK tulee työhakemistoon, kuva jää ensimmäisen koonnin jälkeen välimuistiin ja Gradlen välimuistit säilyvät nimetyssä Docker-taltiolla.
+Kun Docker on asennettu, hakemiston [`tools/build/`](https://github.com/panel-assistant/android/tree/main/tools/build) komentosarja suorittaa koonnin säilössä.
 
 ```sh
 ./tools/build/build.sh                       # debug APK -> app/build/outputs/apk/debug/
 ./tools/build/build.sh :app:assembleRelease  # any Gradle task(s) instead
 ```
 
-Jos ajat komentosarjan säilöstä, joka käyttää säilön ulkopuolista Docker-taustapalvelua, lue `build.sh`-tiedoston `HOST_WORKDIR`-huomautus.
+Jos ajat komentosarjan säilössä, joka käyttää säilön ulkopuolista Docker-taustapalvelua, lue ensin `build.sh`-tiedoston `HOST_WORKDIR`-huomautus.
+
+Käytä ARM-tietokoneessa, kuten Applen sirulla varustetussa Macissa, sen sijaan kehityssäilöä. Säilöohjelmiston on pystyttävä ajamaan Intelin (x86-64) ohjelmia esimerkiksi Rosettan avulla.
 
 <a id="devcontainer"></a>
 
 ## Kehityssäilö
 
-[`.devcontainer/`](https://github.com/panel-assistant/android/tree/main/.devcontainer) kiinnittää samat Android-koontityökalut VS Codeen, jolloin SDK:ta ja NDK:ta ei asenneta omalle koneelle. Avaa repositorio VS Codessa, valitse <span lang="en">**Reopen in Container**</span> ja aja yllä olevat Gradle-komennot. Julkaistun sovelluksen main-haaran kehityssäilö käyttää JDK 23:a. Kehityshaarassa 1.1 kehityssäilö käyttää JDK 17:ää, samoin kuin haaran CI.
-
-<a id="the-root-helper"></a>
-
-## Root-apupalvelu
-
-Gradle kääntää ja tarkistaa automaattisesti kummankin ABI:n root-apupalvelun ennen sovelluksen koontia. Sovellus ja apupalvelut sisältävät saman tunnisteen, joka johdetaan kaikista apupalvelun lähdetiedostoista, otsikkotiedostoista ja komentomäärityksistä. Paikallinen koontiversio ei siksi voi huomaamatta jäädä käyttämään vanhentunutta korotettujen oikeuksien koodia.
+Avaa repositorio VS Codessa, valitse **Avaa uudelleen säilössä** ja suorita sitten kohdan [Koontityökalut](#toolchain) komennot.
 
 <a id="measuring-dashboard-performance-from-a-computer"></a>
 
 ## Kojelaudan suorituskyvyn mittaaminen tietokoneelta
 
-Paneelin oma tilasivu riittää tavalliseen suorituskyvyn seurantaan. Katso [Suorituskyky](/fi/manage/performance/). Repositoriossa on keräin, jolla voi tallentaa paneelin ulkopuolelta mitatun vertailun kojelaudasta entiteettisuodattimen kanssa ja ilman sitä.
+Katso tavallista käyttöä varten [Suorituskyky](/fi/manage/performance/). Jos haluat vertailla kojelautaa entiteettisuodattimen kanssa ja ilman sitä, käytä [ha-paneld-repositorion](https://github.com/panel-assistant/android) työkopiota.
 
-Jos suodattamaton kojelauta ylikuormittaa oman WebView’nsa, sivun lukemat voivat lakata päivittymästä. Tietokoneella ajettava keräin tekee kyselyt paneelisovelluksen omaan suorituskykyrajapintaan, joka kuuluu [poistuvaan REST APIin](/fi/reference/api/#the-rest-api-is-deprecated). Näin koko paneelin suoritinkäyttöä voi edelleen seurata, ja jos root-käyttöoikeus tai apupalvelu on käytettävissä, myös Chromiumin renderöintisäiettä voi mitata natiivisti. Keräin tallentaa myös viimeisimmän selainmittauserän iän. Yli 15 sekuntia vanhat selainmittaukset merkitään pysähtyneiksi.
+Vertailu ei onnistu, jos paneelin **Määrittele**-sivulta puuttuu **Entiteettien suodatus**. Tällöin Panel Assistant 1.1 hallitsee suodatinta, eikä sitä voi poistaa käytöstä.
 
-Keräin ei muuta asetuksiasi. Se ei kytke entiteettisuodatinta päälle tai pois eikä kirjoita sitä uudelleen. Ensimmäinen pyyntö voi luoda paneelisovelluksen sisäiseen tilaan yhden yksityisen asennusavaimen. Käytä kummassakin ajossa samaa kojelautanäkymää ja työkuormaa. Vaihda suodatus paneelin verkkokäyttöliittymässä, odota kojelaudan uudelleenlatausta ja aja [ha-paneld-repositorion](https://github.com/panel-assistant/android) työkopiosta yksi komento kumpaakin tilaa varten:
+Jos paneelissa on sovelluksen versio 1.1 ja sitä hallitsee Panel Assistant 1.1, **REST API** on otettava käyttöön. Muuten komentosarja saa HTTP 403 -virheen. Kun **REST API** on käytössä, kuka tahansa verkossasi voi käyttää rajapintaa ilman salasanaa.
 
-```bash
-python3 tools/measure-dashboard-performance.py collect --panel http://192.168.1.50:8888 --expect filtered --label filtered --output filtered.json
-```
+1. Jos paneelisi tarvitsee **REST API** -rajapintaa, ota se käyttöön kohdassa **Määrittele**, **Järjestelmä**. Käytä itse paneelia tai Panel Assistantia. Älä käytä paneelin verkkosivua toiselta tietokoneelta.
+2. Ota **Entiteettien suodatus** käyttöön **Määrittele**-sivulla ja odota, että kojelauta latautuu uudelleen. Avaa mitattava näkymä ja suorita sitten seuraava komento paneelisi osoitteella:
 
-```bash
-python3 tools/measure-dashboard-performance.py collect --panel http://192.168.1.50:8888 --expect unfiltered --label unfiltered --pair-with filtered.json --output unfiltered.json
-```
+   ```bash
+   python3 tools/measure-dashboard-performance.py collect --panel http://192.168.1.50:8888 --expect filtered --label filtered --output filtered.json
+   ```
 
-Vertaa kahta tulosta:
+3. Poista **Entiteettien suodatus** käytöstä ja odota, että kojelauta latautuu uudelleen. Komentosarja ei tunnista näkymän vaihtumista, joten pidä näkymä ja työkuorma samoina ja suorita sitten:
 
-```bash
-python3 tools/measure-dashboard-performance.py compare filtered.json unfiltered.json --output comparison.json
-```
+   ```bash
+   python3 tools/measure-dashboard-performance.py collect --panel http://192.168.1.50:8888 --expect unfiltered --label unfiltered --pair-with filtered.json --output unfiltered.json
+   ```
 
-Ajon oletuskesto on kolme minuuttia, lämmittely 30 sekuntia ja kyselyväli 10 sekuntia. `--pair-with` käyttää uudelleen ensimmäisen tuloksen läpinäkymätöntä vertailutunnusta. Vertailu voi sen ansiosta hylätä toisen fyysisen paneelin, toisen asetetun Home Assistantin tai kojelaudan tai mittaukseen vaikuttavan muuttuneen asetuksen tallentamatta näitä yksityisiä arvoja. Keräin ei tunnista samasta kojelaudasta käsin valittua eri näkymää, joten pidä näkyvä näkymä ja työkuorma samoina.
+4. Vertaa kahta tulosta:
 
-Keräin hylkää ajon, jos odotettu tila ei ole käytössä, suodattimen versio tai renderöintimoottorin sukupolvi vaihtuu, koontiversio tai määritykset muuttuvat keruun aikana, suodatus siirtyy varatilaan tai talteen jää alle kolme näytettä, alle kolme koko paneelin suoritinnäytettä tai alle kolme natiivia renderöintimoottorin suoritinnäytettä. Keräin kirjoittaa myös hylätyn tuloksen tarkkoine syineen. Se ei koskaan korvaa aiempaa tulostiedostoa.
+   ```bash
+   python3 tools/measure-dashboard-performance.py compare filtered.json unfiltered.json --output comparison.json
+   ```
 
-JSON-tiedosto ei sisällä paneelin URL-osoitetta tai tunnusta, Home Assistantin URL-osoitetta tai kojelaudan polkua, entiteettitunnuksia, prosessien nimiä eikä suodattimen tiivistettä. Paneeli laskee läpinäkymättömät tunnisteet yksityisellä satunnaisella 256-bittisellä asennusavaimella, joka ei koskaan poistu paneelilta. Tunnisteet ovat vertailuparikohtaisia, joten niillä ei voi yhdistää erillisiä mittauksia tai arvata paneelin nimeä. Jos paneeli ei pysty tallentamaan avainta, se torjuu mittauksen. Suodattamaton entiteettimäärä on viimeisin luettelosta synkronoitu lukumäärä. Sitä ei lueta reaaliajassa ylikuormitetusta WebView’sta. Jos luettelo on tyhjä, määrä ei ole saatavilla. Verkon ja selaimen liikennelaskurit suhteutetaan mitattuihin aikaväleihin, jotta puuttuva kysely ei vääristä vertailua. Vanhentuneet selaimen ajoitus- ja liikenneluvut jätetään pois yhteenvedoista. Paneelisovelluksen omien suoritin-, muisti-, verkko- ja renderöintilukujen keruu jatkuu.
+5. Palauta **Entiteettien suodatus** alkuperäiseen tilaansa. Jos otit **REST API** -rajapinnan käyttöön mittausta varten, poista se taas käytöstä.
+
+Ajon oletuskesto on kolme minuuttia, lämmittely 30 sekuntia ja kyselyväli 10 sekuntia. Komentosarja ei koskaan korvaa aiempaa tulostiedostoa. Sen ensimmäinen pyyntö voi luoda paneelisovellukseen yksityisen asennusavaimen.
+
+Ajo hylätään, jos:
+
+- odotettu suodatustila ei ole käytössä tai suodatus siirtyy varatilaan;
+- suodattimen versio, renderöintimoottorin sukupolvi, koontiversio tai määritykset muuttuvat ajon aikana;
+- talteen jää alle kolme näytettä, alle kolme koko paneelin suoritinnäytettä tai alle kolme natiivin renderöintimoottorin suoritinnäytettä.
+
+Tarkat syyt löytyvät tulostiedostosta. Vertailu voi myös hylätä tuloksen, jos paneeli, Home Assistant, kojelauta tai mittaukseen vaikuttava asetus on eri.
+
+Yli 15 sekuntia vanhat selainmittaukset merkitään pysähtyneiksi ja jätetään pois yhteenvedoista.
+
+Suodattamaton entiteettimäärä on viimeisin synkronoitu lukumäärä. Se ei päivity reaaliajassa.
+
+JSON-tiedosto ei sisällä paneelin ja Home Assistantin URL-osoitteita, paneelin tunnusta, kojelaudan polkua eikä entiteettitunnuksia.
 
 <a id="signing"></a>
 
 ## Allekirjoittaminen
 
-ha-paneldin kääntäminen ja ajaminen ei edellytä omia allekirjoitusasetuksia. Ilman niitä työkopio käyttää debug-koonneissa repositorion `debug.keystore`-avainta. Jos `keystore.properties` sisältää allekirjoitusasetukset, debug-koonnit käyttävät sen avainta. Viralliset julkaisut allekirjoitetaan projektin yksityisellä julkaisuavaimella, jota ei koskaan tallenneta repositorioon.
+Debug-koonnit eivät edellytä allekirjoitusasetuksia. Ne käyttävät repositorioon tallennettua `debug.keystore`-avainsäilöä tai omaa avaintasi, jos se on määritetty `keystore.properties`-tiedostossa. Viralliset julkaisut allekirjoitetaan projektin yksityisellä avaimella.
 
-Android ei päivitä asennettua sovellusta APK:lla, joka on allekirjoitettu eri avaimella. Siirtyminen virallisen julkaisun, oman julkaisuavaimen ja debug-koonnin välillä edellyttää siksi sovelluksen poistamista ensin. Tee sitä ennen täydellinen salattu `.hpb`-varmuuskopio kohdassa **Asenna → Varmuuskopiointi ja palautus → Lataa varmuuskopio** (<span lang="en">**Install → Backup & restore → Download backup**</span>) ja tarkista, että tiedosto tallentui. Asennuksen poisto hävittää muuten profiilit, opitut tiedot ja historian.
+<a id="switch-between-the-official-app-and-your-own-build"></a>
 
-Version 1.1 kehitysversioissa Panel Assistant tarkistaa, miten paneeli sammuttaa näytön. Jos Panel Assistant tunnistaa menetelmän, se aktivoi paneelisovelluksen laitteen järjestelmänvalvojaksi vain, jos menetelmä voi käyttää Androidin näytön lukitusta edes varakeinona.
+### Vaihtaminen virallisen sovelluksen ja oman koontiversion välillä
 
-Android estää sovelluksen poistamisen, kun sovellus toimii laitteen järjestelmänvalvojana. Vanhemmissa asennuksissa sovelluksella voi yhä olla nämä oikeudet, vaikka paneeli ei tarvitse niitä.
+Android ei hyväksy eri avaimella allekirjoitettua päivitystä. Siirtyminen virallisen julkaisun, omalla julkaisuavaimella allekirjoitetun version ja debug-koonnin välillä edellyttää sovelluksen poistamista ensin.
 
-Valitse Home Assistantissa **Määrittele → Poista tästä paneelista**. Jos haluat sen sijaan poistaa sovelluksen ADB:n kautta, poista ensin laitteen järjestelmänvalvojan oikeudet ensimmäisellä komennolla ja sitten sovellus toisella komennolla. Ohita ensimmäinen komento, jos sovellus ei toimi laitteen järjestelmänvalvojana.
+1. Tee täydellinen salattu `.hpb`-varmuuskopio valitsemalla **Lataa varmuuskopio** kohdassa **Asenna → Varmuuskopiointi ja palautus**. Tarkista, että tiedosto tallentui, sillä asennuksen poisto hävittää profiilit, opitut tiedot ja historian.
+2. Lue paneeliasi koskeva kohta sivulta [Ennen kuin poistat ha-paneldin](/fi/manage/removal-risks/).
 
-```sh
-adb shell am broadcast --include-stopped-packages -n io.panelassistant.android/io.panelassistant.android.platform.ReleaseDeviceAdminReceiver
-adb shell pm uninstall io.panelassistant.android
-```
+   Joissakin paneeleissa Androidin asetuksiin tai verkon kautta tehtävään virheenkorjaukseen ei enää pääse sovelluksen poistamisen jälkeen. Uudelleenasennus voi tällöin vaatia palautusmenetelmän käyttöä.
 
-Jos `pm uninstall` palauttaa virheen `DELETE_FAILED_DEVICE_POLICY_MANAGER`, suorita ensimmäinen komento, jos ohitit sen. Odota sekunti yleislähetyksen jälkeen ja yritä sitten komentoa `pm uninstall` uudelleen. Asenna toinen koontiversio ja palauta varmuuskopio kohdassa **Asenna → Varmuuskopiointi ja palautus → Palautus** (<span lang="en">**Install → Backup & restore → Restore**</span>). Katso [Päivitykset ja palautus](/fi/manage/updates-and-recovery/).
+3. Valitse Home Assistantissa **Määrittele → Poista tästä paneelista**. Älä käynnistä paneelia uudelleen ennen kuin toinen koontiversio on asennettu.
 
-Jos haluat allekirjoittaa omat koontiversiosi aina samalla avaimella, kopioi [`keystore.properties.example`](https://github.com/panel-assistant/android/blob/main/keystore.properties.example) tiedostoksi `keystore.properties` ja täytä kentät. Kun tiedosto on paikallaan, `assembleRelease` allekirjoittaa koonnin julkaisuavaimella. Jos haaran julkaisut tehdään GitHub Actionsissa tunnisteiden perusteella, anna sama avain sen sijaan repositorion salaisuuksina.
+   Jos haluat sen sijaan poistaa sovelluksen ADB:n kautta, suorita molemmat komennot:
 
-```sh
-keytool -genkeypair -storetype PKCS12 -keystore release.jks -alias ha-paneld \
-  -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=ha-paneld"
-```
+   ```sh
+   adb shell am broadcast --include-stopped-packages -n io.panelassistant.android/io.panelassistant.android.platform.ReleaseDeviceAdminReceiver
+   adb shell pm uninstall io.panelassistant.android
+   ```
+
+   Ensimmäinen komento poistaa laitteen järjestelmänvalvojan oikeudet, jotka estävät asennuksen poistamisen. Ohita se, jos sovellus ei toimi laitteen järjestelmänvalvojana. Jos `pm uninstall` palauttaa virheen `DELETE_FAILED_DEVICE_POLICY_MANAGER`, suorita ensimmäinen komento, odota sekunti ja yritä uudelleen.
+
+4. Asenna toinen koontiversio ja [palauta sitten varmuuskopio](/fi/manage/updates-and-recovery/) kohdasta **Asenna → Palautus**. Paneeli oppii entiteettiluettelonsa uudelleen ja kerää uudestaan läheisyys- ja ympäristöhistoriansa.
+
+Jos haluat vaihtaa takaisin, toista nämä vaiheet uudella varmuuskopiolla. Katso virallisen sovelluksen ohjeet kohdasta [Sovelluksen asentaminen uudelleen tähän paneeliin](/fi/manage/removal-risks/#reinstalling-this-panel).
+
+<a id="sign-your-own-builds"></a>
+
+### Omien koontiversioiden allekirjoittaminen
+
+1. Luo avain:
+
+   ```sh
+   keytool -genkeypair -storetype PKCS12 -keystore release.jks -alias ha-paneld \
+     -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=ha-paneld"
+   ```
+
+2. Kopioi [`keystore.properties.example`](https://github.com/panel-assistant/android/blob/main/keystore.properties.example) tiedostoksi `keystore.properties` ja täytä kentät. Tämän jälkeen `assembleRelease` allekirjoittaa koonnin julkaisuavaimella.
+
+Jos julkaiset omasta projektikopiostasi tunnisteilla merkittyjä versioita GitHub Actionsin kautta, sinun on lisäksi:
+
+- annettava sama avain `keystore.properties`-tiedoston sijaan repositorion salaisuuksina `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS` ja `ANDROID_KEY_PASSWORD`;
+- korvattava virallisen allekirjoitusvarmenteen SHA-256-sormenjälki oman varmenteesi sormenjäljellä kaikkialla repositoriossa (hae merkkijonoa `ac619330`);
+- vaihdettava `.github/workflows/release.yml`-tiedoston `RELEASE_REPOSITORY`-arvoksi oma repositoriosi.
+
+Julkaisutyönkulku hylkää millä tahansa muulla avaimella allekirjoitetun APK:n.
 
 :::danger
-Älä koskaan vie `keystore.properties`- tai `.jks`-tiedostoa versionhallintaan. Molemmat on rajattu Gitin seurannan ulkopuolelle. Ota varmuuskopio avainsäilöstä ja sen salasanasta. Jos kadotat ne, et voi enää julkaista omien koontiversioidesi päälle asentuvaa päivitystä.
+Älä koskaan vie `keystore.properties`- tai `.jks`-tiedostoa versionhallintaan. Molemmat on rajattu Gitin seurannan ulkopuolelle. Ota varmuuskopio avainsäilöstä ja sen salasanasta. Ilman niitä et voi enää koskaan päivittää omia koontiversioitasi poistamatta ensin asennettua versiota.
 :::

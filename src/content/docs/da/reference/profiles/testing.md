@@ -1,18 +1,23 @@
 ---
 title: Test og fejlfinding af profiler
-description: Afprøv en panelprofil trin for trin på fysisk hardware, dokumentér resultaterne, og gendan en fungerende revision, hvis kandidaten fejler.
-sourceCommit: faf4749b709b6d8fed83947ab1c421315c48c77d
+description: Sådan tester du en panelprofil på fysisk hardware, registrerer resultaterne og gendanner en fungerende profil, hvis noget går galt.
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-En gyldig YAML-fil er ikke i sig selv en verificeret hardwareprofil. Validering viser, at ha-paneld kan fortolke dokumentets struktur sikkert. Test i trin afgør, om oplysningerne og de valgte drivere passer til det fysiske panel.
+Test en profil trin for trin på et panel, du kan se og røre ved. Valideringen kontrollerer kun, at filen kan læses sikkert, ikke at den beskriver dit panel korrekt.
 
 <a id="before-activation"></a>
 
 ## Før aktivering
 
-Sørg for, at nogen fysisk kan se og røre panelet, når en kandidat påvirker skærmens strømstyring, inputregistrering, LED'er, relæer, startapps, pakker eller hardware med krav om forhøjede rettigheder. Genstart ikke et fjernpanel, afinstallér ikke panelappen, og flash ikke panelet som led i profiltesten. Genstart aldrig et fjernpanel, der er låst med pinkode. Androids filbaserede kryptering kan forhindre ha-paneld i at starte, før panelet er låst op.
+Hvis panelet er et andet sted, må du ikke genstarte det, afinstallere panelappen eller flashe panelet som led i profiltesten. Efter en genstart starter ha-paneld muligvis ikke på et panel låst med pinkode, før nogen låser det op.
 
-Kontrollér, at den aktive revision fungerer, og bekræft målet for gendannelse, før du gør ændringen klar. Brug den selvstændige side <span lang="en">**Profile**</span> i den udgivne panelapp 1.0. Åbn **Alle paneler** → **Profiler** i Panel Assistant 1.1 med panelapp 1.1. Vælg panelet under **Panelværktøjer**, og åbn **Gendannelse**. Eksportér eller behold den nøjagtige YAML for både aktiv revision og ny kandidat. Sørg for, at panelet fortsat kan nås via den lokale administrationsgrænseflade, og at et normalt betjeningspanel er konfigureret, før du tester skærmens adfærd.
+1. Åbn profilindstillingerne for din version:
+   - **Panelapp 1.0:** Siden **Profil** på panelet.
+   - **Panel Assistant 1.1 med panelapp 1.1:** **Alle paneler** → **Profiler**. Vælg panelet under **Panelværktøjer**, og åbn **Gendannelse**.
+2. Kontrollér, at den aktuelle profil fungerer, og hvilken profil du kan vende tilbage til.
+3. Gem nøjagtige YAML-kopier af både den aktive og den nye revision.
+4. Kontrollér, at du kan åbne [panelets lokale side](/da/home-assistant/connect-a-panel/#open-the-status-page), og at der er konfigureret et almindeligt betjeningspanel.
 
 <a id="staged-test-sequence"></a>
 
@@ -22,126 +27,145 @@ Kontrollér, at den aktive revision fungerer, og bekræft målet for gendannelse
 
 ### Trin 1: Kun identitet og matchning
 
-Begynd med metadata, krav og eksakte matchregler. Udelad valgfri hardware. På siden <span lang="en">**Profile**</span> i 1.0 importerer og validerer du uden at aktivere. I editoren i Panel Assistant 1.1 vælger du målpanelet under **Kontrollér på** og vælger **Kontrollér** for at validere og sammenligne ugemt YAML på panelet. Kontrollér, at det tilsigtede fingeraftryk matcher, og at lignende enheder ikke gør, især paneler med samme Rockchip-referencemodel. Hvis en profil også har et bredt reservevalg, skal gruppen have lavere grenprioritet. Test en kollision på tværs af profiler, hvor et andet produkts eksakte regel skal vinde.
+1. Begynd med metadata, krav og eksakte [matchregler](/da/reference/profiles/format/#match-rules). Udelad valgfri hardware.
+2. Kontrollér YAML-filen uden at aktivere den.
+   - **1.0:** Importér og validér den.
+   - **1.1:** Vælg panelet under **Kontrollér på**, og vælg **Kontrollér**.
+3. Bekræft, at dit panel matcher, og at lignende paneler ikke gør, især paneler med samme Rockchip-referencemodel. Giv brede grupper af reserveregler en lavere grenprioritet, og test, at en eksakt regel for et andet produkt får forrang.
+4. Gem profilen, og tag den derefter i brug.
+   - **1.0:** Gem en inaktiv lokal revision, og aktivér den derefter.
+   - **1.1:** Gem en selvstændig profil, og tildel den derefter til testpanelet. Når du gemmer ændringer i en delt profil, kan alle paneler, der følger den, blive opdateret.
+5. Bekræft, at den tilsigtede revision kører, og at de grundlæggende funktioner stadig virker.
+6. Kontrollér i praksis, at du kan vende tilbage til den tidligere profil.
+   - **1.0:** Brug **Rul tilbage**.
+   - **1.1:** Find panelet under **Dine paneler**, og vælg dets tidligere profil eller **Automatisk**.
 
-Aktivér denne minimale revision først. Gem en inaktiv lokal revision i 1.0, før du aktiverer den. I den administrerede arbejdsgang i Panel Assistant 1.1 skal du gemme en selvstændig profil, før du tildeler den til testpanelet. Ændringer af en delt profil kan ved gemning opdatere de paneler, der følger den. Bekræft, at tjenesten kommer tilbage, den tilsigtede revision kører, de funktioner, der virker sikkert i Generic, stadig virker, og tilbagerulning genaktiverer den tidligere revision. Undersøg den gældende centrale tildeling eller standardregel, før du regner med, at et administreret panel bliver på den gendannede revision.
+I 1.1 er **Rul tilbage til senest fungerende profil** ikke tilgængelig, så længe panelet eller paneltypen har fået tildelt en profil. Brug i stedet punkt 6.
 
 <a id="stage-2-standard-android-capabilities"></a>
 
 ### Trin 2: Standardfunktioner i Android
 
-Tilføj oplysninger om skærm og sensorer samt almindelige Android-mekanismer. Kontrollér lysstyrke, lyd, navigation, visning af betjeningspanelet, lys- og nærhedssensorer stillet til rådighed af Android samt funktionsrapporten. En profil skal fortsat fungere med færre funktioner, hvis Android ikke stiller en valgfri sensor til rådighed.
+Tilføj oplysninger om skærm og sensorer samt almindelige Android-funktioner. Kontrollér lysstyrke, lyd, navigation, betjeningspanelet, lys- og nærhedssensorer samt funktionsrapporten.
 
 <a id="stage-3-passive-candidates-and-read-only-evidence"></a>
 
-### Trin 3: Passive kandidater og dokumentation uden skrivning
+### Trin 3: Passive kandidater og dokumentation indsamlet med skrivebeskyttet adgang
 
-Tilføj mulige stier eller firmwarevarianter med belæg i passiv diagnostik. Sammenlign erklæringen med det aktuelle resultat i diagnostikken. En kompileret driver eller et enhedsnavn fundet i firmwaren er ikke nok. Målpanelet skal faktisk stille grænsefladen til rådighed og give adgang til den under kørsel.
+Tilføj mulige stier eller firmwarevarianter med belæg i passiv diagnostik. Sammenlign de angivne resultater med de aktuelle. Et navn i firmwaren er ikke bevis nok. Panelet skal stille det pågældende element til rådighed og tillade brugen af det.
 
 <a id="stage-4-one-user-visible-hardware-control-at-a-time"></a>
 
 ### Trin 4: Én synlig hardwarefunktion ad gangen
 
-Test én LED, knap, ét relæ eller én skærmmekanisme pr. revision. Sørg for, at den fysiske virkning er synlig, og at der findes en gendannelsesvej, som ikke afhænger af den nye betjening. Ved en kandidat, der slukker skærmen, skal du bevise, at den kan vækkes lokalt, f.eks. ved berøring eller en fysisk knap, før du gør dig afhængig af Home Assistant eller en nærhedssensor. ha-paneld må aldrig efterlade panelet med sort skærm uden mulighed for at få det til at reagere.
+Test én LED, én knap, ét relæ eller én skærmfunktion pr. revision. Sørg for, at du kan gendanne panelet uden at bruge den nye funktion.
 
-For inputenheder skal du bekræfte hændelsessti, type, kode, hændelser ved tryk og slip, og om eksklusiv overtagelse blokerer en vigtig Android-handling. Overtag ikke en strøm- eller navigationsknap bare på grund af et tilsyneladende passende hændelsesnummer.
-
-Ved relæer og nettilsluttet hardware skal du bruge en elektrisk sikker testbelastning under opsyn og kontrollere både tændt og slukket. Antag aldrig, at et fysisk relæ findes, alene fordi sysfs viser en tilsyneladende relæenhed.
+- **Slukket skærm:** Kontrollér først i praksis, at du kan vække panelet ved berøring eller med en fysisk knap. Det er ikke nok, at du kan vække det fra Home Assistant eller via nærhedssensoren.
+- **Knapper og andre input:** Bekræft hændelsesknude, type, kode og adfærd ved tryk og slip. Kontrollér, om eksklusiv adgang til inputtet blokerer en vigtig Android-handling. Overtag aldrig et strøm- eller navigationsinput alene ud fra hændelsesnummeret.
+- **Relæer og hardware til netspænding:** Bliv ved panelet, og brug en elektrisk sikker testbelastning. Kontrollér både slukket og tændt tilstand. Antag aldrig, at der findes et relæ, alene ud fra sysfs-knuder.
 
 <a id="stage-5-authority-dependent-behaviour"></a>
 
 ### Trin 5: Adfærd, der kræver særlige rettigheder
 
-Test først en erklæret privilegeret adgangsvej, når standardvejen fungerer. Kontrollér de faktiske rettigheder uafhængigt af erklæringen i profilen.
-
-En driver, der bruger root eller hjælpeprocessen, skal forblive afgrænset til den kompilerede handling og validerede parametre. Afprøv de almindelige fejlsituationer: manglende hjælpeproces, afvist `su`, utilgængelig enhedsknude og forkert formateret tilbagemelding.
+Test først adgang via root eller en hjælpeproces, når alt ovenstående fungerer. Kontrollér, at adgangsvejen er tilgængelig. Test derefter en manglende hjælpeproces, afvist `su`, en utilgængelig enhedsknude og en forkert formateret værdi ved tilbagelæsning. Hver fejl skal håndteres sikkert.
 
 <a id="stage-6-restart-upgrade-and-recovery"></a>
 
 ### Trin 6: Genstart, opgradering og gendannelse
 
-Genstart ha-paneld via arbejdsforløbet for profilaktivering. Afprøv derefter kun en almindelig enhedsgenstart på hardware under opsyn, hvor genstart ellers er sikker. Bekræft, at den valgte revision kommer tilbage, at tab af rettigheder rapporteres uden at systemet gætter, og at administrationsgrænsefladen stadig virker, hvis en drivers kontrol fejler.
-
-Forhåndsvis en bevidst ugyldig eller inkompatibel kandidat, og kontrollér, at den ikke kan aktiveres ad normal vej. En lokal forhåndsvalidering skal lykkes i 1.0, før du bruger <span lang="en">**Save revision**</span>. Brug **Kontrollér** på målpanelet i editoren i Panel Assistant 1.1, før du gemmer eller tildeler. Afprøv også i et udviklingstestmiljø, at en allerede installeret revision bliver inkompatibel efter en kerneopgradering, og bekræft, at appen automatisk ruller tilbage til den senest fungerende revision. Kontrollér, at ændrede funktioner både fjerner forældede automatiske entiteter fra Home Assistant og tilføjer de nye.
+1. Genstart ha-paneld ved at skifte til den tidligere profil og tilbage igen. Genstart kun panelet, hvis du står ved det, og det i øvrigt er sikkert.
+2. Bekræft, at den valgte revision starter igen, at tab af rettigheder rapporteres, og at panelets lokale side stadig virker, hvis en driverkontrol mislykkes.
+3. Bekræft, at ændrede funktioner tilføjer nye entiteter i Home Assistant og fjerner gamle.
 
 <a id="what-to-record"></a>
 
 ## Hvad skal registreres?
 
-Registrér følgende dokumentation for hver testet funktion:
+Diagnostikken på `http://<panel-ip>:8888/diag` viser panelets identitet, versioner og funktioner.
 
 - Panelets producent og model samt Androids nøjagtige produktversionsstreng.
 - Profil-id, version, revision og indholdshash.
 - ha-paneld-version.
 - Android-version og ABI.
-- Den faktisk tilgængelige adgangsvej: standard-Android, hjælpeproces, producentens `su` eller det udtrykkeligt erklærede alternativ.
-- Passive diagnostikoplysninger, som understøtter drivervalget.
-- Det observerede fysiske resultat og resultatet af gendannelsen.
+- Den faktisk tilgængelige adgangsvej: standard-Android, hjælpeproces, producentens `su` eller det angivne alternativ.
+- Diagnostikoplysninger, som understøtter drivervalget.
+- Det fysiske resultat og resultatet af gendannelsen.
 - Testede firmwareversioner og vigtige versioner, der ikke er testet.
 - Funktioner, der mangler, er afvist eller virker med begrænsninger.
 
-Offentliggør ikke paneladresser, panel-id'er, Wi-Fi-oplysninger, MQTT-login, Home Assistant-URL'er eller -tokens, indhold fra betjeningspanelet eller private pakke- og appdata.
+Offentliggør ikke paneladresser, panel-id'er, Wi-Fi-oplysninger eller MQTT-loginoplysninger. Udelad Home Assistant-URL'er, tokens, indhold fra betjeningspanelet og private appdata.
 
 <a id="troubleshooting"></a>
 
 ## Fejlfinding
 
+<a id="the-panel-is-dark-or-unresponsive"></a>
+
+### Panelet er mørkt, eller det reagerer ikke
+
+Stop testen. Gå fra en anden enhed tilbage til den senest fungerende profil ved at følge punkt 6 i [trin 1](#stage-1-identity-and-matching-only). Hvis det ikke er muligt, eller skærmen forbliver mørk, skal du følge vejledningen [Red et fastlåst panel](/da/hardware/guides/rescue-a-stuck-panel/) for at gendanne lysstyrken eller bagbelysningen.
+
+Behold ikke en profil, der kan efterlade skærmen mørk uden mulighed for at vække den på selve panelet.
+
 <a id="the-yaml-will-not-import"></a>
 
 ### YAML-filen kan ikke importeres
 
-Brug feltstien samt linje- og kolonnenummeret i fejlen. Hyppige årsager er dublerede nøgler, indrykning, et ukendt felt, en enkeltværdi af forkert type, en ikke-understøttet enumværdi eller et driver-id, eller et dokument til et nyere skema. Flyt ikke ukendte felter til en anden sektion for at komme uden om fejlen. Validér med målpanelets skema og driverkatalog.
+Gå til den feltsti, linje og kolonne, der er angivet i fejlmeddelelsen. Se efter dublerede nøgler, forkert indrykning, ukendte felter, forkerte værdityper, drivere eller indstillinger, der ikke understøttes, eller et nyere skema. Sammenhold felterne med [formatreferencen](/da/reference/profiles/format/).
 
 <a id="validation-says-the-profile-needs-a-newer-core-or-missing-driver"></a>
 
-### Valideringen kræver en nyere kerne eller en manglende driver
+### Valideringen viser, at profilen kræver en nyere kerne eller en manglende driver
 
-Det nuværende ha-paneld-build kan ikke fortolke den ønskede adfærd sikkert. Opdatér til en kompatibel udgivelse, eller begræns profilen til de mekanismer, den faktisk behøver. Installation af en hjælpeproces eller tildeling af root kan ikke tilføje en driver, som ikke er kompileret ind i appen.
+Opdatér ha-paneld til en kompatibel version, eller fjern det, profilen ikke har brug for. Installation af en hjælpeproces eller tildeling af root-adgang kan ikke tilføje en manglende driver.
 
 <a id="the-profile-does-not-match"></a>
 
 ### Profilen matcher ikke
 
-Sammenlign kladdens fingeraftryk nøjagtigt med reglen, også producentens tegnsætning og produktversionens format. Ret hellere en afgrænset regel end at tilføje et bredt SoC-alias. Ved lige prioritet blandt medfølgende profiler vælges Generic. Ret dokumentationen og rækkefølgen, så eksakte regler kommer før reservevalg, frem for blindt at hæve prioriteterne. Lokale profiler og fællesskabsprofiler kræver stadig udtrykkeligt valg, uanset deres matchprioritet.
+Sammenlign [kladdens fingeraftryk](/da/reference/profiles/#starting-from-generic) nøjagtigt med reglen, også producentens tegnsætning og produktversionens format. Ret den afgrænsede regel i stedet for at tilføje et bredt chipalias. Hvis to medfølgende profiler har samme prioritet, bruger panelet Generic. Ret rækkefølgen, så eksakte regler kommer før reserveregler.
+
+Panelet vælger aldrig en lokal profil eller en fællesskabsprofil ud fra matchprioriteten. På et selvstændigt panel skal du selv aktivere profilen. Et administreret panel følger sin tildelte profil eller den fælles standardprofil, der gælder for det.
 
 <a id="the-profile-validates-but-a-capability-is-unavailable"></a>
 
-### Profilen validerer, men en funktion er utilgængelig
+### Profilen består valideringen, men en funktion er utilgængelig
 
-Valideringen bekræfter erklæringen og parametrene. Den kontrollerer ikke fysisk hardware. Se resultatet af den aktuelle kontrol og de aktuelle rettigheder. Enhedsknuden kan mangle i den pågældende firmware, SELinux kan afvise appen, en erklæret privilegeret adgangsvej kan være utilgængelig, eller den solgte model kan mangle hardware fra en beslægtet variant.
+Se kortet **Funktioner** på [statussiden](/da/home-assistant/connect-a-panel/#open-the-status-page). Enhedsknuden kan mangle i firmwaren, Androids sikkerhedssystem (SELinux) kan nægte appen adgang, eller en adgangsvej med forhøjede rettigheder kan være utilgængelig. Din model har muligvis ikke den pågældende hardware.
 
 <a id="activation-returns-pending-and-the-page-disconnects"></a>
 
-### Aktivering afventer, og siden mister forbindelsen
+### Aktiveringen får status som afventende, og siden mister forbindelsen
 
-En kort afbrydelse under genstart af tjenesten er forventet. Siden <span lang="en">**Profile**</span> i den udgivne 1.0-app aflæser løbende opstartstilstand og katalog. Forbind til det samme panel igen. Kontrollér, om kandidaten blev aktiv, afventede kortvarigt eller automatisk blev rullet tilbage. Kontrollér den rapporterede, kørende revision i editoren i Panel Assistant 1.1, når panelet har forbindelse igen. En gemt tildeling bekræfter ikke i sig selv aktivering.
+En kort afbrydelse er normal, mens appen genstarter. Opret forbindelse igen, og kontrollér, om den nye profil er aktiv, afventer eller automatisk er blevet rullet tilbage. Kontrollér i 1.1, hvilken version panelet melder, at det kører. En gemt tildeling bekræfter ikke i sig selv aktivering.
 
 <a id="the-candidate-auto-rolled-back"></a>
 
 ### Kandidaten blev automatisk rullet tilbage
 
-Behold den senest fungerende revision aktiv. Kontrollér på et centralt administreret panel, om en tildeling eller fælles standard kan tilsidesætte eller forhindre gendannelse. Eksportér eller behold den mislykkede kandidat, og undersøg dens aktiveringsdiagnostik, før du redigerer den til en ny revision. Forsøg ikke gentagne gange at aktivere de samme byte. Begræns ændringen til én funktion, bekræft krav og rettigheder, og test igen.
+1. Behold den senest fungerende revision aktiv. Kontrollér i 1.1, om en tildeling eller fælles standardprofil kan tilsidesætte eller forhindre gendannelse.
+2. Eksportér eller behold den profil, der fejlede, og læs diagnostikken for aktiveringen. Forsøg ikke gentagne gange at aktivere den samme fil.
+3. Begræns ændringen til én funktion, bekræft dens krav og rettigheder, og test den derefter som en ny revision.
 
 <a id="a-save-preview-or-activation-is-stale"></a>
 
 ### Forhåndsvisningen ved gemning eller aktiveringen er forældet
 
-Validér den uændrede YAML igen på siden <span lang="en">**Profile**</span> i 1.0, hvis forhåndsvisningen er forældet. Prøv derefter <span lang="en">**Save revision**</span> igen. Ved lokal gemning bruges et kortlivet engangstoken, der er bundet til de nøjagtige YAML-byte. Hvis aktiveringen melder en forældet katalogrevision, skal du opdatere kataloget, sammenligne igen og forsøge at aktivere den nøjagtige revision, du har gennemgået. Hvis en anden har opdateret den delte revision i editoren i Panel Assistant 1.1, skal du genindlæse og sammenligne igen eller vælge **Redigér en kopi** for at bevare din kladde som selvstændig profil.
+- **1.0, gemning:** Validér den uændrede YAML-fil igen, og prøv derefter **Gem revision** igen.
+- **1.0, aktivering:** Opdatér kataloget, sammenlign igen, og aktivér derefter præcis den revision, du har gennemgået.
+- **1.1:** Hvis en anden har ændret den delte profil, skal du genindlæse den og sammenligne igen. Vælg i stedet **Redigér en kopi**, hvis du vil beholde din egen kladde.
 
 <a id="the-local-profile-catalogue-is-full"></a>
 
 ### Det lokale profilkatalog er fuldt
 
-Eksportér revisioner, du stadig skal bruge, og slet derefter forældede inaktive lokale revisioner. Kataloget begrænser bevidst det samlede antal revisioner, antallet under ét profil-id og den samlede mængde YAML-byte. Aktive, afventende og senest fungerende revisioner kan ikke slettes. Aktivér og afprøv en erstatning, før du fjerner en beskyttet revision beregnet til tilbagerulning.
+I 1.0 skal du eksportere de revisioner, du stadig skal bruge, og derefter slette gamle inaktive lokale revisioner på siden **Profil**. Aktive, afventende og senest fungerende revisioner kan ikke slettes.
+
+Panelapp 1.1 fjerner en profils ældre importerede revisioner, når en nyere revision fra Panel Assistant kører. Den beholder de revisioner, den skal bruge til gendannelse. **Slet denne version…** fjerner kun kopien i Home Assistant.
 
 <a id="home-assistant-still-shows-a-removed-entity"></a>
 
 ### Home Assistant viser stadig en fjernet entitet
 
-Lad den genstartede panelapp genoprette forbindelsen, så oprydningen når Home Assistant. Oprydningen kommer ikke frem, når panelet er offline. Kontrollér, at panelet har forbindelse, før du sletter entiteter manuelt.
-
-<a id="the-panel-is-dark-or-unresponsive"></a>
-
-### Panelet er mørkt, eller det reagerer ikke
-
-Brug straks den etablerede lokale gendannelsesvej, og stop profilforsøgene. Gendan lysstyrke eller bagbelysning samt den senest fungerende profil. En profilkandidat er uacceptabel, hvis den kan efterlade skærmen mørk uden mulighed for at vække den, også selv om fjernvækkelse fra Home Assistant normalt virker.
+Vent, til panelet har genoprettet forbindelsen, før du sletter entiteter manuelt.

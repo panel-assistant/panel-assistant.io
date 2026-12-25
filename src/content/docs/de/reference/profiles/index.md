@@ -1,135 +1,122 @@
 ---
 title: Laufzeitprofile für Panels
-description: Wie Panel-Profile ein Android-Wandpanelmodell beschreiben und wie du sie schreibst, testest und aktivierst.
+description: So schreibst, testest und aktivierst du ein Profil für ein Modell eines Android-Wandpanels.
 sidebar:
   label: Übersicht
   order: 0
-sourceCommit: 1969c9acf0faa42c05410c5b96af34f9e6b10eb4
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-Panel-Profile beschreiben die Besonderheiten eines Android-Wandpanelmodells: wie ha-paneld es erkennt, welche kompilierten Hardwaretreiber es nutzen darf, bekannte Display- und Sensoreigenschaften und firmwareabhängige Varianten. Profile sind menschenlesbare YAML-Dateien. Sie lassen sich in einer laufenden ha-paneld-Installation prüfen, exportieren, bearbeiten, importieren und aktivieren, ohne die Android-App neu zu bauen.
+Ein Profil ist eine YAML-Textdatei. Es gibt der Panel-App ha-paneld vor, wie sie ein Panelmodell erkennt und welche integrierten Treiber sie verwenden darf.
 
-Diese Seite ist die praktische Anleitung zum Erstellen. Die [Format- und Kompatibilitätsreferenz](/de/reference/profiles/format/) beschreibt das Dokumentmodell. Lies vor dem Aktivieren von Hardwaresteuerungen [Tests und Fehlerbehebung](/de/reference/profiles/testing/) und vor dem Veröffentlichen eines Profils die [Anleitung zum Teilen und Beitragen](/de/reference/profiles/sharing/). Außerdem gibt es einen klar getrennten Katalog von [Community-Profilen](/de/reference/profiles/community/); diese Dateien werden manuell importiert und sind keine mitgelieferte Unterstützung.
+- **Panel Assistant 1.1 mit der Panel-App 1.1:** [Verwende den Profileditor in Home Assistant](#panel-assistant-11).
+- **Panel-App 1.0:** [Verwende die Seite „Profil“ des Panels](#panel-app-10).
 
-Die mit der App ausgelieferten Profile liegen im ha-paneld-Repository unter [`app/src/main/assets/device-profiles`](https://github.com/panel-assistant/android/tree/main/app/src/main/assets/device-profiles).
+Um die Version deiner Panel-App zu sehen, öffne `http://<panel-ip>:8888/diag` und lies die Zeile `ha-paneld`.
 
-![Die Profilseite des Panels in Version 1.0 zeigt das YAML einer mitgelieferten Revision im Editor, mit Prüfhinweisen zu Empfehlungen für Paketdeaktivierung, Root-Pfaden und WebView-Artefaktmetadaten sowie darunter den beobachteten Gerätedaten](/screenshots/ui-profile-dark.png)
+Lies zuerst die [Testcheckliste](/de/reference/profiles/testing/). Bei jedem Hardware- oder Pakettest muss jemand am Panel sein.
 
-## Was ein Profil tun kann
+## Panel Assistant 1.1
 
-Ein Profil kann aus bereits von ha-paneld bereitgestellten Treibern und Transformationen auswählen und deren typisierte Parameter liefern. Es kann Hardwaredaten, Zuordnungsregeln, Firmwarevarianten, Displayempfehlungen, mögliche Funktionen und die auf dem Panel möglicherweise nützliche Android-Berechtigungsstufe beschreiben.
+1. Öffne in Home Assistant **Alle Panels** → **Profile**.
+2. Beginne mit deinem Profil. Überschreibe beim Einfügen nicht das Profil, das beim Öffnen der Seite angezeigt wird. Es könnte in Gebrauch sein.
+   - **Neues Profil:** Wähle **Neues Profil** und ersetze den vorgegebenen Text durch dein YAML oder ein [Beispiel](#examples).
+   - **Bestehendes Profil ändern:** Öffne es, wähle **Kopie bearbeiten** und ändere dann die Kopie. Die zu ändernde Einstellung findest du in der [Formatreferenz](/de/reference/profiles/format/#fields).
+3. Wähle unter **Prüfen auf** das Panel und dann **Prüfen**. Sieh dir die Validierung und den Vergleich an. Noch ändert sich nichts.
+4. Wenn du eine Änderung an einem gemeinsamen Profil speicherst, können alle zugewiesenen Panels aktualisiert werden. Das gilt auch für Panels, die offline sind, sobald sie sich wieder verbinden.
 
-Ein Profil kann keinen ausführbaren Code, keine Shell-Befehle, Helper-Daemon-Verben, Kernel-ioctls, nativen Bibliotheken oder neuen Hardwareprotokolle hinzufügen. Benötigt ein Panel einen Mechanismus, den Profileditor oder Formatreferenz nicht aufführen, muss dieser zuerst in ha-paneld selbst implementiert und geprüft werden. Diese Grenze hält ausgetauschte YAML-Dateien prüfbar und verhindert, dass ein Profil zu einem beliebigen Root-Skript wird.
+   Wähle **Profil speichern**, um es in Home Assistant abzulegen. Damit ein Panel ein neues oder kopiertes Profil verwendet, musst du es ihm zuerst zuweisen.
 
-Profile erteilen auch keine Berechtigungen. Ein privilegierter Treiber bleibt nicht verfügbar, solange sein erforderlicher tatsächlicher Zugangsweg nicht erfolgreich ist. Siehe [Berechtigungen: Standard-Android und privilegierte Wege](#berechtigungen-standard-android-und-privilegierte-wege).
+5. Teste dein neues oder kopiertes Profil über die Schaltfläche **Auf … ausprobieren** mit dem Namen des Panels, während jemand am Panel ist.
+6. Prüfe die aktive Revision und die Funktionen, sobald die App wieder erreichbar ist.
 
-## Schnellstart ohne Entwicklungsumgebung
+Um zurückzuwechseln, suche das Panel unter **Deine Panels** und wähle **Automatisch** oder das zuvor verwendete Profil. Unter **Wiederherstellung** bleibt **Zum letzten funktionierenden Profil zurückkehren** deaktiviert, solange dem Panel ein von dir ausgewähltes Profil zugewiesen ist.
 
-Du brauchst nur eine profilfähige ha-paneld-Installation und einen Webbrowser. Android Studio, Gradle, das Android SDK oder ein Repository-Checkout sind nicht erforderlich.
+## Panel-App 1.0
 
-**Veröffentlichte Panel-App 1.0:** Verwende die eigenständige Seite **Profil** des Panels.
+1. Öffne die Geräteseite des Panels in Home Assistant, wähle **Besuchen** und öffne dann **Profil**. Oder verwende den vom Panel gemeldeten HTTP-Port, standardmäßig `http://<panel-ip>:8888/profiles`.
+2. Wenn ha-paneld das Panel erkennt, wähle **Exportieren**, um das aktive Profil zu sichern, und dann **Fork erstellen**, um eine bearbeitbare Kopie anzulegen. Verwendet das Panel **Generic**, folge der Anleitung [Mit Generic beginnen](#starting-from-generic).
+3. Ergänze anhand der [Formatreferenz](/de/reference/profiles/format/) eine stabile kleingeschriebene ID, eine Version sowie Angaben zu Herkunft und Kompatibilität. Beginne mit exakten [Zuordnungsregeln](#matching).
+4. Wähle **Importieren** und **YAML validieren**, um eine Vorschau zu sehen. Prüfe die bei der Validierung gemeldeten Probleme, die Risikohinweise und die Unterschiede zum aktiven Profil, einschließlich Zuordnungsregeln, Treibern und Hardwarepfaden.
+5. Wähle **Revision speichern**. Die gespeicherte Revision bleibt inaktiv und lässt sich nicht bearbeiten.
+6. Wenn jemand am Panel ist, wähle **Aktivieren** und bestätige die genaue Revision. Die Panel-App startet neu.
+7. Prüfe die aktive Revision, die Funktionen und die Entitäten in Home Assistant und teste dann **Zurückrollen**. Schlägt die Aktivierung fehl, kann das Panel zur letzten funktionierenden Revision zurückkehren.
 
-1. Öffne die Geräteseite des Panels in Home Assistant, wähle **Besuchen** und öffne dann **Profil**. Verwende bei einer direkten Verbindung den vom Panel gemeldeten HTTP-Port (`http://<panel-ip>:8888/profiles` beim Standardport).
-2. Wenn ha-paneld das Panel bereits erkennt, bewahre mit **Exportieren** die genaue aktive Profilrevision auf. Mitgelieferte Profile sind unveränderlich. **Fork erstellen** legt eine eigenständige lokale Kopie zur Bearbeitung an.
-3. Wenn das Panel **Generic** verwendet, wähle **Profilentwurf fürs Gerät erstellen**. Der Entwurf enthält den Fingerabdruck des Panels und ausdrücklich unbekannte oder als TODO markierte Werte. Er errät keine Hardware mit privilegiertem Zugriff und führt keine aktive Prüfung aus.
-4. Gib dem Profil eine stabile kleingeschriebene ID und eine Version, vervollständige Herkunfts- und Kompatibilitätsmetadaten und beginne mit exakten Zuordnungsregeln. Nutze das [Beispiel unten](#beispiele) und die [Formatreferenz](/de/reference/profiles/format/).
-5. Wähle **Importieren** und **YAML validieren**, um eine Vorschau des Kandidaten zu erhalten. Prüfe Gerätefingerabdruck, Treiber und Hardwarepfade, Änderungen an Home-Assistant-Entitäten und die erforderlichen Berechtigungen.
-6. Wähle **Revision speichern**, um eine unveränderliche, inaktive lokale Revision anzulegen.
-7. Folge der [Testcheckliste](/de/reference/profiles/testing/). Bei Änderungen an Bildschirm, Eingaben, LEDs, Relais, Paketen oder anderen privilegierten Funktionen muss jemand vor Ort sein. **Aktivieren** verlangt die Bestätigung der genauen Revision und startet die Panel-App neu.
-8. Prüfe nach dem Neustart die erwartete aktive Revision, die Fähigkeiten und Home-Assistant-Entitäten und teste <span lang="en">**Rollback**</span>. Schlägt die Aktivierung fehl, kann das Panel zur letzten funktionierenden Revision zurückkehren.
-
-**Panel Assistant 1.1 mit der Panel-App 1.1:** Öffne in Home Assistant **Alle Panels** → **Profile**. In älteren Integrationen zeigt die kompatible Panel-App 1.1 auf der eingebetteten Seite einen Hinweis zum weiteren Vorgehen.
-
-1. Füge das YAML in den Editor ein. Wähle das Zielpanel unter **Prüfen auf** und dann **Prüfen**. Sieh dir vor dem Speichern die Validierung und den Vergleich des Panels an. Die Prüfung lässt die Bibliothek und das laufende Panel unverändert.
-2. Wähle **Profil speichern**, um die Revision in Home Assistant abzulegen. Ein neues eigenständiges Profil muss einem Panel zugewiesen werden, bevor dieses es verwendet. Speicherst du Änderungen an einem gemeinsamen Profil, können zugewiesene Panels automatisch aktualisiert werden, auch wenn sie erst später wieder online gehen.
-3. Teste ein eigenständiges Profil mit **Auf … ausprobieren** (mit dem Namen des ausgewählten Panels), während jemand vor Ort ist. Prüfe die laufende Revision und die Fähigkeiten, sobald die App wieder erreichbar ist. Wähle das Panel unter **Panel-Werkzeuge** und öffne **Wiederherstellung**, um die verfügbaren Aktionen zu prüfen. Eine zentrale Zuweisung oder Standardregel kann die Wiederherstellung übersteuern oder verhindern.
-
-Bewahre das exportierte YAML als austauschbare Quelle zusammen mit seinem Herkunftsnachweis und den Ergebnissen der schrittweisen Hardwaretests auf.
-
-## Beispiele
-
-Das Beispiel [`minimal-community.yaml`](https://github.com/panel-assistant/android/blob/main/docs/profiles/examples/minimal-community.yaml) verwendet das öffentliche Profilschema. Es ist Lehrmaterial und keine Aussage darüber, dass die fiktive Hardware existiert. Es ist ein vorsichtiger Ausgangspunkt mit Standard-Android und aktiviert weder Herstellerprotokolle noch Root-/Helper-Pfade, Relais, evdev-Eingaben, Update-Artefakte, Paketsollzustände oder Bereitstellungsrezepte.
-
-Ändere ID, Herkunft, exakten Gerätefingerabdruck, getestete Firmware und Einschränkungen, bevor du das Beispiel auf einem echten Panel prüfst. Speichere es für Tests als inaktive Revision auf der Seite **Profil** in 1.0 oder als eigenständiges Profil im Editor **Profile** von Panel Assistant 1.1. Eine passende Geräteidentität allein weist kein Community-Profil zu.
-
-Exportiere für vollständige Produktionsbeispiele eines der unveränderlichen mitgelieferten Profile aus einem laufenden Panel oder lies die [mitgelieferten YAML-Dateien](https://github.com/panel-assistant/android/tree/main/app/src/main/assets/device-profiles). Diese Profile nutzen dasselbe Schema, können aber privilegierte kompilierte Treiber und vom Kern verwaltete Artefakte auswählen, die ohne Hardwarenachweise nicht kopiert werden sollten.
-
-## Der Profillebenszyklus
-
-ha-paneld behandelt Profilinhalte als unveränderliche Revisionen statt als direkt bearbeitbares Einstellungsobjekt. Der folgende Ablauf beschreibt den panelinternen Katalog und den Zustand beim Start, einschließlich des eigenständigen Workflows der veröffentlichten Version 1.0.
-
-- **Mitgeliefert**: Mit ha-paneld ausgeliefert und unveränderlich. Ein mitgeliefertes Profil kann exportiert oder abgespalten werden.
-- **Lokale inaktive Revision**: Auf diesem Panel importiert oder erstellt, validiert und gespeichert, aber nicht von laufenden Steuerungen verwendet.
-- **Ausstehend**: Die genaue Revision wurde zur Aktivierung angenommen und der Dienst startet neu.
-- **Aktiv**: Die Revision, mit der die aktuellen Sensoren, Hardwaresteuerungen, das Funktionsmodell der Oberfläche und die Home Assistant-Erkennung aufgebaut wurden.
-- **Letzte funktionierende Revision**: Die vorherige bewährte Auswahl, die nach erfolgreichem Start einer neuen Revision für Wiederherstellung und manuelles Zurückrollen aufbewahrt wird.
-- **Automatisch zurückgerollt**: Ein Kandidat, dessen Aktivierung fehlschlug und der automatisch durch die letzte funktionierende Revision ersetzt wurde.
-
-Beim Speichern wird eine unveränderliche Revision an genau den YAML-Inhalt ihrer Validierungsvorschau gebunden. Aktivierung und Löschung prüfen außerdem die Kataloggeneration; wenn ein anderer Browser oder Administrator den Katalog geändert hat, werden diese veralteten Vorgänge abgelehnt. Aktualisiere die Seite und vergleiche erneut, bevor du auf Grundlage des neuen Zustands handelst.
-
-Das Löschen einer inaktiven lokalen Revision ändert das aktive Panel nicht. Eine aktive oder letzte funktionierende Revision darf erst entfernt werden, wenn ein anderer gültiger Wiederherstellungsweg existiert.
-
-**Automatik verwenden** führt ein festgelegtes Panel beim nächsten kontrollierten Neustart zur Fingerabdruckzuordnung mitgelieferter Profile zurück. Importierte und Community-Revisionen nehmen nie an dieser automatischen Auswahl teil; sie bleiben nur für die ausdrückliche festgelegte Aktivierung verfügbar.
+<a id="starting-from-generic"></a>
 
 ## Mit Generic beginnen
 
-`Generic` ist der vorsichtige Fallback für ein unbekanntes Panel. Er verwendet normale Android-Funktionsprüfungen und sichere Laufzeitprüfungen, erfindet aber bewusst keine Herstellerhardware, evdev-Tasten, Relais, Funkmodule, Klimachips, Update-Artefakte oder Paketaktionen.
+`Generic` ist das Ausweichprofil für Panels, die ha-paneld nicht erkennt. Es verwendet normale Android-Prüfungen und sichere Hardwareabfragen. Es setzt keine herstellerspezifische Hardware wie Relais, Tasten oder Funkmodule voraus.
 
-Damit ist Generic der richtige Ausgangspunkt für Community-Profile:
+1. Wähle in Version 1.0 auf der Seite **Profil** die Schaltfläche **Profilentwurf fürs Gerät erstellen**. Der Entwurf erfasst den Fingerabdruck des Panels und kennzeichnet unbekannte Werte.
+2. Der Entwurf öffnet sich schreibgeschützt. Wähle **Entwurf zum Bearbeiten kopieren**.
+3. Ergänze eine ID mit einem Präfix für den Autor oder die Organisation, etwa `org.example.wallpanel-x1`. Gib Version, Autor, Quelle, Lizenz, Reifegrad, den Bereich der getesteten Firmwareversionen und bekannte Einschränkungen an.
+4. Verwende für die [Zuordnung](/de/reference/profiles/format/#match-rules) das genaue Herstellermodell oder die genaue Produktversion. Vermeide Chipnamen wie `px30`, `rk3326`, `rk3566` oder `rk3576`, die auch völlig andere Panels verwenden können.
+5. Lass unbekannte Hardware weg oder kennzeichne sie als unbekannt. Ein Dateiname, ein Verkaufsangebot oder ein Kerneltreiber beweist nicht, dass die Hardware vorhanden ist.
+6. Ergänze jeweils eine Funktion mit Nachweisen aus den [Teststufen](/de/reference/profiles/testing/#staged-test-sequence). Durchlaufe für jede Funktion die Schritte 4 bis 7 unter [Panel-App 1.0](#panel-app-10), bevor du die nächste hinzufügst.
 
-1. Wähle in der veröffentlichten App 1.0 auf **Profil** die Aktion **Profilentwurf fürs Gerät erstellen**. Der Entwurf erfasst die für ha-paneld verfügbaren exakten Angaben zu Build-Modell, Build-Gerät und Produktversion sowie ausgewählte passive Beobachtungen. Prüfe vor dem Teilen den separaten passiven Bericht, dessen Umfang begrenzt ist und aus dem sensible Angaben entfernt wurden.
-2. Bereinige und prüfe ihn vor dem Teilen. Der erzeugte Bericht ist für Support gedacht, aber der Autor bleibt dafür verantwortlich, Panelnamen, Adressen, Home Assistant-Details, Zugangsdaten und Dashboard-Inhalte zu entfernen.
-3. Ergänze zuerst Identität und Herkunft. Nutze eine stabile kleingeschriebene ID mit Autoren-/Organisationspräfix, etwa `org.example.wallpanel-x1`, sowie eine anfängliche Profilversion, Angaben zu Autor/Quelle/Lizenz, einen Reifegrad, den getesteten Firmwarebereich und bekannte Einschränkungen.
-4. Ergänze enge, exakte Fingerabdruckregeln. Ein Herstellermodell oder Produktversionspräfix ist meist sicherer als ein breiter SoC-Alias wie `px30`, `rk3326`, `rk3566` oder `rk3576`, den auch andere Panels verwenden können.
-5. Lass unbekannte Funktionsabschnitte weg oder kennzeichne sie ausdrücklich als unbekannt. Ein Dateiname, Verkaufsangebot oder in die Firmware einkompilierter Kerneltreiber beweist weder vorhandene Hardware noch deren Erreichbarkeit aus einer Android-App.
-6. Ergänze jeweils eine durch Nachweise belegte Funktion, validiere, vergleiche und teste sie, bevor du fortfährst.
+Entferne vor dem Teilen eines Entwurfs oder Berichts Panelnamen, Adressen, Angaben zu Home Assistant, Zugangsdaten und Dashboard-Inhalte. Siehe [Datenschutz und Schwärzung](/de/reference/profiles/sharing/#privacy-and-redaction).
 
-Der Entwurf ist absichtlich rein lesend und passiv. Mache aus erkundenden Shell-Befehlen oder einmaligen Root-Experimenten keine Profilfelder. Wenn eine neue aktive Prüfung oder ein Treiber tatsächlich erforderlich ist, schlage sie als begrenzte ha-paneld-Implementierung mit eigener Validierung und eigenen Tests vor.
+<a id="examples"></a>
 
-## Ein Panel sicher zuordnen
+## Beispiele
 
-Die Zuordnung ist eine Sicherheitsentscheidung, nicht nur eine Komfortfunktion. Eine falsche Zuordnung kann einen ungeeigneten Treiber auswählen oder Funktionen beanspruchen, die zu einem anderen Produkt mit derselben Referenzplatine gehören.
+- [`minimal-community.yaml`](https://github.com/panel-assistant/android/blob/main/docs/profiles/examples/minimal-community.yaml) ist ein Ausgangspunkt für ein fiktives Panel. Ändere vor der Prüfung ID, Herkunft, Fingerabdruck, getestete Firmware und Einschränkungen.
+- [Mitgelieferte Profile](https://github.com/panel-assistant/android/tree/main/app/src/main/assets/device-profiles) sind vollständige Beispiele. Kopiere ihre privilegierten Treiber oder Update-Artefakte nicht ohne Hardwarenachweise.
+- [Community-Profile](/de/reference/profiles/community/) sind Dateien, die du selbst importierst. Auf der Seite erfährst du, was du vor der Verwendung prüfen solltest.
 
-Bevorzuge genaue Produktidentität in dieser Reihenfolge:
+<a id="what-a-profile-can-do"></a>
 
-1. ein für das Produkt eindeutiges Herstellermodell oder einen Geräte-Codenamen;
-2. ein exaktes Produktversionsformat oder einen eng verankerten Präfix;
+## Was ein Profil tun kann
+
+Ein Profil kann Zuordnungsregeln, Hardwaredaten, Firmwarevarianten, Displayempfehlungen und Parameter für bereits in ha-paneld enthaltene Treiber festlegen.
+
+Ein Profil kann weder ausführbaren Code noch Shell-Befehle, Befehle für den Hilfsdaemon, Kernel-ioctls, native Bibliotheken oder neue Hardwareprotokolle hinzufügen.
+
+Ein Profil gewährt keinen Root-Zugriff und installiert keinen Root-Helper. Ein privilegierter Treiber ist nur verfügbar, wenn der erforderliche Zugriff auf dem laufenden Panel funktioniert.
+
+Roote ein Panel nicht allein wegen der Anforderungen eines Profils. Dashboards, Kopplung und normale Android-Steuerungen funktionieren ohne [Root-Zugriff](/de/hardware/guides/root-access/).
+
+<a id="matching"></a>
+
+## Zuordnung
+
+Eine falsche Zuordnung kann zur Auswahl eines ungeeigneten Treibers führen. Verwende die genaueste mögliche Regel:
+
+1. ein für das Produkt eindeutiges Herstellermodell oder einen eindeutigen Codenamen;
+2. ein exaktes Produktversionsformat oder ein eng verankertes Präfix;
 3. eine Kombination unabhängiger Build-Felder;
-4. einen breiten SoC-/Referenzplattform-Alias nur als bewussten Kompatibilitätsfallback.
+4. einen allgemeinen Chip- oder Referenzplattformnamen nur als bewusst gewählte Ausweichlösung.
 
-Weise jeder exakten Gruppe eine höhere Zweigpriorität als ihrem breiten Fallback zu. ha-paneld vergleicht zuerst die Priorität der passenden Gruppe und dann die Profilpriorität; ein exakter Gleichstand mitgelieferter Profile führt sicher zu Generic. Prioritäten bilden eine bewusste Zweigreihenfolge ab, ersetzen aber keinen engen Fingerabdruck.
+Gib jeder exakten Gruppe eine höhere Priorität als ihrer allgemeineren Ausweichgruppe. Zuerst wird die Gruppenpriorität verglichen, dann die Profilpriorität. Bei Gleichstand zwischen mitgelieferten Profilen wird Generic verwendet.
 
-Community- und importierte Revisionen nehmen selbst bei exakter Geräteübereinstimmung nicht an der panelinternen automatischen Auswahl teil. Die Übereinstimmung hilft bei der Beurteilung der Datei. Im eigenständigen Ablauf legt nur eine ausdrückliche Aktivierung die exakte lokale Revision und ihren Hash fest. Ein verwaltetes Panel folgt dem zugewiesenen Bibliotheksprofil oder dem geltenden gemeinsamen Standard.
+Das Panel wählt nie automatisch ein importiertes Profil oder ein Community-Profil aus. Auf einem eigenständigen Panel aktivierst du es selbst. Ein verwaltetes Panel verwendet das ihm zugewiesene Profil oder das gemeinsame Standardprofil, das für dieses Panel gilt.
 
-Nutze ein benanntes, vom Kern verwaltetes Strategiefeld für einen unterstützten Unterschied innerhalb einer Hardwarefamilie, etwa eine Produktbezeichnung oder Dichteregel. Das Format enthält keine allgemeine Ausdruckssprache oder beliebige Variantenpatches. Näherungsskalierung, Polarität und binäres Verhalten gegenüber Entfernungsmesswerten sind bewusst keine Profilstrategien. Ein Profil kann in `sensors.proximity_calibration` gemessene Kalibrierungswerte mitführen, die Laufzeit prüft jedoch die tatsächliche Sensorquelle. Nutze getrennte Profile, wenn die verfügbaren benannten Strategien einen echten Unterschied bei Erfassung, Treiber, Berechtigungsgrenze oder Wiederherstellung nicht beschreiben können.
+<a id="profile-states-on-the-panel"></a>
 
-## Berechtigungen: Standard-Android und privilegierte Wege
+## Profilzustände auf dem Panel
 
-Profile beschreiben mögliche Mechanismen; tatsächliche Prüfungen entscheiden, ob das laufende Panel sie nutzen kann.
+| Zustand                             | Bedeutung                                                                                                        |
+| ----------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| **Mitgeliefert**                    | Mit ha-paneld ausgeliefert und schreibgeschützt. Du kannst es exportieren oder einen Fork erstellen.             |
+| **Lokale inaktive Revision**        | Auf diesem Panel gespeichert, aber nicht in Gebrauch.                                                            |
+| **Ausstehend**                      | Zur Aktivierung angenommen, während der Dienst neu startet.                                                      |
+| **Aktiv**                           | Vom Panel verwendet.                                                                                             |
+| **Letzte funktionierende Revision** | Die zuvor verwendete, bewährte Revision bleibt für die Wiederherstellung und das manuelle Zurückrollen erhalten. |
+| **Automatisch zurückgerollt**       | Nach fehlgeschlagener Aktivierung wurde diese Revision durch die letzte funktionierende Revision ersetzt.        |
 
-### Standard-Android
+Mit **Automatik verwenden** wechselt ein Panel mit fest zugewiesenem Profil beim nächsten kontrollierten Neustart zurück zur automatischen Zuordnung mitgelieferter Profile.
 
-Beginne hier. Dashboard-Darstellung, Panel Assistant-Kopplung und normale Android-Sensoren, Helligkeit, Audio, Navigation und die lokale Weboberfläche benötigen kein Root. Ein neues Profil sollte seine Identität und sein Standard-Android-Verhalten belegen, bevor es einen privilegierten Treiber ergänzt.
+Entferne eine aktive oder letzte funktionierende Revision erst, wenn ein anderer gültiger Wiederherstellungsweg vorhanden ist.
 
-### Hersteller-Root oder der ha-paneld-Helper
-
-Ein kompilierter Treiber kann einen funktionierenden Hersteller-`su`-Weg oder den separat installierten Root-Helper von ha-paneld erfordern. Die Deklaration dieser Anforderung schafft den Weg nicht, installiert den Helper nicht und erweitert seine Positivliste nicht. Der Helper akzeptiert nur kompilierte, begrenzte Befehle und authentifiziert seine Gegenstelle; ein Profil liefert validierte Parameter für diese Befehle, niemals Befehlstext.
-
-Empfiehl nicht, ein ohne Root geliefertes Gerät nur für ein Profil zu rooten. Dokumentiere den eingeschränkten Funktionsumfang ehrlich. Die Hardwareseite erklärt [Root-Zugriff](/de/hardware/guides/root-access/).
+<a id="updating-an-installed-profile"></a>
 
 ## Ein installiertes Profil aktualisieren
 
-Profilinhaltsversionen und Dokumentschemaversionen lösen unterschiedliche Probleme. Erhöhe die Profilversion, wenn sich Hardwarewissen oder Verhalten ändern. Die Schemaversion ändert sich nur, wenn ha-paneld die Dokumentsprache ändert.
+1. Erhöhe die Profilversion, wenn sich die Erkenntnisse zur Hardware oder das Verhalten ändern.
+2. Vergleiche das Update vor dem Speichern mit der aktiven Revision und lies den Kompatibilitätsbericht. In Panel Assistant 1.1 können beim Speichern eines gemeinsamen Profils die zugewiesenen Panels automatisch aktualisiert werden.
+3. Wiederhole die betreffenden [Teststufen](/de/reference/profiles/testing/#staged-test-sequence) auch bei kleinen Änderungen an folgenden Punkten:
+   - Zuordnung, privilegierte Treiber oder Pfade;
+   - Firmwarevarianten, Pakete, Rezepte oder Update-Artefakte.
 
-Vergleiche ein Update vor dem Speichern mit der aktiven Revision und lies den Kompatibilitätsbericht. Prüfe Änderungen an einem gemeinsamen Profil im Editor von Panel Assistant 1.1 vor dem Speichern, denn zugewiesene Panels können die neue Revision automatisch übernehmen. Ein ha-paneld-Update validiert installierte Profile vor der Nutzung erneut. Eine Datei, die einen neueren Kern, einen nicht verfügbaren Treiber oder ein nicht unterstütztes zukünftiges Schema voraussetzt, kann nicht aktiv werden.
-
-Behandle Änderungen an Zuordnung, privilegierten Treibern, Pfaden, Firmwarevarianten, Paketsollzuständen, Rezeptauswahl oder vom Kern verwalteten Update-Artefakten als verhaltensrelevant, selbst bei kleinem YAML-Diff. Wiederhole die betreffenden Teststufen und erhöhe die Profilversion.
-
-## Nächste Schritte
-
-- [Profilformat und Kompatibilität](/de/reference/profiles/format/)
-- [Tests und Fehlerbehebung](/de/reference/profiles/testing/)
-- [Profile teilen und beitragen](/de/reference/profiles/sharing/)
-- [Geräteprofilarchitektur](/de/reference/profiles/architecture/)
-- [Sicherheitslage](/de/reference/security/)
-- [Panel-Hardware](/de/hardware/)
+ha-paneld prüft installierte Profile nach einem App-Update erneut. Ein Profil kann nicht aktiv werden, wenn es eine neuere App, einen nicht verfügbaren Treiber oder ein nicht unterstütztes Schema benötigt.

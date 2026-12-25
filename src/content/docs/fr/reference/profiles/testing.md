@@ -1,106 +1,171 @@
 ---
 title: Tests et dépannage des profils
-description: Les étapes pour vérifier un profil de panneau sur du matériel réel, les éléments à consigner et la marche à suivre si un profil candidat fonctionne mal.
+description: Comment tester un profil de panneau sur du matériel réel, quels éléments consigner et comment rétablir le fonctionnement du panneau en cas de problème.
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-Un fichier YAML valide ne suffit pas à établir qu’un profil matériel fonctionne. La validation vérifie que ha-paneld peut interpréter la structure du document en toute sécurité. Les tests par étapes permettent de déterminer si les caractéristiques déclarées et les pilotes sélectionnés correspondent au panneau physique.
+Testez le profil par étapes, sur un panneau que vous pouvez voir et toucher. La validation vérifie uniquement que le fichier peut être lu en toute sécurité, pas qu’il décrit correctement votre panneau.
+
+<a id="before-activation"></a>
 
 ## Avant l’activation
 
-Si le profil candidat touche à l’alimentation de l’écran, à la capture des entrées, aux LEDs, aux relais, aux lanceurs, aux paquets ou à du matériel dont l’accès exige des privilèges, assurez-vous qu’une personne sur place peut voir et toucher le panneau. Ne redémarrez pas un panneau à distance, n’y désinstallez rien et n’y flashez rien dans le cadre des tests de profil. Ne redémarrez pas à distance un panneau verrouillé par un code PIN car le chiffrement Android basé sur les fichiers peut empêcher ha-paneld de démarrer avant le déverrouillage.
+Lors des tests de profil, ne redémarrez pas un panneau distant, n’y désinstallez rien et ne le flashez pas. Après un redémarrage, un panneau verrouillé par un code PIN risque de ne pas démarrer ha-paneld tant que personne ne l’a déverrouillé.
 
-Avant de préparer une modification, vérifiez que la révision active fonctionne correctement et confirmez la cible de récupération. Dans la version publiée 1.0 de l’application du panneau, utilisez la page autonome **Profil**. Dans Panel Assistant 1.1, avec la version 1.1 de l’application du panneau, ouvrez **Tous les panneaux** → **Profils**, choisissez le panneau sous **Outils du panneau**, puis ouvrez **Récupération**. Exportez ou conservez le YAML exact de la révision active et de la nouvelle révision candidate. Avant de tester le comportement de l’écran, vérifiez que l’interface de gestion locale du panneau reste accessible et qu’un tableau de bord normal est configuré.
+1. Ouvrez les commandes de gestion des profils correspondant à votre version :
+   - **Application du panneau 1.0 :** la page **Profil** du panneau.
+   - **Panel Assistant 1.1 avec la version 1.1 de l’application du panneau :** **Tous les panneaux** → **Profils**. Choisissez le panneau sous **Outils du panneau**, puis ouvrez **Récupération**.
+2. Vérifiez que le profil actuel fonctionne et identifiez le profil auquel vous pouvez revenir.
+3. Conservez des copies exactes du YAML de la révision active et de la nouvelle révision.
+4. Vérifiez que vous pouvez ouvrir la [page locale du panneau](/fr/home-assistant/connect-a-panel/#open-the-status-page) et qu’un tableau de bord normal est configuré.
+
+<a id="staged-test-sequence"></a>
 
 ## Séquence de tests par étapes
 
+<a id="stage-1-identity-and-matching-only"></a>
+
 ### Étape 1 — Identité et correspondance uniquement
 
-Commencez par les métadonnées, les exigences et les règles de correspondance exactes. Laissez de côté le matériel facultatif. Sur la page **Profil** en version 1.0, importez et validez le profil sans l’activer. Dans l’éditeur de Panel Assistant 1.1, choisissez la cible sous **Vérifier sur**, puis sélectionnez **Vérifier** pour valider et comparer le YAML non enregistré sur ce panneau. Vérifiez que l’empreinte visée correspond et que les empreintes voisines ne correspondent pas, notamment celles de panneaux partageant un modèle de référence Rockchip. Lorsqu’un profil prévoit aussi un repli large, attribuez à ce groupe une priorité de branche plus faible et testez un conflit entre profils où la règle exacte d’un autre produit doit l’emporter.
+1. Commencez par les métadonnées, les exigences et les [règles de correspondance](/fr/reference/profiles/format/#match-rules) exactes. Laissez de côté le matériel facultatif.
+2. Vérifiez le YAML sans l’activer.
+   - **1.0 :** importez-le et validez-le.
+   - **1.1 :** choisissez le panneau sous **Vérifier sur**, puis sélectionnez **Vérifier**.
+3. Vérifiez que votre panneau correspond aux règles et que les panneaux similaires n’y correspondent pas, notamment ceux qui partagent un modèle de référence Rockchip. Attribuez une priorité de branche plus faible à tout groupe de repli à portée étendue et vérifiez que la règle exacte d’un autre produit l’emporte sur ce groupe.
+4. Enregistrez le profil, puis utilisez-le.
+   - **1.0 :** enregistrez une révision locale inactive, puis activez-la.
+   - **1.1 :** enregistrez un profil indépendant, puis affectez-le au panneau de test. Enregistrer les modifications d’un profil partagé peut mettre à jour tous les panneaux qui le suivent.
+5. Vérifiez que la révision attendue est active et que les fonctions de base fonctionnent toujours.
+6. Vérifiez que vous pouvez revenir au profil précédent.
+   - **1.0 :** utilisez **Retour arrière**.
+   - **1.1 :** repérez le panneau sous **Vos panneaux** et choisissez son profil précédent ou **Automatique**.
 
-Activez d’abord cette révision minimale. En version 1.0, enregistrez une révision locale inactive avant de l’activer. Dans la procédure de gestion des profils de Panel Assistant 1.1, enregistrez un profil indépendant avant de l’affecter au panneau de test. Enregistrer des modifications d’un profil partagé peut mettre à jour les panneaux qui le suivent. Vérifiez que le service redémarre, que la révision attendue est bien active, que les capacités sûres du profil Generic fonctionnent toujours et que le retour arrière rétablit la révision précédente. Vérifiez l’affectation centrale ou le profil par défaut qui s’applique avant de compter sur le maintien de la révision rétablie sur un panneau géré.
+En version 1.1, **Revenir au dernier profil fonctionnel** est indisponible tant qu’un profil est affecté au panneau ou au type de panneau. Suivez plutôt le point 6.
+
+<a id="stage-2-standard-android-capabilities"></a>
 
 ### Étape 2 — Capacités Android standard
 
-Renseignez les caractéristiques de l’écran et des capteurs, puis ajoutez les mécanismes Android courants. Vérifiez la luminosité, l’audio, la navigation, le rendu du tableau de bord, les capteurs de luminosité et de proximité exposés par Android, ainsi que le rapport sur les capacités. Le profil doit continuer à fonctionner correctement avec des capacités réduites si Android n’expose pas un capteur facultatif.
+Renseignez les caractéristiques de l’écran et des capteurs, puis ajoutez les fonctions Android courantes. Vérifiez la luminosité, l’audio, la navigation, le tableau de bord, les capteurs de luminosité et de proximité, ainsi que le rapport sur les capacités.
 
-### Étape 3 — Mécanismes candidats passifs et preuves en lecture seule
+<a id="stage-3-passive-candidates-and-read-only-evidence"></a>
 
-Ajoutez les chemins candidats ou les variantes de micrologiciel que les diagnostics passifs permettent d’étayer. Dans les diagnostics, vérifiez le résultat de la comparaison entre la déclaration et l’observation à l’exécution. La présence d’un pilote compilé ou d’un nom de nœud dans le micrologiciel ne suffit pas. Le panneau cible doit exposer l’interface utilisée à l’exécution et en autoriser l’accès.
+### Étape 3 — Candidats passifs et indices en lecture seule
 
-### Étape 4 — Une seule commande matérielle observable à la fois
+Ajoutez les chemins candidats ou les variantes de micrologiciel que les diagnostics passifs permettent d’étayer. Comparez les résultats déclarés et ceux observés à l’exécution. La présence d’un nom dans le micrologiciel ne suffit pas. Le panneau doit exposer l’élément correspondant et en autoriser l’utilisation.
 
-Testez un seul mécanisme de LED, de bouton, de relais ou d’écran par révision. Assurez-vous de pouvoir observer le résultat physique et de disposer d’une voie de récupération indépendante de la nouvelle commande. Si le mécanisme candidat éteint l’écran, vérifiez sur place qu’une action locale, comme le toucher ou l’appui sur un bouton physique, réveille le panneau avant de compter sur Home Assistant ou sur la proximité. ha-paneld ne doit jamais laisser le panneau avec l’écran noir et sans réaction.
+<a id="stage-4-one-user-visible-hardware-control-at-a-time"></a>
 
-Pour les périphériques d’entrée, vérifiez le nœud d’événements, le type, le code, le comportement à l’appui et au relâchement, et si la capture exclusive empêche une action Android essentielle. Ne capturez pas une entrée d’alimentation ou de navigation au seul motif que son numéro d’événement semble plausible.
+### Étape 4 — Une seule commande matérielle visible par l’utilisateur à la fois
 
-Pour les relais et le matériel raccordé au secteur, utilisez une charge d’essai électriquement sûre, sous surveillance, et vérifiez la mise hors tension aussi bien que la mise sous tension. Ne déduisez jamais la présence d’un relais physique de la seule existence de nœuds sysfs fantômes.
+Testez une seule LED, un seul bouton, un seul relais ou une seule commande d’écran par révision. Conservez un moyen de récupération indépendant de la nouvelle commande.
+
+- **Extinction de l’écran :** vérifiez d’abord que le toucher ou l’appui sur un bouton physique réveille le panneau. Le réveil depuis Home Assistant ou par détection de proximité ne suffit pas.
+- **Boutons et autres entrées :** vérifiez le nœud d’événements, le type, le code et le comportement à l’appui et au relâchement. Vérifiez si la capture exclusive de l’entrée bloque une action Android essentielle. Ne capturez jamais une entrée d’alimentation ou de navigation en vous fondant uniquement sur son numéro d’événement.
+- **Relais et matériel raccordé au secteur :** restez près du panneau et utilisez une charge d’essai électriquement sûre. Vérifiez la mise hors tension aussi bien que la mise sous tension. Ne déduisez jamais la présence d’un relais de la seule existence de nœuds sysfs.
+
+<a id="stage-5-authority-dependent-behaviour"></a>
 
 ### Étape 5 — Comportement selon les privilèges disponibles
 
-Attendez que la voie standard fonctionne correctement avant de tester une voie privilégiée déclarée. Vérifiez les privilèges réellement disponibles indépendamment de ce que déclare le profil.
+Ne testez une voie d’accès via root ou un auxiliaire qu’une fois toutes les étapes précédentes réussies. Vérifiez que cette voie est disponible. Testez ensuite les cas suivants : auxiliaire absent, accès via `su` refusé, nœud inaccessible et valeur relue mal formée. Dans chaque cas, l’échec doit être sans danger.
 
-Un pilote qui s’appuie sur root ou sur l’auxiliaire doit rester limité à l’opération compilée et aux paramètres validés. Testez les cas d’échec courants suivants : auxiliaire absent, accès via `su` refusé, nœud inaccessible et valeur relue mal formée.
+<a id="stage-6-restart-upgrade-and-recovery"></a>
 
 ### Étape 6 — Redémarrage, mise à niveau et récupération
 
-Redémarrez ha-paneld via la procédure d’activation du profil. Ne testez ensuite le redémarrage normal de l’appareil que sous surveillance sur place et si l’opération est par ailleurs sans danger. Vérifiez que la révision sélectionnée est de nouveau active, que toute perte de privilèges est signalée et que l’interface de gestion reste accessible en cas d’échec d’une sonde de pilote.
+1. Redémarrez ha-paneld en passant au profil précédent, puis en revenant au profil testé. Ne redémarrez le panneau que si vous êtes à côté et que l’opération est par ailleurs sans danger.
+2. Vérifiez que la révision sélectionnée est de nouveau active, que toute perte de privilèges est signalée et que la page locale du panneau reste accessible si un pilote ne parvient pas à détecter le matériel.
+3. Vérifiez qu’un changement de capacités ajoute les nouvelles entités Home Assistant et supprime les anciennes.
 
-Affichez l’aperçu d’un profil candidat délibérément invalide ou incompatible et vérifiez qu’il ne peut pas être activé via la procédure habituelle. En version 1.0, l’aperçu de validation du panneau doit réussir avant d’utiliser **Enregistrer la révision**. Dans l’éditeur de Panel Assistant 1.1, utilisez **Vérifier** sur la cible avant d’enregistrer ou d’affecter le profil. Dans un environnement de développement prévu pour ce test, testez aussi le cas d’une révision déjà installée qui devient incompatible après une mise à niveau du cœur et vérifiez le retour automatique à la dernière révision connue comme fonctionnelle. Vérifiez qu’un changement de capacités supprime les entités obsolètes de ce panneau précédemment découvertes par Home Assistant et ajoute les nouvelles.
+<a id="what-to-record"></a>
 
 ## Éléments à consigner
 
-Pour chaque capacité testée, il est utile de consigner les éléments suivants :
+Les diagnostics à l’adresse `http://<panel-ip>:8888/diag` indiquent l’identité, les versions et les capacités du panneau.
 
 - fabricant et modèle du panneau, et chaîne exacte de version du produit Android ;
 - ID du profil, version, révision et empreinte du contenu ;
 - version de ha-paneld ;
 - version d’Android et ABI ;
-- voie réellement utilisable : Android standard, auxiliaire, `su` du fabricant ou autre voie explicitement déclarée ;
-- observations de diagnostic passif qui étayent le choix du pilote ;
+- voie d’accès réellement disponible : Android standard, auxiliaire, `su` du fabricant ou autre voie déclarée ;
+- observations de diagnostic qui étayent le choix du pilote ;
 - résultat physique observé et résultat de la récupération ;
 - versions du micrologiciel testées et versions importantes qui n’ont pas été testées ;
 - toute capacité absente, refusée ou dégradée.
 
-Ne publiez pas les adresses ni les ID des panneaux, les détails du Wi-Fi, les identifiants MQTT, les URLs ou jetons de Home Assistant, le contenu des tableaux de bord ni les données privées des paquets ou applications.
+Ne publiez pas les adresses ni les ID des panneaux, les détails du Wi-Fi ou les identifiants MQTT. Omettez les URL de Home Assistant, les jetons, le contenu des tableaux de bord et les données privées des applications.
+
+<a id="troubleshooting"></a>
 
 ## Dépannage
 
-### Impossible d’importer le YAML
-
-Repérez le champ d’après son chemin et les numéros de ligne et de colonne indiqués dans l’erreur. Les causes fréquentes sont les clés en double, une erreur d’indentation, un champ inconnu, une valeur scalaire du mauvais type, une valeur d’énumération ou un ID de pilote non pris en charge, ou un document écrit pour un schéma plus récent. Ne déplacez pas un champ inconnu dans une autre section pour contourner l’erreur. Validez le document d’après le schéma et le catalogue de pilotes du panneau cible.
-
-### La validation signale qu’il faut un cœur plus récent ou qu’un pilote requis est absent
-
-La version installée de ha-paneld ne peut pas interpréter le comportement demandé en toute sécurité. Passez à une version compatible de ha-paneld ou modifiez le profil pour qu’il n’utilise que les mécanismes dont il a réellement besoin. Installer un auxiliaire ou accorder l’accès root ne peut pas ajouter un pilote qui n’a pas été compilé dans l’application.
-
-### Le profil ne correspond pas
-
-Comparez précisément l’empreinte du brouillon à la règle, y compris la ponctuation utilisée par le fabricant et le format de version du produit. Corrigez de préférence une règle ciblée avant d’envisager un alias de SoC à portée large. En cas d’égalité entre profils intégrés, le panneau se replie par sécurité sur Generic. Corrigez les éléments de reconnaissance et définissez un ordre de branches explicite où les règles exactes passent avant les replis, sans augmenter les priorités à l’aveugle. Une révision locale ou communautaire exige toujours une sélection explicite, quelle que soit sa priorité de correspondance.
-
-### Le profil est valide, mais une capacité reste indisponible
-
-La validation confirme la déclaration et les paramètres. Vérifiez le résultat de la sonde à l’exécution et les privilèges disponibles pour savoir si le matériel est utilisable. Le nœud peut être absent sur ce micrologiciel, SELinux peut refuser l’accès à l’application, une voie privilégiée déclarée peut être indisponible, ou le modèle commercialisé peut être dépourvu d’un composant présent sur une référence voisine.
-
-### L’activation passe en attente et la page se déconnecte
-
-Une déconnexion temporaire est normale pendant le redémarrage du service. La page **Profil** de la version publiée 1.0 interroge régulièrement le service pour vérifier son état et consulter le catalogue. Reconnectez-vous au même panneau et vérifiez si le profil candidat est devenu actif, est resté brièvement en attente ou a fait l’objet d’un retour arrière automatique. Dans l’éditeur de Panel Assistant 1.1, vérifiez la révision que le panneau signale comme active après sa reconnexion. Le simple enregistrement d’une affectation ne confirme pas l’activation.
-
-### Le profil candidat a fait l’objet d’un retour arrière automatique
-
-Conservez la dernière révision connue comme fonctionnelle en tant que révision active. Sur un panneau géré de façon centralisée, vérifiez si une affectation ou un profil partagé par défaut peut prendre le pas sur la récupération ou empêcher une action de récupération. Exportez ou conservez le profil candidat dont l’activation a échoué et examinez les diagnostics d’activation avant de le modifier pour en faire une nouvelle révision. Ne réactivez pas à répétition le même contenu à l’octet près. Limitez la modification à une seule capacité, vérifiez les exigences et les privilèges disponibles, puis reprenez les tests.
-
-### L’aperçu d’enregistrement ou l’activation est obsolète
-
-Sur la page **Profil** en version 1.0, si l’aperçu est obsolète, validez de nouveau le YAML sans le modifier, puis réessayez **Enregistrer la révision**. L’enregistrement sur le panneau utilise un jeton à usage unique qui expire rapidement et qui est lié aux octets exacts du YAML. Si l’activation signale une révision obsolète du catalogue, actualisez le catalogue, refaites la comparaison et retentez l’activation de la révision exacte examinée. Dans l’éditeur de Panel Assistant 1.1, si quelqu’un d’autre a enregistré une nouvelle révision du profil partagé, rechargez-le et refaites la comparaison, ou utilisez **Modifier une copie** pour conserver votre brouillon indépendamment du profil partagé.
-
-### Le catalogue de profils locaux est plein
-
-Exportez les révisions dont vous avez encore besoin, puis supprimez les anciennes révisions locales inactives devenues inutiles. Le catalogue limite délibérément le nombre total de révisions, le nombre de révisions par ID de profil et la taille cumulée des fichiers YAML en octets. Les révisions actives, les révisions en attente et les dernières révisions connues comme fonctionnelles sont protégées contre la suppression. Activez et vérifiez une révision de remplacement avant de retirer une cible de retour arrière protégée.
-
-### Home Assistant affiche encore une entité supprimée
-
-Laissez l’application du panneau se reconnecter après son redémarrage pour que le nettoyage soit transmis à Home Assistant. Tant que le panneau est hors ligne, Home Assistant ne reçoit pas le nettoyage. Vérifiez que le panneau est connecté avant de supprimer des entités manuellement.
+<a id="the-panel-is-dark-or-unresponsive"></a>
 
 ### L’écran du panneau est noir ou le panneau ne répond plus
 
-Utilisez immédiatement la voie de récupération locale prévue et interrompez les essais de profils. Rétablissez la luminosité ou le rétroéclairage, ainsi que la dernière révision du profil connue comme fonctionnelle. Écartez tout profil candidat susceptible de laisser l’écran noir sans possibilité de le réveiller, même si le réveil à distance via Home Assistant fonctionne en temps normal.
+Interrompez les tests. Depuis un autre appareil, revenez au dernier profil connu comme fonctionnel en suivant le point 6 de l’[étape 1](#stage-1-identity-and-matching-only). Si vous n’y parvenez pas ou si l’écran reste noir, suivez le guide [Récupérer un panneau bloqué](/fr/hardware/guides/rescue-a-stuck-panel/) pour rétablir la luminosité ou le rétroéclairage.
+
+Ne conservez pas un profil susceptible de laisser l’écran noir sans possibilité de le réveiller directement sur le panneau.
+
+<a id="the-yaml-will-not-import"></a>
+
+### Impossible d’importer le YAML
+
+Repérez le champ d’après son chemin et les numéros de ligne et de colonne indiqués dans l’erreur. Recherchez les clés en double, les erreurs d’indentation, les champs inconnus, les valeurs de type incorrect, les pilotes ou options non pris en charge ou l’utilisation d’un schéma plus récent. Vérifiez les champs dans la [référence du format](/fr/reference/profiles/format/).
+
+<a id="validation-says-the-profile-needs-a-newer-core-or-missing-driver"></a>
+
+### La validation signale qu’il faut un cœur plus récent ou qu’un pilote requis est absent
+
+Passez à une version compatible de ha-paneld ou retirez du profil les éléments inutiles. Installer un auxiliaire ou accorder l’accès root ne peut pas ajouter un pilote manquant.
+
+<a id="the-profile-does-not-match"></a>
+
+### Le profil ne correspond pas
+
+Comparez précisément l’[empreinte du brouillon](/fr/reference/profiles/#starting-from-generic) à la règle, y compris la ponctuation utilisée par le fabricant et le format de version du produit. Corrigez la règle ciblée plutôt que d’ajouter un alias de puce trop général. En cas d’égalité entre deux profils intégrés, le panneau utilise Generic. Corrigez l’ordre des règles pour que les correspondances exactes passent avant les replis.
+
+Le panneau ne choisit jamais un profil local ou communautaire en fonction de sa priorité de correspondance. Sur un panneau autonome, activez-le vous-même. Un panneau géré suit le profil qui lui est affecté ou le profil partagé par défaut qui s’applique à lui.
+
+<a id="the-profile-validates-but-a-capability-is-unavailable"></a>
+
+### Le profil est valide, mais une capacité reste indisponible
+
+Consultez la carte **Capacités** sur la [page d’état](/fr/home-assistant/connect-a-panel/#open-the-status-page). Le nœud peut être absent du micrologiciel, les mécanismes de sécurité d’Android (SELinux) peuvent refuser l’accès à l’application ou une voie privilégiée peut être indisponible. Votre modèle peut être dépourvu du matériel concerné.
+
+<a id="activation-returns-pending-and-the-page-disconnects"></a>
+
+### L’activation passe en attente et la page se déconnecte
+
+Une brève déconnexion est normale pendant le redémarrage de l’application. Reconnectez-vous et vérifiez si le nouveau profil est actif ou en attente, ou si le profil précédent a été rétabli automatiquement. En version 1.1, vérifiez la version que le panneau signale comme active. Le simple enregistrement d’une affectation ne confirme pas l’activation.
+
+<a id="the-candidate-auto-rolled-back"></a>
+
+### Le profil candidat a fait l’objet d’un retour arrière automatique
+
+1. Gardez active la dernière révision connue comme fonctionnelle. En version 1.1, vérifiez si une affectation ou un profil partagé par défaut peut prendre le pas sur la récupération ou la bloquer.
+2. Exportez ou conservez le profil dont l’activation a échoué et consultez ses diagnostics d’activation. Ne réactivez pas le même fichier à répétition.
+3. Limitez la modification à une seule capacité, vérifiez ses exigences et les privilèges nécessaires, puis testez-la dans une nouvelle révision.
+
+<a id="a-save-preview-or-activation-is-stale"></a>
+
+### L’aperçu d’enregistrement ou l’activation est obsolète
+
+- **1.0, enregistrement :** validez de nouveau le YAML sans le modifier, puis réessayez **Enregistrer la révision**.
+- **1.0, activation :** actualisez le catalogue, refaites la comparaison, puis activez la révision exacte que vous avez examinée.
+- **1.1 :** si quelqu’un d’autre a modifié le profil partagé, rechargez-le et refaites la comparaison. Pour conserver votre propre brouillon, utilisez plutôt **Modifier une copie**.
+
+<a id="the-local-profile-catalogue-is-full"></a>
+
+### Le catalogue de profils locaux est plein
+
+En version 1.0, exportez les révisions dont vous avez encore besoin, puis supprimez les anciennes révisions locales inactives sur la page **Profil**. Les révisions actives, celles en attente et les dernières révisions connues comme fonctionnelles ne peuvent pas être supprimées.
+
+La version 1.1 de l’application du panneau supprime les anciennes révisions importées d’un profil dès qu’une révision plus récente provenant de Panel Assistant est active. Elle conserve celles dont elle a besoin pour la récupération. **Supprimer cette version…** supprime uniquement la copie de Home Assistant.
+
+<a id="home-assistant-still-shows-a-removed-entity"></a>
+
+### Home Assistant affiche encore une entité supprimée
+
+Attendez que le panneau se reconnecte avant de supprimer des entités manuellement.

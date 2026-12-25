@@ -1,101 +1,112 @@
 ---
 title: Profile teilen und beisteuern
-description: Wie du ein Community-Profil für Panels sicher zusammenstellst, prüfst und austauschst und welche Voraussetzungen ein Profil erfüllen muss, bevor es mit der Panel-App ausgeliefert werden kann.
-sourceCommit: e132b3f499b292a1757d97d76675e840a7a25067
+description: Wie du ein Panel-Profil teilst, es vor der Verwendung prüfst und für die Panel-App vorschlägst.
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-Laufzeitprofile ermöglichen es, Unterstützung für Panels auszutauschen, ohne dass jeder Benutzer ha-paneld kompilieren muss. Dadurch wird nicht jede ausgetauschte Datei zu einem offiziell unterstützten Profil. Halte das Experimentieren in der Community einfach und mache dabei Herkunft, Nachweise und Reifegrad sichtbar.
+<a id="share-your-profile"></a>
 
-## Community-Profile und kuratierte Profile
+## Dein Profil teilen
 
-Ein **Community-Profil** wird unabhängig erstellt und ausgetauscht und anschließend bewusst von einem Panel-Administrator installiert. Es kann das vollständige öffentliche Profilschema und den einkompilierten Treiberkatalog nutzen, aber sein Vorhandensein in einem Issue, Forumsbeitrag oder Drittanbieter-Repository bedeutet weder eine Supportzusage noch eine Sicherheitsbestätigung durch das Projekt.
+1. Besorge dir den vollständigen YAML-Text der Version, die du teilen möchtest:
+   - Verwende in 1.0 auf der Seite **Profil** die Option **Exportieren**.
+   - Öffne das Profil in Panel Assistant 1.1 unter **Alle Panels** → **Profile** und kopiere den gesamten Text.
+2. [Fülle die Metadaten aus](#metadata-to-fill-in).
+3. Nenne die getestete Hardware und Firmware in einer kurzen README-Datei oder einem Beitrag.
+4. Füge die [Ergebnisse deiner stufenweisen Tests](/de/reference/profiles/testing/) und passive Diagnosedaten mit geschwärzten sensiblen Angaben hinzu. Siehe [Was du dokumentieren solltest](/de/reference/profiles/testing/#what-to-record).
+5. [Entferne private Angaben](#privacy-and-redaction) aus allen Dateien, bevor du sie veröffentlichst.
 
-Ein **mitgeliefertes/kuratiertes Profil** wird mit ha-paneld ausgeliefert. Es ist in der installierten App unveränderlich und folgt den Standards des Projekts für Veröffentlichungen, Prüfungen, Tests und Dokumentation. Benutzer können es exportieren oder einen lokalen Fork erstellen, aber lokale Änderungen verändern die mitgelieferte Quelle nicht.
+Bette keine APKs, nativen Bibliotheken, Shell-Skripte, Firmware-Blobs, Zugangsdaten oder privaten Diagnosearchive in ein Profil ein. Steuere einen neuen Treiber separat zur Panel-App ha-paneld bei. Ein Profil kann ihn voraussetzen, sobald er in einer veröffentlichten Version enthalten ist.
 
-Die Übernahme eines Community-Profils als mitgeliefertes Profil ist eine gesonderte Entscheidung über einen Beitrag. Beliebtheit oder ein gültiges Schema reichen nicht aus; für die Zuordnung, nicht durch Abfragen ermittelbare Hardwarefakten, privilegierte Pfade, die Firmware-Abdeckung und die sichere Einschränkung des Funktionsumfangs sind jeweils prüfbare Nachweise erforderlich.
-
-## Metadaten und Herkunft
-
-Vervollständige die Metadaten des Profils, bevor du es teilst:
-
-- stabile Profil-ID und Version des Profilinhalts;
-- für Menschen lesbare Panel-Familie/Modellbezeichnung;
-- Autor oder pflegende Organisation;
-- Quelle/Homepage, auf der Aktualisierungen und Nachweise zu finden sind;
-- optionale Produkt-, Anbieter-, Community- oder Referenzlinks, die mit ihrem Zielhostnamen angezeigt werden;
-- eine Lizenz, die die Weiterverbreitung erlaubt;
-- Reifegrad wie Entwurf, experimentell oder verifiziert;
-- genaue Angaben zu den getesteten Modellen, Android-Builds und Firmware-Versionen;
-- wichtige ungetestete Varianten;
-- Einschränkungen, reduzierte Fähigkeiten und Hinweise zur Wiederherstellung;
-- Quellenangaben für Hardwarefakten, die sich nicht zur Laufzeit durch Abfragen ermitteln lassen.
-
-Verwende `draft` (Entwurf), wenn die Datei hauptsächlich aus Generic oder anhand von Firmware-/Handelsnachweisen erzeugt wurde, `experimental` (experimentell), wenn sie auf Hardware aktiviert wurde, aber wichtige Steuerfunktionen oder Firmware-Varianten noch nicht verifiziert sind, und `verified` (verifiziert) nur dann, wenn das behauptete Verhalten auf der angegebenen Hardware erprobt wurde und Nachweise für Rollback/Wiederherstellung vorliegen. Diese Bezeichnungen beschreiben die Nachweislage, nicht das Vertrauen aufgrund von Codesignierung.
-
-Halte Vermutungen als Einschränkung fest, nicht als vorhandene Fähigkeit. Beispielsweise beweist eine Kernel-Konfiguration, die einen Sensortreiber enthält, nicht, dass der Sensor eingebaut, angeschlossen, über Android verfügbar oder für ha-paneld zugänglich ist.
-
-Profillinks sind Navigationshilfen, keine ausführbare Konfiguration oder Empfehlung. Sie müssen HTTPS verwenden und werden nur geöffnet, wenn der Administrator sie auswählt; ha-paneld ruft von diesen URLs keine entfernten Bilder, Metadaten, Skripte oder Profilaktualisierungen ab. Verwende `metadata.source` für die kanonische Profil-Homepage und `metadata.links` für zusätzliche Produkt-, Anbieter-, Wikipedia-, Repository- oder technische Referenzseiten.
-
-## Was du teilen solltest
-
-Ein nützliches Community-Profilpaket besteht normalerweise nur aus:
-
-1. der exportierten YAML-Revision;
-2. einer kurzen README oder einem Beitrag, der die getestete Hardware und Firmware benennt;
-3. passiven Diagnosedaten mit geschwärzten sensiblen Angaben;
-4. Ergebnissen der stufenweisen Tests aus [Tests und Fehlerbehebung](/de/reference/profiles/testing/);
-5. Quellenlinks für nicht offensichtliche Fakten;
-6. bekannten Wiederherstellungsschritten und Einschränkungen.
-
-Bette keine APKs, nativen Bibliotheken, Shell-Skripte, Firmware-Blobs, Zugangsdaten oder privaten Diagnosearchive in ein Profil ein. Wenn ein neuer Treiber erforderlich ist, steuere ihn separat zu ha-paneld bei; das Profil kann ihn voraussetzen, sobald die Implementierung in einer veröffentlichten Core-Version verfügbar ist.
-
-## Sicherer Austausch
-
-Prüfe ein Profil als Konfiguration mit Auswirkungen auf die Hardware:
-
-- lies die Zuordnungsregeln und stelle sicher, dass sie dein Produkt identifizieren und nicht nur dessen SoC;
-- prüfe jeden Treiber und jede Berechtigungsanforderung;
-- prüfe Dateisystem-/Gerätepfade, Paketempfehlungen und IDs der vom Core verwalteten Update-Artefakte;
-- überprüfe Autor/Quelle/Lizenz und den vom Herausgeber erhaltenen Datei-Hash;
-- Prüfe die Vorschau und Validierung auf dem Zielpanel und vergleiche den Kandidaten mit der aktiven Revision, bevor du ihn speicherst oder zuweist.
-- Speichere in der veröffentlichten Version 1.0 auf der Seite **Profil** lokal und aktiviere nur die exakte geprüfte Revision.
-- Öffne in Panel Assistant 1.1 mit der Panel-App 1.1 **Alle Panels** → **Profile**. Wähle das Ziel unter **Prüfen auf** und dann **Prüfen**. **Profil speichern** legt den Inhalt in der Bibliothek ab. Speicherst du Änderungen an einem gemeinsamen Profil, können zugewiesene Panels automatisch aktualisiert werden, auch wenn sie erst später wieder online gehen. Verwende für den ersten beaufsichtigten Test ein eigenständiges Profil und weise es ausdrücklich nur einem Panel zu.
-- Behalte eine funktionierende Revision zur Wiederherstellung und stelle sicher, dass eine verwaltete Zuweisung oder Standardregel die gewünschte Wiederherstellung zulässt.
-
-Eine vom Autor separat veröffentlichte Signatur kann helfen, die Herkunft festzustellen, aber ha-paneld wertet sie nicht als Berechtigung und sie umgeht weder die Validierung noch Live-Berechtigungsprüfungen oder die Aktivierungsbestätigung. Nicht signiert bedeutet nicht zwangsläufig bösartig, und signiert bedeutet nicht, dass es für deine genaue Hardware geeignet ist.
+<a id="privacy-and-redaction"></a>
 
 ## Datenschutz und Schwärzung
 
-Bevor du ein Profil oder einen Diagnosebericht öffentlich anhängst, entferne:
+Entferne:
 
 - Panel-Namen, Panel-IDs und Raumnamen;
-- IP-, MAC- und global routbare IPv6-Adressen;
+- IP-Adressen einschließlich öffentlicher IPv6-Adressen sowie MAC-Adressen;
 - WLAN-SSIDs oder Zugangsdaten;
 - MQTT-Hostnamen, Benutzernamen und Passwörter;
 - URLs, Tokens, Entitätszustände und Dashboard-Inhalte von Home Assistant;
-- private Paket-/Anwendungsdaten;
+- private Paket- oder Anwendungsdaten;
 - Seriennummern oder Herstellerkennungen, die einem einzelnen Gerät eindeutig zugeordnet sind, sofern sie nicht zwingend erforderlich sind und bewusst offengelegt werden.
 
-Build-Modell, Build-Gerät, Android-Version, ABI, Produktversion des Herstellers und begrenzte Hardwarepfade sind in der Regel die nützlichen Nachweise für die Zuordnung. Prüfe auch einen bereinigten generierten Bericht, bevor du ihn veröffentlichst.
+Behalte Build-Modell, Build-Gerät, Android-Version, ABI, Produktversion des Herstellers und Hardwarepfade bei. Sie helfen meist bei der Zuordnung. Prüfe auch einen bereinigten Bericht, bevor du ihn veröffentlichst.
 
-## Anforderungen an einen Beitrag zur Mitlieferung
+<a id="check-a-profile-before-you-use-it"></a>
 
-Ein Vorschlag zur Mitlieferung eines Profils sollte alle Unterlagen für Community-Profile sowie Folgendes enthalten:
+## Ein Profil vor der Verwendung prüfen
 
-- einen Zuordnungskorpus nach dem Prinzip „exakt vor allgemein“ mit Test-Fixtures für Treffer und knappe Nichttreffer;
-- Testabdeckung für das Schema und profilübergreifende Invarianten der Fähigkeiten;
-- Nachweise für jeden privilegierten Pfad, jedes ausgewählte, vom Core verwaltete Update-Artefakt und jede nicht durch Laufzeitprüfungen ermittelbare Hardwaretatsache;
-- Validierung auf jeder als unterstützt angegebenen Firmware-Familie oder ausdrückliche Angaben zu Varianten/Einschränkungen bei unvollständiger Abdeckung;
-- beaufsichtigte Tests der für Benutzer sichtbaren Hardware sowie des Rollbacks und der Wiederherstellung nach dem Ausschalten des Bildschirms;
-- eine öffentliche Hardwareseite zu SoC/ABI, Display, Sensoren, LEDs/Relais/Tasten/Funkmodulen, Berechtigungen und Bereitstellungsmethode;
+Die Veröffentlichung eines Profils allein bedeutet nicht, dass das Projekt es unterstützt oder empfiehlt. Eine Signatur belegt nicht, dass es für dein Panel geeignet ist. Ein Reifegrad wie `verified` beschreibt die Testnachweise und sagt nichts über die Vertrauenswürdigkeit einer Signatur aus.
+
+1. Prüfe, ob die [Zuordnungsregeln](/de/reference/profiles/format/#match) dein Produkt identifizieren und nicht nur dessen Chip (SoC).
+2. Prüfe die [Treiber](/de/reference/profiles/format/#capabilities-and-compiled-drivers), Berechtigungsanforderungen, Dateisystem- und Gerätepfade, Paketempfehlungen und IDs der vom Core verwalteten Update-Artefakte.
+3. Überprüfe Autor, Quelle, Lizenz und den vom Herausgeber angegebenen Datei-Hash.
+4. Behalte eine nachweislich funktionierende Revision und stelle sicher, dass eine verwaltete Zuweisung oder Standardregel die Rückkehr zu dieser Revision zulässt.
+5. Sieh dir auf dem Zielpanel die Vorschau des Profils an, validiere es und vergleiche es mit der aktiven Revision.
+6. Speichere und verwende das Profil wie unten beschrieben. Beim ersten Test muss jemand am Panel sein.
+
+Die [Anleitung für Community-Profile](/de/reference/profiles/community/#trying-a-community-profile-safely) zeigt, wie du die Datei lädst und zur vorherigen Revision zurückkehrst.
+
+**In 1.0:** Speichere das Profil auf der Seite **Profil** lokal und aktiviere nur die genaue Revision, die du geprüft hast.
+
+**In Panel Assistant 1.1 mit der Panel-App 1.1:**
+
+1. Öffne **Alle Panels** → **Profile**, wähle unter **Prüfen auf** das Zielpanel und dann **Prüfen**.
+2. Verwende für den ersten Test **Neues Profil** oder **Kopie bearbeiten**. Wenn du Änderungen an einem gemeinsam genutzten Profil speicherst, können die zugewiesenen Panels automatisch aktualisiert werden. Das gilt auch für Offline-Panels, sobald sie wieder online sind.
+3. Wähle **Profil speichern** und weise das Profil dann nur diesem einen Panel zu.
+
+<a id="metadata-to-fill-in"></a>
+
+## Auszufüllende Metadaten
+
+- stabile Profil-ID und Version des Profilinhalts;
+- verständliche Bezeichnung der Panel-Familie und des Modells;
+- Autor oder pflegende Organisation;
+- `metadata.source`: die Homepage des Profils;
+- `metadata.links`: optionale Produkt-, Hersteller-, Community- oder Referenzseiten;
+- eine Lizenz, die die Weiterverbreitung erlaubt;
+- Reifegrad gemäß der folgenden Tabelle;
+- genaue Angaben zu den getesteten Modellen, Android-Builds und Firmware-Versionen sowie zu wichtigen ungetesteten Varianten;
+- Einschränkungen, reduzierter Funktionsumfang und Hinweise zur Wiederherstellung;
+- Quellen für Hardwareangaben, die nicht offensichtlich sind oder sich nicht zur Laufzeit abfragen lassen.
+
+Links müssen HTTPS verwenden. Die [Formatreferenz](/de/reference/profiles/format/#metadata-and-requires) listet die genauen Felder auf.
+
+| Reifegrad      | Wann du ihn verwendest                                                                                                                          |
+| -------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| `draft`        | Die Datei basiert hauptsächlich auf [Generic](/de/reference/profiles/#starting-from-generic) oder auf Angaben aus der Firmware oder dem Handel. |
+| `experimental` | Das Profil lief bereits auf Hardware, aber wichtige Steuerfunktionen oder Firmware-Varianten sind noch nicht verifiziert.                       |
+| `verified`     | Das angegebene Verhalten wurde auf der genannten Hardware getestet. Nachweise für Rollback und Wiederherstellung liegen vor.                    |
+
+Halte Vermutungen als Einschränkung fest, niemals als vorhandene Fähigkeit.
+
+<a id="propose-a-profile-for-the-panel-app"></a>
+
+## Ein Profil für die Panel-App vorschlagen
+
+Mit ha-paneld ausgelieferte Profile lassen sich in der installierten App nicht bearbeiten. Beliebtheit oder eine gültige Datei reichen nicht aus. Reiche alles ein, was du auch [teilen](#share-your-profile) würdest, und ergänze Folgendes:
+
+- einen Satz von Testdaten zur Zuordnung nach dem Prinzip „exakt vor allgemein“ mit Testfällen für Treffer und knappe Nichttreffer;
+- Tests für das Schema und für Bedingungen, die profilübergreifend für die Fähigkeiten gelten müssen;
+- Nachweise für jeden privilegierten Pfad, jedes ausgewählte, vom Core verwaltete Update-Artefakt und jede Hardwareangabe, die die App nicht selbst ermitteln kann;
+- Nachweise dafür, dass das Profil seinen Funktionsumfang bei Bedarf sicher einschränkt;
+- Validierung auf jeder als unterstützt angegebenen Firmware-Familie oder ausdrückliche Angaben zu Varianten oder Einschränkungen bei unvollständiger Abdeckung;
+- beaufsichtigte Tests der für Benutzer sichtbaren Hardware, des Rollbacks und des Verhaltens, das sicherstellt, dass der Bildschirm nie leer bleibt;
+- eine öffentliche Hardwareseite zu SoC/ABI, Display, Sensoren, LEDs, Relais, Tasten, Funkmodulen, Berechtigungen und Bereitstellungsmethode;
 - Aktualisierungen des Verzeichnisses unterstützter Hardware und beider Listen für Panel-Hardware in den Issue-Vorlagen;
-- öffentliche Informationen zur Beschaffung/Archivierung der Firmware, sofern diese rechtmäßig weitergegeben werden darf, ohne Firmware-Blobs zum Repository hinzuzufügen;
-- Versionshinweise, die Auswirkungen auf die Einrichtung und einen etwaigen Handlungsbedarf bei bestehenden Installationen benennen.
+- öffentliche Angaben zum Download oder zur Archivierung der Firmware, sofern sie rechtmäßig weitergegeben werden darf, aber keine Firmware-Blobs;
+- Versionshinweise, die Auswirkungen auf die Einrichtung und etwaigen Handlungsbedarf bei bestehenden Installationen benennen.
 
-Das Projekt kann ein nützliches Profil als Community-Profil oder auf experimentellem Reifegrad belassen, bis Nachweise an physischer Hardware vorliegen. Konservatives Generic-Verhalten ist der Mitlieferung von Vermutungen vorzuziehen, die gesichert wirken.
+Ein Profil kann auf dem Reifegrad `draft` oder `experimental` bleiben, bis Nachweise von physischer Hardware vorliegen.
+
+<a id="maintain-a-shared-profile"></a>
 
 ## Ein geteiltes Profil pflegen
 
-Halte Releases unveränderlich. Veröffentliche bei Änderungen eine neue Version des Profilinhalts und bewahre alte Dateien/Hashes auf, damit Benutzer eine funktionierende Installation reproduzieren können. Beschreibe Änderungen an Zuordnung, Treibern, Berechtigungen und Standardwerten an hervorgehobener Stelle; reine Metadatenkorrekturen sollten von Revisionen mit Verhaltensänderungen unterscheidbar bleiben.
-
-Teste mit der ältesten als kompatibel angegebenen ha-paneld-Version und validiere nach Änderungen am Core-Schema oder an Treibern erneut. Wenn die Pflege eingestellt wird, gib dies in den Quellmetadaten an und grenze den getesteten Firmware-Bereich ein, statt fortbestehende Kompatibilität anzudeuten.
+- Veröffentliche jede Änderung unter einer [neuen Version des Profilinhalts](/de/reference/profiles/format/#identity-and-versions). Ändere niemals eine bereits veröffentlichte Version.
+- Bewahre alte Dateien und Hashes auf.
+- Weise an hervorgehobener Stelle auf Änderungen an Zuordnung, Treibern, Berechtigungen und Standardwerten hin. Unterscheide reine Metadatenkorrekturen klar von Verhaltensänderungen.
+- Teste mit der ältesten als kompatibel angegebenen ha-paneld-Version und erneut nach Änderungen am Core-Schema oder an Treibern.
+- Wenn du die Pflege einstellst, gib dies in den Quellmetadaten an und grenze den Bereich der getesteten Firmware-Versionen ein.

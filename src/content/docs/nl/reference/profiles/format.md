@@ -1,330 +1,345 @@
 ---
 title: Profielformaat en compatibiliteit
-description: Een toegelicht overzicht van schema-2-paneelprofielen, met de validatie-, koppelings- en compatibiliteitsregels die de paneel-app afdwingt.
-sourceCommit: 1969c9acf0faa42c05410c5b96af34f9e6b10eb4
+description: Een overzicht van de velden, waarden en limieten van schema-2-paneelprofielen en de koppelings- en compatibiliteitsregels die de paneel-app afdwingt.
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-Runtime-paneelprofielen zijn YAML-documenten met een gesloten schema met versienummer. Op deze pagina vind je een toegelicht overzicht. De draaiende paneel-app beheert de machineleesbare beschrijving van het schema en de drivercatalogus. Gebruik met de uitgebrachte paneel-app 1.0 de zelfstandige pagina **Profiel**. Kies in Panel Assistant 1.1 met versie 1.1 van de paneel-app een paneel onder **Controleren op** in **Alle panelen** → **Profielen**. De editor gebruikt het schema van dat paneel en met **Controleren** valideer je de YAML op dat paneel.
+Begin met het [minimale communityvoorbeeld](https://github.com/panel-assistant/android/blob/main/docs/profiles/examples/minimal-community.yaml) en pas de onderstaande velden aan. Controleer het bestand daarna op het paneel dat het gaat gebruiken:
 
-## Documentmodel
+- **Panel Assistant 1.1 met paneel-app 1.1:** open **Alle panelen** → **Profielen**. Kies het paneel onder **Controleren op** en selecteer **Controleren**.
+- **Paneel-app 1.0:** open de pagina **Profiel** van het paneel en selecteer **YAML valideren**.
 
-Elk profiel bevat deze conceptuele onderdelen:
+Controleer het profiel met de appversie die het gaat activeren. Deze pagina geeft een overzicht. Het schema en de drivercatalogus van die versie bepalen alle velden en toegestane waarden. Zie [Runtime-paneelprofielen](/nl/reference/profiles/) voor alle stappen.
 
-| Gedeelte                 | Doel                                                                                                                           |
-| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------ |
-| Schema                   | Selecteert de profieldocumenttaal die ha-paneld begrijpt.                                                                      |
-| Identiteit               | Stabiel profiel-ID en onafhankelijk geversioneerde profielinhoud.                                                              |
-| Metadata                 | Leesbare naam, auteur, bron, uitsluitend getoonde links, licentie, volwassenheid, geteste firmware en bekende beperkingen.     |
-| Vereisten                | Minimaal compatibele ha-paneld-kern en de gecompileerde drivers/functies die het document vereist.                             |
-| Matching                 | Begrensde regels voor de paneelfingerprint.                                                                                    |
-| Mogelijkheden en drivers | Hardwaregegevens plus geselecteerde gecompileerde drivers en getypeerde parameters.                                            |
-| Benoemde strategieën     | Optionele regels van de kern voor de kleine set ondersteunde firmware-/modelafhankelijke waarden.                              |
-| Inrichtingsintentie      | Software-/schermaanbevelingen, gewenste pakkettoestand en geselecteerde recepten van de kern; nooit een toestemmingsverlening. |
+Mislukt de controle, ga dan naar het veldpad en de regel in de foutmelding. Zie [De YAML kan niet worden geïmporteerd](/nl/reference/profiles/testing/#the-yaml-will-not-import).
 
-Hoofdvelden zijn `schema`, `id`, `version`, `display_name`, `soc_class`, `soc`, `metadata`, `requires`, `match`, `platform`, `hardware`, `sensors`, `identity`, `input`, `cpu`, `display` en `provisioning`. Veldnamen gebruiken kleine letters in `snake_case`; waarden zijn hoofdlettergevoelig tenzij de veldbeschrijving anders vermeldt. Zie het [minimale communityvoorbeeld](https://github.com/panel-assistant/android/blob/main/docs/profiles/examples/minimal-community.yaml).
+<a id="writing-rules"></a>
 
-De exacte toegestane enumwaarden en vocabulaire voor drivers en artefacten worden bepaald door het schema en de drivercatalogus die de draaiende versie aanbiedt. Valideer met dezelfde release die het profiel zal activeren.
+## Schrijfregels
 
-## Gesloten schema
+- Veldnamen gebruiken kleine letters in `snake_case`. Waarden zijn hoofdlettergevoelig tenzij de veldbeschrijving anders vermeldt.
+- Velden die de paneel-app niet kent, dubbele sleutels, aliassen en recursieve sleutels zijn fouten.
+- YAML-tags kunnen geen objecten aanmaken. Reguliere expressies worden niet ondersteund.
+- Verplichte velden mogen niet null zijn. Laat een optioneel veld weg als je de waarde niet weet.
+- Lege tekenreeksen, lijsten of mappings, nul en `false` kunnen een ander effect hebben dan het weglaten van het veld.
 
-Onbekende velden zijn fouten. Zo worden spelfouten gevonden die anders ongemerkt een veiligheidseigenschap zouden verwijderen of een functie ongeconfigureerd zouden laten. Schema 2 heeft geen vrij uitbreidingsgedeelte. Zet auteur, HTTPS-bron, licentie in SPDX-stijl, volwassenheid `draft`/`experimental`/`verified`, geteste firmware en beperkingen in `metadata`; die waarden kunnen geen koppeling, drivers, toegang of runtimegedrag bepalen.
+<a id="syntax-and-storage-quotas"></a>
 
-Dubbele YAML-sleutels, aliassen en recursieve sleutels zijn fouten. Er is precies één YAML-document toegestaan. YAML-tags kunnen geen applicatie- of Java-objecten aanmaken en profielen kunnen geen predicaten met reguliere expressies bevatten. De lader accepteert maximaal 20 nestniveaus, 20.000 parsergebeurtenissen, 512 vermeldingen in één map of lijst en 16.384 tekens in één tekenreeks. Houd documenten eenvoudig en expliciet, ook als een YAML-editor uitgebreidere syntaxis ondersteunt.
+### Syntaxis- en opslagquota
 
-Elke YAML-revisie is beperkt tot 128 KiB. De geïmporteerde catalogus op elk paneel is gescheiden van de Home Assistant-bibliotheek en is beperkt tot 128 revisies in totaal, 16 revisies per profiel-ID en 4 MiB aan YAML. Exporteer en verwijder verouderde inactieve lokale revisies voordat je meer opslaat. Actieve, wachtende en laatst bekende werkende revisies blijven beschermd. Deze grenzen voorkomen dat uitgewisselde profielen de opslag van het paneel uitputten of dat bij het opstarten een catalogus zonder bovengrens wordt verwerkt.
+| Reikwijdte                                   | Limiet                                                      |
+| -------------------------------------------- | ----------------------------------------------------------- |
+| Eén ruwe YAML-revisie                        | 128 KiB aan UTF-8-bytes.                                    |
+| Aantal YAML-documenten                       | Precies één. Lege invoer is ongeldig.                       |
+| YAML-aliassen                                | Nul.                                                        |
+| Nestingsdiepte                               | Maximaal 20 collectieniveaus.                               |
+| Parserwerk                                   | Maximaal 20.000 parsergebeurtenissen.                       |
+| Elke afzonderlijke mapping of lijst          | Maximaal 512 vermeldingen. Sommige velden staan minder toe. |
+| Elke afzonderlijke tekenreeks                | Maximaal 16.384 tekens. Sommige velden staan minder toe.    |
+| Geïmporteerde profielen op een paneel        | Maximaal 128 revisies.                                      |
+| Eén geïmporteerde profiel-ID op een paneel   | Maximaal 16 revisies.                                       |
+| Opslag voor geïmporteerde YAML op een paneel | Maximaal 4 MiB in totaal.                                   |
 
-Verplichte velden mogen niet null zijn. Bij optionele velden behandelt de huidige lezer null doorgaans als afwezig, maar auteurs moeten onbekende waarden weglaten om hun bedoeling duidelijk te houden. Lege tekenreeksen, lege lijsten/maps, nullen en false zijn echte waarden en kunnen verschillen van weglaten of een gedocumenteerde standaardwaarde.
+De laatste drie limieten gelden niet voor de Home Assistant-bibliotheek. Zie [De lokale profielcatalogus is vol](/nl/reference/profiles/testing/#the-local-profile-catalogue-is-full) om ruimte vrij te maken op een paneel.
+
+<a id="identity-and-versions"></a>
 
 ## Identiteit en versies
 
-Gebruik een stabiele, onderscheidende profiel-ID van 1 tot 128 kleine ASCII-letters of cijfers, met punten en koppeltekens alleen binnenin. Opeenvolgende punten zijn niet toegestaan. Gebruik bij voorkeur een auteurs- of organisatievoorvoegsel wanneer een algemene modelnaam kan botsen, bijvoorbeeld `org.example.wallpanel-x1`. Zet geen firmwarenummer in de ID wanneer één profiel met zijn benoemde strategieën de hardwarefamilie kan dekken.
+Kies een `id` die niet verandert. Als een modelnaam tot conflicten kan leiden, voeg dan een voorvoegsel toe, bijvoorbeeld `org.example.wallpanel-x1`.
 
-De inhoudsversie van het profiel is van de auteur en verandert wanneer de kennis of het gedrag van het profiel verandert. Gebruik semantische versienummering als het profiel wordt gedeeld:
+Verhoog `version` wanneer het profiel verandert. Laat `schema` op `2` staan. Gebruik semantische versienummering als je het profiel deelt:
 
-- patch: verduidelijkingen of metadata die koppeling of runtimegedrag niet veranderen;
-- minor: aanvullende kennis over functies, een nieuwe compatibele firmwarevariant of een veiligere aanbeveling;
-- major: gewijzigde koppelingsidentiteit, driverkeuze, benodigde rechten of een andere wijziging die een bewuste migratie verdient.
+- patch: geen wijziging in koppeling of gedrag;
+- minor: extra functies, een nieuwe compatibele firmwarevariant of een veiligere aanbeveling;
+- major: wijzigingen in de identificatie voor koppeling, de drivers of de benodigde rechten, of een andere wijziging die migratie vereist.
 
-De schemaversie is van ha-paneld. Auteurs mogen die niet verhogen om hun eigen profiel van een versienummer te voorzien.
+<a id="fields"></a>
 
-## Toegelicht overzicht van schema-2-velden
+## Velden
 
-“Verplicht” betekent dat de sleutel met het genoemde type aanwezig moet zijn. “Optioneel; standaard …” betekent dat weglaten (of null voor een optioneel veld) die waarde oplevert. `metadata.maturity`, `field` en `op` van een predicaat en `desired_state` en `importance` van een pakket mogen ontbreken, maar niet null zijn. Onbekende sleutels zijn op elk niveau fouten. Alle gehele getallen moeten in een getekende 32-bitswaarde passen voordat het smallere veldbereik wordt gecontroleerd; alle getallen moeten eindig blijven bij omzetting naar een 32-bitsfloat waar het veld een getal gebruikt.
+Sleutels met de aanduiding ‘Verplicht’ moeten aanwezig zijn, bij een veld met `[]` in elk item. Alleen ‘Optioneel’ betekent dat er geen standaardwaarde is. Bij de meeste optionele velden heeft null hetzelfde effect als het weglaten van de sleutel.
+
+‘Platte tekst’ betekent een tekenreeks die niet leeg is, niet uitsluitend uit witruimte bestaat en geen C0- of DEL-besturingstekens bevat.
+
+De volgende optionele velden mogen niet null zijn:
+
+- `metadata.maturity`;
+- `field` en `op` van een predicaat;
+- `desired_state` en `importance` van een pakket.
+
+Gehele getallen moeten passen in een 32-bits geheel getal met teken. Andere getallen moeten eindige 32-bits drijvendekommagetallen zijn als het veld dat type gebruikt.
+
+<a id="root-fields"></a>
 
 ### Hoofdvelden
 
-| Veld           | Aanwezigheid                 | Type en validatie                                                                                                                                                                                                                                  |
-| -------------- | ---------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `schema`       | Verplicht                    | Geheel getal; exact `2`. Schema 1 wordt niet geaccepteerd.                                                                                                                                                                                         |
-| `id`           | Verplicht                    | Tekenreeks, 1 tot 128 tekens; kleine ASCII-letters/cijfers, met `.` of `-` alleen binnenin; `..` is verboden.                                                                                                                                      |
-| `version`      | Verplicht                    | Profielinhoudsversie: exact drie door punten gescheiden componenten, elk `0` of 1 tot 9 cijfers zonder voorloopnul; optionele door punten gescheiden prerelease-identificatoren met ASCII-letters, cijfers en `-`; geen suffix voor buildmetadata. |
-| `display_name` | Verplicht                    | Niet-lege tekenreeks, 1 tot 100 tekens. Waarden mogen niet uitsluitend uit witruimte bestaan.                                                                                                                                                      |
-| `soc_class`    | Verplicht                    | Niet-lege tekenreeks, 1 tot 100 tekens. Waarden mogen niet uitsluitend uit witruimte bestaan.                                                                                                                                                      |
-| `soc`          | Optioneel; standaard afwezig | Gestructureerde SoC-gegevens met profielbewijs; velden hieronder.                                                                                                                                                                                  |
-| `metadata`     | Verplicht                    | Mapping; velden hieronder.                                                                                                                                                                                                                         |
-| `requires`     | Verplicht                    | Mapping; velden hieronder.                                                                                                                                                                                                                         |
-| `match`        | Verplicht                    | Mapping; velden hieronder.                                                                                                                                                                                                                         |
-| `platform`     | Verplicht                    | Mapping; velden hieronder.                                                                                                                                                                                                                         |
-| `hardware`     | Verplicht                    | Mapping; velden hieronder.                                                                                                                                                                                                                         |
-| `sensors`      | Optioneel; standaard `{}`    | Mapping; velden hieronder.                                                                                                                                                                                                                         |
-| `identity`     | Optioneel; standaard `{}`    | Mapping; velden hieronder.                                                                                                                                                                                                                         |
-| `input`        | Optioneel; standaard `{}`    | Mapping; velden hieronder.                                                                                                                                                                                                                         |
-| `cpu`          | Optioneel; standaard `{}`    | Mapping; velden hieronder.                                                                                                                                                                                                                         |
-| `display`      | Optioneel; standaard `{}`    | Fysieke schermgegevens; velden hieronder.                                                                                                                                                                                                          |
-| `provisioning` | Verplicht                    | Mapping voor inrichtingsintentie; velden hieronder.                                                                                                                                                                                                |
+| Veld           | Aanwezigheid              | Type en validatie                                                                                                                                                                                                                   |
+| -------------- | ------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `schema`       | Verplicht                 | Geheel getal, exact `2`.                                                                                                                                                                                                            |
+| `id`           | Verplicht                 | Tekenreeks van 1 tot 128 tekens met kleine ASCII-letters of cijfers. `.` en `-` mogen alleen binnenin staan. `..` is verboden.                                                                                                      |
+| `version`      | Verplicht                 | Exact drie door punten gescheiden componenten, elk `0` of 1 tot 9 cijfers zonder voorloopnul. Optioneel door punten gescheiden prerelease-identificatoren met ASCII-letters, cijfers en `-`. Geen achtervoegsel voor buildmetadata. |
+| `display_name` | Verplicht                 | Niet-lege tekenreeks van 1 tot 100 tekens die niet uitsluitend uit witruimte bestaat.                                                                                                                                               |
+| `soc_class`    | Verplicht                 | Algemeen label voor de chipfamilie. Niet-lege tekenreeks van 1 tot 100 tekens die niet uitsluitend uit witruimte bestaat.                                                                                                           |
+| `soc`          | Optioneel                 | Mapping.                                                                                                                                                                                                                            |
+| `metadata`     | Verplicht                 | Mapping.                                                                                                                                                                                                                            |
+| `requires`     | Verplicht                 | Mapping.                                                                                                                                                                                                                            |
+| `match`        | Verplicht                 | Mapping.                                                                                                                                                                                                                            |
+| `platform`     | Verplicht                 | Mapping.                                                                                                                                                                                                                            |
+| `hardware`     | Verplicht                 | Mapping.                                                                                                                                                                                                                            |
+| `sensors`      | Optioneel, standaard `{}` | Mapping.                                                                                                                                                                                                                            |
+| `identity`     | Optioneel, standaard `{}` | Mapping.                                                                                                                                                                                                                            |
+| `input`        | Optioneel, standaard `{}` | Mapping.                                                                                                                                                                                                                            |
+| `cpu`          | Optioneel, standaard `{}` | Mapping.                                                                                                                                                                                                                            |
+| `display`      | Optioneel, standaard `{}` | Mapping.                                                                                                                                                                                                                            |
+| `provisioning` | Verplicht                 | Mapping.                                                                                                                                                                                                                            |
+
+<a id="metadata-and-requires"></a>
 
 ### `metadata` en `requires`
 
-| Veld                        | Aanwezigheid                 | Type en validatie                                                                                                                                                                                                                                                                                     |
-| --------------------------- | ---------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `metadata.author`           | Verplicht                    | Niet-lege tekenreeks, 1 tot 100 tekens. Waarden mogen niet uitsluitend uit witruimte bestaan.                                                                                                                                                                                                         |
-| `metadata.source`           | Optioneel; standaard afwezig | Absolute HTTPS-URL, maximaal 500 tekens, met een niet-lege host en zonder gebruikersinformatiecomponent.                                                                                                                                                                                              |
-| `metadata.links`            | Optioneel; standaard `[]`    | Lijst met maximaal acht uitsluitend getoonde externe links. ha-paneld haalt ze nooit op, laadt ze niet vooraf en gebruikt ze niet voor inrichting. URL’s en labels moeten uniek zijn en een link mag `metadata.source` niet herhalen.                                                                 |
-| `metadata.links[].label`    | Verplicht per item           | Niet-leeg weergavelabel dat niet uitsluitend uit witruimte bestaat, 1 tot 48 tekens, zonder besturings- of Unicode-opmaaktekens. De profielinterface toont ook de doelhostnaam in een geïsoleerd tekstsegment.                                                                                        |
-| `metadata.links[].url`      | Verplicht per item           | Absolute HTTPS-URL met dezelfde regels voor 500 tekens, host en ontbrekende gebruikersinformatie als `metadata.source`.                                                                                                                                                                               |
-| `metadata.license`          | Verplicht                    | SPDX-achtige tekenreeks met één of meer identificatoren van 1 tot 64 tekens die voldoen aan `[A-Za-z0-9][A-Za-z0-9.+-]*`, alleen gescheiden door `AND` of `OR`. Haakjes, `WITH` en vrije tekst worden niet geaccepteerd.                                                                              |
-| `metadata.maturity`         | Optioneel; standaard `draft` | `draft`, `experimental` of `verified`.                                                                                                                                                                                                                                                                |
-| `metadata.tested_firmware`  | Optioneel; standaard `[]`    | Lijst met maximaal 32 niet-lege tekenreeksen van elk maximaal 120 tekens. Waarden mogen niet uitsluitend uit witruimte bestaan.                                                                                                                                                                       |
-| `metadata.limitations`      | Optioneel; standaard `[]`    | Lijst met maximaal 32 niet-lege tekenreeksen van elk maximaal 500 tekens. Waarden mogen niet uitsluitend uit witruimte bestaan.                                                                                                                                                                       |
-| `requires.min_core_version` | Optioneel; standaard afwezig | Releaseversie met punten, maximaal 64 tekens: 1 tot 4 numerieke componenten van elk 1 tot 6 cijfers, met een optioneel door punten gescheiden prereleasesuffix van alfanumerieke ASCII-tekens/`-`. De actieve kern moet gelijk of nieuwer zijn volgens de vergelijking, inclusief prereleasevolgorde. |
-| `requires.drivers`          | Verplicht                    | Lijst met kerndriver-ID’s. Onbekende ID’s zijn fouten; een driver die een ingevulde mogelijkheid vereist moet vermeld zijn. Een verder ongebruikte driver geeft een waarschuwing.                                                                                                                     |
+| Veld                        | Aanwezigheid                 | Type en validatie                                                                                                                                                                                                                                                                                                                 |
+| --------------------------- | ---------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `metadata.author`           | Verplicht                    | Niet-lege tekenreeks van 1 tot 100 tekens die niet uitsluitend uit witruimte bestaat.                                                                                                                                                                                                                                             |
+| `metadata.source`           | Optioneel                    | Absolute HTTPS-URL van maximaal 500 tekens, met een niet-lege host en zonder gebruikersinformatie.                                                                                                                                                                                                                                |
+| `metadata.links`            | Optioneel, standaard `[]`    | Lijst met maximaal acht links, alleen voor weergave. URL’s en labels moeten uniek zijn en een link mag `metadata.source` niet herhalen.                                                                                                                                                                                           |
+| `metadata.links[].label`    | Verplicht                    | Niet-lege tekenreeks van 1 tot 48 tekens zonder besturings- of Unicode-opmaaktekens. De waarde mag niet uitsluitend uit witruimte bestaan.                                                                                                                                                                                        |
+| `metadata.links[].url`      | Verplicht                    | Dezelfde regels als voor `metadata.source`.                                                                                                                                                                                                                                                                                       |
+| `metadata.license`          | Verplicht                    | Eén of meer identificatoren in SPDX-stijl van 1 tot 64 tekens die voldoen aan `[A-Za-z0-9][A-Za-z0-9.+-]*`, alleen gescheiden door `AND` of `OR`. Geen haakjes, `WITH` of vrije tekst.                                                                                                                                            |
+| `metadata.maturity`         | Optioneel, standaard `draft` | `draft`, `experimental` of `verified`.                                                                                                                                                                                                                                                                                            |
+| `metadata.tested_firmware`  | Optioneel, standaard `[]`    | Lijst met maximaal 32 niet-lege tekenreeksen van elk maximaal 120 tekens. Waarden mogen niet uitsluitend uit witruimte bestaan.                                                                                                                                                                                                   |
+| `metadata.limitations`      | Optioneel, standaard `[]`    | Lijst met maximaal 32 niet-lege tekenreeksen van elk maximaal 500 tekens. Waarden mogen niet uitsluitend uit witruimte bestaan.                                                                                                                                                                                                   |
+| `requires.min_core_version` | Optioneel                    | Releaseversie met punten van maximaal 64 tekens. Gebruik 1 tot 4 numerieke componenten van elk 1 tot 6 cijfers, met een optioneel door punten gescheiden prerelease-achtervoegsel van ASCII-letters, cijfers en `-`. De paneel-app moet dezelfde of een nieuwere versie hebben, rekening houdend met de volgorde van prereleases. |
+| `requires.drivers`          | Verplicht                    | Lijst met kerndriver-ID’s. Onbekende ID’s zijn fouten. Een ongebruikte driver geeft een waarschuwing. Zie [de drivertabel](#conditional-driver-requirements).                                                                                                                                                                     |
+
+Metadata kunnen de koppeling, drivers, toegang of het gedrag niet beïnvloeden.
 
 ### `soc`
 
-`soc_class` blijft het verplichte brede familielabel. Het optionele gestructureerde blok legt feiten vast die Android doorgaans niet betrouwbaar kan achterhalen, bijvoorbeeld of een nominaal vierkernpaneel Cortex-A35- of Cortex-A55-kernen heeft. Het Dashboard van het paneel en de pagina **Profiel** in de uitgebrachte paneel-app 1.0 kunnen deze gegevens tonen. Het beknopte openbare `/diag`-rapport laat ze weg. Voeg alleen feiten toe die door een openbare bron of hardwarebewijs worden onderbouwd. Laat onbekende velden weg.
+Voeg alleen feiten toe die door een openbare bron of hardwarebewijs worden onderbouwd.
 
-| Veld                           | Aanwezigheid                    | Type en validatie                                                                                                                                                                  |
-| ------------------------------ | ------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `soc.model`                    | Verplicht als `soc` aanwezig is | Niet-lege modelnaam, 1 tot 100 tekens, zonder C0- of DEL-besturingstekens. Waarden mogen niet uitsluitend uit witruimte bestaan.                                                   |
-| `soc.introduced_year`          | Optioneel; standaard afwezig    | Geheel getal van 1970 tot 2100. Gebruik het openbare introductiejaar van de SoC, niet het releasejaar van het paneel.                                                              |
-| `soc.cpu_cores`                | Optioneel; standaard `[]`       | Maximaal acht architectuurclusters en 256 kernen in totaal. Een lege lijst betekent dat het model bekend is, maar de CPU-topologie onvoldoende is onderbouwd.                      |
-| `soc.cpu_cores[].architecture` | Verplicht per item              | Niet-lege kernarchitectuur, 1 tot 64 tekens, zonder besturingstekens; architecturen moeten hoofdletterongevoelig uniek zijn. Waarden mogen niet uitsluitend uit witruimte bestaan. |
-| `soc.cpu_cores[].count`        | Verplicht per item              | Geheel getal van 1 tot 128.                                                                                                                                                        |
+| Veld                           | Aanwezigheid                    | Type en validatie                                                                                                    |
+| ------------------------------ | ------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| `soc.model`                    | Verplicht als `soc` aanwezig is | Platte tekst, 1 tot 100 tekens.                                                                                      |
+| `soc.introduced_year`          | Optioneel                       | Geheel getal van 1970 tot 2100. Gebruik het introductiejaar van de SoC, niet dat van het paneel.                     |
+| `soc.cpu_cores`                | Optioneel, standaard `[]`       | Maximaal acht architectuurclusters en 256 kernen in totaal. Een lege lijst betekent dat de CPU-indeling onbekend is. |
+| `soc.cpu_cores[].architecture` | Verplicht                       | Platte tekst, 1 tot 64 tekens. Moet uniek zijn, ongeacht hoofdletters en kleine letters.                             |
+| `soc.cpu_cores[].count`        | Verplicht                       | Geheel getal van 1 tot 128.                                                                                          |
 
 ### `match`
 
-`match.any` is OF tussen groepen; de lijst `all` van één groep is EN tussen predicaten; de lijst `values` van één predicaat is OF. Vergelijkingen zijn hoofdlettergevoelig met buildgegevens die ha-paneld al naar kleine letters heeft omgezet.
+Een profiel komt overeen als minstens één groep in `match.any` overeenkomt. Elk predicaat (een test van één veld) in de lijst `all` van een groep moet overeenkomen. Eén van de `values` van een predicaat volstaat.
 
-| Veld                       | Aanwezigheid                  | Type en validatie                                                                                                                                                                                                                                                  |
-| -------------------------- | ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `match.priority`           | Verplicht                     | Geheel getal van 0 tot 1000; beslist tussen gelijke profielen na de prioriteit van de gematchte groep.                                                                                                                                                             |
-| `match.fallback`           | Verplicht                     | Booleaans. `true` is alleen geldig voor het gebundelde profiel met ID `generic`; geïmporteerde/communityprofielen kunnen geen terugvalprofielen zijn.                                                                                                              |
-| `match.any`                | Verplicht                     | Lijst met maximaal 64 groepsobjecten. Een profiel dat geen terugvalprofiel is vereist minstens één groep; gebundeld Generiek mag een lege lijst gebruiken.                                                                                                         |
-| `match.any[].priority`     | Verplicht                     | Geheel getal van 0 tot 1000; takspecificiteit wordt vóór profielprioriteit gebruikt.                                                                                                                                                                               |
-| `match.any[].all`          | Verplicht                     | Lijst met 1 tot 8 predicaatobjecten.                                                                                                                                                                                                                               |
-| `match.any[].all[].field`  | Optioneel; standaard `model`  | `model`, `device`, `product_version` of `build_display`. Paneel-app 1.1 accepteert ook: `lineage_device`, `system_device`, `smatek_show_navigationbar`, `oem_product_brand`, `px30_evb_variant`, `oem_product_name`, `build_type`, `hardware`, `board`, `product`. |
-| `match.any[].all[].op`     | Optioneel; standaard `equals` | `equals`, `starts_with` of `contains`. Paneel-app 1.1 accepteert ook: `not_equals`. In 1.1 heeft een groep minstens één predicaat nodig dat niet `not_equals` gebruikt.                                                                                            |
-| `match.any[].all[].values` | Verplicht                     | Lijst met 1 tot 32 niet-lege tekenreeksen in kleine letters; elk maximaal 100 tekens en zonder C0- of DEL-besturingstekens. Waarden mogen niet uitsluitend uit witruimte bestaan.                                                                                  |
+Schrijf waarden in kleine letters, want de paneel-app zet de buildgegevens van het paneel eerst om naar kleine letters.
+
+Op een paneel met versie 1.0 en Generic legt [Apparaatconcept genereren](/nl/reference/profiles/#starting-from-generic) de eigen waarden van het paneel vast. Open in Panel Assistant 1.1 **Alle panelen** → **Profielen** en kies het paneel onder **Paneelhulpmiddelen**. Daar zie je de productversie, het model en het apparaat.
+
+| Veld                       | Aanwezigheid                  | Type en validatie                                                                                                                                                                                                                                                                                             |
+| -------------------------- | ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `match.priority`           | Verplicht                     | Geheel getal van 0 tot 1000. Geeft de doorslag bij gelijke groepsprioriteit.                                                                                                                                                                                                                                  |
+| `match.fallback`           | Verplicht                     | Booleaans. `true` is alleen geldig voor het gebundelde profiel `generic`.                                                                                                                                                                                                                                     |
+| `match.any`                | Verplicht                     | Lijst met maximaal 64 groepsobjecten. Alleen het gebundelde profiel Generic mag een lege lijst gebruiken.                                                                                                                                                                                                     |
+| `match.any[].priority`     | Verplicht                     | Geheel getal van 0 tot 1000. Wordt vóór de profielprioriteit vergeleken.                                                                                                                                                                                                                                      |
+| `match.any[].all`          | Verplicht                     | Lijst met 1 tot 8 predicaatobjecten.                                                                                                                                                                                                                                                                          |
+| `match.any[].all[].field`  | Optioneel, standaard `model`  | `model`, `device`, `product_version` of `build_display`. Paneel-app 1.0.10 en hoger accepteren ook `smatek_show_navigationbar`. Paneel-app 1.1 accepteert ook `lineage_device`, `system_device`, `oem_product_brand`, `px30_evb_variant`, `oem_product_name`, `build_type`, `hardware`, `board` en `product`. |
+| `match.any[].all[].op`     | Optioneel, standaard `equals` | `equals`, `starts_with` of `contains`. Paneel-app 1.1 accepteert ook `not_equals`. In 1.1 heeft een groep minstens één predicaat nodig dat geen `not_equals` gebruikt.                                                                                                                                        |
+| `match.any[].all[].values` | Verplicht                     | Lijst met 1 tot 32 waarden in platte tekst in kleine letters, elk maximaal 100 tekens.                                                                                                                                                                                                                        |
+
+Geef een exacte productovereenkomst een hogere groepsprioriteit dan een algemene terugvaloptie. Alleen een gedeelde naam zoals `px30`, `rk3326`, `rk3566` of `rk3576` is onvoldoende bewijs voor hardwarespecifieke bediening.
+
+<a id="platform-and-hardware"></a>
 
 ### `platform` en `hardware`
 
-| Veld                                     | Aanwezigheid                    | Type en validatie                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
-| ---------------------------------------- | ------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `platform.su_form`                       | Verplicht                       | `none`, `android` of `toolbox`.                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
-| `platform.app_can_su`                    | Verplicht                       | Booleaans. Moet `false` zijn als `su_form` gelijk is aan `none`; een vorm `android` of `toolbox` kan nog steeds met `false` worden gedeclareerd voor een app die door zijn sandbox wordt begrensd.                                                                                                                                                                                                                                                                                                        |
-| `platform.has_recents`                   | Optioneel; standaard `true`     | Booleaans.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
-| `platform.has_native_navbar`             | Optioneel; standaard afwezig    | Laat weg om de zichtbaarheid van de navigatiebalk van de firmware te onderzoeken. Expliciet `true` of `false` overschrijft die controle.                                                                                                                                                                                                                                                                                                                                                                  |
-| `platform.launcher.vendor_home_packages` | Optioneel; standaard leeg       | Lijst met maximaal 8 Android-pakketnamen, zonder duplicaten. Fabrikantapps die zich als Android-startscherm registreren maar geen appoverzicht zijn, zoals een bedieningsapp van de fabrikant. De knop Launcher in de navigatiebalk slaat ze over en opent, als niets anders geschikt is, de Paneellauncher, die ze nog wel als apps vermeldt.                                                                                                                                                            |
-| `hardware.led`                           | Verplicht                       | Mapping met de onderstaande ledvelden.                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
-| `hardware.led.mechanism`                 | Verplicht                       | `none`, `autodetect`, `rk3576-ioctl`, `rk3576-ioctl-daemon` of `sysfs-daemon`. Mechanismen die alleen via een daemon werken worden afgewezen als `platform.app_can_su` gelijk is aan `true`.                                                                                                                                                                                                                                                                                                              |
-| `hardware.led.transfer`                  | Optioneel; standaard `identity` | Selecteert een gecompileerde overdrachtscurve. Voorbeelden zijn `identity`, `rk3576-four-bit`, `perceptual`, `gamma` en gemeten `points`; gebruik het aangeboden schema voor parameters.                                                                                                                                                                                                                                                                                                                  |
-| `hardware.screen_off`                    | Verplicht                       | Selecteert een gecompileerde scherm-uit-driver, zoals `brightness-zero`, `su-blpower`, `daemon-blpower`, `keyevent`, `screen-timeout`, `device-admin` of `vendor-rpc`. Vereisten voor rechten en lokale activering hangen af van de gekozen route; gebruik het aangeboden schema en verifieer de route op hardware.                                                                                                                                                                                       |
-| `hardware.has_button_backlight`          | Optioneel; standaard `false`    | Booleaans; selecteert bij true de begrensde knopverlichtingsmogelijkheid via de helper.                                                                                                                                                                                                                                                                                                                                                                                                                   |
-| `hardware.local_wake`                    | Optioneel; standaard afwezig    | Lijst met unieke waarden uit `touch`, `proximity` en `button`: de manieren om een volledig donker paneel op het paneel zelf te activeren. `touch` betekent dat elke aanraking het activeert, `proximity` dat een handgebaar het activeert zodra nabijheid is gekalibreerd, en `button` dat een hardwareknop het activeert. Laat weg als dit onbekend is; een lege lijst declareert dat alleen Home Assistant het paneel activeert. Home Assistant kan het altijd activeren en wordt daarom nooit vermeld. |
-| `hardware.zigbee_gateway_dir`            | Optioneel; standaard afwezig    | Exact toegestaan pad `/vendor/bin/siliconlabs_host`; geen ander pad wordt geaccepteerd.                                                                                                                                                                                                                                                                                                                                                                                                                   |
-| `hardware.relay_base`                    | Optioneel; standaard afwezig    | Eén exact toegestaan pad: `/sys/class/relay`, `/sys/class/st_relay` of `/sys/class/strelay`. Paneel-app 1.1 accepteert ook: `/sys/devices/platform/leds`.                                                                                                                                                                                                                                                                                                                                                 |
-| `hardware.relay_base_fallbacks`          | Optioneel; standaard `[]`       | Lijst met maximaal drie paden uit dezelfde relaistoelatingslijst. Vermeldingen moeten uniek zijn en mogen `relay_base` niet herhalen.                                                                                                                                                                                                                                                                                                                                                                     |
-| `hardware.button_led_gpio_base`          | Optioneel; standaard afwezig    | Geheel getal van 0 tot 4092, voor de eerste GPIO in een blok van vier GPIO’s.                                                                                                                                                                                                                                                                                                                                                                                                                             |
-| `hardware.camera`                        | Optioneel; standaard afwezig    | Booleaans met drie toestanden: weglaten staat Android-opsomming toe, `true` declareert een kandidaat ook als opsomming mislukt, en `false` onderdrukt de camera. Opnemen vereist altijd een aangehechte schermindicator; met het scherm uit is ook actieve ledindicatie vereist. Zonder indicatie bij uitgeschakeld scherm stopt opnemen zodra het scherm uit gaat.                                                                                                                                       |
-| `hardware.microphone`                    | Optioneel; standaard afwezig    | `true` declareert een bewezen microfoon, `false` onderdrukt die en weglaten gebruikt Androids opsomming van ingebouwde microfoons, gevolgd door een opnamecontrole vóór luisteren. Onafhankelijk van camera-aanwezigheid.                                                                                                                                                                                                                                                                                 |
-| `hardware.camera_lens_offset_px`         | Optioneel                       | Geheel getal; schermpixels vanaf de bovenkant van het actieve schermgebied tot het midden van de cameralens. Het lampje voor cameragebruik wordt als een boog rond de lens getekend en hiermee gepositioneerd; het is een meting van de omlijsting die tussen printplaten verschilt. Laat weg als je het niet hebt gemeten; het lampje gebruikt dan een standaardwaarde.                                                                                                                                  |
-| `hardware.touch_click_gain`              | Optioneel; standaard `0.2`      | Getal van 0.05 tot en met 1.0; schaalt het volume van aanraakklikfeedback voor een printplaat waarvan de klik met de systeemstandaard te hard of zacht is.                                                                                                                                                                                                                                                                                                                                                |
+Veel keuzes hier, waaronder de opties voor schermuitschakeling en relais, vereisen ook een vermelding in `requires.drivers`. Zie [de drivertabel](#conditional-driver-requirements).
+
+| Veld                                     | Aanwezigheid                    | Type en validatie                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| ---------------------------------------- | ------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `platform.su_form`                       | Verplicht                       | `none`, `android` of `toolbox`.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| `platform.app_can_su`                    | Verplicht                       | Booleaans. Moet `false` zijn als `su_form` gelijk is aan `none`. Mag `false` zijn bij `android` of `toolbox`.                                                                                                                                                                                                                                                                                                                                                                                                                            |
+| `platform.has_recents`                   | Optioneel, standaard `true`     | Booleaans.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| `platform.has_native_navbar`             | Optioneel                       | Booleaans. Overschrijft de eigen controle van de paneel-app. Laat het veld weg om die controle te behouden.                                                                                                                                                                                                                                                                                                                                                                                                                              |
+| `platform.launcher.vendor_home_packages` | Optioneel, standaard leeg       | Lijst met maximaal 8 Android-pakketnamen, zonder duplicaten. Vermeld hier startschermapps van de fabrikant die geen appoverzicht bieden. De knop Launcher in de navigatiebalk slaat ze over en opent de Paneellauncher als geen andere app geschikt is.                                                                                                                                                                                                                                                                                  |
+| `hardware.led`                           | Verplicht                       | Mapping.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| `hardware.led.mechanism`                 | Verplicht                       | `none`, `autodetect`, `rk3576-ioctl`, `rk3576-ioctl-daemon` of `sysfs-daemon`. Mechanismen die alleen via een daemon werken, worden afgewezen als `platform.app_can_su` gelijk is aan `true`.                                                                                                                                                                                                                                                                                                                                            |
+| `hardware.led.transfer`                  | Optioneel, standaard `identity` | Overdrachtscurve, zoals `identity`, `rk3576-four-bit`, `perceptual`, `gamma` of gemeten `points`. Het aangeboden schema vermeldt de parameters.                                                                                                                                                                                                                                                                                                                                                                                          |
+| `hardware.screen_off`                    | Verplicht                       | Driver voor het uitschakelen van het scherm, zoals `brightness-zero`, `su-blpower`, `daemon-blpower`, `keyevent`, `screen-timeout`, `device-admin`, `vendor-rpc` of `accessibility-lock` (1.0.9 en hoger). `vendor-rpc` vereist ook `platform.launcher.vendor_service`, een mapping met de `activity` van de fabrikantapp (zoals `com.example.app/.MainActivity`) en de lokale TCP-poort `port`. De vereisten voor toegang en het wekken van het paneel verschillen per driver. Controleer het aangeboden schema en test op de hardware. |
+| `hardware.has_button_backlight`          | Optioneel, standaard `false`    | Booleaans. `true` schakelt de knopverlichting in via de helper.                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| `hardware.local_wake`                    | Optioneel                       | Unieke waarden uit `touch`, `proximity` (een zwaaibeweging na kalibratie) en `button` (hardwareknop). Ze bepalen wat een volledig donker paneel wekt. Laat het veld weg als dit onbekend is. Een lege lijst of null betekent dat alleen Home Assistant het paneel wekt.                                                                                                                                                                                                                                                                  |
+| `hardware.zigbee_gateway_dir`            | Optioneel                       | Alleen `/vendor/bin/siliconlabs_host`.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| `hardware.relay_base`                    | Optioneel                       | Een van de paden `/sys/class/relay`, `/sys/class/st_relay` of `/sys/class/strelay`. Paneel-app 1.0.7 en hoger accepteren ook `/sys/devices/platform/leds`.                                                                                                                                                                                                                                                                                                                                                                               |
+| `hardware.relay_base_fallbacks`          | Optioneel, standaard `[]`       | Lijst met maximaal drie unieke paden uit dezelfde reeks, zonder `relay_base` te herhalen.                                                                                                                                                                                                                                                                                                                                                                                                                                                |
+| `hardware.relay_polarity`                | Optioneel, standaard `normal`   | Paneel-app 1.1 en hoger. `normal` (1 is aan) of `inverted` (0 is aan). Een verkeerde waarde keert de werking van alle relais om.                                                                                                                                                                                                                                                                                                                                                                                                         |
+| `hardware.button_led_gpio_base`          | Optioneel                       | Geheel getal van 0 tot 4092 voor de eerste van vier GPIO’s.                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+| `hardware.camera`                        | Optioneel                       | Booleaans. Laat het veld weg om de camera’s te gebruiken die Android vermeldt. `true` stelt een camera voor, ook als Android er geen vermeldt. `false` verbergt de camera. Opnemen vereist altijd een indicator op het scherm. Als het scherm uitstaat, moet er ook een led branden, anders stopt de opname.                                                                                                                                                                                                                             |
+| `hardware.microphone`                    | Optioneel                       | `true` geeft aan dat de aanwezigheid van een microfoon is bevestigd. `false` verbergt de microfoon. Laat het veld weg om na een opnamecontrole de microfoon te gebruiken die Android vermeldt.                                                                                                                                                                                                                                                                                                                                           |
+| `hardware.camera_lens_offset_px`         | Optioneel                       | Geheel getal. Afstand in schermpixels vanaf de bovenkant van het actieve schermgebied omhoog tot het midden van de lens. Bepaalt de positie van het lampje voor cameragebruik. Laat het veld weg als je de afstand niet hebt gemeten. Het lampje gebruikt dan een standaardwaarde.                                                                                                                                                                                                                                                       |
+| `hardware.touch_click_gain`              | Optioneel, standaard `0.2`      | Getal van 0.05 tot en met 1.0. Past het volume van het klikgeluid bij aanraking aan.                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+
+<a id="sensors-and-identity"></a>
 
 ### `sensors` en `identity`
 
-| Veld                            | Aanwezigheid                        | Type en validatie                                                                                                                                                                                               |
-| ------------------------------- | ----------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `sensors.proximity_technology`  | Optioneel; standaard afwezig        | Niet-lege tekenreeks, 1 tot 100 tekens, zonder C0- of DEL-besturingstekens. Declareert bij aanwezigheid het gebruik van een Android-nabijheidssensor. Waarden mogen niet uitsluitend uit witruimte bestaan.     |
-| `sensors.proximity_gpio`        | Optioneel; standaard afwezig        | Geheel getal van 0 tot 4095 voor de ondersteunde binaire GPIO-route met root.                                                                                                                                   |
-| `sensors.light_technology`      | Optioneel; standaard afwezig        | Niet-lege tekenreeks, 1 tot 100 tekens, zonder C0- of DEL-besturingstekens. Declareert bij aanwezigheid het gebruik van een Android-omgevingslichtsensor. Waarden mogen niet uitsluitend uit witruimte bestaan. |
-| `sensors.vi530x`                | Optioneel; standaard `false`        | Booleaans; biedt een door de helper gestarte VI530x-time-of-flight-afstandsbron, gestart via ioctl en daarna bevraagd. Vereist de geauthenticeerde helper.                                                      |
-| `sensors.cht8305`               | Optioneel; standaard `false`        | Booleaans; schakelt een exacte door de kern ondersteunde CHT8305-compatibele kamerklimaatinvoer in via de geauthenticeerde helperroute.                                                                         |
-| `sensors.room_temp_offset_c`    | Optioneel; standaard `0.0`          | Eindig getal van -30 tot en met 30 °C.                                                                                                                                                                          |
-| `identity.manufacturer`         | Optioneel; standaard afwezig        | Niet-lege tekenreeks, 1 tot 100 tekens, zonder C0- of DEL-besturingstekens; afwezig betekent afleiden tijdens uitvoering. Waarden mogen niet uitsluitend uit witruimte bestaan.                                 |
-| `identity.model`                | Optioneel; standaard afwezig        | Niet-lege tekenreeks, 1 tot 100 tekens, zonder C0- of DEL-besturingstekens; afwezig betekent afleiden tijdens uitvoering. Waarden mogen niet uitsluitend uit witruimte bestaan.                                 |
-| `identity.model_label_strategy` | Optioneel; standaard `display-name` | `display-name` of `nspanel-product-version`.                                                                                                                                                                    |
+| Veld                            | Aanwezigheid                        | Type en validatie                                                                                    |
+| ------------------------------- | ----------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| `sensors.proximity_technology`  | Optioneel                           | Platte tekst, 1 tot 100 tekens. Geeft aan dat er een Android-nabijheidssensor is.                    |
+| `sensors.proximity_gpio`        | Optioneel                           | Geheel getal van 0 tot 4095. Vereist root.                                                           |
+| `sensors.light_technology`      | Optioneel                           | Platte tekst, 1 tot 100 tekens. Geeft aan dat er een Android-lichtsensor is.                         |
+| `sensors.vi530x`                | Optioneel, standaard `false`        | Booleaans. VI530x-afstandssensor met time-of-flight-technologie. Vereist de geauthenticeerde helper. |
+| `sensors.cht8305`               | Optioneel, standaard `false`        | Booleaans. CHT8305-compatibele sensor voor het binnenklimaat. Vereist de geauthenticeerde helper.    |
+| `sensors.room_temp_offset_c`    | Optioneel, standaard `0.0`          | Eindig getal van -30 tot en met 30 °C.                                                               |
+| `identity.manufacturer`         | Optioneel                           | Platte tekst, 1 tot 100 tekens. Wordt automatisch gedetecteerd als je het veld weglaat.              |
+| `identity.model`                | Optioneel                           | Platte tekst, 1 tot 100 tekens. Wordt automatisch gedetecteerd als je het veld weglaat.              |
+| `identity.model_label_strategy` | Optioneel, standaard `display-name` | `display-name` of `nspanel-product-version`.                                                         |
 
-Een opgeslagen schema-2-revisie kan `proximity_near_below`, `proximity_near_raw`, `proximity_far_raw` of `proximity_graded_strategy` bevatten. Deze vervallen sleutels worden voor compatibiliteit nog geaccepteerd, maar de app negeert ze bij het laden en laat ze weg bij het serialiseren van een profieldocument. Bij het exporteren van een onveranderlijke opgeslagen revisie blijven de oorspronkelijke bytes behouden. Het afzonderlijke veld `sensors.proximity_calibration` kan gemeten standaardwaarden voor de kalibratie leveren voor geschikte actieve bronnen. De runtime controleert de bron vóór hij genormaliseerde waarden rapporteert en kan de kalibratie uit de begeleide configuratie gebruiken.
+`nspanel-product-version` leest de NSPanel-variant en het firmwarelabel uit de productversie van het paneel.
+
+`sensors.proximity_calibration` kan gemeten standaardwaarden voor de kalibratie leveren voor geschikte actieve bronnen.
+
+Vier vervallen sleutels worden nog geaccepteerd, maar genegeerd: `proximity_near_below`, `proximity_near_raw`, `proximity_far_raw` en `proximity_graded_strategy`.
+
+<a id="input-cpu-and-display"></a>
 
 ### `input`, `cpu` en `display`
 
 | Veld                                | Aanwezigheid                                | Type en validatie                                                                                                                                                                                                    |
 | ----------------------------------- | ------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `input.evdev_buttons`               | Optioneel; standaard `[]`                   | Lijst met maximaal 32 evdev-koppelingsobjecten. Dubbele paren `(sw, code)` worden afgewezen, ook als hun nodes verschillen. Koppelingen met verschillende waarden voor `device_name` mogen hetzelfde paar gebruiken. |
-| `input.evdev_buttons[].node`        | Verplicht tenzij `device_name` is ingesteld | Tekenreeks passend bij `/dev/input/eventN`, waarbij `N` 1 tot 3 decimale cijfers is. Geen ander apparaatpad wordt geaccepteerd.                                                                                      |
-| `input.evdev_buttons[].device_name` | Verplicht tenzij `node` is ingesteld        | Exacte naam van het Android-invoerapparaat, maximaal 128 tekens. Toetsen komen binnen via de `AccessibilityService` van Android, zonder de helper. Niet te combineren met `node`, `grab: true` of `sw: true`.        |
-| `input.evdev_buttons[].code`        | Verplicht per item                          | Gehele Linux-invoer-/schakelcode van 1 tot 767.                                                                                                                                                                      |
-| `input.evdev_buttons[].grab`        | Verplicht per item                          | Booleaans; true vraagt exclusieve `EVIOCGRAB`.                                                                                                                                                                       |
-| `input.evdev_buttons[].event_type`  | Verplicht per item                          | Tekenreeks van maximaal 64 tekens die voldoet aan `KEYCODE_[A-Z0-9_]+`.                                                                                                                                              |
-| `input.evdev_buttons[].sw`          | Optioneel; standaard `false`                | Booleaans; false selecteert `EV_KEY`, true selecteert `EV_SW`.                                                                                                                                                       |
-| `input.evdev_buttons[].release`     | Optioneel; standaard `false`                | Booleaans; true meldt ook het loslaten van de toets, als de waarde van `event_type` gevolgd door `_RELEASED`.                                                                                                        |
-| `cpu.governors`                     | Optioneel; standaard afwezig                | Mapping waarvan alleen de sleutels `Performance`, `Efficiency` en `Auto` zijn toegestaan. Elke waarde is een governornaam van 1 tot 32 tekens die voldoet aan `[a-z][a-z0-9_-]*`.                                    |
-| `display.physical_ppi`              | Optioneel; standaard afwezig                | Geheel getal van 50 tot 1000.                                                                                                                                                                                        |
+| `input.evdev_buttons`               | Optioneel, standaard `[]`                   | Lijst met maximaal 32 evdev-koppelingsobjecten. Geen dubbele paren `(sw, code)`, ook niet bij verschillende nodes. Verschillende waarden voor `device_name` mogen hetzelfde paar gebruiken.                          |
+| `input.evdev_buttons[].node`        | Verplicht tenzij `device_name` is ingesteld | Tekenreeks die voldoet aan `/dev/input/eventN`, waarbij `N` uit 1 tot 3 cijfers bestaat.                                                                                                                             |
+| `input.evdev_buttons[].device_name` | Verplicht tenzij `node` is ingesteld        | Exacte naam van het Android-invoerapparaat, maximaal 128 tekens. Toetsaanslagen komen binnen via de `AccessibilityService` van Android, zonder de helper. Niet te combineren met `node`, `grab: true` of `sw: true`. |
+| `input.evdev_buttons[].code`        | Verplicht                                   | Linux-invoer- of schakelcode (geheel getal van 1 tot 767).                                                                                                                                                           |
+| `input.evdev_buttons[].grab`        | Verplicht                                   | Booleaans. true vraagt exclusieve toegang via `EVIOCGRAB`.                                                                                                                                                           |
+| `input.evdev_buttons[].event_type`  | Verplicht                                   | Tekenreeks van maximaal 64 tekens die voldoet aan `KEYCODE_[A-Z0-9_]+`.                                                                                                                                              |
+| `input.evdev_buttons[].sw`          | Optioneel, standaard `false`                | Booleaans. false selecteert `EV_KEY`, true selecteert `EV_SW`.                                                                                                                                                       |
+| `input.evdev_buttons[].release`     | Optioneel, standaard `false`                | Booleaans. true meldt ook het loslaten van de toets, als de waarde van `event_type` gevolgd door `_RELEASED`.                                                                                                        |
+| `cpu.governors`                     | Optioneel                                   | Mapping waarin alleen de sleutels `Performance`, `Efficiency` en `Auto` zijn toegestaan. Elke waarde is een governornaam van 1 tot 32 tekens die voldoet aan `[a-z][a-z0-9_-]*`.                                     |
+| `display.physical_ppi`              | Optioneel                                   | Geheel getal van 50 tot 1000.                                                                                                                                                                                        |
 
 ### `provisioning`
 
-| Veld                                          | Aanwezigheid                                                | Type en validatie                                                                                                                                                                                        |
-| --------------------------------------------- | ----------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `provisioning.access.shizuku`                 | Afgeschaft compatibiliteitsveld                             | Oude waarden worden geaccepteerd en genegeerd. Ze bieden geen toegangsroute tijdens uitvoering.                                                                                                          |
-| `provisioning.software`                       | Optioneel; standaard `{}`                                   | Mapping voor softwarebeleid van de kern.                                                                                                                                                                 |
-| `provisioning.software.webview.artifact`      | Optioneel; standaard afwezig                                | Een door de kern beheerd ID uit de tabel hieronder. Een profiel kan de URL, versie of ondertekenaarhash niet opgeven.                                                                                    |
-| `provisioning.software.companion.max_version` | Verplicht als `provisioning.software.companion` aanwezig is | Releaseversie met punten met dezelfde syntaxis en limiet van 64 tekens als `requires.min_core_version`.                                                                                                  |
-| `provisioning.display.density`                | Optioneel; standaard afwezig                                | Geheel getal van 80 tot 640 dpi, of de benoemde strategie `nspanel-variant`.                                                                                                                             |
-| `provisioning.display.font_scale`             | Optioneel; standaard afwezig                                | Eindig getal van 0.5 tot en met 1.5.                                                                                                                                                                     |
-| `provisioning.packages`                       | Optioneel; standaard `[]`                                   | Lijst met 0 tot 128 objecten voor de gewenste pakkettoestand.                                                                                                                                            |
-| `provisioning.packages[].package`             | Verplicht per item                                          | Unieke Android-pakketnaam die voldoet aan `[A-Za-z][A-Za-z0-9_]*(\.[A-Za-z0-9_]+)+`.                                                                                                                     |
-| `provisioning.packages[].desired_state`       | Optioneel; standaard `disabled`                             | `disabled`. Dit beschrijft de doeltoestand en is geen toestemming voor uitvoering.                                                                                                                       |
-| `provisioning.packages[].importance`          | Optioneel; standaard `optional`                             | `recommended` of `optional`. Belang bepaalt alleen de presentatie en betekent nooit standaard toepassen.                                                                                                 |
-| `provisioning.packages[].tags`                | Optioneel; standaard `[]`                                   | Lijst met maximaal acht tags. Elk bestaat uit 1 tot 24 tekens, begint met een kleine ASCII-letter en bevat daarna alleen kleine letters, cijfers of `-`.                                                 |
-| `provisioning.packages[].note`                | Optioneel; standaard lege tekenreeks                        | Tekenreeks van maximaal 500 tekens. Notities zijn aanvullende uitleg, geen procedures.                                                                                                                   |
-| `provisioning.recipes`                        | Optioneel; standaard `[]`                                   | Lijst met maximaal 32 geselecteerde recepten van de kern.                                                                                                                                                |
-| `provisioning.recipes[].id`                   | Verplicht per item                                          | Uniek geregistreerd ID. Schema 2 kent `nspanel-pro.watchdog-e2big-repair` en `tpa10.vendor-stack-minimize`. Receptvermeldingen kunnen geen argumenten, opdrachten, URL’s of workflowdefinities bevatten. |
+| Veld                                          | Aanwezigheid                                                | Type en validatie                                                                                                                                                     |
+| --------------------------------------------- | ----------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `provisioning.access.shizuku`                 | Vervallen                                                   | Wordt geaccepteerd en genegeerd.                                                                                                                                      |
+| `provisioning.software`                       | Optioneel, standaard `{}`                                   | Mapping.                                                                                                                                                              |
+| `provisioning.software.webview.artifact`      | Verplicht als `provisioning.software.webview` aanwezig is   | Een ID uit de onderstaande tabel.                                                                                                                                     |
+| `provisioning.software.companion.max_version` | Verplicht als `provisioning.software.companion` aanwezig is | Dezelfde syntaxis en lengte als `requires.min_core_version`.                                                                                                          |
+| `provisioning.display.density`                | Optioneel                                                   | Geheel getal van 80 tot 640 dpi, of `nspanel-variant`.                                                                                                                |
+| `provisioning.display.font_scale`             | Optioneel                                                   | Eindig getal van 0.5 tot en met 1.5.                                                                                                                                  |
+| `provisioning.packages`                       | Optioneel, standaard `[]`                                   | Lijst met maximaal 128 pakketobjecten.                                                                                                                                |
+| `provisioning.packages[].package`             | Verplicht                                                   | Unieke Android-pakketnaam die voldoet aan `[A-Za-z][A-Za-z0-9_]*(\.[A-Za-z0-9_]+)+`.                                                                                  |
+| `provisioning.packages[].desired_state`       | Optioneel, standaard `disabled`                             | `disabled`. Dit beschrijft de doeltoestand en geeft geen toestemming om die toe te passen.                                                                            |
+| `provisioning.packages[].importance`          | Optioneel, standaard `optional`                             | `recommended` of `optional`. Heeft alleen invloed op de weergave. De wijziging wordt nooit standaard toegepast.                                                       |
+| `provisioning.packages[].tags`                | Optioneel, standaard `[]`                                   | Lijst met maximaal acht tags. Elke tag bestaat uit 1 tot 24 kleine ASCII-letters, cijfers of `-` en begint met een letter.                                            |
+| `provisioning.packages[].note`                | Optioneel, standaard lege tekenreeks                        | Tekenreeks van maximaal 500 tekens.                                                                                                                                   |
+| `provisioning.recipes`                        | Optioneel, standaard `[]`                                   | Lijst met maximaal 32 recepten.                                                                                                                                       |
+| `provisioning.recipes[].id`                   | Verplicht                                                   | Uniek geregistreerd ID. Schema 2 kent `nspanel-pro.watchdog-e2big-repair` en `tpa10.vendor-stack-minimize`. Geen argumenten, opdrachten, URL’s of workflowdefinities. |
 
-De onderstaande WebView-ID’s verwijzen naar builds en compatibiliteitsgegevens die de kern beheert:
+`nspanel-variant` kiest op basis van de productversie van het paneel de gedocumenteerde dichtheid voor 86P of 120P.
 
-| Artefact-ID           | Build van de kern                                                                                       |
-| --------------------- | ------------------------------------------------------------------------------------------------------- |
-| `lineageos-138-arm`   | LineageOS System WebView `138.0.7204.63`; ARM ABIs `armeabi-v7a` en `arm64-v8a`; Android 8–9.           |
-| `lineageos-150-arm`   | LineageOS System WebView `150.0.7871.63`; ARM ABI `armeabi-v7a`; Android 10 of nieuwer.                 |
-| `lineageos-150-arm64` | LineageOS System WebView `150.0.7871.63`; ARM ABIs `armeabi-v7a` en `arm64-v8a`; Android 10 of nieuwer. |
-| `lineageos-156-arm`   | LineageOS System WebView `156.0.8078.47`; ARM-ABI `armeabi-v7a`; Android 10 of nieuwer.                 |
+`provisioning.software.webview.artifact` accepteert de volgende ID’s:
 
-Het WebView-artefactveld selecteert een build waarvan download, controlesom, pakket, versie en ondertekenaar in de kern zijn ingebouwd. Een vanuit Home Assistant gestarte update van de paneel-app kan ook een compatibele WebView installeren. Blijft die update onvoltooid, gebruik dan de bijbehorende update-Repair om opnieuw te proberen. Importeren of activeren van een profiel start geen update. Zie [De WebView bijwerken](/nl/hardware/guides/update-the-webview/).
+| Artefact-ID           | Build                                                                                                    |
+| --------------------- | -------------------------------------------------------------------------------------------------------- |
+| `lineageos-138-arm`   | LineageOS System WebView `138.0.7204.63`, ARM-ABI’s `armeabi-v7a` en `arm64-v8a`, Android 8–9.           |
+| `lineageos-150-arm`   | LineageOS System WebView `150.0.7871.63`, ARM-ABI `armeabi-v7a`, Android 10 of nieuwer.                  |
+| `lineageos-150-arm64` | LineageOS System WebView `150.0.7871.63`, ARM-ABI’s `armeabi-v7a` en `arm64-v8a`, Android 10 of nieuwer. |
+| `lineageos-156-arm`   | LineageOS System WebView `156.0.8078.47`, ARM-ABI `armeabi-v7a`, Android 10 of nieuwer.                  |
+
+Het importeren of activeren van een profiel start geen update. Zie [De WebView bijwerken](/nl/hardware/guides/update-the-webview/).
+
+<a id="conditional-driver-requirements"></a>
 
 ### Voorwaardelijke driververeisten
 
-Elke driver die door ingevulde velden wordt geselecteerd moet in `requires.drivers` staan. De aangeboden drivercatalogus vermeldt voor elke driver de vereiste bevoegdheden; verschillende Android- en fabrikantserviceroutes werken zonder root.
+De drivers zijn ingebouwd in de paneel-app. Vermeld elke driver die je velden selecteren in `requires.drivers`. Verschillende drivers werken zonder root.
 
-| Profielvoorwaarde                                                         | Vereiste driver             |
-| ------------------------------------------------------------------------- | --------------------------- |
-| `platform.su_form: android` en `platform.app_can_su: true`                | `access.android-su`         |
-| `platform.su_form: toolbox` en `platform.app_can_su: true`                | `access.toolbox-su`         |
-| `hardware.led.mechanism: autodetect`                                      | `led.autodetect`            |
-| `hardware.led.mechanism: rk3576-ioctl`                                    | `led.rk3576-ioctl`          |
-| `hardware.led.mechanism: rk3576-ioctl-daemon`                             | `led.rk3576-ioctl-daemon`   |
-| `hardware.led.mechanism: sysfs-daemon`                                    | `led.sysfs-daemon`          |
-| `hardware.screen_off: brightness-zero`                                    | `screen.brightness-zero`    |
-| `hardware.screen_off: su-blpower`                                         | `screen.su-blpower`         |
-| `hardware.screen_off: daemon-blpower`                                     | `screen.daemon-blpower`     |
-| `hardware.screen_off: keyevent`                                           | `screen.keyevent`           |
-| `hardware.screen_off: screen-timeout`                                     | `screen.screen-timeout`     |
-| `hardware.screen_off: device-admin`                                       | `screen.device-admin`       |
-| `hardware.screen_off: vendor-rpc`                                         | `screen.vendor-rpc`         |
-| `hardware.screen_off: accessibility-lock` (1.1)                           | `screen.accessibility-lock` |
-| `hardware.zigbee_gateway_dir` is aanwezig                                 | `radio.siliconlabs-host`    |
-| `hardware.relay_base` is aanwezig, of `relay_base_fallbacks` is niet leeg | `relay.sysfs`               |
-| `hardware.button_led_gpio_base` is aanwezig                               | `relay.gpio-button-led`     |
-| `hardware.has_button_backlight: true`                                     | `input.button-backlight`    |
-| `sensors.proximity_technology` of `sensors.light_technology` is aanwezig  | `sensor.android`            |
-| `sensors.proximity_gpio` is aanwezig                                      | `sensor.gpio-proximity`     |
-| `sensors.cht8305: true`                                                   | `sensor.cht8305-daemon`     |
-| `sensors.vi530x: true`                                                    | `sensor.vi530x-daemon`      |
-| `input.evdev_buttons[].node` is aanwezig                                  | `input.evdev`               |
-| `input.evdev_buttons[].device_name` is aanwezig                           | `input.android-keys`        |
-| `provisioning.software.webview` is aanwezig                               | `update.webview`            |
+| Profielvoorwaarde                                                        | Vereiste driver             |
+| ------------------------------------------------------------------------ | --------------------------- |
+| `platform.su_form: android` en `platform.app_can_su: true`               | `access.android-su`         |
+| `platform.su_form: toolbox` en `platform.app_can_su: true`               | `access.toolbox-su`         |
+| `hardware.led.mechanism: autodetect`                                     | `led.autodetect`            |
+| `hardware.led.mechanism: rk3576-ioctl`                                   | `led.rk3576-ioctl`          |
+| `hardware.led.mechanism: rk3576-ioctl-daemon`                            | `led.rk3576-ioctl-daemon`   |
+| `hardware.led.mechanism: sysfs-daemon`                                   | `led.sysfs-daemon`          |
+| `hardware.screen_off: brightness-zero`                                   | `screen.brightness-zero`    |
+| `hardware.screen_off: su-blpower`                                        | `screen.su-blpower`         |
+| `hardware.screen_off: daemon-blpower`                                    | `screen.daemon-blpower`     |
+| `hardware.screen_off: keyevent`                                          | `screen.keyevent`           |
+| `hardware.screen_off: screen-timeout`                                    | `screen.screen-timeout`     |
+| `hardware.screen_off: device-admin`                                      | `screen.device-admin`       |
+| `hardware.screen_off: vendor-rpc`                                        | `screen.vendor-rpc`         |
+| `hardware.screen_off: accessibility-lock` (1.0.9 en hoger)               | `screen.accessibility-lock` |
+| `hardware.zigbee_gateway_dir` is aanwezig                                | `radio.siliconlabs-host`    |
+| `hardware.relay_base` is aanwezig of `relay_base_fallbacks` is niet leeg | `relay.sysfs`               |
+| `hardware.button_led_gpio_base` is aanwezig                              | `relay.gpio-button-led`     |
+| `hardware.has_button_backlight: true`                                    | `input.button-backlight`    |
+| `sensors.proximity_technology` of `sensors.light_technology` is aanwezig | `sensor.android`            |
+| `sensors.proximity_gpio` is aanwezig                                     | `sensor.gpio-proximity`     |
+| `sensors.cht8305: true`                                                  | `sensor.cht8305-daemon`     |
+| `sensors.vi530x: true`                                                   | `sensor.vi530x-daemon`      |
+| `input.evdev_buttons[].node` is aanwezig                                 | `input.evdev`               |
+| `input.evdev_buttons[].device_name` is aanwezig                          | `input.android-keys`        |
+| `provisioning.software.webview` is aanwezig                              | `update.webview`            |
 
-### Syntaxis- en opslagquota
+<a id="capabilities-and-compiled-drivers"></a>
 
-| Reikwijdte                                   | Limiet                                                 |
-| -------------------------------------------- | ------------------------------------------------------ |
-| Eén ruwe YAML-revisie                        | 128 KiB aan UTF-8-bytes.                               |
-| Aantal YAML-documenten                       | Exact één; lege invoer is ongeldig.                    |
-| YAML-aliassen                                | Nul.                                                   |
-| Nesting                                      | Maximaal 20 collectieniveaus.                          |
-| Parserwerk                                   | Maximaal 20.000 parsergebeurtenissen.                  |
-| Elke afzonderlijke map of lijst              | Maximaal 512 vermeldingen vóór strengere veldlimieten. |
-| Elke afzonderlijke tekenreeks                | Maximaal 16.384 tekens vóór strengere veldlimieten.    |
-| Geïmporteerde catalogus op het paneel        | Maximaal 128 toegelaten revisies.                      |
-| Eén geïmporteerd profiel-ID op het paneel    | Maximaal 16 toegelaten revisies.                       |
-| Opslag voor geïmporteerde YAML op het paneel | Maximaal 4 MiB totaal.                                 |
+## Functies en gecompileerde drivers
 
-## Vereisten
-
-Een profiel declareert het minimale kerngedrag en de ingebouwde drivers die het nodig heeft. Validatie weigert het profiel wanneer een vereiste niet beschikbaar is. Een niet-beschikbare vereiste verschilt van een mislukte controle op het paneel: het eerste betekent dat deze ha-paneld-build het gevraagde mechanisme niet kent; het tweede dat het mechanisme in de kern bestaat maar op dit paneel niet bereikbaar was.
-
-Maak vereisten niet preventief ruimer. Een ongebruikte driver met verhoogde rechten vereisen maakt het profiel moeilijker uitvoerbaar en controleerbaar zonder functies toe te voegen.
-
-## Koppelingsregels
-
-Koppelingsregels werken alleen op de onveranderlijke gegevens `match.any[].all[].field` die ha-paneld aanbiedt. Een lijst `match.any` is OF; predicaten in de lijst `all` van één groep zijn EN. Predicaten ondersteunen `equals`, `not_equals` (1.1), `starts_with` en `contains` met verwachte waarden in kleine letters, nooit reguliere expressies.
-
-Elke groep heeft een takprioriteit `priority` van 0 tot 1000. Het overeenkomende gebundelde profiel met de hoogste prioriteit van een overeenkomende groep wint; `match.priority` op profielniveau breekt een resterende gelijke stand, en bij een volledig gelijke stand wordt veilig teruggevallen op Generic. Gebruik hogere groepsprioriteiten voor exacte productidentiteiten en lagere voor brede compatibiliteitsterugvallen. Een regel die alleen overeenkomt met `px30`, `rk3326`, `rk3566`, `rk3576` of een vergelijkbaar hergebruikte referentienaam is onvoldoende bewijs voor hardwaregebonden bediening.
-
-Koppeling kiest een kandidaatprofiel; ze bewijst geen functie. Drivers controleren nog steeds de werkelijke beschikbaarheid en bij tegenspraak tussen bewijs en declaratie geldt het voorzichtige resultaat.
-
-## Benoemde modelstrategieën
-
-Het schema heeft geen algemene expressietaal of willekeurig voorwaardelijk patchgedeelte. De benoemde strategieën zijn bewust klein en worden door de kern beheerd:
-
-- `identity.model_label_strategy: nspanel-product-version` decodeert de NSPanel-variant en het firmwarelabel;
-- `provisioning.display.density: nspanel-variant` selecteert de gedocumenteerde dichtheid voor 86P/120P;
-- de standaard `display-name` en vaste gehele waarden vermijden die omzettingen.
-
-`hardware.relay_base_fallbacks` is gewone begrensde data voor bekende ondersteunde hernoemingen van relaisklassen, geen expressie of willekeurige zoekactie naar paden.
-
-Strategieën zijn ingebouwde, begrensde omzettingen die in het schema worden benoemd, geen scripts uit het profiel. Ze kunnen geen I/O of drivers aanroepen. Het aangeboden schema beschrijft de ondersteunde strategieën en hun invoer.
-
-Maak afzonderlijke profielen wanneer geen benoemde strategie het verschil dekt, of wanneer producten andere ingebouwde drivers, bevoegdheidsniveaus, herstelverwachtingen of onafhankelijk onderhouden bewijs nodig hebben.
-
-## Functies en ingebouwde drivers
-
-Een functiedeclaratie bevat hardwarefeiten en waar nodig een driver-ID met getypeerde parameters. Driver-ID's benoemen implementaties die in ha-paneld zijn ingebouwd. De driver valideert paden, bereiken, gebeurteniscodes, pakketnamen en andere beveiligingsgevoelige invoer. Paden met verhoogde rechten worden gekozen uit toestemmingslijsten in de kern. De behouden metadata `provisioning.software.webview.artifact` benoemen een URL, versie, artefactcontrolesom en ondertekenaarhash die in de kern zijn ingebouwd en daarmee gecontroleerd; een profiel kan die vertrouwensbasis niet herdefiniëren. Een door de eigenaar gestarte update controleert de geïnstalleerde provider en diens compatibiliteit voordat het artefact wordt gebruikt; het profiel kan geen andere download of vertrouwensbasis leveren.
-
-Profielen kunnen niet het volgende leveren:
+Een profiel kan het volgende niet leveren:
 
 - shellopdrachten of argumentarrays;
 - opdrachtnamen voor hulpdaemons;
 - willekeurige lees- of schrijfbewerkingen op het bestandssysteem;
 - native bibliotheken, ioctl-nummers of bytepayloads;
-- APK-URL's, ondertekenaarhashes of nieuwe update-artefacten;
-- uitvoerbare expressies met toegang tot netwerk, bestandssysteem, processen, reflectie of klok;
+- APK-URL’s, ondertekenaarhashes of nieuwe update-artefacten;
+- uitvoerbare expressies met toegang tot het netwerk, het bestandssysteem, processen, reflectie of de klok;
 - aanmeldgegevens, Home Assistant-tokens of MQTT-configuratie.
 
-Een gedeclareerde functie is een kandidaat totdat de driver die bevestigt. De interface en diagnostiek zouden onderscheid moeten maken tussen **gedeclareerd**, **beschikbaar**, **niet beschikbaar** en **bevoegdheid ontbreekt**, in plaats van de YAML als bewijs te behandelen.
+Een functie declareren bewijst niet dat die werkt.
+
+<a id="match-rules"></a>
+
+## Koppelingsregels
+
+Het paneel kiest de eerste toepasselijke optie uit deze lijst:
+
+1. een geldig profiel dat je hebt gekozen en op een exacte revisie hebt vastgezet;
+2. een gebundeld profiel (ingebouwd in de app) dat exact overeenkomt met het product;
+3. een gebundeld terugvalprofiel voor compatibiliteit;
+4. Generic.
+
+Bij meerdere passende gebundelde profielen wint het profiel waarvan de overeenkomende groep de hoogste prioriteit heeft. Bij gelijke groepsprioriteit geeft `match.priority` de doorslag. Is ook die gelijk, dan kiest het paneel Generic.
+
+Het paneel kiest nooit automatisch een geïmporteerd profiel, ongeacht de prioriteit. Je moet het zelf kiezen en de regels moeten overeenkomen met het paneel.
+
+Sla in paneel-app 1.0 het profiel op en selecteer daarna **Activeren** op de pagina **Profiel**. Er moet iemand bij het paneel zijn. Zie [Paneel-app 1.0](/nl/reference/profiles/#panel-app-10).
+
+Open in Panel Assistant 1.1 **Alle panelen** → **Profielen** om een profiel voor één paneel of een paneeltype te kiezen. Als je daar een wijziging in een gedeeld profiel opslaat, worden de panelen die het gebruiken automatisch bijgewerkt.
+
+<a id="compatibility-behaviour"></a>
 
 ## Compatibiliteitsgedrag
 
-ha-paneld behandelt compatibiliteitsfouten als problemen van inactieve profielen, niet als fouten bij het opstarten van het paneel:
+Een incompatibel profiel verhindert niet dat de paneel-app opstart.
 
-- Schema `2` is de enige geaccepteerde documenttaal. Opgeslagen schema-1-revisies blijven zichtbaar, exporteerbaar en verwijderbaar maar kunnen niet worden geactiveerd; een geselecteerde incompatibele revisie valt terug op een compatibele laatst werkende schema-2-revisie, een overeenkomend gebundeld profiel of het gebundelde `generic.yaml`.
+- Je kunt schema-1-revisies bekijken in een lijst, exporteren en verwijderen, maar niet activeren.
 - Een onbekende vereiste driver of omzetting verhindert activering.
-- Geïnstalleerde lokale revisies worden na een appupdate opnieuw gevalideerd.
-- De oorspronkelijke YAML en diens inhoudshash blijven na validatie en normalisatie herkenbaar.
-- Bij een activeringsfout wordt teruggekeerd naar de laatst werkende revisie.
-- Als geen paneelgebonden profiel kan draaien, start ha-paneld met het voorzichtige gedrag van het gebundelde `generic.yaml`. Ontbreekt die gebundelde terugval of is die beschadigd, dan houdt een noodcontract zonder functies de lokale beheerinterface beschikbaar zonder paneelhardware te veronderstellen.
+- Na een appupdate controleert het paneel de lokale revisies opnieuw.
+- Als de geselecteerde revisie incompatibel is, valt het paneel terug op de laatst bekende werkende revisie, een overeenkomend gebundeld profiel of Generic.
+- Als de activering mislukt, keert het paneel terug naar de laatst bekende werkende revisie.
+- Als geen paneelspecifiek profiel kan draaien, gebruikt het paneel het gebundelde `generic.yaml`.
+- Als dat bestand ontbreekt of beschadigd is, blijven de lokale beheerpagina’s beschikbaar zonder hardwarefuncties.
 
-Inhoudshashes en afzonderlijk gepubliceerde handtekeningen beantwoorden verschillende vragen. Bij lokale activering op het paneel identificeert de revisiehash de exacte YAML die is opgeslagen en geselecteerd. Een externe handtekening kan helpen de uitgever te identificeren. De profiellader ontleent er geen bevoegdheden aan. Geen van beide verleent roottoegang of toestemming om validatie en bevestiging over te slaan.
-
-## Koppelingsvolgorde
-
-Het resolutiebeleid beschermt bekende producten tegen impliciete activering van communitybestanden:
-
-1. een expliciete, geldige beheerderskeuze vastgezet op een exacte gebundelde of lokale revisie;
-2. automatische exacte koppeling met gebundelde profielen;
-3. automatische gebundelde compatibiliteitsterugvallen;
-4. Generic.
-
-Lokale/communitykoppelingsregels worden alleen beoordeeld voor voorvertoning en vergelijking. Ze doen nooit mee aan automatische selectie, dus importeren of opslaan van een bestand kan gebundelde detectie niet overschrijven. Activeren vereist altijd een expliciete vastgezette keuze.
+<a id="compatibility-checklist-for-authors"></a>
 
 ## Compatibiliteitschecklist voor auteurs
 
-Controleer voordat je een nieuwe revisie deelt:
+Controleer voordat je een nieuwe revisie deelt of:
 
-- schema `2` en elk veld valideren op de oudste kernversie die het bestand claimt;
-- elke vereiste driver is in die versie aanwezig;
-- exacte fingerprint-testgegevens dekken elk geclaimd model en elke firmwarefamilie;
-- bijna-overeenkomende testgegevens komen niet overeen met een ander product met dezelfde SoC;
-- elke grens van een benoemde strategie is waar van toepassing direct onder, op en boven de overgang getest;
-- elke exacte koppelingsgroep heeft een hogere takprioriteit dan zijn brede terugval, met testgegevens voor botsingen tussen profielen;
-- het profiel werkt met niet-beschikbare optionele hardware en ontbrekende bevoegdheden zonder opstarten te blokkeren;
-- de vorige actieve revisie blijft bruikbaar als terugvaldoel.
+- alle velden en vereiste drivers werken in de oudste versie van de paneel-app die het bestand als ondersteund vermeldt;
+- er voor elk vermeld model en elke vermelde firmwarefamilie een test op exacte overeenkomst is;
+- het bestand niet overeenkomt met een ander product met dezelfde SoC;
+- elke benoemde strategie, zoals `nspanel-variant`, net onder, op en net boven de overgang is getest;
+- elke groep voor exacte overeenkomsten een hogere prioriteit heeft dan de bijbehorende algemene terugvaloptie en er is getest op conflicten met andere profielen;
+- ontbrekende optionele hardware of toegang het opstarten niet blokkeert;
+- je nog steeds kunt terugkeren naar de vorige revisie.

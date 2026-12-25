@@ -1,51 +1,71 @@
 ---
 title: Sunworld YC-SM55P
-description: Notatki z ustaleń dotyczących profilu społecznościowego dla 5,5-calowego panelu Sunworld YC-SM55P jednego ze współtwórców z płytą Portworld P76S01.
-sourceCommit: 9ed23605515042202889b6c00a0373444df17a42
+description: Jak wybrać profil dla 5,5-calowego panelu Sunworld YC-SM55P z płytą Portworld P76S01 i czego jeszcze nie potwierdzono.
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-:::caution
-To profil społecznościowy dostępny wyłącznie przez import, oparty na raporcie diagnostycznym jednego ze współtwórców i obrazie oprogramowania układowego dostawcy przekazanym przez GitHub [#129](https://github.com/panel-assistant/android/issues/129). Projekt nie dołącza go do dystrybucji, nie wybiera go automatycznie ani go nie weryfikuje.
-:::
+Na panelu otwórz **Ustawienia → Informacje o tablecie** i odczytaj **Numer kompilacji**. Jeśli zaczyna się od `P76S01-`, aplikacja panelu w wersji 1.0.10 lub nowszej rozpoznaje panel bez potrzeby importowania profilu. Dołączony profil `sunworld-p76s01` obsługuje YC-SM55P i 8-calowy YC-SM08P.
 
-Zgłoszony panel jest sprzedawany jako 5,5-calowy Sunworld YC-SM55P i korzysta z płyty Portworld YC-P76S01. Działa na nim Android 14 na układzie Rockchip RK3576S, a jego właściciel uzyskał uprawnienia root za pomocą Magisk. Przekazany obraz oprogramowania dostawcy potwierdza zastosowaną płytę oraz sprzęt wyświetlacza, obsługi dotyku i przycisków bez polegania wyłącznie na uruchomionym systemie Android. Ta sama rodzina płyt P76S01 jest używana w 8-calowym **YC-SM08P** (`P76S01-…-SM08P-…`, sprzedawanym także jako Wiren Board „Wall panel 8 inches Portworld”, ALLNET „Touch Display Tablet 8 Zoll” i herry-24 „Android Panel 8 Zoll POR-Serie”). Ma on tę samą identyfikację kompilacji `rk3576s_u`, wyłącznie 64-bitową przestrzeń użytkownika `arm64-v8a`, dopuszcza tylko WebView `com.google.android.webview` i ma wejście wykrywania ruchu `/sys/ex_ctl/human` aktywne w stanie niskim.
+Poniższy profil społecznościowy wymaga ręcznego importu. Zespół projektu go nie zweryfikował. Profil powstał na podstawie raportu jednego właściciela i obrazu oprogramowania układowego dostawcy ze zgłoszenia [#129](https://github.com/panel-assistant/android/issues/129) na GitHubie.
 
-|                                       |                                                                                                                                                                                                  |
-| ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Sygnatura profilu                     | model `rk3576s_u`, urządzenie `rk3576s_u` i wersja produktu `1.0.0` (w Panel Assistant 1.1 dołączony profil `sunworld-p76s01` dopasowuje `P76S01-*`)                                             |
-| Warianty                              | 5,5-calowy `YC-SM55P` (`P76S01-…-55P-…`) i 8-calowy `YC-SM08P` (`P76S01-…-SM08P-…`)                                                                                                              |
-| SoC                                   | Rockchip RK3576S, cztery rdzenie Cortex-A72 oraz cztery rdzenie Cortex-A53                                                                                                                       |
-| Android                               | Android 14 (API 34), userdebug                                                                                                                                                                   |
-| Zgłoszone oprogramowanie układowe     | `P76S01-A14-SM55P-JD9365-720x1280-20260612-V0.01`                                                                                                                                                |
-| Zbadany obraz oprogramowania dostawcy | `P76S01-A14-55P-MIPI-720x1280-20260722-V0.02`                                                                                                                                                    |
-| Wyświetlacz                           | 720×1280, 5,5 cala; logiczna gęstość 240 dpi na zgłoszonym panelu                                                                                                                                |
-| RAM / pamięć masowa                   | 3,8 GB / 62,5 GB na zgłoszonym panelu                                                                                                                                                            |
-| Root                                  | Magisk zainstalowany przez właściciela; według raportu dostępne dla aplikacji `su` w stylu systemu Android i pomocnik uprawnień root ha-paneld były aktywne                                      |
-| Dotyk / przyciski                     | Pojemnościowa obsługa dotyku CHSC i standardowe przyciski głośności systemu Android                                                                                                              |
-| Wejście wykrywania ruchu              | `/sys/ex_ctl/human` (aktywne w stanie niskim: `"0"` = wykryto ruch, `"1"` = brak ruchu. Surowe odczyty kończą się na `\n\0`, w tym bajtem NUL, który należy usunąć wraz z białymi znakami ASCII) |
-| LED                                   | Brak diody RGB LED panelu. Dioda LED aktywności eMMC obsługiwana przez oprogramowanie układowe nie jest oświetleniem panelu przeznaczonym dla użytkownika i pozostaje bez zmian                  |
-| Wyłączanie ekranu                     | `brightness-zero`; potwierdzono podświetlenie sterowane PWM, ale nie przetestowano sposobu rzeczywistego wyłączania zasilania panelu                                                             |
+<a id="try-the-community-profile"></a>
 
-## Dlaczego jest dostępny wyłącznie przez import
+## Wypróbuj profil społecznościowy
 
-Oprogramowanie układowe identyfikuje się jako `rk3576s_u` z wersją produktu `1.0.0`. Są to ogólne wartości kompilacji Rockchip, a nie unikatowa sygnatura produktu detalicznego, więc dołączenie tego profilu do dystrybucji groziłoby jego wybraniem na innym panelu P76S01. Ręczny import pozostawia ten wybór właścicielowi, który może potwierdzić, jaki produkt ma przed sobą. W Panel Assistant 1.1 dołączony profil `sunworld-p76s01` dopasowuje zarówno `YC-SM55P`, jak i `YC-SM08P` do prefiksu nazwy kompilacji `P76S01-` właściwego dla płyty.
+Najpierw wypróbuj dołączony profil. Przed importem upewnij się, że masz 5,5-calowy panel YC-SM55P. Profil społecznościowy może też pasować do innego panelu P76S01.
 
-Profil celowo nie deklaruje fizycznej gęstości pikseli wyświetlacza. Oferta detaliczna podaje przekątną 5,5 cala, ale wymiary panelu zapisane w oprogramowaniu układowym wydają się ogólnymi danymi płyty, a nie wiarygodnym pomiarem gotowego produktu.
+1. Pobierz plik dla swojej wersji:
+   - Aplikacja panelu 1.1: [`community-sunworld-yc-sm55p-p76s01.yaml`](https://github.com/panel-assistant/android/blob/main/docs/profiles/unofficial/community-sunworld-yc-sm55p-p76s01.yaml).
+   - Aplikacja panelu 1.0: [rewizja `0.1.0`](https://github.com/panel-assistant/android/blob/v1.0.11/docs/profiles/unofficial/community-sunworld-yc-sm55p-p76s01.yaml).
+2. Gdy przy panelu jest ktoś, kto go widzi i może go dotknąć, wykonaj [kroki bezpiecznego testowania profilu społecznościowego](/pl/reference/profiles/community/#trying-a-community-profile-safely).
+3. Gdy aplikacja panelu znów się pojawi, sprawdź, czy korzysta z profilu `Unofficial Sunworld YC-SM55P (P76S01)` w testowanej rewizji.
+4. Sprawdź jasność, wyłączanie ekranu i wybudzanie dotykiem zarówno z interfejsu panelu, jak i z Home Assistant.
+5. Sprawdź przyciski głośności, dźwięk i mikrofon, jeśli panel go ma.
+6. Zanim zostawisz panel bez nadzoru, przetestuj powrót do poprzedniego profilu.
+   - Aplikacja panelu 1.0: użyj opcji **Przywróć poprzedni profil** na karcie **Profil**, jeśli jest dostępna.
+   - Panel Assistant 1.1 z aplikacją panelu 1.1: znajdź panel w sekcji **Twoje panele**. Wybierz **Automatyczny** lub poprzednio używany profil.
 
-## Sprzęt wymagający jeszcze potwierdzenia
+<a id="motion-sensor"></a>
 
-Obraz oprogramowania dostawcy zawiera wpisy drzewa urządzeń dla czujnika temperatury i wilgotności AHT20, czujnika światła i zbliżenia EM3071x oraz kamery GC2145. Odpowiadające im wpisy pojawiają się również na działających magistralach I2C, ale węzeł drzewa urządzeń nie dowodzi, że dany komponent jest zamontowany, udostępniony systemowi Android lub możliwy do wykorzystania przez ha-paneld. Zgłaszający twierdzi, że gotowy produkt nie ma kamery ani czujnika zbliżenia, dlatego ten szkic nie deklaruje żadnego z tych opcjonalnych urządzeń.
+## Czujnik ruchu
 
-Firmware zawiera też narzędzie Portworld `com.portworld.humansensor` (`BodyInductionService`), które odczytuje `/sys/ex_ctl/human` co 2 sekundy i usypia ekran 30 sekund po ustaniu ruchu, jeśli `persist.sys.humansensor.switch=true`. Test na działającym sprzęcie `YC-SM08P` potwierdza, że `/sys/ex_ctl/human`, aktywne w stanie niskim, zwraca `"0\n\0"` (wykryto ruch) lub `"1\n\0"` (brak ruchu), z końcowym bajtem NUL (`0x00`). W Panel Assistant 1.1 aplikacja panelu usuwa ten bajt wraz z białymi znakami ASCII. Pozostaw `persist.sys.humansensor.switch=false` albo wyłącz `com.portworld.humansensor`, gdy za wybudzanie i usypianie ekranu odpowiada Panel Assistant.
+W Panel Assistant 1.1 dołączony profil odczytuje sygnał z czujnika ruchu. Profil społecznościowy go nie odczytuje. Odczyty na żywo pochodzą z panelu YC-SM08P.
 
-## Pierwsza aktywacja
+Aby wybrać, kiedy ekran ma się usypiać, zobacz [Usypianie ekranu](/pl/manage/adaptive-proximity/#screen-sleep).
 
-Postępuj zgodnie z [procedurą katalogu społecznościowego](/pl/reference/profiles/community/) dla zainstalowanej wersji, aby sprawdzić i wypróbować [`community-sunworld-yc-sm55p-p76s01.yaml`](https://github.com/panel-assistant/android/blob/main/docs/profiles/unofficial/community-sunworld-yc-sm55p-p76s01.yaml). Przy panelu musi być ktoś, kto może go widzieć i dotykać. Po powrocie aplikacji panelu:
+Aplikacja `com.portworld.humansensor` firmy Portworld również może sterować ekranem. Przy ustawieniu `persist.sys.humansensor.switch=true` usypia ekran 30 sekund po ustaniu ruchu. Gdy ekranem steruje Panel Assistant, pozostaw tę właściwość ustawioną na `false` albo wyłącz aplikację firmy Portworld.
 
-1. Potwierdź, że uruchomiony profil to `Unofficial Sunworld YC-SM55P (P76S01)` w wypróbowanej rewizji. Sprawdź, czy aplikacja nie przywróciła poprzedniego profilu.
-2. Sprawdź jasność, wyłączanie ekranu i wybudzanie dotykiem zarówno z interfejsu panelu, jak i z Home Assistant.
-3. Sprawdź przyciski głośności, odtwarzanie dźwięku i mikrofon, jeśli egzemplarz detaliczny jest w niego wyposażony.
-4. Zapisz, czy dane o oświetleniu otoczenia, zbliżeniu, temperaturze, wilgotności lub dane z kamery są fizycznie dostępne. Wpis urządzenia na magistrali I2C nie dowodzi, że jest ono zamontowane.
-5. Gdy ktoś nadal jest przy panelu, sprawdź i przetestuj odzyskiwanie, zanim zaczniesz polegać na profilu bez nadzoru. W wydanej aplikacji panelu 1.0 użyj **<span lang="en">Rollback</span>** na karcie **<span lang="en">Profile</span>**, gdy ta opcja jest dostępna. W Panel Assistant 1.1 z aplikacją panelu 1.1 wybierz panel testowy w **<span lang="en">Panel tools</span>** i sprawdź **<span lang="en">Recovery</span>**. Centralne przypisanie lub zasada profilu domyślnego może nadpisać odzyskiwanie lub je uniemożliwić.
+<a id="hardware-not-confirmed"></a>
 
-Dodaj kompilację firmware do `tested_firmware` dopiero po przetestowaniu dokładnej rewizji na tej kompilacji i zapisaniu wyniku. Deklaruj opcjonalne urządzenie tylko wtedy, gdy test na żywo potwierdzi, że jest zamontowane i użyteczne.
+## Niepotwierdzone wyposażenie
+
+Według właściciela panel nie ma kamery ani czujnika zbliżenia. Oprogramowanie układowe dostawcy wymienia następujące elementy, których obecności nie potwierdzono i których nie uwzględnia profil społecznościowy:
+
+- Czujnik temperatury i wilgotności AHT20
+- Czujnik światła i zbliżenia EM3071x
+- Kamera GC2145
+
+<a id="panel-facts"></a>
+
+## Dane panelu
+
+|                                                |                                                                                                                                                               |
+| ---------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Kryteria dopasowania profilu społecznościowego | Model `rk3576s_u`, urządzenie `rk3576s_u` i wersja produktu `1.0.0`                                                                                           |
+| Płyta                                          | Portworld YC-P76S01                                                                                                                                           |
+| Warianty                                       | 5,5-calowy `YC-SM55P` (`P76S01-…-55P-…`) i 8-calowy `YC-SM08P` (`P76S01-…-SM08P-…`)                                                                           |
+| YC-SM08P sprzedawany także jako                | Wiren Board „Wall panel 8 inches Portworld”, ALLNET „Touch Display Tablet 8 Zoll” i herry-24 „Android Panel 8 Zoll POR-Serie”                                 |
+| SoC                                            | Rockchip RK3576S, cztery rdzenie Cortex-A72 oraz cztery rdzenie Cortex-A53                                                                                    |
+| Android                                        | Android 14 (API 34), userdebug, wyłącznie `arm64-v8a`                                                                                                         |
+| WebView                                        | Wyłącznie `com.google.android.webview`                                                                                                                        |
+| Zgłoszone oprogramowanie układowe              | `P76S01-A14-SM55P-JD9365-720x1280-20260612-V0.01`                                                                                                             |
+| Zbadany obraz oprogramowania dostawcy          | `P76S01-A14-55P-MIPI-720x1280-20260722-V0.02`                                                                                                                 |
+| Wyświetlacz                                    | 720×1280, 5,5 cala; logiczna gęstość 240 dpi na zgłoszonym panelu                                                                                             |
+| RAM / pamięć masowa                            | 3,8 GB / 62,5 GB na zgłoszonym panelu                                                                                                                         |
+| Root                                           | Magisk zainstalowany przez właściciela; według raportu aktywne były polecenie `su` dostępne dla aplikacji i program pomocniczy ha-paneld z uprawnieniami root |
+| Dotyk / przyciski                              | Pojemnościowa obsługa dotyku CHSC i standardowe przyciski głośności systemu Android                                                                           |
+| Wejście wykrywania ruchu                       | `/sys/ex_ctl/human`: `"0"` = wykryto ruch, `"1"` = brak ruchu. Surowe odczyty kończą się na `\n\0`. Usuń oba znaki                                            |
+| LED                                            | Brak diody LED RGB na panelu                                                                                                                                  |
+| Wyłączanie ekranu                              | Profil społecznościowy: `brightness-zero`. Potwierdzono podświetlenie sterowane PWM, nie przetestowano wyłączania zasilania panelu                            |
+
+Aby zgłosić wyniki, postępuj zgodnie ze wskazówkami w sekcji [Co zanotować](/pl/reference/profiles/testing/#what-to-record).

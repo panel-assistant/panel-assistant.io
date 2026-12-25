@@ -1,16 +1,22 @@
 ---
 title: Ambiente di sviluppo
-description: Gli strumenti per compilare l'app del pannello, i percorsi Docker e devcontainer e cosa deve sapere un fork riguardo alla firma.
-sourceCommit: 396e908e6370b88a9fd555abcb67b0816c4cd6f4
+description: Gli strumenti per compilare l'app del pannello, come usare Docker e il devcontainer e cosa deve sapere chi mantiene un fork sulla firma.
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-Non serve compilare ha-paneld per usarlo: l'installazione di un pannello scarica una versione firmata. Questa pagina è per chi contribuisce e per chi mantiene un fork. Per una visita guidata del sorgente, vedi il [percorso nel codice su DeepWiki](https://deepwiki.com/panel-assistant/android).
+Compila ha-paneld solo se vuoi contribuire al progetto o usare un fork. Per esplorare il codice sorgente, vedi il [guida al codice su DeepWiki](https://deepwiki.com/panel-assistant/android).
+
+Se sul pannello è installata l'app ufficiale, [segui questi passaggi](#switch-between-the-official-app-and-your-own-build) per installare la tua build.
+
+<a id="toolchain"></a>
 
 ## Strumenti
 
-L'app del pannello è un'app Android scritta in Kotlin e compilata con Gradle. Richiede **JDK 17** e un Android SDK con **platform 37.0, Build-Tools 36.0.0, NDK 27.0.12077973 e CMake 3.22.1** (CMake e NDK compilano il driver LED nativo). Il wrapper Gradle fissa la versione di Gradle e le versioni delle dipendenze sono in [`gradle/libs.versions.toml`](https://github.com/panel-assistant/android/blob/main/gradle/libs.versions.toml).
+Su macOS o Windows, usa [Docker](#docker) o il [devcontainer](#devcontainer). Per compilare senza Docker né devcontainer, usa un computer Linux con un processore Intel o AMD a 64 bit. Installa:
 
-Con questi strumenti installati localmente:
+- **JDK 17**
+- Python 3
+- L'SDK Android con **piattaforma 37.0, Build-Tools 36.0.0, NDK 27.0.12077973 e CMake 3.22.1**
 
 ```sh
 ./gradlew :app:assembleDebug      # debug APK -> app/build/outputs/apk/debug/
@@ -19,77 +25,121 @@ Con questi strumenti installati localmente:
 
 ## Docker
 
-Se preferisci installare solo Docker, [`tools/build/`](https://github.com/panel-assistant/android/tree/main/tools/build) crea un'immagine Docker ed esegue Gradle al suo interno. Il relativo Dockerfile elenca i pacchetti SDK inclusi nell'immagine. L'APK viene salvato nella tua directory di lavoro, l'immagine viene conservata nella cache dopo la prima compilazione e le cache Gradle persistono in un volume Docker con nome.
+Con Docker installato, lo script in [`tools/build/`](https://github.com/panel-assistant/android/tree/main/tools/build) esegue la compilazione in un container.
 
 ```sh
 ./tools/build/build.sh                       # debug APK -> app/build/outputs/apk/debug/
 ./tools/build/build.sh :app:assembleRelease  # any Gradle task(s) instead
 ```
 
-Se esegui lo script da un container che comunica con un daemon Docker esterno, leggi la nota `HOST_WORKDIR` in `build.sh`.
+Prima di eseguire lo script in un container che usa un daemon Docker esterno, leggi la nota su `HOST_WORKDIR` in `build.sh`.
+
+Su un computer ARM, come un Mac con chip Apple, usa invece il devcontainer. Il software di gestione dei container deve poter eseguire programmi Intel (x86-64), ad esempio tramite Rosetta.
 
 ## Devcontainer
 
-[`.devcontainer/`](https://github.com/panel-assistant/android/tree/main/.devcontainer) fissa gli stessi strumenti Android per VS Code, così SDK e NDK non vengono installati sulla tua macchina. Apri il repository in VS Code, scegli **Riapri nel contenitore**, poi esegui i comandi Gradle sopra. Il devcontainer del ramo main dell’app pubblicata usa JDK 23. Nel ramo di sviluppo 1.1, il devcontainer usa JDK 17, la stessa versione usata dalla CI di quel ramo.
+Apri il repository in VS Code, scegli **Riapri nel contenitore**, poi esegui i comandi nella sezione [Strumenti](#toolchain).
 
-## L'helper root
-
-Gradle compila e verifica automaticamente entrambi gli helper root specifici per ABI prima di compilare l'app. L'app e gli helper incorporano la stessa identità, derivata da ogni file sorgente, header e definizione di comando dell'helper: una compilazione locale dell'app non può quindi dipendere silenziosamente da codice privilegiato obsoleto.
+<a id="measuring-dashboard-performance-from-a-computer"></a>
 
 ## Misurare le prestazioni della plancia da un computer
 
-La pagina di stato del pannello copre le prestazioni per l’uso quotidiano; vedi [Prestazioni](/it/manage/performance/). Per un confronto registrato della plancia con e senza filtro entità, misurato dall’esterno del pannello, il repository include uno script di raccolta.
+Per l'uso quotidiano, vedi [Prestazioni](/it/manage/performance/). Per confrontare una plancia con e senza filtro entità, usa una copia locale del [repository ha-paneld](https://github.com/panel-assistant/android).
 
-Se la plancia senza filtro sovraccarica la propria WebView, i valori nella pagina possono smettere di cambiare. Uno script di raccolta eseguito da un computer interroga invece l'interfaccia prestazioni dell'app stessa, che appartiene all'API REST deprecata (vedi il [riferimento dei controlli](/it/reference/api/#lapi-rest-è-deprecata)): la CPU dell'intero pannello rimane quindi osservabile e, dove root o helper sono disponibili, anche una misura nativa del thread del renderer Chromium. Registra inoltre l'età dell'ultimo gruppo di misure del browser; oltre 15 secondi viene riportato come bloccato anziché attuale.
+Non puoi eseguire il confronto se nella pagina **Configura** del pannello manca **Filtro entità**. In questo caso Panel Assistant 1.1 gestisce il filtro e non è possibile disattivarlo.
 
-Il programma di raccolta non cambia la configurazione. Non attiva, disattiva o riscrive mai il filtro entità; la prima richiesta può creare una chiave privata di installazione nello stato interno dell'app. Seleziona la stessa vista e lo stesso carico per entrambe le esecuzioni, cambia il filtro nell'interfaccia web, attendi il ricaricamento, poi esegui un comando da un checkout del [repository ha-paneld](https://github.com/panel-assistant/android) per ogni stato:
+Su un pannello con l'app 1.1 gestito da Panel Assistant 1.1, l'**API REST** deve essere attiva. Altrimenti lo script riceve un errore HTTP 403. Finché l'**API REST** è attiva, chiunque sulla tua rete può usare l'API senza password.
 
-```bash
-python3 tools/measure-dashboard-performance.py collect --panel http://192.168.1.50:8888 --expect filtered --label filtered --output filtered.json
-```
+1. Se il pannello richiede l'**API REST**, attivala in **Configura**, **Sistema**. Usa il pannello stesso o Panel Assistant, non la pagina web del pannello su un altro computer.
+2. Attiva **Filtro entità** nella pagina **Configura** e attendi che la plancia si ricarichi. Apri la vista da misurare, poi esegui questo comando con l'indirizzo del pannello:
 
-```bash
-python3 tools/measure-dashboard-performance.py collect --panel http://192.168.1.50:8888 --expect unfiltered --label unfiltered --pair-with filtered.json --output unfiltered.json
-```
+   ```bash
+   python3 tools/measure-dashboard-performance.py collect --panel http://192.168.1.50:8888 --expect filtered --label filtered --output filtered.json
+   ```
 
-Confronta i due risultati:
+3. Disattiva **Filtro entità** e attendi che la plancia si ricarichi. Lo script non può rilevare un cambio di vista, quindi mantieni la stessa vista e lo stesso carico di lavoro, poi esegui:
 
-```bash
-python3 tools/measure-dashboard-performance.py compare filtered.json unfiltered.json --output comparison.json
-```
+   ```bash
+   python3 tools/measure-dashboard-performance.py collect --panel http://192.168.1.50:8888 --expect unfiltered --label unfiltered --pair-with filtered.json --output unfiltered.json
+   ```
 
-Ogni esecuzione dura per impostazione predefinita tre minuti, con 30 secondi di riscaldamento e interrogazioni ogni 10 secondi. `--pair-with` riusa un ID di confronto opaco del primo risultato, così il confronto può rifiutare un pannello fisico diverso, un diverso Home Assistant o plancia configurati o un'impostazione cambiata che influenza la misura, senza registrare quei valori privati. Non può rilevare una diversa vista scelta manualmente nella stessa plancia: mantieni quindi uguali vista visibile e carico.
+4. Confronta i due risultati:
 
-Il programma rifiuta un'esecuzione se la modalità prevista non è attiva, cambiano revisione del filtro o generazione del renderer, build o configurazione cambiano durante la raccolta, il filtro ripiega su un'alternativa oppure rimangono meno di tre campioni, meno di tre campioni CPU dell'intero pannello o meno di tre campioni CPU nativi del renderer. Scrive comunque il risultato rifiutato con le ragioni esatte e non sovrascrive mai un file di uscita esistente.
+   ```bash
+   python3 tools/measure-dashboard-performance.py compare filtered.json unfiltered.json --output comparison.json
+   ```
 
-Il JSON omette URL e ID del pannello, URL Home Assistant e percorso della plancia, ID delle entità, nomi dei processi e hash del filtro. Il pannello calcola le impronte opache con una chiave privata casuale di installazione a 256 bit che non lo lascia mai; le impronte sono uniche per una coppia di confronto, così misure separate non possono essere collegate attraverso esse o usate per indovinare il nome del pannello. Un pannello che non può memorizzare la chiave rifiuta la misura. Il numero di entità senza filtro è l'ultimo numero sincronizzato dal catalogo, non un conteggio dal vivo recuperato dalla WebView sovraccarica, e viene riportato non disponibile quando il catalogo è vuoto. I contatori di traffico di rete e browser sono normalizzati agli intervalli realmente osservati, così un'interrogazione mancata non altera il confronto. Tempi e velocità di traffico del browser vengono omessi dai riepiloghi quando obsoleti, mentre CPU, memoria, rete e dati del renderer dall'app continuano a essere raccolti.
+5. Riporta **Filtro entità** all'impostazione iniziale. Se hai attivato l'**API REST** per il confronto, disattivala di nuovo.
+
+Ogni esecuzione dura per impostazione predefinita tre minuti, con 30 secondi di riscaldamento e interrogazioni ogni 10 secondi. Lo script non sovrascrive mai un file di output esistente. La prima richiesta può creare una chiave privata di installazione nell'app del pannello.
+
+Lo script rifiuta un'esecuzione se:
+
+- la modalità di filtro prevista non è attiva o il filtro passa a una modalità di ripiego;
+- durante l'esecuzione cambia la revisione del filtro, la generazione del renderer, la build o la configurazione;
+- rimangono meno di tre campioni, meno di tre campioni di utilizzo della CPU dell'intero pannello o meno di tre campioni di utilizzo della CPU del renderer nativo.
+
+Il file dei risultati indica i motivi esatti. Anche il confronto può essere rifiutato se il pannello, l'istanza di Home Assistant, la plancia o un'impostazione rilevante sono diversi.
+
+Le misurazioni del browser più vecchie di 15 secondi vengono segnalate come bloccate ed escluse dai riepiloghi.
+
+Il numero di entità senza filtro è l'ultimo conteggio sincronizzato, non un conteggio in tempo reale.
+
+Il JSON omette gli URL del pannello e di Home Assistant, l'ID del pannello, il percorso della plancia e gli ID delle entità.
+
+<a id="signing"></a>
 
 ## Firma
 
-Non serve configurare la firma per compilare ed eseguire ha-paneld. Un checkout senza configurazione della firma usa il `debug.keystore` incluso nel repository per le build di debug. Se `keystore.properties` fornisce una configurazione della firma, le build di debug usano invece quella chiave. Le versioni ufficiali sono firmate con la chiave di rilascio privata del progetto, che non è mai presente nel repository.
+Per le build di debug non serve configurare la firma. Usano il `debug.keystore` incluso nel repository o la tua chiave se `keystore.properties` ne fornisce una. Le versioni ufficiali usano la chiave privata del progetto.
 
-Android rifiuta di aggiornare un'app installata con un APK firmato con una chiave diversa. Passare un pannello tra una versione ufficiale, la tua chiave di rilascio e una build di debug richiede quindi prima la disinstallazione. Prima di farlo, crea un backup `.hpb` completo e cifrato da **Installa → Backup** e verifica che il file sia stato salvato; altrimenti la disinstallazione rimuove profili, stato appreso e cronologia.
+<a id="switch-between-the-official-app-and-your-own-build"></a>
 
-Nelle build di sviluppo della versione 1.1, Panel Assistant verifica come il pannello spegne lo schermo. Se identifica il metodo, attiva l’app del pannello come amministratore del dispositivo solo se il metodo può usare il blocco schermo di Android, anche come soluzione di riserva.
+### Passare dall'app ufficiale alla propria build e viceversa
 
-Android impedisce la disinstallazione finché l’app è attiva come amministratore del dispositivo. Nelle installazioni precedenti l’app può conservare questi diritti anche se il pannello non ne ha bisogno.
+Android rifiuta gli aggiornamenti firmati con una chiave diversa. Devi prima disinstallare l'app ogni volta che passi da una di queste versioni a un'altra: una versione ufficiale, una build firmata con la tua chiave di rilascio o una build di debug.
 
-In Home Assistant scegli **Configura → Rimuovi da questo pannello**. Se preferisci disinstallare tramite ADB, esegui il primo comando per revocare i diritti di amministratore del dispositivo e poi il secondo per disinstallare l’app. Salta il primo comando se l’app non è attiva come amministratore del dispositivo.
+1. Crea un backup `.hpb` completo e cifrato con **Scarica backup** in **Installa → Backup e ripristino**. Verifica che il file sia stato salvato: la disinstallazione rimuove i profili, lo stato appreso e la cronologia.
+2. Leggi la sezione dedicata al tuo pannello in [Prima di rimuovere ha-paneld](/it/manage/removal-risks/).
 
-```sh
-adb shell am broadcast --include-stopped-packages -n io.panelassistant.android/io.panelassistant.android.platform.ReleaseDeviceAdminReceiver
-adb shell pm uninstall io.panelassistant.android
-```
+   Su alcuni pannelli, dopo la rimozione non è più possibile accedere alle impostazioni di Android o al debug di rete. Per reinstallare l'app potrebbe quindi servire una procedura di recupero.
 
-Se `pm uninstall` restituisce `DELETE_FAILED_DEVICE_POLICY_MANAGER`, esegui il primo comando se lo hai saltato. Attendi un secondo dopo l’invio del broadcast, poi riprova con `pm uninstall`. Installa l'altra build, poi ripristina il backup da **Installa → Ripristino**. Vedi [Aggiornamenti e ripristino](/it/manage/updates-and-recovery/).
+3. In Home Assistant scegli **Configura → Rimuovi da questo pannello**. Non riavviare il pannello finché non hai installato l'altra build.
 
-Per firmare in modo coerente le tue build, copia [`keystore.properties.example`](https://github.com/panel-assistant/android/blob/main/keystore.properties.example) in `keystore.properties` e compilalo; con il file presente, `assembleRelease` è firmato per il rilascio. Un fork che pubblica versioni con tag tramite GitHub Actions fornisce invece la stessa chiave come segreti del repository.
+   Se preferisci disinstallare tramite ADB, esegui entrambi i comandi:
 
-```sh
-keytool -genkeypair -storetype PKCS12 -keystore release.jks -alias ha-paneld \
-  -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=ha-paneld"
-```
+   ```sh
+   adb shell am broadcast --include-stopped-packages -n io.panelassistant.android/io.panelassistant.android.platform.ReleaseDeviceAdminReceiver
+   adb shell pm uninstall io.panelassistant.android
+   ```
+
+   Il primo revoca i diritti di amministratore del dispositivo, che impediscono la disinstallazione. Saltalo se l'app non è attiva come amministratore del dispositivo. Se `pm uninstall` restituisce `DELETE_FAILED_DEVICE_POLICY_MANAGER`, esegui il primo comando, attendi un secondo e riprova.
+
+4. Installa l'altra build, poi [ripristina il backup](/it/manage/updates-and-recovery/) da **Installa → Ripristino**. Il pannello apprende di nuovo il catalogo delle entità e ricostruisce le cronologie di prossimità e delle condizioni ambientali.
+
+Per tornare alla versione precedente, ripeti questi passaggi con un nuovo backup. Per l'app ufficiale, vedi [Reinstallare l'app su questo pannello](/it/manage/removal-risks/#reinstalling-this-panel).
+
+<a id="sign-your-own-builds"></a>
+
+### Firmare le proprie build
+
+1. Crea una chiave:
+
+   ```sh
+   keytool -genkeypair -storetype PKCS12 -keystore release.jks -alias ha-paneld \
+     -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=ha-paneld"
+   ```
+
+2. Copia [`keystore.properties.example`](https://github.com/panel-assistant/android/blob/main/keystore.properties.example) in `keystore.properties` e compilalo. A questo punto `assembleRelease` genera una build firmata per il rilascio.
+
+Chi mantiene un fork che pubblica versioni con tag tramite GitHub Actions deve anche:
+
+- fornire la stessa chiave tramite i segreti del repository anziché tramite `keystore.properties`: `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS` e `ANDROID_KEY_PASSWORD`;
+- sostituire l'impronta SHA-256 del certificato di firma ufficiale con quella del proprio certificato ovunque compaia nel repository (cerca `ac619330`);
+- modificare `RELEASE_REPOSITORY` in `.github/workflows/release.yml` in modo che punti al proprio repository.
+
+Il flusso di lavoro di rilascio rifiuta gli APK firmati con qualsiasi altra chiave.
 
 :::danger
-Non aggiungere mai al repository `keystore.properties` o il file `.jks` (entrambi sono esclusi da git). Esegui il backup del keystore e della sua password: se li perdi, non potrai mai più pubblicare un aggiornamento in loco per le tue build.
+Non aggiungere mai al repository `keystore.properties` o il file `.jks` (entrambi sono ignorati da Git). Esegui il backup del keystore e della sua password. Senza di essi non potrai mai più aggiornare le tue build senza prima disinstallarle.
 :::

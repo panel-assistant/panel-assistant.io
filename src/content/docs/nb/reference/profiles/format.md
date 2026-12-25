@@ -1,229 +1,257 @@
 ---
 title: Profilformat og kompatibilitet
-description: En kommentert oversikt over panelprofiler med skjema 2 og reglene panelappen håndhever ved validering, profilsamsvar og kompatibilitetskontroll.
-sourceCommit: faf4749b709b6d8fed83947ab1c421315c48c77d
+description: En oversikt over felt, verdier og grenser for panelprofiler med skjema 2 og reglene panelappen håndhever for samsvar og kompatibilitet.
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-Panelprofilene som brukes under kjøring, er YAML-dokumenter med et lukket, versjonert skjema. Denne siden gir en kommentert oversikt. Panelappen som kjører, leverer den maskinlesbare beskrivelsen for profilforfattere og driverkatalogen. I den utgitte panelappen 1.0 bruker du den frittstående siden <span lang="en">**Profile**</span>. I Panel Assistant 1.1 med panelapp 1.1 velger du et panel under **Kontroller på** i **Alle paneler** → **Profiler**. Redigeringsprogrammet bruker skjemaet fra det valgte panelet, og **Kontroller** validerer profilen på det panelet.
+Ta utgangspunkt i [det minimale fellesskapseksempelet](https://github.com/panel-assistant/android/blob/main/docs/profiles/examples/minimal-community.yaml) og rediger feltene nedenfor. Kontroller deretter filen på panelet som skal bruke den.
 
-<a id="document-model"></a>
+- **Panel Assistant 1.1 med panelapp 1.1:** Åpne **Alle paneler** → **Profiler**. Velg panelet under **Kontroller på**, og velg deretter **Kontroller**.
+- **Panelapp 1.0:** Åpne siden **Profil** på panelet og velg **Valider YAML**.
 
-## Dokumentmodell
+Kontroller filen mot appversjonen som skal aktivere profilen. Denne siden gir en oversikt. Skjemaet og driverkatalogen for den aktuelle versjonen definerer alle felt og tillatte verdier. Se [Panelprofiler under kjøring](/nb/reference/profiles/) for hele fremgangsmåten.
 
-Hver profil inneholder følgende typer opplysninger.
+Hvis kontrollen mislykkes, går du til feltstien og linjen som er angitt i feilmeldingen. Se [YAML-filen kan ikke importeres](/nb/reference/profiles/testing/#the-yaml-will-not-import).
 
-| Del                   | Formål                                                                                                                        |
-| --------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
-| Skjema                | Velger profilspråket ha-paneld skal tolke.                                                                                    |
-| Identitet             | Stabil profil-ID og separat versjonering av profilinnholdet.                                                                  |
-| Metadata              | Lesbart navn, forfatter, kilde, lenker som bare vises, lisens, modenhet, testet fastvare og kjente begrensninger.             |
-| Krav                  | Laveste kompatible versjon av ha-paneld-kjernen og de innebygde driverne og funksjonene dokumentet krever.                    |
-| Samsvar               | Avgrensede regler for panelets fingeravtrykk.                                                                                 |
-| Funksjoner og drivere | Maskinvarefakta, valg av innebygde drivere og parametere med angitte typer.                                                   |
-| Navngitte strategier  | Valgfrie regler i kjernen for det lille settet av støttede verdier som varierer med fastvare eller modell.                    |
-| Ønsket oppsett        | Anbefalinger for programvare og skjerm, ønsket tilstand for pakker og valg av oppskrifter fra kjernen. Gir aldri tillatelser. |
+<a id="writing-rules"></a>
 
-Feltene på toppnivå omfatter `schema`, `id`, `version`, `display_name`, `soc_class`, `soc`, `metadata`, `requires`, `match`, `platform`, `hardware`, `sensors`, `identity`, `input`, `cpu`, `display` og `provisioning`. Feltnavn skrives med små bokstaver i `snake_case`. Verdiene skiller mellom store og små bokstaver med mindre feltbeskrivelsen sier noe annet. Se [det minimale fellesskapseksempelet](https://github.com/panel-assistant/android/blob/main/docs/profiles/examples/minimal-community.yaml).
+## Skriveregler
 
-Skjemaet og driverkatalogen fra versjonen som kjører, angir de nøyaktige tillatte enumverdiene og hvilke drivere og artefakter som kan velges. Valider mot den samme utgaven som skal aktivere profilen.
+- Feltnavn skrives med små bokstaver i `snake_case`. Verdiene skiller mellom store og små bokstaver med mindre feltbeskrivelsen sier noe annet.
+- Felt panelappen ikke kjenner, dupliserte nøkler, aliaser og rekursive nøkler regnes som feil.
+- YAML-tagger kan ikke opprette objekter. Regulære uttrykk støttes ikke.
+- Obligatoriske felt kan ikke være null. Utelat valgfrie felt du ikke kjenner verdien av.
+- Tomme strenger, lister eller YAML-ordbøker, tallet null og `false` kan ha en annen betydning enn å utelate feltet.
 
-<a id="closed-schema"></a>
+<a id="syntax-and-storage-quotas"></a>
 
-## Lukket skjema
+### Syntaks- og lagringsgrenser
 
-Ukjente felt regnes som feil. Dermed fanges skrivefeil som ellers kunne fjernet en sikkerhetsegenskap eller latt en funksjon stå uten konfigurasjon uten at noen fikk beskjed. Skjema 2 har ingen utvidelsesdel med fritt format. Oppgi forfatter, HTTPS-kilde, lisens i SPDX-stil, modenhet (`draft`/`experimental`/`verified`), testet fastvare og begrensninger i `metadata`. Disse verdiene kan ikke styre samsvar, drivere, tilgang eller oppførsel under kjøring.
+| Omfang                                       | Grense                                                  |
+| -------------------------------------------- | ------------------------------------------------------- |
+| Én rå YAML-revisjon                          | 128 KiB UTF-8-data.                                     |
+| Antall YAML-dokumenter                       | Nøyaktig ett. Tom inndata er ugyldig.                   |
+| YAML-aliaser                                 | Null.                                                   |
+| Nøsting                                      | Høyst 20 nivåer med samlinger.                          |
+| Tolking                                      | Høyst 20 000 tolkehendelser.                            |
+| Én YAML-ordbok eller liste                   | Høyst 512 oppføringer. Enkelte felt har lavere grenser. |
+| Én streng                                    | Høyst 16 384 tegn. Enkelte felt har lavere grenser.     |
+| Importerte profiler på et panel              | Høyst 128 revisjoner.                                   |
+| Én importert profil-ID på et panel           | Høyst 16 revisjoner.                                    |
+| Lagringsplass for importert YAML på et panel | Høyst 4 MiB totalt.                                     |
 
-Dupliserte YAML-nøkler, aliaser og rekursive nøkler regnes som feil. Nøyaktig ett YAML-dokument er tillatt. YAML-tagger kan ikke opprette app- eller Java-objekter, og profiler kan ikke inneholde predikater med regulære uttrykk. Innleseren godtar høyst 20 nøstingsnivåer, 20 000 tolkehendelser, 512 oppføringer i én enkelt YAML-ordbok eller liste og 16 384 tegn i én enkelt streng. Hold dokumentene enkle og eksplisitte, selv om YAML-redigeringsprogrammet støtter mer avansert syntaks.
-
-Hver YAML-revisjon kan være på høyst 128 KiB. Katalogen over importerte revisjoner på hvert panel er adskilt fra biblioteket i Home Assistant og kan inneholde høyst 128 revisjoner totalt, 16 revisjoner per profil-ID og 4 MiB YAML. Eksporter og slett foreldede, inaktive lokale revisjoner før du lagrer flere. Aktive og ventende revisjoner og sist fungerende revisjoner er beskyttet. Grensene gjør at deling av profiler ikke kan fylle opp lagringsplassen på panelet eller tvinge appen til å tolke en katalog uten størrelsesgrense under oppstart.
-
-Obligatoriske felt kan ikke være null. Den nåværende innleseren behandler vanligvis null i valgfrie felt som et utelatt felt. Utelat ukjente verdier for å gjøre hensikten tydelig. Tomme strenger, tomme lister og YAML-ordbøker, tallet null og den boolske verdien usann er faktiske verdier som kan avvike fra et utelatt felt eller en dokumentert standardverdi.
+De tre siste grensene gjelder ikke biblioteket i Home Assistant. Se [Den lokale profilkatalogen er full](/nb/reference/profiles/testing/#the-local-profile-catalogue-is-full) for å frigjøre plass på et panel.
 
 <a id="identity-and-versions"></a>
 
 ## Identitet og versjoner
 
-Bruk en stabil profil-ID som er lett å skille fra andre, med 1 til 128 små ASCII-bokstaver eller sifre. Punktum og bindestrek er tillatt mellom tegn, men kan ikke stå først eller sist. To punktum kan ikke stå rett etter hverandre. Bruk gjerne forfatterens eller organisasjonens navn som prefiks hvis et generisk modellnavn kan kollidere, for eksempel `org.example.wallpanel-x1`. Utelat fastvarenummeret fra ID-en hvis én profil med navngitte strategier kan dekke hele maskinvarefamilien.
+Velg en `id` som ikke vil endre seg. Hvis et modellnavn kan kollidere med et annet, legger du til et prefiks, for eksempel `org.example.wallpanel-x1`.
 
-Forfatteren forvalter profilens innholdsversjon og endrer den når opplysningene i profilen eller profilens oppførsel endres. Bruk semantisk versjonering hvis profilen skal deles.
+Øk `version` når profilen endres. La `schema` stå på `2`. Bruk semantisk versjonering hvis du deler profilen.
 
-- Oppdater rettelsesversjonen ved presiseringer eller metadataendringer som ikke påvirker samsvar eller oppførsel under kjøring.
-- Oppdater underversjonen når du legger til opplysninger om en funksjon, støtter en ny kompatibel fastvarevariant eller kommer med en sikrere anbefaling.
-- Oppdater hovedversjonen ved endringer i identiteten samsvarsreglene bruker, drivervalg, krav til privilegier eller andre endringer som krever en planlagt migrering.
+- Rettelsesversjon ved endringer som ikke påvirker samsvar eller oppførsel.
+- Underversjon ved nye funksjoner, en ny kompatibel fastvarevariant eller en sikrere anbefaling.
+- Hovedversjon ved endringer i identiteten samsvarsreglene bruker, drivere, krav til privilegier eller annet som krever migrering.
 
-ha-paneld forvalter skjemaversjonen. Forfattere må la den stå og bruke innholdsversjonen til å versjonere egne profiler.
+<a id="fields"></a>
 
-<a id="annotated-schema-2-field-overview"></a>
+## Felt
 
-## Kommentert feltoversikt for skjema 2
+«Obligatorisk» betyr at nøkkelen må finnes. For et `[]`-felt må den finnes i hver oppføring. «Valgfritt» alene betyr at feltet ikke har noen standardverdi. For de fleste valgfrie felt har null samme virkning som å utelate nøkkelen.
 
-«Obligatorisk» betyr at nøkkelen må finnes og ha angitt type. «Valgfritt, standard …» angir verdien som brukes hvis feltet utelates eller settes til null. `metadata.maturity`, `field` og `op` i et predikat og `desired_state` og `importance` for en pakke kan utelates, men ikke settes til null. Ukjente nøkler på alle nivåer regnes som feil. Alle heltall må kunne representeres som 32-biters heltall med fortegn før den snevrere feltgrensen kontrolleres. Alle tall må være endelige etter konvertering til 32-biters flyttall der feltet tar et tall.
+«Ren tekst» betyr en streng med minst ett tegn som ikke er blanktegn, uten kontrolltegn fra C0 eller DEL.
+
+Disse valgfrie feltene kan ikke være null.
+
+- `metadata.maturity`
+- `field` og `op` i et predikat
+- `desired_state` og `importance` for en pakke
+
+Heltall må kunne representeres som 32-biters heltall med fortegn. Andre tall må være endelige 32-biters flyttall der feltet bruker denne typen.
 
 <a id="root-fields"></a>
 
 ### Felter på toppnivå
 
-| Felt           | Krav                            | Type og validering                                                                                                                                                                                                                                                                              |
-| -------------- | ------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `schema`       | Obligatorisk                    | Heltall, nøyaktig `2`. Skjema 1 godtas ikke.                                                                                                                                                                                                                                                    |
-| `id`           | Obligatorisk                    | Streng på 1 til 128 tegn med små ASCII-bokstaver eller sifre. `.` og `-` er bare tillatt mellom tegn, og `..` er forbudt.                                                                                                                                                                       |
-| `version`      | Obligatorisk                    | Profilens innholdsversjon består av nøyaktig tre ledd adskilt med punktum. Hvert ledd er `0` eller 1 til 9 sifre uten innledende null. Valgfrie forhåndsutgivelsesidentifikatorer kan inneholde ASCII-bokstaver, sifre og `-` og skilles med punktum. Suffiks med byggmetadata er ikke tillatt. |
-| `display_name` | Obligatorisk                    | Streng på 1 til 100 tegn med minst ett tegn som ikke er blanktegn.                                                                                                                                                                                                                              |
-| `soc_class`    | Obligatorisk                    | Streng på 1 til 100 tegn med minst ett tegn som ikke er blanktegn.                                                                                                                                                                                                                              |
-| `soc`          | Valgfritt, utelatt som standard | Strukturerte SoC-fakta som profilen har belegg for. Se feltene nedenfor.                                                                                                                                                                                                                        |
-| `metadata`     | Obligatorisk                    | YAML-ordbok. Se feltene nedenfor.                                                                                                                                                                                                                                                               |
-| `requires`     | Obligatorisk                    | YAML-ordbok. Se feltene nedenfor.                                                                                                                                                                                                                                                               |
-| `match`        | Obligatorisk                    | YAML-ordbok. Se feltene nedenfor.                                                                                                                                                                                                                                                               |
-| `platform`     | Obligatorisk                    | YAML-ordbok. Se feltene nedenfor.                                                                                                                                                                                                                                                               |
-| `hardware`     | Obligatorisk                    | YAML-ordbok. Se feltene nedenfor.                                                                                                                                                                                                                                                               |
-| `sensors`      | Valgfritt, standard `{}`        | YAML-ordbok. Se feltene nedenfor.                                                                                                                                                                                                                                                               |
-| `identity`     | Valgfritt, standard `{}`        | YAML-ordbok. Se feltene nedenfor.                                                                                                                                                                                                                                                               |
-| `input`        | Valgfritt, standard `{}`        | YAML-ordbok. Se feltene nedenfor.                                                                                                                                                                                                                                                               |
-| `cpu`          | Valgfritt, standard `{}`        | YAML-ordbok. Se feltene nedenfor.                                                                                                                                                                                                                                                               |
-| `display`      | Valgfritt, standard `{}`        | Fysiske skjermdata. Se feltene nedenfor.                                                                                                                                                                                                                                                        |
-| `provisioning` | Obligatorisk                    | YAML-ordbok for ønsket oppsett. Se feltene nedenfor.                                                                                                                                                                                                                                            |
+| Felt           | Krav                     | Type og validering                                                                                                                                                                                                                                               |
+| -------------- | ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `schema`       | Obligatorisk             | Heltall, nøyaktig `2`.                                                                                                                                                                                                                                           |
+| `id`           | Obligatorisk             | Streng på 1 til 128 tegn med små ASCII-bokstaver eller sifre. `.` og `-` er bare tillatt mellom tegn, og `..` er forbudt.                                                                                                                                        |
+| `version`      | Obligatorisk             | Nøyaktig tre ledd adskilt med punktum. Hvert ledd er `0` eller 1 til 9 sifre uten innledende null. Valgfrie identifikatorer for forhåndsutgivelser kan inneholde ASCII-bokstaver, sifre og `-` og skilles med punktum. Suffiks med byggmetadata er ikke tillatt. |
+| `display_name` | Obligatorisk             | Streng på 1 til 100 tegn med minst ett tegn som ikke er blanktegn.                                                                                                                                                                                               |
+| `soc_class`    | Obligatorisk             | Navn på den overordnede brikkefamilien. Streng på 1 til 100 tegn med minst ett tegn som ikke er blanktegn.                                                                                                                                                       |
+| `soc`          | Valgfritt                | YAML-ordbok.                                                                                                                                                                                                                                                     |
+| `metadata`     | Obligatorisk             | YAML-ordbok.                                                                                                                                                                                                                                                     |
+| `requires`     | Obligatorisk             | YAML-ordbok.                                                                                                                                                                                                                                                     |
+| `match`        | Obligatorisk             | YAML-ordbok.                                                                                                                                                                                                                                                     |
+| `platform`     | Obligatorisk             | YAML-ordbok.                                                                                                                                                                                                                                                     |
+| `hardware`     | Obligatorisk             | YAML-ordbok.                                                                                                                                                                                                                                                     |
+| `sensors`      | Valgfritt, standard `{}` | YAML-ordbok.                                                                                                                                                                                                                                                     |
+| `identity`     | Valgfritt, standard `{}` | YAML-ordbok.                                                                                                                                                                                                                                                     |
+| `input`        | Valgfritt, standard `{}` | YAML-ordbok.                                                                                                                                                                                                                                                     |
+| `cpu`          | Valgfritt, standard `{}` | YAML-ordbok.                                                                                                                                                                                                                                                     |
+| `display`      | Valgfritt, standard `{}` | YAML-ordbok.                                                                                                                                                                                                                                                     |
+| `provisioning` | Obligatorisk             | YAML-ordbok.                                                                                                                                                                                                                                                     |
 
 <a id="metadata-and-requires"></a>
 
 ### `metadata` og `requires`
 
-| Felt                        | Krav                            | Type og validering                                                                                                                                                                                                                                                                                                       |
-| --------------------------- | ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `metadata.author`           | Obligatorisk                    | Streng på 1 til 100 tegn med minst ett tegn som ikke er blanktegn.                                                                                                                                                                                                                                                       |
-| `metadata.source`           | Valgfritt, utelatt som standard | Absolutt HTTPS-URL på høyst 500 tegn, med et vertsnavn og uten brukerinformasjon i URL-en.                                                                                                                                                                                                                               |
-| `metadata.links`            | Valgfritt, standard `[]`        | Liste med høyst åtte eksterne lenker som bare vises. ha-paneld henter eller forhåndslaster dem aldri og bruker dem aldri til oppsett. URL-er og lenketekster må være unike, og ingen lenke kan gjenta `metadata.source`.                                                                                                 |
-| `metadata.links[].label`    | Obligatorisk for hver oppføring | Lenketekst på 1 til 48 tegn med minst ett tegn som ikke er blanktegn, uten kontrolltegn eller Unicode-formateringstegn. **Profiler** viser også vertsnavnet til lenkemålet i et isolert tekstsegment.                                                                                                                    |
-| `metadata.links[].url`      | Obligatorisk for hver oppføring | Absolutt HTTPS-URL. De samme reglene om høyst 500 tegn, vertsnavn og fravær av brukerinformasjon gjelder som for `metadata.source`.                                                                                                                                                                                      |
-| `metadata.license`          | Obligatorisk                    | Streng i SPDX-stil med én eller flere identifikatorer på 1 til 64 tegn som samsvarer med `[A-Za-z0-9][A-Za-z0-9.+-]*`, adskilt bare med `AND` eller `OR`. Parenteser, `WITH` og fritekst godtas ikke.                                                                                                                    |
-| `metadata.maturity`         | Valgfritt, standard `draft`     | `draft`, `experimental` eller `verified`.                                                                                                                                                                                                                                                                                |
-| `metadata.tested_firmware`  | Valgfritt, standard `[]`        | Liste med høyst 32 strenger. Hver streng har høyst 120 tegn og minst ett tegn som ikke er blanktegn.                                                                                                                                                                                                                     |
-| `metadata.limitations`      | Valgfritt, standard `[]`        | Liste med høyst 32 strenger. Hver streng har høyst 500 tegn og minst ett tegn som ikke er blanktegn.                                                                                                                                                                                                                     |
-| `requires.min_core_version` | Valgfritt, utelatt som standard | Utgivelsesversjon på høyst 64 tegn med 1 til 4 ledd adskilt med punktum, hvert på 1 til 6 sifre. Et valgfritt forhåndsutgivelsessuffiks kan inneholde ledd av ASCII-bokstaver, sifre og `-` adskilt med punktum. Kjernen som kjører, må ha lik eller nyere versjon, også når rekkefølgen for forhåndsutgivelser tas med. |
-| `requires.drivers`          | Obligatorisk                    | Liste over driver-ID-er i kjernen. Ukjente ID-er regnes som feil. En driver som kreves av en angitt funksjon, må stå på listen. En driver som står på listen uten å bli brukt, gir en advarsel.                                                                                                                          |
+| Felt                        | Krav                        | Type og validering                                                                                                                                                                                                                                                                                                     |
+| --------------------------- | --------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `metadata.author`           | Obligatorisk                | Streng på 1 til 100 tegn med minst ett tegn som ikke er blanktegn.                                                                                                                                                                                                                                                     |
+| `metadata.source`           | Valgfritt                   | Absolutt HTTPS-URL på høyst 500 tegn, med et vertsnavn og uten brukerinformasjon i URL-en.                                                                                                                                                                                                                             |
+| `metadata.links`            | Valgfritt, standard `[]`    | Liste med høyst åtte lenker som bare brukes til visning. URL-er og lenketekster må være unike, og ingen lenke kan gjenta `metadata.source`.                                                                                                                                                                            |
+| `metadata.links[].label`    | Obligatorisk                | Streng på 1 til 48 tegn med minst ett tegn som ikke er blanktegn, uten kontrolltegn eller Unicode-formateringstegn.                                                                                                                                                                                                    |
+| `metadata.links[].url`      | Obligatorisk                | Samme regler som for `metadata.source`.                                                                                                                                                                                                                                                                                |
+| `metadata.license`          | Obligatorisk                | Én eller flere identifikatorer i SPDX-stil på 1 til 64 tegn som samsvarer med `[A-Za-z0-9][A-Za-z0-9.+-]*`, adskilt bare med `AND` eller `OR`. Parenteser, `WITH` og fritekst godtas ikke.                                                                                                                             |
+| `metadata.maturity`         | Valgfritt, standard `draft` | `draft`, `experimental` eller `verified`.                                                                                                                                                                                                                                                                              |
+| `metadata.tested_firmware`  | Valgfritt, standard `[]`    | Liste med høyst 32 strenger. Hver streng har høyst 120 tegn og minst ett tegn som ikke er blanktegn.                                                                                                                                                                                                                   |
+| `metadata.limitations`      | Valgfritt, standard `[]`    | Liste med høyst 32 strenger. Hver streng har høyst 500 tegn og minst ett tegn som ikke er blanktegn.                                                                                                                                                                                                                   |
+| `requires.min_core_version` | Valgfritt                   | Utgivelsesversjon på høyst 64 tegn med 1 til 4 ledd adskilt med punktum, hvert på 1 til 6 sifre. Et valgfritt suffiks for forhåndsutgivelser kan inneholde ledd av ASCII-bokstaver, sifre og `-` adskilt med punktum. Panelappen må ha samme eller nyere versjon, også når rekkefølgen for forhåndsutgivelser tas med. |
+| `requires.drivers`          | Obligatorisk                | Liste over driver-ID-er i kjernen. Ukjente ID-er regnes som feil. En ubrukt driver gir en advarsel. Se [drivertabellen](#conditional-driver-requirements).                                                                                                                                                             |
+
+Metadata kan ikke påvirke samsvar, drivere, tilgang eller oppførsel.
 
 ### `soc`
 
-`soc_class` er fortsatt det obligatoriske navnet på den overordnede familien. Den valgfrie, strukturerte blokken registrerer fakta som Android vanligvis ikke kan fastslå pålitelig, for eksempel om et panel med oppgitt firekjerners prosessor bruker Cortex-A35- eller Cortex-A55-kjerner. Panelets <span lang="en">**Dashboard**</span> og siden <span lang="en">**Profile**</span> i den utgitte 1.0-appen kan vise disse verdiene. Den korte, offentlige `/diag`-rapporten utelater dem. Oppgi bare fakta som underbygges av en offentlig kilde eller av undersøkelser av maskinvaren. Utelat ukjente felter.
+Oppgi bare fakta som underbygges av en offentlig kilde eller av undersøkelser av maskinvaren.
 
-| Felt                           | Krav                             | Type og validering                                                                                                                                               |
-| ------------------------------ | -------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `soc.model`                    | Obligatorisk når `soc` er angitt | Modellnavn på 1 til 100 tegn med minst ett tegn som ikke er blanktegn, uten kontrolltegn fra C0 eller DEL.                                                       |
-| `soc.introduced_year`          | Valgfritt, utelatt som standard  | Heltall fra 1970 til 2100. Bruk året da SoC-en ble offentlig introdusert, uavhengig av når panelet ble lansert.                                                  |
-| `soc.cpu_cores`                | Valgfritt, standard `[]`         | Høyst åtte arkitekturgrupper og totalt høyst 256 kjerner. En tom liste betyr at modellen er kjent, men at CPU-topologien ikke er tilstrekkelig dokumentert.      |
-| `soc.cpu_cores[].architecture` | Obligatorisk for hver oppføring  | Kjernearkitektur på 1 til 64 tegn med minst ett tegn som ikke er blanktegn, uten kontrolltegn. Arkitekturnavn må være unike uavhengig av store og små bokstaver. |
-| `soc.cpu_cores[].count`        | Obligatorisk for hver oppføring  | Heltall fra 1 til 128.                                                                                                                                           |
+| Felt                           | Krav                             | Type og validering                                                                                          |
+| ------------------------------ | -------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| `soc.model`                    | Obligatorisk når `soc` er angitt | Ren tekst på 1 til 100 tegn.                                                                                |
+| `soc.introduced_year`          | Valgfritt                        | Heltall fra 1970 til 2100. Bruk lanseringsåret for SoC-en, ikke for panelet.                                |
+| `soc.cpu_cores`                | Valgfritt, standard `[]`         | Høyst åtte arkitekturgrupper og totalt høyst 256 kjerner. En tom liste betyr at CPU-oppbygningen er ukjent. |
+| `soc.cpu_cores[].architecture` | Obligatorisk                     | Ren tekst på 1 til 64 tegn. Verdien må være unik uavhengig av store og små bokstaver.                       |
+| `soc.cpu_cores[].count`        | Obligatorisk                     | Heltall fra 1 til 128.                                                                                      |
 
 ### `match`
 
-`match.any` kombinerer grupper med ELLER. Listen `all` i én gruppe kombinerer predikater med OG. Listen `values` i ett predikat kombinerer verdier med ELLER. Sammenligningene skiller mellom store og små bokstaver og bruker byggopplysninger som ha-paneld allerede har gjort om til små bokstaver.
+En profil samsvarer når minst én gruppe i `match.any` samsvarer. Alle predikater (tester av enkeltfelt) i gruppens `all`-liste må være oppfylt. Det holder at én av verdiene i predikatets `values` samsvarer.
 
-| Felt                       | Krav                         | Type og validering                                                                                                                                                                                                                                               |
-| -------------------------- | ---------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `match.priority`           | Obligatorisk                 | Heltall fra 0 til 1000. Avgjør valget mellom profiler når de samsvarende gruppene har lik prioritet.                                                                                                                                                             |
-| `match.fallback`           | Obligatorisk                 | Boolsk verdi. `true` gjelder bare for den medfølgende profilen med ID-en `generic`. Importerte profiler og fellesskapsprofiler kan ikke brukes som reserveprofil.                                                                                                |
-| `match.any`                | Obligatorisk                 | Liste med høyst 64 gruppeobjekter. En profil som ikke er en reserveprofil, krever minst én gruppe. Den medfølgende Generic-profilen kan bruke en tom liste.                                                                                                      |
-| `match.any[].priority`     | Obligatorisk                 | Heltall fra 0 til 1000. Prioriterer gruppen etter spesifisitet før profilprioriteten brukes.                                                                                                                                                                     |
-| `match.any[].all`          | Obligatorisk                 | Liste med 1 til 8 predikatobjekter.                                                                                                                                                                                                                              |
-| `match.any[].all[].field`  | Valgfritt, standard `model`  | `model`, `device`, `product_version` eller `build_display`. Panelapp 1.1 godtar også: `lineage_device`, `system_device`, `smatek_show_navigationbar`, `oem_product_brand`, `px30_evb_variant`, `oem_product_name`, `build_type`, `hardware`, `board`, `product`. |
-| `match.any[].all[].op`     | Valgfritt, standard `equals` | `equals`, `starts_with` eller `contains`. Panelapp 1.1 godtar også: `not_equals`. I 1.1 må en gruppe ha minst ett predikat som ikke bruker `not_equals`.                                                                                                         |
-| `match.any[].all[].values` | Obligatorisk                 | Liste med 1 til 32 strenger skrevet med små bokstaver. Hver streng har høyst 100 tegn, har minst ett tegn som ikke er blanktegn, og kan ikke inneholde kontrolltegn fra C0 eller DEL.                                                                            |
+Skriv verdiene med små bokstaver, siden panelappen først gjør om panelets byggopplysninger til små bokstaver.
+
+På et panel med versjon 1.0 som bruker Generic, registrerer [Generer enhetsutkast](/nb/reference/profiles/#starting-from-generic) panelets egne verdier. I Panel Assistant 1.1 åpner du **Alle paneler** → **Profiler** og velger panelet under **Panelverktøy**. Der ser du produktversjon, modell og enhet.
+
+| Felt                       | Krav                         | Type og validering                                                                                                                                                                                                                                                                                          |
+| -------------------------- | ---------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `match.priority`           | Obligatorisk                 | Heltall fra 0 til 1000. Avgjør valget mellom profiler når de samsvarende gruppene har lik prioritet.                                                                                                                                                                                                        |
+| `match.fallback`           | Obligatorisk                 | Boolsk verdi. `true` er bare gyldig for den medfølgende profilen `generic`.                                                                                                                                                                                                                                 |
+| `match.any`                | Obligatorisk                 | Liste med høyst 64 gruppeobjekter. Bare den medfølgende Generic-profilen kan bruke en tom liste.                                                                                                                                                                                                            |
+| `match.any[].priority`     | Obligatorisk                 | Heltall fra 0 til 1000. Sammenlignes før profilprioriteten.                                                                                                                                                                                                                                                 |
+| `match.any[].all`          | Obligatorisk                 | Liste med 1 til 8 predikatobjekter.                                                                                                                                                                                                                                                                         |
+| `match.any[].all[].field`  | Valgfritt, standard `model`  | `model`, `device`, `product_version` eller `build_display`. Panelapp 1.0.10 og nyere godtar også `smatek_show_navigationbar`. Panelapp 1.1 godtar i tillegg `lineage_device`, `system_device`, `oem_product_brand`, `px30_evb_variant`, `oem_product_name`, `build_type`, `hardware`, `board` og `product`. |
+| `match.any[].all[].op`     | Valgfritt, standard `equals` | `equals`, `starts_with` eller `contains`. Panelapp 1.1 godtar også `not_equals`. I 1.1 må en gruppe ha minst ett predikat som ikke bruker `not_equals`.                                                                                                                                                     |
+| `match.any[].all[].values` | Obligatorisk                 | Liste med 1 til 32 verdier i ren tekst med små bokstaver, hver på høyst 100 tegn.                                                                                                                                                                                                                           |
+
+Gi en gruppe med eksakt produktsamsvar høyere prioritet enn en bred reserveregel. Et felles navn som `px30`, `rk3326`, `rk3566` eller `rk3576` gir alene for lite grunnlag for maskinvarespesifikke styringsfunksjoner.
 
 <a id="platform-and-hardware"></a>
 
 ### `platform` og `hardware`
 
-| Felt                                     | Krav                            | Type og validering                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
-| ---------------------------------------- | ------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `platform.su_form`                       | Obligatorisk                    | `none`, `android` eller `toolbox`.                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
-| `platform.app_can_su`                    | Obligatorisk                    | Boolsk verdi. Må være `false` når `su_form` er `none`. Formen `android` eller `toolbox` kan angis sammen med `false` når appens sandkasse blokkerer tilgangen.                                                                                                                                                                                                                                                                                                                                           |
-| `platform.has_recents`                   | Valgfritt, standard `true`      | Boolsk verdi.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
-| `platform.has_native_navbar`             | Valgfritt, utelatt som standard | Utelat feltet for å undersøke om fastvarens navigasjonslinje er synlig. En eksplisitt verdi på `true` eller `false` overstyrer undersøkelsen.                                                                                                                                                                                                                                                                                                                                                            |
-| `platform.launcher.vendor_home_packages` | Valgfritt, tom som standard     | Liste med høyst 8 unike Android-pakkenavn. Oppgi leverandørapper som registrerer seg som Androids startskjerm uten å fungere som appmeny, for eksempel produsentens styringsapp. Knappen <span lang="en">**Launcher**</span> på navigasjonslinjen hopper over dem og åpner <span lang="en">**Panel launcher**</span> hvis ingen annen app oppfyller kravene. Der vises de fortsatt i applisten.                                                                                                          |
-| `hardware.led`                           | Obligatorisk                    | YAML-ordbok med LED-feltene nedenfor.                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
-| `hardware.led.mechanism`                 | Obligatorisk                    | `none`, `autodetect`, `rk3576-ioctl`, `rk3576-ioctl-daemon` eller `sysfs-daemon`. Mekanismer som bare virker via en bakgrunnstjeneste, avvises når `platform.app_can_su` er `true`.                                                                                                                                                                                                                                                                                                                      |
-| `hardware.led.transfer`                  | Valgfritt, standard `identity`  | Velger en innebygd overføringskurve. Eksempler er `identity`, `rk3576-four-bit`, `perceptual`, `gamma` og målepunkter (`points`). Bruk skjemaet fra appen for å finne parameterne.                                                                                                                                                                                                                                                                                                                       |
-| `hardware.screen_off`                    | Obligatorisk                    | Velger en innebygd driver for å slå av skjermen, for eksempel `brightness-zero`, `su-blpower`, `daemon-blpower`, `keyevent`, `screen-timeout`, `device-admin` eller `vendor-rpc`. Krav til tilgang og lokal vekking avhenger av hvilken metode du velger. Bruk skjemaet fra appen og verifiser metoden på maskinvaren.                                                                                                                                                                                   |
-| `hardware.has_button_backlight`          | Valgfritt, standard `false`     | Boolsk verdi. Sann aktiverer den avgrensede funksjonen for bakgrunnsbelysning av knapper via hjelpetjenesten.                                                                                                                                                                                                                                                                                                                                                                                            |
-| `hardware.local_wake`                    | Valgfritt, utelatt som standard | Liste med unike verdier blant `touch`, `proximity` og `button` som beskriver hvordan et helt mørkt panel kan vekkes på selve panelet. `touch` betyr at enhver berøring vekker panelet, `proximity` betyr at en håndbevegelse vekker det etter at nærhetssensoren er kalibrert, og `button` betyr at en fysisk knapp vekker det. Utelat feltet hvis metodene er ukjente. En tom liste angir at bare Home Assistant kan vekke panelet. Home Assistant kan alltid vekke det og står derfor aldri på listen. |
-| `hardware.zigbee_gateway_dir`            | Valgfritt, utelatt som standard | Bare den eksakte stien `/vendor/bin/siliconlabs_host` er tillatt.                                                                                                                                                                                                                                                                                                                                                                                                                                        |
-| `hardware.relay_base`                    | Valgfritt, utelatt som standard | Én eksakt tillatt sti, enten `/sys/class/relay`, `/sys/class/st_relay` eller `/sys/class/strelay`. Panelapp 1.1 godtar også: `/sys/devices/platform/leds`.                                                                                                                                                                                                                                                                                                                                               |
-| `hardware.relay_base_fallbacks`          | Valgfritt, standard `[]`        | Liste med høyst tre stier fra den samme listen over tillatte reléstier. Oppføringene må være unike, og ingen kan gjenta `relay_base`.                                                                                                                                                                                                                                                                                                                                                                    |
-| `hardware.button_led_gpio_base`          | Valgfritt, utelatt som standard | Heltall fra 0 til 4092 som angir den første GPIO-en i en blokk på fire GPIO-er.                                                                                                                                                                                                                                                                                                                                                                                                                          |
-| `hardware.camera`                        | Valgfritt, utelatt som standard | Boolsk verdi med tre tilstander. Et utelatt felt lar Android lete etter kamera, `true` angir et mulig kamera selv når letingen mislykkes, og `false` deaktiverer kameraet. Bildeopptak krever alltid en tilknyttet skjermindikator. Når skjermen er av, kreves også en aktiv LED-indikator. Uten en slik indikator stopper opptaket når skjermen slås av.                                                                                                                                                |
-| `hardware.microphone`                    | Valgfritt, utelatt som standard | `true` angir en verifisert mikrofon, og `false` deaktiverer den. Når feltet utelates, brukes Androids registrering av innebygde mikrofoner, etterfulgt av en opptakskontroll før lytting. Dette er uavhengig av om panelet har kamera.                                                                                                                                                                                                                                                                   |
-| `hardware.camera_lens_offset_px`         | Valgfritt                       | Heltall som angir avstanden i skjermpiksler oppover fra toppen av det aktive skjermområdet til midten av kameralinsen. Kameraindikatoren tegnes som en bue med linsen i sentrum. Dette målet langs skjermrammen plasserer buen og varierer mellom kretskort. Utelat feltet hvis du ikke har målt avstanden. Indikatoren bruker da en standardverdi.                                                                                                                                                      |
-| `hardware.touch_click_gain`              | Valgfritt, standard `0.2`       | Tall fra 0,05 til og med 1,0. Justerer volumet på klikklyden ved berøring for kretskort der systemets standardvolum er for høyt eller for lavt.                                                                                                                                                                                                                                                                                                                                                          |
+Mange av valgene her, blant annet for å slå av skjermen og styre releer, krever også en oppføring i `requires.drivers`. Se [drivertabellen](#conditional-driver-requirements).
+
+| Felt                                     | Krav                           | Type og validering                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| ---------------------------------------- | ------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `platform.su_form`                       | Obligatorisk                   | `none`, `android` eller `toolbox`.                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| `platform.app_can_su`                    | Obligatorisk                   | Boolsk verdi. Må være `false` når `su_form` er `none`. Kan være `false` med `android` eller `toolbox`.                                                                                                                                                                                                                                                                                                                                                                                              |
+| `platform.has_recents`                   | Valgfritt, standard `true`     | Boolsk verdi.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| `platform.has_native_navbar`             | Valgfritt                      | Boolsk verdi som overstyrer panelappens egen kontroll. Utelat feltet for å beholde kontrollen.                                                                                                                                                                                                                                                                                                                                                                                                      |
+| `platform.launcher.vendor_home_packages` | Valgfritt, tom som standard    | Liste med høyst 8 unike Android-pakkenavn. Oppgi leverandørens startskjermapper som ikke fungerer som appmenyer. Knappen Appstarter på navigasjonslinjen hopper over dem og åpner panelets appstarter hvis ingen annen app oppfyller kravene.                                                                                                                                                                                                                                                       |
+| `hardware.led`                           | Obligatorisk                   | YAML-ordbok.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| `hardware.led.mechanism`                 | Obligatorisk                   | `none`, `autodetect`, `rk3576-ioctl`, `rk3576-ioctl-daemon` eller `sysfs-daemon`. Mekanismer som bare virker via en bakgrunnstjeneste, avvises når `platform.app_can_su` er `true`.                                                                                                                                                                                                                                                                                                                 |
+| `hardware.led.transfer`                  | Valgfritt, standard `identity` | Overføringskurve, for eksempel `identity`, `rk3576-four-bit`, `perceptual`, `gamma` eller målepunkter (`points`). Skjemaet fra appen viser parameterne.                                                                                                                                                                                                                                                                                                                                             |
+| `hardware.screen_off`                    | Obligatorisk                   | Driver for å slå av skjermen, for eksempel `brightness-zero`, `su-blpower`, `daemon-blpower`, `keyevent`, `screen-timeout`, `device-admin`, `vendor-rpc` eller `accessibility-lock` (1.0.9 og nyere). `vendor-rpc` krever også `platform.launcher.vendor_service`, en YAML-ordbok med leverandørappens `activity` (for eksempel `com.example.app/.MainActivity`) og lokal TCP-port (`port`). Kravene til tilgang og vekking varierer med driveren. Sjekk skjemaet fra appen og test på maskinvaren. |
+| `hardware.has_button_backlight`          | Valgfritt, standard `false`    | Boolsk verdi. `true` aktiverer bakgrunnsbelysning av knapper via hjelpetjenesten.                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| `hardware.local_wake`                    | Valgfritt                      | Unike verdier som angir hva som vekker et helt mørkt panel. Velg blant `touch`, `proximity` (en håndbevegelse etter kalibrering) og `button` (fysisk knapp). Utelat feltet hvis metodene er ukjente. En tom liste eller null betyr at bare Home Assistant kan vekke panelet.                                                                                                                                                                                                                        |
+| `hardware.zigbee_gateway_dir`            | Valgfritt                      | Bare `/vendor/bin/siliconlabs_host`.                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
+| `hardware.relay_base`                    | Valgfritt                      | Én av stiene `/sys/class/relay`, `/sys/class/st_relay` eller `/sys/class/strelay`. Panelapp 1.0.7 og nyere godtar også `/sys/devices/platform/leds`.                                                                                                                                                                                                                                                                                                                                                |
+| `hardware.relay_base_fallbacks`          | Valgfritt, standard `[]`       | Liste med høyst tre unike stier fra samme utvalg, uten å gjenta `relay_base`.                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| `hardware.relay_polarity`                | Valgfritt, standard `normal`   | Panelapp 1.1 og nyere. `normal` (1 er på) eller `inverted` (0 er på). Feil verdi snur virkemåten til alle releene.                                                                                                                                                                                                                                                                                                                                                                                  |
+| `hardware.button_led_gpio_base`          | Valgfritt                      | Heltall fra 0 til 4092 som angir den første av fire GPIO-er.                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| `hardware.camera`                        | Valgfritt                      | Boolsk verdi. Utelat feltet for å bruke kameraene Android viser. `true` angir et mulig kamera selv om Android ikke viser noen, og `false` skjuler det. Opptak krever alltid en indikator på skjermen. Når skjermen er av, kreves også en aktiv LED-indikator, ellers stopper opptaket.                                                                                                                                                                                                              |
+| `hardware.microphone`                    | Valgfritt                      | `true` angir en verifisert mikrofon, og `false` skjuler den. Utelat feltet for å bruke mikrofonen Android viser, etter en opptakskontroll.                                                                                                                                                                                                                                                                                                                                                          |
+| `hardware.camera_lens_offset_px`         | Valgfritt                      | Heltall som angir avstanden i skjermpiksler oppover fra toppen av det aktive skjermområdet til midten av kameralinsen. Bestemmer plasseringen av lyset som viser at kameraet er i bruk. Utelat feltet hvis du ikke har målt avstanden. Indikatoren bruker da en standardverdi.                                                                                                                                                                                                                      |
+| `hardware.touch_click_gain`              | Valgfritt, standard `0.2`      | Tall fra 0,05 til og med 1,0. Justerer volumet på klikklyden ved berøring.                                                                                                                                                                                                                                                                                                                                                                                                                          |
 
 <a id="sensors-and-identity"></a>
 
 ### `sensors` og `identity`
 
-| Felt                            | Krav                               | Type og validering                                                                                                                                                                                  |
-| ------------------------------- | ---------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `sensors.proximity_technology`  | Valgfritt, utelatt som standard    | Streng på 1 til 100 tegn med minst ett tegn som ikke er blanktegn, uten kontrolltegn fra C0 eller DEL. Når feltet er angitt, skal Androids nærhetssensor brukes.                                    |
-| `sensors.proximity_gpio`        | Valgfritt, utelatt som standard    | Heltall fra 0 til 4095 for den støttede binære GPIO-metoden med root-tilgang.                                                                                                                       |
-| `sensors.light_technology`      | Valgfritt, utelatt som standard    | Streng på 1 til 100 tegn med minst ett tegn som ikke er blanktegn, uten kontrolltegn fra C0 eller DEL. Når feltet er angitt, skal Androids sensor for omgivelseslys brukes.                         |
-| `sensors.vi530x`                | Valgfritt, standard `false`        | Boolsk verdi. Gjør en VI530x-avstandskilde som måler lysets flytid tilgjengelig via hjelpetjenesten. Kilden startes via ioctl, og målingene leses jevnlig. Krever den autentiserte hjelpetjenesten. |
-| `sensors.cht8305`               | Valgfritt, standard `false`        | Boolsk verdi. Aktiverer en bestemt CHT8305-kompatibel kilde for romklima som kjernen støtter via den autentiserte hjelpetjenesten.                                                                  |
-| `sensors.room_temp_offset_c`    | Valgfritt, standard `0.0`          | Endelig tall fra −30 til og med 30 °C.                                                                                                                                                              |
-| `identity.manufacturer`         | Valgfritt, utelatt som standard    | Streng på 1 til 100 tegn med minst ett tegn som ikke er blanktegn, uten kontrolltegn fra C0 eller DEL. Når feltet utelates, bestemmes produsenten under kjøring.                                    |
-| `identity.model`                | Valgfritt, utelatt som standard    | Streng på 1 til 100 tegn med minst ett tegn som ikke er blanktegn, uten kontrolltegn fra C0 eller DEL. Når feltet utelates, bestemmes modellen under kjøring.                                       |
-| `identity.model_label_strategy` | Valgfritt, standard `display-name` | `display-name` eller `nspanel-product-version`.                                                                                                                                                     |
+| Felt                            | Krav                               | Type og validering                                                                                    |
+| ------------------------------- | ---------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| `sensors.proximity_technology`  | Valgfritt                          | Ren tekst på 1 til 100 tegn. Angir en nærhetssensor i Android.                                        |
+| `sensors.proximity_gpio`        | Valgfritt                          | Heltall fra 0 til 4095. Krever root-tilgang.                                                          |
+| `sensors.light_technology`      | Valgfritt                          | Ren tekst på 1 til 100 tegn. Angir en lyssensor i Android.                                            |
+| `sensors.vi530x`                | Valgfritt, standard `false`        | Boolsk verdi. VI530x-avstandssensor som måler lysets flytid. Krever den autentiserte hjelpetjenesten. |
+| `sensors.cht8305`               | Valgfritt, standard `false`        | Boolsk verdi. CHT8305-kompatibel sensor for romklima. Krever den autentiserte hjelpetjenesten.        |
+| `sensors.room_temp_offset_c`    | Valgfritt, standard `0.0`          | Endelig tall fra −30 til og med 30 °C.                                                                |
+| `identity.manufacturer`         | Valgfritt                          | Ren tekst på 1 til 100 tegn. Produsenten registreres automatisk hvis feltet utelates.                 |
+| `identity.model`                | Valgfritt                          | Ren tekst på 1 til 100 tegn. Modellen registreres automatisk hvis feltet utelates.                    |
+| `identity.model_label_strategy` | Valgfritt, standard `display-name` | `display-name` eller `nspanel-product-version`.                                                       |
 
-En lagret revisjon med skjema 2 kan inneholde `proximity_near_below`, `proximity_near_raw`, `proximity_far_raw` eller `proximity_graded_strategy`. Innleseren godtar disse utgåtte nøklene bare av hensyn til kompatibilitet. De ignoreres ved innlesing og utelates ved serialisering av et profildokument. Ved eksport av en uforanderlig lagret revisjon bevares de opprinnelige bytene. Det separate feltet `sensors.proximity_calibration` kan angi målte kalibreringsverdier som standard for egnede, aktive kilder. Appen kontrollerer kilden før den rapporterer normaliserte verdier, og kan bruke kalibrering som er lagret via det veiledede oppsettet.
+`nspanel-product-version` leser NSPanel-varianten og fastvarebetegnelsen fra panelets produktversjon.
+
+`sensors.proximity_calibration` kan angi målte kalibreringsverdier som standard for egnede, aktive kilder.
+
+Fire utgåtte nøkler godtas fortsatt, men ignoreres. Det gjelder `proximity_near_below`, `proximity_near_raw`, `proximity_far_raw` og `proximity_graded_strategy`.
 
 <a id="input-cpu-and-display"></a>
 
 ### `input`, `cpu` og `display`
 
-| Felt                                | Krav                                            | Type og validering                                                                                                                                                                                         |
-| ----------------------------------- | ----------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `input.evdev_buttons`               | Valgfritt, standard `[]`                        | Liste med høyst 32 objekter for evdev-tilordninger. Dupliserte `(sw, code)`-par avvises selv om enhetsnodene er ulike. Tilordninger med ulike `device_name`-verdier kan bruke samme par.                   |
-| `input.evdev_buttons[].node`        | Obligatorisk med mindre `device_name` er angitt | Streng som samsvarer med `/dev/input/eventN`, der `N` består av 1 til 3 desimalsifre. Ingen andre enhetsstier godtas.                                                                                      |
-| `input.evdev_buttons[].device_name` | Obligatorisk med mindre `node` er angitt        | Det nøyaktige navnet på inndataenheten i Android, høyst 128 tegn. Tastene kommer via Androids `AccessibilityService`, uten hjelpetjenesten. Kan ikke kombineres med `node`, `grab: true` eller `sw: true`. |
-| `input.evdev_buttons[].code`        | Obligatorisk for hver oppføring                 | Heltall fra 1 til 767 for Linux-koden til en inndata- eller bryterhendelse.                                                                                                                                |
-| `input.evdev_buttons[].grab`        | Obligatorisk for hver oppføring                 | Boolsk verdi. Sann ber om eksklusiv tilgang med `EVIOCGRAB`.                                                                                                                                               |
-| `input.evdev_buttons[].event_type`  | Obligatorisk for hver oppføring                 | Streng på høyst 64 tegn som samsvarer med `KEYCODE_[A-Z0-9_]+`.                                                                                                                                            |
-| `input.evdev_buttons[].sw`          | Valgfritt, standard `false`                     | Boolsk verdi. Usann velger `EV_KEY`, og sann velger `EV_SW`.                                                                                                                                               |
-| `input.evdev_buttons[].release`     | Valgfritt, standard `false`                     | Boolsk verdi. Sann rapporterer også når tasten slippes, som verdien av `event_type` etterfulgt av `_RELEASED`.                                                                                             |
-| `cpu.governors`                     | Valgfritt, utelatt som standard                 | YAML-ordbok med `Performance`, `Efficiency` og `Auto` som eneste tillatte nøkler. Hver verdi er navnet på en regulator for prosessorfrekvens på 1 til 32 tegn som samsvarer med `[a-z][a-z0-9_-]*`.        |
-| `display.physical_ppi`              | Valgfritt, utelatt som standard                 | Heltall fra 50 til 1000.                                                                                                                                                                                   |
+| Felt                                | Krav                                            | Type og validering                                                                                                                                                                                                 |
+| ----------------------------------- | ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `input.evdev_buttons`               | Valgfritt, standard `[]`                        | Liste med høyst 32 objekter for evdev-tilordninger. Dupliserte `(sw, code)`-par avvises selv om enhetsnodene er ulike. Tilordninger med ulike `device_name`-verdier kan bruke samme par.                           |
+| `input.evdev_buttons[].node`        | Obligatorisk med mindre `device_name` er angitt | Streng som samsvarer med `/dev/input/eventN`, der `N` består av 1 til 3 sifre.                                                                                                                                     |
+| `input.evdev_buttons[].device_name` | Obligatorisk med mindre `node` er angitt        | Det nøyaktige navnet på inndataenheten i Android, høyst 128 tegn. Tastehendelsene mottas via Androids `AccessibilityService`, uten hjelpetjenesten. Kan ikke kombineres med `node`, `grab: true` eller `sw: true`. |
+| `input.evdev_buttons[].code`        | Obligatorisk                                    | Heltall fra 1 til 767 for Linux-koden til en inndata- eller bryterhendelse.                                                                                                                                        |
+| `input.evdev_buttons[].grab`        | Obligatorisk                                    | Boolsk verdi. Verdien true ber om eksklusiv tilgang med `EVIOCGRAB`.                                                                                                                                               |
+| `input.evdev_buttons[].event_type`  | Obligatorisk                                    | Streng på høyst 64 tegn som samsvarer med `KEYCODE_[A-Z0-9_]+`.                                                                                                                                                    |
+| `input.evdev_buttons[].sw`          | Valgfritt, standard `false`                     | Boolsk verdi. Verdien false velger `EV_KEY`, og true velger `EV_SW`.                                                                                                                                               |
+| `input.evdev_buttons[].release`     | Valgfritt, standard `false`                     | Boolsk verdi. Med verdien true rapporteres også tastens slipp som `event_type` etterfulgt av `_RELEASED`.                                                                                                          |
+| `cpu.governors`                     | Valgfritt                                       | YAML-ordbok med `Performance`, `Efficiency` og `Auto` som eneste tillatte nøkler. Hver verdi er navnet på en regulator for prosessorfrekvens på 1 til 32 tegn som samsvarer med `[a-z][a-z0-9_-]*`.                |
+| `display.physical_ppi`              | Valgfritt                                       | Heltall fra 50 til 1000.                                                                                                                                                                                           |
 
 ### `provisioning`
 
-| Felt                                          | Krav                                                         | Type og validering                                                                                                                                                                                          |
-| --------------------------------------------- | ------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `provisioning.access.shizuku`                 | Utgått kompatibilitetsfelt                                   | Gamle verdier godtas og ignoreres. De gir ingen tilgangsmulighet under kjøring.                                                                                                                             |
-| `provisioning.software`                       | Valgfritt, standard `{}`                                     | YAML-ordbok for programvareregler som kjernen styrer.                                                                                                                                                       |
-| `provisioning.software.webview.artifact`      | Valgfritt, utelatt som standard                              | En ID fra tabellen nedenfor for et bygg som kjernen definerer. Profilen kan ikke angi URL, versjon eller signaturens hash.                                                                                  |
-| `provisioning.software.companion.max_version` | Obligatorisk når `provisioning.software.companion` er angitt | Utgivelsesversjon adskilt med punktum, med samme syntaks og grense på 64 tegn som `requires.min_core_version`.                                                                                              |
-| `provisioning.display.density`                | Valgfritt, utelatt som standard                              | Heltall fra 80 til 640 dpi eller den navngitte strategien `nspanel-variant`.                                                                                                                                |
-| `provisioning.display.font_scale`             | Valgfritt, utelatt som standard                              | Endelig tall fra 0,5 til og med 1,5.                                                                                                                                                                        |
-| `provisioning.packages`                       | Valgfritt, standard `[]`                                     | Liste med 0 til 128 objekter som beskriver ønsket pakketilstand.                                                                                                                                            |
-| `provisioning.packages[].package`             | Obligatorisk for hver oppføring                              | Unikt Android-pakkenavn som samsvarer med `[A-Za-z][A-Za-z0-9_]*(\.[A-Za-z0-9_]+)+`.                                                                                                                        |
-| `provisioning.packages[].desired_state`       | Valgfritt, standard `disabled`                               | `disabled`. Beskriver ønsket tilstand uten å gi samtykke til å gjennomføre endringen.                                                                                                                       |
-| `provisioning.packages[].importance`          | Valgfritt, standard `optional`                               | `recommended` eller `optional`. Viktighetsgraden påvirker bare hvordan valget vises, og fører aldri til at endringen brukes som standard.                                                                   |
-| `provisioning.packages[].tags`                | Valgfritt, standard `[]`                                     | Liste med høyst åtte etiketter. Hver etikett har 1 til 24 tegn, begynner med en liten ASCII-bokstav og kan deretter bare ha små bokstaver, sifre eller `-`.                                                 |
-| `provisioning.packages[].note`                | Valgfritt, tom streng som standard                           | Streng på høyst 500 tegn. Merknader gir utfyllende forklaringer og kan ikke angi prosedyrer.                                                                                                                |
-| `provisioning.recipes`                        | Valgfritt, standard `[]`                                     | Liste med høyst 32 valg av oppskrifter som kjernen definerer.                                                                                                                                               |
-| `provisioning.recipes[].id`                   | Obligatorisk for hver oppføring                              | Unik registrert ID. Skjema 2 kjenner `nspanel-pro.watchdog-e2big-repair` og `tpa10.vendor-stack-minimize`. Oppskriftsoppføringene kan ikke ha argumenter, kommandoer, URL-er eller arbeidsflytdefinisjoner. |
+| Felt                                          | Krav                                                         | Type og validering                                                                                                                                                                    |
+| --------------------------------------------- | ------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `provisioning.access.shizuku`                 | Utgått                                                       | Godtas og ignoreres.                                                                                                                                                                  |
+| `provisioning.software`                       | Valgfritt, standard `{}`                                     | YAML-ordbok.                                                                                                                                                                          |
+| `provisioning.software.webview.artifact`      | Obligatorisk når `provisioning.software.webview` er angitt   | En ID fra tabellen nedenfor.                                                                                                                                                          |
+| `provisioning.software.companion.max_version` | Obligatorisk når `provisioning.software.companion` er angitt | Samme syntaks og lengdegrense som `requires.min_core_version`.                                                                                                                        |
+| `provisioning.display.density`                | Valgfritt                                                    | Heltall fra 80 til 640 dpi eller `nspanel-variant`.                                                                                                                                   |
+| `provisioning.display.font_scale`             | Valgfritt                                                    | Endelig tall fra 0,5 til og med 1,5.                                                                                                                                                  |
+| `provisioning.packages`                       | Valgfritt, standard `[]`                                     | Liste med høyst 128 pakkeobjekter.                                                                                                                                                    |
+| `provisioning.packages[].package`             | Obligatorisk                                                 | Unikt Android-pakkenavn som samsvarer med `[A-Za-z][A-Za-z0-9_]*(\.[A-Za-z0-9_]+)+`.                                                                                                  |
+| `provisioning.packages[].desired_state`       | Valgfritt, standard `disabled`                               | `disabled`. Beskriver ønsket tilstand uten å gi samtykke til å gjennomføre endringen.                                                                                                 |
+| `provisioning.packages[].importance`          | Valgfritt, standard `optional`                               | `recommended` eller `optional`. Påvirker bare hvordan valget vises. Endringen gjennomføres aldri som standard.                                                                        |
+| `provisioning.packages[].tags`                | Valgfritt, standard `[]`                                     | Liste med høyst åtte etiketter. Hver etikett består av 1 til 24 små ASCII-bokstaver, sifre eller `-` og begynner med en bokstav.                                                      |
+| `provisioning.packages[].note`                | Valgfritt, tom streng som standard                           | Streng på høyst 500 tegn.                                                                                                                                                             |
+| `provisioning.recipes`                        | Valgfritt, standard `[]`                                     | Liste med høyst 32 oppskrifter.                                                                                                                                                       |
+| `provisioning.recipes[].id`                   | Obligatorisk                                                 | Unik registrert ID. Skjema 2 kjenner `nspanel-pro.watchdog-e2big-repair` og `tpa10.vendor-stack-minimize`. Argumenter, kommandoer, URL-er og arbeidsflytdefinisjoner er ikke tillatt. |
 
-WebView-ID-ene nedenfor viser til bygg og kompatibilitetsopplysninger som er definert i kjernen.
+`nspanel-variant` velger den dokumenterte tettheten for 86P eller 120P ut fra panelets produktversjon.
 
-| Artefakt-ID           | Bygg definert i kjernen                                                                                     |
+`provisioning.software.webview.artifact` godtar følgende ID-er.
+
+| Artefakt-ID           | Bygg                                                                                                        |
 | --------------------- | ----------------------------------------------------------------------------------------------------------- |
 | `lineageos-138-arm`   | LineageOS System WebView `138.0.7204.63`, ARM-ABI-ene `armeabi-v7a` og `arm64-v8a`, Android 8–9.            |
 | `lineageos-150-arm`   | LineageOS System WebView `150.0.7871.63`, ARM-ABI-en `armeabi-v7a`, Android 10 eller nyere.                 |
 | `lineageos-150-arm64` | LineageOS System WebView `150.0.7871.63`, ARM-ABI-ene `armeabi-v7a` og `arm64-v8a`, Android 10 eller nyere. |
 | `lineageos-156-arm`   | LineageOS System WebView `156.0.8078.47`, ARM-ABI-en `armeabi-v7a`, Android 10 eller nyere.                 |
 
-Feltet for WebView-artefakt velger et bygg med nedlasting, kontrollsum, pakke, versjon og signatar som er kompilert inn i kjernen. En panelappoppdatering startet fra Home Assistant kan også installere en kompatibel WebView. Hvis oppdateringen ikke fullføres, velger du **Prøv på nytt** i reparasjonen for den aktuelle oppdateringen. Import eller aktivering av en profil starter ingen oppdatering. Se [Oppdater systemets WebView](/nb/hardware/guides/update-the-webview/).
+Import eller aktivering av en profil starter ingen oppdatering. Se [Oppdater systemets WebView](/nb/hardware/guides/update-the-webview/).
 
 <a id="conditional-driver-requirements"></a>
 
 ### Betingede driverkrav
 
-Alle drivere som velges gjennom utfylte felt, må stå i `requires.drivers`. Driverkatalogen fra appen angir hvilke tilganger hver driver krever. Flere metoder bruker Android eller en leverandørtjeneste og fungerer uten root.
+Driverne er innebygd i panelappen. Alle drivere som velges gjennom utfylte felt, må stå i `requires.drivers`. Flere fungerer uten root-tilgang.
 
 | Betingelse i profilen                                                         | Påkrevd driver              |
 | ----------------------------------------------------------------------------- | --------------------------- |
@@ -240,7 +268,7 @@ Alle drivere som velges gjennom utfylte felt, må stå i `requires.drivers`. Dri
 | `hardware.screen_off: screen-timeout`                                         | `screen.screen-timeout`     |
 | `hardware.screen_off: device-admin`                                           | `screen.device-admin`       |
 | `hardware.screen_off: vendor-rpc`                                             | `screen.vendor-rpc`         |
-| `hardware.screen_off: accessibility-lock` (1.1)                               | `screen.accessibility-lock` |
+| `hardware.screen_off: accessibility-lock` (1.0.9 og nyere)                    | `screen.accessibility-lock` |
 | `hardware.zigbee_gateway_dir` er angitt                                       | `radio.siliconlabs-host`    |
 | `hardware.relay_base` er angitt, eller `relay_base_fallbacks` har oppføringer | `relay.sysfs`               |
 | `hardware.button_led_gpio_base` er angitt                                     | `relay.gpio-button-led`     |
@@ -253,62 +281,9 @@ Alle drivere som velges gjennom utfylte felt, må stå i `requires.drivers`. Dri
 | `input.evdev_buttons[].device_name` er angitt                                 | `input.android-keys`        |
 | `provisioning.software.webview` er angitt                                     | `update.webview`            |
 
-<a id="syntax-and-storage-quotas"></a>
-
-### Syntaks- og lagringsgrenser
-
-| Omfang                                       | Grense                                                  |
-| -------------------------------------------- | ------------------------------------------------------- |
-| Én rå YAML-revisjon                          | 128 KiB UTF-8-data.                                     |
-| Antall YAML-dokumenter                       | Nøyaktig ett. Tom inndata er ugyldig.                   |
-| YAML-aliaser                                 | Null.                                                   |
-| Nøsting                                      | Høyst 20 nivåer med samlinger.                          |
-| Tolking                                      | Høyst 20 000 tolkehendelser.                            |
-| Én YAML-ordbok eller liste                   | Høyst 512 oppføringer. Enkelte felt har lavere grenser. |
-| Én streng                                    | Høyst 16 384 tegn. Enkelte felt har lavere grenser.     |
-| Katalog med importerte profiler på et panel  | Høyst 128 revisjoner.                                   |
-| Én importert profil-ID på et panel           | Høyst 16 revisjoner.                                    |
-| Lagringsplass for importert YAML på et panel | Høyst 4 MiB totalt.                                     |
-
-<a id="requirements"></a>
-
-## Krav
-
-En profil angir hvilke minimumsegenskaper i kjernen og hvilke innebygde drivere den trenger. Valideringen avviser profilen når et krav ikke kan oppfylles. Et utilgjengelig krav betyr at dette ha-paneld-bygget ikke kjenner den etterspurte mekanismen. En mislykket kontroll på et panel betyr at mekanismen finnes i kjernen, men at panelet ikke kunne bruke den.
-
-Legg bare til krav du har bruk for. Krav om en ubrukt privilegert driver gjør profilen vanskeligere å kjøre og gjennomgå uten å tilføre funksjonalitet.
-
-<a id="match-rules"></a>
-
-## Samsvarsregler
-
-Samsvarsreglene bruker bare de uforanderlige opplysningene `match.any[].all[].field` som ha-paneld gjør tilgjengelige. Listen `match.any` kombinerer grupper med ELLER. Predikatene i gruppens `all`-liste kombineres med OG. Predikatene støtter `equals`, `not_equals` (1.1), `starts_with` og `contains` mot forventede verdier skrevet med små bokstaver. Regulære uttrykk støttes ikke.
-
-Hver gruppe har en `priority` fra 0 til 1000. Av de medfølgende profilene som samsvarer, vinner den med høyest prioritet i en samsvarende gruppe. Ved lik gruppeprioritet avgjør profilens `match.priority`. Hvis de fortsatt står likt, velges Generic som sikker reserve. Bruk høyere gruppeprioritet for eksakte produktidentiteter og lavere prioritet for brede kompatibilitetsregler. En regel som bare matcher `px30`, `rk3326`, `rk3566`, `rk3576` eller et annet referansenavn som brukes om flere produkter, gir for lite grunnlag for maskinvarespesifikke funksjoner.
-
-Samsvar velger en mulig profil. Driverne kontrollerer fortsatt hva som er tilgjengelig på panelet, og appen velger det mest forsiktige resultatet hvis kontrollen og profilens deklarasjon avviker.
-
-<a id="named-model-strategies"></a>
-
-## Navngitte modellstrategier
-
-Skjemaet har verken et generelt uttrykksspråk eller en del for vilkårlige betingede endringer. De navngitte strategiene er avgrensede og definert i kjernen.
-
-- `identity.model_label_strategy: nspanel-product-version` tolker NSPanel-varianten og fastvarebetegnelsen.
-- `provisioning.display.density: nspanel-variant` velger den dokumenterte tettheten for 86P eller 120P.
-- Standardverdien `display-name` og faste heltallsverdier krever ingen slik omforming.
-
-`hardware.relay_base_fallbacks` er en avgrenset liste med kjente og støttede alternative navn på reléklasser. Feltet kan ikke angi et uttrykk eller søke fritt etter stier.
-
-Strategiene er avgrensede omforminger som er kompilert inn i kjernen og navngitt i skjemaet. Profilen kan ikke levere egne skript. Strategiene kan ikke utføre I/O eller kalle drivere. Skjemaet fra appen beskriver hvilke strategier og inndata som støttes.
-
-Lag egne profiler når ingen navngitt strategi dekker forskjellen, eller når produktene krever ulike innebygde drivere, tilgangsnivåer, forutsetninger for gjenoppretting eller dokumentasjon som må vedlikeholdes separat.
-
 <a id="capabilities-and-compiled-drivers"></a>
 
 ## Funksjoner og innebygde drivere
-
-En funksjonsdeklarasjon inneholder maskinvarefakta og ved behov en driver-ID med parametere av angitte typer. Driver-ID-er viser til implementasjoner kompilert inn i ha-paneld. Driveren validerer stier, verdiområder, hendelseskoder, pakkenavn og andre sikkerhetskritiske inndata. Stier som krever privilegier, velges fra kjernens lister over tillatte stier. De bevarte metadataene `provisioning.software.webview.artifact` viser til en URL, en versjon, en kontrollsum for artefakten og hashen til signataren. Disse opplysningene kompileres inn i og gjennomgås sammen med kjernen. Profilen kan ikke endre dette tillitsgrunnlaget. En oppdatering som eieren starter, sjekker den installerte leverandøren og kompatibiliteten før artefakten brukes. Profilen kan ikke angi en annen nedlasting eller et annet tillitsgrunnlag.
 
 En profil kan ikke inneholde følgende.
 
@@ -316,39 +291,44 @@ En profil kan ikke inneholde følgende.
 - Kommandonavn for hjelpetjenesten
 - Vilkårlige lese- eller skriveoperasjoner i filsystemet
 - Native biblioteker, ioctl-numre eller nyttelaster i byteformat
-- APK-URL-er, signatarhasher eller nye oppdateringsartefakter
+- APK-URL-er, hashverdier for signatører eller nye oppdateringsartefakter
 - Kjørbare uttrykk med tilgang til nettverk, filsystem, prosesser, refleksjon eller klokke
 - Påloggingsopplysninger, Home Assistant-tokener eller MQTT-konfigurasjon
 
-En deklarert funksjon er foreløpig bare en kandidat frem til driveren bekrefter den. Grensesnittet og diagnostikken bør skille mellom **deklarert**, **tilgjengelig**, **utilgjengelig** og **mangler tilgang**. YAML alene kan ikke bekrefte funksjonen.
+At en funksjon er angitt i profilen, beviser ikke at den virker.
+
+<a id="match-rules"></a>
+
+## Samsvarsregler
+
+Panelet velger det første alternativet som gjelder.
+
+1. En gyldig profil du har valgt, låst til en bestemt revisjon.
+2. En medfølgende profil (innebygd i appen) som samsvarer nøyaktig med produktet.
+3. En medfølgende reserveprofil for kompatibilitet.
+4. Generic.
+
+Av de medfølgende profilene som samsvarer, vinner den med høyest prioritet i en samsvarende gruppe. Ved lik gruppeprioritet avgjør profilens `match.priority`. Hvis de fortsatt står likt, velges Generic.
+
+Panelet velger aldri en importert profil automatisk, uansett prioritet. Du må velge den selv, og reglene må samsvare med panelet.
+
+I panelapp 1.0 lagrer du profilen og velger deretter **Aktiver** på siden **Profil**. Noen må være ved panelet. Se [Panelapp 1.0](/nb/reference/profiles/#panel-app-10).
+
+I Panel Assistant 1.1 åpner du **Alle paneler** → **Profiler** for å velge en profil for ett panel eller en paneltype. Når du lagrer en endring i en delt profil der, oppdateres panelene som bruker den, automatisk.
 
 <a id="compatibility-behaviour"></a>
 
 ## Håndtering av kompatibilitet
 
-Ved kompatibilitetsfeil holder ha-paneld profilen inaktiv og lar panelet starte.
+En inkompatibel profil hindrer ikke panelappen i å starte.
 
-- Skjema `2` er det eneste godkjente dokumentspråket. Lagrede revisjoner med skjema 1 kan fortsatt vises i listen, eksporteres og slettes, men kan ikke aktiveres. Velges en inkompatibel revisjon, går appen tilbake til en kompatibel sist fungerende revisjon med skjema 2, en samsvarende medfølgende profil eller den medfølgende `generic.yaml`.
+- Revisjoner med skjema 1 kan vises i listen, eksporteres og slettes, men ikke aktiveres.
 - En ukjent påkrevd driver eller omforming hindrer aktivering.
-- Appen validerer installerte lokale revisjoner på nytt etter en oppdatering.
-- Den opprinnelige YAML-en og innholdshashen kan fortsatt identifiseres etter validering og normalisering.
+- Panelet kontrollerer de lokale revisjonene på nytt etter en appoppdatering.
+- Hvis den valgte revisjonen er inkompatibel, bruker panelet sist fungerende revisjon, en samsvarende medfølgende profil eller Generic.
 - Ved en aktiveringsfeil går appen tilbake til sist fungerende revisjon.
-- Hvis ingen panelspesifikk profil kan kjøres, starter ha-paneld med den forsiktige oppførselen i den medfølgende `generic.yaml`. Hvis reserveprofilen mangler eller er skadet, holder en nødkonfigurasjon uten maskinvarefunksjoner det lokale administrasjonsgrensesnittet tilgjengelig, uten å deklarere panelmaskinvare.
-
-Innholdshasher og eventuelle separat publiserte signaturer har ulike formål. I panelets egen aktiveringstransaksjon identifiserer revisjonshashen nøyaktig hvilken YAML som ble lagret og valgt. En ekstern signatur kan bidra til å identifisere en utgiver. Profilinnleseren bruker den aldri til å avgjøre hvilke tilganger som er tillatt. Verken hash eller signatur gir root-tilgang eller tillatelse til å hoppe over validering og bekreftelse.
-
-<a id="matching-precedence"></a>
-
-## Prioritert rekkefølge ved profilvalg
-
-Denne rekkefølgen hindrer at fellesskapsfiler automatisk overtar på kjente produkter.
-
-1. Et eksplisitt, gyldig administratorvalg låst til en eksakt medfølgende eller lokal revisjon.
-2. Automatisk eksakt samsvar med en medfølgende profil.
-3. Automatisk bruk av en medfølgende reserveprofil for kompatibilitet.
-4. Generic.
-
-Samsvarsregler for lokale profiler og fellesskapsprofiler vurderes bare ved forhåndsvisning og sammenligning. De inngår aldri i det automatiske profilvalget, så import eller lagring av en fil kan ikke overstyre gjenkjenningen av medfølgende profiler. Aktivering krever alltid et eksplisitt valg av en bestemt revisjon.
+- Hvis ingen panelspesifikk profil kan kjøres, bruker panelet den medfølgende `generic.yaml`.
+- Hvis filen mangler eller er skadet, er de lokale administrasjonssidene fortsatt tilgjengelige uten maskinvarefunksjoner.
 
 <a id="compatibility-checklist-for-authors"></a>
 
@@ -356,11 +336,10 @@ Samsvarsregler for lokale profiler og fellesskapsprofiler vurderes bare ved forh
 
 Kontroller følgende før du deler en ny revisjon.
 
-- Skjema `2` og hvert felt valideres på den eldste kjerneversjonen filen oppgir å støtte.
-- Alle påkrevde drivere finnes i denne versjonen.
-- Testdata med eksakte fingeravtrykk dekker hver modell og fastvarefamilie du oppgir å støtte.
-- Testdata som nesten samsvarer, gir ikke treff på et annet produkt med samme SoC.
-- Hver overgang i en navngitt strategi er testet rett under, på og rett over grensen der det er relevant.
-- Hver eksakte samsvarsgruppe har høyere gruppeprioritet enn sin brede kompatibilitetsregel, og testdata dekker overlapping mellom profiler.
-- Profilen fungerer med utilgjengelig valgfri maskinvare og manglende tilgang uten å blokkere oppstart.
-- Det er fortsatt mulig å gå tilbake til den forrige aktive revisjonen.
+- Alle felt og påkrevde drivere fungerer i den eldste versjonen av panelappen som filen oppgir å støtte.
+- Det finnes en test for eksakt samsvar for hver modell og fastvarefamilie du oppgir å støtte.
+- Filen gir ikke treff på et annet produkt med samme SoC.
+- Hver navngitte strategi, for eksempel `nspanel-variant`, er testet rett under, på og rett over overgangsgrensen.
+- Hver gruppe med eksakt samsvar har høyere prioritet enn den brede reserveregelen, og kollisjoner med andre profiler er testet.
+- Manglende valgfri maskinvare eller tilgang hindrer ikke oppstart.
+- Du kan fortsatt gå tilbake til forrige revisjon.

@@ -1,80 +1,99 @@
 ---
 title: Sikkerhedsmodel
-description: Panelappens tillidsmodel, angrebsflade, browserkontroller og sikkerhedsbeslutningerne bag dem.
-sourceCommit: faf4749b709b6d8fed83947ab1c421315c48c77d
+description: Sådan begrænser du adgangen til et panel, hvad panelappen åbner på dit netværk, og hvordan hver del er beskyttet.
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-ha-paneld kører som en forgrundstjeneste på et vægpanel. Tjenesten stiller en lokal webtjeneste til rådighed på port `8888` som standard, en root-hjælpeproces og et CDP/DevTools-relæ, som kan aktiveres efter behov. Panel Assistants sidepanel viser panelets egne sider og sender administrationsanmodninger via panelets godkendte forbindelse til Home Assistant. Anmodningerne bruger Home Assistants administratorrettigheder og kræver ingen særskilte legitimationsoplysninger til integrationen. Direkte adgang til panelets webtjeneste bygger på et betroet lokalnetværk.
+Hold panelet på et betroet netværk, og brug din router eller firewall til at [begrænse, hvilke enheder der kan nå det](/da/manage/panel-security/#put-the-panel-on-a-separate-network).
 
-<a id="trust-model"></a>
+Panelets webtjeneste bruger ukrypteret HTTP. En enhed på dit netværk kan nå den uden at logge ind.
 
-## Tillidsmodel
+Kontrollér derefter følgende:
 
-Panelet og Home Assistant er normalt på et **betroet lokalnetværk**, og appen parres med Home Assistant uden et særskilt API-token til panelet. En angriber med root- eller filadgang på selve panelet er uden for modellen, da vedkommende allerede har kontrol over enheden. Modellen har også tillid til software, der allerede kører på panelet, fordi anmodninger via loopback ikke med sikkerhed kan knyttes til en bestemt Android-app.
+- **[Ældre REST API](/da/reference/api/#the-rest-api-is-deprecated)**: Slået fra som standard med panelapp 1.1 og Panel Assistant 1.1 som administrator af panelet.
+- **Tillad installation af APK-filer på dette panel**: Slået til som standard. Fjern markeringen for at slå **Installér en APK-fil** fra.
+- **ADB over netværk**: Indstillingen er slået fra som standard, men en ny installation via USB forsøger at åbne ADB på port 5555. ADB, som panelets egen firmware åbner, forbliver åben.
+- **[Stemmeassistent](/da/manage/voice-assistant/#turn-it-on)**: På mange paneler med mikrofon er den slået til fra starten og lytter efter et aktiveringsord.
+- **Hold ADB slået fra**: Slået fra som standard på understøttede paneler med root. Funktionen lukker ADB, mens panelet er forbundet til Home Assistant. ADB kan åbne igen, hvis forbindelsen afbrydes.
 
-:::caution
-En enhed på lokalnetværket kan nå panelets lokale webtjeneste uden godkendelse. Brug netværkssegmentering til at begrænse, hvilke enheder der kan oprette forbindelse ([beslutning 2](#decisions)). Med panelapp 1.1 og Panel Assistant 1.1 som administrator af panelet er det [ældre REST API](/da/reference/api/#the-rest-api-is-deprecated) slået fra som standard.
-:::
+<a id="who-the-panel-trusts"></a>
 
-<a id="attack-surface"></a>
+## Hvem panelet har tillid til
 
-## Angrebsflade
+- **Panel Assistant**: Anmodninger bruger panelets godkendte forbindelse til Home Assistant og kræver administratorrettigheder i Home Assistant.
+- **Dit lokalnetværk**: Webtjenesten har hverken et API-token eller en liste over tilladte enheder. Home Assistants IP-tilladelsesliste og `ip_ban` gælder ikke for den.
+- **Software på panelet**: Panelet har tillid til de apps, der allerede er installeret. Sikkerhedsmodellen omfatter hverken angribere med root- eller filadgang eller kryptering af gemte legitimationsoplysninger.
 
-| Flade                                                           | Adgang                                                                                                                                                                                                                                             | Bemærkninger                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
-| --------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Lokal webtjeneste (som standard `:8888`)**                    | Ingen godkendelse. Lytter på både IPv4 og IPv6 (`::`)                                                                                                                                                                                              | Har tillid til klienter på lokalnetværket. Med panelapp 1.1 og Panel Assistant 1.1 som administrator af panelet er det ældre REST API slået fra som standard.                                                                                                                                                                                                                                                                                                                                                          |
-| **Import og aktivering af runtimeprofiler**                     | HTTP på et betroet lokalnetværk, med udtrykkelig aktivering                                                                                                                                                                                        | YAML behandles som data, der ikke er betroet. Det vises i forhåndsvisningen, valideres, gemmes som uforanderlige versioner og aktiveres udtrykkeligt. Det kan kun vælge kompilerede drivere og kan ikke give rettigheder.                                                                                                                                                                                                                                                                                              |
-| **CDP / WebView DevTools-relæ `:9222`**                         | Startes efter anmodning fra panelets sider. Lytter på `0.0.0.0` uden godkendelse                                                                                                                                                                   | Giver fuld adgang til dashboardsessionen, når det er startet.                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
-| **Kamera via RTSP `:8554`**                                     | Slået fra som standard. Lytter på alle grænseflader uden godkendelse, når det er aktiveret                                                                                                                                                         | H.264-video og valgfri rumlyd, hvis mikrofonadgang er tilladt. Brug af kameraet kræver en synlig indikator for, at kameraet er aktivt. Aktivering af kameraentiteten i Home Assistant kræver godkendelse på panelet. Ejeren kan også konfigurere kameraet særskilt på <span lang="en">**Configure**</span> (1.0) eller **Konfigurér** (1.1-udviklingsversionen).                                                                                                                                                       |
-| **Root-hjælpeproces** (abstrakt UNIX-socket `@hapaneld-helper`) | Begge parter godkendes på deres uid (`SO_PEERCRED`). Serveren skal være root, og klienten skal have ha-panelds aktuelle uid eller root. Kommandoer afgrænses af en tilladelsesliste, tegn kontrolleres, og parserarbejde og forbindelser begrænses | Appen afviser en proces uden root, der bruger det abstrakte navn. Androids generiske shell-uid er udelukket, så en almindelig ADB-shell kan ikke opnå root gennem hjælpeprocessen. Hjælpeprocessens eneste handling med private appdata er en udtrykkeligt valgt sikkerhedskopiering eller gendannelse af login til Home Assistants mobilapp. Handlingen er afgrænset til en tilladt pakke og faste filer adresseret relativt til fildeskriptorer, med størrelsesgrænser, validering i trin og en gendannelsesjournal. |
-| **ADB over netværk**                                            | Slås til efter behov og åbner `5555` på lokalnetværket. Android kan desuden tilbyde parret trådløs fejlfinding på en dynamisk TLS-port                                                                                                             | Dokumenteret og slået fra som standard. Understøttede paneler med root holder også porten lukket, så længe den godkendte lokale administrationsforbindelse virker. En gendannelsesmekanisme kan åbne den igen.                                                                                                                                                                                                                                                                                                         |
-| **Tilgængelighedstjeneste**                                     | Android-tjeneste, der aktiveres lokalt og har adgang til vinduesindhold og bevægelser                                                                                                                                                              | Registrerer tastetryk, simulerer tryk og tager skærmbilleder på Android 11 eller nyere. Håndterer også valg af HOME inden for fastlagte rammer og bekræftelse af opdatering af selve appen.                                                                                                                                                                                                                                                                                                                            |
-| **Steder med su-kald**                                          | CPU-regulatorens værdi kontrolleres med et regulært udtryk. Zigbee-rollen kontrolleres mod en tilladelsesliste, før den indsættes i en shellkommando                                                                                               | Kontrollerne begrænser brugen af shell på de anførte steder.                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+<a id="what-the-panel-opens"></a>
 
-Eksponeringen ligger især i de HTTP-ruter på panelet, der ændrer tilstand.
+## Hvad panelet åbner
 
-- Når Home Assistant-adressens oprindelse ændres, slettes de gemte legitimationsoplysninger for det tidligere slutpunkt, medmindre nye oplysninger angives ved samme gemning. Ændring af adressen kan stadig afbryde forbindelsen til Home Assistant.
-- Fjernmedieafspilning henter og afspiller en vilkårlig HTTP(S)-adresse. HTTPS anvender platformens betroede certifikater og normal kontrol af værtsnavnet. Ukrypteret HTTP er fortsat muligt for kilder på lokalnetværket.
-- Ruter til at gemme, aktivere og rulle profiler tilbage kan ændre, hvilke kompilerede hardwaredrivere og mulige funktioner panelet bruger efter en kontrolleret genstart af tjenesten. Et forhåndsvisningstoken binder gemningen til det præcise YAML-indhold, der blev gennemgået. Ved aktivering fastlåses versionen og dens hashværdi. Risikable deklarationer fremhæves, og ved fejl under opstart går panelet tilbage til den senest fungerende version.
-- `GET /diag` returnerer oplysninger om enheden og dens funktioner, som også kan bruges til at kortlægge den. Det er et værktøj til support.
-- Skærmbilleder og simuleret input giver adgang til at se panelet og sende input til det. Det kan allerede gøres med root eller hjælpeprocessen. Den lokalt aktiverede tilgængelighedstjeneste kan også simulere tryk og, på Android 11 eller nyere, tage skærmbilleder uden root.
-- Komponentinstallationen kan installere udgaver af ha-paneld eller minimale udgaver af Home Assistants mobilapp med en på forhånd fastlagt signeringsidentitet.
-- Ruter til fuld eksport og gendannelse af sikkerhedskopier kan overføre hemmelige konfigurationsoplysninger. Hvis det vælges udtrykkeligt på et panel med root eller hjælpeprocessen, kan de også omfatte de tilladte loginfiler til Home Assistants mobilapp. Krypterede `.hpb`-arkiver er stadig det anbefalede format til overførsel. Hjælpeprocessen har ingen generel kommando til private filsystemer. Overførsel af appens login er afgrænset via fildeskriptorer, har størrelsesgrænser og gendannes som én transaktion.
+| Flade                                                           | Adgang                                                                                                                                               | Begrænsninger                                                                                                                                                                                                                                                                      |
+| --------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Webtjeneste** (som standard `:8888`)                          | Alle grænseflader (`::`, IPv4 og IPv6), ukrypteret HTTP uden godkendelse                                                                             | Se [browserkontroller](#browser-checks).                                                                                                                                                                                                                                           |
+| **Fjernfejlfinding i WebView** (DevTools-relæ, CDP) `:9222`     | Slået fra, indtil funktionen startes fra panelets sider. Derefter `0.0.0.0` uden godkendelse                                                         | Fuld adgang til dashboardsessionen, mens funktionen kører.                                                                                                                                                                                                                         |
+| **Kamera via RTSP** `:8554`                                     | Slået fra som standard. Når funktionen er slået til, er der adgang på alle grænseflader uden godkendelse                                             | H.264-video og valgfri rumlyd, hvis mikrofonadgang er tilladt. Optagelse kræver en synlig indikator for, at kameraet er aktivt. Når du aktiverer kameraentiteten i Home Assistant, bliver du bedt om at godkende det på panelet. Du kan også aktivere kameraet via **Konfigurér**. |
+| **ADB over netværk** `5555`                                     | Indstillingen er slået fra som standard, men en ny installation via USB forsøger at åbne ADB. Når ADB er slået til, er der adgang fra lokalnetværket | Android kan desuden åbne parret trådløs fejlfinding på en dynamisk TLS-port.                                                                                                                                                                                                       |
+| **Root-hjælpeproces** (abstrakt UNIX-socket `@hapaneld-helper`) | Kun ha-paneld-appen og root                                                                                                                          | Se [root-hjælpeproces](#root-helper).                                                                                                                                                                                                                                              |
+| **Tilgængelighedstjeneste**                                     | Appen slår den til ved hver start                                                                                                                    | Læser vinduesindhold, registrerer tastetryk og simulerer tryk. Tager skærmbilleder på Android 11 eller nyere. Håndterer valg af HOME inden for fastlagte rammer og bekræftelse af opdateringer af selve appen.                                                                     |
+| **`su`-kald**                                                   | I appen                                                                                                                                              | CPU-regulatoren kontrolleres mod et mønster og Zigbee-rollen mod en tilladelsesliste.                                                                                                                                                                                              |
 
-Administrationstjenesten bruger ukrypteret HTTP. Hold den på et betroet, segmenteret netværk.
+<a id="what-the-web-service-can-do"></a>
 
-<a id="browser-mediated-attacks"></a>
+## Hvad webtjenesten kan gøre
 
-### Angreb via browseren
+Når **REST API** er slået fra, har du kun læseadgang til websiderne fra en anden enhed.
 
-[`OriginGuard`](https://github.com/panel-assistant/android/blob/main/app/src/main/kotlin/io/panelassistant/android/http/OriginGuard.kt) beskytter mod angreb via browseren.
+- **Skift Home Assistant-adresse**: Det sletter de gemte legitimationsoplysninger, medmindre du angiver nye, når du gemmer ændringen. Det kan afbryde forbindelsen.
+- **Afspil medier**: Enhver HTTP- eller HTTPS-URL kan bruges. HTTPS anvender platformens betroede certifikater og normal kontrol af værtsnavnet. Med Panel Assistant 1.1 og panelapp 1.1 har panelet også tillid til certifikatet fra din egen Home Assistant.
+- **Skift profil**: Hvis du gemmer, aktiverer eller ruller en profil tilbage, kan hardwaredrivere og funktioner ændre sig efter en genstart af tjenesten.
+- **Vis diagnosticeringsoplysninger**: `GET /diag` returnerer oplysninger om enheden og dens funktioner.
+- **Se og styr skærmen**: Via root, hjælpeprocessen eller tilgængelighedstjenesten. Skærmbilleder via tilgængelighedstjenesten kræver Android 11 eller nyere.
+- **Installér komponenter**: Udgaver af ha-paneld eller den minimale Home Assistant-mobilapp med en på forhånd fastlagt signeringsidentitet.
+- **Installér en APK-fil**: Andre apps fra en uploadet fil eller et `https`-link. Det kræver root eller hjælpeprocessen. Disse apps har ingen på forhånd fastlagt signeringsidentitet, så kontrollér den viste signeringsidentitet før installationen.
+- **Sikkerhedskopiér og gendan**: En fuld sikkerhedskopi kan indeholde hemmelige konfigurationsoplysninger. Med root eller hjælpeprocessen kan den også indeholde loginoplysninger til Home Assistants mobilapp, hvis du vælger det. Brug det krypterede `.hpb`-format.
 
-- **CSRF.** OriginGuard afviser en anmodning, der ændrer tilstand (`POST`/`PUT`/`PATCH`/`DELETE`), hvis dens ikke-tomme `Origin` eller, hvis den mangler eller er tom, `Referer` ikke svarer til anmodningens `Host`. Brugerfladens anmodninger fra samme oprindelse og API-klienter uden oprindelsesheadere, f.eks. curl og Home Assistants `rest_command`, passerer denne kontrol.
-- **DNS-rebinding.** Kontrollen af `Host` afviser værtsnavne ud over `localhost`, `*.local` (mDNS) og navne konfigureret af administratoren (`http_allowed_hosts`). Kontrollen gælder alle HTTP-metoder. IP-adresser angivet direkte passerer kontrollen uden DNS-opslag.
+<a id="browser-checks"></a>
 
-Når begge kontroller gælder, kontrollerer HTTP-tjenesten først oprindelsen for skriveanmodningen og derefter `Host`. Ruter for aktiv læsning har deres egen kontrol.
+## Browserkontroller
 
-1. **Metoder, der ændrer tilstand** (`POST`, `PUT`, `PATCH`, `DELETE`). En anmodning passerer denne kontrol, hvis hverken `Origin` eller `Referer` har en ikke-tom værdi. Ellers skal oprindelsens vært og port svare til `Host`. Anmodningen afvises, hvis `Host` mangler, eller hvis vært og port ikke kan læses ud af oprindelsen.
-2. **Kontrol af Host.** En anmodning uden en `Host`-header passerer denne kontrol. En direkte angivet IP-adresse, `localhost`, `*.local` eller et navn på listen `http_allowed_hosts` kan passere.
-3. **Aktive `GET`-anmodninger** (som starter optagelse, en underproces, dataindsamling eller en netværksopdatering). `Sec-Fetch-Site` med værdien `cross-site` eller `same-site` afvises. Ellers kontrolleres vært og port i en angivet `Origin` eller, som reserve, `Referer` ligesom ved en skriveanmodning. Ruter til aktiv læsning afviser anmodninger, der ligner browseranmodninger, når ingen af disse headere er til stede. Automatisering uden disse headere passerer denne kontrol.
-4. **Almindelige `GET`-anmodninger** springer oprindelseskontrollen over. Host-kontrollen gælder fortsat for læseanmodninger, der sendes videre til en rute. Browserens politik for samme oprindelse forhindrer andre oprindelser i at læse svaret.
+[`OriginGuard`](https://github.com/panel-assistant/android/blob/main/app/src/main/kotlin/io/panelassistant/android/http/OriginGuard.kt) beskytter mod anmodninger på tværs af websteder (CSRF) og DNS-rebinding.
 
-Se [beslutning 3](#decisions) for, hvornår klienten autentificeres.
+- **Ændringer** (`POST`, `PUT`, `PATCH`, `DELETE`): En ikke-tom `Origin` eller, hvis den mangler eller er tom, `Referer` skal svare til anmodningens `Host`. Hvis en af dem sendes, afvises anmodningen, hvis `Host` mangler, eller oprindelsen ikke kan læses. Anmodninger med hverken `Origin` eller `Referer` passerer kontrollen, f.eks. fra curl og Home Assistants `rest_command`.
+- **Kontrol af værtsnavn**: Gælder alle HTTP-metoder. Anmodninger uden en `Host`-header passerer kontrollen, og det samme gælder følgende navne. Andre navne afvises, så brug i stedet panelets IP-adresse.
+  - IP-adresser, `localhost` og `*.local` (mDNS).
+  - Panelets eget værtsnavn og enhedsnavn, alene eller med dit netværks søgedomæne.
+  - Navne på listen `http_allowed_hosts`.
+- **Aktive `GET`-anmodninger** (optagelse, en underproces, dataindsamling eller en netværksopdatering): Anmodninger med `Sec-Fetch-Site` sat til `cross-site` eller `same-site` afvises.
+  - Ellers skal en angivet `Origin` eller `Referer` svare til anmodningens værtsnavn.
+  - Anmodninger, der ligner browseranmodninger, afvises, hvis ingen af disse headere er til stede. Automatisering uden headere passerer kontrollen.
+- **Almindelige `GET`-anmodninger**: Kun kontrollen af værtsnavnet gælder.
 
-[`AppInstaller`](https://github.com/panel-assistant/android/blob/main/app/src/main/kotlin/io/panelassistant/android/util/AppInstaller.kt) henter kun APK-filer over HTTPS. Den første URL og hvert trin i en viderestilling skal bruge `https`. Kravet supplerer kontrollen af signeringsidentiteten og pakken efter download. De to kontroller forhindrer allerede, at en udskiftet APK bliver installeret.
+<a id="root-helper"></a>
 
-Runtimeprofiler behandles som data fra en ubekræftet kilde. De er ikke plugins. Det lukkede skema kan kun vælge drivere, der er kompileret ind i ha-paneld. Det kan ikke indeholde shellkommandoer, kommandoer til hjælpeprocessen, maskinkode eller generelle scripts. Stier med særlige rettighedskrav begrænses af tilladelseslister i kernen. WebView-metadata kan kun vælge id'er, som kernen administrerer, og hvis HTTPS-URL, version, kontrolsum og signeringshash er kompileret ind i appen. Når ejeren starter en opdatering, bruges de kontrollerede artefakter kun, hvis den installerede udbyder, signeringsidentiteten, Android-versionen, ABI'en og installationsmetoden er kompatible. Sikkerhedsfølsomme driverparametre valideres af den driver, de tilhører. Deklarationer erstatter aldrig kontroller af root, hjælpeprocessen eller hardwaren under kørsel.
+## Root-hjælpeproces
 
-<a id="decisions"></a>
+- **Kaldende processer**: Begge parter kontrollerer bruger-id'er (`SO_PEERCRED`). Serveren skal være root, og klienten skal være ha-paneld eller root. En almindelig ADB-shell afvises.
+- **Kommandoer**: Almindelige kommandoer skal stå på en tilladelsesliste og renses for ugyldige tegn. Én administrationskommando, som kun disse kaldende processer har adgang til, kan køre ethvert program som root med grænser for køretid og output.
+- **Login til Home Assistants mobilapp**: Sikkerhedskopiering og gendannelse er begrænset til en pakke på tilladelseslisten og bestemte filer.
 
-## Beslutninger
+<a id="downloads"></a>
 
-1. **Intet særskilt API-token.** En hemmelighed pr. panel er midlertidig og gør den enkle opsætning besværlig. Forslaget blev afvist.
-2. **Ingen tilladelsesliste for netværket i appen.** Routeren, VLAN'et eller firewallens segmentering begrænser, _hvem_ der kan nå panelets HTTP-port. Løsningen bruger de eksisterende funktioner på platformen og i infrastrukturen. Home Assistants IP-tilladelsesliste og `ip_ban` beskytter Home Assistants egen HTTP-server og gælder ikke panelets særskilte HTTP-tjeneste. Netværkssegmentering er det eksisterende værn. Hvis godkendelse skal ske i appen, bygger løsningen på Home Assistants godkendelsesmodel (beslutning 3).
-3. **Ingen generel autentificering af klienter.** Den lokale webtjeneste bygger på et betroet, segmenteret lokalnetværk. Panel Assistant autentificerer administrationsanmodninger via Home Assistant.
-4. **Kryptering af gemte legitimationsoplysninger er uden for modellens rammer.** En angriber med root- eller filadgang på panelet har allerede kontrol over enheden.
-5. **Medieafspilning beholder almindelig HTTPS-kontrol og tillader ukrypteret HTTP** for lydkilder på lokalnetværket i tillidsmodellen.
+## Hentning af filer
 
-:::note
-Se [arkitekturen for enhedsprofiler](/da/reference/profiles/architecture/) for, hvordan enhedsspecifikke su-kald og hjælpeprocessens adgangsveje er organiseret på hver platform.
-:::
+[`AppInstaller`](https://github.com/panel-assistant/android/blob/main/app/src/main/kotlin/io/panelassistant/android/util/AppInstaller.kt) henter kun APK-filer over HTTPS, også ved hver viderestilling. Derefter blokerer en kontrol af signeringsidentiteten og pakken en udskiftet APK-fil, undtagen ved brug af **Installér en APK-fil**.
+
+Ved WebView-opdateringer er HTTPS-URL, version, kontrolsum og signeringsidentitetens hashværdi kompileret ind i appen. En opdatering, du starter, kører kun, hvis den installerede udbyder, signeringsidentiteten, Android-versionen, ABI'en og installationsmetoden er kompatible.
+
+<a id="profiles"></a>
+
+## Profiler
+
+Profilfiler behandles som data, der ikke er betroet. De kan kun vælge drivere, der er kompileret ind i ha-paneld. De kan ikke give rettigheder eller indeholde shellkommandoer, kommandoer til hjælpeprocessen, maskinkode eller scripts.
+
+- **Panel Assistant 1.1**: **Kontrollér** validerer filen, men advarer ikke om risikable indstillinger. [Se efter dem](/da/reference/profiles/architecture/#before-you-save-or-activate), før du gemmer, da det kan opdatere alle paneler, der følger profilen.
+- **Profilsiden i 1.0**: Forhåndsvisningen fremhæver risikable deklarationer. Det YAML-indhold, du gemmer, skal svare nøjagtigt til forhåndsvisningen og gemmes som en uforanderlig version. Derefter aktiverer du netop den version og dens hashværdi.
+- **Opstart**: Appen falder tilbage til den senest fungerende version.
+- **Hardware**: Hver driver validerer sine sikkerhedsfølsomme parametre. Deklarationer erstatter aldrig kontroller af root, hjælpeprocessen eller hardwaren under kørsel.
+
+Se [profilarkitekturen](/da/reference/profiles/architecture/).

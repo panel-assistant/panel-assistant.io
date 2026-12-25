@@ -1,72 +1,97 @@
 ---
 title: Beveiligingsmodel
-description: Het vertrouwensmodel, aanvalsoppervlak, browserbeveiligingen en de achterliggende beveiligingsbesluiten van de paneel-app.
-sourceCommit: 1969c9acf0faa42c05410c5b96af34f9e6b10eb4
+description: Hoe je de toegang tot een paneel beperkt, wat de paneel-app op je netwerk openstelt en hoe elk onderdeel beveiligd is.
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-ha-paneld draait een voorgrondagent op een wandpaneel met een lokale webservice (standaardpoort `8888`), een roothelperdaemon en een optionele CDP-/DevTools-relay. De zijbalk van Panel Assistant toont de eigen pagina van het paneel. Beheerverzoeken lopen via de geauthenticeerde Home Assistant-verbinding en vereisen beheerdersrechten. Er zijn geen afzonderlijke aanmeldgegevens voor de integratie. De lokale webservice vertrouwt het LAN. Netwerksegmentatie beperkt wie de dienst kan bereiken. Op panelen die Panel Assistant beheert, staat de verouderde REST-API standaard uit.
+Houd het paneel op een vertrouwd netwerk en [beperk welke apparaten het kunnen bereiken](/nl/manage/panel-security/#put-the-panel-on-a-separate-network) via je router of firewall.
 
-## Vertrouwensmodel
+De webservice van het paneel gebruikt onversleutelde HTTP. Een apparaat op je netwerk kan de webservice bereiken zonder zich aan te melden.
 
-Het paneel en Home Assistant bevinden zich normaal op een **vertrouwd LAN** en de app is gebouwd rond een **direct bruikbare koppeling zonder token**. Een aanvaller met root- of bestandstoegang op het paneel zelf valt buiten de scope (die beheerst het apparaat al).
+Controleer daarna deze instellingen:
 
-:::caution
-Een apparaat op het LAN kan de lokale webservice van het paneel zonder authenticatie bereiken. Beperk via netwerksegmentatie welke apparaten verbinding kunnen maken ([besluit 2](#besluiten)). Als Panel Assistant 1.1 het paneel met versie 1.1 van de paneel-app beheert, staat de [verouderde REST API](/nl/reference/api/#de-rest-api-wordt-uitgefaseerd) standaard uit.
-:::
+- **[Verouderde REST API](/nl/reference/api/#the-rest-api-is-deprecated)**: staat standaard uit als Panel Assistant 1.1 het paneel met versie 1.1 van de paneel-app beheert.
+- **APK-installatie op dit paneel toestaan**: staat standaard aan. Haal het vinkje weg om **Een APK installeren** uit te schakelen.
+- **Netwerk-ADB**: deze instelling staat standaard uit, maar bij een nieuwe installatie via USB probeert de app ADB op poort 5555 te openen. Als de firmware van het paneel zelf ADB opent, blijft ADB open.
+- **[Spraakassistent](/nl/manage/voice-assistant/#turn-it-on)**: staat op veel panelen met een microfoon bij het opstarten aan en luistert naar een activeringswoord.
+- **ADB uitgeschakeld houden**: staat standaard uit en is beschikbaar op ondersteunde panelen met root. Deze instelling sluit ADB zolang het paneel met Home Assistant verbonden is. Als die verbinding wegvalt, kan ADB weer opengaan.
 
-## Aanvalsoppervlak
+<a id="who-the-panel-trusts"></a>
 
-| Oppervlak                                                       | Blootstelling                                                                                                                                                                                                           | Opmerkingen                                                                                                                                                                                                                                                                                                                                                                                                                                  |
-| --------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Lokale webservice (standaard `:8888`)**                       | niet-geauthenticeerd; bindt dual-stack (`::`)                                                                                                                                                                           | Vertrouwt aanroepers op het LAN. Als Panel Assistant 1.1 het paneel met versie 1.1 van de paneel-app beheert, staat de verouderde REST API standaard uit.                                                                                                                                                                                                                                                                                    |
-| **Runtimeprofielimport/-activering**                            | HTTP-werkwijze op vertrouwd LAN                                                                                                                                                                                         | niet-vertrouwde YAML wordt als voorbeeld getoond, gevalideerd, als onveranderlijke revisies opgeslagen en expliciet geactiveerd; deze kan alleen gecompileerde drivers selecteren en geen bevoegdheden verlenen                                                                                                                                                                                                                              |
-| **CDP-/WebView-DevTools-relay `:9222`**                         | optioneel (op verzoek gestart vanaf de paneelpagina's), bindt `0.0.0.0`, niet-geauthenticeerd                                                                                                                           | volledige dashboardsessietoegang indien gestart                                                                                                                                                                                                                                                                                                                                                                                              |
-| **Camera-RTSP `:8554`**                                         | standaard uit; bindt bij inschakeling elke interface zonder authenticatie                                                                                                                                               | H.264-video en optioneel kamergeluid waar microfoontoegang is toegestaan. Opname vereist een zichtbare camera-in-gebruik-indicator. Inschakelen via de Home Assistant-camera-entiteit vraagt om goedkeuring op het paneel; Configureren is een afzonderlijke configuratieroute voor de eigenaar.                                                                                                                                             |
-| **Roothelperdaemon** (abstracte UNIX-socket `@hapaneld-helper`) | wederzijdse peer-uid-authenticatie (`SO_PEERCRED`: server moet root zijn; client moet de actuele ha-paneld-uid of root zijn), toegestane opdrachtenlijst, opgeschoonde tekens, begrensde parsing en verbindingslimieten | De app weigert een niet-rootproces dat de abstracte naam claimt en sluit de generieke Android-shell-uid uit, zodat een gewone ADB-shell niet via de helper root kan worden. De enige handeling op private appgegevens is een expliciete back-up/herstel van de Home Assistant-mobiele-appaanmelding, beperkt tot een toegestaan pakket en vaste descriptorrelatieve bestanden, met groottelimieten, gefaseerde validatie en hersteljournaal. |
-| **Netwerk-ADB**                                                 | optionele schakelaar; opent `5555` naar het LAN wanneer ingeschakeld; Android kan afzonderlijk gekoppelde Draadloze foutopsporing op een dynamische TLS-poort aanbieden                                                 | gedocumenteerd en standaard uit; ondersteunde panelen met root houden deze ook gesloten zolang de geauthenticeerde lokale beheerverbinding gezond is, met een herstelterugvaloptie die deze opnieuw kan openen                                                                                                                                                                                                                               |
-| **Toegankelijkheidsservice**                                    | lokaal ingeschakelde Android-service met toegang tot vensterinhoud en gebaren                                                                                                                                           | Vangt toetsen op, voert tikken uit, maakt schermafbeeldingen op Android 11 en nieuwer en behandelt begrensde HOME-selectie en de eigen updatebevestiging van de app.                                                                                                                                                                                                                                                                         |
-| **su-aanroepplekken**                                           | CPU-governor begrensd met een reguliere expressie; Zigbee-rol vóór shellinterpolatie gecontroleerd tegen een toelatingslijst                                                                                            | Deze controles begrenzen de genoemde shellaanroepen.                                                                                                                                                                                                                                                                                                                                                                                         |
+## Wie het paneel vertrouwt
 
-De blootstelling concentreert zich op de toestand wijzigende routes op de HTTP-poort van het paneel:
+- **Panel Assistant**: verzoeken lopen via de geauthenticeerde Home Assistant-verbinding van het paneel en vereisen daar beheerdersrechten.
+- **Je lokale netwerk**: de webservice heeft geen API-token en geen lijst met toegestane apparaten. De lijst met toegestane IP-adressen van Home Assistant en `ip_ban` gelden niet voor deze webservice.
+- **Software op het paneel**: het paneel vertrouwt de apps die er al op staan. Aanvallers met root- of bestandstoegang vallen buiten het beveiligingsmodel, net als versleuteling van opgeslagen aanmeldgegevens.
 
-- Een gewijzigd Home Assistant-origin kan de voor het vorige eindpunt opgeslagen aanmeldgegevens niet overnemen. Geef nieuwe gegevens op bij dezelfde opslagactie. Anders worden de oude gewist. De wijziging kan de werking van het paneel nog steeds verstoren.
-- Extern media afspelen downloadt en speelt een willekeurige HTTP(S)-URL; HTTPS gebruikt het platformvertrouwensarchief en normale hostnaamverificatie, terwijl onversleutelde HTTP beschikbaar blijft voor LAN-bronnen.
-- Routes voor profielopslag/-activering/-terugdraaien kunnen veranderen welke gecompileerde hardwaredrivers en kandidaatmogelijkheden het paneel na een gecontroleerde serviceherstart gebruikt. Voorbeeldtokens binden opslaan aan de exacte bekeken YAML, activering zet een exacte revisie/hash vast, risicovolle vermeldingen worden gemarkeerd en opstarten valt terug op de laatst bekende goede revisie.
-- `GET /diag` geeft apparaat- en mogelijkheidsinformatie terug (nuttig voor verkenning). Het is bewust een ondersteuningshulpmiddel.
-- Schermafbeeldingen en invoerinjectie bekijken het paneel en injecteren daarop invoer. Root-/helperroutes bieden dit al; de lokaal ingeschakelde toegankelijkheidsservice kan ook tikken en op Android 11 en nieuwer schermafbeeldingen leveren zonder root.
-- Componentinstallatie kan ha-paneld-builds of minimale Home Assistant-mobiele-appbuilds met vastgezette ondertekenaar installeren.
-- Volledige back-upexport- en herstelroutes kunnen configuratiegeheimen bevatten en, bij expliciete selectie op een paneel met root of helper, de toegestane Home Assistant-mobiele-appaanmeldbestanden. Versleutelde `.hpb`-archieven blijven het aanbevolen draagbare formaat. De helper heeft geen algemene opdracht voor private bestandssystemen en de mobiele-appaanmeldoverdracht is descriptorbegrensd, heeft groottelimieten en wordt transactioneel hersteld.
+<a id="what-the-panel-opens"></a>
 
-De beheerservice gebruikt onversleutelde HTTP binnen het vertrouwde-LAN-model. Gebruik een vertrouwd, gesegmenteerd netwerk voor beheerverzoeken en gevoelige gegevens.
+## Wat het paneel openstelt
 
-### Aanvallen via de browser
+| Onderdeel                                                     | Blootstelling                                                                                                                                                            | Beperkingen                                                                                                                                                                                                                                                                                                            |
+| ------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Webservice** (standaard `:8888`)                            | Alle interfaces (`::`, IPv4 en IPv6), zonder authenticatie, via onversleutelde HTTP                                                                                      | Zie [browsercontroles](#browser-checks).                                                                                                                                                                                                                                                                               |
+| **WebView op afstand debuggen** (DevTools-relay, CDP) `:9222` | Staat uit totdat je de functie vanaf de paneelpagina's start. Daarna op `0.0.0.0`, zonder authenticatie                                                                  | Volledige toegang tot de dashboardsessie zolang de functie actief is.                                                                                                                                                                                                                                                  |
+| **Camera-RTSP** `:8554`                                       | Staat standaard uit. Als de functie aanstaat, is die op alle interfaces beschikbaar zonder authenticatie                                                                 | H.264-video met optioneel geluid uit de ruimte als toegang tot de microfoon is toegestaan. Voor opnamen moet zichtbaar zijn dat de camera in gebruik is. Als je de camera-entiteit in Home Assistant inschakelt, vraagt het paneel om goedkeuring. Via **Configureren** kun je de camera ook afzonderlijk inschakelen. |
+| **Netwerk-ADB** `5555`                                        | De instelling staat standaard uit, maar bij een nieuwe installatie via USB probeert de app ADB te openen. Als ADB aanstaat, is het toegankelijk vanaf het lokale netwerk | Android kan ook gekoppelde draadloze foutopsporing openen op een dynamische TLS-poort.                                                                                                                                                                                                                                 |
+| **Roothelper** (abstracte UNIX-socket `@hapaneld-helper`)     | Alleen de app ha-paneld en root                                                                                                                                          | Zie [roothelper](#root-helper).                                                                                                                                                                                                                                                                                        |
+| **Toegankelijkheidsservice**                                  | De app schakelt de service bij elke start in                                                                                                                             | Leest vensterinhoud, vangt toetsaanslagen op en voert tikken uit. Maakt schermafbeeldingen op Android 11 of nieuwer. Ondersteunt beperkte HOME-selectie en handelt de bevestiging van updates van de app zelf af.                                                                                                      |
+| **`su`-aanroepen**                                            | Binnen de app                                                                                                                                                            | De CPU-governor wordt getoetst aan een patroon en de Zigbee-rol aan een lijst met toegestane rollen.                                                                                                                                                                                                                   |
 
-Aanvallen via de browser worden tegengehouden door [`OriginGuard`](https://github.com/panel-assistant/android/blob/main/app/src/main/kotlin/io/panelassistant/android/http/OriginGuard.kt):
+<a id="what-the-web-service-can-do"></a>
 
-- **CSRF**: OriginGuard weigert een verzoek dat de toestand wijzigt (`POST`/`PUT`/`PATCH`/`DELETE`) als de niet-lege `Origin` of, bij gebrek daaraan, `Referer` niet overeenkomt met de `Host` van het verzoek. Verzoeken vanuit de interface met dezelfde oorsprong en API-clients zonder die headers, zoals curl en Home Assistant `rest_command`, komen door deze controle.
-- **DNS-rebinding**: de Host-controle weigert hostnamen buiten `localhost`, `*.local` (mDNS) en door de beheerder ingestelde namen (`http_allowed_hosts`). De controle geldt voor alle HTTP-methoden. Letterlijke IP-adressen komen door deze controle zonder DNS-opzoeking.
+## Wat de webservice kan doen
 
-Als beide controles van toepassing zijn, controleert de HTTP-dienst eerst de oorsprong van het schrijfverzoek en daarna de Host-header. Actieve leesverzoeken hebben een eigen controle per route.
+Zolang **REST API** uitstaat, kun je de webpagina's vanaf een ander apparaat alleen lezen.
 
-1. **Methoden die de toestand wijzigen** (`POST`, `PUT`, `PATCH`, `DELETE`). Als beide headers (`Origin` en `Referer`) ontbreken of leeg zijn, komt het verzoek door deze controle. Anders moeten de host en eventuele poort in de opgegeven oorsprong overeenkomen met de `Host`. Een ontbrekende `Host` of een oorsprong waarvan dit deel niet kan worden gelezen, wordt geweigerd.
-2. **Host-controle.** Een verzoek zonder `Host`-header komt door deze controle. Een letterlijk IP-adres, `localhost`, `*.local` of een naam in `http_allowed_hosts` kan de controle doorstaan.
-3. **Actieve `GET`-verzoeken** (die een opname, subproces, bemonstering of netwerkverversing starten). Een `Sec-Fetch-Site` met waarde `cross-site` of `same-site` wordt geweigerd. Anders gaat een opgegeven `Origin` of, bij gebrek daaraan, `Referer` door dezelfde vergelijking als bij een schrijfverzoek. Actieve leesroutes weigeren verzoeken die op browserverzoeken lijken maar geen van deze headers hebben. Automatiseringen zonder die headers komen wel door deze controle.
-4. **Gewone `GET`-verzoeken** slaan de oorsprongscontrole over. De Host-controle geldt nog steeds voor leesverzoeken die via een route worden afgehandeld. Het same-originbeleid van de browser voorkomt dat andere origins het antwoord lezen.
+- **Het Home Assistant-adres wijzigen**: hiermee wis je de opgeslagen aanmeldgegevens, tenzij je bij het opslaan meteen nieuwe opgeeft. De wijziging kan de verbinding onderbreken.
+- **Media afspelen**: via elke HTTP- of HTTPS-URL. HTTPS gebruikt het vertrouwensarchief van het platform en de gebruikelijke hostnaamcontroles. Met Panel Assistant 1.1 en versie 1.1 van de paneel-app vertrouwt het paneel ook het certificaat van je eigen Home Assistant.
+- **Het profiel wijzigen**: als je een profiel opslaat, activeert of terugdraait, kunnen de hardwaredrivers en beschikbare functies na een herstart van de service veranderen.
+- **Diagnostische gegevens opvragen**: `GET /diag` geeft informatie over het apparaat en de beschikbare functies.
+- **Het scherm bekijken en bedienen**: via root, de helper of de toegankelijkheidsservice. Voor schermafbeeldingen via de toegankelijkheidsservice is Android 11 of nieuwer vereist.
+- **Componenten installeren**: builds van ha-paneld of van de minimale mobiele app van Home Assistant met een vooraf vastgelegde ondertekenaar.
+- **Een APK installeren**: andere apps installeren vanuit een geüpload bestand of via een `https`-link. Hiervoor is root of de helper nodig. Voor deze apps ligt de ondertekenaar niet vooraf vast. Controleer daarom vóór de installatie de getoonde ondertekenaar.
+- **Een back-up maken en herstellen**: een volledige back-up kan geheime configuratiegegevens bevatten. Met root of de helper kun je ook de aanmeldgegevens van de mobiele app van Home Assistant opnemen als je die optie selecteert. Gebruik het versleutelde `.hpb`-formaat.
 
-Geen van beide controles authenticeert de _aanroeper_.
+<a id="browser-checks"></a>
 
-APK-installatiedownloads via [`AppInstaller`](https://github.com/panel-assistant/android/blob/main/app/src/main/kotlin/io/panelassistant/android/util/AppInstaller.kt) gebruiken alleen HTTPS: de begin-URL en elke omleidingsstap moeten `https` zijn, als extra verdedigingslaag boven op de ondertekenaar- en pakketpin na downloaden, die installatie van een vervangen APK al blokkeert.
+## Browsercontroles
 
-Runtimeprofielbestanden worden behandeld als niet-vertrouwde gegevens, geen plug-ins. Het gesloten schema kan alleen in ha-paneld gecompileerde drivers selecteren; het bevat geen shellopdrachten, helperwerkwoorden, native code of algemene scripting. Bevoorrechte paden zijn beperkt tot toegestane kernlijsten en WebView-artefactmetadata selecteert alleen door de kern beheerde ID's waarvan HTTPS-URL, versie, artefactcontrolesom en ondertekenaarhash in de app zijn gecompileerd. Een door de eigenaar gestarte update gebruikt die geverifieerde artefacten alleen wanneer de geïnstalleerde provider, ondertekenaar, Android-versie, ABI en installatieroute compatibel zijn. Beveiligingsgevoelige driverparameters worden door de verantwoordelijke driver gevalideerd en vermeldingen vervangen nooit actuele root-/helper- of hardwarecontroles.
+[`OriginGuard`](https://github.com/panel-assistant/android/blob/main/app/src/main/kotlin/io/panelassistant/android/http/OriginGuard.kt) beschermt tegen verzoeken vanaf andere websites (CSRF) en DNS-rebinding.
 
-## Besluiten
+- **Wijzigingen** (`POST`, `PUT`, `PATCH`, `DELETE`): een niet-lege `Origin` of, bij gebrek daaraan, `Referer` moet overeenkomen met de `Host` van het verzoek. Als een van beide headers is meegestuurd, wordt het verzoek geweigerd als `Host` ontbreekt of de oorsprong onleesbaar is. Verzoeken die geen van beide headers bevatten, komen door deze controle, zoals die van curl en `rest_command` van Home Assistant.
+- **Host-controle**: geldt voor alle HTTP-methoden. Verzoeken zonder `Host`-header komen door deze controle, net als verzoeken met de volgende namen. Andere namen worden geweigerd. Gebruik in dat geval het IP-adres van het paneel.
+  - IP-adressen, `localhost` en `*.local` (mDNS).
+  - De eigen hostnaam en apparaatnaam van het paneel, met of zonder het zoekdomein van je netwerk.
+  - Namen die in `http_allowed_hosts` staan.
+- **Actieve `GET`-verzoeken** (een opname, een subproces, bemonstering of het vernieuwen van netwerkgegevens): een `Sec-Fetch-Site` met de waarde `cross-site` of `same-site` wordt geweigerd.
+  - In andere gevallen moet een meegestuurde `Origin` of `Referer` overeenkomen met de host.
+  - Verzoeken die op browserverzoeken lijken maar geen van deze headers hebben, worden geweigerd. Automatiseringen zonder headers komen door deze controle.
+- **Gewone `GET`-verzoeken**: alleen de Host-controle geldt.
 
-1. **Geen eigen API-token.** Een geheim per paneel is wegwerpbaar en verstoort het eenvoudige instellen. (Afgewezen.)
-2. **Geen toegestane netwerklijst in de app.** Beperken _wie_ de HTTP-poort van het paneel kan bereiken wordt aan de netwerklaag gedelegeerd (router-, VLAN- of firewallsegmentatie), in plaats van in de app opnieuw uitgevonden, in lijn met het gebruiken van bestaande platform- en infrastructuurmogelijkheden. Home Assistants eigen toegestane IP-lijst en `ip_ban` beveiligen de HTTP-server van Home Assistant, niet de afzonderlijke HTTP-service van het paneel, dus gelden ze hier niet; netwerksegmentatie is de bestaande beheersmaatregel. De route binnen de app is, wanneer nodig, het Home Assistant-authenticatiemodel (besluit 3).
-3. **Geen algemene aanroeperauthenticatie.** De lokale webservice van het paneel vertrouwt het LAN.
-4. **Versleuteling van opgeslagen aanmeldgegevens valt buiten de scope.** Een aanvaller met root- of bestandstoegang op het paneel beheerst het apparaat al.
-5. **Media afspelen behoudt standaard-HTTPS-verificatie en staat onversleutelde HTTP toe** voor LAN-audiobronnen onder het LAN-vertrouwensmodel.
+<a id="root-helper"></a>
 
-:::note
-Zie de [apparaatprofielarchitectuur](/nl/reference/profiles/architecture/) voor de indeling van apparaatspecifieke su-aanroepplekken en helperdaemonpaden per platform.
-:::
+## Roothelper
+
+- **Aanroepers**: beide kanten controleren de gebruikers-ID's (`SO_PEERCRED`). De server moet root zijn en de client ha-paneld of root. Een gewone ADB-shell wordt geweigerd.
+- **Opdrachten**: gewone opdrachten moeten op de lijst met toegestane opdrachten staan. Ongeoorloofde tekens worden verwijderd. Eén beheeropdracht is alleen beschikbaar voor de genoemde aanroepers en kan elk programma als root uitvoeren, met limieten voor de uitvoeringstijd en de hoeveelheid uitvoer.
+- **Aanmeldgegevens van de mobiele app van Home Assistant**: back-up en herstel zijn beperkt tot één pakket op de lijst met toegestane pakketten en een vaste reeks bestanden.
+
+## Downloads
+
+[`AppInstaller`](https://github.com/panel-assistant/android/blob/main/app/src/main/kotlin/io/panelassistant/android/util/AppInstaller.kt) downloadt APK's uitsluitend via HTTPS, ook bij elke omleiding. Een controle van de ondertekenaar en het pakket blokkeert vervolgens een vervangende APK, behalve bij **Een APK installeren**.
+
+Voor WebView-updates zijn de HTTPS-URL, versie, controlesom en hash van de ondertekenaar in de app gecompileerd. Een update die je start, wordt alleen uitgevoerd als de geïnstalleerde provider, ondertekenaar, Android-versie, ABI en installatieroute compatibel zijn.
+
+<a id="profiles"></a>
+
+## Profielen
+
+Profielbestanden worden als niet-vertrouwde gegevens behandeld. Ze kunnen alleen drivers selecteren die in ha-paneld zijn gecompileerd. Ze kunnen geen bevoegdheden verlenen of shellopdrachten, helperopdrachten, native code of scripts bevatten.
+
+- **Panel Assistant 1.1**: **Controleren** valideert het bestand, maar waarschuwt niet voor riskante instellingen. [Controleer zelf of die er zijn](/nl/reference/profiles/architecture/#before-you-save-or-activate) voordat je het profiel opslaat, want bij het opslaan kunnen alle panelen die het profiel volgen worden bijgewerkt.
+- **Profielpagina in 1.0**: het voorbeeld markeert riskante declaraties. Je kunt alleen exact de YAML opslaan die je in het voorbeeld hebt bekeken. Die wordt als onveranderlijke revisie opgeslagen. Vervolgens activeer je precies die revisie en hash.
+- **Opstarten**: de app valt terug op de laatste revisie waarvan bekend is dat die goed werkt.
+- **Hardware**: elke driver valideert zijn eigen beveiligingsgevoelige parameters. Declaraties vervangen nooit de actuele controles op root, de helper of de hardware.
+
+Zie [profielarchitectuur](/nl/reference/profiles/architecture/).

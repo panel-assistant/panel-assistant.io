@@ -1,57 +1,71 @@
 ---
 title: Sunworld YC-SM55P
-description: Evidensnoter til fællesskabsprofilen for én bidragyders 5,5 tommer Sunworld YC-SM55P med Portworld P76S01-printkort.
-sourceCommit: 9ed23605515042202889b6c00a0373444df17a42
+description: Sådan vælger du en profil til 5,5-tommers Sunworld YC-SM55P med Portworld P76S01-printkortet, og hvad der stadig mangler at blive bekræftet.
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-:::caution
-Dette er en fællesskabsprofil kun til import, baseret på én bidragyders diagnostikrapport og et firmwarebillede fra producenten leveret via GitHub [#129](https://github.com/panel-assistant/android/issues/129). Den medfølger ikke, vælges ikke automatisk og er ikke valideret af projektet.
-:::
+Åbn **Indstillinger → Om tabletten** på panelet, og læs **Buildnummer**. Hvis det begynder med `P76S01-`, genkender panelappen i version 1.0.10 eller nyere panelet, uden at du behøver at importere en profil. Den medfølgende profil hedder `sunworld-p76s01` og dækker både YC-SM55P og 8-tommers YC-SM08P.
 
-Det rapporterede panel sælges som en 5,5 tommer Sunworld YC-SM55P og bruger Portworld YC-P76S01-printkortet. Det kører Android 14 på en Rockchip RK3576S og blev rootet af ejeren med Magisk. Det indsendte producentbillede bekræfter printkort, skærm, berøring og knaphardware uden kun at bygge på det kørende Android-system. P76S01-printkortfamilien bruges også i den 8-tommers **YC-SM08P** (`P76S01-…-SM08P-…`), der også sælges af Wiren Board som "Wall panel 8 inches Portworld", ALLNET som "Touch Display Tablet 8 Zoll" og herry-24 som "Android Panel 8 Zoll POR-Serie". Den deler buildidentiteten `rk3576s_u`, det rent 64-bit `arm64-v8a`-brugermiljø, WebView-listen med kun `com.google.android.webview` og den aktivt lave bevægelsesindgang `/sys/ex_ctl/human`.
+Fællesskabsprofilen nedenfor skal importeres manuelt og er ikke valideret af projektet. Den bygger på en rapport fra én ejer og et firmwarebillede fra producenten i GitHub-sag [#129](https://github.com/panel-assistant/android/issues/129).
 
-|                                    |                                                                                                                                                                                   |
-| ---------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Profilfingeraftryk                 | model `rk3576s_u`, enhed `rk3576s_u` og produktversion `1.0.0` (i Panel Assistant 1.1 matcher den medfølgende profil `sunworld-p76s01` mønstret `P76S01-*`)                       |
-| Varianter                          | 5,5-tommers `YC-SM55P` (`P76S01-…-55P-…`) og 8-tommers `YC-SM08P` (`P76S01-…-SM08P-…`)                                                                                            |
-| SoC                                | Rockchip RK3576S, fire Cortex-A72- og fire Cortex-A53-kerner                                                                                                                      |
-| Android                            | Android 14 (API 34), userdebug                                                                                                                                                    |
-| Rapporteret firmware               | `P76S01-A14-SM55P-JD9365-720x1280-20260612-V0.01`                                                                                                                                 |
-| Undersøgt producentbillede         | `P76S01-A14-55P-MIPI-720x1280-20260722-V0.02`                                                                                                                                     |
-| Skærm                              | 720×1280, 5,5 tommer; logisk 240 dpi på det rapporterede panel                                                                                                                    |
-| RAM/lager                          | 3,8 GB/62,5 GB på det rapporterede panel                                                                                                                                          |
-| Root                               | Magisk installeret af ejeren; Android-lignende `su` tilgængelig for appen og ha-paneld-roothjælperen var aktive i rapporten                                                       |
-| Berøring/knapper                   | Kapacitiv CHSC-berøring og Androids standardlydstyrkeknapper                                                                                                                      |
-| Indgang til bevægelsesregistrering | `/sys/ex_ctl/human` (aktivt lav: `"0"` = bevægelse registreret, `"1"` = ingen bevægelse. Ved rå læsning skal efterstillet `\n\0` med NUL-byte fjernes sammen med ASCII-blanktegn) |
-| LED                                | Ingen RGB-LED til panelet. Firmwarens eMMC-aktivitets-LED er ikke en panelindikator til brugeren og røres ikke                                                                    |
-| Skærmslukning                      | `brightness-zero`; PWM-bagbelysningen er bekræftet, men en egentlig metode til at afbryde panelstrømmen er ikke testet                                                            |
+<a id="try-the-community-profile"></a>
 
-<a id="why-it-is-import-only"></a>
+## Afprøv fællesskabsprofilen
 
-## Hvorfor profilen kun kan importeres
+Prøv først den medfølgende profil. Bekræft, at dit panel er en 5,5-tommers YC-SM55P, før du importerer. Fællesskabsprofilen kan også matche et andet P76S01-panel.
 
-Firmwaren identificerer sig som `rk3576s_u` med produktversion `1.0.0`. Det er generiske Rockchip-buildværdier frem for et entydigt fingeraftryk for et detailprodukt, så hvis profilen medfulgte, kunne den blive valgt på et andet P76S01-panel. Manuel import lader valget blive hos en ejer, som kan bekræfte produktet foran sig. I Panel Assistant 1.1 matcher den medfølgende `sunworld-p76s01`-profil det kortspecifikke visningspræfiks `P76S01-` for buildet på både `YC-SM55P` og `YC-SM08P`.
+1. Download filen til din version:
+   - Panelapp 1.1: [`community-sunworld-yc-sm55p-p76s01.yaml`](https://github.com/panel-assistant/android/blob/main/docs/profiles/unofficial/community-sunworld-yc-sm55p-p76s01.yaml).
+   - Panelapp 1.0: [revision `0.1.0`](https://github.com/panel-assistant/android/blob/v1.0.11/docs/profiles/unofficial/community-sunworld-yc-sm55p-p76s01.yaml).
+2. Sørg for, at der er en person ved panelet, som kan se og røre det, og følg [trinnene til at afprøve en fællesskabsprofil](/da/reference/profiles/community/#trying-a-community-profile-safely).
+3. Når panelappen kører igen, skal du bekræfte, at den bruger `Unofficial Sunworld YC-SM55P (P76S01)` med den revision, du afprøvede.
+4. Kontrollér lysstyrke, skærmslukning og opvågning ved berøring fra både panelet og Home Assistant.
+5. Kontrollér lydstyrkeknapper, lyd og en eventuel mikrofon.
+6. Afprøv, om du kan skifte tilbage til den tidligere profil, før du efterlader panelet uden opsyn.
+   - Panelapp 1.0: Brug **Gendan** på fanen **Profil**, når funktionen er tilgængelig.
+   - Panel Assistant 1.1 med panelapp 1.1: Find panelet under **Dine paneler**. Vælg **Automatisk** eller den profil, panelet brugte før.
 
-Profilen angiver bevidst ingen fysisk skærmtæthed. Salgsopslaget angiver en diagonal på 5,5 tommer, men firmwarens panelmål ser ud til at være generiske printkortdata snarere end en pålidelig måling af det færdige produkt.
+<a id="motion-sensor"></a>
 
-<a id="hardware-still-to-confirm"></a>
+## Bevægelsessensor
 
-## Hardware, der stadig skal bekræftes
+I Panel Assistant 1.1 aflæser den medfølgende profil bevægelsesindgangen. Det gør fællesskabsprofilen ikke. Realtidsmålingerne kommer fra en YC-SM08P.
 
-Producentbilledet indeholder device-tree-poster for AHT20-temperatur og -luftfugtighed, EM3071x-lys og -nærhed samt et GC2145-kamera. Tilsvarende poster findes også på de kørende I2C-busser, men en device-tree-node beviser ikke, at en komponent er monteret, udstilles til Android eller kan bruges af ha-paneld. Rapportøren siger, at det færdige produkt ikke har kamera eller nærhedssensor, så dette udkast angiver ingen af disse valgfrie enheder.
+Se [Skærmdvale](/da/manage/adaptive-proximity/#screen-sleep) for at vælge, hvornår skærmen går i dvale.
 
-Firmwaren indeholder også Portworld-værktøjet `com.portworld.humansensor` (`BodyInductionService`). Det læser `/sys/ex_ctl/human` hvert andet sekund. Når `persist.sys.humansensor.switch=true`, sætter det skærmen i dvale 30 sekunder efter, at bevægelsen ophører. Test på en fysisk `YC-SM08P` bekræfter, at `/sys/ex_ctl/human` returnerer aktivt lav `"0\n\0"` (bevægelse registreret) eller `"1\n\0"` (ingen bevægelse) med en afsluttende NUL-byte (`0x00`). I Panel Assistant 1.1 fjerner panelappen denne byte sammen med ASCII-blanktegn. Behold `persist.sys.humansensor.switch=false`, eller deaktivér `com.portworld.humansensor`, når Panel Assistant styrer skærmens opvågning og dvale.
+Portworlds app `com.portworld.humansensor` kan også styre skærmen. Når `persist.sys.humansensor.switch=true`, sætter den skærmen i dvale 30 sekunder efter, at bevægelsen ophører. Når Panel Assistant styrer skærmen, skal du lade egenskaben stå på `false` eller deaktivere appen.
 
-<a id="first-activation"></a>
+<a id="hardware-not-confirmed"></a>
 
-## Første aktivering
+## Hardware, der ikke er bekræftet
 
-Følg [fællesskabskatalogets procedure](/da/reference/profiles/community/) for din installerede version for at kontrollere og afprøve [`community-sunworld-yc-sm55p-p76s01.yaml`](https://github.com/panel-assistant/android/blob/main/docs/profiles/unofficial/community-sunworld-yc-sm55p-p76s01.yaml). Hav en person ved panelet, som kan se og røre det. Når panelappen vender tilbage:
+Ifølge ejeren har panelet hverken kamera eller nærhedssensor. Producentens firmware angiver følgende komponenter, som ikke er bekræftet og ikke indgår i fællesskabsprofilen:
 
-1. Bekræft, at den aktive profil er `Unofficial Sunworld YC-SM55P (P76S01)` med den revision, du afprøvede. Kontroller, at appen ikke har gendannet den tidligere profil.
-2. Kontroller lysstyrke, skærmslukning og opvågning ved berøring fra både panelets brugerflade og Home Assistant.
-3. Kontroller lydstyrkeknapper, lydafspilning og mikrofon, hvis detailenheden har en.
-4. Registrer, om data om omgivelseslys, nærhed, temperatur, luftfugtighed eller kamera fysisk er tilgængelige. En enhedspost på I2C-bussen fastslår ikke, at komponenten er monteret.
-5. Mens der stadig er nogen ved panelet, skal du verificere og teste gendannelse, før du stoler på profilen uden opsyn. I den udgivne panelapp 1.0 skal du bruge <span lang="en">**Rollback**</span> på fanen <span lang="en">**Profile**</span>, når den er tilgængelig. I Panel Assistant 1.1 med panelapp 1.1 vælger du testpanelet under **Panelværktøjer** og kontrollerer **Gendannelse**. En central tildeling eller politik for standardprofil kan tilsidesætte eller forhindre gendannelse.
+- AHT20-temperatur- og luftfugtighedssensor
+- EM3071x-lys- og nærhedssensor
+- GC2145-kamera
 
-Tilføj kun et firmwarebuild til `tested_firmware`, når den præcise revision er testet på det build, og resultatet er registreret. Angiv kun en valgfri enhed, når en test på den fysiske enhed bekræfter, at den er monteret og kan bruges.
+<a id="panel-facts"></a>
+
+## Fakta om panelet
+
+|                                           |                                                                                                                                |
+| ----------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Kriterier for fællesskabsprofilen         | Model `rk3576s_u`, enhed `rk3576s_u` og produktversion `1.0.0`                                                                 |
+| Printkort                                 | Portworld YC-P76S01                                                                                                            |
+| Varianter                                 | 5,5-tommers `YC-SM55P` (`P76S01-…-55P-…`) og 8-tommers `YC-SM08P` (`P76S01-…-SM08P-…`)                                         |
+| YC-SM08P sælges også som                  | Wiren Board "Wall panel 8 inches Portworld", ALLNET "Touch Display Tablet 8 Zoll" og herry-24 "Android Panel 8 Zoll POR-Serie" |
+| SoC                                       | Rockchip RK3576S, fire Cortex-A72- og fire Cortex-A53-kerner                                                                   |
+| Android                                   | Android 14 (API 34), userdebug, kun `arm64-v8a`                                                                                |
+| WebView                                   | Kun `com.google.android.webview`                                                                                               |
+| Rapporteret firmware                      | `P76S01-A14-SM55P-JD9365-720x1280-20260612-V0.01`                                                                              |
+| Undersøgt firmwarebillede fra producenten | `P76S01-A14-55P-MIPI-720x1280-20260722-V0.02`                                                                                  |
+| Skærm                                     | 720×1280, 5,5 tommer, logisk tæthed på 240 dpi på det rapporterede panel                                                       |
+| RAM / lager                               | 3,8 GB / 62,5 GB på det rapporterede panel                                                                                     |
+| Root                                      | Magisk installeret af ejeren. Ifølge rapporten var både `su` og roothjælperen ha-paneld aktive, og appen havde adgang til `su` |
+| Berøring / knapper                        | Kapacitiv CHSC-berøringsskærm og Androids standardknapper til lydstyrke                                                        |
+| Bevægelsesindgang                         | `/sys/ex_ctl/human`: `"0"` = bevægelse, `"1"` = ingen bevægelse. Rå aflæsninger slutter med `\n\0`. Fjern begge tegn           |
+| LED                                       | Ingen RGB-LED på panelet                                                                                                       |
+| Skærmslukning                             | Fællesskabsprofil: `brightness-zero`. PWM-bagbelysning er bekræftet. Afbrydelse af strømmen til panelet er ikke testet         |
+
+Følg [Hvad du skal registrere](/da/reference/profiles/testing/#what-to-record) for at indberette dine resultater.

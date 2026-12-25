@@ -1,35 +1,41 @@
 ---
 title: Dokumentacja techniczna
-description: Dokumentacja techniczna aplikacji panelu obejmująca encje Home Assistant, profile urządzeń, założenia bezpieczeństwa i kompilowanie.
+description: Dokumentacja techniczna aplikacji panelu obejmująca encje Home Assistant, profile urządzeń, założenia bezpieczeństwa i sposób kompilacji aplikacji.
 sidebar:
   label: Przegląd
   order: 0
-sourceCommit: 814368add00a54ab63d18dfcf97df8e22c2680d7
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-Te strony opisują wewnętrzne działanie aplikacji panelu: udostępniane interfejsy, format profilu opisującego każdy model panelu oraz decyzje dotyczące bezpieczeństwa obu tych elementów. Nie potrzebujesz ich do instalacji ani używania Panel Assistant.
+Nie potrzebujesz tych stron do instalacji Panel Assistant.
 
-## Interfejsy
+<a id="control-and-security"></a>
 
-- [Sterowanie i dokumentacja Home Assistant](/pl/reference/api/): encje i usługi automatyzujące panel oraz strony i punkty końcowe panelu na jego porcie HTTP (domyślnie 8888).
-- [Założenia bezpieczeństwa](/pl/reference/security/): model zaufania, powierzchnia ataku i podjęte decyzje.
+## Sterowanie i bezpieczeństwo
+
+- [Dokumentacja sterowania i integracji z Home Assistant](/pl/reference/api/): encje i usługi automatyzujące panel. Opisano też własne strony internetowe i punkty końcowe panelu dostępne na jego porcie HTTP (domyślnie 8888).
+- [Założenia bezpieczeństwa](/pl/reference/security/): komu panel ufa, co udostępnia w Twojej sieci i jak ograniczyć dostęp.
+
+<a id="device-profiles"></a>
 
 ## Profile urządzeń
 
-- [Profile paneli ładowane w czasie działania](/pl/reference/profiles/): czym jest profil oraz jak go napisać, przetestować i aktywować.
-- [Format profilu i zgodność](/pl/reference/profiles/format/): pełna dokumentacja pól schematu 2.
-- [Testowanie profili i rozwiązywanie problemów](/pl/reference/profiles/testing/): etapowa sekwencja testów sprzętu i kroki odzyskiwania.
-- [Udostępnianie profili i współpraca](/pl/reference/profiles/sharing/): pochodzenie, bezpieczna wymiana i wymagania dołączania do aplikacji.
-- [Architektura profili urządzeń](/pl/reference/profiles/architecture/): jak aplikacja rozpoznaje, dopasowuje i aktywuje profile.
-- [Społecznościowe profile paneli](/pl/reference/profiles/community/): profile paneli, których aplikacja nie zawiera.
+- [Społecznościowe profile paneli](/pl/reference/profiles/community/): wersje robocze do ręcznego importu, głównie dla paneli bez wbudowanego profilu. Najpierw sprawdź [obsługiwane panele](/pl/install/supported-panels/).
   - [Echo Show 5 Gen 2 (LineageOS)](/pl/reference/profiles/community/echo-show-5-gen2/)
   - [JBL Link View (opal)](/pl/reference/profiles/community/jbl-link-view/)
   - [Lenovo Smart Clock 2 (CD-24502F)](/pl/reference/profiles/community/lenovo-smart-clock-2/)
   - [Lenovo Smart Display 7, 8 i 10](/pl/reference/profiles/community/lenovo-smart-display/)
   - [Lenovo ThinkSmart View (LineageOS)](/pl/reference/profiles/community/lenovo-thinksmart-view/)
   - [Sunworld YC-SM55P](/pl/reference/profiles/community/sunworld-yc-sm55p/)
+- [Profile paneli ładowane w czasie działania](/pl/reference/profiles/): czym jest profil oraz jak napisać, przetestować i aktywować własny.
+- [Format profilu i zgodność](/pl/reference/profiles/format/): pola i reguły schematu 2.
+- [Testowanie profili i rozwiązywanie problemów](/pl/reference/profiles/testing/): testy sprzętu i procedury przywracania działania.
+- [Udostępnianie profili i współpraca](/pl/reference/profiles/sharing/): jak bezpiecznie udostępnić profil i zaproponować dodanie go do aplikacji panelu.
+- [Architektura profili urządzeń](/pl/reference/profiles/architecture/): jak aplikacja wybiera profil.
+
+<a id="the-code"></a>
 
 ## Kod
 
 - [Środowisko programistyczne](/pl/reference/development-environment/): zestaw narzędzi, skrypty kompilacji i informacje o podpisywaniu potrzebne autorom forków.
-- [Przewodnik po kodzie w DeepWiki](https://deepwiki.com/panel-assistant/android): oprowadzenie po kodzie źródłowym ha-paneld.
+- [Przewodnik po kodzie w DeepWiki](https://deepwiki.com/panel-assistant/android).

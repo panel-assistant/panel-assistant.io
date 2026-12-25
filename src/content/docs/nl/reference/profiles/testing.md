@@ -1,106 +1,171 @@
 ---
 title: Profielen testen en problemen oplossen
-description: Test een paneelprofiel stapsgewijs op echte hardware, leg het bewijs vast en herstel het paneel als een kandidaatprofiel problemen veroorzaakt.
+description: Hoe je een paneelprofiel op echte hardware test, wat je vastlegt en hoe je het paneel herstelt als het profiel problemen veroorzaakt.
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-Een geldig YAML-bestand is nog geen geverifieerd hardwareprofiel. Validatie toont aan dat ha-paneld de structuur van het document veilig kan interpreteren. Door stapsgewijs te testen stel je vast of de gegevens en gekozen drivers bij het fysieke paneel passen.
+Test een profiel stapsgewijs op een paneel dat je kunt zien en aanraken. Validatie controleert alleen of het bestand veilig kan worden gelezen, niet of het je paneel correct beschrijft.
+
+<a id="before-activation"></a>
 
 ## Vóór activering
 
-Zorg dat iemand ter plaatse het paneel kan zien en aanraken zodra een kandidaatprofiel invloed heeft op het in- en uitschakelen van het scherm, het onderscheppen van invoer, LEDs, relais, launchers, pakketten of hardware waarvoor verhoogde bevoegdheden nodig zijn. Herstart een paneel op afstand niet voor een profieltest. Verwijder ook geen software en flash geen firmware op dat paneel tijdens de test. Herstart een paneel op afstand nooit als het met een PIN is vergrendeld. De bestandsversleuteling van Android kan verhinderen dat ha-paneld opstart voordat het paneel is ontgrendeld.
+Als je een paneel op afstand test, start het dan niet opnieuw op, verwijder geen software en flash geen firmware. Als het paneel met een pincode is vergrendeld, start ha-paneld na een herstart mogelijk pas als iemand het paneel ontgrendelt.
 
-Controleer of de huidige actieve revisie goed werkt en verifieer naar welke revisie je kunt terugkeren voordat je een wijziging voorbereidt. Gebruik in de uitgebrachte paneel-app 1.0 de zelfstandige pagina **Profiel**. Open in Panel Assistant 1.1 met versie 1.1 van de paneel-app **Alle panelen** → **Profielen**, kies het paneel onder **Paneelhulpmiddelen** en open **Herstel**. Exporteer of bewaar de exacte YAML van zowel de actieve revisie als de nieuwe kandidaat. Zorg vóór tests met het scherm dat het paneel bereikbaar blijft via de lokale beheerinterface en dat een normaal dashboard is ingesteld.
+1. Open de profielinstellingen voor je versie:
+   - **Paneel-app 1.0:** de pagina **Profiel** van het paneel.
+   - **Panel Assistant 1.1 met versie 1.1 van de paneel-app:** **Alle panelen** → **Profielen**. Kies het paneel onder **Paneelhulpmiddelen** en open **Herstel**.
+2. Controleer of het huidige profiel werkt en naar welk profiel je kunt terugkeren.
+3. Bewaar exacte YAML-kopieën van de actieve en de nieuwe revisie.
+4. Controleer of je de [lokale pagina van het paneel](/nl/home-assistant/connect-a-panel/#open-the-status-page) kunt openen en of er een normaal dashboard is ingesteld.
+
+<a id="staged-test-sequence"></a>
 
 ## Stapsgewijs testen
 
-### Fase 1 · Alleen identiteit en matching
+<a id="stage-1-identity-and-matching-only"></a>
 
-Begin met metadata, vereisten en exacte matchregels. Laat optionele hardware weg. Importeer en valideer in 1.0 op de pagina **Profiel** zonder te activeren. Kies in de editor van Panel Assistant 1.1 het doelpaneel onder **Controleren op** en selecteer **Controleren** om de niet-opgeslagen YAML op dat paneel te valideren en te vergelijken. Controleer dat de beoogde vingerafdruk wel overeenkomt en sterk gelijkende apparaten niet, vooral bij panelen met hetzelfde Rockchip-referentiemodel. Als een profiel ook een brede terugvalregel heeft, geef die groep dan een lagere takprioriteit. Test ook een botsing tussen profielen waarbij de exacte regel van een ander product moet winnen.
+### Fase 1: alleen identiteit en matching
 
-Activeer eerst deze minimale revisie. Sla in 1.0 een inactieve lokale revisie op voordat je deze activeert. Sla bij centraal beheer in Panel Assistant 1.1 eerst een onafhankelijk profiel op en wijs het daarna toe aan het testpaneel. Wijzigingen in een gedeeld profiel opslaan kan de panelen bijwerken die dat profiel volgen. Controleer of de service terugkomt, de gewenste revisie draait, functies die ook met Generic veilig zijn blijven werken en terugdraaien de vorige revisie herstelt. Controleer de geldende centrale toewijzing of standaardinstelling vóór je erop vertrouwt dat een beheerd paneel op de herstelde revisie blijft.
+1. Begin met metadata, vereisten en exacte [matchregels](/nl/reference/profiles/format/#match-rules). Laat optionele hardware weg.
+2. Controleer de YAML zonder het profiel te activeren.
+   - **1.0:** importeer en valideer de YAML.
+   - **1.1:** kies het paneel onder **Controleren op** en selecteer **Controleren**.
+3. Controleer of je paneel overeenkomt en vergelijkbare panelen niet, vooral als ze hetzelfde Rockchip-referentiemodel hebben. Geef de tak van elke brede groep terugvalregels een lagere prioriteit en test of de exacte regel van een ander product voorrang krijgt.
+4. Sla het profiel op en neem het daarna in gebruik.
+   - **1.0:** sla een inactieve lokale revisie op en activeer die daarna.
+   - **1.1:** sla een onafhankelijk profiel op en wijs het daarna toe aan het testpaneel. Als je wijzigingen in een gedeeld profiel opslaat, kunnen alle panelen die dat profiel volgen worden bijgewerkt.
+5. Controleer of de gewenste revisie draait en de basisfuncties nog werken.
+6. Test of je naar het vorige profiel kunt terugkeren.
+   - **1.0:** gebruik **Terugdraaien**.
+   - **1.1:** zoek het paneel onder **Je panelen** en kies het vorige profiel of **Automatisch**.
 
-### Fase 2 · Standaardmogelijkheden van Android
+In 1.1 is **Terugkeren naar het laatste werkende profiel** niet beschikbaar zolang er een profiel aan het paneel of het paneeltype is toegewezen. Gebruik in dat geval stap 6.
 
-Voeg beschrijvende gegevens over het scherm en de sensoren toe, samen met standaardmechanismen van Android. Controleer de helderheid, audio, navigatie, dashboardweergave, de licht- en nabijheidssensoren die Android beschikbaar stelt en het overzicht van mogelijkheden. Ook als Android een optionele sensor niet beschikbaar stelt, moet het profiel normaal blijven werken zonder die sensor.
+<a id="stage-2-standard-android-capabilities"></a>
 
-### Fase 3 · Passieve kandidaten en alleen-lezen bewijs
+### Fase 2: standaardmogelijkheden van Android
 
-Voeg kandidaatpaden of firmwarevarianten toe waarvoor passieve diagnostiek aanwijzingen geeft. Controleer in de diagnostiek hoe de declaratie zich verhoudt tot wat er werkelijk beschikbaar is. Een gecompileerde driver of de naam van een node in de firmware is onvoldoende. Het doelpaneel moet de interface tijdens gebruik beschikbaar stellen én toegang ertoe toestaan.
+Voeg gegevens over het scherm en de sensoren toe, samen met standaardfuncties van Android. Controleer de helderheid, audio, navigatie, het dashboard, de licht- en nabijheidssensoren en het overzicht van mogelijkheden.
 
-### Fase 4 · Eén zichtbare hardwarebediening tegelijk
+<a id="stage-3-passive-candidates-and-read-only-evidence"></a>
 
-Test per revisie één led, knop, relais of schermmechanisme. Zorg dat je het fysieke resultaat kunt waarnemen en dat de herstelroute onafhankelijk is van de nieuwe bediening. Toon bij een kandidaat die het scherm uitschakelt eerst aan dat het paneel lokaal weer wakker wordt, bijvoorbeeld door aanraking of met een fysieke knop, voordat je op Home Assistant of nabijheidsdetectie vertrouwt. ha-paneld mag het paneel nooit met een zwart, onbedienbaar scherm achterlaten.
+### Fase 3: passieve kandidaten en bewijs uit controles die alleen gegevens uitlezen
 
-Controleer bij invoerapparaten de eventnode, het type, de code en het gedrag bij indrukken en loslaten. Controleer ook of exclusief claimen van het invoerapparaat een essentiële Android-actie onderdrukt. Claim invoer voor de aan-uitknop of navigatie niet alleen omdat het eventnummer aannemelijk lijkt.
+Voeg kandidaatpaden of firmwarevarianten toe waarvoor passieve diagnostiek aanwijzingen geeft. Vergelijk wat het profiel opgeeft met de actuele resultaten. Een naam in de firmware is geen bewijs. Het paneel moet de bijbehorende functie beschikbaar stellen en het gebruik ervan toestaan.
 
-Gebruik bij relais en apparatuur op netspanning een elektrisch veilige testbelasting en blijf erbij. Controleer of zowel uitschakelen als inschakelen werkt. Baseer een conclusie over de aanwezigheid van een fysiek relais nooit alleen op schijnbare sysfs-nodes.
+<a id="stage-4-one-user-visible-hardware-control-at-a-time"></a>
 
-### Fase 5 · Gedrag dat afhangt van bevoegdheden
+### Fase 4: één zichtbare hardwarebediening per keer
 
-Test een gedeclareerde bevoorrechte route pas als het standaardpad goed werkt. Controleer los van de profieldeclaratie welke bevoegdheden het draaiende paneel werkelijk heeft.
+Test per revisie één led, knop, relais of schermbediening. Zorg dat je het paneel ook zonder de nieuwe bediening kunt herstellen.
 
-Een driver die via root of een helper werkt, moet beperkt blijven tot de gecompileerde bewerking en de gevalideerde parameters. Test een ontbrekende helper, een geweigerde `su`-aanroep, een ontoegankelijke node en een ongeldige uitleeswaarde als normale foutgevallen.
+- **Scherm uit:** test eerst of je het paneel met een aanraking of een fysieke knop kunt wekken. Alleen wekken via Home Assistant of nabijheidsdetectie is niet genoeg.
+- **Knoppen en andere invoer:** controleer de eventnode, het type, de code en het gedrag bij indrukken en loslaten. Controleer of het exclusief claimen van de invoer een essentiële Android-actie blokkeert. Claim invoer voor de aan-uitknop of navigatie nooit alleen op basis van het eventnummer.
+- **Relais en apparatuur op netspanning:** blijf bij het paneel en gebruik een elektrisch veilige testbelasting. Controleer of zowel uitschakelen als inschakelen werkt. Ga er nooit alleen op basis van sysfs-nodes van uit dat er een relais aanwezig is.
 
-### Fase 6 · Herstart, upgrade en herstel
+<a id="stage-5-authority-dependent-behaviour"></a>
 
-Herstart ha-paneld via de profielactivering. Test daarna alleen een gewone herstart van het apparaat als er iemand bij de hardware is en herstarten verder veilig is. Controleer of de geselecteerde revisie na de herstart terugkomt, of verlies van bevoegdheden daadwerkelijk wordt gemeld en of de beheerinterface blijft werken als een drivercontrole mislukt.
+### Fase 5: gedrag dat afhangt van bevoegdheden
 
-Bekijk de preview van een opzettelijk ongeldige of incompatibele kandidaat en controleer dat deze via de normale werkwijze niet kan worden geactiveerd. In 1.0 moet de lokale validatiepreview slagen voordat je **Revisie opslaan** kiest. Gebruik in de editor van Panel Assistant 1.1 **Controleren** op het doelpaneel vóór je opslaat of toewijst. Test in een ontwikkelomgeving ook of het paneel automatisch terugkeert naar de laatst bekende werkende revisie wanneer een geïnstalleerde revisie na een kernupgrade incompatibel blijkt. Controleer dat een functiewijziging naast het toevoegen van nieuwe Home Assistant-entiteiten ook verouderde automatisch ontdekte entiteiten verwijdert.
+Test een route via root of een helper pas als alles hierboven werkt. Controleer of de route beschikbaar is. Test daarna een ontbrekende helper, een geweigerde `su`-aanroep, een ontoegankelijke node en een ongeldige uitleeswaarde. In elk van deze gevallen moet de bewerking veilig mislukken.
+
+<a id="stage-6-restart-upgrade-and-recovery"></a>
+
+### Fase 6: herstart, upgrade en herstel
+
+1. Herstart ha-paneld door naar het vorige profiel en weer terug te schakelen. Herstart het paneel alleen als je ernaast staat en het verder veilig is.
+2. Controleer of de geselecteerde revisie na de herstart terugkomt, verlies van bevoegdheden wordt gemeld en de lokale pagina van het paneel blijft werken als een drivercontrole mislukt.
+3. Controleer of gewijzigde mogelijkheden nieuwe Home Assistant-entiteiten toevoegen en oude verwijderen.
+
+<a id="what-to-record"></a>
 
 ## Wat je vastlegt
 
-De volgende gegevens helpen je om elke geteste mogelijkheid te onderbouwen.
+De diagnostiek op `http://<panel-ip>:8888/diag` toont de identiteit, versies en mogelijkheden van het paneel.
 
-- de fabrikant en het model van het paneel en de exacte tekenreeks voor de productversie van Android
-- profiel-ID, versie, revisie en inhoudshash
-- versie van ha-paneld
-- Android-versie en ABI
-- de daadwerkelijk beschikbare bevoegdheidsroute, via standaard-Android, de helper, de `su`-route van de leverancier of de expliciet opgegeven alternatieve route
-- passieve diagnostische gegevens die de keuze van de driver onderbouwen
-- het waargenomen fysieke resultaat en het resultaat van het herstel
-- geteste firmwareversies en belangrijke versies die niet zijn getest
-- elke mogelijkheid die ontbreekt, waarvoor toegang wordt geweigerd of die beperkt werkt
+- de fabrikant en het model van het paneel en de exacte tekenreeks voor de productversie van Android;
+- profiel-ID, versie, revisie en inhoudshash;
+- versie van ha-paneld;
+- Android-versie en ABI;
+- de manier waarop het paneel daadwerkelijk toegang krijgt: standaard-Android, een helper, `su` van de leverancier of het opgegeven alternatief;
+- diagnostische gegevens die de keuze van de driver onderbouwen;
+- het fysieke resultaat en het resultaat van het herstel;
+- geteste firmwareversies en belangrijke versies die niet zijn getest;
+- elke mogelijkheid die ontbreekt, waarvoor toegang wordt geweigerd of die beperkt werkt.
 
-Publiceer geen paneeladressen, paneel-ID’s, Wi-Fi-gegevens, MQTT-aanmeldgegevens, URLs of tokens van Home Assistant, dashboardinhoud of privégegevens van pakketten of apps.
+Publiceer geen paneeladressen, paneel-ID’s, Wi-Fi-gegevens of MQTT-aanmeldgegevens. Laat ook Home Assistant-URL’s, tokens, dashboardinhoud en privégegevens van apps weg.
+
+<a id="troubleshooting"></a>
 
 ## Problemen oplossen
 
-### De YAML kan niet worden geïmporteerd
-
-Gebruik het veldpad en de regel en kolom uit de foutmelding. Mogelijke oorzaken zijn dubbele sleutels, verkeerde inspringing, een onbekend veld, een scalaire waarde van het verkeerde type, een niet-ondersteunde enum-waarde of driver-ID, of een document voor een nieuwer schema. Verplaats een onbekend veld niet naar een andere sectie om de fout te omzeilen. Valideer tegen het schema en de drivercatalogus van het doelpaneel.
-
-### Volgens de validatie is een nieuwere kern nodig of ontbreekt er een driver
-
-De huidige build van ha-paneld kan het gevraagde gedrag niet veilig interpreteren. Werk ha-paneld bij naar een compatibele versie of pas het profiel aan zodat het alleen mechanismen gebruikt die het echt nodig heeft. Een helper installeren of roottoegang verlenen voegt geen driver toe die niet in de app is meegecompileerd.
-
-### Het profiel komt niet overeen met het paneel
-
-Vergelijk de vingerafdruk van het concept nauwkeurig met de regel, inclusief de interpunctie van de leverancier en het formaat van de productversie. Corrigeer liever een specifieke regel dan een brede SoC-alias toe te voegen. Bij een gelijke stand tussen gebundelde profielen wordt uit veiligheid teruggevallen op Generic. Corrigeer de onderbouwing en zorg doelbewust dat exacte regels vóór terugvalregels komen, zonder blind de prioriteiten te verhogen. Een lokale revisie of een revisie van de gemeenschap moet je altijd expliciet selecteren, ongeacht de matchprioriteit.
-
-### Het profiel is geldig, maar een mogelijkheid is niet beschikbaar
-
-Validatie controleert de declaratie en de parameters. Controleer voor de fysieke hardware de uitkomst van de actuele controle en de beschikbare bevoegdheden. De node kan in deze firmware ontbreken, SELinux kan de app de toegang weigeren, een gedeclareerde bevoorrechte route kan onbeschikbaar zijn of het verkoopmodel mist mogelijk hardware die een verwante SKU wel heeft.
-
-### De activering staat in afwachting en de verbinding valt weg
-
-Een tijdelijke onderbreking van de verbinding is normaal terwijl de service herstart. De pagina **Profiel** in de uitgebrachte 1.0-versie controleert periodiek de servicestatus en de catalogus. Maak opnieuw verbinding met hetzelfde paneel en controleer of de kandidaat actief is geworden, nog kort in afwachting is gebleven of automatisch is teruggedraaid. Controleer in de editor van Panel Assistant 1.1 welke versie daadwerkelijk draait nadat het paneel opnieuw is verbonden. Alleen een opgeslagen toewijzing bevestigt de activering niet.
-
-### De activering van de kandidaat is automatisch teruggedraaid
-
-Laat de laatst bekende werkende revisie actief. Bij een centraal beheerd paneel controleer je of een toewijzing of gedeelde standaardinstelling herstel kan overschrijven of een herstelactie kan verhinderen. Exporteer of bewaar de mislukte kandidaat en bekijk de activeringsdiagnostiek voordat je er een nieuwe revisie van maakt. Activeer niet steeds dezelfde bytes opnieuw. Beperk de wijziging tot één functie, controleer de vereisten en bevoegdheden en test opnieuw.
-
-### De preview voor opslaan of de activering is verouderd
-
-Valideer op de pagina **Profiel** in 1.0 de ongewijzigde YAML opnieuw als de preview is verlopen. Kies daarna opnieuw **Revisie opslaan**. Lokaal opslaan gebruikt een kort geldig token voor eenmalig gebruik dat aan de exacte YAML-bytes is gekoppeld. Meldt activering dat de catalogusrevisie verouderd is, vernieuw dan de catalogus, vergelijk opnieuw en activeer precies de gecontroleerde revisie. Heeft iemand anders in de editor van Panel Assistant 1.1 een nieuwere gedeelde revisie opgeslagen, laad die dan opnieuw en vergelijk opnieuw. Je kunt ook **Een kopie bewerken** kiezen om je concept onafhankelijk te bewaren.
-
-### De lokale profielcatalogus is vol
-
-Exporteer elke revisie die je nog nodig hebt en verwijder daarna verouderde, inactieve lokale revisies. De catalogus stelt bewust grenzen aan het totale aantal revisies, het aantal revisies per profiel-ID en het totale aantal YAML-bytes. Actieve revisies, revisies in afwachting en laatst bekende goede revisies kunnen niet worden verwijderd. Activeer een vervangende revisie en toon aan dat die goed werkt voordat je een beschermd terugvaldoel buiten gebruik stelt.
-
-### Home Assistant toont nog een verwijderde entiteit
-
-Laat de herstarte paneel-app opnieuw verbinding maken, zodat de opschoning Home Assistant bereikt. Zolang het paneel offline is, kan de opschoning Home Assistant niet bereiken. Controleer of het paneel verbonden is voordat je entiteiten handmatig verwijdert.
+<a id="the-panel-is-dark-or-unresponsive"></a>
 
 ### Het paneel is donker of reageert niet
 
-Staak de profielexperimenten en gebruik onmiddellijk de bestaande lokale herstelroute. Herstel de helderheid/achtergrondverlichting en zet het laatst bekende goede profiel terug. Een kandidaatprofiel dat het paneel donker kan maken zonder dat je het nog kunt wekken, is onaanvaardbaar, ook als wekken op afstand via Home Assistant normaal gesproken wel werkt.
+Stop met testen. Keer vanaf een ander apparaat terug naar het laatst bekende werkende profiel via stap 6 van [Fase 1](#stage-1-identity-and-matching-only). Lukt dat niet of blijft het scherm donker, volg dan de stappen in [Een vastgelopen paneel herstellen](/nl/hardware/guides/rescue-a-stuck-panel/) om de helderheid of achtergrondverlichting te herstellen.
+
+Behoud geen profiel dat het scherm donker kan laten zonder dat je het paneel ter plaatse kunt wekken.
+
+<a id="the-yaml-will-not-import"></a>
+
+### De YAML kan niet worden geïmporteerd
+
+Ga naar het veldpad en de regel en kolom uit de foutmelding. Controleer op dubbele sleutels, verkeerde inspringing, onbekende velden, verkeerde waardetypen, niet-ondersteunde drivers of opties, of een nieuwer schema. Controleer de velden aan de hand van de [formaatbeschrijving](/nl/reference/profiles/format/).
+
+<a id="validation-says-the-profile-needs-a-newer-core-or-missing-driver"></a>
+
+### Volgens de validatie is een nieuwere kern nodig of ontbreekt er een driver
+
+Werk ha-paneld bij naar een compatibele versie of verwijder wat het profiel niet nodig heeft. Een helper installeren of roottoegang verlenen kan geen ontbrekende driver toevoegen.
+
+<a id="the-profile-does-not-match"></a>
+
+### Het profiel komt niet overeen met het paneel
+
+Vergelijk de [vingerafdruk van het concept](/nl/reference/profiles/#starting-from-generic) nauwkeurig met de regel, inclusief de interpunctie van de leverancier en het formaat van de productversie. Corrigeer de specifieke regel in plaats van een brede chipalias toe te voegen. Bij een gelijke stand tussen twee gebundelde profielen gebruikt het paneel Generic. Pas de volgorde aan zodat exacte regels vóór terugvalregels komen.
+
+Het paneel kiest nooit een lokaal profiel of een profiel van de gemeenschap op basis van matchprioriteit. Op een zelfstandig paneel activeer je het profiel zelf. Een beheerd paneel volgt het toegewezen profiel of de gedeelde standaardinstelling die erop van toepassing is.
+
+<a id="the-profile-validates-but-a-capability-is-unavailable"></a>
+
+### Het profiel is geldig, maar een mogelijkheid is niet beschikbaar
+
+Controleer de kaart **Mogelijkheden** op de [statuspagina](/nl/home-assistant/connect-a-panel/#open-the-status-page). De node kan in de firmware ontbreken, de Android-beveiliging (SELinux) kan de app toegang weigeren of een route met verhoogde bevoegdheden kan onbeschikbaar zijn. Mogelijk heeft je model de hardware niet.
+
+<a id="activation-returns-pending-and-the-page-disconnects"></a>
+
+### De activering geeft de status ‘In afwachting’ terug en de pagina verliest de verbinding
+
+Een korte onderbreking van de verbinding is normaal terwijl de app herstart. Maak opnieuw verbinding en controleer of het nieuwe profiel actief is, nog in afwachting is of automatisch is teruggedraaid. Controleer in 1.1 welke versie volgens het paneel draait. Alleen een opgeslagen toewijzing bevestigt de activering niet.
+
+<a id="the-candidate-auto-rolled-back"></a>
+
+### De activering van de kandidaat is automatisch teruggedraaid
+
+1. Laat de laatst bekende werkende revisie actief. Controleer in 1.1 of een toewijzing of gedeelde standaardinstelling het herstel kan overschrijven of blokkeren.
+2. Exporteer of bewaar het profiel waarvan de activering is mislukt en bekijk de activeringsdiagnostiek. Activeer niet steeds hetzelfde bestand opnieuw.
+3. Beperk de wijziging tot één mogelijkheid, controleer de vereisten en bevoegdheden en test de wijziging daarna als nieuwe revisie.
+
+<a id="a-save-preview-or-activation-is-stale"></a>
+
+### Het voorbeeld vóór het opslaan of de activering is verouderd
+
+- **1.0, opslaan:** valideer de ongewijzigde YAML opnieuw en kies daarna opnieuw **Revisie opslaan**.
+- **1.0, activeren:** vernieuw de catalogus, vergelijk opnieuw en activeer daarna precies de revisie die je hebt gecontroleerd.
+- **1.1:** als iemand anders het gedeelde profiel heeft gewijzigd, laad het dan opnieuw en vergelijk opnieuw. Kies **Een kopie bewerken** als je je eigen concept wilt behouden.
+
+<a id="the-local-profile-catalogue-is-full"></a>
+
+### De lokale profielcatalogus is vol
+
+Exporteer in 1.0 elke revisie die je nog nodig hebt en verwijder daarna oude, inactieve lokale revisies op de pagina **Profiel**. Actieve revisies, revisies in afwachting en laatst bekende werkende revisies kunnen niet worden verwijderd.
+
+Versie 1.1 van de paneel-app verwijdert oudere geïmporteerde revisies van een profiel zodra er een nieuwere revisie van Panel Assistant draait. De app bewaart alle revisies die nodig zijn voor herstel. **Deze versie verwijderen…** verwijdert alleen de kopie van Home Assistant.
+
+<a id="home-assistant-still-shows-a-removed-entity"></a>
+
+### Home Assistant toont nog een verwijderde entiteit
+
+Wacht tot het paneel opnieuw verbinding heeft gemaakt voordat je entiteiten handmatig verwijdert.

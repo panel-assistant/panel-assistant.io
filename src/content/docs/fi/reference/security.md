@@ -1,80 +1,99 @@
 ---
 title: Suojaus
-description: Paneelisovelluksen luottamusmalli, hyökkäyspinta, selaimen kautta tulevien pyyntöjen tarkistukset ja niitä koskevat suojauspäätökset.
-sourceCommit: faf4749b709b6d8fed83947ab1c421315c48c77d
+description: Miten rajoitat pääsyä paneeliin, mitä paneelisovellus avaa verkossasi ja miten kukin osa on suojattu.
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-ha-paneld ajaa seinäpaneelissa etualan palvelua, joka tarjoaa paikallisen verkkopalvelun (oletusportti `8888`), taustalla toimivan root-apupalvelun ja erikseen käyttöön otettavan CDP-/DevTools-välityspalvelun. Panel Assistantin sivupalkkinäkymässä näkyvät paneelin omat sivut, ja se lähettää hallintapyynnöt paneelin todennetun Home Assistant -yhteyden kautta. Pyyntöihin käytetään Home Assistantin ylläpitäjän oikeuksia. Integraatio ei tarvitse erillisiä tunnuksia. Paneelin verkkopalvelun suora käyttö perustuu luotettuun paikallisverkkoon.
+Pidä paneeli luotetussa verkossa ja [rajaa, mitkä laitteet voivat muodostaa siihen yhteyden](/fi/manage/panel-security/#put-the-panel-on-a-separate-network) reitittimellä tai palomuurilla.
 
-<a id="trust-model"></a>
+Paneelin verkkopalvelu käyttää salaamatonta HTTP:tä. Verkkosi laitteet voivat käyttää sitä kirjautumatta sisään.
 
-## Luottamusmalli
+Tarkista sitten seuraavat asetukset:
 
-Paneeli ja Home Assistant ovat tavallisesti samassa **luotetussa lähiverkossa (LAN)**, ja paneelisovellus liitetään Home Assistantiin ilman paneelin API-tunnistetta. Paneelin root-käyttöoikeudet tai tiedostotason pääsyn saanut hyökkääjä jää mallin ulkopuolelle, sillä laite on jo hänen hallinnassaan. Malli luottaa myös paneelissa jo käynnissä oleviin ohjelmiin, koska takaisinkytkentäliittymän pyyntöjä ei voi luotettavasti yhdistää tiettyyn Android-sovellukseen.
+- **[Vanha REST API](/fi/reference/api/#the-rest-api-is-deprecated)**: oletusarvoisesti pois käytöstä paneelisovelluksessa 1.1, kun Panel Assistant 1.1 hallitsee paneelia.
+- **Salli APK-asennus tässä paneelissa**: oletusarvoisesti käytössä. Poista valinta, jos haluat poistaa **Asenna APK** -toiminnon käytöstä.
+- **ADB verkon kautta**: asetus on oletusarvoisesti pois käytöstä, mutta uusi USB-asennus yrittää avata ADB:n porttiin 5555. Paneelin oman laiteohjelmiston avaama ADB pysyy avoinna.
+- **[Puheavustaja](/fi/manage/voice-assistant/#turn-it-on)**: monissa mikrofonilla varustetuissa paneeleissa puheavustaja on aluksi käytössä ja kuuntelee herätesanaa.
+- **Pidä ADB pois käytöstä**: oletusarvoisesti pois käytöstä. Saatavilla tuetuissa paneeleissa, joissa on root-oikeudet. Sulkee ADB:n, kun paneeli on yhteydessä Home Assistantiin. ADB voi avautua uudelleen, jos yhteys katkeaa.
 
-:::caution
-Lähiverkon laite voi käyttää paneelin paikallista verkkopalvelua ilman todennusta. Rajaa verkon segmentoinnilla, mitkä laitteet voivat muodostaa yhteyden ([päätös 2](#decisions)). Paneelisovelluksessa 1.1 [vanha REST API](/fi/reference/api/#the-rest-api-is-deprecated) on oletusarvoisesti pois käytöstä, kun Panel Assistant 1.1 hallitsee paneelia.
-:::
+<a id="who-the-panel-trusts"></a>
 
-<a id="attack-surface"></a>
+## Kehen paneeli luottaa
 
-## Hyökkäyspinta
+- **Panel Assistant**: pyynnöt kulkevat paneelin todennetun Home Assistant -yhteyden kautta ja edellyttävät ylläpitäjän oikeuksia Home Assistantissa.
+- **Lähiverkkosi**: verkkopalvelulla ei ole API-tunnistetta eikä sallittujen laitteiden luetteloa. Home Assistantin sallittujen IP-osoitteiden luettelo ja `ip_ban` eivät koske sitä.
+- **Paneelin ohjelmistot**: paneelissa jo oleviin sovelluksiin luotetaan. Suojaus ei kata hyökkääjiä, joilla on root-oikeudet tai pääsy tiedostoihin, eikä tallennettujen tunnusten salausta.
 
-| Kohde                                                           | Pääsy                                                                                                                                                                                                                                                                   | Huomautukset                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
-| --------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Paikallinen verkkopalvelu (oletus `:8888`)**                  | Ei todennusta. Kuuntelee IPv4- ja IPv6-yhteyksiä (`::`).                                                                                                                                                                                                                | Luottaa lähiverkon kutsujiin. Paneelisovelluksessa 1.1 vanha REST API on oletusarvoisesti pois käytöstä, kun Panel Assistant 1.1 hallitsee paneelia.                                                                                                                                                                                                                                                                                                                                                                                                                                    |
-| **Ajonaikaisen profiilin tuonti ja käyttöönotto**               | Luotetun lähiverkon HTTP-työnkulku, joka vaatii erillisen käyttöönoton.                                                                                                                                                                                                 | Epäluotettu YAML esikatsellaan, validoidaan, tallennetaan muuttumattomiksi versioiksi ja otetaan käyttöön erillisellä toiminnolla. Sillä voi valita vain sovellukseen käännettyjä ajureita, eikä profiili voi myöntää oikeuksia.                                                                                                                                                                                                                                                                                                                                                        |
-| **CDP-/WebView DevTools -välitys `:9222`**                      | Otetaan erikseen käyttöön pyydettäessä paneelin sivuilta. Kuuntelee osoitteessa `0.0.0.0` ilman todennusta.                                                                                                                                                             | Käynnistyksen jälkeen antaa täyden pääsyn kojelautaistuntoon.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
-| **Kameran RTSP `:8554`**                                        | Oletusarvoisesti pois käytöstä. Käytössä ollessaan kuuntelee kaikissa liitännöissä ilman todennusta.                                                                                                                                                                    | H.264-video ja valinnainen huoneääni, jos mikrofonin käyttö on sallittu. Kuvaaminen edellyttää näkyvää kameran käytön merkkivaloa tai muuta ilmaisinta. Home Assistantin kameraentiteetin käyttöönotto pyytää hyväksynnän paneelissa. Määrityssivu (<span lang="en">**Configure**</span> versiossa 1.0, **Määritä** 1.1-kehitysversiossa) tarjoaa omistajalle erillisen määritysreitin.                                                                                                                                                                                                 |
-| **Root-apupalvelu** (abstrakti UNIX-pistoke `@hapaneld-helper`) | Osapuolet todennetaan molempiin suuntiin prosessien UID-tunnisteilla (`SO_PEERCRED`: palvelimen on oltava root ja asiakkaan nykyinen ha-paneld-UID tai root). Vain sallitut komennot hyväksytään, merkit tarkistetaan ja jäsennystä sekä yhteyksien määrää rajoitetaan. | Sovellus torjuu muun kuin root-prosessin, joka yrittää käyttää abstraktia nimeä. Androidin yleistä komentotulkki-UID:tä ei hyväksytä, joten tavallinen ADB-komentotulkki ei saa root-oikeuksia apupalvelun kautta. Ainoa toisen sovelluksen yksityisiä tiedostoja käsittelevä toiminto on Home Assistant -mobiilisovelluksen kirjautumistietojen erikseen käynnistettävä varmuuskopiointi tai palautus. Se on rajattu sallittuun pakettiin ja ennalta määrättyihin tiedostokuvaajan suhteen avattaviin tiedostoihin. Käytössä ovat kokorajat, vaiheittainen validointi ja palautusloki. |
-| **ADB verkon kautta**                                           | Otetaan erillisellä kytkimellä käyttöön, jolloin portti `5555` avautuu lähiverkolle. Android voi erikseen tarjota laiteparin muodostamiseen perustuvan langattoman virheenkorjauksen vaihtuvassa TLS-portissa.                                                          | Dokumentoitu ja oletuksena pois käytöstä. Tuetuissa root-paneeleissa portti pysyy suljettuna myös silloin, kun todennettu paikallinen hallintayhteys toimii, ja palautustoiminto voi tarvittaessa avata sen.                                                                                                                                                                                                                                                                                                                                                                            |
-| **Esteettömyyspalvelu**                                         | Paikallisesti käyttöön otettava Android-palvelu, joka voi lukea ikkunoiden sisältöä ja käyttää eleitä.                                                                                                                                                                  | Sieppaa näppäinpainalluksia, lähettää napautuksia, ottaa kuvakaappauksia Android 11:ssä ja uudemmissa sekä hoitaa rajatun HOME-valinnan ja sovelluksen oman päivityksen vahvistuksen.                                                                                                                                                                                                                                                                                                                                                                                                   |
-| **su-kutsukohdat**                                              | Suorittimen säätötilan arvo tarkistetaan säännöllisellä lausekkeella ja Zigbee-rooli sallittujen arvojen luettelosta ennen komentotulkkiin sijoittamista.                                                                                                               | Tarkistukset rajaavat näitä komentotulkin kutsukohtia.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+<a id="what-the-panel-opens"></a>
 
-Paneelin HTTP-portin suurin altistus liittyy tilaa muuttaviin reitteihin:
+## Mitä paneeli avaa
 
-- Home Assistantin alkuperän vaihtaminen poistaa edellisen päätepisteen tallennetun tunnuksen, ellei samalla tallenneta korvaavaa tunnusta. Uuteen osoitteeseen siirtyminen voi silti katkaista Home Assistant -yhteyden.
-- Median etätoisto lataa ja toistaa sisällön mistä tahansa HTTP(S)-osoitteesta. HTTPS käyttää alustan varmennesäilöä ja tavallista palvelinnimen tarkistusta. Selväkielinen HTTP on edelleen käytettävissä lähiverkon lähteille.
-- Profiilin tallennus-, käyttöönotto- ja palautusreiteillä voi muuttaa, mitä sovellukseen käännettyjä laiteajureita ja mahdollisia ominaisuuksia paneeli käyttää hallitun uudelleenkäynnistyksen jälkeen. Esikatselutunnisteet sitovat tallennuksen tarkalleen tarkastettuun YAML-sisältöön. Käyttöönotto kiinnitetään tarkkaan versioon ja tiivisteeseen, riskialttiit määritykset korostetaan ja käynnistys palaa tarvittaessa viimeksi toimivaksi todettuun versioon.
-- `GET /diag` palauttaa laite- ja ominaisuustietoja, joita voi hyödyntää myös tiedustelussa. Reitti on tarkoitettu tukikäyttöön.
-- Kuvakaappauksilla voi tarkastella näyttöä ja syötteitä voi lähettää paneeliin. Toiminnot ovat jo käytettävissä root- tai apupalvelureittien kautta. Paikallisesti käyttöön otettu esteettömyyspalvelu voi lähettää napautuksia ja Android 11:stä alkaen ottaa myös kuvakaappauksia ilman root-käyttöoikeutta.
-- Komponenttien asennus voi asentaa ennalta määrätyn allekirjoittajan ha-paneld-koontiversion tai Home Assistant -mobiilisovelluksen suppean koontiversion.
-- Täyden varmuuskopion vienti- ja palautusreitit voivat sisältää määritysten salaisuuksia. Root-käyttöoikeudellisella tai apupalvelua käyttävällä paneelilla ne voivat nimenomaisesta valinnasta sisältää myös Home Assistant -mobiilisovelluksen sallitut kirjautumistiedostot. Siirrettäväksi muodoksi suositellaan salattua `.hpb`-arkistoa. Apupalvelussa ei ole komentoa yksityisen tiedostojärjestelmän yleiskäyttöön. Mobiilisovelluksen kirjautumistiedostojen siirto on rajattu tiedostokuvaajilla ja kokorajoilla, ja palautus tehdään yhtenä transaktiona.
+| Kohde                                                           | Pääsy                                                                                                                         | Rajoitukset                                                                                                                                                                                                                                                                           |
+| --------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Verkkopalvelu** (oletus `:8888`)                              | Kaikki verkkoliitännät (`::`, IPv4 ja IPv6), ei todennusta, salaamaton HTTP                                                   | Katso [selainpyyntöjen tarkistukset](#browser-checks).                                                                                                                                                                                                                                |
+| **WebView-etävirheenkorjaus** (DevTools-välitys, CDP) `:9222`   | Pois käytöstä, kunnes käynnistät sen paneelin sivuilta. Sen jälkeen `0.0.0.0`, ei todennusta                                  | Antaa käynnissä ollessaan täyden pääsyn kojelautaistuntoon.                                                                                                                                                                                                                           |
+| **Kameran RTSP** `:8554`                                        | Oletusarvoisesti pois käytöstä. Käytössä ollessaan kuuntelee kaikissa verkkoliitännöissä ilman todennusta                     | H.264-video ja valinnainen huoneääni, jos mikrofonin käyttö on sallittu. Kuvaaminen edellyttää näkyvää kameran käytön ilmaisinta. Kun otat Home Assistantin kameraentiteetin käyttöön, paneeli pyytää hyväksyntää. Kameran voi ottaa käyttöön myös erikseen valitsemalla **Määritä**. |
+| **ADB verkon kautta** `5555`                                    | Asetus on oletusarvoisesti pois käytöstä, mutta uusi USB-asennus yrittää avata ADB:n. Käytössä ollessaan avoinna lähiverkolle | Android voi myös avata laiteparin muodostamiseen perustuvan langattoman virheenkorjauksen vaihtuvassa TLS-portissa.                                                                                                                                                                   |
+| **Root-apupalvelu** (abstrakti UNIX-pistoke `@hapaneld-helper`) | Vain ha-paneld-sovellus ja root                                                                                               | Katso [root-apupalvelu](#root-helper).                                                                                                                                                                                                                                                |
+| **Esteettömyyspalvelu**                                         | Sovellus ottaa palvelun käyttöön jokaisella käynnistyskerralla                                                                | Lukee ikkunoiden sisältöä, sieppaa näppäinpainalluksia ja lähettää napautuksia. Ottaa kuvakaappauksia Android 11:ssä ja uudemmissa. Hoitaa rajatun HOME-valinnan ja sovelluksen oman päivityksen vahvistuksen.                                                                        |
+| **`su`-kutsut**                                                 | Sovelluksen sisällä                                                                                                           | Suorittimen taajuudensäätimen nimi tarkistetaan mallin avulla ja Zigbee-rooli sallittujen arvojen luettelosta.                                                                                                                                                                        |
 
-Hallintapalvelu käyttää selväkielistä HTTP:tä. Pidä palvelu luotetussa, segmentoidussa verkossa.
+<a id="what-the-web-service-can-do"></a>
 
-<a id="browser-mediated-attacks"></a>
+## Mitä verkkopalvelulla voi tehdä
 
-### Selaimen kautta tulevat hyökkäykset
+Kun **REST API** on pois käytöstä, verkkosivuja voi toiselta laitteelta vain lukea.
 
-[`OriginGuard`](https://github.com/panel-assistant/android/blob/main/app/src/main/kotlin/io/panelassistant/android/http/OriginGuard.kt) tarkistaa selaimen kautta tulevia pyyntöjä:
+- **Vaihda Home Assistantin osoite**: osoitteen vaihtaminen poistaa tallennetun tunnuksen, ellet samalla tallenna uutta. Vaihto voi katkaista yhteyden.
+- **Toista mediaa**: mistä tahansa HTTP- tai HTTPS-osoitteesta. HTTPS käyttää alustan luotettujen varmenteiden säilöä ja tavallista palvelinnimen tarkistusta. Kun käytössä ovat Panel Assistant 1.1 ja paneelisovellus 1.1, paneeli luottaa myös oman Home Assistantisi varmenteeseen.
+- **Vaihda profiilia**: tallennus, käyttöönotto tai aiemman version palautus voi muuttaa laiteajureita ja käytettävissä olevia ominaisuuksia palvelun uudelleenkäynnistyksen jälkeen.
+- **Näytä diagnostiikkatiedot**: `GET /diag` palauttaa laite- ja ominaisuustietoja.
+- **Tarkastele ja ohjaa näyttöä**: root-oikeuksilla tai apupalvelun tai esteettömyyspalvelun kautta. Kuvakaappausten ottaminen esteettömyyspalvelulla edellyttää Android 11:tä tai uudempaa.
+- **Asenna komponentteja**: ha-paneldin tai suppean Home Assistant -mobiilisovelluksen koontiversioita, joiden allekirjoittaja on ennalta määrätty.
+- **Asenna APK**: muita sovelluksia paneeliin ladatusta tiedostosta tai `https`-linkistä. Asennus edellyttää root-oikeuksia tai apupalvelua. Näiden sovellusten allekirjoittajaa ei ole ennalta määrätty, joten tarkista näytetty allekirjoittaja ennen asennusta.
+- **Varmuuskopioi ja palauta**: täydellinen varmuuskopio voi sisältää salaisia määritystietoja. Jos käytössä on root-oikeudet tai apupalvelu, voit halutessasi sisällyttää siihen myös Home Assistant -mobiilisovelluksen kirjautumistiedot. Käytä salattua `.hpb`-muotoa.
 
-- **CSRF**: OriginGuard hylkää tilaa muuttavan pyynnön (`POST`/`PUT`/`PATCH`/`DELETE`), jos sen ei-tyhjä `Origin` tai tyhjän tai puuttuvan alkuperäotsakkeen sijasta käytettävä ei-tyhjä `Referer` ei vastaa pyynnön `Host`-otsaketta. Saman alkuperän käyttöliittymäpyynnöt ja otsakkeettomat API-asiakkaat, kuten curl ja Home Assistantin `rest_command`, läpäisevät tarkistuksen.
-- **DNS-uudelleensidonta**: Host-tarkistus hylkää muut palvelinnimet kuin `localhost`, `*.local` (mDNS) ja ylläpitäjän määrittämät nimet (`http_allowed_hosts`). Se koskee kaikkia HTTP-menetelmiä. Numeeriset IP-osoitteet läpäisevät tarkistuksen ilman DNS-kyselyä.
+<a id="browser-checks"></a>
 
-Jos molemmat tarkistukset koskevat pyyntöä, HTTP-palvelu tarkistaa kirjoituspyynnön alkuperän ennen Host-otsaketta. Aktiivisilla lukupyynnöillä on oma reittikohtainen tarkistuksensa.
+## Selainpyyntöjen tarkistukset
 
-1. **Tilaa muuttavat menetelmät** (`POST`, `PUT`, `PATCH`, `DELETE`). Pyyntö läpäisee tämän tarkistuksen, jos sillä ei ole ei-tyhjää `Origin`- eikä `Referer`-otsaketta. Muussa tapauksessa annetun alkuperän palvelimen ja mahdollisen portin on vastattava `Host`-otsaketta. Pyyntö hylätään, jos `Host` puuttuu tai alkuperästä ei voi lukea palvelimen nimeä ja mahdollista porttia.
-2. **Host-tarkistus.** Pyyntö, jolta puuttuu `Host`-otsake, läpäisee tämän tarkistuksen. Numeerinen IP-osoite, `localhost`, `*.local` tai luettelossa `http_allowed_hosts` oleva nimi voi läpäistä tarkistuksen.
-3. **Aktiiviset `GET`-pyynnöt** (käynnistävät kaappauksen, aliprosessin, näytteenoton tai verkon tietojen päivityksen). Arvo `cross-site` tai `same-site` otsakkeessa `Sec-Fetch-Site` aiheuttaa hylkäyksen. Muussa tapauksessa ei-tyhjän `Origin`-otsakkeen tai sen puuttuessa tai ollessa tyhjä ei-tyhjän `Referer`-otsakkeen palvelin ja mahdollinen portti tarkistetaan kuten kirjoituspyynnössä. Aktiivisen luvun reitit hylkäävät selainpyynnöiltä näyttävät pyynnöt, jos yksikään näistä otsakkeista ei ole mukana, mutta päästävät otsakkeettoman automaation tämän tarkistuksen läpi.
-4. **Tavallisille `GET`-pyynnöille** ei tehdä alkuperätarkistusta. Reititetyille lukupyynnöille tehdään silti Host-tarkistus. Selaimen saman alkuperän käytäntö estää muita alkuperiä lukemasta vastausta.
+[`OriginGuard`](https://github.com/panel-assistant/android/blob/main/app/src/main/kotlin/io/panelassistant/android/http/OriginGuard.kt) suojaa sivustojen välisiltä pyynnöiltä (CSRF) ja DNS-uudelleensidonnalta.
 
-Pyynnön lähettäjän todennuksen rajaus kuvataan [päätöksessä 3](#decisions).
+- **Muutokset** (`POST`, `PUT`, `PATCH`, `DELETE`): `Origin`-otsakkeen arvon on vastattava pyynnön `Host`-otsaketta. Jos `Origin` puuttuu tai on tyhjä, tarkistetaan sen sijaan `Referer`-otsake. Jos jompikumpi lähetetään, pyyntö hylätään, jos `Host` puuttuu tai alkuperää ei voi lukea. Pyynnöt, joissa ei ole kumpaakaan otsaketta, läpäisevät tarkistuksen. Tällaisia ovat esimerkiksi curlin ja Home Assistantin `rest_command`-toiminnon pyynnöt.
+- **Host-tarkistus**: koskee kaikkia HTTP-menetelmiä. Pyynnöt, joista puuttuu `Host`-otsake, läpäisevät tarkistuksen samoin kuin alla luetellut osoitteet ja nimet. Muut nimet hylätään, joten käytä niiden sijaan paneelin IP-osoitetta.
+  - IP-osoitteet, `localhost` ja `*.local` (mDNS).
+  - Paneelin oma palvelinnimi ja laitenimi sellaisenaan tai verkkosi hakuverkkotunnuksen kanssa.
+  - Luettelossa `http_allowed_hosts` olevat nimet.
+- **Aktiiviset `GET`-pyynnöt** (kaappaus, aliprosessi, näytteenotto tai verkkotietojen päivitys): pyyntö hylätään, jos `Sec-Fetch-Site`-otsakkeen arvo on `cross-site` tai `same-site`.
+  - Muussa tapauksessa mukana olevan `Origin`- tai `Referer`-otsakkeen on vastattava pyynnön kohdetta.
+  - Selainpyynnöiltä näyttävät pyynnöt hylätään, jos niissä ei ole yhtäkään näistä otsakkeista. Otsakkeettomat automaatiopyynnöt läpäisevät tarkistuksen.
+- **Tavalliset `GET`-pyynnöt**: vain Host-tarkistus tehdään.
 
-[`AppInstaller`](https://github.com/panel-assistant/android/blob/main/app/src/main/kotlin/io/panelassistant/android/util/AppInstaller.kt) lataa APK-asennuspaketit vain HTTPS:llä. Alkuperäisen URL-osoitteen ja uudelleenohjausketjun jokaisen osoitteen on käytettävä `https`-protokollaa. Tämä täydentää latauksen jälkeen tehtävää allekirjoittajan ja paketin tarkistusta, joka jo estää korvaavan APK:n asennuksen.
+<a id="root-helper"></a>
 
-Ajonaikaisia profiilitiedostoja käsitellään epäluotettuna datana. Suljettu skeema sallii vain ha-paneldiin käännettyjen ajurien valinnan. Profiili ei sisällä komentotulkin komentoja, apupalvelun komentoja, natiivikoodia eikä yleiskäyttöisiä komentosarjoja. Korotettuja oikeuksia vaativat reitit on rajattu sovelluksen ytimen sallimiin reitteihin. WebView-asennuspaketin metatiedoilla voi valita vain ytimen määrittämiä tunnisteita, joiden HTTPS-osoite, versio, paketin tarkistussumma ja allekirjoittajan tiiviste on käännetty sovellukseen. Omistajan käynnistämä päivitys käyttää näitä varmennettuja paketteja vain, jos asennettu WebView-toteutus, allekirjoittaja, Android-versio, ABI ja asennusreitti ovat yhteensopivia. Ajuri itse validoi suojauksen kannalta olennaiset parametrinsa. Määritykset eivät korvaa root-, apupalvelu- tai laitteistoreittien ajonaikaisia tarkistuksia.
+## Root-apupalvelu
 
-<a id="decisions"></a>
+- **Kutsujat**: molemmat osapuolet tarkistavat käyttäjätunnisteet (`SO_PEERCRED`). Palvelimen on oltava root ja asiakkaan ha-paneld tai root. Tavallista ADB-komentotulkkia ei hyväksytä.
+- **Komennot**: tavalliset komennot tarkistetaan sallittujen komentojen luettelosta, ja niistä poistetaan kielletyt merkit. Yksi vain näiden kutsujien käytettävissä oleva hallintakomento voi suorittaa minkä tahansa ohjelman root-oikeuksilla. Suoritusaikaa ja tulosteen määrää rajoitetaan.
+- **Home Assistant -mobiilisovelluksen kirjautumistiedot**: varmuuskopiointi ja palautus on rajattu sallittujen luettelossa olevaan pakettiin ja ennalta määrättyihin tiedostoihin.
 
-## Päätökset
+<a id="downloads"></a>
 
-1. **Ei omaa API-tunnistetta.** Paneelikohtainen tunnus olisi kertakäyttöinen ja hankaloittaisi käyttöönottoa. (Hylätty.)
-2. **Ei sovelluskohtaista sallittujen verkkoasiakkaiden luetteloa.** Paneelin HTTP-portin käyttö rajataan verkkotasolla, esimerkiksi reitittimellä, VLAN-verkoilla tai palomuurilla. Näin sovellus hyödyntää alustan ja infrastruktuurin olemassa olevia toimintoja. Home Assistantin sallittujen IP-osoitteiden luettelo ja `ip_ban` suojaavat Home Assistantin omaa HTTP-palvelinta. Ne eivät koske paneelin erillistä HTTP-palvelua, jonka pääsyä rajataan verkon segmentoinnilla. Tarvittaessa sovelluksen sisäinen reitti käyttää Home Assistantin todennusmallia (päätös 3).
-3. **Ei yleistä kutsujan todennusta.** Paikallinen verkkopalvelu perustuu luotettuun lähiverkkoon ja verkon segmentointiin. Panel Assistant todentaa hallintapyynnöt Home Assistantin kautta.
-4. **Tallennettujen tunnusten salaus jää mallin ulkopuolelle.** Paneelin root-käyttöoikeuden tai tiedostotason pääsyn saanut hyökkääjä hallitsee jo laitetta.
-5. **Median toisto käyttää tavallista HTTPS-varmennusta ja sallii selväkielisen HTTP:n** luotetun lähiverkon äänilähteille.
+## Lataukset
 
-:::note
-Katso [laiteprofiilien arkkitehtuurista](/fi/reference/profiles/architecture/), miten laitekohtaiset su-kutsukohdat ja apupalvelun reitit on järjestetty eri alustoilla.
-:::
+[`AppInstaller`](https://github.com/panel-assistant/android/blob/main/app/src/main/kotlin/io/panelassistant/android/util/AppInstaller.kt) lataa APK-asennuspaketit vain HTTPS:llä. Tämä koskee myös jokaista uudelleenohjausta. Latauksen jälkeen allekirjoittajan ja paketin tarkistus estää vaihdetun APK:n asennuksen, paitsi käytettäessä **Asenna APK** -toimintoa.
+
+WebView-päivitysten HTTPS-osoite, versio, tarkistussumma ja allekirjoittajan tiiviste on käännetty sovellukseen. Käynnistämäsi päivitys suoritetaan vain, jos asennettu WebView-toteutus, allekirjoittaja, Android-versio, ABI ja asennusreitti ovat yhteensopivia.
+
+<a id="profiles"></a>
+
+## Profiilit
+
+Profiilitiedostoja käsitellään epäluotettavana tietona. Niillä voi valita vain ha-paneldiin käännettyjä ajureita. Ne eivät voi myöntää oikeuksia eivätkä sisältää komentotulkin tai apupalvelun komentoja, natiivikoodia tai komentosarjoja.
+
+- **Panel Assistant 1.1**: **Tarkista**-toiminto tarkistaa tiedoston kelvollisuuden, mutta ei varoita riskialttiista asetuksista. [Tarkista ne itse](/fi/reference/profiles/architecture/#before-you-save-or-activate) ennen tallennusta, sillä tallennus voi päivittää kaikki profiilia seuraavat paneelit.
+- **Version 1.0 Profiili-sivu**: esikatselu korostaa riskialttiit määritykset. Tallennettavan YAML-sisällön on vastattava täsmälleen esikatseltua sisältöä. Se tallennetaan muuttumattomana versiona. Sen jälkeen otat käyttöön juuri kyseisen version ja tiivisteen.
+- **Käynnistys**: sovellus palaa tarvittaessa viimeksi toimivaksi todettuun versioon.
+- **Laitteisto**: kukin ajuri tarkistaa suojauksen kannalta olennaiset parametrinsa. Määritykset eivät koskaan korvaa root-oikeuksien, apupalvelun tai laitteiston ajonaikaisia tarkistuksia.
+
+Katso [profiilien arkkitehtuuri](/fi/reference/profiles/architecture/).

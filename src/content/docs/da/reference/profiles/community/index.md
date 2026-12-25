@@ -1,68 +1,171 @@
 ---
 title: Fællesskabets panelprofiler
-description: Profiler fra fællesskabet til paneler uden medfølgende profil, sikker import, og aktivering af et kamera, som profilen ikke erklærer.
+description: Importér en profil fra fællesskabet, især til paneler uden en indbygget profil, eller aktivér et kamera, der ikke er angivet i profilen.
 sidebar:
   label: Oversigt
   order: 0
-sourceCommit: faf4749b709b6d8fed83947ab1c421315c48c77d
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-Dette katalog viser profiler fra fællesskabet, som ikke følger med ha-paneld. At en profil står her, betyder ikke, at ha-paneld virker på den nævnte hardware, som den sælges. Profilen kan være lavet til en bestemt geninstallation af firmware, en ændret firmware eller en enkelt rapporteret installation frem for producentens originale software.
+Find dit panel i [kataloget](#catalogue), hent YAML-filen, og følg trinnene for din version. Hvis panelet ikke står på listen, kan du [skrive en profil](/da/reference/profiles/).
 
-Profiler fra fællesskabet indgår ikke i appens automatiske matchning af medfølgende profiler. Hent den enkelte YAML-fil, og undersøg dens kilde, testede firmware og begrænsninger. Følg trinnene for din version nedenfor.
-
-Gem først, når kontrollen eller forhåndsvisningen viser, at alle betingelser i mindst én hel matchgruppe stemmer overens med panelets uforanderlige enhedsoplysninger. Det er ikke nok, at navnet passer. Lokal aktivering håndhæver identiteten og afviser usikker eksklusiv overtagelse af touchskærmen. Den kontrollerer ikke på forhånd, at alle privilegerede adgangsveje virker på panelet. Efter den kontrollerede genstart undersøger de kørende funktionsdrivere deres grænseflader og rettigheder ved initialisering eller brug. Utilgængelige funktioner forbliver utilgængelige. Opstartskontrollen afgør, om kandidaten forbliver aktiv, eller om der rulles tilbage. En vellykket kontrol, import eller aktivering er aldrig bevis for, at alle erklærede funktioner virker.
+Panelappen vælger aldrig disse profiler automatisk. En profil kan beskrive et ændret panel eller en enkelt rapporteret installation. At panelet står på listen, betyder ikke, at panelappen ha-paneld virker på panelet, som det sælges.
 
 <a id="trying-a-community-profile-safely"></a>
 
 ## Sikker afprøvning af en fællesskabsprofil
 
-**Udgivet panelapp 1.0**
+Gør kun dette, mens nogen kan se og røre panelet. Følg [tjeklisten til profiltest](/da/reference/profiles/testing/).
 
-1. Åbn panelets enhedsside i Home Assistant, vælg **Besøg**, og åbn <span lang="en">**Profile**</span>. Eksportér den aktive revision, og lav en aktuel fuld sikkerhedskopi af panelet. Hvis du forbinder direkte, skal du bruge panelets rapporterede HTTP-port (`http://<panel-ip>:8888/profiles` med standardporten).
-2. Hent og gennemgå YAML-filen. Kontrollér, at de præcise antagelser om firmware og ændringer passer til panelet foran dig.
-3. Brug <span lang="en">**Import**</span> og <span lang="en">**Validate YAML**</span> på siden <span lang="en">**Profile**</span>. Fortsæt ikke, hvis identiteten ikke matcher fuldt ud, en krævet kompileret driver mangler, eller en usikker inputtilknytning rapporteres. Validering viser ikke, om de nødvendige hardwarerettigheder faktisk er tilgængelige.
-4. Brug <span lang="en">**Save revision**</span> til at gemme en inaktiv, lokal revision. Den kørende profil ændres ikke ved gemning.
-5. Afprøv kun profilen og vælg kun <span lang="en">**Activate**</span>, mens nogen kan se og røre panelet. Følg [tjeklisten til profiltest](/da/reference/profiles/testing/). Aktiveringen er bundet til nøjagtigt profil-id, revision og indholdshash.
-6. Efter genstart skal du se de aktuelle funktionsresultater og bekræfte aktiv revision, forventede betjeningsmuligheder og entiteter i Home Assistant. En utilgængelig adgangsvej må ikke betragtes som fungerende. Afprøv <span lang="en">**Rollback**</span>, før profilen bruges uden opsyn. En mislykket opstartskontrol kan automatisk gendanne den senest fungerende revision.
+Læs YAML-filen, før du importerer den. Den angivne firmware, ændringerne og alle regler i mindst én hel [matchgruppe](/da/reference/profiles/format/#match) skal passe til dit panel.
 
-I den selvstændige 1.0-arbejdsgang vender panelet tilbage til automatisk matchning af medfølgende profiler eller Generic med <span lang="en">**Use automatic**</span>.
+Åbn `http://<panel-ip>:8888/diag` for at se panelets værdier. Sidst i `Device` står modellen efterfulgt af enheden i parentes. `Firmware` er `build_display`, og `ha-paneld` er appversionen. Hvis en værdi i kataloget hedder `ro.…`, skal du køre `adb shell getprop` efterfulgt af det pågældende navn.
 
-**Udviklingsbuilds af Panel Assistant 1.1 med en kompatibel panelapp**
+<a id="released-panel-app-10"></a>
 
-1. Lav en aktuel, fuld panelsikkerhedskopi, og behold den nøjagtige YAML for både aktiv revision og kandidat. Åbn **Alle paneler** → **Profiler** i Home Assistant. Vælg målpanelet under **Kontrollér på**, indsæt den gennemgåede YAML i editoren, og vælg **Kontrollér**. Udfør samme kontrol af identitet, kompatibilitet og input, før du gemmer.
-2. Vælg **Gem profil** for at gemme en selvstændig profil i biblioteket. Redigerer du i stedet en delt profil, kan gemningen opdatere de paneler, der er tildelt profilen.
-3. Vælg knappen **Prøv på …**, hvor testpanelets navn står efter »på«, mens nogen er fysisk til stede. Kontrollér den kørende revision, funktionerne og entiteterne, når appen er tilbage.
-4. Vælg panelet under **Panelværktøjer**, og åbn **Gendannelse**. En central tildeling eller standardregel kan tilsidesætte eller forhindre gendannelse. Kontrollér, at en gendannelsesvej er tilgængelig, og afprøv den, mens nogen stadig er ved panelet, før profilen bruges uden opsyn.
+### Udgivet panelapp 1.0
+
+1. Åbn panelets enhedsside i Home Assistant, vælg **Besøg**, og åbn **Profil**. Eller åbn `http://<panel-ip>:8888/profiles` (standardport).
+2. Eksportér den aktive revision, og [lav en fuld sikkerhedskopi af panelet](/da/manage/updates-and-recovery/#make-a-backup).
+3. Vælg **Importér** og derefter **Validér YAML**. Fortsæt ikke, hvis identiteten ikke matcher fuldt ud, en nødvendig driver mangler, eller der rapporteres en usikker inputtilknytning.
+4. Vælg **Gem revision**.
+5. Vælg **Aktivér**. Panelappen genstarter.
+6. Kontrollér den aktive revision, og afprøv derefter betjeningsmulighederne og entiteterne i Home Assistant. En vellykket aktivering er ingen garanti for, at de alle virker.
+7. Afprøv **Rul tilbage**, før du lader panelet stå uden opsyn. Hvis appen ikke starter korrekt, kan den selv vende tilbage til den senest fungerende profil.
+
+**Brug automatisk valg** får panelet til at vende tilbage til den indbyggede profil eller til Generic, hvis ingen profil matcher.
+
+<a id="panel-assistant-11-with-the-11-panel-app"></a>
+
+### Panel Assistant 1.1 med panelappen 1.1
+
+1. [Lav en fuld sikkerhedskopi af panelet](/da/manage/updates-and-recovery/#make-a-backup).
+
+   Åbn **Alle paneler** → **Profiler** i Home Assistant og derefter den aktive profil. Kopiér hele teksten, og gem den sammen med den nye YAML-fil.
+
+2. Vælg **Ny profil**, og erstat teksten i editoren med den nye YAML.
+3. Vælg panelet under **Kontrollér på**, og vælg **Kontrollér**. Fortsæt ikke, hvis en nødvendig driver mangler, eller der rapporteres en usikker inputtilknytning.
+
+   **Kontrollér** advarer dig ikke, hvis profilen er til anden hardware, så sammenlign selv matchreglerne med dit panel.
+
+4. Vælg **Gem profil**. Hvis du i stedet redigerer en delt profil, kan det opdatere alle paneler, der har fået tildelt profilen.
+5. Brug knappen **Prøv på** med dit panels navn. Panelappen genstarter.
+6. Kontrollér den kørende revision, og afprøv derefter betjeningsmulighederne og entiteterne i Home Assistant. En vellykket aktivering er ingen garanti for, at de alle virker.
+7. Afprøv, om du kan skifte tilbage, før du lader panelet stå uden opsyn. Vælg **Automatisk** eller panelets tidligere profil under **Dine paneler**.
+
+Hvis skærmen bliver mørk eller holder op med at reagere, skal du i begge versioner følge [disse trin til gendannelse](/da/reference/profiles/testing/#the-panel-is-dark-or-unresponsive).
 
 <a id="enabling-the-camera-on-a-panel-whose-profile-does-not-declare-one"></a>
 
-## Aktivér et kamera, som panelets profil ikke erklærer
+## Aktivér et kamera, der ikke er angivet i panelets profil
 
-Kamerafunktionen tilbydes på alle paneler med et kamera. Det kan være et kamera, profilen erklærer med `hardware.camera`, eller et kamera, Android registrerer på et panel, hvis profil ikke siger noget om kameraet. En enhed med fungerende kamerahardware behøver derfor normalt ingen profilpost. Kameragruppen vises på konfigurationssiden (<span lang="en">**Configure**</span> i 1.0, **Konfigurér** i 1.1-udviklingsversionen) uden ændringer i YAML.
+På de fleste paneler med et fungerende kamera behøver du ikke at ændre profilen. Hvis kameraet ikke tilbydes, skal du åbne panelets enhedsside i Home Assistant, vælge **Besøg** og derefter **Konfigurér**. Kortet Kamera viser en af følgende årsager:
 
-Tre ting kan stadig gøre kameraet utilgængeligt. Kamerakortet på konfigurationssiden bliver stående og viser årsagen:
+- **Profilen undertrykker kameraet.** `hardware.camera: false` angiver, at enheden ikke kan bruges som rumkamera, f.eks. hvis den er en HDMI-optageindgang. Fjern linjen, eller sæt den til `true` for at tilbyde kameraet.
+- **Android registrerede intet kamera.** Hvis panelet har et kamera, skal du angive `hardware.camera: true` i profilen.
+- **Android har ikke svaret endnu.** Vent et par sekunder, og genindlæs **Konfigurér**.
 
-- **Profilen undertrykker kameraet.** `hardware.camera: false` angiver bevidst en tredje tilstand. Udelades nøglen, gælder den tilstand ikke. Indstillingen siger, at enheden Android har fundet, ikke er et egnet rumkamera, f.eks. hvis den er en HDMI-optageindgang. Fjern linjen, eller sæt den til `true` for at tilbyde kameraet.
-- **Android registrerede intet kamera.** Hvis panelet har et kamera, skal du angive `hardware.camera: true` i profilen. Erklæringen har forrang, hvis Android ikke finder nogen enhed. Den løser også problemet, når kameratjenesten findes, men registreringen er upålidelig.
-- **Der er endnu ikke svar på registreringen.** Det siger intet om hardwaren. Vent et par sekunder, og genindlæs konfigurationssiden. Ingen redigering er nødvendig.
+Hvis du vil ændre profilen, skal du redigere en kopi og bruge den på panelet. Følg [trinnene for 1.1](/da/reference/profiles/#panel-assistant-11) eller [trinnene for 1.0](/da/reference/profiles/#panel-app-10). [Formatreferencen](/da/reference/profiles/format/#platform-and-hardware) beskriver `hardware.camera`.
 
-Du kan erklære et kamera, som enheden ikke stiller til rådighed, uden at destabilisere panelet. En lille kontrol under kørsel læser Androids liste over kamera-id'er til funktionsoversigten. Et erklæret kamera tilbydes stadig. Uden et tilgængeligt kamera afviser panelet åbning med den klassificerede fejl `no_camera_id` og foreslår at rette profilen.
+Hvis du angiver et kamera, som panelet ikke har, får du fejlen `no_camera_id`, når du forsøger at åbne det. Når skærmen er slukket, virker kameraet kun, hvis panelet har en fungerende LED-indikator.
 
-Et krav følger med indstillingen. Kameraet kan kun bruges, hvis panelet kan gøre det synligt i rummet, at kameraet er åbent. Når skærmen er slukket, kræver det en indikator, der virker uden skærmen. En fungerende LED-indikator er nødvendig for optagelse, mens skærmen er slukket. Med skærmen tændt kan indikatoren på skærmen opfylde kravet uden en LED. Angiv `hardware.camera_lens_offset_px`, så indikatoren sidder under linsen frem for ved siden af.
-
-Alt andet ved kameraet fungerer som før. Det er slukket, indtil det aktiveres. Kontakten foreslås aldrig som standard, og aktivering via Home Assistants kameraentitet kræver godkendelse på panelets egen skærm. Kameraindstillingen på konfigurationssiden er en særskilt indstillingsmulighed for ejeren.
+Kameraet er slukket, indtil du aktiverer det. Hvis du tænder det via dets entitet i Home Assistant, bliver du bedt om at godkende det på panelets skærm.
 
 <a id="catalogue"></a>
 
 ## Katalog
 
-- [`community-cronos-lineageos18.yaml`](https://github.com/panel-assistant/android/blob/main/docs/profiles/unofficial/community-cronos-lineageos18.yaml) samt `community-amazon-echo-show-lineageos18.yaml` til `checkers`, `cronos` og `crown` og `community-amazon-echo-spot-lineageos18.yaml` til Echo Spot `rook` med sensor kun til omgivelseslys (de to sidstnævnte i Panel Assistant 1.1): udkast til MT8163-baserede Echo Show 5/8 og Echo Spot, hvor ejeren har installeret LineageOS 18.1. Fabriksudgaven af Fire OS understøttes ikke. Det linkede 1.0-udkast til `cronos` bruger `brightness-zero` til skærmslukning og er fra før LineageOS-kontrollerne og skiftet til drift uden rootadgang. I Panel Assistant 1.1 kræver alle tre udkast `ro.product.system.device` og en LineageOS-buildidentitet, så fabriksudgaven af Fire OS aldrig matcher. De kører uden rootadgang og bruger Androids `AccessibilityService` uden `su` på appniveau. De bruger som standard `brightness-zero` til skærmslukning, indtil test på fysisk hardware viser, om `accessibility-lock` tillader vækning ved berøring eller kræver tryk på en lydstyrkeknap. På `cronos` bruger de `dashboard_zoom: 85`, og de leder ikke efter en nærhedssensor på `rook` (TI `OPT3001` måler kun omgivelseslys). Den fysiske kontakt til kameraskodden på Show 5/8 håndteres skrivebeskyttet. Oplåsning, flashing og ROM-vedligeholdelse ligger uden for projektets område. Se de [profilspecifikke evidensnoter](/da/reference/profiles/community/echo-show-5-gen2/).
-- [`community-lenovo-thinksmart-view-lineageos.yaml`](https://github.com/panel-assistant/android/blob/main/docs/profiles/unofficial/community-lenovo-thinksmart-view-lineageos.yaml): et udkast til ejerinstalleret LineageOS 15.1 (Android 8.1) på Lenovo ThinkSmart View. Det linkede `0.3.0`-udkast matcher `lenovo starview` / `starfire` og vælger Android-dvale med `KEYCODE_SLEEP`, fordi lysstyrke nul stadig lyser synligt. Profilrevision `0.4.0` (til panelappen 1.1.0+) tilføjer kontrollen `ro.lineage.device=starfire`, så Lenovos fabriksfirmware aldrig matcher. Det noterer, at berøring ikke vækker panelet, mens en lydstyrkeknap gør, og gengiver bidragyderens bekræftelse af, at Home Assistant kan dæmpe panelet, slukke det helt og vække det igen. Se de [profilspecifikke evidensnoter](/da/reference/profiles/community/lenovo-thinksmart-view/).
-- `community-jbl-link-view.yaml` (i Panel Assistant 1.1): Et udkast til ejerklargjorte JBL Link View-enheder (`opal`) med Android Things 8.1 (`OIMK.211005.001`). Udkastet skelner mellem enheder med `iot_msm8x53_som` ved hjælp af `ro.oem.product.brand=JBL`, så det aldrig matcher Lenovo Smart Display 8/10. Det bruger `brightness-zero` til skærmslukning og beskriver, hvorfor `com.google.android.things.sparrow.oem` skal beholdes, samt lydforstærkning i `mixer_paths.xml`. Oplåsning, EDL og flashing ligger uden for projektets område. Se de [profilspecifikke evidensnoter](/da/reference/profiles/community/jbl-link-view/).
-- `community-lenovo-smart-clock-2.yaml` (i Panel Assistant 1.1): Et udkast til ejerklargjorte Lenovo Smart Clock 2-enheder (`CD-24502F`, `Helios`) med fabriksudgaven af Android 10 Go. Målgruppen er en 32-bit `armeabi-v7a`-opsætning som launcher eller kiosk uden rootadgang, med noter om begrænset RAM, producentpakker og WebView på API 29. Oplåsning, BROM/EDL og flashing ligger uden for projektets område. Se de [profilspecifikke evidensnoter](/da/reference/profiles/community/lenovo-smart-clock-2/).
-- `community-lenovo-smart-display-8-10.yaml` og `community-lenovo-smart-display-7.yaml` (i Panel Assistant 1.1 under [`docs/profiles/unofficial/`](https://github.com/panel-assistant/android/tree/main/docs/profiles/unofficial)): Udkast til ejerklargjorte Lenovo Smart Display 8/10 (`amber`/`blueberry`, Android Things `OIMK`) og 7 (`ivy`, `OIMC` / `ivy-aosp81`). Kun 32-bit `armeabi-v7a`, skærmslukning med `brightness-zero` og krav om at beholde `com.google.android.things.sparrow.oem`. Panel Assistant leverer ingen værktøjer til oplåsning eller flashing. Se de [profilspecifikke evidensnoter](/da/reference/profiles/community/lenovo-smart-display/).
-- [`community-sunworld-yc-sm55p-p76s01.yaml`](https://github.com/panel-assistant/android/blob/main/docs/profiles/unofficial/community-sunworld-yc-sm55p-p76s01.yaml): Et udkast til én bidragyders 5,5-tommers Sunworld YC-SM55P med Portworld P76S01-printkort, der også bruges i den 8-tommers YC-SM08P og varianterne fra Wiren Board, ALLNET og herry-24. Profilen registrerer RK3576S-identiteten dokumenteret af firmwaren og bruger konservative Android-styreveje. Valgfrie sensorer og kamera forbliver deaktiveret, indtil de er afprøvet på fysisk hardware. Den generiske Rockchip-buildidentitet er ikke sikker nok til automatisk valg. I Panel Assistant 1.1 matcher den medfølgende `sunworld-p76s01`-profil det kortspecifikke visningspræfiks `P76S01-` for buildet på både YC-SM55P og YC-SM08P og fjerner afsluttende NUL-byte fra `/sys/ex_ctl/human`. Se de [profilspecifikke evidensnoter](/da/reference/profiles/community/sunworld-yc-sm55p/).
-- `community-aqara-magicpad-s1.yaml` og `community-aqara-magicpad-s1-pro.yaml` (i Panel Assistant 1.1 under `docs/profiles/unofficial/`): Særskilte fællesskabsudkast til ejerklargjorte Aqara MagicPad S1 (`lumi.controller.a4acn1`, Allwinner R311, Android 8.1, kun `armeabi-v7a`, inverteret `Si1151`-`TYPE_PROXIMITY`, UART `EFR32MG21` på `/dev/ttyS2`, ingen relæer) og MagicPad S1 Pro (`lumi.controller.acn002` / `AIP10A`, MediaTek MT8788, Android 9, `arm64-v8a` + `armeabi-v7a`, inverteret `STK3x1x`/`EPL2219`-`TYPE_PROXIMITY`, ingen Zigbee-radio eller relæer). Fabriksudgaverne har ingen ADB-indstilling til brugeren. Ejeren skal selv klargøre dem via FEL (S1) eller MediaTek BROM/fastboot (S1 Pro). Det ligger uden for Panel Assistants område.
+Alle profilerne er udkast. Filer uden eget link findes i [`docs/profiles/unofficial/`](https://github.com/panel-assistant/android/tree/main/docs/profiles/unofficial) og kræver Panel Assistant 1.1 med panelappen 1.1.
 
-Se [vejledningen til panelprofiler](/da/reference/profiles/), [formatreferencen](/da/reference/profiles/format/), [tjeklisten til test](/da/reference/profiles/testing/) og [vejledningen til deling](/da/reference/profiles/sharing/) for format, tillidsgrænse og krav til bidrag.
+Oplåsning, flashing og vedligeholdelse af ROM'er er ikke dækket her.
+
+<a id="amazon-echo-show-5--8-and-echo-spot"></a>
+
+### Amazon Echo Show 5 / 8 og Echo Spot
+
+Til MT8163-enheder, hvor ejeren har installeret LineageOS 18.1. Fabriksudgaven af Fire OS understøttes ikke. Find panelets kodenavn i [modeltabellen](/da/hardware/panels/amazon/echo-show-5-gen2/#models), og læs derefter [dokumentationen](/da/reference/profiles/community/echo-show-5-gen2/).
+
+- [`community-cronos-lineageos18.yaml`](https://github.com/panel-assistant/android/blob/main/docs/profiles/unofficial/community-cronos-lineageos18.yaml): `cronos`.
+- `community-amazon-echo-show-lineageos18.yaml`: `checkers`, `cronos` og `crown`.
+- `community-amazon-echo-spot-lineageos18.yaml`: Echo Spot `rook`.
+
+Det linkede udkast til `cronos` kræver panelappen 1.1. På 1.0 skal du bruge [1.0-versionen af udkastet til `cronos`](https://github.com/panel-assistant/android/blob/v1.0.11/docs/profiles/unofficial/community-cronos-lineageos18.yaml), som slukker skærmen med `brightness-zero`.
+
+1.0-versionen kontrollerer ikke, om LineageOS er installeret, og forudsætter, at apps kan få rootadgang. Den matcher kun det nøjagtige Android-modelnavn `AMZN Echo Show 5 (2nd Generation)`.
+
+I Panel Assistant 1.1 gælder følgende for alle tre udkast:
+
+- De kræver `ro.product.system.device` og en LineageOS-buildidentitet.
+- De kører uden rootadgang og bruger Androids `AccessibilityService` uden `su` på appniveau.
+- De slukker som standard skærmen med `brightness-zero`.
+- De forventer ingen nærhedssensor på `rook`. Dens `OPT3001` måler kun omgivelseslys.
+- De tillader kun aflæsning af kontakten til kameraets privatlivsblænde på Show 5/8.
+
+Det linkede udkast til `cronos` angiver også `dashboard_zoom: 85`.
+
+<a id="aqara-magicpad-s1-and-s1-pro"></a>
+
+### Aqara MagicPad S1 og S1 Pro
+
+Til enheder, som ejeren selv har klargjort. Fabriksudgaverne har ingen ADB-indstilling, som ejeren kan få adgang til. Klargøring kræver FEL (S1) eller MediaTek BROM/fastboot (S1 Pro).
+
+|               | MagicPad S1                          | MagicPad S1 Pro                                 |
+| ------------- | ------------------------------------ | ----------------------------------------------- |
+| Fil           | `community-aqara-magicpad-s1.yaml`   | `community-aqara-magicpad-s1-pro.yaml`          |
+| Model         | `lumi.controller.a4acn1`             | `lumi.controller.acn002` / `AIP10A`             |
+| Processor     | Allwinner R311                       | MediaTek MT8788                                 |
+| Android       | 8.1                                  | 9                                               |
+| ABI           | Kun `armeabi-v7a`                    | `arm64-v8a` + `armeabi-v7a`                     |
+| Nærhedssensor | Inverteret `Si1151` `TYPE_PROXIMITY` | Inverteret `STK3x1x`/`EPL2219` `TYPE_PROXIMITY` |
+| Radio         | UART `EFR32MG21` på `/dev/ttyS2`     | Ingen Zigbee-radio                              |
+| Relæer        | Ingen                                | Ingen                                           |
+
+### JBL Link View
+
+- `community-jbl-link-view.yaml`: ejerklargjorte `opal`-enheder med Android Things 8.1 (`OIMK.211005.001`).
+- Profilen kræver, at `ro.oem.product.brand` er `jbl`, uanset store og små bogstaver, så den matcher aldrig en Lenovo Smart Display 8/10.
+- Den slukker skærmen med `brightness-zero`.
+- Lad `com.google.android.things.sparrow.oem` være aktiveret. Se [dokumentationen](/da/reference/profiles/community/jbl-link-view/).
+
+### Lenovo Smart Clock 2
+
+- `community-lenovo-smart-clock-2.yaml`: ejerklargjorte `CD-24502F`-enheder (`Helios`) med fabriksudgaven af Android 10 Go.
+- Profilen er til en 32-bit `armeabi-v7a`-opsætning som launcher eller kiosk uden rootadgang. Se [dokumentationen](/da/reference/profiles/community/lenovo-smart-clock-2/).
+
+<a id="lenovo-smart-display-7-8-and-10"></a>
+
+### Lenovo Smart Display 7, 8 og 10
+
+- `community-lenovo-smart-display-8-10.yaml`: ejerklargjorte modeller 8 (`amber`) og 10 (`blueberry`) med Android Things `OIMK`.
+- `community-lenovo-smart-display-7.yaml`: kun ejerklargjorte enheder af model 7 (`ivy`) med `OIMC`. Profilen matcher ikke fællesskabets `ivy-aosp81`-system.
+- Sammenlign dit modelnummer og din firmware med [dokumentationen](/da/reference/profiles/community/lenovo-smart-display/).
+- Begge profiler understøtter kun 32-bit `armeabi-v7a` og slukker skærmen med `brightness-zero`.
+- Lad `com.google.android.things.sparrow.oem` være aktiveret.
+
+### Lenovo ThinkSmart View
+
+[`community-lenovo-thinksmart-view-lineageos.yaml`](https://github.com/panel-assistant/android/blob/main/docs/profiles/unofficial/community-lenovo-thinksmart-view-lineageos.yaml) er til enheder, hvor ejeren har installeret LineageOS 15.1 (Android 8.1). Profilen matcher `lenovo starview` / `starfire`.
+
+- Den slukker skærmen med `KEYCODE_SLEEP`.
+- Berøring vækker ikke panelet, men det gør et tryk på en lydstyrkeknap.
+- Bidragyderen har bekræftet, at man kan dæmpe skærmen, slukke den og vække panelet fra Home Assistant. Se [opsætningsvejledningen](/da/reference/profiles/community/lenovo-thinksmart-view/).
+
+Det linkede udkast (`0.4.1`) kræver panelappen 1.1 og `ro.lineage.device=starfire`. På 1.0 skal du bruge [udkastet `0.3.0`](https://github.com/panel-assistant/android/blob/v1.0.11/docs/profiles/unofficial/community-lenovo-thinksmart-view-lineageos.yaml).
+
+### Portworld YC-SM10P
+
+[`community-yc-sm10p.yaml`](https://github.com/panel-assistant/android/blob/main/docs/profiles/unofficial/community-yc-sm10p.yaml) er til udgaven af [Portworld YC-SM10P](/da/hardware/panels/portworld/yc-sm10p/) med RK3566 og Android 11. Profilen kræver, at apps kan få rootadgang. Brug samme fil på 1.0 og 1.1.
+
+### Raspberry Pi 4
+
+[`community-rpi4-konstakang-lineageos.yaml`](https://github.com/panel-assistant/android/blob/main/docs/profiles/unofficial/community-rpi4-konstakang-lineageos.yaml) er til KonstaKANG LineageOS (Android 16) med en separat indkøbt touchskærm. Berøring vækker først skærmen, når du har tilføjet en Android-konfigurationsfil til skærmens input. Brug samme fil på 1.0 og 1.1.
+
+### Sunworld YC-SM55P
+
+Prøv først den medfølgende profil `sunworld-p76s01`. Siden panelappen 1.0.10 har den matchet præfikset `P76S01-` i buildets visningsnavn på både YC-SM55P og YC-SM08P. I 1.1 aflæser den også bevægelsessensoren, hvis panelet har en.
+
+[`community-sunworld-yc-sm55p-p76s01.yaml`](https://github.com/panel-assistant/android/blob/main/docs/profiles/unofficial/community-sunworld-yc-sm55p-p76s01.yaml) bygger på én bidragyders 5,5-tommers YC-SM55P med en RK3576S.
+
+- Panelet bruger Portworld P76S01-printkortet, som også findes i den 8-tommers YC-SM08P og varianterne fra Wiren Board, ALLNET og herry-24.
+- Valgfrie sensorer og kameraet forbliver deaktiverede, indtil de er afprøvet på et fysisk panel. Se [dokumentationen](/da/reference/profiles/community/sunworld-yc-sm55p/).
+- Det linkede udkast kræver panelappen 1.1. På 1.0 skal du bruge [revision `0.1.0`](https://github.com/panel-assistant/android/blob/v1.0.11/docs/profiles/unofficial/community-sunworld-yc-sm55p-p76s01.yaml).

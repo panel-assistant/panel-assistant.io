@@ -1,115 +1,112 @@
 ---
-title: Profiilien jakaminen ja osallistuminen
-description: Miten yhteisön paneeliprofiili paketoidaan, tarkastetaan ja jaetaan turvallisesti ja mitä profiililta vaaditaan, jotta se voidaan toimittaa paneelisovelluksen mukana.
-sourceCommit: faf4749b709b6d8fed83947ab1c421315c48c77d
+title: Profiilien jakaminen ja ehdottaminen
+description: Näin jaat paneeliprofiilin, tarkistat sen ennen käyttöä ja ehdotat sitä paneelisovellukseen.
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-Ajonaikaisilla profiileilla paneelitukea voi jakaa ilman, että jokainen käyttäjä kääntää ha-paneldin itse. Kaikilla jaetuilla tiedostoilla ei ole virallista tukea. Yhteisön kokeiluista kannattaa tehdä helppoja ja samalla kertoa selvästi profiilin alkuperä, näyttö ja kypsyystaso.
+<a id="share-your-profile"></a>
 
-<a id="community-and-curated-profiles"></a>
+## Jaa profiilisi
 
-## Yhteisöprofiilit ja projektin ylläpitämät profiilit
+1. Hae jaettavan version koko YAML-teksti:
+   - Valitse versiossa 1.0 **Profiili**-sivulla **Vie**.
+   - Avaa profiili Panel Assistant 1.1:ssä kohdasta **Kaikki paneelit** → **Profiilit** ja kopioi koko teksti.
+2. [Täytä metatiedot](#metadata-to-fill-in).
+3. Kirjoita lyhyt README tai viesti, jossa kerrot testatun laitteiston ja laiteohjelmiston.
+4. Lisää [vaiheittaiset testitulokset](/fi/reference/profiles/testing/) ja passiiviset diagnostiikkatiedot, joista olet poistanut arkaluonteiset tiedot. Katso, [mitä kannattaa kirjata](/fi/reference/profiles/testing/#what-to-record).
+5. [Poista yksityiset tiedot](#privacy-and-redaction) kaikista tiedostoista ennen julkaisua.
 
-**Yhteisöprofiili** kirjoitetaan ja jaetaan itsenäisesti. Paneelin ylläpitäjä asentaa sen erikseen. Se voi käyttää koko julkista profiiliskeemaa ja käännettyjen ajurien luetteloa. Julkaisu vikailmoituksessa, keskustelufoorumilla tai kolmannen osapuolen repositoriossa ei merkitse, että projekti tukisi profiilia tai takaisi sen turvallisuuden.
-
-**Mukana toimitettava profiili** toimitetaan ha-paneldin mukana. Sitä ei voi muuttaa asennetussa sovelluksessa, ja se noudattaa projektin julkaisu-, katselmointi-, testaus- ja dokumentointivaatimuksia. Käyttäjä voi viedä profiilin tai luoda paikallisen kopion. Paikalliset muutokset eivät muuta sovelluksen mukana tulevaa lähdettä.
-
-Yhteisöprofiilin hyväksyminen mukaan sovellukseen on erillinen päätös. Suosio tai validi skeema ei riitä. Tunnistuksesta, teknisesti tarkistamattomista laitetiedoista, korotettujen oikeuksien reiteistä, laiteohjelmistojen kattavuudesta ja turvallisesta toiminnasta puuttuvien ominaisuuksien tapauksissa tarvitaan tarkastettavaa näyttöä.
-
-<a id="metadata-and-provenance"></a>
-
-## Metatiedot ja alkuperä
-
-Täydennä profiilin metatiedot ennen jakamista:
-
-- pysyvä profiilitunnus ja profiilin sisältöversio
-- ymmärrettävä paneeliperheen tai mallin nimi
-- kirjoittaja tai ylläpitävä organisaatio
-- lähde tai kotisivu, josta päivitykset ja näyttö löytyvät
-- valinnaiset tuote-, valmistaja-, yhteisö- tai viitelinkit, joiden kohdepalvelimen nimi näytetään
-- edelleenjakelun salliva lisenssi
-- kypsyystaso, kuten **draft**, **experimental** tai **verified**
-- tarkat testatut mallit, Android-koontiversiot ja laiteohjelmistoversiot
-- tärkeät testaamattomat variantit
-- rajoitukset, puuttuvat ominaisuudet ja palautusohjeet
-- lähdeviitteet laitetiedoille, joita ei voi tarkistaa ajon aikana.
-
-Käytä arvoa **draft** (luonnos), kun tiedosto perustuu lähinnä Generic-luonnokseen, laiteohjelmistoon tai myyntitietoihin. Käytä arvoa **experimental** (kokeellinen), kun profiili on otettu käyttöön laitteella mutta tärkeitä ohjaimia tai laiteohjelmistovariantteja ei ole vahvistettu. Käytä arvoa **verified** (vahvistettu) vain, kun luvattu toiminta on testattu ilmoitetulla laitteistolla ja palautuksen toimivuudesta on näyttöä. Tunnisteet kuvaavat näytön tasoa. Ne eivät kerro koodin allekirjoituksen luotettavuudesta.
-
-Kirjaa oletus rajoitukseksi, älä toimivaksi ominaisuudeksi. Esimerkiksi anturiajurin löytyminen ytimen määrityksestä ei osoita, että anturi on asennettu, kytketty, Androidin käytettävissä tai ha-paneldin saavutettavissa.
-
-Profiilin linkit on tarkoitettu viitteiksi. Ne eivät ole suoritettavia määrityksiä tai suosituksia. Niiden on käytettävä HTTPS:ää, ja ne avataan vain ylläpitäjän valinnasta. ha-paneld ei nouda niistä etäkuvia, metatietoja, komentosarjoja eikä profiilipäivityksiä. Käytä kenttää `metadata.source` profiilin ensisijaiselle sivulle ja kenttää `metadata.links` muille tuote-, valmistaja-, Wikipedia-, repositorio- tai viitesivuille.
-
-<a id="what-to-share"></a>
-
-## Mitä kannattaa jakaa
-
-Hyödylliseen yhteisöprofiilipakettiin riittävät yleensä:
-
-1. Viety YAML-versio.
-2. Lyhyt README tai viesti, jossa kerrotaan testattu laite ja laiteohjelmisto.
-3. Passiivinen diagnostiikka, josta on poistettu arkaluonteiset tiedot.
-4. [Testaus- ja vianmääritysohjeen](/fi/reference/profiles/testing/) mukaiset vaiheittaiset testitulokset.
-5. Lähdeviitteet tiedoille, joiden alkuperä ei ole ilmeinen.
-6. Tunnetut palautusvaiheet ja rajoitukset.
-
-Älä sisällytä profiiliin APK-paketteja, natiivikirjastoja, komentotulkin komentosarjoja, laiteohjelmistotiedostoja, tunnuksia tai yksityisiä diagnostiikka-arkistoja. Jos tarvitaan uusi ajuri, toimita se erikseen ha-paneldiin. Profiili voi vaatia ajuria, kun toteutus on saatavana julkaistussa ytimessä.
-
-<a id="safe-exchange"></a>
-
-## Profiilien turvallinen jakaminen
-
-Tarkasta profiili määrityksenä, joka vaikuttaa fyysiseen laitteeseen:
-
-- Lue tunnistussäännöt ja varmista, että ne tunnistavat tuotteesi pelkän SoC:n sijaan.
-- Tarkasta kukin ajuri ja käyttöoikeusvaatimus.
-- Tarkasta tiedostojärjestelmä- ja laitereitit, pakettisuositukset ja ytimen määrittämät päivityspakettien tunnukset.
-- Varmista tekijä, lähde ja lisenssi sekä julkaisijalta saatu tiedoston tiiviste.
-- Esikatsele, validoi ja vertaa kohdepaneelin käytössä olevaan versioon ennen tallennusta tai määritystä.
-- Tallenna julkaistun 1.0-version <span lang="en">**Profile**</span>-sivulla paikallisesti ja ota käyttöön vain tarkastettu täsmällinen versio.
-- Avaa Panel Assistant 1.1:ssä paneelisovelluksen versiolla 1.1 **Kaikki paneelit** → **Profiilit**, valitse kohde kohdassa **Tarkistuspaneeli** ja valitse **Tarkista**. **Tallenna profiili** tallentaa sisällön kirjastoon. Jaetun profiilin päivityksen tallennus voi päivittää sille määritetyt paneelit automaattisesti, myös yhteydettömät niiden muodostaessa yhteyden uudelleen. Käytä ensimmäisessä testissä itsenäistä profiilia ja määritä se erikseen vain yhdelle paneelille. Varmista, että joku on paneelin luona.
-- Säilytä toimivaksi todettu palautusversio ja varmista, että hallittu määritys tai oletus sallii halutun palautuksen.
-
-Tekijän erikseen julkaisema allekirjoitus voi auttaa varmistamaan alkuperän. ha-paneld ei tulkitse sitä käyttöoikeudeksi, eikä se ohita validointia, ajonaikaisia käyttöoikeustarkistuksia tai käyttöönoton vahvistusta. Allekirjoittamaton tiedosto ei välttämättä ole haitallinen. Allekirjoitus ei takaa sopivuutta juuri omaan laitteeseesi.
+Älä sisällytä profiiliin APK-paketteja, natiivikirjastoja, komentotulkin komentosarjoja, laiteohjelmistotiedostoja, kirjautumistietoja tai yksityisiä diagnostiikka-arkistoja. Toimita uusi ajuri erikseen ha-paneld-paneelisovellukseen. Profiili voi vaatia ajuria, kun se sisältyy julkaistuun versioon.
 
 <a id="privacy-and-redaction"></a>
 
 ## Yksityisyys ja arkaluonteisten tietojen poistaminen
 
-Poista seuraavat tiedot ennen kuin liität profiilin tai diagnostiikkaraportin julkiseen viestiin:
+Poista seuraavat tiedot:
 
 - paneelien nimet ja tunnukset sekä huoneiden nimet
-- IP- ja MAC-osoitteet sekä maailmanlaajuisesti reititettävät IPv6-osoitteet
-- Wi-Fi-verkkojen SSID-tunnukset ja kirjautumistiedot
+- IP-osoitteet, myös julkiset IPv6-osoitteet, ja MAC-osoitteet
+- Wi-Fi-verkkojen SSID-tunnukset tai kirjautumistiedot
 - MQTT-palvelinnimet, käyttäjätunnukset ja salasanat
-- Home Assistantin URL-osoitteet, tunnisteet, entiteettitilat ja kojelautasisältö
-- pakettien ja sovellusten yksityiset tiedot
-- laitekohtaiset sarjanumerot ja valmistajan tunnisteet, ellei tieto ole välttämätön ja sitä jaeta tietoisesti.
+- Home Assistantin URL-osoitteet, käyttöoikeustunnukset, entiteettien tilat ja kojelautojen sisältö
+- pakettien tai sovellusten yksityiset tiedot
+- laitekohtaiset sarjanumerot tai valmistajan antamat laitekohtaiset tunnisteet. Säilytä ne vain, jos ne ovat ehdottoman välttämättömiä ja jaat ne tietoisesti.
 
-Tunnistamiseen hyödyllisiä tietoja ovat tavallisesti koontimalli, koontilaite, Android-versio, ABI, valmistajan tuoteversio ja rajatut laitepolut. Tarkasta myös automaattisesti puhdistettu raportti ennen julkaisua.
+Säilytä koontiversion malli- ja laitetiedot, Android-versio, ABI, valmistajan tuoteversio ja laitepolut. Ne auttavat yleensä tunnistamisessa. Tarkista ennen julkaisua myös raportti, josta on jo poistettu arkaluonteiset tiedot.
 
-<a id="requirements-for-a-bundled-contribution"></a>
+<a id="check-a-profile-before-you-use-it"></a>
 
-## Vaatimukset sovelluksen mukana toimitettavalle profiilille
+## Tarkista profiili ennen käyttöä
 
-Profiilin lisäämisehdotukseen tarvitaan kaikki yhteisöprofiilin aineistot sekä:
+Pelkkä profiilin julkaiseminen ei tarkoita, että projekti tukisi tai suosittelisi sitä. Allekirjoitus ei osoita, että profiili sopii paneeliisi. Kypsyystaso, kuten `verified`, kuvaa testinäyttöä, ei allekirjoituksen luotettavuutta.
 
-- tarkkoja sääntöjä ennen yleisiä arvioiva tunnistusaineisto, jossa on oikeita osumia ja lähelle osuvia tapauksia
-- kattavuus skeemalle ja profiilien yhteisille ominaisuusehdoille
-- näyttö jokaisesta korotettujen oikeuksien reitistä, valitusta ytimen määrittämästä päivityspaketista ja laitetiedosta, jota ei voi tarkistaa ajon aikana
-- validointi kullekin ilmoitetulle laiteohjelmistoperheelle tai selvät variantit ja rajoitukset, jos testikattavuus on puutteellinen
-- näkyvien laitteistotoimintojen testaus paikalla olevan henkilön kanssa sekä näyttö palautuksesta ja siitä, ettei tyhjä näyttö voi jäädä reagoimattomaksi
-- julkinen laitesivu, jossa kuvataan SoC ja ABI, näyttö, anturit, ledit, releet, painikkeet, radiot, oikeudet ja käyttöönottotapa
-- päivitykset tuettujen laitteiden hakemistoon ja molempien paneelilaitteiston ilmoitusmallien luetteloihin
-- julkiset tiedot laiteohjelmiston hankinnasta ja arkistoinnista silloin, kun edelleenjakelu on lain mukaan sallittua, lisäämättä laiteohjelmistotiedostoja repositorioon
-- julkaisutiedot, joissa kuvataan vaikutus käyttöönottoon ja kerrotaan, tarvitaanko toimia nykyisissä asennuksissa.
+1. Varmista, että [tunnistussäännöt](/fi/reference/profiles/format/#match) tunnistavat tuotteesi eivätkä pelkästään sen järjestelmäpiiriä (SoC).
+2. Tarkista [ajurit](/fi/reference/profiles/format/#capabilities-and-compiled-drivers), käyttöoikeusvaatimukset, tiedostojärjestelmä- ja laitepolut, pakettisuositukset ja ytimen hallinnoimien päivityspakettien tunnukset.
+3. Tarkista tekijä, lähde ja lisenssi sekä vertaa tiedoston tiivistettä julkaisijan ilmoittamaan tiivisteeseen.
+4. Säilytä toimivaksi todettu versio ja varmista, että hallittu määritys tai oletusasetus sallii siihen palaamisen.
+5. Esikatsele ja validoi profiili ja vertaa sitä kohdepaneelissa käytössä olevaan versioon.
+6. Tallenna profiili ja ota se käyttöön alla olevien ohjeiden mukaan. Varmista, että joku on paneelin luona ensimmäisen testin aikana.
 
-Projekti voi pitää hyödyllisen profiilin yhteisö- tai kokeellisella tasolla, kunnes fyysisestä toiminnasta on näyttöä. Varovainen Generic-toiminta on parempi kuin vakuuttavan näköisen arvauksen toimittaminen sovelluksessa.
+[Yhteisöprofiilin kokeiluohjeissa](/fi/reference/profiles/community/#trying-a-community-profile-safely) kerrotaan, miten lataat tiedoston ja palaat aiempaan versioon.
 
-<a id="maintaining-a-shared-profile"></a>
+**Versiossa 1.0:** tallenna profiili paikallisesti **Profiili**-sivulla ja ota käyttöön vain juuri se versio, jonka tarkistit.
+
+**Panel Assistant 1.1:ssä, kun paneelisovelluksen versio on 1.1:**
+
+1. Avaa **Kaikki paneelit** → **Profiilit**, valitse kohde kohdassa **Tarkistuspaneeli** ja valitse **Tarkista**.
+2. Valitse ensimmäistä testiä varten **Uusi profiili** tai **Muokkaa kopiota**. Jaetun profiilin päivityksen tallentaminen voi päivittää automaattisesti paneelit, joille profiili on määritetty. Tämä koskee myös yhteydettömiä paneeleja, kun ne muodostavat yhteyden uudelleen.
+3. Valitse **Tallenna profiili** ja määritä profiili sitten vain kyseiselle paneelille.
+
+<a id="metadata-to-fill-in"></a>
+
+## Täytettävät metatiedot
+
+- pysyvä profiilitunnus ja profiilin sisältöversio
+- paneeliperhe ja malli selkokielellä
+- tekijä tai ylläpitävä organisaatio
+- `metadata.source`: profiilin kotisivu
+- `metadata.links`: valinnaiset tuote-, valmistaja-, yhteisö- tai viitesivut
+- edelleenjakelun salliva lisenssi
+- kypsyystaso alla olevasta taulukosta
+- tarkat testatut mallit, Android-koontiversiot ja laiteohjelmistoversiot sekä tärkeät testaamattomat variantit
+- rajoitukset, supistetut toiminnot ja palautusohjeet
+- lähteet laitetiedoille, jotka eivät ole ilmeisiä tai joita ei voi tarkistaa ajon aikana.
+
+Linkkien on käytettävä HTTPS:ää. Tarkat kentät on lueteltu [tiedostomuodon kuvauksessa](/fi/reference/profiles/format/#metadata-and-requires).
+
+| Kypsyystaso    | Milloin tasoa käytetään                                                                                                               |
+| -------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| `draft`        | Tiedosto perustuu lähinnä [Generic-profiiliin](/fi/reference/profiles/#starting-from-generic), laiteohjelmistoon tai myyntitietoihin. |
+| `experimental` | Profiilia on käytetty laitteella, mutta tärkeitä ohjaimia tai laiteohjelmistovariantteja ei ole vahvistettu.                          |
+| `verified`     | Ilmoitettu toiminta on testattu mainitulla laitteistolla, ja sekä aiempaan versioon palaamisesta että palautuksesta on näyttöä.       |
+
+Kirjaa arvaus aina rajoitukseksi, älä koskaan ominaisuudeksi.
+
+<a id="propose-a-profile-for-the-panel-app"></a>
+
+## Ehdota profiilia paneelisovellukseen
+
+Sovellukseen sisältyvä profiili toimitetaan ha-paneldin mukana, eikä sitä voi muokata asennetussa sovelluksessa. Suosio tai kelvollinen tiedosto ei riitä. Liitä ehdotukseen kaikki, mitä [jakaisit profiilin mukana](#share-your-profile), sekä seuraavat:
+
+- tunnistuksen testiaineisto, jossa tarkat säännöt tarkistetaan ennen yleisiä ja jossa on sekä oikeita osumia että lähes täsmääviä tapauksia
+- testit, jotka kattavat skeeman ja kaikkien profiilien ominaisuuksille asetetut muuttumattomat ehdot
+- näyttö jokaisesta korotettuja oikeuksia vaativasta polusta, valitusta ytimen hallinnoimasta päivityspaketista ja laitetiedosta, jota sovellus ei voi itse havaita
+- näyttö siitä, että profiili toimii turvallisesti myös toimintojen rajoittuessa
+- validointi kullekin ilmoitetulle laiteohjelmistoperheelle tai selkeä erittely varianteista tai rajoituksista, jos kattavuus on puutteellinen
+- paikan päällä valvotut testit, joissa tarkistetaan käyttäjälle näkyvät laitteistotoiminnot, aiempaan versioon palaaminen ja se, ettei näyttö jää koskaan tyhjäksi
+- julkinen laitesivu, jossa kuvataan SoC/ABI, näyttö, anturit, ledit, releet, painikkeet, radiot, käyttöoikeudet ja käyttöönottotapa
+- päivitykset tuettujen laitteiden hakemistoon ja paneelilaitteiston vikailmoitusmallien molempiin luetteloihin
+- julkiset lataus- tai arkistotiedot laiteohjelmistosta, jos sen edelleenjakelu on lain mukaan sallittua, mutta ei itse laiteohjelmistotiedostoja
+- julkaisutiedot, joissa kuvataan vaikutus käyttöönottoon ja nykyisissä asennuksissa mahdollisesti tarvittavat toimet.
+
+Profiili voi jäädä kypsyystasolle `draft` tai `experimental`, kunnes toiminnasta fyysisellä laitteella on näyttöä.
+
+<a id="maintain-a-shared-profile"></a>
 
 ## Jaetun profiilin ylläpito
 
-Pidä julkaisut muuttumattomina. Julkaise muutoksille uusi sisältöversio ja säilytä vanhat tiedostot ja tiivisteet, jotta käyttäjä voi toistaa toimivan asennuksen. Nosta esiin tunnistuksen, ajurien, käyttöoikeuksien ja oletusarvojen muutokset. Pelkät metatietokorjaukset pitää voida erottaa toimintaa muuttavista versioista.
-
-Testaa vanhimmalla yhteensopivaksi ilmoitetulla ha-paneld-versiolla ja validoi uudelleen ydinskeeman tai ajurin muutosten jälkeen. Jos ylläpito päättyy, kerro se lähteen metatiedoissa ja rajaa testattujen laiteohjelmistojen aluetta, jotta teksti ei anna ymmärtää yhteensopivuuden jatkuvan.
+- Julkaise jokainen muutos [uutena sisältöversiona](/fi/reference/profiles/format/#identity-and-versions). Älä koskaan muuta jo julkaistua versiota.
+- Säilytä vanhat tiedostot ja tiivisteet.
+- Nosta esiin tunnistuksen, ajurien, käyttöoikeuksien ja oletusarvojen muutokset. Erota pelkät metatietokorjaukset toiminnan muutoksista.
+- Testaa vanhimmalla yhteensopivaksi ilmoittamallasi ha-paneld-versiolla ja uudelleen ytimen skeeman tai ajurien muutosten jälkeen.
+- Jos lopetat ylläpidon, kerro siitä lähteen metatiedoissa ja rajaa testattujen laiteohjelmistoversioiden aluetta.

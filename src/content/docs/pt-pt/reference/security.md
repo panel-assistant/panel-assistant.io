@@ -1,80 +1,99 @@
 ---
-title: Modelo de segurança
-description: O modelo de confiança da aplicação do painel, a superfície de ataque, as proteções do navegador e as decisões de segurança subjacentes.
-sourceCommit: faf4749b709b6d8fed83947ab1c421315c48c77d
+title: Segurança do painel
+description: Como limitar o acesso ao painel, o que a aplicação do painel disponibiliza na sua rede e como cada componente está protegido.
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-O ha-paneld executa um agente em primeiro plano num painel de parede. Disponibiliza um serviço web local (por predefinição na porta `8888`), um processo auxiliar root e um retransmissor CDP/DevTools de ativação opcional. A barra lateral do Panel Assistant mostra as páginas do painel e envia pedidos de gestão através da ligação autenticada entre o painel e o Home Assistant. Esses pedidos usam as permissões de administrador do Home Assistant e dispensam credenciais próprias da integração. O acesso direto ao serviço web do painel depende de uma rede local de confiança.
+Mantenha o painel numa rede de confiança e use o router ou a firewall para [limitar os dispositivos que lhe podem aceder](/pt-pt/manage/panel-security/#put-the-panel-on-a-separate-network).
 
-<a id="trust-model"></a>
+O serviço web do painel usa HTTP sem cifragem. Qualquer dispositivo na sua rede pode aceder-lhe sem iniciar sessão.
 
-## Modelo de confiança
+Em seguida, verifique:
 
-Normalmente, o painel e o Home Assistant estão numa **LAN de confiança** e a aplicação emparelha com o Home Assistant sem um token separado para a API do painel. Ataques com acesso root ou aos ficheiros do próprio painel ficam fora deste modelo, pois o atacante já controla o dispositivo. O modelo também confia no software que já está em execução no painel, dado que não é possível atribuir com fiabilidade os pedidos de loopback a uma aplicação Android específica.
+- **[API REST antiga](/pt-pt/reference/api/#the-rest-api-is-deprecated)**: está desativada por predefinição com a aplicação do painel 1.1 quando o Panel Assistant 1.1 gere o painel.
+- **Ativar a instalação de APK neste painel**: está selecionada por predefinição. Desmarque esta opção para desativar **Instalar um APK**.
+- **ADB pela rede**: esta opção está desativada por predefinição, mas uma instalação de raiz por USB tenta abrir o ADB na porta 5555. Se o próprio firmware do painel abrir o ADB, este permanece aberto.
+- **[Assistente de voz](/pt-pt/manage/voice-assistant/#turn-it-on)**: em muitos painéis com microfone, está ativo desde o início e fica à escuta de uma palavra de ativação.
+- **Manter o ADB desativado**: esta opção está desativada por predefinição nos painéis compatíveis com acesso root. Fecha o ADB enquanto o painel está ligado ao Home Assistant. Se a ligação se perder, o ADB pode voltar a abrir.
 
-:::caution
-Um dispositivo na LAN consegue aceder ao serviço web local do painel sem autenticação. Use a segmentação da rede para limitar os dispositivos que se podem ligar ([decisão 2](#decisions)). Com a aplicação do painel 1.1, quando o Panel Assistant 1.1 gere o painel, a [REST API antiga](/pt-pt/reference/api/#the-rest-api-is-deprecated) está desativada por predefinição.
-:::
+<a id="who-the-panel-trusts"></a>
 
-<a id="attack-surface"></a>
+## Em quem o painel confia
 
-## Superfície de ataque
+- **Panel Assistant**: os pedidos usam a ligação autenticada do painel ao Home Assistant e exigem permissões de administrador no Home Assistant.
+- **A sua rede local**: o serviço web não tem um token de API nem uma lista de dispositivos permitidos. A lista de IPs permitidos e a opção `ip_ban` do Home Assistant não se aplicam a este serviço.
+- **Software no painel**: o painel confia nas aplicações já instaladas. Os atacantes com acesso root ou acesso aos ficheiros ficam fora do âmbito deste modelo, tal como a cifragem das credenciais guardadas.
 
-| Superfície                                                           | Exposição                                                                                                                                                                                                                                            | Notas                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
-| -------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| **Serviço web local (porta predefinida `:8888`)**                    | Sem autenticação. Escuta IPv4 e IPv6 (`::`).                                                                                                                                                                                                         | Confia nos clientes da LAN. Com a aplicação do painel 1.1, quando o Panel Assistant 1.1 gere o painel, a REST API antiga está desativada por predefinição.                                                                                                                                                                                                                                                                                                                                                         |
-| **Importação e ativação de perfis em execução**                      | Procedimento HTTP numa LAN de confiança, com ativação explícita.                                                                                                                                                                                     | O YAML não fiável é pré-visualizado, validado, guardado em revisões imutáveis e ativado explicitamente. Só pode selecionar controladores compilados e não concede permissões.                                                                                                                                                                                                                                                                                                                                      |
-| **Retransmissor CDP / DevTools do WebView `:9222`**                  | Ativação opcional a pedido a partir das páginas do painel. Escuta em `0.0.0.0` e não tem autenticação.                                                                                                                                               | Uma vez ativo, permite acesso completo à sessão do painel de controlo.                                                                                                                                                                                                                                                                                                                                                                                                                                             |
-| **Câmara RTSP `:8554`**                                              | Desativada por predefinição. Quando está ativa, escuta em todas as interfaces sem autenticação.                                                                                                                                                      | Vídeo H.264 e, se houver permissão para o microfone, áudio opcional da divisão. A captação exige um indicador visível de utilização da câmara. Ativar a entidade de câmara no Home Assistant pede aprovação no painel. O proprietário também pode configurá-la em **Configurar** (<span lang="en">**Configure**</span> na versão 1.0).                                                                                                                                                                             |
-| **Processo auxiliar root** (socket UNIX abstrato `@hapaneld-helper`) | Autenticação mútua por UID do interlocutor (`SO_PEERCRED`: o servidor tem de ser root e o cliente tem de ter o UID atual do ha-paneld ou ser root), lista de comandos permitidos, filtragem de caracteres, análise com limites e limites de ligação. | A aplicação rejeita um processo sem root que reivindique o nome abstrato. O UID genérico da shell Android fica excluído, impedindo que uma shell ADB normal obtenha root através do auxiliar. A única operação sobre dados privados de aplicações é a cópia de segurança ou o restauro explícito da sessão da aplicação móvel do Home Assistant. A operação limita-se a um pacote autorizado e a ficheiros fixos relativos ao descritor, com limites de tamanho, validação por etapas e um registo de recuperação. |
-| **ADB pela rede**                                                    | Opção de ativação manual. Quando está ativa, abre a porta `5555` à LAN. O Android pode ainda disponibilizar a depuração sem fios com emparelhamento, numa porta TLS dinâmica.                                                                        | Está documentado e desativado por predefinição. Os painéis com root e suporte também mantêm a porta encerrada enquanto a ligação de gestão local autenticada funcionar corretamente. Existe uma via de recuperação que pode reabri-la.                                                                                                                                                                                                                                                                             |
-| **Serviço de acessibilidade**                                        | Serviço Android ativado localmente, com acesso ao conteúdo das janelas e aos gestos.                                                                                                                                                                 | Capta teclas, envia toques, tira capturas de ecrã no Android 11 ou posterior e trata da seleção limitada de HOME e da confirmação de atualizações da própria aplicação.                                                                                                                                                                                                                                                                                                                                            |
-| **Pontos de chamada de su**                                          | O regulador da CPU é filtrado por expressão regular. A função Zigbee é verificada numa lista de valores permitidos antes da interpolação na shell.                                                                                                   | Estes controlos limitam as chamadas à shell indicadas.                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+<a id="what-the-panel-opens"></a>
 
-A exposição concentra-se nas rotas que alteram o estado através da porta HTTP do painel:
+## O que o painel disponibiliza
 
-- Alterar a origem do Home Assistant apaga a credencial guardada para o endereço anterior, salvo se fornecer uma credencial de substituição ao guardar a alteração. A mudança de endereço pode interromper a ligação ao Home Assistant.
-- A reprodução remota descarrega e reproduz um URL HTTP(S) arbitrário. O HTTPS usa o repositório de confiança do sistema e a verificação normal do nome do anfitrião. O HTTP sem cifragem continua disponível para fontes na LAN.
-- As rotas para guardar, ativar ou repor perfis podem mudar os controladores de hardware compilados e as funções candidatas que o painel utiliza após um reinício controlado do serviço. Os tokens da pré-visualização vinculam a gravação ao YAML exato que foi inspecionado. A ativação fixa uma revisão e um hash exatos, as declarações de risco são destacadas e, se o arranque falhar, é reposta a última revisão conhecida como funcional.
-- `GET /diag` devolve informações sobre o dispositivo e as suas funções, úteis para reconhecimento. Foi concebido como ferramenta de suporte.
-- As capturas de ecrã e a injeção de entradas permitem ver o painel e enviar-lhe entradas. As vias root ou através do auxiliar já oferecem estas funções. O serviço de acessibilidade ativado localmente também pode enviar toques e, no Android 11 ou posterior, tirar capturas de ecrã sem root.
-- A instalação de componentes pode instalar compilações do ha-paneld ou compilações mínimas da aplicação móvel do Home Assistant com signatário fixado.
-- As rotas de exportação e restauro de cópias de segurança completas podem transportar segredos de configuração. Num painel com root ou com o auxiliar instalado, podem também transportar os ficheiros autorizados da sessão da aplicação móvel do Home Assistant se forem selecionados explicitamente. Os arquivos cifrados `.hpb` continuam a ser o formato portátil recomendado. O auxiliar não disponibiliza comandos genéricos para aceder a ficheiros privados. A transferência da sessão fica limitada pelo descritor e pelo tamanho dos ficheiros e é restaurada de forma transacional.
+| Superfície                                                            | Exposição                                                                                                                              | Limites                                                                                                                                                                                                                                                                         |
+| --------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Serviço web** (por predefinição `:8888`)                            | Todas as interfaces (`::`, IPv4 e IPv6), HTTP sem autenticação nem cifragem                                                            | Consulte as [verificações do navegador](#browser-checks).                                                                                                                                                                                                                       |
+| **Depuração remota do WebView** (retransmissor DevTools, CDP) `:9222` | Desativada até ser iniciada nas páginas do painel. A partir daí, escuta em `0.0.0.0` sem autenticação                                  | Enquanto está ativa, permite acesso completo à sessão do painel de controlo.                                                                                                                                                                                                    |
+| **Câmara RTSP** `:8554`                                               | Desativada por predefinição. Quando está ativa, escuta em todas as interfaces sem autenticação                                         | Vídeo H.264 e, se houver permissão para o microfone, áudio opcional da divisão. A captação exige um indicador visível de utilização da câmara. Ao ativar a entidade de câmara no Home Assistant, é pedida aprovação no painel. **Configurar** é outra forma de ativar a câmara. |
+| **ADB pela rede** `5555`                                              | Opção desativada por predefinição, mas uma instalação de raiz por USB tenta abrir o ADB. Enquanto está ativo, fica aberto à rede local | O Android pode ainda disponibilizar a depuração sem fios com emparelhamento numa porta TLS dinâmica.                                                                                                                                                                            |
+| **Processo auxiliar root** (socket UNIX abstrato `@hapaneld-helper`)  | Apenas a aplicação ha-paneld e o utilizador root                                                                                       | Consulte a secção [Processo auxiliar root](#root-helper).                                                                                                                                                                                                                       |
+| **Serviço de acessibilidade**                                         | A aplicação ativa-o sempre que arranca                                                                                                 | Lê o conteúdo das janelas, capta teclas e envia toques. Tira capturas de ecrã no Android 11 ou posterior. Trata da seleção limitada de HOME e da confirmação de atualizações da própria aplicação.                                                                              |
+| **Chamadas a `su`**                                                   | Dentro da aplicação                                                                                                                    | O regulador da CPU é verificado com base num padrão e a função Zigbee numa lista de valores permitidos.                                                                                                                                                                         |
 
-O serviço de gestão usa HTTP sem cifragem. Mantenha-o numa rede de confiança e segmentada.
+<a id="what-the-web-service-can-do"></a>
 
-<a id="browser-mediated-attacks"></a>
+## O que o serviço web pode fazer
 
-### Ataques através do navegador
+Enquanto a **API REST** estiver desativada, as páginas web são só de leitura quando acedidas a partir de outro dispositivo.
 
-O [`OriginGuard`](https://github.com/panel-assistant/android/blob/main/app/src/main/kotlin/io/panelassistant/android/http/OriginGuard.kt) protege contra ataques através do navegador:
+- **Alterar o endereço do Home Assistant**: apaga a credencial guardada, salvo se fornecer uma nova ao guardar a alteração. A mudança pode interromper a ligação.
+- **Reproduzir multimédia**: aceita qualquer URL HTTP ou HTTPS. O HTTPS usa o repositório de confiança do sistema e a verificação normal do nome do anfitrião. Com o Panel Assistant 1.1 e a aplicação do painel 1.1, o painel também confia no certificado do seu próprio Home Assistant.
+- **Alterar o perfil**: guardar, ativar ou repor uma versão anterior pode alterar os controladores de hardware e as funcionalidades disponíveis após o reinício do serviço.
+- **Fornecer dados de diagnóstico**: `GET /diag` devolve informações sobre o dispositivo e as suas funcionalidades.
+- **Ver e controlar o ecrã**: através do acesso root, do processo auxiliar ou do serviço de acessibilidade. As capturas de ecrã através do serviço de acessibilidade exigem o Android 11 ou posterior.
+- **Instalar componentes**: compilações do ha-paneld ou da versão mínima da aplicação móvel do Home Assistant com signatário predefinido.
+- **Instalar um APK**: instala outras aplicações a partir de um ficheiro carregado ou de uma ligação `https`. Exige acesso root ou o processo auxiliar. Estas aplicações não têm um signatário predefinido, por isso verifique o signatário apresentado antes de as instalar.
+- **Criar e restaurar cópias de segurança**: uma cópia de segurança completa pode conter segredos de configuração. Com acesso root ou o processo auxiliar, pode também incluir a sessão da aplicação móvel do Home Assistant se selecionar essa opção. Use o formato cifrado `.hpb`.
 
-- **CSRF**: o OriginGuard recusa pedidos que alteram o estado (`POST`/`PUT`/`PATCH`/`DELETE`) se a informação não vazia de `Origin` ou, na sua ausência, de `Referer` não corresponder a `Host`. Os pedidos da interface com a mesma origem e os clientes da API sem esses cabeçalhos, como curl e `rest_command` no Home Assistant, passam esta verificação.
-- **Reassociação de DNS**: a verificação de Host recusa nomes de anfitrião fora de `localhost`, `*.local` (mDNS) e dos nomes configurados pelo operador (`http_allowed_hosts`). Aplica-se a todos os métodos HTTP. Os endereços IP literais passam esta verificação sem depender da resolução DNS.
+<a id="browser-checks"></a>
 
-Quando se aplicam ambas as verificações, o serviço HTTP verifica a origem do pedido de escrita antes de verificar Host. As leituras ativas têm uma verificação própria por rota.
+## Verificações do navegador
 
-1. **Métodos que alteram o estado** (`POST`, `PUT`, `PATCH`, `DELETE`). Um pedido sem nenhum valor não vazio em `Origin` ou `Referer` passa esta verificação. Caso contrário, a autoridade da origem fornecida tem de corresponder a `Host`. Se faltar `Host` ou não for possível ler a autoridade da origem, o pedido é recusado.
-2. **Verificação de Host.** Um pedido sem o cabeçalho `Host` passa esta verificação. Um endereço IP literal, `localhost`, `*.local` ou um nome em `http_allowed_hosts` pode passar a verificação.
-3. **Pedidos `GET` ativos** (que iniciam uma captura, um subprocesso, uma recolha de amostras ou uma atualização da rede). Um valor `cross-site` ou `same-site` em `Sec-Fetch-Site` é recusado. Nos restantes casos, o valor fornecido em `Origin` ou, na sua ausência, em `Referer` passa pela mesma verificação de autoridade dos pedidos de escrita. As rotas de leitura ativa recusam pedidos com características de pedidos de navegador sem nenhum destes cabeçalhos. Os pedidos de automação sem esses cabeçalhos passam esta verificação.
-4. **Pedidos `GET` normais** dispensam a verificação da origem. A verificação de Host continua a aplicar-se às leituras encaminhadas para uma rota. A política de mesma origem do navegador impede que outras origens leiam a resposta.
+O [`OriginGuard`](https://github.com/panel-assistant/android/blob/main/app/src/main/kotlin/io/panelassistant/android/http/OriginGuard.kt) protege contra a falsificação de pedidos entre sites (CSRF) e a reassociação de DNS.
 
-A [decisão 3](#decisions) descreve o âmbito da autenticação dos clientes.
+- **Alterações** (`POST`, `PUT`, `PATCH`, `DELETE`): o valor de `Origin`, se não estiver em branco, ou, em alternativa, o de `Referer` tem de corresponder ao `Host` do pedido. Se algum destes cabeçalhos for enviado, o pedido é recusado se faltar `Host` ou se não for possível ler a origem. Os pedidos sem nenhum dos dois cabeçalhos passam a verificação, como os do curl e do `rest_command` do Home Assistant.
+- **Verificação de Host**: aplica-se a todos os métodos HTTP. Os pedidos sem o cabeçalho `Host` passam a verificação, tal como os que usam os nomes abaixo. Os restantes nomes são recusados. Nesse caso, use o endereço IP do painel.
+  - Endereços IP, `localhost` e `*.local` (mDNS).
+  - O nome de anfitrião e o nome de dispositivo do próprio painel, isoladamente ou com o domínio de pesquisa da sua rede.
+  - Nomes indicados em `http_allowed_hosts`.
+- **Pedidos `GET` ativos** (captura, subprocesso, recolha de amostras ou atualização da rede): o pedido é recusado se `Sec-Fetch-Site` tiver o valor `cross-site` ou `same-site`.
+  - Nos restantes casos, se for fornecido um valor em `Origin` ou `Referer`, este tem de corresponder ao anfitrião do pedido.
+  - Os pedidos que parecem vir de um navegador e não incluem nenhum destes cabeçalhos são recusados. Os pedidos de automação sem cabeçalhos passam a verificação.
+- **Pedidos `GET` normais**: só se aplica a verificação de Host.
 
-As transferências de APK pelo [`AppInstaller`](https://github.com/panel-assistant/android/blob/main/app/src/main/kotlin/io/panelassistant/android/util/AppInstaller.kt) usam exclusivamente HTTPS. O URL inicial e cada redirecionamento têm de usar `https`. Esta é uma camada adicional de proteção além da verificação, após a transferência, do signatário e do pacote fixados, que já impede a instalação de um APK substituído.
+<a id="root-helper"></a>
 
-Os ficheiros de perfil são tratados como dados não fiáveis. O esquema fechado só permite selecionar controladores compilados no ha-paneld. Não contém comandos de shell, operações para o auxiliar, código nativo nem scripts genéricos. As listas de permissões do núcleo limitam as vias privilegiadas. Os metadados dos artefactos WebView só podem selecionar IDs definidos pelo núcleo, com URL HTTPS, versão, soma de verificação do artefacto e hash do signatário compilados na aplicação. Uma atualização iniciada pelo proprietário só usa esses artefactos verificados quando o fornecedor instalado, o signatário, a versão do Android, a ABI e a via de instalação forem compatíveis. Cada controlador valida os seus parâmetros relevantes para a segurança. As declarações do perfil não substituem as verificações em execução do acesso root, do auxiliar ou do hardware.
+## Processo auxiliar root
 
-<a id="decisions"></a>
+- **Quem pode fazer chamadas**: ambas as partes verificam os identificadores de utilizador (`SO_PEERCRED`). O servidor tem de ser root e o cliente tem de ser o ha-paneld ou root. Uma shell ADB normal é recusada.
+- **Comandos**: os comandos normais estão sujeitos a uma lista de permissões e à filtragem de caracteres. Um comando administrativo, disponível apenas para os clientes indicados, permite executar qualquer programa como root, com limites de tempo e de volume de dados devolvidos.
+- **Sessão da aplicação móvel do Home Assistant**: a cópia de segurança e o restauro limitam-se a um pacote autorizado e a ficheiros predefinidos.
 
-## Decisões
+<a id="downloads"></a>
 
-1. **Sem token próprio para a API.** Um segredo por painel seria descartável e dificultaria a instalação simples. (Proposta rejeitada.)
-2. **Sem lista de redes permitidas na aplicação.** Cabe à camada de rede limitar quem consegue aceder à porta HTTP do painel, através da segmentação no router, na VLAN ou na firewall. Assim, a aplicação aproveita as funções existentes na plataforma e na infraestrutura. A lista de IPs permitidos e a opção `ip_ban` do Home Assistant protegem o servidor HTTP do Home Assistant e não se aplicam ao serviço HTTP separado do painel. O controlo existente é a segmentação da rede. Na aplicação, quando necessário, recorre-se ao modelo de autenticação do Home Assistant (decisão 3).
-3. **Sem autenticação geral dos clientes.** O serviço web local assenta na confiança na LAN e na segmentação da rede. O Panel Assistant autentica os pedidos de gestão através do Home Assistant.
-4. **A cifragem das credenciais guardadas está fora do âmbito.** Um atacante com acesso root ou aos ficheiros do painel já controla o dispositivo.
-5. **A reprodução mantém a verificação HTTPS normal e permite HTTP sem cifragem** para fontes de áudio na LAN, ao abrigo do modelo de confiança na rede local.
+## Transferências
 
-:::note
-A página sobre a [arquitetura dos perfis de dispositivo](/pt-pt/reference/profiles/architecture/) descreve como se organizam, por plataforma, as chamadas a su de cada dispositivo e as vias através do processo auxiliar.
-:::
+O [`AppInstaller`](https://github.com/panel-assistant/android/blob/main/app/src/main/kotlin/io/panelassistant/android/util/AppInstaller.kt) descarrega APKs exclusivamente por HTTPS, incluindo em todos os redirecionamentos. Em seguida, a verificação do signatário e do pacote bloqueia qualquer APK substituído, exceto ao usar **Instalar um APK**.
+
+Para as atualizações do WebView, o URL HTTPS, a versão, a soma de verificação e o hash do signatário são compilados na aplicação. Uma atualização que inicie só é executada se o fornecedor instalado, o signatário, a versão do Android, a ABI e a via de instalação forem compatíveis.
+
+<a id="profiles"></a>
+
+## Perfis
+
+Os ficheiros de perfil são tratados como dados não fiáveis. Só podem selecionar controladores compilados no ha-paneld. Não podem conceder permissões nem conter comandos de shell, operações para o processo auxiliar, código nativo ou scripts.
+
+- **Panel Assistant 1.1**: **Verificar** valida o ficheiro, mas não avisa se houver definições de risco. [Procure essas definições](/pt-pt/reference/profiles/architecture/#before-you-save-or-activate) antes de guardar, pois esta ação pode atualizar todos os painéis que seguem o perfil.
+- **Página Perfil da versão 1.0**: a pré-visualização destaca as declarações de risco. O YAML a guardar tem de corresponder exatamente ao que pré-visualizou e fica guardado como uma revisão imutável. Em seguida, ativa essa revisão com o hash exato correspondente.
+- **Arranque**: em caso de falha, a aplicação repõe a última revisão conhecida como funcional.
+- **Hardware**: cada controlador valida os seus parâmetros relevantes para a segurança. As declarações nunca substituem as verificações em tempo de execução do acesso root, do processo auxiliar ou do hardware.
+
+Consulte a [arquitetura dos perfis](/pt-pt/reference/profiles/architecture/).

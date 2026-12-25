@@ -1,62 +1,171 @@
 ---
-title: Paneelprofielen van de gemeenschap
-description: Profielen van de gemeenschap voor panelen die de paneel-app niet meelevert, hoe je ze veilig importeert en hoe je een camera inschakelt die een profiel niet vermeldt.
+title: Paneelprofielen van de community
+description: Importeer een profiel van de community, vooral voor panelen zonder meegeleverd profiel, of schakel een camera in die een profiel niet vermeldt.
 sidebar:
   label: Overzicht
   order: 0
-sourceCommit: 814368add00a54ab63d18dfcf97df8e22c2680d7
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-Dit is een catalogus van profielen van de gemeenschap die niet met ha-paneld worden meegeleverd. Een vermelding hier betekent niet dat ha-paneld draait op de genoemde winkelhardware zoals die wordt verkocht. Elk profiel kan betrekking hebben op een specifieke herinstallatie van firmware, firmwarewijziging of één gemelde installatie in plaats van de standaardsoftware van de fabrikant.
+Zoek je paneel in de [catalogus](#catalogue), download het YAML-bestand en volg de stappen voor jouw versie. Staat je paneel er niet bij, dan kun je [zelf een profiel schrijven](/nl/reference/profiles/).
 
-Profielen van de gemeenschap doen niet mee aan de automatische selectie van meegeleverde profielen door de paneel-app. Download het afzonderlijke YAML-bestand en bekijk de bron, de geteste firmware en de beperkingen. Volg hieronder de stappen voor jouw versie.
+De paneel-app selecteert deze profielen nooit automatisch. Een profiel kan een aangepast paneel of één gemelde installatie beschrijven. Een vermelding betekent niet dat de paneel-app ha-paneld draait op het paneel zoals het wordt verkocht.
 
-Controleer vóór het opslaan dat de controle of voorvertoning meldt dat elke voorwaarde in één volledige matchgroep overeenkomt met de onveranderlijke apparaatgegevens van het paneel. Alleen een overeenkomende naam is onvoldoende. Bij activering controleert de paneel-app die identiteit strikt en weigert hij onveilige exclusieve toegang tot het aanraakscherm. Hij test vooraf niet elke route waarvoor bevoegdheden nodig zijn. Na de gecontroleerde herstart controleren de drivers van de afzonderlijke functies hun interfaces en bevoegdheden wanneer ze worden geïnitialiseerd of gebruikt. Niet-beschikbare functies blijven onbeschikbaar. Of het kandidaatprofiel actief blijft of wordt teruggedraaid, hangt af van het opstartresultaat. Een geslaagde controle, import of activering bewijst nooit dat elke gedeclareerde functie werkt.
+<a id="trying-a-community-profile-safely"></a>
 
-## Een profiel van de gemeenschap veilig uitproberen
+## Een profiel van de community veilig uitproberen
 
-**Uitgebrachte paneel-app 1.0**
+Doe dit alleen als iemand het paneel kan zien en aanraken. Volg de [controlelijst voor profieltests](/nl/reference/profiles/testing/).
 
-1. Open de apparaatpagina van het paneel in Home Assistant, selecteer **Bezoeken** en open **Profiel**. Exporteer de actieve revisie en maak een actuele volledige paneelback-up. Gebruik bij een rechtstreekse verbinding de gemelde HTTP-poort van het paneel (`http://<panel-ip>:8888/profiles` bij de standaardpoort).
-2. Download en bekijk de YAML. Controleer dat de precieze aannames over firmware en wijzigingen van toepassing zijn op het paneel voor je.
-3. Gebruik **Importeren** en **YAML valideren** op de pagina **Profiel**. Ga niet verder als de identiteit niet volledig overeenkomt, een vereiste gecompileerde driver ontbreekt of een onveilige invoertoewijzing wordt gemeld. Validatie bewijst niet dat tijdens gebruik de benodigde hardwarebevoegdheden beschikbaar zijn.
-4. Gebruik **Revisie opslaan** om een inactieve lokale revisie op te slaan. Opslaan verandert het draaiende profiel niet.
-5. Test het profiel en kies **Activeren** alleen als iemand het paneel kan zien en aanraken. Volg de [controlelijst voor profieltests](/nl/reference/profiles/testing/). Activering geldt voor de exacte profiel-ID, revisie en inhoudshash.
-6. Bekijk na de herstart de actuele resultaten per functie en controleer de actieve revisie, de verwachte bediening en de Home Assistant-entiteiten. Behandel een niet-beschikbare route nooit als geslaagd. Test **Terugdraaien** voordat je zonder toezicht op het profiel vertrouwt. Als het opstarten mislukt, kan het paneel automatisch terugkeren naar de laatst bekende werkende revisie.
+Lees de YAML voordat je die importeert. De vermelde firmware, wijzigingen en alle regels in één volledige [matchgroep](/nl/reference/profiles/format/#match) moeten overeenkomen met je paneel.
 
-In de zelfstandige 1.0-procedure keert het paneel via **Automatische selectie gebruiken** terug naar een passend meegeleverd profiel of Generic.
+Open `http://<panel-ip>:8888/diag` om de waarden van je paneel te bekijken. Aan het einde van `Device` staat het model, gevolgd door de apparaatnaam tussen haakjes. `Firmware` is `build_display` en `ha-paneld` is de appversie. Voor een waarde met de naam `ro.…` in de catalogus voer je `adb shell getprop` uit, gevolgd door die naam.
 
-**Panel Assistant 1.1-ontwikkelversies met een compatibele paneel-app**
+<a id="released-panel-app-10"></a>
 
-1. Maak een actuele volledige paneelback-up en bewaar de exacte YAML van het actieve profiel en van de kandidaat. Open **Alle panelen** → **Profielen** in Home Assistant. Kies het doelpaneel onder **Controleren op**, plak de beoordeelde YAML in de editor en selecteer **Controleren**. Controleer vóór het opslaan opnieuw identiteit, compatibiliteit en invoer.
-2. Kies **Profiel opslaan** om een onafhankelijk profiel in de bibliotheek op te slaan. Als je een gedeeld profiel bewerkt, kunnen de toegewezen panelen bij het opslaan worden bijgewerkt.
-3. Zorg dat iemand bij het paneel is. Kies **Uitproberen op …**, met de naam van het testpaneel op de knop. Controleer de draaiende revisie, functies en entiteiten nadat de app weer bereikbaar is.
-4. Kies het paneel onder **Paneelhulpmiddelen** en open **Herstel**. Een centrale toewijzing of standaardinstelling kan herstel overschrijven of verhinderen. Controleer terwijl iemand nog bij het paneel is dat een herstelroute beschikbaar is en test die voordat je zonder toezicht op het profiel vertrouwt.
+### Uitgebrachte paneel-app 1.0
+
+1. Open de apparaatpagina van het paneel in Home Assistant, selecteer **Bezoeken** en open **Profiel**. Of open `http://<panel-ip>:8888/profiles` (standaardpoort).
+2. Exporteer de actieve revisie en [maak een volledige paneelback-up](/nl/manage/updates-and-recovery/#make-a-backup).
+3. Selecteer **Importeren** en daarna **YAML valideren**. Ga niet verder als de identiteit niet volledig overeenkomt, een vereiste driver ontbreekt of een onveilige invoertoewijzing wordt gemeld.
+4. Selecteer **Revisie opslaan**.
+5. Selecteer **Activeren**. De paneel-app start opnieuw op.
+6. Controleer de actieve revisie en test daarna de bediening en de Home Assistant-entiteiten. Een geslaagde activering bewijst niet dat ze allemaal werken.
+7. Test **Terugdraaien** voordat je het paneel onbeheerd achterlaat. Als de app niet goed opstart, kan die automatisch terugkeren naar het laatste werkende profiel.
+
+Met **Automatische selectie gebruiken** keert het paneel terug naar het meegeleverde profiel of naar Generic als geen enkel profiel overeenkomt.
+
+<a id="panel-assistant-11-with-the-11-panel-app"></a>
+
+### Panel Assistant 1.1 met paneel-app 1.1
+
+1. [Maak een volledige paneelback-up](/nl/manage/updates-and-recovery/#make-a-backup).
+
+   Open in Home Assistant **Alle panelen** → **Profielen** en daarna het actieve profiel. Kopieer de volledige tekst en bewaar die bij de nieuwe YAML.
+
+2. Selecteer **Nieuw profiel** en vervang de tekst in de editor door de nieuwe YAML.
+3. Kies het paneel onder **Controleren op** en selecteer **Controleren**. Ga niet verder als een vereiste driver ontbreekt of een onveilige invoertoewijzing wordt gemeld.
+
+   **Controleren** waarschuwt je niet als het profiel voor andere hardware is bedoeld. Vergelijk daarom zelf de matchregels met je paneel.
+
+4. Selecteer **Profiel opslaan**. Als je in plaats daarvan een gedeeld profiel bewerkt, kunnen alle panelen waaraan het is toegewezen worden bijgewerkt.
+5. Gebruik de knop **Uitproberen op** met de naam van je paneel. De paneel-app start opnieuw op.
+6. Controleer welke revisie draait en test daarna de bediening en de Home Assistant-entiteiten. Een geslaagde activering bewijst niet dat ze allemaal werken.
+7. Test of je kunt terugkeren voordat je het paneel onbeheerd achterlaat. Kies onder **Jouw panelen** voor **Automatisch** of het vorige profiel van het paneel.
+
+Volg in beide versies [deze herstelstappen](/nl/reference/profiles/testing/#the-panel-is-dark-or-unresponsive) als het scherm donker wordt of niet meer reageert.
+
+<a id="enabling-the-camera-on-a-panel-whose-profile-does-not-declare-one"></a>
 
 ## De camera inschakelen op een paneel waarvan het profiel er geen vermeldt
 
-De camera wordt aangeboden op elk paneel dat er een heeft: een camera die het profiel met `hardware.camera` vermeldt, of een camera die Android opsomt op een paneel waarvan het profiel niets vermeldt. Een bord met werkende camerahardware heeft daarom meestal helemaal geen profielvermelding nodig en de groep Camera verschijnt in **Configureren** zonder dat iemand YAML bewerkt.
+Bij de meeste panelen met een werkende camera hoef je het profiel niet te wijzigen. Wordt de camera niet aangeboden, open dan de apparaatpagina van het paneel in Home Assistant, selecteer **Bezoeken** en daarna **Configureren**. De kaart Camera vermeldt een van deze redenen:
 
-Drie dingen kunnen deze toch laten ontbreken. De kaart Camera in **Configureren** vermeldt welke van toepassing is, in plaats van te verdwijnen:
+- **Het profiel onderdrukt de camera.** `hardware.camera: false` geeft aan dat een apparaat niet geschikt is om een ruimte in beeld te brengen, zoals een HDMI-captureapparaat. Verwijder de regel of stel de waarde in op `true` om de camera aan te bieden.
+- **Android heeft geen camera gevonden.** Als het paneel er wel een heeft, stel dan `hardware.camera: true` in het profiel in.
+- **Android heeft nog niet geantwoord.** Wacht enkele seconden en laad **Configureren** opnieuw.
 
-- **Het profiel onderdrukt de camera.** `hardware.camera: false` is een bewuste derde toestand, anders dan het weglaten van de sleutel: dit zegt dat het opgesomde apparaat geen bruikbare kamercamera is, bijvoorbeeld een HDMI-capture-ingang. Verwijder de regel of stel deze in op `true` om de camera aan te bieden.
-- **Android heeft geen camera opgesomd.** Als het paneel er wel een heeft, vermeld dan `hardware.camera: true` in het profiel. Een vermelding heeft voorrang op een lege opsomming, dus dit lost ook het geval op waarin de cameraservice aanwezig is maar de opsomming onbetrouwbaar is.
-- **De opsomming heeft nog niet geantwoord.** Dit zegt niets over de hardware. Wacht enkele seconden en laad Configureren opnieuw; je hoeft niets te bewerken.
+Maak een kopie van het profiel, pas die aan en gebruik die op het paneel. Volg de [stappen voor 1.1](/nl/reference/profiles/#panel-assistant-11) of de [stappen voor 1.0](/nl/reference/profiles/#panel-app-10). De [formaatreferentie](/nl/reference/profiles/format/#platform-and-hardware) beschrijft `hardware.camera`.
 
-Een camera vermelden die het bord niet beschikbaar stelt is veilig. Een lichte runtimecontrole leest de lijst met Android-camera-ID's voor de rapportage van mogelijkheden; een vermelde camera wordt nog steeds aangeboden en een bord zonder camera weigert het openen met een geclassificeerde fout `no_camera_id` waarvan de actie aangeeft dat het profiel onjuist is. Dit maakt het paneel niet instabiel.
+Als je een camera vermeldt die het paneel niet heeft, mislukt het openen met de fout `no_camera_id`. Bij een uitgeschakeld scherm werkt de camera alleen als het paneel een werkende ledindicator heeft.
 
-Eén vereiste hoort bij de vlag. Cameragebruik wordt geweigerd tenzij het paneel in de kamer kan tonen dat de camera open is, en bij een uitgeschakeld scherm vereist dat een route buiten het scherm. Zorg voor een werkende ledindicatie voor opnamen terwijl het scherm uit is. Bij een ingeschakeld scherm kan de schermindicator zonder led aan de vereiste voldoen. Stel `hardware.camera_lens_offset_px` zo in dat die indicator onder de lens staat in plaats van ernaast.
+De camera blijft uit totdat je die inschakelt. Als je de camera via de Home Assistant-entiteit inschakelt, verschijnt er op het paneelscherm een verzoek om goedkeuring.
 
-De vlag verandert niets anders aan de camera: deze blijft uit totdat je haar inschakelt, de schakelaar is nooit een voorgestelde standaardinstelling en inschakelen via de Home Assistant-camera-entiteit vraagt om goedkeuring op het eigen scherm van het paneel. De Camera-instelling in Configureren is een afzonderlijke configuratieroute voor de eigenaar.
+<a id="catalogue"></a>
 
 ## Catalogus
 
-- [`community-cronos-lineageos18.yaml`](https://github.com/panel-assistant/android/blob/main/docs/profiles/unofficial/community-cronos-lineageos18.yaml) (naast `community-amazon-echo-show-lineageos18.yaml` voor `checkers`, `cronos` en `crown`, en `community-amazon-echo-spot-lineageos18.yaml` voor Echo Spot `rook` met alleen omgevingslichtmeting, beide in Panel Assistant 1.1): concepten voor door de eigenaar geïnstalleerde LineageOS 18.1 op Echo Show 5 / 8- en Echo Spot-apparaten met MT8163. Standaard-Fire OS wordt niet ondersteund. Het gekoppelde `cronos`-concept voor 1.0 gebruikt `brightness-zero` voor schermuitschakeling en dateert van vóór de LineageOS-controles en de werking zonder root. In Panel Assistant 1.1 vereisen alle drie `ro.product.system.device` plus een LineageOS-buildidentiteit (zodat standaard-Fire OS nooit overeenkomt) en werken ze zonder root via Android `AccessibilityService`, dus zonder `su` op appniveau. Ze gebruiken standaard `brightness-zero` voor schermuitschakeling totdat tests op echte hardware bevestigen of `accessibility-lock` op aanraking ontwaakt of een volumeknop nodig heeft. Ze stellen `dashboard_zoom: 85` in op `cronos`, zoeken niet naar een nabijheidssensor op `rook` (TI `OPT3001`, uitsluitend omgevingslicht) en houden de camera-afdekkingsschakelaar op de Show 5/8 alleen-lezen. Ontgrendelen, flashen en ROM-onderhoud vallen buiten de reikwijdte van het project. Zie de [profielspecifieke bewijsnotities](/nl/reference/profiles/community/echo-show-5-gen2/).
-- `community-jbl-link-view.yaml` (in Panel Assistant 1.1): een concept voor door de eigenaar ingerichte JBL Link View-apparaten (`opal`) met Android Things 8.1 (`OIMK.211005.001`). Het onderscheidt `iot_msm8x53_som` via `ro.oem.product.brand=JBL`, zodat het nooit met de Lenovo Smart Display 8/10 overeenkomt, gebruikt `brightness-zero` voor schermuitschakeling en legt vast dat `com.google.android.things.sparrow.oem` ingeschakeld moet blijven en hoe de versterking in `mixer_paths.xml` werkt. Ontgrendelen, EDL en flashen vallen buiten de reikwijdte van het project. Zie de [profielspecifieke bewijsnotities](/nl/reference/profiles/community/jbl-link-view/).
-- `community-lenovo-smart-clock-2.yaml` (in Panel Assistant 1.1): een concept voor door de eigenaar ingerichte Lenovo Smart Clock 2-apparaten (`CD-24502F`, `Helios`) met standaard-Android 10 Go. Bedoeld voor launcher- en kioskgebruik zonder root met 32-bits `armeabi-v7a`. Het bevat opmerkingen over weinig RAM, pakketten van de fabrikant en WebView voor API 29. Ontgrendelen, BROM/EDL en flashen vallen buiten de reikwijdte van het project. Zie de [profielspecifieke bewijsnotities](/nl/reference/profiles/community/lenovo-smart-clock-2/).
-- `community-lenovo-smart-display-8-10.yaml` en `community-lenovo-smart-display-7.yaml` (in Panel Assistant 1.1, onder [`docs/profiles/unofficial/`](https://github.com/panel-assistant/android/tree/main/docs/profiles/unofficial)): concepten voor door de eigenaar ingerichte Lenovo Smart Display 8/10 (`amber`/`blueberry`, Android Things `OIMK`) en 7 (`ivy`, `OIMC` / `ivy-aosp81`). Uitsluitend 32-bits `armeabi-v7a`, schermuitschakeling via `brightness-zero` en een expliciete instructie om `com.google.android.things.sparrow.oem` ingeschakeld te laten. Panel Assistant levert geen hulpmiddelen voor ontgrendelen of flashen. Zie de [profielspecifieke bewijsnotities](/nl/reference/profiles/community/lenovo-smart-display/).
-- [`community-lenovo-thinksmart-view-lineageos.yaml`](https://github.com/panel-assistant/android/blob/main/docs/profiles/unofficial/community-lenovo-thinksmart-view-lineageos.yaml): een concept voor door de eigenaar geïnstalleerde LineageOS 15.1 (Android 8.1) op de Lenovo ThinkSmart View. Het gekoppelde concept `0.3.0` vergelijkt `lenovo starview` / `starfire` en kiest Android-slaapstand via `KEYCODE_SLEEP`, omdat helderheid nul zichtbaar verlicht blijft. Profielrevisie `0.4.0` (voor paneelapp 1.1.0+) voegt de voorwaarde `ro.lineage.device=starfire` toe, zodat Lenovo-standaardfirmware nooit overeenkomt. Het legt vast dat aanraken het paneel niet wekt maar een volumeknop wel, en vermeldt de bevestiging van de bijdrager dat Home Assistant het kan dimmen, volledig uitschakelen en weer wekken. Zie de [profielspecifieke bewijsnotities](/nl/reference/profiles/community/lenovo-thinksmart-view/).
-- [`community-sunworld-yc-sm55p-p76s01.yaml`](https://github.com/panel-assistant/android/blob/main/docs/profiles/unofficial/community-sunworld-yc-sm55p-p76s01.yaml): een concept voor de 5,5-inch Sunworld YC-SM55P van één bijdrager op het Portworld P76S01-bord, dat ook in de 8-inch YC-SM08P en de versies van Wiren Board, ALLNET en herry-24 zit. Het profiel legt de door firmware ondersteunde RK3576S-identiteit en behoudende Android-bedieningsroutes vast, maar laat optionele sensoren en camerahardware uitgeschakeld totdat fysieke tests zijn uitgevoerd. De generieke Rockchip-buildidentiteit is niet veilig voor automatische selectie. In Panel Assistant 1.1 herkent het meegeleverde profiel `sunworld-p76s01` het begin van de weergegeven buildnaam `P76S01-` op zowel de YC-SM55P als de YC-SM08P en verwijdert het NUL-bytes aan het einde van waarden uit `/sys/ex_ctl/human`. Zie de [profielspecifieke bewijsnotities](/nl/reference/profiles/community/sunworld-yc-sm55p/).
-- `community-aqara-magicpad-s1.yaml` en `community-aqara-magicpad-s1-pro.yaml` (in Panel Assistant 1.1, onder `docs/profiles/unofficial/`): afzonderlijke concepten voor de door de eigenaar ingerichte Aqara MagicPad S1 (`lumi.controller.a4acn1`, Allwinner R311, Android 8.1, alleen `armeabi-v7a`, omgekeerde `Si1151`-`TYPE_PROXIMITY`, UART `EFR32MG21` op `/dev/ttyS2`, geen relais) en MagicPad S1 Pro (`lumi.controller.acn002` / `AIP10A`, MediaTek MT8788, Android 9, `arm64-v8a` + `armeabi-v7a`, omgekeerde `STK3x1x`/`EPL2219`-`TYPE_PROXIMITY`, geen Zigbee-radio of relais). Fabrieksapparaten hebben geen ADB-schakelaar voor gebruikers. De eigenaar moet het apparaat buiten Panel Assistant om inrichten via FEL (S1) of MediaTek BROM/fastboot (S1 Pro).
+Dit zijn allemaal concepten. Bestanden zonder eigen link staan in [`docs/profiles/unofficial/`](https://github.com/panel-assistant/android/tree/main/docs/profiles/unofficial) en vereisen Panel Assistant 1.1 met paneel-app 1.1.
 
-Zie voor het profielformaat, de vertrouwensgrens en vereisten voor bijdragen de [gids voor runtimeprofielen](/nl/reference/profiles/), [formaatreferentie](/nl/reference/profiles/format/), [testcontrolelijst](/nl/reference/profiles/testing/) en [gids voor delen](/nl/reference/profiles/sharing/).
+Ontgrendelen, flashen en ROM-onderhoud vallen buiten het bestek van deze gids.
+
+<a id="amazon-echo-show-5--8-and-echo-spot"></a>
+
+### Amazon Echo Show 5 / 8 en Echo Spot
+
+Voor MT8163-apparaten waarop de eigenaar LineageOS 18.1 heeft geïnstalleerd. De standaardversie van Fire OS wordt niet ondersteund. Zoek je codenaam in de [modeltabel](/nl/hardware/panels/amazon/echo-show-5-gen2/#models) en lees daarna de [onderbouwing](/nl/reference/profiles/community/echo-show-5-gen2/).
+
+- [`community-cronos-lineageos18.yaml`](https://github.com/panel-assistant/android/blob/main/docs/profiles/unofficial/community-cronos-lineageos18.yaml): `cronos`.
+- `community-amazon-echo-show-lineageos18.yaml`: `checkers`, `cronos` en `crown`.
+- `community-amazon-echo-spot-lineageos18.yaml`: Echo Spot `rook`.
+
+Het gekoppelde `cronos`-concept vereist paneel-app 1.1. Gebruik op 1.0 de [1.0-versie van het `cronos`-concept](https://github.com/panel-assistant/android/blob/v1.0.11/docs/profiles/unofficial/community-cronos-lineageos18.yaml). Die schakelt het scherm uit met `brightness-zero`.
+
+De 1.0-versie controleert niet op LineageOS en verwacht dat apps roottoegang hebben. Alleen de exacte Android-modelnaam `AMZN Echo Show 5 (2nd Generation)` komt overeen.
+
+In Panel Assistant 1.1 geldt voor alle drie de concepten het volgende:
+
+- Ze vereisen `ro.product.system.device` en een LineageOS-buildidentiteit.
+- Ze werken volledig zonder root via Android `AccessibilityService`, zonder `su` op appniveau.
+- Ze schakelen het scherm standaard uit met `brightness-zero`.
+- Ze verwachten geen nabijheidssensor op `rook`. De `OPT3001` meet alleen omgevingslicht.
+- Ze staan alleen het uitlezen van de schakelaar van het privacyschuifje voor de camera van de Show 5/8 toe.
+
+Het gekoppelde `cronos`-concept stelt ook `dashboard_zoom: 85` in.
+
+<a id="aqara-magicpad-s1-and-s1-pro"></a>
+
+### Aqara MagicPad S1 en S1 Pro
+
+Voor apparaten die de eigenaar zelf heeft ingericht. Bij apparaten met de fabriekssoftware heeft de eigenaar geen toegang tot een ADB-instelling. Voor de inrichting is FEL (S1) of MediaTek BROM/fastboot (S1 Pro) nodig.
+
+|                  | MagicPad S1                          | MagicPad S1 Pro                                 |
+| ---------------- | ------------------------------------ | ----------------------------------------------- |
+| Bestand          | `community-aqara-magicpad-s1.yaml`   | `community-aqara-magicpad-s1-pro.yaml`          |
+| Model            | `lumi.controller.a4acn1`             | `lumi.controller.acn002` / `AIP10A`             |
+| Processor        | Allwinner R311                       | MediaTek MT8788                                 |
+| Android          | 8.1                                  | 9                                               |
+| ABI              | Alleen `armeabi-v7a`                 | `arm64-v8a` + `armeabi-v7a`                     |
+| Nabijheidssensor | Omgekeerde `Si1151` `TYPE_PROXIMITY` | Omgekeerde `STK3x1x`/`EPL2219` `TYPE_PROXIMITY` |
+| Radio            | UART `EFR32MG21` op `/dev/ttyS2`     | Geen Zigbee-radio                               |
+| Relais           | Geen                                 | Geen                                            |
+
+### JBL Link View
+
+- `community-jbl-link-view.yaml`: door de eigenaar ingerichte `opal`-apparaten met Android Things 8.1 (`OIMK.211005.001`).
+- Het profiel vereist dat `ro.oem.product.brand` de waarde `jbl` heeft, ongeacht het hoofdlettergebruik. Daardoor komt het nooit overeen met een Lenovo Smart Display 8/10.
+- Het schakelt het scherm uit met `brightness-zero`.
+- Laat `com.google.android.things.sparrow.oem` ingeschakeld. Zie de [onderbouwing](/nl/reference/profiles/community/jbl-link-view/).
+
+### Lenovo Smart Clock 2
+
+- `community-lenovo-smart-clock-2.yaml`: door de eigenaar ingerichte `CD-24502F`-apparaten (`Helios`) met de standaardversie van Android 10 Go.
+- Het profiel is bedoeld voor een 32-bits `armeabi-v7a`-launcher of kioskconfiguratie zonder root. Zie de [onderbouwing](/nl/reference/profiles/community/lenovo-smart-clock-2/).
+
+<a id="lenovo-smart-display-7-8-and-10"></a>
+
+### Lenovo Smart Display 7, 8 en 10
+
+- `community-lenovo-smart-display-8-10.yaml`: door de eigenaar ingerichte modellen 8 (`amber`) en 10 (`blueberry`) met Android Things `OIMK`.
+- `community-lenovo-smart-display-7.yaml`: uitsluitend voor door de eigenaar ingerichte modellen 7 (`ivy`) met `OIMC`. Het profiel komt niet overeen met het `ivy-aosp81`-systeem van de community.
+- Vergelijk je modelnummer en firmware met de [onderbouwing](/nl/reference/profiles/community/lenovo-smart-display/).
+- Beide profielen ondersteunen alleen 32-bits `armeabi-v7a` en schakelen het scherm uit met `brightness-zero`.
+- Laat `com.google.android.things.sparrow.oem` ingeschakeld.
+
+### Lenovo ThinkSmart View
+
+[`community-lenovo-thinksmart-view-lineageos.yaml`](https://github.com/panel-assistant/android/blob/main/docs/profiles/unofficial/community-lenovo-thinksmart-view-lineageos.yaml) is bedoeld voor apparaten waarop de eigenaar LineageOS 15.1 (Android 8.1) heeft geïnstalleerd. Het profiel komt overeen met `lenovo starview` / `starfire`.
+
+- Het schakelt het scherm uit met `KEYCODE_SLEEP`.
+- Het paneel ontwaakt niet bij aanraking, maar wel als je op een volumeknop drukt.
+- De bijdrager heeft bevestigd dat je het scherm vanuit Home Assistant kunt dimmen, uitschakelen en weer wekken. Zie de [installatiestappen](/nl/reference/profiles/community/lenovo-thinksmart-view/).
+
+Het gekoppelde concept (`0.4.1`) vereist paneel-app 1.1 en `ro.lineage.device=starfire`. Gebruik op 1.0 het [concept `0.3.0`](https://github.com/panel-assistant/android/blob/v1.0.11/docs/profiles/unofficial/community-lenovo-thinksmart-view-lineageos.yaml).
+
+### Portworld YC-SM10P
+
+[`community-yc-sm10p.yaml`](https://github.com/panel-assistant/android/blob/main/docs/profiles/unofficial/community-yc-sm10p.yaml) is bedoeld voor de versie van de [Portworld YC-SM10P](/nl/hardware/panels/portworld/yc-sm10p/) met RK3566 en Android 11. Apps moeten roottoegang hebben. Gebruik hetzelfde bestand voor 1.0 en 1.1.
+
+### Raspberry Pi 4
+
+[`community-rpi4-konstakang-lineageos.yaml`](https://github.com/panel-assistant/android/blob/main/docs/profiles/unofficial/community-rpi4-konstakang-lineageos.yaml) is bedoeld voor KonstaKANG LineageOS (Android 16) met een apart gekocht aanraakscherm. Het scherm reageert pas op aanraking om te ontwaken nadat je voor het aanraakscherm een Android-invoerconfiguratiebestand hebt toegevoegd. Gebruik hetzelfde bestand voor 1.0 en 1.1.
+
+### Sunworld YC-SM55P
+
+Probeer eerst het meegeleverde profiel `sunworld-p76s01`. Sinds paneel-app 1.0.10 herkent het de weergegeven buildnaam aan het voorvoegsel `P76S01-` op zowel de YC-SM55P als de YC-SM08P. In 1.1 leest het ook de bewegingssensor uit als die aanwezig is.
+
+[`community-sunworld-yc-sm55p-p76s01.yaml`](https://github.com/panel-assistant/android/blob/main/docs/profiles/unofficial/community-sunworld-yc-sm55p-p76s01.yaml) is gebaseerd op de 5,5-inch YC-SM55P van één bijdrager, met een RK3576S.
+
+- Dit apparaat gebruikt het Portworld P76S01-bord, dat ook in de 8-inch YC-SM08P en de versies van Wiren Board, ALLNET en herry-24 zit.
+- Optionele sensoren en de camera blijven uitgeschakeld totdat ze op een echt paneel zijn getest. Zie de [onderbouwing](/nl/reference/profiles/community/sunworld-yc-sm55p/).
+- Het gekoppelde concept vereist paneel-app 1.1. Gebruik op 1.0 [revisie `0.1.0`](https://github.com/panel-assistant/android/blob/v1.0.11/docs/profiles/unofficial/community-sunworld-yc-sm55p-p76s01.yaml).

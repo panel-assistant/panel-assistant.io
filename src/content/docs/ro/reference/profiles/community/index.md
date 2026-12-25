@@ -1,68 +1,171 @@
 ---
 title: Profiluri de panou ale comunității
-description: Profiluri oferite de comunitate pentru panouri ale căror profiluri nu sunt incluse în aplicație, cum imporți un profil în siguranță și cum activezi o cameră pe care profilul nu o declară.
+description: Importă un profil al comunității, mai ales pentru panourile fără profil inclus, sau activează o cameră pe care profilul nu o declară.
 sidebar:
   label: Prezentare generală
   order: 0
-sourceCommit: faf4749b709b6d8fed83947ab1c421315c48c77d
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-Acesta este un catalog de profiluri furnizate de comunitate și neincluse în ha-paneld. Faptul că un profil apare aici nu înseamnă că ha-paneld funcționează pe hardware-ul comercial indicat, în starea în care este vândut. Profilul poate descrie o anumită rescriere de sistem, o modificare de firmware sau o singură instalare raportată, fără a se aplica software-ului original al producătorului.
+Caută panoul în [catalog](#catalogue), descarcă fișierul YAML, apoi urmează pașii pentru versiunea ta. Dacă panoul nu apare în catalog, poți [scrie un profil](/ro/reference/profiles/).
 
-Profilurile comunității nu intră în potrivirea automată a profilurilor incluse în aplicație. Descarcă separat fișierul YAML și verifică sursa, firmware-ul testat și limitările. Urmează pașii pentru versiunea ta.
-
-Înainte de a salva, verifică dacă rezultatul verificării sau previzualizării arată că fiecare condiție dintr-un grup complet de potrivire corespunde datelor imuabile ale panoului. Un nume identic nu este suficient. Activarea nativă verifică strict identitatea și refuză preluările exclusive nesigure ale ecranului tactil, dar nu testează în prealabil toate căile de acces privilegiat. După repornirea controlată, driverele fiecărei funcții verifică interfețele și privilegiile la inițializare sau la utilizare. Funcțiile indisponibile rămân indisponibile, iar verificarea stării la pornire stabilește dacă revizia propusă rămâne activă sau dacă panoul revine la revizia anterioară. O verificare, un import sau o activare reușită nu dovedește că toate funcțiile declarate funcționează.
+Aplicația panoului nu selectează niciodată automat aceste profiluri. Un profil poate descrie un panou modificat sau o singură instalare raportată. Prezența în catalog nu înseamnă că aplicația panoului, ha-paneld, funcționează pe panou în starea în care este vândut.
 
 <a id="trying-a-community-profile-safely"></a>
 
 ## Încercarea în siguranță a unui profil al comunității
 
-**Versiunea publicată 1.0 a aplicației panoului**
+Încearcă profilul numai când cineva poate vedea și atinge panoul. Urmează [lista de verificări pentru testarea profilurilor](/ro/reference/profiles/testing/).
 
-1. Deschide pagina dispozitivului în Home Assistant, selectează **Vizitează**, apoi deschide <span lang="en">**Profile**</span> (Profil). Exportă revizia activă și fă o copie de rezervă completă și actuală a panoului. Dacă te conectezi direct, folosește portul HTTP raportat de panou (`http://<panel-ip>:8888/profiles` pentru portul implicit).
-2. Descarcă și verifică fișierul YAML. Confirmă că firmware-ul exact și modificările pe care le presupune descriu panoul din fața ta.
-3. Folosește <span lang="en">**Import**</span> (Importă) și <span lang="en">**Validate YAML**</span> (Validează YAML) pe pagina <span lang="en">**Profile**</span>. Oprește-te dacă identitatea se potrivește doar parțial, lipsește un driver compilat necesar sau este raportată o configurare nesigură a intrărilor. Validarea nu dovedește că vei avea acces la hardware în timpul funcționării.
-4. Folosește <span lang="en">**Save revision**</span> (Salvează revizia) pentru a stoca o revizie locală inactivă. Salvarea nu schimbă profilul în execuție.
-5. Testează și folosește <span lang="en">**Activate**</span> (Activează) numai când cineva poate vedea și atinge panoul, urmând [lista de verificări pentru testarea profilurilor](/ro/reference/profiles/testing/). Activarea este legată de ID-ul, revizia și amprenta hash exacte ale profilului.
-6. După repornire, verifică rezultatele probelor în timpul funcționării și confirmă revizia activă, comenzile așteptate și entitățile Home Assistant. O cale indisponibilă trebuie să rămână raportată ca indisponibilă. Testează <span lang="en">**Rollback**</span> (Revino la revizia anterioară) înainte de a te baza pe profil fără supraveghere. Dacă verificarea stării la pornire eșuează, panoul poate reveni automat la ultima revizie cunoscută ca funcțională.
+Citește fișierul YAML înainte de a-l importa. Firmware-ul, modificările și fiecare regulă dintr-un [grup de potrivire](/ro/reference/profiles/format/#match) complet trebuie să corespundă panoului tău.
 
-În fluxul separat din 1.0, <span lang="en">**Use automatic**</span> (Folosește selecția automată) readuce panoul la potrivirea cu un profil inclus sau la Generic.
+Pentru a vedea valorile panoului, deschide `http://<panel-ip>:8888/diag`. La sfârșitul câmpului `Device` apare modelul, urmat de dispozitiv între paranteze. `Firmware` indică valoarea `build_display`, iar `ha-paneld` indică versiunea aplicației. Pentru o valoare numită `ro.…` în catalog, rulează `adb shell getprop` urmat de numele respectiv.
 
-**Versiunile de dezvoltare Panel Assistant 1.1 cu o aplicație de panou compatibilă**
+<a id="released-panel-app-10"></a>
 
-1. Fă o copie de rezervă completă și actuală a panoului și păstrează conținutul YAML exact al reviziei active și al celei propuse. În Home Assistant, deschide **Toate panourile** → **Profiluri**. Alege panoul țintă la **Verifică pe**, lipește conținutul YAML verificat în editor și selectează **Verifică**. Înainte de salvare, aplică aceleași verificări privind identitatea, compatibilitatea și intrările.
-2. Selectează **Salvează profilul** pentru a stoca un profil independent în bibliotecă. Dacă editezi în schimb un profil partajat, salvarea poate actualiza panourile cărora le este atribuit.
-3. Cu cineva prezent lângă panou, folosește butonul **Încearcă pe** urmat de numele panoului de test. Confirmă revizia care rulează, funcțiile și entitățile după revenirea aplicației.
-4. Alege panoul la **Instrumente pentru panou**, apoi deschide **Recuperare**. O atribuire centrală sau politica de selectare a profilului implicit poate avea prioritate ori poate împiedica recuperarea. Cât timp cineva se află încă lângă panou, verifică dacă există o cale de recuperare și testeaz-o înainte de a te baza pe profil fără supraveghere.
+### Versiunea publicată 1.0 a aplicației panoului
+
+1. În Home Assistant, deschide pagina dispozitivului corespunzător panoului, selectează **Vizitează**, apoi deschide **Profil**. Sau deschide `http://<panel-ip>:8888/profiles` (portul implicit).
+2. Exportă revizia activă și [fă o copie de rezervă completă a panoului](/ro/manage/updates-and-recovery/#make-a-backup).
+3. Selectează **Importă**, apoi **Validează YAML**. Oprește-te dacă identitatea nu corespunde în totalitate, lipsește un driver necesar sau este raportată o mapare nesigură a intrărilor.
+4. Selectează **Salvează revizia**.
+5. Selectează **Activează**. Aplicația panoului repornește.
+6. Verifică revizia activă, apoi testează comenzile și entitățile Home Assistant. O activare reușită nu dovedește că toate funcționează.
+7. Testează opțiunea **Revino la revizia anterioară** înainte de a lăsa panoul nesupravegheat. Dacă aplicația nu pornește corect, poate reveni automat la ultimul profil funcțional.
+
+Opțiunea **Folosește selecția automată** readuce panoul la profilul inclus în aplicație sau la Generic dacă niciun profil nu se potrivește.
+
+<a id="panel-assistant-11-with-the-11-panel-app"></a>
+
+### Panel Assistant 1.1 cu versiunea 1.1 a aplicației panoului
+
+1. [Fă o copie de rezervă completă a panoului](/ro/manage/updates-and-recovery/#make-a-backup).
+
+   În Home Assistant, deschide **Toate panourile** → **Profiluri**, apoi profilul activ. Copiază tot textul profilului și păstrează-l împreună cu noul fișier YAML.
+
+2. Selectează **Profil nou** și înlocuiește textul din editor cu conținutul noului fișier YAML.
+3. Alege panoul la **Verifică pe** și selectează **Verifică**. Oprește-te dacă lipsește un driver necesar sau este raportată o mapare nesigură a intrărilor.
+
+   Opțiunea **Verifică** nu te avertizează dacă profilul este destinat altui hardware, așa că trebuie să compari chiar tu regulile de potrivire cu datele panoului.
+
+4. Selectează **Salvează profilul**. Dacă editezi în schimb un profil partajat, poți actualiza toate panourile cărora le este atribuit.
+5. Folosește butonul **Încearcă pe** care afișează numele panoului tău. Aplicația panoului repornește.
+6. Verifică revizia care rulează, apoi testează comenzile și entitățile Home Assistant. O activare reușită nu dovedește că toate funcționează.
+7. Testează revenirea înainte de a lăsa panoul nesupravegheat. La **Panourile tale**, alege **Automat** sau profilul anterior al panoului.
+
+În ambele versiuni, dacă ecranul se stinge sau nu mai răspunde, urmează [acești pași de recuperare](/ro/reference/profiles/testing/#the-panel-is-dark-or-unresponsive).
 
 <a id="enabling-the-camera-on-a-panel-whose-profile-does-not-declare-one"></a>
 
 ## Activarea camerei pe un panou al cărui profil nu o declară
 
-Opțiunea pentru cameră este oferită pe orice panou cu o cameră declarată în profil prin `hardware.camera` sau detectată de Android dacă profilul nu declară nimic. De obicei, o placă cu o cameră funcțională nu necesită nicio intrare în profil. Grupul <span lang="en">**Camera**</span> apare în <span lang="en">**Configure**</span> (în versiunea de dezvoltare 1.1, **Configurare → Cameră**), fără modificări YAML.
+La majoritatea panourilor cu o cameră funcțională, nu trebuie să modifici profilul. Dacă opțiunea pentru cameră nu apare, deschide pagina dispozitivului corespunzător panoului în Home Assistant, selectează **Vizitează**, apoi **Configurare**. Cardul Cameră indică unul dintre motivele următoare:
 
-În trei situații, opțiunea poate totuși lipsi. Cardul Cameră din Configurare rămâne vizibil și indică situația aplicabilă:
+- **Profilul o exclude.** `hardware.camera: false` indică un dispozitiv care nu poate fi folosit pentru a filma încăperea, de exemplu o intrare de captură HDMI. Pentru a face opțiunea disponibilă, șterge linia sau setează valoarea la `true`.
+- **Android nu a găsit nicio cameră.** Dacă panoul are una, setează `hardware.camera: true` în profilul său.
+- **Android nu a răspuns încă.** Așteaptă câteva secunde și reîncarcă pagina **Configurare**.
 
-- **Profilul o exclude.** `hardware.camera: false` este o a treia stare deliberată, distinctă de omiterea cheii. Indică faptul că dispozitivul detectat nu este o cameră utilizabilă pentru supravegherea încăperii, de exemplu dacă este o intrare de captură HDMI. Șterge linia sau seteaz-o la `true` pentru a oferi opțiunea.
-- **Android nu a enumerat nicio cameră.** Dacă panoul are una, declară `hardware.camera: true` în profil. Declarația are prioritate față de o listă de dispozitive goală. Astfel poți remedia și cazul în care serviciul camerei există, dar enumerarea nu este fiabilă.
-- **Enumerarea nu a răspuns încă.** Aceasta nu spune nimic despre hardware. Așteaptă câteva secunde și reîncarcă pagina Configurare. Nu este nevoie de modificări.
+Pentru a modifica profilul, creează o copie, editeaz-o și folosește-o pe panou. Urmează [pașii pentru 1.1](/ro/reference/profiles/#panel-assistant-11) sau [pașii pentru 1.0](/ro/reference/profiles/#panel-app-10). [Documentația formatului](/ro/reference/profiles/format/#platform-and-hardware) descrie `hardware.camera`.
 
-Declararea unei camere pe care placa nu o expune nu afectează panoul. O probă ușoară citește lista identificatorilor Android pentru a raporta disponibilitatea funcției. O cameră declarată este oferită în continuare, dar o placă fără cameră refuză deschiderea cu eroarea clasificată `no_camera_id`, a cărei acțiune indică un profil greșit. Panoul rămâne stabil.
+Dacă declari o cameră pe care panoul nu o are, deschiderea ei eșuează cu eroarea `no_camera_id`. Când ecranul este stins, camera funcționează numai dacă panoul are un indicator LED funcțional.
 
-Camera poate fi folosită numai dacă panoul poate semnaliza vizibil persoanelor din încăpere că aceasta este deschisă. Când ecranul este stins, semnalizarea trebuie să poată funcționa fără afișaj. Pentru captură cu ecranul stins, oferă o cale funcțională de semnalizare prin LED. Când ecranul este aprins, indicatorul de pe ecran poate îndeplini cerința fără LED. Setează `hardware.camera_lens_offset_px` astfel încât indicatorul să apară sub obiectiv.
-
-Declararea camerei în profil nu schimbă celelalte reguli de utilizare. Aceasta rămâne oprită până la activare, comutatorul nu este recomandat niciodată ca implicit, iar activarea din entitatea cameră Home Assistant cere aprobarea pe ecranul panoului. Setarea Cameră din Configurare este o cale separată pentru proprietar.
+Camera rămâne oprită până când o activezi. Dacă o activezi prin entitatea sa din Home Assistant, ți se cere aprobarea pe ecranul panoului.
 
 <a id="catalogue"></a>
 
 ## Catalog
 
-- [`community-cronos-lineageos18.yaml`](https://github.com/panel-assistant/android/blob/main/docs/profiles/unofficial/community-cronos-lineageos18.yaml) (alături de `community-amazon-echo-show-lineageos18.yaml` pentru `checkers`, `cronos` și `crown` și `community-amazon-echo-spot-lineageos18.yaml` pentru Echo Spot `rook` cu senzor doar de lumină ambientală, ambele în Panel Assistant 1.1): profiluri provizorii pentru LineageOS 18.1 instalat de proprietar pe unități MT8163 Echo Show 5/8 și Echo Spot. Fire OS din fabrică nu este acceptat. Profilul `cronos` pentru 1.0 din link folosește `brightness-zero` și precedă verificările LineageOS și funcționarea fără root. În Panel Assistant 1.1, toate cele trei profiluri cer `ro.product.system.device` și un identificator de compilare LineageOS, astfel încât Fire OS din fabrică să nu se potrivească. Rulează fără root, prin `AccessibilityService` din Android, fără `su` la nivelul aplicației. Sting implicit ecranul prin `brightness-zero` până la verificarea pe hardware a trezirii după `accessibility-lock` prin atingere sau buton de volum. Setează `dashboard_zoom: 85` pentru `cronos`, nu caută proximitatea pe `rook` (TI `OPT3001` măsoară doar lumina ambientală) și păstrează comutatorul obturatorului camerei pe Show 5/8 numai pentru citire. Deblocarea, scrierea firmware-ului și întreținerea ROM-ului sunt în afara domeniului proiectului. Vezi [datele care stau la baza profilului](/ro/reference/profiles/community/echo-show-5-gen2/).
-- `community-jbl-link-view.yaml` (în Panel Assistant 1.1): profil provizoriu pentru JBL Link View (`opal`) pregătit de proprietar, cu Android Things 8.1 (`OIMK.211005.001`). Distinge `iot_msm8x53_som` prin `ro.oem.product.brand=JBL`, ca să nu se suprapună cu Lenovo Smart Display 8/10. Stinge ecranul prin `brightness-zero` și consemnează păstrarea pachetului `com.google.android.things.sparrow.oem` și setările de amplificare din `mixer_paths.xml`. Deblocarea, EDL și scrierea firmware-ului sunt în afara domeniului proiectului. Vezi [datele care stau la baza profilului](/ro/reference/profiles/community/jbl-link-view/).
-- `community-lenovo-smart-clock-2.yaml` (în Panel Assistant 1.1): profil provizoriu pentru Lenovo Smart Clock 2 (`CD-24502F`, `Helios`) pregătit de proprietar, cu Android 10 Go din fabrică. Vizează o configurație fără root, cu lansator și mod chioșc, pe 32 de biți (`armeabi-v7a`), cu precizări despre memoria limitată, pachetele producătorului și WebView pe API 29. Deblocarea, BROM/EDL și scrierea firmware-ului sunt în afara domeniului proiectului. Vezi [datele care stau la baza profilului](/ro/reference/profiles/community/lenovo-smart-clock-2/).
-- `community-lenovo-smart-display-8-10.yaml` și `community-lenovo-smart-display-7.yaml` (în [`docs/profiles/unofficial/`](https://github.com/panel-assistant/android/tree/main/docs/profiles/unofficial) din Panel Assistant 1.1): profiluri provizorii pentru Lenovo Smart Display 8/10 (`amber`/`blueberry`, Android Things `OIMK`) și 7 (`ivy`, `OIMC` / `ivy-aosp81`) pregătite de proprietar. Folosesc exclusiv `armeabi-v7a` pe 32 de biți și `brightness-zero` pentru stingerea ecranului. Păstrează explicit `com.google.android.things.sparrow.oem`. Panel Assistant nu oferă instrumente de deblocare sau scriere a firmware-ului. Vezi [datele care stau la baza profilului](/ro/reference/profiles/community/lenovo-smart-display/).
-- [`community-lenovo-thinksmart-view-lineageos.yaml`](https://github.com/panel-assistant/android/blob/main/docs/profiles/unofficial/community-lenovo-thinksmart-view-lineageos.yaml): profil provizoriu pentru LineageOS 15.1 (Android 8.1) instalat de proprietar pe Lenovo ThinkSmart View. Profilul `0.3.0` indicat prin link verifică `lenovo starview` / `starfire` și selectează repausul Android `KEYCODE_SLEEP` deoarece ecranul rămâne vizibil iluminat la luminozitate zero; revizia de profil `0.4.0` (pentru aplicația panoului 1.1.0+) adaugă condiția `ro.lineage.device=starfire`, astfel că firmware-ul Lenovo din fabrică nu se potrivește niciodată. Consemnează că atingerea nu trezește panoul, dar un buton de volum îl trezește, și confirmarea contributorului că Home Assistant poate reduce luminozitatea, stinge complet ecranul și trezi din nou panoul. Consultați [dovezile pentru acest profil](/ro/reference/profiles/community/lenovo-thinksmart-view/).
-- [`community-sunworld-yc-sm55p-p76s01.yaml`](https://github.com/panel-assistant/android/blob/main/docs/profiles/unofficial/community-sunworld-yc-sm55p-p76s01.yaml): profil provizoriu pentru panoul Sunworld YC-SM55P de 5,5 inchi al unui contributor, cu placa Portworld P76S01. Aceeași placă este folosită și în YC-SM08P de 8 inchi și în variantele Wiren Board, ALLNET și herry-24. Profilul consemnează identitatea RK3576S confirmată de firmware și metode conservatoare de control Android. Senzorii și camera opționali rămân dezactivați până la testarea fizică. Identitatea generică Rockchip a compilării nu permite selecția automată în siguranță. În Panel Assistant 1.1, profilul inclus `sunworld-p76s01` se potrivește cu prefixul `P76S01-` din identificatorul afișat al buildului pe YC-SM55P și YC-SM08P și elimină octeții NUL de la sfârșitul valorii `/sys/ex_ctl/human`. Vezi [datele care stau la baza profilului](/ro/reference/profiles/community/sunworld-yc-sm55p/).
-- `community-aqara-magicpad-s1.yaml` și `community-aqara-magicpad-s1-pro.yaml` (în `docs/profiles/unofficial/` din Panel Assistant 1.1): profiluri provizorii din categoria comunitară separată, pentru Aqara MagicPad S1 (`lumi.controller.a4acn1`, Allwinner R311, Android 8.1, doar `armeabi-v7a`, `Si1151` `TYPE_PROXIMITY` cu polaritate inversată, `EFR32MG21` prin UART `/dev/ttyS2`, fără relee) și MagicPad S1 Pro (`lumi.controller.acn002` / `AIP10A`, MediaTek MT8788, Android 9, `arm64-v8a` + `armeabi-v7a`, `STK3x1x`/`EPL2219` `TYPE_PROXIMITY` cu polaritate inversată, fără radio Zigbee sau relee). Unitățile din fabrică nu oferă un comutator ADB accesibil utilizatorului. Pregătirea prin FEL (S1) sau MediaTek BROM/fastboot (S1 Pro) revine proprietarului și nu intră în domeniul Panel Assistant.
+Toate aceste profiluri sunt provizorii. Fișierele fără link propriu se găsesc în [`docs/profiles/unofficial/`](https://github.com/panel-assistant/android/tree/main/docs/profiles/unofficial) și necesită Panel Assistant 1.1 cu versiunea 1.1 a aplicației panoului.
 
-Pentru formatul profilului, limitele de încredere și cerințele pentru contribuții, vezi [ghidul profilurilor de panou](/ro/reference/profiles/), [referința formatului](/ro/reference/profiles/format/), [lista de verificări pentru testare](/ro/reference/profiles/testing/) și [ghidul de distribuire](/ro/reference/profiles/sharing/).
+Această pagină nu acoperă deblocarea, scrierea firmware-ului și întreținerea ROM-ului.
+
+<a id="amazon-echo-show-5--8-and-echo-spot"></a>
+
+### Amazon Echo Show 5 / 8 și Echo Spot
+
+Pentru unități MT8163 cu LineageOS 18.1 instalat de proprietar. Fire OS din fabrică nu este acceptat. Caută numele de cod în [tabelul modelelor](/ro/hardware/panels/amazon/echo-show-5-gen2/#models), apoi citește [datele care stau la baza profilului](/ro/reference/profiles/community/echo-show-5-gen2/).
+
+- [`community-cronos-lineageos18.yaml`](https://github.com/panel-assistant/android/blob/main/docs/profiles/unofficial/community-cronos-lineageos18.yaml): `cronos`.
+- `community-amazon-echo-show-lineageos18.yaml`: `checkers`, `cronos` și `crown`.
+- `community-amazon-echo-spot-lineageos18.yaml`: Echo Spot `rook`.
+
+Profilul provizoriu `cronos` din link necesită versiunea 1.1 a aplicației panoului. Pe 1.0, folosește [versiunea pentru 1.0 a profilului provizoriu `cronos`](https://github.com/panel-assistant/android/blob/v1.0.11/docs/profiles/unofficial/community-cronos-lineageos18.yaml), care stinge ecranul prin `brightness-zero`.
+
+Versiunea pentru 1.0 nu verifică prezența LineageOS și presupune că aplicațiile au acces root. Se potrivește numai dacă numele modelului Android este exact `AMZN Echo Show 5 (2nd Generation)`.
+
+În Panel Assistant 1.1, toate cele trei profiluri provizorii:
+
+- necesită `ro.product.system.device` și un identificator de compilare LineageOS;
+- rulează fără root, prin `AccessibilityService` din Android, fără `su` la nivelul aplicației;
+- sting implicit ecranul prin `brightness-zero`;
+- presupun că `rook` nu are senzor de proximitate, iar senzorul său `OPT3001` măsoară doar lumina ambientală;
+- păstrează comutatorul obturatorului de confidențialitate al camerei de pe Show 5/8 numai pentru citire.
+
+Profilul provizoriu `cronos` din link setează și `dashboard_zoom: 85`.
+
+<a id="aqara-magicpad-s1-and-s1-pro"></a>
+
+### Aqara MagicPad S1 și S1 Pro
+
+Pentru unități pregătite de proprietar. Unitățile din fabrică nu oferă nicio setare ADB accesibilă proprietarului. Pregătirea necesită FEL (S1) sau MediaTek BROM/fastboot (S1 Pro).
+
+|                       | MagicPad S1                                   | MagicPad S1 Pro                                          |
+| --------------------- | --------------------------------------------- | -------------------------------------------------------- |
+| Fișier                | `community-aqara-magicpad-s1.yaml`            | `community-aqara-magicpad-s1-pro.yaml`                   |
+| Model                 | `lumi.controller.a4acn1`                      | `lumi.controller.acn002` / `AIP10A`                      |
+| Procesor              | Allwinner R311                                | MediaTek MT8788                                          |
+| Android               | 8.1                                           | 9                                                        |
+| ABI                   | Doar `armeabi-v7a`                            | `arm64-v8a` + `armeabi-v7a`                              |
+| Senzor de proximitate | `Si1151` `TYPE_PROXIMITY` cu logică inversată | `STK3x1x`/`EPL2219` `TYPE_PROXIMITY` cu logică inversată |
+| Radio                 | `EFR32MG21` prin UART pe `/dev/ttyS2`         | Fără radio Zigbee                                        |
+| Relee                 | Fără relee                                    | Fără relee                                               |
+
+### JBL Link View
+
+- `community-jbl-link-view.yaml`: unități `opal` pregătite de proprietar, cu Android Things 8.1 (`OIMK.211005.001`).
+- Necesită ca `ro.oem.product.brand` să aibă valoarea `jbl`, indiferent de majuscule sau minuscule, așa că nu se potrivește niciodată cu Lenovo Smart Display 8/10.
+- Stinge ecranul prin `brightness-zero`.
+- Păstrează `com.google.android.things.sparrow.oem` activat. Vezi [datele care stau la baza profilului](/ro/reference/profiles/community/jbl-link-view/).
+
+### Lenovo Smart Clock 2
+
+- `community-lenovo-smart-clock-2.yaml`: unități `CD-24502F` (`Helios`) pregătite de proprietar, cu Android 10 Go din fabrică.
+- Este destinat unei configurații fără root, cu lansator sau mod chioșc, pe 32 de biți (`armeabi-v7a`). Vezi [datele care stau la baza profilului](/ro/reference/profiles/community/lenovo-smart-clock-2/).
+
+<a id="lenovo-smart-display-7-8-and-10"></a>
+
+### Lenovo Smart Display 7, 8 și 10
+
+- `community-lenovo-smart-display-8-10.yaml`: unități 8 (`amber`) și 10 (`blueberry`) pregătite de proprietar, cu Android Things `OIMK`.
+- `community-lenovo-smart-display-7.yaml`: numai unități 7 (`ivy`) pregătite de proprietar, cu `OIMC`. Nu se potrivește cu sistemul `ivy-aosp81` al comunității.
+- Compară numărul modelului și firmware-ul panoului cu [datele care stau la baza profilurilor](/ro/reference/profiles/community/lenovo-smart-display/).
+- Ambele profiluri folosesc exclusiv `armeabi-v7a` pe 32 de biți și sting ecranul prin `brightness-zero`.
+- Păstrează `com.google.android.things.sparrow.oem` activat.
+
+### Lenovo ThinkSmart View
+
+[`community-lenovo-thinksmart-view-lineageos.yaml`](https://github.com/panel-assistant/android/blob/main/docs/profiles/unofficial/community-lenovo-thinksmart-view-lineageos.yaml) este pentru unități cu LineageOS 15.1 (Android 8.1) instalat de proprietar. Se potrivește cu `lenovo starview` / `starfire`.
+
+- Stinge ecranul prin `KEYCODE_SLEEP`.
+- Atingerea nu trezește panoul, dar apăsarea unui buton de volum îl trezește.
+- Contributorul a confirmat că poți reduce luminozitatea, stinge ecranul și trezi panoul din Home Assistant. Vezi [pașii de configurare](/ro/reference/profiles/community/lenovo-thinksmart-view/).
+
+Profilul provizoriu din link (`0.4.1`) necesită versiunea 1.1 a aplicației panoului și impune condiția `ro.lineage.device=starfire`. Pe 1.0, folosește [profilul provizoriu `0.3.0`](https://github.com/panel-assistant/android/blob/v1.0.11/docs/profiles/unofficial/community-lenovo-thinksmart-view-lineageos.yaml).
+
+### Portworld YC-SM10P
+
+[`community-yc-sm10p.yaml`](https://github.com/panel-assistant/android/blob/main/docs/profiles/unofficial/community-yc-sm10p.yaml) este pentru versiunea [Portworld YC-SM10P](/ro/hardware/panels/portworld/yc-sm10p/) cu RK3566 și Android 11. Necesită acces root pentru aplicații. Folosește același fișier pe 1.0 și 1.1.
+
+### Raspberry Pi 4
+
+[`community-rpi4-konstakang-lineageos.yaml`](https://github.com/panel-assistant/android/blob/main/docs/profiles/unofficial/community-rpi4-konstakang-lineageos.yaml) este pentru KonstaKANG LineageOS (Android 16) cu un ecran tactil cumpărat separat. Atingerea trezește ecranul numai după ce adaugi un fișier de configurare a intrărilor Android pentru acest ecran. Folosește același fișier pe 1.0 și 1.1.
+
+### Sunworld YC-SM55P
+
+Încearcă mai întâi profilul inclus `sunworld-p76s01`. Începând cu versiunea 1.0.10 a aplicației panoului, profilul se potrivește cu prefixul `P76S01-` din identificatorul afișat al compilării atât pe YC-SM55P, cât și pe YC-SM08P. În 1.1, citește și senzorul de mișcare, dacă există.
+
+[`community-sunworld-yc-sm55p-p76s01.yaml`](https://github.com/panel-assistant/android/blob/main/docs/profiles/unofficial/community-sunworld-yc-sm55p-p76s01.yaml) se bazează pe panoul YC-SM55P de 5,5 inchi al unui contributor, cu RK3576S.
+
+- Folosește placa Portworld P76S01, prezentă și în YC-SM08P de 8 inchi și în variantele sale comercializate sub mărcile Wiren Board, ALLNET și herry-24.
+- Senzorii opționali și camera rămân dezactivați până la testarea pe un panou real. Vezi [datele care stau la baza profilului](/ro/reference/profiles/community/sunworld-yc-sm55p/).
+- Profilul provizoriu din link necesită versiunea 1.1 a aplicației panoului. Pe 1.0, folosește [revizia `0.1.0`](https://github.com/panel-assistant/android/blob/v1.0.11/docs/profiles/unofficial/community-sunworld-yc-sm55p-p76s01.yaml).

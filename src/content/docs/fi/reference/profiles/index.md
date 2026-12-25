@@ -1,157 +1,124 @@
 ---
 title: Ajonaikaiset paneeliprofiilit
-description: Miten profiili kuvaa Android-seinäpaneelin mallia ja miten profiili kirjoitetaan, testataan ja otetaan käyttöön.
+description: Kirjoita profiili Android-seinäpaneelimallille, testaa se ja ota se käyttöön.
 sidebar:
   label: Yleiskatsaus
   order: 0
-sourceCommit: faf4749b709b6d8fed83947ab1c421315c48c77d
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-Paneeliprofiili kuvaa Android-seinäpaneelimallin erityispiirteet: miten ha-paneld tunnistaa mallin, mitä sovellukseen käännettyjä laiteajureita se voi käyttää, mitä näytöstä ja antureista tiedetään ja miten eri laiteohjelmistoversiot poikkeavat toisistaan. Profiilit ovat ihmisen luettavia YAML-tiedostoja. Käynnissä olevassa ha-paneld-asennuksessa niitä voi tarkastaa, viedä, muokata, tuoda ja ottaa käyttöön tarvitsematta kääntää Android-sovellusta uudelleen.
+Profiili on YAML-tekstitiedosto. Se kertoo ha-paneld-paneelisovellukselle, miten paneelimalli tunnistetaan ja mitä sovelluksen sisäisiä ajureita saa käyttää.
 
-Tämä sivu opastaa profiilin kirjoittamisessa. Dokumentin rakenne on kuvattu [muoto- ja yhteensopivuusviitteessä](/fi/reference/profiles/format/). Katso [testaus ja vianmääritys](/fi/reference/profiles/testing/) ennen laiteohjainten käyttöönottoa ja [jakamis- ja osallistumisohje](/fi/reference/profiles/sharing/) ennen profiilin julkaisemista. Erillisessä [yhteisöprofiilien luettelossa](/fi/reference/profiles/community/) olevat tiedostot tuodaan käsin. Sovelluksen mukana toimitettava tuki ei kata niitä.
+- **Panel Assistant 1.1 ja paneelisovellus 1.1:** [käytä Home Assistantin Profiilit-editoria](#panel-assistant-11).
+- **Paneelisovellus 1.0:** [käytä paneelin Profiili-sivua](#panel-app-10).
 
-Sovelluksen mukana toimitettavat profiilit ovat ha-paneldin repositoriossa hakemistossa [`app/src/main/assets/device-profiles`](https://github.com/panel-assistant/android/tree/main/app/src/main/assets/device-profiles).
+Tarkista paneelisovelluksen versio avaamalla `http://<panel-ip>:8888/diag` ja lukemalla `ha-paneld`-rivi.
 
-![Paneelin version 1.0 Profile-sivulla näkyvät mukana toimitetun version YAML editorissa, tarkistusmerkinnät pakettien käytöstäpoistosuosituksille, root-reiteille ja WebView-asennuspakettien metatiedoille sekä niiden alla havaitut laitetiedot](/screenshots/ui-profile-dark.png)
+Lue ensin [testauksen tarkistuslista](/fi/reference/profiles/testing/). Jokaisen laitteisto- tai pakettitestin aikana jonkun on oltava paneelin luona.
 
-<a id="what-a-profile-can-do"></a>
+## Panel Assistant 1.1
 
-## Mitä profiililla voi tehdä
+1. Avaa Home Assistantissa **Kaikki paneelit** → **Profiilit**.
+2. Aloita profiilin luominen. Älä liitä tekstiä sivun avautuessa näkyvän profiilin päälle, sillä se voi olla käytössä.
+   - **Uusi profiili:** valitse **Uusi profiili** ja korvaa pohjateksti omalla YAML-sisällölläsi tai [esimerkillä](#examples).
+   - **Olemassa olevan profiilin muuttaminen:** avaa profiili, valitse **Muokkaa kopiota** ja tee muutokset kopioon. Etsi muutettava asetus [profiilimuodon kuvauksesta](/fi/reference/profiles/format/#fields).
+3. Valitse paneeli kohdassa **Tarkistuspaneeli** ja valitse sitten **Tarkista**. Käy läpi validoinnin ja vertailun tulokset. Mikään ei vielä muutu.
+4. Jaetun profiilin muutoksen tallentaminen voi päivittää kaikki paneelit, joille profiili on määritetty. Tämä koskee myös yhteydettömiä paneeleja, kun ne muodostavat yhteyden uudelleen.
 
-Profiili voi valita ha-paneldin tarjoamista ajureista ja muunnoksista sekä antaa niille määrätyn tyyppisiä parametreja. Se voi kuvata laitetietoja, tunnistussääntöjä, laiteohjelmistovariantteja, näyttösuosituksia, mahdollisia ominaisuuksia ja Android-käyttöoikeuksien tasoa, josta voi olla hyötyä paneelissa.
+   Tallenna profiili Home Assistantiin valitsemalla **Tallenna profiili**. Uusi tai kopioitu profiili on määritettävä paneelille ennen kuin paneeli käyttää sitä.
 
-Profiililla ei voi lisätä suoritettavaa koodia, komentotulkin komentoja, apupalvelun komentoja, ytimen ioctl-kutsuja, natiivikirjastoja eikä uutta laiteprotokollaa. Jos paneeli tarvitsee toiminnon, jota profiilieditori tai muotoviite ei tunne, toiminto pitää ensin toteuttaa ja katselmoida ha-paneldissa. Näin vaihdettava YAML-tiedosto pysyy tarkastettavana eikä siitä voi tehdä mielivaltaista root-komentosarjaa.
+5. Kun joku on paneelin luona, testaa uutta tai kopioitua profiilia painikkeella **Kokeile paneelissa**, jossa näkyy paneelin nimi.
+6. Kun sovellus palaa käyttöön, tarkista käytössä oleva versio ja ominaisuudet.
 
-Profiili ei myöskään myönnä oikeuksia. Korotettuja oikeuksia edellyttävä ajuri pysyy poissa käytöstä, ellei sen edellyttämä reitti toimi käytännössä. Katso [Käyttöoikeudet: Androidin vakiotoiminnot ja korotetut oikeudet](#authority-standard-android-and-privileged-routes).
+Jos haluat palata aiempaan asetukseen, etsi paneeli kohdasta **Omat paneelit** ja valitse **Automaattinen** tai paneelin aiemmin käyttämä profiili. Kohdan **Palautus** toiminto **Palaa viimeksi toimivaksi todettuun profiiliin** pysyy poissa käytöstä niin kauan kuin paneelille on määritetty valitsemasi profiili.
 
-<a id="quick-start-without-a-development-environment"></a>
+<a id="panel-app-10"></a>
 
-## Pikaohje ilman kehitysympäristöä
+## Paneelisovellus 1.0
 
-Tarvitset profiileja tukevan ha-paneld-asennuksen ja verkkoselaimen. Android Studiota, Gradlea, Android SDK:ta tai repositorion paikallista kopiota ei tarvita.
-
-**Julkaistu paneelisovellus 1.0:** käytä paneelin erillistä <span lang="en">**Profile**</span>-sivua. Alla mainitut paneelisovelluksen painikkeet ovat englanniksi.
-
-1. Avaa paneelin laitesivu Home Assistantissa, valitse **Vieraile** ja avaa sitten <span lang="en">**Profile**</span>. Jos muodostat suoran yhteyden, käytä paneelin ilmoittamaa HTTP-porttia (oletusportilla `http://<panel-ip>:8888/profiles`).
-2. Jos ha-paneld tunnistaa jo paneelin, vie tarkka käytössä oleva profiiliversio valitsemalla <span lang="en">**Export**</span>. Mukana toimitettuja profiileja ei voi muuttaa. <span lang="en">**Fork**</span> luo itsenäisen paikallisen kopion muokkausta varten.
-3. Jos paneeli käyttää <span lang="en">**Generic**</span>-profiilia, valitse <span lang="en">**Generate device draft**</span>. Luonnos sisältää paneelin tunnistetiedot ja erikseen merkityt tuntemattomat tai keskeneräiset arvot. Se ei arvaa korotettuja oikeuksia tarvitsevaa laitteistoa eikä tee aktiivista laitteistotarkistusta.
-4. Anna profiilille pysyvä pienikirjaiminen tunnus ja versio, täydennä alkuperä- ja yhteensopivuustiedot ja aloita tarkoilla tunnistussäännöillä. Katso [alla oleva esimerkki](#examples) ja [muotoviite](/fi/reference/profiles/format/).
-5. Esikatsele ehdokasta valitsemalla <span lang="en">**Import**</span> ja <span lang="en">**Validate YAML**</span>. Tarkista tunnistetiedot, ajuri- ja laitereitit, Home Assistant -entiteettien muutokset ja vaadittavat käyttöoikeudet.
-6. Tallenna muuttumaton paikallinen versio valitsemalla <span lang="en">**Save revision**</span>. Versio ei vielä tule käyttöön.
-7. Noudata [testauksen tarkistuslistaa](/fi/reference/profiles/testing/). Varmista, että joku on paneelin luona, kun muutat näytön, syötteiden, ledien, releiden, pakettien tai muiden korotettuja oikeuksia edellyttävien toimintojen asetuksia. <span lang="en">**Activate**</span> edellyttää tarkan version vahvistamista ja käynnistää paneelisovelluksen uudelleen.
-8. Varmista uudelleenkäynnistyksen jälkeen käytössä oleva versio, ominaisuudet ja Home Assistant -entiteetit. Testaa myös <span lang="en">**Rollback**</span>. Jos käyttöönotto epäonnistuu, paneeli voi palata viimeksi toimivaksi todettuun versioon.
-
-**Panel Assistant 1.1 ja paneelisovellus 1.1:** avaa Home Assistantissa **Kaikki paneelit** → **Profiilit**. Yhteensopiva 1.1-paneelisovellus näyttää vanhemmille integraatioille ohjeen upotetulla sivulla.
-
-1. Liitä YAML editoriin. Valitse kohdepaneeli kohdassa **Tarkistuspaneeli** ja valitse **Tarkista**. Käy läpi paneelin validointi ja vertailu ennen tallennusta. Tarkistus jättää sekä kirjaston että käynnissä olevan paneelin ennalleen.
-2. Tallenna versio Home Assistantiin valitsemalla **Tallenna profiili**. Uusi itsenäinen profiili pitää määrittää paneelille ennen kuin paneeli käyttää sitä. Jaetun profiilin päivityksen tallennus voi päivittää sille määritetyt paneelit automaattisesti. Tämä koskee myös yhteydettömiä paneeleja, kun ne muodostavat yhteyden uudelleen.
-3. Testaa itsenäistä profiilia painikkeella **Kokeile paneelissa [paneelin nimi]**, kun joku on fyysisesti paneelin luona. Kun sovellus palaa käyttöön, tarkista käytössä oleva versio ja ominaisuudet. Valitse paneeli kohdassa **Paneelin työkalut** ja avaa **Palautus** nähdäksesi käytettävissä olevat toiminnot. Keskitetty määritys tai oletuskäytäntö voi ohittaa tai estää palautustoiminnon.
-
-Säilytä viety YAML siirrettävänä lähdetiedostona. Säilytä sen mukana alkuperätiedot ja laitteella tehtyjen testivaiheiden tulokset.
-
-<a id="examples"></a>
-
-## Esimerkkejä
-
-[`minimal-community.yaml`](https://github.com/panel-assistant/android/blob/main/docs/profiles/examples/minimal-community.yaml) käyttää julkista profiiliskeemaa. Se on opetusesimerkki, jonka kuvitteellisesta laitteistosta ei esitetä olemassaoloväitettä. Se on varovainen, Androidin vakiotoimintoihin perustuva lähtökohta, joka ei ota käyttöön valmistajakohtaista protokollaa, root- tai apupalvelureittiä, relettä, evdev-syötettä, päivityspakettia, pakettien tavoitetilaa eikä valmistelureseptiä.
-
-Vaihda tunnus, alkuperätiedot, tarkat tunnistetiedot, testattu laiteohjelmisto ja rajoitukset ennen testaamista oikealla paneelilla. Tallenna testattava profiili passiiviseksi versioksi version 1.0 <span lang="en">**Profile**</span>-sivulla tai itsenäiseksi profiiliksi Panel Assistant 1.1:n **Profiilit**-editorissa. Pelkkä vastaavuus ei määritä yhteisöprofiilia paneelille.
-
-Saat kokonaisia tuotantoesimerkkejä viemällä muuttumattoman, mukana toimitetun profiilin käynnissä olevasta paneelista tai lukemalla [mukana toimitettavat YAML-tiedostot](https://github.com/panel-assistant/android/tree/main/app/src/main/assets/device-profiles). Ne käyttävät samaa skeemaa, mutta voivat valita korotettuja oikeuksia vaativia sovellukseen käännettyjä ajureita ja ytimen määrittämiä asennuspaketteja. Älä kopioi näitä ilman laitteella kerättyä näyttöä.
-
-<a id="the-profile-lifecycle"></a>
-
-## Profiilin elinkaari
-
-ha-paneld käsittelee profiilin sisältöä muuttumattomina versioina. Käynnissä olevan sovelluksen asetuksia ei muokata suoraan tällä tavoin. Alla kuvataan paneelin oma profiililuettelo ja käynnistystila, mukaan lukien julkaistun 1.0-version itsenäinen työnkulku.
-
-- **Mukana toimitettu:** toimitetaan ha-paneldin mukana eikä sitä voi muuttaa. Sen voi viedä tai kopioida muokattavaksi.
-- **Paikallinen versio, joka ei ole käytössä:** tuotu tai luotu tällä paneelilla, validoitu ja tallennettu. Käynnissä olevat ohjaimet eivät käytä sitä.
-- **Odottaa käyttöönottoa:** tarkka versio on hyväksytty käyttöön ja palvelu käynnistyy uudelleen.
-- **Käytössä:** versiosta rakennetaan tämänhetkiset anturit, laiteohjaimet, käyttöliittymän ominaisuusmalli ja Home Assistantin löydettävissä olevat toiminnot.
-- **Viimeksi toimivaksi todettu:** aiempi toimiva valinta säilytetään palautusta ja manuaalista paluuta varten, kun uusi versio on käynnistynyt.
-- **Automaattisesti palautettu:** ehdokkaan käyttöönotto epäonnistui ja tilalle vaihdettiin automaattisesti viimeksi toimivaksi todettu versio.
-
-Tallennus sitoo muuttumattoman version täsmälleen validoinnin esikatselussa nähtyyn YAML-sisältöön. Käyttöönotto ja poisto tarkistavat myös profiililuettelon version. Jos toinen selain tai ylläpitäjä on muuttanut luetteloa, vanhentuneeseen tilaan perustuvat toiminnot hylätään. Päivitä näkymä ja vertaa uudelleen ennen kuin toimit muuttuneen tilan perusteella.
-
-Käytöstä poissa olevan paikallisen version poistaminen ei muuta paneelin nykyistä toimintaa. Käytössä olevaa tai viimeksi toimivaksi todettua versiota ei saa poistaa ennen kuin käytettävissä on toinen toimiva palautusreitti.
-
-<span lang="en">**Use automatic**</span> palauttaa tiettyyn versioon kiinnitetyn paneelin käyttämään mukana toimitettujen profiilien tunnistussääntöjä seuraavassa hallitussa uudelleenkäynnistyksessä. Tuodut versiot ja yhteisöversiot eivät koskaan osallistu automaattiseen valintaan. Ne voi ottaa käyttöön vain kiinnittämällä paneelin erikseen tarkkaan versioon.
+1. Avaa paneelin laitesivu Home Assistantissa, valitse **Vieraile** ja avaa sitten **Profiili**. Voit myös käyttää paneelin ilmoittamaa HTTP-porttia. Oletusosoite on `http://<panel-ip>:8888/profiles`.
+2. Jos ha-paneld tunnistaa paneelin, säilytä käytössä oleva profiili valitsemalla **Vie** ja luo sitten muokattava kopio valitsemalla **Haarauta**. Jos paneeli käyttää **Generic**-profiilia, noudata ohjetta [Aloittaminen Generic-profiilista](#starting-from-generic).
+3. Lisää [profiilimuodon kuvauksen](/fi/reference/profiles/format/) avulla pysyvä pienikirjaiminen tunnus, versio sekä alkuperä- ja yhteensopivuustiedot. Aloita tarkoilla [tunnistussäännöillä](#matching).
+4. Esikatsele profiilia valitsemalla **Tuo** ja **Validoi YAML**. Käy läpi validoinnissa havaitut ongelmat, riskimerkinnät ja erot käytössä olevaan profiiliin, myös tunnistussäännöt, ajurit ja laitepolut.
+5. Valitse **Tallenna versio**. Tallennettu versio ei vielä tule käyttöön, eikä sitä voi muokata.
+6. Kun joku on paneelin luona, valitse **Ota käyttöön** ja vahvista tarkka versio. Paneelisovellus käynnistyy uudelleen.
+7. Tarkista käytössä oleva versio, ominaisuudet ja Home Assistant -entiteetit. Testaa sitten **Palautus**. Jos käyttöönotto epäonnistuu, paneeli voi palata viimeksi toimivaksi todettuun versioon.
 
 <a id="starting-from-generic"></a>
 
 ## Aloittaminen Generic-profiilista
 
-`Generic` on varovainen oletus tunnistamattomalle paneelille. Se tarkistaa Androidin tavalliset ominaisuudet ja tekee turvallisia ajonaikaisia tarkistuksia. Se ei oleta valmistajakohtaista laitteistoa, evdev-painikkeita, releitä, radioita, lämpötila- ja kosteusantureita, päivityspaketteja eikä pakettien hallintatoimintoja.
+`Generic` on varaprofiili paneelille, jota ha-paneld ei tunnista. Se käyttää Androidin vakiotarkistuksia ja tutkii laitetta turvallisin menetelmin. Se ei oleta, että paneelissa on valmistajakohtaista laitteistoa, kuten releitä, painikkeita tai radioita.
 
-Siksi Generic on sopiva lähtökohta yhteisöprofiilille:
+1. Valitse version 1.0 **Profiili**-sivulla **Luo laiteluonnos**. Toiminto tallentaa paneelin sormenjäljen ja merkitsee tuntemattomat arvot.
+2. Luonnos avautuu vain luettavaksi. Valitse **Kopioi luonnos muokattavaksi**.
+3. Lisää tunnus, jossa on tekijän tai organisaation etuliite, esimerkiksi `org.example.wallpanel-x1`. Lisää versio, tekijä, lähde, lisenssi, kypsyystaso, testattujen laiteohjelmistojen versioalue ja tunnetut rajoitukset.
+4. Määritä [tunnistussääntö](/fi/reference/profiles/format/#match-rules) valmistajan tarkan mallin tai tuoteversion perusteella. Vältä piirien nimiä, kuten `px30`, `rk3326`, `rk3566` tai `rk3576`, sillä samaa piiriä voi olla täysin erilaisissa paneeleissa.
+5. Jätä tuntematon laitteisto pois tai merkitse se tuntemattomaksi. Tiedostonimi, verkkokaupan tuotetiedot tai ytimen ajuri eivät todista, että laitteisto on olemassa.
+6. Lisää yksi ominaisuus kerrallaan ja liitä mukaan [testivaiheissa](/fi/reference/profiles/testing/#staged-test-sequence) kerätty näyttö. Käy jokaisen ominaisuuden kohdalla läpi ohjeen [Paneelisovellus 1.0](#panel-app-10) vaiheet 4–7 ennen seuraavan lisäämistä.
 
-1. Kerää julkaistun 1.0-version <span lang="en">**Profile**</span>-sivulla valinnalla <span lang="en">**Generate device draft**</span> ha-paneldin käytettävissä olevat tarkat koontimallin, koontilaitteen ja tuoteversion tiedot sekä valitut passiiviset havainnot. Tarkista erillinen rajattu ja arkaluonteisista tiedoista siistitty passiivinen raportti ennen aineiston jakamista.
-2. Poista arkaluonteiset tiedot ja tarkista aineisto ennen jakamista. Raportti on tehty tukikäyttöön, mutta kirjoittaja vastaa paneelien nimien, osoitteiden, Home Assistantin tietojen, tunnusten ja kojelautasisällön poistamisesta.
-3. Lisää ensin tunniste ja alkuperätiedot. Käytä pysyvää pienikirjaimista tunnusta, jonka alussa on kirjoittajan tai organisaation nimi, esimerkiksi `org.example.wallpanel-x1`. Lisää alkuversio, kirjoittaja-, lähde- ja lisenssitiedot, kypsyystaso, testattujen laiteohjelmistojen versioalue ja tunnetut rajoitukset.
-4. Lisää rajatut ja tarkat tunnistussäännöt. Valmistajan malli tai tuoteversion etuliite on yleensä turvallisempi kuin laaja SoC-alias, kuten `px30`, `rk3326`, `rk3566` tai `rk3576`, jota myös eri paneelit voivat käyttää.
-5. Jätä tuntemattomat ominaisuusosiot pois tai merkitse ne nimenomaisesti tuntemattomiksi. Tiedostonimi, myyntilistaus tai laiteohjelmistoon käännetty ytimen ajuri ei todista, että laite on olemassa tai että Android-sovellus voi käyttää sitä.
-6. Lisää yksi havaintoihin perustuva ominaisuus kerrallaan. Validoi, vertaile ja testaa se ennen seuraavaa.
+Ennen kuin jaat luonnoksen tai raportin, poista paneelien nimet, osoitteet, Home Assistantin tiedot, kirjautumistiedot ja kojelautojen sisältö. Katso [tietosuoja ja arkaluonteisten tietojen poistaminen](/fi/reference/profiles/sharing/#privacy-and-redaction).
 
-Luonnos on tarkoituksella passiivinen ja vain luettavissa. Älä tee kokeilevista komentotulkin komennoista tai yksittäisistä root-kokeiluista profiilikenttiä. Jos uusi aktiivinen tarkistus tai ajuri on tarpeen, ehdota sitä rajattuna ha-paneld-toteutuksena, jolla on oma validointi ja testit.
+<a id="examples"></a>
 
-<a id="matching-a-panel-safely"></a>
+## Esimerkkejä
 
-## Paneelin turvallinen tunnistaminen
+- [`minimal-community.yaml`](https://github.com/panel-assistant/android/blob/main/docs/profiles/examples/minimal-community.yaml) on kuvitteellisen paneelin profiilipohja. Vaihda tunnus, alkuperätiedot, paneelin sormenjälki, testattu laiteohjelmisto ja rajoitukset ennen profiilin tarkistamista.
+- [Mukana toimitettavat profiilit](https://github.com/panel-assistant/android/tree/main/app/src/main/assets/device-profiles) ovat kokonaisia esimerkkejä. Älä kopioi niiden korotettuja oikeuksia vaativia ajureita tai päivitystiedostoja ilman laitteella kerättyä näyttöä.
+- [Yhteisöprofiilit](/fi/reference/profiles/community/) ovat tiedostoja, jotka tuot itse. Sivulla kerrotaan, mitä pitää tarkistaa ennen profiilin käyttöä.
 
-Tunnistaminen on turvallisuuskysymys. Väärä tunnistus voi valita sopimattoman ajurin tai luvata ominaisuuksia, jotka kuuluvat toiselle samaa referenssipiirilevyä käyttävälle tuotteelle.
+<a id="what-a-profile-can-do"></a>
 
-Suosi tarkkoja tuotetunnisteita tässä järjestyksessä:
+## Mitä profiililla voi tehdä
 
-1. Valmistajan malli tai laitekoodinimi, joka on tuotteelle yksilöllinen.
+Profiilissa voi määrittää tunnistussäännöt, laitetiedot, laiteohjelmistovariantit, näyttösuositukset ja ha-paneldissa jo olevien ajurien parametrit.
+
+Profiililla ei voi lisätä suoritettavaa koodia, komentotulkin komentoja, apupalvelun komentoja, ytimen ioctl-kutsuja, natiivikirjastoja eikä uutta laiteprotokollaa.
+
+Profiili ei myönnä root-käyttöoikeutta eikä asenna root-apupalvelua. Korotettuja oikeuksia edellyttävä ajuri ei ole käytettävissä, ellei sen tarvitsema pääsy laitteistoon toimi käynnissä olevassa paneelissa.
+
+Älä avaa paneelin root-käyttöoikeutta vain profiilin vaatimusten täyttämiseksi. Kojelaudat, pariliitos ja Androidin tavalliset ohjaustoiminnot toimivat ilman [root-käyttöoikeutta](/fi/hardware/guides/root-access/).
+
+<a id="matching"></a>
+
+## Tunnistaminen
+
+Väärä tunnistus voi johtaa sopimattoman ajurin valintaan. Käytä mahdollisimman tarkkaa sääntöä seuraavassa järjestyksessä:
+
+1. Vain kyseiselle tuotteelle ominainen valmistajan mallinimi tai koodinimi.
 2. Tarkka tuoteversion muoto tai tiukasti ankkuroitu etuliite.
-3. Riippumattomien koontitietojen yhdistelmä.
-4. Laaja SoC- tai referenssialustan alias vain harkittuna yhteensopivuuden varatunnisteena.
+3. Riippumattomien koontitietokenttien yhdistelmä.
+4. Yleisluonteinen piirin tai referenssialustan nimi vain harkittuna varavaihtoehtona.
 
-Anna kullekin tarkalle sääntöryhmälle suurempi haaran prioriteetti kuin yleiselle varasäännölle. ha-paneld vertaa ensin täsmäävän ryhmän prioriteettia ja sitten profiilitason prioriteettia. Jos mukana toimitettujen profiilien tarkat osumat jäävät tasan, paneeli käyttää varmuuden vuoksi Generic-profiilia. Prioriteeteilla määritetään haarojen käsittelyjärjestys, mutta ne eivät korvaa rajattuja tunnistetietoja.
+Anna kullekin tarkalle sääntöryhmälle suurempi prioriteetti kuin sen yleiselle varasäännölle. Ensin verrataan ryhmän prioriteettia ja sitten profiilin prioriteettia. Jos mukana toimitetut profiilit jäävät tasoihin, paneeli käyttää Generic-profiilia.
 
-Tuodut versiot ja yhteisöprofiilit eivät koskaan osallistu paneelin omaan automaattiseen tunnistukseen, vaikka ne täsmäisivät tarkasti. Täsmäys auttaa ylläpitäjää arvioimaan tiedostoa. Itsenäisessä työnkulussa vain erillinen käyttöönotto kiinnittää tarkan paikallisen version ja tiivisteen. Hallittu paneeli käyttää sen sijaan sille määritettyä kirjastoprofiilia tai soveltuvaa jaettua oletusta.
+Paneeli ei koskaan valitse tuotua profiilia tai yhteisöprofiilia automaattisesti. Ota profiili itse käyttöön itsenäisessä paneelissa. Hallittu paneeli käyttää sille määritettyä profiilia tai sitä koskevaa jaettua oletusprofiilia.
 
-Käytä sovelluksen ytimen määrittämää nimettyä strategiakenttää, jos saman laiteperheen sisäinen ero, kuten tuotemerkintä tai näyttötiheyden sääntö, on tuettu. Muodossa ei ole yleistä lausekekieltä eikä vapaata varianttien muokkausta. Läheisyysanturin asteikko, napaisuus sekä binäärinen tai asteikollinen toiminta eivät ole profiilistrategioita. Profiili voi sisältää mitatun kalibroinnin kentässä `sensors.proximity_calibration`, jos ajonaikaiset lähdetarkistukset sallivat sen käytön. Käytä erillisiä profiileja, jos nimetyt strategiat eivät kuvaa todellista eroa tiedonkeruussa, ajurissa, käyttöoikeusrajassa tai palautuksessa.
+<a id="profile-states-on-the-panel"></a>
 
-<a id="authority-standard-android-and-privileged-routes"></a>
+## Profiilin tilat paneelissa
 
-## Käyttöoikeudet: Androidin vakiotoiminnot ja korotetut oikeudet
+| Tila                                         | Merkitys                                                                                                         |
+| -------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| **Mukana toimitettu**                        | Toimitetaan ha-paneldin mukana, ja sitä voi vain lukea. Voit viedä profiilin tai luoda siitä muokattavan kopion. |
+| **Paikallinen versio, joka ei ole käytössä** | Tallennettu tähän paneeliin, mutta ei käytössä.                                                                  |
+| **Odottaa käyttöönottoa**                    | Hyväksytty käyttöönotettavaksi palvelun käynnistyessä uudelleen.                                                 |
+| **Käytössä**                                 | Paneeli käyttää tätä versiota.                                                                                   |
+| **Viimeksi toimivaksi todettu**              | Aiempi toimivaksi todettu valinta säilytetään palautusta ja manuaalista paluuta varten.                          |
+| **Automaattisesti palautettu**               | Käyttöönotto epäonnistui, ja tilalle vaihdettiin viimeksi toimivaksi todettu versio.                             |
 
-Profiili kuvaa mahdolliset mekanismit. Ajonaikaiset tarkistukset ratkaisevat, voiko paneeli käyttää niitä.
+**Käytä automaattista valintaa** palauttaa tiettyyn profiiliin kiinnitetyn paneelin käyttämään mukana toimitettujen profiilien tunnistussääntöjä seuraavassa hallitussa uudelleenkäynnistyksessä.
 
-<a id="standard-android"></a>
-
-### Androidin vakiotoiminnot
-
-Aloita näistä. Kojelaudan näyttäminen, Panel Assistantin pariliitos, tavalliset Android-anturit, kirkkaus, ääni, navigointi ja paikallinen verkkokäyttöliittymä toimivat ilman root-käyttöoikeutta. Varmista uuden profiilin tunnistetiedot ja Androidin vakiotoimintojen toimivuus ennen korotettuja oikeuksia vaativan ajurin lisäämistä.
-
-<a id="vendor-root-or-the-ha-paneld-helper"></a>
-
-### Valmistajan root-reitti tai ha-paneldin apupalvelu
-
-Sovellukseen käännetty ajuri voi edellyttää valmistajan toimivaa `su`-reittiä tai erikseen asennettua ha-paneldin root-apupalvelua. Vaatimuksen ilmoittaminen ei luo reittiä, asenna apupalvelua eikä laajenna sallittujen komentojen luetteloa. Apupalvelu hyväksyy vain siihen käännetyt, rajatut komennot ja todentaa vastapuolen. Profiili välittää näille komennoille validoidut parametrit eikä koskaan komentotekstiä.
-
-Älä suosittele root-käyttöoikeuden avaamista ilman sitä toimitetulle laitteelle vain profiilin vuoksi. Kerro rehellisesti, mitkä ominaisuudet jäävät pois käytöstä. Katso laitteistopuolen tiedot sivulta [Root-käyttöoikeus](/fi/hardware/guides/root-access/) (englanniksi).
+Älä poista käytössä olevaa tai viimeksi toimivaksi todettua versiota ennen kuin käytettävissä on toinen toimiva palautustapa.
 
 <a id="updating-an-installed-profile"></a>
 
 ## Asennetun profiilin päivittäminen
 
-Profiilin sisältöversio ja dokumentin skeemaversio kuvaavat eri asioita. Nosta profiiliversiota, kun laitetiedot tai toiminta muuttuvat. Skeemaversio vaihtuu vain, kun ha-paneld muuttaa dokumentin kieltä.
+1. Nosta profiilin versionumeroa, kun laitetiedot tai toiminta muuttuvat.
+2. Vertaa päivitystä käytössä olevaan versioon ja lue yhteensopivuusraportti ennen tallentamista. Panel Assistant 1.1:ssä jaetun profiilin tallentaminen voi päivittää automaattisesti paneelit, joille profiili on määritetty.
+3. Toista olennaiset [testivaiheet](/fi/reference/profiles/testing/#staged-test-sequence), jos jokin seuraavista muuttuu vähänkin:
+   - tunnistus, korotettuja oikeuksia vaativat ajurit tai polut
+   - laiteohjelmistovariantit, paketit, reseptit tai päivitystiedostot.
 
-Vertaa päivitystä käytössä olevaan versioon ja lue yhteensopivuusraportti ennen tallentamista. Tarkista jaetun profiilin muutos Panel Assistant 1.1:n editorissa ennen tallentamista, sillä profiilille määritetyt paneelit voivat siirtyä automaattisesti uuteen versioon. ha-paneld-päivitys validoi asennetut profiilit uudelleen ennen käyttöä. Tiedostoa ei voi ottaa käyttöön, jos se edellyttää uudempaa ydintä, käytettävissä olematonta ajuria tai tulevaa skeemaversiota, jota ei tueta.
-
-Tunnistuksen, korotettuja oikeuksia vaativan ajurin, reitin, laiteohjelmistovariantin, paketin tavoitetilan, reseptivalinnan tai ytimen määrittämän päivityspaketin muutos on toiminnallisesti merkittävä, vaikka YAML-muutos olisi pieni. Toista olennaiset testivaiheet ja nosta profiiliversiota.
-
-<a id="next-steps"></a>
-
-## Seuraavat vaiheet
-
-- [Profiilien muoto ja yhteensopivuus](/fi/reference/profiles/format/)
-- [Testaus ja vianmääritys](/fi/reference/profiles/testing/)
-- [Profiilien jakaminen ja osallistuminen](/fi/reference/profiles/sharing/)
-- [Laiteprofiilien arkkitehtuuri](/fi/reference/profiles/architecture/)
-- [Suojaus](/fi/reference/security/)
-- [Paneelien laitteisto](/fi/hardware/)
+ha-paneld tarkistaa asennetut profiilit uudelleen sovelluspäivityksen jälkeen. Profiilia ei voi ottaa käyttöön, jos se edellyttää uudempaa sovellusta, ajuria, joka ei ole käytettävissä, tai skeemaa, jota ei tueta.

@@ -1,65 +1,20 @@
 ---
-sourceCommit: 1969c9acf0faa42c05410c5b96af34f9e6b10eb4
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 title: 控制与 Home Assistant 参考
-description: 用于自动化面板的 Home Assistant 实体与服务、面板自身页面，以及 REST API 的弃用说明。
+description: 用于面板自动化的 Home Assistant 实体与服务、面板自带的页面以及 REST API 的弃用说明。
 ---
 
-通过 Home Assistant 自动化和监控面板。Panel Assistant 将每个面板发布为包含实体与服务的设备，提供自动化或仪表盘所需的一切。本页列出这些实体、面板自身页面和端点，以及 REST API 的状态。
+使用面板的 Home Assistant 实体与服务实现面板自动化并监控面板。[REST API 已弃用](#the-rest-api-is-deprecated)。
 
-## Home Assistant 实体
+<a id="automating-a-panel-from-home-assistant"></a>
 
-支持的实体无需 YAML 即可出现在 Home Assistant 中。实体 ID 默认采用下列形式，其中 `<panel>` 是已配置的面板 ID。当前设备配置文件声明某项能力不存在时，将省略相关硬件实体；可选的设置和诊断实体可在设置页面逐一显示或隐藏。
+## 通过 Home Assistant 实现面板自动化
 
-| 实体                                                     | 行为                                                                                                                                                                                                                                                                   |
-| -------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `light.<panel>_screen`                                   | 使用 Home Assistant 的 JSON 灯光模式控制屏幕开关和亮度，亮度值为 `0` 到 `255`。关闭方式由当前配置文件决定：面板提供物理背光关闭时使用该方式；已验证 `keyevent` 途径时使用 Android 休眠；否则回退到安全的亮度调暗。Android 休眠途径会拒绝受 PIN、图案或密码保护的面板。 |
-| `light.<panel>_led`                                      | 根据可用后端，提供 RGB 或仅亮度控制的面板 LED；支持的后端还会提供效果。                                                                                                                                                                                                |
-| `light.<panel>_buttons`                                  | 当前配置文件声明支持时，提供可调亮度的按钮背光。                                                                                                                                                                                                                       |
-| `light.<panel>_button_led1` 至 `button_led4`             | 当前配置文件声明支持时，提供可单独控制的按钮 LED。                                                                                                                                                                                                                     |
-| `switch.<panel>_relay1` 至 `relay4`                      | 当前配置文件声明支持时，提供硬件继电器。                                                                                                                                                                                                                               |
-| `text.<panel>_navigate`                                  | 将仪表盘路径发送给当前渲染器。内置渲染器在进程内导航；外部渲染器接收深层链接。                                                                                                                                                                                         |
-| `text.<panel>_home_dashboard`                            | 配置返回仪表盘操作使用的路径。                                                                                                                                                                                                                                         |
-| `number.<panel>_volume`                                  | 仅无扬声器的面板提供：Android 音乐音频流的播报音量，范围 `0` 到 `100` 百分比。有扬声器的面板通过媒体播放器设置音量。                                                                                                                                                   |
-| `event.<panel>_button`                                   | 启用 Android 无障碍按键捕获，或当前配置文件声明已验证的按键途径时，发布硬件按钮事件。                                                                                                                                                                                  |
-| `sensor.<panel>_illuminance`                             | 面板具有标准 Android 光传感器时，提供以 lux 为单位的环境照度。                                                                                                                                                                                                         |
-| `sensor.<panel>_temperature` / `sensor.<panel>_humidity` | 当前配置文件声明支持时，提供面板上的温湿度读数。                                                                                                                                                                                                                       |
-| `binary_sensor.<panel>_proximity`                        | 校准后的近/远占用状态。本地模型可信之前保持不可用。                                                                                                                                                                                                                    |
-| `sensor.<panel>_proximity_level`                         | 归一化接近程度，从校准远距离基线的 `0` 到校准近距离参考值的 `100`。                                                                                                                                                                                                    |
-| `sensor.<panel>_zigbee_gateway_health`                   | 支持 Zigbee 的面板提供有范围限制的网关健康信息和已脱敏的诊断属性。                                                                                                                                                                                                     |
-| `sensor.<panel>_storage_health`                          | 存储和 SQLite 健康诊断，包括可用空间、数据库增长和有限的完整性属性。严重空间压力或数据库失败也会导致安装程序验证失败；ha-paneld 不会自动回收数据。                                                                                                                     |
-| `camera.<panel>_camera`                                  | 通过 RTSP 流提供面板摄像头实时画面和静态图像。默认关闭。通过 Home Assistant 实体开启都需要在面板上批准；关闭不需要。还需要 Android 摄像头权限和可正常工作的摄像头使用指示器。                                                                                          |
-| `button.<panel>_reload`                                  | 在进程内重新加载内置渲染器，或重启所选外部渲染器。                                                                                                                                                                                                                     |
-| `button.<panel>_reboot`                                  | 通过可用的特权途径重启。                                                                                                                                                                                                                                               |
-| `media_player.<panel>_media_player`                      | 面板扬声器：播放 URL 或媒体源、在播放内容上播报、暂停、继续、停止，以及设置音量或静音。                                                                                                                                                                                |
-| `sensor.<panel>_status`                                  | 面板是否为 `online`、`connected`（保持会话但已保存地址不响应）、因 `update`、`settings`、`recovery` 或 `reboot` 正在重启，或已登录另一个 Home Assistant。其属性包括 `reachable`、`connected`、`build`、`config_hash` 和 `home_assistant_state`。                       |
-
-面板有麦克风时，Home Assistant 还会获得 `assist_satellite.<panel>` 实体：面板的[语音助手](/zh-hans/manage/voice-assistant/)。语音助手关闭时该实体不可用。
-
-基于注册表的配置、性能和诊断实体仅在设置页面选择显示后才发布。可选诊断传感器包括上次启动时间、CPU 使用率、内存使用率、SoC 温度、IP 地址、Wi-Fi 网络、Wi-Fi 信号强度和 Wi-Fi 中断次数（24 小时）。
-
-在 Panel Assistant 1.1 中，搭配 1.1 版面板应用时，面板还可以提供以下实体：
-
-- **麦克风静音**。配有麦克风的面板默认发布此开关。参阅[语音助手](/zh-hans/manage/voice-assistant/#设置)。
-- **室内噪声水平**。此传感器默认发布，仅在**室内噪声传感器**开关打开时报告读数。另提供**自适应语音音量**开关和**安静房间中的自适应音量**数值实体。
-- **电池电量**、**电池状态**、**电池温度**和**电池健康状况**传感器，以及**外部电源已连接**二元传感器。这些实体只在面板确实装有电池时提供。没有电池的壁挂面板即使由 Android 报告了占位电池，也不会提供这些实体。
-- **面板可用存储空间**。此诊断传感器报告面板数据存储区的剩余空间，属性中列出各项占用情况。
-- **识别**。按下此按钮后，屏幕会全屏显示面板名称及脉动边框，LED 也会闪烁，方便您辨认面板。短时间后或触摸面板时会停止。
-- **手势**。此事件实体报告由 Home Assistant 执行操作的手势。参阅[内置渲染器](/zh-hans/manage/built-in-renderer/)。
-- **蓝牙代理**开关。见下文。
-- **隐藏 Android 系统栏**开关，以及以秒为单位的**触摸空闲延迟**数值实体。这两个配置实体创建时均处于禁用状态。
-
-### 蓝牙代理
-
-在 Panel Assistant 1.1 中，搭配 1.1 版面板应用时，可在面板的设置页面开启**蓝牙代理**（默认关闭）。面板会将收到的蓝牙广播转发给 Home Assistant 的蓝牙集成，作为额外的蓝牙扫描器。面板只进行被动扫描，Home Assistant 无法通过它连接蓝牙设备。关闭该功能或移除面板后，Home Assistant 会移除此扫描器。
-
-## 从 Home Assistant 自动化面板
-
-使用面板实体和标准 Home Assistant 服务即可，无需直接调用面板。
-
-- **播放音频或播报。** 对面板的媒体播放器实体调用 `media_player.play_media`，提供 URL 或媒体源。设置 `announce: true` 可在当前播放内容上播报。`media_player.media_pause`、`media_player.media_play`、`media_player.media_stop`、`media_player.volume_set` 和 `media_player.volume_mute` 与其他媒体播放器的用法相同。
-- **设置音量。** 有扬声器的面板使用媒体播放器实体的 `media_player.volume_set`。无扬声器的面板则提供音量数值实体，使用 `number.set_value`。
-- **控制屏幕和仪表盘。** 使用屏幕灯光、导航文本实体、主仪表盘文本实体和重新加载仪表盘按钮。
-- **监控面板。** 观察状态传感器及其属性，以及上述诊断传感器。它们可替代脚本轮询健康状态行，Home Assistant 也会保留历史记录。
+- **播放音频或播报。** 对媒体播放器实体调用 `media_player.play_media`，提供 URL 或媒体源。设置 `announce: true` 可在播放其他内容的同时进行播报。
+- **控制播放。** 使用 `media_player.media_pause`、`media_player.media_play`、`media_player.media_stop` 和 `media_player.volume_mute`。
+- **设置音量。** 有扬声器的面板使用 `media_player.volume_set`。无扬声器的面板则对音量数值实体调用 `number.set_value`。
+- **控制屏幕和仪表盘。** 使用屏幕灯光实体、导航和主仪表盘文本实体，以及重新加载仪表盘按钮。要打开仪表盘，请对导航实体调用 `text.set_value`，提供仪表盘路径，例如 `/lovelace/cameras`。
+- **监控面板。** 观察状态传感器和[诊断传感器](#diagnostic-sensors)，无需通过脚本轮询面板。
 
 ```yaml
 action: media_player.play_media
@@ -71,45 +26,170 @@ data:
   announce: true
 ```
 
-通过 HTTPS 获取音频时，使用 Android 平台信任存储和主机名验证。除非已在面板安装其 CA，否则会拒绝自签名证书；可信局域网来源仍可使用明文 HTTP。
+要在多个面板上播放，请在 `entity_id` 下列出各个媒体播放器实体。
+
+HTTPS 音频地址需要与该地址匹配且受面板上 Android 信任的证书。面板会拒绝自签名证书，除非已在面板上安装其证书颁发机构（CA）的证书。对于您自己网络中的可信来源，可以使用明文 HTTP。
+
+使用 Panel Assistant 1.1 和 1.1 版面板应用时，面板还会信任您自己的 Home Assistant 证书。
+
+<a id="home-assistant-entities"></a>
+
+## Home Assistant 实体
+
+如果设备配置文件声明面板缺少某项硬件，面板就不会提供对应的实体。
+
+大多数设置实体在创建时处于禁用状态。请在 Home Assistant 的面板设备页面启用所需的实体。您可以在面板的设置页面共享或隐藏多种传感器的读数。
+
+以下 ID 适用于英文版 Home Assistant，其中 `<panel>` 是面板在 Home Assistant 中的名称。如果面板属于某个区域，区域名称会排在前面。先前添加的实体会保留原有 ID，请在使用前核对。
+
+| 实体                                                               | 功能                                                                                                                                                                                                                                                                         |
+| ------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `light.<panel>_screen`                                             | 使用 Home Assistant 的 JSON 灯光模式控制屏幕开关和亮度（`0` 到 `255`）。根据配置文件，关闭屏幕时会关闭背光、让 Android 休眠（如 Meta Portal）或调暗屏幕。设置了 PIN 码、图案或密码的面板从休眠中唤醒后可能需要解锁。使用 `keyevent` 途径的配置文件会改为调暗这类面板的屏幕。 |
+| `light.<panel>_led`                                                | 面板 LED，支持 RGB 或仅支持亮度调节。部分面板还支持灯光效果。                                                                                                                                                                                                                |
+| `light.<panel>_button_backlight`                                   | 配置文件声明支持时，提供可调亮度的按钮背光。                                                                                                                                                                                                                                 |
+| `light.<panel>_button_led_1` 至 `button_led_4`                     | 配置文件声明支持时，提供按钮 LED。                                                                                                                                                                                                                                           |
+| `switch.<panel>_relay_1` 至 `relay_4`                              | 配置文件声明支持时，提供继电器。                                                                                                                                                                                                                                             |
+| `text.<panel>_navigate`                                            | 将仪表盘路径发送给当前渲染器。渲染器可以是内置渲染器，也可以是独立的仪表盘应用，后者以深层链接的形式接收路径。                                                                                                                                                               |
+| `text.<panel>_home_dashboard`                                      | 返回仪表盘操作使用的路径。                                                                                                                                                                                                                                                   |
+| `number.<panel>_volume`                                            | Android 音乐音频流的播报音量，范围为 `0`% 到 `100`%，仅无扬声器的面板提供。                                                                                                                                                                                                  |
+| `event.<panel>_button`                                             | 启用 Android 无障碍按键捕获，或配置文件声明有已验证的按键途径时，提供硬件按钮事件。                                                                                                                                                                                          |
+| `sensor.<panel>_illuminance`                                       | 标准 Android 光传感器提供的环境照度，单位为勒克斯（lux）。                                                                                                                                                                                                                   |
+| `sensor.<panel>_temperature` / `sensor.<panel>_humidity`           | Android 提供的传感器测得的温湿度读数。                                                                                                                                                                                                                                       |
+| `sensor.<panel>_room_temperature` / `sensor.<panel>_room_humidity` | 如果配置文件声明有内置温湿度传感器，这两个实体会取代上面的两个实体。                                                                                                                                                                                                         |
+| `binary_sensor.<panel>_proximity`                                  | 根据校准后的远近距离判断占用状态。在面板的校准结果可靠之前，状态为未知。                                                                                                                                                                                                     |
+| `sensor.<panel>_proximity_level`                                   | 接近程度，从 `0`（校准的远距离）到 `100`（校准的近距离）。                                                                                                                                                                                                                   |
+| `sensor.<panel>_zigbee_gateway_health`                             | 支持 Zigbee 的面板提供的网关健康状态和已脱敏的诊断属性。                                                                                                                                                                                                                     |
+| `sensor.<panel>_storage_health`                                    | 存储和 SQLite 健康状态，属性包括可用空间、数据库增长情况和完整性。                                                                                                                                                                                                           |
+| `camera.<panel>_camera`                                            | 通过 RTSP 提供实时画面和静态图像。默认关闭。从 Home Assistant 开启时需要在面板上批准，关闭时无需批准。需要 Android 摄像头权限和可正常工作的摄像头使用指示器。                                                                                                                |
+| `button.<panel>_reload_dashboard`                                  | 重新加载内置渲染器或重启所选的仪表盘应用。                                                                                                                                                                                                                                   |
+| `button.<panel>_reboot`                                            | 应用有可用的特权途径时，可重启面板。如果面板设置了 PIN 码、图案或密码，应用会拒绝重启，因为必须有人解锁面板后，应用才能重新启动。                                                                                                                                            |
+| `media_player.<panel>_media_player`                                | 面板扬声器，支持播放、播报、暂停、继续、停止、设置音量和静音。                                                                                                                                                                                                               |
+| `sensor.<panel>_status`                                            | 面板状态，取值见下文。属性包括 `reachable`、`connected`、`build`、`config_hash` 和 `home_assistant_state`。                                                                                                                                                                  |
+| `assist_satellite.<panel>`                                         | 配有麦克风的面板上的[语音助手](/zh-hans/manage/voice-assistant/)。语音助手关闭时，此实体处于禁用状态。面板已连接时，启用此实体会开启语音助手。如果您手动禁用此实体，它会保持禁用，直到您重新启用。                                                                           |
+
+<a id="status-values"></a>
+
+### 状态值
+
+- `online`
+- `connected`：会话已建立，但已保存的面板地址没有响应。
+- `restarting_update`、`restarting_settings`、`restarting_recovery`、`restarting_reboot`
+- `another_home_assistant`：已登录另一个 Home Assistant。
+- `cannot_reach_home_assistant`
+- `not_signed_in`
+- `certificate_untrusted`：从 Panel Assistant 1.1 起，表示面板不信任 Home Assistant 的证书。
+
+<a id="diagnostic-sensors"></a>
+
+### 诊断传感器
+
+这些传感器在创建时处于禁用状态。请在 Home Assistant 的面板设备页面启用所需的传感器，然后在面板的设置页面选择该传感器旁的图标，共享其读数。
+
+包括以下传感器：
+
+- 上次启动时间
+- CPU 使用率、内存使用率和 SoC 温度
+- IP 地址、Wi-Fi 网络、Wi-Fi 信号强度和 Wi-Fi 中断次数（24 小时）
+
+<a id="added-in-panel-assistant-11"></a>
+
+### Panel Assistant 1.1 新增的实体
+
+这些实体还需要 1.1 版面板应用。
+
+| 实体                                                       | 功能                                                                                                                                                                                                |
+| ---------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **麦克风静音**                                             | 配有麦克风的面板默认发布此开关。参阅[语音助手](/zh-hans/manage/voice-assistant/#settings)。                                                                                                         |
+| **室内噪声水平**                                           | 此传感器默认发布，仅在**室内噪声传感器**开启时报告读数。                                                                                                                                            |
+| **室内噪声传感器**、**自适应语音音量**                     | 开关，创建时处于禁用状态。                                                                                                                                                                          |
+| **安静房间中的自适应音量**                                 | 数值实体，创建时处于禁用状态。                                                                                                                                                                      |
+| **电池电量**、**电池状态**、**电池温度**、**电池健康状况** | 传感器，仅在面板确实装有电池时提供。                                                                                                                                                                |
+| **外部电源已连接**                                         | 二元传感器，仅在面板确实装有电池时提供。                                                                                                                                                            |
+| **面板可用存储空间**                                       | 此诊断传感器报告面板数据存储区的剩余空间，属性中列出各项占用情况。                                                                                                                                  |
+| **识别**                                                   | 按下此按钮后，面板会短暂全屏显示其名称，同时 LED 闪烁。触摸面板即可停止。                                                                                                                           |
+| **手势**                                                   | 此事件实体报告由 Home Assistant 执行操作的手势。参阅[内置渲染器](/zh-hans/manage/built-in-renderer/)。                                                                                              |
+| **蓝牙代理**                                               | 此开关在创建时处于禁用状态，默认关闭，也可在设置页面找到。它将面板收到的蓝牙广播转发给 Home Assistant 的蓝牙集成。Home Assistant 无法通过它连接蓝牙设备。关闭此开关或移除面板后，扫描器也会被移除。 |
+| **隐藏 Android 系统栏**                                    | 配置开关，创建时处于禁用状态。                                                                                                                                                                      |
+| **触摸空闲延迟**                                           | 以秒为单位的配置数值实体，创建时处于禁用状态。                                                                                                                                                      |
+
+<a id="the-panels-own-pages-and-endpoints"></a>
 
 ## 面板自身页面与端点
 
-在 Home Assistant 的面板设备页面选择**访问**，打开面板本地页面。每个面板在其 HTTP 端口提供一组固定且有限的路径，默认端口为 `8888`（例如 `http://<panel>:8888/`）。除此之外的路径没有文档，也不保证可用。
+在 Home Assistant 的面板设备页面选择**访问**，即可在侧边栏中打开面板。如果 Home Assistant 无法访问面板，**访问**链接会指向面板自身的地址。
 
-| 路径                          | 用途                                                                                                                                                                                                                                           |
-| ----------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `/`                           | 面板状态、能力、诊断和当前仪表盘预览。这是 Home Assistant 设备的 `configuration_url`。                                                                                                                                                         |
-| `/setup`                      | 首次运行和重置后的引导流程，用于选择身份、连接、渲染器、主仪表盘和实体筛选。                                                                                                                                                                   |
-| `/configure`                  | 渲染器和面板行为设置。                                                                                                                                                                                                                         |
-| `/profiles`                   | 在已发布的 1.0 面板应用中，用于选择和查看设备配置文件以及编写 YAML。1.1 版面板应用只在旧版集成的嵌入页面中显示指引。直接请求到达页面处理程序时会返回 `404`。在 Panel Assistant 1.1 中，请在 Home Assistant 中打开 **所有面板**→ **配置文件**。 |
-| `/entities`                   | 内置渲染器的实体学习、策略和覆盖设置。                                                                                                                                                                                                         |
-| `/install`                    | 软件、备份、恢复和维护操作。                                                                                                                                                                                                                   |
-| `/logs`                       | 已脱敏的实时应用日志。                                                                                                                                                                                                                         |
-| `/health` 和 `/api/v1/health` | 下文所述的单行健康报告。                                                                                                                                                                                                                       |
-| `/diag` 和 `/api/v1/diag`     | 纯文本诊断报告。分享前请先检查。                                                                                                                                                                                                               |
-| `/ui`                         | 面板自身页面使用的套接字。它不是脚本接口，可能随版本变化。                                                                                                                                                                                     |
+您也可以在浏览器中输入面板地址，例如 `http://<panel>:8888/`。默认端口为 `8888`。
 
-这些页面也从面板加载脚本、样式和图标。
+| 路径                          | 用途                                                                                                                                                                                                                         |
+| ----------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `/`                           | 面板状态、能力、诊断和仪表盘预览。仅当 Home Assistant 无法访问面板时，设备的 `configuration_url` 才会指向此页面。                                                                                                            |
+| `/setup`                      | 首次运行和重置后的引导流程，用于设置身份、连接、渲染器、主仪表盘和实体筛选。                                                                                                                                                 |
+| `/configure`                  | 渲染器和面板行为设置。                                                                                                                                                                                                       |
+| `/profiles`                   | 在 1.0 版面板应用中，用于选择和查看设备配置文件以及编写 YAML。在 1.1 版面板应用中，直接发往此页面的请求在到达该页面后会收到 `404` 响应。使用 Panel Assistant 1.1 时，请在 Home Assistant 中选择**所有面板** → **配置文件**。 |
+| `/entities`                   | 内置渲染器的实体学习、策略和覆盖设置。由 Panel Assistant 1.1 管理筛选器时，此路径返回 `410`，请在 Home Assistant 中选择**所有面板** → **实体筛选**。                                                                         |
+| `/install`                    | 软件、备份、恢复和维护操作。                                                                                                                                                                                                 |
+| `/logs`                       | 在 1.0 版面板应用中，提供已脱敏的实时应用日志。使用 Panel Assistant 1.1 时，请在 Home Assistant 中选择**所有面板** → **日志**。                                                                                              |
+| `/health` 和 `/api/v1/health` | 单行[健康报告](#the-health-line)。                                                                                                                                                                                           |
+| `/diag` 和 `/api/v1/diag`     | 纯文本诊断报告。分享前请先检查。                                                                                                                                                                                             |
+| `/ui`                         | 面板自身页面使用的套接字。它不是脚本接口，可能随版本变化。                                                                                                                                                                   |
+
+请将面板的 HTTP 服务置于可信网络中，切勿将其直接暴露到互联网。参阅[安全参考](/zh-hans/reference/security/)。
+
+在浏览器的隐私窗口中打开设置页面上的登录链接，即可避免在面板上输入 Home Assistant 凭据。登录流程必须在十分钟内返回同一面板地址。
+
+<a id="the-health-line"></a>
 
 ### 健康状态行
 
-健康状态行可包含 `ha=<state>`，状态为 `normal`、`shutting_down`、`starting`、`back_online` 或 `connection_lost`。Panel Assistant 发送原生生命周期通知；`connection_lost` 表示未收到关闭通知便断开连接，与主动关闭不同。
+| 字段                                 | 含义                                                                                                                                                                    |
+| ------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `ha=<state>`                         | `normal`、`shutting_down`、`starting`、`back_online` 或 `connection_lost`。`connection_lost` 表示未收到关闭通知便断开连接。                                             |
+| `ha_reason=<reason>`                 | 始终与 `ha` 一同发送，取值为 `restart`、`host_reboot`、`core_update` 或 `unknown`。                                                                                     |
+| `ha_net=<verdict>`                   | 与 Home Assistant 连接的实测状况，分为正常、警告或严重。应用启动后的前三分钟只报告 `ha_net=settling`。                                                                  |
+| `ha_resp=<healthy\|warning\|severe>` | Home Assistant 的响应速度。超过 5% 的响应耗时超过 250 毫秒，且这样的响应至少有两次时，判定为警告。严重等级采用相同规则，但阈值为 1,000 毫秒。此字段绝不会触发面板警告。 |
+| `ha_net_p95=<ms>`                    | WebSocket 探测往返时间的第 95 百分位数，尚无探测收到响应时为 `-1`。                                                                                                     |
+| `ha_net_n=<count>`                   | 时间窗口内的探测次数。                                                                                                                                                  |
+| `ha_net_miss=<count>`                | 未收到响应的探测次数。                                                                                                                                                  |
+| `ha_net_age=<ms>`                    | 距上次探测收到响应的时间，从未收到响应时为 `-1`。                                                                                                                       |
 
-`ha_src=native` 表示通过 Panel Assistant 观察到的生命周期状态。本地推断的状态可省略此标记。不使用 MQTT 生命周期来源。
+面板登录 Home Assistant 后，`ha_net` 和 `ha_resp` 字段就会出现，重新连接期间也会保留。当面板上没有任何功能需要该连接，或面板已放弃连接时，这两个字段会消失。
 
-只要面板出于任何原因保持与 Home Assistant 的已认证套接字连接（以 Home Assistant 实体作为环境光或存在状态的数据源，或监视注册表），健康状态行也会报告与 Home Assistant 连接的测量结果。ICMP 回显探测收到过响应后，`ha_net` 和面板警告就会采用该探测基于最近六组探测得出的判定，其中包括路径延迟和丢包情况。如果该探测不受支持或从未收到响应，则回退到依据五分钟内的 WebSocket 探测进行判定：未响应比例超过 5% 且至少有两次未响应时，触发警告；连续两次未响应时，判定为严重。WebSocket 往返延迟单独归类为 `ha_resp`，绝不会触发面板警告。WebSocket 响应性能单独归类为 `ha_resp=<healthy|warning|severe>`：窗口内超过 5% 的响应耗时超过 250 毫秒，且这样的响应至少有两次时，判定为警告；严重等级采用相同规则，但阈值为 1,000 毫秒。这仅用于观察性能。`ha_net_p95=<ms>` 是应用自身 WebSocket ping 探测往返时间按最近秩法计算的第 95 百分位数（尚无探测收到响应时为 `-1`），`ha_net_n=<count>` 是窗口内的探测次数，`ha_net_miss=<count>` 是未收到响应的探测次数，`ha_net_age=<ms>` 则表示距上次探测收到响应已经过了多长时间（从未收到响应时为 `-1`），由此可区分刚建立连接的套接字与已停止探测的数据流。应用启动后的前三分钟只报告 `ha_net=settling`，不作判定，因为启动负载会使往返时间反映面板本身的情况，而非连接情况。单次 WebSocket 未响应或响应时间突增绝不会触发告警。由 Home Assistant 自身引起的故障，例如重启期间关闭或拒绝连接，或拒绝登录，均单独计数，绝不计为丢包。如果某次探测未收到响应，但仍有其他任何帧持续到达，包括先前探测的迟到响应，这表示服务器繁忙，而非路径中断：该情况计为服务器故障，共用套接字保持连接。测量依附于已认证的套接字，而非建立此类连接的意图，因此只有在面板实际连接并登录后才会出现这些标记；一旦面板停止使用该连接（没有凭据、没有功能需要该套接字，或连接已放弃重试），这些标记就会再次消失。重新建立曾经正常连接的套接字时，这些标记会保留，因为必须在故障发生期间报告导致该故障的路径问题。因此，健康判定始终会明确显示，而不会以省略标记来表示。`/diag` 报告在一行 `[ha-network]` 中呈现这两项判定；其中绝不包含 Home Assistant 地址、网络名称或单次测量样本。旁边还会报告对同一路径的第二项独立测量：面板向其 Home Assistant 套接字实际连接的地址发送一小组 ICMP 回显请求，`/diag` 在一行 `[ha-path-probe]` 中呈现结果。此探测间歇运行，而非持续运行；随着路径不断证实自身正常，探测间隔会逐渐延长，一旦出现任何异常迹象就立即回到最短间隔。如果平台不允许应用使用 ICMP 套接字，则报告 `state=unsupported`；在实际收到回显响应之前，报告 `state=unproven`。在此之前的无响应不计为丢包，否则，位于反向代理之后或运行在过滤 ICMP 的主机上的 Home Assistant，即使连接完全正常，也会被显示为网络完全失效。两行诊断信息还会注明**套接字实际连接所用的地址族**（`family=ipv4` 或 `family=ipv6`），适用于所有状态，包括 `unsupported`，因为在没有其他第 3 层证据时，了解面板使用的地址族尤为重要。这不是地址、主机名或网络名称。
+`ha_net` 使用最近六组 ICMP 回显（ping）探测结果，包括延迟和丢包情况。如果不支持 ping 或从未收到 ping 响应，则改用五分钟内的 WebSocket 探测结果：
 
-设置页面可启动 Home Assistant 的正常浏览器登录。返回的链接可打开或复制到隐私浏览窗口，避免在面板输入凭据。Home Assistant 重定向到面板本地回调；ha-paneld 自行交换一次性代码，绝不向浏览器返回访问令牌或刷新令牌。回调与面板其他 HTTP 服务一样，只在通过可信局域网和 Host 检查后可用；它绑定到启动流程的面板地址，十分钟后过期，并发送 `no-store`/`no-referrer` 响应。
+- **警告：** 未响应比例超过 5%，且至少有两次未响应。
+- **严重：** 连续两次未响应。
 
-此服务采用可信局域网模型。它会拒绝非局域网对端和不允许的 Host 标头。对于会更改状态的请求，非空白的 Origin（或作为后备的 Referer）所指的主机和端口必须与 Host 标头一致。主动读取路由有单独的来源检查，普通 GET 请求则跳过来源检查。请将面板 HTTP 服务置于可信网络中，切勿将其直接暴露到互联网。[安全参考](/zh-hans/reference/security/)介绍了完整的安全机制。
+由 Home Assistant 自身引起的故障，例如重启或服务器繁忙，不计为丢包。
+
+<a id="network-lines-in-the-diagnostics-report"></a>
+
+### 诊断报告中的网络信息行
+
+| 行                                            | 含义                                                                                                                                   |
+| --------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| `[ha-network]`                                | `ha_net` 和 `ha_resp` 的判定结果，不包含 Home Assistant 地址、网络名称或单次测量样本。                                                 |
+| `[ha-path-probe]`                             | ping 探测结果。`state=unsupported` 表示 Android 不允许应用执行 ping。`state=unproven` 表示尚未收到任何 ping 响应，这种情况不计为丢包。 |
+| `family=ipv4`、`family=ipv6` 或 `family=none` | `[ha-path-probe]` 的一部分，表示连接 Home Assistant 所用的地址族。`none` 表示未知。                                                    |
+
+<a id="the-rest-api-is-deprecated"></a>
 
 ## REST API 已弃用
 
-`/api/v1` 下的 REST API 已弃用，不再发布其 OpenAPI 参考。通过请求检查后，访问已停用的路径会返回 `410`，JSON 中的 `error` 为 `gone`。在 1.0.8 面板应用中，经集成协商停用的旧版路由也返回此响应。
+`/api/v1` 下的 REST API 已弃用。如果脚本通过这些地址调用面板，请改用面板的 [Home Assistant 实体与服务](#automating-a-panel-from-home-assistant)。
 
-使用 1.1 版面板应用且面板由 Panel Assistant 1.1 接管后，**REST API** 默认关闭。此设置限制直接远程访问；被它拒绝的 HTTP 请求返回 `403`，JSON 中的 `error` 为 `rest_api_off`。面板本地回环访问以及内置页面、健康状态和诊断仍可使用，各自仍需通过相应检查。Panel Assistant 仍可从其已记录的地址发起获准的读取，或使用经过身份验证的恢复读取。从备份恢复时，如果恢复未完成，面板会开启 **REST API**。恢复成功后，当前设置保持不变。请参阅[更新会保护什么](/zh-hans/manage/updates-and-recovery/#更新会保护什么)。请通过 Home Assistant 进行自动化和监控。
+| 响应  | JSON `error`   | 返回条件                  |
+| ----- | -------------- | ------------------------- |
+| `410` | `gone`         | 该路径已停用。            |
+| `403` | `rest_api_off` | **REST API** 设置已关闭。 |
+
+使用 1.1 版面板应用且面板由 Panel Assistant 1.1 接管后，**REST API** 默认关闭。健康状态和诊断仍可访问，但需通过各自的检查。来自面板自身的请求和 Panel Assistant 获准执行的读取操作也一样。
+
+**REST API** 关闭时，从其他设备访问内置页面只能查看内容。请在面板本身或 Panel Assistant 侧边栏中进行更改。
+
+从备份恢复时，如果恢复未完成，面板会开启 **REST API**。恢复完成后，当前设置保持不变。参阅[如果恢复未完成](/zh-hans/manage/updates-and-recovery/#if-a-restore-does-not-complete)。
+
+<a id="pairing-and-discovery"></a>
 
 ## 配对与发现
 
-ha-paneld 通过 `_ha-paneld._tcp.local.` 广播版本、能力、途径和友好名称元数据。每个响应器独有的不透明探测令牌让面板能检查当前广播是否仍在局域网可见；多次未找到后，会在有限重试次数内重建响应器，恢复尝试耗尽时诊断会发出警告。
+面板在您的网络上广播 `_ha-paneld._tcp.local.` 服务，并附带版本、功能、路由和友好名称。如果广播消失且重试失败，诊断会发出警告。

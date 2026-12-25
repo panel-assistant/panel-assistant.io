@@ -1,157 +1,124 @@
 ---
-title: Profiluri de panou în timpul funcționării
-description: Cum descriu profilurile un model de panou Android de perete și cum să scrii, să testezi și să activezi un profil.
+title: Profiluri de panou la rulare
+description: Scrie, testează și activează un profil pentru un model de panou Android de perete.
 sidebar:
   label: Prezentare generală
   order: 0
-sourceCommit: faf4749b709b6d8fed83947ab1c421315c48c77d
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-Profilurile descriu particularitățile unui model de panou Android de perete: cum îl recunoaște ha-paneld, ce drivere hardware compilate poate folosi, caracteristicile cunoscute ale ecranului și senzorilor și variantele care depind de firmware. Profilurile sunt fișiere YAML ușor de citit. Le poți consulta, exporta, edita, importa și activa dintr-o instalare ha-paneld în funcțiune, fără a recompila aplicația Android.
+Un profil este un fișier text YAML. Îi spune aplicației panoului, ha-paneld, cum să recunoască un model de panou și ce drivere integrate să permită.
 
-Această pagină este ghidul practic pentru crearea profilurilor. Consultă [formatul și compatibilitatea](/ro/reference/profiles/format/) pentru modelul documentului, [testarea și depanarea](/ro/reference/profiles/testing/) înainte de a activa comenzile hardware și [ghidul de distribuire și contribuție](/ro/reference/profiles/sharing/) înainte de a publica un profil. Există și un catalog separat de [profiluri ale comunității](/ro/reference/profiles/community/). Aceste fișiere se importă manual; aplicația nu le include în suportul oferit implicit.
+- **Panel Assistant 1.1 cu aplicația de panou 1.1:** [folosește editorul Profiluri din Home Assistant](#panel-assistant-11).
+- **Aplicația de panou 1.0:** [folosește pagina Profil a panoului](#panel-app-10).
 
-Profilurile incluse în aplicație se află în depozitul ha-paneld, la [`app/src/main/assets/device-profiles`](https://github.com/panel-assistant/android/tree/main/app/src/main/assets/device-profiles).
+Pentru a afla versiunea aplicației panoului, deschide `http://<panel-ip>:8888/diag` și citește linia `ha-paneld`.
 
-![Pagina Profile a panoului în 1.0, cu fișierul YAML al unei revizii incluse afișat în editor, marcaje de verificare pentru recomandări de dezactivare a pachetelor, căi root și metadate ale pachetelor WebView, iar mai jos datele observate ale dispozitivului](/screenshots/ui-profile-dark.png)
+Citește mai întâi [lista de verificări pentru testare](/ro/reference/profiles/testing/). Cineva trebuie să fie lângă panou la fiecare test hardware sau de pachete.
 
-<a id="what-a-profile-can-do"></a>
+## Panel Assistant 1.1
 
-## Ce poate face un profil
+1. În Home Assistant, deschide **Toate panourile** → **Profiluri**.
+2. Începe să creezi profilul. Nu lipi conținut peste profilul afișat la deschiderea paginii. Este posibil ca acesta să fie în uz.
+   - **Profil nou:** selectează **Profil nou**, apoi înlocuiește textul inițial cu propriul conținut YAML sau cu un [exemplu](#examples).
+   - **Modificarea unui profil existent:** deschide-l, selectează **Editează o copie**, apoi modifică acea copie. Găsește setarea de modificat în [documentația formatului](/ro/reference/profiles/format/#fields).
+3. La **Verifică pe**, alege panoul, apoi selectează **Verifică**. Consultă rezultatul validării și comparația. Deocamdată nu se schimbă nimic.
+4. Salvarea unei modificări a unui profil partajat poate actualiza toate panourile cărora le este atribuit profilul, inclusiv pe cele deconectate, după reconectare.
 
-Un profil poate selecta drivere și transformări deja furnizate de ha-paneld și poate specifica parametrii lor tipizați. Poate descrie caracteristici hardware, reguli de identificare, variante de firmware, recomandări pentru ecran, funcții candidate și nivelul de privilegii Android care ar putea fi util pe panou.
+   Selectează **Salvează profilul** pentru a-l stoca în Home Assistant. Un profil nou sau copiat trebuie atribuit înainte ca un panou să-l folosească.
 
-Un profil nu poate adăuga cod executabil, comenzi shell, operațiuni ale serviciului auxiliar, apeluri ioctl ale nucleului, biblioteci native sau protocoale hardware noi. Dacă panoul are nevoie de un mecanism care nu apare în editorul de profiluri sau în documentația formatului, mecanismul trebuie mai întâi implementat și verificat în ha-paneld. Această limită permite inspectarea unui fișier YAML primit și împiedică folosirea profilului ca script root arbitrar.
+5. Cu cineva lângă panou, folosește butonul **Încearcă pe** urmat de numele panoului pentru a testa profilul nou sau copiat.
+6. După revenirea aplicației, verifică revizia în execuție și funcțiile disponibile.
 
-Profilurile nici nu acordă privilegii. Un driver privilegiat rămâne indisponibil dacă nu funcționează calea de acces necesară. Vezi [Privilegii: Android standard și căi de acces privilegiat](#authority-standard-android-and-privileged-routes).
+Pentru a reveni la configurația anterioară, găsește panoul la **Panourile tale** și alege **Automat** sau profilul folosit anterior. Opțiunea **Revino la ultimul profil funcțional** din **Recuperare** rămâne dezactivată cât timp panoul are un profil ales de tine.
 
-<a id="quick-start-without-a-development-environment"></a>
+<a id="panel-app-10"></a>
 
-## Pornire rapidă fără mediu de dezvoltare
+## Aplicația de panou 1.0
 
-Ai nevoie de o instalare ha-paneld care acceptă profiluri și de un browser web. Nu ai nevoie de Android Studio, Gradle, Android SDK sau de o copie a depozitului.
-
-**Versiunea publicată 1.0 a aplicației panoului:** folosește pagina separată <span lang="en">**Profile**</span> (Profil) a panoului. În pașii de mai jos, etichetele de pe acea pagină sunt în engleză.
-
-1. Deschide pagina dispozitivului panoului în Home Assistant, selectează **Vizitează**, apoi deschide <span lang="en">**Profile**</span>. Dacă te conectezi direct, folosește portul HTTP raportat de panou (`http://<panel-ip>:8888/profiles` pentru portul implicit).
-2. Dacă ha-paneld recunoaște deja panoul, folosește <span lang="en">**Export**</span> (Exportă) pentru a păstra revizia activă exactă a profilului. Profilurile incluse în aplicație sunt imuabile. <span lang="en">**Fork**</span> (Creează o copie) creează o copie locală independentă pe care o poți edita.
-3. Dacă panoul folosește **Generic**, selectează <span lang="en">**Generate device draft**</span> (Generează o schiță pentru dispozitiv). Schița include amprenta panoului și valori marcate explicit ca necunoscute sau de completat (TODO). Nu face presupuneri despre hardware-ul care necesită privilegii și nu rulează verificări active.
-4. Atribuie profilului un ID stabil cu litere mici și o versiune, completează metadatele despre proveniență și compatibilitate și începe cu reguli de identificare exacte. Folosește [exemplul de mai jos](#examples) și [documentația formatului](/ro/reference/profiles/format/).
-5. Folosește <span lang="en">**Import**</span> (Importă) și <span lang="en">**Validate YAML**</span> (Validează YAML) pentru a previzualiza profilul candidat. Verifică amprenta, căile driverelor și ale componentelor hardware, modificările entităților Home Assistant și privilegiile necesare.
-6. Selectează <span lang="en">**Save revision**</span> (Salvează revizia) pentru a stoca local o revizie imuabilă, inactivă.
-7. Urmează [lista de verificări pentru testare](/ro/reference/profiles/testing/). Asigură-te că cineva se află fizic lângă panou când modifici ecranul, intrările, LED-urile, releele, pachetele sau alte funcții privilegiate. <span lang="en">**Activate**</span> (Activează) cere confirmarea reviziei exacte și repornește aplicația panoului.
-8. După repornire, confirmă revizia activă, funcțiile și entitățile Home Assistant așteptate, apoi testează <span lang="en">**Rollback**</span> (Revino la revizia anterioară). Dacă activarea eșuează, panoul poate reveni la ultima revizie cunoscută ca funcțională.
-
-**Panel Assistant 1.1 cu aplicația de panou 1.1:** deschide **Toate panourile** → **Profiluri** în Home Assistant. Aplicația compatibilă 1.1 a panoului afișează instrucțiuni pentru integrările mai vechi în pagina încorporată.
-
-1. Lipește conținutul YAML în editor. La **Verifică pe**, alege panoul țintă, apoi selectează **Verifică**. Înainte de a salva, consultă rezultatul validării pe panou și comparația. Verificarea nu modifică nici biblioteca, nici panoul în funcțiune.
-2. Selectează **Salvează profilul** pentru a stoca revizia în Home Assistant. Un profil independent nou trebuie atribuit înainte ca un panou să-l folosească. Salvarea unei actualizări a unui profil partajat poate actualiza automat panourile cărora le este atribuit profilul, inclusiv pe cele deconectate, după reconectare.
-3. Cu cineva prezent fizic lângă panou, folosește butonul **Încearcă pe** urmat de numele panoului selectat pentru a testa un profil independent. După revenirea aplicației, verifică revizia în execuție și funcțiile disponibile. Alege panoul la **Instrumente pentru panou**, apoi deschide **Recuperare** pentru a vedea acțiunile disponibile. O atribuire centrală sau politica pentru profilul implicit poate avea prioritate față de o acțiune de recuperare ori o poate împiedica.
-
-Păstrează fișierul YAML exportat ca sursă pe care o poți distribui, împreună cu informațiile despre proveniență și rezultatele testelor hardware făcute în etape.
-
-<a id="examples"></a>
-
-## Exemple
-
-Exemplul [`minimal-community.yaml`](https://github.com/panel-assistant/android/blob/main/docs/profiles/examples/minimal-community.yaml) folosește schema publică a profilurilor. Este material didactic pentru un model fictiv. Oferă un punct de plecare conservator bazat pe Android standard, fără a activa protocoale ale producătorului, căi root sau prin serviciul auxiliar, relee, intrări evdev, pachete de actualizare, stări dorite pentru pachete ori rețete de configurare.
-
-Schimbă ID-ul, proveniența, amprenta exactă, firmware-ul testat și limitările înainte de a verifica profilul pe un panou real. Pentru testare, salvează-l ca revizie inactivă în pagina <span lang="en">**Profile**</span> din versiunea 1.0 sau ca profil independent în editorul **Profiluri** din Panel Assistant 1.1. O potrivire nu atribuie singură un profil al comunității.
-
-Pentru exemple complete folosite în producție, exportă un profil imuabil inclus în aplicație de pe un panou în funcțiune sau citește [fișierele YAML incluse în aplicație](https://github.com/panel-assistant/android/tree/main/app/src/main/assets/device-profiles). Aceste profiluri folosesc aceeași schemă, dar pot selecta drivere privilegiate compilate și pachete gestionate de nucleu, care nu ar trebui copiate fără dovezi de pe hardware.
-
-<a id="the-profile-lifecycle"></a>
-
-## Ciclul de viață al unui profil
-
-ha-paneld tratează conținutul unui profil ca o serie de revizii imuabile. Acesta nu este un obiect de configurare care poate fi editat în timpul funcționării. Ciclul de mai jos descrie catalogul propriu al panoului și starea la pornire, inclusiv fluxul separat din versiunea publicată 1.0.
-
-- **Inclus în aplicație**. Este furnizat cu ha-paneld și este imuabil. Poate fi exportat sau copiat pentru editare.
-- **Revizie locală inactivă**. A fost importată sau creată pe acest panou, validată și salvată. Controlerele în execuție nu o folosesc.
-- **În așteptare**. Revizia exactă a fost acceptată pentru activare, iar serviciul repornește.
-- **Activă**. Revizia folosită pentru a configura senzorii actuali, controlerele hardware, modelul de capabilități al interfeței și informațiile publicate pentru detectarea în Home Assistant.
-- **Ultima revizie cunoscută ca funcțională**. Selecția anterioară verificată, păstrată ca destinație pentru recuperare și revenire manuală după ce noua revizie a pornit complet.
-- **Revenire automată**. Revizia propusă nu s-a activat cu succes și a fost înlocuită automat cu ultima revizie cunoscută ca funcțională.
-
-Salvarea leagă o revizie imuabilă de conținutul YAML exact din previzualizarea validării. Activarea și ștergerea verifică și generația catalogului. Dacă alt browser sau administrator a modificat catalogul între timp, aceste operațiuni sunt refuzate. Reîncarcă și compară din nou înainte de a acționa pe baza stării noi.
-
-Ștergerea unei revizii locale inactive nu schimbă profilul activ pe panou. O revizie activă sau ultima cunoscută ca funcțională nu trebuie ștearsă până când nu există o altă cale validă de recuperare.
-
-<span lang="en">**Use automatic**</span> (Folosește selecția automată) readuce un panou cu profil fixat la identificarea automată dintre profilurile incluse, la următoarea repornire controlată. Reviziile importate și cele ale comunității nu participă niciodată la această alegere. Ele rămân disponibile numai prin activare explicită, cu fixarea reviziei.
+1. În Home Assistant, deschide pagina dispozitivului corespunzător panoului, selectează **Vizitează**, apoi deschide **Profil**. Sau folosește portul HTTP raportat de panou, implicit `http://<panel-ip>:8888/profiles`.
+2. Dacă ha-paneld recunoaște panoul, selectează **Exportă** pentru a păstra profilul activ, apoi **Creează o copie** pentru a obține o copie editabilă. Dacă panoul folosește **Generic**, urmează pașii din [Pornirea de la Generic](#starting-from-generic).
+3. Folosește [documentația formatului](/ro/reference/profiles/format/) pentru a adăuga un ID stabil cu litere mici, o versiune și detalii despre proveniență și compatibilitate. Începe cu reguli de [identificare](#matching) exacte.
+4. Folosește **Importă** și **Validează YAML** pentru a previzualiza profilul. Verifică problemele semnalate la validare, etichetele de risc și diferențele față de profilul activ, inclusiv regulile de identificare, driverele și căile hardware.
+5. Selectează **Salvează revizia**. Revizia salvată rămâne inactivă și nu poate fi editată.
+6. Cu cineva lângă panou, selectează **Activează** și confirmă revizia exactă. Aplicația panoului repornește.
+7. Verifică revizia activă, funcțiile disponibile și entitățile Home Assistant, apoi testează **Revino la revizia anterioară**. Dacă activarea eșuează, panoul poate reveni la ultima revizie cunoscută ca funcțională.
 
 <a id="starting-from-generic"></a>
 
 ## Pornirea de la Generic
 
-`Generic` este profilul de rezervă conservator pentru un panou nerecunoscut. Folosește verificările obișnuite ale funcțiilor Android și verificări sigure în timpul funcționării. Nu presupune existența unor componente ale producătorului, butoane evdev, relee, radiouri, senzori de temperatură și umiditate, pachete de actualizare sau acțiuni asupra pachetelor.
+`Generic` este profilul de rezervă pentru un panou pe care ha-paneld nu îl recunoaște. Folosește verificările obișnuite din Android și teste de detectare sigure. Nu presupune existența unor componente hardware specifice producătorului, cum ar fi relee, butoane sau module radio.
 
-De aceea, Generic este punctul de plecare când creezi un profil pentru comunitate:
+1. În pagina **Profil** din versiunea 1.0, selectează **Generează o schiță pentru dispozitiv**. Schița înregistrează amprenta panoului și marchează valorile necunoscute.
+2. Schița se deschide doar pentru citire. Selectează **Copiază schița pentru editare**.
+3. Adaugă un ID cu un prefix de autor sau organizație, cum ar fi `org.example.wallpanel-x1`. Adaugă versiunea, autorul, sursa, licența, nivelul de maturitate, intervalul versiunilor de firmware testate și limitările cunoscute.
+4. [Definește reguli de identificare](/ro/reference/profiles/format/#match-rules) pentru modelul exact al producătorului sau versiunea exactă a produsului. Evită numele de cipuri precum `px30`, `rk3326`, `rk3566` sau `rk3576`, pe care le pot folosi și alte panouri fără legătură.
+5. Omite componentele hardware necunoscute sau marchează-le ca necunoscute. Numele unui fișier, o ofertă dintr-un magazin sau un driver de nucleu nu dovedește existența componentei hardware.
+6. Adaugă câte o funcție, cu dovezi din [etapele de testare](/ro/reference/profiles/testing/#staged-test-sequence). Pentru fiecare funcție, parcurge pașii 4–7 din [Aplicația de panou 1.0](#panel-app-10) înainte de a o adăuga pe următoarea.
 
-1. În pagina <span lang="en">**Profile**</span> din versiunea publicată 1.0, folosește <span lang="en">**Generate device draft**</span> pentru a prelua modelul, dispozitivul și indicii despre versiunea produsului din datele de compilare disponibile în ha-paneld, împreună cu observații pasive selectate. Înainte de a le distribui, verifică raportul pasiv separat, limitat ca volum și curățat de date sensibile.
-2. Elimină datele sensibile și verifică raportul înainte de a-l distribui. Este destinat asistenței, dar autorul răspunde de eliminarea numelor și adreselor panourilor, detaliilor Home Assistant, datelor de autentificare și conținutului tablourilor de bord.
-3. Începe cu identitatea și proveniența. Folosește un ID stabil cu litere mici, cu un prefix de autor sau organizație, cum ar fi `org.example.wallpanel-x1`. Adaugă versiunea de început a profilului, date despre autor, sursă și licență, nivelul de maturitate, intervalul versiunilor de firmware testate și limitările cunoscute.
-4. Adaugă reguli precise și restrânse pentru amprentă. Modelul producătorului sau un prefix pentru versiunea produsului este de obicei mai sigur decât un alias SoC general, precum `px30`, `rk3326`, `rk3566` sau `rk3576`, pe care îl pot folosi și alte panouri fără legătură.
-5. Omite secțiunile despre funcțiile necunoscute sau marchează-le explicit ca necunoscute. Numele unui fișier, o listare comercială sau un driver de nucleu compilat în firmware nu dovedește că hardware-ul există și funcționează sau că o aplicație Android îl poate accesa.
-6. Adaugă o singură funcție susținută de dovezi odată, apoi validează, compară și testează înainte de a continua.
+Înainte de a distribui o schiță sau un raport, elimină numele panourilor, adresele, detaliile despre Home Assistant, datele de autentificare și conținutul tablourilor de bord. Consultă [confidențialitatea și eliminarea datelor sensibile](/ro/reference/profiles/sharing/#privacy-and-redaction).
 
-Schița lucrează pasiv, doar prin citire. Nu transforma comenzi shell de explorare sau experimente root punctuale în câmpuri ale profilului. Dacă este într-adevăr necesară o nouă verificare activă sau un driver nou, propune o implementare cu domeniu limitat în ha-paneld, cu validare și teste proprii.
+<a id="examples"></a>
 
-<a id="matching-a-panel-safely"></a>
+## Exemple
 
-## Identificarea sigură a unui panou
+- [`minimal-community.yaml`](https://github.com/panel-assistant/android/blob/main/docs/profiles/examples/minimal-community.yaml) este un punct de plecare pentru un panou fictiv. Schimbă ID-ul, proveniența, amprenta, firmware-ul testat și limitările înainte de a verifica profilul.
+- [Profilurile incluse în aplicație](https://github.com/panel-assistant/android/tree/main/app/src/main/assets/device-profiles) sunt exemple complete. Nu copia driverele privilegiate sau artefactele de actualizare din aceste profiluri fără dovezi obținute de pe hardware.
+- [Profilurile comunității](/ro/reference/profiles/community/) sunt fișiere pe care le imporți personal. Pagina respectivă explică ce să verifici înainte de a folosi un astfel de profil.
 
-Identificarea corectă ține de siguranță. O potrivire greșită poate alege un driver nepotrivit sau declara funcții care aparțin unui alt produs construit pe aceeași placă de referință.
+<a id="what-a-profile-can-do"></a>
 
-Preferă identificarea exactă a produsului, în ordinea următoare:
+## Ce poate face un profil
 
-1. modelul producătorului sau numele de cod al dispozitivului, dacă este unic pentru produs;
+Un profil poate defini reguli de identificare, caracteristici hardware, variante de firmware, recomandări pentru ecran și parametri pentru driverele deja incluse în ha-paneld.
+
+Un profil nu poate adăuga cod executabil, comenzi shell, operațiuni ale serviciului auxiliar, apeluri ioctl ale nucleului, biblioteci native sau un protocol hardware nou.
+
+Un profil nu acordă acces root și nu instalează serviciul auxiliar cu acces root. Un driver privilegiat rămâne indisponibil dacă accesul necesar nu funcționează pe panoul aflat în uz.
+
+Nu obține acces root pe un panou doar pentru a satisface cerințele unui profil. Tablourile de bord, asocierea și comenzile Android obișnuite funcționează fără [acces root](/ro/hardware/guides/root-access/).
+
+<a id="matching"></a>
+
+## Identificare
+
+O identificare greșită poate duce la selectarea unui driver nepotrivit. Folosește cea mai precisă regulă posibilă:
+
+1. un model al producătorului sau un nume de cod care identifică în mod unic produsul;
 2. un format exact al versiunii produsului sau un prefix strict ancorat;
 3. o combinație de câmpuri independente din datele de compilare;
-4. un alias general pentru SoC sau pentru platforma de referință, doar ca soluție de compatibilitate aleasă în mod deliberat.
+4. un nume general de cip sau de platformă de referință, doar ca soluție de rezervă aleasă în mod deliberat.
 
-Acordă fiecărui grup cu potrivire exactă o prioritate a ramurii mai mare decât alternativei generale. ha-paneld compară mai întâi prioritatea grupului potrivit, apoi pe cea a profilului. Dacă profilurile incluse rămân la egalitate, alege Generic ca opțiune sigură. Prioritățile reproduc ordinea deliberată a ramurilor. Amprenta trebuie să rămână precisă.
+Acordă fiecărui grup de reguli exacte o prioritate mai mare decât cea a grupului de rezervă cu reguli generale. Se compară mai întâi prioritatea grupului, apoi cea a profilului. Dacă profilurile incluse rămân la egalitate, se folosește Generic.
 
-Reviziile comunității și cele importate nu participă niciodată la identificarea automată nativă a panoului, chiar dacă se potrivesc exact. Potrivirea îl ajută pe administrator să evalueze fișierul. În fluxul separat al panoului, numai activarea explicită fixează revizia locală și amprenta hash exacte. Un panou gestionat urmează profilul care i-a fost atribuit din bibliotecă sau profilul implicit comun care i se aplică.
+Panoul nu alege niciodată automat un profil importat sau al comunității. Pe un panou independent, activează-l manual. Un panou gestionat folosește profilul care i-a fost atribuit sau profilul implicit partajat care i se aplică.
 
-Pentru o diferență acceptată în aceeași familie hardware, cum ar fi o etichetă de produs sau o regulă de densitate, folosește un câmp de strategie denumit și definit de nucleu. Formatul nu are un limbaj general de expresii și nu permite modificarea arbitrară a variantelor. Scara, polaritatea și comportamentul binar sau pe interval al proximității sunt excluse în mod deliberat din strategiile de profil. Profilul poate include o calibrare măsurată în `sensors.proximity_calibration`, în funcție de verificările sursei efectuate în timpul funcționării. Folosește profiluri separate când strategiile disponibile nu pot descrie o diferență reală de achiziție a datelor, de driver, de limite ale privilegiilor sau de recuperare.
+<a id="profile-states-on-the-panel"></a>
 
-<a id="authority-standard-android-and-privileged-routes"></a>
+## Stările profilului pe panou
 
-## Privilegii: Android standard și căi de acces privilegiat
+| Stare                                       | Semnificație                                                                                           |
+| ------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| **Inclus în aplicație**                     | Este furnizat cu ha-paneld și disponibil doar pentru citire. Îl poți exporta sau copia pentru editare. |
+| **Revizie locală inactivă**                 | Este salvată pe acest panou, dar nu este în uz.                                                        |
+| **În așteptare**                            | Revizia a fost acceptată pentru activare, iar serviciul repornește.                                    |
+| **Activă**                                  | Panoul folosește această revizie.                                                                      |
+| **Ultima revizie cunoscută ca funcțională** | Selecția anterioară verificată, păstrată pentru recuperare și revenire manuală.                        |
+| **Revenire automată**                       | Activarea a eșuat, iar revizia a fost înlocuită cu ultima revizie cunoscută ca funcțională.            |
 
-Profilurile descriu mecanisme posibile. Verificările în timpul funcționării stabilesc dacă panoul le poate folosi.
+**Folosește selecția automată** readuce un panou cu profil fixat la selecția automată dintre profilurile incluse, la următoarea repornire controlată.
 
-<a id="standard-android"></a>
-
-### Android standard
-
-Începe aici. Afișarea tabloului de bord, asocierea cu Panel Assistant, senzorii Android obișnuiți, reglarea luminozității, sunetul, navigarea și interfața web locală nu cer acces root. Pentru un profil nou, verifică mai întâi identitatea și funcționarea cu Android standard, apoi adaugă eventual un driver privilegiat.
-
-<a id="vendor-root-or-the-ha-paneld-helper"></a>
-
-### Acces root de la producător sau serviciul auxiliar ha-paneld
-
-Un driver compilat poate avea nevoie de o cale funcțională prin `su` oferită de producător sau de serviciul auxiliar cu acces root al ha-paneld, instalat separat. Declararea cerinței nu creează calea respectivă, nu instalează serviciul și nu îi extinde lista de operațiuni permise. Serviciul auxiliar acceptă doar comenzi compilate, cu limite definite, și autentifică celălalt capăt al conexiunii. Profilul îi transmite parametri validați pentru aceste comenzi, niciodată textul comenzilor.
-
-Nu recomanda obținerea accesului root pe un dispozitiv livrat fără root doar pentru a satisface cerințele unui profil. Documentează exact funcțiile care rămân disponibile. Consultă [Acces root](/ro/hardware/guides/root-access/) (în engleză) pentru aspectele legate de hardware.
+Nu șterge o revizie activă sau ultima revizie cunoscută ca funcțională până când nu există o altă cale validă de recuperare.
 
 <a id="updating-an-installed-profile"></a>
 
 ## Actualizarea unui profil instalat
 
-Versiunea conținutului profilului și versiunea schemei documentului au roluri diferite. Mărește versiunea profilului când se schimbă informațiile despre hardware sau comportamentul acestuia. Versiunea schemei se schimbă numai când ha-paneld modifică limbajul documentului.
+1. Mărește numărul versiunii profilului când se schimbă informațiile despre hardware sau comportamentul acestuia.
+2. Înainte de a salva o actualizare, compar-o cu revizia activă și citește raportul de compatibilitate. În Panel Assistant 1.1, salvarea unui profil partajat poate actualiza automat panourile cărora le este atribuit.
+3. Repetă [etapele de testare](/ro/reference/profiles/testing/#staged-test-sequence) relevante chiar și după o modificare minoră a oricăruia dintre următoarele elemente:
+   - reguli de identificare, drivere privilegiate sau căi;
+   - variante de firmware, pachete, rețete sau artefacte de actualizare.
 
-Înainte de a salva o actualizare, compar-o cu revizia activă și citește raportul de compatibilitate. Pentru un profil partajat în editorul Panel Assistant 1.1, verifică modificarea înainte de salvare, deoarece panourile cărora le este atribuit pot trece automat la noua revizie. După o actualizare, ha-paneld validează din nou profilurile instalate înainte de a le folosi. Un fișier care necesită un nucleu mai nou, un driver indisponibil sau o schemă viitoare neacceptată nu poate deveni activ.
-
-Tratează ca semnificativă pentru comportament orice modificare a identificării, unui driver privilegiat, unei căi, unei variante de firmware, stării dorite pentru pachete, selecției unei rețete sau a unui pachet de actualizare gestionat de nucleu, chiar dacă diferența din YAML este mică. Repetă etapele de testare relevante și mărește versiunea profilului.
-
-<a id="next-steps"></a>
-
-## Pașii următori
-
-- [Formatul profilurilor și compatibilitatea](/ro/reference/profiles/format/)
-- [Testare și depanare](/ro/reference/profiles/testing/)
-- [Distribuirea profilurilor și contribuții](/ro/reference/profiles/sharing/)
-- [Arhitectura profilurilor de dispozitiv](/ro/reference/profiles/architecture/)
-- [Modelul de securitate](/ro/reference/security/)
-- [Hardware-ul panourilor](/ro/hardware/)
+După o actualizare a aplicației, ha-paneld verifică din nou profilurile instalate. Un profil nu poate deveni activ dacă necesită o versiune mai nouă a aplicației, un driver indisponibil sau o schemă neacceptată.

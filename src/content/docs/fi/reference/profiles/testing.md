@@ -1,18 +1,23 @@
 ---
 title: Profiilien testaus ja vianmääritys
-description: Paneeliprofiilin vaiheittainen testaus oikealla laitteella, kerättävä näyttö ja palautuminen, kun ehdokas ei toimi.
-sourceCommit: faf4749b709b6d8fed83947ab1c421315c48c77d
+description: Näin testaat paneeliprofiilia oikealla laitteella, kirjaat tulokset ja palautat paneelin toimintakuntoon ongelmatilanteissa.
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-Validi YAML-tiedosto ei vielä ole laitteella vahvistettu profiili. Validointi osoittaa, että ha-paneld voi tulkita dokumentin rakenteen turvallisesti. Vaiheittainen testaus osoittaa, kuvaavatko tiedot ja valitut ajurit fyysistä paneelia.
+Testaa profiilia vaiheittain paneelilla, jonka näet ja johon voit koskea. Validointi tarkistaa vain, että tiedosto on turvallista lukea. Se ei varmista, että profiili kuvaa paneeliasi oikein.
 
 <a id="before-activation"></a>
 
 ## Ennen käyttöönottoa
 
-Varmista, että joku voi nähdä paneelin ja koskea siihen aina, kun ehdokas vaikuttaa näytön virtaan, syötteen sieppaukseen, ledeihin, releisiin, käynnistyssovellukseen, paketteihin tai korotettujen oikeuksien laitteistotoimintoihin. Älä käynnistä etäpaneelia uudelleen, poista sen sovelluksia tai kirjoita sen laiteohjelmistoa profiilitestin osana. Älä käynnistä uudelleen PIN-koodilla lukittua etäpaneelia. Androidin tiedostokohtainen salaus voi estää ha-paneldin käynnistymisen ennen lukituksen avaamista.
+Älä käynnistä etäpaneelia uudelleen, poista paneelisovellusta tai asenna laiteohjelmistoa etänä profiilin testauksen yhteydessä. Uudelleenkäynnistyksen jälkeen ha-paneld ei välttämättä käynnisty PIN-koodilla lukitussa paneelissa ennen kuin joku avaa lukituksen.
 
-Varmista, että käytössä oleva versio toimii ja palautuskohde on kunnossa ennen muutoksen valmistelua. Käytä julkaistun paneelisovelluksen 1.0 erillistä <span lang="en">**Profile**</span>-sivua. Jos käytät Panel Assistant 1.1:tä ja paneelisovellusta 1.1, avaa **Kaikki paneelit** → **Profiilit**, valitse paneeli kohdassa **Paneelin työkalut** ja avaa **Palautus**. Vie tai säilytä käytössä olevan version ja ehdokkaan tarkka YAML. Varmista ennen näytön toiminnan testausta, että paneeli on tavoitettavissa paikallisesta hallintakäyttöliittymästä ja että siinä on määritetty tavallinen kojelauta.
+1. Avaa käyttämäsi version profiiliasetukset:
+   - **Paneelisovellus 1.0:** paneelin **Profiili**-sivu.
+   - **Panel Assistant 1.1 ja paneelisovellus 1.1:** **Kaikki paneelit** → **Profiilit**. Valitse paneeli kohdassa **Paneelin työkalut** ja avaa **Palautus**.
+2. Varmista, että nykyinen profiili toimii, ja tarkista, mihin profiiliin voit palata.
+3. Säilytä tarkat YAML-kopiot käytössä olevasta ja uudesta revisiosta.
+4. Varmista, että saat auki [paneelin paikallisen sivun](/fi/home-assistant/connect-a-panel/#open-the-status-page) ja että tavallinen kojelauta on määritetty.
 
 <a id="staged-test-sequence"></a>
 
@@ -20,128 +25,147 @@ Varmista, että käytössä oleva versio toimii ja palautuskohde on kunnossa enn
 
 <a id="stage-1-identity-and-matching-only"></a>
 
-### Vaihe 1: tunnistetiedot ja tunnistus
+### Vaihe 1: vain tunnistetiedot ja tunnistus
 
-Aloita metatiedoista, vaatimuksista ja tarkoista tunnistussäännöistä. Jätä valinnainen laitteisto pois. Tuo ja validoi 1.0-version <span lang="en">**Profile**</span>-sivulla ottamatta profiilia käyttöön. Valitse Panel Assistant 1.1:n editorissa kohde kohdassa **Tarkistuspaneeli** ja valitse **Tarkista**, jotta voit validoida ja verrata tallentamatonta YAMLia kyseisessä paneelissa. Varmista, että kohteen tunnistetiedot täsmäävät ja samankaltaiset laitteet eivät, erityisesti samaa Rockchip-referenssimallia käyttävät paneelit. Jos profiilissa on myös yleinen varasääntö, anna sille pienempi haaran prioriteetti ja testaa profiilien välinen osuma, jossa toisen tuotteen tarkan säännön pitää voittaa.
+1. Aloita metatiedoista, vaatimuksista ja tarkoista [tunnistussäännöistä](/fi/reference/profiles/format/#match-rules). Jätä valinnainen laitteisto pois.
+2. Tarkista YAML ottamatta profiilia käyttöön.
+   - **1.0:** tuo ja validoi YAML.
+   - **1.1:** valitse paneeli kohdassa **Tarkistuspaneeli** ja valitse **Tarkista**.
+3. Varmista, että oma paneelisi täsmää sääntöihin, mutta samankaltaiset paneelit eivät. Tarkista erityisesti samaa Rockchip-referenssimallia käyttävät paneelit. Aseta laajojen varasääntöryhmien haarojen prioriteetti alemmaksi ja testaa, että toisen tuotteen tarkka sääntö menee niiden edelle.
+4. Tallenna profiili ja ota se sitten käyttöön.
+   - **1.0:** tallenna paikallinen revisio ensin passiivisena ja ota se sitten käyttöön.
+   - **1.1:** tallenna itsenäinen profiili ja määritä se sitten testipaneelille. Jaetun profiilin muutosten tallentaminen voi päivittää kaikki sitä seuraavat paneelit.
+5. Varmista, että haluttu revisio on käytössä ja perustoiminnot toimivat edelleen.
+6. Varmista kokeilemalla, että voit palata edelliseen profiiliin.
+   - **1.0:** valitse **Palauta edellinen versio**.
+   - **1.1:** etsi paneeli kohdasta **Omat paneelit** ja valitse sen aiempi profiili tai **Automaattinen**.
 
-Ota ensin käyttöön tämä suppea versio. Tallenna 1.0-versiossa passiivinen paikallinen versio ennen käyttöönottoa. Panel Assistant 1.1:n hallitussa työnkulussa tallenna itsenäinen profiili ennen sen määrittämistä testipaneelille. Jaetun profiilin muutosten tallentaminen voi päivittää sitä seuraavat paneelit. Varmista, että palvelu palaa käyttöön, haluttu versio on käynnissä, Generic-profiilille turvalliset ominaisuudet toimivat ja palautus vie edelliseen versioon. Tarkista voimassa oleva keskitetty määritys tai oletus ennen kuin luotat hallitun paneelin pysyvän palautetussa versiossa.
+Versiossa 1.1 **Palauta viimeksi toiminut profiili** ei ole käytettävissä, kun paneelille tai paneelityypille on määritetty profiili. Noudata silloin kohdan 6 ohjeita.
 
 <a id="stage-2-standard-android-capabilities"></a>
 
 ### Vaihe 2: Androidin vakiotoiminnot
 
-Lisää näyttöä ja antureita kuvaavat tiedot sekä Androidin tavalliset mekanismit. Tarkista kirkkaus, ääni, navigointi, kojelaudan renderöinti, Androidin tarjoamat valo- ja läheisyysanturit sekä ominaisuusraportti. Profiilin pitää toimia ilman valinnaista anturia, jos Android ei tarjoa sitä.
+Lisää näyttöä ja antureita kuvaavat tiedot sekä Androidin tavalliset toiminnot. Tarkista kirkkaus, ääni, navigointi, kojelauta, valo- ja läheisyysanturit sekä ominaisuusraportti.
 
 <a id="stage-3-passive-candidates-and-read-only-evidence"></a>
 
-### Vaihe 3: mahdolliset laitereitit ja vain luettavat havainnot
+### Vaihe 3: passiivisesti tunnistetut ehdokkaat ja pelkästään lukemalla saadut havainnot
 
-Lisää passiivisella diagnostiikalla perusteltuja mahdollisia reittejä tai laiteohjelmistovariantteja. Vertaa ilmoitettuja ja ajon aikana havaittuja tuloksia diagnostiikassa. Sovellukseen käännetty ajuri tai laiteohjelmistosta löydetty solmun nimi ei riitä. Kohdepaneelin on tarjottava todellinen rajapinta ja sallittava sen käyttö.
+Lisää mahdollisia laitepolkuja tai laiteohjelmistoversioita, joita passiivisen diagnostiikan havainnot tukevat. Vertaa ilmoitettuja ja ajon aikana havaittuja tuloksia. Pelkkä laiteohjelmistosta löytynyt nimi ei riitä todisteeksi. Paneelin on tarjottava kyseinen kohde ja sallittava sen käyttö.
 
 <a id="stage-4-one-user-visible-hardware-control-at-a-time"></a>
 
 ### Vaihe 4: yksi käyttäjälle näkyvä laiteohjaus kerrallaan
 
-Testaa yhtä lediä, painiketta, relettä tai näyttömekanismia versiota kohden. Varmista, että fyysinen tulos on nähtävissä ja että palautus onnistuu uudesta ohjaimesta riippumatta. Jos ehdokas sammuttaa näytön, vahvista ensin paikallinen herätystapa, kuten kosketus tai fyysinen painike, ennen kuin luotat Home Assistantiin tai läheisyysanturiin. ha-paneld ei saa koskaan jättää paneelia pimeäksi ja reagoimattomaksi.
+Testaa yhtä lediä, painiketta, relettä tai näytön ohjaustoimintoa revisiota kohden. Varmista, että palautus onnistuu ilman uutta ohjaustoimintoa.
 
-Varmista syöttölaitteiden tapahtumasolmu, tyyppi, koodi, painallus- ja vapautustapahtumat sekä se, estääkö laitteen varaaminen yksinomaiseen käyttöön olennaisen Android-toiminnon. Älä varaa virta- tai navigointisyötettä vain siksi, että tapahtuman numero näyttää sopivalta.
-
-Käytä releille ja verkkovirtaan kytketyille laitteille sähköisesti turvallista testikuormaa paikalla olevan henkilön valvonnassa. Tarkista sekä katkaisu että kytkentä. Älä päättele fyysisen releen olemassaoloa pelkkien näennäisten sysfs-solmujen perusteella.
+- **Näytön sammutus:** varmista ensin kokeilemalla, että kosketus tai fyysinen painike herättää paneelin. Herätys Home Assistantista tai läheisyysanturilla ei riitä.
+- **Painikkeet ja muut syötteet:** varmista tapahtumasolmu, tapahtuman tyyppi ja koodi sekä toiminta painettaessa ja vapautettaessa. Tarkista, estääkö syötteen varaaminen yksinomaiseen käyttöön jonkin olennaisen Android-toiminnon. Älä koskaan varaa virta- tai navigointisyötettä pelkän tapahtumanumeron perusteella.
+- **Releet ja verkkovirtaan kytketyt laitteet:** pysy paneelin luona ja käytä sähköisesti turvallista testikuormaa. Tarkista sekä katkaisu että kytkentä. Älä koskaan päättele releen olemassaoloa pelkkien sysfs-solmujen perusteella.
 
 <a id="stage-5-authority-dependent-behaviour"></a>
 
 ### Vaihe 5: käyttöoikeuksista riippuva toiminta
 
-Testaa määritettyä korotettujen oikeuksien reittiä vasta, kun tavallinen reitti toimii. Varmista ajonaikainen käyttöoikeus erillään profiilin määrityksestä.
-
-Root- tai apupalvelureittiä käyttävä ajuri saa käyttää vain siihen käännettyä toimintoa ja validoituja parametreja. Testaa tavallisina virhetilanteina puuttuva apupalvelu, torjuttu `su`, saavuttamaton solmu ja virheellinen paluulukema.
+Testaa root- tai apupalvelureittiä vasta, kun kaikki edellä kuvattu toimii. Tarkista, että reitti on käytettävissä. Testaa sitten tilanteet, joissa apupalvelu puuttuu, `su` on estetty, solmuun ei pääse tai paluulukema on virheellisessä muodossa. Jokaisessa tilanteessa toiminnon pitäisi epäonnistua turvallisesti.
 
 <a id="stage-6-restart-upgrade-and-recovery"></a>
 
 ### Vaihe 6: uudelleenkäynnistys, päivitys ja palautus
 
-Käynnistä ha-paneld uudelleen profiilin käyttöönottotyönkululla. Testaa tavallinen laitteen uudelleenkäynnistys vain, kun joku on laitteen luona ja uudelleenkäynnistys on muuten turvallinen. Varmista, että valittu versio palaa käyttöön, käyttöoikeuden menetys raportoidaan ja hallintakäyttöliittymä toimii edelleen ajurin tarkistuksen epäonnistuttua.
-
-Esikatsele tarkoituksella virheellistä tai yhteensopimatonta ehdokasta ja varmista, ettei sitä voi ottaa käyttöön tavallisen työnkulun kautta. Paneelin oman validoinnin esikatselun pitää onnistua 1.0-versiossa ennen <span lang="en">**Save revision**</span> -toimintoa. Valitse Panel Assistant 1.1:n editorissa kohdepaneelille **Tarkista** ennen tallennusta tai määritystä. Testaa kehitysympäristössä myös tilanne, jossa asennetusta versiosta tulee yhteensopimaton ytimen päivityksen jälkeen, ja varmista automaattinen palautus viimeksi toimivaksi todettuun versioon. Tarkista, että ominaisuuksien muutos sekä lisää uudet että poistaa vanhentuneet Home Assistantin löytämät entiteetit.
+1. Käynnistä ha-paneld uudelleen vaihtamalla edelliseen profiiliin ja takaisin. Käynnistä paneeli uudelleen vain, jos olet sen vieressä ja uudelleenkäynnistys on muuten turvallista.
+2. Varmista, että valittu revisio palaa käyttöön, käyttöoikeuden menetyksestä ilmoitetaan ja paneelin paikallinen sivu toimii edelleen ajurin tarkistuksen epäonnistuttua.
+3. Varmista, että ominaisuuksien muutokset lisäävät uudet Home Assistant -entiteetit ja poistavat vanhat.
 
 <a id="what-to-record"></a>
 
 ## Mitä kirjataan
 
-Kirjaa jokaisesta testatusta toiminnosta hyödylliset tiedot:
+Osoitteessa `http://<panel-ip>:8888/diag` näkyvät paneelin tunnistetiedot, versiot ja ominaisuudet.
 
 - Paneelin valmistaja, malli ja tarkka Androidin tuoteversiomerkkijono.
-- Profiilin tunniste, versio, tarkka revisio ja sisällön tiiviste.
+- Profiilin tunniste, versio, revisio ja sisällön tiiviste.
 - ha-paneld-versio.
 - Android-versio ja ABI.
-- Todella käytettävissä oleva käyttöoikeusreitti: Androidin vakiotoiminto, apupalvelu, valmistajan `su` tai erikseen määritelty vaihtoehto.
-- Ajurin valintaa tukevat passiivisen diagnostiikan havainnot.
+- Tosiasiallisesti käytettävissä oleva käyttöoikeusreitti: Androidin vakio-oikeudet, apupalvelu, valmistajan `su` tai erikseen määritelty vaihtoehto.
+- Ajurin valintaa tukevat diagnostiikan havainnot.
 - Havaittu fyysinen tulos ja palautuksen tulos.
 - Testatut laiteohjelmistoversiot ja tärkeät testaamattomat versiot.
-- Puuttuvat, torjutut tai rajoittuneet ominaisuudet.
+- Puuttuvat, estetyt tai rajoitetusti toimivat ominaisuudet.
 
-Älä julkaise paneelien osoitteita tai tunnuksia, Wi-Fi-tietoja, MQTT-tunnuksia, Home Assistantin URL-osoitteita tai tunnisteita, kojelautasisältöä tai pakettien ja sovellusten yksityisiä tietoja.
+Älä julkaise paneelien osoitteita tai tunnisteita, Wi-Fi-tietoja tai MQTT-tunnuksia. Jätä pois Home Assistantin URL-osoitteet, käyttöoikeustunnukset, kojelaudan sisältö ja sovellusten yksityiset tiedot.
 
 <a id="troubleshooting"></a>
 
 ## Vianmääritys
 
+<a id="the-panel-is-dark-or-unresponsive"></a>
+
+### Paneeli on pimeä tai ei reagoi
+
+Lopeta testaus. Palauta toisella laitteella viimeksi toimivaksi todettu profiili [vaiheen 1](#stage-1-identity-and-matching-only) kohdan 6 ohjeiden mukaan. Jos palautus ei onnistu tai näyttö pysyy pimeänä, palauta kirkkaus tai taustavalo ohjeen [Jumiutuneen paneelin palautus](/fi/hardware/guides/rescue-a-stuck-panel/) avulla.
+
+Älä jätä käyttöön profiilia, joka voi jättää näytön pimeäksi ilman mahdollisuutta herättää sitä paneelista.
+
 <a id="the-yaml-will-not-import"></a>
 
 ### YAMLin tuonti epäonnistuu
 
-Käytä virheen ilmoittamaa kenttäpolkua sekä riviä ja saraketta. Tavallisia syitä ovat kaksoisavaimet, sisennysvirheet, tuntemattomat kentät, vääräntyyppinen yksittäinen arvo, tukematon luetteloarvo tai ajuritunnus tai uudemmalle skeemalle luotu dokumentti. Älä kierrä tuntematonta kenttää siirtämällä sitä toiseen osioon. Validoi kohdepaneelin skeemaa ja ajuriluetteloa vasten.
+Siirry virheilmoituksessa mainittuun kenttäpolkuun sekä ilmoitetulle riville ja sarakkeeseen. Tarkista, onko tiedostossa päällekkäisiä avaimia, sisennysvirheitä, tuntemattomia kenttiä, vääräntyyppisiä arvoja, tukemattomia ajureita tai asetuksia tai uudempi skeema. Vertaa kenttiä [muodon kuvaukseen](/fi/reference/profiles/format/).
 
 <a id="validation-says-the-profile-needs-a-newer-core-or-missing-driver"></a>
 
-### Validointi ilmoittaa uudemman ytimen tarpeesta tai puuttuvasta ajurista
+### Validoinnin mukaan profiili tarvitsee uudemman ytimen tai puuttuvan ajurin
 
-Nykyinen ha-paneld-koontiversio ei voi tulkita pyydettyä toimintaa turvallisesti. Päivitä ha-paneld yhteensopivaan julkaisuun tai muokkaa profiili käyttämään vain todella tarvitsemiaan mekanismeja. Apupalvelun asentaminen tai root-käyttöoikeuksien myöntäminen ei lisää ajuria, jota ei ole käännetty sovellukseen.
+Päivitä ha-paneld yhteensopivaan julkaisuun tai poista profiilista tarpeettomat osat. Apupalvelun asentaminen tai root-käyttöoikeuksien myöntäminen ei lisää puuttuvaa ajuria.
 
 <a id="the-profile-does-not-match"></a>
 
 ### Profiili ei täsmää
 
-Vertaa luonnoksen tunnistetietoja täsmälleen sääntöön, mukaan lukien valmistajan välimerkit ja tuoteversion muoto. Korjaa ensisijaisesti rajattu sääntö. Jos mukana toimitetut profiilit jäävät tasan, paneeli valitsee varmuuden vuoksi Genericin. Tarkista näyttö ja tarkkojen sääntöjen käsittely ennen varasääntöjä. Älä nosta prioriteetteja sokkona. Paikallinen versio tai yhteisöversio tarvitsee erillisen valinnan tunnistusprioriteetista riippumatta.
+Vertaa [luonnoksen sormenjälkeä](/fi/reference/profiles/#starting-from-generic) tarkasti sääntöön. Tarkista myös valmistajan nimen välimerkit ja tuoteversion muoto. Korjaa rajattu sääntö sen sijaan, että lisäisit piirille laajasti täsmäävän aliaksen. Jos kaksi mukana toimitettua profiilia saa saman tuloksen, paneeli käyttää Generic-profiilia. Korjaa järjestys niin, että tarkat säännöt käsitellään ennen varasääntöjä.
+
+Paneeli ei koskaan valitse paikallista tai yhteisön profiilia tunnistusprioriteetin perusteella. Ota profiili itse käyttöön itsenäisessä paneelissa. Hallittu paneeli käyttää sille määritettyä profiilia tai sitä koskevaa jaettua oletusprofiilia.
 
 <a id="the-profile-validates-but-a-capability-is-unavailable"></a>
 
 ### Profiili validoituu, mutta ominaisuus ei ole käytettävissä
 
-Validointi vahvistaa määrityksen ja parametrit. Tarkista ajonaikaisen tarkistuksen tulos ja käyttöoikeudet. Solmu saattaa puuttua tästä laiteohjelmistosta, SELinux voi estää sovellusta käyttämästä sitä, määritetty korotettujen oikeuksien reitti voi puuttua tai myyntimallissa ei ole toisen tuoteversion laitteistoa.
+Tarkista [tilasivun](/fi/home-assistant/connect-a-panel/#open-the-status-page) **Ominaisuudet**-kortti. Solmu saattaa puuttua laiteohjelmistosta, Androidin suojaus (SELinux) voi estää sovelluksen pääsyn siihen tai korotettujen oikeuksien reitti ei ehkä ole käytettävissä. Mallistasi saattaa puuttua tarvittava laitteisto.
 
 <a id="activation-returns-pending-and-the-page-disconnects"></a>
 
 ### Käyttöönotto jää odottamaan ja sivun yhteys katkeaa
 
-Tilapäinen katkos kuuluu palvelun uudelleenkäynnistykseen. Julkaistun 1.0-version <span lang="en">**Profile**</span>-sivu kyselee palvelun kuntoa ja profiililuetteloa. Yhdistä takaisin samaan paneeliin ja varmista, tuliko ehdokas käyttöön, jäikö se hetkeksi odottamaan vai palautuiko edellinen versio automaattisesti. Tarkista Panel Assistant 1.1:n editorin ilmoittama käytössä oleva versio, kun paneeli on jälleen yhteydessä. Pelkkä tallennettu määritys ei vahvista käyttöönottoa.
+Lyhyt yhteyskatkos on normaali sovelluksen käynnistyessä uudelleen. Muodosta yhteys uudelleen ja tarkista, onko uusi profiili käytössä, odottaako se käyttöönottoa vai palautuiko edellinen profiili automaattisesti. Tarkista versiossa 1.1, minkä version paneeli ilmoittaa olevan käytössä. Pelkkä tallennettu määritys ei vahvista käyttöönottoa.
 
 <a id="the-candidate-auto-rolled-back"></a>
 
-### Ehdokas palautui automaattisesti
+### Edellinen versio palautui automaattisesti
 
-Pidä viimeksi toimivaksi todettu versio käytössä. Tarkista keskitetysti hallitussa paneelissa, voiko määritys tai jaettu oletus ohittaa tai estää palautustoiminnon. Vie tai säilytä epäonnistunut ehdokas ja tarkasta käyttöönoton diagnostiikka ennen uuden version muokkausta. Älä yritä ottaa samoja tavuja käyttöön toistuvasti. Rajaa muutos yhteen ominaisuuteen, varmista vaatimukset ja käyttöoikeudet ja testaa uudelleen.
+1. Pidä viimeksi toimivaksi todettu revisio käytössä. Tarkista versiossa 1.1, voiko määritys tai jaettu oletus ohittaa tai estää palautuksen.
+2. Vie tai säilytä profiili, jonka käyttöönotto epäonnistui, ja lue käyttöönoton diagnostiikkatiedot. Älä yritä ottaa samaa tiedostoa käyttöön toistuvasti.
+3. Rajaa muutos yhteen ominaisuuteen, varmista sen vaatimukset ja käyttöoikeudet ja testaa se sitten uutena revisiona.
 
 <a id="a-save-preview-or-activation-is-stale"></a>
 
 ### Tallennuksen esikatselu tai käyttöönotto on vanhentunut
 
-Validoi muuttumaton YAML uudelleen 1.0-version <span lang="en">**Profile**</span>-sivulla, jos esikatselu on vanhentunut. Yritä sitten uudelleen valinnalla <span lang="en">**Save revision**</span>. Paneeli käyttää tallennuksessa lyhytikäistä ja kertakäyttöistä tunnistetta, joka on sidottu tarkkoihin YAML-tavuihin. Jos käyttöönotto ilmoittaa luetteloversion vanhentuneen, päivitä luettelo, vertaa uudelleen ja yritä ottaa käyttöön tarkastamasi täsmällinen versio. Jos joku muu on päivittänyt jaetun version Panel Assistant 1.1:n editorissa, lataa se uudelleen ja vertaa tai säilytä luonnos itsenäisenä valitsemalla **Muokkaa kopiota**.
+- **1.0, tallennus:** validoi YAML uudelleen muuttamatta sitä ja kokeile sitten uudelleen toimintoa **Tallenna revisio**.
+- **1.0, käyttöönotto:** päivitä luettelo, vertaa uudelleen ja ota sitten käyttöön juuri se revisio, jonka tarkistit.
+- **1.1:** jos joku muu on muuttanut jaettua profiilia, lataa se uudelleen ja vertaa vielä kerran. Jos haluat säilyttää oman luonnoksesi, valitse **Muokkaa kopiota**.
 
 <a id="the-local-profile-catalogue-is-full"></a>
 
 ### Paikallinen profiililuettelo on täynnä
 
-Vie vielä tarvitsemasi versiot ja poista vanhentuneet passiiviset paikallisversiot. Luettelo rajaa versioiden kokonaismäärää, yhden profiilitunnuksen versioiden määrää ja YAML-tavujen yhteismäärää. Käytössä olevaa, odottavaa tai viimeksi toimivaksi todettua versiota ei voi poistaa. Ota korvaava versio käyttöön ja varmista sen toimivuus ennen suojatun palautuskohteen käytöstä luopumista.
+Vie versiossa 1.0 kaikki vielä tarvitsemasi revisiot ja poista sitten vanhat passiiviset paikalliset revisiot **Profiili**-sivulla. Käytössä olevaa, odottavaa tai viimeksi toimivaksi todettua revisiota ei voi poistaa.
+
+Paneelisovellus 1.1 poistaa profiilin aiemmin tuodut revisiot, kun Panel Assistantista saatu uudempi revisio on käytössä. Se säilyttää palautukseen tarvittavat revisiot. **Poista tämä versio…** poistaa vain Home Assistantin kopion.
 
 <a id="home-assistant-still-shows-a-removed-entity"></a>
 
 ### Home Assistant näyttää edelleen poistetun entiteetin
 
-Anna uudelleenkäynnistetyn paneelisovelluksen muodostaa yhteys uudelleen, jotta siivous saavuttaa Home Assistantin. Jos paneeli ei ole yhteydessä, siivous ei ole vielä voinut saavuttaa Home Assistantia. Varmista yhteys ennen entiteettien poistamista käsin.
-
-<a id="the-panel-is-dark-or-unresponsive"></a>
-
-### Paneeli on pimeä tai ei reagoi
-
-Käytä heti ennalta varmistettua paikallista palautusreittiä. Älä jatka profiilikokeiluja. Palauta kirkkaus tai taustavalo sekä viimeksi toimivaksi todettu profiili. Profiiliehdokasta ei voi hyväksyä, jos se voi jättää näytön pimeäksi ilman toimivaa herätystapaa, vaikka etäherätys Home Assistantista toimisi normaalisti.
+Odota, että paneeli muodostaa yhteyden uudelleen, ennen kuin poistat entiteettejä käsin.

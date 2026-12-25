@@ -1,113 +1,133 @@
 ---
 title: Az eszközprofilok felépítése
-description: Hogyan választ a panelalkalmazás egy változtathatatlan profilt a szolgáltatás futásának idejére, hogyan azonosítja a paneleket, és hogyan választja szét a hardverleírást a beépített illesztőprogramoktól.
-sourceCommit: faf4749b709b6d8fed83947ab1c421315c48c77d
+description: Hogyan választ profilt a panelalkalmazás, mire képes egy profil és mire nem, valamint mi történik profilhiba esetén.
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-Minden támogatott panelhez egyetlen irányadó profil tartozik, amely megadja, miben kezeli a ha-paneld eltérően ezt a hardvert. Az általános funkciómodulok a kiválasztott profilt használják ahelyett, hogy magukba építenék az eszközútvonalakat és a sajátosságokat. Így egy helyen található meg, mit tesz a ha-paneld ennél a panelnél.
+A profilok írásához, teszteléséhez vagy módosításához kövesd a [Futásidejű panelprofilok](/hu/reference/profiles/) útmutatót.
 
-A profilok verziózott, futáskor betöltött YAML-dokumentumok. A ha-paneld változtathatatlan beépített profilokat szállít a projekt által karbantartott hardverhez, a rendszergazdák pedig az Android-alkalmazás újrafordítása nélkül megtekinthetnek, másolhatnak, importálhatnak és aktiválhatnak helyi verziókat. Mindkét forrás ugyanazt az elemzőt, ellenőrzőt, illesztőt és beépített illesztőprogram-katalógust használja. A futásidejű YAML egy helyen tartja a panel hardveradatait, az alkalmazás kiadási ciklusától függetlenül. Az egyes funkciók megvalósítása továbbra is a beépített illesztőkben marad.
+A profil egy YAML-fájl, amely egy paneltípus adatait tartalmazza. A panel egyszerre egy profilt futtat. Az alkalmazás a következő sorrendben választ:
 
-A profil elkészítéséhez lásd a [Futásidejű panelprofilok](/hu/reference/profiles/) útmutatót. A dokumentum felépítését a [Profilformátum és kompatibilitás](/hu/reference/profiles/format/) ismerteti.
+1. A panelhez kiválasztott pontos profilverzió. Ez a rögzített profil.
+2. A panelhez legjobban illeszkedő beépített profil.
+3. A beépített `generic.yaml`, ha nincs találat, vagy a legjobb találatok pontosan egyenrangúak.
+4. Hardverfunkciók nélküli vészüzemmód, ha a `generic.yaml` hiányzik vagy érvénytelen. A panelt helyileg továbbra is kezelheted.
+
+Ha a panel nem a megfelelő profilt futtatja, vagy egy új profil rosszul működik, válassz másikat:
+
+- **Panel Assistant 1.1 az 1.1-es panelalkalmazással:** a Home Assistantban nyisd meg az **Összes panel** → **Profilok** menüpontot. Keresd meg a panelt a **Saját panelek** alatt, majd válaszd az **Automatikus** beállítást vagy [egy másik profilt](/hu/reference/profiles/#panel-assistant-11).
+- **1.0-s panelalkalmazás:** nyisd meg a panel [**Profil** lapját](/hu/reference/profiles/#panel-app-10), válassz másik profilt, majd kattints az **Aktiválás** gombra. A **Visszaállítás** gombbal visszatérhetsz az előző működő profilhoz.
+
+<a id="before-you-save-or-activate"></a>
+
+## Mentés vagy aktiválás előtt
+
+A Panel Assistant 1.1-ben az **Ellenőrzés** megmutatja az érvényesítési problémákat és a kiválasztott panel aktív profiljától való eltéréseket. Az alábbi kockázatos beállításokra nem figyelmeztet. Mentés előtt keresd meg őket a YAML-ban, mert a mentés frissítheti a profilt követő paneleket:
+
+- rootjogosultsággal kezelt útvonalak;
+- relé- vagy GPIO-írások;
+- evdev-olvasás és kizárólagos hozzáférés;
+- csomagok letiltására javasolt intentek;
+- régi WebView-csomagok metaadatai;
+- beépített profil azonosítóját újrahasználó helyi profil.
+
+Az 1.0-s **Profil** lap előnézete jelzi ezeket.
 
 <a id="profile-versus-driver"></a>
 
 ## A profil és az illesztőprogram szerepe
 
-A profil hardveradatokat ír le és mechanizmusokat választ. Az illesztőprogram megvalósít egy mechanizmust.
+- **Profil**: tartalmazza a panel azonosító adatait, az illesztési szabályokat, a névvel ellátott stratégiákat, a lehetséges képességeket, az illesztőprogramok beállításait és [egyéb mezőket](/hu/reference/profiles/format/).
+- **Illesztőprogram**: az alkalmazásba épített kód, amely egy hardvermechanizmust ellenőriz vagy működtet.
 
-- **Profil:** a panelazonosság, az illesztési szabályok, a névvel ellátott firmware- vagy modellstratégiák, a lehetséges képességek, a típusos illesztőparaméterek, a kijelző, az érzékelők és a SoC metaadatai, a pusztán tájékoztató hivatkozások, valamint a frissítési és hozzáférési ajánlások.
-- **Illesztőprogram:** lefordított kód, amely egy Android API-t, eszközcsomópontot, sysfs-osztályt, segédszolgáltatás-parancsot vagy más körülhatárolt mechanizmust vizsgál vagy használ.
+A profil csak a futó alkalmazásban már meglévő illesztőprogramokat választhatja ki. Nem tartalmazhat kódot, szkriptet, kifejezést, feltételes módosítást, shellparancsot, a segédszolgáltatásnak szóló parancsot, natív könyvtárat, ioctl-adatot vagy új protokollt. Az új mechanizmust előbb be kell építeni az alkalmazás valamelyik kiadásába.
 
-Ez a szétválasztás biztonsági és karbantartási határt szab. Egy importált profil csak a futó alaprendszer által ismert illesztőket választhat. Nem tartalmazhat futtatható kódot, shellparancsot, segédszolgáltatás-műveletet, natív könyvtárat, ioctl-adatot vagy új protokollt. A HTTPS-terméklinkek és hivatkozások csak megjelenítésre szolgálnak. A rendszer nem kéri le és nem értelmezi őket telepítési utasításként. Új mechanizmushoz továbbra is szokásos ha-paneld-megvalósítás és kiadás kell. Miután bekerült a katalógusba, a későbbi panelek YAML-ból választhatják.
+Az 1.0-s **Profil** lapon a **YAML ellenőrzése** jelzi, ha egy illesztőprogram hiányzik az alkalmazásból. Az 1.1-es szerkesztőben a kiválasztott panel ellenőrzi a YAML-t.
 
-<a id="one-resolved-profile-per-service-lifetime"></a>
+A termékekre és referenciaanyagokra mutató hivatkozások HTTPS-t használnak, és csak megjelenítésre szolgálnak. Az alkalmazás sosem kéri le a tartalmukat.
 
-## Egy kiválasztott profil a szolgáltatás teljes futására
+<a id="activation"></a>
 
-Az előtérben futó szolgáltatás induláskor egyszer választ profilt. Az érzékelőknek, a hardvervezérlőknek, a HTTP-felületnek és a Panel Assistant-entitásoknak ugyanazt a változtathatatlan eredményt adja át. A profil aktiválása ezért újraindításhoz kötött. Egyes mezők futás közbeni cseréje esetén a hosszú életű vezérlők, az evdev-figyelők és a Home Assistant-entitások különbözően jellemeznék ugyanazt a panelt.
+## Aktiválás
 
-A panel saját aktiválási tranzakciója a kiadott 1.0-s önálló <span lang="en">**Profile**</span> (Profil) lapról így fut:
+A profilváltás újraindítja az alkalmazás szolgáltatását. Az 1.0-s **Profil** lapon a folyamat a következő:
 
-1. A rendszer elemzi és ellenőrzi a nem megbízhatónak tekintett YAML-t a futó állapot módosítása nélkül.
-2. Megjeleníti a jelölt pontos kivonatát, a kompatibilitás és az illesztés eredményét, a kockázatokat és az aktív verziótól való eltéréseket.
-3. Változtathatatlan, inaktív verziót ment. A mentés vagy importálás önmagában nem változtatja meg a kiválasztást.
-4. Kifejezett aktiváláskor rögzíti a kívánt pontos verziót és generációt, elküldi a HTTP-választ, majd újraindítja a szolgáltatást.
-5. A rendszer ebből a verzióból választja ki és hozza létre az összes vezérlőt.
-6. Az aktiválást csak akkor tekinti sikeresnek, amikor az indulás eléri az előírt működőképességi pontot.
-7. Ha a kiválasztás vagy az indulás sikertelen, vagy a szolgáltatás nem indul el, az utolsó ismerten működő verziót választja és óvatosan újraindul.
+1. Az alkalmazás a futó panel állapotának módosítása nélkül ellenőrzi a YAML-t.
+2. Megjeleníti a javasolt profilverzió kivonatát, a kompatibilitást, az illesztés eredményét, a kockázatokat és az aktív verziótól való eltéréseket.
+3. Mentéskor vagy importáláskor egy nem szerkeszthető, inaktív verziót tárol.
+4. Amikor aktiválod a kiválasztott pontos verziót, az alkalmazás rögzíti a választásodat, és újraindítja a szolgáltatást.
+5. Az alkalmazás csak akkor jelöli sikeresnek az aktiválást, ha az indítás során az alkalmazás eléri az előírt állapot-ellenőrzési pontot.
+6. Ha a profil nem tölthető be, vagy az indulás sikertelen, az alkalmazás kiválasztja a legutóbbi igazoltan működő verziót, és újraindul.
 
-A 4. lépésben a HTTP-válasz az újraindítás _előtt_ érkezik meg, így a hívó megtudja az eredményt, mielőtt megszakadna a kapcsolat.
+### Panel Assistant 1.1
 
-A panelalkalmazás profilhiba esetén is elérhetően tartja a helyi kezelőfelületet. Ha egyetlen telepített panelspecifikus profil sem futtatható, a ha-paneld rendszerint a beépített `generic.yaml` tartalékprofilt választja. Ha ez a fájl is hiányzik vagy sérült, egy hardverképességeket nem deklaráló vészüzemi konfiguráció tartja fenn a helyi kezelést.
+Az 1.1-es panelalkalmazás használatakor a Home Assistant tárolja a profilkönyvtárat:
 
-A Panel Assistant 1.1-ben az 1.1-es panelalkalmazással a Home Assistant tárolja a központilag kezelt profilkönyvtárat. Az **Ellenőrzés** a kiválasztott panelen ad előnézetet a még nem mentett YAML-ról. A **Profil mentése** könyvtári verziót tárol, és előreléptetheti a hozzárendelt panelek által követett verziót. A panelenkénti felülbírálás elsőbbséget élvez a típus közös alapértelmezésével szemben. A kiküldés továbbra is a panel ellenőrzésén és újraindításhoz kötött aktiválásán megy át. A **Helyreállítás** elkülönül a könyvtártól. A központi hozzárendelés vagy az alapértelmezési szabály felülbírálhat vagy megakadályozhat helyreállítási műveletet.
+- A **Profil mentése** új verziót ment a profilkönyvtárba, és frissítheti a profilhoz rendelt paneleket.
+- Az adott panelhez beállított profil elsőbbséget élvez a paneltípus alapértelmezett profiljával szemben.
+- A panel továbbra is ellenőrzi a profilt, és az aktiváláshoz újraindul.
+- A **Helyreállítás** elkülönül a könyvtártól. A központi hozzárendelés vagy alapértelmezés felülbírálhat vagy megakadályozhat egy helyreállítási műveletet.
 
-<a id="sources-and-immutability"></a>
+<a id="sources"></a>
 
-## Források és változtathatatlan verziók
+## Források
 
-A beépített verziók az APK-ban vannak, és nem szerkeszthetők vagy törölhetők. Szerkesztéshez teljes helyi másolat készül. A helyi fájl így nem függ a beépített példány rejtett, változó állapotától. A beépített fájlok a ha-paneld [`app/src/main/assets/device-profiles`](https://github.com/panel-assistant/android/tree/main/app/src/main/assets/device-profiles) könyvtárában találhatók.
+A [beépített profilok](https://github.com/panel-assistant/android/tree/main/app/src/main/assets/device-profiles) az APK-ban vannak, és nem szerkeszthetők vagy törölhetők. Szerkesztéskor helyi másolat készül.
 
-A panel az importált verziókat stabil profilazonosító és a pontos YAML kisbetűs SHA-256-kivonata alapján tárolja. Az előnézeti tokenek a panel saját importálását az ellenőrzött bájtokhoz kötik. A panel katalógusának generációi megakadályozzák, hogy egy elavult művelet másik verziót válasszon, miután egy másik rendszergazda megváltoztatta a katalógust.
-
-A panel kifejezetten rögzített verziót vagy automatikus találatot választ. Inaktív verzió panelre mentése nem változtatja meg a kiválasztást.
+A panel minden importált verziót a profilazonosító és a pontos YAML kisbetűs SHA-256-kivonata alapján tárol. A panelen végzett importálás csak az előnézetben megtekintett YAML-t menti, változtatás nélkül.
 
 <a id="matching"></a>
 
 ## Illesztés
 
-Az automatikus illesztés nem módosít állapotot, és csak változtathatatlan buildadatokat használ: Android-buildmodell, buildeszköz, gyártói termékverzió és Android-buildazonosító (`ro.build.display.id`, a profil YAML-jában `build_display`). Nem vizsgálja a sysfs-t, és nem futtat emelt jogosultságú parancsokat.
+Az illesztés során az alkalmazás kiolvassa az Android-build modelljét, eszköznevét és megjelenített azonosítóját, valamint a gyártói termékverziót. A `ro.build.display.id` neve a YAML-ban `build_display`. Az 1.1-es panelalkalmazás további adatokat is használ, például az alaplapot, a hardvert és az OEM márkanevét. Lásd a [teljes listát](/hu/reference/profiles/format/#match).
 
-A rendszer előbb értékeli a beépített profilok pontos termékazonosítóit, és csak azután a beépített referenciaplatform-tartalékokat, például `px30`, `rk3326`, `rk3566` és `rk3576`, hiszen különböző gyártók is használhatják ugyanazt a SoC-t. A kiválasztó az illeszkedő csoportok legmagasabb prioritását nézi először, majd a profilprioritást. Pontos döntetlennél a beépített Generic profilra tér vissza, vagy ha az nem elérhető, a hardverképességeket nem deklaráló vészüzemi konfigurációra. Így egy profilban lehet pontos azonosító és alacsonyabb prioritású kompatibilitási tartalék, anélkül hogy a tág szabály megelőzné egy másik termék pontos szabályát. A helyi és közösségi illesztési szabályok csak az előnézethez adnak információt. Az automatikus kiválasztásban sosem vesznek részt. A helyi verzió csak kifejezett aktiválással írhatja felül a beépített felismerést. A panel a rögzítés után pontosan ezt a verziót használja, egy későbbi import nem értelmezi újra a kiválasztást.
+Több alaplap is `px30_evb` azonosítót ad meg, ezért az 1.1-es verzió a telepített csomagokat, bizonyos rendszerfájlokat, valamint a képernyő méretét és képpontsűrűségét is ellenőrzi. Az illesztés nem ír a hardverre, és nem futtat emelt jogosultságú parancsokat.
 
-A kiválasztás sorrendje:
+A pontos termékegyezések elsőbbséget élveznek a beépített, platformspecifikus tartalékprofilokkal (például `px30`, `rk3326`, `rk3566` és `rk3576`) szemben. Az alkalmazás először az illeszkedő csoportok legmagasabb prioritását hasonlítja össze, majd a profilok prioritását.
 
-1. Használja a kifejezetten rögzített verziót, ha van.
-2. Egyébként kiolvassa a változtathatatlan buildadatokat, és összegyűjti azokat a beépített profilokat, amelyek pontos termékazonosítója vagy referenciaplatform-tartaléka illeszkedik.
-3. A jelölteket az illeszkedő csoportok legmagasabb prioritása, majd a profilprioritás szerint rangsorolja.
-4. Ha nincs találat vagy a legjobb jelöltek pontosan egyenrangúak, a beépített `generic.yaml` profilt választja.
-5. Ha a beépített Generic hiányzik vagy érvénytelen, a hardverképességeket nem deklaráló vészüzemi konfigurációt használja.
+A helyi és közösségi profilokat aktiválnod kell, vagy hozzá kell rendelned a panelhez. A panel elutasítja azokat, amelyek illesztési szabályainak nem felel meg. Az 1.1-es verzióban a panel másik modellhez készült beépített profilt is elfogadhat, ezért előbb ellenőrizd a modellt. A panel a rögzített profilverziót akkor is megtartja, ha újabb verziót importálsz.
 
-Bizonytalan eredmény esetén a rendszer mindig a Generic profilra, majd szükség esetén a vészüzemi konfigurációra áll vissza. Nem találgat a hardverről.
+Az alkalmazásba épített, névvel ellátott stratégiák ezekből az adatokból beállíthatnak néhány értéket, például a modellcímkét vagy a képpontsűrűséget.
 
-Az alaprendszer névvel ellátott stratégiái ugyanebből a néhány tényből számíthatnak ki korlátozott számú értéket. Ilyen például a helyi modellcímkét vagy az ajánlott képpontsűrűséget megváltoztató termékváltozat. A séma nem támogat általános szkriptelést, tetszőleges kifejezéseket vagy feltételes módosítási szakaszt. A profil tárolhat mért közelségkalibrációt, többek között a szabad érzékelőtérben és a közeli helyzetben végzett méréseket, valamint ellenőrzött intésmintát. Használat előtt a futtatókörnyezet ellenőrzi az élő forrást.
+<a id="live-checks"></a>
 
-<a id="the-rule-that-keeps-profiles-from-being-brittle"></a>
+## Futásidejű ellenőrzések
 
-## A profilok megbízhatóságának szabálya
+Ahol az Android megbízható ellenőrzést tesz lehetővé, az illesztőprogram ellenőrzi, hogy a hardver jelen van-e és elérhető-e.
 
-A profil **lehetséges képességeket és sajátosságokat** deklarál. A funkció illesztője futás közben külön ellenőriz, ha a platform megbízható vizsgálatot tesz lehetővé. A profil megmondja, hol vagy hogyan kell keresni, a próba pedig megmutatja, hogy az interfész ténylegesen létezik és elérhető-e.
+- **A Generic óvatosan működik.** Használhatja például a szabványos Android-érzékelőket és az elérhető CPU-frekvenciaszabályozókat. Kihagyja a reléket, az evdev-gombokat, a gyártói rádiókat, a klímavezérlő chipeket és a frissítőcsomagokat.
+- **A Generic használhat rootjogosultságot.** Ha a panelen elérhető a szokásos Android `su` parancs, a Generic megpróbálja használni például képernyőkép készítéséhez és a CPU sebességének beállításához.
+- **A profil nem ad roothozzáférést.** A rootjogosultságot igénylő illesztőprogram nem érhető el, ha az `su` vagy a segédszolgáltatás futásidejű ellenőrzése sikertelen.
+- **A rendszer jelzi a hiányzó funkciókat.** A felület és a diagnosztika megmutatja, mi működik, és mikor hiányzik a hozzáférés.
 
-Egyes tényeket nem lehet általános módszerrel felderíteni, ezért kifejezetten a profilban maradnak. Ilyen a SoC típusa és a CPU-magok osztálya, a külön gomb-háttérvilágítási csomópont, az evdev-gomb hozzárendelése, a firmware-függő érzékelőműködés, a kijelző fizikai PPI-értéke vagy egy igazolt, alaprendszer által kezelt frissítőcsomag-azonosító. A csomag címe, verziója és aláírói kivonata az alaprendszerbe fordítva marad. A YAML nem adhatja meg őket. Profil megosztásakor e tényekhez bizonyíték és kompatibilitási adatok kellenek.
+Egyes adatok nem deríthetők fel, ezért ezeket a profilnak kell megadnia:
 
-- **A Generic óvatosan működik.** A szabványos Android-érzékelők, az elérhető CPU-szabályozók és más biztonságos útvonalak megfigyelhetők. Relék, evdev-gombok, gyártói rádiók, klímaérzékelők, frissítőcsomagok és emelt jogosultságú útvonalak csak felülvizsgált profil deklarációja után jelennek meg.
-- **A deklaráció nem ad jogosultságot.** A root illesztő nem érhető el, ha az élő `su` vagy segédszolgáltatás-ellenőrzés sikertelen.
-- **A hiányzó képességet a felület jelzi.** A felület és a diagnosztika megkülönbözteti a deklarációt, a valós elérhetőséget és a hozzáférési út hiányát.
-- **A profil sosem bővíti a segédszolgáltatás protokollját.** A root és a segédszolgáltatás parancsai a YAML-tól függetlenül beépítettek, hitelesítettek, engedélyezési listához kötöttek és korlátozottak maradnak.
+- a SoC típusa és a CPU-magok osztálya;
+- a gombok háttérvilágításának külön csomópontja;
+- az evdev-gombok hozzárendelése;
+- az érzékelők firmware-függő működése;
+- a kijelző fizikai PPI-értéke;
+- egy igazoltan működő frissítőcsomag azonosítója. A csomag URL-je, verziója és az aláíró kivonata az alkalmazásba van építve.
+
+A profil a közelségérzékelő méréssel meghatározott kalibrációs adatait is tartalmazhatja. Az alkalmazás az adatok használata előtt ellenőrzi az érzékelő működését.
 
 <a id="generic-passive-draft"></a>
 
 ## Passzív vázlat a Generic profilból
 
-Az ismeretlen panel kizárólag passzív bizonyítékból készült vázlatot exportálhat. A vázlatkészítés a változtathatatlan azonosító adatokat és korlátozott körű Android-megfigyeléseket olvassa. Nem írhat a hardverre, nem módosíthat beállítást, nem futtathat `su` parancsot, nem hívhatja a segédszolgáltatást, és nem végezhet felderítő aktív vizsgálatot.
+A Generic profilt futtató panel 1.0-s **Profil** lapján az **Eszközvázlat készítése** gombbal kiindulási profilt hozhatsz létre. Nem ír a hardverre, és nem végez rajta aktív vizsgálatot. Beállításokat sem módosít, nem futtat `su` parancsot, és nem hívja meg a segédszolgáltatást.
 
-A vázlat szándékosan tartalmaz ismeretlen és kitöltendő értékeket. Biztonságos, megismételhető kiindulópontot ad a közösségi szerzőnek. Fájlnevek és kereskedelmi állítások nem igazolnak működő képességet. Lásd a [Kiindulás a Generic profilból](/hu/reference/profiles/#starting-from-generic) szakaszt.
+A vázlat jelöli az ismeretlen értékeket. Lásd a [Kiindulás a Generic profilból](/hu/reference/profiles/#starting-from-generic) szakaszt.
+
+A Panel Assistant 1.1 szerkesztőjében nincs ilyen gomb. Indulj ki a [minimális közösségi példából](https://github.com/panel-assistant/android/blob/main/docs/profiles/examples/minimal-community.yaml).
 
 <a id="schema-and-compatibility"></a>
 
 ## Séma és kompatibilitás
 
-A profilséma leírója és az illesztőprogram-katalógus a futtatókörnyezet típusos ellenőrzési szerződése. Az 1.0-s önálló <span lang="en">**Profile**</span> lap megjeleníti ezt az információt. A Panel Assistant 1.1 szerkesztőjében a kiválasztott panel adja a sémát és ellenőrzi a YAML-t. A szabványos mezők között az ismeretlenek hibát okoznak. A megkövetelt illesztő- és eljárásazonosítóknak létezniük kell a futó alaprendszerben. Csak a 2-es séma fogadható el dokumentumformátumként. A panelen tárolt 1-es sémájú verziók továbbra is azonosíthatók, exportálhatók és törölhetők, de nem aktiválhatók és nem használhatók visszagörgetési célként.
+- Csak a 2-es séma fogadható el. A tárolt 1-es sémájú verziók azonosíthatók, exportálhatók és törölhetők, de nem aktiválhatók és visszaállításhoz sem használhatók.
+- Ismeretlen mező esetén az ellenőrzés sikertelen. A szükséges illesztőprogram- és eljárásazonosítóknak létezniük kell a futó alkalmazásban.
+- Frissítés után az alkalmazás újra ellenőrzi a telepített profilokat. Inkompatibilis helyi verzió nem válthat fel működő aktív profilt.
 
-A profil saját tartalmi verziója független a dokumentum sémájától. Egy alkalmazásfrissítés után a rendszer újraellenőrzi a telepített profilokat. Inkompatibilis helyi verzió nem válthat fel működő aktív profilt.
-
-<a id="risks-highlighted-before-import"></a>
-
-## Importálás előtt jelzett kockázatok
-
-Az ellenőrzés a szokásos metaadatoktól külön jelöli a jelentős következményekkel járó viselkedéseket. Az előnézet kiemeli a root által vezérelt útvonalakat, relé- vagy GPIO-írásokat, evdev-olvasást és kizárólagos hozzáférést, javasolt csomagletiltásokat, régi WebView-csomagok metaadatait és a beépített találatot felülíró helyi profilokat. Ezek az ellenőrzést segítik. Az aktiváláshoz továbbra is a pontos verzió jóváhagyása kell, és minden illesztőprogram elvégzi a saját paraméter- és futásidejű ellenőrzéseit.
-
-:::note
-A profilimport, a root segédszolgáltatás, az `su` és a helyi HTTP-szolgáltatás bizalmi határait a [biztonsági referencia](/hu/reference/security/) ismerteti.
-:::
+A roothozzáférésről, a segédszolgáltatásról és a hálózati hozzáférésről a [biztonsági áttekintésben](/hu/reference/security/) olvashatsz.

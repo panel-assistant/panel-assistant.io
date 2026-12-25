@@ -1,60 +1,63 @@
 ---
 title: Echo Show 5 Gen 2 (relato de um proprietário com LineageOS)
-description: O que um proprietário relatou sobre um Echo Show 5 de 2021 com LineageOS 18.1, o que falta verificar e que painéis considerar para o Home Assistant.
-sourceCommit: 2da74a1bb558f8bdc5bec7b83197ad54ac99a143
+description: O que um proprietário relatou sobre um Echo Show 5 de 2021 com LineageOS 18.1 e o que falta verificar.
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-:::caution
-Um colaborador relatou que o ha-paneld funcionava bem no seu Echo Show 5 de 2021 (2.ª geração, `cronos`) com uma imagem comunitária do LineageOS 18.1. O projeto Panel Assistant ainda não confirmou o funcionamento num dispositivo. O Fire OS de origem não é suportado. Se vai comprar um dispositivo para o painel de controlo do Home Assistant, recomendamos que escolha outro. [Relato do colaborador](https://github.com/panel-assistant/android/issues/28).
-:::
+Se vai comprar um dispositivo para o painel de controlo do Home Assistant, escolha outro painel no [guia de painéis](/pt-pt/install/supported-panels/). Confirme o modelo e o firmware exatos antes de comprar. Os painéis de parede também podem exigir uma caixa de montagem, ligação à rede elétrica e um instalador.
 
-<a id="if-you-already-own-one"></a>
+Preços no Reino Unido consultados em 22 de novembro de 2026:
 
-## Se já tem um destes dispositivos
+- Echo Show 5 de 2021 usado: [£44.98](https://www.cashconverters.co.uk/shop/music-tv--video/home-theatre-tvs--hifi-stereos/wired-speakers/smart-speaker/027700188681) com entrega incluída, em bom estado.
+- [Sonoff NSPanel Pro 86P](/pt-pt/hardware/panels/sonoff/nspanel-pro-86p/) novo, um painel de parede compacto para alguns controlos: [£75](https://www.onbuy.com/gb/p/sonoff-nspanel-pro-smart-home-control-panel-86-type~p208961167/), com entrega normal incluída.
+- [Shelly Wall Display X2i](/pt-pt/hardware/panels/shelly/wall-display-x2i/) novo, um painel de parede maior: [£159.99](https://shellystore.co.uk/product/shelly-wall-display-x2i-black/), com entrega normal gratuita nos termos do vendedor.
 
-O relato abrange um único dispositivo que já executava o LineageOS 18.1 (Android 11). Os relatos de julho de 2026 mostram que o ha-paneld funcionava com o perfil Generic e que, mais tarde, um perfil preliminar incluído na aplicação identificou o dispositivo. Ficam por verificar a ligação ao Home Assistant, o comportamento do painel de controlo e da interação tátil, a redução do brilho, a suspensão e a reativação, as leituras de luz ambiente e o perfil preliminar atual. O relato também não confirma o funcionamento noutros modelos Echo Show nem na edição Kids. [Primeiro relato](https://github.com/panel-assistant/android/issues/28), [diagnóstico posterior](https://github.com/panel-assistant/android/issues/28#issuecomment-4953127919), [observações em bruto](https://github.com/panel-assistant/android/issues/28#issuecomment-4983311989).
+Se já tem um Echo Show 5 de 2021 (2.ª geração, `cronos`), verifique que sistema operativo utiliza:
 
-Se o seu dispositivo já executa o LineageOS 18.1, pode experimentar o [rascunho YAML](https://github.com/panel-assistant/android/blob/main/docs/profiles/unofficial/community-cronos-lineageos18.yaml) para `cronos` seguindo o [procedimento de importação manual](/pt-pt/reference/profiles/community/). O rascunho `cronos` para a versão 1.0 ligado acima já desliga o ecrã com `brightness-zero`. É anterior às verificações de identidade do LineageOS e ao funcionamento sem root. No Panel Assistant 1.1, três perfis disponíveis apenas por importação abrangem a família MT8163: `community-cronos-lineageos18.yaml` (revisão `1.2.0` do perfil, que define `setting_defaults.dashboard_zoom: 85` para o ecrã 960×480 de `cronos`), `community-amazon-echo-show-lineageos18.yaml` (revisão `1.1.0`, para os três modelos Echo Show 5/8 `checkers`, `cronos` e `crown` com Solteam `JSA1214`) e `community-amazon-echo-spot-lineageos18.yaml` (revisão `1.0.0`, para o Echo Spot de 1.ª geração `rook` com ecrã circular de 2,5 polegadas e 480×480, sem serviço da tampa da câmara e com sensor TI `OPT3001` apenas de luz ambiente, `sensors.proximity: false`). Os três exigem `ro.product.system.device` e uma identidade de compilação correspondente do LineageOS (`ro.build.display.id` ou `ro.lineage.device`), o que exclui o Fire OS de origem. Os perfis funcionam sem root (`platform.su_form: none`, `platform.app_can_su: false`), com o `AccessibilityService` do Android para toques remotos, capturas de ecrã e controlo da barra de navegação sem `su` na aplicação. Por predefinição, desligam o ecrã com `brightness-zero` até os testes em bancada determinarem se `accessibility-lock` permite despertar por toque ou se exige um botão de volume. A tampa de privacidade física da câmara nos Show 5/8 permanece estritamente só de leitura. O nome de código `rook` corresponde ao Echo Spot de 1.ª geração. O Echo Show 8 de 2.ª geração fica de fora. Após reiniciar, confirme o perfil ativo, a ligação ao Home Assistant e todas as funções do ecrã de que precisa antes de confiar no aparelho sem acompanhamento.
+- **Fire OS (software da própria Amazon):** não é suportado, pelo que deve usar o dispositivo como Echo. O projeto não presta apoio à instalação do LineageOS, à manutenção de ROM comunitárias nem à recuperação do dispositivo.
+- **LineageOS 18.1 (uma versão comunitária do Android 11):** pode experimentar um perfil preliminar, que é um ficheiro de definições. Um proprietário relatou que a aplicação do painel (ha-paneld) funcionava bem. O projeto ainda não confirmou o funcionamento num dispositivo.
 
-O nó de retroiluminação e os valores indicados no relato não permitem confirmar um controlador de brilho suportado nem determinar limites seguros para o hardware.
+<a id="try-the-draft-profile"></a>
 
-Com o Fire OS de origem, use o dispositivo como Echo ou escolha outro painel para o Home Assistant. O projeto não dispõe de um método suportado para passar do Fire OS de origem para o LineageOS. A manutenção de ROM comunitárias e a recuperação do dispositivo ficam fora do âmbito de suporte do projeto.
+## Experimentar o perfil preliminar
 
-<a id="amazons-platform"></a>
+1. Descarregue o perfil preliminar `cronos` para a sua versão da aplicação do painel:
+   - **1.1.0-rc1 ou posterior:** [este ficheiro](https://github.com/panel-assistant/android/blob/main/docs/profiles/unofficial/community-cronos-lineageos18.yaml) é o perfil preliminar para a versão 1.1. A versão 1.0 da aplicação do painel rejeita-o.
+   - **1.0:** o [perfil preliminar para a versão 1.0](https://github.com/panel-assistant/android/blob/v1.0.11/docs/profiles/unofficial/community-cronos-lineageos18.yaml), mais antigo, também usa `brightness-zero` para desligar o ecrã. Não verifica se o sistema é o LineageOS e pressupõe que as aplicações têm acesso root. Só é compatível se o Android identificar o modelo como `AMZN Echo Show 5 (2nd Generation)`, incluindo `AMZN`.
+2. Siga os [passos de importação manual](/pt-pt/reference/profiles/community/#trying-a-community-profile-safely).
+3. Depois de a aplicação do painel reiniciar, confirme o perfil ativo e a ligação ao Home Assistant. Teste cada função do ecrã de que precisa antes de deixar o painel sem supervisão.
 
-## A plataforma da Amazon
+<a id="what-is-unverified"></a>
 
-<a id="verified-facts"></a>
+## O que falta verificar
 
-### Factos verificados
+Os relatos de julho de 2026 abrangem um único dispositivo. A aplicação funcionava com o perfil Generic e, mais tarde, um perfil preliminar incluído na aplicação identificou o dispositivo. Ficam por verificar:
 
-A Amazon indica atualizações de segurança para o Echo Show 5 de 2021 até, pelo menos, 31 de dezembro de 2029. Também inclui o modelo na lista de dispositivos que podem controlar equipamentos de domótica Matter. Ao planear um painel de controlo com muitos elementos, tenha em conta o ecrã de 5,5 polegadas e o 1 GB de RAM do aparelho do relato. [Lista de atualizações de segurança da Amazon](https://digprjsurvey.amazon.com/csad/help/node/GMZQWNQRVENX4GTQ), [compatibilidade Matter segundo a Amazon](https://developer.amazon.com/docs/alexaplus/smarthome/matter-support), [relato sobre o dispositivo](https://github.com/panel-assistant/android/issues/28).
+- a ligação ao Home Assistant, o painel de controlo e a interação tátil
+- a redução do brilho, a suspensão e a reativação
+- as leituras de luz ambiente
+- o perfil preliminar atual
+- os outros modelos Echo Show e a edição Kids
 
-A Amazon vende espaços patrocinados nos ecrãs iniciais dos Echo Show. A sua página de ajuda indica que os proprietários podem desativar a personalização dos anúncios e que podem continuar a aparecer anúncios patrocinados. [Anúncio da Amazon Ads](https://advertising.amazon.com/en-gb/resources/whats-new/managed-service-ads-on-new-alexa-homescreen), [definições de anúncios da Amazon](https://digprjsurvey.amazon.com/csad/help/node/TqC5ruU7Qjys2SnYt8).
+Os valores de retroiluminação indicados no relato não permitem confirmar um controlador de brilho suportado nem determinar limites seguros para o hardware. O dispositivo do relato tem um ecrã de 5,5 polegadas e 1 GB de RAM.
 
-<a id="community-views"></a>
+Leia o [primeiro relato](https://github.com/panel-assistant/android/issues/28), o [diagnóstico posterior](https://github.com/panel-assistant/android/issues/28#issuecomment-4953127919) e as [observações em bruto](https://github.com/panel-assistant/android/issues/28#issuecomment-4983311989) do proprietário.
 
-### Opiniões da comunidade
+<a id="profiles-in-panel-assistant-11"></a>
 
-Alguns proprietários de Echo contestam a presença de publicidade paga em dispositivos que já compraram e descrevem-na como uma forma de continuar a obter receitas com esses aparelhos. Alguns entusiastas descrevem as restrições à reutilização do hardware Echo como uma forma de os manter presos ao ecossistema da Amazon. [Discussão entre proprietários de Echo](https://www.reddit.com/r/alexa/comments/1rp7ple/echo_show_is_now_showing_interestbased_ads_on_my/), [discussão entre entusiastas](https://www.reddit.com/r/homelab/comments/1xyusbs/anyone_successfully_unlocking_echo_dot_4th_gen_or/).
+## Perfis no Panel Assistant 1.1
 
-<a id="panel-assistants-view"></a>
+Três perfis disponíveis apenas por importação abrangem a família MT8163. Descarregue os dois últimos da [pasta de perfis](https://github.com/panel-assistant/android/tree/main/docs/profiles/unofficial) e siga os mesmos passos de importação:
 
-### A posição do Panel Assistant
+| Perfil                                        | Revisão | Modelos                                                                                   | Notas                                                                                                  |
+| --------------------------------------------- | ------- | ----------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| `community-cronos-lineageos18.yaml`           | `1.2.0` | `cronos`                                                                                  | `setting_defaults.dashboard_zoom: 85` para o ecrã de 960×480                                           |
+| `community-amazon-echo-show-lineageos18.yaml` | `1.1.0` | Echo Show 5: `checkers` (1.ª geração), `cronos` (2.ª); Echo Show 8: `crown` (1.ª geração) | Sensor Solteam `JSA1214`                                                                               |
+| `community-amazon-echo-spot-lineageos18.yaml` | `1.0.0` | Echo Spot de 1.ª geração `rook`, ecrã circular de 2,5 polegadas e 480×480                 | Sensor TI `OPT3001` apenas de luz ambiente, `sensors.proximity: false`, sem serviço da tampa da câmara |
 
-Preferimos dispositivos que ofereçam aos proprietários um procedimento documentado para instalar e executar o seu próprio software. Consideramos excessivas as alterações unilaterais das condições após a compra e a recolha alargada de dados do agregado familiar. Para um painel de controlo do Home Assistant, damos mais peso a um procedimento de instalação documentado e ao funcionamento confirmado no firmware que pode efetivamente utilizar.
+`rook` não é o Echo Show 8 de 2.ª geração. Os três perfis seguem as mesmas regras:
 
-<a id="better-options-for-a-home-assistant-dashboard"></a>
-
-## Melhores opções para um painel de controlo do Home Assistant
-
-Use o [guia de painéis](/pt-pt/install/supported-panels/) para comparar a evidência disponível para cada modelo. Confirme o modelo e o firmware exatos antes de comprar. O Echo é um ecrã de mesa. Os painéis de parede podem exigir uma caixa de montagem adequada, ligação à rede elétrica e um instalador. Inclua esses custos na comparação.
-
-Estes anúncios do Reino Unido foram consultados em 22 de novembro de 2026. O Echo Show 5 de 2021 usado, em bom estado, custava **£44.98 com entrega incluída**. Um Echo Show 5 Gen 3 **novo** custava **£69.99**, com entrega normal dependente do código postal. O anúncio do Gen 3 é uma referência de preço separada, sem implicações para a compatibilidade do Gen 2. Nenhum dos dois painéis de parede novos com preço indicado abaixo era mais barato do que o Echo usado. [Anúncio do Gen 2 usado](https://www.cashconverters.co.uk/shop/music-tv--video/home-theatre-tvs--hifi-stereos/wired-speakers/smart-speaker/027700188681), [anúncio do Gen 3 novo](https://www.currys.co.uk/products/amazon-echo-show-5-3rd-gen-smart-display-with-alexa-charcoal-10251251.html).
-
-| Painel                                                                                                                                    | Quando o considerar                                                                                                                                                                              | Preço consultado                                                                                                                                                                                    |
-| ----------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [Sonoff NSPanel Pro 86P](/pt-pt/hardware/panels/sonoff/nspanel-pro-86p/)                                                                  | Um painel de parede compacto para alguns controlos. Verifique o acesso à depuração no firmware e tenha em conta o ecrã mais pequeno. Trata-se do 86P original.                                   | **£75, novo**, com entrega normal incluída no anúncio. [Loja SONOFF](https://www.onbuy.com/gb/p/sonoff-nspanel-pro-smart-home-control-panel-86-type~p208961167/)                                    |
-| [Shelly Wall Display X2i](/pt-pt/hardware/panels/shelly/wall-display-x2i/)                                                                | Um painel de parede maior, com um método sem root testado em firmware específico. Verifique o acesso inicial à depuração na compilação que receberá. O X2i tem evidência própria na gama Shelly. | **£159.99, novo**, com IVA incluído e elegível para entrega normal gratuita no Reino Unido nos termos do vendedor. [Shelly Store](https://shellystore.co.uk/product/shelly-wall-display-x2i-black/) |
-| [Tuya TPA10](/pt-pt/hardware/panels/tuya/tpa10/)                                                                                          | Um painel de parede de 10,1 polegadas para um painel de controlo maior. Verifique o firmware com root e os requisitos do WebView antes de encomendar.                                            | Não foi confirmado um preço com entrega no Reino Unido para um aparelho em stock.                                                                                                                   |
-| [Sonoff NSPanel Pro 120P](/pt-pt/hardware/panels/sonoff/nspanel-pro-120p/) e [Electron WF1589T](/pt-pt/hardware/panels/electron/wf1589t/) | Mais dois modelos que o projeto testou. Compare o formato e o método de instalação para o firmware de cada modelo nas respetivas páginas de hardware.                                            | Sem preço indicado.                                                                                                                                                                                 |
+- **Correspondência:** `ro.product.system.device` tem de estar associado a uma identidade de compilação do LineageOS (`ro.build.display.id` ou `ro.lineage.device`). O Fire OS de origem nunca corresponde.
+- **Controlo:** funcionam sem acesso root, numa configuração denominada zero-root (`platform.su_form: none`, `platform.app_can_su: false`). O `AccessibilityService` do Android gere os toques remotos, as capturas de ecrã e o controlo da barra de navegação.
+- **Desligar o ecrã:** a opção predefinida é `brightness-zero`. Ainda não se testou se `accessibility-lock` permite reativar o ecrã com um toque ou se exige um botão de volume.
+- **Tampa da câmara:** a aplicação pode ler o estado do interruptor físico de privacidade nos Show 5/8, mas nunca o pode alterar.

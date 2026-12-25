@@ -1,115 +1,133 @@
 ---
 title: Architectuur van apparaatprofielen
-description: Hoe de paneelapp één onveranderlijk profiel per levensduur van de service bepaalt, panelen herkent en hardwarekennis scheidt van gecompileerde drivers.
-sourceCommit: e0363f58e1f5d1e1ef290e2bc3b240e3a89b015c
+description: Hoe de paneelapp een profiel kiest, wat een profiel wel en niet kan en wat er gebeurt als het niet werkt.
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-Elk ondersteund paneel heeft één canoniek profiel waarin staat wat ha-paneld specifiek voor die hardware doet. Algemene functiemodules gebruiken het bepaalde profiel, zodat paden en bijzonderheden van de hardware op één plek staan. Zo is er één antwoord op de vraag wat ha-paneld voor dit paneel doet.
+Volg [Runtimepaneelprofielen](/nl/reference/profiles/) om een profiel te schrijven, te testen of te wijzigen.
 
-Profielen zijn YAML-documenten met een versie die tijdens het draaien worden geladen. ha-paneld levert onveranderlijke profielen mee voor hardware die het project onderhoudt. Beheerders kunnen lokale revisies bekijken, afsplitsen, importeren en activeren zonder de Android-app opnieuw te bouwen. Beide bronnen gebruiken dezelfde parser, validatie, matchlogica en catalogus van gecompileerde drivers. Het YAML-bestand bundelt alle hardwarekennis over een paneel, los van de releasecyclus van de app. De gecompileerde drivers implementeren de afzonderlijke functies.
+Een profiel is een YAML-bestand met gegevens over één type paneel. Een paneel gebruikt één profiel tegelijk. De app kiest het profiel in deze volgorde:
 
-Zie [Runtimepaneelprofielen](/nl/reference/profiles/) voor het schrijven van een profiel en [Profielformaat en compatibiliteit](/nl/reference/profiles/format/) voor het documentmodel.
+1. De exacte profielrevisie die voor het paneel is gekozen. Dit is een vastgezet profiel.
+2. Het meegeleverde profiel dat het best bij het paneel past.
+3. Het meegeleverde `generic.yaml` als niets overeenkomt of de beste kandidaten exact gelijk eindigen.
+4. Een noodmodus zonder hardwarefuncties als `generic.yaml` ontbreekt of ongeldig is. Je kunt het paneel nog steeds lokaal beheren.
+
+Kies een ander profiel als het paneel het verkeerde profiel gebruikt of een nieuw profiel slecht werkt:
+
+- **Panel Assistant 1.1 met paneelapp 1.1:** open in Home Assistant **Alle panelen** → **Profielen**. Zoek het paneel onder **Je panelen** en kies **Automatisch** of [een ander profiel](/nl/reference/profiles/#panel-assistant-11).
+- **Paneelapp 1.0:** open de [pagina **Profiel**](/nl/reference/profiles/#panel-app-10) van het paneel, kies een ander profiel en selecteer **Activeren**. Met **Terugdraaien** keer je terug naar het vorige werkende profiel.
+
+<a id="before-you-save-or-activate"></a>
+
+## Voordat je opslaat of activeert
+
+In Panel Assistant 1.1 toont **Controleren** validatieproblemen en verschillen met het actieve profiel van het geselecteerde paneel. Je krijgt geen waarschuwing voor de onderstaande risicovolle instellingen. Controleer de YAML hierop voordat je opslaat, want bij het opslaan kunnen de panelen die het profiel volgen worden bijgewerkt:
+
+- paden onder rootbeheer;
+- schrijfbewerkingen voor relais of GPIO;
+- leesacties en exclusieve toegang via evdev;
+- aanbevolen intents om pakketten uit te schakelen;
+- metadata voor oudere WebView-artefacten;
+- een lokaal profiel dat de ID van een meegeleverd profiel hergebruikt.
+
+Het voorbeeld op de pagina **Profiel** in 1.0 wijst je hier wel op.
 
 <a id="profile-versus-driver"></a>
 
 ## De rol van profielen en drivers
 
-Een profiel beschrijft hardwaregegevens en kiest mechanismen. Een driver implementeert zo’n mechanisme.
+- **Profiel**: bevat de paneelidentiteit, matchregels, benoemde strategieën, mogelijke functies, driverinstellingen en [andere velden](/nl/reference/profiles/format/).
+- **Driver**: code die in de app is ingebouwd en één hardwaremechanisme controleert of bedient.
 
-- **Profiel**. Paneelidentiteit, vingerafdrukregels, benoemde strategieën voor firmware en model, mogelijke functies, getypeerde driverparameters, metadata over scherm, sensoren en SoC, passieve referentielinks, updateaanbevelingen en aanwijzingen voor toegang.
-- **Driver**. Gecompileerde code die een Android-API, apparaatnode, sysfs-klasse, helperopdracht of ander begrensd mechanisme controleert of bedient.
+Een profiel kan alleen drivers kiezen die de draaiende app al bevat. Het kan geen code, scripts, expressies, voorwaardelijke patches, shellopdrachten, opdrachten voor de helper, native bibliotheken, ioctl-payloads of een nieuw protocol bevatten. Een nieuw mechanisme moet eerst in een release aan de app worden toegevoegd.
 
-Deze scheiding is een grens voor beveiliging en onderhoud. Een geïmporteerd profiel kan alleen drivers kiezen die de draaiende kern kent. Het kan geen uitvoerbare code, shellopdrachten, helperwerkwoorden, native bibliotheken, ioctl-payloads of een nieuw protocol bevatten. HTTPS-links naar producten en referenties worden uitsluitend weergegeven. ha-paneld haalt ze nooit op en interpreteert ze nooit als invoer voor provisioning. Een nieuw mechanisme moet eerst in ha-paneld worden geïmplementeerd en uitgebracht. Zodra het in de catalogus staat, kunnen andere panelen het selecteren in YAML.
+Op de pagina **Profiel** in 1.0 meldt **YAML valideren** welke driver in de app ontbreekt. In de editor van 1.1 valideert het geselecteerde paneel de YAML.
 
-<a id="one-resolved-profile-per-service-lifetime"></a>
+Product- en referentielinks gebruiken HTTPS en dienen alleen voor weergave. De app haalt ze nooit op.
 
-## Eén bepaald profiel per levensduur van de service
+<a id="activation"></a>
 
-De voorgrondservice bepaalt het profiel eenmaal bij het opstarten en geeft hetzelfde onveranderlijke resultaat door aan sensoren, hardwarecontrollers, de HTTP-interface en de entiteiten van Panel Assistant. Een profiel activeren vereist daarom een herstart van de service. Als afzonderlijke velden tijdens het draaien zouden veranderen, kunnen controllers, evdev-listeners en Home Assistant-entiteiten die actief blijven een verschillend beeld van het paneel krijgen.
+## Activering
 
-Dit is de volgorde van de lokale activering op het paneel, zoals beschikbaar via de zelfstandige pagina **Profiel** in de uitgebrachte paneel-app 1.0.
+Als je het profiel wijzigt, start de service van de app opnieuw. Op de pagina **Profiel** in 1.0 gaat dat als volgt:
 
-1. Verwerk en valideer niet-vertrouwde YAML zonder de runtime-status te wijzigen.
-2. Toon de exacte hash van de kandidaat, de resultaten van de compatibiliteitscontrole en matching, de risico’s en het verschil met de actieve revisie.
-3. Sla een onveranderlijke, inactieve revisie op. Alleen opslaan of importeren verandert de selectie nooit.
-4. Leg bij expliciete activering de gewenste exacte revisie en generatie vast, stuur het HTTP-antwoord terug en herstart daarna de service.
-5. Bepaal en maak elke controller aan op basis van die revisie.
-6. Markeer de activering pas als geslaagd wanneer het opstarten het vereiste controlepunt bereikt.
-7. Kies de laatst bekende werkende revisie en herstart voorzichtig als het bepalen van het profiel of het opstarten mislukt, of als de service niet opkomt.
+1. De app valideert de YAML zonder iets te wijzigen op het actieve paneel.
+2. De app toont de hash van de kandidaat, de compatibiliteit, het matchresultaat, de risico’s en de verschillen met de actieve revisie.
+3. Bij het opslaan of importeren wordt een inactieve revisie opgeslagen die je niet kunt bewerken.
+4. Als je die exacte revisie activeert, legt de app je keuze vast en start de service opnieuw.
+5. De app markeert de activering pas als geslaagd wanneer het opstarten het vereiste controlepunt bereikt.
+6. Als het profiel niet kan worden geladen of het opstarten mislukt, kiest de app de laatst bekende werkende revisie en start opnieuw.
 
-In stap 4 wordt het HTTP-antwoord _vóór_ de herstart teruggegeven. Zo krijgt de aanroeper de uitkomst voordat de verbinding wegvalt.
+### Panel Assistant 1.1
 
-De paneel-app houdt lokaal beheer beschikbaar bij een profielfout. Als geen geïnstalleerd paneelspecifiek profiel kan draaien, valt ha-paneld normaal terug op het meegeleverde `generic.yaml`. Ontbreekt dat bestand of is het beschadigd, dan houdt een noodconfiguratie zonder hardwarefuncties het lokale beheer beschikbaar zonder hardwareondersteuning te veronderstellen.
+Met paneelapp 1.1 staat de profielbibliotheek in Home Assistant:
 
-In Panel Assistant 1.1 met versie 1.1 van de paneel-app staat de beheerde profielbibliotheek in Home Assistant. **Controleren** toont een voorbeeld van de niet-opgeslagen YAML op het gekozen paneel. **Profiel opslaan** bewaart een revisie in de bibliotheek en kan de revisie bijwerken die toegewezen panelen volgen. Een toewijzing specifiek voor een paneel krijgt voorrang op de gedeelde standaard voor het type. De paneel-app valideert het aangeleverde profiel en activeert het bij de herstart. **Herstel** staat los van de bibliotheek. Een centrale toewijzing of standaardinstelling kan een herstelactie overschrijven of verhinderen.
+- **Profiel opslaan** bewaart een revisie in de bibliotheek en kan de panelen bijwerken waaraan dat profiel is toegewezen.
+- Een profiel dat voor één paneel is ingesteld, krijgt voorrang op het standaardprofiel voor dat type paneel.
+- Het paneel valideert het profiel nog steeds en start opnieuw om het te activeren.
+- **Herstel** staat los van de bibliotheek. Een centrale toewijzing of standaardinstelling kan een herstelactie overschrijven of verhinderen.
 
-<a id="sources-and-immutability"></a>
+<a id="sources"></a>
 
-## Bronnen en onveranderlijke revisies
+## Bronnen
 
-Meegeleverde revisies staan in de APK en kunnen niet worden bewerkt of verwijderd. Bewerken maakt een volledige lokale afsplitsing, zodat een lokaal bestand nooit afhangt van verborgen, veranderlijke gegevens in de meegeleverde kopie. De meegeleverde bestanden staan in de ha-paneld-repository onder [`app/src/main/assets/device-profiles`](https://github.com/panel-assistant/android/tree/main/app/src/main/assets/device-profiles).
+[Meegeleverde profielen](https://github.com/panel-assistant/android/tree/main/app/src/main/assets/device-profiles) staan in de APK en kunnen niet worden bewerkt of verwijderd. Als je er een bewerkt, ontstaat een lokale kopie.
 
-Op het paneel worden geïmporteerde revisies opgeslagen op basis van een stabiele profiel-ID en de SHA-256-hash in kleine letters van de exacte YAML. Previewtokens koppelen de lokale import aan de gecontroleerde bytes. De generatie van de lokale catalogus voorkomt dat een verouderde handeling een andere revisie kiest nadat een andere beheerder de catalogus heeft gewijzigd.
-
-Het paneel kiest een expliciet vastgezette revisie of een automatische match. Een inactieve revisie op het paneel opslaan verandert de selectie niet.
+Het paneel slaat elke geïmporteerde revisie op aan de hand van de profiel-ID en de SHA-256-hash in kleine letters van de exacte YAML. Bij het importeren op het paneel wordt alleen de exacte YAML opgeslagen die je in het voorbeeld hebt bekeken.
 
 <a id="matching"></a>
 
 ## Profielen matchen
 
-Automatische matching heeft geen bijwerkingen en gebruikt alleen onveranderlijke buildgegevens: Android-buildmodel, buildapparaat, de productversie-eigenschap van de fabrikant en de Android-buildweergave-ID (`ro.build.display.id`, in de YAML van een profiel gematcht als `build_display`). Er worden geen sysfs-controles of bevoorrechte opdrachten uitgevoerd.
+Voor het matchen leest de app het Android-buildmodel, het buildapparaat, de productversie van de fabrikant en de weergave-ID van de build. `ro.build.display.id` heet in YAML `build_display`. Paneelapp 1.1 gebruikt meer gegevens, zoals het bord, de hardware en het OEM-merk. Zie de [volledige lijst](/nl/reference/profiles/format/#match).
 
-Exacte productidentiteiten uit meegeleverde profielen worden beoordeeld vóór meegeleverde terugvalregels voor referentieplatforms zoals `px30`, `rk3326`, `rk3566` en `rk3576`. Verschillende fabrikanten kunnen immers dezelfde SoC gebruiken. De selectie vergelijkt eerst de hoogste prioriteit van een gematchte groep en daarna de profielprioriteit. Bij een exacte gelijke stand valt de selectie veilig terug op het meegeleverde Generic-profiel. Als dat bestand niet beschikbaar is, geldt de noodconfiguratie zonder hardwarefuncties. Dankzij deze twee niveaus kan een profiel zowel een exacte identiteit als een compatibiliteitsregel met lagere prioriteit bevatten, zonder dat de ruimere regel een exacte regel voor een ander product verdringt. Lokale matchregels en die uit de community dienen alleen als informatie in het voorbeeld en doen nooit mee aan automatische selectie. Een lokale revisie kan de meegeleverde herkenning alleen via expliciete activering vervangen. Na het vastzetten behoudt het paneel die exacte revisie, ook als er later profielen worden geïmporteerd.
+Verschillende borden melden `px30_evb`. Daarom controleert 1.1 ook de geïnstalleerde pakketten, bepaalde systeembestanden, de schermgrootte en de schermdichtheid. Tijdens het matchen schrijft de app niets naar de hardware en voert de app geen opdrachten met verhoogde rechten uit.
 
-De profielselectie verloopt als volgt.
+Exacte productmatches krijgen voorrang op meegeleverde terugvalregels voor platforms zoals `px30`, `rk3326`, `rk3566` en `rk3576`. De app vergelijkt eerst de hoogste prioriteit van een overeenkomende groep en daarna de profielprioriteit.
 
-1. Gebruik een expliciet vastgezette revisie als die bestaat.
-2. Lees anders de onveranderlijke buildgegevens en verzamel meegeleverde profielen met een overeenkomstige exacte productidentiteit of terugvalregel voor een referentieplatform.
-3. Rangschik de kandidaten op de hoogste prioriteit van een gematchte groep en daarna op profielprioriteit.
-4. Val terug op het meegeleverde `generic.yaml` als niets overeenkomt of de beste kandidaten exact gelijk eindigen.
-5. Gebruik de noodconfiguratie zonder hardwarefuncties als het meegeleverde Generic-profiel ontbreekt of ongeldig is.
+Lokale profielen en communityprofielen moet je zelf activeren of toewijzen. Het paneel weigert zo’n profiel als de regels ervan niet bij het paneel passen. In 1.1 kan het paneel een meegeleverd profiel voor een ander model accepteren. Controleer dus eerst het model. Een paneel met een vastgezet profiel behoudt die exacte revisie als je een nieuwere importeert.
 
-Bij twijfel gebruikt het paneel eerst Generic en zo nodig de noodconfiguratie. Zo hoeft ha-paneld eigenschappen van de hardware niet te raden.
+Benoemde strategieën die in de app zijn ingebouwd, kunnen op basis van deze gegevens enkele waarden instellen, zoals de modelnaam of de schermdichtheid.
 
-Benoemde strategieën in de kern kunnen uit dezelfde gegevens een beperkt aantal waarden afleiden. Een productvariant kan bijvoorbeeld de lokale modelnaam of de aanbevolen schermdichtheid veranderen. Het schema ondersteunt geen algemene scripts, willekeurige expressies of voorwaardelijke profielwijzigingen. Profielen kunnen gemeten nabijheidskalibratie bevatten, waaronder waarnemingen bij een vrije sensor en bij nabijheid, plus een gevalideerd zwaaipatroon. De runtime controleert de actuele bron nog steeds vóór gebruik.
+<a id="live-checks"></a>
 
-<a id="the-rule-that-keeps-profiles-from-being-brittle"></a>
+## Controles tijdens het gebruik
 
-## Runtime-controles houden profielen robuust
+Waar Android een betrouwbare controle biedt, gaat de driver na of de hardware aanwezig en bereikbaar is.
 
-Een profiel declareert **mogelijke functies en bijzonderheden**. De driver blijft tijdens het draaien controleren wat de hardware kan, zolang het platform daarvoor een betrouwbare controle biedt. Het profiel zegt waar of hoe de driver moet zoeken. De controle bepaalt of de interface daadwerkelijk aanwezig en bereikbaar is.
+- **Generic is terughoudend.** Het kan bijvoorbeeld de standaardsensoren van Android en beschikbare CPU-governors gebruiken. Relais, evdev-knoppen, radio’s van fabrikanten, klimaatchips en updateartefacten blijven buiten beschouwing.
+- **Generic kan root gebruiken.** Als het paneel de gewone Android-opdracht `su` biedt, probeert Generic die te gebruiken voor onder meer het maken van schermafbeeldingen en het regelen van de CPU-snelheid.
+- **Een profiel verleent geen roottoegang.** Een rootdriver is niet beschikbaar als de controles van `su` of de helper tijdens het gebruik mislukken.
+- **Ontbrekende functies worden gemeld.** De interface en diagnostiek tonen wat werkt en wanneer toegang ontbreekt.
 
-Sommige gegevens zijn niet algemeen vast te stellen en blijven daarom expliciet in het profiel staan. Voorbeelden zijn het SoC-model en de CPU-kernklasse, een aparte node voor de knopverlichting, de evdev-knoptoewijzing, firmwareafhankelijk sensorgedrag, de fysieke pixeldichtheid van een scherm en een ID van een bekend werkend updateartefact dat in de kern is vastgelegd. De URL, versie en hash van de ondertekenaar van dat artefact blijven in de kern gecompileerd. Wie het profiel deelt, moet deze gegevens onderbouwen en de compatibiliteit ervan bewaken.
+Sommige gegevens kunnen niet automatisch worden vastgesteld en moeten daarom uit het profiel komen:
 
-Dat heeft de volgende gevolgen.
+- het SoC-model en de CPU-kernklasse;
+- een aparte node voor de knopverlichting;
+- de evdev-knoptoewijzing;
+- firmwareafhankelijk sensorgedrag;
+- de fysieke pixeldichtheid van het scherm in PPI;
+- de ID van een updateartefact waarvan bekend is dat het werkt. De URL, de versie en de hash van de ondertekenaar zijn in de app ingebouwd.
 
-- **Generic is terughoudend.** Standaard Android-sensoren, beschikbare CPU-governors en andere veilige routes kunnen worden waargenomen. Relais, evdev-knoppen, radio’s van fabrikanten, klimaatchips, updateartefacten en bevoorrechte paden blijven afwezig totdat een beoordeeld profiel ze declareert.
-- **Een declaratie verleent geen bevoegdheid.** Een rootdriver blijft onbeschikbaar als actuele controles van `su` of de helper mislukken.
-- **Functies volgen wat werkelijk beschikbaar is.** De interface en diagnostiek onderscheiden een declaratie van daadwerkelijke beschikbaarheid en van een ontbrekende toegangsroute met de vereiste bevoegdheden.
-- **Een profiel breidt het helperprotocol nooit uit.** Root- en helperopdrachten blijven onafhankelijk van de YAML gecompileerd, geauthenticeerd, beperkt tot een lijst met toegestane opdrachten en begrensd.
+Een profiel kan ook gemeten kalibratiewaarden voor de nabijheidssensor bevatten. De app controleert de sensor tijdens het gebruik voordat die waarden worden toegepast.
 
 <a id="generic-passive-draft"></a>
 
-## Passief concept voor Generic
+## Passief een conceptprofiel maken vanuit Generic
 
-Een niet-herkend paneel kan een concept exporteren dat alleen op passief verzamelde gegevens berust. De conceptgenerator leest de onveranderlijke vingerafdruk en begrensde Android-waarnemingen. Hij mag niets naar hardware schrijven, geen instellingen wijzigen, geen `su` uitvoeren, geen helper aanroepen en geen verkennende actieve controles uitvoeren.
+Als je paneel Generic gebruikt, maak je in 1.0 op de pagina **Profiel** met **Apparaatconcept genereren** een eerste profiel. De app schrijft daarbij niets naar de hardware en onderzoekt die ook niet actief. De app wijzigt evenmin instellingen, voert geen `su` uit en roept de helper niet aan.
 
-Het concept bevat bewust onbekende waarden en TODO’s. Het biedt de community een veilig, reproduceerbaar beginpunt voor het schrijven van een profiel. Bestandsnamen en commerciële claims gelden op zichzelf niet als bewijs voor functies. Zie [Beginnen vanuit Generic](/nl/reference/profiles/#beginnen-vanuit-generic).
+Onbekende waarden worden gemarkeerd. Zie [Beginnen vanuit Generic](/nl/reference/profiles/#starting-from-generic).
+
+De editor van Panel Assistant 1.1 heeft zo’n knop niet. Begin met het [minimale communityvoorbeeld](https://github.com/panel-assistant/android/blob/main/docs/profiles/examples/minimal-community.yaml).
 
 <a id="schema-and-compatibility"></a>
 
 ## Schema en compatibiliteit
 
-De beschrijving van het profielschema en de drivercatalogus zijn getypeerde contracten die de runtime beheert en voor validatie gebruikt. Je vindt deze informatie op de zelfstandige pagina **Profiel** in 1.0. In de editor van Panel Assistant 1.1 levert het geselecteerde paneel het schema aan en valideert het de YAML. Gewone onbekende velden leiden tot een validatiefout. Vereiste driver- en recept-ID’s moeten in de draaiende kern bestaan, en alleen schema 2 wordt geaccepteerd. Opgeslagen paneelrevisies met schema 1 kun je nog herkennen, exporteren en verwijderen, maar niet activeren of gebruiken als doel voor terugdraaien.
+- Alleen schema 2 wordt geaccepteerd. Opgeslagen revisies met schema 1 kun je herkennen, exporteren en verwijderen, maar niet activeren of gebruiken om terug te draaien.
+- Onbekende velden leiden tot een validatiefout. Vereiste driver- en recept-ID’s moeten in de draaiende app bestaan.
+- De app valideert geïnstalleerde profielen opnieuw na een update. Een incompatibele lokale revisie kan een goed werkend actief profiel niet vervangen.
 
-De inhoudsversie van het profiel staat los van het documentschema. Geïnstalleerde profielen worden na een app-update opnieuw gevalideerd. Een incompatibele lokale revisie kan een goed werkend actief profiel niet vervangen.
-
-<a id="risks-highlighted-before-import"></a>
-
-## Risico’s die vóór import worden gemeld
-
-Validatie maakt onderscheid tussen gedrag met ongewoon grote gevolgen en gewone metadata. Het voorbeeld wijst op paden onder rootbeheer, schrijfbewerkingen voor relais of GPIO, evdev-leesacties en exclusieve toegang tot evdev, aanbevelingen om pakketten uit te schakelen, verouderde metadata voor WebView-artefacten en lokale profielen die een meegeleverde match vervangen. Deze meldingen dienen als aandachtspunten bij beoordeling en verlenen geen rechten. Activering vereist nog steeds bevestiging van de exacte revisie. Elke driver dwingt zijn eigen parametervalidatie en runtime-controles af.
-
-:::note
-Zie het [beveiligingsmodel](/nl/reference/security/) voor de vertrouwensgrenzen tijdens het draaien rond profielimport, de roothelper, `su` en de HTTP-interface op het lokale netwerk.
-:::
+Zie het [beveiligingsmodel](/nl/reference/security/) voor informatie over roottoegang, toegang via de helper en netwerktoegang.

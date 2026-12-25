@@ -1,59 +1,66 @@
 ---
 title: Lenovo Smart Clock 2 (CD-24502F)
-description: Hardver- és beállítási tudnivalók a gyári Android 10 Go rendszert futtató Lenovo Smart Clock 2 (CD-24502F, Helios) kizárólag importálható közösségi profiljához.
-sourceCommit: 66c7a14ae012829528501ef8de96124fd96344d9
+description: A gyári Android 10 Go rendszert futtató Lenovo Smart Clock 2 (CD-24502F, Helios) közösségi profiljának kipróbálása.
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-:::caution
-Ez a kizárólag importálható közösségi profil a Lenovo Smart Clock 2 (`CD-24502F`, `Helios`, `1.2.2`) gyári firmware-ének statikus elemzésén alapul. A projekt nem mellékeli, nem választja ki automatikusan és nem ellenőrizte hardveren. A Panel Assistant nem biztosít rendszerbetöltő-feloldó, BROM/EDL- vagy firmware-író eszközöket.
-:::
+Ezt a közösségi profilt olyan Lenovo Smart Clock 2 órán (`LenovoCD-24502F`, `Helios` alaplap) használd, amelyet már magad előkészítettél. A profil a gyári `1.2.2` firmware-en alapul. A projekt még nem tesztelte valódi órán.
 
-A Lenovo Smart Clock 2 (`LenovoCD-24502F`, `Helios` alaplap) egy 4,0 hüvelykes asztali okosóra, amely gyári Android 10 Go rendszert (`QP1A.190711.020`, `ro.config.low_ram=true`) futtat 1 GB RAM-mal és kizárólag 32 bites `armeabi-v7a` felhasználói környezettel. A készülékházon nincs USB-port, az USB-adatvonal a hátoldali mágneses dokkoló rugós érintkezőire fut, a gyári `user/release-keys` firmware pedig nem biztosít `su` parancsot. A profil ezért kizárólag a tulajdonos által előkészített, rootjog nélküli indítóalkalmazásos vagy kioszküzemhez készült.
-
-|                              |                                                                                                                                                      |
-| ---------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
-| A profil egyezési feltételei | `lenovocd-24502f` modell                                                                                                                             |
-| SoC                          | MediaTek MT8167S (`mt8167s-som`)                                                                                                                     |
-| Android                      | Android 10 Go (API 29, `QP1A.190711.020`, `user/release-keys`, `ro.config.low_ram=true`)                                                             |
-| Felhasználói ABI             | Kizárólag 32 bites `armeabi-v7a` (a `ro.product.cpu.abilist64` üres)                                                                                 |
-| Kijelző                      | 480×800 WVGA, 4,0 hüvelyk, `ro.sf.lcd_density=240`                                                                                                   |
-| RAM                          | 1 GB (`low_ram`)                                                                                                                                     |
-| Rootjog                      | Nincs (`su_form: none`, `app_can_su: false`)                                                                                                         |
-| Érzékelők                    | Kétféle Android környezetifény- és közelségérzékelő (`stk3x1x` / `ltr559`), valamint koppintás- és szundiérzékelő gyorsulásmérő (`mc3416` / `da213`) |
-| Fizikai kezelőszervek        | Hangerő fel/le és hátoldali, aktív alacsony szintű mikrofonnémító csúszka (`KEY_MICMUTE`, 248-as billentyűkód)                                       |
-| Kamera, relék és rádiók      | Nincs előlapi kamera (`camera: false`), beépített relé, Zigbee- vagy Thread-rádió                                                                    |
-| Képernyő kikapcsolása        | `brightness-zero` (óvatos alapbeállítás, a gyári Android 10 Go támogatja a szokásos Android-alvó módot is)                                           |
-
-<a id="memory-webview-and-tls-trust"></a>
-
-## Memória, WebView és megbízható TLS-tanúsítványok
-
-Az 1 GB RAM és az Android 10 Go alacsony memóriahatárai miatt a nagy erőforrásigényű Home Assistant-irányítópult vagy a WebView és egy kamera-adatfolyam egyidejű használata esetén a rendszer memóriahiány miatt leállíthatja a folyamatokat. Válassz könnyű irányítópultot, például éjjeliszekrényre szánt órát vagy a 480×800-as képernyőre méretezett kompakt csempekártyákat.
-
-Minden APK-nak, beépített megjelenítőcsomagnak és natív segédprogramnak `armeabi-v7a` binárisokat kell biztosítania, mert a 64 bites `arm64-v8a` binárisok nem futnak. Az API 29 gyári AOSP `com.android.webview` csomagja elavult. A rendszerszintű tanúsítványtárban az `ISRG Root X1` (`6187b673.0`) jelen van, az `ISRG Root X2` (`8794b4e3.0`) hiányzik. Frissítsd az `armeabi-v7a` `com.android.webview` csomagot (kerüld a fordított proxykkal hibás régebbi Bromite-buildeket), vagy használd az `armeabi-v7a` beépített megjelenítőt.
-
-<a id="vendor-packages"></a>
-
-## Gyártói csomagok
-
-Ha a tulajdonos a Panel Assistantot választotta indítóalkalmazásnak, a következő gyári csomagok biztonságosan letilthatók, vagy a működésük korlátozható:
-
-- `com.google.assistant.launcher`
-- `com.google.android.apps.mediashell` (Cast-vevő)
-- `com.google.assistant.core`
-- `com.google.android.updater`
-- `com.google.android.marvin.talkback`
-- `lenovoAdminAgent` és `AsseccoryOTA` (a dokkoló OTA-frissítése)
-
-Hagyd engedélyezve a `com.google.oem` csomagot, kivéve, ha igazoltad, hogy az adott készülék nem használja.
+A Panel Assistant nem biztosít eszközöket az óra zárolásának feloldásához vagy a firmware írásához. Az USB-adatátvitel a mágneses dokkoló érintkezőin keresztül történik, USB-port nincs. Az órán nincs rootjog, előlapi kamera, relé, Zigbee- vagy Thread-rádió.
 
 <a id="first-activation"></a>
 
 ## Első aktiválás
 
-A [közösségi katalógus útmutatója](/hu/reference/profiles/community/) alapján importáld a Panel Assistant 1.1-hez tervezett `docs/profiles/unofficial/community-lenovo-smart-clock-2.yaml` fájlt. Ellenőrizd és aktiváld úgy, hogy valaki lássa és meg tudja érinteni az órát. Újraindítás után:
+1. Maradj az óra közelében, hogy elérd, és a [közösségi katalógus útmutatója](/hu/reference/profiles/community/#trying-a-community-profile-safely) alapján importáld, ellenőrizd és aktiváld a `docs/profiles/unofficial/community-lenovo-smart-clock-2.yaml` fájlt. Ehhez a Panel Assistant 1.1 szükséges. A fájl mappájára mutató hivatkozást a [katalógusban](/hu/reference/profiles/community/#catalogue) találod.
+2. Újraindítás után ellenőrizd, hogy a Profilok oldalon az `Unofficial Lenovo Smart Clock 2 (CD-24502F)` profil aktív, nem az Általános.
+3. Próbáld ki a fényerő csökkentését, a képernyő kikapcsolását és az ébresztést a panel kezelőfelületén és a Home Assistantból is.
+4. Ellenőrizd, hogy változnak-e a fény- és közelségérzékelők által mért értékek, majd próbáld ki a hangerőgombokat és a hátoldali mikrofonnémító csúszkát.
+5. Mielőtt felügyelet nélkül hagyod az órát, gyakorold a visszaváltást. A Profilok oldalon a **Saját panelek** alatt válaszd az **Automatikus** lehetőséget, ellenőrizd, hogy megváltozik-e a profil, majd válaszd ki újra ezt a profilt.
 
-1. Ellenőrizd, hogy a Profilok oldalon az `Unofficial Lenovo Smart Clock 2 (CD-24502F)` aktív, és a rendszer nem váltott vissza a Generic profilra.
-2. Próbáld ki a fényerő csökkentését, a képernyő kikapcsolását és az ébresztést a panel kezelőfelületén és a Home Assistantból is.
-3. Ellenőrizd, hogy a mért környezeti fény és közelség követi a tényleges változásokat, valamint hogy működnek a hangerőgombok és a hátoldali mikrofonnémító csúszka.
-4. Próbáld ki a <span lang="en">**Rollback**</span> (Visszagörgetés) műveletet, mielőtt felügyelet nélkül használod a profilt.
+A **Helyreállítás** alatt a **Visszaállítás az utolsó működő profilra** lehetőség nem érhető el, amíg az órához ki van választva egy profil. Válaszd helyette az **Automatikus** lehetőséget.
+
+<a id="webview-and-memory"></a>
+
+## WebView és memória
+
+Frissítsd a rendszer WebView-csomagját (`com.android.webview`) egy 32 bites `armeabi-v7a` verzióra. A gyári verzió elavult. Kerüld a régebbi Bromite-verziókat, mert azokban ismét jelentkeznek a fordított proxykat érintő hibák.
+
+A beépített megjelenítő ugyanezt a WebView-t használja, így ahhoz is szükséges a frissítés. A projekt még egyetlen verzióról vagy telepítési módszerről sem erősítette meg, hogy működik ezen az órán.
+
+Válassz kis erőforrásigényű irányítópultot, például éjjeliszekrényre szánt órát vagy a 480×800-as képernyőre méretezett kompakt csempekártyákat. Az 1 GB RAM miatt az Android alkalmazásokat zárhat be, ha nagy erőforrásigényű irányítópultot használsz, vagy az irányítópult mellett egy kamera élőképét is megjeleníted.
+
+<a id="vendor-packages"></a>
+
+## Gyártói csomagok
+
+Ha a Panel Assistantot használod indítóalkalmazásként, a következő gyári csomagokat biztonságosan letilthatod:
+
+- `com.google.assistant.launcher`
+- `com.google.android.apps.mediashell` (Cast-vevő)
+- `com.google.assistant.core`
+- `com.google.assistant.display.android.updater`
+- `com.google.android.marvin.talkback`
+- `com.lenovo.mdm.admin.agent` (`lenovoAdminAgent`) és `com.tonly.helios.ota` (`AsseccoryOTA`, a dokkoló OTA-frissítése)
+
+Hagyd engedélyezve a `com.google.oem` csomagot, kivéve, ha ellenőrizted, hogy az órád nem használja.
+
+<a id="hardware-and-software"></a>
+
+## Hardver és szoftver
+
+|                              |                                                                                                                                                                                                     |
+| ---------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| A profil egyezési feltételei | `lenovocd-24502f` modell                                                                                                                                                                            |
+| SoC                          | MediaTek MT8167S (`mt8167s-som`)                                                                                                                                                                    |
+| Android                      | Android 10 Go (API 29, `QP1A.190711.020`, `user/release-keys`, `ro.config.low_ram=true`)                                                                                                            |
+| A felhasználói tér ABI-ja    | Kizárólag 32 bites `armeabi-v7a` (a `ro.product.cpu.abilist64` üres), az `arm64-v8a` alkalmazások nem futnak                                                                                        |
+| Kijelző                      | 480×800 WVGA, 4,0 hüvelyk, `ro.sf.lcd_density=240`                                                                                                                                                  |
+| RAM                          | 1 GB (`low_ram`)                                                                                                                                                                                    |
+| Rootjog                      | Nincs (`su_form: none`, `app_can_su: false`)                                                                                                                                                        |
+| Érzékelők                    | Két forrásból származó környezetifény- és közelségadatok az Androidban (`stk3x1x` / `ltr559`), valamint a koppintás érzékelésére és a szundi funkcióhoz használt gyorsulásmérő (`mc3416` / `da213`) |
+| Fizikai kezelőszervek        | Hangerő fel/le és hátoldali, alacsony jelszinten aktív mikrofonnémító csúszka (`KEY_MICMUTE`, 248-as billentyűkód)                                                                                  |
+| Kamera, relék és rádiók      | Nincs előlapi kamera (`camera: false`), beépített relé, Zigbee- vagy Thread-rádió                                                                                                                   |
+| Képernyő kikapcsolása        | Alapértelmezés szerint `brightness-zero` (a gyári Android 10 Go a szokásos alvó módot is támogatja)                                                                                                 |
+
+A rendszerszintű tanúsítványtárban az `ISRG Root X1` (`6187b673.0`) jelen van, az `ISRG Root X2` (`8794b4e3.0`) hiányzik.

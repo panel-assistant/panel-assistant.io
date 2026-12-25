@@ -1,101 +1,112 @@
 ---
-title: Partage et contribution de profils
-description: Comment préparer, examiner et échanger un profil communautaire de panneau en toute sécurité, et ce dont un profil a besoin avant de pouvoir être fourni avec l’application du panneau.
-sourceCommit: e132b3f499b292a1757d97d76675e840a7a25067
+title: Partager et proposer des profils
+description: Comment partager un profil de panneau, le vérifier avant de l’utiliser et le proposer pour l’application du panneau.
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-Les profils d’exécution permettent d’échanger la prise en charge des panneaux sans demander à chaque utilisateur de compiler ha-paneld. Cela ne fait pas de chaque fichier échangé un profil officiellement pris en charge. Facilitez l’expérimentation communautaire tout en rendant visibles la provenance, les éléments probants et le niveau de maturité.
+<a id="share-your-profile"></a>
 
-## Profils communautaires et sélectionnés
+## Partager votre profil
 
-Un **profil communautaire** est créé et échangé de manière indépendante, puis installé délibérément par un administrateur du panneau. Il peut utiliser l’intégralité du schéma public des profils et du catalogue des pilotes compilés, mais sa présence dans un ticket, un message de forum ou un dépôt tiers ne signifie pas que le projet en assure la prise en charge ou en cautionne la sécurité.
+1. Récupérez le texte YAML complet de la version que vous partagez :
+   - Dans la version 1.0, utilisez **Exporter** sur la page **Profil**.
+   - Dans Panel Assistant 1.1, ouvrez le profil sous **Tous les panneaux** → **Profils** et copiez tout le texte.
+2. [Complétez les métadonnées](#metadata-to-fill-in).
+3. Rédigez un court README ou un message indiquant le matériel et le micrologiciel testés.
+4. Ajoutez les [résultats de vos tests par étapes](/fr/reference/profiles/testing/) et les diagnostics passifs expurgés des données sensibles. Consultez les [éléments à consigner](/fr/reference/profiles/testing/#what-to-record).
+5. [Supprimez les données privées](#privacy-and-redaction) de chaque fichier avant de le publier.
 
-Un **profil fourni/sélectionné** est livré avec ha-paneld. Il est immuable dans l’application installée et respecte les normes du projet en matière de publication, de revue, de tests et de documentation. Les utilisateurs peuvent l’exporter ou en créer une version dérivée locale, mais les modifications locales ne modifient pas la source fournie.
+N’intégrez pas d’APK, de bibliothèques natives, de scripts shell, de fichiers binaires de micrologiciel, d’informations d’authentification ou d’archives de diagnostic privées dans un profil. Proposez tout nouveau pilote séparément pour ha-paneld, l’application du panneau. Un profil pourra l’exiger dès qu’une version publiée l’inclura.
 
-Le passage d’un profil communautaire à un profil fourni relève d’une décision de contribution distincte. La popularité ou la validité du schéma ne suffisent pas ; la correspondance, les caractéristiques matérielles non détectables par sondage, les chemins nécessitant des privilèges, la couverture des micrologiciels et la dégradation sûre des fonctionnalités nécessitent tous des éléments probants pouvant être examinés.
-
-## Métadonnées et provenance
-
-Complétez les métadonnées du profil avant de le partager :
-
-- identifiant stable du profil et version du contenu du profil ;
-- famille/modèle du panneau sous une forme lisible par un humain ;
-- auteur ou organisation assurant la maintenance ;
-- source/page d’accueil où se trouvent les mises à jour et les éléments probants ;
-- liens facultatifs vers des produits, des fournisseurs, des communautés ou des références, affichés avec le nom d’hôte de leur destination ;
-- une licence autorisant la redistribution ;
-- niveau de maturité tel que brouillon, expérimental ou vérifié ;
-- modèles exacts, compilations Android et versions de micrologiciel testés ;
-- variantes importantes non testées ;
-- limitations, capacités réduites et notes de récupération ;
-- citations de sources pour les caractéristiques matérielles qui ne peuvent pas être détectées par sondage à l’exécution.
-
-Utilisez `draft` (brouillon) lorsque le fichier est principalement généré à partir de Generic ou d’éléments provenant du micrologiciel/de la documentation commerciale, `experimental` (expérimental) lorsqu’il a été activé sur du matériel mais que des commandes importantes ou des variantes du micrologiciel restent non vérifiées, et `verified` (vérifié) uniquement lorsque le comportement annoncé a été testé sur le matériel indiqué, avec des éléments probants concernant le retour à une version précédente/la récupération. Ces libellés décrivent les éléments probants, et non la confiance accordée à la signature du code.
-
-Consignez les suppositions comme des limitations, et non comme des capacités avérées. Par exemple, une configuration du noyau contenant un pilote de capteur ne prouve pas que le capteur est installé, câblé, exposé par Android ou accessible à ha-paneld.
-
-Les liens du profil sont des aides à la navigation, et non une configuration exécutable ou une approbation. Ils doivent utiliser HTTPS et ne sont ouverts que lorsque l’administrateur les sélectionne ; ha-paneld ne récupère aucune image distante, métadonnée, aucun script ni aucune mise à jour de profil à partir de ces URL. Utilisez `metadata.source` pour la page d’accueil canonique du profil et `metadata.links` pour des pages supplémentaires de produits, de fournisseurs, de Wikipédia, de dépôts ou de références techniques.
-
-## Éléments à partager
-
-Un ensemble utile de fichiers pour un profil communautaire se limite normalement aux éléments suivants :
-
-1. la révision YAML exportée ;
-2. un court README ou un message indiquant le matériel et le micrologiciel testés ;
-3. des diagnostics passifs expurgés ;
-4. les résultats des tests par étapes décrits dans [Tests et dépannage](/fr/reference/profiles/testing/) ;
-5. des liens vers les sources des faits qui ne sont pas évidents ;
-6. les étapes de récupération et les limitations connues.
-
-N’intégrez pas d’APK, de bibliothèques natives, de scripts shell, de fichiers binaires de micrologiciel, d’informations d’authentification ou d’archives de diagnostic privées dans un profil. Si un nouveau pilote est nécessaire, contribuez-le à ha-paneld séparément ; le profil pourra l’exiger une fois son implémentation disponible dans une version publiée du cœur.
-
-## Échange en toute sécurité
-
-Examinez un profil comme une configuration ayant des conséquences sur le matériel :
-
-- lisez les règles de correspondance et assurez-vous qu’elles identifient votre produit plutôt que seulement son SoC ;
-- examinez chaque pilote et chaque exigence en matière de droits ;
-- examinez les chemins du système de fichiers/des périphériques, les recommandations de paquets et les identifiants des artefacts de mise à jour gérés par le cœur ;
-- vérifiez l’auteur/la source/la licence ainsi que l’empreinte du fichier obtenue auprès de l’éditeur ;
-- prévisualisez et validez le profil sur le panneau cible, puis comparez-le à la révision active avant de l’enregistrer ou de l’affecter ;
-- dans la page **Profil** de la version publiée 1.0, enregistrez localement et n’activez que la révision exacte examinée ;
-- dans Panel Assistant 1.1, avec la version 1.1 de l’application du panneau, ouvrez **Tous les panneaux** → **Profils**, choisissez la cible sous **Vérifier sur**, puis sélectionnez **Vérifier**. **Enregistrer le profil** stocke le contenu dans la bibliothèque. Enregistrer une mise à jour d’un profil partagé peut mettre automatiquement à jour les panneaux affectés, y compris les panneaux hors ligne lorsqu’ils se reconnectent. Pour un premier essai sous surveillance sur place, utilisez un profil indépendant et affectez-le explicitement à un seul panneau ;
-- conservez une révision connue comme fonctionnelle pour revenir en arrière. Vérifiez qu’une affectation gérée ou un profil par défaut autorisera la récupération souhaitée.
-
-Une signature publiée séparément par l’auteur peut aider à établir l’origine, mais ha-paneld ne l’interprète pas comme une attribution de droits et elle ne permet de contourner ni la validation, ni les sondages des droits en temps réel, ni la confirmation d’activation. L’absence de signature ne signifie pas nécessairement un caractère malveillant, et la présence d’une signature ne signifie pas une adéquation à votre matériel exact.
+<a id="privacy-and-redaction"></a>
 
 ## Confidentialité et suppression des données sensibles
 
-Avant de joindre publiquement un profil ou un rapport de diagnostic, supprimez :
+Supprimez :
 
-- les noms des panneaux, les identifiants des panneaux et les noms des pièces ;
-- adresses IP, adresses MAC et adresses IPv6 routables à l’échelle mondiale ;
-- SSID ou identifiants de connexion Wi-Fi ;
-- noms d’hôte, noms d’utilisateur et mots de passe MQTT ;
-- URL, jetons, état des entités et contenu des tableaux de bord Home Assistant ;
-- données privées des paquets/applications ;
-- numéros de série ou identifiants du fournisseur propres à un seul appareil, sauf s’ils sont strictement nécessaires et divulgués en connaissance de cause.
+- les noms et identifiants des panneaux et les noms des pièces ;
+- les adresses IP, y compris les adresses IPv6 publiques, et les adresses MAC ;
+- les SSID ou identifiants de connexion Wi-Fi ;
+- les noms d’hôte, noms d’utilisateur et mots de passe MQTT ;
+- les URL, jetons, états des entités et contenus des tableaux de bord Home Assistant ;
+- les données privées des paquets ou des applications ;
+- les numéros de série ou identifiants du fournisseur propres à un seul appareil, sauf s’ils sont strictement nécessaires et divulgués en connaissance de cause.
 
-Le modèle et l’appareil indiqués par la compilation, la version Android, l’ABI, la version du produit du fournisseur et les chemins matériels à portée délimitée sont généralement les éléments utiles pour établir une correspondance. Examinez tout rapport généré avant de le publier, même si ses données sensibles ont été supprimées.
+Conservez le modèle et l’appareil indiqués par la compilation, la version d’Android, l’ABI, la version du produit indiquée par le fournisseur et les chemins matériels. Ces éléments aident généralement à établir une correspondance. Examinez tout rapport avant de le publier, même si ses données sensibles ont été supprimées.
 
-## Exigences pour une contribution fournie avec l’application
+<a id="check-a-profile-before-you-use-it"></a>
 
-Une proposition visant à fournir un profil avec l’application devrait inclure tous les éléments d’un profil communautaire, ainsi que :
+## Vérifier un profil avant de l’utiliser
 
-- un corpus de correspondance donnant la priorité aux correspondances exactes avant les correspondances larges, avec des jeux de données de test positifs et des cas proches mais non correspondants ;
-- une couverture du schéma et des invariants de capacités entre profils ;
-- des preuves pour chaque chemin nécessitant des privilèges, chaque artefact de mise à jour sélectionné géré par le cœur et chaque fait matériel impossible à vérifier par sondage ;
-- une validation sur chaque famille de micrologiciels déclarée prise en charge, ou des variantes/limitations explicites lorsque la couverture est incomplète ;
-- des tests sous supervision du matériel visible par l’utilisateur, ainsi que du retour à une version antérieure et du rétablissement après extinction de l’écran ;
-- une page publique sur le matériel couvrant le SoC/ABI, l’affichage, les capteurs, les LED/relais/boutons/radios, les droits et la méthode de déploiement ;
+Le simple fait qu’une personne ait publié un profil ne signifie pas que le projet le prend en charge ou l’approuve. Une signature ne garantit pas que le profil convient à votre panneau. Un niveau de maturité comme `verified` indique les preuves issues des tests. Il ne constitue pas une signature de confiance.
+
+1. Vérifiez que les [règles de correspondance](/fr/reference/profiles/format/#match) identifient votre produit et pas seulement sa puce (SoC).
+2. Examinez les [pilotes](/fr/reference/profiles/format/#capabilities-and-compiled-drivers), les droits requis, les chemins du système de fichiers et des périphériques, les recommandations de paquets et les identifiants des artefacts de mise à jour gérés par le cœur.
+3. Vérifiez l’auteur, la source, la licence et l’empreinte du fichier fournie par l’éditeur.
+4. Conservez une révision dont vous savez qu’elle fonctionne et assurez-vous qu’une affectation gérée ou un profil par défaut vous permettra d’y revenir.
+5. Prévisualisez et validez le profil sur le panneau cible, puis comparez-le à la révision active.
+6. Enregistrez et utilisez le profil comme indiqué ci-dessous. Pour le premier essai, assurez-vous que quelqu’un est présent devant le panneau.
+
+La [procédure pour les profils communautaires](/fr/reference/profiles/community/#trying-a-community-profile-safely) explique comment charger le fichier et revenir en arrière.
+
+**Dans la version 1.0 :** sur la page **Profil**, enregistrez le profil localement et n’activez que la révision exacte que vous avez examinée.
+
+**Dans Panel Assistant 1.1, avec la version 1.1 de l’application du panneau :**
+
+1. Ouvrez **Tous les panneaux** → **Profils**, choisissez la cible sous **Vérifier sur**, puis sélectionnez **Vérifier**.
+2. Pour un premier essai, utilisez **Nouveau profil** ou **Modifier une copie**. Enregistrer une mise à jour d’un profil partagé peut mettre automatiquement à jour les panneaux auxquels il est affecté, y compris les panneaux hors ligne lorsqu’ils se reconnectent.
+3. Sélectionnez **Enregistrer le profil**, puis affectez le profil à ce seul panneau.
+
+<a id="metadata-to-fill-in"></a>
+
+## Métadonnées à compléter
+
+- identifiant stable du profil et version du contenu du profil ;
+- famille et modèle du panneau en termes simples ;
+- auteur ou organisation assurant la maintenance ;
+- `metadata.source` : page d’accueil du profil ;
+- `metadata.links` : liens facultatifs vers des pages de produits, de fournisseurs, de communautés ou de référence ;
+- licence autorisant la redistribution ;
+- niveau de maturité selon le tableau ci-dessous ;
+- modèles exacts, compilations Android et versions de micrologiciel testés, ainsi que les variantes importantes non testées ;
+- limitations, capacités réduites et notes de récupération ;
+- sources des informations sur le matériel qui ne sont pas évidentes ou ne peuvent pas être vérifiées à l’exécution.
+
+Les liens doivent utiliser HTTPS. La [référence du format](/fr/reference/profiles/format/#metadata-and-requires) indique les champs exacts.
+
+| Maturité       | Quand utiliser ce niveau                                                                                                                                                     |
+| -------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `draft`        | Le fichier provient principalement de [Generic](/fr/reference/profiles/#starting-from-generic) ou d’informations tirées du micrologiciel ou de la documentation commerciale. |
+| `experimental` | Le profil a été exécuté sur du matériel, mais des commandes importantes ou des variantes du micrologiciel restent à vérifier.                                                |
+| `verified`     | Le comportement annoncé a été testé sur le matériel indiqué, avec des preuves du retour à une version précédente et de la récupération.                                      |
+
+Consignez toute supposition comme une limitation, jamais comme une capacité.
+
+<a id="propose-a-profile-for-the-panel-app"></a>
+
+## Proposer un profil pour l’application du panneau
+
+Un profil fourni avec ha-paneld ne peut pas être modifié dans l’application installée. La popularité du profil ou la validité du fichier ne suffisent pas. Incluez tout ce que vous fourniriez pour [partager votre profil](#share-your-profile), ainsi que :
+
+- un corpus de tests donnant la priorité aux correspondances exactes sur les correspondances larges, avec des cas positifs et des cas proches mais non correspondants ;
+- des tests couvrant le schéma et les invariants de capacités entre profils ;
+- des preuves pour chaque chemin nécessitant des privilèges, chaque artefact de mise à jour sélectionné géré par le cœur et chaque caractéristique matérielle que l’application ne peut pas détecter ;
+- des preuves que le profil passe en mode dégradé en toute sécurité ;
+- une validation sur chaque famille de micrologiciels déclarée compatible ou, si la couverture est incomplète, une indication explicite des variantes ou des limitations ;
+- des tests supervisés sur place pour vérifier le matériel visible par l’utilisateur, le retour à une version précédente et l’absence de tout écran vide ;
+- une page publique sur le matériel décrivant le SoC et l’ABI, l’affichage, les capteurs, les LED, les relais, les boutons, les radios, les droits et la méthode de déploiement ;
 - des mises à jour de l’index du matériel pris en charge et des deux listes des modèles de signalement concernant le matériel des panneaux ;
-- des informations publiques sur l’obtention/archivage des micrologiciels lorsque leur redistribution est légalement autorisée, sans ajouter de fichiers binaires de micrologiciel au dépôt ;
-- des notes de version précisant l’incidence sur la configuration et indiquant si les installations existantes nécessitent une intervention.
+- des informations sur le téléchargement public ou les archives des micrologiciels dont la redistribution est légalement autorisée, sans inclure de fichiers binaires de micrologiciel ;
+- des notes de version précisant l’incidence sur la configuration et les éventuelles interventions nécessaires sur les installations existantes.
 
-Le projet peut conserver un profil utile au stade communautaire ou expérimental tant qu’aucune preuve matérielle n’existe. Le comportement prudent de Generic est préférable à l’intégration de suppositions qui semblent certaines.
+Un profil peut rester au niveau de maturité `draft` ou `experimental` tant qu’aucune preuve issue de tests sur du matériel physique n’est disponible.
+
+<a id="maintain-a-shared-profile"></a>
 
 ## Maintenance d’un profil partagé
 
-Gardez les versions publiées immuables. Publiez une nouvelle version du contenu du profil pour toute modification et conservez les anciens fichiers/empreintes afin que les utilisateurs puissent reproduire une installation fonctionnelle. Décrivez bien en évidence les changements de correspondance, de pilotes, de droits et de valeurs par défaut ; les corrections limitées aux métadonnées devraient rester distinctes des révisions du comportement.
-
-Testez avec la plus ancienne version de ha-paneld déclarée compatible et validez à nouveau après toute modification du schéma du cœur ou des pilotes. Si la maintenance s’arrête, indiquez-le dans les métadonnées de la source et réduisez la plage des micrologiciels testés plutôt que de laisser entendre que la compatibilité se poursuit.
+- Publiez chaque modification sous une [nouvelle version du contenu](/fr/reference/profiles/format/#identity-and-versions). Ne modifiez jamais une version publiée.
+- Conservez les anciens fichiers et leurs empreintes.
+- Mettez en évidence les changements de règles de correspondance, de pilotes, de droits et de valeurs par défaut. Distinguez les corrections limitées aux métadonnées des changements de comportement.
+- Testez le profil avec la plus ancienne version de ha-paneld déclarée compatible, puis à nouveau après toute modification du schéma du cœur ou des pilotes.
+- Si vous cessez d’assurer la maintenance du profil, indiquez-le dans les métadonnées de la source et réduisez la plage des versions de micrologiciel testées.

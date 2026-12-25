@@ -1,52 +1,63 @@
 ---
-title: Echo Show 5 Gen 2 (eigenaarsrapport over LineageOS)
-description: Wat één eigenaar meldde over een Echo Show 5 uit 2021 met LineageOS 18.1, wat nog niet is geverifieerd en welke panelen je voor Home Assistant kunt overwegen.
-sourceCommit: 2da74a1bb558f8bdc5bec7b83197ad54ac99a143
+title: Echo Show 5 Gen 2 (ervaring van een eigenaar met LineageOS)
+description: Wat één eigenaar meldde over een Echo Show 5 uit 2021 met LineageOS 18.1 en wat nog niet is geverifieerd.
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-:::caution
-Eén bijdrager meldde dat ha-paneld goed draaide op een Echo Show 5 uit 2021 (tweede generatie, `cronos`) met een LineageOS 18.1-image uit de community. Panel Assistant heeft dat nog niet op een apparaat kunnen bevestigen. De originele Fire OS-firmware wordt niet ondersteund. Koop je een dashboard voor Home Assistant, dan raden we een ander paneel aan. [Rapport van de bijdrager](https://github.com/panel-assistant/android/issues/28).
-:::
+Koop je een dashboard voor Home Assistant, kies dan een ander paneel uit de [paneelgids](/nl/install/supported-panels/). Controleer vóór aankoop het exacte model en de firmware. Voor wandpanelen heb je mogelijk ook een inbouwdoos, netspanningsbedrading en een installateur nodig.
 
-## Als je er al een hebt
+Britse prijzen gecontroleerd op 22 november 2026:
 
-Het rapport gaat over één exemplaar waarop LineageOS 18.1 (Android 11) al draaide. De meldingen uit juli 2026 laten zien dat ha-paneld draaide met het profiel Generic en dat een later, voorlopig ingebouwd profiel het apparaat herkende. De verbinding met Home Assistant, de werking van het dashboard en de aanraakbediening, dimmen, slaapstand en ontwaken, omgevingslichtmetingen en het huidige conceptprofiel zijn nog niet geverifieerd. De meldingen bevestigen ook de werking van andere Echo Show-modellen en de Kids-editie niet. [Eerste rapport](https://github.com/panel-assistant/android/issues/28), [aanvullende diagnostiek](https://github.com/panel-assistant/android/issues/28#issuecomment-4953127919), [ruwe waarnemingen](https://github.com/panel-assistant/android/issues/28#issuecomment-4983311989).
+- Gebruikte Echo Show 5 uit 2021: [£44.98](https://www.cashconverters.co.uk/shop/music-tv--video/home-theatre-tvs--hifi-stereos/wired-speakers/smart-speaker/027700188681) inclusief bezorging, in goede staat.
+- Nieuwe [Sonoff NSPanel Pro 86P](/nl/hardware/panels/sonoff/nspanel-pro-86p/), een compact wandpaneel voor enkele bedieningselementen: [£75](https://www.onbuy.com/gb/p/sonoff-nspanel-pro-smart-home-control-panel-86-type~p208961167/), inclusief standaardbezorging.
+- Nieuwe [Shelly Wall Display X2i](/nl/hardware/panels/shelly/wall-display-x2i/), een groter wandpaneel: [£159.99](https://shellystore.co.uk/product/shelly-wall-display-x2i-black/), met gratis standaardbezorging volgens de voorwaarden van de verkoper.
 
-<a id="reikwijdte-van-het-profiel"></a>
+Heb je al een Echo Show 5 uit 2021 (tweede generatie, `cronos`), controleer dan welke software erop draait:
 
-Als LineageOS 18.1 al op je paneel draait, kun je de [concept-YAML](https://github.com/panel-assistant/android/blob/main/docs/profiles/unofficial/community-cronos-lineageos18.yaml) voor `cronos` uitproberen via de [procedure voor handmatige import](/nl/reference/profiles/community/). Het gekoppelde `cronos`-concept voor 1.0 gebruikt al `brightness-zero` om het scherm uit te schakelen, maar dateert van vóór de LineageOS-controles en de werking zonder root. In Panel Assistant 1.1 zijn er drie profielen voor de MT8163-familie die je alleen via import kunt gebruiken: `community-cronos-lineageos18.yaml` (profielrevisie `1.2.0`, met `setting_defaults.dashboard_zoom: 85` voor het `cronos`-scherm van 960×480), `community-amazon-echo-show-lineageos18.yaml` (profielrevisie `1.1.0`, voor de drie Echo Show 5/8-modellen `checkers`, `cronos` en `crown` met Solteam `JSA1214`) en `community-amazon-echo-spot-lineageos18.yaml` (profielrevisie `1.0.0`, voor de Echo Spot van de eerste generatie `rook` met een rond scherm van 2,5 inch (480×480), zonder camera-afdekkingsservice en met TI `OPT3001` voor alleen omgevingslicht en `sensors.proximity: false`). Alle drie vereisen `ro.product.system.device` in combinatie met een overeenkomende LineageOS-buildidentiteit (`ro.build.display.id` of `ro.lineage.device`), waardoor standaard-Fire OS nooit overeenkomt. Ze werken zonder root (`platform.su_form: none`, `platform.app_can_su: false`) en gebruiken Android `AccessibilityService` voor tikken op afstand, schermafbeeldingen en bediening van de navigatiebalk zonder `su` op appniveau. Voor schermuitschakeling gebruiken ze standaard `brightness-zero` totdat uit tests op echte hardware blijkt of `accessibility-lock` ontwaakt bij aanraking of pas bij een druk op een volumeknop. De fysieke camera-afdekkingsschakelaar op de Show 5/8 blijft strikt alleen-lezen. Codenaam `rook` staat voor de Echo Spot van de eerste generatie. Deze hoort niet bij de Echo Show 8 van de tweede generatie. Controleer na het herstarten het actieve profiel, de verbinding met Home Assistant en alle schermfuncties die je nodig hebt voordat je erop vertrouwt zonder toezicht.
+- **Fire OS (de eigen software van Amazon):** wordt niet ondersteund, dus gebruik het apparaat als Echo. Het project biedt geen ondersteuning voor het installeren van LineageOS, het onderhouden van community-ROM’s of het herstellen van het apparaat.
+- **LineageOS 18.1 (een communityversie van Android 11):** je kunt een conceptprofiel uitproberen. Dat is een bestand met instellingen. Eén eigenaar meldde dat de paneelapp (ha-paneld) goed draaide. Het project heeft dat nog niet op een apparaat kunnen bevestigen.
 
-<a id="beperkingen"></a>
+<a id="try-the-draft-profile"></a>
 
-Het gemelde knooppunt en de gemelde waarden voor de achtergrondverlichting tonen niet aan dat er een ondersteunde helderheidsdriver is of waar de veilige hardwaregrenzen liggen.
+## Het conceptprofiel uitproberen
 
-Draait het apparaat op de originele Fire OS-firmware, gebruik het dan als Echo of kies een ander paneel voor Home Assistant. Het project biedt geen ondersteunde route van de originele Fire OS-firmware naar LineageOS. Onderhoud van community-ROM’s en herstel van het apparaat vallen buiten de ondersteuning van het project.
+1. Download het conceptprofiel voor `cronos` dat bij jouw versie van de paneelapp hoort:
+   - **1.1.0-rc1 of nieuwer:** dit [bestand](https://github.com/panel-assistant/android/blob/main/docs/profiles/unofficial/community-cronos-lineageos18.yaml) is het conceptprofiel voor 1.1. Paneelapp 1.0 weigert het.
+   - **1.0:** het oudere [conceptprofiel voor 1.0](https://github.com/panel-assistant/android/blob/v1.0.11/docs/profiles/unofficial/community-cronos-lineageos18.yaml) gebruikt ook `brightness-zero` om het scherm uit te schakelen. Het controleert niet op LineageOS en vereist dat apps roottoegang kunnen krijgen. Het profiel komt alleen overeen als Android het model meldt als `AMZN Echo Show 5 (2nd Generation)`, inclusief `AMZN`.
+2. Volg de [stappen voor handmatige import](/nl/reference/profiles/community/#trying-a-community-profile-safely).
+3. Controleer na het herstarten van de paneelapp het actieve profiel en de verbinding met Home Assistant. Test elke schermfunctie die je nodig hebt voordat je het paneel onbeheerd achterlaat.
 
-## Het platform van Amazon
+<a id="what-is-unverified"></a>
 
-### Geverifieerde feiten
+## Wat nog niet is geverifieerd
 
-Amazon vermeldt beveiligingsupdates voor de Echo Show 5 uit 2021 tot minstens 31 december 2029. Het vermeldt ook dat dit model smart-homeapparaten via Matter kan bedienen. Houd bij een dashboard met veel elementen rekening met het scherm van 5,5 inch en de 1 GB RAM op het gemelde exemplaar. [Lijst met beveiligingsupdates van Amazon](https://digprjsurvey.amazon.com/csad/help/node/GMZQWNQRVENX4GTQ), [Matter-compatibiliteit bij Amazon](https://developer.amazon.com/docs/alexaplus/smarthome/matter-support), [apparaatrapport](https://github.com/panel-assistant/android/issues/28).
+De meldingen uit juli 2026 gaan over één exemplaar. De app draaide met het profiel Generic en een later, voorlopig ingebouwd profiel herkende het apparaat. Het volgende is nog niet geverifieerd:
 
-Amazon verkoopt advertentieruimte op de startschermen van de Echo Show. Volgens de hulppagina kunnen eigenaars advertentiepersonalisatie uitschakelen en kunnen gesponsorde advertenties ook dan nog verschijnen. [Aankondiging van Amazon Ads](https://advertising.amazon.com/en-gb/resources/whats-new/managed-service-ads-on-new-alexa-homescreen), [advertentie-instellingen van Amazon](https://digprjsurvey.amazon.com/csad/help/node/TqC5ruU7Qjys2SnYt8).
+- de verbinding met Home Assistant, het dashboard en de aanraakbediening
+- dimmen, slaapstand en ontwaken
+- omgevingslichtmetingen
+- het huidige conceptprofiel
+- andere Echo Show-modellen en de Kids-editie
 
-### Opvattingen uit de community
+De gemelde waarden voor de achtergrondverlichting tonen niet aan dat er een ondersteunde helderheidsdriver is of waar de veilige hardwaregrenzen liggen. Het gemelde exemplaar heeft een scherm van 5,5 inch en 1 GB RAM.
 
-Sommige Echo-eigenaars maken bezwaar tegen advertenties op apparaten die ze al hebben gekocht en zien die als een verdienmodel dat na aankoop doorloopt. Sommige hobbyisten zien beperkingen op het hergebruik van Echo-hardware als een manier om gebruikers aan het platform te binden. [Discussie onder Echo-eigenaars](https://www.reddit.com/r/alexa/comments/1rp7ple/echo_show_is_now_showing_interestbased_ads_on_my/), [discussie onder hobbyisten](https://www.reddit.com/r/homelab/comments/1xyusbs/anyone_successfully_unlocking_echo_dot_4th_gen_or/).
+Lees het [eerste rapport](https://github.com/panel-assistant/android/issues/28), de [aanvullende diagnostiek](https://github.com/panel-assistant/android/issues/28#issuecomment-4953127919) en de [ruwe waarnemingen](https://github.com/panel-assistant/android/issues/28#issuecomment-4983311989) van de eigenaar.
 
-### Het standpunt van Panel Assistant
+<a id="profiles-in-panel-assistant-11"></a>
 
-We geven de voorkeur aan apparaten waarvoor is beschreven hoe eigenaars eigen software kunnen installeren en uitvoeren. We vinden dat eenzijdige wijzigingen aan de voorwaarden na aankoop en uitgebreide verzameling van huishoudelijke gegevens te ver gaan. Voor een Home Assistant-dashboard wegen we een gedocumenteerde installatieroute en bevestigde werking op de firmware die je daadwerkelijk kunt gebruiken zwaarder.
+## Profielen in Panel Assistant 1.1
 
-## Betere opties voor een Home Assistant-dashboard
+Voor de MT8163-familie zijn er drie profielen die je alleen via import kunt gebruiken. Download de laatste twee uit de [profielenmap](https://github.com/panel-assistant/android/tree/main/docs/profiles/unofficial) en volg dezelfde importstappen:
 
-Gebruik de [paneelgids](/nl/install/supported-panels/) om het bewijs per model te vergelijken. Controleer vóór aankoop het exacte model en de firmware. De Echo staat op een tafel of kast. Voor wandpanelen heb je mogelijk een geschikte inbouwdoos, netspanningsbedrading en een installateur nodig. Neem die kosten mee in de vergelijking.
+| Profiel                                       | Revisie | Modellen                                                                                                         | Opmerkingen                                                                                                       |
+| --------------------------------------------- | ------- | ---------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| `community-cronos-lineageos18.yaml`           | `1.2.0` | `cronos`                                                                                                         | `setting_defaults.dashboard_zoom: 85` voor het scherm van 960×480                                                 |
+| `community-amazon-echo-show-lineageos18.yaml` | `1.1.0` | Echo Show 5: `checkers` (eerste generatie), `cronos` (tweede generatie); Echo Show 8: `crown` (eerste generatie) | Solteam `JSA1214`-sensor                                                                                          |
+| `community-amazon-echo-spot-lineageos18.yaml` | `1.0.0` | Echo Spot van de eerste generatie `rook`, rond scherm van 2,5 inch (480×480)                                     | TI `OPT3001`-sensor voor alleen omgevingslicht, `sensors.proximity: false`, geen service voor de camera-afdekking |
 
-Deze Britse aanbiedingen zijn op 22 november 2026 gecontroleerd. De gebruikte Echo Show 5 uit 2021 was in goede staat en kostte **£44.98 inclusief bezorging**. Een **nieuwe** Echo Show 5 Gen 3 kostte **£69.99**, met standaardbezorging afhankelijk van de postcode. De aanbieding voor de Gen 3 is een aparte prijsreferentie en zegt niets over de compatibiliteit van de Gen 2. Geen van de twee geprijsde nieuwe wandpanelen hieronder was goedkoper dan de gebruikte Echo. [Aanbieding voor de gebruikte Gen 2](https://www.cashconverters.co.uk/shop/music-tv--video/home-theatre-tvs--hifi-stereos/wired-speakers/smart-speaker/027700188681), [aanbieding voor de nieuwe Gen 3](https://www.currys.co.uk/products/amazon-echo-show-5-3rd-gen-smart-display-with-alexa-charcoal-10251251.html).
+`rook` is niet de Echo Show 8 van de tweede generatie. Voor alle drie de profielen gelden dezelfde regels:
 
-| Paneel                                                                                                                               | Wanneer te overwegen                                                                                                                                                                                                             | Gecontroleerde prijs                                                                                                                                                                                                       |
-| ------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [Sonoff NSPanel Pro 86P](/nl/hardware/panels/sonoff/nspanel-pro-86p/)                                                                | Een compact wandpaneel voor enkele bedieningen. Controleer of de firmware toegang biedt voor foutopsporing en houd rekening met het kleinere scherm. Dit is de oorspronkelijke 86P.                                              | **£75 nieuw**, inclusief standaardbezorging volgens de aanbieding. [SONOFF-winkel](https://www.onbuy.com/gb/p/sonoff-nspanel-pro-smart-home-control-panel-86-type~p208961167/)                                             |
-| [Shelly Wall Display X2i](/nl/hardware/panels/shelly/wall-display-x2i/) (Engels)                                                     | Een groter wandpaneel met een geteste route zonder root op specifieke firmware. Controleer of de firmware die je krijgt toegang biedt voor de eerste foutopsporing. De X2i heeft eigen bewijsmateriaal binnen de Shelly-familie. | **£159.99 nieuw**, inclusief btw en in aanmerking komend voor gratis standaardbezorging in het VK volgens de voorwaarden van de verkoper. [Shelly Store](https://shellystore.co.uk/product/shelly-wall-display-x2i-black/) |
-| [Tuya TPA10](/nl/hardware/panels/tuya/tpa10/)                                                                                        | Een 10,1-inch wandpaneel voor een groter dashboard. Controleer vóór je bestelt de vereisten voor firmware met roottoegang en WebView.                                                                                            | Geen Britse prijs inclusief bezorging voor een exemplaar op voorraad geverifieerd.                                                                                                                                         |
-| [Sonoff NSPanel Pro 120P](/nl/hardware/panels/sonoff/nspanel-pro-120p/) en [Electron WF1589T](/nl/hardware/panels/electron/wf1589t/) | Twee andere modellen die het project heeft getest. Vergelijk hun formaat en de installatieroute voor de specifieke firmware op elke hardwarepagina.                                                                              | Geen prijs opgegeven.                                                                                                                                                                                                      |
+- **Herkenning:** zowel `ro.product.system.device` als de buildidentiteit van LineageOS moet overeenkomen (`ro.build.display.id` of `ro.lineage.device`). De standaardversie van Fire OS komt nooit overeen.
+- **Bediening:** de profielen werken zonder roottoegang (de zogeheten zero-rootmodus) (`platform.su_form: none`, `platform.app_can_su: false`). De `AccessibilityService` van Android regelt tikken op afstand, het maken van schermafbeeldingen en de bediening van de navigatiebalk.
+- **Scherm uitschakelen:** de standaardinstelling is `brightness-zero`. Het is niet getest of het scherm met `accessibility-lock` ontwaakt bij aanraking of dat je op een volumeknop moet drukken.
+- **Camera-afdekking:** de app kan de stand van de fysieke privacyschakelaar op de Show 5/8 uitlezen, maar nooit wijzigen.

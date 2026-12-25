@@ -1,60 +1,63 @@
 ---
 title: Echo Show 5 Gen 2 (eierrapport om LineageOS)
-description: Dette rapporterte én eier av en Echo Show 5 fra 2021 med LineageOS 18.1, hva som fortsatt er ubekreftet, og hvilke andre paneler du kan vurdere til Home Assistant.
-sourceCommit: faf4749b709b6d8fed83947ab1c421315c48c77d
+description: Dette rapporterte én eier av en Echo Show 5 fra 2021 med LineageOS 18.1, og dette er fortsatt ubekreftet.
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-:::caution
-Én bidragsyter rapporterte at ha-paneld fungerte godt på en Echo Show 5 fra 2021 (2. generasjon, `cronos`) med et LineageOS 18.1-systembilde fra fellesskapet. Panel Assistant har ennå ikke bekreftet dette på en enhet. Fire OS fra fabrikken støttes ikke. Vi anbefaler å velge et annet panel hvis du skal kjøpe en skjerm til Home Assistant-dashbordet. [Bidragsyterens rapport](https://github.com/panel-assistant/android/issues/28).
-:::
+Skal du kjøpe en skjerm til Home Assistant-dashbordet, bør du velge et annet panel fra [panelveiledningen](/nb/install/supported-panels/). Sjekk nøyaktig modell og fastvare før du kjøper. Veggpaneler kan også kreve en monteringsboks, tilkobling til strømnettet og en installatør.
 
-<a id="if-you-already-own-one"></a>
+Britiske priser sjekket 22. november 2026:
 
-## Hvis du allerede har en
+- Brukt Echo Show 5 fra 2021: [£44.98](https://www.cashconverters.co.uk/shop/music-tv--video/home-theatre-tvs--hifi-stereos/wired-speakers/smart-speaker/027700188681) inkludert levering, i god stand.
+- Nytt [Sonoff NSPanel Pro 86P](/nb/hardware/panels/sonoff/nspanel-pro-86p/), et kompakt veggpanel for noen få kontroller: [£75](https://www.onbuy.com/gb/p/sonoff-nspanel-pro-smart-home-control-panel-86-type~p208961167/) inkludert standardlevering.
+- Nytt [Shelly Wall Display X2i](/nb/hardware/panels/shelly/wall-display-x2i/), et større veggpanel: [£159.99](https://shellystore.co.uk/product/shelly-wall-display-x2i-black/) med gratis standardlevering på selgerens vilkår.
 
-Rapporten gjelder én enhet som allerede kjører LineageOS 18.1 (Android 11). Rapportene fra juli 2026 viser at ha-paneld kjørte med Generic-profilen, og at en senere, foreløpig innebygd profil gjenkjente enheten. Tilkoblingen til Home Assistant, dashbordet, berøring, dimming, hvilemodus og vekking, målinger av omgivelseslys og det nåværende profilutkastet er fortsatt ubekreftet. Rapporten bekrefter heller ingenting om andre Echo Show-modeller eller Kids-utgaven. [Første rapport](https://github.com/panel-assistant/android/issues/28), [oppfølgende diagnostikk](https://github.com/panel-assistant/android/issues/28#issuecomment-4953127919), [rå observasjoner](https://github.com/panel-assistant/android/issues/28#issuecomment-4983311989).
+Hvis du allerede har en Echo Show 5 fra 2021 (2. generasjon, `cronos`), sjekker du hvilken programvare den kjører:
 
-Hvis panelet allerede kjører LineageOS 18.1, kan du prøve [YAML-utkastet](https://github.com/panel-assistant/android/blob/main/docs/profiles/unofficial/community-cronos-lineageos18.yaml) for `cronos` ved å følge [fremgangsmåten for manuell import](/nb/reference/profiles/community/). Det lenkede 1.0-utkastet for `cronos` bruker allerede `brightness-zero` til å slå av skjermen, men kom før LineageOS-identitetssjekkene og driften uten root. I Panel Assistant 1.1 finnes tre profiler for MT8163-familien som bare kan importeres manuelt: `community-cronos-lineageos18.yaml` (profilrevisjon `1.2.0`, med `setting_defaults.dashboard_zoom: 85` for visningsflaten på 960×480 på `cronos`), `community-amazon-echo-show-lineageos18.yaml` (profilrevisjon `1.1.0`, for de tre Echo Show 5/8-modellene med Solteam `JSA1214`, `checkers`, `cronos` og `crown`) og `community-amazon-echo-spot-lineageos18.yaml` (profilrevisjon `1.0.0`, for første generasjon Echo Spot `rook` med rund 2,5-tommers skjerm på 480×480, uten kameradekseltjeneste og med TI `OPT3001` som bare måler omgivelseslys, `sensors.proximity: false`). Alle tre krever `ro.product.system.device` sammen med en samsvarende LineageOS-byggidentitet (`ro.build.display.id` eller `ro.lineage.device`), slik at original Fire OS aldri samsvarer. De kjører uten root (`platform.su_form: none`, `platform.app_can_su: false`), med Androids `AccessibilityService` for fjernstyrte trykk, skjermbilder og styring av navigasjonsfeltet uten `su` for appen. `brightness-zero` er standard til testing på fysisk maskinvare bekrefter om `accessibility-lock` tillater vekking ved berøring eller krever en volumknapp. Profilene har bare lesetilgang til bryteren for det fysiske kameradekselet på Show 5/8. Kodenavnet `rook` gjelder første generasjon Echo Spot. Echo Show 8 (2. generasjon) dekkes ikke av denne profilen. Etter omstart bør du kontrollere aktiv profil, tilkoblingen til Home Assistant og hver skjermfunksjon du trenger før du lar panelet stå uten tilsyn.
+- **Fire OS (Amazons egen programvare):** støttes ikke, så bruk enheten som en Echo. Prosjektet støtter ikke installasjon av LineageOS, vedlikehold av ROM-er fra fellesskapet eller gjenoppretting av enheten.
+- **LineageOS 18.1 (en versjon av Android 11 fra fellesskapet):** du kan prøve et profilutkast, som er en fil med innstillinger. Én eier rapporterte at panelappen (ha-paneld) fungerte godt. Prosjektet har ennå ikke bekreftet dette på en enhet.
 
-Noden for bakgrunnsbelysning og de rapporterte verdiene bekrefter verken en støttet lysstyrkedriver eller trygge grenser for maskinvaren.
+<a id="try-the-draft-profile"></a>
 
-Bruk enheten som en Echo hvis den kjører Fire OS fra fabrikken, eller velg et annet panel til Home Assistant. Prosjektet tilbyr ingen støttet fremgangsmåte fra Fire OS fra fabrikken til LineageOS, og vedlikehold av ROM-er fra fellesskapet og gjenoppretting av enheten ligger utenfor prosjektets støtteområde.
+## Prøv profilutkastet
 
-<a id="amazons-platform"></a>
+1. Last ned `cronos`-utkastet for din versjon av panelappen:
+   - **1.1.0-rc1 eller nyere:** [denne filen](https://github.com/panel-assistant/android/blob/main/docs/profiles/unofficial/community-cronos-lineageos18.yaml) er 1.1-utkastet. Panelappen i versjon 1.0 avviser det.
+   - **1.0:** det eldre [1.0-utkastet](https://github.com/panel-assistant/android/blob/v1.0.11/docs/profiles/unofficial/community-cronos-lineageos18.yaml) bruker også `brightness-zero` til å slå av skjermen. Det sjekker ikke om enheten kjører LineageOS, og forutsetter at apper har tilgang til root. Profilen passer bare hvis Android oppgir modellen som `AMZN Echo Show 5 (2nd Generation)`, inkludert `AMZN`.
+2. Følg [fremgangsmåten for manuell import](/nb/reference/profiles/community/#trying-a-community-profile-safely).
+3. Når panelappen har startet på nytt, sjekker du den aktive profilen og tilkoblingen til Home Assistant. Test hver skjermfunksjon du trenger, før du lar panelet stå uten tilsyn.
 
-## Amazons plattform
+<a id="what-is-unverified"></a>
 
-<a id="verified-facts"></a>
+## Hva er fortsatt ubekreftet?
 
-### Bekreftede fakta
+Rapportene fra juli 2026 gjelder én enhet. Appen kjørte med Generic-profilen, og en senere, foreløpig innebygd profil gjenkjente enheten. Dette er fortsatt ubekreftet:
 
-Amazon oppgir sikkerhetsoppdateringer for Echo Show 5 fra 2021 til minst 31. desember 2029. Amazon fører også opp modellen for Matter-styring av smarthjem. Ta med i vurderingen at enheten i rapporten har en skjerm på 5,5 tommer og 1 GB RAM, særlig hvis du planlegger et dashbord med mye innhold. [Amazons liste over sikkerhetsoppdateringer](https://digprjsurvey.amazon.com/csad/help/node/GMZQWNQRVENX4GTQ), [Amazons Matter-kompatibilitet](https://developer.amazon.com/docs/alexaplus/smarthome/matter-support), [rapporten om enheten](https://github.com/panel-assistant/android/issues/28).
+- tilkobling til Home Assistant, dashbord og berøring
+- dimming, hvilemodus og vekking
+- målinger av omgivelseslys
+- det nåværende profilutkastet
+- andre Echo Show-modeller og Kids-utgaven
 
-Amazon selger sponsede plasseringer på startskjermen til Echo Show. Hjelpesiden sier at eiere kan slå av personlig tilpasset reklame, og at sponsede annonser likevel kan vises. [Kunngjøring fra Amazon Ads](https://advertising.amazon.com/en-gb/resources/whats-new/managed-service-ads-on-new-alexa-homescreen), [Amazons annonseinnstillinger](https://digprjsurvey.amazon.com/csad/help/node/TqC5ruU7Qjys2SnYt8).
+De rapporterte verdiene for bakgrunnsbelysning bekrefter verken en støttet lysstyrkedriver eller trygge grenser for maskinvaren. Enheten i rapporten har en skjerm på 5,5 tommer og 1 GB RAM.
 
-<a id="community-views"></a>
+Les eierens [første rapport](https://github.com/panel-assistant/android/issues/28), [oppfølgende diagnostikk](https://github.com/panel-assistant/android/issues/28#issuecomment-4953127919) og [ubearbeidede observasjoner](https://github.com/panel-assistant/android/issues/28#issuecomment-4983311989).
 
-### Synspunkter fra fellesskapet
+<a id="profiles-in-panel-assistant-11"></a>
 
-Noen Echo-eiere protesterer mot betalte plasseringer på enheter de allerede har kjøpt, og beskriver det som en måte å fortsette å tjene penger på dem. Noen hobbybrukere beskriver begrensningene på gjenbruk av Echo-maskinvaren som innlåsing. [Diskusjon blant Echo-eiere](https://www.reddit.com/r/alexa/comments/1rp7ple/echo_show_is_now_showing_interestbased_ads_on_my/), [diskusjon blant hobbybrukere](https://www.reddit.com/r/homelab/comments/1xyusbs/anyone_successfully_unlocking_echo_dot_4th_gen_or/).
+## Profiler i Panel Assistant 1.1
 
-<a id="panel-assistants-view"></a>
+Tre profiler for MT8163-familien er bare tilgjengelige via import. Hent de to siste fra [profilmappen](https://github.com/panel-assistant/android/tree/main/docs/profiles/unofficial), og følg deretter samme fremgangsmåte for import:
 
-### Panel Assistants syn
+| Profil                                        | Revisjon | Modeller                                                                                                | Merknader                                                                                                       |
+| --------------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| `community-cronos-lineageos18.yaml`           | `1.2.0`  | `cronos`                                                                                                | `setting_defaults.dashboard_zoom: 85` for skjermen på 960×480                                                   |
+| `community-amazon-echo-show-lineageos18.yaml` | `1.1.0`  | Echo Show 5: `checkers` (1. generasjon), `cronos` (2. generasjon); Echo Show 8: `crown` (1. generasjon) | Solteam `JSA1214`-sensor                                                                                        |
+| `community-amazon-echo-spot-lineageos18.yaml` | `1.0.0`  | Første generasjon Echo Spot `rook`, rund 2,5-tommers skjerm på 480×480                                  | TI `OPT3001`-sensor som bare måler omgivelseslys, `sensors.proximity: false`, ingen tjeneste for kameradekselet |
 
-Vi foretrekker enheter der eierne har en dokumentert måte å installere og kjøre sin egen programvare på. Vi mener at ensidige endringer i vilkårene etter kjøp og omfattende innsamling av data fra hjemmet går for langt. Til et Home Assistant-dashbord legger vi mer vekt på en dokumentert installasjonsmåte og bekreftet funksjon på fastvaren du faktisk kan bruke.
+`rook` er ikke Echo Show 8 (2. generasjon). Disse reglene gjelder for alle tre profilene:
 
-<a id="better-options-for-a-home-assistant-dashboard"></a>
-
-## Bedre alternativer til et Home Assistant-dashbord
-
-Bruk [panelveiledningen](/nb/install/supported-panels/) til å sammenligne hva som er dokumentert for hver modell. Sjekk nøyaktig modell og fastvare før du kjøper. Echo er en bordskjerm. Veggpaneler kan kreve en egnet monteringsboks, tilkobling til strømnettet og en installatør. Ta med disse kostnadene i sammenligningen.
-
-Disse britiske oppføringene ble sjekket 22. november 2026. En brukt Echo Show 5 fra 2021 i god stand kostet **£44.98 inkludert levering**. En **ny** Echo Show 5 Gen 3 kostet **£69.99**, med standardlevering avhengig av postnummer. Gen 3-oppføringen er en egen prisreferanse og sier ikke noe om kompatibiliteten til Gen 2. Ingen av de to nye veggpanelene med pris nedenfor var billigere enn den brukte Echo-enheten. [Oppføring for brukt Gen 2](https://www.cashconverters.co.uk/shop/music-tv--video/home-theatre-tvs--hifi-stereos/wired-speakers/smart-speaker/027700188681), [oppføring for ny Gen 3](https://www.currys.co.uk/products/amazon-echo-show-5-3rd-gen-smart-display-with-alexa-charcoal-10251251.html).
-
-| Panel                                                                                                                                | Når det passer                                                                                                                                                                                                      | Kontrollert pris                                                                                                                                                                               |
-| ------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [Sonoff NSPanel Pro 86P](/nb/hardware/panels/sonoff/nspanel-pro-86p/)                                                                | Et kompakt veggpanel for noen få kontroller. Sjekk om fastvaren gir tilgang til feilsøking, og ta hensyn til den mindre skjermen. Dette er den opprinnelige 86P-modellen.                                           | **£75 ny**, med standardlevering inkludert i oppføringen. [SONOFFs butikk](https://www.onbuy.com/gb/p/sonoff-nspanel-pro-smart-home-control-panel-86-type~p208961167/)                         |
-| [Shelly Wall Display X2i](/nb/hardware/panels/shelly/wall-display-x2i/)                                                              | Et større veggpanel med en testet installasjonsmåte uten root på bestemte fastvareversjoner. Sjekk tilgangen til feilsøking første gang på fastvarebygget du får. X2i har egen dokumentasjon innen Shelly-familien. | **£159.99 ny**, inkludert mva., med mulighet for gratis standardlevering i Storbritannia på selgerens vilkår. [Shelly Store](https://shellystore.co.uk/product/shelly-wall-display-x2i-black/) |
-| [Tuya TPA10](/nb/hardware/panels/tuya/tpa10/)                                                                                        | Et veggpanel på 10,1 tommer til et større dashbord. Sjekk kravene til fastvare med root og WebView før du bestiller.                                                                                                | Ingen bekreftet britisk pris med varen på lager og levering inkludert.                                                                                                                         |
-| [Sonoff NSPanel Pro 120P](/nb/hardware/panels/sonoff/nspanel-pro-120p/) og [Electron WF1589T](/nb/hardware/panels/electron/wf1589t/) | To andre modeller som prosjektet har testet. Sammenlign formatet og den fastvarespesifikke installasjonsmåten på hver maskinvareside.                                                                               | Ingen pris oppgitt.                                                                                                                                                                            |
+- **Samsvar:** `ro.product.system.device` må forekomme sammen med en identifikator for en LineageOS-versjon (`ro.build.display.id` eller `ro.lineage.device`). Originalversjonen av Fire OS gir aldri samsvar.
+- **Styring:** profilene kjører uten root-tilgang, også kalt zero-root (`platform.su_form: none`, `platform.app_can_su: false`). Androids `AccessibilityService` håndterer fjernstyrte trykk, skjermbilder og styring av navigasjonsfeltet.
+- **Skjerm av:** standardinnstillingen er `brightness-zero`. Det er ikke testet om `accessibility-lock` lar deg vekke skjermen ved berøring eller krever at du trykker på en volumknapp.
+- **Kameradeksel:** appen kan lese av den fysiske personvernbryteren på Show 5/8, men aldri endre den.

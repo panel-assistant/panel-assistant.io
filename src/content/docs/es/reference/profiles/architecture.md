@@ -1,113 +1,133 @@
 ---
 title: Arquitectura de los perfiles de dispositivo
-description: Cómo la app del panel resuelve un perfil inmutable para cada ejecución del servicio, identifica paneles y separa los datos de hardware de los controladores compilados.
-sourceCommit: e0363f58e1f5d1e1ef290e2bc3b240e3a89b015c
+description: Cómo elige un perfil la app del panel, qué puede y qué no puede hacer un perfil y qué ocurre si falla.
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-Cada panel compatible tiene un perfil canónico que declara todo lo que ha-paneld hace específicamente para ese hardware. Los módulos funcionales genéricos utilizan el perfil resuelto en vez de incorporar rutas y peculiaridades en el código. Así hay una sola respuesta a la pregunta «¿qué hace ha-paneld para este panel?».
+Para crear, probar o modificar un perfil, consulta [Perfiles de panel en tiempo de ejecución](/es/reference/profiles/).
 
-Los perfiles son documentos YAML con versiones que se cargan en tiempo de ejecución. ha-paneld incluye perfiles integrados e inmutables para el hardware que mantiene el proyecto. Los administradores pueden inspeccionar, copiar, importar y activar revisiones locales sin recompilar la aplicación Android. Ambas fuentes pasan por el mismo analizador, validador, mecanismo de coincidencias y catálogo de controladores compilados. El YAML cargado en tiempo de ejecución reúne los datos de hardware de un panel y los separa del ciclo de publicación de la aplicación. Los controladores compilados implementan cada función.
+Un perfil es un archivo YAML con datos sobre un tipo de panel. Cada panel usa un solo perfil a la vez. La app lo elige en este orden:
 
-Para crear perfiles, consulta [Perfiles de panel en tiempo de ejecución](/es/reference/profiles/). Para el modelo de documento, consulta [Formato y compatibilidad de los perfiles](/es/reference/profiles/format/).
+1. La revisión exacta del perfil elegida para el panel. Es lo que se conoce como perfil fijado.
+2. El perfil integrado que mejor coincide con el panel.
+3. El perfil integrado `generic.yaml` si no hay coincidencias o los mejores candidatos empatan exactamente.
+4. Un modo de emergencia sin funciones de hardware si `generic.yaml` falta o no es válido. Aún puedes administrar el panel de forma local.
+
+Si el panel usa un perfil incorrecto o uno nuevo funciona mal, elige otro:
+
+- **Panel Assistant 1.1 con la app del panel 1.1:** en Home Assistant, abre **Todos los paneles** → **Perfiles**. Busca el panel en **Tus paneles** y elige **Automático** u [otro perfil](/es/reference/profiles/#panel-assistant-11).
+- **App del panel 1.0:** abre la [página **Perfil**](/es/reference/profiles/#panel-app-10) del panel, elige otro perfil y selecciona **Activar**. **Revertir** restaura el perfil anterior que funcionaba.
+
+<a id="before-you-save-or-activate"></a>
+
+## Antes de guardar o activar
+
+En Panel Assistant 1.1, **Comprobar** muestra los problemas de validación y las diferencias respecto al perfil activo del panel seleccionado. No avisa de los ajustes de riesgo que se indican a continuación. Búscalos en el YAML antes de guardar, ya que al guardar se pueden actualizar los paneles que siguen ese perfil:
+
+- rutas controladas por root;
+- escrituras en relés o GPIO;
+- lecturas y capturas exclusivas de evdev;
+- intents recomendados para deshabilitar paquetes;
+- metadatos de artefactos antiguos de WebView;
+- un perfil local que reutiliza el ID de un perfil integrado.
+
+La vista previa de la página **Perfil** de la versión 1.0 sí señala estos riesgos.
 
 <a id="profile-versus-driver"></a>
 
 ## Perfil y controlador
 
-Un perfil describe el hardware y selecciona los mecanismos. Un controlador implementa un mecanismo.
+- **Perfil**: contiene la identidad del panel, las reglas de coincidencia, las estrategias con nombre, las posibles capacidades, los ajustes de los controladores y [otros campos](/es/reference/profiles/format/).
+- **Controlador**: código integrado en la app que comprueba o acciona un mecanismo de hardware.
 
-- **Perfil**. Identidad del panel, reglas de huella, estrategias con nombre para el firmware y el modelo, capacidades candidatas, parámetros tipados de los controladores, metadatos de pantalla, sensores y SoC, enlaces de referencia inertes, recomendaciones de actualización y orientación sobre el acceso.
-- **Controlador**. Código compilado que comprueba o utiliza una API de Android, un nodo de dispositivo, una clase de sysfs, un comando del servicio auxiliar u otro mecanismo acotado.
+Un perfil solo puede seleccionar controladores que ya estén en la app en ejecución. No puede contener código, scripts, expresiones, parches condicionales, comandos de shell, verbos del servicio auxiliar, bibliotecas nativas, datos de ioctl ni un protocolo nuevo. Para usar un mecanismo nuevo, primero hay que incorporarlo a una versión de la app.
 
-Esta separación establece un límite de seguridad y mantenimiento. Un perfil importado solo puede seleccionar controladores que el núcleo en ejecución ya conoce. No puede contener código ejecutable, comandos de shell, verbos del servicio auxiliar, bibliotecas nativas, datos de ioctl ni un protocolo nuevo. Los enlaces HTTPS de producto y referencia solo se muestran. Nunca se consultan ni se interpretan como datos de aprovisionamiento. Un mecanismo nuevo sigue requiriendo que se implemente y se publique en ha-paneld por el procedimiento habitual. Una vez que esté en el catálogo, otros paneles podrán seleccionarlo mediante YAML.
+En la página **Perfil** de la versión 1.0, **Validar YAML** indica si la app carece de algún controlador. En el editor de la versión 1.1, el panel seleccionado valida el YAML.
 
-<a id="one-resolved-profile-per-service-lifetime"></a>
+Los enlaces de producto y referencia usan HTTPS y solo se muestran. La app nunca accede a ellos.
 
-## Un perfil resuelto por cada ejecución del servicio
+<a id="activation"></a>
 
-El servicio en primer plano resuelve un perfil al arrancar y proporciona el mismo resultado inmutable a los sensores, los controladores de hardware, la interfaz HTTP y las entidades de Panel Assistant. Por tanto, activar un perfil requiere reiniciar el servicio. Cambiar algunos campos en caliente haría que los controladores de larga duración, los escuchadores de evdev y las entidades de Home Assistant discreparan sobre el panel.
+## Activación
 
-La activación nativa en el panel, tal como se realiza desde la página independiente **Perfil** de la versión publicada 1.0, sigue este orden.
+Al cambiar de perfil se reinicia el servicio de la app. En la página **Perfil** de la versión 1.0:
 
-1. Analizar y validar el YAML no confiable sin cambiar el estado en ejecución.
-2. Mostrar el hash exacto del candidato, los resultados de compatibilidad y coincidencia, los riesgos y las diferencias respecto a la revisión activa.
-3. Guardar una revisión inmutable e inactiva. Guardar o importar por sí solo nunca cambia la selección.
-4. Cuando se solicita la activación explícita, registrar la revisión exacta y la generación deseadas, devolver la respuesta HTTP y reiniciar el servicio.
-5. Resolver y construir todos los controladores a partir de esa revisión.
-6. Dar la activación por correcta solo cuando el arranque alcanza el punto de verificación requerido.
-7. Si falla la resolución o el arranque, o el servicio no llega a iniciarse, seleccionar la última revisión que funcionó y reiniciar de forma conservadora.
+1. La app valida el YAML sin alterar el funcionamiento del panel.
+2. Muestra el hash de la revisión candidata, la compatibilidad, el resultado de la coincidencia, los riesgos y las diferencias respecto a la revisión activa.
+3. Al guardar o importar se almacena una revisión inactiva que no se puede editar.
+4. Cuando activas esa revisión exacta, la app registra tu elección y reinicia el servicio.
+5. La app solo da la activación por correcta cuando el arranque alcanza el punto de verificación requerido.
+6. Si no se puede cargar el perfil o falla el arranque, la app selecciona la última revisión que funcionó y se reinicia.
 
-En el paso 4, la respuesta HTTP se devuelve _antes_ de reiniciar. Así, quien hizo la solicitud recibe el resultado antes de que se cierre la conexión.
+### Panel Assistant 1.1
 
-La app del panel mantiene disponible la administración local si falla un perfil. Si no se puede usar ningún perfil específico instalado para el panel, ha-paneld normalmente resuelve el perfil integrado de respaldo `generic.yaml`. Si ese perfil integrado falta o está dañado, un contrato de emergencia sin capacidades mantiene disponible la administración local sin dar por supuesto que el hardware sea compatible.
+Con la app del panel 1.1, Home Assistant aloja la biblioteca de perfiles:
 
-En Panel Assistant 1.1, con la app del panel 1.1, Home Assistant aloja la biblioteca de perfiles administrados. **Comprobar** permite previsualizar el YAML sin guardar en el panel elegido. **Guardar perfil** almacena una revisión en la biblioteca y puede actualizar la revisión que siguen los paneles asignados. Una excepción para un panel tiene prioridad sobre el ajuste predeterminado compartido del tipo. La entrega sigue pasando por la validación del panel y la activación que requiere reiniciar. **Recuperación** es independiente de la biblioteca, y una asignación central o una política predeterminada puede prevalecer sobre una acción de recuperación o impedirla.
+- **Guardar perfil** almacena una revisión en la biblioteca y puede actualizar los paneles asignados a ese perfil.
+- El perfil configurado para un panel tiene prioridad sobre el predeterminado para su tipo.
+- El panel sigue validando el perfil y se reinicia para activarlo.
+- **Recuperación** es independiente de la biblioteca. Una asignación central o un perfil predeterminado pueden prevalecer sobre una acción de recuperación o impedirla.
 
-<a id="sources-and-immutability"></a>
+<a id="sources"></a>
 
-## Origen de las revisiones e inmutabilidad
+## Fuentes
 
-Las revisiones integradas se incluyen en el APK y no se pueden editar ni eliminar. Al editar una se crea una copia local completa, de modo que el archivo local no depende de ningún estado modificable oculto en la copia integrada. Los archivos integrados están en el repositorio de ha-paneld, en [`app/src/main/assets/device-profiles`](https://github.com/panel-assistant/android/tree/main/app/src/main/assets/device-profiles).
+Los [perfiles integrados](https://github.com/panel-assistant/android/tree/main/app/src/main/assets/device-profiles) se incluyen en el APK y no se pueden editar ni eliminar. Al editar uno se crea una copia local.
 
-En el panel, las revisiones importadas se guardan por ID de perfil estable y por el SHA-256 en minúsculas del YAML exacto. Los tokens de vista previa vinculan la importación nativa a los bytes inspeccionados. Las generaciones del catálogo nativo impiden que una operación desactualizada seleccione otra revisión después de que otro administrador cambie el catálogo.
-
-El panel resuelve una revisión fijada expresamente o una coincidencia automática. Guardar una revisión inactiva en el panel no cambia la selección.
+El panel guarda cada revisión importada por el ID del perfil y el SHA-256 en minúsculas de su YAML exacto. Al importar en el panel solo se guarda el YAML exacto que viste en la vista previa.
 
 <a id="matching"></a>
 
 ## Coincidencia
 
-La coincidencia automática es una operación pura limitada a datos inmutables de la compilación: el modelo y el dispositivo de compilación de Android, la propiedad de versión del producto del fabricante y el identificador visible de la compilación de Android (`ro.build.display.id`, que en el YAML del perfil se compara como `build_display`). No sondea sysfs ni ejecuta comandos privilegiados.
+Para buscar coincidencias, la app lee el modelo y el dispositivo de la compilación de Android, la versión del producto del fabricante y el identificador visible de la compilación. `ro.build.display.id` corresponde a `build_display` en el YAML. La app del panel 1.1 añade más datos, como la placa, el hardware y la marca del fabricante original (OEM). Consulta la [lista completa](/es/reference/profiles/format/#match).
 
-Las identidades exactas de producto de los perfiles integrados se evalúan antes que las alternativas integradas de plataforma de referencia, como `px30`, `rk3326`, `rk3566` y `rk3576`, porque fabricantes distintos pueden usar el mismo SoC. El mecanismo de resolución compara primero la prioridad más alta de los grupos coincidentes y después la del perfil. Si los mejores candidatos empatan en ambos niveles, se selecciona por seguridad el perfil integrado Generic, o el contrato de emergencia sin capacidades si ese recurso no está disponible. Estas dos prioridades permiten incluir en un perfil tanto una identidad exacta como una alternativa de compatibilidad de menor prioridad, sin que la regla más amplia tenga preferencia sobre la regla exacta de otro producto. Las reglas de coincidencia locales y comunitarias solo sirven como evidencia en la vista previa y nunca intervienen en la selección automática. Una revisión local solo puede sustituir a la detección integrada mediante activación explícita. Una vez fijada, el panel conserva esa revisión exacta aunque más adelante se importe otra.
+Varias placas indican `px30_evb`, por lo que la versión 1.1 también comprueba los paquetes instalados, ciertos archivos del sistema y el tamaño y la densidad de la pantalla. La búsqueda de coincidencias no escribe en el hardware ni ejecuta comandos privilegiados.
 
-El mecanismo de resolución sigue este orden.
+Las coincidencias exactas de producto tienen prioridad sobre las alternativas integradas de plataforma, como `px30`, `rk3326`, `rk3566` y `rk3576`. La app compara primero la prioridad más alta de los grupos coincidentes y después la del perfil.
 
-1. Usa la revisión que se haya fijado explícitamente, si existe.
-2. En caso contrario, lee los datos inmutables de la compilación y reúne los perfiles integrados cuya identidad exacta de producto o alternativa de plataforma coinciden.
-3. Ordena los candidatos por la prioridad más alta de los grupos coincidentes y, después, por la prioridad del perfil.
-4. Recurre al perfil integrado `generic.yaml` si no hay coincidencias o los mejores candidatos empatan exactamente.
-5. Recurre al contrato de emergencia sin capacidades si el perfil integrado Generic falta o no es válido.
+Debes activar o asignar los perfiles locales y de la comunidad. El panel rechaza los perfiles cuyas reglas no coinciden con él. En la versión 1.1 puede aceptar un perfil integrado para otro modelo, así que comprueba primero el modelo. Si el panel tiene un perfil fijado, conserva esa revisión exacta aunque importes una posterior.
 
-Ante cualquier incertidumbre se desciende a Generic y después al contrato de emergencia, sin suponer qué hardware hay.
+Las estrategias con nombre integradas en la app pueden establecer algunos valores a partir de estos datos, como la etiqueta del modelo o la densidad.
 
-Las estrategias con nombre del núcleo pueden derivar un pequeño conjunto de valores acotados a partir de esos mismos datos, como una variante de producto que cambia la etiqueta de modelo local o la densidad recomendada. El esquema no admite scripts de uso general, expresiones arbitrarias ni secciones de modificaciones condicionales. Los perfiles pueden incluir una calibración de proximidad medida, con observaciones sin objetos cerca y con objetos próximos, además de un patrón validado de gesto con la mano. El sistema sigue comprobando la fuente en ejecución antes de usarla.
+<a id="live-checks"></a>
 
-<a id="the-rule-that-keeps-profiles-from-being-brittle"></a>
+## Comprobaciones en tiempo de ejecución
 
-## Qué se comprueba en tiempo de ejecución
+Cuando Android ofrece una forma fiable de comprobarlo, el controlador confirma que el hardware está presente y es accesible.
 
-Un perfil declara **capacidades candidatas y peculiaridades**. El controlador funcional sigue comprobando el hardware en tiempo de ejecución si la plataforma ofrece una forma fiable de hacerlo. El perfil indica dónde o cómo buscar y la comprobación determina si la interfaz existe y es accesible.
+- **Generic es conservador.** Por ejemplo, puede usar los sensores estándar de Android y los reguladores de frecuencia de CPU disponibles. Excluye los relés, los botones evdev, las radios del fabricante, los chips de climatización y los artefactos de actualización.
+- **Generic puede usar root.** Si el panel ofrece el `su` estándar de Android, Generic intenta usarlo para acciones como hacer capturas de pantalla y ajustar la velocidad de la CPU.
+- **Un perfil no concede acceso root.** Un controlador que requiere root no está disponible si fallan las comprobaciones de `su` o del servicio auxiliar en tiempo de ejecución.
+- **Se informa de las funciones que faltan.** La interfaz y los diagnósticos muestran qué funciona y cuándo falta acceso.
 
-Algunos datos no se pueden detectar de forma genérica y deben declararse en el perfil: el modelo de SoC y la clase de núcleos de la CPU, un nodo específico para la retroiluminación de los botones, una asignación de botones evdev, el comportamiento de un sensor con un firmware concreto, la densidad física en ppp o el ID de un artefacto de actualización del núcleo que se sabe que funciona. La URL, la versión y el hash del firmante del artefacto se mantienen compilados en el núcleo. El YAML no los proporciona. Al compartir un perfil, esos datos deben estar respaldados por evidencia y ser compatibles.
+Algunos datos no se pueden detectar y deben figurar en el perfil:
 
-- **Generic es conservador.** Se pueden observar los sensores estándar de Android, los reguladores de frecuencia de CPU disponibles y otras vías seguras. Los relés, los botones evdev, las radios del fabricante, los chips de climatización, los artefactos de actualización y las rutas privilegiadas siguen ausentes hasta que los declara un perfil revisado.
-- **Declarar una capacidad no concede permisos.** Un controlador que requiere root no está disponible si fallan las comprobaciones de `su` o del servicio auxiliar en ejecución.
-- **Si una capacidad falla, se reduce la funcionalidad.** La interfaz y los diagnósticos distinguen una declaración de la disponibilidad real y de la ausencia de una vía de acceso con los permisos necesarios.
-- **Un perfil nunca amplía el protocolo del servicio auxiliar.** Los comandos de root y del servicio auxiliar siguen compilados, autenticados, limitados a una lista de permitidos y acotados con independencia del YAML.
+- el modelo de SoC y la clase de núcleos de la CPU;
+- un nodo independiente para la retroiluminación de los botones;
+- la asignación de botones evdev;
+- el comportamiento de los sensores específico del firmware;
+- la densidad física de la pantalla en píxeles por pulgada (PPI);
+- el ID de un artefacto de actualización que se sabe que funciona. Su URL, su versión y el hash del firmante están integrados en la app.
+
+Un perfil también puede incluir una calibración de proximidad basada en mediciones. La app comprueba el sensor en tiempo de ejecución antes de usarla.
 
 <a id="generic-passive-draft"></a>
 
 ## Borrador pasivo de Generic
 
-Un panel no reconocido puede exportar un borrador basado solo en evidencia pasiva. Para generarlo se leen la huella inmutable y observaciones acotadas de Android. No se debe escribir en el hardware, cambiar ajustes, ejecutar `su`, invocar el servicio auxiliar ni realizar sondeos activos exploratorios.
+En la página **Perfil** de la versión 1.0 de un panel que usa Generic, **Generar borrador del dispositivo** crea un perfil inicial. No escribe en el hardware ni lo sondea activamente. Tampoco cambia ajustes, ejecuta `su` ni llama al servicio auxiliar.
 
-El borrador contiene deliberadamente valores desconocidos o marcados como TODO. Su finalidad es proporcionar a los autores de la comunidad un punto de partida seguro y reproducible, sin convertir nombres de archivo y afirmaciones comerciales en capacidades confirmadas. Consulta [Empezar con Generic](/es/reference/profiles/#empezar-con-generic).
+Los valores desconocidos aparecen marcados. Consulta [Empezar con Generic](/es/reference/profiles/#starting-from-generic).
+
+El editor de Panel Assistant 1.1 no tiene ese botón. Empieza con el [ejemplo mínimo de la comunidad](https://github.com/panel-assistant/android/blob/main/docs/profiles/examples/minimal-community.yaml).
 
 <a id="schema-and-compatibility"></a>
 
 ## Esquema y compatibilidad
 
-El descriptor del esquema de perfiles y el catálogo de controladores son contratos tipados que mantiene el sistema en ejecución y que se usan para validar. La página independiente **Perfil** de la versión 1.0 ofrece esta información. En el editor de Panel Assistant 1.1, el panel seleccionado proporciona su esquema y valida el YAML. Los campos normales desconocidos no superan la validación, los ID de controladores y recetas requeridos deben existir en el núcleo en ejecución y el esquema 2 es el único formato de documento admitido. Las revisiones del esquema 1 ya guardadas en el panel aún se pueden identificar, exportar y eliminar, pero no se pueden activar ni usar para revertir.
+- El esquema 2 es el único formato admitido. Las revisiones guardadas del esquema 1 se pueden identificar, exportar y eliminar, pero no se pueden activar ni usar para revertir cambios.
+- Los campos desconocidos no superan la validación. Los ID de controladores y recetas requeridos deben existir en la app en ejecución.
+- La app vuelve a validar los perfiles instalados tras actualizarse. Una revisión local incompatible no puede sustituir a un perfil activo que funciona correctamente.
 
-La versión de contenido del perfil es independiente del esquema del documento. Los perfiles instalados se vuelven a validar tras actualizar la aplicación. Una revisión local incompatible no puede sustituir a un perfil activo que funciona correctamente.
-
-<a id="risks-highlighted-before-import"></a>
-
-## Riesgos que se señalan antes de importar
-
-La validación distingue los comportamientos con consecuencias importantes de los metadatos ordinarios. La vista previa señala las rutas controladas por root, las escrituras en relés o GPIO, las lecturas y las capturas exclusivas de evdev, las solicitudes recomendadas de deshabilitación de paquetes, los metadatos de artefactos WebView antiguos y cualquier perfil local que sustituya una coincidencia integrada. Estas indicaciones sirven para revisar, sin conceder permisos. La activación sigue requiriendo que se confirme una revisión exacta y cada controlador conserva sus propias comprobaciones en ejecución y su validación de parámetros.
-
-:::note
-Consulta la [postura de seguridad](/es/reference/security/) para conocer los límites de confianza en ejecución de la importación de perfiles, el servicio auxiliar root, `su` y la interfaz HTTP de la red local.
-:::
+Para obtener información sobre root, el servicio auxiliar y el acceso a la red, consulta la [postura de seguridad](/es/reference/security/).

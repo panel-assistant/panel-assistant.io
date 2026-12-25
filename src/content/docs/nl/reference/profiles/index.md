@@ -1,135 +1,124 @@
 ---
-title: Runtimepaneelprofielen
-description: Hoe paneelprofielen een model Android-wandpaneel beschrijven en hoe je een profiel schrijft, test en activeert.
+title: Runtimeprofielen voor panelen
+description: Schrijf, test en activeer een profiel voor een model Android-wandpaneel.
 sidebar:
   label: Overzicht
   order: 0
-sourceCommit: 1969c9acf0faa42c05410c5b96af34f9e6b10eb4
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-Paneelprofielen beschrijven wat bijzonder is aan een model Android-wandpaneel: hoe ha-paneld het herkent, welke gecompileerde hardwaredrivers het mag gebruiken, bekende scherm- en sensoreigenschappen en eventuele firmwareafhankelijke varianten. Profielen zijn menselijk leesbare YAML-bestanden. Je kunt ze bekijken, exporteren, bewerken, importeren en activeren vanuit een draaiende ha-paneld-installatie zonder de Android-app opnieuw te bouwen.
+Een profiel is een YAML-tekstbestand. Hierin staat hoe de paneel-app ha-paneld een paneelmodel herkent en welke ingebouwde drivers de app mag gebruiken.
 
-Deze pagina is de praktische schrijfgids. Zie de [formaat- en compatibiliteitsreferentie](/nl/reference/profiles/format/) voor het documentmodel, [testen en probleemoplossing](/nl/reference/profiles/testing/) voordat je hardwarebediening activeert en de [gids voor delen en bijdragen](/nl/reference/profiles/sharing/) voordat je een profiel publiceert. Er is ook een duidelijk afzonderlijke catalogus van [profielen van de gemeenschap](/nl/reference/profiles/community/); die bestanden worden handmatig geïmporteerd en zijn geen meegeleverde ondersteuning.
+- **Panel Assistant 1.1 met versie 1.1 van de paneel-app:** [gebruik de editor Profielen in Home Assistant](#panel-assistant-11).
+- **Paneel-app 1.0:** [gebruik de pagina Profiel van het paneel](#panel-app-10).
 
-De met de app meegeleverde profielen staan in de ha-paneld-repository onder [`app/src/main/assets/device-profiles`](https://github.com/panel-assistant/android/tree/main/app/src/main/assets/device-profiles).
+Open `http://<panel-ip>:8888/diag` en lees de regel `ha-paneld` om de versie van je paneel-app te zien.
 
-![De pagina Profiel in 1.0 toont de YAML van een meegeleverde revisie in de editor, met beoordelingsbadges voor aanbevelingen om pakketten uit te schakelen, rootpaden en WebView-artefactgegevens, en daaronder de waargenomen apparaatgegevens](/screenshots/ui-profile-dark.png)
+Lees eerst de [checklist voor het testen](/nl/reference/profiles/testing/). Bij elke hardware- of pakkettest moet iemand bij het paneel zijn.
 
-## Wat een profiel kan doen
+## Panel Assistant 1.1
 
-Een profiel kan kiezen uit drivers en transformaties die ha-paneld al levert en de getypeerde parameters daarvan opgeven. Het kan hardwaregegevens, matchregels, firmwarevarianten, schermaanbevelingen, kandidaatmogelijkheden en het Android-bevoegdheidsniveau beschrijven dat op het paneel nuttig kan zijn.
+1. Open in Home Assistant **Alle panelen** → **Profielen**.
+2. Begin met je profiel. Plak niets over het profiel dat bij het openen van de pagina verschijnt. Het is mogelijk in gebruik.
+   - **Nieuw:** selecteer **Nieuw profiel** en vervang de begintekst door je YAML of een [voorbeeld](#examples).
+   - **Een bestaand profiel wijzigen:** open het, selecteer **Een kopie bewerken** en wijzig de kopie. Zoek de instelling die je wilt wijzigen op in de [formaatreferentie](/nl/reference/profiles/format/#fields).
+3. Kies onder **Controleren op** het paneel en selecteer **Controleren**. Bekijk de validatie en de vergelijking. Er verandert nog niets.
+4. Als je een wijziging in een gedeeld profiel opslaat, kunnen alle panelen waaraan het is toegewezen worden bijgewerkt, ook offline panelen zodra ze opnieuw verbinding maken.
 
-Een profiel kan geen uitvoerbare code, shellopdrachten, helperdaemonwerkwoorden, kernel-ioctls, native bibliotheken of nieuw hardwareprotocol toevoegen. Als een paneel een mechanisme nodig heeft dat niet in de profieleditor of formaatreferentie staat, moet dat mechanisme eerst in ha-paneld zelf worden geïmplementeerd en beoordeeld. Deze grens houdt een uitgewisseld YAML-bestand controleerbaar en voorkomt dat een profiel een willekeurig rootscript wordt.
+   Selecteer **Profiel opslaan** om het in Home Assistant te bewaren. Een paneel gebruikt een nieuw of gekopieerd profiel pas nadat het is toegewezen.
 
-Profielen verlenen ook geen bevoegdheden. Een bevoorrechte driver blijft niet beschikbaar tenzij de vereiste actuele route slaagt. Zie [Bevoegdheden: standaard-Android en bevoorrechte routes](#bevoegdheden-standaard-android-en-bevoorrechte-routes).
+5. Zorg dat iemand bij het paneel is. Gebruik de knop **Uitproberen op** met de naam van het paneel om je nieuwe of gekopieerde profiel te testen.
+6. Controleer de actieve revisie en de functies zodra de app weer bereikbaar is.
 
-## Snel beginnen zonder ontwikkelomgeving
+Wil je terug naar de vorige situatie, zoek dan het paneel onder **Je panelen** en kies **Automatisch** of het profiel dat het eerder gebruikte. **Terugdraaien naar het laatst werkende profiel** onder **Herstel** blijft uitgeschakeld zolang het paneel een profiel heeft dat je ervoor hebt gekozen.
 
-Je hebt een ha-paneld-installatie met profielondersteuning en een webbrowser nodig. Android Studio, Gradle, de Android SDK en een lokale kopie van de repository zijn niet nodig.
+<a id="panel-app-10"></a>
 
-**Uitgebrachte paneel-app 1.0:** gebruik de zelfstandige pagina **Profiel** van het paneel.
+## Paneel-app 1.0
 
-1. Open de apparaatpagina van het paneel in Home Assistant, selecteer **Bezoeken** en open **Profiel**. Gebruik bij een rechtstreekse verbinding de gemelde HTTP-poort van het paneel (`http://<panel-ip>:8888/profiles` bij de standaardpoort).
-2. Als ha-paneld het paneel al herkent, gebruik dan **Exporteren** om de exacte actieve profielrevisie te bewaren. Meegeleverde profielen zijn onveranderlijk. **Fork** maakt een zelfstandige lokale kopie om te bewerken.
-3. Als het paneel **Generic** gebruikt, selecteer dan **Apparaatconcept genereren**. Het concept bevat de paneelvingerafdruk en markeert onbekende waarden en openstaande punten. Het raadt geen bevoorrechte hardware en voert geen actieve test uit.
-4. Geef het profiel een stabiele ID in kleine letters en een versie, vul herkomst- en compatibiliteitsmetadata in en begin met exacte matchregels. Gebruik het [voorbeeld hieronder](#voorbeelden) en de [formaatreferentie](/nl/reference/profiles/format/).
-5. Gebruik **Importeren** en **YAML valideren** om de kandidaat te bekijken. Controleer de vingerafdruk, drivers en hardwarepaden, wijzigingen aan Home Assistant-entiteiten en vereiste bevoegdheden.
-6. Kies **Revisie opslaan** om een onveranderlijke, inactieve lokale revisie op te slaan.
-7. Volg de [testcontrolelijst](/nl/reference/profiles/testing/). Zorg dat iemand bij het paneel is bij wijzigingen aan scherm, invoer, leds, relais, pakketten of ander gedrag waarvoor bevoegdheden nodig zijn. **Activeren** vereist bevestiging van de exacte revisie en herstart de paneel-app.
-8. Controleer na de herstart de verwachte actieve revisie, functies en Home Assistant-entiteiten en test **Terugdraaien**. Bij een mislukte activering kan het paneel terugkeren naar de laatst bekende werkende revisie.
+1. Open de apparaatpagina van het paneel in Home Assistant, selecteer **Bezoeken** en open **Profiel**. Of gebruik de HTTP-poort die het paneel meldt, standaard `http://<panel-ip>:8888/profiles`.
+2. Als ha-paneld het paneel herkent, selecteer dan **Exporteren** om het actieve profiel te bewaren en daarna **Afsplitsen** om een bewerkbare kopie te maken. Gebruikt het paneel **Generic**, volg dan [Beginnen vanuit Generic](#starting-from-generic).
+3. Gebruik de [formaatreferentie](/nl/reference/profiles/format/) om een stabiele ID in kleine letters, een versie en gegevens over herkomst en compatibiliteit toe te voegen. Begin met exacte [matchregels](#matching).
+4. Gebruik **Importeren** en **YAML valideren** om een voorbeeld te bekijken. Controleer de validatieproblemen, de risicolabels en de verschillen met het actieve profiel, waaronder matchregels, drivers en hardwarepaden.
+5. Selecteer **Revisie opslaan**. De opgeslagen revisie blijft inactief en kan niet worden bewerkt.
+6. Zorg dat iemand bij het paneel is, selecteer **Activeren** en bevestig de exacte revisie. De paneel-app start opnieuw op.
+7. Controleer de actieve revisie, de functies en de Home Assistant-entiteiten en test daarna **Terugdraaien**. Bij een mislukte activering kan het paneel terugkeren naar de laatst bekende werkende revisie.
 
-**Panel Assistant 1.1 met versie 1.1 van de paneel-app:** open **Alle panelen** → **Profielen** in Home Assistant. De compatibele 1.1-paneel-app toont uitleg in de ingesloten pagina als je een oudere integratie gebruikt.
-
-1. Plak de YAML in de editor. Kies het doelpaneel onder **Controleren op** en selecteer **Controleren**. Bekijk de validatie en de vergelijking van het paneel voordat je opslaat. De controle wijzigt de bibliotheek en het draaiende profiel op het paneel niet.
-2. Kies **Profiel opslaan** om de revisie in Home Assistant te bewaren. Een paneel gebruikt een nieuw onafhankelijk profiel pas na toewijzing. Als je een nieuwere versie van een gedeeld profiel opslaat, kunnen toegewezen panelen automatisch worden bijgewerkt, ook offline panelen zodra ze opnieuw verbinden.
-3. Zorg dat iemand bij het paneel is. Kies **Uitproberen op …**, met de naam van het gekozen paneel op de knop, om een onafhankelijk profiel te testen. Controleer de draaiende revisie en de functies als de app weer bereikbaar is. Kies het paneel onder **Paneelhulpmiddelen** en open **Herstel** om de beschikbare acties te bekijken. Een centrale toewijzing of standaardinstelling kan een herstelactie overschrijven of verhinderen.
-
-Bewaar de geëxporteerde YAML als uitwisselbare bron, samen met de herkomstgegevens en de resultaten van de gefaseerde hardwaretests.
-
-## Voorbeelden
-
-Het voorbeeld [`minimal-community.yaml`](https://github.com/panel-assistant/android/blob/main/docs/profiles/examples/minimal-community.yaml) gebruikt het openbare profielschema. Het is lesmateriaal met fictieve hardware. Het gebruikt alleen veilige standaardmogelijkheden van Android en schakelt geen leveranciersprotocol, root- of helperroute, relais, evdev-invoer, updateartefact, gewenste pakkettoestand of inrichtingsrecept in.
-
-Wijzig de ID, herkomst, exacte vingerafdruk, geteste firmware en beperkingen voordat je het op een echt paneel controleert. Sla het voor tests op als inactieve revisie op de pagina **Profiel** in 1.0 of als onafhankelijk profiel in de editor **Profielen** van Panel Assistant 1.1. Een match alleen wijst een communityprofiel niet toe.
-
-Exporteer voor volledige productievoorbeelden een van de onveranderlijke meegeleverde profielen vanaf een draaiend paneel of lees de [meegeleverde YAML-bestanden](https://github.com/panel-assistant/android/tree/main/app/src/main/assets/device-profiles). Die gebruiken hetzelfde schema, maar kunnen bevoorrechte gecompileerde drivers en door de kern beheerde artefacten selecteren die je zonder hardwarebewijs niet moet kopiëren.
-
-## De levenscyclus van een profiel
-
-ha-paneld behandelt profielinhoud als onveranderlijke revisies in plaats van een bewerkbaar actief instellingenobject. De onderstaande levenscyclus beschrijft de lokale catalogus en de opstartstatus van het paneel, waaronder de zelfstandige werkwijze in de uitgebrachte paneel-app 1.0.
-
-- **Gebundeld**: geleverd met ha-paneld en onveranderlijk. Een meegeleverd profiel kan worden geëxporteerd of afgesplitst.
-- **Lokale inactieve revisie**: geïmporteerd of gemaakt op dit paneel, gevalideerd en opgeslagen, maar niet gebruikt door draaiende controllers.
-- **In afwachting**: de exacte revisie is voor activering geaccepteerd en de service herstart.
-- **Actief**: de revisie waarmee de huidige sensoren, hardwarecontrollers, het mogelijkhedenmodel van de interface en de Home Assistant-ontdekking zijn opgebouwd.
-- **Laatst bekende goede**: de vorige bewezen selectie, behouden als doel voor herstel en handmatig terugdraaien nadat een nieuwe revisie is opgestart.
-- **Automatisch teruggedraaid**: een kandidaat waarvan activering mislukte en die automatisch door de laatst bekende goede revisie is vervangen.
-
-Opslaan koppelt een onveranderlijke revisie aan exact de YAML uit het validatievoorbeeld. Bij activeren en verwijderen wordt ook de catalogusgeneratie gecontroleerd; als een andere browser of beheerder de catalogus heeft gewijzigd, worden die verouderde bewerkingen geweigerd. Vernieuw de pagina en vergelijk opnieuw voordat je op basis van de nieuwe toestand handelt.
-
-Een inactieve lokale revisie verwijderen verandert het actieve paneel niet. Een actieve of laatst bekende goede revisie mag niet worden verwijderd totdat een ander geldig herstelpad bestaat.
-
-**Automatisch gebruiken** laat een vastgezet paneel bij de volgende gecontroleerde herstart terugkeren naar vingerafdrukmatching van meegeleverde profielen. Geïmporteerde revisies en revisies van de gemeenschap doen nooit mee aan die automatische keuze; ze blijven alleen beschikbaar voor expliciete vastgezette activering.
+<a id="starting-from-generic"></a>
 
 ## Beginnen vanuit Generic
 
-`Generic` is de behoudende terugvaloptie voor een niet-herkend paneel. Het gebruikt gewone Android-mogelijkheidscontroles en veilige runtimecontroles, maar verzint bewust geen leveranciershardware, evdev-knoppen, relais, radio's, klimaatchips, updateartefacten of pakketacties.
+`Generic` is de terugvaloptie voor een paneel dat ha-paneld niet herkent. Het gebruikt gewone Android-controles en veilige tests. Het gaat er niet van uit dat er leveranciersspecifieke hardware aanwezig is, zoals relais, knoppen of radio's.
 
-Daarom is Generic het juiste beginpunt voor profilering door de gemeenschap:
+1. Selecteer in versie 1.0 op de pagina **Profiel** de optie **Apparaatconcept genereren**. Hiermee leg je de vingerafdruk van het paneel vast en markeer je onbekende waarden.
+2. Het concept opent in de alleen-lezenmodus. Selecteer **Concept kopiëren om te bewerken**.
+3. Voeg een ID toe met een voorvoegsel voor de auteur of organisatie, zoals `org.example.wallpanel-x1`. Voeg de versie, auteur, bron, licentie, het volwassenheidsniveau, het bereik van geteste firmwareversies en bekende beperkingen toe.
+4. Laat de [matchregels](/nl/reference/profiles/format/#match-rules) exact overeenkomen met het model van de leverancier of de productversie. Vermijd chipnamen zoals `px30`, `rk3326`, `rk3566` of `rk3576`, die ook bij heel andere panelen kunnen voorkomen.
+5. Laat onbekende hardware weg of markeer die als onbekend. Een bestandsnaam, productvermelding in een winkel of kerneldriver bewijst niet dat de hardware aanwezig is.
+6. Voeg één functie tegelijk toe, met bewijs uit de [testfasen](/nl/reference/profiles/testing/#staged-test-sequence). Doorloop voor elke functie stap 4 tot en met 7 van [Paneel-app 1.0](#panel-app-10) voordat je de volgende toevoegt.
 
-1. Gebruik in de uitgebrachte paneel-app 1.0 **Apparaatconcept genereren** op de pagina **Profiel**. Daarmee leg je het exacte buildmodel, het buildapparaat, de beschikbare gegevens over de productversie en een selectie van passieve waarnemingen vast. Controleer het aparte, begrensde en opgeschoonde passieve rapport vóór je het bewijsmateriaal deelt.
-2. Maak gegevens onleesbaar en controleer vóór delen. Het gegenereerde rapport is bedoeld voor ondersteuning, maar de auteur blijft verantwoordelijk voor het verwijderen van paneelnamen, adressen, Home Assistant-details, aanmeldgegevens en dashboardinhoud.
-3. Voeg eerst identiteit en herkomst toe. Gebruik een stabiele ID in kleine letters met een auteurs-/organisatievoorvoegsel, zoals `org.example.wallpanel-x1`, plus een eerste profielversie, informatie over auteur/bron/licentie, een volwassenheidsniveau, het geteste firmwarebereik en bekende beperkingen.
-4. Voeg smalle, exacte vingerafdrukregels toe. Een leveranciersmodel of productversievoorvoegsel is meestal veiliger dan een brede SoC-alias zoals `px30`, `rk3326`, `rk3566` of `rk3576`, die niet-gerelateerde panelen kunnen delen.
-5. Laat onbekende mogelijkheidsecties weg of expliciet onbekend. Een bestandsnaam, winkelvermelding of in firmware gecompileerde kerneldriver bewijst niet dat actieve hardware bestaat of dat een Android-app die kan bereiken.
-6. Voeg één met bewijs onderbouwde mogelijkheid tegelijk toe, valideer, vergelijk en test voordat je verdergaat.
+Verwijder paneelnamen, adressen, Home Assistant-gegevens, aanmeldgegevens en dashboardinhoud voordat je een concept of rapport deelt. Zie [privacy en het anonimiseren van gegevens](/nl/reference/profiles/sharing/#privacy-and-redaction).
 
-Het concept is bewust alleen-lezen en passief. Zet verkennende shellopdrachten of eenmalige rootexperimenten niet om in profielvelden. Als werkelijk een nieuwe actieve controle of driver nodig is, stel die dan voor als een begrensde ha-paneld-implementatie met eigen validatie en tests.
+<a id="examples"></a>
 
-## Een paneel veilig matchen
+## Voorbeelden
 
-Matching is een veiligheidsbesluit, niet alleen gemak. Een verkeerde match kan een ongeschikte driver selecteren of mogelijkheden claimen die bij een ander product met hetzelfde referentiebord horen.
+- [`minimal-community.yaml`](https://github.com/panel-assistant/android/blob/main/docs/profiles/examples/minimal-community.yaml) is een beginpunt voor een fictief paneel. Wijzig de ID, herkomst, vingerafdruk, geteste firmware en beperkingen voordat je het controleert.
+- [Meegeleverde profielen](https://github.com/panel-assistant/android/tree/main/app/src/main/assets/device-profiles) zijn volledige voorbeelden. Kopieer de bevoorrechte drivers of updateartefacten niet zonder bewijs van de hardware.
+- [Profielen van de gemeenschap](/nl/reference/profiles/community/) zijn bestanden die je zelf importeert. Op die pagina lees je wat je moet controleren voordat je zo'n profiel gebruikt.
 
-Geef de voorkeur aan exacte productidentiteit in deze volgorde:
+<a id="what-a-profile-can-do"></a>
 
-1. een leveranciersmodel of apparaatcodenaam die uniek is voor het product;
-2. een exact productversieformaat of strak verankerd voorvoegsel;
+## Wat een profiel kan doen
+
+Een profiel kan matchregels, hardwaregegevens, firmwarevarianten, schermaanbevelingen en parameters voor bestaande drivers in ha-paneld vastleggen.
+
+Een profiel kan geen uitvoerbare code, shellopdrachten, opdrachten voor de helperdaemon, kernel-ioctls, native bibliotheken of een nieuw hardwareprotocol toevoegen.
+
+Een profiel verleent geen roottoegang en installeert de roothelper niet. Een bevoorrechte driver blijft onbeschikbaar tenzij de vereiste toegang op het draaiende paneel werkt.
+
+Root een paneel niet alleen om aan een profiel te voldoen. Dashboards, koppeling en gewone Android-bediening werken zonder [roottoegang](/nl/hardware/guides/root-access/).
+
+<a id="matching"></a>
+
+## Paneelherkenning
+
+Een verkeerde match kan een ongeschikte driver selecteren. Gebruik de nauwkeurigste regel die mogelijk is:
+
+1. een leveranciersmodel of codenaam die uniek is voor het product;
+2. een exact formaat voor de productversie of een strikt verankerd voorvoegsel;
 3. een combinatie van onafhankelijke buildvelden;
-4. een brede SoC-/referentieplatformalias alleen als bewuste compatibiliteitsterugvaloptie.
+4. een algemene chipnaam of naam van een referentieplatform, alleen als bewuste terugvaloptie.
 
-Geef elke exacte groep een hogere takprioriteit dan de brede terugvaloptie. ha-paneld vergelijkt eerst de prioriteit van de gematchte groep en daarna de profielprioriteit; een exacte gelijke stand tussen meegeleverde profielen valt veilig terug op Generic. Prioriteiten reproduceren een bewuste takvolgorde, maar vervangen geen smalle vingerafdruk.
+Geef elke exacte groep een hogere prioriteit dan de bijbehorende algemene terugvaloptie. Eerst wordt de groepsprioriteit vergeleken, daarna de profielprioriteit. Bij een gelijke stand tussen meegeleverde profielen valt het paneel terug op Generic.
 
-Revisies uit de community en geïmporteerde revisies doen nooit mee aan de automatische matching van het paneel, ook niet bij een exacte match. Een match helpt de beheerder het bestand te beoordelen. In de zelfstandige procedure zet alleen expliciete activering de exacte lokale revisie en inhoudshash vast. Een beheerd paneel volgt het toegewezen bibliotheekprofiel of de toepasselijke gedeelde standaardinstelling.
+Het paneel kiest nooit automatisch een geïmporteerd profiel of een profiel van de gemeenschap. Op een zelfstandig paneel activeer je het zelf. Een beheerd paneel gebruikt het toegewezen profiel of de gedeelde standaardinstelling die ervoor geldt.
 
-Gebruik voor een ondersteund verschil binnen één hardwarefamilie een benoemd strategieveld dat de kern beheert, bijvoorbeeld een productlabel of dichtheidsregel. Het formaat kent geen algemene expressietaal of willekeurige aanpassingen voor varianten. Schaal, polariteit en binair of gradueel gedrag van nabijheidsdetectie zijn bewust geen profielstrategieën. Een profiel kan gemeten kalibratiewaarden bevatten in `sensors.proximity_calibration`. De runtime controleert daarbij de actieve bron. Gebruik aparte profielen als geen benoemde strategie een werkelijk verschil in meetmethode, driver, bevoegdheidsgrens of herstel kan beschrijven.
+<a id="profile-states-on-the-panel"></a>
 
-## Bevoegdheden: standaard-Android en bevoorrechte routes
+## Profielstatussen op het paneel
 
-Profielen beschrijven kandidaatmechanismen; actuele controles bepalen of het draaiende paneel die kan gebruiken.
+| Status                              | Betekenis                                                                                         |
+| ----------------------------------- | ------------------------------------------------------------------------------------------------- |
+| **Meegeleverd**                     | Meegeleverd met ha-paneld en alleen-lezen. Je kunt het exporteren of afsplitsen.                  |
+| **Lokale inactieve revisie**        | Op dit paneel opgeslagen, maar niet in gebruik.                                                   |
+| **In afwachting**                   | Geaccepteerd voor activering terwijl de service opnieuw opstart.                                  |
+| **Actief**                          | In gebruik door het paneel.                                                                       |
+| **Laatst bekende werkende revisie** | De vorige keuze waarvan vaststaat dat die werkte, bewaard voor herstel en handmatig terugdraaien. |
+| **Automatisch teruggedraaid**       | De activering is mislukt en de revisie is vervangen door de laatst bekende werkende revisie.      |
 
-### Standaard-Android
+**Automatisch gebruiken** laat een paneel met een vastgezet profiel bij de volgende gecontroleerde herstart weer automatisch een passend meegeleverd profiel kiezen.
 
-Begin hier. Dashboardweergave, Panel Assistant-koppeling en gewone Android-sensoren, helderheid, audio, navigatie en de lokale webinterface vereisen geen root. Een nieuw profiel hoort identiteit en standaard-Android-gedrag te bewijzen voordat een bevoorrechte driver wordt toegevoegd.
+Verwijder een actieve of laatst bekende werkende revisie pas als er een andere geldige herstelmogelijkheid is.
 
-### Leveranciersroot of de ha-paneld-helper
-
-Een gecompileerde driver kan een werkende leveranciersroute via `su` of de afzonderlijk geïnstalleerde roothelper van ha-paneld vereisen. Die vereiste vermelden laat de route niet bestaan, installeert de helper niet en verruimt zijn toegestane lijst niet. De helper accepteert alleen gecompileerde, begrensde opdrachten en authenticeert de wederpartij; een profiel levert gevalideerde parameters aan die opdrachten, nooit opdrachttekst.
-
-Adviseer niet om een apparaat dat zonder root is geleverd te rooten alleen om aan een profiel te voldoen. Documenteer de beperktere functies eerlijk. Zie [Roottoegang](/nl/hardware/guides/root-access/) voor de hardwarekant.
+<a id="updating-an-installed-profile"></a>
 
 ## Een geïnstalleerd profiel bijwerken
 
-Profielinhoudsversies en documentschemaversies lossen verschillende problemen op. Verhoog de profielversie wanneer hardwarekennis of gedrag verandert. De schemaversie verandert alleen wanneer ha-paneld de documenttaal verandert.
+1. Verhoog de profielversie als je nieuwe informatie over de hardware hebt of als het gedrag verandert.
+2. Vergelijk de update vóór het opslaan met de actieve revisie en lees het compatibiliteitsrapport. Als je in Panel Assistant 1.1 een gedeeld profiel opslaat, kunnen de panelen waaraan het is toegewezen automatisch worden bijgewerkt.
+3. Herhaal de relevante [testfasen](/nl/reference/profiles/testing/#staged-test-sequence) ook na een kleine wijziging in een van de volgende onderdelen:
+   - paneelherkenning, bevoorrechte drivers of paden;
+   - firmwarevarianten, pakketten, recepten of updateartefacten.
 
-Vergelijk een update vóór het opslaan met de actieve revisie en lees het compatibiliteitsrapport. Controleer in de editor van Panel Assistant 1.1 wijzigingen aan een gedeeld profiel vóór je ze opslaat, omdat toegewezen panelen automatisch de nieuwe revisie kunnen volgen. Na een ha-paneld-update worden geïnstalleerde profielen opnieuw gevalideerd vóór gebruik. Een bestand dat een nieuwere kern, een niet-beschikbare driver of een niet-ondersteund toekomstig schema vereist, kan niet actief worden.
-
-Behandel een wijziging in matching, een bevoorrechte driver, pad, firmwarevariant, gewenste pakkettoestand, receptselectie of door de kern beheerd updateartefact als gedragsmatig betekenisvol, ook als het YAML-verschil klein is. Herhaal de relevante testfasen en verhoog de profielversie.
-
-## Volgende stappen
-
-- [Profielformaat en compatibiliteit](/nl/reference/profiles/format/)
-- [Testen en probleemoplossing](/nl/reference/profiles/testing/)
-- [Profielen delen en bijdragen](/nl/reference/profiles/sharing/)
-- [Apparaatprofielarchitectuur](/nl/reference/profiles/architecture/)
-- [Beveiligingsmodel](/nl/reference/security/)
-- [Paneelhardware](/nl/hardware/)
+ha-paneld controleert geïnstalleerde profielen opnieuw na een app-update. Een profiel kan niet actief worden als het een nieuwere app, een niet-beschikbare driver of een niet-ondersteund schema vereist.

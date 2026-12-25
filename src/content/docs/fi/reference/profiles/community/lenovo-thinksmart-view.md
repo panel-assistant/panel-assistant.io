@@ -1,57 +1,51 @@
 ---
 title: Lenovo ThinkSmart View (LineageOS)
-description: Yhteisöprofiilin taustalla olevat havainnot yhden osallistujan Lenovo ThinkSmart View -laitteelta, johon asennettiin LineageOS 15.1 (Android 8.1).
-sourceCommit: faf4749b709b6d8fed83947ab1c421315c48c77d
+description: Ota yhteisöprofiili käyttöön Lenovo ThinkSmart View -laitteessa, johon on asennettu LineageOS 15.1 (Android 8.1).
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-:::caution
-Tämä yhteisöprofiili on tuotava käsin. Sen pohjana ovat yhden osallistujan diagnostiikkaraportti ja laitteen äärellä tehdyt näyttötestit GitHub-ilmoituksessa [#130](https://github.com/panel-assistant/android/issues/130). Tiedot koskevat Lenovo ThinkSmart View -laitetta, johon on asennettu LineageOS 15.1 (Android 8.1). Ne eivät koske Lenovon alkuperäistä laiteohjelmistoa. Profiilia ei toimiteta sovelluksen mukana eikä valita automaattisesti, eikä projekti ole varmistanut sen toimivuutta.
-:::
+Tuo tämä yhteisöprofiili, jotta Home Assistant voi sammuttaa näytön kokonaan ja kytkeä sen takaisin päälle. Jos kirkkaus vain asetetaan nollaan, näyttö jää näkyvästi valaistuksi. Profiili on tarkoitettu vain ThinkSmart View -laitteelle, jossa on jo LineageOS 15.1 (Android 8.1). Se ei sovi Lenovon alkuperäiselle laiteohjelmistolle.
 
-Raportti koskee Lenovo ThinkSmart View -paneelia, jonka Android-tunnisteet ovat `lenovo starview` ja `starfire` ja jossa on yhteisön LineageOS 15.1 (Android 8.1) -näköistiedosto ja root-oikeudet. Generic-profiili voi himmentää näyttöä, kun **Modify system settings** (järjestelmäasetusten muokkaaminen) on sallittu. Näyttö jää kuitenkin näkyvästi valaistuksi, vaikka Androidin kirkkausarvo olisi nolla, sillä laiteohjelmisto ei tarjoa Linuxin taustavaloluokan laitetta. Laitteen äärellä tehdyssä testissä varmistui, että `KEYCODE_SLEEP` siirtää Androidin kokonaan lepotilaan.
-
-|                            |                                                                                                                                                                                                                                                   |
-| -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Profiilin laitetunnisteet  | malli `lenovo starview` ja laite `starfire` linkitetyssä `0.3.0`-luonnoksessa; profiilirevisio `0.4.0` (paneelisovellukselle 1.1.0+) vaatii myös `ro.lineage.device=starfire`-arvon, joten Lenovon alkuperäinen laiteohjelmisto ei koskaan täsmää |
-| Järjestelmäpiiri           | Qualcomm Snapdragon 624 / MSM8953, kahdeksan Cortex-A53-ydintä (vain 32-bittinen `armeabi-v7a`-käyttäjätila)                                                                                                                                      |
-| Android                    | LineageOS 15.1 (Android 8.1, API 27), userdebug, SELinux permissive-tilassa                                                                                                                                                                       |
-| Ilmoitettu laiteohjelmisto | `lineage_starfire-userdebug 8.1.0 OPM7.181205.001 d41d2fdda0 test-keys`                                                                                                                                                                           |
-| Näyttö                     | 1280×800, 8,0 tuumaa (`ro.sf.lcd_density=260`), noin 189 ppi                                                                                                                                                                                      |
-| RAM / tallennustila        | 1,8 Gt / 7,8 Gt raportoidussa paneelissa                                                                                                                                                                                                          |
-| Root-oikeudet              | Raportin mukaan sovelluksen käytettävissä olivat sekä Android-tyylinen `su` että ha-paneld-sovelluksen root-apuohjelma                                                                                                                            |
-| Anturit                    | Androidin ympäristön valo- ja läheisyysanturit näkyvät viedyssä profiililuonnoksessa ja Lenovon tuotetiedoissa                                                                                                                                    |
-| LED-valo                   | Tuettua paneelin RGB-LEDiä ei ole. Diagnostiikkaraportin Linuxin LED-merkintöjä ei ole määritetty käyttäjän ohjattavaksi valoksi                                                                                                                  |
-| Näytön sammutus            | `keyevent`; `KEYCODE_SLEEP` siirsi testissä Androidin todelliseen lepotilaan                                                                                                                                                                      |
-
-<a id="screen-and-wake-behaviour"></a>
-
-## Näytön sammutus ja herätys
-
-Profiili [`community-lenovo-thinksmart-view-lineageos.yaml`](https://github.com/panel-assistant/android/blob/main/docs/profiles/unofficial/community-lenovo-thinksmart-view-lineageos.yaml) vaihtaa näytön sammutustavan arvosta `brightness-zero` arvoon `keyevent`. Näin Home Assistantin **Näyttö** (**Screen**) -ohjain pyytää Androidia siirtymään lepotilaan, jolloin näyttö ei jää hohtamaan laiteohjelmiston pienimmällä kirkkaudella. Linkitetty `0.3.0`-luonnos tarkistaa tunnisteet `lenovo starview` / `starfire` ilman LineageOS-ominaisuustarkistusta; profiilirevisio `0.4.0` (paneelisovellukselle 1.1.0+) lisää `ro.lineage.device=starfire`-ehdon, joten Lenovon alkuperäinen laiteohjelmisto ei koskaan täsmää.
-
-Laitetestissä varmistui, ettei kosketus yksin herätä nukkuvaa paneelia ja että kumpi tahansa fyysinen äänenvoimakkuuspainike herättää sen. Osallistuja vahvisti sitten, että profiilin ollessa käytössä Home Assistant voi himmentää paneelia, siirtää sen kokonaan lepotilaan ja herättää sen uudelleen ([#130](https://github.com/panel-assistant/android/issues/130#issuecomment-5606586655)). Suora `KEYCODE_WAKEUP`-komento ei herättänyt tällä laiteohjelmistolla. Ha-paneld-sovelluksen keyevent-herätys käyttää komennon lisäksi hetkellistä herätyslukkoa (wakelock), joka ei vaadi korotettuja käyttöoikeuksia.
-
-PIN-koodia, kuviota tai salasanaa ei saa määrittää. Keyevent-toiminto himmentää suojatun paneelin eikä siirrä sitä lepotilaan, sillä herääminen tunnuksia kysyvään näyttöön voi estää seinäpaneelin käytön.
-
-<a id="sensors-and-other-hardware"></a>
-
-## Anturit ja muut laitteisto-ominaisuudet
-
-Viedyssä laiteprofiilin luonnoksessa oli havaintoja sekä Androidin ympäristön valoanturista että läheisyysanturista. Molemmat anturit mainitaan myös Lenovon tuotetiedoissa. Profiili määrittää siksi tavallisen Android-anturiajurin ilman laitekohtaisia kynnysarvoja tai kalibrointia. Tarkista käyttöönoton jälkeen, että molemmat arvot reagoivat todellisiin muutoksiin.
-
-Lenovon mukaan ThinkSmart View -kokoonpanoissa on kamera ja mikrofoni, mutta kuvan tai äänen tallennusta ei ole varmennettu tällä yhteisön laiteohjelmistolla. Molemmat pysyvät poissa käytöstä tässä revisiossa. Diagnostiikkaraportissa näkyviin GPIO- ja Linuxin LED-tunnuksiin ei myöskään puututa, sillä tuettua tapaa tarjota LED-valo käyttäjän ohjattavaksi ei ole osoitettu.
+Projekti ei ole varmistanut tämän profiilin toimivuutta, eikä paneelisovellus koskaan valitse sitä automaattisesti. Yksi osallistuja [raportoi profiilista](https://github.com/panel-assistant/android/issues/130) ja [vahvisti](https://github.com/panel-assistant/android/issues/130#issuecomment-5606586655), että Home Assistant voi himmentää paneelia, sammuttaa sen kokonaan ja herättää sen. Testissä käytettiin [Laitteiston tiedot](#hardware-details) -kohdassa ilmoitettua laiteohjelmistoa.
 
 <a id="first-activation"></a>
 
 ## Ensimmäinen käyttöönotto
 
-Noudata [yhteisöprofiilien luettelon ohjetta](/fi/reference/profiles/community/). Tuo [`community-lenovo-thinksmart-view-lineageos.yaml`](https://github.com/panel-assistant/android/blob/main/docs/profiles/unofficial/community-lenovo-thinksmart-view-lineageos.yaml) (linkitetystä `0.3.0`-luonnoksesta puuttuu `ro.lineage.device=starfire`-tarkistus, joka lisättiin profiilirevisioon `0.4.0` paneelisovellukselle 1.1.0+), tarkista se ja ota se käyttöön niin, että joku on paneelin äärellä. Uudelleenkäynnistyksen jälkeen:
+Pysy paneelin äärellä koko käyttöönoton ajan.
 
-1. Varmista, että aktiivinen profiili on `Unofficial Lenovo ThinkSmart View (LineageOS)` ja ettei paneeli palannut Generic-profiiliin.
-2. Kytke **Näyttö** (**Screen**) pois päältä Home Assistantista ja varmista, että Android siirtyy kokonaan lepotilaan.
-3. Kytke **Näyttö** (**Screen**) päälle Home Assistantista ja varmista, että kojelauta palaa ilman lukitusnäyttöä. Jos tämä ei onnistu, herätä paneeli fyysisellä äänenvoimakkuuspainikkeella.
-4. Varmista alkuperäisen laitetestin tavoin, ettei pelkkä kosketus herätä paneelia.
-5. Varmista, että ympäristön valo- ja läheisyysarvot reagoivat todellisiin muutoksiin.
-6. Testaa yhteisöprofiilien ohjeessa kuvattu palautustapa jonkun ollessa vielä paneelin äärellä, ennen kuin käytät profiilia ilman valvontaa.
+1. Poista mahdollinen PIN-koodi, kuvio tai salasana äläkä määritä sellaista myöhemminkään. Jos jokin niistä on käytössä, **Näyttö**-ohjaimen kytkeminen pois päältä vain himmentää paneelia, sillä paneeli voisi herätessään jäädä lukitusnäyttöön.
+2. Lataa [`community-lenovo-thinksmart-view-lineageos.yaml`](https://github.com/panel-assistant/android/blob/main/docs/profiles/unofficial/community-lenovo-thinksmart-view-lineageos.yaml) paneelisovelluksen versiolle 1.1.0-rc1 tai uudemmalle. Jos käytät paneelisovelluksen versiota 1.0, lataa [vanhempi `0.3.0`-luonnos](https://github.com/panel-assistant/android/blob/v1.0.11/docs/profiles/unofficial/community-lenovo-thinksmart-view-lineageos.yaml), joka ei tarkista, onko laitteessa LineageOS.
+3. Tuo tiedosto, tarkista se ja ota se käyttöön [yhteisöprofiilin ohjeiden](/fi/reference/profiles/community/#trying-a-community-profile-safely) mukaisesti.
+4. Varmista uudelleenkäynnistyksen jälkeen, että aktiivinen profiili on `Unofficial Lenovo ThinkSmart View (LineageOS)` eikä Generic. Himmennys toimii vain, jos paneelisovelluksella on [**Järjestelmäasetusten muokkaaminen** -oikeus](/fi/home-assistant/repairs/#panel-permissions).
+5. Kytke **Näyttö** pois päältä Home Assistantista ja varmista, että paneeli siirtyy kokonaan lepotilaan. Kosketuksen ei pitäisi herättää sitä.
+6. Kytke **Näyttö** päälle ja varmista, että kojelauta palaa ilman lukitusnäyttöä. Jos näyttö pysyy sammuksissa, paina jompaakumpaa äänenvoimakkuuspainiketta.
+7. Varmista, että valo- ja läheisyysanturien lukemat reagoivat todellisiin muutoksiin.
+8. Ennen kuin jätät paneelin ilman valvontaa, kokeile palata edelliseen profiiliin. Tämä on yhteisöprofiilin ohjeiden viimeinen vaihe.
 
-Osallistujan raportti kattaa vaiheet 2 ja 3 raportoidulla laiteohjelmistolla. Tämä rajattu testinäyttö on merkitty kenttään `tested_firmware`.
+<a id="which-firmware-matches"></a>
+
+## Yhteensopiva laiteohjelmisto
+
+Linkitetty profiili on tarkoitettu paneelisovelluksen versiolle 1.1 tai uudemmalle. Se vastaa tunnisteita `lenovo starview` / `starfire` vain, jos `ro.lineage.device=starfire` on asetettu. Lenovon alkuperäinen laiteohjelmisto ei koskaan täsmää profiiliin. Paneelisovelluksen versiolle 1.0 tarkoitetussa vanhemmassa `0.3.0`-luonnoksessa tätä tarkistusta ei ole.
+
+Tarkista laiteohjelmistosi suorittamalla `adb shell getprop ro.lineage.device`. Komennon on tulostettava `starfire`.
+
+<a id="hardware-details"></a>
+
+## Laitteiston tiedot
+
+|                            |                                                                                                                                                                                                         |
+| -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Android-tunnisteet         | malli `lenovo starview`, laite `starfire`                                                                                                                                                               |
+| Järjestelmäpiiri           | Qualcomm Snapdragon 624 / MSM8953, kahdeksan Cortex-A53-ydintä (vain 32-bittinen `armeabi-v7a`-käyttäjätila)                                                                                            |
+| Android                    | LineageOS 15.1 (Android 8.1, API 27), userdebug, SELinux permissive-tilassa                                                                                                                             |
+| Ilmoitettu laiteohjelmisto | `lineage_starfire-userdebug 8.1.0 OPM7.181205.001 d41d2fdda0 test-keys`                                                                                                                                 |
+| Näyttö                     | 1280×800, 8,0 tuumaa (`ro.sf.lcd_density=260`), noin 189 ppi                                                                                                                                            |
+| RAM / tallennustila        | 1,8 Gt / 7,8 Gt raportoidussa paneelissa                                                                                                                                                                |
+| Root-oikeudet              | Raportin mukaan käytössä olivat sovellusten käytettävissä oleva `su` ja pääkäyttäjän oikeuksilla toimiva ha-paneld-apuohjelma                                                                           |
+| Anturit                    | Ympäristön valo ja läheisyys, ei laitekohtaista kalibrointia tai kynnysarvoja. Reagointia todellisiin muutoksiin ei ole vahvistettu                                                                     |
+| LED-valo                   | LED-valoja ei tueta                                                                                                                                                                                     |
+| Näytön sammutus            | `keyevent`: `KEYCODE_SLEEP` siirtää Androidin todelliseen lepotilaan. `brightness-zero` (nollakirkkaus) jättää näytön näkyvästi valaistuksi                                                             |
+| Herätys                    | Home Assistant tai kumpi tahansa äänenvoimakkuuspainike. Kosketus tai pelkkä `KEYCODE_WAKEUP` ei herätä paneelia                                                                                        |
+| Kamera ja mikrofoni        | Lenovo mainitsee molemmat, mutta niiden toimivuutta ei ole tässä varmistettu eivätkä ne sisälly profiiliin. Jos **Kamera**- ja **Puheavustaja**-asetukset ovat saatavilla, ne ovat aluksi pois käytöstä |

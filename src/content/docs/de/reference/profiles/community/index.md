@@ -1,62 +1,171 @@
 ---
 title: Panel-Profile aus der Community
-description: Profile aus der Community für Panels ohne mitgeliefertes Profil, ihr sicherer Import und das Aktivieren einer Kamera, die ein Profil nicht deklariert.
+description: Importiere ein Community-Profil, vor allem für Panels ohne mitgeliefertes Profil, oder aktiviere eine Kamera, die das Profil nicht deklariert.
 sidebar:
   label: Übersicht
   order: 0
-sourceCommit: 1969c9acf0faa42c05410c5b96af34f9e6b10eb4
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-Dies ist ein Katalog von Profilen aus der Community, die nicht mit ha-paneld ausgeliefert werden. Die Aufnahme eines Profils ist keine Aussage darüber, dass ha-paneld auf der genannten Handelshardware im Auslieferungszustand läuft. Jedes Profil kann sich auf eine bestimmte neu aufgespielte Firmware, Firmwareänderung oder einzelne gemeldete Installation beziehen, statt auf die Originalsoftware des Herstellers.
+Suche dein Panel im [Katalog](#catalogue), lade die zugehörige YAML-Datei herunter und folge dann der Anleitung für deine Version. Ist dein Panel nicht aufgeführt, kannst du [ein Profil schreiben](/de/reference/profiles/).
 
-Community-Profile nehmen nicht an der automatischen Auswahl mitgelieferter Profile durch die Panel-App teil. Lade die einzelne YAML-Datei herunter und prüfe ihre Herkunft, die getestete Firmware und die Einschränkungen. Folge dann der Anleitung für deine Version.
+Die Panel-App wählt diese Profile nie automatisch aus. Ein Profil kann ein modifiziertes Panel oder eine einzelne gemeldete Installation beschreiben. Ein Eintrag im Katalog bedeutet nicht, dass die Panel-App ha-paneld auf dem Panel im Auslieferungszustand läuft.
 
-Vor dem Speichern muss die Prüfung oder Vorschau bestätigen, dass sämtliche Bedingungen in mindestens einer vollständigen Match-Gruppe mit den unveränderlichen Gerätefakten übereinstimmen. Ein passender Name reicht nicht aus. Die panelinterne Aktivierung erzwingt die Identitätsprüfung und weist unsichere exklusive Touchscreen-Zugriffe ab. Sie prüft aber nicht vorab jeden tatsächlich verfügbaren Zugriffsweg. Nach dem kontrollierten Neustart prüfen die Treiber ihre Schnittstellen und Berechtigungen beim Start oder bei der ersten Nutzung. Nicht verfügbare Fähigkeiten bleiben nicht verfügbar. Die Zustandsprüfung beim Start entscheidet, ob das Profil aktiv bleibt oder das Panel zur vorherigen Revision zurückkehrt. Eine erfolgreiche Prüfung, ein Import oder eine Aktivierung belegt nicht, dass alle deklarierten Fähigkeiten funktionieren.
+<a id="trying-a-community-profile-safely"></a>
 
 ## Ein Community-Profil sicher ausprobieren
 
-**Veröffentlichte Panel-App 1.0**
+Probiere ein Profil nur aus, wenn jemand das Panel sehen und berühren kann. Folge der [Checkliste für Profiltests](/de/reference/profiles/testing/).
 
-1. Öffne die Geräteseite des Panels in Home Assistant, wähle **Besuchen** und öffne **Profil**. Exportiere die aktive Revision und erstelle eine aktuelle vollständige Panelsicherung. Bei einer direkten Verbindung verwende den angezeigten HTTP-Port des Panels (`http://<panel-ip>:8888/profiles` mit dem Standardport).
-2. Lade das YAML herunter und prüfe es. Bestätige, dass seine genauen Annahmen zu Firmware und Änderungen das Panel vor dir beschreiben.
-3. Wähle **Importieren** und **YAML validieren** auf der Seite **Profil**. Fahre nicht fort, wenn die Geräteidentität nicht vollständig passt, ein erforderlicher einkompilierter Treiber fehlt oder eine unsichere Eingabebelegung gemeldet wird. Die Validierung belegt keine Berechtigung zum tatsächlichen Hardwarezugriff.
-4. Wähle **Revision speichern**, um eine inaktive lokale Revision anzulegen. Das laufende Profil bleibt dabei unverändert.
-5. Teste das Profil und wähle **Aktivieren** nur, wenn jemand das Panel sehen und bedienen kann. Folge der [Checkliste für Profiltests](/de/reference/profiles/testing/). Die Aktivierung ist an Profil-ID, Revision und Inhaltshash gebunden.
-6. Prüfe nach dem Neustart die tatsächlich verfügbaren Fähigkeiten und bestätige die aktive Revision, die erwarteten Bedienelemente und die Home-Assistant-Entitäten. Behandle einen nicht verfügbaren Zugriffsweg weiterhin als nicht verfügbar. Teste <span lang="en">**Rollback**</span>, bevor du dich unbeaufsichtigt auf das Profil verlässt. Schlägt die Zustandsprüfung beim Start fehl, kann das Panel automatisch zur letzten funktionierenden Revision zurückkehren.
+Lies die YAML-Datei vor dem Import. Die angegebene Firmware, die beschriebenen Änderungen und alle Regeln einer vollständigen [Match-Gruppe](/de/reference/profiles/format/#match) müssen zu deinem Panel passen.
 
-Im eigenständigen 1.0-Ablauf führt **Automatik verwenden** zur Auswahl eines mitgelieferten Profils oder von Generic zurück.
+Öffne `http://<panel-ip>:8888/diag`, um die Werte deines Panels anzuzeigen. Am Ende von `Device` stehen das Modell und dahinter die Gerätekennung in Klammern. `Firmware` entspricht `build_display` und `ha-paneld` der App-Version. Für einen im Katalog mit `ro.…` bezeichneten Wert führe `adb shell getprop` gefolgt von diesem Namen aus.
 
-**Entwicklungsbuilds von Panel Assistant 1.1 mit kompatibler Panel-App**
+<a id="released-panel-app-10"></a>
 
-1. Erstelle eine aktuelle vollständige Panelsicherung und behalte das exakte YAML der aktiven Revision und des Kandidaten. Öffne in Home Assistant **Alle Panels** → **Profile**. Wähle das Ziel unter **Prüfen auf**, füge das geprüfte YAML in den Editor ein und wähle **Prüfen**. Kontrolliere Identität, Kompatibilität und Eingaben wie oben beschrieben, bevor du speicherst.
-2. Wähle **Profil speichern**, um ein eigenständiges Profil in der Bibliothek abzulegen. Wenn du stattdessen ein gemeinsames Profil bearbeitest, kann das Speichern die zugewiesenen Panels aktualisieren.
-3. Wähle **Auf … ausprobieren** mit dem Namen des Testpanels nur, wenn jemand vor Ort ist. Prüfe die laufende Revision, die Fähigkeiten und die Entitäten, sobald die App wieder erreichbar ist.
-4. Wähle das Panel unter **Panel-Werkzeuge** und öffne **Wiederherstellung**. Eine zentrale Zuweisung oder Standardregel kann die Wiederherstellung übersteuern oder verhindern. Prüfe mit jemandem vor Ort, ob ein Wiederherstellungsweg verfügbar ist, und teste ihn, bevor du dich unbeaufsichtigt auf das Profil verlässt.
+### Veröffentlichte Panel-App 1.0
 
-## Die Kamera eines Panels aktivieren, dessen Profil keine deklariert
+1. Öffne die Geräteseite des Panels in Home Assistant, wähle **Besuchen** und öffne **Profil**. Oder öffne `http://<panel-ip>:8888/profiles` (Standardport).
+2. Exportiere die aktive Revision und [erstelle eine vollständige Panelsicherung](/de/manage/updates-and-recovery/#make-a-backup).
+3. Wähle **Importieren** und dann **YAML validieren**. Fahre nicht fort, wenn die Geräteidentität nicht vollständig übereinstimmt, ein erforderlicher Treiber fehlt oder eine unsichere Eingabebelegung gemeldet wird.
+4. Wähle **Revision speichern**.
+5. Wähle **Aktivieren**. Die Panel-App startet neu.
+6. Prüfe die aktive Revision und teste dann die Bedienelemente und die Home-Assistant-Entitäten. Eine erfolgreiche Aktivierung belegt nicht, dass alle funktionieren.
+7. Teste **Zur vorherigen Revision zurückkehren**, bevor du das Panel unbeaufsichtigt lässt. Wenn die App nicht richtig startet, kann sie selbstständig zum letzten funktionierenden Profil zurückkehren.
 
-Die Kamera wird auf jedem Panel angeboten, das eine hat: entweder eine vom Profil über `hardware.camera` deklarierte Kamera oder eine von Android aufgelistete Kamera auf einem Panel, dessen Profil nichts dazu sagt. Eine Platine mit funktionierender Kamerahardware benötigt daher normalerweise überhaupt keinen Profileintrag. Die Gruppe Kamera erscheint unter **Konfiguration**, ohne dass jemand YAML bearbeiten muss.
+Mit **Automatik verwenden** kehrt das Panel zum mitgelieferten Profil zurück oder zu Generic, wenn keines passt.
 
-Drei Dinge können sie dennoch fehlen lassen. Die Karte Kamera unter **Konfiguration** nennt den jeweiligen Grund, statt zu verschwinden:
+<a id="panel-assistant-11-with-the-11-panel-app"></a>
 
-- **Das Profil unterdrückt sie.** `hardware.camera: false` ist ein bewusster dritter Zustand und nicht dasselbe wie das Weglassen des Schlüssels: Er besagt, dass das aufgelistete Gerät keine nutzbare Raumkamera ist, etwa bei einem HDMI-Aufnahmeeingang. Entferne die Zeile oder setze sie auf `true`, um die Kamera anzubieten.
-- **Android hat keine Kamera aufgelistet.** Wenn das Panel eine hat, deklariere `hardware.camera: true` in seinem Profil. Eine Deklaration hat Vorrang vor einer leeren Auflistung. Das hilft daher auch, wenn der Kameradienst vorhanden, die Auflistung aber unzuverlässig ist.
-- **Die Auflistung hat noch nicht geantwortet.** Das ist keine Aussage über die Hardware. Warte einige Sekunden und lade Konfiguration neu; du musst nichts bearbeiten.
+### Panel Assistant 1.1 mit der Panel-App 1.1
 
-Eine Kamera zu deklarieren, die die Platine nicht bereitstellt, ist sicher und schadet nicht. Eine kleine Laufzeitprüfung liest Androids Liste der Kamera-IDs für die Funktionsmeldung. Eine deklarierte Kamera wird weiterhin angeboten; eine Platine ohne Kamera lehnt das Öffnen mit einem klassifizierten Fehler `no_camera_id` ab, dessen Handlungshinweis auf ein falsches Profil verweist. Das destabilisiert das Panel nicht.
+1. [Erstelle eine vollständige Panelsicherung](/de/manage/updates-and-recovery/#make-a-backup).
 
-Eine Anforderung gehört zum Schalter. Die Kameranutzung wird sicher verweigert, wenn das Panel dem Raum nicht anzeigen kann, dass sie geöffnet ist. Bei ausgeschaltetem Bildschirm erfordert das einen Anzeigeweg außerhalb des Displays. Stelle für Aufnahmen bei ausgeschaltetem Bildschirm eine funktionierende LED-Anzeige bereit. Bei eingeschaltetem Bildschirm kann die Bildschirmanzeige die Anforderung ohne LED erfüllen. Setze `hardware.camera_lens_offset_px` so, dass diese Anzeige unter der Linse statt daneben sitzt.
+   Öffne in Home Assistant **Alle Panels** → **Profile** und dann das aktive Profil. Kopiere den gesamten Text und bewahre ihn zusammen mit der neuen YAML-Datei auf.
 
-Alles andere an der Kamera bleibt durch das Flag unverändert: Sie bleibt aus, bis sie aktiviert wird, der Schalter ist nie als Standard vorgeschlagen, und das Einschalten über die Home Assistant-Kameraentität fordert eine Bestätigung auf dem Bildschirm des Panels an. Die Kameraeinstellung unter Konfiguration ist ein separater Konfigurationsweg für den Besitzer.
+2. Wähle **Neues Profil** und ersetze den Text im Editor durch den Inhalt der neuen YAML-Datei.
+3. Wähle unter **Prüfen auf** das Panel und dann **Prüfen**. Fahre nicht fort, wenn ein erforderlicher Treiber fehlt oder eine unsichere Eingabebelegung gemeldet wird.
+
+   **Prüfen** warnt dich nicht, wenn das Profil für andere Hardware gedacht ist. Vergleiche die Match-Regeln daher selbst mit deinem Panel.
+
+4. Wähle **Profil speichern**. Wenn du stattdessen ein gemeinsam genutztes Profil bearbeitest, kann das alle ihm zugewiesenen Panels aktualisieren.
+5. Wähle die Schaltfläche **Auf … ausprobieren** mit dem Namen deines Panels. Die Panel-App startet neu.
+6. Prüfe die laufende Revision und teste dann die Bedienelemente und die Home-Assistant-Entitäten. Eine erfolgreiche Aktivierung belegt nicht, dass alle funktionieren.
+7. Teste die Rückkehr zum vorherigen Profil, bevor du das Panel unbeaufsichtigt lässt. Wähle unter **Deine Panels** die Option **Automatisch** oder das vorherige Profil des Panels.
+
+Wenn der Bildschirm dunkel wird oder nicht mehr reagiert, folge bei beiden Versionen [dieser Anleitung zur Wiederherstellung](/de/reference/profiles/testing/#the-panel-is-dark-or-unresponsive).
+
+<a id="enabling-the-camera-on-a-panel-whose-profile-does-not-declare-one"></a>
+
+## Kamera aktivieren, wenn das Panel-Profil keine Kamera deklariert
+
+Bei den meisten Panels mit funktionierender Kamera musst du das Profil nicht ändern. Wenn die Kamera nicht angeboten wird, öffne die Geräteseite des Panels in Home Assistant, wähle **Besuchen** und dann **Konfigurieren**. Die Karte „Kamera“ nennt einen dieser Gründe:
+
+- **Das Profil unterdrückt sie.** `hardware.camera: false` kennzeichnet ein Gerät, das sich nicht als Raumkamera nutzen lässt, etwa einen HDMI-Aufnahmeeingang. Entferne die Zeile oder setze den Wert auf `true`, um die Kamera anzubieten.
+- **Android hat keine Kamera gefunden.** Wenn das Panel eine hat, setze `hardware.camera: true` in seinem Profil.
+- **Android hat noch nicht geantwortet.** Warte einige Sekunden und lade **Konfigurieren** neu.
+
+Um das Profil zu ändern, bearbeite eine Kopie und verwende sie auf dem Panel. Folge der [Anleitung für 1.1](/de/reference/profiles/#panel-assistant-11) oder der [Anleitung für 1.0](/de/reference/profiles/#panel-app-10). Die [Formatreferenz](/de/reference/profiles/format/#platform-and-hardware) erklärt `hardware.camera`.
+
+Wenn du eine Kamera deklarierst, die das Panel nicht hat, schlägt das Öffnen mit `no_camera_id` fehl. Bei ausgeschaltetem Bildschirm funktioniert die Kamera nur, wenn das Panel eine funktionierende LED-Anzeige hat.
+
+Die Kamera bleibt aus, bis du sie aktivierst. Wenn du sie über ihre Home-Assistant-Entität einschaltest, wirst du auf dem Bildschirm des Panels um Bestätigung gebeten.
+
+<a id="catalogue"></a>
 
 ## Katalog
 
-- [`community-cronos-lineageos18.yaml`](https://github.com/panel-assistant/android/blob/main/docs/profiles/unofficial/community-cronos-lineageos18.yaml) (neben `community-amazon-echo-show-lineageos18.yaml` für `checkers`, `cronos` und `crown` sowie `community-amazon-echo-spot-lineageos18.yaml` für den Echo Spot `rook` mit reiner Umgebungslichterfassung, beide in Panel Assistant 1.1): drei Entwürfe für Echo Show 5 / 8 und Echo Spot mit MT8163 und vom Eigentümer installiertem LineageOS 18.1. Das vorinstallierte Fire OS wird nicht unterstützt. Der verlinkte 1.0-Entwurf für `cronos` nutzt bereits `brightness-zero` zum Ausschalten, enthält aber weder die LineageOS-Identitätsprüfungen noch die Konfiguration für den Betrieb ohne Root. In Panel Assistant 1.1 erfordern alle drei Entwürfe `ro.product.system.device` und eine LineageOS-Buildidentität, sodass Fire OS ab Werk niemals passt. Sie laufen ohne Root und nutzen Androids `AccessibilityService` ohne `su` auf App-Ebene und standardmäßig `brightness-zero` zum Ausschalten, bis Gerätetests zeigen, ob das Aufwecken nach `accessibility-lock` per Berührung oder nur per Lautstärketaste funktioniert. Auf `cronos` setzen sie `dashboard_zoom: 85` und auf `rook` unterdrücken sie die Näherungsprüfung (TI `OPT3001` ausschließlich für Umgebungslicht). Der Kamera-Sichtschutzschalter auf dem Show 5/8 bleibt nur lesend. Entsperren, Flashen und ROM-Pflege liegen außerhalb des Projektumfangs. Siehe [Belege zum Profil](/de/reference/profiles/community/echo-show-5-gen2/).
-- `community-jbl-link-view.yaml` (in Panel Assistant 1.1) ist ein Entwurf für vom Eigentümer vorbereitete JBL Link View (`opal`) mit Android Things 8.1 (`OIMK.211005.001`). Das Profil unterscheidet `iot_msm8x53_som` anhand von `ro.oem.product.brand=JBL` vom Lenovo Smart Display 8/10, nutzt `brightness-zero` zum Ausschalten und dokumentiert das beizubehaltende Paket `com.google.android.things.sparrow.oem` sowie Hinweise zur Verstärkung in `mixer_paths.xml`. Entsperren, EDL und Flashen liegen außerhalb des Projektumfangs. Siehe [Belege zum Profil](/de/reference/profiles/community/jbl-link-view/).
-- `community-lenovo-smart-clock-2.yaml` (in Panel Assistant 1.1) ist ein Entwurf für vom Eigentümer vorbereitete Lenovo Smart Clock 2 (`CD-24502F`, `Helios`) mit vorinstalliertem Android 10 Go. Es ist für den 32-Bit-Launcher- oder Kioskbetrieb (`armeabi-v7a`) ohne Root gedacht und enthält Hinweise zu geringem RAM, Herstellerpaketen und WebView für API 29. Entsperren, BROM/EDL und Flashen liegen außerhalb des Projektumfangs. Siehe [Belege zum Profil](/de/reference/profiles/community/lenovo-smart-clock-2/).
-- `community-lenovo-smart-display-8-10.yaml` und `community-lenovo-smart-display-7.yaml` (in Panel Assistant 1.1 unter [`docs/profiles/unofficial/`](https://github.com/panel-assistant/android/tree/main/docs/profiles/unofficial)) sind Entwürfe für vom Eigentümer vorbereitete Lenovo Smart Display 8/10 (`amber`/`blueberry`, Android Things `OIMK`) und 7 (`ivy`, `OIMC` / `ivy-aosp81`). Die Profile dokumentieren den reinen 32-Bit-Userspace (`armeabi-v7a`), `brightness-zero` zum Ausschalten und das beizubehaltende Paket `com.google.android.things.sparrow.oem`. Panel Assistant enthält keine Werkzeuge zum Entsperren oder Flashen. Siehe [Belege zu den Profilen](/de/reference/profiles/community/lenovo-smart-display/).
-- [`community-lenovo-thinksmart-view-lineageos.yaml`](https://github.com/panel-assistant/android/blob/main/docs/profiles/unofficial/community-lenovo-thinksmart-view-lineageos.yaml): ein Entwurf für vom Besitzer installiertes LineageOS 15.1 (Android 8.1) auf dem Lenovo ThinkSmart View. Der verlinkte `0.3.0`-Entwurf erkennt `lenovo starview` / `starfire` und wählt Android-Ruhezustand mit `KEYCODE_SLEEP`, da Helligkeit null sichtbar beleuchtet bleibt. Profilrevision `0.4.0` (für die Panel-App ab 1.1.0) ergänzt die Prüfung `ro.lineage.device=starfire`, sodass Lenovo-Firmware ab Werk niemals passt. Er hält fest, dass Berührung das Panel nicht aufweckt, eine Lautstärketaste dagegen schon, und nennt die Bestätigung des Mitwirkenden, dass Home Assistant es dimmen, vollständig ausschalten und wieder aufwecken kann. Siehe die [profilspezifischen Nachweise](/de/reference/profiles/community/lenovo-thinksmart-view/).
-- [`community-sunworld-yc-sm55p-p76s01.yaml`](https://github.com/panel-assistant/android/blob/main/docs/profiles/unofficial/community-sunworld-yc-sm55p-p76s01.yaml) ist ein Entwurf für das 5,5-Zoll-Sunworld YC-SM55P eines Mitwirkenden auf der Portworld P76S01-Platine. Die Platine steckt auch im 8-Zoll-YC-SM08P sowie in dessen Varianten von Wiren Board, ALLNET und herry-24. Das Profil dokumentiert die durch die Firmware belegte RK3576S-Identität und konservative Steuerungswege über Android. Optionale Sensoren und Kamerahardware bleiben bis zum Test am Gerät deaktiviert. Die generische Rockchip-Buildidentität reicht für eine sichere automatische Auswahl nicht aus. In Panel Assistant 1.1 erkennt das mitgelieferte Profil `sunworld-p76s01` das Präfix `P76S01-` im Build-Anzeigenamen von YC-SM55P und YC-SM08P und entfernt abschließende NUL-Bytes aus den Werten von `/sys/ex_ctl/human`. Siehe [Belege zum Profil](/de/reference/profiles/community/sunworld-yc-sm55p/).
-- `community-aqara-magicpad-s1.yaml` und `community-aqara-magicpad-s1-pro.yaml` (in Panel Assistant 1.1 unter `docs/profiles/unofficial/`) sind getrennte Entwürfe für vom Eigentümer vorbereitete Aqara MagicPad S1 (`lumi.controller.a4acn1`, Allwinner R311, Android 8.1, nur `armeabi-v7a`, invertierter `Si1151`-`TYPE_PROXIMITY`, UART-`EFR32MG21` auf `/dev/ttyS2`, keine Relais) und MagicPad S1 Pro (`lumi.controller.acn002` / `AIP10A`, MediaTek MT8788, Android 9, `arm64-v8a` + `armeabi-v7a`, invertierter `STK3x1x`/`EPL2219`-`TYPE_PROXIMITY`, kein Zigbee-Funk und keine Relais). Die Originalfirmware bietet keinen ADB-Schalter für Benutzer. Die Vorbereitung durch den Eigentümer per FEL (S1) oder MediaTek BROM/fastboot (S1 Pro) liegt außerhalb des Umfangs von Panel Assistant.
+Alle hier aufgeführten Profile sind Entwürfe. Dateien ohne eigenen Link findest du unter [`docs/profiles/unofficial/`](https://github.com/panel-assistant/android/tree/main/docs/profiles/unofficial). Sie erfordern Panel Assistant 1.1 mit der Panel-App 1.1.
 
-Profilformat, Vertrauensgrenze und Anforderungen für Beiträge erklären die [Anleitung zu Laufzeitprofilen](/de/reference/profiles/), die [Formatreferenz](/de/reference/profiles/format/), die [Testcheckliste](/de/reference/profiles/testing/) und die [Anleitung zum Teilen](/de/reference/profiles/sharing/).
+Entsperren, Flashen und ROM-Pflege werden hier nicht behandelt.
+
+<a id="amazon-echo-show-5--8-and-echo-spot"></a>
+
+### Amazon Echo Show 5 / 8 und Echo Spot
+
+Für Geräte mit MT8163 und vom Eigentümer installiertem LineageOS 18.1. Das vorinstallierte Fire OS wird nicht unterstützt. Suche den Codenamen deines Geräts in der [Modelltabelle](/de/hardware/panels/amazon/echo-show-5-gen2/#models) und lies dann die [Belege zum Profil](/de/reference/profiles/community/echo-show-5-gen2/).
+
+- [`community-cronos-lineageos18.yaml`](https://github.com/panel-assistant/android/blob/main/docs/profiles/unofficial/community-cronos-lineageos18.yaml): `cronos`.
+- `community-amazon-echo-show-lineageos18.yaml`: `checkers`, `cronos` und `crown`.
+- `community-amazon-echo-spot-lineageos18.yaml`: Echo Spot `rook`.
+
+Der verlinkte `cronos`-Entwurf erfordert die Panel-App 1.1. Verwende unter 1.0 die [1.0-Version des `cronos`-Entwurfs](https://github.com/panel-assistant/android/blob/v1.0.11/docs/profiles/unofficial/community-cronos-lineageos18.yaml), die den Bildschirm mit `brightness-zero` ausschaltet.
+
+Die 1.0-Version prüft nicht auf LineageOS und setzt Root-Zugriff für Apps voraus. Sie passt nur zum exakten Android-Modellnamen `AMZN Echo Show 5 (2nd Generation)`.
+
+In Panel Assistant 1.1 gilt für alle drei Entwürfe:
+
+- Sie erfordern `ro.product.system.device` und eine LineageOS-Buildidentität.
+- Sie laufen vollständig ohne Root und nutzen Androids `AccessibilityService` ohne `su` auf App-Ebene.
+- Sie schalten den Bildschirm standardmäßig mit `brightness-zero` aus.
+- Sie gehen davon aus, dass `rook` keinen Näherungssensor hat. Sein `OPT3001` erfasst nur Umgebungslicht.
+- Der Schalter für den Kamera-Sichtschutz beim Show 5/8 bleibt schreibgeschützt.
+
+Der verlinkte `cronos`-Entwurf setzt außerdem `dashboard_zoom: 85`.
+
+<a id="aqara-magicpad-s1-and-s1-pro"></a>
+
+### Aqara MagicPad S1 und S1 Pro
+
+Für vom Eigentümer vorbereitete Geräte. Im Auslieferungszustand gibt es keine für den Eigentümer zugängliche ADB-Einstellung. Die Vorbereitung erfordert FEL (S1) oder MediaTek BROM/fastboot (S1 Pro).
+
+|                 | MagicPad S1                            | MagicPad S1 Pro                                   |
+| --------------- | -------------------------------------- | ------------------------------------------------- |
+| Datei           | `community-aqara-magicpad-s1.yaml`     | `community-aqara-magicpad-s1-pro.yaml`            |
+| Modell          | `lumi.controller.a4acn1`               | `lumi.controller.acn002` / `AIP10A`               |
+| Prozessor       | Allwinner R311                         | MediaTek MT8788                                   |
+| Android         | 8.1                                    | 9                                                 |
+| ABI             | nur `armeabi-v7a`                      | `arm64-v8a` + `armeabi-v7a`                       |
+| Näherungssensor | Invertierter `Si1151` `TYPE_PROXIMITY` | Invertierter `STK3x1x`/`EPL2219` `TYPE_PROXIMITY` |
+| Funk            | UART `EFR32MG21` auf `/dev/ttyS2`      | Kein Zigbee-Funk                                  |
+| Relais          | Keine                                  | Keine                                             |
+
+### JBL Link View
+
+- `community-jbl-link-view.yaml`: vom Eigentümer vorbereitete `opal`-Geräte mit Android Things 8.1 (`OIMK.211005.001`).
+- Das Profil erfordert für `ro.oem.product.brand` den Wert `jbl`, unabhängig von der Groß- und Kleinschreibung. Daher passt es nie zu einem Lenovo Smart Display 8/10.
+- Es schaltet den Bildschirm mit `brightness-zero` aus.
+- Lass `com.google.android.things.sparrow.oem` aktiviert. Siehe die [Belege zum Profil](/de/reference/profiles/community/jbl-link-view/).
+
+### Lenovo Smart Clock 2
+
+- `community-lenovo-smart-clock-2.yaml`: vom Eigentümer vorbereitete `CD-24502F`-Geräte (`Helios`) mit vorinstalliertem Android 10 Go.
+- Das Profil ist für den 32-Bit-Launcher- oder Kioskbetrieb mit `armeabi-v7a` ohne Root gedacht. Siehe die [Belege zum Profil](/de/reference/profiles/community/lenovo-smart-clock-2/).
+
+<a id="lenovo-smart-display-7-8-and-10"></a>
+
+### Lenovo Smart Display 7, 8 und 10
+
+- `community-lenovo-smart-display-8-10.yaml`: vom Eigentümer vorbereitete Geräte der Modelle 8 (`amber`) und 10 (`blueberry`) mit Android Things `OIMK`.
+- `community-lenovo-smart-display-7.yaml`: vom Eigentümer vorbereitete Geräte des Modells 7 (`ivy`) ausschließlich mit `OIMC`. Das Profil passt nicht zum Community-System `ivy-aosp81`.
+- Vergleiche deine Modellnummer und Firmware mit den [Belegen zu den Profilen](/de/reference/profiles/community/lenovo-smart-display/).
+- Beide Profile unterstützen nur 32-Bit-`armeabi-v7a` und schalten den Bildschirm mit `brightness-zero` aus.
+- Lass `com.google.android.things.sparrow.oem` aktiviert.
+
+### Lenovo ThinkSmart View
+
+[`community-lenovo-thinksmart-view-lineageos.yaml`](https://github.com/panel-assistant/android/blob/main/docs/profiles/unofficial/community-lenovo-thinksmart-view-lineageos.yaml) ist für Geräte mit vom Eigentümer installiertem LineageOS 15.1 (Android 8.1) gedacht. Das Profil passt zu `lenovo starview` / `starfire`.
+
+- Es schaltet den Bildschirm mit `KEYCODE_SLEEP` aus.
+- Eine Berührung weckt das Panel nicht auf, eine Lautstärketaste dagegen schon.
+- Der Mitwirkende hat bestätigt, dass du über Home Assistant den Bildschirm dimmen und ausschalten sowie das Panel wieder aufwecken kannst. Siehe die [Anleitung zur Einrichtung](/de/reference/profiles/community/lenovo-thinksmart-view/).
+
+Der verlinkte Entwurf (`0.4.1`) erfordert die Panel-App 1.1 und `ro.lineage.device=starfire`. Verwende unter 1.0 den [Entwurf `0.3.0`](https://github.com/panel-assistant/android/blob/v1.0.11/docs/profiles/unofficial/community-lenovo-thinksmart-view-lineageos.yaml).
+
+### Portworld YC-SM10P
+
+[`community-yc-sm10p.yaml`](https://github.com/panel-assistant/android/blob/main/docs/profiles/unofficial/community-yc-sm10p.yaml) ist für die Variante des [Portworld YC-SM10P](/de/hardware/panels/portworld/yc-sm10p/) mit RK3566 und Android 11 gedacht. Das Profil setzt Root-Zugriff für Apps voraus. Verwende für 1.0 und 1.1 dieselbe Datei.
+
+### Raspberry Pi 4
+
+[`community-rpi4-konstakang-lineageos.yaml`](https://github.com/panel-assistant/android/blob/main/docs/profiles/unofficial/community-rpi4-konstakang-lineageos.yaml) ist für KonstaKANG LineageOS (Android 16) mit einem separat gekauften Touchscreen gedacht. Eine Berührung weckt den Bildschirm erst auf, wenn du für den Touchscreen eine Android-Konfigurationsdatei für die Eingabe hinzugefügt hast. Verwende für 1.0 und 1.1 dieselbe Datei.
+
+### Sunworld YC-SM55P
+
+Probiere zuerst das mitgelieferte Profil `sunworld-p76s01` aus. Seit Version 1.0.10 der Panel-App erkennt es sowohl beim YC-SM55P als auch beim YC-SM08P das Präfix `P76S01-` im Build-Anzeigenamen. In 1.1 liest es auch den Bewegungssensor aus, sofern einer verbaut ist.
+
+[`community-sunworld-yc-sm55p-p76s01.yaml`](https://github.com/panel-assistant/android/blob/main/docs/profiles/unofficial/community-sunworld-yc-sm55p-p76s01.yaml) basiert auf dem 5,5-Zoll-Modell YC-SM55P mit RK3576S eines Mitwirkenden.
+
+- Das Gerät nutzt die Portworld-P76S01-Platine. Sie steckt auch im 8-Zoll-YC-SM08P und dessen Varianten von Wiren Board, ALLNET und herry-24.
+- Optionale Sensoren und die Kamera bleiben deaktiviert, bis sie an einem echten Panel getestet wurden. Siehe die [Belege zum Profil](/de/reference/profiles/community/sunworld-yc-sm55p/).
+- Der verlinkte Entwurf erfordert die Panel-App 1.1. Verwende unter 1.0 die [Revision `0.1.0`](https://github.com/panel-assistant/android/blob/v1.0.11/docs/profiles/unofficial/community-sunworld-yc-sm55p-p76s01.yaml).

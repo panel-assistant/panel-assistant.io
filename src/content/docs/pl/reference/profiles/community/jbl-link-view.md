@@ -1,56 +1,54 @@
 ---
 title: JBL Link View (opal)
-description: Informacje o sprzęcie i konfiguracji profilu społecznościowego dostępnego tylko przez import dla urządzeń JBL Link View (opal) z Android Things 8.1 przygotowanych przez właściciela.
-sourceCommit: 66c7a14ae012829528501ef8de96124fd96344d9
+description: Zaimportuj i sprawdź profil społecznościowy dla urządzeń JBL Link View (opal) z systemem Android Things 8.1, przygotowanych przez właściciela.
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-:::caution
-Ten profil społecznościowy jest dostępny tylko przez import. Powstał na podstawie statycznej analizy firmware JBL Link View (`opal`, Android Things 8.1.0 `OIMK.211005.001`) przygotowanego przez właściciela. Projekt nie dołącza profilu do aplikacji, nie wybiera go automatycznie i nie zweryfikował go na sprzęcie. Panel Assistant nie dostarcza narzędzi do odblokowywania bootloadera, EDL ani flashowania.
-:::
+Użyj tego profilu społecznościowego na samodzielnie przygotowanym urządzeniu JBL Link View (`opal`). Obecność profilu w katalogu nie oznacza, że aplikacja panelu działa na urządzeniu w stanie fabrycznym. Panel Assistant nie dostarcza narzędzi do odblokowywania ani wgrywania oprogramowania układowego.
 
-JBL Link View (`opal`) to 8-calowy inteligentny ekran do ustawienia na blacie. Ma dwa głośniki stereo po 10 W oraz przednią kamerę 5 MP osłoniętą fizyczną przesuwaną przesłoną. Działa na Android Things 8.1.0 (`OIMK.211005.001`) z układem Qualcomm Snapdragon 624 (`APQ8053` / `MSM8953`) i wyłącznie 32-bitową przestrzenią użytkownika `armeabi-v7a`.
+Profil powstał na podstawie statycznej analizy oprogramowania układowego `OIMK.211005.001`. Zespół projektu nie przetestował go na sprzęcie.
 
-|                             |                                                                                                                                                                                                       |
-| --------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Sygnatura profilu           | model `iot_msm8x53_som`, urządzenie `msm8x53_som` i `ro.oem.product.brand` `jbl`                                                                                                                      |
-| SoC                         | Qualcomm Snapdragon 624 (`APQ8053` / `MSM8953`), osiem rdzeni Cortex-A53                                                                                                                              |
-| Android                     | Android Things 8.1.0 (API 27, `OIMK.211005.001`)                                                                                                                                                      |
-| ABI przestrzeni użytkownika | Wyłącznie 32-bitowy `armeabi-v7a` (`ro.product.cpu.abilist64` jest puste)                                                                                                                             |
-| Wyświetlacz                 | 800×1280 MIPI-DSI, poziomo, 8 cali, `ro.sf.lcd_density=200` (`ro.display.defaultrotation=270`)                                                                                                        |
-| Root                        | Niewymagany (`su_form: none`, `app_can_su: false`)                                                                                                                                                    |
-| Czujniki                    | Pomiar oświetlenia otoczenia Androida (`TYPE_LIGHT`) przez `ro.hardware.sensors=iot` (`com.google.android.things.sparrow.oem`)                                                                        |
-| Kamera / dźwięk             | Przednia kamera 5 MP z przesłoną prywatności w ramce, dwa mikrofony cyfrowe i dwa głośniki stereo po 10 W (profil nie deklaruje obsługi przechwytywania do czasu weryfikacji na działającym sprzęcie) |
-| Przekaźniki / radia         | Brak wbudowanych przekaźników i radia Zigbee lub Thread                                                                                                                                               |
-| Wyłączanie ekranu           | `brightness-zero` (jasność `0` i pełnoekranowa czarna nakładka z wybudzaniem dotykiem)                                                                                                                |
+<a id="try-the-profile"></a>
 
-<a id="brand-disambiguation-on-iot_msm8x53_som"></a>
+## Wypróbuj profil
 
-## Rozróżnianie marek na `iot_msm8x53_som`
+Wykonaj te czynności, gdy ktoś widzi ekran i może go dotknąć.
 
-JBL Link View ma te same wartości `ro.product.model=iot_msm8x53_som` i `ro.product.device=msm8x53_som` co Lenovo Smart Display 8 i 10 (`amber` / `blueberry`). Profil oprócz obu podstawowych właściwości wymaga `ro.oem.product.brand=JBL`, więc nigdy nie dopasuje się do Lenovo Smart Display ani do płyty `iot_msm8x53_som` bez oznaczenia marki.
+1. Postępuj zgodnie z [procedurą z katalogu społecznościowego](/pl/reference/profiles/community/#trying-a-community-profile-safely), aby zaimportować, zweryfikować i aktywować `community-jbl-link-view.yaml`. Pobierz plik z [`docs/profiles/unofficial/`](https://github.com/panel-assistant/android/tree/main/docs/profiles/unofficial). Profil wymaga Panel Assistant 1.1.
+2. Aplikacja panelu uruchomi się ponownie. Sprawdź na stronie Profile, czy aktywny jest profil `Unofficial JBL Link View (opal)` i czy aplikacja nie wróciła do profilu Generic.
+3. Sprawdź przyciemnianie, wyłączanie ekranu i wybudzanie dotykiem zarówno w interfejsie panelu, jak i w Home Assistant.
+4. Sprawdź, czy odczyty czujnika zmieniają się wraz z oświetleniem. Nigdy nie wyłączaj `com.google.android.things.sparrow.oem`. Ten pakiet obsługuje czujnik oświetlenia i fizyczne przyciski.
+5. Zanim pozostawisz panel bez nadzoru, sprawdź, czy możesz cofnąć zmianę. Na stronie Profile w sekcji **Twoje panele** wybierz **Automatycznie**, upewnij się, że profil się zmienił, a następnie ponownie wybierz ten profil.
 
-<a id="android-things-oimk-quirks-and-keep-list"></a>
+<a id="update-webview"></a>
 
-## Zachowanie Android Things `OIMK` i pakiety, które trzeba zachować
+## Zaktualizuj WebView
 
-- **Wyłączanie ekranu:** `OIMK.211005.001` odrzuca standardowe wywołania Androida `PowerManager.goToSleep()` i `lockNow()`. Ekran wyłącza się przez ustawienie jasności podświetlenia na `0`, z pełnoekranową czarną nakładką i wybudzaniem dotykiem (`brightness-zero`).
-- **Pozostaw `com.google.android.things.sparrow.oem`.** Ten pakiet zawiera sterownik PIO Android Things działający w przestrzeni użytkownika, który obsługuje czujnik oświetlenia otoczenia i fizyczne przyciski. Nigdy go nie wyłączaj, ponieważ wyłączenie `sparrow.oem` unieruchamia czujnik oświetlenia.
-- **Wzmocnienie dwóch mikrofonów cyfrowych w `mixer_paths.xml`:** Fabryczny plik `/system/etc/mixer_paths.xml` pomija `DEC1 Volume` i `DEC2 Volume` w `speaker-dmic-endfire-TERT_MI2S_TX`. Wzmocnienie pozostaje więc na poziomie 0 dB, zbyt niskim do rozpoznawania hasła aktywacyjnego lub sterowania głosowego Assist. Na instalacji `userdebug` przygotowanej przez właściciela trzeba dodać `DEC1 Volume=108` i `DEC2 Volume=108`, aby przywrócić użyteczny poziom wzmocnienia.
-- **Niezaktualizowany `tzdata` z 2021 r.:** Fabryczny plik `/system/usr/share/zoneinfo/tzdata` stosuje reguły z 2021 r. W regionach, które później zmieniły zasady czasu letniego, wyświetlana godzina może się różnić o godzinę, dopóki właściciel nie zaktualizuje pliku.
+Zaktualizuj przestarzałą fabryczną wersję WebView, z której korzysta również wbudowany renderer. Użyj wersji `com.android.webview` dla architektury `armeabi-v7a` i API 27. To oprogramowanie układowe nie akceptuje żadnego innego pakietu. Chromium 138 to najnowsza wersja dopuszczana przez ten profil.
 
-<a id="webview-and-tls-trust"></a>
+Wśród certyfikatów systemowych jest `ISRG Root X1` (`6187b673.0`), ale nie ma `ISRG Root X2` (`8794b4e3.0`).
 
-## WebView i zaufanie TLS
+<a id="known-problems"></a>
 
-Przestrzeń użytkownika obsługuje wyłącznie 32-bitowy `armeabi-v7a`, a `config_webview_packages.xml` na API 27 dopuszcza tylko `com.android.webview`. Fabryczny AOSP `com.android.webview` jest przestarzały. Systemowy magazyn CA zawiera `ISRG Root X1` (`6187b673.0`), ale nie `ISRG Root X2` (`8794b4e3.0`). Zaktualizuj `com.android.webview` dla `armeabi-v7a` i API 27 (do Chromium 138) lub użyj wbudowanego renderera dla `armeabi-v7a`.
+## Znane problemy
 
-<a id="first-activation"></a>
+- **Zbyt ciche mikrofony:** przy ustawieniach fabrycznych mikrofony są zbyt ciche do rozpoznawania hasła aktywacyjnego lub sterowania głosowego w Assist. W instalacji `userdebug` dodaj `DEC1 Volume=108` i `DEC2 Volume=108` do sekcji `speaker-dmic-endfire-TERT_MI2S_TX` w pliku `/system/etc/mixer_paths.xml`.
+- **Błędna godzina:** plik `/system/usr/share/zoneinfo/tzdata` pochodzi z 2021 r. Jeśli od tego czasu w Twoim regionie zmieniły się zasady przechodzenia na czas letni, zaktualizuj ten plik. W przeciwnym razie zegar może się mylić o godzinę.
 
-## Pierwsza aktywacja
+<a id="hardware-and-profile-facts"></a>
 
-Użyj [procedury z katalogu społecznościowego](/pl/reference/profiles/community/), aby zaimportować, zweryfikować i aktywować `docs/profiles/unofficial/community-jbl-link-view.yaml` (w Panel Assistant 1.1), gdy ktoś może zobaczyć i dotknąć wyświetlacza. Po ponownym uruchomieniu:
+## Informacje o sprzęcie i profilu
 
-1. Potwierdź, że strona profili pokazuje `Unofficial JBL Link View (opal)` jako aktywny profil i że aplikacja nie wraca do profilu Generic.
-2. Sprawdź przyciemnianie, wyłączanie ekranu przez `brightness-zero` i wybudzanie dotykiem w interfejsie panelu oraz w Home Assistant.
-3. Sprawdź, czy odczyty reagują na zmiany oświetlenia otoczenia. W ten sposób potwierdzisz, że `com.google.android.things.sparrow.oem` pozostaje włączony.
-4. Przetestuj **Cofnij**, zanim pozostawisz profil bez nadzoru.
+|                              |                                                                                                                                                                                                                        |
+| ---------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Sygnatura profilu            | model `iot_msm8x53_som`, urządzenie `msm8x53_som` i `ro.oem.product.brand` `jbl`                                                                                                                                       |
+| Profil nie pasuje do         | Lenovo Smart Display 8 i 10 (`amber` / `blueberry`) ani do płyty `iot_msm8x53_som` bez oznaczenia marki                                                                                                                |
+| SoC                          | Qualcomm Snapdragon 624 (`APQ8053` / `MSM8953`), osiem rdzeni Cortex-A53                                                                                                                                               |
+| Android                      | Android Things 8.1.0 (API 27, `OIMK.211005.001`)                                                                                                                                                                       |
+| ABI przestrzeni użytkownika  | Wyłącznie 32-bitowy `armeabi-v7a` (`ro.product.cpu.abilist64` jest puste)                                                                                                                                              |
+| Wyświetlacz                  | 800×1280 MIPI-DSI, poziomo, 8,0 cala, `ro.sf.lcd_density=200` (`ro.display.defaultrotation=270`)                                                                                                                       |
+| Root                         | Niewymagany (`su_form: none`, `app_can_su: false`)                                                                                                                                                                     |
+| Czujniki                     | Pomiar oświetlenia otoczenia w Androidzie (`TYPE_LIGHT`) przez `ro.hardware.sensors=iot` (`com.google.android.things.sparrow.oem`)                                                                                     |
+| Kamera / dźwięk              | Przednia kamera 5 MP z przesłoną prywatności, dwa mikrofony, dwa głośniki stereo po 10 W (do czasu testów na działającym sprzęcie profil nie deklaruje obsługi rejestrowania obrazu z kamery ani dźwięku z mikrofonów) |
+| Przekaźniki / moduły radiowe | Brak przekaźników, Zigbee i Thread                                                                                                                                                                                     |
+| Wyłączanie ekranu            | `brightness-zero`: jasność podświetlenia ustawiona na `0` i nakładka umożliwiająca wybudzanie dotykiem, ponieważ oprogramowanie układowe nie pozwala na uśpienie przez Androida                                        |

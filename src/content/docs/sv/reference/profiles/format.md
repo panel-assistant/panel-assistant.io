@@ -1,229 +1,257 @@
 ---
 title: Profilformat och kompatibilitet
-description: En kommenterad översikt över panelprofiler enligt schema 2 och panelappens regler för validering, matchning och kompatibilitet.
-sourceCommit: faf4749b709b6d8fed83947ab1c421315c48c77d
+description: En översikt över fält, värden och gränser för panelprofiler enligt schema 2 och panelappens regler för matchning och kompatibilitet.
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-Panelprofiler som läses in vid körning är YAML-dokument med ett slutet, versionshanterat schema. Den här sidan ger en kommenterad översikt. Den panelapp som körs tillhandahåller den maskinläsbara beskrivningen för profilredigering och katalogen över drivrutiner. I den utgivna panelappen 1.0 använder du den fristående sidan <span lang="en">**Profile**</span> (profil). I Panel Assistant 1.1 med panelappen 1.1 väljer du en panel under **Kontrollera på** i **Alla paneler** → **Profiler**. Redigeraren använder den panelens schema och **Kontrollera** validerar på panelen.
+Utgå från [det minimala exemplet på en gemenskapsprofil](https://github.com/panel-assistant/android/blob/main/docs/profiles/examples/minimal-community.yaml) och redigera fälten nedan. Kontrollera sedan filen på den panel som ska använda den.
 
-<a id="document-model"></a>
+- **Panel Assistant 1.1 med panelappen 1.1:** Öppna **Alla paneler** → **Profiler**. Välj panelen under **Kontrollera på** och välj sedan **Kontrollera**.
+- **Panelappen 1.0:** Öppna sidan **Profil** på panelen och välj **Validera YAML**.
 
-## Dokumentmodell
+Kontrollera filen mot den appversion som ska aktivera profilen. Den här sidan ger en översikt. Versionens schema och drivrutinskatalog definierar alla fält och tillåtna värden. Se [Panelprofiler som läses in vid körning](/sv/reference/profiles/) för alla steg.
 
-Varje profil innehåller följande delar:
+Om kontrollen misslyckas går du till den fältsökväg och rad som anges i felmeddelandet. Se [Det går inte att importera YAML-filen](/sv/reference/profiles/testing/#the-yaml-will-not-import).
 
-| Del                        | Syfte                                                                                                                            |
-| -------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
-| Schema                     | Väljer det dokumentspråk för profiler som ha-paneld förstår.                                                                     |
-| Identitet                  | Stabilt profil-ID och separat version för profilinnehållet.                                                                      |
-| Metadata                   | Läsbart namn, upphovsperson, källa, länkar som bara visas, licens, mognadsgrad, testad fast programvara och kända begränsningar. |
-| Krav                       | Äldsta kompatibla version av ha-paneld-kärnan och de kompilerade drivrutiner och funktioner som dokumentet kräver.               |
-| Matchning                  | Avgränsade regler för panelens fingeravtryck.                                                                                    |
-| Funktioner och drivrutiner | Hårdvarufakta, val av kompilerade drivrutiner och typade parametrar.                                                             |
-| Namngivna strategier       | Valfria regler som kärnan tillhandahåller för det fåtal värden som kan bero på fast programvara eller modell.                    |
-| Installationsavsikt        | Rekommendationer för programvara och skärm, önskat pakettillstånd och valda recept från kärnan. Ger aldrig behörighet.           |
+<a id="writing-rules"></a>
 
-Rotfälten omfattar `schema`, `id`, `version`, `display_name`, `soc_class`, `soc`, `metadata`, `requires`, `match`, `platform`, `hardware`, `sensors`, `identity`, `input`, `cpu`, `display` och `provisioning`. Fältnamnen skrivs med gemener i `snake_case`. Värden är skiftlägeskänsliga om inget annat anges för fältet. Se [det minimala exemplet för användarprofiler](https://github.com/panel-assistant/android/blob/main/docs/profiles/examples/minimal-community.yaml).
+## Skrivregler
 
-Exakt vilka uppräkningsvärden, drivrutiner och uppdateringspaket som tillåts framgår av schemat och drivrutinskatalogen från den version som körs. Validera mot samma utgåva som ska aktivera profilen.
+- Fältnamnen skrivs med gemener i `snake_case`. Värden är skiftlägeskänsliga om inget annat anges för fältet.
+- Fält som panelappen inte känner till, dubblerade nycklar, alias och rekursiva nycklar är fel.
+- YAML-taggar kan inte skapa objekt. Reguljära uttryck stöds inte.
+- Obligatoriska fält får inte vara null. Utelämna valfria fält om du inte känner till värdet.
+- Tomma strängar, listor eller mappningar samt noll och `false` kan ge andra resultat än om du utelämnar fältet.
 
-<a id="closed-schema"></a>
+<a id="syntax-and-storage-quotas"></a>
 
-## Slutet schema
+### Gränser för syntax och lagring
 
-Okända fält är fel. Det fångar stavfel som annars tyst skulle kunna ta bort en säkerhetsegenskap eller lämna en funktion utan konfiguration. Schema 2 har inget fritt område för tillägg. Lägg upphovsperson, HTTPS-källa, licens i SPDX-stil, mognadsgraden `draft`/`experimental`/`verified`, testad fast programvara och begränsningar i `metadata`. Dessa värden kan inte definiera matchning, drivrutiner, åtkomst eller beteende vid körning.
+| Omfattning                             | Gräns                                           |
+| -------------------------------------- | ----------------------------------------------- |
+| En rå YAML-revision                    | 128 KiB i UTF-8.                                |
+| Antal YAML-dokument                    | Exakt ett. Tom indata är ogiltig.               |
+| YAML-alias                             | Inga.                                           |
+| Kapsling                               | Högst 20 samlingsnivåer.                        |
+| Arbete vid parsning                    | Högst 20 000 parserhändelser.                   |
+| En enskild mappning eller lista        | Högst 512 poster. Vissa fält tillåter färre.    |
+| En enskild sträng                      | Högst 16 384 tecken. Vissa fält tillåter färre. |
+| Importerade profiler på en panel       | Högst 128 revisioner.                           |
+| Ett importerat profil-ID på en panel   | Högst 16 revisioner.                            |
+| Lagring av importerad YAML på en panel | Högst 4 MiB totalt.                             |
 
-Dubblerade YAML-nycklar, alias och rekursiva nycklar är fel. Exakt ett YAML-dokument är tillåtet. YAML-taggar kan inte skapa programobjekt eller Java-objekt, och profiler kan inte innehålla villkor med reguljära uttryck. Inläsningen godtar högst 20 kapslingsnivåer, 20 000 händelser vid parsning, 512 poster per mappning eller lista och 16 384 tecken per sträng. Håll dokumenten enkla och uttryckliga även när YAML-redigeraren stöder mer avancerad syntax.
-
-Varje YAML-revision får vara högst 128 KiB. Katalogen för importerade profiler på varje panel är skild från biblioteket i Home Assistant och begränsas till totalt 128 revisioner, 16 revisioner per profil-ID och sammanlagt 4 MiB YAML. Exportera och ta bort föråldrade inaktiva lokala revisioner innan du sparar fler. Aktiva, väntande och senast fungerande revisioner förblir skyddade. Gränserna hindrar delning av profiler från att fylla panelens lagring eller tvinga tjänsten att läsa en obegränsad katalog vid start.
-
-Obligatoriska fält får inte vara null. För valfria fält behandlar den aktuella inläsaren i allmänhet null som om fältet saknades. Utelämna okända värden så att avsikten framgår. Tomma strängar, listor och mappningar samt noll och false är faktiska värden som kan skilja sig från att utelämna fältet eller från ett dokumenterat standardvärde.
+De tre sista gränserna gäller inte biblioteket i Home Assistant. För att frigöra utrymme på en panel, se [Den lokala profilkatalogen är full](/sv/reference/profiles/testing/#the-local-profile-catalogue-is-full).
 
 <a id="identity-and-versions"></a>
 
 ## Identitet och versioner
 
-Använd ett stabilt, särskiljbart profil-ID på 1 till 128 tecken med gemena ASCII-bokstäver och siffror. Punkter och bindestreck får bara stå inuti ID:t. Två punkter i följd är inte tillåtna. Använd gärna ett prefix för upphovspersonen eller organisationen om ett generiskt modellnamn kan kollidera, till exempel `org.example.wallpanel-x1`. Lägg inte in ett versionsnummer för fast programvara i ID:t om en enda profil kan täcka hårdvarufamiljen med sina namngivna strategier.
+Välj ett `id` som inte kommer att ändras. Om ett modellnamn kan kollidera med ett annat lägger du till ett prefix, till exempel `org.example.wallpanel-x1`.
 
-Profilens innehållsversion tillhör upphovspersonen och ändras när profilens kunskap eller beteende ändras. Använd semantisk versionshantering om profilen ska delas:
+Höj `version` när profilen ändras. Låt `schema` vara `2`. Använd semantisk versionshantering om du delar profilen.
 
-- patch: förtydliganden eller metadata som inte ändrar matchning eller körbeteende
-- minor: kompletterande kunskap om funktioner, en ny kompatibel variant av fast programvara eller en säkrare rekommendation
-- major: ändrad matchningsidentitet, val av drivrutin, krav på privilegier eller någon annan ändring som motiverar en avsiktlig migrering.
+- patch: ingen ändring av matchning eller beteende
+- minor: nya funktioner, en ny kompatibel variant av fast programvara eller en säkrare rekommendation
+- major: ändrad matchningsidentitet, ändrade drivrutiner eller behörighetskrav eller någon annan ändring som kräver migrering.
 
-Schemaversionen tillhör ha-paneld. Ändra den aldrig för att versionshantera din egen profil.
+<a id="fields"></a>
 
-<a id="annotated-schema-2-field-overview"></a>
+## Fält
 
-## Kommenterad fältöversikt för schema 2
+”Obligatoriskt” betyder att nyckeln måste finnas. För ett `[]`-fält måste den finnas i varje post. Enbart ”Valfritt” betyder att det saknas ett standardvärde. För de flesta valfria fält har null samma effekt som att utelämna nyckeln.
 
-”Obligatoriskt” betyder att nyckeln måste finnas och ha angiven typ. ”Valfritt, standard …” betyder att det värdet används om fältet utelämnas eller om ett valfritt fält har värdet null. `metadata.maturity`, `field` och `op` i ett villkor samt `desired_state` och `importance` för ett paket får utelämnas men inte vara null. Okända nycklar är fel på alla nivåer. Alla heltal måste rymmas i ett heltal med tecken på 32 bitar innan fältets snävare intervall kontrolleras. Tal måste förbli ändliga när de omvandlas till ett flyttal på 32 bitar där fältet använder ett sådant tal.
+”Oformaterad text” betyder en sträng som innehåller minst ett tecken som inte är blanksteg eller annat tomrum och som saknar C0-styrtecken och DEL.
+
+Följande valfria fält får inte vara null.
+
+- `metadata.maturity`
+- `field` och `op` i ett villkor
+- `desired_state` och `importance` för ett paket.
+
+Heltal måste rymmas i ett 32-bitars heltal med tecken. Andra tal måste vara ändliga 32-bitars flyttal där fältet använder sådana.
 
 <a id="root-fields"></a>
 
 ### Rotfält
 
-| Fält           | Förekomst                     | Typ och validering                                                                                                                                                                                                                        |
-| -------------- | ----------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `schema`       | Obligatoriskt                 | Heltal, exakt `2`. Schema 1 godtas inte.                                                                                                                                                                                                  |
-| `id`           | Obligatoriskt                 | Sträng med 1 till 128 tecken. Gemena ASCII-bokstäver och siffror, med `.` eller `-` endast inuti strängen. `..` är förbjudet.                                                                                                             |
-| `version`      | Obligatoriskt                 | Profilens innehållsversion. Exakt tre punktavgränsade delar, var och en `0` eller 1 till 9 siffror utan inledande nolla. Valfria punktavgränsade förhandsbeteckningar av ASCII-bokstäver, siffror och `-`. Inget suffix för byggmetadata. |
-| `display_name` | Obligatoriskt                 | Icke-blank sträng med 1 till 100 tecken.                                                                                                                                                                                                  |
-| `soc_class`    | Obligatoriskt                 | Icke-blank sträng med 1 till 100 tecken.                                                                                                                                                                                                  |
-| `soc`          | Valfritt, saknas som standard | Strukturerade SoC-fakta med underlag i profilen. Se fälten nedan.                                                                                                                                                                         |
-| `metadata`     | Obligatoriskt                 | Mappning. Se fälten nedan.                                                                                                                                                                                                                |
-| `requires`     | Obligatoriskt                 | Mappning. Se fälten nedan.                                                                                                                                                                                                                |
-| `match`        | Obligatoriskt                 | Mappning. Se fälten nedan.                                                                                                                                                                                                                |
-| `platform`     | Obligatoriskt                 | Mappning. Se fälten nedan.                                                                                                                                                                                                                |
-| `hardware`     | Obligatoriskt                 | Mappning. Se fälten nedan.                                                                                                                                                                                                                |
-| `sensors`      | Valfritt, standard `{}`       | Mappning. Se fälten nedan.                                                                                                                                                                                                                |
-| `identity`     | Valfritt, standard `{}`       | Mappning. Se fälten nedan.                                                                                                                                                                                                                |
-| `input`        | Valfritt, standard `{}`       | Mappning. Se fälten nedan.                                                                                                                                                                                                                |
-| `cpu`          | Valfritt, standard `{}`       | Mappning. Se fälten nedan.                                                                                                                                                                                                                |
-| `display`      | Valfritt, standard `{}`       | Fysiska skärmuppgifter. Se fälten nedan.                                                                                                                                                                                                  |
-| `provisioning` | Obligatoriskt                 | Mappning för installationsavsikt. Se fälten nedan.                                                                                                                                                                                        |
+| Fält           | Förekomst               | Typ och validering                                                                                                                                                                                                                      |
+| -------------- | ----------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `schema`       | Obligatoriskt           | Heltal, exakt `2`.                                                                                                                                                                                                                      |
+| `id`           | Obligatoriskt           | Sträng med 1 till 128 tecken. Gemena ASCII-bokstäver och siffror, med `.` eller `-` endast inuti strängen. `..` är förbjudet.                                                                                                           |
+| `version`      | Obligatoriskt           | Exakt tre punktavgränsade delar, var och en `0` eller 1 till 9 siffror utan inledande nolla. Valfria punktavgränsade identifierare för förhandsversioner som består av ASCII-bokstäver, siffror och `-`. Inget suffix för byggmetadata. |
+| `display_name` | Obligatoriskt           | Icke-blank sträng med 1 till 100 tecken.                                                                                                                                                                                                |
+| `soc_class`    | Obligatoriskt           | Övergripande beteckning för chipfamiljen. Icke-blank sträng med 1 till 100 tecken.                                                                                                                                                      |
+| `soc`          | Valfritt                | Mappning.                                                                                                                                                                                                                               |
+| `metadata`     | Obligatoriskt           | Mappning.                                                                                                                                                                                                                               |
+| `requires`     | Obligatoriskt           | Mappning.                                                                                                                                                                                                                               |
+| `match`        | Obligatoriskt           | Mappning.                                                                                                                                                                                                                               |
+| `platform`     | Obligatoriskt           | Mappning.                                                                                                                                                                                                                               |
+| `hardware`     | Obligatoriskt           | Mappning.                                                                                                                                                                                                                               |
+| `sensors`      | Valfritt, standard `{}` | Mappning.                                                                                                                                                                                                                               |
+| `identity`     | Valfritt, standard `{}` | Mappning.                                                                                                                                                                                                                               |
+| `input`        | Valfritt, standard `{}` | Mappning.                                                                                                                                                                                                                               |
+| `cpu`          | Valfritt, standard `{}` | Mappning.                                                                                                                                                                                                                               |
+| `display`      | Valfritt, standard `{}` | Mappning.                                                                                                                                                                                                                               |
+| `provisioning` | Obligatoriskt           | Mappning.                                                                                                                                                                                                                               |
 
 <a id="metadata-and-requires"></a>
 
 ### `metadata` och `requires`
 
-| Fält                        | Förekomst                     | Typ och validering                                                                                                                                                                                                                                                                            |
-| --------------------------- | ----------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `metadata.author`           | Obligatoriskt                 | Icke-blank sträng med 1 till 100 tecken.                                                                                                                                                                                                                                                      |
-| `metadata.source`           | Valfritt, saknas som standard | Absolut HTTPS-URL med högst 500 tecken, ett icke-tomt värdnamn och utan användaruppgifter.                                                                                                                                                                                                    |
-| `metadata.links`            | Valfritt, standard `[]`       | Lista med högst åtta externa länkar som bara visas. ha-paneld hämtar dem aldrig, laddar dem aldrig i förväg och använder dem aldrig vid installation. URL:er och etiketter måste vara unika och en länk får inte upprepa `metadata.source`.                                                   |
-| `metadata.links[].label`    | Obligatoriskt per post        | Icke-blank visningsetikett med 1 till 48 tecken utan styrtecken eller Unicode-formateringstecken. Gränssnittet för profiler visar också målets värdnamn i ett isolerat textavsnitt.                                                                                                           |
-| `metadata.links[].url`      | Obligatoriskt per post        | Absolut HTTPS-URL med samma gräns på 500 tecken och samma regler för värdnamn och avsaknad av användaruppgifter som `metadata.source`.                                                                                                                                                        |
-| `metadata.license`          | Obligatoriskt                 | Sträng i SPDX-stil med en eller flera identifierare på 1 till 64 tecken som matchar `[A-Za-z0-9][A-Za-z0-9.+-]*`, avgränsade endast med `AND` eller `OR`. Parenteser, `WITH` och godtycklig fritext godtas inte.                                                                              |
-| `metadata.maturity`         | Valfritt, standard `draft`    | `draft`, `experimental` eller `verified`.                                                                                                                                                                                                                                                     |
-| `metadata.tested_firmware`  | Valfritt, standard `[]`       | Lista med högst 32 icke-blanka strängar på högst 120 tecken vardera.                                                                                                                                                                                                                          |
-| `metadata.limitations`      | Valfritt, standard `[]`       | Lista med högst 32 icke-blanka strängar på högst 500 tecken vardera.                                                                                                                                                                                                                          |
-| `requires.min_core_version` | Valfritt, saknas som standard | Punktavgränsad utgåveversion på högst 64 tecken: 1 till 4 numeriska delar på 1 till 6 siffror vardera med valfritt punktavgränsat förhandssuffix av alfanumeriska ASCII-tecken eller `-`. Kärnan som körs måste vara samma version eller nyare, med hänsyn till förhandsversionernas ordning. |
-| `requires.drivers`          | Obligatoriskt                 | Lista med kärnans drivrutins-ID:n. Okända ID:n är fel. En drivrutin som krävs av en ifylld funktion måste anges. En drivrutin som i övrigt inte används ger en varning.                                                                                                                       |
+| Fält                        | Förekomst                  | Typ och validering                                                                                                                                                                                                                                                                                              |
+| --------------------------- | -------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `metadata.author`           | Obligatoriskt              | Icke-blank sträng med 1 till 100 tecken.                                                                                                                                                                                                                                                                        |
+| `metadata.source`           | Valfritt                   | Absolut HTTPS-URL med högst 500 tecken, ett icke-tomt värdnamn och utan användaruppgifter.                                                                                                                                                                                                                      |
+| `metadata.links`            | Valfritt, standard `[]`    | Lista med högst åtta länkar som bara visas. URL:er och etiketter måste vara unika och en länk får inte upprepa `metadata.source`.                                                                                                                                                                               |
+| `metadata.links[].label`    | Obligatoriskt              | Icke-blank sträng med 1 till 48 tecken utan styrtecken eller Unicode-formateringstecken.                                                                                                                                                                                                                        |
+| `metadata.links[].url`      | Obligatoriskt              | Samma regler som för `metadata.source`.                                                                                                                                                                                                                                                                         |
+| `metadata.license`          | Obligatoriskt              | En eller flera identifierare i SPDX-stil på 1 till 64 tecken som matchar `[A-Za-z0-9][A-Za-z0-9.+-]*`, avgränsade endast med `AND` eller `OR`. Parenteser, `WITH` och fritext godtas inte.                                                                                                                      |
+| `metadata.maturity`         | Valfritt, standard `draft` | `draft`, `experimental` eller `verified`.                                                                                                                                                                                                                                                                       |
+| `metadata.tested_firmware`  | Valfritt, standard `[]`    | Lista med högst 32 icke-blanka strängar på högst 120 tecken vardera.                                                                                                                                                                                                                                            |
+| `metadata.limitations`      | Valfritt, standard `[]`    | Lista med högst 32 icke-blanka strängar på högst 500 tecken vardera.                                                                                                                                                                                                                                            |
+| `requires.min_core_version` | Valfritt                   | Punktavgränsad utgåveversion på högst 64 tecken med 1 till 4 numeriska delar på 1 till 6 siffror vardera och ett valfritt punktavgränsat suffix för förhandsversioner med alfanumeriska ASCII-tecken eller `-`. Panelappen måste ha samma eller en nyare version, med hänsyn till förhandsversionernas ordning. |
+| `requires.drivers`          | Obligatoriskt              | Lista med ID:n för de inbyggda drivrutinerna. Okända ID:n är fel. En oanvänd drivrutin ger en varning. Se [drivrutinstabellen](#conditional-driver-requirements).                                                                                                                                               |
+
+Metadata kan inte påverka matchning, drivrutiner, åtkomst eller beteende.
 
 ### `soc`
 
-`soc_class` är fortfarande den obligatoriska breda familjebeteckningen. Det valfria strukturerade blocket anger uppgifter som Android i allmänhet inte kan avgöra tillförlitligt, till exempel om en panel som anges ha fyra kärnor använder Cortex-A35 eller Cortex-A55. Panelappens **Kontrollpanel** i utvecklingsversion 1.1 (<span lang="en">**Dashboard**</span> i den utgivna panelappen 1.0) och den fristående sidan <span lang="en">**Profile**</span> i 1.0 kan visa värdena. Den korta offentliga rapporten `/diag` utelämnar dem. Lägg bara till fakta som stöds av en offentlig källa eller belägg från hårdvaran. Utelämna okända fält i stället för att gissa.
+Lägg bara till fakta som stöds av en offentlig källa eller belägg från hårdvaran.
 
-| Fält                           | Förekomst                     | Typ och validering                                                                                                                                                  |
-| ------------------------------ | ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `soc.model`                    | Obligatoriskt när `soc` finns | Icke-blankt modellnamn med 1 till 100 tecken, utan styrtecken i C0 eller DEL.                                                                                       |
-| `soc.introduced_year`          | Valfritt, saknas som standard | Heltal från 1970 till 2100. Ange året då SoC:n presenterades offentligt. Panelens utgivningsår är en annan uppgift.                                                 |
-| `soc.cpu_cores`                | Valfritt, standard `[]`       | Högst åtta arkitekturgrupper och sammanlagt högst 256 kärnor. En tom lista betyder att modellen är känd men att det saknas tillräckligt underlag för CPU-topologin. |
-| `soc.cpu_cores[].architecture` | Obligatoriskt per post        | Icke-blank kärnarkitektur med 1 till 64 tecken utan styrtecken. Arkitekturer måste vara unika oavsett skiftläge.                                                    |
-| `soc.cpu_cores[].count`        | Obligatoriskt per post        | Heltal från 1 till 128.                                                                                                                                             |
+| Fält                           | Förekomst                     | Typ och validering                                                                                                         |
+| ------------------------------ | ----------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| `soc.model`                    | Obligatoriskt när `soc` finns | Oformaterad text med 1 till 100 tecken.                                                                                    |
+| `soc.introduced_year`          | Valfritt                      | Heltal från 1970 till 2100. Ange året för SoC:n, inte för panelen.                                                         |
+| `soc.cpu_cores`                | Valfritt, standard `[]`       | Högst åtta arkitekturgrupper och sammanlagt högst 256 kärnor. En tom lista betyder att processorns kärnindelning är okänd. |
+| `soc.cpu_cores[].architecture` | Obligatoriskt                 | Oformaterad text med 1 till 64 tecken. Måste vara unik oavsett skiftläge.                                                  |
+| `soc.cpu_cores[].count`        | Obligatoriskt                 | Heltal från 1 till 128.                                                                                                    |
 
 ### `match`
 
-`match.any` tillämpar OR mellan grupper. En grupps lista `all` tillämpar AND mellan villkor och villkorets lista `values` tillämpar OR. Jämförelserna är skiftlägeskänsliga och görs mot bygguppgifter som ha-paneld redan har gjort om till gemener.
+En profil matchar om någon grupp i `match.any` matchar. Alla villkor i gruppens lista `all` måste vara uppfyllda. Varje villkor testar ett fält. Det räcker att ett av värdena i villkorets `values` matchar.
 
-| Fält                       | Förekomst                   | Typ och validering                                                                                                                                                                                                                                                 |
-| -------------------------- | --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `match.priority`           | Obligatoriskt               | Heltal från 0 till 1000. Avgör mellan profiler vid lika prioritet för matchande grupper.                                                                                                                                                                           |
-| `match.fallback`           | Obligatoriskt               | Booleskt värde. `true` är giltigt endast för den medföljande profilen med ID `generic`. Importerade profiler och profiler från användare kan inte vara reservval.                                                                                                  |
-| `match.any`                | Obligatoriskt               | Lista med högst 64 gruppobjekt. Profiler som inte är reservval kräver minst en grupp. Medföljande Generic får ha en tom lista.                                                                                                                                     |
-| `match.any[].priority`     | Obligatoriskt               | Heltal från 0 till 1000. Grenens specificitet används före profilprioriteten.                                                                                                                                                                                      |
-| `match.any[].all`          | Obligatoriskt               | Lista med 1 till 8 villkorsobjekt.                                                                                                                                                                                                                                 |
-| `match.any[].all[].field`  | Valfritt, standard `model`  | `model`, `device`, `product_version` eller `build_display`. Panelappen 1.1 godtar även: `lineage_device`, `system_device`, `smatek_show_navigationbar`, `oem_product_brand`, `px30_evb_variant`, `oem_product_name`, `build_type`, `hardware`, `board`, `product`. |
-| `match.any[].all[].op`     | Valfritt, standard `equals` | `equals`, `starts_with` eller `contains`. Panelappen 1.1 godtar även: `not_equals`. I 1.1 måste en grupp ha minst ett villkor som inte använder `not_equals`.                                                                                                      |
-| `match.any[].all[].values` | Obligatoriskt               | Lista med 1 till 32 icke-blanka strängar i gemener. Varje sträng får ha högst 100 tecken och får inte innehålla styrtecken i C0 eller DEL.                                                                                                                         |
+Skriv värdena med gemener eftersom panelappen först omvandlar panelens bygguppgifter till gemener.
+
+På en panel med version 1.0 som kör Generic registrerar [Skapa enhetsutkast](/sv/reference/profiles/#starting-from-generic) panelens egna värden. I Panel Assistant 1.1 öppnar du **Alla paneler** → **Profiler** och väljer panelen under **Panelverktyg**. Där visas produktversion, modell och enhet.
+
+| Fält                       | Förekomst                   | Typ och validering                                                                                                                                                                                                                                                                                            |
+| -------------------------- | --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `match.priority`           | Obligatoriskt               | Heltal från 0 till 1000. Avgör mellan profiler vid lika prioritet för matchande grupper.                                                                                                                                                                                                                      |
+| `match.fallback`           | Obligatoriskt               | Booleskt värde. `true` är giltigt endast för den medföljande profilen `generic`.                                                                                                                                                                                                                              |
+| `match.any`                | Obligatoriskt               | Lista med högst 64 gruppobjekt. Endast medföljande Generic får ha en tom lista.                                                                                                                                                                                                                               |
+| `match.any[].priority`     | Obligatoriskt               | Heltal från 0 till 1000. Jämförs före profilprioriteten.                                                                                                                                                                                                                                                      |
+| `match.any[].all`          | Obligatoriskt               | Lista med 1 till 8 villkorsobjekt.                                                                                                                                                                                                                                                                            |
+| `match.any[].all[].field`  | Valfritt, standard `model`  | `model`, `device`, `product_version` eller `build_display`. Panelappen 1.0.10 och senare godtar även `smatek_show_navigationbar`. Panelappen 1.1 godtar även `lineage_device`, `system_device`, `oem_product_brand`, `px30_evb_variant`, `oem_product_name`, `build_type`, `hardware`, `board` och `product`. |
+| `match.any[].all[].op`     | Valfritt, standard `equals` | `equals`, `starts_with` eller `contains`. Panelappen 1.1 godtar även `not_equals`. I 1.1 måste en grupp ha minst ett villkor som inte använder `not_equals`.                                                                                                                                                  |
+| `match.any[].all[].values` | Obligatoriskt               | Lista med 1 till 32 värden i oformaterad text med gemener, högst 100 tecken vardera.                                                                                                                                                                                                                          |
+
+Ge en exakt produktmatchning högre gruppprioritet än en bred reservregel. Ett gemensamt namn som `px30`, `rk3326`, `rk3566` eller `rk3576` är i sig inte tillräckligt underlag för hårdvaruspecifika reglage.
 
 <a id="platform-and-hardware"></a>
 
 ### `platform` och `hardware`
 
-| Fält                                     | Förekomst                     | Typ och validering                                                                                                                                                                                                                                                                                                                                                                                                                                           |
-| ---------------------------------------- | ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `platform.su_form`                       | Obligatoriskt                 | `none`, `android` eller `toolbox`.                                                                                                                                                                                                                                                                                                                                                                                                                           |
-| `platform.app_can_su`                    | Obligatoriskt                 | Booleskt värde. Måste vara `false` när `su_form` är `none`. `android` eller `toolbox` kan också anges med `false` om appen är spärrad av sandlådan.                                                                                                                                                                                                                                                                                                          |
-| `platform.has_recents`                   | Valfritt, standard `true`     | Booleskt värde.                                                                                                                                                                                                                                                                                                                                                                                                                                              |
-| `platform.has_native_navbar`             | Valfritt, saknas som standard | Utelämna fältet för att kontrollera om navigeringsfältet i den fasta programvaran syns. Ett uttryckligt `true` eller `false` åsidosätter kontrollen.                                                                                                                                                                                                                                                                                                         |
-| `platform.launcher.vendor_home_packages` | Valfritt, tomt som standard   | Lista med högst 8 Android-paketnamn utan dubbletter. Tillverkarappar som registrerar sig som Androids hemskärm men inte innehåller en applista, till exempel en styrapp från tillverkaren. Startknappen i navigeringsfältet hoppar över dem. Om inget annat passar öppnas panelens startskärm där de fortfarande listas som appar.                                                                                                                           |
-| `hardware.led`                           | Obligatoriskt                 | Mappning med LED-fälten nedan.                                                                                                                                                                                                                                                                                                                                                                                                                               |
-| `hardware.led.mechanism`                 | Obligatoriskt                 | `none`, `autodetect`, `rk3576-ioctl`, `rk3576-ioctl-daemon` eller `sysfs-daemon`. Mekanismer som kräver hjälptjänsten avvisas när `platform.app_can_su` är `true`.                                                                                                                                                                                                                                                                                           |
-| `hardware.led.transfer`                  | Valfritt, standard `identity` | Väljer en kompilerad överföringskurva. Exempel är `identity`, `rk3576-four-bit`, `perceptual`, `gamma` och uppmätta `points`. Se det schema som panelen tillhandahåller för parametrar.                                                                                                                                                                                                                                                                      |
-| `hardware.screen_off`                    | Obligatoriskt                 | Väljer en kompilerad drivrutin som släcker skärmen, exempelvis `brightness-zero`, `su-blpower`, `daemon-blpower`, `keyevent`, `screen-timeout`, `device-admin` eller `vendor-rpc`. Behörighet och krav för lokal väckning beror på valet. Använd schemat från panelen och verifiera vägen på hårdvaran.                                                                                                                                                      |
-| `hardware.has_button_backlight`          | Valfritt, standard `false`    | Booleskt värde. Väljer den avgränsade funktionen för knappbelysning via hjälptjänsten när värdet är true.                                                                                                                                                                                                                                                                                                                                                    |
-| `hardware.local_wake`                    | Valfritt, saknas som standard | Lista över unika värden från `touch`, `proximity` och `button`. Anger hur en helt mörk panel kan väckas vid själva panelen. `touch` betyder att varje beröring väcker den, `proximity` att en vinkning väcker den när närhet har kalibrerats och `button` att en fysisk knapp väcker den. Utelämna fältet om det är okänt. En tom lista betyder att bara Home Assistant kan väcka panelen. Home Assistant kan alltid väcka panelen och listas därför aldrig. |
-| `hardware.zigbee_gateway_dir`            | Valfritt, saknas som standard | Exakt den tillåtna sökvägen `/vendor/bin/siliconlabs_host`. Ingen annan sökväg godtas.                                                                                                                                                                                                                                                                                                                                                                       |
-| `hardware.relay_base`                    | Valfritt, saknas som standard | En exakt tillåten sökväg: `/sys/class/relay`, `/sys/class/st_relay` eller `/sys/class/strelay`. Panelappen 1.1 godtar även: `/sys/devices/platform/leds`.                                                                                                                                                                                                                                                                                                    |
-| `hardware.relay_base_fallbacks`          | Valfritt, standard `[]`       | Lista med högst tre sökvägar från samma lista över tillåtna reläer. Posterna måste vara unika och får inte upprepa `relay_base`.                                                                                                                                                                                                                                                                                                                             |
-| `hardware.button_led_gpio_base`          | Valfritt, saknas som standard | Heltal från 0 till 4092, som anger den första GPIO:n i ett block med fyra GPIO:er.                                                                                                                                                                                                                                                                                                                                                                           |
-| `hardware.camera`                        | Valfritt, saknas som standard | Booleskt värde med tre lägen. Ett utelämnat fält tillåter Androids listning. `true` deklarerar en kandidat även när listningen misslyckas. `false` döljer kameran. Bildtagning kräver alltid en indikator som är kopplad till skärmens gränssnitt. När skärmen är av krävs dessutom fungerande LED-indikering. Utan indikering som fungerar när skärmen är av upphör bildtagningen när skärmen släcks.                                                       |
-| `hardware.microphone`                    | Valfritt, saknas som standard | `true` deklarerar en bekräftad mikrofon, `false` döljer den och ett utelämnat fält använder Androids listning över inbyggda mikrofoner följt av en inspelningskontroll innan avlyssning. Oberoende av om en kamera finns.                                                                                                                                                                                                                                    |
-| `hardware.camera_lens_offset_px`         | Valfritt                      | Heltal. Skärmpixlar uppåt från det aktiva bildområdets överkant till kameralinsens centrum. Kamerans användningsindikator ritas som en båge med linsen som mittpunkt. Måttet placerar bågen, mäts på ramen och varierar mellan kort. Utelämna fältet om du inte har mätt. Då får indikatorn en standardplacering.                                                                                                                                            |
-| `hardware.touch_click_gain`              | Valfritt, standard `0.2`      | Tal från 0,05 till och med 1,0. Skalar ljudvolymen för tryckklick på kort där klicket är för högt eller lågt med systemets standardvärde.                                                                                                                                                                                                                                                                                                                    |
+Många val här, bland annat skärmsläckning och reläer, kräver också en post i `requires.drivers`. Se [drivrutinstabellen](#conditional-driver-requirements).
+
+| Fält                                     | Förekomst                     | Typ och validering                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| ---------------------------------------- | ----------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `platform.su_form`                       | Obligatoriskt                 | `none`, `android` eller `toolbox`.                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| `platform.app_can_su`                    | Obligatoriskt                 | Booleskt värde. Måste vara `false` när `su_form` är `none`. Får vara `false` med `android` eller `toolbox`.                                                                                                                                                                                                                                                                                                                                                                                                      |
+| `platform.has_recents`                   | Valfritt, standard `true`     | Booleskt värde.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| `platform.has_native_navbar`             | Valfritt                      | Booleskt värde som åsidosätter panelappens egen kontroll. Utelämna fältet för att behålla kontrollen.                                                                                                                                                                                                                                                                                                                                                                                                            |
+| `platform.launcher.vendor_home_packages` | Valfritt, tomt som standard   | Lista med högst 8 Android-paketnamn utan dubbletter. Anger tillverkarens hemskärmsappar som saknar applista. Knappen för appstartaren i navigeringsfältet hoppar över dem. Om inget annat alternativ uppfyller kraven öppnas panelens appstartare.                                                                                                                                                                                                                                                               |
+| `hardware.led`                           | Obligatoriskt                 | Mappning.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| `hardware.led.mechanism`                 | Obligatoriskt                 | `none`, `autodetect`, `rk3576-ioctl`, `rk3576-ioctl-daemon` eller `sysfs-daemon`. Mekanismer som kräver hjälptjänsten avvisas när `platform.app_can_su` är `true`.                                                                                                                                                                                                                                                                                                                                               |
+| `hardware.led.transfer`                  | Valfritt, standard `identity` | Överföringskurva, till exempel `identity`, `rk3576-four-bit`, `perceptual`, `gamma` eller uppmätta `points`. Parametrarna anges i schemat som panelen tillhandahåller.                                                                                                                                                                                                                                                                                                                                           |
+| `hardware.screen_off`                    | Obligatoriskt                 | Drivrutin som släcker skärmen, till exempel `brightness-zero`, `su-blpower`, `daemon-blpower`, `keyevent`, `screen-timeout`, `device-admin`, `vendor-rpc` eller `accessibility-lock` (1.0.9 och senare). `vendor-rpc` kräver även `platform.launcher.vendor_service`, en mappning med tillverkarappens `activity` (till exempel `com.example.app/.MainActivity`) och lokal TCP-port `port`. Kraven på åtkomst och väckning varierar mellan drivrutiner. Kontrollera schemat från panelen och testa på hårdvaran. |
+| `hardware.has_button_backlight`          | Valfritt, standard `false`    | Booleskt värde. `true` aktiverar knappbelysningen via hjälptjänsten.                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| `hardware.local_wake`                    | Valfritt                      | Unika värden som anger vad som väcker en helt mörk panel. Välj bland `touch`, `proximity` (en vinkning efter kalibrering) och `button` (fysisk knapp). Utelämna fältet om det är okänt. En tom lista eller null betyder att bara Home Assistant kan väcka panelen.                                                                                                                                                                                                                                               |
+| `hardware.zigbee_gateway_dir`            | Valfritt                      | Endast `/vendor/bin/siliconlabs_host`.                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| `hardware.relay_base`                    | Valfritt                      | En av sökvägarna `/sys/class/relay`, `/sys/class/st_relay` eller `/sys/class/strelay`. Panelappen 1.0.7 och senare godtar även `/sys/devices/platform/leds`.                                                                                                                                                                                                                                                                                                                                                     |
+| `hardware.relay_base_fallbacks`          | Valfritt, standard `[]`       | Lista med högst tre unika sökvägar från samma uppsättning, utan att upprepa `relay_base`.                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| `hardware.relay_polarity`                | Valfritt, standard `normal`   | Panelappen 1.1 och senare. `normal` (1 är på) eller `inverted` (0 är på). Fel värde inverterar alla reläers till- och frånslag.                                                                                                                                                                                                                                                                                                                                                                                  |
+| `hardware.button_led_gpio_base`          | Valfritt                      | Heltal från 0 till 4092 som anger den första av fyra GPIO:er.                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| `hardware.camera`                        | Valfritt                      | Booleskt värde. Utelämna fältet för att använda de kameror som Android listar. `true` föreslår en kamera även om Android inte listar någon. `false` döljer den. Bildtagning kräver alltid en indikator på skärmen. När skärmen är av måste dessutom en LED-indikator lysa, annars avbryts bildtagningen.                                                                                                                                                                                                         |
+| `hardware.microphone`                    | Valfritt                      | `true` anger att en mikrofon har bekräftats. `false` döljer den. Utelämna fältet för att använda den mikrofon som Android listar när inspelningsfunktionen har kontrollerats.                                                                                                                                                                                                                                                                                                                                    |
+| `hardware.camera_lens_offset_px`         | Valfritt                      | Heltal. Antal skärmpixlar uppåt från det aktiva bildområdets överkant till kameralinsens centrum. Anger placeringen av ljusindikatorn som visar att kameran används. Utelämna fältet om du inte har mätt. Då får indikatorn en standardplacering.                                                                                                                                                                                                                                                                |
+| `hardware.touch_click_gain`              | Valfritt, standard `0.2`      | Tal från 0,05 till och med 1,0. Skalar volymen på klickljudet vid beröring.                                                                                                                                                                                                                                                                                                                                                                                                                                      |
 
 <a id="sensors-and-identity"></a>
 
 ### `sensors` och `identity`
 
-| Fält                            | Förekomst                         | Typ och validering                                                                                                                                                                                           |
-| ------------------------------- | --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `sensors.proximity_technology`  | Valfritt, saknas som standard     | Icke-blank sträng med 1 till 100 tecken utan styrtecken i C0 eller DEL. Om fältet anges deklarerar det användning av Androids närhetssensor.                                                                 |
-| `sensors.proximity_gpio`        | Valfritt, saknas som standard     | Heltal från 0 till 4095 för den binära GPIO-väg som stöds med root.                                                                                                                                          |
-| `sensors.light_technology`      | Valfritt, saknas som standard     | Icke-blank sträng med 1 till 100 tecken utan styrtecken i C0 eller DEL. Om fältet anges deklarerar det användning av Androids sensor för omgivningsljus.                                                     |
-| `sensors.vi530x`                | Valfritt, standard `false`        | Booleskt värde. Exponerar en VI530x-källa för avståndsmätning med flygtidsmetoden via hjälptjänsten, som startar den över ioctl och sedan läser av den återkommande. Kräver den autentiserade hjälptjänsten. |
-| `sensors.cht8305`               | Valfritt, standard `false`        | Booleskt värde. Aktiverar en exakt CHT8305-kompatibel källa för rumsklimat som kärnan stöder via den autentiserade hjälptjänsten.                                                                            |
-| `sensors.room_temp_offset_c`    | Valfritt, standard `0.0`          | Ändligt tal från −30 till och med 30 °C.                                                                                                                                                                     |
-| `identity.manufacturer`         | Valfritt, saknas som standard     | Icke-blank sträng med 1 till 100 tecken utan styrtecken i C0 eller DEL. Om fältet saknas härleds värdet vid körning.                                                                                         |
-| `identity.model`                | Valfritt, saknas som standard     | Icke-blank sträng med 1 till 100 tecken utan styrtecken i C0 eller DEL. Om fältet saknas härleds värdet vid körning.                                                                                         |
-| `identity.model_label_strategy` | Valfritt, standard `display-name` | `display-name` eller `nspanel-product-version`.                                                                                                                                                              |
+| Fält                            | Förekomst                         | Typ och validering                                                                                             |
+| ------------------------------- | --------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| `sensors.proximity_technology`  | Valfritt                          | Oformaterad text med 1 till 100 tecken. Anger en närhetssensor i Android.                                      |
+| `sensors.proximity_gpio`        | Valfritt                          | Heltal från 0 till 4095. Kräver root.                                                                          |
+| `sensors.light_technology`      | Valfritt                          | Oformaterad text med 1 till 100 tecken. Anger en ljussensor i Android.                                         |
+| `sensors.vi530x`                | Valfritt, standard `false`        | Booleskt värde. VI530x-sensor för avståndsmätning med flygtidsmetoden. Kräver den autentiserade hjälptjänsten. |
+| `sensors.cht8305`               | Valfritt, standard `false`        | Booleskt värde. CHT8305-kompatibel sensor för rumsklimat. Kräver den autentiserade hjälptjänsten.              |
+| `sensors.room_temp_offset_c`    | Valfritt, standard `0.0`          | Ändligt tal från −30 till och med 30 °C.                                                                       |
+| `identity.manufacturer`         | Valfritt                          | Oformaterad text med 1 till 100 tecken. Identifieras automatiskt om fältet utelämnas.                          |
+| `identity.model`                | Valfritt                          | Oformaterad text med 1 till 100 tecken. Identifieras automatiskt om fältet utelämnas.                          |
+| `identity.model_label_strategy` | Valfritt, standard `display-name` | `display-name` eller `nspanel-product-version`.                                                                |
 
-En sparad revision enligt schema 2 kan innehålla `proximity_near_below`, `proximity_near_raw`, `proximity_far_raw` eller `proximity_graded_strategy`. Inläsaren accepterar de utfasade nycklarna enbart för kompatibilitet. De ignoreras vid inläsning och utelämnas när ett profildokument serialiseras. En export av en oföränderlig sparad revision bevarar dess ursprungliga byte. Det separata fältet `sensors.proximity_calibration` kan tillhandahålla uppmätta standardvärden för kalibrering av källor som stöds vid körning. Systemet kontrollerar källan innan det rapporterar normaliserade värden och kan använda kalibrering som sparats via den guidade konfigurationen.
+`nspanel-product-version` läser av NSPanel-varianten och beteckningen för fast programvara från panelens produktversion.
+
+`sensors.proximity_calibration` kan tillhandahålla uppmätta standardvärden för kalibrering av aktiva källor som stöds.
+
+Fyra utfasade nycklar godtas fortfarande men ignoreras. Det gäller `proximity_near_below`, `proximity_near_raw`, `proximity_far_raw` och `proximity_graded_strategy`.
 
 <a id="input-cpu-and-display"></a>
 
 ### `input`, `cpu` och `display`
 
-| Fält                                | Förekomst                                 | Typ och validering                                                                                                                                                                                            |
-| ----------------------------------- | ----------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `input.evdev_buttons`               | Valfritt, standard `[]`                   | Lista med högst 32 mappningsobjekt för evdev. Dubblerade `(sw, code)`-par avvisas även om noderna skiljer sig. Mappningar med olika `device_name`-värden får använda samma par.                               |
-| `input.evdev_buttons[].node`        | Obligatoriskt om inte `device_name` anges | Sträng som matchar `/dev/input/eventN`, där `N` är 1 till 3 decimalsiffror. Ingen annan enhetssökväg godtas.                                                                                                  |
-| `input.evdev_buttons[].device_name` | Obligatoriskt om inte `node` anges        | Det exakta namnet på Androids inmatningsenhet, högst 128 tecken. Tangenterna tas emot via Androids `AccessibilityService`, utan hjälptjänsten. Kan inte kombineras med `node`, `grab: true` eller `sw: true`. |
-| `input.evdev_buttons[].code`        | Obligatoriskt per post                    | Heltal från 1 till 767 för inmatnings- eller brytarkod i Linux.                                                                                                                                               |
-| `input.evdev_buttons[].grab`        | Obligatoriskt per post                    | Booleskt värde. true begär exklusiv `EVIOCGRAB`.                                                                                                                                                              |
-| `input.evdev_buttons[].event_type`  | Obligatoriskt per post                    | Sträng på högst 64 tecken som matchar `KEYCODE_[A-Z0-9_]+`.                                                                                                                                                   |
-| `input.evdev_buttons[].sw`          | Valfritt, standard `false`                | Booleskt värde. false väljer `EV_KEY` och true väljer `EV_SW`.                                                                                                                                                |
-| `input.evdev_buttons[].release`     | Valfritt, standard `false`                | Booleskt värde. true rapporterar även när tangenten släpps, som värdet för `event_type` följt av `_RELEASED`.                                                                                                 |
-| `cpu.governors`                     | Valfritt, saknas som standard             | Mappning vars enda tillåtna nycklar är `Performance`, `Efficiency` och `Auto`. Varje värde är namnet på ett reglerläge med 1 till 32 tecken som matchar `[a-z][a-z0-9_-]*`.                                   |
-| `display.physical_ppi`              | Valfritt, saknas som standard             | Heltal från 50 till 1000.                                                                                                                                                                                     |
+| Fält                                | Förekomst                                 | Typ och validering                                                                                                                                                                                                   |
+| ----------------------------------- | ----------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `input.evdev_buttons`               | Valfritt, standard `[]`                   | Lista med högst 32 mappningsobjekt för evdev. Dubblerade `(sw, code)`-par avvisas även om noderna skiljer sig. Mappningar med olika `device_name`-värden får använda samma par.                                      |
+| `input.evdev_buttons[].node`        | Obligatoriskt om inte `device_name` anges | Sträng som matchar `/dev/input/eventN`, där `N` är 1 till 3 siffror.                                                                                                                                                 |
+| `input.evdev_buttons[].device_name` | Obligatoriskt om inte `node` anges        | Det exakta namnet på Androids inmatningsenhet, högst 128 tecken. Tangenttryckningar tas emot via Androids `AccessibilityService`, utan hjälptjänsten. Kan inte kombineras med `node`, `grab: true` eller `sw: true`. |
+| `input.evdev_buttons[].code`        | Obligatoriskt                             | Heltal från 1 till 767 för inmatnings- eller brytarkod i Linux.                                                                                                                                                      |
+| `input.evdev_buttons[].grab`        | Obligatoriskt                             | Booleskt värde. true begär exklusiv `EVIOCGRAB`.                                                                                                                                                                     |
+| `input.evdev_buttons[].event_type`  | Obligatoriskt                             | Sträng på högst 64 tecken som matchar `KEYCODE_[A-Z0-9_]+`.                                                                                                                                                          |
+| `input.evdev_buttons[].sw`          | Valfritt, standard `false`                | Booleskt värde. false väljer `EV_KEY` och true väljer `EV_SW`.                                                                                                                                                       |
+| `input.evdev_buttons[].release`     | Valfritt, standard `false`                | Booleskt värde. true rapporterar även när tangenten släpps, som värdet för `event_type` följt av `_RELEASED`.                                                                                                        |
+| `cpu.governors`                     | Valfritt                                  | Mappning vars enda tillåtna nycklar är `Performance`, `Efficiency` och `Auto`. Varje värde är namnet på en frekvensregulator. Namnet ska ha 1 till 32 tecken och matcha `[a-z][a-z0-9_-]*`.                          |
+| `display.physical_ppi`              | Valfritt                                  | Heltal från 50 till 1000.                                                                                                                                                                                            |
 
 ### `provisioning`
 
-| Fält                                          | Förekomst                                                 | Typ och validering                                                                                                                                                                                |
-| --------------------------------------------- | --------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `provisioning.access.shizuku`                 | Utfasat kompatibilitetsfält                               | Äldre värden godtas och ignoreras. De ger ingen åtkomst vid körning.                                                                                                                              |
-| `provisioning.software`                       | Valfritt, standard `{}`                                   | Mappning med policy för programvara som kärnan hanterar.                                                                                                                                          |
-| `provisioning.software.webview.artifact`      | Valfritt, saknas som standard                             | Ett ID som kärnan hanterar från tabellen nedan. En profil kan inte tillhandahålla URL, version eller signerarhash.                                                                                |
-| `provisioning.software.companion.max_version` | Obligatoriskt när `provisioning.software.companion` finns | Punktavgränsad utgåveversion med samma syntax och gräns på 64 tecken som `requires.min_core_version`.                                                                                             |
-| `provisioning.display.density`                | Valfritt, saknas som standard                             | Heltal från 80 till 640 dpi eller den namngivna strategin `nspanel-variant`.                                                                                                                      |
-| `provisioning.display.font_scale`             | Valfritt, saknas som standard                             | Ändligt tal från 0,5 till och med 1,5.                                                                                                                                                            |
-| `provisioning.packages`                       | Valfritt, standard `[]`                                   | Lista med 0 till 128 objekt för önskat pakettillstånd.                                                                                                                                            |
-| `provisioning.packages[].package`             | Obligatoriskt per post                                    | Unikt Android-paketnamn som matchar `[A-Za-z][A-Za-z0-9_]*(\.[A-Za-z0-9_]+)+`.                                                                                                                    |
-| `provisioning.packages[].desired_state`       | Valfritt, standard `disabled`                             | `disabled`. Anger önskat tillstånd och ger inget samtycke till att verkställa det.                                                                                                                |
-| `provisioning.packages[].importance`          | Valfritt, standard `optional`                             | `recommended` eller `optional`. Påverkar bara presentationen och innebär aldrig att ändringen ska tillämpas som standard.                                                                         |
-| `provisioning.packages[].tags`                | Valfritt, standard `[]`                                   | Lista med högst åtta etiketter. Varje etikett har 1 till 24 tecken, börjar med en gemen ASCII-bokstav och innehåller därefter bara gemena bokstäver, siffror eller `-`.                           |
-| `provisioning.packages[].note`                | Valfritt, tom sträng som standard                         | Sträng med högst 500 tecken. Kommentarer är kompletterande förklaringar och fungerar inte som procedurer.                                                                                         |
-| `provisioning.recipes`                        | Valfritt, standard `[]`                                   | Lista med högst 32 val av recept som kärnan hanterar.                                                                                                                                             |
-| `provisioning.recipes[].id`                   | Obligatoriskt per post                                    | Unikt registrerat ID. Schema 2 känner till `nspanel-pro.watchdog-e2big-repair` och `tpa10.vendor-stack-minimize`. Receptposter får inte innehålla argument, kommandon, URL:er eller arbetsflöden. |
+| Fält                                          | Förekomst                                                 | Typ och validering                                                                                                                                                                         |
+| --------------------------------------------- | --------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `provisioning.access.shizuku`                 | Utfasat                                                   | Godtas och ignoreras.                                                                                                                                                                      |
+| `provisioning.software`                       | Valfritt, standard `{}`                                   | Mappning.                                                                                                                                                                                  |
+| `provisioning.software.webview.artifact`      | Obligatoriskt när `provisioning.software.webview` finns   | Ett ID från tabellen nedan.                                                                                                                                                                |
+| `provisioning.software.companion.max_version` | Obligatoriskt när `provisioning.software.companion` finns | Samma syntax och längd som för `requires.min_core_version`.                                                                                                                                |
+| `provisioning.display.density`                | Valfritt                                                  | Heltal från 80 till 640 dpi eller `nspanel-variant`.                                                                                                                                       |
+| `provisioning.display.font_scale`             | Valfritt                                                  | Ändligt tal från 0,5 till och med 1,5.                                                                                                                                                     |
+| `provisioning.packages`                       | Valfritt, standard `[]`                                   | Lista med högst 128 paketobjekt.                                                                                                                                                           |
+| `provisioning.packages[].package`             | Obligatoriskt                                             | Unikt Android-paketnamn som matchar `[A-Za-z][A-Za-z0-9_]*(\.[A-Za-z0-9_]+)+`.                                                                                                             |
+| `provisioning.packages[].desired_state`       | Valfritt, standard `disabled`                             | `disabled`. Anger önskat tillstånd och ger inget samtycke till att verkställa det.                                                                                                         |
+| `provisioning.packages[].importance`          | Valfritt, standard `optional`                             | `recommended` eller `optional`. Påverkar bara presentationen. Ändringen tillämpas aldrig som standard.                                                                                     |
+| `provisioning.packages[].tags`                | Valfritt, standard `[]`                                   | Lista med högst åtta etiketter. Varje etikett har 1 till 24 tecken, börjar med en bokstav och får bara innehålla gemena ASCII-bokstäver, siffror eller `-`.                                |
+| `provisioning.packages[].note`                | Valfritt, tom sträng som standard                         | Sträng med högst 500 tecken.                                                                                                                                                               |
+| `provisioning.recipes`                        | Valfritt, standard `[]`                                   | Lista med högst 32 recept.                                                                                                                                                                 |
+| `provisioning.recipes[].id`                   | Obligatoriskt                                             | Unikt registrerat ID. Schema 2 känner till `nspanel-pro.watchdog-e2big-repair` och `tpa10.vendor-stack-minimize`. Inga argument, kommandon, URL:er eller arbetsflödesdefinitioner tillåts. |
 
-WebView-ID:n nedan väljer följande byggen och kompatibilitetsuppgifter som kärnan hanterar:
+`nspanel-variant` väljer den dokumenterade skärmtätheten för 86P eller 120P utifrån panelens produktversion.
 
-| Paket-ID              | Bygge som kärnan hanterar                                                                                   |
+`provisioning.software.webview.artifact` godtar följande ID:n.
+
+| Artefakt-ID           | Byggversion                                                                                                 |
 | --------------------- | ----------------------------------------------------------------------------------------------------------- |
 | `lineageos-138-arm`   | LineageOS System WebView `138.0.7204.63`. ARM-ABI:er `armeabi-v7a` och `arm64-v8a`. Android 8–9.            |
 | `lineageos-150-arm`   | LineageOS System WebView `150.0.7871.63`. ARM-ABI `armeabi-v7a`. Android 10 eller nyare.                    |
 | `lineageos-150-arm64` | LineageOS System WebView `150.0.7871.63`. ARM-ABI:er `armeabi-v7a` och `arm64-v8a`. Android 10 eller nyare. |
 | `lineageos-156-arm`   | LineageOS System WebView `156.0.8078.47`. ARM-ABI `armeabi-v7a`. Android 10 eller nyare.                    |
 
-Fältet för WebView-paket väljer ett bygge vars hämtning, kontrollsumma, paket, version och signerare är kompilerade i kärnan. En panelappuppdatering som startas från Home Assistant kan också installera en kompatibel WebView. Om den uppdateringen inte slutförs använder du reparationsåtgärden för uppdateringen för att försöka igen. Import eller aktivering av en profil startar ingen uppdatering. Se [Uppdatera WebView](/sv/hardware/guides/update-the-webview/).
+Import eller aktivering av en profil startar ingen uppdatering. Se [Uppdatera WebView](/sv/hardware/guides/update-the-webview/).
 
 <a id="conditional-driver-requirements"></a>
 
 ### Villkorliga krav på drivrutiner
 
-Varje drivrutin som väljs av ifyllda fält måste finnas i `requires.drivers`. Katalogen över drivrutiner anger varje drivrutins behörighetskrav. Flera vägar via Android eller tillverkartjänster fungerar utan root.
+Drivrutinerna är inbyggda i panelappen. Ange alla drivrutiner som fälten väljer i `requires.drivers`. Flera fungerar utan root.
 
 | Profilvillkor                                                         | Drivrutin som krävs         |
 | --------------------------------------------------------------------- | --------------------------- |
@@ -240,7 +268,7 @@ Varje drivrutin som väljs av ifyllda fält måste finnas i `requires.drivers`. 
 | `hardware.screen_off: screen-timeout`                                 | `screen.screen-timeout`     |
 | `hardware.screen_off: device-admin`                                   | `screen.device-admin`       |
 | `hardware.screen_off: vendor-rpc`                                     | `screen.vendor-rpc`         |
-| `hardware.screen_off: accessibility-lock` (1.1)                       | `screen.accessibility-lock` |
+| `hardware.screen_off: accessibility-lock` (1.0.9 och senare)          | `screen.accessibility-lock` |
 | `hardware.zigbee_gateway_dir` finns                                   | `radio.siliconlabs-host`    |
 | `hardware.relay_base` finns eller `relay_base_fallbacks` är inte tom  | `relay.sysfs`               |
 | `hardware.button_led_gpio_base` finns                                 | `relay.gpio-button-led`     |
@@ -253,114 +281,65 @@ Varje drivrutin som väljs av ifyllda fält måste finnas i `requires.drivers`. 
 | `input.evdev_buttons[].device_name` finns                             | `input.android-keys`        |
 | `provisioning.software.webview` finns                                 | `update.webview`            |
 
-<a id="syntax-and-storage-quotas"></a>
-
-### Gränser för syntax och lagring
-
-| Omfattning                                   | Gräns                                         |
-| -------------------------------------------- | --------------------------------------------- |
-| En rå YAML-revision                          | 128 KiB UTF-8-byte.                           |
-| Antal YAML-dokument                          | Exakt ett. Tom indata är ogiltig.             |
-| YAML-alias                                   | Inga.                                         |
-| Kapsling                                     | Högst 20 samlingsnivåer.                      |
-| Arbete vid parsning                          | Högst 20 000 parserhändelser.                 |
-| En enskild mappning eller lista              | Högst 512 poster före snävare fältgränser.    |
-| En enskild sträng                            | Högst 16 384 tecken före snävare fältgränser. |
-| Katalog över importerade profiler på panelen | Högst 128 tillåtna revisioner.                |
-| Ett importerat profil-ID på en panel         | Högst 16 tillåtna revisioner.                 |
-| Lagring av importerad YAML på en panel       | Högst 4 MiB totalt.                           |
-
-<a id="requirements"></a>
-
-## Krav
-
-En profil anger vilket minsta beteende i kärnan och vilka kompilerade drivrutiner den behöver. Om ett krav inte är tillgängligt underkänns valideringen. Det skiljer sig från en misslyckad kontroll vid körning: i det första fallet känner den här versionen av ha-paneld inte till mekanismen, i det andra fallet finns mekanismen i kärnan men gick inte att nå på panelen.
-
-Bredda inte kraven i förebyggande syfte. En oanvänd drivrutin med krav på privilegier gör profilen svårare att köra och granska utan att lägga till någon funktion.
-
-<a id="match-rules"></a>
-
-## Matchningsregler
-
-Matchningsregler tillämpas endast på de oföränderliga uppgifterna `match.any[].all[].field` som ha-paneld tillhandahåller. Listan `match.any` tillämpar OR mellan grupper. Villkor i en grupps lista `all` tillämpar AND. Villkoren stöder `equals`, `not_equals` (1.1), `starts_with` och `contains` mot förväntade värden i gemener. Reguljära uttryck stöds inte.
-
-Varje grupp har en grenprioritet `priority` från 0 till 1000. Den medföljande profil som har högst prioritet i en matchande grupp vinner. Vid lika gruppprioritet avgör `match.priority` på profilnivå. Om även den är exakt lika används Generic av säkerhetsskäl. Använd högre gruppprioritet för exakta produktidentiteter och lägre för breda reservregler för kompatibilitet. En regel som bara matchar `px30`, `rk3326`, `rk3566`, `rk3576` eller ett liknande återanvänt referensnamn är inte tillräckligt underlag för hårdvaruspecifika reglage.
-
-Matchningen väljer en kandidatprofil och bevisar ingen funktion. Drivrutinerna kontrollerar ändå den faktiska tillgängligheten. Det försiktigare utfallet gäller när belägg och deklaration inte stämmer överens.
-
-<a id="named-model-strategies"></a>
-
-## Namngivna modellstrategier
-
-Schemat har inget allmänt uttrycksspråk eller fält för godtyckliga villkorliga ändringar. Kärnan äger följande avsiktligt avgränsade strategier:
-
-- `identity.model_label_strategy: nspanel-product-version` avkodar NSPanel-varianten och beteckningen för fast programvara.
-- `provisioning.display.density: nspanel-variant` väljer den dokumenterade densiteten för 86P eller 120P.
-- Standardvärdet `display-name` och fasta heltal undviker de omvandlingarna.
-
-`hardware.relay_base_fallbacks` är vanliga avgränsade data för kända namnbyten av reläklasser som stöds. Fältet är inget uttryck och gör ingen godtycklig sökning efter sökvägar.
-
-Strategier är kompilerade och avgränsade omvandlingar som namnges i schemat. De kör inga skript ur profilen och kan varken utföra I/O eller anropa drivrutiner. Schemat från panelen beskriver strategierna som stöds och vilka indata de tar emot.
-
-Skapa separata profiler när ingen namngiven strategi täcker skillnaden eller när produkterna behöver olika kompilerade drivrutiner, behörighetsnivåer, villkor för återställning eller underlag som underhålls var för sig.
-
 <a id="capabilities-and-compiled-drivers"></a>
 
 ## Funktioner och kompilerade drivrutiner
 
-En funktionsdeklaration innehåller hårdvarufakta och vid behov ett drivrutins-ID med typade parametrar. Drivrutins-ID:n anger implementationer som kompilerats in i ha-paneld. Drivrutinen ansvarar för att validera sökvägar, intervall, händelsekoder, paketnamn och annan säkerhetskänslig indata. Privilegierade sökvägar väljs från kärnans listor över tillåtna värden. De bevarade uppgifterna i `provisioning.software.webview.artifact` väljer en URL, version, kontrollsumma och signerarhash som kompilerats in i och granskats med kärnan. En profil kan inte ändra den grunden för tillit. En uppdatering som ägaren startar kontrollerar den installerade leverantören och dess kompatibilitet före användning av paketet. Profilen kan varken ange en annan hämtning eller en annan grund för tillit.
-
-Profiler kan inte tillhandahålla följande:
+En profil kan inte tillhandahålla följande.
 
 - skalkommandon eller listor med argument
 - kommandonamn för hjälptjänsten
 - godtyckliga läsningar eller skrivningar i filsystemet
 - nativa bibliotek, ioctl-nummer eller nyttolaster i byte
-- APK-adresser, signerarhashar eller nya uppdateringspaket
+- URL:er till APK-filer, hashvärden för signerare eller nya uppdateringsartefakter
 - körbara uttryck med åtkomst till nätverk, filsystem, processer, reflektion eller klocka
 - inloggningsuppgifter, Home Assistant-token eller MQTT-konfiguration.
 
-En deklarerad funktion är en kandidat tills drivrutinen har bekräftat den. Gränssnittet och diagnostiken bör skilja mellan **deklarerad**, **tillgänglig**, **otillgänglig** och **saknar behörighet**. YAML räcker inte som bevis.
+Att en funktion deklareras bevisar inte att den fungerar.
+
+<a id="match-rules"></a>
+
+## Matchningsregler
+
+Panelen väljer det första alternativet som gäller.
+
+1. en giltig profil som du har valt och låst till en exakt revision
+2. en medföljande profil (inbyggd i appen) som matchar produkten exakt
+3. en medföljande reservprofil för kompatibilitet
+4. Generic.
+
+Bland de medföljande profiler som matchar vinner den med högst prioritet för en matchande grupp. Vid lika gruppprioritet avgör `match.priority`. Om även den är lika används Generic.
+
+Panelen väljer aldrig en importerad profil automatiskt, oavsett prioritet. Du måste välja den och dess regler måste matcha panelen.
+
+I panelappen 1.0 sparar du profilen och väljer sedan **Aktivera** på sidan **Profil**. Någon måste vara på plats vid panelen. Se [Panelappen 1.0](/sv/reference/profiles/#panel-app-10).
+
+I Panel Assistant 1.1 öppnar du **Alla paneler** → **Profiler** för att välja en profil för en panel eller en paneltyp. När du sparar en ändring i en delad profil där uppdateras panelerna som använder den automatiskt.
 
 <a id="compatibility-behaviour"></a>
 
 ## Beteende vid kompatibilitetsproblem
 
-ha-paneld hanterar kompatibilitetsfel som problem med en inaktiv profil utan att stoppa panelens start:
+En inkompatibel profil hindrar inte panelappen från att starta.
 
-- Schema `2` är det enda dokumentformat som godtas. Sparade revisioner enligt schema 1 går fortfarande att lista, exportera och ta bort, men de kan inte aktiveras. Ett inkompatibelt valt alternativ ersätts av en kompatibel senast fungerande revision enligt schema 2, en matchande medföljande profil eller medföljande `generic.yaml`.
+- Revisioner enligt schema 1 går att lista, exportera och ta bort, men de kan inte aktiveras.
 - En okänd obligatorisk drivrutin eller omvandling hindrar aktivering.
-- Installerade lokala revisioner valideras på nytt efter en appuppdatering.
-- Den ursprungliga YAML-filen och dess innehållshash går fortfarande att identifiera efter validering och normalisering.
+- Panelen kontrollerar sina lokala revisioner på nytt efter en appuppdatering.
+- Om den valda revisionen är inkompatibel ersätts den av den senast fungerande revisionen, en matchande medföljande profil eller Generic.
 - Vid misslyckad aktivering återgår panelen till den senast fungerande revisionen.
-- Om ingen panelspecifik profil kan köras startar ha-paneld med det försiktiga medföljande beteendet i `generic.yaml`. Om det medföljande reservvalet saknas eller är skadat håller ett reservkontrakt utan hårdvarufunktioner det lokala gränssnittet för hantering tillgängligt utan att göra antaganden om panelens hårdvara.
-
-Innehållshashar och separat publicerade signaturer svarar på olika frågor. Vid panelens lokala aktivering identifierar revisionens hash exakt vilken YAML som sparats och valts. En extern signatur kan hjälpa till att identifiera utgivaren. Profilinläsaren tolkar den aldrig som behörighet. Varken hash eller signatur ger root eller rätt att kringgå validering och bekräftelse.
-
-<a id="matching-precedence"></a>
-
-## Prioritetsordning för matchning
-
-Reglerna för profilval skyddar kända produkter från att filer från användare aktiveras automatiskt:
-
-1. ett uttryckligt, giltigt administratörsval låst till en exakt medföljande eller lokal revision
-2. automatisk exakt matchning av medföljande profiler
-3. automatiska medföljande reservregler för kompatibilitet
-4. Generic.
-
-Matchningsregler i lokala profiler och profiler från användare används enbart vid förhandsvisning och jämförelse. De deltar aldrig i det automatiska valet. Import och sparande kan därför inte åsidosätta den medföljande detekteringen. Aktivering kräver alltid att en exakt revision väljs uttryckligen.
+- Om ingen panelspecifik profil kan köras använder panelen den medföljande filen `generic.yaml`.
+- Om filen saknas eller är skadad är de lokala hanteringssidorna fortfarande tillgängliga utan hårdvarufunktioner.
 
 <a id="compatibility-checklist-for-authors"></a>
 
-## Checklista för kompatibilitet för profilförfattare
+## Kompatibilitetschecklista för profilförfattare
 
-Bekräfta följande innan du delar en ny revision:
+Kontrollera följande innan du delar en ny revision.
 
-- schema `2` och alla fält valideras på den äldsta kärnversion som filen uppger sig stödja
-- alla nödvändiga drivrutiner finns i den versionen
-- exakta testfall för fingeravtryck täcker alla uppgivna modeller och familjer av fast programvara
-- ett testfall som nästan matchar väljer inte en annan produkt med samma SoC
-- varje gräns för en namngiven strategi har testats omedelbart under, precis vid och över övergången där det är tillämpligt
-- varje exakt matchningsgrupp har högre grenprioritet än sin breda reservregel, med testfall för kollisioner mellan profiler
-- profilen fungerar med otillgänglig valfri hårdvara och saknad behörighet utan att blockera starten
-- den tidigare aktiva revisionen kan fortfarande användas som mål för återställning.
+- Alla fält och nödvändiga drivrutiner fungerar i den äldsta version av panelappen som filen uppger sig stödja.
+- Det finns ett test för exakt matchning för varje angiven modell och familj av fast programvara.
+- Filen matchar inte en annan produkt med samma SoC.
+- Varje namngiven strategi, till exempel `nspanel-variant`, har testats strax under, precis vid och strax över sin övergångsgräns.
+- Varje grupp för exakt matchning har högre prioritet än sin breda reservregel och kollisioner med andra profiler har testats.
+- Avsaknad av valfri hårdvara eller valfri åtkomst hindrar inte starten.
+- Du kan fortfarande återgå till föregående revision.

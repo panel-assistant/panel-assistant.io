@@ -1,45 +1,67 @@
 ---
 title: Markenmaterialien
-description: Die Wortmarke und das Icon von Panel Assistant, bereitgestellt unter stabilen Pfaden in allen üblichen Formaten und Größen, mit der Regel für ihre gemeinsame Anordnung.
-sourceCommit: fc5da1e65d428c762dfa5ce69e66941d67a8508e
+description: Die Wortmarke und das Icon von Panel Assistant in allen üblichen Formaten und Größen.
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-Die Wortmarke und das Icon von Panel Assistant werden unter `https://panel-assistant.io/brand/` als fester Satz von Dateien unter vorhersehbaren Pfaden bereitgestellt, damit jeder Dienst, jede Seite und jede App sie verwenden kann, ohne eigene zeichnen zu müssen. Die App und die Integration für Home Assistant kopieren ihre eigenen Icons und Wortmarken aus diesem Satz.
+Jeder Dienst, jede Seite und jede App kann diese Dateien verwenden. Unter `https://panel-assistant.io/brand/` kannst du sie verlinken oder herunterladen. Die Dateipfade bleiben gleich.
 
 ![Die Wortmarke von Panel Assistant auf weißem Hintergrund](/brand/wordmark-on-light-96.jpg)
 
 ![Die Wortmarke von Panel Assistant auf dunklem Hintergrund](/brand/wordmark-on-dark-96.jpg)
 
+<a id="files"></a>
+
 ## Dateien
 
-Jeder Dateipfad besteht aus `/brand/`, gefolgt von einem dieser Namen. `N` ist einer der Werte 16, 24, 32, 48, 64, 96, 128, 180, 192, 256, 384, 512 und 1024: die Breite eines Icons oder die Höhe des Bildzeichens in einer Wortmarke. PNG- und WEBP-Dateien sind transparent; ein JPEG kann das nicht sein, daher wird es auf weißem oder dunklem Hintergrund (`#0F1113`) gezeichnet.
+Hänge einen Dateinamen an `/brand/` an, zum Beispiel `/brand/icon-square-256.png`.
 
-| Markenelement                                                                                                                   | Transparent                                                                    | Auf einem Hintergrund                                     |
-| ------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------ | --------------------------------------------------------- |
-| Icon, eng zugeschnitten: der Geräterahmen, 4:3                                                                                  | `icon-tight.svg`, `icon-tight-N.png`, `icon-tight-N.webp`                      | `icon-tight-N-on-white.jpg`, `icon-tight-N-on-dark.jpg`   |
-| Icon, quadratisch: der Rahmen in einem Quadrat mit einem kleinen Rand                                                           | `icon-square.svg`, `icon-square-N.png`, `icon-square-N.webp`                   | `icon-square-N-on-white.jpg`, `icon-square-N-on-dark.jpg` |
-| Icon, Avatar: der Rahmen innerhalb des einbeschriebenen Kreises mit einem freien Ringbereich, für einen kreisförmigen Zuschnitt | `icon-avatar.svg`, `icon-avatar-N.png`, `icon-avatar-N.webp`                   | `icon-avatar-N-on-white.jpg`, `icon-avatar-N-on-dark.jpg` |
-| Wortmarke mit heller Schrift für einen dunklen Hintergrund                                                                      | `wordmark-on-dark.svg`, `wordmark-on-dark-N.png`, `wordmark-on-dark-N.webp`    | `wordmark-on-dark-N.jpg` (auf dunklem Hintergrund)        |
-| Wortmarke mit dunkler Schrift für einen hellen Hintergrund                                                                      | `wordmark-on-light.svg`, `wordmark-on-light-N.png`, `wordmark-on-light-N.webp` | `wordmark-on-light-N.jpg` (auf weißem Hintergrund)        |
+Eine Wortmarke besteht aus dem Icon und dem Namen daneben. `N` ist die Breite eines Icons oder die Höhe des Geräterahmens in einer Wortmarke. Verwende 16, 24, 32, 48, 64, 96, 128, 180, 192, 256, 384, 512 oder 1024.
 
-Das eng zugeschnittene Icon mit der Breite `N` hat die Maße `N` mal `0.75 N`. Die Wortmarke mit einer Bildzeichenhöhe von `N` ist etwa `6.67 N` breit.
+Der dunkle JPEG-Hintergrund hat die Farbe `#0F1113`.
 
-## Die Kombination aus Bildzeichen und Name
+| Markenelement                                           | Transparent                                                                    | Auf weißem oder dunklem Hintergrund                       |
+| ------------------------------------------------------- | ------------------------------------------------------------------------------ | --------------------------------------------------------- |
+| Eng zugeschnittenes Icon, 4:3                           | `icon-tight.svg`, `icon-tight-N.png`, `icon-tight-N.webp`                      | `icon-tight-N-on-white.jpg`, `icon-tight-N-on-dark.jpg`   |
+| Quadratisches Icon mit kleinem Rand                     | `icon-square.svg`, `icon-square-N.png`, `icon-square-N.webp`                   | `icon-square-N-on-white.jpg`, `icon-square-N-on-dark.jpg` |
+| Avatar-Icon mit Platz für einen kreisförmigen Zuschnitt | `icon-avatar.svg`, `icon-avatar-N.png`, `icon-avatar-N.webp`                   | `icon-avatar-N-on-white.jpg`, `icon-avatar-N-on-dark.jpg` |
+| Wortmarke für einen dunklen Hintergrund                 | `wordmark-on-dark.svg`, `wordmark-on-dark-N.png`, `wordmark-on-dark-N.webp`    | `wordmark-on-dark-N.jpg` (auf dunklem Hintergrund)        |
+| Wortmarke für einen hellen Hintergrund                  | `wordmark-on-light.svg`, `wordmark-on-light-N.png`, `wordmark-on-light-N.webp` | `wordmark-on-light-N.jpg` (auf weißem Hintergrund)        |
 
-Der Name ist in [Sora](https://fonts.google.com/specimen/Sora) mit Schriftstärke 500 und enger Laufweite (-1.5 px bei 40 px) gesetzt und steht rechts neben dem Bildzeichen, wobei seine Grundlinie an der Unterkante des Hauses liegt. Neben einem Bildzeichen mit der Höhe `H` gilt:
+Eine Wortmarke ist etwa `6.67 N` breit.
 
-- der Name ist `0.71 H` hoch (40 neben 56);
-- der Abstand zwischen Bildzeichen und Name beträgt `0.18 H` (10 bei 56);
-- das Bildzeichen ragt `0.233 H` unter die Grundlinie; das ist der Teil des Rahmens unter dem Haus, daher erhält das Bildzeichen neben dem Namen in CSS `vertical-align: -0.233 × H`.
-
-In den Wortmarkendateien ist der Name bereits so gesetzt. Wenn du den Namen selbst setzt, behalte diese Verhältnisse und die Schriftart bei; passe das Verhältnis zwischen den beiden nicht nach Augenmaß an.
+<a id="the-icon"></a>
 
 ## Das Icon
 
-Das Bildzeichen besteht aus einem Geräterahmen in `#607D8B` mit einer Haarlinie in `#CFD8DC` um einen Bildschirm in `#10284A` und dem Haus darauf. Verwende es so, wie es ist: Färbe es nicht um, versieh es nicht mit einer Kontur und setze es nicht auf eine eigene gefüllte Form. Verwende für einen kreisförmigen Avatar die Avatar-Dateien, die Platz für den Zuschnitt lassen.
+Färbe das Icon nicht um, versieh es nicht mit einer Kontur und setze es nicht auf eine eigene gefüllte Form.
 
-## Eine Kopie anlegen
+Der Geräterahmen hat die Farbe `#607D8B` und eine dünne Linie in `#CFD8DC`. Der Bildschirm hat die Farbe `#10284A` und zeigt das Haus.
 
-Jede Datei wird bei jedem Build der Website aus den Originalvorlagen im Website-Repository, `src/brand/icon.svg` und `src/brand/name.svg`, erzeugt. Um eine Kopie auf einen bestimmten Stand festzulegen, notiere den Website-Build, der sie bereitgestellt hat: [/build.json](https://panel-assistant.io/build.json) nennt den Commit, und dieselben Dateien lassen sich aus diesem Commit [des Repositorys](https://github.com/panel-assistant/panel-assistant.io) erzeugen.
+<a id="setting-the-name-yourself"></a>
 
-Das Icon enthält das Bildzeichen von Home Assistant, das Eigentum des Projekts Home Assistant bleibt und nicht unter die Lizenz dieses Projekts fällt. Sora wird unter der SIL Open Font Licence 1.1 veröffentlicht; der Name wird als Konturen bereitgestellt, sodass die Schriftart hier an keiner Stelle weiterverbreitet wird.
+## Den Namen selbst setzen
+
+Die fertigen Wortmarkendateien erfüllen diese Regeln bereits. Wenn du den Namen selbst setzt, verwende [Sora](https://fonts.google.com/specimen/Sora) mit Schriftstärke 500 und einem Zeichenabstand von -1,5 px bei einer Schriftgröße von 40 px. Setze den Namen rechts neben das Bildzeichen (den Geräterahmen). Die Grundlinie des Namens liegt auf der Unterkante des Hauses.
+
+Halte bei einem Bildzeichen der Höhe `H` diese Verhältnisse ein:
+
+- **Schriftgröße:** `0.71 H`. Großbuchstaben sind dann etwa `0.53 H` hoch.
+- **Abstand zwischen Bildzeichen und Namen:** `0.18 H`.
+- **Teil des Bildzeichens unter der Grundlinie:** `0.233 H`. In CSS gilt `vertical-align: -0.233 × H`.
+
+<a id="pinning-a-version"></a>
+
+## Eine Version festlegen
+
+Bei jedem Build der Website werden die Dateien neu erzeugt. Um eine Kopie auf einen bestimmten Stand festzulegen, notiere beim Herunterladen den Commit, den [/build.json](https://panel-assistant.io/build.json) nennt. Aus diesem Commit [des Repositorys](https://github.com/panel-assistant/panel-assistant.io) kannst du dieselben Dateien erzeugen.
+
+Die Originalvorlagen sind `src/brand/icon.svg` und `src/brand/name.svg`.
+
+<a id="licences"></a>
+
+## Lizenzen
+
+Das Icon enthält das Bildzeichen von Home Assistant, das Eigentum des Projekts Home Assistant bleibt. Die [Apache-2.0-Lizenz](https://github.com/panel-assistant/panel-assistant.io/blob/main/LICENSE) von Panel Assistant gilt nicht für dieses Bildzeichen.
+
+Sora wird unter der SIL Open Font Licence 1.1 veröffentlicht. Die Wortmarkendateien enthalten den Namen als Konturen, nicht die Schriftart.

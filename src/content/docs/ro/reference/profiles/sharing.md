@@ -1,115 +1,112 @@
 ---
-title: Distribuirea profilurilor și contribuții
-description: Cum pregătești, verifici și distribui în siguranță un profil de panou al comunității și ce condiții trebuie să îndeplinească pentru a fi inclus în aplicație.
-sourceCommit: faf4749b709b6d8fed83947ab1c421315c48c77d
+title: Distribuirea și propunerea profilurilor
+description: Cum distribui un profil de panou, cum îl verifici înainte de utilizare și cum îl propui pentru includerea în aplicația de panou.
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-Profilurile încărcate în timpul funcționării permit distribuirea suportului pentru panouri fără ca fiecare utilizator să compileze ha-paneld. Un fișier distribuit astfel nu beneficiază automat de suport oficial. Lasă loc pentru experimentele comunității și arată clar proveniența, dovezile și nivelul de maturitate.
+<a id="share-your-profile"></a>
 
-<a id="community-and-curated-profiles"></a>
+## Distribuie profilul tău
 
-## Profilurile comunității și profilurile incluse în aplicație
+1. Obține textul YAML complet al versiunii pe care o distribui:
+   - În 1.0, folosește **Exportă** pe pagina **Profil**.
+   - În Panel Assistant 1.1, deschide profilul din **Toate panourile** → **Profiluri** și copiază tot textul.
+2. [Completează metadatele](#metadata-to-fill-in).
+3. Scrie un README scurt sau o postare în care indici hardware-ul și firmware-ul testate.
+4. Adaugă [rezultatele testelor în etape](/ro/reference/profiles/testing/) și datele de diagnostic pasiv din care ai eliminat informațiile sensibile. Vezi [ce să consemnezi](/ro/reference/profiles/testing/#what-to-record).
+5. [Elimină datele private](#privacy-and-redaction) din fiecare fișier înainte de publicare.
 
-Un **profil al comunității** este creat și distribuit independent, apoi instalat în mod deliberat de un administrator al panoului. Poate folosi întreaga schemă publică de profiluri și întregul catalog de drivere compilate. Prezența lui într-un tichet, pe un forum sau într-un depozit terț nu reprezintă o garanție de suport sau securitate din partea proiectului.
-
-Un **profil inclus și întreținut de proiect** este distribuit cu ha-paneld. Rămâne imuabil în aplicația instalată și urmează standardele proiectului pentru lansare, verificare, testare și documentare. Utilizatorii îl pot exporta sau pot crea o copie locală pentru editare. Modificările locale nu schimbă sursa inclusă în aplicație.
-
-Includerea unui profil al comunității este o decizie separată. Popularitatea sau o schemă validă nu sunt suficiente. Regulile de identificare, datele hardware care nu pot fi verificate direct, căile privilegiate, versiunile de firmware acoperite și funcționarea sigură cu funcții reduse au nevoie de dovezi verificabile.
-
-<a id="metadata-and-provenance"></a>
-
-## Metadate și proveniență
-
-Completează metadatele profilului înainte de a-l distribui:
-
-- ID stabil și versiunea conținutului profilului;
-- familia sau modelul panoului, într-o formă ușor de citit;
-- autorul sau organizația care îl întreține;
-- sursa sau pagina principală unde sunt păstrate actualizările și dovezile;
-- linkuri opționale către produs, producător, comunitate sau referințe, afișate împreună cu numele gazdei de destinație;
-- o licență care permite redistribuirea;
-- nivelul de maturitate, cum ar fi ciornă, experimental sau verificat;
-- modelele, versiunile Android și firmware-ul exact pe care le-ai testat;
-- variantele importante care nu au fost testate;
-- limitările, funcțiile reduse și indicațiile de recuperare;
-- referințele pentru datele hardware care nu pot fi verificate în timpul funcționării.
-
-Alege **draft** (ciornă) când fișierul este generat în principal din Generic sau din informații despre firmware ori listări comerciale. Alege **experimental** când profilul a fost activat pe hardware, dar comenzi importante sau variante de firmware rămân neverificate. Alege **verified** (verificat) numai când comportamentul declarat a fost testat pe hardware-ul indicat și există dovezi despre revenire și recuperare. Aceste etichete descriu dovezile. Ele nu reprezintă încredere acordată prin semnarea codului.
-
-Notează presupunerile ca limitări. De exemplu, un driver pentru un senzor prezent în configurația nucleului nu dovedește că senzorul este montat, conectat, expus de Android sau accesibil din ha-paneld.
-
-Linkurile profilului ajută la navigare și nu au rol executabil sau de aprobare. Trebuie să folosească HTTPS și sunt deschise numai când administratorul le selectează. ha-paneld nu preia din ele imagini, metadate, scripturi sau actualizări de profil. Folosește `metadata.source` pentru pagina de referință a profilului și `metadata.links` pentru pagini suplimentare despre produs, producător sau documentația tehnică, precum și pentru Wikipedia ori depozite de cod.
-
-<a id="what-to-share"></a>
-
-## Ce să distribui
-
-Un pachet util pentru un profil al comunității conține de obicei:
-
-1. revizia YAML exportată;
-2. un README scurt sau o postare care indică hardware-ul și firmware-ul testat;
-3. date de diagnostic pasive, fără informații sensibile;
-4. rezultatele testelor în etape din [Testare și depanare](/ro/reference/profiles/testing/);
-5. linkuri către sursele datelor care nu sunt evidente;
-6. pașii cunoscuți de recuperare și limitările.
-
-Nu include în profil fișiere APK, biblioteci native, scripturi shell, imagini binare de firmware, date de autentificare sau arhive de diagnostic private. Dacă este necesar un driver nou, contribuie separat la ha-paneld. Profilul îl poate declara ca necesar după ce implementarea este disponibilă într-o versiune publicată a nucleului.
-
-<a id="safe-exchange"></a>
-
-## Distribuire în siguranță
-
-Verifică profilul ca pe o configurație care poate avea efecte asupra hardware-ului:
-
-- citește regulile de identificare și asigură-te că disting produsul tău, nu doar SoC-ul;
-- verifică fiecare driver și privilegiile pe care le cere;
-- verifică căile din sistemul de fișiere și căile către dispozitive, recomandările pentru pachete și ID-urile pachetelor de actualizare gestionate de nucleu;
-- verifică autorul, sursa, licența și amprenta hash a fișierului obținută de la cel care îl publică;
-- previzualizează, validează și compară profilul cu revizia activă pe panoul țintă înainte de a-l salva sau atribui;
-- în pagina <span lang="en">**Profile**</span> (Profil) din versiunea publicată 1.0, salvează local și activează numai revizia exactă pe care ai verificat-o;
-- în Panel Assistant 1.1, cu aplicația de panou 1.1, folosește **Toate panourile** → **Profiluri**, alege panoul țintă la **Verifică pe**, apoi selectează **Verifică**. **Salvează profilul** stochează conținutul în bibliotecă. Salvarea unei actualizări a unui profil partajat poate actualiza automat panourile cărora le este atribuit, inclusiv pe cele deconectate, după reconectare. Pentru primul test, cu cineva lângă panou, folosește un profil independent și o atribuire explicită către un singur panou;
-- păstrează o revizie de revenire cunoscută ca funcțională și asigură-te că atribuirea gestionată sau valoarea implicită permite recuperarea dorită.
-
-O semnătură publicată separat de autor poate ajuta la stabilirea originii. ha-paneld nu o folosește pentru a acorda privilegii și semnătura nu ocolește validarea, verificarea privilegiilor disponibile sau confirmarea activării. Un fișier nesemnat poate fi legitim, iar unul semnat poate fi nepotrivit pentru hardware-ul tău.
+Nu include în profil fișiere APK, biblioteci native, scripturi shell, imagini binare de firmware, date de autentificare sau arhive de diagnostic private. Propune separat un driver nou pentru ha-paneld, aplicația de panou. Profilul îl poate declara ca necesar după ce acesta este inclus într-o versiune publicată.
 
 <a id="privacy-and-redaction"></a>
 
 ## Confidențialitate și eliminarea datelor sensibile
 
-Înainte de a atașa public un profil sau un raport de diagnostic, elimină:
+Elimină:
 
 - numele și ID-urile panourilor și numele camerelor;
-- adresele IP, MAC și IPv6 rutabile global;
-- SSID-urile Wi-Fi și datele de autentificare;
+- adresele IP, inclusiv adresele IPv6 publice, și adresele MAC;
+- SSID-urile Wi-Fi sau datele de autentificare;
 - numele gazdelor MQTT, numele de utilizator și parolele;
 - adresele URL, jetoanele, stările entităților și conținutul tablourilor de bord Home Assistant;
 - datele private ale pachetelor sau aplicațiilor;
-- numerele de serie și identificatorii producătorului unici pentru un dispozitiv, cu excepția cazului în care sunt strict necesari și îi comunici în cunoștință de cauză.
+- numerele de serie sau identificatorii atribuiți de producător unui singur dispozitiv, cu excepția cazului în care sunt strict necesari și îi comunici în cunoștință de cauză.
 
-Modelul și dispozitivul din datele de compilare, versiunea Android, ABI-ul, versiunea de produs a producătorului și căile hardware strict relevante sunt, de obicei, datele utile pentru identificare. Verifică raportul generat înainte de publicare chiar dacă datele sensibile au fost eliminate automat.
+Păstrează modelul și dispozitivul din datele de compilare, versiunea Android, ABI-ul, versiunea produsului indicată de producător și căile hardware. Acestea ajută de obicei la identificare. Verifică raportul înainte de publicare chiar dacă datele sensibile au fost eliminate.
 
-<a id="requirements-for-a-bundled-contribution"></a>
+<a id="check-a-profile-before-you-use-it"></a>
 
-## Cerințe pentru includerea în aplicație
+## Verifică un profil înainte de a-l folosi
 
-O propunere de includere ar trebui să conțină toate materialele ce însoțesc un profil al comunității, plus:
+Proiectul nu oferă suport pentru un profil și nu îl recomandă doar pentru că l-a publicat cineva. O semnătură nu arată că profilul se potrivește panoului tău. O etichetă de maturitate precum `verified` descrie dovezile obținute prin testare, nu o semnătură de încredere.
+
+1. Verifică dacă [regulile de identificare](/ro/reference/profiles/format/#match) disting produsul tău, nu doar cipul acestuia (SoC).
+2. Verifică [driverele](/ro/reference/profiles/format/#capabilities-and-compiled-drivers), privilegiile necesare, căile din sistemul de fișiere și căile către dispozitive, recomandările pentru pachete și ID-urile artefactelor de actualizare gestionate de nucleu.
+3. Verifică autorul, sursa, licența și amprenta hash a fișierului furnizată de cel care îl publică.
+4. Păstrează o revizie despre care știi că funcționează și asigură-te că o atribuire gestionată sau o valoare implicită îți va permite să revii la ea.
+5. Previzualizează profilul, validează-l și compară-l cu revizia activă pe panoul țintă.
+6. Salvează-l și folosește-l conform instrucțiunilor de mai jos, cu cineva lângă panou la primul test.
+
+[Pașii pentru profilurile comunității](/ro/reference/profiles/community/#trying-a-community-profile-safely) arată cum să încarci fișierul și cum să revii la revizia anterioară.
+
+**În 1.0:** pe pagina **Profil**, salvează local și activează numai revizia exactă pe care ai verificat-o.
+
+**În Panel Assistant 1.1, cu aplicația de panou 1.1:**
+
+1. Deschide **Toate panourile** → **Profiluri**, alege panoul țintă la **Verifică pe**, apoi selectează **Verifică**.
+2. Pentru primul test, folosește **Profil nou** sau **Editează o copie**. Dacă salvezi modificările unui profil partajat, panourile cărora le este atribuit se pot actualiza automat, inclusiv cele deconectate, când se reconectează.
+3. Selectează **Salvează profilul**, apoi atribuie profilul doar acelui panou.
+
+<a id="metadata-to-fill-in"></a>
+
+## Metadate de completat
+
+- ID-ul stabil al profilului și versiunea conținutului profilului;
+- familia și modelul panoului, într-o formă ușor de înțeles;
+- autorul sau organizația care îl întreține;
+- `metadata.source`: pagina principală a profilului;
+- `metadata.links`: pagini opționale despre produs, producător sau comunitate ori pagini de referință;
+- o licență care permite redistribuirea;
+- nivelul de maturitate din tabelul de mai jos;
+- modelele exacte, compilările Android și versiunile de firmware testate, precum și variantele importante netestate;
+- limitările, funcționalitățile restrânse și instrucțiunile de recuperare;
+- sursele datelor hardware care nu sunt evidente sau nu pot fi verificate în timpul funcționării.
+
+Linkurile trebuie să folosească HTTPS. [Documentația formatului](/ro/reference/profiles/format/#metadata-and-requires) enumeră câmpurile exacte.
+
+| Nivel de maturitate | Când să îl folosești                                                                                                                                                        |
+| ------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `draft`             | Fișierul se bazează în principal pe [Generic](/ro/reference/profiles/#starting-from-generic) sau pe informații din firmware ori din prezentările comerciale ale produsului. |
+| `experimental`      | Profilul a rulat pe hardware, dar comenzi importante sau variante de firmware rămân neverificate.                                                                           |
+| `verified`          | Comportamentul declarat a fost testat pe hardware-ul indicat și există dovezi despre revenire și recuperare.                                                                |
+
+Notează o presupunere ca limitare, niciodată ca funcție disponibilă.
+
+<a id="propose-a-profile-for-the-panel-app"></a>
+
+## Propune un profil pentru aplicația de panou
+
+Profilurile livrate împreună cu ha-paneld nu pot fi editate în aplicația instalată. Popularitatea sau un fișier valid nu sunt suficiente. Include tot ce ai [distribui](#share-your-profile), plus:
 
 - un set de teste pentru prioritatea potrivirilor exacte față de cele generale, cu exemple care trebuie să se potrivească și cazuri asemănătoare care trebuie respinse;
-- teste pentru schemă și condițiile care trebuie să rămână valabile pentru funcții în toate profilurile;
-- dovezi pentru fiecare cale privilegiată, pachet de actualizare ales dintre cele gestionate de nucleu și fapt hardware care nu poate fi verificat direct;
-- validare pentru fiecare familie de firmware declarată ori variante și limitări explicite unde acoperirea este incompletă;
-- teste supravegheate ale hardware-ului vizibil utilizatorului, verificarea revenirii și confirmarea că panoul nu rămâne cu ecranul stins și fără răspuns;
+- teste care acoperă schema și regulile privind funcționalitățile care trebuie respectate în toate profilurile;
+- dovezi pentru fiecare cale privilegiată, fiecare artefact de actualizare selectat dintre cele gestionate de nucleu și fiecare caracteristică hardware pe care aplicația nu o poate detecta;
+- dovezi că profilul trece în siguranță la o funcționare cu capacități reduse;
+- validare pentru fiecare familie de firmware declarată sau indicarea explicită a variantelor ori limitărilor acolo unde acoperirea este incompletă;
+- teste supravegheate ale hardware-ului vizibil utilizatorului, ale revenirii și ale comportamentului care împiedică ecranul să rămână gol;
 - o pagină publică despre hardware care acoperă SoC-ul, ABI-ul, ecranul, senzorii, LED-urile, releele, butoanele, radiourile, privilegiile și metoda de instalare;
-- actualizarea catalogului de hardware acceptat și a ambelor liste din șabloanele de tichete pentru hardware;
-- informații publice despre obținerea sau arhivarea firmware-ului când redistribuirea acestuia este legală, fără fișiere binare de firmware adăugate în depozit;
-- note de versiune care arată efectul asupra configurării și dacă instalările existente necesită vreo acțiune.
+- actualizarea catalogului de hardware acceptat și a ambelor liste din șabloanele de tichete pentru hardware-ul panourilor;
+- informații despre sursele publice de descărcare sau arhivele publice de firmware, dacă redistribuirea acestuia este legală, dar fără fișiere binare de firmware;
+- note de versiune care arată efectul asupra configurării și ce acțiuni sunt necesare pentru instalările existente.
 
-Proiectul poate păstra un profil util la nivel de comunitate sau experimental până apar dovezi pe hardware fizic. Comportamentul conservator al profilului Generic este preferabil includerii unor presupuneri prezentate ca certitudini.
+Un profil poate rămâne la nivelul de maturitate `draft` sau `experimental` până când există dovezi obținute pe hardware fizic.
 
-<a id="maintaining-a-shared-profile"></a>
+<a id="maintain-a-shared-profile"></a>
 
 ## Întreținerea unui profil distribuit
 
-Păstrează versiunile publicate imuabile. Publică o versiune nouă a conținutului profilului pentru fiecare modificare și păstrează fișierele și amprentele hash vechi, astfel încât utilizatorii să poată reproduce o instalare funcțională. Evidențiază schimbările de identificare, driver, privilegii și valori implicite. Corecțiile numai de metadate trebuie să poată fi deosebite de reviziile care schimbă comportamentul.
-
-Testează pe cea mai veche versiune ha-paneld declarată compatibilă și validează din nou după modificări ale schemei sau driverelor nucleului. Dacă întreținerea se oprește, indică acest lucru în metadatele sursei și restrânge intervalul de firmware testat, ca să nu lași impresia că compatibilitatea este întreținută în continuare.
+- Publică fiecare modificare sub o [versiune nouă a conținutului](/ro/reference/profiles/format/#identity-and-versions). Nu modifica niciodată o versiune publicată.
+- Păstrează fișierele și amprentele hash vechi.
+- Evidențiază schimbările privind identificarea, driverele, privilegiile și valorile implicite. Separă corecțiile care vizează doar metadatele de modificările de comportament.
+- Testează pe cea mai veche versiune ha-paneld declarată compatibilă și repetă testele după modificări ale schemei sau driverelor nucleului.
+- Dacă nu mai întreții profilul, indică acest lucru în metadatele sursei și restrânge intervalul versiunilor de firmware testate.

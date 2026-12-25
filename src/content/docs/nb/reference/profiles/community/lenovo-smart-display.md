@@ -1,61 +1,77 @@
 ---
 title: Lenovo Smart Display 7, 8 og 10
-description: Dokumentasjon for de separate fellesskapsprofilene for Lenovo Smart Display 7 (ivy), 8 (amber) og 10 (blueberry) klargjort av eieren.
-sourceCommit: 7ecc99a0a7fea1356f88108b00aede55206eacf4
+description: Fellesskapsprofiler for Lenovo Smart Display 7 (ivy), 8 (amber) og 10 (blueberry) klargjort av eieren.
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-:::caution
-Disse fellesskapsprofilene kan bare importeres manuelt. De bygger på statisk analyse av fastvaren for Android Things 8.1 (`OIMK` / `OIMC`) `userdebug`-bygg klargjort av eieren. De hører bare hjemme i den separate fellesskapskategorien. Prosjektet leverer dem ikke med appen, velger dem ikke automatisk og har ikke verifisert dem på fysisk maskinvare. Panel Assistant leverer ingen verktøy for å låse opp oppstartslasteren, bruke EDL eller flashe fastvaren. Klargjøring, gjenoppretting og ROM-vedlikehold ligger utenfor prosjektet.
-:::
+Disse profilene fungerer bare på skjermer der eieren allerede har installert et `userdebug`-bygg av Android Things 8.1. Den låste fabrikkprogramvaren støttes ikke, og ingen av profilene passer til den. Panel Assistant låser ikke opp eller flasher disse skjermene.
 
-Lenovos smartskjermer med Android Things har mistet støtten fra skytjenesten. De finnes i to maskinvarefamilier med samme rene 32-biters `armeabi-v7a`-brukermiljø på Android 8.1 (API 27) og samme håndtering av periferiutstyr i Android Things. 8- og 10-tommersmodellene (`amber` og `blueberry`) har Qualcomm Snapdragon 624, og 7-tommersmodellen (`ivy`) har MediaTek MT8167S.
+Profilene bygger på analyse av fastvaren og er ikke testet på fysisk maskinvare. Panelappen velger dem aldri automatisk.
 
-|                          | Smart Display 8 (`amber`) og 10 (`blueberry`)                                                                                                                                          | Smart Display 7 (`ivy`)                                                                                                                                                             |
-| ------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Profilfil                | `community-lenovo-smart-display-8-10.yaml` (i Panel Assistant 1.1, under [`docs/profiles/unofficial/`](https://github.com/panel-assistant/android/tree/main/docs/profiles/unofficial)) | `community-lenovo-smart-display-7.yaml` (i Panel Assistant 1.1, under [`docs/profiles/unofficial/`](https://github.com/panel-assistant/android/tree/main/docs/profiles/unofficial)) |
-| Modellnumre              | `SD-8501F` (8"), `SD-X701B` / `SD-X701F` (10"), `SD-X501F` (M10 Japan uten høyttalerforsterker)                                                                                        | `CD-17302F` (7")                                                                                                                                                                    |
-| Profilens identifikasjon | `model: iot_msm8x53_som` + `device: msm8x53_som` + `oem_product_brand: lenovo`                                                                                                         | `model: iot_mt8167s_xl` + `device: mt8167s_xl`, eller `oem_product_name: cd-17302f`, eller `model: cd-17302f`                                                                       |
-| SoC                      | Qualcomm Snapdragon 624 (`APQ8053` / `MSM8953`), 8× Cortex-A53                                                                                                                         | MediaTek `MT8167S` (kort `mt8516`)                                                                                                                                                  |
-| Android / ABI            | Android Things 8.1 (`OIMK`, API 27, `userdebug`), kun `armeabi-v7a`                                                                                                                    | Android Things 8.1 (`OIMC`, API 27, `userdebug`) eller fellesskapets `ivy-aosp81`, kun `armeabi-v7a`                                                                                |
-| Skjerm                   | 800×1280 (8,0", `amber`) eller 1200×1920 (10,1", `blueberry`)                                                                                                                          | 600×1024 (7,0", `ivy`)                                                                                                                                                              |
-| Omgivelseslys            | Android `TYPE_LIGHT` via `com.google.android.things.sparrow.oem`                                                                                                                       | VCNL4200 `TYPE_LIGHT` via `com.google.android.things.sparrow.oem` (`OIMC`) eller driveren i `ivy-aosp81`                                                                            |
-| Skjerm av                | `brightness-zero` (baklys på 0 og svart overlegg med vekking ved trykk)                                                                                                                | `brightness-zero` på `OIMC`. Vanlig Android-hvilemodus er tilgjengelig på `ivy-aosp81`.                                                                                             |
-| WebView / TLS            | Kun `com.android.webview` (`armeabi-v7a`, høyst Chromium 138) eller innebygd visning. Har `ISRG Root X1`, mangler `ISRG Root X2`.                                                      | Kun `com.android.webview` (`armeabi-v7a`, høyst Chromium 138) eller innebygd visning. Har `ISRG Root X1`, mangler `ISRG Root X2`.                                                   |
+<a id="import-the-profile"></a>
 
-<a id="scope-and-owner-provisioned-boundary"></a>
+## Importer profilen
 
-## Omfang og eierens ansvar for klargjøring
+Begge profilene krever Panel Assistant 1.1.
 
-Panel Assistant låser aldri opp oppstartslastere, kjører aldri EDL-lastere og flasher aldri systempartisjoner. Profilene gjelder bare når eieren allerede har klargjort sin egen maskinvare med et `userdebug`-bygg av Android Things 8.1 (`OIMK` / `OIMC`) eller fellesskapets fullstendige AOSP-system (`ivy-aosp81`). Låst fabrikkfastvare støttes ikke.
+1. Sammenlign enhetsopplysningene for panelet med **Alt må stemme** nedenfor. Se bort fra forskjeller mellom store og små bokstaver. Knappen **Kontroller** i trinn 3 sjekker ikke dette.
 
-<a id="screen-off-and-wake-behaviour"></a>
+   [Fellesskapssiden](/nb/reference/profiles/community/#trying-a-community-profile-safely) viser hvor du finner de viktigste opplysningene. For å finne `oem_product_name` kjører du `adb shell getprop ro.oem.product.name`.
 
-## Skjermavslåing og vekking
+2. Last ned filen for modellen din fra [`docs/profiles/unofficial/`](https://github.com/panel-assistant/android/tree/main/docs/profiles/unofficial).
+3. Følg [fremgangsmåten for fellesskapsprofiler](/nb/reference/profiles/community/#trying-a-community-profile-safely) for å importere den.
+4. Aktiver profilen bare mens du kan se og berøre panelet.
 
-På Android Things-byggene `OIMK` og `OIMC` avviser `PowerManagerService` alle forespørsler om hvile (`goToSleep()` og `lockNow()`). Hvis strømmen til Himax MIPI-DSI-panelet slås av på `amber` eller `blueberry`, slutter også vekking ved berøring å virke. Begge fellesskapsprofilene bruker derfor `brightness-zero`. Baklyset blir helt mørkt når lysstyrken settes til `0`, mens et heldekkende svart overlegg beholder berøringsfunksjonen for vekking ved trykk. Eiere med fellesskapets fullstendige AOSP (`ivy-aosp81`) på 7-tommersmodellen har vanlig Android-hvilemodus tilgjengelig hvis de vil endre metoden lokalt.
+<a id="models-and-match-rules"></a>
 
-<a id="keep-list-and-package-disable-recommendations"></a>
+## Modeller og samsvarskrav
 
-## Pakker du bør beholde eller kan deaktivere
+|               | Smart Display 8 (`amber`) og 10 (`blueberry`)                                                                                                                                                                              | Smart Display 7 (`ivy`)                                                                                                                                        |
+| ------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Profilfil     | `community-lenovo-smart-display-8-10.yaml`                                                                                                                                                                                 | `community-lenovo-smart-display-7.yaml`                                                                                                                        |
+| Modellnumre   | `SD-8501F` (8"), `SD-X701B` / `SD-X701F` (10")                                                                                                                                                                             | `CD-17302F` (7")                                                                                                                                               |
+| Alt må stemme | `model: iot_msm8x53_som` + `device: msm8x53_som` + `oem_product_brand: lenovo` + `oem_product_name: sd-8501f`, `sd-x701b` eller `sd-x701f` + `build_display` som begynner med `oimk` + `build_type: userdebug` eller `eng` | `model: iot_mt8167s_xl` + `device: mt8167s_xl` + `oem_product_name: cd-17302f` + `build_display` som begynner med `oimc` + `build_type: userdebug` eller `eng` |
+| Brikke        | Qualcomm Snapdragon 624 (`APQ8053` / `MSM8953`), 8× Cortex-A53                                                                                                                                                             | MediaTek `MT8167S` (kort `mt8516`)                                                                                                                             |
+| Android       | Android Things 8.1 (`OIMK`, API 27)                                                                                                                                                                                        | Android Things 8.1 (`OIMC`, API 27)                                                                                                                            |
+| Skjerm        | 800×1280 (8,0") eller 1200×1920 (10,1")                                                                                                                                                                                    | 600×1024 (7,0")                                                                                                                                                |
 
-Begge profiler har valgfrie og anbefalte oppføringer for deaktivering av ubrukte skall- og telemetripakker fra Google og Android Things. Tjenesten for produsentens periferiutstyr skal beholdes:
+Alle tre modellene:
 
-- **Deaktiver aldri `com.google.android.things.sparrow.oem`.** På Android Things `OIMK` og `OIMC` kjører Android Things' PIO-driver for omgivelseslyssensoren (inkludert VCNL4200-sensoren på `ivy`) og de fysiske volumknappene i brukermiljøet i `sparrow.oem`. Deaktivering stopper omgivelseslysmåling og de fysiske volumknappene. Behold også `com.google.assistant.gallium.client.androidthingshost` på `OIMK`.
-- **Kan trygt deaktiveres på `amber` / `blueberry` (`OIMK`):** `com.google.assistant.gallium.dragonglass.platform.androidthings.system`, `com.google.android.apps.mediashell`, `com.google.android.things.checkin` og `com.google.android.things.customcheckin`.
-- **Kan trygt deaktiveres på `ivy` (`OIMC`):** `com.google.android.apps.quartz`, `com.google.assistant.core`, `com.google.android.apps.mediashell`, `com.google.android.things.checkin` og `com.google.android.things.customcheckin`.
+- **Apper:** Kun 32-biters `armeabi-v7a`.
+- **Lyssensor:** `TYPE_LIGHT` via `com.google.android.things.sparrow.oem` (VCNL4200 på 7-tommersmodellen).
+- **Skjerm av:** Fastvaren tillater ikke vanlig hvilemodus, så profilen bruker `brightness-zero`. Baklyset slukkes helt. Trykk på skjermen for å vekke den. Hvis du i stedet slår av strømmen til skjermen på 8- og 10-tommersmodellene, slutter også vekking ved berøring å virke.
+- **WebView:** Kun `com.android.webview`, opptil Chromium 138.
 
-<a id="hardware-notes-and-known-quirks"></a>
+En 8-tommersmodell kan oppgi navnet `Lenovo Smart Display 10`. Samme profil dekker begge størrelsene.
 
-## Maskinvare og kjente særtrekk
+To varianter passer ikke til profilene:
 
-- **Slik skilles 8-tommers (`amber`) og 10-tommers (`blueberry`).** Mange eiere kjører 10-tommersavbildningen `blueberry` for `OIMK` på 8-tommers `amber`. Da rapporterer `ro.oem.product.model` verdien `Lenovo Smart Display 10` på begge. Profilen sjekker `ro.product.model=iot_msm8x53_som`, `ro.product.device=msm8x53_som` og `ro.oem.product.brand=Lenovo` (slik at `iot_msm8x53_som`-enheter fra andre produsenter utelates). Den skiller størrelsene ved hjelp av fysisk skjermoppløsning (`800×1280` mot `1200×1920`).
-- **Japansk M10-variant uten høyttaler.** `SD-X501F` (Japan M10) kombinerer `blueberry`-kortet med et 8-tommers panel uten høyttalerforsterkeren. Høyttaleravspilling er derfor utilgjengelig på denne varianten.
-- **Mikrofonforsterkning på `amber` / `blueberry` (`mixer_paths.xml`).** Fabrikkens `/system/etc/mixer_paths.xml` definerer verken `DEC1 Volume` eller `DEC2 Volume` på `speaker-dmic-endfire-TERT_MI2S_TX` (0 dB som standard, for svakt for vekkeord eller taleopptak med Assist). Eiere som ønsker taleopptak på `userdebug`-bygg, må legge til `DEC1 Volume=108` og `DEC2 Volume=108` i `/system/etc/mixer_paths.xml`.
-- **Rent 32-biters `armeabi-v7a`-brukermiljø og betrodde TLS-sertifikater.** `ro.product.cpu.abilist64` er tom på alle tre modellene, så 64-biters `arm64-v8a`-APK-er og binærpakker kan ikke kjøres. Systemets WebView kan oppgraderes til `armeabi-v7a`-utgaver av `com.android.webview` opp til Chromium 138 på Android 8.1 (API 27). Du kan også bruke `armeabi-v7a`-utgaven av den innebygde visningen. Systemets CA-lager har `ISRG Root X1` (`6187b673.0`) og mangler `ISRG Root X2` (`8794b4e3.0`). Omvendte proxyer som bruker Let's Encrypt-sertifikater, bør levere standardsertifikatet med kjede til `ISRG Root X1`.
-- **Skjermtastatur og tidssonedatabase.** Lenovos skjermtastatur kan utebli på 10-tommers `SD-X701B` med `OIMK`. Bruk da et annet skjermtastatur (IME) eller sett opp Wi-Fi med ADB. Standardbyggene `OIMK` (2021) og `OIMC` (2019) har eldre versjoner av `/system/usr/share/zoneinfo/tzdata`. Klokken kan vise én time feil i sommertidsperioden hvis eieren ikke oppdaterer filene.
+- **Japansk M10 (`SD-X501F`):** Kan ikke spille av lyd gjennom en høyttaler.
+- **Smart Display 7 med `ivy-aosp81`:** Du trenger en egen kopi av profilen. Tilpass samsvarskravene, metoden for å slå av skjermen, pakkeanbefalingene og versjonsgrensen for WebView. Dette bygget støtter vanlig Android-hvilemodus.
 
-<a id="first-activation"></a>
+<a id="packages-you-can-disable"></a>
 
-## Første aktivering
+## Pakker du kan deaktivere
 
-Følg [fremgangsmåten i fellesskapskatalogen](/nb/reference/profiles/community/) for å importere `community-lenovo-smart-display-8-10.yaml` eller `community-lenovo-smart-display-7.yaml` fra [`docs/profiles/unofficial/`](https://github.com/panel-assistant/android/tree/main/docs/profiles/unofficial) (tilgjengelig i Panel Assistant 1.1). Sjekk at opplysningene i forhåndsvisningen stemmer med enheten din, og aktiver profilen mens du kan se og berøre panelet.
+Deaktiver aldri `com.google.android.things.sparrow.oem`. Uten denne pakken slutter lyssensoren og volumknappene å virke. Behold også `com.google.assistant.gallium.client.androidthingshost` på 8- og 10-tommersmodellene.
+
+Disse pakkene kan du trygt deaktivere på alle tre modellene:
+
+- `com.google.android.apps.mediashell`
+- `com.google.android.things.checkin`
+- `com.google.android.things.customcheckin`
+
+Disse pakkene kan du trygt deaktivere bare på modellene som er angitt:
+
+- **Smart Display 8 og 10:** `com.google.assistant.gallium.dragonglass.platform.androidthings.system`
+- **Smart Display 7:** `com.google.android.apps.quartz` og `com.google.assistant.core`
+
+<a id="known-problems"></a>
+
+## Kjente problemer
+
+- **Gammel WebView:** [Oppdater WebView](/nb/hardware/guides/update-the-webview/). Appens innebygde visningsmotor bruker også WebView. Det er ikke bekreftet at noen av byggene i veiledningen fungerer på disse skjermene.
+- **Let's Encrypt-sertifikater:** Systemet mangler `ISRG Root X2`. En omvendt proxy bør levere standardsertifikatet med sertifikatkjede til `ISRG Root X1`.
+- **For lavt mikrofonnivå for talestyring på 8- og 10-tommersmodellene:** Rediger `/system/etc/mixer_paths.xml`. Legg til `DEC1 Volume=108` og `DEC2 Volume=108` i `speaker-dmic-endfire-TERT_MI2S_TX`.
+- **Skjermtastaturet vises ikke:** Lenovos skjermtastatur kan utebli på 10-tommersmodellen `SD-X701B` med `OIMK`. Bruk en annen tastaturapp eller sett opp Wi-Fi med ADB.
+- **Klokken viser én time feil:** Sommertiden kan være feil frem til du oppdaterer `/system/usr/share/zoneinfo/tzdata`.

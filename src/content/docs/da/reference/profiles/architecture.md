@@ -1,115 +1,133 @@
 ---
 title: Enhedsprofilernes arkitektur
-description: Sådan finder panelappen én uforanderlig profil pr. tjenestekørsel, matcher paneler og holder hardwareoplysninger adskilt fra kompilerede drivere.
-sourceCommit: faf4749b709b6d8fed83947ab1c421315c48c77d
+description: Sådan vælger panelappen en profil, hvad en profil kan og ikke kan, og hvad der sker, hvis den svigter.
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-Hvert understøttet panel har én kanonisk profil, der erklærer alt det, ha-paneld gør særligt for netop den hardware. De fælles funktionsmoduler bruger den valgte profil frem for at hardkode stier og særlige tilfælde. Derfor findes der ét svar på, hvad ha-paneld gør for panelet.
+Følg vejledningen i [Panelprofiler under kørsel](/da/reference/profiles/) for at skrive, teste eller ændre en profil.
 
-Profiler er versionerede YAML-dokumenter, der indlæses under kørsel. ha-paneld leverer uforanderlige, medfølgende profiler til projektets vedligeholdte hardware. Administratorer kan undersøge, kopiere, importere og aktivere lokale revisioner uden at genbygge Android-appen. Begge kilder bruger samme parser, validator, matchning og katalog over kompilerede drivere. YAML, der indlæses under kørsel, samler hardwarens oplysninger ét sted uafhængigt af appens udgivelser. De enkelte funktioner implementeres fortsat i kompilerede drivere.
+En profil er en YAML-fil med oplysninger om én type panel. Et panel bruger én profil ad gangen. Appen vælger den i denne rækkefølge:
 
-Se [Panelprofiler under kørsel](/da/reference/profiles/) for arbejdsgangen og [Profilformat og kompatibilitet](/da/reference/profiles/format/) for dokumentmodellen.
+1. Den nøjagtige profilrevision, der er valgt til panelet. Det kaldes en fastlåst profil.
+2. Den medfølgende profil, der passer bedst til panelet.
+3. Den medfølgende `generic.yaml`, hvis intet matcher, eller de bedste match står helt lige.
+4. En nødtilstand uden hardwarefunktioner, hvis `generic.yaml` mangler eller er ugyldig. Du kan stadig administrere panelet lokalt.
+
+Hvis panelet bruger den forkerte profil, eller en ny profil fungerer dårligt, kan du vælge en anden:
+
+- **Panel Assistant 1.1 med panelapp 1.1:** Åbn **Alle paneler** → **Profiler** i Home Assistant. Find panelet under **Dine paneler**, og vælg **Automatisk** eller [en anden profil](/da/reference/profiles/#panel-assistant-11).
+- **Panelapp 1.0:** Åbn [siden **Profil**](/da/reference/profiles/#panel-app-10) på panelet, vælg en anden profil, og vælg **Aktivér**. **Rul tilbage** gendanner den senest fungerende profil.
+
+<a id="before-you-save-or-activate"></a>
+
+## Før du gemmer eller aktiverer
+
+I Panel Assistant 1.1 viser **Kontrollér** valideringsproblemer og forskelle fra det valgte panels aktive profil. Funktionen advarer ikke om de risikable indstillinger nedenfor. Se efter dem i YAML, før du gemmer, da det kan opdatere de paneler, der følger profilen:
+
+- stier, der styres af root;
+- skrivning til relæer eller GPIO;
+- læsning og eksklusiv overtagelse via evdev;
+- anbefalede intents til deaktivering af pakker;
+- metadata for ældre WebView-artefakter;
+- en lokal profil, der genbruger en medfølgende profils id.
+
+Forhåndsvisningen på siden **Profil** i 1.0 fremhæver disse forhold.
 
 <a id="profile-versus-driver"></a>
 
 ## Profil og driver
 
-En profil beskriver hardwareegenskaber og vælger mekanismer. En driver implementerer en mekanisme.
+- **Profil**: Indeholder panelets identitet, matchregler, navngivne strategier, mulige funktioner, driverindstillinger og [andre felter](/da/reference/profiles/format/).
+- **Driver**: Kode, der er indbygget i appen og kontrollerer eller betjener én hardwaremekanisme.
 
-- **Profil**: Panelidentitet, regler for fingeraftryk, navngivne firmware- og modelstrategier, mulige funktioner, typebestemte driverparametre, metadata for skærm, sensorer og SoC, passive referencelinks, anbefalede opdateringer og adgangsvejledning.
-- **Driver**: Kompileret kode, der undersøger eller betjener en Android-API, en enhedsknude, en sysfs-klasse, en hjælpekommando eller en anden afgrænset mekanisme.
+En profil kan kun vælge drivere, der allerede findes i den kørende app. Den kan ikke indeholde kode, scripts, udtryk, betingede ændringer, shellkommandoer, kommandoer til hjælpeprocessen, native biblioteker, ioctl-data eller en ny protokol. En ny mekanisme skal først tilføjes i en udgivelse af appen.
 
-Adskillelsen sætter en sikkerheds- og vedligeholdelsesgrænse. En importeret profil kan kun vælge drivere, den kørende kerne kender. Den kan ikke indeholde eksekverbar kode, shellkommandoer, kommandoer til hjælpeprocessen, native biblioteker, ioctl-data eller en ny protokol. HTTPS-links til produkter og referencer vises kun. De hentes aldrig og fortolkes aldrig som input ved klargøring. En ny mekanisme kræver almindelig implementering og udgivelse af ha-paneld. Når den er i kataloget, kan senere paneler vælge den i YAML.
+På siden **Profil** i 1.0 giver **Validér YAML** besked, hvis appen mangler en driver. I editoren i 1.1 validerer det valgte panel YAML.
 
-<a id="one-resolved-profile-per-service-lifetime"></a>
+Produkt- og referencelinks bruger HTTPS og vises kun. Appen henter aldrig indholdet af dem.
 
-## Én fastlagt profil, så længe tjenesten kører
+<a id="activation"></a>
 
-Forgrundstjenesten finder profilen én gang under opstart og giver samme uforanderlige resultat til sensorer, hardwarestyring, HTTP-grænsefladen og Panel Assistant-entiteter. Aktivering kræver derfor genstart. Ændrede man enkelte felter under kørsel, kunne eksisterende styreenheder, evdev-lyttere og Home Assistant-entiteter ende med forskellige opfattelser af panelet.
+## Aktivering
 
-Den lokale aktivering på den selvstændige <span lang="en">**Profile**</span>-side i den udgivne 1.0-app foregår sådan:
+Når du skifter profil, genstartes appens tjeneste. På siden **Profil** i 1.0 foregår det sådan:
 
-1. Fortolk og validér ikke-betroet YAML uden at ændre kørselstilstanden.
-2. Vis kandidatens nøjagtige hash, kompatibilitetsresultat, match, risici og forskelle fra den aktive revision.
-3. Gem en uforanderlig, inaktiv revision. At gemme eller importere en revision ændrer aldrig i sig selv valget af aktiv profil.
-4. Ved udtrykkelig aktivering registreres den nøjagtige ønskede revision og generation. HTTP-svaret sendes, og derefter genstartes tjenesten.
-5. Find revisionen og opret alle styreenheder ud fra den.
-6. Markér først aktiveringen som funktionsdygtig, når opstarten når det krævede kontrolpunkt.
-7. Hvis revisionen ikke kan fastlægges, opstarten fejler, eller tjenesten ikke kommer op, vælges den senest fungerende revision, og tjenesten genstartes forsigtigt.
+1. Appen validerer YAML uden at ændre panelets aktuelle drift.
+2. Den viser kandidatens hash, kompatibilitet, matchresultat, risici og forskelle fra den aktive revision.
+3. Når du gemmer eller importerer, gemmes en inaktiv revision, som ikke kan redigeres.
+4. Når du aktiverer netop den revision, registrerer appen dit valg og genstarter tjenesten.
+5. Appen markerer først aktiveringen som vellykket, når opstarten når det krævede kontrolpunkt.
+6. Hvis profilen ikke kan indlæses, eller opstarten mislykkes, vælger appen den senest fungerende revision og genstarter.
 
-Rækkefølgen i trin 4 betyder, at HTTP-svaret sendes _før_ genstarten, så kalderen får resultatet, før forbindelsen afbrydes.
+### Panel Assistant 1.1
 
-Lokal administration forbliver tilgængelig, hvis en profil svigter. Hvis ingen installeret panelspecifik profil kan køre, vælger ha-paneld normalt den medfølgende reserveprofil `generic.yaml`. Hvis den mangler eller er beskadiget, bevarer en nødkontrakt uden funktionserklæringer den lokale administration uden at antage hardwareunderstøttelse.
+Med panelapp 1.1 ligger profilbiblioteket i Home Assistant:
 
-I Panel Assistant 1.1 med panelapp 1.1 ligger det administrerede profilbibliotek i Home Assistant. **Kontrollér** forhåndsviser ugemt YAML på det valgte panel. **Gem profil** opretter en revision i biblioteket og kan opdatere den revision, som tildelte paneler følger. En tilsidesættelse for et bestemt panel har forrang frem for fælles standard for typen. Levering går stadig via panelets validering og aktivering ved genstart. **Gendannelse** er adskilt fra biblioteket, og en central tildeling eller standardregel kan tilsidesætte eller forhindre gendannelse.
+- **Gem profil** gemmer en revision i biblioteket og kan opdatere de paneler, der har fået tildelt profilen.
+- En profil, der er valgt til et bestemt panel, har forrang frem for standardprofilen for paneltypen.
+- Panelet validerer stadig profilen og genstarter for at aktivere den.
+- **Gendannelse** er adskilt fra biblioteket. En central tildeling eller standardindstilling kan tilsidesætte eller forhindre en gendannelse.
 
-<a id="sources-and-immutability"></a>
+<a id="sources"></a>
 
-## Kilder og uforanderlighed
+## Kilder
 
-Medfølgende revisioner ligger i APK'en og kan ikke redigeres eller slettes. Redigering opretter en komplet lokal kopi, så den lokale fil aldrig afhænger af skjult tilstand, der kan ændres i den medfølgende kopi. De medfølgende filer findes i ha-paneld under [`app/src/main/assets/device-profiles`](https://github.com/panel-assistant/android/tree/main/app/src/main/assets/device-profiles).
+[Medfølgende profiler](https://github.com/panel-assistant/android/tree/main/app/src/main/assets/device-profiles) ligger i APK'en og kan ikke redigeres eller slettes. Hvis du redigerer en af dem, oprettes en lokal kopi.
 
-På panelet gemmes importerede revisioner efter stabilt profil-id og SHA-256 med små bogstaver beregnet over deres nøjagtige YAML. Forhåndsvisningens token binder den lokale import til de kontrollerede byte. Det lokale katalogs generationsnumre forhindrer, at en forældet handling vælger en anden revision, efter at en anden administrator har ændret kataloget.
-
-Panelet vælger en udtrykkeligt fastlåst revision eller et automatisk match. Når en inaktiv revision gemmes på panelet, ændres valget ikke.
+Panelet gemmer hver importeret revision efter profil-id og SHA-256-hashen af den nøjagtige YAML-tekst. Hashen skrives med små bogstaver. Ved import på panelet gemmes kun den nøjagtige YAML-tekst, du så i forhåndsvisningen.
 
 <a id="matching"></a>
 
 ## Matchning
 
-Automatisk matchning bruger kun uforanderlige buildoplysninger: Androids buildmodel og buildenhed, producentens egenskab for produktversion og Androids buildvisnings-id (`ro.build.display.id`, der matches som `build_display` i YAML). Matchningen undersøger aldrig sysfs og kører ingen privilegerede kommandoer.
+Matchningen læser Androids buildmodel og buildenhed, producentens produktversion og buildets visnings-id. `ro.build.display.id` hedder `build_display` i YAML. Panelapp 1.1 bruger flere oplysninger, bl.a. kort, hardware og OEM-mærke. Se [hele listen](/da/reference/profiles/format/#match).
 
-Eksakte medfølgende produktidentiteter vurderes før medfølgende reservevalg for referenceplatforme som `px30`, `rk3326`, `rk3566` og `rk3576`, da flere producenter kan bruge samme SoC. Profilvalget sammenligner den højeste prioritet for en matchende gruppe og derefter profilprioriteten. Ved fuldstændig lighed vælges den medfølgende Generic-profil, eller nødkontrakten uden funktioner, hvis den medfølgende fil ikke er tilgængelig. Med de to prioritetsniveauer kan én profil have både en eksakt identitet og et reservevalg med lavere prioritet, uden at den brede regel slår et andet produkts eksakte regel. Lokale profiler og fællesskabsprofiler bruger kun deres matchregler som del af forhåndsvisningen. Reglerne deltager aldrig i automatisk valg. En lokal revision kan kun tilsidesætte den automatiske registrering ved udtrykkelig aktivering. Når revisionen er fastlåst, beholdes netop den revision uanset senere import.
+Flere kort rapporterer `px30_evb`, så 1.1 kontrollerer også installerede pakker, bestemte systemfiler samt skærmens størrelse og pixeltæthed. Matchningen skriver ikke til hardware og kører ingen privilegerede kommandoer.
 
-I rækkefølge gør profilvalget følgende:
+Eksakte produktmatch har forrang frem for medfølgende reserveprofiler til platforme som `px30`, `rk3326`, `rk3566` og `rk3576`. Appen sammenligner først den højeste prioritet blandt de matchende grupper og derefter profilernes prioritet.
 
-1. Bruger en udtrykkeligt fastlåst revision, hvis den findes.
-2. Læser ellers uforanderlige buildoplysninger og finder de medfølgende profiler, hvor produktidentiteten eller et reservevalg for en referenceplatform matcher.
-3. Sorterer kandidater efter den højeste prioritet for en matchende gruppe og derefter efter profilprioritet.
-4. Vælger den medfølgende `generic.yaml`, hvis intet matcher, eller de bedste kandidater har helt samme prioritet.
-5. Vælger nødkontrakten uden funktioner, hvis den medfølgende Generic-profil mangler eller er ugyldig.
+Du skal aktivere eller tildele lokale profiler og fællesskabsprofiler. Panelet afviser sådanne profiler, hvis deres regler ikke matcher panelet. I 1.1 kan panelet acceptere en medfølgende profil til en anden model, så kontrollér modellen først. Et panel med en fastlåst profil beholder den nøjagtige revision, når du importerer en nyere.
 
-Ved usikkerhed vælges Generic og derefter nødkontrakten frem for at gætte på hardwaren.
+Navngivne strategier, der er indbygget i appen, kan bruge disse oplysninger til at fastsætte enkelte værdier, f.eks. modelnavn eller pixeltæthed.
 
-Navngivne strategier i kernen kan udlede et lille sæt afgrænsede værdier af samme oplysninger, f.eks. en produktvariant der ændrer det lokale modelnavn eller anbefalet skærmtæthed. Skemaet har ingen generel scriptingfunktion, vilkårlige udtryk eller en sektion til betingede ændringer. Profiler kan indeholde målt nærhedskalibrering, herunder observationer på afstand og tæt på samt et valideret vinkemønster. Appen kontrollerer stadig den aktuelle kilde under kørsel, før den bruges.
+<a id="live-checks"></a>
 
-<a id="the-rule-that-keeps-profiles-from-being-brittle"></a>
+## Kontrol under kørsel
 
-## Sådan tåler profiler variationer
+Når Android tilbyder en pålidelig kontrol, bekræfter driveren, at hardwaren findes og er tilgængelig.
 
-En profil erklærer **mulige funktioner og særlige hardwareforhold**. Driveren undersøger stadig den aktuelle enhed, hvis platformen tilbyder en pålidelig kontrol. Profilen siger, hvor og hvordan driveren skal lede. Kontrollen afgør, om grænsefladen faktisk findes og kan tilgås.
+- **Generic er forsigtig.** Profilen kan f.eks. bruge Androids standardsensorer og tilgængelige CPU-regulatorer. Den udelader relæer, evdev-knapper, producentspecifikke radioer, klimachips og opdateringsfiler.
+- **Generic kan bruge root.** Hvis panelet tilbyder den almindelige Android-kommando `su`, forsøger Generic at bruge den til f.eks. at tage skærmbilleder og styre CPU-hastigheden.
+- **En profil giver ikke root-adgang.** En root-driver er utilgængelig, hvis kontrollen af `su` eller hjælpeprocessen mislykkes under kørsel.
+- **Manglende funktioner rapporteres.** Brugerfladen og diagnostikken viser, hvad der fungerer, og hvornår der mangler adgang.
 
-Nogle forhold kan ikke opdages generelt og skal derfor stå i profilen: SoC-model og CPU-kernetype, en særskilt knude til knappernes bagbelysning, en evdev-knaptilknytning, firmwareafhængig sensoradfærd, skærmens fysiske PPI eller et kendt fungerende id for en opdateringsfil, der styres af kernen. Filens URL, version og signeringshash er indbygget i kernen og kommer ikke fra YAML. Ved deling af profilen skal der være belæg for disse oplysninger og deres kompatibilitet.
+Nogle oplysninger kan ikke registreres automatisk og skal derfor stå i profilen:
 
-Det betyder:
+- SoC-model og CPU-kernetype;
+- et særskilt knudepunkt til knappernes bagbelysning;
+- tilknytning af evdev-knapper;
+- firmwareafhængig sensoradfærd;
+- skærmens fysiske pixeltæthed i PPI;
+- id'et på en opdateringsfil, der vides at fungere. Filens URL, version og hash for underskriveren er indbygget i appen.
 
-- **Generic er konservativ.** Standard-Android-sensorer, tilgængelige CPU-regulatorer og andre sikre veje kan observeres. Relæer, evdev-knapper, producentradioer, klimachips, opdateringsfiler og privilegerede stier er udeladt, indtil en gennemgået profil erklærer dem.
-- **Erklæringer giver ingen adgang.** En root-driver er utilgængelig, når livekontrol af `su` eller hjælpeprocessen fejler.
-- **Funktionerne begrænses ved fejl.** Grænsefladen og diagnostikken skelner mellem en erklæret funktion, faktisk tilgængelighed og manglende rettigheder.
-- **En profil udvider aldrig hjælpeprotokollen.** Kommandoer til root eller hjælpeprocessen forbliver kompilerede, autentificerede, afgrænset af en tilladelsesliste og begrænset uafhængigt af YAML.
+En profil kan også indeholde kalibreringsdata fra målinger med nærhedssensoren. Appen kontrollerer sensoren under kørsel, før den bruger dataene.
 
 <a id="generic-passive-draft"></a>
 
 ## Passiv Generic-kladde
 
-Et ukendt panel kan eksportere en kladde udelukkende ud fra passive oplysninger. Ved oprettelse læses det uforanderlige fingeraftryk og et afgrænset sæt Android-observationer. Processen må ikke skrive til hardware, ændre indstillinger, køre `su`, kalde hjælpeprocessen eller aktivt afsøge ukendte grænseflader.
+På siden **Profil** i 1.0 på et panel, der bruger Generic, opretter **Generér enhedskladde** en profil, du kan arbejde videre med. Funktionen skriver ikke til hardwaren og undersøger den ikke aktivt. Den ændrer heller ikke indstillinger, kører `su` eller kalder hjælpeprocessen.
 
-Kladden indeholder bevidst ukendte værdier og TODO-punkter. En bidragyder får dermed et sikkert, reproducerbart udgangspunkt uden at behandle filnavne og salgsoplysninger som dokumentation for en funktion. Se [Begynd med Generic](/da/reference/profiles/#starting-from-generic).
+Ukendte værdier er markeret. Se [Begynd med Generic](/da/reference/profiles/#starting-from-generic).
+
+Editoren i Panel Assistant 1.1 har ingen tilsvarende knap. Tag udgangspunkt i [det minimale eksempel på en fællesskabsprofil](https://github.com/panel-assistant/android/blob/main/docs/profiles/examples/minimal-community.yaml).
 
 <a id="schema-and-compatibility"></a>
 
 ## Skema og kompatibilitet
 
-Profilskemaets beskrivelse og driverkataloget er typebestemte kontrakter, som den kørende app bruger ved validering. Den selvstændige <span lang="en">**Profile**</span>-side i 1.0 viser oplysningerne. I editoren i Panel Assistant 1.1 leverer det valgte panel skemaet og validerer YAML. Almindelige ukendte felter giver valideringsfejl. Krævede id'er for drivere og opskrifter skal findes i den kørende kerne. Kun skema 2 accepteres som dokumentformat. Panelet kan stadig identificere, eksportere og slette gemte revisioner med skema 1. De kan ikke aktiveres eller bruges til tilbagerulning.
+- Kun skema 2 accepteres som format. Gemte revisioner med skema 1 kan identificeres, eksporteres og slettes, men de kan ikke aktiveres eller bruges til tilbagerulning.
+- Ukendte felter giver valideringsfejl. Krævede id'er for drivere og opskrifter skal findes i den kørende app.
+- Appen validerer installerede profiler igen efter en opdatering. En inkompatibel lokal revision kan ikke erstatte en fungerende aktiv profil.
 
-Profilens indholdsversion er uafhængig af dokumentskemaet. Installerede profiler valideres igen efter en appopdatering, og en inkompatibel lokal revision kan ikke erstatte en fungerende aktiv profil.
-
-<a id="risks-highlighted-before-import"></a>
-
-## Risici, som vises før import
-
-Validering markerer adfærd med særligt store konsekvenser adskilt fra almindelige metadata. Forhåndsvisningen fremhæver stier, der kræver root, skrivning til relæer og GPIO, læsning og eksklusiv overtagelse via evdev, anbefalinger om at deaktivere pakker, metadata for ældre WebView-opdateringer og lokale profiler, der tilsidesætter et medfølgende match. Markeringerne peger på forhold, der skal gennemgås, og giver ingen tilladelse. Aktivering kræver stadig en nøjagtig, bekræftet revision, og hver driver håndhæver sin egen parametervalidering og sine livekontroller.
-
-:::note
-Læs om tillidsgrænserne for profilimport, root-hjælpeprocessen, `su` og HTTP-grænsefladen på lokalnettet i [Sikkerhed](/da/reference/security/).
-:::
+Læs om root, hjælpeprocessen og netværksadgang i [Sikkerhed](/da/reference/security/).

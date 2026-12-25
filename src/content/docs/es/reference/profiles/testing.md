@@ -1,106 +1,171 @@
 ---
 title: Pruebas y resolución de problemas de los perfiles
-description: Cómo probar un perfil de panel por etapas en hardware real, qué evidencias registrar y cómo recuperar el funcionamiento normal si un candidato falla.
+description: Cómo probar un perfil de panel en hardware real, qué registrar y cómo recuperar el panel si el perfil no funciona bien.
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-Que un archivo YAML sea válido no basta para dar por verificado un perfil de hardware. La validación comprueba que la estructura del documento permite a ha-paneld interpretarlo de forma segura. Las pruebas por etapas determinan si los datos y los controladores seleccionados corresponden al panel físico.
+Prueba el perfil por etapas en un panel que puedas ver y tocar. La validación solo comprueba que el archivo se pueda leer de forma segura, no que describa correctamente tu panel.
+
+<a id="before-activation"></a>
 
 ## Antes de la activación
 
-Asegúrate de que haya alguien presente que pueda ver y tocar el panel siempre que un candidato afecte al encendido o apagado de la pantalla, la captura de entradas, los LEDs, los relés, los lanzadores, los paquetes o el hardware que requiere privilegios. Durante las pruebas de un perfil, no reinicies un panel remoto, no desinstales software de él ni lo flashees. No reinicies un panel remoto bloqueado con PIN. El cifrado basado en archivos de Android puede impedir que ha-paneld se inicie antes del desbloqueo.
+Durante las pruebas de un perfil, no reinicies un panel remoto, no desinstales software de él ni lo flashees. Tras un reinicio, es posible que un panel bloqueado con PIN no inicie ha-paneld hasta que alguien lo desbloquee.
 
-Antes de preparar un cambio, comprueba que la revisión activa funciona bien y verifica la revisión de recuperación. En la versión publicada 1.0 de la app del panel, usa la página independiente **Perfil**. En Panel Assistant 1.1, con la app del panel 1.1, abre **Todos los paneles** → **Perfiles**, elige el panel en **Herramientas del panel** y abre **Recuperación**. Exporta o conserva el YAML exacto de la revisión activa y de la candidata. Antes de probar el comportamiento de la pantalla, comprueba que la interfaz de administración local del panel siga disponible y que haya un panel de control normal configurado.
+1. Abre los controles de perfil correspondientes a tu versión:
+   - **App del panel 1.0:** abre la página **Perfil** del panel.
+   - **Panel Assistant 1.1 con la app del panel 1.1:** abre **Todos los paneles** → **Perfiles**. Elige el panel en **Herramientas del panel** y abre **Recuperación**.
+2. Comprueba que el perfil actual funciona y a qué perfil puedes volver.
+3. Conserva copias exactas del YAML de la revisión activa y de la nueva.
+4. Comprueba que puedes abrir la [página local del panel](/es/home-assistant/connect-a-panel/#open-the-status-page) y que hay un panel de control normal configurado.
+
+<a id="staged-test-sequence"></a>
 
 ## Secuencia de pruebas por etapas
 
+<a id="stage-1-identity-and-matching-only"></a>
+
 ### Etapa 1. Solo identidad y coincidencia
 
-Empieza con los metadatos, los requisitos y las reglas de coincidencia exacta, sin declarar hardware opcional. En la página **Perfil** de la versión 1.0, importa y valida sin activar. En el editor de Panel Assistant 1.1, elige el panel en **Comprobar en** y selecciona **Comprobar** para validar y comparar allí el YAML sin guardar. Comprueba que la huella prevista coincida y que las variantes parecidas no coincidan, especialmente entre paneles que comparten un modelo de referencia Rockchip. Si un perfil también tiene una alternativa amplia, asigna a ese grupo una prioridad de rama menor y prueba un conflicto entre perfiles en el que deba prevalecer la regla exacta de otro producto.
+1. Empieza con los metadatos, los requisitos y las [reglas de coincidencia exacta](/es/reference/profiles/format/#match-rules). Omite el hardware opcional.
+2. Comprueba el YAML sin activarlo.
+   - **1.0:** impórtalo y valídalo.
+   - **1.1:** elige el panel en **Comprobar en** y selecciona **Comprobar**.
+3. Confirma que tu panel coincide y que los paneles similares no coinciden, especialmente los que comparten un modelo de referencia Rockchip. Asigna una prioridad de rama menor a cualquier grupo de reglas alternativas amplias y comprueba que la regla exacta de otro producto prevalezca sobre ese grupo.
+4. Guarda el perfil y empieza a usarlo.
+   - **1.0:** guarda una revisión local inactiva y después actívala.
+   - **1.1:** guarda un perfil independiente y después asígnalo al panel de prueba. Si guardas cambios en un perfil compartido, pueden actualizarse todos los paneles que lo siguen.
+5. Confirma que se ejecuta la revisión prevista y que las funciones básicas siguen funcionando.
+6. Comprueba que puedes volver al perfil anterior.
+   - **1.0:** usa **Revertir**.
+   - **1.1:** busca el panel en **Tus paneles** y elige su perfil anterior o **Automático**.
 
-Activa primero esta revisión mínima. En la versión 1.0, guarda una revisión local inactiva antes de activarla. En el flujo administrado de Panel Assistant 1.1, guarda un perfil independiente antes de asignarlo al panel de prueba. Si guardas cambios en un perfil compartido, los paneles que lo siguen pueden actualizarse. Comprueba que el servicio vuelva a estar disponible, que se ejecute la revisión prevista, que sigan funcionando las capacidades seguras de Generic y que la reversión restablezca la revisión anterior. Comprueba qué asignación central o valor predeterminado se aplica antes de confiar en que un panel administrado mantenga la revisión recuperada.
+En la versión 1.1, **Volver al último perfil que funcionaba** no está disponible mientras el panel o el tipo de panel tenga un perfil asignado. En ese caso, sigue el paso 6.
+
+<a id="stage-2-standard-android-capabilities"></a>
 
 ### Etapa 2. Capacidades estándar de Android
 
-Añade los datos descriptivos de la pantalla y los sensores, y los mecanismos habituales de Android. Comprueba el brillo, el audio, la navegación, la visualización del dashboard, los sensores de luz y proximidad que expone Android y el informe de capacidades. Si Android no expone algún sensor opcional, el perfil debe seguir funcionando sin ese sensor.
+Añade los datos de la pantalla y los sensores, y las funciones habituales de Android. Comprueba el brillo, el audio, la navegación, el panel de control, los sensores de luz y proximidad y el informe de capacidades.
+
+<a id="stage-3-passive-candidates-and-read-only-evidence"></a>
 
 ### Etapa 3. Candidatos pasivos y evidencias de solo lectura
 
-Añade las rutas candidatas o variantes de firmware que cuenten con el respaldo de los diagnósticos pasivos. Comprueba en el diagnóstico qué se declaró y qué resultado se obtuvo en el panel en funcionamiento. Que el controlador esté compilado o que el nombre de un nodo figure en el firmware no basta. El panel de destino debe exponer la interfaz real en tiempo de ejecución y permitir su uso.
+Añade las rutas candidatas o variantes de firmware que respalden los diagnósticos pasivos. Compara los resultados declarados con los obtenidos en el panel. Que un nombre aparezca en el firmware no basta como prueba. El panel debe exponer ese recurso y permitir su uso.
+
+<a id="stage-4-one-user-visible-hardware-control-at-a-time"></a>
 
 ### Etapa 4. Un control de hardware visible para el usuario cada vez
 
-Prueba un solo mecanismo de LED, botón, relé o pantalla por revisión. Asegúrate de que se pueda observar el resultado físico y de disponer de una vía de recuperación independiente del nuevo control. Para un candidato que apaga la pantalla, verifica una forma de reactivarla localmente, por ejemplo, al tocarla o pulsar un botón físico, antes de confiar en Home Assistant o en la proximidad. ha-paneld nunca debe dejar el panel con la pantalla en negro y sin responder.
+Prueba un solo LED, botón, relé o control de pantalla por revisión. Mantén una vía de recuperación que no dependa del nuevo control.
 
-En los dispositivos de entrada, comprueba el nodo de eventos, el tipo, el código, qué ocurre al pulsar y soltar, y si la captura exclusiva impide alguna acción esencial de Android. No captures en exclusiva una entrada de encendido o navegación solo porque su número de evento parezca plausible.
+- **Apagado de la pantalla:** comprueba primero que puedes reactivar el panel al tocar la pantalla o pulsar un botón físico. No basta con poder reactivarlo desde Home Assistant o por proximidad.
+- **Botones y otras entradas:** confirma el nodo de eventos, el tipo, el código y qué ocurre al pulsar y soltar. Comprueba si la captura exclusiva de la entrada bloquea alguna acción esencial de Android. Nunca captures en exclusiva una entrada de encendido o navegación basándote solo en su número de evento.
+- **Relés y hardware conectado a la red eléctrica:** permanece junto al panel y usa una carga de prueba eléctricamente segura. Comprueba tanto el apagado como el encendido. Nunca des por hecho que hay un relé solo por la presencia de nodos de sysfs.
 
-Para los relés y el hardware conectado a la red eléctrica, usa una carga de prueba eléctricamente segura y supervisada, y comprueba tanto el apagado como el encendido. Nunca deduzcas que hay un relé físico solo por la presencia de nodos fantasma de sysfs.
+<a id="stage-5-authority-dependent-behaviour"></a>
 
 ### Etapa 5. Comportamiento según los permisos disponibles
 
-Espera a comprobar que la vía estándar funciona correctamente antes de probar una vía privilegiada declarada. Comprueba los permisos de acceso efectivos en el panel en funcionamiento por separado de lo que declara el perfil.
+Prueba una vía de acceso root o mediante un auxiliar solo cuando todo lo anterior funcione. Comprueba que la vía esté disponible. Después, prueba qué ocurre si falta el auxiliar, se deniega `su`, no se puede acceder a un nodo o la lectura de comprobación devuelve una respuesta mal formada. En todos los casos, el fallo debe ser seguro.
 
-Un controlador que use acceso root o un auxiliar debe limitarse a la operación compilada y a los parámetros validados. Entre los fallos habituales que debes probar están la ausencia del auxiliar, la denegación de `su`, un nodo inaccesible y una respuesta de lectura mal formada.
+<a id="stage-6-restart-upgrade-and-recovery"></a>
 
 ### Etapa 6. Reinicio, actualización y recuperación
 
-Reinicia ha-paneld mediante el proceso de activación del perfil. Después, prueba un reinicio normal del dispositivo solo si hay alguien presente y es seguro hacerlo. Comprueba que vuelve a cargarse la revisión seleccionada, que se informa si se pierden permisos de acceso en vez de dar por hecho que se mantienen y que la interfaz de gestión sigue funcionando si falla un sondeo del controlador.
+1. Para reiniciar ha-paneld, cambia al perfil anterior y vuelve al actual. Reinicia el panel solo si estás junto a él y es seguro hacerlo.
+2. Confirma que vuelve a cargarse la revisión seleccionada, que se informa de la pérdida de permisos y que la página local del panel sigue disponible si falla un sondeo del controlador.
+3. Confirma que los cambios en las capacidades añaden entidades nuevas a Home Assistant y eliminan las antiguas.
 
-Abre la vista previa de un candidato deliberadamente no válido o incompatible y confirma que no se pueda activar por el flujo normal. En la versión 1.0, la validación nativa de la vista previa debe completarse correctamente antes de usar **Guardar revisión**. En el editor de Panel Assistant 1.1, usa **Comprobar** sobre el panel de destino antes de guardar o asignar. En un entorno de pruebas de desarrollo, comprueba también el caso en que una revisión ya instalada se vuelve incompatible tras actualizar el núcleo y confirma que se revierte automáticamente a la última revisión que funcionaba. Verifica que los cambios de capacidades retiren las entidades obsoletas del descubrimiento de Home Assistant, además de añadir las nuevas.
+<a id="what-to-record"></a>
 
 ## Qué registrar
 
-Estos datos ayudan a documentar cada capacidad probada.
+Los diagnósticos de `http://<panel-ip>:8888/diag` muestran la identidad, las versiones y las capacidades del panel.
 
 - fabricante y modelo del panel, y cadena exacta de versión del producto de Android;
 - ID del perfil, versión, revisión y hash de contenido;
 - versión de ha-paneld;
 - versión de Android y ABI;
-- vía de acceso que realmente esté disponible, ya sea Android estándar, un auxiliar, el `su` del fabricante o la alternativa declarada explícitamente;
-- datos del diagnóstico pasivo que respalden la elección del controlador;
-- resultado físico observado y resultado de la recuperación;
+- vía de acceso realmente disponible: Android estándar, un auxiliar, el `su` del fabricante o la alternativa declarada;
+- datos de diagnóstico que respalden la elección del controlador;
+- resultado físico y resultado de la recuperación;
 - versiones de firmware probadas y versiones importantes que no se hayan probado;
 - cualquier capacidad ausente, denegada o con funcionamiento degradado.
 
-No publiques direcciones ni ID de los paneles, datos de Wi-Fi, credenciales de MQTT, URLs ni tokens de Home Assistant, contenido de dashboards ni datos privados de paquetes o aplicaciones.
+No publiques direcciones ni ID de los paneles, datos de Wi-Fi ni credenciales de MQTT. Omite las URL y los tokens de Home Assistant, el contenido de los paneles de control y los datos privados de las aplicaciones.
+
+<a id="troubleshooting"></a>
 
 ## Resolución de problemas
 
-### No se puede importar el YAML
-
-Consulta la ruta del campo y la línea y columna que indica el error. Las causas habituales incluyen claves duplicadas, problemas de sangría, un campo desconocido, un valor escalar de tipo incorrecto, un valor enumerado no admitido, un ID de controlador no admitido o un documento creado para un esquema más reciente. No intentes eludir un error de campo desconocido trasladando el campo a otra sección. Valida el documento con el esquema y el catálogo de controladores del panel de destino.
-
-### La validación indica que el perfil necesita un núcleo más reciente o que falta un controlador
-
-La compilación actual de ha-paneld no puede interpretar de forma segura el comportamiento solicitado. Actualiza ha-paneld a una versión compatible o revisa el perfil para que solo use los mecanismos que necesita. Instalar un auxiliar o conceder acceso root no añade un controlador que la aplicación no tenga compilado.
-
-### El perfil no coincide
-
-Compara la huella del borrador con la regla y comprueba que concuerde exactamente, incluida la puntuación que usa el fabricante y el formato de la versión del producto. Es preferible corregir una regla específica a añadir un alias amplio de SoC. Si hay un empate entre perfiles incluidos en la aplicación, se recurre a Generic de forma segura. Corrige los datos que respaldan la coincidencia y ordena las ramas de forma deliberada para que las reglas exactas se evalúen antes que las alternativas, en lugar de subir las prioridades a ciegas. Para usar una revisión local o de la comunidad, hay que seleccionarla explícitamente sea cual sea su prioridad de coincidencia.
-
-### El perfil se valida, pero una capacidad no está disponible
-
-La validación comprueba la declaración y sus parámetros. Para saber si la capacidad funciona en el hardware físico, consulta el resultado del sondeo en tiempo de ejecución y comprueba los permisos de acceso efectivos. Puede que este firmware no exponga el nodo, que SELinux deniegue el acceso a la aplicación, que una vía privilegiada declarada no esté disponible o que el modelo comercial carezca de un componente presente en una SKU relacionada.
-
-### La activación queda pendiente y la página se desconecta
-
-Es normal que haya una desconexión temporal mientras se reinicia el servicio. La página **Perfil** de la versión publicada 1.0 consulta periódicamente el estado del servicio y el catálogo. Vuelve a conectarte al mismo panel y confirma si el candidato está activo, sigue pendiente un momento o se revirtió automáticamente. En el editor de Panel Assistant 1.1, comprueba qué revisión indica el panel que está ejecutando cuando vuelva a conectarse. Una asignación guardada por sí sola no confirma la activación.
-
-### El candidato se revirtió automáticamente
-
-Mantén activa la última revisión que se sabe que funcionaba correctamente. En un panel administrado de forma centralizada, verifica si una asignación o un valor predeterminado compartido puede prevalecer sobre la recuperación o impedir alguna de sus acciones. Exporta o conserva el candidato que falló y revisa sus diagnósticos de activación antes de modificarlo para crear una revisión nueva. No vuelvas a activar repetidamente los mismos bytes. Reduce el cambio a una capacidad, comprueba los requisitos y permisos, y vuelve a probar.
-
-### La vista previa de guardado o la activación está desactualizada
-
-En la página **Perfil** de la versión 1.0, si la vista previa está desactualizada, vuelve a validar el YAML sin modificarlo y vuelve a intentar **Guardar revisión**. El guardado nativo usa un token de corta duración y de un solo uso vinculado a los bytes exactos del YAML. Si la activación indica una revisión de catálogo obsoleta, actualiza el catálogo, vuelve a comparar e intenta activar la revisión exacta que inspeccionaste. En el editor de Panel Assistant 1.1, si otra persona actualizó la revisión compartida, vuelve a cargarla y comparar, o usa **Editar una copia** para conservar tu borrador por separado.
-
-### El catálogo local de perfiles está lleno
-
-Exporta las revisiones que aún necesites y después elimina las revisiones locales obsoletas e inactivas. El catálogo limita el número total de revisiones, el número de revisiones por ID de perfil y la suma de los bytes de YAML. No puedes eliminar la revisión activa, la pendiente ni la última revisión que se sabe que funcionaba correctamente. Antes de retirar un destino de reversión protegido, activa una revisión de reemplazo y comprueba que funciona.
-
-### Home Assistant sigue mostrando una entidad retirada
-
-Deja que la aplicación del panel vuelva a conectarse tras el reinicio para que la limpieza de entidades llegue a Home Assistant. Si el panel está desconectado, esa limpieza todavía no puede llegar a Home Assistant. Comprueba que el panel esté conectado antes de eliminar entidades manualmente.
+<a id="the-panel-is-dark-or-unresponsive"></a>
 
 ### El panel se queda a oscuras o no responde
 
-Usa de inmediato la vía de recuperación local establecida en vez de seguir probando perfiles. Restaura el brillo o la retroiluminación y la última revisión del perfil que se sabe que funcionaba correctamente. Un perfil candidato es inaceptable si puede dejar el panel a oscuras sin posibilidad de reactivarlo, aunque la reactivación remota desde Home Assistant funcione normalmente.
+Detén las pruebas. Desde otro dispositivo, vuelve al último perfil que funcionaba correctamente siguiendo el paso 6 de la [etapa 1](#stage-1-identity-and-matching-only). Si no puedes hacerlo o la pantalla sigue a oscuras, sigue las instrucciones de [Recuperar un panel bloqueado](/es/hardware/guides/rescue-a-stuck-panel/) para restablecer el brillo o la retroiluminación.
+
+No conserves un perfil que pueda dejar la pantalla a oscuras sin posibilidad de reactivarla desde el propio panel.
+
+<a id="the-yaml-will-not-import"></a>
+
+### No se puede importar el YAML
+
+Consulta la ruta del campo y la línea y columna que indica el error. Busca claves duplicadas, errores de sangría, campos desconocidos, tipos de valores incorrectos, controladores u opciones no admitidos o un esquema más reciente. Comprueba los campos en la [referencia del formato](/es/reference/profiles/format/).
+
+<a id="validation-says-the-profile-needs-a-newer-core-or-missing-driver"></a>
+
+### La validación indica que el perfil necesita un núcleo más reciente o que falta un controlador
+
+Actualiza ha-paneld a una versión compatible o elimina lo que el perfil no necesite. Instalar un auxiliar o conceder acceso root no puede añadir un controlador que falta.
+
+<a id="the-profile-does-not-match"></a>
+
+### El perfil no coincide
+
+Compara la [huella del borrador](/es/reference/profiles/#starting-from-generic) con la regla y comprueba que coincidan exactamente, incluidos los signos de puntuación que usa el fabricante y el formato de la versión del producto. Corrige la regla específica en vez de añadir un alias amplio del chip. Si dos perfiles incluidos en la aplicación empatan, el panel usa Generic. Corrige el orden para que las reglas exactas se evalúen antes que las alternativas.
+
+El panel nunca elige un perfil local o de la comunidad por su prioridad de coincidencia. En un panel independiente, actívalo tú mismo. Un panel administrado sigue el perfil que tiene asignado o el perfil predeterminado compartido que le corresponda.
+
+<a id="the-profile-validates-but-a-capability-is-unavailable"></a>
+
+### El perfil se valida, pero una capacidad no está disponible
+
+Consulta la tarjeta **Capacidades** de la [página de estado](/es/home-assistant/connect-a-panel/#open-the-status-page). Puede que el firmware carezca del nodo, que el sistema de seguridad de Android (SELinux) deniegue el acceso a la aplicación o que una vía de acceso privilegiado no esté disponible. Es posible que tu modelo no tenga ese hardware.
+
+<a id="activation-returns-pending-and-the-page-disconnects"></a>
+
+### La activación queda pendiente y la página se desconecta
+
+Es normal que haya una breve desconexión mientras se reinicia la aplicación. Vuelve a conectarte y comprueba si el perfil nuevo está activo, sigue pendiente o se ha revertido automáticamente. En la versión 1.1, comprueba qué versión indica el panel que está ejecutando. Una asignación guardada por sí sola no confirma la activación.
+
+<a id="the-candidate-auto-rolled-back"></a>
+
+### El perfil candidato se revirtió automáticamente
+
+1. Mantén activa la última revisión que se sabe que funcionaba correctamente. En la versión 1.1, comprueba si una asignación o un perfil predeterminado compartido puede prevalecer sobre la recuperación o impedirla.
+2. Exporta o conserva el perfil que falló y consulta sus diagnósticos de activación. No actives una y otra vez el mismo archivo.
+3. Limita el cambio a una sola capacidad, confirma sus requisitos y permisos y pruébala en una revisión nueva.
+
+<a id="a-save-preview-or-activation-is-stale"></a>
+
+### La vista previa de guardado o la activación está desactualizada
+
+- **1.0, al guardar:** vuelve a validar el YAML sin modificarlo y vuelve a intentar **Guardar revisión**.
+- **1.0, al activar:** actualiza el catálogo, vuelve a comparar y activa la revisión exacta que inspeccionaste.
+- **1.1:** si otra persona modificó el perfil compartido, vuelve a cargarlo y repite la comparación. Si quieres conservar tu propio borrador, usa **Editar una copia**.
+
+<a id="the-local-profile-catalogue-is-full"></a>
+
+### El catálogo local de perfiles está lleno
+
+En la versión 1.0, exporta las revisiones que aún necesites y después elimina las revisiones locales antiguas e inactivas en la página **Perfil**. No puedes eliminar la revisión activa, la pendiente ni la última revisión que se sabe que funcionaba correctamente.
+
+La app del panel 1.1 elimina las revisiones importadas más antiguas de un perfil cuando ya se ejecuta una revisión más reciente de Panel Assistant. Conserva las que necesite para la recuperación. **Eliminar esta versión…** solo elimina la copia de Home Assistant.
+
+<a id="home-assistant-still-shows-a-removed-entity"></a>
+
+### Home Assistant sigue mostrando una entidad retirada
+
+Espera a que el panel vuelva a conectarse antes de eliminar entidades manualmente.

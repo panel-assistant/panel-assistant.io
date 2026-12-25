@@ -1,59 +1,66 @@
 ---
 title: Lenovo Smart Clock 2 (CD-24502F)
-description: Notas de hardware e configuração do perfil comunitário, disponível apenas por importação, para o Lenovo Smart Clock 2 (CD-24502F, Helios) com Android 10 Go de origem.
-sourceCommit: 66c7a14ae012829528501ef8de96124fd96344d9
+description: Como experimentar o perfil comunitário do Lenovo Smart Clock 2 (CD-24502F, Helios) com Android 10 Go de origem.
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-:::caution
-Este perfil comunitário, disponível apenas por importação, resulta da análise estática do firmware de origem do Lenovo Smart Clock 2 (`CD-24502F`, `Helios`, `1.2.2`). O perfil não vem incluído na aplicação, não é selecionado automaticamente e o projeto não o validou em hardware. O Panel Assistant não fornece ferramentas de desbloqueio do bootloader, BROM/EDL ou gravação de firmware.
-:::
+Use este perfil comunitário num Lenovo Smart Clock 2 (`LenovoCD-24502F`, placa `Helios`) que já tenha preparado por sua conta. O perfil baseia-se no firmware de origem `1.2.2`. O projeto não o testou num relógio real.
 
-O Lenovo Smart Clock 2 (`LenovoCD-24502F`, placa `Helios`) é um relógio inteligente de mesa de 4,0 polegadas que executa Android 10 Go de origem (`QP1A.190711.020`, `ro.config.low_ram=true`) com 1 GB de RAM e um espaço de utilizador exclusivamente `armeabi-v7a` de 32 bits. A caixa de origem não tem uma porta USB externa. Os dados USB passam pelos contactos de mola da base magnética na traseira, e o firmware de origem `user/release-keys` não disponibiliza `su`. O perfil destina-se exclusivamente a uma configuração sem root como iniciador e quiosque, preparada pelo proprietário.
-
-|                             |                                                                                                                                                                    |
-| --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Identificação do perfil     | Modelo `lenovocd-24502f`                                                                                                                                           |
-| SoC                         | MediaTek MT8167S (`mt8167s-som`)                                                                                                                                   |
-| Android                     | Android 10 Go (API 29, `QP1A.190711.020`, `user/release-keys`, `ro.config.low_ram=true`)                                                                           |
-| ABI do espaço de utilizador | Apenas `armeabi-v7a` de 32 bits (`ro.product.cpu.abilist64` vazio)                                                                                                 |
-| Ecrã                        | 480×800 WVGA, 4,0 polegadas, `ro.sf.lcd_density=240`                                                                                                               |
-| RAM                         | 1 GB (`low_ram`)                                                                                                                                                   |
-| Root                        | Nenhum (`su_form: none`, `app_can_su: false`)                                                                                                                      |
-| Sensores                    | Luz ambiente e proximidade no Android, com dois componentes possíveis (`stk3x1x` / `ltr559`), e acelerómetro para toque e adiamento do alarme (`mc3416` / `da213`) |
-| Controlos físicos           | Aumentar volume, reduzir volume e interruptor deslizante traseiro de silenciar o microfone, ativo a nível baixo (`KEY_MICMUTE`, código 248)                        |
-| Câmara / relés / rádios     | Sem câmara frontal (`camera: false`), sem relés integrados e sem rádio Zigbee ou Thread                                                                            |
-| Desligar o ecrã             | `brightness-zero` como predefinição conservadora. O Android 10 Go de origem também permite a suspensão normal do Android                                           |
-
-<a id="memory-webview-and-tls-trust"></a>
-
-## Memória, WebView e confiança TLS
-
-Com 1 GB de RAM e as restrições do Android 10 Go para pouca memória, painéis de controlo exigentes do Home Assistant ou o uso simultâneo do WebView e da transmissão de câmaras podem levar o sistema a terminar processos por falta de memória. Use painéis de controlo leves, como um relógio de cabeceira ou cartões compactos adaptados ao ecrã 480×800.
-
-Todos os APK, pacotes do renderizador integrado e auxiliares nativos têm de fornecer binários `armeabi-v7a`. Os binários `arm64-v8a` de 64 bits não funcionam. O AOSP `com.android.webview` de origem na API 29 está desatualizado e o repositório de certificados de raiz do sistema inclui `ISRG Root X1` (`6187b673.0`), mas não inclui `ISRG Root X2` (`8794b4e3.0`). Atualize `com.android.webview` em `armeabi-v7a`, evitando compilações antigas do Bromite com regressões em proxies inversos, ou use o renderizador integrado `armeabi-v7a`.
-
-<a id="vendor-packages"></a>
-
-## Pacotes do fabricante
-
-Quando o proprietário escolhe o Panel Assistant como iniciador, é possível desativar ou limitar os seguintes pacotes de origem em segurança:
-
-- `com.google.assistant.launcher`
-- `com.google.android.apps.mediashell` (recetor Cast)
-- `com.google.assistant.core`
-- `com.google.android.updater`
-- `com.google.android.marvin.talkback`
-- `lenovoAdminAgent` e `AsseccoryOTA` (atualização OTA da base)
-
-Mantenha `com.google.oem` ativo, a menos que tenha confirmado que a unidade não o utiliza.
+O Panel Assistant não fornece ferramentas para desbloquear o relógio ou gravar o firmware. Os dados USB passam pelos contactos da base magnética. Não há porta USB. O relógio não tem acesso root, câmara frontal, relés nem rádio Zigbee ou Thread.
 
 <a id="first-activation"></a>
 
 ## Primeira ativação
 
-Siga o [procedimento do catálogo comunitário](/pt-pt/reference/profiles/community/) para importar `docs/profiles/unofficial/community-lenovo-smart-clock-2.yaml`, previsto para o Panel Assistant 1.1, e para validar e ativar o perfil enquanto alguém pode ver e tocar no relógio. Depois de reiniciar:
+1. Com o relógio ao alcance da mão, siga o [procedimento do catálogo comunitário](/pt-pt/reference/profiles/community/#trying-a-community-profile-safely) para importar, verificar e ativar `docs/profiles/unofficial/community-lenovo-smart-clock-2.yaml`. O perfil requer o Panel Assistant 1.1. O [catálogo](/pt-pt/reference/profiles/community/#catalogue) inclui uma ligação para a pasta do ficheiro.
+2. Depois de reiniciar, confirme que a página Perfis mostra `Unofficial Lenovo Smart Clock 2 (CD-24502F)` como ativo e não o perfil Genérico.
+3. Teste a redução do brilho, a desativação e a reativação do ecrã tanto na interface do painel como no Home Assistant.
+4. Verifique se as leituras de luz e proximidade variam. Depois, teste os botões de volume e o interruptor deslizante na traseira que silencia o microfone.
+5. Antes de deixar o relógio sem supervisão, experimente voltar ao perfil anterior. Na página Perfis, em **Os seus painéis**, escolha **Automático**, confirme que o perfil muda e volte a escolher este perfil.
 
-1. Confirme que a página **Perfis** mostra `Unofficial Lenovo Smart Clock 2 (CD-24502F)` como ativo e que a aplicação não voltou ao perfil Generic.
-2. Verifique a redução do brilho, o desligar do ecrã e a reativação na interface do painel e no Home Assistant.
-3. Verifique se as leituras de luz ambiente e proximidade respondem a alterações reais. Teste ainda os botões de volume e o interruptor de silenciar o microfone na traseira.
-4. Teste **Reverter** antes de depender do perfil sem alguém presente.
+A opção **Repor o último perfil que funcionou**, em **Recuperação**, não está disponível enquanto estiver selecionado um perfil para o relógio. Escolha **Automático** em alternativa.
+
+<a id="webview-and-memory"></a>
+
+## WebView e memória
+
+Atualize o WebView do sistema, `com.android.webview`, com uma compilação `armeabi-v7a` de 32 bits. A versão de origem está desatualizada. Evite compilações antigas do Bromite, pois apresentam regressões no funcionamento com proxies inversos.
+
+O renderizador integrado usa o mesmo WebView, pelo que também precisa desta atualização. O projeto não confirmou nenhuma compilação nem método de instalação neste relógio.
+
+Use painéis de controlo leves, como um relógio de cabeceira ou cartões em mosaico compactos adaptados ao ecrã de 480×800. Com 1 GB de RAM, usar um painel de controlo exigente ou ter um painel aberto em simultâneo com uma transmissão de vídeo de uma câmara pode levar o Android a fechar aplicações.
+
+<a id="vendor-packages"></a>
+
+## Pacotes do fabricante
+
+Com o Panel Assistant como iniciador, pode desativar em segurança os seguintes pacotes de origem:
+
+- `com.google.assistant.launcher`
+- `com.google.android.apps.mediashell` (recetor Cast)
+- `com.google.assistant.core`
+- `com.google.assistant.display.android.updater`
+- `com.google.android.marvin.talkback`
+- `com.lenovo.mdm.admin.agent` (`lenovoAdminAgent`) e `com.tonly.helios.ota` (`AsseccoryOTA`, atualização OTA da base)
+
+Mantenha `com.google.oem` ativo, a menos que tenha confirmado que o relógio não o utiliza.
+
+<a id="hardware-and-software"></a>
+
+## Hardware e software
+
+|                             |                                                                                                                                                            |
+| --------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Identificação do perfil     | Modelo `lenovocd-24502f`                                                                                                                                   |
+| SoC                         | MediaTek MT8167S (`mt8167s-som`)                                                                                                                           |
+| Android                     | Android 10 Go (API 29, `QP1A.190711.020`, `user/release-keys`, `ro.config.low_ram=true`)                                                                   |
+| ABI do espaço de utilizador | Apenas `armeabi-v7a` de 32 bits (`ro.product.cpu.abilist64` está vazio). As aplicações `arm64-v8a` não funcionam                                           |
+| Ecrã                        | 480×800 WVGA, 4,0 polegadas, `ro.sf.lcd_density=240`                                                                                                       |
+| RAM                         | 1 GB (`low_ram`)                                                                                                                                           |
+| Root                        | Nenhum (`su_form: none`, `app_can_su: false`)                                                                                                              |
+| Sensores                    | Sensores Android de luz ambiente e proximidade de duas fontes (`stk3x1x` / `ltr559`), e acelerómetro para toque e adiamento do alarme (`mc3416` / `da213`) |
+| Controlos físicos           | Aumentar volume, reduzir volume e interruptor deslizante traseiro para silenciar o microfone, ativo a nível baixo (`KEY_MICMUTE`, código de tecla 248)     |
+| Câmara / relés / rádios     | Sem câmara frontal (`camera: false`), sem relés integrados e sem rádio Zigbee ou Thread                                                                    |
+| Desligar o ecrã             | `brightness-zero` por predefinição (o Android 10 Go de origem também permite a suspensão normal)                                                           |
+
+O repositório de certificados do sistema inclui `ISRG Root X1` (`6187b673.0`), mas não inclui `ISRG Root X2` (`8794b4e3.0`).

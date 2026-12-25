@@ -1,61 +1,77 @@
 ---
 title: Lenovo Smart Display 7、8 和 10
-description: 由机主自行准备系统的 Lenovo Smart Display 7（ivy）、8（amber）和 10（blueberry）所用独立社区配置文件的证据说明。
-sourceCommit: 7ecc99a0a7fea1356f88108b00aede55206eacf4
+description: 适用于机主已自行准备好系统的 Lenovo Smart Display 7（ivy）、8（amber）和 10（blueberry）的社区配置文件。
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-:::caution
-这些仅供导入的社区配置文件来自对机主自行准备的 Android Things 8.1（`OIMK` / `OIMC`）`userdebug` 固件的静态分析。它们严格限于独立的社区配置范围。项目未内置这些配置文件，不会自动选择它们，也未在实机上验证。Panel Assistant 不提供引导加载程序解锁、EDL 或刷机工具。系统准备、恢复和 ROM 维护均不在项目范围内。
-:::
+这些配置文件仅适用于机主已安装 `userdebug` 版 Android Things 8.1 的显示屏。锁定的零售版系统不受支持，两个配置文件都无法与之匹配。Panel Assistant 不会为这些显示屏解锁或刷机。
 
-Lenovo 已停止为这些 Android Things 智能显示屏提供云服务。设备分为两个硬件系列：采用 Qualcomm Snapdragon 624 的 8 英寸和 10 英寸机型（`amber` 和 `blueberry`），以及采用 MediaTek MT8167S 的 7 英寸机型（`ivy`）。两个系列均使用仅支持 32 位 `armeabi-v7a` 的 Android 8.1（API 27）用户空间，外围设备都遵循 Android Things 的行为。
+这些配置文件来自固件分析，尚未在实机上测试。面板应用绝不会自动选择它们。
 
-|               | Smart Display 8（`amber`）和 10（`blueberry`）                                                                                                                                            | Smart Display 7（`ivy`）                                                                                                                                                               |
-| ------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 配置文件      | `community-lenovo-smart-display-8-10.yaml`（面向 Panel Assistant 1.1，位于 [`docs/profiles/unofficial/`](https://github.com/panel-assistant/android/tree/main/docs/profiles/unofficial)） | `community-lenovo-smart-display-7.yaml`（面向 Panel Assistant 1.1，位于 [`docs/profiles/unofficial/`](https://github.com/panel-assistant/android/tree/main/docs/profiles/unofficial)） |
-| 型号          | `SD-8501F`（8 英寸）、`SD-X701B` / `SD-X701F`（10 英寸）、`SD-X501F`（日本版 M10，无扬声器功放）                                                                                          | `CD-17302F`（7 英寸）                                                                                                                                                                  |
-| 配置文件指纹  | `model: iot_msm8x53_som` + `device: msm8x53_som` + `oem_product_brand: lenovo`                                                                                                            | `model: iot_mt8167s_xl` + `device: mt8167s_xl`，或 `oem_product_name: cd-17302f`，或 `model: cd-17302f`                                                                                |
-| SoC           | Qualcomm Snapdragon 624（`APQ8053` / `MSM8953`），8× Cortex-A53                                                                                                                           | MediaTek `MT8167S`（`mt8516` 主板）                                                                                                                                                    |
-| Android / ABI | Android Things 8.1（`OIMK`，API 27，`userdebug`），仅 `armeabi-v7a`                                                                                                                       | Android Things 8.1（`OIMC`，API 27，`userdebug`）或社区版 `ivy-aosp81`，仅 `armeabi-v7a`                                                                                               |
-| 显示屏        | 800×1280（8.0 英寸，`amber`）或 1200×1920（10.1 英寸，`blueberry`）                                                                                                                       | 600×1024（7.0 英寸，`ivy`）                                                                                                                                                            |
-| 环境光        | `com.google.android.things.sparrow.oem` 提供 Android `TYPE_LIGHT`                                                                                                                         | `com.google.android.things.sparrow.oem`（`OIMC`）或 `ivy-aosp81` 驱动提供 VCNL4200 的 `TYPE_LIGHT`                                                                                     |
-| 息屏          | `brightness-zero`（背光亮度 0，加支持轻触唤醒的黑色遮罩）                                                                                                                                 | `OIMC` 使用 `brightness-zero`，`ivy-aosp81` 提供标准 Android 休眠                                                                                                                      |
-| WebView / TLS | 仅 `com.android.webview`（`armeabi-v7a`，最高 Chromium 138）或内置渲染器；有 `ISRG Root X1`，无 `ISRG Root X2`                                                                            | 仅 `com.android.webview`（`armeabi-v7a`，最高 Chromium 138）或内置渲染器；有 `ISRG Root X1`，无 `ISRG Root X2`                                                                         |
+<a id="import-the-profile"></a>
 
-<a id="scope-and-owner-provisioned-boundary"></a>
+## 导入配置文件
 
-## 适用范围与机主自行准备系统的要求
+两个配置文件都需要 Panel Assistant 1.1。
 
-Panel Assistant 不会解锁引导加载程序、运行 EDL 加载器或刷写系统分区。这些配置文件仅适用于机主已在自己的设备上准备好 `userdebug` Android Things 8.1（`OIMK` / `OIMC`）或完整社区 AOSP（`ivy-aosp81`）系统的情况。零售设备的锁定固件不受支持。
+1. 将面板的设备信息与下表中**必须全部匹配**一行的各项逐一核对，忽略大小写。第 3 步中的**检查**按钮不会核对这些信息。
 
-<a id="screen-off-and-wake-behaviour"></a>
+   [社区页面](/zh-hans/reference/profiles/community/#trying-a-community-profile-safely)介绍了在哪里查看主要设备信息。要查看 `oem_product_name`，请运行 `adb shell getprop ro.oem.product.name`。
 
-## 息屏与唤醒行为
+2. 从 [`docs/profiles/unofficial/`](https://github.com/panel-assistant/android/tree/main/docs/profiles/unofficial) 下载适用于您机型的文件。
+3. 按照[社区配置文件的导入步骤](/zh-hans/reference/profiles/community/#trying-a-community-profile-safely)导入文件。
+4. 仅在您能看到并触摸面板时激活配置文件。
 
-在 Android Things `OIMK` 和 `OIMC` 构建中，`PowerManagerService` 会拒绝所有休眠请求（`goToSleep()` 和 `lockNow()`）。在 `amber` 和 `blueberry` 上切断 Himax MIPI-DSI 显示屏的电源，也会使触摸唤醒失效。因此，这两个社区配置文件都使用 `brightness-zero`，将背光亮度设为 `0`，使背光完全熄灭，同时显示全屏黑色遮罩并继续接收触摸，以支持轻触唤醒。运行完整社区 AOSP（`ivy-aosp81`）的 7 英寸机型支持标准 Android 休眠，机主也可按需在本机调整息屏方式。
+<a id="models-and-match-rules"></a>
 
-<a id="keep-list-and-package-disable-recommendations"></a>
+## 机型与匹配规则
 
-## 须保留的组件及可停用的软件包
+|              | Smart Display 8（`amber`）和 10（`blueberry`）                                                                                                                                                              | Smart Display 7（`ivy`）                                                                                                                           |
+| ------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 配置文件     | `community-lenovo-smart-display-8-10.yaml`                                                                                                                                                                  | `community-lenovo-smart-display-7.yaml`                                                                                                            |
+| 型号         | `SD-8501F`（8 英寸）、`SD-X701B` / `SD-X701F`（10 英寸）                                                                                                                                                    | `CD-17302F`（7 英寸）                                                                                                                              |
+| 必须全部匹配 | `model: iot_msm8x53_som` + `device: msm8x53_som` + `oem_product_brand: lenovo` + `oem_product_name: sd-8501f`、`sd-x701b` 或 `sd-x701f` + `build_display` 以 `oimk` 开头 + `build_type: userdebug` 或 `eng` | `model: iot_mt8167s_xl` + `device: mt8167s_xl` + `oem_product_name: cd-17302f` + `build_display` 以 `oimc` 开头 + `build_type: userdebug` 或 `eng` |
+| 芯片         | Qualcomm Snapdragon 624（`APQ8053` / `MSM8953`），8× Cortex-A53                                                                                                                                             | MediaTek `MT8167S`（`mt8516` 主板）                                                                                                                |
+| Android      | Android Things 8.1（`OIMK`，API 27）                                                                                                                                                                        | Android Things 8.1（`OIMC`，API 27）                                                                                                               |
+| 显示屏       | 800×1280（8.0 英寸）或 1200×1920（10.1 英寸）                                                                                                                                                               | 600×1024（7.0 英寸）                                                                                                                               |
 
-两个配置文件都为未使用的 Google 和 Android Things 界面及遥测软件包提供可选和建议的停用项目，并保留厂商的外设守护进程：
+三款机型均有以下特点：
 
-- **切勿停用 `com.google.android.things.sparrow.oem`：** 在 Android Things `OIMK` 和 `OIMC` 构建中，`sparrow.oem` 包含环境光传感器（包括 `ivy` 上的 VCNL4200）和实体音量键所用的 Android Things 用户空间 PIO 驱动。停用此软件包会导致环境光感测和实体音量键失效。在 `OIMK` 上也请保持 `com.google.assistant.gallium.client.androidthingshost` 启用。
-- **`amber` / `blueberry`（`OIMK`）上可安全停用：** `com.google.assistant.gallium.dragonglass.platform.androidthings.system`、`com.google.android.apps.mediashell`、`com.google.android.things.checkin` 和 `com.google.android.things.customcheckin`。
-- **`ivy`（`OIMC`）上可安全停用：** `com.google.android.apps.quartz`、`com.google.assistant.core`、`com.google.android.apps.mediashell`、`com.google.android.things.checkin` 和 `com.google.android.things.customcheckin`。
+- **应用：** 仅支持 32 位 `armeabi-v7a`。
+- **环境光传感器：** 由 `com.google.android.things.sparrow.oem` 提供 `TYPE_LIGHT`（7 英寸机型使用 VCNL4200）。
+- **息屏：** 固件拒绝正常休眠请求，因此配置文件使用 `brightness-zero`。背光会完全熄灭，轻触即可唤醒。在 8 英寸和 10 英寸机型上，如果改为切断屏幕电源，触摸唤醒也会失效。
+- **WebView：** 仅支持 `com.android.webview`，最高支持 Chromium 138。
 
-<a id="hardware-notes-and-known-quirks"></a>
+8 英寸设备可能会将自身型号报告为 `Lenovo Smart Display 10`。两种尺寸共用同一个配置文件。
 
-## 硬件说明与已知行为
+以下两个版本不匹配：
 
-- **区分 8 英寸（`amber`）与 10 英寸（`blueberry`）：** 机主经常在 8 英寸 `amber` 设备上使用 10 英寸 `blueberry` 的 `OIMK` 镜像，因此两者的 `ro.oem.product.model` 都可能报告 `Lenovo Smart Display 10`。配置文件按 `ro.product.model=iot_msm8x53_som`、`ro.product.device=msm8x53_som` 和 `ro.oem.product.brand=Lenovo` 匹配（排除非 Lenovo 的 `iot_msm8x53_som` 设备），并按物理分辨率（`800×1280` 或 `1200×1920`）区分 8 英寸和 10 英寸屏幕。
-- **无扬声器的日本版 M10：** `SD-X501F`（日本版 M10）将 `blueberry` 主板与 8 英寸屏幕搭配使用，且未装扬声器功放，因此这款机型无法通过扬声器播放声音。
-- **`amber` / `blueberry` 的麦克风增益（`mixer_paths.xml`）：** 原厂 `/system/etc/mixer_paths.xml` 未设置 `speaker-dmic-endfire-TERT_MI2S_TX` 的 `DEC1 Volume` 和 `DEC2 Volume`，默认增益为 0 dB，音量太低，无法可靠采集唤醒词或 Assist 语音。要在 `userdebug` 构建中使用语音采集，机主需在 `/system/etc/mixer_paths.xml` 添加 `DEC1 Volume=108` 和 `DEC2 Volume=108`。
-- **仅 32 位 `armeabi-v7a` 用户空间与 TLS 信任：** 三款机型的 `ro.product.cpu.abilist64` 均为空，无法运行 64 位 `arm64-v8a` APK 和原生软件包。Android 8.1（API 27）的系统 WebView 最高可升级至 Chromium 138 的 `armeabi-v7a` 版 `com.android.webview`，也可使用 `armeabi-v7a` 版内置渲染器。系统 CA 信任库包含 `ISRG Root X1`（`6187b673.0`），没有 `ISRG Root X2`（`8794b4e3.0`）。使用 Let's Encrypt 证书的反向代理应提供证书链默认链接至 `ISRG Root X1` 的证书。
-- **输入法和时区数据库：** 运行 `OIMK` 的 10 英寸 `SD-X701B` 的 Lenovo 屏幕键盘可能无法显示，可使用其他输入法或通过 ADB 设置 Wi-Fi。原厂 `OIMK`（2021 年）和 `OIMC`（2019 年）构建的 `/system/usr/share/zoneinfo/tzdata` 文件停留在对应年份，若机主不更新，夏令时时间可能相差 1 小时。
+- **日本版 M10（`SD-X501F`）：** 无法通过扬声器播放声音。
+- **运行 `ivy-aosp81` 的 Smart Display 7：** 您需要自行复制一份配置文件，按需修改匹配规则、息屏方式、软件包建议和 WebView 版本上限。此版本支持标准 Android 休眠。
 
-<a id="first-activation"></a>
+<a id="packages-you-can-disable"></a>
 
-## 首次激活
+## 可停用的软件包
 
-按[社区目录操作流程](/zh-hans/reference/profiles/community/)从 [`docs/profiles/unofficial/`](https://github.com/panel-assistant/android/tree/main/docs/profiles/unofficial) 导入 `community-lenovo-smart-display-8-10.yaml` 或 `community-lenovo-smart-display-7.yaml`（计划随 Panel Assistant 1.1 提供）。请确认预览信息与实际设备一致，并在您能看到并触摸面板时激活。
+切勿停用 `com.google.android.things.sparrow.oem`。否则，环境光传感器和音量键都会失效。在 8 英寸和 10 英寸机型上，还请保持 `com.google.assistant.gallium.client.androidthingshost` 启用。
+
+三款机型均可安全停用以下软件包：
+
+- `com.google.android.apps.mediashell`
+- `com.google.android.things.checkin`
+- `com.google.android.things.customcheckin`
+
+以下软件包仅可在指定机型上安全停用：
+
+- **Smart Display 8 和 10：** `com.google.assistant.gallium.dragonglass.platform.androidthings.system`
+- **Smart Display 7：** `com.google.android.apps.quartz` 和 `com.google.assistant.core`
+
+<a id="known-problems"></a>
+
+## 已知问题
+
+- **WebView 版本过旧：** 请[更新 WebView](/zh-hans/hardware/guides/update-the-webview/)。应用的内置渲染器也使用它。该指南中尚无经确认适用于这些显示屏的版本。
+- **Let's Encrypt 证书：** 系统缺少 `ISRG Root X2`。反向代理应提供证书链指向 `ISRG Root X1` 的默认证书。
+- **8 英寸和 10 英寸机型的麦克风音量过低，无法使用语音控制：** 编辑 `/system/etc/mixer_paths.xml`，在 `speaker-dmic-endfire-TERT_MI2S_TX` 中添加 `DEC1 Volume=108` 和 `DEC2 Volume=108`。
+- **屏幕键盘不显示：** 在运行 `OIMK` 的 10 英寸 `SD-X701B` 上，Lenovo 屏幕键盘可能无法显示。请使用其他输入法或通过 ADB 设置 Wi-Fi。
+- **时钟相差 1 小时：** 在更新 `/system/usr/share/zoneinfo/tzdata` 之前，夏令时可能不正确。

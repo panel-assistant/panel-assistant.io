@@ -1,115 +1,112 @@
 ---
-title: Partilhar perfis e contribuir com eles
-description: Como preparar, analisar e trocar perfis de painel da comunidade em segurança, e o que um perfil precisa para ser incluído na aplicação do painel.
-sourceCommit: faf4749b709b6d8fed83947ab1c421315c48c77d
+title: Partilhar e propor perfis
+description: Como partilhar um perfil de painel, verificá-lo antes de o usar e propor a sua inclusão na aplicação do painel.
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-Os perfis em execução permitem partilhar suporte para painéis sem pedir a cada utilizador que compile o ha-paneld. Nem todos os ficheiros partilhados são perfis com suporte oficial. Facilite a experimentação na comunidade e indique claramente a origem, a evidência e a maturidade.
+<a id="share-your-profile"></a>
 
-<a id="community-and-curated-profiles"></a>
+## Partilhar o seu perfil
 
-## Perfis da comunidade e perfis selecionados pelo projeto
+1. Obtenha o texto YAML completo da versão que vai partilhar:
+   - Na versão 1.0, use **Exportar** na página **Perfil**.
+   - No Panel Assistant 1.1, abra o perfil em **Todos os painéis** → **Perfis** e copie todo o texto.
+2. [Preencha os metadados](#metadata-to-fill-in).
+3. Escreva um README ou uma publicação breve que identifique o hardware e o firmware testados.
+4. Adicione os [resultados dos testes por etapas](/pt-pt/reference/profiles/testing/) e os diagnósticos passivos sem dados privados. Consulte [o que registar](/pt-pt/reference/profiles/testing/#what-to-record).
+5. [Remova os dados privados](#privacy-and-redaction) de todos os ficheiros antes de publicar.
 
-Um **perfil da comunidade** é criado e partilhado de forma independente e instalado deliberadamente por um administrador do painel. Pode usar todo o esquema público e o catálogo de controladores compilados. A sua presença num pedido de suporte, fórum ou repositório de terceiros não significa que o projeto garanta suporte ou segurança.
-
-Um **perfil incluído e selecionado pelo projeto** vem com o ha-paneld. É imutável na aplicação instalada e cumpre as normas de publicação, revisão, testes e documentação do projeto. Os utilizadores podem exportá-lo ou criar uma derivação local, mas essas alterações não modificam o original incluído.
-
-Incluir um perfil da comunidade é uma decisão de contribuição distinta. A popularidade ou um esquema válido não bastam. A identificação, os dados de hardware que não se podem sondar, os caminhos privilegiados, a cobertura de firmware e a degradação segura precisam de evidência analisável.
-
-<a id="metadata-and-provenance"></a>
-
-## Metadados e proveniência
-
-Preencha os metadados do perfil antes de o partilhar:
-
-- identificador estável e versão do conteúdo do perfil;
-- designação da família ou modelo do painel, legível por pessoas;
-- autor ou organização responsável pela manutenção;
-- origem ou página onde se encontram as atualizações e a evidência;
-- ligações opcionais de produto, fabricante, comunidade ou referência, apresentadas com o nome de anfitrião de destino;
-- licença que permita a redistribuição;
-- maturidade, como rascunho, experimental ou verificado;
-- modelos, compilações Android e versões de firmware exatos que foram testados;
-- variantes importantes não testadas;
-- limitações, capacidades reduzidas e notas de recuperação;
-- referências para dados de hardware que não podem ser sondados em execução.
-
-Use <span lang="en">**draft**</span> (rascunho) quando o ficheiro resultar principalmente de Generic ou de informação comercial ou de firmware. Use <span lang="en">**experimental**</span> quando tiver sido ativado no hardware mas ainda houver controlos ou variantes de firmware importantes por verificar. Use <span lang="en">**verified**</span> (verificado) só quando o comportamento declarado tiver sido exercitado no hardware indicado, com evidência de reversão ou recuperação. Estas designações descrevem a evidência. Não conferem a confiança de uma assinatura de código.
-
-Registe suposições como limitações, sem declarar que a capacidade existe. Por exemplo, a presença de um controlador de sensor na configuração do kernel não prova que o sensor esteja instalado, ligado, exposto pelo Android ou acessível ao ha-paneld.
-
-As ligações servem para navegar. Não são configuração executável nem endosso. Têm de usar HTTPS e só são abertas quando o administrador as seleciona. O ha-paneld não obtém imagens remotas, metadados, scripts nem atualizações de perfis a partir desses URL. Use `metadata.source` para o local canónico do perfil e `metadata.links` para outras páginas de produto, fabricante, Wikipédia, repositório ou referência técnica.
-
-<a id="what-to-share"></a>
-
-## O que partilhar
-
-Um pacote útil de perfil comunitário normalmente só precisa de:
-
-1. a revisão YAML exportada;
-2. um README ou publicação breve que identifique o hardware e firmware testados;
-3. diagnósticos passivos com os dados privados removidos;
-4. resultados dos testes por etapas de [Testar perfis e resolver problemas](/pt-pt/reference/profiles/testing/);
-5. ligações para fontes de factos que não sejam evidentes;
-6. passos de recuperação conhecidos e limitações.
-
-Não inclua APKs, bibliotecas nativas, scripts de shell, ficheiros binários de firmware, credenciais ou arquivos privados de diagnóstico num perfil. Se for preciso um controlador novo, contribua com ele separadamente para o ha-paneld. O perfil poderá exigi-lo quando a implementação estiver disponível numa versão publicada do núcleo.
-
-<a id="safe-exchange"></a>
-
-## Partilha em segurança
-
-Analise um perfil como configuração com efeitos no hardware:
-
-- leia as regras de correspondência e confirme que identificam o seu produto, para lá do SoC;
-- inspecione cada controlador e os requisitos de acesso;
-- examine os caminhos do sistema de ficheiros e de dispositivos, recomendações de pacotes e identificadores de artefactos de atualização do núcleo;
-- verifique o autor, a origem, a licença e o hash do ficheiro obtido junto de quem o publicou;
-- antes de guardar ou atribuir, pré-visualize, valide e compare com a revisão ativa no painel de destino;
-- na página <span lang="en">**Profile**</span> da versão publicada 1.0, guarde localmente e ative só a revisão exata inspecionada;
-- no Panel Assistant 1.1, com a aplicação do painel 1.1, abra **Todos os painéis** → **Perfis**, escolha o destino em **Verificar em** e selecione **Verificar**. **Guardar perfil** guarda o conteúdo da biblioteca. Guardar uma atualização de um perfil partilhado pode atualizar automaticamente os painéis atribuídos, incluindo os que estiverem offline quando voltarem a ligar-se. Use um perfil independente e uma atribuição explícita a um só painel para o primeiro teste com alguém presente;
-- conserve uma revisão funcional conhecida para reversão e confirme que uma atribuição gerida ou predefinição permite a recuperação pretendida.
-
-Uma assinatura publicada separadamente pelo autor pode ajudar a estabelecer a origem, mas o ha-paneld não a interpreta como autorização. Não contorna a validação, as sondagens de acesso em funcionamento nem a confirmação da ativação. A ausência de assinatura não implica má-fé, e a presença de uma assinatura não garante adequação ao seu hardware exato.
+Não inclua APKs, bibliotecas nativas, scripts de shell, ficheiros binários de firmware, credenciais ou arquivos privados de diagnóstico num perfil. Proponha novos controladores separadamente para o ha-paneld, a aplicação do painel. O perfil poderá exigi-lo assim que uma versão publicada o incluir.
 
 <a id="privacy-and-redaction"></a>
 
 ## Privacidade e remoção de dados
 
-Antes de anexar um perfil ou um relatório de diagnóstico em público, remova:
+Remova:
 
 - nomes e identificadores de painéis e nomes de divisões;
-- endereços IP, MAC e IPv6 encaminháveis globalmente;
+- endereços IP, incluindo endereços IPv6 públicos, e endereços MAC;
 - SSID ou credenciais Wi-Fi;
 - nomes de anfitrião, nomes de utilizador e palavras-passe MQTT;
 - URL, tokens, estados das entidades e conteúdo do painel de controlo do Home Assistant;
 - dados privados de pacotes ou aplicações;
 - números de série ou identificadores de fabricante exclusivos de um dispositivo, a menos que sejam estritamente necessários e divulgados de forma consciente.
 
-O modelo e dispositivo da compilação, a versão Android, a ABI, a versão do produto do fabricante e os caminhos de hardware delimitados são normalmente a evidência útil para a correspondência. Reveja mesmo um relatório gerado e depurado antes de o publicar.
+Mantenha o modelo e o dispositivo da compilação, a versão do Android, a ABI, a versão do produto indicada pelo fabricante e os caminhos de hardware. Normalmente ajudam a identificar o painel. Reveja o relatório antes de o publicar, mesmo que já tenha removido os dados privados.
 
-<a id="requirements-for-a-bundled-contribution"></a>
+<a id="check-a-profile-before-you-use-it"></a>
 
-## Requisitos para propor a inclusão de um perfil
+## Verificar um perfil antes de o usar
 
-Uma proposta de inclusão deve trazer todo o material de um perfil da comunidade e ainda:
+O facto de alguém ter publicado um perfil não significa que o projeto lhe dê suporte ou o recomende. Uma assinatura não demonstra que o perfil é adequado ao seu painel. Uma designação de maturidade como `verified` descreve a evidência dos testes e não equivale a uma assinatura de confiança.
 
-- um conjunto de casos de correspondência que confirme a precedência das regras exatas sobre as abrangentes, com exemplos positivos e quase correspondências;
+1. Confirme que as [regras de correspondência](/pt-pt/reference/profiles/format/#match) identificam o seu produto e não apenas o chip (SoC).
+2. Verifique os [controladores](/pt-pt/reference/profiles/format/#capabilities-and-compiled-drivers), os privilégios necessários, os caminhos do sistema de ficheiros e dos dispositivos, as recomendações de pacotes e os identificadores dos artefactos de atualização geridos pelo núcleo.
+3. Verifique o autor, a origem, a licença e o valor de hash que o editor forneceu para o ficheiro.
+4. Conserve uma revisão que sabe que funciona e confirme que uma atribuição gerida ou uma predefinição permite reverter para essa revisão.
+5. Pré-visualize o perfil, valide-o e compare-o com a revisão ativa no painel de destino.
+6. Guarde e use o perfil como indicado abaixo, com alguém junto ao painel no primeiro teste.
+
+Os [passos para usar um perfil da comunidade](/pt-pt/reference/profiles/community/#trying-a-community-profile-safely) mostram como carregar o ficheiro e voltar atrás.
+
+**Na versão 1.0:** na página **Perfil**, guarde localmente e ative apenas a revisão exata que inspecionou.
+
+**No Panel Assistant 1.1, com a aplicação do painel 1.1:**
+
+1. Abra **Todos os painéis** → **Perfis**, escolha o destino em **Verificar em** e selecione **Verificar**.
+2. Para o primeiro teste, use **Novo perfil** ou **Editar uma cópia**. Guardar uma atualização de um perfil partilhado pode atualizar automaticamente os painéis aos quais está atribuído, incluindo os painéis offline assim que voltarem a ligar-se.
+3. Selecione **Guardar perfil** e atribua o perfil apenas a esse painel.
+
+<a id="metadata-to-fill-in"></a>
+
+## Metadados a preencher
+
+- identificador estável do perfil e versão do conteúdo do perfil;
+- família e modelo do painel em linguagem simples;
+- autor ou organização responsável pela manutenção;
+- `metadata.source`: página inicial do perfil;
+- `metadata.links`: páginas opcionais do produto, do fabricante, da comunidade ou de referência;
+- licença que permita a redistribuição;
+- maturidade, de acordo com a tabela abaixo;
+- identificação exata dos modelos, das compilações do Android e das versões de firmware testados, bem como variantes importantes não testadas;
+- limitações, capacidades reduzidas e notas de recuperação;
+- fontes para dados de hardware que não sejam evidentes ou que não possam ser detetados em tempo de execução.
+
+As ligações têm de usar HTTPS. A [referência do formato](/pt-pt/reference/profiles/format/#metadata-and-requires) indica os campos exatos.
+
+| Maturidade     | Quando usar                                                                                                                                        |
+| -------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `draft`        | O ficheiro baseia-se sobretudo em [Generic](/pt-pt/reference/profiles/#starting-from-generic) ou em informações do firmware ou de pontos de venda. |
+| `experimental` | O perfil já foi executado no hardware, mas ainda há controlos ou variantes de firmware importantes por verificar.                                  |
+| `verified`     | O comportamento declarado foi testado no hardware indicado, com evidência de reversão e recuperação.                                               |
+
+Registe uma suposição como limitação, nunca como capacidade.
+
+<a id="propose-a-profile-for-the-panel-app"></a>
+
+## Propor um perfil para a aplicação do painel
+
+Um perfil incluído no ha-paneld não pode ser editado na aplicação instalada. A popularidade ou a validade do ficheiro não bastam. Inclua tudo o que iria [partilhar](#share-your-profile) e ainda:
+
+- um conjunto de casos de teste que confirme a precedência das regras de correspondência exatas sobre as abrangentes, com exemplos positivos e casos que quase correspondem;
 - cobertura do esquema e das invariantes de capacidades entre perfis;
-- evidência de todos os caminhos privilegiados, artefactos de atualização selecionados no núcleo e factos de hardware que não possam ser sondados;
-- validação em cada família de firmware anunciada ou indicação explícita das variantes e limitações quando a cobertura for incompleta;
-- testes com alguém presente ao hardware percetível pelo utilizador, à reversão e à garantia de não deixar o painel com o ecrã apagado sem resposta;
-- uma página pública de hardware com SoC, ABI, ecrã, sensores, LED, relés, botões, rádios, acessos e método de instalação;
-- atualizações do índice de hardware suportado e das duas listas de modelos de pedidos sobre hardware do painel;
-- informação pública para obtenção e arquivo de firmware quando a redistribuição for permitida por lei, sem incluir binários de firmware no repositório;
-- notas de publicação que indiquem o impacto na configuração e se as instalações existentes exigem alguma ação.
+- evidência de cada caminho privilegiado, de cada artefacto de atualização selecionado e gerido pelo núcleo e de cada dado de hardware que a aplicação não consiga detetar;
+- evidência de que o perfil mantém um funcionamento seguro quando perde capacidades;
+- validação em cada família de firmware indicada como compatível ou indicação explícita das variantes ou limitações quando a cobertura for incompleta;
+- testes presenciais para verificar o hardware visível para o utilizador, a reversão e se o ecrã nunca fica em branco;
+- uma página pública de hardware com SoC/ABI, ecrã, sensores, LED, relés, botões, rádios, privilégios e método de implementação;
+- atualizações do índice de hardware suportado e das duas listas nos modelos de registo de problemas de hardware dos painéis;
+- informações públicas sobre a transferência ou o arquivo do firmware quando a redistribuição for permitida por lei, sem incluir ficheiros binários de firmware;
+- notas de publicação que indiquem o impacto na configuração e quaisquer ações necessárias nas instalações existentes.
 
-O projeto pode manter um perfil útil como comunitário ou experimental até existir evidência física. O comportamento conservador de Generic é preferível a incluir suposições que pareçam certezas.
+Um perfil pode manter o nível de maturidade `draft` ou `experimental` até haver evidência obtida no hardware físico.
 
-<a id="maintaining-a-shared-profile"></a>
+<a id="maintain-a-shared-profile"></a>
 
 ## Manter um perfil partilhado
 
-Mantenha as versões publicadas imutáveis. Publique uma nova versão do conteúdo do perfil quando fizer alterações e preserve os ficheiros e hashes antigos, para que os utilizadores possam reproduzir uma instalação funcional. Destaque as alterações de correspondência, controladores, acessos e predefinições. Distinga as correções só de metadados das mudanças de comportamento.
-
-Teste com a versão mais antiga do ha-paneld indicada como compatível e volte a validar após alterações do esquema ou dos controladores do núcleo. Se a manutenção terminar, indique-o nos metadados da origem e restrinja o intervalo de firmware testado, sem sugerir que a compatibilidade continua a ser assegurada.
+- Publique cada alteração numa [nova versão do conteúdo](/pt-pt/reference/profiles/format/#identity-and-versions). Nunca altere uma versão já publicada.
+- Conserve os ficheiros e hashes antigos.
+- Destaque as alterações às regras de correspondência, aos controladores, aos privilégios e às predefinições. Distinga as correções só de metadados das mudanças de comportamento.
+- Teste com a versão mais antiga do ha-paneld que indica como compatível e volte a testar após alterações ao esquema ou aos controladores do núcleo.
+- Se deixar de manter o perfil, indique-o nos metadados de origem e restrinja o intervalo de versões de firmware testadas.

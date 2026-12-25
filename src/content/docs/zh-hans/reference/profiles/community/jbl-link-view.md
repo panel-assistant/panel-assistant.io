@@ -1,56 +1,54 @@
 ---
 title: JBL Link View（opal）
-description: 由机主自行准备 Android Things 8.1 环境的 JBL Link View（opal）所用社区配置文件的硬件与设置说明。仅供导入。
-sourceCommit: 66c7a14ae012829528501ef8de96124fd96344d9
+description: 为已自行准备好且运行 Android Things 8.1 的 JBL Link View（opal）导入并检查社区配置文件。
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-:::caution
-这是一个仅供导入的社区配置文件，来自对机主已自行准备系统的 JBL Link View（`opal`，Android Things 8.1.0 `OIMK.211005.001`）的固件静态分析。项目未内置该配置文件，不会自动选择它，也未在实机上验证。Panel Assistant 不提供引导加载程序解锁、EDL 或刷机工具。
-:::
+请在你已自行准备好的 JBL Link View（`opal`）上使用此社区配置文件。列入目录并不意味着面板应用能在出厂状态的显示屏上运行。Panel Assistant 不提供解锁或刷机工具。
 
-JBL Link View（`opal`）是一款 8.0 英寸台式智能显示屏，配有双 10 W 立体声扬声器和 500 万像素前置摄像头，摄像头有实体隐私遮挡滑块。它搭载 Qualcomm Snapdragon 624（`APQ8053` / `MSM8953`），运行 Android Things 8.1.0（`OIMK.211005.001`），用户空间仅支持 32 位 `armeabi-v7a`。
+此配置文件来自对固件 `OIMK.211005.001` 的静态分析，项目尚未在实机上测试。
 
-|                  |                                                                                                                        |
-| ---------------- | ---------------------------------------------------------------------------------------------------------------------- |
-| 配置文件指纹     | 型号 `iot_msm8x53_som`、设备 `msm8x53_som`、`ro.oem.product.brand` 为 `jbl`                                            |
-| SoC              | Qualcomm Snapdragon 624（`APQ8053` / `MSM8953`），八个 Cortex-A53 核心                                                 |
-| Android          | Android Things 8.1.0（API 27，`OIMK.211005.001`）                                                                      |
-| 用户空间 ABI     | 仅 32 位 `armeabi-v7a`（`ro.product.cpu.abilist64` 为空）                                                              |
-| 显示屏           | 800×1280 MIPI-DSI 横屏，8.0 英寸，`ro.sf.lcd_density=200`（`ro.display.defaultrotation=270`）                          |
-| Root             | 无需 root（`su_form: none`，`app_can_su: false`）                                                                      |
-| 传感器           | 通过 `ro.hardware.sensors=iot`（`com.google.android.things.sparrow.oem`）提供 Android 环境光感测（`TYPE_LIGHT`）       |
-| 摄像头与音频     | 500 万像素前置摄像头，边框处带实体隐私遮挡开关，另有双数字麦克风阵列及双 10 W 立体声扬声器（实机验证前不声明采集功能） |
-| 继电器与无线模块 | 无板载继电器，无 Zigbee 或 Thread 无线模块                                                                             |
-| 息屏             | `brightness-zero`（亮度 `0`，并显示支持轻触唤醒的全屏黑色遮罩）                                                        |
+<a id="try-the-profile"></a>
 
-<a id="brand-disambiguation-on-iot_msm8x53_som"></a>
+## 试用配置文件
 
-## 通过品牌区分 `iot_msm8x53_som` 设备
+请在有人能看到并触摸显示屏时执行以下操作。
 
-JBL Link View 与 Lenovo Smart Display 8 和 10（`amber` / `blueberry`）共用 `ro.product.model=iot_msm8x53_som` 和 `ro.product.device=msm8x53_som`。配置文件除了这两项基本属性，还要求 `ro.oem.product.brand=JBL`，因此不会匹配 Lenovo Smart Display 或无品牌的 `iot_msm8x53_som` 主板。
+1. 按[社区目录操作流程](/zh-hans/reference/profiles/community/#trying-a-community-profile-safely)导入、验证并激活 `community-jbl-link-view.yaml`。从 [`docs/profiles/unofficial/`](https://github.com/panel-assistant/android/tree/main/docs/profiles/unofficial) 下载此文件。它需要 Panel Assistant 1.1。
+2. 面板应用会重启。确认“配置文件”页面显示 `Unofficial JBL Link View (opal)` 已激活，且未切回“通用”配置文件。
+3. 从面板界面和 Home Assistant 分别检查调暗、息屏和轻触唤醒。
+4. 确认环境光读数随光线变化。切勿停用 `com.google.android.things.sparrow.oem`，它负责驱动光线传感器和实体按键。
+5. 在面板无人值守前，先测试能否撤销更改。在“配置文件”页面的**你的面板**下，选择**自动**，确认配置文件已切换，然后重新选择此配置文件。
 
-<a id="android-things-oimk-quirks-and-keep-list"></a>
+<a id="update-webview"></a>
 
-## Android Things `OIMK` 的特殊行为与须保留的组件
+## 更新 WebView
 
-- **息屏：** `OIMK.211005.001` 会拒绝标准 Android `PowerManager.goToSleep()` 和 `lockNow()` 调用。息屏使用 `brightness-zero`，把背光亮度设为 `0`，同时显示支持轻触唤醒的全屏黑色遮罩。
-- **保留 `com.google.android.things.sparrow.oem`：** 此包包含用于环境光感测和实体按键的 Android Things 用户空间 PIO 驱动。切勿停用 `sparrow.oem`，否则环境光感测将失效。
-- **`mixer_paths.xml` 中的双数字麦克风增益：** 原厂 `/system/etc/mixer_paths.xml` 未设置 `speaker-dmic-endfire-TERT_MI2S_TX` 的 `DEC1 Volume` 和 `DEC2 Volume`，导致采集增益为 0 dB，音量太低，无法可靠支持唤醒词或 Assist 语音控制。在机主自行准备的 `userdebug` 环境中，需新增 `DEC1 Volume=108` 和 `DEC2 Volume=108`，使增益达到可用水平。
-- **停留在 2021 年的 `tzdata`：** 原厂 `/system/usr/share/zoneinfo/tzdata` 使用 2021 年的规则。在 2021 年之后调整过夏令时的地区，如果机主不更新时区数据库，时间可能偏差一小时。
+请升级已过时的原厂 WebView，内置渲染器也使用它。请使用适用于 API 27 的 `armeabi-v7a` 版 `com.android.webview`，此固件不接受其他软件包。此配置文件允许的最高版本为 Chromium 138。
 
-<a id="webview-and-tls-trust"></a>
+系统证书包含 `ISRG Root X1`（`6187b673.0`），但不包含 `ISRG Root X2`（`8794b4e3.0`）。
 
-## WebView 与 TLS 信任
+<a id="known-problems"></a>
 
-用户空间仅支持 32 位 `armeabi-v7a`，API 27 上的 `config_webview_packages.xml` 仅允许 `com.android.webview`。原厂 AOSP `com.android.webview` 已过时，且系统 CA 信任库有 `ISRG Root X1`（`6187b673.0`），没有 `ISRG Root X2`（`8794b4e3.0`）。请升级至适用于 API 27 的 `armeabi-v7a` 版 `com.android.webview`（最高 Chromium 138），或使用 `armeabi-v7a` 版内置渲染器。
+## 已知问题
 
-<a id="first-activation"></a>
+- **麦克风音量过低：** 出厂设置下，麦克风音量太低，无法使用唤醒词或 Assist 语音控制。在 `userdebug` 系统上，请在 `/system/etc/mixer_paths.xml` 的 `speaker-dmic-endfire-TERT_MI2S_TX` 中添加 `DEC1 Volume=108` 和 `DEC2 Volume=108`。
+- **时钟不准：** `/system/usr/share/zoneinfo/tzdata` 使用的是 2021 年的时区数据。如果你所在地区的夏令时规则此后有变，请更新此文件，否则时钟可能相差一小时。
 
-## 首次激活
+<a id="hardware-and-profile-facts"></a>
 
-按[社区目录操作流程](/zh-hans/reference/profiles/community/)导入 `docs/profiles/unofficial/community-jbl-link-view.yaml`（计划随 Panel Assistant 1.1 提供），验证配置文件，并在有人能看到并触摸设备时激活。重启后：
+## 硬件与配置文件信息
 
-1. 确认“配置文件”页面显示 `Unofficial JBL Link View (opal)` 已激活，且没有回退至 Generic。
-2. 从面板界面和 Home Assistant 分别检查调暗、`brightness-zero` 息屏和轻触唤醒。
-3. 确认环境光读数随光线变化，借此验证 `com.google.android.things.sparrow.oem` 仍处于启用状态。
-4. 在无人值守使用该配置文件前，先测试**回滚**。
+|                  |                                                                                                                    |
+| ---------------- | ------------------------------------------------------------------------------------------------------------------ |
+| 配置文件指纹     | 型号 `iot_msm8x53_som`、设备 `msm8x53_som`、`ro.oem.product.brand` 为 `jbl`                                        |
+| 不匹配的设备     | Lenovo Smart Display 8 和 10（`amber` / `blueberry`）或无品牌的 `iot_msm8x53_som` 主板                             |
+| SoC              | Qualcomm Snapdragon 624（`APQ8053` / `MSM8953`），八个 Cortex-A53 核心                                             |
+| Android          | Android Things 8.1.0（API 27，`OIMK.211005.001`）                                                                  |
+| 用户空间 ABI     | 仅 32 位 `armeabi-v7a`（`ro.product.cpu.abilist64` 为空）                                                          |
+| 显示屏           | 800×1280 MIPI-DSI 横屏，8.0 英寸，`ro.sf.lcd_density=200`（`ro.display.defaultrotation=270`）                      |
+| Root             | 无需 root（`su_form: none`，`app_can_su: false`）                                                                  |
+| 传感器           | 通过 `ro.hardware.sensors=iot`（`com.google.android.things.sparrow.oem`）提供 Android 环境光感测（`TYPE_LIGHT`）   |
+| 摄像头与音频     | 500 万像素前置摄像头，带隐私遮挡盖，两个麦克风，双 10 W 立体声扬声器（实机测试前不声明支持摄像头和麦克风采集功能） |
+| 继电器与无线模块 | 无继电器、Zigbee 或 Thread                                                                                         |
+| 息屏             | `brightness-zero`：由于固件不允许 Android 进入休眠状态，因此将背光亮度设为 `0`，并显示支持轻触唤醒的遮罩层         |

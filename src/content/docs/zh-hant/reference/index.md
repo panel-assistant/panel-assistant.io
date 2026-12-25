@@ -4,37 +4,38 @@ description: 面板應用程式的技術參考資料，涵蓋 Home Assistant 實
 sidebar:
   label: 概觀
   order: 0
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-這些頁面說明面板應用程式的運作方式，包括它提供的介面、描述各款面板的設定檔格式，以及這兩者背後的安全設計。安裝或使用 Panel Assistant 時，無須先閱讀這些技術資料。
+安裝 Panel Assistant 時，無須閱讀這些頁面。
 
-<a id="interfaces"></a>
+<a id="control-and-security"></a>
 
-## 介面
+## 控制與安全性
 
-- [控制與 Home Assistant 參考](/zh-hant/reference/api/)：用來自動化面板的實體和服務，以及面板在 HTTP 連接埠（預設為 8888）上提供的頁面和端點。
-- [安全設計](/zh-hant/reference/security/)：信任模型、攻擊面和相關設計決策。
+- [控制與 Home Assistant 參考](/zh-hant/reference/api/)：用來自動化面板的實體和服務，以及面板在 HTTP 連接埠（預設為 8888）上提供的網頁和端點。
+- [安全設計](/zh-hant/reference/security/)：面板信任哪些對象、在你的網路上開放哪些功能，以及如何限制存取。
 
 <a id="device-profiles"></a>
 
 ## 裝置設定檔
 
-- [執行階段面板設定檔](/zh-hant/reference/profiles/)：說明設定檔的用途，以及如何撰寫、測試與啟用。
-- [設定檔格式與相容性](/zh-hant/reference/profiles/format/)：第 2 版結構描述（schema 2）的完整欄位參考。
-- [測試設定檔與疑難排解](/zh-hant/reference/profiles/testing/)：分階段的硬體測試流程與復原步驟。
-- [分享與貢獻設定檔](/zh-hant/reference/profiles/sharing/)：來源資訊、安全交換方式和隨附條件。
-- [裝置設定檔架構](/zh-hant/reference/profiles/architecture/)：說明應用程式如何解析、比對及啟用設定檔。
-- [社群面板設定檔](/zh-hant/reference/profiles/community/)：應用程式未隨附的面板設定檔。
-  - [Echo Show 5 第 2 代（LineageOS）](/zh-hant/reference/profiles/community/echo-show-5-gen2/)
-  - [Lenovo ThinkSmart View（LineageOS）](/zh-hant/reference/profiles/community/lenovo-thinksmart-view/)
+- [社群面板設定檔](/zh-hant/reference/profiles/community/)：需手動匯入的設定檔草稿，主要適用於沒有內建設定檔的面板。請先查看[支援的面板](/zh-hant/install/supported-panels/)。
+  - [Echo Show 5 Gen 2（LineageOS）](/zh-hant/reference/profiles/community/echo-show-5-gen2/)
   - [JBL Link View（opal）](/zh-hant/reference/profiles/community/jbl-link-view/)
   - [Lenovo Smart Clock 2（CD-24502F）](/zh-hant/reference/profiles/community/lenovo-smart-clock-2/)
   - [Lenovo Smart Display 7、8 和 10](/zh-hant/reference/profiles/community/lenovo-smart-display/)
+  - [Lenovo ThinkSmart View（LineageOS）](/zh-hant/reference/profiles/community/lenovo-thinksmart-view/)
   - [Sunworld YC-SM55P](/zh-hant/reference/profiles/community/sunworld-yc-sm55p/)
+- [執行階段面板設定檔](/zh-hant/reference/profiles/)：說明什麼是設定檔，以及如何撰寫、測試與啟用自己的設定檔。
+- [設定檔格式與相容性](/zh-hant/reference/profiles/format/)：第 2 版結構描述（schema-2）的欄位與規則。
+- [測試設定檔與疑難排解](/zh-hant/reference/profiles/testing/)：硬體測試與復原步驟。
+- [分享與貢獻設定檔](/zh-hant/reference/profiles/sharing/)：如何安全地分享設定檔，並提議將其納入面板應用程式。
+- [裝置設定檔架構](/zh-hant/reference/profiles/architecture/)：應用程式如何選擇設定檔。
 
 <a id="the-code"></a>
 
 ## 程式碼
 
-- [開發環境](/zh-hant/reference/development-environment/)：開發工具鏈、建置指令碼，以及分支專案需了解的簽署事項。
-- [DeepWiki 程式碼導覽](https://deepwiki.com/panel-assistant/android)：導讀 ha-paneld 的原始碼。
+- [開發環境](/zh-hant/reference/development-environment/)：開發工具鏈、建置指令碼，以及分支專案的簽署方式。
+- [DeepWiki 程式碼導覽](https://deepwiki.com/panel-assistant/android)。

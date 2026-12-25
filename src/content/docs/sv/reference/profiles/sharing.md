@@ -1,115 +1,112 @@
 ---
 title: Dela och bidra med profiler
-description: Så paketerar, granskar och delar du en panelprofil på ett säkert sätt, och det här krävs för att den ska kunna följa med panelappen.
-sourceCommit: faf4749b709b6d8fed83947ab1c421315c48c77d
+description: Så delar du en panelprofil, granskar den innan du använder den och föreslår att den ska ingå i panelappen.
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-Med profiler som läses in vid körning går det att dela stöd för en panel utan att varje användare behöver bygga ha-paneld. Varje fil som delas får inte därmed officiellt stöd. Gör det enkelt att prova profiler och samtidigt tydligt varifrån de kommer, vilka belägg som finns och hur väl de är testade.
+<a id="share-your-profile"></a>
 
-<a id="community-and-curated-profiles"></a>
+## Dela din profil
 
-## Profiler från användare och medföljande profiler
+1. Hämta hela YAML-texten för den version du delar:
+   - I 1.0 använder du **Exportera** på sidan **Profil**.
+   - I Panel Assistant 1.1 öppnar du profilen under **Alla paneler** → **Profiler** och kopierar all text.
+2. [Fyll i metadata](#metadata-to-fill-in).
+3. Skriv en kort README-fil eller ett inlägg som anger vilken hårdvara och fast programvara du har testat.
+4. Bifoga [testresultaten från varje etapp](/sv/reference/profiles/testing/) och passiv diagnostik där privata uppgifter har tagits bort. Se [vad du ska dokumentera](/sv/reference/profiles/testing/#what-to-record).
+5. [Ta bort privata uppgifter](#privacy-and-redaction) från varje fil innan du publicerar den.
 
-En **profil från en användare** skrivs och delas fristående och installeras sedan avsiktligt av en paneladministratör. Den kan använda hela det offentliga profilschemat och katalogen över kompilerade drivrutiner. Att den finns i ett ärende, foruminlägg eller kodarkiv från tredje part innebär inget stöd eller säkerhetsgodkännande från projektet.
-
-En **medföljande, granskad profil** levereras med ha-paneld. Den är oföränderlig i den installerade appen och följer projektets krav för utgivning, granskning, testning och dokumentation. Användare kan exportera den eller skapa en lokal kopia. Lokala ändringar påverkar aldrig den medföljande källan.
-
-Beslutet att ta med en profil i appen fattas separat. Popularitet eller ett giltigt schema räcker inte. Matchning, hårdvarufakta som inte kan kontrolleras vid körning, privilegierade vägar, täckning för fast programvara och säker begränsning vid fel måste alla ha underlag som går att granska.
-
-<a id="metadata-and-provenance"></a>
-
-## Metadata och ursprung
-
-Fyll i profilens metadata innan du delar den:
-
-- stabilt profil-ID och version för profilinnehållet
-- panelfamilj och modell i läsbar form
-- upphovsperson eller ansvarig organisation
-- källa eller hemsida med uppdateringar och underlag
-- valfria länkar till produkt, tillverkare, användargrupp eller referens, som visas med målets värdnamn
-- en licens som tillåter vidare spridning
-- mognadsgrad, till exempel utkast, experimentell eller verifierad
-- exakt vilka modeller, Android-byggen och versioner av fast programvara som testats
-- viktiga varianter som inte testats
-- begränsningar, nedsatt funktionalitet och information om återställning
-- källhänvisningar för hårdvarufakta som inte kan kontrolleras vid körning.
-
-Använd **utkast** för filer som huvudsakligen har skapats från Generic, uppgifter om fast programvara eller återförsäljares uppgifter. Använd **experimentell** när profilen har aktiverats på hårdvara men viktiga reglage eller varianter av fast programvara ännu inte har verifierats. Använd **verifierad** först när det uppgivna beteendet har testats på den angivna hårdvaran och det finns belägg för hur en tidigare revision eller fungerande drift återställs. Beteckningarna beskriver underlaget och har inget med tillit till kodsignering att göra.
-
-Ange antaganden som begränsningar. Presentera dem inte som funktioner som faktiskt finns. En sensordrivrutin i kärnans konfiguration bevisar till exempel inte att sensorn är monterad, ansluten, synlig för Android eller åtkomlig för ha-paneld.
-
-Profillänkar hjälper läsaren att hitta rätt och innebär inget godkännande. De fungerar inte som körbar konfiguration. De måste använda HTTPS och öppnas bara när administratören väljer dem. ha-paneld hämtar inga fjärrbilder, metadata, skript eller profiluppdateringar från dessa URL:er. Använd `metadata.source` för profilens officiella källsida och `metadata.links` för ytterligare produkt-, tillverkar-, Wikipedia-, kodarkivs- eller tekniska referenssidor.
-
-<a id="what-to-share"></a>
-
-## Det som är värt att dela
-
-Ett användbart profilpaket från en användare består normalt av:
-
-1. den exporterade YAML-revisionen
-2. en kort README-fil eller ett inlägg som anger testad hårdvara och fast programvara
-3. passiv diagnostik där privata uppgifter har tagits bort
-4. testresultat i etapper, se [Testning och felsökning](/sv/reference/profiles/testing/)
-5. källänkar för uppgifter som inte är självklara
-6. kända återställningssteg och begränsningar.
-
-Bädda inte in APK-filer, nativa bibliotek, skalskript, binärfiler för fast programvara, inloggningsuppgifter eller privata diagnostikarkiv i en profil. Om en ny drivrutin behövs bidrar du med den separat till ha-paneld. Profilen kan kräva den när implementationen finns i en utgiven kärna.
-
-<a id="safe-exchange"></a>
-
-## Dela och ta emot profiler på ett säkert sätt
-
-Granska varje profil som konfiguration med konsekvenser för hårdvaran:
-
-- läs matchningsreglerna och kontrollera att de identifierar produkten och inte bara dess SoC
-- granska varje drivrutin och kraven på behörighet
-- granska filsystems- och enhetssökvägar, rekommendationer om paket och ID:n för uppdateringspaket som kärnan hanterar
-- verifiera upphovsperson, källa, licens och filens hash från utgivaren
-- förhandsvisa och validera på målpanelen och jämför med den aktiva revisionen före sparande eller tilldelning
-- på den utgivna 1.0-sidan <span lang="en">**Profile**</span> (profil), spara lokalt och aktivera bara exakt den granskade revisionen
-- i Panel Assistant 1.1 med panelappen 1.1, öppna **Alla paneler** → **Profiler**, välj målpanelen under **Kontrollera på** och välj sedan **Kontrollera**. **Spara profil** sparar innehåll i biblioteket. Om du sparar en uppdatering av en delad profil kan tilldelade paneler uppdateras automatiskt. Det gäller även frånkopplade paneler när de ansluter igen. Använd en fristående profil och tilldela den uttryckligen till en enda panel för det första testet med någon på plats
-- behåll en fungerande revision att gå tillbaka till och kontrollera att en tilldelning eller ett standardval i den hanterade miljön tillåter den återställning du behöver.
-
-En separat signatur från upphovspersonen kan bidra till att styrka ursprunget. ha-paneld använder den aldrig som behörighet och den kringgår varken validering, kontroll av faktisk åtkomst eller bekräftelse vid aktivering. En osignerad profil behöver inte vara skadlig, och en signerad profil behöver inte passa exakt din hårdvara.
+Bädda inte in APK-filer, nativa bibliotek, skalskript, binärfiler för fast programvara, inloggningsuppgifter eller privata diagnostikarkiv i en profil. Bidra med en ny drivrutin separat till panelappen ha-paneld. Profilen kan kräva drivrutinen när den ingår i en utgiven version.
 
 <a id="privacy-and-redaction"></a>
 
 ## Integritet och borttagning av känsliga uppgifter
 
-Ta bort följande innan du bifogar en profil eller diagnostikrapport offentligt:
+Ta bort följande:
 
 - panelnamn, panel-ID:n och rumsnamn
-- IP- och MAC-adresser samt globalt routbara IPv6-adresser
-- trådlösa nätverks SSID:n och inloggningsuppgifter
+- IP-adresser, inklusive offentliga IPv6-adresser, och MAC-adresser
+- SSID:n eller inloggningsuppgifter för Wi-Fi
 - värdnamn, användarnamn och lösenord för MQTT
-- Home Assistant-adresser, token, entitetstillstånd och innehåll i kontrollpaneler
+- URL:er till Home Assistant, token, entitetstillstånd och innehåll i kontrollpaneler
 - privata paket- eller programdata
-- serienummer och tillverkar-ID:n som är unika för en viss enhet, om de inte är absolut nödvändiga och lämnas ut medvetet.
+- serienummer eller tillverkar-ID:n som är unika för en viss enhet, om de inte är absolut nödvändiga och lämnas ut medvetet.
 
-Byggmodell, byggenhet, Android-version, ABI, tillverkarens produktversion och avgränsade hårdvarusökvägar är oftast användbara belägg för matchningen. Granska även en automatiskt rensad rapport innan du publicerar den.
+Behåll modell- och enhetsuppgifterna från Android-bygget, Android-versionen, ABI, tillverkarens produktversion och sökvägarna till hårdvaran. De underlättar oftast matchningen. Granska även en rensad rapport innan du publicerar den.
 
-<a id="requirements-for-a-bundled-contribution"></a>
+<a id="check-a-profile-before-you-use-it"></a>
 
-## Krav för en medföljande profil
+## Granska en profil innan du använder den
 
-Ett förslag om att ta med en profil bör innehålla allt underlag som krävs för en profil från användare och dessutom:
+Att någon har publicerat en profil innebär inte att projektet ger stöd för den eller rekommenderar den. En signatur visar inte att profilen passar din panel. En mognadsgrad som `verified` beskriver testunderlaget och säger inget om huruvida signaturen är betrodd.
 
-- en uppsättning matchningsfall där exakta regler går före breda, med positiva exempel och exempel som nästan matchar
-- testtäckning för schemat och funktionskrav som ska gälla över flera profiler
-- belägg för varje privilegierad väg, valt uppdateringspaket som kärnan hanterar och hårdvarufakta som inte kan kontrolleras vid körning
-- validering för varje uppgiven familj av fast programvara, eller uttryckligt angivna varianter och begränsningar där täckningen är ofullständig
-- testning av funktioner som användaren märker, med någon på plats, inklusive återgång till tidigare revision och att panelen aldrig blir mörk utan möjlighet att väcka den
-- en offentlig hårdvarusida om SoC och ABI, skärm, sensorer, LED-lampor, reläer, knappar, radio, behörighet och distributionsmetod
+1. Kontrollera att [matchningsreglerna](/sv/reference/profiles/format/#match) identifierar din produkt och inte bara dess krets (SoC).
+2. Granska [drivrutiner](/sv/reference/profiles/format/#capabilities-and-compiled-drivers), behörighetskrav, filsystems- och enhetssökvägar, paketrekommendationer och ID:n för uppdateringsartefakter som kärnan ansvarar för.
+3. Verifiera upphovsperson, källa, licens och det hashvärde som utgivaren anger för filen.
+4. Behåll en revision som du vet fungerar och kontrollera att en hanterad tilldelning eller ett standardval tillåter att du går tillbaka till den.
+5. Förhandsvisa och validera profilen på målpanelen och jämför den med den aktiva revisionen.
+6. Spara och använd profilen enligt anvisningarna nedan. Se till att någon är vid panelen under det första testet.
+
+[Anvisningarna för profiler från användare](/sv/reference/profiles/community/#trying-a-community-profile-safely) visar hur du läser in filen och går tillbaka till föregående revision.
+
+**I 1.0:** Spara lokalt på sidan **Profil** och aktivera bara exakt den revision du har granskat.
+
+**I Panel Assistant 1.1 med panelappen 1.1:**
+
+1. Öppna **Alla paneler** → **Profiler**, välj målpanelen under **Kontrollera på** och välj sedan **Kontrollera**.
+2. Använd **Ny profil** eller **Redigera en kopia** för det första testet. Om du sparar en uppdatering av en delad profil kan tilldelade paneler uppdateras automatiskt. Det gäller även frånkopplade paneler när de ansluter igen.
+3. Välj **Spara profil** och tilldela sedan profilen till enbart den panelen.
+
+<a id="metadata-to-fill-in"></a>
+
+## Metadata att fylla i
+
+- stabilt profil-ID och version för profilinnehållet
+- panelfamilj och modell i klartext
+- upphovsperson eller ansvarig organisation
+- `metadata.source`: profilens hemsida
+- `metadata.links`: valfria länkar till produkt-, tillverkar-, användargrupps- eller referenssidor
+- en licens som tillåter vidare spridning
+- mognadsgrad enligt tabellen nedan
+- exakt vilka modeller, Android-byggen och versioner av fast programvara som testats samt viktiga varianter som inte testats
+- begränsningar, nedsatt funktionalitet och information om återställning
+- källor för hårdvarufakta som inte är självklara eller inte kan kontrolleras vid körning.
+
+Länkar måste använda HTTPS. I [formatreferensen](/sv/reference/profiles/format/#metadata-and-requires) finns en lista över de exakta fälten.
+
+| Mognadsgrad    | Använd den när                                                                                                                                             |
+| -------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `draft`        | Filen bygger främst på [Generic](/sv/reference/profiles/#starting-from-generic), uppgifter från fast programvara eller återförsäljares uppgifter.          |
+| `experimental` | Profilen har körts på hårdvara, men viktiga reglage eller varianter av fast programvara har ännu inte verifierats.                                         |
+| `verified`     | Det uppgivna beteendet har testats på den angivna hårdvaran och det finns belägg för både återgång till en tidigare revision och återställning av driften. |
+
+Ange alltid ett antagande som en begränsning, aldrig som en funktion.
+
+<a id="propose-a-profile-for-the-panel-app"></a>
+
+## Föreslå en profil för panelappen
+
+En medföljande profil levereras med ha-paneld och kan inte redigeras i den installerade appen. Popularitet eller en giltig fil räcker inte. Ta med allt du skulle [dela](#share-your-profile) och dessutom följande:
+
+- en uppsättning testfall där exakta matchningsregler går före breda, med exempel som matchar och exempel som nästan matchar
+- testtäckning för schemat och för de villkor som måste gälla för funktioner i alla profiler
+- belägg för varje sökväg som kräver särskilda behörigheter, varje vald uppdateringsartefakt som kärnan ansvarar för och varje uppgift om hårdvaran som appen inte kan ta reda på själv
+- belägg för att profilen begränsar funktionaliteten på ett säkert sätt vid problem
+- validering för varje angiven familj av fast programvara, eller uttryckligt angivna varianter eller begränsningar där täckningen är ofullständig
+- tester med någon på plats för att kontrollera användarsynliga hårdvarufunktioner, återgång till en tidigare revision och att skärmen aldrig blir helt tom
+- en offentlig hårdvarusida om SoC/ABI, skärm, sensorer, LED-lampor, reläer, knappar, radioenheter, behörighet och distributionsmetod
 - uppdateringar av listan över stödd hårdvara och båda listorna i ärendemallarna för panelhårdvara
-- offentlig information om var fast programvara kan hämtas och arkiveras när licensen tillåter vidare spridning, utan att lägga binärfilerna i kodarkivet
-- versionsinformation som beskriver hur installation och konfiguration påverkas och om befintliga installationer kräver en åtgärd.
+- offentlig information om var fast programvara kan hämtas eller finns arkiverad om den får spridas vidare enligt lag, men inga binärfiler för fast programvara
+- versionsinformation som beskriver hur installation och konfiguration påverkas och vilka åtgärder som eventuellt krävs för befintliga installationer.
 
-Projektet kan välja att behålla en användbar profil som användarprofil eller på experimentell nivå tills det finns fysiska belägg. Det försiktiga beteendet i Generic är bättre än att ta med antaganden som ser säkra ut.
+En profil kan ligga kvar på mognadsgraden `draft` eller `experimental` tills det finns belägg från fysisk hårdvara.
 
-<a id="maintaining-a-shared-profile"></a>
+<a id="maintain-a-shared-profile"></a>
 
-## Underhålla en delad profil
+## Underhåll en delad profil
 
-Låt utgivna versioner förbli oförändrade. Publicera en ny version av profilinnehållet vid ändringar och bevara gamla filer och hashvärden så att användare kan återskapa en fungerande installation. Lyft fram ändringar i matchning, drivrutiner, behörighet och standardval. Korrigeringar som bara berör metadata ska gå att skilja från ändrat beteende.
-
-Testa mot den äldsta angivna kompatibla versionen av ha-paneld och validera på nytt efter ändringar av kärnans schema eller drivrutiner. Om underhållet upphör ska det stå i källans metadata. Begränsa vilka versioner av fast programvara som anges som testade så att det inte ser ut som om kompatibiliteten fortfarande underhålls.
+- Publicera varje ändring som en [ny version av profilinnehållet](/sv/reference/profiles/format/#identity-and-versions). Ändra aldrig en utgiven version.
+- Behåll gamla filer och hashvärden.
+- Lyft fram ändringar i matchning, drivrutiner, behörighet och standardval. Håll korrigeringar som bara berör metadata åtskilda från ändringar i beteendet.
+- Testa med den äldsta versionen av ha-paneld som du anger stöd för och testa igen efter ändringar i kärnans schema eller drivrutiner.
+- Om du slutar underhålla profilen anger du det i källans metadata och begränsar intervallet av versioner av fast programvara som anges som testade.

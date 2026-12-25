@@ -1,68 +1,171 @@
 ---
 title: Közösségi panelprofilok
-description: A panelalkalmazáshoz nem mellékelt, közösségi panelprofilok, biztonságos importálásuk és a profilban nem szereplő kamera engedélyezése.
+description: Importálj közösségi profilt, főleg ha a panelhez nincs beépített profil, vagy engedélyezd a profilban nem szereplő kamerát.
 sidebar:
   label: Áttekintés
   order: 0
-sourceCommit: faf4749b709b6d8fed83947ab1c421315c48c77d
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-Ez a katalógus a ha-paneldhez nem mellékelt közösségi profilokat sorolja fel. Egy profil feltüntetése nem jelenti azt, hogy a ha-paneld a megnevezett, bolti állapotú hardveren fut. A profil a gyári szoftver helyett konkrét újratelepítésre, firmware-módosításra vagy egyetlen dokumentált telepítésre vonatkozhat.
+Keresd meg a paneledet a [katalógusban](#catalogue), töltsd le a hozzá tartozó YAML-fájlt, majd kövesd a verziódhoz tartozó lépéseket. Ha nem szerepel a listán, [írhatsz hozzá profilt](/hu/reference/profiles/).
 
-A közösségi profilok nem vesznek részt a panelalkalmazás beépített automatikus illesztésében. Töltsd le az adott YAML-fájlt, és nézd át az eredetét, a tesztelt firmware-t és a korlátokat. Kövesd az alábbi, a verziódhoz tartozó lépéseket.
-
-Mentés előtt ellenőrizd, hogy az előnézet vagy ellenőrzés szerint egy teljes illesztési csoport minden feltétele egyezik a panel változtathatatlan eszközadataival. Egy névegyezés önmagában kevés. A panel saját aktiválása szigorúan ellenőrzi az azonosságot és elutasítja az érintőképernyő nem biztonságos kizárólagos lefoglalását. Nem ellenőrzi előzetesen az összes élő, emelt jogosultságú útvonalat. A vezérelt újraindítás után az egyes képességek futó illesztői inicializáláskor vagy használatkor ellenőrzik a saját interfészüket és jogosultságukat. A nem elérhető képesség továbbra sem érhető el. Az indulás ellenőrzése dönti el, hogy a jelölt aktív marad-e, vagy a rendszer visszaáll. Egy sikeres ellenőrzés, importálás vagy aktiválás nem bizonyítja, hogy minden deklarált képesség működik.
+A panelalkalmazás soha nem választja ki automatikusan ezeket a profilokat. Egy profil módosított panelre vagy egyetlen dokumentált telepítésre is vonatkozhat. A listán való szereplés nem jelenti azt, hogy a ha-paneld panelalkalmazás a gyári állapotú panelen is fut.
 
 <a id="trying-a-community-profile-safely"></a>
 
 ## Közösségi profil biztonságos kipróbálása
 
-**A kiadott 1.0-s panelalkalmazásban**
+Csak akkor próbáld ki a profilt, ha valaki látja és meg tudja érinteni a panelt. Kövesd a [profiltesztelési ellenőrzőlistát](/hu/reference/profiles/testing/).
 
-1. Nyisd meg a panel eszközoldalát a Home Assistantban, válaszd az **Eszköz kezelőfelülete** (<span lang="en">**Visit**</span>) műveletet, majd nyisd meg a <span lang="en">**Profile**</span> (Profil) lapot. Exportáld az aktív verziót, és készíts friss, teljes mentést a panelről. Közvetlen kapcsolatnál a panel által jelentett HTTP-portot használd. Az alapértelmezett porttal a cím `http://<panel-ip>:8888/profiles`.
-2. Töltsd le és vizsgáld meg a YAML-t. Ellenőrizd, hogy az abban feltételezett pontos firmware és módosítások megfelelnek az előtted lévő panelnek.
-3. Használd az <span lang="en">**Import**</span> (Importálás) és a <span lang="en">**Validate YAML**</span> (YAML ellenőrzése) műveletet a <span lang="en">**Profile**</span> lapon. Ne folytasd, ha az azonosság nem egyezik teljesen, hiányzik egy szükséges beépített illesztőprogram, vagy az ellenőrzés nem biztonságos bemeneti hozzárendelést jelez. Az ellenőrzés nem bizonyítja az élő hardverhozzáférést.
-4. Az <span lang="en">**Save revision**</span> (Verzió mentése) művelettel tárolj inaktív helyi verziót. A mentés nem módosítja a futó profilt.
-5. A [profiltesztelési ellenőrzőlista](/hu/reference/profiles/testing/) szerint tesztelj, és csak akkor használd az <span lang="en">**Activate**</span> (Aktiválás) műveletet, ha valaki látja és meg tudja érinteni a panelt. Az aktiválás a pontos profilazonosítóhoz, verzióhoz és tartalmi kivonathoz kötött.
-6. Újraindulás után nézd át az élő képességeredményeket, és ellenőrizd az aktív verziót, a várt kezelőszerveket és a Home Assistant-entitásokat. A nem használható útvonalnak nem elérhetőként kell megjelennie. A profil felügyelet nélküli használata előtt próbáld ki a <span lang="en">**Rollback**</span> (Visszagörgetés) műveletet. Ha az indulás ellenőrzése sikertelen, a panel automatikusan visszaállhat az utolsó ismerten működő verzióra.
+Importálás előtt olvasd át a YAML-fájlt. A benne megadott firmware-nek, a módosításoknak és egy teljes [illesztési csoport](/hu/reference/profiles/format/#match) minden szabályának meg kell felelnie a panelednek.
 
-Az önálló 1.0-s munkafolyamatban a <span lang="en">**Use automatic**</span> (Automatikus kiválasztás) visszaállítja a panelt a beépített illesztésre vagy a Generic profilra.
+A panel adatait a `http://<panel-ip>:8888/diag` címen nézheted meg. A `Device` mező végén a modell neve, majd zárójelben az eszköz neve szerepel. A `Firmware` a `build_display` értéke, a `ha-paneld` pedig az alkalmazás verziója. A katalógusban `ro.…` néven szereplő értékek lekérdezéséhez futtasd az `adb shell getprop` parancsot úgy, hogy utána írod az adott nevet.
 
-**A Panel Assistant 1.1-es fejlesztői verziójában, kompatibilis panelalkalmazással**
+<a id="released-panel-app-10"></a>
 
-1. Készíts friss, teljes mentést a panelről, és őrizd meg az aktív profil és a jelölt pontos YAML-ját. A Home Assistantban nyisd meg az **Összes panel** → **Profilok** menüpontot. Az **Ellenőrzés ezen a panelen** mezőben válaszd ki a célpanelt, illeszd a szerkesztőbe az átnézett YAML-t, majd válaszd az **Ellenőrzés** műveletet. Mentés előtt ugyanúgy ellenőrizd az azonosságot, a kompatibilitást és a bemeneteket.
-2. A **Profil mentése** gombbal tárolj önálló profilt a könyvtárban. Ha ehelyett megosztott profilt szerkesztesz, a mentés frissítheti a hozzárendelt paneleket.
-3. Miközben valaki fizikailag a panelnél van, válaszd a tesztpanel nevét feltüntető **Kipróbálás ezen a panelen** gombot. Az alkalmazás visszatérése után ellenőrizd a futó verziót, a képességeket és az entitásokat.
-4. A **Paneleszközök** alatt válaszd ki a panelt, majd nyisd meg a **Helyreállítás** részt. Központi hozzárendelés vagy alapértelmezési szabály felülbírálhatja vagy megakadályozhatja a helyreállítást. Még a helyszíni jelenlét alatt ellenőrizd és próbáld ki a helyreállítási lehetőséget, mielőtt felügyelet nélkül használod a profilt.
+### A kiadott 1.0-s panelalkalmazás
+
+1. Nyisd meg a panel eszközoldalát a Home Assistantban, válaszd a **Megnyitás** műveletet, majd nyisd meg a **Profil** lapot. Vagy nyisd meg a `http://<panel-ip>:8888/profiles` címet (alapértelmezett port).
+2. Exportáld az aktív verziót, és [készíts teljes biztonsági mentést a panelről](/hu/manage/updates-and-recovery/#make-a-backup).
+3. Válaszd az **Importálás**, majd a **YAML ellenőrzése** műveletet. Ne folytasd, ha az eszközazonosítók nem egyeznek teljesen, hiányzik egy szükséges illesztőprogram, vagy az ellenőrzés nem biztonságos bemeneti hozzárendelést jelez.
+4. Válaszd a **Verzió mentése** műveletet.
+5. Válaszd az **Aktiválás** műveletet. A panelalkalmazás újraindul.
+6. Ellenőrizd az aktív verziót, majd teszteld a kezelőszerveket és a Home Assistant-entitásokat. A sikeres aktiválás nem bizonyítja, hogy mindegyik működik.
+7. Mielőtt felügyelet nélkül hagyod a panelt, próbáld ki a **Visszagörgetés** műveletet. Ha az alkalmazás nem indul el megfelelően, magától visszatérhet az utolsó működő profilhoz.
+
+Az **Automatikus kiválasztás** visszaállítja a panelt a beépített profiljára, vagy ha egyik sem illeszkedik, a Generic profilra.
+
+<a id="panel-assistant-11-with-the-11-panel-app"></a>
+
+### Panel Assistant 1.1 az 1.1-es panelalkalmazással
+
+1. [Készíts teljes biztonsági mentést a panelről](/hu/manage/updates-and-recovery/#make-a-backup).
+
+   A Home Assistantban nyisd meg az **Összes panel** → **Profilok** menüpontot, majd az aktív profilt. Másold ki a teljes szövegét, és őrizd meg az új YAML-fájllal együtt.
+
+2. Válaszd az **Új profil** műveletet, és cseréld le a szerkesztő tartalmát az új YAML-fájl szövegére.
+3. Az **Ellenőrzés ezen a panelen** mezőben válaszd ki a panelt, majd válaszd az **Ellenőrzés** műveletet. Ne folytasd, ha hiányzik egy szükséges illesztőprogram, vagy az ellenőrzés nem biztonságos bemeneti hozzárendelést jelez.
+
+   Az **Ellenőrzés** nem figyelmeztet, ha a profil más hardverhez készült, ezért magad vesd össze az illesztési szabályokat a panel adataival.
+
+4. Válaszd a **Profil mentése** műveletet. Ha ehelyett megosztott profilt szerkesztesz, a mentés az összes hozzárendelt panelt frissítheti.
+5. Kattints a paneled nevét feltüntető **Kipróbálás ezen a panelen** gombra. A panelalkalmazás újraindul.
+6. Ellenőrizd a futó verziót, majd teszteld a kezelőszerveket és a Home Assistant-entitásokat. A sikeres aktiválás nem bizonyítja, hogy mindegyik működik.
+7. Mielőtt felügyelet nélkül hagyod a panelt, próbáld ki a visszaállítást. A **Saját panelek** részen válaszd az **Automatikus** lehetőséget vagy a panel előző profilját.
+
+Ha bármelyik verziónál elsötétül a képernyő, vagy nem reagál, kövesd [ezeket a helyreállítási lépéseket](/hu/reference/profiles/testing/#the-panel-is-dark-or-unresponsive).
 
 <a id="enabling-the-camera-on-a-panel-whose-profile-does-not-declare-one"></a>
 
-## Kamera engedélyezése olyan panelen, amelynek profilja nem deklarálja
+## Kamera engedélyezése olyan panelen, amelynek profiljában nem szerepel kamera
 
-A kamera minden kamerával felszerelt panelen megjelenik, akár a profil deklarálja a `hardware.camera` mezővel, akár az Android sorolja fel, amikor a profil nem nyilatkozik róla. Működő kamerahardverhez ezért általában nem kell profilbejegyzés. A <span lang="en">**Camera**</span> (az 1.1-es fejlesztői alkalmazásban **Kamera**) csoport megjelenik a <span lang="en">**Configure**</span> (az 1.1-es fejlesztői panelalkalmazásban **Beállítás**) lapon YAML-szerkesztés nélkül.
+A legtöbb működő kamerával felszerelt panelen nem kell módosítani a profilt. Ha a felület nem kínálja fel a kamerát, nyisd meg a panel eszközoldalát a Home Assistantban, válaszd a **Megnyitás**, majd a **Beállítás** műveletet. A Kamera kártyán az alábbi okok egyike jelenik meg:
 
-Három okból mégis hiányozhat. A kamerakártya ilyenkor jelzi az okot ahelyett, hogy eltűnne.
+- **A profil letiltja.** A `hardware.camera: false` olyan eszközt jelöl, amely nem használható helyiségkameraként, például HDMI-rögzítő bemenetet. Ha szeretnéd, hogy a kamera megjelenjen a választható eszközök között, töröld a sort, vagy állítsd az értéket `true`-ra.
+- **Az Android nem talált kamerát.** Ha a panelen mégis van kamera, add meg a profiljában a `hardware.camera: true` értéket.
+- **Az Android még nem válaszolt.** Várj néhány másodpercet, majd töltsd újra a **Beállítás** lapot.
 
-- **A profil letiltja.** A `hardware.camera: false` külön, szándékos állapot. A kulcs elhagyásától eltérően azt jelenti, hogy a felsorolt eszköz nem használható helyiségkameraként, például mert HDMI-rögzítő bemenet. A kamera felkínálásához töröld a sort, vagy állítsd `true` értékre.
-- **Az Android nem sorolt fel kamerát.** Ha a panelen mégis van kamera, add meg a profilban a `hardware.camera: true` értéket. A deklaráció elsőbbséget élvez az üres listával szemben. Ez akkor is működik, ha a kameraszolgáltatás jelen van, de a felsorolása megbízhatatlan.
-- **A felsorolás még nem válaszolt.** Ebből nem lehet következtetni a hardverre. Várj néhány másodpercet, és töltsd újra a beállítási lapot. Szerkeszteni nem kell.
+A profil módosításához készíts róla egy szerkesztett másolatot, és alkalmazd a panelen az [1.1-es lépések](/hu/reference/profiles/#panel-assistant-11) vagy az [1.0-s lépések](/hu/reference/profiles/#panel-app-10) szerint. A `hardware.camera` mezőt a [formátumleírás](/hu/reference/profiles/format/#platform-and-hardware) ismerteti.
 
-Ha a profil olyan kamerát deklarál, amelyet az eszköz nem tesz elérhetővé, az nem veszélyezteti a panelt. A képességjelentéshez egy kis terhelésű futásidejű próba kiolvassa az Android kameraazonosítóinak listáját. A deklarált kamerát a felület továbbra is felkínálja. Kamera nélküli panelen a megnyitás `no_camera_id` hibával áll le, amelynek javasolt teendője jelzi a hibás profilt. Ettől a panel működése nem válik instabillá.
+Ha olyan kamerát adsz meg, amely nincs a panelen, a megnyitás `no_camera_id` hibával meghiúsul. Kikapcsolt képernyő mellett a kamera csak akkor működik, ha a panelen van működő LED-jelző.
 
-A kamera csak akkor használható, ha a panel a helyiségben láthatóan tudja jelezni, hogy a kamera nyitva van. Kikapcsolt képernyő mellett ehhez a kijelzőtől független jelzés kell. Kikapcsolt képernyő melletti rögzítéshez biztosíts működő LED-jelzést. Bekapcsolt képernyőn a képernyős jelző LED nélkül is teljesítheti a feltételt. A `hardware.camera_lens_offset_px` értékét úgy állítsd be, hogy a jelzés az objektív alatt jelenjen meg, ne mellette.
-
-A kamera deklarálására szolgáló mező egyébként nem változtatja meg a kamera működését. A kamera bekapcsolásig kikapcsolva marad, a kapcsoló sosem ajánlott alapbeállítás, és ha a Home Assistant kameraentitása kapcsolja be, a panel a saját képernyőjén jóváhagyást kér. A beállítási lap kamerakapcsolója külön tulajdonosi beállítási útvonal.
+A kamera kikapcsolva marad, amíg nem engedélyezed. Ha a Home Assistant-entitásán keresztül kapcsolod be, a panel a saját képernyőjén jóváhagyást kér.
 
 <a id="catalogue"></a>
 
 ## Katalógus
 
-- [`community-cronos-lineageos18.yaml`](https://github.com/panel-assistant/android/blob/main/docs/profiles/unofficial/community-cronos-lineageos18.yaml) (a `checkers`, `cronos` és `crown` modellekhez készült `community-amazon-echo-show-lineageos18.yaml` és a csak környezeti fényt mérő `rook` Echo Spothoz készült `community-amazon-echo-spot-lineageos18.yaml` mellett, mindkettő a Panel Assistant 1.1-ben érhető el): tervezetek MT8163-as Echo Show 5/8 és Echo Spot készülékekre tulajdonos által telepített LineageOS 18.1-hez. A gyári Fire OS nem támogatott. A hivatkozott 1.0-s `cronos` tervezet `brightness-zero` képernyő-kikapcsolást használ, és a LineageOS-azonosító ellenőrzésének és a rootjog nélküli működésnek a bevezetése előtt készült. A Panel Assistant 1.1-ben mindhárom tervezet a `ro.product.system.device` és egy LineageOS-buildazonosító együttesét igényli, így a gyári Fire OS soha nem illeszkedik. Rootjog nélkül, az Android `AccessibilityService` szolgáltatásával és alkalmazásszintű `su` nélkül működnek. A képernyőt alapértelmezésben a `brightness-zero` kapcsolja ki, amíg a készülékes vizsgálat nem tisztázza, hogy az `accessibility-lock` után érintés vagy hangerőgomb ébreszti-e fel. A `cronos` beállítása `dashboard_zoom: 85`, a `rook` profilon nincs közelségérzékelő-keresés (a TI `OPT3001` csak környezeti fényt mér), a Show 5/8 kamera-adatvédelmi takarójának kapcsolója pedig csak olvasható. A feloldás, a firmware írása és a ROM karbantartása kívül esik a projekt hatókörén. Lásd [a profilhoz tartozó bizonyítékokat](/hu/reference/profiles/community/echo-show-5-gen2/).
-- `community-jbl-link-view.yaml` (Panel Assistant 1.1): tervezet a tulajdonos által előkészített, Android Things 8.1-et (`OIMK.211005.001`) futtató JBL Link View (`opal`) készülékekhez. Az `iot_msm8x53_som` platformot a `ro.oem.product.brand=JBL` feltétellel különbözteti meg, így nem ütközik a Lenovo Smart Display 8/10 profiljával. A képernyőt `brightness-zero` kapcsolja ki. A profil rögzíti a megtartandó `com.google.android.things.sparrow.oem` csomagot és a `mixer_paths.xml` erősítési tudnivalóit. A feloldás, az EDL és a firmware írása kívül esik a projekt hatókörén. Lásd [a profilhoz tartozó bizonyítékokat](/hu/reference/profiles/community/jbl-link-view/).
-- `community-lenovo-smart-clock-2.yaml` (Panel Assistant 1.1): tervezet a tulajdonos által előkészített, gyári Android 10 Go rendszert futtató Lenovo Smart Clock 2 (`CD-24502F`, `Helios`) készülékhez. Rootjog nélküli, 32 bites `armeabi-v7a` indítóalkalmazásos vagy kioszküzemre készült, és kitér a kevés memóriára, a gyártói csomagokra és az API 29-es WebView-ra. A feloldás, a BROM/EDL és a firmware írása kívül esik a projekt hatókörén. Lásd [a profilhoz tartozó bizonyítékokat](/hu/reference/profiles/community/lenovo-smart-clock-2/).
-- `community-lenovo-smart-display-8-10.yaml` és `community-lenovo-smart-display-7.yaml` (a Panel Assistant 1.1 [`docs/profiles/unofficial/`](https://github.com/panel-assistant/android/tree/main/docs/profiles/unofficial) könyvtárában): tervezetek a tulajdonos által előkészített Lenovo Smart Display 8/10 (`amber`/`blueberry`, Android Things `OIMK`) és 7 (`ivy`, `OIMC` / `ivy-aosp81`) készülékekhez. Kizárólag 32 bites `armeabi-v7a`, `brightness-zero` képernyő-kikapcsolás és a `com.google.android.things.sparrow.oem` csomag kifejezett megtartása. A Panel Assistant nem ad feloldó vagy firmware-író eszközt. Lásd [a profilhoz tartozó bizonyítékokat](/hu/reference/profiles/community/lenovo-smart-display/).
-- [`community-lenovo-thinksmart-view-lineageos.yaml`](https://github.com/panel-assistant/android/blob/main/docs/profiles/unofficial/community-lenovo-thinksmart-view-lineageos.yaml): tervezet a tulajdonos által Lenovo ThinkSmart View készülékre telepített LineageOS 15.1-hez (Android 8.1). A hivatkozott `0.3.0` tervezet a `lenovo starview` / `starfire` azonosítókhoz illeszkedik, és a `KEYCODE_SLEEP` Android-alvást választja, mert nulla fényerő mellett a képernyő még láthatóan világít; a profil `0.4.0` revíziója (az 1.1.0+ panelalkalmazáshoz) hozzáadja a `ro.lineage.device=starfire` feltételt, így a gyári Lenovo firmware soha nem felel meg. Rögzíti, hogy az érintés nem ébreszti fel a panelt, de a hangerőgomb igen, és hogy a közreműködő igazolta a kijelző fényerejének csökkentését és teljes kikapcsolását, valamint a panel felébresztését a Home Assistantból. Lásd [a profilhoz tartozó bizonyítékokat](/hu/reference/profiles/community/lenovo-thinksmart-view/).
-- [`community-sunworld-yc-sm55p-p76s01.yaml`](https://github.com/panel-assistant/android/blob/main/docs/profiles/unofficial/community-sunworld-yc-sm55p-p76s01.yaml): tervezet egy közreműködő 5,5 hüvelykes, Portworld P76S01 alaplapos Sunworld YC-SM55P készülékéhez. Ugyanezt az alaplapot használja a 8 hüvelykes YC-SM08P és annak Wiren Board, ALLNET és herry-24 márkájú változata. A profil firmware-adatokkal igazolt RK3576S-azonosítókat és óvatos Android-vezérlési módokat rögzít. A választható érzékelők és a kamera a fizikai tesztelésig letiltva maradnak. Az általános Rockchip-buildazonosító nem alkalmas biztonságos automatikus kiválasztásra. A Panel Assistant 1.1-be tervezett `sunworld-p76s01` profil a build megjelenített azonosítójának `P76S01-` előtagjára illeszkedik a YC-SM55P és a YC-SM08P modellen is, és levágja a `/sys/ex_ctl/human` érték végén álló NUL bájtokat. Lásd [a profilhoz tartozó bizonyítékokat](/hu/reference/profiles/community/sunworld-yc-sm55p/).
-- `community-aqara-magicpad-s1.yaml` és `community-aqara-magicpad-s1-pro.yaml` (a Panel Assistant 1.1 `docs/profiles/unofficial/` könyvtárában): elkülönített tervezetek a tulajdonos által előkészített Aqara MagicPad S1 (`lumi.controller.a4acn1`, Allwinner R311, Android 8.1, csak `armeabi-v7a`, fordított jelű `Si1151` `TYPE_PROXIMITY`, UART-on csatlakozó `EFR32MG21` a `/dev/ttyS2` eszközön, relék nélkül) és MagicPad S1 Pro (`lumi.controller.acn002` / `AIP10A`, MediaTek MT8788, Android 9, `arm64-v8a` + `armeabi-v7a`, fordított jelű `STK3x1x`/`EPL2219` `TYPE_PROXIMITY`, Zigbee-rádió és relék nélkül) modellekhez. A gyári készülékeken nincs felhasználói ADB-kapcsoló. A tulajdonosnak kell előkészítenie őket FEL (S1) vagy MediaTek BROM/fastboot (S1 Pro) módszerrel, a Panel Assistant hatókörén kívül.
+Az alábbi profilok mind tervezetek. A külön hivatkozás nélküli fájlok a [`docs/profiles/unofficial/`](https://github.com/panel-assistant/android/tree/main/docs/profiles/unofficial) könyvtárban találhatók, és a Panel Assistant 1.1-et igénylik az 1.1-es panelalkalmazással.
 
-A profilformátumhoz, a bizalmi határokhoz és a közreműködési feltételekhez lásd a [Futásidejű panelprofilok](/hu/reference/profiles/) útmutatót, a [formátumleírást](/hu/reference/profiles/format/), a [tesztelési ellenőrzőlistát](/hu/reference/profiles/testing/) és a [megosztási útmutatót](/hu/reference/profiles/sharing/).
+A feloldás, a firmware írása és a ROM karbantartása kívül esik az útmutató hatókörén.
+
+<a id="amazon-echo-show-5--8-and-echo-spot"></a>
+
+### Amazon Echo Show 5 / 8 és Echo Spot
+
+Olyan MT8163-as készülékekhez, amelyekre a tulajdonos LineageOS 18.1-et telepített. A gyári Fire OS nem támogatott. Keresd meg a készüléked kódnevét a [modelltáblázatban](/hu/hardware/panels/amazon/echo-show-5-gen2/#models), majd olvasd el [a profil alapjául szolgáló adatokról szóló megjegyzéseket](/hu/reference/profiles/community/echo-show-5-gen2/).
+
+- [`community-cronos-lineageos18.yaml`](https://github.com/panel-assistant/android/blob/main/docs/profiles/unofficial/community-cronos-lineageos18.yaml): `cronos`.
+- `community-amazon-echo-show-lineageos18.yaml`: `checkers`, `cronos` és `crown`.
+- `community-amazon-echo-spot-lineageos18.yaml`: Echo Spot `rook`.
+
+A hivatkozott `cronos` tervezethez az 1.1-es panelalkalmazás szükséges. Az 1.0-s alkalmazással használd a [`cronos` tervezet 1.0-s változatát](https://github.com/panel-assistant/android/blob/v1.0.11/docs/profiles/unofficial/community-cronos-lineageos18.yaml), amely a `brightness-zero` módszerrel kapcsolja ki a képernyőt.
+
+Az 1.0-s változat nem ellenőrzi a LineageOS jelenlétét, és az alkalmazások számára elérhető rootjogot feltételez. Csak akkor illeszkedik, ha az Android-modellnév pontosan `AMZN Echo Show 5 (2nd Generation)`.
+
+A Panel Assistant 1.1-ben mindhárom tervezet:
+
+- megköveteli a `ro.product.system.device` értékét és egy LineageOS-buildazonosítót;
+- rootjog nélkül, az Android `AccessibilityService` szolgáltatásával, alkalmazásszintű `su` nélkül működik;
+- alapértelmezés szerint a `brightness-zero` módszerrel kapcsolja ki a képernyőt;
+- a `rook` modellen nem számít közelségérzékelőre, mivel az `OPT3001` csak a környezeti fényt méri;
+- a Show 5/8 kameratakarójának kapcsolóját csak olvashatóként kezeli.
+
+A hivatkozott `cronos` tervezet a `dashboard_zoom: 85` beállítást is tartalmazza.
+
+<a id="aqara-magicpad-s1-and-s1-pro"></a>
+
+### Aqara MagicPad S1 és S1 Pro
+
+A tulajdonos által előkészített készülékekhez. A gyári készülékeken nincs a tulajdonos számára elérhető ADB-beállítás. Az előkészítéshez FEL (S1) vagy MediaTek BROM/fastboot (S1 Pro) szükséges.
+
+|                  | MagicPad S1                                            | MagicPad S1 Pro                                     |
+| ---------------- | ------------------------------------------------------ | --------------------------------------------------- |
+| Fájl             | `community-aqara-magicpad-s1.yaml`                     | `community-aqara-magicpad-s1-pro.yaml`              |
+| Modell           | `lumi.controller.a4acn1`                               | `lumi.controller.acn002` / `AIP10A`                 |
+| Processzor       | Allwinner R311                                         | MediaTek MT8788                                     |
+| Android          | 8.1                                                    | 9                                                   |
+| ABI              | Csak `armeabi-v7a`                                     | `arm64-v8a` + `armeabi-v7a`                         |
+| Közelségérzékelő | Fordított jelű `Si1151` `TYPE_PROXIMITY`               | Fordított jelű `STK3x1x`/`EPL2219` `TYPE_PROXIMITY` |
+| Rádió            | UART-on csatlakozó `EFR32MG21` a `/dev/ttyS2` eszközön | Nincs Zigbee-rádió                                  |
+| Relék            | Nincsenek                                              | Nincsenek                                           |
+
+### JBL Link View
+
+- `community-jbl-link-view.yaml`: a tulajdonos által előkészített, Android Things 8.1-et (`OIMK.211005.001`) futtató `opal` készülékekhez.
+- A `ro.oem.product.brand` értékének `jbl`-nek kell lennie, kis- és nagybetűktől függetlenül, így a profil soha nem illeszkedik a Lenovo Smart Display 8/10 modellekhez.
+- A képernyőt a `brightness-zero` módszerrel kapcsolja ki.
+- Hagyd engedélyezve a `com.google.android.things.sparrow.oem` csomagot. Lásd [a profil alapjául szolgáló adatokról szóló megjegyzéseket](/hu/reference/profiles/community/jbl-link-view/).
+
+### Lenovo Smart Clock 2
+
+- `community-lenovo-smart-clock-2.yaml`: a tulajdonos által előkészített, gyári Android 10 Go rendszert futtató `CD-24502F` (`Helios`) készülékekhez.
+- 32 bites `armeabi-v7a` indítóalkalmazással vagy kioszk módban, rootjog nélkül használható. Lásd [a profil alapjául szolgáló adatokról szóló megjegyzéseket](/hu/reference/profiles/community/lenovo-smart-clock-2/).
+
+<a id="lenovo-smart-display-7-8-and-10"></a>
+
+### Lenovo Smart Display 7, 8 és 10
+
+- `community-lenovo-smart-display-8-10.yaml`: a tulajdonos által előkészített, Android Things `OIMK` rendszert futtató 8-as (`amber`) és 10-es (`blueberry`) készülékekhez.
+- `community-lenovo-smart-display-7.yaml`: a tulajdonos által előkészített 7-es (`ivy`) készülékekhez, kizárólag `OIMC` rendszerrel. A közösségi `ivy-aosp81` rendszerhez nem illeszkedik.
+- Vesd össze a modellszámot és a firmware-t [a profilok alapjául szolgáló adatokról szóló megjegyzésekkel](/hu/reference/profiles/community/lenovo-smart-display/).
+- Mindkét profil kizárólag a 32 bites `armeabi-v7a` ABI-t támogatja, és a `brightness-zero` módszerrel kapcsolja ki a képernyőt.
+- Hagyd engedélyezve a `com.google.android.things.sparrow.oem` csomagot.
+
+### Lenovo ThinkSmart View
+
+A [`community-lenovo-thinksmart-view-lineageos.yaml`](https://github.com/panel-assistant/android/blob/main/docs/profiles/unofficial/community-lenovo-thinksmart-view-lineageos.yaml) olyan készülékekhez készült, amelyekre a tulajdonos LineageOS 15.1-et (Android 8.1) telepített. A `lenovo starview` / `starfire` azonosítókhoz illeszkedik.
+
+- A képernyőt a `KEYCODE_SLEEP` paranccsal kapcsolja ki.
+- Az érintés nem ébreszti fel a panelt, de a hangerőgomb igen.
+- A közreműködő igazolta, hogy a Home Assistantból csökkenthető a fényerő, kikapcsolható a képernyő és felébreszthető a panel. Lásd a [beállítás lépéseit](/hu/reference/profiles/community/lenovo-thinksmart-view/).
+
+A hivatkozott tervezethez (`0.4.1`) az 1.1-es panelalkalmazás szükséges, és teljesülnie kell a `ro.lineage.device=starfire` feltételnek. Az 1.0-s alkalmazással használd a [`0.3.0` tervezetet](https://github.com/panel-assistant/android/blob/v1.0.11/docs/profiles/unofficial/community-lenovo-thinksmart-view-lineageos.yaml).
+
+### Portworld YC-SM10P
+
+A [`community-yc-sm10p.yaml`](https://github.com/panel-assistant/android/blob/main/docs/profiles/unofficial/community-yc-sm10p.yaml) a [Portworld YC-SM10P](/hu/hardware/panels/portworld/yc-sm10p/) RK3566-os, Android 11-et futtató változatához készült. Az alkalmazások számára elérhető rootjogot igényel. Az 1.0-s és az 1.1-es verzióhoz ugyanazt a fájlt használd.
+
+### Raspberry Pi 4
+
+A [`community-rpi4-konstakang-lineageos.yaml`](https://github.com/panel-assistant/android/blob/main/docs/profiles/unofficial/community-rpi4-konstakang-lineageos.yaml) a KonstaKANG LineageOS (Android 16) rendszerhez és külön vásárolt érintőképernyőhöz készült. Az érintés csak akkor ébreszti fel a képernyőt, ha hozzáadtad az érintőképernyőhöz tartozó Android bemeneti konfigurációs fájlt. Az 1.0-s és az 1.1-es verzióhoz ugyanazt a fájlt használd.
+
+### Sunworld YC-SM55P
+
+Először próbáld ki a beépített `sunworld-p76s01` profilt. A panelalkalmazás 1.0.10-es verziójától a build megjelenített azonosítójának `P76S01-` előtagjára illeszkedik az YC-SM55P és az YC-SM08P modellen is. Az 1.1-es verzióban a mozgásérzékelőt is kiolvassa, ha van ilyen a panelen.
+
+A [`community-sunworld-yc-sm55p-p76s01.yaml`](https://github.com/panel-assistant/android/blob/main/docs/profiles/unofficial/community-sunworld-yc-sm55p-p76s01.yaml) alapja egy közreműködő 5,5 hüvelykes, RK3576S processzoros YC-SM55P készüléke.
+
+- A készülék Portworld P76S01 alaplapot használ. Ugyanez az alaplap található a 8 hüvelykes YC-SM08P-ben és annak Wiren Board, ALLNET és herry-24 márkájú változataiban is.
+- Az opcionális érzékelők és a kamera letiltva maradnak, amíg valódi panelen nem tesztelik őket. Lásd [a profil alapjául szolgáló adatokról szóló megjegyzéseket](/hu/reference/profiles/community/sunworld-yc-sm55p/).
+- A hivatkozott tervezethez az 1.1-es panelalkalmazás szükséges. Az 1.0-s alkalmazással használd a [`0.1.0` verziót](https://github.com/panel-assistant/android/blob/v1.0.11/docs/profiles/unofficial/community-sunworld-yc-sm55p-p76s01.yaml).

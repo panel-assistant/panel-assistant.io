@@ -1,147 +1,171 @@
 ---
 title: Profilok tesztelése és hibaelhárítása
-description: A panelprofil fokozatos ellenőrzése valódi hardveren, a rögzítendő bizonyítékok és a helyreállítás hibás működés esetén.
-sourceCommit: faf4749b709b6d8fed83947ab1c421315c48c77d
+description: Hogyan tesztelj egy panelprofilt valódi hardveren, mit rögzíts, és hogyan állítsd helyre a működést hiba esetén.
+sourceCommit: 4bfcb5c57841e445b4053d002d817d2dfe88b7cc
 ---
 
-Az érvényes YAML-fájl még nem igazolt hardverprofil. Az ellenőrzés azt mutatja meg, hogy a dokumentum szerkezetét a ha-paneld biztonságosan értelmezheti. A fokozatos tesztelésből derül ki, hogy a dokumentált jellemzők és a kiválasztott illesztőprogramok megfelelnek-e a fizikai panelnek.
+A profilt több szakaszban teszteld olyan panelen, amelyet látsz és meg tudsz érinteni. Az érvényesítés csak azt ellenőrzi, hogy a fájl biztonságosan beolvasható-e, azt nem, hogy helyesen írja-e le a panelt.
 
 <a id="before-activation"></a>
 
 ## Aktiválás előtt
 
-Legyen valaki fizikailag a panelnél, aki látja és meg tudja érinteni, ha a jelölt a képernyő tápellátását, a bemenetek elfogását, a LED-eket, reléket, indítókat, csomagokat vagy emelt jogosultságú hardvert érint. Profilteszt részeként távoli panelt ne indíts újra, ne távolítsd el róla az alkalmazást és ne írj rá firmware-t. Távoli, PIN-kóddal védett panelt ne indíts újra. Az Android fájlalapú titkosítása megakadályozhatja a ha-paneld indulását a zárolás feloldásáig.
+A profil tesztelésekor ne indíts újra távoli panelt, ne távolítsd el róla az alkalmazást, és ne írj rá firmware-t. Újraindítás után előfordulhat, hogy a PIN-kóddal védett panelen a ha-paneld csak akkor indul el, ha valaki feloldja a zárolást.
 
-Módosítás előkészítése előtt ellenőrizd, hogy az aktív verzió működik, és igazold a helyreállítási célt. A kiadott 1.0-s panelalkalmazásban az önálló <span lang="en">**Profile**</span> (Profil) lapot használd. A Panel Assistant 1.1-ben az 1.1-es panelalkalmazással nyisd meg az **Összes panel** → **Profilok** menüpontot, válaszd ki a panelt a **Paneleszközök** alatt, majd nyisd meg a **Helyreállítás** részt. Exportáld vagy őrizd meg az aktív verzió és a jelölt pontos YAML-ját. A képernyő viselkedésének tesztelése előtt ellenőrizd, hogy a panel a helyi kezelőfelületen elérhető, és be van állítva egy szokásos irányítópult.
+1. Nyisd meg a verziódnak megfelelő profilkezelő felületet:
+   - **1.0-s panelalkalmazás:** a panel **Profil** lapja.
+   - **Panel Assistant 1.1 az 1.1-es panelalkalmazással:** **Összes panel** → **Profilok**. Válaszd ki a panelt a **Paneleszközök** alatt, majd nyisd meg a **Helyreállítás** részt.
+2. Ellenőrizd, hogy a jelenlegi profil működik-e, és melyik profilra térhetsz vissza.
+3. Őrizd meg az aktív és az új revízió YAML-fájljának pontos másolatát.
+4. Ellenőrizd, hogy meg tudod-e nyitni a [panel helyi oldalát](/hu/home-assistant/connect-a-panel/#open-the-status-page), és be van-e állítva egy szokásos irányítópult.
 
 <a id="staged-test-sequence"></a>
 
-## Tesztelési sorrend
+## A tesztelés szakaszai
 
 <a id="stage-1-identity-and-matching-only"></a>
 
-### 1. szakasz. Azonosság és illesztés
+### 1. szakasz. Csak azonosítás és illesztés
 
-Kezdd a metaadatokkal, a követelményekkel és a pontos illesztési szabályokkal. Az opcionális hardvert hagyd ki. Az 1.0-s <span lang="en">**Profile**</span> lapon importáld és ellenőrizd a profilt aktiválás nélkül. A Panel Assistant 1.1 szerkesztőjében válaszd ki a célpanelt az **Ellenőrzés ezen a panelen** mezőben, majd válaszd az **Ellenőrzés** műveletet a még nem mentett YAML célpanelen történő ellenőrzéséhez és összehasonlításához. Ellenőrizd, hogy a kívánt eszközazonosítók pontosan illeszkednek, a hasonló, de eltérő eszközök pedig nem, különösen közös Rockchip-referenciamodell esetén. Ha a profilnak tágabb tartalékszabálya is van, adj a csoportjának alacsonyabb ágprioritást, és tesztelj olyan ütközést, amelyben egy másik termék pontos szabályának kell nyernie.
+1. Kezdd a metaadatokkal, a követelményekkel és a pontos [illesztési szabályokkal](/hu/reference/profiles/format/#match-rules). Az opcionális hardvert hagyd ki.
+2. Ellenőrizd a YAML-t aktiválás nélkül.
+   - **1.0:** importáld és érvényesítsd.
+   - **1.1:** válaszd ki a panelt az **Ellenőrzés ezen a panelen** mezőben, majd válaszd az **Ellenőrzés** műveletet.
+3. Ellenőrizd, hogy a profil illeszkedik-e a paneledre, a hasonló panelekre viszont nem, különösen közös Rockchip-referenciamodell esetén. Minden tágabb tartalékszabály-csoportnak adj alacsonyabb ágprioritást, és teszteld, hogy egy másik termék pontos szabálya elsőbbséget élvez-e vele szemben.
+4. Mentsd a profilt, majd vedd használatba.
+   - **1.0:** ments egy inaktív helyi revíziót, majd aktiváld.
+   - **1.1:** ments egy önálló profilt, majd rendeld a tesztpanelhez. Egy megosztott profil módosításainak mentése az azt követő összes panelt frissítheti.
+5. Ellenőrizd, hogy a kívánt revízió fut-e, és az alapfunkciók továbbra is működnek-e.
+6. Próbáld ki, hogy vissza tudsz-e térni az előző profilra.
+   - **1.0:** használd a **Visszaállítás** műveletet.
+   - **1.1:** keresd meg a panelt a **Saját panelek** alatt, és válaszd ki a korábbi profilját vagy az **Automatikus** lehetőséget.
 
-Először ezt a minimális verziót aktiváld. Az 1.0-s változatban ments inaktív helyi verziót aktiválás előtt. A Panel Assistant 1.1 központilag kezelt munkafolyamatában ments önálló profilt, mielőtt a tesztpanelhez rendeled. Egy megosztott profil módosításainak mentése frissítheti az azt követő paneleket. Ellenőrizd, hogy a szolgáltatás visszatér, a kívánt verzió fut, a Generic profil biztonságos képességei tovább működnek és a visszagörgetés visszaállítja az előző verziót. Ellenőrizd a tényleges központi hozzárendelést vagy alapértelmezést, mielőtt arra számítasz, hogy a kezelt panel a helyreállított verzión marad.
+Az 1.1-es verzióban a **Visszaállítás az utolsó működő profilra** művelet nem érhető el, amíg a panelhez vagy a paneltípushoz profil van rendelve. Ilyenkor kövesd a 6. lépést.
 
 <a id="stage-2-standard-android-capabilities"></a>
 
 ### 2. szakasz. Szabványos Android-képességek
 
-Add meg a kijelző és az érzékelők leíró adatait, valamint a szokásos Android-mechanizmusokat. Ellenőrizd a fényerőt, a hangot, a navigációt, az irányítópult megjelenítését, az Androidból elérhető fény- és közelségérzékelőket és a képességjelentést. Ha az Android nem tesz elérhetővé egy választható érzékelőt, a profil a többi funkcióval továbbra is működjön.
+Add meg a kijelző és az érzékelők adatait, valamint a szokásos Android-funkciókat. Ellenőrizd a fényerőt, a hangot, a navigációt, az irányítópultot, a fény- és közelségérzékelőket és a képességjelentést.
 
 <a id="stage-3-passive-candidates-and-read-only-evidence"></a>
 
 ### 3. szakasz. Passzív jelöltek és csak olvasással szerzett bizonyítékok
 
-Add hozzá a passzív diagnosztikával alátámasztott lehetséges útvonalakat vagy firmware-változatokat. Ellenőrizd a diagnosztikában a deklarált és a tényleges eredményt. Egy lefordított illesztő vagy a firmware-ben talált csomópontnév önmagában nem elegendő. A célpanelen a futásidejű interfésznek valóban léteznie kell és elérhetőnek kell lennie.
+Add hozzá a passzív diagnosztikával alátámasztott lehetséges útvonalakat vagy firmware-változatokat. Hasonlítsd össze a megadott és a tényleges eredményeket. A firmware-ben talált név önmagában nem bizonyíték. A panelnek elérhetővé kell tennie az adott elemet, és engedélyeznie kell a használatát.
 
 <a id="stage-4-one-user-visible-hardware-control-at-a-time"></a>
 
-### 4. szakasz. Egyszerre egy látható hardvervezérlő
+### 4. szakasz. Egyszerre egy, a felhasználó számára látható hardvervezérlő
 
-Verziónként egy LED-, gomb-, relé- vagy képernyőmechanizmust tesztelj. A fizikai eredmény legyen megfigyelhető, és legyen az új vezérlőtől független helyreállítási mód. Képernyő-kikapcsolási jelöltnél igazolj helyi ébresztési módot, például érintést vagy fizikai gombot, mielőtt a Home Assistantra vagy a közelségérzékelésre hagyatkozol. A ha-paneld soha nem hagyhatja a panelt elsötétítve és válasz nélkül.
+Revíziónként egy LED-et, gombot, relét vagy képernyővezérlőt tesztelj. Legyen olyan helyreállítási módod, amelyhez nincs szükség az új vezérlőre.
 
-Bemeneti eszköznél ellenőrizd az eseménycsomópontot, a típust, a kódot, a megnyomás és elengedés kezelését, valamint azt, hogy a kizárólagos lefoglalás nem nyom-e el alapvető Android-műveletet. Ne foglalj le bekapcsolási vagy navigációs bemenetet pusztán azért, mert az eseményszáma hihetőnek tűnik.
-
-Reléknél és hálózati feszültségre kapcsolt hardvernél használj helyszínen felügyelt, elektromosan biztonságos próbaterhelést. A kikapcsolást és a bekapcsolást is ellenőrizd. Pusztán látszólagos sysfs-csomópontokból ne következtess fizikai relére.
+- **Képernyő kikapcsolása:** először győződj meg arról, hogy érintéssel vagy fizikai gombbal felébreszthető a panel. A Home Assistantból vagy közelségérzékeléssel történő ébresztés nem elég.
+- **Gombok és egyéb bemenetek:** ellenőrizd az eseménycsomópontot, a típust, a kódot, valamint a megnyomás és az elengedés kezelését. Ellenőrizd, hogy a bemenet kizárólagos lefoglalása nem akadályoz-e egy alapvető Android-műveletet. Soha ne foglalj le bekapcsolási vagy navigációs bemenetet pusztán az eseményszáma alapján.
+- **Relék és hálózati feszültséggel működő hardverek:** maradj a panel mellett, és használj elektromosan biztonságos próbaterhelést. A kikapcsolást és a bekapcsolást is ellenőrizd. Soha ne feltételezd pusztán a sysfs-csomópontok alapján, hogy van relé a panelben.
 
 <a id="stage-5-authority-dependent-behaviour"></a>
 
 ### 5. szakasz. Jogosultságfüggő működés
 
-A deklarált, emelt jogosultságú útvonalat csak a szabványos működés igazolása után teszteld. A tényleges hozzáférést a profildeklarációtól függetlenül ellenőrizd.
-
-A rootra vagy segédszolgáltatásra épülő illesztő maradjon a beépített műveletre és az ellenőrzött paraméterekre korlátozva. Normál hibaesetként teszteld a hiányzó segédszolgáltatást, a megtagadott `su` hozzáférést, az elérhetetlen csomópontot és a szabálytalan visszaolvasott értéket.
+A rootjogosultsággal vagy segédszolgáltatáson keresztül történő hozzáférést csak akkor teszteld, ha a fentiek már mind működnek. Ellenőrizd, hogy elérhető-e az adott hozzáférési mód. Ezután teszteld a hiányzó segédszolgáltatást, a megtagadott `su`-hozzáférést, az elérhetetlen csomópontot és a hibás formátumú visszaolvasott értéket. A műveletnek minden esetben biztonságosan meg kell hiúsulnia.
 
 <a id="stage-6-restart-upgrade-and-recovery"></a>
 
 ### 6. szakasz. Újraindítás, frissítés és helyreállítás
 
-Indítsd újra a ha-paneld-t a profilaktiválási folyamatban. A teljes eszköz szokásos újraindítását csak helyszínen felügyelt hardveren teszteld, ahol az egyébként is biztonságos. Ellenőrizd, hogy a kiválasztott verzió újra elindul, az alkalmazás jelzi az elvesztett jogosultságot, és a kezelőfelület működik sikertelen illesztőpróba után is.
-
-Nézd meg egy szándékosan érvénytelen vagy inkompatibilis jelölt előnézetét, és igazold, hogy a normál munkafolyamattal nem aktiválható. Az 1.0-s panel saját ellenőrzési előnézetének sikeresnek kell lennie a <span lang="en">**Save revision**</span> (Verzió mentése) előtt. A Panel Assistant 1.1 szerkesztőjében futtasd az **Ellenőrzés** műveletet a célpanelen mentés vagy hozzárendelés előtt. Fejlesztői tesztkörnyezetben próbáld ki azt is, hogy egy telepített verzió az alaprendszer frissítése után inkompatibilissé válik, és a panel automatikusan visszatér az utolsó ismerten működő verzióra. Ellenőrizd, hogy képességváltozáskor a Home Assistant felderítéséből eltűnnek az elavult entitások, és megjelennek az újak.
+1. A ha-paneld újraindításához válts az előző profilra, majd vissza. A panelt csak akkor indítsd újra, ha mellette vagy, és az újraindítás egyébként is biztonságos.
+2. Ellenőrizd, hogy a kiválasztott revízió indul-e el újra, az alkalmazás jelzi-e az elvesztett jogosultságot, és a panel helyi oldala sikertelen illesztőprogram-próba után is működik-e.
+3. Ellenőrizd, hogy a képességek változásakor megjelennek-e az új entitások a Home Assistantban, és eltűnnek-e a régiek.
 
 <a id="what-to-record"></a>
 
 ## Mit kell rögzíteni?
 
-Minden tesztelt képességnél hasznos bizonyíték:
+A `http://<panel-ip>:8888/diag` címen elérhető diagnosztika megmutatja a panel azonosító adatait, verzióit és képességeit.
 
-- a panel gyártója, modellje és pontos Android-termékverziószövege,
+- a panel gyártója, modellje és az Android-termékverzió pontos szövege,
 - a profil azonosítója, verziója, revíziója és tartalmi kivonata,
 - a ha-paneld verziója,
 - az Android-verzió és az ABI,
-- a tényleges hozzáférési mód: szabványos Android, segédszolgáltatás, gyártói `su` vagy a kifejezetten megadott másik út,
-- az illesztőválasztást alátámasztó passzív diagnosztikai tények,
+- a ténylegesen elérhető hozzáférési mód: szabványos Android, segédszolgáltatás, gyártói `su` vagy a megadott alternatíva,
+- az illesztőprogram kiválasztását alátámasztó diagnosztikai adatok,
 - a megfigyelt fizikai eredmény és a helyreállítás eredménye,
 - a tesztelt és a fontos, nem tesztelt firmware-verziók,
 - minden hiányzó, megtagadott vagy korlátozott képesség.
 
-Ne tegyél közzé panelcímeket, panelazonosítókat, Wi-Fi-adatokat, MQTT-hitelesítő adatokat, Home Assistant URL-eket vagy tokeneket, irányítópult-tartalmat és privát csomag- vagy alkalmazásadatokat.
+Ne tegyél közzé panelcímeket, panelazonosítókat, Wi-Fi-adatokat vagy MQTT-hitelesítő adatokat. Hagyd ki a Home Assistant URL-jeit, a tokeneket, az irányítópult tartalmát és a privát alkalmazásadatokat.
 
 <a id="troubleshooting"></a>
 
 ## Hibaelhárítás
 
+<a id="the-panel-is-dark-or-unresponsive"></a>
+
+### A panel sötét vagy nem reagál
+
+Hagyd abba a tesztelést. Egy másik eszközről térj vissza a legutóbbi biztosan működő profilra az [1. szakasz](#stage-1-identity-and-matching-only) 6. lépésével. Ha ez nem sikerül, vagy a képernyő sötét marad, az [Elakadt panel helyreállítása](/hu/hardware/guides/rescue-a-stuck-panel/) útmutató alapján állítsd helyre a fényerőt vagy a háttérvilágítást.
+
+Ne tarts meg olyan profilt, amely elsötétítheti a képernyőt úgy, hogy a panel helyben már nem ébreszthető fel.
+
 <a id="the-yaml-will-not-import"></a>
 
 ### A YAML nem importálható
 
-A hibaüzenet mezőútvonala, sor- és oszlopszáma alapján keresd a hibát. Gyakori ok a duplikált kulcs, a behúzás, az ismeretlen mező, a helytelen típusú érték, a nem támogatott felsorolásérték vagy illesztőazonosító, illetve az újabb sémához készült dokumentum. Ismeretlen mezőt ne tegyél át másik szakaszba kerülőútként. A célpanel sémája és illesztőprogram-katalógusa alapján ellenőrizd.
+Keresd meg a hibaüzenetben jelzett mezőútvonalat, sort és oszlopot. Ellenőrizd, nincs-e ismétlődő kulcs, hibás behúzás, ismeretlen mező, helytelen típusú érték, nem támogatott illesztőprogram vagy beállítás, illetve újabb séma. Ellenőrizd a mezőket a [formátumleírás](/hu/reference/profiles/format/) alapján.
 
 <a id="validation-says-the-profile-needs-a-newer-core-or-missing-driver"></a>
 
-### Az ellenőrzés újabb alaprendszert vagy hiányzó illesztőt jelez
+### Az érvényesítés szerint a profilhoz újabb alaprendszer vagy egy hiányzó illesztőprogram szükséges
 
-A jelenlegi ha-paneld-build nem tudja biztonságosan értelmezni a kért viselkedést. Frissíts kompatibilis ha-paneld-kiadásra, vagy szűkítsd a profilt a valóban szükséges mechanizmusokra. Segédszolgáltatás telepítésével vagy root jog megadásával nem adható hozzá az alkalmazásba be nem fordított illesztő.
+Frissíts kompatibilis ha-paneld-kiadásra, vagy távolítsd el azt, amire a profilnak nincs szüksége. Segédszolgáltatás telepítésével vagy rootjogosultság megadásával nem adható hozzá hiányzó illesztőprogram.
 
 <a id="the-profile-does-not-match"></a>
 
 ### A profil nem illeszkedik
 
-Hasonlítsd össze pontosan a vázlat eszközazonosító adatait a szabállyal. Számítanak a gyártói írásjelek és a termékverzió formátuma is. Tág SoC-azonosító hozzáadása helyett javítsd a szűk szabályt. A beépített profilok döntetlenje esetén a panel a Generic profilra vált. A prioritások vaktában növelése helyett javítsd a bizonyítékokat és azt az ágsorrendet, amelyben a pontos szabály a tartalék elé kerül. Helyi vagy közösségi verzióhoz a prioritástól függetlenül kifejezett kiválasztás kell.
+Hasonlítsd össze pontosan a [vázlat eszközazonosító adatait](/hu/reference/profiles/#starting-from-generic) a szabállyal. Számítanak a gyártói írásjelek és a termékverzió formátuma is. A pontosabb szabályt javítsd ki, ne adj meg túl általános alternatív nevet a chiphez. Ha két beépített profil azonos eredményt ér el, a panel a Generic profilt használja. Javítsd a sorrendet úgy, hogy a pontos szabály megelőzze a tartalékszabályt.
+
+A panel soha nem választ helyi vagy közösségi profilt az illesztési prioritás alapján. Önálló panelen neked kell aktiválnod a profilt. A kezelt panel a hozzá rendelt profilt vagy a rá vonatkozó megosztott alapértelmezést követi.
 
 <a id="the-profile-validates-but-a-capability-is-unavailable"></a>
 
 ### A profil érvényes, de egy képesség nem érhető el
 
-Az ellenőrzés a deklarációt és a paramétereket igazolja, nem a fizikai hardvert. Nézd meg az élő próba eredményét és a hozzáférés állapotát. Lehet, hogy a csomópont nincs jelen ezen a firmware-en, a SELinux megtagadja a hozzáférést, a deklarált emelt útvonal nem elérhető, vagy a bolti modellből hiányzik egy rokon változatban meglévő hardver.
+Nézd meg a **Képességek** kártyát az [állapotoldalon](/hu/home-assistant/connect-a-panel/#open-the-status-page). Lehet, hogy a firmware-ből hiányzik a csomópont, az Android biztonsági rendszere (SELinux) megtagadja az alkalmazás hozzáférését, vagy nem érhető el az emelt jogosultságú hozzáférési mód. Az is lehet, hogy a modelledből hiányzik az adott hardver.
 
 <a id="activation-returns-pending-and-the-page-disconnects"></a>
 
-### Az aktiválás függőben marad, és az oldal kapcsolata megszakad
+### Az aktiválás függőben lévő állapotot jelez, és megszakad a kapcsolat az oldallal
 
-A szolgáltatás újraindulása alatt rövid megszakadás várható. A kiadott 1.0-s <span lang="en">**Profile**</span> lap lekérdezi az állapotot és a katalógust. Kapcsolódj vissza ugyanahhoz a panelhez, és ellenőrizd, hogy a jelölt aktív lett, rövid időre függőben maradt vagy automatikusan visszagördült. A Panel Assistant 1.1 szerkesztőjében újracsatlakozás után nézd meg a jelentett futó verziót. Mentett hozzárendelés önmagában nem igazolja az aktiválást.
+Az alkalmazás újraindulása közben normális a kapcsolat rövid megszakadása. Csatlakozz újra, és ellenőrizd, hogy az új profil aktív-e, még függőben van-e, vagy automatikusan visszaállt-e az előző profil. Az 1.1-es verzióban ellenőrizd, hogy a panel jelentése szerint melyik verzió fut. A mentett hozzárendelés önmagában nem igazolja az aktiválást.
 
 <a id="the-candidate-auto-rolled-back"></a>
 
-### A jelölt után automatikusan visszaállt az előző verzió
+### Az új profil helyett automatikusan visszaállt az előző profil
 
-Hagyd aktívan az utolsó ismerten működő verziót. Központilag kezelt panelen ellenőrizd, hogy egy hozzárendelés vagy megosztott alapértelmezés felülbírálhatja vagy megakadályozhatja-e a helyreállítást. Exportáld vagy őrizd meg a sikertelen jelöltet, és nézd át az aktiválás diagnosztikáját, mielőtt új verziót készítesz belőle. Ugyanazokat a bájtokat ne aktiváld újra és újra. Szűkítsd a változtatást egy képességre, ellenőrizd a követelményeket és a jogosultságokat, majd tesztelj újra.
+1. Hagyd aktívan a legutóbbi biztosan működő revíziót. Az 1.1-es verzióban ellenőrizd, hogy egy hozzárendelés vagy megosztott alapértelmezés felülbírálhatja vagy megakadályozhatja-e a helyreállítást.
+2. Exportáld vagy őrizd meg a sikertelen profilt, és nézd át az aktiválás diagnosztikáját. Ne aktiváld újra és újra ugyanazt a fájlt.
+3. Szűkítsd a módosítást egyetlen képességre, ellenőrizd a követelményeit és a szükséges jogosultságot, majd teszteld új revízióként.
 
 <a id="a-save-preview-or-activation-is-stale"></a>
 
 ### Elavult a mentés előnézete vagy az aktiválás
 
-Ha az 1.0-s <span lang="en">**Profile**</span> lapon lejárt az előnézet, ellenőrizd újra a változatlan YAML-t, majd ismételd meg a <span lang="en">**Save revision**</span> műveletet. A panel saját mentése rövid életű, egyszer használható, a pontos YAML-bájtokhoz kötött tokent használ. Ha az aktiválás szerint elavult a katalógusverzió, frissítsd a katalógust, hasonlítsd össze újra az adatokat, majd próbáld újra aktiválni a pontosan megvizsgált verziót. A Panel Assistant 1.1 szerkesztőjében, ha másvalaki már előreléptette a megosztott verziót, töltsd újra és hasonlítsd össze ismét, vagy a **Másolat szerkesztése** művelettel őrizd meg a vázlatot önállóan.
+- **1.0, mentés:** érvényesítsd újra a változatlan YAML-t, majd próbáld újra a **Revízió mentése** műveletet.
+- **1.0, aktiválás:** frissítsd a katalógust, ismételd meg az összehasonlítást, majd pontosan azt a revíziót aktiváld, amelyet megvizsgáltál.
+- **1.1:** ha valaki más módosította a megosztott profilt, töltsd újra, és ismételd meg az összehasonlítást. Ha meg szeretnéd őrizni a saját vázlatodat, válaszd inkább a **Másolat szerkesztése** műveletet.
 
 <a id="the-local-profile-catalogue-is-full"></a>
 
 ### Megtelt a helyi profilkatalógus
 
-Exportáld a még szükséges verziókat, majd töröld az elavult inaktív helyi verziókat. A katalógus korlátozza az összes verzió, az egy profilazonosítóhoz tartozó verziók és az összes YAML-bájt mennyiségét. Az aktív, függőben lévő és utolsó ismerten működő verzió nem törölhető. Védett helyreállítási cél megszüntetése előtt aktiválj és igazolj egy helyettesítő verziót.
+Az 1.0-s verzióban exportáld a még szükséges revíziókat, majd töröld a régi, inaktív helyi revíziókat a **Profil** lapon. Az aktív, a függőben lévő és a legutóbbi biztosan működő revízió nem törölhető.
+
+Az 1.1-es panelalkalmazás eltávolítja a profil régebbi importált revízióit, amint elindul a Panel Assistantból származó újabb revízió. A helyreállításhoz szükséges revíziókat megtartja. Az **Ezen verzió törlése…** művelet csak a Home Assistant példányát távolítja el.
 
 <a id="home-assistant-still-shows-a-removed-entity"></a>
 
 ### A Home Assistant még mutatja az eltávolított entitást
 
-Várd meg, amíg az újraindított panelalkalmazás újracsatlakozik, és eljut a takarítás a Home Assistanthoz. Offline panelnél ez még nem történhet meg. Kézi entitástörlés előtt ellenőrizd, hogy a panel csatlakozik.
-
-<a id="the-panel-is-dark-or-unresponsive"></a>
-
-### A panel sötét vagy nem reagál
-
-A profilkísérlet folytatása helyett azonnal használd a bevált helyi helyreállítási módot. Állítsd helyre a fényerőt vagy a háttérvilágítást, és az utolsó ismerten működő profilt. Nem elfogadható olyan jelölt, amely után a sötét panel helyben már nem ébreszthető fel, még akkor sem, ha normál esetben a Home Assistantból távolról felébreszthető.
+Az entitások kézi törlése előtt várd meg, amíg a panel újracsatlakozik.
