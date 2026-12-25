@@ -241,7 +241,8 @@ test(
         refs: git('for-each-ref', '--format=%(refname) %(objectname)'),
         head: git('rev-parse', 'HEAD'),
         index: readFileSync(join(gitDir, 'index')).toString('base64'),
-        objects: git('count-objects', '-v'),
+        // Without the disk size, which some file systems settle only after the write.
+        objects: git('count-objects', '-v').replace(/^size: .*\n/m, ''),
       });
       const before = snapshot();
       const run = spawnSync(process.execPath, ['--test', fileURLToPath(import.meta.url)], {
