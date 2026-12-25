@@ -51,20 +51,21 @@ sidebar:
 2. This turns on **network ADB on TCP port 5555** and USB debugging. Both come back after every reboot.
 3. [Install over the network](/install/installing-ha-paneld/#over-the-network).
 
-This route was confirmed by inspecting international firmware `4.8.0` to `4.9.6`, without testing it on a panel. Owner reports cover `4.6.0` and `4.7.0`. If a panel becomes stuck, see [Rescue a stuck panel](/hardware/guides/rescue-a-stuck-panel/).
+This route was confirmed by inspecting international firmware `4.8.0` to `4.9.6`, without testing it on a panel. Checks on real panels come only from owner reports on `4.6.0` and `4.7.0`. If a panel becomes stuck, see [Rescue a stuck panel](/hardware/guides/rescue-a-stuck-panel/).
 
 ## What works
 
-- **Installing:** one owner reported a smooth, working install, before app version 1.0.5.
-- **Relays:** panel app 1.0.5 or later switches both.
-- **Zigbee:** the panel app has no Zigbee control on the Gen2.
-- **Proximity:** guided setup could not be completed on two owner units with 1.0.6, after they moved from the first-generation profile. Version 1.0.7 adds the light and proximity sensors to the Gen2 profile and can reuse a compatible saved calibration. The owner's report predates 1.0.7.
+- **Installing:** one owner reported a smooth, working install before panel app 1.0.5. An owner also has 1.0.6 installed on two panels.
+- **Relays:** Panel Assistant's panel app 1.0.5 or later recognises the Gen2 and switches both.
+- **Zigbee:** the panel app has no Zigbee control on the Gen2. You lose the 86P's [Zigbee router switch](/hardware/panels/sonoff/#zigbee-gateway), which extends a Zigbee network.
+- **Proximity (waking as you approach):** use panel app 1.0.7 or later, then run [guided setup](/manage/adaptive-proximity/#guided-setup). That version adds the light and proximity sensors to the Gen2 profile and can reuse a compatible saved calibration.
+- **Proximity on 1.0.6:** an owner could not complete setup on two panels after they moved from the first-generation profile. No owner report here covers 1.0.7.
 
 If your Gen2 behaves differently, send a [bug report or support report](https://github.com/panel-assistant/android/issues/new/choose).
 
 ## Specifications
 
-Sold for the EU 86 mm wall box as NSPanel Pro Gen2 in black (NSPanel86PB-Relay) and white (NSPanel86PW-Relay). The 86P runs Android 8.1.
+Sold for the EU 86 mm wall box as NSPanel Pro Gen2 in black (NSPanel86PB-Relay) and white (NSPanel86PW-Relay). The older 86P runs Android 8.1.
 
 |         |                                                                                                                                                   |
 | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -92,4 +93,4 @@ fxsml reported these facts from two units in [android #227](https://github.com/p
 | Proximity signal                                       | binary 0 or 1 through Android's sensor; a ranged raw value in `/sys/class/st_psensor/psensor_value` |
 | [System WebView](/hardware/guides/update-the-webview/) | 131.0.6778.200 installed; whether that is stock or updated is not established                       |
 
-The resting proximity value differs between units.
+The resting proximity value differs between units, so only the change from rest matters.

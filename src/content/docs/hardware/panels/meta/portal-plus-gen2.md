@@ -26,10 +26,10 @@ Follow the steps for the tested [Portal 10" (2nd gen)](/hardware/panels/meta/por
 1. Read [Before you buy](/hardware/panels/meta/portal-10-gen2/#before-you-buy). The Meta account must stay signed in, and by default ADB is lost on restart.
 2. [Enable ADB](/hardware/panels/meta/portal-10-gen2/#enabling-adb).
 3. [Install Panel Assistant](/hardware/panels/meta/portal-10-gen2/#installing-panel-assistant).
-4. Turn on the optional **Keep USB ADB on** setting, which can turn USB debugging back on after a restart. Network debugging is still lost.
-5. [Send in the device codename](https://github.com/panel-assistant/ha-integration/issues/new?template=owner_hardware_report.md) your Portal reports. We have not seen it for this model.
+4. Optional: turn on **Keep USB ADB on**, on the panel's **Configure** page under advanced **System** settings. It needs the Meta Portal family profile. After a restart it can turn USB debugging back on, but not network debugging.
+5. [Send in the device codename](https://github.com/panel-assistant/ha-integration/issues/new?template=owner_hardware_report.md) your Portal reports. We have not seen one from this model ourselves.
 
-If your Portal+ reports `cipher` or `omni`, the app uses the Meta Portal family profile. Otherwise it uses the Generic profile. Community research reports `cipher` for this model.
+The app [picks its profile](/hardware/panels/meta/#how-to-tell-which-model-you-have) by itself. If your Portal+ reports `cipher` or `omni`, it uses the Meta Portal family profile. Otherwise it uses the Generic profile. Community research reports `cipher` for this model.
 
 If you get stuck, the 10" model's [factory reset](/hardware/panels/meta/portal-10-gen2/#recovery-factory-reset) is expected to work here too. It erases everything.
 
@@ -44,13 +44,13 @@ If you get stuck, the 10" model's [factory reset](/hardware/panels/meta/portal-1
 | Privacy | Camera and microphone off button, built-in camera cover |
 | Network | Dual-band Wi-Fi, Bluetooth 5.1                          |
 
-The rotating 15.6 in model is the [Portal+ (1st gen)](/hardware/panels/meta/portal-gen1/).
+To compare, see the [10" model's specifications](/hardware/panels/meta/portal-10-gen2/#specifications). The rotating 15.6 in model is the [Portal+ (1st gen)](/hardware/panels/meta/portal-gen1/).
 
 ## Firmware
 
 The [firmware catalogue](/hardware/firmware/builds/meta-portal-plus-gen2/) lists builds and downloads.
 
-Community research lists firmware `4051355900018050`, kernel `4.9.227-perf+`, as a tested target for CVE-2026-43499. We have not tested it; see [its limits and source](/hardware/panels/meta/#cve-2026-43499-and-community-provisioning).
+Community research lists firmware `4051355900018050`, kernel `4.9.227-perf+`, as a tested target for CVE-2026-43499. Panel Assistant does not need it, and we have not tested it; see [its limits and source](/hardware/panels/meta/#cve-2026-43499-and-community-provisioning).
 
 ## Sources
 

@@ -27,7 +27,7 @@ If the dashboard is the wrong size, change **Zoom (%)** or see [display sizing](
 
 The filter makes Home Assistant send the panel only the entities its dashboard uses. This is usually the [biggest improvement on a slow panel](/manage/performance/). It works only with the built-in renderer.
 
-The filter can miss entities that custom cards or templates need, which leaves cards missing or stale. To receive every entity again, turn off **Entity filtering** on the Configure page and reload the dashboard.
+The filter can miss entities that custom cards or templates need, which leaves cards missing or stale. To receive every entity again, turn off **Entity filtering** on the Configure page, if shown, and reload the dashboard. If Panel Assistant 1.1 manages the filter, pin the missing entity instead.
 
 ### Automatic workflow
 
@@ -41,7 +41,9 @@ The filter can miss entities that custom cards or templates need, which leaves c
 
 ![The Entities tab of the panel's web interface, showing the entity subscription filter, the currently subscribed entities and the suggested entities](/screenshots/ui-entities-dark.png)
 
-In Panel Assistant 1.1, with the 1.1 panel app, Panel Assistant can take over the filter. The **Entities** tab and the **Entity filtering** setting then go away. Open **Panel Assistant** in the sidebar, then **All panels → Entity filter**, and choose the dashboard.
+In Panel Assistant 1.1, with the 1.1 panel app, Panel Assistant can take over the filter once **Entity filtering** is on. The **Entities** tab and the **Entity filtering** setting then go away.
+
+Open **Panel Assistant** in the sidebar, then **All panels → Entity filter**, and choose the dashboard. If a card goes missing or stops updating, [pin its entity there](/manage/performance/#if-panel-assistant-manages-the-filter).
 
 ### Templates and manual pins
 
@@ -75,21 +77,21 @@ Pull down from the very top edge of the screen to reload the dashboard. On the 1
 
 These controls are in the advanced settings on the Configure page:
 
-| Configure option                                             | What it does                                                                                                                                                                                                                           |
-| ------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Hide Home Assistant navigation (native)** (off by default) | Asks Home Assistant to hide its navigation. Built-in renderer only. Does not lock Android.                                                                                                                                             |
-| **Hide Android system bars** (on by default)                 | Hides Android's status and navigation bars. Swipe from an edge to show them. Built-in renderer only. Does not stop someone leaving the app.                                                                                            |
-| **Lock Android to dashboard** (off by default)               | Hides Android's system bars and returns to the dashboard within about three seconds when another app or Recents opens. Needs root and network debugging. Deters casual use; it is not a security boundary against a determined person. |
+| Configure option                                             | What it does                                                                                                                                                                                                                                                                                            |
+| ------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Hide Home Assistant navigation (native)** (off by default) | Asks Home Assistant to hide its navigation. Built-in renderer only. Does not lock Android.                                                                                                                                                                                                              |
+| **Hide Android system bars** (on by default)                 | Hides Android's status and navigation bars. Swipe from an edge to show them. Built-in renderer only. Does not stop someone leaving the app.                                                                                                                                                             |
+| **Lock Android to dashboard** (off by default)               | Hides Android's system bars and returns to the dashboard within about three seconds when another app or Recents opens. Needs [root and network debugging](/hardware/guides/root-access/), and has no effect without root. Deters casual use; it is not a security boundary against a determined person. |
 
 Turn on **Hide Home Assistant navigation (native)** only once nobody needs that navigation on the panel.
 
 Before you turn on **Lock Android to dashboard**, test the ways out:
 
 - the Configure page;
-- the **Android dashboard lock** switch on the panel's device in Home Assistant, which you must enable first;
+- the **Android dashboard lock** switch on the panel's device in Home Assistant, which is created disabled, so enable it first;
 - `adb`;
 - seven rapid taps in the top-left corner;
-- the 60-second unlocked window after a reboot.
+- the 60-second unlocked window after a reboot, before the lock applies again.
 
 With the 1.1 panel app and integration, **All panels → Settings → Built-in renderer** sets shared values. They cover dashboard theme, idle return, Android system bars and Home Assistant navigation. A panel can keep its own value.
 

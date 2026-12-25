@@ -16,7 +16,7 @@ Successful removal also deletes the panel from Home Assistant. If the Repair ask
 
 ## Panel app too old
 
-Open Home Assistant Updates, install the app update for this panel and wait for it to reconnect. If none is offered, follow the [guide for a panel that cannot be updated](/manage/updates-and-recovery/#a-panel-that-cannot-be-updated). Do not install an older version blindly.
+Open Home Assistant Updates, install the app update for this panel and wait for it to reconnect. If none is offered, follow the [guide for a panel that cannot be updated](/manage/updates-and-recovery/#a-panel-that-cannot-be-updated). Do not guess by installing an older version.
 
 <a id="old-app-needs-090"></a>
 
@@ -57,6 +57,8 @@ Panel Assistant 1.0 and later cannot move the old ha-paneld app automatically. R
    Check that the dashboard loads and the panel connects in Home Assistant. Then update automations that use the old entities.
 
 ## Panel permissions
+
+Some panel features cannot work until Android allows them. The dashboard still works.
 
 1. At the panel, open Android Settings → Apps → Panel Assistant. Allow camera, microphone and notifications where listed.
 2. Under Special app access, allow Modify system settings and Display over other apps.
@@ -183,7 +185,7 @@ The installation stopped before anything on the panel was changed. Add the panel
 
 ## Installer failure: preflight rejected
 
-The app was not installed because the panel did not pass a check. Fix the problem named in the Support report. Then choose **Try again** if the panel and selected release still match.
+The app was not installed because the panel did not pass a check. Fix the problem named in the Support report. Check that the panel and release are still the ones you want, then choose **Try again**.
 
 ## Installer failure: artifact rejected
 
@@ -191,7 +193,7 @@ The app was not installed because the release could not be verified or prepared.
 
 ## Installer failure: transport failed
 
-Home Assistant could not finish transferring or installing the app. Restore the panel’s connection, then choose **Try again**.
+Home Assistant could not finish transferring or installing the app. Restore the panel’s connection, then choose **Try again**. Panel Assistant checks the panel before it continues.
 
 ## Installer failure: install failed
 
@@ -215,7 +217,7 @@ Home Assistant got no answer from the app on TCP port 8888.
 
 Panel Assistant cannot tell whether the failed attempt changed the panel. Do not uninstall, clear app data or reset the panel to clear the message.
 
-Look at the panel and open the Repair’s Support report. Choose **Try again** only after checking both.
+Check whether Panel Assistant is on the panel, and read the Repair’s Support report. Choose **Try again** only after checking both.
 
 ## Installer failure: verification required
 
@@ -225,7 +227,7 @@ Do not uninstall, clear app data or reset the panel to clear the message. Look a
 
 ## Installer failure: update
 
-Home Assistant could not confirm that the update completed. The app may already be updated while its browser engine is not. Do not uninstall or reset the panel while you are unsure.
+Home Assistant could not confirm that the update completed. The app may already be updated while its browser engine (WebView) is not. Do not uninstall or reset the panel while you are unsure.
 
 1. If the Repair offers **Allow updates**, use it to approve Home Assistant on the panel.
 2. Read the Support report and fix the connection or installation problem it gives.
@@ -241,11 +243,11 @@ Fix the cause given in the Support report. Check that the panel and release are 
 
 ## Panel address unreachable
 
-Home Assistant can still control the panel, but the panel’s saved address stopped answering. Reconnect the panel to your network, or add the same panel again at its current address. Do not bypass the identity check.
+Home Assistant can still control the panel, but the panel’s saved address stopped answering. Reconnect the panel to your network, or [add the same panel again](/install/installing-ha-paneld/) at its current address. Do not approve a different panel at that address.
 
 ## Panel address unverified
 
-Home Assistant can still control the panel, but it could not verify the panel’s address. Reconnect the panel to your network, or add the same panel again at its current address. Do not bypass the identity check.
+Home Assistant can still control the panel, but it could not verify the panel’s address. Reconnect the panel to your network, or [add the same panel again](/install/installing-ha-paneld/) at its current address. Do not approve a different panel at that address.
 
 ## Panel identity mismatch
 
@@ -320,7 +322,7 @@ If it belongs on the other server, leave its settings alone and ignore this Repa
 
 The panel has not accepted the same entity-filter update for at least 30 minutes. Its dashboard keeps using the previous set of entities. This Repair comes with Panel Assistant 1.1.
 
-Open **Entities** from the Repair. Search for an entity you expected the change to add or remove, to see whether the panel receives it now.
+Open **Entities** from the Repair. Search for an entity you expected the change to add or remove, to see whether the panel receives it now. The Repair clears when the panel accepts the update.
 
 ## Entity filter analysis unavailable
 

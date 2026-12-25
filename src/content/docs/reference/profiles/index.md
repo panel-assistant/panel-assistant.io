@@ -6,7 +6,7 @@ sidebar:
   order: 0
 ---
 
-A profile is a YAML file. It tells ha-paneld how to recognise a panel model and which built-in drivers to allow.
+A profile is a YAML text file. It tells the panel app, ha-paneld, how to recognise a panel model and which built-in drivers to allow.
 
 - **Panel Assistant 1.1 with the 1.1 panel app:** [use the Profiles editor in Home Assistant](#panel-assistant-11).
 - **Panel app 1.0:** [use the panel's Profile page](#panel-app-10).
@@ -16,10 +16,12 @@ Read the [testing checklist](/reference/profiles/testing/) first. Someone must b
 ## Panel Assistant 1.1
 
 1. In Home Assistant, open **All panels** → **Profiles**.
-2. Select **New profile**, then replace the starter text with your YAML or an [example](#examples). Do not paste over the profile shown when the page opens; it may be in use.
+2. Start your profile. Do not paste over the profile shown when the page opens; it may be in use.
+   - **New:** select **New profile**, then replace the starter text with your YAML or an [example](#examples).
+   - **Changing an existing one:** open it, select **Edit a copy**, then change the copy.
 3. Under **Check on**, choose the panel, then select **Check**. Review the validation and comparison; nothing changes yet.
-4. Saving a change to a shared profile can update every panel assigned to it, including offline ones when they reconnect. Select **Save profile** to store it in Home Assistant. A new independent profile needs an assignment before a panel uses it.
-5. With someone at the panel, use the **Try on** button that names it to test an independent profile.
+4. Saving a change to a shared profile can update every panel assigned to it, including offline ones when they reconnect. Select **Save profile** to store it in Home Assistant. A new or copied profile needs an assignment before a panel uses it.
+5. With someone at the panel, use the **Try on** button that names it to test your new or copied profile.
 6. When the app returns, check the running revision and capabilities.
 
 To go back, find the panel under **Your panels** and choose **Automatic**, or the profile it used before. **Roll back to last working profile**, under **Recovery**, stays off while the panel has a profile you chose for it.
@@ -36,14 +38,14 @@ To go back, find the panel under **Your panels** and choose **Automatic**, or th
 
 ## Starting from Generic
 
-`Generic` is the fallback for a panel ha-paneld does not recognise. It uses only ordinary Android checks and safe probes.
+`Generic` is the fallback for a panel ha-paneld does not recognise. It uses ordinary Android checks and safe probes. It does not assume vendor hardware such as relays, buttons or radios.
 
 1. On the 1.0 **Profile** page, select **Generate device draft**. It records the panel's fingerprint and marks unknown values.
 2. The draft opens read-only. Select **Copy draft to edit**.
 3. Add an ID with an author or organisation prefix, such as `org.example.wallpanel-x1`. Add the version, author, source, licence, maturity level, tested firmware range and known limitations.
 4. Match the exact vendor model or product version. Avoid chip names such as `px30`, `rk3326`, `rk3566` or `rk3576`, which unrelated panels may share. See [match rules](/reference/profiles/format/#match-rules).
 5. Leave unknown hardware absent or marked unknown. A filename, shop listing or kernel driver does not prove the hardware exists.
-6. Add one capability at a time, with evidence. Take each through steps 4 to 7 of [Panel app 1.0](#panel-app-10) before adding the next.
+6. Add one capability at a time, with evidence. The [test stages](/reference/profiles/testing/#staged-test-sequence) say what to check. Take each through steps 4 to 7 of [Panel app 1.0](#panel-app-10) before adding the next.
 
 Before sharing a draft or report, remove panel names, addresses, Home Assistant details, credentials and dashboard content. See [privacy and redaction](/reference/profiles/sharing/#privacy-and-redaction).
 
@@ -51,7 +53,7 @@ Before sharing a draft or report, remove panel names, addresses, Home Assistant 
 
 - [`minimal-community.yaml`](https://github.com/panel-assistant/android/blob/main/docs/profiles/examples/minimal-community.yaml) is a starting point for a fictional panel. Change its ID, provenance, fingerprint, tested firmware and limitations before checking it.
 - [Bundled profiles](https://github.com/panel-assistant/android/tree/main/app/src/main/assets/device-profiles) are complete examples. Do not copy their privileged drivers or update artifacts without hardware evidence.
-- [Community profiles](/reference/profiles/community/) are files you import yourself.
+- [Community profiles](/reference/profiles/community/) are files you import yourself. That page says what to check before you use one.
 
 ## What a profile can do
 
@@ -59,7 +61,7 @@ A profile can set matching rules, hardware facts, firmware variants, display rec
 
 A profile cannot add executable code, shell commands, helper-daemon verbs, kernel ioctls, native libraries or a new hardware protocol.
 
-A profile does not grant root or install the root helper. A privileged driver stays unavailable unless its route works on the running panel.
+A profile does not grant root or install the root helper. A privileged driver stays unavailable unless the access it needs works on the running panel.
 
 Do not root a panel just to satisfy a profile. Dashboards, pairing and ordinary Android controls work without [root access](/hardware/guides/root-access/).
 

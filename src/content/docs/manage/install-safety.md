@@ -1,6 +1,6 @@
 ---
 title: Install safety
-description: How to back up a panel, what is backed up before an update, and why an interrupted install is safe to run again.
+description: How to back up a panel, what is backed up before an update, and what to do if an install stops part way.
 ---
 
 <span id="backed-up-before-every-update"></span>
@@ -16,7 +16,7 @@ Always make a full backup before removing the app or clearing its data. Make one
 
 To restore it, open **Install**, then **Restore**.
 
-The backup holds settings, durable panel state and the profile catalogue. It also holds the Home Assistant Companion login if **Include Home Assistant Companion login** is available and checked. After a restore, the panel learns its entity catalogue and its proximity and ambient histories again.
+The backup holds settings, saved panel state and the profile catalogue. It also holds the Home Assistant Companion login if **Include Home Assistant Companion login** is available and checked. After a restore, the panel learns its entity catalogue and its proximity and ambient histories again.
 
 Panel Assistant tries to back up settings before each app update from Home Assistant. If that backup fails:
 
@@ -25,18 +25,18 @@ Panel Assistant tries to back up settings before each app update from Home Assis
 
 ## If an install stops part way
 
-If Home Assistant cannot tell how far an install got, it stops and says so. [Find your message in Troubleshooting](/manage/troubleshooting/#a-network-install-stopped-partway) before you try again.
+You can run it again, but check for a message first.
 
-Otherwise, run it again:
-
-- **Over USB:** the installer keeps its progress in your browser. It checks the interrupted step, then carries on.
-- **Over the network:** add the panel again with the same address.
+- **Over the network:** if Home Assistant shows a message, [find it in Troubleshooting](/manage/troubleshooting/#a-network-install-stopped-partway) and follow its steps. Otherwise, add the panel again with the same address. Home Assistant checks the panel before it changes anything.
+- **Over USB:** follow any instructions the installer shows. If you closed it, reopen it from Home Assistant in the same browser. It checks the interrupted step, then carries on.
 
 ## If the panel app is already installed
 
 - **Over the network:** Home Assistant connects the panel and installs nothing.
-- **Over USB:** the installer finishes setup if the exact selected build is installed. It reconnects any other build without updating it.
+- **Over USB:** if the panel has the exact version you selected, the installer finishes setup. It reconnects any other version without [updating it](/manage/updates-and-recovery/).
 
 ## What Panel Assistant leaves alone
+
+An install makes the app the panel's home screen and changes some Android settings. Read [what setup changes](/install/installing-ha-paneld/#on-the-panel) before you start.
 
 Panel Assistant never roots a panel or changes its firmware. On some rooted panels you can [back up the firmware yourself](/hardware/guides/firmware-backup-and-restore/).

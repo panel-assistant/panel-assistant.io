@@ -7,7 +7,7 @@ This feature comes with Panel Assistant 1.1.
 
 1. On the panel's **Configure** page, open the advanced settings and turn on **Panel notifications** in the System section.
 2. In Home Assistant, open **Tools → Actions** and type `panel_assistant`. Find your panel's action: `notify.panel_assistant_`, then the panel's name and a code.
-3. Use that action in an automation. An existing Companion app automation needs only its notify action changed.
+3. Use that action in an automation. You can reuse the message and options from a Companion app automation. A video, an attachment or a reply button makes the action fail.
 
 <img class="light:sl-hidden" src="/screenshots/notification-garage-dark.png" width="480" height="480" alt="A time-sensitive notification card, Garage door open, with Close it, Leave open and Dismiss buttons, over a dark dashboard">
 <img class="dark:sl-hidden" src="/screenshots/notification-garage-light.png" width="480" height="480" alt="A time-sensitive notification card, Garage door open, with Close it, Leave open and Dismiss buttons, over a light dashboard">
@@ -55,16 +55,15 @@ automation:
 
 Set `interruption-level` under `push`.
 
-| Level              | On the panel                                                |
-| ------------------ | ----------------------------------------------------------- |
-| `passive`, or none | Without buttons, appears only in the Notifications list     |
-| `active`           | A small notice for 5 seconds, or a card if it has a picture |
-| `time-sensitive`   | A card for 10 seconds                                       |
-| `critical`         | A card for 20 seconds, edged in red                         |
+| Level                           | On the panel                      |
+| ------------------------------- | --------------------------------- |
+| `passive`, `active` or none set | A card                            |
+| `time-sensitive`                | A card, with a chime              |
+| `critical`                      | A card edged in red, with a chime |
 
-A message with buttons is always a card. It stays until someone deals with it or its `timeout` passes. Notifications do not wake the screen or light an LED.
+Every message lights a dark screen. The card stays until someone deals with it, its `timeout` passes or Home Assistant removes the message. For an everyday message that should leave by itself, set `timeout`.
 
-Panels that support notification audio can play a chime for `time-sensitive` and `critical` messages. This needs version 1.1 of both the panel app and the integration.
+Notifications do not light an LED. Only panels that support notification audio can play the chime. It needs version 1.1 of both the panel app and the integration.
 
 ## Options
 
@@ -80,11 +79,11 @@ Put these beside `tag` in the example.
 
 The picture must come from your own Home Assistant, at most 1024 pixels on each side and 2 MiB. A larger picture is skipped.
 
-Text appears without Markdown. Long text may be shortened on the card, but not in the Notifications list.
+The card shows text as written, without Markdown. Long text may be shortened on the card, but not in the Notifications list.
 
 ## Close or dismiss a message
 
-- **Close** puts the card away and leaves the message in Home Assistant's **Notifications** list.
-- **Dismiss** removes the message from every dashboard and fires the `mobile_app_notification_cleared` event.
+- **Close** puts the card away and leaves the message in Home Assistant's **Notifications** list. A card with your own buttons has no **Close**.
+- **Dismiss** removes the message from every dashboard. If you added buttons, it also fires the `mobile_app_notification_cleared` event.
 
 The panel may have missed a listed message while offline.

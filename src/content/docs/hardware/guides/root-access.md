@@ -11,19 +11,20 @@ The panel app installs and runs without root. For the [extras that need root](#w
 ## Before you change anything
 
 :::caution
-Get adb working reliably before disabling any vendor launcher, settings or other app, or you can be locked out.
+Get adb working reliably before disabling any vendor home screen (launcher), settings or other app, or you can be locked out.
 :::
 
 - **Authorise your computer's adb key**, ideally with adb over the network.
 - **Keep a way to navigate.** If the panel has no buttons, use the panel app's navigation actions for Back and Recents.
-- **Back up first.** On a rooted Rockchip panel, [take a partition backup](/hardware/guides/firmware-backup-and-restore/) before modifying firmware.
+- **Back up before modifying firmware.** Once a Tuya TPA10 or Electron WF1589T is rooted, [back up its firmware](/hardware/guides/firmware-backup-and-restore/). For an NSPanel Pro, Smatek S9E or Shelly, read the [per-panel notes](/hardware/guides/firmware-backup-and-restore/#per-panel-notes) instead.
+- **Know the way back.** If the panel gets stuck, follow [Rescue a stuck panel](/hardware/guides/rescue-a-stuck-panel/).
 - **Be at the panel if it has a PIN.** Some routes need `adb disable-verity`, which reboots the panel. Its apps cannot start until someone enters the PIN.
-- **Check [vendor updates](/hardware/firmware/#firmware-updates-and-capabilities) before installing or deferring.** They can undo access changes, but also fix security flaws.
+- **Check [vendor updates](/hardware/firmware/#firmware-updates-and-capabilities) before installing or [pausing them](/hardware/guides/firmware-backup-and-restore/#stop-unwanted-updates).** They can undo access changes, but also fix security flaws.
 
 ## Routes by panel
 
 - **[Sonoff NSPanel Pro](/hardware/panels/sonoff/#gaining-adb-and-root-access)**: No adb password; the `userdebug` build allows `adb root`. Developer mode access varies with eWeLink firmware.
-- **[Tuya TPA10](/hardware/panels/tuya/tpa10/#gaining-adb-and-root-access)**: adb is password-protected. On the tested `2.6.8-beta.33` build, use the USB diagnostics app; `su` is already present. Owners report no `su` on `2.9.604` and `3.0.605`.
+- **[Tuya TPA10](/hardware/panels/tuya/tpa10/#gaining-adb-and-root-access)**: adb is password-protected. On the tested `2.6.8-beta.33` build, use the panel's own diagnostics app over USB; root (`su`) is already present. Owners report no `su` on `2.9.604` and `3.0.605`.
 - **[Electron WF1589T](/hardware/panels/electron/wf1589t/#gaining-adb-and-root-access)**: The `userdebug` build allows `adb root`. The app drives the LED without root.
 - **[Electron WF2489T (ZHICAI SMT1019)](/hardware/panels/electron/wf2489t/#root-access-by-firmware-build)**: The retail production build has no root; the supplier `userdebug` build does.
 - **[SMT156](/hardware/panels/electron/smt156/)**: The reported installation has no `su` that apps can use. USB `adb root`, vendor engineering mode and persistent unlock are untested.

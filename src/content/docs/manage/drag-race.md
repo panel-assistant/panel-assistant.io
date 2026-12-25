@@ -3,23 +3,23 @@ title: The drag race
 description: Two identical wall panels, the same dashboard, the same touches at the same moment. One runs the Home Assistant Companion app on the panels’ firmware web engine. The other runs Panel Assistant.
 ---
 
-In this test, Panel Assistant finished seven touches in about half the time the Home Assistant Companion app took. To check your own panel, open **Dashboard** in its web interface and follow [Performance](/manage/performance/).
+Panel Assistant finished seven touches in about half the time the Home Assistant Companion app took. The test used two Sonoff NSPanel Pro 86 panels. To measure your own panel once it runs Panel Assistant, follow [Performance](/manage/performance/).
 
 ## Rendering
 
 ![Film A: the first panel on the Companion app, the second on Panel Assistant, racing at the same moment](/screenshots/drag-race-film-a.gif)
 
-The seven touches are three page changes, a return home and three taps on a light card. Each film shows the median of three runs.
+The seven touches are three page changes, a return home and three taps on a light card. Each film shows the middle result of three runs.
 
 |                                         | Companion app, firmware web engine | Panel Assistant, its own web engine |
 | --------------------------------------- | ---------------------------------- | ----------------------------------- |
-| First orientation, median of three runs | 11.7 s                             | 6.4 s                               |
-| Second orientation, panels swapped      | 14.3 s                             | 6.1 s                               |
+| Seven touches, middle of three runs     | 11.7 s                             | 6.4 s                               |
+| Seven touches, panels swapped           | 14.3 s                             | 6.1 s                               |
 | Processor used by the drawing processes | 1.3 to 1.5 cores                   | 0.4 to 0.6 cores                    |
-| Idle frame rate                         | 5 frames a second                  | 59 frames a second                  |
-| Entities tracked                        | 4,118                              | 54                                  |
+| Dashboard frame rate when idle          | 5 frames a second                  | 59 frames a second                  |
+| Entities the page tracked               | 4,118                              | 54                                  |
 
-The setups used different renderers and web engines, so compare each setup as a whole.
+Under Panel Assistant, the page tracked only the entities it showed. The web engine and dashboard renderer differed too, so the times compare whole setups, not the apps alone.
 
 The panels then swapped roles for the second film.
 
@@ -27,14 +27,17 @@ The panels then swapped roles for the second film.
 
 ## The first tap
 
+When a panel reacts slowly, you think you missed and tap again. Both taps then count, so the light comes on and goes straight off again. On Panel Assistant, the light showed on 0.3 s after one tap in all three takes. No second tap was needed.
+
 ![The double press: the same tap on the same light on both panels, with the human rule of tapping again after a second with no reaction](/screenshots/drag-race-double-press.gif)
 
 The same light is tapped on both panels. If nothing has changed after a second, it is tapped again, up to three times.
 
-|                                      | Companion app                                                  | Panel Assistant                 |
-| ------------------------------------ | -------------------------------------------------------------- | ------------------------------- |
-| Light visibly on after the first tap | 15.2 s, after three taps                                       | 0.3 s, after one tap            |
-| The other two takes                  | 7 s after one tap; still loading its page, three taps, nothing | 0.3 s after one tap, every time |
+| Time until the light showed on | Companion app                               | Panel Assistant      |
+| ------------------------------ | ------------------------------------------- | -------------------- |
+| Filmed take                    | 15.2 s, after three taps                    | 0.3 s, after one tap |
+| Another take                   | 7 s, after one tap                          | 0.3 s, after one tap |
+| Another take                   | Not on after three taps, page still loading | 0.3 s, after one tap |
 
 ## How it was measured
 
@@ -43,6 +46,6 @@ The same light is tapped on both panels. If nothing has changed after a second, 
 - **Home Assistant:** one production system with about 4,100 entities and some 20 state changes a second.
 - **Dashboard:** two copies, identical apart from the light behind one card.
 - **Companion app:** version 2026.6.5 on the firmware's web engine, Chromium 107.
-- **Panel Assistant:** a compatible WebView, Chromium 138.
+- **Panel Assistant:** a compatible web engine, Chromium 138.
 - **Timing:** from a simultaneous touch on both panels until the screen stops changing.
 - **Left out:** a music card that fetched lyrics from the internet, and the live camera page.

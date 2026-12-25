@@ -18,24 +18,25 @@ sidebar:
 ---
 
 :::danger[Hold firmware at 2.8.5 or earlier]
-**Do not upgrade to firmware 2.8.6 or 2.8.7 until qualified.** Both make Shelly's own launcher the home screen again whenever it runs or the home app changes. Both also lack **Uninstall all updates**.
+**Do not upgrade to firmware 2.8.6 or 2.8.7 yet.** Both make Shelly's own home screen replace the one you chose, whenever Shelly's app runs or the home app changes. You cannot undo the upgrade from Shelly's Settings menu: **Uninstall all updates** is gone.
 
 See the [firmware advisory](/hardware/panels/shelly/#current-firmware-and-compatibility).
 :::
 
-## Initial debugging access
+## Install Panel Assistant
 
-Turning on network ADB (TCP port 5555) without a computer is not established.
+Installing needs USB debugging, and no way to turn it on is confirmed for the XL. Nor is a way to turn on network ADB (TCP port 5555) without a computer.
 
-1. Ask Shelly how to turn on USB debugging for your model and firmware. The [X2i procedure](/hardware/panels/shelly/wall-display-x2i/#unlocking-developer-mode) is confirmed only on the X2i.
+1. Ask Shelly how to turn on USB debugging for your model and firmware. The [procedure for the X2i](/hardware/panels/shelly/wall-display-x2i/#unlocking-developer-mode), a smaller Shelly panel, is confirmed only on that model.
 2. Once USB debugging works over a USB data connection, use the [USB installer](/install/install-over-usb/).
 
 ## What to expect
 
-- **Buttons and proximity:** panel app 1.0.1 and later support them once you enable its Accessibility service. Button actions and waking on approach are unconfirmed on an XL.
-- **Relay:** Panel Assistant 1.1 offers the relay only when the panel app can read and write its file without root. Switching is unconfirmed on an XL.
-- **Relay power:** the terminals do nothing on USB power.
-- **Screen:** [X2i findings](/hardware/panels/shelly/#what-the-x2i-means-for-the-rest-of-the-line) include full screen-off without root, and Back and Home without Recents. These are unchecked on an XL.
+Nobody has yet confirmed button actions, waking on approach or relay switching on an XL.
+
+- **Buttons and waking on approach:** support is in panel app 1.0.1 and later. It needs the [Accessibility service](/install/installing-ha-paneld/#on-the-panel), which the app turns on when it starts.
+- **Relay (the built-in switch):** Panel Assistant 1.1 offers it only when the panel app can read and write the relay's file without root. It does nothing while the panel runs on USB power.
+- **Screen:** [X2i findings](/hardware/panels/shelly/#what-the-x2i-means-for-the-rest-of-the-line) include full screen-off without root, and Back and Home buttons without Recents. These are unchecked on an XL.
 - **Reboot:** restarting from Panel Assistant without root or a privileged helper is not established.
 - **Shelly's built-in Home Assistant browser:** it had [display problems](https://github.com/home-assistant/frontend/issues/28755) with Home Assistant frontend 2025.12 and a 2026.1 pre-release. An app using the system WebView displayed correctly.
 

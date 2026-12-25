@@ -86,12 +86,14 @@ ownerReports:
       - Do not set a PIN, pattern or password on the panel; the screen-off route dims a secured panel instead of sleeping it.
 ---
 
-Use Panel Assistant only on a ThinkSmart View that already runs LineageOS 15.1 (Android 8.1). [One owner reports](https://github.com/panel-assistant/android/issues/130) that basic dashboard use works there. Stock firmware is unsupported on both editions, Teams and Zoom.
+Before you can use Panel Assistant, Lenovo's software must be replaced with LineageOS 15.1 (Android 8.1). Stock firmware is unsupported on both editions, Teams and Zoom. Panel Assistant has no instructions for unlocking or reflashing it.
 
-1. Do not set a PIN, pattern or password. A secured panel only dims when it should turn off.
-2. Grant **Modify system settings** so Panel Assistant can dim the screen.
-3. [Import and activate the community profile](/reference/profiles/community/lenovo-thinksmart-view/#first-activation) so the screen can turn fully off and wake.
-4. To wake the panel by hand, press either volume button. Touch does not wake it.
+[One owner reports](https://github.com/panel-assistant/android/issues/130) that basic dashboard use works on LineageOS 15.1.
+
+1. Do not set a PIN, pattern or password. With one set, the panel only dims when it should turn off.
+2. Grant the panel app the **Modify system settings** permission so it can dim the screen.
+3. [Import and activate the community profile](/reference/profiles/community/lenovo-thinksmart-view/#first-activation) so the screen can turn fully off. Brightness zero alone leaves it lit.
+4. Turn **Screen** off or on from Home Assistant. To wake the panel by hand, press either volume button. Touch does not wake it.
 
 ## Community profile version
 
@@ -101,17 +103,17 @@ The earlier `0.3.0` revision has no LineageOS check. If you imported it, it stay
 
 ## Stock firmware limits
 
-Stock firmware is locked to its meeting app (Microsoft Teams on the Teams edition, or Zoom on the Zoom edition). Panel Assistant has no instructions for unlocking or reflashing it.
+Stock firmware is locked to its meeting app (Microsoft Teams on the Teams edition, or Zoom on the Zoom edition). It has no normal way to install Android apps.
 
 ## Hardware details
 
-These details come from the owner report and static analysis of the image `lenovo-thinksmart-view-lineage-15.1-20240531`. Anything the owner did not report working is unverified.
+These details come from the owner reports above and from inspecting the LineageOS image `lenovo-thinksmart-view-lineage-15.1-20240531`. Anything not marked as working in those reports is unverified.
 
 - **Model:** `CD-18781Y`. The Teams and Zoom editions are the same hardware.
 - **Processor:** Qualcomm Snapdragon 624 / APQ8053 (`msm8953`). It runs 32-bit `armeabi-v7a` apps only.
 - **WebView:** Android 8.1 (API 27) accepts only `com.android.webview`, up to Chromium 138.
-- **Screen:** 8.0-inch 1280×800 capacitive touchscreen. Brightness zero stays lit, so the profile uses `KEYCODE_SLEEP`.
-- **Sensors:** Ambient light, proximity and motion. Live readings are unverified.
+- **Screen:** 8.0-inch 1280×800 capacitive touchscreen. The profile turns it off with `KEYCODE_SLEEP`.
+- **Sensors:** Ambient light, proximity and movement of the panel itself. No owner report confirms live readings.
 - **Camera:** 5 MP front camera with a sliding shutter.
-- **Audio:** Two microphones with a hardware mute switch, and a 10 W speaker. Camera and microphone capture are unverified.
+- **Audio:** Two microphones with a hardware mute switch, and a 10 W speaker. No owner report confirms that the camera or microphones work.
 - **Not available:** On-board relays, Zigbee or Thread radios.

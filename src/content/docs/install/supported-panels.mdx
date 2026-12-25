@@ -25,13 +25,13 @@ A fuller, greener bar means we have more confidence in that panel. Panels we hav
 - navigation
 - standard Android sensors, such as light and proximity
 
-A model's own profile adds its special hardware, such as LEDs, buttons, relays, camera, microphones and climate sensors.
+Some models have their own profile. It adds special hardware, such as LEDs, buttons, relays, camera, microphones and climate sensors.
 
-To ask for a profile, send an [owner hardware report](https://github.com/panel-assistant/ha-integration/issues/new?template=owner_hardware_report.md). You can also [write a profile yourself](/reference/profiles/).
+To ask for a profile, send an [owner hardware report](https://github.com/panel-assistant/ha-integration/issues/new?template=owner_hardware_report.md). Say what the model is and what happened, working or not. You can also [write a profile yourself](/reference/profiles/).
 
 ## What a panel needs
 
-- **Android 8.0 or newer on ARM.** Released builds support `arm64-v8a` and `armeabi-v7a`.
-- **Developer options.** The installer uses Android's debugging interface, which almost every panel lets you turn on. Panels whose stock firmware locks it are under **Requires owner-prepared Android** above and [Known locked / unsupported stock panels](/hardware/#known-locked--unsupported-stock-panels).
-- **Any system WebView.** This is Android's browser engine, and vendors often ship an old one. [Preparing the panel](/install/prepare-a-panel/) shows how to update it.
+- **Android 8.0 or newer on an ARM processor.** Released builds support `arm64-v8a` and `armeabi-v7a`.
+- **Developer options.** The installer needs debugging access, which almost every panel lets you turn on. [Prepare the panel](/install/prepare-a-panel/) shows how. Some stock firmware locks it: those panels are under **Requires owner-prepared Android** above and [Known locked / unsupported stock panels](/hardware/#known-locked--unsupported-stock-panels).
+- **Any system WebView.** This is Android's browser engine, and vendors often ship an old one. The panel app checks it, and [Prepare the panel](/install/prepare-a-panel/) shows how to update it.
 - **Root, only for a few extras.** Some features on some models need [root access](/hardware/guides/root-access/). Your model's hardware page gives the steps, if we have them.

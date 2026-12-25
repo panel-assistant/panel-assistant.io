@@ -17,7 +17,9 @@ sidebar:
   order: 1
 ---
 
-The Portal 10" (2nd gen), model **WD50JM**, works as a Home Assistant panel without root. Sign in with Facebook, [turn on ADB](#enabling-adb), then [install over USB](#installing-panel-assistant). Portal support needs version 1.0 or later of the panel app.
+The Portal 10" (2nd gen), model **WD50JM**, works as a Home Assistant panel without root. Sign in with Facebook, then [turn on ADB](#enabling-adb), which lets your computer install the app. Then [install over USB](#installing-panel-assistant).
+
+Portal support needs version 1.0 or later of the panel app.
 
 :::caution
 **Keep the Meta account signed in, and do not disable Meta's setup app (`com.facebook.alohaapps.devicesetup`).** Without them, the tested Portal lost both the ADB switch and Meta's on-screen factory reset. Only the [hardware reset](#recovery-factory-reset) recovered it, and that erases everything.
@@ -25,19 +27,19 @@ The Portal 10" (2nd gen), model **WD50JM**, works as a Home Assistant panel with
 
 ## Enabling ADB
 
-You need a computer with a Chromium-based browser and a USB-C data cable.
+You need a computer with Chrome, Edge or another Chromium-based browser, and a USB-C data cable.
 
 1. During Meta's setup, sign in with Facebook. Decline the firmware download if you can: we have not tested later firmware, and Meta publishes no way back.
 2. On the Portal, open **Settings › Debug**.
-3. Tap **ADB Enabled** once, and enter the Meta account PIN when asked.
+3. Tap **ADB Enabled** once. When asked, enter the PIN of the Meta account you signed in with.
 4. Connect the Portal to the computer over USB-C.
 5. The first time, tap **Allow** on the Portal.
 
-**ADB Enabled looks the same on and off, and every tap switches it.** Check that the Portal appears in the browser's USB device list, or in `adb devices`. If it does not, tap once more and check again.
+**ADB Enabled looks the same on and off, and every tap switches it.** To check, start the [USB installer](/install/install-over-usb/) and press **Find my panel**. If the Portal is not in the list, tap **ADB Enabled** once more and check again.
 
-If the panel app is already installed, replace steps 2 and 3. Open the **Developer options** tile in its launcher and turn on **USB debugging**.
+If the panel app is already installed, replace steps 2 and 3. Tap **Launcher** in the app's navigation, open **Developer options** and turn on **USB debugging**.
 
-There is no verified way to turn on network ADB without a computer.
+There is no verified way to turn on network debugging (ADB over your network) without a computer.
 
 ## Installing Panel Assistant
 
@@ -45,6 +47,8 @@ There is no verified way to turn on network ADB without a computer.
 2. When the dashboard setup screen appears on the Portal, [add the panel](/install/installing-ha-paneld/) in Panel Assistant.
 
 The installer makes the panel app the home screen and grants the microphone and camera permissions. It also turns off Meta's screensaver and swipe-up bar.
+
+It also tries to turn off Android's package verifier. If that works, the Portal stops checking that new apps were signed by Meta.
 
 If the dashboard is the wrong size, change **Zoom (%)** in the [built-in renderer](/manage/built-in-renderer/) settings.
 
@@ -55,7 +59,7 @@ If the dashboard is the wrong size, change **Zoom (%)** in the [built-in rendere
 - **ADB does not stay on.** It is reported to turn off at every restart, and network debugging was lost whenever we restarted. Normal [updates](#updates) need neither.
 - **Meta is winding Portal down.** Its services, and possibly sign-in methods, may stop working.
 
-To bring USB debugging back after each restart, turn on **Keep USB ADB on**. It is on the panel's **Configure** page, under advanced **System** settings.
+If you want USB debugging to come back after each restart, turn on **Keep USB ADB on**. It is on the panel's **Configure** page, under advanced **System** settings.
 
 ## What works
 
@@ -71,7 +75,7 @@ We tested one retail Portal without root, on firmware `QKQ1.210213.001.305135590
 ## Current limitations
 
 - **Leave auto sleep off, as it is by default.** The screen can turn off while you are in front of it, then wake again, over and over.
-- **The first spoken reply may be silent.** Media volume can start at zero, and Meta's slider does not change it. Set it with the panel's **Media player** entity in Home Assistant.
+- **The first spoken reply may be silent.** Media volume can start at zero. Set it with the panel's **Media player** entity in Home Assistant.
 - **Meta's Settings app hides Android's.** To open Android's, tap **Launcher** in the panel app's navigation, then **Settings**.
 - **The app's on-screen camera indicator cannot be turned off.**
 
@@ -82,7 +86,7 @@ Start the update from Home Assistant. If Android's install prompt stays on the P
 If the panel app is not allowed to install updates, Home Assistant shows a Repair after the Portal restarts. To update it:
 
 1. Turn on [ADB](#enabling-adb) and connect the Portal to your computer by USB.
-2. Start the USB installer from Home Assistant. It turns network debugging back on, as described in [a panel that cannot be updated](/manage/updates-and-recovery/#a-panel-that-cannot-be-updated).
+2. Start the USB installer from Home Assistant. It turns network debugging back on so the update can run. See [a panel that cannot be updated](/manage/updates-and-recovery/#a-panel-that-cannot-be-updated).
 3. Start the update again, then check that the Portal still opens the dashboard as its home screen.
 
 ## Privacy
@@ -105,7 +109,7 @@ This erases everything, including the panel app and its settings. It works witho
 2. Hold **both volume buttons** and plug power back in. Keep holding until the Portal shows that it is erasing.
 3. Go through Meta's setup again, [enable ADB](#enabling-adb) and [install Panel Assistant](#installing-panel-assistant).
 
-If the Portal appears on a computer as a Qualcomm USB device, the reset did not start. Start again from step 1.
+If the Portal appears on a computer as a Qualcomm USB device, the reset did not start and nothing has changed. Start again from step 1.
 
 ## Specifications
 

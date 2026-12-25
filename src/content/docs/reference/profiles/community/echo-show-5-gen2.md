@@ -5,18 +5,24 @@ description: What one owner reported on a 2021 Echo Show 5 with LineageOS 18.1, 
 
 If you are buying a Home Assistant dashboard, choose another panel from the [panel guide](/install/supported-panels/). Check the exact model and firmware before buying. Wall panels may also need a mounting box, mains wiring and an installer.
 
+UK prices checked on 22 November 2026:
+
+- Used 2021 Echo Show 5: [£44.98](https://www.cashconverters.co.uk/shop/music-tv--video/home-theatre-tvs--hifi-stereos/wired-speakers/smart-speaker/027700188681) delivered, in good condition.
+- New [Sonoff NSPanel Pro 86P](/hardware/panels/sonoff/nspanel-pro-86p/), a compact wall panel for a few controls: [£75](https://www.onbuy.com/gb/p/sonoff-nspanel-pro-smart-home-control-panel-86-type~p208961167/), including standard delivery.
+- New [Shelly Wall Display X2i](/hardware/panels/shelly/wall-display-x2i/), a larger wall panel: [£159.99](https://shellystore.co.uk/product/shelly-wall-display-x2i-black/), with free standard delivery under the seller's terms.
+
 If you already own a 2021 Echo Show 5 (2nd generation, `cronos`), check what it runs:
 
-- **Stock Fire OS:** unsupported, so use it as an Echo. The project does not support installing LineageOS, maintaining community ROMs or recovering the device.
-- **LineageOS 18.1 (Android 11):** you can try a draft profile. One owner reported that ha-paneld ran well, but Panel Assistant has yet to confirm it on a device.
+- **Fire OS (Amazon's own software):** unsupported, so use it as an Echo. The project does not support installing LineageOS, maintaining community ROMs or recovering the device.
+- **LineageOS 18.1 (a community version of Android 11):** you can try a draft profile, which is a settings file. One owner reported that the panel app (ha-paneld) ran well. The project has yet to confirm it on a device.
 
 ## Try the draft profile
 
 1. Download the `cronos` draft for your panel app version:
    - **1.1.0-rc1 or newer:** this [linked file](https://github.com/panel-assistant/android/blob/main/docs/profiles/unofficial/community-cronos-lineageos18.yaml) is the 1.1 draft. Panel app 1.0 refuses it.
-   - **1.0:** the older [1.0 draft](https://github.com/panel-assistant/android/blob/v1.0.11/docs/profiles/unofficial/community-cronos-lineageos18.yaml) also uses `brightness-zero` screen-off, but lacks the LineageOS identity checks and zero-root posture. It matches only if Android reports the model as `AMZN Echo Show 5 (2nd Generation)`, including `AMZN`.
+   - **1.0:** the older [1.0 draft](https://github.com/panel-assistant/android/blob/v1.0.11/docs/profiles/unofficial/community-cronos-lineageos18.yaml) also uses `brightness-zero` screen-off, but does not check for LineageOS and expects root that apps can use. It matches only if Android reports the model as `AMZN Echo Show 5 (2nd Generation)`, including `AMZN`.
 2. Follow the [manual import steps](/reference/profiles/community/).
-3. After the restart, check the active profile and the Home Assistant connection. Test each display feature you need before leaving the panel unattended.
+3. After the panel app restarts, check the active profile and the Home Assistant connection. Test each display feature you need before leaving the panel unattended.
 
 ## What is unverified
 
@@ -45,6 +51,6 @@ Three import-only profiles cover the MT8163 family:
 `rook` is not the Echo Show 8 (2nd generation). All three profiles share these rules:
 
 - **Matching:** `ro.product.system.device` must pair with a LineageOS build identity (`ro.build.display.id` or `ro.lineage.device`). Stock Fire OS never matches.
-- **Control:** they run in zero-root posture (`platform.su_form: none`, `platform.app_can_su: false`). Android `AccessibilityService` handles remote tap, screenshots and navigation bar control.
+- **Control:** they run without root access, called zero-root posture (`platform.su_form: none`, `platform.app_can_su: false`). Android `AccessibilityService` handles remote tap, screenshots and navigation bar control.
 - **Screen-off:** the default is `brightness-zero`. Whether `accessibility-lock` wakes on touch or needs a volume button is untested.
-- **Camera shutter:** the physical privacy switch on Show 5/8 is strictly read-only.
+- **Camera shutter:** the app can read the physical privacy switch on Show 5/8 but never change it.

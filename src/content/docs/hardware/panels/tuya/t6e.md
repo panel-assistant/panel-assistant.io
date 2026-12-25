@@ -33,7 +33,7 @@ Smatek lists these parts; other brands may differ.
 
 - 4-inch, 480 × 480 in-wall screen
 - 1 GB RAM and 8 GB storage
-- 2.4 GHz Wi-Fi, BLE and a Tuya Zigbee gateway
+- 2.4 GHz Wi-Fi, Bluetooth Low Energy (BLE) and a Tuya Zigbee gateway
 - Two **microphones** and a 1 W **speaker**; voice is untested
 
 Sources: [Smatek](https://smatek.com/product/4-inch-smart-control-panel-t6e/), [Tuya](https://pages.tuya.com/iot/Touch-Control-Panel).
@@ -46,18 +46,18 @@ Sources: [Smatek](https://smatek.com/product/4-inch-smart-control-panel-t6e/), [
 
 ## Panel Assistant profile
 
-Use Panel Assistant 1.1 or newer. Its two experimental profiles are unverified on real panels:
+Use Panel Assistant 1.1 or newer. It recognises these panels and applies one of two experimental profiles, unverified on real panels:
 
-- `smatek-t6e-s6e`: Smatek T6E and [S6E](/hardware/panels/smatek/s6e/)
+- `smatek-t6e-s6e`: Smatek T6E and the related [S6E](/hardware/panels/smatek/s6e/)
 - `sznaner-px30`: Sznaner 86M 4-inch, FX 6.8-inch and F7 7-inch
 
 They do not control the relays or Zigbee radio.
 
-**Wrong profile:** releases before 1.1 can give a T6E or S6E the Sonoff NSPanel Pro name and settings. Version 1.1 still does if the product version begins with `s6_android_` or eWeLink software is installed. Reports: [flashed image, possibly an S6E](https://github.com/seaky/nspanel_pro_tools_apk/issues/196#issuecomment-2614483736), [T6E owner](https://github.com/seaky/nspanel_pro_tools_apk/discussions/201).
+**Wrong profile:** releases before 1.1 can give a T6E or S6E the Sonoff NSPanel Pro name and settings. Version 1.1 still does if the product version begins with `s6_android_` or eWeLink software is installed. Reports: [panel with replaced firmware, possibly an S6E](https://github.com/seaky/nspanel_pro_tools_apk/issues/196#issuecomment-2614483736), [T6E owner](https://github.com/seaky/nspanel_pro_tools_apk/discussions/201).
 
 **WebView:** current Home Assistant dashboards need a newer `com.android.webview` than the panel ships with. The newest it can take is Chromium 138. [Updating it](/hardware/guides/update-the-webview/) is unconfirmed on this panel.
 
-**HTTPS:** if used, your Home Assistant certificate must chain to `ISRG Root X1`. The firmware lacks `ISRG Root X2`.
+**HTTPS:** a Let's Encrypt certificate must chain to `ISRG Root X1`, because the firmware lacks `ISRG Root X2`. [Fix a certificate error](/manage/troubleshooting/#https-and-lets-encrypt-certificate-errors).
 
 ## Reported wiring
 

@@ -13,11 +13,11 @@ You need Home Assistant 2026.8.3 or newer, and an ARM wall panel running Android
 ## 2. Switch on debugging
 
 1. On most panels, open **Settings**, then **About**, and tap **Build number** seven times.
-2. For USB, turn on **USB debugging** in developer options.
-3. For a network install, turn on **network ADB on TCP port 5555**.
-4. On a new Sonoff NSPanel Pro, open the built-in eWeLink app at least once.
+2. In **Settings**, open **Developer options**.
+3. For USB, turn on **USB debugging**. For a network install, turn on **network ADB on TCP port 5555** instead.
+4. On a new Sonoff NSPanel Pro, open the built-in eWeLink app on the panel at least once before you install.
 
-Not every panel has a network ADB switch. Without one, use USB once USB debugging and a USB data port are confirmed for your model. See its [hardware page](/hardware/) and [Prepare the panel](/install/prepare-a-panel/).
+Not every panel has a network ADB switch, so check your model's [hardware page](/hardware/) for another way. If network access is unavailable, use USB once USB debugging and a USB data port are confirmed for your model. See [Prepare the panel](/install/prepare-a-panel/).
 
 ## 3. Add the panel
 
@@ -25,7 +25,9 @@ In Home Assistant, go to **Settings**, **Devices and services**, **Add integrati
 
 ### Over USB
 
-Use a computer with Chrome, Edge or another Chromium-based browser, and a USB data cable. To finish setup, join the panel to Wi-Fi in its Settings app.
+You can set up a new panel before it goes on the wall. If the panel is wired into the mains, switch off the breaker before you take it off the wall. Keep it off while the panel is connected to a computer.
+
+Use a computer with Chrome, Edge or another Chromium-based browser, and a USB data cable. Before or after the install, join the panel to Wi-Fi in its Settings app. See [Install over USB](/install/install-over-usb/) for help.
 
 Choose **Install using USB on this computer**, then **Open the USB installer**. Keep the recommended version and press **Continue**.
 
@@ -59,7 +61,7 @@ Choose **Install using USB on this computer**, then **Open the USB installer**. 
 
 ### On your network
 
-Join the panel to your network in its Settings app. Find its address there, if shown, or in your router's list of connected devices.
+Use this if the panel is already on the wall. Join it to your network in its Settings app. Find its address there, if shown, or in your router's list of connected devices.
 
 <div class="pa-steps" role="region" aria-label="Adding a panel on your network, step by step" tabindex="0">
 <figure>
@@ -88,11 +90,11 @@ If the panel asks to allow debugging, tick **Always allow from this computer** a
 
 ## 4. Finish the setup wizard
 
-After a network install, finish on the panel or open the setup link in a browser on the panel's network. If Home Assistant asks you to check again, finish setup, then select **Submit** there.
+After a network install, finish on the panel or open the setup link Home Assistant offers. Use a browser on the panel's network for the link. If Home Assistant asks you to check again, finish setup, then select **Submit** there.
 
 After a USB install, follow the installer window.
 
-The panel connects as the Home Assistant account you sign in with. If your browser is signed in as you, that may be yours. To give the panel its own account, sign in as that.
+The panel connects as the Home Assistant account you sign in with. If your browser is signed in as you, the panel may connect as you. To give the panel its own account, sign in as that account instead.
 
 <div class="pa-steps pa-steps--panel" role="region" aria-label="The panel setup wizard, step by step" tabindex="0">
 <figure>

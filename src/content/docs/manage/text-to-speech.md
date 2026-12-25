@@ -8,8 +8,8 @@ verifiedAppVersion: 1.0.8
 
 Any Home Assistant text-to-speech voice, such as Piper, can speak through the panel. You do not need a microphone or the voice assistant.
 
-1. If needed, set the volume on the panel's media player.
-2. Run this action with your own entity IDs:
+1. If needed, [set the volume](/reference/api/#automating-a-panel-from-home-assistant) on the panel's media player.
+2. Add this action to your automation. Replace `tts.piper` with your voice's entity ID, and `media_player.living_room_panel` with your panel's media player:
 
    ```yaml
    action: tts.speak

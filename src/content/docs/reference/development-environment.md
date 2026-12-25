@@ -5,9 +5,11 @@ description: The toolchain that builds the panel app, the Docker and devcontaine
 
 Build ha-paneld yourself only to contribute or to run a fork. To explore the source, see the [code tour on DeepWiki](https://deepwiki.com/panel-assistant/android).
 
+If your panel has the official app, [switch it](#switch-between-the-official-app-and-your-own-build) to install your own build.
+
 ## Toolchain
 
-On macOS or Windows, use a container. To build without one, use a Linux computer with a 64-bit Intel or AMD processor. Install:
+On macOS or Windows, use [Docker](#docker) or the [devcontainer](#devcontainer). To build without one, use a Linux computer with a 64-bit Intel or AMD processor. Install:
 
 - **JDK 17**
 - Python 3
@@ -33,7 +35,7 @@ On an ARM computer, such as an Apple silicon Mac, use the devcontainer instead. 
 
 ## Devcontainer
 
-Open the repository in VS Code, choose **Reopen in Container**, then run the Gradle commands above.
+Open the repository in VS Code, choose **Reopen in Container**, then run the commands under [Toolchain](#toolchain).
 
 ## Measuring dashboard performance from a computer
 
@@ -62,7 +64,7 @@ A panel with the 1.1 app that Panel Assistant 1.1 manages needs **REST API** on.
    python3 tools/measure-dashboard-performance.py compare filtered.json unfiltered.json --output comparison.json
    ```
 
-5. If you turned on **REST API** for this, turn it off again.
+5. Set **Entity filtering** back to how you had it. If you turned on **REST API** for this, turn it off again.
 
 Each run defaults to three minutes, with a 30-second warm-up and polling every 10 seconds. The script never overwrites an existing output file. Its first request may create a private installation key in the panel app.
 
@@ -84,12 +86,13 @@ The JSON leaves out panel and Home Assistant URLs, the panel ID, dashboard path 
 
 Debug builds need no signing setup. They use the committed `debug.keystore`, or your own key if `keystore.properties` supplies one. Official releases use the project's private key.
 
-### Switch a panel to a build with a different key
+### Switch between the official app and your own build
 
 Android refuses an update signed with a different key. Moving between an official release, your own release key and a debug build means uninstalling first.
 
 1. Make a full encrypted `.hpb` backup with **Download backup** under **Install → Backup & restore**. Check the file was saved: uninstalling removes profiles, learned state and history.
-2. In Home Assistant, choose **Configure → Remove from this panel**. To uninstall over ADB instead, run both commands:
+2. Read your panel's section in [Before you remove ha-paneld](/manage/removal-risks/). On some panels, removal leaves no way back to Android Settings or network debugging. Reinstalling may then need a recovery route.
+3. In Home Assistant, choose **Configure → Remove from this panel**. Do not restart the panel until the other build is installed. To uninstall over ADB instead, run both commands:
 
    ```sh
    adb shell am broadcast --include-stopped-packages -n io.panelassistant.android/io.panelassistant.android.platform.ReleaseDeviceAdminReceiver
@@ -98,7 +101,9 @@ Android refuses an update signed with a different key. Moving between an officia
 
    The first releases device administrator access, which blocks uninstallation. Skip it if the app isn't an active device administrator. If `pm uninstall` returns `DELETE_FAILED_DEVICE_POLICY_MANAGER`, run the first command, wait a second, then retry.
 
-3. Install the other build, then restore the backup from **Install → Restore**. See [Updates and recovery](/manage/updates-and-recovery/).
+4. Install the other build, then restore the backup from **Install → Restore**. See [Updates and recovery](/manage/updates-and-recovery/).
+
+To go back, repeat these steps with a new backup. For the official app, see [Reinstalling this panel](/manage/removal-risks/#reinstalling-this-panel).
 
 ### Sign your own builds
 
@@ -113,7 +118,7 @@ Android refuses an update signed with a different key. Moving between an officia
 
 A fork that publishes tagged releases through GitHub Actions must also:
 
-- supply the same key as repository secrets;
+- supply the same key as repository secrets instead of `keystore.properties`;
 - replace the official signing certificate's SHA-256 fingerprint with its own wherever the repository contains it;
 - change `RELEASE_REPOSITORY` in `.github/workflows/release.yml` to its own repository.
 

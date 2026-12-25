@@ -17,23 +17,30 @@ sidebar:
   order: 4
 ---
 
-**Untested:** no Portal Go has run Panel Assistant yet. The setup, limits and reset linked below were measured on the [Portal 10" (2nd gen)](/hardware/panels/meta/portal-10-gen2/), not on this model. They are expected to apply here, as both run the same Meta software on Android 10.
+**Untested:** no Portal Go has run Panel Assistant yet. The links below lead to instructions for the [Portal 10" (2nd gen)](/hardware/panels/meta/portal-10-gen2/), the model we tested. Most should apply here, as both run the same Meta software on Android 10.
+
+Two things may differ on the Portal Go:
+
+- **App updates may be refused.** Panel Assistant does not yet turn off Meta's app check, screensaver or swipe-up bar on a Portal that reports the codename `terry`. Community research reports that codename for this model.
+- **The factory reset may not work.** It starts by unplugging the power, and this model has a battery.
 
 ## Setup
 
-1. Read [Before you buy](/hardware/panels/meta/portal-10-gen2/#before-you-buy). The Meta account must stay signed in.
-2. [Turn on ADB](/hardware/panels/meta/portal-10-gen2/#enabling-adb). The USB-C port is behind a rubber cover.
+1. Read [Before you buy](/hardware/panels/meta/portal-10-gen2/#before-you-buy). The Meta account must stay signed in, or you may be unable to turn ADB back on.
+2. [Turn on ADB](/hardware/panels/meta/portal-10-gen2/#enabling-adb), which lets your computer install the app. You need a computer and a USB-C data cable. The USB-C port is behind a rubber cover.
 3. [Install Panel Assistant](/hardware/panels/meta/portal-10-gen2/#installing-panel-assistant).
-4. Optional: turn on **Keep USB ADB on**. It can turn USB debugging back on after a restart, but network debugging is still lost.
-5. The camera and voice assistant start switched off, and are unchecked on this model. Turn them on in **Configure** if Android reports a camera and microphone.
+4. Optional: turn on **Keep USB ADB on**, under advanced **System** settings on the panel's **Configure** page. It can turn ADB over USB back on after a restart. ADB over your network is still lost.
 
 See also [what works](/hardware/panels/meta/portal-10-gen2/#what-works), [current limitations](/hardware/panels/meta/portal-10-gen2/#current-limitations), [updates](/hardware/panels/meta/portal-10-gen2/#updates), [privacy](/hardware/panels/meta/portal-10-gen2/#privacy) and the [factory reset](/hardware/panels/meta/portal-10-gen2/#recovery-factory-reset).
 
-## Profile and battery
+## Camera, voice and battery
 
-Panel Assistant 1.1 picks its Portal Go profile when the panel reports the codename `terry`. That codename comes from community research, and the profile is unconfirmed on a unit. If you own one, please [send in the codename it reports](https://github.com/panel-assistant/ha-integration/issues/new?template=owner_hardware_report.md).
+None of this has been checked on a Portal Go.
 
-The profile gives Home Assistant battery level, status, temperature and health sensors, and an **External power connected** binary sensor.
+- **Camera and voice assistant:** both start switched off. You can turn them on in **Configure** if Android reports a camera and a microphone.
+- **Battery:** Home Assistant should get battery level, status, temperature and health sensors, and an **External power connected** binary sensor. This needs Panel Assistant 1.1 and a panel that reports `terry`.
+
+If you own one, please [send in the codename it reports](https://github.com/panel-assistant/ha-integration/issues/new?template=owner_hardware_report.md).
 
 ## Hardware
 
@@ -51,7 +58,7 @@ The profile gives Home Assistant battery level, status, temperature and health s
 
 [Portal Go builds and downloads](/hardware/firmware/builds/meta-portal-go/).
 
-Community research reports `terry`, firmware `5051355900018050`, kernel `4.9.227-perf+`, as a tested target for CVE-2026-43499. Panel Assistant has not tested this. See [the security note](/hardware/panels/meta/#cve-2026-43499-and-community-provisioning).
+Community research reports `terry`, firmware `5051355900018050`, kernel `4.9.227-perf+`, as a tested target for CVE-2026-43499. Panel Assistant does not need or use this, and has not tested it. See [the security note](/hardware/panels/meta/#cve-2026-43499-and-community-provisioning).
 
 ## Sources
 

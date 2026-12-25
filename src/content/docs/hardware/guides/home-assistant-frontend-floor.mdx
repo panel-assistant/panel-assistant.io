@@ -8,20 +8,22 @@ sidebar:
 
 import FrontendFloor from '../../../../components/FrontendFloor.astro';
 
-Check that your panel's browser engine is at or above the **modern floor** below. An older engine gets Home Assistant's legacy dashboard build.
+Check that your panel's browser engine is at or above the **modern floor** below. An older engine gets the legacy build, a slower version of Home Assistant's dashboard.
 
-On most panels the engine is Android's system WebView, so compare its Chromium version. [Updating the system WebView](/hardware/guides/update-the-webview/) explains how to find and raise it. The floor can change with each Home Assistant release, so keep the WebView updated.
+On most panels the engine is Android's system WebView, so compare its Chromium version. [Updating the system WebView](/hardware/guides/update-the-webview/) explains how to find and raise it.
 
 <FrontendFloor current />
+
+The floor can change with each Home Assistant release. For Chromium it has risen by about one version a month since 2026.9, so keep the WebView updated.
 
 ## What the legacy build costs
 
 A panel below the floor still shows a dashboard, unless its engine is too old to draw one. The legacy build costs:
 
 - **Speed.** It is larger and works the panel's processor harder, most noticeably when the dashboard first loads.
-- **Testing.** Problems only in the legacy build are found later.
+- **Testing.** Most Home Assistant users run the modern build, so problems only in the legacy build are found later.
 - **Custom cards.** Some cards and panels installed from HACS do not load on an old engine.
-- **Security fixes.** An engine below the floor no longer receives Chromium's security fixes.
+- **Security fixes.** Chromium's security fixes go only to its current versions, which are above the floor. An engine below the floor no longer receives them.
 
 ## Floor history
 

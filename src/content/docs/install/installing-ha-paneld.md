@@ -11,7 +11,7 @@ If the panel is still in the box, or its vendor software makes network access aw
 
 1. In Home Assistant, go to **Settings**, **Devices and services**, and add **Panel Assistant**.
 2. Enter the panel's address. Your router's list of connected devices shows it.
-3. If the panel shows a debugging prompt, approve it there.
+3. If the panel asks to allow debugging, tick **Always allow from this computer** and tap **Allow**.
 4. Confirm the install in Home Assistant.
 5. Finish the setup wizard on the panel's screen, or scan its QR code to finish from a phone. You name the panel and choose its dashboard.
 
@@ -25,17 +25,19 @@ Next, [connect the panel](/home-assistant/connect-a-panel/) to use its hardware 
 
 ### On the panel
 
-These changes happen only during an install or update you start, or a Repair you confirm to finish one. A setting you change back stays that way until the next update. The accessibility service, and network debugging on rooted panels, are exceptions.
+Panel Assistant makes its changes only during an install or update, or a Repair you confirm to finish one. From version 1.1, updates can be [automatic](/manage/updates-and-recovery/#automatic-updates).
 
-- **Home screen.** Each install or update makes the app the panel's home screen.
+A setting you change back stays that way until the next update. The accessibility service, and network debugging on rooted panels, are exceptions, described below.
+
+- **Home screen.** Each install or update makes the app the panel's home screen, unless you chose another dashboard app.
 - **Permissions.** A permission you turned off is left off. The app gets:
-  - the camera and microphone, where the panel has them
+  - the camera and microphone, where the panel has them; the [camera stream](/reference/security/#what-the-panel-opens) is off by default
   - notifications, on Android 13 or later
   - the rights to modify system settings, display over other apps, install its own updates and change secure settings
 - **Voice assistant.** On many panels with a microphone, it starts on and listens for a wake word. To stop it, turn off [**Voice assistant**](/manage/voice-assistant/#turn-it-on) on the **Voice** card of the panel's **Configure** page.
 - **Network debugging.** Panel Assistant updates the app over ADB on port 5555, and a fresh USB install tries to turn it on. On some panels it does not stay on after a restart.
   - From panel app 1.0.5, a rooted panel leaves network debugging as its firmware has it.
-  - To keep the port closed, turn on **Keep ADB off** in the panel's own settings. It takes effect once the panel connects to Home Assistant. Panel Assistant then works over the app's own connection.
+  - On supported rooted panels, you can turn on **Keep ADB off** in the panel's own settings. It closes the port while the panel is connected to Home Assistant. Panel Assistant then works over the app's own connection.
 - **Device administrator.** Where Android's screen lock can turn the screen off, the app may get permission to lock it.
 - **Accessibility service.** The app turns it on at every start, and usually within seconds if you turn it off. It is used to:
   - send hardware button presses to Home Assistant
@@ -59,9 +61,9 @@ Home Assistant also acts on its own:
 - After a rooted panel restarts, it starts the app's root helper again if that has stopped.
 - If Shelly's firmware stops the app on a Wall Display X2i, it reopens it by pressing Home over network debugging.
 
-To undo setup, choose **Remove from this panel** in Panel Assistant's options for the panel. Network debugging and the updated browser engine stay as they are.
+Before you undo setup, read [Before you remove ha-paneld](/manage/removal-risks/). Removal deletes the app and its settings. Some panels are left with no way back to Android Settings.
 
-Removal deletes the app's settings, and some panels are left with no way back to Android Settings. Read [Before you remove ha-paneld](/manage/removal-risks/) first.
+Then choose **Remove from this panel** in Panel Assistant's options for the panel. It tries to put back the home screen, display and text size, and vendor settings it changed. Network debugging and the updated browser engine stay as they are.
 
 ### On your network and online
 

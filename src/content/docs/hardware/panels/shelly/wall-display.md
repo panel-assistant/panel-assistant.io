@@ -17,30 +17,32 @@ sidebar:
   order: 1
 ---
 
-**Panel Assistant cannot be installed on this model.** Its Android 7.0 is below the minimum supported version.
+**Panel Assistant cannot be installed on this model.** Its Android 7.0 is below the minimum supported version. On firmware 2.3.0 or later, you can still use Shelly's [built-in Home Assistant browser](/hardware/panels/shelly/#home-assistant-dashboards-on-the-vendor-firmware).
 
 No unit of this model has been tested. Firmware and updates are on the [Wall Display family page](/hardware/panels/shelly/).
 
 ## Initial debugging access
 
-Network ADB on TCP port 5555 without a computer is not established on this model. USB debugging and the vendor-menu unlock are unverified. The [X2i procedure](/hardware/panels/shelly/wall-display-x2i/#unlocking-developer-mode) is confirmed on the X2i only.
+No way in is confirmed on this model. That covers USB debugging, the vendor-menu unlock, and network ADB on TCP port 5555 without a computer.
+
+The [X2i procedure](/hardware/panels/shelly/wall-display-x2i/#unlocking-developer-mode) is confirmed on the X2i only. Shared firmware does not prove it works here. Ask Shelly for the procedure for your model and firmware.
 
 ## Specification
 
-|          |                                                                                                                                                                                                       |
-| -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Model    | SAWD-0A1XX10EU1                                                                                                                                                                                       |
-| Firmware | Codename **Stargate**, device ID `k400_mt6580_32_n`, legacy **WallDisplay** OTA track, shared with the [X2](/hardware/panels/shelly/wall-display-x2/)                                                 |
-| SoC      | MediaTek **MT6580**                                                                                                                                                                                   |
-| Display  | **480×480 square**, 4 in                                                                                                                                                                              |
-| Android  | 7.0                                                                                                                                                                                                   |
-| ABI      | armeabi-v7a                                                                                                                                                                                           |
-| Audio    | Whether it has a **microphone** or **speaker** is not established                                                                                                                                     |
-| Sensors  | Temperature, humidity and ambient light documented; Android API exposure unverified                                                                                                                   |
-| Relay    | 1 output                                                                                                                                                                                              |
-| WebView  | Not in the standard OTA; Shelly publishes a separate ZIP installing `com.google.android.webview` **119.0.6045.194**                                                                                   |
-| Root     | Not established. The OTA declares a `userdebug` base build (`alps/full_k400_mt6580_32_n/...:7.0/.../userdebug/test-keys`), so `adb root` may work **if** adb can connect.                             |
-| Released | September 2023 (est.); first shown at IFA Berlin that month ([Maison et Objet Domotique](https://www.maison-et-domotique.com/en/157856-shelly-11-new-products-in-wi-fi-bluetooth-and-zwave-ifa2023/)) |
+|                          |                                                                                                                                                                                                       |
+| ------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Model                    | SAWD-0A1XX10EU1                                                                                                                                                                                       |
+| Firmware                 | Codename **Stargate**, device ID `k400_mt6580_32_n`, legacy **WallDisplay** OTA track, shared with the [X2](/hardware/panels/shelly/wall-display-x2/)                                                 |
+| SoC                      | MediaTek **MT6580**                                                                                                                                                                                   |
+| Display                  | **480×480 square**, 4 in                                                                                                                                                                              |
+| Android                  | 7.0                                                                                                                                                                                                   |
+| ABI                      | armeabi-v7a                                                                                                                                                                                           |
+| Audio                    | Whether it has a **microphone** or **speaker** is not established                                                                                                                                     |
+| Sensors                  | Temperature, humidity and ambient light documented; Android API exposure unverified                                                                                                                   |
+| Relay                    | 1 output                                                                                                                                                                                              |
+| WebView (browser engine) | Not in the standard OTA; [Shelly's separate ZIP](/hardware/panels/shelly/#webview) installs `com.google.android.webview` **119.0.6045.194**, the newest for Android 7                                 |
+| Root (full control)      | Not established. The OTA declares a `userdebug` base build (`alps/full_k400_mt6580_32_n/...:7.0/.../userdebug/test-keys`), so `adb root` may work **if** adb can connect; unconfirmed on a unit.      |
+| Released                 | September 2023 (est.); first shown at IFA Berlin that month ([Maison et Objet Domotique](https://www.maison-et-domotique.com/en/157856-shelly-11-new-products-in-wi-fi-bluetooth-and-zwave-ifa2023/)) |
 
 ## Source
 

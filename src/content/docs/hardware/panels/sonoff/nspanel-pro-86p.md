@@ -19,7 +19,7 @@ sidebar:
 
 ## Turn on debugging
 
-Follow the [NSPanel Pro debugging steps](/hardware/panels/sonoff/#gaining-adb-and-root-access) for your firmware. Try the network steps first, because the USB port is inside the case. If network access is unavailable, use the USB steps.
+To connect a computer, follow the [NSPanel Pro debugging steps](/hardware/panels/sonoff/#gaining-adb-and-root-access) for your firmware. Try the network steps first, because the USB port is inside the case. If the panel does not connect over the network, use the USB steps.
 
 The [NSPanel Pro page](/hardware/panels/sonoff/) also covers the WebView update, LED, sensors, Zigbee and firmware quirks.
 
@@ -43,14 +43,14 @@ The NSPanel Pro line is the entry-level performer of the fully supported panels.
 
 ## Check which model you have
 
-The **86P** is the square NSPanel Pro, named for the EU 86 mm wall box. The [120P](/hardware/panels/sonoff/nspanel-pro-120p/) is the tall one.
+The **86P** is the square, first-generation NSPanel Pro, named for the EU 86 mm wall box. The [120P](/hardware/panels/sonoff/nspanel-pro-120p/) is the tall one. The [NSPanel Pro Gen2 86](/hardware/panels/sonoff/nspanel-pro-gen2-86/) is also square, but it has two relays and runs Android 11.
 
-- **In software:** `ro.product.version` reads `NSPanel86P_x.y.z`, which is specific to the 86P, or `s6_android_x.y.z` on some firmware. Ignore `ro.product.model` and `ro.product.device`: the 120P reports the same `px30_evb`.
+- **86P or 120P, in software:** on an 86P, `ro.product.version` reads `NSPanel86P_x.y.z`, or `s6_android_x.y.z` on some firmware. `ro.product.model` and `ro.product.device` cannot tell them apart: both panels report `px30_evb`.
 - **Sonoff model numbers:** **NSPanel86PW** is white and **NSPanel86PB** is dim gray ([Sonoff model list](https://sonoff.tech/en-us/pages/eu-data-act)).
 - **Also sold as:** NSPanel Pro 86 and NSPanel Pro Gen1.
-- **Other names:** SN-RKPX30-NSP-01 and nspanel-pro. 86P listings occasionally say NSPanel120P.
+- **Other names:** SN-RKPX30-NSP-01 and nspanel-pro. 86P listings occasionally say NSPanel120P, so check that the screen is square.
 
-The [NSPanel Pro Gen2 86](/hardware/panels/sonoff/nspanel-pro-gen2-86/) and the Tuya S6E and T6E boards are different hardware.
+The Tuya S6E and T6E boards are different hardware.
 
 ## Firmware
 

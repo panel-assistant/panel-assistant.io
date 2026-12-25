@@ -21,13 +21,13 @@ sidebar:
   order: 5
 ---
 
-**Untested.** Nobody has yet run Panel Assistant on a 1st-generation Portal or Portal+.
+**Untested.** Nobody has yet run Panel Assistant on a 1st-generation (2018) Portal or Portal+. Installation and hardware controls still need testing.
 
 ## If you want to try one
 
-1. Before you buy, check the release year and screen. Sellers often list every generation as "Portal".
-2. Read [before you buy](/hardware/panels/meta/portal-10-gen2/#before-you-buy) for the Meta account, ADB after a restart and factory reset. Those notes cover the 10" (2nd gen), a different platform, so check each on yours.
-3. Turn on **Settings › Debug › ADB Enabled**, which Meta documents for both models. Follow the [ADB steps](/hardware/panels/meta/portal-10-gen2/#enabling-adb), checked on a 2nd-generation unit.
+1. Before you buy, check the [release year and screen](/hardware/panels/meta/#models-and-support). Sellers often list every generation as "Portal". A label with **WD50JM** means the 10" (2nd gen).
+2. Read [before you buy](/hardware/panels/meta/portal-10-gen2/#before-you-buy) for the Meta account and ADB after a restart, and the [factory reset](/hardware/panels/meta/portal-10-gen2/#recovery-factory-reset) steps. Those notes cover the 10" (2nd gen), which has different hardware, so check each on yours.
+3. To let your computer install the app, turn on **Settings › Debug › ADB Enabled**, which Meta documents for both models. Follow the [ADB steps](/hardware/panels/meta/portal-10-gen2/#enabling-adb), checked on a 2nd-generation unit.
 4. Try the [USB installation](/hardware/panels/meta/portal-10-gen2/#installing-panel-assistant), untested on these models.
 5. [Send in a hardware report](https://github.com/panel-assistant/ha-integration/issues/new?template=owner_hardware_report.md) with the device codename and Android version from the panel app's diagnostics.
 
@@ -49,7 +49,7 @@ The Portal+ has a fixed base, so it suits a desk or shelf, not a wall.
 
 - **Android.** Both run Android 9, above Panel Assistant's minimum of 8.0.
 - **Sensors.** Owners report an ambient light sensor but no motion sensor, so do not expect wake on movement.
-- **Profiles.** Panel Assistant 1.1 has a profile for each model, not yet confirmed on a unit. The panel app chooses from what Android reports:
+- **Profiles.** Panel Assistant 1.1 has a profile for each model, not yet confirmed on a unit. Owners report that both models identify as `aloha`, so the panel app also checks the hardware name:
 
 | Android reports              | Profile            |
 | ---------------------------- | ------------------ |
@@ -57,14 +57,14 @@ The Portal+ has a fixed base, so it suits a desk or shelf, not a wall.
 | Device and hardware `aloha`  | Portal+ (1st gen)  |
 | Neither, on a 1st-gen Portal | Meta Portal family |
 
-Owners report that both models identify as `aloha`.
-
 ## Firmware
+
+Builds and downloads for each model:
 
 - [Portal (1st gen)](/hardware/firmware/builds/meta-portal-10-gen1/)
 - [Portal+ (1st gen)](/hardware/firmware/builds/meta-portal-plus-gen1/)
 
-Community research reports an exploit, CVE-2026-43499, tested on both models with firmware `1041515800015050`. Panel Assistant has not tested it. See [the builds, risks and source](/hardware/panels/meta/#cve-2026-43499-and-community-provisioning).
+Community research reports an exploit, CVE-2026-43499, tested on both models with firmware `1041515800015050`. Panel Assistant does not need or use it, and has not tested it. See [the builds, risks and source](/hardware/panels/meta/#cve-2026-43499-and-community-provisioning).
 
 ## Sources
 

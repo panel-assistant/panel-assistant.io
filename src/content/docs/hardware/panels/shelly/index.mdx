@@ -13,7 +13,9 @@ On an X2i, [turn on developer mode](/hardware/panels/shelly/wall-display-x2i/#un
 If they fail, ask Shelly for the procedure for your exact model and firmware.
 
 :::danger[Hold firmware at 2.8.5 or earlier]
-**Do not upgrade an X2i, XL, X1i, U1 or D1 to 2.8.6 or 2.8.7 until qualified.** Those versions make Shelly's launcher take the home screen back from Panel Assistant. You cannot undo the upgrade from Shelly's Settings menu.
+**Do not upgrade an X2i, XL, X1i, U1 or D1 to 2.8.6 or 2.8.7 yet.** Those versions make Shelly's launcher take the home screen back from Panel Assistant. You cannot undo the upgrade from Shelly's Settings menu, and these models refuse downgrades.
+
+The launcher change does not affect the original or X2.
 :::
 
 - **X2, X1i, XL, U1 and D1:** a way to turn on USB debugging is not confirmed. Ask Shelly for the procedure for your exact model and firmware before you try to install.
@@ -28,7 +30,7 @@ If they fail, ask Shelly for the procedure for your exact model and firmware.
 | [Wall Display X1i](/hardware/panels/shelly/wall-display-x1i/)    | 4 in, 720×720    | RK3326-S, Android 11                                      | Cally             | `WallDisplayV2` | 1, or 2 with a base sold separately |
 | [Wall Display X2i](/hardware/panels/shelly/wall-display-x2i/)    | 6.9 in, 1440×720 | RK3326-S per Shelly (the chip reports RK3326), Android 11 | Jenna             | `WallDisplayV2` | 1, or 2 with a base sold separately |
 | [Wall Display XL](/hardware/panels/shelly/wall-display-xl/)      | 10.1 in          | RK3566, Android 11                                        | Blake             | `WallDisplayV2` | 1                                   |
-| Wall Display U1                                                  | Not recorded     | Not recorded                                              | Maverick          | `WallDisplayV2` | Up to 2 in the panel app's profile  |
+| Wall Display U1                                                  | Not recorded     | Not recorded                                              | Maverick          | `WallDisplayV2` | Up to 2, not confirmed              |
 | Wall Display D1                                                  | Not recorded     | Not recorded                                              | Dayna             | `WallDisplayV2` | Not recorded                        |
 
 The X2i has been bench-tested, and [XL owners have sent diagnostics](/hardware/panels/shelly/wall-display-xl/#owner-reported-hardware). Other models' details are unconfirmed.
@@ -50,7 +52,7 @@ The X2i needs a USB-A to USB-C cable, not USB-C to USB-C. Whether the other mode
 
 None of these panels has a Zigbee or Thread radio.
 
-The panel app can switch relays itself only when it can reach the relay's file without root:
+The panel app can switch the relays (the panel's wired outputs) itself only when the panel allows it without root:
 
 - **X2i:** from panel app 1.0.1, [measured on a real unit](/hardware/panels/shelly/wall-display-x2i/#relays).
 - **X2:** one relay from panel app 1.0.7. Reported by an owner, not measured by us.
@@ -61,7 +63,7 @@ Otherwise, use Home Assistant's Shelly integration. The relays need mains power 
 
 ## What the X2i means for the rest of the line
 
-The X1i, XL, U1 and D1 run the same Shelly firmware as the X2i. Their profiles copy these findings, which have been checked on the X2i only:
+The X1i, XL, U1 and D1 run the same Shelly firmware as the X2i. The panel app applies these findings to them, but they have been checked on the X2i only:
 
 - **Full screen-off without root.** If you set a Shelly password, the panel app uses Android's screen timeout instead.
 - **Back and Home only.** There is no Recents button.
@@ -70,7 +72,7 @@ The X1i, XL, U1 and D1 run the same Shelly firmware as the X2i. Their profiles c
 
 Waking by touch or a wave is not confirmed on the other models.
 
-The XL's profile arrived in panel app 1.0.1. Those for the original, X2, X1i, U1 and D1 arrived in 1.0.10, from firmware analysis.
+Panel app 1.0.1 added settings made for the XL. Version 1.0.10 added them for the X2, X1i, U1 and D1, from firmware analysis.
 
 ## Firmware OTA mechanism
 
@@ -78,25 +80,25 @@ The XL's profile arrived in panel app 1.0.1. Those for the original, X2, X1i, U1
 
 1. Find your model's firmware track in [the table above](#product-family). `WallDisplay` and `WallDisplayV2` packages are incompatible, even when their version numbers match.
 2. Check the version against [Current firmware and compatibility](#current-firmware-and-compatibility). **Do not install 2.8.6 or 2.8.7 on a `WallDisplayV2` panel.**
-3. Save a Panel Assistant backup and a separate Shelly configuration backup. Neither is a full Android firmware image.
+3. Save a [Panel Assistant backup](/manage/updates-and-recovery/#make-a-backup) and a separate Shelly configuration backup. Neither is a full Android firmware image.
 4. Install the update in one of these ways:
    - **The version Shelly offers:** in the Shelly app, open the Wall Display and choose **Settings → Device Information → Firmware → Update**.
    - **The same, in a browser:** open `http://<device-ip>` and choose **Settings → Firmware → Update**.
    - **A specific version:** download the ZIP for your track from the [firmware catalogue](https://panel-assistant.io/go/firmware?device=shelly). Then use **Firmware → Custom firmware** in the browser. On `WallDisplayV2` panels, open `http://<device-ip>/#/settings/firmware`.
 
-Shelly rolls updates out gradually, so a new version may not appear at once. For an older build, use the catalogue's Wayback link where one is recorded. A build in the catalogue is not proof that it suits your model.
+Shelly rolls updates out gradually, so a new version may not appear at once. `WallDisplayV2` models refuse downgrades. For an older `WallDisplay` build, use the catalogue's Wayback link where one is recorded. A build in the catalogue is not proof that it suits your model.
 
 ### Current firmware and compatibility
 
 **Keep an X2i, XL, X1i, U1 or D1 at 2.8.5 or earlier.** Firmware analysis shows these changes in 2.8.6 and 2.8.7:
 
-- Shelly's launcher makes itself the home app again whenever it runs or the home app changes. This does not affect the original or X2.
-- **Uninstall all updates** is gone. `WallDisplayV2` models also refuse downgrades.
+- Shelly's launcher makes itself the home screen again whenever it runs or the home screen app changes. This does not affect the original or X2.
+- **Uninstall all updates** is gone.
 - The older `GET /settings` and `GET /status` addresses are gone on both tracks.
 
 One X2i, updated to 2.8.4 and then 2.8.5, returned to its dashboard each time. It kept its settings, home-screen role and Home Assistant connection. Touch, proximity and light checks were not completed on 2.8.4.
 
-After the first 2.8.5 security package, adb asked for a key to be accepted on that X2i's screen. These results do not cover other Shelly models.
+After the first 2.8.5 security package, that X2i asked for a key to be accepted on its screen before adb (the USB debugging connection) would connect. These results do not cover other Shelly models.
 
 ### Returning to the shipped version
 
@@ -106,7 +108,7 @@ Firmware **2.8.0 to 2.8.5** on `WallDisplayV2` models can return to the one vers
 
 This has not been tested here, so Panel Assistant and its settings may not survive it.
 
-1. Save a Panel Assistant backup and a Shelly configuration backup.
+1. Save a [Panel Assistant backup](/manage/updates-and-recovery/#make-a-backup) and a Shelly configuration backup.
 2. Choose **Settings → Reset device → Uninstall all updates**.
 3. Read the confirmation before you accept it.
 
@@ -114,7 +116,7 @@ See [Shelly's update and recovery notes](https://github.com/ShellyGroup/Wall-Dis
 
 ### Update addresses
 
-The current build for each track:
+These addresses report the current version for each track. Check it against [Current firmware and compatibility](#current-firmware-and-compatibility) before you install it.
 
 ```
 https://updates.shelly.cloud/update/WallDisplay

@@ -17,33 +17,33 @@ sidebar:
   order: 2
 ---
 
-**No unit of this model has been tested.** Ask Shelly how to turn on USB debugging for your model and firmware. Then use the [USB installer](/install/install-over-usb/) over a USB data connection.
+**No unit of this model has been tested.** Ask Shelly how to turn on USB debugging for your model and firmware. Once it is on, use the [USB installer](/install/install-over-usb/) with a USB data cable.
 
 ## Initial debugging access
 
-The [X2i unlock procedure](/hardware/panels/shelly/wall-display-x2i/#unlocking-developer-mode) is unverified on the X2. Network ADB on TCP port 5555 without a computer is not established.
+The [X2i unlock procedure](/hardware/panels/shelly/wall-display-x2i/#unlocking-developer-mode) is confirmed on the X2i only. Installing without a computer, through network ADB on TCP port 5555, is not established on the X2.
 
 ## Panel profile
 
-From panel app 1.0.10 the X2 has its own profile, unconfirmed on a real panel. The app picks it by the codename or model number below. A panel reporting only its board name, `e500_7731e`, gets the shared legacy Shelly profile.
+From panel app 1.0.10 the X2 has its own profile, based on Shelly's firmware and unconfirmed on a real panel. The app picks it by the codename or model number below. A panel reporting only its board name, `e500_7731e`, gets the shared legacy Shelly profile.
 
 ## Specifications
 
-|              |                                                                                          |
-| ------------ | ---------------------------------------------------------------------------------------- |
-| Model number | SAWD-2A1XX10EU1                                                                          |
-| Codename     | Pegasus                                                                                  |
-| Device ID    | e500_7731e_32u_o                                                                         |
-| SoC          | Spreadtrum/UNISOC **SC7731E**, Cortex-A7                                                 |
-| Display      | **1440×720**, 6.9 in                                                                     |
-| Android      | 8.1                                                                                      |
-| ABI          | armeabi-v7a                                                                              |
-| Audio        | **Microphone** and 0.8 W **speaker** documented; voice untested                          |
-| Sensors      | Temperature, humidity, ambient light and proximity documented; Android access unverified |
-| Relay        | 1 output                                                                                 |
-| Root         | Not established                                                                          |
-| OTA track    | **WallDisplay** (legacy)                                                                 |
-| Released     | January 2025 (est.)                                                                      |
+|                |                                                                                                         |
+| -------------- | ------------------------------------------------------------------------------------------------------- |
+| Model number   | SAWD-2A1XX10EU1                                                                                         |
+| Codename       | Pegasus                                                                                                 |
+| Device ID      | e500_7731e_32u_o                                                                                        |
+| SoC            | Spreadtrum/UNISOC **SC7731E**, Cortex-A7                                                                |
+| Display        | **1440×720**, 6.9 in                                                                                    |
+| Android        | 8.1                                                                                                     |
+| ABI            | armeabi-v7a                                                                                             |
+| Audio          | **Microphone** and 0.8 W **speaker** documented; voice untested                                         |
+| Sensors        | Temperature, humidity, ambient light and proximity documented; whether apps can read them is unverified |
+| Relay          | 1 output; see [relay control](/hardware/panels/shelly/#built-in-sensors-and-relay)                      |
+| Root           | Not established                                                                                         |
+| Firmware track | **WallDisplay** (legacy)                                                                                |
+| Released       | January 2025 (est.)                                                                                     |
 
 Firmware updates and access: [Wall Display family](/hardware/panels/shelly/).
 

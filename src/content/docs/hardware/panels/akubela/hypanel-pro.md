@@ -12,13 +12,12 @@ sold_as:
 evidence: [documented]
 ---
 
-Panel Assistant installation and integration are unverified on this panel. [Akubela's guide](https://knowledge.akuvox.com/docs/install-third-party-app-on-akubela-panels) covers installing third-party APKs through the panel's web portal on firmware 71.1.30.63 or later.
+Panel Assistant installation and integration are unverified on this panel. [Akubela's guide](https://knowledge.akuvox.com/docs/install-third-party-app-on-akubela-panels) covers installing third-party apps (APK files) through the panel's web portal on firmware 71.1.30.63 or later.
 
 The 8-inch Android panel has two **microphones** and a **speaker** ([datasheet PDF](https://shop.cie-group.com/files/akubela-hypanel-pro-datasheet-en.pdf)). Voice is untested.
 
 [Akubela's specifications](https://www.akubela.com/parameter?id=ks71-param) list:
 
-- **Original PG71 variants:** 5 MP camera, privacy shutter.
+- **Camera:** the original PG71 variants have a 5 MP camera with a privacy shutter. The later PG71N variants have no camera.
 - **PG71-R2-EU:** mains power, two relays.
-- **PG71-PoE-EU:** Ethernet power, RS485.
-- **Later PG71N variants:** no camera.
+- **PG71-PoE-EU:** supports Ethernet power (PoE) and RS485.

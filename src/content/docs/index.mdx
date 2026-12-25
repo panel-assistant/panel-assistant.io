@@ -33,15 +33,15 @@ import Tiles from '../../components/home/Tiles.astro';
 
 [Follow four steps](/start/getting-started/) from a bare panel to your dashboard.
 
-**Prepare the panel.** The [hardware page for your model](/hardware/) shows how to switch on debugging and what else to prepare. These preparations can require a computer.
+**Prepare the panel.** The [hardware page for your model](/hardware/) shows how to switch on Android's debugging setting and what else to prepare. These preparations can require a computer.
 
-Some [Sonoff NSPanel Pro](/hardware/panels/sonoff/#gaining-adb-and-root-access) firmware hides the debugging switch. On the tested `2.6.8-beta.33` firmware for the [Tuya TPA10](/hardware/panels/tuya/tpa10/#webview-update-this-first), the stock WebView needs a manual update. It is too old for a current Home Assistant dashboard.
+Some [Sonoff NSPanel Pro](/hardware/panels/sonoff/#gaining-adb-and-root-access) firmware hides the debugging switch. On the tested `2.6.8-beta.33` firmware for the [Tuya TPA10](/hardware/panels/tuya/tpa10/#webview-update-this-first), the stock WebView (Android's browser engine) needs a manual update. It is too old for a current Home Assistant dashboard.
 
-**Install from your browser.** A USB install runs from Home Assistant in Chrome or Edge. A network install uses the panel's address.
+**Install from your browser.** For a USB install, plug the panel into your computer and open Home Assistant in Chrome or Edge. A network install uses the panel's network address.
 
 **Update and repair.** Install each update from the panel's update entity. When something needs attention, a Home Assistant Repair tells you what to do.
 
-Before updating, Panel Assistant tries to back up the panel's settings. Afterwards, it checks whether the panel returns on the selected version.
+Before updating, Panel Assistant tries to [back up the panel's settings](/manage/install-safety/#backed-up-before-app-updates). Afterwards, it checks whether the panel returns on the selected version.
 
 </Split>
 
@@ -85,8 +85,8 @@ Panel Assistant's entity filter learns which entities your dashboard uses. Home 
   name="filter"
   alt="Of the 4,118 entities changing state in one home, Panel Assistant lets through the 54 that this panel's dashboard uses."
 >
-  Measured with the same dashboard page on two Sonoff NSPanel Pro 86 panels. The Companion app, on
-  the panel's own web engine and fed everything, draws 5 frames a second. Panel Assistant, on a
+  Measured with the same dashboard page on two Sonoff NSPanel Pro 86 panels. The Home Assistant
+  Companion app, on the panel's own web engine and fed everything, draws 5 frames a second. Panel Assistant, on a
   newer web engine and fed only what it uses, draws 59.
 </Figure>
 
@@ -94,7 +94,9 @@ Panel Assistant's entity filter learns which entities your dashboard uses. Home 
 
 <Split title="Panel not on the list? Describe it, and it is">
 
-A panel without its own profile still gets the essentials from the Generic profile. A [profile](/reference/profiles/) is plain text that describes the panel's hardware. You can write and share one.
+A panel without its own profile uses the Generic profile. If the panel [meets the requirements](/install/supported-panels/#what-a-panel-needs), you still get the dashboard, brightness, audio and navigation.
+
+A [profile](/reference/profiles/) is plain text that describes the panel's hardware. You can write and share one.
 
 <Figure
   slot="figure"
@@ -122,7 +124,9 @@ The panel's status page shows how quickly it answers a tap, and its processor lo
 
 <Split title="Fit it, forget it">
 
-Turn on [adaptive brightness](/manage/adaptive-brightness/) and the panel learns the room's normal light and dims the screen with it. With a usable proximity sensor, you can also turn on [wake on wave](/manage/adaptive-proximity/).
+With a light sensor in the panel or in Home Assistant, you can turn on [adaptive brightness](/manage/adaptive-brightness/). The panel then learns the room's normal light and dims the screen with it.
+
+With a usable proximity sensor, you can also turn on [wake on wave](/manage/adaptive-proximity/).
 
 After a restart, Panel Assistant reopens the last good dashboard.
 
@@ -166,7 +170,7 @@ With root or the root helper, it can also stop a vendor's control widget from dr
   ]}
 >
 
-Full hardware support today: Sonoff NSPanel Pro 86P and 120P, Tuya TPA10, Electron WF1589T and Shelly Wall Display X2i. Owners run it on six more models, and the rest of the Shelly Wall Display family is documented.
+Full hardware support today: Sonoff NSPanel Pro 86P and 120P, Tuya TPA10, Electron WF1589T and Shelly Wall Display X2i. Owners run it on [six more models](/install/supported-panels/#panel-support-and-owner-reports), and the rest of the Shelly Wall Display family is documented.
 
 </Tiles>
 

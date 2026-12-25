@@ -18,16 +18,18 @@ sidebar:
   label: SMT97T
 ---
 
-Ask the supplier how to turn on USB debugging for your exact firmware. Ask them to confirm that the panel has a USB data port. If USB debugging is available, use the [USB installer](/install/install-over-usb/).
+Ask the supplier how to turn on USB debugging for your exact firmware. Ask them to confirm that the panel has a USB data port. A charging port may not carry data.
 
-Support for this panel (profile `zx-smt97`) arrives with panel app 1.0.5.
+If USB debugging is available, use the [USB installer](/install/install-over-usb/) with a computer and a USB data cable.
+
+This panel needs panel app 1.0.5 or later, which adds its `zx-smt97` profile.
 
 These facts about the 9.7 in **Electron** (ELC) panel come from [an owner's hardware report](https://github.com/panel-assistant/ha-integration/issues/37).
 
 ## Initial debugging access
 
-- **Network ADB on TCP port 5555 without a computer:** not established.
-- **Initial USB debugging procedure:** not established.
+- **Network ADB on TCP port 5555 without a computer:** not established; no way is known yet.
+- **Initial USB debugging procedure:** not established; ask the supplier.
 - **Root:** not established. Root checks need an already working ADB connection.
 
 ## What the owner reported
@@ -49,6 +51,6 @@ The [SMT156](/hardware/panels/electron/smt156/) reports the same model and devic
 
 ## Relays
 
-The panel app switches both relays from 1.0.5, without root or a helper. This is unconfirmed on a unit running Panel Assistant. The relays appear in Home Assistant only when `/dev/gpio_control` is present.
+The panel app switches both relays from 1.0.5, without root or a helper. Nobody has confirmed this yet on an SMT97T running Panel Assistant. The relays appear in Home Assistant only when the vendor's relay interface, `/dev/gpio_control`, is present.
 
 Please [tell us](https://github.com/panel-assistant/android/issues/new/choose) whether both relays switch and report their state.

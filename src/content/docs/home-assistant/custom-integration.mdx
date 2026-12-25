@@ -33,34 +33,34 @@ If you installed through HACS before upgrading to 2026.11, Marketplace keeps it.
 
 ## Add your panel
 
-**The installer.** Follow the guided steps to [add the panel](/start/getting-started/#3-add-the-panel). A panel already running the app is adopted, not reinstalled.
+Follow the guided steps to [add the panel](/start/getting-started/#3-add-the-panel). A panel already running the app is connected without reinstalling it.
 
 ## Updates
 
-- **2026.11 or newer:** install the update under **Settings**, **Updates**. Then follow the restart Repair to load it.
+- **2026.11 or newer:** install the update under **Settings**, **Updates**. Then restart Home Assistant from the message under **Settings**, **System**, **Repairs**.
 - **2026.8.3 through 2026.10:** download the update in HACS and restart Home Assistant when asked.
 
 See the [release notes](/release-notes/). The [panel app is updated separately](/manage/updates-and-recovery/).
 
 ## See all your panels
 
-Each panel appears under **Devices and services** with a status sensor and redacted diagnostics to download.
+Each panel has a device page under **Settings**, **Devices and services**. It has a status sensor and a diagnostics download, redacted for sharing when you ask for help.
 
 Administrators can open **Panel Assistant** in the sidebar. Choose a panel for its own web interface, or stay on **All panels**.
 
 ### Panel logs
 
-In Panel Assistant 1.1, **All panels** has **Logs** and **Settings** tabs. [The **Logs** tab](/manage/troubleshooting/#see-the-panels-live-log) holds up to 500 lines a panel, in memory only.
+In Panel Assistant 1.1, **All panels** has **Logs** and **Settings** tabs. [The **Logs** tab](/manage/troubleshooting/#see-the-panels-live-log) holds up to 500 lines a panel. Restarting Home Assistant clears them.
 
-To send every panel's logs elsewhere, open the **Settings** tab and find the **Panel logs** card.
+To record logs from every panel, including ones added later, open the **Settings** tab and find the **Panel logs** card.
 
 - **Destination:** Off, Home Assistant log, Syslog over UDP or TCP, or HTTP. When Off, the **Logs** tab shows live lines only while open.
-- **Syslog** needs a host and port. **HTTP** needs a URL; a port in it overrides the **Port** field.
+- **Syslog** needs a host and port. **HTTP** needs a URL; a port in it overrides the **Port** field. You can also copy the lines to the Home Assistant log.
 - **Log levels:** the app log starts at Warning and the system log at Off.
 
 ## Reload the dashboard or restart the app
 
-On the panel's device page, choose **Reload dashboard** to refresh the built-in dashboard.
+On the panel's device page in Home Assistant, choose **Reload dashboard** to refresh the built-in dashboard.
 
 In Panel Assistant 1.1, if the page stays stuck, try **Restart dashboard app**. It is unavailable during app updates and needs:
 
@@ -73,11 +73,11 @@ The button is disabled by default:
 
 1. Open the device's disabled entities and select **Restart dashboard app**.
 2. Enable it in its settings.
-3. Press it to reopen the saved dashboard view.
+3. Press it to reopen the saved dashboard view. Android stays on and your settings stay in place.
 
 ## When Home Assistant restarts
 
-In Panel Assistant 1.1, a card on the panel estimates when the dashboard will be usable. The first restart has no estimate. A plus sign means it is past the estimate.
+In Panel Assistant 1.1, a card on the panel estimates when the dashboard will be usable. The first restart has no estimate. If a restart takes longer than usual, a plus sign shows the extra time.
 
 You may be able to use the dashboard while **Still starting** lists integrations.
 

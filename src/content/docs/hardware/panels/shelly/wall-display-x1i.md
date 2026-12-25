@@ -18,9 +18,9 @@ sidebar:
 ---
 
 :::danger[Hold firmware at 2.8.5 or earlier]
-**Do not upgrade to firmware 2.8.6 or 2.8.7 until qualified.**
+**Do not upgrade to firmware 2.8.6 or 2.8.7 yet.**
 
-These versions make Shelly's own launcher the home screen again whenever it runs or you change the home app. They also remove **Uninstall all updates**, so you cannot go back from Shelly's settings. See [Current firmware and compatibility](/hardware/panels/shelly/#current-firmware-and-compatibility).
+They put Shelly's home screen back in place of Panel Assistant whenever Shelly's launcher runs or the home app changes. They also remove **Uninstall all updates**, so you cannot go back from Shelly's settings. See [Current firmware and compatibility](/hardware/panels/shelly/#current-firmware-and-compatibility).
 :::
 
 **No unit of this model has been tested.**
@@ -39,23 +39,23 @@ How to turn on USB debugging is unverified for the X1i.
 The X1i has its own profile from panel app 1.0.10, based on the [X2i](/hardware/panels/shelly/wall-display-x2i/). None of this is confirmed on an X1i:
 
 - The screen can switch fully off without root.
-- Back and Home are available, without Recents.
-- Up to two relays are offered, when the app can read and write the relay files without root.
+- Back and Home work. There is no Recents button.
+- Up to two relays (switched outputs) are offered, when the app can read and write the relay files without root. Otherwise, use [Home Assistant's Shelly integration](/hardware/panels/shelly/#built-in-sensors-and-relay).
 
 ## Hardware
 
-|                   |                                                                                                            |
-| ----------------- | ---------------------------------------------------------------------------------------------------------- |
-| Firmware codename | **Cally**                                                                                                  |
-| SoC               | Rockchip **RK3326-S**, Cortex-A35                                                                          |
-| Display           | **720×720 square**, 4 in                                                                                   |
-| Android           | 11                                                                                                         |
-| ABI               | arm64-v8a                                                                                                  |
-| Firmware track    | **WallDisplayV2**, with the built-in AppStore                                                              |
-| Audio             | **Microphone** and 1 W **speaker** documented; voice not tested                                            |
-| Sensors           | Ambient light and proximity documented; no temperature or humidity sensor; Android API exposure unverified |
-| Relay             | Interchangeable base: 1 output as standard, optional 2-output base                                         |
-| Root              | Not established                                                                                            |
+|                   |                                                                                                                     |
+| ----------------- | ------------------------------------------------------------------------------------------------------------------- |
+| Firmware codename | **Cally**                                                                                                           |
+| SoC               | Rockchip **RK3326-S**, Cortex-A35                                                                                   |
+| Display           | **720×720 square**, 4 in                                                                                            |
+| Android           | 11                                                                                                                  |
+| ABI               | arm64-v8a                                                                                                           |
+| Firmware track    | **WallDisplayV2**, with the built-in AppStore                                                                       |
+| Audio             | **Microphone** and 1 W **speaker** documented; voice not tested                                                     |
+| Sensors           | Ambient light and proximity documented; whether apps can read them is unverified; no temperature or humidity sensor |
+| Relay             | Interchangeable base: 1 output as standard, optional 2-output base                                                  |
+| Root              | Not established                                                                                                     |
 
 ## Source
 

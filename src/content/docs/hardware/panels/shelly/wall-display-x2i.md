@@ -18,21 +18,21 @@ sidebar:
 ---
 
 :::danger[Hold firmware at 2.8.5 or earlier]
-**Do not upgrade your X2i to firmware 2.8.6 or 2.8.7 yet.** Those versions make Shelly's launcher take back the home screen, and you cannot roll them back from Settings. See the [firmware advisory](/hardware/panels/shelly/#current-firmware-and-compatibility).
+**Do not upgrade your X2i to firmware 2.8.6 or later yet.** Versions 2.8.6 and 2.8.7 make Shelly's launcher, its own home screen app, replace Panel Assistant as the home screen. You cannot roll them back from Settings. See the [firmware advisory](/hardware/panels/shelly/#current-firmware-and-compatibility).
 :::
 
 ## Install Panel Assistant
 
 1. [Unlock developer mode](#unlocking-developer-mode) and turn on USB debugging. On a desk, the USB cable in step 2 can power the panel, so you do not need mains power.
 2. Connect the panel to your computer with a **USB-A to USB-C** cable that carries data. A USB-C to USB-C cable does not work.
-3. Run the [USB installer](/install/install-over-usb/) from Home Assistant. Accept the key if the panel shows one.
+3. Run the [USB installer](/install/install-over-usb/) from Home Assistant. If the panel asks you to accept a key from the computer, accept it.
 4. Join Wi-Fi when the installer opens Wi-Fi settings on the panel. If you skip this, use **Network settings** on the panel later.
 5. If the panel asks you to choose a home app, follow the instruction on screen.
-6. Make the hand movements that setup asks for.
+6. Make the hand movements that setup asks for. They teach the panel to notice when someone is near.
 
 If the installer cannot find the panel, [try another cable](/hardware/panels/shelly/#connecting-a-panel-to-a-computer).
 
-From version 1.0, Panel Assistant sets the display and text size and switches off Shelly's corner overlay. To open Shelly's own app, show the navigation bar with its launcher set to **Auto**. Then open **Launcher** and select Shelly's app if it is listed.
+From version 1.0, Panel Assistant sets the display and text size. It also switches off the small Shelly control that sits over every app. To open Shelly's own app, show the navigation bar with its launcher set to **Auto**. Then open **Launcher** and select Shelly's app if it is listed.
 
 ## Unlocking developer mode
 
@@ -48,11 +48,11 @@ This hidden unlock worked on earlier firmware, including 2.5.4. An [owner report
 3. If nothing opens, repeat the same sequence on the two **labels**, shown with dashed outlines.
 4. Turn on USB debugging in **Developer options**, now in Settings.
 
-If the unlock does not work, ask Shelly for the developer-mode procedure for your exact model and firmware. We know no way to turn on network ADB without a computer.
+If the unlock does not work, ask Shelly for the developer-mode procedure for your exact model and firmware. We know no way to turn on network ADB without a computer, so the first installation needs USB.
 
 ## Screen off and waking
 
-From version 1.0, Panel Assistant can switch the backlight fully off without root. To wake it:
+From Panel Assistant 1.0, the panel app can switch the backlight fully off without root. To wake it:
 
 - **Touch:** touch the screen once.
 - **Approach:** wave or walk up to the panel. This needs the hand movements from setup.
@@ -64,7 +64,7 @@ With a Shelly password set, a simulated tap did not wake our panel. We have not 
 
 ## Relays
 
-From panel app 1.0.1, Panel Assistant can switch the relays without root if the profile and firmware support them.
+From panel app 1.0.1, Panel Assistant can switch the relays in the power base without root. Switching worked on the X2i we tested. The controls appear in Home Assistant when the panel's profile and firmware support them.
 
 - **The relays do not work while the panel runs on USB power.** They need mains power through the power base.
 - A Shelly firmware update can block relay control.
@@ -81,17 +81,17 @@ The community root method changes the boot partition, and we have no verified im
 
 ## Firmware, and why the shipped version matters
 
-We tested one X2i, which shipped with 2.5.4.
+These results come from one X2i, which shipped with 2.5.4.
 
-| Firmware               | What we found on that panel                                                                                                                               |
-| ---------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 2.5.4                  | No device owner or device administrator                                                                                                                   |
-| 2.7.4                  | Shelly's launcher becomes the device owner and can no longer be disabled. Panel Assistant stayed the home screen and kept running                         |
-| 2.8.2                  | An app update through Home Assistant kept the settings and home screen                                                                                    |
-| 2.8.3                  | A new installation over the network completed. App updates through Home Assistant were not tested on this version                                         |
-| 2.8.2 and 2.8.3        | Settings restore, brightness after a restart, and screen off (with no Shelly password set) worked. A restore skips boot-chime suppression and network ADB |
-| 2.8.4 and 2.8.5        | Partly tested; see the [family page](/hardware/panels/shelly/#current-firmware-and-compatibility)                                                         |
-| 2.8.5 security package | This separate download made adb ask for a key to be accepted on the screen                                                                                |
+| Firmware               | What we found on that panel                                                                                                                                                      |
+| ---------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 2.5.4                  | No device owner or device administrator                                                                                                                                          |
+| 2.7.4                  | Shelly's launcher takes Android's "device owner" role and can no longer be disabled. It did not restrict other apps. Panel Assistant stayed the home screen and kept running     |
+| 2.8.2                  | An app update through Home Assistant kept the settings and home screen                                                                                                           |
+| 2.8.3                  | A new installation over the network completed. App updates through Home Assistant were not tested on this version                                                                |
+| 2.8.2 and 2.8.3        | Settings restore, brightness after a restart, and screen off (with no Shelly password set) worked. A restore skips the settings for silencing the boot chime and for network ADB |
+| 2.8.4 and 2.8.5        | Partly tested; see the [family page](/hardware/panels/shelly/#current-firmware-and-compatibility)                                                                                |
+| 2.8.5 security package | This separate download, not the standard 2.8.5 update, made the panel ask for the computer's key to be accepted on screen                                                        |
 
 On 2.8.2 and 2.8.3, we have not tested waking by a real finger, or measured the proximity and light sensors.
 

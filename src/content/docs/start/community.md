@@ -5,15 +5,15 @@ description: Where to ask questions, report problems and talk about Panel Assist
 
 ## Problems
 
-Report a problem in the [issue tracker](https://panel-assistant.io/go/issues).
+[Report a problem with Panel Assistant](https://panel-assistant.io/go/issues).
 
 ## Chat
 
 - Quick question: join the [Discord server](https://panel-assistant.io/go/discord).
-- Longer question or idea: start a thread in [GitHub Discussions](https://github.com/panel-assistant/ha-integration/discussions).
+- Longer question or idea: post in [GitHub Discussions](https://github.com/panel-assistant/ha-integration/discussions).
 
 ## Comments on these pages
 
-To correct a page or add a tip, comment at the bottom of that page. If **Comments** shows a button, press it.
+To correct a page or add a tip, comment at the bottom of that page. If the comments are hidden, press the button under **Comments** to load them.
 
-With a GitHub account, comment there directly. Without one, open **Comment without a GitHub account** under the comments and post from the form.
+With a GitHub account, comment and reply on the page directly. Without one, open **Comment without a GitHub account** under the comments and post from the form.

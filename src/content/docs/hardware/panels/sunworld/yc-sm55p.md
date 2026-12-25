@@ -46,27 +46,27 @@ ownerReports:
 ## Initial debugging access
 
 1. Connect the panel to Wi-Fi or Ethernet and read its IP address in Settings.
-2. In Panel Assistant, choose **Add a panel on your network** and enter that address without a port.
+2. In Panel Assistant, choose **Add a panel on your network** and enter that address without a port. It tries port 5555 by itself.
 
-Or use a data-capable USB cable and the [USB installer](/install/install-over-usb/).
+Or use a data-capable USB cable and the [USB installer](/install/install-over-usb/). Where the USB port is on the case is not recorded here.
 
-Android 14 build `P76S01-A14-55P-MIPI-720x1280-20260722-V0.02` has USB debugging and network ADB on TCP port 5555 enabled out of the box.
+The examined Android 14 build, `P76S01-A14-55P-MIPI-720x1280-20260722-V0.02`, has USB debugging and network ADB on TCP port 5555 enabled out of the box.
 
-To show **Developer options** under **Settings → System**, tap **Settings → About tablet → Build number** seven times.
+If debugging is off on yours, tap **Settings → About tablet → Build number** seven times. Then open **System → Developer options** and [turn it on](/install/prepare-a-panel/#1-developer-options-and-debugging-are-on).
 
 If the panel gets stuck, see [Rescue a stuck panel](/hardware/guides/rescue-a-stuck-panel/).
 
 ## What works
 
-One owner reported the dashboard working on the Generic profile. Other firmware versions may differ.
+One owner reported the dashboard working on Android 14, using the Generic profile. Controls and sensors are listed in the owner report above. Other firmware versions may differ.
 
 ## Before you buy
 
-Ask the seller for the Android version. Claims of Android 11 or 13 are unverified.
+Ask the seller which Android version you will get. Some listings offer Android 11 or 13, which is unverified.
 
 [One AliExpress listing](https://www.aliexpress.com/item/1005012430488902.html), read in November 2026, claims:
 
 - IPS screen, no camera
 - two microphones, 1 W speaker
-- RJ45, and RS485 in the title
-- 12 V DC or Ethernet power
+- RJ45 network socket; only the title mentions RS485
+- power from 12 V DC or over Ethernet

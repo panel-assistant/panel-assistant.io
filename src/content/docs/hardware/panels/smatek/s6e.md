@@ -18,7 +18,9 @@ sold_as:
 evidence: [documented]
 ---
 
-Installing Panel Assistant and controlling the relays are unverified. Before you buy, [check that the panel runs Android](/hardware/panels/tuya/t6e/): `TPP01-Z` lookalikes run Linux on an RK3308 and cannot run Panel Assistant.
+Nobody has confirmed installing Panel Assistant on this panel or switching its relays with it.
+
+Before you buy, [check for lookalikes](/hardware/panels/tuya/t6e/). `TPP01-Z` panels (RK3308) run Linux and cannot run Panel Assistant.
 
 [Smatek lists the S6E](https://smatek.com/product/4-inch-smart-control-panel-s6e/) with:
 
@@ -33,7 +35,9 @@ Installing Panel Assistant and controlling the relays are unverified. Before you
 
 ## Panel Assistant profile
 
-Panel Assistant 1.1 adds the `smatek-t6e-s6e` profile. In 1.1, automatic detection still selects [the wrong profile](/hardware/panels/tuya/t6e/#panel-assistant-profile), Sonoff, for a `px30_evb` panel whose product version begins with `s6_android_`. Version 1.0 can also do this for a `px30_evb` panel.
+Panel Assistant 1.1 adds the `smatek-t6e-s6e` profile for the S6E. It does not control the relays.
+
+Version 1.0 can [mistake a `px30_evb` panel for a Sonoff](/hardware/panels/tuya/t6e/#panel-assistant-profile). Version 1.1 still does if its product version begins with `s6_android_`.
 
 ## Owner reports
 

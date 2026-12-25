@@ -21,11 +21,11 @@ sidebar:
 
 Panel Assistant does not support this panel on its stock Aqara firmware. [Choose a supported panel](/install/supported-panels/) if you are still shopping.
 
-These facts are for owners already running their own Android on it. They come from firmware `4.5.80_0016.0017`, not a live panel. There is no bundled profile.
+These facts are for owners already running their own Android on it. They come from firmware `4.5.80_0016.0017`; we have not tested a live panel. There is no bundled profile.
 
 ## Stock firmware
 
-The panel has a locked bootloader and a locked production build of Android 10. `LumiSettings` has no user-facing Developer Options or ADB toggle, and there is no rootless ADB installation path. We provide no unlocking, flashing or elevated-access instructions.
+The panel has a locked bootloader and a locked production build of Android 10. Its settings app, `LumiSettings`, has no user-facing Developer Options or ADB toggle, and there is no rootless ADB installation path. We provide no unlocking, flashing or elevated-access instructions.
 
 ## Models
 
@@ -40,12 +40,14 @@ The panel has a locked bootloader and a locked production build of Android 10. `
 ## Apps, WebView and HTTPS
 
 - **Apps:** only 32-bit `armeabi-v7a` builds run, not `arm64-v8a`.
-- **WebView:** stock Chromium `74.0.3729.186` is too old for modern Home Assistant dashboards. [Update it](/hardware/guides/update-the-webview/) with a modern `armeabi-v7a` build, which the panel app's built-in renderer also needs.
-- **HTTPS:** the stock certificate store has `ISRG Root X1` but omits `ISRG Root X2`. Let's Encrypt chains must anchor in `ISRG Root X1`, directly or through a cross-sign.
+- **WebView:** stock Chromium `74.0.3729.186` is too old for modern Home Assistant dashboards. Replace it with the modern `armeabi-v7a` build in [this panel's row](/hardware/guides/update-the-webview/#stock-versions-and-known-working-replacements), which we have not confirmed here. Panel Assistant's built-in renderer needs it too.
+- **HTTPS:** the stock certificate store has `ISRG Root X1` but omits `ISRG Root X2`. If you use Let's Encrypt, your certificate chain must anchor in `ISRG Root X1`, directly or through a cross-sign. [Fix a certificate error](/manage/troubleshooting/#https-and-lets-encrypt-certificate-errors).
 
 ## Replacing the Aqara apps
 
-Only disable `com.lumi.systemmanager` if you keep its boot trigger, `setprop sys.gateway.config 3`. Without it, the proximity sensor never starts. Keep `com.lumi.settings` too: there is no standard Android Settings app.
+At every boot, `com.lumi.systemmanager` runs `setprop sys.gateway.config 3` to start the proximity sensor. Only disable the app if something else runs that command at boot, or the sensor never starts.
+
+Keep `com.lumi.settings`: there is no standard Android Settings app.
 
 Static firmware analysis identifies these candidates to disable, all untested on a live panel. `com.lumi.ota` is the update app.
 

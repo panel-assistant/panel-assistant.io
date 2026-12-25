@@ -5,7 +5,7 @@ description: Collect a read-only Android firmware dump over ADB and upload it pr
 
 Send us your Android panel's firmware if Panel Assistant does not support the panel. Do the same if its sensors, relays, buttons, LEDs or brightness are missing.
 
-The script only reads from your panel. It skips your personal files, passwords and accounts, and removes the serial numbers and network addresses it recognises. It can miss some of these, and its reports can name the app open on the panel.
+The script only reads from your panel and changes nothing on it. It skips your personal files, passwords and accounts, and removes the serial numbers and network addresses it recognises. It can miss some numbers and addresses, and its reports can name the app open on the panel.
 
 To be sure, [check the file first](#check-the-file-before-you-upload).
 
@@ -26,7 +26,7 @@ winget install Git.Git
 winget install Google.PlatformTools
 ```
 
-Then use **Git Bash** from the Start menu for every command below, not PowerShell or Command Prompt. Windows Subsystem for Linux (WSL) also works.
+Then use **Git Bash** from the Start menu for every command below, not PowerShell or Command Prompt. The script in step 3 also works in Windows Subsystem for Linux (WSL).
 
 Check that your panel is listed:
 
@@ -36,7 +36,7 @@ adb devices
 
 ## 3. Run the script
 
-Replace `<KEY>` with your key. This copies and uploads the firmware:
+Replace `<KEY>` with your key. This saves the firmware as a `.tar` file on your computer, then uploads it:
 
 ```bash
 curl -fsSL https://panel-assistant.io/go/dump-firmware | bash -s -- --upload-key "<KEY>"
@@ -77,4 +77,4 @@ Use your own file name and key:
 curl -fsSL https://panel-assistant.io/go/dump-firmware | bash -s -- --retry-upload "./fw-example-panel-full.tar" --upload-key "<KEY>"
 ```
 
-Each retry uses one upload attempt.
+This restarts the upload without copying from the panel again. You can use the same key, and each retry uses one upload attempt.

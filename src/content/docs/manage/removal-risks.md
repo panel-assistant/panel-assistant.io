@@ -17,7 +17,9 @@ On some panels, removal leaves no way back to Android Settings or network debugg
 3. In Home Assistant, open the panel’s **Configure** menu and choose **Remove from this panel**. In 0.9 it is **Remove ha-paneld from this panel**.
 4. Read the warning, then submit the form.
 
-Successful removal deletes the panel from Home Assistant. Do not restart the panel after removal while you still need debugging.
+Successful removal deletes the panel from Home Assistant. To remove Panel Assistant as well, see [Removing the integration](#removing-the-integration).
+
+Do not restart the panel after removal while you still need debugging, for example to reinstall. The panel’s firmware may turn it off.
 
 The panel’s device page also has a **Remove from this panel** button. Nothing changes until you [confirm the Repair](/home-assistant/repairs/#remove-panel-assistant-from-panel) under **Settings → System → Repairs**.
 
@@ -31,6 +33,8 @@ If you have already deleted the entry, add the panel again in Home Assistant, th
 
 Select **Visit** on the panel’s device page in Home Assistant, then open **Dashboard** and look for _Firmware_. On a Sonoff, use that number, such as 4.0.12, not _Product version_.
 
+On a Shelly Wall Display, _Firmware_ is not Shelly’s version number. On an X2i, open **Settings → General → About Device** in Shelly’s own Settings app and read **FW Version**.
+
 ## Sonoff NSPanel Pro
 
 <div class="removal-make" data-make="sonoff">
@@ -39,17 +43,17 @@ The eWeLink home screen has no way into Android Settings. What to do depends on 
 
 **Firmware 4.0.0 and later**
 
-1. Open F-Droid from the panel’s menu and install an app launcher.
+1. Open F-Droid from the panel’s menu and install an app launcher: an app that lists the panel’s other apps.
 2. Open the launcher from the same menu and check that it opens Android Settings. If not, try another before you remove ha-paneld.
 
 **Firmware below 4.0.0**
 
 There is no app store and no way into Android Settings from the panel.
 
-- **Linked to an eWeLink account:** update the panel in eWeLink to 4.0.0 or later before you remove ha-paneld. Without the update, use the eWeLink phone app to turn debugging back on. Tap _Device ID_ in the panel’s device settings until _Developer mode_ appears, then turn on ADB there.
+- **Linked to an eWeLink account:** update the panel in eWeLink to 4.0.0 or later, then follow the steps above before you remove ha-paneld. If you removed it without updating, use the eWeLink phone app to turn debugging back on. Tap _Device ID_ in the panel’s device settings until _Developer mode_ appears, then turn on ADB there.
 - **Not linked, or _Developer mode_ never appears:** the remaining route is a recovery boot with a computer connected by USB. **This erases the panel’s apps and settings.** It also puts back the recovery partition’s firmware, often an older version.
 
-Linking a panel later may not work. For recovery steps, see [Gaining adb and root access](/hardware/panels/sonoff/#gaining-adb-and-root-access).
+Linking a panel to an account later may not work. For recovery steps, see [Gaining adb and root access](/hardware/panels/sonoff/#gaining-adb-and-root-access).
 
 </div>
 
@@ -100,7 +104,7 @@ If you cannot reach Android Settings this way, do not uninstall ha-paneld by han
 ## What removal does
 
 1. Panel Assistant tries to restore the panel’s own launcher and re-enable the vendor apps it switched off.
-2. If no other launcher holds the home screen, it stops before uninstalling. Some vendor apps or settings may already have changed.
+2. If the home screen has not gone back to another launcher, it stops before uninstalling. Some vendor apps or settings may already have changed.
 3. It tries to restore the vendor and display settings it changed during installation. If that fails, it can still uninstall ha-paneld.
 4. It checks the home screen again, then uninstalls ha-paneld.
 
@@ -112,9 +116,9 @@ If removal stops partway through, follow the error’s instructions before tryin
 
 1. Get debugging back: see your panel’s section above and [Prepare a panel](/install/prepare-a-panel/#1-developer-options-and-debugging-are-on).
 2. Follow [Add a panel](/install/installing-ha-paneld/).
-3. Restore your settings from your backup.
+3. [Restore your settings](/manage/install-safety/#backed-up-before-app-updates) from the backup you downloaded.
 
-Panel Assistant 1.1 keeps its backups of a removed panel for 30 days. An administrator can restore one from **All panels**, **Backups**, **Restore from another panel** in the Panel Assistant sidebar. Panel Assistant 1.0 deletes them on removal.
+Panel Assistant 1.1 keeps its backups of a removed panel for 30 days. After you add the panel again, an administrator can restore one from **All panels**, **Backups**, **Restore from another panel** in the Panel Assistant sidebar. Panel Assistant 1.0 deletes its backups on removal.
 
 ## Removing the integration
 

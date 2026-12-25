@@ -20,19 +20,21 @@ The square, dual-relay [Gen2 86](/hardware/panels/sonoff/nspanel-pro-gen2-86/) i
 
 This works over the network and keeps apps, settings, ADB and an updated WebView. It took a 120P from 3.7.1 to 4.0.12, then to 4.4.0.
 
-You need a computer with `adb` and a [rooted panel](/hardware/panels/sonoff/#gaining-adb-and-root-access). In the commands, `DEV=<panel-ip>:5555`.
+You need a computer with `adb` and a [rooted panel](/hardware/panels/sonoff/#gaining-adb-and-root-access). Before the commands, set `DEV=<panel-ip>:5555` with your panel's address.
 
 ### Pick your files
 
+A full ROM is the complete firmware. A diff updates one exact version to another.
+
 - **From 3.x or an early 4.0.x:** flash the 4.0.12 full ROM first. For a newer build, then flash the diff from 4.0.12 to it.
-- **To another 3.x build:** use diffs. From about 3.0.0 on the 86P and 3.5.0 on the 120P, the panel rejects most full ROMs.
+- **To another 3.x build:** use diffs. The only full ROMs found are 4.0.12 for both models and, for the 86P, versions up to 3.0.0. Do not count on the panel refusing a wrong or older file.
 - **From 4.0.12 or later:** look in the [build index](/hardware/firmware/builds/) for a diff from your installed version to your target.
 - **App-only releases** have no ROM diff, such as 4.5.3 on the 86P and 4.6.2 on both models.
 
 ### Flash
 
 :::danger
-Never use firmware for the other model. Never downgrade from 3.5.0 or later to below 3.0.0 ([seaky's warning](https://github.com/seaky/nspanel_pro_tools_apk/discussions/134#discussioncomment-10681514)). Back up before you flash.
+Never use firmware for the other model. Never downgrade from 3.5.0 or later to below 3.0.0 ([warning from seaky, a community maintainer](https://github.com/seaky/nspanel_pro_tools_apk/discussions/134#discussioncomment-10681514)). Back up before you flash.
 :::
 
 1. **Check the panel.** Run these with `adb -s $DEV shell`:
@@ -40,11 +42,11 @@ Never use firmware for the other model. Never downgrade from 3.5.0 or later to b
    - `getprop ro.product.version` starts with `NSPanel120P` on a 120P. On an 86P it starts with `NSPanel86P` or `s6_android`. The number after it is not the firmware version.
    - `getprop ro.build.display.id` shows the firmware version.
    - `getprop ro.crypto.state` must return `unsupported`.
-   - `su` works.
+   - `su 0 id` must show `uid=0`, which means you have root.
 
 2. **Back up each partition except `userdata`.** Include `STSN`, `keypart` and `smatek`, which hold the panel's identity.
 
-   - On the panel, as root, run `dd if=/dev/block/by-name/<p> of=/sdcard/_bk.img`, then copy the file with `adb pull`.
+   - On the panel, as root, run `dd if=/dev/block/by-name/<p> of=/sdcard/_bk.img`, with the partition's name for `<p>`. Then copy the file with `adb pull`.
    - Check that its size matches `blockdev --getsize64`.
    - Do not stream a partition through `adb exec-out` or `adb shell ... dd`. That silently corrupts the backup.
 
@@ -83,7 +85,7 @@ Never use firmware for the other model. Never downgrade from 3.5.0 or later to b
 | --------------------------------------------------------------------------------------------------------------------------- | --------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | 1.5.6 and later 1.x                                                                                                         | 86P       | Reported: the stock shell has [fewer commands](https://github.com/seaky/nspanel_pro_roottool_apk/issues/1#issuecomment-1518628048). Check yours before relying on scripts or backup instructions. ([BusyBox notes](https://github.com/seaky/nspanel_pro_roottool_apk#is-there-any-benefit-to-update-the-sideloaded-panel))                                            |
 | 1.10.0 and later                                                                                                            | 86P       | Reported: [one touch wakes the display](https://github.com/seaky/nspanel_pro_roottool_apk#is-there-any-benefit-to-update-the-sideloaded-panel). Apps [receive no touch gestures](https://github.com/seaky/nspanel_pro_tools_apk/issues/91#issuecomment-2143552470) while it is off.                                                                                   |
-| Around 3.0.0 (uncertain)                                                                                                    | 86P       | Reported: proximity changes from graded readings, observed at 1.11.0, to [near/far only](https://github.com/seaky/nspanel_pro_tools_apk/issues/171#issuecomment-2592840352).                                                                                                                                                                                          |
+| About 3.0.0 to 3.4 (reports differ)                                                                                         | 86P       | Reported: proximity changes from graded readings, observed at 1.11.0, to [near/far only](https://github.com/seaky/nspanel_pro_tools_apk/issues/171#issuecomment-2592840352).                                                                                                                                                                                          |
 | 3.5 to 3.7                                                                                                                  | –         | Reported: one [failed update](https://github.com/seaky/nspanel_pro_roottool_apk/issues/11) ended at a recovery menu asking for volume and power buttons.                                                                                                                                                                                                              |
 | [4.0.0](https://sonoff.tech/en-us/blogs/news/nspanel-pro-v4-0-0-update-now-supports-f-droid-and-home-assistant-app-install) | –         | Installs apps directly, supports F-Droid and bundles Termux. Web Shortcut is phased out, so a dashboard needs an installed app.                                                                                                                                                                                                                                       |
 | Early 4.x                                                                                                                   | –         | Reported: with a different Home app, the [Zigbee gateway stayed offline](https://github.com/seaky/nspanel_pro_tools_apk/issues/244#issuecomment-3693102958) until the stock app ran or the [vendor startup script](https://github.com/seaky/nspanel_pro_tools_apk/issues/244#issuecomment-3510612164) ran as root. Panel Assistant uses that script.                  |

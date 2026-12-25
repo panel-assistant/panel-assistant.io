@@ -23,12 +23,14 @@ Follow the steps for the [Portal 10" (2nd gen)](/hardware/panels/meta/portal-10-
 
 ## Set it up
 
-1. Read [Before you buy](/hardware/panels/meta/portal-10-gen2/#before-you-buy). The Meta account has to stay signed in.
+1. Read [Before you buy](/hardware/panels/meta/portal-10-gen2/#before-you-buy). You need a Facebook account, and it must stay signed in. Without it, you may not be able to turn ADB back on.
 2. [Turn on ADB](/hardware/panels/meta/portal-10-gen2/#enabling-adb) (USB debugging). By default it does not survive a restart.
-3. [Install Panel Assistant](/hardware/panels/meta/portal-10-gen2/#installing-panel-assistant). **Zoom (%)** starts at 100 on a Portal Mini, not 85.
-4. Optional: turn on the panel app's **Keep USB ADB on** setting. It can restore USB debugging after a restart, but not network debugging.
+3. [Install Panel Assistant](/hardware/panels/meta/portal-10-gen2/#installing-panel-assistant). **Zoom (%)** starts at 100 on a Portal Mini, not 85. Change it only if the dashboard is the wrong size.
+4. Optional: turn on the panel app's **Keep USB ADB on** setting. It can restore USB debugging after a restart, but not network debugging. Normal [updates](/hardware/panels/meta/portal-10-gen2/#updates) need neither.
 
-Then see [what works](/hardware/panels/meta/portal-10-gen2/#what-works), [current limitations](/hardware/panels/meta/portal-10-gen2/#current-limitations), [privacy](/hardware/panels/meta/portal-10-gen2/#privacy) and [factory reset](/hardware/panels/meta/portal-10-gen2/#recovery-factory-reset).
+Then see [what works](/hardware/panels/meta/portal-10-gen2/#what-works), [current limitations](/hardware/panels/meta/portal-10-gen2/#current-limitations) and [privacy](/hardware/panels/meta/portal-10-gen2/#privacy).
+
+If the Portal misbehaves, try a [factory reset](/hardware/panels/meta/portal-10-gen2/#recovery-factory-reset). It erases everything, including the panel app and its settings.
 
 One owner reports that the Portal Mini identifies as `omni`, so it gets the [Meta Portal family profile](/hardware/panels/meta/#how-to-tell-which-model-you-have). If you own one, please [report its device codename](https://github.com/panel-assistant/ha-integration/issues/new?template=owner_hardware_report.md).
 
@@ -41,7 +43,7 @@ One owner reports that the Portal Mini identifies as `omni`, so it gets the [Met
 | RAM          | 3 GB LPDDR4X                                            |
 | Storage      | 8 GB                                                    |
 | Android      | 10                                                      |
-| Audio        | Speaker; microphones not established                    |
+| Audio        | Speaker; microphones not confirmed                      |
 | Connectivity | Wi-Fi 5, Bluetooth 5.0, USB-C behind the speaker grille |
 | Released     | 2019                                                    |
 
@@ -49,7 +51,7 @@ One owner reports that the Portal Mini identifies as `omni`, so it gets the [Met
 
 Find builds in the [Portal Mini firmware catalogue](/hardware/firmware/builds/meta-portal-mini-8/).
 
-Community research reports firmware `3051355900018050` as a tested target for [CVE-2026-43499](/hardware/panels/meta/#cve-2026-43499-and-community-provisioning). Panel Assistant has not tested this exploit.
+Community research reports firmware `3051355900018050` as a tested target for [CVE-2026-43499](/hardware/panels/meta/#cve-2026-43499-and-community-provisioning). Panel Assistant does not need this exploit and has not tested it.
 
 ## Sources
 

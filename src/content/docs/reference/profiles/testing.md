@@ -12,15 +12,15 @@ Do not reboot, uninstall or flash a remote panel as part of profile testing. Aft
 1. Open the profile controls for your version:
    - **Panel app 1.0:** the panel's **Profile** page.
    - **Panel Assistant 1.1 with the 1.1 panel app:** **All panels** → **Profiles**. Choose the panel under **Panel tools**, then open **Recovery**.
-2. Check that the current profile works and that you know which profile to return to.
+2. Check that the current profile works and which profile you can return to.
 3. Keep exact YAML copies of the active revision and the new one.
-4. Check that you can open the panel's local management page and that a normal dashboard is set up.
+4. Check that you can open the [panel's local page](/home-assistant/connect-a-panel/#open-the-status-page) and that a normal dashboard is set up.
 
 ## Staged test sequence
 
 ### Stage 1: identity and matching only
 
-1. Start with metadata, requirements and exact match rules. Leave out optional hardware.
+1. Start with metadata, requirements and exact [match rules](/reference/profiles/format/#match-rules). Leave out optional hardware.
 2. Check the YAML without activating it.
    - **1.0:** import and validate it.
    - **1.1:** choose the panel under **Check on** and select **Check**.
@@ -33,7 +33,7 @@ Do not reboot, uninstall or flash a remote panel as part of profile testing. Aft
    - **1.0:** use **Rollback**.
    - **1.1:** find the panel under **Your panels** and choose its earlier profile, or **Automatic**.
 
-In 1.1, **Roll back to last working profile** is unavailable while the panel or panel type has an assigned profile.
+In 1.1, **Roll back to last working profile** is unavailable while the panel or panel type has an assigned profile. Use step 6 instead.
 
 ### Stage 2: standard Android capabilities
 
@@ -58,7 +58,7 @@ Test a root or helper route only once everything above works. Check that the rou
 ### Stage 6: restart, upgrade and recovery
 
 1. Restart ha-paneld through profile activation. Reboot only if you are beside the panel and it is otherwise safe.
-2. Confirm that the selected revision returns, lost authority is reported, and the management page survives a failed driver probe.
+2. Confirm that the selected revision returns, lost authority is reported, and the panel's local page survives a failed driver probe.
 3. Confirm that changed capabilities add new Home Assistant entities and remove old ones.
 
 ## What to record
@@ -79,7 +79,9 @@ Do not publish panel addresses, panel IDs, Wi-Fi details or MQTT credentials. Le
 
 ### The panel is dark or unresponsive
 
-Stop testing. Use your local recovery route to restore the brightness or backlight and the last-known-good profile. Do not keep a profile that can leave the screen dark with no way to wake it at the panel.
+Stop testing. From another device, return to the last-known-good profile with step 6 of [Stage 1](#stage-1-identity-and-matching-only). If you cannot, or the screen stays dark, follow [Rescue a stuck panel](/hardware/guides/rescue-a-stuck-panel/) to restore the brightness or backlight.
+
+Do not keep a profile that can leave the screen dark with no way to wake it at the panel.
 
 ### The YAML will not import
 
@@ -91,13 +93,13 @@ Update ha-paneld to a compatible release, or remove what the profile does not ne
 
 ### The profile does not match
 
-Compare the draft fingerprint with the rule exactly, including vendor punctuation and product-version format. Correct the narrow rule rather than adding a broad chip alias. If two bundled profiles tie, the panel uses Generic; fix the exact-before-fallback order.
+Compare the [draft fingerprint](/reference/profiles/#starting-from-generic) with the rule exactly, including vendor punctuation and product-version format. Correct the narrow rule rather than adding a broad chip alias. If two bundled profiles tie, the panel uses Generic; fix the exact-before-fallback order.
 
-A local or community revision must always be selected by hand.
+The panel never picks a local or community profile by match priority. On a standalone panel, activate it yourself. A managed panel follows its assigned profile or the shared default that applies to it.
 
 ### The profile validates but a capability is unavailable
 
-Check the live probe result and authority state. The firmware may lack the node, SELinux may deny the app, or a privileged route may be unavailable. Your model may lack the hardware.
+Check the live probe result and authority state. The firmware may lack the node, Android security (SELinux) may deny the app, or a privileged route may be unavailable. Your model may lack the hardware.
 
 ### Activation returns pending and the page disconnects
 
@@ -106,7 +108,7 @@ A short disconnect is normal while the app restarts. Reconnect and check whether
 ### The candidate auto-rolled-back
 
 1. Keep the last-known-good revision active. In 1.1, check whether an assignment or shared default can override or block recovery.
-2. Export or keep the failed profile and read its activation diagnostics.
+2. Export or keep the failed profile and read its activation diagnostics. Do not keep reactivating the same file.
 3. Cut the change to one capability, confirm its requirements and authority, then test it as a new revision.
 
 ### A save preview or activation is stale

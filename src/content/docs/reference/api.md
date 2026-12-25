@@ -10,6 +10,8 @@ Automate and monitor a panel with its Home Assistant entities and services. [The
 - **Play audio or announce.** Call `media_player.play_media` on the Media player entity with a URL or media source. Set `announce: true` to speak over whatever is playing.
 - **Control playback.** Use `media_player.media_pause`, `media_player.media_play`, `media_player.media_stop` and `media_player.volume_mute`.
 - **Set the volume.** On a panel with a speaker, use `media_player.volume_set`. On a panel without a speaker, use `number.set_value` on the Volume number.
+- **Control the screen and dashboard.** Use the Screen light, the Navigate and Home dashboard text entities, and the Reload dashboard button.
+- **Monitor a panel.** Watch the Status sensor and the [diagnostic sensors](#diagnostic-sensors) instead of polling the panel from a script.
 
 ```yaml
 action: media_player.play_media
@@ -21,13 +23,13 @@ data:
   announce: true
 ```
 
-An HTTPS audio address needs a certificate that matches the address and that Android on the panel trusts. A self-signed certificate is rejected unless its CA is installed on the panel. Plain HTTP works for trusted sources on your own network.
+An HTTPS audio address needs a certificate that matches the address and that Android on the panel trusts. A self-signed certificate is rejected unless its certificate authority (CA) is installed on the panel. Plain HTTP works for trusted sources on your own network.
 
 With Panel Assistant 1.1 and the 1.1 panel app, the panel also trusts your own Home Assistant's certificate.
 
 ## Home Assistant entities
 
-Entities for hardware the device profile says is missing are left out.
+A panel has no entities for hardware its device profile says it lacks.
 
 Most setting entities are created disabled. Enable the ones you want on the panel's device page in Home Assistant. You can share or hide many sensor readings on the panel's Configure page.
 
@@ -40,7 +42,7 @@ The IDs below are for Home Assistant in English, and `<panel>` is the panel's na
 | `light.<panel>_button_backlight`                                   | Button backlight with brightness, if the profile declares it.                                                                                                                                                                                                                                                                                                           |
 | `light.<panel>_button_led_1` to `button_led_4`                     | Button LEDs, if the profile declares them.                                                                                                                                                                                                                                                                                                                              |
 | `switch.<panel>_relay_1` to `relay_4`                              | Relays, if the profile declares them.                                                                                                                                                                                                                                                                                                                                   |
-| `text.<panel>_navigate`                                            | Sends a dashboard path to the active renderer. A separate dashboard app receives it as a deep link.                                                                                                                                                                                                                                                                     |
+| `text.<panel>_navigate`                                            | Sends a dashboard path to the active renderer: the built-in one, or a separate dashboard app, which receives it as a deep link.                                                                                                                                                                                                                                         |
 | `text.<panel>_home_dashboard`                                      | The path used by dashboard-return actions.                                                                                                                                                                                                                                                                                                                              |
 | `number.<panel>_volume`                                            | Announcement volume from `0` to `100` percent on Android's music stream, only on a panel without a speaker.                                                                                                                                                                                                                                                             |
 | `event.<panel>_button`                                             | Hardware button events, if Android Accessibility capture is on or the profile declares a verified button route.                                                                                                                                                                                                                                                         |
@@ -157,12 +159,12 @@ Failures Home Assistant causes, such as a restart or busy server, are not counte
 
 ## The REST API is deprecated
 
-The REST API under `/api/v1` is deprecated. Use Home Assistant instead.
+The REST API under `/api/v1` is deprecated. If a script calls the panel at these addresses, use its [Home Assistant entities and services](#automating-a-panel-from-home-assistant) instead.
 
-| Response | JSON `error`   | When                                                                                                  |
-| -------- | -------------- | ----------------------------------------------------------------------------------------------------- |
-| `410`    | `gone`         | The path is retired. On the 1.0.8 panel app, this includes legacy routes the integration has retired. |
-| `403`    | `rest_api_off` | The **REST API** setting is off.                                                                      |
+| Response | JSON `error`   | When                                                                                                     |
+| -------- | -------------- | -------------------------------------------------------------------------------------------------------- |
+| `410`    | `gone`         | The path is retired. On the 1.0.8 panel app, this includes older paths that Panel Assistant has retired. |
+| `403`    | `rest_api_off` | The **REST API** setting is off.                                                                         |
 
 With the 1.1 panel app, **REST API** is off by default once Panel Assistant 1.1 manages the panel. Health and diagnostics stay available, subject to their own checks. So do requests from the panel itself and the reads Panel Assistant is allowed to make.
 

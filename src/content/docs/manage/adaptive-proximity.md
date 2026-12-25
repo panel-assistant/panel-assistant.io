@@ -3,9 +3,11 @@ title: Adaptive proximity and wake on wave
 description: Set up the panel's proximity sensor, wake the screen with a wave and choose when it sleeps.
 ---
 
-To wake the screen with a wave, open **Configure**, then **Behaviour**, and turn on **Wake on wave**. It is off by default.
+To wake the screen with a wave, open **Configure** in the [panel's web interface](/home-assistant/custom-integration/). Open **Behaviour** and turn on **Wake on wave**. It is off by default.
 
-It needs a live proximity sensor that the panel has learned. If the panel's web interface does not show it as ready, run guided setup.
+It needs a working proximity sensor that the panel has learned. If the web interface does not show it as ready, run guided setup.
+
+Some panels wake as one hand approaches. Others need a double wave. The sensor profile or guided setup decides which.
 
 ## Guided setup
 
@@ -16,7 +18,7 @@ It needs a live proximity sensor that the panel has learned. If the panel's web 
 
 ![The panel's guided proximity setup, at step 3 of 7, asking you to walk towards the panel as you normally would while it counts down](/screenshots/proximity-setup-screen-480.gif)
 
-Setup is optional when **Presence** is **Automatic** and the sensor reports distance. A sensor that reports only near or clear needs setup, unless its profile has defaults.
+Setup is optional when **Presence** is **Automatic** and the sensor reports distance. A sensor that reports only near or far needs setup, unless its profile has defaults.
 
 **Restore profile defaults** replaces your saved calibration with the sensor profile's defaults, where available.
 
@@ -39,13 +41,15 @@ If Presence is **Off**, or **Home Assistant device** has no usable device, the s
 
 It counts the lights in the panel's area, or the lights you choose. One turning on wakes the screen. One left on counts as someone being there.
 
+When all are off and nobody is sensed, the screen goes off once the wait above ends.
+
 ## Home Assistant entities
 
-A panel with a usable, trusted proximity sensor adds:
+A panel with a working proximity sensor that it has learned adds:
 
 - `binary_sensor.<panel>_proximity`: near or far.
-- `sensor.<panel>_proximity_level`: from 0 (far) to 100 (near). A two-value sensor gives only 0 or 100.
+- `sensor.<panel>_proximity_level`: from 0 (far) to 100 (near). A sensor that reports only near or far gives only 0 or 100.
 
-While the panel is connected, both show **Unknown** if evidence is lacking or the sensor is unhealthy.
+While the panel is connected, both show **Unknown** if there is not enough evidence or the sensor is not working properly.
 
 Panel Assistant 1.1 also adds a Touch inactivity delay number entity, created disabled.

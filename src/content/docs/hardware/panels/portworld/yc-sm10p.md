@@ -85,13 +85,13 @@ ownerReports:
       - Dashboard compatibility was reported earlier on Generic and was not separately re-established with this profile in this record.
 ---
 
-An owner reports basic dashboard compatibility on the RK3566 version with the Generic profile. The reports above are not a bench inspection and do not cover every firmware version.
+An owner reports basic dashboard compatibility on the RK3566, Android 11 version with the Generic profile. The reports above list separate results for individual controls and sensors. They are not our own tests and do not cover every firmware version.
 
 ## Published specifications
 
-Check which version you buy: both use the same model name. Sellers list a 10.1 inch, 1280 × 800 screen.
+Two versions share this model name, so check the chip (RK3566 or RK3576) and Android version before you buy. Sellers list a 10.1 inch, 1280 × 800 screen.
 
 - **[RK3566 listing](https://www.aliexpress.com/item/1005011952795896.html):** Android 11, the version in the owner reports.
-- **[RK3576 listing](https://www.aliexpress.com/item/1005012371267912.html):** Android 14 (2026), 4 GB of RAM, IPS screen, RJ45, RS485 and USB Type-C.
+- **[RK3576 listing](https://www.aliexpress.com/item/1005012371267912.html):** a 2026 version with Android 14, 4 GB of RAM, IPS screen, RJ45, RS485 and USB Type-C.
 
 Also sold as the [Sunworld YC-SM10P](https://www.aliexpress.com/item/1005012467458518.html). These are sellers' statements read in November 2026, not measurements.

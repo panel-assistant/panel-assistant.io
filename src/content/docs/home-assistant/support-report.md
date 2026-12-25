@@ -3,33 +3,33 @@ title: Understand a support report
 description: Read a Panel Assistant installation or update failure and share it when asking for help.
 ---
 
-If a network installation or panel-app update fails, send the report to the developer:
+If a network installation or panel-app update fails, send the report to the developer. Sending needs Panel Assistant 1.0.7 or newer. On an older version, [copy the report instead](#copy-the-report-instead).
 
 1. In Home Assistant, open **Settings → System → Repairs** and select the failed item.
 2. Choose **Send to the developer**. Panel Assistant shows a reference such as `PA-482913`.
-3. Quote that reference in a [new issue](https://panel-assistant.io/go/report-issue) or on Discord. Say what you were doing and what happened on the panel.
+3. Quote that reference in a [new issue](https://panel-assistant.io/go/report-issue) or on [Discord](https://panel-assistant.io/go/discord). Say what you were doing and what happened on the panel.
 
 Sending is optional. It sends the full report, including every saved event, and only the developer can read it.
 
 For a failed [USB installation](/install/install-over-usb/), open the installer's support details instead.
 
-## If you cannot send from Repairs
+## If there is no Repair, or you cannot send from it
 
 1. In Home Assistant, open **Settings → Devices & services** and select Panel Assistant.
 2. Choose **Configure** on the panel's entry, then **Send a report about this panel**.
 3. Confirm the send. It includes the panel's diagnostics and recent log lines if available.
 
-From Panel Assistant 1.0.7, you can also send from the panel's status page:
+You can also send from the panel's status page:
 
 1. Select **Visit** on the panel's device page in Home Assistant.
 2. On the **Capabilities** card, press **Send to the developer**, then **Send**.
-3. If sending fails, download the diagnostics from the same card and attach them to an issue.
+3. If sending fails, download the diagnostics from the same card. Read them and remove anything you do not want public, then attach them to an issue.
 
 ## Copy the report instead
 
 1. Open the Repair and choose **Support report**.
 2. Copy the text. From Panel Assistant 1.0.7, click inside the text box, use Select All, then Copy.
-3. Read it before you post it. It may include a panel address, device identifiers, release details and an exception trace.
+3. Read it before you post it. It may include a panel address, device identifiers, release details and technical error details.
 4. Remove anything you do not want public. Keep the failure reason if you can.
 5. [Open an issue](https://panel-assistant.io/go/report-issue) and paste the report. Add what you were doing and what happened.
 
@@ -39,13 +39,13 @@ From Panel Assistant 1.0.7, you can also send from the panel's status page:
 | ---------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
 | `panel_assistant.version`, `panel_assistant.build`, `home_assistant.version` | Software versions                                                                |
 | `repair.issue_id`                                                            | Repair ID                                                                        |
-| `events[N]`                                                                  | Saved events in order. A later one may be a retry hold, not the original failure |
+| `events[N]`                                                                  | Saved events in order. A later one may be a paused retry, not the first failure  |
 | `events[*]`                                                                  | Values shared between events                                                     |
 | `events.count`                                                               | Number of events                                                                 |
 | `kind`                                                                       | `install`, `update` or `retry_hold`                                              |
 | `at`                                                                         | Recorded time, when present                                                      |
 | `panel`                                                                      | Panel name or address                                                            |
-| `address`                                                                    | Network target used                                                              |
+| `address`                                                                    | Address Home Assistant used for the panel                                        |
 | `entry_id`                                                                   | Integration entry                                                                |
 | `job_id`                                                                     | Installation attempt                                                             |
 | `reason`                                                                     | Saved result or error message                                                    |
@@ -54,10 +54,12 @@ From Panel Assistant 1.0.7, you can also send from the panel's status page:
 | `receipt.result_code`                                                        | Broad outcome                                                                    |
 | `receipt.failure_stage`                                                      | Step active at the failure                                                       |
 | `receipt.result_subcode`                                                     | Narrower diagnosis. Values can change between releases                           |
-| `exception`                                                                  | Technical trace. The last lines often show the immediate failure                 |
+| `exception`                                                                  | Technical error details. The last lines often show the immediate failure         |
 | `note:`                                                                      | How much was trimmed to fit one GitHub issue                                     |
 
 ### Installation results
+
+Find your `receipt.result_code` below. An update or retry may show a message in `reason` instead.
 
 | Result                                        | Meaning                                                      |
 | --------------------------------------------- | ------------------------------------------------------------ |
@@ -68,9 +70,9 @@ From Panel Assistant 1.0.7, you can also send from the panel's status page:
 | `install_failed`                              | Install step failed                                          |
 | `launch_failed`                               | App-start step failed                                        |
 | `health_check_failed`                         | Check after installing failed                                |
-| `ambiguous_mutation`, `verification_required` | Panel state not proven                                       |
+| `ambiguous_mutation`, `verification_required` | Home Assistant could not confirm the panel's state           |
 
-After `ambiguous_mutation` or `verification_required`, [inspect the panel](/manage/troubleshooting/#the-install-may-have-changed-the-panel) before another attempt.
+After `ambiguous_mutation` or `verification_required`, [inspect the panel](/manage/troubleshooting/#the-install-may-have-changed-the-panel) before another attempt. For the other results, [Repairs](/home-assistant/repairs/#installer-failure) says what to fix and when to try again.
 
 ## Ask an AI assistant to help read it
 

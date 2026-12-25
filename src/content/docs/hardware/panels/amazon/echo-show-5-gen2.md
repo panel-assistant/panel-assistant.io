@@ -88,13 +88,13 @@ ownerReports:
 
 Buying a panel for Home Assistant? Choose a different one from the [panel guide](/install/supported-panels/).
 
-If your Echo is listed below and already runs LineageOS 18.1, follow the [community profile guide](/reference/profiles/community/echo-show-5-gen2/).
+If your Echo is [listed below](#models) and already runs LineageOS 18.1, see the [community profile guide](/reference/profiles/community/echo-show-5-gen2/) for its settings file. The guide's steps cover only the Echo Show 5 (2nd generation). The other three models need Panel Assistant 1.1 and the file the guide names for that model.
 
-Stock Fire OS is unsupported. It has no usable Developer Mode or normal way to install third-party Android apps. Panel Assistant has no instructions for unlocking the bootloader or installing a custom operating system.
+Fire OS, the software an Echo comes with, is unsupported. It has no usable Developer Mode or normal way to install third-party Android apps. Panel Assistant has no instructions for unlocking the bootloader or replacing Fire OS with LineageOS.
 
 ## What has been tested
 
-[One owner reported](https://github.com/panel-assistant/android/issues/28) running ha-paneld on an Echo Show 5 (2nd generation, `cronos`) with LineageOS 18.1. The project has yet to confirm this on a device.
+[One owner reported](https://github.com/panel-assistant/android/issues/28) running the panel app (ha-paneld) on an Echo Show 5 (2nd generation, `cronos`) with LineageOS 18.1. The project has yet to confirm this on a device.
 
 The other three models are untested on live hardware. Kids editions are not covered. Newer generations, such as Echo Show 8 (2nd generation) or Echo Show 5 (3rd generation), are not covered either.
 
@@ -111,15 +111,15 @@ In Panel Assistant 1.1, the community profiles check `ro.product.system.device` 
 
 ## Hardware details
 
-From static analysis of the four images, not a live device:
+These details come from examining the four LineageOS images. They have not been checked on a live device.
 
 - **Processor:** MediaTek MT8163, Android 11. Only 32-bit `armeabi-v7a` apps run.
 - **WebView:** `com.android.webview` or `com.google.android.webview`.
-- **Screen off:** The 1.1 profiles default to `brightness-zero`, intended to keep touch-wake available pending live bench evidence. Whether `accessibility-lock` wakes on touch or needs a volume button is untested.
+- **Screen off:** Waking the screen by touch is unproven. The 1.1 profiles default to `brightness-zero`, intended to keep touch-wake available pending live bench evidence. Whether `accessibility-lock` wakes on touch or needs a volume button is untested.
 - **Touch:** `goodix-ts.idc` does not declare `touch.wake = 1` on `checkers`, `cronos` and `rook`. The `crown` touch controller is unconfirmed.
-- **Root:** The 1.1 profiles run in zero-root posture. Enable Android `AccessibilityService` for remote tap, screenshots and navigation bar control. `/system/bin/adb_root` is for ADB debugging only.
+- **Root:** The 1.1 profiles run in zero-root posture, so the app has no root access. Enable Android `AccessibilityService` for remote tap, screenshots and navigation bar control. `/system/bin/adb_root` is for ADB debugging only.
 - **Dashboard size:** `community-cronos-lineageos18.yaml` sets `dashboard_zoom: 85`. Echo Show 8 fits standard dashboards at 100%; Echo Spot needs a glance or clock card layout.
 - **Camera shutter:** Panel Assistant treats the physical switch as read-only on `checkers`, `cronos` and `crown`. Echo Spot has no camera shutter service.
-- **Sensors (live readings unverified):** Echo Show 5 and 8 expose ambient light and proximity (`JSA1214`). Echo Spot has an `OPT3001` light sensor and no optical proximity sensor.
+- **Sensors (live readings unverified):** The Echo Show 5 and 8 images expose ambient light and proximity (`JSA1214`). The owner report lists no proximity sensor on the Echo Show 5 (2nd generation). Echo Spot has an `OPT3001` light sensor and no optical proximity sensor.
 - **Buttons and audio:** Volume keys, microphone mute button and standard Android audio.
 - **Not fitted:** Relays, Ethernet, PoE, Zigbee and Thread.

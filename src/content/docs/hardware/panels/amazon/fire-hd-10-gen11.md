@@ -19,14 +19,14 @@ sidebar:
 
 Do this before you mount the tablet. **Untested:** we have not run this tablet. These facts come from the stock Fire OS 7.3.3.1 firmware and published specifications.
 
-Panel Assistant 1.1 recognises model `KFTRWI` with the `amazon-fire-hd-10-trona` profile. The profile does not match the Fire HD 10 Plus (`KFTRPWI`) or other Fire generations.
+Panel Assistant 1.1 recognises model `KFTRWI` automatically and uses its `amazon-fire-hd-10-trona` profile. That profile does not match the Fire HD 10 Plus (`KFTRPWI`) or other Fire generations.
 
 ## Set up the tablet
 
 ### 1. Install Panel Assistant over USB
 
 1. Open **Settings › Device Options › About Fire Tablet** and tap **Serial Number** seven times.
-2. Open **Settings › Device Options › Developer Options** and turn on **Enable ADB**.
+2. Open **Settings › Device Options › Developer Options** and turn on **Enable ADB** (USB debugging).
 3. Connect the tablet to your computer with a USB-C data cable and accept the debugging prompt.
 4. Install Panel Assistant with the [USB installer](/install/install-over-usb/).
 
@@ -38,7 +38,7 @@ Turn off **Settings › Battery › Smart Suspend**. It disconnects Wi-Fi when t
 
 ### 3. Exempt Panel Assistant from battery optimisation
 
-Otherwise Fire OS can quickly put the tablet into deep sleep. Change it in Fire OS settings, or run this over USB:
+Otherwise Fire OS can quickly put the tablet into deep sleep. Change it in Fire OS settings, or run this command over USB. [Install `adb` on your computer](/hardware/guides/rescue-a-stuck-panel/#option-b-recover-over-adb) first.
 
 ```sh
 adb shell dumpsys deviceidle whitelist +io.panelassistant.android
@@ -49,18 +49,18 @@ adb shell dumpsys deviceidle whitelist +io.panelassistant.android
 1. Remove Special Offers (the ads) through your Amazon account or the device settings.
 2. Set **Screen Lock** to **None**. Fire OS stops other apps from showing over the lock screen.
 
-If you cannot remove the ads, keep the screen awake on wall power at minimum brightness (`3`).
+If you cannot remove the ads, keep the screen awake on wall power at minimum brightness (`3` of `255`).
 
 ### 5. Turn off Show Mode, Alexa and the screen saver
 
-Turn off **Alexa Hands-Free**, **Show Mode** and **Screen Saver / Dreams**. Show Mode and the screen saver can cover your dashboard.
+In Fire OS settings, turn off **Alexa Hands-Free**, **Show Mode** and **Screen Saver / Dreams**. Show Mode and the screen saver can cover your dashboard when the power switches on or off.
 
 ### 6. Limit charging to 80%
 
 Staying at 100% charge makes the battery swell sooner. Panel Assistant cannot limit charging on stock Fire OS.
 
 1. Plug the charger into a Home Assistant smart plug.
-2. Use the **Battery level** entity to turn the plug off at **80%** and on at **20%**.
+2. In Panel Assistant 1.1, use the **Battery level** entity to turn the plug off at **80%** and on at **20%**.
 3. Watch the **Battery temperature** entity in an enclosed frame.
 
 ### 7. Check the mount
@@ -70,24 +70,26 @@ Staying at 100% charge makes the battery swell sooner. Panel Assistant cannot li
 
 ## Return to the dashboard automatically
 
-Use the [built-in renderer](/manage/built-in-renderer/). On the **Configure** page, turn on **App watchdog** in the advanced **Behaviour** settings. It returns to the dashboard about five minutes after another app is left open.
+Use the [built-in renderer](/manage/built-in-renderer/#setting-it-up), which draws your Home Assistant dashboard. Its page shows how to sign in, choose a dashboard and open **Configure**.
 
-**Lock Android to dashboard** needs root, so it does not work here.
+On the **Configure** page, turn on **App watchdog** in the advanced **Behaviour** settings. It returns to the dashboard about five minutes after another app is left open.
+
+**Lock Android to dashboard** needs root access, which stock Fire OS does not give, so it does not work here.
 
 ## WebView and HTTPS
 
 Never sideload `com.android.webview` or `com.google.android.webview`. Android ignores them and Panel Assistant refuses them. Updates come only through Fire OS or the Amazon Appstore.
 
-Fire OS 7.3.3.1 has Chromium 120, which shows Home Assistant dashboards today. It is below the [Chromium 132 floor](/hardware/guides/home-assistant-frontend-floor/) in Home Assistant 2026.12, which serves it the legacy build.
+Fire OS 7.3.3.1 has Chromium 120, which shows Home Assistant dashboards today. It is below the [Chromium 132 floor](/hardware/guides/home-assistant-frontend-floor/) in Home Assistant 2026.12. Unless Amazon ships a newer version, Home Assistant serves the legacy build, which is slower.
 
-For HTTPS, use a certificate that chains to **ISRG Root X1**. Fire OS 7.3.3.1 does not include **ISRG Root X2**.
+If you use HTTPS with a Let's Encrypt certificate, it must chain to **ISRG Root X1**. Fire OS 7.3.3.1 does not include **ISRG Root X2**.
 
 ## Disable Amazon apps (optional)
 
 These commands run over USB on Fire OS 7.3.2.2 and later. To undo one, run `adb shell pm enable <package>`.
 
 ```sh
-# Disable the recommended Show Mode, Alexa, demo and telemetry set over USB ADB
+# Disable the Show Mode, Alexa, demo and telemetry apps over USB ADB
 for pkg in \
   com.amazon.alexa.multimodal.gemini \
   com.amazon.dee.app \
@@ -109,18 +111,18 @@ Leave enabled:
 
 ## Hardware
 
-|            |                                                                                                          |
-| ---------- | -------------------------------------------------------------------------------------------------------- |
-| Model      | `KFTRWI`, codename `trona`                                                                               |
-| Processor  | MediaTek **MT8183**, 8 cores (4× Cortex-A73, 4× Cortex-A53), `arm64-v8a` and `armeabi-v7a`               |
-| Memory     | **3 GB** RAM, **32 GB** eMMC storage (24 GiB for apps and data), microSD slot                            |
-| Display    | 10.1 in IPS LCD, **1200×1920** portrait, 240 dpi, 60 Hz; portrait or landscape mounting                  |
-| Brightness | Android setting, `3` to `255`, default `77`                                                              |
-| Android    | **9** (API 28), Fire OS **7.3.3.1** (`PS7331.4494N`)                                                     |
-| Sensors    | Ambient light, accelerometer, Hall magnetic cover switch. **No proximity sensor, gyroscope or compass**  |
-| Cameras    | 2 MP front (optional stream, off by default, no motion detection); 5 MP rear, blocked when flush-mounted |
-| Audio      | Two microphones, speakers, 3.5 mm jack, USB-C and Bluetooth audio; 25 volume steps                       |
-| Battery    | 6300 mAh Li-ion                                                                                          |
-| Network    | Dual-band Wi-Fi, Bluetooth / BLE; wired Ethernet possible through a USB-C Ethernet and power splitter    |
-| Buttons    | Power, Volume Up, Volume Down; no vibrator                                                               |
-| Root       | None on stock Fire OS (locked bootloader, enforcing SELinux)                                             |
+|            |                                                                                                                                                  |
+| ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Model      | `KFTRWI`, codename `trona`                                                                                                                       |
+| Processor  | MediaTek **MT8183**, 8 cores (4× Cortex-A73, 4× Cortex-A53), `arm64-v8a` and `armeabi-v7a`                                                       |
+| Memory     | **3 GB** RAM, **32 GB** eMMC storage (24 GiB for apps and data), microSD slot                                                                    |
+| Display    | 10.1 in IPS LCD, **1200×1920** portrait, 240 dpi, 60 Hz; portrait or landscape mounting                                                          |
+| Brightness | Android setting, `3` to `255`, default `77`                                                                                                      |
+| Android    | **9** (API 28), Fire OS **7.3.3.1** (`PS7331.4494N`)                                                                                             |
+| Sensors    | Ambient light, accelerometer, Hall magnetic cover switch. **No proximity sensor, gyroscope or compass**; wake it by touch or from Home Assistant |
+| Cameras    | 2 MP front (optional stream, off by default, no motion detection); 5 MP rear, blocked when flush-mounted                                         |
+| Audio      | Two microphones, speakers, 3.5 mm jack, USB-C and Bluetooth audio; 25 volume steps                                                               |
+| Battery    | 6300 mAh Li-ion                                                                                                                                  |
+| Network    | Dual-band Wi-Fi, Bluetooth / BLE; wired Ethernet possible through a USB-C Ethernet and power splitter                                            |
+| Buttons    | Power, Volume Up, Volume Down; no vibrator                                                                                                       |
+| Root       | None on stock Fire OS (locked bootloader, enforcing SELinux)                                                                                     |

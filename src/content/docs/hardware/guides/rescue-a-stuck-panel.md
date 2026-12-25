@@ -6,7 +6,7 @@ sidebar:
   order: 4
 ---
 
-Black screen, frozen launcher or stalled update? Read the safety steps below first.
+Black screen, frozen home screen or stalled update? Read the safety steps below first.
 
 Plug in a USB keyboard and try [Option A](#option-a-plug-in-a-usb-keyboard). If that fails, use [Option B](#option-b-recover-over-adb) with a computer.
 
@@ -33,13 +33,13 @@ Plug any standard USB keyboard into the panel's USB or OTG port, with an adapter
 
 ### Option B: recover over ADB
 
-Install Android Platform Tools (`adb`) on your computer:
+ADB sends commands from a computer to the panel. Install Android Platform Tools (`adb`) on your computer:
 
 - **Windows**: download the [Platform Tools ZIP](https://developer.android.com/tools/releases/platform-tools). Extract it to `C:\platform-tools`, then open **PowerShell** in that folder.
 - **macOS**: run `brew install --cask android-platform-tools` in Terminal.
 - **Linux (Debian/Ubuntu)**: run `sudo apt install adb fastboot`.
 
-If you turned on **Keep ADB off** for this panel, turn it off on the panel's own settings page.
+If **Keep ADB off** is on in the panel's own settings, turn that setting off. While the panel is connected to Home Assistant, it blocks ADB over both the network and USB.
 
 Run **one** block below, for your computer and connection. It sets `TARGET`, which later commands use.
 
@@ -49,6 +49,8 @@ Network ADB is already on at boot on these panels:
 - Sunworld YC-SM55P on Android 14 `V0.02` (USB ADB is on too)
 - ZHICAI SMT1019 V2.0
 - Sonoff NSPanel Pro with Developer Mode enabled
+
+On any other panel, open Settings with [Option A](#option-a-plug-in-a-usb-keyboard), then [turn on debugging](/install/prepare-a-panel/#1-developer-options-and-debugging-are-on).
 
 **macOS and Linux, network:**
 
@@ -84,7 +86,9 @@ $TARGET = "YOUR_USB_SERIAL"  # replace with the serial printed by adb devices
 
 Your panel should be listed as `device`. If it says `unauthorized`, tap **Allow** on the panel's screen. If the list is empty, recheck your cable and OTG port.
 
-Run only the command that matches your symptom. On Windows, use `.\adb.exe -s $TARGET` in place of `adb -s "$TARGET"`, and `$VAR = "value"` in place of `VAR=value`.
+Run only the group of commands that matches your symptom. None of them erase app data.
+
+On Windows, use `.\adb.exe -s $TARGET` in place of `adb -s "$TARGET"`, and `$VAR = "value"` in place of `VAR=value`.
 
 ```bash
 # Wake a stuck black screen and raise brightness
@@ -117,7 +121,7 @@ adb -s "$TARGET" shell pm enable com.android.webview
 
 Uninstalling **permanently deletes that app's local settings and data**. Try `pm disable-user` above first. Uninstall only a broken third-party app or standalone WebView update whose data you do not need.
 
-To remove Panel Assistant itself, use **Remove from this panel** in Home Assistant instead. See [Before you remove ha-paneld](/manage/removal-risks/).
+To remove Panel Assistant itself, use **Remove from this panel** in Home Assistant instead. First read [what to check before you remove it](/manage/removal-risks/).
 
 ```bash
 # Permanently remove a broken third-party app or standalone WebView update and its data
@@ -135,7 +139,7 @@ After a firmware restore, wait **3 to 5 minutes** for the first Android boot wit
 
 ### Sonoff NSPanel Pro 86P, 120P and Gen2 86
 
-- **If ADB does not answer:** use **5 interrupted power cycles** to start a factory restore. **This erases the panel.** It returns to the firmware in its recovery partition, often the older version it shipped with.
+- **If ADB does not answer:** use **5 interrupted power cycles** to start a factory restore. **This erases the panel, including Panel Assistant and its settings.** It returns to the firmware in its recovery partition, often the older version it shipped with.
   1. Switch power off during the boot logo, before Android finishes loading.
   2. Wait 5 seconds, then switch power back on.
   3. Repeat 5 times.
@@ -169,15 +173,15 @@ More: [Electron WF2489T](/hardware/panels/electron/wf2489t/).
 ### Sunworld / Portworld YC-SM55P
 
 - **If ADB does not answer:** disconnect power and open the rear cover. Hold the internal `RECOVERY` switch while powering over USB-OTG to enter Loader/Recovery. The `MASKROM` switch is for low-level Rockchip rescue.
-- **32-bit APKs will not install.** Android 14 `V0.02` is `arm64-v8a` only.
+- **32-bit APKs will not install.** This is normal, because Android 14 `V0.02` is `arm64-v8a` only.
 
 More: [Sunworld YC-SM55P](/hardware/panels/sunworld/yc-sm55p/).
 
 ### Tuya TPA10
 
+- **Do not press the recessed pin-hole.**
 - **For Android Recovery:** hold the **bottom-right physical button** while powering on from the **wall backplate**.
 - **For Rockchip Loader mode:** take the panel off the wall backplate. Hold the same button while connecting **USB-C power only**. Then use `RKDevTool` or `rkdeveloptool` over USB-C OTG.
-- **Do not press the recessed pin-hole.**
 - **Never erase `vendor_storage`.** Never mix `boot`, `dtbo` and `vbmeta` images from different hardware revisions.
 - **Before accepting a vendor update**, check the [TPA10 page](/hardware/panels/tuya/tpa10/). Vendor `2.9.604` and `3.x` updates replace the `2.6.8` build.
 

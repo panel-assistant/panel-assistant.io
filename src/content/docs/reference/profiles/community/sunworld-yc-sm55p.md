@@ -55,6 +55,6 @@ The owner says the panel has no camera or proximity sensor. The vendor firmware 
 | Touch / keys            | CHSC capacitive touch, standard Android volume keys                                                                             |
 | Motion input            | `/sys/ex_ctl/human`: `"0"` = motion, `"1"` = clear. Raw reads end in `\n\0`; trim both                                          |
 | LED                     | No panel RGB LED                                                                                                                |
-| Screen off              | `brightness-zero`; PWM backlight confirmed, panel power-off untested                                                            |
+| Screen off              | Community profile: `brightness-zero`. PWM backlight confirmed, panel power-off untested                                         |
 
 To report your results, follow [What to record](/reference/profiles/testing/#what-to-record).

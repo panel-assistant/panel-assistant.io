@@ -6,26 +6,26 @@ sidebar:
   order: 0
 ---
 
-You do not need these pages to install or use Panel Assistant.
+You do not need these pages to install Panel Assistant.
 
-## Interfaces
+## Control and security
 
-- [Control and Home Assistant reference](/reference/api/): entities, services, and the panel's pages and endpoints on its HTTP port (8888 by default).
-- [Security posture](/reference/security/): trust model and attack surface.
+- [Control and Home Assistant reference](/reference/api/): the entities and services that automate a panel. It also covers the panel's own web pages and endpoints on its HTTP port (8888 by default).
+- [Security posture](/reference/security/): who the panel trusts, what it opens on your network and how to limit access.
 
 ## Device profiles
 
-- [Community panel profiles](/reference/profiles/community/): for panels the app does not bundle.
+- [Community panel profiles](/reference/profiles/community/): drafts you import by hand, mostly for panels without a built-in profile.
   - [Echo Show 5 Gen 2 (LineageOS)](/reference/profiles/community/echo-show-5-gen2/)
   - [JBL Link View (opal)](/reference/profiles/community/jbl-link-view/)
   - [Lenovo Smart Clock 2 (CD-24502F)](/reference/profiles/community/lenovo-smart-clock-2/)
   - [Lenovo Smart Display 7, 8 and 10](/reference/profiles/community/lenovo-smart-display/)
   - [Lenovo ThinkSmart View (LineageOS)](/reference/profiles/community/lenovo-thinksmart-view/)
   - [Sunworld YC-SM55P](/reference/profiles/community/sunworld-yc-sm55p/)
-- [Runtime panel profiles](/reference/profiles/): how to write, test and activate one.
+- [Runtime panel profiles](/reference/profiles/): what a profile is, and how to write, test and activate your own.
 - [Profile format and compatibility](/reference/profiles/format/): schema-2 fields and rules.
 - [Testing and troubleshooting profiles](/reference/profiles/testing/): hardware tests and recovery steps.
-- [Sharing and contributing profiles](/reference/profiles/sharing/): bundling requirements.
+- [Sharing and contributing profiles](/reference/profiles/sharing/): how to share one safely and propose it for the panel app.
 - [Device-profile architecture](/reference/profiles/architecture/): how the app picks a profile.
 
 ## The code

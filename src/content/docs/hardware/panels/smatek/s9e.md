@@ -28,7 +28,7 @@ sidebar:
 
 1. Connect the panel to Wi-Fi or Ethernet.
 2. Read its IP address in Android Settings.
-3. In Panel Assistant, choose **Add a panel on your network** and enter that address without a port.
+3. In [Panel Assistant](/install/installing-ha-paneld/#over-the-network), choose **Add a panel on your network** and enter that address without a port.
 
 Firmware 1.0.2 and 1.1.0 both start network ADB on TCP port 5555 automatically at every boot. Panel Assistant tries that port by itself.
 
@@ -43,7 +43,9 @@ If the panel stops responding, see [Rescue a stuck panel](/hardware/guides/rescu
 
 ## What works in Home Assistant
 
-An owner has switched the relays and button LEDs from Home Assistant on firmware 1.1.0. The app's S9E profile is experimental, and support is not confirmed for every S9E or firmware.
+An owner has switched the relays and button LEDs from Home Assistant on firmware 1.1.0. An owner also reports the light sensor and the raw proximity signal working.
+
+The app's S9E profile is experimental, and support is not confirmed for every S9E or firmware.
 
 The relays switch **mains loads**. Test them on your own S9E before relying on them. They are unverified on a real panel running 1.0.2.
 
@@ -61,7 +63,7 @@ The relays switch **mains loads**. Test them on your own S9E before relying on t
 
 - Everything here except the light sensor uses root access.
 - The buttons need panel app 1.0.0 or newer.
-- Proximity needs the guided setup first.
+- Proximity needs the [guided setup](/manage/adaptive-proximity/#guided-setup) first.
 - The app does not expose the RGB status LED, vibration motor or Ethernet activity LEDs.
 
 ## Hardware
@@ -79,6 +81,10 @@ The relays switch **mains loads**. Test them on your own S9E before relying on t
 
 Specifications come from Smatek's listing.
 
+## Dashboard looks broken
+
+Check the WebView, which draws the dashboard: firmware 1.0.2 ships Chromium 83, and 1.1.0 ships Chromium 131. No replacement has been verified on this model. See [Updating the system WebView](/hardware/guides/update-the-webview/).
+
 ## Also sold as
 
 Smatek S9, S9E-NZ (without the Zigbee gateway), S9PE and S9PE-NZ (PoE). Android reports `Build.MODEL` `S9` and `Build.DEVICE` `rk3566_r`.
@@ -92,7 +98,9 @@ No vendor firmware release notes were found for these two versions.
 | `S9_1920x1200_20240712_Android_US` | `S9_Android_1.0.2`   | `eng.*.20240712`             | `/sys/class/st_relay` |
 | `S9_1920x1200_20251202_Android_US` | `S9_Android_1.1.0`   | `eng.xiaolp.20251202.160404` | `/sys/class/strelay`  |
 
-Both images contain the same relay driver and a power-on relay restore, neither tested on a real panel running 1.0.2. The original Smatek download links no longer work. Contact Smatek support or [the reporter](https://github.com/panel-assistant/android/issues/3) for a copy.
+Both images contain the same relay driver and a power-on relay restore, neither tested on a real panel running 1.0.2. The app checks for both relay class names.
+
+The original Smatek download links no longer work. Contact Smatek support or [the owner who shared the images](https://github.com/panel-assistant/android/issues/3) for a copy.
 
 :::caution
 Firmware 1.1.0 can erase the panel. It wipes `/data` if free space there falls below 100 MB and start-up does not finish within 180 seconds.
