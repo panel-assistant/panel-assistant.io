@@ -1,6 +1,6 @@
 ---
 title: Replace a broken panel
-description: Put a new wall panel in a dead one's place and keep your entity IDs, automations and history.
+description: Put a new wall panel in a dead one's place and keep your entity IDs, history and most automations.
 ---
 
 A new panel can use the old one's entity IDs. Your dashboards, most automations and your history then carry on.
@@ -18,11 +18,11 @@ On the old panel's device page in Home Assistant, note:
 - its area
 - the entity IDs you use
 - the automations, scripts and scenes listed there
-- the entities you renamed, hid or turned on
+- the entities you renamed, hid or turned on, relays shown as a light, lock or fan, and helpers
 
 ## 2. Save its last backup
 
-In Panel Assistant 1.1, skip this step: backups stay for 30 days.
+In Panel Assistant 1.1, skip this step: backups stay for 30 days after you delete the panel.
 
 In 1.0, copy the folder `panel_assistant/backups` from Home Assistant's configuration folder to your computer. A file-sharing app from **Settings**, **Apps** can do this. Keep the copy private, because it holds sign-in details.
 
@@ -37,14 +37,14 @@ Go to **Settings**, **Devices and services**, **Panel Assistant**. Open the old 
 If it is wired to the mains, switch off the breaker before you swap the panels. Then [add the new panel](/install/installing-ha-paneld/). In its setup wizard:
 
 - **Friendly name:** use the name in the old entity IDs. `sensor.hallway_wall_panel_temperature` is the area Hallway and the name Wall Panel.
-- **Area:** choose the old one. If the old IDs do not start with the area, leave it empty and set it after step 5.
+- **Area:** choose the old one only if the old IDs have it in front of the full name. `sensor.porch_panel_temperature` is just the name Porch Panel. Otherwise leave it empty, here and in Home Assistant's closing window, and set it after step 6.
 
 ## 5. Check the entity IDs
 
 If they differ from your notes, open the new panel's device page:
 
 1. Open the three-dot menu and choose **Recreate entity IDs**. It shows the new IDs before it changes anything.
-2. If they match your notes, choose **Update**. If not, choose **Cancel**.
+2. If this brings back more of your old IDs, choose **Update**. If not, choose **Cancel**.
 3. Change any that still differ in the entity's own settings.
 
 ## 6. Restore the settings
