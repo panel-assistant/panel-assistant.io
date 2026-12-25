@@ -84,14 +84,14 @@ Change this example, the bundled Hey Jarvis manifest, to suit your model:
 }
 ```
 
-| Field | Value |
-| --- | --- |
-| `type` | `micro` |
-| `model` | The `.tflite` filename, with no directory path |
-| `probability_cutoff` | 0 to 1. Higher means fewer false wakes but more missed ones. Bundled models use `0.9` to `0.97`. |
-| `feature_step_size` | Whole milliseconds, 1 to 30 in version 1.1. Bundled models use 10. |
+| Field                 | Value                                                                                                              |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| `type`                | `micro`                                                                                                            |
+| `model`               | The `.tflite` filename, with no directory path                                                                     |
+| `probability_cutoff`  | 0 to 1. Higher means fewer false wakes but more missed ones. Bundled models use `0.9` to `0.97`.                   |
+| `feature_step_size`   | Whole milliseconds, 1 to 30 in version 1.1. Bundled models use 10.                                                 |
 | `sliding_window_size` | How many scores are averaged, 1 to 1,000 in version 1.1. Smaller reacts faster; larger ignores brief noise better. |
-| `wake_word` | Optional. The name shown in settings; defaults to the ID. |
-| `tensor_arena_size` | Optional, up to 1 MiB |
+| `wake_word`           | Optional. The name shown in settings; defaults to the ID.                                                          |
+| `tensor_arena_size`   | Optional, up to 1 MiB                                                                                              |
 
 `author`, `website`, `trained_languages` and `version` are also optional. `minimum_esphome_version` is ESPHome metadata. Start with the cutoff and window values suggested for your model.

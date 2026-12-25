@@ -63,23 +63,23 @@ If the suggestions are misleading, use **Reset learned data** on the Entities pa
 
 Pull down from the very top edge of the screen to reload the dashboard. On the 1.0 panel app, pull twice quickly for a full reload.
 
-| What you see | What to do |
-| --- | --- |
-| **Reconnecting to Home Assistant…**, or a notice that it is stopping or offline | Wait. The panel keeps retrying. |
-| Sign-in instructions | Home Assistant rejected the login. Follow the instructions. |
-| **Home Assistant upgrade required** | Upgrade Home Assistant to 2026.4.2 or newer, then select **Retry**. |
-| **This panel’s web viewer is too old** | [Update the WebView](/hardware/guides/update-the-webview/). If the message stays, restart the panel; **Retry** alone does not pick up a new WebView. |
-| The admin launcher instead of the dashboard | The dashboard page kept crashing. See [troubleshooting](/manage/troubleshooting/#the-dashboard-is-blank-half-drawn-or-full-of-script-errors). |
+| What you see                                                                    | What to do                                                                                                                                           |
+| ------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Reconnecting to Home Assistant…**, or a notice that it is stopping or offline | Wait. The panel keeps retrying.                                                                                                                      |
+| Sign-in instructions                                                            | Home Assistant rejected the login. Follow the instructions.                                                                                          |
+| **Home Assistant upgrade required**                                             | Upgrade Home Assistant to 2026.4.2 or newer, then select **Retry**.                                                                                  |
+| **This panel’s web viewer is too old**                                          | [Update the WebView](/hardware/guides/update-the-webview/). If the message stays, restart the panel; **Retry** alone does not pick up a new WebView. |
+| The admin launcher instead of the dashboard                                     | The dashboard page kept crashing. See [troubleshooting](/manage/troubleshooting/#the-dashboard-is-blank-half-drawn-or-full-of-script-errors).        |
 
 ## Dashboard appearance and the Android lock
 
 These controls are in the advanced settings on the Configure page:
 
-| Configure option | What it does |
-| --- | --- |
-| **Hide Home Assistant navigation (native)** (off by default) | Asks Home Assistant to hide its navigation. Built-in renderer only. Does not lock Android. |
-| **Hide Android system bars** (on by default) | Hides Android's status and navigation bars. Swipe from an edge to show them. Built-in renderer only. Does not stop someone leaving the app. |
-| **Lock Android to dashboard** (off by default) | Hides Android's system bars and returns to the dashboard within about three seconds when another app or Recents opens. Needs root and network debugging. Deters casual use; it is not a security boundary against a determined person. |
+| Configure option                                             | What it does                                                                                                                                                                                                                           |
+| ------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Hide Home Assistant navigation (native)** (off by default) | Asks Home Assistant to hide its navigation. Built-in renderer only. Does not lock Android.                                                                                                                                             |
+| **Hide Android system bars** (on by default)                 | Hides Android's status and navigation bars. Swipe from an edge to show them. Built-in renderer only. Does not stop someone leaving the app.                                                                                            |
+| **Lock Android to dashboard** (off by default)               | Hides Android's system bars and returns to the dashboard within about three seconds when another app or Recents opens. Needs root and network debugging. Deters casual use; it is not a security boundary against a determined person. |
 
 Turn on **Hide Home Assistant navigation (native)** only once nobody needs that navigation on the panel.
 

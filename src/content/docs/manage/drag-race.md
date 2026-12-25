@@ -31,10 +31,10 @@ The panels then swapped roles for the second film.
 
 The same light is tapped on both panels. If nothing has changed after a second, it is tapped again, up to three times.
 
-|                                      | Companion app                                                  | Panel Assistant                     |
-| ------------------------------------ | -------------------------------------------------------------- | ----------------------------------- |
-| Light visibly on after the first tap | 15.2 s, after three taps                                       | 0.3 s, after one tap                |
-| The other two takes                  | 7 s after one tap; still loading its page, three taps, nothing | 0.3 s after one tap, every time     |
+|                                      | Companion app                                                  | Panel Assistant                 |
+| ------------------------------------ | -------------------------------------------------------------- | ------------------------------- |
+| Light visibly on after the first tap | 15.2 s, after three taps                                       | 0.3 s, after one tap            |
+| The other two takes                  | 7 s after one tap; still loading its page, three taps, nothing | 0.3 s after one tap, every time |
 
 ## How it was measured
 

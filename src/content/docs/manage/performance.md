@@ -64,12 +64,12 @@ With a separate dashboard app, renderer CPU and Android rendering figures need r
 
 The **Likely cause** row names a cause and its confidence, when one stands out.
 
-| What you see | Likely cause |
-| --- | --- |
-| Delayed taps or stuttering scroll | A large entity stream or heavy cards |
-| One view is much worse than the others | Heavy cards, cameras or history graphs |
-| The view goes blank, or the renderer reloads repeatedly | WebView memory pressure or renderer failure |
-| Entities stop updating, then arrive in a burst | A dropped connection, or a renderer that cannot keep up |
+| What you see                                                                                    | Likely cause                                                        |
+| ----------------------------------------------------------------------------------------------- | ------------------------------------------------------------------- |
+| Delayed taps or stuttering scroll                                                               | A large entity stream or heavy cards                                |
+| One view is much worse than the others                                                          | Heavy cards, cameras or history graphs                              |
+| The view goes blank, or the renderer reloads repeatedly                                         | WebView memory pressure or renderer failure                         |
+| Entities stop updating, then arrive in a burst                                                  | A dropped connection, or a renderer that cannot keep up             |
 | A stock NSPanel Pro slows down about ten hours after boot, and `guard_process.sh` uses one core | [The Zigbee watchdog fault](#nspanel-pro-check-the-zigbee-watchdog) |
 
 If the figures stop changing because the dashboard is overloaded, [measure from a computer](/reference/development-environment/#measuring-dashboard-performance-from-a-computer). If the cause is still unclear, copy the **Diagnostics dump** (`/diag`) on the **Capabilities** card into a bug report.
