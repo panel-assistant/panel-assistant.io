@@ -324,3 +324,17 @@ Open **Entities** from the Repair. Search for an entity you expected the change 
 Panel Assistant could not read or analyse a dashboard. Check that the dashboard opens in Home Assistant. If the status stays, check **Settings → System → Logs** for Panel Assistant errors.
 
 This status comes with Panel Assistant 1.1.
+
+## Panel storage writes
+
+The panel still works. Lately it has written so much to its storage that the storage could wear out early. The Repair shows how much it writes a day and the limit for this panel.
+
+1. Install any app update that Home Assistant offers for this panel. Newer versions of the app write less.
+2. Remove apps you do not use in the panel’s Android settings. Keep Panel Assistant and its data on the panel.
+3. If the Repair is still there a week later, open it and choose **Send to the developer**.
+
+One busy day, such as an app update, does not cause this Repair. It needs a high average over three to seven days, and clears by itself once that average falls. That can take several days.
+
+To see sooner whether a change helped, check **Written to storage per day** on the panel’s device page. It covers the last day.
+
+This Repair comes with Panel Assistant 1.1.

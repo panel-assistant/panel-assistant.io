@@ -122,6 +122,7 @@
     "another_home_assistant": "/home-assistant/repairs/#another-home-assistant",
     "entity_filter_not_converged": "/home-assistant/repairs/#entity-filter-not-converged",
     "entity_filter_analysis_unavailable": "/home-assistant/repairs/#entity-filter-analysis-unavailable",
+    "panel_storage_writes": "/home-assistant/repairs/#panel-storage-writes",
     "renderer_below_floor": "/hardware/guides/home-assistant-frontend-floor/#what-the-legacy-build-costs"
   }
 }
