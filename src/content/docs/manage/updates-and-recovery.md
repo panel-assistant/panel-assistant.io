@@ -6,7 +6,7 @@ description: Keeping the app on a panel current, and what can be recovered when 
 ## Updating a panel
 
 1. To be certain you have a backup, [make one](#make-a-backup) first.
-2. In Home Assistant, open **Updates** and find the panel's update entity.
+2. In Home Assistant, open **Settings → System → Updates** and find the panel's update entity.
 3. If it offers a newer version, install it. Panel Assistant confirms the panel came back healthy.
 
 On supported panels, the update can also install a compatible System WebView, which draws your dashboard. If that part stays unfinished, use **Try again** in the panel's update [Repair](/home-assistant/repairs/). For other panels, see [updating the system WebView](/hardware/guides/update-the-webview/).

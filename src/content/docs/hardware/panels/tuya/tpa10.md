@@ -37,6 +37,8 @@ Check the panel's firmware version before you start. These steps were tested on 
 
 On any other build, read [Firmware and root access](#firmware-and-root-access) first. Newer builds may have no root, and the WebView steps need it.
 
+Not planning to root it? Check [what works without root](#using-panel-assistant-without-root) before you buy or install.
+
 The TPA10 is also sold as TPA10-M2 (M2A, M2E, M2U, M2X), Panel MAX and SmartOS Xinch. Its FCC ID is [2A789-TPA10](https://fccid.io/2A789-TPA10), listed as "Control Panel MAX". Its vendor apps have package names starting `com.smartos.xinch`.
 
 ## Gaining adb and root access
@@ -204,7 +206,9 @@ A supplier lists the TPA10-M2E and TPA10-M2U as [compatible with building interc
 
 ### Using Panel Assistant without root
 
-The firmware must allow app installation and have a [WebView new enough for your dashboard](/hardware/guides/home-assistant-frontend-floor/). The tested stock WebView is too old, and no replacement without root has been verified. Newer builds may not offer every sensor or permission below.
+The firmware must allow app installation.
+
+**The dashboard:** the tested stock WebView is [too old for a current dashboard](/hardware/guides/home-assistant-frontend-floor/), and no replacement without root has been verified. The table covers everything else. Newer builds may not offer every sensor or permission below.
 
 | Feature                                                | Without root                                    |
 | ------------------------------------------------------ | ----------------------------------------------- |

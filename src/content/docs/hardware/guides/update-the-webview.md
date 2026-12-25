@@ -10,7 +10,7 @@ If your dashboard is blank or broken, misses cards or says "browser not supporte
 
 ## Update from Home Assistant
 
-1. Open **Settings → Updates** and choose the panel's update. If it shows **+ WebView** after the version number, only the WebView will change.
+1. Open **Settings → System → Updates** and choose the panel's update. If it shows **+ WebView** after the version number, only the WebView will change.
 2. Install the update. On an NSPanel Pro 86P or 120P, it can include the WebView; a TPA10 needs its root swap first.
 3. If the update does not finish, open **Settings → System → Repairs**. Choose **Try again** in the panel's update [Repair](/home-assistant/repairs/).
 
