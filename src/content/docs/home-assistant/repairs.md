@@ -183,15 +183,15 @@ Until you know what is installed, do not start a new automatic installation, uni
 
 ## Installer failure: authorization failed
 
-The installation stopped before anything on the panel was changed. Add the panel again with the same address, and approve Home Assistant on the panel if it asks. If that fails, choose **Send to the developer** in the Repair.
+The installation stopped before anything on the panel was changed. Add the panel again with the same address, and approve Home Assistant on the panel if it asks. If that fails, send a [support report](/home-assistant/support-report/).
 
 ## Installer failure: preflight rejected
 
-The app was not installed because the panel did not pass a check. Fix the problem named in the Support report. Check that the panel and release are still the ones you want, then choose **Try again**.
+The app was not installed because the panel did not pass a check. Fix the problem named in the support report. Check that the panel and release are still the ones you want, then choose **Try again**.
 
 ## Installer failure: artifact rejected
 
-The app was not installed because the release could not be verified or prepared. Fix the problem named in the Support report, then retry through the Repair.
+The app was not installed because the release could not be verified or prepared. Fix the problem named in the support report, then retry through the Repair.
 
 ## Installer failure: transport failed
 
@@ -199,11 +199,11 @@ Home Assistant could not finish transferring or installing the app. Restore the 
 
 ## Installer failure: install failed
 
-Android rejected the installation. Fix the Android error in the Support report, then choose **Try again**.
+Android rejected the installation. Fix the Android error in the support report, then choose **Try again**.
 
 ## Installer failure: launch failed
 
-The app is installed but did not start. Open Panel Assistant from the panel’s app list, then choose **Try again**. If it will not open, read the Support report.
+The app is installed but did not start. Open Panel Assistant from the panel’s app list, then choose **Try again**. If it will not open, read the support report.
 
 ## Installer failure: health check failed
 
@@ -219,7 +219,7 @@ Home Assistant got no answer from the app on TCP port 8888.
 
 Panel Assistant cannot tell whether the failed attempt changed the panel. Do not uninstall, clear app data or reset the panel to clear the message.
 
-Read the Repair’s Support report.
+Read the Repair’s support report.
 
 If Panel Assistant is on the panel and opens, choose **Try again**. Otherwise, [ask for help](/manage/troubleshooting/#the-install-may-have-changed-the-panel) before you try again.
 
@@ -227,7 +227,7 @@ If Panel Assistant is on the panel and opens, choose **Try again**. Otherwise, [
 
 Panel Assistant must check the panel before it installs anything else.
 
-Do not uninstall, clear app data or reset the panel to clear the message. Read the Support report.
+Do not uninstall, clear app data or reset the panel to clear the message. Read the support report.
 
 If Panel Assistant is on the panel and opens, choose **Try again**. Otherwise, [ask for help](/manage/troubleshooting/#the-install-may-have-changed-the-panel) before you try again.
 
@@ -236,7 +236,7 @@ If Panel Assistant is on the panel and opens, choose **Try again**. Otherwise, [
 Home Assistant could not confirm that the update completed. The app may already be updated while its browser engine (WebView) is not. Do not uninstall or reset the panel while you are unsure.
 
 1. If the Repair offers **Allow updates**, use it to approve Home Assistant on the panel.
-2. Read the Support report and fix the connection or installation problem it gives.
+2. Read the support report and fix the connection or installation problem it gives.
 3. Choose **Try again**. If only the browser engine is left and the app version is confirmed, the app is not reinstalled.
 
 If the browser engine cannot be updated, see the [WebView guide](/hardware/guides/update-the-webview/).
@@ -245,7 +245,7 @@ If the browser engine cannot be updated, see the [WebView guide](/hardware/guide
 
 A safety check or unexpected error paused the retry. Do not reinstall, uninstall or reset while you are unsure what is installed.
 
-Fix the cause given in the Support report. Check that the panel and release are still the ones you want, then choose **Try again**.
+Fix the cause given in the support report. Check that the panel and release are still the ones you want, then choose **Try again**.
 
 ## Panel address unreachable
 

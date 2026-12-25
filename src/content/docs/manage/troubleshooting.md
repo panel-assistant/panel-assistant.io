@@ -68,7 +68,7 @@ Home Assistant may say the panel already has a different build. If so, open the 
 
 The message says that the install may have changed the panel, did not finish, or could not be confirmed or verified. Or it says that the installer "stopped with an unrecognised result", or that Home Assistant cannot prove it is safe to continue.
 
-Do not retry the automatic install yet. In a Repair, choose **Try again** only after checking the panel and the **Support report**. Look at the panel:
+Do not retry the automatic install yet. In a Repair, choose **Try again** only after checking the panel and the [support report](/home-assistant/support-report/). Look at the panel:
 
 - **Panel Assistant is showing, or opens from the app list:** follow [the section above](#installed-but-not-started-or-checked) to connect it.
 - **Panel Assistant is not on the panel:** ask in the [integration issues](https://github.com/panel-assistant/ha-integration/issues). Include the panel model, the version you chose, the full message and the Home Assistant log lines containing `panel_assistant`.

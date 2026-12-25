@@ -6,7 +6,7 @@ description: Read a Panel Assistant installation or update failure and share it 
 If a network installation or panel-app update fails, send the report to the developer. Sending needs Panel Assistant 1.0.7 or newer. On an older version, [copy the report instead](#copy-the-report-instead).
 
 1. In Home Assistant, open **Settings → System → Repairs** and select the failed item.
-2. Choose **Send to the developer**. Panel Assistant shows a reference such as `PA-482913`.
+2. Choose **Support**, leave **Automatic** selected and select **Submit**. Before 1.1.0-rc2, choose **Send to the developer** instead. Panel Assistant shows a reference such as `PA-482913`.
 3. Quote that reference in a [new issue](https://panel-assistant.io/go/report-issue) or on [Discord](https://panel-assistant.io/go/discord). Say what you were doing and what happened on the panel.
 
 Sending is optional. It sends the full report, including every saved event, and only the developer can read it.
@@ -16,8 +16,8 @@ For a failed [USB installation](/install/install-over-usb/), open the installer'
 ## If there is no Repair, or you cannot send from it
 
 1. In Home Assistant, open **Settings → Devices & services** and select Panel Assistant.
-2. Choose **Configure** on the panel's entry, then **Send a report about this panel**.
-3. Confirm the send. It includes the panel's diagnostics and recent log lines if available.
+2. Choose **Configure** on the panel's entry, then **Support**. Before 1.1.0-rc2, choose **Send a report about this panel** instead.
+3. Leave **Automatic** selected and select **Submit**. The report includes the panel's diagnostics and recent log lines if available.
 
 You can also send from the panel's status page:
 
@@ -29,7 +29,7 @@ Both ways show a reference. Quote it in an issue or on Discord.
 
 ## Copy the report instead
 
-1. Open the Repair and choose **Support report**.
+1. Open the Repair, choose **Support**, select **Manual**, then select **Submit**. Before 1.1.0-rc2, choose **Support report** instead.
 2. Copy the text. From Panel Assistant 1.0.7, click inside the text box, use Select All, then Copy.
 3. Read it before you post it. It may include a panel address, device identifiers, release details and technical error details.
 4. Remove anything you do not want public. Keep the failure reason if you can.
