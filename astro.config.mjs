@@ -146,71 +146,48 @@ export default defineConfig({
       lastUpdated: true,
       sidebar: [
         {
-          ...label('sidebar.documentation'),
+          ...label('sidebar.choose_install'),
           items: [
-            {
-              ...label('sidebar.start'),
-              items: [
-                { ...label('sidebar.getting_started'), slug: 'start/getting-started' },
-                { ...label('sidebar.how_it_works'), slug: 'start/what-it-is' },
-                {
-                  ...label('sidebar.research_and_interoperability'),
-                  slug: 'start/research-and-interoperability',
-                },
-                { ...label('sidebar.community'), slug: 'start/community' },
-              ],
-            },
-            {
-              ...label('sidebar.install'),
-              items: [
-                { ...label('sidebar.find_panel'), slug: 'install/find-a-good-panel' },
-                { ...label('sidebar.choose_panel'), slug: 'install/supported-panels' },
-                { ...label('sidebar.prepare_panel'), slug: 'install/prepare-a-panel' },
-                { ...label('sidebar.add_panel'), slug: 'install/installing-ha-paneld' },
-                { ...label('sidebar.install_usb'), slug: 'install/install-over-usb' },
-                { ...label('sidebar.install_safety'), slug: 'manage/install-safety' },
-                { ...label('sidebar.release_notes'), slug: 'release-notes' },
-              ],
-            },
-            {
-              label: 'Home Assistant',
-              items: [
-                {
-                  ...label('sidebar.install_integration'),
-                  slug: 'home-assistant/custom-integration',
-                },
-                { ...label('sidebar.connect_panel'), slug: 'home-assistant/connect-a-panel' },
-                { ...label('sidebar.support_report'), slug: 'home-assistant/support-report' },
-                { ...label('sidebar.repairs'), slug: 'home-assistant/repairs' },
-                { ...label('sidebar.startup_cost'), slug: 'home-assistant/startup-cost' },
-              ],
-            },
-            {
-              ...label('sidebar.features'),
-              items: [
-                { ...label('sidebar.built_in_renderer'), slug: 'manage/built-in-renderer' },
-                { ...label('sidebar.adaptive_brightness'), slug: 'manage/adaptive-brightness' },
-                { ...label('sidebar.adaptive_proximity'), slug: 'manage/adaptive-proximity' },
-                { ...label('sidebar.display_sizing'), slug: 'manage/display-sizing' },
-                { ...label('sidebar.notifications'), slug: 'manage/notifications' },
-                { ...label('sidebar.text_to_speech'), slug: 'manage/text-to-speech' },
-                { ...label('sidebar.voice_assistant'), slug: 'manage/voice-assistant' },
-                { ...label('sidebar.custom_wake_words'), slug: 'manage/custom-wake-words' },
-                { ...label('sidebar.vendor_packages'), slug: 'manage/vendor-packages' },
-                { ...label('sidebar.panel_security'), slug: 'manage/panel-security' },
-              ],
-            },
-            {
-              ...label('sidebar.keep_running'),
-              items: [
-                { ...label('sidebar.updates_recovery'), slug: 'manage/updates-and-recovery' },
-                { ...label('sidebar.known_issues'), slug: 'manage/known-issues' },
-                { ...label('sidebar.performance'), slug: 'manage/performance' },
-                { ...label('sidebar.drag_race'), slug: 'manage/drag-race' },
-                { ...label('sidebar.troubleshooting'), slug: 'manage/troubleshooting' },
-                { ...label('sidebar.removal_risks'), slug: 'manage/removal-risks' },
-              ],
-            },
+            { ...label('sidebar.getting_started'), slug: 'start/getting-started' },
+            { ...label('sidebar.how_it_works'), slug: 'start/what-it-is' },
+            { ...label('sidebar.which_panel_to_buy'), slug: 'install/find-a-good-panel' },
+            { ...label('sidebar.is_my_panel_supported'), slug: 'install/supported-panels' },
+            { ...label('sidebar.install_integration'), slug: 'home-assistant/custom-integration' },
+            { ...label('sidebar.prepare_panel'), slug: 'install/prepare-a-panel' },
+            { ...label('sidebar.add_panel'), slug: 'install/installing-ha-paneld' },
+            { ...label('sidebar.install_usb'), slug: 'install/install-over-usb' },
+            { ...label('sidebar.install_safety'), slug: 'manage/install-safety' },
+          ],
+        },
+        {
+          ...label('sidebar.features'),
+          items: [
+            { ...label('sidebar.change_dashboard'), slug: 'home-assistant/connect-a-panel' },
+            { ...label('sidebar.dashboard_kiosk_lock'), slug: 'manage/built-in-renderer' },
+            { ...label('sidebar.display_sizing'), slug: 'manage/display-sizing' },
+            { ...label('sidebar.adaptive_brightness'), slug: 'manage/adaptive-brightness' },
+            { ...label('sidebar.adaptive_proximity'), slug: 'manage/adaptive-proximity' },
+            { ...label('sidebar.notifications'), slug: 'manage/notifications' },
+            { ...label('sidebar.text_to_speech'), slug: 'manage/text-to-speech' },
+            { ...label('sidebar.voice_assistant'), slug: 'manage/voice-assistant' },
+            { ...label('sidebar.custom_wake_words'), slug: 'manage/custom-wake-words' },
+            { ...label('sidebar.vendor_packages'), slug: 'manage/vendor-packages' },
+            { ...label('sidebar.panel_security'), slug: 'manage/panel-security' },
+          ],
+        },
+        {
+          ...label('sidebar.fix_maintain'),
+          items: [
+            { ...label('sidebar.troubleshooting'), slug: 'manage/troubleshooting' },
+            { ...label('sidebar.repairs'), slug: 'home-assistant/repairs' },
+            { ...label('sidebar.rescue_panel'), slug: 'hardware/guides/rescue-a-stuck-panel' },
+            { ...label('sidebar.slow_dashboard'), slug: 'manage/performance' },
+            { ...label('sidebar.update_webview'), slug: 'hardware/guides/update-the-webview' },
+            { ...label('sidebar.known_issues'), slug: 'manage/known-issues' },
+            { ...label('sidebar.updates_recovery'), slug: 'manage/updates-and-recovery' },
+            { ...label('sidebar.send_support_report'), slug: 'home-assistant/support-report' },
+            { ...label('sidebar.community'), slug: 'start/community' },
+            { ...label('sidebar.remove_panel_assistant'), slug: 'manage/removal-risks' },
           ],
         },
         {
@@ -218,11 +195,27 @@ export default defineConfig({
           items: [
             { ...label('sidebar.overview'), slug: 'hardware' },
             {
+              ...label('sidebar.firmware_root'),
+              items: [
+                { ...label('sidebar.firmware_versions'), slug: 'hardware/firmware/builds' },
+                { label: 'NSPanel Pro guide', slug: 'hardware/firmware/nspanel-pro' },
+                { ...label('sidebar.root_access'), slug: 'hardware/guides/root-access' },
+                {
+                  ...label('sidebar.firmware_backup'),
+                  slug: 'hardware/guides/firmware-backup-and-restore',
+                },
+                { ...label('sidebar.firmware'), slug: 'hardware/firmware' },
+                { ...label('sidebar.submit_firmware'), slug: 'hardware/firmware/submit' },
+                { ...label('sidebar.third_party_tools'), slug: 'hardware/tools' },
+              ],
+            },
+            {
               ...label('sidebar.panels'),
               // One group per manufacturer and per brand a board is also sold under, generated from
               // the panel pages' front matter (src/hardware/catalogue.mjs).
               items: panelsSidebar().map((group) => ({
                 ...group,
+                collapsed: true,
                 items: group.items.map(
                   /** @param {PanelSidebarLink} item */ (item) => ({
                     ...item,
@@ -231,47 +224,38 @@ export default defineConfig({
                 ),
               })),
             },
-            {
-              ...label('sidebar.firmware'),
-              items: [
-                { ...label('sidebar.firmware_overview'), slug: 'hardware/firmware' },
-                { ...label('sidebar.browse_builds'), slug: 'hardware/firmware/builds' },
-                { ...label('sidebar.submit_firmware'), slug: 'hardware/firmware/submit' },
-                { label: 'NSPanel Pro guide', slug: 'hardware/firmware/nspanel-pro' },
-              ],
-            },
-            {
-              ...label('sidebar.guides'),
-              items: [{ autogenerate: { directory: 'hardware/guides' } }],
-            },
-            { ...label('sidebar.third_party_tools'), slug: 'hardware/tools' },
           ],
         },
         {
           ...label('sidebar.reference'),
           items: [
             { ...label('sidebar.overview'), slug: 'reference' },
-            { label: 'API', slug: 'reference/api' },
+            { ...label('sidebar.entities_services'), slug: 'reference/api' },
+            { ...label('sidebar.settings'), slug: 'reference/settings' },
+            { ...label('sidebar.release_notes'), slug: 'release-notes' },
+            { ...label('sidebar.security'), slug: 'reference/security' },
             {
-              ...label('sidebar.settings'),
-              items: [{ autogenerate: { directory: 'reference/settings' } }],
+              ...label('sidebar.frontend_floor'),
+              slug: 'hardware/guides/home-assistant-frontend-floor',
             },
+            { ...label('sidebar.startup_cost'), slug: 'home-assistant/startup-cost' },
+            { ...label('sidebar.drag_race'), slug: 'manage/drag-race' },
             {
               ...label('sidebar.profiles'),
+              collapsed: true,
               items: [
                 { ...label('sidebar.profiles_overview'), slug: 'reference/profiles' },
                 { ...label('sidebar.profile_format'), slug: 'reference/profiles/format' },
                 { ...label('sidebar.profile_testing'), slug: 'reference/profiles/testing' },
                 { ...label('sidebar.profile_sharing'), slug: 'reference/profiles/sharing' },
                 { label: 'Architecture', slug: 'reference/profiles/architecture' },
-                {
-                  ...label('sidebar.community_profiles'),
-                  items: [{ autogenerate: { directory: 'reference/profiles/community' } }],
-                },
+                { ...label('sidebar.community_profiles'), slug: 'reference/profiles/community' },
               ],
             },
-            { ...label('sidebar.security'), slug: 'reference/security' },
-            { ...label('sidebar.brand_assets'), slug: 'brand' },
+            {
+              ...label('sidebar.research_and_interoperability'),
+              slug: 'start/research-and-interoperability',
+            },
             {
               ...label('sidebar.development_environment'),
               slug: 'reference/development-environment',
@@ -281,6 +265,7 @@ export default defineConfig({
               link: 'https://deepwiki.com/panel-assistant/android',
               attrs: { target: '_blank', rel: 'noopener' },
             },
+            { ...label('sidebar.brand_assets'), slug: 'brand' },
           ],
         },
       ],
