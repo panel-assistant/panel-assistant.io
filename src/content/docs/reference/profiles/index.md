@@ -36,7 +36,7 @@ To go back, find the panel under **Your panels** and choose **Automatic**, or th
 1. Open the panel's device page in Home Assistant, select **Visit**, then open **Profile**. Or use the panel's reported HTTP port, by default `http://<panel-ip>:8888/profiles`.
 2. If ha-paneld recognises the panel, select **Export** to keep the active profile, then **Fork** to make an editable copy. If the panel uses **Generic**, follow [Starting from Generic](#starting-from-generic).
 3. Use the [format reference](/reference/profiles/format/) to add a stable lowercase ID, a version, provenance and compatibility details. Begin with exact [matching](#matching) rules.
-4. Use **Import** and **Validate YAML** to preview it. Review the fingerprint, driver and hardware paths, Home Assistant entity changes and authority requirements.
+4. Use **Import** and **Validate YAML** to preview it. Review the validation issues, the risk labels and the differences from the active profile, including match rules, drivers and hardware paths.
 5. Select **Save revision**. The saved revision stays inactive and cannot be edited.
 6. With someone at the panel, select **Activate** and confirm the exact revision. The panel app restarts.
 7. Check the active revision, capabilities and Home Assistant entities, then test **Rollback**. A failed activation can return the panel to its last-known-good revision.

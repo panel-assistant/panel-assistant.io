@@ -23,7 +23,7 @@ On a panel that is already set up:
 
 If the dashboard is the wrong size, change **Zoom (%)**, an advanced setting that starts at 100%, or see [display sizing](/manage/display-sizing/).
 
-To return to the main dashboard when nobody touches the panel, set **Idle return to home (min)** in the **Dashboard** card. `0` turns it off. **Home dashboard** chooses where it returns.
+To return to the main dashboard when nobody touches the panel, set **Idle return to home (min)** in the **Built-in renderer** card. `0` turns it off. **Home dashboard**, in the **Dashboard** card, chooses where it returns.
 
 ## Entity filter
 

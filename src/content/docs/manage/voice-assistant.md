@@ -55,9 +55,9 @@ Without a microphone or the voice assistant, use [text-to-speech](/manage/text-t
 
 ## The dashboard's own Assist button
 
-From panel app 1.1, Home Assistant's own Assist button can start the panel's voice assistant over HTTP or HTTPS. **Voice assistant** must be on and the microphone usable. Otherwise, Home Assistant opens its own Assist dialog.
+From panel app 1.1, Home Assistant's own Assist button can start the panel's voice assistant over HTTP or HTTPS. **Voice assistant** must be on and the microphone usable. Otherwise, Home Assistant opens its own Assist dialog. If the microphone is muted, the panel says it can't listen.
 
-Recording in a dashboard page needs Home Assistant loaded over HTTPS. The wake word pauses while a page records. To stop dashboard recording, turn off **Dashboard microphone** under Configure → Dashboard.
+From panel app 1.1, a dashboard page can record if Home Assistant is loaded over HTTPS. The wake word pauses while a page records. To stop dashboard recording, turn off **Dashboard microphone** under Configure → Dashboard.
 
 ## Settings
 
@@ -83,7 +83,7 @@ It needs Panel Assistant 1.1 and the 1.1 panel app. It appears only while the pa
 2. Choose to keep clips for 1 hour, 1 day or 7 days. Collection then stops by itself.
 3. On the Configure page in Panel Assistant, play, download or delete the clips.
 
-Home Assistant deletes each clip 30 days after it was recorded. Clips are not part of Home Assistant backups.
+Home Assistant deletes each clip about 30 days after receiving it. Clips are not part of Home Assistant backups.
 
 ## Troubleshooting
 
