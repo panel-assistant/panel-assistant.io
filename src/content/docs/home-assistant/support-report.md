@@ -16,12 +16,12 @@ Only the sidebar has a box for a message. You need to be a Home Assistant admini
 
 ## What is in the report
 
-| You asked from             | What the report holds                                                                  |
-| -------------------------- | -------------------------------------------------------------------------------------- |
-| A panel that opens         | The panel's diagnostics: its model, settings, status and recent log lines if available |
-| A panel that does not open | What Home Assistant last knew about its connection                                     |
-| **All panels**             | The versions of Panel Assistant and Home Assistant                                     |
-| A Repair                   | The full record of that failure, including every saved event                           |
+| You asked from             | What the report holds                                                                                      |
+| -------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| A panel that opens         | The panel's diagnostics: its hardware, software versions, current status and recent log lines if available |
+| A panel that does not open | What Home Assistant last knew about its connection                                                         |
+| **All panels**             | The versions of Panel Assistant and Home Assistant                                                         |
+| A Repair                   | The full record of that failure, including every saved event                                               |
 
 ## Ask about a failed installation or update
 
