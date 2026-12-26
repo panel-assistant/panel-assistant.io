@@ -1,41 +1,47 @@
 ---
-title: Understand a support report
-description: Read a Panel Assistant installation or update failure and share it when asking for help.
+title: Ask the developer
+description: Ask the developer about a problem or an idea, and read what the report contains.
 ---
 
-If a network installation or panel-app update fails, send the report to the developer. Sending needs Panel Assistant 1.0.7 or newer. On an older version, [copy the report instead](#copy-the-report-instead).
+From 1.1.0-rc2, **Ask the developer** sends a problem, an idea or a thank-you straight to the person who writes Panel Assistant. It is in the Panel Assistant sidebar, in Repairs, in a panel's **Configure** menu and on the panel's own page.
+
+## Ask from the sidebar
+
+1. Open **Panel Assistant** in the Home Assistant sidebar and choose the panel you are asking about. For anything else, stay on **All panels**.
+2. Select **Ask the developer**. On a phone, it is in the **⋮** menu.
+3. Write your message, leave **Automatic** selected and select **Submit**.
+4. Note the reference, such as `PA-482913`. Quote it on [GitHub](https://panel-assistant.io/go/report-issue) or [Discord](https://panel-assistant.io/go/discord) if you want a reply. Submissions are anonymous, so the reference is how the developer finds yours.
+
+Only the sidebar has a box for a message. You need to be a Home Assistant administrator. Everyone else sees a link to GitHub instead.
+
+## What is in the report
+
+| You asked from             | What the report holds                                                                  |
+| -------------------------- | -------------------------------------------------------------------------------------- |
+| A panel that opens         | The panel's diagnostics: its model, settings, status and recent log lines if available |
+| A panel that does not open | What Home Assistant last knew about its connection                                     |
+| **All panels**             | The versions of Panel Assistant and Home Assistant                                     |
+| A Repair                   | The full record of that failure, including every saved event                           |
+
+## Ask about a failed installation or update
 
 1. In Home Assistant, open **Settings → System → Repairs** and select the failed item.
-2. Choose **Support**, leave **Automatic** selected and select **Submit**. Before 1.1.0-rc2, choose **Send to the developer** instead. Panel Assistant shows a reference such as `PA-482913`.
-3. Quote that reference in a [new issue](https://panel-assistant.io/go/report-issue) or on [Discord](https://panel-assistant.io/go/discord). Say what you were doing and what happened on the panel.
-
-Sending is optional. It sends the full report, including every saved event, and only the developer can read it.
+2. Choose **Ask the developer**, leave **Automatic** selected and select **Submit**. Before 1.1.0-rc2, choose **Send to the developer** instead. On a version older than 1.0.7, [copy the report](#copy-the-report-instead).
+3. Quote the reference in a [new issue](https://panel-assistant.io/go/report-issue) or on [Discord](https://panel-assistant.io/go/discord). Say what you were doing and what happened on the panel.
 
 For a failed [USB installation](/install/install-over-usb/), open the installer's support details instead.
 
-## If there is no Repair, or you cannot send from it
+## Ask from Configure or the panel's page
 
-1. In Home Assistant, open **Settings → Devices & services** and select Panel Assistant.
-2. Choose **Configure** on the panel's entry, then **Support**. Before 1.1.0-rc2, choose **Send a report about this panel** instead.
-3. Leave **Automatic** selected and select **Submit**. The report includes the panel's diagnostics and recent log lines if available.
+In Home Assistant, open **Settings → Devices & services**, select Panel Assistant, choose **Configure** on the panel's entry, then **Ask the developer**. Before 1.1.0-rc2, choose **Send a report about this panel** instead.
 
-You can also send from the panel's status page:
-
-1. Select **Visit** on the panel's device page in Home Assistant.
-2. On the **Capabilities** card, choose **Support**. Before 1.1.0-rc2, press **Send to the developer**, then **Send**.
-3. Leave **Automatic** selected and select **Submit**. If sending fails, select **Manual** to copy the panel's diagnostics. Read them and remove anything you do not want public, then paste them into an issue.
-
-If the panel's page does not open in the Panel Assistant sidebar, choose **Support** there. That report holds what Home Assistant last knew about the panel.
-
-Each way shows a reference. Quote it in an issue or on Discord.
+On the panel's own page, **Ask the developer** is on the **Capabilities** card. Before 1.1.0-rc2, press **Send to the developer**, then **Send**. If sending fails, select **Manual** to copy the panel's diagnostics into an issue.
 
 ## Copy the report instead
 
-1. Open the Repair, choose **Support**, select **Manual**, then select **Submit**. Before 1.1.0-rc2, choose **Support report** instead.
+1. Choose **Ask the developer**, select **Manual**, then select **Submit**. Before 1.1.0-rc2, open the Repair and choose **Support report** instead.
 2. Copy the text. From Panel Assistant 1.0.7, click inside the text box, use Select All, then Copy.
-3. Read it before you post it. It may include a panel address, device identifiers, release details and technical error details.
-4. Remove anything you do not want public. Keep the failure reason if you can.
-5. [Open an issue](https://panel-assistant.io/go/report-issue) and paste the report. Add what you were doing and what happened.
+3. [Open an issue](https://panel-assistant.io/go/report-issue) and paste the report. Add what you were doing and what happened.
 
 ## How to read the fields
 
