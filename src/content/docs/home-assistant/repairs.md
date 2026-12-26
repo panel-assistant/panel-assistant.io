@@ -331,9 +331,9 @@ The panel still works. Lately it has written so much to its storage that the sto
 
 1. Install any app update that Home Assistant offers for this panel. Newer versions of the app write less.
 2. Remove apps you do not use in the panel’s Android settings. Keep Panel Assistant and its data on the panel.
-3. If the Repair is still there a week later, open it and choose **Send to the developer**.
+3. If the Repair is still there a week later, open it, choose **Support**, leave **Automatic** selected and select **Submit**.
 
-One busy day, such as an app update, does not cause this Repair. It needs a high average over three to seven days, and clears by itself once that average falls. That can take several days.
+One busy day, such as an app update, does not usually cause this Repair. It needs a high average over three to seven days, and clears by itself once that average falls. That can take several days.
 
 To see sooner whether a change helped, check **Written to storage per day** on the panel’s device page. It covers the last day.
 
