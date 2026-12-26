@@ -22,10 +22,12 @@ For a failed [USB installation](/install/install-over-usb/), open the installer'
 You can also send from the panel's status page:
 
 1. Select **Visit** on the panel's device page in Home Assistant.
-2. On the **Capabilities** card, press **Send to the developer**, then **Send**.
-3. If sending fails, download the diagnostics from the same card. Read them and remove anything you do not want public, then attach them to an issue.
+2. On the **Capabilities** card, choose **Support**. Before 1.1.0-rc2, press **Send to the developer**, then **Send**.
+3. Leave **Automatic** selected and select **Submit**. If sending fails, select **Manual** to copy the panel's diagnostics. Read them and remove anything you do not want public, then paste them into an issue.
 
-Both ways show a reference. Quote it in an issue or on Discord.
+If the panel's page does not open in the Panel Assistant sidebar, choose **Support** there. That report holds what Home Assistant last knew about the panel.
+
+Each way shows a reference. Quote it in an issue or on Discord.
 
 ## Copy the report instead
 
