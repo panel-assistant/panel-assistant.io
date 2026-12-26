@@ -89,8 +89,8 @@ Använd det här alternativet om panelen redan sitter på väggen. Anslut den ti
 </figure>
 <figure>
 <figcaption><span>3</span> Välj en version om du får frågan</figcaption>
-<img class="light:sl-hidden" src="/screenshots/ha-version-dark.png" width="580" height="304" alt="Steget Välj en version med den rekommenderade utgåvan högst upp i listan">
-<img class="dark:sl-hidden" src="/screenshots/ha-version-light.png" width="580" height="304" alt="Steget Välj en version med den rekommenderade utgåvan högst upp i listan">
+<img class="light:sl-hidden" src="/screenshots/ha-version-dark.png" width="580" height="304" alt="Steget Välj en version med den senaste versionen högst upp i listan">
+<img class="dark:sl-hidden" src="/screenshots/ha-version-light.png" width="580" height="304" alt="Steget Välj en version med den senaste versionen högst upp i listan">
 </figure>
 <figure>
 <figcaption><span>4</span> Tillåt felsökning om du får frågan</figcaption>
@@ -114,8 +114,8 @@ Panelen ansluter med det Home Assistant-konto du loggar in med. Om webbläsaren 
 <div class="pa-steps pa-steps--panel" role="region" aria-label="Panelens konfigurationsguide steg för steg" tabindex="0">
 <figure>
 <figcaption><span>1</span> Ge panelen ett namn</figcaption>
-<img class="light:sl-hidden" src="/screenshots/panel-setup-name-dark.png" width="524" height="702" alt="Steget Ge panelen ett namn, med fälten Panel-ID och Visningsnamn samt exempel på entitets-ID:n">
-<img class="dark:sl-hidden" src="/screenshots/panel-setup-name-light.png" width="524" height="702" alt="Steget Ge panelen ett namn, med fälten Panel-ID och Visningsnamn samt exempel på entitets-ID:n">
+<img class="light:sl-hidden" src="/screenshots/panel-setup-name-dark.png" width="524" height="662" alt="Steget Ge panelen ett namn, med fälten Panel-ID och Visningsnamn samt exempel på entitets-ID:n">
+<img class="dark:sl-hidden" src="/screenshots/panel-setup-name-light.png" width="524" height="662" alt="Steget Ge panelen ett namn, med fälten Panel-ID och Visningsnamn samt exempel på entitets-ID:n">
 </figure>
 <figure>
 <figcaption><span>2</span> Logga in i Home Assistant</figcaption>

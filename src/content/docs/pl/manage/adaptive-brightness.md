@@ -17,7 +17,7 @@ Jasność adaptacyjna uczy się typowych warunków oświetlenia wokół panelu i
 
 Bez działającego źródła danych o oświetleniu jasność adaptacyjna jest niedostępna. Zmiana jasności ekranu nie wymaga uprawnień root, ale możliwość odczytu własnego czujnika światła panelu może zależeć od modelu.
 
-![Zakładka Konfiguracja w interfejsie internetowym panelu, z kartą Wyświetlacz pokazującą Źródło światła otoczenia, Automatyczną jasność, Poziom minimalny, Czułość oraz wykres uczenia się dobowego wzorca oświetlenia otoczenia](/screenshots/ui-configure-dark.png)
+![Zakładka Konfiguracja w interfejsie internetowym panelu, z kartą Wyświetlacz pokazującą Źródło światła otoczenia, Automatyczną jasność, Poziom minimalny, Poziom maksymalny, Czułość oraz wykres uczenia się dobowego wzorca oświetlenia otoczenia](/screenshots/ui-configure-dark.png)
 
 Panel uczy się typowych warunków oświetlenia dla każdej pory dnia na podstawie odczytów z maksymalnie siedmiu dni. Jeśli korzysta z encji Home Assistant, może zacząć od zapisanej historii tej encji z maksymalnie siedmiu dni.
 

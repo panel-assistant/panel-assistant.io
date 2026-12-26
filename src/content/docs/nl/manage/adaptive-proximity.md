@@ -19,7 +19,7 @@ Bij sommige panelen gaat het scherm aan zodra je een hand dichterbij brengt. Bij
 3. Volg de instructies op het scherm van het paneel zelf.
 4. Bekijk het resultaat en sla het op het paneel op.
 
-![De begeleide configuratie van nabijheidsdetectie op het paneel, bij stap 3 van 7, waarin je wordt gevraagd op je gebruikelijke manier naar het paneel toe te lopen terwijl het aftelt](/screenshots/proximity-setup-screen-480.gif)
+![Bij de begeleide configuratie van de nabijheidssensor word je gevraagd naar het paneel toe te lopen en te stoppen waar je normaal staat](/screenshots/proximity-setup-screen-480.gif)
 
 De configuratie is optioneel als **Aanwezigheid** op **Automatisch** staat en de sensor een afstand doorgeeft. Een sensor die alleen dichtbij of ver weg doorgeeft, moet je configureren, tenzij het sensorprofiel standaardwaarden bevat.
 

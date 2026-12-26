@@ -89,8 +89,8 @@ Use esta opção se o painel já estiver na parede. Ligue-o à sua rede na aplic
 </figure>
 <figure>
 <figcaption><span>3</span> Escolha uma versão, se lhe for pedido</figcaption>
-<img class="light:sl-hidden" src="/screenshots/ha-version-dark.png" width="580" height="304" alt="Passo Escolher uma versão, com a versão recomendada no topo da lista">
-<img class="dark:sl-hidden" src="/screenshots/ha-version-light.png" width="580" height="304" alt="Passo Escolher uma versão, com a versão recomendada no topo da lista">
+<img class="light:sl-hidden" src="/screenshots/ha-version-dark.png" width="580" height="304" alt="Passo Escolher uma versão, com a versão mais recente no topo da lista">
+<img class="dark:sl-hidden" src="/screenshots/ha-version-light.png" width="580" height="304" alt="Passo Escolher uma versão, com a versão mais recente no topo da lista">
 </figure>
 <figure>
 <figcaption><span>4</span> Autorize a depuração, se lhe for pedido</figcaption>
@@ -114,8 +114,8 @@ O painel liga-se com a conta do Home Assistant usada no início de sessão. Se j
 <div class="pa-steps pa-steps--panel" role="region" aria-label="Assistente de configuração do painel, passo a passo" tabindex="0">
 <figure>
 <figcaption><span>1</span> Dê um nome ao painel</figcaption>
-<img class="light:sl-hidden" src="/screenshots/panel-setup-name-dark.png" width="524" height="702" alt="Passo Dê um nome ao painel, com os campos ID do painel e Nome de apresentação e exemplos de IDs de entidades">
-<img class="dark:sl-hidden" src="/screenshots/panel-setup-name-light.png" width="524" height="702" alt="Passo Dê um nome ao painel, com os campos ID do painel e Nome de apresentação e exemplos de IDs de entidades">
+<img class="light:sl-hidden" src="/screenshots/panel-setup-name-dark.png" width="524" height="662" alt="Passo Dê um nome ao painel, com os campos ID do painel e Nome de apresentação e exemplos de IDs de entidades">
+<img class="dark:sl-hidden" src="/screenshots/panel-setup-name-light.png" width="524" height="662" alt="Passo Dê um nome ao painel, com os campos ID do painel e Nome de apresentação e exemplos de IDs de entidades">
 </figure>
 <figure>
 <figcaption><span>2</span> Inicie sessão no Home Assistant</figcaption>

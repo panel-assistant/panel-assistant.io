@@ -89,8 +89,8 @@ Brug denne metode, hvis panelet allerede hænger på væggen. Slut det til dit n
 </figure>
 <figure>
 <figcaption><span>3</span> Vælg en version, hvis du bliver bedt om det</figcaption>
-<img class="light:sl-hidden" src="/screenshots/ha-version-dark.png" width="580" height="304" alt="Trinnet Vælg en version med den anbefalede udgivelse øverst på listen">
-<img class="dark:sl-hidden" src="/screenshots/ha-version-light.png" width="580" height="304" alt="Trinnet Vælg en version med den anbefalede udgivelse øverst på listen">
+<img class="light:sl-hidden" src="/screenshots/ha-version-dark.png" width="580" height="304" alt="Trinnet Vælg en version med den nyeste version øverst på listen">
+<img class="dark:sl-hidden" src="/screenshots/ha-version-light.png" width="580" height="304" alt="Trinnet Vælg en version med den nyeste version øverst på listen">
 </figure>
 <figure>
 <figcaption><span>4</span> Tillad fejlretning, hvis du bliver spurgt</figcaption>
@@ -114,8 +114,8 @@ Panelet bruger den Home Assistant-konto, du logger ind med. Hvis du allerede er 
 <div class="pa-steps pa-steps--panel" role="region" aria-label="Panelets opsætningsguide, trin for trin" tabindex="0">
 <figure>
 <figcaption><span>1</span> Giv panelet et navn</figcaption>
-<img class="light:sl-hidden" src="/screenshots/panel-setup-name-dark.png" width="524" height="702" alt="Trinnet Giv panelet et navn med felterne Panel-id og Visningsnavn samt eksempler på entitets-id’er">
-<img class="dark:sl-hidden" src="/screenshots/panel-setup-name-light.png" width="524" height="702" alt="Trinnet Giv panelet et navn med felterne Panel-id og Visningsnavn samt eksempler på entitets-id’er">
+<img class="light:sl-hidden" src="/screenshots/panel-setup-name-dark.png" width="524" height="662" alt="Trinnet Giv panelet et navn med felterne Panel-id og Visningsnavn samt eksempler på entitets-id’er">
+<img class="dark:sl-hidden" src="/screenshots/panel-setup-name-light.png" width="524" height="662" alt="Trinnet Giv panelet et navn med felterne Panel-id og Visningsnavn samt eksempler på entitets-id’er">
 </figure>
 <figure>
 <figcaption><span>2</span> Log ind i Home Assistant</figcaption>

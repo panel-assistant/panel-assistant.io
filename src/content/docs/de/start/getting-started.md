@@ -89,8 +89,8 @@ Wähle diesen Weg, wenn das Panel schon an der Wand hängt. Verbinde es über se
 </figure>
 <figure>
 <figcaption><span>3</span> Wähle eine Version, wenn du dazu aufgefordert wirst</figcaption>
-<img class="light:sl-hidden" src="/screenshots/ha-version-dark.png" width="580" height="304" alt="Der Schritt „Version wählen“ mit der empfohlenen Version oben in der Liste">
-<img class="dark:sl-hidden" src="/screenshots/ha-version-light.png" width="580" height="304" alt="Der Schritt „Version wählen“ mit der empfohlenen Version oben in der Liste">
+<img class="light:sl-hidden" src="/screenshots/ha-version-dark.png" width="580" height="304" alt="Der Schritt „Version wählen“ mit der neuesten Version oben in der Liste">
+<img class="dark:sl-hidden" src="/screenshots/ha-version-light.png" width="580" height="304" alt="Der Schritt „Version wählen“ mit der neuesten Version oben in der Liste">
 </figure>
 <figure>
 <figcaption><span>4</span> Erlaube Debugging auf dem Panel, wenn es danach fragt</figcaption>
@@ -114,8 +114,8 @@ Das Panel verbindet sich mit dem Home Assistant-Konto, mit dem du dich anmeldest
 <div class="pa-steps pa-steps--panel" role="region" aria-label="Der Einrichtungsassistent des Panels, Schritt für Schritt" tabindex="0">
 <figure>
 <figcaption><span>1</span> Gib dem Panel einen Namen</figcaption>
-<img class="light:sl-hidden" src="/screenshots/panel-setup-name-dark.png" width="524" height="702" alt="Der Schritt „Panel benennen“ mit den Feldern „Panel-ID“ und „Anzeigename“ sowie Beispielen für Entitäts-IDs">
-<img class="dark:sl-hidden" src="/screenshots/panel-setup-name-light.png" width="524" height="702" alt="Der Schritt „Panel benennen“ mit den Feldern „Panel-ID“ und „Anzeigename“ sowie Beispielen für Entitäts-IDs">
+<img class="light:sl-hidden" src="/screenshots/panel-setup-name-dark.png" width="524" height="662" alt="Der Schritt „Panel benennen“ mit den Feldern „Panel-ID“ und „Anzeigename“ sowie Beispielen für Entitäts-IDs">
+<img class="dark:sl-hidden" src="/screenshots/panel-setup-name-light.png" width="524" height="662" alt="Der Schritt „Panel benennen“ mit den Feldern „Panel-ID“ und „Anzeigename“ sowie Beispielen für Entitäts-IDs">
 </figure>
 <figure>
 <figcaption><span>2</span> Melde dich bei Home Assistant an</figcaption>

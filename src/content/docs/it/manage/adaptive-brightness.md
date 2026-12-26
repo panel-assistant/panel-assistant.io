@@ -17,7 +17,7 @@ La luminosità adattiva apprende l'andamento abituale della luce intorno al pann
 
 Senza una sorgente di luce funzionante, la luminosità adattiva non è disponibile. Per modificare la luminosità dello schermo non serve il root, ma la possibilità di leggere il sensore di luce del pannello può dipendere dal modello.
 
-![La scheda Configura dell'interfaccia web del pannello, con il riquadro Schermo che mostra la sorgente di luce ambientale, Luminosità auto, Livello minimo, Sensibilità e il grafico dell'apprendimento giornaliero della luce ambientale](/screenshots/ui-configure-dark.png)
+![La scheda Configura dell'interfaccia web del pannello, con il riquadro Schermo che mostra la sorgente di luce ambientale, Luminosità auto, Livello minimo, Livello massimo, Sensibilità e il grafico dell'apprendimento giornaliero della luce ambientale](/screenshots/ui-configure-dark.png)
 
 Il pannello apprende l'illuminazione abituale per ogni momento della giornata usando fino a sette giorni di letture. Con un'entità di Home Assistant, può partire da un massimo di sette giorni di cronologia registrata per quell'entità.
 

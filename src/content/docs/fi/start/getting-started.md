@@ -89,8 +89,8 @@ Käytä tätä tapaa, jos paneeli on jo seinällä. Liitä paneeli verkkoosi sen
 </figure>
 <figure>
 <figcaption><span>3</span> Valitse versio pyydettäessä.</figcaption>
-<img class="light:sl-hidden" src="/screenshots/ha-version-dark.png" width="580" height="304" alt="Valitse versio -vaihe, jossa suositeltu julkaisu on luettelon ensimmäisenä.">
-<img class="dark:sl-hidden" src="/screenshots/ha-version-light.png" width="580" height="304" alt="Valitse versio -vaihe, jossa suositeltu julkaisu on luettelon ensimmäisenä.">
+<img class="light:sl-hidden" src="/screenshots/ha-version-dark.png" width="580" height="304" alt="Valitse versio -vaihe, jossa uusin versio on luettelon ensimmäisenä.">
+<img class="dark:sl-hidden" src="/screenshots/ha-version-light.png" width="580" height="304" alt="Valitse versio -vaihe, jossa uusin versio on luettelon ensimmäisenä.">
 </figure>
 <figure>
 <figcaption><span>4</span> Salli virheenkorjaus paneelissa, jos paneeli pyytää lupaa.</figcaption>
@@ -114,8 +114,8 @@ Paneeli käyttää sitä Home Assistant -tiliä, jolla kirjaudut. Jos olet kirja
 <div class="pa-steps pa-steps--panel" role="region" aria-label="Paneelin ohjattu käyttöönotto vaihe vaiheelta" tabindex="0">
 <figure>
 <figcaption><span>1</span> Nimeä paneeli.</figcaption>
-<img class="light:sl-hidden" src="/screenshots/panel-setup-name-dark.png" width="524" height="702" alt="Nimeä paneeli -vaihe, jossa näkyvät kentät Paneelin tunniste ja Näyttönimi sekä esimerkkejä entiteettitunnuksista.">
-<img class="dark:sl-hidden" src="/screenshots/panel-setup-name-light.png" width="524" height="702" alt="Nimeä paneeli -vaihe, jossa näkyvät kentät Paneelin tunniste ja Näyttönimi sekä esimerkkejä entiteettitunnuksista.">
+<img class="light:sl-hidden" src="/screenshots/panel-setup-name-dark.png" width="524" height="662" alt="Nimeä paneeli -vaihe, jossa näkyvät kentät Paneelin tunniste ja Näyttönimi sekä esimerkkejä entiteettitunnuksista.">
+<img class="dark:sl-hidden" src="/screenshots/panel-setup-name-light.png" width="524" height="662" alt="Nimeä paneeli -vaihe, jossa näkyvät kentät Paneelin tunniste ja Näyttönimi sekä esimerkkejä entiteettitunnuksista.">
 </figure>
 <figure>
 <figcaption><span>2</span> Kirjaudu Home Assistantiin.</figcaption>

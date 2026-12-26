@@ -34,7 +34,7 @@ const STEPS = {
   } },
   // Refresh the version options from the current catalogue before regenerating.
   version: { json: form('choose_version', { address: ADDR }, [{ name: 'release_candidate', required: true, default: 'stable',
-    selector: { select: { options: [{ value: 'stable', label: '1.0.0-preview2 build 2142 (recommended)' }], mode: 'dropdown', multiple: false, custom_value: false, sort: false } } }]),
+    selector: { select: { options: [{ value: 'stable', label: 'v1.1.0-rc1' }, { value: 'v1.0.11', label: 'v1.0.11' }], mode: 'dropdown', multiple: false, custom_value: false, sort: false } } }]),
     after: async (page) => { await page.locator('dialog-data-entry-flow ha-select, dialog-data-entry-flow ha-selector-select').first().click(); } },
   authorize: { json: { ...flow, type: 'progress', step_id: 'authorize_adb', progress_action: 'authorize_adb', description_placeholders: { address: ADDR } } },
   installing: { json: { ...flow, type: 'progress', step_id: 'install_progress', progress_action: 'installing', description_placeholders: { address: ADDR } } },

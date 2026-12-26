@@ -19,7 +19,7 @@ Jotkin paneelit heräävät jo yhden käden lähestyessä. Toiset vaativat kaksi
 3. Noudata paneelin oman näytön ohjeita.
 4. Tarkista tulos ja tallenna se paneelissa.
 
-![Lähestymistunnistuksen ohjattu käyttöönotto paneelissa, vaihe 3/7. Paneeli pyytää kävelemään sitä kohti tavalliseen tapaan, kun ajastin laskee jäljellä olevaa aikaa.](/screenshots/proximity-setup-screen-480.gif)
+![Lähestymistunnistuksen ohjattu käyttöönotto pyytää kävelemään paneelia kohti ja pysähtymään siihen, missä yleensä seisot.](/screenshots/proximity-setup-screen-480.gif)
 
 Ohjattu käyttöönotto on valinnainen, kun **Läsnäolo** on **Automaattinen** ja anturi ilmoittaa etäisyyden. Jos anturi ilmoittaa vain, onko kohde lähellä vai kaukana, ohjattu käyttöönotto on tarpeen, ellei anturiprofiilissa ole oletusarvoja.
 

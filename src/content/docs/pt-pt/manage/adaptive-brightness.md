@@ -17,7 +17,7 @@ O brilho adaptativo aprende o padrão habitual de luz ambiente à volta do paine
 
 Sem uma fonte de luz a funcionar, o brilho adaptativo fica indisponível. Alterar o brilho do ecrã não requer acesso root, mas a possibilidade de ler o sensor de luz do próprio painel pode depender do modelo.
 
-![O separador Configurar da interface web do painel, com o cartão Ecrã a mostrar a fonte de luz ambiente, o brilho automático, o nível mínimo, a sensibilidade e o gráfico diário de aprendizagem da luz ambiente](/screenshots/ui-configure-dark.png)
+![O separador Configurar da interface web do painel, com o cartão Ecrã a mostrar a fonte de luz ambiente, o brilho automático, o nível mínimo, o nível máximo, a sensibilidade e o gráfico diário de aprendizagem da luz ambiente](/screenshots/ui-configure-dark.png)
 
 O painel aprende o padrão habitual de luz para cada hora do dia com base em até sete dias de leituras. Com uma entidade do Home Assistant, pode começar por usar até sete dias do histórico registado dessa entidade.
 

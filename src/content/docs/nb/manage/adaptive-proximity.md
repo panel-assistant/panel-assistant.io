@@ -19,7 +19,7 @@ Noen paneler våkner når en hånd nærmer seg. Andre krever at du vinker to gan
 3. Følg anvisningene på panelets egen skjerm.
 4. Se over resultatet og lagre det på panelet.
 
-![Veiledet oppsett av nærhetssensoren på panelet, på trinn 3 av 7. Panelet teller ned og ber deg gå mot det slik du vanligvis gjør.](/screenshots/proximity-setup-screen-480.gif)
+![Det veiledede oppsettet av nærhetssensoren ber deg gå mot panelet og stoppe der du vanligvis står.](/screenshots/proximity-setup-screen-480.gif)
 
 Oppsettet er valgfritt når **Tilstedeværelse** er satt til **Automatisk** og sensoren rapporterer avstand. En sensor som bare rapporterer nær eller langt unna, krever oppsett med mindre sensorprofilen har standardverdier.
 

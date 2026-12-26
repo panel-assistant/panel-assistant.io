@@ -19,7 +19,7 @@ Egyes panelek már akkor felébrednek, amikor közelíted a kezed. Másoknál k�
 3. Kövesd a panel saját képernyőjén látható utasításokat.
 4. Ellenőrizd az eredményt, majd mentsd a panelen.
 
-![A közelségérzékelés irányított beállításának 3. lépése a 7-ből. A panel visszaszámlál, és arra kér, hogy a megszokott módon sétálj felé.](/screenshots/proximity-setup-screen-480.gif)
+![A közelségérzékelés irányított beállítása arra kér, hogy sétálj a panel felé, és állj meg ott, ahol általában állni szoktál.](/screenshots/proximity-setup-screen-480.gif)
 
 A beállítás nem kötelező, ha a **Jelenlét** beállítása **Automatikus**, és az érzékelő távolságértéket jelez. Ha az érzékelő csak közeli vagy távoli állapotot jelez, beállításra van szükség, kivéve, ha a profilja tartalmaz alapértékeket.
 

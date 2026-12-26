@@ -17,7 +17,7 @@ El brillo adaptativo aprende el patrón habitual de luz ambiental alrededor del 
 
 Sin una fuente de luz que funcione, el brillo adaptativo no está disponible. Cambiar el brillo de la pantalla no requiere root, pero la posibilidad de leer el sensor de luz del propio panel puede depender del modelo.
 
-![La pestaña Configurar de la interfaz web del panel, con la tarjeta Pantalla que muestra la fuente de luz ambiental, Brillo automático, Nivel mínimo, Sensibilidad y el gráfico diario de aprendizaje de luz ambiental](/screenshots/ui-configure-dark.png)
+![La pestaña Configurar de la interfaz web del panel, con la tarjeta Pantalla que muestra la fuente de luz ambiental, Brillo automático, Nivel mínimo, Nivel máximo, Sensibilidad y el gráfico diario de aprendizaje de luz ambiental](/screenshots/ui-configure-dark.png)
 
 El panel aprende la iluminación habitual de cada momento del día a partir de las lecturas de hasta siete días. Con una entidad de Home Assistant, puede empezar con hasta siete días del historial registrado de esa entidad.
 

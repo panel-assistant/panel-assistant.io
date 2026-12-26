@@ -19,7 +19,7 @@ Bei manchen Panels reicht es, wenn sich eine Hand nähert. Bei anderen musst du 
 3. Folge den Anweisungen auf dem Bildschirm des Panels selbst.
 4. Prüfe das Ergebnis und speichere es auf dem Panel.
 
-![Die geführte Einrichtung der Näherungserkennung des Panels bei Schritt 3 von 7: Du wirst aufgefordert, wie gewohnt auf das Panel zuzugehen, während ein Countdown läuft](/screenshots/proximity-setup-screen-480.gif)
+![Die geführte Einrichtung der Näherungserkennung fordert dich auf, auf das Panel zuzugehen und dort stehen zu bleiben, wo du normalerweise stehst](/screenshots/proximity-setup-screen-480.gif)
 
 Die Einrichtung ist optional, wenn **Anwesenheit** auf **Automatisch** steht und der Sensor eine Entfernung meldet. Meldet der Sensor nur nah oder fern, ist die Einrichtung erforderlich, sofern sein Profil keine Standardwerte enthält.
 

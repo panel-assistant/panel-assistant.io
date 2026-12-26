@@ -89,8 +89,8 @@ sourceCommit: ddc350b75d2afec0254271654c0983d1ed5056ff
 </figure>
 <figure>
 <figcaption><span>3</span> 若畫面提示，請選擇版本</figcaption>
-<img class="light:sl-hidden" src="/screenshots/ha-version-dark.png" width="580" height="304" alt="「選擇版本」步驟，清單頂端列出建議版本">
-<img class="dark:sl-hidden" src="/screenshots/ha-version-light.png" width="580" height="304" alt="「選擇版本」步驟，清單頂端列出建議版本">
+<img class="light:sl-hidden" src="/screenshots/ha-version-dark.png" width="580" height="304" alt="「選擇版本」步驟，清單頂端列出最新版本">
+<img class="dark:sl-hidden" src="/screenshots/ha-version-light.png" width="580" height="304" alt="「選擇版本」步驟，清單頂端列出最新版本">
 </figure>
 <figure>
 <figcaption><span>4</span> 面板若跳出提示，請允許偵錯</figcaption>
@@ -114,8 +114,8 @@ sourceCommit: ddc350b75d2afec0254271654c0983d1ed5056ff
 <div class="pa-steps pa-steps--panel" role="region" aria-label="逐步說明如何使用面板的設定精靈" tabindex="0">
 <figure>
 <figcaption><span>1</span> 為面板命名</figcaption>
-<img class="light:sl-hidden" src="/screenshots/panel-setup-name-dark.png" width="524" height="702" alt="「為面板命名」步驟，顯示「面板 ID」和「顯示名稱」欄位，以及實體 ID 範例">
-<img class="dark:sl-hidden" src="/screenshots/panel-setup-name-light.png" width="524" height="702" alt="「為面板命名」步驟，顯示「面板 ID」和「顯示名稱」欄位，以及實體 ID 範例">
+<img class="light:sl-hidden" src="/screenshots/panel-setup-name-dark.png" width="524" height="662" alt="「為面板命名」步驟，顯示「面板 ID」和「顯示名稱」欄位，以及實體 ID 範例">
+<img class="dark:sl-hidden" src="/screenshots/panel-setup-name-light.png" width="524" height="662" alt="「為面板命名」步驟，顯示「面板 ID」和「顯示名稱」欄位，以及實體 ID 範例">
 </figure>
 <figure>
 <figcaption><span>2</span> 登入 Home Assistant</figcaption>

@@ -19,7 +19,7 @@ Vissa paneler vaknar när en hand närmar sig. På andra behöver du vinka två 
 3. Följ anvisningarna på panelens egen skärm.
 4. Granska resultatet och spara det på panelen.
 
-![Steg 3 av 7 i panelens guide för närhetssensorn. Guiden ber dig att gå mot panelen som vanligt medan den räknar ned.](/screenshots/proximity-setup-screen-480.gif)
+![Guiden för närhetssensorn ber dig att gå mot panelen och stanna där du brukar stå.](/screenshots/proximity-setup-screen-480.gif)
 
 Guiden är valfri när **Närvaro** är inställd på **Automatisk** och sensorn rapporterar avstånd. En sensor som bara rapporterar nära eller långt bort behöver konfigureras med guiden om sensorprofilen saknar standardvärden.
 

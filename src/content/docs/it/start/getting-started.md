@@ -89,8 +89,8 @@ Usa questa opzione se il pannello è già sulla parete. Collegalo alla tua rete 
 </figure>
 <figure>
 <figcaption><span>3</span> Scegli una versione, se richiesto</figcaption>
-<img class="light:sl-hidden" src="/screenshots/ha-version-dark.png" width="580" height="304" alt="Il passaggio Scegli una versione, con la versione consigliata in cima all’elenco">
-<img class="dark:sl-hidden" src="/screenshots/ha-version-light.png" width="580" height="304" alt="Il passaggio Scegli una versione, con la versione consigliata in cima all’elenco">
+<img class="light:sl-hidden" src="/screenshots/ha-version-dark.png" width="580" height="304" alt="Il passaggio Scegli una versione, con la versione più recente in cima all’elenco">
+<img class="dark:sl-hidden" src="/screenshots/ha-version-light.png" width="580" height="304" alt="Il passaggio Scegli una versione, con la versione più recente in cima all’elenco">
 </figure>
 <figure>
 <figcaption><span>4</span> Consenti il debug, se richiesto</figcaption>
@@ -114,8 +114,8 @@ Il pannello si connette con l’account Home Assistant con cui accedi. Se nel br
 <div class="pa-steps pa-steps--panel" role="region" aria-label="La procedura guidata di configurazione del pannello, passo dopo passo" tabindex="0">
 <figure>
 <figcaption><span>1</span> Dai un nome al pannello</figcaption>
-<img class="light:sl-hidden" src="/screenshots/panel-setup-name-dark.png" width="524" height="702" alt="Il passaggio Assegna un nome al pannello, con i campi ID pannello e Nome leggibile ed esempi di ID delle entità">
-<img class="dark:sl-hidden" src="/screenshots/panel-setup-name-light.png" width="524" height="702" alt="Il passaggio Assegna un nome al pannello, con i campi ID pannello e Nome leggibile ed esempi di ID delle entità">
+<img class="light:sl-hidden" src="/screenshots/panel-setup-name-dark.png" width="524" height="662" alt="Il passaggio Assegna un nome al pannello, con i campi ID pannello e Nome leggibile ed esempi di ID delle entità">
+<img class="dark:sl-hidden" src="/screenshots/panel-setup-name-light.png" width="524" height="662" alt="Il passaggio Assegna un nome al pannello, con i campi ID pannello e Nome leggibile ed esempi di ID delle entità">
 </figure>
 <figure>
 <figcaption><span>2</span> Accedi a Home Assistant</figcaption>

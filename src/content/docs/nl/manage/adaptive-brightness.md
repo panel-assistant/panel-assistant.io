@@ -17,7 +17,7 @@ Adaptieve helderheid leert het normale patroon van het omgevingslicht rond het p
 
 Zonder werkende lichtbron is adaptieve helderheid niet beschikbaar. Voor het wijzigen van de schermhelderheid is geen roottoegang nodig, maar of het paneel de eigen lichtsensor kan uitlezen, kan per model verschillen.
 
-![Het tabblad Configureren van de webinterface van het paneel, met de kaart Weergave waarop de omgevingslichtbron, Automatische helderheid, Minimumniveau, Gevoeligheid en de grafiek met het aangeleerde dagelijkse lichtpatroon worden getoond](/screenshots/ui-configure-dark.png)
+![Het tabblad Configureren van de webinterface van het paneel, met de kaart Weergave waarop de omgevingslichtbron, Automatische helderheid, Minimumniveau, Maximumniveau, Gevoeligheid en de grafiek met het aangeleerde dagelijkse lichtpatroon worden getoond](/screenshots/ui-configure-dark.png)
 
 Het paneel leert aan de hand van maximaal zeven dagen aan metingen hoeveel licht er op elk tijdstip van de dag normaal is. Bij een Home Assistant-entiteit kan het paneel starten met maximaal zeven dagen aan meetgegevens uit de geschiedenis van die entiteit.
 

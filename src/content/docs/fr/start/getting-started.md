@@ -89,8 +89,8 @@ Utilisez cette méthode si le panneau est déjà au mur. Connectez-le à votre r
 </figure>
 <figure>
 <figcaption><span>3</span> Choisissez une version si cela vous est demandé</figcaption>
-<img class="light:sl-hidden" src="/screenshots/ha-version-dark.png" width="580" height="304" alt="L’étape Choisir une version, avec la version recommandée en tête de liste">
-<img class="dark:sl-hidden" src="/screenshots/ha-version-light.png" width="580" height="304" alt="L’étape Choisir une version, avec la version recommandée en tête de liste">
+<img class="light:sl-hidden" src="/screenshots/ha-version-dark.png" width="580" height="304" alt="L’étape Choisir une version, avec la version la plus récente en tête de liste">
+<img class="dark:sl-hidden" src="/screenshots/ha-version-light.png" width="580" height="304" alt="L’étape Choisir une version, avec la version la plus récente en tête de liste">
 </figure>
 <figure>
 <figcaption><span>4</span> Autorisez le débogage si cela vous est demandé</figcaption>
@@ -114,8 +114,8 @@ Le panneau utilise le compte Home Assistant avec lequel vous vous connectez. Si 
 <div class="pa-steps pa-steps--panel" role="region" aria-label="L’assistant de configuration du panneau, étape par étape" tabindex="0">
 <figure>
 <figcaption><span>1</span> Nommez le panneau</figcaption>
-<img class="light:sl-hidden" src="/screenshots/panel-setup-name-dark.png" width="524" height="702" alt="L’étape Nommer ce panneau, avec les champs ID du panneau et Nom convivial et des exemples d’identifiants d’entité">
-<img class="dark:sl-hidden" src="/screenshots/panel-setup-name-light.png" width="524" height="702" alt="L’étape Nommer ce panneau, avec les champs ID du panneau et Nom convivial et des exemples d’identifiants d’entité">
+<img class="light:sl-hidden" src="/screenshots/panel-setup-name-dark.png" width="524" height="662" alt="L’étape Nommer ce panneau, avec les champs ID du panneau et Nom convivial et des exemples d’identifiants d’entité">
+<img class="dark:sl-hidden" src="/screenshots/panel-setup-name-light.png" width="524" height="662" alt="L’étape Nommer ce panneau, avec les champs ID du panneau et Nom convivial et des exemples d’identifiants d’entité">
 </figure>
 <figure>
 <figcaption><span>2</span> Connectez-vous à Home Assistant</figcaption>

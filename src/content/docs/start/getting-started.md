@@ -78,8 +78,8 @@ Use this if the panel is already on the wall. Join it to your network in its Set
 </figure>
 <figure>
 <figcaption><span>3</span> Pick a version, if asked</figcaption>
-<img class="light:sl-hidden" src="/screenshots/ha-version-dark.png" width="580" height="304" alt="The Choose a version step, with the recommended release at the top of the list">
-<img class="dark:sl-hidden" src="/screenshots/ha-version-light.png" width="580" height="304" alt="The Choose a version step, with the recommended release at the top of the list">
+<img class="light:sl-hidden" src="/screenshots/ha-version-dark.png" width="580" height="304" alt="The Choose a version step, with the newest version at the top of the list">
+<img class="dark:sl-hidden" src="/screenshots/ha-version-light.png" width="580" height="304" alt="The Choose a version step, with the newest version at the top of the list">
 </figure>
 <figure>
 <figcaption><span>4</span> Allow debugging, if asked</figcaption>
@@ -101,8 +101,8 @@ The panel connects as the Home Assistant account you sign in with. If your brows
 <div class="pa-steps pa-steps--panel" role="region" aria-label="The panel setup wizard, step by step" tabindex="0">
 <figure>
 <figcaption><span>1</span> Name the panel</figcaption>
-<img class="light:sl-hidden" src="/screenshots/panel-setup-name-dark.png" width="524" height="702" alt="The Name this panel step, with Panel ID and Friendly Name fields and example entity IDs">
-<img class="dark:sl-hidden" src="/screenshots/panel-setup-name-light.png" width="524" height="702" alt="The Name this panel step, with Panel ID and Friendly Name fields and example entity IDs">
+<img class="light:sl-hidden" src="/screenshots/panel-setup-name-dark.png" width="524" height="662" alt="The Name this panel step, with Panel ID and Friendly name fields and example entity IDs">
+<img class="dark:sl-hidden" src="/screenshots/panel-setup-name-light.png" width="524" height="662" alt="The Name this panel step, with Panel ID and Friendly name fields and example entity IDs">
 </figure>
 <figure>
 <figcaption><span>2</span> Sign in to Home Assistant</figcaption>

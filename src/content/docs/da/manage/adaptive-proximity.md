@@ -19,7 +19,7 @@ Nogle paneler vågner, når en hånd nærmer sig. Andre kræver to vink. Det afg
 3. Følg vejledningen på panelets egen skærm.
 4. Gennemgå resultatet, og gem det på panelet.
 
-![Trin 3 af 7 i panelets guidede nærhedsopsætning. Panelet tæller ned og beder dig gå hen imod det, som du normalt ville gøre](/screenshots/proximity-setup-screen-480.gif)
+![Panelets guidede nærhedsopsætning beder dig gå hen mod panelet og stoppe der, hvor du normalt står](/screenshots/proximity-setup-screen-480.gif)
 
 Opsætningen er valgfri, når **Tilstedeværelse** er indstillet til **Automatisk**, og sensoren rapporterer afstand. En sensor, der kun rapporterer tæt på eller langt væk, kræver opsætning, medmindre dens profil har standardværdier.
 

@@ -19,7 +19,7 @@ Algunos paneles se activan al acercar una mano. Otros necesitan que pases la man
 3. Sigue las instrucciones en la propia pantalla del panel.
 4. Revisa el resultado y guárdalo en el panel.
 
-![Paso 3 de 7 de la configuración guiada de proximidad. Durante la cuenta atrás, el panel te pide que te acerques caminando como lo haces normalmente](/screenshots/proximity-setup-screen-480.gif)
+![La configuración guiada de proximidad te pide que camines hacia el panel y te detengas donde sueles colocarte](/screenshots/proximity-setup-screen-480.gif)
 
 La configuración es opcional cuando **Presencia** está en **Automática** y el sensor indica la distancia. Un sensor que solo indica cerca o lejos necesita configuración, salvo que su perfil tenga valores predeterminados.
 

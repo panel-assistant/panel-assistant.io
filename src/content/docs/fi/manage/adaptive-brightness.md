@@ -17,7 +17,7 @@ Mukautuva kirkkaus oppii paneelin ympäristön tavanomaisen valaistuksen ja sä�
 
 Ilman toimivaa valon lähdettä mukautuva kirkkaus ei ole käytettävissä. Näytön kirkkauden muuttaminen ei vaadi root-oikeuksia, mutta paneelin mallista voi riippua, voiko sen omaa valoanturia lukea.
 
-![Paneelin verkkokäyttöliittymän Määritä-välilehti. Näyttö-kortissa näkyvät ympäristön valon lähde, automaattinen kirkkaus, vähimmäistaso, herkkyys ja vuorokausikaavio opitusta valaistuksesta.](/screenshots/ui-configure-dark.png)
+![Paneelin verkkokäyttöliittymän Määritä-välilehti. Näyttö-kortissa näkyvät ympäristön valon lähde, automaattinen kirkkaus, vähimmäistaso, enimmäistaso, herkkyys ja vuorokausikaavio opitusta valaistuksesta.](/screenshots/ui-configure-dark.png)
 
 Paneeli oppii kullekin vuorokaudenajalle tyypillisen valaistuksen enintään seitsemän päivän mittauksista. Jos lähteenä on Home Assistantin entiteetti, paneeli voi käyttää oppimisen pohjana enintään seitsemän päivän ajalta tallennettua entiteetin mittaushistoriaa.
 

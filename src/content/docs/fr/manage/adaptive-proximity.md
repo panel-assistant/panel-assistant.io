@@ -19,7 +19,7 @@ Certains panneaux se réveillent dès que vous approchez la main. D’autres né
 3. Suivez les instructions affichées sur l’écran du panneau lui-même.
 4. Vérifiez le résultat et enregistrez-le sur le panneau.
 
-![La configuration guidée de proximité du panneau, à l’étape 3 sur 7, vous demandant de marcher vers le panneau comme vous le feriez normalement pendant le compte à rebours](/screenshots/proximity-setup-screen-480.gif)
+![La configuration guidée du capteur de proximité vous demande de marcher vers le panneau et de vous arrêter à votre place habituelle](/screenshots/proximity-setup-screen-480.gif)
 
 La configuration est facultative lorsque **Présence** est sur **Automatique** et que le capteur indique une distance. Un capteur qui indique seulement si vous êtes près ou loin nécessite une configuration, sauf si son profil fournit des valeurs par défaut.
 

@@ -89,8 +89,8 @@ sourceCommit: ddc350b75d2afec0254271654c0983d1ed5056ff
 </figure>
 <figure>
 <figcaption><span>3</span> 如有提示，请选择版本</figcaption>
-<img class="light:sl-hidden" src="/screenshots/ha-version-dark.png" width="580" height="304" alt="“选择版本”步骤，推荐版本位于列表顶部">
-<img class="dark:sl-hidden" src="/screenshots/ha-version-light.png" width="580" height="304" alt="“选择版本”步骤，推荐版本位于列表顶部">
+<img class="light:sl-hidden" src="/screenshots/ha-version-dark.png" width="580" height="304" alt="“选择版本”步骤，最新版本位于列表顶部">
+<img class="dark:sl-hidden" src="/screenshots/ha-version-light.png" width="580" height="304" alt="“选择版本”步骤，最新版本位于列表顶部">
 </figure>
 <figure>
 <figcaption><span>4</span> 如有提示，请在面板上允许调试</figcaption>
@@ -114,8 +114,8 @@ sourceCommit: ddc350b75d2afec0254271654c0983d1ed5056ff
 <div class="pa-steps pa-steps--panel" role="region" aria-label="面板设置向导的详细步骤" tabindex="0">
 <figure>
 <figcaption><span>1</span> 为面板命名</figcaption>
-<img class="light:sl-hidden" src="/screenshots/panel-setup-name-dark.png" width="524" height="702" alt="“为此面板命名”步骤，包含面板 ID 和友好名称字段以及实体 ID 示例">
-<img class="dark:sl-hidden" src="/screenshots/panel-setup-name-light.png" width="524" height="702" alt="“为此面板命名”步骤，包含面板 ID 和友好名称字段以及实体 ID 示例">
+<img class="light:sl-hidden" src="/screenshots/panel-setup-name-dark.png" width="524" height="662" alt="“为此面板命名”步骤，包含面板 ID 和友好名称字段以及实体 ID 示例">
+<img class="dark:sl-hidden" src="/screenshots/panel-setup-name-light.png" width="524" height="662" alt="“为此面板命名”步骤，包含面板 ID 和友好名称字段以及实体 ID 示例">
 </figure>
 <figure>
 <figcaption><span>2</span> 登录 Home Assistant</figcaption>

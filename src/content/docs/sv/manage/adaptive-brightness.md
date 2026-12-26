@@ -17,7 +17,7 @@ Med adaptiv ljusstyrka lär sig panelen hur omgivningsljuset normalt varierar oc
 
 Utan en fungerande källa för omgivningsljus är adaptiv ljusstyrka inte tillgänglig. Det krävs ingen rootåtkomst för att ändra skärmens ljusstyrka, men möjligheten att läsa av panelens egen ljussensor kan bero på modellen.
 
-![Fliken Konfigurera i panelens webbgränssnitt. Kortet Skärm visar källa för omgivningsljus, automatisk ljusstyrka, lägsta nivå, känslighet och diagrammet över inlärt omgivningsljus under dygnet.](/screenshots/ui-configure-dark.png)
+![Fliken Konfigurera i panelens webbgränssnitt. Kortet Skärm visar källa för omgivningsljus, automatisk ljusstyrka, lägsta nivå, högsta nivå, känslighet och diagrammet över inlärt omgivningsljus under dygnet.](/screenshots/ui-configure-dark.png)
 
 Panelen använder upp till sju dagars mätvärden för att lära sig hur ljust det brukar vara vid olika tider på dygnet. Med en entitet i Home Assistant kan panelen börja med upp till sju dagars registrerad historik för entiteten.
 

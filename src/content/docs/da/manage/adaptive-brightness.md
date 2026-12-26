@@ -17,7 +17,7 @@ Adaptiv lysstyrke lærer de normale lysforhold omkring panelet at kende og tilpa
 
 Uden en fungerende kilde til lysmålinger er adaptiv lysstyrke ikke tilgængelig. Det kræver ikke root at ændre skærmens lysstyrke, men det kan afhænge af modellen, om panelets egen lyssensor kan aflæses.
 
-![Fanen Konfigurér i panelets webgrænseflade. Kortet Skærm viser kilden til måling af lys, automatisk lysstyrke, minimumniveau, følsomhed og diagrammet over det lærte lysmønster i løbet af dagen](/screenshots/ui-configure-dark.png)
+![Fanen Konfigurér i panelets webgrænseflade. Kortet Skærm viser kilden til måling af lys, automatisk lysstyrke, minimumniveau, maksimumniveau, følsomhed og diagrammet over det lærte lysmønster i løbet af dagen](/screenshots/ui-configure-dark.png)
 
 Panelet bruger op til syv dages målinger til at lære de normale lysforhold på hvert tidspunkt af dagen at kende. Med en entitet fra Home Assistant kan panelet tage udgangspunkt i op til syv dages registreret historik for entiteten.
 

@@ -19,7 +19,7 @@ Niektóre panele wybudzają się, gdy zbliżysz jedną dłoń. Inne wymagają po
 3. Postępuj zgodnie z instrukcjami na ekranie samego panelu.
 4. Sprawdź wynik i zapisz go na panelu.
 
-![Krok 3 z 7 konfiguracji czujnika zbliżeniowego z przewodnikiem. Podczas odliczania panel prosi o podejście do niego tak jak zwykle.](/screenshots/proximity-setup-screen-480.gif)
+![Kreator konfiguracji czujnika zbliżeniowego prosi o podejście do panelu i zatrzymanie się w miejscu, w którym zwykle stoisz.](/screenshots/proximity-setup-screen-480.gif)
 
 Konfiguracja jest opcjonalna, gdy dla ustawienia **Obecność** wybrano tryb **Automatyczny**, a czujnik zgłasza odległość. Czujnik, który zgłasza tylko stan blisko lub daleko, wymaga konfiguracji, chyba że jego profil zawiera wartości domyślne.
 

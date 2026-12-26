@@ -17,7 +17,7 @@ La luminosité adaptative apprend à reconnaître les conditions d'éclairage ha
 
 Sans source de lumière fonctionnelle, la luminosité adaptative est indisponible. Le réglage de la luminosité de l'écran ne nécessite pas d'accès root, mais la lecture du capteur de luminosité du panneau peut dépendre du modèle.
 
-![L'onglet Configurer de l'interface web du panneau, avec la carte Affichage présentant la Source de lumière ambiante, la Luminosité auto, le Niveau minimal, la Sensibilité et le graphique d'apprentissage quotidien de la lumière ambiante](/screenshots/ui-configure-dark.png)
+![L'onglet Configurer de l'interface web du panneau, avec la carte Affichage présentant la Source de lumière ambiante, la Luminosité auto, le Niveau minimal, le Niveau maximal, la Sensibilité et le graphique d'apprentissage quotidien de la lumière ambiante](/screenshots/ui-configure-dark.png)
 
 Le panneau apprend la luminosité habituelle à chaque moment de la journée à partir de sept jours de mesures au maximum. Avec une entité Home Assistant, il peut commencer l'apprentissage en utilisant jusqu'à sept jours d'historique de cette entité.
 

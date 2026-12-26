@@ -14,7 +14,7 @@ Adaptive brightness learns the normal light around the panel and adjusts the scr
 
 Without a working light source, adaptive brightness is unavailable. Changing the screen brightness does not need root, but reading the panel's own light sensor can depend on the model.
 
-![The Configure tab of the panel's web interface, with the Display card showing the ambient light source, Auto-brightness, Minimum level, Sensitivity and the daily ambient learning chart](/screenshots/ui-configure-dark.png)
+![The Configure tab of the panel's web interface, with the Display card showing the ambient light source, Auto-brightness, Minimum level, Maximum level, Sensitivity and the daily ambient learning chart](/screenshots/ui-configure-dark.png)
 
 The panel learns the usual light for each time of day from up to seven days of readings. With a Home Assistant entity, it can start from up to seven days of that entity's recorded history.
 

@@ -17,7 +17,7 @@ Az adaptív fényerő megtanulja a panel környezetére jellemző fényviszonyok
 
 Működő fényadatforrás nélkül az adaptív fényerő nem érhető el. A képernyő fényerejének módosításához nincs szükség rootjogra, de a panel saját fényérzékelőjének leolvasása a modelltől függhet.
 
-![A panel webes felületének Beállítás lapja. A Kijelző kártyán a környezeti fényadatok forrása, az automatikus fényerő, a legkisebb fényerő, az érzékenység és a napi fényviszonyok tanulását mutató grafikon látható.](/screenshots/ui-configure-dark.png)
+![A panel webes felületének Beállítás lapja. A Kijelző kártyán a környezeti fényadatok forrása, az automatikus fényerő, a legkisebb fényerő, a legnagyobb fényerő, az érzékenység és a napi fényviszonyok tanulását mutató grafikon látható.](/screenshots/ui-configure-dark.png)
 
 A panel legfeljebb hét nap mérési adataiból tanulja meg az egyes napszakokra jellemző fényviszonyokat. Home Assistant-entitás használatakor a panel az entitás akár hét napra visszamenőleg rögzített adataiból is elkezdheti a tanulást.
 

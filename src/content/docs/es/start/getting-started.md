@@ -89,8 +89,8 @@ Usa esta opción si el panel ya está en la pared. Conéctalo a tu red desde su 
 </figure>
 <figure>
 <figcaption><span>3</span> Elige una versión si se te pide</figcaption>
-<img class="light:sl-hidden" src="/screenshots/ha-version-dark.png" width="580" height="304" alt="El paso Elige una versión, con la versión recomendada al principio de la lista">
-<img class="dark:sl-hidden" src="/screenshots/ha-version-light.png" width="580" height="304" alt="El paso Elige una versión, con la versión recomendada al principio de la lista">
+<img class="light:sl-hidden" src="/screenshots/ha-version-dark.png" width="580" height="304" alt="El paso Elige una versión, con la versión más reciente al principio de la lista">
+<img class="dark:sl-hidden" src="/screenshots/ha-version-light.png" width="580" height="304" alt="El paso Elige una versión, con la versión más reciente al principio de la lista">
 </figure>
 <figure>
 <figcaption><span>4</span> Permite la depuración si se te pide</figcaption>
@@ -114,8 +114,8 @@ El panel se conecta con la cuenta de Home Assistant con la que inicies sesión. 
 <div class="pa-steps pa-steps--panel" role="region" aria-label="El asistente de configuración del panel, paso a paso" tabindex="0">
 <figure>
 <figcaption><span>1</span> Ponle nombre al panel</figcaption>
-<img class="light:sl-hidden" src="/screenshots/panel-setup-name-dark.png" width="524" height="702" alt="El paso Ponle un nombre a este panel, con los campos ID del panel y Nombre descriptivo y ejemplos de ID de entidades">
-<img class="dark:sl-hidden" src="/screenshots/panel-setup-name-light.png" width="524" height="702" alt="El paso Ponle un nombre a este panel, con los campos ID del panel y Nombre descriptivo y ejemplos de ID de entidades">
+<img class="light:sl-hidden" src="/screenshots/panel-setup-name-dark.png" width="524" height="662" alt="El paso Ponle un nombre a este panel, con los campos ID del panel y Nombre descriptivo y ejemplos de ID de entidades">
+<img class="dark:sl-hidden" src="/screenshots/panel-setup-name-light.png" width="524" height="662" alt="El paso Ponle un nombre a este panel, con los campos ID del panel y Nombre descriptivo y ejemplos de ID de entidades">
 </figure>
 <figure>
 <figcaption><span>2</span> Inicia sesión en Home Assistant</figcaption>

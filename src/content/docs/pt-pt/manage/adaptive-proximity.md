@@ -19,7 +19,7 @@ Alguns painéis ativam o ecrã quando aproxima uma mão. Outros exigem dois acen
 3. Siga as instruções no ecrã do próprio painel.
 4. Reveja o resultado e guarde-o no painel.
 
-![O passo 3 de 7 da configuração guiada de proximidade pede-lhe que se aproxime do painel como habitualmente, enquanto decorre uma contagem decrescente](/screenshots/proximity-setup-screen-480.gif)
+![A configuração guiada de proximidade pede-lhe que caminhe em direção ao painel e pare no local onde costuma ficar](/screenshots/proximity-setup-screen-480.gif)
 
 A configuração é opcional quando **Presença** está definida como **Automática** e o sensor indica a distância. Um sensor que só indica se está perto ou longe precisa de configuração, a menos que o perfil tenha valores predefinidos.
 

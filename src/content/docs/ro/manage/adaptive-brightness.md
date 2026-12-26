@@ -17,7 +17,7 @@ Luminozitatea adaptivă învață cum variază de obicei lumina din jurul panoul
 
 Fără o sursă de lumină funcțională, luminozitatea adaptivă nu este disponibilă. Reglarea luminozității ecranului nu necesită acces root, dar posibilitatea de a citi senzorul de lumină al panoului poate depinde de model.
 
-![Fila Configurare din interfața web a panoului. Cardul Afișaj arată sursa luminii ambiante, luminozitatea automată, nivelul minim, sensibilitatea și graficul zilnic al variațiilor luminii ambientale învățate de panou](/screenshots/ui-configure-dark.png)
+![Fila Configurare din interfața web a panoului. Cardul Afișaj arată sursa luminii ambiante, luminozitatea automată, nivelul minim, nivelul maxim, sensibilitatea și graficul zilnic al variațiilor luminii ambientale învățate de panou](/screenshots/ui-configure-dark.png)
 
 Panoul învață nivelul obișnuit de lumină pentru fiecare moment al zilei din citirile adunate în cel mult șapte zile. Dacă folosește o entitate din Home Assistant, poate începe cu până la șapte zile din istoricul înregistrat al entității.
 

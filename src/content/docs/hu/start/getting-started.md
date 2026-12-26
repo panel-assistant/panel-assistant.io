@@ -89,8 +89,8 @@ Ezt a módszert használd, ha a panel már a falon van. Csatlakoztasd a hálóza
 </figure>
 <figure>
 <figcaption><span>3</span> Ha a rendszer kéri, válassz verziót</figcaption>
-<img class="light:sl-hidden" src="/screenshots/ha-version-dark.png" width="580" height="304" alt="A Verzió kiválasztása lépés, a lista élén az ajánlott kiadással">
-<img class="dark:sl-hidden" src="/screenshots/ha-version-light.png" width="580" height="304" alt="A Verzió kiválasztása lépés, a lista élén az ajánlott kiadással">
+<img class="light:sl-hidden" src="/screenshots/ha-version-dark.png" width="580" height="304" alt="A Verzió kiválasztása lépés, a lista élén a legújabb verzióval">
+<img class="dark:sl-hidden" src="/screenshots/ha-version-light.png" width="580" height="304" alt="A Verzió kiválasztása lépés, a lista élén a legújabb verzióval">
 </figure>
 <figure>
 <figcaption><span>4</span> Ha a panel kéri, engedélyezd rajta a hibakeresést</figcaption>
@@ -114,8 +114,8 @@ A panel azzal a Home Assistant-fiókkal csatlakozik, amellyel bejelentkezel. Ha 
 <div class="pa-steps pa-steps--panel" role="region" aria-label="A panel beállítóvarázslója, lépésről lépésre" tabindex="0">
 <figure>
 <figcaption><span>1</span> Adj nevet a panelnek</figcaption>
-<img class="light:sl-hidden" src="/screenshots/panel-setup-name-dark.png" width="524" height="702" alt="Az „Adj nevet a panelnek” lépés a „Panelazonosító” és a „Megjelenített név” mezővel, valamint néhány példa-entitásazonosítóval">
-<img class="dark:sl-hidden" src="/screenshots/panel-setup-name-light.png" width="524" height="702" alt="Az „Adj nevet a panelnek” lépés a „Panelazonosító” és a „Megjelenített név” mezővel, valamint néhány példa-entitásazonosítóval">
+<img class="light:sl-hidden" src="/screenshots/panel-setup-name-dark.png" width="524" height="662" alt="Az „Adj nevet a panelnek” lépés a „Panelazonosító” és a „Megjelenített név” mezővel, valamint néhány példa-entitásazonosítóval">
+<img class="dark:sl-hidden" src="/screenshots/panel-setup-name-light.png" width="524" height="662" alt="Az „Adj nevet a panelnek” lépés a „Panelazonosító” és a „Megjelenített név” mezővel, valamint néhány példa-entitásazonosítóval">
 </figure>
 <figure>
 <figcaption><span>2</span> Jelentkezz be a Home Assistantba</figcaption>

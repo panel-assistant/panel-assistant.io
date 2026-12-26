@@ -89,8 +89,8 @@ Gebruik deze optie als het paneel al aan de muur hangt. Verbind het met je netwe
 </figure>
 <figure>
 <figcaption><span>3</span> Kies een versie als daarom wordt gevraagd</figcaption>
-<img class="light:sl-hidden" src="/screenshots/ha-version-dark.png" width="580" height="304" alt="De stap ‘Kies een versie’, met de aanbevolen versie bovenaan de lijst">
-<img class="dark:sl-hidden" src="/screenshots/ha-version-light.png" width="580" height="304" alt="De stap ‘Kies een versie’, met de aanbevolen versie bovenaan de lijst">
+<img class="light:sl-hidden" src="/screenshots/ha-version-dark.png" width="580" height="304" alt="De stap ‘Kies een versie’, met de nieuwste versie bovenaan de lijst">
+<img class="dark:sl-hidden" src="/screenshots/ha-version-light.png" width="580" height="304" alt="De stap ‘Kies een versie’, met de nieuwste versie bovenaan de lijst">
 </figure>
 <figure>
 <figcaption><span>4</span> Sta foutopsporing toe als daarom wordt gevraagd</figcaption>
@@ -114,8 +114,8 @@ Het paneel maakt verbinding met het Home Assistant-account waarmee je je aanmeld
 <div class="pa-steps pa-steps--panel" role="region" aria-label="De installatiewizard voor het paneel, stap voor stap" tabindex="0">
 <figure>
 <figcaption><span>1</span> Geef het paneel een naam</figcaption>
-<img class="light:sl-hidden" src="/screenshots/panel-setup-name-dark.png" width="524" height="702" alt="De stap ‘Geef dit paneel een naam’, met velden voor paneel-ID en weergavenaam en voorbeelden van entiteits-ID’s">
-<img class="dark:sl-hidden" src="/screenshots/panel-setup-name-light.png" width="524" height="702" alt="De stap ‘Geef dit paneel een naam’, met velden voor paneel-ID en weergavenaam en voorbeelden van entiteits-ID’s">
+<img class="light:sl-hidden" src="/screenshots/panel-setup-name-dark.png" width="524" height="662" alt="De stap ‘Geef dit paneel een naam’, met velden voor paneel-ID en weergavenaam en voorbeelden van entiteits-ID’s">
+<img class="dark:sl-hidden" src="/screenshots/panel-setup-name-light.png" width="524" height="662" alt="De stap ‘Geef dit paneel een naam’, met velden voor paneel-ID en weergavenaam en voorbeelden van entiteits-ID’s">
 </figure>
 <figure>
 <figcaption><span>2</span> Meld je aan bij Home Assistant</figcaption>

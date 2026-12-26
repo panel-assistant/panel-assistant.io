@@ -19,7 +19,7 @@ Unele panouri se trezesc când apropii mâna. La altele trebuie să miști mâna
 3. Urmează instrucțiunile de pe ecranul panoului.
 4. Verifică rezultatul și salvează-l pe panou.
 
-![Configurarea ghidată a proximității, la pasul 3 din 7. Panoul îți cere să te apropii așa cum o faci de obicei și afișează timpul rămas](/screenshots/proximity-setup-screen-480.gif)
+![Configurarea ghidată a senzorului de proximitate îți cere să mergi spre panou și să te oprești în locul în care stai de obicei](/screenshots/proximity-setup-screen-480.gif)
 
 Configurarea este opțională când **Prezență** este setată la **Automată** și senzorul raportează distanța. Un senzor care raportează doar aproape sau departe trebuie configurat, cu excepția cazului în care profilul său are valori implicite.
 

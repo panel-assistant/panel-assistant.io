@@ -16,7 +16,7 @@ Some panels wake as one hand approaches. Others need a double wave. The sensor p
 3. Follow the instructions on the panel's own screen.
 4. Review the result and save it on the panel.
 
-![The panel's guided proximity setup, at step 3 of 7, asking you to walk towards the panel as you normally would while it counts down](/screenshots/proximity-setup-screen-480.gif)
+![The panel's guided proximity setup, asking you to walk towards the panel and stop where you normally stand](/screenshots/proximity-setup-screen-480.gif)
 
 Setup is optional when **Presence** is **Automatic** and the sensor reports distance. A sensor that reports only near or far needs setup, unless its profile has defaults.
 

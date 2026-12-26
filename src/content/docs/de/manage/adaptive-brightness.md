@@ -17,7 +17,7 @@ Die adaptive Helligkeit lernt die üblichen Lichtverhältnisse rund um das Panel
 
 Ohne funktionierende Lichtquelle ist die adaptive Helligkeit nicht verfügbar. Für das Ändern der Bildschirmhelligkeit ist kein Root-Zugriff nötig. Ob sich der Lichtsensor des Panels auslesen lässt, kann jedoch vom Modell abhängen.
 
-![Die Weboberfläche des Panels im Tab Konfiguration. Die Karte Anzeige zeigt Umgebungslichtquelle, Auto-Helligkeit, Minimaler Wert, Empfindlichkeit und das Diagramm für den erlernten Tagesverlauf des Umgebungslichts](/screenshots/ui-configure-dark.png)
+![Die Weboberfläche des Panels im Tab Konfiguration. Die Karte Anzeige zeigt Umgebungslichtquelle, Auto-Helligkeit, Minimaler Wert, Maximaler Wert, Empfindlichkeit und das Diagramm für den erlernten Tagesverlauf des Umgebungslichts](/screenshots/ui-configure-dark.png)
 
 Das Panel lernt anhand von Messwerten aus bis zu sieben Tagen, welche Lichtverhältnisse zu welcher Tageszeit üblich sind. Bei einer Entität aus Home Assistant kann es von Anfang an auf bis zu sieben Tage ihres aufgezeichneten Verlaufs zurückgreifen.
 

@@ -19,7 +19,7 @@ Alcuni pannelli si riattivano quando avvicini una mano. Per altri devi passare l
 3. Segui le istruzioni sullo schermo del pannello stesso.
 4. Esamina il risultato e salvalo sul pannello.
 
-![Passaggio 3 di 7 della configurazione guidata della prossimità sul pannello. Durante il conto alla rovescia, ti viene chiesto di avvicinarti al pannello camminando come fai di solito](/screenshots/proximity-setup-screen-480.gif)
+![La configurazione guidata del sensore di prossimità ti chiede di camminare verso il pannello e di fermarti dove ti metti di solito](/screenshots/proximity-setup-screen-480.gif)
 
 La configurazione è facoltativa quando **Presenza** è impostata su **Automatica** e il sensore riporta una distanza. Un sensore che indica solo vicino o lontano richiede la configurazione, a meno che il suo profilo non disponga di valori predefiniti.
 

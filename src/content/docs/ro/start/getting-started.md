@@ -89,8 +89,8 @@ Folosește această metodă dacă panoul este deja montat pe perete. Conectează
 </figure>
 <figure>
 <figcaption><span>3</span> Alege o versiune dacă ți se cere</figcaption>
-<img class="light:sl-hidden" src="/screenshots/ha-version-dark.png" width="580" height="304" alt="Pasul „Alege o versiune”, cu versiunea recomandată în fruntea listei">
-<img class="dark:sl-hidden" src="/screenshots/ha-version-light.png" width="580" height="304" alt="Pasul „Alege o versiune”, cu versiunea recomandată în fruntea listei">
+<img class="light:sl-hidden" src="/screenshots/ha-version-dark.png" width="580" height="304" alt="Pasul „Alege o versiune”, cu cea mai recentă versiune în fruntea listei">
+<img class="dark:sl-hidden" src="/screenshots/ha-version-light.png" width="580" height="304" alt="Pasul „Alege o versiune”, cu cea mai recentă versiune în fruntea listei">
 </figure>
 <figure>
 <figcaption><span>4</span> Permite depanarea dacă ți se cere</figcaption>
@@ -114,8 +114,8 @@ Panoul folosește contul Home Assistant cu care te autentifici. Dacă te-ai aute
 <div class="pa-steps pa-steps--panel" role="region" aria-label="Asistentul de configurare a panoului, pas cu pas" tabindex="0">
 <figure>
 <figcaption><span>1</span> Dă un nume panoului</figcaption>
-<img class="light:sl-hidden" src="/screenshots/panel-setup-name-dark.png" width="524" height="702" alt="Pasul „Dă un nume panoului”, cu câmpurile „ID panou” și „Nume afișat” și exemple de ID-uri de entități">
-<img class="dark:sl-hidden" src="/screenshots/panel-setup-name-light.png" width="524" height="702" alt="Pasul „Dă un nume panoului”, cu câmpurile „ID panou” și „Nume afișat” și exemple de ID-uri de entități">
+<img class="light:sl-hidden" src="/screenshots/panel-setup-name-dark.png" width="524" height="662" alt="Pasul „Dă un nume panoului”, cu câmpurile „ID panou” și „Nume afișat” și exemple de ID-uri de entități">
+<img class="dark:sl-hidden" src="/screenshots/panel-setup-name-light.png" width="524" height="662" alt="Pasul „Dă un nume panoului”, cu câmpurile „ID panou” și „Nume afișat” și exemple de ID-uri de entități">
 </figure>
 <figure>
 <figcaption><span>2</span> Autentifică-te în Home Assistant</figcaption>

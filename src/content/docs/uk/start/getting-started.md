@@ -89,8 +89,8 @@ sourceCommit: ddc350b75d2afec0254271654c0983d1ed5056ff
 </figure>
 <figure>
 <figcaption><span>3</span> Виберіть версію, якщо з’явиться запит</figcaption>
-<img class="light:sl-hidden" src="/screenshots/ha-version-dark.png" width="580" height="304" alt="Крок «Виберіть версію» з рекомендованим випуском угорі списку">
-<img class="dark:sl-hidden" src="/screenshots/ha-version-light.png" width="580" height="304" alt="Крок «Виберіть версію» з рекомендованим випуском угорі списку">
+<img class="light:sl-hidden" src="/screenshots/ha-version-dark.png" width="580" height="304" alt="Крок «Виберіть версію» з найновішою версією угорі списку">
+<img class="dark:sl-hidden" src="/screenshots/ha-version-light.png" width="580" height="304" alt="Крок «Виберіть версію» з найновішою версією угорі списку">
 </figure>
 <figure>
 <figcaption><span>4</span> Дозвольте налагодження, якщо з’явиться запит</figcaption>
@@ -114,8 +114,8 @@ sourceCommit: ddc350b75d2afec0254271654c0983d1ed5056ff
 <div class="pa-steps pa-steps--panel" role="region" aria-label="Майстер налаштування панелі, крок за кроком" tabindex="0">
 <figure>
 <figcaption><span>1</span> Назвіть панель</figcaption>
-<img class="light:sl-hidden" src="/screenshots/panel-setup-name-dark.png" width="524" height="702" alt="Крок «Назвіть цю панель» із полями для ідентифікатора панелі та зрозумілої назви й прикладами ідентифікаторів сутностей">
-<img class="dark:sl-hidden" src="/screenshots/panel-setup-name-light.png" width="524" height="702" alt="Крок «Назвіть цю панель» із полями для ідентифікатора панелі та зрозумілої назви й прикладами ідентифікаторів сутностей">
+<img class="light:sl-hidden" src="/screenshots/panel-setup-name-dark.png" width="524" height="662" alt="Крок «Назвіть цю панель» із полями для ідентифікатора панелі та зрозумілої назви й прикладами ідентифікаторів сутностей">
+<img class="dark:sl-hidden" src="/screenshots/panel-setup-name-light.png" width="524" height="662" alt="Крок «Назвіть цю панель» із полями для ідентифікатора панелі та зрозумілої назви й прикладами ідентифікаторів сутностей">
 </figure>
 <figure>
 <figcaption><span>2</span> Увійдіть до Home Assistant</figcaption>

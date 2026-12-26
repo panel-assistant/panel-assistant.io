@@ -89,8 +89,8 @@ Wybierz tę opcję, jeśli panel wisi już na ścianie. Połącz go ze swoją si
 </figure>
 <figure>
 <figcaption><span>3</span> Wybierz wersję, jeśli pojawi się taka prośba</figcaption>
-<img class="light:sl-hidden" src="/screenshots/ha-version-dark.png" width="580" height="304" alt="Krok Wybierz wersję z zalecanym wydaniem na górze listy">
-<img class="dark:sl-hidden" src="/screenshots/ha-version-light.png" width="580" height="304" alt="Krok Wybierz wersję z zalecanym wydaniem na górze listy">
+<img class="light:sl-hidden" src="/screenshots/ha-version-dark.png" width="580" height="304" alt="Krok Wybierz wersję z najnowszą wersją na górze listy">
+<img class="dark:sl-hidden" src="/screenshots/ha-version-light.png" width="580" height="304" alt="Krok Wybierz wersję z najnowszą wersją na górze listy">
 </figure>
 <figure>
 <figcaption><span>4</span> Zezwól na debugowanie, jeśli pojawi się taka prośba</figcaption>
@@ -114,8 +114,8 @@ Panel łączy się z Home Assistant przy użyciu konta, na które się zalogujes
 <div class="pa-steps pa-steps--panel" role="region" aria-label="Kreator konfiguracji panelu – krok po kroku" tabindex="0">
 <figure>
 <figcaption><span>1</span> Nazwij panel</figcaption>
-<img class="light:sl-hidden" src="/screenshots/panel-setup-name-dark.png" width="524" height="702" alt="Krok „Nazwij ten panel” z polami identyfikatora panelu i przyjaznej nazwy oraz przykładami identyfikatorów encji">
-<img class="dark:sl-hidden" src="/screenshots/panel-setup-name-light.png" width="524" height="702" alt="Krok „Nazwij ten panel” z polami identyfikatora panelu i przyjaznej nazwy oraz przykładami identyfikatorów encji">
+<img class="light:sl-hidden" src="/screenshots/panel-setup-name-dark.png" width="524" height="662" alt="Krok „Nazwij ten panel” z polami identyfikatora panelu i przyjaznej nazwy oraz przykładami identyfikatorów encji">
+<img class="dark:sl-hidden" src="/screenshots/panel-setup-name-light.png" width="524" height="662" alt="Krok „Nazwij ten panel” z polami identyfikatora panelu i przyjaznej nazwy oraz przykładami identyfikatorów encji">
 </figure>
 <figure>
 <figcaption><span>2</span> Zaloguj się do Home Assistant</figcaption>
