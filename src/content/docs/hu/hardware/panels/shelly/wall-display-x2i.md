@@ -52,7 +52,7 @@ Ez a rejtett feloldási mód a korábbi firmware-verziókon, köztük a 2.5.4-en
 
    > **Firmware-verzió:**, **Hardverrevízió:**, **Firmware-verzió:**, **Firmware-verzió:**, **Hardverrevízió:**, **Firmware-verzió:**, **Hardverrevízió:**, **Hardverrevízió:**
 
-   ![Az X2i „Az eszköz névjegye” képernyője. A Hardverinformációk kártyán a sorozatszám, az eszközazonosító, a numerikus eszközazonosító és a hardverrevízió látható. Az első három érték ezen a képen ki van takarva. Az alatta lévő Szoftverinformációk kártyán a firmware verziója és dátuma, a WebView és a WebView verziója szerepel. A felső kártya Hardverrevízió és az alsó kártya Firmware-verzió sorában a jobb oldali értéket folytonos, a bal oldali feliratot szaggatott vonal keretezi. A kártyák alatt az összeomlási jelentések kapcsolója és a Frissítés keresése gomb látható.](../../../../../assets/shelly-x2i-developer-mode-taps.png)
+   ![Az X2i „Az eszköz névjegye” képernyője. A Hardverinformációk kártyán a sorozatszám, az eszközazonosító, a numerikus eszközazonosító és a hardverrevízió látható. Az első három érték ezen a képen ki van takarva. Az alatta lévő Szoftverinformációk kártyán a firmware verziója és dátuma, a WebView és a WebView verziója szerepel. A felső kártya Hardverrevízió és az alsó kártya Firmware-verzió sorában a jobb oldali értéket folytonos, a bal oldali feliratot szaggatott vonal keretezi. A kártyák alatt az összeomlási jelentések kapcsolója és a Frissítés keresése gomb látható.](../../../../../../assets/shelly-x2i-developer-mode-taps.png)
 
 3. Ha semmi sem nyílik meg, ismételd meg ugyanezt a sorozatot a szaggatott vonallal keretezett két **feliraton**.
 4. Kapcsold be az USB-hibakeresést a Beállításokban most már elérhető **Fejlesztői beállítások** menüpontban.

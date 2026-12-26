@@ -52,7 +52,7 @@ Tämä piilotettu avaustapa toimi aiemmissa laiteohjelmistoversioissa, myös ver
 
    > **Laiteohjelmistoversio:**, **Laitteistoversio:**, **Laiteohjelmistoversio:**, **Laiteohjelmistoversio:**, **Laitteistoversio:**, **Laiteohjelmistoversio:**, **Laitteistoversio:**, **Laitteistoversio:**
 
-   ![X2i:n Tietoja laitteesta -näkymä. Laitteistotietokortissa näkyvät sarjanumero, laitetunniste, numeerinen laitetunniste ja laitteistoversio. Kolme ensimmäistä arvoa on peitetty kuvassa. Alla olevassa ohjelmistotietokortissa näkyvät laiteohjelmistoversio, laiteohjelmiston päivämäärä, WebView ja WebView-versio. Ylemmän kortin Laitteistoversio-rivillä ja alemman kortin Laiteohjelmistoversio-rivillä oikealla oleva arvo on rajattu yhtenäisellä viivalla ja vasemmalla oleva nimi katkoviivalla. Korttien alla ovat kaatumisraporttien kytkin ja Tarkista päivitykset -painike.](../../../../../assets/shelly-x2i-developer-mode-taps.png)
+   ![X2i:n Tietoja laitteesta -näkymä. Laitteistotietokortissa näkyvät sarjanumero, laitetunniste, numeerinen laitetunniste ja laitteistoversio. Kolme ensimmäistä arvoa on peitetty kuvassa. Alla olevassa ohjelmistotietokortissa näkyvät laiteohjelmistoversio, laiteohjelmiston päivämäärä, WebView ja WebView-versio. Ylemmän kortin Laitteistoversio-rivillä ja alemman kortin Laiteohjelmistoversio-rivillä oikealla oleva arvo on rajattu yhtenäisellä viivalla ja vasemmalla oleva nimi katkoviivalla. Korttien alla ovat kaatumisraporttien kytkin ja Tarkista päivitykset -painike.](../../../../../../assets/shelly-x2i-developer-mode-taps.png)
 
 3. Jos mitään ei avaudu, napauta samassa järjestyksessä rivien kahta **nimeä**, jotka on rajattu katkoviivalla.
 4. Ota USB-virheenkorjaus käyttöön asetuksiin ilmestyneessä kohdassa **Kehittäjäasetukset**.

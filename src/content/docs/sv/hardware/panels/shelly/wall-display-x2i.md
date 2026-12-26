@@ -52,7 +52,7 @@ Den här dolda upplåsningen fungerade med äldre fast programvara, däribland 2
 
    > **Firmwareversion:**, **Hårdvarurevision:**, **Firmwareversion:**, **Firmwareversion:**, **Hårdvarurevision:**, **Firmwareversion:**, **Hårdvarurevision:**, **Hårdvarurevision:**
 
-   ![Skärmen Om enheten på X2i. Kortet Hårdvaruinformation visar serienummer, enhets-ID, numeriskt enhets-ID och hårdvarurevision. De tre första värdena har maskerats i skärmbilden. Kortet Programvaruinformation nedanför visar firmwareversion, firmwaredatum, WebView och WebView-version. På raden Hårdvarurevision på det övre kortet och raden Firmwareversion på det nedre har värdet till höger en heldragen ram och etiketten till vänster en streckad ram. Under korten finns ett reglage för kraschrapporter och knappen Sök efter uppdatering.](../../../../../assets/shelly-x2i-developer-mode-taps.png)
+   ![Skärmen Om enheten på X2i. Kortet Hårdvaruinformation visar serienummer, enhets-ID, numeriskt enhets-ID och hårdvarurevision. De tre första värdena har maskerats i skärmbilden. Kortet Programvaruinformation nedanför visar firmwareversion, firmwaredatum, WebView och WebView-version. På raden Hårdvarurevision på det övre kortet och raden Firmwareversion på det nedre har värdet till höger en heldragen ram och etiketten till vänster en streckad ram. Under korten finns ett reglage för kraschrapporter och knappen Sök efter uppdatering.](../../../../../../assets/shelly-x2i-developer-mode-taps.png)
 
 3. Om inget öppnas upprepar du samma sekvens på de två **etiketterna** med streckade ramar.
 4. Aktivera USB-felsökning under **Utvecklaralternativ**, som nu finns i Inställningar.

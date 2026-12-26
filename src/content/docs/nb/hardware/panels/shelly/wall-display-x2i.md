@@ -52,7 +52,7 @@ Denne skjulte opplåsingen fungerte på eldre fastvare, inkludert 2.5.4. En [eie
 
    > **Fastvareversjon:**, **Maskinvarerevisjon:**, **Fastvareversjon:**, **Fastvareversjon:**, **Maskinvarerevisjon:**, **Fastvareversjon:**, **Maskinvarerevisjon:**, **Maskinvarerevisjon:**
 
-   ![Skjermen Om enheten på X2i. Et kort med maskinvareinformasjon viser serienummer, enhets-ID, numerisk enhets-ID og maskinvarerevisjon. De tre første verdiene er skjult i dette bildet. Et kort med programvareinformasjon under viser fastvareversjon, fastvaredato, WebView og WebView-versjon. I raden Maskinvarerevisjon på det øvre kortet og raden Fastvareversjon på det nedre har verdien til høyre en heltrukket ramme og etiketten til venstre en stiplet ramme. Under kortene finnes en bryter for krasjrapporter og en knapp for å se etter oppdateringer.](../../../../../assets/shelly-x2i-developer-mode-taps.png)
+   ![Skjermen Om enheten på X2i. Et kort med maskinvareinformasjon viser serienummer, enhets-ID, numerisk enhets-ID og maskinvarerevisjon. De tre første verdiene er skjult i dette bildet. Et kort med programvareinformasjon under viser fastvareversjon, fastvaredato, WebView og WebView-versjon. I raden Maskinvarerevisjon på det øvre kortet og raden Fastvareversjon på det nedre har verdien til høyre en heltrukket ramme og etiketten til venstre en stiplet ramme. Under kortene finnes en bryter for krasjrapporter og en knapp for å se etter oppdateringer.](../../../../../../assets/shelly-x2i-developer-mode-taps.png)
 
 3. Hvis ingenting åpnes, gjentar du samme sekvens på de to **etikettene** med stiplede rammer.
 4. Slå på USB-feilsøking under **Utvikleralternativer**, som nå vises i Innstillinger.

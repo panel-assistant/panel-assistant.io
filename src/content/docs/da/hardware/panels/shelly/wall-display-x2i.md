@@ -52,7 +52,7 @@ Denne skjulte oplåsning virkede på tidligere firmwareversioner, herunder 2.5.4
 
    > **Firmwareversion:**, **Hardwarerevision:**, **Firmwareversion:**, **Firmwareversion:**, **Hardwarerevision:**, **Firmwareversion:**, **Hardwarerevision:**, **Hardwarerevision:**
 
-   ![X2i's skærm Om enheden. Et kort med hardwareoplysninger viser serienummer, enheds-ID, numerisk enheds-ID og hardwarerevision. De første tre værdier er skjult på billedet. Et kort med softwareoplysninger nedenunder viser firmwareversion, firmwaredato, WebView og WebView-version. I rækken Hardwarerevision på det øverste kort og rækken Firmwareversion på det nederste har værdien til højre en fuldt optrukket ramme og etiketten til venstre en stiplet ramme. Under kortene findes en kontakt til nedbrudsrapporter og en knap til at søge efter opdateringer.](../../../../../assets/shelly-x2i-developer-mode-taps.png)
+   ![X2i's skærm Om enheden. Et kort med hardwareoplysninger viser serienummer, enheds-ID, numerisk enheds-ID og hardwarerevision. De første tre værdier er skjult på billedet. Et kort med softwareoplysninger nedenunder viser firmwareversion, firmwaredato, WebView og WebView-version. I rækken Hardwarerevision på det øverste kort og rækken Firmwareversion på det nederste har værdien til højre en fuldt optrukket ramme og etiketten til venstre en stiplet ramme. Under kortene findes en kontakt til nedbrudsrapporter og en knap til at søge efter opdateringer.](../../../../../../assets/shelly-x2i-developer-mode-taps.png)
 
 3. Hvis der ikke åbnes noget, skal du gentage rækkefølgen på de to **etiketter** med stiplede rammer.
 4. Slå USB-fejlfinding til under **Udviklerindstillinger**, som nu findes i Indstillinger.

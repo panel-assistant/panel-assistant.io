@@ -52,7 +52,7 @@ Diese versteckte Freischaltung funktionierte mit älteren Firmwareversionen, dar
 
    > **FW-Version:**, **Hardwarerevision:**, **FW-Version:**, **FW-Version:**, **Hardwarerevision:**, **FW-Version:**, **Hardwarerevision:**, **Hardwarerevision:**
 
-   ![Geräteinformationen des X2i. Unter „Hardwareinformationen“ stehen Seriennummer, Geräte-ID, numerische Geräte-ID und Hardwarerevision. Die ersten drei Werte sind im Bild unkenntlich gemacht. Im Bereich „Softwareinformationen“ darunter stehen FW-Version, FW-Datum, WebView und WebView-Version. In der Zeile „Hardwarerevision“ oben und der Zeile „FW-Version“ unten ist der Wert rechts mit einer durchgezogenen Linie umrahmt und die Bezeichnung links mit einer gestrichelten Linie. Unter den beiden Bereichen stehen der Schalter für Absturzberichte und die Schaltfläche zur Updatesuche.](../../../../../assets/shelly-x2i-developer-mode-taps.png)
+   ![Geräteinformationen des X2i. Unter „Hardwareinformationen“ stehen Seriennummer, Geräte-ID, numerische Geräte-ID und Hardwarerevision. Die ersten drei Werte sind im Bild unkenntlich gemacht. Im Bereich „Softwareinformationen“ darunter stehen FW-Version, FW-Datum, WebView und WebView-Version. In der Zeile „Hardwarerevision“ oben und der Zeile „FW-Version“ unten ist der Wert rechts mit einer durchgezogenen Linie umrahmt und die Bezeichnung links mit einer gestrichelten Linie. Unter den beiden Bereichen stehen der Schalter für Absturzberichte und die Schaltfläche zur Updatesuche.](../../../../../../assets/shelly-x2i-developer-mode-taps.png)
 
 3. Wenn sich nichts öffnet, wiederhole dieselbe Tippfolge auf den beiden **Bezeichnungen** mit gestricheltem Rahmen.
 4. Aktiviere USB-Debugging in den **Entwickleroptionen**, die jetzt in den Einstellungen erscheinen.
