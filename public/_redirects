@@ -1,3 +1,8 @@
 # The Shelly Wall Display page split into a vendor family page plus one page per model
 # (2026-09-16). The original model, which the old combined page mostly described, moved here.
 /hardware/panels/shelly-wall-display/ /hardware/panels/shelly/wall-display/ 301
+# The video tour's permanent address and its preview picture, for posts on other sites that we cannot
+# rewrite later. Re-point them when the film changes; never remove them. 200 serves the file at this
+# address: a redirect would not do, because the forum stores the address it ends at.
+/tour.mp4 /hero/a-desktop-light.mp4 200
+/tour.webp /hero/a-desktop-light-1600.webp 200

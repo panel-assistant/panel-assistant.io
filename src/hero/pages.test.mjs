@@ -3,7 +3,7 @@
 // after a build.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readdirSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { parseFragment } from 'parse5';
 import sharp from 'sharp';
 import variants from './variants.json' with { type: 'json' };
@@ -74,5 +74,16 @@ test('link previews describe the picture in the site language even on untranslat
         .map((meta) => meta.content);
       assert.deepEqual(descriptions, [alt], path);
     }
+  }
+});
+
+test('the tour keeps its permanent addresses, each served in place from a file that exists', () => {
+  const rules = page('_redirects')
+    .split('\n')
+    .map((line) => line.trim().split(/\s+/));
+  for (const address of ['/tour.mp4', '/tour.webp']) {
+    const [, target, status] = rules.find(([from]) => from === address) ?? [];
+    assert.equal(status, '200', address);
+    assert.ok(existsSync(new URL(`../../dist${target}`, import.meta.url)), `${address} ${target}`);
   }
 });
