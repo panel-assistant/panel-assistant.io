@@ -1,6 +1,6 @@
 ---
 title: Notifications
-description: Show Home Assistant notifications on a panel as cards with pictures, buttons and a countdown, using the same options as the Companion app.
+description: Show Home Assistant notifications on a panel as cards with pictures, live cameras, buttons and a countdown, using the same options as the Companion app.
 ---
 
 This needs Panel Assistant 1.1, the 1.1 panel app and the [built-in renderer](/manage/built-in-renderer/).
@@ -61,9 +61,37 @@ Set `interruption-level` under `push`.
 | `time-sensitive`                | A card, with a chime              |
 | `critical`                      | A card edged in red, with a chime |
 
-Every message lights a dark screen. The card stays until someone deals with it, its `timeout` passes or Home Assistant removes the message. For an everyday message that should leave by itself, set `timeout`.
+Only `time-sensitive` and `critical` messages light a dark screen. Any other message shows if the screen comes on within its `ttl`, which is 60 seconds unless you set it.
+
+The card stays until someone deals with it, its `timeout` passes or Home Assistant removes the message. For an everyday message that should leave by itself, set `timeout`.
 
 Notifications do not light an LED. Only panels that support notification audio can play the chime.
+
+## Show a live doorbell camera
+
+This needs 1.1.0-rc2 or later. Name the camera with `entity_id`, and the card plays it.
+
+<img class="light:sl-hidden" src="/screenshots/notification-doorbell-dark.png" width="480" height="480" alt="A time-sensitive notification card, Someone is at the door, filled by a live camera picture of a visitor holding a parcel, with Unlock and Dismiss buttons, over a dark dashboard">
+<img class="dark:sl-hidden" src="/screenshots/notification-doorbell-light.png" width="480" height="480" alt="A time-sensitive notification card, Someone is at the door, filled by a live camera picture of a visitor holding a parcel, with Unlock and Dismiss buttons, over a light dashboard">
+
+```yaml
+actions:
+  - action: notify.panel_assistant_living_room_panel
+    data:
+      title: 'Someone is at the door'
+      message: 'The doorbell rang.'
+      data:
+        entity_id: camera.front_door
+        tag: doorbell
+        timeout: 180
+        push:
+          interruption-level: time-sensitive
+        actions:
+          - action: UNLOCK_DOOR
+            title: 'Unlock'
+```
+
+The camera plays without sound for up to two minutes, and the screen stays on while it does. After that, or if the panel cannot play it, the card shows a refreshing still marked **Not live**.
 
 ## Options
 
@@ -75,6 +103,7 @@ Put these beside `tag` in the example.
 | `sticky: true` | Keeps the message after a button tap.                                                                                                                                               |
 | `timeout: 300` | Removes the card after 300 seconds, with a countdown on **Dismiss**. The message stays in the Notifications list.                                                                   |
 | `tag`          | A new message with the same tag replaces the card.                                                                                                                                  |
+| `entity_id`    | Plays a camera on the card, such as `camera.front_door`.                                                                                                                            |
 | `image`        | Shows a picture beside the title, such as `/api/image_proxy/image.north_camera_fox`.                                                                                                |
 
 The picture must be a JPEG or PNG from your own Home Assistant. It is skipped if it is over 1024 pixels on either side or over 2 MiB.
